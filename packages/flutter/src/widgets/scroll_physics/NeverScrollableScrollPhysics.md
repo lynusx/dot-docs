@@ -1,0 +1,23 @@
+---
+title: NeverScrollableScrollPhysics
+slug: NeverScrollableScrollPhysics-class
+---
+
+Scroll physics that does not allow the user to scroll.
+
+See also:
+
+- [ScrollPhysics], which can be used instead of this class when the default behavior is desired instead.
+- [BouncingScrollPhysics], which provides the bouncing overscroll behavior found on iOS.
+- [ClampingScrollPhysics], which provides the clamping overscroll behavior found on Android.
+
+## 构造函数
+
+### new
+
+```dart
+const NeverScrollableScrollPhysics({ScrollPhysics? parent})
+```
+
+Creates scroll physics that does not let the user scroll.
+

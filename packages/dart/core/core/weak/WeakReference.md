@@ -1,0 +1,79 @@
+---
+title: WeakReference
+slug: WeakReference-class
+---
+
+A weak reference to a Dart object.
+
+A _weak_ reference to the [target] object which may be cleared (set to reference `null` instead) at any time when there is no other way for the program to access the target object.
+
+_Being the target of a weak reference does not keep an object from being garbage collected._
+
+There are no guarantees that a weak reference will ever be cleared even if all references to its target are weak references.
+
+Not all objects are supported as targets for weak references. The [WeakReference] constructor will reject any object that is not supported as an [Expando] key.
+
+Use-cases like caching can benefit from using weak references. Example:
+
+```dart
+/// [CachedComputation] caches the computation result, weakly holding
+/// on to the cache.
+///
+/// If nothing else in the program is holding on the result, and the
+/// garbage collector runs, the cache is purged, freeing the memory.
+///
+/// Until the cache is purged, the computation will not run again on
+/// a subsequent request.
+///
+/// Example use:
+/// ```
+/// final cached = CachedComputation(
+///     () => jsonDecode(someJsonSource) as Object);
+/// print(cached.result); // Executes computation.
+/// print(cached.result); // Most likely uses cache.
+/// ```
+class CachedComputation<R extends Object> {
+  final R Function() computation;
+
+  WeakReference<R>? _cache;
+
+  CachedComputation(this.computation);
+
+  R get result {
+    final cachedResult = _cache?.target;
+    if (cachedResult != null) {
+      return cachedResult;
+    }
+
+    final result = computation();
+
+    // WeakReferences do not support nulls, bools, numbers, and strings.
+    if (result is! bool && result is! num && result is! String) {
+      _cache = WeakReference(result);
+    }
+
+    return result;
+  }
+}
+```
+
+## 构造函数
+
+### new
+
+```dart
+WeakReference(T target)
+```
+
+Creates a [WeakReference] pointing to the given [target].
+
+The [target] must be an object supported as an [Expando] key, which means [target] cannot be a number, a string, a boolean, a record, the `null` value, or certain other types of special objects.
+
+## 实例属性
+
+### target
+no setter
+The current object weakly referenced by this [WeakReference], if any.
+
+The value is either the object supplied in the constructor, or `null` if the weak reference has been cleared.
+

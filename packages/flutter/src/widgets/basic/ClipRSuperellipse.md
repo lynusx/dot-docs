@@ -1,0 +1,56 @@
+---
+title: ClipRSuperellipse
+slug: ClipRSuperellipse-class
+---
+
+A widget that clips its child using a rounded superellipse.
+
+A rounded superellipse is a shape similar to a typical rounded rectangle ([ClipRRect]), but with smoother transitions between the straight sides and the rounded corners. It resembles the `RoundedRectangle` shape in SwiftUI with the `.continuous` corner style. Technically, it is created by replacing the four corners of a superellipse (also known as a Lamé curve) with circular arcs.
+
+By default, [ClipRSuperellipse] uses its own bounds as the base rectangle for the clip, but the size and location of the clip can be customized using a custom [clipper].
+
+See also:
+
+- [CustomClipper], for information about creating custom clips.
+- [ClipRect], for more efficient clips without rounded corners.
+- [ClipRRect], for a typical rounded rectangle, which is created by replacing the four corners of a rectangle with circular arcs.
+- [ClipOval], for an elliptical clip.
+- [ClipPath], for an arbitrarily shaped clip.
+
+## 构造函数
+
+### new
+
+```dart
+const ClipRSuperellipse({
+  Key? key,
+  BorderRadiusGeometry borderRadius = BorderRadius.zero,
+  CustomClipper<RSuperellipse>? clipper,
+  Clip clipBehavior = Clip.antiAlias,
+  Widget? child,
+})
+```
+
+Creates a rounded-superellipse clip.
+
+The [borderRadius] defaults to [BorderRadius.zero], i.e. a rectangle with right-angled corners.
+
+If [clipBehavior] is [Clip.none], no clipping will be applied.
+
+## 实例属性
+
+### borderRadius
+The border radius of the rounded corners.
+
+Values are clamped so that horizontal and vertical radii sums do not exceed width/height.
+
+This value is ignored if [clipper] is non-null.
+
+### clipBehavior
+{@macro flutter.rendering.ClipRectLayer.clipBehavior}
+
+Defaults to [Clip.antiAlias].
+
+### clipper
+If non-null, determines which clip to use.
+

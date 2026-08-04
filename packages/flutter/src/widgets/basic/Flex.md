@@ -1,0 +1,144 @@
+---
+title: Flex
+slug: Flex-class
+---
+
+A widget that displays its children in a one-dimensional array.
+
+The [Flex] widget allows you to control the axis along which the children are placed (horizontal or vertical). This is referred to as the _main axis_. If you know the main axis in advance, then consider using a [Row] (if it's horizontal) or [Column] (if it's vertical) instead, because that will be less verbose.
+
+To cause a child to expand to fill the available space in the [direction] of this widget's main axis, wrap the child in an [Expanded] widget.
+
+The [Flex] widget does not scroll (and in general it is considered an error to have more children in a [Flex] than will fit in the available room). If you have some widgets and want them to be able to scroll if there is insufficient room, consider using a [ListView].
+
+The [Flex] widget does not allow its children to wrap across multiple horizontal or vertical runs. For a widget that allows its children to wrap, consider using the [Wrap] widget instead of [Flex].
+
+If you only have one child, then rather than using [Flex], [Row], or [Column], consider using [Align] or [Center] to position the child.
+
+## Layout algorithm
+
+_This section describes how a [Flex] is rendered by the framework._ _See [BoxConstraints] for an introduction to box layout models._
+
+Layout for a [Flex] proceeds in six steps:
+
+1. Layout each child with a null or zero flex factor (e.g., those that are not [Expanded]) with unbounded main axis constraints and the incoming cross axis constraints. If the [crossAxisAlignment] is [CrossAxisAlignment.stretch], instead use tight cross axis constraints that match the incoming max extent in the cross axis. 2. Divide the remaining main axis space among the children with non-zero flex factors (e.g., those that are [Expanded]) according to their flex factor. For example, a child with a flex factor of 2.0 will receive twice the amount of main axis space as a child with a flex factor of 1.0. 3. Layout each of the remaining children with the same cross axis constraints as in step 1, but instead of using unbounded main axis constraints, use max axis constraints based on the amount of space allocated in step 2. Children with [Flexible.fit] properties that are [FlexFit.tight] are given tight constraints (i.e., forced to fill the allocated space), and children with [Flexible.fit] properties that are [FlexFit.loose] are given loose constraints (i.e., not forced to fill the allocated space). 4. The cross axis extent of the [Flex] is the maximum cross axis extent of the children (which will always satisfy the incoming constraints). 5. The main axis extent of the [Flex] is determined by the [mainAxisSize] property. If the [mainAxisSize] property is [MainAxisSize.max], then the main axis extent of the [Flex] is the max extent of the incoming main axis constraints. If the [mainAxisSize] property is [MainAxisSize.min], then the main axis extent of the [Flex] is the sum of the main axis extents of the children (subject to the incoming constraints). 6. Determine the position for each child according to the [mainAxisAlignment] and the [crossAxisAlignment]. For example, if the [mainAxisAlignment] is [MainAxisAlignment.spaceBetween], any main axis space that has not been allocated to children is divided evenly and placed between the children.
+
+See also:
+
+- [Row], for a version of this widget that is always horizontal.
+- [Column], for a version of this widget that is always vertical.
+- [Expanded], to indicate children that should take all the remaining room.
+- [Flexible], to indicate children that should share the remaining room.
+- [Spacer], a widget that takes up space proportional to its flex value. that may be sized smaller (leaving some remaining room unused).
+- [Wrap], for a widget that allows its children to wrap over multiple _runs_.
+- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+
+## 构造函数
+
+### new
+
+```dart
+const Flex({
+  Key? key,
+  required Axis direction,
+  MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
+  MainAxisSize mainAxisSize = MainAxisSize.max,
+  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
+  TextDirection? textDirection,
+  VerticalDirection verticalDirection = VerticalDirection.down,
+  TextBaseline? textBaseline,
+  Clip clipBehavior = Clip.none,
+  double spacing = 0.0,
+  List<Widget> children,
+})
+```
+
+Creates a flex layout.
+
+The [direction] is required.
+
+If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then [textBaseline] must not be null.
+
+The [textDirection] argument defaults to the ambient [Directionality], if any. If there is no ambient directionality, and a text direction is going to be necessary to decide which direction to lay the children in or to disambiguate `start` or `end` values for the main or cross axis directions, the [textDirection] must not be null.
+
+## 实例属性
+
+### clipBehavior
+{@macro flutter.material.Material.clipBehavior}
+
+Defaults to [Clip.none].
+
+### crossAxisAlignment
+How the children should be placed along the cross axis.
+
+For example, [CrossAxisAlignment.center], the default, centers the children in the cross axis (e.g., horizontally for a [Column]).
+
+When the cross axis is vertical (as for a [Row]) and the children contain text, consider using [CrossAxisAlignment.baseline] instead. This typically produces better visual results if the different children have text with different font metrics, for example because they differ in [TextStyle.fontSize] or other [TextStyle] properties, or because they use different fonts due to being written in different scripts.
+
+### direction
+The direction to use as the main axis.
+
+If you know the axis in advance, then consider using a [Row] (if it's horizontal) or [Column] (if it's vertical) instead of a [Flex], since that will be less verbose. (For [Row] and [Column] this property is fixed to the appropriate axis.)
+
+### mainAxisAlignment
+How the children should be placed along the main axis.
+
+For example, [MainAxisAlignment.start], the default, places the children at the start (i.e., the left for a [Row] or the top for a [Column]) of the main axis.
+
+### mainAxisSize
+How much space should be occupied in the main axis.
+
+After allocating space to children, there might be some remaining free space. This value controls whether to maximize or minimize the amount of free space, subject to the incoming layout constraints.
+
+If some children have a non-zero flex factors (and none have a fit of [FlexFit.loose]), they will expand to consume all the available space and there will be no remaining free space to maximize or minimize, making this value irrelevant to the final layout.
+
+### spacing
+{@macro flutter.rendering.RenderFlex.spacing}
+
+### textBaseline
+If aligning items according to their baseline, which baseline to use.
+
+This must be set if using baseline alignment. There is no default because there is no way for the framework to know the correct baseline _a priori_.
+
+### textDirection
+Determines the order to lay children out horizontally and how to interpret `start` and `end` in the horizontal direction.
+
+Defaults to the ambient [Directionality].
+
+If [textDirection] is [TextDirection.rtl], then the direction in which text flows starts from right to left. Otherwise, if [textDirection] is [TextDirection.ltr], then the direction in which text flows starts from left to right.
+
+If the [direction] is [Axis.horizontal], this controls the order in which the children are positioned (left-to-right or right-to-left), and the meaning of the [mainAxisAlignment] property's [MainAxisAlignment.start] and [MainAxisAlignment.end] values.
+
+If the [direction] is [Axis.horizontal], and either the [mainAxisAlignment] is either [MainAxisAlignment.start] or [MainAxisAlignment.end], or there's more than one child, then the [textDirection] (or the ambient [Directionality]) must not be null.
+
+If the [direction] is [Axis.vertical], this controls the meaning of the [crossAxisAlignment] property's [CrossAxisAlignment.start] and [CrossAxisAlignment.end] values.
+
+If the [direction] is [Axis.vertical], and the [crossAxisAlignment] is either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the [textDirection] (or the ambient [Directionality]) must not be null.
+
+### verticalDirection
+Determines the order to lay children out vertically and how to interpret `start` and `end` in the vertical direction.
+
+Defaults to [VerticalDirection.down].
+
+If the [direction] is [Axis.vertical], this controls which order children are painted in (down or up), the meaning of the [mainAxisAlignment] property's [MainAxisAlignment.start] and [MainAxisAlignment.end] values.
+
+If the [direction] is [Axis.vertical], and either the [mainAxisAlignment] is either [MainAxisAlignment.start] or [MainAxisAlignment.end], or there's more than one child, then the [verticalDirection] must not be null.
+
+If the [direction] is [Axis.horizontal], this controls the meaning of the [crossAxisAlignment] property's [CrossAxisAlignment.start] and [CrossAxisAlignment.end] values.
+
+If the [direction] is [Axis.horizontal], and the [crossAxisAlignment] is either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the [verticalDirection] must not be null.
+
+## 实例方法
+
+### getEffectiveTextDirection
+
+```dart
+TextDirection? getEffectiveTextDirection(BuildContext context)
+```
+
+The value to pass to [RenderFlex.textDirection].
+
+This value is derived from the [textDirection] property and the ambient [Directionality]. The value is null if there is no need to specify the text direction. In practice there's always a need to specify the direction except for vertical flexes (e.g. [Column]s) whose [crossAxisAlignment] is not dependent on the text direction (not `start` or `end`). In particular, a [Row] always needs a text direction because the text direction controls its layout order. (For [Column]s, the layout order is controlled by [verticalDirection], which is always specified as it does not depend on an inherited widget and defaults to [VerticalDirection.down].)
+
+This method exists so that subclasses of [Flex] that create their own render objects that are derived from [RenderFlex] can do so and still use the logic for providing a text direction only when it is necessary.
+

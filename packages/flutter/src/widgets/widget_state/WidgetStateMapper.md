@@ -1,0 +1,25 @@
+---
+title: WidgetStateMapper
+slug: WidgetStateMapper-class
+---
+
+Uses a [WidgetStateMap] to resolve to a single value of type `T` based on the current set of Widget states.
+
+{@macro flutter.widgets.WidgetStateMap}
+
+Classes that extend [WidgetStateMapper] can implement any other interface, but should only be used for fields that document their support for [WidgetStateProperty] objects.
+
+The only exceptions are classes such as [double] that are marked as `base` or `final`, since they can't be implemented—a [double] property can't be set up to also accept [WidgetStateProperty] objects and would need to pick one or the other.
+
+For example, a [WidgetStateColor.fromMap] object can be passed anywhere that accepts either a [Color] or a [WidgetStateProperty] object, but attempting to access a [Color] field (such as [Color.value]) on the mapper object throws a [FlutterError].
+
+## 构造函数
+
+### new
+
+```dart
+const WidgetStateMapper(WidgetStateMap<T> map)
+```
+
+Creates a [WidgetStateProperty] object that can resolve to a value of type [T] using the provided [map].
+

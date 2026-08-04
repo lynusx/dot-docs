@@ -1,0 +1,127 @@
+---
+title: Int32x4List
+slug: Int32x4List-class
+---
+
+A fixed-length list of [Int32x4] numbers that is viewable as a [TypedData].
+
+For long lists, this implementation will be considerably more space- and time-efficient than the default [List] implementation.
+
+## 构造函数
+
+### new
+
+```dart
+Int32x4List(int length)
+```
+
+Creates a [Int32x4List] of the specified length (in elements), all of whose elements are initially zero.
+
+The list is backed by a [ByteBuffer] containing precisely [length] times 16 bytes.
+
+### fromList
+
+```dart
+Int32x4List.fromList(List<Int32x4> elements)
+```
+
+Creates a [Int32x4List] with the same length as the [elements] list and copies over the elements.
+
+The list is backed by a [ByteBuffer] containing precisely `elements.length` times 16 bytes.
+
+### sublistView
+
+```dart
+Int32x4List.sublistView(TypedData data, [int start = 0, int? end])
+```
+
+Creates an [Int32x4List] view on a range of elements of [data].
+
+Creates a view on the range of `data.buffer` which corresponds to the elements of [data] from [start] until [end]. If [data] is a typed data list, like [Uint16List], then the view is on the bytes of the elements with indices from [start] until [end]. If [data] is a [ByteData], it's treated like a list of bytes.
+
+If provided, [start] and [end] must satisfy
+
+0 &le; `start` &le; `end` &le; *elementCount*
+
+where *elementCount* is the number of elements in [data], which is the same as the [List.length] of a typed data list.
+
+If omitted, [start] defaults to zero and [end] to *elementCount*.
+
+The start and end indices of the range of bytes being viewed must be multiples of sixteen.
+
+### view
+
+```dart
+Int32x4List.view(ByteBuffer buffer, [int offsetInBytes = 0, int? length])
+```
+
+Creates a [Int32x4List] _view_ of the specified region in [buffer].
+
+Changes in the [Int32x4List] will be visible in the byte buffer and vice versa. If the [offsetInBytes] index of the region is not specified, it defaults to zero (the first byte in the byte buffer). If the length is not provided, the view extends to the end of the byte buffer.
+
+The [offsetInBytes] and [length] must be non-negative, and [offsetInBytes] + ([length] * [bytesPerElement]) must be less than or equal to the length of [buffer].
+
+The [offsetInBytes] must be a multiple of [bytesPerElement].
+
+Note that when creating a view from a [TypedData] list or byte data, that list or byte data may itself be a view on a larger buffer with a [TypedData.offsetInBytes] greater than zero. Merely doing `Int32x4List.view(other.buffer, 0, count)` may not point to the bytes you intended. Instead you may need to do:
+```dart
+Int32x4List.view(other.buffer, other.offsetInBytes, count)
+```
+Alternatively, use [Int32x4List.sublistView] which includes this computation:
+```dart
+Int32x4List.sublistView(other, 0, count);
+```
+(The third argument is an end index rather than a length, so if you start from a position greater than zero, you need not reduce the count correspondingly).
+
+## 实例方法
+
+### asUnmodifiableView
+
+```dart
+Int32x4List asUnmodifiableView()
+```
+
+A read-only view of this [Int32x4List].
+
+### sublist
+
+```dart
+Int32x4List sublist(int start, [int? end])
+```
+
+Creates a new list containing the elements between [start] and [end].
+
+The new list is an `Int32x4List` containing the elements of this list at positions greater than or equal to [start] and less than [end] in the same order as they occur in this list.
+
+```dart
+var numbers = Int32x4List.fromList([
+  Int32x4(0, 1, 2, 3),
+  Int32x4(1, 2, 3, 4),
+  Int32x4(2, 3, 4, 5),
+  Int32x4(3, 4, 5, 6),
+  Int32x4(4, 5, 6, 7),
+]);
+print(numbers.sublist(1, 2)); // [Int32x4(1, 2, 3, 4)]
+print(numbers.sublist(1, 2).runtimeType); // Int32x4List
+```
+
+If [end] is omitted, it defaults to the [length] of this list.
+
+```dart
+print(numbers.sublist(3)); // [Int32x4(3, 4, 5, 6), Int32x4(4, 5, 6, 7)]
+```
+
+The `start` and `end` positions must satisfy the relations 0 ≤ `start` ≤ `end` ≤ `this.length`. If `end` is equal to `start`, then the returned list is empty.
+
+## 操作符
+
+### +
+
+```dart
+List<Int32x4> operator +(List<Int32x4> other)
+```
+
+The concatenation of this list and [other].
+
+If [other] is also a [Int32x4List], the result is a new [Int32x4List], otherwise the result is a normal growable `List<Int32x4>`.
+

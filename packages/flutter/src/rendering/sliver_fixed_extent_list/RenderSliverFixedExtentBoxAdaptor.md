@@ -1,0 +1,158 @@
+---
+title: RenderSliverFixedExtentBoxAdaptor
+slug: RenderSliverFixedExtentBoxAdaptor-class
+---
+
+A sliver that contains multiple box children that have the explicit extent in the main axis.
+
+[RenderSliverFixedExtentBoxAdaptor] places its children in a linear array along the main axis. Each child is forced to have the returned value of [itemExtentBuilder] when the [itemExtentBuilder] is non-null or the [itemExtent] when [itemExtentBuilder] is null in the main axis and the [SliverConstraints.crossAxisExtent] in the cross axis.
+
+Subclasses should override [itemExtent] or [itemExtentBuilder] to control the size of the children in the main axis. For a concrete subclass with a configurable [itemExtent], see [RenderSliverFixedExtentList] or [RenderSliverVariedExtentList].
+
+[RenderSliverFixedExtentBoxAdaptor] is more efficient than [RenderSliverList] because [RenderSliverFixedExtentBoxAdaptor] does not need to perform layout on its children to obtain their extent in the main axis.
+
+See also:
+
+- [RenderSliverFixedExtentList], which has a configurable [itemExtent].
+- [RenderSliverFillViewport], which determines the [itemExtent] based on [SliverConstraints.viewportMainAxisExtent].
+- [RenderSliverFillRemaining], which determines the [itemExtent] based on [SliverConstraints.remainingPaintExtent].
+- [RenderSliverList], which does not require its children to have the same extent in the main axis.
+
+## 构造函数
+
+### new
+
+```dart
+RenderSliverFixedExtentBoxAdaptor({
+  required RenderSliverBoxChildManager childManager,
+})
+```
+
+Creates a sliver that contains multiple box children that have the same extent in the main axis.
+
+## 实例属性
+
+### itemExtent
+no setter
+The main-axis extent of each item.
+
+If this is non-null, the [itemExtentBuilder] must be null. If this is null, the [itemExtentBuilder] must be non-null.
+
+### itemExtentBuilder
+no setter
+The main-axis extent builder of each item.
+
+If this is non-null, the [itemExtent] must be null. If this is null, the [itemExtent] must be non-null.
+
+### layoutDimensions
+no setter
+The layout dimensions for the sliver.
+
+If the sliver has not been laid out yet, this returns a [SliverLayoutDimensions] based on the current [constraints].
+
+## 实例方法
+
+### computeMaxScrollOffset
+
+```dart
+double computeMaxScrollOffset(
+  SliverConstraints constraints,
+  @Deprecated(
+    'The itemExtent is already available within the scope of this function. '
+    'This feature was deprecated after v3.20.0-7.0.pre.',
+  )
+  double itemExtent,
+)
+```
+
+Called to obtain a precise measure of the total scrollable extents of this object.
+
+Must return the precise total distance from the start of the child with the earliest possible index to the end of the child with the last possible index.
+
+This is used when no child is available for the index corresponding to the current scroll offset, to determine the precise dimensions of the sliver. It must return a precise value. It will not be called if the [childManager] returns an infinite number of children for positive indices.
+
+If [itemExtentBuilder] is null, multiplies the [itemExtent] by the number of children reported by [RenderSliverBoxChildManager.childCount]. If [itemExtentBuilder] is non-null, sum the extents of the first [RenderSliverBoxChildManager.childCount] children.
+
+See also:
+
+- [estimateMaxScrollOffset], which is similar but may provide inaccurate values.
+
+### estimateMaxScrollOffset
+
+```dart
+double estimateMaxScrollOffset(
+  SliverConstraints constraints, {
+  int? firstIndex,
+  int? lastIndex,
+  double? leadingScrollOffset,
+  double? trailingScrollOffset,
+})
+```
+
+Called to estimate the total scrollable extents of this object.
+
+Must return the total distance from the start of the child with the earliest possible index to the end of the child with the last possible index.
+
+By default, defers to [RenderSliverBoxChildManager.estimateMaxScrollOffset].
+
+See also:
+
+- [computeMaxScrollOffset], which is similar but must provide a precise value.
+
+### getMaxChildIndexForScrollOffset
+
+```dart
+int getMaxChildIndexForScrollOffset(
+  double scrollOffset,
+  @Deprecated(
+    'The itemExtent is already available within the scope of this function. '
+    'This feature was deprecated after v3.20.0-7.0.pre.',
+  )
+  double itemExtent,
+)
+```
+
+The maximum child index that is visible at the given scroll offset.
+
+This function uses the returned value of [itemExtentBuilder] or the [itemExtent] to avoid recomputing item size repeatedly during layout.
+
+By default, returns a value consistent with the children being placed in order, without gaps, starting from layout offset zero.
+
+### getMinChildIndexForScrollOffset
+
+```dart
+int getMinChildIndexForScrollOffset(
+  double scrollOffset,
+  @Deprecated(
+    'The itemExtent is already available within the scope of this function. '
+    'This feature was deprecated after v3.20.0-7.0.pre.',
+  )
+  double itemExtent,
+)
+```
+
+The minimum child index that is visible at the given scroll offset.
+
+This function uses the returned value of [itemExtentBuilder] or the [itemExtent] to avoid recomputing item size repeatedly during layout.
+
+By default, returns a value consistent with the children being placed in order, without gaps, starting from layout offset zero.
+
+### indexToLayoutOffset
+
+```dart
+double indexToLayoutOffset(
+  @Deprecated(
+    'The itemExtent is already available within the scope of this function. '
+    'This feature was deprecated after v3.20.0-7.0.pre.',
+  )
+  double itemExtent,
+  int index,
+)
+```
+
+The layout offset for the child with the given index.
+
+This function uses the returned value of [itemExtentBuilder] or the [itemExtent] to avoid recomputing item size repeatedly during layout.
+
+By default, places the children in order, without gaps, starting from layout offset zero.
+
