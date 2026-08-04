@@ -1,0 +1,1 @@
+acos,asin,atan,atan2,cos,e,exp,ln10,ln2,log,log10e,log2e,max,min,pi,pow,sin,sqrt,sqrt1_2,sqrt2,tan,Point,Random,MutableRectangle,Rectangle

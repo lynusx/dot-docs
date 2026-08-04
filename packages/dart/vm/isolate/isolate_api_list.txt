@@ -1,0 +1,1 @@
+Capability,Isolate,IsolateSpawnException,RawReceivePort,ReceivePort,RemoteError,SendPort,TransferableTypedData
