@@ -1,0 +1,38 @@
+调试与对象检查:
+  调试与日志工具:
+    - log
+    - debugger
+    - inspect
+  对象生命周期与可达性:
+    - reachabilityBarrier
+    - CreationLocation
+
+时间线与性能追踪:
+  时间线核心与事件:
+    - Timeline
+    - TimelineTask
+    - Flow
+  时间线配置与扩展:
+    - TimelineRecorder
+    - TimelineStream
+    - TimelineSyncFunction
+
+VM服务扩展与协议:
+  服务扩展注册与处理:
+    - registerExtension
+    - ServiceExtensionResponse
+    - extensionStreamHasListener
+    - ServiceExtensionHandler
+  服务协议信息与事件:
+    - Service
+    - postEvent
+    - ServiceProtocolInfo
+  HTTP性能数据采集:
+    - addHttpClientProfilingData
+    - getHttpClientProfilingData
+
+用户标签与运行时信息:
+  标签与运行时信息:
+    - UserTag
+    - getCurrentTag
+    - NativeRuntime

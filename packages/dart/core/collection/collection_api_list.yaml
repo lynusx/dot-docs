@@ -1,0 +1,43 @@
+键值映射体系:
+  核心实现类型:
+    - HashMap
+    - LinkedHashMap
+    - SplayTreeMap
+  基类与包装类型:
+    - UnmodifiableMapView
+    - MapView
+    - MapBase
+    - MapMixin
+    - UnmodifiableMapBase
+
+去重集合体系:
+  核心实现类型:
+    - HashSet
+    - LinkedHashSet
+    - SplayTreeSet
+  基类与包装类型:
+    - UnmodifiableSetView
+    - SetBase
+    - SetMixin
+
+列表与队列结构:
+  列表基类与包装:
+    - UnmodifiableListView
+    - ListBase
+    - ListMixin
+  队列实现:
+    - Queue
+    - ListQueue
+    - DoubleLinkedQueue
+  链表结构:
+    - LinkedList
+    - LinkedListEntry
+
+可迭代基础设施:
+  迭代基类与混入:
+    - IterableBase
+    - IterableMixin
+  迭代扩展与适配器:
+    - IterableExtensions
+    - NullableIterableExtensions
+    - HasNextIterator

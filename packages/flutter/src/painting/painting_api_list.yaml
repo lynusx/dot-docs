@@ -1,0 +1,175 @@
+几何定位与变换:
+  对齐与方向:
+    对齐类型:
+      - Alignment
+      - AlignmentGeometry
+      - AlignmentDirectional
+      - FractionalOffset
+      - TextAlignVertical
+    轴方向与转换工具:
+      - axisDirectionIsReversed
+      - axisDirectionToAxis
+      - flipAxis
+      - flipAxisDirection
+      - textDirectionToAxisDirection
+      - Axis
+      - AxisDirection
+      - VerticalDirection
+  边距与内边距几何:
+    - EdgeInsets
+    - EdgeInsetsGeometry
+    - EdgeInsetsDirectional
+  矩阵变换与定位工具:
+    - MatrixUtils
+    - positionDependentBox
+    - TransformProperty
+    - debugDescribeTransform
+    - RenderComparison
+边框与形状体系:
+  通用边框基类与样式:
+    边框抽象基类:
+      - ShapeBorder
+      - OutlinedBorder
+      - BoxBorder
+    具体边框实现:
+      - Border
+      - BorderSide
+      - BorderDirectional
+      - paintBorder
+      - BorderStyle
+  圆角与几何形状边框:
+    圆角定义类型:
+      - BorderRadius
+      - BorderRadiusGeometry
+      - BorderRadiusDirectional
+    几何形状边框实现:
+      - RoundedRectangleBorder
+      - CircleBorder
+      - StadiumBorder
+      - OvalBorder
+      - BeveledRectangleBorder
+      - ContinuousRectangleBorder
+      - RoundedSuperellipseBorder
+      - StarBorder
+      - BoxShape
+  线性边框与刻痕形状:
+    - NotchedShape
+    - CircularNotchedRectangle
+    - AutomaticNotchedShape
+    - LinearBorder
+    - LinearBorderEdge
+    - ClipContext
+    - paintZigZag
+盒装饰与绘制:
+  装饰基类与实现:
+    - Decoration
+    - BoxDecoration
+    - ShapeDecoration
+    - BoxShadow
+    - FlutterLogoDecoration
+    - FlutterLogoStyle
+  装饰图片绘制:
+    - DecorationImage
+    - BoxPainter
+    - DecorationImagePainter
+    - paintImage
+    - ImageRepeat
+  盒适配计算:
+    - applyBoxFit
+    - FittedSizes
+    - BoxFit
+颜色与渐变:
+  颜色模型:
+    - ColorSwatch
+    - HSLColor
+    - HSVColor
+    - ColorProperty
+  渐变类型:
+    - Gradient
+    - LinearGradient
+    - RadialGradient
+    - SweepGradient
+    - GradientTransform
+    - GradientRotation
+图片提供者与加载:
+  提供者基类与配置:
+    - ImageProvider
+    - ImageConfiguration
+    - AssetBundleImageProvider
+  具体图片来源实现:
+    - NetworkImage
+    - AssetImage
+    - MemoryImage
+    - FileImage
+    - ExactAssetImage
+    - AssetBundleImageKey
+    - NetworkImageLoadException
+  图片缩放与解码回调:
+    - ResizeImage
+    - ResizeImageKey
+    - DecoderBufferCallback
+    - ImageDecoderCallback
+    - ResizeImagePolicy
+    - WebHtmlElementStrategy
+图片流与缓存:
+  图片流事件与监听:
+    图片流核心类:
+      - ImageStream
+      - ImageStreamCompleter
+      - ImageInfo
+      - MultiFrameImageStreamCompleter
+      - OneFrameImageStreamCompleter
+      - ImageStreamCompleterHandle
+    图片流事件与监听回调:
+      - ImageStreamListener
+      - ImageChunkEvent
+      - ImageChunkListener
+      - ImageErrorListener
+      - ImageListener
+  图片缓存与绑定:
+    - PaintingBinding
+    - imageCache
+    - ImageCache
+    - decodeImageFromList
+    - ImageCacheStatus
+    - ImageSizeInfo
+    - debugFlushLastFrameImageSizeInfo
+  网络请求与着色器预热:
+    网络与预热基类:
+      - ShaderWarmUp
+      - debugNetworkImageHttpClientProvider
+      - HttpClientProvider
+    预热与绘制回调调试:
+      - debugCaptureShaderWarmUpImage
+      - debugCaptureShaderWarmUpPicture
+      - debugOnPaintImage
+      - PaintImageCallback
+      - ShaderWarmUpImageCallback
+      - ShaderWarmUpPictureCallback
+  绘制调试开关:
+    - debugAssertAllPaintingVarsUnset
+    - debugCheckCanResolveTextDirection
+    - debugDisableShadows
+    - debugImageOverheadAllowance
+    - debugInvertOversizedImages
+富文本与文本样式:
+  InlineSpan体系:
+    - InlineSpan
+    - TextSpan
+    - PlaceholderSpan
+    - InlineSpanSemanticsInformation
+    - combineSemanticsInfo
+    - Accumulator
+    - InlineSpanVisitor
+  文本样式与度量:
+    - TextStyle
+    - StrutStyle
+    - TextScaler
+    - lerpFontVariations
+    - kDefaultFontSize
+    - TextOverflow
+    - TextWidthBasis
+  文本绘制与占位:
+    - TextPainter
+    - PlaceholderDimensions
+    - WordBoundary

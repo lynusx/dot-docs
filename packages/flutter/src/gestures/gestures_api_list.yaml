@@ -1,0 +1,246 @@
+手势竞技场与绑定:
+  竞技场核心机制:
+    - GestureArenaManager
+    - GestureArenaEntry
+    - GestureArenaMember
+    - GestureArenaTeam
+    - GestureDisposition
+  绑定与调试诊断:
+    - GestureBinding
+    - SamplingClock
+    - FlutterErrorDetailsForPointerEventDispatcher
+    - debugAssertAllGesturesVarsUnset
+    - debugPrintGestureArenaDiagnostics
+    - debugPrintRecognizerCallbacksTrace
+手势识别器基础设施:
+  识别器抽象基类:
+    - GestureRecognizer
+    - OneSequenceGestureRecognizer
+    - PrimaryPointerGestureRecognizer
+    - EagerGestureRecognizer
+    - GestureRecognizerState
+    - HandleEventCallback
+    - RecognizerCallback
+  识别器行为配置:
+    - DeviceGestureSettings
+    - OffsetPair
+    - AllowedButtonsFilter
+    - DragStartBehavior
+    - MultitouchDragStrategy
+指针事件与命中测试:
+  指针事件类型:
+    生命周期与移动事件:
+      - PointerEvent
+      - PointerDownEvent
+      - PointerMoveEvent
+      - PointerUpEvent
+      - PointerCancelEvent
+      - PointerAddedEvent
+      - PointerRemovedEvent
+    悬浮与进入退出事件:
+      - PointerEnterEvent
+      - PointerExitEvent
+      - PointerHoverEvent
+    缩放平移与滚动事件:
+      - PointerSignalEvent
+      - PointerScrollEvent
+      - PointerScaleEvent
+      - PointerPanZoomStartEvent
+      - PointerPanZoomUpdateEvent
+      - PointerPanZoomEndEvent
+      - PointerScrollInertiaCancelEvent
+  指针路由与事件转换:
+    路由与信号分发:
+      - PointerRouter
+      - PointerSignalResolver
+      - PointerRoute
+      - PointerSignalResolvedCallback
+    事件转换与重采样:
+      - PointerEventConverter
+      - PointerEventResampler
+      - debugPrintMouseHoverEvents
+      - debugPrintResamplingMargin
+      - DevicePixelRatioGetter
+      - RespondPointerEventCallback
+  命中测试体系:
+    - HitTestResult
+    - HitTestEntry
+    - HitTestTarget
+    - HitTestable
+    - NativeHitTestTarget
+    - debugPrintHitTestResults
+    - HitTestDispatcher
+点击与按压手势:
+  单击手势:
+    单击识别器与细节:
+      - TapGestureRecognizer
+      - BaseTapGestureRecognizer
+      - TapDownDetails
+      - TapUpDetails
+      - TapMoveDetails
+    单击回调:
+      - GestureTapCallback
+      - GestureTapCancelCallback
+      - GestureTapDownCallback
+      - GestureTapMoveCallback
+      - GestureTapUpCallback
+  连续与多点点击手势:
+    双击手势:
+      - DoubleTapGestureRecognizer
+      - GestureDoubleTapCallback
+    多点点击手势:
+      - MultiTapGestureRecognizer
+      - GestureMultiTapCallback
+      - GestureMultiTapCancelCallback
+      - GestureMultiTapDownCallback
+      - GestureMultiTapUpCallback
+    连续点击手势:
+      - SerialTapGestureRecognizer
+      - SerialTapCancelDetails
+      - SerialTapDownDetails
+      - SerialTapUpDetails
+      - GestureSerialTapCancelCallback
+      - GestureSerialTapDownCallback
+      - GestureSerialTapUpCallback
+  长按手势:
+    长按识别器与细节:
+      - LongPressGestureRecognizer
+      - LongPressDownDetails
+      - LongPressStartDetails
+      - LongPressMoveUpdateDetails
+      - LongPressEndDetails
+    长按回调:
+      - GestureLongPressCallback
+      - GestureLongPressCancelCallback
+      - GestureLongPressDownCallback
+      - GestureLongPressEndCallback
+      - GestureLongPressMoveUpdateCallback
+      - GestureLongPressStartCallback
+      - GestureLongPressUpCallback
+  压力感应手势:
+    力度识别器与细节:
+      - ForcePressGestureRecognizer
+      - ForcePressDetails
+      - PositionedGestureDetails
+      - GestureForceInterpolation
+    力度回调:
+      - GestureForcePressEndCallback
+      - GestureForcePressPeakCallback
+      - GestureForcePressStartCallback
+      - GestureForcePressUpdateCallback
+拖拽与缩放手势:
+  拖拽手势:
+    拖拽识别器:
+      - DragGestureRecognizer
+      - PanGestureRecognizer
+      - HorizontalDragGestureRecognizer
+      - VerticalDragGestureRecognizer
+    拖拽事件细节:
+      - Drag
+      - DragDownDetails
+      - DragStartDetails
+      - DragUpdateDetails
+      - DragEndDetails
+    拖拽回调与速度构建:
+      - GestureDragCancelCallback
+      - GestureDragDownCallback
+      - GestureDragEndCallback
+      - GestureDragStartCallback
+      - GestureDragUpdateCallback
+      - GestureVelocityTrackerBuilder
+  多点拖拽手势:
+    - MultiDragGestureRecognizer
+    - ImmediateMultiDragGestureRecognizer
+    - DelayedMultiDragGestureRecognizer
+    - HorizontalMultiDragGestureRecognizer
+    - VerticalMultiDragGestureRecognizer
+    - MultiDragPointerState
+    - GestureMultiDragStartCallback
+  缩放手势:
+    缩放识别器与细节:
+      - ScaleGestureRecognizer
+      - ScaleStartDetails
+      - ScaleUpdateDetails
+      - ScaleEndDetails
+    缩放回调与系数:
+      - kDefaultMouseScrollToScaleFactor
+      - kDefaultTrackpadScrollToScaleFactor
+      - GestureScaleEndCallback
+      - GestureScaleStartCallback
+      - GestureScaleUpdateCallback
+点击拖拽组合手势:
+  组合手势识别器:
+    - TapAndDragGestureRecognizer
+    - BaseTapAndDragGestureRecognizer
+    - TapAndHorizontalDragGestureRecognizer
+    - TapAndPanGestureRecognizer
+  组合手势细节:
+    - TapDragDownDetails
+    - TapDragUpDetails
+    - TapDragStartDetails
+    - TapDragUpdateDetails
+    - TapDragEndDetails
+  组合手势回调:
+    - GestureCancelCallback
+    - GestureTapDragDownCallback
+    - GestureTapDragEndCallback
+    - GestureTapDragStartCallback
+    - GestureTapDragUpCallback
+    - GestureTapDragUpdateCallback
+速度追踪与物理计算:
+  速度追踪器:
+    - VelocityTracker
+    - Velocity
+    - VelocityEstimate
+    - IOSScrollViewFlingVelocityTracker
+    - MacOSScrollViewFlingVelocityTracker
+    - kMaxFlingVelocity
+    - kMinFlingVelocity
+  最小二乘拟合:
+    - LeastSquaresSolver
+    - PolynomialFit
+手势阈值与按钮常量:
+  鼠标与触控笔按钮标识:
+    鼠标按钮标识:
+      - kPrimaryButton
+      - kSecondaryButton
+      - kTertiaryButton
+      - kPrimaryMouseButton
+      - kSecondaryMouseButton
+      - kMiddleMouseButton
+      - kBackMouseButton
+      - kForwardMouseButton
+    触控笔与按钮工具:
+      - kPrimaryStylusButton
+      - kSecondaryStylusButton
+      - kStylusContact
+      - kTouchContact
+      - nthMouseButton
+      - nthStylusButton
+      - smallestButton
+      - isSingleButton
+  触控阈值与超时常量:
+    双击与悬浮相关阈值:
+      - kDoubleTapMinTime
+      - kDoubleTapSlop
+      - kDoubleTapTimeout
+      - kDoubleTapTouchSlop
+      - kHoverTapSlop
+      - kHoverTapTimeout
+      - kJumpTapTimeout
+    长按与滑动阈值:
+      - kLongPressTimeout
+      - kPagingTouchSlop
+      - kPanSlop
+      - kPressTimeout
+      - kScaleSlop
+      - kTouchSlop
+      - kWindowTouchSlop
+      - kZoomControlsTimeout
+    精确指针阈值与计算函数:
+      - kPrecisePointerHitSlop
+      - kPrecisePointerPanSlop
+      - kPrecisePointerScaleSlop
+      - computeHitSlop
+      - computePanSlop
+      - computeScaleSlop

@@ -1,0 +1,76 @@
+异步计算与结果:
+  核心类型与工具:
+    - Future
+    - Completer
+    - unawaited
+    - FutureExtensions
+    - FutureOr
+  异常与超时处理:
+    - TimeoutException
+    - ParallelWaitError
+    - DeferredLoadException
+  并行等待记录类型:
+    二至五元组合结果:
+      - FutureRecord2
+      - FutureRecord3
+      - FutureRecord4
+      - FutureRecord5
+    六至九元组合结果:
+      - FutureRecord6
+      - FutureRecord7
+      - FutureRecord8
+      - FutureRecord9
+
+响应式数据流:
+  核心接口与类型:
+    - Stream
+    - StreamSubscription
+    - StreamIterator
+    - StreamConsumer
+    - StreamSink
+    - EventSink
+    - StreamView
+  流转换器:
+    - StreamTransformer
+    - StreamTransformerBase
+  流控制器体系:
+    - StreamController
+    - SynchronousStreamController
+    - MultiStreamController
+    - ControllerCallback
+    - ControllerCancelCallback
+
+定时与微任务调度:
+  定时器与微任务:
+    - Timer
+    - scheduleMicrotask
+    - CreateTimerHandler
+    - CreatePeriodicTimerHandler
+    - ScheduleMicrotaskHandler
+
+执行域与回调机制:
+  执行域核心与入口:
+    - Zone
+    - runZonedGuarded
+    - runZoned
+    - ZoneSpecification
+    - ZoneDelegate
+  回调类型定义:
+    基础回调类型:
+      - ZoneCallback
+      - ZoneUnaryCallback
+      - ZoneBinaryCallback
+    错误与输出处理钩子:
+      - AsyncError
+      - HandleUncaughtErrorHandler
+      - ErrorCallbackHandler
+      - PrintHandler
+    注册与派生钩子:
+      - ForkHandler
+      - RegisterCallbackHandler
+      - RegisterUnaryCallbackHandler
+      - RegisterBinaryCallbackHandler
+    执行调度钩子:
+      - RunHandler
+      - RunUnaryHandler
+      - RunBinaryHandler

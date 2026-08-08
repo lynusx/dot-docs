@@ -1,0 +1,247 @@
+绘图与渲染引擎:
+  场景构建:
+    - SceneBuilder
+    - Scene
+  变换与裁剪图层:
+    - EngineLayer
+    - TransformEngineLayer
+    - OffsetEngineLayer
+    - ClipRectEngineLayer
+    - ClipRRectEngineLayer
+    - ClipRSuperellipseEngineLayer
+    - ClipPathEngineLayer
+  滤镜与合成图层:
+    - BackdropFilterEngineLayer
+    - ColorFilterEngineLayer
+    - ImageFilterEngineLayer
+    - OpacityEngineLayer
+    - ShaderMaskEngineLayer
+  画布绘制核心:
+    - Canvas
+    - Paint
+    - Clip
+    - ClipOp
+    - PaintingStyle
+  路径与几何构造:
+    - Path
+    - PathMetrics
+    - PathMetric
+    - PathMetricIterator
+    - Tangent
+    - PathFillType
+    - PathOperation
+  颜色与色彩空间:
+    - Color
+    - ColorFilter
+    - BlendMode
+    - ColorSpace
+  渐变与着色器:
+    - Gradient
+    - Shader
+    - ImageShader
+    - TileMode
+  片段着色器程序:
+    - FragmentProgram
+    - FragmentShader
+  Uniform数值与矩阵槽:
+    - UniformArray
+    - UniformFloatSlot
+    - UniformMat2Slot
+    - UniformMat3Slot
+    - UniformMat4Slot
+    - UniformType
+  Uniform向量与采样器槽:
+    - UniformVec2Slot
+    - UniformVec3Slot
+    - UniformVec4Slot
+    - ImageSamplerSlot
+  滤镜与阴影效果:
+    - ImageFilter
+    - MaskFilter
+    - Shadow
+    - FilterQuality
+  描边与笔触样式:
+    - Vertices
+    - BlurStyle
+    - PointMode
+    - StrokeCap
+    - StrokeJoin
+    - VertexMode
+  图像资源:
+    - Image
+    - Codec
+    - ImageDescriptor
+    - FrameInfo
+    - ImmutableBuffer
+    - ImageByteFormat
+    - PixelFormat
+  图像事件回调:
+    - ImageDecoderCallback
+    - ImageEventCallback
+    - PictureEventCallback
+  图像解码函数:
+    - decodeImageFromList
+    - decodeImageFromPixels
+    - decodeImageFromPixelsSync
+    - instantiateImageCodec
+    - instantiateImageCodecFromBuffer
+    - instantiateImageCodecWithSize
+  目标图像尺寸与像素格式:
+    - TargetImageSize
+    - TargetImageSizeCallback
+    - TargetPixelFormat
+  图片记录与光栅化:
+    - PictureRecorder
+    - Picture
+    - PictureRasterizationException
+几何图形:
+  坐标与偏移:
+    - Offset
+    - OffsetBase
+  矩形与圆角:
+    - Rect
+    - RRect
+    - Radius
+    - RSuperellipse
+  尺寸与变换:
+    - Size
+    - RSTransform
+  数值插值工具:
+    - clampDouble
+    - lerpDouble
+文本排版:
+  段落核心:
+    - ParagraphBuilder
+    - Paragraph
+    - ParagraphStyle
+    - ParagraphConstraints
+  文本样式:
+    - TextStyle
+    - FontWeight
+    - FontStyle
+    - loadFontFromList
+    - FontFeature
+    - FontVariation
+  文本度量与位置:
+    - TextPosition
+    - TextRange
+    - TextBox
+    - LineMetrics
+    - GlyphInfo
+  文本对齐与方向:
+    - PlaceholderAlignment
+    - TextAffinity
+    - TextAlign
+    - TextBaseline
+    - TextDirection
+  文本装饰与高度行为:
+    - TextDecoration
+    - TextHeightBehavior
+    - kTextHeightNone
+    - TextDecorationStyle
+    - TextLeadingDistribution
+  文本框样式与描边:
+    - StrutStyle
+    - BoxHeightStyle
+    - BoxWidthStyle
+平台窗口与视图:
+  平台调度器与视图:
+    - PlatformDispatcher
+    - FlutterView
+    - Display
+    - SingletonFlutterWindow
+    - window
+  应用生命周期与退出:
+    - AppExitResponse
+    - AppExitType
+    - AppLifecycleState
+    - DartPerformanceMode
+  显示特性与屏幕:
+    - DisplayFeature
+    - DisplayCornerRadii
+    - DisplayFeatureState
+    - DisplayFeatureType
+  视图约束与聚焦:
+    - ViewConstraints
+    - ViewFocusEvent
+    - ViewFocusChangeCallback
+    - ViewFocusDirection
+    - ViewFocusState
+  帧回调与时间统计:
+    - FrameTiming
+    - FrameData
+    - FrameCallback
+    - TimingsCallback
+    - FramePhase
+  平台消息通道:
+    - ErrorCallback
+    - PlatformMessageCallback
+    - PlatformMessageResponseCallback
+    - VoidCallback
+  命中测试:
+    - HitTestRequest
+    - HitTestResponse
+    - HitTestCallback
+  系统主题色与区域:
+    - Locale
+    - SystemColorPalette
+    - SystemColor
+    - Brightness
+  窗口内边距与平台线程:
+    - ViewPadding
+    - WindowPadding
+    - isRunningOnPlatformThread
+    - runOnPlatformThread
+输入事件与指针:
+  指针事件核心数据:
+    - PointerData
+    - PointerDataPacket
+    - GestureSettings
+    - PointerChange
+  指针设备类型与回调:
+    - PointerDataPacketCallback
+    - PointerDataRespondCallback
+    - PointerDeviceKind
+    - PointerSignalKind
+  键盘事件数据:
+    - KeyData
+    - KeyDataCallback
+    - KeyEventDeviceType
+    - KeyEventType
+无障碍与语义:
+  语义更新构建:
+    - SemanticsUpdateBuilder
+    - SemanticsUpdate
+    - AccessibilityFeatures
+  语义动作与事件:
+    - SemanticsActionEvent
+    - SemanticsActionEventCallback
+    - SemanticsAction
+  语义标志与角色:
+    - SemanticsFlags
+    - SemanticsFlag
+    - SemanticsHitTestBehavior
+    - SemanticsInputType
+    - SemanticsRole
+  语义状态与校验:
+    - CheckedState
+    - SemanticsValidationResult
+    - Tristate
+  字符串标注属性:
+    - StringAttribute
+    - LocaleStringAttribute
+    - SpellOutStringAttribute
+隔离区插件与通道基础设施:
+  平台消息通道缓冲:
+    - ChannelBuffers
+    - channelBuffers
+    - keepToString
+    - ChannelCallback
+    - DrainChannelCallback
+  隔离区与插件注册:
+    - IsolateNameServer
+    - RootIsolateToken
+    - DartPluginRegistrant
+  回调句柄与插件工具:
+    - PluginUtilities
+    - CallbackHandle

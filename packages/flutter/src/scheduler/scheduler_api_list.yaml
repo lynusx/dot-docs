@@ -1,0 +1,29 @@
+调度绑定与帧回调:
+  调度绑定与阶段:
+    - SchedulerBinding
+    - FrameCallback
+    - SchedulerPhase
+    - TaskCallback
+  调度策略与优先级:
+    - defaultSchedulingStrategy
+    - Priority
+    - PerformanceModeRequestHandle
+    - SchedulingStrategy
+调试开关与时间控制:
+  调试打印与断言:
+    - debugAssertAllSchedulerVarsUnset
+    - debugPrintBeginFrameBanner
+    - debugPrintEndFrameBanner
+    - debugPrintScheduleFrameStacks
+    - debugTracePostFrameCallbacks
+  时间缩放与服务扩展:
+    - timeDilation
+    - SchedulerServiceExtensions
+Ticker心跳机制:
+  心跳控制器与提供者:
+    - Ticker
+    - TickerProvider
+  心跳回调与状态:
+    - TickerFuture
+    - TickerCanceled
+    - TickerCallback

@@ -1,0 +1,68 @@
+文本编码转换:
+  ASCII编解码:
+    - ascii
+    - AsciiCodec
+    - AsciiDecoder
+    - AsciiEncoder
+  Latin1编解码:
+    - latin1
+    - Latin1Codec
+    - Latin1Decoder
+    - Latin1Encoder
+  UTF8编解码:
+    - utf8
+    - Utf8Codec
+    - Utf8Decoder
+    - Utf8Encoder
+
+Base64编解码:
+  编解码器与门面:
+    - base64
+    - base64Url
+    - Base64Codec
+    - Base64Decoder
+    - Base64Encoder
+  便捷编解码函数:
+    - base64Encode
+    - base64Decode
+    - base64UrlEncode
+
+JSON编解码:
+  核心编解码器:
+    - jsonDecode
+    - jsonEncode
+    - json
+    - JsonCodec
+    - JsonDecoder
+    - JsonEncoder
+  特殊编码与异常:
+    - JsonUnsupportedObjectError
+    - JsonCyclicError
+    - JsonUtf8Encoder
+
+HTML转义:
+  转义器与模式:
+    - htmlEscape
+    - HtmlEscape
+    - HtmlEscapeMode
+
+编解码框架与基础设施:
+  通用编解码抽象:
+    - Codec
+    - Converter
+    - Encoding
+  文本处理工具:
+    - LineSplitter
+    - unicodeReplacementCharacterRune
+    - unicodeBomCharacterRune
+
+转换接收器体系:
+  字节接收器:
+    - ByteConversionSink
+    - ChunkedConversionSink
+    - ByteConversionSinkBase
+  字符串接收器:
+    - StringConversionSink
+    - ClosableStringSink
+    - StringConversionSinkMixin
+    - StringConversionSinkBase

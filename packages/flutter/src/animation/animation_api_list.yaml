@@ -1,0 +1,71 @@
+动画核心与控制器:
+  控制器与基础类型:
+    - AnimationController
+    - Animation
+    - AnimationStyle
+    - AnimationBehavior
+    - AnimationStatus
+    - AnimationStatusListener
+  监听混入机制:
+    - AnimationWithParentMixin
+    - AnimationLocalListenersMixin
+    - AnimationLocalStatusListenersMixin
+    - AnimationEagerListenerMixin
+    - AnimationLazyListenerMixin
+动画包装与合成:
+  动画代理与转换:
+    - CurvedAnimation
+    - ProxyAnimation
+    - ReverseAnimation
+    - TrainHoppingAnimation
+  多动画合成计算:
+    - CompoundAnimation
+    - AnimationMax
+    - AnimationMean
+    - AnimationMin
+    - ValueListenableTransformer
+  静态常量动画:
+    - AlwaysStoppedAnimation
+    - kAlwaysCompleteAnimation
+    - kAlwaysDismissedAnimation
+曲线体系:
+  曲线入口与基类:
+    - Curves
+    - Curve
+    - ParametricCurve
+  标准曲线函数:
+    - Cubic
+    - Interval
+    - Threshold
+    - SawTooth
+    - FlippedCurve
+    - Split
+    - ThreePointCubic
+  弹性曲线族:
+    - ElasticInCurve
+    - ElasticInOutCurve
+    - ElasticOutCurve
+  二维曲线与样条:
+    - CatmullRomCurve
+    - Curve2D
+    - CatmullRomSpline
+    - Curve2DSample
+补间与插值:
+  补间基类与入口:
+    - Tween
+    - Animatable
+    - AnimatableCallback
+  数值与几何补间:
+    - ColorTween
+    - RectTween
+    - SizeTween
+    - IntTween
+    - StepTween
+    - ConstantTween
+  曲线与反转补间:
+    - CurveTween
+    - ReverseTween
+  补间序列:
+    - TweenSequence
+    - TweenSequenceItem
+    - FlippedTweenSequence

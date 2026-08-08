@@ -1,0 +1,39 @@
+三角函数体系:
+  基础三角函数:
+    - sin
+    - cos
+    - tan
+  反三角函数:
+    - asin
+    - acos
+    - atan
+    - atan2
+指数对数与开方运算:
+  指数对数与开方函数:
+    - pow
+    - sqrt
+    - log
+    - exp
+数学常量:
+  常用数学常量:
+    基础常量:
+      - pi
+      - e
+    对数换算常量:
+      - ln2
+      - ln10
+      - log2e
+      - log10e
+    平方根常量:
+      - sqrt2
+      - sqrt1_2
+数值比较与随机数:
+  极值与随机数生成:
+    - Random
+    - max
+    - min
+几何图形:
+  点与矩形类型:
+    - Point
+    - Rectangle
+    - MutableRectangle

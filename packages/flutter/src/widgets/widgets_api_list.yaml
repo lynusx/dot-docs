@@ -1,0 +1,1177 @@
+框架核心与元素树:
+  核心抽象-Widget与Element基类:
+    - Widget
+    - Element
+    - BuildContext
+    - State
+  核心抽象-具体Widget与Element类型:
+    - StatefulWidget
+    - StatelessWidget
+    - RenderObjectWidget
+    - ComponentElement
+    - StatefulElement
+    - StatelessElement
+    - RenderObjectElement
+  构建管理:
+    - BuildOwner
+    - StateSetter
+    - BuildScope
+  构建器类型与错误组件:
+    - ErrorWidget
+    - ErrorWidgetBuilder
+    - IndexedWidgetBuilder
+    - NullableIndexedWidgetBuilder
+    - TransitionBuilder
+    - WidgetBuilder
+  RenderObject子类元素:
+    - SingleChildRenderObjectWidget
+    - MultiChildRenderObjectWidget
+    - LeafRenderObjectWidget
+    - SingleChildRenderObjectElement
+    - MultiChildRenderObjectElement
+    - LeafRenderObjectElement
+  RenderObject根节点桥接:
+    - RenderObjectToWidgetAdapter
+    - RenderObjectToWidgetElement
+    - RenderTreeRootElement
+    - RootElementMixin
+    - RootRenderObjectElement
+  Proxy与ParentData元素:
+    - ParentDataWidget
+    - ParentDataElement
+    - ProxyWidget
+    - ProxyElement
+  InheritedWidget与作用域数据:
+    - InheritedWidget
+    - InheritedElement
+    - InheritedModel
+    - InheritedModelElement
+    - InheritedNotifier
+    - LookupBoundary
+  Key体系:
+    - GlobalKey
+    - GlobalObjectKey
+    - LabeledGlobalKey
+    - ObjectKey
+    - UniqueWidget
+    - IndexedSlot
+  应用启动入口:
+    - runApp
+    - WidgetsFlutterBinding
+    - runWidget
+    - debugDumpApp
+  绑定与根节点:
+    - WidgetsBinding
+    - WidgetsBindingObserver
+    - RootWidget
+    - RootElement
+  通知系统:
+    - NotificationListener
+    - Notification
+    - SizeChangedLayoutNotifier
+    - LayoutChangedNotification
+    - SizeChangedLayoutNotification
+    - NotificationListenerCallback
+  调试断言检查:
+    - debugAssertAllWidgetVarsUnset
+    - debugCheckHasDirectionality
+    - debugCheckHasMediaQuery
+    - debugCheckHasOverlay
+    - debugCheckHasTable
+    - debugCheckHasWidgetsLocalizations
+  调试打印与追踪:
+    - debugPrintBuildScope
+    - debugPrintGlobalKeyedWidgetLifecycle
+    - debugPrintRebuildDirtyWidgets
+    - debugPrintScheduleBuildForStacks
+    - debugEnhanceBuildTimelineArguments
+    - debugOnRebuildDirtyWidget
+    - RebuildDirtyWidgetCallback
+  调试标记与统计:
+    - debugChildrenHaveDuplicateKeys
+    - debugItemsHaveDuplicateKeys
+    - debugHighlightDeprecatedWidgets
+    - debugProfileBuildsEnabled
+    - debugProfileBuildsEnabledUserWidgets
+    - debugWidgetBuilderValue
+  元素访问器与调试标识:
+    - NotifiableElementMixin
+    - DebugCreator
+    - ElementVisitor
+    - ConditionalElementVisitor
+  构建辅助小组件:
+    - Builder
+    - StatefulBuilder
+    - KeyedSubtree
+    - StatefulWidgetBuilder
+  元数据与作用域上下文:
+    - AnnotatedRegion
+    - DisposableBuildContext
+    - MetaData
+  插槽化渲染对象:
+    - SlottedMultiChildRenderObjectWidget
+    - SlottedContainerRenderObjectMixin
+    - SlottedMultiChildRenderObjectWidgetMixin
+    - SlottedRenderObjectElement
+手势与指针交互:
+  手势检测器与反馈:
+    - GestureDetector
+    - Feedback
+    - RawGestureDetector
+    - SemanticsGestureDelegate
+    - RawGestureDetectorState
+  手势识别器工厂:
+    - GestureRecognizerFactoryWithHandlers
+    - GestureRecognizerFactory
+    - GestureRecognizerFactoryConstructor
+    - GestureRecognizerFactoryInitializer
+  指针事件穿透与监听:
+    - Listener
+    - MouseRegion
+    - IgnorePointer
+    - AbsorbPointer
+  拖放目标核心:
+    - DragTarget
+    - DragTargetDetails
+    - DragTargetBuilder
+  拖放接受回调:
+    - DragTargetAccept
+    - DragTargetAcceptWithDetails
+    - DragTargetWillAccept
+    - DragTargetWillAcceptWithDetails
+  拖放过程回调:
+    - DragTargetLeave
+    - DragTargetMove
+    - DragEndCallback
+    - DragUpdateCallback
+  可拖拽组件:
+    - Draggable
+    - LongPressDraggable
+    - DraggableDetails
+    - childDragAnchorStrategy
+    - pointerDragAnchorStrategy
+    - DragAnchorStrategy
+    - DraggableCanceledCallback
+  拖拽边界:
+    - DragBoundary
+    - DragBoundaryDelegate
+  可拖拽滚动面板:
+    - DraggableScrollableSheet
+    - DraggableScrollableController
+    - DraggableScrollableActuator
+    - DraggableScrollableNotification
+    - ScrollableWidgetBuilder
+  点击区域核心:
+    - TapRegion
+    - TapRegionSurface
+    - TapRegionRegistry
+    - TextFieldTapRegion
+  点击区域回调与渲染:
+    - RenderTapRegion
+    - RenderTapRegionSurface
+    - TapRegionCallback
+    - TapRegionUpCallback
+  交互式缩放平移:
+    - InteractiveViewer
+    - TransformationController
+    - InteractiveViewerWidgetBuilder
+    - PanAxis
+  可滑动关闭组件:
+    - Dismissible
+    - DismissUpdateDetails
+    - ConfirmDismissCallback
+    - DismissDirection
+    - DismissDirectionCallback
+    - DismissUpdateCallback
+焦点动作与快捷键:
+  Actions容器与调度:
+    - Actions
+    - ActionDispatcher
+    - ActionListener
+    - ActionListenerCallback
+  Action基类与实现:
+    - Action
+    - CallbackAction
+    - ContextAction
+    - FocusableActionDetector
+  激活与选择意图:
+    - ActivateAction
+    - ActivateIntent
+    - ButtonActivateIntent
+    - SelectAction
+    - SelectIntent
+  通用意图基类与解除:
+    - Intent
+    - DismissAction
+    - DismissIntent
+  空操作意图:
+    - DoNothingAction
+    - DoNothingIntent
+    - DoNothingAndStopPropagationIntent
+  回调与优先级动作:
+    - VoidCallbackAction
+    - VoidCallbackIntent
+    - PrioritizedAction
+    - PrioritizedIntents
+    - OnInvokeCallback
+  焦点节点与管理器:
+    - FocusNode
+    - FocusManager
+    - FocusScopeNode
+    - primaryFocus
+    - FocusAttachment
+  焦点组件:
+    - Focus
+    - FocusScope
+    - ExcludeFocus
+  焦点高亮策略:
+    - FocusHighlightMode
+    - FocusHighlightStrategy
+    - UnfocusDisposition
+  焦点按键事件处理:
+    - combineKeyEventResults
+    - FocusOnKeyCallback
+    - FocusOnKeyEventCallback
+    - KeyEventResult
+    - OnKeyEventCallback
+  焦点调试工具:
+    - debugDescribeFocusTree
+    - debugDumpFocusTree
+    - debugFocusChanges
+    - debugPaintFocusBoxes
+  方向焦点遍历:
+    - DirectionalFocusAction
+    - DirectionalFocusIntent
+    - DirectionalFocusTraversalPolicyMixin
+    - TraversalDirection
+  焦点遍历策略:
+    - FocusTraversalGroup
+    - FocusTraversalPolicy
+    - WidgetOrderTraversalPolicy
+    - ReadingOrderTraversalPolicy
+    - OrderedTraversalPolicy
+    - TraversalEdgeBehavior
+  焦点顺序与排除:
+    - FocusOrder
+    - FocusTraversalOrder
+    - ExcludeFocusTraversal
+    - LexicalFocusOrder
+    - NumericFocusOrder
+  焦点导航动作:
+    - NextFocusAction
+    - NextFocusIntent
+    - PreviousFocusAction
+    - PreviousFocusIntent
+    - RequestFocusAction
+    - RequestFocusIntent
+    - TraversalRequestFocusCallback
+  快捷键映射:
+    - Shortcuts
+    - CallbackShortcuts
+    - ShortcutManager
+    - ShortcutMapProperty
+  快捷键激活器:
+    - SingleActivator
+    - ShortcutActivator
+    - CharacterActivator
+    - LogicalKeySet
+    - KeySet
+    - LockState
+  快捷键注册表:
+    - ShortcutRegistry
+    - ShortcutRegistrar
+    - ShortcutRegistryEntry
+动画与过渡:
+  隐式动画基础:
+    - ImplicitlyAnimatedWidget
+    - ImplicitlyAnimatedWidgetState
+    - AnimatedWidgetBaseState
+    - TweenConstructor
+    - TweenVisitor
+  隐式动画组件-变换类:
+    - AnimatedAlign
+    - AnimatedPositioned
+    - AnimatedPositionedDirectional
+    - AnimatedRotation
+    - AnimatedScale
+    - AnimatedSlide
+    - AnimatedSize
+  隐式动画组件-样式类:
+    - AnimatedContainer
+    - AnimatedDefaultTextStyle
+    - AnimatedFractionallySizedBox
+    - AnimatedOpacity
+    - AnimatedPadding
+    - AnimatedPhysicalModel
+    - SliverAnimatedOpacity
+  几何形状补间:
+    - BorderRadiusTween
+    - BorderTween
+    - BoxConstraintsTween
+    - EdgeInsetsGeometryTween
+    - EdgeInsetsTween
+    - Matrix4Tween
+  装饰与文本补间:
+    - DecorationTween
+    - TextStyleTween
+  几何位置过渡:
+    - AlignTransition
+    - PositionedTransition
+    - RelativePositionedTransition
+    - RotationTransition
+    - ScaleTransition
+    - SizeTransition
+    - SlideTransition
+  样式与合成过渡:
+    - DecoratedBoxTransition
+    - DefaultTextStyleTransition
+    - FadeTransition
+    - MatrixTransition
+    - SliverFadeTransition
+  过渡辅助类:
+    - DualTransitionBuilder
+    - DelegatedTransitionBuilder
+    - RelativeRectTween
+    - AnimatedTransitionBuilder
+    - TransformCallback
+  通用动画构建器:
+    - AnimatedBuilder
+    - TweenAnimationBuilder
+    - AnimatedWidget
+    - ListenableBuilder
+  值监听构建器与重复动画:
+    - ValueListenableBuilder
+    - ValueWidgetBuilder
+    - RepeatingAnimationBuilder
+    - RepeatMode
+  Ticker提供者:
+    - SingleTickerProviderStateMixin
+    - TickerProviderStateMixin
+    - TickerMode
+    - TickerModeData
+  交叉淡入淡出:
+    - AnimatedCrossFade
+    - AnimatedCrossFadeBuilder
+    - CrossFadeState
+  动画切换器:
+    - AnimatedSwitcher
+    - AnimatedSwitcherLayoutBuilder
+    - AnimatedSwitcherTransitionBuilder
+  动画列表:
+    - AnimatedList
+    - AnimatedListState
+    - SliverAnimatedList
+    - SliverAnimatedListState
+  动画网格与项目构建器:
+    - AnimatedGrid
+    - AnimatedGridState
+    - SliverAnimatedGrid
+    - SliverAnimatedGridState
+    - AnimatedItemBuilder
+    - AnimatedRemovedItemBuilder
+  Hero转场:
+    - Hero
+    - HeroController
+    - HeroMode
+    - HeroFlightShuttleBuilder
+    - HeroPlaceholderBuilder
+    - CreateRectTween
+    - HeroFlightDirection
+  快照与重绘优化:
+    - SnapshotWidget
+    - SnapshotController
+    - SnapshotPainter
+    - SnapshotMode
+  可展开组件:
+    - Expansible
+    - ExpansibleController
+    - ExpansibleBuilder
+    - ExpansibleComponentBuilder
+布局与绘制基础组件:
+  弹性布局核心:
+    - Row
+    - Column
+    - Flex
+    - Flexible
+    - Expanded
+  流式与列表布局:
+    - Wrap
+    - ListBody
+    - getAxisDirectionFromAxisReverseAndDirectionality
+  层叠与定位布局:
+    - Stack
+    - Positioned
+    - PositionedDirectional
+    - IndexedStack
+    - OverflowBox
+    - SizedOverflowBox
+  对齐组件:
+    - Align
+    - Center
+  尺寸约束组件:
+    - ConstrainedBox
+    - AspectRatio
+    - FractionallySizedBox
+    - LimitedBox
+    - UnconstrainedBox
+    - ConstraintsTransformBox
+    - kMinInteractiveDimension
+  固有尺寸与基线:
+    - IntrinsicHeight
+    - IntrinsicWidth
+    - Baseline
+    - IgnoreBaseline
+  内边距与容器:
+    - Container
+    - Padding
+    - SizedBox
+    - DecoratedBox
+    - ColoredBox
+  变换与缩放适配:
+    - Transform
+    - FittedBox
+    - RotatedBox
+    - FractionalTranslation
+  裁剪组件:
+    - ClipRRect
+    - ClipRect
+    - ClipOval
+    - ClipPath
+    - ClipRSuperellipse
+  视觉效果滤镜:
+    - Opacity
+    - BackdropFilter
+    - BackdropGroup
+    - ShaderMask
+    - ColorFiltered
+    - ImageFiltered
+  物理材质效果:
+    - RepaintBoundary
+    - PhysicalModel
+    - PhysicalShape
+  自定义布局与绘制:
+    - CustomPaint
+    - Flow
+    - CustomMultiChildLayout
+    - LayoutId
+    - CustomSingleChildLayout
+    - WidgetToRenderBoxAdapter
+  组合变换定位:
+    - CompositedTransformTarget
+    - CompositedTransformFollower
+  文本与图像基础渲染:
+    - RichText
+    - RawImage
+  语义包装组件:
+    - Semantics
+    - ExcludeSemantics
+    - MergeSemantics
+    - BlockSemantics
+    - IndexedSemantics
+    - SliverSemantics
+  文本方向与资源作用域:
+    - Directionality
+    - DefaultAssetBundle
+  Sliver布局适配:
+    - SliverPadding
+    - SliverToBoxAdapter
+    - DecoratedSliver
+    - SliverVisibility
+  表格布局:
+    - Table
+    - TableCell
+    - TableRow
+  显示隐藏切换:
+    - Visibility
+    - Offstage
+  占位与间距:
+    - Placeholder
+    - Spacer
+    - GridPaper
+  溢出栏与首选尺寸:
+    - OverflowBar
+    - PreferredSize
+    - PreferredSizeWidget
+    - BottomNavigationBarItem
+    - OverflowBarAlignment
+  横幅装饰:
+    - Banner
+    - CheckedModeBanner
+    - BannerPainter
+    - BannerLocation
+滚动与视口体系:
+  可滚动组件核心:
+    - Scrollable
+    - ScrollableDetails
+    - ScrollableState
+    - DiagonalDragBehavior
+  二维可滚动组件:
+    - TwoDimensionalScrollable
+    - EdgeDraggingAutoScroller
+    - TwoDimensionalScrollableState
+    - TwoDimensionalViewportBuilder
+    - ViewportBuilder
+  滚动动作与增量:
+    - ScrollAction
+    - ScrollIntent
+    - ScrollIncrementDetails
+    - ScrollIncrementCalculator
+    - ScrollIncrementType
+  滚动视图容器:
+    - ListView
+    - GridView
+    - CustomScrollView
+    - ScrollView
+    - BoxScrollView
+    - ScrollViewKeyboardDismissBehavior
+  滚动控制器:
+    - ScrollController
+    - PrimaryScrollController
+    - TrackingScrollController
+    - ScrollControllerCallback
+  滚动行为与配置:
+    - ScrollBehavior
+    - ScrollConfiguration
+    - ScrollContext
+    - AndroidOverscrollIndicator
+  滚动物理效果:
+    - ScrollPhysics
+    - BouncingScrollPhysics
+    - ClampingScrollPhysics
+    - AlwaysScrollableScrollPhysics
+    - NeverScrollableScrollPhysics
+    - RangeMaintainingScrollPhysics
+    - ScrollDecelerationRate
+  滚动位置与模拟:
+    - ScrollPosition
+    - ScrollPositionWithSingleContext
+    - ScrollMetricsNotification
+    - BouncingScrollSimulation
+    - ClampingScrollSimulation
+    - ScrollPositionAlignmentPolicy
+  滚动度量:
+    - ScrollMetrics
+    - FixedScrollMetrics
+  滚动活动基类与代理:
+    - ScrollActivity
+    - ScrollActivityDelegate
+    - ScrollDragController
+    - ScrollHoldController
+  滚动活动具体实现:
+    - BallisticScrollActivity
+    - DragScrollActivity
+    - DrivenScrollActivity
+    - HoldScrollActivity
+    - IdleScrollActivity
+  滚动生命周期通知:
+    - ScrollNotification
+    - ScrollStartNotification
+    - ScrollUpdateNotification
+    - ScrollEndNotification
+  滚动特殊通知与谓词:
+    - OverscrollNotification
+    - UserScrollNotification
+    - defaultScrollNotificationPredicate
+    - ScrollNotificationPredicate
+  滚动通知观察者:
+    - ScrollNotificationObserver
+    - ViewportElementMixin
+    - ViewportNotificationMixin
+    - ScrollNotificationObserverState
+    - ScrollNotificationCallback
+  滚动条:
+    - RawScrollbar
+    - ScrollbarPainter
+    - RawScrollbarState
+    - ScrollbarOrientation
+  越界指示器:
+    - GlowingOverscrollIndicator
+    - StretchingOverscrollIndicator
+    - OverscrollIndicatorNotification
+  Sliver子项代理:
+    - SliverChildBuilderDelegate
+    - SliverChildDelegate
+    - SliverChildListDelegate
+    - ChildIndexGetter
+    - SemanticIndexCallback
+  二维Sliver子项代理:
+    - TwoDimensionalChildBuilderDelegate
+    - TwoDimensionalChildDelegate
+    - TwoDimensionalChildListDelegate
+  Sliver列表与网格:
+    - SliverList
+    - SliverGrid
+    - SliverFixedExtentList
+    - SliverVariedExtentList
+    - SliverPrototypeExtentList
+  Sliver容器适配:
+    - SliverMultiBoxAdaptorWidget
+    - SliverWithKeepAliveWidget
+    - SliverMultiBoxAdaptorElement
+  Sliver填充视口:
+    - SliverFillRemaining
+    - SliverFillViewport
+  Sliver交互与可见性:
+    - SliverOpacity
+    - SliverOffstage
+    - SliverIgnorePointer
+    - SliverEnsureSemantics
+  Sliver交叉轴布局:
+    - SliverCrossAxisGroup
+    - SliverMainAxisGroup
+    - SliverCrossAxisExpanded
+    - SliverConstrainedCrossAxis
+  Sliver固定头部与折叠:
+    - SliverPersistentHeader
+    - SliverPersistentHeaderDelegate
+    - PinnedHeaderSliver
+    - SliverFloatingHeader
+    - SliverResizingHeader
+    - FloatingHeaderSnapMode
+  Sliver布局构建器:
+    - SliverLayoutBuilder
+    - SliverLayoutWidgetBuilder
+  树形Sliver:
+    - TreeSliver
+    - TreeSliverController
+    - TreeSliverNode
+    - TreeSliverStateMixin
+    - TreeSliverNodeBuilder
+    - TreeSliverNodeCallback
+    - TreeSliverRowExtentBuilder
+  嵌套滚动视图:
+    - NestedScrollView
+    - NestedScrollViewViewport
+    - RenderNestedScrollViewViewport
+    - NestedScrollViewState
+    - NestedScrollViewHeaderSliversBuilder
+  Sliver重叠处理:
+    - SliverOverlapAbsorber
+    - SliverOverlapInjector
+    - SliverOverlapAbsorberHandle
+    - RenderSliverOverlapAbsorber
+    - RenderSliverOverlapInjector
+  滚轮视图核心:
+    - ListWheelScrollView
+    - ListWheelViewport
+    - ListWheelElement
+    - ChangeReportingBehavior
+  滚轮子项代理:
+    - ListWheelChildBuilderDelegate
+    - ListWheelChildDelegate
+    - ListWheelChildListDelegate
+    - ListWheelChildLoopingListDelegate
+  滚轮固定范围控制:
+    - FixedExtentScrollController
+    - FixedExtentScrollPhysics
+    - FixedExtentMetrics
+  分页视图:
+    - PageView
+    - PageController
+    - PageScrollPhysics
+    - PageMetrics
+  二维滚动视图:
+    - TwoDimensionalScrollView
+    - TwoDimensionalViewport
+    - TwoDimensionalChildManager
+    - ChildVicinity
+    - RenderTwoDimensionalViewport
+    - TwoDimensionalViewportParentData
+    - TwoDimensionalIndexedWidgetBuilder
+  视口与视图:
+    - Viewport
+    - View
+    - ShrinkWrappingViewport
+    - RawView
+    - ViewAnchor
+    - ViewCollection
+  安全区域:
+    - SafeArea
+    - SliverSafeArea
+  页面存储:
+    - PageStorage
+    - PageStorageBucket
+    - PageStorageKey
+  保活机制:
+    - KeepAlive
+    - AutomaticKeepAlive
+    - AutomaticKeepAliveClientMixin
+    - KeepAliveHandle
+    - KeepAliveNotification
+  单子滚动视图:
+    - SingleChildScrollView
+    - ScrollAwareImageProvider
+  可重排序列表容器:
+    - ReorderableList
+    - ReorderableListState
+    - SliverReorderableList
+    - SliverReorderableListState
+  可重排序拖拽交互:
+    - ReorderableDragStartListener
+    - ReorderableDelayedDragStartListener
+    - ReorderItemProxyDecorator
+    - ReorderCallback
+    - ReorderDragBoundaryProvider
+导航路由与弹出层:
+  Navigator核心:
+    - Navigator
+    - NavigatorObserver
+    - NavigationToolbar
+    - NavigationNotification
+    - HeroControllerScope
+    - NavigatorState
+    - NavigatorFinderCallback
+  路由基类:
+    - Route
+    - Page
+    - RouteSettings
+    - PopEntry
+    - RouteTransitionRecord
+  路由工厂与谓词:
+    - RouteCompletionCallback
+    - RouteFactory
+    - RouteListFactory
+    - RoutePredicate
+  路由弹出回调:
+    - DidRemovePageCallback
+    - PopInvokedWithResultCallback
+    - PopPageCallback
+    - PopResultCallback
+    - WillPopCallback
+  过渡代理与展示回调:
+    - TransitionDelegate
+    - DefaultTransitionDelegate
+    - RoutePresentationCallback
+    - RoutePageBuilder
+    - RoutePopDisposition
+  可恢复路由:
+    - RestorableRouteBuilder
+    - RestorableRouteFuture
+  路由遍历常量:
+    - kDefaultRouteDirectionalTraversalEdgeBehavior
+    - kDefaultRouteTraversalEdgeBehavior
+  返回导航拦截:
+    - PopScope
+    - NavigatorPopHandler
+    - WillPopScope
+    - PopInvokedCallback
+  模态与弹出路由:
+    - ModalRoute
+    - PopupRoute
+    - OverlayRoute
+    - PredictiveBackRoute
+  过渡路由与历史条目:
+    - TransitionRoute
+    - LocalHistoryEntry
+    - LocalHistoryRoute
+    - RouteTransitionsBuilder
+  对话框路由:
+    - showGeneralDialog
+    - RawDialogRoute
+    - showRawDialog
+    - RawDialogRouteBuilder
+  路由观察:
+    - RouteObserver
+    - RouteAware
+  Router体系:
+    - Router
+    - RouterDelegate
+    - RouteInformationParser
+    - RouterConfig
+    - PopNavigatorRouterDelegateMixin
+  路由信息:
+    - RouteInformation
+    - RouteInformationProvider
+    - PlatformRouteInformationProvider
+    - RouteInformationReportingType
+  返回按钮分发:
+    - BackButtonListener
+    - BackButtonDispatcher
+    - RootBackButtonDispatcher
+    - ChildBackButtonDispatcher
+  页面路由过渡:
+    - PageRouteBuilder
+    - PageRoute
+    - PageRouteFactory
+  页面过渡构建器:
+    - PageTransitionsBuilder
+    - FadeUpwardsPageTransitionsBuilder
+    - OpenUpwardsPageTransitionsBuilder
+  模态遮罩:
+    - ModalBarrier
+    - AnimatedModalBarrier
+  Overlay层:
+    - Overlay
+    - OverlayEntry
+    - OverlayState
+  OverlayPortal:
+    - OverlayPortal
+    - OverlayPortalController
+    - OverlayChildLayoutBuilder
+    - OverlayChildLocation
+  应用外壳与本地化路由配置:
+    - WidgetsApp
+    - DisplayFeatureSubScreen
+    - basicLocaleListResolution
+    - GenerateAppTitle
+    - InitialRouteListFactory
+    - LocaleListResolutionCallback
+    - LocaleResolutionCallback
+文本编辑与输入:
+  EditableText核心:
+    - EditableText
+    - TextEditingController
+    - EditableTextState
+    - EditableTextContextMenuBuilder
+    - SelectionChangedCallback
+  EditableText配置:
+    - ContentInsertionConfiguration
+    - ToolbarOptions
+    - kDefaultContentInsertionMimeTypes
+    - AppPrivateCommandCallback
+  文本渲染:
+    - Text
+    - WidgetSpan
+    - DefaultTextStyle
+    - DefaultTextHeightBehavior
+    - DefaultSelectionStyle
+  表单核心:
+    - Form
+    - FormField
+    - FormState
+    - FormFieldState
+  表单字段回调:
+    - AutovalidateMode
+    - FormFieldBuilder
+    - FormFieldErrorBuilder
+    - FormFieldSetter
+    - FormFieldValidator
+    - SelectableDayPredicate
+  撤销重做历史:
+    - UndoHistory
+    - UndoHistoryController
+    - UndoHistoryValue
+    - UndoHistoryState
+  光标移动编辑意图:
+    - DirectionalTextEditingIntent
+    - DirectionalCaretMovementIntent
+    - DeleteCharacterIntent
+    - DeleteToLineBreakIntent
+    - DeleteToNextWordBoundaryIntent
+    - TransposeCharactersIntent
+  字符级选择扩展意图:
+    - ExtendSelectionByCharacterIntent
+    - ExtendSelectionToDocumentBoundaryIntent
+    - ExtendSelectionToLineBreakIntent
+    - ExtendSelectionToNextWordBoundaryIntent
+    - ExtendSelectionToNextWordBoundaryOrCaretLocationIntent
+  段落行级选择扩展意图:
+    - ExtendSelectionToNextParagraphBoundaryIntent
+    - ExtendSelectionToNextParagraphBoundaryOrCaretLocationIntent
+    - ExtendSelectionVerticallyToAdjacentLineIntent
+    - ExtendSelectionVerticallyToAdjacentPageIntent
+  选区操作意图:
+    - ExpandSelectionToDocumentBoundaryIntent
+    - ExpandSelectionToLineBreakIntent
+    - ScrollToDocumentBoundaryIntent
+    - SelectAllTextIntent
+    - UpdateSelectionIntent
+  剪贴板与撤销意图:
+    - CopySelectionTextIntent
+    - DoNothingAndStopPropagationTextIntent
+    - PasteTextIntent
+    - RedoTextIntent
+    - ReplaceTextIntent
+    - UndoTextIntent
+  编辑器交互意图:
+    - EditableTextTapOutsideIntent
+    - EditableTextTapUpOutsideIntent
+  文本选择控件基类:
+    - TextSelectionControls
+    - TextSelectionHandleControls
+    - EmptyTextSelectionControls
+    - emptyTextSelectionControls
+  文本选择手势:
+    - TextSelectionGestureDetector
+    - TextSelectionGestureDetectorBuilderDelegate
+    - TextSelectionGestureDetectorBuilder
+  文本选择覆盖层:
+    - SelectionOverlay
+    - TextSelectionOverlay
+  文本选择工具栏:
+    - TextSelectionToolbarAnchors
+    - TextSelectionToolbarLayoutDelegate
+    - DesktopTextSelectionToolbarLayoutDelegate
+    - ToolbarItemsParentData
+    - ToolbarBuilder
+  剪贴板与实时文本状态:
+    - ClipboardStatusNotifier
+    - LiveTextInputStatusNotifier
+    - ClipboardStatus
+    - LiveTextInputStatus
+  拼写检查:
+    - SpellCheckConfiguration
+    - buildTextSpanWithSpellCheckSuggestions
+  编辑快捷键:
+    - DefaultTextEditingShortcuts
+    - intentForMacOSSelector
+  键盘监听:
+    - KeyboardListener
+    - RawKeyboardListener
+  放大镜:
+    - RawMagnifier
+    - MagnifierController
+    - TextMagnifierConfiguration
+    - MagnifierDecoration
+    - MagnifierInfo
+    - MagnifierBuilder
+  自动填充:
+    - AutofillGroup
+    - AutofillContextAction
+    - AutofillGroupState
+  自动补全核心:
+    - RawAutocomplete
+    - AutocompleteFieldViewBuilder
+    - AutocompleteOnSelected
+    - AutocompleteOptionToString
+    - AutocompleteOptionsBuilder
+    - AutocompleteOptionsViewBuilder
+  自动补全选项切换意图:
+    - AutocompleteFirstOptionIntent
+    - AutocompleteLastOptionIntent
+    - AutocompleteNextOptionIntent
+    - AutocompletePreviousOptionIntent
+  自动补全翻页意图与状态:
+    - AutocompleteHighlightedOption
+    - AutocompleteNextPageOptionIntent
+    - AutocompletePreviousPageOptionIntent
+    - OptionsViewOpenDirection
+  富文本选区容器:
+    - SelectableRegion
+    - SelectableRegionSelectionStatusScope
+    - SelectableRegionState
+    - SelectableRegionContextMenuBuilder
+    - SelectableRegionSelectionStatus
+  选区容器代理:
+    - SelectionContainer
+    - SelectionContainerDelegate
+    - SelectionRegistrarScope
+    - StaticSelectionContainerDelegate
+    - MultiSelectableSelectionContainerDelegate
+  选区监听与详情:
+    - SelectionListener
+    - SelectionDetails
+    - SelectionListenerNotifier
+平台集成菜单与工具提示:
+  平台菜单容器与委托:
+    - PlatformMenuBar
+    - PlatformMenu
+    - PlatformMenuDelegate
+    - DefaultPlatformMenuDelegate
+  平台菜单项:
+    - PlatformMenuItem
+    - PlatformMenuItemGroup
+    - PlatformProvidedMenuItem
+    - PlatformProvidedMenuItemType
+  平台菜单序列化:
+    - ShortcutSerialization
+    - MenuSerializableShortcut
+    - MenuItemSerializableIdGenerator
+  平台视图嵌入:
+    - AndroidView
+    - UiKitView
+    - AppKitView
+    - HtmlElementView
+    - AndroidViewSurface
+    - Texture
+  平台视图基础设施:
+    - PlatformViewLink
+    - PlatformViewSurface
+    - PlatformViewSurfaceFactory
+    - PlatformViewCreationParams
+    - CreatePlatformViewCallback
+    - ElementCreatedCallback
+  原始菜单锚点:
+    - RawMenuAnchor
+    - RawMenuAnchorGroup
+    - RawMenuAnchorChildBuilder
+    - RawMenuAnchorOverlayBuilder
+    - RawMenuOverlayInfo
+  原始菜单锚点回调:
+    - MenuController
+    - DismissMenuAction
+    - RawMenuAnchorCloseRequestedCallback
+    - RawMenuAnchorOpenRequestedCallback
+  单选框组:
+    - RadioGroup
+    - RadioGroupRegistry
+    - RawRadio
+    - RadioBuilder
+    - RadioClient
+  原始工具提示:
+    - RawTooltip
+    - TooltipComponentBuilder
+    - TooltipPositionDelegate
+    - TooltipPositionContext
+    - TooltipTriggerMode
+    - TooltipTriggeredCallback
+    - RawTooltipState
+  iOS系统菜单项-编辑类:
+    - SystemContextMenu
+    - IOSSystemContextMenuItemCopy
+    - IOSSystemContextMenuItemCut
+    - IOSSystemContextMenuItemPaste
+    - IOSSystemContextMenuItemSelectAll
+    - IOSSystemContextMenuItemCustom
+  iOS系统菜单项-智能功能类:
+    - IOSSystemContextMenuItem
+    - IOSSystemContextMenuItemLiveText
+    - IOSSystemContextMenuItemLookUp
+    - IOSSystemContextMenuItemSearchWeb
+    - IOSSystemContextMenuItemShare
+  上下文菜单构建:
+    - ContextMenuController
+    - ContextMenuButtonItem
+    - ContextMenuButtonType
+  应用生命周期:
+    - AppLifecycleListener
+    - AppExitRequestCallback
+  图标核心与主题:
+    - Icon
+    - IconTheme
+    - IconThemeData
+    - ImageIcon
+  图标数据与Logo:
+    - IconData
+    - FlutterLogo
+    - IconDataProperty
+    - staticIconProvider
+  图像加载:
+    - Image
+    - FadeInImage
+    - precacheImage
+    - createLocalImageConfiguration
+    - ImageErrorWidgetBuilder
+    - ImageFrameBuilder
+    - ImageLoadingBuilder
+状态管理主题与开发工具:
+  异步构建器:
+    - FutureBuilder
+    - StreamBuilder
+    - StreamBuilderBase
+    - AsyncSnapshot
+    - AsyncWidgetBuilder
+    - ConnectionState
+  本地化:
+    - Localizations
+    - LocalizationsDelegate
+    - LocalizationsResolver
+    - DefaultWidgetsLocalizations
+    - WidgetsLocalizations
+  媒体查询:
+    - MediaQuery
+    - MediaQueryData
+    - SystemTextScaler
+    - NavigationMode
+    - Orientation
+  方向构建器:
+    - OrientationBuilder
+    - OrientationWidgetBuilder
+    - DeviceOrientationBuilder
+  布局构建器:
+    - LayoutBuilder
+    - ConstrainedLayoutBuilder
+    - AbstractLayoutBuilder
+    - RenderConstrainedLayoutBuilder
+    - RenderAbstractLayoutBuilderMixin
+    - LayoutWidgetBuilder
+  状态恢复核心:
+    - RestorationMixin
+    - RestorableProperty
+    - RestorableValue
+    - RestorationScope
+    - RootRestorationScope
+    - UnmanagedRestorationScope
+  可恢复布尔与整数类型:
+    - RestorableBool
+    - RestorableBoolN
+    - RestorableInt
+    - RestorableIntN
+  可恢复浮点与通用数值类型:
+    - RestorableDouble
+    - RestorableDoubleN
+    - RestorableNum
+    - RestorableNumN
+  可恢复文本类型:
+    - RestorableString
+    - RestorableStringN
+  可恢复复合类型:
+    - RestorableTextEditingController
+    - RestorableChangeNotifier
+    - RestorableListenable
+    - RestorableDateTime
+    - RestorableDateTimeN
+    - RestorableEnum
+    - RestorableEnumN
+  共享应用数据:
+    - SharedAppData
+    - SharedAppDataInitCallback
+  WidgetState核心类型:
+    - WidgetState
+    - WidgetStateProperty
+    - WidgetStatePropertyAll
+    - WidgetPropertyResolver
+  WidgetState映射与控制器:
+    - WidgetStateMapper
+    - WidgetStateMap
+    - WidgetStatesController
+    - WidgetStatesConstraint
+  WidgetState样式属性:
+    - WidgetStateColor
+    - WidgetStateBorderSide
+    - WidgetStateMouseCursor
+    - WidgetStateOutlinedBorder
+    - WidgetStateTextStyle
+  主题继承与标题:
+    - InheritedTheme
+    - CapturedThemes
+    - Title
+  选中态绘制:
+    - ToggleableStateMixin
+    - ToggleablePainter
+  状态过渡组件基类:
+    - StatusTransitionWidget
+    - StretchEffect
+  服务扩展注册:
+    - WidgetInspectorServiceExtensions
+    - WidgetsServiceExtensions
+    - RegisterServiceExtensionCallback
+  WidgetInspector核心:
+    - WidgetInspector
+    - WidgetInspectorService
+    - InspectorSelection
+    - InspectorSerializationDelegate
+    - InspectorReferenceData
+    - InspectorSelectionChangedCallback
+  Inspector调试按钮:
+    - InspectorButton
+    - InspectorButtonVariant
+    - ExitWidgetSelectionButtonBuilder
+    - MoveExitWidgetSelectionButtonBuilder
+    - TapBehaviorButtonBuilder
+  Inspector作用域与工具:
+    - DisableWidgetInspectorScope
+    - EnableWidgetInspectorScope
+    - DevToolsDeepLinkProperty
+    - WeakMap
+    - widgetFactory
+  Inspector调试函数:
+    - debugIsLocalCreationLocation
+    - debugIsWidgetLocalCreation
+    - debugTransformDebugCreator
+  语义调试与性能叠加层:
+    - SemanticsDebugger
+    - PerformanceOverlay
+    - SensitiveContent
+    - SensitiveContentHost
+    - StandardComponentType

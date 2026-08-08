@@ -1,0 +1,273 @@
+资源包与应用信息:
+  资源包实现:
+    - AssetBundle
+    - rootBundle
+    - PlatformAssetBundle
+    - CachingAssetBundle
+    - NetworkAssetBundle
+  资源清单与元数据:
+    - AssetManifest
+    - AssetMetadata
+    - FontLoader
+    - DeferredComponent
+  应用版本与构建信息:
+    - FlutterVersion
+    - appFlavor
+    - appBuildName
+    - appBuildNumber
+平台通道、编解码与服务绑定:
+  消息通道:
+    - MethodChannel
+    - EventChannel
+    - BasicMessageChannel
+    - OptionalMethodChannel
+    - BinaryMessenger
+    - MessageHandler
+  方法调用与异常:
+    - MethodCall
+    - PlatformException
+    - MissingPluginException
+  消息编解码器:
+    编解码器基类:
+      - MessageCodec
+      - MethodCodec
+      - StringCodec
+      - BinaryCodec
+    JSON与标准编解码实现:
+      - StandardMessageCodec
+      - StandardMethodCodec
+      - JSONMessageCodec
+      - JSONMethodCodec
+  通道性能分析:
+    - shouldProfilePlatformChannels
+    - debugProfilePlatformChannels
+    - kProfilePlatformChannels
+  服务绑定与扩展:
+    - ServicesBinding
+    - SystemChannels
+    - debugAssertAllServicesVarsUnset
+    - ServicesServiceExtensions
+  状态恢复:
+    - RestorationManager
+    - RestorationBucket
+    - debugIsSerializableForRestoration
+键盘与按键事件体系:
+  现代键盘事件API:
+    键盘绑定与事件类型:
+      - HardwareKeyboard
+      - KeyEvent
+      - KeyDownEvent
+      - KeyUpEvent
+      - KeyRepeatEvent
+    键消息与调试:
+      - KeyEventManager
+      - KeyMessage
+      - debugPrintKeyboardEvents
+      - debugKeyEventSimulatorTransitModeOverride
+      - KeyDataTransitMode
+      - KeyEventCallback
+      - KeyMessageHandler
+  按键标识与逻辑物理键:
+    - KeyboardKey
+    - LogicalKeyboardKey
+    - PhysicalKeyboardKey
+    - KeyboardLockMode
+    - KeyboardInsertedContent
+    - KeyboardSide
+    - ModifierKey
+  传统RawKeyboard事件:
+    - RawKeyboard
+    - RawKeyEvent
+    - RawKeyEventData
+    - RawKeyDownEvent
+    - RawKeyUpEvent
+    - RawKeyEventHandler
+  平台原始按键数据实现:
+    各平台原始按键数据:
+      - RawKeyEventDataAndroid
+      - RawKeyEventDataFuchsia
+      - RawKeyEventDataIos
+      - RawKeyEventDataLinux
+      - RawKeyEventDataMacOs
+      - RawKeyEventDataWeb
+      - RawKeyEventDataWindows
+    按键辅助工具:
+      - KeyHelper
+      - GLFWKeyHelper
+      - GtkKeyHelper
+      - runeToLowerCase
+  键位映射表常量:
+    Android与Linux桌面键位映射:
+      - kAndroidNumPadMap
+      - kAndroidToLogicalKey
+      - kAndroidToPhysicalKey
+      - kFuchsiaToLogicalKey
+      - kFuchsiaToPhysicalKey
+      - kGlfwNumpadMap
+      - kGlfwToLogicalKey
+      - kGtkNumpadMap
+      - kGtkToLogicalKey
+    iOS与macOS键位映射:
+      - kIosNumPadMap
+      - kIosSpecialLogicalMap
+      - kIosToLogicalKey
+      - kIosToPhysicalKey
+      - kLinuxToPhysicalKey
+      - kMacOsFunctionKeyMap
+      - kMacOsNumPadMap
+      - kMacOsToLogicalKey
+      - kMacOsToPhysicalKey
+    Web与Windows键位映射:
+      - kWebLocationMap
+      - kWebNumPadMap
+      - kWebToLogicalKey
+      - kWebToPhysicalKey
+      - kWindowsNumPadMap
+      - kWindowsToLogicalKey
+      - kWindowsToPhysicalKey
+鼠标光标与指针追踪:
+  光标类型与管理:
+    - MouseCursor
+    - SystemMouseCursors
+    - SystemMouseCursor
+    - MouseCursorManager
+    - MouseCursorSession
+  指针追踪与事件监听:
+    - MouseTrackerAnnotation
+    - PointerEnterEventListener
+    - PointerExitEventListener
+    - PointerHoverEventListener
+平台视图控制器:
+  平台视图通用接口:
+    - PlatformViewController
+    - PlatformViewsRegistry
+    - platformViewsRegistry
+    - PlatformViewsService
+    - PlatformViewCreatedCallback
+    - PointTransformer
+  Android平台视图:
+    Android视图控制器实现:
+      - AndroidViewController
+      - SurfaceAndroidViewController
+      - TextureAndroidViewController
+      - HybridAndroidViewController
+      - ExpensiveAndroidViewController
+    Android原生事件数据:
+      - AndroidMotionEvent
+      - AndroidPointerCoords
+      - AndroidPointerProperties
+  苹果平台视图实现:
+    - DarwinPlatformViewController
+    - UiKitViewController
+    - AppKitViewController
+    - UiKitViewGestureBlockingPolicy
+剪贴板、触觉反馈与系统菜单交互:
+  剪贴板与触觉反馈:
+    - Clipboard
+    - HapticFeedback
+    - ClipboardData
+  系统上下文菜单与手势:
+    - SystemContextMenuController
+    - SystemContextMenuClient
+    - BrowserContextMenu
+    - PredictiveBackEvent
+    - SwipeEdge
+    - SystemUiChangeCallback
+  iOS系统上下文菜单项:
+    标准剪贴板操作项:
+      - IOSSystemContextMenuItemData
+      - IOSSystemContextMenuItemDataCopy
+      - IOSSystemContextMenuItemDataCut
+      - IOSSystemContextMenuItemDataPaste
+      - IOSSystemContextMenuItemDataSelectAll
+    扩展功能菜单项:
+      - IOSSystemContextMenuItemDataCustom
+      - IOSSystemContextMenuItemDataLiveText
+      - IOSSystemContextMenuItemDataLookUp
+      - IOSSystemContextMenuItemDataSearchWeb
+      - IOSSystemContextMenuItemDataShare
+  手写与实时文本:
+    - LiveText
+    - Scribe
+    - ScribbleClient
+系统界面与外观控制:
+  系统界面模式与样式:
+    - SystemChrome
+    - SystemUiOverlayStyle
+    - SystemUiMode
+    - SystemUiOverlay
+  设备方向与应用切换:
+    - SystemNavigator
+    - ApplicationSwitcherDescription
+    - DeviceOrientation
+  系统声音:
+    - SystemSound
+    - SystemSoundType
+自动填充、拼写检查与内容敏感度:
+  自动填充:
+    - AutofillClient
+    - AutofillConfiguration
+    - AutofillHints
+    - AutofillScope
+    - AutofillScopeMixin
+  拼写检查:
+    - SpellCheckService
+    - DefaultSpellCheckService
+    - SpellCheckResults
+    - SuggestionSpan
+  文本处理服务:
+    - ProcessTextService
+    - DefaultProcessTextService
+    - ProcessTextAction
+  内容敏感度:
+    - SensitiveContentService
+    - ContentSensitivity
+文本输入与格式化:
+  文本输入客户端与连接:
+    - TextInput
+    - TextInputClient
+    - TextInputConnection
+    - TextInputControl
+    - DeltaTextInputClient
+  文本输入配置与类型:
+    - TextInputConfiguration
+    - SmartDashesType
+    - SmartQuotesType
+    - TextCapitalization
+    - TextInputAction
+    - TextInputStyle
+    - TextInputType
+  输入格式化器:
+    - TextInputFormatter
+    - FilteringTextInputFormatter
+    - LengthLimitingTextInputFormatter
+    - MaxLengthEnforcement
+    - TextInputFormatFunction
+  文本编辑值与增量:
+    - TextEditingValue
+    - TextEditingDelta
+    - TextEditingDeltaDeletion
+    - TextEditingDeltaInsertion
+    - TextEditingDeltaNonTextUpdate
+    - TextEditingDeltaReplacement
+  浮动光标:
+    - RawFloatingCursorPoint
+    - FloatingCursorDragState
+文本选择、边界与撤销:
+  文本选择:
+    - TextSelection
+    - TextSelectionDelegate
+    - SelectionRect
+    - SelectionChangedCause
+  文本边界:
+    - TextBoundary
+    - CharacterBoundary
+    - DocumentBoundary
+    - LineBoundary
+    - ParagraphBoundary
+    - TextLayoutMetrics
+    - UntilPredicate
+  撤销管理:
+    - UndoManager
+    - UndoManagerClient
+    - UndoDirection

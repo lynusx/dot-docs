@@ -1,0 +1,121 @@
+指针类型体系:
+  数值与常量指针:
+    - Pointer
+    - nullptr
+    - DoublePointer
+    - FloatPointer
+    - BoolPointer
+  整数类型指针:
+    有符号整数指针:
+      - Int8Pointer
+      - Int16Pointer
+      - Int32Pointer
+      - Int64Pointer
+    无符号整数指针:
+      - Uint8Pointer
+      - Uint16Pointer
+      - Uint32Pointer
+      - Uint64Pointer
+  复合与特殊类型指针:
+    - StructPointer
+    - PointerPointer
+    - NativeFunctionPointer
+    - UnionPointer
+    - AbiSpecificIntegerPointer
+数组类型体系:
+  数组核心与基础类型:
+    - Array
+    - DoubleArray
+    - FloatArray
+    - BoolArray
+  整数类型数组:
+    有符号整数数组:
+      - Int8Array
+      - Int16Array
+      - Int32Array
+      - Int64Array
+    无符号整数数组:
+      - Uint8Array
+      - Uint16Array
+      - Uint32Array
+      - Uint64Array
+  复合与特殊类型数组:
+    - StructArray
+    - PointerArray
+    - ArrayArray
+    - UnionArray
+    - AbiSpecificIntegerArray
+原生标量类型:
+  数值标量类型:
+    有符号整数标量类型:
+      - Int8
+      - Int16
+      - Int32
+      - Int64
+    无符号整数标量类型:
+      - Uint8
+      - Uint16
+      - Uint32
+      - Uint64
+    浮点与布尔标量类型:
+      - Double
+      - Float
+      - Bool
+  类型元数据与特殊标记:
+    - Void
+    - sizeOf
+    - Opaque
+    - Handle
+    - NativeType
+    - SizedNativeType
+C语言别名类型与ABI:
+  有符号C类型别名:
+    - Int
+    - Char
+    - Long
+    - Short
+    - LongLong
+    - SignedChar
+    - WChar
+  无符号C类型别名:
+    - UnsignedInt
+    - UnsignedChar
+    - UnsignedLong
+    - UnsignedShort
+    - UnsignedLongLong
+  指针与大小相关整数类型:
+    - IntPtr
+    - UintPtr
+    - Size
+  ABI与平台适配基础设施:
+    - AbiSpecificInteger
+    - AbiSpecificIntegerMapping
+    - Abi
+结构体与联合体:
+  结构体联合体与内存布局:
+    - Struct
+    - Union
+    - Packed
+原生函数与回调:
+  原生函数签名与回调:
+    - NativeFunction
+    - Native
+    - NativeCallable
+    - VarArgs
+  原生API与消息传递:
+    - NativeApi
+    - NativePort
+    - Dart_CObject
+    - DefaultAsset
+库加载与内存分配:
+  动态库加载:
+    - DynamicLibrary
+    - DynamicLibraryExtension
+  内存分配器:
+    - Allocator
+    - AllocatorAlloc
+终结与清理:
+  终结器与清理机制:
+    - NativeFinalizer
+    - Finalizable
+    - NativeFinalizerFunction

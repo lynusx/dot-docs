@@ -1,0 +1,189 @@
+错误处理与堆栈诊断:
+  异常与错误信息:
+    核心异常类型:
+      - FlutterError
+      - FlutterErrorDetails
+      - FlutterExceptionHandler
+    错误消息构建组件:
+      - ErrorSummary
+      - ErrorDescription
+      - ErrorHint
+      - ErrorSpacer
+      - InformationCollector
+  堆栈跟踪处理:
+    堆栈帧类型与过滤:
+      - StackFrame
+      - PartialStackFrame
+      - StackFilter
+      - RepetitiveStackFrameFilter
+    堆栈转换与诊断输出:
+      - debugPrintStack
+      - DiagnosticsStackTrace
+      - DiagnosticPropertiesTransformer
+      - StackTraceDemangler
+诊断树与属性系统:
+  可诊断接口与树节点:
+    - Diagnosticable
+    - DiagnosticableTree
+    - DiagnosticsNode
+    - DiagnosticableTreeMixin
+    - DiagnosticableNode
+    - DiagnosticableTreeNode
+  诊断属性类型体系:
+    数值与枚举属性:
+      - DiagnosticsProperty
+      - IntProperty
+      - DoubleProperty
+      - FlagProperty
+      - PercentProperty
+      - EnumProperty
+      - ObjectFlagProperty
+    字符串与集合属性:
+      - StringProperty
+      - IterableProperty
+      - MessageProperty
+      - DiagnosticsBlock
+      - FlagsSummary
+  诊断级别与构建配置:
+    - DiagnosticPropertiesBuilder
+    - DiagnosticsSerializationDelegate
+    - describeEnum
+    - kNoDefaultValue
+    - ComputePropertyValueCallback
+    - DiagnosticLevel
+    - DiagnosticsTreeStyle
+  文本树渲染配置:
+    树渲染核心类:
+      - TextTreeRenderer
+      - TextTreeConfiguration
+    预设文本样式配置:
+      - dashedTextConfiguration
+      - denseTextConfiguration
+      - errorPropertyTextConfiguration
+      - errorTextConfiguration
+      - flatTextConfiguration
+      - shallowTextConfiguration
+      - singleLineTextConfiguration
+      - sparseTextConfiguration
+      - transitionTextConfiguration
+      - whitespaceTextConfiguration
+注解、标识与对象生命周期:
+  注解标记类型:
+    - Category
+    - DocumentationIcon
+    - Summary
+  Widget标识键:
+    - Key
+    - LocalKey
+    - ValueKey
+    - UniqueKey
+  对象树与运行时标识:
+    - AbstractNode
+    - objectRuntimeType
+    - describeIdentity
+    - shortHash
+  对象内存分配追踪:
+    - FlutterMemoryAllocations
+    - MemoryAllocations
+    - ObjectEvent
+    - ObjectCreated
+    - ObjectDisposed
+    - kFlutterMemoryAllocationsEnabled
+    - ObjectEventListener
+变更通知与监听机制:
+  监听器与通知类型:
+    - ChangeNotifier
+    - Listenable
+    - ValueNotifier
+    - ValueListenable
+集合、算法与二进制工具:
+  集合比较与排序算法:
+    - listEquals
+    - mapEquals
+    - setEquals
+    - binarySearch
+    - mergeSort
+  观察者列表与哈希容器:
+    - ObserverList
+    - HashedObserverList
+    - PersistentHashMap
+    - BitField
+    - kMaxUnsignedSMI
+  缓冲区与字节流处理:
+    - WriteBuffer
+    - ReadBuffer
+    - consolidateHttpClientResponseBytes
+    - BytesReceivedCallback
+基础类型与函数签名:
+  值访问回调类型:
+    - AsyncCallback
+    - AsyncValueGetter
+    - AsyncValueSetter
+    - ValueChanged
+    - ValueGetter
+    - ValueSetter
+  可迭代对象与工厂类型:
+    - CachingIterable
+    - Factory
+    - IterableFilter
+  文本与数值工具:
+    - lerpDuration
+    - Unicode
+平台特性与编译期常量:
+  目标平台与渲染后端:
+    - defaultTargetPlatform
+    - debugDefaultTargetPlatformOverride
+    - isCanvasKit
+    - isSkiaWeb
+    - isSkwasm
+    - TargetPlatform
+  编译模式与运行时常量:
+    - kDebugMode
+    - kReleaseMode
+    - kProfileMode
+    - kIsWeb
+    - kIsWasm
+    - precisionErrorTolerance
+运行时绑定与调试基础设施:
+  绑定与服务扩展:
+    - BindingBase
+    - activeDevToolsServerAddress
+    - connectedVmServiceUri
+    - FoundationServiceExtensions
+    - ServiceExtensionCallback
+  异步与并发工具:
+    - compute
+    - SynchronousFuture
+    - ComputeCallback
+    - ComputeImpl
+  调试打印工具:
+    - debugPrint
+    - debugPrintSynchronously
+    - debugPrintThrottled
+    - debugWordWrap
+    - debugPrintDone
+    - DebugPrintCallback
+  调试断言与运行时开关:
+    断言与对象调度调试:
+      - debugAssertAllFoundationVarsUnset
+      - debugInstrumentationEnabled
+      - debugInstrumentAction
+      - debugMaybeDispatchCreated
+      - debugMaybeDispatchDisposed
+    数值与显示调试覆盖:
+      - debugBrightnessOverride
+      - debugFormatDouble
+      - debugDoublePrecision
+许可证注册:
+  许可证条目与注册表:
+    - LicenseRegistry
+    - LicenseEntry
+    - LicenseParagraph
+    - LicenseEntryWithLineBreaks
+    - LicenseEntryCollector
+性能计时与追踪:
+  时间线与耗时统计:
+    - FlutterTimeline
+    - TimedBlock
+    - AggregatedTimings
+    - AggregatedTimedBlock

@@ -1,0 +1,100 @@
+注解与元数据:
+  声明注解:
+    - override
+    - Deprecated
+    - deprecated
+    - pragma
+
+基础数据类型:
+  数值类型:
+    - int
+    - double
+    - num
+    - BigInt
+  基础值类型:
+    - bool
+    - Object
+    - Record
+    - Null
+
+日期与时间:
+  日期时间与计时:
+    - DateTime
+    - Duration
+    - Stopwatch
+    - DateTimeCopyWith
+
+对象协议与反射基础:
+  比较协议:
+    - Comparable
+    - Comparator
+  函数与调用:
+    - Function
+    - Invocation
+  类型与符号:
+    - Type
+    - Symbol
+  枚举支持:
+    - Enum
+    - EnumName
+    - EnumByName
+  运行时工具函数:
+    - print
+    - identical
+    - identityHashCode
+
+错误与异常体系:
+  运行时错误类型:
+    参数与范围校验错误:
+      - ArgumentError
+      - RangeError
+      - IndexError
+    状态与能力限制错误:
+      - StateError
+      - UnsupportedError
+      - UnimplementedError
+      - ConcurrentModificationError
+    基础错误与类型校验:
+      - Error
+      - TypeError
+      - NoSuchMethodError
+      - AssertionError
+    严重运行时错误:
+      - StackOverflowError
+      - OutOfMemoryError
+  异常与追踪:
+    - Exception
+    - FormatException
+    - StackTrace
+
+集合与数据流协议:
+  有序与映射集合:
+    - List
+    - Map
+    - Set
+    - MapEntry
+  迭代与数据流协议:
+    - Iterable
+    - Iterator
+    - Sink
+
+文本与字符串处理:
+  字符串核心类型:
+    - String
+    - StringBuffer
+    - Runes
+    - RuneIterator
+  匹配与正则:
+    - RegExp
+    - Pattern
+    - Match
+    - RegExpMatch
+  URI处理:
+    - Uri
+    - UriData
+
+内存管理与弱引用:
+  弱引用与终结器:
+    - WeakReference
+    - Expando
+    - Finalizer

@@ -1,0 +1,19 @@
+基础运动与摩擦仿真:
+  通用仿真基类:
+    - Simulation
+    - GravitySimulation
+    - ClampedSimulation
+  摩擦力仿真:
+    - FrictionSimulation
+    - BoundedFrictionSimulation
+弹簧仿真体系:
+  弹簧仿真与描述:
+    - SpringSimulation
+    - SpringDescription
+    - ScrollSpringSimulation
+    - SpringType
+容差与数值工具:
+  误差容差与近似判断:
+    - Tolerance
+    - nearEqual
+    - nearZero
