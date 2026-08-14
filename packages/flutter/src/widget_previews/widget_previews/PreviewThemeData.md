@@ -3,9 +3,9 @@ title: PreviewThemeData
 slug: PreviewThemeData-class
 ---
 
-Interface for supplying theming data to a [Preview].
+用于向 [Preview] 提供主题数据的接口。
 
-NOTE: this interface is not stable and **will change**.
+注意：此接口尚不稳定，**将会发生变化**。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ NOTE: this interface is not stable and **will change**.
 const PreviewThemeData()
 ```
 
-Abstract const constructor.
+抽象的 const 构造函数。
 
 ## 实例方法
 
@@ -25,5 +25,4 @@ Abstract const constructor.
 Widget apply(BuildContext context, Widget child)
 ```
 
-Applies this theme to the [child] widget.
-
+将此主题应用于 [child] 组件。

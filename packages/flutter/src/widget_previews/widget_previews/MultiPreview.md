@@ -3,16 +3,16 @@ title: MultiPreview
 slug: MultiPreview-class
 ---
 
-The base class used to define a custom 'multi-preview' annotation.
+用于定义自定义"多重预览"注解的基类。
 
-Marking functions that return a widget preview with an instance of [MultiPreview] is the equivalent of applying each [Preview] instance in the `previews` field to the function.
+用 [MultiPreview] 实例标记返回组件预览的函数，等价于将 `previews` 字段中的每个 [Preview] 实例都应用到该函数上。
 
 {@tool snippet}
-This sample shows two ways to define multiple previews for a single preview function.
+此示例展示了为单个预览函数定义多个预览的两种方式。
 
-The first approach uses a [MultiPreview] implementation that creates previews using light and dark mode themes.
+第一种方式使用一个 [MultiPreview] 实现，用浅色和深色模式主题创建预览。
 
-The second approach uses multiple [Preview] annotations to achieve the same result.
+第二种方式使用多个 [Preview] 注解来实现相同的效果。
 
 ```dart
 final class BrightnessPreview extends MultiPreview {
@@ -26,7 +26,7 @@ final class BrightnessPreview extends MultiPreview {
   ];
 }
 
-// Using a multi-preview to create 'Light' and 'Dark' previews.
+// 使用 multi-preview 创建 'Light' 和 'Dark' 预览。
 @BrightnessPreview()
 WidgetBuilder brightnessPreview() {
   return (BuildContext context) {
@@ -35,7 +35,7 @@ WidgetBuilder brightnessPreview() {
   };
 }
 
-// Using multiple Preview annotations to create 'Light' and 'Dark' previews.
+// 使用多个 Preview 注解创建 'Light' 和 'Dark' 预览。
 @Preview(name: 'Light', brightness: Brightness.light)
 @Preview(name: 'Dark', brightness: Brightness.dark)
 WidgetBuilder brightnessPreviewManual() {
@@ -45,13 +45,15 @@ WidgetBuilder brightnessPreviewManual() {
   };
 }
 ```
+
 {@end-tool}
 
-**Important Note:** all values provided to [MultiPreview] derived annotations must be constant, and callback parameters must also be static and non-private. These restrictions do not apply when creating instances of [MultiPreview] at runtime, including within [Preview.transform()].
+**重要提示：** 提供给 [MultiPreview] 派生注解的所有值都必须是常量，回调参数也必须是静态且非私有的。这些限制不适用于在运行时创建 [MultiPreview] 实例的情况，包括在 [Preview.transform()] 内部。
 
-See also:
-- [Preview], the annotation used to mark functions that return a widget preview.
-- [flutter.dev/to/widget-previews](https://flutter.dev/to/widget-previews) for details on getting started with widget previews.
+另请参阅：
+
+- [Preview]，用于标记返回组件预览的函数的注解。
+- 关于组件预览入门的详情，请参阅 [flutter.dev/to/widget-previews](https://flutter.dev/to/widget-previews)。
 
 ## 构造函数
 
@@ -61,13 +63,14 @@ See also:
 const MultiPreview()
 ```
 
-Creates a [MultiPreview] annotation instance.
+创建一个 [MultiPreview] 注解实例。
 
 ## 实例属性
 
 ### previews
+
 no setter
-The set of [Preview]s to be created for the annotated function.
+要为被注解函数创建的一组 [Preview]。
 
 ## 实例方法
 
@@ -77,10 +80,10 @@ The set of [Preview]s to be created for the annotated function.
 List<Preview> transform()
 ```
 
-Applies a transformation to each [Preview] in [previews].
+对 [previews] 中的每个 [Preview] 应用一次转换。
 
-Overriding this method allows for [MultiPreview] implementations to initialize more complicated previews that would not otherwise be possible due to restrictions around constant constructors used for annotations.
+重写此方法可以让 [MultiPreview] 实现初始化更复杂的预览，而这些预览由于注解所用的常量构造函数的限制，原本是无法实现的。
 
-See also:
-- [PreviewBuilder], a utility for building and modifying [Preview]s.
+另请参阅：
 
+- [PreviewBuilder]，一个用于构建和修改 [Preview] 的工具类。

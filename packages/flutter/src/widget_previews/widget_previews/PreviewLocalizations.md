@@ -7,5 +7,4 @@ slug: PreviewLocalizations-typedef
 typedef PreviewLocalizations = PreviewLocalizationsData Function()
 ```
 
-Signature for callbacks that build localization data used when creating a [Preview].
-
+创建 [Preview] 时用于构建本地化数据的回调的函数签名。

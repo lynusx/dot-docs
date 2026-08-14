@@ -3,13 +3,13 @@ title: Preview
 slug: Preview-class
 ---
 
-Annotation used to mark functions that return a widget preview.
+用于标记返回组件预览的函数的注解。
 
-NOTE: this interface is not stable and **will change**.
+注意：此接口尚不稳定，**将会发生变化**。
 
 {@tool snippet}
 
-Functions annotated with `@Preview()` must return a `Widget` or `WidgetBuilder` and be public. This annotation can only be applied to top-level functions, static methods defined within a class, and public `Widget` constructors and factories with no required arguments.
+被 `@Preview()` 注解标记的函数必须是公开的，并返回一个 `Widget` 或 `WidgetBuilder`。此注解只能应用于顶层函数、类中定义的静态方法，以及不带必需参数的公开 `Widget` 构造函数和工厂构造函数。
 
 ```dart
 @Preview(name: 'Top-level preview')
@@ -38,13 +38,15 @@ class MyWidget extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool}
 
-**Important Note:** all values provided to the `@Preview()` annotation must be constant, and callback parameters must also be static and non-private. These restrictions do not apply when creating instances of [Preview] at runtime, including within [Preview.transform()].
+**重要提示：** 提供给 `@Preview()` 注解的所有值都必须是常量，回调参数也必须是静态且非私有的。这些限制不适用于在运行时创建 [Preview] 实例的情况，包括在 [Preview.transform()] 内部。
 
-See also:
-- [MultiPreview], a base class which allows for creating multiple [Preview]s with a single annotation.
-- [flutter.dev/to/widget-previews](https://flutter.dev/to/widget-previews) for details on getting started with widget previews.
+另请参阅：
+
+- [MultiPreview]，一个基类，允许通过单个注解创建多个 [Preview]。
+- 关于组件预览入门的详情，请参阅 [flutter.dev/to/widget-previews](https://flutter.dev/to/widget-previews)。
 
 ## 构造函数
 
@@ -63,72 +65,80 @@ const Preview({
 })
 ```
 
-Annotation used to mark functions that return widget previews.
+用于标记返回组件预览的函数的注解。
 
 ## 实例属性
 
 ### brightness
-{@template widget_preview_brightness}
-Sets the initial theme brightness.
 
-If not provided, the current system default brightness will be used.
+{@template widget_preview_brightness}
+设置初始主题的明暗模式。
+
+如果未提供，将使用当前系统的默认明暗模式。
 {@endtemplate}
 
 ### group
-{@template widget_preview_group}
-The group the preview belongs to.
 
-Previews with the same group name will be displayed together in the previewer. If not provided, 'Default' is used.
+{@template widget_preview_group}
+预览所属的分组。
+
+具有相同分组名称的预览会在预览器中一起显示。如果未提供，则使用 'Default'。
 {@endtemplate}
 
 ### localizations
+
 {@template widget_preview_localizations}
-A callback to return a localization configuration to be applied to the previewed [Widget].
+一个回调，用于返回要应用于所预览 [Widget] 的本地化配置。
 {@endtemplate}
 
 {@macro widget_preview_must_be_static_const}
 
 ### name
-{@template widget_preview_name}
-A description to be displayed alongside the preview.
 
-If not provided, no name will be associated with the preview.
+{@template widget_preview_name}
+与预览一起显示的描述文字。
+
+如果未提供，预览将不会关联任何名称。
 {@endtemplate}
 
 ### size
+
 {@template widget_preview_size}
-Artificial constraints to be applied to the previewed widget.
+应用于被预览组件的人为约束。
 
-If not provided, the previewed widget will attempt to set its own constraints.
+如果未提供，被预览的组件会尝试自行设置约束。
 
-If a dimension has a value of `double.infinity`, the previewed widget will attempt to set its own constraints in the relevant dimension.
+如果某个维度的值为 `double.infinity`，被预览的组件会尝试在该相应维度上自行设置约束。
 
-To set a single dimension and allow the other to set its own constraints, use [Size.fromHeight] or [Size.fromWidth].
+如需仅设置单个维度、而让另一个维度自行设置约束，请使用 [Size.fromHeight] 或 [Size.fromWidth]。
 {@endtemplate}
 
 ### textScaleFactor
-{@template widget_preview_text_scale_factor}
-Applies font scaling to text within the previewed widget.
 
-If not provided, the default text scaling factor provided by [MediaQuery] will be used.
+{@template widget_preview_text_scale_factor}
+对被预览组件内的文本应用字体缩放。
+
+如果未提供，将使用 [MediaQuery] 提供的默认文本缩放系数。
 {@endtemplate}
 
 ### theme
+
 {@template widget_preview_theme}
-A callback to return Material and Cupertino theming data to be applied to the previewed [Widget].
+一个回调，用于返回要应用于所预览 [Widget] 的 Material 和 Cupertino 主题数据。
 {@endtemplate}
 
 {@macro widget_preview_must_be_static_const}
 
 ### wrapper
-{@template widget_preview_wrapper}
-Wraps the previewed [Widget] in a [Widget] tree.
 
-This function can be used to perform dependency injection or setup additional scaffolding needed to correctly render the preview.
+{@template widget_preview_wrapper}
+将被预览的 [Widget] 包装进一个 [Widget] 树中。
+
+此函数可用于执行依赖注入，或设置正确渲染预览所需的额外脚手架。
 {@endtemplate}
 
 {@template widget_preview_must_be_static_const}
-Note: when provided as an argument to an annotation, this must be a reference to a static, public function defined as either a top-level function or static member in a class.
+注意：作为注解的参数提供时，此值必须引用一个静态的公开函数，该函数需定义为顶层函数或类中的静态成员。
 {@endtemplate}
 
 ## 实例方法
@@ -139,7 +149,7 @@ Note: when provided as an argument to an annotation, this must be a reference to
 PreviewBuilder toBuilder()
 ```
 
-Creates a [PreviewBuilder] initialized with the values set in this preview.
+创建一个 [PreviewBuilder]，并使用此预览中设置的值进行初始化。
 
 ### transform
 
@@ -147,10 +157,10 @@ Creates a [PreviewBuilder] initialized with the values set in this preview.
 Preview transform()
 ```
 
-Applies a transformation to the current [Preview].
+对当前的 [Preview] 应用一次转换。
 
-Overriding this method allows for custom [Preview] implementations to initialize more complicated previews that would not otherwise be possible due to restrictions around constant constructors used for annotations.
+重写此方法可以让自定义的 [Preview] 实现初始化更复杂的预览，而这些预览由于注解所用的常量构造函数的限制，原本是无法实现的。
 
-See also:
-- [PreviewBuilder], a utility for building and modifying [Preview]s.
+另请参阅：
 
+- [PreviewBuilder]，一个用于构建和修改 [Preview] 的工具类。

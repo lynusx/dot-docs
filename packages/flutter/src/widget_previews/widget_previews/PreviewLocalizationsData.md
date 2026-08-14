@@ -3,7 +3,7 @@ title: PreviewLocalizationsData
 slug: PreviewLocalizationsData-class
 ---
 
-A collection of localization objects and callbacks for use in widget previews.
+用于组件预览中的本地化对象与回调的集合。
 
 ## 构造函数
 
@@ -19,51 +19,55 @@ const PreviewLocalizationsData({
 })
 ```
 
-Creates a collection of localization objects and callbacks for use in widget previews.
+创建一个用于组件预览中的本地化对象与回调的集合。
 
 ## 实例属性
 
 ### locale
+
 {@macro flutter.widgets.widgetsApp.locale}
 
-See also:
+另请参阅：
 
-- [localeResolutionCallback], which can override the default [supportedLocales] matching algorithm.
-- [localizationsDelegates], which collectively define all of the localized resources used by this preview.
+- [localeResolutionCallback]，可覆盖默认的 [supportedLocales] 匹配算法。
+- [localizationsDelegates]，共同定义了此预览所使用的全部本地化资源。
 
 ### localeListResolutionCallback
+
 {@macro flutter.widgets.widgetsApp.localeListResolutionCallback}
 
-This callback considers the entire list of preferred locales.
+此回调会考虑整个首选语言区域列表。
 
-This algorithm should be able to handle a null or empty list of preferred locales, which indicates Flutter has not yet received locale information from the platform.
+该算法应能处理首选语言区域列表为 null 或空的情况，这表示 Flutter 尚未从平台接收到语言区域信息。
 
-See also:
+另请参阅：
 
-- [basicLocaleListResolution], the default locale resolution algorithm.
+- [basicLocaleListResolution]，默认的语言区域解析算法。
 
 ### localeResolutionCallback
+
 {@macro flutter.widgets.widgetsApp.localeListResolutionCallback}
 
-This callback considers only the default locale, which is the first locale in the preferred locales list. It is preferred to set [localeListResolutionCallback] over [localeResolutionCallback] as it provides the full preferred locales list.
+此回调只考虑默认语言区域，即首选语言区域列表中的第一个语言区域。相较于 [localeResolutionCallback]，更推荐设置 [localeListResolutionCallback]，因为它提供了完整的首选语言区域列表。
 
-This algorithm should be able to handle a null locale, which indicates Flutter has not yet received locale information from the platform.
+该算法应能处理语言区域为 null 的情况，这表示 Flutter 尚未从平台接收到语言区域信息。
 
-See also:
+另请参阅：
 
-- [basicLocaleListResolution], the default locale resolution algorithm.
+- [basicLocaleListResolution]，默认的语言区域解析算法。
 
 ### localizationsDelegates
-The delegates for this preview's [Localizations] widget.
 
-The delegates collectively define all of the localized resources for this preview's [Localizations] widget.
+此预览的 [Localizations] 组件所使用的委托。
+
+这些委托共同定义了此预览的 [Localizations] 组件所使用的全部本地化资源。
 
 ### supportedLocales
+
 {@macro flutter.widgets.widgetsApp.supportedLocales}
 
-See also:
+另请参阅：
 
-- [localeResolutionCallback], an app callback that resolves the app's locale when the device's locale changes.
-- [localizationsDelegates], which collectively define all of the localized resources used by this app.
-- [basicLocaleListResolution], the default locale resolution algorithm.
-
+- [localeResolutionCallback]，一个应用回调，用于在设备语言区域发生变化时解析应用的语言区域。
+- [localizationsDelegates]，共同定义了此应用所使用的全部本地化资源。
+- [basicLocaleListResolution]，默认的语言区域解析算法。

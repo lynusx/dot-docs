@@ -3,7 +3,7 @@ title: MultiPreviewThemeData
 slug: MultiPreviewThemeData-class
 ---
 
-A [PreviewThemeData] that applies multiple themes in sequence, where the first theme in the list is the outermost wrapper.
+一个 [PreviewThemeData]，按顺序依次应用多个主题，列表中的第一个主题作为最外层的包装器。
 
 ## 构造函数
 
@@ -13,10 +13,10 @@ A [PreviewThemeData] that applies multiple themes in sequence, where the first t
 const MultiPreviewThemeData(List<PreviewThemeData> themes)
 ```
 
-Creates a [MultiPreviewThemeData] that applies [themes] in sequence, nesting them from first (outermost) to last (innermost).
+创建一个 [MultiPreviewThemeData]，按顺序应用 [themes]，从第一个（最外层）到最后一个（最内层）依次嵌套。
 
 ## 实例属性
 
 ### themes
-The list of themes to apply.
 
+要应用的主题列表。
