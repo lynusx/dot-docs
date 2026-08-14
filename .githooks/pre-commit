@@ -1,0 +1,12 @@
+#!/bin/sh
+# 提交前用 Prettier 格式化本次提交涉及的 Markdown 文档
+
+staged_md=$(git diff --cached --name-only --diff-filter=ACMR -- '*.md')
+
+if [ -z "$staged_md" ]; then
+  exit 0
+fi
+
+echo "$staged_md" | xargs npx prettier --write --ignore-unknown
+
+echo "$staged_md" | xargs git add
