@@ -3,9 +3,9 @@ title: BoundedFrictionSimulation
 slug: BoundedFrictionSimulation-class
 ---
 
-A [FrictionSimulation] that clamps the modeled particle to a specific range of values.
+一个 [FrictionSimulation]，将建模的粒子限制在特定的取值范围内。
 
-Only the position is clamped. The velocity [dx] will continue to report unbounded simulated velocities once the particle has reached the bounds.
+只有位置会被限制。一旦粒子到达边界，速度 [dx] 仍会继续报告未受限制的模拟速度。
 
 ## 构造函数
 
@@ -21,5 +21,4 @@ BoundedFrictionSimulation(
 )
 ```
 
-Creates a [BoundedFrictionSimulation] with the given arguments, namely: the fluid drag coefficient _cₓ_, a unitless value; the initial position _x₀_, in the same length units as used for [x]; the initial velocity _dx₀_, in the same velocity units as used for [dx], the minimum value for the position, and the maximum value for the position. The minimum and maximum values must be in the same units as the initial position, and the initial position must be within the given range.
-
+使用给定的参数创建一个 [BoundedFrictionSimulation]，参数分别为：流体阻力系数 _cₓ_（一个无单位的值）；初始位置 _x₀_（与 [x] 所用的长度单位相同）；初始速度 _dx₀_（与 [dx] 所用的速度单位相同）；位置的最小值；以及位置的最大值。最小值和最大值必须与初始位置使用相同的单位，且初始位置必须在给定的范围之内。

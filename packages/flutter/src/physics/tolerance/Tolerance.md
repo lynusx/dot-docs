@@ -3,7 +3,7 @@ title: Tolerance
 slug: Tolerance-class
 ---
 
-Structure that specifies maximum allowable magnitudes for distances, durations, and velocity differences to be considered equal.
+用于指定距离、时长和速度差异被视为相等时所允许的最大幅度的结构体。
 
 ## 构造函数
 
@@ -17,29 +17,32 @@ const Tolerance({
 })
 ```
 
-Creates a [Tolerance] object. By default, the distance, time, and velocity tolerances are all ±0.001; the constructor arguments override this.
+创建一个 [Tolerance] 对象。默认情况下，距离、时间和速度的容差均为 ±0.001；构造函数的参数可覆盖此默认值。
 
-The arguments should all be positive values.
+这些参数都应为正数。
 
 ## 静态属性
 
 ### defaultTolerance
-A default tolerance of 0.001 for all three values.
+
+三个值均默认为 0.001 的容差。
 
 ## 实例属性
 
 ### distance
-The magnitude of the maximum distance between two points for them to be considered within tolerance.
 
-The units for the distance tolerance must be the same as the units used for the distances that are to be compared to this tolerance.
+两点之间被视为在容差范围内时，所允许的最大距离幅度。
+
+距离容差的单位必须与要与此容差比较的距离所使用的单位相同。
 
 ### time
-The magnitude of the maximum duration between two times for them to be considered within tolerance.
 
-The units for the time tolerance must be the same as the units used for the times that are to be compared to this tolerance.
+两个时间点之间被视为在容差范围内时，所允许的最大时长幅度。
+
+时间容差的单位必须与要与此容差比较的时间所使用的单位相同。
 
 ### velocity
-The magnitude of the maximum difference between two velocities for them to be considered within tolerance.
 
-The units for the velocity tolerance must be the same as the units used for the velocities that are to be compared to this tolerance.
+两个速度之间被视为在容差范围内时，所允许的最大差异幅度。
 
+速度容差的单位必须与要与此容差比较的速度所使用的单位相同。

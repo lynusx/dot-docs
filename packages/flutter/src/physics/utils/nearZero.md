@@ -7,7 +7,6 @@ slug: nearZero-function
 bool nearZero(double a, double epsilon)
 ```
 
-Whether a double is within a given distance of zero.
+判断一个双精度浮点数是否在给定距离内接近零。
 
-The epsilon argument must be positive.
-
+`epsilon` 参数必须为正数。

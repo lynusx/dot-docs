@@ -3,13 +3,13 @@ title: SpringSimulation
 slug: SpringSimulation-class
 ---
 
-A spring simulation.
+一个弹簧模拟。
 
-Models a particle attached to a spring that follows Hooke's law.
+对遵循胡克定律的、附着于弹簧上的粒子进行建模。
 
 {@tool snippet}
 
-This method triggers an [AnimationController] (a previously constructed `_controller` field) to simulate a spring oscillation.
+此方法触发一个 [AnimationController]（一个先前构造好的 `_controller` 字段），以模拟弹簧振荡。
 
 ```dart
 void _startSpringMotion() {
@@ -25,9 +25,10 @@ void _startSpringMotion() {
   ));
 }
 ```
+
 {@end-tool}
 
-This [AnimationController] could be used with an [AnimatedBuilder] to animate the position of a child as if it were attached to a spring.
+此 [AnimationController] 可与 [AnimatedBuilder] 配合使用，为子组件的位置添加动画，使其看起来像附着在弹簧上。
 
 ## 构造函数
 
@@ -44,19 +45,19 @@ SpringSimulation(
 })
 ```
 
-Creates a spring simulation from the provided spring description, start distance, end distance, and initial velocity.
+根据提供的弹簧描述、起始距离、结束距离和初始速度创建一个弹簧模拟。
 
-The units for the start and end distance arguments are arbitrary, but must be consistent with the units used for other lengths in the system.
+起始和结束距离参数的单位是任意的，但必须与系统中其他长度所使用的单位保持一致。
 
-The units for the velocity are L/T, where L is the aforementioned arbitrary unit of length, and T is the time unit used for driving the [SpringSimulation].
+速度的单位为 L/T，其中 L 为前述的任意长度单位，T 为驱动 [SpringSimulation] 所使用的时间单位。
 
-If `snapToEnd` is true, [x] will be set to `end` and [dx] to 0 when [isDone] returns true. This is useful for transitions that require the simulation to stop exactly at the end value, since the spring may not naturally reach the target precisely. Defaults to false.
+如果 `snapToEnd` 为 true，当 [isDone] 返回 true 时，[x] 会被设为 `end`，[dx] 会被设为 0。这对于要求模拟精确停在结束值处的过渡效果很有用，因为弹簧本身可能无法自然地精确到达目标值。默认为 false。
 
 ## 实例属性
 
 ### type
+
 no setter
-The kind of spring being simulated, for debugging purposes.
+所模拟的弹簧种类，用于调试目的。
 
-This is derived from the [SpringDescription] provided to the [ SpringSimulation] constructor.
-
+该值由传递给 [SpringSimulation] 构造函数的 [SpringDescription] 推导得出。

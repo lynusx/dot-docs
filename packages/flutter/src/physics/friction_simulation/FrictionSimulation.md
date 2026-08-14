@@ -3,11 +3,11 @@ title: FrictionSimulation
 slug: FrictionSimulation-class
 ---
 
-A simulation that applies a drag to slow a particle down.
+一个施加阻力以减慢粒子速度的模拟。
 
-Models a particle affected by fluid drag, e.g. air resistance.
+对受流体阻力（例如空气阻力）影响的粒子进行建模。
 
-The simulation ends when the velocity of the particle drops to zero (within the current velocity [tolerance]).
+当粒子的速度降至零（处于当前速度 [tolerance] 之内）时，模拟结束。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ FrictionSimulation(
 })
 ```
 
-Creates a [FrictionSimulation] with the given arguments, namely: the fluid drag coefficient _cₓ_, a unitless value; the initial position _x₀_, in the same length units as used for [x]; and the initial velocity _dx₀_, in the same velocity units as used for [dx].
+使用给定的参数创建一个 [FrictionSimulation]，参数分别为：流体阻力系数 _cₓ_（一个无单位的值）；初始位置 _x₀_（与 [x] 所用的长度单位相同）；以及初始速度 _dx₀_（与 [dx] 所用的速度单位相同）。
 
 ### through
 
@@ -36,17 +36,18 @@ FrictionSimulation.through(
 )
 ```
 
-Creates a new friction simulation with its fluid drag coefficient (_cₓ_) set so as to ensure that the simulation starts and ends at the specified positions and velocities.
+创建一个新的摩擦力模拟，其流体阻力系数（_cₓ_）会被设定为确保模拟在指定的起始和结束位置、速度之间进行。
 
-The positions must use the same units as expected from [x], and the velocities must use the same units as expected from [dx].
+位置必须使用与 [x] 相同的单位，速度必须使用与 [dx] 相同的单位。
 
-The sign of the start and end velocities must be the same, the magnitude of the start velocity must be greater than the magnitude of the end velocity, and the velocities must be in the direction appropriate for the particle to start from the start position and reach the end position.
+起始速度和结束速度的符号必须相同，起始速度的大小必须大于结束速度的大小，并且速度方向必须与粒子从起始位置到达结束位置的方向一致。
 
 ## 实例属性
 
 ### finalX
+
 no setter
-The value of [x] at `double.infinity`.
+[x] 在 `double.infinity` 处的值。
 
 ## 实例方法
 
@@ -56,7 +57,6 @@ The value of [x] at `double.infinity`.
 double timeAtX(double x)
 ```
 
-The time at which the value of `x(time)` will equal [x].
+`x(time)` 的值等于 [x] 时所对应的时间。
 
-Returns `double.infinity` if the simulation will never reach [x].
-
+如果模拟永远不会到达 [x]，则返回 `double.infinity`。

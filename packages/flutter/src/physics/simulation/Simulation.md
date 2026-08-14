@@ -3,21 +3,21 @@ title: Simulation
 slug: Simulation-class
 ---
 
-The base class for all simulations.
+所有模拟的基类。
 
-A simulation models an object, in a one-dimensional space, on which particular forces are being applied, and exposes:
+一个模拟在一维空间中对一个物体进行建模，物体受到特定的力的作用，并暴露以下内容：
 
-- The object's position, [x]
-- The object's velocity, [dx]
-- Whether the simulation is "done", [isDone]
+- 物体的位置，[x]
+- 物体的速度，[dx]
+- 模拟是否"完成"，[isDone]
 
-A simulation is generally "done" if the object has, to a given [tolerance], come to a complete rest.
+如果物体在给定的 [tolerance] 范围内已完全静止，模拟通常就被认为是"完成"了。
 
-The [x], [dx], and [isDone] functions take a time argument which specifies the time for which they are to be evaluated. In principle, simulations can be stateless, and thus can be queried with arbitrary times. In practice, however, some simulations are not, and calling any of these functions will advance the simulation to the given time.
+[x]、[dx] 和 [isDone] 函数都接受一个时间参数，用于指定要评估的时刻。原则上，模拟可以是无状态的，因此可以用任意时间进行查询。但在实践中，有些模拟并非如此，调用这些函数中的任意一个都会将模拟推进到给定的时间。
 
-As a general rule, therefore, a simulation should only be queried using times that are equal to or greater than all times previously used for that simulation.
+因此，一般规则是：查询某个模拟时使用的时间，应当等于或大于该模拟先前所有查询使用过的时间。
 
-Simulations do not specify units for distance, velocity, and time. Client should establish a convention and use that convention consistently with all related objects.
+模拟不为距离、速度和时间规定单位。客户端应自行建立一套约定，并在所有相关对象中一致地使用该约定。
 
 ## 构造函数
 
@@ -27,14 +27,15 @@ Simulations do not specify units for distance, velocity, and time. Client should
 Simulation({Tolerance tolerance = Tolerance.defaultTolerance})
 ```
 
-Initializes the [tolerance] field for subclasses.
+为子类初始化 [tolerance] 字段。
 
 ## 实例属性
 
 ### tolerance
-How close to the actual end of the simulation a value at a particular time must be before [isDone] considers the simulation to be "done".
 
-A simulation with an asymptotic curve would never technically be "done", but once the difference from the value at a particular time and the asymptote itself could not be seen, it would be pointless to continue. The tolerance defines how to determine if the difference could not be seen.
+在特定时间点的值与模拟实际结束点之间必须接近到何种程度，[isDone] 才会认为模拟已"完成"。
+
+具有渐近曲线的模拟在技术上永远不会真正"完成"，但一旦特定时间点的值与渐近线本身的差异变得不可见，继续下去就没有意义了。此容差用于确定该差异是否已不可见。
 
 ## 实例方法
 
@@ -44,7 +45,7 @@ A simulation with an asymptotic curve would never technically be "done", but onc
 double dx(double time)
 ```
 
-The velocity of the object in the simulation at the given time.
+模拟中物体在给定时间的速度。
 
 ### isDone
 
@@ -52,7 +53,7 @@ The velocity of the object in the simulation at the given time.
 bool isDone(double time)
 ```
 
-Whether the simulation is "done" at the given time.
+模拟在给定时间是否已"完成"。
 
 ### x
 
@@ -60,5 +61,4 @@ Whether the simulation is "done" at the given time.
 double x(double time)
 ```
 
-The position of the object in the simulation at the given time.
-
+模拟中物体在给定时间的位置。

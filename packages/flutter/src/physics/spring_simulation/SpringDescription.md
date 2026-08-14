@@ -3,9 +3,9 @@ title: SpringDescription
 slug: SpringDescription-class
 ---
 
-Structure that describes a spring's constants.
+描述弹簧常数的结构体。
 
-Used to configure a [SpringSimulation].
+用于配置 [SpringSimulation]。
 
 ## 构造函数
 
@@ -19,9 +19,9 @@ const SpringDescription({
 })
 ```
 
-Creates a spring given the mass, stiffness, and the damping coefficient.
+根据质量、刚度和阻尼系数创建一个弹簧。
 
-See [mass], [stiffness], and [damping] for the units of the arguments.
+各参数的单位请参阅 [mass]、[stiffness] 和 [damping]。
 
 ### withDampingRatio
 
@@ -33,11 +33,11 @@ SpringDescription.withDampingRatio({
 })
 ```
 
-Creates a spring given the mass (m), stiffness (k), and damping ratio (ζ). The damping ratio describes a gradual reduction in a spring oscillation. By using the damping ratio, you can define how rapidly the oscillations decay from one bounce to the next.
+根据质量（m）、刚度（k）和阻尼比（ζ）创建一个弹簧。阻尼比描述了弹簧振荡逐渐减弱的过程。通过阻尼比，可以定义振荡从一次弹跳到下一次弹跳衰减的速度。
 
-The damping ratio is especially useful when trying to determining the type of spring to create. A ratio of 1.0 creates a critically damped spring, > 1.0 creates an overdamped spring and < 1.0 an underdamped one.
+阻尼比在确定要创建的弹簧类型时特别有用。比值为 1.0 时创建临界阻尼弹簧，大于 1.0 时创建过阻尼弹簧，小于 1.0 时创建欠阻尼弹簧。
 
-See [mass] and [stiffness] for the units for those arguments. The damping ratio is unitless.
+这些参数的单位请参阅 [mass] 和 [stiffness]。阻尼比是无单位的。
 
 ### withDurationAndBounce
 
@@ -48,69 +48,76 @@ SpringDescription.withDurationAndBounce({
 })
 ```
 
-Creates a [SpringDescription] based on a desired animation duration and bounce.
+根据期望的动画时长和弹跳程度创建一个 [SpringDescription]。
 
-This provides an intuitive way to define a spring based on its visual properties, [duration] and [bounce]. Check the properties' documentation for their definition.
+这提供了一种直观的方式，可根据弹簧的视觉属性——[duration] 和 [bounce]——来定义弹簧。具体定义请查看这些属性的文档。
 
-This constructor produces the same result as SwiftUI's `spring(duration:bounce:blendDuration:)` animation.
+此构造函数产生的结果与 SwiftUI 的 `spring(duration:bounce:blendDuration:)` 动画相同。
 
 {@tool snippet}
+
 ```dart
 final SpringDescription spring = SpringDescription.withDurationAndBounce(
   duration: const Duration(milliseconds: 300),
   bounce: 0.3,
 );
 ```
+
 {@end-tool}
 
-See also:
-- [SpringDescription], which creates a spring by explicitly providing physical parameters.
-- [SpringDescription.withDampingRatio], which creates a spring with a damping ratio and other physical parameters.
+另请参阅：
+
+- [SpringDescription]，通过显式提供物理参数来创建弹簧。
+- [SpringDescription.withDampingRatio]，通过阻尼比及其他物理参数来创建弹簧。
 
 ## 实例属性
 
 ### bounce
+
 no setter
-The bounce parameter used in [SpringDescription.withDurationAndBounce].
+[SpringDescription.withDurationAndBounce] 中使用的弹跳参数。
 
-This value controls how bouncy the spring is:
+此值控制弹簧的弹跳程度：
 
-- A value of 0 results in a critically damped spring with no oscillation.
-- Values between 0 and 1 produce underdamping, where the spring oscillates a few times before settling. A value of 1 represents an undamped spring that oscillates indefinitely.
-- Negative values indicate overdamping, where the motion is slow and resistive, like moving through a thick fluid.
+- 值为 0 时，产生无振荡的临界阻尼弹簧。
+- 值介于 0 和 1 之间时，产生欠阻尼效果，弹簧会振荡几次后才稳定下来。值为 1 时，代表一个无阻尼、会无限振荡的弹簧。
+- 负值表示过阻尼，此时运动缓慢且具有阻滞感，就像在稠密流体中移动一样。
 
-Defaults to 0.
+默认值为 0。
 
 ### damping
-The damping coefficient (c).
 
-It is a pure number without physical meaning and describes the oscillation and decay of a system after being disturbed. The larger the damping, the fewer oscillations and smaller the amplitude of the elastic motion.
+阻尼系数（c）。
 
-Do not confuse the damping _coefficient_ (c) with the damping _ratio_ (ζ). To create a [SpringDescription] with a damping ratio, use the [ SpringDescription.withDampingRatio] constructor.
+这是一个没有物理意义的纯数字，用于描述系统受到扰动后的振荡与衰减情况。阻尼越大，弹性运动的振荡次数越少，振幅也越小。
 
-The units of the damping coefficient are M/T, where M is the mass unit used for the value of the [mass] property, and T is the time unit used for driving the [SpringSimulation].
+不要将阻尼_系数_（c）与阻尼_比_（ζ）混淆。要创建带阻尼比的 [SpringDescription]，请使用 [SpringDescription.withDampingRatio] 构造函数。
+
+阻尼系数的单位为 M/T，其中 M 为 [mass] 属性值所使用的质量单位，T 为驱动 [SpringSimulation] 所使用的时间单位。
 
 ### duration
+
 no setter
-The duration parameter used in [SpringDescription.withDurationAndBounce].
+[SpringDescription.withDurationAndBounce] 中使用的时长参数。
 
-This value defines the perceptual duration of the spring, controlling its overall pace. It is approximately equal to the time it takes for the spring to settle, but for highly bouncy springs, it instead corresponds to the oscillation period.
+此值定义了弹簧在感知层面的时长，控制其整体节奏。它大致等于弹簧稳定下来所需的时间，但对于弹跳幅度很大的弹簧，它对应的则是振荡周期。
 
-This duration does not represent the exact time for the spring to stop moving. For example, when [bounce] is 1, the spring oscillates indefinitely, even though [duration] has a finite value. To determine when the motion has effectively stopped within a certain tolerance, use [SpringSimulation.isDone].
+此时长并不代表弹簧停止运动的确切时间。例如，当 [bounce] 为 1 时，即使 [duration] 有一个有限的值，弹簧仍会无限振荡。要确定运动在给定容差范围内何时实际停止，请使用 [SpringSimulation.isDone]。
 
-Defaults to 0.5 seconds.
+默认值为 0.5 秒。
 
 ### mass
-The mass of the spring (m).
 
-The units are arbitrary, but all springs within a system should use the same mass units.
+弹簧的质量（m）。
 
-The greater the mass, the larger the amplitude of oscillation, and the longer the time to return to the equilibrium position.
+单位是任意的，但系统中所有的弹簧都应使用相同的质量单位。
+
+质量越大，振荡的振幅越大，返回平衡位置所需的时间也越长。
 
 ### stiffness
-The spring constant (k).
 
-The units of stiffness are M/T², where M is the mass unit used for the value of the [mass] property, and T is the time unit used for driving the [SpringSimulation].
+弹簧常数（k）。
 
-Stiffness defines the spring constant, which measures the strength of the spring. A stiff spring applies more force to the object that is attached for some deviation from the rest position.
+刚度的单位为 M/T²，其中 M 为 [mass] 属性值所使用的质量单位，T 为驱动 [SpringSimulation] 所使用的时间单位。
 
+刚度定义了弹簧常数，用于衡量弹簧的强度。对于偏离静止位置的某个偏差量，刚硬的弹簧会对与之相连的物体施加更大的力。
