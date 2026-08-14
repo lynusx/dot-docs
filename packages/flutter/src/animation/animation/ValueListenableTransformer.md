@@ -7,5 +7,5 @@ slug: ValueListenableTransformer-typedef
 typedef ValueListenableTransformer<T> = T Function(T)
 ```
 
-Signature for method used to transform values in [Animation.fromValueListenable].
-
+用于在 [Animation.fromValueListenable] 中转换值的函数签名。
+</content>

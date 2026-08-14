@@ -3,32 +3,32 @@ title: Animation
 slug: Animation-class
 ---
 
-A value which might change over time, moving forward or backward.
+一个可能随时间变化的值，可以正向或反向移动。
 
-An animation has a [value] (of type [T]) and a [status]. The value conceptually lies on some path, and the status indicates how the value is currently moving along the path: forward, backward, or stopped at the end or the beginning. The path may double back on itself (e.g., if the animation uses a curve that bounces), so even when the animation is conceptually moving forward the value might not change monotonically.
+一个动画拥有一个 [value]（类型为 [T]）和一个 [status]。该值在概念上位于某条路径上，而状态则表示该值当前沿路径移动的方式：正向、反向，或停止在终点或起点。这条路径可能会自我折返（例如动画使用了带回弹效果的曲线），因此即使动画在概念上正朝前推进，其值也未必单调变化。
 
-Consumers of the animation can listen for changes to either the value or the status, with [addListener] and [addStatusListener]. The listener callbacks are called during the "animation" phase of the pipeline, just prior to rebuilding widgets.
+动画的使用者可以通过 [addListener] 和 [addStatusListener] 监听值或状态的变化。监听器回调会在渲染管线的“动画”阶段被调用，即重建组件之前。
 
-An animation might move forward or backward on its own as time passes (like the opacity of a button that fades over a fixed duration once the user touches it), or it might be driven by the user (like the position of a slider that the user can drag back and forth), or it might do both (like a switch that snaps into place when released, or a [Dismissible] that responds to drag and fling gestures, etc.). The behavior is normally controlled by method calls on some underlying [AnimationController]. When an animation is actively animating, it typically updates on each frame, driven by a [Ticker].
+动画可以随时间自行正向或反向移动（比如用户点触按钮后，按钮的不透明度在固定时长内渐隐）；也可以由用户驱动（比如用户可以来回拖动滑块的位置）；还可以两者兼具（比如释放后会自动归位的开关，或响应拖动和快滑手势的 [Dismissible]）。这种行为通常通过对底层某个 [AnimationController] 调用方法来控制。当动画正在运行时，它通常由一个 [Ticker] 驱动，在每一帧都进行更新。
 
-## Using animations
+## 使用动画
 
-For simple animation effects, consider using one of the [ImplicitlyAnimatedWidget] subclasses, like [AnimatedScale], [AnimatedOpacity], and many others. When an [ImplicitlyAnimatedWidget] suffices, there is no need to work with [Animation] or the rest of the classes discussed in this section.
+对于简单的动画效果，可以考虑使用 [ImplicitlyAnimatedWidget] 的某个子类，例如 [AnimatedScale]、[AnimatedOpacity] 等。如果一个 [ImplicitlyAnimatedWidget] 就已经足够，就不需要再直接使用 [Animation] 或本节讨论的其他类。
 
-Otherwise, typically an animation originates with an [AnimationController] (which is itself an [Animation<double>]) created by a [State] that implements [TickerProvider]. Further animations might be derived from that animation by using e.g. [Tween] or [CurvedAnimation]. The animations might be used to configure an [AnimatedWidget] (using one of its many subclasses like [FadeTransition]), or their values might be used directly.
+否则，动画通常起始于一个 [AnimationController]（它本身就是一个 [Animation<double>]），该控制器由实现了 [TickerProvider] 的 [State] 创建。之后可以通过例如 [Tween] 或 [CurvedAnimation] 等方式，从这个动画派生出更多动画。这些动画既可以用来配置某个 [AnimatedWidget]（使用其众多子类之一，如 [FadeTransition]），也可以直接使用它们的值。
 
-For example, the [AnimationController] may represent the abstract progress of the animation from 0.0 to 1.0; then a [CurvedAnimation] might apply an easing curve; and a [SizeTween] and [ColorTween] might each be applied to that to produce an [Animation<Size>] and an [Animation<Color>] that control a widget shrinking and changing color as the animation proceeds.
+例如，[AnimationController] 可以表示动画从 0.0 到 1.0 的抽象进度；然后 [CurvedAnimation] 可以为其应用一条缓动曲线；接着分别应用 [SizeTween] 和 [ColorTween]，生成 [Animation<Size>] 和 [Animation<Color>]，用于控制某个组件在动画推进过程中收缩并变换颜色。
 
-## Performance considerations
+## 性能考量
 
-Because the [Animation] keeps the same identity as the animation proceeds, it provides a convenient way for a [StatefulWidget] that orchestrates a complex animation to communicate the animation's progress to its various child widgets.  Consider having higher-level widgets in the tree pass lower-level widgets the [Animation] itself, rather than its value, in order to avoid rebuilding the higher-level widgets on each frame even while the animation is active. If the leaf widgets also ignore [value] and pass the whole [Animation] object to a render object (like [FadeTransition] does), they too might be able to avoid rebuild and even relayout, so that the only work needed on each frame of the animation is to repaint.
+由于 [Animation] 在动画推进过程中始终保持同一个实例，这为编排复杂动画的 [StatefulWidget] 提供了一种便捷的方式，可以把动画进度传达给它的各个子组件。建议让组件树中较高层级的组件把 [Animation] 本身、而不是它的值传给较低层级的组件，这样即便动画正在运行，也能避免高层组件在每一帧都重建。如果叶子组件同样忽略 [value]，而是把整个 [Animation] 对象传给渲染对象（就像 [FadeTransition] 所做的那样），它们也有可能避免重建乃至重新布局，这样动画每一帧唯一需要做的工作就只是重绘。
 
-See also:
+另请参阅：
 
-- [ImplicitlyAnimatedWidget] and its subclasses, which provide animation effects without the need to manually work with [Animation], [AnimationController], or even [State].
-- [AnimationController], an animation you can run forward and backward, stop, or set to a specific value.
-- [Tween], which can be used to convert [Animation<double>]s into other kinds of [Animation]s.
-- [AnimatedWidget] and its subclasses, which provide animation effects that can be controlled by an [Animation].
+- [ImplicitlyAnimatedWidget] 及其子类，无需手动使用 [Animation]、[AnimationController]，甚至 [State]，即可提供动画效果。
+- [AnimationController]，一种可以正向或反向运行、停止，或设置为特定值的动画。
+- [Tween]，可用于将 [Animation<double>] 转换为其他类型的 [Animation]。
+- [AnimatedWidget] 及其子类，提供可由 [Animation] 控制的动画效果。
 
 ## 构造函数
 
@@ -38,7 +38,7 @@ See also:
 const Animation()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。该构造函数使子类可以提供 const 构造函数，从而能在 const 表达式中使用。
 
 ### fromValueListenable
 
@@ -49,15 +49,15 @@ Animation.fromValueListenable(
 })
 ```
 
-Create a new animation from a [ValueListenable].
+根据一个 [ValueListenable] 创建一个新的动画。
 
-The returned animation will always have an animation status of [AnimationStatus.forward]. The value of the provided listenable can be optionally transformed using the [transformer] function.
+返回的动画的动画状态始终为 [AnimationStatus.forward]。传入的 listenable 的值可以选择性地通过 [transformer] 函数进行转换。
 
 {@tool snippet}
 
-This constructor can be used to replace instances of [ValueListenableBuilder] widgets with a corresponding animated widget, like a [FadeTransition].
+该构造函数可用于将 [ValueListenableBuilder] 组件替换为相应的动画组件，例如 [FadeTransition]。
 
-Before:
+修改前：
 
 ```dart
 Widget build(BuildContext context) {
@@ -78,7 +78,7 @@ Widget build(BuildContext context) {
 {@end-tool}
 {@tool snippet}
 
-After:
+修改后：
 
 ```dart
 Widget build2(BuildContext context) {
@@ -99,17 +99,17 @@ Widget build2(BuildContext context) {
 
 ### isAnimating
 no setter
-Whether this animation is running in either direction.
+该动画当前是否正在朝任一方向运行。
 
-By default, this value is equal to `status.isAnimating`, but [AnimationController] overrides this method so that its output depends on whether the controller is actively ticking.
+默认情况下，此值等于 `status.isAnimating`，但 [AnimationController] 重写了这个方法，使其结果取决于该控制器当前是否正在活跃地计时（ticking）。
 
 ### isCompleted
 no setter
-Whether this animation is stopped at the end.
+该动画当前是否停止在终点。
 
 ### isDismissed
 no setter
-Whether this animation is stopped at the beginning.
+该动画当前是否停止在起点。
 
 ### isForwardOrCompleted
 no setter
@@ -117,12 +117,12 @@ no setter
 
 ### status
 no setter
-The current status of this animation.
+该动画的当前状态。
 
 ### value
 override
 no setter
-The current value of the animation.
+该动画的当前值。
 
 ## 实例方法
 
@@ -133,9 +133,9 @@ void addListener(VoidCallback listener)
 ```
 
 override
-Calls the listener every time the value of the animation changes.
+每当动画的值发生变化时，调用该监听器。
 
-Listeners can be removed with [removeListener].
+可以使用 [removeListener] 移除监听器。
 
 ### addStatusListener
 
@@ -143,9 +143,9 @@ Listeners can be removed with [removeListener].
 void addStatusListener(AnimationStatusListener listener)
 ```
 
-Calls listener every time the status of the animation changes.
+每当动画的状态发生变化时，调用该监听器。
 
-Listeners can be removed with [removeStatusListener].
+可以使用 [removeStatusListener] 移除监听器。
 
 ### drive
 
@@ -153,15 +153,15 @@ Listeners can be removed with [removeStatusListener].
 Animation<U> drive(Animatable<U> child)
 ```
 
-Chains a [Tween] (or [CurveTween]) to this [Animation].
+将一个 [Tween]（或 [CurveTween]）链接到此 [Animation]。
 
-This method is only valid for `Animation<double>` instances (i.e. when `T` is `double`). This means, for instance, that it can be called on [AnimationController] objects, as well as [CurvedAnimation]s, [ProxyAnimation]s, [ReverseAnimation]s, [TrainHoppingAnimation]s, etc.
+此方法仅对 `Animation<double>` 实例有效（即 `T` 为 `double` 时）。这意味着，例如它可以在 [AnimationController] 对象，以及 [CurvedAnimation]、[ProxyAnimation]、[ReverseAnimation]、[TrainHoppingAnimation] 等对象上调用。
 
-It returns an [Animation] specialized to the same type, `U`, as the argument to the method (`child`), whose value is derived by applying the given [Tween] to the value of this [Animation].
+此方法返回一个 [Animation]，其类型与方法参数（`child`）相同，为 `U`；该 [Animation] 的值是通过将给定的 [Tween] 应用于此 [Animation] 的值而得到的。
 
 {@tool snippet}
 
-Given an [AnimationController] `_controller`, the following code creates an `Animation<Alignment>` that swings from top left to top right as the controller goes from 0.0 to 1.0:
+给定一个 [AnimationController] `_controller`，下面的代码创建了一个 `Animation<Alignment>`，随着控制器从 0.0 变化到 1.0，它会从左上角摆动到右上角：
 
 ```dart
 Animation<Alignment> alignment1 = _controller.drive(
@@ -174,9 +174,9 @@ Animation<Alignment> alignment1 = _controller.drive(
 {@end-tool}
 {@tool snippet}
 
-The `alignment1.value` could then be used in a widget's build method, for instance, to position a child using an [Align] widget such that the position of the child shifts over time from the top left to the top right.
+然后可以在组件的 build 方法中使用 `alignment1.value`，例如借助 [Align] 组件来定位子组件，使子组件的位置随时间从左上角逐渐移动到右上角。
 
-It is common to ease this kind of curve, e.g. making the transition slower at the start and faster at the end. The following snippet shows one way to chain the alignment tween in the previous example to an easing curve (in this case, [Curves.easeIn]). In this example, the tween is created elsewhere as a variable that can be reused, since none of its arguments vary.
+对这类曲线添加缓动效果是很常见的做法，例如让过渡在开始时更慢、在结束时更快。下面的代码片段展示了一种方式，把前面示例中的对齐补间动画链接到一条缓动曲线（此处为 [Curves.easeIn]）上。在这个例子中，由于该补间动画的参数都不会变化，因此把它创建为一个可复用的变量，放在别处定义。
 
 ```dart
 final Animatable<Alignment> tween = AlignmentTween(begin: Alignment.topLeft, end: Alignment.topRight)
@@ -187,7 +187,7 @@ final Animation<Alignment> alignment2 = _controller.drive(tween);
 {@end-tool}
 {@tool snippet}
 
-The following code is exactly equivalent, and is typically clearer when the tweens are created inline, as might be preferred when the tweens have values that depend on other variables:
+下面的代码与之完全等价，当补间动画是内联创建时，这种写法通常更清晰，适用于补间动画的值依赖于其他变量的情况：
 
 ```dart
 Animation<Alignment> alignment3 = _controller
@@ -200,7 +200,7 @@ Animation<Alignment> alignment3 = _controller
 {@end-tool}
 {@tool snippet}
 
-This method can be paired with an [Animatable] created via [Animatable.fromCallback] in order to transform an animation with a callback function. This can be useful for performing animations that do not have well defined start or end points. This example transforms the current scroll position into a color that cycles through values of red.
+此方法可以与通过 [Animatable.fromCallback] 创建的 [Animatable] 搭配使用，以借助回调函数来转换动画。这对于实现没有明确起点或终点的动画很有用。下面的示例把当前的滚动位置转换成一个在红色数值区间循环变化的颜色。
 
 ```dart
 Animation<Color> color = Animation<double>.fromValueListenable(_scrollPosition)
@@ -211,12 +211,12 @@ Animation<Color> color = Animation<double>.fromValueListenable(_scrollPosition)
 
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Animatable.animate], which does the same thing.
-- [AnimationController], which is usually used to drive animations.
-- [CurvedAnimation], an alternative to [CurveTween] for applying easing curves, which supports distinct curves in the forward direction and the reverse direction.
-- [Animatable.fromCallback], which allows creating an [Animatable] from an arbitrary transformation.
+- [Animatable.animate]，作用相同。
+- [AnimationController]，通常用于驱动动画。
+- [CurvedAnimation]，是应用缓动曲线的另一种方式，可替代 [CurveTween]，并且支持为正向和反向分别指定不同的曲线。
+- [Animatable.fromCallback]，允许通过任意转换函数创建一个 [Animatable]。
 
 ### removeListener
 
@@ -225,11 +225,11 @@ void removeListener(VoidCallback listener)
 ```
 
 override
-Stop calling the listener every time the value of the animation changes.
+停止在动画值发生变化时调用该监听器。
 
-If `listener` is not currently registered as a listener, this method does nothing.
+如果 `listener` 当前并未注册为监听器，此方法不会执行任何操作。
 
-Listeners can be added with [addListener].
+可以使用 [addListener] 添加监听器。
 
 ### removeStatusListener
 
@@ -237,11 +237,11 @@ Listeners can be added with [addListener].
 void removeStatusListener(AnimationStatusListener listener)
 ```
 
-Stops calling the listener every time the status of the animation changes.
+停止在动画状态发生变化时调用该监听器。
 
-If `listener` is not currently registered as a status listener, this method does nothing.
+如果 `listener` 当前并未注册为状态监听器，此方法不会执行任何操作。
 
-Listeners can be added with [addStatusListener].
+可以使用 [addStatusListener] 添加监听器。
 
 ### toStringDetails
 
@@ -249,14 +249,14 @@ Listeners can be added with [addStatusListener].
 String toStringDetails()
 ```
 
-Provides a string describing the status of this object, but not including information about the object itself.
+提供一个描述该对象状态的字符串，但不包含该对象自身的信息。
 
-This function is used by [Animation.toString] so that [Animation] subclasses can provide additional details while ensuring all [Animation] subclasses have a consistent [toString] style.
+[Animation.toString] 使用此函数，以便 [Animation] 的子类可以提供额外的细节信息，同时确保所有 [Animation] 子类的 [toString] 风格保持一致。
 
-The result of this function includes an icon describing the status of this [Animation] object:
+此函数的结果中包含一个图标，用于描述该 [Animation] 对象的状态：
 
-- "&#x25B6;": [AnimationStatus.forward] ([value] increasing)
-- "&#x25C0;": [AnimationStatus.reverse] ([value] decreasing)
-- "&#x23ED;": [AnimationStatus.completed] ([value] == 1.0)
-- "&#x23EE;": [AnimationStatus.dismissed] ([value] == 0.0)
-
+- “&#x25B6;”：[AnimationStatus.forward]（[value] 递增）
+- “&#x25C0;”：[AnimationStatus.reverse]（[value] 递减）
+- “&#x23ED;”：[AnimationStatus.completed]（[value] == 1.0）
+- “&#x23EE;”：[AnimationStatus.dismissed]（[value] == 0.0）
+</content>

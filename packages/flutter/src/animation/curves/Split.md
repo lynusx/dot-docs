@@ -3,11 +3,11 @@ title: Split
 slug: Split-class
 ---
 
-A curve that progresses according to [beginCurve] until [split], then according to [endCurve].
+一条曲线，在 [split] 之前按 [beginCurve] 变化，之后按 [endCurve] 变化。
 
-Split curves are useful in situations where a widget must track the user's finger (which requires a linear animation), but can also be flung using a curve specified with the [endCurve] argument, after the finger is released. In such a case, the value of [split] would be the progress of the animation at the time when the finger was released.
+Split 曲线适用于这样的场景：组件必须跟随用户手指移动（这需要线性动画），但在手指抬起后又可以按指定曲线（通过 [endCurve] 参数指定）做出抛掷效果。在这种情况下，[split] 的值就是手指抬起那一刻动画的进度。
 
-For example, if [split] is set to 0.5, [beginCurve] is [Curves.linear], and [endCurve] is [Curves.easeOutCubic], then the bottom-left quarter of the curve will be a straight line, and the top-right quarter will contain the entire [Curves.easeOutCubic] curve.
+例如，若 [split] 设为 0.5，[beginCurve] 为 [Curves.linear]，[endCurve] 为 [Curves.easeOutCubic]，那么曲线左下四分之一段将是一条直线，右上四分之一段则会包含完整的 [Curves.easeOutCubic] 曲线。
 
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_split.mp4}
 
@@ -23,26 +23,26 @@ const Split(
 })
 ```
 
-Creates a split curve.
+创建一条分段曲线。
 
 ## 实例属性
 
 ### beginCurve
-The curve to use before [split] is reached.
+到达 [split] 之前使用的曲线。
 
-Defaults to [Curves.linear].
+默认为 [Curves.linear]。
 
 ### endCurve
-The curve to use after [split] is reached.
+到达 [split] 之后使用的曲线。
 
-Defaults to [Curves.easeOutCubic].
+默认为 [Curves.easeOutCubic]。
 
 ### split
-The progress value separating [beginCurve] from [endCurve].
+用于划分 [beginCurve] 和 [endCurve] 的进度值。
 
-The value before which the curve progresses according to [beginCurve] and after which the curve progresses according to [endCurve].
+在此值之前，曲线按 [beginCurve] 变化；在此值之后，曲线按 [endCurve] 变化。
 
-When t is exactly `split`, the curve has the value `split`.
+当 t 恰好等于 `split` 时，曲线的值为 `split`。
 
-Must be between 0 and 1.0, inclusively.
+必须介于 0 和 1.0 之间（包含两端）。
 

@@ -3,9 +3,9 @@ title: ProxyAnimation
 slug: ProxyAnimation-class
 ---
 
-An animation that is a proxy for another animation.
+作为另一个动画代理的动画。
 
-A proxy animation is useful because the parent animation can be mutated. For example, one object can create a proxy animation, hand the proxy to another object, and then later change the animation from which the proxy receives its value.
+代理动画之所以有用，是因为其父动画是可变的。例如，一个对象可以创建一个代理动画，将该代理交给另一个对象，然后再改变该代理从中获取值的动画。
 
 ## 构造函数
 
@@ -15,15 +15,14 @@ A proxy animation is useful because the parent animation can be mutated. For exa
 ProxyAnimation([Animation<double>? animation])
 ```
 
-Creates a proxy animation.
+创建一个代理动画。
 
-If the animation argument is omitted, the proxy animation will have the status [AnimationStatus.dismissed] and a value of 0.0.
+如果省略 animation 参数，该代理动画的状态将为 [AnimationStatus.dismissed]，值为 0.0。
 
 ## 实例属性
 
 ### parent
-no setter
-The animation whose value this animation will proxy.
+无设置器
+此动画将代理其值的动画。
 
-This value is mutable. When mutated, the listeners on the proxy animation will be transparently updated to be listening to the new parent animation.
-
+此值是可变的。改变时，代理动画上的监听器会自动更新为监听新的父动画。

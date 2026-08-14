@@ -3,41 +3,41 @@ title: AnimationStatus
 slug: AnimationStatus-enum
 ---
 
-The status of an animation.
+动画的状态。
 
 ## 枚举值
 
 ### dismissed
-The animation is stopped at the beginning.
+动画停止在起点。
 
 ### forward
-The animation is running from beginning to end.
+动画正在从起点运行到终点。
 
 ### reverse
-The animation is running backwards, from end to beginning.
+动画正在反向运行，从终点回到起点。
 
 ### completed
-The animation is stopped at the end.
+动画停止在终点。
 
 ## 实例属性
 
 ### isAnimating
 no setter
-Whether the animation is running in either direction.
+动画当前是否正在朝任一方向运行。
 
 ### isCompleted
 no setter
-Whether the animation is stopped at the end.
+动画是否停止在终点。
 
 ### isDismissed
 no setter
-Whether the animation is stopped at the beginning.
+动画是否停止在起点。
 
 ### isForwardOrCompleted
 no setter
 {@template flutter.animation.AnimationStatus.isForwardOrCompleted}
-Whether the current aim of the animation is toward completion.
+动画当前的目标方向是否朝向完成。
 
-Specifically, returns `true` for [AnimationStatus.forward] or [AnimationStatus.completed], and `false` for [AnimationStatus.reverse] or [AnimationStatus.dismissed].
+具体来说，当状态为 [AnimationStatus.forward] 或 [AnimationStatus.completed] 时返回 `true`；当状态为 [AnimationStatus.reverse] 或 [AnimationStatus.dismissed] 时返回 `false`。
 {@endtemplate}
-
+</content>

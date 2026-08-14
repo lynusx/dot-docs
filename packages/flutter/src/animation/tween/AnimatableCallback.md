@@ -7,5 +7,4 @@ slug: AnimatableCallback-typedef
 typedef AnimatableCallback<T> = T Function(double value)
 ```
 
-A typedef used by [Animatable.fromCallback] to create an [Animatable] from a callback.
-
+一个类型定义，供 [Animatable.fromCallback] 用于从回调创建 [Animatable]。

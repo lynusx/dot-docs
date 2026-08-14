@@ -3,18 +3,18 @@ title: Curve
 slug: Curve-class
 ---
 
-An parametric animation easing curve, i.e. a mapping of the unit interval to the unit interval.
+一种参数化的动画缓动曲线，即把单位区间映射到单位区间的一种映射关系。
 
-Easing curves are used to adjust the rate of change of an animation over time, allowing them to speed up and slow down, rather than moving at a constant rate.
+缓动曲线用于随时间调整动画的变化速率，使动画可以加速和减速，而不是以恒定速率移动。
 
-A [Curve] must map t=0.0 to 0.0 and t=1.0 to 1.0.
+[Curve] 必须将 t=0.0 映射到 0.0，将 t=1.0 映射到 1.0。
 
-See also:
+另请参阅：
 
-- [Curves], a collection of common animation easing curves.
-- [CurveTween], which can be used to apply a [Curve] to an [Animation].
-- [Canvas.drawArc], which draws an arc, and has nothing to do with easing curves.
-- [Animatable], for a more flexible interface that maps fractions to arbitrary values.
+- [Curves]，常见动画缓动曲线的集合。
+- [CurveTween]，可用于将 [Curve] 应用到 [Animation] 上。
+- [Canvas.drawArc]，用于绘制圆弧，与缓动曲线无关。
+- [Animatable]，一个更灵活的接口，可将分数值映射到任意值。
 
 ## 构造函数
 
@@ -24,24 +24,24 @@ See also:
 const Curve()
 ```
 
-Abstract const constructor to enable subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数，使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 实例属性
 
 ### flipped
-no setter
-Returns a new curve that is the reversed inversion of this one.
+无设置器
+返回一条新曲线，它是此曲线反转后的倒序版本。
 
-This is often useful with [CurvedAnimation.reverseCurve].
+这在配合 [CurvedAnimation.reverseCurve] 使用时通常很有用。
 
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_bounce_in.mp4}
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_flipped.mp4}
 
-See also:
+另请参阅：
 
-- [FlippedCurve], the class that is used to implement this getter.
-- [ReverseAnimation], which reverses an [Animation] rather than a [Curve].
-- [CurvedAnimation], which can take a separate curve and reverse curve.
+- [FlippedCurve]，用于实现此 getter 的类。
+- [ReverseAnimation]，它反转的是 [Animation] 而不是 [Curve]。
+- [CurvedAnimation]，可分别指定曲线和反向曲线。
 
 ## 实例方法
 
@@ -51,12 +51,12 @@ See also:
 double transform(double t)
 ```
 
-override
-Returns the value of the curve at point `t`.
+重写
+返回该曲线在点 `t` 处的值。
 
-This function must ensure the following:
-- The value of `t` must be between 0.0 and 1.0
-- Values of `t`=0.0 and `t`=1.0 must be mapped to 0.0 and 1.0, respectively.
+此函数必须确保以下几点：
+- `t` 的值必须在 0.0 到 1.0 之间
+- `t`=0.0 和 `t`=1.0 的值必须分别映射到 0.0 和 1.0。
 
-It is recommended that subclasses override [transformInternal] instead of this function, as the above cases are already handled in the default implementation of [transform], which delegates the remaining logic to [transformInternal].
+建议子类重写 [transformInternal] 而不是此函数，因为上述情况已经在 [transform] 的默认实现中处理好了，该默认实现会将剩余逻辑委托给 [transformInternal]。
 

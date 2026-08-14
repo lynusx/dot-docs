@@ -3,15 +3,15 @@ title: IntTween
 slug: IntTween-class
 ---
 
-An interpolation between two integers that rounds.
+两个整数之间的插值，结果会进行四舍五入。
 
-This class specializes the interpolation of [Tween<int>] to be appropriate for integers by interpolating between the given begin and end values and then rounding the result to the nearest integer.
+此类专门针对 [Tween<int>] 进行插值，通过在给定的起始值和结束值之间插值，再将结果四舍五入为最接近的整数，使其适用于整数类型。
 
-This is the closest approximation to a linear tween that is possible with an integer. Compare to [StepTween] and [Tween<double>].
+这是使用整数能实现的、最接近线性补间动画（Tween）的近似方式。可与 [StepTween] 和 [Tween<double>] 对比。
 
-The [begin] and [end] values must be set to non-null values before calling [lerp] or [transform].
+在调用 [lerp] 或 [transform] 之前，必须先将 [begin] 和 [end] 的值设置为非空值。
 
-See [Tween] for a discussion on how to use interpolation objects.
+如需了解如何使用插值对象，请参阅 [Tween]。
 
 ## 构造函数
 
@@ -21,7 +21,6 @@ See [Tween] for a discussion on how to use interpolation objects.
 IntTween({T? begin, T? end})
 ```
 
-Creates an int tween.
+创建一个整数补间动画。
 
-The [begin] and [end] properties must be non-null before the tween is first used, but the arguments can be null if the values are going to be filled in later.
-
+在此补间动画首次使用之前，[begin] 和 [end] 属性必须为非空值，但如果这些值稍后再填充，构造函数的参数可以为 null。

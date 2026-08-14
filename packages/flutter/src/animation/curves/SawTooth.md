@@ -3,9 +3,9 @@ title: SawTooth
 slug: SawTooth-class
 ---
 
-A sawtooth curve that repeats a given number of times over the unit interval.
+一条锯齿曲线，在单位区间内重复给定的次数。
 
-The curve rises linearly from 0.0 to 1.0 and then falls discontinuously back to 0.0 each iteration.
+曲线从 0.0 线性上升到 1.0，然后在每次迭代结束时不连续地跌回 0.0。
 
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_sawtooth.mp4}
 
@@ -17,10 +17,10 @@ The curve rises linearly from 0.0 to 1.0 and then falls discontinuously back to 
 const SawTooth(int count)
 ```
 
-Creates a sawtooth curve.
+创建一条锯齿曲线。
 
 ## 实例属性
 
 ### count
-The number of repetitions of the sawtooth pattern in the unit interval.
+锯齿模式在单位区间内的重复次数。
 

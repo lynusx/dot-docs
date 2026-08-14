@@ -3,13 +3,13 @@ title: TrainHoppingAnimation
 slug: TrainHoppingAnimation-class
 ---
 
-This animation starts by proxying one animation, but when the value of that animation crosses the value of the second (either because the second is going in the opposite direction, or because the one overtakes the other), the animation hops over to proxying the second animation.
+此动画一开始代理第一个动画，但当该动画的值与第二个动画的值交叉时（原因可能是第二个动画正朝相反方向运行，也可能是其中一个动画超过了另一个），该动画会跳跃到代理第二个动画。
 
-When the [TrainHoppingAnimation] starts proxying the second animation instead of the first, the [onSwitchedTrain] callback is called.
+当 [TrainHoppingAnimation] 从代理第一个动画切换为代理第二个动画时，会调用 [onSwitchedTrain] 回调。
 
-If the two animations start at the same value, then the [TrainHoppingAnimation] immediately hops to the second animation, and the [onSwitchedTrain] callback is not called. If only one animation is provided (i.e. if the second is null), then the [TrainHoppingAnimation] just proxies the first animation.
+如果两个动画的初始值相同，则 [TrainHoppingAnimation] 会立即跳跃到第二个动画，且不会调用 [onSwitchedTrain] 回调。如果只提供了一个动画（即第二个动画为 null），则 [TrainHoppingAnimation] 只会代理第一个动画。
 
-Since this object must track the two animations even when it has no listeners of its own, instead of shutting down when all its listeners are removed, it exposes a [dispose()] method. Call this method to shut this object down.
+由于即使此对象自身没有任何监听器，它也必须持续追踪这两个动画，因此它不会在所有监听器被移除时自动关闭，而是公开了一个 [dispose()] 方法。调用此方法即可关闭该对象。
 
 ## 构造函数
 
@@ -23,22 +23,22 @@ TrainHoppingAnimation(
 })
 ```
 
-Creates a train-hopping animation.
+创建一个跳跃动画（train-hopping animation）。
 
-The current train argument must not be null but the next train argument can be null. If the next train is null, then this object will just proxy the first animation and never hop.
+当前动画（current train）参数不能为 null，但下一个动画（next train）参数可以为 null。如果下一个动画为 null，则此对象只会代理第一个动画，且永不跳跃。
 
 ## 实例属性
 
 ### currentTrain
-no setter
-The animation that is currently driving this animation.
+无设置器
+当前驱动此动画的动画。
 
-The identity of this object will change from the first animation to the second animation when [onSwitchedTrain] is called.
+当调用 [onSwitchedTrain] 时，此对象所指代的实际动画会从第一个动画变为第二个动画。
 
 ### onSwitchedTrain
-Called when this animation switches to be driven by the second animation.
+当此动画切换为由第二个动画驱动时调用。
 
-This is not called if the two animations provided to the constructor have the same value at the time of the call to the constructor. In that case, the second animation is used from the start, and the first is ignored.
+如果传给构造函数的两个动画在调用构造函数时的值相同，则不会调用此回调。在这种情况下，会从一开始就使用第二个动画，而忽略第一个动画。
 
 ## 实例方法
 
@@ -48,6 +48,5 @@ This is not called if the two animations provided to the constructor have the sa
 void dispose()
 ```
 
-override
-Frees all the resources used by this performance. After this is called, this object is no longer usable.
-
+重写
+释放此动画使用的所有资源。调用此方法后，该对象将不再可用。

@@ -3,11 +3,11 @@ title: Animatable
 slug: Animatable-class
 ---
 
-An object that can produce a value of type [T] given an [Animation<double>] as input.
+一个对象，在给定 [Animation<double>] 作为输入时，可以生成类型为 [T] 的值。
 
-Typically, the values of the input animation are nominally in the range 0.0 to 1.0. In principle, however, any value could be provided.
+输入动画的值通常在 0.0 到 1.0 的范围内。不过原则上，也可以提供任意值。
 
-The main subclass of [Animatable] is [Tween].
+[Animatable] 的主要子类是 [Tween]。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ The main subclass of [Animatable] is [Tween].
 const Animatable()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ### fromCallback
 
@@ -25,11 +25,11 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const Animatable.fromCallback(AnimatableCallback<T> callback)
 ```
 
-Create a new [Animatable] from the provided [callback].
+根据提供的 [callback] 创建一个新的 [Animatable]。
 
-See also:
+另请参阅：
 
-- [Animation.drive], which provides an example for how this can be used.
+- [Animation.drive]，其中提供了如何使用此方法的示例。
 
 ## 实例方法
 
@@ -39,13 +39,13 @@ See also:
 Animation<T> animate(Animation<double> parent)
 ```
 
-Returns a new [Animation] that is driven by the given animation but that takes on values determined by this object.
+返回一个新的 [Animation]，它由给定的动画驱动，但取值由此对象决定。
 
-Essentially this returns an [Animation] that automatically applies the [evaluate] method to the parent's value.
+本质上，这会返回一个 [Animation]，它会自动将 [evaluate] 方法应用于父动画的值。
 
-See also:
+另请参阅：
 
-- [AnimationController.drive], which does the same thing from the opposite starting point.
+- [AnimationController.drive]，它从相反的起点做了同样的事。
 
 ### chain
 
@@ -53,11 +53,11 @@ See also:
 Animatable<T> chain(Animatable<double> parent)
 ```
 
-Returns a new [Animatable] whose value is determined by first evaluating the given parent and then evaluating this object at the result.
+返回一个新的 [Animatable]，其值先对给定的父对象求值，再用求得的结果对此对象求值来确定。
 
-This method represents function composition on [transform]: the [transform] method of the returned [Animatable] is the result of composing this object's [transform] method with the given parent's [transform] method.
+此方法表示在 [transform] 上的函数组合：返回的 [Animatable] 的 [transform] 方法，是将此对象的 [transform] 方法与给定父对象的 [transform] 方法组合的结果。
 
-This allows [Tween]s to be chained before obtaining an [Animation], without allocating an [Animation] for the intermediate result.
+这使得 [Tween] 可以在获取 [Animation] 之前先进行链式调用，而不必为中间结果分配 [Animation]。
 
 ### evaluate
 
@@ -65,14 +65,14 @@ This allows [Tween]s to be chained before obtaining an [Animation], without allo
 T evaluate(Animation<double> animation)
 ```
 
-The current value of this object for the given [Animation].
+此对象在给定 [Animation] 下的当前值。
 
-This function is implemented by deferring to [transform]. Subclasses that want to provide custom behavior should override [transform], not [evaluate].
+此函数通过委托给 [transform] 来实现。想要提供自定义行为的子类应重写 [transform]，而不是 [evaluate]。
 
-See also:
+另请参阅：
 
-- [transform], which is similar but takes a `t` value directly instead of an [Animation].
-- [animate], which creates an [Animation] out of this object, continually applying [evaluate].
+- [transform]，与此类似，但直接接受一个 `t` 值，而不是 [Animation]。
+- [animate]，它通过持续应用 [evaluate] 来根据此对象创建一个 [Animation]。
 
 ### transform
 
@@ -80,12 +80,11 @@ See also:
 T transform(double t)
 ```
 
-Returns the value of the object at point `t`.
+返回该对象在点 `t` 处的值。
 
-The value of `t` is nominally a fraction in the range 0.0 to 1.0, though in practice it may extend outside this range.
+`t` 的值名义上是 0.0 到 1.0 范围内的一个分数，但实际上可能超出此范围。
 
-See also:
+另请参阅：
 
-- [evaluate], which is a shorthand for applying [transform] to the value of an [Animation].
-- [Curve.transform], a similar method for easing curves.
-
+- [evaluate]，它是将 [transform] 应用于 [Animation] 的值的简写形式。
+- [Curve.transform]，一个用于缓动曲线的类似方法。

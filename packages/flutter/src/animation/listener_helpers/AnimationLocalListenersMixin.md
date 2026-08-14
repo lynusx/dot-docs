@@ -3,9 +3,9 @@ title: AnimationLocalListenersMixin
 slug: AnimationLocalListenersMixin-mixin
 ---
 
-A mixin that implements the [addListener]/[removeListener] protocol and notifies all the registered listeners when [notifyListeners] is called.
+一个混入（mixin），实现了 [addListener]/[removeListener] 协议，并在调用 [notifyListeners] 时通知所有已注册的监听器。
 
-This mixin requires that the mixing class provide methods [didRegisterListener] and [didUnregisterListener]. Implementations of these methods can be obtained by mixing in another mixin from this library, such as [AnimationLazyListenerMixin].
+此混入要求混入的类提供 [didRegisterListener] 和 [didUnregisterListener] 方法。可以通过混入本库中的另一个混入（如 [AnimationLazyListenerMixin]）来获得这些方法的实现。
 
 ## 实例方法
 
@@ -15,9 +15,9 @@ This mixin requires that the mixing class provide methods [didRegisterListener] 
 void addListener(VoidCallback listener)
 ```
 
-Calls the listener every time the value of the animation changes.
+每当动画的值发生变化时都会调用该监听器。
 
-Listeners can be removed with [removeListener].
+可以使用 [removeListener] 移除监听器。
 
 ### clearListeners
 
@@ -25,11 +25,11 @@ Listeners can be removed with [removeListener].
 void clearListeners()
 ```
 
-Removes all listeners added with [addListener].
+移除所有通过 [addListener] 添加的监听器。
 
-This method is typically called from the `dispose` method of the class using this mixin if the class also uses the [AnimationEagerListenerMixin].
+如果使用此混入的类同时也使用了 [AnimationEagerListenerMixin]，通常会从该类的 `dispose` 方法中调用此方法。
 
-Calling this method will not trigger [didUnregisterListener].
+调用此方法不会触发 [didUnregisterListener]。
 
 ### didRegisterListener
 
@@ -37,9 +37,9 @@ Calling this method will not trigger [didUnregisterListener].
 void didRegisterListener()
 ```
 
-Called immediately before a listener is added via [addListener].
+在通过 [addListener] 添加监听器之前立即调用。
 
-At the time this method is called the registered listener is not yet notified by [notifyListeners].
+调用此方法时，已注册的监听器尚未被 [notifyListeners] 通知。
 
 ### didUnregisterListener
 
@@ -47,9 +47,9 @@ At the time this method is called the registered listener is not yet notified by
 void didUnregisterListener()
 ```
 
-Called immediately after a listener is removed via [removeListener].
+在通过 [removeListener] 移除监听器之后立即调用。
 
-At the time this method is called the removed listener is no longer notified by [notifyListeners].
+调用此方法时，已移除的监听器不会再被 [notifyListeners] 通知。
 
 ### notifyListeners
 
@@ -57,9 +57,9 @@ At the time this method is called the removed listener is no longer notified by 
 void notifyListeners()
 ```
 
-Calls all the listeners.
+调用所有监听器。
 
-If listeners are added or removed during this function, the modifications will not change which listeners are called during this iteration.
+如果在此函数执行期间添加或移除了监听器，这些修改不会影响本次迭代中被调用的监听器。
 
 ### removeListener
 
@@ -67,7 +67,6 @@ If listeners are added or removed during this function, the modifications will n
 void removeListener(VoidCallback listener)
 ```
 
-Stop calling the listener every time the value of the animation changes.
+停止在动画的值发生变化时调用该监听器。
 
-Listeners can be added with [addListener].
-
+可以使用 [addListener] 添加监听器。

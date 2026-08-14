@@ -3,11 +3,11 @@ title: AnimationMean
 slug: AnimationMean-class
 ---
 
-An animation of [double]s that tracks the mean of two other animations.
+追踪另外两个动画平均值的 [double] 动画。
 
-The [status] of this animation is the status of the `right` animation if it is moving, and the `left` animation otherwise.
+此动画的 [status] 在 `right` 动画正在运行时为其状态，否则为 `left` 动画的状态。
 
-The [value] of this animation is the [double] that represents the mean value of the values of the `left` and `right` animations.
+此动画的 [value] 是一个 [double]，表示 `left` 和 `right` 动画的值的平均值。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ AnimationMean({
 })
 ```
 
-Creates an animation that tracks the mean of two other animations.
-
+创建一个追踪另外两个动画平均值的动画。

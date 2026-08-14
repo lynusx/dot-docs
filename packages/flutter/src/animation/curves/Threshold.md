@@ -3,7 +3,7 @@ title: Threshold
 slug: Threshold-class
 ---
 
-A curve that is 0.0 until it hits the threshold, then it jumps to 1.0.
+一条曲线，在达到阈值之前恒为 0.0，之后跳变为 1.0。
 
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_threshold.mp4}
 
@@ -15,12 +15,12 @@ A curve that is 0.0 until it hits the threshold, then it jumps to 1.0.
 const Threshold(double threshold)
 ```
 
-Creates a threshold curve.
+创建一条阈值曲线。
 
 ## 实例属性
 
 ### threshold
-The value before which the curve is 0.0 and after which the curve is 1.0.
+曲线取值为 0.0 与 1.0 的分界值。
 
-When t is exactly [threshold], the curve has the value 1.0.
+当 t 恰好等于 [threshold] 时，曲线的值为 1.0。
 

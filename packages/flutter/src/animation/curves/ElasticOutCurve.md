@@ -3,9 +3,9 @@ title: ElasticOutCurve
 slug: ElasticOutCurve-class
 ---
 
-An oscillating curve that shrinks in magnitude while overshooting its bounds.
+一条振荡曲线，其振幅不断减小，同时超出自身边界。
 
-An instance of this class using the default period of 0.4 is available as [Curves.elasticOut].
+使用默认周期 0.4 的此类实例可通过 [Curves.elasticOut] 获取。
 
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_elastic_out.mp4}
 
@@ -17,12 +17,12 @@ An instance of this class using the default period of 0.4 is available as [Curve
 const ElasticOutCurve([double period = 0.4])
 ```
 
-Creates an elastic-out curve.
+创建一条 elastic-out 曲线。
 
-Rather than creating a new instance, consider using [Curves.elasticOut].
+建议使用 [Curves.elasticOut]，而不是创建新实例。
 
 ## 实例属性
 
 ### period
-The duration of the oscillation.
+振荡的持续时间。
 

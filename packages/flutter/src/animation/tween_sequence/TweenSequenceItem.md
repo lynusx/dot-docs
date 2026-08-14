@@ -3,7 +3,7 @@ title: TweenSequenceItem
 slug: TweenSequenceItem-class
 ---
 
-A simple holder for one element of a [TweenSequence].
+用作 [TweenSequence] 中单个元素的简单容器。
 
 ## 构造函数
 
@@ -16,18 +16,18 @@ const TweenSequenceItem({
 })
 ```
 
-Construct a TweenSequenceItem.
+构造一个 TweenSequenceItem。
 
-The [weight] must be greater than 0.0.
+[weight] 必须大于 0.0。
 
 ## 实例属性
 
 ### tween
-Defines the value of the [TweenSequence] for the interval within the animation's duration indicated by [weight] and this item's position in the list of items.
+定义 [TweenSequence] 在某个区间内的值，该区间由 [weight] 以及此项在项目列表中的位置共同决定，位于动画的总时长之内。
 
 {@tool snippet}
 
-The value of this item can be "curved" by chaining it to a [CurveTween]. For example to create a tween that eases from 0.0 to 10.0:
+可以通过将此项与 [CurveTween] 链接来对其值进行"曲线化"处理。例如要创建一个从 0.0 缓动到 10.0 的补间动画：
 
 ```dart
 Tween<double>(begin: 0.0, end: 10.0)
@@ -36,7 +36,7 @@ Tween<double>(begin: 0.0, end: 10.0)
 {@end-tool}
 
 ### weight
-An arbitrary value that indicates the relative percentage of a [TweenSequence] animation's duration when [tween] will be used.
+一个任意值，用于指示 [TweenSequence] 动画总时长中使用 [tween] 的相对百分比。
 
-The percentage for an individual item is the item's weight divided by the sum of all of the items' weights.
+单个项的百分比等于该项的权重除以所有项权重之和。
 

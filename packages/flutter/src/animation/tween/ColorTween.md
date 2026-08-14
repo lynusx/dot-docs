@@ -3,13 +3,13 @@ title: ColorTween
 slug: ColorTween-class
 ---
 
-An interpolation between two colors.
+两种颜色之间的插值。
 
-This class specializes the interpolation of [Tween<Color>] to use [Color.lerp].
+此类专门针对 [Tween<Color>] 进行插值，使用 [Color.lerp] 实现。
 
-The values can be null, representing no color (which is distinct to transparent black, as represented by [Colors.transparent]).
+值可以为 null，表示无颜色（这与透明黑色不同，透明黑色由 [Colors.transparent] 表示）。
 
-See [Tween] for a discussion on how to use interpolation objects.
+如需了解如何使用插值对象，请参阅 [Tween]。
 
 ## 构造函数
 
@@ -19,11 +19,11 @@ See [Tween] for a discussion on how to use interpolation objects.
 ColorTween({T? begin, T? end})
 ```
 
-Creates a [Color] tween.
+创建一个 [Color] 补间动画（Tween）。
 
-The [begin] and [end] properties may be null; the null value is treated as transparent.
+[begin] 和 [end] 属性可以为 null；null 值会被视为透明。
 
-We recommend that you do not pass [Colors.transparent] as [begin] or [end] if you want the effect of fading in or out of transparent. Instead prefer null. [Colors.transparent] refers to black transparent and thus will fade out of or into black which is likely unwanted.
+如果你想实现淡入或淡出透明的效果，我们建议不要将 [Colors.transparent] 作为 [begin] 或 [end] 传入，而应优先使用 null。[Colors.transparent] 指的是透明黑色，因此会淡出或淡入黑色，这通常不是你想要的效果。
 
 ## 实例方法
 
@@ -33,6 +33,5 @@ We recommend that you do not pass [Colors.transparent] as [begin] or [end] if yo
 Color? lerp(double t)
 ```
 
-override
-Returns the value this variable has at the given animation clock value.
-
+重写
+返回此变量在给定动画时钟值下的值。

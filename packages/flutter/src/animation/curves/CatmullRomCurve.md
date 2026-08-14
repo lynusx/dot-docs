@@ -3,20 +3,20 @@ title: CatmullRomCurve
 slug: CatmullRomCurve-class
 ---
 
-An animation easing curve that passes smoothly through the given control points using a centripetal Catmull-Rom spline.
+一种动画缓动曲线，使用向心 Catmull-Rom 样条平滑地经过给定的控制点。
 
-When this curve is evaluated with [transform], the values will interpolate smoothly from one control point to the next, passing through (0.0, 0.0), the given points, and then (1.0, 1.0).
+使用 [transform] 对该曲线求值时，曲线值会从 (0.0, 0.0) 开始，平滑地插值经过各个给定点，最后到达 (1.0, 1.0)。
 
 {@macro flutter.animation.CatmullRomSpline}
 
-This class uses a centripetal Catmull-Rom curve (a [CatmullRomSpline]) as its internal representation. The term centripetal implies that it won't form loops or self-intersections within a single segment, and corresponds to a Catmull-Rom α (alpha) value of 0.5.
+此类使用向心 Catmull-Rom 曲线（一个 [CatmullRomSpline]）作为其内部表示形式。"向心"一词意味着它不会在单个线段内形成循环或自相交，对应的 Catmull-Rom α（alpha）值为 0.5。
 
-See also:
+另请参阅：
 
-- [CatmullRomSpline], the 2D spline that this curve uses to generate its values.
-- A Wikipedia article on [centripetal Catmull-Rom splines](https://en.wikipedia.org/wiki/Centripetal_Catmull%E2%80%93Rom_spline).
-- [CatmullRomCurve.new] for a description of the constraints put on the input control points.
-- This [paper on using Catmull-Rom splines](http://faculty.cs.tamu.edu/schaefer/research/cr_cad.pdf).
+- [CatmullRomSpline]，此曲线用于生成其取值的 2D 样条曲线。
+- 维基百科上关于 [向心 Catmull-Rom 样条曲线](https://en.wikipedia.org/wiki/Centripetal_Catmull%E2%80%93Rom_spline) 的文章。
+- [CatmullRomCurve.new]，其中描述了对输入控制点的约束条件。
+- 这篇 [关于使用 Catmull-Rom 样条曲线的论文](http://faculty.cs.tamu.edu/schaefer/research/cr_cad.pdf)。
 
 ## 构造函数
 
@@ -26,17 +26,17 @@ See also:
 CatmullRomCurve(List<Offset> controlPoints, {double tension = 0.0})
 ```
 
-Constructs a centripetal [CatmullRomCurve].
+构造一条向心 [CatmullRomCurve]。
 
-It takes a list of two or more points that describe the points that the curve must pass through. See [controlPoints] for a description of the restrictions placed on control points. In addition to the given [controlPoints], the curve will begin with an implicit control point at (0.0, 0.0) and end with an implicit control point at (1.0, 1.0), so that the curve begins and ends at those points.
+它接受一个包含 2 个或更多点的列表，用于描述该曲线必须经过的点。有关控制点的限制条件说明，请参阅 [controlPoints]。除了给定的 [controlPoints] 之外，曲线还会以 (0.0, 0.0) 处的一个隐式控制点作为起点，并以 (1.0, 1.0) 处的一个隐式控制点作为终点，从而使曲线在这两点开始和结束。
 
-The optional [tension] argument controls how tightly the curve approaches the given `controlPoints`. It must be in the range 0.0 to 1.0, inclusive. It defaults to 0.0, which provides the smoothest curve. A value of 1.0 is equivalent to a linear interpolation between points.
+可选参数 [tension] 控制曲线逼近给定 `controlPoints` 的紧密程度，取值范围为 0.0 到 1.0（闭区间）。默认值为 0.0，可提供最平滑的曲线；取值为 1.0 时，等价于在各点之间进行线性插值。
 
-The internal curve data structures are lazily computed the first time [transform] is called. If you would rather pre-compute the curve, use [CatmullRomCurve.precompute] instead.
+内部曲线数据结构会在首次调用 [transform] 时惰性计算。如果希望预先计算该曲线，请改用 [CatmullRomCurve.precompute]。
 
-See also:
+另请参阅：
 
-- This [paper on using Catmull-Rom splines](http://faculty.cs.tamu.edu/schaefer/research/cr_cad.pdf).
+- 这篇 [关于使用 Catmull-Rom 样条曲线的论文](http://faculty.cs.tamu.edu/schaefer/research/cr_cad.pdf)。
 
 ### precompute
 
@@ -47,9 +47,9 @@ CatmullRomCurve.precompute(
 })
 ```
 
-Constructs a centripetal [CatmullRomCurve].
+构造一条向心 [CatmullRomCurve]。
 
-Same as [CatmullRomCurve.new], but it precomputes the internal curve data structures for a more predictable computation load.
+与 [CatmullRomCurve.new] 相同，但它会预先计算内部曲线数据结构，从而使计算负载更加可预测。
 
 ## 静态方法
 
@@ -63,34 +63,34 @@ bool validateControlPoints(
 })
 ```
 
-Validates that a given set of control points for a [CatmullRomCurve] is well-formed and will not produce a spline that self-intersects.
+验证给定的一组 [CatmullRomCurve] 控制点是否格式正确，并且不会生成自相交的样条曲线。
 
-This method is also used in debug mode to validate a curve to make sure that it won't violate the contract for the [CatmullRomCurve.new] constructor.
+调试模式下，该方法还用于验证曲线，以确保它不会违反 [CatmullRomCurve.new] 构造函数的约定。
 
-If in debug mode, and `reasons` is non-null, this function will fill in `reasons` with descriptions of the problems encountered. The `reasons` argument is ignored in release mode.
+在调试模式下，如果 `reasons` 非空，此函数会用遇到的问题描述填充 `reasons`。在发布模式下，`reasons` 参数会被忽略。
 
-In release mode, this function can be used to decide if a proposed modification to the curve will result in a valid curve.
+在发布模式下，该函数可用于判断对曲线提出的修改是否会产生一条有效的曲线。
 
 ## 实例属性
 
 ### controlPoints
-The control points used to create this curve.
+用于创建此曲线的控制点。
 
-The `dx` value of each [Offset] in [controlPoints] represents the animation value at which the curve should pass through the `dy` value of the same control point.
+[controlPoints] 中每个 [Offset] 的 `dx` 值代表曲线应经过同一控制点 `dy` 值时所对应的动画取值。
 
-The [controlPoints] list must meet the following criteria:
+[controlPoints] 列表必须满足以下条件：
 
-- The list must contain at least two points.
-- The X value of each point must be greater than 0.0 and less then 1.0.
-- The X values of each point must be greater than the previous point's X value (i.e. monotonically increasing). The Y values are not constrained.
-- The resulting spline must be single-valued in X. That is, for each X value, there must be exactly one Y value. This means that the control points must not generated a spline that loops or overlaps itself.
+- 该列表必须至少包含 2 个点。
+- 每个点的 X 值必须大于 0.0 且小于 1.0。
+- 每个点的 X 值必须大于前一个点的 X 值（即单调递增）。Y 值不受约束。
+- 生成的样条曲线在 X 方向上必须是单值的。也就是说，每个 X 值必须恰好对应一个 Y 值。这意味着这些控制点不能生成自我循环或重叠的样条曲线。
 
-The static function [validateControlPoints] can be used to check that these conditions are met, and will return true if they are. In debug mode, it will also optionally return a list of reasons in text form. In debug mode, the constructor will assert that these conditions are met and print the reasons if the assert fires.
+可以使用静态函数 [validateControlPoints] 来检查是否满足这些条件，满足时会返回 true。在调试模式下，它还可以选择以文本形式返回问题原因列表。在调试模式下，构造函数会断言这些条件均已满足，并在断言触发时打印出原因。
 
-When the curve is evaluated with [transform], the values will interpolate smoothly from one control point to the next, passing through (0.0, 0.0), the given control points, and (1.0, 1.0).
+使用 [transform] 对该曲线求值时，曲线值会从一个控制点平滑插值到下一个控制点，依次经过 (0.0, 0.0)、给定的控制点，最后到达 (1.0, 1.0)。
 
 ### tension
-The "tension" of the curve.
+曲线的"张力"（tension）。
 
-The [tension] attribute controls how tightly the curve approaches the given [controlPoints]. It must be in the range 0.0 to 1.0, inclusive. It is optional, and defaults to 0.0, which provides the smoothest curve. A value of 1.0 is equivalent to a linear interpolation between control points.
+[tension] 属性控制曲线逼近给定 [controlPoints] 的紧密程度，取值范围为 0.0 到 1.0（闭区间）。此属性可选，默认值为 0.0，可提供最平滑的曲线；取值为 1.0 时，等价于在各控制点之间进行线性插值。
 

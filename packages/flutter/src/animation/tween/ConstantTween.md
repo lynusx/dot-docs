@@ -3,7 +3,7 @@ title: ConstantTween
 slug: ConstantTween-class
 ---
 
-A tween with a constant value.
+一个具有恒定值的补间动画（Tween）。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ A tween with a constant value.
 ConstantTween(T value)
 ```
 
-Create a tween whose [begin] and [end] values equal [value].
+创建一个补间动画，其 [begin] 和 [end] 值都等于 [value]。
 
 ## 实例方法
 
@@ -23,6 +23,5 @@ Create a tween whose [begin] and [end] values equal [value].
 T lerp(double t)
 ```
 
-override
-This tween doesn't interpolate, it always returns the same value.
-
+重写
+此补间动画不进行插值，它总是返回相同的值。

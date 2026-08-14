@@ -3,23 +3,23 @@ title: AnimationWithParentMixin
 slug: AnimationWithParentMixin-mixin
 ---
 
-Implements most of the [Animation] interface by deferring its behavior to a given [parent] Animation.
+通过将行为委托给给定的 [parent] Animation，实现 [Animation] 接口的大部分功能。
 
-To implement an [Animation] that is driven by a parent, it is only necessary to mix in this class, implement [parent], and implement `T get value`.
+要实现一个由父动画驱动的 [Animation]，只需混入此类，实现 [parent]，并实现 `T get value` 即可。
 
-To define a mapping from values in the range 0..1, consider subclassing [Tween] instead.
+如需定义从 0 到 1 范围内的值的映射，请考虑改为继承 [Tween]。
 
 ## 实例属性
 
 ### parent
-no setter
-The animation whose value this animation will proxy.
+无设置器
+此动画将代理其值的动画。
 
-This animation must remain the same for the lifetime of this object. If you wish to proxy a different animation at different times, consider using [ProxyAnimation].
+在此对象的生命周期内，该动画必须保持不变。如果希望在不同时刻代理不同的动画，请考虑使用 [ProxyAnimation]。
 
 ### status
-no setter
-The current status of this animation.
+无设置器
+此动画的当前状态。
 
 ## 实例方法
 
@@ -29,9 +29,9 @@ The current status of this animation.
 void addListener(VoidCallback listener)
 ```
 
-Calls the listener every time the value of the animation changes.
+每当动画的值发生变化时调用该监听器。
 
-Listeners can be removed with [removeListener].
+可以使用 [removeListener] 移除监听器。
 
 ### addStatusListener
 
@@ -39,9 +39,9 @@ Listeners can be removed with [removeListener].
 void addStatusListener(AnimationStatusListener listener)
 ```
 
-Calls listener every time the status of the animation changes.
+每当动画的状态发生变化时调用该监听器。
 
-Listeners can be removed with [removeStatusListener].
+可以使用 [removeStatusListener] 移除监听器。
 
 ### removeListener
 
@@ -49,9 +49,9 @@ Listeners can be removed with [removeStatusListener].
 void removeListener(VoidCallback listener)
 ```
 
-Stop calling the listener every time the value of the animation changes.
+停止在动画的值发生变化时调用该监听器。
 
-Listeners can be added with [addListener].
+可以使用 [addListener] 添加监听器。
 
 ### removeStatusListener
 
@@ -59,7 +59,6 @@ Listeners can be added with [addListener].
 void removeStatusListener(AnimationStatusListener listener)
 ```
 
-Stops calling the listener every time the status of the animation changes.
+停止在动画的状态发生变化时调用该监听器。
 
-Listeners can be added with [addStatusListener].
-
+可以使用 [addStatusListener] 添加监听器。

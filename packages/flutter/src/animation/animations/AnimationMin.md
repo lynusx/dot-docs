@@ -3,9 +3,9 @@ title: AnimationMin
 slug: AnimationMin-class
 ---
 
-An animation that tracks the minimum of two other animations.
+追踪另外两个动画中较小值的动画。
 
-The [value] of this animation is the minimum of the values of [first] and [next].
+此动画的 [value] 是 [first] 和 [next] 的值中的较小者。
 
 ## 构造函数
 
@@ -15,7 +15,6 @@ The [value] of this animation is the minimum of the values of [first] and [next]
 AnimationMin(Animation<T> first, Animation<T> next)
 ```
 
-Creates an [AnimationMin].
+创建一个 [AnimationMin]。
 
-Either argument can be an [AnimationMin] itself to combine multiple animations.
-
+两个参数都可以是 [AnimationMin] 本身，以此组合多个动画。

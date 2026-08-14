@@ -3,19 +3,19 @@ title: CurvedAnimation
 slug: CurvedAnimation-class
 ---
 
-An animation that applies a curve to another animation.
+将曲线应用于另一个动画的动画。
 
-[CurvedAnimation] is useful when you want to apply a non-linear [Curve] to an animation object, especially if you want different curves when the animation is going forward vs when it is going backward.
+当需要将非线性 [Curve] 应用于动画对象时，[CurvedAnimation] 十分有用，尤其是在需要动画正向和反向运行时使用不同曲线的情况下。
 
-Depending on the given curve, the output of the [CurvedAnimation] could have a wider range than its input. For example, elastic curves such as [Curves.elasticIn] will significantly overshoot or undershoot the default range of 0.0 to 1.0.
+根据给定曲线的不同，[CurvedAnimation] 的输出范围可能比其输入范围更宽。例如，像 [Curves.elasticIn] 这样的弹性曲线会明显超出或不及 0.0 到 1.0 的默认范围。
 
-If you want to apply a [Curve] to a [Tween], consider using [CurveTween].
+如果想将 [Curve] 应用于 [Tween]，请考虑使用 [CurveTween]。
 
-A [CurvedAnimation] should be disposed when no longer needed to clean up any listeners that it may have added. Disposing the parent animation (typically the [AnimationController]) will also clean up this object. Do not create a [CurvedAnimation] inside a `build` method because it would leak any added listeners on every rebuild. If [reverseCurve] is not needed, prefer `parent.drive(CurveTween(curve: curve))` which does not require separate disposal.
+不再需要 [CurvedAnimation] 时应将其释放，以清理它可能添加的所有监听器。释放父动画（通常是 [AnimationController]）也会一并清理此对象。不要在 `build` 方法内创建 [CurvedAnimation]，因为这会导致每次重建时都泄漏已添加的监听器。如果不需要 [reverseCurve]，则优先使用 `parent.drive(CurveTween(curve: curve))`，它无需单独释放。
 
 {@tool snippet}
 
-The following code snippet shows how you can apply a curve to a linear animation produced by an [AnimationController] `controller`.
+下面的代码片段展示了如何将曲线应用于由 [AnimationController] `controller` 生成的线性动画。
 
 ```dart
 final Animation<double> animation = CurvedAnimation(
@@ -26,7 +26,7 @@ final Animation<double> animation = CurvedAnimation(
 {@end-tool}
 {@tool snippet}
 
-This second code snippet shows how to apply a different curve in the forward direction than in the reverse direction. This can't be done using a [CurveTween] (since [Tween]s are not aware of the animation direction when they are applied).
+第二个代码片段展示了如何在正向和反向使用不同的曲线。这无法通过 [CurveTween] 实现（因为 [Tween] 在应用时并不知道动画的方向）。
 
 ```dart
 final Animation<double> animation = CurvedAnimation(
@@ -37,13 +37,13 @@ final Animation<double> animation = CurvedAnimation(
 ```
 {@end-tool}
 
-By default, the [reverseCurve] matches the forward [curve].
+默认情况下，[reverseCurve] 与正向的 [curve] 相同。
 
-See also:
+另请参阅：
 
-- [CurveTween], for an alternative way of expressing the first sample above.
-- [AnimationController], for examples of creating and disposing of an [AnimationController].
-- [Curve.flipped] and [FlippedCurve], which provide the reverse of a [Curve].
+- [CurveTween]，可用另一种方式表达上面的第一个示例。
+- [AnimationController]，其中有创建和释放 [AnimationController] 的示例。
+- [Curve.flipped] 和 [FlippedCurve]，可提供 [Curve] 的反向效果。
 
 ## 构造函数
 
@@ -57,28 +57,28 @@ CurvedAnimation({
 })
 ```
 
-Creates a curved animation.
+创建一个曲线动画。
 
 ## 实例属性
 
 ### curve
-The curve to use in the forward direction.
+正向使用的曲线。
 
 ### isDisposed
-True if this CurvedAnimation has been disposed.
+如果此 CurvedAnimation 已被释放，则为 true。
 
 ### parent
-override
-The animation to which this animation applies a curve.
+重写
+此动画应用曲线的目标动画。
 
 ### reverseCurve
-The curve to use in the reverse direction.
+反向使用的曲线。
 
-If the parent animation changes direction without first reaching the [AnimationStatus.completed] or [AnimationStatus.dismissed] status, the [CurvedAnimation] stays on the same curve (albeit in the opposite direction) to avoid visual discontinuities.
+如果父动画在到达 [AnimationStatus.completed] 或 [AnimationStatus.dismissed] 状态之前就改变了方向，[CurvedAnimation] 会保持在同一条曲线上（只是方向相反），以避免视觉上的不连续。
 
-Because [CurvedAnimation] may add listeners to its parent, it must be created once (for example in [State.initState]) and disposed in [State.dispose]. Do not recreate it on every build as it would leak any added listeners on every rebuild. If [reverseCurve] is not needed, prefer `parent.drive(CurveTween(curve: curve))` which does not require separate disposal.
+由于 [CurvedAnimation] 可能会向其父动画添加监听器，因此必须只创建一次（例如在 [State.initState] 中），并在 [State.dispose] 中释放。不要在每次构建时都重新创建它，否则会导致每次重建时都泄漏已添加的监听器。如果不需要 [reverseCurve]，则优先使用 `parent.drive(CurveTween(curve: curve))`，它无需单独释放。
 
-If this field is null, uses [curve] in both directions.
+如果此字段为 null，则正向和反向都使用 [curve]。
 
 ## 实例方法
 
@@ -88,5 +88,4 @@ If this field is null, uses [curve] in both directions.
 void dispose()
 ```
 
-Cleans up any listeners added by this CurvedAnimation.
-
+清理此 CurvedAnimation 添加的所有监听器。

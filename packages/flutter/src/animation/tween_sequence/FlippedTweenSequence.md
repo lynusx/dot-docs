@@ -3,11 +3,11 @@ title: FlippedTweenSequence
 slug: FlippedTweenSequence-class
 ---
 
-Enables creating a flipped [Animation] whose value is defined by a sequence of [Tween]s.
+用于创建一个翻转的 [Animation]，其值由一系列 [Tween] 定义。
 
-This creates a [TweenSequence] that evaluates to a result that flips the tween both horizontally and vertically.
+这会创建一个 [TweenSequence]，其求值结果会在水平和垂直两个方向上翻转该补间动画。
 
-This tween sequence assumes that the evaluated result has to be a double between 0.0 and 1.0.
+此补间动画序列假定求值结果必须是介于 0.0 和 1.0 之间的 double 值。
 
 ## 构造函数
 
@@ -17,9 +17,9 @@ This tween sequence assumes that the evaluated result has to be a double between
 FlippedTweenSequence(List<TweenSequenceItem<T>> items)
 ```
 
-Creates a flipped [TweenSequence].
+创建一个翻转的 [TweenSequence]。
 
-The [items] parameter must be a list of one or more [TweenSequenceItem]s.
+[items] 参数必须是一个或多个 [TweenSequenceItem] 组成的列表。
 
-There's a small cost associated with building a `TweenSequence` so it's best to reuse one, rather than rebuilding it on every frame, when that's possible.
+构建一个 `TweenSequence` 会有一定的开销，因此在可能的情况下最好复用同一个实例，而不是在每一帧都重新构建。
 

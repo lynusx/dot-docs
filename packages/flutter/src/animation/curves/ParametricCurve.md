@@ -3,14 +3,14 @@ title: ParametricCurve
 slug: ParametricCurve-class
 ---
 
-An abstract class providing an interface for evaluating a parametric curve.
+一个抽象类，提供了求值参数曲线的接口。
 
-A parametric curve transforms a parameter (hence the name) `t` along a curve to the value of the curve at that value of `t`. The curve can be of arbitrary dimension, but is typically a 1D, 2D, or 3D curve.
+参数曲线会将沿曲线的参数（因此得名）`t` 转换为该 `t` 值处曲线的取值。曲线可以是任意维度的，但通常是一维、二维或三维曲线。
 
-See also:
+另请参阅：
 
-- [Curve], a 1D animation easing curve that starts at 0.0 and ends at 1.0.
-- [Curve2D], a parametric curve that transforms the parameter to a 2D point.
+- [Curve]，一条从 0.0 开始、到 1.0 结束的一维动画缓动曲线。
+- [Curve2D]，一条将参数转换为二维点的参数曲线。
 
 ## 构造函数
 
@@ -20,7 +20,7 @@ See also:
 const ParametricCurve()
 ```
 
-Abstract const constructor to enable subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数，使子类得以提供 const 构造函数，从而可用于 const 表达式中。
 
 ## 实例方法
 
@@ -30,11 +30,11 @@ Abstract const constructor to enable subclasses to provide const constructors so
 T transform(double t)
 ```
 
-Returns the value of the curve at point `t`.
+返回曲线在 `t` 点处的取值。
 
-This method asserts that t is between 0 and 1 before delegating to [transformInternal].
+此方法会先断言 t 的值介于 0 和 1 之间，然后再委托给 [transformInternal]。
 
-It is recommended that subclasses override [transformInternal] instead of this function, as the above case is already handled in the default implementation of [transform], which delegates the remaining logic to [transformInternal].
+建议子类重写 [transformInternal] 而非此方法，因为上述边界检查已经在 [transform] 的默认实现中处理好了，[transform] 会把其余逻辑委托给 [transformInternal]。
 
 ### transformInternal
 
@@ -42,7 +42,7 @@ It is recommended that subclasses override [transformInternal] instead of this f
 T transformInternal(double t)
 ```
 
-Returns the value of the curve at point `t`.
+返回曲线在 `t` 点处的取值。
 
-The given parametric value `t` will be between 0.0 and 1.0, inclusive.
+给定的参数值 `t` 会介于 0.0 和 1.0 之间（包含两端）。
 

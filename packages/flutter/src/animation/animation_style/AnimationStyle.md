@@ -3,9 +3,9 @@ title: AnimationStyle
 slug: AnimationStyle-class
 ---
 
-Used to override the default parameters of an animation.
+用于覆盖动画的默认参数。
 
-Currently, this class is used by the following widgets:
+目前，以下组件使用此类：
 - [Expansible]
 - [ExpansionTile]
 - [MaterialApp]
@@ -14,9 +14,9 @@ Currently, this class is used by the following widgets:
 - [showBottomSheet]
 - [showModalBottomSheet]
 
-If [duration] and [reverseDuration] are set to [Duration.zero], the corresponding animation will be disabled.
+如果将 [duration] 和 [reverseDuration] 设置为 [Duration.zero]，则相应的动画将被禁用。
 
-All of the parameters are optional. If no parameters are specified, the default animation will be used.
+所有参数均为可选。如果未指定任何参数，则使用默认动画。
 
 ## 构造函数
 
@@ -31,12 +31,12 @@ const AnimationStyle({
 })
 ```
 
-Creates an instance of Animation Style class.
+创建一个 Animation Style 类的实例。
 
 ## 静态属性
 
 ### noAnimation
-Creates an instance of Animation Style class with no animation.
+创建一个无动画的 Animation Style 类实例。
 
 ## 静态方法
 
@@ -46,21 +46,21 @@ Creates an instance of Animation Style class with no animation.
 AnimationStyle? lerp(AnimationStyle? a, AnimationStyle? b, double t)
 ```
 
-Linearly interpolate between two animation styles.
+在两个动画样式之间进行线性插值。
 
 ## 实例属性
 
 ### curve
-When specified, the animation will use this curve.
+如果指定，动画将使用此曲线。
 
 ### duration
-When specified, the animation will use this duration.
+如果指定，动画将使用此时长。
 
 ### reverseCurve
-When specified, the reverse animation will use this curve.
+如果指定，反向动画将使用此曲线。
 
 ### reverseDuration
-When specified, the reverse animation will use this duration.
+如果指定，反向动画将使用此时长。
 
 ## 实例方法
 
@@ -75,7 +75,7 @@ AnimationStyle copyWith({
 })
 ```
 
-Creates a new [AnimationStyle] based on the current selection, with the provided parameters overridden.
+基于当前选择创建一个新的 [AnimationStyle]，并覆盖所提供的参数。
 
 ### merge
 
@@ -83,9 +83,9 @@ Creates a new [AnimationStyle] based on the current selection, with the provided
 AnimationStyle merge(AnimationStyle? other)
 ```
 
-Creates a new [AnimationStyle] that is a combination of this animation style and the given `other` animation style.
+创建一个新的 [AnimationStyle]，它是此动画样式与给定的 `other` 动画样式的组合。
 
-If `other` is non-null, its non-null properties are used to override the corresponding properties of this style.
+如果 `other` 非空，则使用其非空属性覆盖此样式中对应的属性。
 
-Returns this animation style if `other` is null.
+如果 `other` 为空，则返回此动画样式。
 

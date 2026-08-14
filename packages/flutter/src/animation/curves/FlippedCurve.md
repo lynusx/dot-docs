@@ -3,22 +3,22 @@ title: FlippedCurve
 slug: FlippedCurve-class
 ---
 
-A curve that is the reversed inversion of its given curve.
+一条曲线，是给定曲线经反转后再取反的结果。
 
-This curve evaluates the given curve in reverse (i.e., from 1.0 to 0.0 as t increases from 0.0 to 1.0) and returns the inverse of the given curve's value (i.e., 1.0 minus the given curve's value).
+此曲线以反向方式对给定曲线求值（即随着 t 从 0.0 增加到 1.0，曲线值从 1.0 变化到 0.0），并返回给定曲线取值的相反数（即 1.0 减去给定曲线的值）。
 
-This is the class used to implement the [flipped] getter on curves.
+用于实现曲线上 [flipped] 获取器的正是这个类。
 
-This is often useful with [CurvedAnimation.reverseCurve].
+这在 [CurvedAnimation.reverseCurve] 中经常会用到。
 
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_bounce_in.mp4}
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_flipped.mp4}
 
-See also:
+另请参阅：
 
-- [Curve.flipped], which provides the [FlippedCurve] of a [Curve].
-- [ReverseAnimation], which reverses an [Animation] rather than a [Curve].
-- [CurvedAnimation], which can take a separate curve and reverse curve.
+- [Curve.flipped]，用于获取某个 [Curve] 对应的 [FlippedCurve]。
+- [ReverseAnimation]，反转的是 [Animation] 而非 [Curve]。
+- [CurvedAnimation]，可分别指定正向曲线和反向曲线。
 
 ## 构造函数
 
@@ -28,10 +28,10 @@ See also:
 const FlippedCurve(Curve curve)
 ```
 
-Creates a flipped curve.
+创建一条翻转曲线。
 
 ## 实例属性
 
 ### curve
-The curve that is being flipped.
+被翻转的曲线。
 

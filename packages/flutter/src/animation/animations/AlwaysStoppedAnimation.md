@@ -3,9 +3,9 @@ title: AlwaysStoppedAnimation
 slug: AlwaysStoppedAnimation-class
 ---
 
-An animation that is always stopped at a given value.
+始终停在给定值的动画。
 
-The [status] is always [AnimationStatus.forward].
+[status] 始终为 [AnimationStatus.forward]。
 
 ## 构造函数
 
@@ -15,7 +15,6 @@ The [status] is always [AnimationStatus.forward].
 const AlwaysStoppedAnimation(T value)
 ```
 
-Creates an [AlwaysStoppedAnimation] with the given value.
+使用给定值创建一个 [AlwaysStoppedAnimation]。
 
-Since the [value] and [status] of an [AlwaysStoppedAnimation] can never change, the listeners can never be called. It is therefore safe to reuse an [AlwaysStoppedAnimation] instance in multiple places. If the [value] to be used is known at compile time, the constructor should be called as a `const` constructor.
-
+由于 [AlwaysStoppedAnimation] 的 [value] 和 [status] 永远不会改变，因此永远不会调用监听器。所以可以放心地在多处复用同一个 [AlwaysStoppedAnimation] 实例。如果要使用的 [value] 在编译期已知，应将构造函数作为 `const` 构造函数调用。

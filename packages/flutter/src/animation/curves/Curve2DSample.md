@@ -3,12 +3,12 @@ title: Curve2DSample
 slug: Curve2DSample-class
 ---
 
-A class that holds a sample of a 2D parametric curve, containing the [value] (the X, Y coordinates) of the curve at the parametric value [t].
+一个用于保存二维参数曲线采样点的类，其中包含曲线在参数值 [t] 处的 [value]（即 X、Y 坐标）。
 
-See also:
+另请参阅：
 
-- [Curve2D.generateSamples], which generates samples of this type.
-- [Curve2D], a parametric curve that maps a double parameter to a 2D location.
+- [Curve2D.generateSamples]，用于生成此类型的采样点。
+- [Curve2D]，一条将 double 类型参数映射为二维位置的参数曲线。
 
 ## 构造函数
 
@@ -18,13 +18,13 @@ See also:
 const Curve2DSample(double t, Offset value)
 ```
 
-Creates an object that holds a sample; used with [Curve2D] subclasses.
+创建一个保存采样点的对象；用于配合 [Curve2D] 的子类使用。
 
 ## 实例属性
 
 ### t
-The parametric location of this sample point along the curve.
+此采样点沿曲线的参数位置。
 
 ### value
-The value (the X, Y coordinates) of the curve at parametric value [t].
+曲线在参数值 [t] 处的取值（即 X、Y 坐标）。
 

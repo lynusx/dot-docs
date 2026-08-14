@@ -3,19 +3,19 @@ title: ThreePointCubic
 slug: ThreePointCubic-class
 ---
 
-A cubic polynomial composed of two curves that share a common center point.
+一个由两条共享公共中心点的曲线组成的三次多项式。
 
-The curve runs through three points: (0,0), the [midpoint], and (1,1).
+该曲线经过三个点：(0,0)、[midpoint] 以及 (1,1)。
 
-The [Curves] class contains a curve defined with this class: [Curves.easeInOutCubicEmphasized].
+[Curves] 类中包含一条使用此类定义的曲线：[Curves.easeInOutCubicEmphasized]。
 
-The [ThreePointCubic] class implements third-order Bézier curves, where two curves share an interior [midpoint] that the curve passes through. If the control points surrounding the middle point ([b1], and [a2]) are not collinear with the middle point, then the curve's derivative will have a discontinuity (a cusp) at the shared middle point.
+[ThreePointCubic] 类实现的是三阶贝塞尔曲线，其中两条曲线共享一个曲线会经过的内部 [midpoint]。如果中间点周围的控制点（[b1] 和 [a2]）与该中间点不共线，那么曲线的导数会在共享的中间点处出现不连续（即出现尖点）。
 
-See also:
+另请参阅：
 
-- [Curves], where many more predefined curves are available.
-- [Cubic], which defines a single cubic polynomial.
-- [CatmullRomCurve], a curve which passes through specific values.
+- [Curves]，其中提供了更多预定义曲线。
+- [Cubic]，定义单个三次多项式。
+- [CatmullRomCurve]，一条经过特定值的曲线。
 
 ## 构造函数
 
@@ -31,36 +31,36 @@ const ThreePointCubic(
 )
 ```
 
-Creates two cubic curves that share a common control point.
+创建两条共享公共控制点的三次曲线。
 
-Rather than creating a new instance, consider using one of the common three-point cubic curves in [Curves].
+比起创建新实例，更推荐使用 [Curves] 中已提供的常见三点三次曲线。
 
-The arguments correspond to the control points for the two curves, including the [midpoint], but do not include the two implied end points at (0,0) and (1,1), which are fixed.
+这些参数对应两条曲线的控制点，包括 [midpoint]，但不包括 (0,0) 和 (1,1) 这两个固定不变的隐含端点。
 
 ## 实例属性
 
 ### a1
-The coordinates of the first control point of the first curve.
+第一条曲线第一个控制点的坐标。
 
-The line through the point (0, 0) and this control point is tangent to the curve at the point (0, 0).
+经过点 (0, 0) 和该控制点的直线，在点 (0, 0) 处与曲线相切。
 
 ### a2
-The coordinates of the first control point of the second curve.
+第二条曲线第一个控制点的坐标。
 
-The line through the [midpoint] and this control point is tangent to the curve approaching the [midpoint].
+经过 [midpoint] 和该控制点的直线，在曲线逼近 [midpoint] 时与曲线相切。
 
 ### b1
-The coordinates of the second control point of the first curve.
+第一条曲线第二个控制点的坐标。
 
-The line through the [midpoint] and this control point is tangent to the curve approaching the [midpoint].
+经过 [midpoint] 和该控制点的直线，在曲线逼近 [midpoint] 时与曲线相切。
 
 ### b2
-The coordinates of the second control point of the second curve.
+第二条曲线第二个控制点的坐标。
 
-The line through the point (1, 1) and this control point is tangent to the curve at (1, 1).
+经过点 (1, 1) 和该控制点的直线，在点 (1, 1) 处与曲线相切。
 
 ### midpoint
-The coordinates of the middle shared point.
+共享中间点的坐标。
 
-The curve will go through this point. If the control points surrounding this middle point ([b1], and [a2]) are not colinear with this point, then the curve's derivative will have a discontinuity (a cusp) at this point.
+该曲线会经过此点。如果此中间点周围的控制点（[b1] 和 [a2]）与该点不共线，那么曲线的导数会在此点处出现不连续（即出现尖点）。
 

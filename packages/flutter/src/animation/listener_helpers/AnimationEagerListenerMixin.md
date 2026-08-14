@@ -3,9 +3,9 @@ title: AnimationEagerListenerMixin
 slug: AnimationEagerListenerMixin-mixin
 ---
 
-A mixin that replaces the [didRegisterListener]/[didUnregisterListener] contract with a dispose contract.
+一个混入（mixin），用一套 dispose 约定替换了 [didRegisterListener]/[didUnregisterListener] 约定。
 
-This mixin provides implementations of [didRegisterListener] and [didUnregisterListener], and therefore can be used in conjunction with mixins that require these methods, [AnimationLocalListenersMixin] and [AnimationLocalStatusListenersMixin].
+此混入提供了 [didRegisterListener] 和 [didUnregisterListener] 的实现，因此可以与需要这些方法的混入（如 [AnimationLocalListenersMixin] 和 [AnimationLocalStatusListenersMixin]）搭配使用。
 
 ## 实例方法
 
@@ -15,7 +15,7 @@ This mixin provides implementations of [didRegisterListener] and [didUnregisterL
 void didRegisterListener()
 ```
 
-This implementation ignores listener registrations.
+此实现会忽略监听器注册。
 
 ### didUnregisterListener
 
@@ -23,7 +23,7 @@ This implementation ignores listener registrations.
 void didUnregisterListener()
 ```
 
-This implementation ignores listener registrations.
+此实现会忽略监听器注册。
 
 ### dispose
 
@@ -31,5 +31,4 @@ This implementation ignores listener registrations.
 void dispose()
 ```
 
-Release the resources used by this object. The object is no longer usable after this method is called.
-
+释放此对象所使用的资源。调用此方法后，该对象将不再可用。

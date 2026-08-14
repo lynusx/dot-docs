@@ -3,16 +3,16 @@ title: ReverseAnimation
 slug: ReverseAnimation-class
 ---
 
-An animation that is the reverse of another animation.
+作为另一个动画反向的动画。
 
-If the parent animation is running forward from 0.0 to 1.0, this animation is running in reverse from 1.0 to 0.0.
+如果父动画正从 0.0 正向运行到 1.0，则此动画会反向从 1.0 运行到 0.0。
 
-Using a [ReverseAnimation] is different from using a [Tween] with a `begin` of 1.0 and an `end` of 0.0 because the tween does not change the status or direction of the animation.
+使用 [ReverseAnimation] 与使用 `begin` 为 1.0、`end` 为 0.0 的 [Tween] 不同，因为补间动画不会改变动画的状态或方向。
 
-See also:
+另请参阅：
 
-- [Curve.flipped] and [FlippedCurve], which provide a similar effect but on [Curve]s.
-- [CurvedAnimation], which can take separate curves for when the animation is going forward than for when it is going in reverse.
+- [Curve.flipped] 和 [FlippedCurve]，它们在 [Curve] 上提供了类似的效果。
+- [CurvedAnimation]，可以为动画的正向和反向分别指定不同的曲线。
 
 ## 构造函数
 
@@ -22,10 +22,9 @@ See also:
 ReverseAnimation(Animation<double> parent)
 ```
 
-Creates a reverse animation.
+创建一个反向动画。
 
 ## 实例属性
 
 ### parent
-The animation whose value and direction this animation is reversing.
-
+此动画所反转的值和方向所属的动画。

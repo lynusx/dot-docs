@@ -3,7 +3,7 @@ title: ReverseTween
 slug: ReverseTween-class
 ---
 
-A [Tween] that evaluates its [parent] in reverse.
+一个 [Tween]，以相反方向对其 [parent] 求值。
 
 ## 构造函数
 
@@ -13,12 +13,11 @@ A [Tween] that evaluates its [parent] in reverse.
 ReverseTween(Tween<T> parent)
 ```
 
-Construct a [Tween] that evaluates its [parent] in reverse.
+构造一个 [Tween]，以相反方向对其 [parent] 求值。
 
 ## 实例属性
 
 ### parent
-This tween's value is the same as the parent's value evaluated in reverse.
+此补间动画（Tween）的值与父对象反向求值后的值相同。
 
-This tween's [begin] is the parent's [end] and its [end] is the parent's [begin]. The [lerp] method returns `parent.lerp(1.0 - t)` and its [evaluate] method is similar.
-
+此补间动画的 [begin] 是父对象的 [end]，其 [end] 是父对象的 [begin]。[lerp] 方法返回 `parent.lerp(1.0 - t)`，其 [evaluate] 方法与此类似。

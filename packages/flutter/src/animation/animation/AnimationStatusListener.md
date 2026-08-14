@@ -7,5 +7,5 @@ slug: AnimationStatusListener-typedef
 typedef AnimationStatusListener = void Function(AnimationStatus status)
 ```
 
-Signature for listeners attached using [Animation.addStatusListener].
-
+通过 [Animation.addStatusListener] 附加的监听器的函数签名。
+</content>

@@ -3,15 +3,15 @@ title: StepTween
 slug: StepTween-class
 ---
 
-An interpolation between two integers that floors.
+两个整数之间的插值，结果会向下取整。
 
-This class specializes the interpolation of [Tween<int>] to be appropriate for integers by interpolating between the given begin and end values and then using [double.floor] to return the current integer component, dropping the fractional component.
+此类专门针对 [Tween<int>] 进行插值，通过在给定的起始值和结束值之间插值，再使用 [double.floor] 返回当前的整数部分（丢弃小数部分），使其适用于整数类型。
 
-This results in a value that is never greater than the equivalent value from a linear double interpolation. Compare to [IntTween].
+这样得到的值永远不会大于线性 double 插值得到的等效值。可与 [IntTween] 对比。
 
-The [begin] and [end] values must be set to non-null values before calling [lerp] or [transform].
+在调用 [lerp] 或 [transform] 之前，必须先将 [begin] 和 [end] 的值设置为非空值。
 
-See [Tween] for a discussion on how to use interpolation objects.
+如需了解如何使用插值对象，请参阅 [Tween]。
 
 ## 构造函数
 
@@ -21,7 +21,6 @@ See [Tween] for a discussion on how to use interpolation objects.
 StepTween({T? begin, T? end})
 ```
 
-Creates an [int] tween that floors.
+创建一个向下取整的 [int] 补间动画（Tween）。
 
-The [begin] and [end] properties must be non-null before the tween is first used, but the arguments can be null if the values are going to be filled in later.
-
+在此补间动画首次使用之前，[begin] 和 [end] 属性必须为非空值，但如果这些值稍后再填充，构造函数的参数可以为 null。

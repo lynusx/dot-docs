@@ -3,38 +3,38 @@ title: AnimationController
 slug: AnimationController-class
 ---
 
-A controller for an animation.
+动画的控制器。
 
-This class lets you perform tasks such as:
+此类可让你执行以下任务：
 
-- Play an animation [forward] or in [reverse], or [stop] an animation.
-- Set the animation to a specific [value].
-- Define the [upperBound] and [lowerBound] values of an animation.
-- Create a [fling] animation effect using a physics simulation.
+- 让动画 [forward]（正向播放）或 [reverse]（反向播放），或 [stop]（停止）动画。
+- 将动画设置为某个特定的 [value]。
+- 定义动画的 [upperBound]（上限值）和 [lowerBound]（下限值）。
+- 使用物理模拟创建 [fling]（快速滑动）动画效果。
 
-By default, an [AnimationController] linearly produces values that range from 0.0 to 1.0, during a given duration.
+默认情况下，[AnimationController] 会在给定的时长内线性生成介于 0.0 到 1.0 之间的值。
 
-When the animation is actively animating, the animation controller generates a new value each time the device running your app is ready to display a new frame (typically, this rate is around 60–120 values per second). If the animation controller is associated with a [State] through a [TickerProvider], then its updates will be silenced when that [State]'s subtree is disabled as defined by [TickerMode]; time will still elapse, and methods like [forward] and [stop] can still be called and will change the value, but the controller will not generate new values on its own.
+当动画正在活跃运行时，每当运行应用的设备准备好显示新的一帧（通常这个频率约为每秒 60 到 120 个值），动画控制器就会生成一个新值。如果动画控制器通过 [TickerProvider] 与某个 [State] 相关联，那么当该 [State] 的子树按 [TickerMode] 的定义被禁用时，控制器的更新会被静默；此时时间仍会继续流逝，[forward] 和 [stop] 等方法仍可被调用并会改变值，但控制器不会自行生成新值。
 
-## Ticker providers
+## Ticker 提供者
 
-An [AnimationController] needs a [TickerProvider], which is configured using the `vsync` argument on the constructor. The constructor uses the [TickerProvider] to create a [Ticker], which the [AnimationController] uses to step through the animation it controls.
+[AnimationController] 需要一个 [TickerProvider]，通过构造函数上的 `vsync` 参数来配置。构造函数会使用该 [TickerProvider] 创建一个 [Ticker]，[AnimationController] 借助它来推进所控制的动画。
 
-For advice on obtaining a ticker provider, see [TickerProvider]. Typically the relevant [State] serves as the ticker provider, after applying a suitable mixin (like [SingleTickerProviderStateMixin]) to cause the [State] subclass to implement [TickerProvider].
+关于如何获取 Ticker 提供者的建议，请参阅 [TickerProvider]。通常情况下，相关的 [State] 在应用了合适的混入（如 [SingleTickerProviderStateMixin]）之后即可充当 Ticker 提供者，使该 [State] 子类实现 [TickerProvider]。
 
-## Life cycle
+## 生命周期
 
-An [AnimationController] should be [dispose]d when it is no longer needed. This reduces the likelihood of leaks. When used with a [StatefulWidget], it is common for an [AnimationController] to be created in the [State.initState] method and then disposed in the [State.dispose] method.
+不再需要 [AnimationController] 时应对其调用 [dispose]。这样可以降低发生资源泄漏的可能性。当与 [StatefulWidget] 一起使用时，通常会在 [State.initState] 方法中创建 [AnimationController]，然后在 [State.dispose] 方法中将其释放。
 
-## Using [Future]s with [AnimationController]
+## 在 [AnimationController] 中使用 [Future]
 
-The methods that start animations return a [TickerFuture] object which completes when the animation completes successfully, and never throws an error; if the animation is canceled, the future never completes. This object also has a [TickerFuture.orCancel] property which returns a future that completes when the animation completes successfully, and completes with an error when the animation is aborted.
+用于启动动画的方法会返回一个 [TickerFuture] 对象，该对象会在动画成功完成时结束（complete），并且永远不会抛出错误；如果动画被取消，该 Future 将永远不会结束。此对象还具有一个 [TickerFuture.orCancel] 属性，它返回一个 Future：该 Future 在动画成功完成时结束，在动画被中止时则以错误结束。
 
-This can be used to write code such as the `fadeOutAndUpdateState` method below.
+利用这一点，可以编写出如下面 `fadeOutAndUpdateState` 方法这样的代码。
 
 {@tool snippet}
 
-Here is a stateful `Foo` widget. Its [State] uses the [SingleTickerProviderStateMixin] to implement the necessary [TickerProvider], creating its controller in the [State.initState] method and disposing of it in the [State.dispose] method. The duration of the controller is configured from a property in the `Foo` widget; as that changes, the [State.didUpdateWidget] method is used to update the controller.
+下面是一个有状态的 `Foo` 组件。它的 [State] 使用 [SingleTickerProviderStateMixin] 实现所需的 [TickerProvider]，在 [State.initState] 方法中创建控制器，并在 [State.dispose] 方法中将其释放。控制器的时长根据 `Foo` 组件中的一个属性配置；当该属性发生变化时，使用 [State.didUpdateWidget] 方法来更新控制器。
 
 ```dart
 class Foo extends StatefulWidget {
@@ -53,7 +53,7 @@ class _FooState extends State<Foo> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
     _controller = AnimationController(
-      vsync: this, // the SingleTickerProviderStateMixin
+      vsync: this, // 即 SingleTickerProviderStateMixin
       duration: widget.duration,
     );
   }
@@ -79,7 +79,7 @@ class _FooState extends State<Foo> with SingleTickerProviderStateMixin {
 {@end-tool}
 {@tool snippet}
 
-The following method (for a [State] subclass) drives two animation controllers using Dart's asynchronous syntax for awaiting [Future] objects:
+下面的方法（用于某个 [State] 子类）使用 Dart 中等待 [Future] 对象的异步语法来驱动两个动画控制器：
 
 ```dart
 Future<void> fadeOutAndUpdateState() async {
@@ -90,23 +90,23 @@ Future<void> fadeOutAndUpdateState() async {
       dismissed = true;
     });
   } on TickerCanceled {
-    // the animation got canceled, probably because we were disposed
+    // 动画被取消了，可能是因为我们已被释放（disposed）
   }
 }
 ```
 {@end-tool}
 
-The assumption in the code above is that the animation controllers are being disposed in the [State] subclass' override of the [State.dispose] method. Since disposing the controller cancels the animation (raising a [TickerCanceled] exception), the code here can skip verifying whether [State.mounted] is still true at each step. (Again, this assumes that the controllers are created in [State.initState] and disposed in [State.dispose], as described in the previous section.)
+上面代码的前提假设是，这些动画控制器会在 [State] 子类重写的 [State.dispose] 方法中被释放。由于释放控制器会取消动画（抛出 [TickerCanceled] 异常），因此这里的代码在每一步都无需验证 [State.mounted] 是否仍为 true。（同样，这里假设控制器是按照上一节所述，在 [State.initState] 中创建、在 [State.dispose] 中释放的。）
 
 {@tool dartpad}
-This example shows how to use [AnimationController] and [SlideTransition] to create an animated digit like you might find on an old pinball machine our your car's odometer.  New digit values slide into place from below, as the old value slides upwards and out of view. Taps that occur while the controller is already animating cause the controller's [AnimationController.duration] to be reduced so that the visuals don't fall behind.
+此示例展示了如何使用 [AnimationController] 和 [SlideTransition] 创建一个类似老式弹球机或汽车里程表上的动态数字效果。新的数字值从下方滑入到位，旧的数字值则向上滑出视野。如果在控制器已经处于动画过程中发生了点击，会缩短控制器的 [AnimationController.duration]，以避免画面表现滞后。
 
-** See code in examples/api/lib/animation/animation_controller/animated_digit.0.dart **
+** 代码见 examples/api/lib/animation/animation_controller/animated_digit.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Tween], the base class for converting an [AnimationController] to a range of values of other types.
+- [Tween]，将 [AnimationController] 转换为其他类型取值范围的基类。
 
 ## 构造函数
 
@@ -125,19 +125,19 @@ AnimationController({
 })
 ```
 
-Creates an animation controller.
+创建一个动画控制器。
 
-- `value` is the initial value of the animation. If defaults to the lower bound.
+- `value` 是动画的初始值。若未指定，默认为下限值。
 
-- [duration] is the length of time this animation should last.
+- [duration] 是此动画应持续的时长。
 
-- [debugLabel] is a string to help identify this animation during debugging (used by [toString]).
+- [debugLabel] 是一个字符串，用于在调试时帮助识别此动画（由 [toString] 使用）。
 
-- [lowerBound] is the smallest value this animation can obtain and the value at which this animation is deemed to be dismissed.
+- [lowerBound] 是此动画可取得的最小值，也是此动画被判定为已解除（dismissed）时的值。
 
-- [upperBound] is the largest value this animation can obtain and the value at which this animation is deemed to be completed.
+- [upperBound] 是此动画可取得的最大值，也是此动画被判定为已完成（completed）时的值。
 
-- `vsync` is the required [TickerProvider] for the current context. It can be changed by calling [resync]. See [TickerProvider] for advice on obtaining a ticker provider.
+- `vsync` 是当前上下文所需的 [TickerProvider]，为必填参数，可通过调用 [resync] 更改。关于如何获取 Ticker 提供者的建议，请参阅 [TickerProvider]。
 
 ### unbounded
 
@@ -152,94 +152,94 @@ AnimationController.unbounded({
 })
 ```
 
-Creates an animation controller with no upper or lower bound for its value.
+创建一个值没有上限或下限的动画控制器。
 
-- [value] is the initial value of the animation.
+- [value] 是动画的初始值。
 
-- [duration] is the length of time this animation should last.
+- [duration] 是此动画应持续的时长。
 
-- [debugLabel] is a string to help identify this animation during debugging (used by [toString]).
+- [debugLabel] 是一个字符串，用于在调试时帮助识别此动画（由 [toString] 使用）。
 
-- `vsync` is the required [TickerProvider] for the current context. It can be changed by calling [resync]. See [TickerProvider] for advice on obtaining a ticker provider.
+- `vsync` 是当前上下文所需的 [TickerProvider]，为必填参数，可通过调用 [resync] 更改。关于如何获取 Ticker 提供者的建议，请参阅 [TickerProvider]。
 
-This constructor is most useful for animations that will be driven using a physics simulation, especially when the physics simulation has no pre-determined bounds.
+此构造函数最适用于将通过物理模拟驱动的动画，尤其是在该物理模拟没有预先确定边界的情况下。
 
 ## 实例属性
 
 ### animationBehavior
-The behavior of the controller when [AccessibilityFeatures.disableAnimations] is true.
+当 [AccessibilityFeatures.disableAnimations] 为 true 时，此控制器的行为方式。
 
-Defaults to [AnimationBehavior.normal] for the [AnimationController.new] constructor, and [AnimationBehavior.preserve] for the [AnimationController.unbounded] constructor.
+对于 [AnimationController.new] 构造函数，默认为 [AnimationBehavior.normal]；对于 [AnimationController.unbounded] 构造函数，默认为 [AnimationBehavior.preserve]。
 
 ### debugLabel
-A label that is used in the [toString] output. Intended to aid with identifying animation controller instances in debug output.
+用于 [toString] 输出中的标签。旨在帮助在调试输出中识别动画控制器实例。
 
 ### duration
-The length of time this animation should last.
+此动画应持续的时长。
 
-If [reverseDuration] is specified, then [duration] is only used when going [forward]. Otherwise, it specifies the duration going in both directions.
+如果指定了 [reverseDuration]，那么 [duration] 只会在 [forward]（正向播放）时使用；否则，它会指定两个方向上的时长。
 
 ### isAnimating
-override
-no setter
-Whether this animation is currently animating in either the forward or reverse direction.
+重写
+无设置器
+此动画当前是否正在正向或反向播放。
 
-This is separate from whether it is actively ticking. An animation controller's ticker might get muted, in which case the animation controller's callbacks will no longer fire even though time is continuing to pass. See [Ticker.muted] and [TickerMode].
+这与它是否正在活跃地打点（ticking）是两回事。动画控制器的 Ticker 可能会被静音，此时即便时间仍在继续流逝，动画控制器的回调也不会再触发。参见 [Ticker.muted] 和 [TickerMode]。
 
-If the animation was stopped (e.g. with [stop] or by setting a new [value]), [isAnimating] will return `false` but the [status] will not change, so the value of [AnimationStatus.isAnimating] might still be `true`.
+如果动画已被停止（例如通过 [stop] 或设置一个新的 [value]），[isAnimating] 将返回 `false`，但 [status] 不会随之改变，因此 [AnimationStatus.isAnimating] 的值可能仍为 `true`。
 
 ### lastElapsedDuration
-no setter
-The amount of time that has passed between the time the animation started and the most recent tick of the animation.
+无设置器
+自动画开始到最近一次动画打点之间经过的时间。
 
-If the controller is not animating, the last elapsed duration is null.
+如果控制器当前未在动画中，则最近经过时长为 null。
 
 ### lowerBound
-The value at which this animation is deemed to be dismissed.
+此动画被判定为已解除（dismissed）时的值。
 
 ### reverseDuration
-The length of time this animation should last when going in [reverse].
+此动画在 [reverse]（反向播放）时应持续的时长。
 
-The value of [duration] is used if [reverseDuration] is not specified or set to null.
+如果未指定 [reverseDuration] 或将其设置为 null，则使用 [duration] 的值。
 
 ### upperBound
-The value at which this animation is deemed to be completed.
+此动画被判定为已完成（completed）时的值。
 
 ### value
-override
-no setter
-The current value of the animation.
+重写
+无设置器
+此动画的当前值。
 
-Setting this value notifies all the listeners that the value changed.
+设置此值会通知所有监听器该值已发生变化。
 
-Setting this value also stops the controller if it is currently running; if this happens, it also notifies all the status listeners.
+如果控制器当前正在运行，设置此值还会停止控制器；如果发生这种情况，还会通知所有状态监听器。
 
 ### value
-Stops the animation controller and sets the current value of the animation.
+停止动画控制器，并设置动画的当前值。
 
-The new value is clamped to the range set by [lowerBound] and [upperBound].
+新值会被限制（clamp）在 [lowerBound] 和 [upperBound] 所设定的范围内。
 
-Value listeners are notified even if this does not change the value. Status listeners are notified if the animation was previously playing.
+即使该值未发生变化，值监听器也会收到通知。如果动画此前正在播放，状态监听器也会收到通知。
 
 {@template flutter.animation.AnimationController.ticker_canceled}
-The most recently returned [TickerFuture], if any, is marked as having been canceled, meaning the future never completes and its [TickerFuture.orCancel] derivative future completes with a [TickerCanceled] error.
+最近一次返回的 [TickerFuture]（如果有的话）会被标记为已取消，这意味着该 Future 永远不会结束，其派生的 [TickerFuture.orCancel] Future 会以 [TickerCanceled] 错误结束。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [reset], which is equivalent to setting [value] to [lowerBound].
-- [stop], which aborts the animation without changing its value or status and without dispatching any notifications other than completing or canceling the [TickerFuture].
-- [forward], [reverse], [animateTo], [animateWith], [animateBackWith], [fling], and [repeat], which start the animation controller.
+- [reset]，等效于将 [value] 设置为 [lowerBound]。
+- [stop]，中止动画而不改变其值或状态，除了使 [TickerFuture] 完成或取消之外不会分发任何其他通知。
+- [forward]、[reverse]、[animateTo]、[animateWith]、[animateBackWith]、[fling] 和 [repeat]，用于启动动画控制器。
 
 ### velocity
-no setter
-The rate of change of [value] per second.
+无设置器
+[value] 每秒的变化速率。
 
-If [isAnimating] is false, then [value] is not changing and the rate of change is zero.
+如果 [isAnimating] 为 false，则 [value] 不会变化，变化速率为零。
 
 ### view
-no setter
-Returns an [Animation<double>] for this animation controller, so that a pointer to this object can be passed around without allowing users of that pointer to mutate the [AnimationController] state.
+无设置器
+为此动画控制器返回一个 [Animation<double>]，这样就可以传递指向该对象的指针，而不允许该指针的使用者修改 [AnimationController] 的状态。
 
 ## 实例方法
 
@@ -253,15 +253,15 @@ TickerFuture animateBack(
 })
 ```
 
-Drives the animation from its current value to the given target, "backward".
+将动画从当前值驱动到给定目标值，"反向"进行。
 
-Returns a [TickerFuture] that completes when the animation is complete.
+返回一个 [TickerFuture]，它会在动画完成时结束。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 
-During the animation, [status] is reported as [AnimationStatus.reverse] regardless of whether `target` < [value] or not. At the end of the animation, when `target` is reached, [status] is reported as [AnimationStatus.dismissed].
+在动画过程中，无论 `target` 是否小于 [value]，[status] 都会报告为 [AnimationStatus.reverse]。动画结束、`target` 被到达时，[status] 会报告为 [AnimationStatus.dismissed]。
 
-If the `target` argument is the same as the current [value] of the animation, then this won't animate, and the returned [TickerFuture] will be already complete.
+如果 `target` 参数与动画当前的 [value] 相同，则不会执行动画，返回的 [TickerFuture] 会已经处于结束状态。
 
 ### animateBackWith
 
@@ -269,15 +269,15 @@ If the `target` argument is the same as the current [value] of the animation, th
 TickerFuture animateBackWith(Simulation simulation)
 ```
 
-Drives the animation according to the given simulation with a [status] of [AnimationStatus.reverse].
+根据给定的模拟驱动动画，[status] 为 [AnimationStatus.reverse]。
 
 {@macro flutter.animation.AnimationController.animateWith}
 
-The [status] is always [AnimationStatus.reverse] for the entire duration of the simulation.
+在整个模拟持续期间，[status] 始终为 [AnimationStatus.reverse]。
 
-See also:
+另请参阅：
 
-- [animateWith], which is like this method but the status is always [AnimationStatus.forward].
+- [animateWith]，与此方法类似，但状态始终为 [AnimationStatus.forward]。
 
 ### animateTo
 
@@ -289,15 +289,15 @@ TickerFuture animateTo(
 })
 ```
 
-Drives the animation from its current value to the given target, "forward".
+将动画从当前值驱动到给定目标值，"正向"进行。
 
-Returns a [TickerFuture] that completes when the animation is complete.
+返回一个 [TickerFuture]，它会在动画完成时结束。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 
-During the animation, [status] is reported as [AnimationStatus.forward] regardless of whether `target` > [value] or not. At the end of the animation, when `target` is reached, [status] is reported as [AnimationStatus.completed].
+在动画过程中，无论 `target` 是否大于 [value]，[status] 都会报告为 [AnimationStatus.forward]。动画结束、`target` 被到达时，[status] 会报告为 [AnimationStatus.completed]。
 
-If the `target` argument is the same as the current [value] of the animation, then this won't animate, and the returned [TickerFuture] will be already complete.
+如果 `target` 参数与动画当前的 [value] 相同，则不会执行动画，返回的 [TickerFuture] 会已经处于结束状态。
 
 ### animateWith
 
@@ -305,21 +305,21 @@ If the `target` argument is the same as the current [value] of the animation, th
 TickerFuture animateWith(Simulation simulation)
 ```
 
-Drives the animation according to the given simulation.
+根据给定的模拟驱动动画。
 
 {@template flutter.animation.AnimationController.animateWith}
-The values from the simulation are clamped to the [lowerBound] and [upperBound]. To avoid this, consider creating the [AnimationController] using the [AnimationController.unbounded] constructor.
+来自该模拟的值会被限制（clamp）在 [lowerBound] 和 [upperBound] 之间。若要避免这种情况，可以考虑使用 [AnimationController.unbounded] 构造函数来创建 [AnimationController]。
 
-Returns a [TickerFuture] that completes when the animation is complete.
+返回一个 [TickerFuture]，它会在动画完成时结束。
 
-The most recently returned [TickerFuture], if any, is marked as having been canceled, meaning the future never completes and its [TickerFuture.orCancel] derivative future completes with a [TickerCanceled] error.
+最近一次返回的 [TickerFuture]（如果有的话）会被标记为已取消，这意味着该 Future 永远不会结束，其派生的 [TickerFuture.orCancel] Future 会以 [TickerCanceled] 错误结束。
 {@endtemplate}
 
-The [status] is always [AnimationStatus.forward] for the entire duration of the simulation.
+在整个模拟持续期间，[status] 始终为 [AnimationStatus.forward]。
 
-See also:
+另请参阅：
 
-- [animateBackWith], which is like this method but the status is always [AnimationStatus.reverse].
+- [animateBackWith]，与此方法类似，但状态始终为 [AnimationStatus.reverse]。
 
 ### dispose
 
@@ -327,8 +327,8 @@ See also:
 void dispose()
 ```
 
-override
-Release the resources used by this object. The object is no longer usable after this method is called.
+重写
+释放此对象所使用的资源。调用此方法后，该对象将不再可用。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 
@@ -342,15 +342,15 @@ TickerFuture fling({
 })
 ```
 
-Drives the animation with a spring (within [lowerBound] and [upperBound]) and initial velocity.
+通过弹簧效果（在 [lowerBound] 和 [upperBound] 范围内）以及初始速度来驱动动画。
 
-If velocity is positive, the animation will complete, otherwise it will dismiss. The velocity is specified in units per second. If the [SemanticsBinding.disableAnimations] flag is set, the velocity is somewhat arbitrarily multiplied by 200.
+如果速度为正，动画将完成；否则将解除（dismiss）。速度以每秒单位数指定。如果设置了 [SemanticsBinding.disableAnimations] 标志，速度会被一个较为随意的系数 200 相乘。
 
-The [springDescription] parameter can be used to specify a custom [SpringType.criticallyDamped] or [SpringType.overDamped] spring with which to drive the animation. By default, a [SpringType.criticallyDamped] spring is used. See [SpringDescription.withDampingRatio] for how to create a suitable [SpringDescription].
+[springDescription] 参数可用于指定一个自定义的 [SpringType.criticallyDamped]（临界阻尼）或 [SpringType.overDamped]（过阻尼）弹簧来驱动动画。默认使用 [SpringType.criticallyDamped] 弹簧。关于如何创建合适的 [SpringDescription]，请参阅 [SpringDescription.withDampingRatio]。
 
-The resulting spring simulation cannot be of type [SpringType.underDamped]; such a spring would oscillate rather than fling.
+生成的弹簧模拟不能是 [SpringType.underDamped]（欠阻尼）类型；这种弹簧会产生振荡而不是快速滑动效果。
 
-Returns a [TickerFuture] that completes when the animation is complete.
+返回一个 [TickerFuture]，它会在动画完成时结束。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 
@@ -360,15 +360,15 @@ Returns a [TickerFuture] that completes when the animation is complete.
 TickerFuture forward({double? from})
 ```
 
-Starts running this animation forwards (towards the end).
+开始正向（朝末尾方向）运行此动画。
 
-Returns a [TickerFuture] that completes when the animation is complete.
+返回一个 [TickerFuture]，它会在动画完成时结束。
 
-If [from] is non-null, it will be set as the current [value] before running the animation.
+如果 [from] 非空，会在运行动画之前将其设置为当前的 [value]。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 
-During the animation, [status] is reported as [AnimationStatus.forward], which switches to [AnimationStatus.completed] when [upperBound] is reached at the end of the animation.
+在动画过程中，[status] 会报告为 [AnimationStatus.forward]；当动画结束、到达 [upperBound] 时，会切换为 [AnimationStatus.completed]。
 
 ### repeat
 
@@ -382,17 +382,17 @@ TickerFuture repeat({
 })
 ```
 
-Starts running this animation in the forward direction, and restarts the animation when it completes.
+开始沿正向运行此动画，并在动画完成后重新开始。
 
-Defaults to repeating between the [lowerBound] and [upperBound] of the [AnimationController] when no explicit value is set for [min] and [max].
+如果未为 [min] 和 [max] 显式设置值，默认在 [AnimationController] 的 [lowerBound] 和 [upperBound] 之间重复播放。
 
-With [reverse] set to true, instead of always starting over at [min] the starting value will alternate between [min] and [max] values on each repeat. The [status] will be reported as [AnimationStatus.reverse] when the animation runs from [max] to [min].
+将 [reverse] 设置为 true 后，起始值不会每次都从 [min] 重新开始，而是在每次重复时在 [min] 和 [max] 值之间交替。当动画从 [max] 运行到 [min] 时，[status] 会报告为 [AnimationStatus.reverse]。
 
-Each run of the animation will have a duration of `period`. If `period` is not provided, [duration] will be used instead, which has to be set before [repeat] is called either in the constructor or later by using the [duration] setter.
+动画的每次运行时长为 `period`。如果未提供 `period`，则改用 [duration]，该值必须在调用 [repeat] 之前设置好，可以在构造函数中设置，也可以之后通过 [duration] 的设置器设置。
 
-If a value is passed to [count], the animation will perform that many iterations before stopping. Otherwise, the animation repeats indefinitely.
+如果给 [count] 传入了一个值，动画会在执行完相应次数的迭代后停止；否则动画会无限重复。
 
-Returns a [TickerFuture] that never completes, unless a [count] is specified. The [TickerFuture.orCancel] future completes with an error when the animation is stopped (e.g. with [stop]).
+返回一个 [TickerFuture]，除非指定了 [count]，否则该 Future 永远不会结束。当动画被停止时（例如通过 [stop]），[TickerFuture.orCancel] 这个 Future 会以错误结束。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 
@@ -402,15 +402,15 @@ Returns a [TickerFuture] that never completes, unless a [count] is specified. Th
 void reset()
 ```
 
-Sets the controller's value to [lowerBound], stopping the animation (if in progress), and resetting to its beginning point, or dismissed state.
+将控制器的值设置为 [lowerBound]，停止动画（如果正在进行），并重置到起始点，即已解除（dismissed）状态。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 
-See also:
+另请参阅：
 
-- [value], which can be explicitly set to a specific value as desired.
-- [forward], which starts the animation in the forward direction.
-- [stop], which aborts the animation without changing its value or status and without dispatching any notifications other than completing or canceling the [TickerFuture].
+- [value]，可根据需要显式设置为某个特定值。
+- [forward]，用于正向启动动画。
+- [stop]，中止动画而不改变其值或状态，除了使 [TickerFuture] 完成或取消之外不会分发任何其他通知。
 
 ### resync
 
@@ -418,7 +418,7 @@ See also:
 void resync(TickerProvider vsync)
 ```
 
-Recreates the [Ticker] with the new [TickerProvider].
+使用新的 [TickerProvider] 重新创建 [Ticker]。
 
 ### reverse
 
@@ -426,15 +426,15 @@ Recreates the [Ticker] with the new [TickerProvider].
 TickerFuture reverse({double? from})
 ```
 
-Starts running this animation in reverse (towards the beginning).
+开始反向（朝开头方向）运行此动画。
 
-Returns a [TickerFuture] that completes when the animation is dismissed.
+返回一个 [TickerFuture]，它会在动画解除（dismissed）时结束。
 
-If [from] is non-null, it will be set as the current [value] before running the animation.
+如果 [from] 非空，会在运行动画之前将其设置为当前的 [value]。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 
-During the animation, [status] is reported as [AnimationStatus.reverse], which switches to [AnimationStatus.dismissed] when [lowerBound] is reached at the end of the animation.
+在动画过程中，[status] 会报告为 [AnimationStatus.reverse]；当动画结束、到达 [lowerBound] 时，会切换为 [AnimationStatus.dismissed]。
 
 ### stop
 
@@ -442,16 +442,16 @@ During the animation, [status] is reported as [AnimationStatus.reverse], which s
 void stop({bool canceled = true})
 ```
 
-Stops running this animation.
+停止运行此动画。
 
-This does not trigger any notifications. The animation stops in its current state.
+这不会触发任何通知。动画会停在其当前状态。
 
-By default, the most recently returned [TickerFuture] is marked as having been canceled, meaning the future never completes and its [TickerFuture.orCancel] derivative future completes with a [TickerCanceled] error. By passing the `canceled` argument with the value false, this is reversed, and the futures complete successfully.
+默认情况下，最近一次返回的 [TickerFuture] 会被标记为已取消，这意味着该 Future 永远不会结束，其派生的 [TickerFuture.orCancel] Future 会以 [TickerCanceled] 错误结束。通过将 `canceled` 参数传入 false，可以反转这一行为，使这些 Future 正常成功结束。
 
-See also:
+另请参阅：
 
-- [reset], which stops the animation and resets it to the [lowerBound], and which does send notifications.
-- [forward], [reverse], [animateTo], [animateWith], [fling], and [repeat], which restart the animation controller.
+- [reset]，停止动画并将其重置到 [lowerBound]，并且会发送通知。
+- [forward]、[reverse]、[animateTo]、[animateWith]、[fling] 和 [repeat]，用于重新启动动画控制器。
 
 ### toggle
 
@@ -459,11 +459,11 @@ See also:
 TickerFuture toggle({double? from})
 ```
 
-Toggles the direction of this animation, based on whether it [isForwardOrCompleted].
+根据此动画是否处于 [isForwardOrCompleted] 状态，切换其播放方向。
 
-Specifically, this function acts the same way as [reverse] if the [status] is either [AnimationStatus.forward] or [AnimationStatus.completed], and acts as [forward] for [AnimationStatus.reverse] or [AnimationStatus.dismissed].
+具体来说：如果 [status] 为 [AnimationStatus.forward] 或 [AnimationStatus.completed]，此函数的行为与 [reverse] 相同；如果为 [AnimationStatus.reverse] 或 [AnimationStatus.dismissed]，则行为与 [forward] 相同。
 
-If [from] is non-null, it will be set as the current [value] before running the animation.
+如果 [from] 非空，会在运行动画之前将其设置为当前的 [value]。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
 

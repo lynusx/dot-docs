@@ -3,15 +3,15 @@ title: AnimationLazyListenerMixin
 slug: AnimationLazyListenerMixin-mixin
 ---
 
-A mixin that helps listen to another object only when this object has registered listeners.
+一个混入（mixin），帮助仅在此对象已注册监听器时才监听另一个对象。
 
-This mixin provides implementations of [didRegisterListener] and [didUnregisterListener], and therefore can be used in conjunction with mixins that require these methods, [AnimationLocalListenersMixin] and [AnimationLocalStatusListenersMixin].
+此混入提供了 [didRegisterListener] 和 [didUnregisterListener] 的实现，因此可以与需要这些方法的混入（如 [AnimationLocalListenersMixin] 和 [AnimationLocalStatusListenersMixin]）搭配使用。
 
 ## 实例属性
 
 ### isListening
-no setter
-Whether there are any listeners.
+无设置器
+是否存在任何监听器。
 
 ## 实例方法
 
@@ -21,11 +21,11 @@ Whether there are any listeners.
 void didRegisterListener()
 ```
 
-Calls [didStartListening] every time a registration of a listener causes an empty list of listeners to become non-empty.
+每当注册一个监听器使监听器列表从空变为非空时，都会调用 [didStartListening]。
 
-See also:
+另请参阅：
 
-- [didUnregisterListener], which may cause the listener list to become empty again, and in turn cause this method to call [didStartListening] again.
+- [didUnregisterListener]，它可能使监听器列表再次变为空，进而导致此方法再次调用 [didStartListening]。
 
 ### didStartListening
 
@@ -33,7 +33,7 @@ See also:
 void didStartListening()
 ```
 
-Called when the number of listeners changes from zero to one.
+当监听器数量从零变为一时调用。
 
 ### didStopListening
 
@@ -41,7 +41,7 @@ Called when the number of listeners changes from zero to one.
 void didStopListening()
 ```
 
-Called when the number of listeners changes from one to zero.
+当监听器数量从一变为零时调用。
 
 ### didUnregisterListener
 
@@ -49,9 +49,8 @@ Called when the number of listeners changes from one to zero.
 void didUnregisterListener()
 ```
 
-Calls [didStopListening] when an only remaining listener is unregistered, thus making the list empty.
+当唯一剩余的监听器被注销、使列表变为空时，调用 [didStopListening]。
 
-See also:
+另请参阅：
 
-- [didRegisterListener], which causes the listener list to become non-empty.
-
+- [didRegisterListener]，它会使监听器列表变为非空。

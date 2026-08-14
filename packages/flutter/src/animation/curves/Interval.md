@@ -3,9 +3,9 @@ title: Interval
 slug: Interval-class
 ---
 
-A curve that is 0.0 until [begin], then curved (according to [curve]) from 0.0 at [begin] to 1.0 at [end], then remains 1.0 past [end].
+一条曲线：在 [begin] 之前恒为 0.0，随后按 [curve] 从 [begin] 处的 0.0 变化到 [end] 处的 1.0，在 [end] 之后则保持为 1.0。
 
-An [Interval] can be used to delay an animation. For example, a six second animation that uses an [Interval] with its [begin] set to 0.5 and its [end] set to 1.0 will essentially become a three-second animation that starts three seconds later.
+[Interval] 可用于延迟一段动画。例如，一段六秒的动画使用 [begin] 设为 0.5、[end] 设为 1.0 的 [Interval] 后，实际效果就相当于一段延迟三秒才开始的三秒动画。
 
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_interval.mp4}
 
@@ -17,20 +17,20 @@ An [Interval] can be used to delay an animation. For example, a six second anima
 const Interval(double begin, double end, {Curve curve = Curves.linear})
 ```
 
-Creates an interval curve.
+创建一条区间曲线。
 
 ## 实例属性
 
 ### begin
-The largest value for which this interval is 0.0.
+此区间取值为 0.0 时的最大值。
 
-From t=0.0 to t=[begin], the interval's value is 0.0.
+从 t=0.0 到 t=[begin]，该区间的取值均为 0.0。
 
 ### curve
-The curve to apply between [begin] and [end].
+在 [begin] 和 [end] 之间应用的曲线。
 
 ### end
-The smallest value for which this interval is 1.0.
+此区间取值为 1.0 时的最小值。
 
-From t=[end] to t=1.0, the interval's value is 1.0.
+从 t=[end] 到 t=1.0，该区间的取值均为 1.0。
 

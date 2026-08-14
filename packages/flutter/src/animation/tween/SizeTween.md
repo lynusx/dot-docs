@@ -3,13 +3,13 @@ title: SizeTween
 slug: SizeTween-class
 ---
 
-An interpolation between two sizes.
+两个尺寸之间的插值。
 
-This class specializes the interpolation of [Tween<Size>] to use [Size.lerp].
+此类专门针对 [Tween<Size>] 进行插值，使用 [Size.lerp] 实现。
 
-The values can be null, representing [Size.zero].
+值可以为 null，表示 [Size.zero]。
 
-See [Tween] for a discussion on how to use interpolation objects.
+如需了解如何使用插值对象，请参阅 [Tween]。
 
 ## 构造函数
 
@@ -19,9 +19,9 @@ See [Tween] for a discussion on how to use interpolation objects.
 SizeTween({T? begin, T? end})
 ```
 
-Creates a [Size] tween.
+创建一个 [Size] 补间动画（Tween）。
 
-The [begin] and [end] properties may be null; the null value is treated as an empty size.
+[begin] 和 [end] 属性可以为 null；null 值会被视为一个空尺寸。
 
 ## 实例方法
 
@@ -31,6 +31,5 @@ The [begin] and [end] properties may be null; the null value is treated as an em
 Size? lerp(double t)
 ```
 
-override
-Returns the value this variable has at the given animation clock value.
-
+重写
+返回此变量在给定动画时钟值下的值。

@@ -3,9 +3,9 @@ title: Cubic
 slug: Cubic-class
 ---
 
-A cubic polynomial mapping of the unit interval.
+单位区间的三次多项式映射。
 
-The [Curves] class contains some commonly used cubic curves:
+[Curves] 类中包含一些常用的三次曲线：
 
 - [Curves.fastLinearToSlowEaseIn]
 - [Curves.ease]
@@ -75,12 +75,12 @@ The [Curves] class contains some commonly used cubic curves:
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_fast_out_slow_in.mp4}
 {@animation 464 192 https://flutter.github.io/assets-for-api-docs/assets/animation/curve_slow_middle.mp4}
 
-The [Cubic] class implements third-order Bézier curves.
+[Cubic] 类实现的是三阶贝塞尔曲线。
 
-See also:
+另请参阅：
 
-- [Curves], where many more predefined curves are available.
-- [CatmullRomCurve], a curve which passes through specific values.
+- [Curves]，其中提供了更多预定义曲线。
+- [CatmullRomCurve]，一条经过特定值的曲线。
 
 ## 构造函数
 
@@ -90,29 +90,29 @@ See also:
 const Cubic(double a, double b, double c, double d)
 ```
 
-Creates a cubic curve.
+创建一条三次曲线。
 
-Rather than creating a new instance, consider using one of the common cubic curves in [Curves].
+比起创建新实例，更推荐使用 [Curves] 中已提供的常见三次曲线。
 
 ## 实例属性
 
 ### a
-The x coordinate of the first control point.
+第一个控制点的 x 坐标。
 
-The line through the point (0, 0) and the first control point is tangent to the curve at the point (0, 0).
+经过点 (0, 0) 和第一个控制点的直线，在点 (0, 0) 处与曲线相切。
 
 ### b
-The y coordinate of the first control point.
+第一个控制点的 y 坐标。
 
-The line through the point (0, 0) and the first control point is tangent to the curve at the point (0, 0).
+经过点 (0, 0) 和第一个控制点的直线，在点 (0, 0) 处与曲线相切。
 
 ### c
-The x coordinate of the second control point.
+第二个控制点的 x 坐标。
 
-The line through the point (1, 1) and the second control point is tangent to the curve at the point (1, 1).
+经过点 (1, 1) 和第二个控制点的直线，在点 (1, 1) 处与曲线相切。
 
 ### d
-The y coordinate of the second control point.
+第二个控制点的 y 坐标。
 
-The line through the point (1, 1) and the second control point is tangent to the curve at the point (1, 1).
+经过点 (1, 1) 和第二个控制点的直线，在点 (1, 1) 处与曲线相切。
 
