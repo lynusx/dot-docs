@@ -7,14 +7,13 @@ slug: mapEquals-function
 bool mapEquals(Map<T, U>? a, Map<T, U>? b)
 ```
 
-Compares two maps for element-by-element equality.
+逐元素比较两个映射是否相等。
 
-Returns true if the maps are both null, or if they are both non-null, have the same length, and contain the same keys associated with the same values. Returns false otherwise.
+如果两个映射都为 null，或者两者都非 null 且长度相同、并且相同的键都关联着相同的值，则返回 true；否则返回 false。
 
-If the elements are maps, lists, sets, or other collections/composite objects, then the contents of those elements are not compared element by element unless their equality operators ([Object.==]) do so. For checking deep equality, consider using the [DeepCollectionEquality] class.
+如果元素是映射、列表、集合或其他集合/复合对象，则这些元素的内容不会被逐一比较，除非其相等运算符（[Object.==]）本身就是这样实现的。要检查深度相等性，可以考虑使用 [DeepCollectionEquality] 类。
 
-See also:
+另请参阅：
 
-- [setEquals], which does something similar for sets.
-- [listEquals], which does something similar for lists.
-
+- [setEquals]，对集合执行类似的操作。
+- [listEquals]，对列表执行类似的操作。

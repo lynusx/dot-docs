@@ -7,10 +7,9 @@ slug: AsyncValueSetter-typedef
 typedef AsyncValueSetter<T> = Future<void> Function(T value)
 ```
 
-Signature for callbacks that report that a value has been set and return a [Future] that completes when the value has been saved.
+用于上报某个值已被设置、并返回一个在该值保存完成时完成的 [Future] 的回调函数签名。
 
-See also:
+另请参阅：
 
-- [ValueSetter], a synchronous version of this signature.
-- [AsyncValueGetter], the getter equivalent of this signature.
-
+- [ValueSetter]，此签名的同步版本。
+- [AsyncValueGetter]，此签名对应的获取器（getter）版本。

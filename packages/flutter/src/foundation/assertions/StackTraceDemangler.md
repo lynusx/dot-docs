@@ -7,9 +7,8 @@ slug: StackTraceDemangler-typedef
 typedef StackTraceDemangler = StackTrace Function(StackTrace details)
 ```
 
-Signature for a function that demangles [StackTrace] objects into a format that can be parsed by [StackFrame].
+用于将 [StackTrace] 对象"解混淆（demangle）"为 [StackFrame] 可解析格式的函数签名。
 
-See also:
+另请参阅：
 
-- [FlutterError.demangleStackTrace], which shows an example implementation.
-
+- [FlutterError.demangleStackTrace]，展示了一个示例实现。

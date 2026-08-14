@@ -3,9 +3,9 @@ title: UniqueKey
 slug: UniqueKey-class
 ---
 
-A key that is only equal to itself.
+一种只与自身相等的键。
 
-This cannot be created with a const constructor because that implies that all instantiated keys would be the same instance and therefore not be unique.
+该键不能使用 const 构造函数创建，因为这意味着所有实例化的键都会是同一个实例，从而无法保证唯一性。
 
 ## 构造函数
 
@@ -15,7 +15,6 @@ This cannot be created with a const constructor because that implies that all in
 UniqueKey()
 ```
 
-Creates a key that is equal only to itself.
+创建一个只与自身相等的键。
 
-The key cannot be created with a const constructor because that implies that all instantiated keys would be the same instance and therefore not be unique.
-
+该键不能使用 const 构造函数创建，因为这意味着所有实例化的键都会是同一个实例，从而无法保证唯一性。

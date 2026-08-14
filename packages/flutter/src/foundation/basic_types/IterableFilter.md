@@ -7,5 +7,4 @@ slug: IterableFilter-typedef
 typedef IterableFilter<T> = Iterable<T> Function(Iterable<T> input)
 ```
 
-Signature for callbacks that filter an iterable.
-
+用于过滤可迭代对象的回调函数签名。

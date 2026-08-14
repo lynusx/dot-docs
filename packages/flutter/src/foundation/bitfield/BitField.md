@@ -3,11 +3,11 @@ title: BitField
 slug: BitField-class
 ---
 
-A BitField over an enum (or other class whose values implement "index").
+基于枚举（或其他值实现了 "index" 的类）构建的 BitField。
 
-Only the first 62 values of the enum can be used as indices.
+枚举中只有前 62 个值可以用作索引。
 
-When compiling to JavaScript, this class is not supported.
+编译为 JavaScript 时，不支持此类。
 
 ## 构造函数
 
@@ -17,9 +17,9 @@ When compiling to JavaScript, this class is not supported.
 BitField(int length)
 ```
 
-Creates a bit field of all zeros.
+创建一个所有位均为零的位域。
 
-The given length must be at most 62.
+给定的 length 值最多为 62。
 
 ### filled
 
@@ -27,11 +27,11 @@ The given length must be at most 62.
 BitField.filled(int length, bool value)
 ```
 
-Creates a bit field filled with a particular value.
+创建一个用特定值填充的位域。
 
-If the value argument is true, the bits are filled with ones. Otherwise, the bits are filled with zeros.
+如果 value 参数为 true，则所有位都填充为 1；否则，所有位都填充为 0。
 
-The given length must be at most 62.
+给定的 length 值最多为 62。
 
 ## 实例方法
 
@@ -41,9 +41,9 @@ The given length must be at most 62.
 void reset([bool value = false])
 ```
 
-Sets all the bits to the given value.
+将所有位设置为给定的值。
 
-If the value is true, the bits are all set to one. Otherwise, the bits are all set to zero. Defaults to setting all the bits to zero.
+如果 value 为 true，则所有位都设置为 1；否则，所有位都设置为 0。默认将所有位设置为 0。
 
 ## 操作符
 
@@ -53,7 +53,7 @@ If the value is true, the bits are all set to one. Otherwise, the bits are all s
 bool operator [](T index)
 ```
 
-Returns whether the bit with the given index is set to one.
+返回给定索引处的位是否被设置为 1。
 
 ### []=
 
@@ -61,7 +61,6 @@ Returns whether the bit with the given index is set to one.
 void operator []=(T index, bool value)
 ```
 
-Sets the bit with the given index to the given value.
+将给定索引处的位设置为给定的值。
 
-If value is true, the bit with the given index is set to one. Otherwise, the bit is set to zero.
-
+如果 value 为 true，则给定索引处的位被设置为 1；否则设置为 0。

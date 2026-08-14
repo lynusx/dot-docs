@@ -12,5 +12,4 @@ slug: MemoryAllocations-typedef
 typedef MemoryAllocations = FlutterMemoryAllocations
 ```
 
-An interface for listening to object lifecycle events.
-
+用于监听对象生命周期事件的接口。

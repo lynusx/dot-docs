@@ -3,9 +3,9 @@ title: ReadBuffer
 slug: ReadBuffer-class
 ---
 
-Read-only buffer for reading sequentially from a [ByteData] instance.
+只读缓冲区，用于从 [ByteData] 实例中顺序读取数据。
 
-The byte order used is [Endian.host] throughout.
+全程使用 [Endian.host] 字节序。
 
 ## 构造函数
 
@@ -15,16 +15,18 @@ The byte order used is [Endian.host] throughout.
 ReadBuffer(ByteData data)
 ```
 
-Creates a [ReadBuffer] for reading from the specified [data].
+创建一个从指定的 [data] 中读取数据的 [ReadBuffer]。
 
 ## 实例属性
 
 ### data
-The underlying data being read.
+
+被读取的底层数据。
 
 ### hasRemaining
+
 no setter
-Whether the buffer has data remaining to read.
+缓冲区是否还有剩余数据可读。
 
 ## 实例方法
 
@@ -34,7 +36,7 @@ Whether the buffer has data remaining to read.
 Float32List getFloat32List(int length)
 ```
 
-Reads the given number of Float32s from the buffer.
+从缓冲区读取指定数量的 Float32。
 
 ### getFloat64
 
@@ -42,7 +44,7 @@ Reads the given number of Float32s from the buffer.
 double getFloat64({Endian? endian})
 ```
 
-Reads a Float64 from the buffer.
+从缓冲区读取一个 Float64。
 
 ### getFloat64List
 
@@ -50,7 +52,7 @@ Reads a Float64 from the buffer.
 Float64List getFloat64List(int length)
 ```
 
-Reads the given number of Float64s from the buffer.
+从缓冲区读取指定数量的 Float64。
 
 ### getInt32
 
@@ -58,7 +60,7 @@ Reads the given number of Float64s from the buffer.
 int getInt32({Endian? endian})
 ```
 
-Reads an Int32 from the buffer.
+从缓冲区读取一个 Int32。
 
 ### getInt32List
 
@@ -66,7 +68,7 @@ Reads an Int32 from the buffer.
 Int32List getInt32List(int length)
 ```
 
-Reads the given number of Int32s from the buffer.
+从缓冲区读取指定数量的 Int32。
 
 ### getInt64
 
@@ -74,7 +76,7 @@ Reads the given number of Int32s from the buffer.
 int getInt64({Endian? endian})
 ```
 
-Reads an Int64 from the buffer.
+从缓冲区读取一个 Int64。
 
 ### getInt64List
 
@@ -82,7 +84,7 @@ Reads an Int64 from the buffer.
 Int64List getInt64List(int length)
 ```
 
-Reads the given number of Int64s from the buffer.
+从缓冲区读取指定数量的 Int64。
 
 ### getUint16
 
@@ -90,7 +92,7 @@ Reads the given number of Int64s from the buffer.
 int getUint16({Endian? endian})
 ```
 
-Reads a Uint16 from the buffer.
+从缓冲区读取一个 Uint16。
 
 ### getUint32
 
@@ -98,7 +100,7 @@ Reads a Uint16 from the buffer.
 int getUint32({Endian? endian})
 ```
 
-Reads a Uint32 from the buffer.
+从缓冲区读取一个 Uint32。
 
 ### getUint8
 
@@ -106,7 +108,7 @@ Reads a Uint32 from the buffer.
 int getUint8()
 ```
 
-Reads a Uint8 from the buffer.
+从缓冲区读取一个 Uint8。
 
 ### getUint8List
 
@@ -114,5 +116,4 @@ Reads a Uint8 from the buffer.
 Uint8List getUint8List(int length)
 ```
 
-Reads the given number of Uint8s from the buffer.
-
+从缓冲区读取指定数量的 Uint8。

@@ -3,10 +3,9 @@ title: kIsWeb
 slug: kIsWeb-variable
 ---
 
-A constant that is true if the application was compiled to run on the web.
+一个常量，若应用被编译为在 Web 上运行，则该值为 true。
 
-See also:
+另请参阅：
 
-- [defaultTargetPlatform], which is used by themes to find out which platform the application is running on (or, in the case of a web app, which platform the application's browser is running in). Can be overridden in tests with [debugDefaultTargetPlatformOverride].
-- [dart:io.Platform], a way to find out the browser's platform that is not overridable in tests.
-
+- [defaultTargetPlatform]，主题借助此常量判断应用运行在哪个平台上（若是 Web 应用，则判断其浏览器运行在哪个平台上）。可在测试中使用 [debugDefaultTargetPlatformOverride] 覆盖。
+- [dart:io.Platform]，另一种判断浏览器所在平台的方式，但在测试中不可覆盖。

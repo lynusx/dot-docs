@@ -3,11 +3,11 @@ title: WriteBuffer
 slug: WriteBuffer-class
 ---
 
-Write-only buffer for incrementally building a [ByteData] instance.
+只写缓冲区，用于增量构建一个 [ByteData] 实例。
 
-A WriteBuffer instance can be used only once. Attempts to reuse will result in [StateError]s being thrown.
+一个 WriteBuffer 实例只能使用一次。尝试复用会导致抛出 [StateError]。
 
-The byte order used is [Endian.host] throughout.
+全程使用 [Endian.host] 字节序。
 
 ## 构造函数
 
@@ -17,9 +17,9 @@ The byte order used is [Endian.host] throughout.
 WriteBuffer({int startCapacity = 8})
 ```
 
-Creates an interface for incrementally building a [ByteData] instance.
+创建一个用于增量构建 [ByteData] 实例的接口。
 
-[startCapacity] determines the start size of the [WriteBuffer] in bytes. The closer that value is to the real size used, the better the performance.
+[startCapacity] 决定 [WriteBuffer] 的起始容量（以字节为单位）。该值越接近实际使用的大小，性能越好。
 
 ## 实例方法
 
@@ -29,7 +29,7 @@ Creates an interface for incrementally building a [ByteData] instance.
 ByteData done()
 ```
 
-Finalize and return the written [ByteData].
+完成构建，并返回已写入的 [ByteData]。
 
 ### putFloat32List
 
@@ -37,7 +37,7 @@ Finalize and return the written [ByteData].
 void putFloat32List(Float32List list)
 ```
 
-Write all the values from a [Float32List] into the buffer.
+将 [Float32List] 中的所有值写入缓冲区。
 
 ### putFloat64
 
@@ -45,7 +45,7 @@ Write all the values from a [Float32List] into the buffer.
 void putFloat64(double value, {Endian? endian})
 ```
 
-Write an Float64 into the buffer.
+将一个 Float64 写入缓冲区。
 
 ### putFloat64List
 
@@ -53,7 +53,7 @@ Write an Float64 into the buffer.
 void putFloat64List(Float64List list)
 ```
 
-Write all the values from a [Float64List] into the buffer.
+将 [Float64List] 中的所有值写入缓冲区。
 
 ### putInt32
 
@@ -61,7 +61,7 @@ Write all the values from a [Float64List] into the buffer.
 void putInt32(int value, {Endian? endian})
 ```
 
-Write an Int32 into the buffer.
+将一个 Int32 写入缓冲区。
 
 ### putInt32List
 
@@ -69,7 +69,7 @@ Write an Int32 into the buffer.
 void putInt32List(Int32List list)
 ```
 
-Write all the values from an [Int32List] into the buffer.
+将 [Int32List] 中的所有值写入缓冲区。
 
 ### putInt64
 
@@ -77,7 +77,7 @@ Write all the values from an [Int32List] into the buffer.
 void putInt64(int value, {Endian? endian})
 ```
 
-Write an Int64 into the buffer.
+将一个 Int64 写入缓冲区。
 
 ### putInt64List
 
@@ -85,7 +85,7 @@ Write an Int64 into the buffer.
 void putInt64List(Int64List list)
 ```
 
-Write all the values from an [Int64List] into the buffer.
+将 [Int64List] 中的所有值写入缓冲区。
 
 ### putUint16
 
@@ -93,7 +93,7 @@ Write all the values from an [Int64List] into the buffer.
 void putUint16(int value, {Endian? endian})
 ```
 
-Write a Uint16 into the buffer.
+将一个 Uint16 写入缓冲区。
 
 ### putUint32
 
@@ -101,7 +101,7 @@ Write a Uint16 into the buffer.
 void putUint32(int value, {Endian? endian})
 ```
 
-Write a Uint32 into the buffer.
+将一个 Uint32 写入缓冲区。
 
 ### putUint8
 
@@ -109,7 +109,7 @@ Write a Uint32 into the buffer.
 void putUint8(int byte)
 ```
 
-Write a Uint8 into the buffer.
+将一个 Uint8 写入缓冲区。
 
 ### putUint8List
 
@@ -117,5 +117,4 @@ Write a Uint8 into the buffer.
 void putUint8List(Uint8List list)
 ```
 
-Write all the values from a [Uint8List] into the buffer.
-
+将 [Uint8List] 中的所有值写入缓冲区。

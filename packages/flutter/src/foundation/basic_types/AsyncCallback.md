@@ -7,11 +7,10 @@ slug: AsyncCallback-typedef
 typedef AsyncCallback = Future<void> Function()
 ```
 
-Signature of callbacks that have no arguments and return no data, but that return a [Future] to indicate when their work is complete.
+不接受任何参数、也不返回数据，但会返回一个 [Future] 以表示其工作何时完成的回调函数签名。
 
-See also:
+另请参阅：
 
-- [VoidCallback], a synchronous version of this signature.
-- [AsyncValueGetter], a signature for asynchronous getters.
-- [AsyncValueSetter], a signature for asynchronous setters.
-
+- [VoidCallback]，此签名的同步版本。
+- [AsyncValueGetter]，异步获取器（getter）的函数签名。
+- [AsyncValueSetter]，异步设置器（setter）的函数签名。

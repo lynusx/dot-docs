@@ -7,5 +7,4 @@ slug: shortHash-function
 String shortHash(Object? object)
 ```
 
-Returns a 5 character long hexadecimal string generated from [Object.hashCode]'s 20 least-significant bits.
-
+返回一个 5 字符长的十六进制字符串，该字符串根据 [Object.hashCode] 的低 20 位生成。

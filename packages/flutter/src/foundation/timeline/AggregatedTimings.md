@@ -3,7 +3,7 @@ title: AggregatedTimings
 slug: AggregatedTimings-class
 ---
 
-Provides aggregated results for timings collected by [FlutterTimeline].
+为 [FlutterTimeline] 收集的计时数据提供聚合结果。
 
 ## 构造函数
 
@@ -13,17 +13,19 @@ Provides aggregated results for timings collected by [FlutterTimeline].
 AggregatedTimings(List<TimedBlock> timedBlocks)
 ```
 
-Creates aggregated timings for the provided timed blocks.
+为给定的计时代码块创建聚合计时数据。
 
 ## 实例属性
 
 ### aggregatedBlocks
-Aggregated timed blocks collected between the last reset and [FlutterTimeline.debugCollect].
 
-Does not guarantee that all code blocks will be reported. Only those that executed since the last reset are listed here. Use [getAggregated] for graceful handling of missing code blocks.
+自上次重置到 [FlutterTimeline.debugCollect] 期间收集到的聚合计时代码块。
+
+不能保证会报告所有代码块，此处只列出自上次重置以来实际执行过的代码块。若需优雅处理缺失的代码块，请使用 [getAggregated]。
 
 ### timedBlocks
-All timed blocks collected between the last reset and [FlutterTimeline.debugCollect].
+
+自上次重置到 [FlutterTimeline.debugCollect] 期间收集到的所有计时代码块。
 
 ## 实例方法
 
@@ -33,7 +35,6 @@ All timed blocks collected between the last reset and [FlutterTimeline.debugColl
 AggregatedTimedBlock getAggregated(String name)
 ```
 
-Returns aggregated numbers for a named block of code.
+返回指定名称代码块的聚合数据。
 
-If the block in question never executed since the last reset, returns an aggregation with zero duration and count.
-
+如果该代码块自上次重置以来从未执行过，则返回一个时长和计数均为零的聚合结果。

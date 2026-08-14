@@ -3,29 +3,29 @@ title: ChangeNotifier
 slug: ChangeNotifier-class
 ---
 
-A class that can be extended or mixed in that provides a change notification API using [VoidCallback] for notifications.
+一个可被继承或混入的类，它使用 [VoidCallback] 提供一套变更通知 API。
 
-It is O(1) for adding listeners and O(N) for removing listeners and dispatching notifications (where N is the number of listeners).
+添加监听器的时间复杂度为 O(1)，移除监听器和分发通知的时间复杂度为 O(N)（N 为监听器的数量）。
 
-## Using ChangeNotifier subclasses for data models
+## 将 ChangeNotifier 子类用于数据模型
 
-A data structure can extend or mix in [ChangeNotifier] to implement the [Listenable] interface and thus become usable with widgets that listen for changes to [Listenable]s, such as [ListenableBuilder].
+一个数据结构可以继承或混入 [ChangeNotifier] 来实现 [Listenable] 接口，从而可以配合那些监听 [Listenable] 变化的组件使用，例如 [ListenableBuilder]。
 
 {@tool dartpad}
-The following example implements a simple counter that utilizes a [ListenableBuilder] to limit rebuilds to only the [Text] widget containing the count. The current count is stored in a [ChangeNotifier] subclass, which rebuilds the [ListenableBuilder]'s contents when its value is changed.
+下面的示例实现了一个简单的计数器，利用 [ListenableBuilder] 将重建范围限制在仅包含计数的 [Text] 组件上。当前计数存储在一个 [ChangeNotifier] 子类中，当其值发生变化时，会重建 [ListenableBuilder] 的内容。
 
 ** See code in examples/api/lib/widgets/transitions/listenable_builder.2.dart **
 {@end-tool}
 
 {@tool dartpad}
-In this case, the [ChangeNotifier] subclass encapsulates a list, and notifies the clients any time an item is added to the list. This example only supports adding items; as an exercise, consider adding buttons to remove items from the list as well.
+在此示例中，[ChangeNotifier] 子类封装了一个列表，每当有新项添加到列表中时就会通知客户端。此示例仅支持添加项；作为练习，可以考虑添加用于从列表中移除项的按钮。
 
 ** See code in examples/api/lib/widgets/transitions/listenable_builder.3.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ValueNotifier], which is a [ChangeNotifier] that wraps a single value.
+- [ValueNotifier]，是包装单个值的 [ChangeNotifier]。
 
 ## 静态方法
 
@@ -35,10 +35,10 @@ See also:
 bool debugAssertNotDisposed(ChangeNotifier notifier)
 ```
 
-Used by subclasses to assert that the [ChangeNotifier] has not yet been disposed.
+供子类用于断言该 [ChangeNotifier] 尚未被释放（dispose）。
 
 {@tool snippet}
-The [debugAssertNotDisposed] function should only be called inside of an assert, as in this example.
+[debugAssertNotDisposed] 函数只应在断言（assert）内部调用，如下例所示。
 
 ```dart
 class MyNotifier with ChangeNotifier {
@@ -48,6 +48,7 @@ class MyNotifier with ChangeNotifier {
   }
 }
 ```
+
 {@end-tool}
 
 ### maybeDispatchObjectCreation
@@ -56,29 +57,30 @@ class MyNotifier with ChangeNotifier {
 void maybeDispatchObjectCreation(ChangeNotifier object)
 ```
 
-Dispatches event of the [object] creation to [FlutterMemoryAllocations.instance].
+将 [object] 的创建事件分发给 [FlutterMemoryAllocations.instance]。
 
-If the event was already dispatched or [kFlutterMemoryAllocationsEnabled] is false, the method is noop.
+如果该事件已经被分发过，或者 [kFlutterMemoryAllocationsEnabled] 为 false，则此方法不执行任何操作。
 
-Tools like leak_tracker use the event of object creation to help developers identify the owner of the object, for troubleshooting purposes, by taking stack trace at the moment of the event.
+像 leak_tracker 这样的工具会利用对象创建事件，在事件发生的那一刻获取调用栈，从而帮助开发者定位对象的所有者，以便进行问题排查。
 
-But, as [ChangeNotifier] is mixin, it does not have its own constructor. So, it communicates object creation in first `addListener`, that results in the stack trace pointing to `addListener`, not to constructor.
+但由于 [ChangeNotifier] 是一个混入，它没有自己的构造函数。因此，它会在第一次调用 `addListener` 时传递对象创建信息，这会导致调用栈指向 `addListener`，而不是构造函数。
 
-To make debugging easier, invoke [ChangeNotifier.maybeDispatchObjectCreation] in constructor of the class. It will help to identify the owner.
+为了便于调试，请在类的构造函数中调用 [ChangeNotifier.maybeDispatchObjectCreation]，这有助于定位对象的所有者。
 
-Make sure to invoke it with condition `if (kFlutterMemoryAllocationsEnabled) ...` so that the method is tree-shaken away when the flag is false.
+请确保在条件 `if (kFlutterMemoryAllocationsEnabled) ...` 中调用它，这样当该标志为 false 时，此方法就会被 tree shaking 移除。
 
 ## 实例属性
 
 ### hasListeners
-no setter
-Whether any listeners are currently registered.
 
-Clients should not depend on this value for their behavior, because having one listener's logic change when another listener happens to start or stop listening will lead to extremely hard-to-track bugs. Subclasses might use this information to determine whether to do any work when there are no listeners, however; for example, resuming a [Stream] when a listener is added and pausing it when a listener is removed.
+无设置器
+当前是否有任何监听器已注册。
 
-Typically this is used by overriding [addListener], checking if [hasListeners] is false before calling `super.addListener()`, and if so, starting whatever work is needed to determine when to call [notifyListeners]; and similarly, by overriding [removeListener], checking if [hasListeners] is false after calling `super.removeListener()`, and if so, stopping that same work.
+客户端不应依赖此值来决定自身行为，因为如果某个监听器的逻辑会因为另一个监听器开始或停止监听而改变，将导致极难追踪的 bug。不过，子类可以利用此信息来决定在没有监听器时是否要执行某些工作；例如，在添加监听器时恢复一个 [Stream]，在移除监听器时暂停它。
 
-This method returns false if [dispose] has been called.
+典型的用法是重写 [addListener]，在调用 `super.addListener()` 之前检查 [hasListeners] 是否为 false，如果是，则开始执行确定何时调用 [notifyListeners] 所需的工作；类似地，重写 [removeListener]，在调用 `super.removeListener()` 之后检查 [hasListeners] 是否为 false，如果是，则停止该项工作。
+
+如果 [dispose] 已被调用，此方法返回 false。
 
 ## 实例方法
 
@@ -89,21 +91,21 @@ void addListener(VoidCallback listener)
 ```
 
 override
-Register a closure to be called when the object changes.
+注册一个闭包，在对象发生变化时调用。
 
-If the given closure is already registered, an additional instance is added, and must be removed the same number of times it is added before it will stop being called.
+如果给定的闭包已经注册过，则会再添加一个实例，必须以相同的移除次数移除它，才能使其停止被调用。
 
-This method must not be called after [dispose] has been called.
+此方法不得在 [dispose] 被调用之后调用。
 
 {@template flutter.foundation.ChangeNotifier.addListener}
-If a listener is added twice, and is removed once during an iteration (e.g. in response to a notification), it will still be called again. If, on the other hand, it is removed as many times as it was registered, then it will no longer be called. This odd behavior is the result of the [ChangeNotifier] not being able to determine which listener is being removed, since they are identical, therefore it will conservatively still call all the listeners when it knows that any are still registered.
+如果一个监听器被添加两次，并在一次迭代中（例如响应某次通知时）只被移除一次，它仍然会再次被调用。相反，如果它被移除的次数与注册的次数相同，那么它就不会再被调用。这种看似奇怪的行为，是因为 [ChangeNotifier] 无法判断到底是哪一个监听器被移除了（因为它们是完全相同的），所以只要它知道还有监听器处于注册状态，就会保守地继续调用所有监听器。
 
-This surprising behavior can be unexpectedly observed when registering a listener on two separate objects which are both forwarding all registrations to a common upstream object.
+当在两个各自将所有注册转发给同一个上游对象的独立对象上注册同一个监听器时，就可能意外观察到这种令人意外的行为。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [removeListener], which removes a previously registered closure from the list of closures that are notified when the object changes.
+- [removeListener]，用于从对象发生变化时会被通知的闭包列表中移除之前注册的闭包。
 
 ### dispose
 
@@ -111,13 +113,13 @@ See also:
 void dispose()
 ```
 
-Discards any resources used by the object.
+释放该对象使用的所有资源。
 
-After this is called, the object is not in a usable state and should be discarded (calls to [addListener] will throw after the object is disposed).
+调用此方法后，该对象将处于不可用状态，应予以丢弃（对象释放后再调用 [addListener] 将抛出异常）。
 
-This method should only be called by the object's owner.
+此方法只应由该对象的所有者调用。
 
-This method does not notify listeners, and clears the listener list once it is called. Consumers of this class must decide on whether to notify listeners or not immediately before disposal.
+此方法不会通知监听器，调用后会清空监听器列表。此类的使用者必须自行决定是否在释放之前立即通知监听器。
 
 ### notifyListeners
 
@@ -125,15 +127,15 @@ This method does not notify listeners, and clears the listener list once it is c
 void notifyListeners()
 ```
 
-Call all the registered listeners.
+调用所有已注册的监听器。
 
-Call this method whenever the object changes, to notify any clients the object may have changed. Listeners that are added during this iteration will not be visited. Listeners that are removed during this iteration will not be visited after they are removed.
+每当对象发生变化时都应调用此方法，以通知可能关注该对象变化的客户端。在本次迭代过程中新添加的监听器不会被遍历到；在本次迭代过程中被移除的监听器，一旦被移除也不会再被遍历到。
 
-Exceptions thrown by listeners will be caught and reported using [FlutterError.reportError].
+监听器抛出的异常会被捕获，并通过 [FlutterError.reportError] 报告。
 
-This method must not be called after [dispose] has been called.
+此方法不得在 [dispose] 被调用之后调用。
 
-Surprising behavior can result when reentrantly removing a listener (e.g. in response to a notification) that has been registered multiple times. See the discussion at [removeListener].
+在重入式地移除一个已被多次注册的监听器时（例如响应某次通知），可能会产生令人意外的行为，详见 [removeListener] 中的讨论。
 
 ### removeListener
 
@@ -142,15 +144,14 @@ void removeListener(VoidCallback listener)
 ```
 
 override
-Remove a previously registered closure from the list of closures that are notified when the object changes.
+从对象发生变化时会被通知的闭包列表中，移除之前注册的闭包。
 
-If the given listener is not registered, the call is ignored.
+如果给定的监听器尚未注册，此调用会被忽略。
 
-This method returns immediately if [dispose] has been called.
+如果 [dispose] 已被调用，此方法会立即返回。
 
 {@macro flutter.foundation.ChangeNotifier.addListener}
 
-See also:
+另请参阅：
 
-- [addListener], which registers a closure to be called when the object changes.
-
+- [addListener]，用于注册一个在对象发生变化时调用的闭包。

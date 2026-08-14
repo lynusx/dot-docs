@@ -3,15 +3,14 @@ title: whitespaceTextConfiguration
 slug: whitespaceTextConfiguration-variable
 ---
 
-Whitespace only configuration where children are consistently indented two spaces.
+仅使用空白字符的配置，子节点统一缩进两个空格。
 
-Use this style for displaying properties with structured values or for displaying children within a [transitionTextConfiguration] as using a style that draws line art would be visually distracting for those cases.
+此样式适用于显示具有结构化值的属性，或显示 [transitionTextConfiguration] 内部的子节点——在这些场景下，使用绘制线条艺术的样式会造成视觉干扰。
 
-Example:
+示例：
 
 <parent_node> <name>: <description>: <properties> <children> <name>: <description>: <properties> <children>
 
-See also:
+另请参阅：
 
-- [DiagnosticsTreeStyle.whitespace], uses this style for ASCII art display.
-
+- [DiagnosticsTreeStyle.whitespace]，使用此样式进行 ASCII 艺术显示。

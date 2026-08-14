@@ -3,17 +3,17 @@ title: ObserverList
 slug: ObserverList-class
 ---
 
-A list optimized for the observer pattern when there are small numbers of observers.
+一个针对观察者模式优化的列表，适用于观察者数量较少的场景。
 
-Consider using an [ObserverList] instead of a [List] when the number of [contains] calls dominates the number of [add] and [remove] calls.
+当 [contains] 调用次数远多于 [add] 和 [remove] 调用次数时，可以考虑使用 [ObserverList] 而不是 [List]。
 
-This class will include in the [iterator] each added item in the order it was added, as many times as it was added.
+此类的 [iterator] 会按每个项目被添加的顺序，将其包含在内——即使同一项目被多次添加，也会相应地多次出现。
 
-If there will be a large number of observers, consider using [HashedObserverList] instead. It has slightly different iteration semantics, but serves a similar purpose, while being more efficient for large numbers of observers.
+如果观察者数量较多，请考虑改用 [HashedObserverList]。它的迭代语义略有不同，但用途类似，在观察者数量较多时效率更高。
 
-See also:
+另请参阅：
 
-- [HashedObserverList] for a list that is optimized for larger numbers of observers.
+- [HashedObserverList]，适用于观察者数量较多场景的优化列表。
 
 ## 实例方法
 
@@ -23,9 +23,9 @@ See also:
 void add(T item)
 ```
 
-Adds an item to the end of this list.
+将一个项目添加到此列表末尾。
 
-This operation has constant time complexity.
+该操作具有常数时间复杂度。
 
 ### clear
 
@@ -33,7 +33,7 @@ This operation has constant time complexity.
 void clear()
 ```
 
-Removes all items from the [ObserverList].
+移除 [ObserverList] 中的所有项目。
 
 ### remove
 
@@ -41,11 +41,11 @@ Removes all items from the [ObserverList].
 bool remove(T item)
 ```
 
-Removes an item from the list.
+从列表中移除一个项目。
 
-This is O(N) in the number of items in the list.
+该操作相对于列表项目数量的时间复杂度为 O(N)。
 
-Returns whether the item was present in the list.
+返回该项目此前是否存在于列表中。
 
 ### toList
 
@@ -54,7 +54,6 @@ List<T> toList({bool growable = true})
 ```
 
 override
-Creates a List containing the elements of the [ObserverList].
+创建一个包含 [ObserverList] 中所有元素的 List。
 
-Overrides the default implementation of the [Iterable] to reduce number of allocations.
-
+重写了 [Iterable] 的默认实现，以减少分配次数。

@@ -3,5 +3,4 @@ title: connectedVmServiceUri
 slug: connectedVmServiceUri-variable
 ---
 
-The uri for the connected vm service protocol.
-
+已连接的 VM service 协议的 URI。

@@ -8,5 +8,4 @@ typedef DiagnosticPropertiesTransformer =
     Iterable<DiagnosticsNode> Function(Iterable<DiagnosticsNode> properties)
 ```
 
-Signature for [DiagnosticPropertiesBuilder] transformer.
-
+[DiagnosticPropertiesBuilder] 转换器的函数签名。

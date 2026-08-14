@@ -8,7 +8,6 @@ typedef ServiceExtensionCallback =
     Future<Map<String, dynamic>> Function(Map<String, String> parameters)
 ```
 
-Signature for service extensions.
+服务扩展（service extension）的签名。
 
-The returned map must not contain the keys "type" or "method", as they will be replaced before the value is sent to the client. The "type" key will be set to the string `_extensionType` to indicate that this is a return value from a service extension, and the "method" key will be set to the full name of the method.
-
+返回的映射（map）不得包含键 "type" 或 "method"，因为在该值发送给客户端之前，这两个键会被替换。"type" 键会被设置为字符串 `_extensionType`，用于表明这是服务扩展的返回值；"method" 键会被设置为该方法的完整名称。

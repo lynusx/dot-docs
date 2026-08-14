@@ -7,7 +7,6 @@ slug: binarySearch-function
 int binarySearch(List<T> sortedList, T value)
 ```
 
-Returns the position of `value` in the `sortedList`, if it exists.
+返回 `value` 在 `sortedList` 中的位置（如果存在）。
 
-Returns `-1` if the `value` is not in the list. Requires the list items to implement [Comparable] and the `sortedList` to already be ordered.
-
+如果 `value` 不在列表中，则返回 `-1`。要求列表中的元素都实现 [Comparable]，并且 `sortedList` 已经是有序的。

@@ -3,13 +3,13 @@ title: RepetitiveStackFrameFilter
 slug: RepetitiveStackFrameFilter-class
 ---
 
-A [StackFilter] that filters based on repeating lists of [PartialStackFrame]s.
+一个 [StackFilter]，基于重复出现的 [PartialStackFrame] 列表进行过滤。
 
-See also:
+另请参阅：
 
-- [FlutterError.addDefaultStackFilter], a method to register additional stack filters for [FlutterError.defaultStackFilter].
-- [StackFrame], a class that can help with parsing stack frames.
-- [PartialStackFrame], a class that helps match partial method information to a stack frame.
+- [FlutterError.addDefaultStackFilter]，一个用于为 [FlutterError.defaultStackFilter] 注册额外堆栈过滤器的方法。
+- [StackFrame]，一个有助于解析堆栈帧的类。
+- [PartialStackFrame]，一个有助于将部分方法信息与堆栈帧进行匹配的类。
 
 ## 构造函数
 
@@ -22,19 +22,21 @@ const RepetitiveStackFrameFilter({
 })
 ```
 
-Creates a new RepetitiveStackFrameFilter.
+创建一个新的 RepetitiveStackFrameFilter。
 
 ## 实例属性
 
 ### frames
-The shape of this repetitive stack pattern.
+
+此重复堆栈模式的形状。
 
 ### numFrames
+
 no setter
-The number of frames in this pattern.
+此模式中的帧数量。
 
 ### replacement
-The string to replace the frames with.
 
-If the same replacement string is used multiple times in a row, the [FlutterError.defaultStackFilter] will insert a repeat count after this line rather than repeating it.
+用于替换这些帧的字符串。
 
+如果同一个替换字符串连续被使用多次，[FlutterError.defaultStackFilter] 会在此行之后插入一个重复次数，而不是重复输出该行。

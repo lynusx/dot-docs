@@ -3,7 +3,7 @@ title: DiagnosticableNode
 slug: DiagnosticableNode-class
 ---
 
-[DiagnosticsNode] that lazily calls the associated [Diagnosticable] [value] to implement [getChildren] and [getProperties].
+[DiagnosticsNode] 的一种，会惰性调用关联的 [Diagnosticable] [value] 来实现 [getChildren] 和 [getProperties]。
 
 ## 构造函数
 
@@ -17,13 +17,13 @@ DiagnosticableNode({
 })
 ```
 
-Create a diagnostics describing a [Diagnosticable] value.
+创建描述某个 [Diagnosticable] 值的诊断信息。
 
 ## 实例属性
 
 ### builder
-no setter
-Retrieve the [DiagnosticPropertiesBuilder] of current node.
 
-It will cache the result to prevent duplicate operation.
+无 setter
+获取当前节点的 [DiagnosticPropertiesBuilder]。
 
+该结果会被缓存，以避免重复操作。

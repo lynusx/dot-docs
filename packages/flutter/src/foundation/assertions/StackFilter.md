@@ -3,7 +3,7 @@ title: StackFilter
 slug: StackFilter-class
 ---
 
-A class that filters stack frames for additional filtering on [FlutterError.defaultStackFilter].
+一个用于在 [FlutterError.defaultStackFilter] 基础上对堆栈帧做额外过滤的类。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ A class that filters stack frames for additional filtering on [FlutterError.defa
 const StackFilter()
 ```
 
-This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 实例方法
 
@@ -23,7 +23,6 @@ This constructor enables subclasses to provide const constructors so that they c
 void filter(List<StackFrame> stackFrames, List<String?> reasons)
 ```
 
-Filters the list of [StackFrame]s by updating corresponding indices in `reasons`.
+通过更新 `reasons` 中相应的索引来过滤 [StackFrame] 列表。
 
-To elide a frame or number of frames, set the string.
-
+要省略某一帧或若干帧，设置对应的字符串即可。

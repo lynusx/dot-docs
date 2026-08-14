@@ -3,17 +3,16 @@ title: ObjectFlagProperty
 slug: ObjectFlagProperty-class
 ---
 
-A property where the important diagnostic information is primarily whether the [value] is present (non-null) or absent (null), rather than the actual value of the property itself.
+此属性关注的重要诊断信息主要是 [value] 是否存在（非 null）或缺失（null），而不是该属性的实际值本身。
 
-The [ifPresent] and [ifNull] strings describe the property [value] when it is non-null and null respectively. If one of [ifPresent] or [ifNull] is omitted, that is taken to mean that [level] should be [DiagnosticLevel.hidden] when [value] is non-null or null respectively.
+[ifPresent] 和 [ifNull] 字符串分别描述属性 [value] 非 null 和为 null 时的情况。如果省略 [ifPresent] 或 [ifNull] 其中之一，则表示 [value] 分别为非 null 或 null 时，[level] 应为 [DiagnosticLevel.hidden]。
 
-This kind of diagnostics property is typically used for opaque values, like closures, where presenting the actual object is of dubious value but where reporting the presence or absence of the value is much more useful.
+这类诊断属性通常用于不透明的值（如闭包），此时展示实际对象的意义存疑，而报告该值是否存在则更有用得多。
 
-See also:
+另请参阅：
 
-
-- [FlagsSummary], which provides similar functionality but accepts multiple flags under the same name, and is preferred if there are multiple such values that can fit into a same category (such as "listeners").
-- [FlagProperty], which provides similar functionality describing whether a [value] is true or false.
+- [FlagsSummary]，提供类似的功能，但可以在同一个名称下接受多个标志，如果有多个值可以归入同一类别（例如 "listeners"），优先使用它。
+- [FlagProperty]，提供类似的功能，用于描述 [value] 是 true 还是 false。
 
 ## 构造函数
 
@@ -30,9 +29,9 @@ ObjectFlagProperty(
 })
 ```
 
-Create a diagnostics property for values that can be present (non-null) or absent (null), but for which the exact value's [Object.toString] representation is not very transparent (e.g. a callback).
+为可能存在（非 null）或缺失（null），但其确切值的 [Object.toString] 表示形式不够直观（例如回调函数）的值创建诊断属性。
 
-At least one of [ifPresent] or [ifNull] must be non-null.
+[ifPresent] 或 [ifNull] 中至少有一个必须非 null。
 
 ### has
 
@@ -40,14 +39,14 @@ At least one of [ifPresent] or [ifNull] must be non-null.
 ObjectFlagProperty.has(String? name, T? value, {DiagnosticLevel level})
 ```
 
-Shorthand constructor to describe whether the property has a value.
+用于描述该属性是否有值的简写构造函数。
 
-Only use if prefixing the property name with the word 'has' is a good flag name.
+仅在给属性名加上前缀 "has" 能构成一个合适的标志名称时才使用。
 
 ## 实例属性
 
 ### ifPresent
-Description to use if the property [value] is not null.
 
-If the property [value] is not null and [ifPresent] is null, the [level] for the property is [DiagnosticLevel.hidden] and the description from superclass is used.
+属性 [value] 不为 null 时使用的描述。
 
+如果属性 [value] 不为 null，且 [ifPresent] 为 null，则该属性的 [level] 为 [DiagnosticLevel.hidden]，并使用父类的描述。

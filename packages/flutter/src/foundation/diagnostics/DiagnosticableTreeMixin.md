@@ -3,7 +3,6 @@ title: DiagnosticableTreeMixin
 slug: DiagnosticableTreeMixin-mixin
 ---
 
-A mixin that helps dump string and [DiagnosticsNode] representations of trees.
+一个 mixin，用于帮助转储树结构的字符串和 [DiagnosticsNode] 表示形式。
 
-This mixin is identical to class [DiagnosticableTree].
-
+此 mixin 与 [DiagnosticableTree] 类完全相同。

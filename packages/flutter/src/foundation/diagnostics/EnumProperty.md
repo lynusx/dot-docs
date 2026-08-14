@@ -3,15 +3,15 @@ title: EnumProperty
 slug: EnumProperty-class
 ---
 
-[DiagnosticsProperty] that has an [Enum] as value.
+值为 [Enum] 类型的 [DiagnosticsProperty]。
 
-The enum value is displayed with the enum name stripped. For example: [HitTestBehavior.deferToChild] is shown as `deferToChild`.
+显示枚举值时会去掉枚举类名。例如：[HitTestBehavior.deferToChild] 显示为 `deferToChild`。
 
-This class can be used with enums and returns the enum's name getter. It can also be used with nullable properties; the null value is represented as `null`.
+此类可用于枚举，返回该枚举的 name 获取器的值；也可用于可空属性，此时 null 值表示为 `null`。
 
-See also:
+另请参阅：
 
-- [DiagnosticsProperty] which documents named parameters common to all [DiagnosticsProperty].
+- [DiagnosticsProperty]，介绍了所有 [DiagnosticsProperty] 通用的命名参数。
 
 ## 构造函数
 
@@ -26,7 +26,6 @@ EnumProperty(
 })
 ```
 
-Create a diagnostics property that displays an enum.
+创建一个用于显示枚举的诊断属性。
 
-The [level] argument must also not be null.
-
+[level] 参数也不能为 null。

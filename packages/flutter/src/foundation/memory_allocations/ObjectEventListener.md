@@ -7,5 +7,4 @@ slug: ObjectEventListener-typedef
 typedef ObjectEventListener = void Function(ObjectEvent event)
 ```
 
-A listener of [ObjectEvent].
-
+[ObjectEvent] 的监听器。

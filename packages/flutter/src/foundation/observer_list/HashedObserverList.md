@@ -3,15 +3,15 @@ title: HashedObserverList
 slug: HashedObserverList-class
 ---
 
-A list optimized for the observer pattern, but for larger numbers of observers.
+一个针对观察者模式优化的列表，适用于观察者数量较多的场景。
 
-For small numbers of observers (e.g. less than 10), use [ObserverList] instead.
+对于观察者数量较少的场景（例如少于 10 个），请改用 [ObserverList]。
 
-The iteration semantics of the this class are slightly different from [ObserverList]. This class will only return an item once in the [iterator], no matter how many times it was added, although it does require that an item be removed as many times as it was added for it to stop appearing in the [iterator]. It will return them in the order the first instance of an item was originally added.
+此类的迭代语义与 [ObserverList] 略有不同。此类在 [iterator] 中只会返回某个项目一次，无论该项目被添加过多少次；不过，该项目必须被移除相同的次数才会停止出现在 [iterator] 中。返回顺序按项目首次被添加的顺序排列。
 
-See also:
+另请参阅：
 
-- [ObserverList] for a list that is fast for small numbers of observers.
+- [ObserverList]，适用于观察者数量较少场景的快速列表。
 
 ## 实例方法
 
@@ -21,9 +21,9 @@ See also:
 void add(T item)
 ```
 
-Adds an item to the end of this list.
+将一个项目添加到此列表末尾。
 
-This has constant time complexity.
+该操作具有常数时间复杂度。
 
 ### clear
 
@@ -31,7 +31,7 @@ This has constant time complexity.
 void clear()
 ```
 
-Removes all items from the [HashedObserverList].
+移除 [HashedObserverList] 中的所有项目。
 
 ### remove
 
@@ -39,11 +39,11 @@ Removes all items from the [HashedObserverList].
 bool remove(T item)
 ```
 
-Removes an item from the list.
+从列表中移除一个项目。
 
-This operation has constant time complexity.
+该操作具有常数时间复杂度。
 
-Returns whether the item was present in the list.
+返回该项目此前是否存在于列表中。
 
 ### toList
 
@@ -52,7 +52,6 @@ List<T> toList({bool growable = true})
 ```
 
 override
-Creates a List containing the elements of the [HashedObserverList].
+创建一个包含 [HashedObserverList] 中所有元素的 List。
 
-Overrides the default implementation of [Iterable] to reduce number of allocations.
-
+重写了 [Iterable] 的默认实现，以减少分配次数。

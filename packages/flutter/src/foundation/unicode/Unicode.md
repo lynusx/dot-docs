@@ -3,93 +3,104 @@ title: Unicode
 slug: Unicode-class
 ---
 
-Constants for useful Unicode characters.
+一些常用 Unicode 字符的常量。
 
-Currently, these characters are all related to bidirectional text.
+目前，这些字符都与双向文本相关。
 
-See also:
+另请参阅：
 
-- <http://unicode.org/reports/tr9/>, which describes the Unicode bidirectional text algorithm.
+- <http://unicode.org/reports/tr9/>，描述了 Unicode 双向文本算法。
 
 ## 静态属性
 
 ### ALM
-The `U+061C ARABIC LETTER MARK` character.
 
-Right-to-left zero-width Arabic character.
+`U+061C ARABIC LETTER MARK` 字符。
+
+从右到左的零宽阿拉伯字符。
 
 ### FSI
-The `U+2068 FIRST STRONG ISOLATE` character.
 
-Treat the following text as isolated and in the direction of its first strong directional character that is not inside a nested isolate.
+`U+2068 FIRST STRONG ISOLATE` 字符。
 
-This essentially "auto-detects" the directionality of the text. It is not 100% reliable. For example, Arabic text that starts with an English quote will be detected as LTR, not RTL, which will lead to the text being in a weird order.
+将后续文本视为独立的，其方向由其中第一个不处于嵌套隔离范围内的强方向性字符决定。
 
-Use [PDI] to end the isolated scope.
+这本质上是对文本方向性进行"自动检测"，并不 100% 可靠。例如，以英文引号开头的阿拉伯文文本会被检测为从左到右（LTR），而非从右到左（RTL），这会导致文本顺序显得很奇怪。
+
+使用 [PDI] 结束该隔离范围。
 
 ### LRE
-The `U+202A LEFT-TO-RIGHT EMBEDDING` character.
 
-Treat the following text as embedded left-to-right.
+`U+202A LEFT-TO-RIGHT EMBEDDING` 字符。
 
-Use [PDF] to end the embedding.
+将后续文本视为从左到右嵌入的文本。
+
+使用 [PDF] 结束该嵌入范围。
 
 ### LRI
-The `U+2066 LEFT-TO-RIGHT ISOLATE` character.
 
-Treat the following text as isolated and left-to-right.
+`U+2066 LEFT-TO-RIGHT ISOLATE` 字符。
 
-Use [PDI] to end the isolated scope.
+将后续文本视为独立且从左到右的文本。
+
+使用 [PDI] 结束该隔离范围。
 
 ### LRM
-The `U+200E LEFT-TO-RIGHT MARK` character.
 
-Left-to-right zero-width character.
+`U+200E LEFT-TO-RIGHT MARK` 字符。
+
+从左到右的零宽字符。
 
 ### LRO
-The `U+202D LEFT-TO-RIGHT OVERRIDE` character.
 
-Force following characters to be treated as strong left-to-right characters.
+`U+202D LEFT-TO-RIGHT OVERRIDE` 字符。
 
-For example, this causes Hebrew text to render backwards.
+强制将后续字符视为强从左到右字符。
 
-Use [PDF] to end the override.
+例如，这会导致希伯来文文本被反向渲染。
+
+使用 [PDF] 结束该覆盖范围。
 
 ### PDF
-The `U+202C POP DIRECTIONAL FORMATTING` character.
 
-End the scope of the last [LRE], [RLE], [RLO], or [LRO].
+`U+202C POP DIRECTIONAL FORMATTING` 字符。
+
+结束最近一个 [LRE]、[RLE]、[RLO] 或 [LRO] 的作用范围。
 
 ### PDI
-The `U+2069 POP DIRECTIONAL ISOLATE` character.
 
-End the scope of the last [LRI], [RLI], or [FSI].
+`U+2069 POP DIRECTIONAL ISOLATE` 字符。
+
+结束最近一个 [LRI]、[RLI] 或 [FSI] 的作用范围。
 
 ### RLE
-The `U+202B RIGHT-TO-LEFT EMBEDDING` character.
 
-Treat the following text as embedded right-to-left.
+`U+202B RIGHT-TO-LEFT EMBEDDING` 字符。
 
-Use [PDF] to end the embedding.
+将后续文本视为从右到左嵌入的文本。
+
+使用 [PDF] 结束该嵌入范围。
 
 ### RLI
-The `U+2067 RIGHT-TO-LEFT ISOLATE` character.
 
-Treat the following text as isolated and right-to-left.
+`U+2067 RIGHT-TO-LEFT ISOLATE` 字符。
 
-Use [PDI] to end the isolated scope.
+将后续文本视为独立且从右到左的文本。
+
+使用 [PDI] 结束该隔离范围。
 
 ### RLM
-The `U+200F RIGHT-TO-LEFT MARK` character.
 
-Right-to-left zero-width non-Arabic character.
+`U+200F RIGHT-TO-LEFT MARK` 字符。
+
+从右到左的非阿拉伯零宽字符。
 
 ### RLO
-The `U+202E RIGHT-TO-LEFT OVERRIDE` character.
 
-Force following characters to be treated as strong right-to-left characters.
+`U+202E RIGHT-TO-LEFT OVERRIDE` 字符。
 
-For example, this causes English text to render backwards.
+强制将后续字符视为强从右到左字符。
 
-Use [PDF] to end the override.
+例如，这会导致英文文本被反向渲染。
 
+使用 [PDF] 结束该覆盖范围。

@@ -3,16 +3,16 @@ title: Diagnosticable
 slug: Diagnosticable-mixin
 ---
 
-A mixin class for providing string and [DiagnosticsNode] debug representations describing the properties of an object.
+一个 mixin 类，用于提供字符串和 [DiagnosticsNode] 调试表示形式，描述某个对象的属性。
 
-The string debug representation is generated from the intermediate [DiagnosticsNode] representation. The [DiagnosticsNode] representation is also used by debugging tools displaying interactive trees of objects and properties.
+字符串调试表示是从中间态的 [DiagnosticsNode] 表示生成的。[DiagnosticsNode] 表示还会被显示交互式对象与属性树的调试工具使用。
 
-See also:
+另请参阅：
 
-- [debugFillProperties], which lists best practices for specifying the properties of a [DiagnosticsNode]. The most common use case is to override [debugFillProperties] defining custom properties for a subclass of [DiagnosticableTreeMixin] using the existing [DiagnosticsProperty] subclasses.
-- [DiagnosticableTree], which extends this class to also describe the children of a tree structured object.
-- [DiagnosticableTree.debugDescribeChildren], which lists best practices for describing the children of a [DiagnosticsNode]. Typically the base class already describes the children of a node properly or a node has no children.
-- [DiagnosticsProperty], which should be used to create leaf diagnostic nodes without properties or children. There are many [DiagnosticsProperty] subclasses to handle common use cases.
+- [debugFillProperties]，列出了指定 [DiagnosticsNode] 属性的最佳实践。最常见的用法是重写 [debugFillProperties]，使用现有的 [DiagnosticsProperty] 子类为 [DiagnosticableTreeMixin] 的子类定义自定义属性。
+- [DiagnosticableTree]，扩展此类以描述树结构对象的子项。
+- [DiagnosticableTree.debugDescribeChildren]，列出了描述 [DiagnosticsNode] 子项的最佳实践。通常基类已经正确描述了节点的子项，或该节点本就没有子项。
+- [DiagnosticsProperty]，用于创建没有属性或子项的叶子诊断节点。有许多 [DiagnosticsProperty] 子类可处理常见用例。
 
 ## 实例方法
 
@@ -22,49 +22,52 @@ See also:
 void debugFillProperties(DiagnosticPropertiesBuilder properties)
 ```
 
-Add additional properties associated with the node.
+添加与该节点关联的额外属性。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=DnC7eT-vh1k}
 
-Use the most specific [DiagnosticsProperty] existing subclass to describe each property instead of the [DiagnosticsProperty] base class. There are only a small number of [DiagnosticsProperty] subclasses each covering a common use case. Consider what values a property is relevant for users debugging as users debugging large trees are overloaded with information. Common named parameters in [DiagnosticsNode] subclasses help filter when and how properties are displayed.
+应使用最贴切的现有 [DiagnosticsProperty] 子类来描述每个属性，而不是直接使用 [DiagnosticsProperty] 基类。[DiagnosticsProperty] 子类数量不多，各自覆盖一种常见用例。请考虑哪些值对正在调试大型树的用户是有意义的——调试大型树的用户往往已经被大量信息淹没了。[DiagnosticsNode] 子类中的常见命名参数有助于筛选属性何时显示、如何显示。
 
-`defaultValue`, `showName`, `showSeparator`, and `level` keep string representations of diagnostics terse and hide properties when they are not very useful.
+`defaultValue`、`showName`、`showSeparator` 和 `level` 能让诊断信息的字符串表示保持简洁，并在属性用处不大时将其隐藏。
 
-- Use `defaultValue` any time the default value of a property is uninteresting. For example, specify a default value of null any time a property being null does not indicate an error.
-- Avoid specifying the `level` parameter unless the result you want cannot be achieved by using the `defaultValue` parameter or using the [ObjectFlagProperty] class to conditionally display the property as a flag.
-- Specify `showName` and `showSeparator` in rare cases where the string output would look clumsy if they were not set.
-   ```dart
-   DiagnosticsProperty<Object>('child(3, 4)', null, ifNull: 'is null', showSeparator: false).toString()
-   ```
-Shows using `showSeparator` to get output `child(3, 4) is null` which is more polished than `child(3, 4): is null`.
-   ```dart
-   DiagnosticsProperty<IconData>('icon', icon, ifNull: '<empty>', showName: false).toString()
-   ```
-Shows using `showName` to omit the property name as in this context the property name does not add useful information.
+- 只要属性的默认值不值得关注，就使用 `defaultValue`。例如，如果某个属性为 null 并不代表出错，就把默认值指定为 null。
+- 除非用 `defaultValue` 参数或用 [ObjectFlagProperty] 类将该属性以标志形式条件性显示都无法达到预期效果，否则应避免指定 `level` 参数。
+- 只在极少数情况下——不设置 `showName` 和 `showSeparator` 会使字符串输出显得笨拙——才需要指定它们。
+  ```dart
+  DiagnosticsProperty<Object>('child(3, 4)', null, ifNull: 'is null', showSeparator: false).toString()
+  ```
 
-`ifNull`, `ifEmpty`, `unit`, and `tooltip` make property descriptions clearer. The examples in the code sample below illustrate good uses of all of these parameters.
+上例展示了如何用 `showSeparator` 得到输出 `child(3, 4) is null`，这比 `child(3, 4): is null` 更整洁。
 
-## DiagnosticsProperty subclasses for primitive types
+```dart
+DiagnosticsProperty<IconData>('icon', icon, ifNull: '<empty>', showName: false).toString()
+```
 
-- [StringProperty], which supports automatically enclosing a [String] value in quotes.
-- [DoubleProperty], which supports specifying a unit of measurement for a [double] value.
-- [PercentProperty], which clamps a [double] to between 0 and 1 and formats it as a percentage.
-- [IntProperty], which supports specifying a unit of measurement for an [int] value.
-- [FlagProperty], which formats a [bool] value as one or more flags. Depending on the use case it is better to format a bool as `DiagnosticsProperty<bool>` instead of using [FlagProperty] as the output is more verbose but unambiguous.
+上例展示了如何用 `showName` 省略属性名——在此上下文中，属性名并没有提供有用的信息。
 
-## Other important [DiagnosticsProperty] variants
+`ifNull`、`ifEmpty`、`unit` 和 `tooltip` 能让属性描述更清晰。以下代码示例展示了这些参数的良好用法。
 
-- [EnumProperty], which provides terse descriptions of enum values working around limitations of the `toString` implementation for Dart enum types.
-- [IterableProperty], which handles iterable values with display customizable depending on the [DiagnosticsTreeStyle] used.
-- [ObjectFlagProperty], which provides terse descriptions of whether a property value is present or not. For example, whether an `onClick` callback is specified or an animation is in progress.
-- [ColorProperty], which must be used if the property value is a [Color] or one of its subclasses.
-- [IconDataProperty], which must be used if the property value is of type [IconData].
+## 用于基本类型的 DiagnosticsProperty 子类
 
-If none of these subclasses apply, use the [DiagnosticsProperty] constructor or in rare cases create your own [DiagnosticsProperty] subclass as in the case for [TransformProperty] which handles [Matrix4] that represent transforms. Generally any property value with a good `toString` method implementation works fine using [DiagnosticsProperty] directly.
+- [StringProperty]，支持自动为 [String] 值加上引号。
+- [DoubleProperty]，支持为 [double] 值指定度量单位。
+- [PercentProperty]，将 [double] 限制在 0 到 1 之间，并格式化为百分比。
+- [IntProperty]，支持为 [int] 值指定度量单位。
+- [FlagProperty]，将 [bool] 值格式化为一个或多个标志。根据使用场景，有时用 `DiagnosticsProperty<bool>` 表示布尔值比用 [FlagProperty] 更合适——虽然输出更冗长，但含义更明确。
+
+## 其他重要的 [DiagnosticsProperty] 变体
+
+- [EnumProperty]，为枚举值提供简洁的描述，规避了 Dart 枚举类型 `toString` 实现的局限性。
+- [IterableProperty]，处理可迭代值，可根据所用的 [DiagnosticsTreeStyle] 自定义显示方式。
+- [ObjectFlagProperty]，为属性值是否存在提供简洁的描述。例如，是否指定了 `onClick` 回调，或某个动画是否正在进行。
+- [ColorProperty]，属性值为 [Color] 或其子类时必须使用。
+- [IconDataProperty]，属性值类型为 [IconData] 时必须使用。
+
+如果以上子类都不适用，可使用 [DiagnosticsProperty] 构造函数，或者在极少数情况下自行创建 [DiagnosticsProperty] 子类，就像处理表示变换的 [Matrix4] 的 [TransformProperty] 那样。一般来说，只要属性值的 `toString` 方法实现良好，直接使用 [DiagnosticsProperty] 即可正常工作。
 
 {@tool snippet}
 
-This example shows best practices for implementing [debugFillProperties] illustrating use of all common [DiagnosticsProperty] subclasses and all common [DiagnosticsProperty] parameters.
+此示例展示了实现 [debugFillProperties] 的最佳实践，演示了所有常见 [DiagnosticsProperty] 子类及其常见参数的用法。
 
 ```dart
 class ExampleObject extends ExampleSuperclass {
@@ -188,11 +191,12 @@ class ExampleObject extends ExampleSuperclass {
   }
 }
 ```
+
 {@end-tool}
 
-Used by [toDiagnosticsNode] and [toString].
+被 [toDiagnosticsNode] 和 [toString] 使用。
 
-Do not add values that have lifetime shorter than the object.
+不要添加生命周期短于该对象本身的值。
 
 ### toDiagnosticsNode
 
@@ -203,11 +207,11 @@ DiagnosticsNode toDiagnosticsNode({
 })
 ```
 
-Returns a debug representation of the object that is used by debugging tools and by [DiagnosticsNode.toStringDeep].
+返回该对象的调试表示形式，供调试工具和 [DiagnosticsNode.toStringDeep] 使用。
 
-Leave [name] as null if there is not a meaningful description of the relationship between the this node and its parent.
+如果此节点与其父节点之间没有有意义的关系描述，则将 [name] 保留为 null。
 
-Typically the [style] argument is only specified to indicate an atypical relationship between the parent and the node. For example, pass [DiagnosticsTreeStyle.offstage] to indicate that a node is offstage.
+通常只有在父节点与此节点之间存在非典型关系时，才需要指定 [style] 参数。例如，传入 [DiagnosticsTreeStyle.offstage] 表示某节点处于离屏状态。
 
 ### toStringShort
 
@@ -215,9 +219,8 @@ Typically the [style] argument is only specified to indicate an atypical relatio
 String toStringShort()
 ```
 
-A brief description of this object, usually just the [runtimeType] and the [hashCode].
+该对象的简要描述，通常仅包含 [runtimeType] 和 [hashCode]。
 
-See also:
+另请参阅：
 
-- [toString], for a detailed description of the object.
-
+- [toString]，该对象的详细描述。

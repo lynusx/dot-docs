@@ -3,9 +3,9 @@ title: IntProperty
 slug: IntProperty-class
 ---
 
-An int valued property with an optional unit the value is measured in.
+值为 int 类型的属性，可带一个可选的度量单位。
 
-Examples of units include 'px' and 'ms'.
+单位示例包括 "px" 和 "ms"。
 
 ## 构造函数
 
@@ -24,5 +24,4 @@ IntProperty(
 })
 ```
 
-Create a diagnostics property for integers.
-
+创建一个用于整数的诊断属性。

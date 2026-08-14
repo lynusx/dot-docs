@@ -3,5 +3,4 @@ title: activeDevToolsServerAddress
 slug: activeDevToolsServerAddress-variable
 ---
 
-The address for the active DevTools server used for debugging this application.
-
+用于调试此应用的活动 DevTools 服务器地址。

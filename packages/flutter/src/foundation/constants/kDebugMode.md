@@ -3,23 +3,22 @@ title: kDebugMode
 slug: kDebugMode-variable
 ---
 
-A constant that is true if the application was compiled in debug mode.
+一个常量，如果应用是以调试（debug）模式编译的，则为 true。
 
-More specifically, this is a constant that is true if the application was not compiled with '-Ddart.vm.product=true' and '-Ddart.vm.profile=true'.
+更准确地说，如果应用编译时没有使用 '-Ddart.vm.product=true' 和 '-Ddart.vm.profile=true'，此常量就为 true。
 
-Since this is a const value, it can be used to indicate to the compiler that a particular block of code will not be executed in debug mode, and hence can be removed.
+由于这是一个 const 值，可以用它向编译器表明某段代码不会在调试模式下执行，从而可以被移除。
 
-An alternative strategy is to use asserts, as in:
+另一种做法是使用断言（assert），例如：
 
 ```dart
 assert(() {
-  // ...debug-only code here...
+  // ...仅调试模式下运行的代码...
   return true;
 }());
 ```
 
-See also:
+另请参阅：
 
-- [kReleaseMode], which is true in release builds.
-- [kProfileMode], which is true in profile builds.
-
+- [kReleaseMode]，在发布（release）构建中为 true。
+- [kProfileMode]，在性能分析（profile）构建中为 true。

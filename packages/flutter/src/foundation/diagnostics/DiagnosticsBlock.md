@@ -3,9 +3,9 @@ title: DiagnosticsBlock
 slug: DiagnosticsBlock-class
 ---
 
-[DiagnosticsNode] that exists mainly to provide a container for other diagnostics that typically lacks a meaningful value of its own.
+[DiagnosticsNode] 的一种，主要用作其他诊断信息的容器，自身通常没有实际意义上的值。
 
-This class is typically used for displaying complex nested error messages.
+此类通常用于显示复杂的嵌套错误消息。
 
 ## 构造函数
 
@@ -27,5 +27,4 @@ DiagnosticsBlock({
 })
 ```
 
-Creates a diagnostic with properties specified by [properties] and children specified by [children].
-
+创建一个诊断信息，其属性由 [properties] 指定，子项由 [children] 指定。

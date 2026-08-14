@@ -3,11 +3,11 @@ title: PartialStackFrame
 slug: PartialStackFrame-class
 ---
 
-Partial information from a stack frame for stack filtering purposes.
+来自某个堆栈帧的部分信息，用于堆栈过滤。
 
-See also:
+另请参阅：
 
-- [RepetitiveStackFrameFilter], which uses this class to compare against [StackFrame]s.
+- [RepetitiveStackFrameFilter]，使用此类来与 [StackFrame] 进行比较。
 
 ## 构造函数
 
@@ -21,29 +21,33 @@ const PartialStackFrame({
 })
 ```
 
-Creates a new [PartialStackFrame] instance.
+创建一个新的 [PartialStackFrame] 实例。
 
 ## 静态属性
 
 ### asynchronousSuspension
-An `<asynchronous suspension>` line in a stack trace.
+
+堆栈跟踪中的一行 `<asynchronous suspension>`。
 
 ## 实例属性
 
 ### className
-The class name for the method.
 
-On web, this is ignored, since class names are not available.
+该方法所属的类名。
 
-On all platforms, top level methods should use the empty string.
+在 Web 平台上，此项会被忽略，因为类名不可用。
+
+在所有平台上，顶层方法应使用空字符串。
 
 ### method
-The method name for this frame line.
 
-On web, private methods are wrapped with `[]`.
+此帧行对应的方法名。
+
+在 Web 平台上，私有方法会用 `[]` 包裹。
 
 ### package
-The package to match, e.g. `package:flutter/src/foundation/assertions.dart`, or `dart:ui/window.dart`.
+
+要匹配的包，例如 `package:flutter/src/foundation/assertions.dart`，或 `dart:ui/window.dart`。
 
 ## 实例方法
 
@@ -53,5 +57,4 @@ The package to match, e.g. `package:flutter/src/foundation/assertions.dart`, or 
 bool matches(StackFrame stackFrame)
 ```
 
-Tests whether the [StackFrame] matches the information in this [PartialStackFrame].
-
+测试 [StackFrame] 是否与此 [PartialStackFrame] 中的信息匹配。

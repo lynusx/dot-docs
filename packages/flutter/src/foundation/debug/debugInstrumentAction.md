@@ -10,13 +10,12 @@ Future<T> debugInstrumentAction(
 )
 ```
 
-Runs the specified [action], timing how long the action takes in debug builds when [debugInstrumentationEnabled] is true.
+运行指定的 [action]，当 [debugInstrumentationEnabled] 为 true 时，在调试构建中计时该操作耗时。
 
-The instrumentation will be printed to the logs using [debugPrint]. In non-debug builds, or when [debugInstrumentationEnabled] is false, this will run [action] without any instrumentation.
+计时结果会通过 [debugPrint] 打印到日志中。在非调试构建中，或当 [debugInstrumentationEnabled] 为 false 时，此函数会直接运行 [action] 而不进行任何计时。
 
-Returns the result of running [action].
+返回运行 [action] 的结果。
 
-See also:
+另请参阅：
 
-- [Timeline], which is used to record synchronous tracing events for visualization in Chrome's tracing format. This method does not implicitly add any timeline events.
-
+- [Timeline]，用于记录同步跟踪事件，以 Chrome 的跟踪格式进行可视化。此方法不会隐式添加任何时间线事件。

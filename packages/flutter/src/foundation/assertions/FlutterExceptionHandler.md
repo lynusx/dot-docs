@@ -7,5 +7,4 @@ slug: FlutterExceptionHandler-typedef
 typedef FlutterExceptionHandler = void Function(FlutterErrorDetails details)
 ```
 
-Signature for [FlutterError.onError] handler.
-
+[FlutterError.onError] 处理程序的函数签名。

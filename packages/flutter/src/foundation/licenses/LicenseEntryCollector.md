@@ -7,5 +7,4 @@ slug: LicenseEntryCollector-typedef
 typedef LicenseEntryCollector = Stream<LicenseEntry> Function()
 ```
 
-Signature for callbacks passed to [LicenseRegistry.addLicense].
-
+传给 [LicenseRegistry.addLicense] 的回调函数签名。

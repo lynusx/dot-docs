@@ -3,7 +3,7 @@ title: DiagnosticsStackTrace
 slug: DiagnosticsStackTrace-class
 ---
 
-Diagnostic with a [StackTrace] [value] suitable for displaying stack traces as part of a [FlutterError] object.
+一种诊断信息，其 [value] 为 [StackTrace]，适合作为 [FlutterError] 对象的一部分来显示堆栈跟踪。
 
 ## 构造函数
 
@@ -18,9 +18,9 @@ DiagnosticsStackTrace(
 })
 ```
 
-Creates a diagnostic for a stack trace.
+创建一个用于堆栈跟踪的诊断信息。
 
-[name] describes a name the stack trace is given, e.g. `When the exception was thrown, this was the stack`. [stackFilter] provides an optional filter to use to filter which frames are included. If no filter is specified, [FlutterError.defaultStackFilter] is used. [showSeparator] indicates whether to include a ':' after the [name].
+[name] 描述赋予该堆栈跟踪的名称，例如 `When the exception was thrown, this was the stack`。[stackFilter] 提供一个可选的过滤器，用于筛选要包含的帧。如果未指定过滤器，则使用 [FlutterError.defaultStackFilter]。[showSeparator] 指示是否在 [name] 后面添加一个 ":"。
 
 ### singleFrame
 
@@ -32,5 +32,4 @@ DiagnosticsStackTrace.singleFrame(
 })
 ```
 
-Creates a diagnostic describing a single frame from a StackTrace.
-
+创建一个诊断信息，描述来自 StackTrace 的单个帧。

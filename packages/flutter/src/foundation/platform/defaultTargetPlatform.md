@@ -7,15 +7,14 @@ slug: defaultTargetPlatform-function
 TargetPlatform defaultTargetPlatform()
 ```
 
-The [TargetPlatform] that matches the platform on which the framework is currently executing.
+与框架当前运行所在平台相匹配的 [TargetPlatform]。
 
-This is the default value of [ThemeData.platform] (hence the name). Widgets from the material library should use [Theme.of] to determine the current platform for styling purposes, rather than using [defaultTargetPlatform]. Widgets and render objects at lower layers that try to emulate the underlying platform can depend on [defaultTargetPlatform] directly. The [dart:io.Platform] object should only be used directly when it's critical to actually know the current platform, without any overrides possible (for example, when a system API is about to be called).
+这是 [ThemeData.platform] 的默认值（因此得名）。material 库中的组件应使用 [Theme.of] 来确定当前平台以用于样式设置，而不是直接使用 [defaultTargetPlatform]。处于较低层级、试图模拟底层平台行为的组件和渲染对象，可以直接依赖 [defaultTargetPlatform]。只有在确实需要准确获知当前平台、且不允许有任何覆盖可能时（例如即将调用某个系统 API 时），才应直接使用 [dart:io.Platform] 对象。
 
-In a test environment, the platform returned is [TargetPlatform.android] regardless of the host platform. (Android was chosen because the tests were originally written assuming Android-like behavior, and we added platform adaptations for iOS later). Tests can check iOS behavior by using the platform override APIs (such as [ThemeData.platform] in the material library) or by setting [debugDefaultTargetPlatformOverride] in debug builds.
+在测试环境中，无论宿主平台是什么，返回的平台始终是 [TargetPlatform.android]。（选择 Android 是因为这些测试最初是按照类 Android 行为编写的，后来才为 iOS 增加了平台适配。）测试可以通过平台覆盖类 API（例如 material 库中的 [ThemeData.platform]），或在调试构建中设置 [debugDefaultTargetPlatformOverride]，来检查 iOS 上的行为。
 
-Tests can also create specific platform tests by and adding a `variant:` argument to the test and using a [TargetPlatformVariant].
+测试还可以通过为测试添加 `variant:` 参数并使用 [TargetPlatformVariant]，来创建针对特定平台的测试。
 
-See also:
+另请参阅：
 
-- [kIsWeb], a boolean which is true if the application is running on the web, where [defaultTargetPlatform] returns which platform the browser is running on.
-
+- [kIsWeb]，一个布尔值，当应用运行在 web 上时为 `true`；此时 [defaultTargetPlatform] 返回浏览器所运行的平台。

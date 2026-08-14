@@ -3,11 +3,10 @@ title: shallowTextConfiguration
 slug: shallowTextConfiguration-variable
 ---
 
-Render a node on multiple lines omitting children.
+将节点渲染为多行，省略子节点。
 
-Example: `<name>: <description> <property1> <property2> <propertyN>`
+示例：`<name>: <description> <property1> <property2> <propertyN>`
 
 See also:
 
 - [DiagnosticsTreeStyle.shallow]
-

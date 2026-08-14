@@ -3,37 +3,38 @@ title: ValueKey
 slug: ValueKey-class
 ---
 
-A key that uses a value of a particular type to identify itself.
+使用特定类型的值来标识自身的键。
 
-A [ValueKey] is equal to another [ValueKey] if, and only if, their values are equal (using [operator==]).
+当且仅当两个 [ValueKey] 的值相等（通过 [operator==] 判断）时，它们才相等。
 
-This class can be subclassed to create value keys that will not be equal to other value keys that happen to use the same value. If the subclass is private, this results in a value key type that cannot collide with keys from other sources. This is useful when keys are used as fallbacks in the same scope as keys supplied from another widget.
+该类可以被子类化，用于创建不会与恰好使用相同值的其他值键相等的值键。如果子类是私有的，得到的值键类型就不会与来自其他来源的键发生冲突。当键被用作某个作用域内的兜底方案，而该作用域中同时存在由另一个组件提供的键时，这种做法很有用。
 
-When building widgets from a collection of data, especially when that collection can change over time (e.g., items being inserted, removed, or reordered), keys are used to preserve the association between a widget and the underlying data.
+根据数据集合构建组件时，尤其是在该集合会随时间变化（例如条目被插入、删除或重新排序）的情况下，键用于保持组件与底层数据之间的关联。
 
-Without keys, the framework may have no way to distinguish between a change in the data of an existing widget and a structural change in the list. As a result, widgets may be incorrectly updated, and state held by [StatefulWidget]s can be reused for a different piece of data.
+如果没有键，框架可能无法区分现有组件的数据变化与列表的结构性变化。这会导致组件被错误地更新，[StatefulWidget] 持有的状态也可能被错误地复用到另一份数据上。
 
-Assigning a key ties the widget subtree to a specific piece of data, allowing the framework to correctly match old and new widgets and preserve state as expected.
+指定键会将组件子树与特定的一份数据绑定，从而让框架能够正确匹配新旧组件，并按预期保留状态。
 
-In such cases, a [ValueKey] is typically appropriate, using a value that is stable and unique for each item, such as an identifier from the data model.
+在这类情况下，通常适合使用 [ValueKey]，并为每个条目采用稳定且唯一的值，例如数据模型中的标识符。
 
 {@tool dartpad}
-The following example demonstrates the importance of using [ValueKey]s when reordering a list of [StatefulWidget]s.
+以下示例展示了在对一组 [StatefulWidget] 进行重新排序时使用 [ValueKey] 的重要性。
 
-### The Key Difference
-- **Without Keys**: When the list is reversed, Flutter matches widgets by position. The [State] (the counter) stays in its original spot while the widget's configuration (the color) is swapped. This results in the counter appearing to stay "stationary" while the colors move behind it.
-- **With Keys**: By providing a [ValueKey], Flutter matches the [State] to the [Widget] via the key rather than the index. When the list is reversed, the [State] moves with the color.
+### 关键区别
 
-To see the difference, find the `ColoredWidgetsList` widget inside the `map` function and comment/uncomment the `key: ValueKey(color)` line.
+- **不使用键**：当列表反转时，Flutter 按位置匹配组件。[State]（计数器）留在原来的位置，而组件的配置（颜色）则被替换。结果就是计数器看起来"原地不动"，而颜色在其背后发生了变化。
+- **使用键**：通过提供 [ValueKey]，Flutter 会依据键（而非索引）将 [State] 与 [Widget] 匹配。当列表反转时，[State] 会随颜色一起移动。
+
+要查看两者的区别，请在 `map` 函数中找到 `ColoredWidgetsList` 组件，并注释/取消注释 `key: ValueKey(color)` 这一行。
 
 ** See code in examples/api/lib/foundation/key/value_key.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Widget.key], which discusses how widgets use keys.
-- [ObjectKey], which uses the identity of an object as the key.
-- [UniqueKey], which is a key that is only equal to itself.
+- [Widget.key]，讨论了组件如何使用键。
+- [ObjectKey]，使用对象的标识作为键。
+- [UniqueKey]，一种只与自身相等的键。
 
 ## 构造函数
 
@@ -43,10 +44,10 @@ See also:
 const ValueKey(T value)
 ```
 
-Creates a key that delegates its [operator==] to the given value.
+创建一个键，其 [operator==] 委托给给定的值。
 
 ## 实例属性
 
 ### value
-The value to which this key delegates its [operator==].
 
+该键的 [operator==] 所委托的值。

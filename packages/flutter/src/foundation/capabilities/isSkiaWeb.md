@@ -7,7 +7,6 @@ slug: isSkiaWeb-function
 bool isSkiaWeb()
 ```
 
-Returns true if the application is using CanvasKit or Skwasm.
+如果应用正在使用 CanvasKit 或 Skwasm，则返回 true。
 
-Only to be used for web.
-
+仅用于 Web 端。

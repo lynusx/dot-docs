@@ -3,15 +3,16 @@ title: StackFrame
 slug: StackFrame-class
 ---
 
-A object representation of a frame from a stack trace.
+堆栈跟踪中一帧的对象化表示。
 
 {@tool snippet}
 
-This example creates a traversable list of parsed [StackFrame] objects from the current [StackTrace].
+以下示例从当前的 [StackTrace] 创建一个可遍历的、已解析的 [StackFrame] 对象列表。
 
 ```dart
 final List<StackFrame> currentFrames = StackFrame.fromStackTrace(StackTrace.current);
 ```
+
 {@end-tool}
 
 ## 构造函数
@@ -33,17 +34,19 @@ const StackFrame({
 })
 ```
 
-Creates a new StackFrame instance.
+创建一个新的 StackFrame 实例。
 
-The [className] may be the empty string if there is no class (e.g. for a top level library method).
+如果不存在类（例如对于顶层库方法），[className] 可以是空字符串。
 
 ## 静态属性
 
 ### asynchronousSuspension
-A stack frame representing an asynchronous suspension.
+
+表示异步挂起的一个堆栈帧。
 
 ### stackOverFlowElision
-A stack frame representing a Dart elided stack overflow frame.
+
+表示 Dart 省略的堆栈溢出帧的一个堆栈帧。
 
 ## 静态方法
 
@@ -53,7 +56,7 @@ A stack frame representing a Dart elided stack overflow frame.
 List<StackFrame> fromStackString(String stack)
 ```
 
-Parses a list of [StackFrame]s from the [StackTrace.toString] method.
+从 [StackTrace.toString] 方法的输出中解析出一组 [StackFrame]。
 
 ### fromStackTrace
 
@@ -61,9 +64,9 @@ Parses a list of [StackFrame]s from the [StackTrace.toString] method.
 List<StackFrame> fromStackTrace(StackTrace stack)
 ```
 
-Parses a list of [StackFrame]s from a [StackTrace] object.
+从一个 [StackTrace] 对象中解析出一组 [StackFrame]。
 
-This is normally useful with [StackTrace.current].
+通常与 [StackTrace.current] 搭配使用较为有用。
 
 ### fromStackTraceLine
 
@@ -71,47 +74,56 @@ This is normally useful with [StackTrace.current].
 StackFrame? fromStackTraceLine(String line)
 ```
 
-Parses a single [StackFrame] from a single line of a [StackTrace].
+从 [StackTrace] 的单独一行中解析出单个 [StackFrame]。
 
-Returns null if format is not as expected.
+如果格式不符合预期，则返回 `null`。
 
 ## 实例属性
 
 ### className
-The class name, if any, for this frame.
 
-This may be null for top level methods in a library or anonymous closure methods.
+此帧的类名（如果有）。
+
+对于库中的顶层方法或匿名闭包方法，此值可能为 `null`。
 
 ### column
-The source column number.
+
+源代码的列号。
 
 ### isConstructor
-Whether or not this was thrown from a constructor.
+
+此帧是否从构造函数中抛出。
 
 ### line
-The source line number.
+
+源代码的行号。
 
 ### method
-The method name for this frame.
 
-This will be an empty string if the stack frame is from the default constructor.
+此帧的方法名。
+
+如果该堆栈帧来自默认构造函数，此值将为空字符串。
 
 ### number
-The zero-indexed frame number.
 
-This value may be -1 to indicate an unknown frame number.
+从零开始的帧编号。
+
+此值可能为 -1，表示帧编号未知。
 
 ### package
-The package for this frame, e.g. "core" for dart:core/errors_patch.dart or "flutter" for package:flutter/src/widgets/text.dart.
+
+此帧所属的包，例如 dart:core/errors_patch.dart 对应 "core"，或 package:flutter/src/widgets/text.dart 对应 "flutter"。
 
 ### packagePath
-The path of the file for this frame, e.g. "errors_patch.dart" for dart:core/errors_patch.dart or "src/widgets/text.dart" for package:flutter/src/widgets/text.dart.
+
+此帧对应文件的路径，例如 dart:core/errors_patch.dart 对应 "errors_patch.dart"，或 package:flutter/src/widgets/text.dart 对应 "src/widgets/text.dart"。
 
 ### packageScheme
-The scheme of the package for this frame, e.g. "dart" for dart:core/errors_patch.dart or "package" for package:flutter/src/widgets/text.dart.
 
-The path property refers to the source file.
+此帧所属包的方案（scheme），例如 dart:core/errors_patch.dart 对应 "dart"，或 package:flutter/src/widgets/text.dart 对应 "package"。
+
+path 属性指向源文件。
 
 ### source
-The original source of this stack frame.
 
+此堆栈帧的原始来源。

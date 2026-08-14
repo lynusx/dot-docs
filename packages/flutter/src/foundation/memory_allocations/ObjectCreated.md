@@ -3,7 +3,7 @@ title: ObjectCreated
 slug: ObjectCreated-class
 ---
 
-An event that describes creation of an object.
+描述对象创建的事件。
 
 ## 构造函数
 
@@ -17,15 +17,16 @@ ObjectCreated({
 })
 ```
 
-Creates an instance of [ObjectCreated].
+创建一个 [ObjectCreated] 实例。
 
 ## 实例属性
 
 ### className
-Name of the instrumented class.
+
+被插桩类的名称。
 
 ### library
-Name of the instrumented library.
 
-The format of this parameter should be a library Uri. For example: `'package:flutter/rendering.dart'`.
+被插桩库的名称。
 
+此参数的格式应为库的 URI。例如：`'package:flutter/rendering.dart'`。

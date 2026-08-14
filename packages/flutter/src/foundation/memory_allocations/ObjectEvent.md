@@ -3,7 +3,7 @@ title: ObjectEvent
 slug: ObjectEvent-class
 ---
 
-A lifecycle event of an object.
+对象的生命周期事件。
 
 ## 构造函数
 
@@ -13,14 +13,15 @@ A lifecycle event of an object.
 ObjectEvent({required Object object})
 ```
 
-Creates an instance of [ObjectEvent].
+创建一个 [ObjectEvent] 实例。
 
 ## 实例属性
 
 ### object
-Reference to the object.
 
-The reference should not be stored in any long living place as it will prevent garbage collection.
+对该对象的引用。
+
+不应将此引用存储在任何长期存在的地方，因为这会妨碍垃圾回收。
 
 ## 实例方法
 
@@ -30,12 +31,12 @@ The reference should not be stored in any long living place as it will prevent g
 Map<Object, Map<String, Object>> toMap()
 ```
 
-The representation of the event in a form, acceptable by a pure dart library, that cannot depend on Flutter.
+该事件以一种纯 Dart 库也能接受的形式表示，从而不依赖于 Flutter。
 
-The method enables code like:
+该方法使如下代码成为可能：
+
 ```dart
 void myDartMethod(Map<Object, Map<String, Object>> event) {}
 FlutterMemoryAllocations.instance
   .addListener((ObjectEvent event) => myDartMethod(event.toMap()));
 ```
-

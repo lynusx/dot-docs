@@ -7,9 +7,8 @@ slug: ValueChanged-typedef
 typedef ValueChanged<T> = void Function(T value)
 ```
 
-Signature for callbacks that report that an underlying value has changed.
+回调函数的签名，用于报告底层的值已发生变化。
 
-See also:
+另请参阅：
 
-- [ValueSetter], for callbacks that report that a value has been set.
-
+- [ValueSetter]，用于报告某个值已被设置的回调函数。

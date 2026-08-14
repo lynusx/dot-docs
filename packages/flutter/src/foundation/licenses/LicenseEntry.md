@@ -3,9 +3,9 @@ title: LicenseEntry
 slug: LicenseEntry-class
 ---
 
-A license that covers part of the application's software or assets, to show in an interface such as the [LicensePage].
+覆盖应用软件或资源部分内容的许可证，用于在诸如 [LicensePage] 之类的界面中展示。
 
-For optimal performance, [LicenseEntry] objects should only be created on demand in [LicenseEntryCollector] callbacks passed to [LicenseRegistry.addLicense].
+为获得最佳性能，[LicenseEntry] 对象应仅在传给 [LicenseRegistry.addLicense] 的 [LicenseEntryCollector] 回调中按需创建。
 
 ## 构造函数
 
@@ -15,17 +15,18 @@ For optimal performance, [LicenseEntry] objects should only be created on demand
 const LicenseEntry()
 ```
 
-This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+此构造函数使子类能够提供 const 构造函数，以便在 const 表达式中使用。
 
 ## 实例属性
 
 ### packages
-no setter
-The names of the packages that this license entry applies to.
+
+无 setter
+此许可证条目所适用的包的名称。
 
 ### paragraphs
-no setter
-The paragraphs of the license, each as a [LicenseParagraph] consisting of a string and some formatting information.
 
-Paragraphs can include newline characters, but this is discouraged as it results in ugliness.
+无 setter
+许可证的各个段落，每个段落都是一个 [LicenseParagraph]，由一个字符串和一些格式化信息组成。
 
+段落中可以包含换行符，但不建议这样做，因为这会导致显示效果不美观。

@@ -3,9 +3,9 @@ title: LicenseParagraph
 slug: LicenseParagraph-class
 ---
 
-A string that represents one paragraph in a [LicenseEntry].
+表示 [LicenseEntry] 中一个段落的字符串。
 
-See [LicenseEntry.paragraphs].
+参阅 [LicenseEntry.paragraphs]。
 
 ## 构造函数
 
@@ -15,28 +15,30 @@ See [LicenseEntry.paragraphs].
 const LicenseParagraph(String text, int indent)
 ```
 
-Creates a string for a license entry paragraph.
+为许可证条目段落创建一个字符串。
 
 ## 静态属性
 
 ### centeredIndent
-A constant that represents "centered" alignment for [indent].
+
+表示 [indent] "居中" 对齐方式的常量。
 
 ## 实例属性
 
 ### indent
-How many steps of indentation the paragraph has.
 
-- 0 means the paragraph is not indented.
-- 1 means the paragraph is indented one unit of indentation.
-- 2 means the paragraph is indented two units of indentation.
+该段落的缩进级数。
 
-...and so forth.
+- 0 表示该段落没有缩进。
+- 1 表示该段落缩进了一个缩进单位。
+- 2 表示该段落缩进了两个缩进单位。
 
-In addition, the special value [centeredIndent] can be used to indicate that rather than being indented, the paragraph is centered.
+……以此类推。
+
+此外，特殊值 [centeredIndent] 可用于表示该段落是居中显示，而非缩进。
 
 ### text
-The text of the paragraph.
 
-Should not have any leading or trailing whitespace.
+该段落的文本。
 
+不应包含任何前导或尾随空白字符。

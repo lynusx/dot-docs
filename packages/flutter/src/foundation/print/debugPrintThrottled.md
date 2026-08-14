@@ -7,9 +7,8 @@ slug: debugPrintThrottled-function
 void debugPrintThrottled(String? message, {int? wrapWidth})
 ```
 
-Implementation of [debugPrint] that throttles messages.
+[debugPrint] 的实现，会对消息进行限速。
 
-This avoids dropping messages on platforms that rate-limit their logging (for example, Android).
+这样可以避免在对日志速率有限制的平台（例如 Android）上丢失消息。
 
-If `wrapWidth` is not null, the message is wrapped using [debugWordWrap].
-
+如果 `wrapWidth` 不为 `null`，消息会使用 [debugWordWrap] 进行换行。

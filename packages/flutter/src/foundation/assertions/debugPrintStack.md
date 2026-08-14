@@ -11,11 +11,10 @@ void debugPrintStack({
 })
 ```
 
-Dump the stack to the console using [debugPrint] and [FlutterError.defaultStackFilter].
+使用 [debugPrint] 和 [FlutterError.defaultStackFilter] 将堆栈输出到控制台。
 
-If the `stackTrace` parameter is null, the [StackTrace.current] is used to obtain the stack.
+如果 `stackTrace` 参数为 null，则使用 [StackTrace.current] 获取堆栈。
 
-The `maxFrames` argument can be given to limit the stack to the given number of lines before filtering is applied. By default, all stack lines are included.
+可以提供 `maxFrames` 参数，将堆栈限制为在过滤之前的给定行数。默认情况下会包含所有堆栈行。
 
-The `label` argument, if present, will be printed before the stack.
-
+如果提供了 `label` 参数，它会被打印在堆栈之前。

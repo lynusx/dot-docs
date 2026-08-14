@@ -3,7 +3,7 @@ title: Factory
 slug: Factory-class
 ---
 
-A factory interface that also reports the type of the created objects.
+一个工厂接口，同时会上报所创建对象的类型。
 
 ## 构造函数
 
@@ -13,14 +13,15 @@ A factory interface that also reports the type of the created objects.
 const Factory(ValueGetter<T> constructor)
 ```
 
-Creates a new factory.
+创建一个新的工厂。
 
 ## 实例属性
 
 ### constructor
-Creates a new object of type T.
+
+创建一个类型为 T 的新对象。
 
 ### type
-no setter
-The type of the objects created by this factory.
 
+no setter
+此工厂所创建对象的类型。

@@ -7,12 +7,11 @@ slug: ValueSetter-typedef
 typedef ValueSetter<T> = void Function(T value)
 ```
 
-Signature for callbacks that report that a value has been set.
+回调函数的签名，用于报告某个值已被设置。
 
-This is the same signature as [ValueChanged], but is used when the callback is called even if the underlying value has not changed. For example, service extensions use this callback because they call the callback whenever the extension is called with a value, regardless of whether the given value is new or not.
+此签名与 [ValueChanged] 相同，但用于即使底层的值未发生变化、回调也会被调用的场景。例如，服务扩展（service extension）使用此回调，因为无论给定的值是否是新值，只要该扩展被调用并传入一个值，它就会调用该回调。
 
-See also:
+另请参阅：
 
-- [ValueGetter], the getter equivalent of this signature.
-- [AsyncValueSetter], an asynchronous version of this signature.
-
+- [ValueGetter]，此签名对应的获取器版本。
+- [AsyncValueSetter]，此签名的异步版本。

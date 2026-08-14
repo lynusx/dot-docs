@@ -7,5 +7,4 @@ slug: debugPrintDone-function
 Future<void> debugPrintDone()
 ```
 
-A Future that resolves when there is no longer any buffered content being printed by [debugPrintThrottled] (which is the default implementation for [debugPrint], which is used to report errors to the console).
-
+一个 Future，当 [debugPrintThrottled]（[debugPrint] 的默认实现，用于向控制台报告错误）不再有任何缓冲内容待打印时完成。

@@ -7,10 +7,9 @@ slug: ValueGetter-typedef
 typedef ValueGetter<T> = T Function()
 ```
 
-Signature for callbacks that are to report a value on demand.
+回调函数的签名，用于按需报告一个值。
 
-See also:
+另请参阅：
 
-- [ValueSetter], the setter equivalent of this signature.
-- [AsyncValueGetter], an asynchronous version of this signature.
-
+- [ValueSetter]，此签名对应的设置器版本。
+- [AsyncValueGetter]，此签名的异步版本。

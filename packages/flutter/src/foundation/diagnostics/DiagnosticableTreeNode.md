@@ -3,7 +3,7 @@ title: DiagnosticableTreeNode
 slug: DiagnosticableTreeNode-class
 ---
 
-[DiagnosticsNode] for an instance of [DiagnosticableTree].
+[DiagnosticableTree] 实例对应的 [DiagnosticsNode]。
 
 ## 构造函数
 
@@ -17,5 +17,4 @@ DiagnosticableTreeNode({
 })
 ```
 
-Creates a [DiagnosticableTreeNode].
-
+创建一个 [DiagnosticableTreeNode]。

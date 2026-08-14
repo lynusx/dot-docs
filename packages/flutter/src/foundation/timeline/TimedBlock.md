@@ -3,7 +3,7 @@ title: TimedBlock
 slug: TimedBlock-class
 ---
 
-Provides [start], [end], and [duration] of a named block of code, timed by [FlutterTimeline].
+提供一个由 [FlutterTimeline] 计时的命名代码块的 [start]、[end] 和 [duration]。
 
 ## 构造函数
 
@@ -17,24 +17,27 @@ const TimedBlock({
 })
 ```
 
-Creates a timed block of code from a [name], [start], and [end].
+根据 [name]、[start] 和 [end] 创建一个计时代码块。
 
-The [name] should be sufficiently unique and descriptive for someone to easily tell which part of code was measured.
+[name] 应具有足够的唯一性和描述性，以便他人能轻松分辨测量的是代码的哪个部分。
 
 ## 实例属性
 
 ### duration
+
 no setter
-How long the measured block of code took to execute in microseconds.
+被测量代码块的执行耗时，单位为微秒。
 
 ### end
-The timestamp in microseconds that marks the end of the measured block of code.
+
+标记被测量代码块结束的时间戳，单位为微秒。
 
 ### name
-A readable label for a block of code that was measured.
 
-This field should be sufficiently unique and descriptive for someone to easily tell which part of code was measured.
+被测量代码块的可读标签。
+
+此字段应具有足够的唯一性和描述性，以便他人能轻松分辨测量的是代码的哪个部分。
 
 ### start
-The timestamp in microseconds that marks the beginning of the measured block of code.
 
+标记被测量代码块开始的时间戳，单位为微秒。

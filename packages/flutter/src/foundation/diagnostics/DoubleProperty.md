@@ -3,9 +3,9 @@ title: DoubleProperty
 slug: DoubleProperty-class
 ---
 
-Property describing a [double] [value] with an optional [unit] of measurement.
+用于描述 [double] 类型 [value]（可带可选度量 [unit]）的属性。
 
-Numeric formatting is optimized for debug message readability.
+数值格式经过优化，以提升调试信息的可读性。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ DoubleProperty(
 })
 ```
 
-If specified, [unit] describes the unit for the [value] (e.g. px).
+如果指定，[unit] 描述 [value] 的单位（例如 px）。
 
 ### lazy
 
@@ -42,7 +42,6 @@ DoubleProperty.lazy(
 })
 ```
 
-Property with a [value] that is computed only when needed.
+此属性的 [value] 仅在需要时才会计算。
 
-Use if computing the property [value] may throw an exception or is expensive.
-
+如果计算属性 [value] 可能抛出异常或开销较大，可使用此构造函数。

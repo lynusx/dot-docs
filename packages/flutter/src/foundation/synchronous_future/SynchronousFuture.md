@@ -3,13 +3,13 @@ title: SynchronousFuture
 slug: SynchronousFuture-class
 ---
 
-A [Future] whose [then] implementation calls the callback immediately.
+一种 [Future]，其 [then] 实现会立即调用回调。
 
-This is similar to [Future.value], except that the value is available in the same event-loop iteration.
+这与 [Future.value] 类似，区别在于该值在同一次事件循环迭代中即可获取。
 
-⚠ This class is useful in cases where you want to expose a single API, where you normally want to have everything execute synchronously, but where on rare occasions you want the ability to switch to an asynchronous model. **In general use of this class should be avoided as it is very difficult to debug such bimodal behavior.**
+⚠ 此类适用于以下场景：需要暴露单一 API，通常希望所有内容同步执行，但在极少数情况下又需要切换到异步模型。**一般应避免使用此类，因为这种双模式行为非常难以调试。**
 
-A [SynchronousFuture] will never complete with an error.
+[SynchronousFuture] 永远不会以错误状态完成。
 
 ## 构造函数
 
@@ -19,9 +19,8 @@ A [SynchronousFuture] will never complete with an error.
 SynchronousFuture(T _value)
 ```
 
-Creates a synchronous future.
+创建一个同步 Future。
 
-See also:
+另请参阅：
 
-- [Future.value] for information about creating a regular [Future] that completes with a value.
-
+- [Future.value]，了解如何创建一个以某个值完成的常规 [Future]。

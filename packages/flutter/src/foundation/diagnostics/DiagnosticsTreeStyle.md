@@ -3,87 +3,98 @@ title: DiagnosticsTreeStyle
 slug: DiagnosticsTreeStyle-enum
 ---
 
-Styles for displaying a node in a [DiagnosticsNode] tree.
+用于在 [DiagnosticsNode] 树中显示节点的样式。
 
-In release mode, these styles may be ignored, as diagnostics are compacted or truncated to save on binary size.
+在发布模式下，这些样式可能会被忽略，因为此时诊断信息会被压缩或截断以节省二进制文件大小。
 
-See also:
+另请参阅：
 
-- [DiagnosticsNode.toStringDeep], which dumps text art trees for these styles.
+- [DiagnosticsNode.toStringDeep]，为这些样式生成文本艺术树。
 
 ## 枚举值
 
 ### none
-A style that does not display the tree, for release mode.
+
+不显示树的样式，用于发布模式。
 
 ### sparse
-Sparse style for displaying trees.
 
-See also:
+用于显示树的稀疏样式。
 
-- [RenderObject], which uses this style.
+另请参阅：
+
+- [RenderObject]，使用此样式。
 
 ### offstage
-Connects a node to its parent with a dashed line.
 
-See also:
+用虚线将节点与其父节点相连。
 
-- [RenderSliverMultiBoxAdaptor], which uses this style to distinguish offstage children from onstage children.
+另请参阅：
+
+- [RenderSliverMultiBoxAdaptor]，使用此样式来区分离屏子节点与在屏子节点。
 
 ### dense
-Slightly more compact version of the [sparse] style.
 
-See also:
+比 [sparse] 样式略紧凑的版本。
 
-- [Element], which uses this style.
+另请参阅：
+
+- [Element]，使用此样式。
 
 ### transition
-Style that enables transitioning from nodes of one style to children of another.
 
-See also:
+支持从一种样式的节点过渡到另一种样式的子节点的样式。
 
-- [RenderParagraph], which uses this style to display a [TextSpan] child in a way that is compatible with the [DiagnosticsTreeStyle.sparse] style of the [RenderObject] tree.
+另请参阅：
+
+- [RenderParagraph]，使用此样式以与 [RenderObject] 树的 [DiagnosticsTreeStyle.sparse] 样式兼容的方式显示 [TextSpan] 子项。
 
 ### error
-Style for displaying content describing an error.
 
-See also:
+用于显示描述错误内容的样式。
 
-- [FlutterError], which uses this style for the root node in a tree describing an error.
+另请参阅：
+
+- [FlutterError]，在描述错误的树中，对根节点使用此样式。
 
 ### whitespace
-Render the tree just using whitespace without connecting parents to children using lines.
 
-See also:
+仅使用空白字符渲染树，而不使用线条连接父子节点。
 
-- [SliverGeometry], which uses this style.
+另请参阅：
+
+- [SliverGeometry]，使用此样式。
 
 ### flat
-Render the tree without indenting children at all.
 
-See also:
+渲染树时完全不对子节点进行缩进。
 
-- [DiagnosticsStackTrace], which uses this style.
+另请参阅：
+
+- [DiagnosticsStackTrace]，使用此样式。
 
 ### singleLine
-Render the tree on a single line without showing children.
+
+在单行内渲染树，不显示子节点。
 
 ### errorProperty
-Render the tree using a style appropriate for properties that are part of an error message.
 
-The name is placed on one line with the value and properties placed on the following line.
+使用适用于错误消息中属性的样式渲染树。
 
-See also:
+名称单独占一行，值和属性显示在下一行。
 
-- [singleLine], which displays the same information but keeps the property and value on the same line.
+另请参阅：
+
+- [singleLine]，显示相同的信息，但将属性和值保持在同一行。
 
 ### shallow
-Render only the immediate properties of a node instead of the full tree.
 
-See also:
+只渲染节点的直接属性，而非完整的树。
 
-- [DebugOverflowIndicatorMixin], which uses this style to display just the immediate children of a node.
+另请参阅：
+
+- [DebugOverflowIndicatorMixin]，使用此样式仅显示节点的直接子节点。
 
 ### truncateChildren
-Render only the children of a node truncating before the tree becomes too large.
 
+只渲染节点的子节点，在树变得过大之前进行截断。

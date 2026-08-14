@@ -7,7 +7,6 @@ slug: isSkwasm-function
 bool isSkwasm()
 ```
 
-Returns true if the application is using Skwasm.
+如果应用正在使用 Skwasm，则返回 true。
 
-Only to be used for web.
-
+仅用于 Web 端。

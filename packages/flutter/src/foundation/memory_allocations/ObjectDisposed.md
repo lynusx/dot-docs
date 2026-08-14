@@ -3,7 +3,7 @@ title: ObjectDisposed
 slug: ObjectDisposed-class
 ---
 
-An event that describes disposal of an object.
+描述对象释放的事件。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An event that describes disposal of an object.
 ObjectDisposed({required Object object})
 ```
 
-Creates an instance of [ObjectDisposed].
-
+创建一个 [ObjectDisposed] 实例。

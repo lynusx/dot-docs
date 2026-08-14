@@ -3,11 +3,11 @@ title: StringProperty
 slug: StringProperty-class
 ---
 
-Property which encloses its string [value] in quotes.
+将其字符串 [value] 用引号括起来的属性。
 
-See also:
+另请参阅：
 
-- [MessageProperty], which is a better fit for showing a message instead of describing a property with a string value.
+- [MessageProperty]，更适合用于展示一条消息，而不是描述某个字符串值的属性。
 
 ## 构造函数
 
@@ -28,10 +28,10 @@ StringProperty(
 })
 ```
 
-Create a diagnostics property for strings.
+创建一个用于字符串的诊断属性。
 
 ## 实例属性
 
 ### quoted
-Whether the value is enclosed in double quotes.
 
+该值是否用双引号括起来。

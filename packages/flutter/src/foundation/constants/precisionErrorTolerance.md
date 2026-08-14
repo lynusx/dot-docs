@@ -3,7 +3,6 @@ title: precisionErrorTolerance
 slug: precisionErrorTolerance-variable
 ---
 
-The epsilon of tolerable double precision error.
+可容忍的 double 精度误差的最小量（epsilon）。
 
-This is used in various places in the framework to allow for floating point precision loss in calculations. Differences below this threshold are safe to disregard.
-
+框架中多处用它来容许计算中出现的浮点精度损失。低于此阈值的差异可以安全忽略。

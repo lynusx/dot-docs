@@ -3,10 +3,10 @@ title: FlutterErrorDetails
 slug: FlutterErrorDetails-class
 ---
 
-Class for information provided to [FlutterExceptionHandler] callbacks.
+用于向 [FlutterExceptionHandler] 回调提供信息的类。
 
 {@tool snippet}
-This is an example of using [FlutterErrorDetails] when calling [FlutterError.reportError].
+这是调用 [FlutterError.reportError] 时使用 [FlutterErrorDetails] 的示例。
 
 ```dart
 void main() {
@@ -22,11 +22,12 @@ void main() {
   }
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [FlutterError.onError], which is called whenever the Flutter framework catches an error.
+- [FlutterError.onError]，每当 Flutter 框架捕获到一个错误时会被调用。
 
 ## 构造函数
 
@@ -44,30 +45,32 @@ const FlutterErrorDetails({
 })
 ```
 
-Creates a [FlutterErrorDetails] object with the given arguments setting the object's properties.
+创建一个 [FlutterErrorDetails] 对象，用给定的参数设置该对象的属性。
 
-The framework calls this constructor when catching an exception that will subsequently be reported using [FlutterError.onError].
+框架在捕获到一个随后会通过 [FlutterError.onError] 上报的异常时会调用此构造函数。
 
 ## 静态属性
 
 ### propertiesTransformers
-Transformers to transform [DiagnosticsNode] in [DiagnosticPropertiesBuilder] into a more descriptive form.
 
-There are layers that attach certain [DiagnosticsNode] into [FlutterErrorDetails] that require knowledge from other layers to parse. To correctly interpret those [DiagnosticsNode], register transformers in the layers that possess the knowledge.
+用于将 [DiagnosticPropertiesBuilder] 中的 [DiagnosticsNode] 转换为更具描述性形式的转换器。
 
-See also:
+有些层会向 [FlutterErrorDetails] 附加某些 [DiagnosticsNode]，这些节点需要借助其他层的知识才能被解析。要正确解读这些 [DiagnosticsNode]，应在掌握相关知识的层中注册转换器。
 
-- [WidgetsBinding.initInstances], which registers its transformer.
+另请参阅：
+
+- [WidgetsBinding.initInstances]，注册了自己的转换器。
 
 ## 实例属性
 
 ### context
-A [DiagnosticsNode] that provides a human-readable description of where the error was caught (as opposed to where it was thrown).
 
-The node, e.g. an [ErrorDescription], should be in a form that will make sense in English when following the word "thrown", as in "thrown while obtaining the image from the network" (for the context "while obtaining the image from the network").
+一个 [DiagnosticsNode]，以人类可读的方式描述错误是在何处被捕获的（而不是在何处被抛出的）。
+
+该节点（例如一个 [ErrorDescription]）的表述形式应当能够自然地接在 "thrown" 一词后面构成通顺的英文，例如 "thrown while obtaining the image from the network"（对应的 context 为 "while obtaining the image from the network"）。
 
 {@tool snippet}
-This is an example of using and [ErrorDescription] as the [FlutterErrorDetails.context] when calling [FlutterError.reportError].
+这是调用 [FlutterError.reportError] 时将 [ErrorDescription] 用作 [FlutterErrorDetails.context] 的示例。
 
 ```dart
 void maybeDoSomething() {
@@ -83,29 +86,32 @@ void maybeDoSomething() {
   }
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ErrorDescription], which provides an explanation of the problem and its cause, any information that may help track down the problem, background information, etc.
-- [ErrorSummary], which provides a short (one line) description of the problem that was detected.
-- [ErrorHint], which provides specific, non-obvious advice that may be applicable.
-- [FlutterError], which is the most common place to use [FlutterErrorDetails].
+- [ErrorDescription]，提供对问题及其原因的解释，包括任何有助于追查问题的信息、背景信息等。
+- [ErrorSummary]，提供对已检测到问题的简短（一行）描述。
+- [ErrorHint]，提供可能适用的具体、非显而易见的建议。
+- [FlutterError]，最常使用 [FlutterErrorDetails] 的地方。
 
 ### exception
-The exception.
 
-Often this will be an [AssertionError], maybe specifically a [FlutterError]. However, this could be any value at all.
+该异常。
+
+通常这会是一个 [AssertionError]，也可能具体是一个 [FlutterError]。但它实际上可以是任意值。
 
 ### informationCollector
-A callback which will provide information that could help with debugging the problem.
 
-Information collector callbacks can be expensive, so the generated information should be cached by the caller, rather than the callback being called multiple times.
+一个回调函数，用于提供有助于调试问题的信息。
 
-The callback is expected to return an iterable of [DiagnosticsNode] objects, typically implemented using `sync*` and `yield`.
+信息收集器（information collector）回调可能开销较大，因此生成的信息应由调用方缓存，而不是让该回调被多次调用。
+
+该回调预期返回一个 [DiagnosticsNode] 对象的可迭代集合，通常使用 `sync*` 和 `yield` 实现。
 
 {@tool snippet}
-In this example, the information collector returns two pieces of information, one broadly-applicable statement regarding how the error happened, and one giving a specific piece of information that may be useful in some cases but may also be irrelevant most of the time (an argument to the method).
+在此示例中，信息收集器返回两条信息：一条是关于该错误如何发生的、普遍适用的陈述；另一条则给出了一个具体信息（方法的某个参数），它在某些场景下可能有用，但在大多数情况下可能并不相关。
 
 ```dart
 void climbElevator(int pid) {
@@ -123,56 +129,62 @@ void climbElevator(int pid) {
   }
 }
 ```
+
 {@end-tool}
 
-The following classes may be of particular use:
+以下几个类可能会特别有用：
 
-- [ErrorDescription], for information that is broadly applicable to the situation being described.
-- [ErrorHint], for specific information that may not always be applicable but can be helpful in certain situations.
-- [DiagnosticsStackTrace], for reporting stack traces.
-- [ErrorSpacer], for adding spaces (a blank line) between other items.
+- [ErrorDescription]，用于对所描述场景普遍适用的信息。
+- [ErrorHint]，用于不一定总是适用、但在特定情况下会有帮助的具体信息。
+- [DiagnosticsStackTrace]，用于报告堆栈跟踪。
+- [ErrorSpacer]，用于在其他条目之间添加空行。
 
-For objects that implement [Diagnosticable] one may consider providing additional information by yielding the output of the object's [Diagnosticable.toDiagnosticsNode] method.
+对于实现了 [Diagnosticable] 的对象，可以考虑通过 yield 该对象 [Diagnosticable.toDiagnosticsNode] 方法的输出来提供额外信息。
 
 ### library
-A human-readable brief name describing the library that caught the error message.
 
-This is used by the default error handler in the header dumped to the console.
+一个人类可读的简短名称，描述捕获该错误消息的库。
+
+默认错误处理程序会在输出到控制台的头部信息中使用它。
 
 ### silent
-Whether this error should be ignored by the default error reporting behavior in release mode.
 
-If this is false, the default, then the default error handler will always dump this error to the console.
+在发布模式（release mode）下，此错误是否应被默认的错误上报行为忽略。
 
-If this is true, then the default error handler would only dump this error to the console in debug mode. In release mode, the error is ignored.
+如果为 false（默认值），则默认错误处理程序总会将此错误输出到控制台。
 
-This is used by certain exception handlers that catch errors that could be triggered by environmental conditions (as opposed to logic errors). For example, the HTTP library sets this flag so as to not report every 404 error to the console on end-user devices, while still allowing a custom error handler to see the errors even in release builds.
+如果为 true，则默认错误处理程序只会在调试模式下将此错误输出到控制台；在发布模式下，该错误会被忽略。
+
+某些捕获可能由环境条件（而非逻辑错误）触发的错误的异常处理程序会使用此项。例如，HTTP 库会设置此标志，以避免在终端用户设备上把每一个 404 错误都上报到控制台，同时仍允许自定义错误处理程序在发布构建中也能看到这些错误。
 
 ### stack
-The stack trace from where the [exception] was thrown (as opposed to where it was caught).
 
-StackTrace objects are opaque except for their [toString] function.
+[exception] 被抛出位置（而非被捕获位置）的堆栈跟踪。
 
-If this field is not null, then the [stackFilter] callback, if any, will be called with the result of calling [toString] on this object and splitting that result on line breaks. If there's no [stackFilter] callback, then [FlutterError.defaultStackFilter] is used instead. That function expects the stack to be in the format used by [StackTrace.toString].
+StackTrace 对象除了其 [toString] 函数外都是不透明的。
+
+如果此字段不为 null，那么在有 [stackFilter] 回调的情况下，会用对该对象调用 [toString] 并按换行符拆分后的结果来调用该回调。如果没有 [stackFilter] 回调，则改用 [FlutterError.defaultStackFilter]。该函数期望堆栈采用 [StackTrace.toString] 所使用的格式。
 
 ### stackFilter
-A callback which filters the [stack] trace.
 
-Receives an iterable of strings representing the frames encoded in the way that [StackTrace.toString()] provides. Should return an iterable of lines to output for the stack.
+一个用于过滤 [stack] 跟踪的回调。
 
-If this is not provided, then [FlutterError.dumpErrorToConsole] will use [FlutterError.defaultStackFilter] instead.
+接收一个字符串的可迭代集合，代表按 [StackTrace.toString()] 提供方式编码的各帧。应返回一个可迭代的输出行集合，用于该堆栈的输出。
 
-If the [FlutterError.defaultStackFilter] behavior is desired, then the callback should manually call that function. That function expects the incoming list to be in the [StackTrace.toString()] format. The output of that function, however, does not always follow this format.
+如果未提供此项，则 [FlutterError.dumpErrorToConsole] 会改用 [FlutterError.defaultStackFilter]。
 
-This won't be called if [stack] is null.
+如果希望获得 [FlutterError.defaultStackFilter] 的行为，该回调应手动调用该函数。该函数期望传入的列表采用 [StackTrace.toString()] 格式，但其输出并不总是遵循这一格式。
+
+如果 [stack] 为 null，则不会调用此回调。
 
 ### summary
+
 no setter
-Returns a short (one line) description of the problem that was detected.
+返回对已检测到问题的简短（一行）描述。
 
-If the exception contains an [ErrorSummary] that summary is used, otherwise the summary is inferred from the string representation of the exception.
+如果该异常包含一个 [ErrorSummary]，则使用该摘要；否则会根据该异常的字符串表示推断出摘要。
 
-In release mode, this always returns a [DiagnosticsNode.message] with a formatted version of the exception.
+在发布模式下，此项总是返回一个 [DiagnosticsNode.message]，其中包含该异常的格式化版本。
 
 ## 实例方法
 
@@ -190,7 +202,7 @@ FlutterErrorDetails copyWith({
 })
 ```
 
-Creates a copy of the error details but with the given fields replaced with new values.
+创建此错误详情的一个副本，并将给定字段替换为新值。
 
 ### exceptionAsString
 
@@ -198,7 +210,6 @@ Creates a copy of the error details but with the given fields replaced with new 
 String exceptionAsString()
 ```
 
-Converts the [exception] to a string.
+将 [exception] 转换为字符串。
 
-This applies some additional logic to make [AssertionError] exceptions prettier, to handle exceptions that stringify to empty strings, to handle objects that don't inherit from [Exception] or [Error], and so forth.
-
+此方法会应用一些额外的逻辑，以便让 [AssertionError] 异常显示得更美观、处理字符串化后为空字符串的异常、处理不继承自 [Exception] 或 [Error] 的对象，等等。

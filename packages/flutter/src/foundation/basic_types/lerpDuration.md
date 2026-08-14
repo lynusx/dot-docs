@@ -7,5 +7,4 @@ slug: lerpDuration-function
 Duration lerpDuration(Duration a, Duration b, double t)
 ```
 
-Linearly interpolate between two `Duration`s.
-
+在两个 `Duration` 之间进行线性插值。

@@ -3,13 +3,13 @@ title: LicenseEntryWithLineBreaks
 slug: LicenseEntryWithLineBreaks-class
 ---
 
-Variant of [LicenseEntry] for licenses that separate paragraphs with blank lines and that hard-wrap text within paragraphs.
+[LicenseEntry] 的一个变体，适用于以空行分隔段落、且在段落内进行硬换行的许可证。
 
-Lines that begin with one or more space characters are also assumed to introduce new paragraphs, unless they start with the same number of spaces as the previous line, in which case it's assumed they are a continuation of an indented paragraph.
+以一个或多个空格字符开头的行也会被视为开启新段落，除非该行开头的空格数与上一行相同，此时会被视为一个缩进段落的延续。
 
 {@tool snippet}
 
-For example, the BSD license in this format could be encoded as follows:
+例如，采用此格式的 BSD 许可证可以按如下方式编码：
 
 ```dart
 void initMyLibrary() {
@@ -46,13 +46,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   ));
 }
 ```
+
 {@end-tool}
 
-This would result in a license with six [paragraphs], the third, fourth, and fifth being indented one level.
+这将得到一个包含六个 [paragraphs] 的许可证，其中第三、第四和第五段缩进一级。
 
-## Performance considerations
+## 性能考量
 
-Computing the paragraphs is relatively expensive. Doing the work for one license per frame is reasonable; doing more at the same time is ill-advised. Consider doing all the work at once using [compute] to move the work to another thread, or spreading the work across multiple frames using [SchedulerBinding.scheduleTask].
+计算段落的开销相对较大。每帧处理一个许可证是合理的，同时处理更多则不明智。可以考虑使用 [compute] 将全部工作一次性挪到另一个线程中完成，或者使用 [SchedulerBinding.scheduleTask] 将工作分摊到多个帧中。
 
 ## 构造函数
 
@@ -62,19 +63,19 @@ Computing the paragraphs is relatively expensive. Doing the work for one license
 const LicenseEntryWithLineBreaks(List<String> packages, String text)
 ```
 
-Create a license entry for a license whose text is hard-wrapped within paragraphs and has paragraph breaks denoted by blank lines or with indented text.
+为文本在段落内硬换行、并以空行或缩进文本表示段落分隔的许可证创建一个许可证条目。
 
 ## 实例属性
 
 ### text
-The text of the license.
 
-The text will be split into paragraphs according to the following conventions:
+许可证的文本。
 
-- Lines starting with a different number of space characters than the previous line start a new paragraph, with those spaces removed.
-- Blank lines start a new paragraph.
-- Other line breaks are replaced by a single space character.
-- Leading spaces on a line are removed.
+该文本会根据以下约定被拆分为多个段落：
 
-For each paragraph, the algorithm attempts (using some rough heuristics) to identify how indented the paragraph is, or whether it is centered.
+- 行首空格数与上一行不同的行会开启一个新段落，这些空格会被移除。
+- 空行会开启一个新段落。
+- 其他换行符会被替换为一个空格字符。
+- 行首的空格会被移除。
 
+对于每个段落，该算法会尝试（借助一些粗略的启发式方法）识别该段落的缩进程度，或判断它是否居中。

@@ -3,9 +3,9 @@ title: DiagnosticsSerializationDelegate
 slug: DiagnosticsSerializationDelegate-class
 ---
 
-A delegate that configures how a hierarchy of [DiagnosticsNode]s should be serialized.
+用于配置 [DiagnosticsNode] 树应如何被序列化的委托。
 
-Implement this class in a subclass to fully configure how [DiagnosticsNode]s get serialized.
+在子类中实现此类，可以完全自定义配置 [DiagnosticsNode] 的序列化方式。
 
 ## 构造函数
 
@@ -18,35 +18,38 @@ const DiagnosticsSerializationDelegate({
 })
 ```
 
-Creates a simple [DiagnosticsSerializationDelegate] that controls the [subtreeDepth] and whether to [includeProperties].
+创建一个简单的 [DiagnosticsSerializationDelegate]，用于控制 [subtreeDepth] 以及是否 [includeProperties]。
 
-For additional configuration options, extend [DiagnosticsSerializationDelegate] and provide custom implementations for the methods of this class.
+如需更多配置选项，可继承 [DiagnosticsSerializationDelegate] 并为此类的方法提供自定义实现。
 
 ## 实例属性
 
 ### expandPropertyValues
+
 no setter
-Whether properties that have a [Diagnosticable] as value should be expanded.
+是否展开以 [Diagnosticable] 为值的属性。
 
 ### includeProperties
+
 no setter
-Whether to include the properties of a [DiagnosticsNode] in the serialization.
+序列化时是否包含 [DiagnosticsNode] 的属性。
 
-Defaults to false.
+默认值为 false。
 
-See also:
+另请参阅：
 
-- [filterProperties], which provides a way to filter the properties that will be included.
+- [filterProperties]，提供了一种过滤将被包含的属性的方式。
 
 ### subtreeDepth
+
 no setter
-Controls how many levels of children will be included in the serialized hierarchy of [DiagnosticsNode]s.
+控制在 [DiagnosticsNode] 序列化后的层次结构中，将包含多少层子节点。
 
-Defaults to zero.
+默认值为零。
 
-See also:
+另请参阅：
 
-- [filterChildren], which provides a way to filter the children that will be included.
+- [filterChildren]，提供了一种过滤将被包含的子节点的方式。
 
 ## 实例方法
 
@@ -59,9 +62,9 @@ Map<String, Object?> additionalNodeProperties(
 })
 ```
 
-Returns a serializable map of additional information that will be included in the serialization of the given [DiagnosticsNode].
+返回一个可序列化的映射，包含将被纳入给定 [DiagnosticsNode] 序列化结果中的附加信息。
 
-This method is called for every [DiagnosticsNode] that's included in the serialization.
+该方法会针对被纳入序列化结果的每一个 [DiagnosticsNode] 调用。
 
 ### copyWith
 
@@ -72,7 +75,7 @@ DiagnosticsSerializationDelegate copyWith({
 })
 ```
 
-Creates a copy of this [DiagnosticsSerializationDelegate] with the provided values.
+使用提供的值创建此 [DiagnosticsSerializationDelegate] 的副本。
 
 ### delegateForNode
 
@@ -82,11 +85,11 @@ DiagnosticsSerializationDelegate delegateForNode(
 )
 ```
 
-Returns the [DiagnosticsSerializationDelegate] to be used for adding the provided [DiagnosticsNode] to the serialization.
+返回用于将给定 [DiagnosticsNode] 添加到序列化结果中所使用的 [DiagnosticsSerializationDelegate]。
 
-By default, this will return a copy of this delegate, which has the [subtreeDepth] reduced by one.
+默认情况下，此方法会返回此委托的一个副本，其 [subtreeDepth] 减一。
 
-This is called for nodes that will be added to the serialization as property or child of another node. It may return the same delegate if no changes to it are necessary.
+此方法会针对将作为另一个节点的属性或子节点被添加到序列化结果中的节点调用。如果不需要做任何改动，也可以返回同一个委托。
 
 ### filterChildren
 
@@ -97,13 +100,13 @@ List<DiagnosticsNode> filterChildren(
 )
 ```
 
-Filters the list of [DiagnosticsNode]s that will be included as children for the given `owner` node.
+过滤将作为给定 `owner` 节点的子节点被包含的 [DiagnosticsNode] 列表。
 
-The callback may return a subset of the children in the provided list or replace the entire list with new child nodes.
+该回调可以返回给定列表的一个子集，也可以用新的子节点替换整个列表。
 
-See also:
+另请参阅：
 
-- [subtreeDepth], which controls how many levels of children will be included in the serialization.
+- [subtreeDepth]，控制序列化中将包含多少层子节点。
 
 ### filterProperties
 
@@ -114,15 +117,15 @@ List<DiagnosticsNode> filterProperties(
 )
 ```
 
-Filters the list of [DiagnosticsNode]s that will be included as properties for the given `owner` node.
+过滤将作为给定 `owner` 节点的属性被包含的 [DiagnosticsNode] 列表。
 
-The callback may return a subset of the properties in the provided list or replace the entire list with new property nodes.
+该回调可以返回给定列表的一个子集，也可以用新的属性节点替换整个列表。
 
-By default, `nodes` is returned as-is.
+默认情况下，直接原样返回 `nodes`。
 
-See also:
+另请参阅：
 
-- [includeProperties], which controls whether properties will be included at all.
+- [includeProperties]，控制是否包含属性。
 
 ### truncateNodesList
 
@@ -133,9 +136,8 @@ List<DiagnosticsNode> truncateNodesList(
 )
 ```
 
-Truncates the given list of [DiagnosticsNode] that will be added to the serialization as children or properties of the `owner` node.
+截断将作为 `owner` 节点的子节点或属性被添加到序列化结果中的给定 [DiagnosticsNode] 列表。
 
-The method must return a subset of the provided nodes and may not replace any nodes. While [filterProperties] and [filterChildren] completely hide a node from the serialization, truncating a node will leave a hint in the serialization that there were additional nodes in the result that are not included in the current serialization.
+该方法必须返回所提供节点的一个子集，且不能替换任何节点。[filterProperties] 和 [filterChildren] 会将节点从序列化结果中完全隐藏，而截断节点则会在序列化结果中留下提示，说明结果中还存在未被包含的其他节点。
 
-By default, `nodes` is returned as-is.
-
+默认情况下，直接原样返回 `nodes`。

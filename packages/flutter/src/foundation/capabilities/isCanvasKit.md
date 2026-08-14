@@ -7,7 +7,6 @@ slug: isCanvasKit-function
 bool isCanvasKit()
 ```
 
-Returns true if the application is using CanvasKit.
+如果应用正在使用 CanvasKit，则返回 true。
 
-Only to be used for web.
-
+仅用于 Web 端。

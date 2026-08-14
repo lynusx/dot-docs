@@ -3,9 +3,9 @@ title: Summary
 slug: Summary-class
 ---
 
-An annotation that provides a short description of a class for use in an index.
+一个注解，用于提供某个类的简短描述，供索引使用。
 
-Usually the first paragraph of the documentation for a class can be used for this purpose, but on occasion the first paragraph is either too short or too long for use in isolation, without the remainder of the documentation.
+通常类文档的第一段可以用于此目的，但有时第一段单独使用（脱离文档其余部分）会显得过短或过长。
 
 {@tool snippet}
 
@@ -22,12 +22,13 @@ class Pillar extends Cat {
   // ...code...
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Category], to help place the class in an index.
-- [DocumentationIcon], which is used to give the URL to an image that represents the class.
+- [Category]，帮助将该类归入索引。
+- [DocumentationIcon]，用于给出代表该类的图像的 URL。
 
 ## 构造函数
 
@@ -37,10 +38,10 @@ See also:
 const Summary(String text)
 ```
 
-Create an annotation to provide a short description of a class.
+创建一个注解，用于提供某个类的简短描述。
 
 ## 实例属性
 
 ### text
-The text of the summary of the annotated class.
 
+被注解类的摘要文本。

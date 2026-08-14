@@ -3,13 +3,12 @@ title: sparseTextConfiguration
 slug: sparseTextConfiguration-variable
 ---
 
-Default text tree configuration.
+默认的文本树配置。
 
-Example:
+示例：
 
-<root_name>: <root_description> │ <property1> │ <property2> │ ... │ <propertyN> ├─<child_name>: <child_description> │ │ <property1> │ │ <property2> │ │ ... │ │ <propertyN> │ │ │ └─<child_name>: <child_description> │     <property1> │     <property2> │     ... │     <propertyN> │ └─<child_name>: <child_description>' <property1> <property2> ... <propertyN>
+<root_name>: <root_description> │ <property1> │ <property2> │ ... │ <propertyN> ├─<child_name>: <child_description> │ │ <property1> │ │ <property2> │ │ ... │ │ <propertyN> │ │ │ └─<child_name>: <child_description> │ <property1> │ <property2> │ ... │ <propertyN> │ └─<child_name>: <child_description>' <property1> <property2> ... <propertyN>
 
-See also:
+另请参阅：
 
-- [DiagnosticsTreeStyle.sparse], uses this style for ASCII art display.
-
+- [DiagnosticsTreeStyle.sparse]，使用此样式进行 ASCII 艺术显示。

@@ -3,15 +3,14 @@ title: transitionTextConfiguration
 slug: transitionTextConfiguration-variable
 ---
 
-Configuration that draws a box around a leaf node.
+在叶节点周围绘制边框的配置。
 
-Used by leaf nodes such as [TextSpan] to draw a clear border around the contents of a node.
+供 [TextSpan] 等叶节点使用，用于在节点内容周围绘制清晰的边框。
 
-Example:
+示例：
 
-<parent_node> ╞═╦══ <name> ═══ │ ║  <description>: │ ║    <body> │ ║    ... │ ╚═══════════ ╘═╦══ <name> ═══ ║  <description>: ║    <body> ║    ... ╚═══════════
+<parent_node> ╞═╦══ <name> ═══ │ ║ <description>: │ ║ <body> │ ║ ... │ ╚═══════════ ╘═╦══ <name> ═══ ║ <description>: ║ <body> ║ ... ╚═══════════
 
-See also:
+另请参阅：
 
-- [DiagnosticsTreeStyle.transition], uses this style for ASCII art display.
-
+- [DiagnosticsTreeStyle.transition]，使用此样式进行 ASCII 艺术显示。

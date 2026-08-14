@@ -3,54 +3,62 @@ title: DiagnosticLevel
 slug: DiagnosticLevel-enum
 ---
 
-The various priority levels used to filter which diagnostics are shown and omitted.
+用于筛选诊断信息显示或省略的各优先级级别。
 
-Trees of Flutter diagnostics can be very large so filtering the diagnostics shown matters. Typically filtering to only show diagnostics with at least level [debug] is appropriate.
+Flutter 诊断信息构成的树可能非常庞大，因此筛选要显示的诊断信息很重要。通常，只筛选显示级别不低于 [debug] 的诊断信息是比较合适的做法。
 
-In release mode, this level may not have any effect, as diagnostics in release mode are compacted or truncated to reduce binary size.
+在 release 模式下，此级别可能不起作用，因为 release 模式下的诊断信息会被压缩或截断以减小二进制体积。
 
 ## 枚举值
 
 ### hidden
-Diagnostics that should not be shown.
 
-If a user chooses to display [hidden] diagnostics, they should not expect the diagnostics to be formatted consistently with other diagnostics and they should expect them to sometimes be misleading. For example, [FlagProperty] and [ObjectFlagProperty] have uglier formatting when the property `value` does not match a value with a custom flag description. An example of a misleading diagnostic is a diagnostic for a property that has no effect because some other property of the object is set in a way that causes the hidden property to have no effect.
+不应显示的诊断信息。
+
+如果用户选择显示 [hidden] 级别的诊断信息，不应期望这些诊断信息的格式与其他诊断信息保持一致，也应该预料到它们有时会产生误导。例如，当属性 `value` 与自定义标志描述不匹配时，[FlagProperty] 和 [ObjectFlagProperty] 的格式会显得比较难看。一个具有误导性的诊断信息的例子是：某个属性因为对象的其他属性设置方式使其失效而不产生任何效果，却仍然为其生成了诊断信息。
 
 ### fine
-A diagnostic that is likely to be low value but where the diagnostic display is just as high quality as a diagnostic with a higher level.
 
-Use this level for diagnostic properties that match their default value and other cases where showing a diagnostic would not add much value such as an [IterableProperty] where the value is empty.
+一种可能价值较低、但诊断信息展示质量与更高级别诊断信息同样出色的诊断级别。
+
+对于取值与默认值相符的诊断属性，以及其他显示诊断信息价值不大的情况（例如值为空的 [IterableProperty]），使用此级别。
 
 ### debug
-Diagnostics that should only be shown when performing fine grained debugging of an object.
 
-Unlike a [fine] diagnostic, these diagnostics provide important information about the object that is likely to be needed to debug. Used by properties that are important but where the property value is too verbose (e.g. 300+ characters long) to show with a higher diagnostic level.
+仅在对某个对象进行细粒度调试时才应显示的诊断信息。
+
+与 [fine] 级别的诊断信息不同，这些诊断信息提供了调试时很可能需要用到的重要信息。适用于那些重要、但属性值过于冗长（例如长达 300 个字符以上）而不适合以更高诊断级别显示的属性。
 
 ### info
-Interesting diagnostics that should be typically shown.
+
+通常应该显示的、有价值的诊断信息。
 
 ### warning
-Very important diagnostics that indicate problematic property values.
 
-For example, use if you would write the property description message in ALL CAPS.
+非常重要的诊断信息，指示存在问题的属性值。
+
+例如，如果你会用全大写字母书写属性描述信息，就该使用此级别。
 
 ### hint
-Diagnostics that provide a hint about best practices.
 
-For example, a diagnostic describing best practices for fixing an error.
+提供最佳实践建议的诊断信息。
+
+例如，描述修复某个错误的最佳实践的诊断信息。
 
 ### summary
-Diagnostics that summarize other diagnostics present.
 
-For example, use this level for a short one or two line summary describing other diagnostics present.
+对其他诊断信息进行汇总的诊断信息。
+
+例如，用一两行简短的摘要来概括存在的其他诊断信息时，使用此级别。
 
 ### error
-Diagnostics that indicate errors or unexpected conditions.
 
-For example, use for property values where computing the value throws an exception.
+指示错误或异常情况的诊断信息。
+
+例如，用于计算属性值时抛出异常的情况。
 
 ### off
-Special level indicating that no diagnostics should be shown.
 
-Do not specify this level for diagnostics. This level is only used to filter which diagnostics are shown.
+特殊级别，表示不应显示任何诊断信息。
 
+不要为诊断信息指定此级别，此级别仅用于筛选要显示哪些诊断信息。

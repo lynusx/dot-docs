@@ -7,14 +7,13 @@ slug: setEquals-function
 bool setEquals(Set<T>? a, Set<T>? b)
 ```
 
-Compares two sets for element-by-element equality.
+逐元素比较两个集合是否相等。
 
-Returns true if the sets are both null, or if they are both non-null, have the same length, and contain the same members. Returns false otherwise. Order is not compared.
+如果两个集合都为 null，或者两者都非 null 且长度相同、并包含相同的成员，则返回 true；否则返回 false。顺序不参与比较。
 
-If the elements are maps, lists, sets, or other collections/composite objects, then the contents of those elements are not compared element by element unless their equality operators ([Object.==]) do so. For checking deep equality, consider using the [DeepCollectionEquality] class.
+如果元素是映射、列表、集合或其他集合/复合对象，则这些元素的内容不会被逐一比较，除非其相等运算符（[Object.==]）本身就是这样实现的。要检查深度相等性，可以考虑使用 [DeepCollectionEquality] 类。
 
-See also:
+另请参阅：
 
-- [listEquals], which does something similar for lists.
-- [mapEquals], which does something similar for maps.
-
+- [listEquals]，对列表执行类似的操作。
+- [mapEquals]，对映射执行类似的操作。

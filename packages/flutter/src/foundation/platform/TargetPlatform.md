@@ -3,29 +3,34 @@ title: TargetPlatform
 slug: TargetPlatform-enum
 ---
 
-The platform that user interaction should adapt to target.
+用户交互应适配的目标平台。
 
-The [defaultTargetPlatform] getter returns the current platform.
+[defaultTargetPlatform] 获取器返回当前平台。
 
-When using the "flutter run" command, the "o" key will toggle between values of this enum when updating [debugDefaultTargetPlatformOverride]. This lets one test how the application will work on various platforms without having to switch emulators or physical devices.
+使用 "flutter run" 命令时，按下 "o" 键会在更新 [debugDefaultTargetPlatformOverride] 时循环切换此枚举的取值。这样一来，无需切换模拟器或实体设备，就能测试应用在各个平台上的表现。
 
 ## 枚举值
 
 ### android
-Android: <https://www.android.com/>
+
+Android：<https://www.android.com/>
 
 ### fuchsia
-Fuchsia: <https://fuchsia.dev/fuchsia-src/concepts>
+
+Fuchsia：<https://fuchsia.dev/fuchsia-src/concepts>
 
 ### iOS
-iOS: <https://www.apple.com/ios/>
+
+iOS：<https://www.apple.com/ios/>
 
 ### linux
-Linux: <https://www.linux.org>
+
+Linux：<https://www.linux.org>
 
 ### macOS
-macOS: <https://www.apple.com/macos>
+
+macOS：<https://www.apple.com/macos>
 
 ### windows
-Windows: <https://www.windows.com>
 
+Windows：<https://www.windows.com>

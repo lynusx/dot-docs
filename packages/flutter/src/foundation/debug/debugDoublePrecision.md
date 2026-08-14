@@ -3,7 +3,6 @@ title: debugDoublePrecision
 slug: debugDoublePrecision-variable
 ---
 
-Configure [debugFormatDouble] using [num.toStringAsPrecision].
+使用 [num.toStringAsPrecision] 配置 [debugFormatDouble]。
 
-Defaults to null, which uses the default logic of [debugFormatDouble].
-
+默认值为 null，此时使用 [debugFormatDouble] 的默认逻辑。

@@ -3,11 +3,11 @@ title: TextTreeRenderer
 slug: TextTreeRenderer-class
 ---
 
-Renderer that creates ASCII art representations of trees of [DiagnosticsNode] objects.
+用于为 [DiagnosticsNode] 对象树生成 ASCII 艺术表示的渲染器。
 
-See also:
+另请参阅：
 
-- [DiagnosticsNode.toStringDeep], which uses a [TextTreeRenderer] to return a string representation of this node and its descendants.
+- [DiagnosticsNode.toStringDeep]，使用 [TextTreeRenderer] 返回该节点及其所有后代节点的字符串表示形式。
 
 ## 构造函数
 
@@ -22,9 +22,9 @@ TextTreeRenderer({
 })
 ```
 
-Creates a [TextTreeRenderer] object with the given arguments specifying how the tree is rendered.
+使用给定参数创建一个 [TextTreeRenderer] 对象，指定树的渲染方式。
 
-Lines are wrapped to at the maximum of [wrapWidth] and the current indent plus [wrapWidthProperties] characters. This ensures that wrapping does not become too excessive when displaying very deep trees and that wrapping only occurs at the overall [wrapWidth] when the tree is not very indented. If [maxDescendentsTruncatableNode] is specified, [DiagnosticsNode] objects with `allowTruncate` set to `true` are truncated after including [maxDescendentsTruncatableNode] descendants of the node to be truncated.
+行会在 [wrapWidth] 与当前缩进加 [wrapWidthProperties] 字符数二者的较大值处换行。这样可以确保在显示非常深的树时不会出现过度换行，而当树的缩进不深时，换行只会发生在整体的 [wrapWidth] 处。如果指定了 [maxDescendentsTruncatableNode]，则 `allowTruncate` 设为 `true` 的 [DiagnosticsNode] 对象在包含 [maxDescendentsTruncatableNode] 个待截断节点的后代之后会被截断。
 
 ## 实例方法
 
@@ -39,5 +39,4 @@ String render(
 })
 ```
 
-Renders a [node] to a String.
-
+将 [node] 渲染为一个字符串。

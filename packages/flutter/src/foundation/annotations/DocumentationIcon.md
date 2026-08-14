@@ -3,9 +3,9 @@ title: DocumentationIcon
 slug: DocumentationIcon-class
 ---
 
-A class annotation to provide a URL to an image that represents the class.
+一个类注解，用于提供代表该类的图像的 URL。
 
-Each class should only have one [DocumentationIcon].
+每个类应当只有一个 [DocumentationIcon]。
 
 {@tool snippet}
 
@@ -18,12 +18,13 @@ class DreamSharing {
   // ...code...
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Category], to help place the class in an index.
-- [Summary], which is used to provide a one-line description of a class that overrides the inline documentations' own description.
+- [Category]，帮助将该类归入索引。
+- [Summary]，用于提供一行描述，覆盖内联文档自身的描述。
 
 ## 构造函数
 
@@ -33,10 +34,10 @@ See also:
 const DocumentationIcon(String url)
 ```
 
-Create an annotation to provide a URL to an image describing a class.
+创建一个注解，用于提供描述某个类的图像的 URL。
 
 ## 实例属性
 
 ### url
-The URL to an image that represents the annotated class.
 
+代表被注解类的图像的 URL。

@@ -7,7 +7,6 @@ slug: ComputeCallback-typedef
 typedef ComputeCallback<M, R> = FutureOr<R> Function(M message)
 ```
 
-Signature for the callback passed to [compute].
+传给 [compute] 的回调函数签名。
 
 {@macro flutter.foundation.compute.callback}
-

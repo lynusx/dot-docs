@@ -10,11 +10,10 @@ bool debugAssertAllFoundationVarsUnset(
 })
 ```
 
-Returns true if none of the foundation library debug variables have been changed.
+若 foundation 库的调试变量均未被更改，则返回 true。
 
-This function is used by the test framework to ensure that debug variables haven't been inadvertently changed.
+测试框架使用此函数来确保调试变量没有被意外更改。
 
-The `debugPrintOverride` argument can be specified to indicate the expected value of the [debugPrint] variable. This is useful for test frameworks that override [debugPrint] themselves and want to check that their own custom value wasn't overridden by a test.
+可以指定 `debugPrintOverride` 参数，以表明 [debugPrint] 变量的预期值。这对于自行覆盖了 [debugPrint] 的测试框架很有用，可用来检查其自定义值没有被测试覆盖。
 
-See [the foundation library](foundation/foundation-library.html) for a complete list.
-
+完整列表请参阅 [foundation 库](foundation/foundation-library.html)。

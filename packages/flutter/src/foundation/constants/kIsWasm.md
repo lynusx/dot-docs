@@ -3,10 +3,9 @@ title: kIsWasm
 slug: kIsWasm-variable
 ---
 
-A constant that is true if the application was compiled to WebAssembly.
+一个常量，如果应用被编译为 WebAssembly，则为 true。
 
-See also:
+另请参阅：
 
-- [defaultTargetPlatform], which is used by themes to find out which platform the application is running on (or, in the case of a web app, which platform the application's browser is running in). Can be overridden in tests with [debugDefaultTargetPlatformOverride].
-- [dart:io.Platform], a way to find out the browser's platform that is not overridable in tests.
-
+- [defaultTargetPlatform]，主题（theme）用它来判断应用运行在哪个平台上（对于 Web 应用而言，则是判断应用所在浏览器运行在哪个平台上）。在测试中可以用 [debugDefaultTargetPlatformOverride] 来覆盖它。
+- [dart:io.Platform]，另一种判断浏览器平台的方式，但在测试中不可覆盖。

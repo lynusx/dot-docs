@@ -3,9 +3,8 @@ title: debugBrightnessOverride
 slug: debugBrightnessOverride-variable
 ---
 
-A setting that can be used to override the platform [Brightness] exposed from [BindingBase.platformDispatcher].
+一个设置项，用于覆盖从 [BindingBase.platformDispatcher] 暴露出的平台 [Brightness]。
 
-See also:
+另请参阅：
 
-- [WidgetsApp], which uses the [debugBrightnessOverride] setting in debug mode to construct a [MediaQueryData].
-
+- [WidgetsApp]，在调试模式下使用 [debugBrightnessOverride] 设置来构造 [MediaQueryData]。

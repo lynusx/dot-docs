@@ -3,9 +3,9 @@ title: FlagProperty
 slug: FlagProperty-class
 ---
 
-Property where the description is either [ifTrue] or [ifFalse] depending on whether [value] is true or false.
+根据 [value] 为 true 还是 false，描述取 [ifTrue] 或 [ifFalse] 的属性。
 
-Using [FlagProperty] instead of [DiagnosticsProperty<bool>] can make diagnostics display more polished. For example, given a property named `visible` that is typically true, the following code will return 'hidden' when `visible` is false and nothing when visible is true, in contrast to `visible: true` or `visible: false`.
+使用 [FlagProperty] 而非 [DiagnosticsProperty<bool>] 能让诊断信息的显示更加精炼。例如，对于一个通常为 true 的名为 `visible` 的属性，下面的代码在 `visible` 为 false 时会返回 "hidden"，为 true 时则不返回任何内容，而不像 `visible: true` 或 `visible: false` 那样直接显示布尔值。
 
 {@tool snippet}
 
@@ -16,10 +16,11 @@ FlagProperty(
   ifFalse: 'hidden',
 )
 ```
+
 {@end-tool}
 {@tool snippet}
 
-[FlagProperty] should also be used instead of [DiagnosticsProperty<bool>] if showing the bool value would not clearly indicate the meaning of the property value.
+如果直接显示布尔值无法清晰表达该属性值的含义，也应使用 [FlagProperty] 而非 [DiagnosticsProperty<bool>]。
 
 ```dart
 FlagProperty(
@@ -29,11 +30,12 @@ FlagProperty(
   ifFalse: '<no style specified>',
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ObjectFlagProperty], which provides similar behavior describing whether a [value] is null.
+- [ObjectFlagProperty]，提供类似的行为，用于描述 [value] 是否为 null。
 
 ## 构造函数
 
@@ -51,19 +53,20 @@ FlagProperty(
 })
 ```
 
-Constructs a FlagProperty with the given descriptions with the specified descriptions.
+用给定的描述构造一个 FlagProperty。
 
-[showName] defaults to false as typically [ifTrue] and [ifFalse] should be descriptions that make the property name redundant.
+[showName] 默认值为 false，因为通常 [ifTrue] 和 [ifFalse] 本身的描述已经足以表达含义，使得属性名显得多余。
 
 ## 实例属性
 
 ### ifFalse
-Description to use if the property value is false.
 
-If not specified and [value] equals false, the property's priority [level] will be [DiagnosticLevel.hidden].
+属性值为 false 时使用的描述。
+
+如果未指定，且 [value] 等于 false，则该属性的优先级 [level] 将为 [DiagnosticLevel.hidden]。
 
 ### ifTrue
-Description to use if the property [value] is true.
 
-If not specified and [value] equals true the property's priority [level] will be [DiagnosticLevel.hidden].
+属性 [value] 为 true 时使用的描述。
 
+如果未指定，且 [value] 等于 true，则该属性的优先级 [level] 将为 [DiagnosticLevel.hidden]。

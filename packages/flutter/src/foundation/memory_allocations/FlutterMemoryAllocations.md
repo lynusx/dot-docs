@@ -3,30 +3,32 @@ title: FlutterMemoryAllocations
 slug: FlutterMemoryAllocations-class
 ---
 
-An interface for listening to object lifecycle events.
+用于监听对象生命周期事件的接口。
 
-If [kFlutterMemoryAllocationsEnabled] is true, [FlutterMemoryAllocations] listens to creation and disposal events for disposable objects in Flutter Framework. To dispatch other events objects, invoke [FlutterMemoryAllocations.dispatchObjectEvent].
+如果 [kFlutterMemoryAllocationsEnabled] 为 true，[FlutterMemoryAllocations] 会监听 Flutter 框架中可释放对象的创建和释放事件。如需分发其他事件对象，请调用 [FlutterMemoryAllocations.dispatchObjectEvent]。
 
-Use this class with condition `kFlutterMemoryAllocationsEnabled`, to make sure not to increase size of the application by the code of the class, if memory allocations are disabled.
+使用此类时应配合 `kFlutterMemoryAllocationsEnabled` 条件判断，以确保在内存分配监听被禁用时，该类的代码不会增加应用体积。
 
-The class is optimized for massive event flow and small number of added or removed listeners.
+该类针对海量事件流和少量监听器增删场景做了优化。
 
 ## 静态属性
 
 ### instance
-The shared instance of [FlutterMemoryAllocations].
 
-Only call this when [kFlutterMemoryAllocationsEnabled] is true.
+[FlutterMemoryAllocations] 的共享实例。
+
+仅在 [kFlutterMemoryAllocationsEnabled] 为 true 时调用此项。
 
 ## 实例属性
 
 ### hasListeners
-no setter
-Return true if there are listeners.
 
-If there is no listeners, the app can save on creating the event object.
+无 setter
+如果存在监听器，返回 true。
 
-Only call this when [kFlutterMemoryAllocationsEnabled] is true.
+如果没有监听器，应用可以省去创建事件对象的开销。
+
+仅在 [kFlutterMemoryAllocationsEnabled] 为 true 时调用此项。
 
 ## 实例方法
 
@@ -36,11 +38,11 @@ Only call this when [kFlutterMemoryAllocationsEnabled] is true.
 void addListener(ObjectEventListener listener)
 ```
 
-Register a listener that is called every time an object event is dispatched.
+注册一个监听器，每当有对象事件分发时都会调用它。
 
-Listeners can be removed with [removeListener].
+可以使用 [removeListener] 移除监听器。
 
-Only call this when [kFlutterMemoryAllocationsEnabled] is true.
+仅在 [kFlutterMemoryAllocationsEnabled] 为 true 时调用此项。
 
 ### dispatchObjectCreated
 
@@ -52,9 +54,9 @@ void dispatchObjectCreated({
 })
 ```
 
-Create [ObjectCreated] and invoke [dispatchObjectEvent] if there are listeners.
+创建 [ObjectCreated]，如果存在监听器，则调用 [dispatchObjectEvent]。
 
-This method is more efficient than [dispatchObjectEvent] if the event object is not created yet.
+如果事件对象尚未创建，此方法比 [dispatchObjectEvent] 更高效。
 
 ### dispatchObjectDisposed
 
@@ -62,9 +64,9 @@ This method is more efficient than [dispatchObjectEvent] if the event object is 
 void dispatchObjectDisposed({required Object object})
 ```
 
-Create [ObjectDisposed] and invoke [dispatchObjectEvent] if there are listeners.
+创建 [ObjectDisposed]，如果存在监听器，则调用 [dispatchObjectEvent]。
 
-This method is more efficient than [dispatchObjectEvent] if the event object is not created yet.
+如果事件对象尚未创建，此方法比 [dispatchObjectEvent] 更高效。
 
 ### dispatchObjectEvent
 
@@ -72,15 +74,15 @@ This method is more efficient than [dispatchObjectEvent] if the event object is 
 void dispatchObjectEvent(ObjectEvent event)
 ```
 
-Dispatch a new object event to listeners.
+向监听器分发一个新的对象事件。
 
-Exceptions thrown by listeners will be caught and reported using [FlutterError.reportError].
+监听器抛出的异常会被捕获，并通过 [FlutterError.reportError] 报告。
 
-Listeners added during an event dispatching, will start being invoked for next events, but will be skipped for this event.
+在事件分发过程中新增的监听器，会从下一个事件开始被调用，但不会处理当前这个事件。
 
-Listeners, removed during an event dispatching, will not be invoked after the removal.
+在事件分发过程中被移除的监听器，移除后将不再被调用。
 
-Only call this when [kFlutterMemoryAllocationsEnabled] is true.
+仅在 [kFlutterMemoryAllocationsEnabled] 为 true 时调用此项。
 
 ### removeListener
 
@@ -88,9 +90,8 @@ Only call this when [kFlutterMemoryAllocationsEnabled] is true.
 void removeListener(ObjectEventListener listener)
 ```
 
-Stop calling the given listener every time an object event is dispatched.
+停止在每次对象事件分发时调用给定的监听器。
 
-Listeners can be added with [addListener].
+可以使用 [addListener] 添加监听器。
 
-Only call this when [kFlutterMemoryAllocationsEnabled] is true.
-
+仅在 [kFlutterMemoryAllocationsEnabled] 为 true 时调用此项。

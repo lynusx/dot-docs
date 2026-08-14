@@ -7,11 +7,10 @@ slug: BytesReceivedCallback-typedef
 typedef BytesReceivedCallback = void Function(int cumulative, int? total)
 ```
 
-Signature for getting notified when chunks of bytes are received while consolidating the bytes of an [HttpClientResponse] into a [Uint8List].
+回调函数的签名，用于在将 [HttpClientResponse] 的字节合并（consolidate）为 [Uint8List] 的过程中，每接收到一批字节时得到通知。
 
-The `cumulative` parameter will contain the total number of bytes received thus far. If the response has been gzipped, this number will be the number of compressed bytes that have been received _across the wire_.
+`cumulative` 参数包含目前为止已接收到的字节总数。如果响应经过了 gzip 压缩，该数字表示的是*通过网络*已接收到的压缩字节数。
 
-The `total` parameter will contain the _expected_ total number of bytes to be received across the wire (extracted from the value of the `Content-Length` HTTP response header), or null if the size of the response body is not known in advance (this is common for HTTP chunked transfer encoding, which itself is common when a large amount of data is being returned to the client and the total size of the response may not be known until the request has been fully processed).
+`total` 参数包含*预期*要通过网络接收的字节总数（从 HTTP 响应头 `Content-Length` 的值中提取），如果响应体的大小无法提前得知，则为 null（这在 HTTP 分块传输编码中很常见，而分块传输编码本身在向客户端返回大量数据、且响应总大小要到请求处理完成后才能确定时也很常见）。
 
-This is used in [consolidateHttpClientResponseBytes].
-
+此类型用于 [consolidateHttpClientResponseBytes]。

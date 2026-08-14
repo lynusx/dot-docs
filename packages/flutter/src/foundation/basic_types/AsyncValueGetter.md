@@ -7,10 +7,9 @@ slug: AsyncValueGetter-typedef
 typedef AsyncValueGetter<T> = Future<T> Function()
 ```
 
-Signature for callbacks that are to asynchronously report a value on demand.
+用于按需异步上报一个值的回调函数签名。
 
-See also:
+另请参阅：
 
-- [ValueGetter], a synchronous version of this signature.
-- [AsyncValueSetter], the setter equivalent of this signature.
-
+- [ValueGetter]，此签名的同步版本。
+- [AsyncValueSetter]，此签名对应的设置器（setter）版本。

@@ -3,40 +3,43 @@ title: FlutterTimeline
 slug: FlutterTimeline-class
 ---
 
-Measures how long blocks of code take to run.
+测量代码块的运行耗时。
 
-This class can be used as a drop-in replacement for [Timeline] as it provides methods compatible with [Timeline] signature-wise, and it has minimal overhead.
+此类可作为 [Timeline] 的直接替代品，因为它提供了与 [Timeline] 签名兼容的方法，并且开销极小。
 
-Provides [debugReset] and [debugCollect] methods that make it convenient to use in frame-oriented environment where collected metrics can be attributed to a frame, then aggregated into frame statistics, e.g. frame averages.
+提供 [debugReset] 和 [debugCollect] 方法，便于在面向帧的环境中使用——在这种环境下，收集到的指标可以归属到某一帧，再聚合为帧级统计数据，例如帧平均值。
 
-Forwards measurements to [Timeline] so they appear in Flutter DevTools.
+会将测量结果转发给 [Timeline]，因此这些数据会出现在 Flutter DevTools 中。
 
 ## 静态属性
 
 ### debugCollectionEnabled
-no setter
-Whether block timings are collected and can be retrieved using the [debugCollect] method.
 
-This is always false in release mode.
+no setter
+是否正在收集代码块计时数据，并可通过 [debugCollect] 方法获取。
+
+在发布模式下始终为 `false`。
 
 ### debugCollectionEnabled
-Enables metric collection.
 
-Metric collection can only be enabled in non-release modes. It is most useful in profile mode where application performance is representative of a deployed application.
+启用指标收集。
 
-When disabled, resets collected data by calling [debugReset].
+指标收集只能在非发布模式下启用。在 profile 模式下最为有用，因为该模式下的应用性能能够代表已部署应用的实际表现。
 
-Throws a [StateError] if invoked in release mode.
+禁用时，会调用 [debugReset] 重置已收集的数据。
+
+如果在发布模式下调用，将抛出 [StateError]。
 
 ### now
+
 no setter
-The current time stamp from the clock used by the timeline in microseconds.
+时间线所使用的时钟给出的当前时间戳，单位为微秒。
 
-When run on the Dart VM, uses the same monotonic clock as the embedding API's `Dart_TimelineGetMicros`.
+在 Dart VM 上运行时，使用与嵌入 API 的 `Dart_TimelineGetMicros` 相同的单调时钟。
 
-When run on the web, uses `window.performance.now`.
+在 web 上运行时，使用 `window.performance.now`。
 
-This is a drop-in replacement for [Timeline.now].
+这是 [Timeline.now] 的直接替代品。
 
 ## 静态方法
 
@@ -46,11 +49,11 @@ This is a drop-in replacement for [Timeline.now].
 AggregatedTimings debugCollect()
 ```
 
-Returns timings collected since [debugCollectionEnabled] was set to true, since the previous [debugCollect], or since the previous [debugReset], whichever was last.
+返回自 [debugCollectionEnabled] 被设为 `true`、或自上一次 [debugCollect]、或自上一次 [debugReset]（以最晚发生者为准）以来收集到的计时数据。
 
-Resets the collected timings.
+会重置已收集的计时数据。
 
-This is only meant to be used in non-release modes, typically in profile mode that provides timings close to release mode timings.
+此方法仅用于非发布模式，通常用于计时结果与发布模式相近的 profile 模式。
 
 ### debugReset
 
@@ -58,11 +61,11 @@ This is only meant to be used in non-release modes, typically in profile mode th
 void debugReset()
 ```
 
-Forgets all previously collected timing data.
+清空所有此前收集的计时数据。
 
-Use this method to scope metrics to a frame, a pointer event, or any other event. To do that, call [debugReset] at the start of the event, then call [debugCollect] at the end of the event.
+可使用此方法将指标限定在某一帧、某个指针事件或任何其他事件的范围内：在事件开始时调用 [debugReset]，在事件结束时调用 [debugCollect]。
 
-This is only meant to be used in non-release modes.
+此方法仅用于非发布模式。
 
 ### finishSync
 
@@ -70,9 +73,9 @@ This is only meant to be used in non-release modes.
 void finishSync()
 ```
 
-Finish the last synchronous operation that was started.
+结束此前已开始的最后一个同步操作。
 
-This is a drop-in replacement for [Timeline.finishSync].
+这是 [Timeline.finishSync] 的直接替代品。
 
 ### instantSync
 
@@ -80,9 +83,9 @@ This is a drop-in replacement for [Timeline.finishSync].
 void instantSync(String name, {Map<String, Object?>? arguments})
 ```
 
-Emit an instant event.
+发出一个瞬时事件。
 
-This is a drop-in replacement for [Timeline.instantSync].
+这是 [Timeline.instantSync] 的直接替代品。
 
 ### startSync
 
@@ -94,11 +97,11 @@ void startSync(
 })
 ```
 
-Start a synchronous operation labeled `name`.
+开始一个标记为 `name` 的同步操作。
 
-Optionally takes a map of `arguments`. This slice may also optionally be associated with a [Flow] event. This operation must be finished by calling [finishSync] before returning to the event queue.
+可以选择性地传入一个 `arguments` 参数映射。此切片也可以选择性地与一个 [Flow] 事件关联。在返回事件队列之前，必须调用 [finishSync] 来结束此操作。
 
-This is a drop-in replacement for [Timeline.startSync].
+这是 [Timeline.startSync] 的直接替代品。
 
 ### timeSync
 
@@ -111,9 +114,8 @@ T timeSync(
 })
 ```
 
-A utility method to time a synchronous `function`.
+用于为同步函数 `function` 计时的工具方法。
 
-Internally calls `function` bracketed by calls to [startSync] and [finishSync].
+内部会在调用 [startSync] 和 [finishSync] 之间调用 `function`。
 
-This is a drop-in replacement for [Timeline.timeSync].
-
+这是 [Timeline.timeSync] 的直接替代品。

@@ -7,7 +7,6 @@ slug: debugPrintSynchronously-function
 void debugPrintSynchronously(String? message, {int? wrapWidth})
 ```
 
-Alternative implementation of [debugPrint] that does not throttle.
+[debugPrint] 的另一种实现，不进行限速。
 
-Used by tests.
-
+供测试使用。

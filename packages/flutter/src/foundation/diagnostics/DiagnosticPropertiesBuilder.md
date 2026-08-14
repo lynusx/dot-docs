@@ -3,7 +3,7 @@ title: DiagnosticPropertiesBuilder
 slug: DiagnosticPropertiesBuilder-class
 ---
 
-Builder to accumulate properties and configuration used to assemble a [DiagnosticsNode] from a [Diagnosticable] object.
+用于累积属性和配置的构建器，以便根据 [Diagnosticable] 对象组装出 [DiagnosticsNode]。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ Builder to accumulate properties and configuration used to assemble a [Diagnosti
 DiagnosticPropertiesBuilder()
 ```
 
-Creates a [DiagnosticPropertiesBuilder] with [properties] initialize to an empty array.
+创建一个 [DiagnosticPropertiesBuilder]，其 [properties] 初始化为一个空数组。
 
 ### fromProperties
 
@@ -21,18 +21,21 @@ Creates a [DiagnosticPropertiesBuilder] with [properties] initialize to an empty
 DiagnosticPropertiesBuilder.fromProperties(List<DiagnosticsNode> properties)
 ```
 
-Creates a [DiagnosticPropertiesBuilder] with a given [properties].
+使用给定的 [properties] 创建一个 [DiagnosticPropertiesBuilder]。
 
 ## 实例属性
 
 ### defaultDiagnosticsTreeStyle
-Default style to use for the [DiagnosticsNode] if no style is specified.
+
+若未指定样式，[DiagnosticsNode] 使用的默认样式。
 
 ### emptyBodyDescription
-Description to show if the node has no displayed properties or children.
+
+若节点没有可显示的属性或子节点，用于展示的描述文字。
 
 ### properties
-List of properties accumulated so far.
+
+目前已累积的属性列表。
 
 ## 实例方法
 
@@ -42,5 +45,4 @@ List of properties accumulated so far.
 void add(DiagnosticsNode property)
 ```
 
-Add a property to the list of properties.
-
+向属性列表中添加一个属性。

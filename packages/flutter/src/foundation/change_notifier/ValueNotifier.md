@@ -3,19 +3,19 @@ title: ValueNotifier
 slug: ValueNotifier-class
 ---
 
-A [ChangeNotifier] that holds a single value.
+一个持有单个值的 [ChangeNotifier]。
 
-When [value] is replaced with a new value that is **not equal** to the old value as evaluated by the equality operator (`==`), this class notifies its listeners.
+当 [value] 被替换为一个新值，且该新值根据相等运算符（`==`）判断与旧值**不相等**时，此类会通知其监听器。
 
-## Limitations
+## 限制
 
-Notifications are triggered based on **equality (`==`)**, not on mutations within the value itself. As a result, changes to mutable objects that do not affect their equality will not cause listeners to be notified.
+通知的触发依据是**相等性（`==`）**，而不是值本身内部的变化（mutation）。因此，对可变对象所做的、不影响其相等性的更改，不会导致监听器收到通知。
 
-For example, a `ValueNotifier<List<int>>` will not notify listeners when the contents of the existing list are modified in-place; it only notifies when a new value is assigned to the `value` property (i.e. `value = newValue`), where equality is determined by `==`.
+例如，`ValueNotifier<List<int>>` 在原地修改现有列表内容时不会通知监听器；只有当一个新值被赋给 `value` 属性时（即 `value = newValue`），它才会通知监听器，而相等性由 `==` 判定。
 
-Because of this behavior, [ValueNotifier] is best used with immutable data types.
+由于这种行为，[ValueNotifier] 最适合配合不可变的数据类型使用。
 
-For mutable data types, consider extending [ChangeNotifier] directly and calling [notifyListeners] manually when changes occur.
+对于可变数据类型，可以考虑直接继承 [ChangeNotifier]，并在发生变化时手动调用 [notifyListeners]。
 
 ## 构造函数
 
@@ -25,14 +25,14 @@ For mutable data types, consider extending [ChangeNotifier] directly and calling
 ValueNotifier(T _value)
 ```
 
-Creates a [ChangeNotifier] that wraps this value.
+创建一个包装此值的 [ChangeNotifier]。
 
 ## 实例属性
 
 ### value
+
 override
-no setter
-The current value stored in this notifier.
+无设置器
+存储在此通知器（notifier）中的当前值。
 
-When the value is replaced with something that is not equal to the old value as evaluated by the equality operator ==, this class notifies its listeners.
-
+当该值被替换为一个根据相等运算符 == 判断与旧值不相等的新值时，此类会通知其监听器。

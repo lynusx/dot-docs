@@ -3,13 +3,12 @@ title: errorPropertyTextConfiguration
 slug: errorPropertyTextConfiguration-variable
 ---
 
-Render the name on a line followed by the body and properties on the next line omitting the children.
+将名称渲染在一行，其后一行渲染主体和属性，省略子节点。
 
-Example:
+示例：
 
 <name>: <description>(<property1>, <property2>, ..., <propertyN>)
 
 See also:
 
 - [DiagnosticsTreeStyle.errorProperty], uses this style for ASCII art display.
-

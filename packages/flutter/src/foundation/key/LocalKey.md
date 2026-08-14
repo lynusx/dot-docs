@@ -3,13 +3,13 @@ title: LocalKey
 slug: LocalKey-class
 ---
 
-A key that is not a [GlobalKey].
+一种不是 [GlobalKey] 的键。
 
-Keys must be unique amongst the [Element]s with the same parent. By contrast, [GlobalKey]s must be unique across the entire app.
+在拥有相同父节点的 [Element] 之间，键必须是唯一的；相比之下，[GlobalKey] 则必须在整个应用范围内唯一。
 
-See also:
+另请参阅：
 
-- [Widget.key], which discusses how widgets use keys.
+- [Widget.key]，讨论了组件如何使用键。
 
 ## 构造函数
 
@@ -19,5 +19,4 @@ See also:
 const LocalKey()
 ```
 
-This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
-
+此构造函数使子类能够提供 const 构造函数，以便在 const 表达式中使用。

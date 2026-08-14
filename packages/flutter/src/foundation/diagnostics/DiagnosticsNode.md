@@ -3,11 +3,11 @@ title: DiagnosticsNode
 slug: DiagnosticsNode-class
 ---
 
-Defines diagnostics data for a [value].
+定义某个 [value] 的诊断数据。
 
-For debug and profile modes, [DiagnosticsNode] provides a high quality multiline string dump via [toStringDeep]. The core members are the [name], [toDescription], [getProperties], [value], and [getChildren]. All other members exist typically to provide hints for how [toStringDeep] and debugging tools should format output.
+在调试和 profile 模式下，[DiagnosticsNode] 通过 [toStringDeep] 提供高质量的多行字符串转储。核心成员是 [name]、[toDescription]、[getProperties]、[value] 和 [getChildren]。其他所有成员的存在通常是为了给 [toStringDeep] 和调试工具提供格式化输出方面的提示。
 
-In release mode, far less information is retained and some information may not print at all.
+在 release 模式下，保留的信息要少得多，部分信息可能根本不会打印出来。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ DiagnosticsNode({
 })
 ```
 
-Initializes the object.
+初始化该对象。
 
-The [style], [showName], and [showSeparator] arguments must not be null.
+[style]、[showName] 和 [showSeparator] 参数不能为 null。
 
 ### message
 
@@ -38,11 +38,11 @@ DiagnosticsNode.message(
 })
 ```
 
-Diagnostics containing just a string `message` and not a concrete name or value.
+仅包含字符串 `message`、没有具体名称或值的诊断信息。
 
-See also:
+另请参阅：
 
-- [MessageProperty], which is better suited to messages that are to be formatted like a property with a separate name and message.
+- [MessageProperty]，更适合用于需要像属性一样格式化、带有独立名称和消息的情形。
 
 ## 静态方法
 
@@ -56,62 +56,74 @@ List<Map<String, Object?>> toJsonList(
 )
 ```
 
-Serializes a [List] of [DiagnosticsNode]s to a JSON list according to the configuration provided by the [DiagnosticsSerializationDelegate].
+按照 [DiagnosticsSerializationDelegate] 提供的配置，将一个 [DiagnosticsNode] 的 [List] 序列化为 JSON 列表。
 
-The provided `nodes` may be properties or children of the `parent` [DiagnosticsNode].
+给定的 `nodes` 可以是 `parent`（[DiagnosticsNode]）的属性或子项。
 
 ## 实例属性
 
 ### allowNameWrap
-no setter
-Whether to wrap the name onto multiple lines or not.
+
+无 setter
+是否将名称换行显示为多行。
 
 ### allowTruncate
-no setter
-Whether to allow truncation when displaying the node and its children.
+
+无 setter
+显示该节点及其子项时是否允许截断。
 
 ### allowWrap
-no setter
-Whether to wrap text on onto multiple lines or not.
+
+无 setter
+是否将文本换行显示为多行。
 
 ### emptyBodyDescription
-no setter
-Description to show if the node has no displayed properties or children.
+
+无 setter
+若节点没有可显示的属性或子节点，用于展示的描述文字。
 
 ### level
-no setter
-Priority level of the diagnostic used to control which diagnostics should be shown and filtered.
 
-Typically this only makes sense to set to a different value than [DiagnosticLevel.info] for diagnostics representing properties. Some subclasses have a [level] argument to their constructor which influences the value returned here but other factors also influence it. For example, whether an exception is thrown computing a property value [DiagnosticLevel.error] is returned.
+无 setter
+该诊断信息的优先级级别，用于控制应显示、筛选哪些诊断信息。
+
+通常只有在表示属性的诊断信息中，才有必要将其设置为不同于 [DiagnosticLevel.info] 的值。部分子类的构造函数带有 [level] 参数，会影响此处返回的值，但也有其他因素会产生影响。例如，若计算某个属性值时抛出异常，则会返回 [DiagnosticLevel.error]。
 
 ### linePrefix
-Prefix to include at the start of each line.
+
+每一行开头添加的前缀。
 
 ### name
-Label describing the [DiagnosticsNode], typically shown before a separator (see [showSeparator]).
 
-The name will be omitted if the [showName] property is false.
+描述 [DiagnosticsNode] 的标签，通常显示在分隔符之前（参见 [showSeparator]）。
+
+若 [showName] 属性为 false，则会省略该名称。
 
 ### showName
-Whether the name of the property should be shown when showing the default view of the tree.
 
-This could be set to false (hiding the name) if the value's description will make the name self-evident.
+在显示树的默认视图时，是否显示属性名称。
+
+如果属性值的描述已经能让名称显得多余，可以将其设为 false（隐藏名称）。
 
 ### showSeparator
-Whether to show a separator between [name] and description.
 
-If false, name and description should be shown with no separation. `:` is typically used as a separator when displaying as text.
+是否在 [name] 与描述之间显示分隔符。
+
+若为 false，则名称和描述之间不应有任何分隔。以文本形式显示时，通常用 `:` 作为分隔符。
 
 ### style
-Hint for how the node should be displayed.
+
+关于该节点应如何显示的提示。
 
 ### textTreeConfiguration
-no setter
-Returns a configuration specifying how this object should be rendered as text art.
+
+无 setter
+返回一个配置，指定该对象应如何以文本艺术形式渲染。
 
 ### value
-no setter
-The actual object this is diagnostics data for.
+
+无 setter
+此诊断数据所对应的实际对象。
 
 ## 实例方法
 
@@ -121,11 +133,11 @@ The actual object this is diagnostics data for.
 List<DiagnosticsNode> getChildren()
 ```
 
-Children of this [DiagnosticsNode].
+此 [DiagnosticsNode] 的子项。
 
-See also:
+另请参阅：
 
-- [getProperties], which returns the properties of the [DiagnosticsNode] object.
+- [getProperties]，返回该 [DiagnosticsNode] 对象的属性。
 
 ### getProperties
 
@@ -133,9 +145,9 @@ See also:
 List<DiagnosticsNode> getProperties()
 ```
 
-Properties of this [DiagnosticsNode].
+此 [DiagnosticsNode] 的属性。
 
-Properties and children are kept distinct even though they are both [List<DiagnosticsNode>] because they should be grouped differently.
+尽管属性和子项都是 [List<DiagnosticsNode>] 类型，但二者应保持区分，因为它们需要以不同方式分组。
 
 ### isFiltered
 
@@ -143,9 +155,9 @@ Properties and children are kept distinct even though they are both [List<Diagno
 bool isFiltered(DiagnosticLevel minLevel)
 ```
 
-Whether the diagnostic should be filtered due to its [level] being lower than `minLevel`.
+当该诊断信息的 [level] 低于 `minLevel` 时，是否应被过滤掉。
 
-If `minLevel` is [DiagnosticLevel.hidden] no diagnostics will be filtered. If `minLevel` is [DiagnosticLevel.off] all diagnostics will be filtered.
+若 `minLevel` 为 [DiagnosticLevel.hidden]，则不会过滤任何诊断信息。若 `minLevel` 为 [DiagnosticLevel.off]，则会过滤所有诊断信息。
 
 ### toDescription
 
@@ -153,9 +165,9 @@ If `minLevel` is [DiagnosticLevel.hidden] no diagnostics will be filtered. If `m
 String toDescription({TextTreeConfiguration? parentConfiguration})
 ```
 
-Returns a description with a short summary of the node itself not including children or properties.
+返回该节点自身的简要描述，不包括子项或属性。
 
-`parentConfiguration` specifies how the parent is rendered as text art. For example, if the parent does not line break between properties, the description of a property should also be a single line if possible.
+`parentConfiguration` 指定父节点以文本艺术形式渲染的方式。例如，若父节点在各属性之间不换行，则该属性的描述也应尽量保持单行。
 
 ### toJsonMap
 
@@ -165,13 +177,13 @@ Map<String, Object?> toJsonMap(
 )
 ```
 
-Serialize the node to a JSON map according to the configuration provided in the [DiagnosticsSerializationDelegate].
+按照 [DiagnosticsSerializationDelegate] 提供的配置，将该节点序列化为 JSON 映射。
 
-Subclasses should override if they have additional properties that are useful for the GUI tools that consume this JSON.
+若子类拥有对消费该 JSON 的 GUI 工具有用的额外属性，应对此方法进行重写。
 
-See also:
+另请参阅：
 
-- [WidgetInspectorService], which forms the bridge between JSON returned by this method and interactive tree views in the Flutter IntelliJ plugin.
+- [WidgetInspectorService]，是此方法返回的 JSON 与 Flutter IntelliJ 插件中交互式树视图之间的桥梁。
 
 ### toJsonMapIterative
 
@@ -181,11 +193,11 @@ Map<String, Object?> toJsonMapIterative(
 )
 ```
 
-Iteratively serialize the node to a JSON map according to the configuration provided in the [DiagnosticsSerializationDelegate].
+按照 [DiagnosticsSerializationDelegate] 提供的配置，迭代地将该节点序列化为 JSON 映射。
 
-This is only used when [WidgetInspectorServiceExtensions.getRootWidgetTree] is called with fullDetails=false. To get the full widget details, including any details provided by subclasses, [toJsonMap] should be used instead.
+仅在以 fullDetails=false 调用 [WidgetInspectorServiceExtensions.getRootWidgetTree] 时使用。若要获取完整的组件详情（包括子类提供的任何详情），应改用 [toJsonMap]。
 
-See https://github.com/flutter/devtools/issues/8553 for details about this iterative approach.
+关于这种迭代方式的详情，请参阅 https://github.com/flutter/devtools/issues/8553。
 
 ### toString
 
@@ -196,14 +208,14 @@ String toString({
 })
 ```
 
-override
-Returns a string representation of this diagnostic that is compatible with the style of the parent if the node is not the root.
+重写
+返回该诊断信息的字符串表示形式；若该节点不是根节点，则其样式与父节点保持一致。
 
-`parentConfiguration` specifies how the parent is rendered as text art. For example, if the parent places all properties on one line, the [toString] for each property should avoid line breaks if possible.
+`parentConfiguration` 指定父节点以文本艺术形式渲染的方式。例如，若父节点将所有属性都放在一行显示，则每个属性的 [toString] 也应尽量避免换行。
 
-`minLevel` specifies the minimum [DiagnosticLevel] for properties included in the output.
+`minLevel` 指定输出中包含的属性所需的最低 [DiagnosticLevel]。
 
-In release mode, far less information is retained and some information may not print at all.
+在 release 模式下，保留的信息要少得多，部分信息可能根本不会打印出来。
 
 ### toStringDeep
 
@@ -217,21 +229,21 @@ String toStringDeep({
 })
 ```
 
-Returns a string representation of this node and its descendants.
+返回此节点及其后代节点的字符串表示形式。
 
-`prefixLineOne` will be added to the front of the first line of the output. `prefixOtherLines` will be added to the front of each other line. If `prefixOtherLines` is null, the `prefixLineOne` is used for every line. By default, there is no prefix.
+`prefixLineOne` 会被添加到输出第一行的开头。`prefixOtherLines` 会被添加到其余每一行的开头。如果 `prefixOtherLines` 为 null，则每一行都使用 `prefixLineOne`。默认情况下不加任何前缀。
 
-`minLevel` specifies the minimum [DiagnosticLevel] for properties included in the output.
+`minLevel` 指定输出中包含的属性所需的最低 [DiagnosticLevel]。
 
-`wrapWidth` specifies the column number where word wrapping will be applied.
+`wrapWidth` 指定应用自动换行的列号。
 
-The [toStringDeep] method takes other arguments, but those are intended for internal use when recursing to the descendants, and so can be ignored.
+[toStringDeep] 方法还接受其他参数，但那些参数仅供递归处理后代节点时内部使用，可以忽略。
 
-In release mode, far less information is retained and some information may not print at all.
+在 release 模式下，保留的信息要少得多，部分信息可能根本不会打印出来。
 
-See also:
+另请参阅：
 
-- [toString], for a brief description of the [value] but not its children.
+- [toString]，简要描述 [value]，但不包括其子项。
 
 ### toTimelineArguments
 
@@ -239,13 +251,12 @@ See also:
 Map<String, String>? toTimelineArguments()
 ```
 
-Converts the properties ([getProperties]) of this node to a form useful for [Timeline] event arguments (as in [Timeline.startSync]).
+将该节点的属性（[getProperties]）转换为适用于 [Timeline] 事件参数的形式（如 [Timeline.startSync] 中所用）。
 
-Children ([getChildren]) are omitted.
+子项（[getChildren]）会被省略。
 
-This method is only valid in debug builds. In profile builds, this method throws an exception. In release builds it returns null.
+此方法仅在调试构建中有效。在 profile 构建中，此方法会抛出异常；在 release 构建中，此方法返回 null。
 
-See also:
+另请参阅：
 
-- [toJsonMap], which converts this node to a structured form intended for data exchange (e.g. with an IDE).
-
+- [toJsonMap]，将该节点转换为适用于数据交换（例如与 IDE 交换数据）的结构化形式。

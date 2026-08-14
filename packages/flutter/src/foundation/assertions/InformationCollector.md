@@ -7,5 +7,4 @@ slug: InformationCollector-typedef
 typedef InformationCollector = Iterable<DiagnosticsNode> Function()
 ```
 
-Signature for [FlutterErrorDetails.informationCollector] callback and other callbacks that collect information describing an error.
-
+[FlutterErrorDetails.informationCollector] 回调及其他用于收集描述错误信息的回调的函数签名。

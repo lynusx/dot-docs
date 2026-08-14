@@ -3,25 +3,25 @@ title: Key
 slug: Key-class
 ---
 
-A [Key] is an identifier for [Widget]s, [Element]s and [SemanticsNode]s.
+[Key]（键）是 [Widget]、[Element] 和 [SemanticsNode] 的标识符。
 
-A new widget will only be used to update an existing element if its key is the same as the key of the current widget associated with the element.
+只有当新组件的键与元素当前关联组件的键相同时，该新组件才会被用来更新已有元素。
 
-Typically, if no key is provided, the default value is null, meaning the widget is considered unkeyed. In this case, Flutter matches widgets based on their [Widget.runtimeType] and position in the tree during rebuilds.
+通常情况下，如果没有提供键，默认值为 null，此时组件被视为无键组件。在这种情况下，Flutter 会在重建时根据组件的 [Widget.runtimeType] 及其在树中的位置来匹配组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=kn0EOS-ZiIc}
 
-Keys must be unique amongst the [Element]s with the same parent.
+在拥有相同父节点的 [Element] 之间，键必须是唯一的。
 
-Subclasses of [Key] should either subclass [LocalKey] or [GlobalKey].
+[Key] 的子类应该继承自 [LocalKey] 或 [GlobalKey] 之一。
 
-A common mistake is to rebuild the widget tree in such a way that Flutter attaches the incorrect State object to an unkeyed StatefulWidget. This can often be solved by using an appropriate [Key] on the [StatefulWidget].
+一个常见的错误是以某种方式重建组件树，导致 Flutter 将错误的 State 对象附加到一个无键的 StatefulWidget 上。通常可以通过在 [StatefulWidget] 上使用合适的 [Key] 来解决这个问题。
 
-See [ValueKey], which explains how that class can be used as a solution to a common case of this problem.
+参阅 [ValueKey]，了解如何使用该类来解决这类常见问题。
 
-See also:
+另请参阅：
 
-- [Widget.key], which discusses how widgets use keys.
+- [Widget.key]，讨论了组件如何使用键。
 
 ## 构造函数
 
@@ -31,9 +31,9 @@ See also:
 const Key(String value)
 ```
 
-Construct a [ValueKey<String>] with the given [String].
+使用给定的 [String] 构造一个 [ValueKey<String>]。
 
-This is the simplest way to create keys.
+这是创建键的最简单方式。
 
 ### empty
 
@@ -41,7 +41,6 @@ This is the simplest way to create keys.
 const Key.empty()
 ```
 
-Default constructor, used by subclasses.
+默认构造函数，供子类使用。
 
-Useful so that subclasses can call us, because the [Key.new] factory constructor shadows the implicit constructor.
-
+之所以有用，是因为 [Key.new] 工厂构造函数会遮蔽隐式构造函数，子类需要借此调用父类构造函数。

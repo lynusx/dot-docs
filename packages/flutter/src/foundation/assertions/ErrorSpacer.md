@@ -3,7 +3,7 @@ title: ErrorSpacer
 slug: ErrorSpacer-class
 ---
 
-An [ErrorSpacer] creates an empty [DiagnosticsNode], that can be used to tune the spacing between other [DiagnosticsNode] objects.
+[ErrorSpacer] 创建一个空的 [DiagnosticsNode]，可用于调整其他 [DiagnosticsNode] 对象之间的间距。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [ErrorSpacer] creates an empty [DiagnosticsNode], that can be used to tune th
 ErrorSpacer()
 ```
 
-Creates an empty space to insert into a list of [DiagnosticsNode] objects typically within a [FlutterError] object.
-
+创建一个空白项，用于插入 [DiagnosticsNode] 对象列表中，通常在 [FlutterError] 对象内使用。

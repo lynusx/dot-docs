@@ -7,9 +7,8 @@ slug: debugMaybeDispatchDisposed-function
 bool debugMaybeDispatchDisposed(Object object)
 ```
 
-If memory allocations tracking is enabled, dispatch object disposal.
+若内存分配跟踪已启用，则派发对象销毁事件。
 
-Should be called only from within an assert.
+只应在 assert 内部调用。
 
-Returns true to make it easier to be wrapped into `assert`.
-
+返回 true，以便更容易将其包装进 `assert` 中。

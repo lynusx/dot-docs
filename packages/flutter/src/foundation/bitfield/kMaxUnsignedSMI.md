@@ -3,9 +3,8 @@ title: kMaxUnsignedSMI
 slug: kMaxUnsignedSMI-variable
 ---
 
-The largest SMI value.
+最大的 SMI 值。
 
-See <https://www.dartlang.org/articles/numeric-computation/#smis-and-mints>
+参阅 <https://www.dartlang.org/articles/numeric-computation/#smis-and-mints>
 
-When compiling to JavaScript, this value is not supported since it is larger than the maximum safe 32bit integer.
-
+编译为 JavaScript 时，不支持此值，因为它大于最大安全 32 位整数。

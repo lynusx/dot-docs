@@ -3,15 +3,14 @@ title: flatTextConfiguration
 slug: flatTextConfiguration-variable
 ---
 
-Whitespace only configuration where children are not indented.
+仅使用空白字符、不对子节点进行缩进的配置。
 
-Use this style when indentation is not needed to disambiguate parents from children as in the case of a [DiagnosticsStackTrace].
+当不需要通过缩进来区分父子节点时（例如 [DiagnosticsStackTrace] 的情况），可使用此样式。
 
-Example:
+示例：
 
 <parent_node> <name>: <description>: <properties> <children> <name>: <description>: <properties> <children>
 
 See also:
 
 - [DiagnosticsTreeStyle.flat], uses this style for ASCII art display.
-

@@ -7,7 +7,6 @@ slug: debugFormatDouble-function
 String debugFormatDouble(double? value)
 ```
 
-Formats a double to have standard formatting.
+将 double 格式化为标准格式。
 
-This behavior can be overridden by [debugDoublePrecision].
-
+可通过 [debugDoublePrecision] 覆盖此行为。
