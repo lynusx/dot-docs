@@ -3,15 +3,15 @@ title: ShapeBorder
 slug: ShapeBorder-class
 ---
 
-Base class for shape outlines.
+形状轮廓的基类。
 
-This class handles how to add multiple borders together. Subclasses define various shapes, like circles ([CircleBorder]), rounded rectangles ([RoundedRectangleBorder]), continuous rectangles ([ContinuousRectangleBorder]), or beveled rectangles ([BeveledRectangleBorder]).
+此类负责处理如何将多个边框叠加在一起。子类定义各种具体形状，如圆形（[CircleBorder]）、圆角矩形（[RoundedRectangleBorder]）、连续曲线矩形（[ContinuousRectangleBorder]）或斜切角矩形（[BeveledRectangleBorder]）。
 
-See also:
+另请参阅：
 
-- [ShapeDecoration], which can be used with [DecoratedBox] to show a shape.
-- [Material] (and many other widgets in the Material library), which takes a [ShapeBorder] to define its shape.
-- [NotchedShape], which describes a shape with a hole in it.
+- [ShapeDecoration]，可与 [DecoratedBox] 搭配使用以展示某种形状。
+- [Material]（以及 Material 库中的许多其他组件），接受一个 [ShapeBorder] 来定义其形状。
+- [NotchedShape]，描述一种带有缺口的形状。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ See also:
 const ShapeBorder()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 静态方法
 
@@ -31,37 +31,39 @@ Abstract const constructor. This constructor enables subclasses to provide const
 ShapeBorder? lerp(ShapeBorder? a, ShapeBorder? b, double t)
 ```
 
-Linearly interpolates between two [ShapeBorder]s.
+在两个 [ShapeBorder] 之间进行线性插值。
 
-This first tries the forward interpolation, by calling `b.lerpFrom(a, t)` and then `a.lerpTo(b, t)`. If both return null, this tries the same interpolation on the reversed timeline, by calling `b.lerpTo(a, 1.0 - t)` and then `a.lerpFrom(b, 1.0 - t)`. If all of these methods return null, this returns `a` before `t=0.5` and `b` after `t=0.5`.
+此方法首先尝试正向插值，依次调用 `b.lerpFrom(a, t)` 和 `a.lerpTo(b, t)`。若两者均返回 null，则在反转时间轴上尝试同样的插值，依次调用 `b.lerpTo(a, 1.0 - t)` 和 `a.lerpFrom(b, 1.0 - t)`。若以上方法均返回 null，则在 `t=0.5` 之前返回 `a`，之后返回 `b`。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### dimensions
-no setter
-The widths of the sides of this border represented as an [EdgeInsets].
 
-Specifically, this is the amount by which a rectangle should be inset so as to avoid painting over any important part of the border. It is the amount by which additional borders will be inset before they are drawn.
+无 setter
+以 [EdgeInsets] 表示的此边框各边宽度。
 
-This can be used, for example, with a [Padding] widget to inset a box by the size of these borders.
+具体来说，这是矩形应内缩的量，以避免绘制内容覆盖边框的重要部分；也是额外边框在绘制前应内缩的量。
 
-Shapes that have a fixed ratio regardless of the area on which they are painted, or that change their rendering based on the size they are given when painting (for instance [CircleBorder]), will not return valid [dimensions] information because they cannot know their eventual size when computing their [dimensions].
+例如，可将此值配合 [Padding] 组件使用，按这些边框的大小对一个盒子进行内缩。
+
+无论绘制区域大小如何，都保持固定比例的形状，或根据绘制时给定的尺寸改变渲染方式的形状（例如 [CircleBorder]），无法返回有效的 [dimensions] 信息，因为它们在计算 [dimensions] 时无法得知最终尺寸。
 
 ### preferPaintInterior
-no setter
-Reports whether [paintInterior] is implemented.
 
-Classes such as [ShapeDecoration] prefer to use [paintInterior] if this getter returns true. This is intended to enable faster painting; instead of computing a shape using [getOuterPath] and then drawing it using [Canvas.drawPath], the path can be drawn directly to the [Canvas] using dedicated methods such as [Canvas.drawRect] or [Canvas.drawCircle].
+无 setter
+报告是否已实现 [paintInterior]。
 
-By default, this getter returns false.
+若此 getter 返回 true，[ShapeDecoration] 等类会优先使用 [paintInterior]。这么做是为了加快绘制速度：无需先用 [getOuterPath] 计算出形状再用 [Canvas.drawPath] 绘制，而是可以用 [Canvas.drawRect]、[Canvas.drawCircle] 等专用方法直接在 [Canvas] 上绘制。
 
-Subclasses that implement [paintInterior] should override this to return true. Subclasses should only override [paintInterior] if doing so enables faster rendering than is possible with [Canvas.drawPath] (so, in particular, subclasses should not call [Canvas.drawPath] in [paintInterior]).
+默认情况下，此 getter 返回 false。
 
-See also:
+实现了 [paintInterior] 的子类应重写此 getter 使其返回 true。子类仅应在能比 [Canvas.drawPath] 实现更快渲染速度时才重写 [paintInterior]（因此，子类尤其不应在 [paintInterior] 中调用 [Canvas.drawPath]）。
 
-- [paintInterior], whose API documentation has an example implementation.
+另请参阅：
+
+- [paintInterior]，其 API 文档中有一个示例实现。
 
 ## 实例方法
 
@@ -71,13 +73,13 @@ See also:
 ShapeBorder? add(ShapeBorder other, {bool reversed = false})
 ```
 
-Attempts to create a new object that represents the amalgamation of `this` border and the `other` border.
+尝试创建一个新对象，表示 `this` 边框与 `other` 边框的合并结果。
 
-If the type of the other border isn't known, or the given instance cannot be reasonably added to this instance, then this should return null.
+若无法确定另一个边框的类型，或给定实例无法合理地与此实例相加，则应返回 null。
 
-This method is used by the [operator +] implementation.
+`operator +` 的实现会使用此方法。
 
-The `reversed` argument is true if this object was the right operand of the `+` operator, and false if it was the left operand.
+若此对象是 `+` 操作符的右操作数，则 `reversed` 参数为 true；若为左操作数，则为 false。
 
 ### getInnerPath
 
@@ -85,18 +87,18 @@ The `reversed` argument is true if this object was the right operand of the `+` 
 Path getInnerPath(Rect rect, {TextDirection? textDirection})
 ```
 
-Create a [Path] that describes the inner edge of the border.
+创建一个描述边框内边缘的 [Path]。
 
-This path must not cross the path given by [getOuterPath] for the same [Rect].
+对于同一个 [Rect]，此路径不得与 [getOuterPath] 给出的路径交叉。
 
-To obtain a [Path] that describes the area of the border itself, set the [Path.fillType] of the returned object to [PathFillType.evenOdd], and add to this object the path returned from [getOuterPath] (using [Path.addPath]).
+若要获得描述边框自身区域的 [Path]，请将返回对象的 [Path.fillType] 设为 [PathFillType.evenOdd]，并用 [Path.addPath] 将 [getOuterPath] 返回的路径添加到此对象中。
 
-The `textDirection` argument must be provided and non-null if the border has a text direction dependency (for example if it is expressed in terms of "start" and "end" instead of "left" and "right"). It may be null if the border will not need the text direction to paint itself.
+若边框存在文本方向依赖（例如以"起始"和"结束"而非"左"和"右"来表达），则必须提供非 null 的 `textDirection` 参数；若边框自行绘制时不需要文本方向，则该参数可为 null。
 
-See also:
+另请参阅：
 
-- [getOuterPath], which creates the path for the outer edge.
-- [Path.contains], which can tell if an [Offset] is within a [Path].
+- [getOuterPath]，用于创建外边缘的路径。
+- [Path.contains]，可判断某个 [Offset] 是否在 [Path] 内。
 
 ### getOuterPath
 
@@ -104,18 +106,18 @@ See also:
 Path getOuterPath(Rect rect, {TextDirection? textDirection})
 ```
 
-Create a [Path] that describes the outer edge of the border.
+创建一个描述边框外边缘的 [Path]。
 
-This path must not cross the path given by [getInnerPath] for the same [Rect].
+对于同一个 [Rect]，此路径不得与 [getInnerPath] 给出的路径交叉。
 
-To obtain a [Path] that describes the area of the border itself, set the [Path.fillType] of the returned object to [PathFillType.evenOdd], and add to this object the path returned from [getInnerPath] (using [Path.addPath]).
+若要获得描述边框自身区域的 [Path]，请将返回对象的 [Path.fillType] 设为 [PathFillType.evenOdd]，并用 [Path.addPath] 将 [getInnerPath] 返回的路径添加到此对象中。
 
-The `textDirection` argument must be provided non-null if the border has a text direction dependency (for example if it is expressed in terms of "start" and "end" instead of "left" and "right"). It may be null if the border will not need the text direction to paint itself.
+若边框存在文本方向依赖（例如以"起始"和"结束"而非"左"和"右"来表达），则必须提供非 null 的 `textDirection` 参数；若边框自行绘制时不需要文本方向，则该参数可为 null。
 
-See also:
+另请参阅：
 
-- [getInnerPath], which creates the path for the inner edge.
-- [Path.contains], which can tell if an [Offset] is within a [Path].
+- [getInnerPath]，用于创建内边缘的路径。
+- [Path.contains]，可判断某个 [Offset] 是否在 [Path] 内。
 
 ### lerpFrom
 
@@ -123,17 +125,17 @@ See also:
 ShapeBorder? lerpFrom(ShapeBorder? a, double t)
 ```
 
-Linearly interpolates from another [ShapeBorder] (possibly of another class) to `this`.
+从另一个 [ShapeBorder]（可能属于另一个类）线性插值到 `this`。
 
-When implementing this method in subclasses, return null if this class cannot interpolate from `a`. In that case, [lerp] will try other ways to interpolate between the two borders before applying a default behavior. If `a` is null, this must not return null.
+在子类中实现此方法时，若此类无法从 `a` 进行插值，应返回 null。此时，[lerp] 会在应用默认行为之前尝试其他插值方式。若 `a` 为 null，此方法不得返回 null。
 
-The base class implementation handles the case of `a` being null by deferring to [scale].
+基类的实现通过转交给 [scale] 来处理 `a` 为 null 的情况。
 
-The `t` argument represents position on the timeline, with 0.0 meaning that the interpolation has not started, returning `a` (or something equivalent to `a`), 1.0 meaning that the interpolation has finished, returning `this` (or something equivalent to `this`), and values in between meaning that the interpolation is at the relevant point on the timeline between `a` and `this`. The interpolation can be extrapolated beyond 0.0 and 1.0, so negative values and values greater than 1.0 are valid (and can easily be generated by curves such as [Curves.elasticInOut]).
+`t` 参数表示时间轴上的位置：0.0 表示插值尚未开始，返回 `a`（或与 `a` 等价的对象）；1.0 表示插值已完成，返回 `this`（或与 `this` 等价的对象）；介于两者之间的值表示插值处于 `a` 与 `this` 之间时间轴上的相应位置。插值可以外推超出 0.0 和 1.0 的范围，因此负值和大于 1.0 的值也是合法的（例如用 [Curves.elasticInOut] 等曲线很容易生成这类值）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
-Instead of calling this directly, use [ShapeBorder.lerp].
+不应直接调用此方法，而应使用 [ShapeBorder.lerp]。
 
 ### lerpTo
 
@@ -141,17 +143,17 @@ Instead of calling this directly, use [ShapeBorder.lerp].
 ShapeBorder? lerpTo(ShapeBorder? b, double t)
 ```
 
-Linearly interpolates from `this` to another [ShapeBorder] (possibly of another class).
+从 `this` 线性插值到另一个 [ShapeBorder]（可能属于另一个类）。
 
-When implementing this method in subclasses, return null if this class cannot interpolate to `b`. In that case, [lerp] will try other ways to interpolate between the two borders before applying a default behavior. If `b` is null, this must not return null.
+在子类中实现此方法时，若此类无法插值到 `b`，应返回 null。此时，[lerp] 会在应用默认行为之前尝试其他插值方式。若 `b` 为 null，此方法不得返回 null。
 
-The base class implementation handles the case of `b` being null by deferring to [scale].
+基类的实现通过转交给 [scale] 来处理 `b` 为 null 的情况。
 
-The `t` argument represents position on the timeline, with 0.0 meaning that the interpolation has not started, returning `this` (or something equivalent to `this`), 1.0 meaning that the interpolation has finished, returning `b` (or something equivalent to `b`), and values in between meaning that the interpolation is at the relevant point on the timeline between `this` and `b`. The interpolation can be extrapolated beyond 0.0 and 1.0, so negative values and values greater than 1.0 are valid (and can easily be generated by curves such as [Curves.elasticInOut]).
+`t` 参数表示时间轴上的位置：0.0 表示插值尚未开始，返回 `this`（或与 `this` 等价的对象）；1.0 表示插值已完成，返回 `b`（或与 `b` 等价的对象）；介于两者之间的值表示插值处于 `this` 与 `b` 之间时间轴上的相应位置。插值可以外推超出 0.0 和 1.0 的范围，因此负值和大于 1.0 的值也是合法的（例如用 [Curves.elasticInOut] 等曲线很容易生成这类值）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
-Instead of calling this directly, use [ShapeBorder.lerp].
+不应直接调用此方法，而应使用 [ShapeBorder.lerp]。
 
 ### paint
 
@@ -159,9 +161,9 @@ Instead of calling this directly, use [ShapeBorder.lerp].
 void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})
 ```
 
-Paints the border within the given [Rect] on the given [Canvas].
+在给定的 [Canvas] 上，于给定的 [Rect] 范围内绘制边框。
 
-The `textDirection` argument must be provided and non-null if the border has a text direction dependency (for example if it is expressed in terms of "start" and "end" instead of "left" and "right"). It may be null if the border will not need the text direction to paint itself.
+若边框存在文本方向依赖（例如以"起始"和"结束"而非"左"和"右"来表达），则必须提供非 null 的 `textDirection` 参数；若边框自行绘制时不需要文本方向，则该参数可为 null。
 
 ### paintInterior
 
@@ -174,15 +176,15 @@ void paintInterior(
 })
 ```
 
-Paint a canvas with the appropriate shape.
+以相应形状绘制画布。
 
-On [ShapeBorder] subclasses whose [preferPaintInterior] method returns true, this should be faster than using [Canvas.drawPath] with the path provided by [getOuterPath]. (If [preferPaintInterior] returns false, then this method asserts in debug mode and does nothing in release mode.)
+对于 [preferPaintInterior] 方法返回 true 的 [ShapeBorder] 子类，此方法应比使用 [getOuterPath] 提供的路径调用 [Canvas.drawPath] 更快。（若 [preferPaintInterior] 返回 false，则此方法在调试模式下会触发断言，在发布模式下则不执行任何操作。）
 
-Subclasses are expected to implement this method when the [Canvas] API has a dedicated method to draw the relevant shape. For example, [CircleBorder] uses this to call [Canvas.drawCircle], and [RoundedRectangleBorder] uses this to call [Canvas.drawRRect].
+当 [Canvas] API 提供了绘制相应形状的专用方法时，子类应当实现此方法。例如，[CircleBorder] 借助此方法调用 [Canvas.drawCircle]，[RoundedRectangleBorder] 借助此方法调用 [Canvas.drawRRect]。
 
-Subclasses that implement this must ensure that calling [paintInterior] is semantically equivalent to (i.e. renders the same pixels as) calling [Canvas.drawPath] with the same [Paint] and the [Path] returned from [getOuterPath], and must also override [preferPaintInterior] to return true.
+实现此方法的子类必须确保调用 [paintInterior] 在语义上等价于（即渲染出的像素与）用相同的 [Paint] 和 [getOuterPath] 返回的 [Path] 调用 [Canvas.drawPath] 的结果一致，并且还必须重写 [preferPaintInterior] 使其返回 true。
 
-For example, a shape that draws a rectangle might implement [getOuterPath], [paintInterior], and [preferPaintInterior] as follows:
+例如，一个绘制矩形的形状可能会这样实现 [getOuterPath]、[paintInterior] 和 [preferPaintInterior]：
 
 ```dart
 class RectangleBorder extends OutlinedBorder {
@@ -206,7 +208,7 @@ class RectangleBorder extends OutlinedBorder {
 }
 ```
 
-When a shape can only be drawn using path, [preferPaintInterior] must return false. In that case, classes such as [ShapeDecoration] will cache the path from [getOuterPath] and call [Canvas.drawPath] directly.
+当某种形状只能通过路径绘制时，[preferPaintInterior] 必须返回 false。此时，[ShapeDecoration] 等类会缓存 [getOuterPath] 得到的路径，并直接调用 [Canvas.drawPath]。
 
 ### scale
 
@@ -214,17 +216,17 @@ When a shape can only be drawn using path, [preferPaintInterior] must return fal
 ShapeBorder scale(double t)
 ```
 
-Creates a copy of this border, scaled by the factor `t`.
+创建此边框按因子 `t` 缩放后的副本。
 
-Typically this means scaling the width of the border's side, but it can also include scaling other artifacts of the border, e.g. the border radius of a [RoundedRectangleBorder].
+通常这意味着缩放边框边的宽度，但也可能包括缩放边框的其他要素，例如 [RoundedRectangleBorder] 的圆角半径。
 
-The `t` argument represents the multiplicand, or the position on the timeline for an interpolation from nothing to `this`, with 0.0 meaning that the object returned should be the nil variant of this object, 1.0 meaning that no change should be applied, returning `this` (or something equivalent to `this`), and other values meaning that the object should be multiplied by `t`. Negative values are allowed but may be meaningless (they correspond to extrapolating the interpolation from this object to nothing, and going beyond nothing)
+`t` 参数表示乘数，即从"无"到 `this` 插值过程中的时间轴位置：0.0 表示返回的对象应为此对象的空变体，1.0 表示不做任何改变、返回 `this`（或与 `this` 等价的对象），其他值则表示应将该对象乘以 `t`。允许使用负值，但可能没有实际意义（它们对应于将从此对象到"无"的插值继续外推，超出"无"的范围）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
-See also:
+另请参阅：
 
-- [BorderSide.scale], which most [ShapeBorder] subclasses defer to for the actual computation.
+- [BorderSide.scale]，大多数 [ShapeBorder] 子类的实际计算都转交给它完成。
 
 ## 操作符
 
@@ -234,7 +236,6 @@ See also:
 ShapeBorder operator +(ShapeBorder other)
 ```
 
-Creates a new border consisting of the two borders on either side of the operator.
+创建一个新边框，由操作符两侧的两个边框组成。
 
-If the borders belong to classes that know how to add themselves, then this results in a new border that represents the intelligent addition of those two borders (see [add]). Otherwise, an object is returned that merely paints the two borders sequentially, with the left hand operand on the inside and the right hand operand on the outside.
-
+若这两个边框所属的类知道如何将自身相加，则会得到一个新边框，表示这两个边框的智能合并结果（参见 [add]）。否则，会返回一个仅按顺序依次绘制两个边框的对象，左操作数在内侧，右操作数在外侧。

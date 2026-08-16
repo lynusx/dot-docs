@@ -3,19 +3,19 @@ title: StarBorder
 slug: StarBorder-class
 ---
 
-A border that fits a star or polygon-shaped border within the rectangle of the widget it is applied to.
+一个在所应用组件的矩形范围内适配星形或多边形边框的边框。
 
-Typically used with a [ShapeDecoration] to draw a polygonal or star shaped border.
+通常与 [ShapeDecoration] 搭配使用来绘制多边形或星形边框。
 
 {@tool dartpad}
-This example serves both as a usage example, as well as an explorer for determining the parameters to use with a [StarBorder]. The resulting code can be copied and pasted into your app. A [Container] is just one widget which takes a [ShapeBorder]. [Dialog]s, [OutlinedButton]s, [ElevatedButton]s, etc. all can be shaped with a [ShapeBorder].
+这个示例既是一个用法示例，也是一个用于确定 [StarBorder] 参数的探索工具。生成的代码可以直接复制粘贴到你的应用中。[Container] 只是众多接受 [ShapeBorder] 的组件之一，[Dialog]、[OutlinedButton]、[ElevatedButton] 等都可以用 [ShapeBorder] 来定形。
 
 ** See code in examples/api/lib/painting/star_border/star_border.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [BorderSide], which is used to describe how the edge of the shape is drawn.
+- [BorderSide]，用于描述形状边缘的绘制方式。
 
 ## 构造函数
 
@@ -33,7 +33,7 @@ const StarBorder({
 })
 ```
 
-Create a const star-shaped border with the given number [points] on the star.
+创建一个 const 星形边框，星形具有给定数量的 [points]（星角）。
 
 ### polygon
 
@@ -47,59 +47,64 @@ const StarBorder.polygon({
 })
 ```
 
-Create a const polygon border with the given number of [sides].
+创建一个 const 多边形边框，具有给定数量的 [sides]（边数）。
 
 ## 实例属性
 
 ### innerRadiusRatio
+
 no setter
-The ratio of the inner radius of a star with the outer radius.
+星形内半径与外半径的比值。
 
-When making a star using [StarBorder], this is the ratio of the inner radius that to the outer radius. If it is one, then the inner radius will equal the outer radius.
+使用 [StarBorder] 制作星形时，这是内半径与外半径的比值。如果该值为 1，内半径就等于外半径。
 
-For polygons created with [StarBorder.polygon], getting this value will return the incircle radius of the polygon (the radius of a circle inscribed inside the polygon).
+对于使用 [StarBorder.polygon] 创建的多边形，读取此值会返回该多边形的内切圆半径（内切于多边形的圆的半径）。
 
-Defaults to 0.4 for stars, and must be between zero and one, inclusive.
+星形默认值为 0.4，取值范围必须在 0 到 1 之间（含两端）。
 
 ### pointRounding
-The amount of rounding on the points of stars, or the corners of polygons.
 
-This is a value between zero and one which describes how rounded the point or corner should be. A value of zero means no rounding (sharp corners), and a value of one means that the entire point or corner is a portion of a circle.
+星形尖角或多边形拐角的圆润程度。
 
-Defaults to zero. The sum of [pointRounding] and [valleyRounding] must be less than or equal to one.
+这是一个介于 0 和 1 之间的值，描述尖角或拐角的圆润程度。0 表示不做圆化处理（尖锐拐角），1 表示整个尖角或拐角都是圆的一部分。
+
+默认值为 0。[pointRounding] 与 [valleyRounding] 之和必须小于或等于 1。
 
 ### points
-The number of points in this star, or sides on a polygon.
 
-This is a floating point number: if this is not a whole number, then an additional star point or corner shorter than the others will be added to finish the shape. Only whole-numbered values will yield a symmetric shape. (This enables the number of points to be animated smoothly.)
+该星形的尖角数，或多边形的边数。
 
-For stars created with [StarBorder], this is the number of points on the star. For polygons created with [StarBorder.polygon], this is the number of sides on the polygon.
+这是一个浮点数：如果不是整数，会额外添加一个比其他尖角或拐角短的星角或拐角来完成整个形状。只有整数值才会得到对称的形状（这使得尖角数量可以实现平滑动画）。
 
-Must be greater than or equal to two.
+对于用 [StarBorder] 创建的星形，这是星形上的尖角数量。对于用 [StarBorder.polygon] 创建的多边形，这是多边形的边数。
+
+必须大于或等于 2。
 
 ### rotation
+
 no setter
-The rotation in clockwise degrees around the center of the shape.
+围绕形状中心顺时针旋转的角度。
 
-The rotation occurs before the [squash] effect is applied, so that you can fine tune where the points of a star or corners of a polygon start.
+旋转发生在应用 [squash] 效果之前，因此你可以精细调整星形尖角或多边形拐角的起始位置。
 
-Defaults to zero, meaning that the first point or corner is pointing up.
+默认值为 0，表示第一个尖角或拐角朝上。
 
 ### squash
-How much of the aspect ratio of the attached widget to take on.
 
-If [squash] is non-zero, the border will match the aspect ratio of the bounding box of the widget that it is attached to, which can give a squashed appearance.
+所依附组件的宽高比在多大程度上会被采用。
 
-The [squash] parameter lets you control how much of that aspect ratio this border takes on.
+如果 [squash] 非零，该边框会匹配其所依附组件的边界框的宽高比，这可能会带来一种被压扁的外观。
 
-A value of zero means that the border will be drawn with a square aspect ratio at the size of the shortest side of the bounding rectangle, ignoring the aspect ratio of the widget, and a value of one means it will be drawn with the aspect ratio of the widget. The value of [squash] has no effect if the widget is square to begin with.
+[squash] 参数可以控制该边框在多大程度上采用这个宽高比。
 
-Defaults to zero, and must be between zero and one, inclusive.
+值为 0 表示该边框会以边界矩形较短一边的尺寸，以正方形宽高比绘制，忽略组件本身的宽高比；值为 1 表示会以组件的宽高比绘制。如果组件本身就是正方形，[squash] 的取值不会产生任何效果。
+
+默认值为 0，取值范围必须在 0 到 1 之间（含两端）。
 
 ### valleyRounding
-The amount of rounding of the interior corners of stars.
 
-This is a value between zero and one which describes how rounded the inner corners in a star (the "valley" between points) should be. A value of zero means no rounding (sharp corners), and a value of one means that the entire corner is a portion of a circle.
+星形内侧拐角的圆润程度。
 
-Defaults to zero. The sum of [pointRounding] and [valleyRounding] must be less than or equal to one. For polygons created with [StarBorder.polygon], this will always be zero.
+这是一个介于 0 和 1 之间的值，描述星形内侧拐角（各尖角之间的"谷"）的圆润程度。0 表示不做圆化处理（尖锐拐角），1 表示整个拐角都是圆的一部分。
 
+默认值为 0。[pointRounding] 与 [valleyRounding] 之和必须小于或等于 1。对于用 [StarBorder.polygon] 创建的多边形，此值始终为 0。

@@ -7,7 +7,6 @@ slug: ShaderWarmUpImageCallback-typedef
 typedef ShaderWarmUpImageCallback = bool Function(Image image)
 ```
 
-The signature of [debugCaptureShaderWarmUpImage].
+[debugCaptureShaderWarmUpImage] 的签名。
 
-Used by tests to run assertions on the [Image] created by [ShaderWarmUp.execute]. The return value indicates whether the assertions pass or not.
-
+测试用它对 [ShaderWarmUp.execute] 创建的 [Image] 执行断言。返回值表示断言是否通过。

@@ -3,17 +3,17 @@ title: TextSpan
 slug: TextSpan-class
 ---
 
-An immutable span of text.
+一段不可变的文本片段。
 
-A [TextSpan] object can be styled using its [style] property. The style will be applied to the [text] and the [children].
+[TextSpan] 对象可以通过其 [style] 属性设置样式，该样式会应用于 [text] 和 [children]。
 
-A [TextSpan] object can just have plain text, or it can have children [TextSpan] objects with their own styles that (possibly only partially) override the [style] of this object. If a [TextSpan] has both [text] and [children], then the [text] is treated as if it was an un-styled [TextSpan] at the start of the [children] list. Leaving the [TextSpan.text] field null results in the [TextSpan] acting as an empty node in the [InlineSpan] tree with a list of children.
+[TextSpan] 对象可以只包含纯文本，也可以包含带有自身样式的子 [TextSpan] 对象，这些子对象的样式会（可能只是部分）覆盖此对象的 [style]。如果一个 [TextSpan] 同时具有 [text] 和 [children]，则 [text] 会被视为 [children] 列表开头一个未设置样式的 [TextSpan]。将 [TextSpan.text] 字段留空（null）会使该 [TextSpan] 在 [InlineSpan] 树中充当一个带有子列表的空节点。
 
-To paint a [TextSpan] on a [Canvas], use a [TextPainter]. To display a text span in a widget, use a [RichText]. For text with a single style, consider using the [Text] widget.
+要在 [Canvas] 上绘制 [TextSpan]，请使用 [TextPainter]；要在组件中显示文本片段，请使用 [RichText]。对于只有单一样式的文本，可考虑使用 [Text] 组件。
 
 {@tool snippet}
 
-The text "Hello world!", in black:
+文本"Hello world!"，黑色：
 
 ```dart
 const TextSpan(
@@ -21,18 +21,19 @@ const TextSpan(
   style: TextStyle(color: Colors.black),
 )
 ```
+
 {@end-tool}
 
-_There is some more detailed sample code in the documentation for the [recognizer] property._
+_[recognizer] 属性的文档中有更详细的示例代码。_
 
-The [TextSpan.text] will be used as the semantics label unless overridden by the [TextSpan.semanticsLabel] property. Any [PlaceholderSpan]s in the [TextSpan.children] list will separate the text before and after it into two semantics nodes.
+除非被 [TextSpan.semanticsLabel] 属性覆盖，否则 [TextSpan.text] 将被用作语义标签。[TextSpan.children] 列表中的任何 [PlaceholderSpan] 都会将其前后的文本分隔为两个语义节点。
 
-See also:
+另请参阅：
 
-- [WidgetSpan], a leaf node that represents an embedded inline widget in an [InlineSpan] tree. Specify a widget within the [children] list by wrapping the widget with a [WidgetSpan]. The widget will be laid out inline within the paragraph.
-- [Text], a widget for showing uniformly-styled text.
-- [RichText], a widget for finer control of text rendering.
-- [TextPainter], a class for painting [TextSpan] objects on a [Canvas].
+- [WidgetSpan]，[InlineSpan] 树中表示嵌入式内联组件的叶子节点。要在 [children] 列表中指定一个组件，请用 [WidgetSpan] 包裹该组件，该组件将在段落中以内联方式布局。
+- [Text]，用于显示统一样式文本的组件。
+- [RichText]，用于对文本渲染进行更精细控制的组件。
+- [TextPainter]，用于在 [Canvas] 上绘制 [TextSpan] 对象的类。
 
 ## 构造函数
 
@@ -54,52 +55,57 @@ const TextSpan({
 })
 ```
 
-Creates a [TextSpan] with the given values.
+使用给定的值创建一个 [TextSpan]。
 
-For the object to be useful, at least one of [text] or [children] should be set.
+要使此对象有意义，[text] 和 [children] 中至少应设置一个。
 
 ## 实例属性
 
 ### children
-Additional spans to include as children.
 
-If both [text] and [children] are non-null, the text will precede the children.
+作为子项包含的其他文本片段。
 
-Modifying the list after the [TextSpan] has been created is not supported and may have unexpected results.
+如果 [text] 和 [children] 都非空，text 会排在 children 之前。
 
-The list must not contain any nulls.
+不支持在 [TextSpan] 创建后修改此列表，这样做可能产生意料之外的结果。
+
+此列表不能包含任何 null 值。
 
 ### cursor
-override
-no setter
-Returns the value of [mouseCursor].
 
-This field, required by [MouseTrackerAnnotation], is hidden publicly to avoid the confusion as a text cursor.
+override
+无 setter
+返回 [mouseCursor] 的值。
+
+此字段是 [MouseTrackerAnnotation] 所要求的，出于避免与文本光标混淆的考虑，未在公开 API 中直接暴露。
 
 ### locale
-The language of the text in this span and its span children.
 
-Setting the locale of this text span affects the way that assistive technologies, such as VoiceOver or TalkBack, pronounce the text.
+此文本片段及其子文本片段中文本的语言。
 
-If this span contains other text span children, they also inherit the locale from this span unless explicitly set to different locales.
+设置此文本片段的 locale 会影响 VoiceOver 或 TalkBack 等辅助技术朗读该文本的方式。
+
+如果此文本片段包含其他子文本片段，除非子文本片段显式设置了不同的 locale，否则它们也会继承此文本片段的 locale。
 
 ### mouseCursor
-Mouse cursor when the mouse hovers over this span.
 
-The default value is [SystemMouseCursors.click] if [recognizer] is not null, or [MouseCursor.defer] otherwise.
+鼠标悬停在此文本片段上时显示的鼠标光标。
 
-[TextSpan] itself does not implement hit testing or cursor changing. The object that manages the [TextSpan] painting is responsible to return the [TextSpan] in its hit test, as well as providing the correct mouse cursor when the [TextSpan]'s mouse cursor is [MouseCursor.defer].
+如果 [recognizer] 非空，默认值为 [SystemMouseCursors.click]；否则为 [MouseCursor.defer]。
+
+[TextSpan] 本身不实现命中测试或光标切换。负责绘制 [TextSpan] 的对象需要在其命中测试中返回该 [TextSpan]，并在该 [TextSpan] 的鼠标光标为 [MouseCursor.defer] 时提供正确的鼠标光标。
 
 ### recognizer
-A gesture recognizer that will receive events that hit this span.
 
-[InlineSpan] itself does not implement hit testing or event dispatch. The object that manages the [InlineSpan] painting is also responsible for dispatching events. In the rendering library, that is the [RenderParagraph] object, which corresponds to the [RichText] widget in the widgets layer; these objects do not bubble events in [InlineSpan]s, so a [recognizer] is only effective for events that directly hit the [text] of that [InlineSpan], not any of its [children].
+一个手势识别器，用于接收命中此文本片段的事件。
 
-[InlineSpan] also does not manage the lifetime of the gesture recognizer. The code that owns the [GestureRecognizer] object must call [GestureRecognizer.dispose] when the [InlineSpan] object is no longer used.
+[InlineSpan] 本身不实现命中测试或事件分发。负责绘制 [InlineSpan] 的对象也负责分发事件。在渲染库中，这个对象就是 [RenderParagraph]，它对应于组件层中的 [RichText] 组件；这些对象不会在 [InlineSpan] 之间冒泡事件，因此 [recognizer] 只对直接命中该 [InlineSpan] 的 [text] 的事件有效，对其任何 [children] 均无效。
+
+[InlineSpan] 也不管理手势识别器的生命周期。持有 [GestureRecognizer] 对象的代码必须在不再使用该 [InlineSpan] 对象时调用 [GestureRecognizer.dispose]。
 
 {@tool snippet}
 
-This example shows how to manage the lifetime of a gesture recognizer provided to an [InlineSpan] object. It defines a `BuzzingText` widget which uses the [HapticFeedback] class to vibrate the device when the user long-presses the "find the" span, which is underlined in wavy green. The hit-testing is handled by the [RichText] widget. It also changes the hovering mouse cursor to `precise`.
+此示例展示了如何管理提供给 [InlineSpan] 对象的手势识别器的生命周期。它定义了一个 `BuzzingText` 组件，当用户长按以波浪绿色下划线标注的 "find the" 文本片段时，该组件使用 [HapticFeedback] 类使设备震动。命中测试由 [RichText] 组件处理。它还会将悬停时的鼠标光标改为 `precise`。
 
 ```dart
 class BuzzingText extends StatefulWidget {
@@ -155,39 +161,44 @@ class _BuzzingTextState extends State<BuzzingText> {
   }
 }
 ```
+
 {@end-tool}
 
 ### semanticsIdentifier
-A unique identifier for the semantics node for this [TextSpan].
 
-This is useful for cases where the text content of the [TextSpan] needs to be uniquely identified through the automation tools without having a dependency on the actual content of the text that can possibly be dynamic in nature.
+此 [TextSpan] 语义节点的唯一标识符。
+
+这在需要通过自动化工具唯一标识该 [TextSpan] 的文本内容、且不希望依赖可能具有动态性质的实际文本内容时非常有用。
 
 ### semanticsLabel
-An alternative semantics label for this [TextSpan].
 
-If present, the semantics of this span will contain this value instead of the actual text.
+此 [TextSpan] 的替代语义标签。
 
-This is useful for replacing abbreviations or shorthands with the full text value:
+如果存在此值，该文本片段的语义信息将使用此值而非实际文本。
+
+这对于用完整文本值替换缩写或简写形式很有用：
 
 ```dart
 const TextSpan(text: r'$$', semanticsLabel: 'Double dollars')
 ```
 
 ### spellOut
-Whether the assistive technologies should spell out this text character by character.
 
-If the text is 'hello world', setting this to true causes the assistive technologies, such as VoiceOver or TalkBack, to pronounce 'h-e-l-l-o-space-w-o-r-l-d' instead of complete words. This is useful for texts, such as passwords or verification codes.
+辅助技术是否应逐字符拼读此文本。
 
-If this span contains other text span children, they also inherit the property from this span unless explicitly set.
+如果文本为 "hello world"，将此属性设置为 true 会使 VoiceOver 或 TalkBack 等辅助技术朗读 "h-e-l-l-o-space-w-o-r-l-d"，而不是完整的单词。这对密码或验证码之类的文本很有用。
 
-If the property is not set, this text span inherits the spell out setting from its parent. If this text span does not have a parent or the parent does not have a spell out setting, this text span does not spell out the text by default.
+如果此文本片段包含其他子文本片段，除非子文本片段显式设置了此属性，否则它们也会继承此属性。
+
+如果未设置此属性，此文本片段会继承其父级的拼读设置。如果此文本片段没有父级，或父级没有拼读设置，则此文本片段默认不会逐字符拼读文本。
 
 ### text
-The text contained in this span.
 
-If both [text] and [children] are non-null, the text will precede the children.
+此文本片段中包含的文本。
 
-This getter does not include the contents of its children.
+如果 [text] 和 [children] 都非空，text 会排在 children 之前。
+
+此 getter 不包含其子项的内容。
 
 ## 实例方法
 
@@ -202,9 +213,9 @@ void build(
 ```
 
 override
-Apply the [style], [text], and [children] of this object to the given [ParagraphBuilder], from which a [Paragraph] can be obtained. [Paragraph] objects can be drawn on [Canvas] objects.
+将此对象的 [style]、[text] 和 [children] 应用到给定的 [ParagraphBuilder]，由此可获得一个 [Paragraph]。[Paragraph] 对象可以绘制到 [Canvas] 对象上。
 
-Rather than using this directly, it's simpler to use the [TextPainter] class to paint [TextSpan] objects onto [Canvas] objects.
+比起直接使用此方法，使用 [TextPainter] 类将 [TextSpan] 对象绘制到 [Canvas] 对象上更为简便。
 
 ### debugAssertIsValid
 
@@ -213,9 +224,9 @@ bool debugAssertIsValid()
 ```
 
 override
-In debug mode, throws an exception if the object is not in a valid configuration. Otherwise, returns true.
+在调试模式下，如果对象配置无效，则抛出异常；否则返回 true。
 
-This is intended to be used as follows:
+此方法的预期用法如下：
 
 ```dart
 assert(myTextSpan.debugAssertIsValid());
@@ -231,7 +242,7 @@ InlineSpan? getSpanForPositionVisitor(
 ```
 
 override
-Returns the text span that contains the given position in the text.
+返回文本中包含给定位置的文本片段。
 
 ### visitChildren
 
@@ -240,7 +251,6 @@ bool visitChildren(InlineSpanVisitor visitor)
 ```
 
 override
-Walks this [TextSpan] and its descendants in pre-order and calls [visitor] for each span that has text.
+按前序遍历此 [TextSpan] 及其后代，并对每个含有文本的片段调用 [visitor]。
 
-When `visitor` returns true, the walk will continue. When `visitor` returns false, then the walk will end.
-
+当 `visitor` 返回 true 时，遍历会继续；当 `visitor` 返回 false 时，遍历会结束。

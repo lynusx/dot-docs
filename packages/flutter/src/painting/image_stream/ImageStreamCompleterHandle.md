@@ -3,11 +3,11 @@ title: ImageStreamCompleterHandle
 slug: ImageStreamCompleterHandle-class
 ---
 
-An opaque handle that keeps an [ImageStreamCompleter] alive even if it has lost its last listener.
+一个不透明的句柄，即便某个 [ImageStreamCompleter] 失去了最后一个监听器，也能保持其存活。
 
-To create a handle, use [ImageStreamCompleter.keepAlive].
+要创建句柄，请使用 [ImageStreamCompleter.keepAlive]。
 
-Such handles are useful when an image cache needs to keep a completer alive but does not actually have a listener subscribed, or when a widget that displays an image needs to temporarily unsubscribe from the completer but may re-subscribe in the future, for example when the [TickerMode] changes.
+当图像缓存需要保持某个 completer 存活、但实际上并未订阅监听器时，或者当显示图像的组件需要临时取消订阅 completer、但未来可能重新订阅时（例如 [TickerMode] 发生变化时），这类句柄会很有用。
 
 ## 实例方法
 
@@ -17,7 +17,6 @@ Such handles are useful when an image cache needs to keep a completer alive but 
 void dispose()
 ```
 
-Call this method to signal the [ImageStreamCompleter] that it can now be disposed when its last listener drops.
+调用此方法，向 [ImageStreamCompleter] 表明：当它失去最后一个监听器时，现在可以将其销毁了。
 
-This method must only be called once per object.
-
+每个对象只能调用此方法一次。

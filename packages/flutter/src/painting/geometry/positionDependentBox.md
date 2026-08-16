@@ -14,21 +14,21 @@ Offset positionDependentBox({
 })
 ```
 
-Position a child box within a container box, either above or below a target point.
+在一个容器盒子内，将子盒子定位于目标点的上方或下方。
 
-The container's size is described by `size`.
+容器的尺寸由 `size` 描述。
 
-The target point is specified by `target`, as an offset from the top left of the container.
+目标点由 `target` 指定，作为相对于容器左上角的偏移量。
 
-The child box's size is given by `childSize`.
+子盒子的尺寸由 `childSize` 给出。
 
-The return value is the suggested distance from the top left of the container box to the top left of the child box.
+返回值是建议的偏移量，即从容器盒子左上角到子盒子左上角的建议距离。
 
-The suggested position will be above the target point if `preferBelow` is false, and below the target point if it is true, unless it wouldn't fit on the preferred side but would fit on the other side.
+如果 `preferBelow` 为 false，建议的位置将在目标点上方；如果为 true，则在目标点下方——除非该偏好方向放不下，而另一侧放得下。
 
-The suggested position will place the nearest side of the child to the target point `verticalOffset` from the target point (even if it cannot fit given that constraint).
+建议的位置会使子盒子距目标点最近的一侧与目标点相距 `verticalOffset`（即便在该约束下无法放下也是如此）。
 
-The suggested position will be at least `margin` away from the edge of the container. If possible, the child will be positioned so that its center is aligned with the target point. If the child cannot fit horizontally within the container given the margin, then the child will be centered in the container.
+建议的位置至少会与容器边缘保持 `margin` 的距离。如果可能，子盒子会被定位为其中心与目标点对齐；如果在给定 margin 的情况下子盒子无法在水平方向上容纳于容器内，则子盒子会在容器内居中显示。
 
-Used by [Tooltip] to position a tooltip relative to its parent.
-
+[Tooltip] 使用此函数来相对于其父组件定位提示框。
+</content>

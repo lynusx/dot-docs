@@ -3,9 +3,9 @@ title: AssetBundleImageKey
 slug: AssetBundleImageKey-class
 ---
 
-Key for the image obtained by an [AssetImage] or [ExactAssetImage].
+通过 [AssetImage] 或 [ExactAssetImage] 获取图片时使用的键。
 
-This is used to identify the precise resource in the [imageCache].
+用于在 [imageCache] 中精确标识该资源。
 
 ## 构造函数
 
@@ -19,18 +19,20 @@ const AssetBundleImageKey({
 })
 ```
 
-Creates the key for an [AssetImage] or [AssetBundleImageProvider].
+为 [AssetImage] 或 [AssetBundleImageProvider] 创建键。
 
 ## 实例属性
 
 ### bundle
-The bundle from which the image will be obtained.
 
-The image is obtained by calling [AssetBundle.load] on the given [bundle] using the key given by [name].
+获取该图片所使用的 bundle。
+
+该图片通过调用给定 [bundle] 的 [AssetBundle.load] 方法获取，使用的键由 [name] 指定。
 
 ### name
-The key to use to obtain the resource from the [bundle]. This is the argument passed to [AssetBundle.load].
+
+用于从 [bundle] 获取资源的键，即传递给 [AssetBundle.load] 的参数。
 
 ### scale
-The scale to place in the [ImageInfo] object of the image.
 
+该图片 [ImageInfo] 对象中使用的缩放比例。

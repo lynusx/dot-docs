@@ -7,7 +7,6 @@ slug: PaintImageCallback-typedef
 typedef PaintImageCallback = void Function(ImageSizeInfo info)
 ```
 
-Called when the framework is about to paint an [Image] to a [Canvas] with an [ImageSizeInfo] that contains the decoded size of the image as well as its output size.
+当框架即将把一个 [Image] 绘制到 [Canvas] 上时调用，参数为包含该图像解码尺寸及其输出尺寸的 [ImageSizeInfo]。
 
-See: [debugOnPaintImage].
-
+参阅：[debugOnPaintImage]。

@@ -3,7 +3,6 @@ title: ResizeImageKey
 slug: ResizeImageKey-class
 ---
 
-Key used internally by [ResizeImage].
+[ResizeImage] 内部使用的键。
 
-This is used to identify the precise resource in the [imageCache].
-
+用于在 [imageCache] 中精确标识对应的资源。

@@ -14,13 +14,12 @@ void paintBorder(
 })
 ```
 
-Paints a border around the given rectangle on the canvas.
+在画布上给定矩形的四周绘制边框。
 
-The four sides can be independently specified. They are painted in the order top, right, bottom, left. This is only notable if the widths of the borders and the size of the given rectangle are such that the border sides will overlap each other. No effort is made to optimize the rendering of uniform borders (where all the borders have the same configuration); to render a uniform border, consider using [Canvas.drawRect] directly.
+四条边可以独立指定，绘制顺序为上、右、下、左。仅当边框宽度和给定矩形的大小使得各边框边会相互重叠时，这一顺序才有意义。此函数不会对统一边框（即所有边配置相同的边框）的渲染做优化；若要渲染统一边框，请考虑直接使用 [Canvas.drawRect]。
 
-See also:
+另请参阅：
 
-- [paintImage], which paints an image in a rectangle on a canvas.
-- [Border], which uses this function to paint its border when the border is not uniform.
-- [BoxDecoration], which describes its border using the [Border] class.
-
+- [paintImage]，在画布上的矩形区域内绘制图像。
+- [Border]，当边框不统一时，它会使用此函数绘制边框。
+- [BoxDecoration]，使用 [Border] 类描述其边框。

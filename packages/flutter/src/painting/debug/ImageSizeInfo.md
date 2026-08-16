@@ -3,7 +3,7 @@ title: ImageSizeInfo
 slug: ImageSizeInfo-class
 ---
 
-Tracks the bytes used by a [dart:ui.Image] compared to the bytes needed to paint that image without scaling it.
+跟踪 [dart:ui.Image] 所占用的字节数，并将其与不做缩放绘制该图像所需的字节数进行比较。
 
 ## 构造函数
 
@@ -17,28 +17,33 @@ const ImageSizeInfo({
 })
 ```
 
-Creates an object to track the backing size of a [dart:ui.Image] compared to its display size on a [Canvas].
+创建一个对象，用于跟踪 [dart:ui.Image] 的底层尺寸，并将其与在 [Canvas] 上的显示尺寸进行比较。
 
-This class is used by the framework when it paints an image to a canvas to report to `dart:developer`'s [postEvent], as well as to the [debugOnPaintImage] callback if it is set.
+框架在将图像绘制到画布上时会使用此类，向 `dart:developer` 的 [postEvent] 报告信息；如果设置了 [debugOnPaintImage] 回调，也会用它向该回调报告信息。
 
 ## 实例属性
 
 ### decodedSizeInBytes
-no setter
-The number of bytes used by the image in memory.
+
+无设置器
+该图像在内存中占用的字节数。
 
 ### displaySize
-The size of the area the image will be rendered in.
+
+图像将被渲染的区域尺寸。
 
 ### displaySizeInBytes
-no setter
-The number of bytes needed to render the image without scaling it.
+
+无设置器
+不做缩放渲染该图像所需的字节数。
 
 ### imageSize
-The size the image has been decoded to.
+
+该图像已解码到的尺寸。
 
 ### source
-A unique identifier for this image, for example its asset path or network URL.
+
+此图像的唯一标识符，例如其资源路径或网络 URL。
 
 ## 实例方法
 
@@ -48,5 +53,4 @@ A unique identifier for this image, for example its asset path or network URL.
 Map<String, Object?> toJson()
 ```
 
-Returns a JSON encodable representation of this object.
-
+返回此对象的 JSON 可编码表示形式。

@@ -3,14 +3,14 @@ title: NotchedShape
 slug: NotchedShape-class
 ---
 
-A shape with a notch in its outline.
+一个轮廓带有缺口的形状。
 
-Typically used as the outline of a 'host' widget to make a notch that accommodates a 'guest' widget. e.g the [BottomAppBar] may have a notch to accommodate the [FloatingActionButton].
+通常用作"host"组件的轮廓，以形成容纳"guest"组件的缺口。例如 [BottomAppBar] 可能带有一个缺口来容纳 [FloatingActionButton]。
 
-See also:
+另请参阅：
 
-- [ShapeBorder], which defines a shaped border without a dynamic notch.
-- [AutomaticNotchedShape], an adapter from [ShapeBorder] to [NotchedShape].
+- [ShapeBorder]，定义没有动态缺口的形状边框。
+- [AutomaticNotchedShape]，从 [ShapeBorder] 到 [NotchedShape] 的适配器。
 
 ## 构造函数
 
@@ -20,7 +20,7 @@ See also:
 const NotchedShape()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类可以提供 const 构造函数，以便在 const 表达式中使用。
 
 ## 实例方法
 
@@ -30,9 +30,8 @@ Abstract const constructor. This constructor enables subclasses to provide const
 Path getOuterPath(Rect host, Rect? guest)
 ```
 
-Creates a [Path] that describes the outline of the shape.
+创建一个 [Path]，描述该形状的轮廓。
 
-The `host` is the bounding rectangle of the shape.
+`host` 是该形状的边界矩形。
 
-The `guest` is the bounding rectangle of the shape for which a notch will be made. It is null when there is no guest.
-
+`guest` 是将要形成缺口的形状的边界矩形。当没有 guest 时，此值为 null。

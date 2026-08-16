@@ -3,16 +3,16 @@ title: NetworkImage
 slug: NetworkImage-class
 ---
 
-Fetches the given URL from the network, associating it with the given scale.
+从网络获取给定 URL 对应的图片，并将其与给定的缩放比例关联。
 
-The image will be cached regardless of cache headers from the server.
+无论服务器返回的缓存请求头如何，该图片都会被缓存。
 
-Typically this class resolves to an image stream that ultimately produces [dart:ui.Image]s. On the Web platform, the [webHtmlElementStrategy] parameter can be used to make the image stream ultimately produce an [WebImageInfo] instead, which makes [Image.network] display the image as an HTML element in a platform view. The feature is by default turned off ([WebHtmlElementStrategy.never]). See [Image.network] for more explanation.
+通常，此类解析出的图片流最终会生成 [dart:ui.Image]。在 Web 平台上，可以使用 [webHtmlElementStrategy] 参数使该图片流最终改为生成 [WebImageInfo]，从而使 [Image.network] 将该图片作为平台视图中的 HTML 元素来显示。此功能默认处于关闭状态（[WebHtmlElementStrategy.never]）。更多说明请参阅 [Image.network]。
 
-See also:
+另请参阅：
 
-- [Image.network] for a shorthand of an [Image] widget backed by [NetworkImage].
-- The example at [ImageProvider], which shows a custom variant of this class that applies different logic for fetching the image.
+- [Image.network]，是由 [NetworkImage] 支持的 [Image] 组件的简写形式。
+- [ImageProvider] 中的示例，展示了此类的一个自定义变体，采用了不同的图片获取逻辑。
 
 ## 构造函数
 
@@ -27,35 +27,38 @@ const NetworkImage(
 })
 ```
 
-Creates an object that fetches the image at the given URL.
+创建一个对象，用于获取给定 URL 处的图片。
 
-The [scale] argument is the linear scale factor for drawing this image at its intended size. See [ImageInfo.scale] for more information.
+[scale] 参数是绘制此图片时用于达到预期尺寸的线性缩放因子。更多信息请参阅 [ImageInfo.scale]。
 
-The [webHtmlElementStrategy] option is by default [WebHtmlElementStrategy.never].
+[webHtmlElementStrategy] 选项的默认值为 [WebHtmlElementStrategy.never]。
 
 ## 实例属性
 
 ### headers
-no setter
-The HTTP headers that will be used with [HttpClient.get] to fetch image from network.
 
-When running Flutter on the web, headers are not used.
+no setter
+使用 [HttpClient.get] 从网络获取图片时所用的 HTTP 请求头。
+
+在 Web 平台上运行 Flutter 时，不会使用这些请求头。
 
 ### scale
+
 no setter
-The scale to place in the [ImageInfo] object of the image.
+该图片 [ImageInfo] 对象中使用的缩放比例。
 
 ### url
+
 no setter
-The URL from which the image will be fetched.
+用于获取该图片的 URL。
 
 ### webHtmlElementStrategy
+
 no setter
-On the Web platform, specifies when the image is loaded as a [WebImageInfo], which causes [Image.network] to display the image in an HTML element in a platform view.
+在 Web 平台上，指定何时将图片以 [WebImageInfo] 的形式加载，这会使 [Image.network] 将该图片显示在平台视图中的 HTML 元素里。
 
-See [Image.network] for more explanation.
+更多说明请参阅 [Image.network]。
 
-Defaults to [WebHtmlElementStrategy.never].
+默认值为 [WebHtmlElementStrategy.never]。
 
-Has no effect on other platforms, which always fetch bytes.
-
+在其他平台上不起作用，其他平台始终获取字节数据。

@@ -3,25 +3,26 @@ title: BoxShape
 slug: BoxShape-enum
 ---
 
-The shape to use when rendering a [Border] or [BoxDecoration].
+绘制 [Border] 或 [BoxDecoration] 时所使用的形状。
 
-Consider using [ShapeBorder] subclasses directly (with [ShapeDecoration]), instead of using [BoxShape] and [Border], if the shapes will need to be interpolated or animated. The [Border] class cannot interpolate between different shapes.
+如果需要在不同形状之间进行插值或做动画，建议直接使用 [ShapeBorder] 子类（配合 [ShapeDecoration]），而不要使用 [BoxShape] 和 [Border]。[Border] 类无法在不同形状之间进行插值。
 
 ## 枚举值
 
 ### rectangle
-An axis-aligned rectangle, optionally with rounded corners.
 
-The amount of corner rounding, if any, is determined by the border radius specified by classes such as [BoxDecoration] or [Border]. The rectangle's edges match those of the box in which it is painted.
+一个轴对齐的矩形，可选带圆角。
 
-See also:
+圆角的大小（如果有）由 [BoxDecoration] 或 [Border] 等类指定的边框半径决定。此矩形的边与绘制它的盒子的边相匹配。
 
-- [RoundedRectangleBorder], the equivalent [ShapeBorder].
+另请参阅：
+
+- [RoundedRectangleBorder]，与之等效的 [ShapeBorder]。
 
 ### circle
-A circle centered in the middle of the box into which the [Border] or [BoxDecoration] is painted. The diameter of the circle is the shortest dimension of the box, either the width or the height, such that the circle touches the edges of the box.
 
-See also:
+一个圆形，居中绘制在 [Border] 或 [BoxDecoration] 所在盒子的中央。圆形的直径取盒子的宽度和高度中较短的一个，使圆形恰好接触到盒子的边缘。
 
-- [CircleBorder], the equivalent [ShapeBorder].
+另请参阅：
 
+- [CircleBorder]，与之等效的 [ShapeBorder]。

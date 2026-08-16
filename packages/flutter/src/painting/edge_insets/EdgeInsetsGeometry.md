@@ -3,15 +3,15 @@ title: EdgeInsetsGeometry
 slug: EdgeInsetsGeometry-class
 ---
 
-Base class for [EdgeInsets] that allows for text-direction aware resolution.
+[EdgeInsets] 的基类，支持感知文本方向的解析。
 
-A property or argument of this type accepts classes created either with [ EdgeInsets.fromLTRB] and its variants, or [ EdgeInsetsDirectional.fromSTEB] and its variants.
+此类型的属性或参数，既可以接受使用 [EdgeInsets.fromLTRB] 及其变体创建的类，也可以接受使用 [EdgeInsetsDirectional.fromSTEB] 及其变体创建的类。
 
-To convert an [EdgeInsetsGeometry] object of indeterminate type into a [EdgeInsets] object, call the [resolve] method.
+若要将一个类型不确定的 [EdgeInsetsGeometry] 对象转换为 [EdgeInsets] 对象，调用 [resolve] 方法即可。
 
-See also:
+另请参阅：
 
-- [Padding], a widget that describes margins using [EdgeInsetsGeometry].
+- [Padding]，一个使用 [EdgeInsetsGeometry] 来描述边距的组件。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ See also:
 const EdgeInsetsGeometry()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ### all
 
@@ -29,7 +29,7 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const EdgeInsetsGeometry.all(double value)
 ```
 
-Creates insets where all the offsets are `value`.
+创建一个四周偏移量均为 `value` 的边距对象。
 
 ### directional
 
@@ -42,7 +42,7 @@ const EdgeInsetsGeometry.directional({
 })
 ```
 
-Creates [EdgeInsetsDirectional] with only the given values non-zero.
+创建一个仅指定值非零的 [EdgeInsetsDirectional]。
 
 ### fromLTRB
 
@@ -55,7 +55,7 @@ const EdgeInsetsGeometry.fromLTRB(
 )
 ```
 
-Creates [EdgeInsets] from offsets from the left, top, right, and bottom.
+根据左、上、右、下四个偏移量创建 [EdgeInsets]。
 
 ### fromSTEB
 
@@ -68,7 +68,7 @@ const EdgeInsetsGeometry.fromSTEB(
 )
 ```
 
-Creates [EdgeInsetsDirectional] from offsets from the start, top, end, and bottom.
+根据 start、top、end、bottom 四个偏移量创建 [EdgeInsetsDirectional]。
 
 ### fromViewPadding
 
@@ -79,9 +79,9 @@ EdgeInsetsGeometry.fromViewPadding(
 )
 ```
 
-Creates [EdgeInsets] that match the given view padding.
+创建与给定视图内边距相匹配的 [EdgeInsets]。
 
-If you need the current system padding or view insets in the context of a widget, consider using [MediaQuery.paddingOf] to obtain these values rather than using the value from a [FlutterView] directly, so that you get notified of changes.
+如果你需要在某个组件的上下文中获取当前的系统内边距或视图边距，建议使用 [MediaQuery.paddingOf] 来获取这些值，而不是直接使用 [FlutterView] 中的值，这样才能在数值发生变化时收到通知。
 
 ### only
 
@@ -94,7 +94,7 @@ const EdgeInsetsGeometry.only({
 })
 ```
 
-Creates [EdgeInsets] with only the given values non-zero.
+创建一个仅指定值非零的 [EdgeInsets]。
 
 ### symmetric
 
@@ -102,17 +102,19 @@ Creates [EdgeInsets] with only the given values non-zero.
 const EdgeInsetsGeometry.symmetric({double vertical, double horizontal})
 ```
 
-Creates [EdgeInsets] with symmetrical vertical and horizontal offsets.
+创建一个垂直方向和水平方向偏移量对称的 [EdgeInsets]。
 
 ## 静态属性
 
 ### infinity
-An [EdgeInsetsGeometry] with infinite offsets in each direction.
 
-Can be used as an infinite upper bound for [clamp].
+一个各方向偏移量均为无穷大的 [EdgeInsetsGeometry]。
+
+可用作 [clamp] 的无穷大上界。
 
 ### zero
-An [EdgeInsets] with zero offsets in each direction.
+
+一个各方向偏移量均为零的 [EdgeInsets]。
 
 ## 静态方法
 
@@ -126,35 +128,40 @@ EdgeInsetsGeometry? lerp(
 )
 ```
 
-Linearly interpolate between two [EdgeInsetsGeometry] objects.
+在两个 [EdgeInsetsGeometry] 对象之间进行线性插值。
 
-If either is null, this function interpolates from [EdgeInsets.zero], and the result is an object of the same type as the non-null argument.
+如果其中一个为 null，此函数将从 [EdgeInsets.zero] 开始插值，结果对象的类型与非空参数相同。
 
-If [lerp] is applied to two objects of the same type ([EdgeInsets] or [EdgeInsetsDirectional]), an object of that type will be returned (though this is not reflected in the type system). Otherwise, an object representing a combination of both is returned. That object can be turned into a concrete [EdgeInsets] using [resolve].
+如果对同一类型（[EdgeInsets] 或 [EdgeInsetsDirectional]）的两个对象应用 [lerp]，将返回该类型的对象（尽管类型系统中不会体现这一点）；否则，将返回一个表示两者组合的对象。该对象可以通过 [resolve] 转换为具体的 [EdgeInsets]。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### collapsedSize
+
 no setter
-The size that this [EdgeInsets] would occupy with an empty interior.
+此 [EdgeInsets] 在内部为空时所占据的尺寸。
 
 ### flipped
+
 no setter
-An [EdgeInsetsGeometry] with top and bottom, left and right, and start and end flipped.
+一个将 top 与 bottom、left 与 right、start 与 end 分别互换后的 [EdgeInsetsGeometry]。
 
 ### horizontal
+
 no setter
-The total offset in the horizontal direction.
+水平方向上的总偏移量。
 
 ### isNonNegative
+
 no setter
-Whether every dimension is non-negative.
+是否每个维度都是非负的。
 
 ### vertical
+
 no setter
-The total offset in the vertical direction.
+垂直方向上的总偏移量。
 
 ## 实例方法
 
@@ -164,11 +171,11 @@ The total offset in the vertical direction.
 EdgeInsetsGeometry add(EdgeInsetsGeometry other)
 ```
 
-Returns the sum of two [EdgeInsetsGeometry] objects.
+返回两个 [EdgeInsetsGeometry] 对象之和。
 
-If you know you are adding two [EdgeInsets] or two [EdgeInsetsDirectional] objects, consider using the `+` operator instead, which always returns an object of the same type as the operands, and is typed accordingly.
+如果你确定要相加的是两个 [EdgeInsets] 对象或两个 [EdgeInsetsDirectional] 对象，建议改用 `+` 运算符，它总是返回与操作数相同类型的对象，且类型标注也相应正确。
 
-If [add] is applied to two objects of the same type ([EdgeInsets] or [EdgeInsetsDirectional]), an object of that type will be returned (though this is not reflected in the type system). Otherwise, an object representing a combination of both is returned. That object can be turned into a concrete [EdgeInsets] using [resolve].
+如果对同一类型（[EdgeInsets] 或 [EdgeInsetsDirectional]）的两个对象应用 [add]，将返回该类型的对象（尽管类型系统中不会体现这一点）；否则，将返回一个表示两者组合的对象。该对象可以通过 [resolve] 转换为具体的 [EdgeInsets]。
 
 ### along
 
@@ -176,7 +183,7 @@ If [add] is applied to two objects of the same type ([EdgeInsets] or [EdgeInsets
 double along(Axis axis)
 ```
 
-The total offset in the given direction.
+给定方向上的总偏移量。
 
 ### clamp
 
@@ -187,7 +194,7 @@ EdgeInsetsGeometry clamp(
 )
 ```
 
-Returns a new [EdgeInsetsGeometry] object with all values greater than or equal to `min`, and less than or equal to `max`.
+返回一个新的 [EdgeInsetsGeometry] 对象，其所有值都大于或等于 `min`，且小于或等于 `max`。
 
 ### deflateSize
 
@@ -195,14 +202,14 @@ Returns a new [EdgeInsetsGeometry] object with all values greater than or equal 
 Size deflateSize(Size size)
 ```
 
-Returns a new size that is smaller than the given size by the amount of inset in the horizontal and vertical directions.
+返回一个新的尺寸，该尺寸比给定尺寸在水平方向和垂直方向上分别小对应方向的内缩量。
 
-If the argument is smaller than [collapsedSize], then the resulting size will have negative dimensions.
+如果参数小于 [collapsedSize]，则得到的尺寸将具有负的维度。
 
-See also:
+另请参阅：
 
-- [EdgeInsets.deflateRect], to deflate a [Rect] rather than a [Size]. (for [EdgeInsetsDirectional], requires first calling [resolve] to establish how the start and end map to the left or right).
-- [inflateSize], to inflate a [Size] rather than deflating it.
+- [EdgeInsets.deflateRect]，用于收缩 [Rect] 而非 [Size]（对于 [EdgeInsetsDirectional]，需要先调用 [resolve] 来确定 start 和 end 分别对应 left 还是 right）。
+- [inflateSize]，用于膨胀 [Size] 而非收缩它。
 
 ### inflateSize
 
@@ -210,12 +217,12 @@ See also:
 Size inflateSize(Size size)
 ```
 
-Returns a new size that is bigger than the given size by the amount of inset in the horizontal and vertical directions.
+返回一个新的尺寸，该尺寸比给定尺寸在水平方向和垂直方向上分别大对应方向的内缩量。
 
-See also:
+另请参阅：
 
-- [EdgeInsets.inflateRect], to inflate a [Rect] rather than a [Size] (for [EdgeInsetsDirectional], requires first calling [resolve] to establish how the start and end map to the left or right).
-- [deflateSize], to deflate a [Size] rather than inflating it.
+- [EdgeInsets.inflateRect]，用于膨胀 [Rect] 而非 [Size]（对于 [EdgeInsetsDirectional]，需要先调用 [resolve] 来确定 start 和 end 分别对应 left 还是 right）。
+- [deflateSize]，用于收缩 [Size] 而非膨胀它。
 
 ### resolve
 
@@ -223,12 +230,12 @@ See also:
 EdgeInsets resolve(TextDirection? direction)
 ```
 
-Convert this instance into an [EdgeInsets], which uses literal coordinates (i.e. the `left` coordinate being explicitly a distance from the left, and the `right` coordinate being explicitly a distance from the right).
+将此实例转换为使用字面坐标的 [EdgeInsets]（即 `left` 坐标明确表示距左侧的距离，`right` 坐标明确表示距右侧的距离）。
 
-See also:
+另请参阅：
 
-- [EdgeInsets], for which this is a no-op (returns itself).
-- [EdgeInsetsDirectional], which flips the horizontal direction based on the `direction` argument.
+- [EdgeInsets]，对它调用此方法是空操作（返回自身）。
+- [EdgeInsetsDirectional]，它会根据 `direction` 参数翻转水平方向。
 
 ### subtract
 
@@ -236,13 +243,13 @@ See also:
 EdgeInsetsGeometry subtract(EdgeInsetsGeometry other)
 ```
 
-Returns the difference between two [EdgeInsetsGeometry] objects.
+返回两个 [EdgeInsetsGeometry] 对象之差。
 
-If you know you are applying this to two [EdgeInsets] or two [EdgeInsetsDirectional] objects, consider using the binary infix `-` operator instead, which always returns an object of the same type as the operands, and is typed accordingly.
+如果你确定是对两个 [EdgeInsets] 对象或两个 [EdgeInsetsDirectional] 对象执行此操作，建议改用二元中缀 `-` 运算符，它总是返回与操作数相同类型的对象，且类型标注也相应正确。
 
-If [subtract] is applied to two objects of the same type ([EdgeInsets] or [EdgeInsetsDirectional]), an object of that type will be returned (though this is not reflected in the type system). Otherwise, an object representing a combination of both is returned. That object can be turned into a concrete [EdgeInsets] using [resolve].
+如果对同一类型（[EdgeInsets] 或 [EdgeInsetsDirectional]）的两个对象应用 [subtract]，将返回该类型的对象（尽管类型系统中不会体现这一点）；否则，将返回一个表示两者组合的对象。该对象可以通过 [resolve] 转换为具体的 [EdgeInsets]。
 
-This method returns the same result as [add] applied to the result of negating the argument (using the prefix unary `-` operator or multiplying the argument by -1.0 using the `*` operator).
+此方法返回的结果，与对参数取负（使用一元前缀 `-` 运算符或用 `*` 运算符将参数乘以 -1.0）后再应用 [add] 的结果相同。
 
 ## 操作符
 
@@ -252,11 +259,11 @@ This method returns the same result as [add] applied to the result of negating t
 EdgeInsetsGeometry operator %(double other)
 ```
 
-Computes the remainder in each dimension by the given factor.
+计算每个维度按给定因子取余后的结果。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数相同类型的对象。
 
-This operator may have unexpected results when applied to a mixture of [EdgeInsets] and [EdgeInsetsDirectional] objects.
+对 [EdgeInsets] 和 [EdgeInsetsDirectional] 混合使用此运算符时，可能会得到意料之外的结果。
 
 ### *
 
@@ -264,9 +271,9 @@ This operator may have unexpected results when applied to a mixture of [EdgeInse
 EdgeInsetsGeometry operator *(double other)
 ```
 
-Scales the [EdgeInsetsGeometry] object in each dimension by the given factor.
+将 [EdgeInsetsGeometry] 对象的每个维度按给定因子缩放。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数相同类型的对象。
 
 ### -
 
@@ -274,11 +281,11 @@ This operator returns an object of the same type as the operand.
 EdgeInsetsGeometry operator -()
 ```
 
-Returns the [EdgeInsetsGeometry] object with each dimension negated.
+返回每个维度均取负值后的 [EdgeInsetsGeometry] 对象。
 
-This is the same as multiplying the object by -1.0.
+这等同于将该对象乘以 -1.0。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数相同类型的对象。
 
 ### /
 
@@ -286,9 +293,9 @@ This operator returns an object of the same type as the operand.
 EdgeInsetsGeometry operator /(double other)
 ```
 
-Divides the [EdgeInsetsGeometry] object in each dimension by the given factor.
+将 [EdgeInsetsGeometry] 对象的每个维度按给定因子相除。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数相同类型的对象。
 
 ### ~/
 
@@ -296,9 +303,9 @@ This operator returns an object of the same type as the operand.
 EdgeInsetsGeometry operator ~/(double other)
 ```
 
-Integer divides the [EdgeInsetsGeometry] object in each dimension by the given factor.
+将 [EdgeInsetsGeometry] 对象的每个维度按给定因子做整除。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数相同类型的对象。
 
-This operator may have unexpected results when applied to a mixture of [EdgeInsets] and [EdgeInsetsDirectional] objects.
-
+对 [EdgeInsets] 和 [EdgeInsetsDirectional] 混合使用此运算符时，可能会得到意料之外的结果。
+</content>

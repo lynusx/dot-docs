@@ -3,9 +3,10 @@ title: ContinuousRectangleBorder
 slug: ContinuousRectangleBorder-class
 ---
 
-A rectangular border with smooth continuous transitions between the straight sides and the rounded corners.
+一种矩形边框，其直边与圆角之间以平滑连续的方式过渡。
 
 {@tool snippet}
+
 ```dart
 Widget build(BuildContext context) {
   return Material(
@@ -15,11 +16,12 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RoundedRectangleBorder] Which creates rectangles with rounded corners, however its straight sides change into a rounded corner with a circular radius in a step function instead of gradually like the [ContinuousRectangleBorder].
+- [RoundedRectangleBorder]，同样创建带圆角的矩形，但它的直边是以阶跃函数（step function）的方式突变为圆形半径的圆角，而不像 [ContinuousRectangleBorder] 那样逐渐过渡。
 
 ## 构造函数
 
@@ -32,12 +34,12 @@ const ContinuousRectangleBorder({
 })
 ```
 
-Creates a [ContinuousRectangleBorder].
+创建一个 [ContinuousRectangleBorder]。
 
 ## 实例属性
 
 ### borderRadius
-The radius for each corner.
 
-Negative radius values are clamped to 0.0 by [getInnerPath] and [getOuterPath].
+每个角的半径。
 
+负的半径值会被 [getInnerPath] 和 [getOuterPath] 限制为 0.0。

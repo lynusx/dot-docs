@@ -3,7 +3,7 @@ title: NetworkImageLoadException
 slug: NetworkImageLoadException-class
 ---
 
-The exception thrown when the HTTP request to load a network image fails.
+加载网络图片的 HTTP 请求失败时抛出的异常。
 
 ## 构造函数
 
@@ -13,13 +13,14 @@ The exception thrown when the HTTP request to load a network image fails.
 NetworkImageLoadException({required int statusCode, required Uri uri})
 ```
 
-Creates a [NetworkImageLoadException] with the specified http [statusCode] and [uri].
+创建一个 [NetworkImageLoadException]，包含指定的 HTTP [statusCode] 和 [uri]。
 
 ## 实例属性
 
 ### statusCode
-The HTTP status code from the server.
+
+服务器返回的 HTTP 状态码。
 
 ### uri
-Resolved URL of the requested image.
 
+所请求图片的已解析 URL。

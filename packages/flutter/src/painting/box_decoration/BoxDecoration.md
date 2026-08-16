@@ -3,21 +3,21 @@ title: BoxDecoration
 slug: BoxDecoration-class
 ---
 
-An immutable description of how to paint a box.
+一个不可变的描述，说明如何绘制一个盒子。
 
-The [BoxDecoration] class provides a variety of ways to draw a box.
+[BoxDecoration] 类提供了多种绘制盒子的方式。
 
-The box has a [border], a body, and may cast a [boxShadow].
+盒子拥有一个 [border]（边框）、一个主体，还可能投射 [boxShadow]（阴影）。
 
-The [shape] of the box can be [BoxShape.circle] or [BoxShape.rectangle]. If it is [BoxShape.rectangle], then the [borderRadius] property can be used to make it a rounded rectangle ([RRect]).
+盒子的 [shape] 可以是 [BoxShape.circle] 或 [BoxShape.rectangle]。如果是 [BoxShape.rectangle]，则可以使用 [borderRadius] 属性使其成为圆角矩形（[RRect]）。
 
-The body of the box is painted in layers. The bottom-most layer is the [color], which fills the box. Above that is the [gradient], which also fills the box. Finally there is the [image], the precise alignment of which is controlled by the [DecorationImage] class.
+盒子的主体按图层绘制。最底层是 [color]，填充整个盒子；其上是 [gradient]（渐变），同样填充整个盒子；最后是 [image]，其精确对齐方式由 [DecorationImage] 类控制。
 
-The [border] paints over the body; the [boxShadow], naturally, paints below it.
+[border] 绘制在主体之上；[boxShadow] 则自然绘制在主体之下。
 
 {@tool snippet}
 
-The following applies a [BoxDecoration] to a [Container] widget to draw an [image] of an owl with a thick black [border] and rounded corners.
+以下示例将 [BoxDecoration] 应用于一个 [Container] 组件，绘制一张猫头鹰的 [image]，并带有粗黑 [border] 和圆角。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/box_decoration.png)
 
@@ -36,18 +36,19 @@ Container(
   ),
 )
 ```
+
 {@end-tool}
 
 {@template flutter.painting.BoxDecoration.clip}
-The [shape] or the [borderRadius] won't clip the children of the decorated [Container]. If the clip is required, insert a clip widget (e.g., [ClipRect], [ClipRRect], [ClipPath]) as the child of the [Container]. Be aware that clipping may be costly in terms of performance.
+[shape] 或 [borderRadius] 不会裁剪被装饰的 [Container] 的子组件。如果需要裁剪，请在 [Container] 的子组件位置插入一个裁剪组件（例如 [ClipRect]、[ClipRRect]、[ClipPath]）。请注意，裁剪在性能方面可能开销较大。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [DecoratedBox] and [Container], widgets that can be configured with [BoxDecoration] objects.
-- [DecoratedSliver], a widget that can be configured with a [BoxDecoration] that is converted to render with slivers.
-- [CustomPaint], a widget that lets you draw arbitrary graphics.
-- [Decoration], the base class which lets you define other decorations.
+- [DecoratedBox] 和 [Container]，可通过 [BoxDecoration] 对象进行配置的组件。
+- [DecoratedSliver]，一个可通过 [BoxDecoration] 配置、并转换为以 sliver 方式渲染的组件。
+- [CustomPaint]，一个允许你绘制任意图形的组件。
+- [Decoration]，让你可以定义其他装饰的基类。
 
 ## 构造函数
 
@@ -66,15 +67,15 @@ const BoxDecoration({
 })
 ```
 
-Creates a box decoration.
+创建一个盒子装饰（box decoration）。
 
-- If [color] is null, this decoration does not paint a background color.
-- If [image] is null, this decoration does not paint a background image.
-- If [border] is null, this decoration does not paint a border.
-- If [borderRadius] is null, this decoration uses more efficient background painting commands. The [borderRadius] argument must be null if [shape] is [BoxShape.circle].
-- If [boxShadow] is null, this decoration does not paint a shadow.
-- If [gradient] is null, this decoration does not paint gradients.
-- If [backgroundBlendMode] is null, this decoration paints with [BlendMode.srcOver]
+- 如果 [color] 为 null，此装饰不绘制背景色。
+- 如果 [image] 为 null，此装饰不绘制背景图片。
+- 如果 [border] 为 null，此装饰不绘制边框。
+- 如果 [borderRadius] 为 null，此装饰会使用效率更高的背景绘制命令。若 [shape] 为 [BoxShape.circle]，则 [borderRadius] 参数必须为 null。
+- 如果 [boxShadow] 为 null，此装饰不绘制阴影。
+- 如果 [gradient] 为 null，此装饰不绘制渐变。
+- 如果 [backgroundBlendMode] 为 null，此装饰使用 [BlendMode.srcOver] 进行绘制。
 
 ## 静态方法
 
@@ -84,83 +85,91 @@ Creates a box decoration.
 BoxDecoration? lerp(BoxDecoration? a, BoxDecoration? b, double t)
 ```
 
-Linearly interpolate between two box decorations.
+在两个盒子装饰之间进行线性插值。
 
-Interpolates each parameter of the box decoration separately.
+对盒子装饰的每个参数分别进行插值。
 
-The [shape] is not interpolated. To interpolate the shape, consider using a [ShapeDecoration] with different border shapes.
+[shape] 不参与插值。如需在形状之间进行插值，可考虑使用带有不同边框形状的 [ShapeDecoration]。
 
-If both values are null, this returns null. Otherwise, it returns a non-null value. If one of the values is null, then the result is obtained by applying [scale] to the other value. If neither value is null and `t == 0.0`, then `a` is returned unmodified; if `t == 1.0` then `b` is returned unmodified. Otherwise, the values are computed by interpolating the properties appropriately.
+如果两个值都为 null，则返回 null；否则返回一个非空值。如果其中一个值为 null，则通过对另一个值应用 [scale] 得到结果。如果两个值都非空且 `t == 0.0`，则原样返回 `a`；如果 `t == 1.0`，则原样返回 `b`。否则，通过对各属性分别进行适当的插值来计算结果。
 
 {@macro dart.ui.shadow.lerp}
 
-See also:
+另请参阅：
 
-- [Decoration.lerp], which can interpolate between any two types of [Decoration]s, not just [BoxDecoration]s.
-- [lerpFrom] and [lerpTo], which are used to implement [Decoration.lerp] and which use [BoxDecoration.lerp] when interpolating two [BoxDecoration]s or a [BoxDecoration] to or from null.
+- [Decoration.lerp]，可在任意两种类型的 [Decoration] 之间进行插值，不限于 [BoxDecoration]。
+- [lerpFrom] 和 [lerpTo]，用于实现 [Decoration.lerp]；在两个 [BoxDecoration] 之间，或在一个 [BoxDecoration] 与 null 之间进行插值时，会用到 [BoxDecoration.lerp]。
 
 ## 实例属性
 
 ### backgroundBlendMode
-The blend mode applied to the [color] or [gradient] background of the box.
 
-If no [backgroundBlendMode] is provided then the default painting blend mode is used.
+应用于盒子背景 [color] 或 [gradient] 的混合模式。
 
-If no [color] or [gradient] is provided then the blend mode has no impact.
+如果未提供 [backgroundBlendMode]，则使用默认的绘制混合模式。
+
+如果未提供 [color] 或 [gradient]，则混合模式不产生任何影响。
 
 ### border
-A border to draw above the background [color], [gradient], or [image].
 
-Follows the [shape] and [borderRadius].
+在背景 [color]、[gradient] 或 [image] 之上绘制的边框。
 
-Use [Border] objects to describe borders that do not depend on the reading direction.
+遵循 [shape] 和 [borderRadius]。
 
-Use [BoxBorder] objects to describe borders that should flip their left and right edges based on whether the text is being read left-to-right or right-to-left.
+使用 [Border] 对象来描述不依赖阅读方向的边框。
+
+使用 [BoxBorder] 对象来描述会根据文本是从左到右还是从右到左阅读，而翻转左右两边的边框。
 
 ### borderRadius
-If non-null, the corners of this box are rounded by this [BorderRadius].
 
-Applies only to boxes with rectangular shapes; ignored if [shape] is not [BoxShape.rectangle].
+如果非空，此盒子的圆角将由此 [BorderRadius] 决定。
+
+仅适用于矩形形状的盒子；如果 [shape] 不是 [BoxShape.rectangle]，此属性会被忽略。
 
 {@macro flutter.painting.BoxDecoration.clip}
 
 ### boxShadow
-A list of shadows cast by this box behind the box.
 
-The shadow follows the [shape] of the box.
+此盒子在其身后投射的一组阴影。
 
-See also:
+阴影遵循盒子的 [shape]。
 
-- [kElevationToShadow], for some predefined shadows used in Material Design.
-- [PhysicalModel], a widget for showing shadows.
+另请参阅：
+
+- [kElevationToShadow]，Material Design 中一些预定义的阴影。
+- [PhysicalModel]，一个用于显示阴影的组件。
 
 ### color
-The color to fill in the background of the box.
 
-The color is filled into the [shape] of the box (e.g., either a rectangle, potentially with a [borderRadius], or a circle).
+用于填充盒子背景的颜色。
 
-This is ignored if [gradient] is non-null.
+该颜色会填充到盒子的 [shape] 中（例如矩形，可能带有 [borderRadius]，或者圆形）。
 
-The [color] is drawn under the [image].
+如果 [gradient] 非空，此属性会被忽略。
+
+[color] 绘制在 [image] 之下。
 
 ### gradient
-A gradient to use when filling the box.
 
-If this is specified, [color] has no effect.
+填充盒子时使用的渐变。
 
-The [gradient] is drawn under the [image].
+如果指定了此属性，[color] 不产生任何效果。
+
+[gradient] 绘制在 [image] 之下。
 
 ### image
-An image to paint above the background [color] or [gradient].
 
-If [shape] is [BoxShape.circle] then the image is clipped to the circle's boundary; if [borderRadius] is non-null then the image is clipped to the given radii.
+在背景 [color] 或 [gradient] 之上绘制的图片。
+
+如果 [shape] 为 [BoxShape.circle]，则图片会被裁剪至圆形边界内；如果 [borderRadius] 非空，则图片会按给定的圆角半径被裁剪。
 
 ### shape
-The shape to fill the background [color], [gradient], and [image] into and to cast as the [boxShadow].
 
-If this is [BoxShape.circle] then [borderRadius] is ignored.
+用于填充背景 [color]、[gradient] 和 [image]，以及投射 [boxShadow] 的形状。
 
-The [shape] cannot be interpolated; animating between two [BoxDecoration]s with different [shape]s will result in a discontinuity in the rendering. To interpolate between two shapes, consider using [ShapeDecoration] and different [ShapeBorder]s; in particular, [CircleBorder] instead of [BoxShape.circle] and [RoundedRectangleBorder] instead of [BoxShape.rectangle].
+如果此属性为 [BoxShape.circle]，则 [borderRadius] 会被忽略。
+
+[shape] 无法参与插值；在两个 [shape] 不同的 [BoxDecoration] 之间做动画，会导致渲染出现不连续的跳变。如需在两种形状之间进行插值，可考虑使用 [ShapeDecoration] 及不同的 [ShapeBorder]——具体来说，用 [CircleBorder] 代替 [BoxShape.circle]，用 [RoundedRectangleBorder] 代替 [BoxShape.rectangle]。
 
 {@macro flutter.painting.BoxDecoration.clip}
 
@@ -181,7 +190,7 @@ BoxDecoration copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并用给定的新值替换指定字段。
 
 ### scale
 
@@ -189,5 +198,4 @@ Creates a copy of this object but with the given fields replaced with the new va
 BoxDecoration scale(double factor)
 ```
 
-Returns a new box decoration that is scaled by the given factor.
-
+返回一个按给定系数缩放后的新盒子装饰。

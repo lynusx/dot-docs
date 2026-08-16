@@ -3,7 +3,7 @@ title: OutlinedBorder
 slug: OutlinedBorder-class
 ---
 
-A ShapeBorder that draws an outline with the width and color specified by [side].
+一个 ShapeBorder，按 [side] 指定的宽度和颜色绘制轮廓线。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ A ShapeBorder that draws an outline with the width and color specified by [side]
 const OutlinedBorder({BorderSide side = BorderSide.none})
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 静态方法
 
@@ -23,18 +23,19 @@ Abstract const constructor. This constructor enables subclasses to provide const
 OutlinedBorder? lerp(OutlinedBorder? a, OutlinedBorder? b, double t)
 ```
 
-Linearly interpolates between two [OutlinedBorder]s.
+在两个 [OutlinedBorder] 之间进行线性插值。
 
-This first tries the forward interpolation, by calling `b.lerpFrom(a, t)` and then `a.lerpTo(b, t)`. If both return null, this tries the same interpolation on the reversed timeline, by calling `b.lerpTo(a, 1.0 - t)` and then `a.lerpFrom(b, 1.0 - t)`. If all of these methods return null, this returns `a` before `t=0.5` and `b` after `t=0.5`.
+此方法首先尝试正向插值，依次调用 `b.lerpFrom(a, t)` 和 `a.lerpTo(b, t)`。若两者均返回 null，则在反转时间轴上尝试同样的插值，依次调用 `b.lerpTo(a, 1.0 - t)` 和 `a.lerpFrom(b, 1.0 - t)`。若以上方法均返回 null，则在 `t=0.5` 之前返回 `a`，之后返回 `b`。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### side
-The border outline's color and weight.
 
-If [side] is [BorderSide.none], which is the default, an outline is not drawn. Otherwise the outline is centered over the shape's boundary.
+边框轮廓线的颜色和粗细。
+
+若 [side] 为默认值 [BorderSide.none]，则不绘制轮廓线；否则轮廓线会以形状边界为中心绘制。
 
 ## 实例方法
 
@@ -44,5 +45,4 @@ If [side] is [BorderSide.none], which is the default, an outline is not drawn. O
 OutlinedBorder copyWith({BorderSide? side})
 ```
 
-Returns a copy of this OutlinedBorder that draws its outline with the specified [side], if [side] is non-null.
-
+若 [side] 非 null，则返回此 OutlinedBorder 的一个副本，其轮廓线将按指定的 [side] 绘制。

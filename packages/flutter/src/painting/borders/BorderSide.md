@@ -3,14 +3,14 @@ title: BorderSide
 slug: BorderSide-class
 ---
 
-A side of a border of a box.
+盒子边框的一条边。
 
-A [Border] consists of four [BorderSide] objects: [Border.top], [Border.left], [Border.right], and [Border.bottom].
+一个 [Border] 由四个 [BorderSide] 对象组成：[Border.top]、[Border.left]、[Border.right] 和 [Border.bottom]。
 
-Setting [BorderSide.width] to 0.0 will result in hairline rendering; see [BorderSide.width] for a more involved explanation.
+将 [BorderSide.width] 设为 0.0 会呈现为发丝线；更详细的说明参见 [BorderSide.width]。
 
 {@tool snippet}
-This sample shows how [BorderSide] objects can be used in a [Container], via a [BoxDecoration] and a [Border], to decorate some [Text]. In this example, the text has a thick bar above it that is light blue, and a thick bar below it that is a darker shade of blue.
+此示例展示了如何通过 [BoxDecoration] 和 [Border]，在 [Container] 中使用 [BorderSide] 对象来装饰 [Text]。在此例中，文本上方有一条浅蓝色的粗条，下方有一条深蓝色的粗条。
 
 ```dart
 Container(
@@ -24,13 +24,14 @@ Container(
   child: const Text('Flutter in the sky', textAlign: TextAlign.center),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Border], which uses [BorderSide] objects to represent its sides.
-- [BoxDecoration], which optionally takes a [Border] object.
-- [TableBorder], which is similar to [Border] but has two more sides ([TableBorder.horizontalInside] and [TableBorder.verticalInside]), both of which are also [BorderSide] objects.
+- [Border]，它使用 [BorderSide] 对象表示各条边。
+- [BoxDecoration]，它可选地接受一个 [Border] 对象。
+- [TableBorder]，与 [Border] 类似，但多了两条边（[TableBorder.horizontalInside] 和 [TableBorder.verticalInside]），两者同样是 [BorderSide] 对象。
 
 ## 构造函数
 
@@ -45,31 +46,35 @@ const BorderSide({
 })
 ```
 
-Creates the side of a border.
+创建一条边框边。
 
-By default, the border is 1.0 logical pixels wide and solid black.
+默认情况下，边框宽度为 1.0 逻辑像素，样式为纯黑实线。
 
 ## 静态属性
 
 ### none
-A hairline black border that is not rendered.
+
+一条不会被渲染的黑色发丝线边框。
 
 ### strokeAlignCenter
-The border is drawn on the center of the border path, with half of the [BorderSide.width] on the inside, and the other half on the outside of the path.
 
-This is a constant for use with [strokeAlign].
+边框绘制在边框路径的中心，[BorderSide.width] 的一半在路径内侧，另一半在路径外侧。
+
+这是一个用于 [strokeAlign] 的常量。
 
 ### strokeAlignInside
-The border is drawn fully inside of the border path.
 
-This is a constant for use with [strokeAlign].
+边框完全绘制在边框路径内侧。
 
-This is the default value for [strokeAlign].
+这是一个用于 [strokeAlign] 的常量。
+
+这是 [strokeAlign] 的默认值。
 
 ### strokeAlignOutside
-The border is drawn on the outside of the border path.
 
-This is a constant for use with [strokeAlign].
+边框绘制在边框路径外侧。
+
+这是一个用于 [strokeAlign] 的常量。
 
 ## 静态方法
 
@@ -79,9 +84,9 @@ This is a constant for use with [strokeAlign].
 bool canMerge(BorderSide a, BorderSide b)
 ```
 
-Whether the two given [BorderSide]s can be merged using [BorderSide.merge].
+判断给定的两个 [BorderSide] 是否可以用 [BorderSide.merge] 合并。
 
-Two sides can be merged if one or both are zero-width with [BorderStyle.none], or if they both have the same color and style.
+如果两条边中有一条或两条的宽度为零且样式为 [BorderStyle.none]，或者两条边的颜色和样式均相同，则可以合并。
 
 ### lerp
 
@@ -89,7 +94,7 @@ Two sides can be merged if one or both are zero-width with [BorderStyle.none], o
 BorderSide lerp(BorderSide a, BorderSide b, double t)
 ```
 
-Linearly interpolate between two border sides.
+在两条边框边之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -99,64 +104,72 @@ Linearly interpolate between two border sides.
 BorderSide merge(BorderSide a, BorderSide b)
 ```
 
-Creates a [BorderSide] that represents the addition of the two given [BorderSide]s.
+创建一个 [BorderSide]，表示给定两个 [BorderSide] 相加的结果。
 
-It is only valid to call this if [canMerge] returns true for the two sides.
+仅当 [canMerge] 对这两条边返回 true 时，调用此方法才有效。
 
-If one of the sides is zero-width with [BorderStyle.none], then the other side is return as-is. If both of the sides are zero-width with [BorderStyle.none], then [BorderSide.none] is returned.
+如果其中一条边的宽度为零且样式为 [BorderStyle.none]，则按原样返回另一条边。如果两条边的宽度均为零且样式均为 [BorderStyle.none]，则返回 [BorderSide.none]。
 
 ## 实例属性
 
 ### color
-The color of this side of the border.
+
+此边框边的颜色。
 
 ### strokeAlign
-The relative position of the stroke on a [BorderSide] in an [OutlinedBorder] or [Border].
 
-Values typically range from -1.0 ([strokeAlignInside], inside border, default) to 1.0 ([strokeAlignOutside], outside border), without any bound constraints (e.g., a value of -2.0 is not typical, but allowed). A value of 0 ([strokeAlignCenter]) will center the border on the edge of the widget.
+[OutlinedBorder] 或 [Border] 中，描边相对于 [BorderSide] 的位置。
 
-When set to [strokeAlignInside], the stroke is drawn completely inside the widget. For [strokeAlignCenter] and [strokeAlignOutside], a property such as [Container.clipBehavior] can be used in an outside widget to clip it. If [Container.decoration] has a border, the container may incorporate [width] as additional padding:
-- [strokeAlignInside] provides padding with full [width].
-- [strokeAlignCenter] provides padding with half [width].
-- [strokeAlignOutside] provides zero padding, as stroke is drawn entirely outside.
+取值通常介于 -1.0（[strokeAlignInside]，内侧边框，默认值）到 1.0（[strokeAlignOutside]，外侧边框）之间，且没有边界限制（例如 -2.0 这样的值虽不常见，但也是允许的）。值为 0（[strokeAlignCenter]）时，边框会居中绘制在组件边缘上。
 
-This property is not honored by [toPaint] (because the [Paint] object cannot represent it); it is intended that classes that use [BorderSide] objects implement this property when painting borders by suitably inflating or deflating their regions.
+设为 [strokeAlignInside] 时，描边完全绘制在组件内部。对于 [strokeAlignCenter] 和 [strokeAlignOutside]，可以在外层组件中使用类似 [Container.clipBehavior] 的属性对其进行裁剪。如果 [Container.decoration] 带有边框，容器可能会将 [width] 计入额外的内边距：
+
+- [strokeAlignInside] 提供完整 [width] 大小的内边距。
+- [strokeAlignCenter] 提供半个 [width] 大小的内边距。
+- [strokeAlignOutside] 提供零内边距，因为描边完全绘制在外侧。
+
+[toPaint] 不会遵循此属性（因为 [Paint] 对象无法表示它）；使用 [BorderSide] 对象的类在绘制边框时，应通过适当地扩大或缩小其区域来自行实现此属性的效果。
 
 {@tool dartpad}
-This example shows an animation of how [strokeAlign] affects the drawing when applied to borders of various shapes.
+此示例展示了 [strokeAlign] 应用于各种形状的边框时如何影响绘制效果的动画。
 
 ** See code in examples/api/lib/painting/borders/border_side.stroke_align.0.dart **
 {@end-tool}
 
 ### strokeInset
-no setter
-Get the amount of the stroke width that lies inside of the [BorderSide].
 
-For example, this will return the [width] for a [strokeAlign] of -1, half the [width] for a [strokeAlign] of 0, and 0 for a [strokeAlign] of 1.
+无 setter
+获取位于 [BorderSide] 内侧的描边宽度大小。
+
+例如，当 [strokeAlign] 为 -1 时返回 [width]，为 0 时返回 [width] 的一半，为 1 时返回 0。
 
 ### strokeOffset
-no setter
-The offset of the stroke, taking into account the stroke alignment.
 
-For example, this will return the negative [width] of the stroke for a [strokeAlign] of -1, 0 for a [strokeAlign] of 0, and the [width] for a [strokeAlign] of -1.
+无 setter
+描边的偏移量，已考虑描边对齐方式。
+
+例如，当 [strokeAlign] 为 -1 时返回描边 [width] 的负值，为 0 时返回 0，为 -1 时返回 [width]（原文如此）。
 
 ### strokeOutset
-no setter
-Get the amount of the stroke width that lies outside of the [BorderSide].
 
-For example, this will return 0 for a [strokeAlign] of -1, half the [width] for a [strokeAlign] of 0, and the [width] for a [strokeAlign] of 1.
+无 setter
+获取位于 [BorderSide] 外侧的描边宽度大小。
+
+例如，当 [strokeAlign] 为 -1 时返回 0，为 0 时返回 [width] 的一半，为 1 时返回 [width]。
 
 ### style
-The style of this side of the border.
 
-To omit a side, set [style] to [BorderStyle.none]. This skips painting the border, but the border still has a [width].
+此边框边的样式。
+
+要省略某条边，请将 [style] 设为 [BorderStyle.none]。这样会跳过该边框的绘制，但该边框仍具有 [width]。
 
 ### width
-The width of this side of the border, in logical pixels.
 
-Setting width to 0.0 will result in a hairline border. This means that the border will have the width of one physical pixel. Hairline rendering takes shortcuts when the path overlaps a pixel more than once. This means that it will render faster than otherwise, but it might double-hit pixels, giving it a slightly darker/lighter result.
+此边框边的宽度，单位为逻辑像素。
 
-To omit the border entirely, set the [style] to [BorderStyle.none].
+将宽度设为 0.0 会呈现为发丝线边框，即边框宽度为一个物理像素。发丝线渲染在路径与像素发生多次重叠时会走捷径，因此渲染速度更快，但可能会重复命中像素，导致结果略深或略浅。
+
+要完全省略边框，请将 [style] 设为 [BorderStyle.none]。
 
 ## 实例方法
 
@@ -171,7 +184,7 @@ BorderSide copyWith({
 })
 ```
 
-Creates a copy of this border but with the given fields replaced with the new values.
+创建此边框的副本，并用给定的值替换相应字段。
 
 ### scale
 
@@ -179,13 +192,13 @@ Creates a copy of this border but with the given fields replaced with the new va
 BorderSide scale(double t)
 ```
 
-Creates a copy of this border side description but with the width scaled by the factor `t`.
+创建此边框边描述的副本，并按因子 `t` 缩放宽度。
 
-The `t` argument represents the multiplicand, or the position on the timeline for an interpolation from nothing to `this`, with 0.0 meaning that the object returned should be the nil variant of this object, 1.0 meaning that no change should be applied, returning `this` (or something equivalent to `this`), and other values meaning that the object should be multiplied by `t`. Negative values are treated like zero.
+`t` 参数表示乘数，即从"无"到 `this` 插值过程中的时间轴位置：0.0 表示返回的对象应为此对象的空变体，1.0 表示不做任何改变、返回 `this`（或与 `this` 等价的对象），其他值则表示应将该对象乘以 `t`。负值按零处理。
 
-Since a zero width is normally painted as a hairline width rather than no border at all, the zero factor is special-cased to instead change the style to [BorderStyle.none].
+由于宽度为零的边框通常会渲染成发丝线，而不是完全没有边框，因此因子为零的情况会被特殊处理，改为将样式设为 [BorderStyle.none]。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
 ### toPaint
 
@@ -193,9 +206,8 @@ Values for `t` are usually obtained from an [Animation<double>], such as an [Ani
 Paint toPaint()
 ```
 
-Create a [Paint] object that, if used to stroke a line, will draw the line in this border's style.
+创建一个 [Paint] 对象，若用它来为一条线描边，将按此边框的样式绘制该线条。
 
-The [strokeAlign] property is not reflected in the [Paint]; consumers must implement that directly by inflating or deflating their region appropriately.
+[strokeAlign] 属性不会体现在 [Paint] 中；使用方必须通过适当地扩大或缩小其区域来自行实现该效果。
 
-Not all borders use this method to paint their border sides. For example, non-uniform rectangular [Border]s have beveled edges and so paint their border sides as filled shapes rather than using a stroke.
-
+并非所有边框都使用此方法绘制边框边。例如，非统一的矩形 [Border] 具有斜切边角，因此会以填充形状而非描边的方式绘制其边框边。

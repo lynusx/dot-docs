@@ -3,11 +3,11 @@ title: Decoration
 slug: Decoration-class
 ---
 
-A description of a box decoration (a decoration applied to a [Rect]).
+对盒子装饰（应用于 [Rect] 的装饰）的描述。
 
-This class presents the abstract interface for all decorations. See [BoxDecoration] for a concrete example.
+此类为所有装饰提供了抽象接口。具体示例请参见 [BoxDecoration]。
 
-To actually paint a [Decoration], use the [createBoxPainter] method to obtain a [BoxPainter]. [Decoration] objects can be shared between boxes; [BoxPainter] objects can cache resources to make painting on a particular surface faster.
+要实际绘制一个 [Decoration]，请使用 [createBoxPainter] 方法获取一个 [BoxPainter]。[Decoration] 对象可以在多个盒子间共享；[BoxPainter] 对象可以缓存资源，以加快在特定表面上的绘制速度。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ To actually paint a [Decoration], use the [createBoxPainter] method to obtain a 
 const Decoration()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 静态方法
 
@@ -27,27 +27,29 @@ Abstract const constructor. This constructor enables subclasses to provide const
 Decoration? lerp(Decoration? a, Decoration? b, double t)
 ```
 
-Linearly interpolates between two [Decoration]s.
+在两个 [Decoration] 之间进行线性插值。
 
-This attempts to use [lerpFrom] and [lerpTo] on `b` and `a` respectively to find a solution. If the two values can't directly be interpolated, then the interpolation is done via null (at `t == 0.5`).
+此方法会尝试分别在 `b` 和 `a` 上使用 [lerpFrom] 和 [lerpTo] 来求解。若两个值无法直接插值，则通过 null 进行插值（在 `t == 0.5` 处）。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### isComplex
-no setter
-Whether this decoration is complex enough to benefit from caching its painting.
+
+无 setter
+此装饰是否足够复杂，以至于缓存其绘制结果能带来收益。
 
 ### padding
-no setter
-Returns the insets to apply when using this decoration on a box that has contents, so that the contents do not overlap the edges of the decoration. For example, if the decoration draws a frame around its edge, the padding would return the distance by which to inset the children so as to not overlap the frame.
 
-This only works for decorations that have absolute sizes. If the padding needed would change based on the size at which the decoration is drawn, then this will return incorrect padding values.
+无 setter
+返回将此装饰应用于带有内容的盒子时应使用的内边距，以避免内容与装饰的边缘重叠。例如，若该装饰在其边缘绘制一个框，则此内边距会返回子组件应内缩的距离，以避免与该框重叠。
 
-For example, when a [BoxDecoration] has [BoxShape.circle], the padding does not take into account that the circle is drawn in the center of the box regardless of the ratio of the box; it does not provide the extra padding that is implied by changing the ratio.
+这仅适用于具有绝对尺寸的装饰。若所需的内边距会随装饰绘制时的尺寸而变化，此方法将返回不正确的内边距值。
 
-The value returned by this getter must be resolved (using [EdgeInsetsGeometry.resolve] to obtain an absolute [EdgeInsets]. (For example, [BorderDirectional] will return an [EdgeInsetsDirectional] for its [padding].)
+例如，当一个 [BoxDecoration] 使用了 [BoxShape.circle] 时，该内边距不会考虑到：无论盒子的宽高比如何，圆形都会绘制在盒子的中心；它不会提供因宽高比变化而隐含需要的额外内边距。
+
+此 getter 返回的值必须经过解析（使用 [EdgeInsetsGeometry.resolve]）才能得到绝对的 [EdgeInsets]。（例如，[BorderDirectional] 的 [padding] 会返回一个 [EdgeInsetsDirectional]。）
 
 ## 实例方法
 
@@ -57,9 +59,9 @@ The value returned by this getter must be resolved (using [EdgeInsetsGeometry.re
 BoxPainter createBoxPainter([VoidCallback onChanged])
 ```
 
-Returns a [BoxPainter] that will paint this decoration.
+返回一个用于绘制此装饰的 [BoxPainter]。
 
-The `onChanged` argument configures [BoxPainter.onChanged]. It can be omitted if there is no chance that the painter will change (for example, if it is a [BoxDecoration] with definitely no [DecorationImage]).
+`onChanged` 参数用于配置 [BoxPainter.onChanged]。若绘制器不太可能发生变化（例如，这是一个确定没有 [DecorationImage] 的 [BoxDecoration]），可以省略此参数。
 
 ### debugAssertIsValid
 
@@ -67,9 +69,10 @@ The `onChanged` argument configures [BoxPainter.onChanged]. It can be omitted if
 bool debugAssertIsValid()
 ```
 
-In debug mode, throws an exception if the object is not in a valid configuration. Otherwise, returns true.
+在调试模式下，若对象的配置无效，则抛出异常；否则返回 true。
 
-This is intended to be used as follows:
+此方法应按以下方式使用：
+
 ```dart
 assert(myDecoration.debugAssertIsValid());
 ```
@@ -80,13 +83,13 @@ assert(myDecoration.debugAssertIsValid());
 Path getClipPath(Rect rect, TextDirection textDirection)
 ```
 
-Returns a closed [Path] that describes the outer edge of this decoration.
+返回一个描述此装饰外边缘的封闭 [Path]。
 
-The default implementation throws. Subclasses must override this implementation to describe the clip path that should be applied to the decoration when it is used in a [Container] with an explicit [Clip] behavior.
+默认实现会抛出异常。子类必须重写此实现，以描述当该装饰在带有显式 [Clip] 行为的 [Container] 中使用时应应用的裁剪路径。
 
-See also:
+另请参阅：
 
-- [Container.clipBehavior], which, if set, uses this method to determine the clip path to use.
+- [Container.clipBehavior]，若已设置，会使用此方法确定要使用的裁剪路径。
 
 ### hitTest
 
@@ -98,11 +101,11 @@ bool hitTest(
 })
 ```
 
-Tests whether the given point, on a rectangle of a given size, would be considered to hit the decoration or not. For example, if the decoration only draws a circle, this function might return true if the point was inside the circle and false otherwise.
+测试在给定大小的矩形上，给定的点是否会被视为命中此装饰。例如，若该装饰只绘制一个圆形，此函数可能在点位于圆内时返回 true，否则返回 false。
 
-The decoration may be sensitive to the [TextDirection]. The `textDirection` argument should therefore be provided. If it is known that the decoration is not affected by the text direction, then the argument may be omitted or set to null.
+装饰可能对 [TextDirection] 敏感，因此应提供 `textDirection` 参数。若已知该装饰不受文本方向影响，则可以省略此参数或将其设为 null。
 
-When a [Decoration] is painted in a [Container] or [DecoratedBox] (which is what [Container] uses), the `textDirection` parameter will be populated based on the ambient [Directionality] (by way of the [RenderDecoratedBox] renderer).
+当 [Decoration] 在 [Container] 或 [DecoratedBox]（[Container] 内部使用的正是它）中绘制时，`textDirection` 参数会（通过 [RenderDecoratedBox] 渲染器）根据环境中的 [Directionality] 自动填充。
 
 ### lerpFrom
 
@@ -110,17 +113,17 @@ When a [Decoration] is painted in a [Container] or [DecoratedBox] (which is what
 Decoration? lerpFrom(Decoration? a, double t)
 ```
 
-Linearly interpolates from another [Decoration] (which may be of a different class) to `this`.
+从另一个 [Decoration]（可能属于不同的类）线性插值到 `this`。
 
-When implementing this method in subclasses, return null if this class cannot interpolate from `a`. In that case, [lerp] will try `a`'s [lerpTo] method instead. Classes should implement both [lerpFrom] and [lerpTo].
+在子类中实现此方法时，若此类无法从 `a` 进行插值，应返回 null。此时，[lerp] 会改为尝试调用 `a` 的 [lerpTo] 方法。子类应同时实现 [lerpFrom] 和 [lerpTo]。
 
-Supporting interpolating from null is recommended as the [Decoration.lerp] method uses this as a fallback when two classes can't interpolate between each other.
+建议支持从 null 插值，因为当两个类之间无法互相插值时，[Decoration.lerp] 方法会以此作为兜底方案。
 
-The `t` argument represents position on the timeline, with 0.0 meaning that the interpolation has not started, returning `a` (or something equivalent to `a`), 1.0 meaning that the interpolation has finished, returning `this` (or something equivalent to `this`), and values in between meaning that the interpolation is at the relevant point on the timeline between `a` and `this`. The interpolation can be extrapolated beyond 0.0 and 1.0, so negative values and values greater than 1.0 are valid (and can easily be generated by curves such as [Curves.elasticInOut]).
+`t` 参数表示时间轴上的位置：0.0 表示插值尚未开始，返回 `a`（或与 `a` 等价的对象）；1.0 表示插值已完成，返回 `this`（或与 `this` 等价的对象）；介于两者之间的值表示插值处于 `a` 与 `this` 之间时间轴上的相应位置。插值可以外推超出 0.0 和 1.0 的范围，因此负值和大于 1.0 的值也是合法的（例如用 [Curves.elasticInOut] 等曲线很容易生成这类值）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
-Instead of calling this directly, use [Decoration.lerp].
+不应直接调用此方法，而应使用 [Decoration.lerp]。
 
 ### lerpTo
 
@@ -128,17 +131,16 @@ Instead of calling this directly, use [Decoration.lerp].
 Decoration? lerpTo(Decoration? b, double t)
 ```
 
-Linearly interpolates from `this` to another [Decoration] (which may be of a different class).
+从 `this` 线性插值到另一个 [Decoration]（可能属于不同的类）。
 
-This is called if `b`'s [lerpFrom] did not know how to handle this class.
+若 `b` 的 [lerpFrom] 不知道如何处理此类，则会调用此方法。
 
-When implementing this method in subclasses, return null if this class cannot interpolate from `b`. In that case, [lerp] will apply a default behavior instead. Classes should implement both [lerpFrom] and [lerpTo].
+在子类中实现此方法时，若此类无法插值到 `b`，应返回 null。此时，[lerp] 会改为应用默认行为。子类应同时实现 [lerpFrom] 和 [lerpTo]。
 
-Supporting interpolating to null is recommended as the [Decoration.lerp] method uses this as a fallback when two classes can't interpolate between each other.
+建议支持插值到 null，因为当两个类之间无法互相插值时，[Decoration.lerp] 方法会以此作为兜底方案。
 
-The `t` argument represents position on the timeline, with 0.0 meaning that the interpolation has not started, returning `this` (or something equivalent to `this`), 1.0 meaning that the interpolation has finished, returning `b` (or something equivalent to `b`), and values in between meaning that the interpolation is at the relevant point on the timeline between `this` and `b`. The interpolation can be extrapolated beyond 0.0 and 1.0, so negative values and values greater than 1.0 are valid (and can easily be generated by curves such as [Curves.elasticInOut]).
+`t` 参数表示时间轴上的位置：0.0 表示插值尚未开始，返回 `this`（或与 `this` 等价的对象）；1.0 表示插值已完成，返回 `b`（或与 `b` 等价的对象）；介于两者之间的值表示插值处于 `this` 与 `b` 之间时间轴上的相应位置。插值可以外推超出 0.0 和 1.0 的范围，因此负值和大于 1.0 的值也是合法的（例如用 [Curves.elasticInOut] 等曲线很容易生成这类值）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
-Instead of calling this directly, use [Decoration.lerp].
-
+不应直接调用此方法，而应使用 [Decoration.lerp]。

@@ -3,16 +3,16 @@ title: TextStyle
 slug: TextStyle-class
 ---
 
-An immutable style describing how to format and paint text.
+一个不可变的样式，用于描述如何格式化和绘制文本。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=1z6YP7YmvwA}
 
-### Bold
+### 加粗
 
 {@tool snippet}
-Here, a single line of text in a [Text] widget is given a specific style override. The style is mixed with the ambient [DefaultTextStyle] by the [Text] widget.
+此处，[Text] 组件中的一行文本被赋予了一个特定的样式覆盖。该样式会由 [Text] 组件与周围环境的 [DefaultTextStyle] 混合。
 
-![Applying the style in this way creates bold text.](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_bold.png)
+![以这种方式应用样式会生成加粗文本。](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_bold.png)
 
 ```dart
 const Text(
@@ -20,14 +20,15 @@ const Text(
   style: TextStyle(fontWeight: FontWeight.bold),
 )
 ```
+
 {@end-tool}
 
-### Italics
+### 斜体
 
 {@tool snippet}
-As in the previous example, the [Text] widget is given a specific style override which is implicitly mixed with the ambient [DefaultTextStyle].
+与前一个示例类似，[Text] 组件被赋予了一个特定的样式覆盖，该样式会隐式地与周围环境的 [DefaultTextStyle] 混合。
 
-![This results in italicized text.](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_italics.png)
+![这会生成斜体文本。](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_italics.png)
 
 ```dart
 const Text(
@@ -35,17 +36,18 @@ const Text(
   style: TextStyle(fontStyle: FontStyle.italic),
 )
 ```
+
 {@end-tool}
 
-### Opacity and Color
+### 不透明度与颜色
 
-Each line here is progressively more opaque. The base color is [Colors.black], and [Color.withOpacity] is used to create a derivative color with the desired opacity. The root [TextSpan] for this [RichText] widget is explicitly given the ambient [DefaultTextStyle], since [RichText] does not do that automatically. The inner [TextStyle] objects are implicitly mixed with the parent [TextSpan]'s [TextSpan.style].
+此处每一行文本的不透明度依次递增。基础颜色为 [Colors.black]，并使用 [Color.withOpacity] 创建具有所需不透明度的派生颜色。由于 [RichText] 不会自动使用周围环境的 [DefaultTextStyle]，因此此 [RichText] 组件的根 [TextSpan] 被显式赋予了该样式。内部的 [TextStyle] 对象会隐式地与父级 [TextSpan] 的 [TextSpan.style] 混合。
 
-If [color] is specified, [foreground] must be null and vice versa. [color] is treated as a shorthand for `Paint()..color = color`.
+如果指定了 [color]，则 [foreground] 必须为 null，反之亦然。[color] 会被当作 `Paint()..color = color` 的简写形式处理。
 
-If [backgroundColor] is specified, [background] must be null and vice versa. The [backgroundColor] is treated as a shorthand for `background: Paint()..color = backgroundColor`.
+如果指定了 [backgroundColor]，则 [background] 必须为 null，反之亦然。[backgroundColor] 会被当作 `background: Paint()..color = backgroundColor` 的简写形式处理。
 
-![This results in three lines of text that go from lighter to darker in color.](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_opacity_and_color.png)
+![这会生成三行颜色由浅到深的文本。](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_opacity_and_color.png)
 
 ```dart
 RichText(
@@ -69,12 +71,12 @@ RichText(
 )
 ```
 
-### Size
+### 大小
 
 {@tool snippet}
-In this example, the ambient [DefaultTextStyle] is explicitly manipulated to obtain a [TextStyle] that doubles the default font size.
+在此示例中，周围环境的 [DefaultTextStyle] 被显式操作，以获得一个将默认字体大小加倍的 [TextStyle]。
 
-![This results in text that is twice as large as normal.](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_size.png)
+![这会生成比正常字体大两倍的文本。](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_size.png)
 
 ```dart
 Text(
@@ -82,16 +84,17 @@ Text(
   style: DefaultTextStyle.of(context).style.apply(fontSizeFactor: 2.0),
 )
 ```
+
 {@end-tool}
 
-### Line height
+### 行高
 
-By default, text will layout with line height as defined by the font. Font-metrics defined line height may be taller or shorter than the font size. The [height] property allows manual adjustment of the height of the line as a multiple of [fontSize]. For most fonts, setting [height] to 1.0 is not the same as omitting or setting height to null. The following diagram illustrates the difference between the font-metrics-defined line height and the line height produced with `height: 1.0` (also known as the EM-square):
+默认情况下，文本会按照字体定义的行高进行布局。由字体度量定义的行高可能比字体大小更高或更矮。[height] 属性允许以 [fontSize] 的倍数手动调整行高。对于大多数字体来说，将 [height] 设置为 1.0 与省略此属性或将其设为 null 并不相同。下图说明了字体度量定义的行高与 `height: 1.0` 所产生的行高（也称为 EM 方块）之间的区别：
 
-![With the font-metrics-defined line height, there is space between lines appropriate for the font, whereas the EM-square is only the height required to hold most of the characters.](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_diagram.png)
+![使用字体度量定义的行高时，行与行之间会留有适合该字体的空间；而 EM 方块只是容纳大多数字符所需的高度。](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_diagram.png)
 
 {@tool snippet}
-The [height] property can be used to change the line height. Here, the line height is set to 5 times the font size, so that the text is very spaced out. Since the `fontSize` is set to 10, the final height of the line is 50 pixels.
+[height] 属性可用于更改行高。此处将行高设置为字体大小的 5 倍，使文本间距非常宽松。由于 `fontSize` 设置为 10，该行的最终高度为 50 像素。
 
 ```dart
 const Text(
@@ -99,37 +102,38 @@ const Text(
   style: TextStyle(height: 5, fontSize: 10),
 )
 ```
+
 {@end-tool}
 
-Examples of the resulting heights from different values of `TextStyle.height`:
+以下是 `TextStyle.height` 不同取值所产生行高的示例：
 
-![Since the explicit line height is applied as a scale factor on the font-metrics-defined line height, the gap above the text grows faster, as the height grows, than the gap below the text.](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_comparison_diagram.png)
+![由于显式行高是作为字体度量定义的行高的比例因子应用的，随着高度增大，文本上方的间距会比下方的间距增长得更快。](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_comparison_diagram.png)
 
-See [StrutStyle] for further control of line height at the paragraph level.
+要在段落层级进一步控制行高，请参阅 [StrutStyle]。
 
-### Leading Distribution and Trimming
+### 行距的分配与裁剪
 
-[Leading](https://en.wikipedia.org/wiki/Leading) is the vertical space between glyphs from adjacent lines. Quantitatively, it is the line height (see the previous section) subtracted by the font's ascent and descent. It's possible to have a negative `Leading` if [height] is sufficiently small.
+[行距（Leading）](https://en.wikipedia.org/wiki/Leading) 是相邻行字形之间的垂直空间。从数值上讲，它等于行高（见上一节）减去字体的上行高度和下行高度。如果 [height] 足够小，行距甚至可能为负值。
 
-When the [height] multiplier is null, `leading` and how it is distributed is up to the font's [metrics](https://en.wikipedia.org/wiki/Typeface#Font_metrics). When the [height] multiplier is specified, the exact behavior can be configured via [leadingDistribution] and [TextPainter.textHeightBehavior].
+当 [height] 乘数为 null 时，`leading`（行距）及其分配方式取决于字体的[度量信息](https://en.wikipedia.org/wiki/Typeface#Font_metrics)。当指定了 [height] 乘数时，可以通过 [leadingDistribution] 和 [TextPainter.textHeightBehavior] 配置具体行为。
 
-![In configuration 1 the line height is divided by the alphabetic baseline proportionally to the font's ascent and descent, in configuration 3 the glyphs are roughly centered within the line height, configuration 2 is similar to configuration 1 except the Text Top guide on the same line as the font's ascent](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_breakdown.png)
+![在配置 1 中，行高按字体的上行高度和下行高度的比例，由字母基线进行分割；在配置 3 中，字形大致在行高范围内居中；配置 2 与配置 1 类似，只是文本顶部参考线与字体的上行高度处于同一行](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_breakdown.png)
 
-Above is a side-by-side comparison of different [leadingDistribution] and [TextPainter.textHeightBehavior] combinations.
+上图对比展示了不同 [leadingDistribution] 和 [TextPainter.textHeightBehavior] 组合的效果。
 
-- Configuration 1: The default. [leadingDistribution] is set to [TextLeadingDistribution.proportional].
-- Configuration 2: same as Configuration 1, except [TextHeightBehavior.applyHeightToFirstAscent] is set to false.
-- Configuration 3: [leadingDistribution] is set to [TextLeadingDistribution.even].
-- Configuration 4: same as Configuration 3, except [TextHeightBehavior.applyHeightToLastDescent] is set to false.
+- 配置 1：默认配置。[leadingDistribution] 设置为 [TextLeadingDistribution.proportional]。
+- 配置 2：与配置 1 相同，只是 [TextHeightBehavior.applyHeightToFirstAscent] 设置为 false。
+- 配置 3：[leadingDistribution] 设置为 [TextLeadingDistribution.even]。
+- 配置 4：与配置 3 相同，只是 [TextHeightBehavior.applyHeightToLastDescent] 设置为 false。
 
-The [leadingDistribution] property controls how leading is distributed over and under the text. With [TextLeadingDistribution.proportional] (Configuration 1), `Top Leading : Bottom Leading = Font Ascent : Font Descent`, which also means the alphabetic baseline divides the line height into 2 parts proportional to the font's ascent and descent. With [TextLeadingDistribution.even] (Configuration 3), `Top Leading` equals `Bottom Leading`, and the glyphs are roughly centered within the allotted line height.
+[leadingDistribution] 属性控制行距在文本上方和下方如何分配。使用 [TextLeadingDistribution.proportional]（配置 1）时，`Top Leading : Bottom Leading = Font Ascent : Font Descent`，这也意味着字母基线会按字体上行高度与下行高度的比例，将行高分为两部分。使用 [TextLeadingDistribution.even]（配置 3）时，`Top Leading` 等于 `Bottom Leading`，字形会大致在分配到的行高范围内居中。
 
-The [TextPainter.textHeightBehavior] is a property that controls leading at the paragraph level. The `applyHeightToFirstAscent` property is applied **after** [height] and [leadingDistribution]. Setting it to false trims the "Top Leading" of the text box to match the font's ascent if it's on the first line (see Configuration 2). Similarly setting `applyHeightToLastDescent` to false reduces "Bottom Leading" to 0 for the last line of text (Configuration 4).
+[TextPainter.textHeightBehavior] 是一个在段落层级控制行距的属性。`applyHeightToFirstAscent` 属性会在 [height] 和 [leadingDistribution] **之后**应用。将其设置为 false 会在文本框位于首行时，将其 "Top Leading"（顶部行距）裁剪至与字体的上行高度一致（见配置 2）。类似地，将 `applyHeightToLastDescent` 设置为 false，会将文本末行的 "Bottom Leading"（底部行距）缩减为 0（配置 4）。
 
-### Wavy red underline with black text
+### 波浪红色下划线配黑色文本
 
 {@tool snippet}
-Styles can be combined. In this example, the misspelled word is drawn in black text and underlined with a wavy red line to indicate a spelling error. (The remainder is styled according to the Flutter default text styles, not the ambient [DefaultTextStyle], since no explicit style is given and [RichText] does not automatically use the ambient [DefaultTextStyle].)
+样式可以组合使用。在此示例中，拼写错误的单词以黑色文本绘制，并用波浪形红色下划线标注，以指示拼写错误。（其余部分按 Flutter 默认文本样式绘制，而非周围环境的 [DefaultTextStyle]，因为没有给出显式样式，且 [RichText] 不会自动使用周围环境的 [DefaultTextStyle]。）
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_wavy_red_underline.png)
 
@@ -154,19 +158,20 @@ RichText(
   ),
 )
 ```
+
 {@end-tool}
 
-### Borders and stroke (Foreground)
+### 边框与描边（前景）
 
 {@tool snippet}
-To create bordered text, a [Paint] with [Paint.style] set to [PaintingStyle.stroke] should be provided as a [foreground] paint. The following example uses a [Stack] to produce a stroke and fill effect.
+要创建带边框的文本，应提供一个 [Paint.style] 设置为 [PaintingStyle.stroke] 的 [Paint] 作为 [foreground] 颜料。以下示例使用 [Stack] 生成描边加填充的效果。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/text_border.png)
 
 ```dart
 Stack(
   children: <Widget>[
-    // Stroked text as border.
+    // 用描边文本作为边框。
     Text(
       'Greetings, planet!',
       style: TextStyle(
@@ -177,7 +182,7 @@ Stack(
           ..color = Colors.blue[700]!,
       ),
     ),
-    // Solid text as fill.
+    // 用纯色文本作为填充。
     Text(
       'Greetings, planet!',
       style: TextStyle(
@@ -188,12 +193,13 @@ Stack(
   ],
 )
 ```
+
 {@end-tool}
 
-### Gradients (Foreground)
+### 渐变（前景）
 
 {@tool snippet}
-The [foreground] property also allows effects such as gradients to be applied to the text. Here we provide a [Paint] with a [Gradient] shader.
+[foreground] 属性还允许将渐变等效果应用于文本。此处我们提供了一个带有 [Gradient] 着色器的 [Paint]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/text_gradient.png)
 
@@ -214,11 +220,12 @@ Text(
   ),
 )
 ```
+
 {@end-tool}
 
-### Custom Fonts
+### 自定义字体
 
-Custom fonts can be declared in the `pubspec.yaml` file as shown below:
+自定义字体可以在 `pubspec.yaml` 文件中声明，如下所示：
 
 ```yaml
 flutter:
@@ -237,9 +244,9 @@ flutter:
            style: italic
 ```
 
-The `family` property determines the name of the font, which you can use in the [fontFamily] argument. The `asset` property is a path to the font file, relative to the `pubspec.yaml` file. The `weight` property specifies the weight of the glyph outlines in the file as an integer multiple of 100 between 100 and 900. This corresponds to the [FontWeight] class and can be used in the [fontWeight] argument. The `style` property specifies whether the outlines in the file are `italic` or `normal`. These values correspond to the [FontStyle] class and can be used in the [fontStyle] argument.
+`family` 属性用于确定字体名称，可在 [fontFamily] 参数中使用。`asset` 属性是字体文件的路径，相对于 `pubspec.yaml` 文件。`weight` 属性以介于 100 到 900 之间、100 的整数倍表示文件中字形轮廓的粗细，对应 [FontWeight] 类，可在 [fontWeight] 参数中使用。`style` 属性指定文件中的轮廓是 `italic`（斜体）还是 `normal`（正常），对应 [FontStyle] 类，可在 [fontStyle] 参数中使用。
 
-To select a custom font, create [TextStyle] using the [fontFamily] argument as shown in the example below:
+要选择自定义字体，请使用 [fontFamily] 参数创建 [TextStyle]，如下例所示：
 
 {@tool snippet}
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/text_style_custom_fonts.png)
@@ -247,21 +254,22 @@ To select a custom font, create [TextStyle] using the [fontFamily] argument as s
 ```dart
 const TextStyle(fontFamily: 'Raleway')
 ```
+
 {@end-tool}
 
-To use a font family defined in a package, the `package` argument must be provided. For instance, suppose the font declaration above is in the `pubspec.yaml` of a package named `my_package` which the app depends on. Then creating the TextStyle is done as follows:
+要使用某个包中定义的字体族，必须提供 `package` 参数。例如，假设上述字体声明位于应用所依赖的名为 `my_package` 的包的 `pubspec.yaml` 中，则创建 TextStyle 的方式如下：
 
 ```dart
 const TextStyle(fontFamily: 'Raleway', package: 'my_package')
 ```
 
-If the package internally uses the font it defines, it should still specify the `package` argument when creating the text style as in the example above.
+如果该包内部也使用了它自己定义的字体，在创建文本样式时仍应像上例一样指定 `package` 参数。
 
-A package can also provide font files without declaring a font in its `pubspec.yaml`. These files should then be in the `lib/` folder of the package. The font files will not automatically be bundled in the app, instead the app can use these selectively when declaring a font. Suppose a package named `my_package` has:
+包也可以在不在其 `pubspec.yaml` 中声明字体的情况下提供字体文件，此时这些文件应放在包的 `lib/` 文件夹中。这些字体文件不会自动打包进应用，应用可以在声明字体时选择性地使用它们。假设名为 `my_package` 的包中有：
 
 lib/fonts/Raleway-Medium.ttf
 
-Then the app can declare a font like in the example below:
+那么应用可以像下例这样声明字体：
 
 ```yaml
 flutter:
@@ -273,44 +281,46 @@ flutter:
           weight: 500
 ```
 
-The `lib/` is implied, so it should not be included in the asset path.
+这里的 `lib/` 是隐含的，因此不应包含在资源路径中。
 
-In this case, since the app locally defines the font, the TextStyle is created without the `package` argument:
+在这种情况下，由于应用本地定义了字体，创建 TextStyle 时无需 `package` 参数：
 
 {@tool snippet}
+
 ```dart
 const TextStyle(fontFamily: 'Raleway')
 ```
+
 {@end-tool}
 
-#### Supported font formats
+#### 支持的字体格式
 
-Font formats currently supported by Flutter:
+Flutter 目前支持的字体格式：
 
 - `.ttc`
 - `.ttf`
 - `.otf`
 
-Flutter does not support `.woff` and `.woff2` fonts for all platforms.
+Flutter 并非在所有平台上都支持 `.woff` 和 `.woff2` 字体。
 
-### Custom Font Fallback
+### 自定义字体回退
 
-A custom [fontFamilyFallback] list can be provided. The list should be an ordered list of strings of font family names in the order they will be attempted.
+可以提供一个自定义的 [fontFamilyFallback] 列表。该列表应是按尝试顺序排列的字体族名称字符串有序列表。
 
-The fonts in [fontFamilyFallback] will be used only if the requested glyph is not present in the [fontFamily].
+只有当所请求的字形不存在于 [fontFamily] 中时，才会使用 [fontFamilyFallback] 中的字体。
 
-The fallback order is:
+回退顺序为：
 
 - [fontFamily]
-- [fontFamilyFallback] in order of first to last.
-- System fallback fonts which will vary depending on platform.
+- [fontFamilyFallback] 中从第一个到最后一个的顺序。
+- 系统回退字体，具体因平台而异。
 
-The glyph used will always be the first matching version in fallback order.
+最终使用的字形始终是按回退顺序找到的第一个匹配版本。
 
-The [fontFamilyFallback] property is commonly used to specify different font families for multilingual text spans as well as separate fonts for glyphs such as emojis.
+[fontFamilyFallback] 属性常用于为多语言文本片段指定不同的字体族，以及为表情符号等字形指定单独的字体。
 
 {@tool snippet}
-In the following example, any glyphs not present in the font `Raleway` will be attempted to be resolved with `Noto Sans CJK SC`, and then with `Noto Color Emoji`:
+在以下示例中，任何在 `Raleway` 字体中不存在的字形，会先尝试用 `Noto Sans CJK SC` 解析，然后再尝试用 `Noto Color Emoji`：
 
 ```dart
 const TextStyle(
@@ -321,34 +331,35 @@ const TextStyle(
   ],
 )
 ```
+
 {@end-tool}
 
-If all custom fallback font families are exhausted and no match was found or no custom fallback was provided, the platform font fallback will be used.
+如果所有自定义回退字体族都已尝试完毕仍未找到匹配项，或者没有提供自定义回退，则会使用平台字体回退。
 
-### Inconsistent platform fonts
+### 平台字体不一致的问题
 
-By default, fonts differ depending on the platform.
+默认情况下，字体会因平台而异。
 
-- The default font-family for `Android`,`Fuchsia` and `Linux` is `Roboto`.
-- The default font-family for `iOS` is `SF Pro Display`/`SF Pro Text`.
-- The default font-family for `MacOS` is `.AppleSystemUIFont`.
-- The default font-family for `Windows` is `Segoe UI`.
+- `Android`、`Fuchsia` 和 `Linux` 的默认字体族为 `Roboto`。
+- `iOS` 的默认字体族为 `SF Pro Display`/`SF Pro Text`。
+- `MacOS` 的默认字体族为 `.AppleSystemUIFont`。
+- `Windows` 的默认字体族为 `Segoe UI`。
 
-Since Flutter's font discovery for default fonts depends on the fonts present on the device, it is not safe to assume all default fonts will be available or consistent across devices.
+由于 Flutter 对默认字体的发现依赖于设备上存在的字体，因此不能保证所有默认字体在各设备上都可用或保持一致。
 
-A known example of this is that Samsung devices ship with a CJK font that has smaller line spacing than the Android default. This results in Samsung devices displaying more tightly spaced text than on other Android devices when no custom font is specified.
+一个已知的例子是，三星设备内置的 CJK 字体行间距比 Android 默认字体更小。这导致在未指定自定义字体的情况下，三星设备上显示的文本行间距会比其他 Android 设备更紧凑。
 
-To avoid this, a custom font should be specified if absolute font consistency is required for your application.
+为避免这种情况，如果应用需要绝对一致的字体表现，应指定自定义字体。
 
-See also:
+另请参阅：
 
-- [Text], the widget for showing text in a single style.
-- [DefaultTextStyle], the widget that specifies the default text styles for [Text] widgets, configured using a [TextStyle].
-- [RichText], the widget for showing a paragraph of mix-style text.
-- [TextSpan], the class that wraps a [TextStyle] for the purposes of passing it to a [RichText].
-- [TextStyle](https://api.flutter.dev/flutter/dart-ui/TextStyle-class.html), the class in the [dart:ui] library.
-- Cookbook: [Use a custom font](https://docs.flutter.dev/cookbook/design/fonts)
-- Cookbook: [Use themes to share colors and font styles](https://docs.flutter.dev/cookbook/design/themes)
+- [Text]，用于以单一样式显示文本的组件。
+- [DefaultTextStyle]，用于为 [Text] 组件指定默认文本样式的组件，通过 [TextStyle] 进行配置。
+- [RichText]，用于显示混合样式段落文本的组件。
+- [TextSpan]，用于包装 [TextStyle] 以便将其传给 [RichText] 的类。
+- [TextStyle](https://api.flutter.dev/flutter/dart-ui/TextStyle-class.html)，[dart:ui] 库中的类。
+- Cookbook（速查手册）：[使用自定义字体](https://docs.flutter.dev/cookbook/design/fonts)
+- Cookbook（速查手册）：[使用主题共享颜色和字体样式](https://docs.flutter.dev/cookbook/design/themes)
 
 ## 构造函数
 
@@ -385,11 +396,11 @@ const TextStyle({
 })
 ```
 
-Creates a text style.
+创建一个文本样式。
 
-The `package` argument must be non-null if the font family is defined in a package. It is combined with the `fontFamily` argument to set the [fontFamily] property.
+如果字体族定义在某个包中，`package` 参数必须非空。它会与 `fontFamily` 参数结合，用于设置 [fontFamily] 属性。
 
-On Apple devices the strings 'CupertinoSystemText' and 'CupertinoSystemDisplay' are used in [fontFamily] as proxies for the Apple system fonts. They currently redirect to the equivalent of SF Pro Text and SF Pro Display respectively. 'CupertinoSystemText' is designed for fonts below 20 point size, and 'CupertinoSystemDisplay' is recommended for sizes 20 and above. When used on non-Apple platforms, these strings will return the regular fallback font family instead.
+在 Apple 设备上，字符串 'CupertinoSystemText' 和 'CupertinoSystemDisplay' 会在 [fontFamily] 中被用作 Apple 系统字体的代理。它们目前分别重定向到 SF Pro Text 和 SF Pro Display 的等价字体。'CupertinoSystemText' 适用于 20 磅以下的字体，而 'CupertinoSystemDisplay' 推荐用于 20 磅及以上的字体。在非 Apple 平台上使用时，这些字符串将改为返回常规回退字体族。
 
 ## 静态方法
 
@@ -399,70 +410,78 @@ On Apple devices the strings 'CupertinoSystemText' and 'CupertinoSystemDisplay' 
 TextStyle? lerp(TextStyle? a, TextStyle? b, double t)
 ```
 
-Interpolate between two text styles for animated transitions.
+在两个文本样式之间进行插值，用于动画过渡效果。
 
-Interpolation will not work well if the styles don't specify the same fields. When this happens, to keep the interpolated transition smooth, the implementation uses the non-null value throughout the transition for lerpable fields such as colors (for example, if one [TextStyle] specified `fontSize` but the other didn't, the returned [TextStyle] will use the `fontSize` from the [TextStyle] that specified it, regardless of the `t` value).
+如果两个样式没有指定相同的字段，插值效果就不会理想。此时，为了保持插值过渡的平滑，对于颜色等可插值字段，实现会在整个过渡过程中使用非空值（例如，如果一个 [TextStyle] 指定了 `fontSize` 而另一个没有，返回的 [TextStyle] 会使用指定了该值的那个 [TextStyle] 的 `fontSize`，无论 `t` 取何值）。
 
-This method throws when the given [TextStyle]s don't have the same [inherit] value and a lerpable field is missing from both [TextStyle]s, as that could result in jumpy transitions.
+如果给定的两个 [TextStyle] 的 [inherit] 值不同，且某个可插值字段在两个 [TextStyle] 中都缺失，此方法会抛出异常，因为这可能导致过渡效果跳变。
 
 {@macro dart.ui.shadow.lerp}
 
-If [foreground] is specified on either of `a` or `b`, both will be treated as if they have a [foreground] paint (creating a new [Paint] if necessary based on the [color] property).
+如果 `a` 或 `b` 中任意一个指定了 [foreground]，两者都会被视为具有 [foreground] 颜料（必要时会基于 [color] 属性创建一个新的 [Paint]）。
 
-If [background] is specified on either of `a` or `b`, both will be treated as if they have a [background] paint (creating a new [Paint] if necessary based on the [backgroundColor] property).
+如果 `a` 或 `b` 中任意一个指定了 [background]，两者都会被视为具有 [background] 颜料（必要时会基于 [backgroundColor] 属性创建一个新的 [Paint]）。
 
 ## 实例属性
 
 ### background
-The paint drawn as a background for the text.
 
-The value should ideally be cached and reused each time if multiple text styles are created with the same paint settings. Otherwise, each time it will appear like the style changed, which will result in unnecessary updates all the way through the framework.
+绘制为文本背景的颜料。
 
-If [backgroundColor] is specified, this value must be null. The [backgroundColor] property is shorthand for `background: Paint()..color = backgroundColor`.
+如果多个文本样式使用相同的颜料设置创建，理想情况下应对该值进行缓存并复用，否则每次都会看起来像样式发生了变化，从而导致框架中出现不必要的更新。
 
-In [merge], [apply], and [lerp], conflicts between [backgroundColor] and [background] specification are resolved in [background]'s favor - i.e. if [background] is specified in one place, it will dominate [backgroundColor] in another.
+如果指定了 [backgroundColor]，此值必须为 null。[backgroundColor] 属性是 `background: Paint()..color = backgroundColor` 的简写形式。
+
+在 [merge]、[apply] 和 [lerp] 中，[backgroundColor] 与 [background] 的设置发生冲突时，以 [background] 为准——即如果一处指定了 [background]，它会优先于另一处的 [backgroundColor]。
 
 ### backgroundColor
-The color to use as the background for the text.
 
-If [background] is specified, this value must be null. The [backgroundColor] property is shorthand for `background: Paint()..color = backgroundColor`.
+用作文本背景的颜色。
 
-In [merge], [apply], and [lerp], conflicts between [backgroundColor] and [background] specification are resolved in [background]'s favor - i.e. if [background] is specified in one place, it will dominate [color] in another.
+如果指定了 [background]，此值必须为 null。[backgroundColor] 属性是 `background: Paint()..color = backgroundColor` 的简写形式。
+
+在 [merge]、[apply] 和 [lerp] 中，[backgroundColor] 与 [background] 的设置发生冲突时，以 [background] 为准——即如果一处指定了 [background]，它会优先于另一处的 [color]。
 
 ### color
-The color to use when painting the text.
 
-If [foreground] is specified, this value must be null. The [color] property is shorthand for `Paint()..color = color`.
+绘制文本时使用的颜色。
 
-In [merge], [apply], and [lerp], conflicts between [color] and [foreground] specification are resolved in [foreground]'s favor - i.e. if [foreground] is specified in one place, it will dominate [color] in another.
+如果指定了 [foreground]，此值必须为 null。[color] 属性是 `Paint()..color = color` 的简写形式。
+
+在 [merge]、[apply] 和 [lerp] 中，[color] 与 [foreground] 的设置发生冲突时，以 [foreground] 为准——即如果一处指定了 [foreground]，它会优先于另一处的 [color]。
 
 ### debugLabel
-A human-readable description of this text style.
 
-This property is maintained only in debug builds.
+此文本样式的可读描述。
 
-When merging ([merge]), copying ([copyWith]), modifying using [apply], or interpolating ([lerp]), the label of the resulting style is marked with the debug labels of the original styles. This helps figuring out where a particular text style came from.
+此属性仅在调试构建中保留。
 
-This property is not considered when comparing text styles using `==` or [compareTo], and it does not affect [hashCode].
+在合并（[merge]）、复制（[copyWith]）、使用 [apply] 修改或插值（[lerp]）时，结果样式的标签会带有原始样式的调试标签标记，有助于追溯特定文本样式的来源。
+
+使用 `==` 或 [compareTo] 比较文本样式时不会考虑此属性，且此属性不影响 [hashCode]。
 
 ### decoration
-The decorations to paint near the text (e.g., an underline).
 
-Multiple decorations can be applied using [TextDecoration.combine].
+在文本附近绘制的装饰（例如下划线）。
+
+可使用 [TextDecoration.combine] 应用多种装饰。
 
 ### decorationColor
-The color in which to paint the text decorations.
+
+绘制文本装饰时使用的颜色。
 
 ### decorationStyle
-The style in which to paint the text decorations (e.g., dashed).
+
+绘制文本装饰时使用的样式（例如虚线）。
 
 ### decorationThickness
-The thickness of the decoration stroke as a multiplier of the thickness defined by the font.
 
-The font provides a base stroke width for [decoration]s which scales off of the [fontSize]. This property may be used to achieve a thinner or thicker decoration stroke, without changing the [fontSize]. For example, a [decorationThickness] of 2.0 will draw a decoration twice as thick as the font defined decoration thickness.
+装饰描边的粗细，以字体定义粗细的倍数表示。
+
+字体为 [decoration] 提供了一个基础描边宽度，该宽度会随 [fontSize] 缩放。此属性可用于在不改变 [fontSize] 的情况下，获得更细或更粗的装饰描边。例如，[decorationThickness] 为 2.0 会绘制出粗细是字体定义装饰粗细两倍的装饰线。
 
 {@tool snippet}
-To achieve a bolded strike-through, we can apply a thicker stroke for the decoration.
+要实现加粗的删除线效果，可以为装饰应用更粗的描边。
 
 ```dart
 const Text(
@@ -473,10 +492,11 @@ const Text(
   ),
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
-We can apply a very thin and subtle wavy underline (perhaps, when words are misspelled) by using a [decorationThickness] < 1.0.
+通过使用小于 1.0 的 [decorationThickness]，可以应用一种非常细微的波浪形下划线（也许适用于拼写错误的单词）。
 
 ```dart
 const Text(
@@ -489,60 +509,68 @@ const Text(
   ),
 )
 ```
+
 {@end-tool}
 
-The default [decorationThickness] is 1.0, which will use the font's base stroke thickness/width.
+默认的 [decorationThickness] 为 1.0，此时会使用字体的基础描边粗细/宽度。
 
 ### fontFamily
-The name of the font to use when painting the text (e.g., Roboto).
 
-If the font is defined in a package, this will be prefixed with 'packages/package_name/' (e.g. 'packages/cool_fonts/Roboto'). The prefixing is done by the constructor when the `package` argument is provided.
+绘制文本时使用的字体名称（例如 Roboto）。
 
-The value provided in [fontFamily] will act as the preferred/first font family that glyphs are looked for in, followed in order by the font families in [fontFamilyFallback]. When [fontFamily] is null or not provided, the first value in [fontFamilyFallback] acts as the preferred/first font family. When neither is provided, then the default platform font will be used.
+如果该字体定义在某个包中，此值会带有 'packages/package_name/' 前缀（例如 'packages/cool_fonts/Roboto'）。当提供了 `package` 参数时，构造函数会自动添加此前缀。
 
-When running on Apple devices, the strings 'CupertinoSystemText' and 'CupertinoSystemDisplay' are used as proxies for the Apple system fonts. They currently redirect to the equivalent of SF Pro Text and SF Pro Display respectively. 'CupertinoSystemText' is designed for fonts below 20 point size, and 'CupertinoSystemDisplay' is recommended for sizes 20 and above. When used on non-Apple platforms, these strings will return the regular fallback font family instead.
+[fontFamily] 中提供的值会作为查找字形时优先使用/首选的字体族，随后依次是 [fontFamilyFallback] 中的字体族。当 [fontFamily] 为 null 或未提供时，[fontFamilyFallback] 中的第一个值会作为优先使用/首选的字体族。当两者都未提供时，则使用默认的平台字体。
+
+在 Apple 设备上运行时，字符串 'CupertinoSystemText' 和 'CupertinoSystemDisplay' 会被用作 Apple 系统字体的代理。它们目前分别重定向到 SF Pro Text 和 SF Pro Display 的等价字体。'CupertinoSystemText' 适用于 20 磅以下的字体，而 'CupertinoSystemDisplay' 推荐用于 20 磅及以上的字体。在非 Apple 平台上使用时，这些字符串将改为返回常规回退字体族。
 
 ### fontFamilyFallback
-no setter
-The ordered list of font families to fall back on when a glyph cannot be found in a higher priority font family.
 
-The value provided in [fontFamily] will act as the preferred/first font family that glyphs are looked for in, followed in order by the font families in [fontFamilyFallback]. If all font families are exhausted and no match was found, the default platform font family will be used instead.
+无 setter
+当某个字形在优先级更高的字体族中找不到时，用于回退的字体族有序列表。
 
-When [fontFamily] is null or not provided, the first value in [fontFamilyFallback] acts as the preferred/first font family. When neither is provided, then the default platform font will be used. Providing an empty list or null for this property is the same as omitting it.
+[fontFamily] 中提供的值会作为查找字形时优先使用/首选的字体族，随后依次是 [fontFamilyFallback] 中的字体族。如果所有字体族都已尝试完毕仍未找到匹配项，则会改用默认的平台字体族。
 
-For example, if a glyph is not found in [fontFamily], then each font family in [fontFamilyFallback] will be searched in order until it is found. If it is not found, then a box will be drawn in its place.
+当 [fontFamily] 为 null 或未提供时，[fontFamilyFallback] 中的第一个值会作为优先使用/首选的字体族。当两者都未提供时，则使用默认的平台字体。为此属性提供空列表或 null 等同于省略此属性。
 
-If the font is defined in a package, each font family in the list will be prefixed with 'packages/package_name/' (e.g. 'packages/cool_fonts/Roboto'). The package name should be provided by the `package` argument in the constructor.
+例如，如果某个字形在 [fontFamily] 中找不到，就会依次在 [fontFamilyFallback] 中的每个字体族中搜索，直到找到为止。如果仍未找到，则会在该位置绘制一个方框。
+
+如果该字体定义在某个包中，列表中每个字体族都会带有 'packages/package_name/' 前缀（例如 'packages/cool_fonts/Roboto'）。包名应通过构造函数中的 `package` 参数提供。
 
 ### fontFeatures
-A list of [FontFeature]s that affect how the font selects glyphs.
 
-Some fonts support multiple variants of how a given character can be rendered. For example, a font might provide both proportional and tabular numbers, or it might offer versions of the zero digit with and without slashes. [FontFeature]s can be used to select which of these variants will be used for rendering.
+一个 [FontFeature] 列表，影响字体选择字形的方式。
 
-Font features are not interpolated by [lerp].
+有些字体支持同一字符的多种渲染变体。例如，某个字体可能同时提供比例数字和表格数字，或者提供带斜线和不带斜线的数字零。[FontFeature] 可用于选择渲染时使用哪个变体。
 
-See also:
+字体特性不会被 [lerp] 插值。
 
-- [fontVariations], for font features that have continuous parameters.
+另请参阅：
+
+- [fontVariations]，用于具有连续参数的字体特性。
 
 ### fontSize
-The size of fonts (in logical pixels) to use when painting the text.
 
-The value specified matches the dimension of the [em square](https://fonts.google.com/knowledge/glossary/em) of the underlying font, and more often then not isn't exactly the height or the width of glyphs in the font.
+绘制文本时使用的字体大小（以逻辑像素为单位）。
 
-During painting, the [fontSize] is multiplied by the current `textScaleFactor` to let users make it easier to read text by increasing its size.
+指定的值与底层字体的 [EM 方块](https://fonts.google.com/knowledge/glossary/em) 尺寸相匹配，但通常并不精确等于该字体中字形的高度或宽度。
 
-The [getParagraphStyle] method defaults to 14 logical pixels if [fontSize] is set to null.
+绘制过程中，[fontSize] 会乘以当前的 `textScaleFactor`，以便用户通过增大字号来提升文本的可读性。
+
+如果 [fontSize] 设置为 null，[getParagraphStyle] 方法默认使用 14 逻辑像素。
 
 ### fontStyle
-The typeface variant to use when drawing the letters (e.g., italics).
+
+绘制字母时使用的字体变体（例如斜体）。
 
 ### fontVariations
-A list of [FontVariation]s that affect how a variable font is rendered.
 
-Some fonts are variable fonts that can generate multiple font faces based on the values of customizable attributes. For example, a variable font may have a weight axis that can be set to a value between 1 and 1000. [FontVariation]s can be used to select the values of these design axes.
+一个 [FontVariation] 列表，影响可变字体的渲染方式。
 
-For example, to control the weight axis of the Roboto Slab variable font (https://fonts.google.com/specimen/Roboto+Slab):
+有些字体是可变字体，可以根据可自定义属性的取值生成多种字形。例如，某个可变字体可能有一个字重轴，可设置为 1 到 1000 之间的值。[FontVariation] 可用于选择这些设计轴的取值。
+
+例如，要控制 Roboto Slab 可变字体（https://fonts.google.com/specimen/Roboto+Slab）的字重轴：
+
 ```dart
 const TextStyle(
   fontFamily: 'RobotoSlab',
@@ -550,83 +578,95 @@ const TextStyle(
 )
 ```
 
-Font variations can be interpolated via [lerp]. This is fastest when the same font variation axes are specified, in the same order, in both [TextStyle] objects. See [lerpFontVariations].
+字体变体可以通过 [lerp] 进行插值。当两个 [TextStyle] 对象以相同顺序指定了相同的字体变体轴时，插值速度最快。请参阅 [lerpFontVariations]。
 
-See also:
+另请参阅：
 
-- [fontFeatures], for font variations that have discrete values.
+- [fontFeatures]，用于具有离散取值的字体变体。
 
 ### fontWeight
-The typeface thickness to use when painting the text (e.g., bold).
+
+绘制文本时使用的字体粗细（例如加粗）。
 
 ### foreground
-The paint drawn as a foreground for the text.
 
-The value should ideally be cached and reused each time if multiple text styles are created with the same paint settings. Otherwise, each time it will appear like the style changed, which will result in unnecessary updates all the way through the framework.
+绘制为文本前景的颜料。
 
-If [color] is specified, this value must be null. The [color] property is shorthand for `Paint()..color = color`.
+如果多个文本样式使用相同的颜料设置创建，理想情况下应对该值进行缓存并复用，否则每次都会看起来像样式发生了变化，从而导致框架中出现不必要的更新。
 
-In [merge], [apply], and [lerp], conflicts between [color] and [foreground] specification are resolved in [foreground]'s favor - i.e. if [foreground] is specified in one place, it will dominate [color] in another.
+如果指定了 [color]，此值必须为 null。[color] 属性是 `Paint()..color = color` 的简写形式。
+
+在 [merge]、[apply] 和 [lerp] 中，[color] 与 [foreground] 的设置发生冲突时，以 [foreground] 为准——即如果一处指定了 [foreground]，它会优先于另一处的 [color]。
 
 ### height
-The height of this text span, as a multiple of the font size.
 
-When [height] is [kTextHeightNone], the line height will be determined by the font's metrics directly, which may differ from the fontSize. Otherwise the line height of the span of text will be a multiple of [fontSize], and be exactly `fontSize * height` logical pixels tall.
+此文本片段的高度，以字体大小的倍数表示。
 
-For most fonts, setting [height] to 1.0 is not the same as setting height to [kTextHeightNone] because the [fontSize] sets the height of the EM-square, which is different than the font provided metrics for line height. The following diagram illustrates the difference between the font-metrics defined line height and the line height produced with `height: 1.0` (which forms the upper and lower edges of the EM-square):
+当 [height] 为 [kTextHeightNone] 时，行高将直接由字体的度量信息决定，可能与 fontSize 不同。否则，该文本片段的行高会是 [fontSize] 的倍数，精确为 `fontSize * height` 逻辑像素高。
 
-![With the font-metrics-defined line height, there is space between lines appropriate for the font, whereas the EM-square is only the height required to hold most of the characters.](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_diagram.png)
+对于大多数字体来说，将 [height] 设置为 1.0 与将其设置为 [kTextHeightNone] 并不相同，因为 [fontSize] 设置的是 EM 方块的高度，这与字体提供的行高度量并不相同。下图说明了字体度量定义的行高与 `height: 1.0` 所产生的行高（即构成 EM 方块的上下边界）之间的区别：
 
-Examples of the resulting line heights from different values of `TextStyle.height`:
+![使用字体度量定义的行高时，行与行之间会留有适合该字体的空间；而 EM 方块只是容纳大多数字符所需的高度。](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_diagram.png)
 
-![Since the explicit line height is applied as a scale factor on the font-metrics-defined line height, the gap above the text grows faster, as the height grows, than the gap below the text.](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_comparison_diagram.png)
+以下是 `TextStyle.height` 不同取值所产生行高的示例：
 
-See [StrutStyle] and [TextHeightBehavior] for further control of line height at the paragraph level.
+![由于显式行高是作为字体度量定义的行高的比例因子应用的，随着高度增大，文本上方的间距会比下方的间距增长得更快。](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_comparison_diagram.png)
+
+要在段落层级进一步控制行高，请参阅 [StrutStyle] 和 [TextHeightBehavior]。
 
 ### inherit
-Whether null values in this [TextStyle] can be replaced with their value in another [TextStyle] using [merge].
 
-The [merge] operation is not commutative: the [inherit] value of the method argument decides whether the two [TextStyle]s can be combined together. If it is false, the method argument [TextStyle] will be returned. Otherwise, the combining is allowed, and the returned [TextStyle] inherits the [inherit] value from the method receiver.
+此 [TextStyle] 中的 null 值是否可以通过 [merge] 被另一个 [TextStyle] 中的对应值替换。
 
-This property does not affect the text style inheritance in an [InlineSpan] tree: an [InlineSpan]'s text style is merged with that of an ancestor [InlineSpan] if it has unspecified fields, regardless of its [inherit] value.
+[merge] 操作不满足交换律：方法参数的 [inherit] 值决定了两个 [TextStyle] 能否被组合在一起。如果该值为 false，方法会直接返回参数中的 [TextStyle]；否则允许进行组合，返回的 [TextStyle] 会继承方法接收者的 [inherit] 值。
 
-Properties that don't have explicit values or other default values to fall back to will revert to the defaults: white in color, a font size of 14 pixels, in a sans-serif font face.
+此属性不影响 [InlineSpan] 树中的文本样式继承：无论其 [inherit] 值为何，一个 [InlineSpan] 中未指定的字段都会与其祖先 [InlineSpan] 的对应字段合并。
 
-See also:
-- [TextStyle.merge], which can be used to combine properties from two [TextStyle]s.
+没有显式值、也没有其他默认值可回退的属性将恢复为默认值：白色、14 像素字号、无衬线字体。
+
+另请参阅：
+
+- [TextStyle.merge]，可用于组合两个 [TextStyle] 的属性。
 
 ### leadingDistribution
-How the vertical space added by the [height] multiplier should be distributed over and under the text.
 
-When a non-null [height] is specified, after accommodating the glyphs of the text, the remaining vertical space from the allotted line height will be distributed over and under the text, according to the [leadingDistribution] property. See the [TextStyle] class's documentation for an example.
+[height] 乘数所增加的垂直空间应如何分配在文本上方和下方。
 
-When [height] is null, [leadingDistribution] does not affect the text layout.
+当指定了非空的 [height] 时，在容纳文本字形之后，分配到的行高中剩余的垂直空间会根据 [leadingDistribution] 属性分配到文本上方和下方。示例请参阅 [TextStyle] 类的文档。
 
-Defaults to null, which defers to the paragraph's `ParagraphStyle.textHeightBehavior`'s [leadingDistribution].
+当 [height] 为 null 时，[leadingDistribution] 不会影响文本布局。
+
+默认值为 null，此时会遵循段落 `ParagraphStyle.textHeightBehavior` 的 [leadingDistribution] 设置。
 
 ### letterSpacing
-The amount of space (in logical pixels) to add between each letter. A negative value can be used to bring the letters closer.
+
+每个字母之间添加的间距量（以逻辑像素为单位）。可使用负值使字母更靠近。
 
 ### locale
-The locale used to select region-specific glyphs.
 
-This property is rarely set. Typically the locale used to select region-specific glyphs is defined by the text widget's [BuildContext] using `Localizations.localeOf(context)`. For example [RichText] defines its locale this way. However, a rich text widget's [TextSpan]s could specify text styles with different explicit locales in order to select different region-specific glyphs for each text span.
+用于选择特定地区字形的区域设置。
+
+此属性很少被设置。通常，用于选择特定地区字形的 locale 是由文本组件的 [BuildContext] 通过 `Localizations.localeOf(context)` 定义的，例如 [RichText] 就是这样定义其 locale 的。不过，富文本组件的各个 [TextSpan] 也可以指定带有不同显式 locale 的文本样式，以便为每个文本片段选择不同地区的字形。
 
 ### overflow
-How visual text overflow should be handled.
+
+视觉文本溢出应如何处理。
 
 ### shadows
-A list of [Shadow]s that will be painted underneath the text.
 
-Multiple shadows are supported to replicate lighting from multiple light sources.
+一个将绘制在文本下方的 [Shadow] 列表。
 
-Shadows must be in the same order for [TextStyle] to be considered as equivalent as order produces differing transparency.
+支持多个阴影，以模拟来自多个光源的光照效果。
+
+阴影的顺序会产生不同的透明度效果，因此顺序必须一致，[TextStyle] 才会被视为等价。
 
 ### textBaseline
-The common baseline that should be aligned between this text span and its parent text span, or, for the root text spans, with the line box.
+
+此文本片段应与其父文本片段对齐的公共基线；对于根文本片段，则是与行框对齐的基线。
 
 ### wordSpacing
-The amount of space (in logical pixels) to add at each sequence of white-space (i.e. between each word). A negative value can be used to bring the words closer.
+
+在每个空白字符序列处（即每个单词之间）添加的间距量（以逻辑像素为单位）。可使用负值使单词更靠近。
 
 ## 实例方法
 
@@ -664,21 +704,21 @@ TextStyle apply({
 })
 ```
 
-Creates a copy of this text style replacing or altering the specified properties.
+创建此文本样式的副本，替换或更改指定的属性。
 
-The non-numeric properties [color], [fontFamily], [decoration], [decorationColor] and [decorationStyle] are replaced with the new values.
+非数值属性 [color]、[fontFamily]、[decoration]、[decorationColor] 和 [decorationStyle] 会被替换为新值。
 
-[foreground] will be given preference over [color] if it is not null and [background] will be given preference over [backgroundColor] if it is not null.
+如果 [foreground] 非空，则优先于 [color]；如果 [background] 非空，则优先于 [backgroundColor]。
 
-The numeric properties are multiplied by the given factors and then incremented by the given deltas.
+数值属性会先乘以给定的因子，然后再加上给定的增量。
 
-For example, `style.apply(fontSizeFactor: 2.0, fontSizeDelta: 1.0)` would return a [TextStyle] whose [fontSize] is `style.fontSize * 2.0 + 1.0`.
+例如，`style.apply(fontSizeFactor: 2.0, fontSizeDelta: 1.0)` 会返回一个 [fontSize] 为 `style.fontSize * 2.0 + 1.0` 的 [TextStyle]。
 
-For the [fontWeight], the delta is applied to the [FontWeight] enum index values, so that for instance `style.apply(fontWeightDelta: -2)` when applied to a `style` whose [fontWeight] is [FontWeight.w500] will return a [TextStyle] with a [FontWeight.w300].
+对于 [fontWeight]，增量会应用于 [FontWeight] 枚举的索引值，因此例如对 [fontWeight] 为 [FontWeight.w500] 的 `style` 应用 `style.apply(fontWeightDelta: -2)`，会返回一个 [FontWeight] 为 [FontWeight.w300] 的 [TextStyle]。
 
-If the underlying values are null, then the corresponding factors and/or deltas must not be specified. Additionally, if [height] is [kTextHeightNone] it will not be modified by this method.
+如果底层值为 null，则不得指定对应的因子和/或增量。此外，如果 [height] 为 [kTextHeightNone]，此方法不会修改它。
 
-If [foreground] is specified on this object, then applying [color] here will have no effect and if [background] is specified on this object, then applying [backgroundColor] here will have no effect either.
+如果此对象上指定了 [foreground]，那么在此处应用 [color] 不会产生任何效果；同样，如果此对象上指定了 [background]，在此处应用 [backgroundColor] 也不会产生任何效果。
 
 ### compareTo
 
@@ -686,11 +726,11 @@ If [foreground] is specified on this object, then applying [color] here will hav
 RenderComparison compareTo(TextStyle other)
 ```
 
-Describe the difference between this style and another, in terms of how much damage it will make to the rendering.
+按对渲染造成的影响程度，描述此样式与另一个样式之间的差异。
 
-See also:
+另请参阅：
 
-- [TextSpan.compareTo], which does the same thing for entire [TextSpan]s.
+- [TextSpan.compareTo]，对整个 [TextSpan] 执行相同的操作。
 
 ### copyWith
 
@@ -725,11 +765,11 @@ TextStyle copyWith({
 })
 ```
 
-Creates a copy of this text style but with the given fields replaced with the new values.
+创建此文本样式的副本，但将给定字段替换为新值。
 
-One of [color] or [foreground] must be null, and if this has [foreground] specified it will be given preference over any color parameter.
+[color] 和 [foreground] 中必须有一个为 null；如果此对象指定了 [foreground]，它会优先于任何 color 参数。
 
-One of [backgroundColor] or [background] must be null, and if this has [background] specified it will be given preference over any backgroundColor parameter.
+[backgroundColor] 和 [background] 中必须有一个为 null；如果此对象指定了 [background]，它会优先于任何 backgroundColor 参数。
 
 ### debugFillProperties
 
@@ -741,7 +781,7 @@ void debugFillProperties(
 ```
 
 override
-Adds all properties prefixing property names with the optional `prefix`.
+添加所有属性，并为属性名称加上可选的 `prefix` 前缀。
 
 ### getParagraphStyle
 
@@ -763,11 +803,11 @@ ui.ParagraphStyle getParagraphStyle({
 })
 ```
 
-The style information for paragraphs, encoded for use by `dart:ui`.
+段落的样式信息，编码为 `dart:ui` 可用的形式。
 
-If the `textScaleFactor` argument is omitted, it defaults to one. The other arguments may be null. The `maxLines` argument, if specified and non-null, must be greater than zero.
+如果省略 `textScaleFactor` 参数，默认为 1。其他参数可以为 null。`maxLines` 参数如果指定且非空，则必须大于 0。
 
-If the font size on this style isn't set, it will default to 14 logical pixels.
+如果此样式上未设置字体大小，将默认使用 14 逻辑像素。
 
 ### getTextStyle
 
@@ -783,7 +823,7 @@ ui.TextStyle getTextStyle({
 })
 ```
 
-The style information for text runs, encoded for use by `dart:ui`.
+文本行的样式信息，编码为 `dart:ui` 可用的形式。
 
 ### merge
 
@@ -791,15 +831,14 @@ The style information for text runs, encoded for use by `dart:ui`.
 TextStyle merge(TextStyle? other)
 ```
 
-Returns a new text style that is a combination of this style and the given [other] style.
+返回一个新的文本样式，它是此样式与给定的 [other] 样式的组合。
 
-If the given [other] text style has its [TextStyle.inherit] set to true, its null properties are replaced with the non-null properties of this text style. The [other] style _inherits_ the properties of this style. Another way to think of it is that the "missing" properties of the [other] style are _filled_ by the properties of this style.
+如果给定的 [other] 文本样式将其 [TextStyle.inherit] 设置为 true，其 null 属性会被此文本样式的非空属性替换。[other] 样式会*继承*此样式的属性。换个角度理解，就是 [other] 样式中"缺失"的属性会被此样式的属性*填补*。
 
-If the given [other] text style has its [TextStyle.inherit] set to false, returns the given [other] style unchanged. The [other] style does not inherit properties of this style.
+如果给定的 [other] 文本样式将其 [TextStyle.inherit] 设置为 false，则原样返回给定的 [other] 样式，此时 [other] 样式不会继承此样式的属性。
 
-If the given text style is null, returns this text style.
+如果给定的文本样式为 null，则返回此文本样式。
 
-One of [color] or [foreground] must be null, and if this or `other` has [foreground] specified it will be given preference over any color parameter.
+[color] 和 [foreground] 中必须有一个为 null；如果此对象或 `other` 指定了 [foreground]，它会优先于任何 color 参数。
 
-Similarly, one of [backgroundColor] or [background] must be null, and if this or `other` has [background] specified it will be given preference over any backgroundColor parameter.
-
+同样，[backgroundColor] 和 [background] 中必须有一个为 null；如果此对象或 `other` 指定了 [background]，它会优先于任何 backgroundColor 参数。

@@ -3,15 +3,15 @@ title: StadiumBorder
 slug: StadiumBorder-class
 ---
 
-A border that fits a stadium-shaped border (a box with semicircles on the ends) within the rectangle of the widget it is applied to.
+一个在所应用组件的矩形范围内适配跑道形边框（两端为半圆的盒子）的边框。
 
-Typically used with [ShapeDecoration] to draw a stadium border.
+通常与 [ShapeDecoration] 搭配使用来绘制跑道形边框。
 
-If the rectangle is taller than it is wide, then the semicircles will be on the top and bottom, and on the left and right otherwise.
+如果矩形的高大于宽，半圆会出现在上方和下方；否则会出现在左侧和右侧。
 
-See also:
+另请参阅：
 
-- [BorderSide], which is used to describe the border of the stadium.
+- [BorderSide]，用于描述跑道形状的边框。
 
 ## 构造函数
 
@@ -21,5 +21,4 @@ See also:
 const StadiumBorder({BorderSide side})
 ```
 
-Create a stadium border.
-
+创建一个跑道形边框。

@@ -3,18 +3,21 @@ title: FlutterLogoStyle
 slug: FlutterLogoStyle-enum
 ---
 
-Possible ways to draw Flutter's logo.
+绘制 Flutter logo 的几种可选方式。
 
 ## 枚举值
 
 ### markOnly
-Show only Flutter's logo, not the "Flutter" label.
 
-This is the default behavior for [FlutterLogoDecoration] objects.
+只显示 Flutter 的 logo，不显示 "Flutter" 标签文字。
+
+这是 [FlutterLogoDecoration] 对象的默认行为。
 
 ### horizontal
-Show Flutter's logo on the left, and the "Flutter" label to its right.
+
+在左侧显示 Flutter 的 logo，右侧显示 "Flutter" 标签文字。
 
 ### stacked
-Show Flutter's logo above the "Flutter" label.
 
+在 "Flutter" 标签文字上方显示 Flutter 的 logo。
+</content>

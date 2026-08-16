@@ -7,9 +7,8 @@ slug: imageCache-function
 ImageCache imageCache()
 ```
 
-The singleton that implements the Flutter framework's image cache.
+实现 Flutter 框架图像缓存的单例。
 
-The cache is used internally by [ImageProvider] and should generally not be accessed directly.
+该缓存由 [ImageProvider] 在内部使用，通常不应直接访问。
 
-The image cache is created during startup by the [PaintingBinding]'s [PaintingBinding.createImageCache] method.
-
+图像缓存在启动期间由 [PaintingBinding] 的 [PaintingBinding.createImageCache] 方法创建。

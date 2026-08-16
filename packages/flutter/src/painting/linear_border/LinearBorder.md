@@ -3,9 +3,9 @@ title: LinearBorder
 slug: LinearBorder-class
 ---
 
-An [OutlinedBorder] like [BoxBorder] that allows one to define a rectangular (box) border in terms of zero to four [LinearBorderEdge]s, each of which is rendered as a single line.
+一种类似 [BoxBorder] 的 [OutlinedBorder]，允许用零到四个 [LinearBorderEdge] 定义一个矩形（盒状）边框，每个 [LinearBorderEdge] 都渲染为一条单独的线。
 
-The color and width of each line are defined by [side]. When [LinearBorder] is used with a class whose border sides and shape are defined by a [ButtonStyle], then a non-null [ButtonStyle.side] will override the one specified here. For example the [LinearBorder] in the [TextButton] example below adds a red underline to the button. This is because TextButton's `side` parameter overrides the `side` property of its [ButtonStyle.shape].
+每条线的颜色和宽度由 [side] 定义。当 [LinearBorder] 用于其边框和形状由 [ButtonStyle] 定义的类时，非空的 [ButtonStyle.side] 会覆盖此处指定的值。例如，下面示例中 [TextButton] 里的 [LinearBorder] 为按钮添加了一条红色下划线，这是因为 TextButton 的 `side` 参数覆盖了其 [ButtonStyle.shape] 的 `side` 属性。
 
 ```dart
  TextButton(
@@ -21,12 +21,12 @@ The color and width of each line are defined by [side]. When [LinearBorder] is u
  )
 ```
 
-This class resolves itself against the current [TextDirection] (see [Directionality]). Start and end values resolve to left and right for [TextDirection.ltr] and to right and left for [TextDirection.rtl].
+此类会根据当前的 [TextDirection]（参见 [Directionality]）来解析自身。对于 [TextDirection.ltr]，起始值和结束值分别解析为左侧和右侧；对于 [TextDirection.rtl]，则分别解析为右侧和左侧。
 
-Convenience constructors are included for the common case where just one edge is specified: [LinearBorder.start], [LinearBorder.end], [LinearBorder.top], [LinearBorder.bottom].
+针对仅指定一条边这种常见情况，此类提供了便捷的构造函数：[LinearBorder.start]、[LinearBorder.end]、[LinearBorder.top]、[LinearBorder.bottom]。
 
 {@tool dartpad}
-This example shows how to draw different kinds of [LinearBorder]s.
+此示例展示了如何绘制不同种类的 [LinearBorder]。
 
 ** See code in examples/api/lib/painting/linear_border/linear_border.0.dart **
 {@end-tool}
@@ -45,7 +45,7 @@ const LinearBorder({
 })
 ```
 
-Creates a rectangular box border that's rendered as zero to four lines.
+创建一个矩形盒状边框，渲染为零到四条线。
 
 ### bottom
 
@@ -57,7 +57,7 @@ LinearBorder.bottom({
 })
 ```
 
-Creates a rectangular box border with an edge on the bottom.
+创建一个底部带边的矩形盒状边框。
 
 ### end
 
@@ -69,7 +69,7 @@ LinearBorder.end({
 })
 ```
 
-Creates a rectangular box border with an edge on the right for [TextDirection.ltr] or on the left for [TextDirection.rtl].
+创建一个矩形盒状边框，在 [TextDirection.ltr] 下右侧带边，在 [TextDirection.rtl] 下左侧带边。
 
 ### start
 
@@ -81,7 +81,7 @@ LinearBorder.start({
 })
 ```
 
-Creates a rectangular box border with an edge on the left for [TextDirection.ltr] or on the right for [TextDirection.rtl].
+创建一个矩形盒状边框，在 [TextDirection.ltr] 下左侧带边，在 [TextDirection.rtl] 下右侧带边。
 
 ### top
 
@@ -93,26 +93,31 @@ LinearBorder.top({
 })
 ```
 
-Creates a rectangular box border with an edge on the top.
+创建一个顶部带边的矩形盒状边框。
 
 ## 静态属性
 
 ### none
-No border.
+
+无边框。
 
 ## 实例属性
 
 ### bottom
-Defines the bottom edge.
+
+定义底部边。
 
 ### end
-Defines the right edge for [TextDirection.ltr] or the left for [TextDirection.rtl].
+
+在 [TextDirection.ltr] 下定义右侧边，在 [TextDirection.rtl] 下定义左侧边。
 
 ### start
-Defines the left edge for [TextDirection.ltr] or the right for [TextDirection.rtl].
+
+在 [TextDirection.ltr] 下定义左侧边，在 [TextDirection.rtl] 下定义右侧边。
 
 ### top
-Defines the top edge.
+
+定义顶部边。
 
 ## 实例方法
 
@@ -129,5 +134,4 @@ LinearBorder copyWith({
 ```
 
 override
-Returns a copy of this LinearBorder with the given fields replaced with the new values.
-
+返回此 LinearBorder 的一个副本，其中给定字段会被替换为新值。

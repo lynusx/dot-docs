@@ -3,29 +3,31 @@ title: Border
 slug: Border-class
 ---
 
-A border of a box, comprised of four sides: top, right, bottom, left.
+一个盒子的边框，由四条边组成：上、右、下、左。
 
-The sides are represented by [BorderSide] objects.
+各边由 [BorderSide] 对象表示。
 
 {@tool snippet}
 
-All four borders the same, two-pixel wide solid white:
+四条边完全相同，均为 2 像素宽的白色实线：
 
 ```dart
 Border.all(width: 2.0, color: const Color(0xFFFFFFFF))
 ```
+
 {@end-tool}
 {@tool snippet}
 
-The border for a Material Design divider:
+Material Design 分隔线的边框：
 
 ```dart
 Border(bottom: BorderSide(color: Theme.of(context).dividerColor))
 ```
+
 {@end-tool}
 {@tool snippet}
 
-A 1990s-era "OK" button:
+一个 20 世纪 90 年代风格的 “OK” 按钮：
 
 ```dart
 Container(
@@ -56,15 +58,16 @@ Container(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [BoxDecoration], which uses this class to describe its edge decoration.
-- [BorderSide], which is used to describe each side of the box.
-- [Theme], from the material layer, which can be queried to obtain appropriate colors to use for borders in a [MaterialApp], as shown in the "divider" sample above.
-- [paint], which explains the behavior of [BoxDecoration] parameters.
-- <https://pub.dev/packages/non_uniform_border>, a package that implements a Non-Uniform Border on ShapeBorder, which is used by Material Design buttons and other widgets, under the "shape" field.
+- [BoxDecoration]，该类用于描述其边缘装饰。
+- [BorderSide]，用于描述盒子的每条边。
+- [Theme]，来自 Material 层，可查询以获取在 [MaterialApp] 中用于边框的合适颜色，如上面的 “分隔线” 示例所示。
+- [paint]，说明了 [BoxDecoration] 参数的行为。
+- <https://pub.dev/packages/non_uniform_border>，一个在 ShapeBorder 上实现非统一边框（Non-Uniform Border）的包，Material Design 按钮及其他组件在 “shape” 字段下会用到它。
 
 ## 构造函数
 
@@ -79,9 +82,9 @@ const Border({
 })
 ```
 
-Creates a border.
+创建一个边框。
 
-All the sides of the border default to [BorderSide.none].
+边框的所有边默认均为 [BorderSide.none]。
 
 ### all
 
@@ -94,9 +97,9 @@ Border.all({
 })
 ```
 
-A uniform border with all sides the same color and width.
+一个统一边框，所有边的颜色和宽度都相同。
 
-The sides default to black solid borders, one logical pixel wide.
+各边默认是黑色实线边框，宽度为 1 个逻辑像素。
 
 ### fromBorderSide
 
@@ -104,7 +107,7 @@ The sides default to black solid borders, one logical pixel wide.
 const Border.fromBorderSide(BorderSide side)
 ```
 
-Creates a border whose sides are all the same.
+创建一个所有边都相同的边框。
 
 ### symmetric
 
@@ -115,11 +118,11 @@ const Border.symmetric({
 })
 ```
 
-Creates a border with symmetrical vertical and horizontal sides.
+创建一个垂直和水平方向对称的边框。
 
-The `vertical` argument applies to the [left] and [right] sides, and the `horizontal` argument applies to the [top] and [bottom] sides.
+`vertical` 参数应用于 [left] 和 [right] 边，`horizontal` 参数应用于 [top] 和 [bottom] 边。
 
-All arguments default to [BorderSide.none].
+所有参数默认均为 [BorderSide.none]。
 
 ## 静态方法
 
@@ -129,9 +132,9 @@ All arguments default to [BorderSide.none].
 Border? lerp(Border? a, Border? b, double t)
 ```
 
-Linearly interpolate between two borders.
+在两个边框之间进行线性插值。
 
-If a border is null, it is treated as having four [BorderSide.none] borders.
+如果某个边框为 null，则将其视为拥有四条 [BorderSide.none] 边。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -141,17 +144,19 @@ If a border is null, it is treated as having four [BorderSide.none] borders.
 Border merge(Border a, Border b)
 ```
 
-Creates a [Border] that represents the addition of the two given [Border]s.
+创建一个 [Border]，表示两个给定 [Border] 相加的结果。
 
-It is only valid to call this if [BorderSide.canMerge] returns true for the pairwise combination of each side on both [Border]s.
+只有当两个 [Border] 中每一对对应边的 [BorderSide.canMerge] 都返回 true 时，调用此方法才有效。
 
 ## 实例属性
 
 ### left
-The left side of this border.
+
+此边框的左边。
 
 ### right
-The right side of this border.
+
+此边框的右边。
 
 ## 实例方法
 
@@ -168,20 +173,19 @@ void paint(
 ```
 
 override
-Paints the border within the given [Rect] on the given [Canvas].
+在给定的 [Canvas] 上，于给定的 [Rect] 范围内绘制该边框。
 
-Uniform borders and non-uniform borders with similar colors and styles are more efficient to paint than more complex borders.
+统一边框以及颜色和样式相近的非统一边框，绘制效率比更复杂的边框更高。
 
-You can provide a [BoxShape] to draw the border on. If the `shape` in [BoxShape.circle], there is the requirement that the border has uniform color and style.
+你可以提供一个 [BoxShape] 来指定绘制边框所依据的形状。如果 `shape` 为 [BoxShape.circle]，则要求边框具有统一的颜色和样式。
 
-If you specify a rectangular box shape ([BoxShape.rectangle]), then you may specify a [BorderRadius]. If a `borderRadius` is specified, there is the requirement that the border has uniform color and style.
+如果指定矩形盒子形状（[BoxShape.rectangle]），则可以指定 [BorderRadius]。如果指定了 `borderRadius`，则要求边框具有统一的颜色和样式。
 
-The [getInnerPath] and [getOuterPath] methods do not know about the `shape` and `borderRadius` arguments.
+[getInnerPath] 和 [getOuterPath] 方法并不知晓 `shape` 和 `borderRadius` 参数。
 
-The `textDirection` argument is not used by this paint method.
+此绘制方法不会使用 `textDirection` 参数。
 
-See also:
+另请参阅：
 
-- [paintBorder], which is used if the border has non-uniform colors or styles and no borderRadius.
-- <https://pub.dev/packages/non_uniform_border>, a package that implements a Non-Uniform Border on ShapeBorder, which is used by Material Design buttons and other widgets, under the "shape" field.
-
+- [paintBorder]，当边框颜色或样式不统一且未设置 borderRadius 时使用。
+- <https://pub.dev/packages/non_uniform_border>，一个在 ShapeBorder 上实现非统一边框（Non-Uniform Border）的包，Material Design 按钮及其他组件在 “shape” 字段下会用到它。

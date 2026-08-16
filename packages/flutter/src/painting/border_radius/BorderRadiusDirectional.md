@@ -3,13 +3,13 @@ title: BorderRadiusDirectional
 slug: BorderRadiusDirectional-class
 ---
 
-An immutable set of radii for each corner of a rectangle, but with the corners specified in a manner dependent on the writing direction.
+一组不可变的矩形四角半径值，但四个角是按书写方向来指定的。
 
-This can be used to specify a corner radius on the leading or trailing edge of a box, so that it flips to the other side when the text alignment flips (e.g. being on the top right in English text but the top left in Arabic text).
+可用它来为一个盒子的前缘或后缘指定圆角半径，这样当文本对齐方向翻转时（例如英文文本中位于右上角，但在阿拉伯文文本中位于左上角），圆角也会翻转到另一侧。
 
-See also:
+另请参阅：
 
-- [BorderRadius], a variant that uses physical labels (`topLeft` and `topRight` instead of `topStart` and `topEnd`).
+- [BorderRadius]，它是使用物理方位标签（`topLeft` 和 `topRight`，而非 `topStart` 和 `topEnd`）的变体。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ See also:
 const BorderRadiusDirectional.all(Radius radius)
 ```
 
-Creates a border radius where all radii are [radius].
+创建一个圆角半径对象，其所有角的半径均为 [radius]。
 
 ### circular
 
@@ -27,9 +27,9 @@ Creates a border radius where all radii are [radius].
 BorderRadiusDirectional.circular(double radius)
 ```
 
-Creates a border radius where all radii are [Radius.circular(radius)].
+创建一个圆角半径对象，其所有角的半径均为 [Radius.circular(radius)]。
 
-Consider using the `const` [BorderRadiusDirectional.all] constructor for better performance.
+为获得更好的性能，请考虑改用 `const` 修饰的 [BorderRadiusDirectional.all] 构造函数。
 
 ### horizontal
 
@@ -40,7 +40,7 @@ const BorderRadiusDirectional.horizontal({
 })
 ```
 
-Creates a horizontally symmetrical border radius where the start and end sides of the rectangle have the same radii.
+创建一个水平对称的圆角半径对象，其中矩形起始边和结束边的两个角具有相同的半径。
 
 ### only
 
@@ -53,7 +53,7 @@ const BorderRadiusDirectional.only({
 })
 ```
 
-Creates a border radius with only the given non-zero values. The other corners will be right angles.
+创建一个圆角半径对象，仅给定的非零值生效，其余角均为直角。
 
 ### vertical
 
@@ -64,14 +64,15 @@ const BorderRadiusDirectional.vertical({
 })
 ```
 
-Creates a vertically symmetric border radius where the top and bottom sides of the rectangle have the same radii.
+创建一个垂直对称的圆角半径对象，其中矩形顶边和底边的两个角具有相同的半径。
 
 ## 静态属性
 
 ### zero
-A border radius with all zero radii.
 
-Consider using [BorderRadius.zero] instead, since that object has the same effect, but will be cheaper to [resolve].
+一个所有角半径均为零的圆角半径对象。
+
+请考虑改用 [BorderRadius.zero]，因为该对象效果相同，但 [resolve] 的开销更低。
 
 ## 静态方法
 
@@ -85,25 +86,29 @@ BorderRadiusDirectional? lerp(
 )
 ```
 
-Linearly interpolate between two [BorderRadiusDirectional] objects.
+在两个 [BorderRadiusDirectional] 对象之间进行线性插值。
 
-If either is null, this function interpolates from [BorderRadiusDirectional.zero].
+若任一参数为 null，此函数将从 [BorderRadiusDirectional.zero] 开始插值。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### bottomEnd
-The bottom-end [Radius].
+
+下结束角的 [Radius]。
 
 ### bottomStart
-The bottom-start [Radius].
+
+下起始角的 [Radius]。
 
 ### topEnd
-The top-end [Radius].
+
+上结束角的 [Radius]。
 
 ### topStart
-The top-start [Radius].
+
+上起始角的 [Radius]。
 
 ## 操作符
 
@@ -114,7 +119,7 @@ BorderRadiusDirectional operator %(double other)
 ```
 
 override
-Computes the remainder of each corner by the given factor.
+按给定因子计算每个角的余数。
 
 ### *
 
@@ -123,7 +128,7 @@ BorderRadiusDirectional operator *(double other)
 ```
 
 override
-Scales each corner of the [BorderRadiusDirectional] by the given factor.
+按给定因子缩放 [BorderRadiusDirectional] 的每个角。
 
 ### +
 
@@ -131,7 +136,7 @@ Scales each corner of the [BorderRadiusDirectional] by the given factor.
 BorderRadiusDirectional operator +(BorderRadiusDirectional other)
 ```
 
-Returns the sum of two [BorderRadiusDirectional] objects.
+返回两个 [BorderRadiusDirectional] 对象之和。
 
 ### -
 
@@ -139,7 +144,7 @@ Returns the sum of two [BorderRadiusDirectional] objects.
 BorderRadiusDirectional operator -(BorderRadiusDirectional other)
 ```
 
-Returns the difference between two [BorderRadiusDirectional] objects.
+返回两个 [BorderRadiusDirectional] 对象之差。
 
 ### -
 
@@ -148,9 +153,9 @@ BorderRadiusDirectional operator -()
 ```
 
 override
-Returns the [BorderRadiusDirectional] object with each corner negated.
+返回一个各角均取负值的 [BorderRadiusDirectional] 对象。
 
-This is the same as multiplying the object by -1.0.
+这等同于将该对象乘以 -1.0。
 
 ### /
 
@@ -159,7 +164,7 @@ BorderRadiusDirectional operator /(double other)
 ```
 
 override
-Divides each corner of the [BorderRadiusDirectional] by the given factor.
+按给定因子除以 [BorderRadiusDirectional] 的每个角。
 
 ### ~/
 
@@ -168,5 +173,4 @@ BorderRadiusDirectional operator ~/(double other)
 ```
 
 override
-Integer divides each corner of the [BorderRadiusDirectional] by the given factor.
-
+按给定因子对 [BorderRadiusDirectional] 的每个角进行整除。

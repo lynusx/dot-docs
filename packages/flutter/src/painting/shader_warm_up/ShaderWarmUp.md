@@ -3,21 +3,21 @@ title: ShaderWarmUp
 slug: ShaderWarmUp-class
 ---
 
-Interface for drawing an image to warm up Skia shader compilations.
+用于绘制图像以预热 Skia 着色器编译的接口。
 
-When Skia first sees a certain type of draw operation on the GPU, it needs to compile the corresponding shader. The compilation can be slow (20ms- 200ms). Having that time as startup latency is often better than having jank in the middle of an animation.
+当 Skia 首次在 GPU 上看到某种类型的绘制操作时，需要编译对应的着色器。这种编译可能很慢（20ms - 200ms）。把这段时间算作启动延迟，通常比在动画过程中出现卡顿要好。
 
-Therefore, we use this during the [PaintingBinding.initInstances] call to move common shader compilations from animation time to startup time. If needed, app developers can create a custom [ShaderWarmUp] subclass and hand it to [PaintingBinding.shaderWarmUp] before [PaintingBinding.initInstances] is called. Usually, that can be done before calling [runApp].
+因此，我们在 [PaintingBinding.initInstances] 调用期间使用此接口，把常见的着色器编译从动画期间转移到启动期间。如果需要，应用开发者可以创建自定义的 [ShaderWarmUp] 子类，并在调用 [PaintingBinding.initInstances] 之前，将其交给 [PaintingBinding.shaderWarmUp]。通常，这一步可以在调用 [runApp] 之前完成。
 
-To determine whether a draw operation is useful for warming up shaders, check whether it improves the slowest frame rasterization time. Also, tracing with `flutter run --profile --trace-skia` may reveal whether there is shader-compilation-related jank. If there is such jank, some long `GrGLProgramBuilder::finalize` calls would appear in the middle of an animation. Their parent calls, which look like `XyzOp` (e.g., `FillRecOp`, `CircularRRectOp`) would suggest Xyz draw operations are causing the shaders to be compiled. A useful shader warm-up draw operation would eliminate such long compilation calls in the animation. To double-check the warm-up, trace with `flutter run --profile --trace-skia --start-paused`. The `GrGLProgramBuilder` with the associated `XyzOp` should appear during startup rather than in the middle of a later animation.
+要判断某个绘制操作对预热着色器是否有用，可以检查它是否能改善最慢一帧的光栅化时间。另外，使用 `flutter run --profile --trace-skia` 进行追踪，可能会揭示是否存在与着色器编译相关的卡顿。如果存在这种卡顿，动画过程中会出现一些耗时较长的 `GrGLProgramBuilder::finalize` 调用。它们的父调用形如 `XyzOp`（例如 `FillRecOp`、`CircularRRectOp`），这表明 Xyz 绘制操作正在触发着色器编译。一个有用的着色器预热绘制操作，应该能消除动画中这类耗时较长的编译调用。要再次确认预热效果，可以使用 `flutter run --profile --trace-skia --start-paused` 进行追踪。带有相应 `XyzOp` 的 `GrGLProgramBuilder` 应该出现在启动阶段，而不是出现在后续动画的过程中。
 
-This warm-up needs to be run on each individual device because the shader compilation depends on the specific GPU hardware and driver a device has. It can't be pre-computed during the Flutter engine compilation as the engine is device-agnostic.
+这种预热需要在每台设备上单独运行，因为着色器编译取决于设备具体的 GPU 硬件和驱动。由于引擎与设备无关，这一过程无法在 Flutter 引擎编译期间预先计算完成。
 
-If no warm-up is desired (e.g., when the startup latency is crucial), set [PaintingBinding.shaderWarmUp] either to a custom ShaderWarmUp with an empty [warmUpOnCanvas] or null.
+如果不需要预热（例如启动延迟至关重要时），可以将 [PaintingBinding.shaderWarmUp] 设置为一个 [warmUpOnCanvas] 为空实现的自定义 ShaderWarmUp，或者直接设为 null。
 
-See also:
+另请参阅：
 
-- [PaintingBinding.shaderWarmUp], the actual instance of [ShaderWarmUp] that's used to warm up the shaders.
+- [PaintingBinding.shaderWarmUp]，用于预热着色器的实际 [ShaderWarmUp] 实例。
 - <https://docs.flutter.dev/perf/shader>
 
 ## 构造函数
@@ -28,17 +28,18 @@ See also:
 const ShaderWarmUp()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类可以提供 const 构造函数，以便在 const 表达式中使用。
 
 ## 实例属性
 
 ### size
+
 no setter
-The size of the warm up image.
+预热图像的大小。
 
-The exact size shouldn't matter much as long as all draws are onscreen. 100x100 is an arbitrary small size that's easy to fit significant draw calls onto.
+只要所有绘制内容都在屏幕范围内，具体大小并不太重要。100x100 是一个任意选取的小尺寸，足以容纳大量绘制调用。
 
-A custom shader warm up can override this based on targeted devices.
+自定义的着色器预热实现可以根据目标设备重写此属性。
 
 ## 实例方法
 
@@ -48,9 +49,9 @@ A custom shader warm up can override this based on targeted devices.
 Future<void> execute()
 ```
 
-Construct an offscreen image of [size], and execute [warmUpOnCanvas] on a canvas associated with that image.
+构造一个大小为 [size] 的离屏图像，并在与该图像关联的画布上执行 [warmUpOnCanvas]。
 
-Currently, this has no effect when [kIsWeb] is true.
+目前，当 [kIsWeb] 为 true 时，此方法不起作用。
 
 ### warmUpOnCanvas
 
@@ -58,7 +59,6 @@ Currently, this has no effect when [kIsWeb] is true.
 Future<void> warmUpOnCanvas(ui.Canvas canvas)
 ```
 
-Trigger draw operations on a given canvas to warm up GPU shader compilation cache.
+在给定的画布上触发绘制操作，以预热 GPU 着色器编译缓存。
 
-To decide which draw operations to be added to your custom warm up process, consider capturing an skp using `flutter screenshot --vm-service-uri=<uri> --type=skia` and analyzing it with <https://debugger.skia.org/>. Alternatively, one may run the app with `flutter run --trace-skia` and then examine the raster thread in the Flutter DevTools timeline to see which Skia draw operations are commonly used, and which shader compilations are causing jank.
-
+要决定向自定义预热流程中添加哪些绘制操作，可以考虑使用 `flutter screenshot --vm-service-uri=<uri> --type=skia` 捕获一个 skp 文件，并用 <https://debugger.skia.org/> 分析它。另外，也可以使用 `flutter run --trace-skia` 运行应用，然后在 Flutter DevTools 时间线中查看光栅线程，了解哪些 Skia 绘制操作被频繁使用，以及哪些着色器编译正在导致卡顿。

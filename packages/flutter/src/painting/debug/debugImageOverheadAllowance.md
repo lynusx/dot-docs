@@ -3,7 +3,6 @@ title: debugImageOverheadAllowance
 slug: debugImageOverheadAllowance-variable
 ---
 
-The number of bytes an image must use before it triggers inversion when [debugInvertOversizedImages] is true.
+当 [debugInvertOversizedImages] 为 true 时，图像触发反色所需占用的字节数。
 
-Default is 128kb.
-
+默认值为 128kb。

@@ -3,31 +3,31 @@ title: FractionalOffset
 slug: FractionalOffset-class
 ---
 
-An offset that's expressed as a fraction of a [Size].
+一个以 [Size] 的分数形式表示的偏移量。
 
-`FractionalOffset(1.0, 0.0)` represents the top right of the [Size].
+`FractionalOffset(1.0, 0.0)` 表示 [Size] 的右上角。
 
-`FractionalOffset(0.0, 1.0)` represents the bottom left of the [Size].
+`FractionalOffset(0.0, 1.0)` 表示 [Size] 的左下角。
 
-`FractionalOffset(0.5, 2.0)` represents a point half way across the [Size], below the bottom of the rectangle by the height of the [Size].
+`FractionalOffset(0.5, 2.0)` 表示一个位于 [Size] 水平方向正中、并在矩形底部之下偏移了 [Size] 高度的点。
 
-The [FractionalOffset] class specifies offsets in terms of a distance from the top left, regardless of the [TextDirection].
+[FractionalOffset] 类以距左上角的距离来指定偏移量，不受 [TextDirection] 影响。
 
-## Design discussion
+## 设计说明
 
-[FractionalOffset] and [Alignment] are two different representations of the same information: the location within a rectangle relative to the size of the rectangle. The difference between the two classes is in the coordinate system they use to represent the location.
+[FractionalOffset] 和 [Alignment] 是同一信息的两种不同表示方式：矩形内某个位置相对于矩形尺寸的表示。这两个类的区别在于它们所使用的坐标系不同。
 
-[FractionalOffset] uses a coordinate system with an origin in the top-left corner of the rectangle whereas [Alignment] uses a coordinate system with an origin in the center of the rectangle.
+[FractionalOffset] 使用以矩形左上角为原点的坐标系，而 [Alignment] 使用以矩形中心为原点的坐标系。
 
-Historically, [FractionalOffset] predates [Alignment]. When we attempted to make a version of [FractionalOffset] that adapted to the [TextDirection], we ran into difficulty because placing the origin in the top-left corner introduced a left-to-right bias that was hard to remove.
+从历史上看，[FractionalOffset] 早于 [Alignment] 出现。当我们尝试让 [FractionalOffset] 支持根据 [TextDirection] 自适应时，遇到了困难：将原点放在左上角会引入一种从左到右的偏向性，这种偏向性很难消除。
 
-By placing the origin in the center, [Alignment] and [AlignmentDirectional] are able to use the same origin, which means we can use a linear function to resolve an [AlignmentDirectional] into an [Alignment] in both [TextDirection.rtl] and [TextDirection.ltr].
+通过将原点放在中心，[Alignment] 和 [AlignmentDirectional] 得以使用相同的原点，这意味着无论在 [TextDirection.rtl] 还是 [TextDirection.ltr] 下，都可以用一个线性函数将 [AlignmentDirectional] 解析为 [Alignment]。
 
-[Alignment] is better for most purposes than [FractionalOffset] and should be used instead of [FractionalOffset]. We continue to implement [FractionalOffset] to support code that predates [Alignment].
+在大多数场景下，[Alignment] 都比 [FractionalOffset] 更合适，应优先使用 [Alignment] 而非 [FractionalOffset]。我们继续保留 [FractionalOffset] 的实现，是为了支持早于 [Alignment] 出现的代码。
 
-See also:
+另请参阅：
 
-- [Alignment], which uses a coordinate system based on the center of the rectangle instead of the top left corner of the rectangle.
+- [Alignment]，它使用以矩形中心（而非矩形左上角）为基准的坐标系。
 
 ## 构造函数
 
@@ -37,7 +37,7 @@ See also:
 const FractionalOffset(double dx, double dy)
 ```
 
-Creates a fractional offset.
+创建一个分数偏移量。
 
 ### fromOffsetAndRect
 
@@ -45,13 +45,13 @@ Creates a fractional offset.
 FractionalOffset.fromOffsetAndRect(Offset offset, Rect rect)
 ```
 
-Creates a fractional offset from a specific offset and rectangle.
+根据指定的偏移量和矩形创建一个分数偏移量。
 
-The offset is assumed to be relative to the same origin as the rectangle.
+假定该偏移量与矩形使用相同的原点。
 
-If the offset is relative to the top left of the rectangle, use [ FractionalOffset.fromOffsetAndSize] instead, passing `rect.size`.
+如果该偏移量是相对于矩形左上角的，请改用 [FractionalOffset.fromOffsetAndSize]，并传入 `rect.size`。
 
-The returned [FractionalOffset] describes the position of the [Offset] in the [Rect], as a fraction of the [Rect].
+返回的 [FractionalOffset] 以 [Rect] 的分数形式，描述 [Offset] 在 [Rect] 中的位置。
 
 ### fromOffsetAndSize
 
@@ -59,38 +59,47 @@ The returned [FractionalOffset] describes the position of the [Offset] in the [R
 FractionalOffset.fromOffsetAndSize(Offset offset, Size size)
 ```
 
-Creates a fractional offset from a specific offset and size.
+根据指定的偏移量和尺寸创建一个分数偏移量。
 
-The returned [FractionalOffset] describes the position of the [Offset] in the [Size], as a fraction of the [Size].
+返回的 [FractionalOffset] 以 [Size] 的分数形式，描述 [Offset] 在 [Size] 中的位置。
 
 ## 静态属性
 
 ### bottomCenter
-The center point along the bottom edge.
+
+底边中点。
 
 ### bottomLeft
-The bottom left corner.
+
+左下角。
 
 ### bottomRight
-The bottom right corner.
+
+右下角。
 
 ### center
-The center point, both horizontally and vertically.
+
+中心点，水平和垂直方向均居中。
 
 ### centerLeft
-The center point along the left edge.
+
+左边中点。
 
 ### centerRight
-The center point along the right edge.
+
+右边中点。
 
 ### topCenter
-The center point along the top edge.
+
+顶边中点。
 
 ### topLeft
-The top left corner.
+
+左上角。
 
 ### topRight
-The top right corner.
+
+右上角。
 
 ## 静态方法
 
@@ -104,23 +113,25 @@ FractionalOffset? lerp(
 )
 ```
 
-Linearly interpolate between two [FractionalOffset]s.
+在两个 [FractionalOffset] 之间进行线性插值。
 
-If either is null, this function interpolates from [FractionalOffset.center].
+如果其中一个为 null，此函数将从 [FractionalOffset.center] 开始插值。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### dx
-no setter
-The distance fraction in the horizontal direction.
 
-A value of 0.0 corresponds to the leftmost edge. A value of 1.0 corresponds to the rightmost edge. Values are not limited to that range; negative values represent positions to the left of the left edge, and values greater than 1.0 represent positions to the right of the right edge.
+no setter
+水平方向上的距离分数。
+
+值为 0.0 对应最左侧的边缘，值为 1.0 对应最右侧的边缘。取值不限于该范围：负值表示左边缘以左的位置，大于 1.0 的值表示右边缘以右的位置。
 
 ### dy
+
 no setter
-The distance fraction in the vertical direction.
+垂直方向上的距离分数。
 
-A value of 0.0 corresponds to the topmost edge. A value of 1.0 corresponds to the bottommost edge. Values are not limited to that range; negative values represent positions above the top, and values greater than 1.0 represent positions below the bottom.
-
+值为 0.0 对应最顶端的边缘，值为 1.0 对应最底端的边缘。取值不限于该范围：负值表示顶部以上的位置，大于 1.0 的值表示底部以下的位置。
+</content>

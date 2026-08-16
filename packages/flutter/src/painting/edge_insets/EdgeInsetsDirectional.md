@@ -3,13 +3,13 @@ title: EdgeInsetsDirectional
 slug: EdgeInsetsDirectional-class
 ---
 
-An immutable set of offsets in each of the four cardinal directions, but whose horizontal components are dependent on the writing direction.
+一个不可变的偏移量集合，分别对应四个基本方向，但其水平方向的分量取决于书写方向。
 
-This can be used to indicate padding from the left in [TextDirection.ltr] text and padding from the right in [TextDirection.rtl] text without having to be aware of the current text direction.
+此类可用于在 [TextDirection.ltr] 文本中表示距左侧的内边距、在 [TextDirection.rtl] 文本中表示距右侧的内边距，而无需关心当前的文本方向。
 
-See also:
+另请参阅：
 
-- [EdgeInsets], a variant that uses physical labels (left and right instead of start and end).
+- [EdgeInsets]，一个使用物理方位标签（left 和 right，而非 start 和 end）的变体。
 
 ## 构造函数
 
@@ -19,15 +19,16 @@ See also:
 const EdgeInsetsDirectional.all(double value)
 ```
 
-Creates insets where all the offsets are `value`.
+创建一个四周偏移量均为 `value` 的边距对象。
 
 {@tool snippet}
 
-Typical eight-pixel margin on all sides:
+四周边距均为典型的 8 像素：
 
 ```dart
 const EdgeInsetsDirectional.all(8.0)
 ```
+
 {@end-tool}
 
 ### fromSTEB
@@ -41,7 +42,7 @@ const EdgeInsetsDirectional.fromSTEB(
 )
 ```
 
-Creates insets from offsets from the start, top, end, and bottom.
+根据 start、top、end、bottom 四个偏移量创建边距对象。
 
 ### only
 
@@ -54,15 +55,16 @@ const EdgeInsetsDirectional.only({
 })
 ```
 
-Creates insets with only the given values non-zero.
+创建一个仅指定值非零的边距对象。
 
 {@tool snippet}
 
-A margin indent of 40 pixels on the leading side:
+起始一侧的缩进边距为 40 像素：
 
 ```dart
 const EdgeInsetsDirectional.only(start: 40.0)
 ```
+
 {@end-tool}
 
 ### symmetric
@@ -74,24 +76,26 @@ const EdgeInsetsDirectional.symmetric({
 })
 ```
 
-Creates insets with symmetric vertical and horizontal offsets.
+创建一个垂直方向和水平方向偏移量对称的边距对象。
 
-This is equivalent to [EdgeInsets.symmetric], since the inset is the same with either [TextDirection]. This constructor is just a convenience for type compatibility.
+由于该内缩在任意 [TextDirection] 下都是相同的，这等同于 [EdgeInsets.symmetric]。此构造函数只是为了类型兼容性而提供的便捷方式。
 
 {@tool snippet}
-Eight pixel margin above and below, no horizontal margins:
+上下边距为 8 像素，水平方向无边距：
 
 ```dart
 const EdgeInsetsDirectional.symmetric(vertical: 8.0)
 ```
+
 {@end-tool}
 
 ## 静态属性
 
 ### zero
-An [EdgeInsetsDirectional] with zero offsets in each direction.
 
-Consider using [EdgeInsets.zero] instead, since that object has the same effect, but will be cheaper to [resolve].
+一个各方向偏移量均为零的 [EdgeInsetsDirectional]。
+
+建议改用 [EdgeInsets.zero]，因为该对象效果相同，但在 [resolve] 时开销更低。
 
 ## 静态方法
 
@@ -105,40 +109,45 @@ EdgeInsetsDirectional? lerp(
 )
 ```
 
-Linearly interpolate between two [EdgeInsetsDirectional].
+在两个 [EdgeInsetsDirectional] 之间进行线性插值。
 
-If either is null, this function interpolates from [EdgeInsetsDirectional.zero].
+如果其中一个为 null，此函数将从 [EdgeInsetsDirectional.zero] 开始插值。
 
-To interpolate between two [EdgeInsetsGeometry] objects of arbitrary type (either [EdgeInsets] or [EdgeInsetsDirectional]), consider the [EdgeInsetsGeometry.lerp] static method.
+若要在任意类型（[EdgeInsets] 或 [EdgeInsetsDirectional]）的两个 [EdgeInsetsGeometry] 对象之间插值，可以考虑使用静态方法 [EdgeInsetsGeometry.lerp]。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### bottom
-The offset from the bottom.
 
-This value is passed through to [EdgeInsets.bottom] unmodified by the [resolve] method.
+距底部的偏移量。
+
+此值在 [resolve] 方法中会不加修改地传递给 [EdgeInsets.bottom]。
 
 ### end
-The offset from the end side, the side on which the user ends reading text.
 
-This value is normalized into an [EdgeInsets.left] or [EdgeInsets.right] value by the [resolve] method.
+距结束一侧的偏移量，即用户结束阅读文本的一侧。
+
+此值会在 [resolve] 方法中被归一化为 [EdgeInsets.left] 或 [EdgeInsets.right] 的值。
 
 ### flipped
+
 override
 no setter
-An [EdgeInsetsDirectional] with [top] and [bottom] as well as [start] and [end] flipped.
+一个将 [top] 与 [bottom]、[start] 与 [end] 互换后的 [EdgeInsetsDirectional]。
 
 ### start
-The offset from the start side, the side from which the user will start reading text.
 
-This value is normalized into an [EdgeInsets.left] or [EdgeInsets.right] value by the [resolve] method.
+距起始一侧的偏移量，即用户开始阅读文本的一侧。
+
+此值会在 [resolve] 方法中被归一化为 [EdgeInsets.left] 或 [EdgeInsets.right] 的值。
 
 ### top
-The offset from the top.
 
-This value is passed through to [EdgeInsets.top] unmodified by the [resolve] method.
+距顶部的偏移量。
+
+此值在 [resolve] 方法中会不加修改地传递给 [EdgeInsets.top]。
 
 ## 实例方法
 
@@ -153,7 +162,7 @@ EdgeInsetsDirectional copyWith({
 })
 ```
 
-Creates a copy of this EdgeInsetsDirectional but with the given fields replaced with the new values.
+创建此 EdgeInsetsDirectional 的一个副本，并用给定的新值替换对应字段。
 
 ## 操作符
 
@@ -164,7 +173,7 @@ EdgeInsetsDirectional operator %(double other)
 ```
 
 override
-Computes the remainder in each dimension by the given factor.
+计算每个维度按给定因子取余后的结果。
 
 ### *
 
@@ -173,7 +182,7 @@ EdgeInsetsDirectional operator *(double other)
 ```
 
 override
-Scales the [EdgeInsetsDirectional] object in each dimension by the given factor.
+将 [EdgeInsetsDirectional] 对象的每个维度按给定因子缩放。
 
 ### +
 
@@ -181,7 +190,7 @@ Scales the [EdgeInsetsDirectional] object in each dimension by the given factor.
 EdgeInsetsDirectional operator +(EdgeInsetsDirectional other)
 ```
 
-Returns the sum of two [EdgeInsetsDirectional] objects.
+返回两个 [EdgeInsetsDirectional] 对象之和。
 
 ### -
 
@@ -189,7 +198,7 @@ Returns the sum of two [EdgeInsetsDirectional] objects.
 EdgeInsetsDirectional operator -(EdgeInsetsDirectional other)
 ```
 
-Returns the difference between two [EdgeInsetsDirectional] objects.
+返回两个 [EdgeInsetsDirectional] 对象之差。
 
 ### -
 
@@ -198,9 +207,9 @@ EdgeInsetsDirectional operator -()
 ```
 
 override
-Returns the [EdgeInsetsDirectional] object with each dimension negated.
+返回每个维度均取负值后的 [EdgeInsetsDirectional] 对象。
 
-This is the same as multiplying the object by -1.0.
+这等同于将该对象乘以 -1.0。
 
 ### /
 
@@ -209,7 +218,7 @@ EdgeInsetsDirectional operator /(double other)
 ```
 
 override
-Divides the [EdgeInsetsDirectional] object in each dimension by the given factor.
+将 [EdgeInsetsDirectional] 对象的每个维度按给定因子相除。
 
 ### ~/
 
@@ -218,5 +227,5 @@ EdgeInsetsDirectional operator ~/(double other)
 ```
 
 override
-Integer divides the [EdgeInsetsDirectional] object in each dimension by the given factor.
-
+将 [EdgeInsetsDirectional] 对象的每个维度按给定因子做整除。
+</content>

@@ -3,11 +3,11 @@ title: ImageStreamListener
 slug: ImageStreamListener-class
 ---
 
-Interface for receiving notifications about the loading of an image.
+用于接收图像加载通知的接口。
 
-This class overrides [operator ==] and [hashCode] to compare the individual callbacks in the listener, meaning that if you add an instance of this class as a listener (e.g. via [ImageStream.addListener]), you can instantiate a _different_ instance of this class when you remove the listener, and the listener will be properly removed as long as all associated callbacks are equal.
+此类重写了 [operator ==] 和 [hashCode]，以比较监听器中的各个回调，这意味着如果将此类的一个实例添加为监听器（例如通过 [ImageStream.addListener]），在移除该监听器时可以实例化此类的*另一个不同*实例——只要所有相关回调都相等，该监听器就能被正确移除。
 
-Used by [ImageStream] and [ImageStreamCompleter].
+由 [ImageStream] 和 [ImageStreamCompleter] 使用。
 
 ## 构造函数
 
@@ -22,41 +22,44 @@ const ImageStreamListener(
 })
 ```
 
-Creates a new [ImageStreamListener].
+创建一个新的 [ImageStreamListener]。
 
 ## 实例属性
 
 ### onChunk
-Callback for getting notified when a chunk of bytes has been received during the loading of the image.
 
-This callback may fire many times (e.g. when used with a [NetworkImage], where the image bytes are loaded incrementally over the wire) or not at all (e.g. when used with a [MemoryImage], where the image bytes are already available in memory).
+用于在图像加载过程中接收到一块字节数据时获得通知的回调。
 
-This callback may also continue to fire after the [onImage] callback has fired (e.g. for multi-frame images that continue to load after the first frame is available).
+此回调可能会被多次触发（例如与 [NetworkImage] 搭配使用时，图像字节通过网络增量加载），也可能完全不会触发（例如与 [MemoryImage] 搭配使用时，图像字节已经存在于内存中）。
+
+在 [onImage] 回调触发之后，此回调也可能继续触发（例如对于多帧图像，在第一帧可用之后仍继续加载）。
 
 ### onError
-Callback for getting notified when an error occurs while loading an image.
 
-If an error occurs during loading, [onError] will be called instead of [onImage].
+用于在图像加载过程中发生错误时获得通知的回调。
 
-If [onError] is called and does not throw, then the error is considered to be handled. An error handler can explicitly rethrow the exception reported to it to safely indicate that it did not handle the exception.
+如果加载过程中发生错误，将调用 [onError] 而非 [onImage]。
 
-If an image stream has no listeners that handled the error when the error was first encountered, then the error is reported using [FlutterError.reportError], with the [FlutterErrorDetails.silent] flag set to true. This report is suppressed if a listener whose [reportErrors] is false has ever been registered on the completer.
+如果 [onError] 被调用且没有抛出异常，则该错误被视为已处理。错误处理器可以显式地重新抛出传给它的异常，以此安全地表明自己并未处理该异常。
+
+如果某个图像流在首次遇到错误时没有任何监听器处理该错误，则会使用 [FlutterError.reportError] 报告该错误，并将 [FlutterErrorDetails.silent] 标志设为 true。如果该 completer 上曾注册过 [reportErrors] 为 false 的监听器，则会抑制这条报告。
 
 ### onImage
-Callback for getting notified that an image is available.
 
-This callback may fire multiple times (e.g. if the [ImageStreamCompleter] that drives the notifications fires multiple times). An example of such a case would be an image with multiple frames within it (such as an animated GIF).
+用于在图像可用时获得通知的回调。
 
-For more information on how to interpret the parameters to the callback, see the documentation on [ImageListener].
+此回调可能会被多次触发（例如驱动这些通知的 [ImageStreamCompleter] 本身被多次触发时）。此类情形的一个例子是包含多帧的图像（例如动图 GIF）。
 
-See also:
+有关如何解读该回调参数的更多信息，请参阅 [ImageListener] 的文档。
 
-- [onError], which will be called instead of [onImage] if an error occurs during loading.
+另请参阅：
+
+- [onError]，如果加载过程中发生错误，将调用它而非 [onImage]。
 
 ### reportErrors
-Whether to report errors to [FlutterError.onError] after this listener is removed from the [ImageStreamCompleter].
 
-Defaults to true. When false, errors that arrive after removal are silently discarded. This is useful when [FlutterError.onError] is configured to report errors to a server.
+在此监听器从 [ImageStreamCompleter] 移除后，是否仍向 [FlutterError.onError] 报告错误。
 
-The [Image] widget sets this to false when an [Image.errorBuilder] is provided.
+默认值为 true。为 false 时，移除后到达的错误会被静默丢弃。当 [FlutterError.onError] 被配置为向服务器报告错误时，这一点会很有用。
 
+当提供了 [Image.errorBuilder] 时，[Image] 组件会将此值设为 false。

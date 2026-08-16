@@ -3,13 +3,13 @@ title: Gradient
 slug: Gradient-class
 ---
 
-A 2D gradient.
+一个二维渐变。
 
-This is an interface that allows [LinearGradient], [RadialGradient], and [SweepGradient] classes to be used interchangeably in [BoxDecoration]s.
+这是一个接口，使得 [LinearGradient]、[RadialGradient] 和 [SweepGradient] 类可以在 [BoxDecoration] 中互换使用。
 
-See also:
+另请参阅：
 
-- [Gradient](dart-ui/Gradient-class.html), the class in the [dart:ui] library.
+- [Gradient](dart-ui/Gradient-class.html)，[dart:ui] 库中的对应类。
 
 ## 构造函数
 
@@ -23,13 +23,13 @@ const Gradient({
 })
 ```
 
-Initialize the gradient's colors and stops.
+初始化渐变的颜色和 stop 位置。
 
-The [colors] argument must have at least two colors (the length is not verified until the [createShader] method is called).
+[colors] 参数必须至少包含两种颜色（其长度在调用 [createShader] 方法之前不会被校验）。
 
-If specified, the [stops] argument must have the same number of entries as [colors] (this is also not verified until the [createShader] method is called).
+如果指定了 [stops] 参数，其条目数必须与 [colors] 相同（同样在调用 [createShader] 方法之前不会被校验）。
 
-The [transform] argument can be applied to transform _only_ the gradient, without rotating the canvas itself or other geometry on the canvas. For example, a `GradientRotation(math.pi/4)` will result in a [SweepGradient] that starts from a position of 6 o'clock instead of 3 o'clock, assuming no other rotation or perspective transformations have been applied to the [Canvas]. If null, no transformation is applied.
+[transform] 参数可用于**仅**对渐变本身进行变换，而不旋转画布本身或画布上的其他几何图形。例如，假设未对 [Canvas] 应用其他旋转或透视变换，`GradientRotation(math.pi/4)` 会使 [SweepGradient] 从 6 点钟方向（而非 3 点钟方向）开始绘制。如果为 null，则不应用任何变换。
 
 ## 静态方法
 
@@ -39,38 +39,41 @@ The [transform] argument can be applied to transform _only_ the gradient, withou
 Gradient? lerp(Gradient? a, Gradient? b, double t)
 ```
 
-Linearly interpolates between two [Gradient]s.
+在两个 [Gradient] 之间进行线性插值。
 
-This defers to `b`'s [lerpTo] function if `b` is not null. If `b` is null or if its [lerpTo] returns null, it uses `a`'s [lerpFrom] function instead. If both return null, it returns `a` before `t == 0.5` and `b` after `t == 0.5`.
+如果 `b` 不为 null，则优先使用 `b` 的 [lerpTo] 方法；如果 `b` 为 null 或其 [lerpTo] 返回 null，则改用 `a` 的 [lerpFrom] 方法。如果两者都返回 null，则在 `t == 0.5` 之前返回 `a`，之后返回 `b`。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### colors
-The colors the gradient should obtain at each of the stops.
 
-If [stops] is non-null, this list must have the same length as [stops].
+渐变在每个 stop 位置应呈现的颜色。
 
-This list must have at least two colors in it (otherwise, it's not a gradient!).
+如果 [stops] 不为 null，此列表的长度必须与 [stops] 相同。
+
+此列表必须至少包含两种颜色（否则就不能称为渐变）。
 
 ### stops
-A list of values from 0.0 to 1.0 that denote fractions along the gradient.
 
-If non-null, this list must have the same length as [colors].
+一个取值范围为 0.0 到 1.0 的列表，表示沿渐变方向的各个分数位置。
 
-If the first value is not 0.0, then a stop with position 0.0 and a color equal to the first color in [colors] is implied.
+如果不为 null，此列表的长度必须与 [colors] 相同。
 
-If the last value is not 1.0, then a stop with position 1.0 and a color equal to the last color in [colors] is implied.
+如果第一个值不是 0.0，则会隐式添加一个位置为 0.0、颜色与 [colors] 中第一个颜色相同的 stop。
 
-The values in the [stops] list must be in ascending order. If a value in the [stops] list is less than an earlier value in the list, then its value is assumed to equal the previous value.
+如果最后一个值不是 1.0，则会隐式添加一个位置为 1.0、颜色与 [colors] 中最后一个颜色相同的 stop。
 
-If stops is null, then a set of uniformly distributed stops is implied, with the first stop at 0.0 and the last stop at 1.0.
+[stops] 列表中的值必须按升序排列。如果列表中某个值小于其前一个值，则该值会被视为与前一个值相等。
+
+如果 stops 为 null，则会隐式生成一组均匀分布的 stop，第一个 stop 位于 0.0，最后一个位于 1.0。
 
 ### transform
-The transform, if any, to apply to the gradient.
 
-This transform is in addition to any other transformations applied to the canvas, but does not add any transformations to the canvas.
+应用于渐变的变换（如果有的话）。
+
+此变换是在画布已有的其他变换之上额外附加的，但它本身不会为画布添加任何变换。
 
 ## 实例方法
 
@@ -80,11 +83,11 @@ This transform is in addition to any other transformations applied to the canvas
 Shader createShader(Rect rect, {TextDirection? textDirection})
 ```
 
-Creates a [Shader] for this gradient to fill the given rect.
+为此渐变创建一个 [Shader]，用于填充给定的矩形。
 
-If the gradient's configuration is text-direction-dependent, for example it uses [AlignmentDirectional] objects instead of [Alignment] objects, then the `textDirection` argument must not be null.
+如果该渐变的配置依赖文本方向（例如使用 [AlignmentDirectional] 对象而非 [Alignment] 对象），则 `textDirection` 参数不能为 null。
 
-The shader's transform will be resolved from the [transform] of this gradient.
+该 shader 的变换将根据此渐变的 [transform] 来解析。
 
 ### fromColor
 
@@ -92,11 +95,11 @@ The shader's transform will be resolved from the [transform] of this gradient.
 Gradient fromColor(Color color)
 ```
 
-Returns a copy of this gradient with all of its [colors] replaced by the given `color`.
+返回此渐变的一个副本，其中所有 [colors] 都被替换为给定的 `color`。
 
-The geometry of the gradient (such as its [stops] and the subclass-specific positioning) is preserved, so the result paints as a uniform `color`. This is useful to represent a solid color as a gradient, for example when interpolating between a color and a gradient with [lerp].
+渐变的几何形状（例如 [stops] 以及子类特有的位置信息）会被保留，因此结果会呈现为单一的 `color`。这在需要将纯色表示为渐变时很有用，例如在使用 [lerp] 对颜色和渐变进行插值时。
 
-Subclasses should override this method to preserve their own geometry. The base implementation returns a [LinearGradient]; this is sufficient because a gradient with uniform colors paints as a solid color regardless of its geometry.
+子类应重写此方法，以保留自身的几何形状。基类的实现返回一个 [LinearGradient]；这已经足够，因为颜色统一的渐变无论其几何形状如何都会呈现为纯色。
 
 ### lerpFrom
 
@@ -104,17 +107,17 @@ Subclasses should override this method to preserve their own geometry. The base 
 Gradient? lerpFrom(Gradient? a, double t)
 ```
 
-Linearly interpolates from another [Gradient] to `this`.
+从另一个 [Gradient] 向 `this` 进行线性插值。
 
-When implementing this method in subclasses, return null if this class cannot interpolate from `a`. In that case, [lerp] will try `a`'s [lerpTo] method instead.
+在子类中实现此方法时，如果该类无法从 `a` 插值，应返回 null。在这种情况下，[lerp] 会转而尝试 `a` 的 [lerpTo] 方法。
 
-If `a` is null, this must not return null. The base class implements this by deferring to [scale].
+如果 `a` 为 null，此方法不得返回 null。基类的实现方式是转而调用 [scale]。
 
-The `t` argument represents position on the timeline, with 0.0 meaning that the interpolation has not started, returning `a` (or something equivalent to `a`), 1.0 meaning that the interpolation has finished, returning `this` (or something equivalent to `this`), and values in between meaning that the interpolation is at the relevant point on the timeline between `a` and `this`. The interpolation can be extrapolated beyond 0.0 and 1.0, so negative values and values greater than 1.0 are valid (and can easily be generated by curves such as [Curves.elasticInOut]).
+`t` 参数表示在时间线上的位置：0.0 表示插值尚未开始，返回 `a`（或与 `a` 等效的值）；1.0 表示插值已完成，返回 `this`（或与 `this` 等效的值）；介于两者之间的值表示插值处于 `a` 与 `this` 之间时间线上的相应位置。插值可以外推到 0.0 和 1.0 之外，因此负值和大于 1.0 的值也是合法的（例如 [Curves.elasticInOut] 这类曲线就很容易生成这样的值）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
-Instead of calling this directly, use [Gradient.lerp].
+请不要直接调用此方法，而应使用 [Gradient.lerp]。
 
 ### lerpTo
 
@@ -122,19 +125,19 @@ Instead of calling this directly, use [Gradient.lerp].
 Gradient? lerpTo(Gradient? b, double t)
 ```
 
-Linearly interpolates from `this` to another [Gradient].
+从 `this` 向另一个 [Gradient] 进行线性插值。
 
-This is called if `b`'s [lerpTo] did not know how to handle this class.
+如果 `b` 的 [lerpTo] 不知道如何处理此类，就会调用此方法。
 
-When implementing this method in subclasses, return null if this class cannot interpolate from `b`. In that case, [lerp] will apply a default behavior instead.
+在子类中实现此方法时，如果该类无法插值到 `b`，应返回 null。在这种情况下，[lerp] 会改用默认行为。
 
-If `b` is null, this must not return null. The base class implements this by deferring to [scale].
+如果 `b` 为 null，此方法不得返回 null。基类的实现方式是转而调用 [scale]。
 
-The `t` argument represents position on the timeline, with 0.0 meaning that the interpolation has not started, returning `this` (or something equivalent to `this`), 1.0 meaning that the interpolation has finished, returning `b` (or something equivalent to `b`), and values in between meaning that the interpolation is at the relevant point on the timeline between `this` and `b`. The interpolation can be extrapolated beyond 0.0 and 1.0, so negative values and values greater than 1.0 are valid (and can easily be generated by curves such as [Curves.elasticInOut]).
+`t` 参数表示在时间线上的位置：0.0 表示插值尚未开始，返回 `this`（或与 `this` 等效的值）；1.0 表示插值已完成，返回 `b`（或与 `b` 等效的值）；介于两者之间的值表示插值处于 `this` 与 `b` 之间时间线上的相应位置。插值可以外推到 0.0 和 1.0 之外，因此负值和大于 1.0 的值也是合法的（例如 [Curves.elasticInOut] 这类曲线就很容易生成这样的值）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
-Instead of calling this directly, use [Gradient.lerp].
+请不要直接调用此方法，而应使用 [Gradient.lerp]。
 
 ### scale
 
@@ -142,11 +145,11 @@ Instead of calling this directly, use [Gradient.lerp].
 Gradient scale(double factor)
 ```
 
-Returns a new gradient with its properties scaled by the given factor.
+返回一个新渐变，其属性按给定因子缩放。
 
-A factor of 0.0 (or less) should result in a variant of the gradient that is invisible; any two factors epsilon apart should be unnoticeably different from each other at first glance. From this it follows that scaling a gradient with values from 1.0 to 0.0 over time should cause the gradient to smoothly disappear.
+因子为 0.0（或更小）时，得到的渐变变体应不可见；任意两个相差极小（epsilon）的因子，乍看之下应几乎没有区别。由此可知，随时间将渐变的因子从 1.0 缩放到 0.0，应使渐变平滑地消失。
 
-Typically this is the same as interpolating from null (with [lerp]).
+通常这与从 null 进行插值（使用 [lerp]）的效果相同。
 
 ### withOpacity
 
@@ -154,5 +157,5 @@ Typically this is the same as interpolating from null (with [lerp]).
 Gradient withOpacity(double opacity)
 ```
 
-Returns a new [Gradient] with each color set to the given opacity.
-
+返回一个新的 [Gradient]，其中每种颜色都被设置为给定的不透明度。
+</content>

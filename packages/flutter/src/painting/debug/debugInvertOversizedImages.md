@@ -3,11 +3,10 @@ title: debugInvertOversizedImages
 slug: debugInvertOversizedImages-variable
 ---
 
-If true, the framework will color invert and horizontally flip images that have been decoded to a size taking at least [debugImageOverheadAllowance] bytes more than necessary.
+如果为 true，框架会对解码后尺寸比实际所需至少多出 [debugImageOverheadAllowance] 字节的图像进行反色并水平翻转处理。
 
-It will also call [FlutterError.reportError] with information about the image's decoded size and its display size, which can be used resize the asset before shipping it, apply `cacheHeight` or `cacheWidth` parameters, or directly use a [ResizeImage]. Whenever possible, resizing the image asset itself should be preferred, to avoid unnecessary network traffic, disk space usage, and other memory overhead incurred during decoding.
+框架还会调用 [FlutterError.reportError]，报告该图像的解码尺寸及其显示尺寸信息，据此可以在发布前调整素材尺寸、应用 `cacheHeight` 或 `cacheWidth` 参数，或直接使用 [ResizeImage]。应尽可能优先调整图像素材本身的尺寸，以避免解码过程中产生不必要的网络流量、磁盘空间占用和其他内存开销。
 
-Developers using this flag should test their application on appropriate devices and display sizes for their expected deployment targets when using these parameters. For example, an application that responsively resizes images for a desktop and mobile layout should avoid decoding all images at sizes appropriate for mobile when on desktop. Applications should also avoid animating these parameters, as each change will result in a newly decoded image. For example, an image that always grows into view should decode only at its largest size, whereas an image that normally is a thumbnail and then pops into view should be decoded at its smallest size for the thumbnail and the largest size when needed.
+使用这些参数的开发者，应针对预期部署目标的相应设备和显示尺寸测试应用程序。例如，一个针对桌面端和移动端布局做响应式图像缩放的应用程序，在桌面端运行时应避免把所有图像都解码为适合移动端的尺寸。应用程序还应避免对这些参数做动画处理，因为每次更改都会导致图像被重新解码。例如，一个始终放大展示的图像应仅按其最大尺寸解码，而一个通常以缩略图形式展示、随后放大展示的图像，则应在缩略图状态下按最小尺寸解码，仅在需要时才按最大尺寸解码。
 
-This has no effect unless asserts are enabled.
-
+除非启用了断言，否则此设置不起作用。

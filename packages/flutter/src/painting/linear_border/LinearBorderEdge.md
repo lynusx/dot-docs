@@ -3,13 +3,13 @@ title: LinearBorderEdge
 slug: LinearBorderEdge-class
 ---
 
-Defines the relative size and alignment of one [LinearBorder] edge.
+定义 [LinearBorder] 某条边的相对大小和对齐方式。
 
-A [LinearBorder] defines a box outline as zero to four edges, each of which is rendered as a single line. The width and color of the lines is defined by [LinearBorder.side].
+[LinearBorder] 将盒状轮廓定义为零到四条边，每条边都渲染为一条单独的线。这些线的宽度和颜色由 [LinearBorder.side] 定义。
 
-Each line's length is defined by [size], a value between 0.0 and 1.0 (the default) which defines the length as a percentage of the length of a box edge.
+每条线的长度由 [size] 定义，其取值介于 0.0 到 1.0（默认值）之间，表示该长度占盒状边长度的百分比。
 
-When [size] is less than 1.0, the line is aligned within the available space according to [alignment], a value between -1.0 and 1.0.  The default is 0.0, which means centered, -1.0 means align on the "start" side, and 1.0 means align on the "end" side. The meaning of start and end depend on the current [TextDirection], see [Directionality].
+当 [size] 小于 1.0 时，该线会根据 [alignment] 在可用空间内对齐，[alignment] 的取值介于 -1.0 到 1.0 之间。默认值为 0.0，表示居中对齐；-1.0 表示在"起始端"对齐；1.0 表示在"结束端"对齐。起始端和结束端的具体含义取决于当前的 [TextDirection]，参见 [Directionality]。
 
 ## 构造函数
 
@@ -19,9 +19,9 @@ When [size] is less than 1.0, the line is aligned within the available space acc
 const LinearBorderEdge({double size = 1.0, double alignment = 0.0})
 ```
 
-Defines one side of a [LinearBorder].
+定义 [LinearBorder] 的一条边。
 
-The values of [size] and [alignment] must be between 0.0 and 1.0, and -1.0 and 1.0 respectively.
+[size] 和 [alignment] 的取值必须分别介于 0.0 到 1.0 之间，以及 -1.0 到 1.0 之间。
 
 ## 静态方法
 
@@ -35,19 +35,20 @@ LinearBorderEdge? lerp(
 )
 ```
 
-Linearly interpolates between two [LinearBorder]s.
+在两个 [LinearBorder] 之间进行线性插值。
 
-If both `a` and `b` are null then null is returned. If `a` is null then we interpolate to `b` varying [size] from 0.0 to `b.size`. If `b` is null then we interpolate from `a` varying size from `a.size` to zero. Otherwise both values are interpolated.
+如果 `a` 和 `b` 都为 null，则返回 null。如果 `a` 为 null，则插值方向趋向 `b`，[size] 从 0.0 变化到 `b.size`。如果 `b` 为 null，则从 `a` 出发进行插值，size 从 `a.size` 变化到零。否则，会同时对两个值进行插值。
 
 ## 实例属性
 
 ### alignment
-A value between -1.0 and 1.0 that defines how edges for which [size] is less than 1.0 are aligned relative to the corresponding box edge.
 
-- -1.0, aligned in the "start" direction. That's left for [TextDirection.ltr] and right for [TextDirection.rtl].
-- 0.0, centered.
-- 1.0, aligned in the "end" direction. That's right for [TextDirection.ltr] and left for [TextDirection.rtl].
+一个介于 -1.0 到 1.0 之间的值，定义当 [size] 小于 1.0 时，边如何相对于对应的盒状边进行对齐。
+
+- -1.0，表示朝"起始端"方向对齐。对于 [TextDirection.ltr] 是左侧，对于 [TextDirection.rtl] 是右侧。
+- 0.0，表示居中对齐。
+- 1.0，表示朝"结束端"方向对齐。对于 [TextDirection.ltr] 是右侧，对于 [TextDirection.rtl] 是左侧。
 
 ### size
-A value between 0.0 and 1.0 that defines the length of the edge as a percentage of the length of the corresponding box edge. Default is 1.0.
 
+一个介于 0.0 到 1.0 之间的值，定义该边长度占对应盒状边长度的百分比。默认值为 1.0。

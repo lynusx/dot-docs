@@ -10,13 +10,12 @@ bool debugCheckCanResolveTextDirection(
 )
 ```
 
-Asserts that a given [TextDirection] is not null.
+断言给定的 [TextDirection] 不为 null。
 
-Used by painting library classes that require a [TextDirection] to resolve their properties, such as [BorderRadiusDirectional].
+供 painting 库中需要 [TextDirection] 来解析其属性的类使用，例如 [BorderRadiusDirectional]。
 
-Does nothing if asserts are disabled. Always returns true.
+如果禁用了断言，则不执行任何操作。始终返回 true。
 
-See also:
+另请参阅：
 
-- [debugCheckHasDirectionality], which is a similar widgets-library level function.
-
+- [debugCheckHasDirectionality]，一个类似的 widgets 库层面的函数。

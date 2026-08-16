@@ -3,24 +3,25 @@ title: Axis
 slug: Axis-enum
 ---
 
-The two cardinal directions in two dimensions.
+二维空间中的两个基本方向。
 
-The axis is always relative to the current coordinate space. This means, for example, that a [horizontal] axis might actually be diagonally from top right to bottom left, due to some local [Transform] applied to the scene.
+该轴始终相对于当前坐标空间。例如，这意味着由于场景中应用了某个局部 [Transform]，一个 [horizontal] 轴实际上可能是从右上到左下的对角线方向。
 
-See also:
+另请参阅：
 
-- [AxisDirection], which is a directional version of this enum (with values like left and right, rather than just horizontal).
-- [TextDirection], which disambiguates between left-to-right horizontal content and right-to-left horizontal content.
+- [AxisDirection]，此枚举的方向性版本（取值为左、右等，而不仅仅是水平）。
+- [TextDirection]，用于区分从左到右的水平内容和从右到左的水平内容。
 
 ## 枚举值
 
 ### horizontal
-Left and right.
 
-See also:
+左右方向。
 
-- [TextDirection], which disambiguates between left-to-right horizontal content and right-to-left horizontal content.
+另请参阅：
+
+- [TextDirection]，用于区分从左到右的水平内容和从右到左的水平内容。
 
 ### vertical
-Up and down.
 
+上下方向。

@@ -3,11 +3,11 @@ title: InlineSpanSemanticsInformation
 slug: InlineSpanSemanticsInformation-class
 ---
 
-The textual and semantic label information for an [InlineSpan].
+[InlineSpan] 的文本与语义标签信息。
 
-For [PlaceholderSpan]s, [InlineSpanSemanticsInformation.placeholder] is used by default.
+对于 [PlaceholderSpan]，默认使用 [InlineSpanSemanticsInformation.placeholder]。
 
-See also:
+另请参阅：
 
 - [InlineSpan.getSemanticsInformation]
 
@@ -26,37 +26,44 @@ const InlineSpanSemanticsInformation(
 })
 ```
 
-Constructs an object that holds the text and semantics label values of an [InlineSpan].
+构造一个对象，保存 [InlineSpan] 的文本和语义标签的值。
 
-Use [InlineSpanSemanticsInformation.placeholder] instead of directly setting [isPlaceholder].
+请使用 [InlineSpanSemanticsInformation.placeholder]，而不要直接设置 [isPlaceholder]。
 
 ## 静态属性
 
 ### placeholder
-The text info for a [PlaceholderSpan].
+
+[PlaceholderSpan] 的文本信息。
 
 ## 实例属性
 
 ### isPlaceholder
-Whether this is for a placeholder span.
+
+此对象是否用于占位符 span。
 
 ### recognizer
-The gesture recognizer, if any, for this span.
+
+此 span 的手势识别器（如果有）。
 
 ### requiresOwnNode
-True if this configuration should get its own semantics node.
 
-This will be the case if the [recognizer] is not null, or if [isPlaceholder] is true, or if [semanticsIdentifier] has a value.
+如果此配置应拥有自己的语义节点，则为 true。
+
+如果 [recognizer] 不为 null，或者 [isPlaceholder] 为 true，或者 [semanticsIdentifier] 有值，就属于这种情况。
 
 ### semanticsIdentifier
-The semanticsIdentifier, if any.
+
+语义标识符（semanticsIdentifier），如果有。
 
 ### semanticsLabel
-The semanticsLabel, if any.
+
+语义标签（semanticsLabel），如果有。
 
 ### stringAttributes
-The string attributes attached to this semantics information
+
+附加到此语义信息上的字符串属性。
 
 ### text
-The text value, if any. For [PlaceholderSpan]s, this will be the unicode placeholder value.
 
+文本值（如果有）。对于 [PlaceholderSpan]，此值将是 Unicode 占位符值。

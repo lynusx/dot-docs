@@ -3,11 +3,11 @@ title: BorderRadiusGeometry
 slug: BorderRadiusGeometry-class
 ---
 
-Base class for [BorderRadius] that allows for text-direction aware resolution.
+[BorderRadius] 的基类，支持感知文本方向的解析。
 
-A property or argument of this type accepts classes created either with [ BorderRadius.only] and its variants, or [BorderRadiusDirectional.only] and its variants.
+此类型的属性或参数既接受用 [BorderRadius.only] 及其变体创建的类，也接受用 [BorderRadiusDirectional.only] 及其变体创建的类。
 
-To convert a [BorderRadiusGeometry] object of indeterminate type into a [BorderRadius] object, call the [resolve] method.
+要将类型不确定的 [BorderRadiusGeometry] 对象转换为 [BorderRadius] 对象，请调用 [resolve] 方法。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ To convert a [BorderRadiusGeometry] object of indeterminate type into a [BorderR
 const BorderRadiusGeometry()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ### all
 
@@ -25,7 +25,7 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const BorderRadiusGeometry.all(Radius radius)
 ```
 
-Creates a [BorderRadius] where all radii are `radius`.
+创建一个 [BorderRadius]，其所有角的半径均为 `radius`。
 
 ### circular
 
@@ -33,9 +33,9 @@ Creates a [BorderRadius] where all radii are `radius`.
 BorderRadiusGeometry.circular(double radius)
 ```
 
-Creates a [BorderRadius] where all radii are [Radius.circular(radius)].
+创建一个 [BorderRadius]，其所有角的半径均为 [Radius.circular(radius)]。
 
-Consider using the `const` [BorderRadiusGeometry.all] constructor for better performance.
+为获得更好的性能，请考虑改用 `const` 修饰的 [BorderRadiusGeometry.all] 构造函数。
 
 ### directional
 
@@ -48,9 +48,9 @@ const BorderRadiusGeometry.directional({
 })
 ```
 
-Creates a [BorderRadiusDirectional] with only the given non-zero values.
+创建一个 [BorderRadiusDirectional]，仅给定的非零值生效。
 
-The other corners will be right angles.
+其余角均为直角。
 
 ### horizontal
 
@@ -63,9 +63,9 @@ BorderRadiusGeometry.horizontal({
 })
 ```
 
-Creates a horizontally symmetrical border radius.
+创建一个水平对称的圆角半径对象。
 
-Utilizing the `left` and `right` properties will return a [BorderRadius], while `start` and `end` will yield a [BorderRadiusDirectional]. These properties cannot be used interchangeably.
+使用 `left` 和 `right` 属性将返回一个 [BorderRadius]，而使用 `start` 和 `end` 则会得到一个 [BorderRadiusDirectional]。这些属性不能混用。
 
 ### only
 
@@ -78,9 +78,9 @@ const BorderRadiusGeometry.only({
 })
 ```
 
-Creates a [BorderRadius] with only the given non-zero values.
+创建一个 [BorderRadius]，仅给定的非零值生效。
 
-The other corners will be right angles.
+其余角均为直角。
 
 ### vertical
 
@@ -88,12 +88,13 @@ The other corners will be right angles.
 const BorderRadiusGeometry.vertical({Radius top, Radius bottom})
 ```
 
-Creates a vertically symmetric [BorderRadius] where the top and bottom sides of the rectangle have the same radii.
+创建一个垂直对称的 [BorderRadius]，其中矩形顶边和底边的两个角具有相同的半径。
 
 ## 静态属性
 
 ### zero
-A [BorderRadius] with all zero radii.
+
+一个所有角半径均为零的 [BorderRadius]。
 
 ## 静态方法
 
@@ -107,11 +108,11 @@ BorderRadiusGeometry? lerp(
 )
 ```
 
-Linearly interpolate between two [BorderRadiusGeometry] objects.
+在两个 [BorderRadiusGeometry] 对象之间进行线性插值。
 
-If either is null, this function interpolates from [BorderRadius.zero], and the result is an object of the same type as the non-null argument. (If both are null, this returns null.)
+若任一参数为 null，此函数将从 [BorderRadius.zero] 开始插值，且结果与非 null 参数的类型相同（若两者均为 null，则返回 null）。
 
-If [lerp] is applied to two objects of the same type ([BorderRadius] or [BorderRadiusDirectional]), an object of that type will be returned (though this is not reflected in the type system). Otherwise, an object representing a combination of both is returned. That object can be turned into a concrete [BorderRadius] using [resolve].
+若 [lerp] 应用于两个类型相同的对象（均为 [BorderRadius] 或均为 [BorderRadiusDirectional]），则返回该类型的对象（尽管类型系统未体现这一点）。否则，将返回一个表示两者组合的对象，该对象可通过 [resolve] 转换为具体的 [BorderRadius]。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -123,11 +124,11 @@ If [lerp] is applied to two objects of the same type ([BorderRadius] or [BorderR
 BorderRadiusGeometry add(BorderRadiusGeometry other)
 ```
 
-Returns the sum of two [BorderRadiusGeometry] objects.
+返回两个 [BorderRadiusGeometry] 对象之和。
 
-If you know you are adding two [BorderRadius] or two [BorderRadiusDirectional] objects, consider using the `+` operator instead, which always returns an object of the same type as the operands, and is typed accordingly.
+如果确定是在对两个 [BorderRadius] 或两个 [BorderRadiusDirectional] 对象求和，请考虑改用 `+` 操作符，它总是返回与操作数类型相同的对象，且类型标注更准确。
 
-If [add] is applied to two objects of the same type ([BorderRadius] or [BorderRadiusDirectional]), an object of that type will be returned (though this is not reflected in the type system). Otherwise, an object representing a combination of both is returned. That object can be turned into a concrete [BorderRadius] using [resolve].
+若 [add] 应用于两个类型相同的对象（均为 [BorderRadius] 或均为 [BorderRadiusDirectional]），则返回该类型的对象（尽管类型系统未体现这一点）。否则，将返回一个表示两者组合的对象，该对象可通过 [resolve] 转换为具体的 [BorderRadius]。
 
 ### resolve
 
@@ -135,12 +136,12 @@ If [add] is applied to two objects of the same type ([BorderRadius] or [BorderRa
 BorderRadius resolve(TextDirection? direction)
 ```
 
-Convert this instance into a [BorderRadius], so that the radii are expressed for specific physical corners (top-left, top-right, etc) rather than in a direction-dependent manner.
+将此实例转换为 [BorderRadius]，使各半径以特定的物理角（左上角、右上角等）表示，而非以依赖方向的方式表示。
 
-See also:
+另请参阅：
 
-- [BorderRadius], for which this is a no-op (returns itself).
-- [BorderRadiusDirectional], which flips the horizontal direction based on the `direction` argument.
+- [BorderRadius]，对它调用此方法是空操作（返回自身）。
+- [BorderRadiusDirectional]，它会根据 `direction` 参数翻转水平方向。
 
 ### subtract
 
@@ -148,13 +149,13 @@ See also:
 BorderRadiusGeometry subtract(BorderRadiusGeometry other)
 ```
 
-Returns the difference between two [BorderRadiusGeometry] objects.
+返回两个 [BorderRadiusGeometry] 对象之差。
 
-If you know you are applying this to two [BorderRadius] or two [BorderRadiusDirectional] objects, consider using the binary infix `-` operator instead, which always returns an object of the same type as the operands, and is typed accordingly.
+如果确定是在对两个 [BorderRadius] 或两个 [BorderRadiusDirectional] 对象执行此操作，请考虑改用二元中缀 `-` 操作符，它总是返回与操作数类型相同的对象，且类型标注更准确。
 
-If [subtract] is applied to two objects of the same type ([BorderRadius] or [BorderRadiusDirectional]), an object of that type will be returned (though this is not reflected in the type system). Otherwise, an object representing a combination of both is returned. That object can be turned into a concrete [BorderRadius] using [resolve].
+若 [subtract] 应用于两个类型相同的对象（均为 [BorderRadius] 或均为 [BorderRadiusDirectional]），则返回该类型的对象（尽管类型系统未体现这一点）。否则，将返回一个表示两者组合的对象，该对象可通过 [resolve] 转换为具体的 [BorderRadius]。
 
-This method returns the same result as [add] applied to the result of negating the argument (using the prefix unary `-` operator or multiplying the argument by -1.0 using the `*` operator).
+此方法返回的结果，与将参数取负（通过一元前缀 `-` 操作符，或用 `*` 操作符将参数乘以 -1.0）后再应用 [add] 的结果相同。
 
 ## 操作符
 
@@ -164,11 +165,11 @@ This method returns the same result as [add] applied to the result of negating t
 BorderRadiusGeometry operator %(double other)
 ```
 
-Computes the remainder of each corner by the given factor.
+按给定因子计算每个角的余数。
 
-This operator returns an object of the same type as the operand.
+此操作符返回与操作数类型相同的对象。
 
-This operator may have unexpected results when applied to a mixture of [BorderRadius] and [BorderRadiusDirectional] objects.
+若将此操作符应用于混合了 [BorderRadius] 和 [BorderRadiusDirectional] 的对象，可能产生意外结果。
 
 ### *
 
@@ -176,9 +177,9 @@ This operator may have unexpected results when applied to a mixture of [BorderRa
 BorderRadiusGeometry operator *(double other)
 ```
 
-Scales the [BorderRadiusGeometry] object's corners by the given factor.
+按给定因子缩放 [BorderRadiusGeometry] 对象的各个角。
 
-This operator returns an object of the same type as the operand.
+此操作符返回与操作数类型相同的对象。
 
 ### -
 
@@ -186,11 +187,11 @@ This operator returns an object of the same type as the operand.
 BorderRadiusGeometry operator -()
 ```
 
-Returns the [BorderRadiusGeometry] object with each corner radius negated.
+返回一个各角半径均取负值的 [BorderRadiusGeometry] 对象。
 
-This is the same as multiplying the object by -1.0.
+这等同于将该对象乘以 -1.0。
 
-This operator returns an object of the same type as the operand.
+此操作符返回与操作数类型相同的对象。
 
 ### /
 
@@ -198,9 +199,9 @@ This operator returns an object of the same type as the operand.
 BorderRadiusGeometry operator /(double other)
 ```
 
-Divides the [BorderRadiusGeometry] object's corners by the given factor.
+按给定因子除以 [BorderRadiusGeometry] 对象的各个角。
 
-This operator returns an object of the same type as the operand.
+此操作符返回与操作数类型相同的对象。
 
 ### ~/
 
@@ -208,9 +209,8 @@ This operator returns an object of the same type as the operand.
 BorderRadiusGeometry operator ~/(double other)
 ```
 
-Integer divides the [BorderRadiusGeometry] object's corners by the given factor.
+按给定因子对 [BorderRadiusGeometry] 对象的各个角进行整除。
 
-This operator returns an object of the same type as the operand.
+此操作符返回与操作数类型相同的对象。
 
-This operator may have unexpected results when applied to a mixture of [BorderRadius] and [BorderRadiusDirectional] objects.
-
+若将此操作符应用于混合了 [BorderRadius] 和 [BorderRadiusDirectional] 的对象，可能产生意外结果。

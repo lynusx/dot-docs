@@ -3,30 +3,30 @@ title: Alignment
 slug: Alignment-class
 ---
 
-A point within a rectangle.
+矩形内的一个点。
 
-`Alignment(0.0, 0.0)` represents the center of the rectangle. The distance from -1.0 to +1.0 is the distance from one side of the rectangle to the other side of the rectangle. Therefore, 2.0 units horizontally (or vertically) is equivalent to the width (or height) of the rectangle.
+`Alignment(0.0, 0.0)` 表示矩形的中心。从 -1.0 到 +1.0 的距离，就是矩形从一侧到另一侧的距离。因此，水平（或垂直）方向上的 2.0 个单位相当于矩形的宽度（或高度）。
 
-`Alignment(-1.0, -1.0)` represents the top left of the rectangle.
+`Alignment(-1.0, -1.0)` 表示矩形的左上角。
 
-`Alignment(1.0, 1.0)` represents the bottom right of the rectangle.
+`Alignment(1.0, 1.0)` 表示矩形的右下角。
 
-`Alignment(0.0, 3.0)` represents a point that is horizontally centered with respect to the rectangle and vertically below the bottom of the rectangle by the height of the rectangle.
+`Alignment(0.0, 3.0)` 表示这样一个点：水平方向相对于矩形居中，垂直方向位于矩形底部下方、距离为矩形高度的位置。
 
-`Alignment(0.0, -0.5)` represents a point that is horizontally centered with respect to the rectangle and vertically half way between the top edge and the center.
+`Alignment(0.0, -0.5)` 表示这样一个点：水平方向相对于矩形居中，垂直方向位于顶边与中心之间的中点。
 
-`Alignment(x, y)` in a rectangle with height h and width w describes the point (x * w/2 + w/2, y * h/2 + h/2) in the coordinate system of the rectangle.
+对于高度为 h、宽度为 w 的矩形，`Alignment(x, y)` 描述的是该矩形坐标系中的点 (x * w/2 + w/2, y * h/2 + h/2)。
 
-[Alignment] uses visual coordinates, which means increasing [x] moves the point from left to right. To support layouts with a right-to-left [TextDirection], consider using [AlignmentDirectional], in which the direction the point moves when increasing the horizontal value depends on the [TextDirection].
+[Alignment] 使用视觉坐标系，这意味着 [x] 增大时，该点从左向右移动。要支持从右到左的 [TextDirection] 布局，可以考虑使用 [AlignmentDirectional]，其中水平值增大时该点移动的方向取决于 [TextDirection]。
 
-A variety of widgets use [Alignment] in their configuration, most notably:
+多种组件在其配置中使用 [Alignment]，其中最主要的是：
 
-- [Align] positions a child according to an [Alignment].
+- [Align] 根据 [Alignment] 定位其子组件。
 
-See also:
+另请参阅：
 
-- [AlignmentDirectional], which has a horizontal coordinate orientation that depends on the [TextDirection].
-- [AlignmentGeometry], which is an abstract type that is agnostic as to whether the horizontal direction depends on the [TextDirection].
+- [AlignmentDirectional]，其水平坐标方向取决于 [TextDirection]。
+- [AlignmentGeometry]，一个抽象类型，不关心水平方向是否取决于 [TextDirection]。
 
 ## 构造函数
 
@@ -36,36 +36,45 @@ See also:
 const Alignment(double x, double y)
 ```
 
-Creates an alignment.
+创建一个对齐方式。
 
 ## 静态属性
 
 ### bottomCenter
-The center point along the bottom edge.
+
+沿底边的中心点。
 
 ### bottomLeft
-The bottom left corner.
+
+左下角。
 
 ### bottomRight
-The bottom right corner.
+
+右下角。
 
 ### center
-The center point, both horizontally and vertically.
+
+水平和垂直方向都居中的中心点。
 
 ### centerLeft
-The center point along the left edge.
+
+沿左边的中心点。
 
 ### centerRight
-The center point along the right edge.
+
+沿右边的中心点。
 
 ### topCenter
-The center point along the top edge.
+
+沿顶边的中心点。
 
 ### topLeft
-The top left corner.
+
+左上角。
 
 ### topRight
-The top right corner.
+
+右上角。
 
 ## 静态方法
 
@@ -75,23 +84,25 @@ The top right corner.
 Alignment? lerp(Alignment? a, Alignment? b, double t)
 ```
 
-Linearly interpolate between two [Alignment]s.
+在两个 [Alignment] 之间进行线性插值。
 
-If either is null, this function interpolates from [Alignment.center].
+如果其中任意一个为 null，此函数会从 [Alignment.center] 开始插值。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### x
-The distance fraction in the horizontal direction.
 
-A value of -1.0 corresponds to the leftmost edge. A value of 1.0 corresponds to the rightmost edge. Values are not limited to that range; values less than -1.0 represent positions to the left of the left edge, and values greater than 1.0 represent positions to the right of the right edge.
+水平方向上的距离比例。
+
+值为 -1.0 对应最左边缘，值为 1.0 对应最右边缘。取值不限于该范围：小于 -1.0 的值表示左边缘以左的位置，大于 1.0 的值表示右边缘以右的位置。
 
 ### y
-The distance fraction in the vertical direction.
 
-A value of -1.0 corresponds to the topmost edge. A value of 1.0 corresponds to the bottommost edge. Values are not limited to that range; values less than -1.0 represent positions above the top, and values greater than 1.0 represent positions below the bottom.
+垂直方向上的距离比例。
+
+值为 -1.0 对应最顶部边缘，值为 1.0 对应最底部边缘。取值不限于该范围：小于 -1.0 的值表示顶部以上的位置，大于 1.0 的值表示底部以下的位置。
 
 ## 实例方法
 
@@ -101,7 +112,7 @@ A value of -1.0 corresponds to the topmost edge. A value of 1.0 corresponds to t
 Offset alongOffset(Offset other)
 ```
 
-Returns the offset that is this fraction in the direction of the given offset.
+返回沿给定偏移方向、按该比例计算出的偏移量。
 
 ### alongSize
 
@@ -109,7 +120,7 @@ Returns the offset that is this fraction in the direction of the given offset.
 Offset alongSize(Size other)
 ```
 
-Returns the offset that is this fraction within the given size.
+返回在给定尺寸范围内、按该比例计算出的偏移量。
 
 ### inscribe
 
@@ -117,9 +128,9 @@ Returns the offset that is this fraction within the given size.
 Rect inscribe(Size size, Rect rect)
 ```
 
-Returns a rect of the given size, aligned within given rect as specified by this alignment.
+返回一个具有给定尺寸的矩形，该矩形按此对齐方式在给定矩形内对齐。
 
-For example, a 100×100 size inscribed on a 200×200 rect using [Alignment.topLeft] would be the 100×100 rect at the top left of the 200×200 rect.
+例如，使用 [Alignment.topLeft] 将一个 100×100 的尺寸内接于一个 200×200 的矩形中，得到的结果就是位于该 200×200 矩形左上角的 100×100 矩形。
 
 ### withinRect
 
@@ -127,7 +138,7 @@ For example, a 100×100 size inscribed on a 200×200 rect using [Alignment.topLe
 Offset withinRect(Rect rect)
 ```
 
-Returns the point that is this fraction within the given rect.
+返回给定矩形内、按此比例计算出的点。
 
 ## 操作符
 
@@ -138,7 +149,7 @@ Alignment operator %(double other)
 ```
 
 override
-Computes the remainder in each dimension by the given factor.
+按给定因子计算每个维度上的余数。
 
 ### *
 
@@ -147,7 +158,7 @@ Alignment operator *(double other)
 ```
 
 override
-Scales the [Alignment] in each dimension by the given factor.
+按给定因子缩放 [Alignment] 的每个维度。
 
 ### +
 
@@ -155,7 +166,7 @@ Scales the [Alignment] in each dimension by the given factor.
 Alignment operator +(Alignment other)
 ```
 
-Returns the sum of two [Alignment]s.
+返回两个 [Alignment] 的和。
 
 ### -
 
@@ -163,7 +174,7 @@ Returns the sum of two [Alignment]s.
 Alignment operator -(Alignment other)
 ```
 
-Returns the difference between two [Alignment]s.
+返回两个 [Alignment] 的差。
 
 ### -
 
@@ -172,7 +183,7 @@ Alignment operator -()
 ```
 
 override
-Returns the negation of the given [Alignment].
+返回给定 [Alignment] 的负值。
 
 ### /
 
@@ -181,7 +192,7 @@ Alignment operator /(double other)
 ```
 
 override
-Divides the [Alignment] in each dimension by the given factor.
+按给定因子对 [Alignment] 的每个维度做除法。
 
 ### ~/
 
@@ -190,5 +201,4 @@ Alignment operator ~/(double other)
 ```
 
 override
-Integer divides the [Alignment] in each dimension by the given factor.
-
+按给定因子对 [Alignment] 的每个维度做整除。

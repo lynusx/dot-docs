@@ -3,13 +3,13 @@ title: DecorationImagePainter
 slug: DecorationImagePainter-class
 ---
 
-The painter for a [DecorationImage].
+[DecorationImage] 的绘制器。
 
-To obtain a painter, call [DecorationImage.createPainter].
+要获取绘制器，请调用 [DecorationImage.createPainter]。
 
-To paint, call [paint]. The `onChanged` callback passed to [DecorationImage.createPainter] will be called if the image needs to paint again (e.g. because it is animated or because it had not yet loaded the first time the [paint] method was called).
+要进行绘制，请调用 [paint]。若图像需要重新绘制（例如因为它是动画，或因为首次调用 [paint] 方法时它尚未加载完成），则会触发传给 [DecorationImage.createPainter] 的 `onChanged` 回调。
 
-This object should be disposed using the [dispose] method when it is no longer needed.
+当此对象不再需要时，应使用 [dispose] 方法释放它。
 
 ## 实例方法
 
@@ -19,11 +19,11 @@ This object should be disposed using the [dispose] method when it is no longer n
 void dispose()
 ```
 
-Releases the resources used by this painter.
+释放此绘制器所使用的资源。
 
-This should be called whenever the painter is no longer needed.
+每当不再需要此绘制器时，都应调用此方法。
 
-After this method has been called, the object is no longer usable.
+调用此方法后，该对象将不再可用。
 
 ### paint
 
@@ -38,15 +38,14 @@ void paint(
 })
 ```
 
-Draw the image onto the given canvas.
+将图像绘制到给定的画布上。
 
-The image is drawn at the position and size given by the `rect` argument.
+图像绘制在 `rect` 参数指定的位置和大小处。
 
-The image is clipped to the given `clipPath`, if any.
+若提供了 `clipPath`，图像会按其裁剪。
 
-The `configuration` object is used to resolve the image (e.g. to pick resolution-specific assets), and to implement the [DecorationImage.matchTextDirection] feature.
+`configuration` 对象用于解析图像（例如选取特定分辨率的素材），并用于实现 [DecorationImage.matchTextDirection] 功能。
 
-If the image needs to be painted again, e.g. because it is animated or because it had not yet been loaded the first time this method was called, then the `onChanged` callback passed to [DecorationImage.createPainter] will be called.
+若图像需要重新绘制（例如因为它是动画，或因为首次调用此方法时它尚未加载完成），则会触发传给 [DecorationImage.createPainter] 的 `onChanged` 回调。
 
-The `blend` argument specifies the opacity that should be applied to the image due to this image being blended with another. The `blendMode` argument can be specified to override the [DecorationImagePainter]'s default [BlendMode] behavior. It is usually set to [BlendMode.srcOver] if this is the first or only image being blended, and [BlendMode.plus] if it is being blended with an image below.
-
+`blend` 参数指定了由于此图像与另一图像混合而应用于该图像的不透明度。可以指定 `blendMode` 参数来覆盖 [DecorationImagePainter] 默认的 [BlendMode] 行为。若这是首个或唯一参与混合的图像，通常将其设为 [BlendMode.srcOver]；若它要与下方的图像混合，则通常设为 [BlendMode.plus]。

@@ -3,21 +3,24 @@ title: TextOverflow
 slug: TextOverflow-enum
 ---
 
-How overflowing text should be handled.
+溢出文本应当如何处理。
 
-A [TextOverflow] can be passed to [Text] and [RichText] via their [Text.overflow] and [RichText.overflow] properties respectively.
+[TextOverflow] 可以分别通过 [Text] 和 [RichText] 的 [Text.overflow] 和 [RichText.overflow] 属性传入。
 
 ## 枚举值
 
 ### clip
-Clip the overflowing text to fix its container.
+
+裁剪溢出的文本，使其适应容器。
 
 ### fade
-Fade the overflowing text to transparent.
+
+将溢出的文本渐隐为透明。
 
 ### ellipsis
-Use an ellipsis to indicate that the text has overflowed.
+
+使用省略号表示文本已发生溢出。
 
 ### visible
-Render overflowing text outside of its container.
 
+在容器外部渲染溢出的文本。

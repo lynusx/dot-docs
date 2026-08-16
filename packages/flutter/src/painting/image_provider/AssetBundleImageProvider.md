@@ -3,9 +3,9 @@ title: AssetBundleImageProvider
 slug: AssetBundleImageProvider-class
 ---
 
-A subclass of [ImageProvider] that knows about [AssetBundle]s.
+[ImageProvider] 的子类，能够识别 [AssetBundle]。
 
-This factors out the common logic of [AssetBundle]-based [ImageProvider] classes, simplifying what subclasses must implement to just [obtainKey].
+此类提取了基于 [AssetBundle] 的 [ImageProvider] 类的通用逻辑，使子类只需实现 [obtainKey] 即可。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ This factors out the common logic of [AssetBundle]-based [ImageProvider] classes
 const AssetBundleImageProvider()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 实例方法
 
@@ -29,5 +29,4 @@ ImageStreamCompleter loadBuffer(
 ```
 
 override
-Converts a key into an [ImageStreamCompleter], and begins fetching the image.
-
+将键转换为 [ImageStreamCompleter]，并开始获取图片。

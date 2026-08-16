@@ -3,33 +3,33 @@ title: ImageProvider
 slug: ImageProvider-class
 ---
 
-Identifies an image without committing to the precise final asset. This allows a set of images to be identified and for the precise image to later be resolved based on the environment, e.g. the device pixel ratio.
+标识一张图片，但不确定最终具体使用哪个资源。这样可以先标识一组图片，之后再根据环境（例如设备像素比）解析出精确的图片。
 
-To obtain an [ImageStream] from an [ImageProvider], call [resolve], passing it an [ImageConfiguration] object.
+要从 [ImageProvider] 获取 [ImageStream]，可调用 [resolve] 方法并传入一个 [ImageConfiguration] 对象。
 
-[ImageProvider] uses the global [imageCache] to cache images.
+[ImageProvider] 使用全局的 [imageCache] 来缓存图片。
 
-The type argument `T` is the type of the object used to represent a resolved configuration. This is also the type used for the key in the image cache. It should be immutable and implement the [==] operator and the [hashCode] getter. Subclasses should subclass a variant of [ImageProvider] with an explicit `T` type argument.
+类型参数 `T` 表示解析后配置的对象类型，同时也是图片缓存中键所使用的类型。该类型应为不可变类型，并实现 [==] 运算符和 [hashCode] 获取器。子类应继承带有显式 `T` 类型参数的 [ImageProvider] 变体。
 
-The type argument does not have to be specified when using the type as an argument (where any image provider is acceptable).
+将该类型用作参数时（此时任何图片提供者都可接受），无需指定类型参数。
 
-The following image formats are supported: {@macro dart.ui.imageFormats}
+支持以下图片格式：{@macro dart.ui.imageFormats}
 
-## Lifecycle of resolving an image
+## 图片解析的生命周期
 
-The [ImageProvider] goes through the following lifecycle to resolve an image, once the [resolve] method is called:
+调用 [resolve] 方法后，[ImageProvider] 会经历以下生命周期来解析图片：
 
-1. Create an [ImageStream] using [createStream] to return to the caller. This stream will be used to communicate back to the caller when the image is decoded and ready to display, or when an error occurs. 2. Obtain the key for the image using [obtainKey]. Calling this method can throw exceptions into the zone asynchronously or into the call stack synchronously. To handle that, an error handler is created that catches both synchronous and asynchronous errors, to make sure errors can be routed to the correct consumers. The error handler is passed on to [resolveStreamForKey] and the [ImageCache]. 3. If the key is successfully obtained, schedule resolution of the image using that key. This is handled by [resolveStreamForKey]. That method may fizzle if it determines the image is no longer necessary, use the provided [ImageErrorListener] to report an error, set the completer from the cache if possible, or call [loadImage] to fetch the encoded image bytes and schedule decoding. 4. The [loadImage] method is responsible for both fetching the encoded bytes and decoding them using the provided [ImageDecoderCallback]. It is called in a context that uses the [ImageErrorListener] to report errors back.
+1. 使用 [createStream] 创建一个 [ImageStream] 并返回给调用者。当图片解码完成、可以显示，或发生错误时，将通过该流与调用者通信。 2. 使用 [obtainKey] 获取图片的键。调用此方法可能会异步地向 zone 抛出异常，或同步地向调用栈抛出异常。为处理这种情况，系统会创建一个错误处理器，同时捕获同步和异步错误，确保错误能路由给正确的消费者。该错误处理器会被传递给 [resolveStreamForKey] 和 [ImageCache]。 3. 如果成功获取到键，就会使用该键调度图片的解析。这一步由 [resolveStreamForKey] 处理。如果该方法判断图片已不再需要，可能会中途终止；它也可能使用提供的 [ImageErrorListener] 报告错误、尽可能从缓存中设置 completer，或者调用 [loadImage] 获取编码后的图片字节并调度解码。 4. [loadImage] 方法负责获取编码字节，并使用提供的 [ImageDecoderCallback] 对其进行解码。该方法在使用 [ImageErrorListener] 报告错误的上下文中被调用。
 
-Subclasses normally only have to implement the [loadImage] and [obtainKey] methods. A subclass that needs finer grained control over the [ImageStream] type must override [createStream]. A subclass that needs finer grained control over the resolution, such as delaying calling [loadImage], must override [resolveStreamForKey].
+子类通常只需实现 [loadImage] 和 [obtainKey] 方法。如果子类需要对 [ImageStream] 类型进行更细粒度的控制，必须重写 [createStream]。如果子类需要对解析过程进行更细粒度的控制（例如延迟调用 [loadImage]），必须重写 [resolveStreamForKey]。
 
-The [resolve] method is marked as [nonVirtual] so that [ImageProvider]s can be properly composed, and so that the base class can properly set up error handling for subsequent methods.
+[resolve] 方法被标记为 [nonVirtual]，以便正确组合多个 [ImageProvider]，并让基类能够为后续方法正确设置错误处理。
 
-## Using an [ImageProvider]
+## 使用 [ImageProvider]
 
 {@tool snippet}
 
-The following shows the code required to write a widget that fully conforms to the [ImageProvider] and [Widget] protocols. (It is essentially a bare-bones version of the [Image] widget.)
+以下代码展示了编写一个完全遵循 [ImageProvider] 和 [Widget] 协议的组件所需的代码。（它本质上是 [Image] 组件的一个精简版本。）
 
 ```dart
 class MyImage extends StatefulWidget {
@@ -51,9 +51,9 @@ class _MyImageState extends State<MyImage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // We call _getImage here because createLocalImageConfiguration() needs to
-    // be called again if the dependencies changed, in case the changes relate
-    // to the DefaultAssetBundle, MediaQuery, etc, which that method uses.
+    // 这里调用 _getImage 是因为如果依赖发生变化，就需要再次调用
+    // createLocalImageConfiguration()，以防变化涉及该方法用到的
+    // DefaultAssetBundle、MediaQuery 等。
     _getImage();
   }
 
@@ -69,9 +69,8 @@ class _MyImageState extends State<MyImage> {
     final ImageStream? oldImageStream = _imageStream;
     _imageStream = widget.imageProvider.resolve(createLocalImageConfiguration(context));
     if (_imageStream!.key != oldImageStream?.key) {
-      // If the keys are the same, then we got the same image back, and so we don't
-      // need to update the listeners. If the key changed, though, we must make sure
-      // to switch our listeners to the new image stream.
+      // 如果键相同，说明返回的是同一张图片，因此不需要更新监听器；
+      // 但如果键发生了变化，则必须确保将监听器切换到新的图片流。
       final ImageStreamListener listener = ImageStreamListener(_updateImage);
       oldImageStream?.removeListener(listener);
       _imageStream!.addListener(listener);
@@ -80,7 +79,7 @@ class _MyImageState extends State<MyImage> {
 
   void _updateImage(ImageInfo imageInfo, bool synchronousCall) {
     setState(() {
-      // Trigger a build whenever the image changes.
+      // 每当图片发生变化时触发重建。
       _imageInfo?.dispose();
       _imageInfo = imageInfo;
     });
@@ -97,18 +96,19 @@ class _MyImageState extends State<MyImage> {
   @override
   Widget build(BuildContext context) {
     return RawImage(
-      image: _imageInfo?.image, // this is a dart:ui Image object
+      image: _imageInfo?.image, // 这是一个 dart:ui 的 Image 对象
       scale: _imageInfo?.scale ?? 1.0,
     );
   }
 }
 ```
+
 {@end-tool}
 
-## Creating an [ImageProvider]
+## 创建 [ImageProvider]
 
 {@tool sample}
-In this example, a variant of [NetworkImage] is created that passes all the [ImageConfiguration] information (locale, platform, size, etc) to the server using query arguments in the image URL.
+在此示例中，创建了 [NetworkImage] 的一个变体，它会通过图片 URL 中的查询参数，将所有 [ImageConfiguration] 信息（语言环境、平台、尺寸等）传递给服务器。
 
 ** See code in examples/api/lib/painting/image_provider/image_provider.0.dart **
 {@end-tool}
@@ -121,7 +121,7 @@ In this example, a variant of [NetworkImage] is created that passes all the [Ima
 const ImageProvider()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 实例方法
 
@@ -131,9 +131,9 @@ Abstract const constructor. This constructor enables subclasses to provide const
 ImageStream createStream(ImageConfiguration configuration)
 ```
 
-Called by [resolve] to create the [ImageStream] it returns.
+由 [resolve] 调用，用于创建其返回的 [ImageStream]。
 
-Subclasses should override this instead of [resolve] if they need to return some subclass of [ImageStream]. The stream created here will be passed to [resolveStreamForKey].
+如果子类需要返回 [ImageStream] 的某个子类，应重写此方法而不是 [resolve]。此处创建的流会被传递给 [resolveStreamForKey]。
 
 ### evict
 
@@ -144,19 +144,19 @@ Future<bool> evict({
 })
 ```
 
-Evicts an entry from the image cache.
+从图片缓存中驱逐一个条目。
 
-Returns a [Future] which indicates whether the value was successfully removed.
+返回一个 [Future]，指示该值是否被成功移除。
 
-The [ImageProvider] used does not need to be the same instance that was passed to an [Image] widget, but it does need to create a key which is equal to one.
+所使用的 [ImageProvider] 不必是传给 [Image] 组件的那个实例，但它创建的键必须与该实例的键相等。
 
-The [cache] is optional and defaults to the global image cache.
+[cache] 参数是可选的，默认为全局图片缓存。
 
-The [configuration] is optional and defaults to [ImageConfiguration.empty].
+[configuration] 参数是可选的，默认为 [ImageConfiguration.empty]。
 
 {@tool snippet}
 
-The following sample code shows how an image loaded using the [Image] widget can be evicted using a [NetworkImage] with a matching URL.
+以下示例代码展示了如何使用具有匹配 URL 的 [NetworkImage]，来驱逐通过 [Image] 组件加载的图片。
 
 ```dart
 class MyWidget extends StatelessWidget {
@@ -182,6 +182,7 @@ class MyWidget extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool}
 
 ### loadBuffer
@@ -190,15 +191,15 @@ class MyWidget extends StatelessWidget {
 ImageStreamCompleter loadBuffer(T key, DecoderBufferCallback decode)
 ```
 
-Converts a key into an [ImageStreamCompleter], and begins fetching the image.
+将键转换为 [ImageStreamCompleter]，并开始获取图片。
 
-This method is deprecated. Implement [loadImage] instead.
+此方法已废弃，请改为实现 [loadImage]。
 
-The [decode] callback provides the logic to obtain the codec for the image.
+[decode] 回调提供获取图片编解码器的逻辑。
 
-See also:
+另请参阅：
 
-- [ResizeImage], for modifying the key to account for cache dimensions.
+- [ResizeImage]，用于修改键以适应缓存尺寸。
 
 ### loadImage
 
@@ -206,15 +207,15 @@ See also:
 ImageStreamCompleter loadImage(T key, ImageDecoderCallback decode)
 ```
 
-Converts a key into an [ImageStreamCompleter], and begins fetching the image.
+将键转换为 [ImageStreamCompleter]，并开始获取图片。
 
-For backwards-compatibility the default implementation of this method returns an object that will cause [resolveStreamForKey] to consult [loadBuffer]. However, implementors of this interface should only override this method and not [loadBuffer], which is deprecated.
+出于向后兼容的考虑，此方法的默认实现会返回一个对象，使 [resolveStreamForKey] 转而查询 [loadBuffer]。但是，该接口的实现者应该只重写此方法，而不应重写已废弃的 [loadBuffer]。
 
-The [decode] callback provides the logic to obtain the codec for the image.
+[decode] 回调提供获取图片编解码器的逻辑。
 
-See also:
+另请参阅：
 
-- [ResizeImage], for modifying the key to account for cache dimensions.
+- [ResizeImage]，用于修改键以适应缓存尺寸。
 
 ### obtainCacheStatus
 
@@ -225,13 +226,13 @@ Future<ImageCacheStatus?> obtainCacheStatus({
 })
 ```
 
-Returns the cache location for the key that this [ImageProvider] creates.
+返回此 [ImageProvider] 所创建的键对应的缓存位置。
 
-The location may be [ImageCacheStatus.untracked], indicating that this image provider's key is not available in the [ImageCache].
+该位置可能是 [ImageCacheStatus.untracked]，表示此图片提供者的键在 [ImageCache] 中不可用。
 
-If the `handleError` parameter is null, errors will be reported to [FlutterError.onError], and the method will return null.
+如果 `handleError` 参数为 null，错误将被报告给 [FlutterError.onError]，此方法将返回 null。
 
-A completed return value of null indicates that an error has occurred.
+返回值最终为 null 表示发生了错误。
 
 ### obtainKey
 
@@ -239,11 +240,11 @@ A completed return value of null indicates that an error has occurred.
 Future<T> obtainKey(ImageConfiguration configuration)
 ```
 
-Converts an [ImageProvider]'s settings plus an [ImageConfiguration] to a key that describes the precise image to load.
+将 [ImageProvider] 的设置与 [ImageConfiguration] 一起转换为一个键，用于精确描述要加载的图片。
 
-The type of the key is determined by the subclass. It is a value that unambiguously identifies the image (_including its scale_) that the [loadImage] method will fetch. Different [ImageProvider]s given the same constructor arguments and [ImageConfiguration] objects should return keys that are '==' to each other (possibly by using a class for the key that itself implements [==]).
+键的类型由子类决定。它是一个能明确标识 [loadImage] 方法将要获取的图片（_包括其缩放比例_）的值。给定相同构造函数参数和 [ImageConfiguration] 对象的不同 [ImageProvider]，应返回彼此 '==' 相等的键（可以通过让键使用一个自身实现了 [==] 的类来实现）。
 
-If the result can be determined synchronously, this function should return a [SynchronousFuture]. This allows image resolution to progress synchronously during a frame rather than delaying image loading.
+如果结果可以同步确定，此函数应返回一个 [SynchronousFuture]。这样可以让图片解析在一帧内同步完成，而不必延迟图片加载。
 
 ### resolve
 
@@ -251,13 +252,13 @@ If the result can be determined synchronously, this function should return a [Sy
 ImageStream resolve(ImageConfiguration configuration)
 ```
 
-Resolves this image provider using the given `configuration`, returning an [ImageStream].
+使用给定的 `configuration` 解析此图片提供者，返回一个 [ImageStream]。
 
-This is the public entry-point of the [ImageProvider] class hierarchy.
+这是 [ImageProvider] 类层次结构的公共入口点。
 
-Subclasses should implement [obtainKey] and [loadImage], which are used by this method. If they need to change the implementation of [ImageStream] used, they should override [createStream]. If they need to manage the actual resolution of the image, they should override [resolveStreamForKey].
+子类应实现此方法所使用的 [obtainKey] 和 [loadImage]。如果需要更改所使用的 [ImageStream] 实现，应重写 [createStream]。如果需要管理图片的实际解析过程，应重写 [resolveStreamForKey]。
 
-See the Lifecycle documentation on [ImageProvider] for more information.
+更多信息请参阅 [ImageProvider] 上关于生命周期的文档。
 
 ### resolveStreamForKey
 
@@ -270,11 +271,11 @@ void resolveStreamForKey(
 )
 ```
 
-Called by [resolve] with the key returned by [obtainKey].
+由 [resolve] 调用，并传入 [obtainKey] 返回的键。
 
-Subclasses should override this method rather than calling [obtainKey] if they need to use a key directly. The [resolve] method installs appropriate error handling guards so that errors will bubble up to the right places in the framework, and passes those guards along to this method via the [handleError] parameter.
+如果子类需要直接使用键，应重写此方法，而不是调用 [obtainKey]。[resolve] 方法会设置适当的错误处理防护，以确保错误能冒泡到框架中正确的位置，并通过 [handleError] 参数将这些防护传递给此方法。
 
-It is safe for the implementation of this method to call [handleError] multiple times if multiple errors occur, or if an error is thrown both synchronously into the current part of the stack and thrown into the enclosing [Zone].
+如果发生多个错误，或者同一个错误既同步抛入当前调用栈、又抛入外层 [Zone]，此方法的实现可以安全地多次调用 [handleError]。
 
-The default implementation uses the key to interact with the [ImageCache], calling [ImageCache.putIfAbsent] and notifying listeners of the [stream]. Implementers that do not call super are expected to correctly use the [ImageCache].
-
+默认实现使用该键与 [ImageCache] 交互，调用 [ImageCache.putIfAbsent] 并通知 [stream] 的监听器。不调用 super 的实现者，应自行正确使用 [ImageCache]。
+</content>

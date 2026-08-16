@@ -7,7 +7,6 @@ slug: debugDescribeTransform-function
 List<String> debugDescribeTransform(Matrix4? transform)
 ```
 
-Returns a list of strings representing the given transform in a format useful for [TransformProperty].
+以适用于 [TransformProperty] 的格式，返回一个表示给定变换的字符串列表。
 
-If the argument is null, returns a list with the single string "null".
-
+如果参数为 null，则返回一个仅包含字符串 "null" 的列表。

@@ -8,7 +8,6 @@ typedef ImageErrorListener =
     void Function(Object exception, StackTrace? stackTrace)
 ```
 
-Signature for reporting errors when resolving images.
+用于在解析图像时报告错误的函数签名。
 
-Used in [ImageStreamListener], as well as by [ImageCache.putIfAbsent] and [precacheImage], to report errors.
-
+在 [ImageStreamListener] 中使用，[ImageCache.putIfAbsent] 和 [precacheImage] 也用它来报告错误。

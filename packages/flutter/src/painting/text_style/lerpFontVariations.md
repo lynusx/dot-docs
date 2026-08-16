@@ -11,25 +11,24 @@ List<FontVariation>? lerpFontVariations(
 )
 ```
 
-Interpolate between two lists of [FontVariation] objects.
+在两个 [FontVariation] 对象列表之间进行插值。
 
-Variations are paired by axis, and interpolated using [FontVariation.lerp].
+变体会按轴配对，并使用 [FontVariation.lerp] 进行插值。
 
-Entries that are only present in one list are animated using a step-function at t=0.5 that enables or disables the variation. This can be jarring and largely defeats the point of animating font variations. For best results, specify the same axes in both lists, and for best performance, specify them in the same order.
+只出现在一个列表中的条目，会使用一个在 t=0.5 处启用或禁用该变体的阶跃函数进行动画处理。这可能会显得突兀，很大程度上违背了对字体变体做动画的初衷。为获得最佳效果，应在两个列表中指定相同的轴；为获得最佳性能，应以相同的顺序指定它们。
 
-## Performance details
+## 性能细节
 
-This algorithm is O(N), but the constant factor varies based on the input, and that is probably more important (because typically N is going to be tiny, like 1 or 2; at the time of writing, there are only about five defined axes that fonts typically use!).
+此算法的时间复杂度为 O(N)，但常数因子会随输入而变化，这一点可能更为重要（因为通常 N 会非常小，比如 1 或 2；截至撰写本文时，字体通常使用的已定义轴只有大约 5 个）。
 
-It is fastest when the lists contain the same axes ([FontVariation.axis]) in the same order. The result is again in the same order, and no attempt is made to detect or remove duplicates in this process. This is, by far, the recommended way to use this algorithm.
+当两个列表以相同顺序包含相同的轴（[FontVariation.axis]）时，速度最快。结果也会保持相同的顺序，且在此过程中不会尝试检测或移除重复项。这是目前推荐使用此算法的方式。
 
-When the order of items in the two input lists vary, the constant factor increases substantially, as it involves creating two maps and a set, inserting every variation in both lists into the maps and the set, and then iterating over them to recreate the list.
+当两个输入列表中条目的顺序不同时，常数因子会大幅增加，因为此时需要创建两个映射和一个集合，将两个列表中的每个变体都插入这些映射和集合中，然后遍历它们以重新生成列表。
 
-In this case, the resulting order is arbitrary. Duplicates are dropped; in each list, the last [FontVariation] for any particular axis is the one used to compute the value for that axis. Values that only appear on one side are interpolated using [FontVariation.lerp] against a null value, and resulting null values are omitted from the resulting list.
+在这种情况下，最终结果的顺序是任意的。重复项会被丢弃；在每个列表中，针对某个特定轴，会使用该轴最后一个 [FontVariation] 来计算该轴的值。只出现在一侧的值会与 null 值一起使用 [FontVariation.lerp] 进行插值，插值结果为 null 的值会从最终列表中省略。
 
-When the lists begin with matching pairs of axes, the fast algorithm is used up to the point where the lists diverge, and the more expensive algorithm is used on the remaining entries.
+当两个列表开头的轴能够匹配时，会在两者出现分歧之前使用快速算法，其余条目则使用开销更大的算法处理。
 
-See also:
+另请参阅：
 
-- [TextStyle.lerp], which uses this function to handle [TextStyle.fontVariations].
-
+- [TextStyle.lerp]，使用此函数处理 [TextStyle.fontVariations]。

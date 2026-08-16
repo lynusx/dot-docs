@@ -3,13 +3,13 @@ title: AlignmentDirectional
 slug: AlignmentDirectional-class
 ---
 
-An offset that's expressed as a fraction of a [Size], but whose horizontal component is dependent on the writing direction.
+一种以 [Size] 的比例表示的偏移量，但其水平分量取决于书写方向。
 
-This can be used to indicate an offset from the left in [TextDirection.ltr] text and an offset from the right in [TextDirection.rtl] text without having to be aware of the current text direction.
+它可用于表示这样一种偏移：在 [TextDirection.ltr] 文本中是距左侧的偏移，在 [TextDirection.rtl] 文本中是距右侧的偏移，而无需关心当前的文本方向。
 
-See also:
+另请参阅：
 
-- [Alignment], a variant that is defined in physical terms (i.e. whose horizontal component does not depend on the text direction).
+- [Alignment]，一种以物理方式定义的对比类型（即其水平分量不依赖于文本方向）。
 
 ## 构造函数
 
@@ -19,42 +19,51 @@ See also:
 const AlignmentDirectional(double start, double y)
 ```
 
-Creates a directional alignment.
+创建一个方向性对齐方式。
 
 ## 静态属性
 
 ### bottomCenter
-The center point along the bottom edge.
 
-Consider using [Alignment.bottomCenter] instead, as it does not need to be [resolve]d to be used.
+沿底边的中心点。
+
+可以考虑改用 [Alignment.bottomCenter]，因为它无需 [resolve] 即可使用。
 
 ### bottomEnd
-The bottom corner on the "end" side.
+
+"end" 一侧的底部角。
 
 ### bottomStart
-The bottom corner on the "start" side.
+
+"start" 一侧的底部角。
 
 ### center
-The center point, both horizontally and vertically.
 
-Consider using [Alignment.center] instead, as it does not need to be [resolve]d to be used.
+水平和垂直方向都居中的中心点。
+
+可以考虑改用 [Alignment.center]，因为它无需 [resolve] 即可使用。
 
 ### centerEnd
-The center point along the "end" edge.
+
+沿 "end" 边的中心点。
 
 ### centerStart
-The center point along the "start" edge.
+
+沿 "start" 边的中心点。
 
 ### topCenter
-The center point along the top edge.
 
-Consider using [Alignment.topCenter] instead, as it does not need to be [resolve]d to be used.
+沿顶边的中心点。
+
+可以考虑改用 [Alignment.topCenter]，因为它无需 [resolve] 即可使用。
 
 ### topEnd
-The top corner on the "end" side.
+
+"end" 一侧的顶部角。
 
 ### topStart
-The top corner on the "start" side.
+
+"start" 一侧的顶部角。
 
 ## 静态方法
 
@@ -68,27 +77,29 @@ AlignmentDirectional? lerp(
 )
 ```
 
-Linearly interpolate between two [AlignmentDirectional]s.
+在两个 [AlignmentDirectional] 之间进行线性插值。
 
-If either is null, this function interpolates from [AlignmentDirectional.center].
+如果其中任意一个为 null，此函数会从 [AlignmentDirectional.center] 开始插值。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### start
-The distance fraction in the horizontal direction.
 
-A value of -1.0 corresponds to the edge on the "start" side, which is the left side in [TextDirection.ltr] contexts and the right side in [TextDirection.rtl] contexts. A value of 1.0 corresponds to the opposite edge, the "end" side. Values are not limited to that range; values less than -1.0 represent positions beyond the start edge, and values greater than 1.0 represent positions beyond the end edge.
+水平方向上的距离比例。
 
-This value is normalized into an [Alignment.x] value by the [resolve] method.
+值为 -1.0 对应 "start" 一侧的边缘，在 [TextDirection.ltr] 上下文中是左侧，在 [TextDirection.rtl] 上下文中是右侧。值为 1.0 对应相对的边缘，即 "end" 一侧。取值不限于该范围：小于 -1.0 的值表示超出起始边缘的位置，大于 1.0 的值表示超出结束边缘的位置。
+
+此值会通过 [resolve] 方法归一化为 [Alignment.x] 值。
 
 ### y
-The distance fraction in the vertical direction.
 
-A value of -1.0 corresponds to the topmost edge. A value of 1.0 corresponds to the bottommost edge. Values are not limited to that range; values less than -1.0 represent positions above the top, and values greater than 1.0 represent positions below the bottom.
+垂直方向上的距离比例。
 
-This value is passed through to [Alignment.y] unmodified by the [resolve] method.
+值为 -1.0 对应最顶部边缘，值为 1.0 对应最底部边缘。取值不限于该范围：小于 -1.0 的值表示顶部以上的位置，大于 1.0 的值表示底部以下的位置。
+
+[resolve] 方法会将此值原样传递给 [Alignment.y]，不做修改。
 
 ## 操作符
 
@@ -99,7 +110,7 @@ AlignmentDirectional operator %(double other)
 ```
 
 override
-Computes the remainder in each dimension by the given factor.
+按给定因子计算每个维度上的余数。
 
 ### *
 
@@ -108,7 +119,7 @@ AlignmentDirectional operator *(double other)
 ```
 
 override
-Scales the [AlignmentDirectional] in each dimension by the given factor.
+按给定因子缩放 [AlignmentDirectional] 的每个维度。
 
 ### +
 
@@ -116,7 +127,7 @@ Scales the [AlignmentDirectional] in each dimension by the given factor.
 AlignmentDirectional operator +(AlignmentDirectional other)
 ```
 
-Returns the sum of two [AlignmentDirectional]s.
+返回两个 [AlignmentDirectional] 的和。
 
 ### -
 
@@ -124,7 +135,7 @@ Returns the sum of two [AlignmentDirectional]s.
 AlignmentDirectional operator -(AlignmentDirectional other)
 ```
 
-Returns the difference between two [AlignmentDirectional]s.
+返回两个 [AlignmentDirectional] 的差。
 
 ### -
 
@@ -133,7 +144,7 @@ AlignmentDirectional operator -()
 ```
 
 override
-Returns the negation of the given [AlignmentDirectional].
+返回给定 [AlignmentDirectional] 的负值。
 
 ### /
 
@@ -142,7 +153,7 @@ AlignmentDirectional operator /(double other)
 ```
 
 override
-Divides the [AlignmentDirectional] in each dimension by the given factor.
+按给定因子对 [AlignmentDirectional] 的每个维度做除法。
 
 ### ~/
 
@@ -151,5 +162,4 @@ AlignmentDirectional operator ~/(double other)
 ```
 
 override
-Integer divides the [AlignmentDirectional] in each dimension by the given factor.
-
+按给定因子对 [AlignmentDirectional] 的每个维度做整除。

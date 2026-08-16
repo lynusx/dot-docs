@@ -3,38 +3,42 @@ title: ImageCacheStatus
 slug: ImageCacheStatus-class
 ---
 
-Information about how the [ImageCache] is tracking an image.
+描述 [ImageCache] 如何追踪某个图片的相关信息。
 
-A [pending] image is one that has not completed yet. It may also be tracked as [live] because something is listening to it.
+[pending]（待定）图片是指尚未完成加载的图片。如果有对象正在监听它，它也可能同时被追踪为 [live]（活跃）状态。
 
-A [keepAlive] image is being held in the cache, which uses Least Recently Used semantics to determine when to evict an image. These images are subject to eviction based on [ImageCache.maximumSizeBytes] and [ImageCache.maximumSize]. It may be [live], but not [pending].
+[keepAlive]（保活）图片是指正被缓存持有的图片，缓存使用最近最少使用（LRU）语义来决定何时淘汰某个图片。这些图片会根据 [ImageCache.maximumSizeBytes] 和 [ImageCache.maximumSize] 被淘汰。此类图片可能是 [live] 状态，但不会是 [pending] 状态。
 
-A [live] image is being held until its [ImageStreamCompleter] has no more listeners. It may also be [pending] or [keepAlive].
+[live]（活跃）图片会被持续持有，直到其 [ImageStreamCompleter] 不再有任何监听器为止。此类图片也可能同时处于 [pending] 或 [keepAlive] 状态。
 
-An [untracked] image is not being cached.
+[untracked]（未追踪）图片是指未被缓存的图片。
 
-To obtain an [ImageCacheStatus], use [ImageCache.statusForKey] or [ImageProvider.obtainCacheStatus].
+要获取 [ImageCacheStatus]，请使用 [ImageCache.statusForKey] 或 [ImageProvider.obtainCacheStatus]。
 
 ## 实例属性
 
 ### keepAlive
-An image that has been submitted to [ImageCache.putIfAbsent], has completed, fits based on the sizing rules of the cache, and has not been evicted.
 
-Such images will be kept alive even if [live] is false, as long as they have not been evicted from the cache based on its sizing rules.
+已提交给 [ImageCache.putIfAbsent]、已完成加载、符合缓存大小规则、且尚未被淘汰的图片。
+
+只要此类图片尚未根据缓存的大小规则被淘汰，即便 [live] 为 false，它们也会保持存活状态。
 
 ### live
-An image that has been submitted to [ImageCache.putIfAbsent] and has at least one listener on its [ImageStreamCompleter].
 
-Such images may also be [keepAlive] if they fit in the cache based on its sizing rules. They may also be [pending] if they have not yet resolved.
+已提交给 [ImageCache.putIfAbsent]、且其 [ImageStreamCompleter] 上至少有一个监听器的图片。
+
+如果此类图片符合缓存的大小规则，也可能同时处于 [keepAlive] 状态；如果尚未完成解析，也可能同时处于 [pending] 状态。
 
 ### pending
-An image that has been submitted to [ImageCache.putIfAbsent], but not yet completed.
+
+已提交给 [ImageCache.putIfAbsent]、但尚未完成加载的图片。
 
 ### tracked
+
 no setter
-An image that is tracked in some way by the [ImageCache], whether [pending], [keepAlive], or [live].
+以某种方式被 [ImageCache] 追踪的图片，无论是 [pending]、[keepAlive] 还是 [live] 状态。
 
 ### untracked
-no setter
-An image that either has not been submitted to [ImageCache.putIfAbsent] or has otherwise been evicted from the [keepAlive] and [live] caches.
 
+no setter
+未提交给 [ImageCache.putIfAbsent] 的图片，或已从 [keepAlive] 和 [live] 缓存中被淘汰的图片。

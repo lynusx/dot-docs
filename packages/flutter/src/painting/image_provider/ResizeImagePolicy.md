@@ -3,26 +3,27 @@ title: ResizeImagePolicy
 slug: ResizeImagePolicy-enum
 ---
 
-Configures the behavior for [ResizeImage].
+配置 [ResizeImage] 的行为。
 
-This is used in [ResizeImage.policy] to affect how the [ResizeImage.width] and [ResizeImage.height] properties are interpreted.
+在 [ResizeImage.policy] 中使用，用于影响 [ResizeImage.width] 和 [ResizeImage.height] 属性的解读方式。
 
 ## 枚举值
 
 ### exact
-Sizes the image to the exact width and height specified by [ResizeImage.width] and [ResizeImage.height].
 
-If [ResizeImage.width] and [ResizeImage.height] are both non-null, the output image will have the specified width and height (with the corresponding aspect ratio) regardless of whether it matches the source image's intrinsic aspect ratio. This case is similar to [BoxFit.fill].
+将图片精确调整为 [ResizeImage.width] 和 [ResizeImage.height] 指定的宽度和高度。
 
-If only one of `width` and `height` is non-null, then the output image will be scaled to the associated width or height, and the other dimension will take whatever value is needed to maintain the image's original aspect ratio. These cases are similar to [BoxFit.fitWidth] and [BoxFit.fitHeight], respectively.
+如果 [ResizeImage.width] 和 [ResizeImage.height] 都不为 null，输出图片将具有指定的宽度和高度（以及对应的宽高比），无论其是否与源图片的固有宽高比一致。这种情况类似于 [BoxFit.fill]。
 
-If [ResizeImage.allowUpscaling] is false (the default), the width and the height of the output image will each be clamped to the intrinsic width and height of the image. This may result in a different aspect ratio than the aspect ratio specified by the target width and height (e.g. if the height gets clamped downwards but the width does not).
+如果 `width` 和 `height` 中只有一个不为 null，输出图片将按相应的宽度或高度进行缩放，另一维度会取维持图片原始宽高比所需的值。这两种情况分别类似于 [BoxFit.fitWidth] 和 [BoxFit.fitHeight]。
 
-## Examples
+如果 [ResizeImage.allowUpscaling] 为 false（默认值），输出图片的宽度和高度都会分别被限制在图片固有宽度和高度以内。这可能导致最终宽高比与目标宽度和高度所指定的宽高比不同（例如高度被向下限制，而宽度没有）。
 
-The examples below show how [ResizeImagePolicy.exact] works in various scenarios. In each example, the source image has a size of 300x200 (landscape orientation), the red box is a 150x150 square, and the green box is a 400x400 square.
+## 示例
 
-<table> <tr> <td>Scenario</td> <td>Output</td> </tr> <tr> <td>
+下面的示例展示了 [ResizeImagePolicy.exact] 在各种场景下的效果。每个示例中，源图片尺寸为 300x200（横向），红色方框为 150x150 的正方形，绿色方框为 400x400 的正方形。
+
+<table> <tr> <td>场景</td> <td>输出</td> </tr> <tr> <td>
 
 ```dart
 const ResizeImage(
@@ -148,17 +149,18 @@ const ResizeImage(
 </td> </tr> </table>
 
 ### fit
-Scales the image as necessary to ensure that it fits within the bounding box specified by [ResizeImage.width] and [ResizeImage.height] while maintaining its aspect ratio.
 
-If [ResizeImage.allowUpscaling] is true, the image will be scaled up or down to best fit the bounding box; otherwise it will only ever be scaled down.
+根据需要缩放图片，确保其在保持宽高比的同时，恰好适配 [ResizeImage.width] 和 [ResizeImage.height] 指定的边界框。
 
-This is conceptually similar to [BoxFit.contain].
+如果 [ResizeImage.allowUpscaling] 为 true，图片会被放大或缩小以最佳适配边界框；否则图片只会被缩小，不会被放大。
 
-## Examples
+这在概念上类似于 [BoxFit.contain]。
 
-The examples below show how [ResizeImagePolicy.fit] works in various scenarios. In each example, the source image has a size of 300x200 (landscape orientation), the red box is a 150x150 square, and the green box is a 400x400 square.
+## 示例
 
-<table> <tr> <td>Scenario</td> <td>Output</td> </tr> <tr> <td>
+下面的示例展示了 [ResizeImagePolicy.fit] 在各种场景下的效果。每个示例中，源图片尺寸为 300x200（横向），红色方框为 150x150 的正方形，绿色方框为 400x400 的正方形。
+
+<table> <tr> <td>场景</td> <td>输出</td> </tr> <tr> <td>
 
 ```dart
 const ResizeImage(
@@ -291,4 +293,3 @@ const ResizeImage(
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/resize_image_policy_fit_nullx400_true.png)
 
 </td> </tr> </table>
-

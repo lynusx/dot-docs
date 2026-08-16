@@ -3,27 +3,26 @@ title: ImageCache
 slug: ImageCache-class
 ---
 
-Class for caching images.
+用于缓存图片的类。
 
-Implements a least-recently-used cache of up to 1000 images, and up to 100 MB. The maximum size can be adjusted using [maximumSize] and [maximumSizeBytes].
+实现了一个最近最少使用（LRU）缓存，最多可缓存 1000 张图片，总大小不超过 100 MB。可以使用 [maximumSize] 和 [maximumSizeBytes] 调整这两个上限。
 
-The cache also holds a list of 'live' references. An image is considered live if its [ImageStreamCompleter]'s listener count has never dropped to zero after adding at least one listener. The cache uses [ImageStreamCompleter.addOnLastListenerRemovedCallback] to determine when this has happened.
+该缓存还保存着一份"活跃"引用列表。如果一个图片的 [ImageStreamCompleter] 在添加至少一个监听器之后，其监听器数量从未降为零，则该图片被视为活跃状态。缓存使用 [ImageStreamCompleter.addOnLastListenerRemovedCallback] 来判断这种情况何时发生。
 
-The [putIfAbsent] method is the main entry-point to the cache API. It returns the previously cached [ImageStreamCompleter] for the given key, if available; if not, it calls the given callback to obtain it first. In either case, the key is moved to the 'most recently used' position.
+[putIfAbsent] 方法是此缓存 API 的主要入口。它会返回给定键对应的已缓存 [ImageStreamCompleter]（如果存在）；如果不存在，则调用给定的回调函数先获取它。无论哪种情况，该键都会被移动到"最近使用"位置。
 
-A caller can determine whether an image is already in the cache by using [containsKey], which will return true if the image is tracked by the cache in a pending or completed state. More fine grained information is available by using the [statusForKey] method.
+调用者可以通过 [containsKey] 判断某张图片是否已在缓存中——如果该图片正被缓存以待定或已完成状态追踪，则返回 true。使用 [statusForKey] 方法可以获得更细粒度的信息。
 
-Generally this class is not used directly. The [ImageProvider] class and its subclasses automatically handle the caching of images.
+通常不会直接使用此类。[ImageProvider] 类及其子类会自动处理图片的缓存。
 
-A shared instance of this cache is retained by [PaintingBinding] and can be obtained via the [imageCache] top-level property in the [painting] library.
+[PaintingBinding] 持有此缓存的一个共享实例，可以通过 [painting] 库中的顶层属性 [imageCache] 获取。
 
 {@tool snippet}
 
-This sample shows how to supply your own caching logic and replace the global [imageCache] variable.
+此示例展示如何提供自定义的缓存逻辑，并替换全局的 [imageCache] 变量。
 
 ```dart
-/// This is the custom implementation of [ImageCache] where we can override
-/// the logic.
+/// 这是 [ImageCache] 的自定义实现，可以在其中重写相关逻辑。
 class MyImageCache extends ImageCache {
   @override
   void clear() {
@@ -38,7 +37,7 @@ class MyWidgetsBinding extends WidgetsFlutterBinding {
 }
 
 void main() {
-  // The constructor sets global variables.
+  // 该构造函数会设置全局变量。
   MyWidgetsBinding();
   runApp(const MyApp());
 }
@@ -52,51 +51,60 @@ class MyApp extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool}
 
 ## 实例属性
 
 ### currentSize
+
 no setter
-The current number of cached entries.
+当前已缓存条目的数量。
 
 ### currentSizeBytes
+
 no setter
-The current size of cached entries in bytes.
+当前已缓存条目的大小（以字节为单位）。
 
 ### liveImageCount
-no setter
-The number of live images being held by the [ImageCache].
 
-Compare with [ImageCache.currentSize] for keepAlive images.
+no setter
+[ImageCache] 持有的活跃图片数量。
+
+可与用于 keepAlive 图片的 [ImageCache.currentSize] 进行对比。
 
 ### maximumSize
-no setter
-Maximum number of entries to store in the cache.
 
-Once this many entries have been cached, the least-recently-used entry is evicted when adding a new entry.
+no setter
+缓存中可存储的最大条目数量。
+
+一旦缓存条目达到此数量，添加新条目时会淘汰最近最少使用的条目。
 
 ### maximumSize
-Changes the maximum cache size.
 
-If the new size is smaller than the current number of elements, the extraneous elements are evicted immediately. Setting this to zero and then returning it to its original value will therefore immediately clear the cache.
+更改缓存的最大条目数量。
+
+如果新的大小小于当前元素数量，多余的元素会被立即淘汰。因此，将此值设为零后再恢复为原值，可以立即清空缓存。
 
 ### maximumSizeBytes
+
 no setter
-Maximum size of entries to store in the cache in bytes.
+缓存中可存储条目的最大大小（以字节为单位）。
 
-Once more than this amount of bytes have been cached, the least-recently-used entry is evicted until there are fewer than the maximum bytes.
+一旦已缓存的字节数超过此值，就会淘汰最近最少使用的条目，直到字节数低于该上限。
 
 ### maximumSizeBytes
-Changes the maximum cache bytes.
 
-If the new size is smaller than the current size in bytes, the extraneous elements are evicted immediately. Setting this to zero and then returning it to its original value will therefore immediately clear the cache.
+更改缓存的最大字节数。
+
+如果新的大小小于当前的字节大小，多余的元素会被立即淘汰。因此，将此值设为零后再恢复为原值，可以立即清空缓存。
 
 ### pendingImageCount
-no setter
-The number of images being tracked as pending in the [ImageCache].
 
-Compare with [ImageCache.currentSize] for keepAlive images.
+no setter
+[ImageCache] 中被追踪为待定状态的图片数量。
+
+可与用于 keepAlive 图片的 [ImageCache.currentSize] 进行对比。
 
 ## 实例方法
 
@@ -106,15 +114,15 @@ Compare with [ImageCache.currentSize] for keepAlive images.
 void clear()
 ```
 
-Evicts all pending and keepAlive entries from the cache.
+从缓存中淘汰所有待定条目和 keepAlive 条目。
 
-This is useful if, for instance, the root asset bundle has been updated and therefore new images must be obtained.
+例如，当根资源包（asset bundle）已更新、因此必须获取新图片时，此方法会很有用。
 
-Images which have not finished loading yet will not be removed from the cache, and when they complete they will be inserted as normal.
+尚未完成加载的图片不会从缓存中移除，待其加载完成后会正常插入缓存。
 
-This method does not clear live references to images, since clearing those would not reduce memory pressure. Such images still have listeners in the application code, and will still remain resident in memory.
+此方法不会清除对图片的活跃引用，因为清除这些引用并不能减轻内存压力——这些图片在应用代码中仍有监听器，仍会驻留在内存中。
 
-To clear live references, use [clearLiveImages].
+要清除活跃引用，请使用 [clearLiveImages]。
 
 ### clearLiveImages
 
@@ -122,11 +130,11 @@ To clear live references, use [clearLiveImages].
 void clearLiveImages()
 ```
 
-Clears any live references to images in this cache.
+清除此缓存中所有对图片的活跃引用。
 
-An image is considered live if its [ImageStreamCompleter] has never hit zero listeners after adding at least one listener. The [ImageStreamCompleter.addOnLastListenerRemovedCallback] is used to determine when this has happened.
+如果一个图片的 [ImageStreamCompleter] 在添加至少一个监听器之后，其监听器数量从未降为零，则该图片被视为活跃状态。判断这种情况何时发生使用的是 [ImageStreamCompleter.addOnLastListenerRemovedCallback]。
 
-This is called after a hot reload to evict any stale references to image data for assets that have changed. Calling this method does not relieve memory pressure, since the live image caching only tracks image instances that are also being held by at least one other object.
+热重载后会调用此方法，以淘汰已发生变化的资源所对应的过期图片数据引用。调用此方法并不能减轻内存压力，因为活跃图片缓存只追踪那些同时还被至少一个其他对象持有的图片实例。
 
 ### containsKey
 
@@ -134,7 +142,7 @@ This is called after a hot reload to evict any stale references to image data fo
 bool containsKey(Object key)
 ```
 
-Returns whether this `key` has been previously added by [putIfAbsent].
+返回此 `key` 之前是否已通过 [putIfAbsent] 添加过。
 
 ### evict
 
@@ -142,23 +150,23 @@ Returns whether this `key` has been previously added by [putIfAbsent].
 bool evict(Object key, {bool includeLive = true})
 ```
 
-Evicts a single entry from the cache, returning true if successful.
+从缓存中淘汰单个条目，如果成功则返回 true。
 
-Pending images waiting for completion are removed as well, returning true if successful. When a pending image is removed the listener on it is removed as well to prevent it from adding itself to the cache if it eventually completes.
+等待完成的待定图片也会一并移除，如果成功则返回 true。当一个待定图片被移除时，其监听器也会一并移除，以防止它在最终完成时又将自己重新添加到缓存中。
 
-If this method removes a pending image, it will also remove the corresponding live tracking of the image, since it is no longer clear if the image will ever complete or have any listeners, and failing to remove the live reference could leave the cache in a state where all subsequent calls to [putIfAbsent] will return an [ImageStreamCompleter] that will never complete.
+如果此方法移除了一个待定图片，它还会一并移除该图片对应的活跃追踪状态，因为此时已无法确定该图片是否还会完成加载或是否还会有任何监听器，若不移除活跃引用，可能会导致缓存进入一种状态：后续所有对 [putIfAbsent] 的调用都会返回一个永远不会完成的 [ImageStreamCompleter]。
 
-If this method removes a completed image, it will _not_ remove the live reference to the image, which will only be cleared when the listener count on the completer drops to zero. To clear live image references, whether completed or not, use [clearLiveImages].
+如果此方法移除的是一个已完成的图片，它*不会*移除对该图片的活跃引用，该引用只有在完成器（completer）的监听器数量降为零时才会被清除。要清除活跃图片引用（无论图片是否已完成），请使用 [clearLiveImages]。
 
-The `key` must be equal to an object used to cache an image in [ImageCache.putIfAbsent].
+`key` 必须与 [ImageCache.putIfAbsent] 中用于缓存图片的对象相等。
 
-If the key is not immediately available, as is common, consider using [ImageProvider.evict] to call this method indirectly instead.
+如果键不是立即可得的（这种情况很常见），可以考虑改用 [ImageProvider.evict] 间接调用此方法。
 
-The `includeLive` argument determines whether images that still have listeners in the tree should be evicted as well. This parameter should be set to true in cases where the image may be corrupted and needs to be completely discarded by the cache. It should be set to false when calls to evict are trying to relieve memory pressure, since an image with a listener will not actually be evicted from memory, and subsequent attempts to load it will end up allocating more memory for the image again.
+`includeLive` 参数决定是否也淘汰那些在组件树中仍有监听器的图片。当图片可能已损坏、需要被缓存完全丢弃时，应将此参数设为 true。当调用 evict 是为了减轻内存压力时，应将此参数设为 false，因为仍有监听器的图片实际上不会真正从内存中淘汰，后续再次加载它时反而会为该图片重新分配更多内存。
 
-See also:
+另请参阅：
 
-- [ImageProvider], for providing images to the [Image] widget.
+- [ImageProvider]，用于向 [Image] 组件提供图片。
 
 ### putIfAbsent
 
@@ -170,11 +178,11 @@ ImageStreamCompleter? putIfAbsent(
 })
 ```
 
-Returns the previously cached [ImageStream] for the given key, if available; if not, calls the given callback to obtain it first. In either case, the key is moved to the 'most recently used' position.
+返回给定键对应的已缓存 [ImageStream]（如果存在）；如果不存在，则调用给定的回调函数先获取它。无论哪种情况，该键都会被移动到"最近使用"位置。
 
-In the event that the loader throws an exception, it will be caught only if `onError` is also provided. When an exception is caught resolving an image, no completers are cached and `null` is returned instead of a new completer.
+如果加载器（loader）抛出异常，只有在同时提供了 `onError` 时才会捕获该异常。当解析图片时捕获到异常时，不会缓存任何完成器（completer），并返回 `null` 而非新的完成器。
 
-Images that are larger than [maximumSizeBytes] are not cached, and do not cause other images in the cache to be evicted.
+大于 [maximumSizeBytes] 的图片不会被缓存，也不会导致缓存中的其他图片被淘汰。
 
 ### statusForKey
 
@@ -182,5 +190,4 @@ Images that are larger than [maximumSizeBytes] are not cached, and do not cause 
 ImageCacheStatus statusForKey(Object key)
 ```
 
-The [ImageCacheStatus] information for the given `key`.
-
+给定 `key` 对应的 [ImageCacheStatus] 信息。

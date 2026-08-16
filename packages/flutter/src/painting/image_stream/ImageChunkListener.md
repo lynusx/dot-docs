@@ -7,7 +7,6 @@ slug: ImageChunkListener-typedef
 typedef ImageChunkListener = void Function(ImageChunkEvent event)
 ```
 
-Signature for listening to [ImageChunkEvent] events.
+用于监听 [ImageChunkEvent] 事件的函数签名。
 
-Used in [ImageStreamListener].
-
+在 [ImageStreamListener] 中使用。

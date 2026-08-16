@@ -7,7 +7,6 @@ slug: axisDirectionToAxis-function
 Axis axisDirectionToAxis(AxisDirection axisDirection)
 ```
 
-Returns the [Axis] that contains the given [AxisDirection].
+返回包含给定 [AxisDirection] 的 [Axis]。
 
-Specifically, returns [Axis.vertical] for [AxisDirection.up] and [AxisDirection.down] and returns [Axis.horizontal] for [AxisDirection.left] and [AxisDirection.right].
-
+具体来说，对 [AxisDirection.up] 和 [AxisDirection.down] 返回 [Axis.vertical]，对 [AxisDirection.left] 和 [AxisDirection.right] 返回 [Axis.horizontal]。

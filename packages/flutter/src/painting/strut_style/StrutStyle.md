@@ -3,59 +3,59 @@ title: StrutStyle
 slug: StrutStyle-class
 ---
 
-Defines the strut, which sets the minimum height a line can be relative to the baseline.
+定义支柱（strut），用于设置一行相对于基线的最小高度。
 
-Strut applies to all lines in the paragraph. Strut is a feature that allows minimum line heights to be set. The effect is as if a zero width space was included at the beginning of each line in the paragraph. This imaginary space is 'shaped' according the properties defined in this class. Flutter's strut is based on [typesetting strut](https://en.wikipedia.org/wiki/Strut_(typesetting)) and CSS's [line-height](https://www.w3.org/TR/CSS2/visudet.html#line-height).
+支柱作用于段落中的所有行。支柱是一项允许设置最小行高的特性。其效果就好像在段落每一行的开头都插入了一个零宽度的空格。这个假想的空格会根据本类中定义的属性来"塑形"。Flutter 的支柱基于[排版学中的支柱概念](<https://en.wikipedia.org/wiki/Strut_(typesetting)>)和 CSS 的 [line-height](https://www.w3.org/TR/CSS2/visudet.html#line-height)。
 
-No lines may be shorter than the strut. The ascent and descent of the strut are calculated, and any laid out text that has a shorter ascent or descent than the strut's ascent or descent will take the ascent and descent of the strut. Text with ascents or descents larger than the strut's ascent or descent will layout as normal and extend past the strut.
+任何一行都不能比支柱短。系统会计算支柱的上升高度（ascent）和下降高度（descent），任何排版文本如果其上升高度或下降高度比支柱的更短，都会采用支柱的上升高度和下降高度。上升高度或下降高度比支柱更大的文本，会按正常方式排版，并超出支柱范围。
 
-Strut is defined independently from any text content or [TextStyle]s.
+支柱的定义独立于任何文本内容或 [TextStyle]。
 
-The vertical components of strut are as follows:
+支柱的垂直组成部分如下：
 
-- Half the font-defined leading
+- 字体定义行距（leading）的一半
 - `ascent * height`
 - `descent * height`
-- Half the font-defined leading
+- 字体定义行距（leading）的一半
 
-The sum of these four values is the total height of the line.
+这四个值之和就是该行的总高度。
 
-Ascent is the font's spacing above the baseline without leading and descent is the spacing below the baseline without leading. Leading is split evenly between the top and bottom. The values for `ascent` and `descent` are provided by the font named by [fontFamily]. If no [fontFamily] or [fontFamilyFallback] is provided, then the platform's default family will be used. Many fonts will have leading values of zero, so in practice, the leading component is often irrelevant.
+上升高度是字体在基线之上、不含行距的间距，下降高度是基线之下、不含行距的间距。行距会平均分配到顶部和底部。`ascent` 和 `descent` 的值由 [fontFamily] 指定的字体提供。如果未提供 [fontFamily] 或 [fontFamilyFallback]，则会使用平台的默认字体族。许多字体的行距值为零，因此在实践中，行距这一部分通常无关紧要。
 
-When [height] is omitted or null, then the font defined ascent and descent will be used. The font's combined ascent and descent may be taller or shorter than the [fontSize]. When [height] is provided, the line's EM-square ascent and descent (which sums to [fontSize]) will be scaled by [height] to achieve a final line height of `fontSize * height + fontSize * leading` logical pixels. The proportion of ascent:descent with [height] specified is the same as the font metrics defined ascent:descent ratio.
+当 [height] 被省略或为 null 时，会使用字体定义的上升高度和下降高度。字体组合的上升高度和下降高度可能比 [fontSize] 更大或更小。当提供了 [height] 时，该行的 EM 方框（EM-square）上升高度和下降高度（两者之和为 [fontSize]）会按 [height] 缩放，最终得到 `fontSize * height + fontSize * leading` 逻辑像素的行高。指定 [height] 时，上升高度与下降高度的比例与字体度量定义的上升高度：下降高度比例相同。
 
 ![Text height diagram](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_diagram.png)
 
-Each line's spacing above the baseline will be at least as tall as the half leading plus ascent. Each line's spacing below the baseline will be at least as tall as the half leading plus descent.
+每一行基线以上的间距，至少等于半行距加上升高度。每一行基线以下的间距，至少等于半行距加下降高度。
 
-See also:
+另请参阅：
 
-- [StrutStyle](dart-ui/StrutStyle-class.html), the class in the [dart:ui] library.
+- [StrutStyle](dart-ui/StrutStyle-class.html)，[dart:ui] 库中的类。
 
-### Fields and their default values.
+### 字段及其默认值
 
-Omitted or null properties will take the default values specified below:
+省略或为 null 的属性会采用以下指定的默认值：
 
-- [fontFamily]: the name of the font to use when calculating the strut (e.g., Roboto). No glyphs from the font will be drawn and the font will be used purely for metrics.
+- [fontFamily]：计算支柱时使用的字体名称（例如 Roboto）。不会绘制该字体的任何字形，此字体仅用于获取度量信息。
 
-- [fontFamilyFallback]: an ordered list of font family names that will be searched for when the font in [fontFamily] cannot be found. When all specified font families have been exhausted an no match was found, the default platform font will be used.
+- [fontFamilyFallback]：一个有序的字体族名称列表，当 [fontFamily] 中的字体找不到时，会依次在其中查找。当所有指定的字体族都尝试过仍未找到匹配项时，会使用平台默认字体。
 
-- [fontSize]: the size of the ascent plus descent in logical pixels. This is also used as the basis of the custom leading calculation. This value cannot be negative. Default is 14 logical pixels.
+- [fontSize]：以逻辑像素表示的上升高度加下降高度的大小。这也是自定义行距计算的基础。此值不能为负。默认值为 14 逻辑像素。
 
-- [height]: the multiple of [fontSize] the line's height should be. The line's height will take the font's ascent and descent values if [height] is omitted or null. If provided, the EM-square ascent and descent (which sum to [fontSize]) is scaled by [height]. The [height] will impact the spacing above and below the baseline differently depending on the ratios between the font's ascent and descent. This property is separate from the leading multiplier, which is controlled through [leading]. Default is null.
+- [height]：行高应为 [fontSize] 的倍数。如果省略 [height] 或其为 null，行高会采用字体的上升高度和下降高度值。如果提供了此值，EM 方框的上升高度和下降高度（两者之和为 [fontSize]）会按 [height] 缩放。[height] 对基线上下间距的影响，会因字体上升高度与下降高度的比例不同而不同。此属性与行距倍数是相互独立的，行距倍数通过 [leading] 控制。默认值为 null。
 
-- [leading]: the custom leading to apply to the strut as a multiple of [fontSize]. Leading is additional spacing between lines. Half of the leading is added to the top and the other half to the bottom of the line height. This differs from [height] since the spacing is equally distributed above and below the baseline. Default is null, which will use the font-specified leading.
+- [leading]：以 [fontSize] 的倍数形式应用于支柱的自定义行距。行距是行与行之间的额外间距。行距的一半会加到行高的顶部，另一半加到底部。这与 [height] 不同，因为行距总是在基线上下平均分配。默认值为 null，此时会使用字体指定的行距。
 
-- [fontWeight]: the typeface thickness to use when calculating the strut (e.g., bold). Default is [FontWeight.w400].
+- [fontWeight]：计算支柱时使用的字重（例如加粗）。默认值为 [FontWeight.w400]。
 
-- [fontStyle]: the typeface variant to use when calculating the strut (e.g., italic). Default is [FontStyle.normal].
+- [fontStyle]：计算支柱时使用的字体样式（例如斜体）。默认值为 [FontStyle.normal]。
 
-- [forceStrutHeight]: when true, all lines will be laid out with the height of the strut. All line and run-specific metrics will be ignored/overridden and only strut metrics will be used instead. This property guarantees uniform line spacing, however text in adjacent lines may overlap. This property should be enabled with caution as it bypasses a large portion of the vertical layout system. The default value is false.
+- [forceStrutHeight]：为 true 时，所有行都会按支柱的高度排版。所有针对特定行和文本片段的度量都会被忽略/覆盖，转而只使用支柱的度量。此属性可以保证统一的行间距，但相邻行的文本可能会重叠。启用此属性时应格外小心，因为它绕过了垂直排版系统的很大一部分。默认值为 false。
 
-### Examples
+### 示例
 
 {@tool snippet}
-In this simple case, the text will be rendered at font size 10, however, the vertical height of each line will be the strut height (Roboto in font size 30 * 1.5) as the text itself is shorter than the strut.
+在这个简单的例子中，文本会以字号 10 渲染，但由于文本本身比支柱短，每一行的垂直高度会取支柱的高度（字号 30 的 Roboto 乘以 1.5）。
 
 ```dart
 const Text(
@@ -71,10 +71,11 @@ const Text(
   ),
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
-Here, strut is used to absorb the additional line height in the second line. The strut [height] was defined as 1.5 (the default font size is 14), which caused all lines to be laid out taller than without strut. This extra space was able to accommodate the larger font size of `Second line!` without causing the line height to change for the second line only. All lines in this example are thus the same height (`14 * 1.5`).
+在这个例子中，支柱用于吸收第二行多出来的行高。支柱的 [height] 被定义为 1.5（默认字号为 14），这使得所有行的排版高度都比没有支柱时更高。这部分额外的空间足以容纳 `Second line!` 更大的字号，而不会只改变第二行的行高。因此，本例中所有行的高度相同（均为 `14 * 1.5`）。
 
 ```dart
 const Text.rich(
@@ -107,12 +108,13 @@ const Text.rich(
   ),
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
-Here, strut is used to enable strange and overlapping text to achieve unique effects. The `M`s in lines 2 and 3 are able to extend above their lines and fill empty space in lines above. The [forceStrutHeight] is enabled and functions as a 'grid' for the glyphs to draw on.
+在这个例子中，支柱用于实现文字重叠等特殊效果。第 2、3 行中的 `M` 可以向上延伸，填满上一行的空白区域。此处启用了 [forceStrutHeight]，它相当于为字形绘制提供了一个"网格"。
 
-![The result of the example below.](https://flutter.github.io/assets-for-api-docs/assets/painting/strut_force_example.png)
+![以下示例的运行结果。](https://flutter.github.io/assets-for-api-docs/assets/painting/strut_force_example.png)
 
 ```dart
 const Text.rich(
@@ -147,12 +149,13 @@ const Text.rich(
   ),
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
-This example uses forceStrutHeight to create a 'drop cap' for the 'T' in 'The'. By locking the line heights to the metrics of the 14pt serif font, we are able to lay out a large 37pt 'T' on the second line to take up space on both the first and second lines.
+本例使用 forceStrutHeight 为 "The" 中的字母 "T" 制作"首字下沉"效果。通过将行高锁定为 14pt 衬线字体的度量值，我们得以在第二行排布一个 37pt 的大写字母 "T"，让它同时占据第一行和第二行的空间。
 
-![The result of the example below.](https://flutter.github.io/assets-for-api-docs/assets/painting/strut_force_example_2.png)
+![以下示例的运行结果。](https://flutter.github.io/assets-for-api-docs/assets/painting/strut_force_example_2.png)
 
 ```dart
 const Text.rich(
@@ -200,6 +203,7 @@ const Text.rich(
   ),
 )
 ```
+
 {@end-tool}
 
 ## 构造函数
@@ -222,11 +226,11 @@ const StrutStyle({
 })
 ```
 
-Creates a strut style.
+创建一个支柱样式。
 
-The `package` argument must be non-null if the font family is defined in a package. It is combined with the `fontFamily` argument to set the [fontFamily] property.
+如果字体族定义在某个 package 中，则 `package` 参数必须非空。它会与 `fontFamily` 参数组合，用于设置 [fontFamily] 属性。
 
-If provided, fontSize must be positive and non-zero, leading must be zero or positive.
+如果提供了 fontSize，其值必须为正且非零；leading 的值必须为零或正数。
 
 ### fromTextStyle
 
@@ -247,103 +251,114 @@ StrutStyle.fromTextStyle(
 })
 ```
 
-Builds a StrutStyle that contains values of the equivalent properties in the provided [textStyle].
+根据提供的 [textStyle] 中对应属性的值，构建一个 StrutStyle。
 
-The named parameters override the [textStyle]'s argument's properties. Since TextStyle does not contain [leading] or [forceStrutHeight], these values will take on default values (null and false) unless otherwise specified.
+命名参数会覆盖 [textStyle] 参数中的属性。由于 TextStyle 不包含 [leading] 或 [forceStrutHeight]，除非另行指定，这两个值将采用默认值（分别为 null 和 false）。
 
-If provided, fontSize must be positive and non-zero, leading must be zero or positive.
+如果提供了 fontSize，其值必须为正且非零；leading 的值必须为零或正数。
 
-When [textStyle] has a package and a new [package] is also specified, the entire font family fallback list should be redefined since the [textStyle]'s package data is inherited by being prepended onto the font family names. If [fontFamilyFallback] is meant to be empty, pass an empty list instead of null. This prevents the previous package name from being prepended twice.
+当 [textStyle] 本身带有 package，且又指定了新的 [package] 时，应该重新定义整个字体族回退列表，因为 [textStyle] 的 package 信息会以前缀形式附加到字体族名称上而被继承下来。如果希望 [fontFamilyFallback] 为空，应传入一个空列表而不是 null，以避免旧的 package 名称被重复添加前缀。
 
 ## 静态属性
 
 ### disabled
-A [StrutStyle] that will have no impact on the text layout.
 
-Equivalent to having no strut at all. All lines will be laid out according to the properties defined in [TextStyle].
+一个不会对文本排版产生任何影响的 [StrutStyle]。
+
+相当于完全没有支柱。所有行都会按照 [TextStyle] 中定义的属性进行排版。
 
 ## 实例属性
 
 ### debugLabel
-A human-readable description of this strut style.
 
-This property is maintained only in debug builds.
+此支柱样式的可读描述。
 
-This property is not considered when comparing strut styles using `==` or [compareTo], and it does not affect [hashCode].
+此属性仅在调试构建中维护。
+
+使用 `==` 或 [compareTo] 比较支柱样式时不会考虑此属性，它也不会影响 [hashCode]。
 
 ### fontFamily
-The name of the font to use when calculating the strut (e.g., Roboto). If the font is defined in a package, this will be prefixed with 'packages/package_name/' (e.g. 'packages/cool_fonts/Roboto'). The prefixing is done by the constructor when the `package` argument is provided.
 
-The value provided in [fontFamily] will act as the preferred/first font family that will be searched for, followed in order by the font families in [fontFamilyFallback]. If all font families are exhausted and no match was found, the default platform font family will be used instead. Unlike [TextStyle.fontFamilyFallback], the font does not need to contain the desired glyphs to match.
+计算支柱时使用的字体名称（例如 Roboto）。如果该字体定义在某个 package 中，此名称会被加上 'packages/package_name/' 前缀（例如 'packages/cool_fonts/Roboto'）。当构造函数提供了 `package` 参数时，会自动完成这个加前缀的过程。
+
+[fontFamily] 中提供的值会作为首选字体族被优先查找，随后依次查找 [fontFamilyFallback] 中的字体族。如果所有指定的字体族都尝试过仍未找到匹配项，则会改用平台默认字体族。与 [TextStyle.fontFamilyFallback] 不同的是，这里的字体不需要包含所需字形即可匹配。
 
 ### fontFamilyFallback
+
 no setter
-The ordered list of font families to fall back on when a higher priority font family cannot be found.
+当优先级更高的字体族找不到时，用于回退的有序字体族名称列表。
 
-The value provided in [fontFamily] will act as the preferred/first font family that will be searched for, followed in order by the font families in [fontFamilyFallback]. If all font families are exhausted and no match was found, the default platform font family will be used instead. Unlike [TextStyle.fontFamilyFallback], the font does not need to contain the desired glyphs to match.
+[fontFamily] 中提供的值会作为首选字体族被优先查找，随后依次查找 [fontFamilyFallback] 中的字体族。如果所有指定的字体族都尝试过仍未找到匹配项，则会改用平台默认字体族。与 [TextStyle.fontFamilyFallback] 不同的是，这里的字体不需要包含所需字形即可匹配。
 
-When [fontFamily] is null or not provided, the first value in [fontFamilyFallback] acts as the preferred/first font family. When neither is provided, then the default platform font will be used. Providing and empty list or null for this property is the same as omitting it.
+当 [fontFamily] 为 null 或未提供时，[fontFamilyFallback] 中的第一个值会作为首选字体族。如果两者都未提供，则会使用平台默认字体。为此属性提供空列表或 null，效果等同于省略该属性。
 
-If the font is defined in a package, each font family in the list will be prefixed with 'packages/package_name/' (e.g. 'packages/cool_fonts/Roboto'). The package name should be provided by the `package` argument in the constructor.
+如果该字体定义在某个 package 中，列表中的每个字体族名称都会被加上 'packages/package_name/' 前缀（例如 'packages/cool_fonts/Roboto'）。package 名称应通过构造函数中的 `package` 参数提供。
 
 ### fontSize
-The size of text (in logical pixels) to use when obtaining metrics from the font.
 
-The [fontSize] is used to get the base set of metrics that are then used to calculated the metrics of strut. The height and leading are expressed as a multiple of [fontSize].
+从字体获取度量信息时使用的文本大小（以逻辑像素为单位）。
 
-The default fontSize is 14 logical pixels.
+[fontSize] 用于获取一组基础度量值，再据此计算支柱的度量值。height 和 leading 都以 [fontSize] 的倍数来表示。
+
+fontSize 的默认值为 14 逻辑像素。
 
 ### fontStyle
-The typeface variant to use when calculating the strut (e.g., italics).
 
-The default fontStyle is [FontStyle.normal].
+计算支柱时使用的字体样式变体（例如斜体）。
+
+fontStyle 的默认值为 [FontStyle.normal]。
 
 ### fontWeight
-The typeface thickness to use when calculating the strut (e.g., bold).
 
-The default fontWeight is [FontWeight.w400].
+计算支柱时使用的字体粗细（例如加粗）。
+
+fontWeight 的默认值为 [FontWeight.w400]。
 
 ### forceStrutHeight
-Whether the strut height should be forced.
 
-When true, all lines will be laid out with the height of the strut. All line and run-specific metrics will be ignored/overridden and only strut metrics will be used instead. This property guarantees uniform line spacing, however text in adjacent lines may overlap.
+是否强制使用支柱的高度。
 
-This property should be enabled with caution as it bypasses a large portion of the vertical layout system.
+为 true 时，所有行都会按照支柱的高度排版。所有针对特定行和文本片段的度量都会被忽略/覆盖，转而只使用支柱的度量。此属性可以保证统一的行间距，但相邻行的文本可能会重叠。
 
-This is equivalent to setting [TextStyle.height] to zero for all [TextStyle]s in the paragraph. Since the height of each line is calculated as a max of the metrics of each run of text, zero height [TextStyle]s cause the minimums defined by strut to always manifest, resulting in all lines having the height of the strut.
+启用此属性时应格外小心，因为它绕过了垂直排版系统的很大一部分。
 
-The default is false.
+这等效于将段落中所有 [TextStyle] 的 [TextStyle.height] 都设为零。由于每一行的高度是取该行各文本片段度量值的最大值计算得出，高度为零的 [TextStyle] 会使支柱定义的最小值始终生效，从而让所有行的高度都等于支柱的高度。
+
+默认值为 false。
 
 ### height
-The minimum height of the strut, as a multiple of [fontSize].
 
-When [height] is omitted or null, then the strut's height will be the sum of the strut's font-defined ascent, its font-defined descent, and its [leading]. The font's combined ascent and descent may be taller or shorter than the [fontSize].
+支柱的最小高度，以 [fontSize] 的倍数表示。
 
-When [height] is provided, the line's EM-square ascent and descent (which sums to [fontSize]) will be scaled by [height] to achieve a final strut height of `fontSize * height + fontSize * leading` logical pixels. The following diagram illustrates the differences between the font metrics defined height and the EM-square height:
+当省略 [height] 或其为 null 时，支柱的高度会是字体定义的上升高度、字体定义的下降高度与 [leading] 三者之和。字体的上升高度与下降高度之和可能比 [fontSize] 更大或更小。
+
+当提供了 [height] 时，该行 EM 方框的上升高度和下降高度（两者之和为 [fontSize]）会按 [height] 缩放，最终得到 `fontSize * height + fontSize * leading` 逻辑像素的支柱高度。下图展示了字体度量定义的高度与 EM 方框高度之间的差异：
 
 ![Text height diagram](https://flutter.github.io/assets-for-api-docs/assets/painting/text_height_diagram.png)
 
-The ratio of ascent:descent with [height] specified is the same as the font metrics defined ascent:descent ratio when [height] is null or omitted.
+指定 [height] 时，上升高度与下降高度的比例，和 [height] 为 null 或省略时字体度量定义的上升高度与下降高度比例相同。
 
-See [TextStyle.height], which works in a similar manner.
+参见工作方式类似的 [TextStyle.height]。
 
-The default height is null.
+height 的默认值为 null。
 
 ### leading
-The additional leading to apply to the strut as a multiple of [fontSize], independent of [height] and [leadingDistribution].
 
-Leading is additional spacing between lines. Half of the leading is added to the top and the other half to the bottom of the line. This differs from [height] since the spacing is always equally distributed above and below the baseline, regardless of [leadingDistribution].
+应用于支柱的额外行距，以 [fontSize] 的倍数表示，独立于 [height] 和 [leadingDistribution]。
 
-The default leading is null, which will use the font-specified leading.
+行距是行与行之间的额外间距。行距的一半会加到行的顶部，另一半加到底部。这与 [height] 不同，因为无论 [leadingDistribution] 如何设置，这部分间距总是在基线上下平均分配。
+
+leading 的默认值为 null，此时会使用字体指定的行距。
 
 ### leadingDistribution
-How the vertical space added by the [height] multiplier should be distributed over and under the strut.
 
-When a non-null [height] is specified, after accommodating the imaginary strut glyph, the remaining vertical space from the allotted `fontSize * height` logical pixels will be distributed over and under the strut, according to the [leadingDistribution] property.
+由 [height] 倍数所增加的垂直空间，应该如何分布在支柱的上方和下方。
 
-The additional leading introduced by the [leading] property applies independently of [leadingDistribution]: it will always be distributed evenly over and under the strut, regardless of [leadingDistribution].
+当指定了非 null 的 [height] 时，在容纳假想的支柱字形之后，剩余的垂直空间（来自分配的 `fontSize * height` 逻辑像素）会根据 [leadingDistribution] 属性分布在支柱的上方和下方。
 
-Defaults to null, which defers to the paragraph's `ParagraphStyle.textHeightBehavior`'s [leadingDistribution].
+由 [leading] 属性引入的额外行距，其应用方式与 [leadingDistribution] 无关：无论 [leadingDistribution] 如何设置，它总是在支柱上下平均分布。
+
+默认值为 null，此时会采用段落 `ParagraphStyle.textHeightBehavior` 的 [leadingDistribution]。
 
 ## 实例方法
 
@@ -353,11 +368,11 @@ Defaults to null, which defers to the paragraph's `ParagraphStyle.textHeightBeha
 RenderComparison compareTo(StrutStyle other)
 ```
 
-Describe the difference between this style and another, in terms of how much damage it will make to the rendering.
+描述此样式与另一个样式之间的差异，即这种差异会对渲染造成多大程度的影响。
 
-See also:
+另请参阅：
 
-- [TextSpan.compareTo], which does the same thing for entire [TextSpan]s.
+- [TextSpan.compareTo]，对整个 [TextSpan] 执行相同的操作。
 
 ### debugFillProperties
 
@@ -369,7 +384,7 @@ void debugFillProperties(
 ```
 
 override
-Adds all properties prefixing property names with the optional `prefix`.
+添加所有属性，并使用可选的 `prefix` 为属性名添加前缀。
 
 ### inheritFromTextStyle
 
@@ -377,11 +392,11 @@ Adds all properties prefixing property names with the optional `prefix`.
 StrutStyle inheritFromTextStyle(TextStyle? other)
 ```
 
-Returns a new strut style that inherits its null values from corresponding properties in the [other] [TextStyle].
+返回一个新的支柱样式，其 null 值会从 [other] [TextStyle] 中对应的属性继承。
 
-The "missing" properties of the this strut style are _filled_ by the properties of the provided [TextStyle]. This is possible because [StrutStyle] shares many of the same basic properties as [TextStyle].
+此支柱样式中"缺失"的属性，会由提供的 [TextStyle] 的属性来_填充_。这之所以可行，是因为 [StrutStyle] 与 [TextStyle] 共享许多相同的基础属性。
 
-If the given text style is null, returns this strut style.
+如果给定的文本样式为 null，则返回此支柱样式。
 
 ### merge
 
@@ -389,9 +404,8 @@ If the given text style is null, returns this strut style.
 StrutStyle merge(StrutStyle? other)
 ```
 
-Returns a new strut style that is a combination of this style and the given [other] style.
+返回一个新的支柱样式，它是此样式与给定的 [other] 样式的组合。
 
-All null values of the given style will be replaced with members from this style.
+给定样式中所有 null 值都会被此样式中的对应成员替换。
 
-If the given strut style is null, returns this strut style.
-
+如果给定的支柱样式为 null，则返回此支柱样式。

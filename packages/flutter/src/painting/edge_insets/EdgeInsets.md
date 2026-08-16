@@ -3,43 +3,46 @@ title: EdgeInsets
 slug: EdgeInsets-class
 ---
 
-An immutable set of offsets in each of the four cardinal directions.
+一个不可变的偏移量集合，分别对应四个基本方向。
 
-Typically used for an offset from each of the four sides of a box. For example, the padding inside a box can be represented using this class.
+通常用于表示一个盒子四条边各自的偏移量。例如，盒子内部的内边距（padding）就可以用此类来表示。
 
-The [EdgeInsets] class specifies offsets in terms of visual edges, left, top, right, and bottom. These values are not affected by the [TextDirection]. To support both left-to-right and right-to-left layouts, consider using [EdgeInsetsDirectional], which is expressed in terms of _start_, top, _end_, and bottom, where start and end are resolved in terms of a [TextDirection] (typically obtained from the ambient [Directionality]).
+[EdgeInsets] 类以可视边缘（左、上、右、下）来指定偏移量，这些值不受 [TextDirection] 影响。若要同时支持从左到右和从右到左的布局，可以考虑使用 [EdgeInsetsDirectional]，它以 start、top、end 和 bottom 来表示，其中 start 和 end 会根据 [TextDirection]（通常从环境中的 [Directionality] 获取）来解析。
 
 {@tool snippet}
 
-Here are some examples of how to create [EdgeInsets] instances:
+以下是一些创建 [EdgeInsets] 实例的示例：
 
-Typical eight-pixel margin on all sides:
+四周边距均为典型的 8 像素：
 
 ```dart
 const EdgeInsets.all(8.0)
 ```
+
 {@end-tool}
 {@tool snippet}
 
-Eight pixel margin above and below, no horizontal margins:
+上下边距为 8 像素，水平方向无边距：
 
 ```dart
 const EdgeInsets.symmetric(vertical: 8.0)
 ```
+
 {@end-tool}
 {@tool snippet}
 
-Left margin indent of 40 pixels:
+左侧缩进边距为 40 像素：
 
 ```dart
 const EdgeInsets.only(left: 40.0)
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Padding], a widget that accepts [EdgeInsets] to describe its margins.
-- [EdgeInsetsDirectional], which (for properties and arguments that accept the type [EdgeInsetsGeometry]) allows the horizontal insets to be specified in a [TextDirection]-aware manner.
+- [Padding]，一个接受 [EdgeInsets] 来描述其边距的组件。
+- [EdgeInsetsDirectional]，对于接受 [EdgeInsetsGeometry] 类型的属性和参数，它允许以感知 [TextDirection] 的方式指定水平方向的边距。
 
 ## 构造函数
 
@@ -49,15 +52,16 @@ See also:
 const EdgeInsets.all(double value)
 ```
 
-Creates insets where all the offsets are `value`.
+创建一个四周偏移量均为 `value` 的边距对象。
 
 {@tool snippet}
 
-Typical eight-pixel margin on all sides:
+四周边距均为典型的 8 像素：
 
 ```dart
 const EdgeInsets.all(8.0)
 ```
+
 {@end-tool}
 
 ### fromLTRB
@@ -71,7 +75,7 @@ const EdgeInsets.fromLTRB(
 )
 ```
 
-Creates insets from offsets from the left, top, right, and bottom.
+根据左、上、右、下四个偏移量创建边距对象。
 
 ### fromViewPadding
 
@@ -79,9 +83,9 @@ Creates insets from offsets from the left, top, right, and bottom.
 EdgeInsets.fromViewPadding(ui.ViewPadding padding, double devicePixelRatio)
 ```
 
-Creates insets that match the given view padding.
+创建与给定视图内边距相匹配的边距对象。
 
-If you need the current system padding or view insets in the context of a widget, consider using [MediaQuery.paddingOf] to obtain these values rather than using the value from a [FlutterView] directly, so that you get notified of changes.
+如果你需要在某个组件的上下文中获取当前的系统内边距或视图边距，建议使用 [MediaQuery.paddingOf] 来获取这些值，而不是直接使用 [FlutterView] 中的值，这样才能在数值发生变化时收到通知。
 
 ### fromWindowPadding
 
@@ -89,9 +93,9 @@ If you need the current system padding or view insets in the context of a widget
 EdgeInsets.fromWindowPadding(ui.ViewPadding padding, double devicePixelRatio)
 ```
 
-Deprecated. Will be removed in a future version of Flutter.
+已弃用。将在未来版本的 Flutter 中移除。
 
-Use [EdgeInsets.fromViewPadding] instead.
+请改用 [EdgeInsets.fromViewPadding]。
 
 ### only
 
@@ -104,15 +108,16 @@ const EdgeInsets.only({
 })
 ```
 
-Creates insets with only the given values non-zero.
+创建一个仅指定值非零的边距对象。
 
 {@tool snippet}
 
-Left margin indent of 40 pixels:
+左侧缩进边距为 40 像素：
 
 ```dart
 const EdgeInsets.only(left: 40.0)
 ```
+
 {@end-tool}
 
 ### symmetric
@@ -121,21 +126,23 @@ const EdgeInsets.only(left: 40.0)
 const EdgeInsets.symmetric({double vertical = 0.0, double horizontal = 0.0})
 ```
 
-Creates insets with symmetrical vertical and horizontal offsets.
+创建一个垂直方向和水平方向偏移量对称的边距对象。
 
 {@tool snippet}
 
-Eight pixel margin above and below, no horizontal margins:
+上下边距为 8 像素，水平方向无边距：
 
 ```dart
 const EdgeInsets.symmetric(vertical: 8.0)
 ```
+
 {@end-tool}
 
 ## 静态属性
 
 ### zero
-An [EdgeInsets] with zero offsets in each direction.
+
+一个各方向偏移量均为零的 [EdgeInsets]。
 
 ## 静态方法
 
@@ -145,46 +152,55 @@ An [EdgeInsets] with zero offsets in each direction.
 EdgeInsets? lerp(EdgeInsets? a, EdgeInsets? b, double t)
 ```
 
-Linearly interpolate between two [EdgeInsets].
+在两个 [EdgeInsets] 之间进行线性插值。
 
-If either is null, this function interpolates from [EdgeInsets.zero].
+如果其中一个为 null，此函数将从 [EdgeInsets.zero] 开始插值。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### bottom
-The offset from the bottom.
+
+距底部的偏移量。
 
 ### bottomLeft
+
 no setter
-An Offset describing the vector from the bottom left of a rectangle to the bottom left of that rectangle inset by this object.
+一个 Offset，描述矩形的左下角到经此对象内缩后矩形左下角的向量。
 
 ### bottomRight
+
 no setter
-An Offset describing the vector from the bottom right of a rectangle to the bottom right of that rectangle inset by this object.
+一个 Offset，描述矩形的右下角到经此对象内缩后矩形右下角的向量。
 
 ### flipped
+
 override
 no setter
-An [EdgeInsets] with top and bottom as well as left and right flipped.
+一个上下、左右均互换的 [EdgeInsets]。
 
 ### left
-The offset from the left.
+
+距左侧的偏移量。
 
 ### right
-The offset from the right.
+
+距右侧的偏移量。
 
 ### top
-The offset from the top.
+
+距顶部的偏移量。
 
 ### topLeft
+
 no setter
-An Offset describing the vector from the top left of a rectangle to the top left of that rectangle inset by this object.
+一个 Offset，描述矩形的左上角到经此对象内缩后矩形左上角的向量。
 
 ### topRight
+
 no setter
-An Offset describing the vector from the top right of a rectangle to the top right of that rectangle inset by this object.
+一个 Offset，描述矩形的右上角到经此对象内缩后矩形右上角的向量。
 
 ## 实例方法
 
@@ -199,7 +215,7 @@ EdgeInsets copyWith({
 })
 ```
 
-Creates a copy of this EdgeInsets but with the given fields replaced with the new values.
+创建此 EdgeInsets 的一个副本，并用给定的新值替换对应字段。
 
 ### deflateRRect
 
@@ -207,17 +223,17 @@ Creates a copy of this EdgeInsets but with the given fields replaced with the ne
 RRect deflateRRect(RRect rect)
 ```
 
-Returns a new [RRect] shrunk by this [EdgeInsets], decreasing each corner's radius by the corresponding per-axis inset amounts (clamped at zero).
+返回一个按此 [EdgeInsets] 收缩后的新 [RRect]，每个圆角的半径会按对应轴向的内缩量减小（并限制不小于零）。
 
-The resulting rectangle's left, top, right, and bottom edges are moved inward by the corresponding inset values. Each corner radius is also reduced by the corresponding inset values on both axes, maintaining the corner shape while scaling appropriately to the new size.
+结果矩形的左、上、右、下边缘会分别按对应的内缩值向内移动。每个圆角半径也会在两个轴向上分别按对应的内缩值缩减，从而在按比例缩放到新尺寸的同时保持圆角的形状。
 
-Corner radii are adjusted per-axis and clamped to be non-negative. For example, the top-left corner radius is reduced by [left] horizontally and [top] vertically. If either resulting dimension would be negative, the radius is clamped to zero in that direction.
+圆角半径按轴向分别调整，并被限制为非负值。例如，左上角的半径会在水平方向上按 [left] 缩减，在垂直方向上按 [top] 缩减。如果某一方向计算出的结果为负值，则该方向的半径会被限制为零。
 
-See also:
+另请参阅：
 
-- [inflateRRect], to inflate an [RRect] rather than deflating it.
-- [deflateRect], to deflate a [Rect] rather than an [RRect].
-- [BorderRadius], which is used to define the corner radii of an [RRect].
+- [inflateRRect]，用于膨胀 [RRect] 而非收缩它。
+- [deflateRect]，用于收缩 [Rect] 而非 [RRect]。
+- [BorderRadius]，用于定义 [RRect] 的圆角半径。
 
 ### deflateRect
 
@@ -225,14 +241,14 @@ See also:
 Rect deflateRect(Rect rect)
 ```
 
-Returns a new rect that is smaller than the given rect in each direction by the amount of inset in each direction. Specifically, the left edge of the rect is moved right by [left], the top edge of the rect is moved down by [top], the right edge of the rect is moved left by [right], and the bottom edge of the rect is moved up by [bottom].
+返回一个新的矩形，该矩形在每个方向上都比给定矩形小对应方向的内缩量。具体来说，矩形的左边缘向右移动 [left]，上边缘向下移动 [top]，右边缘向左移动 [right]，下边缘向上移动 [bottom]。
 
-If the argument's [Rect.size] is smaller than [collapsedSize], then the resulting rectangle will have negative dimensions.
+如果参数的 [Rect.size] 小于 [collapsedSize]，则得到的矩形将具有负的尺寸。
 
-See also:
+另请参阅：
 
-- [deflateSize], to deflate a [Size] rather than a [Rect].
-- [inflateRect], to inflate a [Rect] rather than deflating it.
+- [deflateSize]，用于收缩 [Size] 而非 [Rect]。
+- [inflateRect]，用于膨胀 [Rect] 而非收缩它。
 
 ### inflateRRect
 
@@ -240,17 +256,17 @@ See also:
 RRect inflateRRect(RRect rect)
 ```
 
-Returns a new [RRect] expanded by this [EdgeInsets], increasing each corner's radius by the corresponding per-axis inset amounts (clamped at zero).
+返回一个按此 [EdgeInsets] 膨胀后的新 [RRect]，每个圆角的半径会按对应轴向的内缩量增大（并限制不小于零）。
 
-The resulting rectangle's left, top, right, and bottom edges are moved outward by the corresponding inset values. Each corner radius is also expanded by the corresponding inset values on both axes, ensuring that the corner shape is preserved while scaling appropriately.
+结果矩形的左、上、右、下边缘会分别按对应的内缩值向外移动。每个圆角半径也会在两个轴向上分别按对应的内缩值扩大，从而在按比例缩放的同时保持圆角的形状不变。
 
-Corner radii are adjusted per-axis and clamped to be non-negative. For example, the top-left corner radius is expanded by [left] horizontally and [top] vertically.
+圆角半径按轴向分别调整，并被限制为非负值。例如，左上角的半径会在水平方向上按 [left] 扩大，在垂直方向上按 [top] 扩大。
 
-See also:
+另请参阅：
 
-- [deflateRRect], to deflate an [RRect] rather than inflating it.
-- [inflateRect], to inflate a [Rect] rather than an [RRect].
-- [BorderRadius], which is used to define the corner radii of an [RRect].
+- [deflateRRect]，用于收缩 [RRect] 而非膨胀它。
+- [inflateRect]，用于膨胀 [Rect] 而非 [RRect]。
+- [BorderRadius]，用于定义 [RRect] 的圆角半径。
 
 ### inflateRect
 
@@ -258,12 +274,12 @@ See also:
 Rect inflateRect(Rect rect)
 ```
 
-Returns a new rect that is bigger than the given rect in each direction by the amount of inset in each direction. Specifically, the left edge of the rect is moved left by [left], the top edge of the rect is moved up by [top], the right edge of the rect is moved right by [right], and the bottom edge of the rect is moved down by [bottom].
+返回一个新的矩形，该矩形在每个方向上都比给定矩形大对应方向的内缩量。具体来说，矩形的左边缘向左移动 [left]，上边缘向上移动 [top]，右边缘向右移动 [right]，下边缘向下移动 [bottom]。
 
-See also:
+另请参阅：
 
-- [inflateSize], to inflate a [Size] rather than a [Rect].
-- [deflateRect], to deflate a [Rect] rather than inflating it.
+- [inflateSize]，用于膨胀 [Size] 而非 [Rect]。
+- [deflateRect]，用于收缩 [Rect] 而非膨胀它。
 
 ## 操作符
 
@@ -274,7 +290,7 @@ EdgeInsets operator %(double other)
 ```
 
 override
-Computes the remainder in each dimension by the given factor.
+计算每个维度按给定因子取余后的结果。
 
 ### *
 
@@ -283,7 +299,7 @@ EdgeInsets operator *(double other)
 ```
 
 override
-Scales the [EdgeInsets] in each dimension by the given factor.
+将 [EdgeInsets] 的每个维度按给定因子缩放。
 
 ### +
 
@@ -291,7 +307,7 @@ Scales the [EdgeInsets] in each dimension by the given factor.
 EdgeInsets operator +(EdgeInsets other)
 ```
 
-Returns the sum of two [EdgeInsets].
+返回两个 [EdgeInsets] 之和。
 
 ### -
 
@@ -299,7 +315,7 @@ Returns the sum of two [EdgeInsets].
 EdgeInsets operator -(EdgeInsets other)
 ```
 
-Returns the difference between two [EdgeInsets].
+返回两个 [EdgeInsets] 之差。
 
 ### -
 
@@ -308,9 +324,9 @@ EdgeInsets operator -()
 ```
 
 override
-Returns the [EdgeInsets] object with each dimension negated.
+返回每个维度均取负值后的 [EdgeInsets] 对象。
 
-This is the same as multiplying the object by -1.0.
+这等同于将该对象乘以 -1.0。
 
 ### /
 
@@ -319,7 +335,7 @@ EdgeInsets operator /(double other)
 ```
 
 override
-Divides the [EdgeInsets] in each dimension by the given factor.
+将 [EdgeInsets] 的每个维度按给定因子相除。
 
 ### ~/
 
@@ -328,5 +344,5 @@ EdgeInsets operator ~/(double other)
 ```
 
 override
-Integer divides the [EdgeInsets] in each dimension by the given factor.
-
+将 [EdgeInsets] 的每个维度按给定因子做整除。
+</content>

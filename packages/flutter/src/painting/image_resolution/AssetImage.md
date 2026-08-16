@@ -3,39 +3,39 @@ title: AssetImage
 slug: AssetImage-class
 ---
 
-Fetches an image from an [AssetBundle], having determined the exact image to use based on the context.
+从 [AssetBundle] 中获取图片，根据上下文确定要使用的具体图片。
 
-Given a main asset and a set of variants, AssetImage chooses the most appropriate asset for the current context, based on the device pixel ratio and size given in the configuration passed to [resolve].
+给定一个主资源和一组变体资源，AssetImage 会根据传递给 [resolve] 的配置中提供的设备像素比和尺寸，为当前上下文选择最合适的资源。
 
-To show a specific image from a bundle without any asset resolution, use an [AssetBundleImageProvider].
+如果要在不进行任何资源解析的情况下，从资源包中显示特定图片，请使用 [AssetBundleImageProvider]。
 
-## Naming assets for matching with different pixel densities
+## 按不同像素密度命名匹配资源
 
-Main assets are presumed to match a nominal pixel ratio of 1.0. To specify assets targeting different pixel ratios, place the variant assets in the application bundle under subdirectories named in the form "Nx", where N is the nominal device pixel ratio for that asset.
+主资源默认对应标称像素比 1.0。要指定面向不同像素比的资源，需将变体资源放置在应用资源包内、名称形如 "Nx" 的子目录中，其中 N 是该资源对应的标称设备像素比。
 
-For example, suppose an application wants to use an icon named "heart.png". This icon has representations at 1.0 (the main icon), as well as 2.0 and 4.0 pixel ratios (variants). The asset bundle should then contain the following assets:
+例如，假设一个应用想使用名为 "heart.png" 的图标。此图标分别有 1.0（主图标）、2.0 和 4.0 像素比的版本（变体）。此时资源包应包含以下资源：
 
 heart.png 2.0x/heart.png 4.0x/heart.png
 
-On a device with a 1.0 device pixel ratio, the image chosen would be heart.png; on a device with a 2.0 device pixel ratio, the image chosen would be 2.0x/heart.png; on a device with a 4.0 device pixel ratio, the image chosen would be 4.0x/heart.png.
+在设备像素比为 1.0 的设备上，选中的图片会是 heart.png；在设备像素比为 2.0 的设备上，选中的图片会是 2.0x/heart.png；在设备像素比为 4.0 的设备上，选中的图片会是 4.0x/heart.png。
 
-On a device with a device pixel ratio that does not exactly match an available asset the "best match" is chosen. Which asset is the best depends on the screen. Low-resolution screens (those with device pixel ratio strictly less than 2.0) use a different matching algorithm from the high-resolution screen. Because in low-resolution screens the physical pixels are visible to the user upscaling artifacts (e.g. blurred edges) are more pronounced. Therefore, a higher resolution asset is chosen, if available. For higher-resolution screens, where individual physical pixels are not visible to the user, the asset variant with the pixel ratio that's the closest to the screen's device pixel ratio is chosen.
+当设备的设备像素比与现有资源都不完全匹配时，会选择"最佳匹配"。哪个资源是最佳选择取决于屏幕。低分辨率屏幕（设备像素比严格小于 2.0）使用与高分辨率屏幕不同的匹配算法。这是因为在低分辨率屏幕上，用户能看到物理像素，放大产生的瑕疵（例如边缘模糊）更为明显，因此如果有更高分辨率的资源可用，会优先选择它。对于高分辨率屏幕，由于用户看不到单个物理像素，会选择像素比与屏幕设备像素比最接近的资源变体。
 
-For example, for a screen with device pixel ratio 1.25 the image chosen would be 2.0x/heart.png, even though heart.png (i.e. 1.0) is closer. This is because the screen is considered low-resolution. For a screen with device pixel ratio of 2.25 the image chosen would also be 2.0x/heart.png. This is because the screen is considered to be a high-resolution screen, and therefore upscaling a 2.0x image to 2.25 won't result in visible upscaling artifacts. However, for a screen with device-pixel ratio 3.25 the image chosen would be 4.0x/heart.png because it's closer to 4.0 than it is to 2.0.
+例如，对于设备像素比为 1.25 的屏幕，选中的图片会是 2.0x/heart.png，尽管 heart.png（即 1.0）在数值上更接近。这是因为该屏幕被视为低分辨率屏幕。对于设备像素比为 2.25 的屏幕，选中的图片同样会是 2.0x/heart.png，这是因为该屏幕被视为高分辨率屏幕，将 2.0x 的图片放大到 2.25 不会产生明显的放大瑕疵。然而，对于设备像素比为 3.25 的屏幕，选中的图片会是 4.0x/heart.png，因为它比起 2.0 更接近 4.0。
 
-Choosing a higher-resolution image than necessary may waste significantly more memory if the difference between the screen device pixel ratio and the device pixel ratio of the image is high. To reduce memory usage, consider providing more variants of the image. In the example above adding a 3.0x/heart.png variant would improve memory usage for screens with device pixel ratios between 3.0 and 3.5.
+如果屏幕设备像素比与图片的设备像素比之间差距较大，选择超出必要分辨率的图片可能会明显浪费更多内存。为了降低内存占用，可以考虑提供更多的图片变体。在上面的示例中，添加一个 3.0x/heart.png 变体，能改善设备像素比在 3.0 到 3.5 之间的屏幕的内存占用情况。
 
-[ImageConfiguration] can be used to customize the selection of the image variant by setting [ImageConfiguration.devicePixelRatio] to value different from the default. The default value is derived from [MediaQueryData.devicePixelRatio] by [createLocalImageConfiguration].
+可以通过将 [ImageConfiguration.devicePixelRatio] 设置为不同于默认值的值，使用 [ImageConfiguration] 来自定义图片变体的选择方式。默认值是由 [createLocalImageConfiguration] 根据 [MediaQueryData.devicePixelRatio] 得出的。
 
-The directory level of the asset does not matter as long as the variants are at the equivalent level; that is, the following is also a valid bundle structure:
+只要变体资源处于相同层级，资源所在的目录层级并不重要；也就是说，以下结构同样是有效的资源包结构：
 
 icons/heart.png icons/1.5x/heart.png icons/2.0x/heart.png
 
-assets/icons/3.0x/heart.png would be a valid variant of assets/icons/heart.png.
+assets/icons/3.0x/heart.png 就是 assets/icons/heart.png 的一个有效变体。
 
-## Fetching assets
+## 获取资源
 
-When fetching an image provided by the app itself, use the [assetName] argument to name the asset to choose. For instance, consider the structure above. First, the `pubspec.yaml` of the project should specify its assets in the `flutter` section:
+获取应用自身提供的图片时，使用 [assetName] 参数指定要选择的资源名称。以上面的结构为例，首先，项目的 `pubspec.yaml` 应在 `flutter` 部分中声明其资源：
 
 ```yaml
 flutter:
@@ -43,14 +43,15 @@ flutter:
     - icons/heart.png
 ```
 
-Then, to fetch the image, use:
+然后，使用以下方式获取该图片：
+
 ```dart
 const AssetImage('icons/heart.png')
 ```
 
 {@tool snippet}
 
-The following shows the code required to write a widget that fully conforms to the [AssetImage] and [Widget] protocols. (It is essentially a bare-bones version of the [Image] widget made to work specifically for an [AssetImage].)
+以下代码展示了编写一个完全遵循 [AssetImage] 和 [Widget] 协议的组件所需的代码。（本质上，这是专为 [AssetImage] 打造的一个精简版 [Image] 组件。）
 
 ```dart
 class MyImage extends StatefulWidget {
@@ -72,9 +73,9 @@ class _MyImageState extends State<MyImage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // We call _getImage here because createLocalImageConfiguration() needs to
-    // be called again if the dependencies changed, in case the changes relate
-    // to the DefaultAssetBundle, MediaQuery, etc, which that method uses.
+    // 我们在这里调用 _getImage，是因为如果依赖发生变化，createLocalImageConfiguration()
+    // 就需要被重新调用——这些变化可能涉及该方法用到的 DefaultAssetBundle、
+    // MediaQuery 等。
     _getImage();
   }
 
@@ -90,9 +91,8 @@ class _MyImageState extends State<MyImage> {
     final ImageStream? oldImageStream = _imageStream;
     _imageStream = widget.assetImage.resolve(createLocalImageConfiguration(context));
     if (_imageStream!.key != oldImageStream?.key) {
-      // If the keys are the same, then we got the same image back, and so we don't
-      // need to update the listeners. If the key changed, though, we must make sure
-      // to switch our listeners to the new image stream.
+      // 如果键相同，说明我们得到的是同一张图片，因此不需要更新监听器。
+      // 但如果键发生了变化，就必须确保将监听器切换到新的图片流。
       final ImageStreamListener listener = ImageStreamListener(_updateImage);
       oldImageStream?.removeListener(listener);
       _imageStream!.addListener(listener);
@@ -101,7 +101,7 @@ class _MyImageState extends State<MyImage> {
 
   void _updateImage(ImageInfo imageInfo, bool synchronousCall) {
     setState(() {
-      // Trigger a build whenever the image changes.
+      // 图片发生变化时触发重建。
       _imageInfo?.dispose();
       _imageInfo = imageInfo;
     });
@@ -118,42 +118,43 @@ class _MyImageState extends State<MyImage> {
   @override
   Widget build(BuildContext context) {
     return RawImage(
-      image: _imageInfo?.image, // this is a dart:ui Image object
+      image: _imageInfo?.image, // 这是一个 dart:ui 的 Image 对象
       scale: _imageInfo?.scale ?? 1.0,
     );
   }
 }
 ```
+
 {@end-tool}
 
-## Assets in packages
+## 包中的资源
 
-To fetch an asset from a package, the [package] argument must be provided. For instance, suppose the structure above is inside a package called `my_icons`. Then to fetch the image, use:
+要从包中获取资源，必须提供 [package] 参数。例如，假设上面的结构位于一个名为 `my_icons` 的包内，则可以这样获取该图片：
 
 ```dart
 const AssetImage('icons/heart.png', package: 'my_icons')
 ```
 
-Assets used by the package itself should also be fetched using the [package] argument as above.
+包自身使用的资源，同样应按上述方式使用 [package] 参数来获取。
 
-If the desired asset is specified in the `pubspec.yaml` of the package, it is bundled automatically with the app. In particular, assets used by the package itself must be specified in its `pubspec.yaml`.
+如果目标资源已在包的 `pubspec.yaml` 中声明，它就会随应用自动打包。特别地，包自身使用的资源必须在其 `pubspec.yaml` 中声明。
 
-A package can also choose to have assets in its 'lib/' folder that are not specified in its `pubspec.yaml`. In this case for those images to be bundled, the app has to specify which ones to include. For instance a package named `fancy_backgrounds` could have:
+包也可以选择将资源放在其 'lib/' 文件夹中，而不在 `pubspec.yaml` 中声明。在这种情况下，若要打包这些图片，应用必须指明要包含哪些资源。例如，一个名为 `fancy_backgrounds` 的包可能具有以下资源：
 
 lib/backgrounds/background1.png lib/backgrounds/background2.png lib/backgrounds/background3.png
 
-To include, say the first image, the `pubspec.yaml` of the app should specify it in the `assets` section:
+例如，要包含第一张图片，应用的 `pubspec.yaml` 应在 `assets` 部分中声明它：
 
 ```yaml
-  assets:
-    - packages/fancy_backgrounds/backgrounds/background1.png
+assets:
+  - packages/fancy_backgrounds/backgrounds/background1.png
 ```
 
-The `lib/` is implied, so it should not be included in the asset path.
+`lib/` 是隐含的，因此不应包含在资源路径中。
 
-See also:
+另请参阅：
 
-- [Image.asset] for a shorthand of an [Image] widget backed by [AssetImage] when used without a scale.
+- [Image.asset]，是不指定缩放比例时由 [AssetImage] 支持的 [Image] 组件的简写形式。
 
 ## 构造函数
 
@@ -163,26 +164,29 @@ See also:
 const AssetImage(String assetName, {AssetBundle? bundle, String? package})
 ```
 
-Creates an object that fetches an image from an asset bundle.
+创建一个对象，用于从资源包中获取图片。
 
-The [assetName] argument should name the main asset from the set of images to choose from. The [package] argument must be non-null when fetching an asset that is included in package. See the documentation for the [AssetImage] class itself for details.
+[assetName] 参数应指定待选图片集合中主资源的名称。获取包中包含的资源时，[package] 参数必须不为 null。详情请参阅 [AssetImage] 类本身的文档。
 
 ## 实例属性
 
 ### assetName
-The name of the main asset from the set of images to choose from. See the documentation for the [AssetImage] class itself for details.
+
+待选图片集合中主资源的名称。详情请参阅 [AssetImage] 类本身的文档。
 
 ### bundle
-The bundle from which the image will be obtained.
 
-If the provided [bundle] is null, the bundle provided in the [ImageConfiguration] passed to the [resolve] call will be used instead. If that is also null, the [rootBundle] is used.
+用于获取该图片的资源包。
 
-The image is obtained by calling [AssetBundle.load] on the given [bundle] using the key given by [keyName].
+如果提供的 [bundle] 为 null，则改用传递给 [resolve] 调用的 [ImageConfiguration] 中提供的资源包。如果该资源包同样为 null，则使用 [rootBundle]。
+
+该图片是通过在给定的 [bundle] 上调用 [AssetBundle.load]、并使用 [keyName] 给出的键来获取的。
 
 ### keyName
+
 no setter
-The name used to generate the key to obtain the asset. For local assets this is [assetName], and for assets from packages the [assetName] is prefixed `packages/<package_name>/`.
+用于生成获取该资源所需键的名称。对于本地资源，此名称即为 [assetName]；对于来自包的资源，会在 [assetName] 前加上 `packages/<package_name>/` 前缀。
 
 ### package
-The name of the package from which the image is included. See the documentation for the [AssetImage] class itself for details.
 
+包含该图片的包的名称。详情请参阅 [AssetImage] 类本身的文档。

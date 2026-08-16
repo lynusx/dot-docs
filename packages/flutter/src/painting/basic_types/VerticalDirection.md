@@ -3,25 +3,26 @@ title: VerticalDirection
 slug: VerticalDirection-enum
 ---
 
-A direction in which boxes flow vertically.
+盒子垂直排列的方向。
 
-This is used by the flex algorithm (e.g. [Column]) to decide in which direction to draw boxes.
+弹性布局算法（例如 [Column]）用它来决定按哪个方向绘制盒子。
 
-This is also used to disambiguate `start` and `end` values (e.g. [MainAxisAlignment.start] or [CrossAxisAlignment.end]).
+它还用于区分 `start` 和 `end` 取值（例如 [MainAxisAlignment.start] 或 [CrossAxisAlignment.end]）。
 
-See also:
+另请参阅：
 
-- [TextDirection], which controls the same thing but horizontally.
+- [TextDirection]，控制水平方向上的同一概念。
 
 ## 枚举值
 
 ### up
-Boxes should start at the bottom and be stacked vertically towards the top.
 
-The "start" is at the bottom, the "end" is at the top.
+盒子应从底部开始，垂直向上堆叠。
+
+"start" 位于底部，"end" 位于顶部。
 
 ### down
-Boxes should start at the top and be stacked vertically towards the bottom.
 
-The "start" is at the top, the "end" is at the bottom.
+盒子应从顶部开始，垂直向下堆叠。
 
+"start" 位于顶部，"end" 位于底部。

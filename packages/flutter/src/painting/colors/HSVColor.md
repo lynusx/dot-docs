@@ -3,16 +3,16 @@ title: HSVColor
 slug: HSVColor-class
 ---
 
-A color represented using [alpha], [hue], [saturation], and [value].
+使用 [alpha]、[hue]、[saturation] 和 [value] 表示的一种颜色。
 
-An [HSVColor] is represented in a parameter space that's based on human perception of color in pigments (e.g. paint and printer's ink). The representation is useful for some color computations (e.g. rotating the hue through the colors), because interpolation and picking of colors as red, green, and blue channels doesn't always produce intuitive results.
+[HSVColor] 是在一个基于人类对颜料（例如涂料和打印机墨水）颜色感知的参数空间中表示的。这种表示方式对某些颜色计算（例如让色相在各颜色间循环变化）很有用，因为按红、绿、蓝通道进行插值和取色并不总能得到符合直觉的结果。
 
-The HSV color space models the way that different pigments are perceived when mixed. The hue describes which pigment is used, the saturation describes which shade of the pigment, and the value resembles mixing the pigment with different amounts of black or white pigment.
+HSV 颜色空间模拟了不同颜料混合时的感知方式：色相描述使用的是哪种颜料，饱和度描述该颜料的深浅程度，而 value（明度）则类似于向颜料中混入不同分量的黑色或白色颜料。
 
-See also:
+另请参阅：
 
-- [HSLColor], a color that uses a color space based on human perception of colored light.
-- [HSV and HSL](https://en.wikipedia.org/wiki/HSL_and_HSV) Wikipedia article, which this implementation is based upon.
+- [HSLColor]，一种使用基于人类对彩色光感知的色彩空间的颜色。
+- [HSV and HSL](https://en.wikipedia.org/wiki/HSL_and_HSV) 维基百科文章，此实现即基于该文章。
 
 ## 构造函数
 
@@ -27,9 +27,9 @@ const HSVColor.fromAHSV(
 )
 ```
 
-Creates a color.
+创建一种颜色。
 
-All the arguments must be in their respective ranges. See the fields for each parameter for a description of their ranges.
+所有参数都必须处于各自的取值范围内。各参数取值范围的说明请参见对应字段。
 
 ### fromColor
 
@@ -37,9 +37,9 @@ All the arguments must be in their respective ranges. See the fields for each pa
 HSVColor.fromColor(Color color)
 ```
 
-Creates an [HSVColor] from an RGB [Color].
+从 RGB [Color] 创建一个 [HSVColor]。
 
-This constructor does not necessarily round-trip with [toColor] because of floating point imprecision.
+由于浮点数精度限制，此构造函数得到的结果不一定能通过 [toColor] 完全还原为原始颜色。
 
 ## 静态方法
 
@@ -49,29 +49,33 @@ This constructor does not necessarily round-trip with [toColor] because of float
 HSVColor? lerp(HSVColor? a, HSVColor? b, double t)
 ```
 
-Linearly interpolate between two HSVColors.
+在两个 HSVColor 之间进行线性插值。
 
-The colors are interpolated by interpolating the [alpha], [hue], [saturation], and [value] channels separately, which usually leads to a more pleasing effect than [Color.lerp] (which interpolates the red, green, and blue channels separately).
+插值时会分别对 [alpha]、[hue]、[saturation] 和 [value] 通道进行插值，这通常比 [Color.lerp]（分别对红、绿、蓝通道插值）产生更悦目的效果。
 
-If either color is null, this function linearly interpolates from a transparent instance of the other color. This is usually preferable to interpolating from [Colors.transparent] (`const Color(0x00000000)`) since that will interpolate from a transparent red and cycle through the hues to match the target color, regardless of what that color's hue is.
+如果其中一个颜色为 null，此函数会从另一个颜色的透明实例开始进行线性插值。这通常比从 [Colors.transparent]（`const Color(0x00000000)`）开始插值更好，因为后者会从透明的红色开始插值，并循环经过各个色相以匹配目标颜色，而不管目标颜色的色相实际是什么。
 
 {@macro dart.ui.shadow.lerp}
 
-Values outside of the valid range for each channel will be clamped.
+超出各通道合法范围的值会被截断。
 
 ## 实例属性
 
 ### alpha
-Alpha, from 0.0 to 1.0. The describes the transparency of the color. A value of 0.0 is fully transparent, and 1.0 is fully opaque.
+
+Alpha 值，范围为 0.0 到 1.0，描述颜色的透明度。0.0 表示完全透明，1.0 表示完全不透明。
 
 ### hue
-Hue, from 0.0 to 360.0. Describes which color of the spectrum is represented. A value of 0.0 represents red, as does 360.0. Values in between go through all the hues representable in RGB. You can think of this as selecting which pigment will be added to a color.
+
+色相，范围为 0.0 到 360.0，描述所表示的是光谱中的哪种颜色。0.0 表示红色，360.0 同样表示红色。介于两者之间的值会经过 RGB 可表示的所有色相。可以将其理解为选择要向颜色中添加哪种颜料。
 
 ### saturation
-Saturation, from 0.0 to 1.0. This describes how colorful the color is. 0.0 implies a shade of grey (i.e. no pigment), and 1.0 implies a color as vibrant as that hue gets. You can think of this as the equivalent of how much of a pigment is added.
+
+饱和度，范围为 0.0 到 1.0，描述颜色有多鲜艳。0.0 表示灰色调（即没有色彩），1.0 表示该色相所能达到的最鲜艳程度。可以将其理解为添加了多少颜料。
 
 ### value
-Value, from 0.0 to 1.0. The "value" of a color that, in this context, describes how bright a color is. A value of 0.0 indicates black, and 1.0 indicates full intensity color. You can think of this as the equivalent of removing black from the color as value increases.
+
+明度（value），范围为 0.0 到 1.0。在此语境下，颜色的 “明度” 描述该颜色有多明亮。0.0 表示黑色，1.0 表示颜色达到最大强度。可以将其理解为，随着明度增加，从颜色中去除黑色的程度。
 
 ## 实例方法
 
@@ -81,7 +85,7 @@ Value, from 0.0 to 1.0. The "value" of a color that, in this context, describes 
 Color toColor()
 ```
 
-Returns this color in RGB.
+以 RGB 形式返回此颜色。
 
 ### withAlpha
 
@@ -89,7 +93,7 @@ Returns this color in RGB.
 HSVColor withAlpha(double alpha)
 ```
 
-Returns a copy of this color with the [alpha] parameter replaced with the given value.
+返回此颜色的一个副本，其 [alpha] 参数替换为给定值。
 
 ### withHue
 
@@ -97,7 +101,7 @@ Returns a copy of this color with the [alpha] parameter replaced with the given 
 HSVColor withHue(double hue)
 ```
 
-Returns a copy of this color with the [hue] parameter replaced with the given value.
+返回此颜色的一个副本，其 [hue] 参数替换为给定值。
 
 ### withSaturation
 
@@ -105,7 +109,7 @@ Returns a copy of this color with the [hue] parameter replaced with the given va
 HSVColor withSaturation(double saturation)
 ```
 
-Returns a copy of this color with the [saturation] parameter replaced with the given value.
+返回此颜色的一个副本，其 [saturation] 参数替换为给定值。
 
 ### withValue
 
@@ -113,5 +117,4 @@ Returns a copy of this color with the [saturation] parameter replaced with the g
 HSVColor withValue(double value)
 ```
 
-Returns a copy of this color with the [value] parameter replaced with the given value.
-
+返回此颜色的一个副本，其 [value] 参数替换为给定值。

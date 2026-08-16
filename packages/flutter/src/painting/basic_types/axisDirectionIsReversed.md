@@ -7,7 +7,6 @@ slug: axisDirectionIsReversed-function
 bool axisDirectionIsReversed(AxisDirection axisDirection)
 ```
 
-Returns whether traveling along the given axis direction visits coordinates along that axis in numerically decreasing order.
+返回沿给定轴方向移动时，是否按数值递减的顺序访问该轴上的坐标。
 
-Specifically, returns true for [AxisDirection.up] and [AxisDirection.left] and false for [AxisDirection.down] and [AxisDirection.right].
-
+具体来说，对 [AxisDirection.up] 和 [AxisDirection.left] 返回 true，对 [AxisDirection.down] 和 [AxisDirection.right] 返回 false。

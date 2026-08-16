@@ -3,18 +3,18 @@ title: BoxShadow
 slug: BoxShadow-class
 ---
 
-A shadow cast by a box.
+一个由盒子投射的阴影。
 
-[BoxShadow] can cast non-rectangular shadows if the box is non-rectangular (e.g., has a border radius or a circular shape).
+如果盒子不是矩形（例如带有边框半径或圆形形状），[BoxShadow] 也可以投射非矩形阴影。
 
-This class is similar to CSS box-shadow.
+此类与 CSS 的 box-shadow 类似。
 
-See also:
+另请参阅：
 
-- [Canvas.drawShadow], which is a more efficient way to draw shadows.
-- [PhysicalModel], a widget for showing shadows.
-- [kElevationToShadow], for some predefined shadows used in Material Design.
-- [Shadow], which is the parent class that lacks [spreadRadius].
+- [Canvas.drawShadow]，一种绘制阴影效率更高的方式。
+- [PhysicalModel]，一个用于显示阴影的组件。
+- [kElevationToShadow]，Material Design 中一些预定义的阴影。
+- [Shadow]，其父类，不包含 [spreadRadius]。
 
 ## 构造函数
 
@@ -30,9 +30,9 @@ const BoxShadow({
 })
 ```
 
-Creates a box shadow.
+创建一个盒子阴影。
 
-By default, the shadow is solid black with zero [offset], zero [blurRadius], zero [spreadRadius], and [BlurStyle.normal].
+默认情况下，阴影为纯黑色，[offset]、[blurRadius]、[spreadRadius] 均为零，[blurStyle] 为 [BlurStyle.normal]。
 
 ## 静态方法
 
@@ -42,9 +42,9 @@ By default, the shadow is solid black with zero [offset], zero [blurRadius], zer
 BoxShadow? lerp(BoxShadow? a, BoxShadow? b, double t)
 ```
 
-Linearly interpolate between two box shadows.
+在两个盒子阴影之间进行线性插值。
 
-If either box shadow is null, this function linearly interpolates from a box shadow that matches the other box shadow in color but has a zero offset and a zero blurRadius.
+如果其中一个盒子阴影为 null，此函数会将其视为一个颜色与另一个盒子阴影相同、但 offset 和 blurRadius 均为零的盒子阴影，并以此进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -58,23 +58,25 @@ List<BoxShadow>? lerpList(
 )
 ```
 
-Linearly interpolate between two lists of box shadows.
+在两个盒子阴影列表之间进行线性插值。
 
-If the lists differ in length, excess items are lerped with null.
+如果两个列表长度不同，多出的项会与 null 进行插值。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### blurStyle
-The [BlurStyle] to use for this shadow.
 
-Defaults to [BlurStyle.normal].
+此阴影所使用的 [BlurStyle]。
 
-When [debugDisableShadows] is true, [toPaint] ignores the [blurStyle] and acts as if [BlurStyle.normal] was used.
+默认值为 [BlurStyle.normal]。
+
+当 [debugDisableShadows] 为 true 时，[toPaint] 会忽略 [blurStyle]，其行为如同使用了 [BlurStyle.normal]。
 
 ### spreadRadius
-The amount the box should be inflated prior to applying the blur.
+
+在应用模糊之前，此盒子应膨胀的量。
 
 ## 实例方法
 
@@ -90,7 +92,7 @@ BoxShadow copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并用给定的新值替换指定字段。
 
 ### scale
 
@@ -99,7 +101,7 @@ BoxShadow scale(double factor)
 ```
 
 override
-Returns a new box shadow with its offset, blurRadius, and spreadRadius scaled by the given factor.
+返回一个新的盒子阴影，其 offset、blurRadius 和 spreadRadius 均按给定系数缩放。
 
 ### toPaint
 
@@ -108,9 +110,8 @@ Paint toPaint()
 ```
 
 override
-Create the [Paint] object that corresponds to this shadow description.
+创建与此阴影描述相对应的 [Paint] 对象。
 
-The [offset] and [spreadRadius] are not represented in the [Paint] object. To honor those as well, the shape should be inflated by [spreadRadius] pixels in every direction and then translated by [offset] before being filled using this [Paint].
+[offset] 和 [spreadRadius] 不会体现在 [Paint] 对象中。若要同时体现这两者的效果，应在填充此 [Paint] 之前，先将形状沿各方向膨胀 [spreadRadius] 像素，再按 [offset] 平移。
 
-The [blurStyle] is ignored if [debugDisableShadows] is true. This causes an especially significant change to the rendering when [BlurStyle.outer] is used; the caller is responsible for adjusting for that case if necessary. (This only matters when using [debugDisableShadows], e.g. in tests that use [matchesGoldenFile].)
-
+如果 [debugDisableShadows] 为 true，[blurStyle] 会被忽略。当使用 [BlurStyle.outer] 时，这会导致渲染结果发生特别明显的变化；如有需要，调用方需自行处理这种情况（这一点仅在使用 [debugDisableShadows] 时才重要，例如在使用 [matchesGoldenFile] 的测试中）。

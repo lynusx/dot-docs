@@ -3,11 +3,11 @@ title: CircularNotchedRectangle
 slug: CircularNotchedRectangle-class
 ---
 
-A rectangle with a smooth circular notch.
+一个带有平滑圆形缺口的矩形。
 
-See also:
+另请参阅：
 
-- [CircleBorder], a [ShapeBorder] that describes a circle.
+- [CircleBorder]，描述圆形的 [ShapeBorder]。
 
 ## 构造函数
 
@@ -17,14 +17,15 @@ See also:
 const CircularNotchedRectangle({bool inverted = false})
 ```
 
-Creates a [CircularNotchedRectangle].
+创建一个 [CircularNotchedRectangle]。
 
-The same object can be used to create multiple shapes.
+同一个对象可以用于创建多个形状。
 
 ## 实例属性
 
 ### inverted
-If [inverted] is true, the notch is placed at the bottom of the rectangle.
+
+如果 [inverted] 为 true，缺口会放置在矩形的底部。
 
 ## 实例方法
 
@@ -35,11 +36,10 @@ Path getOuterPath(Rect host, Rect? guest)
 ```
 
 override
-Creates a [Path] that describes a rectangle with a smooth circular notch.
+创建一个 [Path]，描述带有平滑圆形缺口的矩形。
 
-`host` is the bounding box for the returned shape. Conceptually this is the rectangle to which the notch will be applied.
+`host` 是返回形状的边界框。从概念上讲，这是应用缺口的矩形。
 
-`guest` is the bounding box of a circle that the notch accommodates. All points in the circle bounded by `guest` will be outside of the returned path.
+`guest` 是缺口所容纳的圆形的边界框。`guest` 所界定圆形内的所有点都会位于返回路径之外。
 
-The notch is curve that smoothly connects the host's top edge and the guest circle.
-
+缺口是一条平滑连接 host 顶边和 guest 圆形的曲线。

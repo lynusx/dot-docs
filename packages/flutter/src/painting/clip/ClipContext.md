@@ -3,13 +3,14 @@ title: ClipContext
 slug: ClipContext-class
 ---
 
-Clip utilities used by [PaintingContext].
+[PaintingContext] 使用的裁剪工具类。
 
 ## 实例属性
 
 ### canvas
-no setter
-The canvas on which to paint.
+
+无 setter
+用于绘制的画布。
 
 ## 实例方法
 
@@ -24,9 +25,9 @@ void clipPathAndPaint(
 )
 ```
 
-Clip [canvas] with [Path] according to [Clip] and then paint. [canvas] is restored to the pre-clip status afterwards.
+根据 [Clip] 用 [Path] 裁剪 [canvas]，然后进行绘制。绘制完成后，[canvas] 会恢复到裁剪前的状态。
 
-`bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
+`bounds` 是用于 [Clip.antiAliasWithSaveLayer] 的 saveLayer 边界。
 
 ### clipRRectAndPaint
 
@@ -39,9 +40,9 @@ void clipRRectAndPaint(
 )
 ```
 
-Clip [canvas] with [Path] according to `rrect` and then paint. [canvas] is restored to the pre-clip status afterwards.
+根据 `rrect` 用 [Path] 裁剪 [canvas]，然后进行绘制。绘制完成后，[canvas] 会恢复到裁剪前的状态。
 
-`bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
+`bounds` 是用于 [Clip.antiAliasWithSaveLayer] 的 saveLayer 边界。
 
 ### clipRSuperellipseAndPaint
 
@@ -54,9 +55,9 @@ void clipRSuperellipseAndPaint(
 )
 ```
 
-Clip [canvas] with [Path] according to the given rounded superellipse and then paint. [canvas] is restored to the pre-clip status afterwards.
+根据给定的圆角超椭圆（rounded superellipse）用 [Path] 裁剪 [canvas]，然后进行绘制。绘制完成后，[canvas] 会恢复到裁剪前的状态。
 
-The `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
+`bounds` 是用于 [Clip.antiAliasWithSaveLayer] 的 saveLayer 边界。
 
 ### clipRectAndPaint
 
@@ -69,7 +70,6 @@ void clipRectAndPaint(
 )
 ```
 
-Clip [canvas] with [Path] according to `rect` and then paint. [canvas] is restored to the pre-clip status afterwards.
+根据 `rect` 用 [Path] 裁剪 [canvas]，然后进行绘制。绘制完成后，[canvas] 会恢复到裁剪前的状态。
 
-`bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
-
+`bounds` 是用于 [Clip.antiAliasWithSaveLayer] 的 saveLayer 边界。

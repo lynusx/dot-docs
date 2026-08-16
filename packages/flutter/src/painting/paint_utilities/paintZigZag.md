@@ -14,13 +14,12 @@ void paintZigZag(
 )
 ```
 
-Draw a line between two points, which cuts diagonally back and forth across the line that connects the two points.
+在两点之间绘制一条线，该线沿着连接这两点的直线来回斜向穿插。
 
-The line will cross the line `zigs - 1` times.
+该线会与连接线相交 `zigs - 1` 次。
 
-If `zigs` is 1, then this will draw two sides of a triangle from `start` to `end`, with the third point being `width` away from the line, as measured perpendicular to that line.
+如果 `zigs` 为 1，则会绘制一个三角形的两条边，从 `start` 到 `end`，第三个点与该连接线垂直距离为 `width`。
 
-If `width` is positive, the first `zig` will be to the left of the `start` point when facing the `end` point. To reverse the zigging polarity, provide a negative `width`.
+如果 `width` 为正值，面向 `end` 点时，第一个 `zig` 会位于 `start` 点的左侧。要反转锯齿方向，可传入负值的 `width`。
 
-The line is drawn using the provided `paint` on the provided `canvas`.
-
+该线使用提供的 `paint` 在提供的 `canvas` 上绘制。

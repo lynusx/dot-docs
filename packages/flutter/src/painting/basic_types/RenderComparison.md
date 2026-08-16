@@ -3,35 +3,38 @@ title: RenderComparison
 slug: RenderComparison-enum
 ---
 
-The description of the difference between two objects, in the context of how it will affect the rendering.
+对两个对象之间差异的描述，着眼于该差异会如何影响渲染。
 
-Used by [TextSpan.compareTo] and [TextStyle.compareTo].
+由 [TextSpan.compareTo] 和 [TextStyle.compareTo] 使用。
 
-The values in this enum are ordered such that they are in increasing order of cost. A value with index N implies all the values with index less than N. For example, [layout] (index 3) implies [paint] (2).
+此枚举中的取值按代价递增的顺序排列。索引为 N 的值蕴含所有索引小于 N 的值。例如，[layout]（索引 3）蕴含 [paint]（2）。
 
 ## 枚举值
 
 ### identical
-The two objects are identical (meaning deeply equal, not necessarily [dart:core.identical]).
+
+两个对象完全相同（指深度相等，不一定是 [dart:core.identical]）。
 
 ### metadata
-The two objects are identical for the purpose of layout, but may be different in other ways.
 
-For example, maybe some event handlers changed.
+就布局而言，两个对象是相同的，但在其他方面可能不同。
+
+例如，可能是某些事件处理器发生了变化。
 
 ### paint
-The two objects are different but only in ways that affect paint, not layout.
 
-For example, only the color is changed.
+两个对象不同，但差异仅影响绘制，不影响布局。
 
-[RenderObject.markNeedsPaint] would be necessary to handle this kind of change in a render object.
+例如，只是颜色发生了变化。
+
+处理渲染对象中这类变化时，需要调用 [RenderObject.markNeedsPaint]。
 
 ### layout
-The two objects are different in ways that affect layout (and therefore paint).
 
-For example, the size is changed.
+两个对象的差异会影响布局（因而也会影响绘制）。
 
-This is the most drastic level of change possible.
+例如，尺寸发生了变化。
 
-[RenderObject.markNeedsLayout] would be necessary to handle this kind of change in a render object.
+这是可能出现的最剧烈的变化级别。
 
+处理渲染对象中这类变化时，需要调用 [RenderObject.markNeedsLayout]。

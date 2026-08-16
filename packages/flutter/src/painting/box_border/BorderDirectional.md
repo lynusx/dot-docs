@@ -3,20 +3,20 @@ title: BorderDirectional
 slug: BorderDirectional-class
 ---
 
-A border of a box, comprised of four sides, the lateral sides of which flip over based on the reading direction.
+一个盒子的边框，由四条边组成，其侧边（lateral sides）会根据阅读方向发生翻转。
 
-The lateral sides are called [start] and [end]. When painted in left-to-right environments, the [start] side will be painted on the left and the [end] side on the right; in right-to-left environments, it is the reverse. The other two sides are [top] and [bottom].
+两条侧边分别称为 [start] 和 [end]。在从左到右的环境中绘制时，[start] 边绘制在左侧，[end] 边绘制在右侧；在从右到左的环境中则相反。另外两条边是 [top] 和 [bottom]。
 
-The sides are represented by [BorderSide] objects.
+各边由 [BorderSide] 对象表示。
 
-If the [start] and [end] sides are the same, then it is slightly more efficient to use a [Border] object rather than a [BorderDirectional] object.
+如果 [start] 和 [end] 两边相同，使用 [Border] 对象会比使用 [BorderDirectional] 对象效率略高。
 
-See also:
+另请参阅：
 
-- [BoxDecoration], which uses this class to describe its edge decoration.
-- [BorderSide], which is used to describe each side of the box.
-- [Theme], from the material layer, which can be queried to obtain appropriate colors to use for borders in a [MaterialApp], as shown in the "divider" sample above.
-- <https://pub.dev/packages/non_uniform_border>, a package that implements a Non-Uniform Border on ShapeBorder, which is used by Material Design buttons and other widgets, under the "shape" field.
+- [BoxDecoration]，该类用于描述其边缘装饰。
+- [BorderSide]，用于描述盒子的每条边。
+- [Theme]，来自 Material 层，可查询以获取在 [MaterialApp] 中用于边框的合适颜色，如上面的 “分隔线” 示例所示。
+- <https://pub.dev/packages/non_uniform_border>，一个在 ShapeBorder 上实现非统一边框（Non-Uniform Border）的包，Material Design 按钮及其他组件在 “shape” 字段下会用到它。
 
 ## 构造函数
 
@@ -31,11 +31,11 @@ const BorderDirectional({
 })
 ```
 
-Creates a border.
+创建一个边框。
 
-The [start] and [end] sides represent the horizontal sides; the start side is on the leading edge given the reading direction, and the end side is on the trailing edge. They are resolved during [paint].
+[start] 和 [end] 边代表水平方向的两边：start 边位于阅读方向的前缘，end 边位于后缘。它们会在 [paint] 过程中被解析。
 
-All the sides of the border default to [BorderSide.none].
+边框的所有边默认均为 [BorderSide.none]。
 
 ## 静态方法
 
@@ -49,9 +49,9 @@ BorderDirectional? lerp(
 )
 ```
 
-Linearly interpolate between two borders.
+在两个边框之间进行线性插值。
 
-If a border is null, it is treated as having four [BorderSide.none] borders.
+如果某个边框为 null，则将其视为拥有四条 [BorderSide.none] 边。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -61,29 +61,31 @@ If a border is null, it is treated as having four [BorderSide.none] borders.
 BorderDirectional merge(BorderDirectional a, BorderDirectional b)
 ```
 
-Creates a [BorderDirectional] that represents the addition of the two given [BorderDirectional]s.
+创建一个 [BorderDirectional]，表示两个给定 [BorderDirectional] 相加的结果。
 
-It is only valid to call this if [BorderSide.canMerge] returns true for the pairwise combination of each side on both [BorderDirectional]s.
+只有当两个 [BorderDirectional] 中每一对对应边的 [BorderSide.canMerge] 都返回 true 时，调用此方法才有效。
 
 ## 实例属性
 
 ### end
-The end side of this border.
 
-This is the side on the right in left-to-right text and on the left in right-to-left text.
+此边框的 end 边。
 
-See also:
+在从左到右的文本中，此边位于右侧；在从右到左的文本中，此边位于左侧。
 
-- [TextDirection], which is used to describe the reading direction.
+另请参阅：
+
+- [TextDirection]，用于描述阅读方向。
 
 ### start
-The start side of this border.
 
-This is the side on the left in left-to-right text and on the right in right-to-left text.
+此边框的 start 边。
 
-See also:
+在从左到右的文本中，此边位于左侧；在从右到左的文本中，此边位于右侧。
 
-- [TextDirection], which is used to describe the reading direction.
+另请参阅：
+
+- [TextDirection]，用于描述阅读方向。
 
 ## 实例方法
 
@@ -100,19 +102,18 @@ void paint(
 ```
 
 override
-Paints the border within the given [Rect] on the given [Canvas].
+在给定的 [Canvas] 上，于给定的 [Rect] 范围内绘制该边框。
 
-Uniform borders are more efficient to paint than more complex borders.
+统一边框的绘制效率比更复杂的边框更高。
 
-You can provide a [BoxShape] to draw the border on. If the `shape` in [BoxShape.circle], there is the requirement that the border [isUniform].
+你可以提供一个 [BoxShape] 来指定绘制边框所依据的形状。如果 `shape` 为 [BoxShape.circle]，则要求边框满足 [isUniform]。
 
-If you specify a rectangular box shape ([BoxShape.rectangle]), then you may specify a [BorderRadius]. If a `borderRadius` is specified, there is the requirement that the border [isUniform].
+如果指定矩形盒子形状（[BoxShape.rectangle]），则可以指定 [BorderRadius]。如果指定了 `borderRadius`，则要求边框满足 [isUniform]。
 
-The [getInnerPath] and [getOuterPath] methods do not know about the `shape` and `borderRadius` arguments.
+[getInnerPath] 和 [getOuterPath] 方法并不知晓 `shape` 和 `borderRadius` 参数。
 
-The `textDirection` argument is used to determine which of [start] and [end] map to the left and right. For [TextDirection.ltr], the [start] is the left and the [end] is the right; for [TextDirection.rtl], it is the reverse.
+`textDirection` 参数用于确定 [start] 和 [end] 分别对应左侧还是右侧。对于 [TextDirection.ltr]，[start] 为左侧、[end] 为右侧；对于 [TextDirection.rtl]，则相反。
 
-See also:
+另请参阅：
 
-- [paintBorder], which is used if the border has non-uniform colors or styles and no borderRadius.
-
+- [paintBorder]，当边框颜色或样式不统一且未设置 borderRadius 时使用。

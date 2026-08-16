@@ -3,11 +3,11 @@ title: AlignmentGeometry
 slug: AlignmentGeometry-class
 ---
 
-Base class for [Alignment] that allows for text-direction aware resolution.
+[Alignment] 的基类，支持文本方向感知的解析。
 
-A property or argument of this type accepts classes created either with [Alignment] and its variants, or [AlignmentDirectional.new].
+此类型的属性或参数既可以接受用 [Alignment] 及其变体创建的类，也可以接受 [AlignmentDirectional.new] 创建的类。
 
-To convert an [AlignmentGeometry] object of indeterminate type into an [Alignment] object, call the [resolve] method.
+要将一个类型不确定的 [AlignmentGeometry] 对象转换为 [Alignment] 对象，调用 [resolve] 方法即可。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ To convert an [AlignmentGeometry] object of indeterminate type into an [Alignmen
 const AlignmentGeometry()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数让子类可以提供 const 构造函数，从而能够在 const 表达式中使用。
 
 ### directional
 
@@ -25,7 +25,7 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const AlignmentGeometry.directional(double start, double y)
 ```
 
-Creates a directional alignment, or [AlignmentDirectional].
+创建一个方向性对齐方式，即 [AlignmentDirectional]。
 
 ### xy
 
@@ -33,130 +33,145 @@ Creates a directional alignment, or [AlignmentDirectional].
 const AlignmentGeometry.xy(double x, double y)
 ```
 
-Creates an [Alignment].
+创建一个 [Alignment]。
 
 ## 静态属性
 
 ### bottomCenter
-The center point along the bottom edge.
 
-See also:
+沿底边的中心点。
 
-- [Alignment.bottomCenter], which is the same thing.
+另请参阅：
+
+- [Alignment.bottomCenter]，与此相同。
 
 ### bottomEnd
-The bottom corner on the "end" edge.
+
+"end" 边上的底部角。
 
 {@macro flutter.painting.alignment.directional.end}
 
-See also:
+另请参阅：
 
-- [AlignmentDirectional.bottomEnd], which is the same thing.
+- [AlignmentDirectional.bottomEnd]，与此相同。
 
 ### bottomLeft
-The bottom left corner.
 
-See also:
+左下角。
 
-- [Alignment.bottomLeft], which is the same thing.
+另请参阅：
+
+- [Alignment.bottomLeft]，与此相同。
 
 ### bottomRight
-The bottom right corner.
 
-See also:
+右下角。
 
-- [Alignment.bottomRight], which is the same thing.
+另请参阅：
+
+- [Alignment.bottomRight]，与此相同。
 
 ### bottomStart
-The bottom corner on the "start" edge.
+
+"start" 边上的底部角。
 
 {@macro flutter.painting.alignment.directional.start}
 
-See also:
+另请参阅：
 
-- [AlignmentDirectional.bottomStart], which is the same thing.
+- [AlignmentDirectional.bottomStart]，与此相同。
 
 ### center
-The center point, both horizontally and vertically.
 
-See also:
+水平和垂直方向都居中的中心点。
 
-- [Alignment.center], which is the same thing.
+另请参阅：
+
+- [Alignment.center]，与此相同。
 
 ### centerEnd
-The center point along the "end" edge.
+
+沿 "end" 边的中心点。
 
 {@macro flutter.painting.alignment.directional.end}
 
-See also:
+另请参阅：
 
-- [AlignmentDirectional.centerEnd], which is the same thing.
+- [AlignmentDirectional.centerEnd]，与此相同。
 
 ### centerLeft
-The center point along the left edge.
 
-See also:
+沿左边的中心点。
 
-- [Alignment.centerLeft], which is the same thing.
+另请参阅：
+
+- [Alignment.centerLeft]，与此相同。
 
 ### centerRight
-The center point along the right edge.
 
-See also:
+沿右边的中心点。
 
-- [Alignment.centerRight], which is the same thing.
+另请参阅：
+
+- [Alignment.centerRight]，与此相同。
 
 ### centerStart
-The center point along the "start" edge.
+
+沿 "start" 边的中心点。
 
 {@macro flutter.painting.alignment.directional.start}
 
-See also:
+另请参阅：
 
-- [AlignmentDirectional.centerStart], which is the same thing.
+- [AlignmentDirectional.centerStart]，与此相同。
 
 ### topCenter
-The center point along the top edge.
 
-See also:
+沿顶边的中心点。
 
-- [Alignment.topCenter], which is the same thing.
+另请参阅：
+
+- [Alignment.topCenter]，与此相同。
 
 ### topEnd
-The top corner on the "end" edge.
+
+"end" 边上的顶部角。
 
 {@template flutter.painting.alignment.directional.end}
-This can be used to indicate an offset from the right in [TextDirection.ltr] text and an offset from the left in [TextDirection.rtl] text without having to be aware of the current text direction.
+它可用于表示这样一种偏移：在 [TextDirection.ltr] 文本中是距右侧的偏移，在 [TextDirection.rtl] 文本中是距左侧的偏移，而无需关心当前的文本方向。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [AlignmentDirectional.topEnd], which is the same thing.
+- [AlignmentDirectional.topEnd]，与此相同。
 
 ### topLeft
-The top left corner.
 
-See also:
+左上角。
 
-- [Alignment.topLeft], which is the same thing.
+另请参阅：
+
+- [Alignment.topLeft]，与此相同。
 
 ### topRight
-The top right corner.
 
-See also:
+右上角。
 
-- [Alignment.topRight], which is the same thing.
+另请参阅：
+
+- [Alignment.topRight]，与此相同。
 
 ### topStart
-The top corner on the "start" edge.
+
+"start" 边上的顶部角。
 
 {@template flutter.painting.alignment.directional.start}
-This can be used to indicate an offset from the left in [TextDirection.ltr] text and an offset from the right in [TextDirection.rtl] text without having to be aware of the current text direction.
+它可用于表示这样一种偏移：在 [TextDirection.ltr] 文本中是距左侧的偏移，在 [TextDirection.rtl] 文本中是距右侧的偏移，而无需关心当前的文本方向。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [AlignmentDirectional.topStart], which is the same thing.
+- [AlignmentDirectional.topStart]，与此相同。
 
 ## 静态方法
 
@@ -170,11 +185,11 @@ AlignmentGeometry? lerp(
 )
 ```
 
-Linearly interpolate between two [AlignmentGeometry] objects.
+在两个 [AlignmentGeometry] 对象之间进行线性插值。
 
-If either is null, this function interpolates from [Alignment.center], and the result is an object of the same type as the non-null argument.
+如果其中任意一个为 null，此函数会从 [Alignment.center] 开始插值，结果对象的类型与非空参数的类型相同。
 
-If [lerp] is applied to two objects of the same type ([Alignment] or [AlignmentDirectional]), an object of that type will be returned (though this is not reflected in the type system). Otherwise, an object representing a combination of both is returned. That object can be turned into a concrete [Alignment] using [resolve].
+如果对两个类型相同的对象（[Alignment] 或 [AlignmentDirectional]）应用 [lerp]，返回的对象也会是该类型（尽管类型系统中并未体现这一点）。否则，返回的对象表示两者的组合，可以通过 [resolve] 将其转换为具体的 [Alignment]。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -186,11 +201,11 @@ If [lerp] is applied to two objects of the same type ([Alignment] or [AlignmentD
 AlignmentGeometry add(AlignmentGeometry other)
 ```
 
-Returns the sum of two [AlignmentGeometry] objects.
+返回两个 [AlignmentGeometry] 对象的和。
 
-If you know you are adding two [Alignment] or two [AlignmentDirectional] objects, consider using the `+` operator instead, which always returns an object of the same type as the operands, and is typed accordingly.
+如果确定要相加的是两个 [Alignment] 或两个 [AlignmentDirectional] 对象，可以考虑改用 `+` 运算符，它总是返回与操作数类型相同的对象，且类型标注也相应准确。
 
-If [add] is applied to two objects of the same type ([Alignment] or [AlignmentDirectional]), an object of that type will be returned (though this is not reflected in the type system). Otherwise, an object representing a combination of both is returned. That object can be turned into a concrete [Alignment] using [resolve].
+如果对两个类型相同的对象（[Alignment] 或 [AlignmentDirectional]）应用 [add]，返回的对象也会是该类型（尽管类型系统中并未体现这一点）。否则，返回的对象表示两者的组合，可以通过 [resolve] 将其转换为具体的 [Alignment]。
 
 ### resolve
 
@@ -198,12 +213,12 @@ If [add] is applied to two objects of the same type ([Alignment] or [AlignmentDi
 Alignment resolve(TextDirection? direction)
 ```
 
-Convert this instance into an [Alignment], which uses literal coordinates (the `x` coordinate being explicitly a distance from the left).
+将此实例转换为使用字面坐标的 [Alignment]（其中 `x` 坐标明确表示距左侧的距离）。
 
-See also:
+另请参阅：
 
-- [Alignment], for which this is a no-op (returns itself).
-- [AlignmentDirectional], which flips the horizontal direction based on the `direction` argument.
+- [Alignment]，对它而言此操作是空操作（返回自身）。
+- [AlignmentDirectional]，它会根据 `direction` 参数翻转水平方向。
 
 ## 操作符
 
@@ -213,9 +228,9 @@ See also:
 AlignmentGeometry operator %(double other)
 ```
 
-Computes the remainder in each dimension by the given factor.
+按给定因子计算每个维度上的余数。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数类型相同的对象。
 
 ### *
 
@@ -223,9 +238,9 @@ This operator returns an object of the same type as the operand.
 AlignmentGeometry operator *(double other)
 ```
 
-Scales the [AlignmentGeometry] object in each dimension by the given factor.
+按给定因子缩放 [AlignmentGeometry] 对象的每个维度。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数类型相同的对象。
 
 ### -
 
@@ -233,11 +248,11 @@ This operator returns an object of the same type as the operand.
 AlignmentGeometry operator -()
 ```
 
-Returns the negation of the given [AlignmentGeometry] object.
+返回给定 [AlignmentGeometry] 对象的负值。
 
-This is the same as multiplying the object by -1.0.
+这等同于将该对象乘以 -1.0。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数类型相同的对象。
 
 ### /
 
@@ -245,9 +260,9 @@ This operator returns an object of the same type as the operand.
 AlignmentGeometry operator /(double other)
 ```
 
-Divides the [AlignmentGeometry] object in each dimension by the given factor.
+按给定因子对 [AlignmentGeometry] 对象的每个维度做除法。
 
-This operator returns an object of the same type as the operand.
+此运算符返回与操作数类型相同的对象。
 
 ### ~/
 
@@ -255,7 +270,6 @@ This operator returns an object of the same type as the operand.
 AlignmentGeometry operator ~/(double other)
 ```
 
-Integer divides the [AlignmentGeometry] object in each dimension by the given factor.
+按给定因子对 [AlignmentGeometry] 对象的每个维度做整除。
 
-This operator returns an object of the same type as the operand.
-
+此运算符返回与操作数类型相同的对象。

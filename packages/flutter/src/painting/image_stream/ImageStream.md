@@ -3,19 +3,19 @@ title: ImageStream
 slug: ImageStream-class
 ---
 
-A handle to an image resource.
+图像资源的一个句柄。
 
-ImageStream represents a handle to a [dart:ui.Image] object and its scale (together represented by an [ImageInfo] object). The underlying image object might change over time, either because the image is animating or because the underlying image resource was mutated.
+ImageStream 表示一个 [dart:ui.Image] 对象及其缩放比例的句柄（两者共同由一个 [ImageInfo] 对象表示）。底层图像对象可能随时间变化，原因可能是图像正在播放动画，也可能是底层图像资源被修改了。
 
-ImageStream objects can also represent an image that hasn't finished loading.
+ImageStream 对象也可以表示尚未加载完成的图像。
 
-ImageStream objects are backed by [ImageStreamCompleter] objects.
+ImageStream 对象由 [ImageStreamCompleter] 对象提供支持。
 
-The [ImageCache] will consider an image to be live until the listener count drops to zero after adding at least one listener. The [ImageStreamCompleter.addOnLastListenerRemovedCallback] method is used for tracking this information.
+在至少添加过一个监听器之后，[ImageCache] 会认为图像处于活跃状态，直到监听器数量降为零为止。用于追踪这一信息的方法是 [ImageStreamCompleter.addOnLastListenerRemovedCallback]。
 
-See also:
+另请参阅：
 
-- [ImageProvider], which has an example that includes the use of an [ImageStream] in a [Widget].
+- [ImageProvider]，其中有一个示例展示了在 [Widget] 中使用 [ImageStream] 的方式。
 
 ## 构造函数
 
@@ -25,25 +25,27 @@ See also:
 ImageStream()
 ```
 
-Create an initially unbound image stream.
+创建一个初始未绑定的图像流。
 
-Once an [ImageStreamCompleter] is available, call [setCompleter].
+一旦有可用的 [ImageStreamCompleter]，请调用 [setCompleter]。
 
 ## 实例属性
 
 ### completer
-no setter
-The completer that has been assigned to this image stream.
 
-Generally there is no need to deal with the completer directly.
+无设置器
+已分配给此图像流的 completer。
+
+通常无需直接处理该 completer。
 
 ### key
-no setter
-Returns an object which can be used with `==` to determine if this [ImageStream] shares the same listeners list as another [ImageStream].
 
-This can be used to avoid un-registering and re-registering listeners after calling [ImageProvider.resolve] on a new, but possibly equivalent, [ImageProvider].
+无设置器
+返回一个对象，可用 `==` 判断此 [ImageStream] 与另一个 [ImageStream] 是否共享相同的监听器列表。
 
-The key may change once in the lifetime of the object. When it changes, it will go from being different than other [ImageStream]'s keys to potentially being the same as others'. No notification is sent when this happens.
+在对一个新的、但可能等价的 [ImageProvider] 调用 [ImageProvider.resolve] 之后，可用它来避免重新注销并重新注册监听器。
+
+该键在对象生命周期内可能改变一次。改变发生时，键会从与其他 [ImageStream] 的键不同，变为可能与其他键相同。发生这种变化时不会发送任何通知。
 
 ## 实例方法
 
@@ -53,16 +55,16 @@ The key may change once in the lifetime of the object. When it changes, it will 
 void addListener(ImageStreamListener listener)
 ```
 
-Adds a listener callback that is called whenever a new concrete [ImageInfo] object is available. If a concrete image is already available, this object will call the listener synchronously.
+添加一个监听器回调，每当有新的具体 [ImageInfo] 对象可用时都会调用它。如果具体的图像已经可用，此对象将同步调用该监听器。
 
-If the assigned [completer] completes multiple images over its lifetime, this listener will fire multiple times.
+如果所分配的 [completer] 在其生命周期内完成多张图像，此监听器将被多次触发。
 
 {@template flutter.painting.imageStream.addListener}
-The listener will be passed a flag indicating whether a synchronous call occurred. If the listener is added within a render object paint function, then use this flag to avoid calling [RenderObject.markNeedsPaint] during a paint.
+系统会向监听器传入一个标志，指示本次调用是否为同步调用。如果该监听器是在渲染对象的绘制函数内添加的，可利用这个标志来避免在绘制过程中调用 [RenderObject.markNeedsPaint]。
 
-If a duplicate `listener` is registered N times, then it will be called N times when the image stream completes (whether because a new image is available or because an error occurs). Likewise, to remove all instances of the listener, [removeListener] would need to called N times as well.
+如果同一个 `listener` 被重复注册 N 次，那么图像流完成时（无论是因为新图像可用还是因为发生了错误），它将被调用 N 次。同样，要移除该监听器的所有实例，也需要调用 [removeListener] N 次。
 
-When a `listener` receives an [ImageInfo] object, the `listener` is responsible for disposing of the [ImageInfo.image].
+当 `listener` 接收到一个 [ImageInfo] 对象时，该 `listener` 有责任销毁 [ImageInfo.image]。
 {@endtemplate}
 
 ### removeListener
@@ -71,9 +73,9 @@ When a `listener` receives an [ImageInfo] object, the `listener` is responsible 
 void removeListener(ImageStreamListener listener)
 ```
 
-Stops listening for events from this stream's [ImageStreamCompleter].
+停止监听此流所属 [ImageStreamCompleter] 的事件。
 
-If [listener] has been added multiple times, this removes the _first_ instance of the listener.
+如果 [listener] 被添加过多次，此方法只会移除该监听器的*第一个*实例。
 
 ### setCompleter
 
@@ -81,9 +83,8 @@ If [listener] has been added multiple times, this removes the _first_ instance o
 void setCompleter(ImageStreamCompleter value)
 ```
 
-Assigns a particular [ImageStreamCompleter] to this [ImageStream].
+为此 [ImageStream] 分配一个特定的 [ImageStreamCompleter]。
 
-This is usually done automatically by the [ImageProvider] that created the [ImageStream].
+这通常由创建该 [ImageStream] 的 [ImageProvider] 自动完成。
 
-This method can only be called once per stream. To have an [ImageStream] represent multiple images over time, assign it a completer that completes several images in succession.
-
+每个流只能调用此方法一次。要让一个 [ImageStream] 随时间表示多张图像，需要为它分配一个能依次完成多张图像的 completer。

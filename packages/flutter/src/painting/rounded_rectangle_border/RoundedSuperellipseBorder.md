@@ -3,24 +3,24 @@ title: RoundedSuperellipseBorder
 slug: RoundedSuperellipseBorder-class
 ---
 
-A rectangular border with rounded corners following the shape of an [RSuperellipse].
+一个带圆角的矩形边框，其圆角形状遵循 [RSuperellipse]。
 
-Typically used with [ShapeDecoration] to draw a box that mimics the rounded rectangle style commonly seen in iOS design.
+通常与 [ShapeDecoration] 搭配使用来绘制一个模拟 iOS 设计中常见圆角矩形风格的盒子。
 
 {@tool dartpad}
-This interactive example demonstrates the use of [RoundedSuperellipseBorder].
+这个交互式示例演示了 [RoundedSuperellipseBorder] 的用法。
 
-Toggle the switch at the top to compare [RoundedSuperellipseBorder] with the traditional [RoundedRectangleBorder] and observe their subtle visual differences.
+切换顶部的开关，比较 [RoundedSuperellipseBorder] 与传统的 [RoundedRectangleBorder]，观察它们之间细微的视觉差异。
 
-Use the sliders below to adjust the border's thickness and radius to explore its behavior in real-time.
+使用下方的滑块调整边框的厚度和半径，实时探索其表现。
 
 ** See code in examples/api/lib/painting/rounded_superellipse_border/rounded_superellipse_border.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RSuperellipse], which defines the shape.
-- [RoundedRectangleBorder], which uses the traditional [RRect] shape.
+- [RSuperellipse]，定义了该形状。
+- [RoundedRectangleBorder]，使用传统的 [RRect] 形状。
 
 ## 构造函数
 
@@ -33,15 +33,16 @@ const RoundedSuperellipseBorder({
 })
 ```
 
-Creates a rounded rectangle border.
+创建一个圆角矩形边框。
 
-If `borderRadius` is not specified or null, it defaults to [BorderRadius.zero].
+如果未指定 `borderRadius` 或其为 null，则默认为 [BorderRadius.zero]。
 
 ## 实例属性
 
 ### borderRadius
+
 override
-The radii for each corner.
+每个角的半径。
 
 ## 实例方法
 
@@ -55,5 +56,4 @@ RoundedSuperellipseBorder copyWith({
 ```
 
 override
-Returns a copy of this RoundedSuperellipseBorder with the given fields replaced with the new values.
-
+返回此 RoundedSuperellipseBorder 的副本，其中给定字段被替换为新值。

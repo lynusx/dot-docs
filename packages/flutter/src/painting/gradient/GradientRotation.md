@@ -3,11 +3,11 @@ title: GradientRotation
 slug: GradientRotation-class
 ---
 
-A [GradientTransform] that rotates the gradient around the center-point of its bounding box.
+一个围绕渐变边界框中心点旋转渐变的 [GradientTransform]。
 
 {@tool snippet}
 
-This sample would rotate a sweep gradient by a quarter turn clockwise:
+以下示例会将一个 sweep 渐变顺时针旋转四分之一圈：
 
 ```dart
 const SweepGradient gradient = SweepGradient(
@@ -15,6 +15,7 @@ const SweepGradient gradient = SweepGradient(
   transform: GradientRotation(math.pi/4),
 );
 ```
+
 {@end-tool}
 
 ## 构造函数
@@ -25,12 +26,13 @@ const SweepGradient gradient = SweepGradient(
 const GradientRotation(double radians)
 ```
 
-Constructs a [GradientRotation] for the specified angle.
+为指定的角度构造一个 [GradientRotation]。
 
-The angle is in radians in the clockwise direction.
+该角度以弧度表示，方向为顺时针。
 
 ## 实例属性
 
 ### radians
-The angle of rotation in radians in the clockwise direction.
 
+旋转角度，以弧度表示，方向为顺时针。
+</content>

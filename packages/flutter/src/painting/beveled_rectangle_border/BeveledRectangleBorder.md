@@ -3,9 +3,9 @@ title: BeveledRectangleBorder
 slug: BeveledRectangleBorder-class
 ---
 
-A rectangular border with flattened or "beveled" corners.
+一种带有削平或"倒角"角部的矩形边框。
 
-The line segments that connect the rectangle's four sides will begin and at locations offset by the corresponding border radius, but not farther than the side's center. If all the border radii exceed the sides' half widths/heights the resulting shape is diamond made by connecting the centers of the sides.
+连接矩形四条边的线段，起止位置会按相应的边框圆角半径偏移，但不会超过该边的中点。如果所有边框圆角半径都超过对应边的半宽/半高，最终形状会是通过连接各边中点形成的菱形。
 
 ## 构造函数
 
@@ -18,16 +18,17 @@ const BeveledRectangleBorder({
 })
 ```
 
-Creates a border like a [RoundedRectangleBorder] except that the corners are joined by straight lines instead of arcs.
+创建一种类似 [RoundedRectangleBorder] 的边框，区别在于角部由直线连接而非圆弧。
 
 ## 实例属性
 
 ### borderRadius
-The radii for each corner.
 
-Each corner [Radius] defines the endpoints of a line segment that spans the corner. The endpoints are located in the same place as they would be for [RoundedRectangleBorder], but they're connected by a straight line instead of an arc.
+每个角的半径。
 
-Negative radius values are clamped to 0.0 by [getInnerPath] and [getOuterPath].
+每个角的 [Radius] 定义了横跨该角的线段两端点。这两个端点的位置与 [RoundedRectangleBorder] 中的位置相同，但它们之间由直线连接而非圆弧。
+
+负的半径值会被 [getInnerPath] 和 [getOuterPath] 限制为 0.0。
 
 ## 实例方法
 
@@ -41,5 +42,4 @@ BeveledRectangleBorder copyWith({
 ```
 
 override
-Returns a copy of this RoundedRectangleBorder with the given fields replaced with the new values.
-
+返回此 RoundedRectangleBorder 的一个副本，其中给定字段被替换为新值。

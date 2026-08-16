@@ -10,11 +10,10 @@ bool debugAssertAllPaintingVarsUnset(
 })
 ```
 
-Returns true if none of the painting library debug variables have been changed.
+如果 painting 库中的调试变量均未被更改，则返回 true。
 
-This function is used by the test framework to ensure that debug variables haven't been inadvertently changed.
+测试框架用此函数确保调试变量没有被无意中更改。
 
-See [the painting library](painting/painting-library.html) for a complete list.
+完整列表参阅 [the painting library](painting/painting-library.html)（painting 库）。
 
-The `debugDisableShadowsOverride` argument can be provided to override the expected value for [debugDisableShadows]. (This exists because the test framework itself overrides this value in some cases.)
-
+可提供 `debugDisableShadowsOverride` 参数来覆盖 [debugDisableShadows] 的预期值。（之所以存在这个参数，是因为测试框架自身在某些情况下会覆盖该值。）

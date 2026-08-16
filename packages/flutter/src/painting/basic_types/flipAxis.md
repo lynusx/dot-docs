@@ -7,11 +7,10 @@ slug: flipAxis-function
 Axis flipAxis(Axis direction)
 ```
 
-Returns the opposite of the given [Axis].
+返回给定 [Axis] 的相反方向。
 
-Specifically, returns [Axis.horizontal] for [Axis.vertical], and vice versa.
+具体来说，对 [Axis.vertical] 返回 [Axis.horizontal]，反之亦然。
 
-See also:
+另请参阅：
 
-- [flipAxisDirection], which does the same thing for [AxisDirection] values.
-
+- [flipAxisDirection]，对 [AxisDirection] 值执行相同的操作。

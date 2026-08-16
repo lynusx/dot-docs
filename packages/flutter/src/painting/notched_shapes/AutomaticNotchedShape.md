@@ -3,9 +3,9 @@ title: AutomaticNotchedShape
 slug: AutomaticNotchedShape-class
 ---
 
-A [NotchedShape] created from [ShapeBorder]s.
+一个由 [ShapeBorder] 创建的 [NotchedShape]。
 
-Two shapes can be provided. The [host] is the shape of the widget that uses the [NotchedShape] (typically a [BottomAppBar]). The [guest] is subtracted from the [host] to create the notch (typically to make room for a [FloatingActionButton]).
+可以提供两个形状。[host] 是使用 [NotchedShape] 的组件（通常是 [BottomAppBar]）的形状。从 [host] 中减去 [guest] 即可创建缺口（通常用于为 [FloatingActionButton] 腾出空间）。
 
 ## 构造函数
 
@@ -15,21 +15,22 @@ Two shapes can be provided. The [host] is the shape of the widget that uses the 
 const AutomaticNotchedShape(ShapeBorder host, [ShapeBorder? guest])
 ```
 
-Creates a [NotchedShape] that is defined by two [ShapeBorder]s.
+创建一个由两个 [ShapeBorder] 定义的 [NotchedShape]。
 
-The [guest] may be null, in which case no notch is created even if a guest rectangle is provided to [getOuterPath].
+[guest] 可以为 null，此时即使 [getOuterPath] 提供了 guest 矩形也不会创建缺口。
 
 ## 实例属性
 
 ### guest
-The shape to subtract from the [host] to make the notch.
 
-This shape cannot depend on the [TextDirection], as no text direction is available to [NotchedShape]s.
+要从 [host] 中减去以形成缺口的形状。
 
-If this is null, [getOuterPath] ignores the guest rectangle.
+此形状不能依赖 [TextDirection]，因为 [NotchedShape] 无法获取文本方向。
+
+如果此值为 null，[getOuterPath] 会忽略 guest 矩形。
 
 ### host
-The shape of the widget that uses the [NotchedShape] (typically a [BottomAppBar]).
 
-This shape cannot depend on the [TextDirection], as no text direction is available to [NotchedShape]s.
+使用 [NotchedShape] 的组件（通常是 [BottomAppBar]）的形状。
 
+此形状不能依赖 [TextDirection]，因为 [NotchedShape] 无法获取文本方向。

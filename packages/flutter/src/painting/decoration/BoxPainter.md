@@ -3,11 +3,11 @@ title: BoxPainter
 slug: BoxPainter-class
 ---
 
-A stateful class that can paint a particular [Decoration].
+一个有状态的类，用于绘制特定的 [Decoration]。
 
-[BoxPainter] objects can cache resources so that they can be used multiple times.
+[BoxPainter] 对象可以缓存资源，以便多次使用。
 
-Some resources used by [BoxPainter] may load asynchronously. When this happens, the [onChanged] callback will be invoked. To stop this callback from being called after the painter has been discarded, call [dispose].
+[BoxPainter] 使用的部分资源可能是异步加载的。此时会触发 [onChanged] 回调。若要在绘制器被丢弃后停止触发此回调，请调用 [dispose]。
 
 ## 构造函数
 
@@ -17,14 +17,15 @@ Some resources used by [BoxPainter] may load asynchronously. When this happens, 
 const BoxPainter([VoidCallback? onChanged])
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 实例属性
 
 ### onChanged
-Callback that is invoked if an asynchronously-loading resource used by the decoration finishes loading. For example, an image. When this is invoked, the [paint] method should be called again.
 
-Resources might not start to load until after [paint] has been called, because they might depend on the configuration.
+当装饰所使用的某个异步加载资源（例如图像）加载完成时触发的回调。触发此回调时，应再次调用 [paint] 方法。
+
+资源可能要到 [paint] 被调用之后才开始加载，因为它们可能依赖于具体配置。
 
 ## 实例方法
 
@@ -34,9 +35,9 @@ Resources might not start to load until after [paint] has been called, because t
 void dispose()
 ```
 
-Discard any resources being held by the object.
+丢弃此对象持有的所有资源。
 
-The [onChanged] callback will not be invoked after this method has been called.
+调用此方法后，[onChanged] 回调将不再被触发。
 
 ### paint
 
@@ -48,15 +49,14 @@ void paint(
 )
 ```
 
-Paints the [Decoration] for which this object was created on the given canvas using the given configuration.
+使用给定的配置，在给定的画布上绘制创建此对象时所对应的 [Decoration]。
 
-The [ImageConfiguration] object passed as the third argument must, at a minimum, have a non-null [Size].
+作为第三个参数传入的 [ImageConfiguration] 对象，至少必须包含一个非 null 的 [Size]。
 
-If this object caches resources for painting (e.g. [Paint] objects), the cache may be flushed when [paint] is called with a new configuration. For this reason, it may be more efficient to call [Decoration.createBoxPainter] for each different rectangle that is being painted in a particular frame.
+若此对象为绘制缓存了资源（例如 [Paint] 对象），则以新配置调用 [paint] 时可能会清空该缓存。因此，对于某一帧中要绘制的每个不同矩形，分别调用 [Decoration.createBoxPainter] 可能效率更高。
 
-For example, if a decoration's owner wants to paint a particular decoration once for its whole size, and once just in the bottom right, it might get two [BoxPainter] instances, one for each. However, when its size changes, it could continue using those same instances, since the previous resources would no longer be relevant and thus losing them would not be an issue.
+例如，若某个装饰的持有者想将同一个装饰绘制两次——一次绘制其整体大小，一次只绘制右下角部分——它可能会为此各获取一个 [BoxPainter] 实例。但当其尺寸变化时，它仍可以继续使用这些相同的实例，因为之前的资源已不再相关，丢弃它们也不会造成问题。
 
-Implementations should paint their decorations on the canvas in a rectangle whose top left corner is at the given `offset` and whose size is given by `configuration.size`.
+实现时应在画布上的一个矩形区域内绘制装饰，该矩形的左上角位于给定的 `offset`，大小由 `configuration.size` 给出。
 
-When a [Decoration] is painted in a [Container] or [DecoratedBox] (which is what [Container] uses), the [ImageConfiguration.textDirection] property will be populated based on the ambient [Directionality].
-
+当 [Decoration] 在 [Container] 或 [DecoratedBox]（[Container] 内部使用的正是它）中绘制时，[ImageConfiguration.textDirection] 属性会根据环境中的 [Directionality] 自动填充。

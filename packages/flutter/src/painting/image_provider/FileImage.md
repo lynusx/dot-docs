@@ -3,13 +3,13 @@ title: FileImage
 slug: FileImage-class
 ---
 
-Decodes the given [File] object as an image, associating it with the given scale.
+将给定的 [File] 对象解码为图片，并将其与给定的缩放比例关联。
 
-The provider does not monitor the file for changes. If you expect the underlying data to change, you should call the [evict] method.
+此提供者不会监视文件的变化。如果预期底层数据会发生变化，应调用 [evict] 方法。
 
-See also:
+另请参阅：
 
-- [Image.file] for a shorthand of an [Image] widget backed by [FileImage].
+- [Image.file]，是由 [FileImage] 支持的 [Image] 组件的简写形式。
 
 ## 构造函数
 
@@ -19,13 +19,15 @@ See also:
 const FileImage(File file, {double scale = 1.0})
 ```
 
-Creates an object that decodes a [File] as an image.
+创建一个对象，用于将 [File] 解码为图片。
 
 ## 实例属性
 
 ### file
-The file to decode into an image.
+
+要解码为图片的文件。
 
 ### scale
-The scale to place in the [ImageInfo] object of the image.
 
+该图片 [ImageInfo] 对象中使用的缩放比例。
+</content>

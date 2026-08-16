@@ -3,11 +3,10 @@ title: debugOnPaintImage
 slug: debugOnPaintImage-variable
 ---
 
-If not null, called when the framework is about to paint an [Image] to a [Canvas] with an [ImageSizeInfo] that contains the decoded size of the image as well as its output size.
+如果不为 null，则在框架即将把一个 [Image] 绘制到 [Canvas] 上时调用，参数为包含该图像解码尺寸及其输出尺寸的 [ImageSizeInfo]。
 
-A test can use this callback to detect if images under test are being rendered with the appropriate cache dimensions.
+测试可以用此回调检测被测图像是否按合适的缓存尺寸渲染。
 
-For example, if a 100x100 image is decoded it takes roughly 53kb in memory (including mipmapping overhead). If it is only ever displayed at 50x50, it would take only 13kb if the cacheHeight/cacheWidth parameters had been specified at that size. This problem becomes more serious for larger images, such as a high resolution image from a 12MP camera, which would be 64mb when decoded.
+例如，一张 100×100 的图像解码后在内存中大约占用 53kb（包含 mipmap 开销）。如果它始终只以 50×50 的尺寸显示，那么在指定了对应尺寸的 cacheHeight/cacheWidth 参数后，它只会占用 13kb。对于更大的图像，这个问题会更严重，例如一张来自 1200 万像素相机的高分辨率图像，解码后会占用 64mb。
 
-When using this callback, developers should consider whether the image will be panned or scaled up in the application, how many images are being displayed, and whether the application will run on multiple devices with different resolutions and memory capacities. For example, it should be fine to have an image that animates from thumbnail size to full screen be at a higher resolution while animating, but it would be problematic to have a grid or list of such thumbnails all be at the full resolution at the same time.
-
+使用此回调时，开发者应考虑图像在应用程序中是否会被平移或放大、正在显示多少张图像，以及应用程序是否会运行在具有不同分辨率和内存容量的多种设备上。例如，一张从缩略图尺寸动画放大到全屏的图像，在动画过程中使用较高分辨率是可以接受的，但如果一个网格或列表中的多张此类缩略图同时都以全分辨率显示，就会出现问题。

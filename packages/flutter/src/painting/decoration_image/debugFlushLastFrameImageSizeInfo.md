@@ -7,7 +7,6 @@ slug: debugFlushLastFrameImageSizeInfo-function
 void debugFlushLastFrameImageSizeInfo()
 ```
 
-Flushes inter-frame tracking of image size information from [paintImage].
+清空 [paintImage] 中用于跨帧追踪图像尺寸信息的记录。
 
-Has no effect if asserts are disabled.
-
+若断言已被禁用，则此函数不产生任何效果。

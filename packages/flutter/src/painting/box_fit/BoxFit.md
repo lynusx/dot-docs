@@ -3,60 +3,66 @@ title: BoxFit
 slug: BoxFit-enum
 ---
 
-How a box should be inscribed into another box.
+一个盒子应如何嵌入（inscribe）到另一个盒子中。
 
-See also:
+另请参阅：
 
-- [applyBoxFit], which applies the sizing semantics of these values (though not the alignment semantics).
+- [applyBoxFit]，应用这些取值所定义的尺寸调整语义（但不包括对齐语义）。
 
 ## 枚举值
 
 ### fill
-Fill the target box by distorting the source's aspect ratio.
+
+通过扭曲源的宽高比来填满目标盒子。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/box_fit_fill.png)
 
 ### contain
-As large as possible while still containing the source entirely within the target box.
+
+在保证源完整包含于目标盒子内的前提下，尽可能放大。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/box_fit_contain.png)
 
 ### cover
-As small as possible while still covering the entire target box.
+
+在保证覆盖整个目标盒子的前提下，尽可能缩小。
 
 {@template flutter.painting.BoxFit.cover}
-To actually clip the content, use `clipBehavior: Clip.hardEdge` alongside this in a [FittedBox].
+若要真正裁剪内容，需在 [FittedBox] 中配合此取值一起使用 `clipBehavior: Clip.hardEdge`。
 {@endtemplate}
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/box_fit_cover.png)
 
 ### fitWidth
-Make sure the full width of the source is shown, regardless of whether this means the source overflows the target box vertically.
+
+确保源的完整宽度都显示出来，无论这是否意味着源会在垂直方向上超出目标盒子。
 
 {@macro flutter.painting.BoxFit.cover}
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/box_fit_fitWidth.png)
 
 ### fitHeight
-Make sure the full height of the source is shown, regardless of whether this means the source overflows the target box horizontally.
+
+确保源的完整高度都显示出来，无论这是否意味着源会在水平方向上超出目标盒子。
 
 {@macro flutter.painting.BoxFit.cover}
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/box_fit_fitHeight.png)
 
 ### none
-Align the source within the target box (by default, centering) and discard any portions of the source that lie outside the box.
 
-The source image is not resized.
+将源对齐到目标盒子内（默认居中），并丢弃源中超出该盒子的部分。
+
+源图像不会被缩放。
 
 {@macro flutter.painting.BoxFit.cover}
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/box_fit_none.png)
 
 ### scaleDown
-Align the source within the target box (by default, centering) and, if necessary, scale the source down to ensure that the source fits within the box.
 
-This is the same as `contain` if that would shrink the image, otherwise it is the same as `none`.
+将源对齐到目标盒子内（默认居中），如有需要，会将源缩小以确保其完全适配该盒子。
+
+如果 `contain` 会缩小图像，则此取值与 `contain` 效果相同；否则与 `none` 效果相同。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/painting/box_fit_scaleDown.png)
-

@@ -3,11 +3,10 @@ title: debugNetworkImageHttpClientProvider
 slug: debugNetworkImageHttpClientProvider-variable
 ---
 
-Provider from which [NetworkImage] will get its [HttpClient] in debug builds.
+在调试构建中，[NetworkImage] 用来获取其 [HttpClient] 的提供者。
 
-If this value is unset, [NetworkImage] will use its own internally-managed [HttpClient].
+如果未设置此值，[NetworkImage] 将使用其内部自行管理的 [HttpClient]。
 
-This setting can be overridden for testing to ensure that each test receives a mock client that hasn't been affected by other tests.
+测试时可以覆盖此设置，以确保每个测试都获得一个不受其他测试影响的模拟客户端。
 
-This value is ignored in non-debug builds.
-
+在非调试构建中，此值会被忽略。

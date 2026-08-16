@@ -3,18 +3,18 @@ title: BoxBorder
 slug: BoxBorder-class
 ---
 
-Base class for box borders that can paint as rectangles, circles, or rounded rectangles.
+盒子边框（box border）的基类，可绘制为矩形、圆形或圆角矩形。
 
-This class is extended by [Border] and [BorderDirectional] to provide concrete versions of four-sided borders using different conventions for specifying the sides.
+[Border] 和 [BorderDirectional] 继承自此类，分别使用不同的约定来指定四条边，从而提供四边边框的具体实现。
 
-The only API difference that this class introduces over [ShapeBorder] is that its [paint] method takes additional arguments.
+此类相较于 [ShapeBorder] 引入的唯一 API 差异，是其 [paint] 方法接受额外的参数。
 
-See also:
+另请参阅：
 
-- [BorderSide], which is used to describe each side of the box.
-- [RoundedRectangleBorder], another way of describing a box's border.
-- [CircleBorder], another way of describing a circle border.
-- [BoxDecoration], which uses a [BoxBorder] to describe its borders.
+- [BorderSide]，用于描述盒子的每条边。
+- [RoundedRectangleBorder]，另一种描述盒子边框的方式。
+- [CircleBorder]，另一种描述圆形边框的方式。
+- [BoxDecoration]，使用 [BoxBorder] 描述其边框。
 
 ## 构造函数
 
@@ -24,7 +24,7 @@ See also:
 const BoxBorder()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类得以提供 const 构造函数，从而可在 const 表达式中使用。
 
 ### all
 
@@ -37,9 +37,9 @@ BoxBorder.all({
 })
 ```
 
-A uniform [Border] with all sides the same color and width.
+一个统一的 [Border]，所有边的颜色和宽度都相同。
 
-The sides default to black solid borders, one logical pixel wide.
+各边默认是黑色实线边框，宽度为 1 个逻辑像素。
 
 ### fromBorderSide
 
@@ -47,7 +47,7 @@ The sides default to black solid borders, one logical pixel wide.
 const BoxBorder.fromBorderSide(BorderSide side)
 ```
 
-Creates a [Border] whose sides are all the same.
+创建一个所有边都相同的 [Border]。
 
 ### fromLTRB
 
@@ -60,9 +60,9 @@ BoxBorder.fromLTRB({
 })
 ```
 
-Creates a [Border].
+创建一个 [Border]。
 
-All the sides of the border default to [BorderSide.none].
+边框的所有边默认均为 [BorderSide.none]。
 
 ### fromSTEB
 
@@ -75,11 +75,11 @@ BoxBorder.fromSTEB({
 })
 ```
 
-Creates a [BorderDirectional].
+创建一个 [BorderDirectional]。
 
-The [start] and [end] sides represent the horizontal sides; the start side is on the leading edge given the reading direction, and the end side is on the trailing edge. They are resolved during [paint].
+[start] 和 [end] 边代表水平方向的两边：start 边位于阅读方向的前缘，end 边位于后缘。它们会在 [paint] 过程中被解析。
 
-All the sides of the border default to [BorderSide.none].
+边框的所有边默认均为 [BorderSide.none]。
 
 ### symmetric
 
@@ -87,11 +87,11 @@ All the sides of the border default to [BorderSide.none].
 const BoxBorder.symmetric({BorderSide vertical, BorderSide horizontal})
 ```
 
-Creates a [Border] with symmetrical vertical and horizontal sides.
+创建一个垂直和水平方向对称的 [Border]。
 
-The `vertical` argument applies to the [left] and [right] sides, and the `horizontal` argument applies to the [top] and [bottom] sides.
+`vertical` 参数应用于 [left] 和 [right] 边，`horizontal` 参数应用于 [top] 和 [bottom] 边。
 
-All arguments default to [BorderSide.none].
+所有参数默认均为 [BorderSide.none]。
 
 ## 静态方法
 
@@ -101,13 +101,13 @@ All arguments default to [BorderSide.none].
 BoxBorder? lerp(BoxBorder? a, BoxBorder? b, double t)
 ```
 
-Linearly interpolate between two borders.
+在两个边框之间进行线性插值。
 
-If a border is null, it is treated as having four [BorderSide.none] borders.
+如果某个边框为 null，则将其视为拥有四条 [BorderSide.none] 边。
 
-This supports interpolating between [Border] and [BorderDirectional] objects. If both objects are different types but both have sides on one or both of their lateral edges (the two sides that aren't the top and bottom) other than [BorderSide.none], then the sides are interpolated by reducing `a`'s lateral edges to [BorderSide.none] over the first half of the animation, and then bringing `b`'s lateral edges _from_ [BorderSide.none] over the second half of the animation.
+此方法支持在 [Border] 和 [BorderDirectional] 对象之间进行插值。如果两个对象类型不同，且它们的一条或两条侧边（即非上下两边的那两条边）均不是 [BorderSide.none]，则会先在动画的前半段将 `a` 的侧边逐渐减少为 [BorderSide.none]，再在动画的后半段将 `b` 的侧边从 [BorderSide.none] 逐渐引入，以此完成侧边的插值。
 
-Other [BoxBorder] subclasses can support this method by overriding [lerpFrom] or [lerpTo] to return a [BoxBorder]. If neither border can interpolate the other, this returns `a` before `t=0.5` and `b` after `t=0.5`.
+其他 [BoxBorder] 子类可以通过重写 [lerpFrom] 或 [lerpTo] 方法（使其返回一个 [BoxBorder]）来支持此方法。如果两个边框都无法对另一个进行插值，则在 `t=0.5` 之前返回 `a`，在 `t=0.5` 之后返回 `b`。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -128,30 +128,33 @@ void paintNonUniformBorder(
 })
 ```
 
-Paints a Border with different widths, styles and strokeAligns, on any borderRadius while using a single color.
+在任意 borderRadius 下，使用单一颜色绘制一个各边宽度、样式和 strokeAlign 均可不同的 Border。
 
-See also:
+另请参阅：
 
-- [paintBorder], which supports multiple colors but not borderRadius.
-- [paint], which calls this method.
+- [paintBorder]，支持多种颜色，但不支持 borderRadius。
+- [paint]，调用此方法。
 
 ## 实例属性
 
 ### bottom
-no setter
-The bottom side of this border.
+
+无 setter
+此边框的下边。
 
 ### isUniform
-no setter
-Whether all four sides of the border are identical. Uniform borders are typically more efficient to paint.
 
-A uniform border by definition has no text direction dependency and therefore could be expressed as a [Border], even if it is currently a [BorderDirectional]. A uniform border can also be expressed as a [RoundedRectangleBorder].
+无 setter
+边框的四条边是否完全相同。统一边框通常绘制效率更高。
+
+根据定义，统一边框不依赖文本方向，因此即使当前是 [BorderDirectional]，也可以表示为 [Border]。统一边框同样也可以表示为 [RoundedRectangleBorder]。
 
 ### top
-no setter
-The top side of this border.
 
-This getter is available on both [Border] and [BorderDirectional]. If [isUniform] is true, then this is the same style as all the other sides.
+无 setter
+此边框的上边。
+
+此 getter 在 [Border] 和 [BorderDirectional] 上均可用。如果 [isUniform] 为 true，则此边与其他各边样式相同。
 
 ## 实例方法
 
@@ -168,18 +171,17 @@ void paint(
 ```
 
 override
-Paints the border within the given [Rect] on the given [Canvas].
+在给定的 [Canvas] 上，于给定的 [Rect] 范围内绘制该边框。
 
-This is an extension of the [ShapeBorder.paint] method. It allows [BoxBorder] borders to be applied to different [BoxShape]s and with different [borderRadius] parameters, without changing the [BoxBorder] object itself.
+此方法是对 [ShapeBorder.paint] 方法的扩展，让 [BoxBorder] 边框能够应用于不同的 [BoxShape]，并使用不同的 [borderRadius] 参数，而无需改变 [BoxBorder] 对象本身。
 
-The `shape` argument specifies the [BoxShape] to draw the border on.
+`shape` 参数指定绘制边框所依据的 [BoxShape]。
 
-If the `shape` is specifies a rectangular box shape ([BoxShape.rectangle]), then the `borderRadius` argument describes the corners of the rectangle.
+如果 `shape` 指定为矩形盒子形状（[BoxShape.rectangle]），则 `borderRadius` 参数用于描述矩形的圆角。
 
-The [getInnerPath] and [getOuterPath] methods do not know about the `shape` and `borderRadius` arguments.
+[getInnerPath] 和 [getOuterPath] 方法并不知晓 `shape` 和 `borderRadius` 参数。
 
-See also:
+另请参阅：
 
-- [paintBorder], which is used if the border has non-uniform colors or styles and no borderRadius.
-- [Border.paint], similar to this method, includes additional comments and provides more details on each parameter than described here.
-
+- [paintBorder]，当边框颜色或样式不统一且未设置 borderRadius 时使用。
+- [Border.paint]，与此方法类似，但包含额外的说明，对各参数的介绍比这里更详细。

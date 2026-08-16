@@ -3,23 +3,23 @@ title: RadialGradient
 slug: RadialGradient-class
 ---
 
-A 2D radial gradient.
+一个二维放射状渐变。
 
-This class is used by [BoxDecoration] to represent radial gradients. This abstracts out the arguments to the [ui.Gradient.radial] constructor from the `dart:ui` library.
+此类由 [BoxDecoration] 用于表示放射状渐变，对 `dart:ui` 库中 [ui.Gradient.radial] 构造函数的参数进行了抽象封装。
 
-A normal radial gradient has a [center] and a [radius]. The [center] point corresponds to 0.0, and the ring at [radius] from the center corresponds to 1.0. These lengths are expressed in fractions, so that the same gradient can be reused with varying sized boxes without changing the parameters. (This contrasts with [ui.Gradient.radial], whose arguments are expressed in logical pixels.)
+一个普通的放射状渐变有一个 [center] 和一个 [radius]。[center] 点对应 0.0，以 [center] 为圆心、半径为 [radius] 的圆环对应 1.0。这些长度以分数形式表示，因此同一个渐变可以在不同尺寸的盒子上复用，而无需修改参数。（这与 [ui.Gradient.radial] 不同，后者的参数以逻辑像素表示。）
 
-It is also possible to create a two-point (or focal pointed) radial gradient (which is sometimes referred to as a two point conic gradient, but is not the same as a CSS conic gradient which corresponds to a [SweepGradient]). A [focal] point and [focalRadius] can be specified similarly to [center] and [radius], which will make the rendered gradient appear to be pointed or directed in the direction of the [focal] point. This is only important if [focal] and [center] are not equal or [focalRadius] > 0.0 (as this case is visually identical to a normal radial gradient). One important case to avoid is having [focal] and [center] both resolve to [Offset.zero] when [focalRadius] > 0.0. In such a case, a valid shader cannot be created by the framework.
+此外还可以创建一种双点（或称聚焦点）放射状渐变（有时也称为双点圆锥渐变，但它与对应 [SweepGradient] 的 CSS conic 渐变不是同一回事）。可以像指定 [center] 和 [radius] 那样指定 [focal] 点和 [focalRadius]，这会使渲染出的渐变看起来指向或朝着 [focal] 点的方向。这一点仅在 [focal] 与 [center] 不相等，或 [focalRadius] > 0.0 时才有意义（因为在其他情况下，视觉效果与普通放射状渐变完全相同）。需要特别避免的一种情况是：当 [focalRadius] > 0.0 时，[focal] 和 [center] 同时解析为 [Offset.zero]。在这种情况下，框架将无法创建有效的 shader。
 
-The [colors] are described by a list of [Color] objects. There must be at least two colors. The [stops] list, if specified, must have the same length as [colors]. It specifies fractions of the radius between 0.0 and 1.0, giving concentric rings for each color stop. If it is null, a uniform distribution is assumed.
+[colors] 由一个 [Color] 对象列表描述，其中必须至少包含两种颜色。如果指定了 [stops] 列表，其长度必须与 [colors] 相同，它以 0.0 到 1.0 之间的分数表示半径上的位置，为每个颜色 stop 生成对应的同心圆环。如果为 null，则假定为均匀分布。
 
-The region of the canvas beyond [radius] from the [center] is colored according to [tileMode].
+超出 [center] 半径 [radius] 之外的画布区域会按 [tileMode] 进行着色。
 
-Typically this class is used with [BoxDecoration], which does the painting. To use a [RadialGradient] to paint on a canvas directly, see [createShader].
+通常此类会与负责绘制的 [BoxDecoration] 搭配使用。若要直接使用 [RadialGradient] 在画布上绘制，请参阅 [createShader]。
 
 {@tool snippet}
 
-This function draws a gradient that looks like a sun in a blue sky.
+以下函数绘制出一幅看起来像蓝天中太阳的渐变图案。
 
 ```dart
 void paintSky(Canvas canvas, Rect rect) {
@@ -38,14 +38,15 @@ void paintSky(Canvas canvas, Rect rect) {
   canvas.drawRect(rect, paint);
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [LinearGradient], which displays a gradient in parallel lines, and has an example which shows a different way to use [Gradient] objects.
-- [SweepGradient], which displays a gradient in a sweeping arc around a center point.
-- [BoxDecoration], which can take a [RadialGradient] in its [BoxDecoration.gradient] property.
-- [CustomPainter], which shows how to use the above sample code in a custom painter.
+- [LinearGradient]，以平行线的形式呈现渐变，并附有一个展示 [Gradient] 对象另一种用法的示例。
+- [SweepGradient]，以围绕中心点扫过的弧形呈现渐变。
+- [BoxDecoration]，可以在其 [BoxDecoration.gradient] 属性中使用 [RadialGradient]。
+- [CustomPainter]，展示了如何在自定义画笔中使用上述示例代码。
 
 ## 构造函数
 
@@ -64,9 +65,9 @@ const RadialGradient({
 })
 ```
 
-Creates a radial gradient.
+创建一个放射状渐变。
 
-If [stops] is non-null, it must have the same length as [colors].
+如果 [stops] 不为 null，其长度必须与 [colors] 相同。
 
 ## 静态方法
 
@@ -76,50 +77,55 @@ If [stops] is non-null, it must have the same length as [colors].
 RadialGradient? lerp(RadialGradient? a, RadialGradient? b, double t)
 ```
 
-Linearly interpolate between two [RadialGradient]s.
+在两个 [RadialGradient] 之间进行线性插值。
 
-If either gradient is null, this function linearly interpolates from a gradient that matches the other gradient in [center], [radius], [stops] and [tileMode] and with the same [colors] but transparent (using [scale]).
+如果其中一个渐变为 null，此函数会从一个（使用 [scale]）在 [center]、[radius]、[stops] 和 [tileMode] 上与另一个渐变匹配、[colors] 相同但完全透明的渐变开始插值。
 
-If neither gradient is null, they must have the same number of [colors].
+如果两个渐变都不为 null，它们的 [colors] 数量必须相同。
 
-The `t` argument represents a position on the timeline, with 0.0 meaning that the interpolation has not started, returning `a` (or something equivalent to `a`), 1.0 meaning that the interpolation has finished, returning `b` (or something equivalent to `b`), and values in between meaning that the interpolation is at the relevant point on the timeline between `a` and `b`. The interpolation can be extrapolated beyond 0.0 and 1.0, so negative values and values greater than 1.0 are valid (and can easily be generated by curves such as [Curves.elasticInOut]).
+`t` 参数表示在时间线上的位置：0.0 表示插值尚未开始，返回 `a`（或与 `a` 等效的值）；1.0 表示插值已完成，返回 `b`（或与 `b` 等效的值）；介于两者之间的值表示插值处于 `a` 与 `b` 之间时间线上的相应位置。插值可以外推到 0.0 和 1.0 之外，因此负值和大于 1.0 的值也是合法的（例如 [Curves.elasticInOut] 这类曲线就很容易生成这样的值）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation<double>]，例如 [AnimationController]。
 
 ## 实例属性
 
 ### center
-The center of the gradient, as an offset into the (-1.0, -1.0) x (1.0, 1.0) square describing the gradient which will be mapped onto the paint box.
 
-For example, an alignment of (0.0, 0.0) will place the radial gradient in the center of the box.
+渐变的中心点，作为一个偏移量表示在描述该渐变的 (-1.0, -1.0) 到 (1.0, 1.0) 正方形内的位置，该正方形会被映射到绘制盒上。
 
-If this is an [Alignment], then it is expressed as a vector from coordinate (0.0, 0.0), in a coordinate space that maps the center of the paint box at (0.0, 0.0) and the bottom right at (1.0, 1.0).
+例如，对齐值为 (0.0, 0.0) 会将放射状渐变的中心置于盒子的正中央。
 
-It can also be an [AlignmentDirectional], where the start is the left in left-to-right contexts and the right in right-to-left contexts. If a text-direction-dependent value is provided here, then the [createShader] method will need to be given a [TextDirection].
+如果它是一个 [Alignment]，则以从坐标 (0.0, 0.0) 出发的向量表示，该坐标空间将绘制盒的中心映射为 (0.0, 0.0)，右下角映射为 (1.0, 1.0)。
+
+它也可以是一个 [AlignmentDirectional]，其中 start 在从左到右的语境中对应左侧，在从右到左的语境中对应右侧。如果此处提供了依赖文本方向的值，则调用 [createShader] 方法时必须提供 [TextDirection]。
 
 ### focal
-The focal point of the gradient. If specified, the gradient will appear to be focused along the vector from [center] to focal.
 
-See [center] for a description of how the coordinates are mapped.
+渐变的焦点。如果指定了此值，渐变看起来会沿着从 [center] 到该焦点的向量方向聚焦。
 
-If this value is specified and [focalRadius] > 0.0, care should be taken to ensure that either this value or [center] will not both resolve to [Offset.zero], which would fail to create a valid gradient.
+坐标的映射方式请参阅 [center] 的说明。
+
+如果指定了此值且 [focalRadius] > 0.0，应注意确保此值与 [center] 不会同时解析为 [Offset.zero]，否则将无法创建有效的渐变。
 
 ### focalRadius
-The radius of the focal point of gradient, as a fraction of the shortest side of the paint box.
 
-For example, if a radial gradient is painted on a box that is 100.0 pixels wide and 200.0 pixels tall, then a radius of 1.0 will place the 1.0 stop at 100.0 pixels from the [focal] point.
+渐变焦点的半径，以绘制盒最短边的分数表示。
 
-If this value is specified and is greater than 0.0, either [focal] or [center] must not resolve to [Offset.zero], which would fail to create a valid gradient.
+例如，如果在一个宽 100.0 像素、高 200.0 像素的盒子上绘制放射状渐变，半径为 1.0 时，1.0 这个 stop 会被放置在距 [focal] 点 100.0 像素处。
+
+如果指定了此值且大于 0.0，则 [focal] 或 [center] 二者中必须有一个不会解析为 [Offset.zero]，否则将无法创建有效的渐变。
 
 ### radius
-The radius of the gradient, as a fraction of the shortest side of the paint box.
 
-For example, if a radial gradient is painted on a box that is 100.0 pixels wide and 200.0 pixels tall, then a radius of 1.0 will place the 1.0 stop at 100.0 pixels from the [center].
+渐变的半径，以绘制盒最短边的分数表示。
+
+例如，如果在一个宽 100.0 像素、高 200.0 像素的盒子上绘制放射状渐变，半径为 1.0 时，1.0 这个 stop 会被放置在距 [center] 100.0 像素处。
 
 ### tileMode
-How this gradient should tile the plane beyond the outer ring at [radius] pixels from the [center].
 
-For details, see [TileMode].
+此渐变在距 [center] 半径 [radius] 像素的外环之外的区域应如何平铺该平面。
+
+详情参阅 [TileMode]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/tile_mode_clamp_radial.png) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/tile_mode_decal_radial.png) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/tile_mode_mirror_radial.png) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/tile_mode_repeated_radial.png)
 
@@ -134,7 +140,7 @@ RadialGradient scale(double factor)
 ```
 
 override
-Returns a new [RadialGradient] with its colors scaled by the given factor.
+返回一个新的 [RadialGradient]，其颜色按给定因子缩放。
 
-Since the alpha component of the Color is what is scaled, a factor of 0.0 or less results in a gradient that is fully transparent.
-
+由于被缩放的是 Color 的 alpha 分量，因子为 0.0 或更小时，得到的渐变将完全透明。
+</content>

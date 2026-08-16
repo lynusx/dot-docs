@@ -3,7 +3,7 @@ title: ColorProperty
 slug: ColorProperty-class
 ---
 
-[DiagnosticsProperty] that has an [Color] as value.
+值类型为 [Color] 的 [DiagnosticsProperty]。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ ColorProperty(
 })
 ```
 
-Create a diagnostics property for [Color].
-
+为 [Color] 创建一个诊断属性（diagnostics property）。

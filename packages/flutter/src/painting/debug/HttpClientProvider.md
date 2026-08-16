@@ -7,7 +7,6 @@ slug: HttpClientProvider-typedef
 typedef HttpClientProvider = HttpClient Function()
 ```
 
-Signature for a method that returns an [HttpClient].
+返回 [HttpClient] 的方法签名。
 
-Used by [debugNetworkImageHttpClientProvider].
-
+由 [debugNetworkImageHttpClientProvider] 使用。

@@ -3,11 +3,11 @@ title: TextScaler
 slug: TextScaler-class
 ---
 
-A class that describes how textual contents should be scaled for better readability.
+用于描述如何缩放文本内容以提升可读性的类。
 
-The [scale] function computes the scaled font size given the original unscaled font size specified by app developers.
+[scale] 函数根据应用开发者指定的原始未缩放字体大小，计算出缩放后的字体大小。
 
-The [==] operator defines the equality of 2 [TextScaler]s, which the framework uses to determine whether text widgets should rebuild when their [TextScaler] changes. Consider overriding the [==] operator if applicable to avoid unnecessary rebuilds.
+[==] 运算符定义了两个 [TextScaler] 之间的相等性，框架使用它来判断当文本组件的 [TextScaler] 发生变化时是否应该重建该组件。如果适用，可考虑重写 [==] 运算符以避免不必要的重建。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ The [==] operator defines the equality of 2 [TextScaler]s, which the framework u
 const TextScaler()
 ```
 
-Creates a TextScaler.
+创建一个 TextScaler。
 
 ### linear
 
@@ -25,22 +25,24 @@ Creates a TextScaler.
 const TextScaler.linear(double textScaleFactor)
 ```
 
-Creates a proportional [TextScaler] that scales the incoming font size by multiplying it with the given `textScaleFactor`.
+创建一个成比例的 [TextScaler]，通过将传入的字体大小乘以给定的 `textScaleFactor` 来进行缩放。
 
 ## 静态属性
 
 ### noScaling
-A [TextScaler] that doesn't scale the input font size.
 
-This is equivalent to `TextScaler.linear(1.0)`, the [TextScaler.scale] implementation always returns the input font size as-is.
+一个不缩放输入字体大小的 [TextScaler]。
+
+这等价于 `TextScaler.linear(1.0)`，其 [TextScaler.scale] 实现始终原样返回输入的字体大小。
 
 ## 实例属性
 
 ### textScaleFactor
-no setter
-The estimated number of font pixels for each logical pixel. This property exists only for backward compatibility purposes, and will be removed in a future version of Flutter.
 
-The value of this property is only an estimate, so it may not reflect the exact text scaling strategy this [TextScaler] represents, especially when this [TextScaler] is not linear. Consider using [TextScaler.scale] instead.
+无 setter
+每个逻辑像素对应的估计字体像素数。此属性仅出于向后兼容的目的而存在，将在 Flutter 未来版本中移除。
+
+此属性的值仅为估计值，可能无法反映此 [TextScaler] 所代表的确切文本缩放策略，尤其是在此 [TextScaler] 不是线性的情况下。建议改用 [TextScaler.scale]。
 
 ## 实例方法
 
@@ -53,7 +55,7 @@ TextScaler clamp({
 })
 ```
 
-Returns a new [TextScaler] that restricts the scaled font size to within the range `[minScaleFactor * fontSize, maxScaleFactor * fontSize]`.
+返回一个新的 [TextScaler]，将缩放后的字体大小限制在 `[minScaleFactor * fontSize, maxScaleFactor * fontSize]` 范围内。
 
 ### scale
 
@@ -61,9 +63,8 @@ Returns a new [TextScaler] that restricts the scaled font size to within the ran
 double scale(double fontSize)
 ```
 
-Computes the scaled font size (in logical pixels) with the given unscaled `fontSize` (in logical pixels).
+根据给定的未缩放 `fontSize`（以逻辑像素为单位），计算缩放后的字体大小（以逻辑像素为单位）。
 
-The input `fontSize` must be finite and non-negative.
+输入的 `fontSize` 必须是有限且非负的。
 
-When given the same `fontSize` input, this method returns the same value. The output of a larger input `fontSize` is typically larger than that of a smaller input, but on unusual occasions they may produce the same output. For example, some platforms use single-precision floats to represent font sizes, as a result of truncation two different unscaled font sizes can be scaled to the same value.
-
+对于相同的 `fontSize` 输入，此方法返回的值相同。较大的输入 `fontSize` 所产生的输出通常也较大，但在个别情况下二者可能产生相同的输出。例如，某些平台使用单精度浮点数表示字体大小，由于截断，两个不同的未缩放字体大小可能被缩放为相同的值。

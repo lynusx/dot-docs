@@ -3,19 +3,19 @@ title: CircleBorder
 slug: CircleBorder-class
 ---
 
-A border that fits a circle within the available space.
+一个在可用空间内嵌入圆形的边框。
 
-Typically used with [ShapeDecoration] to draw a circle.
+通常与 [ShapeDecoration] 搭配使用，以绘制圆形。
 
-The [dimensions] assume that the border is being used in a square space. When applied to a rectangular space, the border paints in the center of the rectangle.
+[dimensions] 假设边框用于正方形空间。当应用于矩形空间时，此边框绘制在矩形的中心。
 
-The [eccentricity] parameter describes how much a circle will deform to fit the rectangle it is a border for. A value of zero implies no deformation (a circle touching at least two sides of the rectangle), a value of one implies full deformation (an oval touching all sides of the rectangle).
+[eccentricity]（离心率）参数描述了圆形为适配其所属矩形而发生形变的程度。值为 0 表示不发生形变（圆形至少与矩形的两条边相切）；值为 1 表示完全形变（椭圆与矩形的所有边相切）。
 
-See also:
+另请参阅：
 
-- [OvalBorder], which draws a Circle touching all the edges of the box.
-- [BorderSide], which is used to describe each side of the box.
-- [Border], which, when used with [BoxDecoration], can also describe a circle.
+- [OvalBorder]，绘制一个与盒子所有边都相切的圆形。
+- [BorderSide]，用于描述盒子的每条边。
+- [Border]，与 [BoxDecoration] 搭配使用时，同样可以描述圆形。
 
 ## 构造函数
 
@@ -25,10 +25,10 @@ See also:
 const CircleBorder({BorderSide side, double eccentricity = 0.0})
 ```
 
-Create a circle border.
+创建一个圆形边框。
 
 ## 实例属性
 
 ### eccentricity
-Defines the ratio (0.0-1.0) from which the border will deform to fit a rectangle. When 0.0, it draws a circle touching at least two sides of the rectangle. When 1.0, it draws an oval touching all sides of the rectangle.
 
+定义边框为适配矩形而发生形变的比例（0.0-1.0）。为 0.0 时，绘制一个至少与矩形两条边相切的圆形；为 1.0 时，绘制一个与矩形所有边都相切的椭圆。

@@ -3,13 +3,13 @@ title: ShapeDecoration
 slug: ShapeDecoration-class
 ---
 
-An immutable description of how to paint an arbitrary shape.
+一个不可变的描述，说明如何绘制任意形状。
 
-The [ShapeDecoration] class provides a way to draw a [ShapeBorder], optionally filling it with a color or a gradient, optionally painting an image into it, and optionally casting a shadow.
+[ShapeDecoration] 类提供了一种绘制 [ShapeBorder] 的方式，可选地用颜色或渐变填充它、可选地在其中绘制图像，还可选地投射阴影。
 
 {@tool snippet}
 
-The following example uses the [Container] widget from the widgets layer to draw a white rectangle with a 24-pixel multicolor outline, with the text "RGB" inside it:
+以下示例使用 widgets 层的 [Container] 组件，绘制一个带有 24 像素多彩描边的白色矩形，内部包含文本 "RGB"：
 
 ```dart
 Container(
@@ -29,13 +29,14 @@ Container(
   child: const Text('RGB', textAlign: TextAlign.center),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [DecoratedBox] and [Container], widgets that can be configured with [ShapeDecoration] objects.
-- [BoxDecoration], a similar [Decoration] that is optimized for rectangles specifically.
-- [ShapeBorder], the base class for the objects that are used in the [shape] property.
+- [DecoratedBox] 和 [Container]，可以用 [ShapeDecoration] 对象来配置的组件。
+- [BoxDecoration]，一个类似的 [Decoration]，专门针对矩形做了优化。
+- [ShapeBorder]，在 [shape] 属性中使用的对象的基类。
 
 ## 构造函数
 
@@ -51,14 +52,14 @@ const ShapeDecoration({
 })
 ```
 
-Creates a shape decoration.
+创建一个形状装饰。
 
-- If [color] is null, this decoration does not paint a background color.
-- If [gradient] is null, this decoration does not paint gradients.
-- If [image] is null, this decoration does not paint a background image.
-- If [shadows] is null, this decoration does not paint a shadow.
+- 如果 [color] 为 null，此装饰不会绘制背景色。
+- 如果 [gradient] 为 null，此装饰不会绘制渐变。
+- 如果 [image] 为 null，此装饰不会绘制背景图像。
+- 如果 [shadows] 为 null，此装饰不会绘制阴影。
 
-The [color] and [gradient] properties are mutually exclusive, one (or both) of them must be null.
+[color] 和 [gradient] 属性互斥，两者中至少要有一个为 null。
 
 ### fromBoxDecoration
 
@@ -66,9 +67,9 @@ The [color] and [gradient] properties are mutually exclusive, one (or both) of t
 ShapeDecoration.fromBoxDecoration(BoxDecoration source)
 ```
 
-Creates a shape decoration configured to match a [BoxDecoration].
+创建一个配置与 [BoxDecoration] 匹配的形状装饰。
 
-The [BoxDecoration] class is more efficient for shapes that it can describe than the [ShapeDecoration] class is for those same shapes, because [ShapeDecoration] has to be more general as it can support any shape. However, having a [ShapeDecoration] is sometimes necessary, for example when calling [ShapeDecoration.lerp] to transition between different shapes (e.g. from a [CircleBorder] to a [RoundedRectangleBorder]; the [BoxDecoration] class cannot animate the transition from a [BoxShape.circle] to [BoxShape.rectangle]).
+对于 [BoxDecoration] 能够描述的形状，[BoxDecoration] 类的效率比 [ShapeDecoration] 类更高，因为 [ShapeDecoration] 需要支持任意形状，因此必须更通用。不过，有些情况下仍然需要 [ShapeDecoration]，例如调用 [ShapeDecoration.lerp] 在不同形状之间过渡时（比如从 [CircleBorder] 过渡到 [RoundedRectangleBorder]；[BoxDecoration] 类无法为从 [BoxShape.circle] 到 [BoxShape.rectangle] 的过渡设置动画）。
 
 ## 静态方法
 
@@ -82,65 +83,70 @@ ShapeDecoration? lerp(
 )
 ```
 
-Linearly interpolate between two shapes.
+在两个形状之间线性插值。
 
-Interpolates each parameter of the decoration separately.
+分别对该装饰的每个参数进行插值。
 
-If both values are null, this returns null. Otherwise, it returns a non-null value, with null arguments treated like a [ShapeDecoration] whose fields are all null (including the [shape], which cannot normally be null).
+如果两个值都为 null，则返回 null。否则返回一个非空值，其中为 null 的参数会被当作字段全部为 null 的 [ShapeDecoration]（包括通常不能为 null 的 [shape]）处理。
 
 {@macro dart.ui.shadow.lerp}
 
-See also:
+另请参阅：
 
-- [Decoration.lerp], which can interpolate between any two types of [Decoration]s, not just [ShapeDecoration]s.
-- [lerpFrom] and [lerpTo], which are used to implement [Decoration.lerp] and which use [ShapeDecoration.lerp] when interpolating two [ShapeDecoration]s or a [ShapeDecoration] to or from null.
+- [Decoration.lerp]，可以在任意两种类型的 [Decoration] 之间插值，不限于 [ShapeDecoration]。
+- [lerpFrom] 和 [lerpTo]，用于实现 [Decoration.lerp]，在两个 [ShapeDecoration] 之间，或 [ShapeDecoration] 与 null 之间插值时会使用 [ShapeDecoration.lerp]。
 
 ## 实例属性
 
 ### color
-The color to fill in the background of the shape.
 
-The color is under the [image].
+用于填充形状背景的颜色。
 
-If a [gradient] is specified, [color] must be null.
+该颜色位于 [image] 之下。
+
+如果指定了 [gradient]，则 [color] 必须为 null。
 
 ### gradient
-A gradient to use when filling the shape.
 
-The gradient is under the [image].
+填充形状时使用的渐变。
 
-If a [color] is specified, [gradient] must be null.
+该渐变位于 [image] 之下。
+
+如果指定了 [color]，则 [gradient] 必须为 null。
 
 ### image
-An image to paint inside the shape (clipped to its outline).
 
-The image is drawn over the [color] or [gradient].
+在形状内部绘制的图像（会被裁剪至形状轮廓）。
+
+该图像绘制在 [color] 或 [gradient] 之上。
 
 ### padding
+
 override
 no setter
-The inset space occupied by the [shape]'s border.
+[shape] 的边框所占据的内缩空间。
 
-This value may be misleading. See the discussion at [ShapeBorder.dimensions].
+此值可能会产生误导。参见 [ShapeBorder.dimensions] 处的讨论。
 
 ### shadows
-A list of shadows cast by the [shape].
 
-See also:
+[shape] 投射的阴影列表。
 
-- [kElevationToShadow], for some predefined shadows used in Material Design.
-- [PhysicalModel], a widget for showing shadows.
+另请参阅：
+
+- [kElevationToShadow]，Material Design 中一些预定义的阴影。
+- [PhysicalModel]，一个用于显示阴影的组件。
 
 ### shape
-The shape to fill the [color], [gradient], and [image] into and to cast as the [shadows].
 
-Shapes can be stacked (using the `+` operator). The color, gradient, and image are drawn into the inner-most shape specified.
+用于填充 [color]、[gradient] 和 [image]，并投射 [shadows] 的形状。
 
-The [shape] property specifies the outline (border) of the decoration.
+多个形状可以叠加（使用 `+` 运算符）。颜色、渐变和图像会被绘制进指定的最内层形状。
 
-## Directionality-dependent shapes
+[shape] 属性指定了该装饰的轮廓（边框）。
 
-Some [ShapeBorder] subclasses are sensitive to the [TextDirection]. The direction that is provided to the border (e.g. for its [ShapeBorder.paint] method) is the one specified in the [ImageConfiguration] ([ImageConfiguration.textDirection]) provided to the [BoxPainter] (via its [BoxPainter.paint method). The [BoxPainter] is obtained when [createBoxPainter] is called.
+## 依赖文本方向的形状
 
-When a [ShapeDecoration] is used with a [Container] widget or a [DecoratedBox] widget (which is what [Container] uses), the [TextDirection] specified in the [ImageConfiguration] is obtained from the ambient [Directionality], using [createLocalImageConfiguration].
+某些 [ShapeBorder] 子类对 [TextDirection] 敏感。提供给边框（例如其 [ShapeBorder.paint] 方法）的方向，是通过 [BoxPainter] 的 [BoxPainter.paint] 方法传入的 [ImageConfiguration]（[ImageConfiguration.textDirection]）中指定的方向。调用 [createBoxPainter] 时即可获得该 [BoxPainter]。
 
+当 [ShapeDecoration] 与 [Container] 组件或 [DecoratedBox] 组件（[Container] 内部即使用了它）搭配使用时，[ImageConfiguration] 中指定的 [TextDirection] 是通过 [createLocalImageConfiguration]，从周围环境中的 [Directionality] 获取的。

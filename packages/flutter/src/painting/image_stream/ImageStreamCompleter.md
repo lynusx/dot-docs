@@ -3,24 +3,26 @@ title: ImageStreamCompleter
 slug: ImageStreamCompleter-class
 ---
 
-Base class for those that manage the loading of [dart:ui.Image] objects for [ImageStream]s.
+为 [ImageStream] 管理 [dart:ui.Image] 对象加载过程的基类。
 
-[ImageStreamListener] objects are rarely constructed directly. Generally, an [ImageProvider] subclass will return an [ImageStream] and automatically configure it with the right [ImageStreamCompleter] when possible.
+很少直接构造 [ImageStreamListener] 对象。通常情况下，[ImageProvider] 子类会返回一个 [ImageStream]，并在可能的情况下自动为其配置正确的 [ImageStreamCompleter]。
 
 ## 实例属性
 
 ### debugLabel
-A string identifying the source of the underlying image.
+
+用于标识底层图像来源的字符串。
 
 ### hasListeners
-no setter
-Whether any listeners are currently registered.
 
-Clients should not depend on this value for their behavior, because having one listener's logic change when another listener happens to start or stop listening will lead to extremely hard-to-track bugs. Subclasses might use this information to determine whether to do any work when there are no listeners, however; for example, [MultiFrameImageStreamCompleter] uses it to determine when to iterate through frames of an animated image.
+无设置器
+当前是否有任何已注册的监听器。
 
-Typically this is used by overriding [addListener], checking if [hasListeners] is false before calling `super.addListener()`, and if so, starting whatever work is needed to determine when to notify listeners; and similarly, by overriding [removeListener], checking if [hasListeners] is false after calling `super.removeListener()`, and if so, stopping that same work.
+客户端不应依赖此值来决定自身行为，因为如果一个监听器的逻辑会随着另一个监听器开始或停止监听而变化，将导致极难追踪的 bug。不过，子类可以利用这一信息来判断在没有监听器时是否需要执行某些工作；例如，[MultiFrameImageStreamCompleter] 用它来判断何时该遍历动图的各帧。
 
-The ephemeral error listeners (added through [addEphemeralErrorListener]) will not be taken into consideration in this property.
+典型的用法是重写 [addListener]，在调用 `super.addListener()` 之前检查 [hasListeners] 是否为 false，如果是，则开始执行判断何时通知监听器所需的工作；类似地，重写 [removeListener]，在调用 `super.removeListener()` 之后检查 [hasListeners] 是否为 false，如果是，则停止同样的工作。
+
+临时性错误监听器（通过 [addEphemeralErrorListener] 添加）不会计入此属性。
 
 ## 实例方法
 
@@ -30,21 +32,21 @@ The ephemeral error listeners (added through [addEphemeralErrorListener]) will n
 void addEphemeralErrorListener(ImageErrorListener listener)
 ```
 
-Adds an error listener callback that is called when the first error is reported.
+添加一个错误监听器回调，在首次报告错误时被调用。
 
-The callback will be removed automatically after the first successful image load or the first error - that is why it is called "ephemeral".
+首次成功加载图像或首次出现错误后，该回调会被自动移除——这也是称其为"临时性（ephemeral）"的原因。
 
-If a concrete image is already available, the listener will be discarded synchronously. If an error has been already reported, the listener will be notified synchronously.
+如果具体的图像已经可用，该监听器会被同步丢弃。如果错误已经被报告过，该监听器会被同步通知。
 
-The presence of a listener will affect neither the lifecycle of this object nor what [hasListeners] reports.
+监听器的存在既不会影响此对象的生命周期，也不会影响 [hasListeners] 报告的结果。
 
-It is different from [addListener] in a few points: Firstly, this one only listens to errors, while [addListener] listens to all kinds of events. Secondly, this listener will be automatically removed according to the rules mentioned above, while [addListener] will need manual removal. Thirdly, this listener will not affect how this object is disposed, while any non-removed listener added via [addListener] will forbid this object from disposal.
+它与 [addListener] 有几点不同：首先，此方法只监听错误，而 [addListener] 监听所有类型的事件。其次，此监听器会依照上述规则被自动移除，而 [addListener] 添加的监听器需要手动移除。第三，此监听器不会影响此对象的销毁方式，而通过 [addListener] 添加、且未被移除的监听器会阻止此对象销毁。
 
-When you want to know full information and full control, use [addListener]. When you only want to get notified for an error ephemerally, use this function.
+如果需要了解完整信息并进行完全控制，请使用 [addListener]。如果只想临时获知错误通知，请使用此函数。
 
-See also:
+另请参阅：
 
-- [addListener], which adds a full-featured listener and needs manual removal.
+- [addListener]，用于添加功能完整、需要手动移除的监听器。
 
 ### addListener
 
@@ -52,15 +54,15 @@ See also:
 void addListener(ImageStreamListener listener)
 ```
 
-Adds a listener callback that is called whenever a new concrete [ImageInfo] object is available or an error is reported. If a concrete image is already available, or if an error has been already reported, this object will notify the listener synchronously.
+添加一个监听器回调，每当有新的具体 [ImageInfo] 对象可用或报告了错误时都会调用它。如果具体的图像已经可用，或者错误已经被报告过，此对象将同步通知该监听器。
 
-If the [ImageStreamCompleter] completes multiple images over its lifetime, this listener's [ImageStreamListener.onImage] will fire multiple times.
+如果 [ImageStreamCompleter] 在其生命周期内完成多张图像，此监听器的 [ImageStreamListener.onImage] 将被多次触发。
 
 {@macro flutter.painting.imageStream.addListener}
 
-See also:
+另请参阅：
 
-- [addEphemeralErrorListener], which adds an error listener that is automatically removed after first image load or error.
+- [addEphemeralErrorListener]，用于添加一个在首次加载图像或出错后自动移除的错误监听器。
 
 ### addOnLastListenerRemovedCallback
 
@@ -68,9 +70,9 @@ See also:
 void addOnLastListenerRemovedCallback(VoidCallback callback)
 ```
 
-Adds a callback to call when [removeListener] results in an empty list of listeners and there are no [keepAlive] handles outstanding.
+添加一个回调，当 [removeListener] 导致监听器列表变空、且没有未处理的 [keepAlive] 句柄时调用它。
 
-This callback will never fire if [removeListener] is never called.
+如果从未调用过 [removeListener]，此回调将永远不会触发。
 
 ### debugFillProperties
 
@@ -78,8 +80,8 @@ This callback will never fire if [removeListener] is never called.
 void debugFillProperties(DiagnosticPropertiesBuilder description)
 ```
 
-override
-Accumulates a list of strings describing the object's state. Subclasses should override this to have their information included in [toString].
+重写
+积累一系列描述对象状态的字符串。子类应重写此方法，以便将其信息包含在 [toString] 中。
 
 ### keepAlive
 
@@ -87,9 +89,9 @@ Accumulates a list of strings describing the object's state. Subclasses should o
 ImageStreamCompleterHandle keepAlive()
 ```
 
-Creates an [ImageStreamCompleterHandle] that will prevent this stream from being disposed at least until the handle is disposed.
+创建一个 [ImageStreamCompleterHandle]，它至少会在自身被销毁之前阻止此流被销毁。
 
-Such handles are useful when an image cache needs to keep a completer alive but does not itself have a listener subscribed, or when a widget that displays an image needs to temporarily unsubscribe from the completer but may re-subscribe in the future, for example when the [TickerMode] changes.
+当图像缓存需要保持某个 completer 存活、但自身并未订阅监听器时，或者当显示图像的组件需要临时取消订阅 completer、但未来可能重新订阅时（例如 [TickerMode] 发生变化时），这类句柄会很有用。
 
 ### maybeDispose
 
@@ -97,9 +99,9 @@ Such handles are useful when an image cache needs to keep a completer alive but 
 void maybeDispose()
 ```
 
-Disposes this [ImageStreamCompleter] unless:
+销毁此 [ImageStreamCompleter]，除非满足以下任一条件：
 
-1. It is already disposed 2. It has listeners. 3. It has active "keep alive" handles.
+1. 它已经被销毁。2. 它拥有监听器。3. 它拥有活跃的"保活"句柄。
 
 ### onDisposed
 
@@ -107,9 +109,9 @@ Disposes this [ImageStreamCompleter] unless:
 void onDisposed()
 ```
 
-Called when this [ImageStreamCompleter] has actually been disposed.
+在此 [ImageStreamCompleter] 真正被销毁时调用。
 
-Subclasses should override this if they need to clean up resources when they are disposed.
+如果子类在销毁时需要清理资源，应重写此方法。
 
 ### removeListener
 
@@ -117,11 +119,11 @@ Subclasses should override this if they need to clean up resources when they are
 void removeListener(ImageStreamListener listener)
 ```
 
-Stops the specified [listener] from receiving image stream events.
+阻止指定的 [listener] 继续接收图像流事件。
 
-If [listener] has been added multiple times, this removes the _first_ instance of the listener.
+如果 [listener] 被添加过多次，此方法只会移除该监听器的*第一个*实例。
 
-Once all listeners have been removed and all [keepAlive] handles have been disposed, this image stream is no longer usable.
+一旦所有监听器都被移除、且所有 [keepAlive] 句柄都已销毁，此图像流将不再可用。
 
 ### removeOnLastListenerRemovedCallback
 
@@ -129,7 +131,7 @@ Once all listeners have been removed and all [keepAlive] handles have been dispo
 void removeOnLastListenerRemovedCallback(VoidCallback callback)
 ```
 
-Removes a callback previously supplied to [addOnLastListenerRemovedCallback].
+移除此前通过 [addOnLastListenerRemovedCallback] 提供的回调。
 
 ### reportError
 
@@ -143,19 +145,19 @@ void reportError({
 })
 ```
 
-Calls all the registered error listeners to notify them of an error that occurred while resolving the image.
+调用所有已注册的错误监听器，通知它们在解析图像过程中发生的错误。
 
-If no error listeners (listeners with an [ImageStreamListener.onError] specified) are attached, or if the handlers all rethrow the exception verbatim (with `throw exception`), a [FlutterError] will be reported using [FlutterError.reportError]. This report is suppressed if [ImageStreamListener] whose [ImageStreamListener.reportErrors] is false has ever been registered on this completer.
+如果没有附加任何错误监听器（即指定了 [ImageStreamListener.onError] 的监听器），或者所有处理器都原样重新抛出该异常（使用 `throw exception`），系统将使用 [FlutterError.reportError] 报告一个 [FlutterError]。如果此 completer 上曾注册过 [ImageStreamListener.reportErrors] 为 false 的 [ImageStreamListener]，则会抑制这条报告。
 
-The `context` should be a string describing where the error was caught, in a form that will make sense in English when following the word "thrown", as in "thrown while obtaining the image from the network" (for the context "while obtaining the image from the network").
+`context` 应为描述错误捕获位置的字符串，其形式应能在跟在"thrown"一词之后时读起来通顺，例如"thrown while obtaining the image from the network"（对应上下文"while obtaining the image from the network"）。
 
-The `exception` is the error being reported; the `stack` is the [StackTrace] associated with the exception.
+`exception` 是被报告的错误；`stack` 是与该异常关联的 [StackTrace]。
 
-The `informationCollector` is a callback (of type [InformationCollector]) that is called when the exception is used by [FlutterError.reportError]. It is used to obtain further details to include in the logs, which may be expensive to collect, and thus should only be collected if the error is to be logged in the first place.
+`informationCollector` 是一个回调（类型为 [InformationCollector]），在 [FlutterError.reportError] 使用该异常时被调用。它用于获取要包含在日志中的更多细节，由于这些细节的收集可能开销较大，因此只应在确实要记录该错误时才收集。
 
-The `silent` argument causes the exception to not be reported to the logs in release builds, if passed to [FlutterError.reportError]. (It is still sent to error handlers.) It should be set to true if the error is one that is expected to be encountered in release builds, for example network errors. That way, logs on end-user devices will not have spurious messages, but errors during development will still be reported.
+如果传给 [FlutterError.reportError]，`silent` 参数会使该异常在发布版本中不被记录到日志中（它仍会被发送给错误处理器）。如果某个错误是发布版本中预期会遇到的（例如网络错误），就应将其设为 true。这样一来，终端用户设备上的日志就不会出现无关紧要的消息，而开发过程中的错误依然会被报告。
 
-See [FlutterErrorDetails] for further details on these values.
+有关这些值的更多细节，请参阅 [FlutterErrorDetails]。
 
 ### reportImageChunkEvent
 
@@ -163,7 +165,7 @@ See [FlutterErrorDetails] for further details on these values.
 void reportImageChunkEvent(ImageChunkEvent event)
 ```
 
-Calls all the registered [ImageChunkListener]s (listeners with an [ImageStreamListener.onChunk] specified) to notify them of a new [ImageChunkEvent].
+调用所有已注册的 [ImageChunkListener]（即指定了 [ImageStreamListener.onChunk] 的监听器），通知它们出现了一个新的 [ImageChunkEvent]。
 
 ### setImage
 
@@ -171,5 +173,4 @@ Calls all the registered [ImageChunkListener]s (listeners with an [ImageStreamLi
 void setImage(ImageInfo image)
 ```
 
-Calls all the registered listeners to notify them of a new image.
-
+调用所有已注册的监听器，通知它们有新的图像可用。

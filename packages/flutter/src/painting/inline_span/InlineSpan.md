@@ -3,15 +3,15 @@ title: InlineSpan
 slug: InlineSpan-class
 ---
 
-An immutable span of inline content which forms part of a paragraph.
+构成段落一部分的一段不可变行内内容。
 
-- The subclass [TextSpan] specifies text and may contain child [InlineSpan]s.
-- The subclass [PlaceholderSpan] represents a placeholder that may be filled with non-text content. [PlaceholderSpan] itself defines a [PlaceholderAlignment] and a [TextBaseline]. To be useful, [PlaceholderSpan] must be extended to define content. An instance of this is the [WidgetSpan] class in the widgets library.
-- The subclass [WidgetSpan] specifies embedded inline widgets.
+- 子类 [TextSpan] 指定文本内容，且可以包含子 [InlineSpan]。
+- 子类 [PlaceholderSpan] 表示一个可用非文本内容填充的占位符。[PlaceholderSpan] 本身定义了 [PlaceholderAlignment] 和 [TextBaseline]。要发挥实际作用，必须对 [PlaceholderSpan] 进行扩展以定义具体内容。widgets 库中的 [WidgetSpan] 类就是这样一个实例。
+- 子类 [WidgetSpan] 指定内嵌的行内组件。
 
 {@tool snippet}
 
-This example shows a tree of [InlineSpan]s that make a query asking for a name with a [TextField] embedded inline.
+以下示例展示了一棵 [InlineSpan] 树，用于构造一个内嵌 [TextField] 的姓名查询提示。
 
 ```dart
 Text.rich(
@@ -34,13 +34,14 @@ Text.rich(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Text], a widget for showing uniformly-styled text.
-- [RichText], a widget for finer control of text rendering.
-- [TextPainter], a class for painting [InlineSpan] objects on a [Canvas].
+- [Text]，用于显示样式统一的文本的组件。
+- [RichText]，用于更精细地控制文本渲染的组件。
+- [TextPainter]，用于在 [Canvas] 上绘制 [InlineSpan] 对象的类。
 
 ## 构造函数
 
@@ -50,14 +51,15 @@ See also:
 const InlineSpan({TextStyle? style})
 ```
 
-Creates an [InlineSpan] with the given values.
+用给定的值创建一个 [InlineSpan]。
 
 ## 实例属性
 
 ### style
-The [TextStyle] to apply to this span.
 
-The [style] is also applied to any child spans when this is an instance of [TextSpan].
+应用于此 span 的 [TextStyle]。
+
+当此对象是 [TextSpan] 的实例时，[style] 也会应用于所有子 span。
 
 ## 实例方法
 
@@ -71,13 +73,13 @@ void build(
 })
 ```
 
-Apply the properties of this object to the given [ParagraphBuilder], from which a [Paragraph] can be obtained.
+将此对象的属性应用到给定的 [ParagraphBuilder] 上，可从中获取一个 [Paragraph]。
 
-The `textScaler` parameter specifies a [TextScaler] that the text and placeholders will be scaled by. The scaling is performed before layout, so the text will be laid out with the scaled glyphs and placeholders.
+`textScaler` 参数指定一个 [TextScaler]，文本和占位符将按其缩放。缩放在布局之前进行，因此文本将使用缩放后的字形和占位符进行布局。
 
-The `dimensions` parameter specifies the sizes of the placeholders. Each [PlaceholderSpan] must be paired with a [PlaceholderDimensions] in the same order as defined in the [InlineSpan] tree.
+`dimensions` 参数指定各占位符的尺寸。每个 [PlaceholderSpan] 都必须与一个 [PlaceholderDimensions] 配对，顺序与 [InlineSpan] 树中定义的顺序一致。
 
-[Paragraph] objects can be drawn on [Canvas] objects.
+[Paragraph] 对象可以绘制在 [Canvas] 对象上。
 
 ### codeUnitAt
 
@@ -85,11 +87,11 @@ The `dimensions` parameter specifies the sizes of the placeholders. Each [Placeh
 int? codeUnitAt(int index)
 ```
 
-Returns the UTF-16 code unit at the given `index` in the flattened string.
+返回展平后的字符串中给定 `index` 处的 UTF-16 码元。
 
-This only accounts for the [TextSpan.text] values and ignores [PlaceholderSpan]s.
+此方法只考虑 [TextSpan.text] 的值，忽略 [PlaceholderSpan]。
 
-Returns null if the `index` is out of bounds.
+如果 `index` 超出范围，则返回 null。
 
 ### codeUnitAtVisitor
 
@@ -97,11 +99,11 @@ Returns null if the `index` is out of bounds.
 int? codeUnitAtVisitor(int index, Accumulator offset)
 ```
 
-Performs the check at each [InlineSpan] for if the `index` falls within the range of the span and returns the corresponding code unit. Returns null otherwise.
+对每个 [InlineSpan] 执行检查，判断 `index` 是否落在该 span 的范围内，如果是则返回对应的码元，否则返回 null。
 
-The `offset` parameter tracks the current index offset in the text buffer formed if the contents of the [InlineSpan] tree were concatenated together starting from the root [InlineSpan].
+`offset` 参数用于追踪：若将 [InlineSpan] 树从根 [InlineSpan] 开始拼接后的文本缓冲区，当前的索引偏移量。
 
-This method should not be directly called. Use [codeUnitAt] instead.
+不应直接调用此方法，请改用 [codeUnitAt]。
 
 ### compareTo
 
@@ -109,13 +111,13 @@ This method should not be directly called. Use [codeUnitAt] instead.
 RenderComparison compareTo(InlineSpan other)
 ```
 
-Describe the difference between this span and another, in terms of how much damage it will make to the rendering. The comparison is deep.
+从会给渲染造成多大程度影响的角度，描述此 span 与另一个 span 之间的差异。此比较是深度比较。
 
-Comparing [InlineSpan] objects of different types, for example, comparing a [TextSpan] to a [WidgetSpan], always results in [RenderComparison.layout].
+比较不同类型的 [InlineSpan] 对象（例如将 [TextSpan] 与 [WidgetSpan] 比较）时，结果始终为 [RenderComparison.layout]。
 
-See also:
+另请参阅：
 
-- [TextStyle.compareTo], which does the same thing for [TextStyle]s.
+- [TextStyle.compareTo]，对 [TextStyle] 执行相同的操作。
 
 ### computeSemanticsInformation
 
@@ -125,11 +127,11 @@ void computeSemanticsInformation(
 )
 ```
 
-Walks the [InlineSpan] tree and accumulates a list of [InlineSpanSemanticsInformation] objects.
+遍历 [InlineSpan] 树，累积一份 [InlineSpanSemanticsInformation] 对象列表。
 
-This method should not be directly called. Use [getSemanticsInformation] instead.
+不应直接调用此方法，请改用 [getSemanticsInformation]。
 
-[PlaceholderSpan]s in the tree will be represented with a [InlineSpanSemanticsInformation.placeholder] value.
+树中的 [PlaceholderSpan] 将用一个 [InlineSpanSemanticsInformation.placeholder] 值表示。
 
 ### computeToPlainText
 
@@ -141,15 +143,15 @@ void computeToPlainText(
 })
 ```
 
-Walks the [InlineSpan] tree and writes the plain text representation to `buffer`.
+遍历 [InlineSpan] 树，将其纯文本表示形式写入 `buffer`。
 
-This method should not be directly called. Use [toPlainText] instead.
+不应直接调用此方法，请改用 [toPlainText]。
 
-Styles are not honored in this process. If `includeSemanticsLabels` is true, then the text returned will include the [TextSpan.semanticsLabel]s instead of the text contents for [TextSpan]s.
+此过程不考虑样式。如果 `includeSemanticsLabels` 为 true，返回的文本将用 [TextSpan.semanticsLabel] 替代 [TextSpan] 的文本内容。
 
-When `includePlaceholders` is true, [PlaceholderSpan]s in the tree will be represented as a 0xFFFC 'object replacement character'.
+当 `includePlaceholders` 为 true 时，树中的 [PlaceholderSpan] 将用 0xFFFC「对象替换字符」表示。
 
-The plain-text representation of this [InlineSpan] is written into the `buffer`. This method will then recursively call [computeToPlainText] on its children [InlineSpan]s if available.
+此 [InlineSpan] 的纯文本表示形式会被写入 `buffer`。此方法随后会对其子 [InlineSpan]（如果存在）递归调用 [computeToPlainText]。
 
 ### debugAssertIsValid
 
@@ -157,9 +159,9 @@ The plain-text representation of this [InlineSpan] is written into the `buffer`.
 bool debugAssertIsValid()
 ```
 
-In debug mode, throws an exception if the object is not in a valid configuration. Otherwise, returns true.
+在调试模式下，如果该对象的配置无效，则抛出异常；否则返回 true。
 
-This is intended to be used as follows:
+其预期用法如下：
 
 ```dart
 assert(myInlineSpan.debugAssertIsValid());
@@ -171,9 +173,9 @@ assert(myInlineSpan.debugAssertIsValid());
 List<InlineSpanSemanticsInformation> getSemanticsInformation()
 ```
 
-Flattens the [InlineSpan] tree to a list of [InlineSpanSemanticsInformation] objects.
+将 [InlineSpan] 树展平为一份 [InlineSpanSemanticsInformation] 对象列表。
 
-[PlaceholderSpan]s in the tree will be represented with a [InlineSpanSemanticsInformation.placeholder] value.
+树中的 [PlaceholderSpan] 将用一个 [InlineSpanSemanticsInformation.placeholder] 值表示。
 
 ### getSpanForPosition
 
@@ -181,7 +183,7 @@ Flattens the [InlineSpan] tree to a list of [InlineSpanSemanticsInformation] obj
 InlineSpan? getSpanForPosition(TextPosition position)
 ```
 
-Returns the [InlineSpan] that contains the given position in the text.
+返回文本中包含给定位置的 [InlineSpan]。
 
 ### getSpanForPositionVisitor
 
@@ -192,11 +194,11 @@ InlineSpan? getSpanForPositionVisitor(
 )
 ```
 
-Performs the check at each [InlineSpan] for if the `position` falls within the range of the span and returns the span if it does.
+对每个 [InlineSpan] 执行检查，判断 `position` 是否落在该 span 的范围内，如果是则返回该 span。
 
-The `offset` parameter tracks the current index offset in the text buffer formed if the contents of the [InlineSpan] tree were concatenated together starting from the root [InlineSpan].
+`offset` 参数用于追踪：若将 [InlineSpan] 树从根 [InlineSpan] 开始拼接后的文本缓冲区，当前的索引偏移量。
 
-This method should not be directly called. Use [getSpanForPosition] instead.
+不应直接调用此方法，请改用 [getSpanForPosition]。
 
 ### toPlainText
 
@@ -207,11 +209,11 @@ String toPlainText({
 })
 ```
 
-Flattens the [InlineSpan] tree into a single string.
+将 [InlineSpan] 树展平为单个字符串。
 
-Styles are not honored in this process. If `includeSemanticsLabels` is true, then the text returned will include the [TextSpan.semanticsLabel]s instead of the text contents for [TextSpan]s.
+此过程不考虑样式。如果 `includeSemanticsLabels` 为 true，返回的文本将用 [TextSpan.semanticsLabel] 替代 [TextSpan] 的文本内容。
 
-When `includePlaceholders` is true, [PlaceholderSpan]s in the tree will be represented as a 0xFFFC 'object replacement character'.
+当 `includePlaceholders` 为 true 时，树中的 [PlaceholderSpan] 将用 0xFFFC「对象替换字符」表示。
 
 ### visitChildren
 
@@ -219,13 +221,13 @@ When `includePlaceholders` is true, [PlaceholderSpan]s in the tree will be repre
 bool visitChildren(InlineSpanVisitor visitor)
 ```
 
-Walks this [InlineSpan] and any descendants in pre-order and calls `visitor` for each span that has content.
+按前序遍历此 [InlineSpan] 及其所有后代，对每个具有内容的 span 调用 `visitor`。
 
-When `visitor` returns true, the walk will continue. When `visitor` returns false, then the walk will end.
+当 `visitor` 返回 true 时，遍历将继续；当 `visitor` 返回 false 时，遍历将结束。
 
-See also:
+另请参阅：
 
-- [visitDirectChildren], which preforms `build`-order traversal on the immediate children of this [InlineSpan], regardless of whether they have content.
+- [visitDirectChildren]，它按 `build` 顺序遍历此 [InlineSpan] 的直接子节点，无论这些子节点是否有内容。
 
 ### visitDirectChildren
 
@@ -233,13 +235,12 @@ See also:
 bool visitDirectChildren(InlineSpanVisitor visitor)
 ```
 
-Calls `visitor` for each immediate child of this [InlineSpan].
+对此 [InlineSpan] 的每个直接子节点调用 `visitor`。
 
-The immediate children are visited in the same order they are added to a [ui.ParagraphBuilder] in the [build] method, which is also the logical order of the child [InlineSpan]s in the text.
+访问直接子节点的顺序，与它们在 [build] 方法中被添加到 [ui.ParagraphBuilder] 的顺序相同，这也是这些子 [InlineSpan] 在文本中的逻辑顺序。
 
-The traversal stops when all immediate children are visited, or when the `visitor` callback returns `false` on an immediate child. This method itself returns a `bool` indicating whether the visitor callback returned `true` on all immediate children.
+遍历会在访问完所有直接子节点后停止，或在 `visitor` 回调对某个直接子节点返回 `false` 时停止。此方法本身会返回一个 `bool`，表示 `visitor` 回调是否对所有直接子节点都返回了 `true`。
 
-See also:
+另请参阅：
 
-- [visitChildren], which performs preorder traversal on this [InlineSpan] if it has content, and all its descendants with content.
-
+- [visitChildren]，如果此 [InlineSpan] 有内容，会对其及其所有有内容的后代执行前序遍历。

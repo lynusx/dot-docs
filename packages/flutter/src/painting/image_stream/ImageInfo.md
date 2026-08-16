@@ -3,20 +3,20 @@ title: ImageInfo
 slug: ImageInfo-class
 ---
 
-A [dart:ui.Image] object with its corresponding scale.
+一个 [dart:ui.Image] 对象及其对应的缩放比例。
 
-ImageInfo objects are used by [ImageStream] objects to represent the actual data of the image once it has been obtained.
+一旦图像数据获取完成，[ImageStream] 对象会使用 ImageInfo 对象来表示该图像的实际数据。
 
-The disposing contract for [ImageInfo] (as well as for [ui.Image]) is different from traditional one, where an object should dispose a member if the object created the member. Instead, the disposal contract is as follows:
+[ImageInfo]（以及 [ui.Image]）的销毁约定不同于传统方式——传统方式中，对象应销毁自己创建的成员。此处的销毁约定如下：
 
-- [ImageInfo] disposes [image], even if it is received as a constructor argument.
-- [ImageInfo] is expected to be disposed not by the object, that created it, but by the object that owns reference to it.
-- It is expected that only one object owns reference to [ImageInfo] object.
+- [ImageInfo] 会销毁 [image]，即便它是作为构造函数参数接收的。
+- [ImageInfo] 预期由持有其引用的对象销毁，而不是由创建它的对象销毁。
+- 预期同一时刻只有一个对象持有 [ImageInfo] 对象的引用。
 
-Safety tips:
+安全提示：
 
-- To share the [ImageInfo] or [ui.Image] between objects, use the [clone] method, which will not clone the entire underlying image, but only reference to it and information about it.
-- After passing a [ui.Image] or [ImageInfo] reference to another object, release the reference.
+- 若要在多个对象之间共享 [ImageInfo] 或 [ui.Image]，请使用 [clone] 方法，该方法不会克隆整个底层图像，而只克隆对图像的引用及相关信息。
+- 将 [ui.Image] 或 [ImageInfo] 引用传递给另一个对象后，应释放该引用。
 
 ## 构造函数
 
@@ -26,34 +26,38 @@ Safety tips:
 ImageInfo({required ui.Image image, double scale = 1.0, String? debugLabel})
 ```
 
-Creates an [ImageInfo] object for the given [image] and [scale].
+根据给定的 [image] 和 [scale] 创建一个 [ImageInfo] 对象。
 
-The [debugLabel] may be used to identify the source of this image.
+[debugLabel] 可用于标识该图像的来源。
 
-See details for disposing contract in the class description.
+有关销毁约定的详细信息，请参阅类说明。
 
 ## 实例属性
 
 ### debugLabel
-A string used for debugging purposes to identify the source of this image.
+
+用于调试目的的字符串，用于标识该图像的来源。
 
 ### image
-The raw image pixels.
 
-This is the object to pass to the [Canvas.drawImage], [Canvas.drawImageRect], or [Canvas.drawImageNine] methods when painting the image.
+原始图像像素。
+
+在绘制该图像时，这是应传给 [Canvas.drawImage]、[Canvas.drawImageRect] 或 [Canvas.drawImageNine] 方法的对象。
 
 ### scale
-The linear scale factor for drawing this image at its intended size.
 
-The scale factor applies to the width and the height.
+以图像预期尺寸绘制时使用的线性缩放系数。
+
+该缩放系数同时应用于宽度和高度。
 
 {@template flutter.painting.imageInfo.scale}
-For example, if this is 2.0, it means that there are four image pixels for every one logical pixel, and the image's actual width and height (as given by the [dart:ui.Image.width] and [dart:ui.Image.height] properties) are double the height and width that should be used when painting the image (e.g. in the arguments given to [Canvas.drawImage]).
+例如，如果该值为 2.0，意味着每一个逻辑像素对应四个图像像素，且该图像的实际宽度和高度（由 [dart:ui.Image.width] 和 [dart:ui.Image.height] 属性给出）是绘制该图像时应使用的高度和宽度（例如传给 [Canvas.drawImage] 的参数）的两倍。
 {@endtemplate}
 
 ### sizeBytes
-no setter
-The size of raw image pixels in bytes.
+
+无设置器
+原始图像像素占用的字节大小。
 
 ## 实例方法
 
@@ -63,15 +67,15 @@ The size of raw image pixels in bytes.
 ImageInfo clone()
 ```
 
-Creates an [ImageInfo] with a cloned [image].
+创建一个 [ImageInfo]，其中的 [image] 是克隆得到的。
 
-This method must be used in cases where a client holding an [ImageInfo] needs to share the image info object with another client and will still need to access the underlying image data at some later point, e.g. to share it again with another client.
+当持有 [ImageInfo] 的客户端需要与另一个客户端共享该图像信息对象、且后续仍需访问底层图像数据（例如再次与另一个客户端共享）时，必须使用此方法。
 
-See details for disposing contract in the class description.
+有关销毁约定的详细信息，请参阅类说明。
 
-See also:
+另请参阅：
 
-- [ui.Image.clone], which describes how and why to clone images.
+- [ui.Image.clone]，其中描述了克隆图像的方式和原因。
 
 ### dispose
 
@@ -79,9 +83,9 @@ See also:
 void dispose()
 ```
 
-Disposes of this object.
+销毁此对象。
 
-Once this method has been called, the object should not be used anymore, and no clones of it or the image it contains can be made.
+调用此方法后，不应再使用该对象，也无法再对其本身或其所包含的图像进行克隆。
 
 ### isCloneOf
 
@@ -89,36 +93,36 @@ Once this method has been called, the object should not be used anymore, and no 
 bool isCloneOf(ImageInfo other)
 ```
 
-Whether this [ImageInfo] is a [clone] of the `other`.
+此 [ImageInfo] 是否为 `other` 的 [clone]。
 
-This method is a convenience wrapper for [ui.Image.isCloneOf], and is useful for clients that are trying to determine whether new layout or painting logic is required when receiving a new image reference.
+此方法是对 [ui.Image.isCloneOf] 的便捷封装，适用于客户端在接收到新的图像引用时判断是否需要执行新的布局或绘制逻辑。
 
 {@tool snippet}
 
-The following sample shows how to appropriately check whether the [ImageInfo] reference refers to new image data or not (in this case in a setter).
+以下示例展示了如何正确检查 [ImageInfo] 引用指向的是否为新的图像数据（此例中在一个设置器里进行检查）。
 
 ```dart
 ImageInfo? get imageInfo => _imageInfo;
 ImageInfo? _imageInfo;
 set imageInfo (ImageInfo? value) {
-  // If the image reference is exactly the same, do nothing.
+  // 如果图像引用完全相同，则什么都不做。
   if (value == _imageInfo) {
     return;
   }
-  // If it is a clone of the current reference, we must dispose of it and
-  // can do so immediately. Since the underlying image has not changed,
-  // We don't have any additional work to do here.
+  // 如果它是当前引用的克隆，我们必须释放它，
+  // 并且可以立即执行。由于底层图像并未改变，
+  // 这里不需要再做其他额外的工作。
   if (value != null && _imageInfo != null && value.isCloneOf(_imageInfo!)) {
     value.dispose();
     return;
   }
-  // It is a new image. Dispose of the old one and take a reference
-  // to the new one.
+  // 这是一个新的图像。释放旧的图像，
+  // 并保留对新图像的引用。
   _imageInfo?.dispose();
   _imageInfo = value;
-  // Perform work to determine size, paint the image, etc.
+  // 执行确定尺寸、绘制图像等工作。
   // ...
 }
 ```
-{@end-tool}
 
+{@end-tool}

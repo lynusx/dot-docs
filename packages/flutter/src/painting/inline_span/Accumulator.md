@@ -3,7 +3,7 @@ title: Accumulator
 slug: Accumulator-class
 ---
 
-Mutable wrapper of an integer that can be passed by reference to track a value across a recursive stack.
+对整数的一个可变包装，可通过引用传递，用于在递归调用栈中追踪一个值。
 
 ## 构造函数
 
@@ -13,13 +13,14 @@ Mutable wrapper of an integer that can be passed by reference to track a value a
 Accumulator([int _value = 0])
 ```
 
-[Accumulator] may be initialized with a specified value, otherwise, it will initialize to zero.
+[Accumulator] 可用指定的值初始化，否则将初始化为零。
 
 ## 实例属性
 
 ### value
-no setter
-The integer stored in this [Accumulator].
+
+无设置器
+存储在此 [Accumulator] 中的整数。
 
 ## 实例方法
 
@@ -29,5 +30,4 @@ The integer stored in this [Accumulator].
 void increment(int addend)
 ```
 
-Increases the [value] by the `addend`.
-
+将 [value] 增加 `addend`。

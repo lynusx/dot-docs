@@ -3,12 +3,12 @@ title: ImageConfiguration
 slug: ImageConfiguration-class
 ---
 
-Configuration information passed to the [ImageProvider.resolve] method to select a specific image.
+传递给 [ImageProvider.resolve] 方法、用于选择特定图片的配置信息。
 
-See also:
+另请参阅：
 
-- [createLocalImageConfiguration], which creates an [ImageConfiguration] based on ambient configuration in a [Widget] environment.
-- [ImageProvider], which uses [ImageConfiguration] objects to determine which image to obtain.
+- [createLocalImageConfiguration]，基于 [Widget] 环境中的环境配置创建 [ImageConfiguration]。
+- [ImageProvider]，使用 [ImageConfiguration] 对象确定要获取哪张图片。
 
 ## 构造函数
 
@@ -25,36 +25,43 @@ const ImageConfiguration({
 })
 ```
 
-Creates an object holding the configuration information for an [ImageProvider].
+创建一个对象，用于持有 [ImageProvider] 的配置信息。
 
-All the arguments are optional. Configuration information is merely advisory and best-effort.
+所有参数均为可选。配置信息仅供参考，尽力而为。
 
 ## 静态属性
 
 ### empty
-An image configuration that provides no additional information.
 
-Useful when resolving an [ImageProvider] without any context.
+不提供任何额外信息的图片配置。
+
+在没有任何上下文的情况下解析 [ImageProvider] 时很有用。
 
 ## 实例属性
 
 ### bundle
-The preferred [AssetBundle] to use if the [ImageProvider] needs one and does not have one already selected.
+
+当 [ImageProvider] 需要 [AssetBundle] 但尚未选定时，优先使用的 [AssetBundle]。
 
 ### devicePixelRatio
-The device pixel ratio where the image will be shown.
+
+图片显示位置的设备像素比。
 
 ### locale
-The language and region for which to select the image.
+
+用于选择图片的语言和地区。
 
 ### platform
-The [TargetPlatform] for which assets should be used. This allows images to be specified in a platform-neutral fashion yet use different assets on different platforms, to match local conventions e.g. for color matching or shadows.
+
+应使用资源的目标 [TargetPlatform]。这使得图片可以按照与平台无关的方式指定，同时又能在不同平台上使用不同的资源，以匹配当地惯例（例如配色或阴影）。
 
 ### size
-The size at which the image will be rendered.
+
+图片渲染时的尺寸。
 
 ### textDirection
-The reading direction of the language for which to select the image.
+
+用于选择图片的语言的阅读方向。
 
 ## 实例方法
 
@@ -71,7 +78,7 @@ ImageConfiguration copyWith({
 })
 ```
 
-Creates an object holding the configuration information for an [ImageProvider].
+创建一个对象，用于持有 [ImageProvider] 的配置信息。
 
-All the arguments are optional. Configuration information is merely advisory and best-effort.
-
+所有参数均为可选。配置信息仅供参考，尽力而为。
+</content>

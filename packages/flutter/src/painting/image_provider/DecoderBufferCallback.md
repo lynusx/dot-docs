@@ -17,11 +17,11 @@ typedef DecoderBufferCallback =
     })
 ```
 
-Performs the decode process for use in [ImageProvider.loadBuffer].
+执行解码过程，供 [ImageProvider.loadBuffer] 使用。
 
-This callback allows decoupling of the `cacheWidth`, `cacheHeight`, and `allowUpscaling` parameters from implementations of [ImageProvider] that do not expose them.
+此回调用于将 `cacheWidth`、`cacheHeight` 和 `allowUpscaling` 参数与未公开这些参数的 [ImageProvider] 实现解耦。
 
-See also:
+另请参阅：
 
-- [ResizeImage], which uses this to override the `cacheWidth`, `cacheHeight`, and `allowUpscaling` parameters.
-
+- [ResizeImage]，使用此回调覆盖 `cacheWidth`、`cacheHeight` 和 `allowUpscaling` 参数。
+</content>

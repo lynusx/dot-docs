@@ -3,13 +3,13 @@ title: ExactAssetImage
 slug: ExactAssetImage-class
 ---
 
-Fetches an image from an [AssetBundle], associating it with the given scale.
+从 [AssetBundle] 获取图片，并将其与给定的缩放比例关联。
 
-This implementation requires an explicit final [assetName] and [scale] on construction, and ignores the device pixel ratio and size in the configuration passed into [resolve]. For a resolution-aware variant that uses the configuration to pick an appropriate image based on the device pixel ratio and size, see [AssetImage].
+此实现要求在构造时显式指定 final 的 [assetName] 和 [scale]，并忽略传入 [resolve] 的配置中的设备像素比和尺寸信息。如需一个能感知分辨率、根据配置中的设备像素比和尺寸自动选择合适图片的变体，请参阅 [AssetImage]。
 
-## Fetching assets
+## 获取资源
 
-When fetching an image provided by the app itself, use the [assetName] argument to name the asset to choose. For instance, consider a directory `icons` with an image `heart.png`. First, the `pubspec.yaml` of the project should specify its assets in the `flutter` section:
+获取应用自身提供的图片时，使用 [assetName] 参数指定要选择的资源名称。例如，假设有一个 `icons` 目录，其中包含图片 `heart.png`。首先，项目的 `pubspec.yaml` 需要在 `flutter` 部分声明该资源：
 
 ```yaml
 flutter:
@@ -17,44 +17,48 @@ flutter:
     - icons/heart.png
 ```
 
-Then, to fetch the image and associate it with scale `1.5`, use:
+然后，若要获取该图片并将其与缩放比例 `1.5` 关联，可使用：
 
 {@tool snippet}
+
 ```dart
 const ExactAssetImage('icons/heart.png', scale: 1.5)
 ```
+
 {@end-tool}
 
-## Assets in packages
+## 包中的资源
 
-To fetch an asset from a package, the [package] argument must be provided. For instance, suppose the structure above is inside a package called `my_icons`. Then to fetch the image, use:
+要从某个包中获取资源，必须提供 [package] 参数。例如，假设上述目录结构位于名为 `my_icons` 的包中，则获取该图片的方式为：
 
 {@tool snippet}
+
 ```dart
 const ExactAssetImage('icons/heart.png', scale: 1.5, package: 'my_icons')
 ```
+
 {@end-tool}
 
-Assets used by the package itself should also be fetched using the [package] argument as above.
+包本身使用的资源同样应按上述方式，使用 [package] 参数来获取。
 
-If the desired asset is specified in the `pubspec.yaml` of the package, it is bundled automatically with the app. In particular, assets used by the package itself must be specified in its `pubspec.yaml`.
+如果目标资源已在包的 `pubspec.yaml` 中声明，它会自动随应用一起打包。特别是，包自身使用的资源必须在其 `pubspec.yaml` 中声明。
 
-A package can also choose to have assets in its 'lib/' folder that are not specified in its `pubspec.yaml`. In this case for those images to be bundled, the app has to specify which ones to include. For instance a package named `fancy_backgrounds` could have:
+包也可以选择将资源放在其 `lib/` 文件夹中，而不在 `pubspec.yaml` 中声明。在这种情况下，若要打包这些图片，应用必须指明需要包含哪些资源。例如，一个名为 `fancy_backgrounds` 的包可能包含：
 
 lib/backgrounds/background1.png lib/backgrounds/background2.png lib/backgrounds/background3.png
 
-To include, say the first image, the `pubspec.yaml` of the app should specify it in the `assets` section:
+例如，若要包含第一张图片，应用的 `pubspec.yaml` 应在 `assets` 部分声明它：
 
 ```yaml
-  assets:
-    - packages/fancy_backgrounds/backgrounds/background1.png
+assets:
+  - packages/fancy_backgrounds/backgrounds/background1.png
 ```
 
-The `lib/` is implied, so it should not be included in the asset path.
+`lib/` 是隐含的，因此不应包含在资源路径中。
 
-See also:
+另请参阅：
 
-- [Image.asset] for a shorthand of an [Image] widget backed by [ExactAssetImage] when using a scale.
+- [Image.asset]，是使用指定缩放比例时、由 [ExactAssetImage] 支持的 [Image] 组件的简写形式。
 
 ## 构造函数
 
@@ -69,31 +73,36 @@ const ExactAssetImage(
 })
 ```
 
-Creates an object that fetches the given image from an asset bundle.
+创建一个对象，用于从资源包中获取给定图片。
 
-The [scale] argument defaults to 1. The [bundle] argument may be null, in which case the bundle provided in the [ImageConfiguration] passed to the [resolve] call will be used instead.
+[scale] 参数默认为 1。[bundle] 参数可以为 null，此时将改用传入 [resolve] 调用的 [ImageConfiguration] 中提供的 bundle。
 
-The [package] argument must be non-null when fetching an asset that is included in a package. See the documentation for the [ExactAssetImage] class itself for details.
+获取包含在某个包中的资源时，[package] 参数必须非空。详情请参阅 [ExactAssetImage] 类本身的文档。
 
 ## 实例属性
 
 ### assetName
-The name of the asset.
+
+资源的名称。
 
 ### bundle
-The bundle from which the image will be obtained.
 
-If the provided [bundle] is null, the bundle provided in the [ImageConfiguration] passed to the [resolve] call will be used instead. If that is also null, the [rootBundle] is used.
+获取该图片所使用的 bundle。
 
-The image is obtained by calling [AssetBundle.load] on the given [bundle] using the key given by [keyName].
+如果提供的 [bundle] 为 null，将改用传入 [resolve] 调用的 [ImageConfiguration] 中提供的 bundle。如果该值也为 null，则使用 [rootBundle]。
+
+该图片通过调用给定 [bundle] 的 [AssetBundle.load] 方法获取，使用的键由 [keyName] 指定。
 
 ### keyName
+
 no setter
-The key to use to obtain the resource from the [bundle]. This is the argument passed to [AssetBundle.load].
+用于从 [bundle] 获取资源的键，即传递给 [AssetBundle.load] 的参数。
 
 ### package
-The name of the package from which the image is included. See the documentation for the [ExactAssetImage] class itself for details.
+
+图片所属包的名称。详情请参阅 [ExactAssetImage] 类本身的文档。
 
 ### scale
-The scale to place in the [ImageInfo] object of the image.
 
+该图片 [ImageInfo] 对象中使用的缩放比例。
+</content>

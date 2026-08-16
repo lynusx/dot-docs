@@ -3,15 +3,15 @@ title: TextAlignVertical
 slug: TextAlignVertical-class
 ---
 
-The vertical alignment of text within an input box.
+文本在输入框内的垂直对齐方式。
 
-A single [y] value that can range from -1.0 to 1.0. -1.0 aligns to the top of an input box so that the top of the first line of text fits within the box and its padding. 0.0 aligns to the center of the box. 1.0 aligns so that the bottom of the last line of text aligns with the bottom interior edge of the input box.
+一个取值范围为 -1.0 到 1.0 的 [y] 值。-1.0 表示对齐到输入框顶部，使第一行文本的顶部落在输入框及其内边距范围内。0.0 表示对齐到输入框中心。1.0 表示对齐到使最后一行文本的底部与输入框内部底边对齐的位置。
 
-See also:
+另请参阅：
 
-- [TextField.textAlignVertical], which is passed on to the [InputDecorator].
-- [CupertinoTextField.textAlignVertical], which behaves in the same way as the parameter in TextField.
-- [InputDecorator.textAlignVertical], which defines the alignment of prefix, input, and suffix within an [InputDecorator].
+- [TextField.textAlignVertical]，该值会传递给 [InputDecorator]。
+- [CupertinoTextField.textAlignVertical]，其行为与 TextField 中的该参数相同。
+- [InputDecorator.textAlignVertical]，定义了 [InputDecorator] 内前缀、输入内容和后缀的对齐方式。
 
 ## 构造函数
 
@@ -21,21 +21,24 @@ See also:
 const TextAlignVertical({required double y})
 ```
 
-Creates a TextAlignVertical from any y value between -1.0 and 1.0.
+根据 -1.0 到 1.0 之间的任意 y 值创建一个 TextAlignVertical。
 
 ## 静态属性
 
 ### bottom
-Aligns a TextField's input Text with the bottommost location within a TextField.
+
+将 TextField 的输入文本与 TextField 内的最底部位置对齐。
 
 ### center
-Aligns a TextField's input Text to the center of the TextField.
+
+将 TextField 的输入文本对齐到 TextField 的中心。
 
 ### top
-Aligns a TextField's input Text with the topmost location within a TextField's input box.
+
+将 TextField 的输入文本与 TextField 输入框内的最顶部位置对齐。
 
 ## 实例属性
 
 ### y
-A value ranging from -1.0 to 1.0 that defines the topmost and bottommost locations of the top and bottom of the input box.
 
+一个取值范围为 -1.0 到 1.0 的值，定义了输入框顶部和底部的最顶端与最底端位置。

@@ -7,11 +7,10 @@ slug: ImageListener-typedef
 typedef ImageListener = void Function(ImageInfo image, bool synchronousCall)
 ```
 
-Signature for callbacks reporting that an image is available.
+用于报告图像已可用的回调函数签名。
 
-Used in [ImageStreamListener].
+在 [ImageStreamListener] 中使用。
 
-The `image` argument contains information about the image to be rendered. The implementer of [ImageStreamListener.onImage] is expected to call dispose on the [ui.Image] it receives.
+`image` 参数包含待渲染图像的相关信息。[ImageStreamListener.onImage] 的实现方应对其接收到的 [ui.Image] 调用 dispose。
 
-The `synchronousCall` argument is true if the listener is being invoked during the call to `addListener`. This can be useful if, for example, [ImageStream.addListener] is invoked during a frame, so that a new rendering frame is requested if the call was asynchronous (after the current frame) and no rendering frame is requested if the call was synchronous (within the same stack frame as the call to [ImageStream.addListener]).
-
+如果该监听器是在调用 `addListener` 的过程中被触发的，则 `synchronousCall` 参数为 true。举例来说，如果 [ImageStream.addListener] 是在某一帧期间被调用的，这个参数就很有用：当调用是异步的（在当前帧之后）时会请求新的渲染帧，而当调用是同步的（与调用 [ImageStream.addListener] 处于同一个调用栈帧）时则不会请求新的渲染帧。

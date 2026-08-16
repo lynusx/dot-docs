@@ -3,11 +3,11 @@ title: BorderRadius
 slug: BorderRadius-class
 ---
 
-An immutable set of radii for each corner of a rectangle.
+矩形每个角的一组不可变半径。
 
-Used by [BoxDecoration] when the shape is a [BoxShape.rectangle].
+当形状为 [BoxShape.rectangle] 时，由 [BoxDecoration] 使用。
 
-The [BorderRadius] class specifies offsets in terms of visual corners, e.g. [topLeft]. These values are not affected by the [TextDirection]. To support both left-to-right and right-to-left layouts, consider using [BorderRadiusDirectional], which is expressed in terms that are relative to a [TextDirection] (typically obtained from the ambient [Directionality]).
+[BorderRadius] 类以视觉角（如 [topLeft]）来指定偏移量。这些值不受 [TextDirection] 影响。要同时支持从左到右和从右到左的布局，可以考虑使用 [BorderRadiusDirectional]，它以相对于 [TextDirection]（通常从环境中的 [Directionality] 获取）的方式表示。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ The [BorderRadius] class specifies offsets in terms of visual corners, e.g. [top
 const BorderRadius.all(Radius radius)
 ```
 
-Creates a border radius where all radii are [radius].
+创建一个所有半径都为 [radius] 的边框圆角。
 
 ### circular
 
@@ -25,9 +25,9 @@ Creates a border radius where all radii are [radius].
 BorderRadius.circular(double radius)
 ```
 
-Creates a border radius where all radii are [Radius.circular(radius)].
+创建一个所有半径都为 [Radius.circular(radius)] 的边框圆角。
 
-Consider using the `const` [BorderRadius.all] constructor for better performance.
+可以考虑改用 `const` 的 [BorderRadius.all] 构造函数以获得更好的性能。
 
 ### horizontal
 
@@ -38,7 +38,7 @@ const BorderRadius.horizontal({
 })
 ```
 
-Creates a horizontally symmetrical border radius where the left and right sides of the rectangle have the same radii.
+创建一个水平对称的边框圆角，矩形左右两侧的半径相同。
 
 ### only
 
@@ -51,7 +51,7 @@ const BorderRadius.only({
 })
 ```
 
-Creates a border radius with only the given non-zero values. The other corners will be right angles.
+创建一个只有给定非零值的边框圆角。其余角为直角。
 
 ### vertical
 
@@ -62,12 +62,13 @@ const BorderRadius.vertical({
 })
 ```
 
-Creates a vertically symmetric border radius where the top and bottom sides of the rectangle have the same radii.
+创建一个垂直对称的边框圆角，矩形上下两侧的半径相同。
 
 ## 静态属性
 
 ### zero
-A border radius with all zero radii.
+
+所有半径均为零的边框圆角。
 
 ## 静态方法
 
@@ -77,25 +78,29 @@ A border radius with all zero radii.
 BorderRadius? lerp(BorderRadius? a, BorderRadius? b, double t)
 ```
 
-Linearly interpolate between two [BorderRadius] objects.
+在两个 [BorderRadius] 对象之间进行线性插值。
 
-If either is null, this function interpolates from [BorderRadius.zero].
+如果其中任意一个为 null，此函数会从 [BorderRadius.zero] 开始插值。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### bottomLeft
-The bottom-left [Radius].
+
+左下角的 [Radius]。
 
 ### bottomRight
-The bottom-right [Radius].
+
+右下角的 [Radius]。
 
 ### topLeft
-The top-left [Radius].
+
+左上角的 [Radius]。
 
 ### topRight
-The top-right [Radius].
+
+右上角的 [Radius]。
 
 ## 实例方法
 
@@ -110,7 +115,7 @@ BorderRadius copyWith({
 })
 ```
 
-Returns a copy of this BorderRadius with the given fields replaced with the new values.
+返回此 BorderRadius 的一个副本，其中给定字段被替换为新值。
 
 ### toRRect
 
@@ -118,9 +123,9 @@ Returns a copy of this BorderRadius with the given fields replaced with the new 
 RRect toRRect(Rect rect)
 ```
 
-Creates an [RRect] from the current border radius and a [Rect].
+根据当前边框圆角和一个 [Rect] 创建一个 [RRect]。
 
-If any of the radii have negative values in x or y, those values will be clamped to zero in order to produce a valid [RRect].
+如果任意半径在 x 或 y 方向上为负值，这些值会被限制为零，以生成有效的 [RRect]。
 
 ### toRSuperellipse
 
@@ -128,9 +133,9 @@ If any of the radii have negative values in x or y, those values will be clamped
 RSuperellipse toRSuperellipse(Rect rect)
 ```
 
-Creates an [RSuperellipse] from the current border radius and a [Rect].
+根据当前边框圆角和一个 [Rect] 创建一个 [RSuperellipse]。
 
-If any of the radii have negative values in x or y, those values will be clamped to zero in order to produce a valid [RRect].
+如果任意半径在 x 或 y 方向上为负值，这些值会被限制为零，以生成有效的 [RRect]。
 
 ## 操作符
 
@@ -141,7 +146,7 @@ BorderRadius operator %(double other)
 ```
 
 override
-Computes the remainder of each corner by the given factor.
+按给定因子计算每个角的余数。
 
 ### *
 
@@ -150,7 +155,7 @@ BorderRadius operator *(double other)
 ```
 
 override
-Scales each corner of the [BorderRadius] by the given factor.
+按给定因子缩放 [BorderRadius] 的每个角。
 
 ### +
 
@@ -158,7 +163,7 @@ Scales each corner of the [BorderRadius] by the given factor.
 BorderRadius operator +(BorderRadius other)
 ```
 
-Returns the sum of two [BorderRadius] objects.
+返回两个 [BorderRadius] 对象的和。
 
 ### -
 
@@ -166,7 +171,7 @@ Returns the sum of two [BorderRadius] objects.
 BorderRadius operator -(BorderRadius other)
 ```
 
-Returns the difference between two [BorderRadius] objects.
+返回两个 [BorderRadius] 对象的差。
 
 ### -
 
@@ -175,9 +180,9 @@ BorderRadius operator -()
 ```
 
 override
-Returns the [BorderRadius] object with each corner negated.
+返回每个角都取负后的 [BorderRadius] 对象。
 
-This is the same as multiplying the object by -1.0.
+这等同于将该对象乘以 -1.0。
 
 ### /
 
@@ -186,7 +191,7 @@ BorderRadius operator /(double other)
 ```
 
 override
-Divides each corner of the [BorderRadius] by the given factor.
+按给定因子对 [BorderRadius] 的每个角做除法。
 
 ### ~/
 
@@ -195,5 +200,4 @@ BorderRadius operator ~/(double other)
 ```
 
 override
-Integer divides each corner of the [BorderRadius] by the given factor.
-
+按给定因子对 [BorderRadius] 的每个角做整除。

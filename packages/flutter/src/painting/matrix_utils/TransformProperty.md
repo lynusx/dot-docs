@@ -3,7 +3,7 @@ title: TransformProperty
 slug: TransformProperty-class
 ---
 
-Property which handles [Matrix4] that represent transforms.
+用于处理表示变换的 [Matrix4] 的属性。
 
 ## 构造函数
 
@@ -19,5 +19,4 @@ TransformProperty(
 })
 ```
 
-Create a diagnostics property for [Matrix4] objects.
-
+为 [Matrix4] 对象创建一个诊断属性。

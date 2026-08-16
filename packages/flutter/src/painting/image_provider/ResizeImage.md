@@ -3,30 +3,31 @@ title: ResizeImage
 slug: ResizeImage-class
 ---
 
-Instructs Flutter to decode the image at the specified dimensions instead of at its native size.
+指示 Flutter 按指定尺寸解码图片，而非使用其原始尺寸。
 
-This allows finer control of the size of the image in [ImageCache] and is generally used to reduce the memory footprint of [ImageCache].
+这样可以更精细地控制图片在 [ImageCache] 中的大小，通常用于减少 [ImageCache] 的内存占用。
 
-The decoded image may still be displayed at sizes other than the cached size provided here.
+已解码的图片仍可以按不同于此处所提供的缓存尺寸来显示。
 
-The [width] and [height] parameters determine the image resolution. These values also set the image's width & height in logical pixels if it is unconstrained.
+[width] 和 [height] 参数决定图片的分辨率。如果该图片处于无约束状态，这两个值也会以逻辑像素设置图片的宽度和高度。
 
 {@tool snippet}
-This example shows how to size the image to half of the screen's width.
+此示例展示如何将图片尺寸设置为屏幕宽度的一半。
 
 ```dart
    Image(
      image: ResizeImage(
        FileImage(File('path/to/image')),
-       width: MediaQuery.widthOf(context) ~/ 2, // Half of the screen's width.
+       width: MediaQuery.widthOf(context) ~/ 2, // 屏幕宽度的一半。
      ),
    );
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ui.FlutterView.devicePixelRatio], used to convert between physical and logical pixels.
+- [ui.FlutterView.devicePixelRatio]，用于在物理像素和逻辑像素之间转换。
 
 ## 构造函数
 
@@ -42,11 +43,11 @@ const ResizeImage(
 })
 ```
 
-Creates an ImageProvider that decodes the image to the specified size.
+创建一个 ImageProvider，将图片解码为指定尺寸。
 
-The cached image will be directly decoded and stored at the resolution defined by `width` and `height`. The image will lose detail and use less memory if resized to a size smaller than the native size.
+已缓存的图片会直接以 `width` 和 `height` 所定义的分辨率进行解码和存储。如果调整到比原始尺寸更小的尺寸，图片会丢失细节，但占用的内存也会更少。
 
-At least one of `width` and `height` must be non-null.
+`width` 和 `height` 中至少要有一个不为 null。
 
 ## 静态方法
 
@@ -60,32 +61,36 @@ ImageProvider<Object> resizeIfNeeded(
 )
 ```
 
-Composes the `provider` in a [ResizeImage] only when `cacheWidth` and `cacheHeight` are not both null.
+仅当 `cacheWidth` 和 `cacheHeight` 不同时为 null 时，才将 `provider` 组合进 [ResizeImage] 中。
 
-When `cacheWidth` and `cacheHeight` are both null, this will return the `provider` directly.
+当 `cacheWidth` 和 `cacheHeight` 都为 null 时，此方法会直接返回 `provider`。
 
 ## 实例属性
 
 ### allowUpscaling
-Whether the [width] and [height] parameters should be clamped to the intrinsic width and height of the image.
 
-In general, it is better for memory usage to avoid scaling the image beyond its intrinsic dimensions when decoding it. If there is a need to scale an image larger, it is better to apply a scale to the canvas, or to use an appropriate [Image.fit].
+[width] 和 [height] 参数是否应被限制在图片固有宽度和高度的范围内。
+
+一般来说，解码图片时避免将其放大到超出固有尺寸，更有利于内存使用。如果确实需要将图片放大显示，最好对画布应用缩放，或使用合适的 [Image.fit]。
 
 ### height
-The height the image should decode to and cache.
 
-At least one of this and [width] must be non-null.
+图片应解码并缓存的高度。
+
+此值与 [width] 中至少要有一个不为 null。
 
 ### imageProvider
-The [ImageProvider] that this class wraps.
+
+此类所包装的 [ImageProvider]。
 
 ### policy
-The policy that determines how [width] and [height] are interpreted.
 
-Defaults to [ResizeImagePolicy.exact].
+决定如何解读 [width] 和 [height] 的策略。
+
+默认值为 [ResizeImagePolicy.exact]。
 
 ### width
-The width the image should decode to and cache.
 
-At least one of this and [height] must be non-null.
+图片应解码并缓存的宽度。
 
+此值与 [height] 中至少要有一个不为 null。

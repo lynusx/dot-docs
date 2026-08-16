@@ -3,13 +3,13 @@ title: ImageChunkEvent
 slug: ImageChunkEvent-class
 ---
 
-An immutable notification of image bytes that have been incrementally loaded.
+图像字节增量加载过程的一次不可变通知。
 
-Chunk events represent progress notifications while an image is being loaded (e.g. from disk or over the network).
+在图像加载期间（例如从磁盘或通过网络加载），区块事件表示加载进度通知。
 
-See also:
+另请参阅：
 
-- [ImageChunkListener], the means by which callers get notified of these events.
+- [ImageChunkListener]，调用方通过它接收这些事件的通知。
 
 ## 构造函数
 
@@ -22,19 +22,20 @@ const ImageChunkEvent({
 })
 ```
 
-Creates a new chunk event.
+创建一个新的区块事件。
 
 ## 实例属性
 
 ### cumulativeBytesLoaded
-The number of bytes that have been received across the wire thus far.
+
+截至目前，已通过网络接收的字节数。
 
 ### expectedTotalBytes
-The expected number of bytes that need to be received to finish loading the image.
 
-This value is not necessarily equal to the expected _size_ of the image in bytes, as the bytes required to load the image may be compressed.
+完成图像加载所需接收的预期字节数。
 
-This value will be null if the number is not known in advance.
+由于加载图像所需的字节可能经过压缩，此值不一定等于图像的预期*大小*（以字节为单位）。
 
-When this value is null, the chunk event may still be useful as an indication that data is loading (and how much), but it cannot represent a loading completion percentage.
+如果该数量事先未知，此值将为 null。
 
+当此值为 null 时，区块事件仍可用于表明数据正在加载（以及加载了多少），但无法表示加载完成的百分比。

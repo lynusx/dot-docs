@@ -3,13 +3,14 @@ title: BorderStyle
 slug: BorderStyle-enum
 ---
 
-The style of line to draw for a [BorderSide] in a [Border].
+[Border] 中 [BorderSide] 所绘制线条的样式。
 
 ## 枚举值
 
 ### none
-Skip the border.
+
+跳过该边框，不进行绘制。
 
 ### solid
-Draw the border as a solid line.
 
+将边框绘制为实线。

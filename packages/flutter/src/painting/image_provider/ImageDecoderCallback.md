@@ -11,11 +11,11 @@ typedef ImageDecoderCallback =
     })
 ```
 
-Performs the decode process for use in [ImageProvider.loadImage].
+执行解码过程，供 [ImageProvider.loadImage] 使用。
 
-This callback allows decoupling of the `getTargetSize` parameter from implementations of [ImageProvider] that do not expose it.
+此回调用于将 `getTargetSize` 参数与未公开该参数的 [ImageProvider] 实现解耦。
 
-See also:
+另请参阅：
 
-- [ResizeImage], which uses this to load images at specific sizes.
-
+- [ResizeImage]，使用此回调按指定尺寸加载图片。
+</content>

@@ -3,7 +3,7 @@ title: FittedSizes
 slug: FittedSizes-class
 ---
 
-The pair of sizes returned by [applyBoxFit].
+由 [applyBoxFit] 返回的一对尺寸。
 
 ## 构造函数
 
@@ -13,13 +13,14 @@ The pair of sizes returned by [applyBoxFit].
 const FittedSizes(Size source, Size destination)
 ```
 
-Creates an object to store a pair of sizes, as would be returned by [applyBoxFit].
+创建一个对象，用于存储一对尺寸，与 [applyBoxFit] 返回的形式相同。
 
 ## 实例属性
 
 ### destination
-The size of the part of the output on which to show the input.
+
+输出中用于显示输入内容的那部分区域的尺寸。
 
 ### source
-The size of the part of the input to show on the output.
 
+输入中要在输出上显示的那部分区域的尺寸。

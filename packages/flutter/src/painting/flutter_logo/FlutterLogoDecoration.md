@@ -3,7 +3,7 @@ title: FlutterLogoDecoration
 slug: FlutterLogoDecoration-class
 ---
 
-An immutable description of how to paint Flutter's logo.
+一个不可变的对象，描述如何绘制 Flutter 的 logo。
 
 ## 构造函数
 
@@ -17,9 +17,9 @@ const FlutterLogoDecoration({
 })
 ```
 
-Creates a decoration that knows how to paint Flutter's logo.
+创建一个用于绘制 Flutter logo 的 decoration。
 
-The [style] controls whether and where to draw the "Flutter" label. If one is shown, the [textColor] controls the color of the label.
+[style] 控制是否绘制以及在何处绘制 "Flutter" 标签文字。如果显示该文字，则由 [textColor] 控制标签文字的颜色。
 
 ## 静态方法
 
@@ -33,28 +33,31 @@ FlutterLogoDecoration? lerp(
 )
 ```
 
-Linearly interpolate between two Flutter logo descriptions.
+在两个 Flutter logo 描述之间进行线性插值。
 
-Interpolates both the color and the style in a continuous fashion.
+会以连续的方式对颜色和样式同时进行插值。
 
-If both values are null, this returns null. Otherwise, it returns a non-null value. If one of the values is null, then the result is obtained by scaling the other value's opacity and [margin].
+如果两个值都为 null，则返回 null；否则返回一个非空值。如果其中一个值为 null，则结果通过缩放另一个值的不透明度和 [margin] 得到。
 
 {@macro dart.ui.shadow.lerp}
 
-See also:
+另请参阅：
 
-- [Decoration.lerp], which interpolates between arbitrary decorations.
+- [Decoration.lerp]，用于在任意 decoration 之间进行插值。
 
 ## 实例属性
 
 ### margin
-How far to inset the logo from the edge of the container.
+
+logo 距容器边缘的内缩距离。
 
 ### style
-Whether and where to draw the "Flutter" text. By default, only the logo itself is drawn.
+
+是否绘制以及在何处绘制 "Flutter" 文字。默认情况下只绘制 logo 本身。
 
 ### textColor
-The color used to paint the "Flutter" text on the logo, if [style] is [FlutterLogoStyle.horizontal] or [FlutterLogoStyle.stacked].
 
-If possible, the default (a medium grey) should be used against a white background.
+用于在 logo 上绘制 "Flutter" 文字的颜色，仅当 [style] 为 [FlutterLogoStyle.horizontal] 或 [FlutterLogoStyle.stacked] 时生效。
 
+如果条件允许，应在白色背景上使用默认颜色（一种中灰色）。
+</content>

@@ -9,7 +9,6 @@ AxisDirection textDirectionToAxisDirection(
 )
 ```
 
-Returns the [AxisDirection] in which reading occurs in the given [TextDirection].
+返回给定 [TextDirection] 下阅读所沿的 [AxisDirection]。
 
-Specifically, returns [AxisDirection.left] for [TextDirection.rtl] and [AxisDirection.right] for [TextDirection.ltr].
-
+具体来说，对 [TextDirection.rtl] 返回 [AxisDirection.left]，对 [TextDirection.ltr] 返回 [AxisDirection.right]。
