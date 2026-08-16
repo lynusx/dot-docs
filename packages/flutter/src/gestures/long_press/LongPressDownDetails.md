@@ -3,13 +3,13 @@ title: LongPressDownDetails
 slug: LongPressDownDetails-class
 ---
 
-Details for callbacks that use [GestureLongPressDownCallback].
+使用 [GestureLongPressDownCallback] 的回调所对应的详情。
 
-See also:
+另请参阅：
 
-- [LongPressGestureRecognizer.onLongPressDown], whose callback passes these details.
-- [LongPressGestureRecognizer.onSecondaryLongPressDown], whose callback passes these details.
-- [LongPressGestureRecognizer.onTertiaryLongPressDown], whose callback passes these details.
+- [LongPressGestureRecognizer.onLongPressDown]，其回调会传递此详情。
+- [LongPressGestureRecognizer.onSecondaryLongPressDown]，其回调会传递此详情。
+- [LongPressGestureRecognizer.onTertiaryLongPressDown]，其回调会传递此详情。
 
 ## 构造函数
 
@@ -23,20 +23,22 @@ const LongPressDownDetails({
 })
 ```
 
-Creates the details for a [GestureLongPressDownCallback].
+为 [GestureLongPressDownCallback] 创建详情。
 
-If the `localPosition` argument is not specified, it will default to the global position.
+如果未指定 `localPosition` 参数，则默认为全局位置。
 
 ## 实例属性
 
 ### globalPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### kind
-The kind of the device that initiated the event.
+
+引发该事件的设备种类。
 
 ### localPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
-

@@ -7,5 +7,4 @@ slug: PointerRoute-typedef
 typedef PointerRoute = void Function(PointerEvent event)
 ```
 
-A callback that receives a [PointerEvent]
-
+接收 [PointerEvent] 的回调函数

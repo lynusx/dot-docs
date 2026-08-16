@@ -3,15 +3,15 @@ title: TapDragEndDetails
 slug: TapDragEndDetails-class
 ---
 
-Details for [GestureTapDragEndCallback], such as the number of consecutive taps.
+[GestureTapDragEndCallback] 的详情，例如连续点击的次数。
 
-See also:
+另请参阅：
 
-- [BaseTapAndDragGestureRecognizer], which passes this information to its [BaseTapAndDragGestureRecognizer.onDragEnd] callback.
-- [TapDragDownDetails], the details for [GestureTapDragDownCallback].
-- [TapDragUpDetails], the details for [GestureTapDragUpCallback].
-- [TapDragStartDetails], the details for [GestureTapDragStartCallback].
-- [TapDragUpdateDetails], the details for [GestureTapDragUpdateCallback].
+- [BaseTapAndDragGestureRecognizer]，将此信息传递给其 [BaseTapAndDragGestureRecognizer.onDragEnd] 回调。
+- [TapDragDownDetails]，[GestureTapDragDownCallback] 的详情。
+- [TapDragUpDetails]，[GestureTapDragUpCallback] 的详情。
+- [TapDragStartDetails]，[GestureTapDragStartCallback] 的详情。
+- [TapDragUpdateDetails]，[GestureTapDragUpdateCallback] 的详情。
 
 ## 构造函数
 
@@ -27,30 +27,34 @@ TapDragEndDetails({
 })
 ```
 
-Creates details for a [GestureTapDragEndCallback].
+为 [GestureTapDragEndCallback] 创建详情。
 
 ## 实例属性
 
 ### consecutiveTapCount
-If this tap is in a series of taps, then this value represents the number in the series this tap is.
+
+如果此次点击属于一系列点击中的一个，则该值表示此次点击在该系列中的序号。
 
 ### globalPosition
-override
+
+重写
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### localPosition
-override
+
+重写
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
 ### primaryVelocity
-The velocity the pointer was moving along the primary axis when it stopped contacting the screen, in logical pixels per second.
 
-If the [GestureTapDragEndCallback] is for a one-dimensional drag (e.g., a horizontal or vertical drag), then this value contains the component of [velocity] along the primary axis (e.g., horizontal or vertical, respectively). Otherwise, if the [GestureTapDragEndCallback] is for a two-dimensional drag (e.g., a pan), then this value is null.
+指针停止接触屏幕时，沿主轴方向移动的速度，单位为逻辑像素/秒。
 
-Defaults to null if not specified in the constructor.
+如果 [GestureTapDragEndCallback] 用于一维拖动（例如水平或垂直拖动），则该值为 [velocity] 沿主轴方向（分别对应水平或垂直方向）的分量。否则，如果 [GestureTapDragEndCallback] 用于二维拖动（例如平移），则该值为 null。
+
+如果构造函数中未指定，默认为 null。
 
 ### velocity
-The velocity the pointer was moving when it stopped contacting the screen.
 
-Defaults to zero if not specified in the constructor.
+指针停止接触屏幕时的移动速度。
 
+如果构造函数中未指定，默认为零。

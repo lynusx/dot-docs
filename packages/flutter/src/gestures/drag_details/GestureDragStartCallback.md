@@ -8,10 +8,9 @@ typedef GestureDragStartCallback = void Function(DragStartDetails details)
 ```
 
 {@template flutter.gestures.dragdetails.GestureDragStartCallback}
-Signature for when a pointer has contacted the screen and has begun to move.
+用于指针已接触屏幕并已开始移动时的回调签名。
 
-The `details` object provides the position of the touch when it first touched the surface.
+`details` 对象提供该次触摸首次接触表面时的位置。
 {@endtemplate}
 
-See [DragGestureRecognizer.onStart].
-
+参阅 [DragGestureRecognizer.onStart]。

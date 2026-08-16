@@ -8,10 +8,9 @@ typedef GestureDragUpdateCallback = void Function(DragUpdateDetails details)
 ```
 
 {@template flutter.gestures.dragdetails.GestureDragUpdateCallback}
-Signature for when a pointer that is in contact with the screen and moving has moved again.
+用于与屏幕保持接触且正在移动的指针再次发生移动时的回调签名。
 
-The `details` object provides the position of the touch and the distance it has traveled since the last update.
+`details` 对象提供该次触摸的位置，以及自上一次更新以来所移动的距离。
 {@endtemplate}
 
-See [DragGestureRecognizer.onUpdate].
-
+参阅 [DragGestureRecognizer.onUpdate]。

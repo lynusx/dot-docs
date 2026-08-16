@@ -7,5 +7,4 @@ slug: GestureMultiDragStartCallback-typedef
 typedef GestureMultiDragStartCallback = Drag? Function(Offset position)
 ```
 
-Signature for when [MultiDragGestureRecognizer] recognizes the start of a drag gesture.
-
+当 [MultiDragGestureRecognizer] 识别出拖动手势开始时的回调签名。

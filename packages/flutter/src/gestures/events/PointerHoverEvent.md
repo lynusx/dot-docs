@@ -3,14 +3,14 @@ title: PointerHoverEvent
 slug: PointerHoverEvent-class
 ---
 
-The pointer has moved with respect to the device while the pointer is not in contact with the device.
+该指针在未接触设备的情况下相对于设备发生了移动。
 
-See also:
+另请参阅：
 
-- [PointerEnterEvent], which reports when the pointer has entered an object.
-- [PointerExitEvent], which reports when the pointer has left an object.
-- [PointerMoveEvent], which reports movement while the pointer is in contact with the device.
-- [Listener.onPointerHover], which allows callers to be notified of these events in a widget tree.
+- [PointerEnterEvent]，报告指针进入对象时的情况。
+- [PointerExitEvent]，报告指针离开对象时的情况。
+- [PointerMoveEvent]，报告指针在接触设备时的移动情况。
+- [Listener.onPointerHover]，允许调用者在组件树中收到这些事件的通知。
 
 ## 构造函数
 
@@ -43,5 +43,4 @@ const PointerHoverEvent({
 })
 ```
 
-Creates a pointer hover event.
-
+创建一个指针悬停事件。

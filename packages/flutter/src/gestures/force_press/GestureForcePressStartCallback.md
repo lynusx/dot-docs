@@ -8,5 +8,4 @@ typedef GestureForcePressStartCallback =
     void Function(ForcePressDetails details)
 ```
 
-Signature used by a [ForcePressGestureRecognizer] for when a pointer has pressed with at least [ForcePressGestureRecognizer.startPressure].
-
+[ForcePressGestureRecognizer] 用于指针按压力度达到或超过 [ForcePressGestureRecognizer.startPressure] 时的回调签名。

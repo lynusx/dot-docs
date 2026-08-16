@@ -3,13 +3,13 @@ title: DeviceGestureSettings
 slug: DeviceGestureSettings-class
 ---
 
-The device specific gesture settings scaled into logical pixels.
+设备特定的手势设置，已换算为逻辑像素。
 
-This configuration can be retrieved from the window, or more commonly from a [MediaQuery] widget.
+此配置可从 window 获取，但更常见的做法是从 [MediaQuery] 组件获取。
 
-See also:
+另请参阅：
 
-- [ui.GestureSettings], the configuration that this is derived from.
+- [ui.GestureSettings]，此配置的派生来源。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ See also:
 const DeviceGestureSettings({double? touchSlop})
 ```
 
-Create a new [DeviceGestureSettings] with configured settings in logical pixels.
+创建一个新的 [DeviceGestureSettings]，其配置以逻辑像素表示。
 
 ### fromView
 
@@ -27,14 +27,15 @@ Create a new [DeviceGestureSettings] with configured settings in logical pixels.
 DeviceGestureSettings.fromView(ui.FlutterView view)
 ```
 
-Create a new [DeviceGestureSettings] from the provided [view].
+根据给定的 [view] 创建一个新的 [DeviceGestureSettings]。
 
 ## 实例属性
 
 ### panSlop
-no setter
-The touch slop value for pan gestures, in logical pixels, or `null` if it was not set.
+
+无设置器
+平移手势的触摸容差值，以逻辑像素表示；如果未设置，则为 `null`。
 
 ### touchSlop
-The touch slop value in logical pixels, or `null` if it was not set.
 
+触摸容差值，以逻辑像素表示；如果未设置，则为 `null`。

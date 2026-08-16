@@ -3,7 +3,6 @@ title: kTouchSlop
 slug: kTouchSlop-variable
 ---
 
-The distance a touch has to travel for the framework to be confident that the gesture is a scroll gesture, or, inversely, the maximum distance that a touch can travel before the framework becomes confident that it is not a tap.
+触摸需要移动的距离，框架据此判定该手势为滚动手势；反过来说，也是触摸可移动的最大距离，超过该距离框架就能确定该手势不是点击。
 
-A total delta less than or equal to [kTouchSlop] is not considered to be a drag, whereas if the delta is greater than [kTouchSlop] it is considered to be a drag.
-
+若总位移量小于或等于 [kTouchSlop]，则不视为拖拽；若位移量大于 [kTouchSlop]，则视为拖拽。

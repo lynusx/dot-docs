@@ -3,5 +3,4 @@ title: kLongPressTimeout
 slug: kLongPressTimeout-variable
 ---
 
-The time before a long press gesture attempts to win.
-
+长按手势尝试胜出前需要等待的时间。

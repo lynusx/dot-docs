@@ -16,5 +16,4 @@ TapAndDragGestureRecognizer({
 })
 ```
 
-Create a gesture recognizer for interactions on a plane.
-
+创建一个用于平面交互的手势识别器。

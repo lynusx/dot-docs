@@ -3,11 +3,10 @@ title: kPrimaryMouseButton
 slug: kPrimaryMouseButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to the primary mouse button.
+[PointerEvent.buttons] 中对应鼠标主按钮的比特位。
 
-The primary mouse button is typically the left button on the top of the mouse but can be reconfigured to be a different physical button.
+鼠标主按钮通常是鼠标顶部的左键，但可以重新配置为其他物理按钮。
 
-See also:
+另请参阅：
 
-- [kPrimaryButton], which has the same value but describes its cross-device concept.
-
+- [kPrimaryButton]，与此值相同，但描述的是其跨设备概念。

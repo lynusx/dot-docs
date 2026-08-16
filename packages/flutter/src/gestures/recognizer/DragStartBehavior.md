@@ -3,17 +3,18 @@ title: DragStartBehavior
 slug: DragStartBehavior-enum
 ---
 
-Configuration of offset passed to [DragStartDetails].
+配置传递给 [DragStartDetails] 的偏移量。
 
-See also:
+另请参阅：
 
-- [DragGestureRecognizer.dragStartBehavior], which gives an example for the different behaviors.
+- [DragGestureRecognizer.dragStartBehavior]，给出了不同行为的示例。
 
 ## 枚举值
 
 ### down
-Set the initial offset at the position where the first down event was detected.
+
+将初始偏移量设置在检测到首个按下事件时的位置。
 
 ### start
-Set the initial position at the position where this gesture recognizer won the arena.
 
+将初始位置设置在此手势识别器赢得竞技场时的位置。

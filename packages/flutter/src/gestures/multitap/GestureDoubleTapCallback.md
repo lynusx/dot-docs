@@ -7,9 +7,8 @@ slug: GestureDoubleTapCallback-typedef
 typedef GestureDoubleTapCallback = void Function()
 ```
 
-Signature for callback when the user has tapped the screen at the same location twice in quick succession.
+当用户在同一位置快速连续点击两次屏幕时调用的回调签名。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onDoubleTap], which matches this signature.
-
+- [GestureDetector.onDoubleTap]，与此签名一致。

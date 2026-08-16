@@ -3,11 +3,11 @@ title: LongPressGestureRecognizer
 slug: LongPressGestureRecognizer-class
 ---
 
-Recognizes when the user has pressed down at the same location for a long period of time.
+识别用户在同一位置按下并保持较长时间的手势。
 
-The gesture must not deviate in position from its touch down point for 500ms until it's recognized. Once the gesture is accepted, the finger can be moved, triggering [onLongPressMoveUpdate] callbacks, unless the [postAcceptSlopTolerance] constructor argument is specified.
+在被识别之前，手势的位置在 500ms 内不得偏离触摸按下点。一旦手势被接受，手指便可以移动，从而触发 [onLongPressMoveUpdate] 回调，除非指定了 [postAcceptSlopTolerance] 构造函数参数。
 
-[LongPressGestureRecognizer] may compete on pointer events of [kPrimaryButton], [kSecondaryButton], and/or [kTertiaryButton] if at least one corresponding callback is non-null. If it has no callbacks, it is a no-op.
+只要 [kPrimaryButton]、[kSecondaryButton] 和/或 [kTertiaryButton] 中至少有一个对应的回调非空，[LongPressGestureRecognizer] 就可能针对这些按钮的指针事件展开竞争。如果没有任何回调，则不执行任何操作。
 
 ## 构造函数
 
@@ -23,13 +23,13 @@ LongPressGestureRecognizer({
 })
 ```
 
-Creates a long-press gesture recognizer.
+创建一个长按手势识别器。
 
-Consider assigning the [onLongPressStart] callback after creating this object.
+建议在创建此对象后设置 [onLongPressStart] 回调。
 
-The [postAcceptSlopTolerance] argument can be used to specify a maximum allowed distance for the gesture to deviate from the starting point once the long press has triggered. If the gesture deviates past that point, subsequent callbacks ([onLongPressMoveUpdate], [onLongPressUp], [onLongPressEnd]) will stop. Defaults to null, which means the gesture can be moved without limit once the long press is accepted.
+[postAcceptSlopTolerance] 参数用于指定长按触发后，手势相对起始点可允许偏离的最大距离。若手势偏离超过该距离，后续的回调（[onLongPressMoveUpdate]、[onLongPressUp]、[onLongPressEnd]）将不再触发。默认值为 null，即长按被接受后手势可以无限制地移动。
 
-The [duration] argument can be used to overwrite the default duration after which the long press will be recognized.
+[duration] 参数可用于覆盖识别长按所需的默认时长。
 
 {@macro flutter.gestures.tap.TapGestureRecognizer.allowedButtonsFilter}
 
@@ -38,224 +38,244 @@ The [duration] argument can be used to overwrite the default duration after whic
 ## 实例属性
 
 ### onLongPress
-Called when a long press gesture by a primary button has been recognized.
 
-This is equivalent to (and is called immediately after) [onLongPressStart]. The only difference between the two is that this callback does not contain details of the position at which the pointer initially contacted the screen.
+当识别出主按钮的长按手势时调用。
 
-See also:
+此回调与 [onLongPressStart] 等效（并紧随其后调用），二者唯一的区别在于此回调不包含指针最初接触屏幕位置的详情。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
 
 ### onLongPressCancel
-Called when a pointer that previously triggered [onLongPressDown] will not end up causing a long-press.
 
-This triggers once the gesture loses the arena if [onLongPressDown] has previously been triggered.
+当此前触发过 [onLongPressDown] 的指针最终不会导致长按时调用。
 
-If this recognizer wins the arena, [onLongPressStart] and [onLongPress] are called instead.
+如果此前已触发过 [onLongPressDown]，则该手势在竞技场中落败后即会触发此回调。
 
-If the gesture is deactivated due to [postAcceptSlopTolerance] having been exceeded, this callback will not be called, since the gesture will have already won the arena at that point.
+如果此识别器在竞技场中胜出，则改为调用 [onLongPressStart] 和 [onLongPress]。
 
-See also:
+如果手势因超出 [postAcceptSlopTolerance] 而被停用，则不会调用此回调，因为此时手势已经在竞技场中胜出。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
 
 ### onLongPressDown
-Called when a pointer has contacted the screen at a particular location with a primary button, which might be the start of a long-press.
 
-This triggers after the pointer down event.
+当指针使用主按钮在屏幕上的某个位置接触时调用，这可能是长按的开始。
 
-If this recognizer doesn't win the arena, [onLongPressCancel] is called next. Otherwise, [onLongPressStart] is called next.
+此回调在指针按下事件之后触发。
 
-See also:
+如果此识别器未能在竞技场中胜出，接下来会调用 [onLongPressCancel]；否则接下来会调用 [onLongPressStart]。
 
-- [kPrimaryButton], the button this callback responds to.
-- [onSecondaryLongPressDown], a similar callback but for a secondary button.
-- [onTertiaryLongPressDown], a similar callback but for a tertiary button.
-- [LongPressDownDetails], which is passed as an argument to this callback.
-- [GestureDetector.onLongPressDown], which exposes this callback in a widget.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
+- [onSecondaryLongPressDown]，与此类似但针对次按钮的回调。
+- [onTertiaryLongPressDown]，与此类似但针对第三按钮的回调。
+- [LongPressDownDetails]，作为参数传递给此回调。
+- [GestureDetector.onLongPressDown]，在组件中暴露此回调。
 
 ### onLongPressEnd
-Called when the pointer stops contacting the screen after a long-press by a primary button.
 
-This is equivalent to (and is called immediately before) [onLongPressUp]. The only difference between the two is that this callback contains details of the state of the pointer when it stopped contacting the screen, whereas [onLongPressUp] does not.
+当主按钮的长按手势结束、指针不再接触屏幕时调用。
 
-See also:
+此回调与 [onLongPressUp] 等效（并紧随其前调用），二者唯一的区别在于此回调包含指针停止接触屏幕时的状态详情，而 [onLongPressUp] 不包含。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressEndDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
+- [LongPressEndDetails]，作为参数传递给此回调。
 
 ### onLongPressMoveUpdate
-Called when moving after the long press by a primary button is recognized.
 
-See also:
+当主按钮的长按手势被识别后发生移动时调用。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressMoveUpdateDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
+- [LongPressMoveUpdateDetails]，作为参数传递给此回调。
 
 ### onLongPressStart
-Called when a long press gesture by a primary button has been recognized.
 
-This is equivalent to (and is called immediately before) [onLongPress]. The only difference between the two is that this callback contains details of the position at which the pointer initially contacted the screen, whereas [onLongPress] does not.
+当识别出主按钮的长按手势时调用。
 
-See also:
+此回调与 [onLongPress] 等效（并紧随其前调用），二者唯一的区别在于此回调包含指针最初接触屏幕位置的详情，而 [onLongPress] 不包含。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressStartDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
+- [LongPressStartDetails]，作为参数传递给此回调。
 
 ### onLongPressUp
-Called when the pointer stops contacting the screen after a long-press by a primary button.
 
-This is equivalent to (and is called immediately after) [onLongPressEnd]. The only difference between the two is that this callback does not contain details of the state of the pointer when it stopped contacting the screen.
+当主按钮的长按手势结束、指针不再接触屏幕时调用。
 
-See also:
+此回调与 [onLongPressEnd] 等效（并紧随其后调用），二者唯一的区别在于此回调不包含指针停止接触屏幕时的状态详情。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
 
 ### onSecondaryLongPress
-Called when a long press gesture by a secondary button has been recognized.
 
-This is equivalent to (and is called immediately after) [onSecondaryLongPressStart]. The only difference between the two is that this callback does not contain details of the position at which the pointer initially contacted the screen.
+当识别出次按钮的长按手势时调用。
 
-See also:
+此回调与 [onSecondaryLongPressStart] 等效（并紧随其后调用），二者唯一的区别在于此回调不包含指针最初接触屏幕位置的详情。
 
-- [kSecondaryButton], the button this callback responds to.
+另请参阅：
+
+- [kSecondaryButton]，此回调所响应的按钮。
 
 ### onSecondaryLongPressCancel
-Called when a pointer that previously triggered [onSecondaryLongPressDown] will not end up causing a long-press.
 
-This triggers once the gesture loses the arena if [onSecondaryLongPressDown] has previously been triggered.
+当此前触发过 [onSecondaryLongPressDown] 的指针最终不会导致长按时调用。
 
-If this recognizer wins the arena, [onSecondaryLongPressStart] and [onSecondaryLongPress] are called instead.
+如果此前已触发过 [onSecondaryLongPressDown]，则该手势在竞技场中落败后即会触发此回调。
 
-If the gesture is deactivated due to [postAcceptSlopTolerance] having been exceeded, this callback will not be called, since the gesture will have already won the arena at that point.
+如果此识别器在竞技场中胜出，则改为调用 [onSecondaryLongPressStart] 和 [onSecondaryLongPress]。
 
-See also:
+如果手势因超出 [postAcceptSlopTolerance] 而被停用，则不会调用此回调，因为此时手势已经在竞技场中胜出。
 
-- [kSecondaryButton], the button this callback responds to.
+另请参阅：
+
+- [kSecondaryButton]，此回调所响应的按钮。
 
 ### onSecondaryLongPressDown
-Called when a pointer has contacted the screen at a particular location with a secondary button, which might be the start of a long-press.
 
-This triggers after the pointer down event.
+当指针使用次按钮在屏幕上的某个位置接触时调用，这可能是长按的开始。
 
-If this recognizer doesn't win the arena, [onSecondaryLongPressCancel] is called next. Otherwise, [onSecondaryLongPressStart] is called next.
+此回调在指针按下事件之后触发。
 
-See also:
+如果此识别器未能在竞技场中胜出，接下来会调用 [onSecondaryLongPressCancel]；否则接下来会调用 [onSecondaryLongPressStart]。
 
-- [kSecondaryButton], the button this callback responds to.
-- [onLongPressDown], a similar callback but for a primary button.
-- [onTertiaryLongPressDown], a similar callback but for a tertiary button.
-- [LongPressDownDetails], which is passed as an argument to this callback.
-- [GestureDetector.onSecondaryLongPressDown], which exposes this callback in a widget.
+另请参阅：
+
+- [kSecondaryButton]，此回调所响应的按钮。
+- [onLongPressDown]，与此类似但针对主按钮的回调。
+- [onTertiaryLongPressDown]，与此类似但针对第三按钮的回调。
+- [LongPressDownDetails]，作为参数传递给此回调。
+- [GestureDetector.onSecondaryLongPressDown]，在组件中暴露此回调。
 
 ### onSecondaryLongPressEnd
-Called when the pointer stops contacting the screen after a long-press by a secondary button.
 
-This is equivalent to (and is called immediately before) [onSecondaryLongPressUp]. The only difference between the two is that this callback contains details of the state of the pointer when it stopped contacting the screen, whereas [onSecondaryLongPressUp] does not.
+当次按钮的长按手势结束、指针不再接触屏幕时调用。
 
-See also:
+此回调与 [onSecondaryLongPressUp] 等效（并紧随其前调用），二者唯一的区别在于此回调包含指针停止接触屏幕时的状态详情，而 [onSecondaryLongPressUp] 不包含。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressEndDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kSecondaryButton]，此回调所响应的按钮。
+- [LongPressEndDetails]，作为参数传递给此回调。
 
 ### onSecondaryLongPressMoveUpdate
-Called when moving after the long press by a secondary button is recognized.
 
-See also:
+当次按钮的长按手势被识别后发生移动时调用。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressMoveUpdateDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kSecondaryButton]，此回调所响应的按钮。
+- [LongPressMoveUpdateDetails]，作为参数传递给此回调。
 
 ### onSecondaryLongPressStart
-Called when a long press gesture by a secondary button has been recognized.
 
-This is equivalent to (and is called immediately before) [onSecondaryLongPress]. The only difference between the two is that this callback contains details of the position at which the pointer initially contacted the screen, whereas [onSecondaryLongPress] does not.
+当识别出次按钮的长按手势时调用。
 
-See also:
+此回调与 [onSecondaryLongPress] 等效（并紧随其前调用），二者唯一的区别在于此回调包含指针最初接触屏幕位置的详情，而 [onSecondaryLongPress] 不包含。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressStartDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kSecondaryButton]，此回调所响应的按钮。
+- [LongPressStartDetails]，作为参数传递给此回调。
 
 ### onSecondaryLongPressUp
-Called when the pointer stops contacting the screen after a long-press by a secondary button.
 
-This is equivalent to (and is called immediately after) [onSecondaryLongPressEnd]. The only difference between the two is that this callback does not contain details of the state of the pointer when it stopped contacting the screen.
+当次按钮的长按手势结束、指针不再接触屏幕时调用。
 
-See also:
+此回调与 [onSecondaryLongPressEnd] 等效（并紧随其后调用），二者唯一的区别在于此回调不包含指针停止接触屏幕时的状态详情。
 
-- [kSecondaryButton], the button this callback responds to.
+另请参阅：
+
+- [kSecondaryButton]，此回调所响应的按钮。
 
 ### onTertiaryLongPress
-Called when a long press gesture by a tertiary button has been recognized.
 
-This is equivalent to (and is called immediately after) [onTertiaryLongPressStart]. The only difference between the two is that this callback does not contain details of the position at which the pointer initially contacted the screen.
+当识别出第三按钮的长按手势时调用。
 
-See also:
+此回调与 [onTertiaryLongPressStart] 等效（并紧随其后调用），二者唯一的区别在于此回调不包含指针最初接触屏幕位置的详情。
 
-- [kTertiaryButton], the button this callback responds to.
+另请参阅：
+
+- [kTertiaryButton]，此回调所响应的按钮。
 
 ### onTertiaryLongPressCancel
-Called when a pointer that previously triggered [onTertiaryLongPressDown] will not end up causing a long-press.
 
-This triggers once the gesture loses the arena if [onTertiaryLongPressDown] has previously been triggered.
+当此前触发过 [onTertiaryLongPressDown] 的指针最终不会导致长按时调用。
 
-If this recognizer wins the arena, [onTertiaryLongPressStart] and [onTertiaryLongPress] are called instead.
+如果此前已触发过 [onTertiaryLongPressDown]，则该手势在竞技场中落败后即会触发此回调。
 
-If the gesture is deactivated due to [postAcceptSlopTolerance] having been exceeded, this callback will not be called, since the gesture will have already won the arena at that point.
+如果此识别器在竞技场中胜出，则改为调用 [onTertiaryLongPressStart] 和 [onTertiaryLongPress]。
 
-See also:
+如果手势因超出 [postAcceptSlopTolerance] 而被停用，则不会调用此回调，因为此时手势已经在竞技场中胜出。
 
-- [kTertiaryButton], the button this callback responds to.
+另请参阅：
+
+- [kTertiaryButton]，此回调所响应的按钮。
 
 ### onTertiaryLongPressDown
-Called when a pointer has contacted the screen at a particular location with a tertiary button, which might be the start of a long-press.
 
-This triggers after the pointer down event.
+当指针使用第三按钮在屏幕上的某个位置接触时调用，这可能是长按的开始。
 
-If this recognizer doesn't win the arena, [onTertiaryLongPressCancel] is called next. Otherwise, [onTertiaryLongPressStart] is called next.
+此回调在指针按下事件之后触发。
 
-See also:
+如果此识别器未能在竞技场中胜出，接下来会调用 [onTertiaryLongPressCancel]；否则接下来会调用 [onTertiaryLongPressStart]。
 
-- [kTertiaryButton], the button this callback responds to.
-- [onLongPressDown], a similar callback but for a primary button.
-- [onSecondaryLongPressDown], a similar callback but for a secondary button.
-- [LongPressDownDetails], which is passed as an argument to this callback.
-- [GestureDetector.onTertiaryLongPressDown], which exposes this callback in a widget.
+另请参阅：
+
+- [kTertiaryButton]，此回调所响应的按钮。
+- [onLongPressDown]，与此类似但针对主按钮的回调。
+- [onSecondaryLongPressDown]，与此类似但针对次按钮的回调。
+- [LongPressDownDetails]，作为参数传递给此回调。
+- [GestureDetector.onTertiaryLongPressDown]，在组件中暴露此回调。
 
 ### onTertiaryLongPressEnd
-Called when the pointer stops contacting the screen after a long-press by a tertiary button.
 
-This is equivalent to (and is called immediately before) [onTertiaryLongPressUp]. The only difference between the two is that this callback contains details of the state of the pointer when it stopped contacting the screen, whereas [onTertiaryLongPressUp] does not.
+当第三按钮的长按手势结束、指针不再接触屏幕时调用。
 
-See also:
+此回调与 [onTertiaryLongPressUp] 等效（并紧随其前调用），二者唯一的区别在于此回调包含指针停止接触屏幕时的状态详情，而 [onTertiaryLongPressUp] 不包含。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressEndDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kTertiaryButton]，此回调所响应的按钮。
+- [LongPressEndDetails]，作为参数传递给此回调。
 
 ### onTertiaryLongPressMoveUpdate
-Called when moving after the long press by a tertiary button is recognized.
 
-See also:
+当第三按钮的长按手势被识别后发生移动时调用。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressMoveUpdateDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kTertiaryButton]，此回调所响应的按钮。
+- [LongPressMoveUpdateDetails]，作为参数传递给此回调。
 
 ### onTertiaryLongPressStart
-Called when a long press gesture by a tertiary button has been recognized.
 
-This is equivalent to (and is called immediately before) [onTertiaryLongPress]. The only difference between the two is that this callback contains details of the position at which the pointer initially contacted the screen, whereas [onTertiaryLongPress] does not.
+当识别出第三按钮的长按手势时调用。
 
-See also:
+此回调与 [onTertiaryLongPress] 等效（并紧随其前调用），二者唯一的区别在于此回调包含指针最初接触屏幕位置的详情，而 [onTertiaryLongPress] 不包含。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressStartDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [kTertiaryButton]，此回调所响应的按钮。
+- [LongPressStartDetails]，作为参数传递给此回调。
 
 ### onTertiaryLongPressUp
-Called when the pointer stops contacting the screen after a long-press by a tertiary button.
 
-This is equivalent to (and is called immediately after) [onTertiaryLongPressEnd]. The only difference between the two is that this callback does not contain details of the state of the pointer when it stopped contacting the screen.
+当第三按钮的长按手势结束、指针不再接触屏幕时调用。
 
-See also:
+此回调与 [onTertiaryLongPressEnd] 等效（并紧随其后调用），二者唯一的区别在于此回调不包含指针停止接触屏幕时的状态详情。
 
-- [kTertiaryButton], the button this callback responds to.
+另请参阅：
 
+- [kTertiaryButton]，此回调所响应的按钮。

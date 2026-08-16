@@ -3,21 +3,21 @@ title: TapGestureRecognizer
 slug: TapGestureRecognizer-class
 ---
 
-Recognizes taps.
+识别点击手势。
 
-Gesture recognizers take part in gesture arenas to enable potential gestures to be disambiguated from each other. This process is managed by a [GestureArenaManager].
+手势识别器会参与手势竞技场，以便区分各个潜在的手势。此过程由 [GestureArenaManager] 管理。
 
-[TapGestureRecognizer] considers all the pointers involved in the pointer event sequence as contributing to one gesture. For this reason, extra pointer interactions during a tap sequence are not recognized as additional taps. For example, down-1, down-2, up-1, up-2 produces only one tap on up-1.
+[TapGestureRecognizer] 会将该指针事件序列中涉及的所有指针都视为属于同一个手势。因此，在一次点击序列过程中出现的额外指针交互不会被识别为额外的点击。例如，按下 1、按下 2、抬起 1、抬起 2 这一序列只会在抬起 1 时产生一次点击。
 
-[TapGestureRecognizer] competes on pointer events of [kPrimaryButton] only when it has at least one non-null `onTap*` callback, on events of [kSecondaryButton] only when it has at least one non-null `onSecondaryTap*` callback, and on events of [kTertiaryButton] only when it has at least one non-null `onTertiaryTap*` callback. If it has no callbacks, it is a no-op.
+[TapGestureRecognizer] 只有在至少存在一个非空的 `onTap*` 回调时，才会参与 [kPrimaryButton] 指针事件的竞争；只有在至少存在一个非空的 `onSecondaryTap*` 回调时，才会参与 [kSecondaryButton] 事件的竞争；只有在至少存在一个非空的 `onTertiaryTap*` 回调时，才会参与 [kTertiaryButton] 事件的竞争。如果没有任何回调，它就是一个空操作。
 
 {@template flutter.gestures.tap.TapGestureRecognizer.allowedButtonsFilter}
-The [allowedButtonsFilter] argument only gives this recognizer the ability to limit the buttons it accepts. It does not provide the ability to recognize any buttons beyond the ones it already accepts: kPrimaryButton, kSecondaryButton or kTertiaryButton. Therefore, a combined value of `kPrimaryButton & kSecondaryButton` would be ignored, but `kPrimaryButton | kSecondaryButton` would be allowed, as long as only one of them is selected at a time.
+[allowedButtonsFilter] 参数只能让该识别器限制其接受的按钮，而不能让它识别超出其原本已支持的按钮范围（kPrimaryButton、kSecondaryButton 或 kTertiaryButton）。因此，`kPrimaryButton & kSecondaryButton` 这种组合值会被忽略，但 `kPrimaryButton | kSecondaryButton` 是被允许的，只要每次只选中其中一个即可。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [GestureDetector.onTap], which uses this recognizer.
+- [GestureDetector.onTap]，使用了该识别器。
 - [MultiTapGestureRecognizer]
 
 ## 构造函数
@@ -34,195 +34,206 @@ TapGestureRecognizer({
 })
 ```
 
-Creates a tap gesture recognizer.
+创建一个点击手势识别器。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
 
 ## 实例属性
 
 ### onSecondaryTap
+
 {@template flutter.gestures.tap.TapGestureRecognizer.onSecondaryTap}
-A pointer has stopped contacting the screen, which is recognized as a tap of a secondary button.
+某个指针已停止接触屏幕，该操作被识别为一次次按钮点击。
 {@endtemplate}
 
-This triggers on the up event, if the recognizer wins the arena with it or has previously won, immediately following [onSecondaryTapUp].
+如果该识别器凭此抬起事件赢得竞技场，或此前已经赢得竞技场，则会在抬起事件发生时触发此回调，紧随 [onSecondaryTapUp] 之后。
 
-If this recognizer doesn't win the arena, [onSecondaryTapCancel] is called instead.
+如果该识别器未能赢得竞技场，则会改为调用 [onSecondaryTapCancel]。
 
-See also:
+另请参阅：
 
-- [kSecondaryButton], the button this callback responds to.
-- [onSecondaryTapUp], which has the same timing but with details.
-- [GestureDetector.onSecondaryTap], which exposes this callback.
+- [kSecondaryButton]，此回调所响应的按钮。
+- [onSecondaryTapUp]，时机相同，但带有详情信息。
+- [GestureDetector.onSecondaryTap]，暴露了此回调。
 
 ### onSecondaryTapCancel
+
 {@template flutter.gestures.tap.TapGestureRecognizer.onSecondaryTapCancel}
-A pointer that previously triggered [onSecondaryTapDown] will not end up causing a tap.
+先前触发了 [onSecondaryTapDown] 的指针，最终不会导致一次点击。
 {@endtemplate}
 
-This triggers once the gesture loses the arena if [onSecondaryTapDown] has previously been triggered.
+如果之前已触发过 [onSecondaryTapDown]，则该手势一旦在竞技场中失利，就会触发此回调。
 
-If this recognizer wins the arena, [onSecondaryTapUp] is called instead.
+如果该识别器赢得了竞技场，则会改为调用 [onSecondaryTapUp]。
 
-See also:
+另请参阅：
 
-- [kSecondaryButton], the button this callback responds to.
-- [onTapCancel], a similar callback but for a primary button.
-- [onTertiaryTapCancel], a similar callback but for a tertiary button.
-- [GestureDetector.onSecondaryTapCancel], which exposes this callback.
+- [kSecondaryButton]，此回调所响应的按钮。
+- [onTapCancel]，类似的回调，但针对主按钮。
+- [onTertiaryTapCancel]，类似的回调，但针对第三按钮。
+- [GestureDetector.onSecondaryTapCancel]，暴露了此回调。
 
 ### onSecondaryTapDown
+
 {@template flutter.gestures.tap.TapGestureRecognizer.onSecondaryTapDown}
-A pointer has contacted the screen at a particular location with a secondary button, which might be the start of a secondary tap.
+某个指针已在某个位置以次按钮接触了屏幕，这可能是一次次按钮点击的开始。
 {@endtemplate}
 
-This triggers after the down event, once a short timeout ([deadline]) has elapsed, or once the gestures has won the arena, whichever comes first.
+此回调会在按下事件之后触发，触发时机为短暂超时（[deadline]）结束、或该手势已赢得竞技场，以两者中先发生的为准。
 
-If this recognizer doesn't win the arena, [onSecondaryTapCancel] is called next. Otherwise, [onSecondaryTapUp] is called next.
+如果该识别器未能赢得竞技场，接下来会调用 [onSecondaryTapCancel]；否则接下来会调用 [onSecondaryTapUp]。
 
-See also:
+另请参阅：
 
-- [kSecondaryButton], the button this callback responds to.
-- [onTapDown], a similar callback but for a primary button.
-- [onTertiaryTapDown], a similar callback but for a tertiary button.
-- [TapDownDetails], which is passed as an argument to this callback.
-- [GestureDetector.onSecondaryTapDown], which exposes this callback.
+- [kSecondaryButton]，此回调所响应的按钮。
+- [onTapDown]，类似的回调，但针对主按钮。
+- [onTertiaryTapDown]，类似的回调，但针对第三按钮。
+- [TapDownDetails]，作为该回调的参数被传入。
+- [GestureDetector.onSecondaryTapDown]，暴露了此回调。
 
 ### onSecondaryTapUp
+
 {@template flutter.gestures.tap.TapGestureRecognizer.onSecondaryTapUp}
-A pointer has stopped contacting the screen at a particular location, which is recognized as a tap of a secondary button.
+某个指针已在某个位置停止接触屏幕，该操作被识别为一次次按钮点击。
 {@endtemplate}
 
-This triggers on the up event if the recognizer wins the arena with it or has previously won.
+如果该识别器凭此抬起事件赢得竞技场，或此前已经赢得竞技场，则会在抬起事件发生时触发此回调。
 
-If this recognizer doesn't win the arena, [onSecondaryTapCancel] is called instead.
+如果该识别器未能赢得竞技场，则会改为调用 [onSecondaryTapCancel]。
 
-See also:
+另请参阅：
 
-- [onSecondaryTap], a handler triggered right after this one that doesn't pass any details about the tap.
-- [kSecondaryButton], the button this callback responds to.
-- [onTapUp], a similar callback but for a primary button.
-- [onTertiaryTapUp], a similar callback but for a tertiary button.
-- [TapUpDetails], which is passed as an argument to this callback.
-- [GestureDetector.onSecondaryTapUp], which exposes this callback.
+- [onSecondaryTap]，紧随此回调之后触发的处理程序，不传递有关该点击的任何详情。
+- [kSecondaryButton]，此回调所响应的按钮。
+- [onTapUp]，类似的回调，但针对主按钮。
+- [onTertiaryTapUp]，类似的回调，但针对第三按钮。
+- [TapUpDetails]，作为该回调的参数被传入。
+- [GestureDetector.onSecondaryTapUp]，暴露了此回调。
 
 ### onTap
-A pointer has stopped contacting the screen, which is recognized as a tap of a primary button.
 
-This triggers on the up event, if the recognizer wins the arena with it or has previously won, immediately following [onTapUp].
+某个指针已停止接触屏幕，该操作被识别为一次主按钮点击。
 
-If this recognizer doesn't win the arena, [onTapCancel] is called instead.
+如果该识别器凭此抬起事件赢得竞技场，或此前已经赢得竞技场，则会在抬起事件发生时触发此回调，紧随 [onTapUp] 之后。
 
-See also:
+如果该识别器未能赢得竞技场，则会改为调用 [onTapCancel]。
 
-- [kPrimaryButton], the button this callback responds to.
-- [onSecondaryTap], a similar callback but for a secondary button.
-- [onTapUp], which has the same timing but with details.
-- [GestureDetector.onTap], which exposes this callback.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
+- [onSecondaryTap]，类似的回调，但针对次按钮。
+- [onTapUp]，时机相同，但带有详情信息。
+- [GestureDetector.onTap]，暴露了此回调。
 
 ### onTapCancel
+
 {@template flutter.gestures.tap.TapGestureRecognizer.onTapCancel}
-A pointer that previously triggered [onTapDown] will not end up causing a tap.
+先前触发了 [onTapDown] 的指针，最终不会导致一次点击。
 {@endtemplate}
 
-This triggers once the gesture loses the arena if [onTapDown] has previously been triggered.
+如果之前已触发过 [onTapDown]，则该手势一旦在竞技场中失利，就会触发此回调。
 
-If this recognizer wins the arena, [onTapUp] and [onTap] are called instead.
+如果该识别器赢得了竞技场，则会改为调用 [onTapUp] 和 [onTap]。
 
-See also:
+另请参阅：
 
-- [kPrimaryButton], the button this callback responds to.
-- [onSecondaryTapCancel], a similar callback but for a secondary button.
-- [onTertiaryTapCancel], a similar callback but for a tertiary button.
-- [GestureDetector.onTapCancel], which exposes this callback.
+- [kPrimaryButton]，此回调所响应的按钮。
+- [onSecondaryTapCancel]，类似的回调，但针对次按钮。
+- [onTertiaryTapCancel]，类似的回调，但针对第三按钮。
+- [GestureDetector.onTapCancel]，暴露了此回调。
 
 ### onTapDown
+
 {@template flutter.gestures.tap.TapGestureRecognizer.onTapDown}
-A pointer has contacted the screen at a particular location with a primary button, which might be the start of a tap.
+某个指针已在某个位置以主按钮接触了屏幕，这可能是一次点击的开始。
 {@endtemplate}
 
-This triggers after the down event, once a short timeout ([deadline]) has elapsed, or once the gestures has won the arena, whichever comes first.
+此回调会在按下事件之后触发，触发时机为短暂超时（[deadline]）结束、或该手势已赢得竞技场，以两者中先发生的为准。
 
-If this recognizer doesn't win the arena, [onTapCancel] is called next. Otherwise, [onTapUp] is called next.
+如果该识别器未能赢得竞技场，接下来会调用 [onTapCancel]；否则接下来会调用 [onTapUp]。
 
-See also:
+另请参阅：
 
-- [kPrimaryButton], the button this callback responds to.
-- [onSecondaryTapDown], a similar callback but for a secondary button.
-- [onTertiaryTapDown], a similar callback but for a tertiary button.
-- [TapDownDetails], which is passed as an argument to this callback.
-- [GestureDetector.onTapDown], which exposes this callback.
+- [kPrimaryButton]，此回调所响应的按钮。
+- [onSecondaryTapDown]，类似的回调，但针对次按钮。
+- [onTertiaryTapDown]，类似的回调，但针对第三按钮。
+- [TapDownDetails]，作为该回调的参数被传入。
+- [GestureDetector.onTapDown]，暴露了此回调。
 
 ### onTapMove
-A pointer that triggered a tap has moved.
 
-This callback is triggered after the tap gesture has been recognized and the pointer starts to move.
+触发了点击的指针发生了移动。
 
-If the pointer moves beyond the `postAcceptSlopTolerance` distance, the tap will be canceled. To make `onTapMove` more useful, consider setting `postAcceptSlopTolerance` to a larger value, or to `null` for no limit on movement.
+该点击手势被识别、且指针开始移动之后，会触发此回调。
 
-See also:
+如果指针移动超出 `postAcceptSlopTolerance` 所定义的距离，该点击就会被取消。若想让 `onTapMove` 更有用，可以考虑将 `postAcceptSlopTolerance` 设置为一个较大的值，或设置为 `null` 以不限制移动距离。
 
-- [kPrimaryButton], the button this callback responds to.
-- [GestureDetector.onTapMove], which exposes this callback.
+另请参阅：
+
+- [kPrimaryButton]，此回调所响应的按钮。
+- [GestureDetector.onTapMove]，暴露了此回调。
 
 ### onTapUp
+
 {@template flutter.gestures.tap.TapGestureRecognizer.onTapUp}
-A pointer has stopped contacting the screen at a particular location, which is recognized as a tap of a primary button.
+某个指针已在某个位置停止接触屏幕，该操作被识别为一次主按钮点击。
 {@endtemplate}
 
-This triggers on the up event, if the recognizer wins the arena with it or has previously won, immediately followed by [onTap].
+如果该识别器凭此抬起事件赢得竞技场，或此前已经赢得竞技场，则会在抬起事件发生时触发此回调，紧随其后会调用 [onTap]。
 
-If this recognizer doesn't win the arena, [onTapCancel] is called instead.
+如果该识别器未能赢得竞技场，则会改为调用 [onTapCancel]。
 
-See also:
+另请参阅：
 
-- [kPrimaryButton], the button this callback responds to.
-- [onSecondaryTapUp], a similar callback but for a secondary button.
-- [onTertiaryTapUp], a similar callback but for a tertiary button.
-- [TapUpDetails], which is passed as an argument to this callback.
-- [GestureDetector.onTapUp], which exposes this callback.
+- [kPrimaryButton]，此回调所响应的按钮。
+- [onSecondaryTapUp]，类似的回调，但针对次按钮。
+- [onTertiaryTapUp]，类似的回调，但针对第三按钮。
+- [TapUpDetails]，作为该回调的参数被传入。
+- [GestureDetector.onTapUp]，暴露了此回调。
 
 ### onTertiaryTapCancel
-A pointer that previously triggered [onTertiaryTapDown] will not end up causing a tap.
 
-This triggers once the gesture loses the arena if [onTertiaryTapDown] has previously been triggered.
+先前触发了 [onTertiaryTapDown] 的指针，最终不会导致一次点击。
 
-If this recognizer wins the arena, [onTertiaryTapUp] is called instead.
+如果之前已触发过 [onTertiaryTapDown]，则该手势一旦在竞技场中失利，就会触发此回调。
 
-See also:
+如果该识别器赢得了竞技场，则会改为调用 [onTertiaryTapUp]。
 
-- [kSecondaryButton], the button this callback responds to.
-- [onTapCancel], a similar callback but for a primary button.
-- [onSecondaryTapCancel], a similar callback but for a secondary button.
-- [GestureDetector.onTertiaryTapCancel], which exposes this callback.
+另请参阅：
+
+- [kSecondaryButton]，此回调所响应的按钮。
+- [onTapCancel]，类似的回调，但针对主按钮。
+- [onSecondaryTapCancel]，类似的回调，但针对次按钮。
+- [GestureDetector.onTertiaryTapCancel]，暴露了此回调。
 
 ### onTertiaryTapDown
-A pointer has contacted the screen at a particular location with a tertiary button, which might be the start of a tertiary tap.
 
-This triggers after the down event, once a short timeout ([deadline]) has elapsed, or once the gestures has won the arena, whichever comes first.
+某个指针已在某个位置以第三按钮接触了屏幕，这可能是一次第三按钮点击的开始。
 
-If this recognizer doesn't win the arena, [onTertiaryTapCancel] is called next. Otherwise, [onTertiaryTapUp] is called next.
+此回调会在按下事件之后触发，触发时机为短暂超时（[deadline]）结束、或该手势已赢得竞技场，以两者中先发生的为准。
 
-See also:
+如果该识别器未能赢得竞技场，接下来会调用 [onTertiaryTapCancel]；否则接下来会调用 [onTertiaryTapUp]。
 
-- [kTertiaryButton], the button this callback responds to.
-- [onTapDown], a similar callback but for a primary button.
-- [onSecondaryTapDown], a similar callback but for a secondary button.
-- [TapDownDetails], which is passed as an argument to this callback.
-- [GestureDetector.onTertiaryTapDown], which exposes this callback.
+另请参阅：
+
+- [kTertiaryButton]，此回调所响应的按钮。
+- [onTapDown]，类似的回调，但针对主按钮。
+- [onSecondaryTapDown]，类似的回调，但针对次按钮。
+- [TapDownDetails]，作为该回调的参数被传入。
+- [GestureDetector.onTertiaryTapDown]，暴露了此回调。
 
 ### onTertiaryTapUp
-A pointer has stopped contacting the screen at a particular location, which is recognized as a tap of a tertiary button.
 
-This triggers on the up event if the recognizer wins the arena with it or has previously won.
+某个指针已在某个位置停止接触屏幕，该操作被识别为一次第三按钮点击。
 
-If this recognizer doesn't win the arena, [onTertiaryTapCancel] is called instead.
+如果该识别器凭此抬起事件赢得竞技场，或此前已经赢得竞技场，则会在抬起事件发生时触发此回调。
 
-See also:
+如果该识别器未能赢得竞技场，则会改为调用 [onTertiaryTapCancel]。
 
-- [kTertiaryButton], the button this callback responds to.
-- [onTapUp], a similar callback but for a primary button.
-- [onSecondaryTapUp], a similar callback but for a secondary button.
-- [TapUpDetails], which is passed as an argument to this callback.
-- [GestureDetector.onTertiaryTapUp], which exposes this callback.
+另请参阅：
 
+- [kTertiaryButton]，此回调所响应的按钮。
+- [onTapUp]，类似的回调，但针对主按钮。
+- [onSecondaryTapUp]，类似的回调，但针对次按钮。
+- [TapUpDetails]，作为该回调的参数被传入。
+- [GestureDetector.onTertiaryTapUp]，暴露了此回调。

@@ -7,5 +7,4 @@ slug: GestureMultiTapCallback-typedef
 typedef GestureMultiTapCallback = void Function(int pointer)
 ```
 
-Signature used by [MultiTapGestureRecognizer] for when a tap has occurred.
-
+[MultiTapGestureRecognizer] 在发生一次点击时所使用的回调签名。

@@ -3,7 +3,7 @@ title: Velocity
 slug: Velocity-class
 ---
 
-A velocity in two dimensions.
+二维空间中的一个速度。
 
 ## 构造函数
 
@@ -13,17 +13,19 @@ A velocity in two dimensions.
 const Velocity({required Offset pixelsPerSecond})
 ```
 
-Creates a [Velocity].
+创建一个 [Velocity]。
 
 ## 静态属性
 
 ### zero
-A velocity that isn't moving at all.
+
+一个完全静止、没有任何移动的速度。
 
 ## 实例属性
 
 ### pixelsPerSecond
-The number of pixels per second of velocity in the x and y directions.
+
+x 方向和 y 方向上速度的每秒像素数。
 
 ## 实例方法
 
@@ -33,11 +35,11 @@ The number of pixels per second of velocity in the x and y directions.
 Velocity clampMagnitude(double minValue, double maxValue)
 ```
 
-Return a velocity whose magnitude has been clamped to [minValue] and [maxValue].
+返回一个大小被限制在 [minValue] 和 [maxValue] 之间的速度。
 
-If the magnitude of this Velocity is less than minValue then return a new Velocity with the same direction and with magnitude [minValue]. Similarly, if the magnitude of this Velocity is greater than maxValue then return a new Velocity with the same direction and magnitude [maxValue].
+如果此 Velocity 的大小小于 minValue，则返回一个方向相同、大小为 [minValue] 的新 Velocity。类似地，如果此 Velocity 的大小大于 maxValue，则返回一个方向相同、大小为 [maxValue] 的新 Velocity。
 
-If the magnitude of this Velocity is within the specified bounds then just return this.
+如果此 Velocity 的大小本就在指定范围之内，则直接返回自身。
 
 ## 操作符
 
@@ -47,7 +49,7 @@ If the magnitude of this Velocity is within the specified bounds then just retur
 Velocity operator +(Velocity other)
 ```
 
-Return the sum of two velocities.
+返回两个速度之和。
 
 ### -
 
@@ -55,7 +57,7 @@ Return the sum of two velocities.
 Velocity operator -()
 ```
 
-Return the negation of a velocity.
+返回一个速度的负值。
 
 ### -
 
@@ -63,5 +65,4 @@ Return the negation of a velocity.
 Velocity operator -(Velocity other)
 ```
 
-Return the difference of two velocities.
-
+返回两个速度之差。

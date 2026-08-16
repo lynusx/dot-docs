@@ -3,11 +3,11 @@ title: PointerPanZoomEndEvent
 slug: PointerPanZoomEndEvent-class
 ---
 
-The pan/zoom on this pointer has ended.
+此指针上的平移/缩放操作已结束。
 
-See also:
+另请参阅：
 
-- [Listener.onPointerPanZoomEnd], which allows callers to be notified of these events in a widget tree.
+- [Listener.onPointerPanZoomEnd]，允许调用者在组件树中收到这些事件的通知。
 
 ## 构造函数
 
@@ -25,5 +25,4 @@ const PointerPanZoomEndEvent({
 })
 ```
 
-Creates a pointer pan/zoom end event.
-
+创建一个指针平移/缩放结束事件。

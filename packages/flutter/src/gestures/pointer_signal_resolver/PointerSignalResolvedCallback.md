@@ -7,5 +7,4 @@ slug: PointerSignalResolvedCallback-typedef
 typedef PointerSignalResolvedCallback = void Function(PointerSignalEvent event)
 ```
 
-The callback to register with a [PointerSignalResolver] to express interest in a pointer signal event.
-
+向 [PointerSignalResolver] 注册的回调函数，用于表明对某个指针信号事件的处理意向。

@@ -3,11 +3,11 @@ title: SerialTapUpDetails
 slug: SerialTapUpDetails-class
 ---
 
-Details for [GestureSerialTapUpCallback], such as the tap count within the series.
+[GestureSerialTapUpCallback] 的详情，例如该系列中的点击次数。
 
-See also:
+另请参阅：
 
-- [SerialTapGestureRecognizer], which passes this information to its [SerialTapGestureRecognizer.onSerialTapUp] callback.
+- [SerialTapGestureRecognizer]，将此信息传递给其 [SerialTapGestureRecognizer.onSerialTapUp] 回调。
 
 ## 构造函数
 
@@ -22,27 +22,30 @@ SerialTapUpDetails({
 })
 ```
 
-Creates details for a [GestureSerialTapUpCallback].
+为 [GestureSerialTapUpCallback] 创建详情。
 
-The `count` argument must be greater than zero.
+`count` 参数必须大于零。
 
 ## 实例属性
 
 ### count
-The number of consecutive taps that this tap represents.
 
-This value will always be greater than zero. When the first pointer in a possible series completes its tap, this value will be `1`, the second tap in a double-tap will be `2`, and so on.
+此次点击所代表的连续点击次数。
 
-If a tap is determined to not be in the same series as the tap that preceded it (e.g. because too much time elapsed between the two taps or the two taps had too much distance between them), then this count will reset back to `1`, and a new series will have begun.
+此值始终大于零。当可能构成系列的第一个指针完成点击时，此值为 `1`；双击中的第二次点击时为 `2`，依此类推。
+
+如果判定某次点击与之前的点击不属于同一系列（例如两次点击之间间隔时间过长，或两次点击间距过大），则此次数会重置为 `1`，并开始一个新的系列。
 
 ### globalPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### kind
-The kind of the device that initiated the event.
+
+引发该事件的设备种类。
 
 ### localPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
-

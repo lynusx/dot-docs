@@ -3,7 +3,7 @@ title: LeastSquaresSolver
 slug: LeastSquaresSolver-class
 ---
 
-Uses the least-squares algorithm to fit a polynomial to a set of data.
+使用最小二乘算法为一组数据拟合多项式。
 
 ## 构造函数
 
@@ -13,18 +13,21 @@ Uses the least-squares algorithm to fit a polynomial to a set of data.
 LeastSquaresSolver(List<double> x, List<double> y, List<double> w)
 ```
 
-Creates a least-squares solver.
+创建一个最小二乘求解器。
 
 ## 实例属性
 
 ### w
-The weight to use for each data point.
+
+每个数据点使用的权重。
 
 ### x
-The x-coordinates of each data point.
+
+每个数据点的 x 坐标。
 
 ### y
-The y-coordinates of each data point.
+
+每个数据点的 y 坐标。
 
 ## 实例方法
 
@@ -34,7 +37,6 @@ The y-coordinates of each data point.
 PolynomialFit? solve(int degree)
 ```
 
-Fits a polynomial of the given degree to the data points.
+为数据点拟合一个给定次数的多项式。
 
-When there is not enough data to fit a curve null is returned.
-
+当数据不足以拟合出曲线时，返回 null。

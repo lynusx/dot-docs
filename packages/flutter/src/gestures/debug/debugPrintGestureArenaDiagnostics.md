@@ -3,12 +3,11 @@ title: debugPrintGestureArenaDiagnostics
 slug: debugPrintGestureArenaDiagnostics-variable
 ---
 
-Prints information about gesture recognizers and gesture arenas.
+打印关于手势识别器和手势竞技场的信息。
 
-This flag only has an effect in debug mode.
+此标志仅在调试模式下生效。
 
-See also:
+另请参阅：
 
-- [GestureArenaManager], the class that manages gesture arenas.
-- [debugPrintRecognizerCallbacksTrace], for debugging issues with gesture recognizers.
-
+- [GestureArenaManager]，管理手势竞技场的类。
+- [debugPrintRecognizerCallbacksTrace]，用于调试手势识别器相关的问题。

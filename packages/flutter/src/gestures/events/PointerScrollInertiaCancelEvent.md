@@ -3,14 +3,14 @@ title: PointerScrollInertiaCancelEvent
 slug: PointerScrollInertiaCancelEvent-class
 ---
 
-The pointer issued a scroll-inertia cancel event.
+该指针发出了一个滚动惯性取消事件。
 
-Touching the trackpad immediately after a scroll is an example of an event that would create a [PointerScrollInertiaCancelEvent].
+在滚动后立即触碰触控板，就是会创建 [PointerScrollInertiaCancelEvent] 的一个事件示例。
 
-See also:
+另请参阅：
 
-- [Listener.onPointerSignal], which allows callers to be notified of these events in a widget tree.
-- [PointerSignalResolver], which provides an opt-in mechanism whereby participating agents may disambiguate an event's target.
+- [Listener.onPointerSignal]，允许调用者在组件树中收到这些事件的通知。
+- [PointerSignalResolver]，提供一种可选加入的机制，让参与其中的代理可以消除事件目标的歧义。
 
 ## 构造函数
 
@@ -27,5 +27,4 @@ const PointerScrollInertiaCancelEvent({
 })
 ```
 
-Creates a pointer scroll-inertia cancel event.
-
+创建一个指针滚动惯性取消事件。

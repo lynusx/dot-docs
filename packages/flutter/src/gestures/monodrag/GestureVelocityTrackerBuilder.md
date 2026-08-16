@@ -8,7 +8,6 @@ typedef GestureVelocityTrackerBuilder =
     VelocityTracker Function(PointerEvent event)
 ```
 
-Signature for a function that builds a [VelocityTracker].
+用于构建 [VelocityTracker] 的函数签名。
 
-Used by [DragGestureRecognizer.velocityTrackerBuilder].
-
+由 [DragGestureRecognizer.velocityTrackerBuilder] 使用。

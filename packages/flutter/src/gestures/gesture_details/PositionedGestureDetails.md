@@ -3,9 +3,9 @@ title: PositionedGestureDetails
 slug: PositionedGestureDetails-class
 ---
 
-An abstract interface representing gesture details that include positional information.
+一个抽象接口，表示包含位置信息的手势详情。
 
-This class serve as a common interface for gesture details that involve positional data, such as dragging and tapping. It simplifies gesture handling by enabling the use of shared logic across multiple gesture types, users can create a method to handle a single gesture details with this position information. For example:
+此类作为涉及位置数据的手势详情（如拖拽和点击）的公共接口。它使多种手势类型可以共用同一套处理逻辑，从而简化手势处理——用户可以创建一个方法，借助该位置信息统一处理某一手势的详情。例如：
 
 ```dart
 void handlePositionedGestures(PositionedGestureDetails details) {
@@ -24,25 +24,26 @@ const PositionedGestureDetails({
 })
 ```
 
-Creates details with positions.
+创建带有位置信息的详情。
 
 ## 实例属性
 
 ### globalPosition
+
 {@template flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
-The global position at which the pointer interacts with the screen.
+指针与屏幕交互时所处的全局位置。
 
-See also:
+另请参阅：
 
-- [localPosition], which is the [globalPosition] transformed to the coordinate space of the event receiver.
-{@endtemplate}
+- [localPosition]，即 [globalPosition] 转换到事件接收者坐标空间后的位置。
+  {@endtemplate}
 
 ### localPosition
+
 {@template flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
-The local position in the coordinate system of the event receiver at which the pointer interacts with the screen.
+指针与屏幕交互时，在事件接收者坐标系中的局部位置。
 
-See also:
+另请参阅：
 
-- [globalPosition], which is the global position at which the pointer interacts with the screen.
-{@endtemplate}
-
+- [globalPosition]，即指针与屏幕交互时所处的全局位置。
+  {@endtemplate}

@@ -3,9 +3,9 @@ title: MultiDragPointerState
 slug: MultiDragPointerState-class
 ---
 
-Per-pointer state for a [MultiDragGestureRecognizer].
+[MultiDragGestureRecognizer] 中每个指针各自的状态。
 
-A [MultiDragGestureRecognizer] tracks each pointer separately. The state for each pointer is a subclass of [MultiDragPointerState].
+[MultiDragGestureRecognizer] 分别追踪每个指针。每个指针的状态都是 [MultiDragPointerState] 的一个子类。
 
 ## 构造函数
 
@@ -19,28 +19,32 @@ MultiDragPointerState(
 )
 ```
 
-Creates per-pointer state for a [MultiDragGestureRecognizer].
+为 [MultiDragGestureRecognizer] 创建每个指针各自的状态。
 
 ## 实例属性
 
 ### gestureSettings
-Device specific gesture configuration that should be preferred over framework constants.
 
-These settings are commonly retrieved from a [MediaQuery].
+设备特定的手势配置，应优先于框架常量使用。
+
+这些设置通常从 [MediaQuery] 获取。
 
 ### initialPosition
-The global coordinates of the pointer when the pointer contacted the screen.
+
+指针接触屏幕那一刻的全局坐标。
 
 ### kind
-The kind of pointer performing the multi-drag gesture.
 
-Used by subclasses to determine the appropriate hit slop, for example.
+执行该多指拖动手势的指针类型。
+
+子类可用它来确定合适的命中容差（hit slop）等内容。
 
 ### pendingDelta
-no setter
-The offset of the pointer from the last position that was reported to the client.
 
-After the pointer contacts the screen, the pointer might move some distance before this movement will be recognized as a drag. This field accumulates that movement so that we can report it to the client after the drag starts.
+无设置器
+指针相对于上次报告给客户端的位置的偏移量。
+
+指针接触屏幕后，可能会先移动一段距离，之后这段移动才会被识别为拖动。此字段会累积这段移动量，以便在拖动开始后将其报告给客户端。
 
 ## 实例方法
 
@@ -50,9 +54,9 @@ After the pointer contacts the screen, the pointer might move some distance befo
 void accepted(GestureMultiDragStartCallback starter)
 ```
 
-Called when the gesture was accepted.
+当该手势被接受时调用。
 
-Either immediately or at some future point before the gesture is disposed, call starter(), passing it initialPosition, to start the drag.
+可以立即调用，也可以在该手势被释放之前的某个未来时刻调用 starter()，并传入 initialPosition，以启动拖动。
 
 ### checkForResolutionAfterMove
 
@@ -60,7 +64,7 @@ Either immediately or at some future point before the gesture is disposed, call 
 void checkForResolutionAfterMove()
 ```
 
-Override this to call resolve() if the drag should be accepted or rejected. This is called when a pointer movement is received, but only if the gesture has not yet been resolved.
+重写此方法，在拖动应被接受或拒绝时调用 resolve()。此方法会在收到指针移动事件时被调用，但仅在该手势尚未被裁定时才会调用。
 
 ### dispose
 
@@ -68,7 +72,7 @@ Override this to call resolve() if the drag should be accepted or rejected. This
 void dispose()
 ```
 
-Releases any resources used by the object.
+释放该对象使用的所有资源。
 
 ### rejected
 
@@ -76,9 +80,9 @@ Releases any resources used by the object.
 void rejected()
 ```
 
-Called when the gesture was rejected.
+当该手势被拒绝时调用。
 
-The [dispose] method will be called immediately following this.
+紧随其后会立即调用 [dispose] 方法。
 
 ### resolve
 
@@ -86,5 +90,4 @@ The [dispose] method will be called immediately following this.
 void resolve(GestureDisposition disposition)
 ```
 
-Resolve this pointer's entry in the [GestureArenaManager] with the given disposition.
-
+以给定的裁定结果，解析该指针在 [GestureArenaManager] 中的条目。

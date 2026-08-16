@@ -3,9 +3,9 @@ title: OffsetPair
 slug: OffsetPair-class
 ---
 
-A container for a [local] and [global] [Offset] pair.
+一个容器，包含一对 [local]（本地）和 [global]（全局）[Offset]。
 
-Usually, the [global] [Offset] is in the coordinate space of the screen after conversion to logical pixels and the [local] offset is the same [Offset], but transformed to a local coordinate space.
+通常，[global] [Offset] 处于转换为逻辑像素后的屏幕坐标空间中，而 [local] 偏移量是同一个 [Offset]，但已变换到本地坐标空间。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ Usually, the [global] [Offset] is in the coordinate space of the screen after co
 const OffsetPair({required Offset local, required Offset global})
 ```
 
-Creates a [OffsetPair] combining a [local] and [global] [Offset].
+创建一个 [OffsetPair]，将 [local] 和 [global] [Offset] 组合在一起。
 
 ### fromEventDelta
 
@@ -23,7 +23,7 @@ Creates a [OffsetPair] combining a [local] and [global] [Offset].
 OffsetPair.fromEventDelta(PointerEvent event)
 ```
 
-Creates a [OffsetPair] from [PointerEvent.localDelta] and [PointerEvent.delta].
+根据 [PointerEvent.localDelta] 和 [PointerEvent.delta] 创建一个 [OffsetPair]。
 
 ### fromEventPosition
 
@@ -31,20 +31,23 @@ Creates a [OffsetPair] from [PointerEvent.localDelta] and [PointerEvent.delta].
 OffsetPair.fromEventPosition(PointerEvent event)
 ```
 
-Creates a [OffsetPair] from [PointerEvent.localPosition] and [PointerEvent.position].
+根据 [PointerEvent.localPosition] 和 [PointerEvent.position] 创建一个 [OffsetPair]。
 
 ## 静态属性
 
 ### zero
-A [OffsetPair] where both [Offset]s are [Offset.zero].
+
+一个两个 [Offset] 均为 [Offset.zero] 的 [OffsetPair]。
 
 ## 实例属性
 
 ### global
-The [Offset] in the global coordinate space after conversion to logical pixels.
+
+转换为逻辑像素后、处于全局坐标空间中的 [Offset]。
 
 ### local
-The [Offset] in the local coordinate space.
+
+处于本地坐标空间中的 [Offset]。
 
 ## 操作符
 
@@ -54,7 +57,7 @@ The [Offset] in the local coordinate space.
 OffsetPair operator +(OffsetPair other)
 ```
 
-Adds the `other.global` to [global] and `other.local` to [local].
+将 `other.global` 加到 [global] 上，将 `other.local` 加到 [local] 上。
 
 ### -
 
@@ -62,5 +65,4 @@ Adds the `other.global` to [global] and `other.local` to [local].
 OffsetPair operator -(OffsetPair other)
 ```
 
-Subtracts the `other.global` from [global] and `other.local` from [local].
-
+从 [global] 中减去 `other.global`，从 [local] 中减去 `other.local`。

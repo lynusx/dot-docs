@@ -3,15 +3,15 @@ title: TapDragUpDetails
 slug: TapDragUpDetails-class
 ---
 
-Details for [GestureTapDragUpCallback], such as the number of consecutive taps.
+[GestureTapDragUpCallback] 的详情，例如连续点击的次数。
 
-See also:
+另请参阅：
 
-- [BaseTapAndDragGestureRecognizer], which passes this information to its [BaseTapAndDragGestureRecognizer.onTapUp] callback.
-- [TapDragDownDetails], the details for [GestureTapDragDownCallback].
-- [TapDragStartDetails], the details for [GestureTapDragStartCallback].
-- [TapDragUpdateDetails], the details for [GestureTapDragUpdateCallback].
-- [TapDragEndDetails], the details for [GestureTapDragEndCallback].
+- [BaseTapAndDragGestureRecognizer]，将此信息传递给其 [BaseTapAndDragGestureRecognizer.onTapUp] 回调。
+- [TapDragDownDetails]，[GestureTapDragDownCallback] 的详情。
+- [TapDragStartDetails]，[GestureTapDragStartCallback] 的详情。
+- [TapDragUpdateDetails]，[GestureTapDragUpdateCallback] 的详情。
+- [TapDragEndDetails]，[GestureTapDragEndCallback] 的详情。
 
 ## 构造函数
 
@@ -26,21 +26,24 @@ TapDragUpDetails({
 })
 ```
 
-Creates details for a [GestureTapDragUpCallback].
+为 [GestureTapDragUpCallback] 创建详情。
 
 ## 实例属性
 
 ### consecutiveTapCount
-If this tap is in a series of taps, then this value represents the number in the series this tap is.
+
+如果此次点击属于一系列点击中的一个，则该值表示此次点击在该系列中的序号。
 
 ### globalPosition
-override
+
+重写
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### kind
-The kind of the device that initiated the event.
+
+触发该事件的设备类型。
 
 ### localPosition
-override
-{@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
+重写
+{@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}

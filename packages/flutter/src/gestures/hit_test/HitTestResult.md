@@ -3,7 +3,7 @@ title: HitTestResult
 slug: HitTestResult-class
 ---
 
-The result of performing a hit test.
+执行一次命中测试所得的结果。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ The result of performing a hit test.
 HitTestResult()
 ```
 
-Creates an empty hit test result.
+创建一个空的命中测试结果。
 
 ### wrap
 
@@ -21,17 +21,18 @@ Creates an empty hit test result.
 HitTestResult.wrap(HitTestResult result)
 ```
 
-Wraps `result` (usually a subtype of [HitTestResult]) to create a generic [HitTestResult].
+包装 `result`（通常是 [HitTestResult] 的某个子类型），创建一个通用的 [HitTestResult]。
 
-The [HitTestEntry]s added to the returned [HitTestResult] are also added to the wrapped `result` (both share the same underlying data structure to store [HitTestEntry]s).
+添加到返回的 [HitTestResult] 中的 [HitTestEntry] 也会被添加到被包装的 `result` 中（两者共享同一套用于存储 [HitTestEntry] 的底层数据结构）。
 
 ## 实例属性
 
 ### path
-no setter
-An unmodifiable list of [HitTestEntry] objects recorded during the hit test.
 
-The first entry in the path is the most specific, typically the one at the leaf of tree being hit tested. Event propagation starts with the most specific (i.e., first) entry and proceeds in order through the path.
+无 setter
+命中测试过程中记录下的、不可修改的 [HitTestEntry] 对象列表。
+
+path 中的第一个条目最为具体，通常是被测试树中位于叶子节点的那个。事件传播从最具体（即第一个）的条目开始，并沿 path 依次进行。
 
 ## 实例方法
 
@@ -41,9 +42,9 @@ The first entry in the path is the most specific, typically the one at the leaf 
 void add(HitTestEntry entry)
 ```
 
-Add a [HitTestEntry] to the path.
+将一个 [HitTestEntry] 添加到 path 中。
 
-The new entry is added at the end of the path, which means entries should be added in order from most specific to least specific, typically during an upward walk of the tree being hit tested.
+新条目会被添加到 path 的末尾，这意味着条目应当按从最具体到最不具体的顺序添加，通常是在向上遍历被测试树的过程中完成的。
 
 ### popTransform
 
@@ -51,15 +52,15 @@ The new entry is added at the end of the path, which means entries should be add
 void popTransform()
 ```
 
-Removes the last transform added via [pushTransform] or [pushOffset].
+移除通过 [pushTransform] 或 [pushOffset] 添加的最后一个变换。
 
-This method is only to be used by subclasses, which must provide coordinate space specific public wrappers around this function for their users (see [BoxHitTestResult.addWithPaintTransform] for such an example).
+此方法仅供子类使用，子类必须为其使用者提供针对特定坐标空间的公开包装方法（参见 [BoxHitTestResult.addWithPaintTransform] 这个示例）。
 
-This method must be called after hit testing is done on a child that required a call to [pushTransform] or [pushOffset].
+在对某个需要调用 [pushTransform] 或 [pushOffset] 的子节点完成命中测试后，必须调用此方法。
 
-See also:
+另请参阅：
 
-- [pushTransform] and [pushOffset], which describes the use case of this function pair in more details.
+- [pushTransform] 和 [pushOffset]，详细描述了这对函数的使用场景。
 
 ### pushOffset
 
@@ -67,19 +68,19 @@ See also:
 void pushOffset(Offset offset)
 ```
 
-Pushes a new translation offset that is to be applied to all future [HitTestEntry]s added via [add] until it is removed via [popTransform].
+压入一个新的平移偏移量，此后通过 [add] 添加的所有 [HitTestEntry] 都会应用该偏移量，直到通过 [popTransform] 将其移除为止。
 
-This method is only to be used by subclasses, which must provide coordinate space specific public wrappers around this function for their users (see [BoxHitTestResult.addWithPaintOffset] for such an example).
+此方法仅供子类使用，子类必须为其使用者提供针对特定坐标空间的公开包装方法（参见 [BoxHitTestResult.addWithPaintOffset] 这个示例）。
 
-The provided `offset` should describe how to transform [PointerEvent]s from the coordinate space of the method caller to the coordinate space of its children. Usually `offset` is the inverse of the offset of the child relative to the parent.
+提供的 `offset` 应描述如何将 [PointerEvent] 从方法调用者的坐标空间变换到其子节点的坐标空间。通常 `offset` 是子节点相对于父节点偏移量的反值。
 
-[HitTestable]s need to call this method indirectly through a convenience method defined on a subclass before hit testing a child that does not have the same origin as the parent. After hit testing the child, [popTransform] has to be called to remove the child-specific `transform`.
+在对与父节点原点不同的子节点执行命中测试之前，[HitTestable] 需要通过子类中定义的便捷方法间接调用此方法。完成对该子节点的命中测试后，必须调用 [popTransform] 以移除该子节点专属的 `transform`。
 
-See also:
+另请参阅：
 
-- [pushTransform], which is similar to [pushOffset] but allows general transform besides translation.
-- [BoxHitTestResult.addWithPaintOffset], which is a public wrapper around this function for hit testing on [RenderBox]s.
-- [SliverHitTestResult.addWithAxisOffset], which is a public wrapper around this function for hit testing on [RenderSliver]s.
+- [pushTransform]，与 [pushOffset] 类似，但除了平移之外还支持通用变换。
+- [BoxHitTestResult.addWithPaintOffset]，此函数针对 [RenderBox] 命中测试的公开包装方法。
+- [SliverHitTestResult.addWithAxisOffset]，此函数针对 [RenderSliver] 命中测试的公开包装方法。
 
 ### pushTransform
 
@@ -87,18 +88,17 @@ See also:
 void pushTransform(Matrix4 transform)
 ```
 
-Pushes a new transform matrix that is to be applied to all future [HitTestEntry]s added via [add] until it is removed via [popTransform].
+压入一个新的变换矩阵，此后通过 [add] 添加的所有 [HitTestEntry] 都会应用该变换，直到通过 [popTransform] 将其移除为止。
 
-This method is only to be used by subclasses, which must provide coordinate space specific public wrappers around this function for their users (see [BoxHitTestResult.addWithPaintTransform] for such an example).
+此方法仅供子类使用，子类必须为其使用者提供针对特定坐标空间的公开包装方法（参见 [BoxHitTestResult.addWithPaintTransform] 这个示例）。
 
-The provided `transform` matrix should describe how to transform [PointerEvent]s from the coordinate space of the method caller to the coordinate space of its children. In most cases `transform` is derived from running the inverted result of [RenderObject.applyPaintTransform] through [PointerEvent.removePerspectiveTransform] to remove the perspective component.
+提供的 `transform` 矩阵应描述如何将 [PointerEvent] 从方法调用者的坐标空间变换到其子节点的坐标空间。在大多数情况下，`transform` 是通过对 [RenderObject.applyPaintTransform] 的求逆结果运行 [PointerEvent.removePerspectiveTransform] 以移除透视分量而得到的。
 
-If the provided `transform` is a translation matrix, it is much faster to use [pushOffset] with the translation offset instead.
+如果提供的 `transform` 是一个平移矩阵，使用带有该平移偏移量的 [pushOffset] 会快得多。
 
-[HitTestable]s need to call this method indirectly through a convenience method defined on a subclass before hit testing a child that does not have the same origin as the parent. After hit testing the child, [popTransform] has to be called to remove the child-specific `transform`.
+在对与父节点原点不同的子节点执行命中测试之前，[HitTestable] 需要通过子类中定义的便捷方法间接调用此方法。完成对该子节点的命中测试后，必须调用 [popTransform] 以移除该子节点专属的 `transform`。
 
-See also:
+另请参阅：
 
-- [pushOffset], which is similar to [pushTransform] but is limited to translations, and is faster in such cases.
-- [BoxHitTestResult.addWithPaintTransform], which is a public wrapper around this function for hit testing on [RenderBox]s.
-
+- [pushOffset]，与 [pushTransform] 类似，但仅限于平移，在这种情况下速度更快。
+- [BoxHitTestResult.addWithPaintTransform]，此函数针对 [RenderBox] 命中测试的公开包装方法。

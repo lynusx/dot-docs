@@ -3,42 +3,44 @@ title: MultitouchDragStrategy
 slug: MultitouchDragStrategy-enum
 ---
 
-Configuration of multi-finger drag strategy on multi-touch devices.
+配置多点触控设备上的多指拖动策略。
 
-When dragging with only one finger, there's no difference in behavior between all the settings.
+如果只用一根手指拖动，各配置项之间在行为上没有区别。
 
-Used by [DragGestureRecognizer.multitouchDragStrategy].
+由 [DragGestureRecognizer.multitouchDragStrategy] 使用。
 
 ## 枚举值
 
 ### latestPointer
-Only the latest active pointer is tracked by the recognizer.
 
-If the tracked pointer is released, the first accepted of the remaining active pointers will continue to be tracked.
+识别器只跟踪最新激活的指针。
 
-This is the behavior typically seen on Android.
+如果被跟踪的指针被释放，剩余活动指针中最先被接受的那个会继续被跟踪。
+
+这是 Android 上通常见到的行为。
 
 ### averageBoundaryPointers
-All active pointers will be tracked, and the result is computed from the boundary pointers.
 
-The scrolling offset is determined by the maximum deltas of both directions.
+所有活动指针都会被跟踪，结果由边界指针计算得出。
 
-If the user is dragging with 3 pointers at the same time, each having \[+10, +20, +33\] pixels of offset, the recognizer will report a delta of 33 pixels.
+滚动偏移量由两个方向上的最大增量决定。
 
-If the user is dragging with 5 pointers at the same time, each having \[+10, +20, +33, -1, -12\] pixels of offset, the recognizer will report a delta of (+33) + (-12) = 21 pixels.
+如果用户同时用 3 个指针拖动，各自的偏移量为 \[+10, +20, +33\] 像素，识别器将报告 33 像素的增量。
 
-The panning [PanGestureRecognizer] offset is the average of all pointers.
+如果用户同时用 5 个指针拖动，各自的偏移量为 \[+10, +20, +33, -1, -12\] 像素，识别器将报告 (+33) + (-12) = 21 像素的增量。
 
-If the user is dragging with 3 pointers at the same time, each having \[+10, +50, -30\] pixels of offset in one direction (horizontal or vertical), the recognizer will report a delta of (10 + 50 -30) / 3 = 10 pixels in this direction.
+平移手势（[PanGestureRecognizer]）的偏移量是所有指针的平均值。
 
-This is the behavior typically seen on iOS.
+如果用户同时用 3 个指针沿某一方向（水平或垂直）拖动，各自的偏移量为 \[+10, +50, -30\] 像素，识别器将在该方向上报告 (10 + 50 - 30) / 3 = 10 像素的增量。
+
+这是 iOS 上通常见到的行为。
 
 ### sumAllPointers
-All active pointers will be tracked together. The scrolling offset is the sum of the offsets of all active pointers.
 
-When a [Scrollable] drives scrolling by this drag strategy, the scrolling speed will double or triple, depending on how many fingers are dragging at the same time.
+所有活动指针会被一起跟踪。滚动偏移量是所有活动指针偏移量之和。
 
-If the user is dragging with 3 pointers at the same time, each having \[+10, +20, +33\] pixels of offset, the recognizer will report a delta of 10 + 20 + 33 = 63 pixels.
+当 [Scrollable] 采用此拖动策略驱动滚动时，滚动速度会随着同时拖动的手指数量翻倍或翻三倍。
 
-If the user is dragging with 5 pointers at the same time, each having \[+10, +20, +33, -1, -12\] pixels of offset, the recognizer will report a delta of 10 + 20 + 33 - 1 - 12 = 50 pixels.
+如果用户同时用 3 个指针拖动，各自的偏移量为 \[+10, +20, +33\] 像素，识别器将报告 10 + 20 + 33 = 63 像素的增量。
 
+如果用户同时用 5 个指针拖动，各自的偏移量为 \[+10, +20, +33, -1, -12\] 像素，识别器将报告 10 + 20 + 33 - 1 - 12 = 50 像素的增量。

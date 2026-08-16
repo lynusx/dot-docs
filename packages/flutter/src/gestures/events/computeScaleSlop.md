@@ -7,5 +7,4 @@ slug: computeScaleSlop-function
 double computeScaleSlop(PointerDeviceKind kind)
 ```
 
-Determine the appropriate scale slop pixels based on the [kind] of pointer.
-
+根据指针的 [kind]（种类）确定合适的缩放容差（scale slop）像素值。

@@ -7,12 +7,11 @@ slug: GestureLongPressCallback-typedef
 typedef GestureLongPressCallback = void Function()
 ```
 
-Callback signature for [LongPressGestureRecognizer.onLongPress].
+[LongPressGestureRecognizer.onLongPress] 的回调签名。
 
-Called when a pointer has remained in contact with the screen at the same location for a long period of time.
+当指针在同一位置与屏幕保持接触达较长时间时调用。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onLongPress], which matches this signature.
-- [GestureLongPressStartCallback], which is the same signature but with details of where the long press occurred.
-
+- [GestureDetector.onLongPress]，与此签名一致。
+- [GestureLongPressStartCallback]，签名相同，但附带长按发生位置的详情。

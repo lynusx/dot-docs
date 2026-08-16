@@ -3,9 +3,8 @@ title: kStylusContact
 slug: kStylusContact-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to when a stylus contacting the screen.
+[PointerEvent.buttons] 中对应触控笔接触屏幕时的比特位。
 
-See also:
+另请参阅：
 
-- [kPrimaryButton], which has the same value but describes its cross-device concept.
-
+- [kPrimaryButton]，与此值相同，但描述的是其跨设备概念。

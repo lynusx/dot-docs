@@ -3,5 +3,4 @@ title: kMinFlingVelocity
 slug: kMinFlingVelocity-variable
 ---
 
-The minimum velocity for a touch to consider that touch to trigger a fling gesture.
-
+触发快速滑动（fling）手势所需的最小触摸速度。

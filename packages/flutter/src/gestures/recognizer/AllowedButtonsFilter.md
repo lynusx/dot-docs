@@ -7,7 +7,6 @@ slug: AllowedButtonsFilter-typedef
 typedef AllowedButtonsFilter = bool Function(int buttons)
 ```
 
-Signature for [GestureRecognizer.allowedButtonsFilter].
+[GestureRecognizer.allowedButtonsFilter] 的回调签名。
 
-Used to filter the input buttons of incoming pointer events. The parameter `buttons` comes from [PointerEvent.buttons].
-
+用于过滤传入指针事件的输入按钮。参数 `buttons` 来自 [PointerEvent.buttons]。

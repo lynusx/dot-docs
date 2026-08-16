@@ -9,7 +9,6 @@ typedef GestureTapDragEndCallback = void Function(TapDragEndDetails endDetails)
 
 {@macro flutter.gestures.monodrag.GestureDragEndCallback}
 
-The consecutive tap count at the time the pointer contacted the screen is given by [TapDragEndDetails.consecutiveTapCount].
+指针接触屏幕那一刻的连续点击次数由 [TapDragEndDetails.consecutiveTapCount] 给出。
 
-Used by [BaseTapAndDragGestureRecognizer.onDragEnd].
-
+由 [BaseTapAndDragGestureRecognizer.onDragEnd] 使用。

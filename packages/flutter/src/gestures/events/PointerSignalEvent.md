@@ -3,14 +3,14 @@ title: PointerSignalEvent
 slug: PointerSignalEvent-class
 ---
 
-An event that corresponds to a discrete pointer signal.
+对应某个离散指针信号的事件。
 
-Pointer signals are events that originate from the pointer but don't change the state of the pointer itself, and are discrete rather than needing to be interpreted in the context of a series of events.
+指针信号是源自指针、但不会改变指针自身状态的事件，它们是离散的，不需要在一系列事件的上下文中进行解读。
 
-See also:
+另请参阅：
 
-- [Listener.onPointerSignal], which allows callers to be notified of these events in a widget tree.
-- [PointerSignalResolver], which provides an opt-in mechanism whereby participating agents may disambiguate an event's target.
+- [Listener.onPointerSignal]，允许调用者在组件树中收到这些事件的通知。
+- [PointerSignalResolver]，提供一种可选加入的机制，让参与其中的代理可以消除事件目标的歧义。
 
 ## 构造函数
 
@@ -28,5 +28,4 @@ const PointerSignalEvent({
 })
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
-
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。

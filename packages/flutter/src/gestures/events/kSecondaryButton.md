@@ -3,15 +3,14 @@ title: kSecondaryButton
 slug: kSecondaryButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to a cross-device behavior of "secondary operation".
+[PointerEvent.buttons] 中对应跨设备"次要操作"行为的比特位。
 
-It is equivalent to:
+它等价于：
 
-- [kPrimaryStylusButton]: The stylus' primary button.
-- [kSecondaryMouseButton]: The secondary mouse button.
+- [kPrimaryStylusButton]：触控笔的主按钮。
+- [kSecondaryMouseButton]：鼠标次按钮。
 
-See also:
+另请参阅：
 
-- [kPrimaryButton], which describes a cross-device behavior of "primary operation".
-- [kTertiaryButton], which describes a cross-device behavior of "tertiary operation".
-
+- [kPrimaryButton]，描述跨设备的"主要操作"行为。
+- [kTertiaryButton]，描述跨设备的"第三操作"行为。

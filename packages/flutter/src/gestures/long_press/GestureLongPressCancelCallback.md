@@ -7,11 +7,10 @@ slug: GestureLongPressCancelCallback-typedef
 typedef GestureLongPressCancelCallback = void Function()
 ```
 
-Callback signature for [LongPressGestureRecognizer.onLongPressCancel].
+[LongPressGestureRecognizer.onLongPressCancel] 的回调签名。
 
-Called when the pointer that previously triggered a [GestureLongPressDownCallback] will not end up causing a long-press.
+当此前触发过 [GestureLongPressDownCallback] 的指针最终不会导致长按时调用。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onLongPressCancel], which matches this signature.
-
+- [GestureDetector.onLongPressCancel]，与此签名一致。

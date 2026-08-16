@@ -3,7 +3,7 @@ title: ScaleEndDetails
 slug: ScaleEndDetails-class
 ---
 
-Details for [GestureScaleEndCallback].
+[GestureScaleEndCallback] 的详情。
 
 ## 构造函数
 
@@ -17,18 +17,20 @@ ScaleEndDetails({
 })
 ```
 
-Creates details for [GestureScaleEndCallback].
+为 [GestureScaleEndCallback] 创建详情。
 
 ## 实例属性
 
 ### pointerCount
-The number of pointers being tracked by the gesture recognizer.
 
-Typically this is the number of fingers being used to pan the widget using the gesture recognizer.
+该手势识别器正在追踪的指针数量。
+
+通常是使用该手势识别器平移组件时所使用的手指数量。
 
 ### scaleVelocity
-The final velocity of the scale factor reported by the gesture.
+
+该手势报告的缩放比例的最终速度。
 
 ### velocity
-The velocity of the last pointer to be lifted off of the screen.
 
+最后一个离开屏幕的指针的速度。

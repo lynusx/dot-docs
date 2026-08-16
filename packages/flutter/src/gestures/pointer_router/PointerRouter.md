@@ -3,15 +3,16 @@ title: PointerRouter
 slug: PointerRouter-class
 ---
 
-A routing table for [PointerEvent] events.
+[PointerEvent] 事件的路由表。
 
 ## 实例属性
 
 ### debugGlobalRouteCount
-no setter
-The number of global routes that have been registered.
 
-This is valid in debug builds only. In release builds, this will throw an [UnsupportedError].
+无设置器
+已注册的全局路由数量。
+
+此属性仅在调试构建中有效。在发布构建中，访问它会抛出 [UnsupportedError]。
 
 ## 实例方法
 
@@ -21,11 +22,11 @@ This is valid in debug builds only. In release builds, this will throw an [Unsup
 void addGlobalRoute(PointerRoute route, [Matrix4? transform])
 ```
 
-Adds a route to the global entry in the routing table.
+在路由表的全局条目中添加一条路由。
 
-Whenever this object routes a [PointerEvent], call route.
+每当此对象路由一个 [PointerEvent] 时，都会调用该路由（route）。
 
-Routes added reentrantly within [PointerRouter.route] will take effect when routing the next event.
+在 [PointerRouter.route] 内部以重入方式添加的路由，会在路由下一个事件时生效。
 
 ### addRoute
 
@@ -33,11 +34,11 @@ Routes added reentrantly within [PointerRouter.route] will take effect when rout
 void addRoute(int pointer, PointerRoute route, [Matrix4? transform])
 ```
 
-Adds a route to the routing table.
+向路由表中添加一条路由。
 
-Whenever this object routes a [PointerEvent] corresponding to pointer, call route.
+每当此对象路由与该指针对应的 [PointerEvent] 时，都会调用该路由（route）。
 
-Routes added reentrantly within [PointerRouter.route] will take effect when routing the next event.
+在 [PointerRouter.route] 内部以重入方式添加的路由，会在路由下一个事件时生效。
 
 ### removeGlobalRoute
 
@@ -45,11 +46,11 @@ Routes added reentrantly within [PointerRouter.route] will take effect when rout
 void removeGlobalRoute(PointerRoute route)
 ```
 
-Removes a route from the global entry in the routing table.
+从路由表的全局条目中移除一条路由。
 
-No longer call route when routing a [PointerEvent]. Requires that this route was previously added via [addGlobalRoute].
+移除后，路由 [PointerEvent] 时将不再调用该路由（route）。此路由必须此前是通过 [addGlobalRoute] 添加的。
 
-Routes removed reentrantly within [PointerRouter.route] will take effect immediately.
+在 [PointerRouter.route] 内部以重入方式移除的路由，会立即生效。
 
 ### removeRoute
 
@@ -57,11 +58,11 @@ Routes removed reentrantly within [PointerRouter.route] will take effect immedia
 void removeRoute(int pointer, PointerRoute route)
 ```
 
-Removes a route from the routing table.
+从路由表中移除一条路由。
 
-No longer call route when routing a [PointerEvent] corresponding to pointer. Requires that this route was previously added to the router.
+移除后，路由与该指针对应的 [PointerEvent] 时将不再调用该路由（route）。此路由必须此前已被添加到该路由器中。
 
-Routes removed reentrantly within [PointerRouter.route] will take effect immediately.
+在 [PointerRouter.route] 内部以重入方式移除的路由，会立即生效。
 
 ### route
 
@@ -69,7 +70,6 @@ Routes removed reentrantly within [PointerRouter.route] will take effect immedia
 void route(PointerEvent event)
 ```
 
-Calls the routes registered for this pointer event.
+调用为此指针事件注册的路由。
 
-Routes are called in the order in which they were added to the PointerRouter object.
-
+路由按照它们被添加到 PointerRouter 对象的顺序被依次调用。

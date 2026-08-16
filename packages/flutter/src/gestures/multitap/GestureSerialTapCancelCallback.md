@@ -8,5 +8,4 @@ typedef GestureSerialTapCancelCallback =
     void Function(SerialTapCancelDetails details)
 ```
 
-Signature used by [SerialTapGestureRecognizer.onSerialTapCancel] for when a pointer that previously triggered a [GestureSerialTapDownCallback] will not end up completing the serial tap.
-
+[SerialTapGestureRecognizer.onSerialTapCancel] 在此前触发过 [GestureSerialTapDownCallback] 的指针最终不会完成连续点击时所使用的回调签名。

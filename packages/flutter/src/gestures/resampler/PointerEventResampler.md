@@ -3,29 +3,32 @@ title: PointerEventResampler
 slug: PointerEventResampler-class
 ---
 
-Class for pointer event resampling.
+用于指针事件重新采样的类。
 
-An instance of this class can be used to resample one sequence of pointer events. Multiple instances are expected to be used for multi-touch support. The sampling frequency and the sampling offset is determined by the caller.
+此类的一个实例可用于对一系列指针事件进行重新采样。对于多点触控支持，预计会使用多个实例。采样频率和采样偏移量由调用者决定。
 
-This can be used to get smooth touch event processing at the cost of adding some latency. Devices with low frequency sensors or when the frequency is not a multiple of the display frequency (e.g., 120Hz input and 90Hz display) benefit from this.
+使用此类可以获得平滑的触摸事件处理效果，但代价是增加一些延迟。对于传感器频率较低，或频率不是显示频率整数倍（例如 120Hz 输入配合 90Hz 显示）的设备，此类尤为有用。
 
-The following pointer event types are supported: [PointerAddedEvent], [PointerHoverEvent], [PointerDownEvent], [PointerMoveEvent], [PointerCancelEvent], [PointerUpEvent], [PointerRemovedEvent].
+支持以下指针事件类型：[PointerAddedEvent]、[PointerHoverEvent]、[PointerDownEvent]、[PointerMoveEvent]、[PointerCancelEvent]、[PointerUpEvent]、[PointerRemovedEvent]。
 
-Resampling is currently limited to event position and delta. All pointer event types except [PointerAddedEvent] will be resampled. [PointerHoverEvent] and [PointerMoveEvent] will only be generated when the position has changed.
+目前重新采样仅限于事件的位置和偏移量。除 [PointerAddedEvent] 外，所有指针事件类型都会被重新采样。只有当位置发生变化时，才会生成 [PointerHoverEvent] 和 [PointerMoveEvent]。
 
 ## 实例属性
 
 ### hasPendingEvents
-no setter
-Returns `true` if a call to [sample] can dispatch more events.
+
+无设置器
+如果调用 [sample] 能分发更多事件，则返回 `true`。
 
 ### isDown
-no setter
-Returns `true` if pointer is currently down.
+
+无设置器
+如果指针当前处于按下状态，则返回 `true`。
 
 ### isTracked
-no setter
-Returns `true` if pointer is currently tracked.
+
+无设置器
+如果指针当前正被追踪，则返回 `true`。
 
 ## 实例方法
 
@@ -35,7 +38,7 @@ Returns `true` if pointer is currently tracked.
 void addEvent(PointerEvent event)
 ```
 
-Enqueue pointer `event` for resampling.
+将指针 `event` 加入队列以进行重新采样。
 
 ### sample
 
@@ -47,13 +50,13 @@ void sample(
 )
 ```
 
-Dispatch resampled pointer events for the specified `sampleTime` by calling [callback].
+通过调用 [callback]，分发指定 `sampleTime` 的重新采样指针事件。
 
-This may dispatch multiple events if position is not the only state that has changed since last sample.
+如果自上次采样以来发生变化的状态不只是位置，此方法可能会分发多个事件。
 
-Calling [callback] must not add or sample events.
+调用 [callback] 时不得添加或采样事件。
 
-Positive value for `nextSampleTime` allow early processing of up and removed events. This improves resampling of these events, which is important for fling animations.
+`nextSampleTime` 取正值可以让抬起和移除事件提前得到处理。这能改善这类事件的重新采样效果，这对于快速滑动（fling）动画很重要。
 
 ### stop
 
@@ -61,7 +64,6 @@ Positive value for `nextSampleTime` allow early processing of up and removed eve
 void stop(HandleEventCallback callback)
 ```
 
-Stop resampling.
+停止重新采样。
 
-This will dispatch pending events by calling [callback] and reset internal state.
-
+此方法会通过调用 [callback] 来分发待处理的事件，并重置内部状态。

@@ -8,13 +8,12 @@ typedef GestureTapDownCallback = void Function(TapDownDetails details)
 ```
 
 {@template flutter.gestures.tap.GestureTapDownCallback}
-Signature for when a pointer that might cause a tap has contacted the screen.
+当一个可能会引发点击的指针接触屏幕时的回调签名。
 
-The position at which the pointer contacted the screen is available in the `details`.
+指针接触屏幕的位置可在 `details` 中获取。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [GestureDetector.onTapDown], which matches this signature.
-- [TapGestureRecognizer], which uses this signature in one of its callbacks.
-
+- [GestureDetector.onTapDown]，与此签名匹配。
+- [TapGestureRecognizer]，在其某个回调中使用此签名。

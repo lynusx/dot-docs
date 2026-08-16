@@ -3,23 +3,25 @@ title: GestureRecognizerState
 slug: GestureRecognizerState-enum
 ---
 
-The possible states of a [PrimaryPointerGestureRecognizer].
+[PrimaryPointerGestureRecognizer] 可能处于的各种状态。
 
-The recognizer advances from [ready] to [possible] when it starts tracking a primary pointer. Where it advances from there depends on how the gesture is resolved for that pointer:
+当识别器开始跟踪一个主指针时，会从 [ready] 前进到 [possible]。之后走向哪个状态，取决于该指针对应的手势如何被裁决：
 
-- If the primary pointer is resolved by the gesture winning the arena, the recognizer stays in the [possible] state as long as it continues to track a pointer.
-- If the primary pointer is resolved by the gesture being rejected and losing the arena, the recognizer's state advances to [defunct].
+- 如果主指针因手势赢得竞技场而被裁决，只要识别器还在继续跟踪某个指针，就会一直停留在 [possible] 状态。
+- 如果主指针因手势被拒绝、输掉竞技场而被裁决，识别器的状态会前进到 [defunct]。
 
-Once the recognizer has stopped tracking any remaining pointers, the recognizer returns to [ready].
+一旦识别器停止跟踪所有剩余的指针，识别器就会回到 [ready] 状态。
 
 ## 枚举值
 
 ### ready
-The recognizer is ready to start recognizing a gesture.
+
+识别器已就绪，可以开始识别手势。
 
 ### possible
-The sequence of pointer events seen thus far is consistent with the gesture the recognizer is attempting to recognize but the gesture has not been accepted definitively.
+
+到目前为止观察到的指针事件序列，与识别器正尝试识别的手势相符，但该手势尚未被明确接受。
 
 ### defunct
-Further pointer events cannot cause this recognizer to recognize the gesture until the recognizer returns to the [ready] state (typically when all the pointers the recognizer is tracking are removed from the screen).
 
+在识别器回到 [ready] 状态之前（通常发生在识别器正在跟踪的所有指针都从屏幕上移除时），后续的指针事件都无法使此识别器识别出该手势。

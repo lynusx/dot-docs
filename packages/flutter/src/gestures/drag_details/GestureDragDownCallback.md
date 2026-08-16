@@ -7,9 +7,8 @@ slug: GestureDragDownCallback-typedef
 typedef GestureDragDownCallback = void Function(DragDownDetails details)
 ```
 
-Signature for when a pointer has contacted the screen and might begin to move.
+用于指针已接触屏幕、可能即将开始移动时的回调签名。
 
-The `details` object provides the position of the touch.
+`details` 对象提供该次触摸的位置。
 
-See [DragGestureRecognizer.onDown].
-
+参阅 [DragGestureRecognizer.onDown]。

@@ -7,9 +7,8 @@ slug: nthMouseButton-function
 int nthMouseButton(int number)
 ```
 
-The bit of [PointerEvent.buttons] that corresponds to the nth mouse button.
+[PointerEvent.buttons] 中对应第 n 个鼠标按钮的比特位。
 
-The `number` argument can be at most 62 in Flutter for mobile and desktop, and at most 32 on Flutter for web.
+在 Flutter for mobile 和 desktop 上，`number` 参数最大为 62；在 Flutter for web 上，最大为 32。
 
-See [kPrimaryMouseButton], [kSecondaryMouseButton], [kMiddleMouseButton], [kBackMouseButton], and [kForwardMouseButton] for semantic names for some mouse buttons.
-
+有关部分鼠标按钮的语义化名称，请参阅 [kPrimaryMouseButton]、[kSecondaryMouseButton]、[kMiddleMouseButton]、[kBackMouseButton] 和 [kForwardMouseButton]。

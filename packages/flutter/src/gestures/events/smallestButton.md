@@ -7,13 +7,13 @@ slug: smallestButton-function
 int smallestButton(int buttons)
 ```
 
-Returns the button of `buttons` with the smallest integer.
+返回 `buttons` 中整数值最小的按钮。
 
-The `buttons` parameter is a bit field where each set bit represents a button. This function returns the set bit closest to the least significant bit.
+`buttons` 参数是一个位字段，其中每个被置位的比特都代表一个按钮。此函数返回最接近最低有效位的那个被置位的比特。
 
-It returns zero when `buttons` is zero.
+当 `buttons` 为零时，返回零。
 
-Example:
+示例：
 
 ```dart
 assert(smallestButton(0x01) == 0x01);
@@ -22,7 +22,6 @@ assert(smallestButton(0x10) == 0x10);
 assert(smallestButton(0) == 0);
 ```
 
-See also:
+另请参阅：
 
-- [isSingleButton], which checks if a `buttons` contains exactly one button.
-
+- [isSingleButton]，检查 `buttons` 是否恰好只包含一个按钮。

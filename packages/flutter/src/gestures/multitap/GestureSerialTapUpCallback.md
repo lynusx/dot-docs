@@ -7,5 +7,4 @@ slug: GestureSerialTapUpCallback-typedef
 typedef GestureSerialTapUpCallback = void Function(SerialTapUpDetails details)
 ```
 
-Signature used by [SerialTapGestureRecognizer.onSerialTapUp] for when a pointer that will trigger a serial tap has stopped contacting the screen.
-
+[SerialTapGestureRecognizer.onSerialTapUp] 在将触发连续点击的指针停止接触屏幕时所使用的回调签名。

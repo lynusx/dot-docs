@@ -3,14 +3,14 @@ title: PointerEnterEvent
 slug: PointerEnterEvent-class
 ---
 
-The pointer has moved with respect to the device while the pointer is or is not in contact with the device, and it has entered a target object.
+该指针相对于设备发生了移动（无论是否与设备接触），并进入了一个目标对象。
 
-See also:
+另请参阅：
 
-- [PointerHoverEvent], which reports when the pointer has moved while within an object.
-- [PointerExitEvent], which reports when the pointer has left an object.
-- [PointerMoveEvent], which reports movement while the pointer is in contact with the device.
-- [MouseRegion.onEnter], which allows callers to be notified of these events in a widget tree.
+- [PointerHoverEvent]，报告指针在对象内部移动时的情况。
+- [PointerExitEvent]，报告指针离开对象时的情况。
+- [PointerMoveEvent]，报告指针在接触设备时的移动情况。
+- [MouseRegion.onEnter]，允许调用者在组件树中收到这些事件的通知。
 
 ## 构造函数
 
@@ -44,7 +44,7 @@ const PointerEnterEvent({
 })
 ```
 
-Creates a pointer enter event.
+创建一个指针进入事件。
 
 ### fromMouseEvent
 
@@ -52,7 +52,6 @@ Creates a pointer enter event.
 PointerEnterEvent.fromMouseEvent(PointerEvent event)
 ```
 
-Creates an enter event from a [PointerEvent].
+根据 [PointerEvent] 创建一个进入事件。
 
-This is used by the [MouseTracker] to synthesize enter events.
-
+[MouseTracker] 使用此方法合成进入事件。

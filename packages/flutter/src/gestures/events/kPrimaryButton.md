@@ -3,16 +3,15 @@ title: kPrimaryButton
 slug: kPrimaryButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to a cross-device behavior of "primary operation".
+[PointerEvent.buttons] 中对应跨设备"主要操作"行为的比特位。
 
-More specifically, it includes:
+具体来说，它包括：
 
-- [kTouchContact]: The pointer contacts the touch screen.
-- [kStylusContact]: The stylus contacts the screen.
-- [kPrimaryMouseButton]: The primary mouse button.
+- [kTouchContact]：指针接触触摸屏。
+- [kStylusContact]：触控笔接触屏幕。
+- [kPrimaryMouseButton]：鼠标主按钮。
 
-See also:
+另请参阅：
 
-- [kSecondaryButton], which describes a cross-device behavior of "secondary operation".
-- [kTertiaryButton], which describes a cross-device behavior of "tertiary operation".
-
+- [kSecondaryButton]，描述跨设备的"次要操作"行为。
+- [kTertiaryButton]，描述跨设备的"第三操作"行为。

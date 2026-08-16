@@ -3,11 +3,10 @@ title: kPrimaryStylusButton
 slug: kPrimaryStylusButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to the primary stylus button.
+[PointerEvent.buttons] 中对应触控笔主按钮的比特位。
 
-The primary stylus button is typically the top of the stylus and near the tip but can be reconfigured to be a different physical button.
+触控笔主按钮通常位于触控笔顶部靠近笔尖的位置，但可以重新配置为其他物理按钮。
 
-See also:
+另请参阅：
 
-- [kSecondaryButton], which has the same value but describes its cross-device concept.
-
+- [kSecondaryButton]，与此值相同，但描述的是其跨设备概念。

@@ -3,9 +3,9 @@ title: GestureArenaMember
 slug: GestureArenaMember-class
 ---
 
-Represents an object participating in an arena.
+表示参与竞技场（arena）的一个对象。
 
-Receives callbacks from the GestureArena to notify the object when it wins or loses a gesture negotiation. Exactly one of [acceptGesture] or [rejectGesture] will be called for each arena this member was added to, regardless of what caused the arena to be resolved. For example, if a member resolves the arena itself, that member still receives an [acceptGesture] callback.
+接收来自 GestureArena 的回调，在该对象赢得或输掉手势协商时得到通知。对于此成员被添加到的每一个竞技场，无论该竞技场因何种原因完成裁决，[acceptGesture] 和 [rejectGesture] 中都恰好有一个会被调用。例如，即使某个成员自行使竞技场完成裁决，该成员仍然会收到 [acceptGesture] 回调。
 
 ## 实例方法
 
@@ -15,7 +15,7 @@ Receives callbacks from the GestureArena to notify the object when it wins or lo
 void acceptGesture(int pointer)
 ```
 
-Called when this member wins the arena for the given pointer id.
+当此成员在给定指针 ID 对应的竞技场中获胜时调用。
 
 ### rejectGesture
 
@@ -23,5 +23,4 @@ Called when this member wins the arena for the given pointer id.
 void rejectGesture(int pointer)
 ```
 
-Called when this member loses the arena for the given pointer id.
-
+当此成员在给定指针 ID 对应的竞技场中落败时调用。

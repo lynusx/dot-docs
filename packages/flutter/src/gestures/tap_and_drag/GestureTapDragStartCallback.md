@@ -10,7 +10,6 @@ typedef GestureTapDragStartCallback =
 
 {@macro flutter.gestures.dragdetails.GestureDragStartCallback}
 
-The consecutive tap count at the time the pointer contacted the screen is given by [TapDragStartDetails.consecutiveTapCount].
+指针接触屏幕那一刻的连续点击次数由 [TapDragStartDetails.consecutiveTapCount] 给出。
 
-Used by [BaseTapAndDragGestureRecognizer.onDragStart].
-
+由 [BaseTapAndDragGestureRecognizer.onDragStart] 使用。

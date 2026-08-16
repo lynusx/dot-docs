@@ -7,5 +7,4 @@ slug: GestureForcePressEndCallback-typedef
 typedef GestureForcePressEndCallback = void Function(ForcePressDetails details)
 ```
 
-Signature for when the pointer that previously triggered a [ForcePressGestureRecognizer.onStart] callback is no longer in contact with the screen.
-
+用于此前触发过 [ForcePressGestureRecognizer.onStart] 回调的指针不再与屏幕接触时的回调签名。

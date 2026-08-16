@@ -8,5 +8,4 @@ typedef RespondPointerEventCallback =
     void Function({required bool allowPlatformDefault})
 ```
 
-A function that implements the [PointerSignalEvent.respond] method.
-
+实现了 [PointerSignalEvent.respond] 方法的函数。

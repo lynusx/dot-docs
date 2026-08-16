@@ -3,5 +3,4 @@ title: kPrecisePointerScaleSlop
 slug: kPrecisePointerScaleSlop-variable
 ---
 
-Like [kScaleSlop], but for more precise pointers like mice and trackpads.
-
+与 [kScaleSlop] 类似，但适用于鼠标、触控板等精度更高的指针设备。

@@ -3,11 +3,11 @@ title: ForcePressDetails
 slug: ForcePressDetails-class
 ---
 
-Details object for callbacks that use [GestureForcePressStartCallback], [GestureForcePressPeakCallback], [GestureForcePressEndCallback] or [GestureForcePressUpdateCallback].
+供使用 [GestureForcePressStartCallback]、[GestureForcePressPeakCallback]、[GestureForcePressEndCallback] 或 [GestureForcePressUpdateCallback] 的回调使用的详情对象。
 
-See also:
+另请参阅：
 
-- [ForcePressGestureRecognizer.onStart], [ForcePressGestureRecognizer.onPeak], [ForcePressGestureRecognizer.onEnd], and [ForcePressGestureRecognizer.onUpdate] which use [ForcePressDetails].
+- [ForcePressGestureRecognizer.onStart]、[ForcePressGestureRecognizer.onPeak]、[ForcePressGestureRecognizer.onEnd] 和 [ForcePressGestureRecognizer.onUpdate]，它们都使用 [ForcePressDetails]。
 
 ## 构造函数
 
@@ -21,18 +21,20 @@ ForcePressDetails({
 })
 ```
 
-Creates details for a [GestureForcePressStartCallback], [GestureForcePressPeakCallback] or [GestureForcePressEndCallback].
+为 [GestureForcePressStartCallback]、[GestureForcePressPeakCallback] 或 [GestureForcePressEndCallback] 创建详情对象。
 
 ## 实例属性
 
 ### globalPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### localPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
 ### pressure
-The pressure of the pointer on the screen.
 
+指针在屏幕上的压力值。

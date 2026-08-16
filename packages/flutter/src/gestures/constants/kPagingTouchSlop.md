@@ -3,5 +3,4 @@ title: kPagingTouchSlop
 slug: kPagingTouchSlop-variable
 ---
 
-The distance a touch has to travel for the framework to be confident that the gesture is a paging gesture. (Currently not used, because paging uses a regular drag gesture, which uses kTouchSlop.)
-
+触摸需要移动的距离，框架据此判定该手势为翻页手势。（目前未使用，因为翻页使用的是常规拖拽手势，而拖拽手势使用的是 kTouchSlop。）

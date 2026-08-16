@@ -7,13 +7,13 @@ slug: isSingleButton-function
 bool isSingleButton(int buttons)
 ```
 
-Returns whether `buttons` contains one and only one button.
+返回 `buttons` 是否只包含一个按钮。
 
-The `buttons` parameter is a bit field where each set bit represents a button. This function returns whether there is only one set bit in the given integer.
+`buttons` 参数是一个位字段，其中每个被置位的比特都代表一个按钮。此函数返回给定整数中是否只有一个比特被置位。
 
-It returns false when `buttons` is zero.
+当 `buttons` 为零时，返回 false。
 
-Example:
+示例：
 
 ```dart
   assert(isSingleButton(0x1));
@@ -21,7 +21,6 @@ Example:
   assert(!isSingleButton(0));
 ```
 
-See also:
+另请参阅：
 
-- [smallestButton], which returns the button in a `buttons` bit field with the smallest integer button.
-
+- [smallestButton]，返回 `buttons` 位字段中整数值最小的按钮。

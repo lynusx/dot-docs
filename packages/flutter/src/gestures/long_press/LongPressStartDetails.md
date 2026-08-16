@@ -3,13 +3,13 @@ title: LongPressStartDetails
 slug: LongPressStartDetails-class
 ---
 
-Details for callbacks that use [GestureLongPressStartCallback].
+使用 [GestureLongPressStartCallback] 的回调所对应的详情。
 
-See also:
+另请参阅：
 
-- [LongPressGestureRecognizer.onLongPressStart], which uses [GestureLongPressStartCallback].
-- [LongPressMoveUpdateDetails], the details for [GestureLongPressMoveUpdateCallback]
-- [LongPressEndDetails], the details for [GestureLongPressEndCallback].
+- [LongPressGestureRecognizer.onLongPressStart]，使用 [GestureLongPressStartCallback]。
+- [LongPressMoveUpdateDetails]，[GestureLongPressMoveUpdateCallback] 对应的详情
+- [LongPressEndDetails]，[GestureLongPressEndCallback] 对应的详情。
 
 ## 构造函数
 
@@ -22,15 +22,16 @@ const LongPressStartDetails({
 })
 ```
 
-Creates the details for a [GestureLongPressStartCallback].
+为 [GestureLongPressStartCallback] 创建详情。
 
 ## 实例属性
 
 ### globalPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### localPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
-

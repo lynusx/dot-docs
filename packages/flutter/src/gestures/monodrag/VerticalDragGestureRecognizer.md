@@ -3,14 +3,14 @@ title: VerticalDragGestureRecognizer
 slug: VerticalDragGestureRecognizer-class
 ---
 
-Recognizes movement in the vertical direction.
+识别垂直方向的移动手势。
 
-Used for vertical scrolling.
+用于垂直滚动。
 
-See also:
+另请参阅：
 
-- [HorizontalDragGestureRecognizer], for a similar recognizer but for horizontal movement.
-- [MultiDragGestureRecognizer], for a family of gesture recognizers that track each touch point independently.
+- [HorizontalDragGestureRecognizer]，一个类似的识别器，但用于识别水平移动。
+- [MultiDragGestureRecognizer]，一系列独立追踪每个触点的手势识别器。
 
 ## 构造函数
 
@@ -24,7 +24,6 @@ VerticalDragGestureRecognizer({
 })
 ```
 
-Create a gesture recognizer for interactions in the vertical axis.
+为垂直轴上的交互创建一个手势识别器。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
-

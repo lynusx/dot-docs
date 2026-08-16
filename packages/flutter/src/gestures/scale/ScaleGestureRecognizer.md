@@ -3,9 +3,9 @@ title: ScaleGestureRecognizer
 slug: ScaleGestureRecognizer-class
 ---
 
-Recognizes a scale gesture.
+识别缩放手势。
 
-[ScaleGestureRecognizer] tracks the pointers in contact with the screen and calculates their focal point, indicated scale, and rotation. When a focal point is established, the recognizer calls [onStart]. As the focal point, scale, and rotation change, the recognizer calls [onUpdate]. When the pointers are no longer in contact with the screen, the recognizer calls [onEnd].
+[ScaleGestureRecognizer] 追踪接触屏幕的指针，并计算它们的焦点、指示的缩放比例和旋转角度。当焦点建立后，该识别器会调用 [onStart]。随着焦点、缩放比例和旋转角度发生变化，该识别器会调用 [onUpdate]。当指针不再接触屏幕时，该识别器会调用 [onEnd]。
 
 ## 构造函数
 
@@ -22,59 +22,65 @@ ScaleGestureRecognizer({
 })
 ```
 
-Create a gesture recognizer for interactions intended for scaling content.
+为旨在缩放内容的交互创建一个手势识别器。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
 
 ## 实例属性
 
 ### dragStartBehavior
-Determines what point is used as the starting point in all calculations involving this gesture.
 
-When set to [DragStartBehavior.down], the scale is calculated starting from the position where the pointer first contacted the screen.
+决定在涉及该手势的所有计算中，使用哪个点作为起始点。
 
-When set to [DragStartBehavior.start], the scale is calculated starting from the position where the scale gesture began. The scale gesture may begin after the time that the pointer first contacted the screen if there are multiple listeners competing for the gesture. In that case, the gesture arena waits to determine whether or not the gesture is a scale gesture before giving the gesture to this GestureRecognizer. This happens in the case of nested GestureDetectors, for example.
+若设置为 [DragStartBehavior.down]，则缩放比例从指针首次接触屏幕的位置开始计算。
 
-Defaults to [DragStartBehavior.down].
+若设置为 [DragStartBehavior.start]，则缩放比例从该缩放手势开始的位置开始计算。如果有多个监听者竞争该手势，则该缩放手势的开始时间可能晚于指针首次接触屏幕的时间。在这种情况下，手势竞技场会先判断该手势是否为缩放手势，然后再将其交给此 GestureRecognizer 处理，例如在嵌套 GestureDetector 的情况下就会发生这种情况。
 
-See also:
+默认值为 [DragStartBehavior.down]。
 
-- https://flutter.dev/to/gesture-disambiguation, which provides more information about the gesture arena.
+另请参阅：
+
+- https://flutter.dev/to/gesture-disambiguation，其中提供了有关手势竞技场的更多信息。
 
 ### onEnd
-The pointers are no longer in contact with the screen.
+
+指针不再接触屏幕。
 
 ### onStart
-The pointers in contact with the screen have established a focal point and initial scale of 1.0.
 
-This won't be called until the gesture arena has determined that this GestureRecognizer has won the gesture.
+接触屏幕的指针已建立一个焦点，且初始缩放比例为 1.0。
 
-See also:
+在手势竞技场判定此 GestureRecognizer 赢得该手势之前，此回调不会被调用。
 
-- https://flutter.dev/to/gesture-disambiguation, which provides more information about the gesture arena.
+另请参阅：
+
+- https://flutter.dev/to/gesture-disambiguation，其中提供了有关手势竞技场的更多信息。
 
 ### onUpdate
-The pointers in contact with the screen have indicated a new focal point and/or scale.
+
+接触屏幕的指针指示出了新的焦点和（或）缩放比例。
 
 ### pointerCount
-no setter
-The number of pointers being tracked by the gesture recognizer.
 
-Typically this is the number of fingers being used to pan the widget using the gesture recognizer.
+无设置器
+该手势识别器正在追踪的指针数量。
+
+通常是使用该手势识别器平移组件时所使用的手指数量。
 
 ### trackpadScrollCausesScale
-{@template flutter.gestures.scale.trackpadScrollCausesScale}
-Whether scrolling up/down on a trackpad should cause scaling instead of panning.
 
-Defaults to false.
+{@template flutter.gestures.scale.trackpadScrollCausesScale}
+在触控板上上下滚动是否应该触发缩放，而不是平移。
+
+默认为 false。
 {@endtemplate}
 
 ### trackpadScrollToScaleFactor
+
 {@template flutter.gestures.scale.trackpadScrollToScaleFactor}
-A factor to control the direction and magnitude of scale when converting trackpad scrolling.
+用于控制触控板滚动转换为缩放时的方向和幅度的系数。
 
-Incoming trackpad pan offsets will be divided by this factor to get scale values. Increasing this offset will reduce the amount of scaling caused by a fixed amount of trackpad scrolling.
+传入的触控板平移偏移量会除以该系数以得到缩放值。增大此值会减少固定量的触控板滚动所引起的缩放幅度。
 
-Defaults to [kDefaultTrackpadScrollToScaleFactor].
+默认值为 [kDefaultTrackpadScrollToScaleFactor]。
 {@endtemplate}
-

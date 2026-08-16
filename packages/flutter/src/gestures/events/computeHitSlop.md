@@ -10,5 +10,4 @@ double computeHitSlop(
 )
 ```
 
-Determine the appropriate hit slop pixels based on the [kind] of pointer.
-
+根据指针的 [kind]（种类）确定合适的命中容差（hit slop）像素值。

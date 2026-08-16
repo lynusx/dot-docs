@@ -10,5 +10,4 @@ double computePanSlop(
 )
 ```
 
-Determine the appropriate pan slop pixels based on the [kind] of pointer.
-
+根据指针的 [kind]（种类）确定合适的平移容差（pan slop）像素值。

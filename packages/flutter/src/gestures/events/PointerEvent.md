@@ -3,18 +3,18 @@ title: PointerEvent
 slug: PointerEvent-class
 ---
 
-Base class for touch, stylus, or mouse events.
+触摸、触控笔或鼠标事件的基类。
 
-Pointer events operate in the coordinate space of the screen, scaled to logical pixels. Logical pixels approximate a grid with about 38 pixels per centimeter, or 96 pixels per inch.
+指针事件在屏幕的坐标空间中运作，并按逻辑像素进行缩放。逻辑像素大致相当于每厘米约 38 像素，或每英寸 96 像素的网格。
 
-This allows gestures to be recognized independent of the precise hardware characteristics of the device. In particular, features such as touch slop (see [kTouchSlop]) can be defined in terms of roughly physical lengths so that the user can shift their finger by the same distance on a high-density display as on a low-resolution device.
+这样一来，手势识别就与设备的具体硬件特性无关。特别是，触摸容差（touch slop，参见 [kTouchSlop]）这类特性可以按大致的物理长度来定义，从而让用户在高密度显示屏上移动手指的距离与在低分辨率设备上相同。
 
-For similar reasons, pointer events are not affected by any transforms in the rendering layer. This means that deltas may need to be scaled before being applied to movement within the rendering. For example, if a scrolling list is shown scaled by 2x, the pointer deltas will have to be scaled by the inverse amount if the list is to appear to scroll with the user's finger.
+出于类似的原因，指针事件不受渲染层中任何变换的影响。这意味着，在将偏移量应用于渲染内的移动之前，可能需要对其进行缩放。例如，如果一个滚动列表以 2 倍缩放显示，那么要让该列表看起来跟随用户手指滚动，指针偏移量就必须按相应的反比进行缩放。
 
-See also:
+另请参阅：
 
-- [dart:ui.FlutterView.devicePixelRatio], which defines the device's current resolution.
-- [Listener], a widget that calls callbacks in response to common pointer events.
+- [dart:ui.FlutterView.devicePixelRatio]，定义设备当前的分辨率。
+- [Listener]，一个组件，用于在响应常见指针事件时调用回调函数。
 
 ## 构造函数
 
@@ -52,7 +52,7 @@ const PointerEvent({
 })
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 静态方法
 
@@ -62,9 +62,9 @@ Abstract const constructor. This constructor enables subclasses to provide const
 Matrix4 removePerspectiveTransform(Matrix4 transform)
 ```
 
-Removes the "perspective" component from `transform`.
+从 `transform` 中移除“透视”分量。
 
-When applying the resulting transform matrix to a point with a z-coordinate of zero (which is generally assumed for all points represented by an [Offset]), the other coordinates will get transformed as before, but the new z-coordinate is going to be zero again. This is achieved by setting the third column and third row of the matrix to "0, 0, 1, 0".
+将得到的变换矩阵应用于 z 坐标为零的点（对于用 [Offset] 表示的所有点通常都假定 z 坐标为零）时，其他坐标会像之前一样被变换，但新的 z 坐标仍会为零。这是通过将矩阵的第三列和第三行设置为“0, 0, 1, 0”来实现的。
 
 ### transformDeltaViaPositions
 
@@ -77,11 +77,11 @@ Offset transformDeltaViaPositions({
 })
 ```
 
-Transforms `untransformedDelta` into the coordinate system described by `transform`.
+将 `untransformedDelta` 变换到由 `transform` 描述的坐标系中。
 
-It uses the provided `untransformedEndPosition` and `transformedEndPosition` of the provided delta to increase accuracy.
+它使用提供的 `untransformedEndPosition` 和 `transformedEndPosition` 来提高该偏移量的转换精度。
 
-If `transform` is null, `untransformedDelta` is returned.
+如果 `transform` 为 null，则返回 `untransformedDelta`。
 
 ### transformPosition
 
@@ -89,192 +89,222 @@ If `transform` is null, `untransformedDelta` is returned.
 Offset transformPosition(Matrix4? transform, Offset position)
 ```
 
-Returns the transformation of `position` into the coordinate system described by `transform`.
+返回将 `position` 变换到由 `transform` 描述的坐标系后的结果。
 
-The z-value of `position` is assumed to be 0.0. If `transform` is null, `position` is returned as-is.
+假定 `position` 的 z 值为 0.0。如果 `transform` 为 null，则按原样返回 `position`。
 
 ## 实例属性
 
 ### buttons
-Bit field using the *Button constants such as [kPrimaryMouseButton], [kSecondaryStylusButton], etc.
 
-For example, if this has the value 6 and the [kind] is [PointerDeviceKind.invertedStylus], then this indicates an upside-down stylus with both its primary and secondary buttons pressed.
+使用 \*Button 常量（例如 [kPrimaryMouseButton]、[kSecondaryStylusButton] 等）表示的位字段。
+
+例如，如果此值为 6 且 [kind] 为 [PointerDeviceKind.invertedStylus]，则表示这是一支倒置的触控笔，且其主按钮和次按钮均被按下。
 
 ### delta
-Distance in logical pixels that the pointer moved since the last [PointerMoveEvent] or [PointerHoverEvent].
 
-This value is always 0.0 for down, up, and cancel events.
+自上一个 [PointerMoveEvent] 或 [PointerHoverEvent] 以来，该指针移动的距离（以逻辑像素为单位）。
 
-See also:
+对于按下、抬起和取消事件，此值始终为 0.0。
 
-- [localDelta], which is the [delta] transformed into the local coordinate space of the event receiver.
+另请参阅：
+
+- [localDelta]，即将 [delta] 变换到事件接收者本地坐标空间后的结果。
 
 ### device
-Unique identifier for the pointing device, reused across interactions.
+
+该指针设备的唯一标识符，在多次交互中会被复用。
 
 ### distance
-The distance of the detected object from the input surface.
 
-For instance, this value could be the distance of a stylus or finger from a touch screen, in arbitrary units on an arbitrary (not necessarily linear) scale. If the pointer is down, this is 0.0 by definition.
+检测到的对象与输入表面之间的距离。
+
+例如，此值可以是触控笔或手指与触摸屏之间的距离，单位是任意的（不一定是线性的）比例尺。如果指针处于按下状态，则根据定义此值为 0.0。
 
 ### distanceMax
-The maximum value that [distance] can return for this pointer.
 
-If this input device cannot detect "hover touch" input events, then this will be 0.0.
+此指针的 [distance] 可能返回的最大值。
+
+如果此输入设备无法检测“悬停触摸”输入事件，则此值将为 0.0。
 
 ### distanceMin
-no setter
-The minimum value that [distance] can return for this pointer.
 
-This value is always 0.0.
+无设置器
+此指针的 [distance] 可能返回的最小值。
+
+此值始终为 0.0。
 
 ### down
-Set if the pointer is currently down.
 
-For touch and stylus pointers, this means the object (finger, pen) is in contact with the input surface. For mice, it means a button is pressed.
+如果指针当前处于按下状态，则设置此项。
+
+对于触摸和触控笔指针，这表示对象（手指、笔）正接触输入表面。对于鼠标，这表示某个按钮被按下。
 
 ### embedderId
-Unique identifier that ties the [PointerEvent] to the embedder event that created it.
 
-No two pointer events can have the same [embedderId] on platforms that set it. This is different from [pointer] identifier - used for hit-testing, whereas [embedderId] is used to identify the platform event.
+将 [PointerEvent] 与创建它的嵌入器事件关联起来的唯一标识符。
 
-On Android this is ID of the underlying [MotionEvent](https://developer.android.com/reference/android/view/MotionEvent).
+在设置了此字段的平台上，任意两个指针事件都不会拥有相同的 [embedderId]。这与用于命中测试的 [pointer] 标识符不同，[embedderId] 用于标识平台事件。
+
+在 Android 上，这是底层 [MotionEvent](https://developer.android.com/reference/android/view/MotionEvent) 的 ID。
 
 ### kind
-The kind of input device for which the event was generated.
+
+生成此事件的输入设备类型。
 
 ### localDelta
-no setter
-The [delta] transformed into the event receiver's local coordinate system according to [transform].
 
-If this event has not been transformed, [delta] is returned as-is.
+无设置器
+根据 [transform] 将 [delta] 变换到事件接收者本地坐标系后的结果。
 
-See also:
+如果此事件尚未被变换，则按原样返回 [delta]。
 
-- [delta], which is the distance the pointer moved in the global coordinate system of the screen.
+另请参阅：
+
+- [delta]，即指针在屏幕全局坐标系中移动的距离。
 
 ### localPosition
-no setter
-The [position] transformed into the event receiver's local coordinate system according to [transform].
 
-If this event has not been transformed, [position] is returned as-is. See also:
+无设置器
+根据 [transform] 将 [position] 变换到事件接收者本地坐标系后的结果。
 
-- [position], which is the position in the global coordinate system of the screen.
+如果此事件尚未被变换，则按原样返回 [position]。另请参阅：
+
+- [position]，即屏幕全局坐标系中的位置。
 
 ### obscured
-Set if an application from a different security domain is in any way obscuring this application's window.
 
-This is not currently implemented.
+如果来自不同安全域的应用以任何方式遮挡了本应用的窗口，则设置此项。
+
+目前尚未实现此功能。
 
 ### orientation
-The orientation angle of the detected object, in radians.
 
-For [PointerDeviceKind.touch] events:
+检测到的对象的方向角，以弧度为单位。
 
-The angle of the contact ellipse, in radians in the range:
+对于 [PointerDeviceKind.touch] 事件：
+
+接触椭圆的角度，以弧度表示，范围为：
 
 -pi/2 < orientation <= pi/2
 
-...giving the angle of the major axis of the ellipse with the y-axis (negative angles indicating an orientation along the top-left / bottom-right diagonal, positive angles indicating an orientation along the top-right / bottom-left diagonal, and zero indicating an orientation parallel with the y-axis).
+……表示椭圆长轴与 y 轴的夹角（负角度表示方向沿左上/右下对角线，正角度表示方向沿右上/左下对角线，零表示方向与 y 轴平行）。
 
-For [PointerDeviceKind.stylus] and [PointerDeviceKind.invertedStylus] events:
+对于 [PointerDeviceKind.stylus] 和 [PointerDeviceKind.invertedStylus] 事件：
 
-The angle of the stylus, in radians in the range:
+触控笔的角度，以弧度表示，范围为：
 
 -pi < orientation <= pi
 
-...giving the angle of the axis of the stylus projected onto the input surface, relative to the positive y-axis of that surface (thus 0.0 indicates the stylus, if projected onto that surface, would go from the contact point vertically up in the positive y-axis direction, pi would indicate that the stylus would go down in the negative y-axis direction; pi/4 would indicate that the stylus goes up and to the right, -pi/2 would indicate that the stylus goes to the left, etc).
+……表示触控笔轴线投影到输入表面后，相对于该表面正 y 轴方向的角度（因此 0.0 表示，若将触控笔投影到该表面上，其方向会从接触点沿正 y 轴垂直向上；pi 表示触控笔会沿负 y 轴方向向下；pi/4 表示触控笔指向右上方；-pi/2 表示触控笔指向左侧，依此类推）。
 
 ### original
-The original un-transformed [PointerEvent] before any [transform]s were applied.
 
-If [transform] is null or the identity transformation this may be null.
+在应用任何 [transform] 之前，未经变换的原始 [PointerEvent]。
 
-When multiple event receivers in different coordinate spaces receive an event, they all receive the event transformed to their local coordinate space. The [original] property can be used to determine if all those transformed events actually originated from the same pointer interaction.
+如果 [transform] 为 null 或为恒等变换，则此值可能为 null。
+
+当多个位于不同坐标空间的事件接收者接收到同一事件时，它们各自收到的都是已变换到自身本地坐标空间的事件。[original] 属性可用于判断这些经过变换的事件是否实际都源自同一次指针交互。
 
 ### platformData
-Opaque platform-specific data associated with the event.
+
+与该事件关联的、不透明的平台特定数据。
 
 ### pointer
-Unique identifier for the pointer, not reused. Changes for each new pointer down event.
+
+该指针的唯一标识符，不会被复用。每次新的指针按下事件都会发生变化。
 
 ### position
-Coordinate of the position of the pointer, in logical pixels in the global coordinate space.
 
-See also:
+指针位置的坐标，以全局坐标空间中的逻辑像素表示。
 
-- [localPosition], which is the [position] transformed into the local coordinate system of the event receiver.
+另请参阅：
+
+- [localPosition]，即将 [position] 变换到事件接收者本地坐标系后的结果。
 
 ### pressure
-The pressure of the touch.
 
-This value is a number ranging from 0.0, indicating a touch with no discernible pressure, to 1.0, indicating a touch with "normal" pressure, and possibly beyond, indicating a stronger touch. For devices that do not detect pressure (e.g. mice), returns 1.0.
+触摸的压力。
+
+此值是一个数字，范围从 0.0（表示没有明显压力的触摸）到 1.0（表示“正常”压力的触摸），甚至可能超过 1.0，表示更强的触摸。对于无法检测压力的设备（例如鼠标），此值返回 1.0。
 
 ### pressureMax
-The maximum value that [pressure] can return for this pointer.
 
-For devices that do not detect pressure (e.g. mice), returns 1.0. This will always be a greater than or equal to 1.0.
+此指针的 [pressure] 可能返回的最大值。
+
+对于无法检测压力的设备（例如鼠标），此值返回 1.0。此值始终大于或等于 1.0。
 
 ### pressureMin
-The minimum value that [pressure] can return for this pointer.
 
-For devices that do not detect pressure (e.g. mice), returns 1.0. This will always be a number less than or equal to 1.0.
+此指针的 [pressure] 可能返回的最小值。
+
+对于无法检测压力的设备（例如鼠标），此值返回 1.0。此值始终是一个小于或等于 1.0 的数字。
 
 ### radiusMajor
-The radius of the contact ellipse along the major axis, in logical pixels.
+
+接触椭圆沿长轴方向的半径，以逻辑像素为单位。
 
 ### radiusMax
-The maximum value that could be reported for [radiusMajor] and [radiusMinor] for this pointer, in logical pixels.
+
+此指针的 [radiusMajor] 和 [radiusMinor] 可能报告的最大值，以逻辑像素为单位。
 
 ### radiusMin
-The minimum value that could be reported for [radiusMajor] and [radiusMinor] for this pointer, in logical pixels.
+
+此指针的 [radiusMajor] 和 [radiusMinor] 可能报告的最小值，以逻辑像素为单位。
 
 ### radiusMinor
-The radius of the contact ellipse along the minor axis, in logical pixels.
+
+接触椭圆沿短轴方向的半径，以逻辑像素为单位。
 
 ### size
-The area of the screen being pressed.
 
-This value is scaled to a range between 0 and 1. It can be used to determine fat touch events. This value is only set on Android and is a device specific approximation within the range of detectable values. So, for example, the value of 0.1 could mean a touch with the tip of the finger, 0.2 a touch with full finger, and 0.3 the full palm.
+屏幕上被按压的区域面积。
 
-Because this value uses device-specific range and is uncalibrated, it is of limited use and is primarily retained in order to be able to reconstruct original pointer events for [AndroidView].
+此值被缩放到 0 到 1 之间的范围内，可用于判断“粗触摸”（fat touch）事件。此值仅在 Android 上设置，是特定设备在可检测值范围内的一个近似值。例如，0.1 可能表示用指尖触摸，0.2 表示用整根手指触摸，0.3 表示用整个手掌触摸。
+
+由于此值使用特定设备的取值范围且未经校准，其用途有限，保留它主要是为了能够为 [AndroidView] 重建原始指针事件。
 
 ### synthesized
-Set if the event was synthesized by Flutter.
 
-We occasionally synthesize PointerEvents that aren't exact translations of [PointerData] from the engine to cover small cross-OS discrepancies in pointer behaviors.
+如果该事件是由 Flutter 合成的，则设置此项。
 
-For instance, on end events, Android always drops any location changes that happened between its reporting intervals when emitting the end events.
+我们有时会合成一些 PointerEvent，它们并非引擎 [PointerData] 的精确转换，目的是弥补不同操作系统之间指针行为的细微差异。
 
-On iOS, minor incorrect location changes from the previous move events can be reported on end events. We synthesize a [PointerEvent] to cover the difference between the 2 events in that case.
+例如，在结束事件方面，Android 在发出结束事件时，总是会丢弃报告间隔期间发生的任何位置变化。
+
+在 iOS 上，结束事件可能会报告来自先前移动事件的轻微错误位置变化。在这种情况下，我们会合成一个 [PointerEvent] 来弥补这两个事件之间的差异。
 
 ### tilt
-The tilt angle of the detected object, in radians.
 
-For [PointerDeviceKind.stylus] and [PointerDeviceKind.invertedStylus] events:
+检测到的对象的倾斜角，以弧度为单位。
 
-The angle of the stylus, in radians in the range:
+对于 [PointerDeviceKind.stylus] 和 [PointerDeviceKind.invertedStylus] 事件：
+
+触控笔的角度，以弧度表示，范围为：
 
 0 <= tilt <= pi/2
 
-...giving the angle of the axis of the stylus, relative to the axis perpendicular to the input surface (thus 0.0 indicates the stylus is orthogonal to the plane of the input surface, while pi/2 indicates that the stylus is flat on that surface).
+……表示触控笔轴线相对于垂直于输入表面的轴线的角度（因此 0.0 表示触控笔与输入表面垂直，而 pi/2 表示触控笔平放在该表面上）。
 
 ### timeStamp
-Time of event dispatch, relative to an arbitrary timeline.
+
+事件分发的时间，相对于某个任意的时间线。
 
 ### transform
-The transformation used to transform this event from the global coordinate space into the coordinate space of the event receiver.
 
-This value affects what is returned by [localPosition] and [localDelta]. If this value is null, it is treated as the identity transformation.
+用于将此事件从全局坐标空间变换到事件接收者坐标空间的变换。
 
-Unlike a paint transform, this transform usually does not contain any "perspective" components, meaning that the third row and the third column of the matrix should be equal to "0, 0, 1, 0". This ensures that [localPosition] describes the point in the local coordinate system of the event receiver at which the user is actually touching the screen.
+此值会影响 [localPosition] 和 [localDelta] 返回的结果。如果此值为 null，则视为恒等变换。
 
-See also:
+与绘制变换不同，此变换通常不包含任何“透视”分量，即矩阵的第三行和第三列应等于“0, 0, 1, 0”。这确保了 [localPosition] 所描述的点，正是用户在事件接收者本地坐标系中实际触摸屏幕的位置。
 
-- [transformed], which transforms this event into a different coordinate space.
+另请参阅：
+
+- [transformed]，将此事件变换到另一个坐标空间。
 
 ### viewId
-The ID of the [FlutterView] which this event originated from.
+
+此事件源自的 [FlutterView] 的 ID。
 
 ## 实例方法
 
@@ -308,9 +338,9 @@ PointerEvent copyWith({
 })
 ```
 
-Creates a copy of event with the specified properties replaced.
+创建此事件的一个副本，并替换指定的属性。
 
-Calling this method on a transformed event will return a new transformed event based on the current [transform] and the provided properties.
+在已变换的事件上调用此方法，将基于当前的 [transform] 和提供的属性返回一个新的已变换事件。
 
 ### transformed
 
@@ -318,13 +348,13 @@ Calling this method on a transformed event will return a new transformed event b
 PointerEvent transformed(Matrix4? transform)
 ```
 
-Transforms the event from the global coordinate space into the coordinate space of an event receiver.
+将该事件从全局坐标空间变换到某个事件接收者的坐标空间。
 
-The coordinate space of the event receiver is described by `transform`. A null value for `transform` is treated as the identity transformation.
+事件接收者的坐标空间由 `transform` 描述。`transform` 为 null 时视为恒等变换。
 
-The resulting event will store the base event as [original], delegates most properties to [original], except for [localPosition] and [localDelta], which are calculated based on [transform] on first use and cached.
+生成的事件会将基础事件存储为 [original]，并将大部分属性委托给 [original]，但 [localPosition] 和 [localDelta] 除外——这两者会在首次使用时根据 [transform] 计算并缓存。
 
-The method may return the same object instance if for example the transformation has no effect on the event. Otherwise, the resulting event will be a subclass of, but not exactly, the original event class (e.g. [PointerDownEvent.transformed] may return a subclass of [PointerDownEvent]).
+如果例如该变换对事件没有影响，此方法可能会返回同一个对象实例。否则，生成的事件将是原始事件类的子类，但不完全等同于原始事件类（例如，[PointerDownEvent.transformed] 可能返回 [PointerDownEvent] 的一个子类）。
 
-Transforms are not commutative, and are based on [original] events. If this method is called on a transformed event, the provided `transform` will override (instead of multiplied onto) the existing [transform] and used to calculate the new [localPosition] and [localDelta].
-
+变换不满足交换律，且基于 [original] 事件进行。如果在已变换的事件上调用此方法，提供的 `transform` 将覆盖（而不是叠加到）现有的 [transform]，并用于计算新的 [localPosition] 和 [localDelta]。
+</content>

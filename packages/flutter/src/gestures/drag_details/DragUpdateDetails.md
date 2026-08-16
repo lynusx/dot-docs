@@ -3,14 +3,14 @@ title: DragUpdateDetails
 slug: DragUpdateDetails-class
 ---
 
-Details object for callbacks that use [GestureDragUpdateCallback].
+供使用 [GestureDragUpdateCallback] 的回调使用的详情对象。
 
-See also:
+另请参阅：
 
-- [DragGestureRecognizer.onUpdate], which uses [GestureDragUpdateCallback].
-- [DragDownDetails], the details for [GestureDragDownCallback].
-- [DragStartDetails], the details for [GestureDragStartCallback].
-- [DragEndDetails], the details for [GestureDragEndCallback].
+- [DragGestureRecognizer.onUpdate]，使用 [GestureDragUpdateCallback]。
+- [DragDownDetails]，[GestureDragDownCallback] 所用的详情对象。
+- [DragStartDetails]，[GestureDragStartCallback] 所用的详情对象。
+- [DragEndDetails]，[GestureDragEndCallback] 所用的详情对象。
 
 ## 构造函数
 
@@ -27,39 +27,44 @@ DragUpdateDetails({
 })
 ```
 
-Creates details for a [GestureDragUpdateCallback].
+为 [GestureDragUpdateCallback] 创建详情对象。
 
-If [primaryDelta] is non-null, then its value must match one of the coordinates of [delta] and the other coordinate must be zero.
+如果 [primaryDelta] 非 null，其值必须与 [delta] 的某一坐标分量相匹配，且另一个坐标分量必须为零。
 
 ## 实例属性
 
 ### delta
-The amount the pointer has moved in the coordinate space of the event receiver since the previous update.
 
-If the [GestureDragUpdateCallback] is for a one-dimensional drag (e.g., a horizontal or vertical drag), then this offset contains only the delta in that direction (i.e., the coordinate in the other direction is zero).
+自上一次更新以来，指针在事件接收方坐标空间中移动的距离。
 
-Defaults to zero if not specified in the constructor.
+如果 [GestureDragUpdateCallback] 用于一维拖动（例如水平或垂直拖动），则此偏移量只包含该方向上的增量（即另一方向上的坐标为零）。
+
+如果构造函数中未指定，默认值为零。
 
 ### globalPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### kind
-The kind of the device that initiated the event.
+
+触发该事件的设备类型。
 
 ### localPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
 ### primaryDelta
-The amount the pointer has moved along the primary axis in the coordinate space of the event receiver since the previous update.
 
-If the [GestureDragUpdateCallback] is for a one-dimensional drag (e.g., a horizontal or vertical drag), then this value contains the component of [delta] along the primary axis (e.g., horizontal or vertical, respectively). Otherwise, if the [GestureDragUpdateCallback] is for a two-dimensional drag (e.g., a pan), then this value is null.
+自上一次更新以来，指针在事件接收方坐标空间中沿主轴移动的距离。
 
-Defaults to null if not specified in the constructor.
+如果 [GestureDragUpdateCallback] 用于一维拖动（例如水平或垂直拖动），则此值包含 [delta] 沿主轴（分别为水平或垂直方向）的分量。否则，如果 [GestureDragUpdateCallback] 用于二维拖动（例如平移），则此值为 null。
+
+如果构造函数中未指定，默认值为 null。
 
 ### sourceTimeStamp
-Recorded timestamp of the source pointer event that triggered the drag event.
 
-Could be null if triggered from proxied events such as accessibility.
+触发该拖动事件的源指针事件所记录的时间戳。
 
+如果该事件是由无障碍功能等代理事件触发的，此值可能为 null。

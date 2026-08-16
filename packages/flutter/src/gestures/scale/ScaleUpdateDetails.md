@@ -3,7 +3,7 @@ title: ScaleUpdateDetails
 slug: ScaleUpdateDetails-class
 ---
 
-Details for [GestureScaleUpdateCallback].
+[GestureScaleUpdateCallback] 的详情。
 
 ## 构造函数
 
@@ -23,77 +23,85 @@ ScaleUpdateDetails({
 })
 ```
 
-Creates details for [GestureScaleUpdateCallback].
+为 [GestureScaleUpdateCallback] 创建详情。
 
-The [scale], [horizontalScale], and [verticalScale] arguments must be greater than or equal to zero.
+[scale]、[horizontalScale] 和 [verticalScale] 参数必须大于或等于 0。
 
 ## 实例属性
 
 ### focalPoint
-The focal point of the pointers in contact with the screen.
 
-Reported in global coordinates.
+接触屏幕的指针的焦点。
 
-See also:
+以全局坐标形式报告。
 
-- [localFocalPoint], which is the same value reported in local coordinates.
+另请参阅：
+
+- [localFocalPoint]，以本地坐标形式报告的同一个值。
 
 ### focalPointDelta
-The amount the gesture's focal point has moved in the coordinate space of the event receiver since the previous update.
 
-Defaults to zero if not specified in the constructor.
+自上次更新以来，该手势的焦点在事件接收者的坐标空间中移动的量。
+
+如果构造函数中未指定，默认为零。
 
 ### horizontalScale
-The scale implied by the average distance along the horizontal axis between the pointers in contact with the screen.
 
-This value must be greater than or equal to zero.
+由接触屏幕的指针沿水平轴方向的平均距离所推算出的缩放比例。
 
-See also:
+该值必须大于或等于 0。
 
-- [scale], which is the general scale implied by the pointers.
-- [verticalScale], which is the scale along the vertical axis.
+另请参阅：
+
+- [scale]，由指针推算出的整体缩放比例。
+- [verticalScale]，沿垂直轴方向的缩放比例。
 
 ### localFocalPoint
-The focal point of the pointers in contact with the screen.
 
-Reported in local coordinates. Defaults to [focalPoint] if not set in the constructor.
+接触屏幕的指针的焦点。
 
-See also:
+以本地坐标形式报告。如果构造函数中未设置，则默认为 [focalPoint]。
 
-- [focalPoint], which is the same value reported in global coordinates.
+另请参阅：
+
+- [focalPoint]，以全局坐标形式报告的同一个值。
 
 ### pointerCount
-The number of pointers being tracked by the gesture recognizer.
 
-Typically this is the number of fingers being used to pan the widget using the gesture recognizer. Due to platform limitations, trackpad gestures count as two fingers even if more than two fingers are used.
+该手势识别器正在追踪的指针数量。
+
+通常是使用该手势识别器平移组件时所使用的手指数量。由于平台限制，即使实际使用了两根以上手指，触控板手势也会被计为两根手指。
 
 ### rotation
-The angle implied by the first two pointers to enter in contact with the screen.
 
-Expressed in radians.
+由最先接触屏幕的两个指针所推算出的角度。
+
+以弧度表示。
 
 ### scale
-The scale implied by the average distance between the pointers in contact with the screen.
 
-This value must be greater than or equal to zero.
+由接触屏幕的指针之间的平均距离所推算出的缩放比例。
 
-See also:
+该值必须大于或等于 0。
 
-- [horizontalScale], which is the scale along the horizontal axis.
-- [verticalScale], which is the scale along the vertical axis.
+另请参阅：
+
+- [horizontalScale]，沿水平轴方向的缩放比例。
+- [verticalScale]，沿垂直轴方向的缩放比例。
 
 ### sourceTimeStamp
-Recorded timestamp of the source pointer event that triggered the scale event.
 
-Could be null if triggered from proxied events such as accessibility.
+触发该缩放事件的源指针事件所记录的时间戳。
+
+如果该事件由无障碍功能等代理事件触发，则可能为 null。
 
 ### verticalScale
-The scale implied by the average distance along the vertical axis between the pointers in contact with the screen.
 
-This value must be greater than or equal to zero.
+由接触屏幕的指针沿垂直轴方向的平均距离所推算出的缩放比例。
 
-See also:
+该值必须大于或等于 0。
 
-- [scale], which is the general scale implied by the pointers.
-- [horizontalScale], which is the scale along the horizontal axis.
+另请参阅：
 
+- [scale]，由指针推算出的整体缩放比例。
+- [horizontalScale]，沿水平轴方向的缩放比例。

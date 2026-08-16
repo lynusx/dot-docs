@@ -3,9 +3,9 @@ title: HitTestEntry
 slug: HitTestEntry-class
 ---
 
-Data collected during a hit test about a specific [HitTestTarget].
+在命中测试过程中，收集到的关于特定 [HitTestTarget] 的数据。
 
-Subclass this object to pass additional information from the hit test phase to the event propagation phase.
+对此对象进行子类化，以便将命中测试阶段的额外信息传递给事件传播阶段。
 
 ## 构造函数
 
@@ -15,18 +15,19 @@ Subclass this object to pass additional information from the hit test phase to t
 HitTestEntry(T target)
 ```
 
-Creates a hit test entry.
+创建一个命中测试条目。
 
 ## 实例属性
 
 ### target
-The [HitTestTarget] encountered during the hit test.
+
+命中测试过程中遇到的 [HitTestTarget]。
 
 ### transform
-no setter
-Returns a matrix describing how [PointerEvent]s delivered to this [HitTestEntry] should be transformed from the global coordinate space of the screen to the local coordinate space of [target].
 
-See also:
+无 setter
+返回一个矩阵，描述传递给此 [HitTestEntry] 的 [PointerEvent] 应如何从屏幕的全局坐标空间变换到 [target] 的本地坐标空间。
 
-- [BoxHitTestResult.addWithPaintTransform], which is used during hit testing to build up this transform.
+另请参阅：
 
+- [BoxHitTestResult.addWithPaintTransform]，在命中测试期间用于构建此变换。

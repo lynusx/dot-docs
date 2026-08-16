@@ -7,5 +7,4 @@ slug: GestureMultiTapCancelCallback-typedef
 typedef GestureMultiTapCancelCallback = void Function(int pointer)
 ```
 
-Signature for when the pointer that previously triggered a [GestureMultiTapDownCallback] will not end up causing a tap.
-
+当此前触发过 [GestureMultiTapDownCallback] 的指针最终不会导致点击时使用的回调签名。

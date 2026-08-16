@@ -3,16 +3,16 @@ title: ImmediateMultiDragGestureRecognizer
 slug: ImmediateMultiDragGestureRecognizer-class
 ---
 
-Recognizes movement both horizontally and vertically on a per-pointer basis.
+以每个指针为单位，识别水平和垂直两个方向上的移动手势。
 
-In contrast to [PanGestureRecognizer], [ImmediateMultiDragGestureRecognizer] watches each pointer separately, which means multiple drags can be recognized concurrently if multiple pointers are in contact with the screen.
+与 [PanGestureRecognizer] 不同，[ImmediateMultiDragGestureRecognizer] 会分别监听每个指针，这意味着如果屏幕上有多个指针接触，可以同时识别多个拖动手势。
 
-See also:
+另请参阅：
 
-- [PanGestureRecognizer], which recognizes only one drag gesture at a time, regardless of how many fingers are involved.
-- [HorizontalMultiDragGestureRecognizer], which only recognizes drags that start horizontally.
-- [VerticalMultiDragGestureRecognizer], which only recognizes drags that start vertically.
-- [DelayedMultiDragGestureRecognizer], which only recognizes drags that start after a long-press gesture.
+- [PanGestureRecognizer]，无论涉及多少根手指，它一次只识别一个拖动手势。
+- [HorizontalMultiDragGestureRecognizer]，只识别从水平方向开始的拖动。
+- [VerticalMultiDragGestureRecognizer]，只识别从垂直方向开始的拖动。
+- [DelayedMultiDragGestureRecognizer]，只识别在长按手势之后才开始的拖动。
 
 ## 构造函数
 
@@ -26,7 +26,6 @@ ImmediateMultiDragGestureRecognizer({
 })
 ```
 
-Create a gesture recognizer for tracking multiple pointers at once.
+创建一个用于同时追踪多个指针的手势识别器。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
-

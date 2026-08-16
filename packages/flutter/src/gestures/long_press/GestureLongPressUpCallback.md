@@ -7,11 +7,10 @@ slug: GestureLongPressUpCallback-typedef
 typedef GestureLongPressUpCallback = void Function()
 ```
 
-Callback signature for [LongPressGestureRecognizer.onLongPressUp].
+[LongPressGestureRecognizer.onLongPressUp] 的回调签名。
 
-Called when a pointer stops contacting the screen after a long press gesture was detected.
+当检测到长按手势后指针不再接触屏幕时调用。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onLongPressUp], which matches this signature.
-
+- [GestureDetector.onLongPressUp]，与此签名一致。

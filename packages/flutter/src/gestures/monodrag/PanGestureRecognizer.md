@@ -3,12 +3,12 @@ title: PanGestureRecognizer
 slug: PanGestureRecognizer-class
 ---
 
-Recognizes movement both horizontally and vertically.
+识别水平和垂直两个方向上的移动手势。
 
-See also:
+另请参阅：
 
-- [ImmediateMultiDragGestureRecognizer], for a similar recognizer that tracks each touch point independently.
-- [DelayedMultiDragGestureRecognizer], for a similar recognizer that tracks each touch point independently, but that doesn't start until some time has passed.
+- [ImmediateMultiDragGestureRecognizer]，一个类似的识别器，独立追踪每个触点。
+- [DelayedMultiDragGestureRecognizer]，一个类似的识别器，独立追踪每个触点，但要等一段时间过去后才开始。
 
 ## 构造函数
 
@@ -22,5 +22,4 @@ PanGestureRecognizer({
 })
 ```
 
-Create a gesture recognizer for tracking movement on a plane.
-
+创建一个用于追踪平面上移动的手势识别器。

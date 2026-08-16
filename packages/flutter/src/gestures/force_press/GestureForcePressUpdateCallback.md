@@ -8,5 +8,4 @@ typedef GestureForcePressUpdateCallback =
     void Function(ForcePressDetails details)
 ```
 
-Signature used by [ForcePressGestureRecognizer] during the frames after the triggering of a [ForcePressGestureRecognizer.onStart] callback.
-
+[ForcePressGestureRecognizer] 在触发 [ForcePressGestureRecognizer.onStart] 回调之后的各帧中所使用的回调签名。

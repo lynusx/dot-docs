@@ -7,7 +7,6 @@ slug: GestureDragCancelCallback-typedef
 typedef GestureDragCancelCallback = void Function()
 ```
 
-Signature for when the pointer that previously triggered a [GestureDragDownCallback] did not complete.
+当先前触发 [GestureDragDownCallback] 的指针未能完成手势时的回调签名。
 
-Used by [DragGestureRecognizer.onCancel].
-
+由 [DragGestureRecognizer.onCancel] 使用。

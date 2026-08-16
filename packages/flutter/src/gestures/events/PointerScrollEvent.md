@@ -3,14 +3,14 @@ title: PointerScrollEvent
 slug: PointerScrollEvent-class
 ---
 
-The pointer issued a scroll event.
+该指针发出了一个滚动事件。
 
-Scrolling the scroll wheel on a mouse is an example of an event that would create a [PointerScrollEvent].
+滚动鼠标滚轮，就是会创建 [PointerScrollEvent] 的一个事件示例。
 
-See also:
+另请参阅：
 
-- [Listener.onPointerSignal], which allows callers to be notified of these events in a widget tree.
-- [PointerSignalResolver], which provides an opt-in mechanism whereby participating agents may disambiguate an event's target.
+- [Listener.onPointerSignal]，允许调用者在组件树中收到这些事件的通知。
+- [PointerSignalResolver]，提供一种可选加入的机制，让参与其中的代理可以消除事件目标的歧义。
 
 ## 构造函数
 
@@ -29,5 +29,4 @@ const PointerScrollEvent({
 })
 ```
 
-Creates a pointer scroll event.
-
+创建一个指针滚动事件。

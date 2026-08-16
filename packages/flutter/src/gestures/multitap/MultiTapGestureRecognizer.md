@@ -3,11 +3,11 @@ title: MultiTapGestureRecognizer
 slug: MultiTapGestureRecognizer-class
 ---
 
-Recognizes taps on a per-pointer basis.
+以每个指针为单位识别点击手势。
 
-[MultiTapGestureRecognizer] considers each sequence of pointer events that could constitute a tap independently of other pointers: For example, down-1, down-2, up-1, up-2 produces two taps, on up-1 and up-2.
+[MultiTapGestureRecognizer] 会独立于其他指针，单独考察每个可能构成点击的指针事件序列。例如，down-1、down-2、up-1、up-2 会产生两次点击，分别在 up-1 和 up-2 处。
 
-See also:
+另请参阅：
 
 - [TapGestureRecognizer]
 
@@ -24,29 +24,34 @@ MultiTapGestureRecognizer({
 })
 ```
 
-Creates a multi-tap gesture recognizer.
+创建一个多点点击手势识别器。
 
-The [longTapDelay] defaults to [Duration.zero], which means [onLongTapDown] is called immediately after [onTapDown].
+[longTapDelay] 默认值为 [Duration.zero]，这意味着 [onLongTapDown] 会在 [onTapDown] 之后立即被调用。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
 
 ## 实例属性
 
 ### longTapDelay
-The amount of time between [onTapDown] and [onLongTapDown].
+
+[onTapDown] 与 [onLongTapDown] 之间的时间间隔。
 
 ### onLongTapDown
-A pointer that might cause a tap is still in contact with the screen at a particular location after [longTapDelay].
+
+经过 [longTapDelay] 后，可能引发点击的指针仍在屏幕上某个位置保持接触。
 
 ### onTap
-A tap has occurred.
+
+发生了一次点击。
 
 ### onTapCancel
-The pointer that previously triggered [onTapDown] will not end up causing a tap.
+
+此前触发过 [onTapDown] 的指针最终不会导致点击。
 
 ### onTapDown
-A pointer that might cause a tap has contacted the screen at a particular location.
+
+可能引发点击的指针接触了屏幕上的某个位置。
 
 ### onTapUp
-A pointer that will trigger a tap has stopped contacting the screen at a particular location.
 
+将触发点击的指针在屏幕上某个位置停止了接触。

@@ -3,11 +3,11 @@ title: PointerPanZoomUpdateEvent
 slug: PointerPanZoomUpdateEvent-class
 ---
 
-The active pan/zoom on this pointer has updated.
+此指针上正在进行的平移/缩放操作已更新。
 
-See also:
+另请参阅：
 
-- [Listener.onPointerPanZoomUpdate], which allows callers to be notified of these events in a widget tree.
+- [Listener.onPointerPanZoomUpdate]，允许调用者在组件树中收到这些事件的通知。
 
 ## 构造函数
 
@@ -29,5 +29,4 @@ const PointerPanZoomUpdateEvent({
 })
 ```
 
-Creates a pointer pan/zoom update event.
-
+创建一个指针平移/缩放更新事件。

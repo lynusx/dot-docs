@@ -7,5 +7,4 @@ slug: GestureScaleStartCallback-typedef
 typedef GestureScaleStartCallback = void Function(ScaleStartDetails details)
 ```
 
-Signature for when the pointers in contact with the screen have established a focal point and initial scale of 1.0.
-
+当接触屏幕的指针建立了一个焦点，且初始缩放比例为 1.0 时的回调签名。

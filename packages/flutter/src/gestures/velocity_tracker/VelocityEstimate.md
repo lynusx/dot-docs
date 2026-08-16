@@ -3,14 +3,14 @@ title: VelocityEstimate
 slug: VelocityEstimate-class
 ---
 
-A two dimensional velocity estimate.
+一个二维速度估计值。
 
-VelocityEstimates are computed by [VelocityTracker.getVelocityEstimate]. An estimate's [confidence] measures how well the velocity tracker's position data fit a straight line, [duration] is the time that elapsed between the first and last position sample used to compute the velocity, and [offset] is similarly the difference between the first and last positions.
+VelocityEstimate 由 [VelocityTracker.getVelocityEstimate] 计算得出。其 [confidence] 衡量速度跟踪器的位置数据与一条直线的拟合程度，[duration] 是用于计算速度的第一个和最后一个位置样本之间经过的时间，[offset] 同样是第一个和最后一个位置之间的差值。
 
-See also:
+另请参阅：
 
-- [VelocityTracker], which computes [VelocityEstimate]s.
-- [Velocity], which encapsulates (just) a velocity vector and provides some useful velocity operations.
+- [VelocityTracker]，用于计算 [VelocityEstimate]。
+- [Velocity]，只封装了一个速度向量，并提供了一些实用的速度运算。
 
 ## 构造函数
 
@@ -25,21 +25,24 @@ const VelocityEstimate({
 })
 ```
 
-Creates a dimensional velocity estimate.
+创建一个二维速度估计值。
 
 ## 实例属性
 
 ### confidence
-A value between 0.0 and 1.0 that indicates how well [VelocityTracker] was able to fit a straight line to its position data.
 
-The value of this property is 1.0 for a perfect fit, 0.0 for a poor fit.
+一个介于 0.0 到 1.0 之间的值，表示 [VelocityTracker] 将其位置数据拟合为一条直线的程度。
+
+此属性值为 1.0 表示拟合完美，为 0.0 表示拟合效果差。
 
 ### duration
-The time that elapsed between the first and last position sample used to compute [pixelsPerSecond].
+
+用于计算 [pixelsPerSecond] 的第一个和最后一个位置样本之间经过的时间。
 
 ### offset
-The difference between the first and last position sample used to compute [pixelsPerSecond].
+
+用于计算 [pixelsPerSecond] 的第一个和最后一个位置样本之间的差值。
 
 ### pixelsPerSecond
-The number of pixels per second of velocity in the x and y directions.
 
+x 方向和 y 方向上速度的每秒像素数。

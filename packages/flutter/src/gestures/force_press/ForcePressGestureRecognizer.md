@@ -3,15 +3,15 @@ title: ForcePressGestureRecognizer
 slug: ForcePressGestureRecognizer-class
 ---
 
-Recognizes a force press on devices that have force sensors.
+在具备力度传感器的设备上识别力度按压（force press）手势。
 
-Only the force from a single pointer is used to invoke events. A tap recognizer will win against this recognizer on pointer up as long as the pointer has not pressed with a force greater than [ForcePressGestureRecognizer.startPressure]. A long press recognizer will win when the press down time exceeds the threshold time as long as the pointer's pressure was never greater than [ForcePressGestureRecognizer.startPressure] in that duration.
+只有来自单个指针的力度会被用于触发事件。只要指针按压的力度未超过 [ForcePressGestureRecognizer.startPressure]，点击识别器就会在指针抬起时胜过此识别器。只要指针在按压期间的压力始终未超过 [ForcePressGestureRecognizer.startPressure]，长按识别器就会在按压时长超过阈值时间时获胜。
 
-As of November, 2018 iPhone devices of generation 6S and higher have force touch functionality, with the exception of the iPhone XR. In addition, a small handful of Android devices have this functionality as well.
+截至 2018 年 11 月，6S 及更高代次的 iPhone 设备（iPhone XR 除外）都具备力度触控功能。此外，少数 Android 设备也具备此功能。
 
-Devices with faux screen pressure sensors like the Pixel 2 and 3 will not send any force press related callbacks.
+像 Pixel 2 和 Pixel 3 这类使用模拟屏幕压力传感器的设备，不会发送任何与力度按压相关的回调。
 
-Reported pressure will always be in the range 0.0 to 1.0, where 1.0 is maximum pressure and 0.0 is minimum pressure. If using a custom [interpolation] callback, the pressure reported will correspond to that custom curve.
+上报的压力值始终在 0.0 到 1.0 的范围内，其中 1.0 表示最大压力，0.0 表示最小压力。如果使用自定义的 [interpolation] 回调，上报的压力值将对应该自定义曲线。
 
 ## 构造函数
 
@@ -28,26 +28,27 @@ ForcePressGestureRecognizer({
 })
 ```
 
-Creates a force press gesture recognizer.
+创建一个力度按压手势识别器。
 
-The [startPressure] defaults to 0.4, and [peakPressure] defaults to 0.85 where a value of 0.0 is no pressure and a value of 1.0 is maximum pressure.
+[startPressure] 默认值为 0.4，[peakPressure] 默认值为 0.85，其中 0.0 表示无压力，1.0 表示最大压力。
 
-The [startPressure], [peakPressure] and [interpolation] arguments must not be null. The [peakPressure] argument must be greater than [startPressure]. The [interpolation] callback must always return a value in the range 0.0 to 1.0 for values of `pressure` that are between `pressureMin` and `pressureMax`.
+[startPressure]、[peakPressure] 和 [interpolation] 参数不能为 null。[peakPressure] 参数必须大于 [startPressure]。对于介于 `pressureMin` 和 `pressureMax` 之间的 `pressure` 值，[interpolation] 回调必须始终返回一个 0.0 到 1.0 范围内的值。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
 
 ## 实例属性
 
 ### interpolation
-The function used to convert the raw device pressure values into a value in the range 0.0 to 1.0.
 
-The function takes in the device's minimum, maximum and raw touch pressure and returns a value in the range 0.0 to 1.0 denoting the interpolated touch pressure.
+用于将设备原始压力值转换为 0.0 到 1.0 范围内数值的函数。
 
-This function must always return values in the range 0.0 to 1.0 given a pressure that is between the minimum and maximum pressures. It may return `double.NaN` for values that it does not want to support.
+此函数接收设备的最小压力值、最大压力值和原始触摸压力值，并返回一个 0.0 到 1.0 范围内的值，表示插值后的触摸压力。
 
-By default, the function is a linear interpolation; however, changing the function could be useful to accommodate variations in the way different devices respond to pressure, or to change how animations from pressure feedback are rendered.
+对于介于最小压力和最大压力之间的压力值，此函数必须始终返回 0.0 到 1.0 范围内的值。对于不希望支持的值，可以返回 `double.NaN`。
 
-For example, an ease-in curve can be used to determine the interpolated value:
+默认情况下，此函数采用线性插值；不过，更改此函数有助于适配不同设备对压力响应方式的差异，或改变压力反馈动画的渲染效果。
+
+例如，可以使用缓入（ease-in）曲线来确定插值结果：
 
 ```dart
 double interpolateWithEasing(double min, double max, double t) {
@@ -57,32 +58,37 @@ double interpolateWithEasing(double min, double max, double t) {
 ```
 
 ### onEnd
-A pointer is no longer in contact with the screen.
 
-The position of the pointer is provided in the callback's `details` argument, which is a [ForcePressDetails] object.
+指针不再与屏幕接触。
+
+指针的位置通过回调的 `details` 参数提供，该参数是一个 [ForcePressDetails] 对象。
 
 ### onPeak
-A pointer is in contact with the screen and has just pressed with a force exceeding the [peakPressure]. This is an arbitrary second level action threshold and isn't necessarily the maximum possible device pressure (which is 1.0).
 
-The position of the pointer is provided in the callback's `details` argument, which is a [ForcePressDetails] object.
+指针与屏幕保持接触，且刚刚以超过 [peakPressure] 的力度进行了按压。这是一个任意设定的第二级动作阈值，并不一定是设备可能达到的最大压力值（即 1.0）。
+
+指针的位置通过回调的 `details` 参数提供，该参数是一个 [ForcePressDetails] 对象。
 
 ### onStart
-A pointer is in contact with the screen and has just pressed with a force exceeding the [startPressure]. Consequently, if there were other gesture detectors, only the force press gesture will be detected and all others will be rejected.
 
-The position of the pointer is provided in the callback's `details` argument, which is a [ForcePressDetails] object.
+指针与屏幕保持接触，且刚刚以超过 [startPressure] 的力度进行了按压。因此，如果存在其他手势检测器，只有力度按压手势会被识别，其余手势都会被拒绝。
+
+指针的位置通过回调的 `details` 参数提供，该参数是一个 [ForcePressDetails] 对象。
 
 ### onUpdate
-A pointer is in contact with the screen and is either moving on the plane of the screen, pressing the screen with varying forces or both simultaneously.
 
-This callback will be invoked for every pointer event after the invocation of [onStart] and/or [onPeak] and before the invocation of [onEnd], no matter what the pressure is during this time period. The position and pressure of the pointer is provided in the callback's `details` argument, which is a [ForcePressDetails] object.
+指针与屏幕保持接触，并且正在屏幕平面上移动、以变化的力度按压屏幕，或者两者同时发生。
+
+在 [onStart] 和/或 [onPeak] 被调用之后、[onEnd] 被调用之前，此回调会在每次指针事件发生时被调用，无论这段时间内的压力如何变化。指针的位置和压力通过回调的 `details` 参数提供，该参数是一个 [ForcePressDetails] 对象。
 
 ### peakPressure
-The pressure of the press required to peak a force press.
 
-A value of 0.0 is no pressure, and 1.0 is maximum pressure. This value must be greater than [startPressure].
+使力度按压达到峰值所需的按压力度。
+
+0.0 表示无压力，1.0 表示最大压力。此值必须大于 [startPressure]。
 
 ### startPressure
-The pressure of the press required to initiate a force press.
 
-A value of 0.0 is no pressure, and 1.0 is maximum pressure.
+触发力度按压所需的按压力度。
 
+0.0 表示无压力，1.0 表示最大压力。

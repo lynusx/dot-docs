@@ -3,5 +3,4 @@ title: kPressTimeout
 slug: kPressTimeout-variable
 ---
 
-The time that must elapse before a tap gesture sends onTapDown, if there's any doubt that the gesture is a tap.
-
+当无法确定该手势是否为点击时，点击手势在发送 onTapDown 之前必须等待的时间。

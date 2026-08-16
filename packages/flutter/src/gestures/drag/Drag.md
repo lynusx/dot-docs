@@ -3,9 +3,9 @@ title: Drag
 slug: Drag-class
 ---
 
-Interface for objects that receive updates about drags.
+接收拖拽更新的对象所实现的接口。
 
-This interface is used in various ways. For example, [MultiDragGestureRecognizer] uses it to update its clients when it recognizes a gesture. Similarly, the scrolling infrastructure in the widgets library uses it to notify the [DragScrollActivity] when the user drags the scrollable.
+此接口有多种使用方式。例如，[MultiDragGestureRecognizer] 在识别出手势时使用它来更新其客户端；类似地，widgets 库中的滚动基础设施也使用它，在用户拖拽可滚动组件时通知 [DragScrollActivity]。
 
 ## 实例方法
 
@@ -15,9 +15,9 @@ This interface is used in various ways. For example, [MultiDragGestureRecognizer
 void cancel()
 ```
 
-The input from the pointer is no longer directed towards this receiver.
+指针的输入不再指向该接收者。
 
-For example, the user might have been interrupted by a system-modal dialog in the middle of the drag.
+例如，用户在拖拽过程中可能被系统的模态对话框打断。
 
 ### end
 
@@ -25,9 +25,9 @@ For example, the user might have been interrupted by a system-modal dialog in th
 void end(DragEndDetails details)
 ```
 
-The pointer is no longer in contact with the screen.
+指针不再与屏幕接触。
 
-The velocity at which the pointer was moving when it stopped contacting the screen is available in the `details`.
+指针停止接触屏幕时的移动速度可在 `details` 中获取。
 
 ### update
 
@@ -35,5 +35,4 @@ The velocity at which the pointer was moving when it stopped contacting the scre
 void update(DragUpdateDetails details)
 ```
 
-The pointer has moved.
-
+指针已移动。

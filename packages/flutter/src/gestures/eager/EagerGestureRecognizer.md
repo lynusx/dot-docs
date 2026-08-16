@@ -3,9 +3,9 @@ title: EagerGestureRecognizer
 slug: EagerGestureRecognizer-class
 ---
 
-A gesture recognizer that eagerly claims victory in all gesture arenas.
+一个手势识别器，在所有手势竞技场中都会主动宣告胜出。
 
-This is typically passed in [AndroidView.gestureRecognizers] in order to immediately dispatch all touch events inside the view bounds to the embedded Android view. See [AndroidView.gestureRecognizers] for more details.
+通常将其传入 [AndroidView.gestureRecognizers]，以便将视图边界内的所有触摸事件立即分发给嵌入的 Android 视图。更多详情请参阅 [AndroidView.gestureRecognizers]。
 
 ## 构造函数
 
@@ -18,7 +18,6 @@ EagerGestureRecognizer({
 })
 ```
 
-Create an eager gesture recognizer.
+创建一个 EagerGestureRecognizer。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
-

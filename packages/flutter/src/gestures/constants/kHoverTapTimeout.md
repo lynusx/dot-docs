@@ -3,5 +3,4 @@ title: kHoverTapTimeout
 slug: kHoverTapTimeout-variable
 ---
 
-Maximum length of time between a tap down and a tap up for the gesture to be considered a tap. (Currently not honored by the TapGestureRecognizer.)
-
+点击按下与点击抬起之间的最长时间，超过该时间该手势将不再被视为一次点击。（目前 TapGestureRecognizer 并未采用此值。）

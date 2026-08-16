@@ -3,13 +3,12 @@ title: debugPrintRecognizerCallbacksTrace
 slug: debugPrintRecognizerCallbacksTrace-variable
 ---
 
-Logs a message every time a gesture recognizer callback is invoked.
+每当一个手势识别器回调被调用时，记录一条日志消息。
 
-This flag only has an effect in debug mode.
+此标志仅在调试模式下生效。
 
-This is specifically used by [GestureRecognizer.invokeCallback]. Gesture recognizers that do not use this method to invoke callbacks may not honor the [debugPrintRecognizerCallbacksTrace] flag.
+此标志专供 [GestureRecognizer.invokeCallback] 使用。不通过此方法调用回调的手势识别器，可能不会遵循 [debugPrintRecognizerCallbacksTrace] 标志。
 
-See also:
+另请参阅：
 
-- [debugPrintGestureArenaDiagnostics], for debugging issues with gesture arenas.
-
+- [debugPrintGestureArenaDiagnostics]，用于调试手势竞技场相关的问题。

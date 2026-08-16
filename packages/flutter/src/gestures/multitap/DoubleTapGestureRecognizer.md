@@ -3,9 +3,9 @@ title: DoubleTapGestureRecognizer
 slug: DoubleTapGestureRecognizer-class
 ---
 
-Recognizes when the user has tapped the screen at the same location twice in quick succession.
+识别用户在同一位置快速连续点击两次屏幕的手势。
 
-[DoubleTapGestureRecognizer] competes on pointer events when it has a non-null callback. If it has no callbacks, it is a no-op.
+只要存在非空回调，[DoubleTapGestureRecognizer] 就会参与指针事件的竞争。如果没有任何回调，则不执行任何操作。
 
 ## 构造函数
 
@@ -19,44 +19,46 @@ DoubleTapGestureRecognizer({
 })
 ```
 
-Create a gesture recognizer for double taps.
+创建一个用于双击的手势识别器。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
 
 ## 实例属性
 
 ### onDoubleTap
-Called when the user has tapped the screen with a primary button at the same location twice in quick succession.
 
-This triggers when the pointer stops contacting the device after the second tap.
+当用户使用主按钮在同一位置快速连续点击两次屏幕时调用。
 
-See also:
+此回调在第二次点击后指针不再接触设备时触发。
 
-- [allowedButtonsFilter], which decides which button will be allowed.
-- [GestureDetector.onDoubleTap], which exposes this callback.
+另请参阅：
+
+- [allowedButtonsFilter]，决定允许哪个按钮。
+- [GestureDetector.onDoubleTap]，暴露此回调。
 
 ### onDoubleTapCancel
-A pointer that previously triggered [onDoubleTapDown] will not end up causing a double tap.
 
-This triggers once the gesture loses the arena if [onDoubleTapDown] has previously been triggered.
+此前触发过 [onDoubleTapDown] 的指针最终不会导致双击。
 
-If this recognizer wins the arena, [onDoubleTap] is called instead.
+如果此前已触发过 [onDoubleTapDown]，则该手势在竞技场中落败后即会触发此回调。
 
-See also:
+如果此识别器在竞技场中胜出，则改为调用 [onDoubleTap]。
 
-- [allowedButtonsFilter], which decides which button will be allowed.
-- [GestureDetector.onDoubleTapCancel], which exposes this callback.
+另请参阅：
+
+- [allowedButtonsFilter]，决定允许哪个按钮。
+- [GestureDetector.onDoubleTapCancel]，暴露此回调。
 
 ### onDoubleTapDown
-A pointer has contacted the screen with a primary button at the same location twice in quick succession, which might be the start of a double tap.
 
-This triggers immediately after the down event of the second tap.
+指针使用主按钮在同一位置快速连续接触屏幕两次，这可能是双击的开始。
 
-If this recognizer doesn't win the arena, [onDoubleTapCancel] is called next. Otherwise, [onDoubleTap] is called next.
+此回调在第二次点击的按下事件之后立即触发。
 
-See also:
+如果此识别器未能在竞技场中胜出，接下来会调用 [onDoubleTapCancel]；否则接下来会调用 [onDoubleTap]。
 
-- [allowedButtonsFilter], which decides which button will be allowed.
-- [TapDownDetails], which is passed as an argument to this callback.
-- [GestureDetector.onDoubleTapDown], which exposes this callback.
+另请参阅：
 
+- [allowedButtonsFilter]，决定允许哪个按钮。
+- [TapDownDetails]，作为参数传递给此回调。
+- [GestureDetector.onDoubleTapDown]，暴露此回调。

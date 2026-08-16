@@ -8,5 +8,4 @@ typedef GestureMultiTapDownCallback =
     void Function(int pointer, TapDownDetails details)
 ```
 
-Signature used by [MultiTapGestureRecognizer] for when a pointer that might cause a tap has contacted the screen at a particular location.
-
+[MultiTapGestureRecognizer] 在可能引发点击的指针接触屏幕上某个位置时所使用的回调签名。

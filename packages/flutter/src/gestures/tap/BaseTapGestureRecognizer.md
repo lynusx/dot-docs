@@ -3,20 +3,20 @@ title: BaseTapGestureRecognizer
 slug: BaseTapGestureRecognizer-class
 ---
 
-A base class for gesture recognizers that recognize taps.
+识别点击手势的手势识别器的基类。
 
-Gesture recognizers take part in gesture arenas to enable potential gestures to be disambiguated from each other. This process is managed by a [GestureArenaManager].
+手势识别器会参与手势竞技场，以便区分各个潜在的手势。此过程由 [GestureArenaManager] 管理。
 
-A tap is defined as a sequence of events that starts with a down, followed by optional moves, then ends with an up. All move events must contain the same `buttons` as the down event, and must not be too far from the initial position. The gesture is rejected on any violation, a cancel event, or if any other recognizers wins the arena. It is accepted only when it is the last member of the arena.
+点击（tap）被定义为一段事件序列：以按下开始，随后可能有若干次移动，最后以抬起结束。所有移动事件都必须包含与按下事件相同的 `buttons`，且不能离初始位置太远。只要出现任何违反上述条件的情况、出现取消事件，或有其他识别器赢得竞技场，该手势就会被拒绝。只有当它成为竞技场中最后剩下的成员时，才会被接受。
 
-The [BaseTapGestureRecognizer] considers all the pointers involved in the pointer event sequence as contributing to one gesture. For this reason, extra pointer interactions during a tap sequence are not recognized as additional taps. For example, down-1, down-2, up-1, up-2 produces only one tap on up-1.
+[BaseTapGestureRecognizer] 会将该指针事件序列中涉及的所有指针都视为属于同一个手势。因此，在一次点击序列过程中出现的额外指针交互不会被识别为额外的点击。例如，按下 1、按下 2、抬起 1、抬起 2 这一序列只会在抬起 1 时产生一次点击。
 
-The [BaseTapGestureRecognizer] can not be directly used, since it does not define which buttons to accept, or what to do when a tap happens. If you want to build a custom tap recognizer, extend this class by overriding [isPointerAllowed] and the handler methods.
+[BaseTapGestureRecognizer] 不能直接使用，因为它没有定义要接受哪些按钮，也没有定义点击发生时该做什么。如果你想构建一个自定义的点击识别器，可以通过重写 [isPointerAllowed] 及各处理方法来扩展此类。
 
-See also:
+另请参阅：
 
-- [TapGestureRecognizer], a ready-to-use tap recognizer that recognizes taps of the primary button and taps of the secondary button.
-- [ModalBarrier], a widget that uses a custom tap recognizer that accepts any buttons.
+- [TapGestureRecognizer]，一个开箱即用的点击识别器，可识别主按钮和次按钮的点击。
+- [ModalBarrier]，一个使用自定义点击识别器的组件，接受任意按钮。
 
 ## 构造函数
 
@@ -32,7 +32,7 @@ BaseTapGestureRecognizer({
 })
 ```
 
-Creates a tap gesture recognizer.
+创建一个点击手势识别器。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
 
@@ -48,13 +48,13 @@ void handleTapCancel({
 })
 ```
 
-A pointer that previously triggered [handleTapDown] will not end up causing a tap.
+先前触发了 [handleTapDown] 的指针，最终不会导致一次点击。
 
-This triggers once the gesture loses the arena if [handleTapDown] has been previously triggered.
+如果之前已触发过 [handleTapDown]，则该手势一旦在竞技场中失利，就会触发此方法。
 
-The parameter `down` is the down event of the primary pointer that started the tap sequence; `cancel` is the cancel event, which might be null; `reason` is a short description of the cause if `cancel` is null, which can be "forced" if other gestures won the arena, or "spontaneous" otherwise.
+参数 `down` 是启动该点击序列的主指针的按下事件；`cancel` 是取消事件，可能为 null；如果 `cancel` 为 null，则 `reason` 是对原因的简短描述，如果是其他手势赢得了竞技场，可能为 "forced"，否则为 "spontaneous"。
 
-If this recognizer wins the arena, [handleTapUp] is called instead.
+如果该识别器赢得了竞技场，则会改为调用 [handleTapUp]。
 
 ### handleTapDown
 
@@ -62,13 +62,13 @@ If this recognizer wins the arena, [handleTapUp] is called instead.
 void handleTapDown({required PointerDownEvent down})
 ```
 
-A pointer has contacted the screen, which might be the start of a tap.
+某个指针已接触屏幕，这可能是一次点击的开始。
 
-This triggers after the down event, once a short timeout ([deadline]) has elapsed, or once the gesture has won the arena, whichever comes first.
+此方法会在按下事件之后触发，触发时机为短暂超时（[deadline]）结束、或该手势已赢得竞技场，以两者中先发生的为准。
 
-The parameter `down` is the down event of the primary pointer that started the tap sequence.
+参数 `down` 是启动该点击序列的主指针的按下事件。
 
-If this recognizer doesn't win the arena, [handleTapCancel] is called next. Otherwise, [handleTapUp] is called next.
+如果该识别器未能赢得竞技场，接下来会调用 [handleTapCancel]；否则接下来会调用 [handleTapUp]。
 
 ### handleTapMove
 
@@ -76,11 +76,11 @@ If this recognizer doesn't win the arena, [handleTapCancel] is called next. Othe
 void handleTapMove({required PointerMoveEvent move})
 ```
 
-A pointer that triggered a tap has moved.
+触发了点击的指针发生了移动。
 
-This triggers on the move event if the recognizer has recognized the tap gesture.
+如果该识别器已识别出点击手势，则会在移动事件发生时触发此方法。
 
-The parameter `move` is the move event of the primary pointer that started the tap sequence.
+参数 `move` 是启动该点击序列的主指针的移动事件。
 
 ### handleTapUp
 
@@ -91,11 +91,10 @@ void handleTapUp({
 })
 ```
 
-A pointer has stopped contacting the screen, which is recognized as a tap.
+某个指针已停止接触屏幕，并被识别为一次点击。
 
-This triggers on the up event if the recognizer wins the arena with it or has previously won.
+如果该识别器凭此抬起事件赢得竞技场，或此前已经赢得竞技场，则会在抬起事件发生时触发此方法。
 
-The parameter `down` is the down event of the primary pointer that started the tap sequence, and `up` is the up event that ended the tap sequence.
+参数 `down` 是启动该点击序列的主指针的按下事件，`up` 是结束该点击序列的抬起事件。
 
-If this recognizer doesn't win the arena, [handleTapCancel] is called instead.
-
+如果该识别器未能赢得竞技场，则会改为调用 [handleTapCancel]。

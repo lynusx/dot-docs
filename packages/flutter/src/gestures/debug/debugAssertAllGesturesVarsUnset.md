@@ -7,9 +7,8 @@ slug: debugAssertAllGesturesVarsUnset-function
 bool debugAssertAllGesturesVarsUnset(String reason)
 ```
 
-Returns true if none of the gestures library debug variables have been changed.
+如果手势库的所有调试变量都未被修改过，则返回 true。
 
-This function is used by the test framework to ensure that debug variables haven't been inadvertently changed.
+测试框架使用此函数来确保调试变量没有被无意间修改。
 
-See [the gestures library](gestures/gestures-library.html) for a complete list.
-
+完整列表请参阅 [gestures 库](gestures/gestures-library.html)。

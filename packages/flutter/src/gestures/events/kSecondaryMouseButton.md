@@ -3,11 +3,10 @@ title: kSecondaryMouseButton
 slug: kSecondaryMouseButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to the secondary mouse button.
+[PointerEvent.buttons] 中对应鼠标次按钮的比特位。
 
-The secondary mouse button is typically the right button on the top of the mouse but can be reconfigured to be a different physical button.
+鼠标次按钮通常是鼠标顶部的右键，但可以重新配置为其他物理按钮。
 
-See also:
+另请参阅：
 
-- [kSecondaryButton], which has the same value but describes its cross-device concept.
-
+- [kSecondaryButton]，与此值相同，但描述的是其跨设备概念。

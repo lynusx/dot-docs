@@ -8,10 +8,8 @@ typedef GestureDragEndCallback = void Function(DragEndDetails details)
 ```
 
 {@template flutter.gestures.monodrag.GestureDragEndCallback}
-Signature for when a pointer that was previously in contact with the screen and moving is no longer in contact with the screen.
-
-The velocity at which the pointer was moving when it stopped contacting the screen is available in the `details`.
+当先前接触屏幕并处于移动状态的指针不再接触屏幕时的回调签名。
+指针停止接触屏幕时的移动速度可在 `details` 中获取。
 {@endtemplate}
 
-Used by [DragGestureRecognizer.onEnd].
-
+由 [DragGestureRecognizer.onEnd] 使用。

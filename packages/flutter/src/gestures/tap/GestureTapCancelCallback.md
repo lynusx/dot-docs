@@ -7,10 +7,9 @@ slug: GestureTapCancelCallback-typedef
 typedef GestureTapCancelCallback = void Function()
 ```
 
-Signature for when the pointer that previously triggered a [GestureTapDownCallback] will not end up causing a tap.
+当先前触发 [GestureTapDownCallback] 的指针最终不会导致一次点击时的回调签名。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onTapCancel], which matches this signature.
-- [TapGestureRecognizer], which uses this signature in one of its callbacks.
-
+- [GestureDetector.onTapCancel]，与此签名匹配。
+- [TapGestureRecognizer]，在其某个回调中使用此签名。

@@ -3,9 +3,8 @@ title: kTouchContact
 slug: kTouchContact-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to the pointer contacting a touch screen.
+[PointerEvent.buttons] 中对应指针接触触摸屏时的比特位。
 
-See also:
+另请参阅：
 
-- [kPrimaryButton], which has the same value but describes its cross-device concept.
-
+- [kPrimaryButton]，与此值相同，但描述的是其跨设备概念。

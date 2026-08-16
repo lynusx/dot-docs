@@ -3,7 +3,7 @@ title: SamplingClock
 slug: SamplingClock-class
 ---
 
-Class that implements clock used for sampling.
+实现用于采样的时钟的类。
 
 ## 实例方法
 
@@ -13,7 +13,7 @@ Class that implements clock used for sampling.
 DateTime now()
 ```
 
-Returns current time.
+返回当前时间。
 
 ### stopwatch
 
@@ -21,9 +21,8 @@ Returns current time.
 Stopwatch stopwatch()
 ```
 
-Returns a new stopwatch that uses the current time as reported by `this`.
+返回一个新的秒表，该秒表使用 `this` 所报告的当前时间。
 
-See also:
+另请参阅：
 
-- [GestureBinding.debugSamplingClock], which is used in tests and debug builds to observe [FakeAsync].
-
+- [GestureBinding.debugSamplingClock]，在测试和调试构建中用于观察 [FakeAsync]。

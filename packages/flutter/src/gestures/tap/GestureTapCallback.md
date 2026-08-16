@@ -7,10 +7,9 @@ slug: GestureTapCallback-typedef
 typedef GestureTapCallback = void Function()
 ```
 
-Signature for when a tap has occurred.
+当发生一次点击时的回调签名。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onTap], which matches this signature.
-- [TapGestureRecognizer], which uses this signature in one of its callbacks.
-
+- [GestureDetector.onTap]，与此签名匹配。
+- [TapGestureRecognizer]，在其某个回调中使用此签名。

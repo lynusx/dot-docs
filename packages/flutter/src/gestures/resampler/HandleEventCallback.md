@@ -7,5 +7,4 @@ slug: HandleEventCallback-typedef
 typedef HandleEventCallback = void Function(PointerEvent event)
 ```
 
-A callback used by [PointerEventResampler.sample] and [PointerEventResampler.stop] to process a resampled `event`.
-
+[PointerEventResampler.sample] 和 [PointerEventResampler.stop] 用来处理重新采样后的 `event` 的回调函数。

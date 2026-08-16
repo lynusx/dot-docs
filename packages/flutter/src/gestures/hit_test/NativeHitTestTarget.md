@@ -3,9 +3,8 @@ title: NativeHitTestTarget
 slug: NativeHitTestTarget-mixin
 ---
 
-A mixin that represents a hit test target backed by a platform view.
+表示由平台视图支撑的命中测试目标的 mixin。
 
-See also:
+另请参阅：
 
-- [HitTestTarget].
-
+- [HitTestTarget]。

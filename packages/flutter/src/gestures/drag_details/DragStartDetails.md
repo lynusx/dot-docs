@@ -3,14 +3,14 @@ title: DragStartDetails
 slug: DragStartDetails-class
 ---
 
-Details object for callbacks that use [GestureDragStartCallback].
+供使用 [GestureDragStartCallback] 的回调使用的详情对象。
 
-See also:
+另请参阅：
 
-- [DragGestureRecognizer.onStart], which uses [GestureDragStartCallback].
-- [DragDownDetails], the details for [GestureDragDownCallback].
-- [DragUpdateDetails], the details for [GestureDragUpdateCallback].
-- [DragEndDetails], the details for [GestureDragEndCallback].
+- [DragGestureRecognizer.onStart]，使用 [GestureDragStartCallback]。
+- [DragDownDetails]，[GestureDragDownCallback] 所用的详情对象。
+- [DragUpdateDetails]，[GestureDragUpdateCallback] 所用的详情对象。
+- [DragEndDetails]，[GestureDragEndCallback] 所用的详情对象。
 
 ## 构造函数
 
@@ -25,23 +25,26 @@ DragStartDetails({
 })
 ```
 
-Creates details for a [GestureDragStartCallback].
+为 [GestureDragStartCallback] 创建详情对象。
 
 ## 实例属性
 
 ### globalPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### kind
-The kind of the device that initiated the event.
+
+触发该事件的设备类型。
 
 ### localPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
 ### sourceTimeStamp
-Recorded timestamp of the source pointer event that triggered the drag event.
 
-Could be null if triggered from proxied events such as accessibility.
+触发该拖动事件的源指针事件所记录的时间戳。
 
+如果该事件是由无障碍功能等代理事件触发的，此值可能为 null。

@@ -3,9 +3,8 @@ title: debugPrintHitTestResults
 slug: debugPrintHitTestResults-variable
 ---
 
-Whether to print the results of each hit test to the console.
+是否将每次命中测试的结果打印到控制台。
 
-When this is set, in debug mode, any time a hit test is triggered by the [GestureBinding] the results are dumped to the console.
+设置此项后，在调试模式下，每当 [GestureBinding] 触发一次命中测试，其结果就会被输出到控制台。
 
-This has no effect in release builds.
-
+在发布构建中，此设置不产生任何效果。

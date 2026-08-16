@@ -3,7 +3,7 @@ title: HitTestDispatcher
 slug: HitTestDispatcher-class
 ---
 
-An object that can dispatch events.
+一个可以分发事件的对象。
 
 ## 实例方法
 
@@ -13,5 +13,4 @@ An object that can dispatch events.
 void dispatchEvent(PointerEvent event, HitTestResult result)
 ```
 
-Override this method to dispatch events.
-
+重写此方法以分发事件。

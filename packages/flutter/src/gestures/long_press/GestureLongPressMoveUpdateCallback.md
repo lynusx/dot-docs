@@ -8,11 +8,10 @@ typedef GestureLongPressMoveUpdateCallback =
     void Function(LongPressMoveUpdateDetails details)
 ```
 
-Callback signature for [LongPressGestureRecognizer.onLongPressMoveUpdate].
+[LongPressGestureRecognizer.onLongPressMoveUpdate] 的回调签名。
 
-Called when a pointer is moving after being held in contact at the same location for a long period of time. Reports the new position and its offset from the original down position.
+当指针在同一位置保持接触较长时间后开始移动时调用，报告新位置及其相对于初始按下位置的偏移量。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onLongPressMoveUpdate], which matches this signature.
-
+- [GestureDetector.onLongPressMoveUpdate]，与此签名一致。

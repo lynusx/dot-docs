@@ -7,5 +7,4 @@ slug: GestureScaleUpdateCallback-typedef
 typedef GestureScaleUpdateCallback = void Function(ScaleUpdateDetails details)
 ```
 
-Signature for when the pointers in contact with the screen have indicated a new focal point and/or scale.
-
+当接触屏幕的指针指示出新的焦点和（或）缩放比例时的回调签名。

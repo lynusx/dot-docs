@@ -3,11 +3,11 @@ title: PointerPanZoomStartEvent
 slug: PointerPanZoomStartEvent-class
 ---
 
-A pan/zoom has begun on this pointer.
+此指针上开始了一次平移/缩放操作。
 
-See also:
+另请参阅：
 
-- [Listener.onPointerPanZoomStart], which allows callers to be notified of these events in a widget tree.
+- [Listener.onPointerPanZoomStart]，允许调用者在组件树中收到这些事件的通知。
 
 ## 构造函数
 
@@ -25,5 +25,4 @@ const PointerPanZoomStartEvent({
 })
 ```
 
-Creates a pointer pan/zoom start event.
-
+创建一个指针平移/缩放开始事件。

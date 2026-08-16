@@ -3,15 +3,14 @@ title: kTertiaryButton
 slug: kTertiaryButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to a cross-device behavior of "tertiary operation".
+[PointerEvent.buttons] 中对应跨设备"第三操作"行为的比特位。
 
-It is equivalent to:
+它等价于：
 
-- [kMiddleMouseButton]: The tertiary mouse button.
-- [kSecondaryStylusButton]: The secondary button on a stylus. This is considered a tertiary button as the primary button of a stylus already corresponds to a "secondary operation" (where stylus contact is the primary operation).
+- [kMiddleMouseButton]：鼠标第三按钮。
+- [kSecondaryStylusButton]：触控笔的次按钮。之所以被视为第三按钮，是因为触控笔的主按钮已经对应"次要操作"（触控笔接触屏幕才是主要操作）。
 
-See also:
+另请参阅：
 
-- [kPrimaryButton], which describes a cross-device behavior of "primary operation".
-- [kSecondaryButton], which describes a cross-device behavior of "secondary operation".
-
+- [kPrimaryButton]，描述跨设备的"主要操作"行为。
+- [kSecondaryButton]，描述跨设备的"次要操作"行为。

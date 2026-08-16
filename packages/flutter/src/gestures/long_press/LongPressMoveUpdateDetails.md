@@ -3,13 +3,13 @@ title: LongPressMoveUpdateDetails
 slug: LongPressMoveUpdateDetails-class
 ---
 
-Details for callbacks that use [GestureLongPressMoveUpdateCallback].
+使用 [GestureLongPressMoveUpdateCallback] 的回调所对应的详情。
 
-See also:
+另请参阅：
 
-- [LongPressGestureRecognizer.onLongPressMoveUpdate], which uses [GestureLongPressMoveUpdateCallback].
-- [LongPressEndDetails], the details for [GestureLongPressEndCallback]
-- [LongPressStartDetails], the details for [GestureLongPressStartCallback].
+- [LongPressGestureRecognizer.onLongPressMoveUpdate]，使用 [GestureLongPressMoveUpdateCallback]。
+- [LongPressEndDetails]，[GestureLongPressEndCallback] 对应的详情
+- [LongPressStartDetails]，[GestureLongPressStartCallback] 对应的详情。
 
 ## 构造函数
 
@@ -24,21 +24,24 @@ const LongPressMoveUpdateDetails({
 })
 ```
 
-Creates the details for a [GestureLongPressMoveUpdateCallback].
+为 [GestureLongPressMoveUpdateCallback] 创建详情。
 
 ## 实例属性
 
 ### globalPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### localOffsetFromOrigin
-A local delta offset from the point where the long press drag initially contacted the screen to the point where the pointer is currently located (the present [localPosition]) when this callback is triggered.
+
+当此回调触发时，从长按拖拽最初接触屏幕的位置到指针当前所在位置（即当前的 [localPosition]）之间的局部偏移量。
 
 ### localPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
 ### offsetFromOrigin
-A delta offset from the point where the long press drag initially contacted the screen to the point where the pointer is currently located (the present [globalPosition]) when this callback is triggered.
 
+当此回调触发时，从长按拖拽最初接触屏幕的位置到指针当前所在位置（即当前的 [globalPosition]）之间的偏移量。

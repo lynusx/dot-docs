@@ -8,12 +8,11 @@ typedef GestureLongPressStartCallback =
     void Function(LongPressStartDetails details)
 ```
 
-Callback signature for [LongPressGestureRecognizer.onLongPressStart].
+[LongPressGestureRecognizer.onLongPressStart] 的回调签名。
 
-Called when a pointer has remained in contact with the screen at the same location for a long period of time. Also reports the long press down position.
+当指针在同一位置与屏幕保持接触达较长时间时调用，同时报告长按按下的位置。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onLongPressStart], which matches this signature.
-- [GestureLongPressCallback], which is the same signature without the details.
-
+- [GestureDetector.onLongPressStart]，与此签名一致。
+- [GestureLongPressCallback]，签名相同，但不带详情。

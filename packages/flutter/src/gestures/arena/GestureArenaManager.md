@@ -3,15 +3,15 @@ title: GestureArenaManager
 slug: GestureArenaManager-class
 ---
 
-Used for disambiguating the meaning of sequences of pointer events.
+用于消除指针事件序列含义歧义的类。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=Q85LBtBdi0U}
 
-The first member to accept or the last member to not reject wins.
+第一个接受（accept）的成员，或者最后一个未拒绝（reject）的成员将获胜。
 
-See <https://flutter.dev/to/gesture-disambiguation> for more information about the role this class plays in the gesture system.
+关于此类在手势系统中所扮演角色的更多信息，请参阅 <https://flutter.dev/to/gesture-disambiguation>。
 
-To debug problems with gestures, consider using [debugPrintGestureArenaDiagnostics].
+如需调试手势相关的问题，可以使用 [debugPrintGestureArenaDiagnostics]。
 
 ## 实例方法
 
@@ -21,7 +21,7 @@ To debug problems with gestures, consider using [debugPrintGestureArenaDiagnosti
 GestureArenaEntry add(int pointer, GestureArenaMember member)
 ```
 
-Adds a new member (e.g., gesture recognizer) to the arena.
+向竞技场（arena）中添加一个新成员（例如手势识别器）。
 
 ### close
 
@@ -29,9 +29,9 @@ Adds a new member (e.g., gesture recognizer) to the arena.
 void close(int pointer)
 ```
 
-Prevents new members from entering the arena.
+阻止新成员进入竞技场。
 
-Called after the framework has finished dispatching the pointer down event.
+此方法会在框架完成指针按下事件的分发后被调用。
 
 ### hold
 
@@ -39,11 +39,11 @@ Called after the framework has finished dispatching the pointer down event.
 void hold(int pointer)
 ```
 
-Prevents the arena from being swept.
+阻止竞技场被清扫（sweep）。
 
-Typically, a winner is chosen in an arena after all the other [PointerUpEvent] processing by [sweep]. If a recognizer wishes to delay resolving an arena past [PointerUpEvent], the recognizer can [hold] the arena open using this function. To release such a hold and let the arena resolve, call [release].
+通常情况下，竞技场会在 [PointerUpEvent] 的其余处理都完成后，通过 [sweep] 选出获胜者。如果某个识别器希望将裁决延迟到 [PointerUpEvent] 之后，可以调用此方法对竞技场执行 [hold]（保持）。要释放这一保持状态并让竞技场完成裁决，调用 [release] 即可。
 
-See also:
+另请参阅：
 
 - [sweep]
 - [release]
@@ -54,11 +54,11 @@ See also:
 void release(int pointer)
 ```
 
-Releases a hold, allowing the arena to be swept.
+释放一次保持（hold），使竞技场可以被清扫。
 
-If a sweep was attempted on a held arena, the sweep will be done on release.
+如果在竞技场处于保持状态期间曾尝试过清扫，那么清扫会在释放时执行。
 
-See also:
+另请参阅：
 
 - [sweep]
 - [hold]
@@ -69,14 +69,13 @@ See also:
 void sweep(int pointer)
 ```
 
-Forces resolution of the arena, giving the win to the first member.
+强制对竞技场进行裁决，将胜利判给第一个成员。
 
-Sweep is typically after all the other processing for a [PointerUpEvent] have taken place. It ensures that multiple passive gestures do not cause a stalemate that prevents the user from interacting with the app.
+清扫（sweep）通常在 [PointerUpEvent] 的其余处理都完成之后进行，用于确保多个被动手势不会造成僵局，从而阻止用户与应用进行交互。
 
-Recognizers that wish to delay resolving an arena past [PointerUpEvent] should call [hold] to delay sweep until [release] is called.
+希望将裁决延迟到 [PointerUpEvent] 之后的识别器，应当调用 [hold] 来延迟清扫，直到调用 [release] 为止。
 
-See also:
+另请参阅：
 
 - [hold]
 - [release]
-

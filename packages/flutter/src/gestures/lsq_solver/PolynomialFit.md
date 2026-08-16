@@ -3,7 +3,7 @@ title: PolynomialFit
 slug: PolynomialFit-class
 ---
 
-An nth degree polynomial fit to a dataset.
+拟合到某个数据集的 n 次多项式。
 
 ## 构造函数
 
@@ -13,21 +13,22 @@ An nth degree polynomial fit to a dataset.
 PolynomialFit(int degree)
 ```
 
-Creates a polynomial fit of the given degree.
+创建一个给定次数的多项式拟合。
 
-There are n + 1 coefficients in a fit of degree n.
+n 次拟合共有 n + 1 个系数。
 
 ## 实例属性
 
 ### coefficients
-The polynomial coefficients of the fit.
 
-For each `i`, the element `coefficients[i]` is the coefficient of the `i`-th power of the variable.
+该拟合的多项式系数。
+
+对于每个 `i`，元素 `coefficients[i]` 是变量的第 `i` 次幂的系数。
 
 ### confidence
-An indicator of the quality of the fit.
 
-Larger values indicate greater quality.  The value ranges from 0.0 to 1.0.
+表示拟合质量的指标。
 
-The confidence is defined as the fraction of the dataset's variance that is captured by variance in the fit polynomial.  In statistics textbooks this is often called "r-squared".
+数值越大表示质量越高。取值范围为 0.0 到 1.0。
 
+置信度（confidence）定义为拟合多项式的方差所捕获的数据集方差占比。在统计学教材中，这通常称为"R 方"（r-squared）。

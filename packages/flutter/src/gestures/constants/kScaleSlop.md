@@ -3,5 +3,4 @@ title: kScaleSlop
 slug: kScaleSlop-variable
 ---
 
-The distance a touch has to travel for the framework to be confident that the gesture is a scale gesture.
-
+触摸需要移动的距离，框架据此判定该手势为缩放手势。

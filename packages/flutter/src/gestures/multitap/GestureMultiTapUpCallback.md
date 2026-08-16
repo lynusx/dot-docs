@@ -8,5 +8,4 @@ typedef GestureMultiTapUpCallback =
     void Function(int pointer, TapUpDetails details)
 ```
 
-Signature used by [MultiTapGestureRecognizer] for when a pointer that will trigger a tap has stopped contacting the screen at a particular location.
-
+[MultiTapGestureRecognizer] 在将触发点击的指针于屏幕上某个位置停止接触时所使用的回调签名。

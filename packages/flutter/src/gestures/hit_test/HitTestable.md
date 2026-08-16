@@ -3,7 +3,7 @@ title: HitTestable
 slug: HitTestable-class
 ---
 
-An object that can hit-test pointers.
+一个可以对指针进行命中测试的对象。
 
 ## 实例方法
 
@@ -13,7 +13,7 @@ An object that can hit-test pointers.
 void hitTest(HitTestResult result, Offset position)
 ```
 
-Deprecated. Use [hitTestInView] instead.
+已弃用。请改用 [hitTestInView]。
 
 ### hitTestInView
 
@@ -25,5 +25,4 @@ void hitTestInView(
 )
 ```
 
-Fills the provided [HitTestResult] with [HitTestEntry]s for objects that are hit at the given `position` in the view identified by `viewId`.
-
+将在 `viewId` 所标识的视图中、给定 `position` 处命中的对象所对应的 [HitTestEntry] 填充到提供的 [HitTestResult] 中。

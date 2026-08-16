@@ -3,11 +3,10 @@ title: kSecondaryStylusButton
 slug: kSecondaryStylusButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to the secondary stylus button.
+[PointerEvent.buttons] 中对应触控笔次按钮的比特位。
 
-The secondary stylus button is typically on the end of the stylus farthest from the tip but can be reconfigured to be a different physical button.
+触控笔次按钮通常位于触控笔远离笔尖的一端，但可以重新配置为其他物理按钮。
 
-See also:
+另请参阅：
 
-- [kTertiaryButton], which has the same value but describes its cross-device concept.
-
+- [kTertiaryButton]，与此值相同，但描述的是其跨设备概念。

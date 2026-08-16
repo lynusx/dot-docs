@@ -8,13 +8,12 @@ typedef GestureTapUpCallback = void Function(TapUpDetails details)
 ```
 
 {@template flutter.gestures.tap.GestureTapUpCallback}
-Signature for when a pointer that will trigger a tap has stopped contacting the screen.
+当即将触发点击的指针停止接触屏幕时的回调签名。
 
-The position at which the pointer stopped contacting the screen is available in the `details`.
+指针停止接触屏幕的位置可在 `details` 中获取。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [GestureDetector.onTapUp], which matches this signature.
-- [TapGestureRecognizer], which uses this signature in one of its callbacks.
-
+- [GestureDetector.onTapUp]，与此签名匹配。
+- [TapGestureRecognizer]，在其某个回调中使用此签名。

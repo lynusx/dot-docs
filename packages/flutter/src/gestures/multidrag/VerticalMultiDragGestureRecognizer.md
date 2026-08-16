@@ -3,15 +3,15 @@ title: VerticalMultiDragGestureRecognizer
 slug: VerticalMultiDragGestureRecognizer-class
 ---
 
-Recognizes movement in the vertical direction on a per-pointer basis.
+以每个指针为单位，识别垂直方向上的移动手势。
 
-In contrast to [VerticalDragGestureRecognizer], [VerticalMultiDragGestureRecognizer] watches each pointer separately, which means multiple drags can be recognized concurrently if multiple pointers are in contact with the screen.
+与 [VerticalDragGestureRecognizer] 不同，[VerticalMultiDragGestureRecognizer] 会分别监听每个指针，这意味着如果屏幕上有多个指针接触，可以同时识别多个拖动手势。
 
-See also:
+另请参阅：
 
-- [VerticalDragGestureRecognizer], a gesture recognizer that just looks at vertical movement.
-- [ImmediateMultiDragGestureRecognizer], a similar recognizer, but without the limitation that the drag must start vertically.
-- [HorizontalMultiDragGestureRecognizer], which only recognizes drags that start horizontally.
+- [VerticalDragGestureRecognizer]，一个只关注垂直移动的手势识别器。
+- [ImmediateMultiDragGestureRecognizer]，一个类似的识别器，但没有要求拖动必须从垂直方向开始的限制。
+- [HorizontalMultiDragGestureRecognizer]，只识别从水平方向开始的拖动。
 
 ## 构造函数
 
@@ -25,7 +25,6 @@ VerticalMultiDragGestureRecognizer({
 })
 ```
 
-Create a gesture recognizer for tracking multiple pointers at once but only if they first move vertically.
+创建一个手势识别器，用于同时追踪多个指针，但仅当它们首先向垂直方向移动时才生效。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
-

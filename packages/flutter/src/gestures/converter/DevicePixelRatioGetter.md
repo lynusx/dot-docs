@@ -7,13 +7,12 @@ slug: DevicePixelRatioGetter-typedef
 typedef DevicePixelRatioGetter = double? Function(int viewId)
 ```
 
-Signature for a callback that returns the device pixel ratio of a [FlutterView] identified by the provided `viewId`.
+用于返回由给定 `viewId` 标识的 [FlutterView] 的设备像素比的回调签名。
 
-Returns null if no view with the provided ID exists.
+如果不存在具有给定 ID 的视图，则返回 null。
 
-Used by [PointerEventConverter.expand].
+由 [PointerEventConverter.expand] 使用。
 
-See also:
+另请参阅：
 
-- [FlutterView.devicePixelRatio] for an explanation of device pixel ratio.
-
+- [FlutterView.devicePixelRatio]，了解设备像素比的说明。

@@ -3,7 +3,6 @@ title: kBackMouseButton
 slug: kBackMouseButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to the back mouse button.
+[PointerEvent.buttons] 中对应鼠标后退按钮的比特位。
 
-The back mouse button is typically on the left side of the mouse but can be reconfigured to be a different physical button.
-
+鼠标后退按钮通常位于鼠标左侧，但可以重新配置为其他物理按钮。

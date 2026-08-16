@@ -3,19 +3,19 @@ title: DragGestureRecognizer
 slug: DragGestureRecognizer-class
 ---
 
-Recognizes movement.
+识别移动手势。
 
-In contrast to [MultiDragGestureRecognizer], [DragGestureRecognizer] recognizes a single gesture sequence for all the pointers it watches, which means that the recognizer has at most one drag sequence active at any given time regardless of how many pointers are in contact with the screen.
+与 [MultiDragGestureRecognizer] 不同，[DragGestureRecognizer] 为其监听的所有指针识别单一的手势序列，这意味着无论屏幕上有多少个指针接触，该识别器在任意给定时刻最多只有一个拖动序列处于活动状态。
 
-[DragGestureRecognizer] is not intended to be used directly. Instead, consider using one of its subclasses to recognize specific types for drag gestures.
+[DragGestureRecognizer] 不应直接使用。请改用其子类之一来识别特定类型的拖动手势。
 
-[DragGestureRecognizer] competes on pointer events only when it has at least one non-null callback. If it has no callbacks, it is a no-op.
+[DragGestureRecognizer] 只有在至少存在一个非空回调时才会参与指针事件的竞争。如果没有任何回调，它就是一个空操作。
 
-See also:
+另请参阅：
 
-- [HorizontalDragGestureRecognizer], for left and right drags.
-- [VerticalDragGestureRecognizer], for up and down drags.
-- [PanGestureRecognizer], for drags that are not locked to a single axis.
+- [HorizontalDragGestureRecognizer]，用于左右拖动。
+- [VerticalDragGestureRecognizer]，用于上下拖动。
+- [PanGestureRecognizer]，用于不限定单一轴向的拖动。
 
 ## 构造函数
 
@@ -34,156 +34,171 @@ DragGestureRecognizer({
 })
 ```
 
-Initialize the object.
+初始化该对象。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
 
 ## 实例属性
 
 ### debugLastPendingEventTimestamp
-no setter
-When asserts are enabled, returns the last tracked pending event timestamp for this recognizer.
 
-Otherwise, returns null.
+无设置器
+启用断言时，返回该识别器最后一次追踪到的待处理事件时间戳。
 
-This getter is intended for use in framework unit tests. Applications must not depend on its value.
+否则返回 null。
+
+此获取器仅用于框架单元测试。应用程序不应依赖其值。
 
 ### dragStartBehavior
-Configure the behavior of offsets passed to [onStart].
 
-If set to [DragStartBehavior.start], the [onStart] callback will be called with the position of the pointer at the time this gesture recognizer won the arena. If [DragStartBehavior.down], [onStart] will be called with the position of the first detected down event for the pointer. When there are no other gestures competing with this gesture in the arena, there's no difference in behavior between the two settings.
+配置传递给 [onStart] 的偏移量的行为。
 
-For more information about the gesture arena: https://flutter.dev/to/gesture-disambiguation
+若设置为 [DragStartBehavior.start]，则在该手势识别器赢得竞技场（arena）的那一刻，[onStart] 回调会以该时刻指针的位置被调用。若设置为 [DragStartBehavior.down]，[onStart] 会以该指针第一次检测到按下事件时的位置被调用。当竞技场中没有其他手势与此手势竞争时，这两种设置的行为没有区别。
 
-By default, the drag start behavior is [DragStartBehavior.start].
+关于手势竞技场的更多信息，请参阅：https://flutter.dev/to/gesture-disambiguation
 
-## Example:
+默认情况下，拖动起始行为为 [DragStartBehavior.start]。
 
-A [HorizontalDragGestureRecognizer] and a [VerticalDragGestureRecognizer] compete with each other. A finger presses down on the screen with offset (500.0, 500.0), and then moves to position (510.0, 500.0) before the [HorizontalDragGestureRecognizer] wins the arena. With [dragStartBehavior] set to [DragStartBehavior.down], the [onStart] callback will be called with position (500.0, 500.0). If it is instead set to [DragStartBehavior.start], [onStart] will be called with position (510.0, 500.0).
+## 示例：
+
+[HorizontalDragGestureRecognizer] 与 [VerticalDragGestureRecognizer] 相互竞争。一根手指以偏移量 (500.0, 500.0) 按下屏幕，随后在 [HorizontalDragGestureRecognizer] 赢得竞技场之前移动到位置 (510.0, 500.0)。若 [dragStartBehavior] 设置为 [DragStartBehavior.down]，则 [onStart] 回调会以位置 (500.0, 500.0) 被调用；若改为设置为 [DragStartBehavior.start]，则 [onStart] 会以位置 (510.0, 500.0) 被调用。
 
 ### globalDistanceMoved
-no setter
-Distance moved in the global coordinate space of the screen in drag direction.
 
-If drag is only allowed along a defined axis, this value may be negative to differentiate the direction of the drag.
+无设置器
+在拖动方向上，指针在屏幕全局坐标空间中移动的距离。
+
+如果拖动仅允许沿某一固定轴进行，该值可能为负数，以区分拖动的方向。
 
 ### lastPosition
-no setter
-The local and global offsets of the last pointer event received.
 
-It is used to create the [DragEndDetails], which provides information about the end of a drag gesture.
+无设置器
+最近收到的指针事件的本地和全局偏移量。
+
+它用于创建 [DragEndDetails]，后者提供有关拖动手势结束时的信息。
 
 ### maxFlingVelocity
-Fling velocity magnitudes will be clamped to this value.
 
-If null then [kMaxFlingVelocity] is used.
+快速滑动（fling）速度的大小会被限制到此值。
+
+如果为 null，则使用 [kMaxFlingVelocity]。
 
 ### minFlingDistance
-The minimum distance an input pointer drag must have moved to be considered a fling gesture.
 
-This value is typically compared with the distance traveled along the scrolling axis. If null then [kTouchSlop] is used.
+输入指针拖动被判定为快速滑动（fling）手势所需的最小移动距离。
+
+该值通常与沿滚动轴移动的距离进行比较。如果为 null，则使用 [kTouchSlop]。
 
 ### minFlingVelocity
-The minimum velocity for an input pointer drag to be considered fling.
 
-This value is typically compared with the magnitude of fling gesture's velocity along the scrolling axis. If null then [kMinFlingVelocity] is used.
+输入指针拖动被判定为快速滑动（fling）所需的最小速度。
+
+该值通常与快速滑动手势沿滚动轴方向的速度大小进行比较。如果为 null，则使用 [kMinFlingVelocity]。
 
 ### multitouchDragStrategy
+
 {@template flutter.gestures.monodrag.DragGestureRecognizer.multitouchDragStrategy}
-Configure the multi-finger drag strategy on multi-touch devices.
+配置多点触控设备上的多指拖动策略。
 
-If set to [MultitouchDragStrategy.latestPointer], the drag gesture recognizer will only track the latest active (accepted by this recognizer) pointer, which appears to be only one finger dragging.
+若设置为 [MultitouchDragStrategy.latestPointer]，拖动手势识别器只会追踪最近一个活动的（被该识别器接受的）指针，效果如同只有一根手指在拖动。
 
-If set to [MultitouchDragStrategy.averageBoundaryPointers], all active pointers will be tracked, and the result is computed from the boundary pointers.
+若设置为 [MultitouchDragStrategy.averageBoundaryPointers]，所有活动指针都会被追踪，结果由边界指针计算得出。
 
-If set to [MultitouchDragStrategy.sumAllPointers], all active pointers will be tracked together and the scrolling offset is the sum of the offsets of all active pointers
+若设置为 [MultitouchDragStrategy.sumAllPointers]，所有活动指针会被一起追踪，滚动偏移量为所有活动指针偏移量之和。
 {@endtemplate}
 
-By default, the strategy is [MultitouchDragStrategy.latestPointer].
+默认情况下，策略为 [MultitouchDragStrategy.latestPointer]。
 
-See also:
+另请参阅：
 
-- [MultitouchDragStrategy], which defines several different drag strategies for multi-finger drag.
+- [MultitouchDragStrategy]，定义了几种不同的多指拖动策略。
 
 ### onCancel
-The pointer that previously triggered [onDown] did not complete.
 
-See also:
+先前触发 [onDown] 的指针未能完成手势。
 
-- [allowedButtonsFilter], which decides which button will be allowed.
+另请参阅：
+
+- [allowedButtonsFilter]，用于决定允许哪个按钮。
 
 ### onDown
-A pointer has contacted the screen with a primary button and might begin to move.
 
-The position of the pointer is provided in the callback's `details` argument, which is a [DragDownDetails] object.
+某个指针以主按钮接触了屏幕，并可能即将开始移动。
 
-See also:
+指针的位置会通过回调的 `details` 参数提供，该参数是一个 [DragDownDetails] 对象。
 
-- [allowedButtonsFilter], which decides which button will be allowed.
-- [DragDownDetails], which is passed as an argument to this callback.
+另请参阅：
+
+- [allowedButtonsFilter]，用于决定允许哪个按钮。
+- [DragDownDetails]，作为该回调的参数被传入。
 
 ### onEnd
+
 {@template flutter.gestures.monodrag.DragGestureRecognizer.onEnd}
-A pointer that was previously in contact with the screen with a primary button and moving is no longer in contact with the screen and was moving at a specific velocity when it stopped contacting the screen.
+先前以主按钮接触屏幕并处于移动状态的指针，已不再接触屏幕，并且在停止接触屏幕时以特定速度移动。
 {@endtemplate}
 
-The velocity is provided in the callback's `details` argument, which is a [DragEndDetails] object.
+速度会通过回调的 `details` 参数提供，该参数是一个 [DragEndDetails] 对象。
 
-If this gesture recognizer recognizes movement on a single axis (a [VerticalDragGestureRecognizer] or [HorizontalDragGestureRecognizer]), then `details` will reflect movement only on that axis and its [DragEndDetails.primaryVelocity] will be non-null. If this gesture recognizer recognizes movement in all directions (a [PanGestureRecognizer]), then `details` will reflect movement on both axes and its [DragEndDetails.primaryVelocity] will be null.
+如果该手势识别器识别的是单一轴向上的移动（[VerticalDragGestureRecognizer] 或 [HorizontalDragGestureRecognizer]），则 `details` 只会反映该轴向上的移动，其 [DragEndDetails.primaryVelocity] 为非空值。如果该手势识别器识别所有方向上的移动（[PanGestureRecognizer]），则 `details` 会反映两个轴向上的移动，其 [DragEndDetails.primaryVelocity] 为 null。
 
-See also:
+另请参阅：
 
-- [allowedButtonsFilter], which decides which button will be allowed.
-- [DragEndDetails], which is passed as an argument to this callback.
+- [allowedButtonsFilter]，用于决定允许哪个按钮。
+- [DragEndDetails]，作为该回调的参数被传入。
 
 ### onStart
+
 {@template flutter.gestures.monodrag.DragGestureRecognizer.onStart}
-A pointer has contacted the screen with a primary button and has begun to move.
+某个指针以主按钮接触了屏幕，并已开始移动。
 {@endtemplate}
 
-The position of the pointer is provided in the callback's `details` argument, which is a [DragStartDetails] object. The [dragStartBehavior] determines this position.
+指针的位置会通过回调的 `details` 参数提供，该参数是一个 [DragStartDetails] 对象。此位置由 [dragStartBehavior] 决定。
 
-See also:
+另请参阅：
 
-- [allowedButtonsFilter], which decides which button will be allowed.
-- [DragStartDetails], which is passed as an argument to this callback.
+- [allowedButtonsFilter]，用于决定允许哪个按钮。
+- [DragStartDetails]，作为该回调的参数被传入。
 
 ### onUpdate
+
 {@template flutter.gestures.monodrag.DragGestureRecognizer.onUpdate}
-A pointer that is in contact with the screen with a primary button and moving has moved again.
+以主按钮接触屏幕并处于移动状态的指针，再次发生了移动。
 {@endtemplate}
 
-The distance traveled by the pointer since the last update is provided in the callback's `details` argument, which is a [DragUpdateDetails] object.
+自上次更新以来指针移动的距离会通过回调的 `details` 参数提供，该参数是一个 [DragUpdateDetails] 对象。
 
-If this gesture recognizer recognizes movement on a single axis (a [VerticalDragGestureRecognizer] or [HorizontalDragGestureRecognizer]), then `details` will reflect movement only on that axis and its [DragUpdateDetails.primaryDelta] will be non-null. If this gesture recognizer recognizes movement in all directions (a [PanGestureRecognizer]), then `details` will reflect movement on both axes and its [DragUpdateDetails.primaryDelta] will be null.
+如果该手势识别器识别的是单一轴向上的移动（[VerticalDragGestureRecognizer] 或 [HorizontalDragGestureRecognizer]），则 `details` 只会反映该轴向上的移动，其 [DragUpdateDetails.primaryDelta] 为非空值。如果该手势识别器识别所有方向上的移动（[PanGestureRecognizer]），则 `details` 会反映两个轴向上的移动，其 [DragUpdateDetails.primaryDelta] 为 null。
 
-See also:
+另请参阅：
 
-- [allowedButtonsFilter], which decides which button will be allowed.
-- [DragUpdateDetails], which is passed as an argument to this callback.
+- [allowedButtonsFilter]，用于决定允许哪个按钮。
+- [DragUpdateDetails]，作为该回调的参数被传入。
 
 ### onlyAcceptDragOnThreshold
-Whether the drag threshold should be met before dispatching any drag callbacks.
 
-The drag threshold is met when the global distance traveled by a pointer has exceeded the defined threshold on the relevant axis, i.e. y-axis for the [VerticalDragGestureRecognizer], x-axis for the [HorizontalDragGestureRecognizer], and the entire plane for [PanGestureRecognizer]. The threshold for both [VerticalDragGestureRecognizer] and [HorizontalDragGestureRecognizer] are calculated by [computeHitSlop], while [computePanSlop] is used for [PanGestureRecognizer].
+是否要求先达到拖动阈值才能分发任何拖动回调。
 
-If true, the drag callbacks will only be dispatched when this recognizer has won the arena and the drag threshold has been met.
+当指针移动的全局距离在相关轴向上超过了定义的阈值时，即视为达到拖动阈值——对 [VerticalDragGestureRecognizer] 而言是 y 轴，对 [HorizontalDragGestureRecognizer] 而言是 x 轴，对 [PanGestureRecognizer] 而言则是整个平面。[VerticalDragGestureRecognizer] 与 [HorizontalDragGestureRecognizer] 的阈值均由 [computeHitSlop] 计算得出，而 [PanGestureRecognizer] 则使用 [computePanSlop]。
 
-If false, the drag callbacks will be dispatched immediately when this recognizer has won the arena.
+若为 true，只有当该识别器已赢得竞技场且已达到拖动阈值时，才会分发拖动回调。
 
-This value defaults to false.
+若为 false，则该识别器一旦赢得竞技场，就会立即分发拖动回调。
+
+该值默认为 false。
 
 ### velocityTrackerBuilder
-Determines the type of velocity estimation method to use for a potential drag gesture, when a new pointer is added.
 
-To estimate the velocity of a gesture, [DragGestureRecognizer] calls [velocityTrackerBuilder] when it starts to track a new pointer in [addAllowedPointer], and add subsequent updates on the pointer to the resulting velocity tracker, until the gesture recognizer stops tracking the pointer. This allows you to specify a different velocity estimation strategy for each allowed pointer added, by changing the type of velocity tracker this [GestureVelocityTrackerBuilder] returns.
+决定在添加新指针时，针对潜在的拖动手势使用哪种速度估算方法。
 
-If left unspecified the default [velocityTrackerBuilder] creates a new [VelocityTracker] for every pointer added.
+为了估算手势的速度，[DragGestureRecognizer] 会在 [addAllowedPointer] 中开始追踪新指针时调用 [velocityTrackerBuilder]，并将该指针后续的更新添加到所得到的速度追踪器中，直至该手势识别器停止追踪该指针为止。通过更改此 [GestureVelocityTrackerBuilder] 所返回的速度追踪器类型，你可以为每个被允许添加的指针指定不同的速度估算策略。
 
-See also:
+若未指定，默认的 [velocityTrackerBuilder] 会为每个新添加的指针创建一个新的 [VelocityTracker]。
 
-- [VelocityTracker], a velocity tracker that uses least squares estimation on the 20 most recent pointer data samples. It's a well-rounded velocity tracker and is used by default.
-- [IOSScrollViewFlingVelocityTracker], a specialized velocity tracker for determining the initial fling velocity for a [Scrollable] on iOS, to match the native behavior on that platform.
+另请参阅：
+
+- [VelocityTracker]，一种速度追踪器，对最近 20 个指针数据样本使用最小二乘估算法。它是一种综合性能良好的速度追踪器，也是默认使用的追踪器。
+- [IOSScrollViewFlingVelocityTracker]，一种专用速度追踪器，用于确定 iOS 上 [Scrollable] 的初始快速滑动速度，以匹配该平台的原生行为。
 
 ## 实例方法
 
@@ -196,9 +211,9 @@ DragEndDetails? considerFling(
 )
 ```
 
-Determines if a gesture is a fling or not, and if so its effective velocity.
+判断某个手势是否为快速滑动（fling），若是，则给出其有效速度。
 
-A fling calls its gesture end callback with a velocity, allowing the provider of the callback to respond by carrying the gesture forward with inertia, for example.
+快速滑动手势会以某个速度调用其手势结束回调，从而让回调的提供者可以据此做出响应，例如以惯性方式延续该手势。
 
 ### hasSufficientGlobalDistanceToAccept
 
@@ -209,9 +224,9 @@ bool hasSufficientGlobalDistanceToAccept(
 )
 ```
 
-Whether the [globalDistanceMoved] is big enough to accept the gesture.
+判断 [globalDistanceMoved] 是否足够大，从而可以接受该手势。
 
-If this method returns `true`, it means this recognizer should declare win in the gesture arena.
+若此方法返回 `true`，意味着该识别器应在手势竞技场中宣告获胜。
 
 ### isFlingGesture
 
@@ -222,7 +237,6 @@ bool isFlingGesture(
 )
 ```
 
-Determines if a gesture is a fling or not based on velocity.
+根据速度判断某个手势是否为快速滑动（fling）。
 
-A fling calls its gesture end callback with a velocity, allowing the provider of the callback to respond by carrying the gesture forward with inertia, for example.
-
+快速滑动手势会以某个速度调用其手势结束回调，从而让回调的提供者可以据此做出响应，例如以惯性方式延续该手势。

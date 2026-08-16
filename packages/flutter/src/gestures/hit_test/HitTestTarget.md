@@ -3,9 +3,9 @@ title: HitTestTarget
 slug: HitTestTarget-class
 ---
 
-An object that can handle events.
+一个可以处理事件的对象。
 
-The type must implement [NativeHitTestTarget] if it represents a platform view.
+如果该类型代表一个平台视图，则必须实现 [NativeHitTestTarget]。
 
 ## 实例方法
 
@@ -18,5 +18,4 @@ void handleEvent(
 )
 ```
 
-Override this method to receive events.
-
+重写此方法以接收事件。

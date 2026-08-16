@@ -3,14 +3,14 @@ title: DragEndDetails
 slug: DragEndDetails-class
 ---
 
-Details object for callbacks that use [GestureDragEndCallback].
+供使用 [GestureDragEndCallback] 的回调使用的详情对象。
 
-See also:
+另请参阅：
 
-- [DragGestureRecognizer.onEnd], which uses [GestureDragEndCallback].
-- [DragDownDetails], the details for [GestureDragDownCallback].
-- [DragStartDetails], the details for [GestureDragStartCallback].
-- [DragUpdateDetails], the details for [GestureDragUpdateCallback].
+- [DragGestureRecognizer.onEnd]，使用 [GestureDragEndCallback]。
+- [DragDownDetails]，[GestureDragDownCallback] 所用的详情对象。
+- [DragStartDetails]，[GestureDragStartCallback] 所用的详情对象。
+- [DragUpdateDetails]，[GestureDragUpdateCallback] 所用的详情对象。
 
 ## 构造函数
 
@@ -25,29 +25,32 @@ DragEndDetails({
 })
 ```
 
-Creates details for a [GestureDragEndCallback].
+为 [GestureDragEndCallback] 创建详情对象。
 
-If [primaryVelocity] is non-null, its value must match one of the coordinates of `velocity.pixelsPerSecond` and the other coordinate must be zero.
+如果 [primaryVelocity] 非 null，其值必须与 `velocity.pixelsPerSecond` 的某一坐标分量相匹配，且另一个坐标分量必须为零。
 
 ## 实例属性
 
 ### globalPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### localPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
 ### primaryVelocity
-The velocity the pointer was moving along the primary axis when it stopped contacting the screen, in logical pixels per second.
 
-If the [GestureDragEndCallback] is for a one-dimensional drag (e.g., a horizontal or vertical drag), then this value contains the component of [velocity] along the primary axis (e.g., horizontal or vertical, respectively). Otherwise, if the [GestureDragEndCallback] is for a two-dimensional drag (e.g., a pan), then this value is null.
+指针在停止接触屏幕时，沿主轴移动的速度，单位为逻辑像素/秒。
 
-Defaults to null if not specified in the constructor.
+如果 [GestureDragEndCallback] 用于一维拖动（例如水平或垂直拖动），则此值包含 [velocity] 沿主轴（分别为水平或垂直方向）的分量。否则，如果 [GestureDragEndCallback] 用于二维拖动（例如平移），则此值为 null。
+
+如果构造函数中未指定，默认值为 null。
 
 ### velocity
-The velocity the pointer was moving when it stopped contacting the screen.
 
-Defaults to zero if not specified in the constructor.
+指针在停止接触屏幕时的移动速度。
 
+如果构造函数中未指定，默认值为零。

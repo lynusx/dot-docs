@@ -3,11 +3,11 @@ title: PointerCancelEvent
 slug: PointerCancelEvent-class
 ---
 
-The input from the pointer is no longer directed towards this receiver.
+该指针的输入不再指向此接收者。
 
-See also:
+另请参阅：
 
-- [Listener.onPointerCancel], which allows callers to be notified of these events in a widget tree.
+- [Listener.onPointerCancel]，允许调用者在组件树中收到这些事件的通知。
 
 ## 构造函数
 
@@ -38,5 +38,4 @@ const PointerCancelEvent({
 })
 ```
 
-Creates a pointer cancel event.
-
+创建一个指针取消事件。

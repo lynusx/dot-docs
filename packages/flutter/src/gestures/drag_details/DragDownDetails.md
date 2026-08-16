@@ -3,14 +3,14 @@ title: DragDownDetails
 slug: DragDownDetails-class
 ---
 
-Details object for callbacks that use [GestureDragDownCallback].
+供使用 [GestureDragDownCallback] 的回调使用的详情对象。
 
-See also:
+另请参阅：
 
-- [DragGestureRecognizer.onDown], which uses [GestureDragDownCallback].
-- [DragStartDetails], the details for [GestureDragStartCallback].
-- [DragUpdateDetails], the details for [GestureDragUpdateCallback].
-- [DragEndDetails], the details for [GestureDragEndCallback].
+- [DragGestureRecognizer.onDown]，使用 [GestureDragDownCallback]。
+- [DragStartDetails]，[GestureDragStartCallback] 所用的详情对象。
+- [DragUpdateDetails]，[GestureDragUpdateCallback] 所用的详情对象。
+- [DragEndDetails]，[GestureDragEndCallback] 所用的详情对象。
 
 ## 构造函数
 
@@ -20,15 +20,16 @@ See also:
 DragDownDetails({Offset globalPosition = Offset.zero, Offset? localPosition})
 ```
 
-Creates details for a [GestureDragDownCallback].
+为 [GestureDragDownCallback] 创建详情对象。
 
 ## 实例属性
 
 ### globalPosition
-override
+
+覆盖
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### localPosition
-override
-{@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
+覆盖
+{@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}

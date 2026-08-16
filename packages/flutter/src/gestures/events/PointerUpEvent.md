@@ -3,11 +3,11 @@ title: PointerUpEvent
 slug: PointerUpEvent-class
 ---
 
-The pointer has stopped making contact with the device.
+该指针已停止接触设备。
 
-See also:
+另请参阅：
 
-- [Listener.onPointerUp], which allows callers to be notified of these events in a widget tree.
+- [Listener.onPointerUp]，允许调用者在组件树中收到这些事件的通知。
 
 ## 构造函数
 
@@ -39,5 +39,4 @@ const PointerUpEvent({
 })
 ```
 
-Creates a pointer up event.
-
+创建一个指针抬起事件。

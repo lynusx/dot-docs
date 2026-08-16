@@ -8,5 +8,4 @@ typedef GestureForceInterpolation =
     double Function(double pressureMin, double pressureMax, double pressure)
 ```
 
-Signature used by [ForcePressGestureRecognizer] for interpolating the raw device pressure to a value in the range `[0, 1]` given the device's pressure min and pressure max.
-
+[ForcePressGestureRecognizer] 用于将设备原始压力值（结合设备的最小压力值和最大压力值）插值转换为 `[0, 1]` 范围内数值的回调签名。

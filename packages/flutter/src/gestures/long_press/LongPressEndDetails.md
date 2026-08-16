@@ -3,13 +3,13 @@ title: LongPressEndDetails
 slug: LongPressEndDetails-class
 ---
 
-Details for callbacks that use [GestureLongPressEndCallback].
+使用 [GestureLongPressEndCallback] 的回调所对应的详情。
 
-See also:
+另请参阅：
 
-- [LongPressGestureRecognizer.onLongPressEnd], which uses [GestureLongPressEndCallback].
-- [LongPressMoveUpdateDetails], the details for [GestureLongPressMoveUpdateCallback].
-- [LongPressStartDetails], the details for [GestureLongPressStartCallback].
+- [LongPressGestureRecognizer.onLongPressEnd]，使用 [GestureLongPressEndCallback]。
+- [LongPressMoveUpdateDetails]，[GestureLongPressMoveUpdateCallback] 对应的详情。
+- [LongPressStartDetails]，[GestureLongPressStartCallback] 对应的详情。
 
 ## 构造函数
 
@@ -23,20 +23,22 @@ const LongPressEndDetails({
 })
 ```
 
-Creates the details for a [GestureLongPressEndCallback].
+为 [GestureLongPressEndCallback] 创建详情。
 
 ## 实例属性
 
 ### globalPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### localPosition
+
 override
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
 ### velocity
-The pointer's velocity when it stopped contacting the screen.
 
-Defaults to zero if not specified in the constructor.
+指针停止接触屏幕时的速度。
 
+如果构造函数中未指定，则默认为零。

@@ -3,13 +3,14 @@ title: GestureDisposition
 slug: GestureDisposition-enum
 ---
 
-Whether the gesture was accepted or rejected.
+表示该手势是被接受还是被拒绝。
 
 ## 枚举值
 
 ### accepted
-This gesture was accepted as the interpretation of the user's input.
+
+此手势被接受，作为对用户输入的解释。
 
 ### rejected
-This gesture was rejected as the interpretation of the user's input.
 
+此手势被拒绝，未作为对用户输入的解释。

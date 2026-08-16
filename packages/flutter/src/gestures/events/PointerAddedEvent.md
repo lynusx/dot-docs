@@ -3,9 +3,9 @@ title: PointerAddedEvent
 slug: PointerAddedEvent-class
 ---
 
-The device has started tracking the pointer.
+设备已开始追踪该指针。
 
-For example, the pointer might be hovering above the device, having not yet made contact with the surface of the device.
+例如，该指针可能正悬停在设备上方，尚未接触设备表面。
 
 ## 构造函数
 
@@ -32,5 +32,4 @@ const PointerAddedEvent({
 })
 ```
 
-Creates a pointer added event.
-
+创建一个指针添加事件。

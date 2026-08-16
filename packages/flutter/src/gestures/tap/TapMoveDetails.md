@@ -3,12 +3,12 @@ title: TapMoveDetails
 slug: TapMoveDetails-class
 ---
 
-Details object for callbacks that use [GestureTapMoveCallback].
+使用 [GestureTapMoveCallback] 的回调所对应的详情对象。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onTapMove], which receives this information.
-- [TapGestureRecognizer], which passes this information to one of its callbacks.
+- [GestureDetector.onTapMove]，接收此信息。
+- [TapGestureRecognizer]，将此信息传递给其某个回调。
 
 ## 构造函数
 
@@ -23,19 +23,22 @@ TapMoveDetails({
 })
 ```
 
-Creates a [TapMoveDetails] data object.
+创建一个 [TapMoveDetails] 数据对象。
 
 ## 实例属性
 
 ### delta
-The amount the pointer has moved in the coordinate space of the event receiver since the previous update.
+
+自上次更新以来，指针在事件接收者的坐标空间中移动的量。
 
 ### globalPosition
-The global position at which the pointer contacted the screen.
+
+指针接触屏幕的全局位置。
 
 ### kind
-The kind of the device that initiated the event.
+
+触发该事件的设备类型。
 
 ### localPosition
-The local position at which the pointer contacted the screen.
 
+指针接触屏幕的本地位置。

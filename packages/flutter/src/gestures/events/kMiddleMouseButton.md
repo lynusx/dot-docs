@@ -3,11 +3,10 @@ title: kMiddleMouseButton
 slug: kMiddleMouseButton-variable
 ---
 
-The bit of [PointerEvent.buttons] that corresponds to the middle mouse button.
+[PointerEvent.buttons] 中对应鼠标中键的比特位。
 
-The middle mouse button is typically between the left and right buttons on the top of the mouse but can be reconfigured to be a different physical button.
+鼠标中键通常位于鼠标顶部左右按钮之间，但可以重新配置为其他物理按钮。
 
-See also:
+另请参阅：
 
-- [kTertiaryButton], which has the same value but describes its cross-device concept.
-
+- [kTertiaryButton]，与此值相同，但描述的是其跨设备概念。

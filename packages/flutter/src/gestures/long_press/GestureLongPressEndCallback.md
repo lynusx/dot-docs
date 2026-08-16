@@ -8,11 +8,10 @@ typedef GestureLongPressEndCallback =
     void Function(LongPressEndDetails details)
 ```
 
-Callback signature for [LongPressGestureRecognizer.onLongPressEnd].
+[LongPressGestureRecognizer.onLongPressEnd] 的回调签名。
 
-Called when a pointer stops contacting the screen after a long press gesture was detected. Also reports the position where the pointer stopped contacting the screen.
+当检测到长按手势后指针不再接触屏幕时调用，同时报告指针停止接触屏幕的位置。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onLongPressEnd], which matches this signature.
-
+- [GestureDetector.onLongPressEnd]，与此签名一致。

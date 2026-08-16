@@ -9,7 +9,6 @@ typedef GestureTapDragDownCallback = void Function(TapDragDownDetails details)
 
 {@macro flutter.gestures.tap.GestureTapDownCallback}
 
-The consecutive tap count at the time the pointer contacted the screen is given by [TapDragDownDetails.consecutiveTapCount].
+指针接触屏幕那一刻的连续点击次数由 [TapDragDownDetails.consecutiveTapCount] 给出。
 
-Used by [BaseTapAndDragGestureRecognizer.onTapDown].
-
+由 [BaseTapAndDragGestureRecognizer.onTapDown] 使用。

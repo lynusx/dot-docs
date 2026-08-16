@@ -3,11 +3,11 @@ title: SerialTapCancelDetails
 slug: SerialTapCancelDetails-class
 ---
 
-Details for [GestureSerialTapCancelCallback], such as the tap count within the series.
+[GestureSerialTapCancelCallback] 的详情，例如该系列中的点击次数。
 
-See also:
+另请参阅：
 
-- [SerialTapGestureRecognizer], which passes this information to its [SerialTapGestureRecognizer.onSerialTapCancel] callback.
+- [SerialTapGestureRecognizer]，将此信息传递给其 [SerialTapGestureRecognizer.onSerialTapCancel] 回调。
 
 ## 构造函数
 
@@ -17,14 +17,14 @@ See also:
 SerialTapCancelDetails({int count = 1})
 ```
 
-Creates details for a [GestureSerialTapCancelCallback].
+为 [GestureSerialTapCancelCallback] 创建详情。
 
-The `count` argument must be greater than zero.
+`count` 参数必须大于零。
 
 ## 实例属性
 
 ### count
-The number of consecutive taps that were in progress when the gesture was interrupted.
 
-This number will match the corresponding count that was specified in [SerialTapDownDetails.count] for the tap that is being canceled. See that field for more information on how this count is reported.
+手势被中断时正在进行的连续点击次数。
 
+此数值与被取消的点击在 [SerialTapDownDetails.count] 中指定的次数相匹配。有关该次数如何报告的更多信息，请参阅该字段。

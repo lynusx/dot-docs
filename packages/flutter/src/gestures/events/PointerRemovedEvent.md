@@ -3,9 +3,9 @@ title: PointerRemovedEvent
 slug: PointerRemovedEvent-class
 ---
 
-The device is no longer tracking the pointer.
+设备已不再追踪该指针。
 
-For example, the pointer might have drifted out of the device's hover detection range or might have been disconnected from the system entirely.
+例如，该指针可能已漂移出设备的悬停检测范围，或已完全与系统断开连接。
 
 ## 构造函数
 
@@ -30,5 +30,4 @@ const PointerRemovedEvent({
 })
 ```
 
-Creates a pointer removed event.
-
+创建一个指针移除事件。

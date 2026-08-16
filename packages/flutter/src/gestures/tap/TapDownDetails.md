@@ -3,12 +3,12 @@ title: TapDownDetails
 slug: TapDownDetails-class
 ---
 
-Details for [GestureTapDownCallback], such as position.
+[GestureTapDownCallback] 的详情，例如位置信息。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onTapDown], which receives this information.
-- [TapGestureRecognizer], which passes this information to one of its callbacks.
+- [GestureDetector.onTapDown]，接收此信息。
+- [TapGestureRecognizer]，将此信息传递给其某个回调。
 
 ## 构造函数
 
@@ -22,18 +22,20 @@ TapDownDetails({
 })
 ```
 
-Creates details for a [GestureTapDownCallback].
+为 [GestureTapDownCallback] 创建详情。
 
 ## 实例属性
 
 ### globalPosition
-override
+
+重写
 {@macro flutter.gestures.gesturedetails.PositionedGestureDetails.globalPosition}
 
 ### kind
-The kind of the device that initiated the event.
+
+触发该事件的设备类型。
 
 ### localPosition
-override
-{@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}
 
+重写
+{@macro flutter.gestures.gesturedetails.PositionedGestureDetails.localPosition}

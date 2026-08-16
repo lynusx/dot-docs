@@ -4,16 +4,16 @@ slug: TapAndPanGestureRecognizer-class
 ---
 
 {@template flutter.gestures.selectionrecognizers.TapAndPanGestureRecognizer}
-Recognizes taps along with both horizontal and vertical movement.
+识别点击手势以及水平和垂直两个方向上的移动。
 
-This recognizer will accept a drag on any axis, regardless if it has won the arena for the primary pointer being tracked.
+无论是否已为正在追踪的主指针赢得竞技场，该识别器都会接受任意轴上的拖动。
 
-See also:
+另请参阅：
 
-- [BaseTapAndDragGestureRecognizer], for the class that provides the main implementation details of this recognizer.
-- [TapAndHorizontalDragGestureRecognizer], for a similar recognizer that only accepts horizontal drags before it has won the arena for the primary pointer being tracked.
-- [PanGestureRecognizer], for a similar recognizer that only recognizes movement.
-{@endtemplate}
+- [BaseTapAndDragGestureRecognizer]，提供了该识别器的主要实现细节的类。
+- [TapAndHorizontalDragGestureRecognizer]，一个类似的识别器，在为正在追踪的主指针赢得竞技场之前，只接受水平方向的拖动。
+- [PanGestureRecognizer]，一个类似的识别器，只识别移动。
+  {@endtemplate}
 
 ## 构造函数
 
@@ -26,5 +26,4 @@ TapAndPanGestureRecognizer({
 })
 ```
 
-Create a gesture recognizer for interactions on a plane.
-
+创建一个用于平面交互的手势识别器。

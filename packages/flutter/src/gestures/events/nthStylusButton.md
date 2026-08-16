@@ -7,9 +7,8 @@ slug: nthStylusButton-function
 int nthStylusButton(int number)
 ```
 
-The bit of [PointerEvent.buttons] that corresponds to the nth stylus button.
+[PointerEvent.buttons] 中对应第 n 个触控笔按钮的比特位。
 
-The `number` argument can be at most 62 in Flutter for mobile and desktop, and at most 32 on Flutter for web.
+在 Flutter for mobile 和 desktop 上，`number` 参数最大为 62；在 Flutter for web 上，最大为 32。
 
-See [kPrimaryStylusButton] and [kSecondaryStylusButton] for semantic names for some stylus buttons.
-
+有关部分触控笔按钮的语义化名称，请参阅 [kPrimaryStylusButton] 和 [kSecondaryStylusButton]。

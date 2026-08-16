@@ -7,12 +7,11 @@ slug: GestureTapMoveCallback-typedef
 typedef GestureTapMoveCallback = void Function(TapMoveDetails details)
 ```
 
-Signature for when a pointer that triggered a tap has moved.
+当触发了点击的指针发生移动时的回调签名。
 
-The position at which the pointer moved is available in the `details`.
+指针移动到的位置可在 `details` 中获取。
 
-See also:
+另请参阅：
 
-- [GestureDetector.onTapMove], which matches this signature.
-- [TapGestureRecognizer], which uses this signature in one of its callbacks.
-
+- [GestureDetector.onTapMove]，与此签名匹配。
+- [TapGestureRecognizer]，在其某个回调中使用此签名。

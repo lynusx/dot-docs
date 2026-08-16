@@ -3,9 +3,9 @@ title: OneSequenceGestureRecognizer
 slug: OneSequenceGestureRecognizer-class
 ---
 
-Base class for gesture recognizers that can only recognize one gesture at a time. For example, a single [TapGestureRecognizer] can never recognize two taps happening simultaneously, even if multiple pointers are placed on the same widget.
+一次只能识别一个手势的手势识别器的基类。例如，单个 [TapGestureRecognizer] 永远不会同时识别出两次点击，即使有多个指针同时放在同一个组件上。
 
-This is in contrast to, for instance, [MultiTapGestureRecognizer], which manages each pointer independently and can consider multiple simultaneous touches to each result in a separate tap.
+这与例如 [MultiTapGestureRecognizer] 形成对比，后者独立管理每个指针，可以将多个同时发生的触摸各自识别为一次单独的点击。
 
 ## 构造函数
 
@@ -19,22 +19,24 @@ OneSequenceGestureRecognizer({
 })
 ```
 
-Initialize the object.
+初始化该对象。
 
 {@macro flutter.gestures.GestureRecognizer.supportedDevices}
 
 ## 实例属性
 
 ### team
-no setter
-The team that this recognizer belongs to, if any.
 
-If [team] is null, this recognizer competes directly in the [GestureArenaManager] to recognize a sequence of pointer events as a gesture. If [team] is non-null, this recognizer competes in the arena in a group with other recognizers on the same team.
+无 setter
+此识别器所属的组（team），如果有的话。
 
-A recognizer can be assigned to a team only when it is not participating in the arena. For example, a common time to assign a recognizer to a team is shortly after creating the recognizer.
+如果 [team] 为 null，此识别器会直接在 [GestureArenaManager] 中竞争，以将一系列指针事件识别为一个手势。如果 [team] 非 null，此识别器会与同组的其他识别器一起，作为一个整体在竞技场中竞争。
+
+只有在识别器尚未参与竞技场时，才能将其分配给某个组。例如，通常会在刚创建识别器之后就将其分配给某个组。
 
 ### team
-The [team] can only be set once.
+
+[team] 只能被设置一次。
 
 ## 实例方法
 
@@ -44,9 +46,9 @@ The [team] can only be set once.
 void didStopTrackingLastPointer(int pointer)
 ```
 
-Called when the number of pointers this recognizer is tracking changes from one to zero.
+当此识别器正在跟踪的指针数量从一个变为零时调用。
 
-The given pointer ID is the ID of the last pointer this recognizer was tracking.
+给定的指针 ID 是此识别器最后跟踪的那个指针的 ID。
 
 ### handleEvent
 
@@ -54,15 +56,15 @@ The given pointer ID is the ID of the last pointer this recognizer was tracking.
 void handleEvent(PointerEvent event)
 ```
 
-Called when a pointer event is routed to this recognizer.
+当一个指针事件被路由给此识别器时调用。
 
-This will be called for every pointer event while the pointer is being tracked. Typically, this recognizer will start tracking the pointer in [addAllowedPointer], which means that [handleEvent] will be called starting with the [PointerDownEvent] that was passed to [addAllowedPointer].
+只要该指针仍在被跟踪，此方法就会针对每个指针事件被调用。通常，此识别器会在 [addAllowedPointer] 中开始跟踪该指针，这意味着 [handleEvent] 会从传递给 [addAllowedPointer] 的那个 [PointerDownEvent] 开始被调用。
 
-See also:
+另请参阅：
 
-- [startTrackingPointer], which causes pointer events to be routed to this recognizer.
-- [stopTrackingPointer], which stops events from being routed to this recognizer.
-- [stopTrackingIfPointerNoLongerDown], which conditionally stops events from being routed to this recognizer.
+- [startTrackingPointer]，用于使指针事件被路由给此识别器。
+- [stopTrackingPointer]，用于停止将事件路由给此识别器。
+- [stopTrackingIfPointerNoLongerDown]，根据条件停止将事件路由给此识别器。
 
 ### resolve
 
@@ -70,7 +72,7 @@ See also:
 void resolve(GestureDisposition disposition)
 ```
 
-Resolves this recognizer's participation in each gesture arena with the given disposition.
+以给定的裁决结果，裁决此识别器在每个手势竞技场中的参与状态。
 
 ### resolvePointer
 
@@ -78,7 +80,7 @@ Resolves this recognizer's participation in each gesture arena with the given di
 void resolvePointer(int pointer, GestureDisposition disposition)
 ```
 
-Resolves this recognizer's participation in the given gesture arena with the given disposition.
+以给定的裁决结果，裁决此识别器在给定手势竞技场中的参与状态。
 
 ### startTrackingPointer
 
@@ -86,15 +88,15 @@ Resolves this recognizer's participation in the given gesture arena with the giv
 void startTrackingPointer(int pointer, [Matrix4? transform])
 ```
 
-Causes events related to the given pointer ID to be routed to this recognizer.
+使与给定指针 ID 相关的事件被路由给此识别器。
 
-The pointer events are transformed according to `transform` and then delivered to [handleEvent]. The value for the `transform` argument is usually obtained from [PointerDownEvent.transform] to transform the events from the global coordinate space into the coordinate space of the event receiver. It may be null if no transformation is necessary.
+指针事件会先按照 `transform` 进行变换，再传递给 [handleEvent]。`transform` 参数的值通常来自 [PointerDownEvent.transform]，用于将事件从全局坐标空间变换到事件接收方的坐标空间。如果不需要变换，此参数可以为 null。
 
-Use [stopTrackingPointer] to remove the route added by this function.
+使用 [stopTrackingPointer] 可以移除此函数添加的路由。
 
-This method also adds this recognizer (or its [team] if it's non-null) to the gesture arena for the specified pointer.
+此方法还会将此识别器（如果 [team] 非 null，则为其所属的组）添加到指定指针对应的手势竞技场中。
 
-This is called by [OneSequenceGestureRecognizer.addAllowedPointer].
+此方法由 [OneSequenceGestureRecognizer.addAllowedPointer] 调用。
 
 ### stopTrackingIfPointerNoLongerDown
 
@@ -102,7 +104,7 @@ This is called by [OneSequenceGestureRecognizer.addAllowedPointer].
 void stopTrackingIfPointerNoLongerDown(PointerEvent event)
 ```
 
-Stops tracking the pointer associated with the given event if the event is a [PointerUpEvent] or a [PointerCancelEvent] event.
+如果给定事件是 [PointerUpEvent] 或 [PointerCancelEvent] 事件，则停止跟踪与该事件关联的指针。
 
 ### stopTrackingPointer
 
@@ -110,9 +112,8 @@ Stops tracking the pointer associated with the given event if the event is a [Po
 void stopTrackingPointer(int pointer)
 ```
 
-Stops events related to the given pointer ID from being routed to this recognizer.
+停止将与给定指针 ID 相关的事件路由给此识别器。
 
-If this function reduces the number of tracked pointers to zero, it will call [didStopTrackingLastPointer] synchronously.
+如果此函数将被跟踪的指针数量减少到零，它会同步调用 [didStopTrackingLastPointer]。
 
-Use [startTrackingPointer] to add the routes in the first place.
-
+使用 [startTrackingPointer] 可以最初添加这些路由。

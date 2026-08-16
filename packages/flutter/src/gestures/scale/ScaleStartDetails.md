@@ -3,7 +3,7 @@ title: ScaleStartDetails
 slug: ScaleStartDetails-class
 ---
 
-Details for [GestureScaleStartCallback].
+[GestureScaleStartCallback] 的详情。
 
 ## 构造函数
 
@@ -19,40 +19,44 @@ ScaleStartDetails({
 })
 ```
 
-Creates details for [GestureScaleStartCallback].
+为 [GestureScaleStartCallback] 创建详情。
 
 ## 实例属性
 
 ### focalPoint
-The initial focal point of the pointers in contact with the screen.
 
-Reported in global coordinates.
+接触屏幕的指针的初始焦点。
 
-See also:
+以全局坐标形式报告。
 
-- [localFocalPoint], which is the same value reported in local coordinates.
+另请参阅：
+
+- [localFocalPoint]，以本地坐标形式报告的同一个值。
 
 ### kind
-The kind of the device that initiated the event.
 
-If multiple pointers are touching the screen, the kind of the pointer device that first initiated the event is used.
+触发该事件的设备类型。
+
+如果有多个指针接触屏幕，则使用最先触发该事件的指针设备的类型。
 
 ### localFocalPoint
-The initial focal point of the pointers in contact with the screen.
 
-Reported in local coordinates. Defaults to [focalPoint] if not set in the constructor.
+接触屏幕的指针的初始焦点。
 
-See also:
+以本地坐标形式报告。如果构造函数中未设置，则默认为 [focalPoint]。
 
-- [focalPoint], which is the same value reported in global coordinates.
+另请参阅：
+
+- [focalPoint]，以全局坐标形式报告的同一个值。
 
 ### pointerCount
-The number of pointers being tracked by the gesture recognizer.
 
-Typically this is the number of fingers being used to pan the widget using the gesture recognizer.
+该手势识别器正在追踪的指针数量。
+
+通常是使用该手势识别器平移组件时所使用的手指数量。
 
 ### sourceTimeStamp
-Recorded timestamp of the source pointer event that triggered the scale event.
 
-Could be null if triggered from proxied events such as accessibility.
+触发该缩放事件的源指针事件所记录的时间戳。
 
+如果该事件由无障碍功能等代理事件触发，则可能为 null。

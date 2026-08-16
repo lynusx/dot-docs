@@ -7,5 +7,4 @@ slug: GestureScaleEndCallback-typedef
 typedef GestureScaleEndCallback = void Function(ScaleEndDetails details)
 ```
 
-Signature for when the pointers are no longer in contact with the screen.
-
+当指针不再接触屏幕时的回调签名。
