@@ -3,14 +3,14 @@ title: IOSSystemContextMenuItemLiveText
 slug: IOSSystemContextMenuItemLiveText-class
 ---
 
-Creates an instance of [IOSSystemContextMenuItem] for the system's built-in Live Text button.
+为系统内置的 Live Text 按钮创建一个 [IOSSystemContextMenuItem] 实例。
 
-The title and action are both handled by the platform.
+标题和操作均由平台处理。
 
-See also:
+另请参阅：
 
-- [SystemContextMenu], a widget that can be used to display the system context menu.
-- [IOSSystemContextMenuItemDataLiveText], which specifies the data to be sent to the platform for this same button.
+- [SystemContextMenu]，一个可用于显示系统上下文菜单的组件。
+- [IOSSystemContextMenuItemDataLiveText]，它为同一个按钮指定了要发送给平台的数据。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ See also:
 const IOSSystemContextMenuItemLiveText()
 ```
 
-Creates an instance of [IOSSystemContextMenuItemLiveText].
-
+创建一个 [IOSSystemContextMenuItemLiveText] 实例。

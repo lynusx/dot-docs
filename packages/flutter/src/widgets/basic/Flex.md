@@ -3,35 +3,35 @@ title: Flex
 slug: Flex-class
 ---
 
-A widget that displays its children in a one-dimensional array.
+一个将其子组件在一维数组中显示的组件。
 
-The [Flex] widget allows you to control the axis along which the children are placed (horizontal or vertical). This is referred to as the _main axis_. If you know the main axis in advance, then consider using a [Row] (if it's horizontal) or [Column] (if it's vertical) instead, because that will be less verbose.
+[Flex] 组件允许你控制子组件排列所沿的轴（水平或垂直），这个轴被称为_主轴（main axis）_。如果你事先知道主轴方向，那么可以考虑改用 [Row]（水平方向）或 [Column]（垂直方向），因为写法会更简洁。
 
-To cause a child to expand to fill the available space in the [direction] of this widget's main axis, wrap the child in an [Expanded] widget.
+要让某个子组件沿该组件主轴的 [direction] 方向扩展以填满可用空间，可以用 [Expanded] 组件包裹该子组件。
 
-The [Flex] widget does not scroll (and in general it is considered an error to have more children in a [Flex] than will fit in the available room). If you have some widgets and want them to be able to scroll if there is insufficient room, consider using a [ListView].
+[Flex] 组件本身不会滚动（通常，[Flex] 中的子组件数量超出可用空间会被视为一个错误）。如果你有一些组件，并希望在空间不足时能够滚动，可以考虑使用 [ListView]。
 
-The [Flex] widget does not allow its children to wrap across multiple horizontal or vertical runs. For a widget that allows its children to wrap, consider using the [Wrap] widget instead of [Flex].
+[Flex] 组件不允许其子组件跨多个水平或垂直的行进行换行。如果需要一个允许子组件换行的组件，可以考虑使用 [Wrap] 组件而不是 [Flex]。
 
-If you only have one child, then rather than using [Flex], [Row], or [Column], consider using [Align] or [Center] to position the child.
+如果你只有一个子组件，那么与其使用 [Flex]、[Row] 或 [Column]，不如考虑使用 [Align] 或 [Center] 来定位该子组件。
 
-## Layout algorithm
+## 布局算法
 
-_This section describes how a [Flex] is rendered by the framework._ _See [BoxConstraints] for an introduction to box layout models._
+_本节介绍框架是如何渲染 [Flex] 的。_ _关于盒模型布局的入门介绍，请参阅 [BoxConstraints]。_
 
-Layout for a [Flex] proceeds in six steps:
+[Flex] 的布局分六个步骤进行：
 
-1. Layout each child with a null or zero flex factor (e.g., those that are not [Expanded]) with unbounded main axis constraints and the incoming cross axis constraints. If the [crossAxisAlignment] is [CrossAxisAlignment.stretch], instead use tight cross axis constraints that match the incoming max extent in the cross axis. 2. Divide the remaining main axis space among the children with non-zero flex factors (e.g., those that are [Expanded]) according to their flex factor. For example, a child with a flex factor of 2.0 will receive twice the amount of main axis space as a child with a flex factor of 1.0. 3. Layout each of the remaining children with the same cross axis constraints as in step 1, but instead of using unbounded main axis constraints, use max axis constraints based on the amount of space allocated in step 2. Children with [Flexible.fit] properties that are [FlexFit.tight] are given tight constraints (i.e., forced to fill the allocated space), and children with [Flexible.fit] properties that are [FlexFit.loose] are given loose constraints (i.e., not forced to fill the allocated space). 4. The cross axis extent of the [Flex] is the maximum cross axis extent of the children (which will always satisfy the incoming constraints). 5. The main axis extent of the [Flex] is determined by the [mainAxisSize] property. If the [mainAxisSize] property is [MainAxisSize.max], then the main axis extent of the [Flex] is the max extent of the incoming main axis constraints. If the [mainAxisSize] property is [MainAxisSize.min], then the main axis extent of the [Flex] is the sum of the main axis extents of the children (subject to the incoming constraints). 6. Determine the position for each child according to the [mainAxisAlignment] and the [crossAxisAlignment]. For example, if the [mainAxisAlignment] is [MainAxisAlignment.spaceBetween], any main axis space that has not been allocated to children is divided evenly and placed between the children.
+1. 对每个 flex 因子为 null 或零的子组件（例如非 [Expanded] 的子组件），使用无界的主轴约束和传入的交叉轴约束进行布局。如果 [crossAxisAlignment] 为 [CrossAxisAlignment.stretch]，则改用与传入的交叉轴最大范围匹配的紧约束（tight constraints）。2. 按 flex 因子将剩余的主轴空间分配给 flex 因子非零的子组件（例如 [Expanded] 的子组件）。例如，flex 因子为 2.0 的子组件获得的主轴空间是 flex 因子为 1.0 的子组件的两倍。3. 对剩余的每个子组件，使用与步骤 1 相同的交叉轴约束进行布局，但不再使用无界的主轴约束，而是根据步骤 2 中分配的空间量来确定最大轴约束。[Flexible.fit] 属性为 [FlexFit.tight] 的子组件会被赋予紧约束（即被强制填满分配的空间），而 [Flexible.fit] 属性为 [FlexFit.loose] 的子组件会被赋予松约束（即不被强制填满分配的空间）。4. [Flex] 的交叉轴范围是其子组件中的最大交叉轴范围（该范围始终满足传入约束）。5. [Flex] 的主轴范围由 [mainAxisSize] 属性决定。如果 [mainAxisSize] 属性为 [MainAxisSize.max]，则 [Flex] 的主轴范围为传入主轴约束中的最大范围。如果 [mainAxisSize] 属性为 [MainAxisSize.min]，则 [Flex] 的主轴范围为各子组件主轴范围之和（并受传入约束限制）。6. 根据 [mainAxisAlignment] 和 [crossAxisAlignment] 确定每个子组件的位置。例如，如果 [mainAxisAlignment] 为 [MainAxisAlignment.spaceBetween]，那么任何未分配给子组件的主轴空间都会被平均分配并放置在各子组件之间。
 
-See also:
+另请参阅：
 
-- [Row], for a version of this widget that is always horizontal.
-- [Column], for a version of this widget that is always vertical.
-- [Expanded], to indicate children that should take all the remaining room.
-- [Flexible], to indicate children that should share the remaining room.
-- [Spacer], a widget that takes up space proportional to its flex value. that may be sized smaller (leaving some remaining room unused).
-- [Wrap], for a widget that allows its children to wrap over multiple _runs_.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Row]，该组件固定为水平方向的版本。
+- [Column]，该组件固定为垂直方向的版本。
+- [Expanded]，用于表示应占据所有剩余空间的子组件。
+- [Flexible]，用于表示应共享剩余空间的子组件，其尺寸也可能被缩小（从而留下部分未使用的剩余空间）。
+- [Spacer]，一个占据与其 flex 值成比例空间的组件。
+- [Wrap]，一个允许其子组件跨多_行（runs）_换行的组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -53,80 +53,89 @@ const Flex({
 })
 ```
 
-Creates a flex layout.
+创建一个 flex 布局。
 
-The [direction] is required.
+[direction] 是必需的。
 
-If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then [textBaseline] must not be null.
+如果 [crossAxisAlignment] 为 [CrossAxisAlignment.baseline]，则 [textBaseline] 不能为 null。
 
-The [textDirection] argument defaults to the ambient [Directionality], if any. If there is no ambient directionality, and a text direction is going to be necessary to decide which direction to lay the children in or to disambiguate `start` or `end` values for the main or cross axis directions, the [textDirection] must not be null.
+[textDirection] 参数默认为环境中的 [Directionality]（如果存在）。如果没有环境中的 directionality，且需要文本方向来决定子组件的排列方向、或消除主轴或交叉轴方向上 `start`、`end` 取值的歧义，则 [textDirection] 不能为 null。
 
 ## 实例属性
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### crossAxisAlignment
-How the children should be placed along the cross axis.
 
-For example, [CrossAxisAlignment.center], the default, centers the children in the cross axis (e.g., horizontally for a [Column]).
+子组件应如何沿交叉轴排列。
 
-When the cross axis is vertical (as for a [Row]) and the children contain text, consider using [CrossAxisAlignment.baseline] instead. This typically produces better visual results if the different children have text with different font metrics, for example because they differ in [TextStyle.fontSize] or other [TextStyle] properties, or because they use different fonts due to being written in different scripts.
+例如，默认值 [CrossAxisAlignment.center] 会让子组件在交叉轴上居中（例如对 [Column] 而言就是水平方向居中）。
+
+当交叉轴为垂直方向（如 [Row] 那样）且子组件包含文本时，可以考虑改用 [CrossAxisAlignment.baseline]。如果不同子组件的文本具有不同的字体度量（例如它们的 [TextStyle.fontSize] 或其他 [TextStyle] 属性不同，或因使用不同文字体系而使用了不同字体），这样通常能取得更好的视觉效果。
 
 ### direction
-The direction to use as the main axis.
 
-If you know the axis in advance, then consider using a [Row] (if it's horizontal) or [Column] (if it's vertical) instead of a [Flex], since that will be less verbose. (For [Row] and [Column] this property is fixed to the appropriate axis.)
+用作主轴的方向。
+
+如果你事先知道该轴的方向，那么可以考虑使用 [Row]（水平方向）或 [Column]（垂直方向）来代替 [Flex]，因为写法会更简洁。（对于 [Row] 和 [Column]，该属性被固定为相应的轴。）
 
 ### mainAxisAlignment
-How the children should be placed along the main axis.
 
-For example, [MainAxisAlignment.start], the default, places the children at the start (i.e., the left for a [Row] or the top for a [Column]) of the main axis.
+子组件应如何沿主轴排列。
+
+例如，默认值 [MainAxisAlignment.start] 会将子组件放置在主轴的起始位置（即 [Row] 的左侧或 [Column] 的顶部）。
 
 ### mainAxisSize
-How much space should be occupied in the main axis.
 
-After allocating space to children, there might be some remaining free space. This value controls whether to maximize or minimize the amount of free space, subject to the incoming layout constraints.
+在主轴上应占据多少空间。
 
-If some children have a non-zero flex factors (and none have a fit of [FlexFit.loose]), they will expand to consume all the available space and there will be no remaining free space to maximize or minimize, making this value irrelevant to the final layout.
+在为子组件分配空间之后，可能还会剩余一些空闲空间。这个值控制的是在传入布局约束的限制下，是要最大化还是最小化这部分空闲空间。
+
+如果部分子组件的 flex 因子非零（且没有子组件的 fit 为 [FlexFit.loose]），它们会扩展以占用所有可用空间，此时不会有剩余的空闲空间可供最大化或最小化，因此这个值对最终布局没有影响。
 
 ### spacing
+
 {@macro flutter.rendering.RenderFlex.spacing}
 
 ### textBaseline
-If aligning items according to their baseline, which baseline to use.
 
-This must be set if using baseline alignment. There is no default because there is no way for the framework to know the correct baseline _a priori_.
+如果要按基线对齐各项，使用哪条基线。
+
+如果使用基线对齐，则必须设置该值。因为框架无法_预先_得知正确的基线，所以没有默认值。
 
 ### textDirection
-Determines the order to lay children out horizontally and how to interpret `start` and `end` in the horizontal direction.
 
-Defaults to the ambient [Directionality].
+决定子组件在水平方向上的排列顺序，以及如何解释水平方向上的 `start` 和 `end`。
 
-If [textDirection] is [TextDirection.rtl], then the direction in which text flows starts from right to left. Otherwise, if [textDirection] is [TextDirection.ltr], then the direction in which text flows starts from left to right.
+默认为环境中的 [Directionality]。
 
-If the [direction] is [Axis.horizontal], this controls the order in which the children are positioned (left-to-right or right-to-left), and the meaning of the [mainAxisAlignment] property's [MainAxisAlignment.start] and [MainAxisAlignment.end] values.
+如果 [textDirection] 为 [TextDirection.rtl]，则文本流动方向从右到左开始。否则，如果 [textDirection] 为 [TextDirection.ltr]，则文本流动方向从左到右开始。
 
-If the [direction] is [Axis.horizontal], and either the [mainAxisAlignment] is either [MainAxisAlignment.start] or [MainAxisAlignment.end], or there's more than one child, then the [textDirection] (or the ambient [Directionality]) must not be null.
+如果 [direction] 为 [Axis.horizontal]，该属性控制子组件的定位顺序（从左到右还是从右到左），以及 [mainAxisAlignment] 属性中 [MainAxisAlignment.start] 和 [MainAxisAlignment.end] 取值的含义。
 
-If the [direction] is [Axis.vertical], this controls the meaning of the [crossAxisAlignment] property's [CrossAxisAlignment.start] and [CrossAxisAlignment.end] values.
+如果 [direction] 为 [Axis.horizontal]，且 [mainAxisAlignment] 为 [MainAxisAlignment.start] 或 [MainAxisAlignment.end]，或者存在多个子组件，则 [textDirection]（或环境中的 [Directionality]）不能为 null。
 
-If the [direction] is [Axis.vertical], and the [crossAxisAlignment] is either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the [textDirection] (or the ambient [Directionality]) must not be null.
+如果 [direction] 为 [Axis.vertical]，该属性控制 [crossAxisAlignment] 属性中 [CrossAxisAlignment.start] 和 [CrossAxisAlignment.end] 取值的含义。
+
+如果 [direction] 为 [Axis.vertical]，且 [crossAxisAlignment] 为 [CrossAxisAlignment.start] 或 [CrossAxisAlignment.end]，则 [textDirection]（或环境中的 [Directionality]）不能为 null。
 
 ### verticalDirection
-Determines the order to lay children out vertically and how to interpret `start` and `end` in the vertical direction.
 
-Defaults to [VerticalDirection.down].
+决定子组件在垂直方向上的排列顺序，以及如何解释垂直方向上的 `start` 和 `end`。
 
-If the [direction] is [Axis.vertical], this controls which order children are painted in (down or up), the meaning of the [mainAxisAlignment] property's [MainAxisAlignment.start] and [MainAxisAlignment.end] values.
+默认为 [VerticalDirection.down]。
 
-If the [direction] is [Axis.vertical], and either the [mainAxisAlignment] is either [MainAxisAlignment.start] or [MainAxisAlignment.end], or there's more than one child, then the [verticalDirection] must not be null.
+如果 [direction] 为 [Axis.vertical]，该属性控制子组件的绘制顺序（自上而下还是自下而上），以及 [mainAxisAlignment] 属性中 [MainAxisAlignment.start] 和 [MainAxisAlignment.end] 取值的含义。
 
-If the [direction] is [Axis.horizontal], this controls the meaning of the [crossAxisAlignment] property's [CrossAxisAlignment.start] and [CrossAxisAlignment.end] values.
+如果 [direction] 为 [Axis.vertical]，且 [mainAxisAlignment] 为 [MainAxisAlignment.start] 或 [MainAxisAlignment.end]，或者存在多个子组件，则 [verticalDirection] 不能为 null。
 
-If the [direction] is [Axis.horizontal], and the [crossAxisAlignment] is either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the [verticalDirection] must not be null.
+如果 [direction] 为 [Axis.horizontal]，该属性控制 [crossAxisAlignment] 属性中 [CrossAxisAlignment.start] 和 [CrossAxisAlignment.end] 取值的含义。
+
+如果 [direction] 为 [Axis.horizontal]，且 [crossAxisAlignment] 为 [CrossAxisAlignment.start] 或 [CrossAxisAlignment.end]，则 [verticalDirection] 不能为 null。
 
 ## 实例方法
 
@@ -136,9 +145,8 @@ If the [direction] is [Axis.horizontal], and the [crossAxisAlignment] is either 
 TextDirection? getEffectiveTextDirection(BuildContext context)
 ```
 
-The value to pass to [RenderFlex.textDirection].
+要传递给 [RenderFlex.textDirection] 的值。
 
-This value is derived from the [textDirection] property and the ambient [Directionality]. The value is null if there is no need to specify the text direction. In practice there's always a need to specify the direction except for vertical flexes (e.g. [Column]s) whose [crossAxisAlignment] is not dependent on the text direction (not `start` or `end`). In particular, a [Row] always needs a text direction because the text direction controls its layout order. (For [Column]s, the layout order is controlled by [verticalDirection], which is always specified as it does not depend on an inherited widget and defaults to [VerticalDirection.down].)
+该值由 [textDirection] 属性和环境中的 [Directionality] 派生而来。如果不需要指定文本方向，该值为 null。实际上，除了 [crossAxisAlignment] 不依赖文本方向（不是 `start` 或 `end`）的垂直 flex 组件（例如 [Column]）之外，通常都需要指定方向。特别是，[Row] 始终需要一个文本方向，因为文本方向控制着它的布局顺序。（对于 [Column]，布局顺序由 [verticalDirection] 控制，该值总是会被指定，因为它不依赖 InheritedWidget，且默认为 [VerticalDirection.down]。）
 
-This method exists so that subclasses of [Flex] that create their own render objects that are derived from [RenderFlex] can do so and still use the logic for providing a text direction only when it is necessary.
-
+之所以存在这个方法，是为了让创建自己的、派生自 [RenderFlex] 的渲染对象的 [Flex] 子类，也能在必要时才使用提供文本方向的逻辑。

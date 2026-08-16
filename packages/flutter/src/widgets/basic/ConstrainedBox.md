@@ -3,15 +3,15 @@ title: ConstrainedBox
 slug: ConstrainedBox-class
 ---
 
-A widget that imposes additional constraints on its child.
+一个为其子组件施加额外约束的组件。
 
-For example, if you wanted [child] to have a minimum height of 50.0 logical pixels, you could use `const BoxConstraints(minHeight: 50.0)` as the [constraints].
+例如，如果你希望 [child] 拥有 50.0 个逻辑像素的最小高度，可以将 `const BoxConstraints(minHeight: 50.0)` 作为 [constraints]。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=o2KveVr7adg}
 
 {@tool snippet}
 
-This snippet makes the child widget (a [Card] with some [Text]) fill the parent, by applying [BoxConstraints.expand] constraints:
+以下代码片段通过应用 [BoxConstraints.expand] 约束，让子组件（一个包含一些 [Text] 的 [Card]）填满父组件：
 
 ```dart
 ConstrainedBox(
@@ -19,18 +19,19 @@ ConstrainedBox(
   child: const Card(child: Text('Hello World!')),
 )
 ```
+
 {@end-tool}
 
-The same behavior can be obtained using the [SizedBox.expand] widget.
+使用 [SizedBox.expand] 组件也可以得到相同的效果。
 
-See also:
+另请参阅：
 
-- [BoxConstraints], the class that describes constraints.
-- [UnconstrainedBox], a container that tries to let its child draw without constraints.
-- [SizedBox], which lets you specify tight constraints by explicitly specifying the height or width.
-- [FractionallySizedBox], which sizes its child based on a fraction of its own size and positions the child according to an [Alignment] value.
-- [AspectRatio], a widget that attempts to fit within the parent's constraints while also sizing its child to match a given aspect ratio.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [BoxConstraints]，描述约束的类。
+- [UnconstrainedBox]，一个尝试让其子组件在不受约束的情况下绘制的容器。
+- [SizedBox]，它让你可以通过显式指定高度或宽度来指定紧约束。
+- [FractionallySizedBox]，它根据自身大小的一个比例来调整子组件的大小，并根据 [Alignment] 值定位子组件。
+- [AspectRatio]，一个试图在父组件的约束内、同时将子组件调整为特定宽高比的组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -44,10 +45,10 @@ ConstrainedBox({
 })
 ```
 
-Creates a widget that imposes additional constraints on its child.
+创建一个为其子组件施加额外约束的组件。
 
 ## 实例属性
 
 ### constraints
-The additional constraints to impose on the child.
 
+为子组件施加的额外约束。

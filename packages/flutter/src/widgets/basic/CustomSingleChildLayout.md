@@ -3,17 +3,17 @@ title: CustomSingleChildLayout
 slug: CustomSingleChildLayout-class
 ---
 
-A widget that defers the layout of its single child to a delegate.
+一个将其单个子组件的布局委托出去的组件。
 
-The delegate can determine the layout constraints for the child and can decide where to position the child. The delegate can also determine the size of the parent, but the size of the parent cannot depend on the size of the child.
+该委托可以确定子组件的布局约束，并决定子组件的定位。委托还可以确定父组件的大小，但父组件的大小不能依赖于子组件的大小。
 
-See also:
+另请参阅：
 
-- [SingleChildLayoutDelegate], which controls the layout of the child.
-- [Align], which sizes itself based on its child's size and positions the child according to an [Alignment] value.
-- [FractionallySizedBox], which sizes its child based on a fraction of its own size and positions the child according to an [Alignment] value.
-- [CustomMultiChildLayout], which uses a delegate to position multiple children.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [SingleChildLayoutDelegate]，控制子组件布局的类。
+- [Align]，它根据子组件的大小调整自身大小，并根据 [Alignment] 值定位子组件。
+- [FractionallySizedBox]，它根据自身大小的一个比例来调整子组件的大小，并根据 [Alignment] 值定位子组件。
+- [CustomMultiChildLayout]，它使用一个委托来定位多个子组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -27,10 +27,10 @@ const CustomSingleChildLayout({
 })
 ```
 
-Creates a custom single child layout.
+创建一个自定义单子组件布局。
 
 ## 实例属性
 
 ### delegate
-The delegate that controls the layout of the child.
 
+控制子组件布局的委托。

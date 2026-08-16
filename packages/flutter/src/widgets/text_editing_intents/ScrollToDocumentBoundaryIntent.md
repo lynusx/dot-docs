@@ -3,7 +3,7 @@ title: ScrollToDocumentBoundaryIntent
 slug: ScrollToDocumentBoundaryIntent-class
 ---
 
-Scrolls to the beginning or end of the document depending on the [forward] parameter.
+根据 [forward] 参数滚动到文档的开头或结尾处。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ Scrolls to the beginning or end of the document depending on the [forward] param
 const ScrollToDocumentBoundaryIntent({required bool forward})
 ```
 
-Creates a [ScrollToDocumentBoundaryIntent].
-
+创建一个 [ScrollToDocumentBoundaryIntent]。

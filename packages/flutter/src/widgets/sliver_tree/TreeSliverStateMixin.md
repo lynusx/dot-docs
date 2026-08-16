@@ -3,13 +3,13 @@ title: TreeSliverStateMixin
 slug: TreeSliverStateMixin-mixin
 ---
 
-A mixin for classes implementing a tree structure as expected by a [TreeSliverController].
+供实现 [TreeSliverController] 所期望的树结构的类使用的 mixin。
 
-Used by [TreeSliver] to implement an interface for the [TreeSliverController].
+[TreeSliver] 使用它来实现供 [TreeSliverController] 使用的接口。
 
-This allows the [TreeSliverController] to be used in other widgets that implement this interface.
+这使得 [TreeSliverController] 也可以用于其他实现了此接口的组件。
 
-The type [T] correlates to the type of [TreeSliver] and [TreeSliverNode], representing the type of [TreeSliverNode.content].
+类型 [T] 与 [TreeSliver] 和 [TreeSliverNode] 的类型相关，表示 [TreeSliverNode.content] 的类型。
 
 ## 实例方法
 
@@ -19,7 +19,7 @@ The type [T] correlates to the type of [TreeSliver] and [TreeSliverNode], repres
 void collapseAll()
 ```
 
-Closes all parent [TreeSliverNode]s in the tree.
+关闭树中所有的父级 [TreeSliverNode]。
 
 ### expandAll
 
@@ -27,7 +27,7 @@ Closes all parent [TreeSliverNode]s in the tree.
 void expandAll()
 ```
 
-Expands all parent [TreeSliverNode]s in the tree.
+展开树中所有的父级 [TreeSliverNode]。
 
 ### getActiveIndexFor
 
@@ -35,9 +35,9 @@ Expands all parent [TreeSliverNode]s in the tree.
 int? getActiveIndexFor(TreeSliverNode<T> node)
 ```
 
-Returns the current row index of the given [TreeSliverNode].
+返回给定 [TreeSliverNode] 当前所在的行索引。
 
-If the node is not currently active in the tree, meaning its parent is collapsed, this will return null.
+如果该节点当前在树中不处于活动状态（即其父节点已折叠），则返回 null。
 
 ### getNodeFor
 
@@ -45,9 +45,9 @@ If the node is not currently active in the tree, meaning its parent is collapsed
 TreeSliverNode<T>? getNodeFor(T content)
 ```
 
-Retrieves the [TreeSliverNode] containing the associated content, if it exists.
+获取包含关联内容的 [TreeSliverNode]（如果存在）。
 
-If no node exists, this will return null. This does not reflect whether or not a node [isActive], or if it is visible in the viewport.
+如果不存在这样的节点，则返回 null。这并不反映某个节点是否 [isActive]，也不反映它是否在视口中可见。
 
 ### isActive
 
@@ -55,9 +55,9 @@ If no node exists, this will return null. This does not reflect whether or not a
 bool isActive(TreeSliverNode<T> node)
 ```
 
-Returns whether or not the given [TreeSliverNode] is enclosed within its parent [TreeSliverNode].
+返回给定的 [TreeSliverNode] 是否被包含在其父级 [TreeSliverNode] 中。
 
-If the [TreeSliverNode.parent] [isExpanded] (and all its parents are expanded), or this is a root node, the given node is active and this method will return true. This does not reflect whether or not the node is visible in the [Viewport].
+如果 [TreeSliverNode.parent] 处于 [isExpanded] 状态（且其所有父节点也都处于展开状态），或者该节点本身是根节点，则给定节点处于活动状态，此方法返回 true。这并不反映该节点是否在 [Viewport] 中可见。
 
 ### isExpanded
 
@@ -65,7 +65,7 @@ If the [TreeSliverNode.parent] [isExpanded] (and all its parents are expanded), 
 bool isExpanded(TreeSliverNode<T> node)
 ```
 
-Returns whether or not the given [TreeSliverNode] is expanded.
+返回给定的 [TreeSliverNode] 是否处于展开状态。
 
 ### toggleNode
 
@@ -73,9 +73,8 @@ Returns whether or not the given [TreeSliverNode] is expanded.
 void toggleNode(TreeSliverNode<T> node)
 ```
 
-Switches the given [TreeSliverNode]s expanded state.
+切换给定 [TreeSliverNode] 的展开状态。
 
-May trigger an animation to reveal or hide the node's children based on the [TreeSliver.toggleAnimationStyle].
+可能会根据 [TreeSliver.toggleAnimationStyle] 触发动画以显示或隐藏该节点的子节点。
 
-If the node does not have any children, nothing will happen.
-
+如果该节点没有任何子节点，则不会发生任何变化。

@@ -3,13 +3,14 @@ title: NavigatorObserver
 slug: NavigatorObserver-class
 ---
 
-An interface for observing the behavior of a [Navigator].
+用于观察 [Navigator] 行为的接口。
 
 ## 实例属性
 
 ### navigator
-no setter
-The navigator that the observer is observing, if any.
+
+无 setter
+该观察者正在观察的 navigator（如果有的话）。
 
 ## 实例方法
 
@@ -22,11 +23,11 @@ void didChangeTop(
 )
 ```
 
-The top most route has changed.
+最顶层的路由发生了变化。
 
-The `topRoute` is the new top most route. This can be a new route pushed on top of the screen, or an existing route that becomes the new top-most route because the previous top-most route has been popped.
+`topRoute` 是新的最顶层路由。它可能是新压入屏幕顶部的路由，也可能是因为之前的最顶层路由被出栈而成为新最顶层路由的既有路由。
 
-The `previousTopRoute` was the top most route before the change. This can be a route that was popped off the screen, or a route that will be covered by the `topRoute`. This can also be null if this is the first build.
+`previousTopRoute` 是变化前的最顶层路由。它可能是被移出屏幕的路由，也可能是即将被 `topRoute` 覆盖的路由。如果这是首次构建，该值也可能为 null。
 
 ### didPop
 
@@ -34,9 +35,9 @@ The `previousTopRoute` was the top most route before the change. This can be a r
 void didPop(Route<dynamic> route, Route<dynamic>? previousRoute)
 ```
 
-The [Navigator] popped `route`.
+[Navigator] 出栈了 `route`。
 
-The route immediately below that one, and thus the newly active route, is `previousRoute`.
+紧挨在该路由下方、也就是新激活的路由，是 `previousRoute`。
 
 ### didPush
 
@@ -44,9 +45,9 @@ The route immediately below that one, and thus the newly active route, is `previ
 void didPush(Route<dynamic> route, Route<dynamic>? previousRoute)
 ```
 
-The [Navigator] pushed `route`.
+[Navigator] 压入了 `route`。
 
-The route immediately below that one, and thus the previously active route, is `previousRoute`.
+紧挨在该路由下方、也就是此前激活的路由，是 `previousRoute`。
 
 ### didRemove
 
@@ -54,11 +55,11 @@ The route immediately below that one, and thus the previously active route, is `
 void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute)
 ```
 
-The [Navigator] removed `route`.
+[Navigator] 移除了 `route`。
 
-If only one route is being removed, then the route immediately below that one, if any, is `previousRoute`.
+如果只移除了一个路由，那么紧挨在该路由下方的路由（如果有的话）就是 `previousRoute`。
 
-If multiple routes are being removed, then the route below the bottommost route being removed, if any, is `previousRoute`, and this method will be called once for each removed route, from the topmost route to the bottommost route.
+如果同时移除了多个路由，那么最底层被移除路由下方的路由（如果有的话）就是 `previousRoute`，并且该方法会针对每个被移除的路由各调用一次，顺序是从最顶层到最底层。
 
 ### didReplace
 
@@ -69,7 +70,7 @@ void didReplace({
 })
 ```
 
-The [Navigator] replaced `oldRoute` with `newRoute`.
+[Navigator] 用 `newRoute` 替换了 `oldRoute`。
 
 ### didStartUserGesture
 
@@ -80,9 +81,9 @@ void didStartUserGesture(
 )
 ```
 
-The [Navigator]'s routes are being moved by a user gesture.
+[Navigator] 的路由正在被用户手势移动。
 
-For example, this is called when an iOS back gesture starts, and is used to disable hero animations during such interactions.
+例如，当 iOS 的返回手势开始时会调用此方法，用于在这类交互过程中禁用 hero 动画。
 
 ### didStopUserGesture
 
@@ -90,7 +91,6 @@ For example, this is called when an iOS back gesture starts, and is used to disa
 void didStopUserGesture()
 ```
 
-User gesture is no longer controlling the [Navigator].
+用户手势不再控制 [Navigator]。
 
-Paired with an earlier call to [didStartUserGesture].
-
+与此前调用的 [didStartUserGesture] 成对出现。

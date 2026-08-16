@@ -3,36 +3,35 @@ title: DecoratedSliver
 slug: DecoratedSliver-class
 ---
 
-A sliver widget that paints a [Decoration] either before or after its child paints.
+一个在其子组件绘制之前或之后绘制 [Decoration] 的 sliver 组件。
 
-Unlike [DecoratedBox], this widget expects its child to be a sliver, and must be placed in a widget that expects a sliver.
+与 [DecoratedBox] 不同，该组件要求其子组件是一个 sliver，并且必须放置在需要 sliver 的组件中。
 
-If the child sliver has infinite [SliverGeometry.scrollExtent], then we only draw the decoration down to the bottom [SliverGeometry.cacheExtent], and it is necessary to ensure that the bottom border does not creep above the top of the bottom cache. This can happen if the bottom has a border radius larger than the extent of the cache area.
+如果子 sliver 的 [SliverGeometry.scrollExtent] 是无限的，那么装饰只会绘制到底部 [SliverGeometry.cacheExtent] 处，此时需要确保底部边框不会蔓延到底部缓存区域的顶部之上。如果底部的圆角半径大于缓存区域的范围，就可能出现这种情况。
 
-Commonly used with [BoxDecoration].
-
+常与 [BoxDecoration] 搭配使用。
 
 {@tool dartpad}
-This sample shows a radial gradient that draws a moon on a night sky:
+这个示例展示了一个在夜空中绘制月亮的径向渐变：
 
 ** See code in examples/api/lib/widgets/sliver/decorated_sliver.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This example demonstrates how the [CustomScrollView.clipBehavior] impacts a decorated sliver's appearance.
+这个示例演示了 [CustomScrollView.clipBehavior] 如何影响一个带装饰的 sliver 的外观。
 
-The [Switch] determines whether clipping is enabled, and the [Slider] adjusts the height of window.
+[Switch] 决定是否启用裁剪，[Slider] 用于调整窗口的高度。
 
 ** See code in examples/api/lib/widgets/sliver/decorated_sliver.1.dart **
 {@end-tool}
 
-This widget does not apply any additional clipping to its [child]. To clip a child based on the [Decoration]'s shape, consider using a [ClipPath] widget.
+该组件不会对其 [child] 应用任何额外的裁剪。要根据 [Decoration] 的形状裁剪子组件，可以考虑使用 [ClipPath] 组件。
 
-See also:
+另请参阅：
 
-- [DecoratedBox], the version of this class that works with RenderBox widgets.
-- [Decoration], which you can extend to provide other effects with [DecoratedSliver].
-- [CustomPaint], another way to draw custom effects from the widget layer.
+- [DecoratedBox]，该类适用于 RenderBox 组件的对应版本。
+- [Decoration]，你可以继承它来为 [DecoratedSliver] 提供其他效果。
+- [CustomPaint]，另一种从组件层绘制自定义效果的方式。
 
 ## 构造函数
 
@@ -47,17 +46,18 @@ const DecoratedSliver({
 })
 ```
 
-Creates a widget that paints a [Decoration].
+创建一个绘制 [Decoration] 的组件。
 
-By default the decoration paints behind the child.
+默认情况下，decoration 绘制在子组件后方。
 
 ## 实例属性
 
 ### decoration
-What decoration to paint.
 
-Commonly a [BoxDecoration].
+要绘制的 decoration。
+
+通常为 [BoxDecoration]。
 
 ### position
-Whether to paint the box decoration behind or in front of the child.
 
+box decoration 应绘制在子组件的后方还是前方。

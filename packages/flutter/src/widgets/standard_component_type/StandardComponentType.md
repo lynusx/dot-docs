@@ -3,42 +3,46 @@ title: StandardComponentType
 slug: StandardComponentType-enum
 ---
 
-An enum identifying standard UI components.
+用于标识标准 UI 组件的枚举。
 
-This enum is used to attach a key to a widget identifying it as a standard UI component for testing and discovery purposes.
+此枚举用于为组件附加一个 key，将其标识为标准 UI 组件，以便进行测试和发现。
 
-It is used by the testing infrastructure (e.g. the `find` object in the Flutter test framework) to positively identify and/or activate specific widgets as representing standard UI components, since many of these components vary slightly in the icons or tooltips that they use, and making an effective test matcher for them is fragile and error prone.
+测试基础设施（例如 Flutter 测试框架中的 `find` 对象）使用它来准确识别和／或激活代表标准 UI 组件的特定组件，因为其中许多组件在使用的图标或工具提示上略有差异，为它们编写有效的测试匹配器既脆弱又容易出错。
 
-The keys don't have any effect on the functioning of the UI elements, they are just a means of identifying them. A widget won't be treated specially if it has this key, other than to be found by the testing infrastructure. If tests are not searching for them, then adding them to a widget serves no purpose.
+这些 key 对 UI 元素的功能没有任何影响，仅仅是一种标识手段。除了能被测试基础设施找到之外，带有此 key 的组件不会被特殊对待。如果测试不会去查找它们，那么为组件添加这些 key 就没有任何意义。
 
-Any widget with the [key] from a value here applied to it will be considered to be that type of standard UI component in tests.
+任何应用了此处某个值对应 [key] 的组件，在测试中都会被视为该类型的标准 UI 组件。
 
-Types included here are generally only those for which it can be difficult or fragile to create a reliable test matcher for. It is not (nor should it become) an exhaustive list of standard UI components.
+这里收录的类型通常仅限于那些难以或很难为其创建可靠测试匹配器的组件。它不是（也不应该成为）标准 UI 组件的详尽列表。
 
-See also:
+另请参阅：
 
-- [CommonFinders.backButton], which in tests is used as `find.backButton()`.
-- [CommonFinders.closeButton], which in tests is used as `find.closeButton()`.
+- [CommonFinders.backButton]，在测试中以 `find.backButton()` 的形式使用。
+- [CommonFinders.closeButton]，在测试中以 `find.closeButton()` 的形式使用。
 
 ## 枚举值
 
 ### backButton
-Indicates the associated widget is a standard back button, typically used to navigate back to the previous screen.
+
+表示关联的组件是一个标准返回按钮，通常用于导航回上一个界面。
 
 ### closeButton
-Indicates the associated widget is a close button, typically used to dismiss a dialog or modal sheet.
+
+表示关联的组件是一个关闭按钮，通常用于关闭对话框或模态表单。
 
 ### moreButton
-Indicates the associated widget is a "more" button, typically used to display a menu of additional options.
+
+表示关联的组件是一个“更多”按钮，通常用于显示附加选项菜单。
 
 ### drawerButton
-Indicates the associated widget is a drawer button, typically used to open a drawer.
+
+表示关联的组件是一个抽屉按钮，通常用于打开抽屉。
 
 ## 实例属性
 
 ### key
-no setter
-Returns a [ValueKey] for this [StandardComponentType].
 
-Attach this key to a widget to indicate it is a standard UI component.
+无 setter
+返回该 [StandardComponentType] 对应的 [ValueKey]。
 
+将此 key 附加到组件上，以表明它是一个标准 UI 组件。

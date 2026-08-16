@@ -9,18 +9,17 @@ typedef LocaleResolutionCallback =
 ```
 
 {@template flutter.widgets.LocaleResolutionCallback}
-The signature of [WidgetsApp.localeResolutionCallback].
+[WidgetsApp.localeResolutionCallback] 的函数签名。
 
-It is recommended to provide a [LocaleListResolutionCallback] instead of a [LocaleResolutionCallback] when possible, as [LocaleResolutionCallback] only receives a subset of the information provided in [LocaleListResolutionCallback].
+建议尽可能提供 [LocaleListResolutionCallback] 而非 [LocaleResolutionCallback]，因为 [LocaleResolutionCallback] 只能接收到 [LocaleListResolutionCallback] 所提供信息的一个子集。
 
-A [LocaleResolutionCallback] is responsible for computing the locale of the app's [Localizations] object when the app starts and when user changes the default locale for the device after [LocaleListResolutionCallback] fails or is not provided.
+[LocaleResolutionCallback] 负责在应用启动时，以及在 [LocaleListResolutionCallback] 失败或未提供之后用户更改设备默认语言区域时，计算应用 [Localizations] 对象的语言区域。
 
-This callback is also used if the app is created with a specific locale using the [WidgetsApp.new] `locale` parameter.
+如果应用是通过 [WidgetsApp.new] 的 `locale` 参数以指定语言区域创建的，也会使用该回调。
 
-The [locale] is either the value of [WidgetsApp.locale], or the device's default locale when the app started, or the device locale the user selected after the app was started. The default locale is the first locale in the list of preferred locales. If [locale] is null, then Flutter has not yet received the locale information from the platform. The [supportedLocales] parameter is just the value of [WidgetsApp.supportedLocales].
+[locale] 的值可以是 [WidgetsApp.locale] 的值、应用启动时设备的默认语言区域，或应用启动后用户选择的设备语言区域。默认语言区域是首选语言区域列表中的第一个。如果 [locale] 为 null，则说明 Flutter 尚未从平台接收到语言区域信息。[supportedLocales] 参数就是 [WidgetsApp.supportedLocales] 的值。
 
-See also:
+另请参阅：
 
-- [LocaleListResolutionCallback], which takes a list of preferred locales (instead of one locale). Resolutions by [LocaleListResolutionCallback] take precedence over [LocaleResolutionCallback].
-{@endtemplate}
-
+- [LocaleListResolutionCallback]，接受一个首选语言区域列表（而非单个语言区域）。[LocaleListResolutionCallback] 的解析结果优先于 [LocaleResolutionCallback]。
+  {@endtemplate}

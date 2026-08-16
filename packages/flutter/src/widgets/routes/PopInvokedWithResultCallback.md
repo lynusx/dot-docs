@@ -7,9 +7,8 @@ slug: PopInvokedWithResultCallback-typedef
 typedef PopInvokedWithResultCallback<T> = void Function(bool didPop, T? result)
 ```
 
-A callback type for informing that a navigation pop has been invoked, whether or not it was handled successfully.
+一种回调类型,用于告知已发起了一次导航弹出（pop）操作,无论该操作是否成功处理。
 
-Accepts a didPop boolean indicating whether or not back navigation succeeded.
+接受一个 didPop 布尔值,表示返回导航是否成功。
 
-The `result` contains the pop result.
-
+`result` 包含弹出操作的结果。

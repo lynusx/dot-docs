@@ -3,21 +3,21 @@ title: StreamBuilder
 slug: StreamBuilder-class
 ---
 
-Widget that builds itself based on the latest snapshot of interaction with a [Stream].
+根据与某个 [Stream] 交互的最新快照来构建自身的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=MkKEWHfy99Y}
 
-## Managing the stream
+## 管理 stream
 
-The [stream] must have been obtained earlier, e.g. during [State.initState], [State.didUpdateWidget], or [State.didChangeDependencies]. It must not be created during the [State.build] or [StatelessWidget.build] method call when constructing the [StreamBuilder]. If the [stream] is created at the same time as the [StreamBuilder], then every time the [StreamBuilder]'s parent is rebuilt, the asynchronous task will be restarted.
+[stream] 必须在此前的某个时刻获取，例如在 [State.initState]、[State.didUpdateWidget] 或 [State.didChangeDependencies] 期间。在构造 [StreamBuilder] 时，不得在 [State.build] 或 [StatelessWidget.build] 方法调用期间创建它。如果 [stream] 与 [StreamBuilder] 同时创建，那么每次 [StreamBuilder] 的父级重建时，该异步任务都会被重新启动。
 
-A general guideline is to assume that every `build` method could get called every frame, and to treat omitted calls as an optimization.
+一般准则是：假设每个 `build` 方法都可能在每一帧被调用，并把被省略的调用视为一种优化。
 
-## Timing
+## 时序
 
-Widget rebuilding is scheduled by each interaction, using [State.setState], but is otherwise decoupled from the timing of the stream. The [builder] is called at the discretion of the Flutter pipeline, and will thus receive a timing-dependent sub-sequence of the snapshots that represent the interaction with the stream.
+组件重建由每次交互触发（通过 [State.setState] 调度），但在其他方面与 stream 的时序是解耦的。[builder] 何时被调用由 Flutter 管线决定，因此它收到的快照序列只是与该 stream 交互过程中、依赖具体时序的一个子序列。
 
-As an example, when interacting with a stream producing the integers 0 through 9, the [builder] may be called with any ordered sub-sequence of the following snapshots that includes the last one (the one with ConnectionState.done):
+例如，当与一个产生整数 0 到 9 的 stream 交互时，[builder] 可能会被调用并收到以下快照的任意一个有序子序列，只要该子序列包含最后一个快照（即 ConnectionState.done 那个）：
 
 - `AsyncSnapshot<int>.withData(ConnectionState.waiting, null)`
 - `AsyncSnapshot<int>.withData(ConnectionState.active, 0)`
@@ -26,33 +26,33 @@ As an example, when interacting with a stream producing the integers 0 through 9
 - `AsyncSnapshot<int>.withData(ConnectionState.active, 9)`
 - `AsyncSnapshot<int>.withData(ConnectionState.done, 9)`
 
-The actual sequence of invocations of the [builder] depends on the relative timing of events produced by the stream and the build rate of the Flutter pipeline.
+[builder] 的实际调用序列取决于该 stream 产生事件的时机与 Flutter 管线构建节奏之间的相对关系。
 
-Changing the [StreamBuilder] configuration to another stream during event generation introduces snapshot pairs of the form:
+在事件生成期间将 [StreamBuilder] 的配置改为另一个 stream，会引入如下形式的快照对：
 
 - `AsyncSnapshot<int>.withData(ConnectionState.none, 5)`
 - `AsyncSnapshot<int>.withData(ConnectionState.waiting, 5)`
 
-The latter will be produced only when the new stream is non-null, and the former only when the old stream is non-null.
+只有当新 stream 非 null 时才会产生后者，只有当旧 stream 非 null 时才会产生前者。
 
-The stream may produce errors, resulting in snapshots of the form:
+该 stream 可能产生错误，从而得到如下形式的快照：
 
 - `AsyncSnapshot<int>.withError(ConnectionState.active, 'some error', someStackTrace)`
 
-The data and error fields of snapshots produced are only changed when the state is `ConnectionState.active`.
+产生的快照中的 data 和 error 字段，只有在状态为 `ConnectionState.active` 时才会改变。
 
-The initial snapshot data can be controlled by specifying [initialData]. This should be used to ensure that the first frame has the expected value, as the builder will always be called before the stream listener has a chance to be processed.
+可以通过指定 [initialData] 来控制初始快照的数据。应使用该方式来确保第一帧就带有预期的值，因为该 builder 总是会在 stream 监听器有机会被处理之前被调用。
 
 {@tool dartpad}
-This sample shows a [StreamBuilder] that listens to a Stream that emits bids for an auction. Every time the StreamBuilder receives a bid from the Stream, it will display the price of the bid below an icon. If the Stream emits an error, the error is displayed below an error icon. When the Stream finishes emitting bids, the final price is displayed.
+本示例展示一个 [StreamBuilder]，它监听一个不断发出拍卖出价的 Stream。每当 StreamBuilder 从该 Stream 收到一个出价，就会在图标下方显示该出价的价格。如果该 Stream 发出错误，则会在错误图标下方显示该错误。当该 Stream 结束发出出价时，会显示最终价格。
 
 ** See code in examples/api/lib/widgets/async/stream_builder.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ValueListenableBuilder], which wraps a [ValueListenable] instead of a [Stream].
-- [StreamBuilderBase], which supports widget building based on a computation that spans all interactions made with the stream.
+- [ValueListenableBuilder]，包裹的是 [ValueListenable] 而非 [Stream]。
+- [StreamBuilderBase]，支持基于横跨该 stream 全部交互过程的计算来构建组件。
 
 ## 构造函数
 
@@ -67,19 +67,20 @@ const StreamBuilder({
 })
 ```
 
-Creates a new [StreamBuilder] that builds itself based on the latest snapshot of interaction with the specified [stream] and whose build strategy is given by [builder].
+创建一个新的 [StreamBuilder]，它根据与指定 [stream] 交互的最新快照来构建自身，构建策略由 [builder] 给出。
 
-The [initialData] is used to create the initial snapshot.
+[initialData] 用于创建初始快照。
 
 ## 实例属性
 
 ### builder
-The build strategy currently used by this builder.
 
-This builder must only return a widget and should not have any side effects as it may be called multiple times.
+该 builder 当前使用的构建策略。
+
+该 builder 必须只返回一个组件，且不应有任何副作用，因为它可能会被多次调用。
 
 ### initialData
-The data that will be used to create the initial snapshot.
 
-Providing this value (presumably obtained synchronously somehow when the [Stream] was created) ensures that the first frame will show useful data. Otherwise, the first frame will be built with the value null, regardless of whether a value is available on the stream: since streams are asynchronous, no events from the stream can be obtained before the initial build.
+用于创建初始快照的数据。
 
+提供该值（通常是在创建 [Stream] 时以某种同步方式获取的）可确保第一帧就能显示有用的数据。否则，无论该 stream 上是否已有可用的值，第一帧都会以 null 值构建：因为 stream 是异步的，在初始构建之前无法获取到来自该 stream 的任何事件。

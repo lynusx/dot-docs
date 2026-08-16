@@ -3,15 +3,15 @@ title: ListWheelScrollView
 slug: ListWheelScrollView-class
 ---
 
-A box in which children on a wheel can be scrolled.
+一个可以让子项以转轮方式滚动的容器。
 
-This widget is similar to a [ListView] but with the restriction that all children must be the same size along the scrolling axis.
+该组件类似于 [ListView]，但有一个限制：所有子项在滚动轴方向上的尺寸必须相同。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=dUhmWAz4C7Y}
 
-When the list is at the zero scroll offset, the first child is aligned with the middle of the viewport. When the list is at the final scroll offset, the last child is aligned with the middle of the viewport.
+当列表处于零滚动偏移量时，第一个子项与视口中央对齐。当列表处于最终滚动偏移量时，最后一个子项与视口中央对齐。
 
-The children are rendered as if rotating on a wheel instead of scrolling on a plane.
+这些子项的渲染效果就像是在转轮上转动，而不是在平面上滚动。
 
 ## 构造函数
 
@@ -43,7 +43,7 @@ ListWheelScrollView({
 })
 ```
 
-Constructs a list in which children are scrolled a wheel. Its children are passed to a delegate and lazily built during layout.
+构造一个子项以转轮方式滚动的列表。其子项会被传递给委托，并在布局期间惰性构建。
 
 ### useDelegate
 
@@ -73,90 +73,108 @@ const ListWheelScrollView.useDelegate({
 })
 ```
 
-Constructs a list in which children are scrolled a wheel. Its children are managed by a delegate and are lazily built during layout.
+构造一个子项以转轮方式滚动的列表。其子项由委托管理，并在布局期间惰性构建。
 
 ## 实例属性
 
 ### changeReportingBehavior
-The behavior of reporting the selected item index.
 
-This determines when the [onSelectedItemChanged] callback is called. Defaults to [ChangeReportingBehavior.onScrollUpdate].
+上报选中项索引的行为方式。
+
+它决定了 [onSelectedItemChanged] 回调何时被调用。默认为 [ChangeReportingBehavior.onScrollUpdate]。
 
 ### childDelegate
-A delegate that helps lazily instantiating child.
+
+帮助惰性实例化子项的委托。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### controller
-Typically a [FixedExtentScrollController] used to control the current item.
 
-A [FixedExtentScrollController] can be used to read the currently selected/centered child item and can be used to change the current item.
+通常是用于控制当前项的 [FixedExtentScrollController]。
 
-If none is provided, a new [FixedExtentScrollController] is implicitly created.
+[FixedExtentScrollController] 可用于读取当前选中/居中的子项，也可用于更改当前项。
 
-If a [ScrollController] is used instead of [FixedExtentScrollController], [ScrollNotification.metrics] will no longer provide [FixedExtentMetrics] to indicate the current item index and [onSelectedItemChanged] will not work.
+如果未提供，则会隐式创建一个新的 [FixedExtentScrollController]。
 
-To read the current selected item only when the value changes, use [onSelectedItemChanged].
+如果使用 [ScrollController] 而不是 [FixedExtentScrollController]，则 [ScrollNotification.metrics] 将不再提供 [FixedExtentMetrics] 来表示当前项索引，[onSelectedItemChanged] 也将无法工作。
+
+如果只想在值发生变化时读取当前选中项，请使用 [onSelectedItemChanged]。
 
 ### diameterRatio
+
 {@macro flutter.rendering.RenderListWheelViewport.diameterRatio}
 
 ### dragStartBehavior
+
 {@macro flutter.widgets.scrollable.dragStartBehavior}
 
 ### hitTestBehavior
+
 {@macro flutter.widgets.scrollable.hitTestBehavior}
 
-Defaults to [HitTestBehavior.opaque].
+默认为 [HitTestBehavior.opaque]。
 
 ### itemExtent
-Size of each child in the main axis.
 
-Must be positive.
+每个子项在主轴方向上的大小。
+
+必须为正数。
 
 ### magnification
+
 {@macro flutter.rendering.RenderListWheelViewport.magnification}
 
 ### offAxisFraction
+
 {@macro flutter.rendering.RenderListWheelViewport.offAxisFraction}
 
 ### onSelectedItemChanged
-On optional listener that's called when the centered item changes.
+
+一个可选的监听器，在居中项发生变化时被调用。
 
 ### overAndUnderCenterOpacity
+
 {@macro flutter.rendering.RenderListWheelViewport.overAndUnderCenterOpacity}
 
 ### perspective
+
 {@macro flutter.rendering.RenderListWheelViewport.perspective}
 
 ### physics
-How the scroll view should respond to user input.
 
-For example, determines how the scroll view continues to animate after the user stops dragging the scroll view.
+滚动视图应如何响应用户输入。
 
-If an explicit [ScrollBehavior] is provided to [scrollBehavior], the [ScrollPhysics] provided by that behavior will take precedence after [physics].
+例如，它决定了用户停止拖动滚动视图后，该视图会以何种方式继续动画。
 
-Defaults to matching platform conventions.
+如果为 [scrollBehavior] 提供了显式的 [ScrollBehavior]，该行为所提供的 [ScrollPhysics] 将优先于 [physics] 生效。
+
+默认与平台惯例保持一致。
 
 ### renderChildrenOutsideViewport
+
 {@macro flutter.rendering.RenderListWheelViewport.renderChildrenOutsideViewport}
 
 ### restorationId
+
 {@macro flutter.widgets.scrollable.restorationId}
 
 ### scrollBehavior
+
 {@macro flutter.widgets.scrollable.scrollBehavior}
 
-The [ScrollBehavior] of the inherited [ScrollConfiguration] will be modified by default to not apply a [Scrollbar].
+默认情况下，继承的 [ScrollConfiguration] 所对应的 [ScrollBehavior] 会被修改为不应用 [Scrollbar]。
 
 ### squeeze
+
 {@macro flutter.rendering.RenderListWheelViewport.squeeze}
 
-Defaults to 1.
+默认为 1。
 
 ### useMagnifier
-{@macro flutter.rendering.RenderListWheelViewport.useMagnifier}
 
+{@macro flutter.rendering.RenderListWheelViewport.useMagnifier}

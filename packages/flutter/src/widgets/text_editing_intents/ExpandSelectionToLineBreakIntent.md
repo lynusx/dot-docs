@@ -3,15 +3,15 @@ title: ExpandSelectionToLineBreakIntent
 slug: ExpandSelectionToLineBreakIntent-class
 ---
 
-Expands the current selection to the closest line break in the direction given by [forward].
+将当前选区扩展到由 [forward] 指定方向上最近的换行处。
 
-Either the base or extent can move, whichever is closer to the line break. The selection will never shrink.
+base 和 extent 中距离换行处更近的那一个会被移动。选区永远不会缩小。
 
-This behavior is common on MacOS.
+这一行为在 MacOS 上很常见。
 
-See also:
+另请参阅：
 
-[ExtendSelectionToLineBreakIntent], which is similar but always moves the extent.
+[ExtendSelectionToLineBreakIntent]，与此类似，但总是移动 extent。
 
 ## 构造函数
 
@@ -21,5 +21,4 @@ See also:
 const ExpandSelectionToLineBreakIntent({required bool forward})
 ```
 
-Creates an [ExpandSelectionToLineBreakIntent].
-
+创建一个 [ExpandSelectionToLineBreakIntent]。

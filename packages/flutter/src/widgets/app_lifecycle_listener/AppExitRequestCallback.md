@@ -7,5 +7,4 @@ slug: AppExitRequestCallback-typedef
 typedef AppExitRequestCallback = Future<AppExitResponse> Function()
 ```
 
-A callback type that is used by [AppLifecycleListener.onExitRequested] to ask the application if it wants to cancel application termination or not.
-
+[AppLifecycleListener.onExitRequested] 所使用的回调类型，用于询问应用是否希望取消应用终止。

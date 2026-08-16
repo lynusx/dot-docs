@@ -3,13 +3,13 @@ title: TooltipPositionContext
 slug: TooltipPositionContext-class
 ---
 
-Contextual information for positioning a tooltip.
+用于定位提示框的上下文信息。
 
-This immutable data class contains all the necessary information for computing the position of a tooltip relative to its target widget.
+这个不可变的数据类包含了计算提示框相对于目标组件位置所需的全部信息。
 
-See also:
+另请参阅：
 
-- [TooltipPositionDelegate], which uses this context to compute tooltip positions.
+- [TooltipPositionDelegate]，它使用此上下文来计算提示框的位置。
 
 ## 构造函数
 
@@ -26,25 +26,30 @@ const TooltipPositionContext({
 })
 ```
 
-Creates a tooltip position context.
+创建一个提示框位置上下文。
 
 ## 实例属性
 
 ### overlaySize
-The size of the overlay within which the tooltip is displayed.
+
+显示提示框所在的 overlay 的尺寸。
 
 ### preferBelow
-Whether the tooltip prefers to be positioned below the target.
+
+提示框是否倾向于定位在目标下方。
 
 ### target
-The center point of the target widget in the global coordinate system.
+
+目标组件在全局坐标系中的中心点。
 
 ### targetSize
-The size of the target widget that triggers the tooltip.
+
+触发提示框的目标组件的尺寸。
 
 ### tooltipSize
-The size of the tooltip itself.
+
+提示框自身的尺寸。
 
 ### verticalOffset
-The configured vertical offset.
 
+所配置的垂直偏移量。

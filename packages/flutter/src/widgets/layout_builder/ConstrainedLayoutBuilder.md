@@ -3,19 +3,19 @@ title: ConstrainedLayoutBuilder
 slug: ConstrainedLayoutBuilder-class
 ---
 
-A specialized [AbstractLayoutBuilder] whose widget subtree depends on the incoming [ConstraintType] that will be imposed on the widget.
+一个特化的 [AbstractLayoutBuilder]，其组件子树依赖于将施加给该组件的传入 [ConstraintType]。
 
 {@template flutter.widgets.ConstrainedLayoutBuilder}
-The [builder] function is called in the following situations:
+[builder] 函数会在以下情况下被调用：
 
-- The first time the widget is laid out.
-- When the parent widget passes different layout constraints.
-- When the parent widget updates this widget and [updateShouldRebuild] returns `true`.
-- When the dependencies that the [builder] function subscribes to change.
+- 该组件首次进行布局时。
+- 父组件传入不同的布局约束时。
+- 父组件更新该组件，且 [updateShouldRebuild] 返回 `true` 时。
+- [builder] 函数所订阅的依赖项发生变化时。
 
-The [builder] function is _not_ called during layout if the parent passes the same constraints repeatedly.
+如果父组件重复传入相同的约束，则在布局阶段**不会**调用 [builder] 函数。
 
-In the event that an ancestor skips the layout of this subtree so the constraints become outdated, the `builder` rebuilds with the last known constraints.
+如果某个祖先节点跳过了该子树的布局，导致约束过期，`builder` 会使用最后已知的约束进行重建。
 {@endtemplate}
 
 ## 构造函数
@@ -30,5 +30,4 @@ const ConstrainedLayoutBuilder({
 })
 ```
 
-Creates a widget that defers its building until layout.
-
+创建一个将构建过程推迟到布局阶段的组件。

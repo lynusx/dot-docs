@@ -3,14 +3,14 @@ title: WidgetStateBorderSide
 slug: WidgetStateBorderSide-class
 ---
 
-Defines a [BorderSide] whose value depends on a set of [WidgetState]s which represent the interactive state of a component.
+定义一个 [BorderSide]，其值取决于一组表示组件交互状态的 [WidgetState]。
 
-This class enables existing widget implementations with [BorderSide] properties to be extended to also effectively support `WidgetStateProperty<BorderSide>` property values. It should only be used for parameters that document support for [WidgetStateBorderSide] objects.
+该类使得已有的、带有 [BorderSide] 属性的组件实现能够扩展为同时有效支持 `WidgetStateProperty<BorderSide>` 属性值。仅应在文档中明确支持 [WidgetStateBorderSide] 对象的参数上使用它。
 
-A [WidgetStateBorderSide] can be created in one of the following ways: 1. Create a subclass of [WidgetStateBorderSide] and implement the abstract `resolve` method. 2. Use [WidgetStateBorderSide.resolveWith] and pass in a callback that will be used to resolve the color in the given states. 3. Use [WidgetStateBorderSide.fromMap] to assign a value using a [WidgetStateMap].
+创建 [WidgetStateBorderSide] 有以下几种方式：1. 创建 [WidgetStateBorderSide] 的子类并实现抽象方法 `resolve`。2. 使用 [WidgetStateBorderSide.resolveWith]，传入一个回调函数，用于在给定状态下解析颜色。3. 使用 [WidgetStateBorderSide.fromMap]，通过 [WidgetStateMap] 来赋值。
 
 {@tool dartpad}
-This example defines a [WidgetStateBorderSide] which resolves to different border colors depending on how the user interacts with it.
+本示例定义了一个 [WidgetStateBorderSide]，它会根据用户与其交互的方式解析出不同的边框颜色。
 
 ** See code in examples/api/lib/widgets/widget_state/widget_state_border_side.0.dart **
 {@end-tool}
@@ -23,7 +23,7 @@ This example defines a [WidgetStateBorderSide] which resolves to different borde
 const WidgetStateBorderSide()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。该构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ### fromMap
 
@@ -31,19 +31,19 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const WidgetStateBorderSide.fromMap(WidgetStateMap<BorderSide?> map)
 ```
 
-Creates a [WidgetStateBorderSide] from a [WidgetStateMap].
+通过 [WidgetStateMap] 创建一个 [WidgetStateBorderSide]。
 
 {@macro flutter.widgets.WidgetStateProperty.fromMap}
-It should only be used with widgets that document support for [WidgetStateBorderSide] objects (throws an error if used as a regular [BorderSide].)
+仅应在文档中明确支持 [WidgetStateBorderSide] 对象的组件上使用（若将其作为普通 [BorderSide] 使用则会抛出错误）。
 
-Example:
+示例：
 
 ```dart
 const Chip(
   label: Text('Transceiver'),
   side: WidgetStateBorderSide.fromMap(<WidgetStatesConstraint, BorderSide?>{
     WidgetState.selected: BorderSide(color: Colors.red),
-    // returns null if not selected, deferring to default theme/widget value.
+    // 未选中时返回 null，交由主题/组件的默认值处理。
   }),
 ),
 ```
@@ -58,11 +58,11 @@ const WidgetStateBorderSide.resolveWith(
 )
 ```
 
-Creates a [WidgetStateBorderSide] from a [WidgetPropertyResolver<BorderSide?>] callback function.
+通过 [WidgetPropertyResolver<BorderSide?>] 回调函数创建一个 [WidgetStateBorderSide]。
 
-If used as a regular [BorderSide], its behavior matches an empty `BorderSide()` constructor.
+若将其作为普通 [BorderSide] 使用，其行为与空的 `BorderSide()` 构造函数一致。
 
-Usage:
+用法：
 
 ```dart
 ChipTheme(
@@ -71,7 +71,7 @@ ChipTheme(
       if (states.contains(WidgetState.selected)) {
         return const BorderSide(color: Colors.red);
       }
-      return null;  // Defer to default value on the theme or widget.
+      return null;  // 交由主题或组件的默认值处理。
     }),
   ),
   child: const Chip(
@@ -80,7 +80,7 @@ ChipTheme(
 ),
 ```
 
-Alternatively:
+或者：
 
 ```dart
 Chip(
@@ -89,7 +89,7 @@ Chip(
     if (states.contains(WidgetState.selected)) {
       return const BorderSide(color: Colors.red);
     }
-    return null;  // Defer to default value on the theme or widget.
+    return null;  // 交由主题或组件的默认值处理。
   }),
 ),
 ```
@@ -106,7 +106,7 @@ WidgetStateProperty<BorderSide?>? lerp(
 )
 ```
 
-Linearly interpolate between two [WidgetStateProperty]s of [BorderSide].
+在两个 [BorderSide] 类型的 [WidgetStateProperty] 之间进行线性插值。
 
 ## 实例方法
 
@@ -117,5 +117,4 @@ BorderSide? resolve(Set<WidgetState> states)
 ```
 
 override
-Returns a [BorderSide] that's to be used when a Widget is in the specified state. Return null to defer to the default value of the widget or theme.
-
+返回组件处于指定状态时应使用的 [BorderSide]。返回 null 表示交由组件或主题的默认值处理。

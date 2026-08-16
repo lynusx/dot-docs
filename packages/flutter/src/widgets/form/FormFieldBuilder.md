@@ -7,7 +7,6 @@ slug: FormFieldBuilder-typedef
 typedef FormFieldBuilder<T> = Widget Function(FormFieldState<T> field)
 ```
 
-Signature for building the widget representing the form field.
+用于构建表示该表单字段的组件的函数签名。
 
-Used by [FormField.builder].
-
+由 [FormField.builder] 使用。

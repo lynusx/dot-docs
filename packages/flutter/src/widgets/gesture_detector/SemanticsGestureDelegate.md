@@ -3,9 +3,9 @@ title: SemanticsGestureDelegate
 slug: SemanticsGestureDelegate-class
 ---
 
-A base class that describes what semantics notations a [RawGestureDetector] should add to the render object [RenderSemanticsGestureHandler].
+描述 [RawGestureDetector] 应向渲染对象 [RenderSemanticsGestureHandler] 添加哪些语义标注的基类。
 
-It is used to allow custom [GestureDetector]s to add semantics notations.
+它用于让自定义 [GestureDetector] 也能添加语义标注。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ It is used to allow custom [GestureDetector]s to add semantics notations.
 const SemanticsGestureDelegate()
 ```
 
-Create a delegate of gesture semantics.
+创建一个手势语义委托。
 
 ## 实例方法
 
@@ -25,7 +25,6 @@ Create a delegate of gesture semantics.
 void assignSemantics(RenderSemanticsGestureHandler renderObject)
 ```
 
-Assigns semantics notations to the [RenderSemanticsGestureHandler] render object of the gesture detector.
+将语义标注赋给该手势检测器的 [RenderSemanticsGestureHandler] 渲染对象。
 
-This method is called when the widget is created, updated, or during [RawGestureDetectorState.replaceGestureRecognizers].
-
+该方法会在组件被创建、更新时调用，也会在 [RawGestureDetectorState.replaceGestureRecognizers] 期间调用。

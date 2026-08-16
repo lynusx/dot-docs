@@ -11,12 +11,11 @@ Offset pointerDragAnchorStrategy(
 )
 ```
 
-Display the feedback anchored at the position of the touch that started the drag.
+将反馈组件锚定在发起拖动的触点位置显示。
 
-If feedback is identical to the child, then this means the top left of the feedback will be under the finger when the drag starts. This will likely not exactly overlap the original child, e.g. if the child is big and the touch was not centered. This mode is useful when the feedback is transformed so as to move the feedback to the left by half its width, and up by half its width plus the height of the finger, since then it appears as if putting the finger down makes the touch feedback appear above the finger. (It feels weird for it to appear offset from the original child if it's anchored to the child and not the finger.)
+如果 feedback 与 child 相同，这意味着拖动开始时反馈组件的左上角会位于手指下方。这通常不会与原始子组件完全重合，比如当子组件较大且触点不在其中心时。当反馈组件经过变换——向左移动其宽度的一半，并向上移动其宽度一半加上手指高度的距离——时，这种模式会很有用，因为这样一来，手指按下时看起来就像触摸反馈出现在手指上方一样。（如果反馈组件锚定在子组件而非手指上，却又相对原始子组件出现偏移，那看起来会很奇怪。）
 
-See also:
+另请参阅：
 
-- [DragAnchorStrategy], the typedef that this function implements.
-- [Draggable.dragAnchorStrategy], for which this is a built-in value.
-
+- [DragAnchorStrategy]，此函数所实现的 typedef。
+- [Draggable.dragAnchorStrategy]，这是它的一个内置取值。

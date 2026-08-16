@@ -3,9 +3,9 @@ title: RenderTreeRootElement
 slug: RenderTreeRootElement-class
 ---
 
-A [RenderObjectElement] used to manage the root of a render tree.
+用于管理渲染树根节点的 [RenderObjectElement]。
 
-Unlike any other render object element this element does not attempt to attach its [renderObject] to the closest ancestor [RenderObjectElement]. Instead, subclasses must override [attachRenderObject] and [detachRenderObject] to attach/detach the [renderObject] to whatever instance manages the render tree (e.g. by assigning it to [PipelineOwner.rootNode]).
+与其他渲染对象元素不同，此元素不会尝试将其 [renderObject] 附加到最近的祖先 [RenderObjectElement]。相反，子类必须重写 [attachRenderObject] 和 [detachRenderObject]，将 [renderObject] 附加到／从任何管理渲染树的实例上分离（例如，通过将其赋值给 [PipelineOwner.rootNode]）。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ Unlike any other render object element this element does not attempt to attach i
 RenderTreeRootElement(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
-
+创建一个以给定组件作为其配置的元素。

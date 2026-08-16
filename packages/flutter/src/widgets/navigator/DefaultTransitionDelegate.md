@@ -3,9 +3,9 @@ title: DefaultTransitionDelegate
 slug: DefaultTransitionDelegate-class
 ---
 
-The default implementation of [TransitionDelegate] that the [Navigator] will use if its [Navigator.transitionDelegate] is not specified.
+[TransitionDelegate] 的默认实现，当 [Navigator] 未指定 [Navigator.transitionDelegate] 时会使用它。
 
-This transition delegate follows two rules. Firstly, all the entering routes are placed on top of the exiting routes if they are at the same location. Secondly, the top most route will always transition with an animated transition. All the other routes below will either be completed with [Route.currentResult] or added without an animated transition.
+该过渡委托遵循两条规则。第一，如果进入的路由与退出的路由处于同一位置，进入的路由都会被放置在退出的路由之上。第二，最顶层的路由总是会以带动画的方式过渡；下方的其他所有路由要么以 [Route.currentResult] 完成，要么不带动画地直接添加。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ This transition delegate follows two rules. Firstly, all the entering routes are
 const DefaultTransitionDelegate()
 ```
 
-Creates a default transition delegate.
-
+创建一个默认的过渡委托。

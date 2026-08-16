@@ -3,12 +3,12 @@ title: DragBoundary
 slug: DragBoundary-class
 ---
 
-Provides a [DragBoundaryDelegate] for its descendants whose bounds are those defined by this widget.
+为其后代提供一个 [DragBoundaryDelegate]，该 delegate 所对应的边界由本组件定义。
 
-[forRectOf] and [forRectMaybeOf] returns a delegate for a drag object of type [Rect].
+[forRectOf] 和 [forRectMaybeOf] 会为类型为 [Rect] 的拖拽对象返回一个 delegate。
 
 {@tool dartpad}
-This example demonstrates dragging a red box, constrained within the bounds of a green box.
+本示例演示了如何将一个红色方块的拖拽范围限制在一个绿色方块的边界之内。
 
 ** See code in examples/api/lib/widgets/gesture_detector/gesture_detector.3.dart **
 {@end-tool}
@@ -21,7 +21,7 @@ This example demonstrates dragging a red box, constrained within the bounds of a
 const DragBoundary({required Widget child, Key? key})
 ```
 
-Creates a widget that provides a boundary to its descendants.
+创建一个为其后代提供边界的组件。
 
 ## 静态方法
 
@@ -36,7 +36,7 @@ DragBoundaryDelegate<Rect>? forRectMaybeOf(
 
 {@macro flutter.widgets.DragBoundary.forRectOf}
 
-returns null if not ancestor is found.
+如果没有找到祖先节点，则返回 null。
 
 ### forRectOf
 
@@ -48,10 +48,9 @@ DragBoundaryDelegate<Rect> forRectOf(
 ```
 
 {@template flutter.widgets.DragBoundary.forRectOf}
-Retrieve the [DragBoundary] from the nearest ancestor to get its [DragBoundaryDelegate] of [Rect].
+从最近的祖先 [DragBoundary] 获取其类型为 [Rect] 的 [DragBoundaryDelegate]。
 
-The [useGlobalPosition] specifies whether to retrieve the [DragBoundaryDelegate] of type [Rect] in global coordinates. If false, the local coordinates of the boundary are used. Defaults to true.
+[useGlobalPosition] 指定是否以全局坐标获取类型为 [Rect] 的 [DragBoundaryDelegate]。如果为 false，则使用该边界的本地坐标。默认值为 true。
 {@endtemplate}
 
-If no [DragBoundary] ancestor is found, the delegate will return a delegate that allows the drag object to move freely.
-
+如果没有找到 [DragBoundary] 祖先，该方法会返回一个允许拖拽对象自由移动的 delegate。

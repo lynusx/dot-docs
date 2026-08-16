@@ -3,5 +3,4 @@ title: debugHighlightDeprecatedWidgets
 slug: debugHighlightDeprecatedWidgets-variable
 ---
 
-Show banners for deprecated widgets.
-
+为已弃用的组件显示横幅提示。

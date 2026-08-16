@@ -11,7 +11,6 @@ slug: WillPopCallback-typedef
 typedef WillPopCallback = Future<bool> Function()
 ```
 
-Signature for a callback that verifies that it's OK to call [Navigator.pop].
+用于验证是否可以调用 [Navigator.pop] 的回调的函数签名。
 
-Used by [Form.onWillPop], [ModalRoute.addScopedWillPopCallback], [ModalRoute.removeScopedWillPopCallback], and [WillPopScope].
-
+由 [Form.onWillPop]、[ModalRoute.addScopedWillPopCallback]、[ModalRoute.removeScopedWillPopCallback] 和 [WillPopScope] 使用。

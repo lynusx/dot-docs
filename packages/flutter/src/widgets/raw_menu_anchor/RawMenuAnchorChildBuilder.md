@@ -12,11 +12,10 @@ typedef RawMenuAnchorChildBuilder =
     )
 ```
 
-Signature for the builder function used by [RawMenuAnchor.builder] to build the widget that the [RawMenuAnchor] surrounds.
+[RawMenuAnchor.builder] 所使用的构建器函数签名，用于构建 [RawMenuAnchor] 所包裹的组件。
 
-The `context` is the context in which the anchor is being built.
+`context` 是构建该锚点所在的构建上下文。
 
-The `controller` is the [MenuController] that can be used to open and close the menu.
+`controller` 是可用于打开和关闭菜单的 [MenuController]。
 
-The `child` is an optional child supplied as the [RawMenuAnchor.child] attribute. The child is intended to be incorporated in the result of the function.
-
+`child` 是通过 [RawMenuAnchor.child] 属性提供的可选子组件，该子组件应被纳入此函数的返回结果中。

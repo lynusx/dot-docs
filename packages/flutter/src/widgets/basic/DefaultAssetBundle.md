@@ -3,15 +3,15 @@ title: DefaultAssetBundle
 slug: DefaultAssetBundle-class
 ---
 
-A widget that determines the default asset bundle for its descendants.
+一个为其后代确定默认资源包（asset bundle）的组件。
 
-For example, used by [Image] to determine which bundle to use for [AssetImage]s if no bundle is specified explicitly.
+例如，[Image] 会用它来确定在没有显式指定资源包时，[AssetImage] 应使用哪个资源包。
 
 {@tool snippet}
 
-This can be used in tests to override what the current asset bundle is, thus allowing specific resources to be injected into the widget under test.
+这可以在测试中用于覆盖当前的资源包，从而将特定资源注入被测试的组件中。
 
-For example, a test could create a test asset bundle like this:
+例如，测试可以像下面这样创建一个测试用的资源包：
 
 ```dart
 class TestAssetBundle extends CachingAssetBundle {
@@ -24,10 +24,11 @@ class TestAssetBundle extends CachingAssetBundle {
   }
 }
 ```
+
 {@end-tool}
 {@tool snippet}
 
-...then wrap the widget under test with a [DefaultAssetBundle] using this bundle implementation:
+……然后用这个资源包实现，通过 [DefaultAssetBundle] 包裹被测试的组件：
 
 ```dart
 // continuing from previous example...
@@ -40,14 +41,15 @@ await tester.pumpWidget(
   ),
 );
 ```
+
 {@end-tool}
 
-Assuming that `TestWidget` uses [DefaultAssetBundle.of] to obtain its [AssetBundle], it will now see the `TestAssetBundle`'s "Hello World!" data when requesting the "resources/test" asset.
+假设 `TestWidget` 使用 [DefaultAssetBundle.of] 来获取其 [AssetBundle]，那么它在请求 "resources/test" 资源时，现在会看到 `TestAssetBundle` 中的 "Hello World!" 数据。
 
-See also:
+另请参阅：
 
-- [AssetBundle], the interface for asset bundles.
-- [rootBundle], the default asset bundle.
+- [AssetBundle]，资源包的接口。
+- [rootBundle]，默认的资源包。
 
 ## 构造函数
 
@@ -61,7 +63,7 @@ const DefaultAssetBundle({
 })
 ```
 
-Creates a widget that determines the default asset bundle for its descendants.
+创建一个为其后代确定默认资源包的组件。
 
 ## 静态方法
 
@@ -71,11 +73,11 @@ Creates a widget that determines the default asset bundle for its descendants.
 AssetBundle of(BuildContext context)
 ```
 
-The bundle from the closest instance of this class that encloses the given context.
+包含给定 context 的最近一个该类实例所提供的资源包。
 
-If there is no [DefaultAssetBundle] ancestor widget in the tree at the given context, then this will return the [rootBundle].
+如果在给定 context 处的组件树中没有 [DefaultAssetBundle] 祖先组件，则返回 [rootBundle]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 AssetBundle bundle = DefaultAssetBundle.of(context);
@@ -84,5 +86,5 @@ AssetBundle bundle = DefaultAssetBundle.of(context);
 ## 实例属性
 
 ### bundle
-The bundle to use as a default.
 
+用作默认值的资源包。

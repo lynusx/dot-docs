@@ -3,14 +3,14 @@ title: OverscrollIndicatorNotification
 slug: OverscrollIndicatorNotification-class
 ---
 
-A notification that either a [GlowingOverscrollIndicator] or a [StretchingOverscrollIndicator] will start showing an overscroll indication.
+一个通知，表示 [GlowingOverscrollIndicator] 或 [StretchingOverscrollIndicator] 即将开始显示过度滚动提示。
 
-To prevent the indicator from showing the indication, call [disallowIndicator] on the notification.
+要阻止该提示显示，可以在该通知上调用 [disallowIndicator]。
 
-See also:
+另请参阅：
 
-- [GlowingOverscrollIndicator], which generates this type of notification by painting an indicator over the child content.
-- [StretchingOverscrollIndicator], which generates this type of notification by applying a stretch transformation to the child content.
+- [GlowingOverscrollIndicator]，它通过在子内容上绘制提示来生成此类通知。
+- [StretchingOverscrollIndicator]，它通过对子内容应用拉伸变换来生成此类通知。
 
 ## 构造函数
 
@@ -20,28 +20,31 @@ See also:
 OverscrollIndicatorNotification({required bool leading})
 ```
 
-Creates a notification that an [GlowingOverscrollIndicator] or a [StretchingOverscrollIndicator] will start showing an overscroll indication.
+创建一个通知，表示 [GlowingOverscrollIndicator] 或 [StretchingOverscrollIndicator] 即将开始显示过度滚动提示。
 
 ## 实例属性
 
 ### accepted
-Whether the current overscroll event will allow for the indicator to be shown.
 
-Calling [disallowIndicator] sets this to false, preventing the over scroll indicator from showing.
+当前的过度滚动事件是否允许该提示显示。
 
-Defaults to true.
+调用 [disallowIndicator] 会将其设为 false，从而阻止过度滚动提示显示。
+
+默认值为 true。
 
 ### leading
-Whether the indication will be shown on the leading edge of the scroll view.
+
+该提示是否会显示在滚动视图的前缘（leading edge）。
 
 ### paintOffset
-Controls at which offset a [GlowingOverscrollIndicator] draws.
 
-A positive offset will move the glow away from its edge, i.e. for a vertical, [leading] indicator, a [paintOffset] of 100.0 will draw the indicator 100.0 pixels from the top of the edge. For a vertical indicator with [leading] set to `false`, a [paintOffset] of 100.0 will draw the indicator 100.0 pixels from the bottom instead.
+控制 [GlowingOverscrollIndicator] 在哪个偏移量处绘制。
 
-A negative [paintOffset] is generally not useful, since the glow will be clipped.
+正的偏移量会使发光远离其所在边缘，也就是说，对于垂直方向、[leading] 为 true 的提示，[paintOffset] 为 100.0 时，会将提示绘制在距离顶部边缘 100.0 像素处。对于 [leading] 设为 `false` 的垂直提示，[paintOffset] 为 100.0 则会将提示绘制在距离底部 100.0 像素处。
 
-This has no effect on a [StretchingOverscrollIndicator].
+负的 [paintOffset] 通常没有意义，因为发光会被裁剪掉。
+
+这对 [StretchingOverscrollIndicator] 没有影响。
 
 ## 实例方法
 
@@ -51,5 +54,4 @@ This has no effect on a [StretchingOverscrollIndicator].
 void disallowIndicator()
 ```
 
-Call this method if the overscroll indicator should be prevented.
-
+如果需要阻止过度滚动提示显示，调用此方法。

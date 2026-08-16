@@ -3,68 +3,69 @@ title: ScrollPosition
 slug: ScrollPosition-class
 ---
 
-Determines which portion of the content is visible in a scroll view.
+决定滚动视图中哪一部分内容可见。
 
-The [pixels] value determines the scroll offset that the scroll view uses to select which part of its content to display. As the user scrolls the viewport, this value changes, which changes the content that is displayed.
+[pixels] 值决定了滚动视图用来选择显示哪部分内容的滚动偏移量。当用户滚动视口时，该值会发生变化，从而改变所显示的内容。
 
-The [ScrollPosition] applies [physics] to scrolling, and stores the [minScrollExtent] and [maxScrollExtent].
+[ScrollPosition] 将 [physics] 应用于滚动，并保存 [minScrollExtent] 和 [maxScrollExtent]。
 
-Scrolling is controlled by the current [activity], which is set by [beginActivity]. [ScrollPosition] itself does not start any activities. Instead, concrete subclasses, such as [ScrollPositionWithSingleContext], typically start activities in response to user input or instructions from a [ScrollController].
+滚动由当前的 [activity] 控制，该值由 [beginActivity] 设置。[ScrollPosition] 自身不会启动任何活动；相反，诸如 [ScrollPositionWithSingleContext] 之类的具体子类通常会响应用户输入或 [ScrollController] 的指令来启动活动。
 
-This object is a [Listenable] that notifies its listeners when [pixels] changes.
+该对象是一个 [Listenable]，当 [pixels] 发生变化时会通知其监听器。
 
 {@template flutter.widgets.scrollPosition.listening}
-### Accessing Scrolling Information
 
-There are several ways to acquire information about scrolling and scrollable widgets, but each provides different types of information about the scrolling activity, the position, and the dimensions of the [Viewport].
+### 获取滚动信息
 
-A [ScrollController] is a [Listenable]. It notifies its listeners whenever any of the attached [ScrollPosition]s notify _their_ listeners, such as when scrolling occurs. This is very similar to using a [NotificationListener] of type [ScrollNotification] to listen to changes in the scroll position, with the difference being that a notification listener will provide information about the scrolling activity. A notification listener can further listen to specific subclasses of [ScrollNotification], like [UserScrollNotification].
+有多种方式可以获取滚动及可滚动组件的相关信息，但每种方式提供的关于滚动活动、位置以及 [Viewport] 尺寸的信息类型各不相同。
+
+[ScrollController] 是一个 [Listenable]。每当任何一个已附加的 [ScrollPosition] 通知*自己的*监听器时（例如发生滚动时），[ScrollController] 就会通知自己的监听器。这与使用 [ScrollNotification] 类型的 [NotificationListener] 来监听滚动位置的变化非常相似，区别在于通知监听器还会提供关于滚动活动的信息。通知监听器还可以进一步监听 [ScrollNotification] 的具体子类，比如 [UserScrollNotification]。
 
 {@tool dartpad}
-This sample shows the difference between using a [ScrollController] or a [NotificationListener] of type [ScrollNotification] to listen to scrolling activities. Toggling the [Radio] button switches between the two. Using a [ScrollNotification] will provide details about the scrolling activity, along with the metrics of the [ScrollPosition], but not the scroll position object itself. By listening with a [ScrollController], the position object is directly accessible. Both of these types of notifications are only triggered by scrolling.
+本示例展示了使用 [ScrollController] 与使用 [ScrollNotification] 类型的 [NotificationListener] 来监听滚动活动之间的区别。切换 [Radio] 按钮可在两者之间切换。使用 [ScrollNotification] 会提供滚动活动的详细信息，以及 [ScrollPosition] 的度量数据，但不会提供滚动位置对象本身；而通过 [ScrollController] 监听，则可以直接访问该位置对象。这两种通知都只会在发生滚动时触发。
 
 ** See code in examples/api/lib/widgets/scroll_position/scroll_controller_notification.0.dart **
 {@end-tool}
 
-[ScrollController] does not notify its listeners when the list of [ScrollPosition]s attached to the scroll controller changes. To listen to the attaching and detaching of scroll positions to the controller, use the [ScrollController.onAttach] and [ScrollController.onDetach] methods. This is also useful for adding a listener to the [ScrollPosition.isScrollingNotifier] when the position is created during the build method of the [Scrollable].
+当附加到该滚动控制器的 [ScrollPosition] 列表发生变化时，[ScrollController] 不会通知其监听器。若要监听滚动位置附加到、或从该控制器分离的事件，请使用 [ScrollController.onAttach] 和 [ScrollController.onDetach] 方法。当滚动位置是在 [Scrollable] 的 build 方法中创建时，这也有助于为 [ScrollPosition.isScrollingNotifier] 添加监听器。
 
-At the time that a scroll position is attached, the [ScrollMetrics], such as the [ScrollMetrics.maxScrollExtent], are not yet available. These are not determined until the [Scrollable] has finished laying out its contents and computing things like the full extent of that content. [ScrollPosition.hasContentDimensions] can be used to know when the metrics are available, or a [ScrollMetricsNotification] can be used, discussed further below.
+在滚动位置附加的那一刻，诸如 [ScrollMetrics.maxScrollExtent] 之类的 [ScrollMetrics] 尚不可用。这些值要等到 [Scrollable] 完成其内容的布局，并计算出内容的完整范围等信息后才会确定。可以使用 [ScrollPosition.hasContentDimensions] 来判断这些度量值何时可用，也可以使用 [ScrollMetricsNotification]，详见下文进一步讨论。
 
 {@tool dartpad}
-This sample shows how to apply a listener to the [ScrollPosition.isScrollingNotifier] using [ScrollController.onAttach]. This is used to change the [AppBar]'s color when scrolling is occurring.
+本示例展示了如何使用 [ScrollController.onAttach] 为 [ScrollPosition.isScrollingNotifier] 添加监听器。它用于在滚动发生时改变 [AppBar] 的颜色。
 
 ** See code in examples/api/lib/widgets/scroll_position/scroll_controller_on_attach.0.dart **
 {@end-tool}
 
-#### From a different context
+#### 从不同的 context 中访问
 
-When needing to access scrolling information from a context that is within the scrolling widget itself, use [Scrollable.of] to access the [ScrollableState] and the [ScrollableState.position]. This would be the same [ScrollPosition] attached to a [ScrollController].
+当需要从可滚动组件自身内部的某个 context 访问滚动信息时，可以使用 [Scrollable.of] 来获取 [ScrollableState] 及其 [ScrollableState.position]，这与附加到某个 [ScrollController] 上的 [ScrollPosition] 是同一个对象。
 
-When needing to access scrolling information from a context that is not an ancestor of the scrolling widget, use [ScrollNotificationObserver]. This is used by [AppBar] to create the scrolled under effect. Since [Scaffold.appBar] is a separate subtree from the [Scaffold.body], scroll notifications would not bubble up to the app bar. Use [ScrollNotificationObserverState.addListener] to listen to scroll notifications happening outside of the current context.
+当需要从并非该可滚动组件祖先的某个 context 访问滚动信息时，请使用 [ScrollNotificationObserver]。[AppBar] 就是用它来实现“滚动至下方”效果的。由于 [Scaffold.appBar] 与 [Scaffold.body] 是彼此独立的两棵子树，滚动通知不会冒泡到 app bar。可以使用 [ScrollNotificationObserverState.addListener] 来监听发生在当前 context 之外的滚动通知。
 
-#### Dimension changes
+#### 尺寸变化
 
-Lastly, listening to a [ScrollController] or a [ScrollPosition] will _not_ notify when the [ScrollMetrics] of a given scroll position changes, such as when the window is resized, changing the dimensions of the [Viewport] and the previously mentioned extents of the scrollable. In order to listen to changes in scroll metrics, use a [NotificationListener] of type [ScrollMetricsNotification]. This type of notification differs from [ScrollNotification], as it is not associated with the activity of scrolling, but rather the dimensions of the scrollable area, such as the window size.
+最后需要说明的是，监听 [ScrollController] 或 [ScrollPosition] *不会*在给定滚动位置的 [ScrollMetrics] 发生变化时（例如窗口尺寸改变，从而改变了 [Viewport] 的尺寸以及前面提到的可滚动区域的范围）发出通知。若要监听滚动度量的变化，请使用 [ScrollMetricsNotification] 类型的 [NotificationListener]。这类通知与 [ScrollNotification] 不同，它并不与滚动这一活动本身相关联，而是与可滚动区域的尺寸（例如窗口大小）相关。
 
 {@tool dartpad}
-This sample shows how a [ScrollMetricsNotification] is dispatched when the `windowSize` is changed. Press the floating action button to increase the scrollable window's size.
+本示例展示了当 `windowSize` 发生变化时，[ScrollMetricsNotification] 是如何被分发的。点击悬浮操作按钮可增大可滚动窗口的尺寸。
 
 ** See code in examples/api/lib/widgets/scroll_position/scroll_metrics_notification.0.dart **
 {@end-tool}
 {@endtemplate}
 
-## Subclassing ScrollPosition
+## 继承 ScrollPosition
 
-Over time, a [Scrollable] might have many different [ScrollPosition] objects. For example, if [Scrollable.physics] changes type, [Scrollable] creates a new [ScrollPosition] with the new physics. To transfer state from the old instance to the new instance, subclasses implement [absorb]. See [absorb] for more details.
+随着时间推移，一个 [Scrollable] 可能会拥有多个不同的 [ScrollPosition] 对象。例如，如果 [Scrollable.physics] 改变了类型，[Scrollable] 会用新的物理特性创建一个新的 [ScrollPosition]。为了将状态从旧实例转移到新实例，子类需要实现 [absorb]，详情参见 [absorb]。
 
-Subclasses also need to call [didUpdateScrollDirection] whenever [userScrollDirection] changes values.
+子类还需要在 [userScrollDirection] 的值发生变化时调用 [didUpdateScrollDirection]。
 
-See also:
+另请参阅：
 
-- [Scrollable], which uses a [ScrollPosition] to determine which portion of its content to display.
-- [ScrollController], which can be used with [ListView], [GridView] and other scrollable widgets to control a [ScrollPosition].
-- [ScrollPositionWithSingleContext], which is the most commonly used concrete subclass of [ScrollPosition].
-- [ScrollNotification] and [NotificationListener], which can be used to watch the scroll position without using a [ScrollController].
+- [Scrollable]，使用 [ScrollPosition] 来决定显示其内容的哪一部分。
+- [ScrollController]，可与 [ListView]、[GridView] 及其他可滚动组件搭配使用，以控制某个 [ScrollPosition]。
+- [ScrollPositionWithSingleContext]，[ScrollPosition] 最常用的具体子类。
+- [ScrollNotification] 和 [NotificationListener]，可用于在不使用 [ScrollController] 的情况下监视滚动位置。
 
 ## 构造函数
 
@@ -80,62 +81,70 @@ ScrollPosition({
 })
 ```
 
-Creates an object that determines which portion of the content is visible in a scroll view.
+创建一个用于决定滚动视图中哪一部分内容可见的对象。
 
 ## 实例属性
 
 ### activity
-no setter
-The currently operative [ScrollActivity].
 
-If the scroll position is not performing any more specific activity, the activity will be an [IdleScrollActivity]. To determine whether the scroll position is idle, check the [isScrollingNotifier].
+无 setter
+当前正在运作的 [ScrollActivity]。
 
-Call [beginActivity] to change the current activity.
+如果该滚动位置没有执行任何更具体的活动，该活动将是一个 [IdleScrollActivity]。要判断该滚动位置是否处于空闲状态，可检查 [isScrollingNotifier]。
+
+调用 [beginActivity] 可更改当前活动。
 
 ### context
-Where the scrolling is taking place.
 
-Typically implemented by [ScrollableState].
+滚动发生的场所。
+
+通常由 [ScrollableState] 实现。
 
 ### debugLabel
-A label that is used in the [toString] output.
 
-Intended to aid with identifying animation controller instances in debug output.
+用于 [toString] 输出的标签。
+
+旨在帮助在调试输出中识别动画控制器实例。
 
 ### haveDimensions
-no setter
-Whether [viewportDimension], [minScrollExtent], [maxScrollExtent], [outOfRange], and [atEdge] are available.
 
-Set to true just before the first time [applyNewDimensions] is called.
+无 setter
+[viewportDimension]、[minScrollExtent]、[maxScrollExtent]、[outOfRange] 和 [atEdge] 是否可用。
+
+在首次调用 [applyNewDimensions] 之前会被设为 true。
 
 ### isScrollingNotifier
-This notifier's value is true if a scroll is underway and false if the scroll position is idle.
 
-Listeners added by stateful widgets should be removed in the widget's [State.dispose] method.
+如果正在进行滚动，此 notifier 的值为 true；如果滚动位置处于空闲状态，则为 false。
+
+有状态组件添加的监听器应在该组件的 [State.dispose] 方法中移除。
 
 {@tool dartpad}
-This sample shows how you can trigger an auto-scroll, which aligns the last partially visible fixed-height list item, by listening to this notifier's value. This sort of thing can also be done by listening for [ScrollEndNotification]s with a [NotificationListener]. An alternative example is provided with [ScrollEndNotification].
+本示例展示了如何通过监听此 notifier 的值，触发一次自动滚动，使最后一个部分可见的固定高度列表项对齐显示。类似的效果也可以通过用 [NotificationListener] 监听 [ScrollEndNotification] 来实现。[ScrollEndNotification] 中提供了另一个示例。
 
 ** See code in examples/api/lib/widgets/scroll_position/is_scrolling_listener.0.dart **
 {@end-tool}
 
 ### keepScrollOffset
-Save the current scroll offset with [PageStorage] and restore it if this scroll position's scrollable is recreated.
 
-See also:
+使用 [PageStorage] 保存当前的滚动偏移量，并在此滚动位置所对应的可滚动组件被重新创建时恢复该偏移量。
 
-- [ScrollController.keepScrollOffset] and [PageController.keepPage], which create scroll positions and initialize this property.
+另请参阅：
+
+- [ScrollController.keepScrollOffset] 和 [PageController.keepPage]，用于创建滚动位置并初始化此属性。
 
 ### physics
-How the scroll position should respond to user input.
 
-For example, determines how the widget continues to animate after the user stops dragging the scroll view.
+滚动位置应如何响应用户输入。
+
+例如，决定该组件在用户停止拖动滚动视图后如何继续动画。
 
 ### shouldIgnorePointer
-no setter
-Whether scrollables should absorb pointer events at this position.
 
-This is value relates to the current [ScrollActivity], which determines if additional touch input should be received by the scroll view or its children. If the position is overscrolled, as is allowed by [BouncingScrollPhysics], children of the scroll view will receive pointer events as the scroll view settles back from the overscrolled state.
+无 setter
+可滚动组件是否应在此位置吸收指针事件。
+
+这个值与当前的 [ScrollActivity] 有关，后者决定滚动视图或其子组件是否应继续接收触摸输入。如果该位置发生了过滚动（[BouncingScrollPhysics] 允许这种情况），那么在滚动视图从过滚动状态回弹的过程中，滚动视图的子组件仍会接收指针事件。
 
 ## 实例方法
 
@@ -145,21 +154,21 @@ This is value relates to the current [ScrollActivity], which determines if addit
 void absorb(ScrollPosition other)
 ```
 
-Take any current applicable state from the given [ScrollPosition].
+从给定的 [ScrollPosition] 中获取任何当前适用的状态。
 
-This method is called by the constructor if it is given an `oldPosition`. The `other` argument might not have the same [runtimeType] as this object.
+如果构造函数被传入了 `oldPosition`，就会调用此方法。`other` 参数的 [runtimeType] 可能与本对象不同。
 
-This method can be destructive to the other [ScrollPosition]. The other object must be disposed immediately after this call (in the same call stack, before microtask resolution, by whomever called this object's constructor).
+此方法可能会对另一个 [ScrollPosition] 造成破坏性影响。调用此对象构造函数的一方，必须在此调用之后立即（在同一调用栈中、微任务解析之前）释放另一个对象。
 
-If the old [ScrollPosition] object is a different [runtimeType] than this one, the [ScrollActivity.resetActivity] method is invoked on the newly adopted [ScrollActivity].
+如果旧的 [ScrollPosition] 对象的 [runtimeType] 与本对象不同，则会在新采用的 [ScrollActivity] 上调用 [ScrollActivity.resetActivity] 方法。
 
-## Overriding
+## 重写
 
-Overrides of this method must call `super.absorb` after setting any metrics-related or activity-related state, since this method may restart the activity and scroll activities tend to use those metrics when being restarted.
+重写此方法时，必须在设置好任何与度量或活动相关的状态之后调用 `super.absorb`，因为该方法可能会重启活动，而滚动活动在重启时通常会用到这些度量值。
 
-Overrides of this method might need to start an [IdleScrollActivity] if they are unable to absorb the activity from the other [ScrollPosition].
+如果重写方法无法从另一个 [ScrollPosition] 中获取（absorb）活动，可能需要启动一个 [IdleScrollActivity]。
 
-Overrides of this method might also need to update the delegates of absorbed scroll activities if they use themselves as a [ScrollActivityDelegate].
+如果重写方法本身充当 [ScrollActivityDelegate]，可能还需要更新已获取的滚动活动的委托对象。
 
 ### animateTo
 
@@ -172,21 +181,21 @@ Future<void> animateTo(
 ```
 
 override
-Animates the position from its current value to the given value.
+将位置从当前值动画过渡到给定值。
 
-Any active animation is canceled. If the user is currently scrolling, that action is canceled.
+任何正在进行的动画都会被取消。如果用户正在滚动，该操作也会被取消。
 
-The returned [Future] will complete when the animation ends, whether it completed successfully or whether it was interrupted prematurely.
+返回的 [Future] 会在动画结束时完成，无论动画是正常结束还是被提前中断。
 
-An animation will be interrupted whenever the user attempts to scroll manually, or whenever another activity is started, or whenever the animation reaches the edge of the viewport and attempts to overscroll. (If the [ScrollPosition] does not overscroll but instead allows scrolling beyond the extents, then going beyond the extents will not interrupt the animation.)
+只要用户尝试手动滚动，或启动了另一个活动，或动画到达视口边缘并试图过滚动，该动画就会被中断。（如果 [ScrollPosition] 不发生过滚动，而是允许滚动超出范围，那么超出范围并不会中断动画。）
 
-The animation is indifferent to changes to the viewport or content dimensions.
+该动画不受视口或内容尺寸变化的影响。
 
-Once the animation has completed, the scroll position will attempt to begin a ballistic activity in case its value is not stable (for example, if it is scrolled beyond the extents and in that situation the scroll position would normally bounce back).
+动画完成后，滚动位置会尝试启动一个惯性（ballistic）活动，以应对其值不稳定的情况（例如，如果滚动超出了范围，此时滚动位置通常会回弹）。
 
-The duration must not be zero. To jump to a particular value without an animation, use [jumpTo].
+duration 不能为零。若要不经动画直接跳转到某个值，请使用 [jumpTo]。
 
-The animation is typically handled by an [DrivenScrollActivity].
+该动画通常由 [DrivenScrollActivity] 处理。
 
 ### applyBoundaryConditions
 
@@ -194,11 +203,11 @@ The animation is typically handled by an [DrivenScrollActivity].
 double applyBoundaryConditions(double value)
 ```
 
-Returns the overscroll by applying the boundary conditions.
+应用边界条件后返回过滚动量。
 
-If the given value is in bounds, returns 0.0. Otherwise, returns the amount of value that cannot be applied to [pixels] as a result of the boundary conditions. If the [physics] allow out-of-bounds scrolling, this method always returns 0.0.
+如果给定值在范围内，返回 0.0。否则，返回由于边界条件而无法应用到 [pixels] 上的那部分值。如果 [physics] 允许超出范围滚动，此方法始终返回 0.0。
 
-The default implementation defers to the [physics] object's [ScrollPhysics.applyBoundaryConditions].
+默认实现委托给 [physics] 对象的 [ScrollPhysics.applyBoundaryConditions]。
 
 ### applyNewDimensions
 
@@ -206,16 +215,16 @@ The default implementation defers to the [physics] object's [ScrollPhysics.apply
 void applyNewDimensions()
 ```
 
-Notifies the activity that the dimensions of the underlying viewport or contents have changed.
+通知该活动：底层视口或内容的尺寸已发生变化。
 
-Called after [applyViewportDimension] or [applyContentDimensions] have changed the [minScrollExtent], the [maxScrollExtent], or the [viewportDimension]. When this method is called, it should be called _after_ any corrections are applied to [pixels] using [correctPixels], not before.
+在 [applyViewportDimension] 或 [applyContentDimensions] 改变了 [minScrollExtent]、[maxScrollExtent] 或 [viewportDimension] 之后调用。调用此方法时，应当在使用 [correctPixels] 对 [pixels] 进行任何修正*之后*调用，而不是之前。
 
-The default implementation informs the [activity] of the new dimensions by calling its [ScrollActivity.applyNewDimensions] method.
+默认实现通过调用 [activity] 的 [ScrollActivity.applyNewDimensions] 方法，将新的尺寸告知该活动。
 
-See also:
+另请参阅：
 
-- [applyViewportDimension], which is called when new viewport dimensions are established.
-- [applyContentDimensions], which is called after new viewport dimensions are established, and also if new content dimensions are established, and which calls [ScrollPosition.applyNewDimensions].
+- [applyViewportDimension]，在建立新的视口尺寸时调用。
+- [applyContentDimensions]，在新的视口尺寸建立之后调用，在建立新的内容尺寸时也会调用，并且会调用 [ScrollPosition.applyNewDimensions]。
 
 ### beginActivity
 
@@ -223,9 +232,9 @@ See also:
 void beginActivity(ScrollActivity? newActivity)
 ```
 
-Change the current [activity], disposing of the old one and sending scroll notifications as necessary.
+更改当前的 [activity]，释放旧活动，并在必要时发送滚动通知。
 
-If the argument is null, this method has no effect. This is convenient for cases where the new activity is obtained from another method, and that method might return null, since it means the caller does not have to explicitly null-check the argument.
+如果参数为 null，此方法不会产生任何效果。这在新活动是从另一个方法获取、且该方法可能返回 null 的情况下很方便，因为调用方无需显式检查参数是否为 null。
 
 ### correctBy
 
@@ -234,14 +243,14 @@ void correctBy(double correction)
 ```
 
 override
-Apply a layout-time correction to the scroll offset.
+对滚动偏移量应用一个布局期修正。
 
-This method should change the [pixels] value by `correction`, but without calling [notifyListeners]. It is called during layout by the [RenderViewport], before [applyContentDimensions]. After this method is called, the layout will be recomputed and that may result in this method being called again, though this should be very rare.
+此方法应将 [pixels] 值改变 `correction` 这么多，但不应调用 [notifyListeners]。它在布局期间由 [RenderViewport] 调用，发生在 [applyContentDimensions] 之前。此方法调用之后，布局会被重新计算，这可能导致此方法被再次调用，不过这种情况应当非常罕见。
 
-See also:
+另请参阅：
 
-- [jumpTo], for also changing the scroll position when not in layout. [jumpTo] applies the change immediately and notifies its listeners.
-- [correctPixels], which is used by the [ScrollPosition] itself to set the offset initially during construction or after [applyViewportDimension] or [applyContentDimensions] is called.
+- [jumpTo]，用于在非布局期间更改滚动位置。[jumpTo] 会立即应用更改并通知其监听器。
+- [correctPixels]，供 [ScrollPosition] 自身使用，用于在构造期间或在 [applyViewportDimension] 或 [applyContentDimensions] 调用之后，初始设置偏移量。
 
 ### correctForNewDimensions
 
@@ -252,17 +261,17 @@ bool correctForNewDimensions(
 )
 ```
 
-Verifies that the new content and viewport dimensions are acceptable.
+验证新的内容尺寸和视口尺寸是否可接受。
 
-Called by [applyContentDimensions] to determine its return value.
+由 [applyContentDimensions] 调用，以确定其返回值。
 
-Should return true if the current scroll offset is correct given the new content and viewport dimensions.
+如果在新的内容尺寸和视口尺寸下，当前滚动偏移量是正确的，应返回 true。
 
-Otherwise, should call [correctPixels] to correct the scroll offset given the new dimensions, and then return false.
+否则，应调用 [correctPixels]，根据新的尺寸修正滚动偏移量，然后返回 false。
 
-This is only called when [haveDimensions] is true.
+只有在 [haveDimensions] 为 true 时才会调用此方法。
 
-The default implementation defers to [ScrollPhysics.adjustPositionForNewDimensions].
+默认实现委托给 [ScrollPhysics.adjustPositionForNewDimensions]。
 
 ### correctPixels
 
@@ -270,21 +279,21 @@ The default implementation defers to [ScrollPhysics.adjustPositionForNewDimensio
 void correctPixels(double value)
 ```
 
-Change the value of [pixels] to the new value, without notifying any customers.
+将 [pixels] 的值改为新值，且不通知任何使用者。
 
-This is used to adjust the position while doing layout. In particular, this is typically called as a response to [applyViewportDimension] or [applyContentDimensions] (in both cases, if this method is called, those methods should then return false to indicate that the position has been adjusted).
+此方法用于在布局期间调整位置。具体来说，它通常作为对 [applyViewportDimension] 或 [applyContentDimensions] 的响应而被调用（这两种情况下，如果调用了此方法，那些方法随后应返回 false，以表示位置已被调整）。
 
-Calling this is rarely correct in other contexts. It will not immediately cause the rendering to change, since it does not notify the widgets or render objects that might be listening to this object: they will only change when they next read the value, which could be arbitrarily later. It is generally only appropriate in the very specific case of the value being corrected during layout (since then the value is immediately read), in the specific case of a [ScrollPosition] with a single viewport customer.
+在其他场景下调用此方法很少是正确的。它不会立即导致渲染发生变化，因为它不会通知可能正在监听此对象的组件（widget）或渲染对象（render object）：它们只会在下次读取该值时才发生变化，而这可能会延迟到任意之后的时刻。通常只有在值于布局期间被修正这种非常特定的情况下（因为此时该值会被立即读取），也就是 [ScrollPosition] 只有一个视口使用者的特定情形下，调用此方法才是合适的。
 
-To cause the position to jump or animate to a new value, consider [jumpTo] or [animateTo], which will honor the normal conventions for changing the scroll offset.
+若要让位置跳转或动画过渡到新值，可考虑使用 [jumpTo] 或 [animateTo]，它们会遵循更改滚动偏移量的常规约定。
 
-To force the [pixels] to a particular value without honoring the normal conventions for changing the scroll offset, consider [forcePixels]. (But see the discussion there for why that might still be a bad idea.)
+若要在不遵循更改滚动偏移量常规约定的情况下，强制将 [pixels] 设为特定值，可考虑使用 [forcePixels]。（但请参阅那里的讨论，了解为什么这样做仍可能不是个好主意。）
 
-See also:
+另请参阅：
 
-- [correctBy], which is a method of [ViewportOffset] used by viewport render objects to correct the offset during layout without notifying its listeners.
-- [jumpTo], for making changes to position while not in the middle of layout and applying the new position immediately.
-- [animateTo], which is like [jumpTo] but animating to the destination offset.
+- [correctBy]，[ViewportOffset] 的一个方法，供视口渲染对象在布局期间修正偏移量而不通知其监听器时使用。
+- [jumpTo]，用于在非布局过程中更改位置，并立即应用新位置。
+- [animateTo]，与 [jumpTo] 类似，但是以动画方式过渡到目标偏移量。
 
 ### didEndScroll
 
@@ -292,9 +301,9 @@ See also:
 void didEndScroll()
 ```
 
-Called by [beginActivity] to report when an activity has ended.
+由 [beginActivity] 调用，用于报告某个活动已经结束。
 
-This also saves the scroll offset using [saveScrollOffset].
+此方法还会使用 [saveScrollOffset] 保存滚动偏移量。
 
 ### didOverscrollBy
 
@@ -302,7 +311,7 @@ This also saves the scroll offset using [saveScrollOffset].
 void didOverscrollBy(double value)
 ```
 
-Called by [setPixels] to report overscroll when an attempt is made to change the [pixels] position. Overscroll is the amount of change that was not applied to the [pixels] value.
+在尝试更改 [pixels] 位置时，由 [setPixels] 调用，以报告过滚动。过滚动是指未能应用到 [pixels] 值上的那部分变化量。
 
 ### didStartScroll
 
@@ -310,7 +319,7 @@ Called by [setPixels] to report overscroll when an attempt is made to change the
 void didStartScroll()
 ```
 
-Called by [beginActivity] to report when an activity has started.
+由 [beginActivity] 调用，用于报告某个活动已经开始。
 
 ### didUpdateScrollDirection
 
@@ -318,9 +327,9 @@ Called by [beginActivity] to report when an activity has started.
 void didUpdateScrollDirection(ScrollDirection direction)
 ```
 
-Dispatches a notification that the [userScrollDirection] has changed.
+分发一个通知，表示 [userScrollDirection] 已发生变化。
 
-Subclasses should call this function when they change [userScrollDirection].
+子类在更改 [userScrollDirection] 时应调用此函数。
 
 ### didUpdateScrollMetrics
 
@@ -328,7 +337,7 @@ Subclasses should call this function when they change [userScrollDirection].
 void didUpdateScrollMetrics()
 ```
 
-Dispatches a notification that the [ScrollMetrics] have changed.
+分发一个通知，表示 [ScrollMetrics] 已发生变化。
 
 ### didUpdateScrollPositionBy
 
@@ -336,7 +345,7 @@ Dispatches a notification that the [ScrollMetrics] have changed.
 void didUpdateScrollPositionBy(double delta)
 ```
 
-Called by [setPixels] to report a change to the [pixels] position.
+由 [setPixels] 调用，用于报告 [pixels] 位置发生的变化。
 
 ### drag
 
@@ -344,9 +353,9 @@ Called by [setPixels] to report a change to the [pixels] position.
 Drag drag(DragStartDetails details, VoidCallback dragCancelCallback)
 ```
 
-Start a drag activity corresponding to the given [DragStartDetails].
+启动一个与给定的 [DragStartDetails] 相对应的拖动活动。
 
-The `onDragCanceled` argument will be invoked if the drag is ended prematurely (e.g. from another activity taking over). See [ScrollDragController.onDragCanceled] for details.
+如果拖动被提前结束（例如被另一个活动接管），将调用 `onDragCanceled` 参数。详见 [ScrollDragController.onDragCanceled]。
 
 ### ensureVisible
 
@@ -362,13 +371,13 @@ Future<void> ensureVisible(
 })
 ```
 
-Animates the position such that the given object is as visible as possible by just scrolling this position.
+以动画方式改变位置，使给定对象尽可能可见，仅通过滚动此位置来实现。
 
-The optional `targetRenderObject` parameter is used to determine which area of that object should be as visible as possible. If `targetRenderObject` is null, the entire [RenderObject] (as defined by its [RenderObject.paintBounds]) will be as visible as possible. If `targetRenderObject` is provided, it must be a descendant of the object.
+可选参数 `targetRenderObject` 用于确定该对象的哪个区域应尽可能可见。如果 `targetRenderObject` 为 null，则整个 [RenderObject]（由其 [RenderObject.paintBounds] 定义）都会尽可能地可见。如果提供了 `targetRenderObject`，它必须是该对象的后代。
 
-See also:
+另请参阅：
 
-- [ScrollPositionAlignmentPolicy] for the way in which `alignment` is applied, and the way the given `object` is aligned.
+- [ScrollPositionAlignmentPolicy]，说明 `alignment` 的应用方式，以及给定 `object` 的对齐方式。
 
 ### forcePixels
 
@@ -376,13 +385,13 @@ See also:
 void forcePixels(double value)
 ```
 
-Change the value of [pixels] to the new value, and notify any customers, but without honoring normal conventions for changing the scroll offset.
+将 [pixels] 的值改为新值，并通知所有使用者，但不遵循更改滚动偏移量的常规约定。
 
-This is used to implement [jumpTo]. It can also be used adjust the position when the dimensions of the viewport change. It should only be used when manually implementing the logic for honoring the relevant conventions of the class. For example, [ScrollPositionWithSingleContext] introduces [ScrollActivity] objects and uses [forcePixels] in conjunction with adjusting the activity, e.g. by calling [ScrollPositionWithSingleContext.goIdle], so that the activity does not immediately set the value back. (Consider, for instance, a case where one is using a [DrivenScrollActivity]. That object will ignore any calls to [forcePixels], which would result in the rendering stuttering: changing in response to [forcePixels], and then changing back to the next value derived from the animation.)
+此方法用于实现 [jumpTo]。它也可用于在视口尺寸发生变化时调整位置。只有在手动实现遵循该类相关约定的逻辑时，才应使用此方法。例如，[ScrollPositionWithSingleContext] 引入了 [ScrollActivity] 对象，并结合调整活动来使用 [forcePixels]，例如调用 [ScrollPositionWithSingleContext.goIdle]，以使该活动不会立即将值改回去。（比如考虑这样一种情况：正在使用 [DrivenScrollActivity]。该对象会忽略对 [forcePixels] 的任何调用，这会导致渲染出现卡顿：先响应 [forcePixels] 发生变化，然后又变回由动画推导出的下一个值。）
 
-To cause the position to jump or animate to a new value, consider [jumpTo] or [animateTo].
+若要让位置跳转或动画过渡到新值，可考虑使用 [jumpTo] 或 [animateTo]。
 
-This should not be called during layout (e.g. when setting the initial scroll offset). Consider [correctPixels] if you find you need to adjust the position during layout.
+不应在布局期间调用此方法（例如设置初始滚动偏移量时）。如果发现需要在布局期间调整位置，可考虑使用 [correctPixels]。
 
 ### hold
 
@@ -390,7 +399,7 @@ This should not be called during layout (e.g. when setting the initial scroll of
 ScrollHoldController hold(VoidCallback holdCancelCallback)
 ```
 
-Stop the current activity and start a [HoldScrollActivity].
+停止当前活动，并启动一个 [HoldScrollActivity]。
 
 ### jumpTo
 
@@ -399,11 +408,11 @@ void jumpTo(double value)
 ```
 
 override
-Jumps the scroll position from its current value to the given value, without animation, and without checking if the new value is in range.
+将滚动位置从当前值直接跳转到给定值，不使用动画，也不检查新值是否在范围内。
 
-Any active animation is canceled. If the user is currently scrolling, that action is canceled.
+任何正在进行的动画都会被取消。如果用户正在滚动，该操作也会被取消。
 
-If this method changes the scroll position, a sequence of start/update/end scroll notifications will be dispatched. No overscroll notifications can be generated by this method.
+如果此方法更改了滚动位置，将会分发一系列 start/update/end 滚动通知。此方法不会产生任何过滚动通知。
 
 ### jumpToWithoutSettling
 
@@ -411,7 +420,7 @@ If this method changes the scroll position, a sequence of start/update/end scrol
 void jumpToWithoutSettling(double value)
 ```
 
-Deprecated. Use [jumpTo] or a custom [ScrollPosition] instead.
+已弃用。请改用 [jumpTo] 或自定义 [ScrollPosition]。
 
 ### moveTo
 
@@ -425,11 +434,11 @@ Future<void> moveTo(
 ```
 
 override
-Calls [jumpTo] if duration is null or [Duration.zero], otherwise [animateTo] is called.
+如果 duration 为 null 或 [Duration.zero]，则调用 [jumpTo]，否则调用 [animateTo]。
 
-If [clamp] is true (the default) then [to] is adjusted to prevent over or underscroll.
+如果 [clamp] 为 true（默认值），则会对 [to] 进行调整，以防止发生过滚动或欠滚动。
 
-If [animateTo] is called then [curve] defaults to [Curves.ease].
+如果调用了 [animateTo]，则 [curve] 默认为 [Curves.ease]。
 
 ### pointerScroll
 
@@ -437,13 +446,13 @@ If [animateTo] is called then [curve] defaults to [Curves.ease].
 void pointerScroll(double delta)
 ```
 
-Changes the scrolling position based on a pointer signal from current value to delta without animation and without checking if new value is in range, taking min/max scroll extent into account.
+根据指针信号，将滚动位置从当前值改变 delta 这么多，不使用动画，也不检查新值是否在范围内，但会考虑最小/最大滚动范围。
 
-Any active animation is canceled. If the user is currently scrolling, that action is canceled.
+任何正在进行的动画都会被取消。如果用户正在滚动，该操作也会被取消。
 
-This method dispatches the start/update/end sequence of scrolling notifications.
+此方法会分发 start/update/end 一系列滚动通知。
 
-This method is very similar to [jumpTo], but [pointerScroll] will update the [ScrollDirection].
+此方法与 [jumpTo] 非常相似，但 [pointerScroll] 会更新 [ScrollDirection]。
 
 ### recommendDeferredLoading
 
@@ -451,11 +460,11 @@ This method is very similar to [jumpTo], but [pointerScroll] will update the [Sc
 bool recommendDeferredLoading(BuildContext context)
 ```
 
-Provides a heuristic to determine if expensive frame-bound tasks should be deferred.
+提供一种启发式方法，用于判断是否应当推迟执行开销较大的、与帧绑定的任务。
 
-The actual work of this is delegated to the [physics] via [ScrollPhysics.recommendDeferredLoading] called with the current [activity]'s [ScrollActivity.velocity].
+实际工作通过 [ScrollPhysics.recommendDeferredLoading] 委托给 [physics]，调用时会传入当前 [activity] 的 [ScrollActivity.velocity]。
 
-Returning true from this method indicates that the [ScrollPhysics] evaluate the current scroll velocity to be great enough that expensive operations impacting the UI should be deferred.
+此方法返回 true，表示 [ScrollPhysics] 判断当前滚动速度已经足够大，应当推迟执行影响 UI 的开销较大的操作。
 
 ### restoreOffset
 
@@ -463,13 +472,13 @@ Returning true from this method indicates that the [ScrollPhysics] evaluate the 
 void restoreOffset(double offset, {bool initialRestore = false})
 ```
 
-Called by [context] to restore the scroll offset to the provided value.
+由 [context] 调用，用于将滚动偏移量恢复为提供的值。
 
-The provided value has previously been provided to the [context] by calling [ScrollContext.saveOffset], e.g. from [saveOffset].
+所提供的值此前已通过调用 [ScrollContext.saveOffset]（例如来自 [saveOffset]）提供给了 [context]。
 
-This method may be called right after the scroll position is created before layout has occurred. In that case, `initialRestore` is set to true and the viewport dimensions will not be known yet. If the [context] doesn't have any information to restore the scroll offset this method is not called.
+此方法可能会在滚动位置刚创建、布局尚未发生时就被调用。在这种情况下，`initialRestore` 会被设为 true，且视口尺寸此时尚不可知。如果 [context] 没有任何可用于恢复滚动偏移量的信息，则不会调用此方法。
 
-The method may be called multiple times in the lifecycle of a [ScrollPosition] to restore it to different scroll offsets.
+在 [ScrollPosition] 的生命周期中，此方法可能会被多次调用，以将其恢复到不同的滚动偏移量。
 
 ### restoreScrollOffset
 
@@ -477,13 +486,13 @@ The method may be called multiple times in the lifecycle of a [ScrollPosition] t
 void restoreScrollOffset()
 ```
 
-Called whenever the [ScrollPosition] is created, to restore the scroll offset if possible.
+每当创建 [ScrollPosition] 时都会调用，以便在可能的情况下恢复滚动偏移量。
 
-The value is stored by [saveScrollOffset] when the scroll position changes, so that it can be restored in the case of the [Scrollable] being disposed then recreated in the same session. This might happen, for instance, if a [ListView] is on one of the pages inside a [TabBarView], and that page is displayed, then hidden, then displayed again.
+该值会在滚动位置发生变化时由 [saveScrollOffset] 存储，以便在同一会话中 [Scrollable] 被释放后又重新创建的情况下能够被恢复。例如，当某个 [ListView] 位于 [TabBarView] 内某个页面上，该页面先显示、再隐藏、然后又再次显示时，就可能发生这种情况。
 
-The default implementation reads the value from the nearest [PageStorage] found from the [context]'s [ScrollContext.storageContext] property, and sets it using [correctPixels], if [pixels] is still null.
+默认实现会从 [context] 的 [ScrollContext.storageContext] 属性所找到的最近的 [PageStorage] 中读取该值，如果 [pixels] 仍为 null，则使用 [correctPixels] 设置该值。
 
-This method is called from the constructor, so layout has not yet occurred, and the viewport dimensions aren't yet known when it is called.
+此方法在构造函数中被调用，因此调用时布局尚未发生，视口尺寸也还不可知。
 
 ### saveOffset
 
@@ -491,9 +500,9 @@ This method is called from the constructor, so layout has not yet occurred, and 
 void saveOffset()
 ```
 
-Called whenever scrolling ends, to persist the current scroll offset for state restoration purposes.
+每当滚动结束时都会调用，用于持久化当前滚动偏移量，以便状态恢复。
 
-The default implementation stores the current value of [pixels] on the [context] by calling [ScrollContext.saveOffset]. At a later point in time or after the application restarts, the [context] may restore the scroll position to the persisted offset by calling [restoreOffset].
+默认实现通过调用 [ScrollContext.saveOffset]，将 [pixels] 的当前值存储在 [context] 上。之后的某个时刻，或应用重启之后，[context] 可能会通过调用 [restoreOffset]，将滚动位置恢复到已持久化的偏移量。
 
 ### saveScrollOffset
 
@@ -501,11 +510,11 @@ The default implementation stores the current value of [pixels] on the [context]
 void saveScrollOffset()
 ```
 
-Called whenever scrolling ends, to store the current scroll offset in a storage mechanism with a lifetime that matches the app's lifetime.
+每当滚动结束时都会调用，用于将当前滚动偏移量存储到一种生命周期与应用生命周期相匹配的存储机制中。
 
-The stored value will be used by [restoreScrollOffset] when the [ScrollPosition] is recreated, in the case of the [Scrollable] being disposed then recreated in the same session. This might happen, for instance, if a [ListView] is on one of the pages inside a [TabBarView], and that page is displayed, then hidden, then displayed again.
+在同一会话中 [Scrollable] 被释放后又重新创建、从而 [ScrollPosition] 也被重新创建的情况下，存储的值将被 [restoreScrollOffset] 使用。例如，当某个 [ListView] 位于 [TabBarView] 内某个页面上，该页面先显示、再隐藏、然后又再次显示时，就可能发生这种情况。
 
-The default implementation writes the [pixels] using the nearest [PageStorage] found from the [context]'s [ScrollContext.storageContext] property.
+默认实现使用从 [context] 的 [ScrollContext.storageContext] 属性所找到的最近的 [PageStorage] 来写入 [pixels]。
 
 ### setPixels
 
@@ -513,13 +522,12 @@ The default implementation writes the [pixels] using the nearest [PageStorage] f
 double setPixels(double newPixels)
 ```
 
-Update the scroll position ([pixels]) to a given pixel value.
+将滚动位置（[pixels]）更新为给定的像素值。
 
-This should only be called by the current [ScrollActivity], either during the transient callback phase or in response to user input.
+此方法只应由当前的 [ScrollActivity] 调用，无论是在瞬态回调阶段还是响应用户输入时。
 
-Returns the overscroll, if any. If the return value is 0.0, that means that [pixels] now returns the given `value`. If the return value is positive, then [pixels] is less than the requested `value` by the given amount (overscroll past the max extent), and if it is negative, it is greater than the requested `value` by the given amount (underscroll past the min extent).
+返回过滚动量（如果存在）。如果返回值为 0.0，表示 [pixels] 现在会返回给定的 `value`。如果返回值为正，表示 [pixels] 比请求的 `value` 小该数值（超出最大范围的过滚动）；如果返回值为负，表示 [pixels] 比请求的 `value` 大该数值（超出最小范围的欠滚动）。
 
-The amount of overscroll is computed by [applyBoundaryConditions].
+过滚动量由 [applyBoundaryConditions] 计算得出。
 
-The amount of the change that is applied is reported using [didUpdateScrollPositionBy]. If there is any overscroll, it is reported using [didOverscrollBy].
-
+实际应用的变化量通过 [didUpdateScrollPositionBy] 报告。如果存在过滚动，则通过 [didOverscrollBy] 报告。

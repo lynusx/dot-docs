@@ -7,9 +7,8 @@ slug: FormFieldValidator-typedef
 typedef FormFieldValidator<T> = String? Function(T? value)
 ```
 
-Signature for validating a form field.
+用于校验表单字段的函数签名。
 
-Returns an error string to display if the input is invalid, or null otherwise.
+若输入无效，返回要显示的错误字符串；否则返回 null。
 
-Used by [FormField.validator].
-
+由 [FormField.validator] 使用。

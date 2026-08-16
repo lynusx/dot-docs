@@ -3,7 +3,7 @@ title: ListWheelElement
 slug: ListWheelElement-class
 ---
 
-Element that supports building children lazily for [ListWheelViewport].
+支持为 [ListWheelViewport] 惰性构建子项的 Element。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ Element that supports building children lazily for [ListWheelViewport].
 ListWheelElement(Widget widget)
 ```
 
-Creates an element that lazily builds children for the given widget.
+创建一个为给定组件惰性构建子项的 Element。
 
 ## 实例方法
 
@@ -23,7 +23,6 @@ Creates an element that lazily builds children for the given widget.
 Widget? retrieveWidget(int index)
 ```
 
-Asks the underlying delegate for a widget at the given index.
+向底层委托请求给定索引处的组件。
 
-Normally the builder is only called once for each index and the result will be cached. However when the element is rebuilt, the cache will be cleared.
-
+通常 builder 对每个索引只会被调用一次，结果会被缓存。但当该 element 被重建时，缓存会被清空。

@@ -3,9 +3,9 @@ title: NextFocusIntent
 slug: NextFocusIntent-class
 ---
 
-An [Intent] bound to [NextFocusAction], which moves the focus to the next focusable node in the focus traversal order.
+一个绑定到 [NextFocusAction] 的 [Intent]，用于将焦点移动到焦点遍历顺序中的下一个可聚焦节点。
 
-See [FocusTraversalPolicy] for more information about focus traversal.
+关于焦点遍历的更多信息，参见 [FocusTraversalPolicy]。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ See [FocusTraversalPolicy] for more information about focus traversal.
 const NextFocusIntent()
 ```
 
-Creates an intent that is used with [NextFocusAction].
-
+创建一个与 [NextFocusAction] 配合使用的 intent。

@@ -7,7 +7,6 @@ slug: debugIsWidgetLocalCreation-function
 bool debugIsWidgetLocalCreation(Widget widget)
 ```
 
-Returns true if a [Widget] is user created.
+如果某个 [Widget] 是用户创建的，则返回 true。
 
-This is a faster variant of `debugIsLocalCreationLocation` that is available in debug and profile builds but only works for [Widget].
-
+这是 `debugIsLocalCreationLocation` 的一个更快的变体，可在调试（debug）和性能分析（profile）构建中使用，但只适用于 [Widget]。

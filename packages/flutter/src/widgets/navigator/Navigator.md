@@ -3,29 +3,29 @@ title: Navigator
 slug: Navigator-class
 ---
 
-A widget that manages a set of child widgets with a stack discipline.
+一个以栈规则管理一组子组件的组件。
 
-Many apps have a navigator near the top of their widget hierarchy in order to display their logical history using an [Overlay] with the most recently visited pages visually on top of the older pages. Using this pattern lets the navigator visually transition from one page to another by moving the widgets around in the overlay. Similarly, the navigator can be used to show a dialog by positioning the dialog widget above the current page.
+许多应用会在其组件层级的顶部附近放置一个 navigator，以便使用 [Overlay] 展示其逻辑历史记录，最近访问过的页面在视觉上位于较旧页面之上。利用这种模式，navigator 可以通过在 overlay 中移动组件，实现从一个页面到另一个页面的视觉过渡。类似地，navigator 也可以通过把对话框组件放置在当前页面之上来显示对话框。
 
-## Using the Pages API
+## 使用 Pages API
 
-The [Navigator] will convert its [Navigator.pages] into a stack of [Route]s if it is provided. A change in [Navigator.pages] will trigger an update to the stack of [Route]s. The [Navigator] will update its routes to match the new configuration of its [Navigator.pages]. To use this API, one can create a [Page] subclass and defines a list of [Page]s for [Navigator.pages]. A [Navigator.onPopPage] callback is also required to properly clean up the input pages in case of a pop.
+如果提供了 [Navigator.pages]，[Navigator] 会将其转换为一个 [Route] 栈。[Navigator.pages] 的变化会触发对该 [Route] 栈的更新。[Navigator] 会更新其路由，使之与 [Navigator.pages] 的新配置相匹配。要使用此 API，可以创建一个 [Page] 子类，并为 [Navigator.pages] 定义一个 [Page] 列表。同时还需要提供一个 [Navigator.onPopPage] 回调，以便在出栈时正确清理输入的页面。
 
-By Default, the [Navigator] will use [DefaultTransitionDelegate] to decide how routes transition in or out of the screen. To customize it, define a [TransitionDelegate] subclass and provide it to the [Navigator.transitionDelegate].
+默认情况下，[Navigator] 会使用 [DefaultTransitionDelegate] 来决定路由如何过渡进入或离开屏幕。要自定义它，可以定义一个 [TransitionDelegate] 子类，并将其提供给 [Navigator.transitionDelegate]。
 
-For more information on using the pages API, see the [Router] widget.
+关于使用 pages API 的更多信息，请参阅 [Router] 组件。
 
-## Using the Navigator API
+## 使用 Navigator API
 
-Mobile apps typically reveal their contents via full-screen elements called "screens" or "pages". In Flutter these elements are called routes and they're managed by a [Navigator] widget. The navigator manages a stack of [Route] objects and provides two ways for managing the stack, the declarative API [Navigator.pages] or imperative API [Navigator.push] and [Navigator.pop].
+移动应用通常通过称为"屏幕"或"页面"的全屏元素来展示其内容。在 Flutter 中，这些元素被称为路由，由 [Navigator] 组件管理。navigator 管理一个 [Route] 对象栈，并提供两种管理该栈的方式：声明式 API [Navigator.pages]，或命令式 API [Navigator.push] 和 [Navigator.pop]。
 
-When your user interface fits this paradigm of a stack, where the user should be able to _navigate_ back to an earlier element in the stack, the use of routes and the Navigator is appropriate. On certain platforms, such as Android, the system UI will provide a back button (outside the bounds of your application) that will allow the user to navigate back to earlier routes in your application's stack. On platforms that don't have this built-in navigation mechanism, the use of an [AppBar] (typically used in the [Scaffold.appBar] property) can automatically add a back button for user navigation.
+当你的用户界面符合这种栈的范式——用户应该能够返回*导航*到栈中较早的元素——使用路由和 Navigator 就是合适的。在某些平台上（例如 Android），系统 UI 会提供一个返回按钮（位于应用范围之外），让用户能够导航回应用栈中较早的路由。在没有这种内置导航机制的平台上，使用 [AppBar]（通常用在 [Scaffold.appBar] 属性中）可以自动添加一个供用户导航的返回按钮。
 
-### Displaying a full-screen route
+### 显示一个全屏路由
 
-Although you can create a navigator directly, it's most common to use the navigator created by the `Router` which itself is created and configured by a [WidgetsApp] or a [MaterialApp] widget. You can refer to that navigator with [Navigator.of].
+虽然你可以直接创建一个 navigator，但更常见的做法是使用由 `Router` 创建的 navigator，而 `Router` 本身是由 [WidgetsApp] 或 [MaterialApp] 组件创建和配置的。你可以通过 [Navigator.of] 引用该 navigator。
 
-A [MaterialApp] is the simplest way to set things up. The [MaterialApp]'s home becomes the route at the bottom of the [Navigator]'s stack. It is what you see when the app is launched.
+[MaterialApp] 是设置这一切最简单的方式。[MaterialApp] 的 home 会成为 [Navigator] 栈底部的路由，也就是应用启动时你看到的内容。
 
 ```dart
 void main() {
@@ -33,7 +33,7 @@ void main() {
 }
 ```
 
-To push a new route on the stack you can create an instance of [MaterialPageRoute] with a builder function that creates whatever you want to appear on the screen. For example:
+要在栈上压入一个新路由，你可以创建一个 [MaterialPageRoute] 实例，并传入一个 builder 函数来创建你想要出现在屏幕上的内容。例如：
 
 ```dart
 Navigator.push(context, MaterialPageRoute<void>(
@@ -53,21 +53,21 @@ Navigator.push(context, MaterialPageRoute<void>(
 ));
 ```
 
-The route defines its widget with a builder function instead of a child widget because it will be built and rebuilt in different contexts depending on when it's pushed and popped.
+该路由使用 builder 函数而不是子组件来定义自己的组件，是因为它会在被压入和出栈的不同时机、不同 context 下被构建和重建。
 
-As you can see, the new route can be popped, revealing the app's home page, with the Navigator's pop method:
+如你所见，可以用 Navigator 的 pop 方法将新路由出栈，重新显示应用的主页：
 
 ```dart
 Navigator.pop(context);
 ```
 
-It usually isn't necessary to provide a widget that pops the Navigator in a route with a [Scaffold] because the Scaffold automatically adds a 'back' button to its AppBar. Pressing the back button causes [Navigator.pop] to be called. On Android, pressing the system back button does the same thing.
+在带有 [Scaffold] 的路由中，通常没有必要专门提供一个用于出栈 Navigator 的组件，因为 Scaffold 会自动在其 AppBar 上添加一个"返回"按钮。按下该返回按钮会调用 [Navigator.pop]。在 Android 上，按下系统返回按钮也会做同样的事情。
 
-### Using named navigator routes
+### 使用具名的 navigator 路由
 
-Mobile apps often manage a large number of routes and it's often easiest to refer to them by name. Route names, by convention, use a path-like structure (for example, '/a/b/c'). The app's home page route is named '/' by default.
+移动应用通常要管理大量路由，用名称来引用它们往往是最简单的方式。按照惯例，路由名称使用类似路径的结构（例如 '/a/b/c'）。应用主页路由默认命名为 '/'。
 
-The [MaterialApp] can be created with a [Map<String, WidgetBuilder>] which maps from a route's name to a builder function that will create it. The [MaterialApp] uses this map to create a value for its navigator's [onGenerateRoute] callback.
+[MaterialApp] 可以用一个 [Map<String, WidgetBuilder>] 来创建，这个 Map 会把路由名称映射到用于创建它的 builder 函数。[MaterialApp] 会用这个 Map 来为其 navigator 的 [onGenerateRoute] 回调创建一个值。
 
 ```dart
 void main() {
@@ -82,19 +82,19 @@ void main() {
 }
 ```
 
-To show a route by name:
+要按名称显示一个路由：
 
 ```dart
 Navigator.pushNamed(context, '/b');
 ```
 
-### Routes can return a value
+### 路由可以返回一个值
 
-When a route is pushed to ask the user for a value, the value can be returned via the [pop] method's result parameter.
+当压入一个路由来向用户询问某个值时，该值可以通过 [pop] 方法的 result 参数返回。
 
-Methods that push a route return a [Future]. The Future resolves when the route is popped and the [Future]'s value is the [pop] method's `result` parameter.
+压入路由的方法会返回一个 [Future]。当路由被出栈时，该 Future 会 resolve，且其值就是 [pop] 方法的 `result` 参数。
 
-For example if we wanted to ask the user to press 'OK' to confirm an operation we could `await` the result of [Navigator.push]:
+例如，如果我们想要求用户按下 'OK' 来确认某个操作，可以 `await` [Navigator.push] 的结果：
 
 ```dart
 bool? value = await Navigator.push(context, MaterialPageRoute<bool>(
@@ -109,23 +109,23 @@ bool? value = await Navigator.push(context, MaterialPageRoute<bool>(
 ));
 ```
 
-If the user presses 'OK' then value will be true. If the user backs out of the route, for example by pressing the Scaffold's back button, the value will be null.
+如果用户按下了 'OK'，那么 value 就会是 true。如果用户以其他方式退出了该路由，例如按下 Scaffold 的返回按钮，value 就会是 null。
 
-When a route is used to return a value, the route's type parameter must match the type of [pop]'s result. That's why we've used `MaterialPageRoute<bool>` instead of `MaterialPageRoute<void>` or just `MaterialPageRoute`. (If you prefer to not specify the types, though, that's fine too.)
+当一个路由用于返回某个值时，该路由的类型参数必须与 [pop] 结果的类型相匹配。这就是为什么我们用的是 `MaterialPageRoute<bool>`，而不是 `MaterialPageRoute<void>` 或单纯的 `MaterialPageRoute`。（不过，如果你更倾向于不指定类型，那也没问题。）
 
-### Popup routes
+### Popup 路由
 
-Routes don't have to obscure the entire screen. [PopupRoute]s cover the screen with a [ModalRoute.barrierColor] that can be only partially opaque to allow the current screen to show through. Popup routes are "modal" because they block input to the widgets below.
+路由不一定要遮盖整个屏幕。[PopupRoute] 会用一个 [ModalRoute.barrierColor] 覆盖屏幕，这个遮罩可以只是部分不透明，从而让当前屏幕透出来。Popup 路由是"模态"的，因为它们会阻挡下方组件的输入。
 
-There are functions which create and show popup routes. For example: [showDialog], [showMenu], and [showModalBottomSheet]. These functions return their pushed route's Future as described above. Callers can await the returned value to take an action when the route is popped, or to discover the route's value.
+有一些函数可以创建并显示 popup 路由，例如 [showDialog]、[showMenu] 和 [showModalBottomSheet]。这些函数会像前面所述那样，返回它们所压入路由的 Future。调用者可以 await 这个返回值，从而在路由出栈时执行某个动作，或者获取该路由的值。
 
-There are also widgets which create popup routes, like [PopupMenuButton] and [DropdownButton]. These widgets create internal subclasses of PopupRoute and use the Navigator's push and pop methods to show and dismiss them.
+还有一些组件会创建 popup 路由，例如 [PopupMenuButton] 和 [DropdownButton]。这些组件在内部创建了 PopupRoute 的子类，并使用 Navigator 的 push 和 pop 方法来显示和关闭它们。
 
-### Custom routes
+### 自定义路由
 
-You can create your own subclass of one of the widget library route classes like [PopupRoute], [ModalRoute], or [PageRoute], to control the animated transition employed to show the route, the color and behavior of the route's modal barrier, and other aspects of the route.
+你可以创建自己的子类，继承自组件库中的某个路由类，例如 [PopupRoute]、[ModalRoute] 或 [PageRoute]，从而控制用于展示该路由的动画过渡效果、该路由模态遮罩的颜色和行为，以及路由的其他方面。
 
-The [PageRouteBuilder] class makes it possible to define a custom route in terms of callbacks. Here's an example that rotates and fades its child when the route appears or disappears. This route does not obscure the entire screen because it specifies `opaque: false`, just as a popup route does.
+[PageRouteBuilder] 类使得以回调的形式定义自定义路由成为可能。下面是一个示例：当路由出现或消失时，让其子组件旋转并渐隐/渐显。这个路由和 popup 路由一样，因为指定了 `opaque: false`，所以不会遮盖整个屏幕。
 
 ```dart
 Navigator.push(context, PageRouteBuilder<void>(
@@ -145,47 +145,47 @@ Navigator.push(context, PageRouteBuilder<void>(
 ));
 ```
 
-The page route is built in two parts, the "page" and the "transitions". The page becomes a descendant of the child passed to the `transitionsBuilder` function. Typically the page is only built once, because it doesn't depend on its animation parameters (elided with `_` in this example). The transition is built on every frame for its duration.
+该 page route 分为两部分构建："页面"和"过渡"。页面会成为传给 `transitionsBuilder` 函数的 child 的后代。通常页面只会被构建一次，因为它不依赖于自己的动画参数（在此示例中用 `_` 省略）。过渡效果则会在其持续期间的每一帧都被构建。
 
-(In this example, `void` is used as the return type for the route, because it does not return a value.)
+（在这个示例中，路由的返回类型使用了 `void`，因为它不返回任何值。）
 
-### Nesting Navigators
+### 嵌套 Navigator
 
-An app can use more than one [Navigator]. Nesting one [Navigator] below another [Navigator] can be used to create an "inner journey" such as tabbed navigation, user registration, store checkout, or other independent journeys that represent a subsection of your overall application.
+一个应用可以使用不止一个 [Navigator]。将一个 [Navigator] 嵌套在另一个 [Navigator] 之下，可以用来创建一段"内部旅程"，例如标签页导航、用户注册、商店结账，或其他代表整个应用某个子部分的独立流程。
 
-#### Example
+#### 示例
 
-It is standard practice for iOS apps to use tabbed navigation where each tab maintains its own navigation history. Therefore, each tab has its own [Navigator], creating a kind of "parallel navigation."
+对于 iOS 应用来说，使用标签页导航、让每个标签页维护各自的导航历史，是一种标准做法。因此，每个标签页都拥有自己的 [Navigator]，从而形成一种"并行导航"。
 
-In addition to the parallel navigation of the tabs, it is still possible to launch full-screen pages that completely cover the tabs. For example: an on-boarding flow, or an alert dialog. Therefore, there must exist a "root" [Navigator] that sits above the tab navigation. As a result, each of the tab's [Navigator]s are actually nested [Navigator]s sitting below a single root [Navigator].
+除了标签页的并行导航之外，仍然可以启动完全覆盖标签页的全屏页面，例如引导流程或警告对话框。因此，必须存在一个位于标签页导航之上的"根" [Navigator]。因此，每个标签页的 [Navigator] 实际上都是嵌套在单一根 [Navigator] 之下的嵌套 [Navigator]。
 
-In practice, the nested [Navigator]s for tabbed navigation sit in the [WidgetsApp] and [CupertinoTabView] widgets and do not need to be explicitly created or managed.
+在实践中，用于标签页导航的嵌套 [Navigator] 位于 [WidgetsApp] 和 [CupertinoTabView] 组件内部，不需要显式创建或管理。
 
 {@tool sample}
-The following example demonstrates how a nested [Navigator] can be used to present a standalone user registration journey.
+下面的示例演示了如何使用嵌套 [Navigator] 来呈现一段独立的用户注册流程。
 
-Even though this example uses two [Navigator]s to demonstrate nested [Navigator]s, a similar result is possible using only a single [Navigator].
+虽然这个示例使用了两个 [Navigator] 来演示嵌套 [Navigator]，但仅用一个 [Navigator] 也能得到类似的效果。
 
-Run this example with `flutter run --route=/signup` to start it with the signup flow instead of on the home page.
+用 `flutter run --route=/signup` 运行此示例，会以注册流程而不是主页启动它。
 
 ** See code in examples/api/lib/widgets/navigator/navigator.0.dart **
 {@end-tool}
 
-[Navigator.of] operates on the nearest ancestor [Navigator] from the given [BuildContext]. Be sure to provide a [BuildContext] below the intended [Navigator], especially in large `build` methods where nested [Navigator]s are created. The [Builder] widget can be used to access a [BuildContext] at a desired location in the widget subtree.
+[Navigator.of] 是基于给定 [BuildContext] 最近的祖先 [Navigator] 来操作的。请务必在预期的 [Navigator] 下方提供 [BuildContext]，尤其是在创建了嵌套 [Navigator] 的大型 `build` 方法中。[Builder] 组件可用于在组件子树中的所需位置获取 [BuildContext]。
 
-### Finding the enclosing route
+### 查找所在的路由
 
-In the common case of a modal route, the enclosing route can be obtained from inside a build method using [ModalRoute.of]. To determine if the enclosing route is the active route (e.g. so that controls can be dimmed when the route is not active), the [Route.isCurrent] property can be checked on the returned route.
+在常见的模态路由场景中，可以在 build 方法内部使用 [ModalRoute.of] 获取所在的路由。要判断所在的路由是否是活跃路由（例如，以便在路由未激活时把控件调暗），可以检查返回路由上的 [Route.isCurrent] 属性。
 
-## State Restoration
+## 状态恢复
 
-If provided with a [restorationScopeId] and when surrounded by a valid [RestorationScope] the [Navigator] will restore its state by recreating the current history stack of [Route]s during state restoration and by restoring the internal state of those [Route]s. However, not all [Route]s on the stack can be restored:
+如果提供了 [restorationScopeId]，并且被一个有效的 [RestorationScope] 包裹，[Navigator] 就会在状态恢复期间通过重新创建当前的 [Route] 历史栈、并恢复这些 [Route] 的内部状态来恢复自身的状态。不过，栈上并非所有 [Route] 都能被恢复：
 
-- [Page]-based routes restore their state if [Page.restorationId] is provided.
-- [Route]s added with the classic imperative API ([push], [pushNamed], and friends) can never restore their state.
-- A [Route] added with the restorable imperative API ([restorablePush], [restorablePushNamed], and all other imperative methods with "restorable" in their name) restores its state if all routes below it up to and including the first [Page]-based route below it are restored. If there is no [Page]-based route below it, it only restores its state if all routes below it restore theirs.
+- 如果提供了 [Page.restorationId]，基于页面的路由会恢复其状态。
+- 通过经典命令式 API（[push]、[pushNamed] 等）添加的 [Route] 永远不能恢复其状态。
+- 通过可恢复的命令式 API（[restorablePush]、[restorablePushNamed]，以及其他所有名称中带有 "restorable" 的命令式方法）添加的 [Route]，如果它下方直到（并包括）第一个基于页面的路由为止的所有路由都被恢复了，它就会恢复自己的状态。如果它下方没有基于页面的路由，那么只有当它下方所有路由都恢复了自身状态时，它才会恢复自己的状态。
 
-If a [Route] is deemed restorable, the [Navigator] will set its [Route.restorationScopeId] to a non-null value. Routes can use that ID to store and restore their own state. As an example, the [ModalRoute] will use this ID to create a [RestorationScope] for its content widgets.
+如果某个 [Route] 被判定为可恢复，[Navigator] 会把它的 [Route.restorationScopeId] 设为一个非空值。路由可以用这个 ID 来存储和恢复自己的状态。举例来说，[ModalRoute] 就会用这个 ID 为其内容组件创建一个 [RestorationScope]。
 
 ## 构造函数
 
@@ -216,18 +216,19 @@ const Navigator({
 })
 ```
 
-Creates a widget that maintains a stack-based history of child widgets.
+创建一个维护基于栈的子组件历史记录的组件。
 
-If the [pages] is not empty, the [onPopPage] must not be null.
+如果 [pages] 不为空，[onPopPage] 就不能为 null。
 
 ## 静态属性
 
 ### defaultRouteName
-The name for the default route of the application.
 
-See also:
+应用默认路由的名称。
 
-- [dart:ui.PlatformDispatcher.defaultRouteName], which reflects the route that the application was started with.
+另请参阅：
+
+- [dart:ui.PlatformDispatcher.defaultRouteName]，它反映了应用启动时所使用的路由。
 
 ## 静态方法
 
@@ -237,19 +238,19 @@ See also:
 bool canPop(BuildContext context)
 ```
 
-Whether the navigator that most tightly encloses the given context can be popped.
+最紧密包裹给定 context 的 navigator 是否可以出栈。
 
 {@template flutter.widgets.navigator.canPop}
-The initial route cannot be popped off the navigator, which implies that this function returns true only if popping the navigator would not remove the initial route.
+初始路由无法从 navigator 中出栈，这意味着只有当出栈不会移除初始路由时，此函数才会返回 true。
 
-If there is no [Navigator] in scope, returns false.
+如果作用域内没有 [Navigator]，则返回 false。
 
-Does not consider anything that might externally prevent popping, such as [PopEntry].
+不考虑任何可能从外部阻止出栈的因素，例如 [PopEntry]。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [Route.isFirst], which returns true for routes for which [canPop] returns false.
+- [Route.isFirst]，对于那些 [canPop] 返回 false 的路由，它会返回 true。
 
 ### defaultGenerateInitialRoutes
 
@@ -260,13 +261,13 @@ List<Route<dynamic>> defaultGenerateInitialRoutes(
 )
 ```
 
-Turn a route name into a set of [Route] objects.
+将一个路由名称转换成一组 [Route] 对象。
 
-This is the default value of [onGenerateInitialRoutes], which is used if [initialRoute] is not null.
+这是 [onGenerateInitialRoutes] 的默认值，会在 [initialRoute] 不为 null 时使用。
 
-If this string starts with a `/` character and has multiple `/` characters in it, then the string is split on those characters and substrings from the start of the string up to each such character are, in turn, used as routes to push.
+如果这个字符串以 `/` 字符开头，并且内部有多个 `/` 字符，那么该字符串会按这些字符被拆分，从字符串开头到每个这样的字符为止的子字符串，会依次被用作要压入的路由。
 
-For example, if the route `/stocks/HOOLI` was used as the [initialRoute], then the [Navigator] would push the following routes on startup: `/`, `/stocks`, `/stocks/HOOLI`. This enables deep linking while allowing the application to maintain a predictable route history.
+例如，如果 `/stocks/HOOLI` 被用作 [initialRoute]，[Navigator] 就会在启动时依次压入以下路由：`/`、`/stocks`、`/stocks/HOOLI`。这既能实现深层链接，又能让应用保持可预测的路由历史。
 
 ### maybeOf
 
@@ -277,9 +278,9 @@ NavigatorState? maybeOf(
 })
 ```
 
-The state from the closest instance of this class that encloses the given context, if any.
+来自最近一个包裹给定 context 的此类实例的 state（如果存在的话）。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 NavigatorState? navigatorState = Navigator.maybeOf(context);
@@ -291,11 +292,11 @@ if (navigatorState != null) {
 }
 ```
 
-If `rootNavigator` is set to true, the state from the furthest instance of this class is given instead. Useful for pushing contents above all subsequent instances of [Navigator].
+如果 `rootNavigator` 被设为 true，则会改为返回最远一个此类实例的 state。这在需要把内容压入到所有后续 [Navigator] 实例之上时很有用。
 
-Will return null if there is no ancestor [Navigator] in the `context`.
+如果 `context` 中没有祖先 [Navigator]，则返回 null。
 
-This method can be expensive (it walks the element tree).
+此方法可能开销较大（它会遍历 element 树）。
 
 ### maybePop
 
@@ -303,24 +304,24 @@ This method can be expensive (it walks the element tree).
 Future<bool> maybePop(BuildContext context, [T? result])
 ```
 
-Consults the current route's [Route.popDisposition] getter or [Route.willPop] method, and acts accordingly, potentially popping the route as a result; returns whether the pop request should be considered handled.
+查询当前路由的 [Route.popDisposition] getter 或 [Route.willPop] 方法，并据此采取相应行动，其结果可能会出栈该路由；返回该出栈请求是否应被视为已处理。
 
 {@template flutter.widgets.navigator.maybePop}
-If the [RoutePopDisposition] is [RoutePopDisposition.pop], then the [pop] method is called, and this method returns true, indicating that it handled the pop request.
+如果 [RoutePopDisposition] 是 [RoutePopDisposition.pop]，就会调用 [pop] 方法，并且此方法返回 true，表明它已处理该出栈请求。
 
-If the [RoutePopDisposition] is [RoutePopDisposition.doNotPop], then this method returns true, but does not do anything beyond that.
+如果 [RoutePopDisposition] 是 [RoutePopDisposition.doNotPop]，此方法会返回 true，但除此之外不做任何事情。
 
-If the [RoutePopDisposition] is [RoutePopDisposition.bubble], then this method returns false, and the caller is responsible for sending the request to the containing scope (e.g. by closing the application).
+如果 [RoutePopDisposition] 是 [RoutePopDisposition.bubble]，此方法会返回 false，调用方需要自行负责把该请求发送给包含它的作用域（例如通过关闭应用）。
 
-This method is typically called for a user-initiated [pop]. For example on Android it's called by the binding for the system's back button.
+此方法通常是针对用户发起的 [pop] 操作而被调用的。例如在 Android 上，它是由系统返回按钮的绑定调用的。
 
-The `T` type argument is the type of the return value of the current route. (Typically this isn't known; consider specifying `dynamic` or `Null`.)
+类型参数 `T` 是当前路由返回值的类型。（通常这是未知的，可以考虑指定为 `dynamic` 或 `Null`。）
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [Form], which provides an `onWillPop` callback that enables the form to veto a [pop] initiated by the app's back button.
-- [ModalRoute], which provides a `scopedWillPopCallback` that can be used to define the route's `willPop` method.
+- [Form]，它提供了一个 `onWillPop` 回调，使表单能够否决由应用返回按钮发起的 [pop] 操作。
+- [ModalRoute]，它提供了一个 `scopedWillPopCallback`，可用于定义该路由的 `willPop` 方法。
 
 ### of
 
@@ -331,9 +332,9 @@ NavigatorState of(
 })
 ```
 
-The state from the closest instance of this class that encloses the given context.
+来自最近一个包裹给定 context 的此类实例的 state。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 Navigator.of(context)
@@ -342,11 +343,11 @@ Navigator.of(context)
   ..pushNamed('/settings');
 ```
 
-If `rootNavigator` is set to true, the state from the furthest instance of this class is given instead. Useful for pushing contents above all subsequent instances of [Navigator].
+如果 `rootNavigator` 被设为 true，则会改为返回最远一个此类实例的 state。这在需要把内容压入到所有后续 [Navigator] 实例之上时很有用。
 
-If there is no [Navigator] in the given `context`, this function will throw a [FlutterError] in debug mode, and an exception in release mode.
+如果给定的 `context` 中没有 [Navigator]，此函数会在调试模式下抛出 [FlutterError]，并在发布模式下抛出异常。
 
-This method can be expensive (it walks the element tree).
+此方法可能开销较大（它会遍历 element 树）。
 
 ### pop
 
@@ -354,32 +355,33 @@ This method can be expensive (it walks the element tree).
 void pop(BuildContext context, [T? result])
 ```
 
-Pop the top-most route off the navigator that most tightly encloses the given context.
+将最紧密包裹给定 context 的 navigator 上最顶层的路由出栈。
 
 {@template flutter.widgets.navigator.pop}
-The current route's [Route.didPop] method is called first. If that method returns false, then the route remains in the [Navigator]'s history (the route is expected to have popped some internal state; see e.g. [LocalHistoryRoute]). Otherwise, the rest of this description applies.
+首先会调用当前路由的 [Route.didPop] 方法。如果该方法返回 false，该路由就会保留在 [Navigator] 的历史记录中（这种情况下，预期该路由是出栈了某个内部状态，参阅例如 [LocalHistoryRoute]）。否则，以下描述均适用。
 
-If non-null, `result` will be used as the result of the route that is popped; the future that had been returned from pushing the popped route will complete with `result`. Routes such as dialogs or popup menus typically use this mechanism to return the value selected by the user to the widget that created their route. The type of `result`, if provided, must match the type argument of the class of the popped route (`T`).
+如果 `result` 不为 null，就会将其用作被出栈路由的结果；压入该路由时所返回的 future 会以 `result` 完成。像对话框或 popup 菜单这样的路由，通常用这种机制把用户选择的值返回给创建它们路由的组件。如果提供了 `result`，其类型必须与被出栈路由所属类的类型参数（`T`）匹配。
 
-The popped route and the route below it are notified (see [Route.didPop], [Route.didComplete], and [Route.didPopNext]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didPop]).
+被出栈的路由及其下方的路由都会收到通知（参阅 [Route.didPop]、[Route.didComplete] 和 [Route.didPopNext]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didPop]）。
 
-The `T` type argument is the type of the return value of the popped route.
+类型参数 `T` 是被出栈路由返回值的类型。
 
-The type of `result`, if provided, must match the type argument of the class of the popped route (`T`).
+如果提供了 `result`，其类型必须与被出栈路由所属类的类型参数（`T`）匹配。
 {@endtemplate}
 
 {@tool snippet}
 
-Typical usage for closing a route is as follows:
+关闭一个路由的典型用法如下：
 
 ```dart
 void _close() {
   Navigator.pop(context);
 }
 ```
+
 {@end-tool}
 
-A dialog box might be closed with a result:
+对话框可能会带着一个结果被关闭：
 
 ```dart
 void _accept() {
@@ -398,20 +400,20 @@ Future<T?> popAndPushNamed(
 })
 ```
 
-Pop the current route off the navigator that most tightly encloses the given context and push a named route in its place.
+将最紧密包裹给定 context 的 navigator 上的当前路由出栈，并压入一个具名路由取而代之。
 
 {@template flutter.widgets.navigator.popAndPushNamed}
-The popping of the previous route is handled as per [pop].
+之前路由的出栈按照 [pop] 的方式处理。
 
-The new route's name will be passed to the [Navigator.onGenerateRoute] callback. The returned route will be pushed into the navigator.
+新路由的名称会被传给 [Navigator.onGenerateRoute] 回调。返回的路由会被压入 navigator。
 
-The new route, the old route, and the route below the old route (if any) are all notified (see [Route.didPop], [Route.didComplete], [Route.didPopNext], [Route.didPush], and [Route.didChangeNext]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didPop] and [NavigatorObserver.didPush]). The animations for the pop and the push are performed simultaneously, so the route below may be briefly visible even if both the old route and the new route are opaque (see [TransitionRoute.opaque]).
+新路由、旧路由，以及旧路由下方的路由（如果有的话）都会收到通知（参阅 [Route.didPop]、[Route.didComplete]、[Route.didPopNext]、[Route.didPush] 和 [Route.didChangeNext]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didPop] 和 [NavigatorObserver.didPush]）。出栈和压入的动画是同时进行的，所以即使旧路由和新路由都不透明（参阅 [TransitionRoute.opaque]），下方的路由也可能会短暂可见。
 
-Ongoing gestures within the current route are canceled when a new route is pushed.
+当压入新路由时，当前路由内正在进行的手势会被取消。
 
-The `T` type argument is the type of the return value of the new route, and `TO` is the return value type of the old route.
+类型参数 `T` 是新路由返回值的类型，`TO` 是旧路由返回值的类型。
 
-To use [popAndPushNamed], a [Navigator.onGenerateRoute] callback must be provided.
+要使用 [popAndPushNamed]，必须提供一个 [Navigator.onGenerateRoute] 回调。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushNamed.returnValue}
@@ -420,18 +422,19 @@ To use [popAndPushNamed], a [Navigator.onGenerateRoute] callback must be provide
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _selectAccessibility() {
   Navigator.popAndPushNamed(context, '/settings/accessibility');
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePopAndPushNamed], which pushes a new route that can be restored during state restoration.
+- [restorablePopAndPushNamed]，它压入一个可以在状态恢复期间被恢复的新路由。
 
 ### popUntil
 
@@ -439,27 +442,28 @@ See also:
 void popUntil(BuildContext context, RoutePredicate predicate)
 ```
 
-Calls [pop] repeatedly on the navigator that most tightly encloses the given context until the predicate returns true.
+在最紧密包裹给定 context 的 navigator 上，反复调用 [pop]，直到该谓词返回 true 为止。
 
 {@template flutter.widgets.navigator.popUntil}
-The predicate may be applied to the same route more than once if [Route.willHandlePopInternally] is true.
+如果 [Route.willHandlePopInternally] 为 true，该谓词可能会被应用到同一个路由上不止一次。
 
-To pop until a route with a certain name, use the [RoutePredicate] returned from [ModalRoute.withName].
+要出栈直到某个具有特定名称的路由为止，可以使用从 [ModalRoute.withName] 返回的 [RoutePredicate]。
 
-The routes are closed with null as their `return` value.
+这些路由会以 null 作为它们的 `return` 值被关闭。
 
-See [pop] for more details of the semantics of popping a route.
+关于出栈路由的语义的更多细节，参阅 [pop]。
 {@endtemplate}
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _logout() {
   Navigator.popUntil(context, ModalRoute.withName('/login'));
 }
 ```
+
 {@end-tool}
 
 ### popUntilWithResult
@@ -472,9 +476,9 @@ void popUntilWithResult(
 )
 ```
 
-Calls [pop] repeatedly on the navigator that most tightly encloses the given context until the predicate returns true, returning the [result] to the last popped route.
+在最紧密包裹给定 context 的 navigator 上，反复调用 [pop]，直到该谓词返回 true 为止，并将 [result] 返回给最后一个被出栈的路由。
 
-The `T` type argument is the type of the return value of the last popped route.
+类型参数 `T` 是最后一个被出栈路由返回值的类型。
 
 {@macro flutter.widgets.navigator.popUntil}
 
@@ -484,21 +488,21 @@ The `T` type argument is the type of the return value of the last popped route.
 Future<T?> push(BuildContext context, Route<T> route)
 ```
 
-Push the given route onto the navigator that most tightly encloses the given context.
+将给定的路由压入最紧密包裹给定 context 的 navigator。
 
 {@template flutter.widgets.navigator.push}
-The new route and the previous route (if any) are notified (see [Route.didPush] and [Route.didChangeNext]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didPush]).
+新路由与之前的路由（如果有的话）都会收到通知（参阅 [Route.didPush] 和 [Route.didChangeNext]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didPush]）。
 
-Ongoing gestures within the current route are canceled when a new route is pushed.
+当压入新路由时，当前路由内正在进行的手势会被取消。
 
-The `T` type argument is the type of the return value of the route.
+类型参数 `T` 是该路由返回值的类型。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushNamed.returnValue}
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _openMyPage() {
@@ -510,11 +514,12 @@ void _openMyPage() {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePush], which pushes a route that can be restored during state restoration.
+- [restorablePush]，它压入一个可以在状态恢复期间被恢复的路由。
 
 ### pushAndRemoveUntil
 
@@ -526,29 +531,29 @@ Future<T?> pushAndRemoveUntil(
 )
 ```
 
-Push the given route onto the navigator that most tightly encloses the given context, and then remove all the previous routes until the `predicate` returns true.
+将给定的路由压入最紧密包裹给定 context 的 navigator，然后移除之前的所有路由，直到 `predicate` 返回 true 为止。
 
 {@template flutter.widgets.navigator.pushAndRemoveUntil}
-The predicate may be applied to the same route more than once if [Route.willHandlePopInternally] is true.
+如果 [Route.willHandlePopInternally] 为 true，该谓词可能会被应用到同一个路由上不止一次。
 
-To remove routes until a route with a certain name, use the [RoutePredicate] returned from [ModalRoute.withName].
+要移除路由直到某个具有特定名称的路由为止，可以使用从 [ModalRoute.withName] 返回的 [RoutePredicate]。
 
-To remove all the routes below the pushed route, use a [RoutePredicate] that always returns false (e.g. `(Route<dynamic> route) => false`).
+要移除被压入路由下方的所有路由，可以使用一个始终返回 false 的 [RoutePredicate]（例如 `(Route<dynamic> route) => false`）。
 
-The removed routes are removed without being completed, so this method does not take a return value argument.
+被移除的路由在移除时不会被完成，所以此方法不接受返回值参数。
 
-The newly pushed route and its preceding route are notified for [Route.didPush]. After removal, the new route and its new preceding route, (the route below the bottommost removed route) are notified through [Route.didChangeNext]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didPush] and [NavigatorObserver.didRemove]). The removed routes are disposed of and notified, once the new route has finished animating. The futures that had been returned from pushing those routes will complete.
+新压入的路由及其前一个路由会收到 [Route.didPush] 的通知。移除完成后，新路由及其新的前一个路由（即最底层被移除路由下方的那个路由）会通过 [Route.didChangeNext] 收到通知。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didPush] 和 [NavigatorObserver.didRemove]）。一旦新路由完成动画，被移除的路由就会被销毁并收到通知，压入这些路由时所返回的 future 也会随之完成。
 
-Ongoing gestures within the current route are canceled when a new route is pushed.
+当压入新路由时，当前路由内正在进行的手势会被取消。
 
-The `T` type argument is the type of the return value of the new route.
+类型参数 `T` 是新路由返回值的类型。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushNamed.returnValue}
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _finishAccountCreation() {
@@ -559,11 +564,12 @@ void _finishAccountCreation() {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushAndRemoveUntil], which pushes a route that can be restored during state restoration.
+- [restorablePushAndRemoveUntil]，它压入一个可以在状态恢复期间被恢复的路由。
 
 ### pushNamed
 
@@ -575,44 +581,45 @@ Future<T?> pushNamed(
 })
 ```
 
-Push a named route onto the navigator that most tightly encloses the given context.
+将一个具名路由压入最紧密包裹给定 context 的 navigator。
 
 {@template flutter.widgets.navigator.pushNamed}
-The route name will be passed to the [Navigator.onGenerateRoute] callback. The returned route will be pushed into the navigator.
+路由名称会被传给 [Navigator.onGenerateRoute] 回调。返回的路由会被压入 navigator。
 
-The new route and the previous route (if any) are notified (see [Route.didPush] and [Route.didChangeNext]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didPush]).
+新路由与之前的路由（如果有的话）都会收到通知（参阅 [Route.didPush] 和 [Route.didChangeNext]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didPush]）。
 
-Ongoing gestures within the current route are canceled when a new route is pushed.
+当压入新路由时，当前路由内正在进行的手势会被取消。
 
-The `T` type argument is the type of the return value of the route.
+类型参数 `T` 是该路由返回值的类型。
 
-To use [pushNamed], an [Navigator.onGenerateRoute] callback must be provided,
+要使用 [pushNamed]，必须提供一个 [Navigator.onGenerateRoute] 回调。
 {@endtemplate}
 
 {@template flutter.widgets.navigator.pushNamed.returnValue}
-Returns a [Future] that completes to the `result` value passed to [pop] when the pushed route is popped off the navigator.
+返回一个 [Future]，当被压入的路由从 navigator 出栈时，它会以传给 [pop] 的 `result` 值完成。
 {@endtemplate}
 
 {@template flutter.widgets.Navigator.pushNamed}
-The provided `arguments` are passed to the pushed route via [RouteSettings.arguments]. Any object can be passed as `arguments` (e.g. a [String], [int], or an instance of a custom `MyRouteArguments` class). Often, a [Map] is used to pass key-value pairs.
+提供的 `arguments` 会通过 [RouteSettings.arguments] 传给被压入的路由。任何对象都可以作为 `arguments` 传入（例如 [String]、[int]，或自定义 `MyRouteArguments` 类的实例）。通常会用 [Map] 来传递键值对。
 
-The `arguments` may be used in [Navigator.onGenerateRoute] or [Navigator.onUnknownRoute] to construct the route.
+`arguments` 可以在 [Navigator.onGenerateRoute] 或 [Navigator.onUnknownRoute] 中用于构造该路由。
 {@endtemplate}
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _didPushButton() {
   Navigator.pushNamed(context, '/settings');
 }
 ```
+
 {@end-tool}
 
 {@tool snippet}
 
-The following example shows how to pass additional `arguments` to the route:
+下面的示例展示了如何向路由传递额外的 `arguments`：
 
 ```dart
 void _showBerlinWeather() {
@@ -626,11 +633,12 @@ void _showBerlinWeather() {
   );
 }
 ```
+
 {@end-tool}
 
 {@tool snippet}
 
-The following example shows how to pass a custom Object to the route:
+下面的示例展示了如何向路由传递一个自定义 Object：
 
 ```dart
 class WeatherRouteArguments {
@@ -651,11 +659,12 @@ void _showWeather() {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushNamed], which pushes a route that can be restored during state restoration.
+- [restorablePushNamed]，它压入一个可以在状态恢复期间被恢复的路由。
 
 ### pushNamedAndRemoveUntil
 
@@ -668,26 +677,26 @@ Future<T?> pushNamedAndRemoveUntil(
 })
 ```
 
-Push the route with the given name onto the navigator that most tightly encloses the given context, and then remove all the previous routes until the `predicate` returns true.
+将具有给定名称的路由压入最紧密包裹给定 context 的 navigator，然后移除之前的所有路由，直到 `predicate` 返回 true 为止。
 
 {@template flutter.widgets.navigator.pushNamedAndRemoveUntil}
-The predicate may be applied to the same route more than once if [Route.willHandlePopInternally] is true.
+如果 [Route.willHandlePopInternally] 为 true，该谓词可能会被应用到同一个路由上不止一次。
 
-To remove routes until a route with a certain name, use the [RoutePredicate] returned from [ModalRoute.withName].
+要移除路由直到某个具有特定名称的路由为止，可以使用从 [ModalRoute.withName] 返回的 [RoutePredicate]。
 
-To remove all the routes below the pushed route, use a [RoutePredicate] that always returns false (e.g. `(Route<dynamic> route) => false`).
+要移除被压入路由下方的所有路由，可以使用一个始终返回 false 的 [RoutePredicate]（例如 `(Route<dynamic> route) => false`）。
 
-The removed routes are removed without being completed, so this method does not take a return value argument.
+被移除的路由在移除时不会被完成，所以此方法不接受返回值参数。
 
-The new route's name (`routeName`) will be passed to the [Navigator.onGenerateRoute] callback. The returned route will be pushed into the navigator.
+新路由的名称（`routeName`）会被传给 [Navigator.onGenerateRoute] 回调。返回的路由会被压入 navigator。
 
-The new route and the route below the bottommost removed route (which becomes the route below the new route) are notified (see [Route.didPush] and [Route.didChangeNext]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didPush] and [NavigatorObserver.didRemove]). The removed routes are disposed, once the new route has finished animating, and the futures that had been returned from pushing those routes will complete.
+新路由，以及最底层被移除路由下方的那个路由（它会成为新路由下方的路由）都会收到通知（参阅 [Route.didPush] 和 [Route.didChangeNext]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didPush] 和 [NavigatorObserver.didRemove]）。一旦新路由完成动画，被移除的路由就会被销毁，压入这些路由时所返回的 future 也会随之完成。
 
-Ongoing gestures within the current route are canceled when a new route is pushed.
+当压入新路由时，当前路由内正在进行的手势会被取消。
 
-The `T` type argument is the type of the return value of the new route.
+类型参数 `T` 是新路由返回值的类型。
 
-To use [pushNamedAndRemoveUntil], an [Navigator.onGenerateRoute] callback must be provided.
+要使用 [pushNamedAndRemoveUntil]，必须提供一个 [Navigator.onGenerateRoute] 回调。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushNamed.returnValue}
@@ -696,18 +705,19 @@ To use [pushNamedAndRemoveUntil], an [Navigator.onGenerateRoute] callback must b
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _resetToCalendar() {
   Navigator.pushNamedAndRemoveUntil(context, '/calendar', ModalRoute.withName('/'));
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushNamedAndRemoveUntil], which pushes a new route that can be restored during state restoration.
+- [restorablePushNamedAndRemoveUntil]，它压入一个可以在状态恢复期间被恢复的新路由。
 
 ### pushReplacement
 
@@ -719,23 +729,23 @@ Future<T?> pushReplacement(
 })
 ```
 
-Replace the current route of the navigator that most tightly encloses the given context by pushing the given route and then disposing the previous route once the new route has finished animating in.
+通过压入给定的路由，替换最紧密包裹给定 context 的 navigator 的当前路由，并在新路由完成入场动画后销毁之前的路由。
 
 {@template flutter.widgets.navigator.pushReplacement}
-If non-null, `result` will be used as the result of the route that is removed; the future that had been returned from pushing that old route will complete with `result`. Routes such as dialogs or popup menus typically use this mechanism to return the value selected by the user to the widget that created their route. The type of `result`, if provided, must match the type argument of the class of the old route (`TO`).
+如果 `result` 不为 null，就会将其用作被移除路由的结果；压入该旧路由时所返回的 future 会以 `result` 完成。像对话框或 popup 菜单这样的路由，通常用这种机制把用户选择的值返回给创建它们路由的组件。如果提供了 `result`，其类型必须与旧路由所属类的类型参数（`TO`）匹配。
 
-The new route and the route below the removed route are notified (see [Route.didPush] and [Route.didChangeNext]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didReplace]). The removed route is notified once the new route has finished animating (see [Route.didComplete]).
+新路由及被移除路由下方的路由都会收到通知（参阅 [Route.didPush] 和 [Route.didChangeNext]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didReplace]）。一旦新路由完成动画，被移除的路由就会收到通知（参阅 [Route.didComplete]）。
 
-Ongoing gestures within the current route are canceled when a new route is pushed.
+当压入新路由时，当前路由内正在进行的手势会被取消。
 
-The `T` type argument is the type of the return value of the new route, and `TO` is the type of the return value of the old route.
+类型参数 `T` 是新路由返回值的类型，`TO` 是旧路由返回值的类型。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushNamed.returnValue}
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _completeLogin() {
@@ -747,11 +757,12 @@ void _completeLogin() {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushReplacement], which pushes a replacement route that can be restored during state restoration.
+- [restorablePushReplacement]，它压入一个可以在状态恢复期间被恢复的替换路由。
 
 ### pushReplacementNamed
 
@@ -764,20 +775,20 @@ Future<T?> pushReplacementNamed(
 })
 ```
 
-Replace the current route of the navigator that most tightly encloses the given context by pushing the route named [routeName] and then disposing the previous route once the new route has finished animating in.
+通过压入名为 [routeName] 的路由，替换最紧密包裹给定 context 的 navigator 的当前路由，并在新路由完成入场动画后销毁之前的路由。
 
 {@template flutter.widgets.navigator.pushReplacementNamed}
-If non-null, `result` will be used as the result of the route that is removed; the future that had been returned from pushing that old route will complete with `result`. Routes such as dialogs or popup menus typically use this mechanism to return the value selected by the user to the widget that created their route. The type of `result`, if provided, must match the type argument of the class of the old route (`TO`).
+如果 `result` 不为 null，就会将其用作被移除路由的结果；压入该旧路由时所返回的 future 会以 `result` 完成。像对话框或 popup 菜单这样的路由，通常用这种机制把用户选择的值返回给创建它们路由的组件。如果提供了 `result`，其类型必须与旧路由所属类的类型参数（`TO`）匹配。
 
-The route name will be passed to the [Navigator.onGenerateRoute] callback. The returned route will be pushed into the navigator.
+路由名称会被传给 [Navigator.onGenerateRoute] 回调。返回的路由会被压入 navigator。
 
-The new route and the route below the removed route are notified (see [Route.didPush] and [Route.didChangeNext]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didReplace]). The removed route is notified once the new route has finished animating (see [Route.didComplete]). The removed route's exit animation is not run (see [popAndPushNamed] for a variant that animates the removed route).
+新路由及被移除路由下方的路由都会收到通知（参阅 [Route.didPush] 和 [Route.didChangeNext]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didReplace]）。一旦新路由完成动画，被移除的路由就会收到通知（参阅 [Route.didComplete]）。被移除路由的退出动画不会运行（关于会为被移除路由执行动画的变体，参阅 [popAndPushNamed]）。
 
-Ongoing gestures within the current route are canceled when a new route is pushed.
+当压入新路由时，当前路由内正在进行的手势会被取消。
 
-The `T` type argument is the type of the return value of the new route, and `TO` is the type of the return value of the old route.
+类型参数 `T` 是新路由返回值的类型，`TO` 是旧路由返回值的类型。
 
-To use [pushReplacementNamed], a [Navigator.onGenerateRoute] callback must be provided.
+要使用 [pushReplacementNamed]，必须提供一个 [Navigator.onGenerateRoute] 回调。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushNamed.returnValue}
@@ -786,18 +797,19 @@ To use [pushReplacementNamed], a [Navigator.onGenerateRoute] callback must be pr
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _switchToBrightness() {
   Navigator.pushReplacementNamed(context, '/settings/brightness');
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushReplacementNamed], which pushes a replacement route that can be restored during state restoration.
+- [restorablePushReplacementNamed]，它压入一个可以在状态恢复期间被恢复的替换路由。
 
 ### removeRoute
 
@@ -805,25 +817,25 @@ See also:
 void removeRoute(BuildContext context, Route<T> route, [T? result])
 ```
 
-Immediately remove `route` from the navigator that most tightly encloses the given context, and [Route.dispose] it.
+立即将 `route` 从最紧密包裹给定 context 的 navigator 中移除，并对其调用 [Route.dispose]。
 
 {@template flutter.widgets.navigator.removeRoute}
-No animations are run as a result of this method call.
+调用此方法不会运行任何动画。
 
-The routes below and above the removed route are notified (see [Route.didChangeNext] and [Route.didChangePrevious]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didRemove]). The removed route is disposed with its future completed.
+被移除路由的上下方路由都会收到通知（参阅 [Route.didChangeNext] 和 [Route.didChangePrevious]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didRemove]）。被移除的路由会被销毁，其 future 也会完成。
 
-The given `route` must be in the history; this method will throw an exception if it is not.
+给定的 `route` 必须处于历史记录中；否则此方法会抛出异常。
 
-If non-null, `result` will be used as the result of the route that is removed; the future that had been returned from pushing the removed route will complete with `result`. If provided, must match the type argument of the class of the popped route (`T`).
+如果 `result` 不为 null，就会将其用作被移除路由的结果；压入该路由时所返回的 future 会以 `result` 完成。如果提供了 `result`，其类型必须与被出栈路由所属类的类型参数（`T`）匹配。
 
-The `T` type argument is the type of the return value of the popped route.
+类型参数 `T` 是被出栈路由返回值的类型。
 
-The type of `result`, if provided, must match the type argument of the class of the removed route (`T`).
+如果提供了 `result`，其类型必须与被移除路由所属类的类型参数（`T`）匹配。
 
-Ongoing gestures within the current route are canceled.
+当前路由内正在进行的手势会被取消。
 {@endtemplate}
 
-This method is used, for example, to instantly dismiss dropdown menus that are up when the screen's orientation changes.
+例如，此方法可用于在屏幕方向变化时立即关闭当前显示的下拉菜单。
 
 ### removeRouteBelow
 
@@ -835,22 +847,22 @@ void removeRouteBelow(
 ])
 ```
 
-Immediately remove a route from the navigator that most tightly encloses the given context, and [Route.dispose] it. The route to be removed is the one below the given `anchorRoute`.
+立即从最紧密包裹给定 context 的 navigator 中移除一个路由，并对其调用 [Route.dispose]。要移除的路由是给定 `anchorRoute` 下方的那个路由。
 
 {@template flutter.widgets.navigator.removeRouteBelow}
-No animations are run as a result of this method call.
+调用此方法不会运行任何动画。
 
-The routes below and above the removed route are notified (see [Route.didChangeNext] and [Route.didChangePrevious]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didRemove]). The removed route is disposed with its future completed.
+被移除路由的上下方路由都会收到通知（参阅 [Route.didChangeNext] 和 [Route.didChangePrevious]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didRemove]）。被移除的路由会被销毁，其 future 也会完成。
 
-The given `anchorRoute` must be in the history and must have a route below it; this method will throw an exception if it is not or does not.
+给定的 `anchorRoute` 必须处于历史记录中，并且其下方必须存在一个路由；否则此方法会抛出异常。
 
-If non-null, `result` will be used as the result of the route that is removed; the future that had been returned from pushing the removed route will complete with `result`. If provided, must match the type argument of the class of the popped route (`T`).
+如果 `result` 不为 null，就会将其用作被移除路由的结果；压入该路由时所返回的 future 会以 `result` 完成。如果提供了 `result`，其类型必须与被出栈路由所属类的类型参数（`T`）匹配。
 
-The `T` type argument is the type of the return value of the popped route.
+类型参数 `T` 是被出栈路由返回值的类型。
 
-The type of `result`, if provided, must match the type argument of the class of the removed route (`T`).
+如果提供了 `result`，其类型必须与被移除路由所属类的类型参数（`T`）匹配。
 
-Ongoing gestures within the current route are canceled.
+当前路由内正在进行的手势会被取消。
 {@endtemplate}
 
 ### replace
@@ -863,24 +875,24 @@ void replace(
 })
 ```
 
-Replaces a route on the navigator that most tightly encloses the given context with a new route.
+用一个新路由替换最紧密包裹给定 context 的 navigator 上的某个路由。
 
 {@template flutter.widgets.navigator.replace}
-The old route must not be currently visible, as this method skips the animations and therefore the removal would be jarring if it was visible. To replace the top-most route, consider [pushReplacement] instead, which _does_ animate the new route, and delays removing the old route until the new route has finished animating.
+旧路由此时不能处于可见状态，因为此方法会跳过动画，如果旧路由可见，移除操作就会显得很突兀。要替换最顶层的路由，可以考虑改用 [pushReplacement]——它*确实*会为新路由播放动画，并延迟移除旧路由，直到新路由完成动画为止。
 
-The removed route is removed and completed with a `null` value.
+被移除的路由会被移除，并以 `null` 值完成。
 
-The new route, the route below the new route (if any), and the route above the new route, are all notified (see [Route.didReplace], [Route.didChangeNext], and [Route.didChangePrevious]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didReplace]). The removed route is disposed with its future completed.
+新路由、新路由下方的路由（如果有的话），以及新路由上方的路由，都会收到通知（参阅 [Route.didReplace]、[Route.didChangeNext] 和 [Route.didChangePrevious]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didReplace]）。被移除的路由会被销毁，其 future 也会完成。
 
-This can be useful in combination with [removeRouteBelow] when building a non-linear user experience.
+在构建非线性用户体验时，此方法可以与 [removeRouteBelow] 结合使用，会很有帮助。
 
-The `T` type argument is the type of the return value of the new route.
+类型参数 `T` 是新路由返回值的类型。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [replaceRouteBelow], which is the same but identifies the route to be removed by reference to the route above it, rather than directly.
-- [restorableReplace], which adds a replacement route that can be restored during state restoration.
+- [replaceRouteBelow]，作用相同，但通过引用要移除路由上方的那个路由来确定要移除的路由，而不是直接指定。
+- [restorableReplace]，它添加一个可以在状态恢复期间被恢复的替换路由。
 
 ### replaceRouteBelow
 
@@ -892,22 +904,22 @@ void replaceRouteBelow(
 })
 ```
 
-Replaces a route on the navigator that most tightly encloses the given context with a new route. The route to be replaced is the one below the given `anchorRoute`.
+用一个新路由替换最紧密包裹给定 context 的 navigator 上的某个路由。要被替换的路由是给定 `anchorRoute` 下方的那个路由。
 
 {@template flutter.widgets.navigator.replaceRouteBelow}
-The old route must not be current visible, as this method skips the animations and therefore the removal would be jarring if it was visible. To replace the top-most route, consider [pushReplacement] instead, which _does_ animate the new route, and delays removing the old route until the new route has finished animating.
+旧路由此时不能处于可见状态，因为此方法会跳过动画，如果旧路由可见，移除操作就会显得很突兀。要替换最顶层的路由，可以考虑改用 [pushReplacement]——它*确实*会为新路由播放动画，并延迟移除旧路由，直到新路由完成动画为止。
 
-The removed route is removed and completed with a `null` value.
+被移除的路由会被移除，并以 `null` 值完成。
 
-The new route, the route below the new route (if any), and the route above the new route, are all notified (see [Route.didReplace], [Route.didChangeNext], and [Route.didChangePrevious]). If the [Navigator] has any [Navigator.observers], they will be notified as well (see [NavigatorObserver.didReplace]). The removed route is disposed with its future completed.
+新路由、新路由下方的路由（如果有的话），以及新路由上方的路由，都会收到通知（参阅 [Route.didReplace]、[Route.didChangeNext] 和 [Route.didChangePrevious]）。如果 [Navigator] 有任何 [Navigator.observers]，它们也会收到通知（参阅 [NavigatorObserver.didReplace]）。被移除的路由会被销毁，其 future 也会完成。
 
-The `T` type argument is the type of the return value of the new route.
+类型参数 `T` 是新路由返回值的类型。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [replace], which is the same but identifies the route to be removed directly.
-- [restorableReplaceRouteBelow], which adds a replacement route that can be restored during state restoration.
+- [replace]，作用相同，但直接指定要移除的路由。
+- [restorableReplaceRouteBelow]，它添加一个可以在状态恢复期间被恢复的替换路由。
 
 ### restorablePopAndPushNamed
 
@@ -920,10 +932,10 @@ String restorablePopAndPushNamed(
 })
 ```
 
-Pop the current route off the navigator that most tightly encloses the given context and push a named route in its place.
+将最紧密包裹给定 context 的 navigator 上的当前路由出栈，并压入一个具名路由取而代之。
 
 {@template flutter.widgets.navigator.restorablePopAndPushNamed}
-Unlike [Route]s pushed via [popAndPushNamed], [Route]s pushed with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [popAndPushNamed] 压入的 [Route] 不同，通过此方法压入的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.popAndPushNamed}
@@ -934,13 +946,14 @@ Unlike [Route]s pushed via [popAndPushNamed], [Route]s pushed with this method a
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _selectNetwork() {
   Navigator.restorablePopAndPushNamed(context, '/settings/network');
 }
 ```
+
 {@end-tool}
 
 ### restorablePush
@@ -953,24 +966,24 @@ String restorablePush(
 })
 ```
 
-Push a new route onto the navigator that most tightly encloses the given context.
+将一个新路由压入最紧密包裹给定 context 的 navigator。
 
 {@template flutter.widgets.navigator.restorablePush}
-Unlike [Route]s pushed via [push], [Route]s pushed with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [push] 压入的 [Route] 不同，通过此方法压入的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.push}
 
 {@template flutter.widgets.Navigator.restorablePush}
-The method takes a [RestorableRouteBuilder] as argument, which must be a _static_ function annotated with `@pragma('vm:entry-point')`. It must instantiate and return a new [Route] object that will be added to the navigator. The provided `arguments` object is passed to the `routeBuilder`. The navigator calls the static `routeBuilder` function again during state restoration to re-create the route object.
+此方法接受一个 [RestorableRouteBuilder] 作为参数，它必须是标注了 `@pragma('vm:entry-point')` 的*静态*函数。它必须实例化并返回一个将被添加到 navigator 的新 [Route] 对象。提供的 `arguments` 对象会被传给 `routeBuilder`。navigator 会在状态恢复期间再次调用这个静态的 `routeBuilder` 函数，以重新创建该路由对象。
 
-Any object that is serializable via the [StandardMessageCodec] can be passed as `arguments`. Often, a Map is used to pass key-value pairs.
+任何能通过 [StandardMessageCodec] 序列化的对象都可以作为 `arguments` 传入。通常会用 Map 来传递键值对。
 {@endtemplate}
 
 {@macro flutter.widgets.Navigator.restorablePushNamed.returnValue}
 
 {@tool dartpad}
-Typical usage is as follows:
+典型用法如下：
 
 ** See code in examples/api/lib/widgets/navigator/navigator.restorable_push.0.dart **
 {@end-tool}
@@ -986,10 +999,10 @@ String restorablePushAndRemoveUntil(
 })
 ```
 
-Push a new route onto the navigator that most tightly encloses the given context, and then remove all the previous routes until the `predicate` returns true.
+将一个新路由压入最紧密包裹给定 context 的 navigator，然后移除之前的所有路由，直到 `predicate` 返回 true 为止。
 
 {@template flutter.widgets.navigator.restorablePushAndRemoveUntil}
-Unlike [Route]s pushed via [pushAndRemoveUntil], [Route]s pushed with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [pushAndRemoveUntil] 压入的 [Route] 不同，通过此方法压入的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushAndRemoveUntil}
@@ -999,7 +1012,7 @@ Unlike [Route]s pushed via [pushAndRemoveUntil], [Route]s pushed with this metho
 {@macro flutter.widgets.Navigator.restorablePushNamed.returnValue}
 
 {@tool dartpad}
-Typical usage is as follows:
+典型用法如下：
 
 ** See code in examples/api/lib/widgets/navigator/navigator.restorable_push_and_remove_until.0.dart **
 {@end-tool}
@@ -1014,27 +1027,27 @@ String restorablePushNamed(
 })
 ```
 
-Push a named route onto the navigator that most tightly encloses the given context.
+将一个具名路由压入最紧密包裹给定 context 的 navigator。
 
 {@template flutter.widgets.navigator.restorablePushNamed}
-Unlike [Route]s pushed via [pushNamed], [Route]s pushed with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [pushNamed] 压入的 [Route] 不同，通过此方法压入的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushNamed}
 
 {@template flutter.widgets.Navigator.restorablePushNamed.arguments}
-The provided `arguments` are passed to the pushed route via [RouteSettings.arguments]. Any object that is serializable via the [StandardMessageCodec] can be passed as `arguments`. Often, a Map is used to pass key-value pairs.
+提供的 `arguments` 会通过 [RouteSettings.arguments] 传给被压入的路由。任何能通过 [StandardMessageCodec] 序列化的对象都可以作为 `arguments` 传入。通常会用 Map 来传递键值对。
 
-The arguments may be used in [Navigator.onGenerateRoute] or [Navigator.onUnknownRoute] to construct the route.
+这些 arguments 可以在 [Navigator.onGenerateRoute] 或 [Navigator.onUnknownRoute] 中用于构造该路由。
 {@endtemplate}
 
 {@template flutter.widgets.Navigator.restorablePushNamed.returnValue}
-The method returns an opaque ID for the pushed route that can be used by the [RestorableRouteFuture] to gain access to the actual [Route] object added to the navigator and its return value. You can ignore the return value of this method, if you do not care about the route object or the route's return value.
+此方法会为被压入的路由返回一个不透明 ID，[RestorableRouteFuture] 可以用它来获取被添加到 navigator 的实际 [Route] 对象及其返回值。如果你不关心该路由对象或其返回值，可以忽略此方法的返回值。
 {@endtemplate}
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _showParisWeather() {
@@ -1048,6 +1061,7 @@ void _showParisWeather() {
   );
 }
 ```
+
 {@end-tool}
 
 ### restorablePushNamedAndRemoveUntil
@@ -1061,10 +1075,10 @@ String restorablePushNamedAndRemoveUntil(
 })
 ```
 
-Push the route with the given name onto the navigator that most tightly encloses the given context, and then remove all the previous routes until the `predicate` returns true.
+将具有给定名称的路由压入最紧密包裹给定 context 的 navigator，然后移除之前的所有路由，直到 `predicate` 返回 true 为止。
 
 {@template flutter.widgets.navigator.restorablePushNamedAndRemoveUntil}
-Unlike [Route]s pushed via [pushNamedAndRemoveUntil], [Route]s pushed with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [pushNamedAndRemoveUntil] 压入的 [Route] 不同，通过此方法压入的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushNamedAndRemoveUntil}
@@ -1075,13 +1089,14 @@ Unlike [Route]s pushed via [pushNamedAndRemoveUntil], [Route]s pushed with this 
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _resetToOverview() {
   Navigator.restorablePushNamedAndRemoveUntil(context, '/overview', ModalRoute.withName('/'));
 }
 ```
+
 {@end-tool}
 
 ### restorablePushReplacement
@@ -1095,10 +1110,10 @@ String restorablePushReplacement(
 })
 ```
 
-Replace the current route of the navigator that most tightly encloses the given context by pushing a new route and then disposing the previous route once the new route has finished animating in.
+通过压入一个新路由，替换最紧密包裹给定 context 的 navigator 的当前路由，并在新路由完成入场动画后销毁之前的路由。
 
 {@template flutter.widgets.navigator.restorablePushReplacement}
-Unlike [Route]s pushed via [pushReplacement], [Route]s pushed with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [pushReplacement] 压入的 [Route] 不同，通过此方法压入的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushReplacement}
@@ -1108,7 +1123,7 @@ Unlike [Route]s pushed via [pushReplacement], [Route]s pushed with this method a
 {@macro flutter.widgets.Navigator.restorablePushNamed.returnValue}
 
 {@tool dartpad}
-Typical usage is as follows:
+典型用法如下：
 
 ** See code in examples/api/lib/widgets/navigator/navigator.restorable_push_replacement.0.dart **
 {@end-tool}
@@ -1124,10 +1139,10 @@ String restorablePushReplacementNamed(
 })
 ```
 
-Replace the current route of the navigator that most tightly encloses the given context by pushing the route named [routeName] and then disposing the previous route once the new route has finished animating in.
+通过压入名为 [routeName] 的路由，替换最紧密包裹给定 context 的 navigator 的当前路由，并在新路由完成入场动画后销毁之前的路由。
 
 {@template flutter.widgets.navigator.restorablePushReplacementNamed}
-Unlike [Route]s pushed via [pushReplacementNamed], [Route]s pushed with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [pushReplacementNamed] 压入的 [Route] 不同，通过此方法压入的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.pushReplacementNamed}
@@ -1138,13 +1153,14 @@ Unlike [Route]s pushed via [pushReplacementNamed], [Route]s pushed with this met
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _switchToAudioVolume() {
   Navigator.restorablePushReplacementNamed(context, '/settings/volume');
 }
 ```
+
 {@end-tool}
 
 ### restorableReplace
@@ -1158,10 +1174,10 @@ String restorableReplace(
 })
 ```
 
-Replaces a route on the navigator that most tightly encloses the given context with a new route.
+用一个新路由替换最紧密包裹给定 context 的 navigator 上的某个路由。
 
 {@template flutter.widgets.navigator.restorableReplace}
-Unlike [Route]s added via [replace], [Route]s added with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [replace] 添加的 [Route] 不同，通过此方法添加的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.replace}
@@ -1181,10 +1197,10 @@ String restorableReplaceRouteBelow(
 })
 ```
 
-Replaces a route on the navigator that most tightly encloses the given context with a new route. The route to be replaced is the one below the given `anchorRoute`.
+用一个新路由替换最紧密包裹给定 context 的 navigator 上的某个路由。要被替换的路由是给定 `anchorRoute` 下方的那个路由。
 
 {@template flutter.widgets.navigator.restorableReplaceRouteBelow}
-Unlike [Route]s added via [restorableReplaceRouteBelow], [Route]s added with this method are restored during state restoration according to the rules outlined in the "State Restoration" section of [Navigator].
+与通过 [restorableReplaceRouteBelow] 添加的 [Route] 不同，通过此方法添加的 [Route] 会依照 [Navigator] "状态恢复" 一节中列出的规则，在状态恢复期间被恢复。
 {@endtemplate}
 
 {@macro flutter.widgets.navigator.replaceRouteBelow}
@@ -1196,128 +1212,142 @@ Unlike [Route]s added via [restorableReplaceRouteBelow], [Route]s added with thi
 ## 实例属性
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-In cases where clipping is not desired, consider setting this property to [Clip.none].
+在不需要裁剪的情况下，可以考虑将此属性设为 [Clip.none]。
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### initialRoute
-The name of the first route to show.
 
-Defaults to [Navigator.defaultRouteName].
+要显示的第一个路由的名称。
 
-The value is interpreted according to [onGenerateInitialRoutes], which defaults to [defaultGenerateInitialRoutes].
+默认为 [Navigator.defaultRouteName]。
 
-Changing the [initialRoute] will have no effect, as it only controls the _initial_ route. To change the route while the application is running, use the static functions on this class, such as [push] or [replace].
+该值会根据 [onGenerateInitialRoutes] 来解释，其默认值为 [defaultGenerateInitialRoutes]。
+
+更改 [initialRoute] 不会产生任何效果，因为它只控制*初始*路由。要在应用运行期间更改路由，请使用此类上的静态函数，例如 [push] 或 [replace]。
 
 ### observers
-A list of observers for this navigator.
+
+此 navigator 的观察者列表。
 
 ### onDidRemovePage
-Called when the [Route] associated with the given [Page] has been removed from the Navigator.
 
-This can happen when the route is removed or completed through [Navigator.pop], [Navigator.pushReplacement], or its friends.
+当与给定 [Page] 关联的 [Route] 已从 Navigator 中移除时调用。
 
-This callback is responsible for removing the given page from the list of [pages].
+这可能发生在该路由通过 [Navigator.pop]、[Navigator.pushReplacement] 或类似方法被移除或完成时。
 
-The [Navigator] widget should be rebuilt with a [pages] list that does not contain the given page [Page]. The next time the [pages] list is updated, if the given [Page] is still present, it will be interpreted as a new page to display.
+此回调负责把给定的页面从 [pages] 列表中移除。
+
+[Navigator] 组件应当用一个不包含给定页面 [Page] 的 [pages] 列表来重建。下次 [pages] 列表更新时，如果给定的 [Page] 仍然存在，它就会被当作要显示的新页面处理。
 
 ### onGenerateInitialRoutes
-Called when the widget is created to generate the initial list of [Route] objects if [initialRoute] is not null.
 
-Defaults to [defaultGenerateInitialRoutes].
+当组件被创建、且 [initialRoute] 不为 null 时，调用此方法来生成初始的 [Route] 对象列表。
 
-The [NavigatorState] and [initialRoute] will be passed to the callback. The callback must return a list of [Route] objects with which the history will be primed.
+默认为 [defaultGenerateInitialRoutes]。
 
-When parsing the initialRoute, if there's any chance that it may contain complex characters, it's best to use the [characters](https://pub.dev/packages/characters) API. This will ensure that extended grapheme clusters and surrogate pairs are treated as single characters by the code, the same way that they appear to the user. For example, the string "👨‍👩‍👦" appears to the user as a single character and `string.characters.length` intuitively returns 1. On the other hand, `string.length` returns 8, and `string.runes.length` returns 5!
+[NavigatorState] 和 [initialRoute] 会被传给此回调。该回调必须返回一个 [Route] 对象列表，用来对历史记录进行初始填充。
+
+在解析 initialRoute 时，如果有任何可能包含复杂字符的情况，最好使用 [characters](https://pub.dev/packages/characters) API。这能确保扩展字形簇和代理对被代码当作单个字符处理，就像它们在用户看来那样。例如，字符串 "👨‍👩‍👦" 在用户看来是单个字符，`string.characters.length` 直观地返回 1；但另一方面，`string.length` 返回 8，`string.runes.length` 返回 5！
 
 ### onGenerateRoute
-Called to generate a route for a given [RouteSettings].
+
+调用此方法来为给定的 [RouteSettings] 生成一个路由。
 
 ### onPopPage
-This is deprecated and replaced by [onDidRemovePage].
 
-Called when [pop] is invoked but the current [Route] corresponds to a [Page] found in the [pages] list.
+此属性已废弃，被 [onDidRemovePage] 取代。
 
-The `result` argument is the value with which the route is to complete (e.g. the value returned from a dialog).
+当调用 [pop]、但当前 [Route] 对应 [pages] 列表中的某个 [Page] 时调用。
 
-This callback is responsible for calling [Route.didPop] and returning whether this pop is successful.
+`result` 参数是该路由要用来完成的值（例如从对话框返回的值）。
 
-The [Navigator] widget should be rebuilt with a [pages] list that does not contain the [Page] for the given [Route]. The next time the [pages] list is updated, if the [Page] corresponding to this [Route] is still present, it will be interpreted as a new route to display.
+此回调负责调用 [Route.didPop]，并返回此次出栈是否成功。
+
+[Navigator] 组件应当用一个不包含给定 [Route] 对应的 [Page] 的 [pages] 列表来重建。下次 [pages] 列表更新时，如果这个 [Route] 对应的 [Page] 仍然存在，它就会被当作要显示的新路由处理。
 
 ### onUnknownRoute
-Called when [onGenerateRoute] fails to generate a route.
 
-This callback is typically used for error handling. For example, this callback might always generate a "not found" page that describes the route that wasn't found.
+当 [onGenerateRoute] 未能生成路由时调用。
 
-Unknown routes can arise either from errors in the app or from external requests to push routes, such as from Android intents.
+此回调通常用于错误处理。例如，此回调可能总是生成一个描述未找到路由的"未找到"页面。
+
+未知路由既可能源于应用内部的错误，也可能源于外部请求压入路由，比如来自 Android intent 的请求。
 
 ### pages
-The list of pages with which to populate the history.
 
-Pages are turned into routes using [Page.createRoute] in a manner analogous to how [Widget]s are turned into [Element]s (and [State]s or [RenderObject]s) using [Widget.createElement] (and [StatefulWidget.createState] or [RenderObjectWidget.createRenderObject]).
+用于填充历史记录的页面列表。
 
-When this list is updated, the new list is compared to the previous list and the set of routes is updated accordingly.
+页面会用 [Page.createRoute] 转换为路由，其方式类似于 [Widget] 通过 [Widget.createElement]（以及 [StatefulWidget.createState] 或 [RenderObjectWidget.createRenderObject]）被转换为 [Element]（及 [State] 或 [RenderObject]）。
 
-Some [Route]s do not correspond to [Page] objects, namely, those that are added to the history using the [Navigator] API ([push] and friends). A [Route] that does not correspond to a [Page] object is called a pageless route and is tied to the [Route] that _does_ correspond to a [Page] object that is below it in the history.
+当此列表更新时，新列表会与之前的列表进行比较，并据此更新路由集合。
 
-Pages that are added or removed may be animated as controlled by the [transitionDelegate]. If a page is removed that had other pageless routes pushed on top of it using [push] and friends, those pageless routes are also removed with or without animation as determined by the [transitionDelegate].
+有些 [Route] 并不对应 [Page] 对象，也就是那些通过 [Navigator] API（[push] 及类似方法）添加到历史记录中的路由。不对应 [Page] 对象的 [Route] 被称为无页面路由，它会依附于历史记录中位于其下方、*确实*对应某个 [Page] 对象的 [Route]。
 
-To use this API, an [onPopPage] callback must also be provided to properly clean up this list if a page has been popped.
+被添加或移除的页面可能会带有由 [transitionDelegate] 控制的动画。如果某个被移除的页面上曾用 [push] 及类似方法压入过其他无页面路由，这些无页面路由也会根据 [transitionDelegate] 的决定，带或不带动画地被移除。
 
-If [initialRoute] is non-null when the widget is first created, then [onGenerateInitialRoutes] is used to generate routes that are above those corresponding to [pages] in the initial history.
+要使用此 API，还必须提供一个 [onPopPage] 回调，以便在某个页面被出栈时正确清理此列表。
+
+如果组件首次创建时 [initialRoute] 不为 null，那么 [onGenerateInitialRoutes] 就会被用来生成位于初始历史记录中 [pages] 所对应路由之上的路由。
 
 ### reportsRouteUpdateToEngine
-Whether this navigator should report route update message back to the engine when the top-most route changes.
 
-If the property is set to true, this navigator automatically sends the route update message to the engine when it detects top-most route changes. The messages are used by the web engine to update the browser URL bar.
+当最顶层路由发生变化时，此 navigator 是否应该向引擎报告路由更新消息。
 
-If the property is set to true when the [Navigator] is first created, single-entry history mode is requested using [SystemNavigator.selectSingleEntryHistory]. This means this property should not be used at the same time as [PlatformRouteInformationProvider] is used with a [Router] (including when used with [MaterialApp.router], for example).
+如果此属性被设为 true，当此 navigator 检测到最顶层路由发生变化时，会自动向引擎发送路由更新消息。Web 引擎会用这些消息来更新浏览器的 URL 栏。
 
-If there are multiple navigators in the widget tree, at most one of them can set this property to true (typically, the top-most one created from the [WidgetsApp]). Otherwise, the web engine may receive multiple route update messages from different navigators and fail to update the URL bar.
+如果在 [Navigator] 首次创建时此属性就被设为 true，就会通过 [SystemNavigator.selectSingleEntryHistory] 请求单条目历史模式。这意味着此属性不应该与 [Router]（包括在 [MaterialApp.router] 中使用时）搭配使用的 [PlatformRouteInformationProvider] 同时使用。
 
-Defaults to false.
+如果组件树中有多个 navigator，最多只能有一个将此属性设为 true（通常是从 [WidgetsApp] 创建的最顶层那个）。否则，Web 引擎可能会从不同的 navigator 收到多条路由更新消息，导致无法正确更新 URL 栏。
+
+默认为 false。
 
 ### requestFocus
-Whether or not the navigator and it's new topmost route should request focus when the new route is pushed onto the navigator.
 
-If [Route.requestFocus] is set on the topmost route, that will take precedence over this value.
+当新路由被压入 navigator 时，该 navigator 及其新的最顶层路由是否应该请求获取焦点。
 
-Defaults to true.
+如果最顶层路由上设置了 [Route.requestFocus]，它会优先于此值生效。
+
+默认为 true。
 
 ### restorationScopeId
-Restoration ID to save and restore the state of the navigator, including its history.
+
+用于保存和恢复 navigator 状态（包括其历史记录）的恢复 ID。
 
 {@template flutter.widgets.navigator.restorationScopeId}
-If a restoration ID is provided, the navigator will persist its internal state (including the route history as well as the restorable state of the routes) and restore it during state restoration.
+如果提供了恢复 ID，navigator 就会持久化其内部状态（包括路由历史记录，以及路由的可恢复状态），并在状态恢复期间恢复它。
 
-If no restoration ID is provided, the route history stack will not be restored and state restoration is disabled for the individual routes as well.
+如果未提供恢复 ID，路由历史栈就不会被恢复，各个路由的状态恢复功能也会被禁用。
 
-The state is persisted in a [RestorationBucket] claimed from the surrounding [RestorationScope] using the provided restoration ID. Within that bucket, the [Navigator] also creates a new [RestorationScope] for its children (the [Route]s).
+该状态会被持久化在从周围的 [RestorationScope] 中用提供的恢复 ID 申领的 [RestorationBucket] 内。在该 bucket 中，[Navigator] 还会为其子级（各个 [Route]）创建一个新的 [RestorationScope]。
 
-See also:
+另请参阅：
 
-- [RestorationManager], which explains how state restoration works in Flutter.
-- [RestorationMixin], which contains a runnable code sample showcasing state restoration in Flutter.
-- [Navigator], which explains under the heading "state restoration" how and under what conditions the navigator restores its state.
-- [Navigator.restorablePush], which includes an example showcasing how to push a restorable route onto the navigator.
-{@endtemplate}
+- [RestorationManager]，其中解释了 Flutter 中状态恢复的工作原理。
+- [RestorationMixin]，其中包含一个可运行的代码示例，展示了 Flutter 中的状态恢复。
+- [Navigator]，其中在"状态恢复"标题下解释了 navigator 是如何以及在什么条件下恢复其状态的。
+- [Navigator.restorablePush]，其中包含一个示例，展示了如何向 navigator 压入一个可恢复的路由。
+  {@endtemplate}
 
 ### routeDirectionalTraversalEdgeBehavior
-Controls the directional transfer of focus beyond the first and the last items of a focus scope that defines focus traversal of widgets within a route.
+
+控制焦点在定义路由内组件焦点遍历顺序的焦点作用域中，越过第一项和最后一项时的定向转移方式。
 
 {@macro flutter.widgets.navigator.routeTraversalEdgeBehavior}
 
 ### routeTraversalEdgeBehavior
-Controls the transfer of focus beyond the first and the last items of a focus scope that defines focus traversal of widgets within a route.
+
+控制焦点在定义路由内组件焦点遍历顺序的焦点作用域中，越过第一项和最后一项时的转移方式。
 
 {@template flutter.widgets.navigator.routeTraversalEdgeBehavior}
-The focus inside routes installed in the top of the app affects how the app behaves with respect to the platform content surrounding it. For example, on the web, an app is at a minimum surrounded by browser UI, such as the address bar, browser tabs, and more. The user should be able to reach browser UI using normal focus shortcuts. Similarly, if the app is embedded within an `<iframe>` or inside a custom element, it should be able to participate in the overall focus traversal, including elements not rendered by Flutter.
+安装在应用顶层的路由内部的焦点，会影响应用相对于其周围平台内容的行为方式。例如在 Web 上，应用至少会被浏览器 UI（如地址栏、浏览器标签页等）包围。用户应该能够使用常规的焦点快捷键到达浏览器 UI。类似地，如果应用被嵌入在一个 `<iframe>` 或某个自定义元素内部，它也应该能够参与到整体的焦点遍历中，包括那些并非由 Flutter 渲染的元素。
 {@endtemplate}
 
 ### transitionDelegate
-The delegate used for deciding how routes transition in or off the screen during the [pages] updates.
 
-Defaults to [DefaultTransitionDelegate].
+在 [pages] 更新期间，用于决定路由如何过渡进入或离开屏幕的委托。
 
+默认为 [DefaultTransitionDelegate]。

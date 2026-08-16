@@ -3,21 +3,23 @@ title: RadioGroupRegistry
 slug: RadioGroupRegistry-class
 ---
 
-An abstract interface for registering a group of radios.
+用于注册一组 radio 的抽象接口。
 
-Use [registerClient] or [unregisterClient] to handle registrations of radios.
+使用 [registerClient] 或 [unregisterClient] 处理 radio 的注册。
 
-The registry manages the group value for the radios. The radio needs to call [onChanged] to notify the group value needs to be changed.
+registry 负责管理这些 radio 的分组值。radio 需要调用 [onChanged] 来通知分组值需要变更。
 
 ## 实例属性
 
 ### groupValue
-no setter
-The group value for the group.
+
+无 setter
+该分组的分组值。
 
 ### onChanged
-no setter
-Notifies the registry that the a radio is selected or unselected.
+
+无 setter
+通知 registry 某个 radio 被选中或取消选中。
 
 ## 实例方法
 
@@ -27,9 +29,9 @@ Notifies the registry that the a radio is selected or unselected.
 void registerClient(RadioClient<T> radio)
 ```
 
-Registers a radio client.
+注册一个 radio 客户端。
 
-The subclass provides additional features, such as keyboard navigation for the registered clients.
+子类可为已注册的客户端提供额外功能，例如键盘导航。
 
 ### unregisterClient
 
@@ -37,5 +39,4 @@ The subclass provides additional features, such as keyboard navigation for the r
 void unregisterClient(RadioClient<T> radio)
 ```
 
-Unregisters a radio client.
-
+注销一个 radio 客户端。

@@ -3,44 +3,44 @@ title: ListenableBuilder
 slug: ListenableBuilder-class
 ---
 
-A general-purpose widget for building a widget subtree when a [Listenable] changes.
+用于在 [Listenable] 发生变化时构建组件子树的通用组件。
 
-[ListenableBuilder] is useful for more complex widgets that wish to listen to changes in other objects as part of a larger build function. To use [ListenableBuilder], construct the widget and pass it a [builder] function.
+对于希望在更大的 build 函数中监听其他对象变化的复杂组件，[ListenableBuilder] 十分有用。要使用 [ListenableBuilder]，构造该组件并向它传入一个 [builder] 函数即可。
 
-Any subtype of [Listenable] (such as a [ChangeNotifier], [ValueNotifier], or [Animation]) can be used with a [ListenableBuilder] to rebuild only certain parts of a widget when the [Listenable] notifies its listeners. Although they have identical implementations, if an [Animation] is being listened to, consider using an [AnimatedBuilder] instead for better readability.
+任何 [Listenable] 的子类型（例如 [ChangeNotifier]、[ValueNotifier] 或 [Animation]）都可以配合 [ListenableBuilder] 使用，以便在 [Listenable] 通知其监听者时，只重建组件的特定部分。虽然实现完全相同，但如果监听的是 [Animation]，建议改用 [AnimatedBuilder] 以获得更好的可读性。
 
 {@tool dartpad}
-The following example uses a subclass of [ChangeNotifier] to hold the application model's state, in this case, a counter. A [ListenableBuilder] is then used to update the rendering (a [Text] widget) whenever the model changes.
+以下示例使用 [ChangeNotifier] 的子类来保存应用模型的状态（此处是一个计数器）。每当模型发生变化时，就用 [ListenableBuilder] 来更新渲染内容（一个 [Text] 组件）。
 
 ** See code in examples/api/lib/widgets/transitions/listenable_builder.2.dart **
 {@end-tool}
 
 {@tool dartpad}
-This version is identical, but using a [ValueNotifier] instead of a dedicated subclass of [ChangeNotifier]. This works well when there is only a single immutable value to be tracked.
+这个版本与上面完全一致，但使用 [ValueNotifier] 代替了专门的 [ChangeNotifier] 子类。当只需要追踪单个不可变值时，这种方式效果很好。
 
 ** See code in examples/api/lib/widgets/transitions/listenable_builder.1.dart **
 {@end-tool}
 
-## Performance optimizations
+## 性能优化
 
 {@template flutter.widgets.transitions.ListenableBuilder.optimizations}
-If the [builder] function contains a subtree that does not depend on the [listenable], it is more efficient to build that subtree once instead of rebuilding it on every change of the [listenable].
+如果 [builder] 函数中包含一个不依赖 [listenable] 的子树，那么只构建一次该子树、而不是在 [listenable] 每次变化时都重建它，会更高效。
 
-Performance is therefore improved by specifying any widgets that don't need to change using the prebuilt [child] attribute. The [ListenableBuilder] passes this [child] back to the [builder] callback so that it can be incorporated into the build.
+因此，通过预先构建的 [child] 属性来指定那些不需要变化的组件，可以提升性能。[ListenableBuilder] 会把这个 [child] 传回给 [builder] 回调，以便将其纳入构建结果中。
 
-Using this pre-built [child] is entirely optional, but can improve performance significantly in some cases and is therefore a good practice.
+使用这种预先构建的 [child] 完全是可选的，但在某些场景下能显著提升性能，因此是个值得采用的良好实践。
 {@endtemplate}
 
 {@tool dartpad}
-This example shows how a [ListenableBuilder] can be used to listen to a [FocusNode] (which is also a [ChangeNotifier]) to see when a subtree has focus, and modify a decoration when its focus state changes. Only the [Container] is rebuilt when the [FocusNode] changes; the rest of the tree (notably the [Focus] widget) remain unchanged from frame to frame.
+本示例展示了如何使用 [ListenableBuilder] 监听 [FocusNode]（它同样也是一个 [ChangeNotifier]），以判断子树何时获得焦点，并在焦点状态变化时修改装饰效果。当 [FocusNode] 变化时，只有 [Container] 会被重建；组件树的其余部分（尤其是 [Focus] 组件）在每一帧之间保持不变。
 
 ** See code in examples/api/lib/widgets/transitions/listenable_builder.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedBuilder], which has the same functionality, but is named more appropriately for a builder triggered by [Animation]s.
-- [ValueListenableBuilder], which is specialized for [ValueNotifier]s and reports the new value in its builder callback.
+- [AnimatedBuilder]：功能相同，但其命名更适合用于由 [Animation] 触发的 builder。
+- [ValueListenableBuilder]：专门为 [ValueNotifier] 设计，在其 builder 回调中报告新值。
 
 ## 构造函数
 
@@ -55,32 +55,34 @@ const ListenableBuilder({
 })
 ```
 
-Creates a builder that responds to changes in [listenable].
+创建一个响应 [listenable] 变化的 builder。
 
 ## 实例属性
 
 ### builder
-Called every time the [listenable] notifies about a change.
 
-The child given to the builder should typically be part of the returned widget tree.
+每当 [listenable] 通知发生变化时都会被调用。
+
+传给 builder 的子组件通常应作为返回的组件树的一部分。
 
 ### child
-The child widget to pass to the [builder].
+
+传给 [builder] 的子组件。
 
 {@macro flutter.widgets.transitions.ListenableBuilder.optimizations}
 
 ### listenable
+
 override
-no setter
-The [Listenable] supplied to the constructor.
+无 setter
+传给构造函数的 [Listenable]。
 
 {@tool dartpad}
-In this example, the [listenable] is a [ChangeNotifier] subclass that encapsulates a list. The [ListenableBuilder] is rebuilt each time an item is added to the list.
+在本示例中，[listenable] 是一个封装了列表的 [ChangeNotifier] 子类。每当有新条目添加到列表中时，[ListenableBuilder] 都会重建。
 
 ** See code in examples/api/lib/widgets/transitions/listenable_builder.3.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedBuilder], a widget with identical functionality commonly used with [Animation] [Listenable]s for better readability.
-
+- [AnimatedBuilder]：功能完全相同的组件，常用于 [Animation] 类型的 [Listenable]，以提升可读性。

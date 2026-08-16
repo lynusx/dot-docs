@@ -3,14 +3,14 @@ title: ListWheelViewport
 slug: ListWheelViewport-class
 ---
 
-A viewport showing a subset of children on a wheel.
+一个以转轮方式展示部分子项的视口。
 
-Typically used with [ListWheelScrollView], this viewport is similar to [Viewport] in that it shows a subset of children in a scrollable based on the scrolling offset and the children's dimensions. But uses [RenderListWheelViewport] to display the children on a wheel.
+该视口通常与 [ListWheelScrollView] 搭配使用，它与 [Viewport] 类似，都是根据滚动偏移量和子项尺寸，在可滚动区域内展示部分子项。但它使用 [RenderListWheelViewport] 以转轮方式显示子项。
 
-See also:
+另请参阅：
 
-- [ListWheelScrollView], widget that combines this viewport with a scrollable.
-- [RenderListWheelViewport], the render object that renders the children on a wheel.
+- [ListWheelScrollView]，将该视口与可滚动组件结合起来的组件。
+- [RenderListWheelViewport]，负责以转轮方式渲染子项的渲染对象（render object）。
 
 ## 构造函数
 
@@ -34,59 +34,70 @@ const ListWheelViewport({
 })
 ```
 
-Creates a viewport where children are rendered onto a wheel.
+创建一个以转轮方式渲染子项的视口。
 
-The [diameterRatio] argument defaults to 2.
+[diameterRatio] 参数默认为 2。
 
-The [perspective] argument defaults to 0.003.
+[perspective] 参数默认为 0.003。
 
-The [itemExtent] argument in pixels must be provided and must be positive.
+必须提供以像素为单位的 [itemExtent] 参数，且必须为正数。
 
-The [clipBehavior] argument defaults to [Clip.hardEdge].
+[clipBehavior] 参数默认为 [Clip.hardEdge]。
 
-The [renderChildrenOutsideViewport] argument defaults to false and must not be null.
+[renderChildrenOutsideViewport] 参数默认为 false，且不能为 null。
 
-The [offset] argument must be provided.
+必须提供 [offset] 参数。
 
 ## 实例属性
 
 ### childDelegate
-A delegate that lazily instantiates children.
+
+惰性实例化子项的委托。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### diameterRatio
+
 {@macro flutter.rendering.RenderListWheelViewport.diameterRatio}
 
 ### itemExtent
+
 {@macro flutter.rendering.RenderListWheelViewport.itemExtent}
 
 ### magnification
+
 {@macro flutter.rendering.RenderListWheelViewport.magnification}
 
 ### offAxisFraction
+
 {@macro flutter.rendering.RenderListWheelViewport.offAxisFraction}
 
 ### offset
-[ViewportOffset] object describing the content that should be visible in the viewport.
+
+描述视口中应显示内容的 [ViewportOffset] 对象。
 
 ### overAndUnderCenterOpacity
+
 {@macro flutter.rendering.RenderListWheelViewport.overAndUnderCenterOpacity}
 
 ### perspective
+
 {@macro flutter.rendering.RenderListWheelViewport.perspective}
 
 ### renderChildrenOutsideViewport
+
 {@macro flutter.rendering.RenderListWheelViewport.renderChildrenOutsideViewport}
 
 ### squeeze
+
 {@macro flutter.rendering.RenderListWheelViewport.squeeze}
 
-Defaults to 1.
+默认为 1。
 
 ### useMagnifier
-{@macro flutter.rendering.RenderListWheelViewport.useMagnifier}
 
+{@macro flutter.rendering.RenderListWheelViewport.useMagnifier}

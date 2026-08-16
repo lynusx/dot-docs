@@ -3,11 +3,11 @@ title: BottomNavigationBarItem
 slug: BottomNavigationBarItem-class
 ---
 
-An interactive button within either material's [BottomNavigationBar] or the iOS themed [CupertinoTabBar] with an icon and title.
+一个带图标和标题的交互式按钮，用于 Material 风格的 [BottomNavigationBar] 或 iOS 主题风格的 [CupertinoTabBar] 中。
 
-This class is rarely used in isolation. It is typically embedded in one of the bottom navigation widgets above.
+这个类很少单独使用，通常会嵌入在上述某个底部导航组件中。
 
-See also:
+另请参阅：
 
 - [BottomNavigationBar]
 - <https://material.io/design/components/bottom-navigation.html>
@@ -30,68 +30,74 @@ const BottomNavigationBarItem({
 })
 ```
 
-Creates an item that is used with [BottomNavigationBar.items].
+创建一个与 [BottomNavigationBar.items] 配合使用的条目。
 
-The argument [icon] should not be null and the argument [label] should not be null when used in a Material Design's [BottomNavigationBar].
+在 Material Design 的 [BottomNavigationBar] 中使用时，[icon] 参数不应为空，[label] 参数也不应为空。
 
 ## 实例属性
 
 ### activeIcon
-An alternative icon displayed when this bottom navigation item is selected.
 
-If this icon is not provided, the bottom navigation bar will display [icon] in either state.
+当该底部导航条目被选中时显示的替代图标。
 
-See also:
+如果没有提供该图标，底部导航栏在两种状态下都会显示 [icon]。
 
-- [BottomNavigationBarItem.icon], for a description of how to pair icons.
+另请参阅：
+
+- [BottomNavigationBarItem.icon]，介绍如何配对图标。
 
 ### backgroundColor
-The color of the background radial animation for material [BottomNavigationBar].
 
-If the navigation bar's type is [BottomNavigationBarType.shifting], then the entire bar is flooded with the [backgroundColor] when this item is tapped. This will override [BottomNavigationBar.backgroundColor].
+Material 风格 [BottomNavigationBar] 背景径向动画的颜色。
 
-Not used for [CupertinoTabBar]. Control the invariant bar color directly via [CupertinoTabBar.backgroundColor].
+如果导航栏的类型是 [BottomNavigationBarType.shifting]，那么点击该条目时，整个导航栏会被 [backgroundColor] 填满。这会覆盖 [BottomNavigationBar.backgroundColor]。
 
-See also:
+不适用于 [CupertinoTabBar]。要直接控制不变的导航栏颜色，请使用 [CupertinoTabBar.backgroundColor]。
 
-- [Icon.color] and [ImageIcon.color] to control the foreground color of the icons themselves.
+另请参阅：
+
+- [Icon.color] 和 [ImageIcon.color]，用于控制图标本身的前景色。
 
 ### icon
-The icon of the item.
 
-Typically the icon is an [Icon] or an [ImageIcon] widget. If another type of widget is provided then it should configure itself to match the current [IconTheme] size and color.
+该条目的图标。
 
-If [activeIcon] is provided, this will only be displayed when the item is not selected.
+通常该图标是一个 [Icon] 或 [ImageIcon] 组件。如果提供了其他类型的组件，则该组件应自行配置，以匹配当前 [IconTheme] 的尺寸和颜色。
 
-To make the bottom navigation bar more accessible, consider choosing an icon with a stroked and filled version, such as [Icons.cloud] and [Icons.cloud_queue]. [icon] should be set to the stroked version and [activeIcon] to the filled version.
+如果提供了 [activeIcon]，则该图标只会在条目未被选中时显示。
 
-If a particular icon doesn't have a stroked or filled version, then don't pair unrelated icons. Instead, make sure to use a [BottomNavigationBarType.shifting].
+为了让底部导航栏更具无障碍性，建议选择同时具有描边版和填充版的图标，例如 [Icons.cloud] 和 [Icons.cloud_queue]。[icon] 应设为描边版，[activeIcon] 应设为填充版。
+
+如果某个图标没有对应的描边版或填充版，就不要强行配对不相关的图标，而应确保使用 [BottomNavigationBarType.shifting]。
 
 ### key
-A key to be passed through to the resultant widget.
 
-This allows the identification of different [BottomNavigationBarItem]s through their keys.
+传递给最终生成组件的 key。
 
-When changing the number of bar items in response to a bar item being tapped, giving each item a key will allow the inkwell / splash animation to be correctly positioned.
+这样可以通过 key 来区分不同的 [BottomNavigationBarItem]。
+
+在响应某个导航栏条目被点击而改变导航栏条目数量时，为每个条目指定 key 能让水波纹（inkwell / splash）动画正确定位。
 
 ### label
-The text label for this [BottomNavigationBarItem].
 
-This will be used to create a [Text] widget to put in the bottom navigation bar.
+该 [BottomNavigationBarItem] 的文本标签。
+
+它会被用于创建一个放置在底部导航栏中的 [Text] 组件。
 
 ### semanticsLabel
-The semantic label for this [BottomNavigationBarItem].
 
-This is used by accessibility tools to describe the item. When provided, it overrides the default [label] String when read by accessibility tools.
+该 [BottomNavigationBarItem] 的语义标签。
 
-This is useful when the visual label does not fully describe the action or destination, or when you want to provide additional context for screen reader users.
+无障碍工具会用它来描述该条目。如果提供了该值，无障碍工具在朗读时会用它覆盖默认的 [label] 字符串。
 
-If null, the default semantic description is used.
+当视觉标签不能完整描述该操作或目标时，或者当你想为屏幕阅读器用户提供额外上下文时，这个属性会很有用。
+
+如果为 null，则使用默认的语义描述。
 
 ### tooltip
-The text to display in the [Tooltip] for this [BottomNavigationBarItem].
 
-A [Tooltip] will only appear on this item if [tooltip] is set to a non-empty string.
+该 [BottomNavigationBarItem] 的 [Tooltip] 中要显示的文本。
 
-Defaults to null, in which case the tooltip is not shown.
+只有当 [tooltip] 被设为非空字符串时，该条目上才会出现 [Tooltip]。
 
+默认为 null，此时不显示提示。

@@ -3,43 +3,43 @@ title: AbsorbPointer
 slug: AbsorbPointer-class
 ---
 
-A widget that absorbs pointers during hit testing.
+一个在命中测试期间吸收指针事件的组件。
 
-When [absorbing] is true, this widget prevents its subtree from receiving pointer events by terminating hit testing at itself. It still consumes space during layout and paints its child as usual. It just prevents its children from being the target of located events, because it returns true from [RenderBox.hitTest].
+当 [absorbing] 为 true 时，该组件会通过在自身处终止命中测试，阻止其子树接收指针事件。它在布局期间仍会占用空间，并像往常一样绘制其子组件。它只是阻止子组件成为定位事件的目标，因为它会让 [RenderBox.hitTest] 返回 true。
 
-When [ignoringSemantics] is true, the subtree will be invisible to the semantics layer (and thus e.g. accessibility tools).
+当 [ignoringSemantics] 为 true 时，该子树对语义层（因此也包括无障碍工具等）将不可见。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=65HoWqBboI8}
 
 {@tool dartpad}
-The following sample has an [AbsorbPointer] widget wrapping the button on top of the stack, which absorbs pointer events, preventing its child button __and__ the button below it in the stack from receiving the pointer events.
+以下示例中的 [AbsorbPointer] 组件包裹了堆叠顶部的按钮，它会吸收指针事件，从而阻止其子按钮__以及__堆叠中位于其下方的按钮接收指针事件。
 
 ** See code in examples/api/lib/widgets/basic/absorb_pointer.0.dart **
 {@end-tool}
 
 ## Semantics
 
-Using this class may also affect how the semantics subtree underneath is collected.
+使用这个类也可能影响下方语义子树的收集方式。
 
 {@template flutter.widgets.AbsorbPointer.semantics}
-If [absorbing] is true, pointer-related [SemanticsAction]s are removed from the semantics subtree. Otherwise, the subtree remains untouched.
+如果 [absorbing] 为 true，语义子树中与指针相关的 [SemanticsAction] 会被移除。否则，该子树保持不变。
 {@endtemplate}
 
 {@template flutter.widgets.AbsorbPointer.ignoringSemantics}
-The usages of [ignoringSemantics] are deprecated and not recommended. This property was introduced to workaround the semantics behavior of the [IgnorePointer] and its friends before v3.8.0-12.0.pre.
+[ignoringSemantics] 的用法已被弃用，不建议使用。引入该属性是为了在 v3.8.0-12.0.pre 之前绕过 [IgnorePointer] 及其相关组件的语义行为问题。
 
-Before that version, entire semantics subtree is dropped if [absorbing] is true. Developers can only use [ignoringSemantics] to preserver the semantics subtrees.
+在那个版本之前，如果 [absorbing] 为 true，整个语义子树都会被丢弃。开发者只能使用 [ignoringSemantics] 来保留语义子树。
 
-After that version, with [absorbing] set to true, it only prevents semantics user actions in the semantics subtree but leaves the other [SemanticsProperties] intact. Therefore, the [ignoringSemantics] is no longer needed.
+在那个版本之后，将 [absorbing] 设为 true 时，只会阻止语义子树中的用户操作，而其他 [SemanticsProperties] 保持不变。因此，不再需要 [ignoringSemantics]。
 
-If [ignoringSemantics] is true, the semantics subtree is dropped. Therefore, the subtree will be invisible to assistive technologies.
+如果 [ignoringSemantics] 为 true，语义子树会被丢弃。因此，该子树对辅助技术将不可见。
 
-If [ignoringSemantics] is false, the semantics subtree is collected as usual.
+如果 [ignoringSemantics] 为 false，语义子树会照常收集。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [IgnorePointer], which also prevents its children from receiving pointer events but is itself invisible to hit testing.
+- [IgnorePointer]，它同样会阻止其子组件接收指针事件，但自身在命中测试中不可见。
 
 ## 构造函数
 
@@ -54,23 +54,24 @@ const AbsorbPointer({
 })
 ```
 
-Creates a widget that absorbs pointers during hit testing.
+创建一个在命中测试期间吸收指针事件的组件。
 
 ## 实例属性
 
 ### absorbing
-Whether this widget absorbs pointers during hit testing.
 
-Regardless of whether this render object absorbs pointers during hit testing, it will still consume space during layout and be visible during painting.
+该组件是否在命中测试期间吸收指针事件。
+
+无论这个渲染对象是否在命中测试期间吸收指针事件，它在布局期间都会照常占用空间，在绘制期间也照常可见。
 
 {@macro flutter.widgets.AbsorbPointer.semantics}
 
-Defaults to true.
+默认为 true。
 
 ### ignoringSemantics
-Whether the semantics of this render object is ignored when compiling the semantics tree.
+
+在编译语义树时是否忽略该渲染对象的语义。
 
 {@macro flutter.widgets.AbsorbPointer.ignoringSemantics}
 
-See [SemanticsNode] for additional information about the semantics tree.
-
+关于语义树的更多信息，请参阅 [SemanticsNode]。

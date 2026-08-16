@@ -3,7 +3,7 @@ title: DeleteToNextWordBoundaryIntent
 slug: DeleteToNextWordBoundaryIntent-class
 ---
 
-Deletes from the current caret location to the previous or next word boundary, based on whether `forward` is true.
+根据 `forward` 是否为 true，从当前插入符位置删除到上一个或下一个单词边界处。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ Deletes from the current caret location to the previous or next word boundary, b
 const DeleteToNextWordBoundaryIntent({required bool forward})
 ```
 
-Creates a [DeleteToNextWordBoundaryIntent].
-
+创建一个 [DeleteToNextWordBoundaryIntent]。

@@ -3,29 +3,32 @@ title: PlatformViewCreationParams
 slug: PlatformViewCreationParams-class
 ---
 
-The parameters used to create a [PlatformViewController].
+用于创建 [PlatformViewController] 的参数。
 
-See also:
+另请参阅：
 
-- [CreatePlatformViewCallback] which uses this object to create a [PlatformViewController].
+- [CreatePlatformViewCallback]：使用此对象来创建一个 [PlatformViewController]。
 
 ## 实例属性
 
 ### id
-The unique identifier for the new platform view.
 
-[PlatformViewController.viewId] should match this id.
+新平台视图的唯一标识符。
+
+[PlatformViewController.viewId] 应与此 id 一致。
 
 ### onFocusChanged
-Callback invoked when the platform view's focus is changed on the platform side.
 
-The value is true when the platform view gains focus and false when it loses focus.
+当平台视图的焦点在平台侧发生变化时调用的回调。
+
+平台视图获得焦点时该值为 true，失去焦点时为 false。
 
 ### onPlatformViewCreated
-Callback invoked after the platform view has been created.
+
+平台视图创建完成后调用的回调。
 
 ### viewType
-The unique identifier for the type of platform view to be embedded.
 
-This viewType is used to tell the platform which type of view to associate with the [id].
+要嵌入的平台视图类型的唯一标识符。
 
+此 viewType 用于告知平台应将哪种类型的视图与 [id] 相关联。

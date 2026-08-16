@@ -3,9 +3,9 @@ title: OverlayState
 slug: OverlayState-class
 ---
 
-The current state of an [Overlay].
+[Overlay] 的当前状态。
 
-Used to insert [OverlayEntry]s into the overlay using the [insert] and [insertAll] functions.
+使用 [insert] 和 [insertAll] 函数将 [OverlayEntry] 插入到 overlay 中。
 
 ## 实例方法
 
@@ -15,9 +15,9 @@ Used to insert [OverlayEntry]s into the overlay using the [insert] and [insertAl
 bool debugIsVisible(OverlayEntry entry)
 ```
 
-(DEBUG ONLY) Check whether a given entry is visible (i.e., not behind an opaque entry).
+（仅限调试模式）检查给定的 entry 是否可见（即，未被某个不透明的 entry 遮挡）。
 
-This is an O(N) algorithm, and should not be necessary except for debug asserts. To avoid people depending on it, this function is implemented only in debug mode, and always returns false in release mode.
+这是一个 O(N) 算法，除调试断言外不应有其他必要用途。为避免有人依赖它，此函数仅在调试模式下实现，在发布模式下始终返回 false。
 
 ### insert
 
@@ -29,11 +29,11 @@ void insert(
 })
 ```
 
-Insert the given entry into the overlay.
+将给定的 entry 插入到 overlay 中。
 
-If `below` is non-null, the entry is inserted just below `below`. If `above` is non-null, the entry is inserted just above `above`. Otherwise, the entry is inserted on top.
+如果 `below` 非空，该 entry 会被插入到 `below` 的正下方。如果 `above` 非空，该 entry 会被插入到 `above` 的正上方。否则，该 entry 会被插入到最顶层。
 
-It is an error to specify both `above` and `below`.
+同时指定 `above` 和 `below` 是错误的用法。
 
 ### insertAll
 
@@ -45,11 +45,11 @@ void insertAll(
 })
 ```
 
-Insert all the entries in the given iterable.
+插入给定可迭代对象中的所有 entry。
 
-If `below` is non-null, the entries are inserted just below `below`. If `above` is non-null, the entries are inserted just above `above`. Otherwise, the entries are inserted on top.
+如果 `below` 非空，这些 entry 会被插入到 `below` 的正下方。如果 `above` 非空，这些 entry 会被插入到 `above` 的正上方。否则，这些 entry 会被插入到最顶层。
 
-It is an error to specify both `above` and `below`.
+同时指定 `above` 和 `below` 是错误的用法。
 
 ### rearrange
 
@@ -61,13 +61,12 @@ void rearrange(
 })
 ```
 
-Remove all the entries listed in the given iterable, then reinsert them into the overlay in the given order.
+移除给定可迭代对象中列出的所有 entry，然后按给定的顺序将它们重新插入到 overlay 中。
 
-Entries mention in `newEntries` but absent from the overlay are inserted as if with [insertAll].
+在 `newEntries` 中提及但不存在于 overlay 中的 entry，会像使用 [insertAll] 一样被插入。
 
-Entries not mentioned in `newEntries` but present in the overlay are positioned as a group in the resulting list relative to the entries that were moved, as specified by one of `below` or `above`, which, if specified, must be one of the entries in `newEntries`:
+未在 `newEntries` 中提及、但存在于 overlay 中的 entry，会作为一个整体，相对于被移动的那些 entry，按 `below` 或 `above` 二者之一指定的方式，定位在结果列表中；如果指定了 `below` 或 `above`，其值必须是 `newEntries` 中的某个 entry：
 
-If `below` is non-null, the group is positioned just below `below`. If `above` is non-null, the group is positioned just above `above`. Otherwise, the group is left on top, with all the rearranged entries below.
+如果 `below` 非空，该组会被定位到 `below` 的正下方。如果 `above` 非空，该组会被定位到 `above` 的正上方。否则，该组会被留在最顶层，所有重新排列的 entry 都位于其下方。
 
-It is an error to specify both `above` and `below`.
-
+同时指定 `above` 和 `below` 是错误的用法。

@@ -3,15 +3,15 @@ title: ExcludeFocusTraversal
 slug: ExcludeFocusTraversal-class
 ---
 
-A widget that controls whether or not the descendants of this widget are traversable.
+一个用于控制其后代组件是否可遍历的组件。
 
-Does not affect the value of [FocusNode.skipTraversal] of the descendants.
+不会影响后代组件 [FocusNode.skipTraversal] 的值。
 
-See also:
+另请参阅：
 
-- [Focus], a widget for adding and managing a [FocusNode] in the widget tree.
-- [ExcludeFocus], a widget that excludes its descendants from focusability.
-- [FocusTraversalGroup], a widget that groups widgets for focus traversal, and can also be used in the same way as this widget by setting its `descendantsAreFocusable` attribute.
+- [Focus]：用于在组件树中添加和管理 [FocusNode] 的组件。
+- [ExcludeFocus]：使其后代组件不可聚焦的组件。
+- [FocusTraversalGroup]：将组件分组以进行焦点遍历的组件，也可以通过设置其 `descendantsAreFocusable` 属性，以与本组件相同的方式使用。
 
 ## 构造函数
 
@@ -25,24 +25,25 @@ const ExcludeFocusTraversal({
 })
 ```
 
-Const constructor for [ExcludeFocusTraversal] widget.
+[ExcludeFocusTraversal] 组件的 const 构造函数。
 
 ## 实例属性
 
 ### child
-The child widget of this [ExcludeFocusTraversal].
+
+该 [ExcludeFocusTraversal] 的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### excluding
-If true, will make this widget's descendants untraversable.
 
-Defaults to true.
+如果为 true，将使该组件的后代不可遍历。
 
-Does not affect the value of [FocusNode.skipTraversal] on the descendants.
+默认为 true。
 
-See also:
+不会影响后代组件 [FocusNode.skipTraversal] 的值。
 
-- [Focus.descendantsAreTraversable], the attribute of a [Focus] widget that controls this same property for focus widgets.
-- [FocusTraversalGroup], a widget used to group together and configure the focus traversal policy for a widget subtree that has a `descendantsAreFocusable` parameter to conditionally block focus for a subtree.
+另请参阅：
 
+- [Focus.descendantsAreTraversable]：[Focus] 组件中用于为焦点组件控制这一相同属性的属性。
+- [FocusTraversalGroup]：用于为组件子树分组并配置焦点遍历策略的组件，它有一个 `descendantsAreFocusable` 参数，可以有条件地阻止某个子树获得焦点。

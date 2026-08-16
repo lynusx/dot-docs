@@ -3,29 +3,30 @@ title: SlottedContainerRenderObjectMixin
 slug: SlottedContainerRenderObjectMixin-mixin
 ---
 
-Mixin for a [RenderObject] configured by a [SlottedMultiChildRenderObjectWidget].
+用于配置由 [SlottedMultiChildRenderObjectWidget] 配置的 [RenderObject] 的 mixin。
 
-The [RenderObject] child currently occupying a given slot can be obtained by calling [childForSlot].
+可以通过调用 [childForSlot] 获取当前占据给定插槽的 [RenderObject] 子项。
 
-Implementers may consider overriding [children] to return the children of this render object in a consistent order (e.g. hit test order).
+实现者可以考虑重写 [children]，以按一致的顺序（例如命中测试顺序）返回该渲染对象的子项。
 
-The type parameter `SlotType` is the type for the slots to be used by this [RenderObject] and the [SlottedMultiChildRenderObjectWidget] it was configured by. In the typical case, `SlotType` is an [Enum] type.
+类型参数 `SlotType` 是该 [RenderObject] 及配置它的 [SlottedMultiChildRenderObjectWidget] 所使用插槽的类型。通常情况下，`SlotType` 是一个 [Enum] 类型。
 
-The type parameter `ChildType` is the type of [RenderObject] used for the children (e.g. [RenderBox] or [RenderSliver]). In the typical case, `ChildType` is [RenderBox]. This mixin does not support having different kinds of children for different slots.
+类型参数 `ChildType` 是用于子项的 [RenderObject] 类型（例如 [RenderBox] 或 [RenderSliver]）。通常情况下，`ChildType` 是 [RenderBox]。此 mixin 不支持不同插槽使用不同类型的子项。
 
-See [SlottedMultiChildRenderObjectWidget] for example code showcasing how this mixin is used in combination with [SlottedMultiChildRenderObjectWidget].
+有关此 mixin 如何与 [SlottedMultiChildRenderObjectWidget] 结合使用的示例代码，请参见 [SlottedMultiChildRenderObjectWidget]。
 
-See also:
+另请参阅：
 
-- [ContainerRenderObjectMixin], which organizes its children in a single list.
+- [ContainerRenderObjectMixin]，它将子项组织在单个列表中。
 
 ## 实例属性
 
 ### children
-no setter
-Returns an [Iterable] of all non-null children.
 
-This getter is used by the default implementation of [attach], [detach], [redepthChildren], [visitChildren], and [debugDescribeChildren] to iterate over the children of this [RenderObject]. The base implementation makes no guarantee about the order in which the children are returned. Subclasses for which the child order is important should override this getter and return the children in the desired order.
+无 setter
+返回所有非空子项的 [Iterable]。
+
+[attach]、[detach]、[redepthChildren]、[visitChildren] 和 [debugDescribeChildren] 的默认实现使用此 getter 来遍历该 [RenderObject] 的子项。基础实现不保证子项返回的顺序。对于子项顺序很重要的子类，应当重写此 getter，并以所需的顺序返回子项。
 
 ## 实例方法
 
@@ -35,9 +36,9 @@ This getter is used by the default implementation of [attach], [detach], [redept
 ChildType? childForSlot(SlotType slot)
 ```
 
-Returns the [RenderObject] child that is currently occupying the provided `slot`.
+返回当前占据指定 `slot` 的 [RenderObject] 子项。
 
-Returns null if no [RenderObject] is configured for the given slot.
+如果给定插槽没有配置任何 [RenderObject]，则返回 null。
 
 ### debugNameForSlot
 
@@ -45,9 +46,8 @@ Returns null if no [RenderObject] is configured for the given slot.
 String debugNameForSlot(SlotType slot)
 ```
 
-Returns the debug name for a given `slot`.
+返回给定 `slot` 的调试名称。
 
-This method is called by [debugDescribeChildren] for each slot that is currently occupied by a child to obtain a name for that slot for debug outputs.
+[debugDescribeChildren] 会针对当前被子项占据的每个插槽调用此方法，以获取该插槽在调试输出中使用的名称。
 
-The default implementation calls [EnumName.name] on `slot` if it is an [Enum] value and `toString` if it is not.
-
+默认实现中，如果 `slot` 是一个 [Enum] 值，则调用其 [EnumName.name]；否则调用 `toString`。

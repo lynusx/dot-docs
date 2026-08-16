@@ -3,11 +3,11 @@ title: ShortcutRegistry
 slug: ShortcutRegistry-class
 ---
 
-A class used by [ShortcutRegistrar] that allows adding or removing shortcut bindings by descendants of the [ShortcutRegistrar].
+供 [ShortcutRegistrar] 使用的类，允许 [ShortcutRegistrar] 的后代添加或移除快捷键绑定。
 
-You can reach the nearest [ShortcutRegistry] using [of] and [maybeOf].
+可以使用 [of] 和 [maybeOf] 获取最近的 [ShortcutRegistry]。
 
-The registry may be listened to (with [addListener]/[removeListener]) for change notifications when the registered shortcuts change. Change notifications take place after the current frame is drawn, so that widgets that are not descendants of the registry can listen to it (e.g. in overlays).
+可以通过（[addListener]/[removeListener]）监听该注册表，以在已注册的快捷键发生变化时接收变更通知。变更通知在当前帧绘制完成后才会发出，以便非该注册表后代的组件（例如 overlay 中的组件）也能监听到它。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ The registry may be listened to (with [addListener]/[removeListener]) for change
 ShortcutRegistry()
 ```
 
-Creates an instance of [ShortcutRegistry].
+创建一个 [ShortcutRegistry] 实例。
 
 ## 静态方法
 
@@ -27,15 +27,15 @@ Creates an instance of [ShortcutRegistry].
 ShortcutRegistry? maybeOf(BuildContext context)
 ```
 
-Returns [ShortcutRegistry] of the [ShortcutRegistrar] that most tightly encloses the given [BuildContext].
+返回最紧密包裹给定 [BuildContext] 的 [ShortcutRegistrar] 所对应的 [ShortcutRegistry]。
 
-If no [ShortcutRegistrar] widget encloses the given context, [maybeOf] will return null.
+若没有 [ShortcutRegistrar] 组件包裹给定的 context，[maybeOf] 将返回 null。
 
-There is a default [ShortcutRegistrar] instance in [WidgetsApp], so if [WidgetsApp], [MaterialApp] or [CupertinoApp] are used, an additional [ShortcutRegistrar] isn't needed.
+[WidgetsApp] 中有一个默认的 [ShortcutRegistrar] 实例，因此若使用了 [WidgetsApp]、[MaterialApp] 或 [CupertinoApp]，则不需要额外的 [ShortcutRegistrar]。
 
-See also:
+另请参阅：
 
-- [of], which is similar to this function, but returns a non-nullable result, and will throw an exception if it doesn't find a [ShortcutRegistrar] ancestor.
+- [of]，与该函数类似，但返回不可空的结果，若找不到 [ShortcutRegistrar] 祖先则会抛出异常。
 
 ### of
 
@@ -43,25 +43,26 @@ See also:
 ShortcutRegistry of(BuildContext context)
 ```
 
-Returns the [ShortcutRegistry] that belongs to the [ShortcutRegistrar] which most tightly encloses the given [BuildContext].
+返回最紧密包裹给定 [BuildContext] 的 [ShortcutRegistrar] 所属的 [ShortcutRegistry]。
 
-If no [ShortcutRegistrar] widget encloses the context given, [of] will throw an exception in debug mode.
+若没有 [ShortcutRegistrar] 组件包裹给定的 context，[of] 会在调试模式下抛出异常。
 
-There is a default [ShortcutRegistrar] instance in [WidgetsApp], so if [WidgetsApp], [MaterialApp] or [CupertinoApp] are used, an additional [ShortcutRegistrar] isn't needed.
+[WidgetsApp] 中有一个默认的 [ShortcutRegistrar] 实例，因此若使用了 [WidgetsApp]、[MaterialApp] 或 [CupertinoApp]，则不需要额外的 [ShortcutRegistrar]。
 
-See also:
+另请参阅：
 
-- [maybeOf], which is similar to this function, but will return null if it doesn't find a [ShortcutRegistrar] ancestor.
+- [maybeOf]，与该函数类似，但若找不到 [ShortcutRegistrar] 祖先则返回 null。
 
 ## 实例属性
 
 ### shortcuts
-no setter
-Gets the combined shortcut bindings from all contexts that are registered with this [ShortcutRegistry].
 
-Listeners will be notified when the value returned by this getter changes.
+无 setter
+获取该 [ShortcutRegistry] 中所有已注册上下文合并后的快捷键绑定。
 
-Returns a copy: modifying the returned map will have no effect.
+当该 getter 返回的值发生变化时，监听器会收到通知。
+
+返回的是一份副本：修改返回的映射不会产生任何效果。
 
 ## 实例方法
 
@@ -71,16 +72,15 @@ Returns a copy: modifying the returned map will have no effect.
 ShortcutRegistryEntry addAll(Map<ShortcutActivator, Intent> value)
 ```
 
-Adds all the given shortcut bindings to this [ShortcutRegistry], and returns a entry for managing those bindings.
+将给定的所有快捷键绑定添加到该 [ShortcutRegistry] 中，并返回一个用于管理这些绑定的 entry。
 
-The entry should have [ShortcutRegistryEntry.dispose] called on it when these shortcuts are no longer needed. This will remove them from the registry, and invalidate the entry.
+当这些快捷键不再需要时，应在该 entry 上调用 [ShortcutRegistryEntry.dispose]，这会将它们从注册表中移除并使该 entry 失效。
 
-This method will assert in debug mode if another entry exists (i.e. hasn't been disposed of) that has already added a given shortcut.
+若已存在另一个尚未释放的 entry 添加过相同的快捷键，该方法会在调试模式下触发断言。
 
-If two equivalent, but different, [ShortcutActivator]s are added, all of them will be executed when triggered. For example, if both `SingleActivator(LogicalKeyboardKey.keyA)` and `CharacterActivator('a')` are added, then both will be executed when an "a" key is pressed.
+若添加了两个等价但不同的 [ShortcutActivator]，触发时它们都会被执行。例如，若同时添加了 `SingleActivator(LogicalKeyboardKey.keyA)` 和 `CharacterActivator('a')`，那么按下"a"键时两者都会被执行。
 
-See also:
+另请参阅：
 
-- [ShortcutRegistryEntry.replaceAll], a function used to replace the set of shortcuts associated with a particular entry.
-- [ShortcutRegistryEntry.dispose], a function used to remove the set of shortcuts associated with a particular entry.
-
+- [ShortcutRegistryEntry.replaceAll]，用于替换与特定 entry 关联的快捷键集合的函数。
+- [ShortcutRegistryEntry.dispose]，用于移除与特定 entry 关联的快捷键集合的函数。

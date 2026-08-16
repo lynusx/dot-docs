@@ -3,12 +3,12 @@ title: DefaultWidgetsLocalizations
 slug: DefaultWidgetsLocalizations-class
 ---
 
-US English localizations for the widgets library.
+widgets 库的美式英语本地化实现。
 
-See also:
+另请参阅：
 
-- [GlobalWidgetsLocalizations], which provides widgets localizations for many languages.
-- [WidgetsApp.localizationsDelegates], which automatically includes [DefaultWidgetsLocalizations.delegate] by default.
+- [GlobalWidgetsLocalizations]，为多种语言提供 widgets 本地化。
+- [WidgetsApp.localizationsDelegates]，它默认会自动包含 [DefaultWidgetsLocalizations.delegate]。
 
 ## 构造函数
 
@@ -18,16 +18,17 @@ See also:
 const DefaultWidgetsLocalizations()
 ```
 
-Construct an object that defines the localized values for the widgets library for US English (only).
+构造一个对象，为 widgets 库定义（仅限）美式英语的本地化值。
 
-[LocalizationsDelegate] implementations typically call the static [load]
+[LocalizationsDelegate] 的实现通常会调用静态方法 [load]
 
 ## 静态属性
 
 ### delegate
-A [LocalizationsDelegate] that uses [DefaultWidgetsLocalizations.load] to create an instance of this class.
 
-[WidgetsApp] automatically adds this value to [WidgetsApp.localizationsDelegates].
+一个使用 [DefaultWidgetsLocalizations.load] 来创建此类实例的 [LocalizationsDelegate]。
+
+[WidgetsApp] 会自动将此值添加到 [WidgetsApp.localizationsDelegates]。
 
 ## 静态方法
 
@@ -37,9 +38,8 @@ A [LocalizationsDelegate] that uses [DefaultWidgetsLocalizations.load] to create
 Future<WidgetsLocalizations> load(Locale locale)
 ```
 
-Creates an object that provides US English resource values for the lowest levels of the widgets library.
+创建一个为 widgets 库最底层提供美式英语资源值的对象。
 
-The [locale] parameter is ignored.
+[locale] 参数会被忽略。
 
-This method is typically used to create a [LocalizationsDelegate]. The [WidgetsApp] does so by default.
-
+此方法通常用于创建一个 [LocalizationsDelegate]。[WidgetsApp] 默认就是这样做的。

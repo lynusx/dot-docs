@@ -3,27 +3,27 @@ title: LogicalKeySet
 slug: LogicalKeySet-class
 ---
 
-A set of [LogicalKeyboardKey]s that can be used as the keys in a map.
+一组可用作 map 中键的 [LogicalKeyboardKey]。
 
-[LogicalKeySet] can be used as a [ShortcutActivator]. It is not recommended to use [LogicalKeySet] for a common shortcut such as `Delete` or `Ctrl+C`, prefer [SingleActivator] when possible, whose behavior more closely resembles that of typical platforms.
+[LogicalKeySet] 可用作 [ShortcutActivator]。不建议将 [LogicalKeySet] 用于像 `Delete` 或 `Ctrl+C` 这样的常见快捷键，应尽量优先使用 [SingleActivator]，它的行为更接近典型平台的表现。
 
-When used as a [ShortcutActivator], [LogicalKeySet] will activate the intent when all [keys] are pressed, and no others, except that modifier keys are considered without considering sides (e.g. control left and control right are considered the same).
+当用作 [ShortcutActivator] 时，[LogicalKeySet] 会在所有 [keys] 都被按下且没有其他键被按下时激活对应的 intent，但修饰键的判断不区分左右侧（例如左 Control 和右 Control 被视为相同）。
 
 {@tool dartpad}
-In the following example, the counter is increased when the following key sequences are pressed:
+在下面的示例中，按下以下按键序列会使计数器增加：
 
-- Control left, then C.
-- Control right, then C.
-- C, then Control left.
+- 左 Control，然后 C。
+- 右 Control，然后 C。
+- C，然后左 Control。
 
-But not when:
+但以下情况不会：
 
-- Control left, then A, then C.
+- 左 Control，然后 A，然后 C。
 
 ** See code in examples/api/lib/widgets/shortcuts/logical_key_set.0.dart **
 {@end-tool}
 
-This is also a thin wrapper around a [Set], but changes the equality comparison from an identity comparison to a contents comparison so that non-identical sets with the same keys in them will compare as equal.
+这同样是对 [Set] 的一层简单封装，但将相等性比较从"同一性比较"改为"内容比较"，因此包含相同按键的两个不同实例集合会被判定为相等。
 
 ## 构造函数
 
@@ -33,11 +33,11 @@ This is also a thin wrapper around a [Set], but changes the equality comparison 
 LogicalKeySet(T key1, [T? key2, T? key3, T? key4])
 ```
 
-A constructor for making a [LogicalKeySet] of up to four keys.
+用于创建最多包含四个按键的 [LogicalKeySet] 的构造函数。
 
-If you need a set of more than four keys, use [LogicalKeySet.fromSet].
+若需要包含超过四个按键的集合，请使用 [LogicalKeySet.fromSet]。
 
-The same [LogicalKeyboardKey] may not be appear more than once in the set.
+同一个 [LogicalKeyboardKey] 不能在集合中出现多次。
 
 ### fromSet
 
@@ -45,7 +45,6 @@ The same [LogicalKeyboardKey] may not be appear more than once in the set.
 LogicalKeySet.fromSet(Set<T> keys)
 ```
 
-Create a [LogicalKeySet] from a set of [LogicalKeyboardKey]s.
+通过一组 [LogicalKeyboardKey] 创建一个 [LogicalKeySet]。
 
-Do not mutate the `keys` set after passing it to this object.
-
+将 `keys` 集合传给该对象后不要再修改它。

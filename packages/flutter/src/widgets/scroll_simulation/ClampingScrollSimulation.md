@@ -3,17 +3,17 @@ title: ClampingScrollSimulation
 slug: ClampingScrollSimulation-class
 ---
 
-An implementation of scroll physics that aligns with Android.
+一种与 Android 保持一致的滚动物理效果实现。
 
-For any value of [velocity], this travels the same total distance as the Android scroll physics.
+对于任意 [velocity] 值，此效果所滚动的总距离与 Android 的滚动物理效果相同。
 
-This scroll physics has been adjusted relative to Android's in order to make it ballistic, meaning that the deceleration at any moment is a function only of the current velocity [dx] and does not depend on how long ago the simulation was started.  (This is required by Flutter's scrolling protocol, where [ScrollActivityDelegate.goBallistic] may restart a scroll activity using only its current velocity and the scroll position's own state.) Compared to this scroll physics, Android's moves faster at the very beginning, then slower, and it ends at the same place but a little later.
+相较于 Android 的实现，此滚动物理效果经过了调整，以使其具备弹道特性（ballistic），也就是说，任意时刻的减速度都只是当前速度 [dx] 的函数，而不依赖于模拟开始已经过去了多长时间（Flutter 的滚动协议要求如此，因为 [ScrollActivityDelegate.goBallistic] 可能只依据当前速度和滚动位置自身的状态来重新启动一次滚动活动）。与此滚动物理效果相比，Android 的实现在开始时移动得更快，随后变慢，最终停在相同的位置，但略晚一些。
 
-Times are measured in seconds, and positions in logical pixels.
+时间以秒为单位度量，位置以逻辑像素为单位。
 
-See also:
+另请参阅：
 
-- [BouncingScrollSimulation], which implements iOS scroll physics.
+- [BouncingScrollSimulation]，它实现了 iOS 的滚动物理效果。
 
 ## 构造函数
 
@@ -28,20 +28,22 @@ ClampingScrollSimulation({
 })
 ```
 
-Creates a scroll physics simulation that aligns with Android scrolling.
+创建一个与 Android 滚动保持一致的滚动物理效果模拟。
 
 ## 实例属性
 
 ### friction
-The amount of friction the particle experiences as it travels.
 
-The more friction the particle experiences, the sooner it stops and the less far it travels.
+粒子在移动过程中所受到的摩擦力大小。
 
-The default value causes the particle to travel the same total distance as in the Android scroll physics.
+粒子受到的摩擦力越大，它停下来得就越早，移动的距离也就越短。
+
+默认值使粒子移动的总距离与 Android 滚动物理效果中的相同。
 
 ### position
-The position of the particle at the beginning of the simulation, in logical pixels.
+
+模拟开始时粒子所处的位置，单位为逻辑像素。
 
 ### velocity
-The velocity at which the particle is traveling at the beginning of the simulation, in logical pixels per second.
 
+模拟开始时粒子的移动速度，单位为逻辑像素每秒。

@@ -3,21 +3,23 @@ title: PredictiveBackRoute
 slug: PredictiveBackRoute-class
 ---
 
-An interface for a route that supports predictive back gestures.
+支持预测性返回手势的路由所使用的接口。
 
-See also:
+另请参阅：
 
-- [PredictiveBackPageTransitionsBuilder], which builds page transitions for predictive back.
+- [PredictiveBackPageTransitionsBuilder],用于为预测性返回构建页面过渡效果。
 
 ## 实例属性
 
 ### isCurrent
-no setter
-Whether this route is the top-most route on the navigator.
+
+无 setter
+该路由是否是导航器中最顶层的路由。
 
 ### popGestureEnabled
-no setter
-Whether a pop gesture can be started by the user for this route.
+
+无 setter
+用户是否可以为该路由发起返回手势。
 
 ## 实例方法
 
@@ -27,7 +29,7 @@ Whether a pop gesture can be started by the user for this route.
 void handleCancelBackGesture()
 ```
 
-Handles a predictive back gesture ending in cancellation.
+处理以取消结束的预测性返回手势。
 
 ### handleCommitBackGesture
 
@@ -35,7 +37,7 @@ Handles a predictive back gesture ending in cancellation.
 void handleCommitBackGesture()
 ```
 
-Handles a predictive back gesture ending successfully.
+处理成功结束的预测性返回手势。
 
 ### handleStartBackGesture
 
@@ -43,9 +45,9 @@ Handles a predictive back gesture ending successfully.
 void handleStartBackGesture({double progress = 0.0})
 ```
 
-Handles a predictive back gesture starting.
+处理开始的预测性返回手势。
 
-The `progress` parameter indicates the progress of the gesture from 0.0 to 1.0, as in [PredictiveBackEvent.progress].
+`progress` 参数表示手势的进度,取值范围从 0.0 到 1.0,与 [PredictiveBackEvent.progress] 中的含义一致。
 
 ### handleUpdateBackGestureProgress
 
@@ -53,7 +55,6 @@ The `progress` parameter indicates the progress of the gesture from 0.0 to 1.0, 
 void handleUpdateBackGestureProgress({required double progress})
 ```
 
-Handles a predictive back gesture updating as the user drags across the screen.
+处理用户在屏幕上拖动时不断更新的预测性返回手势。
 
-The `progress` parameter indicates the progress of the gesture from 0.0 to 1.0, as in [PredictiveBackEvent.progress].
-
+`progress` 参数表示手势的进度,取值范围从 0.0 到 1.0,与 [PredictiveBackEvent.progress] 中的含义一致。

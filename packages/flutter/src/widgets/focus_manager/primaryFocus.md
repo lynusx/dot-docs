@@ -7,5 +7,4 @@ slug: primaryFocus-function
 FocusNode? primaryFocus()
 ```
 
-Provides convenient access to the current [FocusManager.primaryFocus] from the [WidgetsBinding] instance.
-
+提供对 [WidgetsBinding] 实例中当前 [FocusManager.primaryFocus] 的便捷访问。

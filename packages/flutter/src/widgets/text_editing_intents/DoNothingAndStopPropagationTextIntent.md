@@ -3,11 +3,11 @@ title: DoNothingAndStopPropagationTextIntent
 slug: DoNothingAndStopPropagationTextIntent-class
 ---
 
-An [Intent] to send the event straight to the engine.
+一个将事件直接发送给引擎处理的 [Intent]。
 
-See also:
+另请参阅：
 
-- [DefaultTextEditingShortcuts], which triggers this [Intent].
+- [DefaultTextEditingShortcuts]，会触发此 [Intent]。
 
 ## 构造函数
 
@@ -17,5 +17,4 @@ See also:
 const DoNothingAndStopPropagationTextIntent()
 ```
 
-Creates an instance of [DoNothingAndStopPropagationTextIntent].
-
+创建一个 [DoNothingAndStopPropagationTextIntent] 实例。

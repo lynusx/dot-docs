@@ -8,9 +8,8 @@ typedef AutocompleteOptionsBuilder<T extends Object> =
     FutureOr<Iterable<T>> Function(TextEditingValue textEditingValue)
 ```
 
-The type of the [RawAutocomplete] callback which computes the list of optional completions for the widget's field, based on the text the user has entered so far.
+[RawAutocomplete] 回调的类型，根据用户目前已输入的文本，为该组件的字段计算可选补全项列表。
 
-See also:
+另请参阅：
 
-- [RawAutocomplete.optionsBuilder], which is of this type.
-
+- [RawAutocomplete.optionsBuilder]，属于此类型。

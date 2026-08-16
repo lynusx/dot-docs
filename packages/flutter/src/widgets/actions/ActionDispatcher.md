@@ -3,17 +3,17 @@ title: ActionDispatcher
 slug: ActionDispatcher-class
 ---
 
-An action dispatcher that invokes the actions given to it.
+一个动作分发器，用于调用交给它的动作。
 
-The [invokeAction] method on this class directly calls the [Action.invoke] method on the [Action] object.
+此类上的 [invokeAction] 方法会直接调用 [Action] 对象的 [Action.invoke] 方法。
 
-For [ContextAction] actions, if no `context` is provided, the [BuildContext] of the [primaryFocus] is used instead.
+对于 [ContextAction] 类型的动作，如果没有提供 `context`，则会改用 [primaryFocus] 的 [BuildContext]。
 
-See also:
+另请参阅：
 
-- [ShortcutManager], that uses this class to invoke actions.
-- [Shortcuts] widget, which defines key mappings to [Intent]s.
-- [Actions] widget, which defines a mapping between a in [Intent] type and an [Action].
+- [ShortcutManager]：使用此类来调用动作。
+- [Shortcuts] 组件：定义按键到 [Intent] 的映射。
+- [Actions] 组件：定义 [Intent] 类型与 [Action] 之间的映射关系。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ See also:
 const ActionDispatcher()
 ```
 
-Creates an action dispatcher that invokes actions directly.
+创建一个直接调用动作的动作分发器。
 
 ## 实例方法
 
@@ -37,15 +37,15 @@ Object? invokeAction(
 ])
 ```
 
-Invokes the given `action`, passing it the given `intent`.
+调用给定的 `action`，并传入给定的 `intent`。
 
-The action will be invoked with the given `context`, if given, but only if the action is a [ContextAction] subclass. If no `context` is given, and the action is a [ContextAction], then the context from the [primaryFocus] is used.
+如果提供了 `context`，该动作会使用给定的 `context` 被调用，但仅当该动作是 [ContextAction] 的子类时才如此。如果没有提供 `context`，且该动作是 [ContextAction]，则会使用来自 [primaryFocus] 的 context。
 
-Returns the object returned from [Action.invoke].
+返回 [Action.invoke] 所返回的对象。
 
-The caller must receive a `true` result from [Action.isEnabled] before calling this function (or [ContextAction.isEnabled] with the same `context`, if the `action` is a [ContextAction]). This function will assert if the action is not enabled when called.
+调用者在调用此函数之前，必须先从 [Action.isEnabled] 得到 `true` 的结果（如果 `action` 是 [ContextAction]，则用相同的 `context` 调用 [ContextAction.isEnabled]）。如果调用时该动作未启用，此函数会触发断言。
 
-Consider using [invokeActionIfEnabled] to invoke the action conditionally based on whether it is enabled or not, without having to check first.
+可以考虑使用 [invokeActionIfEnabled]，它会根据动作是否启用有条件地调用该动作，而无需事先检查。
 
 ### invokeActionIfEnabled
 
@@ -57,11 +57,10 @@ Consider using [invokeActionIfEnabled] to invoke the action conditionally based 
 ])
 ```
 
-Invokes the given `action`, passing it the given `intent`, but only if the action is enabled.
+调用给定的 `action`，并传入给定的 `intent`，但仅在该动作已启用时才会调用。
 
-The action will be invoked with the given `context`, if given, but only if the action is a [ContextAction] subclass. If no `context` is given, and the action is a [ContextAction], then the context from the [primaryFocus] is used.
+如果提供了 `context`，该动作会使用给定的 `context` 被调用，但仅当该动作是 [ContextAction] 的子类时才如此。如果没有提供 `context`，且该动作是 [ContextAction]，则会使用来自 [primaryFocus] 的 context。
 
-The return value has two components. The first is a boolean indicating if the action was enabled (as per [Action.isEnabled]). If this is false, the second return value is null. Otherwise, the second return value is the object returned from [Action.invoke].
+返回值包含两部分：第一部分是一个布尔值，表示该动作是否已启用（依据 [Action.isEnabled]）；如果为 false，第二个返回值为 null；否则，第二个返回值就是 [Action.invoke] 所返回的对象。
 
-Consider using [invokeAction] if the enabled state of the action is not in question; this avoids calling [Action.isEnabled] redundantly.
-
+如果动作是否启用不是需要关心的问题，可以考虑使用 [invokeAction]，这样可以避免重复调用 [Action.isEnabled]。

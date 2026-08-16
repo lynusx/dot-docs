@@ -3,25 +3,25 @@ title: SliverResizingHeader
 slug: SliverResizingHeader-class
 ---
 
-A sliver that is pinned to the start of its [CustomScrollView] and reacts to scrolling by resizing between the intrinsic sizes of its min and max extent prototypes.
+一种固定在其 [CustomScrollView] 起始位置，并会随滚动在其最小和最大范围原型的固有尺寸之间调整大小的 sliver。
 
-The minimum and maximum sizes of this sliver are defined by [minExtentPrototype] and [maxExtentPrototype], a pair of widgets that are laid out once. You can use [SizedBox] widgets to define the size limits.
+该 sliver 的最小和最大尺寸由 [minExtentPrototype] 和 [maxExtentPrototype] 定义，这是一对只会被布局一次的组件。可以使用 [SizedBox] 组件来定义尺寸限制。
 
-If the [minExtentPrototype] is null, then the default minimum extent is 0. If [maxExtentPrototype] is null then the default maximum extent is based on the child's intrinsic size.
+如果 [minExtentPrototype] 为 null，则默认最小范围为 0。如果 [maxExtentPrototype] 为 null，则默认最大范围基于子组件的固有尺寸确定。
 
-This sliver is preferable to the general purpose [SliverPersistentHeader] for its relatively narrow use case because there's no need to create a [SliverPersistentHeaderDelegate] or to predict the header's minimum or maximum size.
+对于这种相对狭窄的使用场景，该 sliver 比通用的 [SliverPersistentHeader] 更合适，因为不需要创建 [SliverPersistentHeaderDelegate]，也不需要预先确定头部的最小或最大尺寸。
 
 {@tool dartpad}
-This sample shows how this sliver's two extent prototype properties can be used to create a resizing header whose minimum and maximum sizes match small and large configurations of the same header widget.
+本示例展示了如何利用该 sliver 的两个范围原型属性，创建一个最小和最大尺寸分别对应同一个头部组件的小、大两种配置的可调整大小头部。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_resizing_header.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [PinnedHeaderSliver] - which just pins the header at the top of the [CustomScrollView].
-- [SliverFloatingHeader] - which animates the header in and out of view in response to downward and upwards scrolls.
-- [SliverPersistentHeader] - a general purpose header that can be configured as a pinned, resizing, or floating header.
+- [PinnedHeaderSliver] —— 只是将头部固定在 [CustomScrollView] 顶部。
+- [SliverFloatingHeader] —— 会根据向下和向上滚动，以动画方式让头部进入和离开视野。
+- [SliverPersistentHeader] —— 一种通用的头部，可配置为固定、可调整大小或浮动头部。
 
 ## 构造函数
 
@@ -36,24 +36,26 @@ const SliverResizingHeader({
 })
 ```
 
-Create a pinned header sliver that reacts to scrolling by resizing between the intrinsic sizes of the min and max extent prototypes.
+创建一个固定的头部 sliver，它会随滚动在最小和最大范围原型的固有尺寸之间调整大小。
 
 ## 实例属性
 
 ### child
-The widget contained by this sliver.
+
+该 sliver 所包含的组件。
 
 ### maxExtentPrototype
-Laid out once to define the maximum size of this sliver along the [CustomScrollView.scrollDirection] axis.
 
-If null, the maximum extent of the sliver is based on the child's intrinsic size.
+只布局一次，用于沿 [CustomScrollView.scrollDirection] 轴定义该 sliver 的最大尺寸。
 
-This widget is never made visible.
+如果为 null，该 sliver 的最大范围基于子组件的固有尺寸确定。
+
+该组件永远不会被显示出来。
 
 ### minExtentPrototype
-Laid out once to define the minimum size of this sliver along the [CustomScrollView.scrollDirection] axis.
 
-If null, the minimum size of the sliver is 0.
+只布局一次，用于沿 [CustomScrollView.scrollDirection] 轴定义该 sliver 的最小尺寸。
 
-This widget is never made visible.
+如果为 null，该 sliver 的最小尺寸为 0。
 
+该组件永远不会被显示出来。

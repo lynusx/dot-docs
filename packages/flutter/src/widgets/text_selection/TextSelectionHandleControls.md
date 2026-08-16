@@ -3,5 +3,4 @@ title: TextSelectionHandleControls
 slug: TextSelectionHandleControls-mixin
 ---
 
-[TextSelectionControls] that specifically do not manage the toolbar in order to leave that to [EditableText.contextMenuBuilder].
-
+这是一种特殊的 [TextSelectionControls]，它不管理工具栏，而是将其交由 [EditableText.contextMenuBuilder] 处理。

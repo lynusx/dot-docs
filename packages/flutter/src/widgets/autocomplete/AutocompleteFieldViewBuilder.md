@@ -13,9 +13,8 @@ typedef AutocompleteFieldViewBuilder =
     )
 ```
 
-The type of the Autocomplete callback which returns the widget that contains the input [TextField] or [TextFormField].
+Autocomplete 回调的类型，返回包含输入用 [TextField] 或 [TextFormField] 的组件。
 
-See also:
+另请参阅：
 
-- [RawAutocomplete.fieldViewBuilder], which is of this type.
-
+- [RawAutocomplete.fieldViewBuilder]，属于此类型。

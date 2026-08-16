@@ -3,20 +3,20 @@ title: PopupRoute
 slug: PopupRoute-class
 ---
 
-A modal route that overlays a widget over the current route.
+一个将 widget 覆盖在当前路由之上的模态路由。
 
 {@macro flutter.widgets.ModalRoute.barrierDismissible}
 
 {@tool dartpad}
-This example shows how to create a dialog box that is dismissible.
+该示例展示了如何创建一个可关闭的对话框。
 
 ** See code in examples/api/lib/widgets/routes/popup_route.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ModalRoute], which is the base class for this class.
-- [Navigator.pop], which is used to dismiss the route.
+- [ModalRoute],该类的基类。
+- [Navigator.pop],用于关闭该路由。
 
 ## 构造函数
 
@@ -32,5 +32,4 @@ PopupRoute({
 })
 ```
 
-Initializes the [PopupRoute].
-
+初始化该 [PopupRoute]。

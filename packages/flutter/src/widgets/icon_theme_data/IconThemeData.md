@@ -3,11 +3,11 @@ title: IconThemeData
 slug: IconThemeData-class
 ---
 
-Defines the size, font variations, color, opacity, and shadows of icons.
+定义图标的尺寸、字体变体、颜色、不透明度和阴影。
 
-Used by [IconTheme] to control those properties in a widget subtree.
+[IconTheme] 使用该类来控制部件子树中的这些属性。
 
-To obtain the current icon theme, use [IconTheme.of]. To convert an icon theme to a version with all the fields filled in, use [IconThemeData.fallback].
+要获取当前的图标主题，请使用 [IconTheme.of]。要将某个图标主题转换为字段全部填充完整的版本，请使用 [IconThemeData.fallback]。
 
 ## 构造函数
 
@@ -27,9 +27,9 @@ const IconThemeData({
 })
 ```
 
-Creates an icon theme data.
+创建图标主题数据。
 
-The opacity applies to both explicit and default icon colors. The value is clamped between 0.0 and 1.0.
+不透明度同时适用于显式指定的图标颜色和默认图标颜色。该值会被限制在 0.0 到 1.0 之间。
 
 ### fallback
 
@@ -37,9 +37,9 @@ The opacity applies to both explicit and default icon colors. The value is clamp
 const IconThemeData.fallback()
 ```
 
-Creates an icon theme with some reasonable default values.
+创建一个具有一些合理默认值的图标主题。
 
-The [size] is 24.0, [fill] is 0.0, [weight] is 400.0, [grade] is 0.0, opticalSize is 48.0, [color] is black, and [opacity] is 1.0.
+[size] 为 24.0，[fill] 为 0.0，[weight] 为 400.0，[grade] 为 0.0，opticalSize 为 48.0，[color] 为黑色，[opacity] 为 1.0。
 
 ## 静态方法
 
@@ -49,59 +49,69 @@ The [size] is 24.0, [fill] is 0.0, [weight] is 400.0, [grade] is 0.0, opticalSiz
 IconThemeData lerp(IconThemeData? a, IconThemeData? b, double t)
 ```
 
-Linearly interpolate between two icon theme data objects.
+在两个图标主题数据对象之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
 ## 实例属性
 
 ### applyTextScaling
-The default for [Icon.applyTextScaling].
+
+[Icon.applyTextScaling] 的默认值。
 
 ### color
-The default for [Icon.color].
 
-In material apps, if there is a [Theme] without any [IconTheme]s specified, icon colors default to white if [ThemeData.brightness] is dark and black if [ThemeData.brightness] is light.
+[Icon.color] 的默认值。
 
-Otherwise, falls back to black.
+在 Material 应用中，如果存在一个未指定任何 [IconTheme] 的 [Theme]，那么当 [ThemeData.brightness] 为深色时图标颜色默认为白色，为浅色时默认为黑色。
+
+否则，回退为黑色。
 
 ### fill
-The default for [Icon.fill].
 
-Falls back to 0.0.
+[Icon.fill] 的默认值。
+
+回退为 0.0。
 
 ### grade
-The default for [Icon.grade].
 
-Falls back to 0.0.
+[Icon.grade] 的默认值。
+
+回退为 0.0。
 
 ### isConcrete
-no setter
-Whether all the properties (except shadows) of this object are non-null.
+
+无 setter
+该对象的所有属性（shadows 除外）是否均非空。
 
 ### opacity
-no setter
-An opacity to apply to both explicit and default icon colors.
 
-Falls back to 1.0.
+无 setter
+同时应用于显式指定的图标颜色和默认图标颜色的不透明度。
+
+回退为 1.0。
 
 ### opticalSize
-The default for [Icon.opticalSize].
 
-Falls back to 48.0.
+[Icon.opticalSize] 的默认值。
+
+回退为 48.0。
 
 ### shadows
-The default for [Icon.shadows].
+
+[Icon.shadows] 的默认值。
 
 ### size
-The default for [Icon.size].
 
-Falls back to 24.0.
+[Icon.size] 的默认值。
+
+回退为 24.0。
 
 ### weight
-The default for [Icon.weight].
 
-Falls back to 400.0.
+[Icon.weight] 的默认值。
+
+回退为 400.0。
 
 ## 实例方法
 
@@ -121,7 +131,7 @@ IconThemeData copyWith({
 })
 ```
 
-Creates a copy of this icon theme but with the given fields replaced with the new values.
+创建此图标主题的一个副本，但将给定字段替换为新值。
 
 ### merge
 
@@ -129,7 +139,7 @@ Creates a copy of this icon theme but with the given fields replaced with the ne
 IconThemeData merge(IconThemeData? other)
 ```
 
-Returns a new icon theme that matches this icon theme but with some values replaced by the non-null parameters of the given icon theme. If the given icon theme is null, returns this icon theme.
+返回一个新的图标主题，它与此图标主题一致，但其中部分值会被给定图标主题中非空的参数所替换。如果给定的图标主题为 null，则返回此图标主题本身。
 
 ### resolve
 
@@ -137,13 +147,12 @@ Returns a new icon theme that matches this icon theme but with some values repla
 IconThemeData resolve(BuildContext context)
 ```
 
-Called by [IconTheme.of] to convert this instance to an [IconThemeData] that fits the given [BuildContext].
+由 [IconTheme.of] 调用，用于将此实例转换为适合给定 [BuildContext] 的 [IconThemeData]。
 
-This method gives the ambient [IconThemeData] a chance to update itself, after it's been retrieved by [IconTheme.of], and before being returned as the final result. For instance, [CupertinoIconThemeData] overrides this method to resolve [color], in case [color] is a [CupertinoDynamicColor] and needs to be resolved against the given [BuildContext] before it can be used as a regular [Color].
+该方法让环境 [IconThemeData] 有机会在被 [IconTheme.of] 获取之后、作为最终结果返回之前对自身进行更新。例如，[CupertinoIconThemeData] 重写了此方法来解析 [color]，以应对 [color] 是 [CupertinoDynamicColor] 的情况——此时需要先针对给定的 [BuildContext] 进行解析，才能作为普通的 [Color] 使用。
 
-The default implementation returns this [IconThemeData] as-is.
+默认实现会原样返回此 [IconThemeData]。
 
-See also:
+另请参阅：
 
-- [CupertinoIconThemeData.resolve] an implementation that resolves the color of [CupertinoIconThemeData] before returning.
-
+- [CupertinoIconThemeData.resolve]，这是一个在返回前会解析 [CupertinoIconThemeData] 颜色的实现。

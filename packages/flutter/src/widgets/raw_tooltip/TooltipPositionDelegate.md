@@ -8,13 +8,12 @@ typedef TooltipPositionDelegate =
     Offset Function(TooltipPositionContext context)
 ```
 
-Signature for computing the position of a tooltip.
+用于计算 tooltip 位置的函数签名。
 
-The [TooltipPositionContext] contains all the necessary information for positioning the tooltip, including the target location, sizes, offset, and positioning preference.
+[TooltipPositionContext] 包含定位该 tooltip 所需的全部信息，包括目标位置、尺寸、偏移量以及定位偏好。
 
-Returns the offset from the top left of the overlay to the top left of the tooltip.
+返回从浮层左上角到 tooltip 左上角的偏移量。
 
-See also:
+另请参阅：
 
-- [TooltipPositionContext], which contains the positioning parameters.
-
+- [TooltipPositionContext]，包含定位所需的参数。

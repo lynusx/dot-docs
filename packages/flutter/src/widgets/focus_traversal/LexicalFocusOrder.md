@@ -3,15 +3,15 @@ title: LexicalFocusOrder
 slug: LexicalFocusOrder-class
 ---
 
-Can be given to a [FocusTraversalOrder] widget to use a String to assign a lexical order to a widget subtree that is using a [OrderedTraversalPolicy] to define the order in which widgets should be traversed with the keyboard.
+可以提供给 [FocusTraversalOrder] 组件，使用一个字符串为使用 [OrderedTraversalPolicy] 定义键盘遍历顺序的组件子树指定词法顺序。
 
-This sorts strings using Dart's default string comparison, which is not locale-specific.
+排序时使用 Dart 默认的字符串比较方式，与区域设置无关。
 
 {@macro flutter.widgets.FocusOrder.comparable}
 
-See also:
+另请参阅：
 
-- [FocusTraversalOrder], a widget that assigns an order to a widget subtree for the [OrderedTraversalPolicy] to use.
+- [FocusTraversalOrder]：为组件子树指定排序方式，供 [OrderedTraversalPolicy] 使用的组件。
 
 ## 构造函数
 
@@ -21,14 +21,14 @@ See also:
 const LexicalFocusOrder(String order)
 ```
 
-Creates an object that describes a focus traversal order lexically.
+创建一个以词法方式描述焦点遍历顺序的对象。
 
 ## 实例属性
 
 ### order
-The String that defines the lexical order to assign to the widget subtree using [FocusTraversalOrder].
 
-Determines the placement of this widget in a sequence of widgets that defines the order in which this node is traversed by the focus policy.
+用于通过 [FocusTraversalOrder] 为组件子树指定词法顺序的字符串。
 
-Lower lexical values will be traversed first (e.g. 'a' comes before 'z').
+决定该组件在一系列组件中的位置，从而定义焦点策略遍历该节点的顺序。
 
+词法值较小的会先被遍历（例如 'a' 排在 'z' 之前）。

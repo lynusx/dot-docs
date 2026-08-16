@@ -3,12 +3,13 @@ title: DismissIntent
 slug: DismissIntent-class
 ---
 
-An [Intent] that dismisses the currently focused widget.
+一个用于关闭当前获得焦点的组件的 [Intent]。
 
-The [WidgetsApp.defaultShortcuts] binds this intent to the [LogicalKeyboardKey.escape] and [LogicalKeyboardKey.gameButtonB] keys.
+[WidgetsApp.defaultShortcuts] 把此意图绑定到 [LogicalKeyboardKey.escape] 和 [LogicalKeyboardKey.gameButtonB] 键。
 
-See also:
-- [ModalRoute] which listens for this intent to dismiss modal routes (dialogs, pop-up menus, drawers, etc).
+另请参阅：
+
+- [ModalRoute]：监听此意图以关闭模态路由（对话框、弹出菜单、抽屉等）。
 
 ## 构造函数
 
@@ -18,5 +19,4 @@ See also:
 const DismissIntent()
 ```
 
-Creates an intent that dismisses the currently focused widget.
-
+创建一个用于关闭当前获得焦点的组件的意图。

@@ -3,7 +3,7 @@ title: AutocompletePreviousPageOptionIntent
 slug: AutocompletePreviousPageOptionIntent-class
 ---
 
-An [Intent] to highlight the option one page before the currently highlighted option in the autocomplete list.
+用于高亮自动补全列表中当前高亮选项前一页对应选项的 [Intent]。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Intent] to highlight the option one page before the currently highlighted op
 const AutocompletePreviousPageOptionIntent()
 ```
 
-Creates an instance of AutocompletePreviousPageOptionIntent.
-
+创建一个 AutocompletePreviousPageOptionIntent 实例。

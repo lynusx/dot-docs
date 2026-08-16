@@ -3,7 +3,7 @@ title: ColoredBox
 slug: ColoredBox-class
 ---
 
-A widget that paints its area with a specified [Color] and then draws its child on top of that color.
+一个用指定的 [Color] 绘制其区域、然后在该颜色之上绘制其子组件的组件。
 
 ## 构造函数
 
@@ -18,25 +18,26 @@ const ColoredBox({
 })
 ```
 
-Creates a widget that paints its area with the specified [Color].
+创建一个用指定的 [Color] 绘制其区域的组件。
 
 ## 实例属性
 
 ### color
-The color to paint the background area with.
+
+用于绘制背景区域的颜色。
 
 ### isAntiAlias
+
 {@template flutter.widgets.ColoredBox.isAntiAlias}
-Whether to apply anti-aliasing when painting the box.
+绘制盒子时是否应用抗锯齿。
 
-Defaults to `true`.
+默认为 `true`。
 
-When `true`, the painted box will have smooth edges. This is crucial for animations and transformations (such as rotation or scaling) where the widget's edges may not align perfectly with the physical pixel grid. Anti-aliasing allows for sub-pixel rendering, which prevents a 'jagged' appearance during motion and ensures visually smooth transitions.
+当为 `true` 时，绘制出的盒子边缘会很平滑。这一点对动画和变换（例如旋转或缩放）尤为重要，因为在这些情况下组件的边缘可能无法与物理像素网格完美对齐。抗锯齿能够实现亚像素渲染，从而避免运动过程中出现"锯齿"外观，确保过渡在视觉上平滑自然。
 
-Set this to `false` for specific use cases where multiple `ColoredBox` widgets are positioned adjacent to each other to form a larger, seamless area of solid color. With anti-aliasing enabled (`true`), faint seams or gaps might appear between the boxes due to the semi-transparent pixels at their edges. Disabling anti-aliasing ensures that the boxes align perfectly without such visual artifacts.
+在多个 `ColoredBox` 组件彼此相邻放置、以构成一个更大的无缝纯色区域这类特定场景下，可将该属性设为 `false`。启用抗锯齿（`true`）时，由于各个盒子边缘存在半透明像素，盒子之间可能会出现细微的接缝或缝隙。禁用抗锯齿可以确保这些盒子完美对齐，不出现此类视觉瑕疵。
 
-See also:
+另请参阅：
 
-- [Paint.isAntiAlias], the underlying property that this controls.
-{@endtemplate}
-
+- [Paint.isAntiAlias]，该属性所控制的底层属性。
+  {@endtemplate}

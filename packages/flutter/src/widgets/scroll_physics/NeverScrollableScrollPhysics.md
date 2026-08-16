@@ -3,13 +3,13 @@ title: NeverScrollableScrollPhysics
 slug: NeverScrollableScrollPhysics-class
 ---
 
-Scroll physics that does not allow the user to scroll.
+不允许用户滚动的滚动物理效果。
 
-See also:
+另请参阅：
 
-- [ScrollPhysics], which can be used instead of this class when the default behavior is desired instead.
-- [BouncingScrollPhysics], which provides the bouncing overscroll behavior found on iOS.
-- [ClampingScrollPhysics], which provides the clamping overscroll behavior found on Android.
+- [ScrollPhysics]，若需要默认行为，可用它代替本类。
+- [BouncingScrollPhysics]，提供 iOS 上的回弹式越界滚动行为。
+- [ClampingScrollPhysics]，提供 Android 上的限制式越界滚动行为。
 
 ## 构造函数
 
@@ -19,5 +19,4 @@ See also:
 const NeverScrollableScrollPhysics({ScrollPhysics? parent})
 ```
 
-Creates scroll physics that does not let the user scroll.
-
+创建不允许用户滚动的滚动物理效果。

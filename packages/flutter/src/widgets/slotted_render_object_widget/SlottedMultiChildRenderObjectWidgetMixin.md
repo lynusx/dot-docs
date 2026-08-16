@@ -3,21 +3,22 @@ title: SlottedMultiChildRenderObjectWidgetMixin
 slug: SlottedMultiChildRenderObjectWidgetMixin-mixin
 ---
 
-A mixin version of [SlottedMultiChildRenderObjectWidget].
+[SlottedMultiChildRenderObjectWidget] 的 mixin 版本。
 
-This mixin provides the same logic as extending [SlottedMultiChildRenderObjectWidget] directly.
+此 mixin 提供的逻辑与直接继承 [SlottedMultiChildRenderObjectWidget] 相同。
 
-It was deprecated to simplify the process of creating slotted widgets.
+它已被弃用，以简化创建插槽式组件的流程。
 
 ## 实例属性
 
 ### slots
-no setter
-Returns a list of all available slots.
 
-The list of slots must be static and must never change for a given class implementing this mixin.
+无 setter
+返回所有可用插槽的列表。
 
-Typically, an [Enum] is used to identify the different slots. In that case this getter can be implemented by returning what the `values` getter of the enum used returns.
+对于实现此 mixin 的给定类，插槽列表必须是静态的，且绝不能改变。
+
+通常会使用 [Enum] 来标识不同的插槽。在这种情况下，此 getter 可以通过返回所用枚举的 `values` getter 的返回值来实现。
 
 ## 实例方法
 
@@ -27,7 +28,6 @@ Typically, an [Enum] is used to identify the different slots. In that case this 
 Widget? childForSlot(SlotType slot)
 ```
 
-Returns the widget that is currently occupying the provided `slot`.
+返回当前占据指定 `slot` 的组件。
 
-The [RenderObject] configured by this class will be configured to have the [RenderObject] produced by the returned [Widget] in the provided `slot`.
-
+由此类配置的 [RenderObject] 将被配置为在给定的 `slot` 中拥有返回的 [Widget] 所产生的 [RenderObject]。

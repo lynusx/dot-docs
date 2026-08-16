@@ -3,21 +3,21 @@ title: SliverIgnorePointer
 slug: SliverIgnorePointer-class
 ---
 
-A sliver widget that is invisible during hit testing.
+一个在命中测试期间不可见的 sliver 组件。
 
-When [ignoring] is true, this widget (and its subtree) is invisible to hit testing. It still consumes space during layout and paints its sliver child as usual. It just cannot be the target of located events, because it returns false from [RenderSliver.hitTest].
+当 [ignoring] 为 true 时，该组件（及其子树）在命中测试中不可见。它在布局期间仍会占用空间，并像往常一样绘制其 sliver 子组件。只是它不能成为定位事件的目标，因为它的 [RenderSliver.hitTest] 会返回 false。
 
-## Semantics
+## 语义（Semantics）
 
-Using this class may also affect how the semantics subtree underneath is collected.
+使用该类还可能影响其下方语义子树的收集方式。
 
 {@macro flutter.widgets.IgnorePointer.semantics}
 
 {@macro flutter.widgets.IgnorePointer.ignoringSemantics}
 
-See also:
+另请参阅：
 
-- [IgnorePointer], the equivalent widget for boxes.
+- [IgnorePointer]：适用于盒模型的等效组件。
 
 ## 构造函数
 
@@ -32,19 +32,20 @@ const SliverIgnorePointer({
 })
 ```
 
-Creates a sliver widget that is invisible to hit testing.
+创建一个在命中测试中不可见的 sliver 组件。
 
 ## 实例属性
 
 ### ignoring
-Whether this sliver is ignored during hit testing.
 
-Regardless of whether this sliver is ignored during hit testing, it will still consume space during layout and be visible during painting.
+该 sliver 在命中测试期间是否被忽略。
+
+无论该 sliver 在命中测试期间是否被忽略，它在布局期间仍会占用空间，并在绘制期间可见。
 
 {@macro flutter.widgets.IgnorePointer.semantics}
 
 ### ignoringSemantics
-Whether the semantics of this sliver is ignored when compiling the semantics tree.
+
+在编译语义树时，该 sliver 的语义是否被忽略。
 
 {@macro flutter.widgets.IgnorePointer.ignoringSemantics}
-

@@ -3,19 +3,22 @@ title: PanAxis
 slug: PanAxis-enum
 ---
 
-This enum is used to specify the behavior of the [InteractiveViewer] when the user drags the viewport.
+该枚举用于指定当用户拖拽视口时 [InteractiveViewer] 的行为。
 
 ## 枚举值
 
 ### horizontal
-The user can only pan the viewport along the horizontal axis.
+
+用户只能沿水平轴平移视口。
 
 ### vertical
-The user can only pan the viewport along the vertical axis.
+
+用户只能沿垂直轴平移视口。
 
 ### aligned
-The user can pan the viewport along the horizontal and vertical axes but not diagonally.
+
+用户可以沿水平轴和垂直轴平移视口，但不能沿对角线方向平移。
 
 ### free
-The user can pan the viewport freely in any direction.
 
+用户可以朝任意方向自由平移视口。

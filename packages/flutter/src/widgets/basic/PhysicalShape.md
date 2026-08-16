@@ -3,21 +3,21 @@ title: PhysicalShape
 slug: PhysicalShape-class
 ---
 
-A widget representing a physical layer that clips its children to a path.
+一个表示物理图层的组件，它会将其子组件裁剪为某个路径。
 
-Physical layers cast shadows based on an [elevation] which is nominally in logical pixels, coming vertically out of the rendering surface.
+物理图层会根据 [elevation]（名义上以逻辑像素为单位，垂直方向脱离渲染表面）投射阴影。
 
-[PhysicalModel] does the same but only supports shapes that can be expressed as rectangles with rounded corners.
+[PhysicalModel] 的作用相同，但只支持可以表示为带圆角矩形的形状。
 
 {@tool dartpad}
-This example shows how to use a [PhysicalShape] on a centered [SizedBox] to clip it to a rounded rectangle using a [ShapeBorderClipper] and give it an orange color along with a shadow.
+本示例展示了如何在一个居中的 [SizedBox] 上使用 [PhysicalShape]，通过 [ShapeBorderClipper] 将其裁剪为一个圆角矩形，并为它赋予橙色和阴影。
 
 ** See code in examples/api/lib/widgets/basic/physical_shape.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ShapeBorderClipper], which converts a [ShapeBorder] to a [CustomClipper], as needed by this widget.
+- [ShapeBorderClipper]，它会按该组件的需要，将 [ShapeBorder] 转换为 [CustomClipper]。
 
 ## 构造函数
 
@@ -35,32 +35,36 @@ const PhysicalShape({
 })
 ```
 
-Creates a physical model with an arbitrary shape clip.
+创建一个带任意形状裁剪的物理模型。
 
-The [color] is required; physical things have a color.
+[color] 是必需的；物理事物都有颜色。
 
-The [elevation] must be non-negative.
+[elevation] 必须为非负数。
 
 ## 实例属性
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### clipper
-Determines which clip to use.
 
-If the path in question is expressed as a [ShapeBorder] subclass, consider using the [ShapeBorderClipper] delegate class to adapt the shape for use with this widget.
+决定使用哪种裁剪方式。
+
+如果所涉及的路径是以某个 [ShapeBorder] 子类表示的，可以考虑使用 [ShapeBorderClipper] 委托类，将该形状适配给这个组件使用。
 
 ### color
-The background color.
+
+背景颜色。
 
 ### elevation
-The z-coordinate relative to the parent at which to place this physical object.
 
-The value is non-negative.
+相对于父组件放置该物理对象的 z 坐标。
+
+该值为非负数。
 
 ### shadowColor
-When elevation is non zero the color to use for the shadow color.
 
+当 elevation 非零时，用作阴影的颜色。

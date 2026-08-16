@@ -7,9 +7,8 @@ slug: ConditionalElementVisitor-typedef
 typedef ConditionalElementVisitor = bool Function(Element element)
 ```
 
-Signature for the callback to [BuildContext.visitAncestorElements].
+[BuildContext.visitAncestorElements] 回调的函数签名。
 
-The argument is the ancestor being visited.
+参数是正在被访问的祖先元素。
 
-Return false to stop the walk.
-
+返回 false 可以停止遍历。

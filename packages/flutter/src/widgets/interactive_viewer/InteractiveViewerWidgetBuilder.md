@@ -8,10 +8,9 @@ typedef InteractiveViewerWidgetBuilder =
     Widget Function(BuildContext context, Quad viewport)
 ```
 
-A signature for widget builders that take a [Quad] of the current viewport.
+接受当前视口 [Quad] 的组件构建器签名。
 
-See also:
+另请参阅：
 
-- [InteractiveViewer.builder], whose builder is of this type.
-- [WidgetBuilder], which is similar, but takes no viewport.
-
+- [InteractiveViewer.builder]，其构建器属于此类型。
+- [WidgetBuilder]，与此类似，但不接受视口参数。

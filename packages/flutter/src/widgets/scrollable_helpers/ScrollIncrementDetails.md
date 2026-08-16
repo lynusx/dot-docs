@@ -3,7 +3,7 @@ title: ScrollIncrementDetails
 slug: ScrollIncrementDetails-class
 ---
 
-A details object that describes the type of scroll increment being requested of a [ScrollIncrementCalculator] function, as well as the current metrics for the scrollable.
+一个详情对象，描述了向 [ScrollIncrementCalculator] 函数请求的滚动增量类型，以及该可滚动组件当前的度量信息。
 
 ## 构造函数
 
@@ -16,15 +16,16 @@ const ScrollIncrementDetails({
 })
 ```
 
-A const constructor for a [ScrollIncrementDetails].
+[ScrollIncrementDetails] 的 const 构造函数。
 
 ## 实例属性
 
 ### metrics
-The current metrics of the scrollable that is being scrolled.
+
+正在滚动的可滚动组件当前的度量信息。
 
 ### type
-The type of scroll this is (e.g. line, page, etc.).
+
+本次滚动的类型（例如行、页等）。
 
 {@macro flutter.widgets.ScrollIncrementType.intent}
-

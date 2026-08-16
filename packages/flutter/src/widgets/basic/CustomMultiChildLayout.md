@@ -3,29 +3,29 @@ title: CustomMultiChildLayout
 slug: CustomMultiChildLayout-class
 ---
 
-A widget that uses a delegate to size and position multiple children.
+一个使用委托来调整多个子组件大小和位置的组件。
 
-The delegate can determine the layout constraints for each child and can decide where to position each child. The delegate can also determine the size of the parent, but the size of the parent cannot depend on the sizes of the children.
+该委托可以确定每个子组件的布局约束，并决定每个子组件的定位。委托还可以确定父组件的大小，但父组件的大小不能依赖于子组件的大小。
 
-[CustomMultiChildLayout] is appropriate when there are complex relationships between the size and positioning of multiple widgets. To control the layout of a single child, [CustomSingleChildLayout] is more appropriate. For simple cases, such as aligning a widget to one or another edge, the [Stack] widget is more appropriate.
+当多个组件的大小和定位之间存在复杂关系时，[CustomMultiChildLayout] 就很合适。如果只需控制单个子组件的布局，[CustomSingleChildLayout] 更合适。对于简单场景，比如将一个组件对齐到某一条边，[Stack] 组件更合适。
 
-Each child must be wrapped in a [LayoutId] widget to identify the widget for the delegate.
+每个子组件都必须用 [LayoutId] 组件包裹，以便委托识别该组件。
 
 {@tool dartpad}
-This example shows a [CustomMultiChildLayout] widget being used to lay out colored blocks from start to finish in a cascade that has some overlap.
+本示例展示了如何使用 [CustomMultiChildLayout] 组件，以带有一定重叠的层叠方式，从起点到终点依次布局多个彩色色块。
 
-It responds to changes in [Directionality] by re-laying out its children.
+它会响应 [Directionality] 的变化，重新布局其子组件。
 
 ** See code in examples/api/lib/widgets/basic/custom_multi_child_layout.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [MultiChildLayoutDelegate], for details about how to control the layout of the children.
-- [CustomSingleChildLayout], which uses a delegate to control the layout of a single child.
-- [Stack], which arranges children relative to the edges of the container.
-- [Flow], which provides paint-time control of its children using transform matrices.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [MultiChildLayoutDelegate]，了解如何控制子组件布局的细节。
+- [CustomSingleChildLayout]，它使用一个委托来控制单个子组件的布局。
+- [Stack]，它相对于容器的边缘排列子组件。
+- [Flow]，它使用变换矩阵在绘制时控制其子组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -39,10 +39,10 @@ const CustomMultiChildLayout({
 })
 ```
 
-Creates a custom multi-child layout.
+创建一个自定义多子组件布局。
 
 ## 实例属性
 
 ### delegate
-The delegate that controls the layout of the children.
 
+控制子组件布局的委托。

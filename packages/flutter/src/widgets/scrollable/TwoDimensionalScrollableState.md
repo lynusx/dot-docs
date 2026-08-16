@@ -3,27 +3,28 @@ title: TwoDimensionalScrollableState
 slug: TwoDimensionalScrollableState-class
 ---
 
-State object for a [TwoDimensionalScrollable] widget.
+[TwoDimensionalScrollable] 组件的 State 对象。
 
-To manipulate one of the internal [Scrollable] widget's scroll position, use the object obtained from the [verticalScrollable] or [horizontalScrollable] property.
+要操控内部某个 [Scrollable] 组件的滚动位置，可使用从 [verticalScrollable] 或 [horizontalScrollable] 属性获取的对象。
 
-To be informed of when a [TwoDimensionalScrollable] widget is scrolling, use a [NotificationListener] to listen for [ScrollNotification]s. Both axes will have the same viewport depth since there is only one viewport, and so should be differentiated by the [Axis] of the [ScrollMetrics] provided by the notification.
+要在 [TwoDimensionalScrollable] 组件滚动时获得通知，可使用 [NotificationListener] 来监听 [ScrollNotification]。由于只有一个 viewport，两个轴的 viewport 深度是相同的，因此应通过通知所提供 [ScrollMetrics] 的 [Axis] 来区分它们。
 
 ## 实例属性
 
 ### horizontalScrollable
-no setter
-The [ScrollableState] of the horizontal axis.
 
-Accessible by calling [TwoDimensionalScrollable.of].
+无 setter
+水平轴的 [ScrollableState]。
 
-Alternatively, [Scrollable.of] can be used by providing [Axis.horizontal] to the `axis` parameter.
+可通过调用 [TwoDimensionalScrollable.of] 访问。
+
+另外，也可以通过为 `axis` 参数提供 [Axis.horizontal] 来使用 [Scrollable.of]。
 
 ### verticalScrollable
-no setter
-The [ScrollableState] of the vertical axis.
 
-Accessible by calling [TwoDimensionalScrollable.of].
+无 setter
+垂直轴的 [ScrollableState]。
 
-Alternatively, [Scrollable.of] can be used by providing [Axis.vertical] to the `axis` parameter.
+可通过调用 [TwoDimensionalScrollable.of] 访问。
 
+另外，也可以通过为 `axis` 参数提供 [Axis.vertical] 来使用 [Scrollable.of]。

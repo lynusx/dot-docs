@@ -3,9 +3,9 @@ title: MultiSelectableSelectionContainerDelegate
 slug: MultiSelectableSelectionContainerDelegate-class
 ---
 
-A delegate that handles events and updates for multiple [Selectable] children.
+一个委托，负责处理多个 [Selectable] 子项的事件和更新。
 
-Updates are optimized by tracking which [Selectable]s reside on the edges of a selection. Subclasses should implement [ensureChildUpdated] to describe how a [Selectable] should behave when added to a selection.
+通过跟踪哪些 [Selectable] 位于选区边缘，来优化更新性能。子类应实现 [ensureChildUpdated]，描述 [Selectable] 被加入选区时应如何表现。
 
 ## 构造函数
 
@@ -15,31 +15,36 @@ Updates are optimized by tracking which [Selectable]s reside on the edges of a s
 MultiSelectableSelectionContainerDelegate()
 ```
 
-Creates an instance of [MultiSelectableSelectionContainerDelegate].
+创建一个 [MultiSelectableSelectionContainerDelegate] 实例。
 
 ## 实例属性
 
 ### compareOrder
-no setter
-The compare function this delegate used for determining the selection order of the selectables.
 
-Defaults to screen order.
+无 setter
+此委托用于确定可选项选择顺序的比较函数。
+
+默认为屏幕顺序。
 
 ### contentLength
-override
-no setter
-The total length of the content under this [SelectionContainerDelegate].
 
-This value is derived from the [Selectable.contentLength] of each [Selectable] managed by this delegate.
+override
+无 setter
+此 [SelectionContainerDelegate] 下内容的总长度。
+
+该值由此委托所管理的每个 [Selectable] 的 [Selectable.contentLength] 推导而来。
 
 ### currentSelectionEndIndex
-The current [Selectable] that contains the selection end edge.
+
+当前包含选区结束边缘的 [Selectable]。
 
 ### currentSelectionStartIndex
-The current [Selectable] that contains the selection start edge.
+
+当前包含选区起始边缘的 [Selectable]。
 
 ### selectables
-Gets the list of [Selectable]s this delegate is managing.
+
+获取此委托正在管理的 [Selectable] 列表。
 
 ## 实例方法
 
@@ -49,7 +54,7 @@ Gets the list of [Selectable]s this delegate is managing.
 void didChangeSelectables()
 ```
 
-Called when this delegate finishes updating the [Selectable]s.
+当此委托完成对 [Selectable] 的更新时调用。
 
 ### dispatchSelectionEventToChild
 
@@ -60,9 +65,9 @@ SelectionResult dispatchSelectionEventToChild(
 )
 ```
 
-Dispatches a selection event to a specific [Selectable].
+将选择事件分发给特定的 [Selectable]。
 
-Override this method if subclasses need to generate additional events or treatments prior to sending the [SelectionEvent].
+如果子类需要在发送 [SelectionEvent] 之前生成额外的事件或处理，可重写此方法。
 
 ### ensureChildUpdated
 
@@ -70,11 +75,11 @@ Override this method if subclasses need to generate additional events or treatme
 void ensureChildUpdated(Selectable selectable)
 ```
 
-Ensures the [Selectable] child has received up to date selection event.
+确保 [Selectable] 子项已收到最新的选择事件。
 
-This method is called when a new [Selectable] is added to the delegate, and its screen location falls into the previous selection.
+当有新的 [Selectable] 加入委托，且其屏幕位置落入先前的选区内时，会调用此方法。
 
-Subclasses are responsible for updating the selection of this newly added [Selectable].
+子类负责更新这个新加入的 [Selectable] 的选区状态。
 
 ### getSelectedContent
 
@@ -83,7 +88,7 @@ SelectedContent? getSelectedContent()
 ```
 
 override
-Copies the selected contents of all [Selectable]s.
+复制所有 [Selectable] 已选中的内容。
 
 ### getSelection
 
@@ -92,9 +97,9 @@ SelectedContentRange? getSelection()
 ```
 
 override
-Returns a [SelectedContentRange] considering the [SelectedContentRange] from each [Selectable] child managed under this delegate.
+综合此委托下管理的每个 [Selectable] 子项的 [SelectedContentRange]，返回一个 [SelectedContentRange]。
 
-When nothing is selected or either selection edge has not been set, this method will return `null`.
+当没有任何内容被选中，或任一选区边缘尚未设置时，此方法将返回 `null`。
 
 ### getSelectionGeometry
 
@@ -102,7 +107,7 @@ When nothing is selected or either selection edge has not been set, this method 
 SelectionGeometry getSelectionGeometry()
 ```
 
-Gets the combined [SelectionGeometry] for child [Selectable]s.
+获取子 [Selectable] 的合并 [SelectionGeometry]。
 
 ### handleClearSelection
 
@@ -110,7 +115,7 @@ Gets the combined [SelectionGeometry] for child [Selectable]s.
 SelectionResult handleClearSelection(ClearSelectionEvent event)
 ```
 
-Removes the selection of all [Selectable]s this delegate manages.
+移除此委托所管理的所有 [Selectable] 的选区。
 
 ### handleDirectionallyExtendSelection
 
@@ -120,7 +125,7 @@ SelectionResult handleDirectionallyExtendSelection(
 )
 ```
 
-Extend current selection in a certain [TextGranularity].
+按指定的 [TextGranularity] 扩展当前选区。
 
 ### handleGranularlyExtendSelection
 
@@ -130,7 +135,7 @@ SelectionResult handleGranularlyExtendSelection(
 )
 ```
 
-Extend current selection in a certain [TextGranularity].
+按指定的 [TextGranularity] 扩展当前选区。
 
 ### handleSelectAll
 
@@ -138,7 +143,7 @@ Extend current selection in a certain [TextGranularity].
 SelectionResult handleSelectAll(SelectAllSelectionEvent event)
 ```
 
-Selects all contents of all [Selectable]s.
+选中所有 [Selectable] 的全部内容。
 
 ### handleSelectParagraph
 
@@ -148,7 +153,7 @@ SelectionResult handleSelectParagraph(
 )
 ```
 
-Selects a paragraph in a [Selectable] at the location [SelectParagraphSelectionEvent.globalPosition].
+在位置 [SelectParagraphSelectionEvent.globalPosition] 处的 [Selectable] 中选中一个段落。
 
 ### handleSelectWord
 
@@ -156,7 +161,7 @@ Selects a paragraph in a [Selectable] at the location [SelectParagraphSelectionE
 SelectionResult handleSelectWord(SelectWordSelectionEvent event)
 ```
 
-Selects a word in a [Selectable] at the location [SelectWordSelectionEvent.globalPosition].
+在位置 [SelectWordSelectionEvent.globalPosition] 处的 [Selectable] 中选中一个单词。
 
 ### handleSelectionEdgeUpdate
 
@@ -166,7 +171,7 @@ SelectionResult handleSelectionEdgeUpdate(
 )
 ```
 
-Updates the selection edges.
+更新选区边缘。
 
 ### layoutDidChange
 
@@ -174,5 +179,4 @@ Updates the selection edges.
 void layoutDidChange()
 ```
 
-Notifies this delegate that layout of the container has changed.
-
+通知此委托容器的布局已发生变化。

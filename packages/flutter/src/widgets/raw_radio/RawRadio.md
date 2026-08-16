@@ -3,22 +3,22 @@ title: RawRadio
 slug: RawRadio-class
 ---
 
-A Radio button that provides basic radio functionalities.
+提供基础 radio 功能的 Radio 按钮。
 
-Provide the `builder` to draw UI for radio.
+提供 `builder` 来绘制 radio 的 UI。
 
 {@macro flutter.widgets.ToggleableStateMixin.buildToggleableWithChild}
 
-This widget allows selection between a number of mutually exclusive values. When one radio button in a group is selected, the other radio buttons in the group cease to be selected. The values are of type `T`, the type parameter of the radio class. Enums are commonly used for this purpose.
+该组件允许在多个互斥的值之间进行选择。当分组中的某个 radio 按钮被选中时，分组中的其他 radio 按钮就不再处于选中状态。这些值的类型为 `T`，即该 radio 类的类型参数。通常会使用枚举来实现这一目的。
 
 {@macro flutter.widget.RawRadio.groupValue}
 
-If [enabled] is false, the radio will not be interactive.
+如果 [enabled] 为 false，该 radio 将不可交互。
 
-See also:
+另请参阅：
 
-- [Radio], which uses this widget to build a Material styled radio button.
-- [CupertinoRadio], which uses this widget to build a Cupertino styled radio button.
+- [Radio]：使用本组件构建 Material 风格的 radio 按钮。
+- [CupertinoRadio]：使用本组件构建 Cupertino 风格的 radio 按钮。
 
 ## 构造函数
 
@@ -38,64 +38,71 @@ const RawRadio({
 })
 ```
 
-Creates a radio button.
+创建一个 radio 按钮。
 
-If [enabled] is true, the [groupRegistry] must not be null.
+如果 [enabled] 为 true，则 [groupRegistry] 不能为 null。
 
 ## 实例属性
 
 ### autofocus
+
 {@macro flutter.widgets.Focus.autofocus}
 
 ### builder
-The builder for the radio button visual.
 
-Use the input `state` to determine the current state of the radio.
+radio 按钮外观的构建器。
+
+使用输入的 `state` 来判断该 radio 的当前状态。
 
 {@macro flutter.widgets.ToggleableStateMixin.buildToggleableWithChild}
 
 ### enabled
-Whether this widget is enabled.
+
+该组件是否启用。
 
 ### focusNode
+
 {@macro flutter.widgets.Focus.focusNode}
 
 ### groupRegistry
+
 {@template flutter.widget.RawRadio.groupRegistry}
-The registry this radio registers to.
+该 radio 所注册的 registry。
 {@endtemplate}
 
 {@template flutter.widget.RawRadio.groupValue}
-The radio relies on [groupRegistry] to maintains the state for selection. If use in conjunction with a [RadioGroup] widget, use [RadioGroup.maybeOf] to get the group registry from the context.
+该 radio 依赖 [groupRegistry] 维护选中状态。如果与 [RadioGroup] 组件配合使用，请用 [RadioGroup.maybeOf] 从 context 中获取该分组的 registry。
 {@endtemplate}
 
 ### mouseCursor
+
 {@template flutter.widget.RawRadio.mouseCursor}
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在该组件上时所使用的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，会使用 [WidgetStateProperty.resolve] 来处理以下 [WidgetState]：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
-{@endtemplate}
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
+  {@endtemplate}
 
 ### toggleable
+
 {@template flutter.widget.RawRadio.toggleable}
-Set to true if this radio button is allowed to be returned to an indeterminate state by selecting it again when selected.
+如果设为 true，该 radio 按钮在被选中后再次被选中时，允许回到不确定（indeterminate）状态。
 
-To indicate returning to an indeterminate state, [RadioGroup.onChanged] of the [RadioGroup] above the widget tree will be called with null.
+要表示回到不确定状态，组件树上层 [RadioGroup] 的 [RadioGroup.onChanged] 会以 null 被调用。
 
-If true, [RadioGroup.onChanged] is called with [value] when selected while [RadioGroup.groupValue] != [value], and with null when selected again while [RadioGroup.groupValue] == [value].
+如果为 true，在 [RadioGroup.groupValue] != [value] 时选中该项，会以 [value] 调用 [RadioGroup.onChanged]；而在 [RadioGroup.groupValue] == [value] 时再次选中该项，则会以 null 调用 [RadioGroup.onChanged]。
 
-If false, [RadioGroup.onChanged] will be called with [value] when it is selected while [RadioGroup.groupValue] != [value], and only by selecting another radio button in the group (i.e. changing the value of [RadioGroup.groupValue]) can this radio button be unselected.
+如果为 false，在 [RadioGroup.groupValue] != [value] 时选中该项，会以 [value] 调用 [RadioGroup.onChanged]；此时只能通过选中分组中的另一个 radio 按钮（即改变 [RadioGroup.groupValue] 的值）才能取消选中该 radio 按钮。
 
-The default is false.
+默认值为 false。
 {@endtemplate}
 
 ### value
-{@template flutter.widget.RawRadio.value}
-The value represented by this radio button.
-{@endtemplate}
 
+{@template flutter.widget.RawRadio.value}
+该 radio 按钮所代表的值。
+{@endtemplate}

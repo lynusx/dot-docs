@@ -3,17 +3,17 @@ title: Center
 slug: Center-class
 ---
 
-A widget that centers its child within itself.
+一个将子组件在自身范围内居中的组件。
 
-This widget will be as big as possible if its dimensions are constrained and [widthFactor] and [heightFactor] are null. If a dimension is unconstrained and the corresponding size factor is null then the widget will match its child's size in that dimension. If a size factor is non-null then the corresponding dimension of this widget will be the product of the child's dimension and the size factor. For example if widthFactor is 2.0 then the width of this widget will always be twice its child's width.
+如果该组件的尺寸受到约束，且 [widthFactor] 和 [heightFactor] 均为 null，那么它会尽可能地大。如果某个维度不受约束，且对应的尺寸因子为 null，那么该组件在该维度上会与子组件大小一致。如果某个尺寸因子不为 null，那么该组件在对应维度上的尺寸就是子组件该维度尺寸与该因子的乘积。例如，如果 widthFactor 为 2.0，那么该组件的宽度将始终是其子组件宽度的两倍。
 
-See also:
+另请参阅：
 
-- [Align], which lets you arbitrarily position a child within itself, rather than just centering it.
-- [Row], a widget that displays its children in a horizontal array.
-- [Column], a widget that displays its children in a vertical array.
-- [Container], a convenience widget that combines common painting, positioning, and sizing widgets.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Align]，它可以让你在自身范围内任意定位子组件，而不仅仅是居中。
+- [Row]，一个将其子组件在水平方向排列显示的组件。
+- [Column]，一个将其子组件在垂直方向排列显示的组件。
+- [Container]，一个组合了常见绘制、定位和调整大小功能的便捷组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -28,5 +28,4 @@ const Center({
 })
 ```
 
-Creates a widget that centers its child.
-
+创建一个将子组件居中的组件。

@@ -3,15 +3,15 @@ title: SliverOverlapAbsorberHandle
 slug: SliverOverlapAbsorberHandle-class
 ---
 
-Handle to provide to a [SliverOverlapAbsorber], a [SliverOverlapInjector], and an [NestedScrollViewViewport], to shift overlap in a [NestedScrollView].
+提供给 [SliverOverlapAbsorber]、[SliverOverlapInjector] 和 [NestedScrollViewViewport] 的 handle，用于在 [NestedScrollView] 中转移重叠量。
 
-A particular [SliverOverlapAbsorberHandle] can only be assigned to a single [SliverOverlapAbsorber] at a time. It can also be (and normally is) assigned to one or more [SliverOverlapInjector]s, which must be later descendants of the same [NestedScrollViewViewport] as the [SliverOverlapAbsorber]. The [SliverOverlapAbsorber] must be a direct descendant of the [NestedScrollViewViewport], taking part in the same sliver layout. (The [SliverOverlapInjector] can be a descendant that takes part in a nested scroll view's sliver layout.)
+同一个 [SliverOverlapAbsorberHandle] 在同一时刻只能分配给一个 [SliverOverlapAbsorber]。它也可以（通常也确实会）被分配给一个或多个 [SliverOverlapInjector]，这些 injector 必须是与该 [SliverOverlapAbsorber] 所属的同一个 [NestedScrollViewViewport] 中位置更靠后的后代节点。[SliverOverlapAbsorber] 必须是 [NestedScrollViewViewport] 的直接后代，参与同一个 sliver 布局过程。（[SliverOverlapInjector] 则可以是参与嵌套滚动视图 sliver 布局的任意后代节点。）
 
-Whenever the [NestedScrollViewViewport] is marked dirty for layout, it will cause its assigned [SliverOverlapAbsorberHandle] to fire notifications. It is the responsibility of the [SliverOverlapInjector]s (and any other clients) to mark themselves dirty when this happens, in case the geometry subsequently changes during layout.
+每当 [NestedScrollViewViewport] 被标记为需要重新布局时，都会使其所分配的 [SliverOverlapAbsorberHandle] 发出通知。此时，各 [SliverOverlapInjector]（以及其他任何使用者）有责任将自身标记为需要重新构建，以应对几何信息在后续布局过程中可能发生的变化。
 
-See also:
+另请参阅：
 
-- [NestedScrollView], which uses a [NestedScrollViewViewport] and a [SliverOverlapAbsorber] to align its children, and which shows sample usage for this class.
+- [NestedScrollView]：使用 [NestedScrollViewViewport] 和 [SliverOverlapAbsorber] 来对齐其子级，其文档中展示了该类的使用示例。
 
 ## 构造函数
 
@@ -21,23 +21,24 @@ See also:
 SliverOverlapAbsorberHandle()
 ```
 
-Creates a [SliverOverlapAbsorberHandle].
+创建一个 [SliverOverlapAbsorberHandle]。
 
 ## 实例属性
 
 ### layoutExtent
-no setter
-The current amount of overlap being absorbed by the [SliverOverlapAbsorber].
 
-This corresponds to the [SliverGeometry.layoutExtent] of the child of the [SliverOverlapAbsorber].
+无 setter
+[SliverOverlapAbsorber] 当前吸收的重叠量。
 
-This is updated during the layout of the [SliverOverlapAbsorber]. It should not change at any other time. No notifications are sent when it changes; clients (e.g. [SliverOverlapInjector]s) are responsible for marking themselves dirty whenever this object sends notifications, which happens any time the [SliverOverlapAbsorber] might subsequently change the value during that layout.
+它对应于 [SliverOverlapAbsorber] 子级的 [SliverGeometry.layoutExtent]。
+
+该值会在 [SliverOverlapAbsorber] 的布局过程中更新，在其他任何时候都不应发生变化。该值变化时不会发出通知；各使用方（例如 [SliverOverlapInjector]）需要在该对象发出通知时自行将自己标记为需要重新构建，因为在那次布局过程中 [SliverOverlapAbsorber] 随后可能会改变该值。
 
 ### scrollExtent
-no setter
-The total scroll extent of the gap being absorbed by the [SliverOverlapAbsorber].
 
-This corresponds to the [SliverGeometry.scrollExtent] of the child of the [SliverOverlapAbsorber].
+无 setter
+[SliverOverlapAbsorber] 所吸收间隙的总滚动范围。
 
-This is updated during the layout of the [SliverOverlapAbsorber]. It should not change at any other time. No notifications are sent when it changes; clients (e.g. [SliverOverlapInjector]s) are responsible for marking themselves dirty whenever this object sends notifications, which happens any time the [SliverOverlapAbsorber] might subsequently change the value during that layout.
+它对应于 [SliverOverlapAbsorber] 子级的 [SliverGeometry.scrollExtent]。
 
+该值会在 [SliverOverlapAbsorber] 的布局过程中更新，在其他任何时候都不应发生变化。该值变化时不会发出通知；各使用方（例如 [SliverOverlapInjector]）需要在该对象发出通知时自行将自己标记为需要重新构建，因为在那次布局过程中 [SliverOverlapAbsorber] 随后可能会改变该值。

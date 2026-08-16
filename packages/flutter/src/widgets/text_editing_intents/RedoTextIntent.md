@@ -3,7 +3,7 @@ title: RedoTextIntent
 slug: RedoTextIntent-class
 ---
 
-An [Intent] that represents a user interaction that attempts to go back to the previous editing state.
+一个表示用户尝试回退到之前编辑状态的交互的 [Intent]。
 
 ## 构造函数
 
@@ -13,10 +13,10 @@ An [Intent] that represents a user interaction that attempts to go back to the p
 const RedoTextIntent(SelectionChangedCause cause)
 ```
 
-Creates a [RedoTextIntent].
+创建一个 [RedoTextIntent]。
 
 ## 实例属性
 
 ### cause
-{@macro flutter.widgets.TextEditingIntents.cause}
 
+{@macro flutter.widgets.TextEditingIntents.cause}

@@ -8,7 +8,6 @@ typedef TooltipComponentBuilder =
     Widget Function(BuildContext context, Animation<double> animation)
 ```
 
-Signature for building the tooltip overlay child.
+用于构建 tooltip 浮层子组件的函数签名。
 
-The animation property exposes the underlying tooltip overlay child show and hide animation. This can be used to drive animations that sync up with the tooltip overlay child show/hide animation, for example to fade the tooltip in and out.
-
+animation 属性暴露了底层 tooltip 浮层子组件的显示/隐藏动画，可用它来驱动与该显示/隐藏动画同步的其他动画，例如让 tooltip 淡入淡出。

@@ -3,13 +3,13 @@ title: RestorableIntN
 slug: RestorableIntN-class
 ---
 
-A [RestorableProperty] that knows how to store and restore an [int] that is nullable.
+一个知道如何存储和恢复可空 [int] 的 [RestorableProperty]。
 
 {@macro flutter.widgets.RestorableNum}
 
-See also:
+另请参阅：
 
-- [RestorableInt] for the non-nullable version of this class.
+- [RestorableInt]，此类的非空版本。
 
 ## 构造函数
 
@@ -19,7 +19,6 @@ See also:
 RestorableIntN(super.defaultValue)
 ```
 
-Creates a [RestorableIntN].
+创建一个 [RestorableIntN]。
 
 {@macro flutter.widgets.RestorableNum.constructor}
-

@@ -3,9 +3,9 @@ title: PlatformMenuItemGroup
 slug: PlatformMenuItemGroup-class
 ---
 
-A class that groups other menu items into sections delineated by dividers.
+这个类用于把其他菜单项分组，并在各分组之间用分隔线划分区块。
 
-Visual dividers will be added before and after this group if other menu items appear in the [PlatformMenu], and the leading one omitted if it is first and the trailing one omitted if it is last in the menu.
+如果 [PlatformMenu] 中还有其他菜单项，会在该分组的前后添加可见的分隔线；若该分组位于菜单开头，则省略前面的分隔线，若位于末尾，则省略后面的分隔线。
 
 ## 构造函数
 
@@ -15,9 +15,9 @@ Visual dividers will be added before and after this group if other menu items ap
 const PlatformMenuItemGroup({required List<PlatformMenuItem> members})
 ```
 
-Creates a const [PlatformMenuItemGroup].
+创建一个 const 的 [PlatformMenuItemGroup]。
 
-The [members] field is required.
+[members] 字段是必需的。
 
 ## 静态方法
 
@@ -31,15 +31,15 @@ Iterable<Map<String, Object?>> serialize(
 })
 ```
 
-Converts the supplied object to the correct channel representation for the 'flutter/menu' channel.
+将给定的对象转换为 'flutter/menu' 通道所需的正确通道表示形式。
 
-This API is supplied so that implementers of [PlatformMenuItemGroup] can share this implementation.
+提供此 API 是为了让 [PlatformMenuItemGroup] 的实现者能够共用这一实现。
 
 ## 实例属性
 
 ### members
+
 override
-The [PlatformMenuItem]s that are members of this menu item group.
+属于该菜单项分组的 [PlatformMenuItem] 成员。
 
-An assertion will be thrown if there isn't at least one member of the group.
-
+如果分组中没有至少一个成员，将抛出断言异常。

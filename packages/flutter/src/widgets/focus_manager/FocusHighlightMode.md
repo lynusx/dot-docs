@@ -3,17 +3,18 @@ title: FocusHighlightMode
 slug: FocusHighlightMode-enum
 ---
 
-An enum to describe which kind of focus highlight behavior to use when displaying focus information.
+一个用于描述在显示焦点信息时使用哪种焦点高亮行为的枚举。
 
 ## 枚举值
 
 ### touch
-Touch interfaces will not show the focus highlight except for controls which bring up the soft keyboard.
 
-If a device that uses a traditional mouse and keyboard has a touch screen attached, it can also enter `touch` mode if the user is using the touch screen.
+触摸界面不会显示焦点高亮，但会调出软键盘的控件除外。
+
+如果一台使用传统鼠标和键盘的设备连接了触摸屏，那么当用户正在使用触摸屏时，它也可以进入 `touch` 模式。
 
 ### traditional
-Traditional interfaces (keyboard and mouse) will show the currently focused control via a focus highlight of some sort.
 
-If a touch device (like a mobile phone) has a keyboard and/or mouse attached, it also can enter `traditional` mode if the user is using these input devices.
+传统界面（键盘和鼠标）会以某种焦点高亮的方式显示当前获得焦点的控件。
 
+如果一台触摸设备（如手机）连接了键盘和/或鼠标，那么当用户正在使用这些输入设备时，它也可以进入 `traditional` 模式。

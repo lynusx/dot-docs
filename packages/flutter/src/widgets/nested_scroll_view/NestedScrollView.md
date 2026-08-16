@@ -3,77 +3,77 @@ title: NestedScrollView
 slug: NestedScrollView-class
 ---
 
-A scrolling view inside of which can be nested other scrolling views, with their scroll positions being intrinsically linked.
+一个可滚动视图，其内部可以嵌套其他可滚动视图，且它们的滚动位置在本质上相互关联。
 
-The most common use case for this widget is a scrollable view with a flexible [SliverAppBar] containing a [TabBar] in the header (built by [headerSliverBuilder]), and with a [TabBarView] in the [body], such that the scrollable view's contents vary based on which tab is visible.
+该组件最常见的用法，是一个可滚动视图，其头部（由 [headerSliverBuilder] 构建）包含一个带有 [TabBar] 的可伸缩 [SliverAppBar]，而 [body] 中包含一个 [TabBarView]，从而使可滚动视图的内容随当前可见的标签页而变化。
 
-## Motivation
+## 设计动机
 
-In a normal [ScrollView], there is one set of slivers (the components of the scrolling view). If one of those slivers hosted a [TabBarView] which scrolls in the opposite direction (e.g. allowing the user to swipe horizontally between the pages represented by the tabs, while the list scrolls vertically), then any list inside that [TabBarView] would not interact with the outer [ScrollView]. For example, flinging the inner list to scroll to the top would not cause a collapsed [SliverAppBar] in the outer [ScrollView] to expand.
+在普通的 [ScrollView] 中，只有一组 sliver（可滚动视图的组成部分）。如果其中某个 sliver 承载了一个反方向滚动的 [TabBarView]（例如，允许用户在各标签页对应的页面之间水平滑动，而列表本身垂直滚动），那么该 [TabBarView] 内部的任何列表都不会与外层的 [ScrollView] 产生交互。例如，快速滑动内层列表使其滚动到顶部，并不会使外层 [ScrollView] 中已折叠的 [SliverAppBar] 展开。
 
-[NestedScrollView] solves this problem by providing custom [ScrollController]s for the outer [ScrollView] and the inner [ScrollView]s (those inside the [TabBarView], hooking them together so that they appear, to the user, as one coherent scroll view.
-
-{@tool dartpad}
-This example shows a [NestedScrollView] whose header is the combination of a [TabBar] in a [SliverAppBar] and whose body is a [TabBarView]. It uses a [SliverOverlapAbsorber]/[SliverOverlapInjector] pair to make the inner lists align correctly, and it uses [SafeArea] to avoid any horizontal disturbances (e.g. the "notch" on iOS when the phone is horizontal). In addition, [PageStorageKey]s are used to remember the scroll position of each tab's list.
-
-** See code in examples/api/lib/widgets/nested_scroll_view/nested_scroll_view.0.dart **
-{@end-tool}
-
-## [SliverAppBar]s with [NestedScrollView]s
-
-Using a [SliverAppBar] in the outer scroll view, or [headerSliverBuilder], of a [NestedScrollView] may require special configurations in order to work as it would if the outer and inner were one single scroll view, like a [CustomScrollView].
-
-### Pinned [SliverAppBar]s
-
-A pinned [SliverAppBar] works in a [NestedScrollView] exactly as it would in another scroll view, like [CustomScrollView]. When using [SliverAppBar.pinned], the app bar remains visible at the top of the scroll view. The app bar can still expand and contract as the user scrolls, but it will remain visible rather than being scrolled out of view.
-
-This works naturally in a [NestedScrollView], as the pinned [SliverAppBar] is not expected to move in or out of the visible portion of the viewport. As the inner or outer [Scrollable]s are moved, the app bar persists as expected.
-
-If the app bar is floating, pinned, and using an expanded height, follow the floating convention laid out below.
-
-### Floating [SliverAppBar]s
-
-When placed in the outer scrollable, or the [headerSliverBuilder], a [SliverAppBar] that floats, using [SliverAppBar.floating] will not be triggered to float over the inner scroll view, or [body], automatically.
-
-This is because a floating app bar uses the scroll offset of its own [Scrollable] to dictate the floating action. Being two separate inner and outer [Scrollable]s, a [SliverAppBar] in the outer header is not aware of changes in the scroll offset of the inner body.
-
-In order to float the outer, use [NestedScrollView.floatHeaderSlivers]. When set to true, the nested scrolling coordinator will prioritize floating in the header slivers before applying the remaining drag to the body.
-
-Furthermore, the `floatHeaderSlivers` flag should also be used when using an app bar that is floating, pinned, and has an expanded height. In this configuration, the flexible space of the app bar will open and collapse, while the primary portion of the app bar remains pinned.
+[NestedScrollView] 通过为外层 [ScrollView] 和内层 [ScrollView]（[TabBarView] 内部的那些）提供自定义的 [ScrollController] 来解决这个问题，把它们联结在一起，使其在用户看来就像是一个统一连贯的可滚动视图。
 
 {@tool dartpad}
-This simple example shows a [NestedScrollView] whose header contains a floating [SliverAppBar]. By using the [floatHeaderSlivers] property, the floating behavior is coordinated between the outer and inner [Scrollable]s, so it behaves as it would in a single scrollable.
+该示例展示了一个 [NestedScrollView]：其头部是 [SliverAppBar] 中的 [TabBar] 与其他内容的组合，其 body 则是一个 [TabBarView]。它使用了一对 [SliverOverlapAbsorber]/[SliverOverlapInjector] 来使内层列表正确对齐，并使用了 [SafeArea] 来避免任何水平方向上的干扰（例如手机横放时 iOS 上的"刘海"）。此外，还使用了 [PageStorageKey] 来记住每个标签页列表的滚动位置。
 
-** See code in examples/api/lib/widgets/nested_scroll_view/nested_scroll_view.1.dart **
+** 参见 examples/api/lib/widgets/nested_scroll_view/nested_scroll_view.0.dart 中的代码 **
 {@end-tool}
 
-### Snapping [SliverAppBar]s
+## 在 [NestedScrollView] 中使用 [SliverAppBar]
 
-Floating [SliverAppBar]s also have the option to perform a snapping animation. If [SliverAppBar.snap] is true, then a scroll that exposes the floating app bar will trigger an animation that slides the entire app bar into view. Similarly if a scroll dismisses the app bar, the animation will slide the app bar completely out of view.
+在 [NestedScrollView] 的外层滚动视图（即 [headerSliverBuilder]）中使用 [SliverAppBar] 时，可能需要一些特殊配置，才能使其表现得如同外层和内层是同一个滚动视图（例如 [CustomScrollView]）时一样。
 
-It is possible with a [NestedScrollView] to perform just the snapping animation without floating the app bar in and out. By not using the [NestedScrollView.floatHeaderSlivers], the app bar will snap in and out without floating.
+### 固定（pinned）的 [SliverAppBar]
 
-The [SliverAppBar.snap] animation should be used in conjunction with the [SliverOverlapAbsorber] and  [SliverOverlapInjector] widgets when implemented in a [NestedScrollView]. These widgets take any overlapping behavior of the [SliverAppBar] in the header and redirect it to the [SliverOverlapInjector] in the body. If it is missing, then it is possible for the nested "inner" scroll view below to end up under the [SliverAppBar] even when the inner scroll view thinks it has not been scrolled.
+固定（pinned）的 [SliverAppBar] 在 [NestedScrollView] 中的表现，与其在其他滚动视图（如 [CustomScrollView]）中的表现完全一致。使用 [SliverAppBar.pinned] 时，应用栏会始终显示在滚动视图的顶部。应用栏仍然可以随用户滚动而展开和收缩，但它会一直保持可见，而不会被滚出视图之外。
+
+这在 [NestedScrollView] 中是自然生效的，因为固定的 [SliverAppBar] 本就不应随视口的可见部分移入或移出。无论内层还是外层的 [Scrollable] 发生移动，应用栏都会如预期般持续保持可见。
+
+如果应用栏同时具备浮动（floating）、固定（pinned），并使用了展开高度，请遵循下文所述的浮动约定。
+
+### 浮动（floating）的 [SliverAppBar]
+
+当把使用 [SliverAppBar.floating] 的浮动 [SliverAppBar] 放置在外层可滚动视图或 [headerSliverBuilder] 中时，它不会自动被触发浮动到内层滚动视图（即 [body]）之上。
+
+这是因为浮动应用栏是依据其自身所在 [Scrollable] 的滚动偏移量来决定浮动行为的。由于内层和外层是两个独立的 [Scrollable]，外层头部中的 [SliverAppBar] 无法感知内层 body 滚动偏移量的变化。
+
+要让外层浮动，请使用 [NestedScrollView.floatHeaderSlivers]。设为 true 时，嵌套滚动协调器会优先让头部的 sliver 浮动，然后再将剩余的拖动量应用到 body 上。
+
+此外，当应用栏同时具备浮动、固定，并使用了展开高度时，也应该使用 `floatHeaderSlivers` 标志。在这种配置下，应用栏的伸缩区域会展开和折叠，而应用栏的主要部分则始终保持固定。
 
 {@tool dartpad}
-This simple example shows a [NestedScrollView] whose header contains a snapping, floating [SliverAppBar]. _Without_ setting any additional flags, e.g [NestedScrollView.floatHeaderSlivers], the [SliverAppBar] will animate in and out without floating. The [SliverOverlapAbsorber] and [SliverOverlapInjector] maintain the proper alignment between the two separate scroll views.
+该简单示例展示了一个头部包含浮动 [SliverAppBar] 的 [NestedScrollView]。通过使用 [floatHeaderSlivers] 属性，外层与内层 [Scrollable] 之间的浮动行为得到了协调，因此其表现如同处于同一个可滚动视图中一样。
 
-** See code in examples/api/lib/widgets/nested_scroll_view/nested_scroll_view.2.dart **
+** 参见 examples/api/lib/widgets/nested_scroll_view/nested_scroll_view.1.dart 中的代码 **
 {@end-tool}
 
-### Snapping and Floating [SliverAppBar]s
+### 吸附（snapping）的 [SliverAppBar]
 
-Currently, [NestedScrollView] does not support simultaneously floating and snapping the outer scrollable, e.g. when using [SliverAppBar.floating] & [SliverAppBar.snap] at the same time.
+浮动的 [SliverAppBar] 还可以选择执行吸附动画。如果 [SliverAppBar.snap] 为 true，那么一次会露出浮动应用栏的滚动会触发一个动画，将整个应用栏滑入视图。类似地，如果一次滚动会隐藏应用栏，动画则会将应用栏完全滑出视图。
 
-### Stretching [SliverAppBar]s
+在 [NestedScrollView] 中，可以只执行吸附动画而不让应用栏浮入浮出。只要不使用 [NestedScrollView.floatHeaderSlivers]，应用栏就会以吸附方式滑入滑出，而不会浮动。
 
-Currently, [NestedScrollView] does not support stretching the outer scrollable, e.g. when using [SliverAppBar.stretch].
+在 [NestedScrollView] 中实现时，[SliverAppBar.snap] 动画应与 [SliverOverlapAbsorber] 及 [SliverOverlapInjector] 组件配合使用。这些组件会捕获头部中 [SliverAppBar] 的任何重叠行为，并将其重定向到 body 中的 [SliverOverlapInjector]。如果缺少它们，即便内层滚动视图自认为尚未被滚动，下方嵌套的"内层"滚动视图也有可能最终被 [SliverAppBar] 遮挡。
 
-See also:
+{@tool dartpad}
+该简单示例展示了一个头部包含吸附式浮动 [SliverAppBar] 的 [NestedScrollView]。在 _不_ 设置任何额外标志（例如 [NestedScrollView.floatHeaderSlivers]）的情况下，[SliverAppBar] 会以动画方式滑入滑出，而不会浮动。[SliverOverlapAbsorber] 与 [SliverOverlapInjector] 则维持了两个独立滚动视图之间的正确对齐。
 
-- [SliverAppBar], for examples on different configurations like floating, pinned and snap behaviors.
-- [SliverOverlapAbsorber], a sliver that wraps another, forcing its layout extent to be treated as overlap.
-- [SliverOverlapInjector], a sliver that has a sliver geometry based on the values stored in a [SliverOverlapAbsorberHandle].
+** 参见 examples/api/lib/widgets/nested_scroll_view/nested_scroll_view.2.dart 中的代码 **
+{@end-tool}
+
+### 同时吸附与浮动的 [SliverAppBar]
+
+目前，[NestedScrollView] 不支持外层可滚动视图同时进行浮动和吸附，例如同时使用 [SliverAppBar.floating] 和 [SliverAppBar.snap]。
+
+### 拉伸（stretching）的 [SliverAppBar]
+
+目前，[NestedScrollView] 不支持外层可滚动视图的拉伸效果，例如使用 [SliverAppBar.stretch]。
+
+另请参阅：
+
+- [SliverAppBar]：其中有浮动、固定、吸附等不同配置的示例。
+- [SliverOverlapAbsorber]：包裹另一个 sliver 的 sliver，会强制将其布局范围视为重叠部分。
+- [SliverOverlapInjector]：一个依据存储在 [SliverOverlapAbsorberHandle] 中的值来确定自身 sliver 几何信息的 sliver。
 
 ## 构造函数
 
@@ -97,9 +97,9 @@ const NestedScrollView({
 })
 ```
 
-Creates a nested scroll view.
+创建一个嵌套滚动视图。
 
-The [reverse], [headerSliverBuilder], and [body] arguments must not be null.
+[reverse]、[headerSliverBuilder] 和 [body] 参数不能为 null。
 
 ## 静态方法
 
@@ -111,83 +111,94 @@ SliverOverlapAbsorberHandle sliverOverlapAbsorberHandleFor(
 )
 ```
 
-Returns the [SliverOverlapAbsorberHandle] of the nearest ancestor [NestedScrollView].
+返回最近的祖先 [NestedScrollView] 的 [SliverOverlapAbsorberHandle]。
 
-This is necessary to configure the [SliverOverlapAbsorber] and [SliverOverlapInjector] widgets.
+配置 [SliverOverlapAbsorber] 和 [SliverOverlapInjector] 组件时需要用到它。
 
-For sample code showing how to use this method, see the [NestedScrollView] documentation.
+关于如何使用该方法的示例代码，参见 [NestedScrollView] 文档。
 
 ## 实例属性
 
 ### body
-The widget to show inside the [NestedScrollView].
 
-Typically this will be [TabBarView].
+在 [NestedScrollView] 内部显示的组件。
 
-The [body] is built in a context that provides a [PrimaryScrollController] that interacts with the [NestedScrollView]'s scroll controller. Any [ListView] or other [Scrollable]-based widget inside the [body] that is intended to scroll with the [NestedScrollView] should therefore not be given an explicit [ScrollController], instead allowing it to default to the [PrimaryScrollController] provided by the [NestedScrollView].
+通常这里会是 [TabBarView]。
+
+[body] 是在提供了 [PrimaryScrollController] 的上下文中构建的，该控制器会与 [NestedScrollView] 的滚动控制器交互。因此，[body] 内部任何打算随 [NestedScrollView] 一起滚动的 [ListView] 或其他基于 [Scrollable] 的组件，都不应显式指定 [ScrollController]，而应让其默认使用 [NestedScrollView] 提供的 [PrimaryScrollController]。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### controller
-An object that can be used to control the position to which the outer scroll view is scrolled.
+
+可用于控制外层滚动视图滚动位置的对象。
 
 ### dragStartBehavior
+
 {@macro flutter.widgets.scrollable.dragStartBehavior}
 
 ### floatHeaderSlivers
-Whether or not the [NestedScrollView]'s coordinator should prioritize the outer scrollable over the inner when scrolling back.
 
-This is useful for an outer scrollable containing a [SliverAppBar] that is expected to float.
+在向回滚动时，[NestedScrollView] 的协调器是否应优先处理外层可滚动视图而非内层。
+
+这对于外层可滚动视图中包含一个预期会浮动的 [SliverAppBar] 的场景很有用。
 
 ### headerSliverBuilder
-A builder for any widgets that are to precede the inner scroll views (as given by [body]).
 
-Typically this is used to create a [SliverAppBar] with a [TabBar].
+用于构建位于内层滚动视图（即 [body] 给出的内容）之前的各组件的 builder。
+
+通常用它来创建带有 [TabBar] 的 [SliverAppBar]。
 
 ### hitTestBehavior
+
 {@macro flutter.widgets.scrollable.hitTestBehavior}
 
-Defaults to [HitTestBehavior.opaque].
+默认为 [HitTestBehavior.opaque]。
 
 ### physics
-How the scroll view should respond to user input.
 
-For example, determines how the scroll view continues to animate after the user stops dragging the scroll view (providing a custom implementation of [ScrollPhysics.createBallisticSimulation] allows this particular aspect of the physics to be overridden).
+该滚动视图应如何响应用户输入。
 
-If an explicit [ScrollBehavior] is provided to [scrollBehavior], the [ScrollPhysics] provided by that behavior will take precedence after [physics].
+例如，它决定了用户停止拖动滚动视图后该视图会如何继续动画滚动（通过提供 [ScrollPhysics.createBallisticSimulation] 的自定义实现，可以覆盖物理行为的这一特定方面）。
 
-Defaults to matching platform conventions.
+如果为 [scrollBehavior] 提供了显式的 [ScrollBehavior]，则该行为所提供的 [ScrollPhysics] 优先级会高于 [physics]。
 
-The [ScrollPhysics.applyBoundaryConditions] implementation of the provided object should not allow scrolling outside the scroll extent range described by the [ScrollMetrics.minScrollExtent] and [ScrollMetrics.maxScrollExtent] properties passed to that method. If that invariant is not maintained, the nested scroll view may respond to user scrolling erratically.
+默认与平台惯例保持一致。
 
-This property only applies to the outer scroll view, composed of the slivers returned from [headerSliverBuilder]. Since the inner scroll view is not directly configured by the [NestedScrollView]. For both to scroll with the same [ScrollPhysics], configure the scroll view of the [body] the same way if they are expected to match, or use a [ScrollBehavior] as an ancestor so both the inner and outer scroll views inherit the same [ScrollPhysics]. This allows for flexible configurations of the NestedScrollView.
+所提供对象的 [ScrollPhysics.applyBoundaryConditions] 实现不应允许滚动超出由传入该方法的 [ScrollMetrics.minScrollExtent] 和 [ScrollMetrics.maxScrollExtent] 属性所描述的滚动范围。如果不满足这一不变量，嵌套滚动视图对用户滚动的响应可能会出现异常。
 
-The [ScrollPhysics] also determine whether or not the [NestedScrollView] can accept input from the user to change the scroll offset. For example, [NeverScrollableScrollPhysics] typically will not allow the user to drag a scroll view, but in this case, if one of the two scroll views can be dragged, then dragging will be allowed. Configuring both scroll views with [NeverScrollableScrollPhysics] will disallow dragging in this case.
+该属性仅适用于由 [headerSliverBuilder] 返回的各 sliver 组成的外层滚动视图，因为内层滚动视图并非由 [NestedScrollView] 直接配置。若希望内外两者使用相同的 [ScrollPhysics] 滚动，需要以同样的方式配置 [body] 的滚动视图；或者在祖先节点使用一个 [ScrollBehavior]，让内外两个滚动视图都继承相同的 [ScrollPhysics]。这使得 NestedScrollView 可以有灵活的配置方式。
+
+[ScrollPhysics] 还决定了 [NestedScrollView] 是否能接受用户输入来改变滚动偏移量。例如，[NeverScrollableScrollPhysics] 通常不允许用户拖动滚动视图，但在这种情况下，只要两个滚动视图中有一个可以被拖动，拖动就会被允许。若要禁止拖动，需要将两个滚动视图都配置为 [NeverScrollableScrollPhysics]。
 
 ### restorationId
+
 {@macro flutter.widgets.scrollable.restorationId}
 
 ### reverse
-Whether the scroll view scrolls in the reading direction.
 
-For example, if the reading direction is left-to-right and [scrollDirection] is [Axis.horizontal], then the scroll view scrolls from left to right when [reverse] is false and from right to left when [reverse] is true.
+该滚动视图是否沿阅读方向滚动。
 
-Similarly, if [scrollDirection] is [Axis.vertical], then the scroll view scrolls from top to bottom when [reverse] is false and from bottom to top when [reverse] is true.
+例如，如果阅读方向为从左到右，且 [scrollDirection] 为 [Axis.horizontal]，那么当 [reverse] 为 false 时滚动视图从左向右滚动，为 true 时则从右向左滚动。
 
-This property only applies to the outer scroll view, composed of the slivers returned from [headerSliverBuilder]. Since the inner scroll view is not directly configured by the [NestedScrollView]. For both to scroll in reverse, configure the scroll view of the [body] the same way if they are expected to match. This allows for flexible configurations of the NestedScrollView.
+类似地，如果 [scrollDirection] 为 [Axis.vertical]，那么当 [reverse] 为 false 时滚动视图从上向下滚动，为 true 时则从下向上滚动。
 
-Defaults to false.
+该属性仅适用于由 [headerSliverBuilder] 返回的各 sliver 组成的外层滚动视图，因为内层滚动视图并非由 [NestedScrollView] 直接配置。若希望两者的滚动方向一致，需要以同样的方式配置 [body] 的滚动视图。这使得 NestedScrollView 可以有灵活的配置方式。
+
+默认值为 false。
 
 ### scrollBehavior
+
 {@macro flutter.widgets.scrollable.scrollBehavior}
 
-The [ScrollBehavior] of the inherited [ScrollConfiguration] will be modified by default to not apply a [Scrollbar]. This is because the NestedScrollView cannot assume the configuration of the outer and inner [Scrollable] widgets, particularly whether to treat them as one scrollable, or separate and desirous of unique behaviors.
+继承的 [ScrollConfiguration] 的 [ScrollBehavior] 默认会被修改为不应用 [Scrollbar]。这是因为 NestedScrollView 无法假定外层与内层 [Scrollable] 组件的配置方式，尤其是无法确定应将它们视为一个整体的可滚动视图，还是各自独立、需要各自不同行为的两个视图。
 
 ### scrollDirection
+
 {@macro flutter.widgets.scroll_view.scrollDirection}
 
-This property only applies to the [Axis] of the outer scroll view, composed of the slivers returned from [headerSliverBuilder]. Since the inner scroll view is not directly configured by the [NestedScrollView], for the axes to match, configure the scroll view of the [body] the same way if they are expected to scroll in the same orientation. This allows for flexible configurations of the NestedScrollView.
-
+该属性仅适用于由 [headerSliverBuilder] 返回的各 sliver 组成的外层滚动视图的 [Axis]，因为内层滚动视图并非由 [NestedScrollView] 直接配置。若希望两者沿同一方向滚动，需要以同样的方式配置 [body] 的滚动视图。这使得 NestedScrollView 可以有灵活的配置方式。

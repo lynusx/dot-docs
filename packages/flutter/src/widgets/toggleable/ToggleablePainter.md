@@ -3,97 +3,112 @@ title: ToggleablePainter
 slug: ToggleablePainter-class
 ---
 
-A base class for a [CustomPainter] that may be passed to [ToggleableStateMixin.buildToggleable] to draw the visual representation of a Toggleable.
+一个 [CustomPainter] 的基类，可以传给 [ToggleableStateMixin.buildToggleable]，用于绘制 Toggleable 的视觉表现。
 
-Subclasses must implement the [paint] method to draw the actual visuals of the Toggleable.
+子类必须实现 [paint] 方法，以绘制 Toggleable 的实际视觉效果。
 
-If drawing a radial ink reaction is desired (in Material Design for example), subclasses may call [paintRadialReaction] in their [paint] method.
+如果需要绘制放射状的墨水反应效果（radial ink reaction，例如在 Material Design 中），子类可以在其 [paint] 方法中调用 [paintRadialReaction]。
 
 ## 实例属性
 
 ### activeColor
-no setter
-The color that should be used in the active state (i.e., when [ToggleableStateMixin.value] is true).
 
-For example, a checkbox should use this color when checked.
+无 setter
+处于激活状态时（即 [ToggleableStateMixin.value] 为 true 时）应使用的颜色。
+
+例如，复选框在选中时应使用此颜色。
 
 ### downPosition
-no setter
-The [Offset] within the Toggleable at which a pointer touched the Toggleable.
 
-This is null if currently no pointer is touching the Toggleable.
+无 setter
+指针触碰 Toggleable 时，在其内部的 [Offset] 位置。
 
-Usually set to [ToggleableStateMixin.downPosition].
+如果当前没有指针触碰 Toggleable，则为 null。
+
+通常设置为 [ToggleableStateMixin.downPosition]。
 
 ### focusColor
-no setter
-The color that should be used for the reaction when [isFocused] is true.
 
-Used when the toggleable needs to change the reaction color/transparency, when it has focus.
+无 setter
+当 [isFocused] 为 true 时，反应效果应使用的颜色。
+
+当 toggleable 获得焦点、需要改变反应效果的颜色/透明度时使用。
 
 ### hoverColor
-no setter
-The color that should be used for the reaction when [isHovered] is true.
 
-Used when the toggleable needs to change the reaction color/transparency, when it is being hovered over.
+无 setter
+当 [isHovered] 为 true 时，反应效果应使用的颜色。
+
+当指针悬停在 toggleable 上、需要改变反应效果的颜色/透明度时使用。
 
 ### inactiveColor
-no setter
-The color that should be used in the inactive state (i.e., when [ToggleableStateMixin.value] is false).
 
-For example, a checkbox should use this color when unchecked.
+无 setter
+处于未激活状态时（即 [ToggleableStateMixin.value] 为 false 时）应使用的颜色。
+
+例如，复选框在未选中时应使用此颜色。
 
 ### inactiveReactionColor
-no setter
-The color that should be used for the reaction when the toggleable is inactive.
 
-Used when the toggleable needs to change the reaction color/transparency that is displayed when the toggleable is inactive and tapped.
+无 setter
+toggleable 处于未激活状态时，反应效果应使用的颜色。
+
+当 toggleable 处于未激活状态并被点击时，用于改变所显示反应效果的颜色/透明度。
 
 ### isActive
-no setter
-Determines whether the toggleable shows as active.
+
+无 setter
+决定该 toggleable 是否显示为激活状态。
 
 ### isFocused
-no setter
-True if this toggleable has the input focus.
+
+无 setter
+该 toggleable 是否拥有输入焦点，为 true 表示拥有。
 
 ### isHovered
-no setter
-True if this toggleable is being hovered over by a pointer.
+
+无 setter
+是否有指针正悬停在该 toggleable 上，为 true 表示是。
 
 ### position
-no setter
-The visual value of the control.
 
-Usually set to [ToggleableStateMixin.position].
+无 setter
+该控件的视觉值。
+
+通常设置为 [ToggleableStateMixin.position]。
 
 ### reaction
-no setter
-The visual value of the radial reaction animation.
 
-Usually set to [ToggleableStateMixin.reaction].
+无 setter
+放射状反应动画的视觉值。
+
+通常设置为 [ToggleableStateMixin.reaction]。
 
 ### reactionColor
-no setter
-The color that should be used for the reaction when the toggleable is active.
 
-Used when the toggleable needs to change the reaction color/transparency that is displayed when the toggleable is active and tapped.
+无 setter
+toggleable 处于激活状态时，反应效果应使用的颜色。
+
+当 toggleable 处于激活状态并被点击时，用于改变所显示反应效果的颜色/透明度。
 
 ### reactionFocusFade
-no setter
-Controls the radial reaction's opacity animation for focus changes.
 
-Usually set to [ToggleableStateMixin.reactionFocusFade].
+无 setter
+控制因焦点变化而产生的放射状反应不透明度动画。
+
+通常设置为 [ToggleableStateMixin.reactionFocusFade]。
 
 ### reactionHoverFade
-no setter
-Controls the radial reaction's opacity animation for hover changes.
 
-Usually set to [ToggleableStateMixin.reactionHoverFade].
+无 setter
+控制因悬停变化而产生的放射状反应不透明度动画。
+
+通常设置为 [ToggleableStateMixin.reactionHoverFade]。
 
 ### splashRadius
-no setter
-The splash radius for the radial reaction.
+
+无 setter
+放射状反应效果的溅射半径。
 
 ## 实例方法
 
@@ -107,7 +122,6 @@ void paintRadialReaction({
 })
 ```
 
-Used by subclasses to paint the radial ink reaction for this control.
+供子类用于绘制该控件的放射状墨水反应效果。
 
-The reaction is painted on the given canvas at the given offset. The origin is the center point of the reaction (usually distinct from the [downPosition] at which the user interacted with the control).
-
+反应效果会在给定的 canvas 上、给定的 offset 处绘制。origin 是反应效果的中心点（通常不同于用户与控件交互时的 [downPosition]）。

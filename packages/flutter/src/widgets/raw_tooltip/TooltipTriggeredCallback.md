@@ -7,5 +7,4 @@ slug: TooltipTriggeredCallback-typedef
 typedef TooltipTriggeredCallback = VoidCallback
 ```
 
-Signature for when a tooltip is triggered.
-
+tooltip 被触发时调用的函数签名。

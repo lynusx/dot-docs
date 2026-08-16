@@ -7,5 +7,4 @@ slug: StateSetter-typedef
 typedef StateSetter = void Function(VoidCallback fn)
 ```
 
-The signature of [State.setState] functions.
-
+[State.setState] 函数的函数签名。

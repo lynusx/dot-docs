@@ -3,23 +3,24 @@ title: NavigationMode
 slug: NavigationMode-enum
 ---
 
-Describes the navigation mode to be set by a [MediaQuery] widget.
+描述由 [MediaQuery] 组件设置的导航模式。
 
-The different modes indicate the type of navigation to be used in a widget subtree for those widgets sensitive to it.
+不同的模式表明在组件子树中，那些对此敏感的组件应使用哪种导航类型。
 
-Use `MediaQuery.navigationModeOf(context)` to determine the navigation mode in effect for the given context. Use a [MediaQuery] widget to set the navigation mode for its descendant widgets.
+使用 `MediaQuery.navigationModeOf(context)` 可以确定给定上下文中生效的导航模式。使用 [MediaQuery] 组件可以为其后代组件设置导航模式。
 
 ## 枚举值
 
 ### traditional
-This indicates a traditional keyboard-and-mouse navigation modality.
 
-This navigation mode is where the arrow keys can be used for secondary modification operations, like moving sliders or cursors, and disabled controls will lose focus and not be traversable.
+表示传统的键盘加鼠标导航方式。
+
+在这种导航模式下，方向键可用于次要的修改操作，例如移动滑块或光标，并且被禁用的控件会失去焦点，无法通过遍历（Tab 键等）访问到。
 
 ### directional
-This indicates a directional-based navigation mode.
 
-This navigation mode indicates that arrow keys should be reserved for navigation operations, and secondary modifications operations, like moving sliders or cursors, will use alternative bindings or be disabled.
+表示基于方向的导航模式。
 
-Some behaviors are also affected by this mode. For instance, disabled controls will retain focus when disabled, and will be able to receive focus (although they remain disabled) when traversed.
+在这种导航模式下，方向键应保留用于导航操作，而移动滑块、光标等次要修改操作会使用其他绑定方式，或被禁用。
 
+这种模式还会影响一些行为。例如，被禁用的控件在禁用状态下会保留焦点，并且在遍历时仍能获得焦点（尽管它们依然处于禁用状态）。

@@ -3,25 +3,25 @@ title: DirectionalFocusTraversalPolicyMixin
 slug: DirectionalFocusTraversalPolicyMixin-mixin
 ---
 
-A mixin class that provides an implementation for finding a node in a particular direction.
+一个 mixin 类，提供了按指定方向查找节点的实现。
 
-This can be mixed in to other [FocusTraversalPolicy] implementations that only want to implement new next/previous policies.
+它可以混入到其他只想实现新的上一个/下一个策略的 [FocusTraversalPolicy] 实现中。
 
-Since hysteresis in the navigation order is undesirable, this implementation maintains a stack of previous locations that have been visited on the policy data for the affected [FocusScopeNode]. If the previous direction was the opposite of the current direction, then the this policy will request focus on the previously focused node. Change to another direction other than the current one or its opposite will clear the stack.
+由于导航顺序中出现滞后现象是不可取的，该实现会在受影响的 [FocusScopeNode] 的策略数据上维护一个已访问位置的栈。如果上一次的方向与当前方向相反，本策略会将焦点请求发送给上一次获得焦点的节点。若切换到既不是当前方向、也不是其反方向的其他方向，则会清空该栈。
 
-For instance, if the focus moves down, down, down, and then up, up, up, it will follow the same path through the widgets in both directions. However, if it moves down, down, down, left, right, and then up, up, up, it may not follow the same path on the way up as it did on the way down, since changing the axis of motion resets the history.
+例如，如果焦点先向下、向下、向下移动，然后又向上、向上、向上移动，那么在两个方向上都会经过相同的组件路径。但是，如果焦点先向下、向下、向下，然后向左、向右，接着再向上、向上、向上移动，则上行路径可能与下行路径不同，因为改变移动轴会重置历史记录。
 
-This class implements an algorithm that considers an band extending along the direction of movement within the [FocusScope], the width or height (depending on direction) of the currently focused widget, and finds the closest widget inthat band along the direction of movement. If nothing is found in that band,then it picks the widget with an edge closest to the band in the perpendicular direction. If two out-of-band widgets are the same distance from the band, then it picks the one closest along the direction of movement. When reaching the edge in the direction specified by [FocusScope], different behaviors are taken according to [FocusScopeNode.directionalTraversalEdgeBehavior]. For [TraversalEdgeBehavior.closedLoop], the algorithm will reselect the farthest node in the opposite direction within the band. For [TraversalEdgeBehavior.parentScope], the band will extend to the parent [FocusScopeNode],and if it is still an edge node in the parent, it will continue to search according to the parent's [FocusScopeNode.directionalTraversalEdgeBehavior], If there is no parent scope above the current scope, fallback to [TraversalEdgeBehavior.closedLoop] behavior. For [TraversalEdgeBehavior.leaveFlutterView], the focus will be lost. For [TraversalEdgeBehavior.stop], the current focused element will remain.
+本类实现的算法会在 [FocusScope] 内考虑一条沿移动方向延伸的条带，其宽度或高度（取决于方向）等于当前聚焦组件的宽度或高度，并在该条带内沿移动方向查找最近的组件。如果条带内未找到任何组件，则会挑选在垂直方向上边缘距离该条带最近的组件。如果两个条带外的组件与条带的距离相同，则挑选沿移动方向最近的那一个。当到达 [FocusScope] 指定方向的边缘时，会根据 [FocusScopeNode.directionalTraversalEdgeBehavior] 采取不同的行为。对于 [TraversalEdgeBehavior.closedLoop]，算法会在条带内重新选择反方向上最远的节点。对于 [TraversalEdgeBehavior.parentScope]，条带会扩展到父级 [FocusScopeNode]；如果在父级中仍然是边缘节点，则会继续按父级的 [FocusScopeNode.directionalTraversalEdgeBehavior] 继续查找；如果当前 scope 之上没有父级 scope，则回退到 [TraversalEdgeBehavior.closedLoop] 的行为。对于 [TraversalEdgeBehavior.leaveFlutterView]，焦点会丢失。对于 [TraversalEdgeBehavior.stop]，当前聚焦的元素将保持不变。
 
-The goal of this algorithm is to pick a widget that (to the user) doesn't appear to traverse along the wrong axis, as it might if it only sorted widgets by distance along one axis, but also jumps to the next logical widget in a direction without skipping over widgets.
+该算法的目标是挑选出（对用户而言）不会显得沿错误坐标轴遍历的组件——如果只是单纯按某一坐标轴上的距离对组件排序，就可能出现这种情况——同时又能沿某个方向跳转到下一个逻辑上合理的组件，而不会跳过其他组件。
 
-See also:
+另请参阅：
 
-- [FocusNode], for a description of the focus system.
-- [FocusTraversalGroup], a widget that groups together and imposes a traversal policy on the [Focus] nodes below it in the widget hierarchy.
-- [WidgetOrderTraversalPolicy], a policy that relies on the widget creation order to describe the order of traversal.
-- [ReadingOrderTraversalPolicy], a policy that describes the order as the natural "reading order" for the current [Directionality].
-- [OrderedTraversalPolicy], a policy that describes the order explicitly using [FocusTraversalOrder] widgets.
+- [FocusNode]：关于焦点系统的说明。
+- [FocusTraversalGroup]：将组件树层级中位于其下方的 [Focus] 节点分组，并为其施加遍历策略的组件。
+- [WidgetOrderTraversalPolicy]：依据组件创建顺序来描述遍历顺序的策略。
+- [ReadingOrderTraversalPolicy]：按照当前 [Directionality] 下自然的"阅读顺序"来描述遍历顺序的策略。
+- [OrderedTraversalPolicy]：通过 [FocusTraversalOrder] 组件显式描述遍历顺序的策略。
 
 ## 实例方法
 
@@ -35,13 +35,12 @@ bool inDirection(
 ```
 
 override
-Focuses the next widget in the given [direction] in the [FocusScope] that contains the [currentNode].
+在包含 [currentNode] 的 [FocusScope] 中，将焦点移动到给定 [direction] 方向上的下一个组件。
 
-This determines what the next node to receive focus in the given [direction] will be by inspecting the node tree, and then calling [FocusNode.requestFocus] on it.
+该方法通过检查节点树来确定给定 [direction] 方向上下一个应接收焦点的节点，然后对其调用 [FocusNode.requestFocus]。
 
-Returns true if it successfully found a node and requested focus.
+如果成功找到节点并请求了焦点，则返回 true。
 
-Maintains a stack of previous locations that have been visited on the policy data for the affected [FocusScopeNode]. If the previous direction was the opposite of the current direction, then the this policy will request focus on the previously focused node. Change to another direction other than the current one or its opposite will clear the stack.
+会在受影响的 [FocusScopeNode] 的策略数据上维护一个已访问位置的栈。如果上一次的方向与当前方向相反，本策略会将焦点请求发送给上一次获得焦点的节点。若切换到既不是当前方向、也不是其反方向的其他方向，则会清空该栈。
 
-If this function returns true when called by a subclass, then the subclass should return true and not request focus from any node.
-
+如果子类调用该函数时返回 true，则子类也应返回 true，且不应再向任何节点请求焦点。

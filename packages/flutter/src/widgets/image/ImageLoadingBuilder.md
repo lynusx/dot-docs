@@ -12,21 +12,20 @@ typedef ImageLoadingBuilder =
     )
 ```
 
-Signature used by [Image.loadingBuilder] to build a representation of the image's loading progress.
+[Image.loadingBuilder] 使用的函数签名，用于构建表示图像加载进度的组件。
 
-This is useful for images that are incrementally loaded (e.g. over a local file system or a network), and the application wishes to give the user an indication of when the image will be displayed.
+这对于增量加载的图像（例如通过本地文件系统或网络加载的图像）很有用，应用希望借此向用户展示图像何时会被显示的提示信息。
 
-The `child` argument contains the default image widget and is guaranteed to be non-null. Typically, this builder will wrap the `child` widget in some way and return the wrapped widget. If this builder returns `child` directly, it will yield the same result as if [Image.loadingBuilder] was null.
+`child` 参数包含默认的图像组件，保证非空。通常，该构建函数会以某种方式包裹 `child` 组件并返回包裹后的组件。如果该构建函数直接返回 `child`，效果将与 [Image.loadingBuilder] 为 null 时相同。
 
-The `loadingProgress` argument contains the current progress towards loading the image. This argument will be non-null while the image is loading, but it will be null in the following cases:
+`loadingProgress` 参数包含图像加载的当前进度。图像加载期间该参数非空，但在以下情况下会为 null：
 
-- When the widget is first rendered before any bytes have been loaded.
-- When an image has been fully loaded and is available to be painted.
+- 组件首次渲染，尚未加载任何字节时。
+- 图像已完全加载并可供绘制时。
 
-If callers are implementing custom [ImageProvider] and [ImageStream] instances (which is very rare), it's possible to produce image streams that continue to fire image chunk events after an image frame has been loaded. In such cases, the `child` parameter will represent the current fully-loaded image frame.
+如果调用方实现了自定义的 [ImageProvider] 和 [ImageStream]（这种情况非常罕见），有可能产生在图像帧加载完成后仍继续触发图像分块事件的图像流。在这种情况下，`child` 参数将代表当前已完全加载的图像帧。
 
-See also:
+另请参阅：
 
-- [Image.loadingBuilder], which makes use of this signature in the [Image] widget.
-- [ImageChunkListener], a lower-level signature for listening to raw [ImageChunkEvent]s.
-
+- [Image.loadingBuilder]，它在 [Image] 组件中使用了此函数签名。
+- [ImageChunkListener]，一个更底层的函数签名，用于监听原始的 [ImageChunkEvent]。

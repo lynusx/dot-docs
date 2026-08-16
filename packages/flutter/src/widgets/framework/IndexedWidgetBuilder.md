@@ -7,13 +7,12 @@ slug: IndexedWidgetBuilder-typedef
 typedef IndexedWidgetBuilder = Widget Function(BuildContext context, int index)
 ```
 
-Signature for a function that creates a widget for a given index, e.g., in a list.
+为给定索引（例如在列表中）创建组件的函数的函数签名。
 
-Used by [ListView.builder] and other APIs that use lazily-generated widgets.
+被 [ListView.builder] 等使用懒生成组件的 API 所使用。
 
-See also:
+另请参阅：
 
-- [WidgetBuilder], which is similar but only takes a [BuildContext].
-- [TransitionBuilder], which is similar but also takes a child.
-- [NullableIndexedWidgetBuilder], which is similar but may return null.
-
+- [WidgetBuilder]：与之类似，但只接收一个 [BuildContext]。
+- [TransitionBuilder]：与之类似，但还会接收一个 child。
+- [NullableIndexedWidgetBuilder]：与之类似，但可能返回 null。

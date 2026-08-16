@@ -3,13 +3,13 @@ title: WidgetStateTextStyle
 slug: WidgetStateTextStyle-class
 ---
 
-Defines a [TextStyle] that is also a [WidgetStateProperty].
+定义一个同时也是 [WidgetStateProperty] 的 [TextStyle]。
 
-This class exists to enable widgets with [TextStyle] valued properties to also accept [WidgetStateProperty<TextStyle>] values. A widget state text style property represents a text style which depends on a widget's "interactive state". This state is represented as a [Set] of [WidgetState]s, like [WidgetState.pressed], [WidgetState.focused] and [WidgetState.hovered].
+该类使得带有 [TextStyle] 类型属性的组件也能接受 [WidgetStateProperty<TextStyle>] 值。widget state 文本样式属性表示一种取决于组件"交互状态"的文本样式，这种状态用 [WidgetState] 的 [Set] 表示，例如 [WidgetState.pressed]、[WidgetState.focused] 和 [WidgetState.hovered]。
 
-[WidgetStateTextStyle] should only be used with widgets that document their support, like [InputDecoration.labelStyle].
+[WidgetStateTextStyle] 仅应在文档中明确支持的组件上使用，例如 [InputDecoration.labelStyle]。
 
-A [WidgetStateTextStyle] can be created in one of the following ways: 1. Create a subclass of [WidgetStateTextStyle] and implement the abstract `resolve` method. 2. Use [WidgetStateTextStyle.resolveWith] and pass in a callback that will be used to resolve the text style in the given states. 3. Use [WidgetStateTextStyle.fromMap] to assign a style using a [WidgetStateMap].
+创建 [WidgetStateTextStyle] 有以下几种方式：1. 创建 [WidgetStateTextStyle] 的子类并实现抽象方法 `resolve`。2. 使用 [WidgetStateTextStyle.resolveWith]，传入一个回调函数，用于在给定状态下解析文本样式。3. 使用 [WidgetStateTextStyle.fromMap]，通过 [WidgetStateMap] 来赋值样式。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ A [WidgetStateTextStyle] can be created in one of the following ways: 1. Create 
 const WidgetStateTextStyle()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。该构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ### fromMap
 
@@ -27,10 +27,10 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const WidgetStateTextStyle.fromMap(WidgetStateMap<TextStyle> map)
 ```
 
-Creates a [WidgetStateTextStyle] from a [WidgetStateMap].
+通过 [WidgetStateMap] 创建一个 [WidgetStateTextStyle]。
 
 {@macro flutter.widgets.WidgetStateProperty.fromMap}
-It should only be used with widgets that document support for [WidgetStateTextStyle] objects (throws an error if used as a regular [TextStyle]).
+仅应在文档中明确支持 [WidgetStateTextStyle] 对象的组件上使用（若将其作为普通 [TextStyle] 使用则会抛出错误）。
 
 {@macro flutter.widgets.WidgetState.any}
 
@@ -42,11 +42,11 @@ const WidgetStateTextStyle.resolveWith(
 )
 ```
 
-Creates a [WidgetStateTextStyle] from a [WidgetPropertyResolver<TextStyle>] callback function.
+通过 [WidgetPropertyResolver<TextStyle>] 回调函数创建一个 [WidgetStateTextStyle]。
 
-Behaves like an empty `TextStyle()` constructor if used as a regular [TextStyle].
+若将其作为普通 [TextStyle] 使用，其行为与空的 `TextStyle()` 构造函数相同。
 
-The given callback parameter must return a non-null text style in the default state.
+给定的回调参数必须在默认状态下返回一个非空的文本样式。
 
 ## 实例方法
 
@@ -57,5 +57,4 @@ TextStyle resolve(Set<WidgetState> states)
 ```
 
 override
-Returns a [TextStyle] that's to be used when a component is in the specified state.
-
+返回组件处于指定状态时应使用的 [TextStyle]。

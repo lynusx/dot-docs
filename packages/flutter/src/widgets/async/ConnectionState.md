@@ -3,31 +3,34 @@ title: ConnectionState
 slug: ConnectionState-enum
 ---
 
-The state of connection to an asynchronous computation.
+与某个异步计算连接的状态。
 
-The usual flow of state is as follows:
+通常的状态流转如下：
 
-1. [none], maybe with some initial data. 2. [waiting], indicating that the asynchronous operation has begun, typically with the data being null. 3. [active], with data being non-null, and possible changing over time. 4. [done], with data being non-null.
+1. [none]，可能带有一些初始数据。2. [waiting]，表示异步操作已经开始，此时数据通常为 null。3. [active]，数据非 null，且可能随时间变化。4. [done]，数据非 null。
 
-See also:
+另请参阅：
 
-- [AsyncSnapshot], which augments a connection state with information received from the asynchronous computation.
+- [AsyncSnapshot]，在连接状态之上补充了从异步计算收到的信息。
 
 ## 枚举值
 
 ### none
-Not currently connected to any asynchronous computation.
 
-For example, a [FutureBuilder] whose [FutureBuilder.future] is null.
+当前未连接到任何异步计算。
+
+例如，某个 [FutureBuilder.future] 为 null 的 [FutureBuilder]。
 
 ### waiting
-Connected to an asynchronous computation and awaiting interaction.
+
+已连接到某个异步计算，正在等待交互结果。
 
 ### active
-Connected to an active asynchronous computation.
 
-For example, a [Stream] that has returned at least one value, but is not yet done.
+已连接到一个活动中的异步计算。
+
+例如，某个已返回至少一个值、但尚未结束的 [Stream]。
 
 ### done
-Connected to a terminated asynchronous computation.
 
+已连接到一个已终止的异步计算。

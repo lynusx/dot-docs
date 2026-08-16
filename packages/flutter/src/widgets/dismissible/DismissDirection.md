@@ -3,28 +3,34 @@ title: DismissDirection
 slug: DismissDirection-enum
 ---
 
-The direction in which a [Dismissible] can be dismissed.
+[Dismissible] 可以被滑动关闭的方向。
 
 ## 枚举值
 
 ### vertical
-The [Dismissible] can be dismissed by dragging either up or down.
+
+[Dismissible] 可以通过向上或向下拖动来关闭。
 
 ### horizontal
-The [Dismissible] can be dismissed by dragging either left or right.
+
+[Dismissible] 可以通过向左或向右拖动来关闭。
 
 ### endToStart
-The [Dismissible] can be dismissed by dragging in the reverse of the reading direction (e.g., from right to left in left-to-right languages).
+
+[Dismissible] 可以通过沿阅读方向的反方向拖动来关闭（例如，在从左到右的语言中为从右向左拖动）。
 
 ### startToEnd
-The [Dismissible] can be dismissed by dragging in the reading direction (e.g., from left to right in left-to-right languages).
+
+[Dismissible] 可以通过沿阅读方向拖动来关闭（例如，在从左到右的语言中为从左向右拖动）。
 
 ### up
-The [Dismissible] can be dismissed by dragging up only.
+
+[Dismissible] 只能通过向上拖动来关闭。
 
 ### down
-The [Dismissible] can be dismissed by dragging down only.
+
+[Dismissible] 只能通过向下拖动来关闭。
 
 ### none
-The [Dismissible] cannot be dismissed by dragging.
 
+[Dismissible] 无法通过拖动来关闭。

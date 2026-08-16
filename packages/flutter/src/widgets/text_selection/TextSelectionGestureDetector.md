@@ -3,14 +3,14 @@ title: TextSelectionGestureDetector
 slug: TextSelectionGestureDetector-class
 ---
 
-A gesture detector to respond to non-exclusive event chains for a text field.
+用于响应文本框非互斥事件链的手势检测器。
 
-An ordinary [GestureDetector] configured to handle events like tap and double tap will only recognize one or the other. This widget detects both: the first tap and then any subsequent taps that occurs within a time limit after the first.
+一个配置为处理点按和双击等事件的普通 [GestureDetector] 只会识别其中一种。该组件能同时检测两者：先识别第一次点按，再识别在此后限定时间内发生的任何后续点按。
 
-See also:
+另请参阅：
 
-- [TextField], a Material text field which uses this gesture detector.
-- [CupertinoTextField], a Cupertino text field which uses this gesture detector.
+- [TextField]，使用此手势检测器的 Material 文本框。
+- [CupertinoTextField]，使用此手势检测器的 Cupertino 文本框。
 
 ## 构造函数
 
@@ -44,87 +44,108 @@ const TextSelectionGestureDetector({
 })
 ```
 
-Create a [TextSelectionGestureDetector].
+创建一个 [TextSelectionGestureDetector]。
 
-Multiple callbacks can be called for one sequence of input gesture.
+同一次输入手势序列可能会调用多个回调。
 
 ## 实例属性
 
 ### behavior
-How this gesture detector should behave during hit testing.
 
-This defaults to [HitTestBehavior.deferToChild].
+该手势检测器在命中测试期间的行为方式。
+
+默认值为 [HitTestBehavior.deferToChild]。
 
 ### child
-Child below this widget.
+
+该组件下方的子组件。
 
 ### onDoubleTapDown
-Called after a momentary hold or a short tap that is close in space and time (within [kDoubleTapTimeout]) to a previous short tap.
+
+在与前一次短促点按在空间和时间上都相近（处于 [kDoubleTapTimeout] 之内）的短暂停留或短促点按之后调用。
 
 ### onDragSelectionEnd
-Called when a mouse that was previously dragging is released.
+
+在此前正在拖动的鼠标释放时调用。
 
 ### onDragSelectionStart
-Called when a mouse starts dragging to select text.
+
+在鼠标开始拖动以选择文本时调用。
 
 ### onDragSelectionUpdate
-Called repeatedly as a mouse moves while dragging.
+
+在鼠标拖动过程中反复调用。
 
 ### onForcePressEnd
-Called when a pointer that had previously triggered [onForcePressStart] is lifted off the screen.
+
+在此前触发过 [onForcePressStart] 的指针从屏幕上抬起时调用。
 
 ### onForcePressStart
-Called when a pointer has tapped down and the force of the pointer has just become greater than [ForcePressGestureRecognizer.startPressure].
+
+在指针按下且其力度刚超过 [ForcePressGestureRecognizer.startPressure] 时调用。
 
 ### onSecondaryTap
-Called for a tap event with the secondary mouse button.
+
+在鼠标次要按钮的点按事件发生时调用。
 
 ### onSecondaryTapDown
-Called for a tap down event with the secondary mouse button.
+
+在鼠标次要按钮的按下事件发生时调用。
 
 ### onSingleLongTapCancel
-Called after [onSingleLongTapStart] when the pointer is canceled.
+
+在 [onSingleLongTapStart] 之后，指针被取消时调用。
 
 ### onSingleLongTapEnd
-Called after [onSingleLongTapStart] when the pointer is lifted.
+
+在 [onSingleLongTapStart] 之后，指针被抬起时调用。
 
 ### onSingleLongTapMoveUpdate
-Called after [onSingleLongTapStart] when the pointer is dragged.
+
+在 [onSingleLongTapStart] 之后，指针被拖动时调用。
 
 ### onSingleLongTapStart
-Called for a single long tap that's sustained for longer than [kLongPressTimeout] but not necessarily lifted. Not called for a double-tap-hold, which calls [onDoubleTapDown] instead.
+
+在单次长按持续时间超过 [kLongPressTimeout]（但不一定已抬起）时调用。对于双击并按住的情况不会调用此回调，而是改为调用 [onDoubleTapDown]。
 
 ### onSingleTapCancel
-Called for each touch that becomes recognized as a gesture that is not a short tap, such as a long tap or drag. It is called at the moment when another gesture from the touch is recognized.
+
+在某次触摸被识别为非短促点按的手势（如长按或拖动）时，针对该触摸调用。此回调会在该次触摸的另一种手势被识别的那一刻调用。
 
 ### onSingleTapUp
-Called for the first tap in a series of taps, consecutive taps do not call this method.
 
-For example, if the detector was configured with [onTapDown] and [onDoubleTapDown], three quick taps would be recognized as a single tap down, followed by a tap up, then a double tap down, followed by a single tap down.
+在一系列点按中的第一次点按时调用，连续的点按不会调用该方法。
+
+例如，如果检测器同时配置了 [onTapDown] 和 [onDoubleTapDown]，那么快速的三次点按将被识别为：一次点按按下，随后一次点按抬起，接着是一次双击按下，最后是一次单击按下。
 
 ### onTapDown
-Called for every tap down including every tap down that's part of a double click or a long press, except touches that include enough movement to not qualify as taps (e.g. pans and flings).
+
+在每次点按按下时调用，包括属于双击或长按一部分的每次按下，但不包括移动幅度足以不被视为点按的触摸（例如平移和快速滑动）。
 
 ### onTapTrackReset
+
 {@template flutter.gestures.selectionrecognizers.TextSelectionGestureDetector.onTapTrackReset}
-Callback used to indicate that a tap tracking has been reset which happens on the next [PointerDownEvent] after the timer between two taps elapses, the recognizer loses the arena, the gesture is cancelled or the recognizer is disposed of.
+用于表明点按跟踪已被重置的回调，该重置发生在两次点按之间的计时器超时后的下一个 [PointerDownEvent]、识别器在竞技场中落败、手势被取消，或识别器被释放时。
 {@endtemplate}
 
 ### onTapTrackStart
+
 {@template flutter.gestures.selectionrecognizers.TextSelectionGestureDetector.onTapTrackStart}
-Callback used to indicate that a tap tracking has started upon a [PointerDownEvent].
+用于表明点按跟踪已在某个 [PointerDownEvent] 上开始的回调。
 {@endtemplate}
 
 ### onTripleTapDown
-Called after a momentary hold or a short tap that is close in space and time (within [kDoubleTapTimeout]) to a previous double-tap.
+
+在与前一次双击在空间和时间上都相近（处于 [kDoubleTapTimeout] 之内）的短暂停留或短促点按之后调用。
 
 ### onUserTap
-Called for the first tap in a series of taps when [onUserTapAlwaysCalled] is disabled, which is the default behavior.
 
-When [onUserTapAlwaysCalled] is enabled, this is called for every tap, including consecutive taps.
+在 [onUserTapAlwaysCalled] 被禁用（默认行为）时，针对一系列点按中的第一次点按调用。
+
+当 [onUserTapAlwaysCalled] 被启用时，该回调会针对每一次点按调用，包括连续的点按。
 
 ### onUserTapAlwaysCalled
-Whether [onUserTap] will be called for all taps including consecutive taps.
 
-Defaults to false, so [onUserTap] is only called for each distinct tap.
+[onUserTap] 是否会针对包括连续点按在内的所有点按调用。
 
+默认值为 false，因此 [onUserTap] 只会针对每一次独立的点按调用。

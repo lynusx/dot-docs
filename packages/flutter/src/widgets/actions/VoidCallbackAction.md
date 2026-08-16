@@ -3,9 +3,8 @@ title: VoidCallbackAction
 slug: VoidCallbackAction-class
 ---
 
-An [Action] that invokes the [VoidCallback] given to it in the [VoidCallbackIntent] passed to it when invoked.
+一个 [Action]，在被调用时，会调用传给它的 [VoidCallbackIntent] 中所携带的 [VoidCallback]。
 
-See also:
+另请参阅：
 
-- [CallbackAction], which is an action that will invoke a callback with the intent passed to the action's invoke method. The callback is configured on the action, not the intent, like this class.
-
+- [CallbackAction]：一个动作，会用传给该动作 invoke 方法的意图来调用回调。与本类不同的是，回调是配置在动作上而不是配置在意图上。

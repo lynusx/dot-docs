@@ -3,24 +3,24 @@ title: RootRestorationScope
 slug: RootRestorationScope-class
 ---
 
-Inserts a child bucket of [RestorationManager.rootBucket] into the widget tree and makes it available to descendants via [RestorationScope.of].
+将 [RestorationManager.rootBucket] 的一个子 bucket 插入组件树，并使其可通过 [RestorationScope.of] 供后代访问。
 
-This widget is usually used near the root of the widget tree to enable the state restoration functionality for the application. For all other use cases, consider using a regular [RestorationScope] instead.
+本组件通常用在组件树的根附近，用于为整个应用启用状态恢复功能。对于其他所有使用场景，应当考虑改用普通的 [RestorationScope]。
 
-The root restoration bucket can only be retrieved asynchronously from the [RestorationManager]. To ensure that the provided [child] has its restoration data available the first time it builds, the [RootRestorationScope] will build an empty [Container] instead of the actual [child] until the root bucket is available. To hide the empty container from the eyes of users, the [RootRestorationScope] also delays rendering the first frame while the container is shown. On platforms that show a splash screen on app launch the splash screen is kept up (hiding the empty container) until the bucket is available and the [child] is ready to be build.
+根恢复 bucket 只能从 [RestorationManager] 异步获取。为确保所提供的 [child] 在首次构建时就有恢复数据可用，[RootRestorationScope] 会先构建一个空的 [Container] 而非实际的 [child]，直到根 bucket 可用为止。为了不让用户看到这个空容器，[RootRestorationScope] 还会在显示该容器期间延迟渲染第一帧。在应用启动时显示启动画面的平台上，启动画面会一直保持显示（从而遮住空容器），直到该 bucket 可用且 [child] 已准备好构建为止。
 
-The exact behavior of this widget depends on its ancestors: When the [RootRestorationScope] does not find an ancestor restoration bucket via [RestorationScope.of] it will claim a child bucket from the root restoration bucket ([RestorationManager.rootBucket]) using the provided [restorationId] and inserts that bucket into the widget tree where descendants may access it via [RestorationScope.of]. If the [RootRestorationScope] finds a non-null ancestor restoration bucket via [RestorationScope.of] it will behave like a regular [RestorationScope] instead: It will claim a child bucket from that ancestor and insert that child into the widget tree.
+本组件的具体行为取决于其祖先节点：如果 [RootRestorationScope] 通过 [RestorationScope.of] 找不到祖先恢复 bucket，它会使用提供的 [restorationId] 从根恢复 bucket（[RestorationManager.rootBucket]）中获取一个子 bucket，并将该 bucket 插入组件树中，供后代通过 [RestorationScope.of] 访问。如果 [RootRestorationScope] 通过 [RestorationScope.of] 找到了非 null 的祖先恢复 bucket，它则会表现得像一个普通的 [RestorationScope]：从该祖先获取一个子 bucket，并将其插入组件树。
 
-Unlike the [RestorationScope] widget, the [RootRestorationScope] will guarantee that descendants have a bucket available for storing restoration data as long as [restorationId] is not null and [RestorationManager] is able to provide a root bucket. In other words, it will force-enable state restoration for the subtree if [restorationId] is not null.
+与 [RestorationScope] 组件不同的是，只要 [restorationId] 不为 null 且 [RestorationManager] 能够提供根 bucket，[RootRestorationScope] 就能保证后代拥有可用于存储恢复数据的 bucket。换句话说，如果 [restorationId] 不为 null，它会强制为该子树启用状态恢复功能。
 
-If [restorationId] is null, no bucket is made available to descendants, which effectively turns off state restoration for this subtree.
+如果 [restorationId] 为 null，则不会向后代提供任何 bucket，这实际上会关闭该子树的状态恢复功能。
 
-See also:
+另请参阅：
 
-- [RestorationScope], which inserts a bucket obtained from a surrounding restoration scope into the widget tree and makes it accessible for descendants via [RestorationScope.of].
-- [UnmanagedRestorationScope], which inserts a provided [RestorationBucket] into the widget tree and makes it accessible for descendants via [RestorationScope.of].
-- [RestorationMixin], which may be used in [State] objects to manage the restoration data of a [StatefulWidget] instead of manually interacting with [RestorationScope]s and [RestorationBucket]s.
-- [RestorationManager], which describes the basic concepts of state restoration in Flutter.
+- [RestorationScope]，将从外层恢复作用域获取的 bucket 插入组件树，并使其可通过 [RestorationScope.of] 供后代访问。
+- [UnmanagedRestorationScope]，将一个给定的 [RestorationBucket] 插入组件树，并使其可通过 [RestorationScope.of] 供后代访问。
+- [RestorationMixin]，可在 [State] 对象中使用它来管理 [StatefulWidget] 的恢复数据，而无需手动操作 [RestorationScope] 和 [RestorationBucket]。
+- [RestorationManager]，介绍了 Flutter 中状态恢复的基本概念。
 
 ## 构造函数
 
@@ -34,19 +34,20 @@ const RootRestorationScope({
 })
 ```
 
-Creates a [RootRestorationScope].
+创建一个 [RootRestorationScope]。
 
-Providing null as the [restorationId] turns off state restoration for the [child] and its descendants.
+将 [restorationId] 设为 null，会关闭 [child] 及其后代的状态恢复功能。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于本组件之下的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### restorationId
-The restoration ID used to identify the child bucket that this widget will insert into the tree.
 
-If this is null, no bucket is made available to descendants and state restoration for the subtree is essentially turned off.
+用于标识本组件将插入组件树中的子 bucket 的恢复 ID。
 
+如果该值为 null，则不会向后代提供任何 bucket，该子树的状态恢复功能实际上会被关闭。

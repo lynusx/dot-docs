@@ -3,7 +3,7 @@ title: ShortcutMapProperty
 slug: ShortcutMapProperty-class
 ---
 
-A [DiagnosticsProperty] which handles formatting a `Map<LogicalKeySet, Intent>` (the same type as the [Shortcuts.shortcuts] property) so that its diagnostic output is human-readable.
+一个 [DiagnosticsProperty]，用于格式化 `Map<LogicalKeySet, Intent>`（与 [Shortcuts.shortcuts] 属性类型相同），使其诊断输出便于人类阅读。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ ShortcutMapProperty(
 })
 ```
 
-Create a diagnostics property for `Map<ShortcutActivator, Intent>` objects, which are the same type as the [Shortcuts.shortcuts] property.
-
+为 `Map<ShortcutActivator, Intent>` 对象创建一个诊断属性，该类型与 [Shortcuts.shortcuts] 属性相同。

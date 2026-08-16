@@ -3,7 +3,7 @@ title: Title
 slug: Title-class
 ---
 
-A widget that describes this app in the operating system.
+一个向操作系统描述该应用的组件。
 
 ## 构造函数
 
@@ -18,20 +18,22 @@ Title({
 })
 ```
 
-Creates a widget that describes this app to the Android operating system.
+创建一个向 Android 操作系统描述该应用的组件。
 
-[title] will default to the empty string if not supplied. [color] must be an opaque color (i.e. color.alpha must be 255 (0xFF)). [color] and [child] are required arguments.
+如果未提供 [title]，默认值为空字符串。[color] 必须是一个不透明的颜色（即 color.alpha 必须为 255（0xFF））。[color] 和 [child] 都是必需的参数。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+树中位于该组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### color
-A color that the window manager should use to identify this app. Must be an opaque color (i.e. color.alpha must be 255 (0xFF)), and must not be null.
+
+窗口管理器（window manager）用于标识该应用的颜色。必须是一个不透明的颜色（即 color.alpha 必须为 255（0xFF）），且不能为 null。
 
 ### title
-A one-line description of this app for use in the window manager.
 
+该应用供窗口管理器使用的单行描述文字。

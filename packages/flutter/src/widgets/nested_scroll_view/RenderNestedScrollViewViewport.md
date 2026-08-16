@@ -3,9 +3,9 @@ title: RenderNestedScrollViewViewport
 slug: RenderNestedScrollViewViewport-class
 ---
 
-The [RenderViewport] variant used by [NestedScrollView].
+[NestedScrollView] 所使用的 [RenderViewport] 变体。
 
-This viewport takes a [SliverOverlapAbsorberHandle] and notifies it any time the viewport needs to recompute its layout (e.g. when it is scrolled).
+该视口持有一个 [SliverOverlapAbsorberHandle]，并会在每次需要重新计算布局时（例如被滚动时）通知它。
 
 ## 构造函数
 
@@ -24,14 +24,15 @@ RenderNestedScrollViewViewport({
 })
 ```
 
-Create a variant of [RenderViewport] that has a [SliverOverlapAbsorberHandle].
+创建一个带有 [SliverOverlapAbsorberHandle] 的 [RenderViewport] 变体。
 
 ## 实例属性
 
 ### handle
-no setter
-The object to notify when [markNeedsLayout] is called.
+
+无 setter
+调用 [markNeedsLayout] 时需要通知的对象。
 
 ### handle
-Setting this will trigger notifications on the new object.
 
+设置该属性会触发对新对象的通知。

@@ -3,21 +3,21 @@ title: PlatformProvidedMenuItem
 slug: PlatformProvidedMenuItem-class
 ---
 
-A class that represents a menu item that is provided by the platform.
+这个类用于表示由平台提供的菜单项。
 
-This is used to add things like the "About" and "Quit" menu items to a platform menu.
+它可用于向平台菜单添加诸如 "About" 和 "Quit" 之类的菜单项。
 
-The [type] enum determines which type of platform defined menu will be added.
+[type] 枚举决定了要添加哪种平台定义的菜单。
 
-This is most useful on a macOS platform where there are many different types of platform provided menu items in the standard menu setup.
+在 macOS 平台上此类最为常用，因为标准菜单设置中包含许多不同类型的平台提供菜单项。
 
-In order to know if a [PlatformProvidedMenuItem] is available on a particular platform, call [PlatformProvidedMenuItem.hasMenu].
+要判断某个 [PlatformProvidedMenuItem] 在特定平台上是否可用，可调用 [PlatformProvidedMenuItem.hasMenu]。
 
-If the platform does not support the given [type], then the menu item will throw an [ArgumentError] when it is sent to the platform.
+如果平台不支持给定的 [type]，该菜单项在发送到平台时会抛出 [ArgumentError]。
 
-See also:
+另请参阅：
 
-- [PlatformMenuBar] which takes these items for inclusion in a platform-rendered menu bar.
+- [PlatformMenuBar]：接收这些菜单项以将其纳入平台原生渲染的菜单栏。
 
 ## 构造函数
 
@@ -30,9 +30,9 @@ const PlatformProvidedMenuItem({
 })
 ```
 
-Creates a const [PlatformProvidedMenuItem] of the appropriate type. Throws if the platform doesn't support the given default menu type.
+创建一个具有相应类型的 const [PlatformProvidedMenuItem]。如果平台不支持给定的默认菜单类型，则抛出异常。
 
-The [type] argument is required.
+[type] 参数是必需的。
 
 ## 静态方法
 
@@ -42,17 +42,18 @@ The [type] argument is required.
 bool hasMenu(PlatformProvidedMenuItemType menu)
 ```
 
-Checks to see if the given default menu type is supported on this platform.
+检查当前平台是否支持给定的默认菜单类型。
 
 ## 实例属性
 
 ### enabled
-True if this [PlatformProvidedMenuItem] should be enabled or not.
+
+若为 true，表示该 [PlatformProvidedMenuItem] 应被启用。
 
 ### type
-The type of default menu this is.
 
-See [PlatformProvidedMenuItemType] for the different types available. Not all of the types will be available on every platform. Use [hasMenu] to determine if the current platform has a given default menu item.
+该菜单项对应的默认菜单类型。
 
-If the platform does not support the given [type], then the menu item will throw an [ArgumentError] in debug mode.
+各可用类型见 [PlatformProvidedMenuItemType]。并非所有类型在每个平台上都可用。使用 [hasMenu] 判断当前平台是否具有给定的默认菜单项。
 
+如果平台不支持给定的 [type]，该菜单项将在调试模式下抛出 [ArgumentError]。

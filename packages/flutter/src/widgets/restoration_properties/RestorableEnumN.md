@@ -3,17 +3,17 @@ title: RestorableEnumN
 slug: RestorableEnumN-class
 ---
 
-A [RestorableProperty] that knows how to store and restore a nullable [Enum] type.
+一个知道如何存储和恢复可空 [Enum] 类型的 [RestorableProperty]。
 
 {@macro flutter.widgets.RestorableNum}
 
-The values are serialized using the name of the enum, obtained using the [EnumName.name] extension accessor.
+这些值使用枚举的名称进行序列化，该名称通过 [EnumName.name] 扩展访问器获得。
 
-The represented value is accessible via the [value] getter. The set of values in the enum are accessible via the [values] getter. Since [RestorableEnumN] allows null, this set will include null.
+所表示的值可以通过 [value] 获取器访问。枚举中的一组值可以通过 [values] 获取器访问。由于 [RestorableEnumN] 允许空值，这个集合会包含 null。
 
-See also:
+另请参阅：
 
-- [RestorableEnum], a class similar to this one that knows how to store and restore non-nullable [Enum] types.
+- [RestorableEnum]，与此类相似，但知道如何存储和恢复非空的 [Enum] 类型。
 
 ## 构造函数
 
@@ -23,27 +23,28 @@ See also:
 RestorableEnumN(T? defaultValue, {required Iterable<T> values})
 ```
 
-Creates a [RestorableEnumN].
+创建一个 [RestorableEnumN]。
 
 {@macro flutter.widgets.RestorableNum.constructor}
 
 ## 实例属性
 
 ### values
-The set of non-null values that this [RestorableEnumN] may represent.
 
-This is a required field that supplies the enum values that are serialized and restored.
+此 [RestorableEnumN] 可能表示的一组非空值。
 
-If a value is encountered that is not null or a value in this set, [fromPrimitives] will assert when restoring.
+这是一个必填字段，用于提供可被序列化和恢复的枚举值。
 
-It is typically set to the `values` list of the enum type.
+如果在恢复时遇到一个既非 null 也不在此集合中的值，[fromPrimitives] 会触发断言。
 
-In addition to this set, because [RestorableEnumN] allows nullable values, null is also a valid value, even though it doesn't appear in this set.
+它通常被设置为该枚举类型的 `values` 列表。
 
-{@tool snippet} For example, to create a [RestorableEnumN] with an [AxisDirection] enum value, with a default value of null, you would build it like the code below:
+除了这个集合之外，由于 [RestorableEnumN] 允许可空值，null 同样是一个合法的值，即便它并未出现在这个集合中。
+
+{@tool snippet} 例如，要创建一个值类型为 [AxisDirection] 枚举、默认值为 null 的 [RestorableEnumN]，可以按下面的代码构建：
 
 ```dart
 RestorableEnumN<AxisDirection> axis = RestorableEnumN<AxisDirection>(null, values: AxisDirection.values);
 ```
-{@end-tool}
 
+{@end-tool}

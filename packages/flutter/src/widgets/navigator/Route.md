@@ -3,17 +3,17 @@ title: Route
 slug: Route-class
 ---
 
-An abstraction for an entry managed by a [Navigator].
+对由 [Navigator] 管理的条目的一种抽象。
 
-This class defines an abstract interface between the navigator and the "routes" that are pushed on and popped off the navigator. Most routes have visual affordances, which they place in the navigators [Overlay] using one or more [OverlayEntry] objects.
+这个类定义了 navigator 与被压入、出栈的"路由"之间的抽象接口。大多数路由都有视觉表现，它们会用一个或多个 [OverlayEntry] 对象将其放置在 navigator 的 [Overlay] 中。
 
-See [Navigator] for more explanation of how to use a [Route] with navigation, including code examples.
+关于如何在导航中使用 [Route] 的更多说明（包括代码示例），请参阅 [Navigator]。
 
-See [MaterialPageRoute] for a route that replaces the entire screen with a platform-adaptive transition.
+关于以平台自适应过渡方式替换整个屏幕的路由，请参阅 [MaterialPageRoute]。
 
-A route can belong to a page if the [settings] are a subclass of [Page]. A page-based route, as opposed to a pageless route, is created from [Page.createRoute] during [Navigator.pages] updates. The page associated with this route may change during the lifetime of the route. If the [Navigator] updates the page of this route, it calls [changedInternalState] to notify the route that the page has been updated.
+如果 [settings] 是 [Page] 的子类，该路由就可以归属于某个页面。与无页面路由相对，基于页面的路由是在 [Navigator.pages] 更新期间由 [Page.createRoute] 创建的。与该路由关联的页面在路由的生命周期内可能会发生变化。如果 [Navigator] 更新了该路由的页面，它会调用 [changedInternalState] 来通知该路由页面已更新。
 
-The type argument `T` is the route's return type, as used by [currentResult], [popped], and [didPop]. The type `void` may be used if the route does not return a value.
+类型参数 `T` 是该路由的返回类型，会被 [currentResult]、[popped] 和 [didPop] 使用。如果该路由不返回值，可以使用 `void` 类型。
 
 ## 构造函数
 
@@ -23,111 +23,124 @@ The type argument `T` is the route's return type, as used by [currentResult], [p
 Route({RouteSettings? settings, bool? requestFocus})
 ```
 
-Initialize the [Route].
+初始化该 [Route]。
 
-If the [settings] are not provided, an empty [RouteSettings] object is used instead.
+如果未提供 [settings]，则会改用一个空的 [RouteSettings] 对象。
 
 {@template flutter.widgets.navigator.Route.requestFocus}
-If [requestFocus] is not provided, the value of [Navigator.requestFocus] is used instead.
+如果未提供 [requestFocus]，则会改用 [Navigator.requestFocus] 的值。
 {@endtemplate}
 
 ## 实例属性
 
 ### currentResult
-no setter
-When this route is popped (see [Navigator.pop]) if the result isn't specified or if it's null, this value will be used instead.
 
-This fallback is implemented by [didComplete]. This value is used if the argument to that method is null.
+无 setter
+当此路由被出栈（参阅 [Navigator.pop]）时，如果没有指定结果，或结果为 null，就会改用这个值。
+
+这个兜底行为是由 [didComplete] 实现的：当传给该方法的参数为 null 时，就会使用此值。
 
 ### hasActiveRouteBelow
-no setter
-Whether there is at least one active route underneath this route.
+
+无 setter
+此路由下方是否至少存在一个活跃路由。
 
 ### isActive
-no setter
-Whether this route is on the navigator.
 
-If the route is not only active, but also the current route (the top-most route), then [isCurrent] will also be true. If it is the first route (the bottom-most route), then [isFirst] will also be true.
+无 setter
+此路由是否处于 navigator 上。
 
-If a higher route is entirely opaque, then the route will be active but not rendered. It is even possible for the route to be active but for the stateful widgets within the route to not be instantiated. See [ModalRoute.maintainState].
+如果该路由不仅是活跃的，还是当前路由（最顶层路由），那么 [isCurrent] 也会为 true。如果它是第一个路由（最底层路由），那么 [isFirst] 也会为 true。
+
+如果上方有一个完全不透明的路由，那么此路由虽然处于活跃状态，但不会被渲染。甚至有可能出现路由处于活跃状态、但其内部的有状态组件尚未被实例化的情况，参阅 [ModalRoute.maintainState]。
 
 ### isCurrent
-no setter
-Whether this route is the top-most route on the navigator.
 
-If this is true, then [isActive] is also true.
+无 setter
+此路由是否是 navigator 上最顶层的路由。
+
+如果此项为 true，那么 [isActive] 也为 true。
 
 ### isFirst
-no setter
-Whether this route is the bottom-most active route on the navigator.
 
-If [isFirst] and [isCurrent] are both true then this is the only route on the navigator (and [isActive] will also be true).
+无 setter
+此路由是否是 navigator 上最底层的活跃路由。
+
+如果 [isFirst] 和 [isCurrent] 同时为 true，那么这就是 navigator 上唯一的路由（此时 [isActive] 也会为 true）。
 
 ### navigator
-no setter
-The navigator that the route is in, if any.
+
+无 setter
+此路由所在的 navigator（如果有的话）。
 
 ### overlayEntries
-no setter
-The overlay entries of this route.
 
-These are typically populated by [install]. The [Navigator] is in charge of adding them to and removing them from the [Overlay].
+无 setter
+此路由的 overlay 条目。
 
-There must be at least one entry in this list after [install] has been invoked.
+这些条目通常由 [install] 填充。[Navigator] 负责将它们添加到 [Overlay] 中，以及从中移除。
 
-The [Navigator] will take care of keeping the entries together if the route is moved in the history.
+[install] 被调用之后，此列表中必须至少有一个条目。
+
+如果该路由在历史记录中被移动，[Navigator] 会负责让这些条目保持在一起。
 
 ### popDisposition
-no setter
-Returns whether calling [Navigator.maybePop] when this [Route] is current ([isCurrent]) should do anything.
 
-[Navigator.maybePop] is usually used instead of [Navigator.pop] to handle the system back button, when it hasn't been disabled via [SystemNavigator.setFrameworkHandlesBack].
+无 setter
+返回当此 [Route] 是当前路由（[isCurrent]）时，调用 [Navigator.maybePop] 是否应该产生任何行为。
 
-By default, if a [Route] is the first route in the history (i.e., if [isFirst]), it reports that pops should be bubbled ([RoutePopDisposition.bubble]). This behavior prevents the user from popping the first route off the history and being stranded at a blank screen; instead, the larger scope is popped (e.g. the application quits, so that the user returns to the previous application).
+通常会用 [Navigator.maybePop] 而不是 [Navigator.pop] 来处理系统返回按钮——前提是它没有被 [SystemNavigator.setFrameworkHandlesBack] 禁用。
 
-In other cases, the default behavior is to accept the pop ([RoutePopDisposition.pop]).
+默认情况下，如果某个 [Route] 是历史记录中的第一个路由（即 [isFirst] 为 true），它会报告出栈应该被向上冒泡（[RoutePopDisposition.bubble]）。这种行为可以防止用户把第一个路由从历史记录中出栈后被困在一片空白屏幕上；取而代之的是，更大范围的作用域会被出栈（例如应用退出，让用户回到上一个应用）。
 
-The third possible value is [RoutePopDisposition.doNotPop], which causes the pop request to be ignored entirely.
+在其他情况下，默认行为是接受出栈（[RoutePopDisposition.pop]）。
 
-See also:
+第三种可能的值是 [RoutePopDisposition.doNotPop]，它会导致出栈请求被完全忽略。
 
-- [Form], which provides a [Form.canPop] boolean that is similar.
-- [PopScope], a widget that provides a way to intercept the back button.
-- [Page.canPop], a way for [Page] to affect this property.
+另请参阅：
+
+- [Form]，它提供了一个功能类似的 [Form.canPop] 布尔值。
+- [PopScope]，一个提供拦截返回按钮方式的组件。
+- [Page.canPop]，[Page] 影响此属性的一种方式。
 
 ### popped
-no setter
-A future that completes when this route is popped off the navigator.
 
-The future completes with the value given to [Navigator.pop], if any, or else the value of [currentResult]. See [didComplete] for more discussion on this topic.
+无 setter
+一个在此路由从 navigator 出栈时完成的 future。
+
+该 future 会以传给 [Navigator.pop] 的值（如果有的话）完成，否则以 [currentResult] 的值完成。关于这个话题的更多讨论请参阅 [didComplete]。
 
 ### requestFocus
-no setter
-When the route state is updated, request focus if the current route is at the top.
 
-If not provided in the constructor, [Navigator.requestFocus] is used instead.
+无 setter
+路由状态更新时，如果当前路由处于顶层，就请求获取焦点。
+
+如果未在构造函数中提供，则会改用 [Navigator.requestFocus]。
 
 ### restorationScopeId
-no setter
-The restoration scope ID to be used for the [RestorationScope] surrounding this route.
 
-The restoration scope ID is null if restoration is currently disabled for this route.
+无 setter
+用于此路由周围 [RestorationScope] 的恢复作用域 ID。
 
-If the restoration scope ID changes (e.g. because restoration is enabled or disabled) during the life of the route, the [ValueListenable] notifies its listeners. As an example, the ID changes to null while the route is transitioning off screen, which triggers a notification on this field. At that point, the route is considered as no longer present for restoration purposes and its state will not be restored.
+如果当前禁用了该路由的状态恢复，恢复作用域 ID 就为 null。
+
+如果恢复作用域 ID 在路由的生命周期内发生变化（例如因为恢复功能被启用或禁用），[ValueListenable] 会通知其监听者。举例来说，当路由正在过渡离开屏幕时，该 ID 会变为 null，从而触发此字段上的通知。此时，就状态恢复而言，该路由被视为已不再存在，其状态也不会被恢复。
 
 ### settings
-no setter
-The settings for this route.
 
-See [RouteSettings] for details.
+无 setter
+此路由的设置。
 
-The settings can change during the route's lifetime. If the settings change, the route's overlays will be marked dirty (see [changedInternalState]).
+详情请参阅 [RouteSettings]。
 
-If the route is created from a [Page] in the [Navigator.pages] list, then this will be a [Page] subclass, and it will be updated each time its corresponding [Page] in the [Navigator.pages] has changed. Once the [Route] is removed from the history, this value stops updating (and remains with its last value).
+设置可能会在路由的生命周期内发生变化。如果设置发生变化，路由的 overlay 会被标记为脏（参阅 [changedInternalState]）。
+
+如果该路由是从 [Navigator.pages] 列表中的某个 [Page] 创建的，那么此值就会是一个 [Page] 子类，并且每当 [Navigator.pages] 中对应的 [Page] 发生变化时，它都会随之更新。一旦该 [Route] 从历史记录中移除，此值就会停止更新（并保留其最后一次的值）。
 
 ### willHandlePopInternally
-no setter
-Whether calling [didPop] would return false.
+
+无 setter
+调用 [didPop] 是否会返回 false。
 
 ## 实例方法
 
@@ -137,17 +150,17 @@ Whether calling [didPop] would return false.
 void changedExternalState()
 ```
 
-Called whenever the [Navigator] has updated in some manner that might affect routes, to indicate that the route may wish to rebuild as well.
+每当 [Navigator] 以某种可能影响路由的方式更新时被调用，用以表明该路由也可能需要重建。
 
-This is called by the [Navigator] whenever the [NavigatorState]'s [State.widget] changes (as in [State.didUpdateWidget]), for example because the [MaterialApp] has been rebuilt. This ensures that routes that directly refer to the state of the widget that built the [MaterialApp] will be notified when that widget rebuilds, since it would otherwise be difficult to notify the routes that state they depend on may have changed.
+每当 [NavigatorState] 的 [State.widget] 发生变化时（如 [State.didUpdateWidget] 中那样），例如因为 [MaterialApp] 已被重建，[Navigator] 就会调用此方法。这确保了直接引用构建 [MaterialApp] 的那个组件状态的路由，会在该组件重建时得到通知——否则很难通知这些路由，让它们知道自己依赖的状态可能已经改变。
 
-It is also called whenever the [Navigator]'s dependencies change (as in [State.didChangeDependencies]). This allows routes to use the [Navigator]'s context ([NavigatorState.context]), for example in [ModalRoute.barrierColor], and update accordingly.
+每当 [Navigator] 的依赖发生变化时（如 [State.didChangeDependencies] 中那样），此方法也会被调用。这使得路由可以使用 [Navigator] 的 context（[NavigatorState.context]）——例如在 [ModalRoute.barrierColor] 中——并据此更新。
 
-The [ModalRoute] subclass overrides this to force the barrier overlay to rebuild.
+[ModalRoute] 子类重写了此方法，以强制重建遮罩层（barrier overlay）。
 
-See also:
+另请参阅：
 
-- [changedInternalState], the equivalent but for changes to the internal state of the route.
+- [changedInternalState]，与此方法作用相同，但针对的是路由内部状态的变化。
 
 ### changedInternalState
 
@@ -155,13 +168,13 @@ See also:
 void changedInternalState()
 ```
 
-Called whenever the internal state of the route has changed.
+每当路由的内部状态发生变化时被调用。
 
-This should be called whenever [willHandlePopInternally], [didPop], [ModalRoute.offstage], or other internal state of the route changes value. It is used by [ModalRoute], for example, to report the new information via its inherited widget to any children of the route.
+每当 [willHandlePopInternally]、[didPop]、[ModalRoute.offstage] 或路由的其他内部状态发生值变化时，都应该调用此方法。例如，[ModalRoute] 会用它通过其继承组件（InheritedWidget）把新信息报告给该路由的任何子组件。
 
-See also:
+另请参阅：
 
-- [changedExternalState], which is called when the [Navigator] has updated in some manner that might affect the routes.
+- [changedExternalState]，当 [Navigator] 以某种可能影响路由的方式更新时会调用此方法。
 
 ### didAdd
 
@@ -169,11 +182,11 @@ See also:
 void didAdd()
 ```
 
-Called after [install] when the route is added to the navigator.
+在 [install] 之后、路由被添加到 navigator 时调用。
 
-This method is called instead of [didPush] when the route immediately appears on screen without any push transition.
+当路由不带任何压入过渡直接出现在屏幕上时，会调用此方法而不是 [didPush]。
 
-The [didChangeNext] and [didChangePrevious] methods are typically called immediately after this method is called.
+[didChangeNext] 和 [didChangePrevious] 方法通常会在此方法被调用后立即被调用。
 
 ### didChangeNext
 
@@ -181,11 +194,11 @@ The [didChangeNext] and [didChangePrevious] methods are typically called immedia
 void didChangeNext(Route<dynamic>? nextRoute)
 ```
 
-This route's next route has changed to the given new route.
+此路由的下一个路由已变更为给定的新路由。
 
-This is called on a route whenever the next route changes for any reason, so long as it is in the history, including when a route is first added to a [Navigator] (e.g. by [Navigator.push]), except for cases when [didPopNext] would be called.
+只要该路由仍在历史记录中，每当下一个路由因任何原因发生变化时，包括路由首次被添加到 [Navigator]（例如通过 [Navigator.push]）时，都会在该路由上调用此方法，但会调用 [didPopNext] 的情况除外。
 
-The `nextRoute` argument will be null if there's no new next route (i.e. if [isCurrent] is true).
+如果没有新的下一个路由（即 [isCurrent] 为 true），`nextRoute` 参数将为 null。
 
 ### didChangePrevious
 
@@ -193,11 +206,11 @@ The `nextRoute` argument will be null if there's no new next route (i.e. if [isC
 void didChangePrevious(Route<dynamic>? previousRoute)
 ```
 
-This route's previous route has changed to the given new route.
+此路由的上一个路由已变更为给定的新路由。
 
-This is called on a route whenever the previous route changes for any reason, so long as it is in the history, except for immediately after the route itself has been pushed (in which case [didPush] or [didReplace] will be called instead).
+只要该路由仍在历史记录中，每当上一个路由因任何原因发生变化时，都会在该路由上调用此方法，但该路由自身刚被压入之后的情况除外（这种情况下会改为调用 [didPush] 或 [didReplace]）。
 
-The `previousRoute` argument will be null if there's no previous route (i.e. if [isFirst] is true).
+如果没有上一个路由（即 [isFirst] 为 true），`previousRoute` 参数将为 null。
 
 ### didComplete
 
@@ -205,13 +218,13 @@ The `previousRoute` argument will be null if there's no previous route (i.e. if 
 void didComplete(T? result)
 ```
 
-The route was popped or is otherwise being removed somewhat gracefully.
+该路由被出栈，或以某种较为平缓的方式被移除。
 
-This is called by [didPop] and in response to [NavigatorState.pushReplacement]. If [didPop] was not called, then the [NavigatorState.finalizeRoute] method must be called immediately, and no exit animation will run.
+此方法由 [didPop] 调用，也会在响应 [NavigatorState.pushReplacement] 时被调用。如果没有调用 [didPop]，就必须立即调用 [NavigatorState.finalizeRoute] 方法，并且不会运行任何退出动画。
 
-The [popped] future is completed by this method. The `result` argument specifies the value that this future is completed with, unless it is null, in which case [currentResult] is used instead.
+[popped] future 由此方法完成。`result` 参数指定该 future 要以什么值完成，除非它为 null，此时会改用 [currentResult]。
 
-This should be called before the pop animation, if any, takes place, though in some cases the animation may be driven by the user before the route is committed to being popped; this can in particular happen with the iOS-style back gesture. See [NavigatorState.didStartUserGesture].
+此方法应该在出栈动画（如果有的话）发生之前被调用，不过在某些情况下，动画可能会在路由被确定要出栈之前就由用户驱动——这种情况在 iOS 风格的返回手势中尤其可能发生。参阅 [NavigatorState.didStartUserGesture]。
 
 ### didPop
 
@@ -219,13 +232,13 @@ This should be called before the pop animation, if any, takes place, though in s
 bool didPop(T? result)
 ```
 
-A request was made to pop this route. If the route can handle it internally (e.g. because it has its own stack of internal state) then return false, otherwise return true (by returning the value of calling `super.didPop`). Returning false will prevent the default behavior of [NavigatorState.pop].
+收到了一个出栈该路由的请求。如果该路由能够在内部处理这个请求（例如因为它拥有自己的内部状态栈），就返回 false；否则返回 true（通过返回调用 `super.didPop` 的值）。返回 false 会阻止 [NavigatorState.pop] 的默认行为。
 
-When this function returns true, the navigator removes this route from the history but does not yet call [dispose]. Instead, it is the route's responsibility to call [NavigatorState.finalizeRoute], which will in turn call [dispose] on the route. This sequence lets the route perform an exit animation (or some other visual effect) after being popped but prior to being disposed.
+当此函数返回 true 时，navigator 会把该路由从历史记录中移除，但尚不会调用 [dispose]。相反，调用 [NavigatorState.finalizeRoute] 是该路由自身的职责，[NavigatorState.finalizeRoute] 会转而在该路由上调用 [dispose]。这个顺序让路由可以在出栈之后、被销毁之前执行退出动画（或其他某种视觉效果）。
 
-This method should call [didComplete] to resolve the [popped] future (and this is all that the default implementation does); routes should not wait for their exit animation to complete before doing so.
+此方法应该调用 [didComplete] 来解决 [popped] future（默认实现也仅做了这件事）；路由不应该在此之前等待其退出动画完成。
 
-See [popped], [didComplete], and [currentResult] for a discussion of the `result` argument.
+关于 `result` 参数的讨论，请参阅 [popped]、[didComplete] 和 [currentResult]。
 
 ### didPopNext
 
@@ -233,9 +246,9 @@ See [popped], [didComplete], and [currentResult] for a discussion of the `result
 void didPopNext(Route<dynamic> nextRoute)
 ```
 
-The given route, which was above this one, has been popped off the navigator.
+位于此路由上方的给定路由已从 navigator 出栈。
 
-This route is now the current route ([isCurrent] is now true), and there is no next route.
+此路由现在成为当前路由（[isCurrent] 现在为 true），并且不存在下一个路由。
 
 ### didPush
 
@@ -243,13 +256,13 @@ This route is now the current route ([isCurrent] is now true), and there is no n
 TickerFuture didPush()
 ```
 
-Called after [install] when the route is pushed onto the navigator.
+在 [install] 之后、路由被压入 navigator 时调用。
 
-The returned value resolves when the push transition is complete.
+返回值会在压入过渡完成时被 resolve。
 
-The [didAdd] method will be called instead of [didPush] when the route immediately appears on screen without any push transition.
+当路由不带任何压入过渡直接出现在屏幕上时，会调用 [didAdd] 方法而不是 [didPush]。
 
-The [didChangeNext] and [didChangePrevious] methods are typically called immediately after this method is called.
+[didChangeNext] 和 [didChangePrevious] 方法通常会在此方法被调用后立即被调用。
 
 ### didReplace
 
@@ -257,9 +270,9 @@ The [didChangeNext] and [didChangePrevious] methods are typically called immedia
 void didReplace(Route<dynamic>? oldRoute)
 ```
 
-Called after [install] when the route replaced another in the navigator.
+在 [install] 之后、路由在 navigator 中替换了另一个路由时调用。
 
-The [didChangeNext] and [didChangePrevious] methods are typically called immediately after this method is called.
+[didChangeNext] 和 [didChangePrevious] 方法通常会在此方法被调用后立即被调用。
 
 ### dispose
 
@@ -267,13 +280,13 @@ The [didChangeNext] and [didChangePrevious] methods are typically called immedia
 void dispose()
 ```
 
-Discards any resources used by the object.
+释放该对象使用的所有资源。
 
-This method should not remove its [overlayEntries] from the [Overlay]. The object's owner is in charge of doing that.
+此方法不应该把它的 [overlayEntries] 从 [Overlay] 中移除，这是该对象所有者的职责。
 
-After this is called, the object is not in a usable state and should be discarded.
+调用此方法之后，该对象就不再处于可用状态，应当被丢弃。
 
-This method should only be called by the object's owner; typically the [Navigator] owns a route and so will call this method when the route is removed, after which the route is no longer referenced by the navigator.
+此方法只应由该对象的所有者调用；通常 [Navigator] 拥有某个路由，因此会在该路由被移除时调用此方法，之后该路由就不再被 navigator 引用。
 
 ### install
 
@@ -281,9 +294,9 @@ This method should only be called by the object's owner; typically the [Navigato
 void install()
 ```
 
-Called when the route is inserted into the navigator.
+在路由被插入 navigator 时调用。
 
-Uses this to populate [overlayEntries]. There must be at least one entry in this list after [install] has been invoked. The [Navigator] will be in charge to add them to the [Overlay] or remove them from it by calling [OverlayEntry.remove].
+用此方法填充 [overlayEntries]。[install] 被调用之后，此列表中必须至少有一个条目。[Navigator] 会负责把它们添加到 [Overlay] 中，或者通过调用 [OverlayEntry.remove] 将它们移除。
 
 ### onPopInvoked
 
@@ -291,9 +304,9 @@ Uses this to populate [overlayEntries]. There must be at least one entry in this
 void onPopInvoked(bool didPop)
 ```
 
-Called after a route pop was handled.
+在路由的出栈操作被处理之后调用。
 
-Even when the pop is canceled, for example by a [PopScope] widget, this will still be called. The `didPop` parameter indicates whether or not the back navigation actually happened successfully.
+即使出栈被取消（例如被某个 [PopScope] 组件取消），此方法仍然会被调用。`didPop` 参数表明返回导航是否真正成功发生。
 
 ### onPopInvokedWithResult
 
@@ -302,9 +315,9 @@ void onPopInvokedWithResult(bool didPop, T? result)
 ```
 
 {@template flutter.widgets.navigator.onPopInvokedWithResult}
-Called after a route pop was handled.
+在路由的出栈操作被处理之后调用。
 
-Even when the pop is canceled, for example by a [PopScope] widget, this will still be called. The `didPop` parameter indicates whether or not the back navigation actually happened successfully.
+即使出栈被取消（例如被某个 [PopScope] 组件取消），此方法仍然会被调用。`didPop` 参数表明返回导航是否真正成功发生。
 {@endtemplate}
 
 ### willPop
@@ -313,18 +326,17 @@ Even when the pop is canceled, for example by a [PopScope] widget, this will sti
 Future<RoutePopDisposition> willPop()
 ```
 
-Returns whether calling [Navigator.maybePop] when this [Route] is current ([isCurrent]) should do anything.
+返回当此 [Route] 是当前路由（[isCurrent]）时，调用 [Navigator.maybePop] 是否应该产生任何行为。
 
-[Navigator.maybePop] is usually used instead of [Navigator.pop] to handle the system back button.
+通常会用 [Navigator.maybePop] 而不是 [Navigator.pop] 来处理系统返回按钮。
 
-By default, if a [Route] is the first route in the history (i.e., if [isFirst]), it reports that pops should be bubbled ([RoutePopDisposition.bubble]). This behavior prevents the user from popping the first route off the history and being stranded at a blank screen; instead, the larger scope is popped (e.g. the application quits, so that the user returns to the previous application).
+默认情况下，如果某个 [Route] 是历史记录中的第一个路由（即 [isFirst] 为 true），它会报告出栈应该被向上冒泡（[RoutePopDisposition.bubble]）。这种行为可以防止用户把第一个路由从历史记录中出栈后被困在一片空白屏幕上；取而代之的是，更大范围的作用域会被出栈（例如应用退出，让用户回到上一个应用）。
 
-In other cases, the default behavior is to accept the pop ([RoutePopDisposition.pop]).
+在其他情况下，默认行为是接受出栈（[RoutePopDisposition.pop]）。
 
-The third possible value is [RoutePopDisposition.doNotPop], which causes the pop request to be ignored entirely.
+第三种可能的值是 [RoutePopDisposition.doNotPop]，它会导致出栈请求被完全忽略。
 
-See also:
+另请参阅：
 
-- [Form], which provides a [Form.onWillPop] callback that uses this mechanism.
-- [WillPopScope], another widget that provides a way to intercept the back button.
-
+- [Form]，它提供了一个使用此机制的 [Form.onWillPop] 回调。
+- [WillPopScope]，另一个提供拦截返回按钮方式的组件。

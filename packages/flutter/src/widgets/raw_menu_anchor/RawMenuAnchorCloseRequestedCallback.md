@@ -8,7 +8,6 @@ typedef RawMenuAnchorCloseRequestedCallback =
     void Function(VoidCallback hideOverlay)
 ```
 
-Signature for the callback used by [RawMenuAnchor.onCloseRequested] to intercept requests to close a menu.
+[RawMenuAnchor.onCloseRequested] 所使用的回调签名，用于拦截关闭菜单的请求。
 
-See [RawMenuAnchor.onCloseRequested] for more information.
-
+更多信息参见 [RawMenuAnchor.onCloseRequested]。

@@ -8,13 +8,12 @@ typedef LocaleListResolutionCallback =
     Locale? Function(List<Locale>? locales, Iterable<Locale> supportedLocales)
 ```
 
-The signature of [WidgetsApp.localeListResolutionCallback].
+[WidgetsApp.localeListResolutionCallback] 的函数签名。
 
-A [LocaleListResolutionCallback] is responsible for computing the locale of the app's [Localizations] object when the app starts and when user changes the list of locales for the device.
+[LocaleListResolutionCallback] 负责在应用启动时，以及用户更改设备的语言区域列表时，计算应用 [Localizations] 对象的语言区域。
 
-The [locales] list is the device's preferred locales when the app started, or the device's preferred locales the user selected after the app was started. This list is in order of preference. If this list is null or empty, then Flutter has not yet received the locale information from the platform. The [supportedLocales] parameter is just the value of [WidgetsApp.supportedLocales].
+[locales] 列表是应用启动时设备的首选语言区域列表，或应用启动后用户选择的设备首选语言区域列表。该列表按优先级排序。如果该列表为 null 或为空，则说明 Flutter 尚未从平台接收到语言区域信息。[supportedLocales] 参数就是 [WidgetsApp.supportedLocales] 的值。
 
-See also:
+另请参阅：
 
-- [LocaleResolutionCallback], which takes only one default locale (instead of a list) and is attempted only after this callback fails or is null. [LocaleListResolutionCallback] is recommended over [LocaleResolutionCallback].
-
+- [LocaleResolutionCallback]，只接受一个默认语言区域（而非列表），且只有在本回调失败或为 null 时才会被尝试。相比 [LocaleResolutionCallback]，更推荐使用 [LocaleListResolutionCallback]。

@@ -3,11 +3,11 @@ title: ExtendSelectionToDocumentBoundaryIntent
 slug: ExtendSelectionToDocumentBoundaryIntent-class
 ---
 
-Extends, or moves the current selection from the current [TextSelection.extent] position to the start or the end of the document.
+将当前选区从当前 [TextSelection.extent] 位置扩展（或移动）到文档的开头或结尾处。
 
-See also:
+另请参阅：
 
-[ExtendSelectionToDocumentBoundaryIntent], which is similar but always increases the size of the selection.
+[ExtendSelectionToDocumentBoundaryIntent]，与此类似，但总是会增大选区。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ const ExtendSelectionToDocumentBoundaryIntent({
 })
 ```
 
-Creates an [ExtendSelectionToDocumentBoundaryIntent].
-
+创建一个 [ExtendSelectionToDocumentBoundaryIntent]。

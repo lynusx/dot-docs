@@ -3,9 +3,9 @@ title: DebugCreator
 slug: DebugCreator-class
 ---
 
-A wrapper class for the [Element] that is the creator of a [RenderObject].
+对创建了某个 [RenderObject] 的 [Element] 进行包装的类。
 
-Setting a [DebugCreator] as [RenderObject.debugCreator] will lead to better error messages.
+将 [DebugCreator] 设置为 [RenderObject.debugCreator] 可以获得更好的错误信息。
 
 ## 构造函数
 
@@ -15,10 +15,10 @@ Setting a [DebugCreator] as [RenderObject.debugCreator] will lead to better erro
 DebugCreator(Element element)
 ```
 
-Create a [DebugCreator] instance with input [Element].
+使用传入的 [Element] 创建一个 [DebugCreator] 实例。
 
 ## 实例属性
 
 ### element
-The creator of the [RenderObject].
 
+[RenderObject] 的创建者。

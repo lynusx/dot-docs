@@ -8,7 +8,6 @@ typedef StatefulWidgetBuilder =
     Widget Function(BuildContext context, StateSetter setState)
 ```
 
-Signature for the builder callback used by [StatefulBuilder].
+[StatefulBuilder] 所使用的构建器回调签名。
 
-Call `setState` to schedule the [StatefulBuilder] to rebuild.
-
+调用 `setState` 可安排 [StatefulBuilder] 重建。

@@ -14,9 +14,8 @@ typedef DelegatedTransitionBuilder =
     )
 ```
 
-Signature for a builder used to control a page's exit transition.
+用于控制页面退出过渡效果的 builder 签名。
 
-When a new route enters the stack, the `animation` argument is typically used to control the enter and exit transition of the topmost route. The exit transition of the route just below the new route is controlled with the `secondaryAnimation`, which also controls the transition of the old route when the topmost route is popped off the stack.
+当一个新路由进入路由栈时，`animation` 参数通常用于控制最顶层路由的进入与退出过渡效果。紧邻新路由下方那个路由的退出过渡效果，则由 `secondaryAnimation` 控制；当最顶层路由从路由栈中弹出时，`secondaryAnimation` 同样控制旧路由的过渡效果。
 
-Typically used as the argument for [ModalRoute.delegatedTransition].
-
+通常作为 [ModalRoute.delegatedTransition] 的参数使用。

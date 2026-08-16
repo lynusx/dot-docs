@@ -3,18 +3,18 @@ title: TextSelectionGestureDetectorBuilder
 slug: TextSelectionGestureDetectorBuilder-class
 ---
 
-Builds a [TextSelectionGestureDetector] to wrap an [EditableText].
+构建用于包裹 [EditableText] 的 [TextSelectionGestureDetector]。
 
-The class implements sensible defaults for many user interactions with an [EditableText] (see the documentation of the various gesture handler methods, e.g. [onTapDown], [onForcePressStart], etc.). Subclasses of [TextSelectionGestureDetectorBuilder] can change the behavior performed in responds to these gesture events by overriding the corresponding handler methods of this class.
+该类为与 [EditableText] 的许多用户交互实现了合理的默认行为（详见各个手势处理方法的文档，例如 [onTapDown]、[onForcePressStart] 等）。[TextSelectionGestureDetectorBuilder] 的子类可以通过重写该类相应的处理方法来更改响应这些手势事件时执行的行为。
 
-The resulting [TextSelectionGestureDetector] to wrap an [EditableText] is obtained by calling [buildGestureDetector].
+调用 [buildGestureDetector] 即可获得用于包裹 [EditableText] 的最终 [TextSelectionGestureDetector]。
 
-A [TextSelectionGestureDetectorBuilder] must be provided a [TextSelectionGestureDetectorBuilderDelegate], from which information about the [EditableText] may be obtained. Typically, the [State] of the widget that builds the [EditableText] implements this interface, and then passes itself as the [delegate].
+必须为 [TextSelectionGestureDetectorBuilder] 提供一个 [TextSelectionGestureDetectorBuilderDelegate]，从中可以获取关于 [EditableText] 的信息。通常由构建该 [EditableText] 的组件的 [State] 实现该接口，然后将自身作为 [delegate] 传入。
 
-See also:
+另请参阅：
 
-- [TextField], which uses a subclass to implement the Material-specific gesture logic of an [EditableText].
-- [CupertinoTextField], which uses a subclass to implement the Cupertino-specific gesture logic of an [EditableText].
+- [TextField]，使用一个子类实现 [EditableText] 特定于 Material 的手势逻辑。
+- [CupertinoTextField]，使用一个子类实现 [EditableText] 特定于 Cupertino 的手势逻辑。
 
 ## 构造函数
 
@@ -26,42 +26,48 @@ TextSelectionGestureDetectorBuilder({
 })
 ```
 
-Creates a [TextSelectionGestureDetectorBuilder].
+创建一个 [TextSelectionGestureDetectorBuilder]。
 
 ## 实例属性
 
 ### delegate
-The delegate for this [TextSelectionGestureDetectorBuilder].
 
-The delegate provides the builder with information about what actions can currently be performed on the text field. Based on this, the builder adds the correct gesture handlers to the gesture detector.
+该 [TextSelectionGestureDetectorBuilder] 的委托。
 
-Typically implemented by a [State] of a widget that builds an [EditableText].
+该委托为构建器提供有关文本框当前可执行哪些操作的信息。构建器据此为手势检测器添加正确的手势处理程序。
+
+通常由构建 [EditableText] 的组件的 [State] 实现。
 
 ### editableText
-no setter
-The [State] of the [EditableText] for which the builder will provide a [TextSelectionGestureDetector].
+
+无 setter
+构建器将为其提供 [TextSelectionGestureDetector] 的 [EditableText] 的 [State]。
 
 ### onUserTapAlwaysCalled
-no setter
-Whether the provided [onUserTap] callback should be dispatched on every tap or only non-consecutive taps.
 
-Defaults to false.
+无 setter
+所提供的 [onUserTap] 回调应在每次点按时都被派发，还是只在非连续点按时被派发。
+
+默认值为 false。
 
 ### renderEditable
-no setter
-The [RenderObject] of the [EditableText] for which the builder will provide a [TextSelectionGestureDetector].
+
+无 setter
+构建器将为其提供 [TextSelectionGestureDetector] 的 [EditableText] 的 [RenderObject]。
 
 ### shouldShowSelectionHandles
-no setter
-Whether to show the selection handles.
 
-It is based on the signal source when [onTapDown], [onSecondaryTapDown], [onDragSelectionStart], is called. This getter will return true if the current [onTapDown], [onSecondaryTapDown], or [onDragSelectionStart] event is triggered by a touch or a stylus.
+无 setter
+是否显示选择控制柄。
+
+该值基于调用 [onTapDown]、[onSecondaryTapDown]、[onDragSelectionStart] 时的信号来源。如果当前的 [onTapDown]、[onSecondaryTapDown] 或 [onDragSelectionStart] 事件是由触摸或触控笔触发的，该 getter 将返回 true。
 
 ### shouldShowSelectionToolbar
-no setter
-Whether to show the selection toolbar.
 
-It is based on the signal source when [onTapDown], [onSecondaryTapDown], [onDragSelectionStart], or [onForcePressStart] is called. This getter will return true if the current [onTapDown], or [onDragSelectionStart] event is triggered by a touch or a stylus. It will always return true for the current [onSecondaryTapDown] or [onForcePressStart] event.
+无 setter
+是否显示选择工具栏。
+
+该值基于调用 [onTapDown]、[onSecondaryTapDown]、[onDragSelectionStart] 或 [onForcePressStart] 时的信号来源。如果当前的 [onTapDown] 或 [onDragSelectionStart] 事件是由触摸或触控笔触发的，该 getter 将返回 true。对于当前的 [onSecondaryTapDown] 或 [onForcePressStart] 事件，它将始终返回 true。
 
 ## 实例方法
 
@@ -75,9 +81,9 @@ Widget buildGestureDetector({
 })
 ```
 
-Returns a [TextSelectionGestureDetector] configured with the handlers provided by this builder.
+返回一个配置了该构建器所提供处理程序的 [TextSelectionGestureDetector]。
 
-The [child] or its subtree should contain an [EditableText] whose key is the [GlobalKey] provided by the [delegate]'s [TextSelectionGestureDetectorBuilderDelegate.editableTextKey].
+[child] 或其子树中应包含一个 [EditableText]，其 key 为 [delegate] 的 [TextSelectionGestureDetectorBuilderDelegate.editableTextKey] 所提供的 [GlobalKey]。
 
 ### onDoubleTapDown
 
@@ -85,13 +91,13 @@ The [child] or its subtree should contain an [EditableText] whose key is the [Gl
 void onDoubleTapDown(TapDragDownDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onDoubleTapDown].
+[TextSelectionGestureDetector.onDoubleTapDown] 的处理程序。
 
-By default, it selects a word through [RenderEditable.selectWord] if selectionEnabled and shows toolbar if necessary.
+默认情况下，如果 selectionEnabled 为真，则通过 [RenderEditable.selectWord] 选中一个单词，并在必要时显示工具栏。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onDoubleTapDown], which triggers this callback.
+- [TextSelectionGestureDetector.onDoubleTapDown]，触发该回调。
 
 ### onDragSelectionEnd
 
@@ -99,13 +105,13 @@ See also:
 void onDragSelectionEnd(TapDragEndDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onDragSelectionEnd].
+[TextSelectionGestureDetector.onDragSelectionEnd] 的处理程序。
 
-By default, it cleans up the state used for handling certain built-in behaviors.
+默认情况下，它会清理用于处理某些内置行为的状态。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onDragSelectionEnd], which triggers this callback.
+- [TextSelectionGestureDetector.onDragSelectionEnd]，触发该回调。
 
 ### onDragSelectionStart
 
@@ -113,13 +119,13 @@ See also:
 void onDragSelectionStart(TapDragStartDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onDragSelectionStart].
+[TextSelectionGestureDetector.onDragSelectionStart] 的处理程序。
 
-By default, it selects a text position specified in [details].
+默认情况下，它会选中 [details] 中指定的文本位置。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onDragSelectionStart], which triggers this callback.
+- [TextSelectionGestureDetector.onDragSelectionStart]，触发该回调。
 
 ### onDragSelectionUpdate
 
@@ -127,13 +133,13 @@ See also:
 void onDragSelectionUpdate(TapDragUpdateDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onDragSelectionUpdate].
+[TextSelectionGestureDetector.onDragSelectionUpdate] 的处理程序。
 
-By default, it updates the selection location specified in the provided details objects.
+默认情况下，它会更新提供的 details 对象中指定的选区位置。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onDragSelectionUpdate], which triggers this callback./lib/src/material/text_field.dart
+- [TextSelectionGestureDetector.onDragSelectionUpdate]，触发该回调。/lib/src/material/text_field.dart
 
 ### onForcePressEnd
 
@@ -141,15 +147,15 @@ See also:
 void onForcePressEnd(ForcePressDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onForcePressEnd].
+[TextSelectionGestureDetector.onForcePressEnd] 的处理程序。
 
-By default, it selects words in the range specified in [details] and shows toolbar if it is necessary.
+默认情况下，它会选中 [details] 中指定范围内的单词，并在必要时显示工具栏。
 
-This callback is only applicable when force press is enabled.
+该回调仅在启用了强按压时适用。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onForcePressEnd], which triggers this callback.
+- [TextSelectionGestureDetector.onForcePressEnd]，触发该回调。
 
 ### onForcePressStart
 
@@ -157,15 +163,15 @@ See also:
 void onForcePressStart(ForcePressDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onForcePressStart].
+[TextSelectionGestureDetector.onForcePressStart] 的处理程序。
 
-By default, it selects the word at the position of the force press, if selection is enabled.
+默认情况下，如果启用了选择功能，它会选中强按压位置处的单词。
 
-This callback is only applicable when force press is enabled.
+该回调仅在启用了强按压时适用。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onForcePressStart], which triggers this callback.
+- [TextSelectionGestureDetector.onForcePressStart]，触发该回调。
 
 ### onSecondaryTap
 
@@ -173,9 +179,9 @@ See also:
 void onSecondaryTap()
 ```
 
-Handler for [TextSelectionGestureDetector.onSecondaryTap].
+[TextSelectionGestureDetector.onSecondaryTap] 的处理程序。
 
-By default, selects the word if possible and shows the toolbar.
+默认情况下，若可能则选中单词并显示工具栏。
 
 ### onSecondaryTapDown
 
@@ -183,12 +189,12 @@ By default, selects the word if possible and shows the toolbar.
 void onSecondaryTapDown(TapDownDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onSecondaryTapDown].
+[TextSelectionGestureDetector.onSecondaryTapDown] 的处理程序。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onSecondaryTapDown], which triggers this callback.
-- [onSecondaryTap], which is typically called after this.
+- [TextSelectionGestureDetector.onSecondaryTapDown]，触发该回调。
+- [onSecondaryTap]，通常在此回调之后调用。
 
 ### onSingleLongTapCancel
 
@@ -196,13 +202,13 @@ See also:
 void onSingleLongTapCancel()
 ```
 
-Handler for [TextSelectionGestureDetector.onSingleLongTapCancel].
+[TextSelectionGestureDetector.onSingleLongTapCancel] 的处理程序。
 
-By default, it hides the magnifier and the floating cursor if necessary.
+默认情况下，它会在必要时隐藏放大镜和浮动光标。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onSingleLongTapCancel], which triggers this callback.
+- [TextSelectionGestureDetector.onSingleLongTapCancel]，触发该回调。
 
 ### onSingleLongTapEnd
 
@@ -210,13 +216,13 @@ See also:
 void onSingleLongTapEnd(LongPressEndDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onSingleLongTapEnd].
+[TextSelectionGestureDetector.onSingleLongTapEnd] 的处理程序。
 
-By default, it shows toolbar if necessary.
+默认情况下，它会在必要时显示工具栏。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onSingleLongTapEnd], which triggers this callback.
+- [TextSelectionGestureDetector.onSingleLongTapEnd]，触发该回调。
 
 ### onSingleLongTapMoveUpdate
 
@@ -224,13 +230,13 @@ See also:
 void onSingleLongTapMoveUpdate(LongPressMoveUpdateDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onSingleLongTapMoveUpdate].
+[TextSelectionGestureDetector.onSingleLongTapMoveUpdate] 的处理程序。
 
-By default, it updates the selection location specified in [details] if selection is enabled.
+默认情况下，如果启用了选择功能，它会更新 [details] 中指定的选区位置。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onSingleLongTapMoveUpdate], which triggers this callback.
+- [TextSelectionGestureDetector.onSingleLongTapMoveUpdate]，触发该回调。
 
 ### onSingleLongTapStart
 
@@ -238,13 +244,13 @@ See also:
 void onSingleLongTapStart(LongPressStartDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onSingleLongTapStart].
+[TextSelectionGestureDetector.onSingleLongTapStart] 的处理程序。
 
-By default, it selects text position specified in [details] if selection is enabled.
+默认情况下，如果启用了选择功能，它会选中 [details] 中指定的文本位置。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onSingleLongTapStart], which triggers this callback.
+- [TextSelectionGestureDetector.onSingleLongTapStart]，触发该回调。
 
 ### onSingleTapCancel
 
@@ -252,13 +258,13 @@ See also:
 void onSingleTapCancel()
 ```
 
-Handler for [TextSelectionGestureDetector.onSingleTapCancel].
+[TextSelectionGestureDetector.onSingleTapCancel] 的处理程序。
 
-By default, it serves as placeholder to enable subclass override.
+默认情况下，它仅作为占位符，以便子类重写。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onSingleTapCancel], which triggers this callback.
+- [TextSelectionGestureDetector.onSingleTapCancel]，触发该回调。
 
 ### onSingleTapUp
 
@@ -266,13 +272,13 @@ See also:
 void onSingleTapUp(TapDragUpDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onSingleTapUp].
+[TextSelectionGestureDetector.onSingleTapUp] 的处理程序。
 
-By default, it selects word edge if selection is enabled.
+默认情况下，如果启用了选择功能，它会选中单词边界。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onSingleTapUp], which triggers this callback.
+- [TextSelectionGestureDetector.onSingleTapUp]，触发该回调。
 
 ### onTapDown
 
@@ -280,13 +286,13 @@ See also:
 void onTapDown(TapDragDownDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onTapDown].
+[TextSelectionGestureDetector.onTapDown] 的处理程序。
 
-By default, it forwards the tap to [RenderEditable.handleTapDown] and sets [shouldShowSelectionToolbar] to true if the tap was initiated by a finger or stylus.
+默认情况下，它会将点按转发给 [RenderEditable.handleTapDown]，并在该次点按是由手指或触控笔发起时，将 [shouldShowSelectionToolbar] 设为 true。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onTapDown], which triggers this callback.
+- [TextSelectionGestureDetector.onTapDown]，触发该回调。
 
 ### onTapTrackReset
 
@@ -294,11 +300,11 @@ See also:
 void onTapTrackReset()
 ```
 
-Handler for [TextSelectionGestureDetector.onTapTrackReset].
+[TextSelectionGestureDetector.onTapTrackReset] 的处理程序。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onTapTrackReset], which triggers this callback.
+- [TextSelectionGestureDetector.onTapTrackReset]，触发该回调。
 
 ### onTapTrackStart
 
@@ -306,11 +312,11 @@ See also:
 void onTapTrackStart()
 ```
 
-Handler for [TextSelectionGestureDetector.onTapTrackStart].
+[TextSelectionGestureDetector.onTapTrackStart] 的处理程序。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onTapTrackStart], which triggers this callback.
+- [TextSelectionGestureDetector.onTapTrackStart]，触发该回调。
 
 ### onTripleTapDown
 
@@ -318,13 +324,13 @@ See also:
 void onTripleTapDown(TapDragDownDetails details)
 ```
 
-Handler for [TextSelectionGestureDetector.onTripleTapDown].
+[TextSelectionGestureDetector.onTripleTapDown] 的处理程序。
 
-By default, it selects a paragraph if [TextSelectionGestureDetectorBuilderDelegate.selectionEnabled] is true and shows the toolbar if necessary.
+默认情况下，如果 [TextSelectionGestureDetectorBuilderDelegate.selectionEnabled] 为真，它会选中一个段落，并在必要时显示工具栏。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onTripleTapDown], which triggers this callback.
+- [TextSelectionGestureDetector.onTripleTapDown]，触发该回调。
 
 ### onUserTap
 
@@ -332,12 +338,11 @@ See also:
 void onUserTap()
 ```
 
-Handler for [TextSelectionGestureDetector.onUserTap].
+[TextSelectionGestureDetector.onUserTap] 的处理程序。
 
-By default, it serves as placeholder to enable subclass override.
+默认情况下，它仅作为占位符，以便子类重写。
 
-See also:
+另请参阅：
 
-- [TextSelectionGestureDetector.onUserTap], which triggers this callback.
-- [TextSelectionGestureDetector.onUserTapAlwaysCalled], which controls whether this callback is called only on the first tap in a series of taps.
-
+- [TextSelectionGestureDetector.onUserTap]，触发该回调。
+- [TextSelectionGestureDetector.onUserTapAlwaysCalled]，控制该回调是否仅在一系列点按中的第一次点按时调用。

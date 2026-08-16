@@ -3,14 +3,14 @@ title: AnimatedDefaultTextStyle
 slug: AnimatedDefaultTextStyle-class
 ---
 
-Animated version of [DefaultTextStyle] which automatically transitions the default text style (the text style to apply to descendant [Text] widgets without explicit style) over a given duration whenever the given style changes.
+[DefaultTextStyle] 的动画版本，只要给定的样式发生变化，就会在给定的时长内自动过渡默认文本样式（即应用于没有显式样式的后代 [Text] 组件的文本样式）。
 
-The [textAlign], [softWrap], [overflow], [maxLines], [textWidthBasis] and [textHeightBehavior] properties are not animated and take effect immediately when changed.
+[textAlign]、[softWrap]、[overflow]、[maxLines]、[textWidthBasis] 和 [textHeightBehavior] 属性不会执行动画，变化时会立即生效。
 
-Here's an illustration of what using this widget looks like, using a [curve] of [Curves.elasticInOut].
+下面是使用此组件效果的示意，使用了 [Curves.elasticInOut] 作为 [curve]。
 {@animation 250 266 https://flutter.github.io/assets-for-api-docs/assets/widgets/animated_default_text_style.mp4}
 
-For the animation, you can choose a [curve] as well as a [duration] and the widget will automatically animate to the new default text style. If you require more control over the animation (e.g. if you want to stop it mid-animation), consider using a [DefaultTextStyleTransition] instead, which takes a provided [Animation] as argument. While that allows you to fine-tune the animation, it also requires more development overhead as you have to manually manage the lifecycle of the underlying [AnimationController].
+对于动画效果，你可以选择一个 [curve] 以及一个 [duration]，组件会自动动画过渡到新的默认文本样式。如果你需要对动画有更多控制（例如想在动画中途停止它），可以考虑改用 [DefaultTextStyleTransition]，它接受一个提供好的 [Animation] 作为参数。虽然这样可以精细调整动画，但也需要更多的开发成本，因为你必须手动管理底层 [AnimationController] 的生命周期。
 
 ## 构造函数
 
@@ -33,49 +33,56 @@ const AnimatedDefaultTextStyle({
 })
 ```
 
-Creates a widget that animates the default text style implicitly.
+创建一个以隐式方式对默认文本样式执行动画的组件。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+树中此组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### maxLines
-An optional maximum number of lines for the text to span, wrapping if necessary.
 
-This property takes effect immediately when changed, it is not animated.
+文本可跨越的可选最大行数，必要时会换行。
 
-See [DefaultTextStyle.maxLines] for more details.
+此属性变化时会立即生效，不会执行动画。
+
+更多细节见 [DefaultTextStyle.maxLines]。
 
 ### overflow
-How visual overflow should be handled.
 
-This property takes effect immediately when changed, it is not animated.
+应如何处理视觉溢出。
+
+此属性变化时会立即生效，不会执行动画。
 
 ### softWrap
-Whether the text should break at soft line breaks.
 
-This property takes effect immediately when changed, it is not animated.
+文本是否应在软换行处断行。
 
-See [DefaultTextStyle.softWrap] for more details.
+此属性变化时会立即生效，不会执行动画。
+
+更多细节见 [DefaultTextStyle.softWrap]。
 
 ### style
-The target text style.
 
-When this property is changed, the style will be animated over [duration] time.
+目标文本样式。
+
+此属性变化时，样式会在 [duration] 时间内执行动画过渡。
 
 ### textAlign
-How the text should be aligned horizontally.
 
-This property takes effect immediately when changed, it is not animated.
+文本应如何水平对齐。
+
+此属性变化时会立即生效，不会执行动画。
 
 ### textHeightBehavior
+
 {@macro dart.ui.textHeightBehavior}
 
 ### textWidthBasis
-The strategy to use when calculating the width of the Text.
 
-See [TextWidthBasis] for possible values and their implications.
+计算 Text 宽度时使用的策略。
 
+可能的取值及其含义见 [TextWidthBasis]。

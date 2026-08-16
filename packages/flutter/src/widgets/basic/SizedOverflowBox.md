@@ -3,14 +3,14 @@ title: SizedOverflowBox
 slug: SizedOverflowBox-class
 ---
 
-A widget that is a specific size but passes its original constraints through to its child, which may then overflow.
+一个尺寸固定，但会将原始约束原样传递给子组件的组件，子组件因此可能会溢出。
 
-See also:
+另请参阅：
 
-- [OverflowBox], A widget that imposes different constraints on its child than it gets from its parent, possibly allowing the child to overflow the parent.
-- [ConstrainedBox], a widget that imposes additional constraints on its child.
-- [UnconstrainedBox], a container that tries to let its child draw without constraints.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [OverflowBox]，一个对子组件施加与父组件传下来的约束不同的组件，可能允许子组件溢出父组件。
+- [ConstrainedBox]，一个对子组件施加额外约束的组件。
+- [UnconstrainedBox]，一个尝试让子组件不受约束进行绘制的容器。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -25,22 +25,23 @@ const SizedOverflowBox({
 })
 ```
 
-Creates a widget of a given size that lets its child overflow.
+创建一个具有给定尺寸、且允许子组件溢出的组件。
 
 ## 实例属性
 
 ### alignment
-How to align the child.
 
-The x and y values of the alignment control the horizontal and vertical alignment, respectively. An x value of -1.0 means that the left edge of the child is aligned with the left edge of the parent whereas an x value of 1.0 means that the right edge of the child is aligned with the right edge of the parent. Other values interpolate (and extrapolate) linearly. For example, a value of 0.0 means that the center of the child is aligned with the center of the parent.
+如何对齐子组件。
 
-Defaults to [Alignment.center].
+alignment 的 x 值和 y 值分别控制水平和垂直方向的对齐。x 值为 -1.0 表示子组件的左边缘与父组件的左边缘对齐，而 x 值为 1.0 表示子组件的右边缘与父组件的右边缘对齐。其他值会线性插值（以及外推）。例如，值为 0.0 表示子组件的中心与父组件的中心对齐。
 
-See also:
+默认为 [Alignment.center]。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个提供便捷常量的类，通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional]，与 [Alignment] 类似，但用于指定相对文本方向的对齐方式。
 
 ### size
-The size this widget should attempt to be.
 
+该组件尝试达到的尺寸。

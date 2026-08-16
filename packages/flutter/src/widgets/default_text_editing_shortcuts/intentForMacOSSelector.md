@@ -7,5 +7,4 @@ slug: intentForMacOSSelector-function
 Intent? intentForMacOSSelector(String selectorName)
 ```
 
-Maps the selector from NSStandardKeyBindingResponding to the Intent if the selector is recognized.
-
+若该 selector 可被识别，则将 NSStandardKeyBindingResponding 中的 selector 映射到对应的 Intent。

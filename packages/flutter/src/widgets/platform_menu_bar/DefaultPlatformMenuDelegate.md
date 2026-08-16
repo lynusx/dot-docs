@@ -3,15 +3,15 @@ title: DefaultPlatformMenuDelegate
 slug: DefaultPlatformMenuDelegate-class
 ---
 
-The platform menu delegate that handles the built-in macOS platform menu generation using the 'flutter/menu' channel.
+使用 'flutter/menu' 通道处理内置 macOS 平台菜单生成的平台菜单委托（platform menu delegate）。
 
-An instance of this class is set on [WidgetsBinding.platformMenuDelegate] by default when the [WidgetsBinding] is initialized.
+当 [WidgetsBinding] 初始化时，该类的一个实例会默认被设置到 [WidgetsBinding.platformMenuDelegate] 上。
 
-See also:
+另请参阅：
 
-- [PlatformMenuBar], the widget that adds a platform menu bar to an application.
-- [PlatformMenu], the class that describes a menu item with children that appear in a cascading menu.
-- [PlatformMenuItem], the class that describes the leaves of a menu hierarchy.
+- [PlatformMenuBar]，为应用添加平台菜单栏的组件。
+- [PlatformMenu]，用于描述带有子项、以级联菜单形式出现的菜单项的类。
+- [PlatformMenuItem]，用于描述菜单层级结构中叶子节点的类。
 
 ## 构造函数
 
@@ -21,14 +21,14 @@ See also:
 DefaultPlatformMenuDelegate({MethodChannel? channel})
 ```
 
-Creates a const [DefaultPlatformMenuDelegate].
+创建一个 const 的 [DefaultPlatformMenuDelegate]。
 
-The optional [channel] argument defines the channel used to communicate with the platform. It defaults to [SystemChannels.menu] if not supplied.
+可选参数 [channel] 用于定义与平台通信所使用的通道。如果未提供，则默认为 [SystemChannels.menu]。
 
 ## 实例属性
 
 ### channel
-Defines the channel that the [DefaultPlatformMenuDelegate] uses to communicate with the platform.
 
-Defaults to [SystemChannels.menu].
+定义 [DefaultPlatformMenuDelegate] 用于与平台通信的通道。
 
+默认值为 [SystemChannels.menu]。

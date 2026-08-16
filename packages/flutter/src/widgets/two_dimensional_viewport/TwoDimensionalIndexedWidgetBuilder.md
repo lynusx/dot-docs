@@ -8,15 +8,14 @@ typedef TwoDimensionalIndexedWidgetBuilder =
     Widget? Function(BuildContext context, ChildVicinity vicinity)
 ```
 
-Signature for a function that creates a widget for a given [ChildVicinity], e.g., in a [TwoDimensionalScrollView], but may return null.
+为给定 [ChildVicinity] 创建组件的函数签名（例如在 [TwoDimensionalScrollView] 中），但可能返回 null。
 
-Used by [TwoDimensionalChildBuilderDelegate.builder] and other APIs that use lazily-generated widgets where the child count may not be known ahead of time.
+由 [TwoDimensionalChildBuilderDelegate.builder] 及其他子组件数量可能无法提前得知、需要惰性生成组件的 API 使用。
 
-Unlike most builders, this callback can return null, indicating the [ChildVicinity.xIndex] or [ChildVicinity.yIndex] is out of range. Whether and when this is valid depends on the semantics of the builder. For example, [TwoDimensionalChildBuilderDelegate.builder] returns null when one or both of the indices is out of range, where the range is defined by the [TwoDimensionalChildBuilderDelegate.maxXIndex] or [TwoDimensionalChildBuilderDelegate.maxYIndex]; so in that case the vicinity values may determine whether returning null is valid or not.
+与大多数构建器不同，此回调可以返回 null，表示 [ChildVicinity.xIndex] 或 [ChildVicinity.yIndex] 超出范围。是否以及何时返回 null 才有效取决于该构建器的具体语义。例如，[TwoDimensionalChildBuilderDelegate.builder] 会在某一个或两个索引超出范围（该范围由 [TwoDimensionalChildBuilderDelegate.maxXIndex] 或 [TwoDimensionalChildBuilderDelegate.maxYIndex] 定义）时返回 null；因此在这种情况下，位置值决定了返回 null 是否有效。
 
-See also:
+另请参阅：
 
-- [WidgetBuilder], which is similar but only takes a [BuildContext].
-- [NullableIndexedWidgetBuilder], which is similar but may return null.
-- [IndexedWidgetBuilder], which is similar but not nullable.
-
+- [WidgetBuilder]，与此类似，但只接受一个 [BuildContext]。
+- [NullableIndexedWidgetBuilder]，与此类似，但可能返回 null。
+- [IndexedWidgetBuilder]，与此类似，但不可为 null。

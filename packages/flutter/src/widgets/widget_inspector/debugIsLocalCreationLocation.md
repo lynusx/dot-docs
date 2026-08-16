@@ -7,11 +7,10 @@ slug: debugIsLocalCreationLocation-function
 bool debugIsLocalCreationLocation(Object object)
 ```
 
-Returns if an object is user created.
+返回某个对象是否为用户创建。
 
-This always returns false if it is not called in debug mode.
+如果不是在调试模式下调用，该函数始终返回 false。
 
 {@macro flutter.widgets.WidgetInspectorService.getChildrenSummaryTree}
 
-Currently is local creation locations are only available for [Widget] and [Element].
-
+目前，本地创建位置信息仅对 [Widget] 和 [Element] 可用。

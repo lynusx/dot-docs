@@ -3,11 +3,10 @@ title: RestorableChangeNotifier
 slug: RestorableChangeNotifier-class
 ---
 
-A base class for creating a [RestorableProperty] that stores and restores a [ChangeNotifier].
+一个用于创建存储和恢复 [ChangeNotifier] 的 [RestorableProperty] 的基类。
 
-This class may be used to implement a [RestorableProperty] for a [ChangeNotifier], whose information it needs to store in the restoration data change whenever the [ChangeNotifier] notifies its listeners.
+此类可用于为 [ChangeNotifier] 实现一个 [RestorableProperty]：每当 [ChangeNotifier] 通知其监听器时，该属性存储在恢复数据中的信息就需要随之更新。
 
-The [RestorationMixin] this property is registered with will call [toPrimitives] whenever the wrapped [ChangeNotifier] notifies its listeners to update the information that this property has stored in the restoration data.
+该属性所注册的 [RestorationMixin] 会在被包装的 [ChangeNotifier] 通知其监听器时调用 [toPrimitives]，以更新该属性存储在恢复数据中的信息。
 
-Furthermore, the property will dispose the wrapped [ChangeNotifier] when either the property itself is disposed or its value is replaced with another [ChangeNotifier] instance.
-
+此外，当该属性本身被释放，或其值被替换为另一个 [ChangeNotifier] 实例时，该属性会释放所包装的 [ChangeNotifier]。

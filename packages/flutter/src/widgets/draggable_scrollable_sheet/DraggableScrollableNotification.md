@@ -3,11 +3,11 @@ title: DraggableScrollableNotification
 slug: DraggableScrollableNotification-class
 ---
 
-A [Notification] related to the extent, which is the size, and scroll offset, which is the position of the child list, of the [DraggableScrollableSheet].
+一个与 [DraggableScrollableSheet] 的 extent（即尺寸）以及滚动偏移量（即子列表的位置）相关的 [Notification]。
 
-[DraggableScrollableSheet] widgets notify their ancestors when the size of the sheet changes. When the extent of the sheet changes via a drag, this notification bubbles up through the tree, which means a given [NotificationListener] will receive notifications for all descendant [DraggableScrollableSheet] widgets. To focus on notifications from the nearest [DraggableScrollableSheet] descendant, check that the [depth] property of the notification is zero.
+当面板尺寸发生变化时，[DraggableScrollableSheet] 组件会通知其祖先。当面板的 extent 因拖拽而变化时，该通知会沿部件树向上冒泡，这意味着给定的 [NotificationListener] 会收到所有后代 [DraggableScrollableSheet] 组件的通知。若只想关注最近的 [DraggableScrollableSheet] 后代所发出的通知，可检查该通知的 [depth] 属性是否为零。
 
-When an extent notification is received by a [NotificationListener], the listener will already have completed build and layout, and it is therefore too late for that widget to call [State.setState]. Any attempt to adjust the build or layout based on an extent notification would result in a layout that lagged one frame behind, which is a poor user experience. Extent notifications are used primarily to drive animations. The [Scaffold] widget listens for extent notifications and responds by driving animations for the [FloatingActionButton] as the bottom sheet scrolls up.
+当 [NotificationListener] 收到 extent 通知时，该监听者已经完成了 build 和布局，因此该组件此时再调用 [State.setState] 已为时过晚。任何试图根据 extent 通知来调整 build 或布局的操作，都会导致布局落后一帧，带来较差的用户体验。extent 通知主要用于驱动动画。[Scaffold] 组件会监听 extent 通知，并据此在底部面板向上滚动时为 [FloatingActionButton] 驱动相应的动画。
 
 ## 构造函数
 
@@ -24,31 +24,36 @@ DraggableScrollableNotification({
 })
 ```
 
-Creates a notification that the extent of a [DraggableScrollableSheet] has changed.
+创建一个通知，表示 [DraggableScrollableSheet] 的 extent 已发生变化。
 
-All parameters are required. The [minExtent] must be >= 0. The [maxExtent] must be <= 1.0. The [extent] must be between [minExtent] and [maxExtent].
+所有参数均为必需项。[minExtent] 必须 >= 0。[maxExtent] 必须 <= 1.0。[extent] 必须介于 [minExtent] 和 [maxExtent] 之间。
 
 ## 实例属性
 
 ### context
-The build context of the widget that fired this notification.
 
-This can be used to find the sheet's render objects to determine the size of the viewport, for instance. A listener can only assume this context is live when it first gets the notification.
+触发此通知的组件的 build context。
+
+例如，可用它来查找面板的渲染对象，以确定视口的尺寸。监听者只能在首次收到该通知时假定此 context 是有效的。
 
 ### extent
-The current value of the extent, between [minExtent] and [maxExtent].
+
+extent 的当前值，介于 [minExtent] 和 [maxExtent] 之间。
 
 ### initialExtent
-The initially requested value for [extent].
+
+[extent] 最初请求的值。
 
 ### maxExtent
-The maximum value of [extent].
+
+[extent] 的最大值。
 
 ### minExtent
-The minimum value of [extent], which is >= 0.
+
+[extent] 的最小值，该值 >= 0。
 
 ### shouldCloseOnMinExtent
-Whether the widget that fired this notification, when dragged (or flung) to minExtent, should cause its parent sheet to close.
 
-It is up to parent classes to properly read and handle this value.
+当触发此通知的组件被拖拽（或快速滑动）到 minExtent 时，是否应导致其父面板关闭。
 
+如何正确读取和处理该值取决于父类。

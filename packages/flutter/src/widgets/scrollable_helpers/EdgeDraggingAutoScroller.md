@@ -3,11 +3,11 @@ title: EdgeDraggingAutoScroller
 slug: EdgeDraggingAutoScroller-class
 ---
 
-An auto scroller that scrolls the [scrollable] if a drag gesture drags close to its edge.
+一种自动滚动器，当拖动手势靠近 [scrollable] 边缘时会使其滚动。
 
-The scroll velocity is controlled by the [velocityScalar]:
+滚动速度由 [velocityScalar] 控制：
 
-velocity = (distance of overscroll) * [velocityScalar].
+速度 = (过量滚动的距离) * [velocityScalar]。
 
 ## 构造函数
 
@@ -21,27 +21,31 @@ EdgeDraggingAutoScroller(
 })
 ```
 
-Creates a auto scroller that scrolls the [scrollable].
+创建一个用于滚动 [scrollable] 的自动滚动器。
 
 ## 实例属性
 
 ### onScrollViewScrolled
-Called when a scroll view is scrolled.
 
-The scroll view may be scrolled multiple times in a row until the drag target no longer triggers the auto scroll. This callback will be called in between each scroll.
+当滚动视图发生滚动时调用。
+
+在拖动目标不再触发自动滚动之前，滚动视图可能会被连续滚动多次。在每次滚动之间都会调用该回调。
 
 ### scrollable
-The [Scrollable] this auto scroller is scrolling.
+
+该自动滚动器正在滚动的 [Scrollable]。
 
 ### scrolling
-no setter
-Whether the auto scroll is in progress.
+
+无 setter
+自动滚动是否正在进行。
 
 ### velocityScalar
-{@template flutter.widgets.EdgeDraggingAutoScroller.velocityScalar}
-The velocity scalar per pixel over scroll.
 
-It represents how the velocity scale with the over scroll distance. The auto-scroll velocity = (distance of overscroll) * velocityScalar.
+{@template flutter.widgets.EdgeDraggingAutoScroller.velocityScalar}
+每像素过量滚动对应的速度标量。
+
+它表示速度与过量滚动距离的比例关系。自动滚动速度 = (过量滚动的距离) * velocityScalar。
 {@endtemplate}
 
 ## 实例方法
@@ -52,13 +56,13 @@ It represents how the velocity scale with the over scroll distance. The auto-scr
 void startAutoScrollIfNecessary(Rect dragTarget)
 ```
 
-Starts the auto scroll if the [dragTarget] is close to the edge.
+如果 [dragTarget] 靠近边缘，则启动自动滚动。
 
-The scroll starts to scroll the [scrollable] if the target rect is close to the edge of the [scrollable]; otherwise, it remains stationary.
+如果目标矩形靠近 [scrollable] 的边缘，滚动就会开始滚动该 [scrollable]；否则会保持静止。
 
-If the scrollable is already scrolling, calling this method updates the previous dragTarget to the new value and continues scrolling if necessary.
+如果该可滚动组件已经在滚动，调用此方法会将之前的 dragTarget 更新为新值，并在需要时继续滚动。
 
-If the [scrollable]'s [ScrollableState.resolvedPhysics] refuses user-driven scrolling (for example [NeverScrollableScrollPhysics]), no auto scroll is started and any in-flight auto scroll is stopped.
+如果 [scrollable] 的 [ScrollableState.resolvedPhysics] 拒绝用户驱动的滚动（例如 [NeverScrollableScrollPhysics]），则不会启动自动滚动，并且任何正在进行的自动滚动都会停止。
 
 ### stopAutoScroll
 
@@ -66,5 +70,4 @@ If the [scrollable]'s [ScrollableState.resolvedPhysics] refuses user-driven scro
 void stopAutoScroll()
 ```
 
-Stop any ongoing auto scrolling.
-
+停止任何正在进行的自动滚动。

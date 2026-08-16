@@ -13,13 +13,12 @@ typedef ExpansibleBuilder =
     )
 ```
 
-The type of the callback that uses the header and body of an [Expansible] widget to build the widget.
+利用某个 [Expansible] 组件的头部和主体来构建该组件的回调类型。
 
-The `header` property is the header returned by [Expansible.headerBuilder]. The `body` property is the body returned by [Expansible.bodyBuilder] wrapped in an [Offstage] to hide the body when the [Expansible] is collapsed.
+`header` 属性是 [Expansible.headerBuilder] 返回的头部。`body` 属性是 [Expansible.bodyBuilder] 返回、并包裹在 [Offstage] 中的主体，以便在 [Expansible] 折叠时隐藏该主体。
 
-The `animation` property exposes the underlying expanding or collapsing animation, which has a value of 0 when the [Expansible] is completely collapsed and 1 when it is completely expanded. This can be used to drive animations that sync up with the expanding or collapsing animation, such as rotating an icon.
+`animation` 属性暴露了底层的展开或折叠动画，[Expansible] 完全折叠时其值为 0，完全展开时其值为 1。可以用它来驱动与该展开/折叠动画同步的其他动画，例如旋转一个图标。
 
-See also:
+另请参阅：
 
-- [Expansible.expansibleBuilder], which is of this type.
-
+- [Expansible.expansibleBuilder]，属于此类型。

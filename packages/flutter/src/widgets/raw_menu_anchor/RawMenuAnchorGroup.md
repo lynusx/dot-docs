@@ -3,28 +3,30 @@ title: RawMenuAnchorGroup
 slug: RawMenuAnchorGroup-class
 ---
 
-Creates a menu anchor that is always visible and is not displayed in an [OverlayPortal].
+创建一个始终可见、不在 [OverlayPortal] 中显示的菜单锚点。
 
-A [RawMenuAnchorGroup] can be used to create a menu bar that handles external taps and keyboard shortcuts, but defines no default focus or keyboard traversal to enable more flexibility.
+[RawMenuAnchorGroup] 可用于创建处理外部点击和键盘快捷键的菜单栏，但它不定义默认的焦点或键盘遍历行为，以提供更大的灵活性。
 
-When a [MenuController] is given to a [RawMenuAnchorGroup],
-- [MenuController.open] has no effect.
-- [MenuController.close] closes all child [RawMenuAnchor]s that are open.
-- [MenuController.isOpen] reflects whether any child [RawMenuAnchor] is open.
+将 [MenuController] 传给 [RawMenuAnchorGroup] 时：
 
-A [child] must be provided.
+- [MenuController.open] 不起作用。
+- [MenuController.close] 会关闭所有已打开的子 [RawMenuAnchor]。
+- [MenuController.isOpen] 反映是否有任意子 [RawMenuAnchor] 处于打开状态。
+
+必须提供 [child]。
 
 {@tool dartpad}
 
-This example uses [RawMenuAnchorGroup] to build a menu bar with four submenus. Hovering over a menu item opens its respective submenu. Selecting a menu item will close the menu and update the selected item text.
+本示例使用 [RawMenuAnchorGroup] 构建了一个带四个子菜单的菜单栏。将鼠标悬停在某个菜单项上会打开其对应的子菜单。选中某个菜单项会关闭菜单并更新已选中项的文本。
 
 ** See code in examples/api/lib/widgets/raw_menu_anchor/raw_menu_anchor.1.dart **
 {@end-tool}
 
-See also:
-- [MenuBar], which wraps this widget with standard layout and semantics and focus management.
-- [MenuAnchor], a menu anchor that follows the Material Design guidelines.
-- [RawMenuAnchor], a widget that defines a region attached to a floating submenu.
+另请参阅：
+
+- [MenuBar]：用标准布局、语义和焦点管理包裹本组件。
+- [MenuAnchor]：遵循 Material Design 规范的菜单锚点。
+- [RawMenuAnchor]：定义附加悬浮子菜单区域的组件。
 
 ## 构造函数
 
@@ -38,15 +40,16 @@ const RawMenuAnchorGroup({
 })
 ```
 
-Creates a [RawMenuAnchorGroup].
+创建一个 [RawMenuAnchorGroup]。
 
 ## 实例属性
 
 ### child
-The child displayed by the [RawMenuAnchorGroup].
 
-To access the [MenuController] from the [child], place the child in a builder and call [MenuController.maybeOf].
+由 [RawMenuAnchorGroup] 显示的子组件。
+
+要从 [child] 中访问 [MenuController]，把该子组件放进一个构建器中并调用 [MenuController.maybeOf]。
 
 ### controller
-An [MenuController] that allows the closing of the menu from other widgets.
 
+一个 [MenuController]，允许从其他组件关闭该菜单。

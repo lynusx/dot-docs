@@ -3,20 +3,20 @@ title: AndroidViewSurface
 slug: AndroidViewSurface-class
 ---
 
-Integrates an Android view with Flutter's compositor, touch, and semantics subsystems.
+将一个 Android view 与 Flutter 的合成器（compositor）、触摸和语义（semantics）子系统集成在一起。
 
-The compositor integration is done by adding a [TextureLayer] to the layer tree.
+合成器的集成是通过向图层树中添加一个 [TextureLayer] 来完成的。
 
-The parent of this object must provide bounded layout constraints.
+此对象的父级必须提供有界的布局约束。
 
-If the associated platform view is not created, the [AndroidViewSurface] does not paint any contents.
+如果关联的平台视图尚未创建，[AndroidViewSurface] 不会绘制任何内容。
 
-When possible, you may want to use [AndroidView] directly, since it requires less boilerplate code than [AndroidViewSurface], and there's no difference in performance, or other trade-off(s).
+在可能的情况下，建议直接使用 [AndroidView]，因为它比 [AndroidViewSurface] 需要更少的样板代码，且在性能或其他方面没有差异。
 
-See also:
+另请参阅：
 
-- [AndroidView] which embeds an Android platform view in the widget hierarchy.
-- [UiKitView] which embeds an iOS platform view in the widget hierarchy.
+- [AndroidView]：在组件层级中嵌入一个 Android 平台视图。
+- [UiKitView]：在组件层级中嵌入一个 iOS 平台视图。
 
 ## 构造函数
 
@@ -31,20 +31,22 @@ const AndroidViewSurface({
 })
 ```
 
-Construct an `AndroidPlatformViewSurface`.
+构造一个 `AndroidPlatformViewSurface`。
 
 ## 实例属性
 
 ### controller
-The controller for the platform view integrated by this [AndroidViewSurface].
 
-See [PlatformViewSurface.controller] for details.
+由此 [AndroidViewSurface] 集成的平台视图的控制器。
+
+详见 [PlatformViewSurface.controller]。
 
 ### gestureRecognizers
-Which gestures should be forwarded to the PlatformView.
 
-See [PlatformViewSurface.gestureRecognizers] for details.
+应转发给 PlatformView 的手势。
+
+详见 [PlatformViewSurface.gestureRecognizers]。
 
 ### hitTestBehavior
-{@macro flutter.widgets.AndroidView.hitTestBehavior}
 
+{@macro flutter.widgets.AndroidView.hitTestBehavior}

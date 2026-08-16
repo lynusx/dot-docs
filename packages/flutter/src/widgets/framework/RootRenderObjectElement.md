@@ -3,9 +3,9 @@ title: RootRenderObjectElement
 slug: RootRenderObjectElement-class
 ---
 
-Deprecated. Unused in the framework and will be removed in a future version of Flutter.
+已弃用。此类在框架内已不再使用，将在 Flutter 未来版本中移除。
 
-Classes that extend this class can extend [RenderObjectElement] and mixin [RootElementMixin] instead.
+继承自这个类的类，可以改为继承 [RenderObjectElement] 并混入 [RootElementMixin]。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ Classes that extend this class can extend [RenderObjectElement] and mixin [RootE
 RootRenderObjectElement(Widget widget)
 ```
 
-Initializes fields for subclasses.
-
+为子类初始化字段。

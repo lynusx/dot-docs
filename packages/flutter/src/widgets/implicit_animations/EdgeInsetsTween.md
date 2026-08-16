@@ -3,15 +3,15 @@ title: EdgeInsetsTween
 slug: EdgeInsetsTween-class
 ---
 
-An interpolation between two [EdgeInsets]s.
+两个 [EdgeInsets] 之间的插值。
 
-This class specializes the interpolation of [Tween<EdgeInsets>] to use [EdgeInsets.lerp].
+这个类将 [Tween<EdgeInsets>] 的插值特化为使用 [EdgeInsets.lerp]。
 
-See [Tween] for a discussion on how to use interpolation objects.
+关于如何使用插值对象的讨论见 [Tween]。
 
-See also:
+另请参阅：
 
-- [EdgeInsetsGeometryTween], which interpolates between two [EdgeInsetsGeometry] objects.
+- [EdgeInsetsGeometryTween]，在两个 [EdgeInsetsGeometry] 对象之间插值。
 
 ## 构造函数
 
@@ -21,9 +21,9 @@ See also:
 EdgeInsetsTween({T? begin, T? end})
 ```
 
-Creates an [EdgeInsets] tween.
+创建一个 [EdgeInsets] tween。
 
-The [begin] and [end] properties may be null; the null value is treated as an [EdgeInsets] with no inset.
+[begin] 和 [end] 属性可以为 null；null 值会被视为没有内边距的 [EdgeInsets]。
 
 ## 实例方法
 
@@ -34,5 +34,4 @@ EdgeInsets lerp(double t)
 ```
 
 override
-Returns the value this variable has at the given animation clock value.
-
+返回该变量在给定动画时钟值下的值。

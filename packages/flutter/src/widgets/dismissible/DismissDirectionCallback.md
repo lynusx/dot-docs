@@ -7,7 +7,6 @@ slug: DismissDirectionCallback-typedef
 typedef DismissDirectionCallback = void Function(DismissDirection direction)
 ```
 
-Signature used by [Dismissible] to indicate that it has been dismissed in the given `direction`.
+[Dismissible] 用于表明它已沿给定 `direction` 被清除的函数签名。
 
-Used by [Dismissible.onDismissed].
-
+由 [Dismissible.onDismissed] 使用。

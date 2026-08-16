@@ -3,7 +3,6 @@ title: kDefaultContentInsertionMimeTypes
 slug: kDefaultContentInsertionMimeTypes-variable
 ---
 
-The default mime types to be used when allowedMimeTypes is not provided.
+未提供 allowedMimeTypes 时所使用的默认 MIME 类型。
 
-The default value supports inserting images of any supported format.
-
+该默认值支持插入任何受支持格式的图像。

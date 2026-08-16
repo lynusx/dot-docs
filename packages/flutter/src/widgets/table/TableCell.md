@@ -3,11 +3,11 @@ title: TableCell
 slug: TableCell-class
 ---
 
-A widget that controls how a child of a [Table] is aligned.
+一个用于控制 [Table] 的子项如何对齐的组件。
 
-A [TableCell] widget must be a descendant of a [Table], and the path from the [TableCell] widget to its enclosing [Table] must contain only [TableRow]s, [StatelessWidget]s, or [StatefulWidget]s (not other kinds of widgets, like [RenderObjectWidget]s).
+[TableCell] 组件必须是 [Table] 的后代，并且从 [TableCell] 组件到其所属 [Table] 之间的路径上，只能包含 [TableRow]、[StatelessWidget] 或 [StatefulWidget]（不能包含其他类型的组件，比如 [RenderObjectWidget]）。
 
-To create an empty [TableCell], provide a [SizedBox.shrink] as the [child].
+要创建一个空的 [TableCell]，请为 [child] 提供一个 [SizedBox.shrink]。
 
 ## 构造函数
 
@@ -21,13 +21,14 @@ const TableCell({
 })
 ```
 
-Creates a widget that controls how a child of a [Table] is aligned.
+创建一个用于控制 [Table] 的子项如何对齐的组件。
 
 ## 实例属性
 
 ### child
-The child of this cell.
+
+该单元格的子项。
 
 ### verticalAlignment
-How this cell is aligned vertically.
 
+该单元格在垂直方向上如何对齐。

@@ -3,18 +3,20 @@ title: OverflowBarAlignment
 slug: OverflowBarAlignment-enum
 ---
 
-Defines the horizontal alignment of [OverflowBar] children when they're laid out in an overflow column.
+定义 [OverflowBar] 子组件在以溢出列（overflow column）方式布局时的水平对齐方式。
 
-This value must be interpreted relative to the ambient [TextDirection].
+该值必须相对于环境中的 [TextDirection] 来解释。
 
 ## 枚举值
 
 ### start
-Each child is left-aligned for [TextDirection.ltr], right-aligned for [TextDirection.rtl].
+
+在 [TextDirection.ltr] 下每个子组件左对齐，在 [TextDirection.rtl] 下右对齐。
 
 ### end
-Each child is right-aligned for [TextDirection.ltr], left-aligned for [TextDirection.rtl].
+
+在 [TextDirection.ltr] 下每个子组件右对齐，在 [TextDirection.rtl] 下左对齐。
 
 ### center
-Each child is horizontally centered.
 
+每个子组件水平居中。

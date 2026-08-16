@@ -3,38 +3,43 @@ title: ScrollContext
 slug: ScrollContext-class
 ---
 
-An interface that [Scrollable] widgets implement in order to use [ScrollPosition].
+[Scrollable] 组件为使用 [ScrollPosition] 而实现的接口。
 
-See also:
+另请参阅：
 
-- [ScrollableState], which is the most common implementation of this interface.
-- [ScrollPosition], which uses this interface to communicate with the scrollable widget.
+- [ScrollableState]，此接口最常见的实现类。
+- [ScrollPosition]，使用此接口与可滚动组件通信。
 
 ## 实例属性
 
 ### axisDirection
-no setter
-The direction in which the widget scrolls.
+
+无 setter
+组件滚动的方向。
 
 ### devicePixelRatio
-no setter
-The [FlutterView.devicePixelRatio] of the view that the [Scrollable] this [ScrollContext] is associated with is drawn into.
+
+无 setter
+与该 [ScrollContext] 关联的 [Scrollable] 所绘制到的视图的 [FlutterView.devicePixelRatio]。
 
 ### notificationContext
-no setter
-The [BuildContext] that should be used when dispatching [ScrollNotification]s.
 
-This context is typically different that the context of the scrollable widget itself. For example, [Scrollable] uses a context outside the [Viewport] but inside the widgets created by [ScrollBehavior.buildOverscrollIndicator] and [ScrollBehavior.buildScrollbar].
+无 setter
+分发 [ScrollNotification] 时应使用的 [BuildContext]。
+
+这个 context 通常与可滚动组件自身的 context 不同。例如，[Scrollable] 使用的 context 位于 [Viewport] 之外，但在 [ScrollBehavior.buildOverscrollIndicator] 和 [ScrollBehavior.buildScrollbar] 所创建的组件之内。
 
 ### storageContext
-no setter
-The [BuildContext] that should be used when searching for a [PageStorage].
 
-This context is typically the context of the scrollable widget itself. In particular, it should involve any [GlobalKey]s that are dynamically created as part of creating the scrolling widget, since those would be different each time the widget is created.
+无 setter
+查找 [PageStorage] 时应使用的 [BuildContext]。
+
+这个 context 通常就是可滚动组件自身的 context。具体来说，它应当包含在创建可滚动组件过程中动态生成的任何 [GlobalKey]，因为这些 key 在每次创建该组件时都会不同。
 
 ### vsync
-no setter
-A [TickerProvider] to use when animating the scroll position.
+
+无 setter
+为滚动位置做动画时使用的 [TickerProvider]。
 
 ## 实例方法
 
@@ -44,9 +49,9 @@ A [TickerProvider] to use when animating the scroll position.
 void saveOffset(double offset)
 ```
 
-Called by the [ScrollPosition] whenever scrolling ends to persist the provided scroll `offset` for state restoration purposes.
+每当滚动结束时由 [ScrollPosition] 调用，用于持久化保存给定的滚动 `offset`，以供状态恢复使用。
 
-The [ScrollContext] may pass the value back to a [ScrollPosition] by calling [ScrollPosition.restoreOffset] at a later point in time or after the application has restarted to restore the scroll offset.
+[ScrollContext] 可以在之后的某个时间点，或应用重启后，通过调用 [ScrollPosition.restoreOffset] 把该值传回给某个 [ScrollPosition]，以恢复滚动偏移量。
 
 ### setCanDrag
 
@@ -54,7 +59,7 @@ The [ScrollContext] may pass the value back to a [ScrollPosition] by calling [Sc
 void setCanDrag(bool value)
 ```
 
-Whether the user can drag the widget, for example to initiate a scroll.
+用户是否可以拖动该组件，例如以此发起一次滚动。
 
 ### setIgnorePointer
 
@@ -62,11 +67,11 @@ Whether the user can drag the widget, for example to initiate a scroll.
 void setIgnorePointer(bool value)
 ```
 
-Whether the contents of the widget should ignore [PointerEvent] inputs.
+该组件的内容是否应忽略 [PointerEvent] 输入。
 
-Setting this value to true prevents the use from interacting with the contents of the widget with pointer events. The widget itself is still interactive.
+将此值设为 true 会阻止用户通过指针事件与该组件的内容进行交互，但组件本身仍然是可交互的。
 
-For example, if the scroll position is being driven by an animation, it might be appropriate to set this value to ignore pointer events to prevent the user from accidentally interacting with the contents of the widget as it animates. The user will still be able to touch the widget, potentially stopping the animation.
+例如，如果滚动位置正由某个动画驱动，将此值设为忽略指针事件可能是合适的，这样可以防止用户在动画过程中意外与组件内容发生交互。用户仍然可以触摸该组件，这可能会中止该动画。
 
 ### setSemanticsActions
 
@@ -74,5 +79,4 @@ For example, if the scroll position is being driven by an animation, it might be
 void setSemanticsActions(Set<SemanticsAction> actions)
 ```
 
-Set the [SemanticsAction]s that should be expose to the semantics tree.
-
+设置应暴露给语义树（semantics tree）的 [SemanticsAction]。

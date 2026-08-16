@@ -3,20 +3,20 @@ title: MatrixTransition
 slug: MatrixTransition-class
 ---
 
-Animates the [Matrix4] of a transformed widget.
+对经过变换的组件的 [Matrix4] 做动画。
 
-The [onTransform] callback computes a [Matrix4] from the animated value, it is called every time the [animation] changes its value.
+[onTransform] 回调根据动画值计算出 [Matrix4]，每当 [animation] 的值发生变化时都会被调用。
 
 {@tool dartpad}
-The following example implements a [MatrixTransition] with a rotation around the Y axis, with a 3D perspective skew.
+以下示例实现了一个 [MatrixTransition]，效果为绕 Y 轴旋转，并带有 3D 透视倾斜。
 
 ** See code in examples/api/lib/widgets/transitions/matrix_transition.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ScaleTransition], which animates the scale of a widget, by providing a matrix which scales along the X and Y axis.
-- [RotationTransition], which animates the rotation of a widget, by providing a matrix which rotates along the Z axis.
+- [ScaleTransition]：通过提供一个沿 X、Y 轴缩放的矩阵，对组件的缩放做动画。
+- [RotationTransition]：通过提供一个沿 Z 轴旋转的矩阵，对组件的旋转做动画。
 
 ## 构造函数
 
@@ -33,35 +33,39 @@ const MatrixTransition({
 })
 ```
 
-Creates a matrix transition.
+创建一个矩阵过渡效果。
 
-The [alignment] argument defaults to [Alignment.center].
+[alignment] 参数默认为 [Alignment.center]。
 
 ## 实例属性
 
 ### alignment
-The alignment of the origin of the coordinate system in which the transform takes place, relative to the size of the box.
 
-For example, to set the origin of the transform to bottom middle, you can use an alignment of (0.0, 1.0).
+变换所在坐标系原点相对于盒子尺寸的对齐方式。
+
+例如，要将变换的原点设置为底部居中，可以使用对齐值 (0.0, 1.0)。
 
 ### animation
-no setter
-The animation that controls the matrix of the child.
 
-The matrix will be computed from the animation with the [onTransform] callback.
+无 setter
+控制子组件矩阵的动画。
+
+该矩阵会通过 [onTransform] 回调根据动画值计算得出。
 
 ### child
-The widget below this widget in the tree.
+
+该组件在组件树中的下级组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### filterQuality
-The filter quality with which to apply the transform as a bitmap operation.
 
-When the animation is stopped (either in [AnimationStatus.dismissed] or [AnimationStatus.completed]), the filter quality argument will be ignored.
+以位图操作方式应用该变换时所使用的过滤质量。
+
+当动画停止时（处于 [AnimationStatus.dismissed] 或 [AnimationStatus.completed] 状态），过滤质量参数会被忽略。
 
 {@macro flutter.widgets.Transform.optional.FilterQuality}
 
 ### onTransform
-The callback to compute a [Matrix4] from the [animation]. It's called every time [animation] changes its value.
 
+根据 [animation] 计算 [Matrix4] 的回调。每当 [animation] 的值发生变化时都会被调用。

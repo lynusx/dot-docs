@@ -3,19 +3,19 @@ title: Column
 slug: Column-class
 ---
 
-A widget that displays its children in a vertical array.
+一个将其子组件在垂直方向排列显示的组件。
 
-To cause a child to expand to fill the available vertical space, wrap the child in an [Expanded] widget.
+要让某个子组件扩展以填充可用的垂直空间，可以用 [Expanded] 组件包裹该子组件。
 
-The [Column] widget does not scroll (and in general it is considered an error to have more children in a [Column] than will fit in the available room). If you have a line of widgets and want them to be able to scroll if there is insufficient room, consider using a [ListView].
+[Column] 组件本身不会滚动（通常，[Column] 中的子组件数量超出可用空间会被视为一个错误）。如果你有一排组件，并希望在空间不足时能够滚动，可以考虑使用 [ListView]。
 
-For a horizontal variant, see [Row].
+如需水平方向的对应组件，请参阅 [Row]。
 
-If you only have one child, then consider using [Align] or [Center] to position the child.
+如果你只有一个子组件，可以考虑使用 [Align] 或 [Center] 来定位该子组件。
 
 {@tool snippet}
 
-This example uses a [Column] to arrange three widgets vertically, the last being made to fill all the remaining space.
+本示例使用 [Column] 垂直排列三个组件，最后一个组件被设置为填充所有剩余空间。
 
 ![Using the Column in this way creates two short lines of text with a large Flutter underneath.](https://flutter.github.io/assets-for-api-docs/assets/widgets/column.png)
 
@@ -32,10 +32,11 @@ const Column(
   ],
 )
 ```
+
 {@end-tool}
 {@tool snippet}
 
-In the sample above, the text and the logo are centered on each line. In the following example, the [crossAxisAlignment] is set to [CrossAxisAlignment.start], so that the children are left-aligned. The [mainAxisSize] is set to [MainAxisSize.min], so that the column shrinks to fit the children.
+在上面的示例中，每一行的文字和图标都居中显示。在下面的示例中，[crossAxisAlignment] 被设为 [CrossAxisAlignment.start]，因此子组件左对齐。[mainAxisSize] 被设为 [MainAxisSize.min]，因此这个 column 会收缩以适应子组件。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/column_properties.png)
 
@@ -54,49 +55,50 @@ Column(
   ],
 )
 ```
+
 {@end-tool}
 
-## Troubleshooting
+## 疑难排解
 
-### When the incoming vertical constraints are unbounded
+### 当传入的垂直约束是无界的时
 
-When a [Column] has one or more [Expanded] or [Flexible] children, and is placed in another [Column], or in a [ListView], or in some other context that does not provide a maximum height constraint for the [Column], you will get an exception at runtime saying that there are children with non-zero flex but the vertical constraints are unbounded.
+当 [Column] 有一个或多个 [Expanded] 或 [Flexible] 子组件，且被放置在另一个 [Column]、[ListView]，或其他不为 [Column] 提供最大高度约束的上下文中时，你会在运行时得到一个异常，提示存在具有非零 flex 值的子组件，但垂直约束是无界的。
 
-The problem, as described in the details that accompany that exception, is that using [Flexible] or [Expanded] means that the remaining space after laying out all the other children must be shared equally, but if the incoming vertical constraints are unbounded, there is infinite remaining space.
+如该异常附带的详细信息所述，问题在于使用 [Flexible] 或 [Expanded] 意味着在布局完所有其他子组件后，剩余空间必须被平分，但如果传入的垂直约束是无界的，剩余空间就是无限的。
 
-The key to solving this problem is usually to determine why the [Column] is receiving unbounded vertical constraints.
+解决这个问题的关键通常在于弄清楚为什么 [Column] 收到的是无界的垂直约束。
 
-One common reason for this to happen is that the [Column] has been placed in another [Column] (without using [Expanded] or [Flexible] around the inner nested [Column]). When a [Column] lays out its non-flex children (those that have neither [Expanded] or [Flexible] around them), it gives them unbounded constraints so that they can determine their own dimensions (passing unbounded constraints usually signals to the child that it should shrink-wrap its contents). The solution in this case is typically to just wrap the inner column in an [Expanded] to indicate that it should take the remaining space of the outer column, rather than being allowed to take any amount of room it desires.
+导致这种情况的一个常见原因是，[Column] 被放置在另一个 [Column] 中（内层嵌套的 [Column] 外面没有使用 [Expanded] 或 [Flexible] 包裹）。当 [Column] 对其非 flex 子组件（即外面既没有 [Expanded] 也没有 [Flexible] 包裹的子组件）进行布局时，会给它们无界的约束，使它们能够自行确定尺寸（传入无界约束通常意味着告知子组件应该收缩以适应其内容）。这种情况下的解决办法通常只需用 [Expanded] 包裹内层的 column，表明它应该占据外层 column 的剩余空间，而不是可以随意占用任意大小的空间。
 
-Another reason for this message to be displayed is nesting a [Column] inside a [ListView] or other vertical scrollable. In that scenario, there really is infinite vertical space (the whole point of a vertical scrolling list is to allow infinite space vertically). In such scenarios, it is usually worth examining why the inner [Column] should have an [Expanded] or [Flexible] child: what size should the inner children really be? The solution in this case is typically to remove the [Expanded] or [Flexible] widgets from around the inner children.
+出现这条提示信息的另一个原因是，将 [Column] 嵌套在 [ListView] 或其他垂直可滚动组件中。在这种场景下，垂直方向确实存在无限空间（垂直滚动列表的整个意义就在于允许垂直方向的无限空间）。在这类场景中，通常值得思考的是：内层的 [Column] 为什么需要一个 [Expanded] 或 [Flexible] 子组件——内层的子组件实际上应该是多大的尺寸？这种情况下的解决办法通常是移除内层子组件外面的 [Expanded] 或 [Flexible] 组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=jckqXR5CrPI}
 
-For more discussion about constraints, see [BoxConstraints].
+关于约束的更多讨论，请参阅 [BoxConstraints]。
 
-### The yellow and black striped banner
+### 黄黑相间的条纹横幅
 
-When the contents of a [Column] exceed the amount of space available, the [Column] overflows, and the contents are clipped. In debug mode, a yellow and black striped bar is rendered at the overflowing edge to indicate the problem, and a message is printed below the [Column] saying how much overflow was detected.
+当 [Column] 的内容超出可用空间时，[Column] 会溢出，内容会被裁剪。在调试模式下，会在溢出的边缘渲染一条黄黑相间的条纹横幅来提示这个问题，并在 [Column] 下方打印一条消息，说明检测到的溢出量。
 
-The usual solution is to use a [ListView] rather than a [Column], to enable the contents to scroll when vertical space is limited.
+通常的解决办法是使用 [ListView] 而不是 [Column]，以便在垂直空间不足时让内容可以滚动。
 
-## Layout algorithm
+## 布局算法
 
-_This section describes how a [Column] is rendered by the framework._ _See [BoxConstraints] for an introduction to box layout models._
+_本节介绍框架是如何渲染 [Column] 的。_ _关于盒模型布局的入门介绍，请参阅 [BoxConstraints]。_
 
-Layout for a [Column] proceeds in six steps:
+[Column] 的布局分六个步骤进行：
 
-1. Layout each child with a null or zero flex factor (e.g., those that are not [Expanded]) with unbounded vertical constraints and the incoming horizontal constraints. If the [crossAxisAlignment] is [CrossAxisAlignment.stretch], instead use tight horizontal constraints that match the incoming max width. 2. Divide the remaining vertical space among the children with non-zero flex factors (e.g., those that are [Expanded]) according to their flex factor. For example, a child with a flex factor of 2.0 will receive twice the amount of vertical space as a child with a flex factor of 1.0. 3. Layout each of the remaining children with the same horizontal constraints as in step 1, but instead of using unbounded vertical constraints, use vertical constraints based on the amount of space allocated in step 2. Children with [Flexible.fit] properties that are [FlexFit.tight] are given tight constraints (i.e., forced to fill the allocated space), and children with [Flexible.fit] properties that are [FlexFit.loose] are given loose constraints (i.e., not forced to fill the allocated space). 4. The width of the [Column] is the maximum width of the children (which will always satisfy the incoming horizontal constraints). 5. The height of the [Column] is determined by the [mainAxisSize] property. If the [mainAxisSize] property is [MainAxisSize.max], then the height of the [Column] is the max height of the incoming constraints. If the [mainAxisSize] property is [MainAxisSize.min], then the height of the [Column] is the sum of heights of the children (subject to the incoming constraints). 6. Determine the position for each child according to the [mainAxisAlignment] and the [crossAxisAlignment]. For example, if the [mainAxisAlignment] is [MainAxisAlignment.spaceBetween], any vertical space that has not been allocated to children is divided evenly and placed between the children.
+1. 对每个 flex 因子为 null 或零的子组件（例如非 [Expanded] 的子组件），使用无界的垂直约束和传入的水平约束进行布局。如果 [crossAxisAlignment] 为 [CrossAxisAlignment.stretch]，则改用与传入的最大宽度匹配的紧约束（tight constraints）。2. 按 flex 因子将剩余的垂直空间分配给 flex 因子非零的子组件（例如 [Expanded] 的子组件）。例如，flex 因子为 2.0 的子组件获得的垂直空间是 flex 因子为 1.0 的子组件的两倍。3. 对剩余的每个子组件，使用与步骤 1 相同的水平约束进行布局，但不再使用无界的垂直约束，而是根据步骤 2 中分配的空间量来确定垂直约束。[Flexible.fit] 属性为 [FlexFit.tight] 的子组件会被赋予紧约束（即被强制填满分配的空间），而 [Flexible.fit] 属性为 [FlexFit.loose] 的子组件会被赋予松约束（即不被强制填满分配的空间）。4. [Column] 的宽度是其子组件中的最大宽度（该宽度始终满足传入的水平约束）。5. [Column] 的高度由 [mainAxisSize] 属性决定。如果 [mainAxisSize] 属性为 [MainAxisSize.max]，则 [Column] 的高度为传入约束中的最大高度。如果 [mainAxisSize] 属性为 [MainAxisSize.min]，则 [Column] 的高度为各子组件高度之和（并受传入约束限制）。6. 根据 [mainAxisAlignment] 和 [crossAxisAlignment] 确定每个子组件的位置。例如，如果 [mainAxisAlignment] 为 [MainAxisAlignment.spaceBetween]，那么任何未分配给子组件的垂直空间都会被平均分配并放置在各子组件之间。
 
-See also:
+另请参阅：
 
-- [Row], for a horizontal equivalent.
-- [Flex], if you don't know in advance if you want a horizontal or vertical arrangement.
-- [Expanded], to indicate children that should take all the remaining room.
-- [Flexible], to indicate children that should share the remaining room but that may size smaller (leaving some remaining room unused).
-- [SingleChildScrollView], whose documentation discusses some ways to use a [Column] inside a scrolling container.
-- [Spacer], a widget that takes up space proportional to its flex value.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Row]，其水平方向的对应组件。
+- [Flex]，如果你事先不确定想要水平排列还是垂直排列，可以使用它。
+- [Expanded]，用于表示应占据所有剩余空间的子组件。
+- [Flexible]，用于表示应共享剩余空间、但可以缩小尺寸（从而留下部分未使用的剩余空间）的子组件。
+- [SingleChildScrollView]，其文档讨论了在滚动容器中使用 [Column] 的一些方式。
+- [Spacer]，一个占据与其 flex 值成比例空间的组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -116,9 +118,8 @@ const Column({
 })
 ```
 
-Creates a vertical array of children.
+创建一个子组件的垂直数组。
 
-If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then [textBaseline] must not be null.
+如果 [crossAxisAlignment] 为 [CrossAxisAlignment.baseline]，则 [textBaseline] 不能为 null。
 
-The [textDirection] argument defaults to the ambient [Directionality], if any. If there is no ambient directionality, and a text direction is going to be necessary to disambiguate `start` or `end` values for the [crossAxisAlignment], the [textDirection] must not be null.
-
+[textDirection] 参数默认为环境中的 [Directionality]（如果存在）。如果没有环境中的 directionality，且需要文本方向来消除 [crossAxisAlignment] 中 `start` 或 `end` 取值的歧义，则 [textDirection] 不能为 null。

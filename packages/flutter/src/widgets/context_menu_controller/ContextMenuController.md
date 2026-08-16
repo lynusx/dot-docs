@@ -3,19 +3,19 @@ title: ContextMenuController
 slug: ContextMenuController-class
 ---
 
-Builds and manages a context menu at a given location.
+在给定位置构建并管理一个上下文菜单。
 
-There can only ever be one context menu shown at a given time in the entire app. Calling [show] on one instance of this class will hide any other shown instances.
+整个应用中同一时刻只能显示一个上下文菜单。对该类的某个实例调用 [show] 会隐藏其他任何已显示的实例。
 
 {@tool dartpad}
-This example shows how to use a GestureDetector to show a context menu anywhere in a widget subtree that receives a right click or long press.
+这个示例展示了如何使用 GestureDetector，在组件子树中接收到右键点击或长按时，在任意位置显示一个上下文菜单。
 
 ** See code in examples/api/lib/material/context_menu/context_menu_controller.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [BrowserContextMenu], which allows the browser's context menu on web to be disabled and Flutter-rendered context menus to appear.
+- [BrowserContextMenu]，可用于在 web 上禁用浏览器自带的上下文菜单，改为显示由 Flutter 渲染的上下文菜单。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ See also:
 ContextMenuController({VoidCallback? onRemove})
 ```
 
-Creates a context menu that can be shown with [show].
+创建一个可以通过 [show] 显示的上下文菜单。
 
 ## 静态方法
 
@@ -35,24 +35,26 @@ Creates a context menu that can be shown with [show].
 void removeAny()
 ```
 
-Remove the currently shown context menu from the UI.
+从界面上移除当前显示的上下文菜单。
 
-Does nothing if no context menu is currently shown.
+如果当前没有显示任何上下文菜单，则不执行任何操作。
 
-If a menu is removed, and that menu provided an [onRemove] callback when it was created, then that callback will be called.
+如果某个菜单被移除，且该菜单在创建时提供了 [onRemove] 回调，那么该回调会被调用。
 
-See also:
+另请参阅：
 
-- [remove], which removes only the current instance.
+- [remove]，只移除当前实例。
 
 ## 实例属性
 
 ### isShown
-no setter
-True if and only if this menu is currently being shown.
+
+无 setter
+当且仅当该菜单当前正在显示时为 true。
 
 ### onRemove
-Called when this menu is removed.
+
+该菜单被移除时调用。
 
 ## 实例方法
 
@@ -62,13 +64,13 @@ Called when this menu is removed.
 void markNeedsBuild()
 ```
 
-Cause the underlying [OverlayEntry] to rebuild during the next pipeline flush.
+使底层的 [OverlayEntry] 在下一次管线刷新（pipeline flush）时重建。
 
-It's necessary to call this function if the output of `contextMenuBuilder` has changed.
+如果 `contextMenuBuilder` 的输出发生了变化，就有必要调用此函数。
 
-Errors if the context menu is not currently shown.
+如果上下文菜单当前未显示，调用此方法会报错。
 
-See also:
+另请参阅：
 
 - [OverlayEntry.markNeedsBuild]
 
@@ -78,17 +80,17 @@ See also:
 void remove()
 ```
 
-Remove this menu from the UI.
+从界面上移除该菜单。
 
-Does nothing if this instance is not currently shown. In other words, if another context menu is currently shown, that menu will not be removed.
+如果该实例当前未显示，则不执行任何操作。换句话说，如果当前显示的是另一个上下文菜单，那个菜单不会被移除。
 
-This method should only be called once. The instance cannot be shown again after removing. Create a new instance.
+此方法只应调用一次。实例被移除后无法再次显示，需要创建一个新实例。
 
-If an [onRemove] method was given to this instance, it will be called.
+如果创建该实例时提供了 [onRemove] 方法，它会被调用。
 
-See also:
+另请参阅：
 
-- [removeAny], which removes any shown instance of the context menu.
+- [removeAny]，移除任意已显示的上下文菜单实例。
 
 ### show
 
@@ -100,7 +102,6 @@ void show({
 })
 ```
 
-Shows the given context menu.
+显示给定的上下文菜单。
 
-Since there can only be one shown context menu at a time, calling this will also remove any other context menu that is visible.
-
+由于同一时刻只能显示一个上下文菜单，调用此方法也会移除其他任何正在显示的上下文菜单。

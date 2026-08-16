@@ -3,17 +3,18 @@ title: DoNothingAction
 slug: DoNothingAction-class
 ---
 
-An [Action] that doesn't perform any action when invoked.
+一个被调用时不执行任何操作的 [Action]。
 
-Attaching a [DoNothingAction] to an [Actions.actions] mapping is a way to disable an action defined by a widget higher in the widget hierarchy.
+把 [DoNothingAction] 附加到 [Actions.actions] 映射中，是禁用由组件树中更上层组件所定义的某个动作的一种方式。
 
-If [consumesKey] returns false, then not only will this action do nothing, but it will stop the propagation of the key event used to trigger it to other widgets in the focus chain and tell the embedding that the key wasn't handled, allowing text input fields or other non-Flutter elements to receive that key event. The return value of [consumesKey] can be set via the `consumesKey` argument to the constructor.
+如果 [consumesKey] 返回 false，那么此动作不仅不会执行任何操作，还会阻止触发它的按键事件继续传播到焦点链中的其他组件，并告知嵌入层该按键未被处理，从而允许文本输入框或其他非 Flutter 元素接收该按键事件。[consumesKey] 的返回值可以通过构造函数的 `consumesKey` 参数来设置。
 
-This action can be bound to any [Intent].
+此动作可以绑定到任意 [Intent]。
 
-See also:
-- [DoNothingIntent], which is an intent that can be bound to a [KeySet] in a [Shortcuts] widget to do nothing.
-- [DoNothingAndStopPropagationIntent], which is an intent that can be bound to a [KeySet] in a [Shortcuts] widget to do nothing and also stop key event propagation to other key handlers in the focus chain.
+另请参阅：
+
+- [DoNothingIntent]：一个可绑定到 [Shortcuts] 组件中某个 [KeySet] 上、用于不执行任何操作的意图。
+- [DoNothingAndStopPropagationIntent]：一个可绑定到 [Shortcuts] 组件中某个 [KeySet] 上、既不执行任何操作、又会阻止按键事件传播到焦点链中其他按键处理器的意图。
 
 ## 构造函数
 
@@ -23,7 +24,6 @@ See also:
 DoNothingAction({bool consumesKey = true})
 ```
 
-Creates a [DoNothingAction].
+创建一个 [DoNothingAction]。
 
-The optional [consumesKey] argument defaults to true.
-
+可选参数 [consumesKey] 默认为 true。

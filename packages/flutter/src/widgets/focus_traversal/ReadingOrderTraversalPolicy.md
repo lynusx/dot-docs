@@ -3,21 +3,21 @@ title: ReadingOrderTraversalPolicy
 slug: ReadingOrderTraversalPolicy-class
 ---
 
-Traverses the focus order in "reading order".
+按"阅读顺序"遍历焦点顺序。
 
-By default, reading order traversal goes in the reading direction, and then down, using this algorithm:
+默认情况下，阅读顺序的遍历先沿阅读方向进行，然后向下，采用以下算法：
 
-1. Find the node rectangle that has the highest `top` on the screen. 2. Find any other nodes that intersect the infinite horizontal band defined by the highest rectangle's top and bottom edges. 3. Pick the closest to the beginning of the reading order from among the nodes discovered above.
+1. 找到屏幕上 `top` 值最高的节点矩形。2. 找到所有与该最高矩形的上下边缘所定义的无限水平条带相交的其他节点。3. 从上述发现的节点中，挑选出阅读顺序上最靠前的那个。
 
-It uses the ambient [Directionality] in the context for the enclosing [FocusTraversalGroup] to determine which direction is "reading order".
+它使用外层 [FocusTraversalGroup] 上下文中环境的 [Directionality] 来确定哪个方向是"阅读顺序"。
 
-See also:
+另请参阅：
 
-- [FocusNode], for a description of the focus system.
-- [FocusTraversalGroup], a widget that groups together and imposes a traversal policy on the [Focus] nodes below it in the widget hierarchy.
-- [WidgetOrderTraversalPolicy], a policy that relies on the widget creation order to describe the order of traversal.
-- [DirectionalFocusTraversalPolicyMixin] a mixin class that implements focus traversal in a direction.
-- [OrderedTraversalPolicy], a policy that describes the order explicitly using [FocusTraversalOrder] widgets.
+- [FocusNode]：关于焦点系统的说明。
+- [FocusTraversalGroup]：将组件树层级中位于其下方的 [Focus] 节点分组，并为其施加遍历策略的组件。
+- [WidgetOrderTraversalPolicy]：依据组件创建顺序来描述遍历顺序的策略。
+- [DirectionalFocusTraversalPolicyMixin]：实现按方向进行焦点遍历的 mixin 类。
+- [OrderedTraversalPolicy]：通过 [FocusTraversalOrder] 组件显式描述遍历顺序的策略。
 
 ## 构造函数
 
@@ -29,7 +29,7 @@ ReadingOrderTraversalPolicy({
 })
 ```
 
-Constructs a traversal policy that orders the widgets in "reading order".
+构造一个按"阅读顺序"为组件排序的遍历策略。
 
 {@macro flutter.widgets.FocusTraversalPolicy.requestFocusCallback}
 
@@ -41,5 +41,4 @@ Constructs a traversal policy that orders the widgets in "reading order".
 Iterable<FocusNode> sort(Iterable<FocusNode> nodes)
 ```
 
-Sorts the input focus nodes into reading order.
-
+将输入的焦点节点按阅读顺序排序。

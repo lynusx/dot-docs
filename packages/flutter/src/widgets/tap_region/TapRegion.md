@@ -3,24 +3,24 @@ title: TapRegion
 slug: TapRegion-class
 ---
 
-A widget that defines a region that can detect taps inside or outside of itself and any group of regions it belongs to, without participating in the [gesture disambiguation](https://flutter.dev/to/gesture-disambiguation) system (other than to consume tap down events if [consumeOutsideTaps] is true).
+一个组件，用于定义一个可以检测其自身内部或外部，以及其所属分组内任意区域点按情况的区域，且不参与[手势消歧](https://flutter.dev/to/gesture-disambiguation)系统（除非 [consumeOutsideTaps] 为 true，此时会消耗点按按下事件）。
 
-This widget indicates to the nearest ancestor [TapRegionSurface] that the region occupied by its child will participate in the tap detection for that surface.
+该组件会向距其最近的祖先 [TapRegionSurface] 表明，其子组件所占据的区域将参与该 surface 的点按检测。
 
-If this region belongs to a group (by virtue of its [groupId]), all the regions in the group will act as one.
+如果该区域属于某个分组（通过其 [groupId] 确定），则该分组中的所有区域会作为一个整体运作。
 
-If there is no [TapRegionSurface] ancestor, [TapRegion] will do nothing.
+如果不存在 [TapRegionSurface] 祖先，则 [TapRegion] 不会执行任何操作。
 
-[TapRegion] is aware of the [Route]s in the [Navigator], so that [onTapOutside] or [onTapUpOutside] isn't called after the user navigates to a different page.
+[TapRegion] 能够感知 [Navigator] 中的 [Route]，因此在用户导航到另一个页面之后，不会再调用 [onTapOutside] 或 [onTapUpOutside]。
 
 {@tool dartpad}
-This example shows a [TapRegion] that updates a status message when taps are detected inside or outside of the outlined area.
+本示例展示了一个 [TapRegion]，当检测到在其轮廓区域内部或外部发生点按时，会更新状态消息。
 
 ** See code in examples/api/lib/widgets/tap_region/tap_region.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This example shows two [TapRegion]s sharing a [groupId]. Tapping inside either box triggers [onTapInside] for both, and tapping outside triggers [onTapOutside] for both, because grouped regions are treated as one.
+本示例展示了两个共享同一个 [groupId] 的 [TapRegion]。由于分组内的区域被视为一个整体，点按其中任意一个框的内部都会触发两者的 [onTapInside]，点按外部都会触发两者的 [onTapOutside]。
 
 ** See code in examples/api/lib/widgets/tap_region/tap_region.1.dart **
 {@end-tool}
@@ -45,70 +45,82 @@ const TapRegion({
 })
 ```
 
-Creates a const [TapRegion].
+创建一个 const 的 [TapRegion]。
 
-The [child] argument is required.
+[child] 参数是必需的。
 
 ## 实例属性
 
 ### behavior
-How to behave during hit testing when deciding how the hit test propagates to children and whether to consider targets behind this [TapRegion].
 
-Defaults to [HitTestBehavior.deferToChild].
+在命中测试期间，决定命中测试如何向子组件传播，以及是否考虑该 [TapRegion] 后方目标的行为方式。
 
-See [HitTestBehavior] for the allowed values and their meanings.
+默认值为 [HitTestBehavior.deferToChild]。
+
+允许的取值及其含义参见 [HitTestBehavior]。
 
 ### consumeOutsideTaps
-If true, then the group that this region belongs to will stop the propagation of all events in the gesture arena.
 
-This is useful if you want to block events from being given to a [GestureDetector] when [onTapOutside] is called.
+如果为 true，那么该区域所属的分组会阻止所有事件在手势竞技场（gesture arena）中继续传播。
 
-If other [TapRegion]s with the same [groupId] have [consumeOutsideTaps] set to false, but this one is true, then this one will take precedence, and the event will be consumed.
+如果你希望在调用 [onTapOutside] 时阻止事件传递给 [GestureDetector]，这个属性会很有用。
 
-Defaults to false.
+如果同一 [groupId] 下的其他 [TapRegion] 将 [consumeOutsideTaps] 设为 false，而这一个设为 true，那么这一个会优先生效，该事件会被消耗掉。
+
+默认值为 false。
 
 ### debugLabel
-An optional debug label to help with debugging in debug mode.
 
-Will be null in release mode.
+一个可选的调试标签，用于在调试模式下辅助调试。
+
+在发布模式下为 null。
 
 ### enabled
-Whether or not this [TapRegion] is enabled as part of the composite region.
+
+该 [TapRegion] 是否作为组合区域的一部分处于启用状态。
 
 ### groupId
-An optional group ID that groups [TapRegion]s together so that they operate as one region. If any member of a group is hit by a particular tap, then the [onTapOutside] / [onTapUpOutside] will not be called for any members of the group. If any member of the group is hit, then all members will have their [onTapInside] / [onTapUpInside] called.
 
-If the group id is null, then only this region is hit tested.
+一个可选的分组 ID，用于将多个 [TapRegion] 分为一组，使它们作为一个区域运作。如果某次点按命中了分组中的某个成员，那么该分组中所有成员的 [onTapOutside] / [onTapUpOutside] 都不会被调用。如果分组中的某个成员被命中，那么所有成员的 [onTapInside] / [onTapUpInside] 都会被调用。
+
+如果分组 ID 为 null，则只对该区域自身进行命中测试。
 
 ### onTapInside
-A callback to be invoked when a tap down is detected inside of this [TapRegion], or any other tap region with the same [groupId], if any.
 
-The [PointerDownEvent] passed to the function is the event that caused the notification. If this region is part of a group (i.e. [groupId] is set), then it's possible that the event may be outside of this immediate region, although it will be within the region of one of the group members.
+当检测到在该 [TapRegion] 内部（或任何与其具有相同 [groupId] 的其他点按区域内部，如果有的话）发生按下时调用的回调。
 
-See also:
-- [onTapUpInside], which is called when a tap up is detected inside of this region.
+传给该函数的 [PointerDownEvent] 就是引发本次通知的事件。如果该区域属于某个分组（即设置了 [groupId]），那么该事件也有可能发生在该区域自身范围之外，但一定会在分组中某个成员的区域范围之内。
+
+另请参阅：
+
+- [onTapUpInside]，当检测到在该区域内部发生抬起时调用。
 
 ### onTapOutside
-A callback to be invoked when a tap down is detected outside of this [TapRegion] and any other region with the same [groupId], if any.
 
-The [PointerDownEvent] passed to the function is the event that caused the notification. If this region is part of a group (i.e. [groupId] is set), then it's possible that the event may be outside of this immediate region, although it will be within the region of one of the group members.
+当检测到在该 [TapRegion] 及任何与其具有相同 [groupId] 的其他区域之外（如果有的话）发生按下时调用的回调。
 
-See also:
-- [onTapUpOutside], which is called when a tap up is detected outside of this region.
+传给该函数的 [PointerDownEvent] 就是引发本次通知的事件。如果该区域属于某个分组（即设置了 [groupId]），那么该事件也有可能发生在该区域自身范围之外，但一定会在分组中某个成员的区域范围之内。
+
+另请参阅：
+
+- [onTapUpOutside]，当检测到在该区域外部发生抬起时调用。
 
 ### onTapUpInside
-A callback to be invoked when a tap up is detected inside of this [TapRegion], or any other tap region with the same [groupId], if any.
 
-The [PointerUpEvent] passed to the function is the event that caused the notification. If this region is part of a group (i.e. [groupId] is set), then it's possible that the event may be outside of this immediate region, although it will be within the region of one of the group members.
+当检测到在该 [TapRegion] 内部（或任何与其具有相同 [groupId] 的其他点按区域内部，如果有的话）发生抬起时调用的回调。
 
-See also:
-- [onTapInside], which is called when a tap down is detected inside of this region.
+传给该函数的 [PointerUpEvent] 就是引发本次通知的事件。如果该区域属于某个分组（即设置了 [groupId]），那么该事件也有可能发生在该区域自身范围之外，但一定会在分组中某个成员的区域范围之内。
+
+另请参阅：
+
+- [onTapInside]，当检测到在该区域内部发生按下时调用。
 
 ### onTapUpOutside
-A callback to be invoked when a tap up is detected outside of this [TapRegion] and any other region with the same [groupId], if any.
 
-The [PointerUpEvent] passed to the function is the event that caused the notification. If this region is part of a group (i.e. [groupId] is set), then it's possible that the event may be outside of this immediate region, although it will be within the region of one of the group members.
+当检测到在该 [TapRegion] 及任何与其具有相同 [groupId] 的其他区域之外（如果有的话）发生抬起时调用的回调。
 
-See also:
-- [onTapOutside], which is called when a tap down is detected outside of this region.
+传给该函数的 [PointerUpEvent] 就是引发本次通知的事件。如果该区域属于某个分组（即设置了 [groupId]），那么该事件也有可能发生在该区域自身范围之外，但一定会在分组中某个成员的区域范围之内。
 
+另请参阅：
+
+- [onTapOutside]，当检测到在该区域外部发生按下时调用。

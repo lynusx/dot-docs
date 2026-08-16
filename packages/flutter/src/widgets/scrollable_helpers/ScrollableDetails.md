@@ -3,9 +3,9 @@ title: ScrollableDetails
 slug: ScrollableDetails-class
 ---
 
-Describes the aspects of a Scrollable widget to inform inherited widgets like [ScrollBehavior] for decorating or enumerate the properties of combined Scrollables, such as [TwoDimensionalScrollable].
+描述 Scrollable 组件的各个方面，以便通知 [ScrollBehavior] 之类的继承组件进行装饰，或枚举组合型 Scrollable（例如 [TwoDimensionalScrollable]）的属性。
 
-Decorations like [GlowingOverscrollIndicator]s and [Scrollbar]s require information about the Scrollable in order to be initialized.
+[GlowingOverscrollIndicator] 和 [Scrollbar] 之类的装饰效果在初始化时需要用到 Scrollable 的相关信息。
 
 ## 构造函数
 
@@ -27,7 +27,7 @@ const ScrollableDetails({
 })
 ```
 
-Creates a set of details describing the [Scrollable].
+创建一组描述 [Scrollable] 的详情。
 
 ### horizontal
 
@@ -40,7 +40,7 @@ const ScrollableDetails.horizontal({
 })
 ```
 
-A constructor specific to a [Scrollable] with an [Axis.horizontal].
+专用于 [Axis.horizontal] 方向 [Scrollable] 的构造函数。
 
 ### vertical
 
@@ -53,30 +53,35 @@ const ScrollableDetails.vertical({
 })
 ```
 
-A constructor specific to a [Scrollable] with an [Axis.vertical].
+专用于 [Axis.vertical] 方向 [Scrollable] 的构造函数。
 
 ## 实例属性
 
 ### clipBehavior
-no setter
-Deprecated getter for [decorationClipBehavior].
+
+无 setter
+[decorationClipBehavior] 的已弃用 getter。
 
 ### controller
+
 {@macro flutter.widgets.Scrollable.controller}
 
 ### decorationClipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-This can be used by [MaterialScrollBehavior] to clip a [StretchingOverscrollIndicator].
+[MaterialScrollBehavior] 可使用该属性来裁剪 [StretchingOverscrollIndicator]。
 
-This [Clip] does not affect the [Viewport.clipBehavior], but is rather passed from the same value by [Scrollable] so that decorators like [StretchingOverscrollIndicator] honor the same clip.
+该 [Clip] 不会影响 [Viewport.clipBehavior]，而是由 [Scrollable] 从同一个值传递而来，以便 [StretchingOverscrollIndicator] 之类的装饰器遵循相同的裁剪方式。
 
-Defaults to null.
+默认值为 null。
 
 ### direction
+
 {@macro flutter.widgets.Scrollable.axisDirection}
 
 ### physics
+
 {@macro flutter.widgets.Scrollable.physics}
 
 ## 实例方法
@@ -92,5 +97,4 @@ ScrollableDetails copyWith({
 })
 ```
 
-Copy the current [ScrollableDetails] with the given values replacing the current values.
-
+复制当前的 [ScrollableDetails]，并用给定的值替换当前的值。

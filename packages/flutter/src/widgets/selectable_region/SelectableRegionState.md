@@ -3,47 +3,53 @@ title: SelectableRegionState
 slug: SelectableRegionState-class
 ---
 
-State for a [SelectableRegion].
+[SelectableRegion] 的 State。
 
 ## 实例属性
 
 ### contextMenuAnchors
-no setter
+
+无 setter
 {@macro flutter.widgets.EditableText.getAnchors}
 
-See also:
+另请参阅：
 
-- [contextMenuButtonItems], which provides the [ContextMenuButtonItem]s for the default context menu buttons.
+- [contextMenuButtonItems]，它为默认上下文菜单按钮提供 [ContextMenuButtonItem]。
 
 ### contextMenuButtonItems
-no setter
-Returns the [ContextMenuButtonItem]s representing the buttons in this platform's default selection menu.
 
-See also:
+无 setter
+返回一组 [ContextMenuButtonItem]，代表当前平台默认选择菜单中的按钮。
 
-- [SelectableRegion.getSelectableButtonItems], which performs a similar role, but for any selectable text, not just specifically SelectableRegion.
-- [EditableTextState.contextMenuButtonItems], which performs a similar role but for content that is not just selectable but also editable.
-- [contextMenuAnchors], which provides the anchor points for the default context menu.
-- [AdaptiveTextSelectionToolbar], which builds the toolbar itself, and can take a list of [ContextMenuButtonItem]s with [AdaptiveTextSelectionToolbar.buttonItems].
-- [AdaptiveTextSelectionToolbar.getAdaptiveButtons], which builds the button Widgets for the current platform given [ContextMenuButtonItem]s.
+另请参阅：
+
+- [SelectableRegion.getSelectableButtonItems]，它扮演类似角色，但适用于任何可选择文本，而不仅限于 SelectableRegion。
+- [EditableTextState.contextMenuButtonItems]，它扮演类似角色，但针对的是不仅可选择还可编辑的内容。
+- [contextMenuAnchors]，它提供默认上下文菜单的锚点位置。
+- [AdaptiveTextSelectionToolbar]，它构建工具栏本身，可通过 [AdaptiveTextSelectionToolbar.buttonItems] 接收一组 [ContextMenuButtonItem]。
+- [AdaptiveTextSelectionToolbar.getAdaptiveButtons]，它根据给定的 [ContextMenuButtonItem] 为当前平台构建按钮组件。
 
 ### endGlyphHeight
-no setter
-The line height at the end of the current selection.
+
+无 setter
+当前选区末端的行高。
 
 ### selectionEndpoints
-no setter
-Returns the local coordinates of the endpoints of the current selection.
+
+无 setter
+返回当前选区各端点的局部坐标。
 
 ### selectionOverlay
-no setter
-The [SelectionOverlay] that is currently visible on the screen.
 
-Can be null if there is no visible [SelectionOverlay].
+无 setter
+当前屏幕上可见的 [SelectionOverlay]。
+
+如果没有可见的 [SelectionOverlay]，则可能为 null。
 
 ### startGlyphHeight
-no setter
-The line height at the start of the current selection.
+
+无 setter
+当前选区起始处的行高。
 
 ## 实例方法
 
@@ -53,5 +59,4 @@ The line height at the start of the current selection.
 void clearSelection()
 ```
 
-Removes the ongoing selection for this [SelectableRegion].
-
+移除此 [SelectableRegion] 上正在进行的选区。

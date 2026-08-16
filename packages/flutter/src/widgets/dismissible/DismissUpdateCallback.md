@@ -7,7 +7,6 @@ slug: DismissUpdateCallback-typedef
 typedef DismissUpdateCallback = void Function(DismissUpdateDetails details)
 ```
 
-Signature used by [Dismissible] to indicate that the dismissible has been dragged.
+[Dismissible] 用于表明该可清除组件已被拖动的函数签名。
 
-Used by [Dismissible.onUpdate].
-
+由 [Dismissible.onUpdate] 使用。

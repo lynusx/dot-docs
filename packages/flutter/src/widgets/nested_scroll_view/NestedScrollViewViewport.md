@@ -3,9 +3,9 @@ title: NestedScrollViewViewport
 slug: NestedScrollViewViewport-class
 ---
 
-The [Viewport] variant used by [NestedScrollView].
+[NestedScrollView] 所使用的 [Viewport] 变体。
 
-This viewport takes a [SliverOverlapAbsorberHandle] and notifies it any time the viewport needs to recompute its layout (e.g. when it is scrolled).
+该视口持有一个 [SliverOverlapAbsorberHandle]，并会在每次需要重新计算布局时（例如被滚动时）通知它。
 
 ## 构造函数
 
@@ -25,10 +25,10 @@ NestedScrollViewViewport({
 })
 ```
 
-Creates a variant of [Viewport] that has a [SliverOverlapAbsorberHandle].
+创建一个带有 [SliverOverlapAbsorberHandle] 的 [Viewport] 变体。
 
 ## 实例属性
 
 ### handle
-The handle to the [SliverOverlapAbsorber] that is feeding this injector.
 
+提供给该 injector 数据的 [SliverOverlapAbsorber] 所对应的 handle。

@@ -3,7 +3,7 @@ title: RawMenuOverlayInfo
 slug: RawMenuOverlayInfo-class
 ---
 
-Anchor and menu information passed to [RawMenuAnchor].
+传给 [RawMenuAnchor] 的锚点和菜单信息。
 
 ## 构造函数
 
@@ -18,21 +18,24 @@ const RawMenuOverlayInfo({
 })
 ```
 
-Creates a [RawMenuOverlayInfo].
+创建一个 [RawMenuOverlayInfo]。
 
 ## 实例属性
 
 ### anchorRect
-The position of the anchor widget that the menu is attached to, relative to the nearest ancestor [Overlay] when [RawMenuAnchor.useRootOverlay] is false, or the root [Overlay] when [RawMenuAnchor.useRootOverlay] is true.
+
+菜单所附加的锚点组件的位置：当 [RawMenuAnchor.useRootOverlay] 为 false 时，相对于最近的祖先 [Overlay]；当为 true 时，相对于根 [Overlay]。
 
 ### overlaySize
-The [Size] of the overlay that the menu is being shown in.
+
+显示该菜单所在浮层的 [Size]。
 
 ### position
-The `position` argument passed to [MenuController.open].
 
-The position should be used to offset the menu relative to the top-left corner of the anchor.
+传给 [MenuController.open] 的 `position` 参数。
+
+该位置应用于相对锚点左上角对菜单做偏移。
 
 ### tapRegionGroupId
-The [TapRegion.groupId] of the [TapRegion] that wraps widgets in this menu system.
 
+包裹该菜单系统内组件的 [TapRegion] 的 [TapRegion.groupId]。

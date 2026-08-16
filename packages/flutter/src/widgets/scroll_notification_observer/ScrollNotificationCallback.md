@@ -8,7 +8,6 @@ typedef ScrollNotificationCallback =
     void Function(ScrollNotification notification)
 ```
 
-A [ScrollNotification] listener for [ScrollNotificationObserver].
+[ScrollNotificationObserver] 所使用的 [ScrollNotification] 监听器。
 
-[ScrollNotificationObserver] is similar to [NotificationListener]. It supports a listener list instead of just a single listener and its listeners run unconditionally, they do not require a gating boolean return value.
-
+[ScrollNotificationObserver] 与 [NotificationListener] 类似，不同之处在于它支持一个监听器列表而非单个监听器，且其监听器无条件执行，不需要通过布尔返回值来判断是否继续传播。

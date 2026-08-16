@@ -3,46 +3,46 @@ title: Container
 slug: Container-class
 ---
 
-A convenience widget that combines common painting, positioning, and sizing widgets.
+一个组合了常见绘制、定位和尺寸调整功能的便捷组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=c1xLMaTUWCY}
 
-A container first surrounds the child with [padding] (inflated by any borders present in the [decoration]) and then applies additional [constraints] to the padded extent (incorporating the `width` and `height` as constraints, if either is non-null). The container is then surrounded by additional empty space described from the [margin].
+一个 container 首先用 [padding]（会因 [decoration] 中存在的任何边框而膨胀）包围子组件，然后对内边距之后的范围施加额外的 [constraints]（如果 `width` 或 `height` 非空，会将它们也纳入约束）。随后，container 外围会再包裹一层由 [margin] 描述的额外空白区域。
 
-During painting, the container first applies the given [transform], then paints the [decoration] to fill the padded extent, then it paints the child, and finally paints the [foregroundDecoration], also filling the padded extent.
+在绘制期间，container 首先应用给定的 [transform]，然后绘制 [decoration] 以填充内边距之后的范围，接着绘制子组件，最后绘制 [foregroundDecoration]，同样填充内边距之后的范围。
 
-Containers with no children try to be as big as possible unless the incoming constraints are unbounded, in which case they try to be as small as possible. Containers with children size themselves to their children. The `width`, `height`, and [constraints] arguments to the constructor override this.
+没有子组件的 container 会尝试尽可能地大，除非传入的约束是无界的，此时它会尝试尽可能地小。有子组件的 container 会让自身尺寸匹配子组件。构造函数中的 `width`、`height` 和 [constraints] 参数会覆盖这一默认行为。
 
-By default, containers return false for all hit tests. If the [color] property is specified, the hit testing is handled by [ColoredBox], which always returns true. If the [decoration] or [foregroundDecoration] properties are specified, hit testing is handled by [Decoration.hitTest].
+默认情况下，container 在所有命中测试中都返回 false。如果指定了 [color] 属性，命中测试会由 [ColoredBox] 处理，后者总是返回 true。如果指定了 [decoration] 或 [foregroundDecoration] 属性，命中测试会由 [Decoration.hitTest] 处理。
 
-## Layout behavior
+## 布局行为
 
-_See [BoxConstraints] for an introduction to box layout models._
+_关于 box 布局模型的介绍，请参阅 [BoxConstraints]。_
 
-Since [Container] combines a number of other widgets each with their own layout behavior, [Container]'s layout behavior is somewhat complicated.
+由于 [Container] 组合了多个各自具有自身布局行为的其他组件，[Container] 的布局行为略显复杂。
 
-Summary: [Container] tries, in order: to honor [alignment], to size itself to the [child], to honor the `width`, `height`, and [constraints], to expand to fit the parent, to be as small as possible.
+概括来说：[Container] 会依次尝试：遵循 [alignment]、让自身尺寸匹配 [child]、遵循 `width`、`height` 和 [constraints]、扩展以填满父组件、尽可能地小。
 
-More specifically:
+更具体地说：
 
-If the widget has no child, no `height`, no `width`, no [constraints], and the parent provides unbounded constraints, then [Container] tries to size as small as possible.
+如果该组件没有子组件、没有 `height`、没有 `width`、没有 [constraints]，且父组件提供的是无界约束，那么 [Container] 会尝试尽可能地小。
 
-If the widget has no child and no [alignment], but a `height`, `width`, or [constraints] are provided, then the [Container] tries to be as small as possible given the combination of those constraints and the parent's constraints.
+如果该组件没有子组件、没有 [alignment]，但提供了 `height`、`width` 或 [constraints]，那么 [Container] 会在这些约束与父组件约束的组合限制下，尝试尽可能地小。
 
-If the widget has no child, no `height`, no `width`, no [constraints], and no [alignment], but the parent provides bounded constraints, then [Container] expands to fit the constraints provided by the parent.
+如果该组件没有子组件、没有 `height`、没有 `width`、没有 [constraints]、也没有 [alignment]，但父组件提供的是有界约束，那么 [Container] 会扩展以填满父组件提供的约束。
 
-If the widget has an [alignment], and the parent provides unbounded constraints, then the [Container] tries to size itself around the child.
+如果该组件有 [alignment]，且父组件提供的是无界约束，那么 [Container] 会尝试让自身尺寸围绕子组件。
 
-If the widget has an [alignment], and the parent provides bounded constraints, then the [Container] tries to expand to fit the parent, and then positions the child within itself as per the [alignment].
+如果该组件有 [alignment]，且父组件提供的是有界约束，那么 [Container] 会尝试扩展以填满父组件，然后根据 [alignment] 在自身内部定位子组件。
 
-Otherwise, the widget has a [child] but no `height`, no `width`, no [constraints], and no [alignment], and the [Container] passes the constraints from the parent to the child and sizes itself to match the child.
+否则，该组件有 [child]，但没有 `height`、没有 `width`、没有 [constraints]、也没有 [alignment]，此时 [Container] 会将父组件的约束原样传递给子组件，并让自身尺寸匹配子组件。
 
-The [margin] and [padding] properties also affect the layout, as described in the documentation for those properties. (Their effects merely augment the rules described above.) The [decoration] can implicitly increase the [padding] (e.g. borders in a [BoxDecoration] contribute to the [padding]); see [Decoration.padding].
+[margin] 和 [padding] 属性同样会影响布局，具体如这两个属性各自的文档所述（它们的效果只是对上述规则的补充）。[decoration] 可能会隐式地增大 [padding]（例如 [BoxDecoration] 中的边框会计入 [padding]）；参见 [Decoration.padding]。
 
-## Example
+## 示例
 
 {@tool snippet}
-This example shows a 48x48 amber square (placed inside a [Center] widget in case the parent widget has its own opinions regarding the size that the [Container] should take), with a margin so that it stays away from neighboring widgets:
+这个示例展示了一个 48x48 的琥珀色正方形（放在一个 [Center] 组件内，以防父组件对 [Container] 应采用的尺寸有自己的想法），并带有外边距，使其与相邻组件保持距离：
 
 ![An amber colored container with the dimensions of 48 square pixels.](https://flutter.github.io/assets-for-api-docs/assets/widgets/container_a.png)
 
@@ -56,11 +56,12 @@ Center(
   ),
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
 
-This example shows how to use many of the features of [Container] at once. The [constraints] are set to fit the font size plus ample headroom vertically, while expanding horizontally to fit the parent. The [padding] is used to make sure there is space between the contents and the text. The [color] makes the box blue. The [alignment] causes the [child] to be centered in the box. Finally, the [transform] applies a slight rotation to the entire contraption to complete the effect.
+这个示例展示了如何同时使用 [Container] 的多种特性。[constraints] 被设置为在垂直方向上容纳字体大小并留出充足余量，同时在水平方向上扩展以填满父组件。[padding] 用于确保内容和文字之间留有间距。[color] 让盒子呈现蓝色。[alignment] 让 [child] 在盒子中居中。最后，[transform] 对整个装置施加轻微的旋转，以完成整体效果。
 
 ![A blue rectangular container with 'Hello World' in the center, rotated slightly in the z axis.](https://flutter.github.io/assets-for-api-docs/assets/widgets/container_b.png)
 
@@ -80,15 +81,16 @@ Container(
         .copyWith(color: Colors.white)),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedContainer], a variant that smoothly animates the properties when they change.
-- [Border], which has a sample which uses [Container] heavily.
-- [Ink], which paints a [Decoration] on a [Material], allowing [InkResponse] and [InkWell] splashes to paint over them.
-- Cookbook: [Animate the properties of a container](https://docs.flutter.dev/cookbook/animation/animated-container)
-- The [catalog of layout widgets](https://docs.flutter.dev/ui/widgets/layout).
+- [AnimatedContainer]，该组件的一个变体，会在属性变化时平滑地进行动画过渡。
+- [Border]，其中有一个大量使用 [Container] 的示例。
+- [Ink]，在 [Material] 上绘制 [Decoration]，使 [InkResponse] 和 [InkWell] 的水波纹能够在其上方绘制。
+- Cookbook：[为容器的属性添加动画](https://docs.flutter.dev/cookbook/animation/animated-container)
+- [布局组件目录](https://docs.flutter.dev/ui/widgets/layout)。
 
 ## 构造函数
 
@@ -114,84 +116,95 @@ Container({
 })
 ```
 
-Creates a widget that combines common painting, positioning, and sizing widgets.
+创建一个组合了常见绘制、定位和尺寸调整功能的组件。
 
-The `height` and `width` values include the padding.
+`height` 和 `width` 的值包含了内边距在内。
 
-The `color` and `decoration` arguments cannot both be supplied, since it would potentially result in the decoration drawing over the background color. To supply a decoration with a color, use `decoration: BoxDecoration(color: color)`.
+不能同时提供 `color` 和 `decoration` 参数，因为这可能导致 decoration 覆盖绘制在背景色之上。若要提供带有颜色的 decoration，请使用 `decoration: BoxDecoration(color: color)`。
 
 ## 实例属性
 
 ### alignment
-Align the [child] within the container.
 
-If non-null, the container will expand to fill its parent and position its child within itself according to the given value. If the incoming constraints are unbounded, then the child will be shrink-wrapped instead.
+在容器内对齐 [child]。
 
-Ignored if [child] is null.
+如果非空，容器会扩展以填满其父组件，并根据给定值在自身内部定位子组件。如果传入的约束是无界的，子组件会改为按其自身尺寸紧密包裹（shrink-wrapped）。
 
-See also:
+如果 [child] 为空，此属性会被忽略。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个提供便捷常量的类，通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional]，与 [Alignment] 类似，但用于指定相对文本方向的对齐方式。
 
 ### child
-The [child] contained by the container.
 
-If null, and if the [constraints] are unbounded or also null, the container will expand to fill all available space in its parent, unless the parent provides unbounded constraints, in which case the container will attempt to be as small as possible.
+该容器所包含的 [child]。
+
+如果为空，且 [constraints] 为无界或同样为空，容器会扩展以填满其父组件中所有可用空间，除非父组件提供的是无界约束，此时容器会尝试尽可能地小。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### clipBehavior
-The clip behavior when [Container.decoration] is not null.
 
-Defaults to [Clip.none]. Must be [Clip.none] if [decoration] is null.
+当 [Container.decoration] 非空时的裁剪行为。
 
-If a clip is to be applied, the [Decoration.getClipPath] method for the provided decoration must return a clip path. (This is not supported by all decorations; the default implementation of that method throws an [UnsupportedError].)
+默认为 [Clip.none]。如果 [decoration] 为空，则该值必须为 [Clip.none]。
+
+如果要应用裁剪，所提供 decoration 的 [Decoration.getClipPath] 方法必须返回一条裁剪路径（并非所有 decoration 都支持这一点；该方法的默认实现会抛出 [UnsupportedError]）。
 
 ### color
-The color to paint behind the [child].
 
-This property should be preferred when the background is a simple color. For other cases, such as gradients or images, use the [decoration] property.
+在 [child] 后方绘制的颜色。
 
-If the [decoration] is used, this property must be null. A background color may still be painted by the [decoration] even if this property is null.
+当背景是纯色时，应优先使用此属性。对于渐变、图片等其他情况，请使用 [decoration] 属性。
+
+如果使用了 [decoration]，此属性必须为空。即使此属性为空，[decoration] 仍有可能绘制背景色。
 
 ### constraints
-Additional constraints to apply to the child.
 
-The constructor `width` and `height` arguments are combined with the `constraints` argument to set this property.
+施加到子组件上的额外约束。
 
-The [padding] goes inside the constraints.
+构造函数的 `width` 和 `height` 参数会与 `constraints` 参数结合，共同设置此属性。
+
+[padding] 位于约束范围之内。
 
 ### decoration
-The decoration to paint behind the [child].
 
-Use the [color] property to specify a simple solid color.
+在 [child] 后方绘制的 decoration。
 
-The [child] is not clipped to the decoration. To clip a child to the shape of a particular [ShapeDecoration], consider using a [ClipPath] widget.
+要指定简单的纯色，请使用 [color] 属性。
+
+[child] 不会按 decoration 的形状被裁剪。要将子组件裁剪为特定 [ShapeDecoration] 的形状，可以考虑使用 [ClipPath] 组件。
 
 ### foregroundDecoration
-The decoration to paint in front of the [child].
+
+在 [child] 前方绘制的 decoration。
 
 ### isAntiAlias
+
 {@macro flutter.widgets.ColoredBox.isAntiAlias}
 
 ### margin
-Empty space to surround the [decoration] and [child].
+
+围绕 [decoration] 和 [child] 的空白区域。
 
 ### padding
-Empty space to inscribe inside the [decoration]. The [child], if any, is placed inside this padding.
 
-This padding is in addition to any padding inherent in the [decoration]; see [Decoration.padding].
+在 [decoration] 内部预留的空白区域。如果有 [child]，它会被放置在这块内边距区域内。
+
+这份内边距是在 [decoration] 自身固有内边距之外额外附加的；参见 [Decoration.padding]。
 
 ### transform
-The transformation matrix to apply before painting the container.
+
+绘制容器之前应用的变换矩阵。
 
 ### transformAlignment
-The alignment of the origin, relative to the size of the container, if [transform] is specified.
 
-When [transform] is null, the value of this property is ignored.
+如果指定了 [transform]，该属性表示相对于容器尺寸而言的原点对齐方式。
 
-See also:
+当 [transform] 为空时，此属性的值会被忽略。
 
-- [Transform.alignment], which is set by this property.
+另请参阅：
 
+- [Transform.alignment]，由该属性设置。

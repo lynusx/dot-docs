@@ -3,18 +3,18 @@ title: SliverEnsureSemantics
 slug: SliverEnsureSemantics-class
 ---
 
-A sliver that ensures its sliver child is included in the semantics tree.
+一个确保其 sliver 子组件被包含在语义树中的 sliver。
 
-This sliver ensures that its child sliver is still visited by the [RenderViewport] when constructing the semantics tree, and is not clipped out of the semantics tree by the [RenderViewport] when it is outside the current viewport and outside the cache extent.
+该 sliver 确保在构建语义树时，其子 sliver 仍然会被 [RenderViewport] 访问，并且在其位于当前视口和缓存范围之外时，不会被 [RenderViewport] 从语义树中裁剪掉。
 
-The child sliver may still be excluded from the semantics tree if its [RenderSliver] does not provide a valid [RenderSliver.semanticBounds]. This sliver does not guarantee its child sliver is laid out.
+如果子 sliver 的 [RenderSliver] 没有提供有效的 [RenderSliver.semanticBounds]，该子 sliver 仍可能被排除在语义树之外。该 sliver 并不保证其子 sliver 一定会被布局。
 
-Be mindful when positioning [SliverEnsureSemantics] in a [CustomScrollView] after slivers that build their children lazily, like [SliverList]. Lazy slivers might underestimate the total scrollable size (scroll extent) before the [SliverEnsureSemantics] widget. This inaccuracy can cause problems for assistive technologies (e.g., screen readers), which rely on a correct scroll extent to navigate properly; they might fail to scroll accurately to the content wrapped by [SliverEnsureSemantics].
+在 [CustomScrollView] 中，将 [SliverEnsureSemantics] 放置在像 [SliverList] 这样懒加载构建子组件的 sliver 之后时需要格外小心。懒加载的 sliver 可能会在 [SliverEnsureSemantics] 组件之前低估可滚动内容的总大小（滚动范围）。这种不准确会给依赖正确滚动范围才能正常导航的辅助技术（例如屏幕阅读器）带来问题，它们可能无法准确滚动到被 [SliverEnsureSemantics] 包裹的内容。
 
-To avoid this potential issue and ensure the scroll extent is calculated accurately up to this sliver, it's recommended to use slivers that can determine their extent precisely beforehand. Instead of [SliverList], consider using [SliverFixedExtentList], [SliverVariedExtentList], or [SliverPrototypeExtentList]. If using [SliverGrid], ensure it employs a delegate such as [SliverGridDelegateWithFixedCrossAxisCount] or [SliverGridDelegateWithMaxCrossAxisExtent]. Using these alternatives guarantees that the scrollable area's size is known accurately, allowing assistive technologies to function correctly with [SliverEnsureSemantics].
+为避免这一潜在问题，并确保滚动范围能被准确计算到该 sliver 为止，建议使用能够预先精确确定其范围的 sliver。可以考虑使用 [SliverFixedExtentList]、[SliverVariedExtentList] 或 [SliverPrototypeExtentList] 来代替 [SliverList]。如果使用 [SliverGrid]，请确保它采用了诸如 [SliverGridDelegateWithFixedCrossAxisCount] 或 [SliverGridDelegateWithMaxCrossAxisExtent] 之类的委托。使用这些替代方案可以保证准确获知可滚动区域的大小，从而使辅助技术能够与 [SliverEnsureSemantics] 正常配合工作。
 
 {@tool dartpad}
-This example shows how to use [SliverEnsureSemantics] to keep certain headers and lists available to assistive technologies while they are outside the current viewport and cache extent.
+此示例展示了如何使用 [SliverEnsureSemantics]，使某些标题和列表在位于当前视口和缓存范围之外时，仍能被辅助技术所访问。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_ensure_semantics.0.dart **
 {@end-tool}
@@ -27,5 +27,4 @@ This example shows how to use [SliverEnsureSemantics] to keep certain headers an
 const SliverEnsureSemantics({Key? key, required Widget sliver})
 ```
 
-Creates a sliver that ensures its sliver child is included in the semantics tree.
-
+创建一个确保其 sliver 子组件被包含在语义树中的 sliver。

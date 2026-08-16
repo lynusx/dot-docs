@@ -12,7 +12,6 @@ typedef TreeSliverNodeBuilder =
     )
 ```
 
-Signature for a function that creates a [Widget] to represent the given [TreeSliverNode] in the [TreeSliver].
+用于创建 [Widget] 以在 [TreeSliver] 中表示给定 [TreeSliverNode] 的函数签名。
 
-Used by [TreeSliver.treeNodeBuilder] to build rows on demand for the tree.
-
+由 [TreeSliver.treeNodeBuilder] 使用，按需为树构建各行。

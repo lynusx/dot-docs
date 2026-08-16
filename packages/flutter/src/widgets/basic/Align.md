@@ -3,17 +3,17 @@ title: Align
 slug: Align-class
 ---
 
-A widget that aligns its child within itself and optionally sizes itself based on the child's size.
+一个在自身范围内对齐其子组件、并可选择根据子组件大小调整自身大小的组件。
 
-For example, to align a box at the bottom right, you would pass this box a tight constraint that is bigger than the child's natural size, with an alignment of [Alignment.bottomRight].
+例如，要将一个盒子对齐到右下角，你可以给这个盒子传入一个比子组件自然大小更大的紧约束（tight constraint），并将 alignment 设为 [Alignment.bottomRight]。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=g2E7yl3MwMk}
 
-This widget will be as big as possible if its dimensions are constrained and [widthFactor] and [heightFactor] are null. If a dimension is unconstrained and the corresponding size factor is null then the widget will match its child's size in that dimension. If a size factor is non-null then the corresponding dimension of this widget will be the product of the child's dimension and the size factor. For example if widthFactor is 2.0 then the width of this widget will always be twice its child's width.
+如果该组件的尺寸受到约束，且 [widthFactor] 和 [heightFactor] 均为 null，那么它会尽可能地大。如果某个维度不受约束，且对应的尺寸因子为 null，那么该组件在该维度上会与子组件大小一致。如果某个尺寸因子不为 null，那么该组件在对应维度上的尺寸就是子组件该维度尺寸与该因子的乘积。例如，如果 widthFactor 为 2.0，那么该组件的宽度将始终是其子组件宽度的两倍。
 
 {@tool snippet}
 
-The [Align] widget in this example uses one of the defined constants from [Alignment], [Alignment.topRight]. This places the [FlutterLogo] in the top right corner of the parent blue [Container].
+本示例中的 [Align] 组件使用了 [Alignment] 中定义的一个常量 [Alignment.topRight]，将 [FlutterLogo] 放置在父级蓝色 [Container] 的右上角。
 
 ![A blue square container with the Flutter logo in the top right corner.](https://flutter.github.io/assets-for-api-docs/assets/widgets/align_constant.png)
 
@@ -32,20 +32,21 @@ Center(
   ),
 )
 ```
+
 {@end-tool}
 
-## How it works
+## 工作原理
 
-The [alignment] property describes a point in the `child`'s coordinate system and a different point in the coordinate system of this widget. The [Align] widget positions the `child` such that both points are lined up on top of each other.
+[alignment] 属性描述了 `child` 坐标系中的一个点，以及该组件坐标系中的另一个点。[Align] 组件会定位 `child`，使这两个点重合。
 
 {@tool snippet}
 
-The [Alignment] used in the following example defines two points:
+以下示例中使用的 [Alignment] 定义了两个点：
 
-- (0.2 * width of [FlutterLogo]/2 + width of [FlutterLogo]/2, 0.6 * height of [FlutterLogo]/2 + height of [FlutterLogo]/2) = (36.0, 48.0) in the coordinate system of the [FlutterLogo].
-- (0.2 * width of [Align]/2 + width of [Align]/2, 0.6 * height of [Align]/2 + height of [Align]/2) = (72.0, 96.0) in the coordinate system of the [Align] widget (blue area).
+- ([FlutterLogo] 宽度的 0.2 * 一半 + [FlutterLogo] 宽度的一半, [FlutterLogo] 高度的 0.6 * 一半 + [FlutterLogo] 高度的一半) = (36.0, 48.0)，位于 [FlutterLogo] 的坐标系中。
+- ([Align] 宽度的 0.2 * 一半 + [Align] 宽度的一半, [Align] 高度的 0.6 * 一半 + [Align] 高度的一半) = (72.0, 96.0)，位于 [Align] 组件（蓝色区域）的坐标系中。
 
-The [Align] widget positions the [FlutterLogo] such that the two points are on top of each other. In this example, the top left of the [FlutterLogo] will be placed at (72.0, 96.0) - (36.0, 48.0) = (36.0, 48.0) from the top left of the [Align] widget.
+[Align] 组件会定位 [FlutterLogo]，使这两个点重合。在这个示例中，[FlutterLogo] 的左上角将被放置在距 [Align] 组件左上角 (72.0, 96.0) - (36.0, 48.0) = (36.0, 48.0) 的位置。
 
 ![A blue square container with the Flutter logo positioned according to the Alignment specified above. A point is marked at the center of the container for the origin of the Alignment coordinate system.](https://flutter.github.io/assets-for-api-docs/assets/widgets/align_alignment.png)
 
@@ -64,18 +65,19 @@ Center(
   ),
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
 
-The [FractionalOffset] used in the following example defines two points:
+以下示例中使用的 [FractionalOffset] 定义了两个点：
 
-- (0.2 * width of [FlutterLogo], 0.6 * height of [FlutterLogo]) = (12.0, 36.0) in the coordinate system of the [FlutterLogo].
-- (0.2 * width of [Align], 0.6 * height of [Align]) = (24.0, 72.0) in the coordinate system of the [Align] widget (blue area).
+- (0.2 * [FlutterLogo] 的宽度, 0.6 * [FlutterLogo] 的高度) = (12.0, 36.0)，位于 [FlutterLogo] 的坐标系中。
+- (0.2 * [Align] 的宽度, 0.6 * [Align] 的高度) = (24.0, 72.0)，位于 [Align] 组件（蓝色区域）的坐标系中。
 
-The [Align] widget positions the [FlutterLogo] such that the two points are on top of each other. In this example, the top left of the [FlutterLogo] will be placed at (24.0, 72.0) - (12.0, 36.0) = (12.0, 36.0) from the top left of the [Align] widget.
+[Align] 组件会定位 [FlutterLogo]，使这两个点重合。在这个示例中，[FlutterLogo] 的左上角将被放置在距 [Align] 组件左上角 (24.0, 72.0) - (12.0, 36.0) = (12.0, 36.0) 的位置。
 
-The [FractionalOffset] class uses a coordinate system with an origin in the top-left corner of the [Container] in difference to the center-oriented system used in the example above with [Alignment].
+与上面例子中以中心为原点的 [Alignment] 坐标系不同，[FractionalOffset] 类使用的坐标系以 [Container] 的左上角为原点。
 
 ![A blue square container with the Flutter logo positioned according to the FractionalOffset specified above. A point is marked at the top left corner of the container for the origin of the FractionalOffset coordinate system.](https://flutter.github.io/assets-for-api-docs/assets/widgets/align_fractional_offset.png)
 
@@ -94,15 +96,16 @@ Center(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedAlign], which animates changes in [alignment] smoothly over a given duration.
-- [CustomSingleChildLayout], which uses a delegate to control the layout of a single child.
-- [Center], which is the same as [Align] but with the [alignment] always set to [Alignment.center].
-- [FractionallySizedBox], which sizes its child based on a fraction of its own size and positions the child according to an [Alignment] value.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [AnimatedAlign]，它会在给定时长内平滑地为 [alignment] 的变化添加动画效果。
+- [CustomSingleChildLayout]，它使用一个委托（delegate）来控制单个子组件的布局。
+- [Center]，它与 [Align] 相同，只是 [alignment] 始终固定为 [Alignment.center]。
+- [FractionallySizedBox]，它根据自身大小的一个比例来调整子组件的大小，并根据 [Alignment] 值定位子组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -118,29 +121,31 @@ const Align({
 })
 ```
 
-Creates an alignment widget.
+创建一个对齐组件。
 
-The alignment defaults to [Alignment.center].
+alignment 默认为 [Alignment.center]。
 
 ## 实例属性
 
 ### alignment
-How to align the child.
 
-The x and y values of the [Alignment] control the horizontal and vertical alignment, respectively. An x value of -1.0 means that the left edge of the child is aligned with the left edge of the parent whereas an x value of 1.0 means that the right edge of the child is aligned with the right edge of the parent. Other values interpolate (and extrapolate) linearly. For example, a value of 0.0 means that the center of the child is aligned with the center of the parent.
+如何对齐子组件。
 
-See also:
+[Alignment] 的 x 和 y 值分别控制水平和垂直方向的对齐方式。x 值为 -1.0 表示子组件的左边缘与父组件的左边缘对齐，而 x 值为 1.0 表示子组件的右边缘与父组件的右边缘对齐。其他值按线性方式进行插值（和外插）。例如，值为 0.0 表示子组件的中心与父组件的中心对齐。
 
-- [Alignment], which has more details and some convenience constants for common positions.
-- [AlignmentDirectional], which has a horizontal coordinate orientation that depends on the [TextDirection].
+另请参阅：
+
+- [Alignment]，其中有更多细节，以及一些用于常见位置的便捷常量。
+- [AlignmentDirectional]，它的水平坐标方向取决于 [TextDirection]。
 
 ### heightFactor
-If non-null, sets its height to the child's height multiplied by this factor.
 
-Can be both greater and less than 1.0 but must be non-negative.
+如果非 null，则将其高度设为子组件高度乘以该因子的结果。
+
+该值可以大于也可以小于 1.0，但必须为非负数。
 
 ### widthFactor
-If non-null, sets its width to the child's width multiplied by this factor.
 
-Can be both greater and less than 1.0 but must be non-negative.
+如果非 null，则将其宽度设为子组件宽度乘以该因子的结果。
 
+该值可以大于也可以小于 1.0，但必须为非负数。

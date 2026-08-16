@@ -3,25 +3,25 @@ title: AlignTransition
 slug: AlignTransition-class
 ---
 
-Animated version of an [Align] that animates its [Align.alignment] property.
+[Align] 的动画版本，用于对其 [Align.alignment] 属性做动画。
 
-Here's an illustration of the [DecoratedBoxTransition] widget, with it's [DecoratedBoxTransition.decoration] animated by a [CurvedAnimation] set to [Curves.decelerate]:
+下图展示了 [DecoratedBoxTransition] 组件的效果，其 [DecoratedBoxTransition.decoration] 由设置为 [Curves.decelerate] 的 [CurvedAnimation] 驱动：
 
 {@animation 300 378 https://flutter.github.io/assets-for-api-docs/assets/widgets/align_transition.mp4}
 
 {@tool dartpad}
-The following code implements the [AlignTransition] as seen in the video above:
+以下代码实现了上面视频中展示的 [AlignTransition]：
 
 ** See code in examples/api/lib/widgets/transitions/align_transition.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedAlign], which animates changes to the [alignment] without taking an explicit [Animation] argument.
-- [PositionedTransition], a widget that animates its child from a start position to an end position over the lifetime of the animation.
-- [RelativePositionedTransition], a widget that transitions its child's position based on the value of a rectangle relative to a bounding box.
-- [SizeTransition], a widget that animates its own size and clips and aligns its child.
-- [SlideTransition], a widget that animates the position of a widget relative to its normal position.
+- [AnimatedAlign]：无需显式传入 [Animation] 参数即可对 [alignment] 的变化做动画。
+- [PositionedTransition]：在动画生命周期内，将子组件从起始位置动画过渡到结束位置的组件。
+- [RelativePositionedTransition]：根据某个矩形相对于边界框的值，对子组件的位置做过渡动画的组件。
+- [SizeTransition]：对自身尺寸做动画，并对子组件进行裁剪和对齐的组件。
+- [SlideTransition]：对组件相对于其正常位置的位移做动画的组件。
 
 ## 构造函数
 
@@ -37,26 +37,29 @@ const AlignTransition({
 })
 ```
 
-Creates an animated [Align] whose [AlignmentGeometry] animation updates the widget.
+创建一个动画版的 [Align]，其 [AlignmentGeometry] 动画会更新该组件。
 
-See also:
+另请参阅：
 
-- [Align.new].
+- [Align.new]。
 
 ## 实例属性
 
 ### alignment
-no setter
-The animation that controls the child's alignment.
+
+无 setter
+控制子组件对齐方式的动画。
 
 ### child
-The widget below this widget in the tree.
+
+该组件在组件树中的下级组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### heightFactor
-If non-null, the child's height factor, see [Align.heightFactor].
+
+如果非空，则为子组件的高度因子，参见 [Align.heightFactor]。
 
 ### widthFactor
-If non-null, the child's width factor, see [Align.widthFactor].
 
+如果非空，则为子组件的宽度因子，参见 [Align.widthFactor]。

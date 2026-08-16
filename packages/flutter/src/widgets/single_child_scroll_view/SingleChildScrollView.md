@@ -3,64 +3,64 @@ title: SingleChildScrollView
 slug: SingleChildScrollView-class
 ---
 
-A box in which a single widget can be scrolled.
+一个可以让单个组件在其中滚动的盒子。
 
-This widget is useful when you have a single box that will normally be entirely visible, for example a clock face in a time picker, but you need to make sure it can be scrolled if the container gets too small in one axis (the scroll direction).
+当你有一个通常应完全可见的单一盒子（例如时间选择器中的表盘）时，该组件很有用，但你需要确保在容器沿某一轴（滚动方向）变得太小时，它仍然可以滚动。
 
-It is also useful if you need to shrink-wrap in both axes (the main scrolling direction as well as the cross axis), as one might see in a dialog or pop-up menu. In that case, you might pair the [SingleChildScrollView] with a [ListBody] child.
+如果你需要在两个轴（主滚动方向以及交叉轴）上都进行收缩包裹，例如对话框或弹出菜单中可能出现的情况，该组件同样很有用。这种情况下，你可以将 [SingleChildScrollView] 与 [ListBody] 子组件搭配使用。
 
-When you have a list of children and do not require cross-axis shrink-wrapping behavior, for example a scrolling list that is always the width of the screen, consider [ListView], which is vastly more efficient than a [SingleChildScrollView] containing a [ListBody] or [Column] with many children.
+当你有一组子组件、且不需要交叉轴收缩包裹行为时（例如始终与屏幕等宽的滚动列表），可以考虑使用 [ListView]，它比包含许多子组件的 [ListBody] 或 [Column] 的 [SingleChildScrollView] 高效得多。
 
-## Sample code: Using [SingleChildScrollView] with a [Column]
+## 示例代码：将 [SingleChildScrollView] 与 [Column] 搭配使用
 
-Sometimes a layout is designed around the flexible properties of a [Column], but there is the concern that in some cases, there might not be enough room to see the entire contents. This could be because some devices have unusually small screens, or because the application can be used in landscape mode where the aspect ratio isn't what was originally envisioned, or because the application is being shown in a small window in split-screen mode. In any case, as a result, it might make sense to wrap the layout in a [SingleChildScrollView].
+有时候，布局是围绕 [Column] 的弹性属性来设计的，但存在这样一种顾虑：在某些情况下，可能没有足够的空间来显示全部内容。这可能是因为某些设备的屏幕异常小，也可能是因为应用可以在纵横比与最初设想不同的横屏模式下使用，还可能是因为应用是在分屏模式下的一个小窗口中显示的。无论出于哪种原因，用 [SingleChildScrollView] 包裹布局都可能是合理的做法。
 
-Doing so, however, usually results in a conflict between the [Column], which typically tries to grow as big as it can, and the [SingleChildScrollView], which provides its children with an infinite amount of space.
+然而，这样做通常会导致 [Column]（它通常会尽可能地增大）与 [SingleChildScrollView]（它为其子组件提供了无限的空间）之间产生冲突。
 
-To resolve this apparent conflict, there are a couple of techniques, as discussed below. These techniques should only be used when the content is normally expected to fit on the screen, so that the lazy instantiation of a sliver-based [ListView] or [CustomScrollView] is not expected to provide any performance benefit. If the viewport is expected to usually contain content beyond the dimensions of the screen, then [SingleChildScrollView] would be very expensive (in which case [ListView] may be a better choice than [Column]).
+要解决这一看似存在的冲突，有以下几种方法。这些方法只应在内容通常预期能容纳在屏幕上时使用，因为在这种情况下，基于 sliver 的 [ListView] 或 [CustomScrollView] 的惰性实例化预计不会带来任何性能上的好处。如果 viewport 通常预期会包含超出屏幕尺寸的内容，那么使用 [SingleChildScrollView] 的开销会非常大（这种情况下，[ListView] 可能是比 [Column] 更好的选择）。
 
-### Centering, spacing, or aligning fixed-height content
+### 让固定高度的内容居中、留白或对齐
 
-If the content has fixed (or intrinsic) dimensions but needs to be spaced out, centered, or otherwise positioned using the [Flex] layout model of a [Column], the following technique can be used to provide the [Column] with a minimum dimension while allowing it to shrink-wrap the contents when there isn't enough room to apply these spacing or alignment needs.
+如果内容具有固定（或固有）的尺寸，但需要使用 [Column] 的 [Flex] 布局模型进行留白、居中或以其他方式定位，可以使用以下方法：为 [Column] 提供一个最小尺寸，同时允许它在没有足够空间满足这些留白或对齐需求时收缩包裹内容。
 
-A [LayoutBuilder] is used to obtain the size of the viewport (implicitly via the constraints that the [SingleChildScrollView] sees, since viewports typically grow to fit their maximum height constraint). Then, inside the scroll view, a [ConstrainedBox] is used to set the minimum height of the [Column].
+使用 [LayoutBuilder] 来获取 viewport 的大小（通过 [SingleChildScrollView] 所看到的约束隐式获得，因为 viewport 通常会增长以适应其最大高度约束）。然后，在滚动视图内部，使用 [ConstrainedBox] 来设置 [Column] 的最小高度。
 
-The [Column] has no [Expanded] children, so rather than take on the infinite height from its [BoxConstraints.maxHeight], (the viewport provides no maximum height constraint), it automatically tries to shrink to fit its children. It cannot be smaller than its [BoxConstraints.minHeight], though, and It therefore becomes the bigger of the minimum height provided by the [ConstrainedBox] and the sum of the heights of the children.
+由于该 [Column] 没有 [Expanded] 子组件，因此它不会采用来自 [BoxConstraints.maxHeight] 的无限高度（viewport 不提供最大高度约束），而是会自动尝试收缩以适应其子组件。不过，它不能小于其 [BoxConstraints.minHeight]，因此它最终会取 [ConstrainedBox] 提供的最小高度与子组件高度之和两者中较大的一个。
 
-If the children aren't enough to fit that minimum size, the [Column] ends up with some remaining space to allocate as specified by its [Column.mainAxisAlignment] argument.
+如果子组件不足以填满该最小尺寸，[Column] 最终会按其 [Column.mainAxisAlignment] 参数所指定的方式来分配剩余空间。
 
 {@tool dartpad}
-In this example, the children are spaced out equally, unless there's no more room, in which case they stack vertically and scroll.
+在此示例中，子组件会被均匀留白排列，除非没有更多空间，此时它们会垂直堆叠并可以滚动。
 
-When using this technique, [Expanded] and [Flexible] are not useful, because in both cases the "available space" is infinite (since this is in a viewport). The next section describes a technique for providing a maximum height constraint.
+使用这种方法时，[Expanded] 和 [Flexible] 并不适用，因为在这两种情况下，"可用空间"都是无限的（因为这是在 viewport 内）。下一节将介绍一种提供最大高度约束的方法。
 
 ** See code in examples/api/lib/widgets/single_child_scroll_view/single_child_scroll_view.0.dart **
 {@end-tool}
 
-### Expanding content to fit the viewport
+### 扩展内容以填满 viewport
 
-The following example builds on the previous one. In addition to providing a minimum dimension for the child [Column], an [IntrinsicHeight] widget is used to force the column to be exactly as big as its contents. This constraint combines with the [ConstrainedBox] constraints discussed previously to ensure that the column becomes either as big as viewport, or as big as the contents, whichever is biggest.
+以下示例是在前一个示例的基础上构建的。除了为子 [Column] 提供最小尺寸外，还使用了 [IntrinsicHeight] 组件强制该列的高度恰好与其内容一致。这个约束与前面讨论的 [ConstrainedBox] 约束相结合，可确保该列要么与 viewport 一样大，要么与内容一样大，取两者中较大的一个。
 
-Both constraints must be used to get the desired effect. If only the [IntrinsicHeight] was specified, then the column would not grow to fit the entire viewport when its children were smaller than the whole screen. If only the size of the viewport was used, then the [Column] would overflow if the children were bigger than the viewport.
+必须同时使用这两个约束才能得到预期的效果。如果只指定了 [IntrinsicHeight]，那么当子组件小于整个屏幕时，该列就不会增长以填满整个 viewport。如果只使用了 viewport 的大小，那么当子组件比 viewport 大时，[Column] 就会溢出。
 
-The widget that is to grow to fit the remaining space so provided is wrapped in an [Expanded] widget.
+需要扩展以填满由此提供的剩余空间的组件，应包裹在 [Expanded] 组件中。
 
-This technique is quite expensive, as it more or less requires that the contents of the viewport be laid out twice (once to find their intrinsic dimensions, and once to actually lay them out). The number of widgets within the column should therefore be kept small. Alternatively, subsets of the children that have known dimensions can be wrapped in a [SizedBox] that has tight vertical constraints, so that the intrinsic sizing algorithm can short-circuit the computation when it reaches those parts of the subtree.
+这种方法开销相当大，因为它或多或少要求 viewport 的内容被布局两次（一次是为了找出其固有尺寸，另一次是为了实际布局）。因此，该列中的组件数量应保持较少。另外，也可以把尺寸已知的部分子组件包裹在具有紧凑垂直约束的 [SizedBox] 中，这样固有尺寸算法在到达子树的这些部分时就可以提前结束计算。
 
 {@tool dartpad}
-In this example, the column becomes either as big as viewport, or as big as the contents, whichever is biggest.
+在此示例中，该列要么与 viewport 一样大，要么与内容一样大，取两者中较大的一个。
 
 ** See code in examples/api/lib/widgets/single_child_scroll_view/single_child_scroll_view.1.dart **
 {@end-tool}
 
 {@macro flutter.widgets.ScrollView.PageStorage}
 
-See also:
+另请参阅：
 
-- [ListView], which handles multiple children in a scrolling list.
-- [GridView], which handles multiple children in a scrolling grid.
-- [PageView], for a scrollable that works page by page.
-- [Scrollable], which handles arbitrary scrolling effects.
+- [ListView]，用于在滚动列表中处理多个子组件。
+- [GridView]，用于在滚动网格中处理多个子组件。
+- [PageView]，用于按页滚动的可滚动组件。
+- [Scrollable]，用于处理任意的滚动效果。
 
 ## 构造函数
 
@@ -84,65 +84,76 @@ const SingleChildScrollView({
 })
 ```
 
-Creates a box in which a single widget can be scrolled.
+创建一个可以让单个组件在其中滚动的盒子。
 
 ## 实例属性
 
 ### child
-The widget that scrolls.
+
+用于滚动的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
 ### controller
-An object that can be used to control the position to which this scroll view is scrolled.
 
-Must be null if [primary] is true.
+可用于控制该滚动视图滚动到的位置的对象。
 
-A [ScrollController] serves several purposes. It can be used to control the initial scroll position (see [ScrollController.initialScrollOffset]). It can be used to control whether the scroll view should automatically save and restore its scroll position in the [PageStorage] (see [ScrollController.keepScrollOffset]). It can be used to read the current scroll position (see [ScrollController.offset]), or change it (see [ScrollController.animateTo]).
+如果 [primary] 为 true，则该值必须为 null。
+
+[ScrollController] 有多种用途。它可以用来控制初始滚动位置（参见 [ScrollController.initialScrollOffset]）；可以用来控制滚动视图是否应在 [PageStorage] 中自动保存和恢复其滚动位置（参见 [ScrollController.keepScrollOffset]）；可以用来读取当前的滚动位置（参见 [ScrollController.offset]），或改变它（参见 [ScrollController.animateTo]）。
 
 ### dragStartBehavior
+
 {@macro flutter.widgets.scrollable.dragStartBehavior}
 
 ### hitTestBehavior
+
 {@macro flutter.widgets.scrollable.hitTestBehavior}
 
-Defaults to [HitTestBehavior.opaque].
+默认值为 [HitTestBehavior.opaque]。
 
 ### keyboardDismissBehavior
+
 {@macro flutter.widgets.scroll_view.keyboardDismissBehavior}
 
-If [keyboardDismissBehavior] is null then it will fallback to the inherited [ScrollBehavior.getKeyboardDismissBehavior].
+如果 [keyboardDismissBehavior] 为 null，则会回退到继承的 [ScrollBehavior.getKeyboardDismissBehavior]。
 
 ### padding
-The amount of space by which to inset the child.
+
+用于内嵌子组件的空间大小。
 
 ### physics
-How the scroll view should respond to user input.
 
-For example, determines how the scroll view continues to animate after the user stops dragging the scroll view.
+该滚动视图应如何响应用户输入。
 
-Defaults to matching platform conventions.
+例如，决定用户停止拖动滚动视图之后该滚动视图继续动画的方式。
+
+默认情况下会匹配平台惯例。
 
 ### primary
+
 {@macro flutter.widgets.scroll_view.primary}
 
 ### restorationId
+
 {@macro flutter.widgets.scrollable.restorationId}
 
 ### reverse
-Whether the scroll view scrolls in the reading direction.
 
-For example, if the reading direction is left-to-right and [scrollDirection] is [Axis.horizontal], then the scroll view scrolls from left to right when [reverse] is false and from right to left when [reverse] is true.
+该滚动视图是否沿阅读方向滚动。
 
-Similarly, if [scrollDirection] is [Axis.vertical], then the scroll view scrolls from top to bottom when [reverse] is false and from bottom to top when [reverse] is true.
+例如，如果阅读方向为从左到右，且 [scrollDirection] 为 [Axis.horizontal]，那么当 [reverse] 为 false 时，滚动视图从左向右滚动；当 [reverse] 为 true 时，则从右向左滚动。
 
-Defaults to false.
+类似地，如果 [scrollDirection] 为 [Axis.vertical]，那么当 [reverse] 为 false 时，滚动视图从上向下滚动；当 [reverse] 为 true 时，则从下向上滚动。
+
+默认值为 false。
 
 ### scrollDirection
-{@macro flutter.widgets.scroll_view.scrollDirection}
 
+{@macro flutter.widgets.scroll_view.scrollDirection}

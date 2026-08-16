@@ -3,9 +3,9 @@ title: CheckedModeBanner
 slug: CheckedModeBanner-class
 ---
 
-Displays a [Banner] saying "DEBUG" when running in debug mode. [MaterialApp] builds one of these by default.
+在调试模式下运行时，显示一个写着 "DEBUG" 的 [Banner]。[MaterialApp] 默认会构建一个此类组件。
 
-Does nothing in release mode.
+在发布模式下不执行任何操作。
 
 ## 构造函数
 
@@ -15,12 +15,12 @@ Does nothing in release mode.
 const CheckedModeBanner({Key? key, required Widget child})
 ```
 
-Creates a const debug mode banner.
+创建一个 const 的调试模式横幅。
 
 ## 实例属性
 
 ### child
-The widget to show behind the banner.
+
+横幅背后要显示的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
-

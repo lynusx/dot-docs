@@ -3,19 +3,19 @@ title: Wrap
 slug: Wrap-class
 ---
 
-A widget that displays its children in multiple horizontal or vertical runs.
+一个将其子组件以多行水平或垂直方式排列的组件。
 
-A [Wrap] lays out each child and attempts to place the child adjacent to the previous child in the main axis, given by [direction], leaving [spacing] space in between. If there is not enough space to fit the child, [Wrap] creates a new _run_ adjacent to the existing children in the cross axis.
+[Wrap] 会布局每个子组件，并尝试将该子组件沿主轴（由 [direction] 指定）放置在前一个子组件旁边，两者之间留出 [spacing] 的间距。如果空间不足以容纳该子组件，[Wrap] 会在交叉轴方向上，紧邻现有子组件创建一个新的_行（run）_。
 
-After all the children have been allocated to runs, the children within the runs are positioned according to the [alignment] in the main axis and according to the [crossAxisAlignment] in the cross axis.
+在所有子组件都被分配到各行之后，行内的子组件会根据 [alignment] 沿主轴定位，并根据 [crossAxisAlignment] 沿交叉轴定位。
 
-The runs themselves are then positioned in the cross axis according to the [runSpacing] and [runAlignment].
+各行本身随后会根据 [runSpacing] 和 [runAlignment] 沿交叉轴定位。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=z5iw2SeFx2M}
 
 {@tool snippet}
 
-This example renders some [Chip]s representing four contacts in a [Wrap] so that they flow across lines as necessary.
+这个示例在一个 [Wrap] 中渲染了代表四位联系人的一些 [Chip]，使它们在必要时自动换行排列。
 
 ```dart
 Wrap(
@@ -41,12 +41,13 @@ Wrap(
   ],
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Row], which places children in one line, and gives control over their alignment and spacing.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Row]，将子组件排列在一行中，并可控制它们的对齐方式和间距。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -68,99 +69,107 @@ const Wrap({
 })
 ```
 
-Creates a wrap layout.
+创建一个 wrap 布局。
 
-By default, the wrap layout is horizontal and both the children and the runs are aligned to the start.
+默认情况下，wrap 布局是水平方向的，子组件和各行都对齐到起始位置。
 
-The [textDirection] argument defaults to the ambient [Directionality], if any. If there is no ambient directionality, and a text direction is going to be necessary to decide which direction to lay the children in or to disambiguate `start` or `end` values for the main or cross axis directions, the [textDirection] must not be null.
+如果存在周边环境的 [Directionality]，[textDirection] 参数默认使用该值。如果没有周边环境的方向性，而又需要文本方向来决定子组件的排布方向，或者用来消除主轴或交叉轴方向上 `start`、`end` 值的歧义，那么 [textDirection] 不能为空。
 
 ## 实例属性
 
 ### alignment
-How the children within a run should be placed in the main axis.
 
-For example, if [alignment] is [WrapAlignment.center], the children in each run are grouped together in the center of their run in the main axis.
+一行内的子组件应如何沿主轴放置。
 
-Defaults to [WrapAlignment.start].
+例如，如果 [alignment] 是 [WrapAlignment.center]，每一行中的子组件会在该行的主轴方向上居中分组排列。
 
-See also:
+默认为 [WrapAlignment.start]。
 
-- [runAlignment], which controls how the runs are placed relative to each other in the cross axis.
-- [crossAxisAlignment], which controls how the children within each run are placed relative to each other in the cross axis.
+另请参阅：
+
+- [runAlignment]，控制各行之间在交叉轴方向上的相对位置。
+- [crossAxisAlignment]，控制每行内子组件之间在交叉轴方向上的相对位置。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### crossAxisAlignment
-How the children within a run should be aligned relative to each other in the cross axis.
 
-For example, if this is set to [WrapCrossAlignment.end], and the [direction] is [Axis.horizontal], then the children within each run will have their bottom edges aligned to the bottom edge of the run.
+一行内的子组件应如何在交叉轴方向上相对彼此对齐。
 
-Defaults to [WrapCrossAlignment.start].
+例如，如果将其设为 [WrapCrossAlignment.end]，且 [direction] 为 [Axis.horizontal]，那么每行内子组件的底边会与该行的底边对齐。
 
-See also:
+默认为 [WrapCrossAlignment.start]。
 
-- [alignment], which controls how the children within each run are placed relative to each other in the main axis.
-- [runAlignment], which controls how the runs are placed relative to each other in the cross axis.
+另请参阅：
+
+- [alignment]，控制每行内子组件之间在主轴方向上的相对位置。
+- [runAlignment]，控制各行之间在交叉轴方向上的相对位置。
 
 ### direction
-The direction to use as the main axis.
 
-For example, if [direction] is [Axis.horizontal], the default, the children are placed adjacent to one another in a horizontal run until the available horizontal space is consumed, at which point a subsequent children are placed in a new run vertically adjacent to the previous run.
+用作主轴的方向。
+
+例如，如果 [direction] 为 [Axis.horizontal]（默认值），子组件会在水平方向上一个挨一个排列在同一行内，直到可用的水平空间被耗尽，此时后续的子组件会被放置在与前一行垂直相邻的新行中。
 
 ### runAlignment
-How the runs themselves should be placed in the cross axis.
 
-For example, if [runAlignment] is [WrapAlignment.center], the runs are grouped together in the center of the overall [Wrap] in the cross axis.
+各行本身应如何在交叉轴方向上放置。
 
-Defaults to [WrapAlignment.start].
+例如，如果 [runAlignment] 是 [WrapAlignment.center]，各行会在整个 [Wrap] 的交叉轴方向上居中分组排列。
 
-See also:
+默认为 [WrapAlignment.start]。
 
-- [alignment], which controls how the children within each run are placed relative to each other in the main axis.
-- [crossAxisAlignment], which controls how the children within each run are placed relative to each other in the cross axis.
+另请参阅：
+
+- [alignment]，控制每行内子组件之间在主轴方向上的相对位置。
+- [crossAxisAlignment]，控制每行内子组件之间在交叉轴方向上的相对位置。
 
 ### runSpacing
-How much space to place between the runs themselves in the cross axis.
 
-For example, if [runSpacing] is 10.0, the runs will be spaced at least 10.0 logical pixels apart in the cross axis.
+各行本身在交叉轴方向上应保留多少间距。
 
-If there is additional free space in the overall [Wrap] (e.g., because the wrap has a minimum size that is not filled), the additional free space will be allocated according to the [runAlignment].
+例如，如果 [runSpacing] 为 10.0，各行在交叉轴方向上至少会间隔 10.0 个逻辑像素。
 
-Defaults to 0.0.
+如果整个 [Wrap] 中还有额外的空闲空间（例如，因为 wrap 有一个未被填满的最小尺寸），额外的空闲空间会根据 [runAlignment] 进行分配。
+
+默认为 0.0。
 
 ### spacing
-How much space to place between children in a run in the main axis.
 
-For example, if [spacing] is 10.0, the children will be spaced at least 10.0 logical pixels apart in the main axis.
+一行内的子组件在主轴方向上应保留多少间距。
 
-If there is additional free space in a run (e.g., because the wrap has a minimum size that is not filled or because some runs are longer than others), the additional free space will be allocated according to the [alignment].
+例如，如果 [spacing] 为 10.0，子组件在主轴方向上至少会间隔 10.0 个逻辑像素。
 
-Defaults to 0.0.
+如果某一行内还有额外的空闲空间（例如，因为 wrap 有一个未被填满的最小尺寸，或者因为某些行比其他行长），额外的空闲空间会根据 [alignment] 进行分配。
+
+默认为 0.0。
 
 ### textDirection
-Determines the order to lay children out horizontally and how to interpret `start` and `end` in the horizontal direction.
 
-Defaults to the ambient [Directionality].
+决定子组件在水平方向上的排布顺序，以及如何解释水平方向上的 `start` 和 `end`。
 
-If the [direction] is [Axis.horizontal], this controls order in which the children are positioned (left-to-right or right-to-left), and the meaning of the [alignment] property's [WrapAlignment.start] and [WrapAlignment.end] values.
+默认为周边环境中的 [Directionality]。
 
-If the [direction] is [Axis.horizontal], and either the [alignment] is either [WrapAlignment.start] or [WrapAlignment.end], or there's more than one child, then the [textDirection] (or the ambient [Directionality]) must not be null.
+如果 [direction] 为 [Axis.horizontal]，该属性控制子组件的定位顺序（从左到右或从右到左），以及 [alignment] 属性的 [WrapAlignment.start] 和 [WrapAlignment.end] 值的含义。
 
-If the [direction] is [Axis.vertical], this controls the order in which runs are positioned, the meaning of the [runAlignment] property's [WrapAlignment.start] and [WrapAlignment.end] values, as well as the [crossAxisAlignment] property's [WrapCrossAlignment.start] and [WrapCrossAlignment.end] values.
+如果 [direction] 为 [Axis.horizontal]，且 [alignment] 为 [WrapAlignment.start] 或 [WrapAlignment.end]，或者子组件不止一个，那么 [textDirection]（或周边环境中的 [Directionality]）不能为空。
 
-If the [direction] is [Axis.vertical], and either the [runAlignment] is either [WrapAlignment.start] or [WrapAlignment.end], the [crossAxisAlignment] is either [WrapCrossAlignment.start] or [WrapCrossAlignment.end], or there's more than one child, then the [textDirection] (or the ambient [Directionality]) must not be null.
+如果 [direction] 为 [Axis.vertical]，该属性控制各行的定位顺序，以及 [runAlignment] 属性的 [WrapAlignment.start] 和 [WrapAlignment.end] 值的含义，还有 [crossAxisAlignment] 属性的 [WrapCrossAlignment.start] 和 [WrapCrossAlignment.end] 值的含义。
+
+如果 [direction] 为 [Axis.vertical]，且 [runAlignment] 为 [WrapAlignment.start] 或 [WrapAlignment.end]，或 [crossAxisAlignment] 为 [WrapCrossAlignment.start] 或 [WrapCrossAlignment.end]，或者子组件不止一个，那么 [textDirection]（或周边环境中的 [Directionality]）不能为空。
 
 ### verticalDirection
-Determines the order to lay children out vertically and how to interpret `start` and `end` in the vertical direction.
 
-If the [direction] is [Axis.vertical], this controls which order children are painted in (down or up), the meaning of the [alignment] property's [WrapAlignment.start] and [WrapAlignment.end] values.
+决定子组件在垂直方向上的排布顺序，以及如何解释垂直方向上的 `start` 和 `end`。
 
-If the [direction] is [Axis.vertical], and either the [alignment] is either [WrapAlignment.start] or [WrapAlignment.end], or there's more than one child, then the [verticalDirection] must not be null.
+如果 [direction] 为 [Axis.vertical]，该属性控制子组件的绘制顺序（向下或向上），以及 [alignment] 属性的 [WrapAlignment.start] 和 [WrapAlignment.end] 值的含义。
 
-If the [direction] is [Axis.horizontal], this controls the order in which runs are positioned, the meaning of the [runAlignment] property's [WrapAlignment.start] and [WrapAlignment.end] values, as well as the [crossAxisAlignment] property's [WrapCrossAlignment.start] and [WrapCrossAlignment.end] values.
+如果 [direction] 为 [Axis.vertical]，且 [alignment] 为 [WrapAlignment.start] 或 [WrapAlignment.end]，或者子组件不止一个，那么 [verticalDirection] 不能为空。
 
-If the [direction] is [Axis.horizontal], and either the [runAlignment] is either [WrapAlignment.start] or [WrapAlignment.end], the [crossAxisAlignment] is either [WrapCrossAlignment.start] or [WrapCrossAlignment.end], or there's more than one child, then the [verticalDirection] must not be null.
+如果 [direction] 为 [Axis.horizontal]，该属性控制各行的定位顺序，以及 [runAlignment] 属性的 [WrapAlignment.start] 和 [WrapAlignment.end] 值的含义，还有 [crossAxisAlignment] 属性的 [WrapCrossAlignment.start] 和 [WrapCrossAlignment.end] 值的含义。
 
+如果 [direction] 为 [Axis.horizontal]，且 [runAlignment] 为 [WrapAlignment.start] 或 [WrapAlignment.end]，或 [crossAxisAlignment] 为 [WrapCrossAlignment.start] 或 [WrapCrossAlignment.end]，或者子组件不止一个，那么 [verticalDirection] 不能为空。

@@ -12,18 +12,17 @@ typedef TweenVisitor<T extends Object> =
     )
 ```
 
-Signature for callbacks passed to [ImplicitlyAnimatedWidgetState.forEachTween].
+传给 [ImplicitlyAnimatedWidgetState.forEachTween] 的回调函数的签名。
 
 {@template flutter.widgets.TweenVisitor.arguments}
-The `tween` argument should contain the current tween value. This will initially be null when the state is first initialized.
+`tween` 参数应包含当前的 tween 值。当 state 首次初始化时，这个值最初会是 null。
 
-The `targetValue` argument should contain the value toward which the state is animating. For instance, if the state is animating its widget's opacity value, then this argument should contain the widget's current opacity value.
+`targetValue` 参数应包含 state 正在动画过渡到的目标值。例如，如果 state 正在对其组件的透明度值执行动画，那么这个参数就应包含该组件当前的透明度值。
 
-The `constructor` argument should contain a function that takes a value (the widget's value being animated) and returns a tween beginning at that value.
+`constructor` 参数应包含一个函数，该函数接受一个值（组件正在执行动画的那个值），并返回一个从该值开始的 tween。
 
 {@endtemplate}
 
-`forEachTween()` is expected to update its tween value to the return value of this visitor.
+`forEachTween()` 应将其 tween 值更新为该 visitor 的返回值。
 
-The `<T>` parameter specifies the type of value that's being animated.
-
+`<T>` 参数指定了正在执行动画的值的类型。

@@ -3,13 +3,13 @@ title: DualTransitionBuilder
 slug: DualTransitionBuilder-class
 ---
 
-A transition builder that animates its [child] based on the [AnimationStatus] of the provided [animation].
+一个根据所提供的 [animation] 的 [AnimationStatus] 来为其 [child] 添加动画的过渡构建器。
 
-This widget can be used to specify different enter and exit transitions for a [child].
+该组件可用于为 [child] 指定不同的进入和退出过渡效果。
 
-While the [animation] runs forward, the [child] is animated according to [forwardBuilder] and while the [animation] is running in reverse, it is animated according to [reverseBuilder].
+当 [animation] 正向播放时，[child] 会根据 [forwardBuilder] 添加动画；当 [animation] 反向播放时，则根据 [reverseBuilder] 添加动画。
 
-Using this builder allows the widget tree to maintain its shape by nesting the enter and exit transitions. This ensures that no state information of any descendant widget is lost when the transition starts or completes.
+使用此构建器可以通过嵌套进入和退出过渡来保持部件树的结构不变。这确保了在过渡开始或结束时，任何后代组件的状态信息都不会丢失。
 
 ## 构造函数
 
@@ -25,43 +25,46 @@ const DualTransitionBuilder({
 })
 ```
 
-Creates a [DualTransitionBuilder].
+创建一个 [DualTransitionBuilder]。
 
 ## 实例属性
 
 ### animation
-The animation that drives the [child]'s transition.
 
-When this animation runs forward, the [child] transitions as specified by [forwardBuilder]. When it runs in reverse, the child transitions according to [reverseBuilder].
+驱动 [child] 过渡效果的动画。
+
+当该动画正向播放时，[child] 会按照 [forwardBuilder] 指定的方式过渡；当它反向播放时，子组件会根据 [reverseBuilder] 过渡。
 
 ### child
-The widget below this [DualTransitionBuilder] in the tree.
 
-This child widget will be wrapped by the transitions built by [forwardBuilder] and [reverseBuilder].
+部件树中此 [DualTransitionBuilder] 下方的组件。
 
-If a pre-built subtree is provided as the [child], it will be passed to the [reverseBuilder], and the result of that will in turn be passed to the [forwardBuilder]. This allows the builders to incorporate the subtree without rebuilding it on every frame.
+该子组件会被 [forwardBuilder] 和 [reverseBuilder] 所构建的过渡效果包裹。
 
-Using this pre-built child is entirely optional, but can improve performance significantly in some cases and is therefore a good practice.
+如果作为 [child] 提供了一个预先构建好的子树，它会被传递给 [reverseBuilder]，而该结果又会被传递给 [forwardBuilder]。这使得构建器能够纳入该子树，而无需在每一帧都重新构建它。
+
+使用这种预先构建的子组件完全是可选的，但在某些情况下能显著提升性能，因此是一种良好实践。
 
 ### forwardBuilder
-A builder for the transition that makes [child] appear on screen.
 
-The [child] should be fully visible when the provided `animation` reaches 1.0.
+用于使 [child] 在屏幕上出现的过渡构建器。
 
-The `animation` provided to this builder is running forward from 0.0 to 1.0 when [animation] runs _forward_. When [animation] runs in reverse, the given `animation` is set to [kAlwaysCompleteAnimation].
+当提供的 `animation` 达到 1.0 时，[child] 应完全可见。
 
-See also:
+当 [animation] 正向播放时，传递给此构建器的 `animation` 会从 0.0 正向运行到 1.0。当 [animation] 反向播放时，传入的 `animation` 会被设为 [kAlwaysCompleteAnimation]。
 
-- [reverseBuilder], which builds the transition for making the [child] disappear from the screen.
+另请参阅：
+
+- [reverseBuilder]，用于构建使 [child] 从屏幕上消失的过渡效果。
 
 ### reverseBuilder
-A builder for a transition that makes [child] disappear from the screen.
 
-The [child] should be fully invisible when the provided `animation` reaches 1.0.
+用于使 [child] 从屏幕上消失的过渡构建器。
 
-The `animation` provided to this builder is running forward from 0.0 to 1.0 when [animation] runs in _reverse_. When [animation] runs forward, the given `animation` is set to [kAlwaysDismissedAnimation].
+当提供的 `animation` 达到 1.0 时，[child] 应完全不可见。
 
-See also:
+当 [animation] 反向播放时，传递给此构建器的 `animation` 会从 0.0 正向运行到 1.0。当 [animation] 正向播放时，传入的 `animation` 会被设为 [kAlwaysDismissedAnimation]。
 
-- [forwardBuilder], which builds the transition for making the [child] appear on screen.
+另请参阅：
 
+- [forwardBuilder]，用于构建使 [child] 在屏幕上出现的过渡效果。

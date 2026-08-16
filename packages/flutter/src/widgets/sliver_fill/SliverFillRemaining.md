@@ -3,65 +3,64 @@ title: SliverFillRemaining
 slug: SliverFillRemaining-class
 ---
 
-A sliver that contains a single box child that fills the remaining space in the viewport.
+一种包含单个盒模型子组件的 sliver，该子组件会填满 viewport 中的剩余空间。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要进一步了解 sliver，参见 [CustomScrollView.slivers]。_
 
-[SliverFillRemaining] will size its [child] to fill the viewport in the cross axis. The extent of the sliver and its child's size in the main axis is computed conditionally, described in further detail below.
+[SliverFillRemaining] 会在交叉轴上将其 [child] 的大小设置为填满 viewport。该 sliver 及其子组件在主轴上的大小是按条件计算的，详见下文说明。
 
-Typically this will be the last sliver in a viewport, since (by definition) there is never any room for anything beyond this sliver.
+通常，这会是 viewport 中的最后一个 sliver，因为（顾名思义）该 sliver 之后不会再有任何剩余空间。
 
-## Main Axis Extent
+## 主轴范围
 
-### When [SliverFillRemaining] has a scrollable child
+### 当 [SliverFillRemaining] 具有可滚动子组件时
 
-The [hasScrollBody] flag indicates whether the sliver's child has a scrollable body. This value is never null, and defaults to true. A common example of this use is a [NestedScrollView]. In this case, the sliver will size its child to fill the maximum available extent. [SliverFillRemaining] will not constrain the scrollable area, as it could potentially have an infinite depth. This is also true for use cases such as a [ScrollView] when [ScrollView.shrinkWrap] is true.
+[hasScrollBody] 标志指示该 sliver 的子组件是否具有可滚动主体。该值永远不为 null，默认值为 true。这种用法常见的例子是 [NestedScrollView]。在这种情况下，该 sliver 会将其子组件的大小设置为填满最大可用范围。[SliverFillRemaining] 不会约束可滚动区域，因为它可能具有无限的深度。当 [ScrollView.shrinkWrap] 为 true 时（例如某个 [ScrollView]）也是同样的情况。
 
-### When [SliverFillRemaining] does not have a scrollable child
+### 当 [SliverFillRemaining] 不具有可滚动子组件时
 
-When [hasScrollBody] is set to false, the child's size is taken into account when considering the extent to which it should fill the space. The extent to which the preceding slivers have been scrolled is also taken into account in deciding how to layout this sliver.
+当 [hasScrollBody] 设为 false 时，在考虑子组件应填充多大空间时会将子组件自身的大小纳入考量。在决定如何布局该 sliver 时，也会考虑之前的 sliver 已经滚动了多少。
 
-[SliverFillRemaining] will size its [child] to fill the viewport in the main axis if that space is larger than the child's extent, and the amount of space that has been scrolled beforehand has not exceeded the main axis extent of the viewport.
+如果这部分空间大于子组件的范围，并且此前已滚动的空间量没有超过 viewport 的主轴范围，那么 [SliverFillRemaining] 会将其 [child] 的大小设置为在主轴上填满 viewport。
 
 {@tool dartpad}
-In this sample the [SliverFillRemaining] sizes its [child] to fill the remaining extent of the viewport in both axes. The icon is centered in the sliver, and would be in any computed extent for the sliver.
+在此示例中，[SliverFillRemaining] 将其 [child] 的大小设置为在两个轴上都填满 viewport 的剩余范围。图标在该 sliver 中居中显示，无论该 sliver 计算出的范围是多少，图标都会保持居中。
 
 ** See code in examples/api/lib/widgets/sliver_fill/sliver_fill_remaining.0.dart **
 {@end-tool}
 
-[SliverFillRemaining] will defer to the size of its [child] if the child's size exceeds the remaining space in the viewport.
+如果子组件的大小超过了 viewport 中的剩余空间，[SliverFillRemaining] 会转而使用其 [child] 的大小。
 
 {@tool dartpad}
-In this sample the [SliverFillRemaining] defers to the size of its [child] because the child's extent exceeds that of the remaining extent of the viewport's main axis.
+在此示例中，由于子组件的范围超过了 viewport 主轴的剩余范围，[SliverFillRemaining] 转而使用了其 [child] 的大小。
 
 ** See code in examples/api/lib/widgets/sliver_fill/sliver_fill_remaining.1.dart **
 {@end-tool}
 
-[SliverFillRemaining] will defer to the size of its [child] if the [SliverConstraints.precedingScrollExtent] exceeded the length of the viewport's main axis.
+如果 [SliverConstraints.precedingScrollExtent] 超过了 viewport 主轴的长度，[SliverFillRemaining] 会转而使用其 [child] 的大小。
 
 {@tool dartpad}
-In this sample the [SliverFillRemaining] defers to the size of its [child] because the [SliverConstraints.precedingScrollExtent] has gone beyond that of the viewport's main axis.
+在此示例中，由于 [SliverConstraints.precedingScrollExtent] 已经超过了 viewport 主轴的范围，[SliverFillRemaining] 转而使用了其 [child] 的大小。
 
 ** See code in examples/api/lib/widgets/sliver_fill/sliver_fill_remaining.2.dart **
 {@end-tool}
 
-For [ScrollPhysics] that allow overscroll, such as [BouncingScrollPhysics], setting the [fillOverscroll] flag to true allows the size of the [child] to _stretch_, filling the overscroll area. It does this regardless of the path chosen to provide the child's size.
+对于允许过量滚动的 [ScrollPhysics]（例如 [BouncingScrollPhysics]），将 [fillOverscroll] 标志设为 true 可以让 [child] 的大小*拉伸*，从而填满过量滚动的区域。无论子组件的大小是通过哪种方式确定的，都会执行此操作。
 
 {@animation 250 500 https://flutter.github.io/assets-for-api-docs/assets/widgets/sliver_fill_remaining_fill_overscroll.mp4}
 
 {@tool dartpad}
-In this sample the [SliverFillRemaining]'s child stretches to fill the overscroll area when [fillOverscroll] is true. This sample also features a button that is pinned to the bottom of the sliver, regardless of size or overscroll behavior. Try switching [fillOverscroll] to see the difference.
+在此示例中，当 [fillOverscroll] 为 true 时，[SliverFillRemaining] 的子组件会拉伸以填满过量滚动的区域。该示例还包含一个固定在该 sliver 底部的按钮，无论大小或过量滚动行为如何，该按钮都不会移动。可以尝试切换 [fillOverscroll] 来查看区别。
 
-This sample only shows the overscroll behavior on devices that support overscroll.
+该示例仅在支持过量滚动的设备上才能看到过量滚动行为。
 
 ** See code in examples/api/lib/widgets/sliver_fill/sliver_fill_remaining.3.dart **
 {@end-tool}
 
+另请参阅：
 
-See also:
-
-- [SliverFillViewport], which sizes its children based on the size of the viewport, regardless of what else is in the scroll view.
-- [SliverList], which shows a list of variable-sized children in a viewport.
+- [SliverFillViewport]，它会根据 viewport 的大小来设置子组件的大小，而不管滚动视图中还有什么其他内容。
+- [SliverList]，它会在 viewport 中显示一组大小可变的子组件。
 
 ## 构造函数
 
@@ -76,24 +75,26 @@ const SliverFillRemaining({
 })
 ```
 
-Creates a sliver that fills the remaining space in the viewport.
+创建一个填满 viewport 剩余空间的 sliver。
 
 ## 实例属性
 
 ### child
-Box child widget that fills the remaining space in the viewport.
 
-The main [SliverFillRemaining] documentation contains more details.
+填满 viewport 剩余空间的盒模型子组件。
+
+更多细节参见 [SliverFillRemaining] 的主体文档。
 
 ### fillOverscroll
-Indicates whether the child should stretch to fill the overscroll area created by certain scroll physics, such as iOS' default scroll physics. This flag is only relevant when [hasScrollBody] is false.
 
-Defaults to false, meaning that the default behavior is for the child to maintain its size and not extend into the overscroll area.
+指示子组件是否应拉伸以填满某些 scroll physics（例如 iOS 默认的 scroll physics）所产生的过量滚动区域。该标志仅在 [hasScrollBody] 为 false 时才有意义。
+
+默认值为 false，意味着默认行为是子组件保持自身大小，不延伸进入过量滚动区域。
 
 ### hasScrollBody
-Indicates whether the child has a scrollable body, this value cannot be null.
 
-Defaults to true such that the child will extend beyond the viewport and scroll, as seen in [NestedScrollView].
+指示子组件是否具有可滚动主体，该值不能为 null。
 
-Setting this value to false will allow the child to fill the remainder of the viewport and not extend further. However, if the [SliverConstraints.precedingScrollExtent] and/or the [child]'s extent exceeds the size of the viewport, the sliver will defer to the child's size rather than overriding it.
+默认值为 true，此时子组件会延伸超出 viewport 并可以滚动，如 [NestedScrollView] 中所示。
 
+将该值设为 false，会使子组件填满 viewport 的剩余部分而不再进一步延伸。但是，如果 [SliverConstraints.precedingScrollExtent] 和/或 [child] 的范围超过了 viewport 的大小，该 sliver 会转而使用子组件的大小，而不会覆盖它。

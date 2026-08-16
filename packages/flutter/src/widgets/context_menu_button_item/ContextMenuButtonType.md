@@ -3,45 +3,55 @@ title: ContextMenuButtonType
 slug: ContextMenuButtonType-enum
 ---
 
-The buttons that can appear in a context menu by default.
+默认情况下可以出现在上下文菜单中的按钮。
 
-See also:
+另请参阅：
 
-- [ContextMenuButtonItem], which uses this enum to describe a button in a context menu.
+- [ContextMenuButtonItem]，使用该枚举来描述上下文菜单中的一个按钮。
 
 ## 枚举值
 
 ### cut
-A button that cuts the current text selection.
+
+一个用于剪切当前选中文本的按钮。
 
 ### copy
-A button that copies the current text selection.
+
+一个用于复制当前选中文本的按钮。
 
 ### paste
-A button that pastes the clipboard contents into the focused text field.
+
+一个用于将剪贴板内容粘贴到当前聚焦文本框中的按钮。
 
 ### selectAll
-A button that selects all the contents of the focused text field.
+
+一个用于选中当前聚焦文本框全部内容的按钮。
 
 ### delete
-A button that deletes the current text selection.
+
+一个用于删除当前选中文本的按钮。
 
 ### lookUp
-A button that looks up the current text selection.
+
+一个用于查询当前选中文本的按钮。
 
 ### searchWeb
-A button that launches a web search for the current text selection.
+
+一个用于对当前选中文本发起网页搜索的按钮。
 
 ### share
-A button that displays the share screen for the current text selection.
+
+一个用于显示当前选中文本分享界面的按钮。
 
 ### liveTextInput
-A button for starting Live Text input.
 
-See also:
-- [LiveText], where the availability of Live Text input can be obtained.
-- [LiveTextInputStatusNotifier], where the status of Live Text can be listened to.
+一个用于启动实时文本（Live Text）输入的按钮。
+
+另请参阅：
+
+- [LiveText]，可从中获取实时文本输入的可用性。
+- [LiveTextInputStatusNotifier]，可用于监听实时文本的状态。
 
 ### custom
-Anything other than the default button types.
 
+除默认按钮类型之外的任何类型。

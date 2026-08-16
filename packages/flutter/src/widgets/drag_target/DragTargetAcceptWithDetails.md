@@ -8,7 +8,6 @@ typedef DragTargetAcceptWithDetails<T> =
     void Function(DragTargetDetails<T> details)
 ```
 
-Signature for determining information about the acceptance by a [DragTarget].
+用于获取 [DragTarget] 接受信息的回调签名。
 
-Used by [DragTarget.onAcceptWithDetails].
-
+由 [DragTarget.onAcceptWithDetails] 使用。

@@ -3,15 +3,15 @@ title: Text
 slug: Text-class
 ---
 
-A run of text with a single style.
+一段具有单一样式的文本。
 
-The [Text] widget displays a string of text with single style. The string might break across multiple lines or might all be displayed on the same line depending on the layout constraints.
+[Text] 组件以单一样式显示一串文本字符串。根据布局约束的不同，该字符串可能会跨多行显示，也可能全部显示在同一行。
 
-The [style] argument is optional. When omitted, the text will use the style from the closest enclosing [DefaultTextStyle]. If the given style's [TextStyle.inherit] property is true (the default), the given style will be merged with the closest enclosing [DefaultTextStyle]. This merging behavior is useful, for example, to make the text bold while using the default font family and size.
+[style] 参数是可选的。省略时，文本将使用最近外层 [DefaultTextStyle] 的样式。如果给定样式的 [TextStyle.inherit] 属性为 true（默认值），给定样式会与最近外层的 [DefaultTextStyle] 合并。举例来说，这种合并行为可以在保留默认字体族和字号的同时，使文本加粗。
 
 {@tool snippet}
 
-This example shows how to display text using the [Text] widget with the [overflow] set to [TextOverflow.ellipsis].
+此示例展示了如何使用 [Text] 组件显示文本，并将 [overflow] 设为 [TextOverflow.ellipsis]。
 
 ![If the text overflows, the Text widget displays an ellipsis to trim the overflowing text](https://flutter.github.io/assets-for-api-docs/assets/widgets/text_ellipsis.png)
 
@@ -25,11 +25,12 @@ Container(
   ),
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
 
-Setting [maxLines] to `1` is not equivalent to disabling soft wrapping with [softWrap]. This is apparent when using [TextOverflow.fade] as the following examples show.
+将 [maxLines] 设为 `1` 并不等同于通过 [softWrap] 禁用软换行。如下面的示例所示，使用 [TextOverflow.fade] 时这一点表现得很明显。
 
 ![If a second line overflows the Text widget displays a horizontal fade](https://flutter.github.io/assets-for-api-docs/assets/widgets/text_fade_max_lines.png)
 
@@ -41,7 +42,7 @@ const Text(
 )
 ```
 
-Here soft wrapping is enabled and the [Text] widget tries to wrap the words "how are you?" to a second line. This is prevented by the [maxLines] value of `1`. The result is that a second line overflows and the fade appears in a horizontal direction at the bottom.
+此处软换行是启用的，[Text] 组件试图把"how are you?"这几个词换行到第二行，但因为 [maxLines] 的值为 `1` 而被阻止。结果是第二行溢出，渐隐效果出现在底部的水平方向上。
 
 ![If a single line overflows the Text widget displays a horizontal fade](https://flutter.github.io/assets-for-api-docs/assets/widgets/text_fade_soft_wrap.png)
 
@@ -53,11 +54,11 @@ const Text(
 )
 ```
 
-Here soft wrapping is disabled with `softWrap: false` and the [Text] widget attempts to display its text in a single unbroken line. The result is that the single line overflows and the fade appears in a vertical direction at the right.
+此处通过 `softWrap: false` 禁用了软换行，[Text] 组件试图将文本显示在不间断的单行中。结果是单行溢出，渐隐效果出现在右侧的垂直方向上。
 
 {@end-tool}
 
-Using the [Text.rich] constructor, the [Text] widget can display a paragraph with differently styled [TextSpan]s. The sample that follows displays "Hello beautiful world" with different styles for each word.
+使用 [Text.rich] 构造函数，[Text] 组件可以显示由不同样式的 [TextSpan] 组成的段落。下面的示例为"Hello beautiful world"这句话的每个单词应用了不同的样式。
 
 {@tool snippet}
 
@@ -74,31 +75,32 @@ const Text.rich(
   ),
 )
 ```
+
 {@end-tool}
 
-## Interactivity
+## 交互性
 
-To make [Text] react to touch events, wrap it in a [GestureDetector] widget with a [GestureDetector.onTap] handler.
+要让 [Text] 响应触摸事件，可将其包裹在带有 [GestureDetector.onTap] 处理函数的 [GestureDetector] 组件中。
 
-In a Material Design application, consider using a [TextButton] instead, or if that isn't appropriate, at least using an [InkWell] instead of [GestureDetector].
+在 Material Design 应用中，可以考虑改用 [TextButton]；如果不合适，至少应使用 [InkWell] 而非 [GestureDetector]。
 
-To make sections of the text interactive, use [RichText] and specify a [TapGestureRecognizer] as the [TextSpan.recognizer] of the relevant part of the text.
+要让文本的部分区域具有交互性，可使用 [RichText]，并为文本相应部分的 [TextSpan.recognizer] 指定一个 [TapGestureRecognizer]。
 
-## Selection
+## 选中
 
-[Text] is not selectable by default. To make a [Text] selectable, one can wrap a subtree with a [SelectionArea] widget. To exclude a part of a subtree under [SelectionArea] from selection, once can also wrap that part of the subtree with [SelectionContainer.disabled].
+[Text] 默认不可被选中。要让 [Text] 可选中，可以用 [SelectionArea] 组件包裹一个子树。要将 [SelectionArea] 下子树的某一部分排除在选中范围之外，也可以用 [SelectionContainer.disabled] 包裹该部分子树。
 
 {@tool dartpad}
-This sample demonstrates how to disable selection for a Text under a SelectionArea.
+此示例演示了如何为 SelectionArea 下的 Text 禁用选中功能。
 
 ** See code in examples/api/lib/material/selection_container/selection_container_disabled.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RichText], which gives you more control over the text styles.
-- [DefaultTextStyle], which sets default styles for [Text] widgets.
-- [SelectableRegion], which provides an overview of the selection system.
+- [RichText]：让你对文本样式拥有更多控制权。
+- [DefaultTextStyle]：为 [Text] 组件设置默认样式。
+- [SelectableRegion]：提供了对选中系统的概览介绍。
 
 ## 构造函数
 
@@ -126,11 +128,11 @@ const Text(
 })
 ```
 
-Creates a text widget.
+创建一个文本组件。
 
-If the [style] argument is null, the text will use the style from the closest enclosing [DefaultTextStyle].
+如果 [style] 参数为 null，文本将使用最近外层 [DefaultTextStyle] 的样式。
 
-The [overflow] property's behavior is affected by the [softWrap] argument. If the [softWrap] is true or null, the glyph causing overflow, and those that follow, will not be rendered. Otherwise, it will be shown with the given overflow option.
+[overflow] 属性的行为受 [softWrap] 参数影响。如果 [softWrap] 为 true 或 null，导致溢出的字形及其后续字形将不会被渲染。否则，将按照给定的溢出选项显示。
 
 ### rich
 
@@ -156,115 +158,132 @@ const Text.rich(
 })
 ```
 
-Creates a text widget with a [InlineSpan].
+创建一个带有 [InlineSpan] 的文本组件。
 
-The following subclasses of [InlineSpan] may be used to build rich text:
+以下 [InlineSpan] 的子类可用于构建富文本：
 
-- [TextSpan]s define text and children [InlineSpan]s.
-- [WidgetSpan]s define embedded inline widgets.
+- [TextSpan] 定义文本及其子 [InlineSpan]。
+- [WidgetSpan] 定义内嵌的行内组件。
 
-See [RichText] which provides a lower-level way to draw text.
+参见 [RichText]，它提供了一种更底层的文本绘制方式。
 
 ## 实例属性
 
 ### data
-The text to display.
 
-This will be null if a [textSpan] is provided instead.
+要显示的文本。
+
+如果改为提供 [textSpan]，此值将为 null。
 
 ### locale
-Used to select a font when the same Unicode character can be rendered differently, depending on the locale.
 
-It's rarely necessary to set this property. By default its value is inherited from the enclosing app with `Localizations.localeOf(context)`.
+当相同的 Unicode 字符可能因区域设置不同而渲染方式不同时，用于选择字体。
 
-See [RenderParagraph.locale] for more information.
+通常很少需要设置此属性。默认情况下，其值通过 `Localizations.localeOf(context)` 从外层应用继承而来。
+
+更多信息参见 [RenderParagraph.locale]。
 
 ### maxLines
-An optional maximum number of lines for the text to span, wrapping if necessary. If the text exceeds the given number of lines, it will be truncated according to [overflow].
 
-If this is 1, text will not wrap. Otherwise, text will be wrapped at the edge of the box.
+文本可跨越的最大行数（可选），超出部分会视需要换行。如果文本超出给定行数，将根据 [overflow] 进行截断。
 
-If this is null, but there is an ambient [DefaultTextStyle] that specifies an explicit number for its [DefaultTextStyle.maxLines], then the [DefaultTextStyle] value will take precedence. You can use a [RichText] widget directly to entirely override the [DefaultTextStyle].
+如果此值为 1，文本将不换行。否则，文本会在容器边缘处换行。
+
+如果此值为 null，但存在环境中的 [DefaultTextStyle] 为其 [DefaultTextStyle.maxLines] 指定了明确的数值，则以 [DefaultTextStyle] 中的值为准。你可以直接使用 [RichText] 组件来完全覆盖 [DefaultTextStyle]。
 
 ### overflow
-How visual overflow should be handled.
 
-If this is null [TextStyle.overflow] will be used, otherwise the value from the nearest [DefaultTextStyle] ancestor will be used.
+应如何处理视觉溢出。
+
+如果此值为 null，将使用 [TextStyle.overflow]；否则将使用最近的 [DefaultTextStyle] 祖先节点中的值。
 
 ### selectionColor
-The color to use when painting the selection.
 
-This is ignored if [SelectionContainer.maybeOf] returns null in the [BuildContext] of the [Text] widget.
+绘制选中内容时使用的颜色。
 
-If null, the ambient [DefaultSelectionStyle] is used (if any); failing that, the selection color defaults to [DefaultSelectionStyle.defaultColor] (semi-transparent grey).
+如果在 [Text] 组件的 [BuildContext] 中 [SelectionContainer.maybeOf] 返回 null，则忽略此值。
+
+如果为 null，则使用环境中的 [DefaultSelectionStyle]（如果存在）；如果也不存在，选中颜色将默认为 [DefaultSelectionStyle.defaultColor]（半透明灰色）。
 
 ### semanticsIdentifier
-A unique identifier for the semantics node for this widget.
 
-This is useful for cases where the text widget needs to have a uniquely identifiable ID that is recognized through the automation tools without having a dependency on the actual content of the text that can possibly be dynamic in nature.
+此组件语义节点的唯一标识符。
+
+这适用于文本组件需要拥有一个可被自动化工具识别的唯一 ID、且不依赖于可能动态变化的实际文本内容的场景。
 
 ### semanticsLabel
+
 {@template flutter.widgets.Text.semanticsLabel}
-An alternative semantics label for this text.
+此文本的替代语义标签。
 
-If present, the semantics of this widget will contain this value instead of the actual text. This will overwrite any of the semantics labels applied directly to the [TextSpan]s.
+如果提供了该值，此组件的语义信息将包含此值而非实际文本，这会覆盖直接应用于 [TextSpan] 的所有语义标签。
 
-This is useful for replacing abbreviations or shorthands with the full text value:
+这适用于用完整文本值替换缩写或简写的场景：
 
 ```dart
 const Text(r'$$', semanticsLabel: 'Double dollars')
 ```
+
 {@endtemplate}
 
 ### softWrap
-Whether the text should break at soft line breaks.
 
-If false, the glyphs in the text will be positioned as if there was unlimited horizontal space.
+文本是否应在软换行处换行。
+
+如果为 false，文本中的字形会被排列得如同拥有无限的水平空间。
 
 ### strutStyle
+
 {@macro flutter.painting.textPainter.strutStyle}
 
-The user or platform may override this [strutStyle]'s [StrutStyle.height] via a [MediaQuery] ancestor's [MediaQueryData.lineHeightScaleFactorOverride].
+用户或平台可以通过 [MediaQuery] 祖先的 [MediaQueryData.lineHeightScaleFactorOverride] 覆盖此 [strutStyle] 的 [StrutStyle.height]。
 
 ### style
-If non-null, the style to use for this text.
 
-If the style's "inherit" property is true, the style will be merged with the closest enclosing [DefaultTextStyle]. Otherwise, the style will replace the closest enclosing [DefaultTextStyle].
+如果非空，则表示该文本要使用的样式。
 
-The user or platform may override this [style]'s [TextStyle.fontWeight], [TextStyle.height], [TextStyle.letterSpacing], and [TextStyle.wordSpacing] via a [MediaQuery] ancestor's [MediaQueryData.boldText], [MediaQueryData.lineHeightScaleFactorOverride], [MediaQueryData.letterSpacingOverride], and [MediaQueryData.wordSpacingOverride] regardless of its [TextStyle.inherit] value.
+如果该样式的 "inherit" 属性为 true，此样式将与最近外层的 [DefaultTextStyle] 合并；否则，此样式将替换最近外层的 [DefaultTextStyle]。
+
+无论此 [style] 的 [TextStyle.inherit] 值如何，用户或平台都可以通过 [MediaQuery] 祖先的 [MediaQueryData.boldText]、[MediaQueryData.lineHeightScaleFactorOverride]、[MediaQueryData.letterSpacingOverride] 和 [MediaQueryData.wordSpacingOverride]，覆盖此 [style] 的 [TextStyle.fontWeight]、[TextStyle.height]、[TextStyle.letterSpacing] 和 [TextStyle.wordSpacing]。
 
 ### textAlign
-How the text should be aligned horizontally.
+
+文本应如何水平对齐。
 
 ### textDirection
-The directionality of the text.
 
-This decides how [textAlign] values like [TextAlign.start] and [TextAlign.end] are interpreted.
+文本的方向性。
 
-This is also used to disambiguate how to render bidirectional text. For example, if the [data] is an English phrase followed by a Hebrew phrase, in a [TextDirection.ltr] context the English phrase will be on the left and the Hebrew phrase to its right, while in a [TextDirection.rtl] context, the English phrase will be on the right and the Hebrew phrase on its left.
+这决定了 [textAlign] 中诸如 [TextAlign.start] 和 [TextAlign.end] 这类取值的解释方式。
 
-Defaults to the ambient [Directionality], if any.
+这也用于消除双向文本渲染方式的歧义。例如，如果 [data] 是一段英文短语后跟一段希伯来语短语，在 [TextDirection.ltr] 环境下，英文短语会在左侧、希伯来语短语在其右侧；而在 [TextDirection.rtl] 环境下，英文短语会在右侧、希伯来语短语在其左侧。
+
+默认使用环境中的 [Directionality]（如果存在的话）。
 
 ### textHeightBehavior
+
 {@macro dart.ui.textHeightBehavior}
 
 ### textScaleFactor
-Deprecated. Will be removed in a future version of Flutter. Use [textScaler] instead.
 
-The number of font pixels for each logical pixel.
+已弃用。将在 Flutter 未来的版本中移除。请改用 [textScaler]。
 
-For example, if the text scale factor is 1.5, text will be 50% larger than the specified font size.
+每个逻辑像素对应的字体像素数。
 
-The value given to the constructor as textScaleFactor. If null, will use the [MediaQueryData.textScaleFactor] obtained from the ambient [MediaQuery], or 1.0 if there is no [MediaQuery] in scope.
+例如，如果文本缩放系数为 1.5，文本将比指定字号大 50%。
+
+这是构造函数中作为 textScaleFactor 给定的值。如果为 null，将使用从环境中的 [MediaQuery] 获取的 [MediaQueryData.textScaleFactor]；如果作用域内没有 [MediaQuery]，则使用 1.0。
 
 ### textScaler
+
 {@macro flutter.painting.textPainter.textScaler}
 
 ### textSpan
-The text to display as a [InlineSpan].
 
-This will be null if [data] is provided instead.
+以 [InlineSpan] 形式显示的文本。
+
+如果改为提供 [data]，此值将为 null。
 
 ### textWidthBasis
-{@macro flutter.painting.textPainter.textWidthBasis}
 
+{@macro flutter.painting.textPainter.textWidthBasis}

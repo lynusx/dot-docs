@@ -11,7 +11,6 @@ typedef RegisterServiceExtensionCallback =
     })
 ```
 
-Signature for a method that registers the service extension `callback` with the given `name`.
+用于以给定的 `name` 注册服务扩展 `callback` 的方法的签名。
 
-Used as argument to [WidgetInspectorService.initServiceExtensions]. The [BindingBase.registerServiceExtension] implements this signature.
-
+用作 [WidgetInspectorService.initServiceExtensions] 的参数。[BindingBase.registerServiceExtension] 实现了此签名。

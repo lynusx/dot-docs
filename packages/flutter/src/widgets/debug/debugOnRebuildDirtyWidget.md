@@ -3,13 +3,12 @@ title: debugOnRebuildDirtyWidget
 slug: debugOnRebuildDirtyWidget-variable
 ---
 
-Callback invoked for every dirty widget built each frame.
+每帧为每个被构建的脏组件调用的回调。
 
-This callback is only invoked in debug builds.
+此回调仅在调试构建中被调用。
 
-See also:
+另请参阅：
 
-- [debugPrintRebuildDirtyWidgets], which does something similar but logs to the console instead of invoking a callback.
-- [debugOnProfilePaint], which does something similar for [RenderObject] painting.
-- [WidgetInspectorService], which uses the [debugOnRebuildDirtyWidget] callback to generate aggregate profile statistics describing which widget rebuilds occurred when the `ext.flutter.inspector.trackRebuildDirtyWidgets` service extension is enabled.
-
+- [debugPrintRebuildDirtyWidgets]，做类似的事，但把信息记录到控制台而非调用回调。
+- [debugOnProfilePaint]，为 [RenderObject] 绘制做类似的事。
+- [WidgetInspectorService]，当 `ext.flutter.inspector.trackRebuildDirtyWidgets` 服务扩展启用时，它使用 [debugOnRebuildDirtyWidget] 回调来生成汇总的性能统计信息，描述发生了哪些组件重建。

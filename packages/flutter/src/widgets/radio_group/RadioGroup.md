@@ -3,26 +3,27 @@ title: RadioGroup
 slug: RadioGroup-class
 ---
 
-A group for radios.
+radio 的分组。
 
-This widget treats all radios, such as [RawRadio], [Radio], [CupertinoRadio] in the sub tree with the same type T as a group. Radios with different types are not included in the group.
+该组件把子树中类型 T 相同的所有 radio（如 [RawRadio]、[Radio]、[CupertinoRadio]）视为一个分组。类型不同的 radio 不会被纳入该分组。
 
-This widget handles the group value for the radios in the subtree with the same value type.
+该组件为子树中值类型相同的 radio 管理分组值。
 
-Using this widget also provides keyboard navigation and semantics for the radio buttons that matches [APG](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
+使用该组件还能为 radio 按钮提供键盘导航和语义支持，符合 [APG](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) 规范。
 
-The keyboard behaviors are:
-- Tab and Shift+Tab: moves focus into and out of radio group. When focus moves into a radio group and a radio button is select, focus is set on selected button. Otherwise, it focus the first radio button in reading order.
-- Space: toggle the selection on the focused radio button.
-- Right and down arrow key: move selection to next radio button in the group in reading order.
-- Left and up arrow key: move selection to previous radio button in the group in reading order.
+键盘行为如下：
 
-Arrow keys will wrap around if it reach the first or last radio in the group.
+- Tab 和 Shift+Tab：将焦点移入或移出该 radio 分组。焦点移入分组时，如果已有某个 radio 按钮被选中，焦点会落在该按钮上；否则焦点落在按阅读顺序排列的第一个 radio 按钮上。
+- Space：切换当前获得焦点的 radio 按钮的选中状态。
+- 右箭头键和下箭头键：将选中项移动到分组中按阅读顺序排列的下一个 radio 按钮。
+- 左箭头键和上箭头键：将选中项移动到分组中按阅读顺序排列的上一个 radio 按钮。
+
+到达分组中第一个或最后一个 radio 时，方向键会循环回绕。
 
 {@tool dartpad}
-Here is an example of RadioGroup widget.
+下面是 RadioGroup 组件的一个示例。
 
-Try using tab, arrow keys, and space to see how the widget responds.
+试着用 Tab 键、方向键和空格键，看看该组件如何响应。
 
 ** See code in examples/api/lib/widgets/radio_group/radio_group.0.dart **
 {@end-tool}
@@ -40,11 +41,11 @@ const RadioGroup({
 })
 ```
 
-Creates a radio group.
+创建一个 radio 分组。
 
-The `groupValue` set the selection on a subtree radio with the same [RawRadio.value].
+`groupValue` 设置子树中与之 [RawRadio.value] 相同的 radio 为选中状态。
 
-The `onChanged` is called when the selection has changed in the subtree radios.
+当子树中 radio 的选中状态发生变化时，会调用 `onChanged`。
 
 ## 静态方法
 
@@ -54,22 +55,24 @@ The `onChanged` is called when the selection has changed in the subtree radios.
 RadioGroupRegistry<T>? maybeOf(BuildContext context)
 ```
 
-Gets the [RadioGroupRegistry] from the above the context.
+从给定 context 的上层获取 [RadioGroupRegistry]。
 
-This registers a dependencies on the context that it causes rebuild if [RadioGroupRegistry] has changed or its [RadioGroupRegistry.groupValue] has changed.
+该操作会在该 context 上注册依赖，一旦 [RadioGroupRegistry] 发生变化，或其 [RadioGroupRegistry.groupValue] 发生变化，就会触发重建。
 
 ## 实例属性
 
 ### child
+
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### groupValue
-The selected value under this radio group.
 
-[RawRadio] under this radio group where its [RawRadio.value] equals to this value will be selected.
+该 radio 分组下当前选中的值。
+
+该 radio 分组下 [RawRadio.value] 等于此值的 [RawRadio] 将被选中。
 
 ### onChanged
-Called when selection has changed.
 
-The value can be null when unselect the [RawRadio] with [RawRadio.toggleable] set to true.
+选中状态发生变化时调用。
 
+当取消选中 [RawRadio.toggleable] 设为 true 的 [RawRadio] 时，该值可以为 null。

@@ -3,69 +3,76 @@ title: WidgetState
 slug: WidgetState-enum
 ---
 
-Interactive states that some of the widgets can take on when receiving input from the user.
+部分组件在接收用户输入时可能进入的交互状态。
 
-States are defined by https://m3.material.io/foundations/interaction/states, but are not limited to the Material design system or library.
+这些状态由 https://m3.material.io/foundations/interaction/states 定义，但不限于 Material 设计体系或库。
 
-Some widgets track their current state in a `Set<WidgetState>`.
+部分组件使用 `Set<WidgetState>` 来跟踪其当前状态。
 
-See also:
+另请参阅：
 
-- [MaterialState], the Material specific version of `WidgetState`.
-- [WidgetStateProperty], an interface for objects that "resolve" to different values depending on a widget's state.
-{@template flutter.widgets.WidgetStateProperty.implementations}
-- [WidgetStateColor], a [Color] that implements `WidgetStateProperty` which is used in APIs that need to accept either a [Color] or a `WidgetStateProperty<Color>`.
-- [WidgetStateMouseCursor], a [MouseCursor] that implements `WidgetStateProperty` which is used in APIs that need to accept either a [MouseCursor] or a [WidgetStateProperty<MouseCursor>].
-- [WidgetStateOutlinedBorder], an [OutlinedBorder] that implements `WidgetStateProperty` which is used in APIs that need to accept either an [OutlinedBorder] or a [WidgetStateProperty<OutlinedBorder>].
-- [WidgetStateBorderSide], a [BorderSide] that implements `WidgetStateProperty` which is used in APIs that need to accept either a [BorderSide] or a [WidgetStateProperty<BorderSide>].
-- [WidgetStateTextStyle], a [TextStyle] that implements `WidgetStateProperty` which is used in APIs that need to accept either a [TextStyle] or a [WidgetStateProperty<TextStyle>].
-{@endtemplate}
+- [MaterialState]，`WidgetState` 的 Material 专用版本。
+- [WidgetStateProperty]，用于表示能够根据组件状态"解析"出不同值的对象的接口。
+  {@template flutter.widgets.WidgetStateProperty.implementations}
+- [WidgetStateColor]，一个实现了 `WidgetStateProperty` 的 [Color]，用于需要接受 [Color] 或 `WidgetStateProperty<Color>` 的 API 中。
+- [WidgetStateMouseCursor]，一个实现了 `WidgetStateProperty` 的 [MouseCursor]，用于需要接受 [MouseCursor] 或 [WidgetStateProperty<MouseCursor>] 的 API 中。
+- [WidgetStateOutlinedBorder]，一个实现了 `WidgetStateProperty` 的 [OutlinedBorder]，用于需要接受 [OutlinedBorder] 或 [WidgetStateProperty<OutlinedBorder>] 的 API 中。
+- [WidgetStateBorderSide]，一个实现了 `WidgetStateProperty` 的 [BorderSide]，用于需要接受 [BorderSide] 或 [WidgetStateProperty<BorderSide>] 的 API 中。
+- [WidgetStateTextStyle]，一个实现了 `WidgetStateProperty` 的 [TextStyle]，用于需要接受 [TextStyle] 或 [WidgetStateProperty<TextStyle>] 的 API 中。
+  {@endtemplate}
 
 ## 枚举值
 
 ### hovered
-The state when the user drags their mouse cursor over the given widget.
 
-See: https://material.io/design/interaction/states.html#hover.
+用户将鼠标指针拖动到给定组件上时的状态。
+
+参见：https://material.io/design/interaction/states.html#hover。
 
 ### focused
-The state when the user navigates with the keyboard to a given widget.
 
-This can also sometimes be triggered when a widget is tapped. For example, when a [TextField] is tapped, it becomes [focused].
+用户通过键盘导航到给定组件时的状态。
 
-See: https://material.io/design/interaction/states.html#focus.
+有时点按组件也会触发该状态。例如，点按 [TextField] 后它会变为 [focused] 状态。
+
+参见：https://material.io/design/interaction/states.html#focus。
 
 ### pressed
-The state when the user is actively pressing down on the given widget.
 
-See: https://material.io/design/interaction/states.html#pressed.
+用户正在主动按压给定组件时的状态。
+
+参见：https://material.io/design/interaction/states.html#pressed。
 
 ### dragged
-The state when this widget is being dragged from one place to another by the user.
 
-https://material.io/design/interaction/states.html#dragged.
+用户将该组件从一处拖动到另一处时的状态。
+
+https://material.io/design/interaction/states.html#dragged。
 
 ### selected
-The state when this item has been selected.
 
-This applies to things that can be toggled (such as chips and checkboxes) and things that are selected from a set of options (such as tabs and radio buttons).
+该项已被选中时的状态。
 
-See: https://material.io/design/interaction/states.html#selected.
+适用于可切换的元素（如 chip 和复选框），以及从一组选项中选出的元素（如标签页和单选按钮）。
+
+参见：https://material.io/design/interaction/states.html#selected。
 
 ### scrolledUnder
-The state when this widget overlaps the content of a scrollable below.
 
-Used by [AppBar] to indicate that the primary scrollable's content has scrolled up and behind the app bar.
+该组件与下方可滚动内容发生重叠时的状态。
+
+[AppBar] 使用此状态来表示主可滚动内容已向上滚动并处于应用栏之下。
 
 ### disabled
-The state when this widget is disabled and cannot be interacted with.
 
-Disabled widgets should not respond to hover, focus, press, or drag interactions.
+该组件被禁用、无法交互时的状态。
 
-See: https://material.io/design/interaction/states.html#disabled.
+禁用的组件不应响应悬停、聚焦、按压或拖动交互。
+
+参见：https://material.io/design/interaction/states.html#disabled。
 
 ### error
-The state when the widget has entered some form of invalid state.
 
-See https://material.io/design/interaction/states.html#usage.
+该组件进入某种无效状态时的状态。
 
+参见 https://material.io/design/interaction/states.html#usage。

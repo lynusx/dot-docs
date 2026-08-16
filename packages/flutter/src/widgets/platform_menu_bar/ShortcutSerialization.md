@@ -3,12 +3,12 @@ title: ShortcutSerialization
 slug: ShortcutSerialization-class
 ---
 
-A class used by [MenuSerializableShortcut] to describe the shortcut for serialization to send to the platform for rendering a [PlatformMenuBar].
+这个类由 [MenuSerializableShortcut] 使用，用于描述快捷键，以便序列化后发送给平台，渲染出 [PlatformMenuBar]。
 
-See also:
+另请参阅：
 
-- [PlatformMenuBar], a widget that defines a menu bar for the platform to render natively.
-- [MenuSerializableShortcut], a mixin allowing a [ShortcutActivator] to provide data for serialization of the shortcut for sending to the platform.
+- [PlatformMenuBar]：为平台定义原生渲染菜单栏的组件。
+- [MenuSerializableShortcut]：一个 mixin，允许 [ShortcutActivator] 提供数据，用于将快捷键序列化后发送给平台。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ ShortcutSerialization.character(
 })
 ```
 
-Creates a [ShortcutSerialization] representing a single character.
+创建一个表示单个字符的 [ShortcutSerialization]。
 
-This is used by a [CharacterActivator] to serialize itself.
+[CharacterActivator] 使用它来序列化自身。
 
 ### modifier
 
@@ -39,35 +39,41 @@ ShortcutSerialization.modifier(
 })
 ```
 
-Creates a [ShortcutSerialization] representing a specific [LogicalKeyboardKey] and modifiers.
+创建一个表示特定 [LogicalKeyboardKey] 及修饰键的 [ShortcutSerialization]。
 
-This is used by a [SingleActivator] to serialize itself.
+[SingleActivator] 使用它来序列化自身。
 
 ## 实例属性
 
 ### alt
-no setter
-If this shortcut has a [trigger], this indicates whether or not the alt modifier needs to be down or not.
+
+无 setter
+如果该快捷键有 [trigger]，此属性表示是否需要按住 alt 修饰键。
 
 ### character
-no setter
-The character that triggers this shortcut, if any.
+
+无 setter
+触发该快捷键的字符（如果有的话）。
 
 ### control
-no setter
-If this shortcut has a [trigger], this indicates whether or not the control modifier needs to be down or not.
+
+无 setter
+如果该快捷键有 [trigger]，此属性表示是否需要按住 control 修饰键。
 
 ### meta
-no setter
-If this shortcut has a [trigger], this indicates whether or not the meta (also known as the Windows or Command key) modifier needs to be down or not.
+
+无 setter
+如果该快捷键有 [trigger]，此属性表示是否需要按住 meta（也就是 Windows 键或 Command 键）修饰键。
 
 ### shift
-no setter
-If this shortcut has a [trigger], this indicates whether or not the shift modifier needs to be down or not.
+
+无 setter
+如果该快捷键有 [trigger]，此属性表示是否需要按住 shift 修饰键。
 
 ### trigger
-no setter
-The keyboard key that triggers this shortcut, if any.
+
+无 setter
+触发该快捷键的键盘按键（如果有的话）。
 
 ## 实例方法
 
@@ -77,5 +83,4 @@ The keyboard key that triggers this shortcut, if any.
 Map<String, Object?> toChannelRepresentation()
 ```
 
-Converts the internal representation to the format needed for a [PlatformMenuItem] to include it in its serialized form for sending to the platform.
-
+将内部表示转换为 [PlatformMenuItem] 所需的格式，以便将其纳入序列化形式发送给平台。

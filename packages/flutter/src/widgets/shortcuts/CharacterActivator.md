@@ -3,33 +3,33 @@ title: CharacterActivator
 slug: CharacterActivator-class
 ---
 
-A shortcut combination that is triggered by a key event that produces a specific character.
+一种由产生特定字符的按键事件触发的快捷键组合。
 
-Keys often produce different characters when combined with modifiers. For example, it might be helpful for the user to bring up a help menu by pressing the question mark ('?'). However, there is no logical key that directly represents a question mark. Although 'Shift+Slash' produces a '?' character on a US keyboard, its logical key is still considered a Slash key, and hard-coding 'Shift+Slash' in this situation is unfriendly to other keyboard layouts.
+按键与修饰键组合时通常会产生不同的字符。例如，用户可能希望通过按下问号键（'?'）来打开帮助菜单，但并没有哪个逻辑键直接代表问号。虽然在美式键盘上 'Shift+Slash' 会产生 '?' 字符，但它的逻辑键仍被视为 Slash 键，在这种情况下硬编码 'Shift+Slash' 对其他键盘布局并不友好。
 
-For example, `CharacterActivator('?')` is triggered when a key combination results in a question mark, which is 'Shift+Slash' on a US keyboard, but 'Shift+Comma' on a French keyboard.
+例如，`CharacterActivator('?')` 会在按键组合产生问号时触发——在美式键盘上是 'Shift+Slash'，而在法式键盘上是 'Shift+Comma'。
 
 {@tool dartpad}
-In the following example, when a key combination results in a question mark, the [SnackBar] gets shown:
+在下面的示例中，当按键组合产生问号时会显示 [SnackBar]：
 
 ** See code in examples/api/lib/widgets/shortcuts/character_activator.0.dart **
 {@end-tool}
 
-The [alt], [control], and [meta] flags represent whether the respective modifier keys should be held (true) or released (false). They default to false. [CharacterActivator] cannot check shifted keys, since the Shift key affects the resulting character, and will accept whether either of the Shift keys are pressed or not, as long as the key event produces the correct character.
+[alt]、[control] 和 [meta] 标志分别表示对应的修饰键需要被按住（true）还是需要被释放（false），默认均为 false。由于 Shift 键会影响最终产生的字符，[CharacterActivator] 无法检测 Shift 键，只要按键事件产生了正确的字符，无论是否按下了 Shift 键都会被接受。
 
-By default, the activator is checked on all [KeyDownEvent] or [KeyRepeatEvent]s for the [character] in combination with the requested modifier keys. If `includeRepeats` is false, only the [character] events with that are [KeyDownEvent]s will be considered.
+默认情况下，activator 会在所有针对 [character] 的 [KeyDownEvent] 或 [KeyRepeatEvent] 上进行检查（同时结合所要求的修饰键）。若 `includeRepeats` 为 false，则只考虑属于 [KeyDownEvent] 的 [character] 事件。
 
 {@template flutter.widgets.shortcuts.CharacterActivator.alt}
-On macOS and iOS, the [alt] flag indicates that the Option key (⌥) is pressed. Because the Option key affects the character generated on these platforms, it can be unintuitive to define [CharacterActivator]s for them.
+在 macOS 和 iOS 上，[alt] 标志表示 Option 键（⌥）被按下。由于 Option 键会影响这些平台上生成的字符，在这些平台上定义 [CharacterActivator] 可能不太直观。
 
-For instance, if you want the shortcut to trigger when Option+s (⌥-s) is pressed, and what you intend is to trigger whenever the character 'ß' is produced, you would use `CharacterActivator('ß')` or `CharacterActivator('ß', alt: true)` instead of `CharacterActivator('s', alt: true)`. This is because `CharacterActivator('s', alt: true)` will never trigger, since the 's' character can't be produced when the Option key is held down.
+例如，若你希望快捷键在按下 Option+s（⌥-s）时触发，且实际意图是在产生字符 'ß' 时触发，应使用 `CharacterActivator('ß')` 或 `CharacterActivator('ß', alt: true)`，而不是 `CharacterActivator('s', alt: true)`。这是因为 `CharacterActivator('s', alt: true)` 永远不会触发，因为按住 Option 键时无法产生 's' 字符。
 
-If what is intended is that the shortcut is triggered when Option+s (⌥-s) is pressed, regardless of which character is produced, it is better to use [SingleActivator], as in `SingleActivator(LogicalKeyboardKey.keyS, alt: true)`.
+若你的意图是在按下 Option+s（⌥-s）时触发快捷键，而不论实际产生了什么字符，更好的做法是使用 [SingleActivator]，例如 `SingleActivator(LogicalKeyboardKey.keyS, alt: true)`。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [SingleActivator], an activator that represents a single key combined with modifiers, such as `Ctrl+C` or `Ctrl-Right Arrow`.
+- [SingleActivator]，一种表示单个按键与修饰键组合的 activator，例如 `Ctrl+C` 或 `Ctrl-Right Arrow`。
 
 ## 构造函数
 
@@ -45,50 +45,54 @@ const CharacterActivator(
 })
 ```
 
-Triggered when the key event yields the given character.
+在按键事件产生给定字符时触发。
 
 ## 实例属性
 
 ### alt
-Whether either (or both) Alt keys should be held for the [character] to activate the shortcut.
 
-It defaults to false, meaning all Alt keys must be released when the event is received in order to activate the shortcut. If it's true, then either one or both Alt keys must be pressed.
+是否需要按住一个（或两个）Alt 键才能使 [character] 触发该快捷键。
+
+默认为 false，表示接收到事件时所有 Alt 键都必须处于释放状态才能触发快捷键。若为 true，则必须按下一个或两个 Alt 键。
 
 {@macro flutter.widgets.shortcuts.CharacterActivator.alt}
 
-See also:
+另请参阅：
 
-- [LogicalKeyboardKey.altLeft], [LogicalKeyboardKey.altRight].
+- [LogicalKeyboardKey.altLeft]、[LogicalKeyboardKey.altRight]。
 
 ### character
-The character which triggers the shortcut.
 
-This is typically a single-character string, such as '?' or 'œ', although [CharacterActivator] doesn't check the length of [character] or whether it can be matched by any key combination at all. It is case-sensitive, since the [character] is directly compared by `==` to the character reported by the platform.
+触发该快捷键的字符。
 
-See also:
+通常是单字符字符串，例如 '?' 或 'œ'，不过 [CharacterActivator] 并不检查 [character] 的长度，也不检查它是否真的能被任何按键组合匹配到。它是区分大小写的，因为 [character] 是直接用 `==` 与平台报告的字符进行比较的。
 
-- [KeyEvent.character], the character of a key event.
+另请参阅：
+
+- [KeyEvent.character]，按键事件的字符。
 
 ### control
-Whether either (or both) Control keys should be held for the [character] to activate the shortcut.
 
-It defaults to false, meaning all Control keys must be released when the event is received in order to activate the shortcut. If it's true, then either one or both Control keys must be pressed.
+是否需要按住一个（或两个）Control 键才能使 [character] 触发该快捷键。
 
-See also:
+默认为 false，表示接收到事件时所有 Control 键都必须处于释放状态才能触发快捷键。若为 true，则必须按下一个或两个 Control 键。
 
-- [LogicalKeyboardKey.controlLeft], [LogicalKeyboardKey.controlRight].
+另请参阅：
+
+- [LogicalKeyboardKey.controlLeft]、[LogicalKeyboardKey.controlRight]。
 
 ### includeRepeats
-Whether this activator accepts repeat events of the [character].
 
-If [includeRepeats] is true, the activator is checked on all [KeyDownEvent] and [KeyRepeatEvent]s for the [character]. If [includeRepeats] is false, only the [character] events that are [KeyDownEvent]s will be considered.
+该 activator 是否接受 [character] 的重复事件。
+
+若 [includeRepeats] 为 true，则该 activator 会在所有针对 [character] 的 [KeyDownEvent] 和 [KeyRepeatEvent] 上进行检查。若 [includeRepeats] 为 false，则只考虑属于 [KeyDownEvent] 的 [character] 事件。
 
 ### meta
-Whether either (or both) Meta keys should be held for the [character] to activate the shortcut.
 
-It defaults to false, meaning all Meta keys must be released when the event is received in order to activate the shortcut. If it's true, then either one or both Meta keys must be pressed.
+是否需要按住一个（或两个）Meta 键才能使 [character] 触发该快捷键。
 
-See also:
+默认为 false，表示接收到事件时所有 Meta 键都必须处于释放状态才能触发快捷键。若为 true，则必须按下一个或两个 Meta 键。
 
-- [LogicalKeyboardKey.metaLeft], [LogicalKeyboardKey.metaRight].
+另请参阅：
 
+- [LogicalKeyboardKey.metaLeft]、[LogicalKeyboardKey.metaRight]。

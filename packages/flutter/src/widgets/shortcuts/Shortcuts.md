@@ -3,38 +3,38 @@ title: Shortcuts
 slug: Shortcuts-class
 ---
 
-A widget that creates key bindings to specific actions for its descendants.
+一个为其后代创建到特定操作的键绑定的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=6ZcQmdoz9N8}
 
-This widget establishes a [ShortcutManager] to be used by its descendants when invoking an [Action] via a keyboard key combination that maps to an [Intent].
+该组件建立了一个 [ShortcutManager]，供其后代在通过映射到某个 [Intent] 的键盘组合调用 [Action] 时使用。
 
-This is similar to but more powerful than the [CallbackShortcuts] widget. Unlike [CallbackShortcuts], this widget separates key bindings and their implementations. This separation allows [Shortcuts] to have key bindings that adapt to the focused context. For example, the desired action for a deletion intent may be to delete a character in a text input, or to delete a file in a file menu.
+它与 [CallbackShortcuts] 组件类似，但功能更强大。与 [CallbackShortcuts] 不同，该组件将键绑定与其实现分离开来。这种分离使得 [Shortcuts] 的键绑定能够根据当前聚焦的上下文自适应。例如，删除意图对应的期望操作可能是删除文本输入框中的一个字符，也可能是删除文件菜单中的一个文件。
 
-See the article on [Using Actions and Shortcuts](https://flutter.dev/to/actions-shortcuts) for a detailed explanation.
+详细说明参见文章 [Using Actions and Shortcuts](https://flutter.dev/to/actions-shortcuts)。
 
 {@tool dartpad}
-Here, we will use the [Shortcuts] and [Actions] widgets to add and subtract from a counter. When the child widget has keyboard focus, and a user presses the keys that have been defined in [Shortcuts], the action that is bound to the appropriate [Intent] for the key is invoked.
+在这个示例中，我们将使用 [Shortcuts] 和 [Actions] 组件对计数器进行加减操作。当子组件获得键盘焦点，且用户按下 [Shortcuts] 中定义的按键时，与该按键对应的 [Intent] 所绑定的操作会被调用。
 
-It also shows the use of a [CallbackAction] to avoid creating a new [Action] subclass.
+该示例还展示了如何使用 [CallbackAction]，从而避免创建新的 [Action] 子类。
 
 ** See code in examples/api/lib/widgets/shortcuts/shortcuts.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This slightly more complicated, but more flexible, example creates a custom [Action] subclass to increment and decrement within a widget (a [Column]) that has keyboard focus. When the user presses the up and down arrow keys, the counter will increment and decrement a data model using the custom actions.
+下面这个示例稍微复杂一些，但也更灵活：它创建了一个自定义的 [Action] 子类，用于在获得键盘焦点的组件（一个 [Column]）内进行加减操作。当用户按下上、下方向键时，计数器会通过自定义操作对数据模型进行加减。
 
-One thing that this demonstrates is passing arguments to the [Intent] to be carried to the [Action]. This shows how actions can get data either from their own construction (like the `model` in this example), or from the intent passed to them when invoked (like the increment `amount` in this example).
+该示例还演示了如何向 [Intent] 传递参数以供 [Action] 使用，展示了操作既可以从自身的构造（如本例中的 `model`）获取数据，也可以从调用时传入的 intent（如本例中的增量 `amount`）获取数据。
 
 ** See code in examples/api/lib/widgets/shortcuts/shortcuts.1.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [CallbackShortcuts], a simpler but less flexible widget that defines key bindings that invoke callbacks.
-- [Intent], a class for containing a description of a user action to be invoked.
-- [Action], a class for defining an invocation of a user action.
-- [CallbackAction], a class for creating an action from a callback.
+- [CallbackShortcuts]，一个更简单但灵活性较低的组件，用于定义调用回调的键绑定。
+- [Intent]，用于描述待调用的用户操作的类。
+- [Action]，用于定义某个用户操作调用方式的类。
+- [CallbackAction]，用于根据回调创建操作的类。
 
 ## 构造函数
 
@@ -50,15 +50,15 @@ const Shortcuts({
 })
 ```
 
-Creates a const [Shortcuts] widget that owns the map of shortcuts and creates its own manager.
+创建一个 const [Shortcuts] 组件，它拥有快捷键映射表并创建自己的管理器。
 
-When using this constructor, [manager] will return null.
+使用该构造函数时，[manager] 将返回 null。
 
-The [child] and [shortcuts] arguments are required.
+[child] 和 [shortcuts] 参数是必需的。
 
-See also:
+另请参阅：
 
-- [Shortcuts.manager], a constructor that uses a [ShortcutManager] to manage the shortcuts list instead.
+- [Shortcuts.manager]，改用 [ShortcutManager] 来管理快捷键列表的构造函数。
 
 ### manager
 
@@ -72,37 +72,41 @@ const Shortcuts.manager({
 })
 ```
 
-Creates a const [Shortcuts] widget that uses the [manager] to manage the map of shortcuts.
+创建一个 const [Shortcuts] 组件，使用给定的 [manager] 来管理快捷键映射表。
 
-If this constructor is used, [shortcuts] will return the contents of [ShortcutManager.shortcuts].
+若使用该构造函数，[shortcuts] 将返回 [ShortcutManager.shortcuts] 的内容。
 
-The [child] and [manager] arguments are required.
+[child] 和 [manager] 参数是必需的。
 
 ## 实例属性
 
 ### child
-The child widget for this [Shortcuts] widget.
+
+该 [Shortcuts] 组件的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### debugLabel
-The debug label that is printed for this node when logged.
 
-If this label is set, then it will be displayed instead of the shortcut map when logged.
+记录日志时为该节点打印的调试标签。
 
-This allows simplifying the diagnostic output to avoid cluttering it unnecessarily with large default shortcut maps.
+若设置了该标签，日志记录时会显示该标签而不是快捷键映射表。
+
+这样可以简化诊断输出，避免庞大的默认快捷键映射表使其变得杂乱无章。
 
 ### includeSemantics
+
 {@macro flutter.widgets.Focus.includeSemantics}
 
 ### manager
-The [ShortcutManager] that will manage the mapping between key combinations and [Action]s.
 
-If this widget was created with [Shortcuts.manager], then [ShortcutManager.shortcuts] will be used as the source for shortcuts. If the unnamed constructor is used, this manager will be null, and a default-constructed [ShortcutManager] will be used.
+用于管理键组合与 [Action] 之间映射关系的 [ShortcutManager]。
+
+若该组件是用 [Shortcuts.manager] 创建的，则 [ShortcutManager.shortcuts] 将作为快捷键的来源。若使用了无名构造函数，则该 manager 为 null，此时会使用默认构造的 [ShortcutManager]。
 
 ### shortcuts
-no setter
-{@template flutter.widgets.shortcuts.shortcuts}
-The map of shortcuts that describes the mapping between a key sequence defined by a [ShortcutActivator] and the [Intent] that will be emitted when that key sequence is pressed.
-{@endtemplate}
 
+无 setter
+{@template flutter.widgets.shortcuts.shortcuts}
+快捷键映射表，描述了由 [ShortcutActivator] 定义的按键序列与该按键序列被按下时所发出的 [Intent] 之间的对应关系。
+{@endtemplate}

@@ -3,7 +3,7 @@ title: InspectorSerializationDelegate
 slug: InspectorSerializationDelegate-class
 ---
 
-A delegate that configures how a hierarchy of [DiagnosticsNode]s are serialized by the Flutter Inspector.
+一个配置 Flutter Inspector 如何序列化 [DiagnosticsNode] 层级结构的委托。
 
 ## 构造函数
 
@@ -27,29 +27,34 @@ InspectorSerializationDelegate({
 })
 ```
 
-Creates an [InspectorSerializationDelegate] that serialize [DiagnosticsNode] for Flutter Inspector service.
+创建一个为 Flutter Inspector 服务序列化 [DiagnosticsNode] 的 [InspectorSerializationDelegate]。
 
 ## 实例属性
 
 ### addAdditionalPropertiesCallback
-Callback to add additional experimental serialization properties.
 
-This callback can be used to customize the serialization of DiagnosticsNode objects for experimental features in widget inspector clients such as [Dart DevTools](https://github.com/flutter/devtools).
+用于添加额外实验性序列化属性的回调。
+
+该回调可用于为组件检查器客户端（例如 [Dart DevTools](https://github.com/flutter/devtools)）中的实验性特性自定义 DiagnosticsNode 对象的序列化方式。
 
 ### groupName
-Optional [groupName] parameter which indicates that the json should contain live object ids.
 
-Object ids returned as part of the json will remain live at least until [WidgetInspectorService.disposeGroup()] is called on [groupName].
+可选的 [groupName] 参数，用于表明该 json 应包含存活对象 id。
+
+作为 json 一部分返回的对象 id，至少会一直保持存活，直到针对 [groupName] 调用了 [WidgetInspectorService.disposeGroup()]。
 
 ### inDisableWidgetInspectorScope
-If true, tree nodes will not be reported in responses until an EnableWidgetInspectorScope is encountered.
+
+如果为 true，在遇到 EnableWidgetInspectorScope 之前，树节点不会出现在响应中。
 
 ### maxDescendantsTruncatableNode
-Maximum descendants of [DiagnosticsNode] before truncating.
+
+截断之前 [DiagnosticsNode] 所允许的最大后代数量。
 
 ### service
-Service used by GUI tools to interact with the [WidgetInspector].
+
+GUI 工具用于与 [WidgetInspector] 交互的服务。
 
 ### summaryTree
-Whether the tree should only include nodes created by the local project.
 
+该树是否应只包含由本地项目创建的节点。

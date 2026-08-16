@@ -3,24 +3,24 @@ title: OrderedTraversalPolicy
 slug: OrderedTraversalPolicy-class
 ---
 
-A [FocusTraversalPolicy] that orders nodes by an explicit order that resides in the nearest [FocusTraversalOrder] widget ancestor.
+一个 [FocusTraversalPolicy]，按照存在于最近的祖先 [FocusTraversalOrder] 组件中的显式顺序对节点排序。
 
 {@macro flutter.widgets.FocusOrder.comparable}
 
 {@tool dartpad}
-This sample shows how to assign a traversal order to a widget. In the example, the focus order goes from bottom right (the "One" button) to top left (the "Six" button).
+本示例展示了如何为组件指定遍历顺序。在该示例中，焦点顺序从右下角（"One" 按钮）到左上角（"Six" 按钮）。
 
 ** See code in examples/api/lib/widgets/focus_traversal/ordered_traversal_policy.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [FocusTraversalGroup], a widget that groups together and imposes a traversal policy on the [Focus] nodes below it in the widget hierarchy.
-- [WidgetOrderTraversalPolicy], a policy that relies on the widget creation order to describe the order of traversal.
-- [ReadingOrderTraversalPolicy], a policy that describes the order as the natural "reading order" for the current [Directionality].
-- [NumericFocusOrder], a focus order that assigns a numeric traversal order to a [FocusTraversalOrder] widget.
-- [LexicalFocusOrder], a focus order that assigns a string-based lexical traversal order to a [FocusTraversalOrder] widget.
-- [FocusOrder], an abstract base class for all types of focus traversal orderings.
+- [FocusTraversalGroup]：将组件树层级中位于其下方的 [Focus] 节点分组，并为其施加遍历策略的组件。
+- [WidgetOrderTraversalPolicy]：依据组件创建顺序来描述遍历顺序的策略。
+- [ReadingOrderTraversalPolicy]：按照当前 [Directionality] 下自然的"阅读顺序"来描述遍历顺序的策略。
+- [NumericFocusOrder]：为 [FocusTraversalOrder] 组件指定数字遍历顺序的焦点排序方式。
+- [LexicalFocusOrder]：为 [FocusTraversalOrder] 组件指定基于字符串词法顺序的焦点排序方式。
+- [FocusOrder]：所有类型焦点遍历排序方式的抽象基类。
 
 ## 构造函数
 
@@ -33,18 +33,18 @@ OrderedTraversalPolicy({
 })
 ```
 
-Constructs a traversal policy that orders widgets for keyboard traversal based on an explicit order.
+构造一个根据显式顺序为键盘遍历排序组件的遍历策略。
 
-If [secondary] is null, it will default to [ReadingOrderTraversalPolicy].
+如果 [secondary] 为空值，将默认使用 [ReadingOrderTraversalPolicy]。
 
 ## 实例属性
 
 ### secondary
-This is the policy that is used when a node doesn't have an order assigned, or when multiple nodes have orders which are identical.
 
-If not set, this defaults to [ReadingOrderTraversalPolicy].
+当某个节点没有指定顺序、或多个节点的顺序相同时所使用的策略。
 
-This policy determines the secondary sorting order of nodes which evaluate as having an identical order (including those with no order specified).
+如果未设置，默认使用 [ReadingOrderTraversalPolicy]。
 
-Nodes with no order specified will be sorted after nodes with an explicit order.
+该策略决定了顺序相同（包括未指定顺序）的节点之间的次要排序方式。
 
+未指定顺序的节点将排在具有显式顺序的节点之后。

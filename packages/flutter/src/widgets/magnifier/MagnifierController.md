@@ -3,13 +3,13 @@ title: MagnifierController
 slug: MagnifierController-class
 ---
 
-A controller for a magnifier.
+放大镜的控制器。
 
-[MagnifierController]'s main benefit over holding a raw [OverlayEntry] is that [MagnifierController] will handle logic around waiting for a magnifier to animate in or out.
+相比直接持有一个原始的 [OverlayEntry]，[MagnifierController] 的主要优势在于它会处理放大镜播放入场/出场动画时的等待逻辑。
 
-If a magnifier chooses to have an entry / exit animation, it should provide the animation controller to [MagnifierController.animationController]. [MagnifierController] will then drive the [AnimationController] and wait for it to be complete before removing it from the [Overlay].
+如果放大镜需要有入场/出场动画，应将该动画控制器提供给 [MagnifierController.animationController]。此后 [MagnifierController] 会驱动这个 [AnimationController]，并在其动画播放完成后再将其从 [Overlay] 中移除。
 
-To check the status of the magnifier, see [MagnifierController.shown].
+要检查放大镜的状态，参见 [MagnifierController.shown]。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ To check the status of the magnifier, see [MagnifierController.shown].
 MagnifierController({AnimationController? animationController})
 ```
 
-If there is no in / out animation for the magnifier, [animationController] should be left null.
+如果放大镜没有入场/出场动画，[animationController] 应保持为 null。
 
 ## 静态方法
 
@@ -29,30 +29,33 @@ If there is no in / out animation for the magnifier, [animationController] shoul
 Rect shiftWithinBounds({required Rect rect, required Rect bounds})
 ```
 
-A utility for calculating a new [Rect] from [rect] such that [rect] is fully constrained within [bounds].
+一个用于根据 [rect] 计算出一个新 [Rect] 的工具方法，该新矩形会被完全约束在 [bounds] 之内。
 
-Any point in the output rect is guaranteed to also be a point contained in [bounds].
+输出矩形中的任意一点都保证同时也是 [bounds] 内的一个点。
 
-It is a runtime error for [rect].width to be greater than [bounds].width, and it is also an error for [rect].height to be greater than [bounds].height.
+如果 [rect] 的宽度大于 [bounds] 的宽度，或者 [rect] 的高度大于 [bounds] 的高度，则会导致运行时错误。
 
-This algorithm translates [rect] the shortest distance such that it is entirely within [bounds].
+该算法会以最短的移动距离平移 [rect]，使其完全位于 [bounds] 之内。
 
-If [rect] is already within [bounds], no shift will be applied to [rect] and [rect] will be returned as-is.
+如果 [rect] 本就在 [bounds] 之内，则不会对 [rect] 做任何移动，[rect] 会被原样返回。
 
-It is perfectly valid for the output rect to have a point along the edge of the [bounds]. If the desired output rect requires that no edges are parallel to edges of [bounds], see [Rect.deflate] by 1 on [bounds] to achieve this effect.
+输出矩形的某个点恰好落在 [bounds] 的边缘上是完全合法的。如果期望输出矩形的所有边都不与 [bounds] 的边平行，可以参考对 [bounds] 使用 [Rect.deflate] 收缩 1 来实现这种效果。
 
 ## 实例属性
 
 ### animationController
-The controller that will be driven in / out when show / hide is triggered, respectively.
+
+分别在触发显示/隐藏时会被驱动播放入场/出场动画的控制器。
 
 ### overlayEntry
-no setter
-The magnifier's [OverlayEntry], if currently in the overlay.
 
-This is exposed so that other overlay entries can be positioned above or below this [overlayEntry]. Anything in the paint order after the [RawMagnifier] in this [OverlayEntry] will not be displayed in the magnifier; if it is desired for an overlay entry to be displayed in the magnifier, it _must_ be positioned below the magnifier.
+无 setter
+放大镜的 [OverlayEntry]（如果当前处于 overlay 中）。
+
+之所以公开这个属性，是为了让其他 overlay entry 可以被放置在这个 [overlayEntry] 的上方或下方。在该 [OverlayEntry] 中，绘制顺序位于 [RawMagnifier] 之后的任何内容都不会显示在放大镜里；如果希望某个 overlay entry 显示在放大镜中，就 _必须_ 将其放置在放大镜的下方。
 
 {@tool snippet}
+
 ```dart
 void magnifierShowExample(BuildContext context) {
   final MagnifierController myMagnifierController = MagnifierController();
@@ -86,17 +89,19 @@ void magnifierShowExample(BuildContext context) {
           builder: (BuildContext context) => const Text('I WILL display in the magnifier')));
 }
 ```
+
 {@end-tool}
 
-To check if a magnifier is in the overlay, use [shown]. The [overlayEntry] field may be non-null even when the magnifier is not visible.
+要检查放大镜是否处于 overlay 中，请使用 [shown]。即使放大镜不可见，[overlayEntry] 字段也可能不为 null。
 
 ### shown
-no setter
-Whether the magnifier is currently being shown.
 
-This is false when nothing is in the overlay, when the [animationController] is in the [AnimationStatus.dismissed] state, or when the [animationController] is animating out (i.e. in the [AnimationStatus.reverse] state).
+无 setter
+放大镜当前是否正在显示。
 
-It is true in the opposite cases, i.e. when the overlay is not empty, and either the [animationController] is null, in the [AnimationStatus.completed] state, or in the [AnimationStatus.forward] state.
+当 overlay 中没有任何内容，或 [animationController] 处于 [AnimationStatus.dismissed] 状态，又或 [animationController] 正在播放出场动画（即处于 [AnimationStatus.reverse] 状态）时，该值为 false。
+
+反之则为 true，即 overlay 不为空，且 [animationController] 要么为 null，要么处于 [AnimationStatus.completed] 状态，或处于 [AnimationStatus.forward] 状态。
 
 ## 实例方法
 
@@ -106,15 +111,15 @@ It is true in the opposite cases, i.e. when the overlay is not empty, and either
 Future<void> hide({bool removeFromOverlay = true})
 ```
 
-Schedules a hide of the magnifier.
+安排隐藏放大镜。
 
-If this [MagnifierController] has an [AnimationController], then [hide] reverses the animation controller and waits for the animation to complete. Then, if [removeFromOverlay] is true, remove the magnifier from the overlay.
+如果该 [MagnifierController] 有一个 [AnimationController]，则 [hide] 会反向播放该动画控制器并等待动画完成。之后，如果 [removeFromOverlay] 为 true，则将放大镜从 overlay 中移除。
 
-In general, `removeFromOverlay` should be true, unless the magnifier needs to preserve states between shows / hides.
+一般情况下 `removeFromOverlay` 应为 true，除非该放大镜需要在多次显示/隐藏之间保留状态。
 
-See also:
+另请参阅：
 
-- [removeFromOverlay] which removes the [OverlayEntry] from the [Overlay] synchronously.
+- [removeFromOverlay]：会同步地将 [OverlayEntry] 从 [Overlay] 中移除。
 
 ### removeFromOverlay
 
@@ -122,11 +127,11 @@ See also:
 void removeFromOverlay()
 ```
 
-Remove the [OverlayEntry] from the [Overlay].
+将 [OverlayEntry] 从 [Overlay] 中移除。
 
-This method removes the [OverlayEntry] synchronously, regardless of exit animation: this leads to abrupt removals of [OverlayEntry]s with animations.
+无论出场动画如何，该方法都会同步移除 [OverlayEntry]：这会导致带有动画的 [OverlayEntry] 被突兀地移除。
 
-To allow the [OverlayEntry] to play its exit animation, consider calling [hide] instead, with `removeFromOverlay` set to true, and optionally await the returned Future.
+若要让 [OverlayEntry] 播放完其出场动画，可以改为调用 [hide]，并将 `removeFromOverlay` 设为 true，还可以选择等待其返回的 Future。
 
 ### show
 
@@ -139,11 +144,10 @@ Future<void> show({
 })
 ```
 
-Displays the magnifier.
+显示放大镜。
 
-Returns a future that completes when the magnifier is fully shown, i.e. done with its entry animation.
+返回一个 Future，会在放大镜完全显示（即入场动画播放完成）后完成。
 
-To control what overlays are shown in the magnifier, use `below`. See [overlayEntry] for more details on how to utilize `below`.
+要控制哪些 overlay 会在放大镜中显示，请使用 `below`。关于如何使用 `below`，更多细节参见 [overlayEntry]。
 
-If the magnifier already exists (i.e. [overlayEntry] != null), then [show] will replace the old overlay without playing an exit animation. Consider awaiting [hide] first, to animate from the old magnifier to the new one.
-
+如果放大镜已经存在（即 [overlayEntry] != null），[show] 会直接替换旧的 overlay，而不会播放出场动画。可以考虑先 await [hide]，以实现从旧放大镜到新放大镜的动画过渡。

@@ -3,11 +3,11 @@ title: BoxConstraintsTween
 slug: BoxConstraintsTween-class
 ---
 
-An interpolation between two [BoxConstraints].
+两个 [BoxConstraints] 之间的插值。
 
-This class specializes the interpolation of [Tween<BoxConstraints>] to use [BoxConstraints.lerp].
+这个类将 [Tween<BoxConstraints>] 的插值特化为使用 [BoxConstraints.lerp]。
 
-See [Tween] for a discussion on how to use interpolation objects.
+关于如何使用插值对象的讨论见 [Tween]。
 
 ## 构造函数
 
@@ -17,9 +17,9 @@ See [Tween] for a discussion on how to use interpolation objects.
 BoxConstraintsTween({T? begin, T? end})
 ```
 
-Creates a [BoxConstraints] tween.
+创建一个 [BoxConstraints] tween。
 
-The [begin] and [end] properties may be null; the null value is treated as a tight constraint of zero size.
+[begin] 和 [end] 属性可以为 null；null 值会被视为大小为零的紧约束。
 
 ## 实例方法
 
@@ -30,5 +30,4 @@ BoxConstraints lerp(double t)
 ```
 
 override
-Returns the value this variable has at the given animation clock value.
-
+返回该变量在给定动画时钟值下的值。

@@ -3,11 +3,11 @@ title: NavigationToolbar
 slug: NavigationToolbar-class
 ---
 
-[NavigationToolbar] is a layout helper to position 3 widgets or groups of widgets along a horizontal axis that's sensible for an application's navigation bar such as in Material Design and in iOS.
+[NavigationToolbar] 是一个布局辅助组件，用于沿水平轴放置 3 个组件或组件组，其排布方式适用于 Material Design 和 iOS 等应用中的导航栏。
 
-The [leading] and [trailing] widgets occupy the edges of the widget with reasonable size constraints while the [middle] widget occupies the remaining space in either a center aligned or start aligned fashion.
+[leading] 和 [trailing] 组件在合理的尺寸约束下占据组件两端，而 [middle] 组件则以居中对齐或起始对齐的方式占据剩余空间。
 
-Either directly use the themed app bars such as the Material [AppBar] or the iOS [CupertinoNavigationBar] or wrap this widget with more theming specifications for your own custom app bar.
+你可以直接使用带主题的应用栏，例如 Material 的 [AppBar] 或 iOS 的 [CupertinoNavigationBar]，也可以为自己的自定义应用栏用更多主题设定包装此组件。
 
 ## 构造函数
 
@@ -24,29 +24,34 @@ const NavigationToolbar({
 })
 ```
 
-Creates a widget that lays out its children in a manner suitable for a toolbar.
+创建一个以适合工具栏的方式布局其子组件的组件。
 
 ## 静态属性
 
 ### kMiddleSpacing
-The default spacing around the [middle] widget in dp.
+
+[middle] 组件周围的默认间距，单位为 dp。
 
 ## 实例属性
 
 ### centerMiddle
-Whether to align the [middle] widget to the center of this widget or next to the [leading] widget when false.
+
+是否将 [middle] 组件对齐到该组件的中心；为 false 时则将其对齐到 [leading] 组件旁边。
 
 ### leading
-Widget to place at the start of the horizontal toolbar.
+
+放置在水平工具栏起始位置的组件。
 
 ### middle
-Widget to place in the middle of the horizontal toolbar, occupying as much remaining space as possible.
+
+放置在水平工具栏中间位置的组件，尽可能多地占据剩余空间。
 
 ### middleSpacing
-The spacing around the [middle] widget on horizontal axis.
 
-Defaults to [kMiddleSpacing].
+[middle] 组件在水平轴上的周围间距。
+
+默认为 [kMiddleSpacing]。
 
 ### trailing
-Widget to place at the end of the horizontal toolbar.
 
+放置在水平工具栏末尾位置的组件。

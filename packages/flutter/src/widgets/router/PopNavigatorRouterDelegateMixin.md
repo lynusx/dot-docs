@@ -3,17 +3,17 @@ title: PopNavigatorRouterDelegateMixin
 slug: PopNavigatorRouterDelegateMixin-mixin
 ---
 
-A mixin that wires [RouterDelegate.popRoute] to the [Navigator] it builds.
+一个将 [RouterDelegate.popRoute] 与其构建的 [Navigator] 相连接的 mixin。
 
-This mixin calls [Navigator.maybePop] when it receives an Android back button intent through the [RouterDelegate.popRoute]. Using this mixin guarantees that the back button still respects pageless routes in the navigator.
+当此 mixin 通过 [RouterDelegate.popRoute] 收到 Android 返回按钮意图时，会调用 [Navigator.maybePop]。使用此 mixin 可以确保返回按钮仍然遵循导航器中无页面路由的处理方式。
 
-Only use this mixin if you plan to build a navigator in the [RouterDelegate.build].
+只有在计划于 [RouterDelegate.build] 中构建导航器时，才应使用此 mixin。
 
 ## 实例属性
 
 ### navigatorKey
-no setter
-The key used for retrieving the current navigator.
 
-When using this mixin, be sure to use this key to create the navigator.
+无 setter
+用于获取当前导航器的 key。
 
+使用此 mixin 时，务必用这个 key 来创建导航器。

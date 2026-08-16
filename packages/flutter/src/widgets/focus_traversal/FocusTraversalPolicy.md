@@ -3,23 +3,23 @@ title: FocusTraversalPolicy
 slug: FocusTraversalPolicy-class
 ---
 
-Determines how focusable widgets are traversed within a [FocusTraversalGroup].
+决定在一个 [FocusTraversalGroup] 内如何遍历可聚焦组件。
 
-The focus traversal policy is what determines which widget is "next", "previous", or in a direction from the widget associated with the currently focused [FocusNode] (usually a [Focus] widget).
+焦点遍历策略决定了相对于当前获得焦点的 [FocusNode]（通常是一个 [Focus] 组件）所关联的组件而言，哪个组件是"下一个"、"上一个"，或位于某个方向上。
 
-One of the pre-defined subclasses may be used, or define a custom policy to create a unique focus order.
+可以使用预定义的子类之一，也可以定义自定义策略来创建独特的焦点顺序。
 
-When defining your own, your subclass should implement [sortDescendants] to provide the order in which you would like the descendants to be traversed.
+在定义自己的策略时，子类应实现 [sortDescendants]，以提供期望的后代遍历顺序。
 
-See also:
+另请参阅：
 
-- [FocusNode], for a description of the focus system.
-- [FocusTraversalGroup], a widget that groups together and imposes a traversal policy on the [Focus] nodes below it in the widget hierarchy.
-- [FocusNode], which is affected by the traversal policy.
-- [WidgetOrderTraversalPolicy], a policy that relies on the widget creation order to describe the order of traversal.
-- [ReadingOrderTraversalPolicy], a policy that describes the order as the natural "reading order" for the current [Directionality].
-- [OrderedTraversalPolicy], a policy that describes the order explicitly using [FocusTraversalOrder] widgets.
-- [DirectionalFocusTraversalPolicyMixin] a mixin class that implements focus traversal in a direction.
+- [FocusNode]：关于焦点系统的说明。
+- [FocusTraversalGroup]：将组件树层级中位于其下方的 [Focus] 节点分组，并为其施加遍历策略的组件。
+- [FocusNode]：受遍历策略影响的对象。
+- [WidgetOrderTraversalPolicy]：依据组件创建顺序来描述遍历顺序的策略。
+- [ReadingOrderTraversalPolicy]：按照当前 [Directionality] 下自然的"阅读顺序"来描述遍历顺序的策略。
+- [OrderedTraversalPolicy]：通过 [FocusTraversalOrder] 组件显式描述遍历顺序的策略。
+- [DirectionalFocusTraversalPolicyMixin]：实现按方向进行焦点遍历的 mixin 类。
 
 ## 构造函数
 
@@ -31,10 +31,10 @@ const FocusTraversalPolicy({
 })
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。该构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 {@template flutter.widgets.FocusTraversalPolicy.requestFocusCallback}
-The `requestFocusCallback` can be used to override the default behavior of the focus requests. If `requestFocusCallback` is null, it defaults to [FocusTraversalPolicy.defaultTraversalRequestFocusCallback].
+`requestFocusCallback` 可用于覆盖焦点请求的默认行为。如果 `requestFocusCallback` 为空值，则默认为 [FocusTraversalPolicy.defaultTraversalRequestFocusCallback]。
 {@endtemplate}
 
 ## 静态方法
@@ -51,12 +51,13 @@ void defaultTraversalRequestFocusCallback(
 })
 ```
 
-The default value for [requestFocusCallback]. Requests focus from `node` and ensures the node is visible by calling [Scrollable.ensureVisible].
+[requestFocusCallback] 的默认值。向 `node` 请求焦点，并通过调用 [Scrollable.ensureVisible] 确保该节点可见。
 
 ## 实例属性
 
 ### requestFocusCallback
-The callback used to move the focus from one focus node to another when traversing them using a keyboard. By default it requests focus on the next node and ensures the node is visible if it's in a scrollable.
+
+使用键盘遍历焦点节点时，用于将焦点从一个节点移动到另一个节点的回调。默认情况下，它会向下一个节点请求焦点，并在该节点位于可滚动区域内时确保其可见。
 
 ## 实例方法
 
@@ -66,11 +67,11 @@ The callback used to move the focus from one focus node to another when traversi
 void changedScope({FocusNode? node, FocusScopeNode? oldScope})
 ```
 
-This is called whenever the given [node] is re-parented into a new scope, so that the policy has a chance to update or invalidate any cached data that it maintains per scope about the node.
+每当给定的 [node] 被重新挂载到新的 scope 下时都会调用该方法，从而让策略有机会更新或使其针对该节点按 scope 维护的缓存数据失效。
 
-The [oldScope] is the previous scope that this node belonged to, if any.
+[oldScope] 是该节点此前所属的旧 scope（如果有的话）。
 
-The default implementation does nothing.
+默认实现不做任何事。
 
 ### findFirstFocus
 
@@ -81,18 +82,18 @@ FocusNode? findFirstFocus(
 })
 ```
 
-Returns the node that should receive focus if focus is traversing forwards, and there is no current focus.
+返回焦点向前遍历、且当前没有焦点时应获得焦点的节点。
 
-The node returned is the node that should receive focus if focus is traversing forwards (i.e. with [next]), and there is no current focus in the nearest [FocusScopeNode] that `currentNode` belongs to.
+返回的节点是：当焦点向前遍历（即使用 [next]）、且 `currentNode` 所属的最近 [FocusScopeNode] 中当前没有焦点时，应获得焦点的节点。
 
-If `ignoreCurrentFocus` is false or not given, this function returns the [FocusScopeNode.focusedChild], if set, on the nearest scope of the `currentNode`, otherwise, returns the first node from [sortDescendants], or the given `currentNode` if there are no descendants.
+如果 `ignoreCurrentFocus` 为 false 或未提供，该函数会返回 `currentNode` 最近 scope 上的 [FocusScopeNode.focusedChild]（如果已设置），否则返回 [sortDescendants] 中的第一个节点，如果没有后代节点则返回给定的 `currentNode`。
 
-If `ignoreCurrentFocus` is true, then the algorithm returns the first node from [sortDescendants], or the given `currentNode` if there are no descendants.
+如果 `ignoreCurrentFocus` 为 true，则该算法返回 [sortDescendants] 中的第一个节点，如果没有后代节点则返回给定的 `currentNode`。
 
-See also:
+另请参阅：
 
-- [next], the function that is called to move the focus to the next node.
-- [DirectionalFocusTraversalPolicyMixin.findFirstFocusInDirection], a function that finds the first focusable widget in a particular direction.
+- [next]：用于将焦点移动到下一个节点的函数。
+- [DirectionalFocusTraversalPolicyMixin.findFirstFocusInDirection]：在特定方向上查找第一个可聚焦组件的函数。
 
 ### findFirstFocusInDirection
 
@@ -103,9 +104,9 @@ FocusNode? findFirstFocusInDirection(
 )
 ```
 
-Returns the first node in the given `direction` that should receive focus if there is no current focus in the scope to which the `currentNode` belongs.
+如果 `currentNode` 所属的 scope 中当前没有焦点，返回给定 `direction` 方向上应获得焦点的第一个节点。
 
-This is typically used by [inDirection] to determine which node to focus if it is called when no node is currently focused.
+这通常由 [inDirection] 用来确定：当调用它时如果当前没有节点获得焦点，应聚焦哪个节点。
 
 ### findLastFocus
 
@@ -116,18 +117,18 @@ FocusNode findLastFocus(
 })
 ```
 
-Returns the node that should receive focus if focus is traversing backwards, and there is no current focus.
+返回焦点向后遍历、且当前没有焦点时应获得焦点的节点。
 
-The node returned is the one that should receive focus if focus is traversing backwards (i.e. with [previous]), and there is no current focus in the nearest [FocusScopeNode] that `currentNode` belongs to.
+返回的节点是：当焦点向后遍历（即使用 [previous]）、且 `currentNode` 所属的最近 [FocusScopeNode] 中当前没有焦点时，应获得焦点的节点。
 
-If `ignoreCurrentFocus` is false or not given, this function returns the [FocusScopeNode.focusedChild], if set, on the nearest scope of the `currentNode`, otherwise, returns the last node from [sortDescendants], or the given `currentNode` if there are no descendants.
+如果 `ignoreCurrentFocus` 为 false 或未提供，该函数会返回 `currentNode` 最近 scope 上的 [FocusScopeNode.focusedChild]（如果已设置），否则返回 [sortDescendants] 中的最后一个节点，如果没有后代节点则返回给定的 `currentNode`。
 
-If `ignoreCurrentFocus` is true, then the algorithm returns the last node from [sortDescendants], or the given `currentNode` if there are no descendants.
+如果 `ignoreCurrentFocus` 为 true，则该算法返回 [sortDescendants] 中的最后一个节点，如果没有后代节点则返回给定的 `currentNode`。
 
-See also:
+另请参阅：
 
-- [previous], the function that is called to move the focus to the previous node.
-- [DirectionalFocusTraversalPolicyMixin.findFirstFocusInDirection], a function that finds the first focusable widget in a particular direction.
+- [previous]：用于将焦点移动到上一个节点的函数。
+- [DirectionalFocusTraversalPolicyMixin.findFirstFocusInDirection]：在特定方向上查找第一个可聚焦组件的函数。
 
 ### inDirection
 
@@ -138,11 +139,11 @@ bool inDirection(
 )
 ```
 
-Focuses the next widget in the given [direction] in the focus scope that contains the given [currentNode].
+在包含给定 [currentNode] 的焦点 scope 中，将焦点移动到给定 [direction] 方向上的下一个组件。
 
-This should determine what the next node to receive focus in the given [direction] should be by inspecting the node tree, and then calling [FocusNode.requestFocus] on the node that has been selected.
+该方法应通过检查节点树来确定给定 [direction] 方向上下一个应接收焦点的节点，然后对所选节点调用 [FocusNode.requestFocus]。
 
-Returns true if it successfully found a node and requested focus.
+如果成功找到节点并请求了焦点，则返回 true。
 
 ### invalidateScopeData
 
@@ -150,11 +151,11 @@ Returns true if it successfully found a node and requested focus.
 void invalidateScopeData(FocusScopeNode node)
 ```
 
-Clears the data associated with the given [FocusScopeNode] for this object.
+清除本对象针对给定 [FocusScopeNode] 所关联的数据。
 
-This is used to indicate that the focus policy has changed its mode, and so any cached policy data should be invalidated. For example, changing the direction in which focus is moving, or changing from directional to next/previous navigation modes.
+这用于表明焦点策略已改变模式，因此任何缓存的策略数据都应失效。例如：改变焦点移动的方向，或从方向性导航模式切换到上一个/下一个导航模式。
 
-The default implementation does nothing.
+默认实现不做任何事。
 
 ### next
 
@@ -162,11 +163,11 @@ The default implementation does nothing.
 bool next(FocusNode currentNode)
 ```
 
-Focuses the next widget in the focus scope that contains the given [currentNode].
+在包含给定 [currentNode] 的焦点 scope 中，将焦点移动到下一个组件。
 
-This should determine what the next node to receive focus should be by inspecting the node tree, and then calling [FocusNode.requestFocus] on the node that has been selected.
+该方法应通过检查节点树来确定下一个应接收焦点的节点，然后对所选节点调用 [FocusNode.requestFocus]。
 
-Returns true if it successfully found a node and requested focus.
+如果成功找到节点并请求了焦点，则返回 true。
 
 ### previous
 
@@ -174,11 +175,11 @@ Returns true if it successfully found a node and requested focus.
 bool previous(FocusNode currentNode)
 ```
 
-Focuses the previous widget in the focus scope that contains the given [currentNode].
+在包含给定 [currentNode] 的焦点 scope 中，将焦点移动到上一个组件。
 
-This should determine what the previous node to receive focus should be by inspecting the node tree, and then calling [FocusNode.requestFocus] on the node that has been selected.
+该方法应通过检查节点树来确定上一个应接收焦点的节点，然后对所选节点调用 [FocusNode.requestFocus]。
 
-Returns true if it successfully found a node and requested focus.
+如果成功找到节点并请求了焦点，则返回 true。
 
 ### sortDescendants
 
@@ -189,15 +190,14 @@ Iterable<FocusNode> sortDescendants(
 )
 ```
 
-Sorts the given `descendants` into focus order.
+将给定的 `descendants` 按焦点顺序排序。
 
-Subclasses should override this to implement a different sort for [next] and [previous] to use in their ordering. If the returned iterable omits a node that is a descendant of the given scope, then the user will be unable to use next/previous keyboard traversal to reach that node.
+子类应重写该方法，为 [next] 和 [previous] 使用的排序方式实现不同的算法。如果返回的可迭代对象遗漏了某个属于给定 scope 后代的节点，用户将无法通过上一个/下一个的键盘遍历到达该节点。
 
-The node used to initiate the traversal (the one passed to [next] or [previous]) is passed as `currentNode`.
+用于发起遍历的节点（即传给 [next] 或 [previous] 的节点）会作为 `currentNode` 传入。
 
-Having the current node in the list is what allows the algorithm to determine which nodes are adjacent to the current node. If the `currentNode` is removed from the list, then the focus will be unchanged when [next] or [previous] are called, and they will return false.
+在列表中保留当前节点，是该算法用来确定哪些节点与当前节点相邻的依据。如果 `currentNode` 从列表中被移除，那么调用 [next] 或 [previous] 时焦点将保持不变，且它们会返回 false。
 
-This is not used for directional focus ([inDirection]), only for determining the focus order for [next] and [previous].
+该方法不用于方向性焦点（[inDirection]），仅用于确定 [next] 和 [previous] 的焦点顺序。
 
-When implementing an override for this function, be sure to use [mergeSort] instead of Dart's default list sorting algorithm when sorting items, since the default algorithm is not stable (items deemed to be equal can appear in arbitrary order, and change positions between sorts), whereas [mergeSort] is stable.
-
+在重写该函数时，排序条目时务必使用 [mergeSort]，而不是 Dart 默认的列表排序算法，因为默认算法不是稳定的（被判定为相等的条目可能以任意顺序出现，并在多次排序之间改变位置），而 [mergeSort] 是稳定的。

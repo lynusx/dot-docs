@@ -3,19 +3,19 @@ title: AnimatedCrossFade
 slug: AnimatedCrossFade-class
 ---
 
-A widget that cross-fades between two given children and animates itself between their sizes.
+在两个给定子级之间进行交叉淡入淡出，并在两者尺寸之间自身也做动画过渡的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=PGK2UUAyE54}
 
-The animation is controlled through the [crossFadeState] parameter. [firstCurve] and [secondCurve] represent the opacity curves of the two children. The [firstCurve] is inverted, i.e. it fades out when providing a growing curve like [Curves.linear]. The [sizeCurve] is the curve used to animate between the size of the fading-out child and the size of the fading-in child.
+该动画通过 [crossFadeState] 参数控制。[firstCurve] 和 [secondCurve] 分别表示两个子级的不透明度曲线。[firstCurve] 是反向的，也就是说，若传入一条递增曲线（如 [Curves.linear]），它表现为淡出。[sizeCurve] 是在淡出子级尺寸与淡入子级尺寸之间做动画时所使用的曲线。
 
-This widget is intended to be used to fade a pair of widgets with the same width. In the case where the two children have different heights, the animation crops overflowing children during the animation by aligning their top edge, which means that the bottom will be clipped.
+该组件用于让宽度相同的一对组件互相淡入淡出。如果两个子级高度不同，动画期间会通过对齐它们的顶边来裁剪溢出的子级，这意味着底部会被裁掉。
 
-The animation is automatically triggered when an existing [AnimatedCrossFade] is rebuilt with a different value for the [crossFadeState] property.
+当一个已存在的 [AnimatedCrossFade] 在重建时其 [crossFadeState] 属性的值发生变化，动画会自动触发。
 
 {@tool snippet}
 
-This code fades between two representations of the Flutter logo. It depends on a boolean field `_first`; when `_first` is true, the first logo is shown, otherwise the second logo is shown. When the field changes state, the [AnimatedCrossFade] widget cross-fades between the two forms of the logo over three seconds.
+以下代码在两种 Flutter 徽标的表现形式之间做淡入淡出。它依赖一个布尔字段 `_first`：当 `_first` 为 true 时显示第一个徽标，否则显示第二个徽标。该字段状态改变时，[AnimatedCrossFade] 组件会在三秒内让两种徽标形式相互交叉淡入淡出。
 
 ```dart
 AnimatedCrossFade(
@@ -25,13 +25,14 @@ AnimatedCrossFade(
   crossFadeState: _first ? CrossFadeState.showFirst : CrossFadeState.showSecond,
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedOpacity], which fades between nothing and a single child.
-- [AnimatedSwitcher], which switches out a child for a new one with a customizable transition, supporting multiple cross-fades at once.
-- [AnimatedSize], the lower-level widget which [AnimatedCrossFade] uses to automatically change size.
+- [AnimatedOpacity]，在“无内容”与单个子级之间做淡入淡出。
+- [AnimatedSwitcher]，通过可自定义的过渡效果将一个子级替换为新的子级，支持同时进行多个交叉淡入淡出。
+- [AnimatedSize]，[AnimatedCrossFade] 用于自动改变尺寸所依赖的更底层组件。
 
 ## 构造函数
 
@@ -56,9 +57,9 @@ const AnimatedCrossFade({
 })
 ```
 
-Creates a cross-fade animation widget.
+创建一个交叉淡入淡出动画组件。
 
-The [duration] of the animation is the same for all components (fade in, fade out, and size), and you can pass [Interval]s instead of [Curve]s in order to have finer control, e.g., creating an overlap between the fades.
+动画的 [duration] 对所有组成部分（淡入、淡出以及尺寸变化）都是相同的；你可以传入 [Interval] 而非 [Curve] 以获得更精细的控制，例如在两个淡入淡出之间制造重叠。
 
 ## 静态方法
 
@@ -73,79 +74,91 @@ Widget defaultLayoutBuilder(
 )
 ```
 
-The default layout algorithm used by [AnimatedCrossFade].
+[AnimatedCrossFade] 使用的默认布局算法。
 
-The top child is placed in a stack that sizes itself to match the top child. The bottom child is positioned at the top of the same stack, sized to fit its width but without forcing the height. The stack is then clipped.
+顶层子级会被放入一个大小与自身匹配的 [Stack] 中。底层子级会被定位在同一个 stack 的顶部，其宽度会适配，但不会强制其高度。随后该 stack 会被裁剪。
 
-This is the default value for [layoutBuilder]. It implements [AnimatedCrossFadeBuilder].
+这是 [layoutBuilder] 的默认值，实现了 [AnimatedCrossFadeBuilder]。
 
 ## 实例属性
 
 ### alignment
-How the children should be aligned while the size is animating.
 
-Defaults to [Alignment.topCenter].
+在尺寸变化的动画过程中，子级应如何对齐。
 
-See also:
+默认值为 [Alignment.topCenter]。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个包含便捷常量、通常用于指定 [AlignmentGeometry] 的类。
+- [AlignmentDirectional]，与 [Alignment] 类似，用于指定相对于文本方向的对齐方式。
 
 ### clipBehavior
-Controls whether the content is clipped during the cross-fade transition.
 
-During the size transition between [firstChild] and [secondChild], the content is clipped by default to prevent it from overflowing the bounding box of the animating widget.
+控制在交叉淡入淡出过渡期间内容是否被裁剪。
 
-Set this to [Clip.none] to disable clipping entirely. This can be useful for widgets with shadows or visual effects that extend beyond their bounds.
+在 [firstChild] 与 [secondChild] 之间进行尺寸过渡时，默认会裁剪内容，以防止其溢出动画组件的边界框。
 
-Defaults to [Clip.hardEdge].
+将其设为 [Clip.none] 可完全禁用裁剪。这对带有阴影或延伸至边界之外的视觉效果的组件很有用。
+
+默认值为 [Clip.hardEdge]。
 
 ### crossFadeState
-The child that will be shown when the animation has completed.
+
+动画完成后将显示的子级。
 
 ### duration
-The duration of the whole orchestrated animation.
+
+整个编排动画的持续时间。
 
 ### excludeBottomFocus
-When true, this is equivalent to wrapping the bottom widget with an [ExcludeFocus] widget while it is at the bottom of the cross-fade stack.
 
-Defaults to true. When it is false, the bottom widget in the cross-fade stack can remain in focus until the top widget requests focus. This is useful for animating between different [TextField]s so the keyboard remains open during the cross-fade animation.
+若为 true，则等效于在底层组件处于交叉淡入淡出堆栈底部期间，用 [ExcludeFocus] 组件将其包裹。
+
+默认值为 true。若为 false，堆栈中底层的组件可以保持获得焦点，直到顶层组件请求焦点为止。这在不同 [TextField] 之间做动画切换时很有用，可使键盘在交叉淡入淡出动画期间保持打开状态。
 
 ### firstChild
-The child that is visible when [crossFadeState] is [CrossFadeState.showFirst]. It fades out when transitioning [crossFadeState] from [CrossFadeState.showFirst] to [CrossFadeState.showSecond] and vice versa.
+
+当 [crossFadeState] 为 [CrossFadeState.showFirst] 时可见的子级。在 [crossFadeState] 从 [CrossFadeState.showFirst] 过渡到 [CrossFadeState.showSecond]（或反向过渡）时，它会淡出。
 
 ### firstCurve
-The fade curve of the first child.
 
-Defaults to [Curves.linear].
+第一个子级的淡入淡出曲线。
+
+默认值为 [Curves.linear]。
 
 ### layoutBuilder
-A builder that positions the [firstChild] and [secondChild] widgets.
 
-The widget returned by this method is wrapped in an [AnimatedSize].
+用于定位 [firstChild] 和 [secondChild] 组件的构建器。
 
-By default, this uses [AnimatedCrossFade.defaultLayoutBuilder], which uses a [Stack] and aligns the `bottomChild` to the top of the stack while providing the `topChild` as the non-positioned child to fill the provided constraints. This works well when the [AnimatedCrossFade] is in a position to change size and when the children are not flexible. However, if the children are less fussy about their sizes (for example a [CircularProgressIndicator] inside a [Center]), or if the [AnimatedCrossFade] is being forced to a particular size, then it can result in the widgets jumping about when the cross-fade state is changed.
+该方法返回的组件会被包裹在一个 [AnimatedSize] 中。
+
+默认情况下会使用 [AnimatedCrossFade.defaultLayoutBuilder]，它使用一个 [Stack]，将 `bottomChild` 对齐到堆栈顶部，同时把 `topChild` 作为未定位的子级来填充给定的约束。当 [AnimatedCrossFade] 处于可以改变尺寸的位置、且子级本身不具有伸缩性时，这种方式效果良好。但是，如果子级对自身尺寸不那么在意（例如放在 [Center] 里的 [CircularProgressIndicator]），或者 [AnimatedCrossFade] 被强制为某个特定尺寸，那么在交叉淡入淡出状态改变时，组件可能会出现跳动。
 
 ### onEnd
-Called every time an animation completes.
 
-This can be useful to trigger additional actions (e.g. another animation) at the end of the current animation.
+每次动画完成时调用。
+
+这对于在当前动画结束时触发额外操作（例如另一个动画）很有用。
 
 ### reverseDuration
-The duration of the whole orchestrated animation when running in reverse.
 
-If not supplied, this defaults to [duration].
+反向运行时，整个编排动画的持续时间。
+
+如果未提供，默认使用 [duration]。
 
 ### secondChild
-The child that is visible when [crossFadeState] is [CrossFadeState.showSecond]. It fades in when transitioning [crossFadeState] from [CrossFadeState.showFirst] to [CrossFadeState.showSecond] and vice versa.
+
+当 [crossFadeState] 为 [CrossFadeState.showSecond] 时可见的子级。在 [crossFadeState] 从 [CrossFadeState.showFirst] 过渡到 [CrossFadeState.showSecond]（或反向过渡）时，它会淡入。
 
 ### secondCurve
-The fade curve of the second child.
 
-Defaults to [Curves.linear].
+第二个子级的淡入淡出曲线。
+
+默认值为 [Curves.linear]。
 
 ### sizeCurve
-The curve of the animation between the two children's sizes.
 
-Defaults to [Curves.linear].
+在两个子级尺寸之间做动画的曲线。
 
+默认值为 [Curves.linear]。

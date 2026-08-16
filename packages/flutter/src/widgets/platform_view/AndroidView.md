@@ -3,25 +3,25 @@ title: AndroidView
 slug: AndroidView-class
 ---
 
-Embeds an Android view in the Widget hierarchy.
+在组件层级中嵌入一个 Android view。
 
-Requires Android API level 23 or greater.
+要求 Android API level 23 或更高。
 
-Embedding Android views is an expensive operation and should be avoided when a Flutter equivalent is possible.
+嵌入 Android view 是一项开销较大的操作，如果有 Flutter 等效方案，应尽量避免使用。
 
-The embedded Android view is painted just like any other Flutter widget and transformations apply to it as well.
+嵌入的 Android view 会像其他任何 Flutter 组件一样被绘制，变换（transformation）同样适用于它。
 
 {@template flutter.widgets.AndroidView.layout}
-The widget fills all available space, the parent of this object must provide bounded layout constraints.
+此组件会填充所有可用空间，该对象的父级必须提供有界的布局约束。
 {@endtemplate}
 
 {@template flutter.widgets.AndroidView.gestures}
-The widget participates in Flutter's gesture arenas, and dispatches touch events to the platform view iff it won the arena. Specific gestures that should be dispatched to the platform view can be specified in the `gestureRecognizers` constructor parameter. If the set of gesture recognizers is empty, a gesture will be dispatched to the platform view iff it was not claimed by any other gesture recognizer.
+此组件参与 Flutter 的手势竞技场（gesture arena），并且仅当它赢得竞技场时，才会把触摸事件分发给平台视图。可以在 `gestureRecognizers` 构造函数参数中指定应分发给平台视图的具体手势。如果手势识别器集合为空，只有在没有其他手势识别器认领某个手势的情况下，该手势才会被分发给平台视图。
 {@endtemplate}
 
-The Android view object is created using a [PlatformViewFactory](/javadoc/io/flutter/plugin/platform/PlatformViewFactory.html). Plugins can register platform view factories with [PlatformViewRegistry#registerViewFactory](/javadoc/io/flutter/plugin/platform/PlatformViewRegistry.html#registerViewFactory-java.lang.String-io.flutter.plugin.platform.PlatformViewFactory-).
+Android view 对象是使用 [PlatformViewFactory](/javadoc/io/flutter/plugin/platform/PlatformViewFactory.html) 创建的。插件可以通过 [PlatformViewRegistry#registerViewFactory](/javadoc/io/flutter/plugin/platform/PlatformViewRegistry.html#registerViewFactory-java.lang.String-io.flutter.plugin.platform.PlatformViewFactory-) 注册平台视图工厂。
 
-Registration is typically done in the plugin's registerWith method, e.g:
+注册通常在插件的 registerWith 方法中完成，例如：
 
 ```java
   public static void registerWith(Registrar registrar) {
@@ -30,7 +30,7 @@ Registration is typically done in the plugin's registerWith method, e.g:
 ```
 
 {@template flutter.widgets.AndroidView.lifetime}
-The platform view's lifetime is the same as the lifetime of the [State] object for this widget. When the [State] is disposed the platform view (and auxiliary resources) are lazily released (some resources are immediately released and some by platform garbage collector). A stateful widget's state is disposed when the widget is removed from the tree or when it is moved within the tree. If the stateful widget has a key and it's only moved relative to its siblings, or it has a [GlobalKey] and it's moved within the tree, it will not be disposed.
+平台视图的生命周期与此组件的 [State] 对象的生命周期相同。当 [State] 被销毁时，平台视图（以及相关辅助资源）会被惰性释放（部分资源会立即释放，部分则由平台的垃圾回收器释放）。当组件从组件树中移除、或在组件树内被移动时，有状态组件的 State 会被销毁。如果该有状态组件带有 key，且只是相对于其兄弟节点移动了位置，或者它带有 [GlobalKey] 并在组件树内被移动，则不会被销毁。
 {@endtemplate}
 
 ## 构造函数
@@ -52,41 +52,45 @@ const AndroidView({
 })
 ```
 
-Creates a widget that embeds an Android view.
+创建一个嵌入 Android view 的组件。
 
 {@template flutter.widgets.AndroidView.constructorArgs}
-If `creationParams` is not null then `creationParamsCodec` must not be null.
+如果 `creationParams` 不为 null，那么 `creationParamsCodec` 也必须不为 null。
 {@endtemplate}
 
 ## 实例属性
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### creationParams
-Passed as the args argument of [PlatformViewFactory#create](/javadoc/io/flutter/plugin/platform/PlatformViewFactory.html#create-android.content.Context-int-java.lang.Object-)
 
-This can be used by plugins to pass constructor parameters to the embedded Android view.
+作为 args 参数传递给 [PlatformViewFactory#create](/javadoc/io/flutter/plugin/platform/PlatformViewFactory.html#create-android.content.Context-int-java.lang.Object-)。
+
+插件可以用它向嵌入的 Android view 传递构造函数参数。
 
 ### creationParamsCodec
-The codec used to encode `creationParams` before sending it to the platform side. It should match the codec passed to the constructor of [PlatformViewFactory](/javadoc/io/flutter/plugin/platform/PlatformViewFactory.html#PlatformViewFactory-io.flutter.plugin.common.MessageCodec-).
 
-This is typically one of: [StandardMessageCodec], [JSONMessageCodec], [StringCodec], or [BinaryCodec].
+在把 `creationParams` 发送到平台侧之前，用于对其进行编码的编解码器。它应与传给 [PlatformViewFactory](/javadoc/io/flutter/plugin/platform/PlatformViewFactory.html#PlatformViewFactory-io.flutter.plugin.common.MessageCodec-) 构造函数的编解码器保持一致。
 
-This must not be null if [creationParams] is not null.
+它通常是以下之一：[StandardMessageCodec]、[JSONMessageCodec]、[StringCodec] 或 [BinaryCodec]。
+
+如果 [creationParams] 不为 null，此项也必须不为 null。
 
 ### gestureRecognizers
-Which gestures should be forwarded to the Android view.
+
+应转发给 Android view 的手势。
 
 {@template flutter.widgets.AndroidView.gestureRecognizers.descHead}
-The gesture recognizers built by factories in this set participate in the gesture arena for each pointer that was put down on the widget. If any of these recognizers win the gesture arena, the entire pointer event sequence starting from the pointer down event will be dispatched to the platform view.
+此集合中各工厂构建出的手势识别器，会针对每个按在组件上的指针参与手势竞技场（gesture arena）。如果其中任意一个识别器赢得了竞技场，从按下事件开始的整个指针事件序列都会被分发给平台视图。
 
-When null, an empty set of gesture recognizer factories is used, in which case a pointer event sequence will only be dispatched to the platform view if no other member of the arena claimed it.
+当此值为 null 时，会使用一个空的手势识别器工厂集合，此时只有在竞技场中没有其他成员认领某个指针事件序列的情况下，它才会被分发给平台视图。
 {@endtemplate}
 
-For example, with the following setup vertical drags will not be dispatched to the Android view as the vertical drag gesture is claimed by the parent [GestureDetector].
+例如，在以下设置中，垂直方向的拖动手势不会被分发给 Android view，因为该垂直拖动手势已被父级 [GestureDetector] 认领。
 
 ```dart
 GestureDetector(
@@ -97,7 +101,7 @@ GestureDetector(
 )
 ```
 
-To get the [AndroidView] to claim the vertical drag gestures we can pass a vertical drag gesture recognizer factory in [gestureRecognizers] e.g:
+要让 [AndroidView] 能够认领垂直拖动手势，可以在 [gestureRecognizers] 中传入一个垂直拖动手势识别器工厂，例如：
 
 ```dart
 GestureDetector(
@@ -118,40 +122,43 @@ GestureDetector(
 ```
 
 {@template flutter.widgets.AndroidView.gestureRecognizers.descFoot}
-A platform view can be configured to consume all pointers that were put down in its bounds by passing a factory for an [EagerGestureRecognizer] in [gestureRecognizers]. [EagerGestureRecognizer] is a special gesture recognizer that immediately claims the gesture after a pointer down event.
+通过在 [gestureRecognizers] 中传入 [EagerGestureRecognizer] 的工厂，可以把平台视图配置为消耗所有落在其边界内的指针事件。[EagerGestureRecognizer] 是一种特殊的手势识别器，会在指针按下事件发生后立即认领该手势。
 
-The [gestureRecognizers] property must not contain more than one factory with the same [Factory.type].
+[gestureRecognizers] 属性中不能包含多个具有相同 [Factory.type] 的工厂。
 
-Changing [gestureRecognizers] results in rejection of any active gesture arenas (if the platform view is actively participating in an arena).
+更改 [gestureRecognizers] 会导致任何活跃的手势竞技场被拒绝（如果该平台视图正在积极参与某个竞技场的话）。
 {@endtemplate}
 
 ### hitTestBehavior
-{@template flutter.widgets.AndroidView.hitTestBehavior}
-How this widget should behave during hit testing.
 
-This defaults to [PlatformViewHitTestBehavior.opaque].
+{@template flutter.widgets.AndroidView.hitTestBehavior}
+此组件在命中测试（hit testing）期间应表现出的行为。
+
+默认为 [PlatformViewHitTestBehavior.opaque]。
 {@endtemplate}
 
 ### layoutDirection
-{@template flutter.widgets.AndroidView.layoutDirection}
-The text direction to use for the embedded view.
 
-If this is null, the ambient [Directionality] is used instead.
+{@template flutter.widgets.AndroidView.layoutDirection}
+用于嵌入视图的文字方向。
+
+如果此值为 null，则改用环境中的 [Directionality]。
 {@endtemplate}
 
 ### onPlatformViewCreated
-{@template flutter.widgets.AndroidView.onPlatformViewCreated}
-Callback to invoke after the platform view has been created.
 
-May be null.
+{@template flutter.widgets.AndroidView.onPlatformViewCreated}
+平台视图创建完成后要调用的回调。
+
+可以为 null。
 {@endtemplate}
 
 ### viewType
-The unique identifier for Android view type to be embedded by this widget.
 
-A [PlatformViewFactory](/javadoc/io/flutter/plugin/platform/PlatformViewFactory.html) for this type must have been registered.
+此组件要嵌入的 Android view 类型的唯一标识符。
 
-See also:
+必须已经为此类型注册过一个 [PlatformViewFactory](/javadoc/io/flutter/plugin/platform/PlatformViewFactory.html)。
 
-- [AndroidView] for an example of registering a platform view factory.
+另请参阅：
 
+- [AndroidView]：其中给出了注册平台视图工厂的示例。

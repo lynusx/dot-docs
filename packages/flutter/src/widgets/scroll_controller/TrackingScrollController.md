@@ -3,13 +3,13 @@ title: TrackingScrollController
 slug: TrackingScrollController-class
 ---
 
-A [ScrollController] whose [initialScrollOffset] tracks its most recently updated [ScrollPosition].
+一个 [initialScrollOffset] 会跟踪其最近更新的 [ScrollPosition] 的 [ScrollController]。
 
-This class can be used to synchronize the scroll offset of two or more lazily created scroll views that share a single [TrackingScrollController]. It tracks the most recently updated scroll position and reports it as its `initialScrollOffset`.
+此类可用于同步共享同一个 [TrackingScrollController] 的两个或多个惰性创建的滚动视图的滚动偏移量。它会跟踪最近更新的滚动位置，并将其作为自己的 `initialScrollOffset` 报告出来。
 
 {@tool snippet}
 
-In this example each [PageView] page contains a [ListView] and all three [ListView]'s share a [TrackingScrollController]. The scroll offsets of all three list views will track each other, to the extent that's possible given the different list lengths.
+在此示例中，每个 [PageView] 页面都包含一个 [ListView]，这三个 [ListView] 共享同一个 [TrackingScrollController]。在不同列表长度所允许的范围内，这三个列表视图的滚动偏移量将互相跟随。
 
 ```dart
 PageView(
@@ -29,9 +29,10 @@ PageView(
   ],
 )
 ```
+
 {@end-tool}
 
-In this example the `_trackingController` would have been created by the stateful widget that built the widget tree.
+在此示例中，`_trackingController` 由构建该组件树的有状态组件创建。
 
 ## 构造函数
 
@@ -47,20 +48,21 @@ TrackingScrollController({
 })
 ```
 
-Creates a scroll controller that continually updates its [initialScrollOffset] to match the last scroll notification it received.
+创建一个滚动控制器，它会持续更新自己的 [initialScrollOffset]，使其与最近收到的滚动通知保持一致。
 
 ## 实例属性
 
 ### initialScrollOffset
+
 override
-no setter
-Returns the scroll offset of the [mostRecentlyUpdatedPosition] or, if that is null, the initial scroll offset provided to the constructor.
+无 setter
+返回 [mostRecentlyUpdatedPosition] 的滚动偏移量；如果该值为 null，则返回传入构造函数的初始滚动偏移量。
 
-See also:
+另请参阅：
 
-- [ScrollController.initialScrollOffset], which this overrides.
+- [ScrollController.initialScrollOffset]，此属性重写的对象。
 
 ### mostRecentlyUpdatedPosition
-no setter
-The last [ScrollPosition] to change. Returns null if there aren't any attached scroll positions, or there hasn't been any scrolling yet, or the last [ScrollPosition] to change has since been removed.
 
+无 setter
+最后发生变化的 [ScrollPosition]。如果没有任何已附加的滚动位置，或尚未发生过任何滚动，或最后变化的那个 [ScrollPosition] 之后已被移除，则返回 null。

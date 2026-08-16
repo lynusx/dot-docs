@@ -3,19 +3,20 @@ title: WidgetInspectorService
 slug: WidgetInspectorService-mixin
 ---
 
-Service used by GUI tools to interact with the [WidgetInspector].
+GUI 工具用于与 [WidgetInspector] 交互的服务。
 
-Calls to this object are typically made from GUI tools such as the [Flutter IntelliJ Plugin](https://github.com/flutter/flutter-intellij/blob/master/README.md) using the [Dart VM Service](https://github.com/dart-lang/sdk/blob/main/runtime/vm/service/service.md). This class uses its own object id and manages object lifecycles itself instead of depending on the [object ids](https://github.com/dart-lang/sdk/blob/main/runtime/vm/service/service.md#getobject) specified by the VM Service Protocol because the VM Service Protocol ids expire unpredictably. Object references are tracked in groups so that tools that clients can use dereference all objects in a group with a single operation making it easier to avoid memory leaks.
+对该对象的调用通常来自诸如 [Flutter IntelliJ Plugin](https://github.com/flutter/flutter-intellij/blob/master/README.md) 之类的 GUI 工具，它们通过 [Dart VM Service](https://github.com/dart-lang/sdk/blob/main/runtime/vm/service/service.md) 发起调用。该类使用自己的对象 id，并自行管理对象生命周期，而不依赖于 VM Service Protocol 指定的[对象 id](https://github.com/dart-lang/sdk/blob/main/runtime/vm/service/service.md#getobject)，因为 VM Service Protocol 的 id 会不可预测地过期。对象引用按组进行追踪，这样客户端工具就能通过一次操作释放某个组中所有对象的引用，从而更容易避免内存泄漏。
 
-All methods in this class are appropriate to invoke from debugging tools using the VM service protocol to evaluate Dart expressions of the form `WidgetInspectorService.instance.methodName(arg1, arg2, ...)`. If you make changes to any instance method of this class you need to verify that the [Flutter IntelliJ Plugin](https://github.com/flutter/flutter-intellij/blob/master/README.md) widget inspector support still works with the changes.
+该类中的所有方法都适合从使用 VM service protocol 的调试工具中调用，以求值形如 `WidgetInspectorService.instance.methodName(arg1, arg2, ...)` 的 Dart 表达式。如果你修改了该类的任何实例方法，需要验证 [Flutter IntelliJ Plugin](https://github.com/flutter/flutter-intellij/blob/master/README.md) 的组件检查器支持在修改后仍能正常工作。
 
-All methods returning String values return JSON.
+所有返回 String 值的方法返回的都是 JSON。
 
 ## 静态属性
 
 ### instance
-no setter
-The current [WidgetInspectorService].
+
+无 setter
+当前的 [WidgetInspectorService]。
 
 ## 静态方法
 
@@ -25,22 +26,25 @@ The current [WidgetInspectorService].
 DiagnosticsNode? objectToDiagnosticsNode(Object? object)
 ```
 
-If possible, returns [DiagnosticsNode] for the object.
+如果可能，返回该对象对应的 [DiagnosticsNode]。
 
 ## 实例属性
 
 ### isSelectMode
-Enables select mode for the Inspector.
 
-In select mode, pointer interactions trigger widget selection instead of normal interactions. Otherwise the previously selected widget is highlighted but the application can be interacted with normally.
+为该检查器启用选择模式。
+
+在选择模式下，指针交互会触发组件选择，而不是正常的交互。否则，之前所选的组件会被高亮显示，但应用程序仍可正常交互。
 
 ### selection
-Ground truth tracking what object(s) are currently selected used by both GUI tools such as the Flutter IntelliJ Plugin and the [WidgetInspector] displayed on the device.
+
+用于追踪当前所选对象的“基准真值”（ground truth），由诸如 Flutter IntelliJ Plugin 之类的 GUI 工具以及设备上显示的 [WidgetInspector] 共同使用。
 
 ### selectionChangedCallback
-Callback typically registered by the [WidgetInspector] to receive notifications when [selection] changes.
 
-The Flutter IntelliJ Plugin does not need to listen for this event as it instead listens for `dart:developer` `inspect` events which also trigger when the inspection target changes on device.
+通常由 [WidgetInspector] 注册的回调，用于在 [selection] 发生变化时接收通知。
+
+Flutter IntelliJ Plugin 无需监听该事件，因为它转而监听 `dart:developer` 的 `inspect` 事件，该事件也会在设备上的检查目标发生变化时触发。
 
 ## 实例方法
 
@@ -50,9 +54,9 @@ The Flutter IntelliJ Plugin does not need to listen for this event as it instead
 void addPubRootDirectories(List<String> pubRootDirectories)
 ```
 
-Add a list of directories that should be considered part of the local project.
+添加一组应被视为本地项目一部分的目录。
 
-The local project directories are used to distinguish widgets created by the local project from widgets created from inside the framework or other packages.
+本地项目目录用于区分由本地项目创建的组件和由框架内部或其他包创建的组件。
 
 ### devToolsInspectorUri
 
@@ -60,7 +64,7 @@ The local project directories are used to distinguish widgets created by the loc
 String devToolsInspectorUri(String inspectorRef)
 ```
 
-Returns the DevTools inspector uri for the given vm service connection and inspector reference.
+返回给定 vm service 连接和检查器引用对应的 DevTools 检查器 uri。
 
 ### disposeAllGroups
 
@@ -68,9 +72,9 @@ Returns the DevTools inspector uri for the given vm service connection and inspe
 void disposeAllGroups()
 ```
 
-Clear all InspectorService object references.
+清除所有 InspectorService 对象引用。
 
-Use this method only for testing to ensure that object references from one test case do not impact other test cases.
+该方法仅应用于测试，以确保某个测试用例中的对象引用不会影响其他测试用例。
 
 ### disposeGroup
 
@@ -78,9 +82,9 @@ Use this method only for testing to ensure that object references from one test 
 void disposeGroup(String name)
 ```
 
-Free all references to objects in a group.
+释放某个组中所有对象的引用。
 
-Objects and their associated ids in the group may be kept alive by references from a different group.
+该组中的对象及其关联 id 仍可能因来自其他组的引用而保持存活。
 
 ### disposeId
 
@@ -88,9 +92,9 @@ Objects and their associated ids in the group may be kept alive by references fr
 void disposeId(String? id, String groupName)
 ```
 
-Remove the object with the specified `id` from the specified object group.
+从指定的对象组中移除具有指定 `id` 的对象。
 
-If the object exists in other groups it will remain alive and the object id will remain valid.
+如果该对象也存在于其他组中，它会继续保持存活，且该对象 id 依然有效。
 
 ### forceRebuild
 
@@ -98,9 +102,9 @@ If the object exists in other groups it will remain alive and the object id will
 Future<void> forceRebuild()
 ```
 
-Cause the entire tree to be rebuilt. This is used by development tools when the application code has changed and is being hot-reloaded, to cause the widget tree to pick up any changed implementations.
+使整个树被重建。开发工具会在应用代码发生变化并进行热重载（hot-reload）时使用该方法，使组件树能够获取到任何已变化的实现。
 
-This is expensive and should not be called except during development.
+该操作开销较大，除开发期间外不应调用。
 
 ### getChildren
 
@@ -108,7 +112,7 @@ This is expensive and should not be called except during development.
 String getChildren(String diagnosticsNodeId, String groupName)
 ```
 
-Returns a JSON representation of the children of the [DiagnosticsNode] object that `diagnosticsNodeId` references.
+返回 `diagnosticsNodeId` 所引用的 [DiagnosticsNode] 对象的子节点的 JSON 表示形式。
 
 ### getChildrenDetailsSubtree
 
@@ -119,9 +123,9 @@ String getChildrenDetailsSubtree(
 )
 ```
 
-Returns a JSON representation of the children of the [DiagnosticsNode] object that [diagnosticableId] references providing information needed for the details subtree view.
+返回 [diagnosticableId] 所引用的 [DiagnosticsNode] 对象的子节点的 JSON 表示形式，并提供详情子树视图所需的信息。
 
-The details subtree shows properties inline and includes all children rather than a filtered set of important children.
+详情子树会以内联方式展示属性，并包含所有子节点，而非经过筛选的一组重要子节点。
 
 ### getChildrenSummaryTree
 
@@ -132,15 +136,15 @@ String getChildrenSummaryTree(
 )
 ```
 
-Returns a JSON representation of the children of the [DiagnosticsNode] object that `diagnosticsNodeId` references only including children that were created directly by user code.
+返回 `diagnosticsNodeId` 所引用的 [DiagnosticsNode] 对象的子节点的 JSON 表示形式，其中只包含由用户代码直接创建的子节点。
 
 {@template flutter.widgets.WidgetInspectorService.getChildrenSummaryTree}
-Requires [Widget] creation locations which are only available for debug mode builds when the `--track-widget-creation` flag is enabled on the call to the `flutter` tool. This flag is enabled by default in debug builds.
+需要 [Widget] 创建位置信息，该信息只在调用 `flutter` 工具时启用了 `--track-widget-creation` 标志的调试模式构建中可用。该标志在调试构建中默认启用。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [isWidgetCreationTracked] which indicates whether this method can be used.
+- [isWidgetCreationTracked]：指示该方法是否可用。
 
 ### getDetailsSubtree
 
@@ -152,13 +156,13 @@ String getDetailsSubtree(
 })
 ```
 
-Returns a JSON representation of the subtree rooted at the [DiagnosticsNode] object that `diagnosticsNodeId` references providing information needed for the details subtree view.
+返回以 `diagnosticsNodeId` 所引用的 [DiagnosticsNode] 对象为根的子树的 JSON 表示形式，并提供详情子树视图所需的信息。
 
-The number of levels of the subtree that should be returned is specified by the [subtreeDepth] parameter. This value defaults to 2 for backwards compatibility.
+应返回的子树层级数由 [subtreeDepth] 参数指定。为保持向后兼容，该值默认为 2。
 
-See also:
+另请参阅：
 
-- [getChildrenDetailsSubtree], a method to get children of a node in the details subtree.
+- [getChildrenDetailsSubtree]：用于获取详情子树中某个节点的子节点的方法。
 
 ### getParentChain
 
@@ -166,9 +170,9 @@ See also:
 String getParentChain(String id, String groupName)
 ```
 
-Returns JSON representing the chain of [DiagnosticsNode] instances from root of the tree to the [Element] or [RenderObject] matching `id`.
+返回表示从树的根节点到与 `id` 匹配的 [Element] 或 [RenderObject] 之间 [DiagnosticsNode] 实例链的 JSON。
 
-The JSON contains all information required to display a tree view with all nodes other than nodes along the path collapsed.
+该 JSON 包含显示树视图所需的全部信息，其中除路径上的节点外，其余节点均处于折叠状态。
 
 ### getProperties
 
@@ -176,7 +180,7 @@ The JSON contains all information required to display a tree view with all nodes
 String getProperties(String diagnosticsNodeId, String groupName)
 ```
 
-Returns a JSON representation of the properties of the [DiagnosticsNode] object that `diagnosticsNodeId` references.
+返回 `diagnosticsNodeId` 所引用的 [DiagnosticsNode] 对象的属性的 JSON 表示形式。
 
 ### getRootWidget
 
@@ -184,7 +188,7 @@ Returns a JSON representation of the properties of the [DiagnosticsNode] object 
 String getRootWidget(String groupName)
 ```
 
-Returns a JSON representation of the [DiagnosticsNode] for the root [Element].
+返回根 [Element] 对应的 [DiagnosticsNode] 的 JSON 表示形式。
 
 ### getRootWidgetSummaryTree
 
@@ -192,7 +196,7 @@ Returns a JSON representation of the [DiagnosticsNode] for the root [Element].
 String getRootWidgetSummaryTree(String groupName)
 ```
 
-Returns a JSON representation of the [DiagnosticsNode] for the root [Element] showing only nodes that should be included in a summary tree.
+返回根 [Element] 对应的 [DiagnosticsNode] 的 JSON 表示形式，其中只显示应包含在摘要树中的节点。
 
 ### getSelectedSummaryWidget
 
@@ -203,7 +207,7 @@ String getSelectedSummaryWidget(
 )
 ```
 
-Returns a [DiagnosticsNode] representing the currently selected [Element] if the selected [Element] should be shown in the summary tree otherwise returns the first ancestor of the selected [Element] shown in the summary tree.
+如果当前所选的 [Element] 应显示在摘要树中，则返回表示该 [Element] 的 [DiagnosticsNode]；否则返回摘要树中显示的、该所选 [Element] 的第一个祖先节点。
 
 ### getSelectedWidget
 
@@ -214,7 +218,7 @@ String getSelectedWidget(
 )
 ```
 
-Returns a [DiagnosticsNode] representing the currently selected [Element].
+返回表示当前所选 [Element] 的 [DiagnosticsNode]。
 
 ### initServiceExtensions
 
@@ -224,12 +228,12 @@ void initServiceExtensions(
 )
 ```
 
-Called to register service extensions.
+被调用以注册服务扩展。
 
-See also:
+另请参阅：
 
 - <https://github.com/dart-lang/sdk/blob/main/runtime/vm/service/service.md#rpcs-requests-and-responses>
-- [BindingBase.initServiceExtensions], which explains when service extensions can be used.
+- [BindingBase.initServiceExtensions]：说明了何时可以使用服务扩展。
 
 ### inspect
 
@@ -237,9 +241,9 @@ See also:
 void inspect(Object? object)
 ```
 
-All events dispatched by a [WidgetInspectorService] use this method instead of calling [developer.inspect].
+[WidgetInspectorService] 分发的所有事件都使用该方法，而不是调用 [developer.inspect]。
 
-This allows tests for [WidgetInspectorService] to track which events were dispatched by overriding this method.
+这使得针对 [WidgetInspectorService] 的测试可以通过重写该方法来追踪分发了哪些事件。
 
 ### isStructuredErrorsEnabled
 
@@ -247,9 +251,9 @@ This allows tests for [WidgetInspectorService] to track which events were dispat
 bool isStructuredErrorsEnabled()
 ```
 
-Whether structured errors are enabled.
+结构化错误是否已启用。
 
-Structured errors provide semantic information that can be used by IDEs to enhance the display of errors with rich formatting.
+结构化错误提供语义信息，IDE 可以利用这些信息以更丰富的格式来增强错误的显示效果。
 
 ### isWidgetCreationTracked
 
@@ -257,7 +261,7 @@ Structured errors provide semantic information that can be used by IDEs to enhan
 bool isWidgetCreationTracked()
 ```
 
-Returns whether [Widget] creation locations are available.
+返回 [Widget] 创建位置信息是否可用。
 
 {@macro flutter.widgets.WidgetInspectorService.getChildrenSummaryTree}
 
@@ -267,7 +271,7 @@ Returns whether [Widget] creation locations are available.
 bool isWidgetTreeReady([String? groupName])
 ```
 
-Returns whether the application has rendered its first frame and it is appropriate to display the Widget tree in the inspector.
+返回该应用是否已渲染出第一帧，以及是否适合在检查器中显示组件树。
 
 ### performReassemble
 
@@ -275,9 +279,9 @@ Returns whether the application has rendered its first frame and it is appropria
 void performReassemble()
 ```
 
-This method is called by [WidgetsBinding.performReassemble] to flush caches of obsolete values after a hot reload.
+该方法由 [WidgetsBinding.performReassemble] 调用，用于在热重载后清空过时值的缓存。
 
-Do not call this method directly. Instead, use [BindingBase.reassembleApplication].
+请勿直接调用该方法。请改用 [BindingBase.reassembleApplication]。
 
 ### postEvent
 
@@ -289,9 +293,9 @@ void postEvent(
 })
 ```
 
-All events dispatched by a [WidgetInspectorService] use this method instead of calling [developer.postEvent] directly.
+[WidgetInspectorService] 分发的所有事件都使用该方法，而不是直接调用 [developer.postEvent]。
 
-This allows tests for [WidgetInspectorService] to track which events were dispatched by overriding this method.
+这使得针对 [WidgetInspectorService] 的测试可以通过重写该方法来追踪分发了哪些事件。
 
 ### pubRootDirectories
 
@@ -301,7 +305,7 @@ Future<Map<String, dynamic>> pubRootDirectories(
 )
 ```
 
-Returns the list of directories that should be considered part of the local project.
+返回应被视为本地项目一部分的目录列表。
 
 ### registerServiceExtension
 
@@ -313,9 +317,9 @@ void registerServiceExtension({
 })
 ```
 
-Registers a service extension method with the given name (full name "ext.flutter.inspector.name").
+以给定名称（完整名称为 "ext.flutter.inspector.name"）注册一个服务扩展方法。
 
-The given callback is called when the extension method is called. The callback must return a value that can be converted to JSON using `json.encode()` (see [JsonEncoder]). The return value is stored as a property named `result` in the JSON. In case of failure, the failure is reported to the remote caller and is dumped to the logs.
+当该扩展方法被调用时，会调用给定的回调。该回调必须返回一个可以使用 `json.encode()`（参见 [JsonEncoder]）转换为 JSON 的值。返回值会作为 JSON 中名为 `result` 的属性被存储。如果失败，失败信息会被报告给远程调用方，并被转储到日志中。
 
 ### removePubRootDirectories
 
@@ -323,9 +327,9 @@ The given callback is called when the extension method is called. The callback m
 void removePubRootDirectories(List<String> pubRootDirectories)
 ```
 
-Remove a list of directories that should no longer be considered part of the local project.
+移除一组不应再被视为本地项目一部分的目录。
 
-The local project directories are used to distinguish widgets created by the local project from widgets created from inside the framework or other packages.
+本地项目目录用于区分由本地项目创建的组件和由框架内部或其他包创建的组件。
 
 ### resetAllState
 
@@ -333,9 +337,9 @@ The local project directories are used to distinguish widgets created by the loc
 void resetAllState()
 ```
 
-Reset all InspectorService state.
+重置所有 InspectorService 状态。
 
-Use this method only for testing to write hermetic tests for WidgetInspectorService.
+该方法仅应用于测试，以便为 WidgetInspectorService 编写封闭独立（hermetic）的测试。
 
 ### resetPubRootDirectories
 
@@ -343,9 +347,9 @@ Use this method only for testing to write hermetic tests for WidgetInspectorServ
 void resetPubRootDirectories()
 ```
 
-Resets the list of directories, that should be considered part of the local project, to the value passed in [pubRootDirectories].
+将应被视为本地项目一部分的目录列表，重置为传递给 [pubRootDirectories] 的值。
 
-The local project directories are used to distinguish widgets created by the local project from widgets created from inside the framework or other packages.
+本地项目目录用于区分由本地项目创建的组件和由框架内部或其他包创建的组件。
 
 ### screenshot
 
@@ -360,9 +364,9 @@ Future<ui.Image?> screenshot(
 })
 ```
 
-Captures an image of the current state of an [object] that is a [RenderObject] or [Element].
+为某个作为 [RenderObject] 或 [Element] 的 [object] 捕获其当前状态的图像。
 
-The returned [ui.Image] has uncompressed raw RGBA bytes and will be scaled to be at most [width] pixels wide and [height] pixels tall. The returned image will never have a scale between logical pixels and the size of the output image larger than maxPixelRatio. [margin] indicates the number of pixels relative to the un-scaled size of the [object] to include as a margin to include around the bounds of the [object] in the screenshot. Including a margin can be useful to capture areas that are slightly outside of the normal bounds of an object such as some debug paint information.
+返回的 [ui.Image] 包含未压缩的原始 RGBA 字节，并会被缩放至最多宽 [width] 像素、高 [height] 像素。返回图像中逻辑像素与输出图像大小之间的比例，永远不会大于 maxPixelRatio。[margin] 表示相对于该 [object] 未缩放大小、在截图中围绕该 [object] 边界所包含的边距像素数。包含边距对于捕获略微超出对象正常边界的区域（例如某些调试绘制信息）会很有用。
 
 ### setPubRootDirectories
 
@@ -370,9 +374,9 @@ The returned [ui.Image] has uncompressed raw RGBA bytes and will be scaled to be
 void setPubRootDirectories(List<String> pubRootDirectories)
 ```
 
-Set the list of directories that should be considered part of the local project.
+设置应被视为本地项目一部分的目录列表。
 
-The local project directories are used to distinguish widgets created by the local project from widgets created from inside the framework or other packages.
+本地项目目录用于区分由本地项目创建的组件和由框架内部或其他包创建的组件。
 
 ### setSelection
 
@@ -380,11 +384,11 @@ The local project directories are used to distinguish widgets created by the loc
 bool setSelection(Object? object, [String? groupName])
 ```
 
-Set the [WidgetInspector] selection to the specified `object` if it is a valid object to set as the inspector selection.
+如果指定的 `object` 是可作为检查器选择的有效对象，则将 [WidgetInspector] 的选择设置为该 `object`。
 
-Returns true if the selection was changed.
+如果选择发生了变化，返回 true。
 
-The `groupName` parameter is not needed but is specified to regularize the API surface of methods called from the Flutter IntelliJ Plugin.
+`groupName` 参数并非必需，但为了使从 Flutter IntelliJ Plugin 调用的方法接口保持一致而指定。
 
 ### setSelectionById
 
@@ -392,11 +396,11 @@ The `groupName` parameter is not needed but is specified to regularize the API s
 bool setSelectionById(String? id, [String? groupName])
 ```
 
-Set the [WidgetInspector] selection to the object matching the specified id if the object is valid object to set as the inspector selection.
+如果与指定 id 匹配的对象是可作为检查器选择的有效对象，则将 [WidgetInspector] 的选择设置为该对象。
 
-Returns true if the selection was changed.
+如果选择发生了变化，返回 true。
 
-The `groupName` parameter is not required by is added to regularize the API surface of methods called from the Flutter IntelliJ Plugin.
+`groupName` 参数并非必需，但为了使从 Flutter IntelliJ Plugin 调用的方法接口保持一致而添加。
 
 ### toId
 
@@ -404,7 +408,7 @@ The `groupName` parameter is not required by is added to regularize the API surf
 String? toId(Object? object, String groupName)
 ```
 
-Returns a unique id for [object] that will remain live at least until [disposeGroup] is called on [groupName].
+返回 [object] 的唯一 id，该 id 至少会一直保持有效，直到针对 [groupName] 调用了 [disposeGroup]。
 
 ### toObject
 
@@ -412,9 +416,9 @@ Returns a unique id for [object] that will remain live at least until [disposeGr
 Object? toObject(String? id, [String? groupName])
 ```
 
-Returns the Dart object associated with a reference id.
+返回与某个引用 id 关联的 Dart 对象。
 
-The `groupName` parameter is not required by is added to regularize the API surface of the methods in this class called from the Flutter IntelliJ Plugin.
+`groupName` 参数并非必需，但为了使该类中从 Flutter IntelliJ Plugin 调用的方法接口保持一致而添加。
 
 ### toObjectForSourceLocation
 
@@ -422,9 +426,8 @@ The `groupName` parameter is not required by is added to regularize the API surf
 Object? toObjectForSourceLocation(String id, [String? groupName])
 ```
 
-Returns the object to introspect to determine the source location of an object's class.
+返回用于确定某个对象所属类的源代码位置而需要被内省（introspect）的对象。
 
-The Dart object for the id is returned for all cases but [Element] objects where the [Widget] configuring the [Element] is returned instead as the class of the [Widget] is more relevant than the class of the [Element].
+对于该 id，除 [Element] 对象外，其余情况都会返回其对应的 Dart 对象；而对于 [Element] 对象，则会返回配置该 [Element] 的 [Widget]，因为该 [Widget] 的类比该 [Element] 的类更具参考意义。
 
-The `groupName` parameter is not required by is added to regularize the API surface of methods called from the Flutter IntelliJ Plugin.
-
+`groupName` 参数并非必需，但为了使从 Flutter IntelliJ Plugin 调用的方法接口保持一致而添加。

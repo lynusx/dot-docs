@@ -3,9 +3,9 @@ title: KeyedSubtree
 slug: KeyedSubtree-class
 ---
 
-A widget that builds its child.
+一个构建其子组件的组件。
 
-Useful for attaching a key to an existing widget.
+适用于为一个现有组件附加一个 key。
 
 ## 构造函数
 
@@ -15,9 +15,9 @@ Useful for attaching a key to an existing widget.
 const KeyedSubtree({Key? key, required Widget child})
 ```
 
-Creates a widget that builds its child while assigning it a key.
+创建一个构建其子组件、同时为其指定一个 key 的组件。
 
-This is useful when you want to preserve the state of a widget when it moves around in the widget tree by associating it with a consistent key.
+当你希望通过关联一个稳定的 key，在组件在组件树中移动时保留其状态时，这会很有用。
 
 ### wrap
 
@@ -25,7 +25,7 @@ This is useful when you want to preserve the state of a widget when it moves aro
 KeyedSubtree.wrap(Widget child, int childIndex)
 ```
 
-Creates a KeyedSubtree for child with a key that's based on the child's existing key or childIndex.
+为子组件创建一个 KeyedSubtree，其 key 基于子组件已有的 key 或 childIndex。
 
 ## 静态方法
 
@@ -38,12 +38,12 @@ List<Widget> ensureUniqueKeysForList(
 })
 ```
 
-Wrap each item in a KeyedSubtree whose key is based on the item's existing key or the sum of its list index and `baseIndex`.
+将每一项都包裹在一个 KeyedSubtree 中，其 key 基于该项已有的 key，或该项的列表索引与 `baseIndex` 之和。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+该组件在组件树中的下一级组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
-

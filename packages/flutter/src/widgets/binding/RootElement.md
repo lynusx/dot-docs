@@ -3,11 +3,11 @@ title: RootElement
 slug: RootElement-class
 ---
 
-The root of the element tree.
+元素树（element tree）的根节点。
 
-This element class is the instantiation of a [RootWidget]. It can be used only as the root of an [Element] tree (it cannot be mounted into another [Element]; its parent must be null).
+这个元素类是 [RootWidget] 的实例化结果。它只能用作 [Element] 树的根节点（不能被挂载到另一个 [Element] 上，其父节点必须为 null）。
 
-In typical usage, it will be instantiated for a [RootWidget] by calling [RootWidget.attach]. In this usage, it is normally instantiated by the bootstrapping logic in the [WidgetsFlutterBinding] singleton created by [runApp].
+在典型用法中，它会通过调用 [RootWidget.attach] 为某个 [RootWidget] 实例化。这种用法下，它通常是由 [runApp] 创建的 [WidgetsFlutterBinding] 单例中的启动逻辑来实例化的。
 
 ## 构造函数
 
@@ -17,5 +17,4 @@ In typical usage, it will be instantiated for a [RootWidget] by calling [RootWid
 RootElement(Widget widget)
 ```
 
-Creates a [RootElement] for the provided [RootWidget].
-
+为给定的 [RootWidget] 创建一个 [RootElement]。

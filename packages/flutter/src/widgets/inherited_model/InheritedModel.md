@@ -3,17 +3,17 @@ title: InheritedModel
 slug: InheritedModel-class
 ---
 
-An [InheritedWidget] that's intended to be used as the base class for models whose dependents may only depend on one part or "aspect" of the overall model.
+一个 [InheritedWidget]，旨在作为模型的基类使用——这类模型的依赖者可能只依赖整体模型中的某一部分或某个"方面"（aspect）。
 
-An inherited widget's dependents are unconditionally rebuilt when the inherited widget changes per [InheritedWidget.updateShouldNotify]. This widget is similar except that dependents aren't rebuilt unconditionally.
+根据 [InheritedWidget.updateShouldNotify]，当一个 inherited widget 发生变化时，其依赖者会无条件地重建。此组件与之类似，区别在于其依赖者不会被无条件重建。
 
-Widgets that depend on an [InheritedModel] qualify their dependence with a value that indicates what "aspect" of the model they depend on. When the model is rebuilt, dependents will also be rebuilt, but only if there was a change in the model that corresponds to the aspect they provided.
+依赖 [InheritedModel] 的组件会用一个值来限定其依赖关系，该值表明它们依赖模型的哪个"方面"。当模型重建时，依赖者也会随之重建，但仅当模型中发生的变化对应于它们所提供的那个方面时才会如此。
 
-The type parameter `T` is the type of the model aspect objects.
+类型参数 `T` 是模型方面对象的类型。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=ml5uefGgkaA}
 
-Widgets create a dependency on an [InheritedModel] with a static method: [InheritedModel.inheritFrom]. This method's `context` parameter defines the subtree that will be rebuilt when the model changes. Typically the `inheritFrom` method is called from a model-specific static `maybeOf` or `of` methods, a convention that is present in many Flutter framework classes which look things up. For example:
+组件通过一个静态方法 [InheritedModel.inheritFrom] 来创建对 [InheritedModel] 的依赖。该方法的 `context` 参数定义了模型变化时将被重建的子树。通常 `inheritFrom` 方法会从模型特定的静态 `maybeOf` 或 `of` 方法内部被调用，这种约定在许多进行查找操作的 Flutter 框架类中都能见到。例如：
 
 ```dart
 class MyModel extends InheritedModel<String> {
@@ -33,10 +33,10 @@ class MyModel extends InheritedModel<String> {
 }
 ```
 
-Calling `MyModel.of(context, 'foo')` or `MyModel.maybeOf(context, 'foo')` means that `context` should only be rebuilt when the `foo` aspect of `MyModel` changes. If the `aspect` is null, then the model supports all aspects.
+调用 `MyModel.of(context, 'foo')` 或 `MyModel.maybeOf(context, 'foo')` 意味着 `context` 只应在 `MyModel` 的 `foo` 方面发生变化时才重建。如果 `aspect` 为 null，则表示该模型支持所有方面。
 
 {@tool snippet}
-When the inherited model is rebuilt the [updateShouldNotify] and [updateShouldNotifyDependent] methods are used to decide what should be rebuilt. If [updateShouldNotify] returns true, then the inherited model's [updateShouldNotifyDependent] method is tested for each dependent and the set of aspect objects it depends on. The [updateShouldNotifyDependent] method must compare the set of aspect dependencies with the changes in the model itself. For example:
+当 inherited model 重建时，[updateShouldNotify] 和 [updateShouldNotifyDependent] 方法会被用来决定哪些内容应当重建。如果 [updateShouldNotify] 返回 true，那么对于每个依赖者及其所依赖的一组方面对象，都会测试该 inherited model 的 [updateShouldNotifyDependent] 方法。[updateShouldNotifyDependent] 方法必须将这组方面依赖与模型自身的变化进行比较。例如：
 
 ```dart
 class ABModel extends InheritedModel<String> {
@@ -64,20 +64,21 @@ class ABModel extends InheritedModel<String> {
   // ...
 }
 ```
+
 {@end-tool}
 
-In the previous example the dependencies checked by [updateShouldNotifyDependent] are just the aspect strings passed to `dependOnInheritedWidgetOfExactType`. They're represented as a [Set] because one Widget can depend on more than one aspect of the model. If a widget depends on the model but doesn't specify an aspect, then changes in the model will cause the widget to be rebuilt unconditionally.
+在前面的示例中，[updateShouldNotifyDependent] 所检查的依赖项，正是传递给 `dependOnInheritedWidgetOfExactType` 的方面字符串。它们以 [Set] 的形式表示，因为一个组件可以依赖模型的多个方面。如果一个组件依赖该模型但未指定方面，那么模型中的变化将导致该组件被无条件重建。
 
 {@tool dartpad}
-This example shows how to implement [InheritedModel] to rebuild a widget based on a qualified dependence. When tapped on the "Resize Logo" button only the logo widget is rebuilt while the background widget remains unaffected.
+此示例展示了如何实现 [InheritedModel]，以基于限定的依赖关系来重建组件。点击"Resize Logo"按钮时，只有 logo 组件会重建，而背景组件不受影响。
 
 ** See code in examples/api/lib/widgets/inherited_model/inherited_model.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [InheritedWidget], an inherited widget that only notifies dependents when its value is different.
-- [InheritedNotifier], an inherited widget whose value can be a [Listenable], and which will notify dependents whenever the value sends notifications.
+- [InheritedWidget]，一种仅在其值发生变化时才通知依赖者的 inherited widget。
+- [InheritedNotifier]，一种值可以是 [Listenable] 的 inherited widget，每当该值发出通知时，它都会通知依赖者。
 
 ## 构造函数
 
@@ -87,7 +88,7 @@ See also:
 const InheritedModel({Key? key, required Widget child})
 ```
 
-Creates an inherited widget that supports dependencies qualified by "aspects", i.e. a descendant widget can indicate that it should only be rebuilt if a specific aspect of the model changes.
+创建一个支持按"方面"限定依赖关系的 inherited widget，即后代组件可以表明只有当模型的某个特定方面发生变化时，它才应该被重建。
 
 ## 静态方法
 
@@ -97,15 +98,15 @@ Creates an inherited widget that supports dependencies qualified by "aspects", i
 T? inheritFrom(BuildContext context, {Object? aspect})
 ```
 
-Makes [context] dependent on the specified [aspect] of an [InheritedModel] of type T.
+使 [context] 依赖于类型为 T 的 [InheritedModel] 的指定 [aspect]。
 
-When the given [aspect] of the model changes, the [context] will be rebuilt. The [updateShouldNotifyDependent] method must determine if a change in the model widget corresponds to an [aspect] value.
+当模型的给定 [aspect] 发生变化时，[context] 会被重建。[updateShouldNotifyDependent] 方法必须判断模型组件的变化是否对应某个 [aspect] 值。
 
-The dependencies created by this method target all [InheritedModel] ancestors of type T up to and including the first one for which [isSupportedAspect] returns true.
+此方法所创建的依赖关系，作用于类型为 T 的所有 [InheritedModel] 祖先，直至（并包括）第一个使 [isSupportedAspect] 返回 true 的祖先为止。
 
-If [aspect] is null this method is the same as `context.dependOnInheritedWidgetOfExactType<T>()`.
+如果 [aspect] 为 null，此方法等同于 `context.dependOnInheritedWidgetOfExactType<T>()`。
 
-If no ancestor of type T exists, null is returned.
+如果不存在类型为 T 的祖先，则返回 null。
 
 ## 实例方法
 
@@ -115,11 +116,11 @@ If no ancestor of type T exists, null is returned.
 bool isSupportedAspect(Object aspect)
 ```
 
-Returns true if this model supports the given [aspect].
+如果此模型支持给定的 [aspect]，则返回 true。
 
-Returns true by default: this model supports all aspects.
+默认返回 true：此模型支持所有方面。
 
-Subclasses may override this method to indicate that they do not support all model aspects. This is typically done when a model can be used to "shadow" some aspects of an ancestor.
+子类可以重写此方法，以表明它们并非支持模型的所有方面。这种做法通常用于某个模型需要"遮蔽"祖先的某些方面的场景。
 
 ### updateShouldNotifyDependent
 
@@ -130,5 +131,4 @@ bool updateShouldNotifyDependent(
 )
 ```
 
-Return true if the changes between this model and [oldWidget] match any of the [dependencies].
-
+如果此模型与 [oldWidget] 之间的变化与 [dependencies] 中的任何一项匹配，则返回 true。

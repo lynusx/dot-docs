@@ -3,21 +3,21 @@ title: UndoHistoryController
 slug: UndoHistoryController-class
 ---
 
-A controller for the undo history, for example for an editable text field.
+撤销历史的控制器，例如用于可编辑文本字段。
 
-Whenever a change happens to the underlying value that the [UndoHistory] widget tracks, that widget updates the [value] and the controller notifies it's listeners. Listeners can then read the canUndo and canRedo properties of the value to discover whether [undo] or [redo] are possible.
+每当 [UndoHistory] 组件所跟踪的底层值发生变化时，该组件会更新 [value]，控制器则会通知它的监听者。监听者随后可以读取该值的 canUndo 和 canRedo 属性，判断 [undo] 或 [redo] 是否可用。
 
-The controller also has [undo] and [redo] methods to modify the undo history.
+该控制器还提供 [undo] 和 [redo] 方法来修改撤销历史。
 
 {@tool dartpad}
-This example creates a [TextField] with an [UndoHistoryController] which provides undo and redo buttons.
+此示例创建了一个带 [UndoHistoryController] 的 [TextField]，提供了撤销和重做按钮。
 
 ** See code in examples/api/lib/widgets/undo_history/undo_history_controller.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [EditableText], which uses the [UndoHistory] widget and allows control of the underlying history using an [UndoHistoryController].
+- [EditableText]，它使用了 [UndoHistory] 组件，并允许通过 [UndoHistoryController] 控制其底层历史。
 
 ## 构造函数
 
@@ -27,15 +27,17 @@ See also:
 UndoHistoryController({UndoHistoryValue? value})
 ```
 
-Creates a controller for an [UndoHistory] widget.
+为 [UndoHistory] 组件创建一个控制器。
 
 ## 实例属性
 
 ### onRedo
-Notifies listeners that [redo] has been called.
+
+通知监听者 [redo] 已被调用。
 
 ### onUndo
-Notifies listeners that [undo] has been called.
+
+通知监听者 [undo] 已被调用。
 
 ## 实例方法
 
@@ -45,7 +47,7 @@ Notifies listeners that [undo] has been called.
 void redo()
 ```
 
-Updates the value on the stack to the next value.
+将栈上的值更新为下一个值。
 
 ### undo
 
@@ -53,5 +55,4 @@ Updates the value on the stack to the next value.
 void undo()
 ```
 
-Reverts the value on the stack to the previous value.
-
+将栈上的值恢复为上一个值。

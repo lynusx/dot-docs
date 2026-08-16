@@ -3,27 +3,27 @@ title: PositionedTransition
 slug: PositionedTransition-class
 ---
 
-Animated version of [Positioned] which takes a specific [Animation<RelativeRect>] to transition the child's position from a start position to an end position over the lifetime of the animation.
+[Positioned] 的动画版本，接受一个特定的 [Animation<RelativeRect>]，在动画生命周期内将子组件的位置从起始位置过渡到结束位置。
 
-Only works if it's the child of a [Stack].
+只有作为 [Stack] 的子组件时才能生效。
 
-Here's an illustration of the [PositionedTransition] widget, with it's [rect] animated by a [CurvedAnimation] set to [Curves.elasticInOut]:
+下图展示了 [PositionedTransition] 组件的效果，其 [rect] 由设置为 [Curves.elasticInOut] 的 [CurvedAnimation] 驱动：
 {@animation 300 378 https://flutter.github.io/assets-for-api-docs/assets/widgets/positioned_transition.mp4}
 
 {@tool dartpad}
-The following code implements the [PositionedTransition] as seen in the video above:
+以下代码实现了上面视频中展示的 [PositionedTransition]：
 
 ** See code in examples/api/lib/widgets/transitions/positioned_transition.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedPositioned], which transitions a child's position without taking an explicit [Animation] argument.
-- [RelativePositionedTransition], a widget that transitions its child's position based on the value of a rectangle relative to a bounding box.
-- [SlideTransition], a widget that animates the position of a widget relative to its normal position.
-- [AlignTransition], an animated version of an [Align] that animates its [Align.alignment] property.
-- [ScaleTransition], a widget that animates the scale of a transformed widget.
-- [SizeTransition], a widget that animates its own size and clips and aligns its child.
+- [AnimatedPositioned]：无需显式传入 [Animation] 参数即可对子组件位置做过渡动画。
+- [RelativePositionedTransition]：根据某个矩形相对于边界框的值，对子组件的位置做过渡动画的组件。
+- [SlideTransition]：对组件相对于其正常位置的位移做动画的组件。
+- [AlignTransition]：[Align] 的动画版本，用于对其 [Align.alignment] 属性做动画。
+- [ScaleTransition]：对经过变换的组件的缩放做动画的组件。
+- [SizeTransition]：对自身尺寸做动画，并对子组件进行裁剪和对齐的组件。
 
 ## 构造函数
 
@@ -37,16 +37,17 @@ const PositionedTransition({
 })
 ```
 
-Creates a transition for [Positioned].
+为 [Positioned] 创建一个过渡效果。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+该组件在组件树中的下级组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### rect
-no setter
-The animation that controls the child's size and position.
 
+无 setter
+控制子组件尺寸和位置的动画。

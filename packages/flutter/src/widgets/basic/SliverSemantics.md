@@ -3,10 +3,11 @@ title: SliverSemantics
 slug: SliverSemantics-class
 ---
 
-A sliver that annotates its subtree with a description of the meaning of the slivers.
+一个为其子树标注 sliver 含义描述的 sliver。
 
 {@macro flutter.widgets.SemanticsBase}
-- [Semantics], the widget variant of this sliver.
+
+- [Semantics]，该 sliver 对应的组件（widget）版本。
 
 ## 构造函数
 
@@ -101,9 +102,9 @@ SliverSemantics({
 })
 ```
 
-Creates a semantic annotation.
+创建一个语义标注。
 
-To create a `const` instance of [SliverSemantics], use the [SliverSemantics.fromProperties] constructor.
+要创建 [SliverSemantics] 的 `const` 实例，请使用 [SliverSemantics.fromProperties] 构造函数。
 
 {@macro flutter.widgets.SemanticsBase.constructor}
 
@@ -123,4 +124,3 @@ const SliverSemantics.fromProperties({
 ```
 
 {@macro flutter.widgets.SemanticsBase.fromProperties}
-

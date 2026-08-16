@@ -3,7 +3,7 @@ title: AutocompleteNextOptionIntent
 slug: AutocompleteNextOptionIntent-class
 ---
 
-An [Intent] to highlight the next option in the autocomplete list.
+用于高亮自动补全列表中下一个选项的 [Intent]。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Intent] to highlight the next option in the autocomplete list.
 const AutocompleteNextOptionIntent()
 ```
 
-Creates an instance of AutocompleteNextOptionIntent.
-
+创建一个 AutocompleteNextOptionIntent 实例。

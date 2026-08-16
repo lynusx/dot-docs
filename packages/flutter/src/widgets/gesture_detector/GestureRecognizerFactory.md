@@ -3,11 +3,11 @@ title: GestureRecognizerFactory
 slug: GestureRecognizerFactory-class
 ---
 
-Factory for creating gesture recognizers.
+用于创建手势识别器的工厂。
 
-`T` is the type of gesture recognizer this class manages.
+`T` 是该类所管理的手势识别器类型。
 
-Used by [RawGestureDetector.gestures].
+由 [RawGestureDetector.gestures] 使用。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ Used by [RawGestureDetector.gestures].
 const GestureRecognizerFactory()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。该构造函数使子类得以提供 const 构造函数，从而可用于 const 表达式中。
 
 ## 实例方法
 
@@ -27,7 +27,7 @@ Abstract const constructor. This constructor enables subclasses to provide const
 T constructor()
 ```
 
-Must return an instance of T.
+必须返回一个 T 类型的实例。
 
 ### initializer
 
@@ -35,7 +35,6 @@ Must return an instance of T.
 void initializer(T instance)
 ```
 
-Must configure the given instance (which will have been created by `constructor`).
+必须配置给定的实例（该实例是由 `constructor` 创建的）。
 
-This normally means setting the callbacks.
-
+这通常意味着设置各种回调。

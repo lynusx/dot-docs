@@ -8,9 +8,8 @@ typedef EditableTextContextMenuBuilder =
     Widget Function(BuildContext context, EditableTextState editableTextState)
 ```
 
-Signature for a widget builder that builds a context menu for the given [EditableTextState].
+用于为给定的 [EditableTextState] 构建上下文菜单的组件构建器签名。
 
-See also:
+另请参阅：
 
-- [SelectableRegionContextMenuBuilder], which performs the same role for [SelectableRegion].
-
+- [SelectableRegionContextMenuBuilder]，它为 [SelectableRegion] 承担相同的角色。

@@ -3,17 +3,17 @@ title: BuildContext
 slug: BuildContext-class
 ---
 
-A handle to the location of a widget in the widget tree.
+用于表示组件在组件树中所处位置的句柄。
 
-This class presents a set of methods that can be used from [StatelessWidget.build] methods and from methods on [State] objects.
+这个类提供了一组方法，可以在 [StatelessWidget.build] 方法以及 [State] 对象的方法中使用。
 
-[BuildContext] objects are passed to [WidgetBuilder] functions (such as [StatelessWidget.build]), and are available from the [State.context] member. Some static functions (e.g. [showDialog], [Theme.of], and so forth) also take build contexts so that they can act on behalf of the calling widget, or obtain data specifically for the given context.
+[BuildContext] 对象会被传给 [WidgetBuilder] 函数（例如 [StatelessWidget.build]），也可以通过 [State.context] 成员获取。一些静态函数（例如 [showDialog]、[Theme.of] 等）也会接收构建上下文，以便代表调用方组件执行操作，或获取专属于给定上下文的数据。
 
-Each widget has its own [BuildContext], which becomes the parent of the widget returned by the [StatelessWidget.build] or [State.build] function. (And similarly, the parent of any children for [RenderObjectWidget]s.)
+每个组件都有自己的 [BuildContext]，它会成为 [StatelessWidget.build] 或 [State.build] 函数所返回组件的父级上下文（对于 [RenderObjectWidget]，同样也是其任何子级的父级上下文）。
 
-In particular, this means that within a build method, the build context of the widget which has the build method is not the same as the build context of the widgets returned by the build method. This can lead to some tricky cases. For example, [Theme.of(context)] looks for the nearest enclosing [Theme] of the given build context. If a build method for a widget Q includes a [Theme] within its returned widget tree, and attempts to use [Theme.of] passing its own context, the build method for Q will not find that [Theme] object. It will instead find whatever [Theme] was an ancestor to the widget Q. If the build context for a subpart of the returned tree is needed, a [Builder] widget can be used: the build context passed to the [Builder.builder] callback will be that of the [Builder] itself.
+这意味着，在一个 build 方法内部，拥有该 build 方法的组件的构建上下文，和该 build 方法所返回的组件的构建上下文并不是同一个。这可能导致一些棘手的情况。例如，[Theme.of(context)] 会查找给定构建上下文最近的外层 [Theme]。如果组件 Q 的 build 方法在其返回的组件树中包含了一个 [Theme]，并尝试使用 [Theme.of] 传入自己的上下文，那么 Q 的 build 方法将找不到那个 [Theme] 对象，而只会找到作为组件 Q 祖先的那个 [Theme]。如果需要获取返回树中某个子部分的构建上下文，可以使用 [Builder] 组件：传给 [Builder.builder] 回调的构建上下文正是 [Builder] 自身的上下文。
 
-For example, in the following snippet, the [ScaffoldState.showBottomSheet] method is called on the [Scaffold] widget that the build method itself creates. If a [Builder] had not been used, and instead the `context` argument of the build method itself had been used, no [Scaffold] would have been found, and the [Scaffold.of] function would have returned null.
+例如，在下面的代码片段中，[ScaffoldState.showBottomSheet] 方法是在 build 方法自己创建的 [Scaffold] 组件上调用的。如果没有使用 [Builder]，而是直接使用 build 方法自身的 `context` 参数，则将找不到任何 [Scaffold]，[Scaffold.of] 函数也会返回 null。
 
 ```dart
 @override
@@ -57,13 +57,13 @@ Widget build(BuildContext context) {
 }
 ```
 
-The [BuildContext] for a particular widget can change location over time as the widget is moved around the tree. Because of this, values returned from the methods on this class should not be cached beyond the execution of a single synchronous function.
+某个特定 widget 的 [BuildContext] 会随着该 widget 在树中的位置变化而随时间改变。正因如此，这个类的方法所返回的值不应在单次同步函数执行之外被缓存。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=rIaaH87z1-g}
 
-Avoid storing instances of [BuildContext]s because they may become invalid if the widget they are associated with is unmounted from the widget tree.
+应避免保存 [BuildContext] 实例，因为一旦与其关联的 widget 从 widget 树中卸载，该实例就可能失效。
 {@template flutter.widgets.BuildContext.asynchronous_gap}
-If a [BuildContext] is used across an asynchronous gap (i.e. after performing an asynchronous operation), consider checking [mounted] to determine whether the context is still valid before interacting with it:
+如果 [BuildContext] 在异步间隙（即执行完某个异步操作之后）中被使用，建议在与其交互之前先检查 [mounted]，以判断该 context 是否仍然有效：
 
 ```dart
   @override
@@ -79,51 +79,57 @@ If a [BuildContext] is used across an asynchronous gap (i.e. after performing an
     );
   }
 ```
+
 {@endtemplate}
 
-[BuildContext] objects are actually [Element] objects. The [BuildContext] interface is used to discourage direct manipulation of [Element] objects.
+[BuildContext] 对象实际上就是 [Element] 对象。使用 [BuildContext] 这个接口是为了避免开发者直接操作 [Element] 对象。
 
 ## 实例属性
 
 ### debugDoingBuild
-no setter
-Whether the [widget] is currently updating the widget or render tree.
 
-For [StatefulWidget]s and [StatelessWidget]s this flag is true while their respective build methods are executing. [RenderObjectWidget]s set this to true while creating or configuring their associated [RenderObject]s. Other [Widget] types may set this to true for conceptually similar phases of their lifecycle.
+无 setter
+[widget] 当前是否正在更新 widget 树或渲染树。
 
-When this is true, it is safe for [widget] to establish a dependency to an [InheritedWidget] by calling [dependOnInheritedElement] or [dependOnInheritedWidgetOfExactType].
+对于 [StatefulWidget] 和 [StatelessWidget]，此标志在其各自的 build 方法执行期间为 true。[RenderObjectWidget] 会在创建或配置其关联的 [RenderObject] 期间将此值设为 true。其他 [Widget] 类型也可能在其生命周期中概念上类似的阶段将此值设为 true。
 
-Accessing this flag in release mode is not valid.
+当此值为 true 时，[widget] 可以安全地通过调用 [dependOnInheritedElement] 或 [dependOnInheritedWidgetOfExactType] 来建立对某个 [InheritedWidget] 的依赖。
+
+在 release 模式下访问此标志是无效的。
 
 ### mounted
-no setter
-Whether the [Widget] this context is associated with is currently mounted in the widget tree.
 
-Accessing the properties of the [BuildContext] or calling any methods on it is only valid while mounted is true. If mounted is false, assertions will trigger.
+无 setter
+与此 context 关联的 [Widget] 当前是否已挂载到 widget 树中。
 
-Once unmounted, a given [BuildContext] will never become mounted again.
+只有在 mounted 为 true 时，访问 [BuildContext] 的属性或调用其方法才是有效的。如果 mounted 为 false，会触发断言。
+
+一旦卸载，给定的 [BuildContext] 就再也不会重新变为已挂载状态。
 
 {@macro flutter.widgets.BuildContext.asynchronous_gap}
 
 ### owner
-no setter
-The [BuildOwner] for this context. The [BuildOwner] is in charge of managing the rendering pipeline for this context.
+
+无 setter
+此 context 的 [BuildOwner]。[BuildOwner] 负责管理此 context 的渲染管线。
 
 ### size
-no setter
-The size of the [RenderBox] returned by [findRenderObject].
 
-This getter will only return a valid result after the layout phase is complete. It is therefore not valid to call this from a build method. It should only be called from paint callbacks or interaction event handlers (e.g. gesture callbacks).
+无 setter
+[findRenderObject] 返回的 [RenderBox] 的尺寸。
 
-For details on the different phases of a frame, see the discussion at [WidgetsBinding.drawFrame].
+此 getter 只有在布局阶段完成后才会返回有效结果，因此不能在 build 方法中调用它，只应在绘制回调或交互事件处理函数（例如手势回调）中调用。
 
-This getter will only return a valid result if [findRenderObject] actually returns a [RenderBox]. If [findRenderObject] returns a render object that is not a subtype of [RenderBox] (e.g., [RenderView]), this getter will throw an exception in debug mode and will return null in release mode.
+关于一帧的不同阶段的详情，请参阅 [WidgetsBinding.drawFrame] 处的讨论。
 
-Calling this getter is theoretically relatively expensive (O(N) in the depth of the tree), but in practice is usually cheap because the tree usually has many render objects and therefore the distance to the nearest render object is usually short.
+此 getter 只有在 [findRenderObject] 确实返回一个 [RenderBox] 时才会返回有效结果。如果 [findRenderObject] 返回的渲染对象不是 [RenderBox] 的子类型（例如 [RenderView]），此 getter 在调试模式下会抛出异常，在 release 模式下则会返回 null。
+
+从理论上讲，调用此 getter 开销相对较大（相对于树的深度为 O(N)），但实际上通常开销很低，因为树中通常存在许多渲染对象，所以到最近渲染对象的距离通常很短。
 
 ### widget
-no setter
-The current configuration of the [Element] that is this [BuildContext].
+
+无 setter
+作为此 [BuildContext] 的那个 [Element] 的当前配置。
 
 ## 实例方法
 
@@ -136,13 +142,13 @@ InheritedWidget dependOnInheritedElement(
 })
 ```
 
-Registers this build context with [ancestor] such that when [ancestor]'s widget changes this build context is rebuilt.
+将此构建上下文注册到 [ancestor]，这样当 [ancestor] 的 widget 发生变化时，此构建上下文就会被重建。
 
-Returns `ancestor.widget`.
+返回 `ancestor.widget`。
 
-This method is rarely called directly. Most applications should use [dependOnInheritedWidgetOfExactType], which calls this method after finding the appropriate [InheritedElement] ancestor.
+此方法很少被直接调用。大多数应用应改用 [dependOnInheritedWidgetOfExactType]，它会在找到合适的 [InheritedElement] 祖先节点后调用此方法。
 
-All of the qualifications about when [dependOnInheritedWidgetOfExactType] can be called apply to this method as well.
+关于何时可以调用 [dependOnInheritedWidgetOfExactType] 的所有限定条件，同样适用于此方法。
 
 ### dependOnInheritedWidgetOfExactType
 
@@ -150,28 +156,28 @@ All of the qualifications about when [dependOnInheritedWidgetOfExactType] can be
 T? dependOnInheritedWidgetOfExactType({Object? aspect})
 ```
 
-Returns the nearest widget of the given type `T` and creates a dependency on it, or null if no appropriate widget is found.
+返回给定类型 `T` 的最近 widget，并对其建立依赖；如果没有找到合适的 widget，则返回 null。
 
-The widget found will be a concrete [InheritedWidget] subclass, and calling [dependOnInheritedWidgetOfExactType] registers this build context with the returned widget. When that widget changes (or a new widget of that type is introduced, or the widget goes away), this build context is rebuilt so that it can obtain new values from that widget.
+找到的 widget 会是某个具体 [InheritedWidget] 子类的实例，调用 [dependOnInheritedWidgetOfExactType] 会将此构建上下文注册到返回的 widget 上。当该 widget 发生变化（或者引入了该类型的新 widget，或者该 widget 消失）时，此构建上下文就会被重建，以便从该 widget 获取新的值。
 
 {@template flutter.widgets.BuildContext.dependOnInheritedWidgetOfExactType}
-This is typically called implicitly from `of()` static methods, e.g. [Theme.of].
+通常此方法是被 `of()` 静态方法（例如 [Theme.of]）隐式调用的。
 
-This method should not be called from widget constructors or from [State.initState] methods. While calling this method effectively registers the [BuildContext] as a dependent for future rebuilds, the constructor and [State.initState] are lifecycle-locked and only execute once during the initial creation of the element.
+不应在 widget 的构造函数或 [State.initState] 方法中调用此方法。虽然调用此方法实际上会将 [BuildContext] 注册为未来重建的依赖方，但构造函数和 [State.initState] 受生命周期约束，只在元素首次创建期间执行一次。
 
-If an inherited value changes later, the framework will correctly trigger the [State.build] method to run again, but it cannot re-run the constructor or [State.initState]. Consequently, if any internal variables, controllers, or side effects were initialized using a "snapshot" of the inherited value in those one-time methods, they will retain their original, now-obsolete values. This leads to a state desynchronization where the widget's [State.build] method might be using updated data while its internal logic remains bound to stale data captured during [State.initState].
+如果继承的值之后发生变化，框架会正确地触发 [State.build] 方法再次运行，但无法重新运行构造函数或 [State.initState]。因此，如果某些内部变量、控制器或副作用是在这些一次性方法中，用继承值的"快照"完成初始化的，它们就会保留其原始的、如今已过时的值。这会导致状态不同步：widget 的 [State.build] 方法可能在使用更新后的数据，而其内部逻辑却仍然绑定着 [State.initState] 期间捕获的陈旧数据。
 
-To ensure the widget stays in sync, call this (directly or indirectly) from build methods, layout and paint callbacks, or from [State.didChangeDependencies].
+为确保 widget 保持同步，请在 build 方法、布局与绘制回调，或 [State.didChangeDependencies] 中（直接或间接地）调用此方法。
 
-[State.didChangeDependencies] is called immediately after [State.initState] and is re-invoked whenever the inherited widget this context depends on changes, until the next time the widget or one of its ancestors is moved (for example, because an ancestor is added or removed). This allows the [State] to update internal variables or perform initialization logic that depends on the inherited value before [State.build] is called.
+[State.didChangeDependencies] 会在 [State.initState] 之后立即被调用，并且每当此 context 所依赖的继承 widget 发生变化时都会被重新调用，直到该 widget 或其某个祖先下一次被移动为止（例如因为某个祖先被添加或移除）。这使得 [State] 能够在 [State.build] 被调用之前，更新依赖于继承值的内部变量，或执行相应的初始化逻辑。
 
-This method should not be called from [State.dispose] because the element tree is no longer stable at that time. To refer to an ancestor from that method, save a reference to the ancestor in [State.didChangeDependencies]. It is safe to use this method from [State.deactivate], which is called whenever the widget is removed from the tree.
+不应在 [State.dispose] 中调用此方法，因为此时元素树已不再稳定。要在该方法中引用某个祖先，应在 [State.didChangeDependencies] 中保存对该祖先的引用。在 widget 从树中移除时都会被调用的 [State.deactivate] 中使用此方法是安全的。
 
-It is also possible to call this method from interaction event handlers (e.g. gesture callbacks) or timers, to obtain a value once, as long as that value is not cached and/or reused later.
+也可以在交互事件处理函数（例如手势回调）或定时器中调用此方法，一次性获取某个值，只要该值之后不会被缓存和/或复用即可。
 
-Calling this method is O(1) with a small constant factor, but will lead to the widget being rebuilt more often.
+调用此方法的开销为 O(1)（常数因子较小），但会导致该 widget 被更频繁地重建。
 
-The [aspect] parameter is only used when `T` is an [InheritedWidget] subclasses that supports partial updates, like [InheritedModel]. It specifies what "aspect" of the inherited widget this context depends on.
+[aspect] 参数仅在 `T` 是支持局部更新的 [InheritedWidget] 子类（例如 [InheritedModel]）时才会用到。它指定了此 context 所依赖的是继承 widget 的哪个"方面"。
 {@endtemplate}
 
 ### describeElement
@@ -183,13 +189,13 @@ DiagnosticsNode describeElement(
 })
 ```
 
-Returns a description of the [Element] associated with the current build context.
+返回与当前构建上下文关联的 [Element] 的描述。
 
-The `name` is typically something like "The element being rebuilt was".
+`name` 通常类似于 "The element being rebuilt was" 这样的措辞。
 
-See also:
+另请参阅：
 
-- [Element.describeElements], which can be used to describe a list of elements.
+- [Element.describeElements]，可用于描述一组元素的列表。
 
 ### describeMissingAncestor
 
@@ -199,9 +205,9 @@ List<DiagnosticsNode> describeMissingAncestor({
 })
 ```
 
-Adds a description of a specific type of widget missing from the current build context's ancestry tree.
+添加一段描述，说明当前构建上下文的祖先树中缺少某个特定类型的 widget。
 
-You can find an example of using this method in [debugCheckHasMaterial].
+你可以在 [debugCheckHasMaterial] 中找到此方法的使用示例。
 
 ### describeOwnershipChain
 
@@ -209,9 +215,9 @@ You can find an example of using this method in [debugCheckHasMaterial].
 DiagnosticsNode describeOwnershipChain(String name)
 ```
 
-Adds a description of the ownership chain from a specific [Element] to the error report.
+向错误报告中添加从某个特定 [Element] 出发的所有权链描述。
 
-The ownership chain is useful for debugging the source of an element.
+所有权链有助于调试某个元素的来源。
 
 ### describeWidget
 
@@ -222,9 +228,9 @@ DiagnosticsNode describeWidget(
 })
 ```
 
-Returns a description of the [Widget] associated with the current build context.
+返回与当前构建上下文关联的 [Widget] 的描述。
 
-The `name` is typically something like "The widget being rebuilt was".
+`name` 通常类似于 "The widget being rebuilt was" 这样的措辞。
 
 ### dispatchNotification
 
@@ -232,9 +238,9 @@ The `name` is typically something like "The widget being rebuilt was".
 void dispatchNotification(Notification notification)
 ```
 
-Start bubbling this notification at the given build context.
+从给定的构建上下文开始，让此通知冒泡。
 
-The notification will be delivered to any [NotificationListener] widgets with the appropriate type parameters that are ancestors of the given [BuildContext].
+该通知会被发送给作为给定 [BuildContext] 祖先节点、且类型参数匹配的任何 [NotificationListener] widget。
 
 ### findAncestorRenderObjectOfType
 
@@ -242,14 +248,14 @@ The notification will be delivered to any [NotificationListener] widgets with th
 T? findAncestorRenderObjectOfType()
 ```
 
-Returns the [RenderObject] object of the nearest ancestor [RenderObjectWidget] widget that is an instance of the given type `T`.
+返回是给定类型 `T` 实例的最近祖先 [RenderObjectWidget] widget 的 [RenderObject] 对象。
 
 {@template flutter.widgets.BuildContext.findAncestorRenderObjectOfType}
-This should not be used from build methods, because the build context will not be rebuilt if the value that would be returned by this method changes. In general, [dependOnInheritedWidgetOfExactType] is more appropriate for such cases. This method is useful only in esoteric cases where a widget needs to cause an ancestor to change its layout or paint behavior. For example, it is used by [Material] so that [InkWell] widgets can trigger the ink splash on the [Material]'s actual render object.
+不应在 build 方法中使用此方法，因为如果此方法本应返回的值发生变化，该构建上下文不会因此而重建。一般来说，[dependOnInheritedWidgetOfExactType] 更适用于这类场景。此方法只在一些特殊情况下有用，即某个 widget 需要促使某个祖先改变其布局或绘制行为。例如，[Material] 就使用了此方法，使 [InkWell] widget 能够在 [Material] 的实际渲染对象上触发墨水飞溅（ink splash）效果。
 
-Calling this method is relatively expensive (O(N) in the depth of the tree). Only call this method if the distance from this widget to the desired ancestor is known to be small and bounded.
+调用此方法开销相对较大（相对于树的深度为 O(N)）。只有在已知此 widget 到目标祖先的距离较小且有界时，才应调用此方法。
 
-This method should not be called from [State.deactivate] or [State.dispose] because the widget tree is no longer stable at that time. To refer to an ancestor from one of those methods, save a reference to the ancestor by calling [findAncestorRenderObjectOfType] in [State.didChangeDependencies].
+不应在 [State.deactivate] 或 [State.dispose] 中调用此方法，因为此时 widget 树已不再稳定。要在这两个方法中引用某个祖先，应在 [State.didChangeDependencies] 中调用 [findAncestorRenderObjectOfType] 并保存对该祖先的引用。
 {@endtemplate}
 
 ### findAncestorStateOfType
@@ -258,16 +264,16 @@ This method should not be called from [State.deactivate] or [State.dispose] beca
 T? findAncestorStateOfType()
 ```
 
-Returns the [State] object of the nearest ancestor [StatefulWidget] widget that is an instance of the given type `T`.
+返回是给定类型 `T` 实例的最近祖先 [StatefulWidget] widget 的 [State] 对象。
 
 {@template flutter.widgets.BuildContext.findAncestorStateOfType}
-This should not be used from build methods, because the build context will not be rebuilt if the value that would be returned by this method changes. In general, [dependOnInheritedWidgetOfExactType] is more appropriate for such cases. This method is useful for changing the state of an ancestor widget in a one-off manner, for example, to cause an ancestor scrolling list to scroll this build context's widget into view, or to move the focus in response to user interaction.
+不应在 build 方法中使用此方法，因为如果此方法本应返回的值发生变化，该构建上下文不会因此而重建。一般来说，[dependOnInheritedWidgetOfExactType] 更适用于这类场景。此方法适用于以一次性的方式改变某个祖先 widget 的状态，例如让某个祖先滚动列表将此构建上下文的 widget 滚动到可见范围内，或者响应用户交互而移动焦点。
 
-In general, though, consider using a callback that triggers a stateful change in the ancestor rather than using the imperative style implied by this method. This will usually lead to more maintainable and reusable code since it decouples widgets from each other.
+不过一般来说，更建议使用一个能在祖先节点中触发状态变化的回调，而不是像此方法这样的命令式写法。这样通常能带来更易维护、更易复用的代码，因为它让 widget 之间相互解耦。
 
-Calling this method is relatively expensive (O(N) in the depth of the tree). Only call this method if the distance from this widget to the desired ancestor is known to be small and bounded.
+调用此方法开销相对较大（相对于树的深度为 O(N)）。只有在已知此 widget 到目标祖先的距离较小且有界时，才应调用此方法。
 
-This method should not be called from [State.deactivate] or [State.dispose] because the widget tree is no longer stable at that time. To refer to an ancestor from one of those methods, save a reference to the ancestor by calling [findAncestorStateOfType] in [State.didChangeDependencies].
+不应在 [State.deactivate] 或 [State.dispose] 中调用此方法，因为此时 widget 树已不再稳定。要在这两个方法中引用某个祖先，应在 [State.didChangeDependencies] 中调用 [findAncestorStateOfType] 并保存对该祖先的引用。
 {@endtemplate}
 
 {@tool snippet}
@@ -275,6 +281,7 @@ This method should not be called from [State.deactivate] or [State.dispose] beca
 ```dart
 ScrollableState? scrollable = context.findAncestorStateOfType<ScrollableState>();
 ```
+
 {@end-tool}
 
 ### findAncestorWidgetOfExactType
@@ -283,16 +290,16 @@ ScrollableState? scrollable = context.findAncestorStateOfType<ScrollableState>()
 T? findAncestorWidgetOfExactType()
 ```
 
-Returns the nearest ancestor widget of the given type `T`, which must be the type of a concrete [Widget] subclass.
+返回给定类型 `T` 的最近祖先 widget，`T` 必须是某个具体 [Widget] 子类的类型。
 
 {@template flutter.widgets.BuildContext.findAncestorWidgetOfExactType}
-In general, [dependOnInheritedWidgetOfExactType] is more useful, since inherited widgets will trigger consumers to rebuild when they change. This method is appropriate when used in interaction event handlers (e.g. gesture callbacks) or for performing one-off tasks such as asserting that you have or don't have a widget of a specific type as an ancestor. The return value of a Widget's build method should not depend on the value returned by this method, because the build context will not rebuild if the return value of this method changes. This could lead to a situation where data used in the build method changes, but the widget is not rebuilt.
+一般来说，[dependOnInheritedWidgetOfExactType] 更为实用，因为继承 widget 在发生变化时会触发消费者重建。此方法适合在交互事件处理函数（例如手势回调）中使用，或用于执行一次性任务，例如断言祖先中存在（或不存在）某种特定类型的 widget。某个 Widget 的 build 方法的返回值不应依赖于此方法的返回值，因为如果此方法的返回值发生变化，该构建上下文不会因此而重建。这可能导致 build 方法中使用的数据已经变化，但 widget 却没有被重建的情况。
 
-Calling this method is relatively expensive (O(N) in the depth of the tree). Only call this method if the distance from this widget to the desired ancestor is known to be small and bounded.
+调用此方法开销相对较大（相对于树的深度为 O(N)）。只有在已知此 widget 到目标祖先的距离较小且有界时，才应调用此方法。
 
-This method should not be called from [State.deactivate] or [State.dispose] because the widget tree is no longer stable at that time. To refer to an ancestor from one of those methods, save a reference to the ancestor by calling [findAncestorWidgetOfExactType] in [State.didChangeDependencies].
+不应在 [State.deactivate] 或 [State.dispose] 中调用此方法，因为此时 widget 树已不再稳定。要在这两个方法中引用某个祖先，应在 [State.didChangeDependencies] 中调用 [findAncestorWidgetOfExactType] 并保存对该祖先的引用。
 
-Returns null if a widget of the requested type does not appear in the ancestors of this context.
+如果所请求类型的 widget 没有出现在此 context 的祖先中，则返回 null。
 {@endtemplate}
 
 ### findRenderObject
@@ -301,15 +308,15 @@ Returns null if a widget of the requested type does not appear in the ancestors 
 RenderObject? findRenderObject()
 ```
 
-The current [RenderObject] for the widget. If the widget is a [RenderObjectWidget], this is the render object that the widget created for itself. Otherwise, it is the render object of the first descendant [RenderObjectWidget].
+此 widget 当前的 [RenderObject]。如果此 widget 是 [RenderObjectWidget]，则此值是该 widget 为自己创建的渲染对象；否则，它是第一个后代 [RenderObjectWidget] 的渲染对象。
 
-This method will only return a valid result after the build phase is complete. It is therefore not valid to call this from a build method. It should only be called from interaction event handlers (e.g. gesture callbacks) or layout or paint callbacks. It is also not valid to call if [State.mounted] returns false.
+此方法只有在 build 阶段完成后才会返回有效结果，因此不能在 build 方法中调用它，只应在交互事件处理函数（例如手势回调）或布局、绘制回调中调用。如果 [State.mounted] 返回 false，调用此方法同样无效。
 
-If the render object is a [RenderBox], which is the common case, then the size of the render object can be obtained from the [size] getter. This is only valid after the layout phase, and should therefore only be examined from paint callbacks or interaction event handlers (e.g. gesture callbacks).
+如果渲染对象是 [RenderBox]（这是常见情况），那么可以通过 [size] getter 获取该渲染对象的尺寸。这仅在布局阶段之后有效，因此只应在绘制回调或交互事件处理函数（例如手势回调）中查看。
 
-For details on the different phases of a frame, see the discussion at [WidgetsBinding.drawFrame].
+关于一帧的不同阶段的详情，请参阅 [WidgetsBinding.drawFrame] 处的讨论。
 
-Calling this method is theoretically relatively expensive (O(N) in the depth of the tree), but in practice is usually cheap because the tree usually has many render objects and therefore the distance to the nearest render object is usually short.
+从理论上讲，调用此方法开销相对较大（相对于树的深度为 O(N)），但实际上通常开销很低，因为树中通常存在许多渲染对象，所以到最近渲染对象的距离通常很短。
 
 ### findRootAncestorStateOfType
 
@@ -317,12 +324,12 @@ Calling this method is theoretically relatively expensive (O(N) in the depth of 
 T? findRootAncestorStateOfType()
 ```
 
-Returns the [State] object of the furthest ancestor [StatefulWidget] widget that is an instance of the given type `T`.
+返回是给定类型 `T` 实例的最远祖先 [StatefulWidget] widget 的 [State] 对象。
 
 {@template flutter.widgets.BuildContext.findRootAncestorStateOfType}
-Functions the same way as [findAncestorStateOfType] but keeps visiting subsequent ancestors until there are none of the type instance of `T` remaining. Then returns the last one found.
+其功能方式与 [findAncestorStateOfType] 相同，但会持续访问后续的祖先节点，直到不再存在 `T` 类型的实例为止，然后返回最后找到的那一个。
 
-This operation is O(N) as well though N is the entire widget tree rather than a subtree.
+这个操作同样是 O(N) 的，只不过这里的 N 指的是整棵 widget 树，而不是某个子树。
 {@endtemplate}
 
 ### getElementForInheritedWidgetOfExactType
@@ -331,16 +338,16 @@ This operation is O(N) as well though N is the entire widget tree rather than a 
 InheritedElement? getElementForInheritedWidgetOfExactType()
 ```
 
-Obtains the element corresponding to the nearest widget of the given type `T`, which must be the type of a concrete [InheritedWidget] subclass.
+获取对应于给定类型 `T` 的最近 widget 的元素，`T` 必须是某个具体 [InheritedWidget] 子类的类型。
 
-Returns null if no such element is found.
+如果没有找到这样的元素，则返回 null。
 
 {@template flutter.widgets.BuildContext.getElementForInheritedWidgetOfExactType}
-Calling this method is O(1) with a small constant factor.
+调用此方法的开销为 O(1)（常数因子较小）。
 
-This method does not establish a relationship with the target in the way that [dependOnInheritedWidgetOfExactType] does.
+此方法不会像 [dependOnInheritedWidgetOfExactType] 那样与目标建立依赖关系。
 
-This method should not be called from [State.dispose] because the element tree is no longer stable at that time. To refer to an ancestor from that method, save a reference to the ancestor by calling [dependOnInheritedWidgetOfExactType] in [State.didChangeDependencies]. It is safe to use this method from [State.deactivate], which is called whenever the widget is removed from the tree.
+不应在 [State.dispose] 中调用此方法，因为此时元素树已不再稳定。要在该方法中引用某个祖先，应在 [State.didChangeDependencies] 中调用 [dependOnInheritedWidgetOfExactType] 并保存对该祖先的引用。在 widget 从树中移除时都会被调用的 [State.deactivate] 中使用此方法是安全的。
 {@endtemplate}
 
 ### getInheritedWidgetOfExactType
@@ -349,16 +356,16 @@ This method should not be called from [State.dispose] because the element tree i
 T? getInheritedWidgetOfExactType()
 ```
 
-Returns the nearest widget of the given [InheritedWidget] subclass `T` or null if an appropriate ancestor is not found.
+返回给定 [InheritedWidget] 子类 `T` 的最近 widget；如果没有找到合适的祖先，则返回 null。
 
 {@template flutter.widgets.BuildContext.getInheritedWidgetOfExactType}
-This method does not introduce a dependency the way that the more typical [dependOnInheritedWidgetOfExactType] does, so this context will not be rebuilt if the [InheritedWidget] changes. This function is meant for those uncommon use cases where a dependency is undesirable.
+此方法不会像更常用的 [dependOnInheritedWidgetOfExactType] 那样建立依赖，因此当 [InheritedWidget] 发生变化时，此 context 不会因此而重建。此函数适用于那些不希望建立依赖关系的少数场景。
 
-This method should not be called from [State.dispose] because the element tree is no longer stable at that time. To refer to an ancestor from that method, save a reference to the ancestor in [State.didChangeDependencies]. It is safe to use this method from [State.deactivate], which is called whenever the widget is removed from the tree.
+不应在 [State.dispose] 中调用此方法，因为此时元素树已不再稳定。要在该方法中引用某个祖先，应在 [State.didChangeDependencies] 中保存对该祖先的引用。在 widget 从树中移除时都会被调用的 [State.deactivate] 中使用此方法是安全的。
 
-It is also possible to call this method from interaction event handlers (e.g. gesture callbacks) or timers, to obtain a value once, as long as that value is not cached and/or reused later.
+也可以在交互事件处理函数（例如手势回调）或定时器中调用此方法，一次性获取某个值，只要该值之后不会被缓存和/或复用即可。
 
-Calling this method is O(1) with a small constant factor.
+调用此方法的开销为 O(1)（常数因子较小）。
 {@endtemplate}
 
 ### visitAncestorElements
@@ -367,16 +374,16 @@ Calling this method is O(1) with a small constant factor.
 void visitAncestorElements(ConditionalElementVisitor visitor)
 ```
 
-Walks the ancestor chain, starting with the parent of this build context's widget, invoking the argument for each ancestor.
+遍历祖先链，从此构建上下文的 widget 的父级开始，对每一个祖先调用给定的参数。
 
 {@template flutter.widgets.BuildContext.visitAncestorElements}
-The callback is given a reference to the ancestor widget's corresponding [Element] object. The walk stops when it reaches the root widget or when the callback returns false. The callback must not return null.
+该回调会得到一个指向祖先 widget 对应 [Element] 对象的引用。遍历会在到达根 widget 时停止，或在回调返回 false 时停止。回调不得返回 null。
 
-This is useful for inspecting the widget tree.
+这在检查 widget 树时很有用。
 
-Calling this method is relatively expensive (O(N) in the depth of the tree).
+调用此方法开销相对较大（相对于树的深度为 O(N)）。
 
-This method should not be called from [State.deactivate] or [State.dispose] because the element tree is no longer stable at that time. To refer to an ancestor from one of those methods, save a reference to the ancestor by calling [visitAncestorElements] in [State.didChangeDependencies].
+不应在 [State.deactivate] 或 [State.dispose] 中调用此方法，因为此时元素树已不再稳定。要在这两个方法中引用某个祖先，应在 [State.didChangeDependencies] 中调用 [visitAncestorElements] 并保存对该祖先的引用。
 {@endtemplate}
 
 ### visitChildElements
@@ -385,15 +392,14 @@ This method should not be called from [State.deactivate] or [State.dispose] beca
 void visitChildElements(ElementVisitor visitor)
 ```
 
-Walks the children of this widget.
+遍历此 widget 的各个子级。
 
 {@template flutter.widgets.BuildContext.visitChildElements}
-This is useful for applying changes to children after they are built without waiting for the next frame, especially if the children are known, and especially if there is exactly one child (as is always the case for [StatefulWidget]s or [StatelessWidget]s).
+这在需要对已构建完成的子级应用更改、且不想等到下一帧才生效时很有用，尤其是在子级已知、且恰好只有一个子级（[StatefulWidget] 或 [StatelessWidget] 总是这种情况）的场景下。
 
-Calling this method is very cheap for build contexts that correspond to [StatefulWidget]s or [StatelessWidget]s (O(1), since there's only one child).
+对于对应 [StatefulWidget] 或 [StatelessWidget] 的构建上下文，调用此方法开销非常低（O(1)，因为只有一个子级）。
 
-Calling this method is potentially expensive for build contexts that correspond to [RenderObjectWidget]s (O(N) in the number of children).
+对于对应 [RenderObjectWidget] 的构建上下文，调用此方法可能开销较大（相对于子级数量为 O(N)）。
 
-Calling this method recursively is extremely expensive (O(N) in the number of descendants), and should be avoided if possible. Generally it is significantly cheaper to use an [InheritedWidget] and have the descendants pull data down, than it is to use [visitChildElements] recursively to push data down to them.
+递归调用此方法开销极大（相对于后代数量为 O(N)），应尽量避免。一般来说，使用 [InheritedWidget] 让后代自行拉取数据，要比递归调用 [visitChildElements] 将数据向下推送给它们便宜得多。
 {@endtemplate}
-

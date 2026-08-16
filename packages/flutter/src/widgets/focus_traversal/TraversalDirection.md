@@ -3,25 +3,28 @@ title: TraversalDirection
 slug: TraversalDirection-enum
 ---
 
-A direction along either the horizontal or vertical axes.
+沿水平轴或垂直轴的一个方向。
 
-This is used by the [DirectionalFocusTraversalPolicyMixin], and [FocusNode.focusInDirection] to indicate which direction to look in for the next focus.
+[DirectionalFocusTraversalPolicyMixin] 和 [FocusNode.focusInDirection] 使用它来表示下一个焦点应朝哪个方向查找。
 
 ## 枚举值
 
 ### up
-Indicates a direction above the currently focused widget.
+
+表示当前聚焦组件上方的方向。
 
 ### right
-Indicates a direction to the right of the currently focused widget.
 
-This direction is unaffected by the [Directionality] of the current context.
+表示当前聚焦组件右侧的方向。
+
+该方向不受当前上下文 [Directionality] 的影响。
 
 ### down
-Indicates a direction below the currently focused widget.
+
+表示当前聚焦组件下方的方向。
 
 ### left
-Indicates a direction to the left of the currently focused widget.
 
-This direction is unaffected by the [Directionality] of the current context.
+表示当前聚焦组件左侧的方向。
 
+该方向不受当前上下文 [Directionality] 的影响。

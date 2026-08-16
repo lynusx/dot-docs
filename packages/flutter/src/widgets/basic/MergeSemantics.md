@@ -3,13 +3,13 @@ title: MergeSemantics
 slug: MergeSemantics-class
 ---
 
-A widget that merges the semantics of its descendants.
+一个合并其后代语义的组件。
 
-Causes all the semantics of the subtree rooted at this node to be merged into one node in the semantics tree. For example, if you have a widget with a Text node next to a checkbox widget, this could be used to merge the label from the Text node with the "checked" semantic state of the checkbox into a single node that had both the label and the checked state. Otherwise, the label would be presented as a separate feature than the checkbox, and the user would not be able to be sure that they were related.
+它会使以该节点为根的子树中的所有语义，在语义树中合并为一个节点。例如，如果你有一个组件，其中一个 Text 节点紧挨着一个复选框组件，就可以用这个组件把 Text 节点的标签与复选框"已勾选"的语义状态合并成一个同时包含标签和勾选状态的节点。否则，该标签会作为与复选框分离的独立功能呈现，用户就无法确定它们是相关联的。
 
 {@tool snippet}
 
-This snippet shows how to use [MergeSemantics] to merge the semantics of a [Checkbox] and [Text] widget.
+以下代码片段展示了如何使用 [MergeSemantics] 来合并 [Checkbox] 和 [Text] 组件的语义。
 
 ```dart
 MergeSemantics(
@@ -24,9 +24,10 @@ MergeSemantics(
   ),
 )
 ```
+
 {@end-tool}
 
-Be aware that if two nodes in the subtree have conflicting semantics, the result may be nonsensical. For example, a subtree with a checked checkbox and an unchecked checkbox will be presented as checked. All the labels will be merged into a single string (with newlines separating each label from the other). If multiple nodes in the merged subtree can handle semantic gestures, the first one in tree order will be the one to receive the callbacks.
+请注意，如果子树中的两个节点具有相互冲突的语义，结果可能会变得没有意义。例如，一个既有已勾选复选框、又有未勾选复选框的子树，会被呈现为已勾选状态。所有标签都会被合并成一个字符串（各标签之间用换行符分隔）。如果被合并子树中的多个节点都能处理语义手势，那么按树的顺序排在最前面的那个节点将接收回调。
 
 ## 构造函数
 
@@ -36,5 +37,4 @@ Be aware that if two nodes in the subtree have conflicting semantics, the result
 const MergeSemantics({Key? key, Widget? child})
 ```
 
-Creates a widget that merges the semantics of its descendants.
-
+创建一个合并其后代语义的组件。

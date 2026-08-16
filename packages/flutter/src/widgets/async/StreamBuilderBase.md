@@ -3,25 +3,25 @@ title: StreamBuilderBase
 slug: StreamBuilderBase-class
 ---
 
-Base class for widgets that build themselves based on interaction with a specified [Stream].
+根据与指定 [Stream] 的交互来构建自身的组件的基类。
 
-A [StreamBuilderBase] is stateful and maintains a summary of the interaction so far. The type of the summary and how it is updated with each interaction is defined by sub-classes.
+[StreamBuilderBase] 是有状态的，会维护到目前为止交互情况的一份摘要（summary）。摘要的类型以及它在每次交互后如何更新，由子类定义。
 
-Examples of summaries include:
+摘要的示例包括：
 
-- the running average of a stream of integers;
-- the current direction and speed based on a stream of geolocation data;
-- a graph displaying data points from a stream.
+- 一串整数 stream 的运行平均值；
+- 根据地理位置数据 stream 得出的当前方向与速度；
+- 显示某个 stream 数据点的图表。
 
-In general, the summary is the result of a fold computation over the data items and errors received from the stream along with pseudo-events representing termination or change of stream. The initial summary is specified by sub-classes by overriding [initial]. The summary updates on receipt of stream data and errors are specified by overriding [afterData] and [afterError], respectively. If needed, the summary may be updated on stream termination by overriding [afterDone]. Finally, the summary may be updated on change of stream by overriding [afterDisconnected] and [afterConnected].
+一般来说，该摘要是对从 stream 收到的数据项和错误、以及表示 stream 终止或切换的伪事件进行 fold 计算的结果。初始摘要由子类通过重写 [initial] 来指定。收到 stream 数据和错误时对摘要的更新，分别通过重写 [afterData] 和 [afterError] 来指定。如有需要，可通过重写 [afterDone] 在 stream 终止时更新摘要。最后，可通过重写 [afterDisconnected] 和 [afterConnected] 在 stream 切换时更新摘要。
 
-`T` is the type of stream events.
+`T` 是 stream 事件的类型。
 
-`S` is the type of interaction summary.
+`S` 是交互摘要的类型。
 
-See also:
+另请参阅：
 
-- [StreamBuilder], which is specialized for the case where only the most recent interaction is needed for widget building.
+- [StreamBuilder]，是仅需最近一次交互即可用于组件构建这一场景的特化版本。
 
 ## 构造函数
 
@@ -31,12 +31,13 @@ See also:
 const StreamBuilderBase({Key? key, required Stream<T>? stream})
 ```
 
-Creates a [StreamBuilderBase] connected to the specified [stream].
+创建一个连接到指定 [stream] 的 [StreamBuilderBase]。
 
 ## 实例属性
 
 ### stream
-The asynchronous computation to which this builder is currently connected, possibly null. When changed, the current summary is updated using [afterDisconnected], if the previous stream was not null, followed by [afterConnected], if the new stream is not null.
+
+该 builder 当前所连接的异步计算，可能为 null。当该值发生变化时，若旧的 stream 不为 null，则会先用 [afterDisconnected] 更新当前摘要；若新的 stream 不为 null，接着再用 [afterConnected] 更新。
 
 ## 实例方法
 
@@ -46,9 +47,9 @@ The asynchronous computation to which this builder is currently connected, possi
 S afterConnected(S current)
 ```
 
-Returns an updated version of the [current] summary reflecting that we are now connected to a stream.
+返回更新后的 [current] 摘要，反映出我们现在已连接到某个 stream。
 
-The default implementation returns [current] as is.
+默认实现直接原样返回 [current]。
 
 ### afterData
 
@@ -56,9 +57,9 @@ The default implementation returns [current] as is.
 S afterData(S current, T data)
 ```
 
-Returns an updated version of the [current] summary following a data event.
+返回收到某个数据事件后更新的 [current] 摘要。
 
-Sub-classes must override this method to specify how the current summary is combined with the new data item in the fold computation.
+子类必须重写此方法，以指定在 fold 计算中如何将当前摘要与新的数据项结合。
 
 ### afterDisconnected
 
@@ -66,9 +67,9 @@ Sub-classes must override this method to specify how the current summary is comb
 S afterDisconnected(S current)
 ```
 
-Returns an updated version of the [current] summary reflecting that we are no longer connected to a stream.
+返回更新后的 [current] 摘要，反映出我们已不再连接到某个 stream。
 
-The default implementation returns [current] as is.
+默认实现直接原样返回 [current]。
 
 ### afterDone
 
@@ -76,9 +77,9 @@ The default implementation returns [current] as is.
 S afterDone(S current)
 ```
 
-Returns an updated version of the [current] summary following stream termination.
+返回 stream 终止后更新的 [current] 摘要。
 
-The default implementation returns [current] as is.
+默认实现直接原样返回 [current]。
 
 ### afterError
 
@@ -86,9 +87,9 @@ The default implementation returns [current] as is.
 S afterError(S current, Object error, StackTrace stackTrace)
 ```
 
-Returns an updated version of the [current] summary following an error with a stack trace.
+返回收到带有堆栈跟踪的错误后更新的 [current] 摘要。
 
-The default implementation returns [current] as is.
+默认实现直接原样返回 [current]。
 
 ### build
 
@@ -96,7 +97,7 @@ The default implementation returns [current] as is.
 Widget build(BuildContext context, S currentSummary)
 ```
 
-Returns a Widget based on the [currentSummary].
+根据 [currentSummary] 返回一个 Widget。
 
 ### initial
 
@@ -104,7 +105,6 @@ Returns a Widget based on the [currentSummary].
 S initial()
 ```
 
-Returns the initial summary of stream interaction, typically representing the fact that no interaction has happened at all.
+返回 stream 交互的初始摘要，通常表示尚未发生任何交互这一事实。
 
-Sub-classes must override this method to provide the initial value for the fold computation.
-
+子类必须重写此方法，为 fold 计算提供初始值。

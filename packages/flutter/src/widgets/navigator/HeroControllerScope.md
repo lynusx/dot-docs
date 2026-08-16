@@ -3,11 +3,11 @@ title: HeroControllerScope
 slug: HeroControllerScope-class
 ---
 
-An inherited widget to host a hero controller.
+用于承载 hero 控制器的继承组件（InheritedWidget）。
 
-The hosted hero controller will be picked up by the navigator in the [child] subtree. Once a navigator picks up this controller, the navigator will bar any navigator below its subtree from receiving this controller.
+被承载的 hero 控制器会被 [child] 子树中的 navigator 获取。一旦某个 navigator 获取了该控制器，它就会阻止其子树下方的其他任何 navigator 再获取这个控制器。
 
-The hero controller inside the [HeroControllerScope] can only subscribe to one navigator at a time. An assertion will be thrown if the hero controller subscribes to more than one navigators. This can happen when there are multiple navigators under the same [HeroControllerScope] in parallel.
+[HeroControllerScope] 内的 hero 控制器同一时间只能订阅一个 navigator。如果该 hero 控制器订阅了多个 navigator，就会抛出断言错误。当同一个 [HeroControllerScope] 下并列存在多个 navigator 时，就可能出现这种情况。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ const HeroControllerScope({
 })
 ```
 
-Creates a widget to host the input [controller].
+创建一个用于承载传入的 [controller] 的组件。
 
 ### none
 
@@ -29,7 +29,7 @@ Creates a widget to host the input [controller].
 const HeroControllerScope.none({Key? key, required Widget child})
 ```
 
-Creates a widget to prevent the subtree from receiving the hero controller above.
+创建一个组件，阻止子树接收上方的 hero 控制器。
 
 ## 静态方法
 
@@ -39,13 +39,13 @@ Creates a widget to prevent the subtree from receiving the hero controller above
 HeroController? maybeOf(BuildContext context)
 ```
 
-Retrieves the [HeroController] from the closest [HeroControllerScope] ancestor, or null if none exists.
+从最近的 [HeroControllerScope] 祖先节点获取 [HeroController]；如果不存在则返回 null。
 
-Calling this method will create a dependency on the closest [HeroControllerScope] in the [context], if there is one.
+调用此方法会在 [context] 中最近的 [HeroControllerScope]（如果存在的话）上建立依赖关系。
 
-See also:
+另请参阅：
 
-- [HeroControllerScope.of], which is similar to this method, but asserts if no [HeroControllerScope] ancestor is found.
+- [HeroControllerScope.of]，与此方法类似，但在找不到 [HeroControllerScope] 祖先节点时会触发断言。
 
 ### of
 
@@ -53,18 +53,18 @@ See also:
 HeroController of(BuildContext context)
 ```
 
-Retrieves the [HeroController] from the closest [HeroControllerScope] ancestor.
+从最近的 [HeroControllerScope] 祖先节点获取 [HeroController]。
 
-If no ancestor is found, this method will assert in debug mode, and throw an exception in release mode.
+如果找不到祖先节点，此方法会在调试模式下触发断言，并在发布模式下抛出异常。
 
-Calling this method will create a dependency on the closest [HeroControllerScope] in the [context].
+调用此方法会在 [context] 中最近的 [HeroControllerScope] 上建立依赖关系。
 
-See also:
+另请参阅：
 
-- [HeroControllerScope.maybeOf], which is similar to this method, but returns null if no [HeroControllerScope] ancestor is found.
+- [HeroControllerScope.maybeOf]，与此方法类似，但在找不到 [HeroControllerScope] 祖先节点时会返回 null。
 
 ## 实例属性
 
 ### controller
-The hero controller that is hosted inside this widget.
 
+该组件内部承载的 hero 控制器。

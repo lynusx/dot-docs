@@ -3,7 +3,7 @@ title: ExtendSelectionToNextParagraphBoundaryIntent
 slug: ExtendSelectionToNextParagraphBoundaryIntent-class
 ---
 
-Extends, or moves the current selection from the current [TextSelection.extent] position to the previous or the next paragraph boundary.
+将当前选区从当前 [TextSelection.extent] 位置扩展（或移动）到上一个或下一个段落边界处。
 
 ## 构造函数
 
@@ -16,5 +16,4 @@ const ExtendSelectionToNextParagraphBoundaryIntent({
 })
 ```
 
-Creates an [ExtendSelectionToNextParagraphBoundaryIntent].
-
+创建一个 [ExtendSelectionToNextParagraphBoundaryIntent]。

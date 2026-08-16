@@ -3,52 +3,52 @@ title: AspectRatio
 slug: AspectRatio-class
 ---
 
-A widget that attempts to size the child to a specific aspect ratio.
+一个试图将子组件调整为特定宽高比的组件。
 
-The aspect ratio is expressed as a ratio of width to height. For example, a 16:9 width:height aspect ratio would have a value of 16.0/9.0.
+宽高比以宽度与高度的比值表示。例如，16:9 的宽:高宽高比对应的值为 16.0/9.0。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=XcnP3_mO_Ms}
 
-The [AspectRatio] widget uses a finite iterative process to compute the appropriate constraints for the child, and then lays the child out a single time with those constraints. This iterative process is efficient and does not require multiple layout passes.
+[AspectRatio] 组件使用一个有限的迭代过程来为子组件计算合适的约束，然后用这些约束对子组件进行一次布局。这个迭代过程是高效的，不需要多次布局。
 
-The widget first tries the largest width permitted by the layout constraints, and determines the height of the widget by applying the given aspect ratio to the width, expressed as a ratio of width to height.
+该组件首先尝试布局约束允许的最大宽度，然后通过对该宽度应用给定的宽高比（以宽度与高度的比值表示）来确定组件的高度。
 
-If the maximum width is infinite, the initial width is determined by applying the aspect ratio to the maximum height instead.
+如果最大宽度是无限的，则改为通过对最大高度应用宽高比来确定初始宽度。
 
-The widget then examines if the computed dimensions are compatible with the parent's constraints; if not, the dimensions are recomputed a second time, taking those constraints into account.
+之后该组件会检查计算出的尺寸是否符合父组件的约束；如果不符合，就会在考虑这些约束的情况下重新计算尺寸。
 
-If the widget does not find a feasible size after consulting each constraint, the widget will eventually select a size for the child that meets the layout constraints but fails to meet the aspect ratio constraints.
+如果该组件在检查了每一项约束之后仍未找到可行的尺寸，它最终会为子组件选择一个满足布局约束、但不满足宽高比约束的尺寸。
 
 {@tool dartpad}
-This examples shows how [AspectRatio] sets the width when its parent's width constraint is infinite. Since the parent's allowed height is a fixed value, the actual width is determined via the given [aspectRatio].
+本示例展示了当父组件的宽度约束为无限时，[AspectRatio] 是如何设置宽度的。由于父组件允许的高度是一个固定值，实际宽度会通过给定的 [aspectRatio] 来确定。
 
-In this example, the height is fixed at 100.0 and the aspect ratio is set to 16 / 9, making the width 100.0 / 9 * 16.
+在这个示例中，高度固定为 100.0，宽高比设为 16 / 9，因此宽度为 100.0 / 9 * 16。
 
 ** See code in examples/api/lib/widgets/basic/aspect_ratio.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This second example uses an aspect ratio of 2.0, and layout constraints that require the width to be between 0.0 and 100.0, and the height to be between 0.0 and 100.0. The widget selects a width of 100.0 (the biggest allowed) and a height of 50.0 (to match the aspect ratio).
+第二个示例使用了 2.0 的宽高比，其布局约束要求宽度在 0.0 到 100.0 之间，高度在 0.0 到 100.0 之间。该组件会选择 100.0 的宽度（允许的最大值）和 50.0 的高度（以匹配宽高比）。
 
 ** See code in examples/api/lib/widgets/basic/aspect_ratio.1.dart **
 {@end-tool}
 
 {@tool dartpad}
-This third example is similar to the second, but with the aspect ratio set to 0.5. The widget still selects a width of 100.0 (the biggest allowed), and attempts to use a height of 200.0. Unfortunately, that violates the constraints because the child can be at most 100.0 pixels tall. The widget will then take that value and apply the aspect ratio again to obtain a width of 50.0. That width is permitted by the constraints and the child receives a width of 50.0 and a height of 100.0. If the width were not permitted, the widget would continue iterating through the constraints.
+第三个示例与第二个类似，但宽高比设为 0.5。该组件仍然选择 100.0 的宽度（允许的最大值），并尝试使用 200.0 的高度。遗憾的是，这违反了约束，因为子组件的高度最多只能是 100.0 像素。于是该组件会取这个高度值，再次应用宽高比，得到 50.0 的宽度。这个宽度满足约束条件，因此子组件最终获得 50.0 的宽度和 100.0 的高度。如果这个宽度也不被允许，该组件会继续在约束条件中进行迭代。
 
 ** See code in examples/api/lib/widgets/basic/aspect_ratio.2.dart **
 {@end-tool}
 
-## Setting the aspect ratio in unconstrained situations
+## 在无约束情况下设置宽高比
 
-When using a widget such as [FittedBox], the constraints are unbounded. This results in [AspectRatio] being unable to find a suitable set of constraints to apply. In that situation, consider explicitly setting a size using [SizedBox] instead of setting the aspect ratio using [AspectRatio]. The size is then scaled appropriately by the [FittedBox].
+在使用像 [FittedBox] 这样的组件时，约束是无界的。这会导致 [AspectRatio] 无法找到一组合适的约束来应用。在这种情况下，可以考虑改用 [SizedBox] 显式设置尺寸，而不是用 [AspectRatio] 设置宽高比。之后这个尺寸会被 [FittedBox] 适当地缩放。
 
-See also:
+另请参阅：
 
-- [Align], a widget that aligns its child within itself and optionally sizes itself based on the child's size.
-- [ConstrainedBox], a widget that imposes additional constraints on its child.
-- [UnconstrainedBox], a container that tries to let its child draw without constraints.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Align]，一个在自身范围内对齐其子组件、并可选择根据子组件大小调整自身大小的组件。
+- [ConstrainedBox]，一个为其子组件施加额外约束的组件。
+- [UnconstrainedBox]，一个尝试让其子组件在不受约束的情况下绘制的容器。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -58,14 +58,14 @@ See also:
 const AspectRatio({Key? key, required double aspectRatio, Widget? child})
 ```
 
-Creates a widget with a specific aspect ratio.
+创建一个具有特定宽高比的组件。
 
-The [aspectRatio] argument must be a finite number greater than zero.
+[aspectRatio] 参数必须是大于零的有限数。
 
 ## 实例属性
 
 ### aspectRatio
-The aspect ratio to attempt to use.
 
-The aspect ratio is expressed as a ratio of width to height. For example, a 16:9 width:height aspect ratio would have a value of 16.0/9.0.
+试图使用的宽高比。
 
+宽高比以宽度与高度的比值表示。例如，16:9 的宽:高宽高比对应的值为 16.0/9.0。

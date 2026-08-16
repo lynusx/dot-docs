@@ -3,20 +3,20 @@ title: AnimatedPositionedDirectional
 slug: AnimatedPositionedDirectional-class
 ---
 
-Animated version of [PositionedDirectional] which automatically transitions the child's position over a given duration whenever the given position changes.
+[PositionedDirectional] 的动画版本，只要给定的位置发生变化，就会在给定的时长内自动过渡子组件的位置。
 
-The ambient [Directionality] is used to determine whether [start] is to the left or to the right.
+当前环境中的 [Directionality] 用于决定 [start] 是位于左侧还是右侧。
 
-Only works if it's the child of a [Stack].
+只有作为 [Stack] 的子组件时才有效。
 
-This widget is a good choice if the _size_ of the child would end up changing as a result of this animation. If the size is intended to remain the same, with only the _position_ changing over time, then consider [SlideTransition] instead. [SlideTransition] only triggers a repaint each frame of the animation, whereas [AnimatedPositionedDirectional] will trigger a relayout as well. ([SlideTransition] is also text-direction-aware.)
+如果这个动画最终会改变子组件的 _尺寸_，那么这个组件是个不错的选择。如果希望尺寸保持不变、只是 _位置_ 随时间变化，那么可以考虑改用 [SlideTransition]。[SlideTransition] 在动画的每一帧只会触发重绘，而 [AnimatedPositionedDirectional] 还会触发重新布局。（[SlideTransition] 同样能感知文本方向。）
 
-Here's an illustration of what using this widget looks like, using a [curve] of [Curves.fastOutSlowIn].
+下面是使用此组件效果的示意，使用了 [Curves.fastOutSlowIn] 作为 [curve]。
 {@animation 250 266 https://flutter.github.io/assets-for-api-docs/assets/widgets/animated_positioned_directional.mp4}
 
-See also:
+另请参阅：
 
-- [AnimatedPositioned], which specifies the widget's position visually (the same as this widget, but for animating [Positioned]).
+- [AnimatedPositioned]，以视觉方式指定组件的位置（与此组件相同，只不过是用于动画过渡 [Positioned]）。
 
 ## 构造函数
 
@@ -38,36 +38,42 @@ const AnimatedPositionedDirectional({
 })
 ```
 
-Creates a widget that animates its position implicitly.
+创建一个以隐式方式对其位置执行动画的组件。
 
-Only two out of the three horizontal values ([start], [end], [width]), and only two out of the three vertical values ([top], [bottom], [height]), can be set. In each case, at least one of the three must be null.
+三个水平值（[start]、[end]、[width]）中只能设置两个，三个垂直值（[top]、[bottom]、[height]）中也只能设置两个。在这两种情况下，三个值中都必须至少有一个为 null。
 
 ## 实例属性
 
 ### bottom
-The offset of the child's bottom edge from the bottom of the stack.
+
+子组件底边与 stack 底部之间的偏移量。
 
 ### child
-The widget below this widget in the tree.
+
+树中此组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### end
-The offset of the child's end edge from the end of the stack.
+
+子组件末端边与 stack 末端之间的偏移量。
 
 ### height
-The child's height.
 
-Only two out of the three vertical values ([top], [bottom], [height]) can be set. The third must be null.
+子组件的高度。
+
+三个垂直值（[top]、[bottom]、[height]）中只能设置两个。第三个必须为 null。
 
 ### start
-The offset of the child's start edge from the start of the stack.
+
+子组件起始边与 stack 起始位置之间的偏移量。
 
 ### top
-The offset of the child's top edge from the top of the stack.
+
+子组件顶边与 stack 顶部之间的偏移量。
 
 ### width
-The child's width.
 
-Only two out of the three horizontal values ([start], [end], [width]) can be set. The third must be null.
+子组件的宽度。
 
+三个水平值（[start]、[end]、[width]）中只能设置两个。第三个必须为 null。

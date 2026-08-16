@@ -3,11 +3,11 @@ title: FixedExtentMetrics
 slug: FixedExtentMetrics-class
 ---
 
-Metrics for a [ScrollPosition] to a scroll view with fixed item sizes.
+用于固定项大小的滚动视图的 [ScrollPosition] 度量信息。
 
-The metrics are available on [ScrollNotification]s generated from a scroll views such as [ListWheelScrollView]s with a [FixedExtentScrollController] and exposes the current [itemIndex] and the scroll view's extents.
+这些度量信息可以从诸如带有 [FixedExtentScrollController] 的 [ListWheelScrollView] 之类的滚动视图所生成的 [ScrollNotification] 中获取，暴露了当前的 [itemIndex] 以及滚动视图的范围。
 
-`FixedExtent` refers to the fact that the scrollable items have the same size. This is distinct from `Fixed` in the parent class name's [FixedScrollMetrics] which refers to its immutability.
+`FixedExtent` 指的是可滚动项具有相同大小这一事实。这与父类名 [FixedScrollMetrics] 中的 `Fixed` 含义不同，后者指的是其不可变性。
 
 ## 构造函数
 
@@ -25,10 +25,10 @@ FixedExtentMetrics({
 })
 ```
 
-Creates an immutable snapshot of values associated with a [ListWheelScrollView].
+创建与 [ListWheelScrollView] 关联的不可变数值快照。
 
 ## 实例属性
 
 ### itemIndex
-The scroll view's currently selected item index.
 
+滚动视图当前选中项的索引。

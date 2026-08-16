@@ -3,21 +3,21 @@ title: WidgetStateOutlinedBorder
 slug: WidgetStateOutlinedBorder-class
 ---
 
-Defines an [OutlinedBorder] whose value depends on a set of [WidgetState]s which represent the interactive state of a component.
+定义一个 [OutlinedBorder]，其值取决于一组表示组件交互状态的 [WidgetState]。
 
-A [WidgetStateOutlinedBorder] can be created in one of the following ways: 1. Create a subclass of [WidgetStateOutlinedBorder] and implement the abstract `resolve` method. 2. Use [WidgetStateOutlinedBorder.resolveWith] and pass in a callback that will be used to resolve the color in the given states. 3. Use [WidgetStateOutlinedBorder.fromMap] to assign a value using a [WidgetStateMap].
+创建 [WidgetStateOutlinedBorder] 有以下几种方式：1. 创建 [WidgetStateOutlinedBorder] 的子类并实现抽象方法 `resolve`。2. 使用 [WidgetStateOutlinedBorder.resolveWith]，传入一个回调函数，用于在给定状态下解析颜色。3. 使用 [WidgetStateOutlinedBorder.fromMap]，通过 [WidgetStateMap] 来赋值。
 
 {@tool dartpad}
-This example defines a subclass of [RoundedRectangleBorder] and an implementation of [WidgetStateOutlinedBorder], that resolves to [RoundedRectangleBorder] when its widget is selected.
+本示例定义了 [RoundedRectangleBorder] 的子类以及 [WidgetStateOutlinedBorder] 的一个实现，当其组件被选中时会解析为 [RoundedRectangleBorder]。
 
 ** See code in examples/api/lib/widgets/widget_state/widget_state_outlined_border.0.dart **
 {@end-tool}
 
-This class should only be used for parameters which are documented to take [WidgetStateOutlinedBorder], otherwise only the default state will be used.
+该类仅应在文档中明确支持接受 [WidgetStateOutlinedBorder] 的参数上使用，否则只会使用默认状态。
 
-See also:
+另请参阅：
 
-- [ShapeBorder] the base class for shape outlines.
+- [ShapeBorder]，形状轮廓的基类。
 
 ## 构造函数
 
@@ -27,7 +27,7 @@ See also:
 const WidgetStateOutlinedBorder()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。该构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ### fromMap
 
@@ -35,12 +35,12 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const WidgetStateOutlinedBorder.fromMap(WidgetStateMap<OutlinedBorder?> map)
 ```
 
-Creates a [WidgetStateOutlinedBorder] from a [WidgetStateMap].
+通过 [WidgetStateMap] 创建一个 [WidgetStateOutlinedBorder]。
 
 {@macro flutter.widgets.WidgetStateProperty.fromMap}
-It should only be used with widgets that support [WidgetStateOutlinedBorder], such as [ChipThemeData.shape] (throws an error if used as a regular [OutlinedBorder]).
+仅应在支持 [WidgetStateOutlinedBorder] 的组件上使用，例如 [ChipThemeData.shape]（若将其作为普通 [OutlinedBorder] 使用则会抛出错误）。
 
-Resolves to `null` if no keys match, deferring to the default value of the widget or theme.
+若没有键匹配则解析为 `null`，交由组件或主题的默认值处理。
 
 ### resolveWith
 
@@ -50,9 +50,9 @@ const WidgetStateOutlinedBorder.resolveWith(
 )
 ```
 
-Creates a [WidgetStateOutlinedBorder] using a [WidgetPropertyResolver] callback.
+通过 [WidgetPropertyResolver] 回调函数创建一个 [WidgetStateOutlinedBorder]。
 
-This constructor should only be used with widgets that support [WidgetStateOutlinedBorder], such as [ChipThemeData.shape] (if used as a regular [OutlinedBorder], it acts the same as an empty `RoundedRectangleBorder()` constructor).
+该构造函数仅应在支持 [WidgetStateOutlinedBorder] 的组件上使用，例如 [ChipThemeData.shape]（若将其作为普通 [OutlinedBorder] 使用，其行为与空的 `RoundedRectangleBorder()` 构造函数相同）。
 
 ## 实例方法
 
@@ -63,5 +63,4 @@ OutlinedBorder? resolve(Set<WidgetState> states)
 ```
 
 override
-Returns an [OutlinedBorder] that's to be used when a component is in the specified state. Return null to defer to the default value of the widget or theme.
-
+返回组件处于指定状态时应使用的 [OutlinedBorder]。返回 null 表示交由组件或主题的默认值处理。

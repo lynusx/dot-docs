@@ -3,15 +3,15 @@ title: RawGestureDetector
 slug: RawGestureDetector-class
 ---
 
-A widget that detects gestures described by the given gesture factories.
+根据给定的手势工厂检测手势的组件。
 
-For common gestures, use a [GestureDetector]. [RawGestureDetector] is useful primarily when developing your own gesture recognizers.
+对于常见手势，请使用 [GestureDetector]。[RawGestureDetector] 主要在开发自定义手势识别器时才会用到。
 
-Configuring the gesture recognizers requires a carefully constructed map, as described in [gestures] and as shown in the example below.
+配置手势识别器需要一个精心构造的映射表，具体说明见 [gestures]，也可参考下面的示例。
 
 {@tool snippet}
 
-This example shows how to hook up a [TapGestureRecognizer]. It assumes that the code is being used inside a [State] object with a `_last` field that is then displayed as the child of the gesture detector.
+这个示例展示了如何接入一个 [TapGestureRecognizer]。它假设该代码是在某个 [State] 对象内使用的，该对象有一个 `_last` 字段，随后会作为手势检测器的子组件显示出来。
 
 ```dart
 RawGestureDetector(
@@ -30,13 +30,14 @@ RawGestureDetector(
   child: Container(width: 300.0, height: 300.0, color: Colors.yellow, child: Text(_last)),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [GestureDetector], a less flexible but much simpler widget that does the same thing.
-- [Listener], a widget that reports raw pointer events.
-- [GestureRecognizer], the class that you extend to create a custom gesture recognizer.
+- [GestureDetector]，灵活性较低但更为简单的同类组件。
+- [Listener]，用于报告原始指针事件的组件。
+- [GestureRecognizer]，用于创建自定义手势识别器时需要继承的类。
 
 ## 构造函数
 
@@ -54,46 +55,51 @@ const RawGestureDetector({
 })
 ```
 
-Creates a widget that detects gestures.
+创建一个检测手势的组件。
 
-Gesture detectors can contribute semantic information to the tree that is used by assistive technology. The behavior can be configured by [semantics], or disabled with [excludeFromSemantics].
+手势检测器可以向组件树贡献语义信息，供辅助技术使用。这一行为可以通过 [semantics] 来配置，也可以通过 [excludeFromSemantics] 禁用。
 
 ## 实例属性
 
 ### behavior
-How this gesture detector should behave during hit testing.
 
-This defaults to [HitTestBehavior.deferToChild] if [child] is not null and [HitTestBehavior.translucent] if child is null.
+决定命中测试时该手势检测器应表现出的行为。
+
+若 [child] 不为空，默认值为 [HitTestBehavior.deferToChild]；若 child 为空，默认值为 [HitTestBehavior.translucent]。
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于该组件下方的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### excludeFromSemantics
-Whether to exclude these gestures from the semantics tree. For example, the long-press gesture for showing a tooltip is excluded because the tooltip itself is included in the semantics tree directly and so having a gesture to show it would result in duplication of information.
+
+是否将这些手势排除在语义树之外。例如，用于显示工具提示的长按手势会被排除，因为工具提示本身已经直接包含在语义树中，若再加上一个用于显示它的手势会导致信息重复。
 
 ### gestures
-The gestures that this widget will attempt to recognize.
 
-This should be a map from [GestureRecognizer] subclasses to [GestureRecognizerFactory] subclasses specialized with the same type.
+该组件将尝试识别的手势。
 
-This value can be late-bound at layout time using [RawGestureDetectorState.replaceGestureRecognizers].
+这应当是一个映射表，键为 [GestureRecognizer] 的子类，值为使用同一类型特化的 [GestureRecognizerFactory] 子类。
+
+该值可以在布局阶段通过 [RawGestureDetectorState.replaceGestureRecognizers] 延迟绑定。
 
 ### semantics
-Describes the semantics notations that should be added to the underlying render object [RenderSemanticsGestureHandler].
 
-It has no effect if [excludeFromSemantics] is true.
+描述应添加到底层渲染对象 [RenderSemanticsGestureHandler] 上的语义标注。
 
-When [semantics] is null, [RawGestureDetector] will fall back to a default delegate which checks if the detector owns certain gesture recognizers and calls their callbacks if they exist:
+若 [excludeFromSemantics] 为 true，该属性不起作用。
 
-- During a semantic tap, it calls [TapGestureRecognizer]'s `onTapDown`, `onTapUp`, and `onTap`.
-- During a semantic long press, it calls [LongPressGestureRecognizer]'s `onLongPressDown`, `onLongPressStart`, `onLongPress`, `onLongPressEnd` and `onLongPressUp`.
-- During a semantic horizontal drag, it calls [HorizontalDragGestureRecognizer]'s `onDown`, `onStart`, `onUpdate` and `onEnd`, then [PanGestureRecognizer]'s `onDown`, `onStart`, `onUpdate` and `onEnd`.
-- During a semantic vertical drag, it calls [VerticalDragGestureRecognizer]'s `onDown`, `onStart`, `onUpdate` and `onEnd`, then [PanGestureRecognizer]'s `onDown`, `onStart`, `onUpdate` and `onEnd`.
+当 [semantics] 为 null 时，[RawGestureDetector] 会回退到一个默认委托，该委托会检查检测器是否拥有某些手势识别器，若存在则调用其回调：
+
+- 在语义点击（semantic tap）期间，调用 [TapGestureRecognizer] 的 `onTapDown`、`onTapUp` 和 `onTap`。
+- 在语义长按（semantic long press）期间，调用 [LongPressGestureRecognizer] 的 `onLongPressDown`、`onLongPressStart`、`onLongPress`、`onLongPressEnd` 和 `onLongPressUp`。
+- 在语义水平拖动（semantic horizontal drag）期间，先调用 [HorizontalDragGestureRecognizer] 的 `onDown`、`onStart`、`onUpdate` 和 `onEnd`，再调用 [PanGestureRecognizer] 的 `onDown`、`onStart`、`onUpdate` 和 `onEnd`。
+- 在语义垂直拖动（semantic vertical drag）期间，先调用 [VerticalDragGestureRecognizer] 的 `onDown`、`onStart`、`onUpdate` 和 `onEnd`，再调用 [PanGestureRecognizer] 的 `onDown`、`onStart`、`onUpdate` 和 `onEnd`。
 
 {@tool snippet}
-This custom gesture detector listens to force presses, while also allows the same callback to be triggered by semantic long presses.
+这个自定义手势检测器监听力度按压（force press），同时也允许语义长按触发相同的回调。
 
 ```dart
 class ForcePressGestureDetectorWithSemantics extends StatelessWidget {
@@ -135,5 +141,5 @@ class _LongPressSemanticsDelegate extends SemanticsGestureDelegate {
   }
 }
 ```
-{@end-tool}
 
+{@end-tool}

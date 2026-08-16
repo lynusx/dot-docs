@@ -8,5 +8,4 @@ typedef AppPrivateCommandCallback =
     void Function(String action, Map<String, dynamic> data)
 ```
 
-Signature for the callback that reports the app private command results.
-
+用于报告应用私有命令（app private command）结果的回调签名。

@@ -3,13 +3,13 @@ title: WidgetsLocalizations
 slug: WidgetsLocalizations-class
 ---
 
-Interface for localized resource values for the lowest levels of the Flutter framework.
+用于 Flutter 框架最底层的本地化资源值的接口。
 
-This class also maps locales to a specific [Directionality] using the [textDirection] property.
+此类还通过 [textDirection] 属性将 locale 映射为特定的 [Directionality]。
 
-See also:
+另请参阅：
 
-- [DefaultWidgetsLocalizations], which implements this interface and supports a variety of locales.
+- [DefaultWidgetsLocalizations]，它实现了此接口并支持多种 locale。
 
 ## 静态方法
 
@@ -19,11 +19,11 @@ See also:
 WidgetsLocalizations of(BuildContext context)
 ```
 
-The `WidgetsLocalizations` from the closest [Localizations] instance that encloses the given context.
+从包含给定 context 的最近的 [Localizations] 实例中获取 `WidgetsLocalizations`。
 
-This method is just a convenient shorthand for: `Localizations.of<WidgetsLocalizations>(context, WidgetsLocalizations)!`.
+此方法只是以下写法的一个便捷简写：`Localizations.of<WidgetsLocalizations>(context, WidgetsLocalizations)!`。
 
-References to the localized resources defined by this class are typically written in terms of this method. For example:
+对此类所定义的本地化资源的引用，通常都是以此方法为基础编写的。例如：
 
 ```dart
 textDirection: WidgetsLocalizations.of(context).textDirection,
@@ -32,70 +32,86 @@ textDirection: WidgetsLocalizations.of(context).textDirection,
 ## 实例属性
 
 ### copyButtonLabel
-no setter
-Label for "copy" edit buttons and menu items.
+
+无 setter
+"复制"编辑按钮和菜单项的标签。
 
 ### cutButtonLabel
-no setter
-Label for "cut" edit buttons and menu items.
+
+无 setter
+"剪切"编辑按钮和菜单项的标签。
 
 ### lookUpButtonLabel
-no setter
-Label for "look up" edit buttons and menu items.
+
+无 setter
+"查找"编辑按钮和菜单项的标签。
 
 ### noResultsFound
-no setter
-The semantics label used for [RawAutocomplete] when the options list goes from non-empty to empty.
+
+无 setter
+当选项列表从非空变为空时，[RawAutocomplete] 使用的语义标签。
 
 ### pasteButtonLabel
-no setter
-Label for "paste" edit buttons and menu items.
+
+无 setter
+"粘贴"编辑按钮和菜单项的标签。
 
 ### radioButtonUnselectedLabel
-no setter
-The accessibility hint for an unselected radio button.
+
+无 setter
+未选中单选按钮的无障碍提示。
 
 ### reorderItemDown
-no setter
-The semantics label used for [SliverReorderableList] to reorder an item in the list one space down the list.
+
+无 setter
+[SliverReorderableList] 用于将列表中某一项向下移动一格的语义标签。
 
 ### reorderItemLeft
-no setter
-The semantics label used for [SliverReorderableList] to reorder an item in the list one space left in the list.
+
+无 setter
+[SliverReorderableList] 用于将列表中某一项向左移动一格的语义标签。
 
 ### reorderItemRight
-no setter
-The semantics label used for [SliverReorderableList] to reorder an item in the list one space right in the list.
+
+无 setter
+[SliverReorderableList] 用于将列表中某一项向右移动一格的语义标签。
 
 ### reorderItemToEnd
-no setter
-The semantics label used for [SliverReorderableList] to reorder an item in the list to the end of the list.
+
+无 setter
+[SliverReorderableList] 用于将列表中某一项移动到列表末尾的语义标签。
 
 ### reorderItemToStart
-no setter
-The semantics label used for [SliverReorderableList] to reorder an item in the list to the start of the list.
+
+无 setter
+[SliverReorderableList] 用于将列表中某一项移动到列表开头的语义标签。
 
 ### reorderItemUp
-no setter
-The semantics label used for [SliverReorderableList] to reorder an item in the list one space up the list.
+
+无 setter
+[SliverReorderableList] 用于将列表中某一项向上移动一格的语义标签。
 
 ### searchResultsFound
-no setter
-The semantics label used for [RawAutocomplete] when the options list goes from empty to non-empty.
+
+无 setter
+当选项列表从空变为非空时，[RawAutocomplete] 使用的语义标签。
 
 ### searchWebButtonLabel
-no setter
-Label for "search web" edit buttons and menu items.
+
+无 setter
+"搜索网络"编辑按钮和菜单项的标签。
 
 ### selectAllButtonLabel
-no setter
-Label for "select all" edit buttons and menu items.
+
+无 setter
+"全选"编辑按钮和菜单项的标签。
 
 ### shareButtonLabel
-no setter
-Label for "share" edit buttons and menu items.
+
+无 setter
+"分享"编辑按钮和菜单项的标签。
 
 ### textDirection
-no setter
-The reading direction for text in this locale.
 
+无 setter
+此 locale 下文本的阅读方向。

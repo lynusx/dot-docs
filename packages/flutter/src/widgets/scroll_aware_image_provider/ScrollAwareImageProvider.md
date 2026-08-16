@@ -3,17 +3,17 @@ title: ScrollAwareImageProvider
 slug: ScrollAwareImageProvider-class
 ---
 
-An [ImageProvider] that makes use of [Scrollable.recommendDeferredLoadingForContext] to avoid loading images when rapidly scrolling.
+一个利用 [Scrollable.recommendDeferredLoadingForContext] 来避免在快速滚动时加载图片的 [ImageProvider]。
 
-This provider assumes that its wrapped [imageProvider] correctly uses the [ImageCache], and does not attempt to re-acquire or decode images in the cache.
+该提供者（provider）假定其内部包装的 [imageProvider] 正确使用了 [ImageCache]，因此不会尝试重新获取或解码缓存中已有的图片。
 
-Calling [resolve] on this provider will cause it to obtain the image key and then check the following:
+在该提供者上调用 [resolve] 会使其先获取图片的 key，然后依次检查以下情况：
 
-1. If the returned [ImageStream] has been completed, end. This can happen if the caller sets the completer on the stream. 2. If the [ImageCache] has a completer for the key for this image, ask the wrapped provider to resolve. This can happen if the image was precached, or another [ImageProvider] already resolved the same image. 3. If the [context] has been disposed, end. This can happen if the caller has been disposed and is no longer interested in resolving the image. 4. If the widget is scrolling with high velocity at this point in time, wait until the beginning of the next frame and go back to step 1. 5. Delegate loading the image to the wrapped provider and finish.
+1. 如果返回的 [ImageStream] 已完成，则结束。这种情况可能发生在调用方为该流设置了 completer 时。2. 如果 [ImageCache] 中已存在该图片 key 对应的 completer，则请求内部包装的提供者进行解析。这种情况可能发生在图片已被预缓存，或另一个 [ImageProvider] 已经解析过同一张图片时。3. 如果 [context] 已被释放，则结束。这种情况可能发生在调用方已被释放、不再关心该图片是否被解析时。4. 如果此时组件正在高速滚动，则等到下一帧开始时再回到第 1 步。5. 将图片加载工作委托给内部包装的提供者，并结束流程。
 
-If the cycle ends at steps 1 or 3, the [ImageStream] will never be marked as complete and listeners will not be notified.
+如果这个循环在第 1 步或第 3 步结束，[ImageStream] 将永远不会被标记为已完成，监听器也不会收到通知。
 
-The [Image] widget wraps its incoming providers with this provider to avoid overutilization of resources for images that would never appear on screen or only be visible for a very brief period.
+[Image] 组件会用该提供者包装其接收到的提供者，以避免为那些永远不会出现在屏幕上、或只会短暂可见的图片过度占用资源。
 
 ## 构造函数
 
@@ -26,19 +26,20 @@ const ScrollAwareImageProvider({
 })
 ```
 
-Creates a [ScrollAwareImageProvider].
+创建一个 [ScrollAwareImageProvider]。
 
-The [context] object is the [BuildContext] of the [State] using this provider. It is used to determine scrolling velocity during [resolve].
+[context] 对象是使用该提供者的 [State] 所对应的 [BuildContext]，用于在 [resolve] 期间判断滚动速度。
 
-The [imageProvider] is used to create a key and load the image. It must not be null, and is assumed to interact with the cache in the normal way that [ImageProvider.resolveStreamForKey] does.
+[imageProvider] 用于创建 key 并加载图片。它不能为空，并且假定它以 [ImageProvider.resolveStreamForKey] 通常的方式与缓存交互。
 
 ## 实例属性
 
 ### context
-The context that may or may not be enclosed by a [Scrollable].
 
-Once [DisposableBuildContext.dispose] is called on this context, the provider will stop trying to resolve the image if it has not already been resolved.
+可能被包裹在 [Scrollable] 内、也可能不是的上下文。
+
+一旦在该上下文上调用了 [DisposableBuildContext.dispose]，该提供者就会停止尝试解析尚未解析完成的图片。
 
 ### imageProvider
-The wrapped image provider to delegate [obtainKey] and [loadImage] to.
 
+被包装的图片提供者，[obtainKey] 和 [loadImage] 都会委托给它执行。

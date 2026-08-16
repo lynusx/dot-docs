@@ -3,13 +3,13 @@ title: CallbackAction
 slug: CallbackAction-class
 ---
 
-An [Action] that takes a callback in order to configure it without having to create an explicit [Action] subclass just to call a callback.
+一个接受回调进行配置的 [Action]，这样就不必仅仅为了调用某个回调而创建一个显式的 [Action] 子类。
 
-See also:
+另请参阅：
 
-- [Shortcuts], which is a widget that contains a key map, in which it looks up key combinations in order to invoke actions.
-- [Actions], which is a widget that defines a map of [Intent] to [Action] and allows redefining of actions for its descendants.
-- [ActionDispatcher], a class that takes an [Action] and invokes it using a [FocusNode] for context.
+- [Shortcuts]：一个包含按键映射表的组件，用于查找按键组合以调用相应的动作。
+- [Actions]：一个定义了 [Intent] 到 [Action] 映射关系的组件，允许为其后代重新定义动作。
+- [ActionDispatcher]：一个接收 [Action] 并使用 [FocusNode] 作为上下文来调用它的类。
 
 ## 构造函数
 
@@ -19,14 +19,14 @@ See also:
 CallbackAction({required OnInvokeCallback<T> onInvoke})
 ```
 
-A constructor for a [CallbackAction].
+[CallbackAction] 的构造函数。
 
-The given callback is used as the implementation of [invoke].
+给定的回调会被用作 [invoke] 的实现。
 
 ## 实例属性
 
 ### onInvoke
-The callback to be called when invoked.
 
-This is effectively the implementation of [invoke].
+被调用时要执行的回调。
 
+这实际上就是 [invoke] 的实现。

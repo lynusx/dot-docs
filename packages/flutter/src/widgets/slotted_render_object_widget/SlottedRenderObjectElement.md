@@ -3,7 +3,7 @@ title: SlottedRenderObjectElement
 slug: SlottedRenderObjectElement-class
 ---
 
-Element used by the [SlottedMultiChildRenderObjectWidget].
+[SlottedMultiChildRenderObjectWidget] 使用的 Element。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ Element used by the [SlottedMultiChildRenderObjectWidget].
 SlottedRenderObjectElement(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
-
+创建一个以给定组件作为其配置的 element。

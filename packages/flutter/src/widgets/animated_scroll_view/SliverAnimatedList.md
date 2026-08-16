@@ -3,22 +3,22 @@ title: SliverAnimatedList
 slug: SliverAnimatedList-class
 ---
 
-A [SliverList] that animates items when they are inserted or removed.
+在条目插入或移除时会对其进行动画处理的 [SliverList]。
 
-This widget's [SliverAnimatedListState] can be used to dynamically insert or remove items. To refer to the [SliverAnimatedListState] either provide a [GlobalKey] or use the static [SliverAnimatedList.of] method from a list item's input callback.
+该组件的 [SliverAnimatedListState] 可用于动态插入或移除条目。要获取 [SliverAnimatedListState]，可以提供一个 [GlobalKey]，也可以在列表条目的输入回调中使用静态方法 [SliverAnimatedList.of]。
 
 {@tool dartpad}
-This sample application uses a [SliverAnimatedList] to create an animated effect when items are removed or added to the list.
+本示例应用使用 [SliverAnimatedList]，在向列表中添加或移除条目时呈现动画效果。
 
 ** See code in examples/api/lib/widgets/animated_list/sliver_animated_list.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SliverList], which does not animate items when they are inserted or removed.
-- [AnimatedList], a non-sliver scrolling container that animates items when they are inserted or removed.
-- [SliverAnimatedGrid], a sliver which animates items when they are inserted into or removed from a grid.
-- [AnimatedGrid], a non-sliver scrolling container that animates items when they are inserted into or removed from a grid.
+- [SliverList]，在条目插入或移除时不会对其进行动画处理。
+- [AnimatedList]，一个非 sliver 的可滚动容器，在条目插入或移除时会对其进行动画处理。
+- [SliverAnimatedGrid]，在网格中插入或移除条目时会对其进行动画处理的 sliver。
+- [AnimatedGrid]，一个非 sliver 的可滚动容器，在网格中插入或移除条目时会对其进行动画处理。
 
 ## 构造函数
 
@@ -33,7 +33,7 @@ const SliverAnimatedList({
 })
 ```
 
-Creates a [SliverList] that animates items when they are inserted or removed.
+创建一个在条目插入或移除时会对其进行动画处理的 [SliverList]。
 
 ## 静态方法
 
@@ -43,19 +43,19 @@ Creates a [SliverList] that animates items when they are inserted or removed.
 SliverAnimatedListState? maybeOf(BuildContext context)
 ```
 
-The [SliverAnimatedListState] from the closest instance of this class that encloses the given context.
+包含给定 context 的、该类最近实例所对应的 [SliverAnimatedListState]。
 
-This method is typically used by [SliverAnimatedList] item widgets that insert or remove items in response to user input.
+该方法通常由 [SliverAnimatedList] 的条目组件用来响应用户输入而插入或移除条目。
 
-If no [SliverAnimatedList] surrounds the context given, then this function will return null.
+如果给定的 context 周围没有 [SliverAnimatedList]，此函数将返回 null。
 
-This method can be expensive (it walks the element tree).
+该方法可能开销较大（它会遍历 element 树）。
 
-This method does not create a dependency, and so will not cause rebuilding when the state changes.
+该方法不会创建依赖关系，因此当 state 发生变化时不会导致重建。
 
-See also:
+另请参阅：
 
-- [of], a similar function that will throw if no [SliverAnimatedList] ancestor is found.
+- [of]，功能类似的函数，但如果找不到 [SliverAnimatedList] 祖先会抛出异常。
 
 ### of
 
@@ -63,17 +63,16 @@ See also:
 SliverAnimatedListState of(BuildContext context)
 ```
 
-The [SliverAnimatedListState] from the closest instance of this class that encloses the given context.
+包含给定 context 的、该类最近实例所对应的 [SliverAnimatedListState]。
 
-This method is typically used by [SliverAnimatedList] item widgets that insert or remove items in response to user input.
+该方法通常由 [SliverAnimatedList] 的条目组件用来响应用户输入而插入或移除条目。
 
-If no [SliverAnimatedList] surrounds the context given, then this function will assert in debug mode and throw an exception in release mode.
+如果给定的 context 周围没有 [SliverAnimatedList]，此函数会在调试模式下触发断言，在发布模式下抛出异常。
 
-This method can be expensive (it walks the element tree).
+该方法可能开销较大（它会遍历 element 树）。
 
-This method does not create a dependency, and so will not cause rebuilding when the state changes.
+该方法不会创建依赖关系，因此当 state 发生变化时不会导致重建。
 
-See also:
+另请参阅：
 
-- [maybeOf], a similar function that will return null if no [SliverAnimatedList] ancestor is found.
-
+- [maybeOf]，功能类似的函数，但如果找不到 [SliverAnimatedList] 祖先会返回 null。

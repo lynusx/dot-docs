@@ -8,7 +8,6 @@ typedef RawMenuAnchorOpenRequestedCallback =
     void Function(Offset? position, VoidCallback showOverlay)
 ```
 
-Signature for the callback used by [RawMenuAnchor.onOpenRequested] to intercept requests to open a menu.
+[RawMenuAnchor.onOpenRequested] 所使用的回调签名，用于拦截打开菜单的请求。
 
-See [RawMenuAnchor.onOpenRequested] for more information.
-
+更多信息参见 [RawMenuAnchor.onOpenRequested]。

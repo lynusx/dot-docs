@@ -7,9 +7,8 @@ slug: GenerateAppTitle-typedef
 typedef GenerateAppTitle = String Function(BuildContext context)
 ```
 
-The signature of [WidgetsApp.onGenerateTitle].
+[WidgetsApp.onGenerateTitle] 的函数签名。
 
-Used to generate a value for the app's [Title.title], which the device uses to identify the app for the user. The `context` includes the [WidgetsApp]'s [Localizations] widget so that this method can be used to produce a localized title.
+用于生成应用的 [Title.title] 的值，设备会使用它向用户标识该应用。`context` 中包含 [WidgetsApp] 的 [Localizations] 组件，因此该方法可用于生成本地化的标题。
 
-This function must not return null.
-
+该函数不能返回 null。

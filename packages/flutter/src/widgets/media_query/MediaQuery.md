@@ -3,24 +3,24 @@ title: MediaQuery
 slug: MediaQuery-class
 ---
 
-Establishes a subtree in which media queries resolve to the given data.
+建立一个子树，在其中媒体查询会解析为给定的数据。
 
-For example, to learn the size of the current view (e.g., the [FlutterView] containing your app), you can use [MediaQuery.sizeOf]: `MediaQuery.sizeOf(context)`.
+例如，要获取当前视图的尺寸（例如，包含你的应用的 [FlutterView]），可以使用 [MediaQuery.sizeOf]：`MediaQuery.sizeOf(context)`。
 
-Querying the current media using specific methods (for example, [MediaQuery.sizeOf] or [MediaQuery.paddingOf]) will cause your widget to rebuild automatically whenever that specific property changes.
+使用特定的方法（例如 [MediaQuery.sizeOf] 或 [MediaQuery.paddingOf]）查询当前媒体数据，会使你的组件在该特定属性发生变化时自动重建。
 
 {@template flutter.widgets.media_query.MediaQuery.useSpecific}
-Querying using [MediaQuery.of] will cause your widget to rebuild automatically whenever _any_ field of the [MediaQueryData] changes (e.g., if the user rotates their device). Therefore, unless you are concerned with the entire [MediaQueryData] object changing, prefer using the specific methods (for example: [MediaQuery.sizeOf] and [MediaQuery.paddingOf]), as it will rebuild more efficiently.
+使用 [MediaQuery.of] 进行查询，会使你的组件在 [MediaQueryData] 的_任何_字段发生变化时（例如用户旋转设备时）都自动重建。因此，除非你关心的是整个 [MediaQueryData] 对象的变化，否则建议使用特定的方法（例如：[MediaQuery.sizeOf] 和 [MediaQuery.paddingOf]），因为这样重建效率更高。
 
-If no [MediaQuery] is in scope then [MediaQuery.of] and the "...Of" methods similar to [MediaQuery.sizeOf] will throw an exception. Alternatively, the "maybe-" variant methods (such as [MediaQuery.maybeOf] and [MediaQuery.maybeSizeOf]) can be used, which return null, instead of throwing, when no [MediaQuery] is in scope.
+如果作用域内没有 [MediaQuery]，那么 [MediaQuery.of] 以及类似 [MediaQuery.sizeOf] 的"...Of"方法都会抛出异常。作为替代，可以使用"maybe-"变体方法（例如 [MediaQuery.maybeOf] 和 [MediaQuery.maybeSizeOf]），当作用域内没有 [MediaQuery] 时，这些方法会返回 null，而不是抛出异常。
 {@endtemplate}
 
 {@youtube 560 315 https://www.youtube.com/watch?v=A3WrA4zAaPw}
 
-See also:
+另请参阅：
 
-- [WidgetsApp] and [MaterialApp], which introduce a [MediaQuery] and keep it up to date with the current screen metrics as they change.
-- [MediaQueryData], the data structure that represents the metrics.
+- [WidgetsApp] 和 [MaterialApp]，它们会引入一个 [MediaQuery]，并随着当前屏幕指标的变化保持其更新。
+- [MediaQueryData]，表示这些指标的数据结构。
 
 ## 构造函数
 
@@ -34,7 +34,7 @@ const MediaQuery({
 })
 ```
 
-Creates a widget that provides [MediaQueryData] to its descendants.
+创建一个向其后代组件提供 [MediaQueryData] 的组件。
 
 ### removePadding
 
@@ -50,20 +50,20 @@ MediaQuery.removePadding({
 })
 ```
 
-Creates a new [MediaQuery] that inherits from the ambient [MediaQuery] from the given context, but removes the specified padding.
+创建一个新的 [MediaQuery]，它继承自给定上下文中周围环境的 [MediaQuery]，但会移除指定的内边距。
 
-This should be inserted into the widget tree when the [MediaQuery] padding is consumed by a widget in such a way that the padding is no longer exposed to the widget's descendants or siblings.
+当组件树中某个组件消费了 [MediaQuery] 的内边距，导致该内边距不再暴露给该组件的后代或同级组件时，应插入这个组件。
 
-The [context] argument must have a [MediaQuery] in scope.
+[context] 参数所在的作用域内必须存在 [MediaQuery]。
 
-If all four of the `removeLeft`, `removeTop`, `removeRight`, and `removeBottom` arguments are false (the default), then the returned [MediaQuery] reuses the ambient [MediaQueryData] unmodified, which is not particularly useful.
+如果 `removeLeft`、`removeTop`、`removeRight` 和 `removeBottom` 这四个参数都为 false（默认值），那么返回的 [MediaQuery] 会原样复用周围环境的 [MediaQueryData]，这样做没有太大意义。
 
-See also:
+另请参阅：
 
-- [SafeArea], which both removes the padding from the [MediaQuery] and adds a [Padding] widget.
-- [MediaQueryData.padding], the affected property of the [MediaQueryData].
-- [MediaQuery.removeViewInsets], the same thing but for [MediaQueryData.viewInsets].
-- [MediaQuery.removeViewPadding], the same thing but for [MediaQueryData.viewPadding].
+- [SafeArea]，它既会从 [MediaQuery] 中移除内边距，也会添加一个 [Padding] 组件。
+- [MediaQueryData.padding]，[MediaQueryData] 中受影响的属性。
+- [MediaQuery.removeViewInsets]，作用相同，但针对的是 [MediaQueryData.viewInsets]。
+- [MediaQuery.removeViewPadding]，作用相同，但针对的是 [MediaQueryData.viewPadding]。
 
 ### removeViewInsets
 
@@ -79,19 +79,19 @@ MediaQuery.removeViewInsets({
 })
 ```
 
-Creates a new [MediaQuery] that inherits from the ambient [MediaQuery] from the given context, but removes the specified view insets.
+创建一个新的 [MediaQuery]，它继承自给定上下文中周围环境的 [MediaQuery]，但会移除指定的视图内边距（view insets）。
 
-This should be inserted into the widget tree when the [MediaQuery] view insets are consumed by a widget in such a way that the view insets are no longer exposed to the widget's descendants or siblings.
+当组件树中某个组件消费了 [MediaQuery] 的视图内边距，导致该视图内边距不再暴露给该组件的后代或同级组件时，应插入这个组件。
 
-The [context] argument must have a [MediaQuery] in scope.
+[context] 参数所在的作用域内必须存在 [MediaQuery]。
 
-If all four of the `removeLeft`, `removeTop`, `removeRight`, and `removeBottom` arguments are false (the default), then the returned [MediaQuery] reuses the ambient [MediaQueryData] unmodified, which is not particularly useful.
+如果 `removeLeft`、`removeTop`、`removeRight` 和 `removeBottom` 这四个参数都为 false（默认值），那么返回的 [MediaQuery] 会原样复用周围环境的 [MediaQueryData]，这样做没有太大意义。
 
-See also:
+另请参阅：
 
-- [MediaQueryData.viewInsets], the affected property of the [MediaQueryData].
-- [MediaQuery.removePadding], the same thing but for [MediaQueryData.padding].
-- [MediaQuery.removeViewPadding], the same thing but for [MediaQueryData.viewPadding].
+- [MediaQueryData.viewInsets]，[MediaQueryData] 中受影响的属性。
+- [MediaQuery.removePadding]，作用相同，但针对的是 [MediaQueryData.padding]。
+- [MediaQuery.removeViewPadding]，作用相同，但针对的是 [MediaQueryData.viewPadding]。
 
 ### removeViewPadding
 
@@ -107,19 +107,19 @@ MediaQuery.removeViewPadding({
 })
 ```
 
-Creates a new [MediaQuery] that inherits from the ambient [MediaQuery] from the given context, but removes the specified view padding.
+创建一个新的 [MediaQuery]，它继承自给定上下文中周围环境的 [MediaQuery]，但会移除指定的视图内边距（view padding）。
 
-This should be inserted into the widget tree when the [MediaQuery] view padding is consumed by a widget in such a way that the view padding is no longer exposed to the widget's descendants or siblings.
+当组件树中某个组件消费了 [MediaQuery] 的视图内边距，导致该视图内边距不再暴露给该组件的后代或同级组件时，应插入这个组件。
 
-The [context] argument must have a [MediaQuery] in scope.
+[context] 参数所在的作用域内必须存在 [MediaQuery]。
 
-If all four of the `removeLeft`, `removeTop`, `removeRight`, and `removeBottom` arguments are false (the default), then the returned [MediaQuery] reuses the ambient [MediaQueryData] unmodified, which is not particularly useful.
+如果 `removeLeft`、`removeTop`、`removeRight` 和 `removeBottom` 这四个参数都为 false（默认值），那么返回的 [MediaQuery] 会原样复用周围环境的 [MediaQueryData]，这样做没有太大意义。
 
-See also:
+另请参阅：
 
-- [MediaQueryData.viewPadding], the affected property of the [MediaQueryData].
-- [MediaQuery.removePadding], the same thing but for [MediaQueryData.padding].
-- [MediaQuery.removeViewInsets], the same thing but for [MediaQueryData.viewInsets].
+- [MediaQueryData.viewPadding]，[MediaQueryData] 中受影响的属性。
+- [MediaQuery.removePadding]，作用相同，但针对的是 [MediaQueryData.padding]。
+- [MediaQuery.removeViewInsets]，作用相同，但针对的是 [MediaQueryData.viewInsets]。
 
 ## 静态方法
 
@@ -129,9 +129,9 @@ See also:
 bool accessibleNavigationOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.accessibleNavigation] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.accessibleNavigation]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.accessibleNavigation] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.accessibleNavigation] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -141,9 +141,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool alwaysUse24HourFormatOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.alwaysUse24HourFormat] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.alwaysUse24HourFormat]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.alwaysUse24HourFormat] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.alwaysUse24HourFormat] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -160,15 +160,15 @@ Widget applyTextStyleOverrides({
 })
 ```
 
-Wraps the `child` in a [MediaQuery] with its [MediaQueryData.lineHeightScaleFactorOverride], [MediaQueryData.letterSpacingOverride], [MediaQueryData.wordSpacingOverride], [MediaQueryData.paragraphSpacingOverride] set to the specified values.
+将 `child` 包裹在一个 [MediaQuery] 中，并将其 [MediaQueryData.lineHeightScaleFactorOverride]、[MediaQueryData.letterSpacingOverride]、[MediaQueryData.wordSpacingOverride]、[MediaQueryData.paragraphSpacingOverride] 设置为指定的值。
 
-If a text style override argument is null (the default), then the corresponding override in the updated [MediaQueryData] is set to null.
+如果某个文本样式覆盖参数为 null（默认值），则更新后的 [MediaQueryData] 中对应的覆盖值会被设为 null。
 
-The returned widget must be inserted in a widget tree below an existing [MediaQuery] widget.
+返回的组件必须插入到已有 [MediaQuery] 组件之下的组件树中。
 
-See also:
+另请参阅：
 
-- [MediaQueryData.lineHeightScaleFactorOverride], [MediaQueryData.letterSpacingOverride], [MediaQueryData.wordSpacingOverride], [MediaQueryData.paragraphSpacingOverride], the affected properties of the [MediaQueryData].
+- [MediaQueryData.lineHeightScaleFactorOverride]、[MediaQueryData.letterSpacingOverride]、[MediaQueryData.wordSpacingOverride]、[MediaQueryData.paragraphSpacingOverride]，[MediaQueryData] 中受影响的属性。
 
 ### boldTextOf
 
@@ -176,9 +176,9 @@ See also:
 bool boldTextOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.boldText] accessibility setting for the nearest [MediaQuery] ancestor or false, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.boldText] 无障碍设置；如果不存在这样的祖先，则返回 false。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.boldText] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.boldText] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -188,9 +188,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double devicePixelRatioOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.devicePixelRatio] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.devicePixelRatio]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.devicePixelRatio] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.devicePixelRatio] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -200,9 +200,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool disableAnimationsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.disableAnimations] for the nearest [MediaQuery] ancestor or false, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.disableAnimations]；如果不存在这样的祖先，则返回 false。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.disableAnimations] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.disableAnimations] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -212,9 +212,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 BorderRadius? displayCornerRadiiOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.displayCornerRadii] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.displayCornerRadii]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.displayCornerRadii] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.displayCornerRadii] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -224,9 +224,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 List<ui.DisplayFeature> displayFeaturesOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.displayFeatures] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.displayFeatures]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.displayFeatures] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.displayFeatures] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -240,11 +240,11 @@ Widget fromView({
 })
 ```
 
-Wraps the [child] in a [MediaQuery] which is built using data from the provided [view].
+将 [child] 包裹在一个使用给定 [view] 的数据构建的 [MediaQuery] 中。
 
-The [MediaQuery] is constructed using the platform-specific data of the surrounding [MediaQuery] and the view-specific data of the provided [view]. If no surrounding [MediaQuery] exists, the platform-specific data is generated from the [PlatformDispatcher] associated with the provided [view]. Any information that's exposed via the [PlatformDispatcher] is considered platform-specific. Data exposed directly on the [FlutterView] (excluding its [FlutterView.platformDispatcher] property) is considered view-specific.
+这个 [MediaQuery] 是使用周围环境 [MediaQuery] 中与平台相关的数据，以及给定 [view] 中与视图相关的数据构造出来的。如果不存在周围环境的 [MediaQuery]，则会根据给定 [view] 关联的 [PlatformDispatcher] 生成与平台相关的数据。任何通过 [PlatformDispatcher] 暴露的信息都被视为与平台相关。直接暴露在 [FlutterView] 上的数据（不包括其 [FlutterView.platformDispatcher] 属性）被视为与视图相关。
 
-The injected [MediaQuery] automatically updates when any of the data used to construct it changes.
+当用于构造该 [MediaQuery] 的任何数据发生变化时，注入的 [MediaQuery] 会自动更新。
 
 ### fromWindow
 
@@ -252,11 +252,11 @@ The injected [MediaQuery] automatically updates when any of the data used to con
 Widget fromWindow({Key? key, required Widget child})
 ```
 
-Deprecated. Use [MediaQuery.fromView] instead.
+已弃用。请改用 [MediaQuery.fromView]。
 
-This constructor was operating on a single window assumption. In preparation for Flutter's upcoming multi-window support, it has been deprecated.
+这个构造函数是基于单一窗口的假设运作的。为了准备迎接 Flutter 即将推出的多窗口支持，它已被弃用。
 
-Replaced by [MediaQuery.fromView], which requires specifying the [FlutterView] the [MediaQuery] is constructed for. The [FlutterView] can, for example, be obtained from the context via [View.of] or from [PlatformDispatcher.views].
+由 [MediaQuery.fromView] 取代，后者要求指定构造该 [MediaQuery] 所用的 [FlutterView]。例如，可以通过 [View.of] 从上下文中获取 [FlutterView]，也可以从 [PlatformDispatcher.views] 获取。
 
 ### gestureSettingsOf
 
@@ -264,9 +264,9 @@ Replaced by [MediaQuery.fromView], which requires specifying the [FlutterView] t
 DeviceGestureSettings gestureSettingsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.gestureSettings] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.gestureSettings]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.gestureSettings] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.gestureSettings] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -276,9 +276,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double heightOf(BuildContext context)
 ```
 
-Returns height of [MediaQueryData.size] from the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.size] 的高度；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the height of [MediaQueryData.size] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.size] 属性的高度发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -288,9 +288,9 @@ Use of this method will cause the given [context] to rebuild any time that the h
 bool highContrastOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.highContrast] for the nearest [MediaQuery] ancestor or false, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.highContrast]；如果不存在这样的祖先，则返回 false。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.highContrast] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.highContrast] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -300,9 +300,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool invertColorsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.invertColors] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.invertColors]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.invertColors] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.invertColors] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -312,9 +312,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool? maybeAccessibleNavigationOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.accessibleNavigation] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.accessibleNavigation]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.accessibleNavigation] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.accessibleNavigation] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -324,9 +324,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool? maybeAlwaysUse24HourFormatOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.alwaysUse24HourFormat] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.alwaysUse24HourFormat]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.alwaysUse24HourFormat] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.alwaysUse24HourFormat] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -336,9 +336,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool? maybeBoldTextOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.boldText] accessibility setting for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.boldText] 无障碍设置；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.boldText] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.boldText] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -348,9 +348,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double? maybeDevicePixelRatioOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.devicePixelRatio] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.devicePixelRatio]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.devicePixelRatio] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.devicePixelRatio] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -360,9 +360,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool? maybeDisableAnimationsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.disableAnimations] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.disableAnimations]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.disableAnimations] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.disableAnimations] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -372,9 +372,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 BorderRadius? maybeDisplayCornerRadiiOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.displayCornerRadii] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.displayCornerRadii]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.displayCornerRadii] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.displayCornerRadii] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -386,9 +386,9 @@ List<ui.DisplayFeature>? maybeDisplayFeaturesOf(
 )
 ```
 
-Returns [MediaQueryData.displayFeatures] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.displayFeatures]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.displayFeatures] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.displayFeatures] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -398,9 +398,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 DeviceGestureSettings? maybeGestureSettingsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.gestureSettings] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.gestureSettings]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.gestureSettings] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.gestureSettings] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -410,9 +410,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double? maybeHeightOf(BuildContext context)
 ```
 
-Returns height of [MediaQueryData.size] from the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.size] 的高度；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the height of [MediaQueryData.size] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.size] 属性的高度发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -422,9 +422,9 @@ Use of this method will cause the given [context] to rebuild any time that the h
 bool? maybeHighContrastOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.highContrast] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.highContrast]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.highContrast] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.highContrast] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -434,9 +434,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool? maybeInvertColorsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.invertColors] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.invertColors]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.invertColors] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.invertColors] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -446,9 +446,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double? maybeLetterSpacingOverrideOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.letterSpacingOverride] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists or if the platform has not specified an override.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.letterSpacingOverride]；如果不存在这样的祖先，或平台未指定覆盖值，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.letterSpacingOverride] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.letterSpacingOverride] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -458,9 +458,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double? maybeLineHeightScaleFactorOverrideOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.lineHeightScaleFactorOverride] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists or if the platform has not specified an override.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.lineHeightScaleFactorOverride]；如果不存在这样的祖先，或平台未指定覆盖值，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.lineHeightScaleFactorOverride] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.lineHeightScaleFactorOverride] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -470,9 +470,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 NavigationMode? maybeNavigationModeOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.navigationMode] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.navigationMode]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.navigationMode] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.navigationMode] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -482,17 +482,17 @@ Use of this method will cause the given [context] to rebuild any time that the [
 MediaQueryData? maybeOf(BuildContext context)
 ```
 
-The data from the closest instance of this class that encloses the given context, if any.
+来自最靠近给定上下文的该类实例的数据（如果存在）。
 
-Use this function if you want to allow situations where no [MediaQuery] is in scope. Prefer using [MediaQuery.of] in situations where a media query is always expected to exist.
+如果你希望允许作用域内没有 [MediaQuery] 的情况，请使用此函数。在通常预期媒体查询一定存在的场景下，建议使用 [MediaQuery.of]。
 
-If there is no [MediaQuery] in scope, then this function will return null.
+如果作用域内没有 [MediaQuery]，此函数将返回 null。
 
-You can use this function to query the entire set of data held in the current [MediaQueryData] object. When any of that information changes, your widget will be scheduled to be rebuilt, keeping your widget up-to-date.
+你可以使用此函数查询当前 [MediaQueryData] 对象中保存的整套数据。当其中任何信息发生变化时，你的组件都会被安排重建，从而保持组件是最新的。
 
-Since it is typical that the widget only requires a subset of properties of the [MediaQueryData] object, prefer using the more specific methods (for example: [MediaQuery.maybeSizeOf] and [MediaQuery.maybePaddingOf]), as those methods will not cause a widget to rebuild when unrelated properties are updated.
+由于组件通常只需要 [MediaQueryData] 对象属性中的一个子集，建议使用更具体的方法（例如：[MediaQuery.maybeSizeOf] 和 [MediaQuery.maybePaddingOf]），因为这些方法不会在无关属性更新时导致组件重建。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 MediaQueryData? mediaQuery = MediaQuery.maybeOf(context);
@@ -501,10 +501,10 @@ if (mediaQuery == null) {
 }
 ```
 
-See also:
+另请参阅：
 
-- [of], which will throw if it doesn't find a [MediaQuery] ancestor, instead of returning null.
-- [maybeSizeOf] and other specific methods for retrieving and depending on changes of a specific value.
+- [of]，如果找不到 [MediaQuery] 祖先，它会抛出异常，而不是返回 null。
+- [maybeSizeOf] 以及其他用于获取特定值并依赖其变化的特定方法。
 
 ### maybeOnOffSwitchLabelsOf
 
@@ -512,9 +512,9 @@ See also:
 bool? maybeOnOffSwitchLabelsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.onOffSwitchLabels] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.onOffSwitchLabels]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.onOffSwitchLabels] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.onOffSwitchLabels] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -524,9 +524,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 Orientation? maybeOrientationOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.orientation] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.orientation]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.orientation] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.orientation] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -536,9 +536,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 EdgeInsets? maybePaddingOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.padding] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.padding]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.padding] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.padding] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -548,9 +548,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double? maybeParagraphSpacingOverrideOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.paragraphSpacingOverride] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists or if the platform has not specified an override.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.paragraphSpacingOverride]；如果不存在这样的祖先，或平台未指定覆盖值，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.paragraphSpacingOverride] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.paragraphSpacingOverride] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -560,9 +560,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 Brightness? maybePlatformBrightnessOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.platformBrightness] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.platformBrightness]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.platformBrightness] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.platformBrightness] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -572,12 +572,12 @@ Use of this method will cause the given [context] to rebuild any time that the [
 Size? maybeSizeOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.size] from the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.size]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.size] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.size] 属性发生变化时重建。
 
 {@template flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
-Prefer using this function over getting the attribute directly from the [MediaQueryData] returned from [maybeOf], because using this function will only rebuild the `context` when this specific attribute changes, not when _any_ attribute changes.
+建议使用此函数，而不是直接从 [maybeOf] 返回的 [MediaQueryData] 中获取该属性，因为使用此函数只会在这个特定属性发生变化时才重建 `context`，而不是在_任何_属性发生变化时都重建。
 {@endtemplate}
 
 ### maybeSupportsAnnounceOf
@@ -586,9 +586,9 @@ Prefer using this function over getting the attribute directly from the [MediaQu
 bool? maybeSupportsAnnounceOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.supportsAnnounce] accessibility setting for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.supportsAnnounce] 无障碍设置；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.supportsAnnounce] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.supportsAnnounce] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -598,9 +598,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool? maybeSupportsShowingSystemContextMenu(BuildContext context)
 ```
 
-Returns [MediaQueryData.supportsShowingSystemContextMenu] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.supportsShowingSystemContextMenu]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.supportsShowingSystemContextMenu] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.supportsShowingSystemContextMenu] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -610,9 +610,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 EdgeInsets? maybeSystemGestureInsetsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.systemGestureInsets] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.systemGestureInsets]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.systemGestureInsets] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.systemGestureInsets] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -622,11 +622,11 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double? maybeTextScaleFactorOf(BuildContext context)
 ```
 
-Deprecated. Will be removed in a future version of Flutter. Use [maybeTextScalerOf] instead.
+已弃用。将在未来的 Flutter 版本中移除。请改用 [maybeTextScalerOf]。
 
-Returns [MediaQueryData.textScaleFactor] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.textScaleFactor]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.textScaleFactor] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.textScaleFactor] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -636,9 +636,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 TextScaler? maybeTextScalerOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.textScaler] for the nearest [MediaQuery] ancestor or null if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.textScaler]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.textScaler] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.textScaler] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -648,9 +648,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 EdgeInsets? maybeViewInsetsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.viewInsets] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.viewInsets]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.viewInsets] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.viewInsets] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -660,9 +660,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 EdgeInsets? maybeViewPaddingOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.viewPadding] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.viewPadding]；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.viewPadding] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.viewPadding] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -672,9 +672,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double? maybeWidthOf(BuildContext context)
 ```
 
-Returns width of [MediaQueryData.size] from the nearest [MediaQuery] ancestor or null, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.size] 的宽度；如果不存在这样的祖先，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the width of [MediaQueryData.size] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.size] 属性的宽度发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -684,9 +684,9 @@ Use of this method will cause the given [context] to rebuild any time that the w
 double? maybeWordSpacingOverrideOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.wordSpacingOverride] for the nearest [MediaQuery] ancestor or null, if no such ancestor exists or if the platform has not specified an override.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.wordSpacingOverride]；如果不存在这样的祖先，或平台未指定覆盖值，则返回 null。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.wordSpacingOverride] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.wordSpacingOverride] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseMaybeOf}
 
@@ -696,9 +696,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 NavigationMode navigationModeOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.navigationMode] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.navigationMode]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.navigationMode] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.navigationMode] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -708,24 +708,24 @@ Use of this method will cause the given [context] to rebuild any time that the [
 MediaQueryData of(BuildContext context)
 ```
 
-The data from the closest instance of this class that encloses the given context.
+来自最靠近给定上下文的该类实例的数据。
 
-You can use this function to query the entire set of data held in the current [MediaQueryData] object. When any of that information changes, your widget will be scheduled to be rebuilt, keeping your widget up-to-date.
+你可以使用此函数查询当前 [MediaQueryData] 对象中保存的整套数据。当其中任何信息发生变化时，你的组件都会被安排重建，从而保持组件是最新的。
 
-Since it is typical that the widget only requires a subset of properties of the [MediaQueryData] object, prefer using the more specific methods (for example: [MediaQuery.sizeOf] and [MediaQuery.paddingOf]), as those methods will not cause a widget to rebuild when unrelated properties are updated.
+由于组件通常只需要 [MediaQueryData] 对象属性中的一个子集，建议使用更具体的方法（例如：[MediaQuery.sizeOf] 和 [MediaQuery.paddingOf]），因为这些方法不会在无关属性更新时导致组件重建。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 MediaQueryData media = MediaQuery.of(context);
 ```
 
-If there is no [MediaQuery] in scope, this method will throw a [TypeError] exception in release builds, and throw a descriptive [FlutterError] in debug builds.
+如果作用域内没有 [MediaQuery]，此方法在发布版本中会抛出 [TypeError] 异常，在调试版本中会抛出一个描述性的 [FlutterError]。
 
-See also:
+另请参阅：
 
-- [maybeOf], which doesn't throw or assert if it doesn't find a [MediaQuery] ancestor. It returns null instead.
-- [sizeOf] and other specific methods for retrieving and depending on changes of a specific value.
+- [maybeOf]，如果找不到 [MediaQuery] 祖先，它不会抛出异常或触发断言，而是返回 null。
+- [sizeOf] 以及其他用于获取特定值并依赖其变化的特定方法。
 
 ### onOffSwitchLabelsOf
 
@@ -733,9 +733,9 @@ See also:
 bool onOffSwitchLabelsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.onOffSwitchLabels] for the nearest [MediaQuery] ancestor or false, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.onOffSwitchLabels]；如果不存在这样的祖先，则返回 false。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.onOffSwitchLabels] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.onOffSwitchLabels] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -745,9 +745,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 Orientation orientationOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.orientation] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.orientation]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.orientation] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.orientation] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -757,9 +757,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 EdgeInsets paddingOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.padding] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.padding]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.padding] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.padding] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -769,9 +769,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 Brightness platformBrightnessOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.platformBrightness] for the nearest [MediaQuery] ancestor or [Brightness.light], if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.platformBrightness]；如果不存在这样的祖先，则返回 [Brightness.light]。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.platformBrightness] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.platformBrightness] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -781,12 +781,12 @@ Use of this method will cause the given [context] to rebuild any time that the [
 Size sizeOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.size] from the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.size]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.size] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.size] 属性发生变化时重建。
 
 {@template flutter.widgets.media_query.MediaQuery.dontUseOf}
-Prefer using this function over getting the attribute directly from the [MediaQueryData] returned from [of], because using this function will only rebuild the `context` when this specific attribute changes, not when _any_ attribute changes.
+建议使用此函数，而不是直接从 [of] 返回的 [MediaQueryData] 中获取该属性，因为使用此函数只会在这个特定属性发生变化时才重建 `context`，而不是在_任何_属性发生变化时都重建。
 {@endtemplate}
 
 ### supportsAnnounceOf
@@ -795,9 +795,9 @@ Prefer using this function over getting the attribute directly from the [MediaQu
 bool supportsAnnounceOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.supportsAnnounce] accessibility setting for the nearest [MediaQuery] ancestor or false, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.supportsAnnounce] 无障碍设置；如果不存在这样的祖先，则返回 false。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.supportsAnnounce] property of the ancestor [MediaQuery] changes. This is especially important for supportsAnnounce because supportsAnnounce has a low frequency change rate. The performance difference between rebuilding for all media query data changes and only rebuilding for supportsAnnounce is a dramatic difference.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.supportsAnnounce] 属性发生变化时重建。这对 supportsAnnounce 来说尤其重要，因为 supportsAnnounce 的变化频率很低。在所有媒体查询数据变化时都重建，与只在 supportsAnnounce 变化时重建，两者之间的性能差异非常显著。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -807,9 +807,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 bool supportsShowingSystemContextMenu(BuildContext context)
 ```
 
-Returns [MediaQueryData.supportsShowingSystemContextMenu] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.supportsShowingSystemContextMenu]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.supportsShowingSystemContextMenu] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.supportsShowingSystemContextMenu] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -819,9 +819,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 EdgeInsets systemGestureInsetsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.systemGestureInsets] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.systemGestureInsets]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.systemGestureInsets] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.systemGestureInsets] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -831,11 +831,11 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double textScaleFactorOf(BuildContext context)
 ```
 
-Deprecated. Will be removed in a future version of Flutter. Use [maybeTextScalerOf] instead.
+已弃用。将在未来的 Flutter 版本中移除。请改用 [maybeTextScalerOf]。
 
-Returns [MediaQueryData.textScaleFactor] for the nearest [MediaQuery] ancestor or 1.0, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.textScaleFactor]；如果不存在这样的祖先，则返回 1.0。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.textScaleFactor] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.textScaleFactor] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -845,9 +845,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 TextScaler textScalerOf(BuildContext context)
 ```
 
-Returns the [MediaQueryData.textScaler] for the nearest [MediaQuery] ancestor or [TextScaler.noScaling] if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.textScaler]；如果不存在这样的祖先，则返回 [TextScaler.noScaling]。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.textScaler] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.textScaler] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -857,9 +857,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 EdgeInsets viewInsetsOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.viewInsets] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.viewInsets]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.viewInsets] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.viewInsets] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -869,9 +869,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 EdgeInsets viewPaddingOf(BuildContext context)
 ```
 
-Returns [MediaQueryData.viewPadding] for the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.viewPadding]；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the [MediaQueryData.viewPadding] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.viewPadding] 属性发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -881,9 +881,9 @@ Use of this method will cause the given [context] to rebuild any time that the [
 double widthOf(BuildContext context)
 ```
 
-Returns width of [MediaQueryData.size] from the nearest [MediaQuery] ancestor or throws an exception, if no such ancestor exists.
+返回最近的 [MediaQuery] 祖先的 [MediaQueryData.size] 的宽度；如果不存在这样的祖先，则抛出异常。
 
-Use of this method will cause the given [context] to rebuild any time that the width of [MediaQueryData.size] property of the ancestor [MediaQuery] changes.
+使用此方法会使给定的 [context] 在祖先 [MediaQuery] 的 [MediaQueryData.size] 属性的宽度发生变化时重建。
 
 {@macro flutter.widgets.media_query.MediaQuery.dontUseOf}
 
@@ -898,11 +898,11 @@ Widget withClampedTextScaling({
 })
 ```
 
-Wraps the `child` in a [MediaQuery] and applies [TextScaler.clamp] on the current [MediaQueryData.textScaler].
+将 `child` 包裹在一个 [MediaQuery] 中，并对当前的 [MediaQueryData.textScaler] 应用 [TextScaler.clamp]。
 
-The returned widget must be inserted in a widget tree below an existing [MediaQuery] widget.
+返回的组件必须插入到已有 [MediaQuery] 组件之下的组件树中。
 
-This is a convenience function to restrict the range of the scaled text size to `[minScaleFactor * fontSize, maxScaleFactor * fontSize]` (to prevent excessive text scaling that would break the UI, for example). When `minScaleFactor` equals `maxScaleFactor`, the scaler becomes `TextScaler.linear(minScaleFactor)`.
+这是一个便捷函数，用于将缩放后的文本大小限制在 `[minScaleFactor * fontSize, maxScaleFactor * fontSize]` 范围内（例如，用于防止过度的文本缩放破坏 UI）。当 `minScaleFactor` 等于 `maxScaleFactor` 时，scaler 会变为 `TextScaler.linear(minScaleFactor)`。
 
 ### withNoTextScaling
 
@@ -910,16 +910,16 @@ This is a convenience function to restrict the range of the scaled text size to 
 Widget withNoTextScaling({Key? key, required Widget child})
 ```
 
-Wraps the `child` in a [MediaQuery] with its [MediaQueryData.textScaler] set to [TextScaler.noScaling].
+将 `child` 包裹在一个 [MediaQuery] 中，并将其 [MediaQueryData.textScaler] 设置为 [TextScaler.noScaling]。
 
-The returned widget must be inserted in a widget tree below an existing [MediaQuery] widget.
+返回的组件必须插入到已有 [MediaQuery] 组件之下的组件树中。
 
-This can be used to prevent, for example, icon fonts from scaling as the user adjusts the platform's text scaling value.
+这可以用于防止例如图标字体随用户调整平台文本缩放值而缩放。
 
 ## 实例属性
 
 ### data
-Contains information about the current media.
 
-For example, the [MediaQueryData.size] property contains the width and height of the current window.
+包含关于当前媒体的信息。
 
+例如，[MediaQueryData.size] 属性包含当前窗口的宽度和高度。

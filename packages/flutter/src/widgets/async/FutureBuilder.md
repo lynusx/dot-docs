@@ -3,47 +3,47 @@ title: FutureBuilder
 slug: FutureBuilder-class
 ---
 
-A widget that builds itself based on the latest snapshot of interaction with a [Future].
+根据与某个 [Future] 交互的最新快照来构建自身的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=zEdw_1B7JHY}
 
-## Managing the future
+## 管理 future
 
-The [future] must have been obtained earlier, e.g. during [State.initState], [State.didUpdateWidget], or [State.didChangeDependencies]. It must not be created during the [State.build] or [StatelessWidget.build] method call when constructing the [FutureBuilder]. If the [future] is created at the same time as the [FutureBuilder], then every time the [FutureBuilder]'s parent is rebuilt, the asynchronous task will be restarted.
+[future] 必须在此前的某个时刻获取，例如在 [State.initState]、[State.didUpdateWidget] 或 [State.didChangeDependencies] 期间。在构造 [FutureBuilder] 时，不得在 [State.build] 或 [StatelessWidget.build] 方法调用期间创建它。如果 [future] 与 [FutureBuilder] 同时创建，那么每次 [FutureBuilder] 的父级重建时，该异步任务都会被重新启动。
 
-A general guideline is to assume that every `build` method could get called every frame, and to treat omitted calls as an optimization.
+一般准则是：假设每个 `build` 方法都可能在每一帧被调用，并把被省略的调用视为一种优化。
 
-## Timing
+## 时序
 
-Widget rebuilding is scheduled by the completion of the future, using [State.setState], but is otherwise decoupled from the timing of the future. The [builder] callback is called at the discretion of the Flutter pipeline, and will thus receive a timing-dependent sub-sequence of the snapshots that represent the interaction with the future.
+组件重建由 future 的完成情况触发（通过 [State.setState] 调度），但在其他方面与 future 的时序是解耦的。[builder] 回调何时被调用由 Flutter 管线决定，因此它收到的快照序列只是与该 future 交互过程中、依赖具体时序的一个子序列。
 
-A side-effect of this is that providing a new but already-completed future to a [FutureBuilder] will result in a single frame in the [ConnectionState.waiting] state. This is because there is no way to synchronously determine that a [Future] has already completed.
+这样做的一个副作用是：向 [FutureBuilder] 提供一个新的、但已经完成的 future，仍会导致出现一帧处于 [ConnectionState.waiting] 状态。这是因为没有办法同步地判断某个 [Future] 是否已经完成。
 
-## Builder contract
+## Builder 约定
 
-For a future that completes successfully with data, assuming [initialData] is null, the [builder] will be called with either both or only the latter of the following snapshots:
+对于一个最终成功完成并带有数据的 future，假设 [initialData] 为 null，[builder] 会被调用并收到以下快照中的两者，或仅收到后者：
 
 - `AsyncSnapshot<String>.withData(ConnectionState.waiting, null)`
 - `AsyncSnapshot<String>.withData(ConnectionState.done, 'some data')`
 
-If that same future instead completed with an error, the [builder] would be called with either both or only the latter of:
+如果同一个 future 改为以错误结束，[builder] 则会被调用并收到以下两者，或仅收到后者：
 
 - `AsyncSnapshot<String>.withData(ConnectionState.waiting, null)`
 - `AsyncSnapshot<String>.withError(ConnectionState.done, 'some error', someStackTrace)`
 
-The initial snapshot data can be controlled by specifying [initialData]. You would use this facility to ensure that if the [builder] is invoked before the future completes, the snapshot carries data of your choice rather than the default null value.
+可以通过指定 [initialData] 来控制初始快照的数据。借助这一机制，可以确保若 [builder] 在 future 完成之前被调用，快照携带的是你选择的数据，而不是默认的 null 值。
 
-The data and error fields of the snapshot change only as the connection state field transitions from `waiting` to `done`, and they will be retained when changing the [FutureBuilder] configuration to another future. If the old future has already completed successfully with data as above, changing configuration to a new future results in snapshot pairs of the form:
+快照的 data 和 error 字段只会在连接状态字段从 `waiting` 过渡到 `done` 时改变；当把 [FutureBuilder] 的配置改为另一个 future 时，这些字段会被保留下来。如果旧的 future 已经如上所述成功完成并带有数据，那么将配置改为新的 future 会得到如下形式的快照对：
 
 - `AsyncSnapshot<String>.withData(ConnectionState.none, 'data of first future')`
 - `AsyncSnapshot<String>.withData(ConnectionState.waiting, 'data of second future')`
 
-In general, the latter will be produced only when the new future is non-null, and the former only when the old future is non-null.
+一般来说，只有当新 future 非 null 时才会产生后者，只有当旧 future 非 null 时才会产生前者。
 
-A [FutureBuilder] behaves identically to a [StreamBuilder] configured with `future?.asStream()`, except that snapshots with `ConnectionState.active` may appear for the latter, depending on how the stream is implemented.
+[FutureBuilder] 的行为与配置了 `future?.asStream()` 的 [StreamBuilder] 完全相同，只是后者可能会出现 `ConnectionState.active` 状态的快照，这取决于该 stream 的具体实现。
 
 {@tool dartpad}
-This sample shows a [FutureBuilder] that displays a loading spinner while it loads data. It displays a success icon and text if the [Future] completes with a result, or an error icon and text if the [Future] completes with an error. Assume the `_calculation` field is set by pressing a button elsewhere in the UI.
+本示例展示一个 [FutureBuilder]，在加载数据时显示一个加载中的转圈动画。如果 [Future] 以结果完成，会显示成功图标及文本；如果 [Future] 以错误结束，则显示错误图标及文本。假设 `_calculation` 字段是通过 UI 中其他位置的按钮点击来设置的。
 
 ** See code in examples/api/lib/widgets/async/future_builder.0.dart **
 {@end-tool}
@@ -61,39 +61,42 @@ const FutureBuilder({
 })
 ```
 
-Creates a widget that builds itself based on the latest snapshot of interaction with a [Future].
+创建一个根据与某个 [Future] 交互的最新快照来构建自身的组件。
 
 ## 静态属性
 
 ### debugRethrowError
-Whether the latest error received by the asynchronous computation should be rethrown or swallowed. This property is useful for debugging purposes.
 
-When set to true, will rethrow the latest error only in debug mode.
+异步计算收到的最新错误应被重新抛出还是被吞掉。该属性用于调试目的。
 
-Defaults to `false`, resulting in swallowing of errors.
+设为 true 时，仅在调试模式下会重新抛出最新的错误。
+
+默认值为 `false`，即吞掉错误。
 
 ## 实例属性
 
 ### builder
-The build strategy currently used by this builder.
 
-The builder is provided with an [AsyncSnapshot] object whose [AsyncSnapshot.connectionState] property will be one of the following values:
+该 builder 当前使用的构建策略。
 
-- [ConnectionState.none]: [future] is null. The [AsyncSnapshot.data] will be set to [initialData], unless a future has previously completed, in which case the previous result persists.
+该 builder 会收到一个 [AsyncSnapshot] 对象，其 [AsyncSnapshot.connectionState] 属性会是以下值之一：
 
-- [ConnectionState.waiting]: [future] is not null, but has not yet completed. The [AsyncSnapshot.data] will be set to [initialData], unless a future has previously completed, in which case the previous result persists.
+- [ConnectionState.none]：[future] 为 null。[AsyncSnapshot.data] 会被设为 [initialData]，除非此前已有某个 future 完成过，此时会保留之前的结果。
 
-- [ConnectionState.done]: [future] is not null, and has completed. If the future completed successfully, the [AsyncSnapshot.data] will be set to the value to which the future completed. If it completed with an error, [AsyncSnapshot.hasError] will be true and [AsyncSnapshot.error] will be set to the error object.
+- [ConnectionState.waiting]：[future] 非 null，但尚未完成。[AsyncSnapshot.data] 会被设为 [initialData]，除非此前已有某个 future 完成过，此时会保留之前的结果。
 
-This builder must only return a widget and should not have any side effects as it may be called multiple times.
+- [ConnectionState.done]：[future] 非 null，且已完成。如果该 future 成功完成，[AsyncSnapshot.data] 会被设为其完成时得到的值；如果它以错误结束，[AsyncSnapshot.hasError] 将为 true，且 [AsyncSnapshot.error] 会被设为该错误对象。
+
+该 builder 必须只返回一个组件，且不应有任何副作用，因为它可能会被多次调用。
 
 ### future
-The asynchronous computation to which this builder is currently connected, possibly null.
 
-If no future has yet completed, including in the case where [future] is null, the data provided to the [builder] will be set to [initialData].
+该 builder 当前所连接的异步计算，可能为 null。
+
+如果尚无任何 future 完成过（包括 [future] 为 null 的情形），提供给 [builder] 的数据会被设为 [initialData]。
 
 ### initialData
-The data that will be used to create the snapshots provided until a non-null [future] has completed.
 
-If the future completes with an error, the data in the [AsyncSnapshot] provided to the [builder] will become null, regardless of [initialData]. (The error itself will be available in [AsyncSnapshot.error], and [AsyncSnapshot.hasError] will be true.)
+在某个非 null 的 [future] 完成之前，用于创建所提供快照的数据。
 
+如果该 future 以错误结束，无论 [initialData] 为何值，提供给 [builder] 的 [AsyncSnapshot] 中的数据都会变为 null。（错误本身可以在 [AsyncSnapshot.error] 中获取，且 [AsyncSnapshot.hasError] 将为 true。）

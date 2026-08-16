@@ -3,11 +3,11 @@ title: SelectionListener
 slug: SelectionListener-class
 ---
 
-A [SelectionContainer] that allows the user to access the [SelectionDetails] and listen to selection changes for the child subtree it wraps under a [SelectionArea] or [SelectableRegion].
+一个 [SelectionContainer]，允许用户获取其在 [SelectionArea] 或 [SelectableRegion] 下所包裹子树的 [SelectionDetails]，并监听选区变化。
 
-The selection updates are provided through the [selectionNotifier], to listen to these updates attach a listener through [SelectionListenerNotifier.addListener].
+选区更新通过 [selectionNotifier] 提供，可通过 [SelectionListenerNotifier.addListener] 附加监听器来监听这些更新。
 
-This widget does not listen to selection changes of nested [SelectionArea]s or [SelectableRegion]s in its subtree because those widgets are self-contained and do not bubble up their selection. To listen to selection changes of a [SelectionArea] or [SelectableRegion] under this [SelectionListener], add an additional [SelectionListener] under each one.
+此组件不会监听其子树中嵌套的 [SelectionArea] 或 [SelectableRegion] 的选区变化，因为这些组件是自包含的，不会向上冒泡其选区状态。要监听此 [SelectionListener] 下某个 [SelectionArea] 或 [SelectableRegion] 的选区变化，需要在每一个下面额外添加一个 [SelectionListener]。
 
 {@tool dartpad}
 This example shows how to use [SelectionListener] to access the [SelectionDetails] under a [SelectionArea] or [SelectableRegion].
@@ -21,9 +21,9 @@ This example shows how to color the active selection red under a [SelectionArea]
 ** See code in examples/api/lib/material/selection_area/selection_area.2.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SelectableRegion], which provides an overview of the selection system.
+- [SelectableRegion]，它提供了选择系统的概述。
 
 ## 构造函数
 
@@ -37,15 +37,16 @@ const SelectionListener({
 })
 ```
 
-Create a new [SelectionListener] widget.
+创建一个新的 [SelectionListener] 组件。
 
 ## 实例属性
 
 ### child
-The child widget this selection listener applies to.
+
+此选区监听器所应用的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### selectionNotifier
-Notifies listeners when the selection has changed.
 
+当选区发生变化时通知监听器。

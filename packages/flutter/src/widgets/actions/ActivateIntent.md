@@ -3,14 +3,14 @@ title: ActivateIntent
 slug: ActivateIntent-class
 ---
 
-An [Intent] that activates the currently focused control.
+一个用于激活当前获得焦点的控件的 [Intent]。
 
-This intent is bound by default to the [LogicalKeyboardKey.space] key on all platforms, and also to the [LogicalKeyboardKey.enter] key on all platforms except the web, where ENTER doesn't toggle selection. On the web, ENTER is bound to [ButtonActivateIntent] instead.
+此意图在所有平台上默认绑定到 [LogicalKeyboardKey.space] 键；除 Web 平台外，也绑定到 [LogicalKeyboardKey.enter] 键——在 Web 上，ENTER 键不会切换选中状态。在 Web 上，ENTER 键改为绑定到 [ButtonActivateIntent]。
 
-See also:
+另请参阅：
 
-- [WidgetsApp.defaultShortcuts], which contains the default shortcuts used in apps.
-- [WidgetsApp.shortcuts], which defines the shortcuts to use in an application (and defaults to [WidgetsApp.defaultShortcuts]).
+- [WidgetsApp.defaultShortcuts]：包含应用中使用的默认快捷键。
+- [WidgetsApp.shortcuts]：定义应用中使用的快捷键（默认值为 [WidgetsApp.defaultShortcuts]）。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ See also:
 const ActivateIntent()
 ```
 
-Creates an intent that activates the currently focused control.
-
+创建一个用于激活当前获得焦点的控件的意图。

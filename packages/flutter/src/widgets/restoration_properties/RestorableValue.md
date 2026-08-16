@@ -3,22 +3,22 @@ title: RestorableValue
 slug: RestorableValue-class
 ---
 
-A [RestorableProperty] that makes the wrapped value accessible to the owning [State] object via the [value] getter and setter.
+一个 [RestorableProperty]，它使被包装的值可以通过 [value] 获取器和设置器被所属的 [State] 对象访问。
 
-Whenever a new [value] is set, [didUpdateValue] is called. Subclasses should call [notifyListeners] from this method if the new value changes what [toPrimitives] returns.
+每当设置了新的 [value]，都会调用 [didUpdateValue]。如果新值改变了 [toPrimitives] 的返回值，子类应在该方法中调用 [notifyListeners]。
 
-## Using a RestorableValue
+## 使用 RestorableValue
 
 {@tool dartpad}
-A [StatefulWidget] that has a restorable [int] property.
+一个拥有可恢复 [int] 属性的 [StatefulWidget]。
 
 ** See code in examples/api/lib/widgets/restoration_properties/restorable_value.0.dart **
 {@end-tool}
 
-## Creating a subclass
+## 创建子类
 
 {@tool snippet}
-This example shows how to create a new [RestorableValue] subclass, in this case for the [Duration] class.
+以下示例展示了如何创建一个新的 [RestorableValue] 子类，此处以 [Duration] 类为例。
 
 ```dart
 class RestorableDuration extends RestorableValue<Duration> {
@@ -46,23 +46,25 @@ class RestorableDuration extends RestorableValue<Duration> {
   }
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RestorableProperty], which is the super class of this class.
-- [RestorationMixin], to which a [RestorableValue] needs to be registered in order to work.
-- [RestorationManager], which provides an overview of how state restoration works in Flutter.
+- [RestorableProperty]，此类的父类。
+- [RestorationMixin]，[RestorableValue] 必须注册到其中才能正常工作。
+- [RestorationManager]，其中概述了 Flutter 中状态恢复的工作原理。
 
 ## 实例属性
 
 ### value
-no setter
-The current value stored in this property.
 
-A representation of the current value is stored in the restoration data. During state restoration, the property will restore the value to what it was when the restoration data it is getting restored from was collected.
+无设置器（no setter）
+存储在此属性中的当前值。
 
-The [value] can only be accessed after the property has been registered with a [RestorationMixin] by calling [RestorationMixin.registerForRestoration].
+当前值的表示会被存储在恢复数据中。在状态恢复过程中，该属性会将值恢复为收集所依据的恢复数据时它所具有的值。
+
+只有在该属性通过调用 [RestorationMixin.registerForRestoration] 向 [RestorationMixin] 注册之后，才能访问 [value]。
 
 ## 实例方法
 
@@ -72,9 +74,8 @@ The [value] can only be accessed after the property has been registered with a [
 void didUpdateValue(T? oldValue)
 ```
 
-Called whenever a new value is assigned to [value].
+每当给 [value] 赋新值时都会调用此方法。
 
-The new value can be accessed via the regular [value] getter and the previous value is provided as `oldValue`.
+新值可以通过常规的 [value] 获取器访问，而之前的值则作为 `oldValue` 提供。
 
-Subclasses should call [notifyListeners] from this method, if the new value changes what [toPrimitives] returns.
-
+如果新值改变了 [toPrimitives] 的返回值，子类应在该方法中调用 [notifyListeners]。

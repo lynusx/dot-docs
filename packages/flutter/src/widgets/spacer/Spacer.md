@@ -3,9 +3,9 @@ title: Spacer
 slug: Spacer-class
 ---
 
-Spacer creates an adjustable, empty spacer that can be used to tune the spacing between widgets in a [Flex] container, like [Row] or [Column].
+Spacer 用于创建一个可调节的空白间隔组件，可用来调整 [Flex] 容器（如 [Row] 或 [Column]）中各组件之间的间距。
 
-The [Spacer] widget will take up any available space, so setting the [Flex.mainAxisAlignment] on a flex container that contains a [Spacer] to [MainAxisAlignment.spaceAround], [MainAxisAlignment.spaceBetween], or [MainAxisAlignment.spaceEvenly] will not have any visible effect: the [Spacer] has taken up all of the additional space, therefore there is none left to redistribute.
+[Spacer] 组件会占据所有可用空间，因此，如果在包含 [Spacer] 的 flex 容器上将 [Flex.mainAxisAlignment] 设置为 [MainAxisAlignment.spaceAround]、[MainAxisAlignment.spaceBetween] 或 [MainAxisAlignment.spaceEvenly]，将不会产生任何可见效果：[Spacer] 已经占用了全部额外空间，因此没有剩余空间可供重新分配。
 
 {@tool snippet}
 
@@ -21,14 +21,15 @@ const Row(
   ],
 )
 ```
+
 {@end-tool}
 
 {@youtube 560 315 https://www.youtube.com/watch?v=7FJgd7QN1zI}
 
-See also:
+另请参阅：
 
-- [Row] and [Column], which are the most common containers to use a Spacer in.
-- [SizedBox], to create a box with a specific size and an optional child.
+- [Row] 和 [Column]，它们是最常使用 Spacer 的容器。
+- [SizedBox]，用于创建一个具有特定尺寸并可包含可选子项的盒子。
 
 ## 构造函数
 
@@ -38,16 +39,16 @@ See also:
 const Spacer({Key? key, int flex = 1})
 ```
 
-Creates a flexible space to insert into a [Flexible] widget.
+创建一个用于插入 [Flexible] 组件的弹性空间。
 
-The [flex] parameter may not be null or less than one.
+[flex] 参数不能为 null 或小于一。
 
 ## 实例属性
 
 ### flex
-The flex factor to use in determining how much space to take up.
 
-The amount of space the [Spacer] can occupy in the main axis is determined by dividing the free space proportionately, after placing the inflexible children, according to the flex factors of the flexible children.
+用于确定占用多少空间的 flex 系数。
 
-Defaults to one.
+在放置完不可伸缩的子项之后，[Spacer] 在主轴上可占用的空间量由剩余空间按照各可伸缩子项的 flex 系数比例分配决定。
 
+默认值为一。

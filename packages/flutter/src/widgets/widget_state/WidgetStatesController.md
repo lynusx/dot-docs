@@ -3,19 +3,19 @@ title: WidgetStatesController
 slug: WidgetStatesController-class
 ---
 
-Manages a set of [WidgetState]s and notifies listeners of changes.
+管理一组 [WidgetState] 并在其变化时通知监听器。
 
-Used by widgets that expose their internal state for the sake of extensions that add support for additional states. See [TextButton] for an example.
+供暴露其内部状态的组件使用，以便扩展能够添加对其他状态的支持。参见 [TextButton] 的示例。
 
-The controller's [value] is its current set of states. Listeners are notified whenever the [value] changes. The [value] should only be changed with [update]; it should not be modified directly.
+该控制器的 [value] 是其当前的状态集合。每当 [value] 发生变化时，都会通知监听器。[value] 只应通过 [update] 修改，不应直接修改。
 
-The controller's [value] represents the set of states that a widget's visual properties, typically [WidgetStateProperty] values, are resolved against. It is _not_ the intrinsic state of the widget. The widget is responsible for ensuring that the controller's [value] tracks its intrinsic state. For example one cannot request the keyboard focus for a widget by adding [WidgetState.focused] to its controller. When the widget gains the or loses the focus it will [update] its controller's [value] and notify listeners of the change.
+该控制器的 [value] 表示组件的视觉属性（通常是 [WidgetStateProperty] 值）据以解析的状态集合，它*并不是*组件的内在状态。组件需要自行确保控制器的 [value] 与其内在状态保持一致。例如，不能通过向控制器添加 [WidgetState.focused] 来为组件请求键盘焦点。当组件获得或失去焦点时，它会 [update] 其控制器的 [value] 并通知监听器状态已变化。
 
-When calling `setState` in a [WidgetStatesController] listener, use the [SchedulerBinding.addPostFrameCallback] to delay the call to `setState` after the frame has been rendered. It's generally prudent to use the [SchedulerBinding.addPostFrameCallback] because some of the widgets that depend on [WidgetStatesController] may call [update] in their build method. In such cases, listener's that call `setState` - during the build phase - will cause an error.
+在 [WidgetStatesController] 的监听器中调用 `setState` 时，应使用 [SchedulerBinding.addPostFrameCallback] 将该调用延迟到帧渲染完成之后。通常建议使用 [SchedulerBinding.addPostFrameCallback]，因为一些依赖 [WidgetStatesController] 的组件可能会在其 build 方法中调用 [update]。在这种情况下，若监听器在构建阶段调用 `setState` 会导致错误。
 
-See also:
+另请参阅：
 
-- [MaterialStatesController], the Material specific version of `WidgetStatesController`.
+- [MaterialStatesController]，`WidgetStatesController` 的 Material 专用版本。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ See also:
 WidgetStatesController([Set<WidgetState>? value])
 ```
 
-Creates a WidgetStatesController.
+创建一个 WidgetStatesController。
 
 ## 实例方法
 
@@ -35,5 +35,4 @@ Creates a WidgetStatesController.
 void update(WidgetState state, bool add)
 ```
 
-Adds [state] to [value] if [add] is true, and removes it otherwise, and notifies listeners if [value] has changed.
-
+若 [add] 为 true，则将 [state] 添加到 [value] 中，否则将其移除；若 [value] 发生变化则通知监听器。

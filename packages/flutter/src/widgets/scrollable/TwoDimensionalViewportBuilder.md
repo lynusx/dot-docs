@@ -12,5 +12,4 @@ typedef TwoDimensionalViewportBuilder =
     )
 ```
 
-Signature used by [TwoDimensionalScrollable] to build the viewport through which the scrollable content is displayed.
-
+[TwoDimensionalScrollable] 用于构建承载可滚动内容显示的视口的函数签名。

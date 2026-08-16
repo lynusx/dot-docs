@@ -3,17 +3,17 @@ title: ShortcutRegistrar
 slug: ShortcutRegistrar-class
 ---
 
-A widget that holds a [ShortcutRegistry] which allows descendants to add, remove, or replace shortcuts.
+一个持有 [ShortcutRegistry] 的组件，该 [ShortcutRegistry] 允许其后代添加、移除或替换快捷键。
 
-This widget holds a [ShortcutRegistry] so that its descendants can find it with [ShortcutRegistry.of] or [ShortcutRegistry.maybeOf].
+该组件持有一个 [ShortcutRegistry]，以便其后代可以通过 [ShortcutRegistry.of] 或 [ShortcutRegistry.maybeOf] 找到它。
 
-The registered shortcuts are valid whenever a widget below this one in the hierarchy has focus.
+只要层级中位于该组件下方的某个组件获得了焦点，注册的快捷键就有效。
 
-To add shortcuts to the registry, call [ShortcutRegistry.of] or [ShortcutRegistry.maybeOf] to get the [ShortcutRegistry], and then add them using [ShortcutRegistry.addAll], which will return a [ShortcutRegistryEntry] which must be disposed by calling [ShortcutRegistryEntry.dispose] when the shortcuts are no longer needed.
+要向注册表添加快捷键，需调用 [ShortcutRegistry.of] 或 [ShortcutRegistry.maybeOf] 获取 [ShortcutRegistry]，然后使用 [ShortcutRegistry.addAll] 添加快捷键，该方法会返回一个 [ShortcutRegistryEntry]，在这些快捷键不再需要时必须调用 [ShortcutRegistryEntry.dispose] 释放它。
 
-To replace or update the shortcuts in the registry, call [ShortcutRegistryEntry.replaceAll].
+要替换或更新注册表中的快捷键，调用 [ShortcutRegistryEntry.replaceAll]。
 
-To remove previously added shortcuts from the registry, call [ShortcutRegistryEntry.dispose] on the entry returned by [ShortcutRegistry.addAll].
+要移除之前添加的快捷键，在 [ShortcutRegistry.addAll] 返回的 entry 上调用 [ShortcutRegistryEntry.dispose]。
 
 ## 构造函数
 
@@ -23,14 +23,14 @@ To remove previously added shortcuts from the registry, call [ShortcutRegistryEn
 const ShortcutRegistrar({Key? key, required Widget child})
 ```
 
-Creates a const [ShortcutRegistrar].
+创建一个 const [ShortcutRegistrar]。
 
-The [child] parameter is required.
+[child] 参数是必需的。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+该组件在树中的下级子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
-

@@ -3,15 +3,15 @@ title: DoNothingIntent
 slug: DoNothingIntent-class
 ---
 
-An [Intent] that is bound to a [DoNothingAction].
+一个绑定到 [DoNothingAction] 的 [Intent]。
 
-Attaching a [DoNothingIntent] to a [Shortcuts] mapping is one way to disable a keyboard shortcut defined by a widget higher in the widget hierarchy and consume any key event that triggers it via a shortcut.
+把 [DoNothingIntent] 附加到 [Shortcuts] 映射中，是禁用由组件树中更上层组件所定义的某个键盘快捷键、并消费掉通过该快捷键触发的按键事件的一种方式。
 
-This intent cannot be subclassed.
+此意图不可被继承。
 
-See also:
+另请参阅：
 
-- [DoNothingAndStopPropagationIntent], a similar intent that will not handle the key event, but will still keep it from being passed to other key handlers in the focus chain.
+- [DoNothingAndStopPropagationIntent]：一个类似的意图，它不会处理该按键事件，但仍会阻止它被传递给焦点链中的其他按键处理器。
 
 ## 构造函数
 
@@ -21,5 +21,4 @@ See also:
 const DoNothingIntent()
 ```
 
-Creates a const [DoNothingIntent].
-
+创建一个 const 的 [DoNothingIntent]。

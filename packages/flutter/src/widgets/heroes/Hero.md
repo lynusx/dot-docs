@@ -3,55 +3,55 @@ title: Hero
 slug: Hero-class
 ---
 
-A widget that marks its child as being a candidate for [hero animations](https://docs.flutter.dev/ui/animations/hero-animations).
+一个将其子组件标记为 [hero 动画](https://docs.flutter.dev/ui/animations/hero-animations)候选对象的组件。
 
-When a [PageRoute] is pushed or popped with the [Navigator], the entire screen's content is replaced. An old route disappears and a new route appears. If there's a common visual feature on both routes then it can be helpful for orienting the user for the feature to physically move from one page to the other during the routes' transition. Such an animation is called a *hero animation*. The hero widgets "fly" in the Navigator's overlay during the transition and while they're in-flight they're, by default, not shown in their original locations in the old and new routes.
+当使用 [Navigator] push 或 pop 一个 [PageRoute] 时，整个屏幕的内容都会被替换：旧路由消失，新路由出现。如果两个路由上存在一个共同的视觉特征元素，那么在路由转场过程中让该元素实际地从一个页面移动到另一个页面，有助于让用户明确该特征元素的位置变化，这样的动画被称为 _hero 动画_。在转场期间，hero 组件会在 Navigator 的 overlay 中“飞行”，并且在飞行过程中，默认情况下它们不会显示在新旧路由中的原始位置上。
 
-To label a widget as such a feature, wrap it in a [Hero] widget. When navigation happens, the [Hero] widgets on each route are identified by the [HeroController]. For each pair of [Hero] widgets that have the same tag, a hero animation is triggered.
+要将某个组件标记为这样的特征元素，可以用 [Hero] 组件将其包裹起来。导航发生时，各路由上的 [Hero] 组件会由 [HeroController] 识别。对于每一对拥有相同 tag 的 [Hero] 组件，都会触发一次 hero 动画。
 
-If a [Hero] is already in flight when navigation occurs, its flight animation will be redirected to its new destination. The widget shown in-flight during the transition is, by default, the destination route's [Hero]'s child.
+如果导航发生时某个 [Hero] 已经处于飞行状态，其飞行动画会被重定向到新的目的地。默认情况下，转场期间飞行中显示的组件是目标路由的 [Hero] 的子组件。
 
-For a Hero animation to trigger, the Hero has to exist on the very first frame of the new page's animation.
+要触发 Hero 动画，该 Hero 必须在新页面动画的第一帧就已存在。
 
-Routes must not contain more than one [Hero] for each [tag].
+同一个路由中，每个 [tag] 对应的 [Hero] 不能超过一个。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=Be9UH1kXFDw}
 
 {@tool dartpad}
-This sample shows a [Hero] used within a [ListTile].
+此示例展示了在 [ListTile] 中使用 [Hero] 的方式。
 
-Tapping on the Hero-wrapped rectangle triggers a hero animation as a new [MaterialPageRoute] is pushed. Both the size and location of the rectangle animates.
+点击被 Hero 包裹的矩形会触发一次 hero 动画，因为此时会 push 一个新的 [MaterialPageRoute]。该矩形的大小和位置都会产生动画效果。
 
-Both widgets use the same [Hero.tag].
+两个组件使用了相同的 [Hero.tag]。
 
-The Hero widget uses the matching tags to identify and execute this animation.
+Hero 组件利用匹配的 tag 来识别并执行这个动画。
 
 ** See code in examples/api/lib/widgets/heroes/hero.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This sample shows [Hero] flight animations using default tween and custom rect tween.
+此示例展示了分别使用默认 tween 和自定义 rect tween 的 [Hero] 飞行动画。
 
 ** See code in examples/api/lib/widgets/heroes/hero.1.dart **
 {@end-tool}
 
-## Discussion
+## 讨论
 
-Heroes and the [Navigator]'s [Overlay] [Stack] must be axis-aligned for all this to work. The top left and bottom right coordinates of each animated Hero will be converted to global coordinates and then from there converted to that [Stack]'s coordinate space, and the entire Hero subtree will, for the duration of the animation, be lifted out of its original place, and positioned on that stack. If the [Hero] isn't axis aligned, this is going to fail in a rather ugly fashion. Don't rotate your heroes!
+要让这一切正常工作，hero 与 [Navigator] 的 [Overlay] [Stack] 必须是轴对齐（axis-aligned）的。每个参与动画的 Hero 的左上角和右下角坐标会先转换为全局坐标，再从全局坐标转换到该 [Stack] 的坐标空间中，并且在动画持续期间，整个 Hero 子树会被从其原始位置“提取”出来，定位到该 stack 上。如果 [Hero] 不是轴对齐的，这个过程会以相当难看的方式失败。请不要旋转你的 hero！
 
-To make the animations look good, it's critical that the widget tree for the hero in both locations be essentially identical. The widget of the *target* is, by default, used to do the transition: when going from route A to route B, route B's hero's widget is placed over route A's hero's widget. Additionally, if the [Hero] subtree changes appearance based on an [InheritedWidget] (such as [MediaQuery] or [Theme]), then the hero animation may have discontinuity at the start or the end of the animation because route A and route B provides different such [InheritedWidget]s. Consider providing a custom [flightShuttleBuilder] to ensure smooth transitions. The default [flightShuttleBuilder] interpolates [MediaQuery]'s paddings. If your [Hero] widget uses custom [InheritedWidget]s and displays a discontinuity in the animation, try to provide custom in-flight transition using [flightShuttleBuilder].
+要让动画效果看起来自然，两处 hero 对应的组件树基本保持一致是至关重要的。默认情况下，转场使用的是*目标（target）*一侧的组件：从路由 A 前往路由 B 时，路由 B 的 hero 组件会被叠放在路由 A 的 hero 组件之上。此外，如果 [Hero] 子树的外观依赖于某个 [InheritedWidget]（例如 [MediaQuery] 或 [Theme]），那么由于路由 A 和路由 B 提供的这类 [InheritedWidget] 不同，hero 动画在开始或结束时可能会出现不连续的跳变。可以考虑提供一个自定义的 [flightShuttleBuilder] 来确保转场平滑。默认的 [flightShuttleBuilder] 会对 [MediaQuery] 的内边距进行插值。如果你的 [Hero] 组件使用了自定义的 [InheritedWidget]，并且动画出现了不连续的情况，可以尝试通过 [flightShuttleBuilder] 提供自定义的飞行过渡效果。
 
-By default, both route A and route B's heroes are hidden while the transitioning widget is animating in-flight above the 2 routes. [placeholderBuilder] can be used to show a custom widget in their place instead once the transition has taken flight.
+默认情况下，在转场组件于两个路由上方进行飞行动画期间，路由 A 和路由 B 各自的 hero 都会被隐藏。一旦转场开始飞行，可以使用 [placeholderBuilder] 在它们原来的位置上改为显示一个自定义组件。
 
-During the transition, the transition widget is animated to route B's hero's position, and then the widget is inserted into route B. When going back from B to A, route A's hero's widget is, by default, placed over where route B's hero's widget was, and then the animation goes the other way.
+在转场过程中，转场组件会以动画方式移动到路由 B 中 hero 的位置，随后该组件会被插入到路由 B 中。当从 B 返回 A 时，默认情况下，路由 A 的 hero 组件会被叠放在路由 B 的 hero 组件原先所在的位置，随后动画沿相反方向进行。
 
-### Nested Navigators
+### 嵌套 Navigator
 
-If either or both routes contain nested [Navigator]s, only [Hero]es contained in the top-most routes (as defined by [Route.isCurrent]) *of those nested [Navigator]s* are considered for animation. Just like in the non-nested case the top-most routes containing these [Hero]es in the nested [Navigator]s have to be [PageRoute]s.
+如果其中一个或两个路由都包含嵌套的 [Navigator]，那么只有*那些嵌套 [Navigator]* 中最上层路由（由 [Route.isCurrent] 定义）所包含的 [Hero] 才会被纳入动画考量。与非嵌套的情况一样，嵌套 [Navigator] 中包含这些 [Hero] 的最上层路由也必须是 [PageRoute]。
 
-## Parts of a Hero Transition
+## Hero 转场的组成部分
 
-![Diagrams with parts of the Hero transition.](https://flutter.github.io/assets-for-api-docs/assets/interaction/heroes.png)
+![展示 Hero 转场各组成部分的示意图。](https://flutter.github.io/assets-for-api-docs/assets/interaction/heroes.png)
 
 ## 构造函数
 
@@ -71,65 +71,72 @@ const Hero({
 })
 ```
 
-Create a hero.
+创建一个 hero。
 
-The [child] parameter and all of the its descendants must not be [Hero]es.
+[child] 参数及其所有后代都不能是 [Hero]。
 
 ## 实例属性
 
 ### child
-The widget subtree that will "fly" from one route to another during a [Navigator] push or pop transition.
 
-The appearance of this subtree should be similar to the appearance of the subtrees of any other heroes in the application with the same [tag]. Changes in scale and aspect ratio work well in hero animations, changes in layout or composition do not.
+在 [Navigator] push 或 pop 转场期间，会从一个路由“飞”到另一个路由的组件子树。
+
+该子树的外观应与应用中其他拥有相同 [tag] 的 hero 子树外观相似。缩放和宽高比的变化在 hero 动画中效果良好，而布局或组合方式的变化则不然。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### createRectTween
-Defines how the destination hero's bounds change as it flies from the starting route to the destination route.
 
-A hero flight begins with the destination hero's [child] aligned with the starting hero's child. The [Tween<Rect>] returned by this callback is used to compute the hero's bounds as the flight animation's value goes from 0.0 to 1.0.
+定义目标 hero 的边界在从起始路由飞向目标路由的过程中如何变化。
 
-If this property is null, the default, then the value of [HeroController.createRectTween] is used. The [HeroController] created by [MaterialApp] creates a [MaterialRectArcTween].
+一次 hero 飞行始于目标 hero 的 [child] 与起始 hero 的子组件对齐。该回调返回的 [Tween<Rect>] 用于在飞行动画的值从 0.0 变化到 1.0 的过程中，计算 hero 的边界。
+
+如果此属性为 null（默认值），则会使用 [HeroController.createRectTween] 的值。[MaterialApp] 创建的 [HeroController] 会创建一个 [MaterialRectArcTween]。
 
 ### curve
-The curve to use in the forward direction.
 
-Defaults to [Curves.fastOutSlowIn].
+正向过程中使用的曲线。
+
+默认值为 [Curves.fastOutSlowIn]。
 
 ### flightShuttleBuilder
-Optional override to supply a widget that's shown during the hero's flight.
 
-This in-flight widget can depend on the route transition's animation as well as the incoming and outgoing routes' [Hero] descendants' widgets and layout.
+可选的重写项，用于提供在 hero 飞行过程中显示的组件。
 
-When both the source and destination [Hero]es provide a [flightShuttleBuilder], the destination's [flightShuttleBuilder] takes precedence.
+这个飞行中的组件可以依赖于路由转场的动画，也可以依赖于传入路由和传出路由中 [Hero] 后代组件及其布局。
 
-If none is provided, the destination route's Hero child is shown in-flight by default.
+当源 [Hero] 和目标 [Hero] 都提供了 [flightShuttleBuilder] 时，以目标一方的 [flightShuttleBuilder] 为准。
 
-## Limitations
+如果都未提供，默认在飞行过程中显示目标路由的 Hero 子组件。
 
-If a widget built by [flightShuttleBuilder] takes part in a [Navigator] push transition, that widget or its descendants must not have any [GlobalKey] that is used in the source Hero's descendant widgets. That is because both subtrees will be included in the widget tree during the Hero flight animation, and [GlobalKey]s must be unique across the entire widget tree.
+## 限制
 
-If the said [GlobalKey] is essential to your application, consider providing a custom [placeholderBuilder] for the source Hero, to avoid the [GlobalKey] collision, such as a builder that builds an empty [SizedBox], keeping the Hero [child]'s original size.
+如果 [flightShuttleBuilder] 构建的组件参与了某次 [Navigator] push 转场，那么该组件及其后代都不能拥有任何已在源 Hero 的后代组件中使用过的 [GlobalKey]。这是因为在 Hero 飞行动画期间，这两棵子树都会被包含在组件树中，而 [GlobalKey] 在整棵组件树范围内必须是唯一的。
+
+如果上述 [GlobalKey] 对你的应用而言是必不可少的，可以考虑为源 Hero 提供一个自定义的 [placeholderBuilder]，以避免 [GlobalKey] 冲突，例如构建一个保持 Hero [child] 原始大小的空 [SizedBox]。
 
 ### placeholderBuilder
-Placeholder widget left in place as the Hero's [child] once the flight takes off.
 
-By default the placeholder widget is an empty [SizedBox] keeping the Hero child's original size, unless this Hero is a source Hero of a [Navigator] push transition, in which case [child] will be a descendant of the placeholder and will be kept [Offstage] during the Hero's flight.
+一旦飞行开始，留在原处、代替 Hero 的 [child] 的占位组件。
+
+默认情况下，该占位组件是一个保持 Hero 子组件原始大小的空 [SizedBox]，除非该 Hero 是某次 [Navigator] push 转场中的源 Hero，在这种情况下，[child] 将成为该占位组件的后代，并在该 Hero 飞行期间保持 [Offstage] 状态。
 
 ### reverseCurve
-The curve to use in the reverse direction.
 
-If this property is null, [Hero.curve].flipped is used.
+反向过程中使用的曲线。
+
+如果此属性为 null，将使用 [Hero.curve].flipped。
 
 ### tag
-The identifier for this particular hero. If the tag of this hero matches the tag of a hero on a [PageRoute] that we're navigating to or from, then a hero animation will be triggered.
+
+该特定 hero 的标识符。如果该 hero 的 tag 与我们正在导航前往或离开的 [PageRoute] 上某个 hero 的 tag 相匹配，就会触发一次 hero 动画。
 
 ### transitionOnUserGestures
-Whether to perform the hero transition if the [PageRoute] transition was triggered by a user gesture, such as a back swipe on iOS.
 
-If [Hero]es with the same [tag] on both the from and the to routes have [transitionOnUserGestures] set to true, a back swipe gesture will trigger the same hero animation as a programmatically triggered push or pop.
+当 [PageRoute] 的转场是由用户手势触发时（例如 iOS 上的返回滑动手势），是否执行 hero 转场。
 
-The route being popped to or the bottom route must also have [PageRoute.maintainState] set to true for a gesture triggered hero transition to work.
+如果起始路由和目标路由上具有相同 [tag] 的 [Hero] 都将 [transitionOnUserGestures] 设为 true，那么返回滑动手势将触发与以编程方式触发的 push 或 pop 相同的 hero 动画。
 
-Defaults to false.
+要使手势触发的 hero 转场生效，被返回到的路由或最底层的路由，也必须将 [PageRoute.maintainState] 设为 true。
 
+默认值为 false。

@@ -3,15 +3,15 @@ title: WidgetStateMapper
 slug: WidgetStateMapper-class
 ---
 
-Uses a [WidgetStateMap] to resolve to a single value of type `T` based on the current set of Widget states.
+使用 [WidgetStateMap] 根据当前 Widget 状态集合解析出单个 `T` 类型值。
 
 {@macro flutter.widgets.WidgetStateMap}
 
-Classes that extend [WidgetStateMapper] can implement any other interface, but should only be used for fields that document their support for [WidgetStateProperty] objects.
+继承 [WidgetStateMapper] 的类可以实现任意其他接口，但只应用于文档中明确支持 [WidgetStateProperty] 对象的字段。
 
-The only exceptions are classes such as [double] that are marked as `base` or `final`, since they can't be implemented—a [double] property can't be set up to also accept [WidgetStateProperty] objects and would need to pick one or the other.
+唯一的例外是像 [double] 这样标记为 `base` 或 `final` 的类，因为它们无法被实现——[double] 类型的属性无法同时接受 [WidgetStateProperty] 对象，只能二选一。
 
-For example, a [WidgetStateColor.fromMap] object can be passed anywhere that accepts either a [Color] or a [WidgetStateProperty] object, but attempting to access a [Color] field (such as [Color.value]) on the mapper object throws a [FlutterError].
+例如，[WidgetStateColor.fromMap] 对象可以传给任何接受 [Color] 或 [WidgetStateProperty] 对象的地方，但如果试图访问该 mapper 对象上的 [Color] 字段（如 [Color.value]），则会抛出 [FlutterError]。
 
 ## 构造函数
 
@@ -21,5 +21,4 @@ For example, a [WidgetStateColor.fromMap] object can be passed anywhere that acc
 const WidgetStateMapper(WidgetStateMap<T> map)
 ```
 
-Creates a [WidgetStateProperty] object that can resolve to a value of type [T] using the provided [map].
-
+创建一个 [WidgetStateProperty] 对象，可以使用提供的 [map] 解析出 [T] 类型的值。

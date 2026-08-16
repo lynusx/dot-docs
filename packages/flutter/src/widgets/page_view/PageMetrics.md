@@ -3,9 +3,9 @@ title: PageMetrics
 slug: PageMetrics-class
 ---
 
-Metrics for a [PageView].
+[PageView] 的度量信息。
 
-The metrics are available on [ScrollNotification]s generated from [PageView]s.
+这些度量信息可以从 [PageView] 生成的 [ScrollNotification] 中获取。
 
 ## 构造函数
 
@@ -23,16 +23,17 @@ PageMetrics({
 })
 ```
 
-Creates an immutable snapshot of values associated with a [PageView].
+创建一个与 [PageView] 相关联的值的不可变快照。
 
 ## 实例属性
 
 ### page
-no setter
-The current page displayed in the [PageView].
+
+无 setter
+[PageView] 中当前显示的页面。
 
 ### viewportFraction
-The fraction of the viewport that each page occupies.
 
-Used to compute [page] from the current [pixels].
+每个页面所占据视口的比例。
 
+用于根据当前的 [pixels] 计算出 [page]。

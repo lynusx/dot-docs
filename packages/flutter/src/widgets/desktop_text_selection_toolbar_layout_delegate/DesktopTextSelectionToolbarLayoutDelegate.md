@@ -3,13 +3,13 @@ title: DesktopTextSelectionToolbarLayoutDelegate
 slug: DesktopTextSelectionToolbarLayoutDelegate-class
 ---
 
-Positions the toolbar at [anchor] if it fits, otherwise moves it so that it just fits fully on-screen.
+如果能放得下，就将工具栏定位在 [anchor] 处；否则将其移动到刚好能完全显示在屏幕内的位置。
 
-See also:
+另请参阅：
 
-- [desktopTextSelectionControls], which uses this to position itself.
-- [cupertinoDesktopTextSelectionControls], which uses this to position itself.
-- [TextSelectionToolbarLayoutDelegate], which does a similar layout for the mobile text selection toolbars.
+- [desktopTextSelectionControls]，使用该类来定位自身。
+- [cupertinoDesktopTextSelectionControls]，使用该类来定位自身。
+- [TextSelectionToolbarLayoutDelegate]，为移动端文本选择工具栏执行类似的布局。
 
 ## 构造函数
 
@@ -19,12 +19,12 @@ See also:
 DesktopTextSelectionToolbarLayoutDelegate({required Offset anchor})
 ```
 
-Creates an instance of TextSelectionToolbarLayoutDelegate.
+创建一个 TextSelectionToolbarLayoutDelegate 实例。
 
 ## 实例属性
 
 ### anchor
-The point at which to render the menu, if possible.
 
-Should be provided in local coordinates.
+如果可能的话，用于渲染菜单的位置点。
 
+应以本地坐标提供。

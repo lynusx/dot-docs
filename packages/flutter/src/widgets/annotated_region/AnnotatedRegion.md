@@ -3,12 +3,12 @@ title: AnnotatedRegion
 slug: AnnotatedRegion-class
 ---
 
-Annotates a region of the layer tree with a value.
+为 layer 树中的一个区域标注一个值。
 
-See also:
+另请参阅：
 
-- [Layer.find], for an example of how this value is retrieved.
-- [AnnotatedRegionLayer], the layer pushed into the layer tree.
+- [Layer.find]，可查看如何获取该值的示例。
+- [AnnotatedRegionLayer]，被推入 layer 树的 layer。
 
 ## 构造函数
 
@@ -23,23 +23,24 @@ const AnnotatedRegion({
 })
 ```
 
-Creates a new annotated region to insert [value] into the layer tree.
+创建一个新的标注区域，将 [value] 插入 layer 树。
 
-Neither [child] nor [value] may be null.
+[child] 和 [value] 均不可为 null。
 
-[sized] defaults to true and controls whether the annotated region will clip its child.
+[sized] 默认值为 true，控制该标注区域是否裁剪其子级。
 
 ## 实例属性
 
 ### sized
-If false, the layer pushed into the tree will not be provided with a size.
 
-An [AnnotatedRegionLayer] with a size checks that the offset provided in [Layer.find] is within the bounds, returning null otherwise.
+如果为 false，推入树中的 layer 将不会被赋予尺寸。
 
-See also:
+带有尺寸的 [AnnotatedRegionLayer] 会检查 [Layer.find] 中提供的偏移量是否在边界内，若不在边界内则返回 null。
 
-- [AnnotatedRegionLayer], for a description of this behavior.
+另请参阅：
+
+- [AnnotatedRegionLayer]，对该行为的说明。
 
 ### value
-A value which can be retrieved using [Layer.find].
 
+可通过 [Layer.find] 获取的值。

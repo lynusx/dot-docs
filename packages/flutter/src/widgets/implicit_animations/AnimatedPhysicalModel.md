@@ -3,15 +3,15 @@ title: AnimatedPhysicalModel
 slug: AnimatedPhysicalModel-class
 ---
 
-Animated version of [PhysicalModel].
+[PhysicalModel] 的动画版本。
 
-The [borderRadius] and [elevation] are animated.
+[borderRadius] 和 [elevation] 会执行动画。
 
-The [color] is animated if the [animateColor] property is set; otherwise, the color changes immediately at the start of the animation for the other two properties. This allows the color to be animated independently (e.g. because it is being driven by an [AnimatedTheme]).
+如果设置了 [animateColor] 属性，[color] 也会执行动画；否则，颜色会在其他两个属性动画开始时立即变化。这使得颜色可以独立执行动画（例如，因为它是由 [AnimatedTheme] 驱动的）。
 
-The [shape] is not animated.
+[shape] 不会执行动画。
 
-Here's an illustration of what using this widget looks like, using a [curve] of [Curves.fastOutSlowIn].
+下面是使用此组件效果的示意，使用了 [Curves.fastOutSlowIn] 作为 [curve]。
 {@animation 250 266 https://flutter.github.io/assets-for-api-docs/assets/widgets/animated_physical_model.mp4}
 
 ## 构造函数
@@ -36,50 +36,58 @@ const AnimatedPhysicalModel({
 })
 ```
 
-Creates a widget that animates the properties of a [PhysicalModel].
+创建一个对 [PhysicalModel] 的属性执行动画的组件。
 
-The [elevation] must be non-negative.
+[elevation] 必须是非负数。
 
-Animating [color] is optional and is controlled by the [animateColor] flag.
+[color] 的动画是可选的，由 [animateColor] 标志控制。
 
-Animating [shadowColor] is optional and is controlled by the [animateShadowColor] flag.
+[shadowColor] 的动画是可选的，由 [animateShadowColor] 标志控制。
 
 ## 实例属性
 
 ### animateColor
-Whether the color should be animated.
+
+颜色是否应执行动画。
 
 ### animateShadowColor
-Whether the shadow color should be animated.
+
+阴影颜色是否应执行动画。
 
 ### borderRadius
-The target border radius of the rounded corners for a rectangle shape.
 
-If null, treated as [BorderRadius.zero].
+矩形形状圆角的目标边框半径。
+
+如果为 null，则视为 [BorderRadius.zero]。
 
 ### child
-The widget below this widget in the tree.
+
+树中此组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### color
-The target background color.
+
+目标背景颜色。
 
 ### elevation
-The target z-coordinate relative to the parent at which to place this physical object.
 
-The value will always be non-negative.
+放置此物理对象时，相对于父组件的目标 z 坐标。
+
+该值始终为非负数。
 
 ### shadowColor
-The target shadow color.
+
+目标阴影颜色。
 
 ### shape
-The type of shape.
 
-This property is not animated.
+形状的类型。
 
+此属性不会执行动画。

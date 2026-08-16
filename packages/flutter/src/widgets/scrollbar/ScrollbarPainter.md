@@ -3,27 +3,27 @@ title: ScrollbarPainter
 slug: ScrollbarPainter-class
 ---
 
-Paints a scrollbar's track and thumb.
+绘制滚动条的轨道和滑块。
 
-The size of the scrollbar along its scroll direction is typically proportional to the percentage of content completely visible on screen, as long as its size isn't less than [minLength] and it isn't overscrolling.
+滚动条沿其滚动方向的尺寸通常与屏幕上完全可见内容的百分比成正比，只要该尺寸不小于 [minLength] 且未处于过度滚动状态。
 
-If [padding] is an [EdgeInsetsDirectional], a non-null [textDirection] must be provided to properly resolve the padding values.
+如果 [padding] 是 [EdgeInsetsDirectional]，则必须提供非空的 [textDirection] 才能正确解析内边距的值。
 
-Unlike [CustomPainter]s that subclasses [CustomPainter] and only repaint when [shouldRepaint] returns true (which requires this [CustomPainter] to be rebuilt), this painter has the added optimization of repainting and not rebuilding when:
+与继承自 [CustomPainter] 且只在 [shouldRepaint] 返回 true 时才重绘（这需要重新构建这个 [CustomPainter]）的普通画笔不同，这个画笔有额外的优化：在以下情况下只重绘而不重建：
 
-- the scroll position changes; and
-- when the scrollbar fades away.
+- 滚动位置发生变化时；以及
+- 滚动条淡出时。
 
-Calling [update] with the new [ScrollMetrics] will repaint the new scrollbar position.
+用新的 [ScrollMetrics] 调用 [update] 会重绘新的滚动条位置。
 
-Updating the value on the provided [fadeoutOpacityAnimation] will repaint with the new opacity.
+更新提供的 [fadeoutOpacityAnimation] 的值会以新的不透明度重绘。
 
-You must call [dispose] on this [ScrollbarPainter] when it's no longer used.
+不再使用这个 [ScrollbarPainter] 时，必须对它调用 [dispose]。
 
-See also:
+另请参阅：
 
-- [Scrollbar] for a widget showing a scrollbar around a [Scrollable] in the Material Design style.
-- [CupertinoScrollbar] for a widget showing a scrollbar around a [Scrollable] in the iOS style.
+- [Scrollbar]，用于在 Material Design 风格下为 [Scrollable] 显示滚动条的组件。
+- [CupertinoScrollbar]，用于在 iOS 风格下为 [Scrollable] 显示滚动条的组件。
 
 ## 构造函数
 
@@ -50,110 +50,126 @@ ScrollbarPainter({
 })
 ```
 
-Creates a scrollbar with customizations given by construction arguments.
+创建一个由构造参数指定各项自定义配置的滚动条。
 
 ## 实例属性
 
 ### color
-no setter
-[Color] of the thumb. Mustn't be null.
+
+无 setter
+滑块的 [Color]。不能为 null。
 
 ### crossAxisMargin
-no setter
-Distance from the scrollbar thumb to the nearest cross axis edge in logical pixels.
 
-The scrollbar track consumes this space.
+无 setter
+从滚动条滑块到最近的交叉轴边缘的距离，单位为逻辑像素。
 
-Defaults to zero.
+滚动条轨道会占用这部分空间。
+
+默认为零。
 
 ### fadeoutOpacityAnimation
-An opacity [Animation] that dictates the opacity of the thumb. Changes in value of this [Listenable] will automatically trigger repaints. Mustn't be null.
+
+决定滑块不透明度的不透明度 [Animation]。这个 [Listenable] 的值发生变化时会自动触发重绘。不能为 null。
 
 ### ignorePointer
-no setter
-Whether the painter will be ignored during hit testing.
+
+无 setter
+该画笔在命中测试期间是否会被忽略。
 
 ### mainAxisMargin
-no setter
-Distance from the scrollbar thumb's start and end to the edge of the viewport in logical pixels. It affects the amount of available paint area.
 
-The scrollbar track consumes this space.
+无 setter
+从滚动条滑块的起点和终点到视口边缘的距离，单位为逻辑像素。它会影响可用绘制区域的大小。
 
-Mustn't be null and defaults to 0.
+滚动条轨道会占用这部分空间。
+
+不能为 null，默认值为 0。
 
 ### minLength
-no setter
-The preferred smallest size the scrollbar thumb can shrink to when the total scrollable extent is large, the current visible viewport is small, and the viewport is not overscrolled.
 
-The size of the scrollbar may shrink to a smaller size than [minLength] to fit in the available paint area. E.g., when [minLength] is `double.infinity`, it will not be respected if [ScrollMetrics.viewportDimension] and [mainAxisMargin] are finite.
+无 setter
+当可滚动总范围很大、当前可见视口很小，且视口未发生过度滚动时，滚动条滑块可以收缩到的最小首选尺寸。
 
-Mustn't be null and the value has to be greater or equal to [minOverscrollLength], which in turn is >= 0. Defaults to 18.0.
+为了适配可用绘制区域，滚动条的尺寸可能会缩小到比 [minLength] 更小。例如，当 [minLength] 为 `double.infinity` 时，若 [ScrollMetrics.viewportDimension] 与 [mainAxisMargin] 均为有限值，该值将不会被遵循。
+
+不能为 null，且该值必须大于等于 [minOverscrollLength]（后者又必须 >= 0）。默认值为 18.0。
 
 ### minOverscrollLength
-no setter
-The preferred smallest size the scrollbar thumb can shrink to when viewport is overscrolled.
 
-When overscrolling, the size of the scrollbar may shrink to a smaller size than [minOverscrollLength] to fit in the available paint area. E.g., when [minOverscrollLength] is `double.infinity`, it will not be respected if the [ScrollMetrics.viewportDimension] and [mainAxisMargin] are finite.
+无 setter
+在视口发生过度滚动时，滚动条滑块可以收缩到的最小首选尺寸。
 
-The value is less than or equal to [minLength] and greater than or equal to 0. When null, it will default to the value of [minLength].
+在过度滚动时，为了适配可用绘制区域，滚动条的尺寸可能会缩小到比 [minOverscrollLength] 更小。例如，当 [minOverscrollLength] 为 `double.infinity` 时，若 [ScrollMetrics.viewportDimension] 与 [mainAxisMargin] 均为有限值，该值将不会被遵循。
+
+该值应小于等于 [minLength] 且大于等于 0。为 null 时，默认取 [minLength] 的值。
 
 ### padding
-no setter
-The amount of space by which to inset the scrollbar's start and end, as well as its side to the nearest edge, in logical pixels.
 
-This is typically set to the current [MediaQueryData.padding] to avoid partial obstructions such as display notches. If you only want additional margins around the scrollbar, see [mainAxisMargin].
+无 setter
+用于在滚动条的起点、终点，以及其边到最近边缘之间进行内缩的间距量，单位为逻辑像素。
 
-Defaults to [EdgeInsets.zero]. Offsets from all four directions must be greater than or equal to zero.
+通常设为当前的 [MediaQueryData.padding]，以避免屏幕缺口等局部遮挡。如果只是想在滚动条周围添加额外边距，请参见 [mainAxisMargin]。
 
-For RTL (right-to-left) support, you can provide [EdgeInsetsDirectional], but you must also provide a non-null [textDirection] to properly resolve the padding values. The scrollbar will automatically adjust the padding based on the text direction.
+默认为 [EdgeInsets.zero]。四个方向的偏移量都必须大于等于零。
+
+为支持 RTL（从右到左）布局，可以提供 [EdgeInsetsDirectional]，但同时必须提供非空的 [textDirection] 才能正确解析内边距的值。滚动条会根据文字方向自动调整内边距。
 
 ### radius
-no setter
-[Radius] of corners if the scrollbar should have rounded corners.
 
-Scrollbar will be rectangular if [radius] is null.
+无 setter
+如果滚动条应有圆角，则为圆角的 [Radius]。
+
+若 [radius] 为 null，滚动条将呈矩形。
 
 ### scrollbarOrientation
-no setter
+
+无 setter
 {@template flutter.widgets.Scrollbar.scrollbarOrientation}
-Dictates the orientation of the scrollbar.
+决定滚动条的方向。
 
-[ScrollbarOrientation.top] places the scrollbar on top of the screen. [ScrollbarOrientation.bottom] places the scrollbar on the bottom of the screen. [ScrollbarOrientation.left] places the scrollbar on the left of the screen. [ScrollbarOrientation.right] places the scrollbar on the right of the screen.
+[ScrollbarOrientation.top] 将滚动条放置在屏幕顶部。[ScrollbarOrientation.bottom] 将滚动条放置在屏幕底部。[ScrollbarOrientation.left] 将滚动条放置在屏幕左侧。[ScrollbarOrientation.right] 将滚动条放置在屏幕右侧。
 
-[ScrollbarOrientation.top] and [ScrollbarOrientation.bottom] can only be used with a vertical scroll. [ScrollbarOrientation.left] and [ScrollbarOrientation.right] can only be used with a horizontal scroll.
+[ScrollbarOrientation.top] 和 [ScrollbarOrientation.bottom] 只能用于垂直滚动。[ScrollbarOrientation.left] 和 [ScrollbarOrientation.right] 只能用于水平滚动。
 
-For a vertical scroll the orientation defaults to [ScrollbarOrientation.right] for [TextDirection.ltr] and [ScrollbarOrientation.left] for [TextDirection.rtl]. For a horizontal scroll the orientation defaults to [ScrollbarOrientation.bottom].
+对于垂直滚动，方向默认在 [TextDirection.ltr] 下为 [ScrollbarOrientation.right]，在 [TextDirection.rtl] 下为 [ScrollbarOrientation.left]。对于水平滚动，方向默认为 [ScrollbarOrientation.bottom]。
 {@endtemplate}
 
 ### shape
-no setter
-The [OutlinedBorder] of the scrollbar's thumb.
 
-Only one of [radius] and [shape] may be specified. For a rounded rectangle, it's simplest to just specify [radius]. By default, the scrollbar thumb's shape is a simple rectangle.
+无 setter
+滚动条滑块的 [OutlinedBorder]。
 
-If [shape] is specified, the thumb will take the shape of the passed [OutlinedBorder] and fill itself with [color] (or grey if it is unspecified).
+[radius] 和 [shape] 只能指定其中一个。如果只是想要圆角矩形，直接指定 [radius] 最简单。默认情况下，滚动条滑块的形状是一个简单的矩形。
+
+如果指定了 [shape]，滑块将采用传入的 [OutlinedBorder] 的形状，并用 [color]（未指定时为灰色）填充。
 
 ### textDirection
-no setter
-[TextDirection] of the [BuildContext] which dictates the side of the screen the scrollbar appears in (the trailing side). Must be set prior to calling paint.
+
+无 setter
+[BuildContext] 的 [TextDirection]，决定滚动条出现在屏幕的哪一侧（即末端一侧）。必须在调用 paint 之前设置。
 
 ### thickness
-no setter
-Thickness of the scrollbar in its cross-axis in logical pixels. Mustn't be null.
+
+无 setter
+滚动条在其交叉轴方向上的厚度，单位为逻辑像素。不能为 null。
 
 ### trackBorderColor
-no setter
-[Color] of the track border. Mustn't be null.
+
+无 setter
+轨道边框的 [Color]。不能为 null。
 
 ### trackColor
-no setter
-[Color] of the track. Mustn't be null.
+
+无 setter
+轨道的 [Color]。不能为 null。
 
 ### trackRadius
-no setter
-[Radius] of corners of the Scrollbar's track.
 
-Scrollbar's track will be rectangular if [trackRadius] is null.
+无 setter
+Scrollbar 轨道圆角的 [Radius]。
+
+若 [trackRadius] 为 null，Scrollbar 的轨道将呈矩形。
 
 ## 实例方法
 
@@ -163,7 +179,7 @@ Scrollbar's track will be rectangular if [trackRadius] is null.
 double getThumbScrollOffset()
 ```
 
-The thumb's corresponding scroll offset in the track.
+滑块在轨道中对应的滚动偏移量。
 
 ### getTrackToScroll
 
@@ -171,9 +187,9 @@ The thumb's corresponding scroll offset in the track.
 double getTrackToScroll(double thumbOffsetLocal)
 ```
 
-Convert between a thumb track position and the corresponding scroll position.
+在滑块轨道位置与对应的滚动位置之间进行转换。
 
-The `thumbOffsetLocal` argument is a position in the thumb track.
+参数 `thumbOffsetLocal` 是滑块轨道中的一个位置。
 
 ### hitTestInteractive
 
@@ -185,9 +201,9 @@ bool hitTestInteractive(
 })
 ```
 
-Same as hitTest, but includes some padding when the [PointerEvent] is caused by [PointerDeviceKind.touch] to make sure that the region isn't too small to be interacted with by the user.
+与 hitTest 相同，但在 [PointerEvent] 由 [PointerDeviceKind.touch] 触发时会包含一些内边距，以确保该区域不会小到用户难以交互。
 
-The hit test area for hovering with [PointerDeviceKind.mouse] over the scrollbar also uses this extra padding. This is to make it easier to interact with the scrollbar by presenting it to the mouse for interaction based on proximity. When `forHover` is true, the larger hit test area will be used.
+使用 [PointerDeviceKind.mouse] 悬停在滚动条上时的命中测试区域同样会使用这一额外的内边距。这是为了更方便与滚动条交互，使其能基于接近程度就响应鼠标。当 `forHover` 为 true 时，将使用这一更大的命中测试区域。
 
 ### hitTestOnlyThumbInteractive
 
@@ -198,7 +214,7 @@ bool hitTestOnlyThumbInteractive(
 )
 ```
 
-Same as hitTestInteractive, but excludes the track portion of the scrollbar. Used to evaluate interactions with only the scrollbar thumb.
+与 hitTestInteractive 相同，但排除了滚动条的轨道部分。用于仅判断与滚动条滑块的交互。
 
 ### update
 
@@ -206,9 +222,9 @@ Same as hitTestInteractive, but excludes the track portion of the scrollbar. Use
 void update(ScrollMetrics metrics, AxisDirection axisDirection)
 ```
 
-Update with new [ScrollMetrics]. If the metrics change, the scrollbar will show and redraw itself based on these new metrics.
+使用新的 [ScrollMetrics] 更新。如果度量值发生变化，滚动条会根据这些新的度量值显示并重绘自身。
 
-The scrollbar will remain on screen.
+滚动条会保持显示在屏幕上。
 
 ### updateThickness
 
@@ -216,5 +232,4 @@ The scrollbar will remain on screen.
 void updateThickness(double nextThickness, Radius nextRadius)
 ```
 
-Update and redraw with new scrollbar thickness and radius.
-
+使用新的滚动条厚度和圆角更新并重绘。

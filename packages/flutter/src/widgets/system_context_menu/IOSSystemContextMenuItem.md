@@ -3,21 +3,22 @@ title: IOSSystemContextMenuItem
 slug: IOSSystemContextMenuItem-class
 ---
 
-Describes a context menu button that will be rendered in the iOS system context menu and not by Flutter itself.
+描述一个将由 iOS 系统上下文菜单渲染、而非由 Flutter 自身渲染的上下文菜单按钮。
 
-See also:
+另请参阅：
 
-- [SystemContextMenu], a widget that can be used to display the system context menu.
-- [IOSSystemContextMenuItemData], which performs a similar role but at the method channel level and mirrors the requirements of the method channel API.
-- [ContextMenuButtonItem], which performs a similar role for Flutter-drawn context menus.
+- [SystemContextMenu]，一个可用于显示系统上下文菜单的组件。
+- [IOSSystemContextMenuItemData]，它承担类似的角色，但处于 method channel 层面，并对应 method channel API 的要求。
+- [ContextMenuButtonItem]，它为由 Flutter 绘制的上下文菜单承担类似的角色。
 
 ## 实例属性
 
 ### title
-no setter
-The text to display to the user.
 
-Not exposed for some built-in menu items whose title is always set by the platform.
+无 setter
+向用户显示的文本。
+
+对于某些内置菜单项，其标题始终由平台设置，因此不对外暴露。
 
 ## 实例方法
 
@@ -29,5 +30,4 @@ IOSSystemContextMenuItemData getData(
 )
 ```
 
-Returns the representation of this class used by method channels.
-
+返回此类在 method channel 中使用的表示形式。

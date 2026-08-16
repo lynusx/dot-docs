@@ -3,51 +3,51 @@ title: TweenAnimationBuilder
 slug: TweenAnimationBuilder-class
 ---
 
-[Widget] builder that animates a property of a [Widget] to a target value whenever the target value changes.
+一个 [Widget] 构建器，每当目标值发生变化时，就会将 [Widget] 的某个属性动画过渡到该目标值。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=l9uHB8VXZOg}
 
-The type of the animated property ([Color], [Rect], [double], etc.) is defined via the type of the provided [tween] (e.g. [ColorTween], [RectTween], [Tween<double>], etc.).
+动画属性的类型（[Color]、[Rect]、[double] 等）由所提供的 [tween] 的类型决定（例如 [ColorTween]、[RectTween]、[Tween<double>] 等）。
 
-The [tween] also defines the target value for the animation: When the widget first builds, it animates from [Tween.begin] to [Tween.end]. A new animation can be triggered anytime by providing a new [tween] with a new [Tween.end] value. The new animation runs from the current animation value (which may be [Tween.end] of the old [tween], if that animation completed) to [Tween.end] of the new [tween].
+[tween] 同时也定义了动画的目标值：组件首次构建时，会从 [Tween.begin] 动画过渡到 [Tween.end]。通过提供带有新 [Tween.end] 值的新 [tween]，可以随时触发一个新的动画。新动画会从当前动画值（如果旧的 [tween] 动画已经完成，该值可能就是它的 [Tween.end]）过渡到新 [tween] 的 [Tween.end]。
 
-The animation is further customized by providing a [curve] and [duration].
+还可以通过提供 [curve] 和 [duration] 来进一步定制动画。
 
-The current value of the animation along with the [child] is passed to the [builder] callback, which is expected to build a [Widget] based on the current animation value. The [builder] is called throughout the animation for every animation value until [Tween.end] is reached.
+动画的当前值连同 [child] 会一起传给 [builder] 回调，该回调需要根据当前动画值构建一个 [Widget]。在动画过程中，每个动画值都会调用一次 [builder]，直到到达 [Tween.end] 为止。
 
-A provided [onEnd] callback is called whenever an animation completes. Registering an [onEnd] callback my be useful to trigger an action (like another animation) at the end of the current animation.
+提供的 [onEnd] 回调会在每次动画完成时被调用。注册 [onEnd] 回调对于在当前动画结束时触发某个动作（例如另一个动画）很有用。
 
-## Performance optimizations
+## 性能优化
 
-If your [builder] function contains a subtree that does not depend on the animation, it's more efficient to build that subtree once instead of rebuilding it on every animation tick.
+如果你的 [builder] 函数中包含一个不依赖动画的子树，那么只构建这个子树一次，而不是在每个动画帧都重建它，效率会更高。
 
-If you pass the pre-built subtree as the [child] parameter, the AnimatedBuilder will pass it back to your builder function so that you can incorporate it into your build.
+如果你将预先构建好的子树作为 [child] 参数传入，AnimatedBuilder 会把它传回给你的 builder 函数，这样你就可以将其纳入构建结果中。
 
-Using this pre-built child is entirely optional, but can improve performance significantly in some cases and is therefore a good practice.
+使用这种预构建的 child 完全是可选的，但在某些情况下可以显著提升性能，因此是一种良好实践。
 
-## Ownership of the [Tween]
+## [Tween] 的所有权
 
-The [TweenAnimationBuilder] takes full ownership of the provided [tween] instance and it will mutate it. Once a [Tween] has been passed to a [TweenAnimationBuilder], its properties should not be accessed or changed anymore to avoid interference with the [TweenAnimationBuilder].
+[TweenAnimationBuilder] 会完全接管所提供的 [tween] 实例的所有权，并会修改它。一旦 [Tween] 被传给 [TweenAnimationBuilder]，就不应再访问或修改它的属性，以避免与 [TweenAnimationBuilder] 发生冲突。
 
-It is good practice to never store a [Tween] provided to a [TweenAnimationBuilder] in an instance variable to avoid accidental modifications of the [Tween].
+一个好的实践是：永远不要把传给 [TweenAnimationBuilder] 的 [Tween] 存储在实例变量中，以避免对该 [Tween] 的意外修改。
 
-## Example Code
+## 示例代码
 
 {@tool dartpad}
-This example shows an [IconButton] that "zooms" in when the widget first builds (its size smoothly increases from 0 to 24) and whenever the button is pressed, it smoothly changes its size to the new target value of either 48 or 24.
+本示例展示了一个 [IconButton]：组件首次构建时会"放大"进入（其尺寸从 0 平滑增大到 24），此后每次按下该按钮，其尺寸都会平滑变化到新的目标值 48 或 24。
 
 ** See code in examples/api/lib/widgets/tween_animation_builder/tween_animation_builder.0.dart **
 {@end-tool}
 
-## Relationship to [ImplicitlyAnimatedWidget]s and [AnimatedWidget]s
+## 与 [ImplicitlyAnimatedWidget] 和 [AnimatedWidget] 的关系
 
-The [ImplicitlyAnimatedWidget] has many subclasses that provide animated versions of regular widgets. These subclasses (like [AnimatedOpacity], [AnimatedContainer], [AnimatedSize], etc.) animate changes in their properties smoothly and they are easier to use than this general-purpose builder. However, [TweenAnimationBuilder] (which itself is a subclass of [ImplicitlyAnimatedWidget]) is handy for animating any widget property to a given target value even when the framework (or third-party widget library) doesn't ship with an animated version of that widget.
+[ImplicitlyAnimatedWidget] 有许多子类，为常规组件提供了带动画效果的版本。这些子类（如 [AnimatedOpacity]、[AnimatedContainer]、[AnimatedSize] 等）能平滑地为其属性变化添加动画，并且比这个通用构建器更易于使用。不过，[TweenAnimationBuilder]（它本身也是 [ImplicitlyAnimatedWidget] 的一个子类）在框架（或第三方组件库）未提供某个组件的动画版本时，可以很方便地将该组件的任意属性动画过渡到给定的目标值。
 
-Those [ImplicitlyAnimatedWidget]s (including this [TweenAnimationBuilder]) all manage an internal [AnimationController] to drive the animation. If you want more control over the animation than just setting a target value, [duration], and [curve], have a look at (subclasses of) [AnimatedWidget]s. For those, you have to manually manage an [AnimationController] giving you full control over the animation. An example of an [AnimatedWidget] is the [AnimatedBuilder], which can be used similarly to this [TweenAnimationBuilder], but unlike the latter it is powered by a developer-managed [AnimationController].
+这些 [ImplicitlyAnimatedWidget]（包括本 [TweenAnimationBuilder]）都在内部管理一个 [AnimationController] 来驱动动画。如果你想获得比仅设置目标值、[duration] 和 [curve] 更多的动画控制权，可以看看 [AnimatedWidget]（及其子类）。对于这些组件，你需要手动管理一个 [AnimationController]，从而获得对动画的完全控制。[AnimatedBuilder] 就是 [AnimatedWidget] 的一个例子，它的用法与本 [TweenAnimationBuilder] 类似，但与后者不同的是，它是由开发者自行管理的 [AnimationController] 驱动的。
 
-See also:
+另请参阅：
 
-- [ValueListenableBuilder], a widget whose content stays synced with a [ValueListenable] instead of a [Tween].
+- [ValueListenableBuilder]：一个内容与 [ValueListenable] 保持同步（而非与 [Tween] 同步）的组件。
 
 ## 构造函数
 
@@ -65,38 +65,40 @@ const TweenAnimationBuilder({
 })
 ```
 
-Creates a [TweenAnimationBuilder].
+创建一个 [TweenAnimationBuilder]。
 
-The [TweenAnimationBuilder] takes full ownership of the provided [tween] instance and mutates it. Once a [Tween] has been passed to a [TweenAnimationBuilder], its properties should not be accessed or changed anymore to avoid interference with the [TweenAnimationBuilder].
+[TweenAnimationBuilder] 会完全接管所提供的 [tween] 实例的所有权，并会修改它。一旦 [Tween] 被传给 [TweenAnimationBuilder]，就不应再访问或修改它的属性，以避免与 [TweenAnimationBuilder] 发生冲突。
 
 ## 实例属性
 
 ### builder
-Called every time the animation value changes.
 
-The current animation value is passed to the builder along with the [child]. The builder should build a [Widget] based on the current animation value and incorporate the [child] into it, if it is non-null.
+每次动画值发生变化时都会被调用。
+
+当前动画值连同 [child] 会一起传给该 builder。builder 应根据当前动画值构建一个 [Widget]，并在 [child] 非空时将其纳入构建结果中。
 
 ### child
-The child widget to pass to the builder.
 
-If a builder callback's return value contains a subtree that does not depend on the animation, it's more efficient to build that subtree once instead of rebuilding it on every animation tick.
+传给 builder 的子组件。
 
-If the pre-built subtree is passed as the child parameter, the [TweenAnimationBuilder] will pass it back to the [builder] function so that it can be incorporated into the build.
+如果 builder 回调的返回值中包含一个不依赖动画的子树，那么只构建这个子树一次，而不是在每个动画帧都重建它，效率会更高。
 
-Using this pre-built child is entirely optional, but can improve performance significantly in some cases and is therefore a good practice.
+如果将预先构建好的子树作为 child 参数传入，[TweenAnimationBuilder] 会把它传回给 [builder] 函数，这样就可以将其纳入构建结果中。
+
+使用这种预构建的 child 完全是可选的，但在某些情况下可以显著提升性能，因此是一种良好实践。
 
 ### tween
-Defines the target value for the animation.
 
-When the widget first builds, the animation runs from [Tween.begin] to [Tween.end], if [Tween.begin] is non-null. A new animation can be triggered at anytime by providing a new [Tween] with a new [Tween.end] value. The new animation runs from the current animation value (which may be [Tween.end] of the old [tween], if that animation completed) to [Tween.end] of the new [tween]. The [Tween.begin] value is ignored except for the initial animation that is triggered when the widget builds for the first time.
+定义该动画的目标值。
 
-Any (subclass of) [Tween] is accepted as an argument. For example, to animate the height or width of a [Widget], use a [Tween<double>], or check out the [ColorTween] to animate the color property of a [Widget].
+组件首次构建时，如果 [Tween.begin] 非空，动画会从 [Tween.begin] 运行到 [Tween.end]。通过提供带有新 [Tween.end] 值的新 [Tween]，可以随时触发一个新的动画。新动画会从当前动画值（如果旧的 [tween] 动画已经完成，该值可能就是它的 [Tween.end]）过渡到新 [tween] 的 [Tween.end]。除了组件首次构建时触发的初始动画外，[Tween.begin] 的值都会被忽略。
 
-Any [Tween] provided must have a non-null [Tween.end] value.
+任何（[Tween] 的子类）都可以作为参数传入。例如，要为 [Widget] 的高度或宽度添加动画，可以使用 [Tween<double>]；要为 [Widget] 的颜色属性添加动画，可以使用 [ColorTween]。
 
-## Ownership
+所提供的任何 [Tween] 都必须具有非空的 [Tween.end] 值。
 
-The [TweenAnimationBuilder] takes full ownership of the provided [Tween] and it will mutate the [Tween]. Once a [Tween] instance has been passed to [TweenAnimationBuilder] its properties should not be accessed or changed anymore to avoid any interference with the [TweenAnimationBuilder]. If you need to change the [Tween], create a **new instance** with the new values.
+## 所有权
 
-It is good practice to never store a [Tween] provided to a [TweenAnimationBuilder] in an instance variable to avoid accidental modifications of the [Tween].
+[TweenAnimationBuilder] 会完全接管所提供 [Tween] 的所有权，并会修改该 [Tween]。一旦某个 [Tween] 实例被传给 [TweenAnimationBuilder]，就不应再访问或修改它的属性，以避免与 [TweenAnimationBuilder] 发生任何冲突。如果需要更改 [Tween]，请用新的值创建一个**新实例**。
 
+一个好的实践是：永远不要把传给 [TweenAnimationBuilder] 的 [Tween] 存储在实例变量中，以避免对该 [Tween] 的意外修改。

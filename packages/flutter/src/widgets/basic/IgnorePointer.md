@@ -3,42 +3,42 @@ title: IgnorePointer
 slug: IgnorePointer-class
 ---
 
-A widget that is invisible during hit testing.
+一个在命中测试期间不可见的组件。
 
-When [ignoring] is true, this widget (and its subtree) is invisible to hit testing. It still consumes space during layout and paints its child as usual. It just cannot be the target of located events, because it returns false from [RenderBox.hitTest].
+当 [ignoring] 为 true 时，该组件（及其子树）在命中测试中不可见。它在布局期间仍会占用空间，并像往常一样绘制其子组件。它只是不能成为定位事件的目标，因为它会让 [RenderBox.hitTest] 返回 false。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=qV9pqHWxYgI}
 
 {@tool dartpad}
-The following sample has an [IgnorePointer] widget wrapping the `Column` which contains a button. When [ignoring] is set to `true` anything inside the `Column` can not be tapped. When [ignoring] is set to `false` anything inside the `Column` can be tapped.
+以下示例中的 [IgnorePointer] 组件包裹了一个包含按钮的 `Column`。当 [ignoring] 设为 `true` 时，`Column` 内的任何内容都无法被点击。当 [ignoring] 设为 `false` 时，`Column` 内的任何内容都可以被点击。
 
 ** See code in examples/api/lib/widgets/basic/ignore_pointer.0.dart **
 {@end-tool}
 
 ## Semantics
 
-Using this class may also affect how the semantics subtree underneath is collected.
+使用这个类也可能影响下方语义子树的收集方式。
 
 {@template flutter.widgets.IgnorePointer.semantics}
-If [ignoring] is true, pointer-related [SemanticsAction]s are removed from the semantics subtree. Otherwise, the subtree remains untouched.
+如果 [ignoring] 为 true，语义子树中与指针相关的 [SemanticsAction] 会被移除。否则，该子树保持不变。
 {@endtemplate}
 
 {@template flutter.widgets.IgnorePointer.ignoringSemantics}
-The usages of [ignoringSemantics] are deprecated and not recommended. This property was introduced to workaround the semantics behavior of the [IgnorePointer] and its friends before v3.8.0-12.0.pre.
+[ignoringSemantics] 的用法已被弃用，不建议使用。引入该属性是为了在 v3.8.0-12.0.pre 之前绕过 [IgnorePointer] 及其相关组件的语义行为问题。
 
-Before that version, entire semantics subtree is dropped if [ignoring] is true. Developers can only use [ignoringSemantics] to preserver the semantics subtrees.
+在那个版本之前，如果 [ignoring] 为 true，整个语义子树都会被丢弃。开发者只能使用 [ignoringSemantics] 来保留语义子树。
 
-After that version, with [ignoring] set to true, it only prevents semantics user actions in the semantics subtree but leaves the other [SemanticsProperties] intact. Therefore, the [ignoringSemantics] is no longer needed.
+在那个版本之后，将 [ignoring] 设为 true 时，只会阻止语义子树中的用户操作，而其他 [SemanticsProperties] 保持不变。因此，不再需要 [ignoringSemantics]。
 
-If [ignoringSemantics] is true, the semantics subtree is dropped. Therefore, the subtree will be invisible to assistive technologies.
+如果 [ignoringSemantics] 为 true，语义子树会被丢弃。因此，该子树对辅助技术将不可见。
 
-If [ignoringSemantics] is false, the semantics subtree is collected as usual.
+如果 [ignoringSemantics] 为 false，语义子树会照常收集。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [AbsorbPointer], which also prevents its children from receiving pointer events but is itself visible to hit testing.
-- [SliverIgnorePointer], the sliver version of this widget.
+- [AbsorbPointer]，它同样会阻止其子组件接收指针事件，但自身在命中测试中可见。
+- [SliverIgnorePointer]，该组件的 sliver 版本。
 
 ## 构造函数
 
@@ -53,23 +53,24 @@ const IgnorePointer({
 })
 ```
 
-Creates a widget that is invisible to hit testing.
+创建一个在命中测试中不可见的组件。
 
 ## 实例属性
 
 ### ignoring
-Whether this widget is ignored during hit testing.
 
-Regardless of whether this widget is ignored during hit testing, it will still consume space during layout and be visible during painting.
+该组件在命中测试期间是否被忽略。
+
+无论这个组件在命中测试期间是否被忽略，它在布局期间都会照常占用空间，在绘制期间也照常可见。
 
 {@macro flutter.widgets.IgnorePointer.semantics}
 
-Defaults to true.
+默认为 true。
 
 ### ignoringSemantics
-Whether the semantics of this widget is ignored when compiling the semantics subtree.
+
+在编译语义子树时是否忽略该组件的语义。
 
 {@macro flutter.widgets.IgnorePointer.ignoringSemantics}
 
-See [SemanticsNode] for additional information about the semantics tree.
-
+关于语义树的更多信息，请参阅 [SemanticsNode]。

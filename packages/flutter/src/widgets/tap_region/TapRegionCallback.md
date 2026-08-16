@@ -7,11 +7,10 @@ slug: TapRegionCallback-typedef
 typedef TapRegionCallback = void Function(PointerDownEvent event)
 ```
 
-Signature for a callback called for a [PointerDownEvent] relative to a [TapRegion].
+相对于某个 [TapRegion] 的 [PointerDownEvent] 所调用的回调签名。
 
-See also:
+另请参阅：
 
-- [TapRegion.onTapOutside], which is of this type.
-- [TapRegion.onTapInside], which is of this type.
-- [TapRegionUpCallback], which is similar but for [PointerUpEvent]s.
-
+- [TapRegion.onTapOutside]，属于此类型。
+- [TapRegion.onTapInside]，属于此类型。
+- [TapRegionUpCallback]，与此类似，但针对 [PointerUpEvent]。

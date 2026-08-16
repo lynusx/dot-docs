@@ -3,16 +3,16 @@ title: TwoDimensionalChildDelegate
 slug: TwoDimensionalChildDelegate-class
 ---
 
-A delegate that supplies children for scrolling in two dimensions.
+一个为二维滚动提供子组件的委托。
 
-A [TwoDimensionalScrollView] lazily constructs its box children to avoid creating more children than are visible through the [TwoDimensionalViewport]. Rather than receiving children as an explicit [List], it receives its children using a [TwoDimensionalChildDelegate].
+[TwoDimensionalScrollView] 会惰性构建其盒状子组件，以避免创建比 [TwoDimensionalViewport] 中可见数量更多的子组件。它不是接收显式的子组件 [List]，而是通过 [TwoDimensionalChildDelegate] 接收子组件。
 
-As a ChangeNotifier, this delegate allows subclasses to notify its listeners (typically as a subclass of [RenderTwoDimensionalViewport]) to rebuild when aspects of the delegate change. When values returned by getters or builders on this delegate change, [notifyListeners] should be called. This signals to the [RenderTwoDimensionalViewport] that the getters and builders need to be re-queried to update the layout of children in the viewport.
+作为一个 ChangeNotifier，该委托允许子类（通常是 [RenderTwoDimensionalViewport] 的某个子类）在委托的某些方面发生变化时通知其监听器进行重建。当此委托上的 getter 或构建器所返回的值发生变化时，应调用 [notifyListeners]。这会向 [RenderTwoDimensionalViewport] 发出信号，表明需要重新查询这些 getter 和构建器，以更新视口中子组件的布局。
 
-See also:
+另请参阅：
 
-- [TwoDimensionalChildBuilderDelegate], an concrete subclass of this that lazily builds children on demand.
-- [TwoDimensionalChildListDelegate], an concrete subclass of this that uses a two dimensional array to layout children.
+- [TwoDimensionalChildBuilderDelegate]，此类的一个具体子类，按需惰性构建子组件。
+- [TwoDimensionalChildListDelegate]，此类的一个具体子类，使用二维数组来布局子组件。
 
 ## 构造函数
 
@@ -22,7 +22,7 @@ See also:
 TwoDimensionalChildDelegate()
 ```
 
-Creates a delegate that supplies children for scrolling in two dimensions.
+创建一个为二维滚动提供子组件的委托。
 
 ## 实例方法
 
@@ -35,11 +35,11 @@ Widget? build(
 )
 ```
 
-Returns the child with the given [ChildVicinity], which is described in terms of x and y indices.
+返回具有给定 [ChildVicinity]（以 x、y 索引描述）的子组件。
 
-Subclasses must implement this function and will typically wrap their children in [RepaintBoundary] widgets.
+子类必须实现此函数，并通常会将其子组件包裹在 [RepaintBoundary] 组件中。
 
-The values returned by this method are cached. To indicate that the widgets have changed, a new delegate must be provided, and the new delegate's [shouldRebuild] method must return true. Alternatively, calling [notifyListeners] will allow the same delegate to be used.
+此方法返回的值会被缓存。若要表明组件已发生变化，必须提供一个新的委托，且新委托的 [shouldRebuild] 方法必须返回 true。或者，调用 [notifyListeners] 也可以继续使用同一个委托。
 
 ### shouldRebuild
 
@@ -49,9 +49,8 @@ bool shouldRebuild(
 )
 ```
 
-Called whenever a new instance of the child delegate class is provided.
+每当提供了一个新的子组件委托实例时调用。
 
-If the new instance represents different information than the old instance, then the method should return true, otherwise it should return false.
+如果新实例所表示的信息与旧实例不同，该方法应返回 true，否则应返回 false。
 
-If the method returns false, then the [build] call might be optimized away.
-
+如果该方法返回 false，[build] 调用可能会被优化掉。

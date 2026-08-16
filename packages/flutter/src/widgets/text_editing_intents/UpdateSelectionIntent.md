@@ -3,7 +3,7 @@ title: UpdateSelectionIntent
 slug: UpdateSelectionIntent-class
 ---
 
-An [Intent] that represents a user interaction that attempts to change the selection in an input field.
+一个 [Intent]，代表用户尝试更改输入框中选区的交互操作。
 
 ## 构造函数
 
@@ -17,16 +17,18 @@ const UpdateSelectionIntent(
 )
 ```
 
-Creates an [UpdateSelectionIntent].
+创建一个 [UpdateSelectionIntent]。
 
 ## 实例属性
 
 ### cause
+
 {@macro flutter.widgets.TextEditingIntents.cause}
 
 ### currentTextEditingValue
-The [TextEditingValue] that this [Intent]'s action should perform on.
+
+该 [Intent] 对应的 action 应作用于的 [TextEditingValue]。
 
 ### newSelection
-The new [TextSelection] the input field should adopt.
 
+输入框应采用的新 [TextSelection]。

@@ -3,29 +3,29 @@ title: RestorableProperty
 slug: RestorableProperty-class
 ---
 
-Manages an object of type `T`, whose value a [State] object wants to have restored during state restoration.
+管理一个类型为 `T` 的对象，[State] 对象希望在状态恢复期间恢复该对象的值。
 
-The property wraps an object of type `T`. It knows how to store its value in the restoration data and it knows how to re-instantiate that object from the information it previously stored in the restoration data.
+该属性包装了一个类型为 `T` 的对象。它知道如何将其值存储到恢复数据中，也知道如何根据先前存储在恢复数据中的信息重新实例化该对象。
 
-The knowledge of how to store the wrapped object in the restoration data is encoded in the [toPrimitives] method and the knowledge of how to re-instantiate the object from that data is encoded in the [fromPrimitives] method. A call to [toPrimitives] must return a representation of the wrapped object that can be serialized with the [StandardMessageCodec]. If any collections (e.g. [List]s, [Map]s, etc.) are returned, they must not be modified after they have been returned from [toPrimitives]. At a later point in time (which may be after the application restarted), the data obtained from [toPrimitives] may be handed back to the property's [fromPrimitives] method to restore it to the previous state described by that data.
+如何将被包装的对象存储到恢复数据中，这部分知识被编码在 [toPrimitives] 方法中；如何根据这些数据重新实例化该对象，这部分知识被编码在 [fromPrimitives] 方法中。调用 [toPrimitives] 必须返回一个可以用 [StandardMessageCodec] 序列化的、表示被包装对象的表示形式。如果返回了任何集合（例如 [List]、[Map] 等），在这些集合从 [toPrimitives] 返回之后就不得再被修改。在之后的某个时间点（可能是应用重启之后），从 [toPrimitives] 获取的数据可能会被交回给属性的 [fromPrimitives] 方法，以将其恢复到该数据所描述的先前状态。
 
-A [RestorableProperty] needs to be registered to a [RestorationMixin] using a restoration ID that is unique within the mixin. The [RestorationMixin] provides and manages the [RestorationBucket], in which the data returned by [toPrimitives] is stored.
+[RestorableProperty] 需要使用一个在所属 mixin 内唯一的恢复 ID 注册到 [RestorationMixin]。[RestorationMixin] 提供并管理 [RestorationBucket]，[toPrimitives] 返回的数据就存储在其中。
 
-Whenever the value returned by [toPrimitives] (or the [enabled] getter) changes, the [RestorableProperty] must call [notifyListeners]. This will trigger the [RestorationMixin] to update the data it has stored for the property in its [RestorationBucket] to the latest information returned by [toPrimitives].
+每当 [toPrimitives] 返回的值（或 [enabled] getter）发生变化时，[RestorableProperty] 必须调用 [notifyListeners]。这会触发 [RestorationMixin] 将其在 [RestorationBucket] 中为该属性存储的数据更新为 [toPrimitives] 返回的最新信息。
 
-When the property is registered with the [RestorationMixin], the mixin checks whether there is any restoration data available for the property. If data is available, the mixin calls [fromPrimitives] on the property, which must return an object that matches the object the property wrapped when the provided restoration data was obtained from [toPrimitives]. If no restoration data is available to restore the property's wrapped object from, the mixin calls [createDefaultValue]. The value returned by either of those methods is then handed to the property's [initWithValue] method.
+当该属性注册到 [RestorationMixin] 时，该 mixin 会检查是否存在该属性可用的恢复数据。如果存在，mixin 会对该属性调用 [fromPrimitives]，该调用必须返回一个与提供该恢复数据时属性所包装的对象（即当时通过 [toPrimitives] 获取该数据时的对象）相匹配的对象。如果没有可用于恢复该属性所包装对象的恢复数据，mixin 会调用 [createDefaultValue]。这两个方法中任一方法返回的值随后都会传给该属性的 [initWithValue] 方法。
 
-Usually, subclasses of [RestorableProperty] hold on to the value provided to them in [initWithValue] and make it accessible to the [State] object that owns the property. This [RestorableProperty] base class, however, has no opinion about what to do with the value provided to [initWithValue].
+通常，[RestorableProperty] 的子类会保留 [initWithValue] 传给它们的值，并使其可供拥有该属性的 [State] 对象访问。不过，[RestorableProperty] 这个基类本身并不规定应当如何处理传给 [initWithValue] 的值。
 
-The [RestorationMixin] may call [fromPrimitives]/[createDefaultValue] followed by [initWithValue] multiple times throughout the life of a [RestorableProperty]: Whenever new restoration data is made available to the [RestorationMixin] the property is registered with, the cycle of calling [fromPrimitives] (if the new restoration data contains information to restore the property from) or [createDefaultValue] (if no information for the property is available in the new restoration data) followed by a call to [initWithValue] repeats. Whenever [initWithValue] is called, the property should forget the old value it was wrapping and re-initialize itself with the newly provided value.
+在一个 [RestorableProperty] 的生命周期中，[RestorationMixin] 可能会多次调用 [fromPrimitives]/[createDefaultValue]，随后再调用 [initWithValue]：每当有新的恢复数据提供给该属性所注册的 [RestorationMixin] 时，就会重复这样的循环——调用 [fromPrimitives]（如果新的恢复数据中包含可用于恢复该属性的信息）或调用 [createDefaultValue]（如果新的恢复数据中没有该属性的相关信息），随后再调用 [initWithValue]。每当调用 [initWithValue] 时，该属性都应当忘记它之前包装的旧值，并使用新提供的值重新初始化自身。
 
-In a typical use case, a subclass of [RestorableProperty] is instantiated either to initialize a member variable of a [State] object or within [State.initState]. It is then registered to a [RestorationMixin] in [RestorationMixin.restoreState] and later [dispose]ed in [State.dispose]. For less common use cases (e.g. if the value stored in a [RestorableProperty] is only needed while the [State] object is in a certain state), a [RestorableProperty] may be registered with a [RestorationMixin] any time after [RestorationMixin.restoreState] has been called for the first time. A [RestorableProperty] may also be unregistered from a [RestorationMixin] before the owning [State] object is disposed by calling [RestorationMixin.unregisterFromRestoration]. This is uncommon, though, and will delete the information that the property contributed from the restoration data (meaning the value of the property will no longer be restored during a future state restoration).
+在典型的使用场景中，[RestorableProperty] 的子类要么在初始化 [State] 对象的成员变量时被实例化，要么在 [State.initState] 中被实例化。随后它会在 [RestorationMixin.restoreState] 中注册到某个 [RestorationMixin]，并最终在 [State.dispose] 中被 [dispose]。在不太常见的使用场景中（例如某个 [RestorableProperty] 中存储的值只在 [State] 对象处于特定状态时才需要），可以在首次调用 [RestorationMixin.restoreState] 之后的任意时刻将 [RestorableProperty] 注册到某个 [RestorationMixin]。也可以在拥有该属性的 [State] 对象被销毁之前，通过调用 [RestorationMixin.unregisterFromRestoration] 将某个 [RestorableProperty] 从 [RestorationMixin] 中取消注册。不过这种做法并不常见，它会从恢复数据中删除该属性贡献的信息（也就是说，该属性的值在未来的状态恢复中将不再被恢复）。
 
-See also:
+另请参阅：
 
-- [RestorableValue], which is a [RestorableProperty] that makes the wrapped value accessible to the owning [State] object via a `value` getter and setter.
-- [RestorationMixin], to which a [RestorableProperty] must be registered.
-- [RestorationManager], which describes how state restoration works in Flutter.
+- [RestorableValue]，一种 [RestorableProperty]，它通过一个 `value` getter 和 setter 使被包装的值可供所属的 [State] 对象访问。
+- [RestorationMixin]，[RestorableProperty] 必须注册到的对象。
+- [RestorationManager]，介绍了 Flutter 中状态恢复的工作原理。
 
 ## 构造函数
 
@@ -35,27 +35,30 @@ See also:
 RestorableProperty()
 ```
 
-Creates a [RestorableProperty].
+创建一个 [RestorableProperty]。
 
 ## 实例属性
 
 ### enabled
-no setter
-Whether the object currently returned by [toPrimitives] should be included in the restoration state.
 
-When this returns false, no information is included in the restoration data for this property and the property will be initialized to its default value (obtained from [createDefaultValue]) the next time that restoration data is used for state restoration.
+无 setter
+[toPrimitives] 当前返回的对象是否应当被包含在恢复状态中。
 
-Whenever the value returned by this getter changes, [notifyListeners] must be called. When the value changes from true to false, the information last retrieved from [toPrimitives] is removed from the restoration data. When it changes from false to true, [toPrimitives] is invoked to add the latest restoration information provided by this property to the restoration data.
+当该值返回 false 时，恢复数据中不会包含该属性的任何信息，下一次使用恢复数据进行状态恢复时，该属性会被初始化为其默认值（通过 [createDefaultValue] 获取）。
+
+每当该 getter 返回的值发生变化时，必须调用 [notifyListeners]。当该值从 true 变为 false 时，最近一次从 [toPrimitives] 获取的信息会从恢复数据中移除。当该值从 false 变为 true 时，会调用 [toPrimitives]，将该属性提供的最新恢复信息添加到恢复数据中。
 
 ### isRegistered
-no setter
-Whether this property is currently registered with a [RestorationMixin].
+
+无 setter
+该属性当前是否已注册到某个 [RestorationMixin]。
 
 ### state
-no setter
-The [State] object that this property is registered with.
 
-Must only be called when [isRegistered] is true.
+无 setter
+该属性所注册到的 [State] 对象。
+
+只能在 [isRegistered] 为 true 时调用。
 
 ## 实例方法
 
@@ -65,11 +68,11 @@ Must only be called when [isRegistered] is true.
 T createDefaultValue()
 ```
 
-Called by the [RestorationMixin] if no restoration data is available to restore the value of the property from to obtain the default value for the property.
+如果没有可用于恢复该属性值的恢复数据，[RestorationMixin] 会调用此方法以获取该属性的默认值。
 
-The method returns the default value that the property should wrap if no restoration data is available. After this is called, [initWithValue] will be called with this method's return value.
+该方法返回在没有可用恢复数据时该属性应当包装的默认值。调用此方法之后，会以其返回值作为参数调用 [initWithValue]。
 
-The method may be called multiple times throughout the life of the [RestorableProperty]. Whenever new restoration data has been provided to the [RestorationMixin] the property is registered to, either this method or [fromPrimitives] is called before [initWithValue] is invoked.
+在 [RestorableProperty] 的生命周期中，该方法可能会被多次调用。每当有新的恢复数据提供给该属性所注册的 [RestorationMixin] 时，都会在调用 [initWithValue] 之前先调用此方法或 [fromPrimitives]。
 
 ### fromPrimitives
 
@@ -77,11 +80,11 @@ The method may be called multiple times throughout the life of the [RestorablePr
 T fromPrimitives(Object? data)
 ```
 
-Called by the [RestorationMixin] to convert the `data` previously retrieved from [toPrimitives] back into an object of type `T` that this property should wrap.
+[RestorationMixin] 调用此方法，将先前从 [toPrimitives] 获取的 `data` 转换回该属性应当包装的类型为 `T` 的对象。
 
-The object returned by this method is passed to [initWithValue] to restore the value that this property is wrapping to the value described by the provided `data`.
+该方法返回的对象会被传给 [initWithValue]，以将该属性当前包装的值恢复为提供的 `data` 所描述的值。
 
-The method may be called multiple times throughout the life of the [RestorableProperty]. Whenever new restoration data has been provided to the [RestorationMixin] the property is registered to, either this method or [createDefaultValue] is called before [initWithValue] is invoked.
+在 [RestorableProperty] 的生命周期中，该方法可能会被多次调用。每当有新的恢复数据提供给该属性所注册的 [RestorationMixin] 时，都会在调用 [initWithValue] 之前先调用此方法或 [createDefaultValue]。
 
 ### initWithValue
 
@@ -89,9 +92,9 @@ The method may be called multiple times throughout the life of the [RestorablePr
 void initWithValue(T value)
 ```
 
-Called by the [RestorationMixin] with the `value` returned by either [createDefaultValue] or [fromPrimitives] to set the value that this property currently wraps.
+[RestorationMixin] 会以 [createDefaultValue] 或 [fromPrimitives] 返回的 `value` 作为参数调用此方法，以设置该属性当前所包装的值。
 
-The [initWithValue] method may be called multiple times throughout the life of the [RestorableProperty] whenever new restoration data has been provided to the [RestorationMixin] the property is registered to. When [initWithValue] is called, the property should forget its previous value and re-initialize itself to the newly provided `value`.
+在 [RestorableProperty] 的生命周期中，每当有新的恢复数据提供给该属性所注册的 [RestorationMixin] 时，[initWithValue] 方法都可能会被多次调用。调用 [initWithValue] 时，该属性应当忘记其先前的值，并使用新提供的 `value` 重新初始化自身。
 
 ### toPrimitives
 
@@ -99,11 +102,10 @@ The [initWithValue] method may be called multiple times throughout the life of t
 Object? toPrimitives()
 ```
 
-Called by the [RestorationMixin] to retrieve the information that this property wants to store in the restoration data.
+[RestorationMixin] 调用此方法，以获取该属性希望存储到恢复数据中的信息。
 
-The returned object must be serializable with the [StandardMessageCodec] and if it includes any collections, those should not be modified after they have been returned by this method.
+返回的对象必须能够用 [StandardMessageCodec] 序列化，如果其中包含任何集合，这些集合在从此方法返回之后不应再被修改。
 
-The information returned by this method may be handed back to the property in a call to [fromPrimitives] at a later point in time (possibly after the application restarted) to restore the value that the property is currently wrapping.
+此方法返回的信息，可能会在之后的某个时间点（可能是应用重启之后）通过调用 [fromPrimitives] 交回给该属性，以恢复该属性当前所包装的值。
 
-When the value returned by this method changes, the property must call [notifyListeners]. The [RestorationMixin] will invoke this method whenever the property's listeners are notified.
-
+当此方法返回的值发生变化时，该属性必须调用 [notifyListeners]。每当该属性的监听器收到通知时，[RestorationMixin] 都会调用此方法。

@@ -3,17 +3,17 @@ title: StatefulBuilder
 slug: StatefulBuilder-class
 ---
 
-A platonic widget that both has state and calls a closure to obtain its child widget.
+一个纯粹（platonic）意义上的组件，既持有状态，又通过调用一个闭包来获取其子组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=syvT63CosNE}
 
-The [StateSetter] function passed to the [builder] is used to invoke a rebuild instead of a typical [State]'s [State.setState].
+传给 [builder] 的 [StateSetter] 函数用于触发重建，而不是使用常规 [State] 的 [State.setState]。
 
-Since the [builder] is re-invoked when the [StateSetter] is called, any variables that represents state should be kept outside the [builder] function.
+由于调用 [StateSetter] 时会重新调用 [builder]，因此任何代表状态的变量都应保存在 [builder] 函数之外。
 
 {@tool snippet}
 
-This example shows using an inline StatefulBuilder that rebuilds and that also has state.
+这个示例展示了如何使用一个内联的 StatefulBuilder，它既会重建，也持有状态。
 
 ```dart
 await showDialog<void>(
@@ -41,11 +41,12 @@ await showDialog<void>(
   },
 );
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Builder], the platonic stateless widget.
+- [Builder]，纯粹意义上的无状态组件。
 
 ## 构造函数
 
@@ -55,12 +56,12 @@ See also:
 const StatefulBuilder({Key? key, required StatefulWidgetBuilder builder})
 ```
 
-Creates a widget that both has state and delegates its build to a callback.
+创建一个既持有状态、又将 build 委托给回调函数的组件。
 
 ## 实例属性
 
 ### builder
-Called to obtain the child widget.
 
-This function is called whenever this widget is included in its parent's build and the old widget (if any) that it synchronizes with has a distinct object identity. Typically the parent's build method will construct a new tree of widgets and so a new Builder child will not be [identical] to the corresponding old one.
+调用此函数以获取子组件。
 
+每当该组件被包含在其父组件的 build 过程中，且它所同步的旧组件（如果有）具有不同的对象标识时，就会调用该函数。通常，父组件的 build 方法会构造一棵新的组件树，因此新的 Builder 子组件不会与对应的旧组件[完全相同（identical）]。

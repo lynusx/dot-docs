@@ -3,29 +3,29 @@ title: SliverChildListDelegate
 slug: SliverChildListDelegate-class
 ---
 
-A delegate that supplies children for slivers using an explicit list.
+一个使用显式列表为 sliver 提供子组件的委托。
 
-Many slivers lazily construct their box children to avoid creating more children than are visible through the [Viewport]. This delegate provides children using an explicit list, which is convenient but reduces the benefit of building children lazily.
+许多 sliver 会惰性构建其盒状子组件，以避免创建比 [Viewport] 中可见数量更多的子组件。该委托使用显式列表提供子组件，这样做虽然方便，但削弱了惰性构建子组件所带来的好处。
 
-In general building all the widgets in advance is not efficient. It is better to create a delegate that builds them on demand using [SliverChildBuilderDelegate] or by subclassing [SliverChildDelegate] directly.
+一般来说，提前构建所有组件并不高效。更好的做法是使用 [SliverChildBuilderDelegate]，或直接继承 [SliverChildDelegate]，创建一个按需构建子组件的委托。
 
-This class is provided for the cases where either the list of children is known well in advance (ideally the children are themselves compile-time constants, for example), and therefore will not be built each time the delegate itself is created, or the list is small, such that it's likely always visible (and thus there is nothing to be gained by building it on demand). For example, the body of a dialog box might fit both of these conditions.
+在以下场景中可以使用此类：子组件列表已提前明确知晓（理想情况下，这些子组件本身就是编译期常量），因此不会在每次创建委托本身时都重新构建；或者列表很小，几乎始终可见（因此按需构建也没有额外收益）。例如，对话框的主体内容可能同时满足这两个条件。
 
-The widgets in the given [children] list are automatically wrapped in [AutomaticKeepAlive] widgets if [addAutomaticKeepAlives] is true (the default) and in [RepaintBoundary] widgets if [addRepaintBoundaries] is true (also the default).
+如果 [addAutomaticKeepAlives] 为 true（默认值），给定 [children] 列表中的组件会自动被包裹在 [AutomaticKeepAlive] 组件中；如果 [addRepaintBoundaries] 为 true（同样是默认值），则会被包裹在 [RepaintBoundary] 组件中。
 
-## Accessibility
+## 无障碍访问（Accessibility）
 
-The [CustomScrollView] requires that its semantic children are annotated using [IndexedSemantics]. This is done by default in the delegate with the `addSemanticIndexes` parameter set to true.
+[CustomScrollView] 要求其语义子组件使用 [IndexedSemantics] 进行标注。该委托默认通过将 `addSemanticIndexes` 参数设为 true 来完成这项工作。
 
-If multiple delegates are used in a single scroll view, then the indexes will not be correct by default. The `semanticIndexOffset` can be used to offset the semantic indexes of each delegate so that the indexes are monotonically increasing. For example, if a scroll view contains two delegates where the first has 10 children contributing semantics, then the second delegate should offset its children by 10.
+如果在同一个滚动视图中使用了多个委托，默认情况下索引将不正确。此时可以使用 `semanticIndexOffset` 来偏移每个委托的语义索引，使索引保持单调递增。例如，如果一个滚动视图包含两个委托，其中第一个委托贡献语义的子组件有 10 个，那么第二个委托的子组件索引就应偏移 10。
 
-In certain cases, only a subset of child widgets should be annotated with a semantic index. For example, in [ListView.separated()] the separators do not have an index associated with them. This is done by providing a `semanticIndexCallback` which returns null for separators indexes and rounds the non-separator indexes down by half.
+在某些情况下，只有部分子组件应被标注语义索引。例如在 [ListView.separated()] 中，分隔符没有关联的索引。这可以通过提供一个 `semanticIndexCallback` 来实现，该回调对分隔符的索引返回 null，并将非分隔符的索引向下取整为原来的一半。
 
-See [SliverChildBuilderDelegate] for sample code using `semanticIndexOffset` and `semanticIndexCallback`.
+有关使用 `semanticIndexOffset` 和 `semanticIndexCallback` 的示例代码，请参阅 [SliverChildBuilderDelegate]。
 
-See also:
+另请参阅：
 
-- [SliverChildBuilderDelegate], which is a delegate that uses a builder callback to construct the children.
+- [SliverChildBuilderDelegate]，使用构建器回调来构造子组件的委托。
 
 ## 构造函数
 
@@ -43,11 +43,11 @@ SliverChildListDelegate(
 })
 ```
 
-Creates a delegate that supplies children for slivers using the given list.
+创建一个使用给定列表为 sliver 提供子组件的委托。
 
-The [children], [addAutomaticKeepAlives], [addRepaintBoundaries], [addSemanticIndexes], and [semanticIndexCallback] arguments must not be null.
+[children]、[addAutomaticKeepAlives]、[addRepaintBoundaries]、[addSemanticIndexes] 和 [semanticIndexCallback] 参数不能为 null。
 
-If the order of children never changes, consider using the constant [SliverChildListDelegate.fixed] constructor.
+如果子组件的顺序永远不会改变，可以考虑使用 const 构造函数 [SliverChildListDelegate.fixed]。
 
 ### fixed
 
@@ -63,31 +63,35 @@ const SliverChildListDelegate.fixed(
 })
 ```
 
-Creates a constant version of the delegate that supplies children for slivers using the given list.
+创建该委托的常量版本，使用给定列表为 sliver 提供子组件。
 
-If the order of the children will change, consider using the regular [SliverChildListDelegate] constructor.
+如果子组件的顺序会发生变化，请考虑使用常规的 [SliverChildListDelegate] 构造函数。
 
-The [children], [addAutomaticKeepAlives], [addRepaintBoundaries], [addSemanticIndexes], and [semanticIndexCallback] arguments must not be null.
+[children]、[addAutomaticKeepAlives]、[addRepaintBoundaries]、[addSemanticIndexes] 和 [semanticIndexCallback] 参数不能为 null。
 
 ## 实例属性
 
 ### addAutomaticKeepAlives
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addAutomaticKeepAlives}
 
 ### addRepaintBoundaries
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addRepaintBoundaries}
 
 ### addSemanticIndexes
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addSemanticIndexes}
 
 ### children
-The widgets to display.
 
-If this list is going to be mutated, it is usually wise to put a [Key] on each of the child widgets, so that the framework can match old configurations to new configurations and maintain the underlying render objects.
+要显示的组件。
 
-Also, a [Widget] in Flutter is immutable, so directly modifying the [children] such as `someWidget.children.add(...)` or passing a reference of the original list value to the [children] parameter will result in incorrect behaviors. Whenever the children list is modified, a new list object must be provided.
+如果这个列表会被修改，通常明智的做法是为每个子组件设置一个 [Key]，这样框架就能将旧配置与新配置进行匹配，并保留底层的 render object。
 
-The following code corrects the problem mentioned above.
+此外，Flutter 中的 [Widget] 是不可变的，因此像 `someWidget.children.add(...)` 这样直接修改 [children]，或者将原始列表值的引用直接传给 [children] 参数，都会导致错误的行为。每当子组件列表发生修改时，都必须提供一个新的列表对象。
+
+以下代码修正了上述问题。
 
 ```dart
 class SomeWidgetState extends State<SomeWidget> {
@@ -110,8 +114,9 @@ class SomeWidgetState extends State<SomeWidget> {
 ```
 
 ### semanticIndexCallback
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.semanticIndexCallback}
 
 ### semanticIndexOffset
-{@macro flutter.widgets.SliverChildBuilderDelegate.semanticIndexOffset}
 
+{@macro flutter.widgets.SliverChildBuilderDelegate.semanticIndexOffset}

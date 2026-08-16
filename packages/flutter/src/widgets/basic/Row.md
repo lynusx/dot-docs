@@ -3,21 +3,21 @@ title: Row
 slug: Row-class
 ---
 
-A widget that displays its children in a horizontal array.
+一个将其子组件在水平方向排列显示的组件。
 
-To cause a child to expand to fill the available horizontal space, wrap the child in an [Expanded] widget.
+要让某个子组件扩展以填充可用的水平空间，可以用 [Expanded] 组件包裹该子组件。
 
-The [Row] widget does not scroll (and in general it is considered an error to have more children in a [Row] than will fit in the available room). If you have a line of widgets and want them to be able to scroll if there is insufficient room, consider using a [ListView].
+[Row] 组件本身不会滚动（通常，[Row] 中的子组件数量超出可用空间会被视为一个错误）。如果你有一排组件，并希望在空间不足时能够滚动，可以考虑使用 [ListView]。
 
-For a vertical variant, see [Column].
+如需垂直方向的对应组件，请参阅 [Column]。
 
-If you only have one child, then consider using [Align] or [Center] to position the child.
+如果你只有一个子组件，可以考虑使用 [Align] 或 [Center] 来定位该子组件。
 
-By default, [crossAxisAlignment] is [CrossAxisAlignment.center], which centers the children in the vertical axis.  If several of the children contain text, this is likely to make them visually misaligned if they have different font metrics (for example because they differ in [TextStyle.fontSize] or other [TextStyle] properties, or because they use different fonts due to being written in different scripts). Consider using [CrossAxisAlignment.baseline] instead.
+默认情况下，[crossAxisAlignment] 为 [CrossAxisAlignment.center]，即在垂直轴上使子组件居中。如果多个子组件包含文本，且这些文本的字体度量不同（例如因为它们的 [TextStyle.fontSize] 或其他 [TextStyle] 属性不同，或因使用不同文字体系而使用了不同字体），这很可能导致它们在视觉上出现错位。可以考虑改用 [CrossAxisAlignment.baseline]。
 
 {@tool snippet}
 
-This example divides the available space into three (horizontally), and places text centered in the first two cells and the Flutter logo centered in the third:
+本示例将可用空间在水平方向划分为三份，前两格居中放置文字，第三格居中放置 Flutter 徽标：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/row.png)
 
@@ -38,17 +38,18 @@ const Row(
   ],
 )
 ```
+
 {@end-tool}
 
-## Troubleshooting
+## 疑难排解
 
-### Why does my row have a yellow and black warning stripe?
+### 为什么我的 row 出现了黄黑相间的警告条纹？
 
-If the non-flexible contents of the row (those that are not wrapped in [Expanded] or [Flexible] widgets) are together wider than the row itself, then the row is said to have overflowed. When a row overflows, the row does not have any remaining space to share between its [Expanded] and [Flexible] children. The row reports this by drawing a yellow and black striped warning box on the edge that is overflowing. If there is room on the outside of the row, the amount of overflow is printed in red lettering.
+如果 row 中所有不可伸缩的内容（即没有被 [Expanded] 或 [Flexible] 包裹的部分）加起来比 row 本身还宽，那么就称这个 row 发生了溢出。当 row 溢出时，它就没有剩余空间可以分配给它的 [Expanded] 和 [Flexible] 子组件了。row 会通过在发生溢出的边缘绘制一个黄黑相间的条纹警告框来报告这个问题。如果 row 外部还有空间，溢出的具体数值会以红色文字打印出来。
 
-#### Story time
+#### 故事时间
 
-Suppose, for instance, that you had this code:
+举例来说，假设你有下面这段代码：
 
 ```dart
 const Row(
@@ -60,13 +61,13 @@ const Row(
 )
 ```
 
-The row first asks its first child, the [FlutterLogo], to lay out, at whatever size the logo would like. The logo is friendly and happily decides to be 24 pixels to a side. This leaves lots of room for the next child. The row then asks that next child, the text, to lay out, at whatever size it thinks is best.
+row 首先请求它的第一个子组件——[FlutterLogo]——按其想要的任意尺寸进行布局。这个 logo 十分友好，欣然决定自己边长为 24 像素。这就为下一个子组件留出了大量空间。接着 row 请求下一个子组件——文本——按其认为最合适的尺寸进行布局。
 
-At this point, the text, not knowing how wide is too wide, says "Ok, I will be thiiiiiiiiiiiiiiiiiiiis wide.", and goes well beyond the space that the row has available, not wrapping. The row responds, "That's not fair, now I have no more room available for my other children!", and gets angry and sprouts a yellow and black strip.
+这时，文本不知道多宽算是过宽，于是说："好吧，那我就要这么～～～～～～～～～～～宽。"，然后远远超出了 row 可用的空间，并且不换行。row 回应道："这不公平，现在我没有剩余空间留给我的其他子组件了！"，于是它生气了，冒出了一条黄黑相间的条纹。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/row_error.png)
 
-The fix is to wrap the second child in an [Expanded] widget, which tells the row that the child should be given the remaining room:
+解决办法是用 [Expanded] 组件包裹第二个子组件，告诉 row 应该把剩余空间分配给这个子组件：
 
 ```dart
 const Row(
@@ -80,11 +81,11 @@ const Row(
 )
 ```
 
-Now, the row first asks the logo to lay out, and then asks the _icon_ to lay out. The [Icon], like the logo, is happy to take on a reasonable size (also 24 pixels, not coincidentally, since both [FlutterLogo] and [Icon] honor the ambient [IconTheme]). This leaves some room left over, and now the row tells the text exactly how wide to be: the exact width of the remaining space. The text, now happy to comply to a reasonable request, wraps the text within that width, and you end up with a paragraph split over several lines.
+现在，row 首先请求 logo 进行布局，然后请求_图标_进行布局。[Icon] 和 logo 一样，也乐于采用一个合理的尺寸（同样恰好是 24 像素，这并非巧合，因为 [FlutterLogo] 和 [Icon] 都遵循环境中的 [IconTheme]）。这样就还剩下一些空间，此时 row 会明确告诉文本它应该有多宽：正好是剩余空间的宽度。文本现在乐于满足这个合理的要求，会在这个宽度内换行，于是你就得到了一段被拆分成多行的文字。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/row_fixed.png)
 
-The [textDirection] property controls the direction that children are rendered in. [TextDirection.ltr] is the default [textDirection] of [Row] children, so the first child is rendered at the `start` of the [Row], to the left, with subsequent children following to the right. If you want to order children in the opposite direction (right to left), then [textDirection] can be set to [TextDirection.rtl]. This is shown in the example below
+[textDirection] 属性控制着子组件的渲染方向。[TextDirection.ltr] 是 [Row] 子组件默认的 [textDirection]，因此第一个子组件会渲染在 [Row] 的 `start`（起始）位置，即左侧，后续子组件依次向右排列。如果你想按相反方向（从右到左）排列子组件，可以将 [textDirection] 设为 [TextDirection.rtl]。下面的示例展示了这一点
 
 ```dart
 const Row(
@@ -101,22 +102,22 @@ const Row(
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/row_textDirection.png)
 
-## Layout algorithm
+## 布局算法
 
-_This section describes how a [Row] is rendered by the framework._ _See [BoxConstraints] for an introduction to box layout models._
+_本节介绍框架是如何渲染 [Row] 的。_ _关于盒模型布局的入门介绍，请参阅 [BoxConstraints]。_
 
-Layout for a [Row] proceeds in six steps:
+[Row] 的布局分六个步骤进行：
 
-1. Layout each child with a null or zero flex factor (e.g., those that are not [Expanded]) with unbounded horizontal constraints and the incoming vertical constraints. If the [crossAxisAlignment] is [CrossAxisAlignment.stretch], instead use tight vertical constraints that match the incoming max height. 2. Divide the remaining horizontal space among the children with non-zero flex factors (e.g., those that are [Expanded]) according to their flex factor. For example, a child with a flex factor of 2.0 will receive twice the amount of horizontal space as a child with a flex factor of 1.0. 3. Layout each of the remaining children with the same vertical constraints as in step 1, but instead of using unbounded horizontal constraints, use horizontal constraints based on the amount of space allocated in step 2. Children with [Flexible.fit] properties that are [FlexFit.tight] are given tight constraints (i.e., forced to fill the allocated space), and children with [Flexible.fit] properties that are [FlexFit.loose] are given loose constraints (i.e., not forced to fill the allocated space). 4. The height of the [Row] is the maximum height of the children (which will always satisfy the incoming vertical constraints). 5. The width of the [Row] is determined by the [mainAxisSize] property. If the [mainAxisSize] property is [MainAxisSize.max], then the width of the [Row] is the max width of the incoming constraints. If the [mainAxisSize] property is [MainAxisSize.min], then the width of the [Row] is the sum of widths of the children (subject to the incoming constraints). 6. Determine the position for each child according to the [mainAxisAlignment] and the [crossAxisAlignment]. For example, if the [mainAxisAlignment] is [MainAxisAlignment.spaceBetween], any horizontal space that has not been allocated to children is divided evenly and placed between the children.
+1. 对每个 flex 因子为 null 或零的子组件（例如非 [Expanded] 的子组件），使用无界的水平约束和传入的垂直约束进行布局。如果 [crossAxisAlignment] 为 [CrossAxisAlignment.stretch]，则改用与传入的最大高度匹配的紧约束（tight constraints）。2. 按 flex 因子将剩余的水平空间分配给 flex 因子非零的子组件（例如 [Expanded] 的子组件）。例如，flex 因子为 2.0 的子组件获得的水平空间是 flex 因子为 1.0 的子组件的两倍。3. 对剩余的每个子组件，使用与步骤 1 相同的垂直约束进行布局，但不再使用无界的水平约束，而是根据步骤 2 中分配的空间量来确定水平约束。[Flexible.fit] 属性为 [FlexFit.tight] 的子组件会被赋予紧约束（即被强制填满分配的空间），而 [Flexible.fit] 属性为 [FlexFit.loose] 的子组件会被赋予松约束（即不被强制填满分配的空间）。4. [Row] 的高度是其子组件中的最大高度（该高度始终满足传入的垂直约束）。5. [Row] 的宽度由 [mainAxisSize] 属性决定。如果 [mainAxisSize] 属性为 [MainAxisSize.max]，则 [Row] 的宽度为传入约束中的最大宽度。如果 [mainAxisSize] 属性为 [MainAxisSize.min]，则 [Row] 的宽度为各子组件宽度之和（并受传入约束限制）。6. 根据 [mainAxisAlignment] 和 [crossAxisAlignment] 确定每个子组件的位置。例如，如果 [mainAxisAlignment] 为 [MainAxisAlignment.spaceBetween]，那么任何未分配给子组件的水平空间都会被平均分配并放置在各子组件之间。
 
-See also:
+另请参阅：
 
-- [Column], for a vertical equivalent.
-- [Flex], if you don't know in advance if you want a horizontal or vertical arrangement.
-- [Expanded], to indicate children that should take all the remaining room.
-- [Flexible], to indicate children that should share the remaining room but that may by sized smaller (leaving some remaining room unused).
-- [Spacer], a widget that takes up space proportional to its flex value.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Column]，其垂直方向的对应组件。
+- [Flex]，如果你事先不确定想要水平排列还是垂直排列，可以使用它。
+- [Expanded]，用于表示应占据所有剩余空间的子组件。
+- [Flexible]，用于表示应共享剩余空间、但可以缩小尺寸（从而留下部分未使用的剩余空间）的子组件。
+- [Spacer]，一个占据与其 flex 值成比例空间的组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -136,9 +137,8 @@ const Row({
 })
 ```
 
-Creates a horizontal array of children.
+创建一个子组件的水平数组。
 
-If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then [textBaseline] must not be null.
+如果 [crossAxisAlignment] 为 [CrossAxisAlignment.baseline]，则 [textBaseline] 不能为 null。
 
-The [textDirection] argument defaults to the ambient [Directionality], if any. If there is no ambient directionality, and a text direction is going to be necessary to determine the layout order (which is always the case unless the row has no children or only one child) or to disambiguate `start` or `end` values for the [mainAxisAlignment], the [textDirection] must not be null.
-
+[textDirection] 参数默认为环境中的 [Directionality]（如果存在）。如果没有环境中的 directionality，且需要文本方向来确定布局顺序（除非该 row 没有子组件或只有一个子组件，否则总是需要的），或消除 [mainAxisAlignment] 中 `start` 或 `end` 取值的歧义，则 [textDirection] 不能为 null。

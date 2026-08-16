@@ -3,11 +3,11 @@ title: ComponentElement
 slug: ComponentElement-class
 ---
 
-An [Element] that composes other [Element]s.
+一个由其他 [Element] 组合而成的 [Element]。
 
-Rather than creating a [RenderObject] directly, a [ComponentElement] creates [RenderObject]s indirectly by creating other [Element]s.
+[ComponentElement] 不直接创建 [RenderObject]，而是通过创建其他 [Element] 来间接创建 [RenderObject]。
 
-Contrast with [RenderObjectElement].
+可以与 [RenderObjectElement] 对比。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ Contrast with [RenderObjectElement].
 ComponentElement(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
+创建一个以给定组件作为其配置的元素。
 
 ## 实例方法
 
@@ -27,7 +27,7 @@ Creates an element that uses the given widget as its configuration.
 Widget build()
 ```
 
-Subclasses should override this function to actually call the appropriate `build` function (e.g., [StatelessWidget.build] or [State.build]) for their widget.
+子类应该重写此函数，以实际调用其组件对应的 `build` 函数（例如 [StatelessWidget.build] 或 [State.build]）。
 
 ### performRebuild
 
@@ -35,8 +35,7 @@ Subclasses should override this function to actually call the appropriate `build
 void performRebuild()
 ```
 
-override
-Calls the [StatelessWidget.build] method of the [StatelessWidget] object (for stateless widgets) or the [State.build] method of the [State] object (for stateful widgets) and then updates the widget tree.
+重写
+调用 [StatelessWidget] 对象的 [StatelessWidget.build] 方法（对于无状态组件），或调用 [State] 对象的 [State.build] 方法（对于有状态组件），然后更新组件树。
 
-Called automatically during [mount] to generate the first build, and by [rebuild] when the element needs updating.
-
+会在 [mount] 期间自动调用以生成首次构建，也会在需要更新元素时由 [rebuild] 调用。

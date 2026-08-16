@@ -3,23 +3,23 @@ title: Element
 slug: Element-class
 ---
 
-An instantiation of a [Widget] at a particular location in the tree.
+在树中某个特定位置实例化的一个 [Widget]。
 
-Widgets describe how to configure a subtree but the same widget can be used to configure multiple subtrees simultaneously because widgets are immutable. An [Element] represents the use of a widget to configure a specific location in the tree. Over time, the widget associated with a given element can change, for example, if the parent widget rebuilds and creates a new widget for this location.
+组件描述了如何配置一棵子树，但由于组件是不可变的，同一个组件可以同时用于配置多棵子树。一个 [Element] 表示某个组件在树中某个具体位置的一次使用。随着时间推移，与给定元素关联的组件可能会发生变化，例如当父组件重建并为此位置创建了一个新组件时。
 
-Elements form a tree. Most elements have a unique child, but some widgets (e.g., subclasses of [RenderObjectElement]) can have multiple children.
+元素构成一棵树。大多数元素只有唯一一个子元素，但有些组件（例如 [RenderObjectElement] 的子类）可以有多个子元素。
 
-Elements have the following lifecycle:
+元素拥有以下生命周期：
 
-- The framework creates an element by calling [Widget.createElement] on the widget that will be used as the element's initial configuration.
-- The framework calls [mount] to add the newly created element to the tree at a given slot in a given parent. The [mount] method is responsible for inflating any child widgets and calling [attachRenderObject] as necessary to attach any associated render objects to the render tree.
-- At this point, the element is considered "active" and might appear on screen.
-- At some point, the parent might decide to change the widget used to configure this element, for example because the parent rebuilt with new state. When this happens, the framework will call [update] with the new widget. The new widget will always have the same [runtimeType] and key as old widget. If the parent wishes to change the [runtimeType] or key of the widget at this location in the tree, it can do so by unmounting this element and inflating the new widget at this location.
-- At some point, an ancestor might decide to remove this element (or an intermediate ancestor) from the tree, which the ancestor does by calling [deactivateChild] on itself. Deactivating the intermediate ancestor will remove that element's render object from the render tree and add this element to the [owner]'s list of inactive elements, causing the framework to call [deactivate] on this element.
-- At this point, the element is considered "inactive" and will not appear on screen. An element can remain in the inactive state only until the end of the current animation frame. At the end of the animation frame, any elements that are still inactive will be unmounted.
-- If the element gets reincorporated into the tree (e.g., because it or one of its ancestors has a global key that is reused), the framework will remove the element from the [owner]'s list of inactive elements, call [activate] on the element, and reattach the element's render object to the render tree. (At this point, the element is again considered "active" and might appear on screen.)
-- If the element does not get reincorporated into the tree by the end of the current animation frame, the framework will call [unmount] on the element.
-- At this point, the element is considered "defunct" and will not be incorporated into the tree in the future.
+- 框架通过对将作为元素初始配置的组件调用 [Widget.createElement] 来创建一个元素。
+- 框架调用 [mount]，将新创建的元素添加到树中给定父级的给定槽位处。[mount] 方法负责膨胀任何子组件，并在必要时调用 [attachRenderObject] 将任何关联的渲染对象附加到渲染树上。
+- 此时，该元素被视为"活动的"（active），可能会出现在屏幕上。
+- 在某个时刻，父级可能会决定改变用于配置此元素的组件，例如因为父级带着新状态重建了。发生这种情况时，框架会用新组件调用 [update]。新组件始终会拥有与旧组件相同的 [runtimeType] 和 key。如果父级希望改变树中此位置组件的 [runtimeType] 或 key，可以通过卸载此元素并在此位置膨胀新组件来实现。
+- 在某个时刻，某个祖先可能会决定将此元素（或某个中间祖先）从树中移除，具体做法是祖先在自身上调用 [deactivateChild]。停用该中间祖先会将该元素的渲染对象从渲染树中移除，并将此元素添加到 [owner] 的非活动元素列表中，从而导致框架对此元素调用 [deactivate]。
+- 此时，该元素被视为"非活动的"（inactive），不会出现在屏幕上。一个元素只能在非活动状态下保留到当前动画帧结束。在动画帧结束时，任何仍处于非活动状态的元素都会被卸载。
+- 如果该元素被重新纳入树中（例如，因为它或其某个祖先拥有一个被复用的全局键），框架会将该元素从 [owner] 的非活动元素列表中移除，对该元素调用 [activate]，并将该元素的渲染对象重新附加到渲染树上。（此时，该元素再次被视为"活动的"，可能会出现在屏幕上。）
+- 如果该元素在当前动画帧结束前没有被重新纳入树中，框架会对该元素调用 [unmount]。
+- 此时，该元素被视为"失效的"（defunct），未来将不会再被纳入树中。
 
 ## 构造函数
 
@@ -29,9 +29,9 @@ Elements have the following lifecycle:
 Element(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
+创建一个以给定组件作为其配置的元素。
 
-Typically called by an override of [Widget.createElement].
+通常由 [Widget.createElement] 的重写实现调用。
 
 ## 静态方法
 
@@ -44,83 +44,93 @@ DiagnosticsNode describeElements(
 )
 ```
 
-Returns a list of [Element]s from the current build context to the error report.
+返回一份从当前构建上下文到错误报告的 [Element] 列表。
 
 ## 实例属性
 
 ### buildScope
-no setter
-A [BuildScope] whose dirty [Element]s can only be rebuilt by [BuildOwner.buildScope] calls whose `context` argument is an [Element] within this [BuildScope].
 
-The getter typically is only safe to access when this [Element] is [mounted].
+无设置方法
+一个 [BuildScope]，其中的脏 [Element] 只能通过 `context` 参数是此 [BuildScope] 内某个 [Element] 的 [BuildOwner.buildScope] 调用来重建。
 
-The default implementation returns the parent [Element]'s [buildScope], as in most cases an [Element] is ready to rebuild as soon as its ancestors are no longer dirty. One notable exception is [LayoutBuilder]'s descendants, which must not rebuild until the incoming constraints become available. [LayoutBuilder]'s [Element] overrides [buildScope] to make none of its descendants can rebuild until the incoming constraints are known.
+通常只有在此 [Element] 已经 [mounted] 时，访问这个 getter 才是安全的。
 
-If you choose to override this getter to establish your own [BuildScope], to flush the dirty [Element]s in the [BuildScope] you need to manually call [BuildOwner.buildScope] with the root [Element] of your [BuildScope] when appropriate, as the Flutter framework does not try to register or manage custom [BuildScope]s.
+默认实现返回父级 [Element] 的 [buildScope]，因为在大多数情况下，一旦某个 [Element] 的祖先不再是脏的，该元素就已经准备好重建了。一个值得注意的例外是 [LayoutBuilder] 的子孙，它们在传入的约束条件可用之前不得重建。[LayoutBuilder] 的 [Element] 重写了 [buildScope]，使其任何子孙都无法在传入约束确定之前重建。
 
-Always return the same [BuildScope] instance if you override this getter. Changing the value returned by this getter at runtime is not supported.
+如果你选择重写这个 getter 来建立自己的 [BuildScope]，那么要清空该 [BuildScope] 中的脏 [Element]，需要在适当的时候手动用你的 [BuildScope] 的根 [Element] 调用 [BuildOwner.buildScope]，因为 Flutter 框架不会尝试注册或管理自定义的 [BuildScope]。
 
-The [updateChild] method ignores [buildScope]: if the parent [Element] calls [updateChild] on a child with a different [BuildScope], the child may still rebuild.
+如果你重写这个 getter，请始终返回同一个 [BuildScope] 实例。不支持在运行时改变这个 getter 返回的值。
 
-See also:
+[updateChild] 方法会忽略 [buildScope]：如果父级 [Element] 对拥有不同 [BuildScope] 的子元素调用 [updateChild]，该子元素仍然可能会重建。
 
-- [LayoutBuilder], a widget that establishes a custom [BuildScope].
+另请参阅：
+
+- [LayoutBuilder]：一个建立自定义 [BuildScope] 的组件。
 
 ### debugIsActive
-no setter
-Returns true if the Element is active.
 
-This getter always returns false in profile and release builds. See the lifecycle documentation for [Element] for additional information.
+无设置方法
+如果该 Element 处于活动状态，返回 true。
+
+在 profile 和 release 构建中，这个 getter 始终返回 false。有关更多信息，参见 [Element] 的生命周期文档。
 
 ### debugIsDefunct
-no setter
-Returns true if the Element is defunct.
 
-This getter always returns false in profile and release builds. See the lifecycle documentation for [Element] for additional information.
+无设置方法
+如果该 Element 已失效，返回 true。
+
+在 profile 和 release 构建中，这个 getter 始终返回 false。有关更多信息，参见 [Element] 的生命周期文档。
 
 ### depth
-no setter
-An integer that is guaranteed to be greater than the parent's, if any. The element at the root of the tree must have a depth greater than 0.
+
+无设置方法
+一个整数，保证大于其父级（如果有的话）的深度。树根处的元素深度必须大于 0。
 
 ### dirty
-no setter
-Returns true if the element has been marked as needing rebuilding.
 
-The flag is true when the element is first created and after [markNeedsBuild] has been called. The flag is typically reset to false in the [performRebuild] implementation, but certain elements (that of the [LayoutBuilder] widget, for example) may choose to override [markNeedsBuild] such that it does not set the [dirty] flag to `true` when called.
+无设置方法
+如果该元素已被标记为需要重建，返回 true。
+
+该元素首次创建时该标志为 true，调用 [markNeedsBuild] 之后也是如此。通常这个标志会在 [performRebuild] 的实现中被重置为 false，但某些元素（例如 [LayoutBuilder] 组件的元素）可能会选择重写 [markNeedsBuild]，使其被调用时不会将 [dirty] 标志设为 `true`。
 
 ### owner
-override
-no setter
-The object that manages the lifecycle of this element.
+
+重写
+无设置方法
+管理此元素生命周期的对象。
 
 ### renderObject
-no setter
-The render object at (or below) this location in the tree.
 
-If this object is a [RenderObjectElement], the render object is the one at this location in the tree. Otherwise, this getter will walk down the tree until it finds a [RenderObjectElement].
+无设置方法
+树中此位置（或其下方）的渲染对象。
 
-Some locations in the tree are not backed by a render object. In those cases, this getter returns null. This can happen, if the element is located outside of a [View] since only the element subtree rooted in a view has a render tree associated with it.
+如果该对象是 [RenderObjectElement]，则渲染对象就是树中此位置的那一个。否则，这个 getter 会沿树向下遍历，直到找到一个 [RenderObjectElement]。
+
+树中有些位置没有对应的渲染对象。在这种情况下，这个 getter 返回 null。当元素位于 [View] 之外时可能出现这种情况，因为只有以某个 view 为根的元素子树才关联着一棵渲染树。
 
 ### renderObjectAttachingChild
-no setter
-Returns the child of this [Element] that will insert a [RenderObject] into an ancestor of this Element to construct the render tree.
 
-Returns null if this Element doesn't have any children who need to attach a [RenderObject] to an ancestor of this [Element]. A [RenderObjectElement] will therefore return null because its children insert their [RenderObject]s into the [RenderObjectElement] itself and not into an ancestor of the [RenderObjectElement].
+无设置方法
+返回此 [Element] 的子元素中，会将一个 [RenderObject] 插入到此 Element 祖先中以构建渲染树的那个子元素。
 
-Furthermore, this may return null for [Element]s that hoist their own independent render tree and do not extend the ancestor render tree.
+如果此 Element 没有任何需要将 [RenderObject] 附加到此 [Element] 祖先上的子元素，则返回 null。因此 [RenderObjectElement] 会返回 null，因为它的子元素是将其 [RenderObject] 插入到该 [RenderObjectElement] 自身中，而不是插入到该 [RenderObjectElement] 的祖先中。
+
+此外，对于那些承载自己独立渲染树、不扩展祖先渲染树的 [Element]，这个方法也可能返回 null。
 
 ### slot
-no setter
-Information set by parent to define where this child fits in its parent's child list.
 
-A child widget's slot is determined when the parent's [updateChild] method is called to inflate the child widget. See [RenderObjectElement] for more details on slots.
+无设置方法
+由父级设置的信息，用于定义此子元素在其父级子元素列表中所处的位置。
+
+一个子组件的槽位是在父级调用其 [updateChild] 方法来膨胀该子组件时确定的。关于槽位的更多细节，参见 [RenderObjectElement]。
 
 ### widget
-override
-no setter
-The configuration for this element.
 
-Avoid overriding this field on [Element] subtypes to provide a more specific widget type (i.e. [StatelessElement] and [StatelessWidget]). Instead, cast at any call sites where the more specific type is required. This avoids significant cast overhead on the getter which is accessed throughout the framework internals during the build phase - and for which the more specific type information is not used.
+重写
+无设置方法
+此元素的配置。
+
+应避免在 [Element] 的子类型上重写这个字段以提供更具体的组件类型（即 [StatelessElement] 和 [StatelessWidget]）。而应该在需要更具体类型的调用点处进行类型转换。这样可以避免给这个 getter 带来显著的类型转换开销，因为它在构建阶段被框架内部各处频繁访问，而其中大多数场景并不需要更具体的类型信息。
 
 ## 实例方法
 
@@ -130,13 +140,13 @@ Avoid overriding this field on [Element] subtypes to provide a more specific wid
 void activate()
 ```
 
-Transition from the "inactive" to the "active" lifecycle state.
+从"非活动"（inactive）生命周期状态转变为"活动"（active）状态。
 
-The framework calls this method when a previously deactivated element has been reincorporated into the tree. The framework does not call this method the first time an element becomes active (i.e., from the "initial" lifecycle state). Instead, the framework calls [mount] in that situation.
+当一个此前被停用的元素被重新纳入树中时，框架会调用这个方法。框架不会在元素首次变为活动状态时（即从"初始"生命周期状态转变时）调用这个方法，而是会在那种情况下调用 [mount]。
 
-See the lifecycle documentation for [Element] for additional information.
+有关更多信息，参见 [Element] 的生命周期文档。
 
-Implementations of this method should start with a call to the inherited method, as in `super.activate()`.
+这个方法的实现应该以调用继承方法开始，即 `super.activate()`。
 
 ### attachNotificationTree
 
@@ -144,12 +154,13 @@ Implementations of this method should start with a call to the inherited method,
 void attachNotificationTree()
 ```
 
-Called in [Element.mount] and [Element.activate] to register this element in the notification tree.
+在 [Element.mount] 和 [Element.activate] 中调用，将此元素注册到通知树中。
 
-This method is only exposed so that [NotifiableElementMixin] can be implemented. Subclasses of [Element] that wish to respond to notifications should mix that in instead.
+暴露这个方法仅仅是为了让 [NotifiableElementMixin] 能够实现。希望响应通知的 [Element] 子类应该改为混入那个 mixin。
 
-See also:
-- [NotificationListener], a widget that allows listening to notifications.
+另请参阅：
+
+- [NotificationListener]：一个允许监听通知的组件。
 
 ### attachRenderObject
 
@@ -157,11 +168,11 @@ See also:
 void attachRenderObject(Object? newSlot)
 ```
 
-Add [renderObject] to the render tree at the location specified by `newSlot`.
+将 [renderObject] 添加到渲染树中 `newSlot` 指定的位置。
 
-The default implementation of this function calls [attachRenderObject] recursively on each child. The [RenderObjectElement.attachRenderObject] override does the actual work of adding [renderObject] to the render tree.
+这个函数的默认实现会对每个子元素递归调用 [attachRenderObject]。[RenderObjectElement.attachRenderObject] 的重写实现完成了将 [renderObject] 添加到渲染树中的实际工作。
 
-The `newSlot` argument specifies the new value for this element's [slot].
+`newSlot` 参数指定了此元素 [slot] 的新值。
 
 ### deactivate
 
@@ -169,17 +180,17 @@ The `newSlot` argument specifies the new value for this element's [slot].
 void deactivate()
 ```
 
-Transition from the "active" to the "inactive" lifecycle state.
+从"活动"（active）生命周期状态转变为"非活动"（inactive）状态。
 
-The framework calls this method when a previously active element is moved to the list of inactive elements. While in the inactive state, the element will not appear on screen. The element can remain in the inactive state only until the end of the current animation frame. At the end of the animation frame, if the element has not be reactivated, the framework will unmount the element.
+当一个此前活动的元素被移到非活动元素列表中时，框架会调用这个方法。处于非活动状态期间，该元素不会出现在屏幕上。一个元素只能在非活动状态下保留到当前动画帧结束。在动画帧结束时，如果该元素还没有被重新激活，框架就会卸载该元素。
 
-In case of an uncaught exception when rebuild a widget subtree, the framework also calls this method on the failing subtree to make sure the widget tree is in a relatively consistent state. The deactivation of such subtrees are performed only on a best-effort basis, and the errors thrown during deactivation will not be rethrown.
+在重建组件子树时如果发生未捕获的异常，框架也会对出问题的子树调用这个方法，以确保组件树保持相对一致的状态。这类子树的停用只是尽力而为，停用过程中抛出的错误不会被重新抛出。
 
-This is indirectly called by [deactivateChild].
+这个方法会被 [deactivateChild] 间接调用。
 
-See the lifecycle documentation for [Element] for additional information.
+有关更多信息，参见 [Element] 的生命周期文档。
 
-Implementations of this method should end with a call to the inherited method, as in `super.deactivate()`.
+这个方法的实现应该以调用继承方法结尾，即 `super.deactivate()`。
 
 ### deactivateChild
 
@@ -187,13 +198,13 @@ Implementations of this method should end with a call to the inherited method, a
 void deactivateChild(Element child)
 ```
 
-Move the given element to the list of inactive elements and detach its render object from the render tree.
+将给定的元素移到非活动元素列表中，并将其渲染对象从渲染树中分离。
 
-This method stops the given element from being a child of this element by detaching its render object from the render tree and moving the element to the list of inactive elements.
+这个方法通过将给定元素的渲染对象从渲染树中分离、并将该元素移到非活动元素列表中，来使该元素不再是此元素的子元素。
 
-This method (indirectly) calls [deactivate] on the child.
+这个方法会（间接地）对该子元素调用 [deactivate]。
 
-The caller is responsible for removing the child from its child model. Typically [deactivateChild] is called by the element itself while it is updating its child model; however, during [GlobalKey] reparenting, the new parent proactively calls the old parent's [deactivateChild], first using [forgetChild] to cause the old parent to update its child model.
+调用者负责将该子元素从其子对象模型中移除。通常 [deactivateChild] 是由元素自身在更新其子对象模型时调用的；不过，在 [GlobalKey] 重新挂接（reparenting）的过程中，新的父级会主动调用旧父级的 [deactivateChild]，并先使用 [forgetChild] 促使旧父级更新其子对象模型。
 
 ### debugDeactivated
 
@@ -201,9 +212,9 @@ The caller is responsible for removing the child from its child model. Typically
 void debugDeactivated()
 ```
 
-Called, in debug mode, after children have been deactivated (see [deactivate]).
+在 debug 模式下，在子元素被停用之后调用（参见 [deactivate]）。
 
-This method is not called in release builds.
+这个方法不会在 release 构建中被调用。
 
 ### debugExpectsRenderObjectForSlot
 
@@ -211,15 +222,15 @@ This method is not called in release builds.
 bool debugExpectsRenderObjectForSlot(Object? slot)
 ```
 
-Whether the child in the provided `slot` (or one of its descendants) must insert a [RenderObject] into its ancestor [RenderObjectElement] by calling [RenderObjectElement.insertRenderObjectChild] on it.
+给定 `slot` 中的子元素（或其某个子孙）是否必须通过对其祖先 [RenderObjectElement] 调用 [RenderObjectElement.insertRenderObjectChild] 来插入一个 [RenderObject]。
 
-This method is used to define non-rendering zones in the element tree (see [WidgetsBinding] for an explanation of rendering and non-rendering zones):
+这个方法用于在元素树中定义非渲染区域（关于渲染区域和非渲染区域的解释，参见 [WidgetsBinding]）：
 
-Most branches of the [Element] tree are expected to eventually insert a [RenderObject] into their [RenderObjectElement] ancestor to construct the render tree. However, there is a notable exception: an [Element] may expect that the occupant of a certain child slot creates a new independent render tree and therefore is not allowed to insert a render object into the existing render tree. Those elements must return false from this method for the slot in question to signal to the child in that slot that it must not call [RenderObjectElement.insertRenderObjectChild] on its ancestor.
+预期 [Element] 树的大多数分支最终都会将一个 [RenderObject] 插入到其 [RenderObjectElement] 祖先中以构建渲染树。然而，有一个值得注意的例外：某个 [Element] 可能会预期其某个子槽位的占用者会创建一棵新的独立渲染树，因此不允许将渲染对象插入到现有渲染树中。对于这类元素，针对相关槽位，这个方法必须返回 false，以向该槽位中的子元素表明，它不能对其祖先调用 [RenderObjectElement.insertRenderObjectChild]。
 
-As an example, the element backing the [ViewAnchor] returns false from this method for the [ViewAnchor.view] slot to enforce that it is occupied by e.g. a [View] widget, which will ultimately bootstrap a separate render tree for that view. Another example is the [ViewCollection] widget, which returns false for all its slots for the same reason.
+举例来说，支撑 [ViewAnchor] 的元素针对 [ViewAnchor.view] 槽位从这个方法返回 false，以强制要求该槽位由例如 [View] 组件占用，而后者最终会为该 view 引导出一棵独立的渲染树。另一个例子是 [ViewCollection] 组件，出于同样的原因，它对其所有槽位都返回 false。
 
-Overriding this method is not common, as elements behaving in the way described above are rare.
+重写这个方法并不常见，因为像上述这样行为的元素十分罕见。
 
 ### debugGetCreatorChain
 
@@ -227,9 +238,9 @@ Overriding this method is not common, as elements behaving in the way described 
 String debugGetCreatorChain(int limit)
 ```
 
-Returns a description of what caused this element to be created.
+返回一段描述，说明是什么导致创建了此元素。
 
-Useful for debugging the source of an element.
+对调试某个元素的来源很有用。
 
 ### debugGetDiagnosticChain
 
@@ -237,9 +248,9 @@ Useful for debugging the source of an element.
 List<Element> debugGetDiagnosticChain()
 ```
 
-Returns the parent chain from this element back to the root of the tree.
+返回从此元素回溯到树根的父级链条。
 
-Useful for debug display of a tree of Elements with only nodes in the path from the root to this Element expanded.
+对调试展示一棵 Element 树很有用，此时只展开从根到此 Element 路径上的节点。
 
 ### debugVisitOnstageChildren
 
@@ -247,19 +258,19 @@ Useful for debug display of a tree of Elements with only nodes in the path from 
 void debugVisitOnstageChildren(ElementVisitor visitor)
 ```
 
-Calls the argument for each child considered onstage.
+对每个被视为"在场"（onstage）的子元素调用参数。
 
-Classes like [Offstage] and [Overlay] override this method to hide their children.
+像 [Offstage] 和 [Overlay] 这样的类会重写这个方法，以隐藏它们的子元素。
 
-Being onstage affects the element's discoverability during testing when you use Flutter's [Finder] objects. For example, when you instruct the test framework to tap on a widget, by default the finder will look for onstage elements and ignore the offstage ones.
+是否"在场"会影响该元素在测试中使用 Flutter 的 [Finder] 对象时的可发现性。例如，当你指示测试框架点击某个组件时，默认情况下 finder 只会查找在场的元素，而忽略不在场（offstage）的元素。
 
-The default implementation defers to [visitChildren] and therefore treats the element as onstage.
+默认实现会转交给 [visitChildren]，因此会将该元素视为在场。
 
-See also:
+另请参阅：
 
-- [Offstage] widget that hides its children.
-- [Finder] that skips offstage widgets by default.
-- [RenderObject.visitChildrenForSemantics], in contrast to this method, designed specifically for excluding parts of the UI from the semantics tree.
+- [Offstage] 组件：隐藏其子元素。
+- [Finder]：默认会跳过不在场的组件。
+- [RenderObject.visitChildrenForSemantics]：与这个方法相对，它专门用于将 UI 的某些部分排除在语义树之外。
 
 ### detachRenderObject
 
@@ -267,11 +278,11 @@ See also:
 void detachRenderObject()
 ```
 
-Remove [renderObject] from the render tree.
+将 [renderObject] 从渲染树中移除。
 
-The default implementation of this function calls [detachRenderObject] recursively on each child. The [RenderObjectElement.detachRenderObject] override does the actual work of removing [renderObject] from the render tree.
+这个函数的默认实现会对每个子元素递归调用 [detachRenderObject]。[RenderObjectElement.detachRenderObject] 的重写实现完成了将 [renderObject] 从渲染树中移除的实际工作。
 
-This is called by [deactivateChild].
+这个方法由 [deactivateChild] 调用。
 
 ### didChangeDependencies
 
@@ -279,9 +290,9 @@ This is called by [deactivateChild].
 void didChangeDependencies()
 ```
 
-Called when a dependency of this element changes.
+当此元素的某个依赖发生变化时调用。
 
-The [dependOnInheritedWidgetOfExactType] registers this element as depending on inherited information of the given type. When the information of that type changes at this location in the tree (e.g., because the [InheritedElement] updated to a new [InheritedWidget] and [InheritedWidget.updateShouldNotify] returned true), the framework calls this function to notify this element of the change.
+[dependOnInheritedWidgetOfExactType] 会将此元素注册为依赖于给定类型的继承信息。当树中此位置该类型的信息发生变化时（例如，因为 [InheritedElement] 更新为一个新的 [InheritedWidget]，且 [InheritedWidget.updateShouldNotify] 返回了 true），框架就会调用这个函数来通知此元素该变化。
 
 ### doesDependOnInheritedElement
 
@@ -289,7 +300,7 @@ The [dependOnInheritedWidgetOfExactType] registers this element as depending on 
 bool doesDependOnInheritedElement(InheritedElement ancestor)
 ```
 
-Returns `true` if [dependOnInheritedElement] was previously called with [ancestor].
+如果之前曾用 [ancestor] 调用过 [dependOnInheritedElement]，返回 `true`。
 
 ### forgetChild
 
@@ -297,13 +308,13 @@ Returns `true` if [dependOnInheritedElement] was previously called with [ancesto
 void forgetChild(Element child)
 ```
 
-Remove the given child from the element's child list, in preparation for the child being reused elsewhere in the element tree.
+将给定的子元素从此元素的子元素列表中移除，为该子元素在元素树的其他地方被复用做准备。
 
-This updates the child model such that, e.g., [visitChildren] does not walk that child anymore.
+这会更新子对象模型，使得诸如 [visitChildren] 之类的方法不再遍历该子元素。
 
-The element will still have a valid parent when this is called, and the child's [Element.slot] value will be valid in the context of that parent. After this is called, [deactivateChild] is called to sever the link to this object.
+调用这个方法时，该元素仍然拥有一个有效的父级，且该子元素的 [Element.slot] 值在该父级的上下文中仍然有效。调用这个方法之后，会调用 [deactivateChild] 来切断与此对象的连接。
 
-The [update] is responsible for updating or creating the new child that will replace this [child].
+[update] 负责更新或创建将要替换这个 [child] 的新子元素。
 
 ### inflateWidget
 
@@ -311,15 +322,15 @@ The [update] is responsible for updating or creating the new child that will rep
 Element inflateWidget(Widget newWidget, Object? newSlot)
 ```
 
-Create an element for the given widget and add it as a child of this element in the given slot.
+为给定组件创建一个元素，并将其作为此元素在给定槽位的子元素添加进来。
 
-This method is typically called by [updateChild] but can be called directly by subclasses that need finer-grained control over creating elements.
+这个方法通常由 [updateChild] 调用，但也可以由需要对创建元素进行更细粒度控制的子类直接调用。
 
-If the given widget has a global key and an element already exists that has a widget with that global key, this function will reuse that element (potentially grafting it from another location in the tree or reactivating it from the list of inactive elements) rather than creating a new element.
+如果给定的组件拥有一个全局键，且已经存在一个拥有相同全局键组件的元素，那么这个函数会复用那个元素（可能是将其从树中另一个位置嫁接过来，或者从非活动元素列表中重新激活），而不是创建一个新元素。
 
-The `newSlot` argument specifies the new value for this element's [slot].
+`newSlot` 参数指定了此元素 [slot] 的新值。
 
-The element returned by this function will already have been mounted and will be in the "active" lifecycle state.
+这个函数返回的元素在此时已经完成了挂载，处于"活动"生命周期状态。
 
 ### markNeedsBuild
 
@@ -327,9 +338,9 @@ The element returned by this function will already have been mounted and will be
 void markNeedsBuild()
 ```
 
-Marks the element as dirty and adds it to the global list of widgets to rebuild in the next frame.
+将该元素标记为脏，并将其加入下一帧需要重建的全局组件列表中。
 
-Since it is inefficient to build an element twice in one frame, applications and widgets should be structured so as to only mark widgets dirty during event handlers before the frame begins, not during the build itself.
+由于在一帧内构建同一个元素两次是低效的，应用和组件应该被组织成：只在帧开始之前的事件处理器中标记组件为脏，而不是在构建过程本身中这样做。
 
 ### mount
 
@@ -337,15 +348,15 @@ Since it is inefficient to build an element twice in one frame, applications and
 void mount(Element? parent, Object? newSlot)
 ```
 
-Add this element to the tree in the given slot of the given parent.
+将此元素添加到树中，位于给定父级的给定槽位处。
 
-The framework calls this function when a newly created element is added to the tree for the first time. Use this method to initialize state that depends on having a parent. State that is independent of the parent can more easily be initialized in the constructor.
+当一个新创建的元素首次被添加到树中时，框架会调用这个函数。可以用这个方法来初始化依赖于拥有父级这一前提的状态。不依赖于父级的状态更适合在构造函数中初始化。
 
-This method transitions the element from the "initial" lifecycle state to the "active" lifecycle state.
+这个方法使该元素从"初始"生命周期状态转变为"活动"生命周期状态。
 
-Subclasses that override this method are likely to want to also override [update], [visitChildren], [RenderObjectElement.insertRenderObjectChild], [RenderObjectElement.moveRenderObjectChild], and [RenderObjectElement.removeRenderObjectChild].
+重写这个方法的子类很可能也需要重写 [update]、[visitChildren]、[RenderObjectElement.insertRenderObjectChild]、[RenderObjectElement.moveRenderObjectChild] 和 [RenderObjectElement.removeRenderObjectChild]。
 
-Implementations of this method should start with a call to the inherited method, as in `super.mount(parent, newSlot)`.
+这个方法的实现应该以调用继承方法开始，即 `super.mount(parent, newSlot)`。
 
 ### performRebuild
 
@@ -353,11 +364,11 @@ Implementations of this method should start with a call to the inherited method,
 void performRebuild()
 ```
 
-Cause the widget to update itself.
+使该组件自我更新。
 
-Called by [rebuild] after the appropriate checks have been made.
+在完成适当的检查之后，由 [rebuild] 调用。
 
-The base implementation only clears the [dirty] flag.
+基础实现只清除 [dirty] 标志。
 
 ### reassemble
 
@@ -366,20 +377,20 @@ void reassemble()
 ```
 
 {@template flutter.widgets.Element.reassemble}
-Called whenever the application is reassembled during debugging, for example during hot reload.
+每当应用在调试期间被重新组装（reassemble）时调用，例如在热重载期间。
 
-This method should rerun any initialization logic that depends on global state, for example, image loading from asset bundles (since the asset bundle may have changed).
+这个方法应该重新执行任何依赖于全局状态的初始化逻辑，例如从素材包（asset bundle）加载图片（因为该素材包可能已经发生变化）。
 
-This function will only be called during development. In release builds, the `ext.flutter.reassemble` hook is not available, and so this code will never execute.
+这个函数只会在开发期间被调用。在 release 构建中，`ext.flutter.reassemble` 这个 hook 不可用，因此这段代码永远不会执行。
 
-Implementers should not rely on any ordering for hot reload source update, reassemble, and build methods after a hot reload has been initiated. It is possible that a [Timer] (e.g. an [Animation]) or a debugging session attached to the isolate could trigger a build with reloaded code _before_ reassemble is called. Code that expects preconditions to be set by reassemble after a hot reload must be resilient to being called out of order, e.g. by fizzling instead of throwing. That said, once reassemble is called, build will be called after it at least once.
+实现者不应该依赖热重载启动之后，热重载源码更新、reassemble 和 build 方法之间的任何执行顺序。有可能某个 [Timer]（例如某个 [Animation]）或附加到该 isolate 的调试会话，会在调用 reassemble _之前_ 就用已重载的代码触发一次构建。依赖 reassemble 在热重载后设置的前置条件的代码，必须能够容忍被乱序调用，例如通过悄悄失效而不是抛出异常来应对。话虽如此，一旦调用了 reassemble，之后至少会调用一次 build。
 {@endtemplate}
 
-See also:
+另请参阅：
 
 - [State.reassemble]
 - [BindingBase.reassembleApplication]
-- [Image], which uses this to reload images.
+- [Image]：使用这个机制重新加载图片。
 
 ### rebuild
 
@@ -387,57 +398,57 @@ See also:
 void rebuild({bool force = false})
 ```
 
-Cause the widget to update itself. In debug builds, also verify various invariants.
+使该组件自我更新。在 debug 构建中，还会验证各种不变量。
 
-Called by the [BuildOwner] when [BuildOwner.scheduleBuildFor] has been called to mark this element dirty, by [mount] when the element is first built, and by [update] when the widget has changed.
+由 [BuildOwner] 在调用 [BuildOwner.scheduleBuildFor] 将此元素标记为脏之后调用；由 [mount] 在此元素首次构建时调用；由 [update] 在组件发生变化时调用。
 
-The method will only rebuild if [dirty] is true. To rebuild regardless of the [dirty] flag, set `force` to true. Forcing a rebuild is convenient from [update], during which [dirty] is false.
+这个方法只有在 [dirty] 为 true 时才会重建。要无视 [dirty] 标志强制重建，可以将 `force` 设为 true。从 [update] 中强制重建很方便，因为此时 [dirty] 为 false。
 
-## When rebuilds happen
+## 何时会发生重建
 
-### Terminology
+### 术语
 
-[Widget]s represent the configuration of [Element]s. Each [Element] has a widget, specified in [Element.widget]. The term "widget" is often used when strictly speaking "element" would be more correct.
+[Widget] 表示 [Element] 的配置。每个 [Element] 都拥有一个组件，通过 [Element.widget] 指定。严格来说用"元素"更准确的场合，也常常使用"组件"这个术语。
 
-While an [Element] has a current [Widget], over time, that widget may be replaced by others. For example, the element backing a [ColoredBox] may first have as its widget a [ColoredBox] whose [ColoredBox.color] is blue, then later be given a new [ColoredBox] whose color is green.
+虽然一个 [Element] 拥有一个当前的 [Widget]，但随着时间推移，这个组件可能会被其他组件替换。例如，支撑某个 [ColoredBox] 的元素，其组件最初可能是一个 [ColoredBox.color] 为蓝色的 [ColoredBox]，之后又被赋予一个颜色为绿色的新 [ColoredBox]。
 
-At any particular time, multiple [Element]s in the same tree may have the same [Widget]. For example, the same [ColoredBox] with the green color may be used in multiple places in the widget tree at the same time, each being backed by a different [Element].
+在任意特定时刻，同一棵树中的多个 [Element] 可能拥有相同的 [Widget]。例如，同一个绿色的 [ColoredBox] 可能同时在组件树的多个地方被使用，每处都由一个不同的 [Element] 支撑。
 
-### Marking an element dirty
+### 将元素标记为脏
 
-An [Element] can be marked dirty between frames. This can happen for various reasons, including the following:
+一个 [Element] 可以在两帧之间被标记为脏。这可能出于多种原因发生，包括以下几种：
 
-- The [State] of a [StatefulWidget] can cause its [Element] to be marked dirty by calling the [State.setState] method.
+- [StatefulWidget] 的 [State] 可以通过调用 [State.setState] 方法，导致其 [Element] 被标记为脏。
 
-- When an [InheritedWidget] changes, descendants that have previously subscribed to it will be marked dirty.
+- 当某个 [InheritedWidget] 发生变化时，此前订阅过它的子孙会被标记为脏。
 
-- During a hot reload, every element is marked dirty (using [Element.reassemble]).
+- 在热重载期间，每个元素都会被标记为脏（通过 [Element.reassemble]）。
 
-### Rebuilding
+### 重建
 
-Dirty elements are rebuilt during the next frame. Precisely how this is done depends on the kind of element. A [StatelessElement] rebuilds by using its widget's [StatelessWidget.build] method. A [StatefulElement] rebuilds by using its widget's state's [State.build] method. A [RenderObjectElement] rebuilds by updating its [RenderObject].
+脏元素会在下一帧被重建。具体如何重建取决于元素的种类。[StatelessElement] 通过使用其组件的 [StatelessWidget.build] 方法来重建。[StatefulElement] 通过使用其组件所对应 state 的 [State.build] 方法来重建。[RenderObjectElement] 通过更新其 [RenderObject] 来重建。
 
-In many cases, the end result of rebuilding is a single child widget or (for [MultiChildRenderObjectElement]s) a list of children widgets.
+在很多情况下，重建的最终结果是一个单一的子组件，或者（对于 [MultiChildRenderObjectElement]）一份子组件列表。
 
-These child widgets are used to update the [widget] property of the element's child (or children) elements. The new [Widget] is considered to correspond to an existing [Element] if it has the same [Type] and [Key]. (In the case of [MultiChildRenderObjectElement]s, some effort is put into tracking widgets even when they change order; see [RenderObjectElement.updateChildren].)
+这些子组件会被用来更新该元素子元素（或多个子元素）的 [widget] 属性。如果新的 [Widget] 拥有相同的 [Type] 和 [Key]，就会被视为对应某个现有的 [Element]。（对于 [MultiChildRenderObjectElement]，即使组件顺序发生变化，框架也会花一定功夫来跟踪组件；参见 [RenderObjectElement.updateChildren]。）
 
-If there was no corresponding previous child, this results in a new [Element] being created (using [Widget.createElement]); that element is then itself built, recursively.
+如果没有对应的先前子元素，就会创建一个新的 [Element]（通过 [Widget.createElement]）；然后这个元素本身也会被递归地构建。
 
-If there was a child previously but the build did not provide a corresponding child to update it, then the old child is discarded (or, in cases involving [GlobalKey] reparenting, reused elsewhere in the element tree).
+如果之前有一个子元素，但本次构建没有提供对应的子元素来更新它，那么旧的子元素就会被丢弃（或者，在涉及 [GlobalKey] 重新挂接的情况下，在元素树的其他地方被复用）。
 
-The most common case, however, is that there was a corresponding previous child. This is handled by asking the child [Element] to update itself using the new child [Widget]. In the case of [StatefulElement]s, this is what triggers [State.didUpdateWidget].
+不过，最常见的情况是存在对应的先前子元素。这种情况的处理方式是要求该子 [Element] 用新的子 [Widget] 来更新自身。对于 [StatefulElement] 来说，这正是触发 [State.didUpdateWidget] 的原因。
 
-### Not rebuilding
+### 不发生重建
 
-Before an [Element] is told to update itself with a new [Widget], the old and new objects are compared using `operator ==`.
+在要求一个 [Element] 用新的 [Widget] 更新自身之前，会先用 `operator ==` 比较新旧对象。
 
-In general, this is equivalent to doing a comparison using [identical] to see if the two objects are in fact the exact same instance. If they are, and if the element is not already marked dirty for other reasons, then the element skips updating itself as it can determine with certainty that there would be no value in updating itself or its descendants.
+一般来说，这等价于使用 [identical] 进行比较，以判断这两个对象是否事实上是完全相同的实例。如果是，并且该元素没有因为其他原因已经被标记为脏，那么该元素就会跳过自我更新，因为它可以确定地判断出更新自身或其子孙不会带来任何价值。
 
-It is strongly advised to avoid overriding `operator ==` on [Widget] objects. While doing so seems like it could improve performance, in practice, for non-leaf widgets, it results in O(N²) behavior. This is because by necessity the comparison would have to include comparing child widgets, and if those child widgets also implement `operator ==`, it ultimately results in a complete walk of the widget tree... which is then repeated at each level of the tree. In practice, just rebuilding is cheaper. (Additionally, if _any_ subclass of [Widget] used in an application implements `operator ==`, then the compiler cannot inline the comparison anywhere, because it has to treat the call as virtual just in case the instance happens to be one that has an overridden operator.)
+强烈建议避免在 [Widget] 对象上重写 `operator ==`。虽然这样做看起来似乎能提升性能，但实际上，对于非叶子组件，这会导致 O(N²) 的行为。这是因为比较过程必然要包括比较子组件，如果这些子组件也实现了 `operator ==`，最终就会导致对整棵组件树的一次完整遍历……而这在树的每一层都会重复一次。实际上，直接重建反而更廉价。（此外，如果应用中使用的 _任何_ [Widget] 子类实现了 `operator ==`，编译器就无法在任何地方内联这个比较操作，因为它必须将该调用视为虚方法调用，以防该实例恰好是一个重写了该运算符的实例。）
 
-Instead, the best way to avoid unnecessary rebuilds is to cache the widgets that are returned from [State.build], so that each frame the same widgets are used until such time as they change. Several mechanisms exist to encourage this: `const` widgets, for example, are a form of automatic caching (if a widget is constructed using the `const` keyword, the same instance is returned each time it is constructed with the same arguments).
+相反，避免不必要重建的最佳方式，是缓存从 [State.build] 返回的组件，这样每一帧都会使用相同的组件，直到它们真正发生变化为止。有几种机制可以促成这一点：例如，`const` 组件就是一种自动缓存的形式（如果一个组件是用 `const` 关键字构造的，那么每次以相同参数构造它时都会返回同一个实例）。
 
-Another example is the [AnimatedBuilder.child] property, which allows the non-animating parts of a subtree to remain static even as the [AnimatedBuilder.builder] callback recreates the other components.
+另一个例子是 [AnimatedBuilder.child] 属性，它让子树中不参与动画的部分保持静态，即使 [AnimatedBuilder.builder] 回调重新创建了其他组件。
 
 ### toStringShort
 
@@ -445,8 +456,8 @@ Another example is the [AnimatedBuilder.child] property, which allows the non-an
 String toStringShort()
 ```
 
-override
-A short, textual description of this element.
+重写
+关于此元素的简短文字描述。
 
 ### unmount
 
@@ -454,17 +465,17 @@ A short, textual description of this element.
 void unmount()
 ```
 
-Transition from the "inactive" to the "defunct" lifecycle state.
+从"非活动"（inactive）生命周期状态转变为"失效"（defunct）状态。
 
-Called when the framework determines that an inactive element will never be reactivated. At the end of each animation frame, the framework calls [unmount] on any remaining inactive elements, preventing inactive elements from remaining inactive for longer than a single animation frame.
+当框架确定一个非活动元素永远不会被重新激活时调用。在每个动画帧结束时，框架会对所有仍处于非活动状态的元素调用 [unmount]，从而防止非活动元素保持非活动状态超过一个动画帧。
 
-After this function is called, the element will not be incorporated into the tree again.
+调用这个函数之后，该元素将不会再被纳入树中。
 
-Any resources this element holds should be released at this point. For example, [RenderObjectElement.unmount] calls [RenderObject.dispose] and nulls out its reference to the render object.
+此时应该释放该元素持有的任何资源。例如，[RenderObjectElement.unmount] 会调用 [RenderObject.dispose]，并将其对渲染对象的引用置空。
 
-See the lifecycle documentation for [Element] for additional information.
+有关更多信息，参见 [Element] 的生命周期文档。
 
-Implementations of this method should end with a call to the inherited method, as in `super.unmount()`.
+这个方法的实现应该以调用继承方法结尾，即 `super.unmount()`。
 
 ### update
 
@@ -472,11 +483,11 @@ Implementations of this method should end with a call to the inherited method, a
 void update(covariant Widget newWidget)
 ```
 
-Change the widget used to configure this element.
+改变用于配置此元素的组件。
 
-The framework calls this function when the parent wishes to use a different widget to configure this element. The new widget is guaranteed to have the same [runtimeType] as the old widget.
+当父级希望使用另一个组件来配置此元素时，框架会调用这个函数。可以保证新组件与旧组件拥有相同的 [runtimeType]。
 
-This function is called only during the "active" lifecycle state.
+这个函数只会在"活动"生命周期状态下被调用。
 
 ### updateChild
 
@@ -488,29 +499,29 @@ Element? updateChild(
 )
 ```
 
-Update the given child with the given new configuration.
+用给定的新配置更新给定的子元素。
 
-This method is the core of the widgets system. It is called each time we are to add, update, or remove a child based on an updated configuration.
+这个方法是组件系统的核心。每次需要根据更新后的配置添加、更新或移除某个子元素时都会调用它。
 
-The `newSlot` argument specifies the new value for this element's [slot].
+`newSlot` 参数指定了此元素 [slot] 的新值。
 
-If the `child` is null, and the `newWidget` is not null, then we have a new child for which we need to create an [Element], configured with `newWidget`.
+如果 `child` 为 null，而 `newWidget` 不为 null，那么我们就有了一个新的子元素，需要为其创建一个以 `newWidget` 配置的 [Element]。
 
-If the `newWidget` is null, and the `child` is not null, then we need to remove it because it no longer has a configuration.
+如果 `newWidget` 为 null，而 `child` 不为 null，那么我们就需要移除它，因为它已经没有配置了。
 
-If neither are null, then we need to update the `child`'s configuration to be the new configuration given by `newWidget`. If `newWidget` can be given to the existing child (as determined by [Widget.canUpdate]), then it is so given. Otherwise, the old child needs to be disposed and a new child created for the new configuration.
+如果两者都不为 null，那么我们就需要将 `child` 的配置更新为由 `newWidget` 给出的新配置。如果 `newWidget` 可以被赋给现有的子元素（由 [Widget.canUpdate] 判断），就这样做。否则，旧的子元素需要被释放，并为新配置创建一个新的子元素。
 
-If both are null, then we don't have a child and won't have a child, so we do nothing.
+如果两者都为 null，那么我们既没有子元素，也不会有子元素，因此什么都不做。
 
-The [updateChild] method returns the new child, if it had to create one, or the child that was passed in, if it just had to update the child, or null, if it removed the child and did not replace it.
+如果 [updateChild] 方法不得不创建一个新的子元素，就返回那个新子元素；如果它只是更新了子元素，就返回传入的那个子元素；如果它移除了子元素且没有替换它，则返回 null。
 
-The following table summarizes the above:
+下表总结了上述规则：
 
-|                     | **newWidget == null**  | **newWidget != null**   | | :-----------------: | :--------------------- | :---------------------- | |  **child == null**  |  Returns null.         |  Returns new [Element]. | |  **child != null**  |  Old child is removed, returns null. | Old child updated if possible, returns child or new [Element]. |
+| | **newWidget == null** | **newWidget != null** | | :-----------------: | :--------------------- | :---------------------- | | **child == null** | 返回 null。 | 返回新的 [Element]。 | | **child != null** | 旧的子元素被移除，返回 null。 | 尽可能更新旧的子元素，返回该子元素或新的 [Element]。 |
 
-The `newSlot` argument is used only if `newWidget` is not null. If `child` is null (or if the old child cannot be updated), then the `newSlot` is given to the new [Element] that is created for the child, via [inflateWidget]. If `child` is not null (and the old child _can_ be updated), then the `newSlot` is given to [updateSlotForChild] to update its slot, in case it has moved around since it was last built.
+只有当 `newWidget` 不为 null 时，才会用到 `newSlot` 参数。如果 `child` 为 null（或者旧的子元素无法更新），那么 `newSlot` 会通过 [inflateWidget] 被赋给为该子元素新创建的 [Element]。如果 `child` 不为 null（且旧的子元素 _可以_ 更新），那么 `newSlot` 会被传给 [updateSlotForChild]，以更新其槽位，以防它自上次构建以来发生了移动。
 
-See the [RenderObjectElement] documentation for more information on slots.
+关于槽位的更多信息，参见 [RenderObjectElement] 的文档。
 
 ### updateChildren
 
@@ -523,17 +534,17 @@ List<Element> updateChildren(
 })
 ```
 
-Updates the children of this element to use new widgets.
+更新此元素的子元素，使其使用新的组件。
 
-Attempts to update the given old children list using the given new widgets, removing obsolete elements and introducing new ones as necessary, and then returns the new child list.
+尝试使用给定的新组件更新给定的旧子元素列表，按需移除过时的元素并引入新的元素，然后返回新的子元素列表。
 
-During this function the `oldChildren` list must not be modified. If the caller wishes to remove elements from `oldChildren` reentrantly while this function is on the stack, the caller can supply a `forgottenChildren` argument, which can be modified while this function is on the stack. Whenever this function reads from `oldChildren`, this function first checks whether the child is in `forgottenChildren`. If it is, the function acts as if the child was not in `oldChildren`.
+在这个函数执行期间，`oldChildren` 列表不得被修改。如果调用者希望在此函数在调用栈上时可重入地从 `oldChildren` 中移除元素，可以提供一个 `forgottenChildren` 参数，它可以在此函数处于调用栈上时被修改。每当此函数要从 `oldChildren` 中读取时，都会先检查该子元素是否在 `forgottenChildren` 中。如果是，此函数就表现得像该子元素不在 `oldChildren` 中一样。
 
-This function is a convenience wrapper around [updateChild], which updates each individual child. If `slots` is non-null, the value for the `newSlot` argument of [updateChild] is retrieved from that list using the index that the currently processed `child` corresponds to in the `newWidgets` list (`newWidgets` and `slots` must have the same length). If `slots` is null, an [IndexedSlot<Element>] is used as the value for the `newSlot` argument. In that case, [IndexedSlot.index] is set to the index that the currently processed `child` corresponds to in the `newWidgets` list and [IndexedSlot.value] is set to the [Element] of the previous widget in that list (or null if it is the first child).
+这个函数是围绕 [updateChild] 的一个便捷封装，[updateChild] 负责更新每一个单独的子元素。如果 `slots` 非空，那么 [updateChild] 的 `newSlot` 参数值会根据当前处理的 `child` 在 `newWidgets` 列表中对应的索引，从该列表中获取（`newWidgets` 和 `slots` 的长度必须相同）。如果 `slots` 为 null，则使用 [IndexedSlot<Element>] 作为 `newSlot` 参数的值。在这种情况下，[IndexedSlot.index] 被设为当前处理的 `child` 在 `newWidgets` 列表中对应的索引，[IndexedSlot.value] 被设为该列表中前一个组件的 [Element]（如果它是第一个子元素，则为 null）。
 
-When the [slot] value of an [Element] changes, its associated [renderObject] needs to move to a new position in the child list of its parents. If that [RenderObject] organizes its children in a linked list (as is done by the [ContainerRenderObjectMixin]) this can be implemented by re-inserting the child [RenderObject] into the list after the [RenderObject] associated with the [Element] provided as [IndexedSlot.value] in the [slot] object.
+当某个 [Element] 的 [slot] 值发生变化时，其关联的 [renderObject] 需要移动到其父级子对象列表中的新位置。如果该 [RenderObject] 用链表组织其子对象（正如 [ContainerRenderObjectMixin] 所做的那样），可以通过将该子 [RenderObject] 重新插入到与 [slot] 对象中作为 [IndexedSlot.value] 提供的那个 [Element] 所关联的 [RenderObject] 之后，来实现这一点。
 
-Using the previous sibling as a [slot] is not enough, though, because child [RenderObject]s are only moved around when the [slot] of their associated [RenderObjectElement]s is updated. When the order of child [Element]s is changed, some elements in the list may move to a new index but still have the same previous sibling. For example, when `[e1, e2, e3, e4]` is changed to `[e1, e3, e4, e2]` the element e4 continues to have e3 as a previous sibling even though its index in the list has changed and its [RenderObject] needs to move to come before e2's [RenderObject]. In order to trigger this move, a new [slot] value needs to be assigned to its [Element] whenever its index in its parent's child list changes. Using an [IndexedSlot<Element>] achieves exactly that and also ensures that the underlying parent [RenderObject] knows where a child needs to move to in a linked list by providing its new previous sibling.
+不过，仅仅将前一个兄弟节点用作 [slot] 是不够的，因为子 [RenderObject] 只有在其关联 [RenderObjectElement] 的 [slot] 被更新时才会被移动。当子 [Element] 的顺序改变时，列表中的某些元素可能移动到了新的索引位置，但仍然拥有相同的前一个兄弟节点。例如，当 `[e1, e2, e3, e4]` 变为 `[e1, e3, e4, e2]` 时，元素 e4 仍然以 e3 作为其前一个兄弟节点，尽管它在列表中的索引已经改变，且其 [RenderObject] 需要移动到 e2 的 [RenderObject] 之前。为了触发这次移动，每当某个 [Element] 在其父级子元素列表中的索引发生变化时，就需要为它赋予一个新的 [slot] 值。使用 [IndexedSlot<Element>] 正好能实现这一点，并且还能通过提供新的前一个兄弟节点，确保底层的父级 [RenderObject] 知道某个子对象需要移动到链表中的哪个位置。
 
 ### updateSlot
 
@@ -541,7 +552,7 @@ Using the previous sibling as a [slot] is not enough, though, because child [Ren
 void updateSlot(Object? newSlot)
 ```
 
-Called by [updateSlotForChild] when the framework needs to change the slot that this [Element] occupies in its ancestor.
+当框架需要改变此 [Element] 在其祖先中所占据的槽位时，由 [updateSlotForChild] 调用。
 
 ### updateSlotForChild
 
@@ -549,9 +560,9 @@ Called by [updateSlotForChild] when the framework needs to change the slot that 
 void updateSlotForChild(Element child, Object? newSlot)
 ```
 
-Change the slot that the given child occupies in its parent.
+改变给定子元素在其父级中所占据的槽位。
 
-Called by [MultiChildRenderObjectElement], and other [RenderObjectElement] subclasses that have multiple children, when child moves from one position to another in this element's child list.
+当某个子元素在此元素的子元素列表中从一个位置移动到另一个位置时，由 [MultiChildRenderObjectElement] 以及其他拥有多个子元素的 [RenderObjectElement] 子类调用。
 
 ### visitChildElements
 
@@ -559,8 +570,8 @@ Called by [MultiChildRenderObjectElement], and other [RenderObjectElement] subcl
 void visitChildElements(ElementVisitor visitor)
 ```
 
-override
-Wrapper around [visitChildren] for [BuildContext].
+重写
+供 [BuildContext] 使用的 [visitChildren] 的封装。
 
 ### visitChildren
 
@@ -568,11 +579,11 @@ Wrapper around [visitChildren] for [BuildContext].
 void visitChildren(ElementVisitor visitor)
 ```
 
-Calls the argument for each child. Must be overridden by subclasses that support having children.
+对每个子元素调用参数。支持拥有子元素的子类必须重写这个方法。
 
-There is no guaranteed order in which the children will be visited, though it should be consistent over time.
+访问子元素的顺序不作保证，但应该随时间保持一致。
 
-Calling this during build is dangerous: the child list might still be being updated at that point, so the children might not be constructed yet, or might be old children that are going to be replaced. This method should only be called if it is provable that the children are available.
+在构建期间调用这个方法是危险的：此时子元素列表可能仍在更新中，因此子元素可能还没有被构造出来，或者可能是即将被替换的旧子元素。只有在能够证明子元素确实可用时，才应该调用这个方法。
 
 ## 操作符
 
@@ -582,14 +593,13 @@ Calling this during build is dangerous: the child list might still be being upda
 bool operator ==(Object other)
 ```
 
-override
-Compare two widgets for equality.
+重写
+比较两个组件是否相等。
 
-When a widget is rebuilt with another that compares equal according to `operator ==`, it is assumed that the update is redundant and the work to update that branch of the tree is skipped.
+当一个组件被另一个根据 `operator ==` 判定为相等的组件重建时，就会认为这次更新是多余的，从而跳过更新那部分树的工作。
 
-It is generally discouraged to override `operator ==` on any widget that has children, since a correct implementation would have to defer to the children's equality operator also, and that is an O(N²) operation: each child would need to itself walk all its children, each step of the tree.
+一般不建议在任何拥有子组件的组件上重写 `operator ==`，因为正确的实现还必须转而依赖子组件的相等运算符，而这是一个 O(N²) 的操作：每个子组件自身都需要遍历它所有的子组件，逐层如此。
 
-It is sometimes reasonable for a leaf widget (one with no children) to implement this method, if rebuilding the widget is known to be much more expensive than checking the widgets' parameters for equality and if the widget is expected to often be rebuilt with identical parameters.
+对于叶子组件（没有子组件的组件），如果已知重建该组件的开销远大于检查组件参数是否相等的开销，并且预期该组件经常会以完全相同的参数被重建，那么实现这个方法有时是合理的。
 
-In general, however, it is more efficient to cache the widgets used in a build method if it is known that they will not change.
-
+不过总的来说，如果已知 build 方法中使用的组件不会发生变化，缓存这些组件会更高效。

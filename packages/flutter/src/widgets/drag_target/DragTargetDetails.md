@@ -3,7 +3,7 @@ title: DragTargetDetails
 slug: DragTargetDetails-class
 ---
 
-Represents the details when a pointer event occurred on the [DragTarget].
+表示在该 [DragTarget] 上发生指针事件时的详细信息。
 
 ## 构造函数
 
@@ -13,13 +13,14 @@ Represents the details when a pointer event occurred on the [DragTarget].
 DragTargetDetails({required T data, required Offset offset})
 ```
 
-Creates details for a [DragTarget] callback.
+为 [DragTarget] 回调创建详细信息。
 
 ## 实例属性
 
 ### data
-The data that was dropped onto this [DragTarget].
+
+被放到该 [DragTarget] 上的数据。
 
 ### offset
-The global position when the specific pointer event occurred on the draggable.
 
+该特定指针事件在该可拖拽对象上发生时的全局位置。

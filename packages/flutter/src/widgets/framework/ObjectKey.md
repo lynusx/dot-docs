@@ -3,14 +3,14 @@ title: ObjectKey
 slug: ObjectKey-class
 ---
 
-A key that takes its identity from the object used as its value.
+从用作其值的对象获取自身标识的键（key）。
 
-Used to tie the identity of a widget to the identity of an object used to generate that widget.
+用于将一个组件的标识与用来生成该组件的对象的标识绑定在一起。
 
-See also:
+另请参阅：
 
-- [Key], the base class for all keys.
-- The discussion at [Widget.key] for more information about how widgets use keys.
+- [Key]：所有键的基类。
+- [Widget.key] 处的讨论：了解更多关于组件如何使用键的信息。
 
 ## 构造函数
 
@@ -20,10 +20,10 @@ See also:
 const ObjectKey(Object? value)
 ```
 
-Creates a key that uses [identical] on [value] for its [operator==].
+创建一个键，其 [operator==] 通过对 [value] 使用 [identical] 来实现。
 
 ## 实例属性
 
 ### value
-The object whose identity is used by this key's [operator==].
 
+该对象的标识决定了此键的 [operator==] 行为。

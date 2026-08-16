@@ -3,27 +3,27 @@ title: SelectableRegion
 slug: SelectableRegion-class
 ---
 
-A widget that introduces an area for user selections.
+一个为用户选择操作提供区域的组件。
 
-Flutter widgets are not selectable by default. Wrapping a widget subtree with a [SelectableRegion] widget enables selection for widgets in the subtree that participate in selection. For example, [Text] widgets automatically look for selectable regions to enable selection, while widgets such as [RichText] must be configured with a [SelectionRegistrar] and [RichText.selectionColor]. The wrapped subtree can be selected by users using mouse or touch gestures, e.g. users can select widgets by holding the mouse left-click and dragging across widgets, or they can use long press gestures to select words on touch devices.
+Flutter 组件默认不可选中。用 [SelectableRegion] 组件包裹某个组件子树后，子树中支持选择的组件即可被选中。例如，[Text] 组件会自动查找可选择区域以启用选择功能，而像 [RichText] 这样的组件则必须配置 [SelectionRegistrar] 和 [RichText.selectionColor]。用户可以通过鼠标或触摸手势选择被包裹的子树内容，例如按住鼠标左键并拖动经过多个组件进行选择，或在触摸设备上使用长按手势选中单词。
 
-A [SelectableRegion] widget requires configuration; in particular specific [selectionControls] must be provided.
+[SelectableRegion] 组件需要配置，尤其必须提供特定的 [selectionControls]。
 
-The [SelectionArea] widget from the [material] library configures a [SelectableRegion] in a platform-specific manner (e.g. using a Material toolbar on Android, a Cupertino toolbar on iOS), and it may therefore be simpler to use that widget rather than using [SelectableRegion] directly.
+来自 [material] 库的 [SelectionArea] 组件以平台特定的方式（例如在 Android 上使用 Material 工具栏，在 iOS 上使用 Cupertino 工具栏）配置了一个 [SelectableRegion]，因此使用该组件可能比直接使用 [SelectableRegion] 更简单。
 
-## An overview of the selection system.
+## 选择系统概述
 
-Every [Selectable] under the [SelectableRegion] can be selected. They form a selection tree structure to handle the selection.
+[SelectableRegion] 下的每个 [Selectable] 都可以被选中。它们会构成一个选择树结构来处理选择操作。
 
-The [SelectableRegion] is a wrapper over [SelectionContainer]. It listens to user gestures and sends corresponding [SelectionEvent]s to the [SelectionContainer] it creates.
+[SelectableRegion] 是对 [SelectionContainer] 的一层封装。它监听用户手势，并将相应的 [SelectionEvent] 发送给它创建的 [SelectionContainer]。
 
-A [SelectionContainer] is a single [Selectable] that handles [SelectionEvent]s on behalf of child [Selectable]s in the subtree. It creates a [SelectionRegistrarScope] with its [SelectionContainer.delegate] to collect child [Selectable]s and sends the [SelectionEvent]s it receives from the parent [SelectionRegistrar] to the appropriate child [Selectable]s. It creates an abstraction for the parent [SelectionRegistrar] as if it is interacting with a single [Selectable].
+[SelectionContainer] 是一个单独的 [Selectable]，代表子树中的子 [Selectable] 处理 [SelectionEvent]。它通过自身的 [SelectionContainer.delegate] 创建一个 [SelectionRegistrarScope] 来收集子 [Selectable]，并将从父级 [SelectionRegistrar] 接收到的 [SelectionEvent] 发送给合适的子 [Selectable]。它为父级 [SelectionRegistrar] 创建了一层抽象，使其看起来像是在与单个 [Selectable] 交互。
 
-The [SelectionContainer] created by [SelectableRegion] is the root node of a selection tree. Each non-leaf node in the tree is a [SelectionContainer], and the leaf node is a leaf widget whose render object implements [Selectable]. They are connected through [SelectionRegistrarScope]s created by [SelectionContainer]s.
+由 [SelectableRegion] 创建的 [SelectionContainer] 是选择树的根节点。树中每个非叶子节点都是一个 [SelectionContainer]，叶子节点则是一个渲染对象实现了 [Selectable] 的叶子组件。它们通过 [SelectionContainer] 创建的 [SelectionRegistrarScope] 相互连接。
 
-Both [SelectionContainer]s and the leaf [Selectable]s need to register themselves to the [SelectionRegistrar] from the [SelectionContainer.maybeOf] if they want to participate in the selection. The [BuildContext] used with [SelectionContainer.maybeOf] must be below the [SelectionContainer], [SelectableRegion], or [SelectionArea] that provides the registrar in the widget tree.
+[SelectionContainer] 和叶子 [Selectable] 若想参与选择，都需要向 [SelectionContainer.maybeOf] 获取的 [SelectionRegistrar] 注册自身。传给 [SelectionContainer.maybeOf] 的 [BuildContext] 必须位于提供该注册器的 [SelectionContainer]、[SelectableRegion] 或 [SelectionArea] 之下的组件树中。
 
-An example selection tree will look like:
+一个示例选择树结构如下：
 
 {@tool snippet}
 
@@ -43,19 +43,18 @@ MaterialApp(
   ),
 )
 ```
+
 {@end-tool}
 
+SelectionContainer (SelectableRegion) / \ / \ / \ Selectable \ ("Flutter Code Sample") \ \ SelectionContainer (ListView) / \ / \ / \ Selectable Selectable ("Item 0") ("Item 1")
 
-SelectionContainer (SelectableRegion) /         \ /           \ /             \ Selectable          \ ("Flutter Code Sample")   \ \ SelectionContainer (ListView) /       \ /         \ /           \ Selectable        Selectable ("Item 0")         ("Item 1")
+## 让组件可被选中
 
+一些叶子组件，例如 [Text]，已自动接好了全部选择逻辑，只要位于 [SelectableRegion] 之下就可以被选中。
 
-## Making a widget selectable
+要制作自定义的可选择组件，其渲染对象需要混入（mix in）[Selectable]，并实现处理 [SelectionEvent] 所需的 API，以及绘制相应的选择高亮效果。
 
-Some leaf widgets, such as [Text], have all of the selection logic wired up automatically and can be selected as long as they are under a [SelectableRegion].
-
-To make a custom selectable widget, its render object needs to mix in [Selectable] and implement the required APIs to handle [SelectionEvent]s as well as paint appropriate selection highlights.
-
-The render object also needs to register itself to a [SelectionRegistrar]. For the most cases, one can use [SelectionRegistrant] to auto-register itself with the register returned from [SelectionContainer.maybeOf] as seen in the example below.
+该渲染对象还需要向 [SelectionRegistrar] 注册自身。在大多数情况下，可以使用 [SelectionRegistrant]，它会自动向 [SelectionContainer.maybeOf] 返回的注册器注册自身，如下例所示。
 
 {@tool dartpad}
 This sample demonstrates how to create an adapter widget that makes any child widget selectable.
@@ -63,9 +62,9 @@ This sample demonstrates how to create an adapter widget that makes any child wi
 ** See code in examples/api/lib/material/selectable_region/selectable_region.0.dart **
 {@end-tool}
 
-## Complex layout
+## 复杂布局
 
-By default, the screen order is used as the selection order. If a group of [Selectable]s needs to select differently, consider wrapping them with a [SelectionContainer] to customize its selection behavior.
+默认情况下，选择顺序使用屏幕顺序。如果一组 [Selectable] 需要按不同方式进行选择，可以考虑用 [SelectionContainer] 包裹它们，以自定义其选择行为。
 
 {@tool dartpad}
 This sample demonstrates how to create a [SelectionContainer] that only allows selecting everything or nothing with no partial selection.
@@ -73,7 +72,7 @@ This sample demonstrates how to create a [SelectionContainer] that only allows s
 ** See code in examples/api/lib/material/selection_container/selection_container.0.dart **
 {@end-tool}
 
-In the case where a group of widgets should be excluded from selection under a [SelectableRegion], consider wrapping that group of widgets using [SelectionContainer.disabled].
+如果需要将一组组件排除在 [SelectableRegion] 的选择范围之外，可以考虑用 [SelectionContainer.disabled] 包裹这组组件。
 
 {@tool dartpad}
 This sample demonstrates how to disable selection for a Text in a Column.
@@ -81,35 +80,35 @@ This sample demonstrates how to disable selection for a Text in a Column.
 ** See code in examples/api/lib/material/selection_container/selection_container_disabled.0.dart **
 {@end-tool}
 
-To create a separate selection system from its parent selection area, wrap part of the subtree with another [SelectableRegion]. The selection of the child selection area can not extend past its subtree, and the selection of the parent selection area can not extend inside the child selection area.
+要创建一个独立于父选择区域的选择系统，可以用另一个 [SelectableRegion] 包裹子树的一部分。子选择区域的选区不能扩展到其子树之外，父选择区域的选区也不能扩展到子选择区域内部。
 
-## Selection status
+## 选择状态
 
-A [SelectableRegion]s [SelectableRegionSelectionStatus] is used to indicate whether the [SelectableRegion] is actively changing the selection, or has finalized it. For example, during a mouse click + drag, the [SelectableRegionSelectionStatus] will be set to [SelectableRegionSelectionStatus.changing], and when the mouse click is released the status will be set to [SelectableRegionSelectionStatus.finalized].
+[SelectableRegion] 的 [SelectableRegionSelectionStatus] 用于表明该 [SelectableRegion] 是正在主动改变选区，还是已经完成选区。例如，在鼠标点击并拖动的过程中，[SelectableRegionSelectionStatus] 会被设为 [SelectableRegionSelectionStatus.changing]，而当鼠标释放后，状态会被设为 [SelectableRegionSelectionStatus.finalized]。
 
-The default value of [SelectableRegion]s selection status is [SelectableRegionSelectionStatus.finalized].
+[SelectableRegion] 选择状态的默认值为 [SelectableRegionSelectionStatus.finalized]。
 
-To access the [SelectableRegionSelectionStatus] of a parent [SelectableRegion] use [SelectableRegionSelectionStatusScope.maybeOf] and retrieve the value from the [ValueListenable].
+要获取父级 [SelectableRegion] 的 [SelectableRegionSelectionStatus]，可使用 [SelectableRegionSelectionStatusScope.maybeOf]，并从 [ValueListenable] 中取值。
 
-One can also listen for changes to the [SelectableRegionSelectionStatus] by adding a listener to the [ValueListenable] retrieved from [SelectableRegionSelectionStatusScope.maybeOf] through [ValueListenable.addListener]. In Stateful widgets this is typically done in [State.didChangeDependencies]. Remove the listener when no longer needed, typically in your Stateful widgets [State.dispose] method through [ValueListenable.removeListener].
+也可以通过 [ValueListenable.addListener] 向 [SelectableRegionSelectionStatusScope.maybeOf] 返回的 [ValueListenable] 添加监听器，以监听 [SelectableRegionSelectionStatus] 的变化。在 Stateful 组件中，这通常在 [State.didChangeDependencies] 中完成。当不再需要时，请通过 [ValueListenable.removeListener] 移除监听器，通常在 Stateful 组件的 [State.dispose] 方法中执行。
 
-## Tests
+## 测试
 
-In a test, a region can be selected either by faking drag events (e.g. using [WidgetTester.dragFrom]) or by sending intents to a widget inside the region that has been given a [GlobalKey], e.g.:
+在测试中，可以通过伪造拖动事件（例如使用 [WidgetTester.dragFrom]）来选中一个区域，也可以向该区域内一个已指定 [GlobalKey] 的组件发送 intent，例如：
 
 ```dart
 Actions.invoke(key.currentContext!, const SelectAllTextIntent(SelectionChangedCause.keyboard));
 ```
 
-See also:
+另请参阅：
 
-- [SelectionArea], which creates a [SelectableRegion] with platform-adaptive selection controls.
-- [SelectableText], which enables selection on a single run of text.
-- [SelectionHandler], which contains APIs to handle selection events from the [SelectableRegion].
-- [Selectable], which provides API to participate in the selection system.
-- [SelectionRegistrar], which [Selectable] needs to subscribe to receive selection events.
-- [SelectionContainer], which collects selectable widgets in the subtree and provides api to dispatch selection event to the collected widget.
-- [SelectionListener], which enables accessing the [SelectionDetails] of the selectable subtree it wraps.
+- [SelectionArea]，它创建了一个带有平台自适应选择控件的 [SelectableRegion]。
+- [SelectableText]，它为单段文本启用选择功能。
+- [SelectionHandler]，其中包含处理来自 [SelectableRegion] 的选择事件的 API。
+- [Selectable]，它提供了参与选择系统所需的 API。
+- [SelectionRegistrar]，[Selectable] 需要订阅它才能接收选择事件。
+- [SelectionContainer]，它收集子树中的可选择组件，并提供向收集到的组件分发选择事件的 API。
+- [SelectionListener]，它使得可以访问其所包裹的可选择子树的 [SelectionDetails]。
 
 ## 构造函数
 
@@ -128,9 +127,9 @@ const SelectableRegion({
 })
 ```
 
-Create a new [SelectableRegion] widget.
+创建一个新的 [SelectableRegion] 组件。
 
-The [selectionControls] are used for building the selection handles and toolbar for mobile devices.
+[selectionControls] 用于构建移动设备上的选择手柄和工具栏。
 
 ## 静态方法
 
@@ -145,42 +144,47 @@ List<ContextMenuButtonItem> getSelectableButtonItems({
 })
 ```
 
-Returns the [ContextMenuButtonItem]s representing the buttons in this platform's default selection menu.
+返回一组 [ContextMenuButtonItem]，代表当前平台默认选择菜单中的按钮。
 
-For example, [SelectableRegion] uses this to generate the default buttons for its context menu.
+例如，[SelectableRegion] 用它来生成上下文菜单的默认按钮。
 
-See also:
+另请参阅：
 
-- [SelectableRegionState.contextMenuButtonItems], which gives the [ContextMenuButtonItem]s for a specific SelectableRegion.
-- [EditableText.getEditableButtonItems], which performs a similar role but for content that is both selectable and editable.
-- [AdaptiveTextSelectionToolbar], which builds the toolbar itself, and can take a list of [ContextMenuButtonItem]s with [AdaptiveTextSelectionToolbar.buttonItems].
-- [AdaptiveTextSelectionToolbar.getAdaptiveButtons], which builds the button Widgets for the current platform given [ContextMenuButtonItem]s.
+- [SelectableRegionState.contextMenuButtonItems]，它给出特定 SelectableRegion 的 [ContextMenuButtonItem]。
+- [EditableText.getEditableButtonItems]，它扮演类似角色，但针对的是既可选择又可编辑的内容。
+- [AdaptiveTextSelectionToolbar]，它构建工具栏本身，可通过 [AdaptiveTextSelectionToolbar.buttonItems] 接收一组 [ContextMenuButtonItem]。
+- [AdaptiveTextSelectionToolbar.getAdaptiveButtons]，它根据给定的 [ContextMenuButtonItem] 为当前平台构建按钮组件。
 
 ## 实例属性
 
 ### child
-The child widget this selection area applies to.
+
+此选择区域所应用的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### contextMenuBuilder
+
 {@macro flutter.widgets.EditableText.contextMenuBuilder}
 
 ### focusNode
+
 {@macro flutter.widgets.Focus.focusNode}
 
 ### magnifierConfiguration
-The configuration for the magnifier used with selections in this region.
 
-By default, [SelectableRegion]'s [TextMagnifierConfiguration] is disabled. For a version of [SelectableRegion] that adapts automatically to the current platform, consider [SelectionArea].
+此区域中选择操作所使用的放大镜配置。
+
+默认情况下，[SelectableRegion] 的 [TextMagnifierConfiguration] 是禁用的。如果需要能够自动适配当前平台的 [SelectableRegion] 版本，可以考虑使用 [SelectionArea]。
 
 {@macro flutter.widgets.magnifier.intro}
 
 ### onSelectionChanged
-Called when the selected content changes.
+
+当选中内容发生变化时调用。
 
 ### selectionControls
-The delegate to build the selection handles and toolbar for mobile devices.
 
-The [emptyTextSelectionControls] global variable provides a default [TextSelectionControls] implementation with no controls.
+用于构建移动设备上选择手柄和工具栏的委托。
 
+[emptyTextSelectionControls] 全局变量提供了一个不含任何控件的默认 [TextSelectionControls] 实现。

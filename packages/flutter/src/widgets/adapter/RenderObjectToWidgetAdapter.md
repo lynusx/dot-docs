@@ -3,11 +3,11 @@ title: RenderObjectToWidgetAdapter
 slug: RenderObjectToWidgetAdapter-class
 ---
 
-A bridge from a [RenderObject] to an [Element] tree.
+从 [RenderObject] 到 [Element] 树的桥梁。
 
-The given container is the [RenderObject] that the [Element] tree should be inserted into. It must be a [RenderObject] that implements the [RenderObjectWithChildMixin] protocol. The type argument `T` is the kind of [RenderObject] that the container expects as its child.
+给定的 container 是应插入 [Element] 树的 [RenderObject]。它必须是实现了 [RenderObjectWithChildMixin] 协议的 [RenderObject]。类型参数 `T` 是该 container 所期望其子级具有的 [RenderObject] 类型。
 
-The [RenderObjectToWidgetAdapter] is an alternative to [RootWidget] for bootstrapping an element tree. Unlike [RootWidget] it requires the existence of a render tree (the [container]) to attach the element tree to.
+[RenderObjectToWidgetAdapter] 是用于引导构建 element 树的 [RootWidget] 的替代方案。与 [RootWidget] 不同，它需要已存在一棵 render 树（即 [container]）才能将 element 树附加到该树上。
 
 ## 构造函数
 
@@ -21,20 +21,23 @@ RenderObjectToWidgetAdapter({
 })
 ```
 
-Creates a bridge from a [RenderObject] to an [Element] tree.
+创建一个从 [RenderObject] 到 [Element] 树的桥梁。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+树中位于该组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### container
-The [RenderObject] that is the parent of the [Element] created by this widget.
+
+作为该组件所创建 [Element] 的父级的 [RenderObject]。
 
 ### debugShortDescription
-A short description of this widget used by debugging aids.
+
+调试工具用于该组件的简短描述。
 
 ## 实例方法
 
@@ -47,7 +50,6 @@ RenderObjectToWidgetElement<T> attachToRenderTree(
 ])
 ```
 
-Inflate this widget and actually set the resulting [RenderObject] as the child of [container].
+扩展（inflate）该组件，并将生成的 [RenderObject] 实际设置为 [container] 的子级。
 
-If `element` is null, this function will create a new element. Otherwise, the given element will have an update scheduled to switch to this widget.
-
+如果 `element` 为 null，该函数会创建一个新的 element；否则，会为给定的 element 安排一次更新，使其切换为该组件。

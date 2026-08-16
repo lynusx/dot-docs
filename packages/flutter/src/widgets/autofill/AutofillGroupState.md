@@ -3,15 +3,15 @@ title: AutofillGroupState
 slug: AutofillGroupState-class
 ---
 
-State associated with an [AutofillGroup] widget.
+与某个 [AutofillGroup] 组件关联的 state。
 
 {@template flutter.widgets.AutofillGroupState}
-An [AutofillGroupState] can be used to register an [AutofillClient] when it enters this [AutofillGroup] (for example, when an [EditableText] is mounted or reparented onto the [AutofillGroup]'s subtree), and unregister an [AutofillClient] when it exits (for example, when an [EditableText] gets unmounted or reparented out of the [AutofillGroup]'s subtree).
+[AutofillGroupState] 可用于在某个 [AutofillClient] 进入该 [AutofillGroup] 时（例如，某个 [EditableText] 被挂载或重新挂载到该 [AutofillGroup] 的子树上时）注册该 [AutofillClient]，并在它退出时（例如，某个 [EditableText] 被卸载或从该 [AutofillGroup] 的子树中移出时）取消注册。
 
-The [AutofillGroupState] class also provides an [AutofillGroupState.attach] method that can be called by [TextInputClient]s that support autofill, instead of [TextInput.attach], to create a [TextInputConnection] to interact with the platform's text input system.
+[AutofillGroupState] 类还提供了 [AutofillGroupState.attach] 方法，支持自动填充的 [TextInputClient] 可以调用它（而非 [TextInput.attach]）来创建一个 [TextInputConnection]，与平台的文本输入系统交互。
 {@endtemplate}
 
-Typically obtained using [AutofillGroup.of].
+通常通过 [AutofillGroup.of] 获取。
 
 ## 实例方法
 
@@ -21,13 +21,13 @@ Typically obtained using [AutofillGroup.of].
 void register(AutofillClient client)
 ```
 
-Adds the [AutofillClient] to this [AutofillGroup].
+将该 [AutofillClient] 添加到该 [AutofillGroup] 中。
 
-Typically, this is called by [TextInputClient]s that support autofill (for example, [EditableTextState]) in [State.didChangeDependencies], when the input field should be registered to a new [AutofillGroup].
+通常，当某个输入字段需要注册到新的 [AutofillGroup] 时，支持自动填充的 [TextInputClient]（例如 [EditableTextState]）会在 [State.didChangeDependencies] 中调用此方法。
 
-See also:
+另请参阅：
 
-- [EditableTextState.didChangeDependencies], where this method is called to update the current [AutofillScope] when needed.
+- [EditableTextState.didChangeDependencies]，该方法在其中被调用，以便在需要时更新当前的 [AutofillScope]。
 
 ### unregister
 
@@ -35,12 +35,11 @@ See also:
 void unregister(String autofillId)
 ```
 
-Removes an [AutofillClient] with the given `autofillId` from this [AutofillGroup].
+从该 [AutofillGroup] 中移除具有给定 `autofillId` 的 [AutofillClient]。
 
-Typically, this should be called by a text field when it's being disposed, or before it's registered with a different [AutofillGroup].
+通常，应在某个文本字段被销毁时，或在它注册到另一个 [AutofillGroup] 之前，调用此方法。
 
-See also:
+另请参阅：
 
-- [EditableTextState.didChangeDependencies], where this method is called to unregister from the previous [AutofillScope].
-- [EditableTextState.dispose], where this method is called to unregister from the current [AutofillScope] when the widget is about to be removed from the tree.
-
+- [EditableTextState.didChangeDependencies]，该方法在其中被调用，以便从此前的 [AutofillScope] 中取消注册。
+- [EditableTextState.dispose]，该方法在其中被调用，以便在该组件即将从树中移除时从当前 [AutofillScope] 中取消注册。

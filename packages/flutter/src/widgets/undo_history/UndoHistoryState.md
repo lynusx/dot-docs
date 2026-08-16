@@ -3,7 +3,6 @@ title: UndoHistoryState
 slug: UndoHistoryState-class
 ---
 
-State for a [UndoHistory].
+[UndoHistory] 的 state。
 
-Provides [undo], [redo], [canUndo], and [canRedo] for programmatic access to the undo state for custom undo and redo UI implementations.
-
+提供 [undo]、[redo]、[canUndo] 和 [canRedo]，以便自定义撤销/重做 UI 实现能以编程方式访问撤销状态。

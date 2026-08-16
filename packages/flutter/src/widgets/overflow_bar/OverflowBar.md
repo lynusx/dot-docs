@@ -3,14 +3,14 @@ title: OverflowBar
 slug: OverflowBar-class
 ---
 
-A widget that lays out its [children] in a row unless they "overflow" the available horizontal space, in which case it lays them out in a column instead.
+一个将其 [children] 以行的形式布局的组件，但当子组件"溢出"可用水平空间时，会改为以列的形式布局。
 
-This widget's width will expand to contain its children and the specified [spacing] until it overflows. The overflow column will consume all of the available width. The [overflowAlignment] defines how each child will be aligned within the overflow column and the [overflowSpacing] defines the gap between each child.
+该组件的宽度会扩展以容纳其子组件和指定的 [spacing]，直到发生溢出为止。溢出后的列会占用全部可用宽度。[overflowAlignment] 定义了每个子组件在溢出列中的对齐方式，[overflowSpacing] 定义了各子组件之间的间距。
 
-The order that the children appear in the horizontal layout is defined by the [textDirection], just like the [Row] widget. If the layout overflows, then children's order within their column is specified by [overflowDirection] instead.
+子组件在水平布局中出现的顺序由 [textDirection] 决定，与 [Row] 组件的规则相同。如果布局发生溢出，则子组件在其列中的顺序改为由 [overflowDirection] 指定。
 
 {@tool dartpad}
-This example defines a simple approximation of a dialog layout, where the layout of the dialog's action buttons are defined by an [OverflowBar]. The content is wrapped in a [SingleChildScrollView], so that if overflow occurs, the action buttons will still be accessible by scrolling, no matter how much vertical space is available.
+此示例定义了一个简单近似的对话框布局，其中对话框操作按钮的布局由 [OverflowBar] 定义。内容被包裹在 [SingleChildScrollView] 中，因此即使发生溢出，无论可用的垂直空间有多少，操作按钮始终都可以通过滚动访问到。
 
 ** See code in examples/api/lib/widgets/overflow_bar/overflow_bar.0.dart **
 {@end-tool}
@@ -32,77 +32,82 @@ const OverflowBar({
 })
 ```
 
-Constructs an OverflowBar.
+构造一个 OverflowBar。
 
 ## 实例属性
 
 ### alignment
-Defines the [children]'s horizontal layout according to the same rules as for [Row.mainAxisAlignment].
 
-If this property is non-null, and the [children], separated by [spacing], fit within the available width, then the overflow bar will be as wide as possible. If the children do not fit within the available width, then this property is ignored and [overflowAlignment] applies instead.
+按照与 [Row.mainAxisAlignment] 相同的规则定义 [children] 的水平布局。
 
-If this property is null (the default) then the overflow bar will be no wider than needed to layout the [children] separated by [spacing], modulo the incoming constraints.
+如果此属性非 null，并且以 [spacing] 分隔的 [children] 在可用宽度内容纳得下，那么溢出栏（overflow bar）会尽可能宽。如果子组件在可用宽度内容纳不下，则此属性会被忽略，转而应用 [overflowAlignment]。
 
-If [alignment] is one of [MainAxisAlignment.spaceAround], [MainAxisAlignment.spaceBetween], or [MainAxisAlignment.spaceEvenly], then the [spacing] parameter is only used to see if the horizontal layout will overflow.
+如果此属性为 null（默认值），则溢出栏的宽度不会超过布局以 [spacing] 分隔的 [children] 所需的宽度（并受限于传入的约束）。
 
-Defaults to null.
+如果 [alignment] 取值为 [MainAxisAlignment.spaceAround]、[MainAxisAlignment.spaceBetween] 或 [MainAxisAlignment.spaceEvenly] 之一，则 [spacing] 参数仅用于判断水平布局是否会溢出。
 
-See also:
+默认值为 null。
 
-- [overflowAlignment], the horizontal alignment of the [children] within the vertical "overflow" layout.
+另请参阅：
+
+- [overflowAlignment]，即 [children] 在垂直"溢出"布局中的水平对齐方式。
 
 ### overflowAlignment
-The horizontal alignment of the [children] within the vertical "overflow" layout.
 
-This parameter is only used if the horizontal layout overflows, i.e. if there isn't enough horizontal room for the [children] and [spacing]. In that case the overflow bar will expand to fill the available width and it will layout its [children] in a column. The horizontal alignment of each child within that column is defined by this parameter and the [textDirection]. If the [textDirection] is [TextDirection.ltr] then each child will be aligned with the left edge of the available space for [OverflowBarAlignment.start], with the right edge of the available space for [OverflowBarAlignment.end]. Similarly, if the [textDirection] is [TextDirection.rtl] then each child will be aligned with the right edge of the available space for [OverflowBarAlignment.start], and with the left edge of the available space for [OverflowBarAlignment.end]. For [OverflowBarAlignment.center] each child is horizontally centered within the available space.
+[children] 在垂直"溢出"布局中的水平对齐方式。
 
-Defaults to [OverflowBarAlignment.start].
+此参数仅在水平布局发生溢出时使用，即当 [children] 和 [spacing] 所需的水平空间不足时。在这种情况下，溢出栏会扩展以填满可用宽度，并将其 [children] 以列的形式布局。该列中每个子组件的水平对齐方式由此参数和 [textDirection] 共同决定。如果 [textDirection] 为 [TextDirection.ltr]，则在取值为 [OverflowBarAlignment.start] 时每个子组件会与可用空间的左边缘对齐，在取值为 [OverflowBarAlignment.end] 时与可用空间的右边缘对齐。类似地，如果 [textDirection] 为 [TextDirection.rtl]，则在取值为 [OverflowBarAlignment.start] 时每个子组件会与可用空间的右边缘对齐，在取值为 [OverflowBarAlignment.end] 时与可用空间的左边缘对齐。取值为 [OverflowBarAlignment.center] 时，每个子组件都会在可用空间内水平居中。
 
-See also:
+默认值为 [OverflowBarAlignment.start]。
 
-- [alignment], which defines the [children]'s horizontal layout (according to the same rules as for [Row.mainAxisAlignment]) when the children, separated by [spacing], fit within the available space.
-- [overflowDirection], which defines the order that the [OverflowBar]'s children appear in, if the horizontal layout overflows.
+另请参阅：
+
+- [alignment]，当以 [spacing] 分隔的子组件在可用空间内容纳得下时，用于定义 [children] 的水平布局（遵循与 [Row.mainAxisAlignment] 相同的规则）。
+- [overflowDirection]，当水平布局发生溢出时，用于定义 [OverflowBar] 子组件出现的顺序。
 
 ### overflowDirection
-Defines the order that the [children] appear in, if the horizontal layout overflows.
 
-This parameter is only used if the horizontal layout overflows, i.e. if there isn't enough horizontal room for the [children] and [spacing].
+当水平布局发生溢出时，定义 [children] 出现的顺序。
 
-If the children do not fit into a single row, then they are arranged in a column. The first child is at the top of the column if this property is set to [VerticalDirection.down], since it "starts" at the top and "ends" at the bottom. On the other hand, the first child will be at the bottom of the column if this property is set to [VerticalDirection.up], since it "starts" at the bottom and "ends" at the top.
+此参数仅在水平布局发生溢出时使用，即当 [children] 和 [spacing] 所需的水平空间不足时。
 
-Defaults to [VerticalDirection.down].
+如果子组件无法容纳在单独一行中，则会以列的形式排列。如果此属性设置为 [VerticalDirection.down]，第一个子组件会位于列的顶部，因为它"从"顶部"开始""到"底部"结束"。反之，如果此属性设置为 [VerticalDirection.up]，第一个子组件会位于列的底部，因为它"从"底部"开始""到"顶部"结束"。
 
-See also:
+默认值为 [VerticalDirection.down]。
 
-- [overflowAlignment], which defines the horizontal alignment of the children within the vertical "overflow" layout.
+另请参阅：
+
+- [overflowAlignment]，用于定义子组件在垂直"溢出"布局中的水平对齐方式。
 
 ### overflowSpacing
-The height of the gap between [children] in the vertical "overflow" layout.
 
-This parameter is only used if the horizontal layout overflows, i.e. if there isn't enough horizontal room for the [children] and [spacing].
+在垂直"溢出"布局中，[children] 之间间隙的高度。
 
-Defaults to 0.0.
+此参数仅在水平布局发生溢出时使用，即当 [children] 和 [spacing] 所需的水平空间不足时。
 
-See also:
+默认值为 0.0。
 
-- [spacing], The width of the gap between each pair of children for the default horizontal layout.
+另请参阅：
+
+- [spacing]，即默认水平布局中每对相邻子组件之间间隙的宽度。
 
 ### spacing
-The width of the gap between [children] for the default horizontal layout.
 
-If the horizontal layout overflows, then [overflowSpacing] is used instead.
+在默认水平布局中，[children] 之间间隙的宽度。
 
-Defaults to 0.0.
+如果水平布局发生溢出，则改为使用 [overflowSpacing]。
+
+默认值为 0.0。
 
 ### textDirection
-Determines the order that the [children] appear in for the default horizontal layout, and the interpretation of [OverflowBarAlignment.start] and [OverflowBarAlignment.end] for the vertical overflow layout.
 
-For the default horizontal layout, if [textDirection] is [TextDirection.rtl] then the last child is laid out first. If [textDirection] is [TextDirection.ltr] then the first child is laid out first.
+决定 [children] 在默认水平布局中出现的顺序，以及在垂直溢出布局中 [OverflowBarAlignment.start] 和 [OverflowBarAlignment.end] 的具体含义。
 
-If this parameter is null, then the value of `Directionality.of(context)` is used.
+对于默认水平布局，如果 [textDirection] 为 [TextDirection.rtl]，则最后一个子组件会最先布局。如果 [textDirection] 为 [TextDirection.ltr]，则第一个子组件会最先布局。
 
-See also:
+如果此参数为 null，则使用 `Directionality.of(context)` 的值。
 
-- [overflowDirection], which defines the order that the [OverflowBar]'s children appear in, if the horizontal layout overflows.
-- [Directionality], which defines the ambient directionality of text and text-direction-sensitive render objects.
+另请参阅：
 
+- [overflowDirection]，当水平布局发生溢出时，用于定义 [OverflowBar] 子组件出现的顺序。
+- [Directionality]，用于定义文本以及对文本方向敏感的渲染对象所处环境的方向性。

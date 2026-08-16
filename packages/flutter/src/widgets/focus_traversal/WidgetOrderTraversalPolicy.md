@@ -3,17 +3,17 @@ title: WidgetOrderTraversalPolicy
 slug: WidgetOrderTraversalPolicy-class
 ---
 
-A [FocusTraversalPolicy] that traverses the focus order in widget hierarchy order.
+一个 [FocusTraversalPolicy]，按组件层级顺序遍历焦点顺序。
 
-This policy is used when the order desired is the order in which widgets are created in the widget hierarchy.
+当所需的顺序是组件在组件层级中被创建的顺序时，使用该策略。
 
-See also:
+另请参阅：
 
-- [FocusNode], for a description of the focus system.
-- [FocusTraversalGroup], a widget that groups together and imposes a traversal policy on the [Focus] nodes below it in the widget hierarchy.
-- [ReadingOrderTraversalPolicy], a policy that describes the order as the natural "reading order" for the current [Directionality].
-- [DirectionalFocusTraversalPolicyMixin] a mixin class that implements focus traversal in a direction.
-- [OrderedTraversalPolicy], a policy that describes the order explicitly using [FocusTraversalOrder] widgets.
+- [FocusNode]：关于焦点系统的说明。
+- [FocusTraversalGroup]：将组件树层级中位于其下方的 [Focus] 节点分组，并为其施加遍历策略的组件。
+- [ReadingOrderTraversalPolicy]：按照当前 [Directionality] 下自然的"阅读顺序"来描述遍历顺序的策略。
+- [DirectionalFocusTraversalPolicyMixin]：实现按方向进行焦点遍历的 mixin 类。
+- [OrderedTraversalPolicy]：通过 [FocusTraversalOrder] 组件显式描述遍历顺序的策略。
 
 ## 构造函数
 
@@ -25,7 +25,6 @@ WidgetOrderTraversalPolicy({
 })
 ```
 
-Constructs a traversal policy that orders widgets for keyboard traversal based on the widget hierarchy order.
+构造一个根据组件层级顺序为键盘遍历排序组件的遍历策略。
 
 {@macro flutter.widgets.FocusTraversalPolicy.requestFocusCallback}
-

@@ -8,7 +8,6 @@ typedef NestedScrollViewHeaderSliversBuilder =
     List<Widget> Function(BuildContext context, bool innerBoxIsScrolled)
 ```
 
-Signature used by [NestedScrollView] for building its header.
+[NestedScrollView] 用于构建其头部的函数签名。
 
-The `innerBoxIsScrolled` argument is typically used to control the [SliverAppBar.forceElevated] property to ensure that the app bar shows a shadow, since it would otherwise not necessarily be aware that it had content ostensibly below it.
-
+`innerBoxIsScrolled` 参数通常用于控制 [SliverAppBar.forceElevated] 属性，以确保应用栏显示阴影，因为在其他情况下它未必能感知到自己下方实际存在内容。

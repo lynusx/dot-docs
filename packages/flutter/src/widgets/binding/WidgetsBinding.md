@@ -3,158 +3,174 @@ title: WidgetsBinding
 slug: WidgetsBinding-mixin
 ---
 
-The glue between the widgets layer and the Flutter engine.
+连接组件层与 Flutter 引擎的桥梁。
 
-The [WidgetsBinding] manages a single [Element] tree rooted at [rootElement]. Calling [runApp] (which indirectly calls [attachRootWidget]) bootstraps that element tree.
+[WidgetsBinding] 管理着一棵以 [rootElement] 为根的单一 [Element] 树。调用 [runApp]（它会间接调用 [attachRootWidget]）会启动这棵元素树。
 
-## Relationship to render trees
+## 与渲染树的关系
 
-Multiple render trees may be associated with the element tree. Those are managed by the underlying [RendererBinding].
+元素树可以关联多棵渲染树，这些渲染树由底层的 [RendererBinding] 管理。
 
-The element tree is segmented into two types of zones: rendering zones and non-rendering zones.
+元素树被划分为两类区域：渲染区域（rendering zone）和非渲染区域（non-rendering zone）。
 
-A rendering zone is a part of the element tree that is backed by a render tree and it describes the pixels that are drawn on screen. For elements in this zone, [Element.renderObject] never returns null because the elements are all associated with [RenderObject]s. Almost all widgets can be placed in a rendering zone; notable exceptions are the [View] widget, [ViewCollection] widget, and [RootWidget].
+渲染区域是元素树中由渲染树支撑的部分，它描述了屏幕上绘制的像素。该区域内的元素，其 [Element.renderObject] 永远不会返回 null，因为这些元素都关联着一个 [RenderObject]。几乎所有组件都可以放置在渲染区域中；值得注意的例外是 [View] 组件、[ViewCollection] 组件和 [RootWidget]。
 
-A non-rendering zone is a part of the element tree that is not backed by a render tree. For elements in this zone, [Element.renderObject] returns null because the elements are not associated with any [RenderObject]s. Only widgets that do not produce a [RenderObject] can be used in this zone because there is no render tree to attach the render object to. In other words, [RenderObjectWidget]s cannot be used in this zone. Typically, one would find [InheritedWidget]s, [View]s, and [ViewCollection]s in this zone to inject data across rendering zones into the tree and to organize the rendering zones (and by extension their associated render trees) into a unified element tree.
+非渲染区域是元素树中不由渲染树支撑的部分。该区域内的元素，其 [Element.renderObject] 会返回 null，因为这些元素没有关联任何 [RenderObject]。只有不产生 [RenderObject] 的组件才能用在这个区域，换句话说，[RenderObjectWidget] 不能用在这个区域。通常在这个区域中会看到 [InheritedWidget]、[View] 和 [ViewCollection]，它们用于跨渲染区域向树中注入数据，并把各个渲染区域（及其关联的渲染树）组织进一个统一的元素树中。
 
-The root of the element tree at [rootElement] starts a non-rendering zone. Within a non-rendering zone, the [View] widget is used to start a rendering zone by bootstrapping a render tree. Within a rendering zone, the [ViewAnchor] can be used to start a new non-rendering zone.
+位于 [rootElement] 的元素树根节点开启了一个非渲染区域。在非渲染区域内，[View] 组件通过启动一棵渲染树来开启一个渲染区域。在渲染区域内，可以使用 [ViewAnchor] 来开启一个新的非渲染区域。
 
-
-To figure out if an element is in a rendering zone it may walk up the tree calling [Element.debugExpectsRenderObjectForSlot] on its ancestors. If it reaches an element that returns false, it is in a non-rendering zone. If it reaches a [RenderObjectElement] ancestor it is in a rendering zone.
+要判断某个元素是否处于渲染区域，可以沿着树向上遍历，对其各级祖先调用 [Element.debugExpectsRenderObjectForSlot]：如果到达某个返回 false 的元素，说明它处于非渲染区域；如果到达一个 [RenderObjectElement] 祖先，说明它处于渲染区域。
 
 ## 静态属性
 
 ### instance
-no setter
-The current [WidgetsBinding], if one has been created.
 
-Provides access to the features exposed by this mixin. The binding must be initialized before using this getter; this is typically done by calling [runApp] or [WidgetsFlutterBinding.ensureInitialized].
+无 setter
+当前的 [WidgetsBinding]（如果已创建）。
+
+提供对该 mixin 所暴露特性的访问。在使用这个 getter 之前必须先初始化 binding，通常通过调用 [runApp] 或 [WidgetsFlutterBinding.ensureInitialized] 来完成。
 
 ## 实例属性
 
 ### buildOwner
-no setter
-The [BuildOwner] in charge of executing the build pipeline for the widget tree rooted at this binding.
+
+无 setter
+负责执行以该 binding 为根的组件树的构建管线（build pipeline）的 [BuildOwner]。
 
 ### debugBuildingDirtyElements
-Whether we are currently in a frame. This is used to verify that frames are not scheduled redundantly.
 
-This is public so that test frameworks can change it.
+当前是否处于一帧之中。用于验证帧没有被重复调度。
 
-This flag is not used in release builds.
+该属性是公开的，以便测试框架可以修改它。
+
+该标志位不会在 release 构建中使用。
 
 ### debugDidSendFirstFrameEvent
-no setter
-Whether the first frame has finished building.
 
-This value can also be obtained over the VM service protocol as `ext.flutter.didSendFirstFrameEvent`.
+无 setter
+第一帧是否已经完成构建。
 
-See also:
+该值也可以通过 VM service 协议以 `ext.flutter.didSendFirstFrameEvent` 的形式获取。
 
-- [firstFrameRasterized], whether the first frame has finished rendering.
+另请参阅：
+
+- [firstFrameRasterized]，第一帧是否已完成渲染。
 
 ### debugExcludeRootWidgetInspector
-no setter
-If true, [WidgetInspector] will not be automatically injected into the widget tree.
 
-This overrides the behavior where [WidgetInspector] is added to the widget tree created by [WidgetsApp] when the `debugShowWidgetInspector` value is set in [WidgetsApp] or [debugShowWidgetInspectorOverride] is set to true.
+无 setter
+若为 true，[WidgetInspector] 将不会被自动注入到组件树中。
 
-Used by tools that want more control over which widgets can be selected and highlighted by the widget inspector by manually injecting instances of [WidgetInspector].
+这会覆盖默认行为：当 [WidgetsApp] 中设置了 `debugShowWidgetInspector` 值，或 [debugShowWidgetInspectorOverride] 被设为 true 时，[WidgetInspector] 通常会被添加到 [WidgetsApp] 所创建的组件树中。
+
+供希望更精细地控制哪些组件可以被组件检查器（widget inspector）选中并高亮的工具使用，这些工具会手动注入 [WidgetInspector] 的实例。
 
 ### debugShowWidgetInspectorOverride
-no setter
-If true, forces the widget inspector to be visible.
 
-Overrides the `debugShowWidgetInspector` value set in [WidgetsApp].
+无 setter
+若为 true，将强制显示组件检查器。
 
-Used by the `debugShowWidgetInspector` debugging extension.
+会覆盖 [WidgetsApp] 中设置的 `debugShowWidgetInspector` 值。
 
-The inspector allows the selection of a location on your device or emulator and view what widgets and render objects associated with it. An outline of the selected widget and some summary information is shown on device and more detailed information is shown in the IDE or DevTools.
+供 `debugShowWidgetInspector` 调试扩展使用。
+
+该检查器允许在设备或模拟器上选择某个位置，并查看与之关联的组件和渲染对象。设备上会显示所选组件的轮廓及一些概要信息，IDE 或 DevTools 中则会显示更详细的信息。
 
 ### debugShowWidgetInspectorOverrideNotifier
-no setter
-Notifier for [debugShowWidgetInspectorOverride].
+
+无 setter
+[debugShowWidgetInspectorOverride] 对应的通知器。
 
 ### debugWidgetInspectorSelectionOnTapEnabled
-no setter
-The notifier for whether or not taps on the device are treated as widget selections when the widget inspector is enabled.
 
-- If true, taps in the app are intercepted by the widget inspector.
-- If false, taps in the app are not intercepted by the widget inspector.
+无 setter
+当组件检查器启用时，设备上的点击是否被视为组件选择操作的通知器。
+
+- 若为 true，应用内的点击会被组件检查器拦截。
+- 若为 false，应用内的点击不会被组件检查器拦截。
 
 ### firstFrameRasterized
-no setter
-Whether the Flutter engine has rasterized the first frame.
 
-Usually, the time that a frame is rasterized is very close to the time that it gets presented on the display. Specifically, rasterization is the last expensive phase of a frame that's still in Flutter's control.
+无 setter
+Flutter 引擎是否已经栅格化（rasterize）第一帧。
 
-See also:
+通常，一帧被栅格化的时间与其呈现到显示屏上的时间非常接近。具体而言，栅格化是仍处于 Flutter 控制范围内的、一帧当中最后一个开销较大的阶段。
 
-- [waitUntilFirstFrameRasterized], the future when [firstFrameRasterized] becomes true.
+另请参阅：
+
+- [waitUntilFirstFrameRasterized]，当 [firstFrameRasterized] 变为 true 时完成的 future。
 
 ### focusManager
-no setter
-The object in charge of the focus tree.
 
-Rarely used directly. Instead, consider using [FocusScope.of] to obtain the [FocusScopeNode] for a given [BuildContext].
+无 setter
+负责焦点树（focus tree）的对象。
 
-See [FocusManager] for more details.
+很少直接使用。建议改用 [FocusScope.of] 来获取给定 [BuildContext] 对应的 [FocusScopeNode]。
+
+更多细节参见 [FocusManager]。
 
 ### isRootWidgetAttached
-no setter
-Whether the [rootElement] has been initialized.
 
-This will be false until [runApp] is called (or [WidgetTester.pumpWidget] is called in the context of a [TestWidgetsFlutterBinding]).
+无 setter
+[rootElement] 是否已经初始化。
+
+在调用 [runApp] 之前（或在 [TestWidgetsFlutterBinding] 环境下调用 [WidgetTester.pumpWidget] 之前），该值都会是 false。
 
 ### platformMenuDelegate
-A delegate that communicates with a platform plugin for serializing and managing platform-rendered menu bars created by [PlatformMenuBar].
 
-This is set by default to a [DefaultPlatformMenuDelegate] instance in [initInstances].
+用于与平台插件通信、序列化并管理由 [PlatformMenuBar] 创建的平台原生渲染菜单栏的委托。
+
+在 [initInstances] 中，该属性默认被设为一个 [DefaultPlatformMenuDelegate] 实例。
 
 ### renderViewElement
-no setter
-Deprecated. Will be removed in a future version of Flutter.
 
-Use [rootElement] instead.
+无 setter
+已弃用，将在 Flutter 未来版本中移除。
+
+请改用 [rootElement]。
 
 ### rootElement
-no setter
-The [Element] that is at the root of the element tree hierarchy.
 
-This is initialized the first time [runApp] is called.
+无 setter
+位于元素树层级根部的 [Element]。
+
+该值在首次调用 [runApp] 时被初始化。
 
 ### waitUntilFirstFrameRasterized
-no setter
-A future that completes when the Flutter engine has rasterized the first frame.
 
-Usually, the time that a frame is rasterized is very close to the time that it gets presented on the display. Specifically, rasterization is the last expensive phase of a frame that's still in Flutter's control.
+无 setter
+在 Flutter 引擎栅格化第一帧后完成的 future。
 
-See also:
+通常，一帧被栅格化的时间与其呈现到显示屏上的时间非常接近。具体而言，栅格化是仍处于 Flutter 控制范围内的、一帧当中最后一个开销较大的阶段。
 
-- [firstFrameRasterized], whether this future has completed or not.
+另请参阅：
+
+- [firstFrameRasterized]，该 future 是否已经完成。
 
 ### windowingOwner
-no setter
-The [WindowingOwner] is responsible for creating and managing [BaseWindowController]s.
 
-The default [WindowingOwner] supports macOS, Linux, and Windows.
+无 setter
+[WindowingOwner] 负责创建和管理各个 [BaseWindowController]。
 
-A custom [WindowingOwner] can be provided by the setter.
+默认的 [WindowingOwner] 支持 macOS、Linux 和 Windows。
+
+可以通过对应的 setter 提供自定义的 [WindowingOwner]。
 
 {@template flutter.widgets.binding.window.experimental}
-Do not use this API in production applications or packages published to pub.dev. Flutter will make breaking changes to this API, even in patch versions.
+请勿在生产应用或发布到 pub.dev 的包中使用此 API。即便是补丁版本，Flutter 也可能对该 API 进行破坏性变更。
 
-This API throws an [UnsupportedError] error unless Flutter’s windowing feature is enabled by [isWindowingEnabled].
+除非通过 [isWindowingEnabled] 启用了 Flutter 的窗口化（windowing）功能，否则该 API 会抛出 [UnsupportedError] 错误。
 
-See: https://github.com/flutter/flutter/issues/30701.
+参见：https://github.com/flutter/flutter/issues/30701。
 {@endtemplate}
 
 ### windowingOwner
-Sets the [WindowingOwner].
 
-The default [WindowingOwner] supports macOS, Linux, and Windows.
+设置 [WindowingOwner]。
 
-This setter can be used to provide a custom [WindowingOwner].
+默认的 [WindowingOwner] 支持 macOS、Linux 和 Windows。
+
+这个 setter 可用于提供自定义的 [WindowingOwner]。
 
 {@macro flutter.widgets.binding.window.experimental}
 
@@ -166,14 +182,14 @@ This setter can be used to provide a custom [WindowingOwner].
 void addObserver(WidgetsBindingObserver observer)
 ```
 
-Registers the given object as a binding observer. Binding observers are notified when various application events occur, for example when the system locale changes. Generally, one widget in the widget tree registers itself as a binding observer, and converts the system state into inherited widgets.
+将给定对象注册为一个 binding observer（绑定观察者）。当各类应用事件发生时（例如系统语言区域发生变化），binding observer 会收到通知。一般来说，组件树中会有一个组件将自身注册为 binding observer，并把系统状态转换为 inherited widget。
 
-For example, the [WidgetsApp] widget registers as a binding observer and passes the screen size to a [MediaQuery] widget each time it is built, which enables other widgets to use the [MediaQuery.sizeOf] static method and (implicitly) the [InheritedWidget] mechanism to be notified whenever the screen size changes (e.g. whenever the screen rotates).
+例如，[WidgetsApp] 组件会将自身注册为 binding observer，并在每次构建时把屏幕尺寸传给一个 [MediaQuery] 组件，这样其他组件就可以使用 [MediaQuery.sizeOf] 静态方法（并借助 [InheritedWidget] 机制）在屏幕尺寸发生变化时（例如屏幕旋转时）收到通知。
 
-See also:
+另请参阅：
 
-- [removeObserver], to release the resources reserved by this method.
-- [WidgetsBindingObserver], which has an example of using this method.
+- [removeObserver]，用于释放该方法所占用的资源。
+- [WidgetsBindingObserver]，其中给出了使用该方法的示例。
 
 ### attachRootWidget
 
@@ -181,13 +197,13 @@ See also:
 void attachRootWidget(Widget rootWidget)
 ```
 
-Takes a widget and attaches it to the [rootElement], creating it if necessary.
+接收一个组件并将其附加到 [rootElement] 上，必要时会先创建该元素。
 
-This is called by [runApp] to configure the widget tree.
+由 [runApp] 调用，用于配置组件树。
 
-See also:
+另请参阅：
 
-- [RenderObjectToWidgetAdapter.attachToRenderTree], which inflates a widget and attaches it to the render tree.
+- [RenderObjectToWidgetAdapter.attachToRenderTree]，用于膨胀一个组件并将其附加到渲染树上。
 
 ### attachToBuildOwner
 
@@ -195,11 +211,11 @@ See also:
 void attachToBuildOwner(RootWidget widget)
 ```
 
-Called by [attachRootWidget] to attach the provided [RootWidget] to the [buildOwner].
+由 [attachRootWidget] 调用，用于将给定的 [RootWidget] 附加到 [buildOwner] 上。
 
-This creates the [rootElement], if necessary, or re-uses an existing one.
+该方法会在必要时创建 [rootElement]，若已存在则复用现有的实例。
 
-This method is rarely called directly, but it can be useful in tests to restore the element tree to a previous version by providing the [RootWidget] of that version (see [WidgetTester.restartAndRestore] for an exemplary use case).
+该方法很少被直接调用，但在测试中，通过提供某个先前版本的 [RootWidget]，可以借助它将元素树还原到之前的版本（示例用法参见 [WidgetTester.restartAndRestore]）。
 
 ### computePlatformResolvedLocale
 
@@ -207,25 +223,25 @@ This method is rarely called directly, but it can be useful in tests to restore 
 Locale? computePlatformResolvedLocale(List<Locale> supportedLocales)
 ```
 
-Computes the locale the current platform would resolve to.
+计算当前平台会解析出的语言区域（locale）。
 
-This method is meant to be used as part of a [WidgetsApp.localeListResolutionCallback]. Since this method may return null, a Flutter/dart algorithm should still be provided as a fallback in case a native resolved locale cannot be determined or if the native resolved locale is undesirable.
+该方法旨在作为 [WidgetsApp.localeListResolutionCallback] 的一部分使用。由于该方法可能返回 null，因此仍应提供一个 Flutter/Dart 算法作为兜底方案，以应对无法确定原生解析出的语言区域、或该结果不理想的情况。
 
-This method may return a null [Locale] if the platform does not support native locale resolution, or if the resolution failed.
+如果平台不支持原生语言区域解析，或解析失败，该方法可能返回一个空的 [Locale]。
 
-The first `supportedLocale` is treated as the default locale and will be returned if no better match is found.
+第一个 `supportedLocale` 会被当作默认语言区域，在找不到更好的匹配时会返回它。
 
-Android and iOS are currently supported.
+目前支持 Android 和 iOS。
 
-On Android, the algorithm described in https://developer.android.com/guide/topics/resources/multilingual-support is used to determine the resolved locale. Depending on the android version of the device, either the modern (>= API 24) or legacy (< API 24) algorithm will be used.
+在 Android 上，会使用 https://developer.android.com/guide/topics/resources/multilingual-support 中描述的算法来确定解析出的语言区域。根据设备的 Android 版本，会使用现代算法（API >= 24）或旧版算法（API < 24）。
 
-On iOS, the result of `preferredLocalizationsFromArray` method of `NSBundle` is returned. See: https://developer.apple.com/documentation/foundation/nsbundle/1417249-preferredlocalizationsfromarray?language=objc for details on the used method.
+在 iOS 上，会返回 `NSBundle` 的 `preferredLocalizationsFromArray` 方法的结果。所用方法的细节参见：https://developer.apple.com/documentation/foundation/nsbundle/1417249-preferredlocalizationsfromarray?language=objc 。
 
-iOS treats script code as necessary for a match, so a user preferred locale of `zh_Hans_CN` will not resolve to a supported locale of `zh_CN`.
+iOS 将文字系统代码（script code）视为匹配的必要条件，因此用户偏好的语言区域 `zh_Hans_CN` 不会解析为受支持的语言区域 `zh_CN`。
 
-Since implementation may vary by platform and has potential to be heavy, it is recommended to cache the results of this method if the value is used multiple times.
+由于具体实现可能因平台而异，且开销可能较大，如果该值会被多次使用，建议缓存该方法的结果。
 
-Second-best (and n-best) matching locales should be obtained by calling this method again with the matched locale of the first call omitted from `supportedLocales`.
+若要获取次优（乃至第 n 优）的匹配语言区域，应再次调用该方法，并在 `supportedLocales` 中去掉首次调用匹配到的语言区域。
 
 ### dispatchAccessibilityFeaturesChanged
 
@@ -233,9 +249,9 @@ Second-best (and n-best) matching locales should be obtained by calling this met
 void dispatchAccessibilityFeaturesChanged()
 ```
 
-Notify all the observers that the active set of [AccessibilityFeatures] has changed (using [WidgetsBindingObserver.didChangeAccessibilityFeatures]), giving them the `features` argument.
+通知所有观察者，当前生效的 [AccessibilityFeatures] 集合已发生变化（通过 [WidgetsBindingObserver.didChangeAccessibilityFeatures]），并把 `features` 参数传给它们。
 
-This is called by [handleAccessibilityFeaturesChanged] when the [PlatformDispatcher.onAccessibilityFeaturesChanged] notification is received.
+当收到 [PlatformDispatcher.onAccessibilityFeaturesChanged] 通知时，[handleAccessibilityFeaturesChanged] 会调用该方法。
 
 ### dispatchLocalesChanged
 
@@ -243,9 +259,9 @@ This is called by [handleAccessibilityFeaturesChanged] when the [PlatformDispatc
 void dispatchLocalesChanged(List<Locale>? locales)
 ```
 
-Notify all the observers that the locale has changed (using [WidgetsBindingObserver.didChangeLocales]), giving them the `locales` argument.
+通知所有观察者，语言区域已发生变化（通过 [WidgetsBindingObserver.didChangeLocales]），并把 `locales` 参数传给它们。
 
-This is called by [handleLocaleChanged] when the [PlatformDispatcher.onLocaleChanged] notification is received.
+当收到 [PlatformDispatcher.onLocaleChanged] 通知时，[handleLocaleChanged] 会调用该方法。
 
 ### drawFrame
 
@@ -254,35 +270,35 @@ void drawFrame()
 ```
 
 override
-Pump the build and rendering pipeline to generate a frame.
+推动构建与渲染管线以生成一帧。
 
-This method is called by [handleDrawFrame], which itself is called automatically by the engine when it is time to lay out and paint a frame.
+该方法由 [handleDrawFrame] 调用，而后者会在引擎需要布局和绘制一帧时被自动调用。
 
-Each frame consists of the following phases:
+每一帧由以下几个阶段构成：
 
-1. The animation phase: The [handleBeginFrame] method, which is registered with [PlatformDispatcher.onBeginFrame], invokes all the transient frame callbacks registered with [scheduleFrameCallback], in registration order. This includes all the [Ticker] instances that are driving [AnimationController] objects, which means all of the active [Animation] objects tick at this point.
+1. 动画阶段：注册在 [PlatformDispatcher.onBeginFrame] 上的 [handleBeginFrame] 方法，会按注册顺序调用所有通过 [scheduleFrameCallback] 注册的瞬时帧回调（transient frame callback）。这包括所有驱动 [AnimationController] 对象的 [Ticker] 实例，也就是说所有处于活动状态的 [Animation] 对象都会在这一步 tick。
 
-2. Microtasks: After [handleBeginFrame] returns, any microtasks that got scheduled by transient frame callbacks get to run. This typically includes callbacks for futures from [Ticker]s and [AnimationController]s that completed this frame.
+2. 微任务（microtask）：[handleBeginFrame] 返回后，由瞬时帧回调调度的任何微任务都会得以运行。这通常包括本帧内已完成的 [Ticker] 和 [AnimationController] 所对应 future 的回调。
 
-After [handleBeginFrame], [handleDrawFrame], which is registered with [PlatformDispatcher.onDrawFrame], is called, which invokes all the persistent frame callbacks, of which the most notable is this method, [drawFrame], which proceeds as follows:
+在 [handleBeginFrame] 之后，注册在 [PlatformDispatcher.onDrawFrame] 上的 [handleDrawFrame] 会被调用，它会调用所有持久帧回调（persistent frame callback），其中最重要的便是本方法 [drawFrame]，其处理流程如下：
 
-3. The build phase: All the dirty [Element]s in the widget tree are rebuilt (see [State.build]). See [State.setState] for further details on marking a widget dirty for building. See [BuildOwner] for more information on this step.
+3. 构建阶段：组件树中所有脏（dirty）的 [Element] 都会被重建（参见 [State.build]）。关于如何将一个组件标记为需要重建，参见 [State.setState]；关于该步骤的更多信息，参见 [BuildOwner]。
 
-4. The layout phase: All the dirty [RenderObject]s in the system are laid out (see [RenderObject.performLayout]). See [RenderObject.markNeedsLayout] for further details on marking an object dirty for layout.
+4. 布局阶段：系统中所有脏的 [RenderObject] 都会被布局（参见 [RenderObject.performLayout]）。关于如何将一个对象标记为需要重新布局，参见 [RenderObject.markNeedsLayout]。
 
-5. The compositing bits phase: The compositing bits on any dirty [RenderObject] objects are updated. See [RenderObject.markNeedsCompositingBitsUpdate].
+5. 合成位（compositing bits）阶段：更新任何脏 [RenderObject] 对象上的合成位。参见 [RenderObject.markNeedsCompositingBitsUpdate]。
 
-6. The paint phase: All the dirty [RenderObject]s in the system are repainted (see [RenderObject.paint]). This generates the [Layer] tree. See [RenderObject.markNeedsPaint] for further details on marking an object dirty for paint.
+6. 绘制阶段：系统中所有脏的 [RenderObject] 都会被重新绘制（参见 [RenderObject.paint]），生成 [Layer] 树。关于如何将一个对象标记为需要重新绘制，参见 [RenderObject.markNeedsPaint]。
 
-7. The compositing phase: The layer tree is turned into a [Scene] and sent to the GPU.
+7. 合成阶段：图层树被转换为一个 [Scene] 并发送到 GPU。
 
-8. The semantics phase: All the dirty [RenderObject]s in the system have their semantics updated (see [RenderObject.assembleSemanticsNode]). This generates the [SemanticsNode] tree. See [RenderObject.markNeedsSemanticsUpdate] for further details on marking an object dirty for semantics.
+8. 语义阶段：系统中所有脏的 [RenderObject] 的语义信息都会被更新（参见 [RenderObject.assembleSemanticsNode]），生成 [SemanticsNode] 树。关于如何将一个对象标记为需要更新语义信息，参见 [RenderObject.markNeedsSemanticsUpdate]。
 
-For more details on steps 4-8, see [PipelineOwner].
+关于第 4 至第 8 步的更多细节，参见 [PipelineOwner]。
 
-9. The finalization phase in the widgets layer: The widgets tree is finalized. This causes [State.dispose] to be invoked on any objects that were removed from the widgets tree this frame. See [BuildOwner.finalizeTree] for more details.
+9. 组件层的收尾阶段：组件树被收尾（finalize）。这会导致本帧从组件树中移除的对象上的 [State.dispose] 被调用。更多细节参见 [BuildOwner.finalizeTree]。
 
-10. The finalization phase in the scheduler layer: After [drawFrame] returns, [handleDrawFrame] then invokes post-frame callbacks (registered with [addPostFrameCallback]).
+10. 调度器层的收尾阶段：[drawFrame] 返回后，[handleDrawFrame] 接着会调用帧后回调（post-frame callback，通过 [addPostFrameCallback] 注册）。
 
 ### handleLocaleChanged
 
@@ -290,11 +306,11 @@ For more details on steps 4-8, see [PipelineOwner].
 void handleLocaleChanged()
 ```
 
-Called when the system locale changes.
+在系统语言区域发生变化时调用。
 
-Calls [dispatchLocalesChanged] to notify the binding observers.
+调用 [dispatchLocalesChanged] 来通知各个 binding observer。
 
-See [dart:ui.PlatformDispatcher.onLocaleChanged].
+参见 [dart:ui.PlatformDispatcher.onLocaleChanged]。
 
 ### handlePopRoute
 
@@ -302,22 +318,23 @@ See [dart:ui.PlatformDispatcher.onLocaleChanged].
 Future<bool> handlePopRoute()
 ```
 
-Called when the system pops the current route.
+在系统弹出（pop）当前路由时调用。
 
-This first notifies the binding observers (using [WidgetsBindingObserver.didPopRoute]), in registration order, until one returns true, meaning that it was able to handle the request (e.g. by closing a dialog box). If none return true, then the application is shut down by calling [SystemNavigator.pop].
+该方法首先按注册顺序通知各个 binding observer（通过 [WidgetsBindingObserver.didPopRoute]），直到有一个返回 true，表示它已经能够处理该请求（例如关闭一个对话框）。如果没有任何观察者返回 true，则会通过调用 [SystemNavigator.pop] 关闭应用。
 
-[WidgetsApp] uses this in conjunction with a [Navigator] to cause the back button to close dialog boxes, return from modal pages, and so forth.
+[WidgetsApp] 会结合 [Navigator] 使用该方法，使返回按钮能够关闭对话框、退出模态页面等等。
 
-This method exposes the `popRoute` notification from [SystemChannels.navigation].
+该方法暴露了来自 [SystemChannels.navigation] 的 `popRoute` 通知。
 
 {@template flutter.widgets.AndroidPredictiveBack}
-## Handling backs ahead of time
 
-Not all system backs will result in a call to this method. Some are handled entirely by the system without informing the Flutter framework.
+## 提前处理返回操作
 
-Android API 33+ introduced a feature called predictive back, which allows the user to peek behind the current app or route during a back gesture and then decide to cancel or commit the back. Flutter enables or disables this feature ahead of time, before a back gesture occurs, and back gestures that trigger predictive back are handled entirely by the system and do not trigger this method here in the framework.
+并非所有系统返回操作都会触发对该方法的调用，其中一些会完全由系统处理，不会通知 Flutter 框架。
 
-By default, the framework communicates when it would like to handle system back gestures using [SystemNavigator.setFrameworkHandlesBack] in [WidgetsApp]. This is done automatically based on the status of the [Navigator] stack and the state of any [PopScope] widgets present. Developers can manually set this by calling the method directly or by using [NavigationNotification].
+Android API 33+ 引入了一项名为预测性返回（predictive back）的功能，允许用户在返回手势过程中预览当前应用或路由之后的内容，再决定取消还是提交这次返回操作。Flutter 会提前（在返回手势发生之前）启用或禁用该功能，触发预测性返回的返回手势会完全由系统处理，不会触发框架中的这个方法。
+
+默认情况下，框架会通过 [WidgetsApp] 中的 [SystemNavigator.setFrameworkHandlesBack] 来告知系统它是否希望处理系统返回手势。这一过程会根据 [Navigator] 堆栈的状态以及任何存在的 [PopScope] 组件的状态自动完成。开发者也可以通过直接调用该方法或使用 [NavigationNotification] 来手动设置。
 {@endtemplate}
 
 ### handlePushRoute
@@ -326,11 +343,11 @@ By default, the framework communicates when it would like to handle system back 
 Future<bool> handlePushRoute(String route)
 ```
 
-Called when the host tells the app to push a new route onto the navigator.
+在宿主要求应用向导航器（navigator）推入一个新路由时调用。
 
-This notifies the binding observers (using [WidgetsBindingObserver.didPushRoute]), in registration order, until one returns true, meaning that it was able to handle the request (e.g. by opening a dialog box). If none return true, then nothing happens.
+该方法会按注册顺序通知各个 binding observer（通过 [WidgetsBindingObserver.didPushRoute]），直到有一个返回 true，表示它已经能够处理该请求（例如打开一个对话框）。如果没有任何观察者返回 true，则不会发生任何事。
 
-This method exposes the `pushRoute` notification from [SystemChannels.navigation].
+该方法暴露了来自 [SystemChannels.navigation] 的 `pushRoute` 通知。
 
 ### removeObserver
 
@@ -338,12 +355,12 @@ This method exposes the `pushRoute` notification from [SystemChannels.navigation
 bool removeObserver(WidgetsBindingObserver observer)
 ```
 
-Unregisters the given observer. This should be used sparingly as it is relatively expensive (O(N) in the number of registered observers).
+注销给定的观察者。该方法开销相对较大（与已注册观察者数量成 O(N) 关系），应谨慎使用。
 
-See also:
+另请参阅：
 
-- [addObserver], for the method that adds observers in the first place.
-- [WidgetsBindingObserver], which has an example of using this method.
+- [addObserver]，用于最初添加观察者的方法。
+- [WidgetsBindingObserver]，其中给出了使用该方法的示例。
 
 ### scheduleAttachRootWidget
 
@@ -351,9 +368,9 @@ See also:
 void scheduleAttachRootWidget(Widget rootWidget)
 ```
 
-Schedules a [Timer] for attaching the root widget.
+安排一个用于附加根组件的 [Timer]。
 
-This is called by [runApp] to configure the widget tree. Consider using [attachRootWidget] if you want to build the widget tree synchronously.
+由 [runApp] 调用，用于配置组件树。如果希望以同步方式构建组件树，可以考虑使用 [attachRootWidget]。
 
 ### wrapWithDefaultView
 
@@ -361,9 +378,8 @@ This is called by [runApp] to configure the widget tree. Consider using [attachR
 Widget wrapWithDefaultView(Widget rootWidget)
 ```
 
-Used by [runApp] to wrap the provided `rootWidget` in the default [View].
+由 [runApp] 使用，用于将给定的 `rootWidget` 包裹进默认的 [View] 中。
 
-The [View] determines into what [FlutterView] the app is rendered into. This is currently [PlatformDispatcher.implicitView] from [platformDispatcher]. This method will throw a [StateError] if the [PlatformDispatcher.implicitView] is null.
+[View] 决定了应用会被渲染到哪个 [FlutterView] 中，目前这是 [platformDispatcher] 的 [PlatformDispatcher.implicitView]。如果 [PlatformDispatcher.implicitView] 为 null，该方法会抛出 [StateError]。
 
-The `rootWidget` widget provided to this method must not already be wrapped in a [View].
-
+传给该方法的 `rootWidget` 组件不能已经被包裹在某个 [View] 中。

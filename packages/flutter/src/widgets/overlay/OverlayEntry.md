@@ -3,29 +3,29 @@ title: OverlayEntry
 slug: OverlayEntry-class
 ---
 
-A place in an [Overlay] that can contain a widget.
+[Overlay] 中一个可以容纳某个组件的位置。
 
-Overlay entries are inserted into an [Overlay] using the [OverlayState.insert] or [OverlayState.insertAll] functions. To find the closest enclosing overlay for a given [BuildContext], use the [Overlay.of] function.
+overlay 条目通过 [OverlayState.insert] 或 [OverlayState.insertAll] 函数插入到 [Overlay] 中。要为给定的 [BuildContext] 查找最近的外层 overlay，请使用 [Overlay.of] 函数。
 
-An overlay entry can be in at most one overlay at a time. To remove an entry from its overlay, call the [remove] function on the overlay entry.
+一个 overlay 条目在同一时刻最多只能属于一个 overlay。要将某个条目从其所属的 overlay 中移除，请对该 overlay 条目调用 [remove] 函数。
 
-Because an [Overlay] uses a [Stack] layout, overlay entries can use [Positioned] and [AnimatedPositioned] to position themselves within the overlay.
+由于 [Overlay] 使用的是 [Stack] 布局，overlay 条目可以使用 [Positioned] 和 [AnimatedPositioned] 来在 overlay 中定位自己。
 
-For example, [Draggable] uses an [OverlayEntry] to show the drag avatar that follows the user's finger across the screen after the drag begins. Using the overlay to display the drag avatar lets the avatar float over the other widgets in the app. As the user's finger moves, draggable calls [markNeedsBuild] on the overlay entry to cause it to rebuild. In its build, the entry includes a [Positioned] with its top and left property set to position the drag avatar near the user's finger. When the drag is over, [Draggable] removes the entry from the overlay to remove the drag avatar from view.
+例如，[Draggable] 使用一个 [OverlayEntry] 来显示拖拽开始后跟随用户手指在屏幕上移动的拖拽头像。借助 overlay 显示拖拽头像，可以让该头像悬浮在应用中其他组件之上。随着用户手指移动，draggable 会在该 overlay 条目上调用 [markNeedsBuild] 使其重新构建。在其 build 过程中，该条目会包含一个设置了 top 和 left 属性的 [Positioned]，用于将拖拽头像定位在用户手指附近。拖拽结束后，[Draggable] 会将该条目从 overlay 中移除，从而使拖拽头像从视图中消失。
 
-By default, if there is an entirely [opaque] entry over this one, then this one will not be included in the widget tree (in particular, stateful widgets within the overlay entry will not be instantiated). To ensure that your overlay entry is still built even if it is not visible, set [maintainState] to true. This is more expensive, so should be done with care. In particular, if widgets in an overlay entry with [maintainState] set to true repeatedly call [State.setState], the user's battery will be drained unnecessarily.
+默认情况下，如果某个条目上方存在一个完全 [opaque] 的条目，那么该条目就不会被包含在组件树中（具体来说，该 overlay 条目内的有状态组件不会被实例化）。要确保你的 overlay 条目即使不可见也仍会被构建，请将 [maintainState] 设为 true。这样做的开销更大，因此应谨慎使用。特别是，如果一个 [maintainState] 设为 true 的 overlay 条目中的组件反复调用 [State.setState]，会不必要地消耗用户设备的电量。
 
-[OverlayEntry] is a [Listenable] that notifies when the widget built by [builder] is mounted or unmounted, whose exact state can be queried by [mounted]. After the owner of the [OverlayEntry] calls [remove] and then [dispose], the widget may not be immediately removed from the widget tree. As a result listeners of the [OverlayEntry] can get notified for one last time after the [dispose] call, when the widget is eventually unmounted.
+[OverlayEntry] 是一个 [Listenable]，当 [builder] 构建的组件被挂载或卸载时会发出通知，其确切状态可以通过 [mounted] 查询。在 [OverlayEntry] 的持有者调用 [remove] 后再调用 [dispose]，该组件可能不会立即从组件树中移除。因此，[OverlayEntry] 的监听者可能会在调用 [dispose] 之后，等到该组件最终被卸载时再收到最后一次通知。
 
 {@macro flutter.widgets.overlayPortalVsOverlayEntry}
 
-See also:
+另请参阅：
 
-- [OverlayPortal], an alternative API for inserting widgets into an [Overlay] using a builder callback.
-- [Overlay], a stack of entries that can be managed independently.
-- [OverlayState], the current state of an Overlay.
-- [WidgetsApp], a convenience widget that wraps a number of widgets that are commonly required for an application.
-- [MaterialApp], a convenience widget that wraps a number of widgets that are commonly required for Material Design applications.
+- [OverlayPortal]：使用 builder 回调将组件插入到 [Overlay] 中的一种替代 API。
+- [Overlay]：一个可以被独立管理的条目栈。
+- [OverlayState]：某个 Overlay 的当前状态。
+- [WidgetsApp]：一个便捷组件，封装了应用通常所需的若干组件。
+- [MaterialApp]：一个便捷组件，封装了 Material Design 应用通常所需的若干组件。
 
 ## 构造函数
 
@@ -40,45 +40,50 @@ OverlayEntry({
 })
 ```
 
-Creates an overlay entry.
+创建一个 overlay 条目。
 
-To insert the entry into an [Overlay], first find the overlay using [Overlay.of] and then call [OverlayState.insert]. To remove the entry, call [remove] on the overlay entry itself.
+要将该条目插入到某个 [Overlay] 中，先使用 [Overlay.of] 找到对应的 overlay，然后调用 [OverlayState.insert]。要移除该条目，请对该 overlay 条目本身调用 [remove]。
 
 ## 实例属性
 
 ### builder
-This entry will include the widget built by this builder in the overlay at the entry's position.
 
-To cause this builder to be called again, call [markNeedsBuild] on this overlay entry.
+该条目会在自身所在位置，把这个 builder 所构建的组件包含进 overlay 中。
+
+要让该 builder 被再次调用，请对该 overlay 条目调用 [markNeedsBuild]。
 
 ### canSizeOverlay
-Whether the content of this [OverlayEntry] can be used to size the [Overlay].
 
-In most situations the overlay sizes itself based on its incoming constraints to be as large as possible. However, if that would result in an infinite size, it has to rely on one of its children to size itself. In this situation, the overlay will consult the topmost non-[Positioned] overlay entry that has this property set to true, lay it out with the incoming [BoxConstraints] of the overlay, and force all other non-[Positioned] overlay entries to have the same size. The [Positioned] entries are laid out as usual based on the calculated size of the overlay.
+该 [OverlayEntry] 的内容是否可以用于确定 [Overlay] 的尺寸。
 
-Overlay entries that set this to true must be able to handle unconstrained [BoxConstraints].
+在大多数情况下，overlay 会依据其传入的约束尽可能调整自身尺寸使其达到最大。但是，如果这样会导致尺寸变为无限大，它就必须依赖其某个子级来确定自身尺寸。在这种情况下，overlay 会查找该属性设为 true 的、位置最靠上的非 [Positioned] overlay 条目，用 overlay 传入的 [BoxConstraints] 对其进行布局，并强制其他所有非 [Positioned] overlay 条目采用相同的尺寸。各 [Positioned] 条目仍会依据 overlay 计算出的尺寸照常进行布局。
 
-Setting this to true has no effect if the overlay entry uses a [Positioned] widget to position itself in the overlay.
+将该属性设为 true 的 overlay 条目必须能够处理无约束的 [BoxConstraints]。
+
+如果某个 overlay 条目使用 [Positioned] 组件来在 overlay 中定位自己，那么将该属性设为 true 将不会产生任何效果。
 
 ### maintainState
-no setter
-Whether this entry must be included in the tree even if there is a fully [opaque] entry above it.
 
-By default, if there is an entirely [opaque] entry over this one, then this one will not be included in the widget tree (in particular, stateful widgets within the overlay entry will not be instantiated). To ensure that your overlay entry is still built even if it is not visible, set [maintainState] to true. This is more expensive, so should be done with care. In particular, if widgets in an overlay entry with [maintainState] set to true repeatedly call [State.setState], the user's battery will be drained unnecessarily.
+无 setter
+即便该条目上方存在一个完全 [opaque] 的条目，该条目是否仍必须被包含在树中。
 
-This is used by the [Navigator] and [Route] objects to ensure that routes are kept around even when in the background, so that [Future]s promised from subsequent routes will be handled properly when they complete.
+默认情况下，如果某个条目上方存在一个完全 [opaque] 的条目，那么该条目就不会被包含在组件树中（具体来说，该 overlay 条目内的有状态组件不会被实例化）。要确保你的 overlay 条目即使不可见也仍会被构建，请将 [maintainState] 设为 true。这样做的开销更大，因此应谨慎使用。特别是，如果一个 [maintainState] 设为 true 的 overlay 条目中的组件反复调用 [State.setState]，会不必要地消耗用户设备的电量。
+
+[Navigator] 和 [Route] 对象使用该属性来确保各路由即便处于后台时也会被保留下来，从而使后续路由所承诺的各个 [Future] 在完成时能够被正确处理。
 
 ### mounted
-no setter
-Whether the [OverlayEntry] is currently mounted in the widget tree.
 
-The [OverlayEntry] notifies its listeners when this value changes.
+无 setter
+该 [OverlayEntry] 当前是否已挂载在组件树中。
+
+当该值发生变化时，[OverlayEntry] 会通知其监听者。
 
 ### opaque
-no setter
-Whether this entry occludes the entire overlay.
 
-If an entry claims to be opaque, then, for efficiency, the overlay will skip building entries below that entry unless they have [maintainState] set.
+无 setter
+该条目是否遮挡了整个 overlay。
+
+如果某个条目声明自己是不透明的（opaque），出于效率考虑，overlay 会跳过构建该条目下方的其他条目，除非它们设置了 [maintainState]。
 
 ## 实例方法
 
@@ -88,13 +93,13 @@ If an entry claims to be opaque, then, for efficiency, the overlay will skip bui
 void dispose()
 ```
 
-Discards any resources used by this [OverlayEntry].
+释放该 [OverlayEntry] 所使用的所有资源。
 
-The [remove] method must be called before this method if the [OverlayEntry] is inserted into an [Overlay].
+如果该 [OverlayEntry] 已插入到某个 [Overlay] 中，必须先调用 [remove] 方法，再调用该方法。
 
-After this is called, the object is not in a usable state and should be discarded (calls to [addListener] will throw after the object is disposed). However, the listeners registered may not be immediately released until the widget built using this [OverlayEntry] is unmounted from the widget tree.
+调用该方法之后，该对象将不再处于可用状态，应当被丢弃（对象释放后再调用 [addListener] 将会抛出异常）。不过，已注册的监听者可能不会立即被释放，直到使用该 [OverlayEntry] 构建的组件从组件树中卸载为止。
 
-This method should only be called by the object's owner.
+该方法只应由该对象的持有者调用。
 
 ### markNeedsBuild
 
@@ -102,9 +107,9 @@ This method should only be called by the object's owner.
 void markNeedsBuild()
 ```
 
-Cause this entry to rebuild during the next pipeline flush.
+使该条目在下一次管线刷新（pipeline flush）时重新构建。
 
-You need to call this function if the output of [builder] has changed.
+如果 [builder] 的输出发生了变化，就需要调用该函数。
 
 ### remove
 
@@ -112,9 +117,8 @@ You need to call this function if the output of [builder] has changed.
 void remove()
 ```
 
-Remove this entry from the overlay.
+将该条目从 overlay 中移除。
 
-This should only be called once.
+该方法只应被调用一次。
 
-This method removes this overlay entry from the overlay immediately. The UI will be updated in the same frame if this method is called before the overlay rebuild in this frame; otherwise, the UI will be updated in the next frame. This means that it is safe to call during builds, but also that if you do call this after the overlay rebuild, the UI will not update until the next frame (i.e. many milliseconds later).
-
+该方法会立即将该 overlay 条目从 overlay 中移除。如果在本帧 overlay 重建之前调用该方法，界面会在同一帧内更新；否则，界面会在下一帧才更新。这意味着在 build 过程中调用该方法是安全的，但也意味着如果你在 overlay 重建之后才调用它，界面要到下一帧（即几十毫秒之后）才会更新。

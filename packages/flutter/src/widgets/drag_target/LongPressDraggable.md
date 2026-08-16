@@ -3,12 +3,12 @@ title: LongPressDraggable
 slug: LongPressDraggable-class
 ---
 
-Makes its child draggable starting from long press.
+使其子组件在长按后即可开始拖拽。
 
-See also:
+另请参阅：
 
-- [Draggable], similar to the [LongPressDraggable] widget but happens immediately.
-- [DragTarget], a widget that receives data when a [Draggable] widget is dropped.
+- [Draggable]，与 [LongPressDraggable] 组件类似，但会立即触发。
+- [DragTarget]，一个在 [Draggable] 组件被放下时接收数据的组件。
 
 ## 构造函数
 
@@ -40,17 +40,18 @@ const LongPressDraggable({
 })
 ```
 
-Creates a widget that can be dragged starting from long press.
+创建一个在长按后即可开始拖拽的组件。
 
-If [maxSimultaneousDrags] is non-null, it must be non-negative.
+如果 [maxSimultaneousDrags] 不为 null，则必须为非负数。
 
 ## 实例属性
 
 ### delay
-The duration that a user has to press down before a long press is registered.
 
-Defaults to [kLongPressTimeout].
+用户需要按住多久才会被识别为一次长按。
+
+默认值为 [kLongPressTimeout]。
 
 ### hapticFeedbackOnStart
-Whether haptic feedback should be triggered on drag start.
 
+拖拽开始时是否应触发触感反馈。

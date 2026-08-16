@@ -3,7 +3,6 @@ title: SelectAction
 slug: SelectAction-class
 ---
 
-An action that selects the currently focused control.
+一个用于选中当前获得焦点的控件的动作。
 
-This is an abstract class that serves as a base class for actions that select something. It is not bound to any key by default.
-
+这是一个抽象类，作为选中类动作的基类。它默认不绑定到任何按键。

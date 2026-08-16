@@ -7,9 +7,8 @@ slug: OnKeyEventCallback-typedef
 typedef OnKeyEventCallback = KeyEventResult Function(KeyEvent event)
 ```
 
-Signature of a callback used by [FocusManager.addEarlyKeyEventHandler] and [FocusManager.addLateKeyEventHandler].
+[FocusManager.addEarlyKeyEventHandler] 和 [FocusManager.addLateKeyEventHandler] 使用的回调签名。
 
-The `event` parameter is a [KeyEvent] that is being sent to the callback to be handled.
+`event` 参数是被发送给该回调进行处理的 [KeyEvent]。
 
-The [KeyEventResult] return value indicates whether or not the event will continue to be propagated. If the value returned is [KeyEventResult.handled] or [KeyEventResult.skipRemainingHandlers], then the event will not continue to be propagated.
-
+返回的 [KeyEventResult] 表示该事件是否会继续传播。如果返回值是 [KeyEventResult.handled] 或 [KeyEventResult.skipRemainingHandlers]，该事件就不会继续传播。

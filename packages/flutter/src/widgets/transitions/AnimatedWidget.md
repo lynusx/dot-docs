@@ -3,43 +3,43 @@ title: AnimatedWidget
 slug: AnimatedWidget-class
 ---
 
-A widget that rebuilds when the given [Listenable] changes value.
+在给定的 [Listenable] 值发生变化时重建的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=LKKgYpC-EPQ}
 
-[AnimatedWidget] is most commonly used with [Animation] objects, which are [Listenable], but it can be used with any [Listenable], including [ChangeNotifier] and [ValueNotifier].
+[AnimatedWidget] 最常与 [Animation] 对象搭配使用（[Animation] 属于 [Listenable]），但它可以配合任何 [Listenable] 使用，包括 [ChangeNotifier] 和 [ValueNotifier]。
 
-[AnimatedWidget] is most useful for widgets that are otherwise stateless. To use [AnimatedWidget], subclass it and implement the build function.
+[AnimatedWidget] 最适合用在原本无状态的组件上。要使用 [AnimatedWidget]，需要对它进行子类化并实现 build 函数。
 
 {@tool dartpad}
-This code defines a widget called `Spinner` that spins a green square continually. It is built with an [AnimatedWidget].
+以下代码定义了一个名为 `Spinner` 的组件，用于持续旋转一个绿色方块。它由 [AnimatedWidget] 构建而成。
 
 ** See code in examples/api/lib/widgets/transitions/animated_widget.0.dart **
 {@end-tool}
 
-For more complex case involving additional state, consider using [AnimatedBuilder] or [ListenableBuilder].
+对于涉及额外状态的更复杂场景，可以考虑使用 [AnimatedBuilder] 或 [ListenableBuilder]。
 
-## Relationship to [ImplicitlyAnimatedWidget]s
+## 与 [ImplicitlyAnimatedWidget] 的关系
 
-[AnimatedWidget]s (and their subclasses) take an explicit [Listenable] as argument, which is usually an [Animation] derived from an [AnimationController]. In most cases, the lifecycle of that [AnimationController] has to be managed manually by the developer. In contrast to that, [ImplicitlyAnimatedWidget]s (and their subclasses) automatically manage their own internal [AnimationController] making those classes easier to use as no external [Animation] has to be provided by the developer. If you only need to set a target value for the animation and configure its duration/curve, consider using (a subclass of) [ImplicitlyAnimatedWidget]s instead of (a subclass of) this class.
+[AnimatedWidget]（及其子类）需要传入一个显式的 [Listenable] 参数，该参数通常是由 [AnimationController] 派生出的 [Animation]。在大多数情况下，该 [AnimationController] 的生命周期都必须由开发者手动管理。与之相对，[ImplicitlyAnimatedWidget]（及其子类）会自动管理各自内部的 [AnimationController]，因此这些类更易用，开发者无需提供外部的 [Animation]。如果你只需要为动画设置一个目标值并配置其时长/曲线，可以考虑使用（[ImplicitlyAnimatedWidget] 的子类），而不是（本类的子类）。
 
-## Common animated widgets
+## 常见的动画组件
 
-A number of animated widgets ship with the framework. They are usually named `FooTransition`, where `Foo` is the name of the non-animated version of that widget. The subclasses of this class should not be confused with subclasses of [ImplicitlyAnimatedWidget] (see above), which are usually named `AnimatedFoo`. Commonly used animated widgets include:
+框架内置了大量动画组件，它们通常命名为 `FooTransition`，其中 `Foo` 是对应非动画版本组件的名称。本类的子类不应与 [ImplicitlyAnimatedWidget]（见上文）的子类混淆，后者通常命名为 `AnimatedFoo`。常用的动画组件包括：
 
-- [ListenableBuilder], which uses a builder pattern that is useful for complex [Listenable] use cases.
-- [AnimatedBuilder], which uses a builder pattern that is useful for complex [Animation] use cases.
-- [AlignTransition], which is an animated version of [Align].
-- [DecoratedBoxTransition], which is an animated version of [DecoratedBox].
-- [DefaultTextStyleTransition], which is an animated version of [DefaultTextStyle].
-- [PositionedTransition], which is an animated version of [Positioned].
-- [RelativePositionedTransition], which is an animated version of [Positioned].
-- [RotationTransition], which animates the rotation of a widget.
-- [ScaleTransition], which animates the scale of a widget.
-- [SizeTransition], which animates its own size.
-- [SlideTransition], which animates the position of a widget relative to its normal position.
-- [FadeTransition], which is an animated version of [Opacity].
-- [AnimatedModalBarrier], which is an animated version of [ModalBarrier].
+- [ListenableBuilder]：采用 builder 模式，适用于复杂的 [Listenable] 使用场景。
+- [AnimatedBuilder]：采用 builder 模式，适用于复杂的 [Animation] 使用场景。
+- [AlignTransition]：[Align] 的动画版本。
+- [DecoratedBoxTransition]：[DecoratedBox] 的动画版本。
+- [DefaultTextStyleTransition]：[DefaultTextStyle] 的动画版本。
+- [PositionedTransition]：[Positioned] 的动画版本。
+- [RelativePositionedTransition]：[Positioned] 的动画版本。
+- [RotationTransition]：对组件旋转做动画。
+- [ScaleTransition]：对组件缩放做动画。
+- [SizeTransition]：对自身尺寸做动画。
+- [SlideTransition]：对组件相对于其正常位置的位移做动画。
+- [FadeTransition]：[Opacity] 的动画版本。
+- [AnimatedModalBarrier]：[ModalBarrier] 的动画版本。
 
 ## 构造函数
 
@@ -49,16 +49,17 @@ A number of animated widgets ship with the framework. They are usually named `Fo
 const AnimatedWidget({Key? key, required Listenable listenable})
 ```
 
-Creates a widget that rebuilds when the given listenable changes.
+创建一个在给定 listenable 变化时重建的组件。
 
-The [listenable] argument is required.
+[listenable] 参数为必填。
 
 ## 实例属性
 
 ### listenable
-The [Listenable] to which this widget is listening.
 
-Commonly an [Animation] or a [ChangeNotifier].
+该组件正在监听的 [Listenable]。
+
+通常是 [Animation] 或 [ChangeNotifier]。
 
 ## 实例方法
 
@@ -68,7 +69,7 @@ Commonly an [Animation] or a [ChangeNotifier].
 Widget build(BuildContext context)
 ```
 
-Override this method to build widgets that depend on the state of the listenable (e.g., the current value of the animation).
+重写此方法以构建依赖于 listenable 状态（例如动画当前值）的组件。
 
 ### createState
 
@@ -77,5 +78,4 @@ State<AnimatedWidget> createState()
 ```
 
 override
-Subclasses typically do not override this method.
-
+子类通常不需要重写此方法。

@@ -13,11 +13,10 @@ typedef RouteTransitionsBuilder =
     )
 ```
 
-Signature for the function that builds a route's transitions. Used in [PageRouteBuilder] and [showGeneralDialog].
+用于构建路由过渡效果的函数签名。在 [PageRouteBuilder] 和 [showGeneralDialog] 中使用。
 
-The [animation] argument drives this route's transition when it is pushed onto or popped off the [Navigator]. The [secondaryAnimation] argument lets this route coordinate with the transition of the route above it: when a new route is pushed on top of this one, this route's [secondaryAnimation] runs from 0.0 to 1.0, and when that route is popped it runs from 1.0 to 0.0.
+当该路由被压入或弹出 [Navigator] 时,[animation] 参数驱动该路由的过渡效果。[secondaryAnimation] 参数让该路由能够与其上方路由的过渡效果相协调：当一个新路由被压入到该路由之上时,该路由的 [secondaryAnimation] 会从 0.0 运行到 1.0;当该新路由被弹出时,它会从 1.0 运行到 0.0。
 
-A route only receives a running [secondaryAnimation] when this route's [TransitionRoute.canTransitionTo] method and the next route's [TransitionRoute.canTransitionFrom] method both return true. Otherwise, [secondaryAnimation] remains [kAlwaysDismissedAnimation].
+只有当该路由的 [TransitionRoute.canTransitionTo] 方法和下一个路由的 [TransitionRoute.canTransitionFrom] 方法都返回 true 时,该路由才会收到正在运行的 [secondaryAnimation]。否则,[secondaryAnimation] 会保持为 [kAlwaysDismissedAnimation]。
 
-See [ModalRoute.buildTransitions] for complete definition of the parameters.
-
+有关各参数的完整定义,参见 [ModalRoute.buildTransitions]。

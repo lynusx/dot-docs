@@ -3,23 +3,24 @@ title: OpenUpwardsPageTransitionsBuilder
 slug: OpenUpwardsPageTransitionsBuilder-class
 ---
 
-A page transition builder that animates incoming pages by revealing them from bottom to top with a clipping effect.
+一个页面过渡构建器，通过自下而上、带裁剪效果的方式，为进入的页面添加动画效果。
 
-This transition combines several animations:
-- A clip animation that gradually reveals the new page from bottom to top
-- A subtle upward slide of the new page (5% translation)
-- A slight upward movement of the old page (2.5% translation)
-- A darkening scrim effect on the background
+此过渡效果结合了多种动画：
 
-The resulting animation creates a layered effect where the new page appears to open upward from the bottom of the screen while the previous page slides back slightly.
+- 从下到上逐渐显现新页面的裁剪动画
+- 新页面的细微向上滑动（平移 5%）
+- 旧页面的轻微向上移动（平移 2.5%）
+- 背景变暗的遮罩（scrim）效果
 
-See also:
+最终形成的动画会呈现出一种层叠效果：新页面看起来像是从屏幕底部向上展开，同时上一个页面则略微向后滑动。
 
-- [FadeUpwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android O.
-- [ZoomPageTransitionsBuilder], which defines the default page transition that's similar to the one provided in Android Q.
-- [CupertinoPageTransitionsBuilder], which defines a horizontal page transition that matches native iOS page transitions.
-- [PredictiveBackPageTransitionsBuilder], which defines a page transition that allows peeking behind the current route on Android.
-- [FadeForwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android U.
+另请参阅：
+
+- [FadeUpwardsPageTransitionsBuilder]，定义了一种与 Android O 提供的页面过渡效果类似的过渡效果。
+- [ZoomPageTransitionsBuilder]，定义了默认的页面过渡效果，与 Android Q 中提供的效果类似。
+- [CupertinoPageTransitionsBuilder]，定义了一种与原生 iOS 页面过渡效果相匹配的水平过渡效果。
+- [PredictiveBackPageTransitionsBuilder]，定义了一种在 Android 上允许窥视当前路由背后内容的页面过渡效果。
+- [FadeForwardsPageTransitionsBuilder]，定义了一种与 Android U 提供的页面过渡效果类似的过渡效果。
 
 ## 构造函数
 
@@ -29,5 +30,4 @@ See also:
 const OpenUpwardsPageTransitionsBuilder()
 ```
 
-Constructs a page transition animation that matches the transition used on Android P.
-
+构造一个与 Android P 上所使用的过渡效果相匹配的页面过渡动画。

@@ -3,13 +3,14 @@ title: ScrollViewKeyboardDismissBehavior
 slug: ScrollViewKeyboardDismissBehavior-enum
 ---
 
-A representation of how a [ScrollView] should dismiss the on-screen keyboard.
+表示 [ScrollView] 应如何关闭屏幕上键盘的枚举。
 
 ## 枚举值
 
 ### manual
-`manual` means there is no automatic dismissal of the on-screen keyboard. It is up to the client to dismiss the keyboard.
+
+`manual` 表示不会自动关闭屏幕上的键盘，由客户端自行决定何时关闭键盘。
 
 ### onDrag
-`onDrag` means that the [ScrollView] will dismiss an on-screen keyboard when a drag begins.
 
+`onDrag` 表示 [ScrollView] 会在拖动开始时关闭屏幕上的键盘。

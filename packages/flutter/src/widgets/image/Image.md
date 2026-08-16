@@ -3,26 +3,26 @@ title: Image
 slug: Image-class
 ---
 
-A widget that displays an image.
+一个用于显示图像的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=7oIAs-0G4mw}
 
-Several constructors are provided for the various ways that an image can be specified:
+Image 提供了多个构造函数，用于以不同方式指定图像：
 
-- [Image.new], for obtaining an image from an [ImageProvider].
-- [Image.asset], for obtaining an image from an [AssetBundle] using a key.
-- [Image.network], for obtaining an image from a URL.
-- [Image.file], for obtaining an image from a [File].
-- [Image.memory], for obtaining an image from a [Uint8List].
+- [Image.new]，从 [ImageProvider] 获取图像。
+- [Image.asset]，通过 key 从 [AssetBundle] 获取图像。
+- [Image.network]，从 URL 获取图像。
+- [Image.file]，从 [File] 获取图像。
+- [Image.memory]，从 [Uint8List] 获取图像。
 
-The following image formats are supported: {@macro dart.ui.imageFormats}
+支持以下图像格式：{@macro dart.ui.imageFormats}
 
-To automatically perform pixel-density-aware asset resolution, specify the image using an [AssetImage] and make sure that a [MaterialApp], [WidgetsApp], or [MediaQuery] widget exists above the [Image] widget in the widget tree.
+若要自动进行与像素密度相关的资源解析，请使用 [AssetImage] 指定图像，并确保在组件树中 [Image] 组件之上存在 [MaterialApp]、[WidgetsApp] 或 [MediaQuery] 组件。
 
-The image is painted using [paintImage], which describes the meanings of the various fields on this class in more detail.
+图像通过 [paintImage] 绘制，该方法详细说明了此类中各字段的含义。
 
 {@tool snippet}
-The default constructor can be used with any [ImageProvider], such as a [NetworkImage], to display an image from the internet.
+默认构造函数可搭配任意 [ImageProvider]（例如 [NetworkImage]）使用，用于显示来自互联网的图像。
 
 ![An image of an owl displayed by the image widget](https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg)
 
@@ -31,22 +31,24 @@ const Image(
   image: NetworkImage('https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg'),
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
-The [Image] Widget also provides several constructors to display different types of images for convenience. In this example, use the [Image.network] constructor to display an image from the internet.
+为方便起见，[Image] 组件还提供了多个构造函数来显示不同类型的图像。本示例使用 [Image.network] 构造函数显示来自互联网的图像。
 
 ![An image of an owl displayed by the image widget using the shortcut constructor](https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg)
 
 ```dart
 Image.network('https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg')
 ```
+
 {@end-tool}
 
-Multiframe images, such as animated GIFs, are paused when [TickerMode] is disabled just like any other animation. They also paused when animations are disabled via [MediaQueryData.disableAnimations], such as for accessibility purposes. If the animation is paused when the image first loads, the first frame will be displayed and then animation will stop.
+多帧图像（例如动图 GIF）在 [TickerMode] 被禁用时会像其他动画一样暂停。当动画通过 [MediaQueryData.disableAnimations]（例如出于无障碍访问的目的）被禁用时，它们同样会暂停。如果图像首次加载时动画就处于暂停状态，将只显示第一帧，然后动画停止。
 
 {@tool snippet}
-/ An example of pausing a multiframe image using [TickerMode].
+/ 使用 [TickerMode] 暂停多帧图像的示例。
 
 ```dart
 TickerMode(
@@ -54,33 +56,34 @@ TickerMode(
   child: Image(image: myAnimatedGif),
 ),
 ```
+
 {@end-tool}
 
-## Memory usage
+## 内存占用
 
-The image is stored in memory in uncompressed form (so that it can be rendered). Large images will use a lot of memory: a 4K image (3840×2160) will use over 30MB of RAM (assuming 32 bits per pixel).
+图像在内存中以未压缩的形式存储（以便渲染）。较大的图像会占用大量内存：一张 4K 图像（3840×2160）在假设每像素 32 位的情况下，会占用超过 30MB 的内存。
 
-This problem is exacerbated by the images being cached in the [ImageCache], so large images can use memory for even longer than they are displayed.
+由于图像会被缓存到 [ImageCache] 中，这一问题会进一步加剧，因此大图像占用内存的时间可能比它们实际显示的时间还要长。
 
-The [Image.asset], [Image.network], [Image.file], and [Image.memory] constructors allow a custom decode size to be specified through `cacheWidth` and `cacheHeight` parameters. The engine will then decode and store the image at the specified size, instead of the image's natural size.
+[Image.asset]、[Image.network]、[Image.file] 和 [Image.memory] 构造函数允许通过 `cacheWidth` 和 `cacheHeight` 参数指定自定义的解码尺寸。引擎随后会以指定的尺寸对图像进行解码和存储，而不是使用图像的原始尺寸。
 
-This can significantly reduce the memory usage. For example, a 4K image that will be rendered at only 384×216 pixels (one-tenth the horizontal and vertical dimensions) would only use 330KB if those dimensions are specified using the `cacheWidth` and `cacheHeight` parameters, a 100-fold reduction in memory usage.
+这可以显著降低内存占用。例如，一张 4K 图像如果只会以 384×216 像素渲染（横向和纵向都是原尺寸的十分之一），在使用 `cacheWidth` 和 `cacheHeight` 参数指定这些尺寸后，仅占用 330KB 内存，内存占用降低了 100 倍。
 
-## Custom image providers
+## 自定义图像提供者
 
 {@tool sample}
-In this example, a variant of [NetworkImage] is created that passes all the [ImageConfiguration] information (locale, platform, size, etc) to the server using query arguments in the image URL.
+本示例创建了一个 [NetworkImage] 的变体，它会通过图像 URL 中的查询参数，把所有 [ImageConfiguration] 信息（区域设置、平台、尺寸等）传递给服务器。
 
 ** See code in examples/api/lib/painting/image_provider/image_provider.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Icon], which shows an image from a font.
-- [Ink.image], which is the preferred way to show an image in a material application (especially if the image is in a [Material] and will have an [InkWell] on top of it).
-- [Image](dart-ui/Image-class.html), the class in the [dart:ui] library.
-- Cookbook: [Display images from the internet](https://docs.flutter.dev/cookbook/images/network-image)
-- Cookbook: [Fade in images with a placeholder](https://docs.flutter.dev/cookbook/images/fading-in-images)
+- [Icon]，用于显示来自字体的图像。
+- [Ink.image]，在 Material 应用中显示图像的首选方式（尤其是当图像位于 [Material] 且其上方会有 [InkWell] 时）。
+- [Image](dart-ui/Image-class.html)，[dart:ui] 库中的类。
+- Cookbook：[Display images from the internet](https://docs.flutter.dev/cookbook/images/network-image)
+- Cookbook：[Fade in images with a placeholder](https://docs.flutter.dev/cookbook/images/fading-in-images)
 
 ## 构造函数
 
@@ -111,17 +114,17 @@ const Image({
 })
 ```
 
-Creates a widget that displays an image.
+创建一个用于显示图像的组件。
 
-To show an image from the network or from an asset bundle, consider using [Image.network] and [Image.asset] respectively.
+若要显示来自网络或资源包的图像，可考虑分别使用 [Image.network] 和 [Image.asset]。
 
-Either the [width] and [height] arguments should be specified, or the widget should be placed in a context that sets tight layout constraints. Otherwise, the image dimensions will change as the image is loaded, which will result in ugly layout changes.
+应指定 [width] 和 [height] 参数，或者将该组件置于会设置紧约束布局的上下文中。否则，图像的尺寸会在加载过程中发生变化，从而导致难看的布局跳动。
 
 {@template flutter.widgets.image.filterQualityParameter}
-Use [filterQuality] to specify the rendering quality of the image.
+使用 [filterQuality] 指定图像的渲染质量。
 {@endtemplate}
 
-If [excludeFromSemantics] is true, then [semanticLabel] will be ignored.
+如果 [excludeFromSemantics] 为 true，则 [semanticLabel] 会被忽略。
 
 ### asset
 
@@ -154,30 +157,30 @@ Image.asset(
 })
 ```
 
-Creates a widget that displays an [ImageStream] obtained from an asset bundle. The key for the image is given by the `name` argument.
+创建一个用于显示从资源包获取的 [ImageStream] 的组件。图像的 key 由 `name` 参数指定。
 
-The `package` argument must be non-null when displaying an image from a package and null otherwise. See the `Assets in packages` section for details.
+在显示来自 package 的图像时，`package` 参数必须非空，否则应为 null。详情请参阅 `Assets in packages` 一节。
 
-If the `bundle` argument is omitted or null, then the [DefaultAssetBundle] will be used.
+如果省略 `bundle` 参数或其为 null，则使用 [DefaultAssetBundle]。
 
-The `scale` argument specifies the linear scale factor for drawing this image at its intended size and applies to both the width and the height.
+`scale` 参数指定按图像预期尺寸绘制时使用的线性缩放因子，同时作用于宽度和高度。
 {@macro flutter.painting.imageInfo.scale}
 
-By default, the pixel-density-aware asset resolution will be attempted. In addition:
+默认情况下会尝试进行与像素密度相关的资源解析。此外：
 
-- If the `scale` argument is provided and is not null, then the exact asset specified will be used. To display an image variant with a specific density, the exact path must be provided (e.g. `images/2x/cat.png`).
+- 如果提供了非空的 `scale` 参数，则会使用指定的确切资源。若要显示特定密度的图像变体，必须提供确切的路径（例如 `images/2x/cat.png`）。
 
-If [excludeFromSemantics] is true, then [semanticLabel] will be ignored.
+如果 [excludeFromSemantics] 为 true，则 [semanticLabel] 会被忽略。
 
-If `cacheWidth` or `cacheHeight` are provided, they indicate to the engine that the image must be decoded at the specified size. The image will be rendered to the constraints of the layout or [width] and [height] regardless of these parameters. These parameters are primarily intended to reduce the memory usage of [ImageCache].
+如果提供了 `cacheWidth` 或 `cacheHeight`，会告知引擎必须以指定尺寸解码图像。无论这些参数如何设置，图像仍会按布局约束或 [width]、[height] 进行渲染。这些参数主要用于降低 [ImageCache] 的内存占用。
 
-Either the [width] and [height] arguments should be specified, or the widget should be placed in a context that sets tight layout constraints. Otherwise, the image dimensions will change as the image is loaded, which will result in ugly layout changes.
+应指定 [width] 和 [height] 参数，或者将该组件置于会设置紧约束布局的上下文中。否则，图像的尺寸会在加载过程中发生变化，从而导致难看的布局跳动。
 
 {@macro flutter.widgets.image.filterQualityParameter}
 
 {@tool snippet}
 
-Suppose that the project's `pubspec.yaml` file contains the following:
+假设项目的 `pubspec.yaml` 文件包含以下内容：
 
 ```yaml
 flutter:
@@ -186,56 +189,56 @@ flutter:
     - images/2x/cat.png
     - images/3.5x/cat.png
 ```
+
 {@end-tool}
 
-On a screen with a device pixel ratio of 2.0, the following widget would render the `images/2x/cat.png` file:
+在设备像素比为 2.0 的屏幕上，以下组件会渲染 `images/2x/cat.png` 文件：
 
 ```dart
 Image.asset('images/cat.png')
 ```
 
-This corresponds to the file that is in the project's `images/2x/` directory with the name `cat.png` (the paths are relative to the `pubspec.yaml` file).
+该文件对应于项目 `images/2x/` 目录下名为 `cat.png` 的文件（路径相对于 `pubspec.yaml` 文件）。
 
-On a device with a 4.0 device pixel ratio, the `images/3.5x/cat.png` asset would be used. On a device with a 1.0 device pixel ratio, the `images/cat.png` resource would be used.
+在设备像素比为 4.0 的设备上，将使用 `images/3.5x/cat.png` 资源。在设备像素比为 1.0 的设备上，将使用 `images/cat.png` 资源。
 
-The `images/cat.png` image can be omitted from disk (though it must still be present in the manifest). If it is omitted, then on a device with a 1.0 device pixel ratio, the `images/2x/cat.png` image would be used instead.
+`images/cat.png` 图像可以在磁盘上省略（但仍必须出现在清单中）。如果被省略，那么在设备像素比为 1.0 的设备上，会改为使用 `images/2x/cat.png` 图像。
 
+## 使用 package 中的资源
 
-## Assets in packages
-
-To create the widget with an asset from a package, the [package] argument must be provided. For instance, suppose a package called `my_icons` has `icons/heart.png` .
+若要用 package 中的资源创建组件，必须提供 [package] 参数。例如，假设有一个名为 `my_icons` 的 package，其中包含 `icons/heart.png`。
 
 {@tool snippet}
-Then to display the image, use:
+显示该图像的方式如下：
 
 ```dart
 Image.asset('icons/heart.png', package: 'my_icons')
 ```
+
 {@end-tool}
 
-Assets used by the package itself should also be displayed using the [package] argument as above.
+package 自身使用的资源同样应按上述方式，通过 [package] 参数来显示。
 
-If the desired asset is specified in the `pubspec.yaml` of the package, it is bundled automatically with the app. In particular, assets used by the package itself must be specified in its `pubspec.yaml`.
+如果所需资源已在该 package 的 `pubspec.yaml` 中指定，它会随应用自动打包。特别地，package 自身使用的资源必须在其 `pubspec.yaml` 中指定。
 
-A package can also choose to have assets in its 'lib/' folder that are not specified in its `pubspec.yaml`. In this case for those images to be bundled, the app has to specify which ones to include. For instance a package named `fancy_backgrounds` could have:
+package 也可以选择在其 'lib/' 文件夹中放置未在 `pubspec.yaml` 中指定的资源。此时，若要打包这些图像，应用必须指定要包含哪些资源。例如，名为 `fancy_backgrounds` 的 package 可能有：
 
 lib/backgrounds/background1.png lib/backgrounds/background2.png lib/backgrounds/background3.png
 
-To include, say the first image, the `pubspec.yaml` of the app should specify it in the assets section:
+若要包含第一张图像，应用的 `pubspec.yaml` 应在 assets 部分指定它：
 
 ```yaml
-  assets:
-    - packages/fancy_backgrounds/backgrounds/background1.png
+assets:
+  - packages/fancy_backgrounds/backgrounds/background1.png
 ```
 
-The `lib/` is implied, so it should not be included in the asset path.
+`lib/` 是隐含的，因此不应包含在资源路径中。
 
+另请参阅：
 
-See also:
-
-- [AssetImage], which is used to implement the behavior when the scale is omitted.
-- [ExactAssetImage], which is used to implement the behavior when the scale is present.
-- <https://docs.flutter.dev/ui/assets/assets-and-images>, an introduction to assets in Flutter.
+- [AssetImage]，用于实现省略 scale 时的行为。
+- [ExactAssetImage]，用于实现指定了 scale 时的行为。
+- <https://docs.flutter.dev/ui/assets/assets-and-images>，Flutter 资源入门介绍。
 
 ### file
 
@@ -266,26 +269,26 @@ Image.file(
 })
 ```
 
-Creates a widget that displays an [ImageStream] obtained from a [File].
+创建一个用于显示从 [File] 获取的 [ImageStream] 的组件。
 
-The `scale` argument specifies the linear scale factor for drawing this image at its intended size and applies to both the width and the height.
+`scale` 参数指定按图像预期尺寸绘制时使用的线性缩放因子，同时作用于宽度和高度。
 {@macro flutter.painting.imageInfo.scale}
 
-Either the [width] and [height] arguments should be specified, or the widget should be placed in a context that sets tight layout constraints. Otherwise, the image dimensions will change as the image is loaded, which will result in ugly layout changes.
+应指定 [width] 和 [height] 参数，或者将该组件置于会设置紧约束布局的上下文中。否则，图像的尺寸会在加载过程中发生变化，从而导致难看的布局跳动。
 
-On Android, this may require the `android.permission.READ_EXTERNAL_STORAGE` permission.
+在 Android 上，这可能需要 `android.permission.READ_EXTERNAL_STORAGE` 权限。
 
 {@macro flutter.widgets.image.filterQualityParameter}
 
-If [excludeFromSemantics] is true, then [semanticLabel] will be ignored.
+如果 [excludeFromSemantics] 为 true，则 [semanticLabel] 会被忽略。
 
-If `cacheWidth` or `cacheHeight` are provided, they indicate to the engine that the image must be decoded at the specified size. The image will be rendered to the constraints of the layout or [width] and [height] regardless of these parameters. These parameters are primarily intended to reduce the memory usage of [ImageCache].
+如果提供了 `cacheWidth` 或 `cacheHeight`，会告知引擎必须以指定尺寸解码图像。无论这些参数如何设置，图像仍会按布局约束或 [width]、[height] 进行渲染。这些参数主要用于降低 [ImageCache] 的内存占用。
 
-Loading an image from a file creates an in memory copy of the file, which is retained in the [ImageCache]. The underlying file is not monitored for changes. If it does change, the application should evict the entry from the [ImageCache].
+从文件加载图像会在内存中创建该文件的一份副本，并保留在 [ImageCache] 中。系统不会监视底层文件的变化。如果文件确实发生了变化，应用应从 [ImageCache] 中清除对应条目。
 
-See also:
+另请参阅：
 
-- [FileImage] provider for evicting the underlying file easily.
+- [FileImage] provider，可方便地清除底层文件。
 
 ### memory
 
@@ -316,23 +319,23 @@ Image.memory(
 })
 ```
 
-Creates a widget that displays an [ImageStream] obtained from a [Uint8List].
+创建一个用于显示从 [Uint8List] 获取的 [ImageStream] 的组件。
 
-The `bytes` argument specifies encoded image bytes, which can be encoded in any of the following supported image formats:
+`bytes` 参数指定已编码的图像字节数据，可以是以下任一支持的图像格式：
 {@macro dart.ui.imageFormats}
 
-The `scale` argument specifies the linear scale factor for drawing this image at its intended size and applies to both the width and the height.
+`scale` 参数指定按图像预期尺寸绘制时使用的线性缩放因子，同时作用于宽度和高度。
 {@macro flutter.painting.imageInfo.scale}
 
-This only accepts compressed image formats (e.g. PNG). Uncompressed formats like rawRgba (the default format of [dart:ui.Image.toByteData]) will lead to exceptions.
+此构造函数只接受压缩过的图像格式（例如 PNG）。未压缩的格式（如 [dart:ui.Image.toByteData] 的默认格式 rawRgba）会导致异常。
 
-Either the [width] and [height] arguments should be specified, or the widget should be placed in a context that sets tight layout constraints. Otherwise, the image dimensions will change as the image is loaded, which will result in ugly layout changes.
+应指定 [width] 和 [height] 参数，或者将该组件置于会设置紧约束布局的上下文中。否则，图像的尺寸会在加载过程中发生变化，从而导致难看的布局跳动。
 
 {@macro flutter.widgets.image.filterQualityParameter}
 
-If [excludeFromSemantics] is true, then [semanticLabel] will be ignored.
+如果 [excludeFromSemantics] 为 true，则 [semanticLabel] 会被忽略。
 
-If `cacheWidth` or `cacheHeight` are provided, they indicate to the engine that the image must be decoded at the specified size. The image will be rendered to the constraints of the layout or [width] and [height] regardless of these parameters. These parameters are primarily intended to reduce the memory usage of [ImageCache].
+如果提供了 `cacheWidth` 或 `cacheHeight`，会告知引擎必须以指定尺寸解码图像。无论这些参数如何设置，图像仍会按布局约束或 [width]、[height] 进行渲染。这些参数主要用于降低 [ImageCache] 的内存占用。
 
 ### network
 
@@ -367,129 +370,139 @@ Image.network(
 })
 ```
 
-Creates a widget that displays an [ImageStream] obtained from the network.
+创建一个用于显示从网络获取的 [ImageStream] 的组件。
 
-Either the [width] and [height] arguments should be specified, or the widget should be placed in a context that sets tight layout constraints. Otherwise, the image dimensions will change as the image is loaded, which will result in ugly layout changes.
+应指定 [width] 和 [height] 参数，或者将该组件置于会设置紧约束布局的上下文中。否则，图像的尺寸会在加载过程中发生变化，从而导致难看的布局跳动。
 
-The `scale` argument specifies the linear scale factor for drawing this image at its intended size and applies to both the width and the height.
+`scale` 参数指定按图像预期尺寸绘制时使用的线性缩放因子，同时作用于宽度和高度。
 {@macro flutter.painting.imageInfo.scale}
 
-All network images are cached regardless of HTTP headers.
+无论 HTTP 响应头如何，所有网络图像都会被缓存。
 
-An optional [headers] argument can be used to send custom HTTP headers with the image request.
+可选的 [headers] 参数可用于在图像请求中发送自定义 HTTP 请求头。
 
 {@macro flutter.widgets.image.filterQualityParameter}
 
-If [excludeFromSemantics] is true, then [semanticLabel] will be ignored.
+如果 [excludeFromSemantics] 为 true，则 [semanticLabel] 会被忽略。
 
-If `cacheWidth` or `cacheHeight` are provided, they indicate to the engine that the image should be decoded at the specified size. The image will be rendered to the constraints of the layout or [width] and [height] regardless of these parameters. These parameters are primarily intended to reduce the memory usage of [ImageCache].
+如果提供了 `cacheWidth` 或 `cacheHeight`，会告知引擎应以指定尺寸解码图像。无论这些参数如何设置，图像仍会按布局约束或 [width]、[height] 进行渲染。这些参数主要用于降低 [ImageCache] 的内存占用。
 
-In the case where the network image is on the Web platform, the [cacheWidth] and [cacheHeight] parameters are ignored as the web engine delegates image decoding to the web which does not support custom decode sizes.
+在网络图像位于 Web 平台的情况下，[cacheWidth] 和 [cacheHeight] 参数会被忽略，因为 Web 引擎将图像解码委托给了浏览器，而浏览器不支持自定义解码尺寸。
 
-### Same-origin policy on Web
+### Web 上的同源策略
 
-Due to browser restriction on Cross-Origin Resource Sharing (CORS), Flutter on the Web platform can not fetch images from other origins (domain, scheme, or port) than the origin that hosts the app, unless the image hosting origin explicitly allows so. CORS errors can be resolved by configuring the image hosting server. More information can be found at Mozilla's introduction on [same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) and [CORS errors](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/Errors).
+由于浏览器对跨域资源共享（CORS）的限制，Flutter 在 Web 平台上无法从托管应用所在源（域名、协议或端口）以外的其他源获取图像，除非图像托管源明确允许这样做。可以通过配置图像托管服务器来解决 CORS 错误。更多信息请参阅 Mozilla 关于[同源策略](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy)与 [CORS 错误](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/Errors)的介绍。
 
-If it's not possible to configure the host, such as when images are hosted on a CDN or from arbitrary URLs, the app can set the `webHtmlElementStrategy` parameter of [Image.network] to display the image in an HTML element, which bypasses the same-origin policy.
+如果无法配置托管服务器（例如图像托管在 CDN 上或来自任意 URL），应用可以将 [Image.network] 的 `webHtmlElementStrategy` 参数设置为在 HTML 元素中显示图像，从而绕过同源策略。
 
-The HTML element is placed in a platform view, and therefore has the following drawbacks:
+该 HTML 元素被置于一个平台视图中，因此存在以下缺点：
 
-- Suboptimal performance.
-- Can't be captured by screenshot widgets.
-- The `headers` argument must be null or empty.
-- Some image options are ignored, including [opacity], [colorBlendMode], [repeat], filtering, and blurring.
+- 性能欠佳。
+- 无法被截图组件捕获。
+- `headers` 参数必须为空或为 null。
+- 部分图像选项会被忽略，包括 [opacity]、[colorBlendMode]、[repeat]、滤镜以及模糊效果。
 
-By default, this feature is turned off ([WebHtmlElementStrategy.never]).
+默认情况下，此功能是关闭的（[WebHtmlElementStrategy.never]）。
 
-### Android Permissions
+### Android 权限
 
-Images fetched from the network require the internet permission. Ensure that all AndroidMainifest.xml variants (especially release) have the internet permission. See https://docs.flutter.dev/data-and-backend/networking for more information.
+从网络获取图像需要网络权限。请确保所有的 AndroidMainifest.xml 变体（尤其是 release 版本）都具有网络权限。更多信息请参阅 https://docs.flutter.dev/data-and-backend/networking 。
 
 ## 实例属性
 
 ### alignment
-How to align the image within its bounds.
 
-The alignment aligns the given position in the image to the given position in the layout bounds. For example, an [Alignment] alignment of (-1.0, -1.0) aligns the image to the top-left corner of its layout bounds, while an [Alignment] alignment of (1.0, 1.0) aligns the bottom right of the image with the bottom right corner of its layout bounds. Similarly, an alignment of (0.0, 1.0) aligns the bottom middle of the image with the middle of the bottom edge of its layout bounds.
+如何在图像的边界内对齐图像。
 
-To display a subpart of an image, consider using a [CustomPainter] and [Canvas.drawImageRect].
+alignment 会把图像中的指定位置与布局边界中的指定位置对齐。例如，[Alignment] 取值为 (-1.0, -1.0) 时，会把图像对齐到其布局边界的左上角；取值为 (1.0, 1.0) 时，会把图像的右下角与布局边界的右下角对齐。类似地，取值为 (0.0, 1.0) 时，会把图像底边中点与布局边界底边的中点对齐。
 
-If the [alignment] is [TextDirection]-dependent (i.e. if it is a [AlignmentDirectional]), then an ambient [Directionality] widget must be in scope.
+若要显示图像的某一部分，可考虑使用 [CustomPainter] 与 [Canvas.drawImageRect]。
 
-Defaults to [Alignment.center].
+如果 [alignment] 依赖于 [TextDirection]（即它是 [AlignmentDirectional]），则作用域内必须存在一个环境 [Directionality] 组件。
 
-See also:
+默认为 [Alignment.center]。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个包含便捷常量的类，通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional]，与 [Alignment] 类似，用于指定相对于文本方向的对齐方式。
 
 ### centerSlice
-The center slice for a nine-patch image.
 
-The region of the image inside the center slice will be stretched both horizontally and vertically to fit the image into its destination. The region of the image above and below the center slice will be stretched only horizontally and the region of the image to the left and right of the center slice will be stretched only vertically.
+九宫格图像的中心切片区域。
+
+图像中位于中心切片区域内的部分，会同时在水平和垂直方向被拉伸以适配目标尺寸。中心切片区域上方与下方的图像部分只会在水平方向被拉伸，左侧与右侧的图像部分只会在垂直方向被拉伸。
 
 ### color
-If non-null, this color is blended with each image pixel using [colorBlendMode].
+
+如果非空，该颜色会通过 [colorBlendMode] 与每个图像像素混合。
 
 ### colorBlendMode
-Used to combine [color] with this image.
 
-The default is [BlendMode.srcIn]. In terms of the blend mode, [color] is the source and this image is the destination.
+用于将 [color] 与该图像组合。
 
-See also:
+默认值为 [BlendMode.srcIn]。就混合模式而言，[color] 是源（source），该图像是目标（destination）。
 
-- [BlendMode], which includes an illustration of the effect of each blend mode.
+另请参阅：
+
+- [BlendMode]，其中包含每种混合模式效果的示意说明。
 
 ### errorBuilder
-A builder function that is called if an error occurs during image loading.
 
-If this builder is not provided, any exceptions will be reported to [FlutterError.onError]. If it is provided, the caller should either handle the exception by providing a replacement widget, or rethrow the exception.
+图像加载过程中发生错误时调用的构建函数。
+
+如果未提供此构建函数，任何异常都会被报告给 [FlutterError.onError]。如果提供了此构建函数，调用方应通过提供替代组件来处理异常，或重新抛出该异常。
 
 {@tool dartpad}
-The following sample uses [errorBuilder] to show 'Image failed to load' in place of the image that fails to load, and prints the error to the console.
+以下示例使用 [errorBuilder] 在图像加载失败时显示 "Image failed to load"，并将错误打印到控制台。
 
 ** See code in examples/api/lib/widgets/image/image.error_builder.0.dart **
 {@end-tool}
 
 ### excludeFromSemantics
-Whether to exclude this image from semantics.
 
-Useful for images which do not contribute meaningful information to an application.
+是否将该图像排除在语义（semantics）之外。
+
+对于不向应用传达有意义信息的图像很有用。
 
 ### filterQuality
-The rendering quality of the image.
+
+图像的渲染质量。
 
 {@template flutter.widgets.image.filterQuality}
-If the image is of a high quality and its pixels are perfectly aligned with the physical screen pixels, extra quality enhancement may not be necessary. If so, then [FilterQuality.none] would be the most efficient.
+如果图像本身质量较高，且其像素与物理屏幕像素完美对齐，可能不需要额外的质量增强。这种情况下，[FilterQuality.none] 是最高效的。
 
-If the pixels are not perfectly aligned with the screen pixels, or if the image itself is of a low quality, [FilterQuality.none] may produce undesirable artifacts. Consider using other [FilterQuality] values to improve the rendered image quality in this case. Pixels may be misaligned with the screen pixels as a result of transforms or scaling.
+如果像素与屏幕像素没有完美对齐，或者图像本身质量较低，[FilterQuality.none] 可能会产生不理想的伪影。这种情况下，可考虑使用其他 [FilterQuality] 取值来提升渲染图像的质量。像素可能因为变换或缩放而与屏幕像素错位。
 
-Defaults to [FilterQuality.medium].
+默认为 [FilterQuality.medium]。
 
-See also:
+另请参阅：
 
-- [FilterQuality], the enum containing all possible filter quality options.
-{@endtemplate}
+- [FilterQuality]，包含所有可选滤镜质量选项的枚举。
+  {@endtemplate}
 
 ### fit
-How to inscribe the image into the space allocated during layout.
 
-The default varies based on the other fields. See the discussion at [paintImage].
+在布局过程中分配的空间内如何嵌入图像。
+
+默认值取决于其他字段。详见 [paintImage] 中的说明。
 
 ### frameBuilder
-A builder function responsible for creating the widget that represents this image.
 
-If this is null, this widget will display an image that is painted as soon as the first image frame is available (and will appear to "pop" in if it becomes available asynchronously). Callers might use this builder to add effects to the image (such as fading the image in when it becomes available) or to display a placeholder widget while the image is loading.
+负责创建代表该图像的组件的构建函数。
 
-For more information on how to interpret the arguments that are passed to this builder, see the documentation on [ImageFrameBuilder].
+如果该值为 null，该组件会在第一帧图像可用时立即显示图像（如果图像是异步可用的，会显得像是突然“弹出”）。调用方可以使用此构建函数为图像添加效果（例如图像可用时的淡入效果），或在图像加载期间显示占位组件。
 
-To have finer-grained control over the way that an image's loading progress is communicated to the user, see [loadingBuilder].
+有关如何解读传递给该构建函数的参数的更多信息，请参阅 [ImageFrameBuilder] 的文档。
 
-## Chaining with [loadingBuilder]
+若要更精细地控制图像加载进度向用户传达的方式，请参阅 [loadingBuilder]。
 
-If a [loadingBuilder] has _also_ been specified for an image, the two builders will be chained together: the _result_ of this builder will be passed as the `child` argument to the [loadingBuilder]. For example, consider the following builders used in conjunction:
+## 与 [loadingBuilder] 的串联
+
+如果一张图像还_同时_指定了 [loadingBuilder]，两个构建函数会被串联起来：本构建函数的_结果_会作为 `child` 参数传递给 [loadingBuilder]。例如，考虑以下两个构建函数联合使用的情况：
 
 {@template flutter.widgets.Image.frameBuilder.chainedBuildersExample}
+
 ```dart
 Image(
   image: _image,
@@ -505,7 +518,7 @@ Image(
 )
 ```
 
-In this example, the widget hierarchy will contain the following:
+在这个例子中，组件层级结构将包含以下内容：
 
 ```dart
 Center(
@@ -515,105 +528,115 @@ Center(
   ),
 ),
 ```
+
 {@endtemplate}
 
 {@tool dartpad}
-The following sample demonstrates how to use this builder to implement an image that fades in once it's been loaded.
+以下示例演示了如何使用此构建函数，实现一张加载完成后淡入的图像。
 
-This sample contains a limited subset of the functionality that the [FadeInImage] widget provides out of the box.
+本示例包含的功能，只是 [FadeInImage] 组件开箱即用所提供功能的一个有限子集。
 
 ** See code in examples/api/lib/widgets/image/image.frame_builder.0.dart **
 {@end-tool}
 
 ### gaplessPlayback
-Whether to continue showing the old image (true), or briefly show nothing (false), when the image provider changes. The default value is false.
 
-## Design discussion
+当图像的 image provider 发生变化时，是继续显示旧图像（true），还是短暂显示空白（false）。默认值为 false。
 
-### Why is the default value of [gaplessPlayback] false?
+## 设计讨论
 
-Having the default value of [gaplessPlayback] be false helps prevent situations where stale or misleading information might be presented. Consider the following case:
+### 为什么 [gaplessPlayback] 的默认值是 false？
 
-We have constructed a 'Person' widget that displays an avatar [Image] of the currently loaded person along with their name. We could request for a new person to be loaded into the widget at any time. Suppose we have a person currently loaded and the widget loads a new person. What happens if the [Image] fails to load?
+将 [gaplessPlayback] 的默认值设为 false，有助于避免出现展示过时或误导性信息的情况。考虑以下场景：
 
-- Option A ([gaplessPlayback] = false): The new person's name is coupled with a blank image.
+我们构建了一个 “Person” 组件，用于显示当前加载的人物头像 [Image] 及其姓名。我们可能会在任意时刻请求将新的人物加载到该组件中。假设当前已加载了某个人物，此时组件加载了新的人物。如果新的 [Image] 加载失败会怎样？
 
-- Option B ([gaplessPlayback] = true): The widget displays the avatar of the previous person and the name of the newly loaded person.
+- 方案 A（[gaplessPlayback] = false）：新人物的姓名会与一张空白图像配对显示。
 
-This is why the default value is false. Most of the time, when you change the image provider you're not just changing the image, you're removing the old widget and adding a new one and not expecting them to have any relationship. With [gaplessPlayback] on you might accidentally break this expectation and re-use the old widget.
+- 方案 B（[gaplessPlayback] = true）：组件会显示上一个人物的头像，配上新加载的人物姓名。
+
+这就是默认值为 false 的原因。大多数情况下，当你更换 image provider 时，你不只是在更换图像，而是在移除旧组件、添加新组件，并且不希望它们之间存在任何关联。开启 [gaplessPlayback] 后，你可能会无意中打破这一预期，重用了旧组件。
 
 ### height
-If non-null, require the image to have this height (in logical pixels).
 
-If null, the image will pick a size that best preserves its intrinsic aspect ratio.
+如果非空，要求图像具有该高度（以逻辑像素为单位）。
 
-It is strongly recommended that either both the [width] and the [height] be specified, or that the widget be placed in a context that sets tight layout constraints, so that the image does not change size as it loads. Consider using [fit] to adapt the image's rendering to fit the given width and height if the exact image dimensions are not known in advance.
+如果为 null，图像会选择一个最能保持其固有宽高比的尺寸。
+
+强烈建议同时指定 [width] 和 [height]，或者将该组件置于会设置紧约束布局的上下文中，这样图像在加载过程中就不会改变尺寸。如果无法提前知道确切的图像尺寸，可考虑使用 [fit] 来调整图像渲染方式，以适配给定的宽度和高度。
 
 ### image
-The image to display.
+
+要显示的图像。
 
 ### isAntiAlias
-Whether to paint the image with anti-aliasing.
 
-Anti-aliasing alleviates the sawtooth artifact when the image is rotated.
+是否以抗锯齿方式绘制图像。
+
+抗锯齿可以缓解图像旋转时出现的锯齿伪影。
 
 ### loadingBuilder
-A builder that specifies the widget to display to the user while an image is still loading.
 
-If this is null, and the image is loaded incrementally (e.g. over a network), the user will receive no indication of the progress as the bytes of the image are loaded.
+指定图像仍在加载时向用户展示的组件的构建函数。
 
-For more information on how to interpret the arguments that are passed to this builder, see the documentation on [ImageLoadingBuilder].
+如果该值为 null，且图像是增量加载的（例如通过网络），用户将无法获知图像字节加载的进度提示。
 
-## Performance implications
+有关如何解读传递给该构建函数的参数的更多信息，请参阅 [ImageLoadingBuilder] 的文档。
 
-If a [loadingBuilder] is specified for an image, the [Image] widget is likely to be rebuilt on every [rendering pipeline frame](rendering/RendererBinding/drawFrame.html) until the image has loaded. This is useful for cases such as displaying a loading progress indicator, but for simpler cases such as displaying a placeholder widget that doesn't depend on the loading progress (e.g. static "loading" text), [frameBuilder] will likely work and not incur as much cost.
+## 性能影响
 
-## Chaining with [frameBuilder]
+如果为某张图像指定了 [loadingBuilder]，[Image] 组件很可能会在图像加载完成之前的每个[渲染管线帧](rendering/RendererBinding/drawFrame.html)都重建。这对于显示加载进度指示器这类场景很有用，但对于不依赖加载进度的更简单场景（例如显示一个静态的“正在加载”文字占位组件），使用 [frameBuilder] 通常就已足够，而且开销更小。
 
-If a [frameBuilder] has _also_ been specified for an image, the two builders will be chained together: the `child` argument to this builder will contain the _result_ of the [frameBuilder]. For example, consider the following builders used in conjunction:
+## 与 [frameBuilder] 的串联
+
+如果一张图像还_同时_指定了 [frameBuilder]，两个构建函数会被串联起来：该构建函数的 `child` 参数会包含 [frameBuilder] 的_结果_。例如，考虑以下两个构建函数联合使用的情况：
 
 {@macro flutter.widgets.Image.frameBuilder.chainedBuildersExample}
 
 {@tool dartpad}
-The following sample uses [loadingBuilder] to show a [CircularProgressIndicator] while an image loads over the network.
+以下示例使用 [loadingBuilder]，在图像通过网络加载期间显示一个 [CircularProgressIndicator]。
 
 ** See code in examples/api/lib/widgets/image/image.loading_builder.0.dart **
 {@end-tool}
 
-Run against a real-world image on a slow network, the previous example renders the following loading progress indicator while the image loads before rendering the completed image.
+在真实图像、较慢网络环境下运行时，上述示例会在图像加载期间渲染以下加载进度指示器，加载完成后再渲染完整图像。
 
 {@animation 400 400 https://flutter.github.io/assets-for-api-docs/assets/widgets/loading_progress_image.mp4}
 
 ### matchTextDirection
-Whether to paint the image in the direction of the [TextDirection].
 
-If this is true, then in [TextDirection.ltr] contexts, the image will be drawn with its origin in the top left (the "normal" painting direction for images); and in [TextDirection.rtl] contexts, the image will be drawn with a scaling factor of -1 in the horizontal direction so that the origin is in the top right.
+是否按照 [TextDirection] 的方向绘制图像。
 
-This is occasionally used with images in right-to-left environments, for images that were designed for left-to-right locales. Be careful, when using this, to not flip images with integral shadows, text, or other effects that will look incorrect when flipped.
+如果该值为 true，那么在 [TextDirection.ltr] 上下文中，图像会以左上角为原点绘制（图像“正常”的绘制方向）；而在 [TextDirection.rtl] 上下文中，图像会在水平方向以 -1 的缩放因子绘制，使原点位于右上角。
 
-If this is true, there must be an ambient [Directionality] widget in scope.
+这偶尔用于从左到右语言环境设计的图像，在从右到左的环境中使用的场景。使用此选项时要小心，不要翻转带有固定阴影、文字或其他在翻转后会显得不正确的效果的图像。
+
+如果该值为 true，作用域内必须存在一个环境 [Directionality] 组件。
 
 ### opacity
-If non-null, the value from the [Animation] is multiplied with the opacity of each image pixel before painting onto the canvas.
 
-This is more efficient than using [FadeTransition] to change the opacity of an image, since this avoids creating a new composited layer. Composited layers may double memory usage as the image is painted onto an offscreen render target.
+如果非空，[Animation] 的值会在绘制到画布之前，与每个图像像素的不透明度相乘。
 
-See also:
+相较于使用 [FadeTransition] 改变图像的不透明度，这种方式效率更高，因为它避免了创建新的合成图层。合成图层可能会使内存占用翻倍，因为图像会被绘制到一个离屏渲染目标上。
 
-- [AlwaysStoppedAnimation], which allows you to create an [Animation] from a single opacity value.
+另请参阅：
+
+- [AlwaysStoppedAnimation]，可用于从单个不透明度值创建 [Animation]。
 
 ### repeat
-How to paint any portions of the layout bounds not covered by the image.
+
+如何绘制布局边界内未被图像覆盖的部分。
 
 ### semanticLabel
-A Semantic description of the image.
 
-Used to provide a description of the image to TalkBack on Android, and VoiceOver on iOS.
+图像的语义描述。
+
+用于在 Android 上为 TalkBack、在 iOS 上为 VoiceOver 提供图像描述。
 
 ### width
-If non-null, require the image to have this width (in logical pixels).
 
-If null, the image will pick a size that best preserves its intrinsic aspect ratio.
+如果非空，要求图像具有该宽度（以逻辑像素为单位）。
 
-It is strongly recommended that either both the [width] and the [height] be specified, or that the widget be placed in a context that sets tight layout constraints, so that the image does not change size as it loads. Consider using [fit] to adapt the image's rendering to fit the given width and height if the exact image dimensions are not known in advance.
+如果为 null，图像会选择一个最能保持其固有宽高比的尺寸。
 
+强烈建议同时指定 [width] 和 [height]，或者将该组件置于会设置紧约束布局的上下文中，这样图像在加载过程中就不会改变尺寸。如果无法提前知道确切的图像尺寸，可考虑使用 [fit] 来调整图像渲染方式，以适配给定的宽度和高度。

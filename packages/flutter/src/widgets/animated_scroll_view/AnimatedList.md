@@ -3,24 +3,24 @@ title: AnimatedList
 slug: AnimatedList-class
 ---
 
-A scrolling container that animates items when they are inserted or removed.
+在条目插入或移除时会对其进行动画处理的可滚动容器。
 
-This widget's [AnimatedListState] can be used to dynamically insert or remove items. To refer to the [AnimatedListState] either provide a [GlobalKey] or use the static [of] method from an item's input callback.
+该组件的 [AnimatedListState] 可用于动态插入或移除条目。要获取 [AnimatedListState]，可以提供一个 [GlobalKey]，也可以在条目的输入回调中使用静态方法 [of]。
 
-This widget is similar to one created by [ListView.builder].
+该组件与由 [ListView.builder] 创建的组件类似。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=ZtfItHwFlZ8}
 
 {@tool dartpad}
-This sample application uses an [AnimatedList] to create an effect when items are removed or added to the list.
+本示例应用使用 [AnimatedList]，在向列表中添加或移除条目时呈现动画效果。
 
 ** See code in examples/api/lib/widgets/animated_list/animated_list.0.dart **
 {@end-tool}
 
-By default, [AnimatedList] will automatically pad the limits of the list's scrollable to avoid partial obstructions indicated by [MediaQuery]'s padding. To avoid this behavior, override with a zero [padding] property.
+默认情况下，[AnimatedList] 会自动为列表可滚动区域的边界添加内边距，以避开 [MediaQuery] 内边距所指示的局部遮挡。要避免这种行为，可将 [padding] 属性重写为零。
 
 {@tool snippet}
-The following example demonstrates how to override the default top and bottom padding using [MediaQuery.removePadding].
+以下示例演示如何使用 [MediaQuery.removePadding] 重写默认的顶部与底部内边距。
 
 ```dart
 Widget myWidget(BuildContext context) {
@@ -40,13 +40,14 @@ Widget myWidget(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SliverAnimatedList], a sliver that animates items when they are inserted or removed from a list.
-- [SliverAnimatedGrid], a sliver which animates items when they are inserted or removed from a grid.
-- [AnimatedGrid], a non-sliver scrolling container that animates items when they are inserted or removed in a grid.
+- [SliverAnimatedList]，在列表中插入或移除条目时会对其进行动画处理的 sliver。
+- [SliverAnimatedGrid]，在网格中插入或移除条目时会对其进行动画处理的 sliver。
+- [AnimatedGrid]，一个非 sliver 的可滚动容器，在网格中插入或移除条目时会对其进行动画处理。
 
 ## 构造函数
 
@@ -69,7 +70,7 @@ const AnimatedList({
 })
 ```
 
-Creates a scrolling container that animates items when they are inserted or removed.
+创建一个在条目插入或移除时会对其进行动画处理的可滚动容器。
 
 ### separated
 
@@ -92,22 +93,22 @@ AnimatedList.separated({
 })
 ```
 
-A scrolling container that animates items with separators when they are inserted or removed.
+在条目插入或移除时会对其（含分隔符）进行动画处理的可滚动容器。
 
-This widget's [AnimatedListState] can be used to dynamically insert or remove items. To refer to the [AnimatedListState] either provide a [GlobalKey] or use the static [of] method from an item's input callback.
+该组件的 [AnimatedListState] 可用于动态插入或移除条目。要获取 [AnimatedListState]，可以提供一个 [GlobalKey]，也可以在条目的输入回调中使用静态方法 [of]。
 
-This widget is similar to one created by [ListView.separated].
+该组件与由 [ListView.separated] 创建的组件类似。
 
 {@tool dartpad}
-This sample application uses an [AnimatedList.separated] to create an effect when items are removed or added to the list.
+本示例应用使用 [AnimatedList.separated]，在向列表中添加或移除条目时呈现动画效果。
 
 ** See code in examples/api/lib/widgets/animated_list/animated_list_separated.0.dart **
 {@end-tool}
 
-By default, [AnimatedList.separated] will automatically pad the limits of the list's scrollable to avoid partial obstructions indicated by [MediaQuery]'s padding. To avoid this behavior, override with a zero [padding] property.
+默认情况下，[AnimatedList.separated] 会自动为列表可滚动区域的边界添加内边距，以避开 [MediaQuery] 内边距所指示的局部遮挡。要避免这种行为，可将 [padding] 属性重写为零。
 
 {@tool snippet}
-The following example demonstrates how to override the default top and bottom padding using [MediaQuery.removePadding].
+以下示例演示如何使用 [MediaQuery.removePadding] 重写默认的顶部与底部内边距。
 
 ```dart
 Widget myWidget(BuildContext context) {
@@ -141,14 +142,15 @@ Widget myWidget(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SliverAnimatedList], a sliver that animates items when they are inserted or removed from a list.
-- [SliverAnimatedGrid], a sliver which animates items when they are inserted or removed from a grid.
-- [AnimatedGrid], a non-sliver scrolling container that animates items when they are inserted or removed in a grid.
-- [AnimatedList], which animates items added and removed from a list instead of a grid.
+- [SliverAnimatedList]，在列表中插入或移除条目时会对其进行动画处理的 sliver。
+- [SliverAnimatedGrid]，在网格中插入或移除条目时会对其进行动画处理的 sliver。
+- [AnimatedGrid]，一个非 sliver 的可滚动容器，在网格中插入或移除条目时会对其进行动画处理。
+- [AnimatedList]，对列表（而非网格）中添加和移除的条目进行动画处理。
 
 ## 静态方法
 
@@ -158,19 +160,19 @@ See also:
 AnimatedListState? maybeOf(BuildContext context)
 ```
 
-The [AnimatedListState] from the closest instance of [AnimatedList] that encloses the given context.
+包含给定 context 的、最近的 [AnimatedList] 实例所对应的 [AnimatedListState]。
 
-This method is typically used by [AnimatedList] item widgets that insert or remove items in response to user input.
+该方法通常由 [AnimatedList] 的条目组件用来响应用户输入而插入或移除条目。
 
-If no [AnimatedList] surrounds the context given, then this function will return null.
+如果给定的 context 周围没有 [AnimatedList]，此函数将返回 null。
 
-This method can be expensive (it walks the element tree).
+该方法可能开销较大（它会遍历 element 树）。
 
-This method does not create a dependency, and so will not cause rebuilding when the state changes.
+该方法不会创建依赖关系，因此当 state 发生变化时不会导致重建。
 
-See also:
+另请参阅：
 
-- [of], a similar function that will throw if no [AnimatedList] ancestor is found.
+- [of]，功能类似的函数，但如果找不到 [AnimatedList] 祖先会抛出异常。
 
 ### of
 
@@ -178,17 +180,16 @@ See also:
 AnimatedListState of(BuildContext context)
 ```
 
-The state from the closest instance of this class that encloses the given context.
+包含给定 context 的、该类最近实例的 state。
 
-This method is typically used by [AnimatedList] item widgets that insert or remove items in response to user input.
+该方法通常由 [AnimatedList] 的条目组件用来响应用户输入而插入或移除条目。
 
-If no [AnimatedList] surrounds the context given, then this function will assert in debug mode and throw an exception in release mode.
+如果给定的 context 周围没有 [AnimatedList]，此函数会在调试模式下触发断言，在发布模式下抛出异常。
 
-This method can be expensive (it walks the element tree).
+该方法可能开销较大（它会遍历 element 树）。
 
-This method does not create a dependency, and so will not cause rebuilding when the state changes.
+该方法不会创建依赖关系，因此当 state 发生变化时不会导致重建。
 
-See also:
+另请参阅：
 
-- [maybeOf], a similar function that will return null if no [AnimatedList] ancestor is found.
-
+- [maybeOf]，功能类似的函数，但如果找不到 [AnimatedList] 祖先会返回 null。

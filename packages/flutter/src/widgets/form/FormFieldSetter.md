@@ -7,7 +7,6 @@ slug: FormFieldSetter-typedef
 typedef FormFieldSetter<T> = void Function(T? newValue)
 ```
 
-Signature for being notified when a form field changes value.
+当表单字段的值发生变化时收到通知的函数签名。
 
-Used by [FormField.onSaved].
-
+由 [FormField.onSaved] 使用。

@@ -8,9 +8,8 @@ typedef FormFieldErrorBuilder =
     Widget Function(BuildContext context, String errorText)
 ```
 
-Signature for a callback that builds an error widget.
+用于构建错误提示组件的回调签名。
 
-See also:
+另请参阅：
 
-- [FormField.errorBuilder], which is of this type, and passes the result error given by [TextFormField.validator].
-
+- [FormField.errorBuilder]，属于此类型，会传入 [TextFormField.validator] 给出的错误结果。

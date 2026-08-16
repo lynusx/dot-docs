@@ -3,15 +3,15 @@ title: ClampingScrollPhysics
 slug: ClampingScrollPhysics-class
 ---
 
-Scroll physics for environments that prevent the scroll offset from reaching beyond the bounds of the content.
+适用于阻止滚动偏移超出内容边界的环境的滚动物理效果。
 
-This is the behavior typically seen on Android.
+这是 Android 上典型可见的行为。
 
-See also:
+另请参阅：
 
-- [ScrollConfiguration], which uses this to provide the default scroll behavior on Android.
-- [BouncingScrollPhysics], which is the analogous physics for iOS' bouncing behavior.
-- [GlowingOverscrollIndicator], which is used by [ScrollConfiguration] to provide the glowing effect that is usually found with this clamping effect on Android. When using a [MaterialApp], the [GlowingOverscrollIndicator]'s glow color is specified to use the overall theme's [ColorScheme.secondary] color.
+- [ScrollConfiguration]，用它来提供 Android 上的默认滚动行为。
+- [BouncingScrollPhysics]，是 iOS 回弹行为对应的物理效果。
+- [GlowingOverscrollIndicator]，[ScrollConfiguration] 用它来提供 Android 上这种限制效果通常伴随的辉光效果。使用 [MaterialApp] 时，[GlowingOverscrollIndicator] 的辉光颜色会指定为使用整体主题的 [ColorScheme.secondary] 颜色。
 
 ## 构造函数
 
@@ -21,5 +21,4 @@ See also:
 const ClampingScrollPhysics({ScrollPhysics? parent})
 ```
 
-Creates scroll physics that prevent the scroll offset from exceeding the bounds of the content.
-
+创建阻止滚动偏移超出内容边界的滚动物理效果。

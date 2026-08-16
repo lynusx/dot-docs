@@ -3,11 +3,11 @@ title: SelectionRegistrarScope
 slug: SelectionRegistrarScope-class
 ---
 
-An inherited widget to host a [SelectionRegistrar] for the subtree.
+一个用于为子树承载 [SelectionRegistrar] 的 inherited widget。
 
-Use [SelectionContainer.maybeOf] to get the SelectionRegistrar from a context.
+使用 [SelectionContainer.maybeOf] 可以从某个上下文中获取该 SelectionRegistrar。
 
-This widget is automatically created as part of [SelectionContainer] and is generally not used directly, except for disabling selection for a part of subtree. In that case, one can wrap the subtree with [SelectionContainer.disabled].
+该组件是作为 [SelectionContainer] 的一部分自动创建的，一般不会被直接使用，除非是为了给子树的某一部分禁用选择功能。在这种情况下，可以用 [SelectionContainer.disabled] 包裹该子树。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ const SelectionRegistrarScope({
 })
 ```
 
-Creates a selection registrar scope that host the [registrar].
+创建一个承载 [registrar] 的选择注册器作用域。
 
 ### _disabled
 
@@ -29,10 +29,10 @@ Creates a selection registrar scope that host the [registrar].
 const SelectionRegistrarScope._disabled({required Widget child})
 ```
 
-Creates a selection registrar scope that disables selection for the subtree.
+创建一个为子树禁用选择功能的选择注册器作用域。
 
 ## 实例属性
 
 ### registrar
-The [SelectionRegistrar] hosted by this widget.
 
+该组件承载的 [SelectionRegistrar]。

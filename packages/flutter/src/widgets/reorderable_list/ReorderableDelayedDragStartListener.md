@@ -3,14 +3,14 @@ title: ReorderableDelayedDragStartListener
 slug: ReorderableDelayedDragStartListener-class
 ---
 
-A wrapper widget that will recognize the start of a drag operation by looking for a long press event. Once it is recognized, it will start a drag operation on the wrapped item in the reorderable list.
+一个包装组件，通过检测长按事件来识别拖拽操作的开始。一旦识别成功，就会在可重新排序列表中对被包装的条目启动拖拽操作。
 
-See also:
+另请参阅：
 
-- [ReorderableDragStartListener], a similar wrapper that will recognize the start of the drag immediately after a pointer down event.
-- [ReorderableList], a widget list that allows the user to reorder its items.
-- [SliverReorderableList], a sliver list that allows the user to reorder its items.
-- [ReorderableListView], a Material Design list that allows the user to reorder its items.
+- [ReorderableDragStartListener]：与本组件类似的包装组件，会在指针按下事件之后立即识别拖拽的开始。
+- [ReorderableList]：允许用户重新排序其条目的组件列表。
+- [SliverReorderableList]：允许用户重新排序其条目的 sliver 列表。
+- [ReorderableListView]：允许用户重新排序其条目的 Material Design 列表。
 
 ## 构造函数
 
@@ -25,7 +25,6 @@ const ReorderableDelayedDragStartListener({
 })
 ```
 
-Creates a listener for an drag following a long press event over the given child widget.
+为给定的子组件创建一个监听器，在长按事件之后识别拖拽操作。
 
-This is most commonly used to wrap an entire list item in a reorderable list.
-
+最常见的用法是用它包装可重新排序列表中的整个列表项。

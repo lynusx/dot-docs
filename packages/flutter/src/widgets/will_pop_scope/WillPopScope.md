@@ -3,12 +3,12 @@ title: WillPopScope
 slug: WillPopScope-class
 ---
 
-Registers a callback to veto attempts by the user to dismiss the enclosing [ModalRoute].
+注册一个回调，用于否决用户关闭外层 [ModalRoute] 的尝试。
 
-See also:
+另请参阅：
 
-- [ModalRoute.addScopedWillPopCallback] and [ModalRoute.removeScopedWillPopCallback], which this widget uses to register and unregister [onWillPop].
-- [Form], which provides an `onWillPop` callback that enables the form to veto a `pop` initiated by the app's back button.
+- [ModalRoute.addScopedWillPopCallback] 和 [ModalRoute.removeScopedWillPopCallback]：该组件使用它们来注册和注销 [onWillPop]。
+- [Form]：提供了一个 `onWillPop` 回调，使表单能够否决由应用返回按钮发起的 `pop` 操作。
 
 ## 构造函数
 
@@ -22,17 +22,18 @@ const WillPopScope({
 })
 ```
 
-Creates a widget that registers a callback to veto attempts by the user to dismiss the enclosing [ModalRoute].
+创建一个组件，用于注册一个回调，以否决用户关闭外层 [ModalRoute] 的尝试。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于该组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### onWillPop
-Called to veto attempts by the user to dismiss the enclosing [ModalRoute].
 
-If the callback returns a Future that resolves to false, the enclosing route will not be popped.
+被调用以否决用户关闭外层 [ModalRoute] 的尝试。
 
+如果该回调返回的 Future 解析为 false，则外层路由将不会被弹出（pop）。

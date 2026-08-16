@@ -3,21 +3,21 @@ title: FocusScopeNode
 slug: FocusScopeNode-class
 ---
 
-A subclass of [FocusNode] that acts as a scope for its descendants, maintaining information about which descendant is currently or was last focused.
+[FocusNode] 的一个子类，作为其后代的作用域，维护关于哪个后代当前或最近获得过焦点的信息。
 
-_Please see the [FocusScope] and [Focus] widgets, which are utility widgets that manage their own [FocusScopeNode]s and [FocusNode]s, respectively. If they aren't appropriate, [FocusScopeNode]s can be managed directly._
+_请参阅 [FocusScope] 和 [Focus] 组件，它们分别是管理各自 [FocusScopeNode] 和 [FocusNode] 的实用组件。如果它们不适用，可以直接管理 [FocusScopeNode]。_
 
-[FocusScopeNode] organizes [FocusNode]s into _scopes_. Scopes form sub-trees of nodes that can be traversed as a group. Within a scope, the most recent nodes to have focus are remembered, and if a node is focused and then removed, the original node receives focus again.
+[FocusScopeNode] 把 [FocusNode] 组织为若干*作用域*。作用域构成可作为一个整体进行遍历的节点子树。在一个作用域内，系统会记住最近获得过焦点的节点；如果某个节点获得焦点后又被移除，原来的节点会再次获得焦点。
 
-From a [FocusScopeNode], calling [setFirstFocus], sets the given focus scope as the [focusedChild] of this node, adopting if it isn't already part of the focus tree.
+对某个 [FocusScopeNode] 调用 [setFirstFocus]，会把给定的焦点作用域设置为此节点的 [focusedChild]；如果它尚不属于焦点树的一部分，则会被纳入。
 
 {@macro flutter.widgets.FocusNode.lifecycle}
 {@macro flutter.widgets.FocusNode.keyEvents}
 
-See also:
+另请参阅：
 
-- [Focus], a widget that manages a [FocusNode] and provides access to focus information and actions to its descendant widgets.
-- [FocusManager], a singleton that manages the primary focus and distributes key events to focused nodes.
+- [Focus]：一个管理 [FocusNode] 并为其后代组件提供焦点信息和相关操作访问权限的组件。
+- [FocusManager]：一个管理主焦点、并把按键事件分发给已获得焦点节点的单例。
 
 ## 构造函数
 
@@ -37,51 +37,57 @@ FocusScopeNode({
 })
 ```
 
-Creates a [FocusScopeNode].
+创建一个 [FocusScopeNode]。
 
-All parameters are optional.
+所有参数都是可选的。
 
 ## 实例属性
 
 ### directionalTraversalEdgeBehavior
-Controls the directional transfer of focus when the focus is on the first or last item.
 
-Changing this field value has no immediate effect on the UI. Instead, next time focus traversal takes place [FocusTraversalPolicy] will read this value and apply the new behavior.
+控制当焦点处于第一项或最后一项时，方向性焦点转移的行为。
+
+改变此字段的值不会立即影响界面。相反，下一次进行焦点遍历时，[FocusTraversalPolicy] 会读取此值并应用新的行为。
 
 ### focusedChild
-no setter
-Returns the child of this node that should receive focus if this scope node receives focus.
 
-If [hasFocus] is true, then this points to the child of this node that is currently focused.
+无设置方法
+返回此节点的子节点中，如果此作用域节点获得焦点，应该由哪个子节点接收焦点。
 
-Returns null if there is no currently focused child.
+如果 [hasFocus] 为 true，则此属性指向此节点当前获得焦点的那个子节点。
+
+如果当前没有获得焦点的子节点，返回 null。
 
 ### isFirstFocus
-no setter
-Returns true if this scope is the focused child of its parent scope.
+
+无设置方法
+如果此作用域是其父作用域已获焦的子节点，返回 true。
 
 ### traversalChildren
-override
-no setter
-An iterator over the children that are allowed to be traversed by the [FocusTraversalPolicy].
 
-Will return an empty iterable if this scope node is not focusable, or if [descendantsAreFocusable] is false.
+重写
+无设置方法
+遍历允许被 [FocusTraversalPolicy] 遍历到的子节点的一个迭代器。
 
-See also:
+如果此作用域节点不可获得焦点，或者 [descendantsAreFocusable] 为 false，则返回一个空的可迭代对象。
 
-- [traversalDescendants], which traverses all of the node's descendants, not just the immediate children.
+另请参阅：
+
+- [traversalDescendants]：遍历该节点的所有后代，而不仅仅是直接子节点。
 
 ### traversalDescendants
-override
-no setter
-Returns all descendants which do not have the [skipTraversal] and do have the [canRequestFocus] flag set.
 
-Will return an empty iterable if this scope node is not focusable, or if [descendantsAreFocusable] is false.
+重写
+无设置方法
+返回所有未设置 [skipTraversal] 标志、且设置了 [canRequestFocus] 标志的后代。
+
+如果此作用域节点不可获得焦点，或者 [descendantsAreFocusable] 为 false，则返回一个空的可迭代对象。
 
 ### traversalEdgeBehavior
-Controls the transfer of focus beyond the first and the last items of a [FocusScopeNode].
 
-Changing this field value has no immediate effect on the UI. Instead, next time focus traversal takes place [FocusTraversalPolicy] will read this value and apply the new behavior.
+控制超出某个 [FocusScopeNode] 的第一项和最后一项时的焦点转移行为。
+
+改变此字段的值不会立即影响界面。相反，下一次进行焦点遍历时，[FocusTraversalPolicy] 会读取此值并应用新的行为。
 
 ## 实例方法
 
@@ -91,13 +97,13 @@ Changing this field value has no immediate effect on the UI. Instead, next time 
 void autofocus(FocusNode node)
 ```
 
-If this scope lacks a focus, request that the given node become the focus.
+如果此作用域尚无焦点，请求给定的节点成为焦点。
 
-If the given node is not yet part of the focus tree, then add it as a child of this node.
+如果给定的节点尚不属于焦点树的一部分，则把它添加为此节点的子节点。
 
-Useful for widgets that wish to grab the focus if no other widget already has the focus.
+这对于希望在没有其他组件已获得焦点时抢占焦点的组件很有用。
 
-The node is notified that it has received the primary focus in a microtask, so notification may lag the request by up to one frame.
+该节点会在一个微任务中收到已获得主焦点的通知，因此通知可能比请求延迟最多一帧。
 
 ### requestScopeFocus
 
@@ -105,9 +111,9 @@ The node is notified that it has received the primary focus in a microtask, so n
 void requestScopeFocus()
 ```
 
-Requests that the scope itself receive focus, without trying to find a descendant that should receive focus.
+请求让此作用域本身获得焦点，而不尝试查找应该获得焦点的某个后代。
 
-This is used only if you want to park the focus on a scope itself.
+仅在希望把焦点停留在作用域本身时使用。
 
 ### setFirstFocus
 
@@ -115,7 +121,6 @@ This is used only if you want to park the focus on a scope itself.
 void setFirstFocus(FocusScopeNode scope)
 ```
 
-Make the given [scope] the active child scope for this scope.
+使给定的 [scope] 成为此作用域的活动子作用域。
 
-If the given [scope] is not yet a part of the focus tree, then add it to the tree as a child of this scope. If it is already part of the focus tree, the given scope must be a descendant of this scope.
-
+如果给定的 [scope] 尚不属于焦点树的一部分，则将其作为此作用域的子节点添加到树中。如果它已经属于焦点树的一部分，则给定的作用域必须是此作用域的后代。

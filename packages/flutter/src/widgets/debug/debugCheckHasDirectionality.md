@@ -12,29 +12,28 @@ bool debugCheckHasDirectionality(
 })
 ```
 
-Asserts that the given context has a [Directionality] ancestor.
+断言给定的 context 拥有 [Directionality] 祖先。
 
-Used by various widgets to make sure that they are only used in an appropriate context.
+由多种组件使用，以确保它们只在合适的上下文中被使用。
 
-To invoke this function, use the following pattern, typically in the relevant Widget's build method:
+要调用此函数，请使用以下模式，通常放在相关 Widget 的 build 方法中：
 
 ```dart
 assert(debugCheckHasDirectionality(context));
 ```
 
-To improve the error messages you can add some extra color using the named arguments.
+为了改善错误消息，可以通过命名参数补充一些细节。
 
-- why: explain why the direction is needed, for example "to resolve the 'alignment' argument". Should be an adverb phrase describing why.
-- hint: explain why this might be happening, for example "The default value of the 'alignment' argument of the $runtimeType widget is an AlignmentDirectional value.". Should be a fully punctuated sentence.
-- alternative: provide additional advice specific to the situation, especially an alternative to providing a Directionality ancestor. For example, "Alternatively, consider specifying the 'textDirection' argument.". Should be a fully punctuated sentence.
+- why：解释为何需要方向信息，例如 "to resolve the 'alignment' argument"（用于解析 'alignment' 参数）。应为描述原因的副词短语。
+- hint：解释这种情况可能因何发生，例如 "The default value of the 'alignment' argument of the $runtimeType widget is an AlignmentDirectional value."（$runtimeType 组件的 'alignment' 参数默认值是一个 AlignmentDirectional 值）。应为标点完整的句子。
+- alternative：针对具体情况提供额外建议，尤其是提供 Directionality 祖先之外的替代方案。例如 "Alternatively, consider specifying the 'textDirection' argument."（或者，可以考虑指定 'textDirection' 参数）。应为标点完整的句子。
 
-Each one can be null, in which case it is skipped (this is the default). If they are non-null, they are included in the order above, interspersed with the more generic advice regarding [Directionality].
+三者均可为 null，此时会被跳过（这是默认行为）。若非空，则会按上述顺序被纳入，并与关于 [Directionality] 的通用建议穿插在一起。
 
-Always place this before any early returns, so that the invariant is checked in all cases. This prevents bugs from hiding until a particular codepath is hit.
+请始终把它放在任何提前返回之前，以确保在所有情况下都会检查该不变量。这可以避免 bug 隐藏起来，直到某条特定代码路径被触发才暴露出来。
 
-Does nothing if asserts are disabled. Always returns true.
+若断言被禁用，则此函数什么都不做，始终返回 true。
 
-See also:
+另请参阅：
 
-- [debugCheckHasDirectionality], which is a similar, but more general painting-library level function.
-
+- [debugCheckHasDirectionality]，一个类似但更通用的绘图库层面的函数。

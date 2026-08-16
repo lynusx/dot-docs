@@ -3,20 +3,20 @@ title: FittedBox
 slug: FittedBox-class
 ---
 
-Scales and positions its child within itself according to [fit].
+根据 [fit] 在自身范围内缩放并定位其子组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=T4Uehk3_wlY}
 
 {@tool dartpad}
-In this example, the [Placeholder] is stretched to fill the entire [Container]. Try changing the fit types to see the effect on the layout of the [Placeholder].
+在这个示例中，[Placeholder] 被拉伸以填满整个 [Container]。尝试改变 fit 类型，看看它对 [Placeholder] 布局的影响。
 
 ** See code in examples/api/lib/widgets/basic/fitted_box.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Transform], which applies an arbitrary transform to its child widget at paint time.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Transform]，它会在绘制时为其子组件应用任意的变换。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -32,27 +32,29 @@ const FittedBox({
 })
 ```
 
-Creates a widget that scales and positions its child within itself according to [fit].
+创建一个根据 [fit] 在自身范围内缩放并定位其子组件的组件。
 
 ## 实例属性
 
 ### alignment
-How to align the child within its parent's bounds.
 
-An alignment of (-1.0, -1.0) aligns the child to the top-left corner of its parent's bounds. An alignment of (1.0, 0.0) aligns the child to the middle of the right edge of its parent's bounds.
+如何在父组件的边界内对齐子组件。
 
-Defaults to [Alignment.center].
+对齐值为 (-1.0, -1.0) 时，子组件对齐到父组件边界的左上角。对齐值为 (1.0, 0.0) 时，子组件对齐到父组件边界右边缘的中点。
 
-See also:
+默认为 [Alignment.center]。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个包含便捷常量、通常用于指定 [AlignmentGeometry] 的类。
+- [AlignmentDirectional]，类似于 [Alignment]，用于指定相对于文本方向的对齐方式。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### fit
-How to inscribe the child into the space allocated during layout.
 
+如何将子组件内接到布局期间分配的空间中。

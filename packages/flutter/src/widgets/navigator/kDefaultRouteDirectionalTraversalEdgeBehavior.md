@@ -3,7 +3,6 @@ title: kDefaultRouteDirectionalTraversalEdgeBehavior
 slug: kDefaultRouteDirectionalTraversalEdgeBehavior-variable
 ---
 
-The default value of [Navigator.routeDirectionalTraversalEdgeBehavior].
+[Navigator.routeDirectionalTraversalEdgeBehavior] 的默认值。
 
 {@macro flutter.widgets.navigator.routeTraversalEdgeBehavior}
-

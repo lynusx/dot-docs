@@ -3,13 +3,13 @@ title: BlockSemantics
 slug: BlockSemantics-class
 ---
 
-A widget that drops the semantics of all widget that were painted before it in the same semantic container.
+一个丢弃同一语义容器中、在其之前绘制的所有组件语义的组件。
 
-This is useful to hide widgets from accessibility tools that are painted behind a certain widget, e.g. an alert should usually disallow interaction with any widget located "behind" the alert (even when they are still partially visible). Similarly, an open [Drawer] blocks interactions with any widget outside the drawer.
+这对于向无障碍工具隐藏绘制在某个组件后面的组件很有用，例如一个提示框（alert）通常应禁止与位于其"后面"的任何组件交互（即使它们仍然部分可见）。类似地，打开的 [Drawer] 会阻止与抽屉外的任何组件交互。
 
-See also:
+另请参阅：
 
-- [ExcludeSemantics] which drops all semantics of its descendants.
+- [ExcludeSemantics]，它会丢弃其所有后代的全部语义。
 
 ## 构造函数
 
@@ -19,10 +19,10 @@ See also:
 const BlockSemantics({Key? key, bool blocking = true, Widget? child})
 ```
 
-Creates a widget that excludes the semantics of all widgets painted before it in the same semantic container.
+创建一个排除同一语义容器中、在其之前绘制的所有组件语义的组件。
 
 ## 实例属性
 
 ### blocking
-Whether this widget is blocking semantics of all widget that were painted before it in the same semantic container.
 
+该组件是否阻挡了同一语义容器中、在其之前绘制的所有组件的语义。

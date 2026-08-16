@@ -3,9 +3,9 @@ title: TextMagnifierConfiguration
 slug: TextMagnifierConfiguration-class
 ---
 
-A configuration object for a magnifier (e.g. in a text field).
+放大镜（例如文本框中的放大镜）的配置对象。
 
-In general, most features of the magnifier can be configured by controlling the widgets built by the [magnifierBuilder].
+一般来说，放大镜的大多数特性都可以通过控制 [magnifierBuilder] 所构建的组件来配置。
 
 ## 构造函数
 
@@ -18,23 +18,25 @@ const TextMagnifierConfiguration({
 })
 ```
 
-Constructs a [TextMagnifierConfiguration] from parts.
+根据传入的各部分构造一个 [TextMagnifierConfiguration]。
 
-If [magnifierBuilder] is null, a default [MagnifierBuilder] will be used that does not build a magnifier.
+如果 [magnifierBuilder] 为 null，将使用一个不构建任何放大镜的默认 [MagnifierBuilder]。
 
 ## 静态属性
 
 ### disabled
-A constant for a [TextMagnifierConfiguration] that is disabled, meaning it never builds anything, regardless of platform.
+
+表示已禁用的 [TextMagnifierConfiguration] 常量，即无论在哪个平台上都不会构建任何内容。
 
 ## 实例属性
 
 ### magnifierBuilder
-no setter
-The builder callback that creates the widget that renders the magnifier.
+
+无 setter
+用于创建渲染放大镜的组件的 builder 回调。
 
 ### shouldDisplayHandlesInMagnifier
-Whether a magnifier should show the text editing handles or not.
 
-This flag is used by [SelectionOverlay.showMagnifier] to control the order of layers in the rendering; specifically, whether to place the layer containing the handles above or below the layer containing the magnifier in the [Overlay].
+放大镜是否应显示文本编辑手柄。
 
+该标志由 [SelectionOverlay.showMagnifier] 用来控制渲染时的图层顺序，具体来说，是控制在 [Overlay] 中，包含手柄的图层应放置在包含放大镜的图层之上还是之下。

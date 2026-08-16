@@ -7,7 +7,6 @@ slug: DragTargetWillAccept-typedef
 typedef DragTargetWillAccept<T> = bool Function(T? data)
 ```
 
-Signature for determining whether the given data will be accepted by a [DragTarget].
+用于判断给定数据是否会被某个 [DragTarget] 接受的回调签名。
 
-Used by [DragTarget.onWillAccept].
-
+由 [DragTarget.onWillAccept] 使用。

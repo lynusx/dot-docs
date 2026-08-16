@@ -8,5 +8,4 @@ typedef GestureRecognizerFactoryConstructor<T extends GestureRecognizer> =
     T Function()
 ```
 
-Signature for closures that implement [GestureRecognizerFactory.constructor].
-
+用于实现 [GestureRecognizerFactory.constructor] 的闭包签名。

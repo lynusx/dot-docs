@@ -3,9 +3,9 @@ title: LeafRenderObjectWidget
 slug: LeafRenderObjectWidget-class
 ---
 
-A superclass for [RenderObjectWidget]s that configure [RenderObject] subclasses that have no children.
+为没有子元素的 [RenderObject] 子类进行配置的 [RenderObjectWidget] 的超类。
 
-Subclasses must implement [createRenderObject] and [updateRenderObject].
+子类必须实现 [createRenderObject] 和 [updateRenderObject]。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ Subclasses must implement [createRenderObject] and [updateRenderObject].
 const LeafRenderObjectWidget({Key? key})
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
-
+抽象的 const 构造函数。这个构造函数使子类能够提供 const 构造函数，以便在 const 表达式中使用。

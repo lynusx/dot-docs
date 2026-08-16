@@ -3,21 +3,21 @@ title: DecoratedBoxTransition
 slug: DecoratedBoxTransition-class
 ---
 
-Animated version of a [DecoratedBox] that animates the different properties of its [Decoration].
+[DecoratedBox] 的动画版本，用于对其 [Decoration] 的各项属性做动画。
 
-Here's an illustration of the [DecoratedBoxTransition] widget, with it's [decoration] animated by a [CurvedAnimation] set to [Curves.decelerate]:
+下图展示了 [DecoratedBoxTransition] 组件的效果，其 [decoration] 由设置为 [Curves.decelerate] 的 [CurvedAnimation] 驱动：
 {@animation 300 378 https://flutter.github.io/assets-for-api-docs/assets/widgets/decorated_box_transition.mp4}
 
 {@tool dartpad}
-The following code implements the [DecoratedBoxTransition] as seen in the video above:
+以下代码实现了上面视频中展示的 [DecoratedBoxTransition]：
 
 ** See code in examples/api/lib/widgets/transitions/decorated_box_transition.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [DecoratedBox], which also draws a [Decoration] but is not animated.
-- [AnimatedContainer], a more full-featured container that also animates on decoration using an internal animation.
+- [DecoratedBox]：同样绘制 [Decoration]，但不带动画。
+- [AnimatedContainer]：功能更完整的容器，同样能借助内部动画对装饰效果做动画。
 
 ## 构造函数
 
@@ -32,24 +32,26 @@ const DecoratedBoxTransition({
 })
 ```
 
-Creates an animated [DecoratedBox] whose [Decoration] animation updates the widget.
+创建一个动画版的 [DecoratedBox]，其 [Decoration] 动画会更新该组件。
 
-See also:
+另请参阅：
 
 - [DecoratedBox.new]
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+该组件在组件树中的下级组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### decoration
-Animation of the decoration to paint.
 
-Can be created using a [DecorationTween] interpolating typically between two [BoxDecoration].
+用于绘制装饰效果的动画。
+
+可以使用 [DecorationTween] 创建，通常在两个 [BoxDecoration] 之间做插值。
 
 ### position
-Whether to paint the box decoration behind or in front of the child.
 
+决定盒子装饰绘制在子组件之后还是之前。

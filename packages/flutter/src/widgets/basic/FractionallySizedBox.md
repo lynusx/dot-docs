@@ -3,21 +3,21 @@ title: FractionallySizedBox
 slug: FractionallySizedBox-class
 ---
 
-A widget that sizes its child to a fraction of the total available space. For more details about the layout algorithm, see [RenderFractionallySizedOverflowBox].
+一个将子组件调整为总可用空间某一比例的组件。关于布局算法的更多细节，请参阅 [RenderFractionallySizedOverflowBox]。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=PEsY654EGZ0}
 
 {@tool dartpad}
-This sample shows a [FractionallySizedBox] whose one child is 50% of the box's size per the width and height factor parameters, and centered within that box by the alignment parameter.
+本示例展示了一个 [FractionallySizedBox]，其唯一的子组件根据 width 和 height 因子参数占该盒子大小的 50%，并通过 alignment 参数在该盒子内居中。
 
 ** See code in examples/api/lib/widgets/basic/fractionally_sized_box.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Align], which sizes itself based on its child's size and positions the child according to an [Alignment] value.
-- [OverflowBox], a widget that imposes different constraints on its child than it gets from its parent, possibly allowing the child to overflow the parent.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Align]，它根据子组件的大小调整自身大小，并根据 [Alignment] 值定位子组件。
+- [OverflowBox]，一个为其子组件施加与父组件不同的约束、从而可能允许子组件溢出父组件的组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -33,41 +33,43 @@ const FractionallySizedBox({
 })
 ```
 
-Creates a widget that sizes its child to a fraction of the total available space.
+创建一个将子组件调整为总可用空间某一比例的组件。
 
-If non-null, the [widthFactor] and [heightFactor] arguments must be non-negative.
+如果 [widthFactor] 和 [heightFactor] 参数非 null，则必须为非负数。
 
 ## 实例属性
 
 ### alignment
+
 {@template flutter.widgets.basic.fractionallySizedBox.alignment}
-How to align the child.
+如何对齐子组件。
 
-The x and y values of the alignment control the horizontal and vertical alignment, respectively. An x value of -1.0 means that the left edge of the child is aligned with the left edge of the parent whereas an x value of 1.0 means that the right edge of the child is aligned with the right edge of the parent. Other values interpolate (and extrapolate) linearly. For example, a value of 0.0 means that the center of the child is aligned with the center of the parent.
+alignment 的 x 和 y 值分别控制水平和垂直方向的对齐方式。x 值为 -1.0 表示子组件的左边缘与父组件的左边缘对齐，而 x 值为 1.0 表示子组件的右边缘与父组件的右边缘对齐。其他值按线性方式进行插值（和外插）。例如，值为 0.0 表示子组件的中心与父组件的中心对齐。
 
-Defaults to [Alignment.center].
+默认为 [Alignment.center]。
 
-See also:
+另请参阅：
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
-{@endtemplate}
+- [Alignment]，一个包含便捷常量、通常用于指定 [AlignmentGeometry] 的类。
+- [AlignmentDirectional]，类似于 [Alignment]，用于指定相对于文本方向的对齐方式。
+  {@endtemplate}
 
 ### heightFactor
+
 {@template flutter.widgets.basic.fractionallySizedBox.heightFactor}
-If non-null, the fraction of the incoming height given to the child.
+如果非 null，表示分配给子组件的传入高度所占的比例。
 
-If non-null, the child is given a tight height constraint that is the max incoming height constraint multiplied by this factor.
+如果非 null，子组件会被赋予一个紧约束的高度，其值为传入的最大高度约束乘以该因子。
 
-If null, the incoming height constraints are passed to the child unmodified.
+如果为 null，传入的高度约束会原样传递给子组件。
 {@endtemplate}
 
 ### widthFactor
+
 {@template flutter.widgets.basic.fractionallySizedBox.widthFactor}
-If non-null, the fraction of the incoming width given to the child.
+如果非 null，表示分配给子组件的传入宽度所占的比例。
 
-If non-null, the child is given a tight width constraint that is the max incoming width constraint multiplied by this factor.
+如果非 null，子组件会被赋予一个紧约束的宽度，其值为传入的最大宽度约束乘以该因子。
 
-If null, the incoming width constraints are passed to the child unmodified.
+如果为 null，传入的宽度约束会原样传递给子组件。
 {@endtemplate}
-

@@ -3,19 +3,22 @@ title: ScrollbarOrientation
 slug: ScrollbarOrientation-enum
 ---
 
-An orientation along either the horizontal or vertical [Axis].
+沿水平或垂直 [Axis] 的方向。
 
 ## 枚举值
 
 ### left
-Place towards the left of the screen.
+
+放置在屏幕左侧。
 
 ### right
-Place towards the right of the screen.
+
+放置在屏幕右侧。
 
 ### top
-Place on top of the screen.
+
+放置在屏幕顶部。
 
 ### bottom
-Place on the bottom of the screen.
 
+放置在屏幕底部。

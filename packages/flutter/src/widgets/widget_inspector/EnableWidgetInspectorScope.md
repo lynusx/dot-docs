@@ -3,14 +3,14 @@ title: EnableWidgetInspectorScope
 slug: EnableWidgetInspectorScope-class
 ---
 
-Enables the Flutter DevTools Widget Inspector for a [Widget] subtree.
+为某个 [Widget] 子树启用 Flutter DevTools 组件检查器。
 
-The widget inspector is enabled by default, so this widget is only useful if it is a descendant of [DisableWidgetInspectorScope] in the widget tree.
+组件检查器默认是启用的，因此只有当该组件在组件树中是 [DisableWidgetInspectorScope] 的后代时，这个组件才有意义。
 
-See also:
+另请参阅：
 
-- [DisableWidgetInspectorScope], the widget used to disable the inspector for a widget subtree.
-- [WidgetInspector], the widget used to provide inspector support for a widget subtree.
+- [DisableWidgetInspectorScope]：用于为某个组件子树禁用检查器的组件。
+- [WidgetInspector]：用于为某个组件子树提供检查器支持的组件。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ See also:
 const EnableWidgetInspectorScope({Key? key, required Widget child})
 ```
 
-Enables the Flutter DevTools Widget Inspector for the [Widget] subtree rooted at [child].
-
+为以 [child] 为根的 [Widget] 子树启用 Flutter DevTools 组件检查器。

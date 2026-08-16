@@ -8,9 +8,8 @@ typedef RawMenuAnchorOverlayBuilder =
     Widget Function(BuildContext context, RawMenuOverlayInfo info)
 ```
 
-Signature for the builder function used by [RawMenuAnchor.overlayBuilder] to build a menu's overlay.
+[RawMenuAnchor.overlayBuilder] 所使用的构建器函数签名，用于构建菜单的浮层。
 
-The `context` is the context that the overlay is being built in.
+`context` 是构建该浮层所在的构建上下文。
 
-The `info` describes the anchor's [Rect], the [Size] of the overlay, the [TapRegion.groupId] used by members of the menu system, and the `position` argument passed to [MenuController.open].
-
+`info` 描述了锚点的 [Rect]、浮层的 [Size]、菜单系统各成员所使用的 [TapRegion.groupId]，以及传给 [MenuController.open] 的 `position` 参数。

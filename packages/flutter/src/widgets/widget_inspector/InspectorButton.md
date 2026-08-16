@@ -3,9 +3,9 @@ title: InspectorButton
 slug: InspectorButton-class
 ---
 
-An abstract base class for creating Material or Cupertino-styled inspector buttons.
+用于创建 Material 或 Cupertino 风格检查器按钮的抽象基类。
 
-Subclasses are responsible for implementing the design-specific rendering logic in the [build] method and providing design-specific colors via [foregroundColor] and [backgroundColor].
+子类需负责在 [build] 方法中实现特定设计风格的渲染逻辑，并通过 [foregroundColor] 和 [backgroundColor] 提供特定设计风格的颜色。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ const InspectorButton({
 })
 ```
 
-Creates an inspector button.
+创建一个检查器按钮。
 
-This is the base constructor used by named constructors.
+这是各命名构造函数所使用的基础构造函数。
 
 ### filled
 
@@ -39,9 +39,9 @@ const InspectorButton.filled({
 })
 ```
 
-Creates an inspector button with the [InspectorButtonVariant.filled] style.
+创建一个采用 [InspectorButtonVariant.filled] 样式的检查器按钮。
 
-This button typically has a solid background color and a contrasting icon.
+该按钮通常具有纯色背景和一个形成对比的图标。
 
 ### iconOnly
 
@@ -54,9 +54,9 @@ const InspectorButton.iconOnly({
 })
 ```
 
-Creates an inspector button with the [InspectorButtonVariant.iconOnly] style.
+创建一个采用 [InspectorButtonVariant.iconOnly] 样式的检查器按钮。
 
-This button typically displays only an icon with a transparent background.
+该按钮通常只显示一个图标，并带有透明背景。
 
 ### toggle
 
@@ -70,47 +70,56 @@ const InspectorButton.toggle({
 })
 ```
 
-Creates an inspector button with the [InspectorButtonVariant.toggle] style.
+创建一个采用 [InspectorButtonVariant.toggle] 样式的检查器按钮。
 
-This button can be in an "on" or "off" state, visually indicated. The [toggledOn] parameter defaults to `true`.
+该按钮可以处于“开”或“关”状态，并以视觉方式呈现。[toggledOn] 参数默认为 `true`。
 
 ## 静态属性
 
 ### buttonIconSize
-The standard size for the icon when it's not the only element (e.g., in filled or toggle buttons).
 
-For [InspectorButtonVariant.iconOnly], the icon typically takes up the full [buttonSize].
+当图标不是唯一元素时（例如在 filled 或 toggle 按钮中）图标的标准大小。
+
+对于 [InspectorButtonVariant.iconOnly]，图标通常会占满整个 [buttonSize]。
 
 ### buttonSize
-The standard height and width for the button.
+
+按钮的标准高度和宽度。
 
 ## 实例属性
 
 ### buttonKey
-An optional key to identify the button widget.
+
+用于标识该按钮组件的可选 key。
 
 ### icon
-The icon to display within the button.
+
+按钮内要显示的图标。
 
 ### iconSizeForVariant
-no setter
-Gets the appropriate icon size based on the button's [variant].
 
-Returns [buttonSize] if the variant is [InspectorButtonVariant.iconOnly], otherwise returns [buttonIconSize].
+无 setter
+根据按钮的 [variant] 获取适当的图标大小。
+
+如果 variant 是 [InspectorButtonVariant.iconOnly]，则返回 [buttonSize]，否则返回 [buttonIconSize]。
 
 ### onPressed
-The callback that is called when the button is tapped.
+
+点击该按钮时调用的回调。
 
 ### semanticsLabel
-The semantic label for the button, used for accessibility.
+
+该按钮的语义标签，用于无障碍访问。
 
 ### toggledOn
-For [InspectorButtonVariant.toggle] buttons, this determines if the button is currently in the "on" (true) or "off" (false) state.
+
+对于 [InspectorButtonVariant.toggle] 按钮，该属性决定按钮当前处于“开”（true）还是“关”（false）状态。
 
 ### variant
-The visual and behavioral variant of the button.
 
-See [InspectorButtonVariant] for available styles.
+该按钮在视觉和行为上的变体。
+
+可用样式请参阅 [InspectorButtonVariant]。
 
 ## 实例方法
 
@@ -120,7 +129,7 @@ See [InspectorButtonVariant] for available styles.
 Color backgroundColor(BuildContext context)
 ```
 
-Provides the appropriate background color for the button.
+为该按钮提供适当的背景颜色。
 
 ### foregroundColor
 
@@ -128,5 +137,4 @@ Provides the appropriate background color for the button.
 Color foregroundColor(BuildContext context)
 ```
 
-Provides the appropriate foreground color for the button's icon.
-
+为该按钮图标提供适当的前景颜色。

@@ -8,15 +8,14 @@ typedef TransitionBuilder =
     Widget Function(BuildContext context, Widget? child)
 ```
 
-A builder that builds a widget given a child.
+给定一个 child 来构建组件的构建器。
 
-The child should typically be part of the returned widget tree.
+这个 child 通常应该是所返回组件树的一部分。
 
-Used by [AnimatedBuilder.builder], [ListenableBuilder.builder], [WidgetsApp.builder], and [MaterialApp.builder].
+被 [AnimatedBuilder.builder]、[ListenableBuilder.builder]、[WidgetsApp.builder] 和 [MaterialApp.builder] 使用。
 
-See also:
+另请参阅：
 
-- [WidgetBuilder], which is similar but only takes a [BuildContext].
-- [IndexedWidgetBuilder], which is similar but also takes an index.
-- [ValueWidgetBuilder], which is similar but takes a value and a child.
-
+- [WidgetBuilder]：与之类似，但只接收一个 [BuildContext]。
+- [IndexedWidgetBuilder]：与之类似，但还会接收一个索引。
+- [ValueWidgetBuilder]：与之类似，但会接收一个值和一个 child。

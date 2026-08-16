@@ -3,32 +3,32 @@ title: Scrollable
 slug: Scrollable-class
 ---
 
-A widget that manages scrolling in one dimension and informs the [Viewport] through which the content is viewed.
+一个管理单一方向滚动，并通知呈现其内容所依赖的 [Viewport] 的组件。
 
-[Scrollable] implements the interaction model for a scrollable widget, including gesture recognition, but does not have an opinion about how the viewport, which actually displays the children, is constructed.
+[Scrollable] 实现了可滚动组件的交互模型，包括手势识别，但不关心实际显示子组件的 viewport 是如何构建的。
 
-It's rare to construct a [Scrollable] directly. Instead, consider [ListView] or [GridView], which combine scrolling, viewporting, and a layout model. To combine layout models (or to use a custom layout mode), consider using [CustomScrollView].
+直接构造 [Scrollable] 的情况比较少见。通常应考虑使用 [ListView] 或 [GridView]，它们把滚动、viewport 呈现和布局模型结合在了一起。如果要组合多种布局模型（或使用自定义布局模式），可以考虑使用 [CustomScrollView]。
 
-The static [Scrollable.of] and [Scrollable.ensureVisible] functions are often used to interact with the [Scrollable] widget inside a [ListView] or a [GridView].
+静态方法 [Scrollable.of] 和 [Scrollable.ensureVisible] 常用于与 [ListView] 或 [GridView] 内部的 [Scrollable] 组件进行交互。
 
-To further customize scrolling behavior with a [Scrollable]:
+要进一步自定义 [Scrollable] 的滚动行为：
 
-1. You can provide a [viewportBuilder] to customize the child model. For example, [SingleChildScrollView] uses a viewport that displays a single box child whereas [CustomScrollView] uses a [Viewport] or a [ShrinkWrappingViewport], both of which display a list of slivers.
+1. 你可以提供一个 [viewportBuilder] 来自定义子组件模型。例如，[SingleChildScrollView] 使用的 viewport 显示单个盒模型子组件，而 [CustomScrollView] 使用的是 [Viewport] 或 [ShrinkWrappingViewport]，两者都用于显示一组 sliver。
 
-2. You can provide a custom [ScrollController] that creates a custom [ScrollPosition] subclass. For example, [PageView] uses a [PageController], which creates a page-oriented scroll position subclass that keeps the same page visible when the [Scrollable] resizes.
+2. 你可以提供一个自定义的 [ScrollController]，它会创建一个自定义的 [ScrollPosition] 子类。例如，[PageView] 使用 [PageController]，后者会创建一个面向分页的滚动位置子类，使 [Scrollable] 调整大小时能保持同一页面可见。
 
-## Persisting the scroll position during a session
+## 在会话期间保持滚动位置
 
-Scrollables attempt to persist their scroll position using [PageStorage]. This can be disabled by setting [ScrollController.keepScrollOffset] to false on the [controller]. If it is enabled, using a [PageStorageKey] for the [key] of this widget (or one of its ancestors, e.g. a [ScrollView]) is recommended to help disambiguate different [Scrollable]s from each other.
+可滚动组件会尝试通过 [PageStorage] 来保持其滚动位置。可以通过将 [controller] 上的 [ScrollController.keepScrollOffset] 设为 false 来禁用此行为。如果启用了该功能，建议为此组件（或其祖先节点，例如某个 [ScrollView]）的 [key] 使用 [PageStorageKey]，以便区分不同的 [Scrollable]。
 
-See also:
+另请参阅：
 
-- [ListView], which is a commonly used [ScrollView] that displays a scrolling, linear list of child widgets.
-- [PageView], which is a scrolling list of child widgets that are each the size of the viewport.
-- [GridView], which is a [ScrollView] that displays a scrolling, 2D array of child widgets.
-- [CustomScrollView], which is a [ScrollView] that creates custom scroll effects using slivers.
-- [SingleChildScrollView], which is a scrollable widget that has a single child.
-- [ScrollNotification] and [NotificationListener], which can be used to watch the scroll position without using a [ScrollController].
+- [ListView]，一种常用的 [ScrollView]，用于显示可滚动的线性子组件列表。
+- [PageView]，一种可滚动的子组件列表，其中每个子组件的大小都与 viewport 相同。
+- [GridView]，一种 [ScrollView]，用于显示可滚动的二维子组件数组。
+- [CustomScrollView]，一种使用 sliver 创建自定义滚动效果的 [ScrollView]。
+- [SingleChildScrollView]，一种只有单个子组件的可滚动组件。
+- [ScrollNotification] 和 [NotificationListener]，可用于在不使用 [ScrollController] 的情况下监听滚动位置。
 
 ## 构造函数
 
@@ -52,7 +52,7 @@ const Scrollable({
 })
 ```
 
-Creates a widget that scrolls.
+创建一个可滚动的组件。
 
 ## 静态方法
 
@@ -69,9 +69,9 @@ Future<void> ensureVisible(
 })
 ```
 
-Scrolls all scrollables that enclose the given context so as to make the given context visible.
+滚动所有包含给定上下文的可滚动组件，使给定上下文变为可见。
 
-If a [Scrollable] enclosing the provided [BuildContext] is a [TwoDimensionalScrollable], both vertical and horizontal axes will ensure the target is made visible.
+如果包含所提供 [BuildContext] 的 [Scrollable] 是一个 [TwoDimensionalScrollable]，则垂直和水平两个轴都会确保目标变为可见。
 
 ### maybeOf
 
@@ -79,23 +79,23 @@ If a [Scrollable] enclosing the provided [BuildContext] is a [TwoDimensionalScro
 ScrollableState? maybeOf(BuildContext context, {Axis? axis})
 ```
 
-The state from the closest instance of this class that encloses the given context, or null if none is found.
+返回包含给定上下文的最近一个此类实例的 state；如果找不到，则返回 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ScrollableState? scrollable = Scrollable.maybeOf(context);
 ```
 
-Calling this method will create a dependency on the [ScrollableState] that is returned, if there is one. This is typically the closest [Scrollable], but may be a more distant ancestor if [axis] is used to target a specific [Scrollable].
+调用此方法会对返回的 [ScrollableState]（如果存在的话）建立依赖关系。这通常是最近的 [Scrollable]，但如果使用了 [axis] 来指定某个 [Scrollable]，也可能是更远的祖先节点。
 
-Using the optional [Axis] is useful when Scrollables are nested and the target [Scrollable] is not the closest instance. When [axis] is provided, the nearest enclosing [ScrollableState] in that [Axis] is returned, or null if there is none.
+当多个 Scrollable 嵌套，且目标 [Scrollable] 不是最近的实例时，使用可选的 [Axis] 参数会很有用。当提供了 [axis] 时，会返回该 [Axis] 方向上最近的包含 [ScrollableState]；如果没有找到，则返回 null。
 
-This finds the nearest _ancestor_ [Scrollable] of the `context`. This means that if the `context` is that of a [Scrollable], it will _not_ find _that_ [Scrollable].
+此方法查找的是 `context` 最近的**祖先** [Scrollable]。也就是说，如果 `context` 本身就是某个 [Scrollable] 的上下文，该方法**不会**找到*那个* [Scrollable]。
 
-See also:
+另请参阅：
 
-- [Scrollable.of], which is similar to this method, but asserts if no [Scrollable] ancestor is found.
+- [Scrollable.of]，与此方法类似，但如果找不到 [Scrollable] 祖先节点则会触发断言。
 
 ### of
 
@@ -103,25 +103,25 @@ See also:
 ScrollableState of(BuildContext context, {Axis? axis})
 ```
 
-The state from the closest instance of this class that encloses the given context.
+返回包含给定上下文的最近一个此类实例的 state。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ScrollableState scrollable = Scrollable.of(context);
 ```
 
-Calling this method will create a dependency on the [ScrollableState] that is returned, if there is one. This is typically the closest [Scrollable], but may be a more distant ancestor if [axis] is used to target a specific [Scrollable].
+调用此方法会对返回的 [ScrollableState]（如果存在的话）建立依赖关系。这通常是最近的 [Scrollable]，但如果使用了 [axis] 来指定某个 [Scrollable]，也可能是更远的祖先节点。
 
-Using the optional [Axis] is useful when Scrollables are nested and the target [Scrollable] is not the closest instance. When [axis] is provided, the nearest enclosing [ScrollableState] in that [Axis] is returned.
+当多个 Scrollable 嵌套，且目标 [Scrollable] 不是最近的实例时，使用可选的 [Axis] 参数会很有用。当提供了 [axis] 时，会返回该 [Axis] 方向上最近的包含 [ScrollableState]。
 
-This finds the nearest _ancestor_ [Scrollable] of the `context`. This means that if the `context` is that of a [Scrollable], it will _not_ find _that_ [Scrollable].
+此方法查找的是 `context` 最近的**祖先** [Scrollable]。也就是说，如果 `context` 本身就是某个 [Scrollable] 的上下文，该方法**不会**找到*那个* [Scrollable]。
 
-If no [Scrollable] ancestor is found, then this method will assert in debug mode, and throw an exception in release mode.
+如果找不到 [Scrollable] 祖先节点，该方法会在调试模式下触发断言，并在发布模式下抛出异常。
 
-See also:
+另请参阅：
 
-- [Scrollable.maybeOf], which is similar to this method, but returns null if no [Scrollable] ancestor is found.
+- [Scrollable.maybeOf]，与此方法类似，但如果找不到 [Scrollable] 祖先节点则返回 null。
 
 ### recommendDeferredLoadingForContext
 
@@ -132,160 +132,172 @@ bool recommendDeferredLoadingForContext(
 })
 ```
 
-Provides a heuristic to determine if expensive frame-bound tasks should be deferred for the [context] at a specific point in time.
+提供一种启发式方法，用于判断在特定时间点是否应该为 [context] 延迟执行开销较大的帧内任务。
 
-Calling this method does _not_ create a dependency on any other widget. This also means that the value returned is only good for the point in time when it is called, and callers will not get updated if the value changes.
+调用此方法**不会**对其他任何组件建立依赖关系。这也意味着返回的值只在调用那一刻有效，如果该值之后发生变化，调用方不会收到更新。
 
-The heuristic used is determined by the [physics] of this [Scrollable] via [ScrollPhysics.recommendDeferredLoading]. That method is called with the current [ScrollPosition.activity]'s [ScrollActivity.velocity].
+所使用的启发式方法由该 [Scrollable] 的 [physics] 通过 [ScrollPhysics.recommendDeferredLoading] 决定。该方法会使用当前 [ScrollPosition.activity] 的 [ScrollActivity.velocity] 来调用。
 
-The optional [Axis] allows targeting of a specific [Scrollable] of that axis, useful when Scrollables are nested. When [axis] is provided, [ScrollPosition.recommendDeferredLoading] is called for the nearest [Scrollable] in that [Axis].
+可选的 [Axis] 参数允许指定某个方向上的特定 [Scrollable]，这在 Scrollable 嵌套时很有用。当提供了 [axis] 时，会为该 [Axis] 方向上最近的 [Scrollable] 调用 [ScrollPosition.recommendDeferredLoading]。
 
-If there is no [Scrollable] in the widget tree above the [context], this method returns false.
+如果在 [context] 之上的组件树中不存在 [Scrollable]，该方法返回 false。
 
 ## 实例属性
 
 ### axis
-no setter
-The axis along which the scroll view scrolls.
 
-Determined by the [axisDirection].
+无 setter
+滚动视图滚动所沿的轴。
+
+由 [axisDirection] 决定。
 
 ### axisDirection
+
 {@template flutter.widgets.Scrollable.axisDirection}
-The direction in which this widget scrolls.
+该组件滚动的方向。
 
-For example, if the [Scrollable.axisDirection] is [AxisDirection.down], increasing the scroll position will cause content below the bottom of the viewport to become visible through the viewport. Similarly, if the axisDirection is [AxisDirection.right], increasing the scroll position will cause content beyond the right edge of the viewport to become visible through the viewport.
+例如，如果 [Scrollable.axisDirection] 为 [AxisDirection.down]，增加滚动位置会使 viewport 底部以下的内容通过 viewport 变为可见。类似地，如果 axisDirection 为 [AxisDirection.right]，增加滚动位置会使 viewport 右边缘之外的内容通过 viewport 变为可见。
 
-Defaults to [AxisDirection.down].
+默认值为 [AxisDirection.down]。
 {@endtemplate}
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
-This is passed to decorators in [ScrollableDetails], and does not directly affect clipping of the [Scrollable]. This reflects the same [Clip] that is provided to [ScrollView.clipBehavior] and is supplied to the [Viewport].
+该值会传递给 [ScrollableDetails] 中的装饰器，不会直接影响 [Scrollable] 本身的裁剪行为。它反映的是传给 [ScrollView.clipBehavior] 并提供给 [Viewport] 的同一个 [Clip]。
 
 ### controller
+
 {@template flutter.widgets.Scrollable.controller}
-An object that can be used to control the position to which this widget is scrolled.
+可用于控制该组件滚动到的位置的对象。
 
-A [ScrollController] serves several purposes. It can be used to control the initial scroll position (see [ScrollController.initialScrollOffset]). It can be used to control whether the scroll view should automatically save and restore its scroll position in the [PageStorage] (see [ScrollController.keepScrollOffset]). It can be used to read the current scroll position (see [ScrollController.offset]), or change it (see [ScrollController.animateTo]).
+[ScrollController] 有多种用途。它可以用来控制初始滚动位置（参见 [ScrollController.initialScrollOffset]）；可以用来控制滚动视图是否应在 [PageStorage] 中自动保存和恢复其滚动位置（参见 [ScrollController.keepScrollOffset]）；可以用来读取当前的滚动位置（参见 [ScrollController.offset]），或改变它（参见 [ScrollController.animateTo]）。
 
-If null, a [ScrollController] will be created internally by [Scrollable] in order to create and manage the [ScrollPosition].
+如果为 null，[Scrollable] 会在内部创建一个 [ScrollController]，以便创建和管理 [ScrollPosition]。
 
-See also:
+另请参阅：
 
-- [Scrollable.ensureVisible], which animates the scroll position to reveal a given [BuildContext].
-{@endtemplate}
+- [Scrollable.ensureVisible]，它会让滚动位置产生动画，从而显示出给定的 [BuildContext]。
+  {@endtemplate}
 
 ### dragStartBehavior
+
 {@template flutter.widgets.scrollable.dragStartBehavior}
-Determines the way that drag start behavior is handled.
+决定拖动起始行为的处理方式。
 
-If set to [DragStartBehavior.start], scrolling drag behavior will begin at the position where the drag gesture won the arena. If set to [DragStartBehavior.down] it will begin at the position where a down event is first detected.
+如果设为 [DragStartBehavior.start]，滚动的拖动行为会从拖动手势在竞争中胜出的那个位置开始。如果设为 [DragStartBehavior.down]，则会从首次检测到按下事件的位置开始。
 
-In general, setting this to [DragStartBehavior.start] will make drag animation smoother and setting it to [DragStartBehavior.down] will make drag behavior feel slightly more reactive.
+一般来说，将其设为 [DragStartBehavior.start] 会使拖动动画更平滑，设为 [DragStartBehavior.down] 会使拖动行为感觉稍微更灵敏。
 
-By default, the drag start behavior is [DragStartBehavior.start].
+默认情况下，拖动起始行为为 [DragStartBehavior.start]。
 
-See also:
+另请参阅：
 
-- [DragGestureRecognizer.dragStartBehavior], which gives an example for the different behaviors.
+- [DragGestureRecognizer.dragStartBehavior]，它给出了不同行为的示例。
 
 {@endtemplate}
 
 ### excludeFromSemantics
-{@template flutter.widgets.scrollable.excludeFromSemantics}
-Whether the scroll actions introduced by this [Scrollable] are exposed in the semantics tree.
 
-Text fields with an overflow are usually scrollable to make sure that the user can get to the beginning/end of the entered text. However, these scrolling actions are generally not exposed to the semantics layer.
+{@template flutter.widgets.scrollable.excludeFromSemantics}
+该 [Scrollable] 引入的滚动操作是否在语义树中公开。
+
+出现溢出的文本框通常是可滚动的，以确保用户能够到达已输入文本的开头/结尾。但是，这些滚动操作一般不会公开给语义层。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [GestureDetector.excludeFromSemantics], which is used to accomplish the exclusion.
+- [GestureDetector.excludeFromSemantics]，用于实现这种排除行为。
 
 ### hitTestBehavior
-{@template flutter.widgets.scrollable.hitTestBehavior}
-Defines the behavior of gesture detector used in this [Scrollable].
 
-This defaults to [HitTestBehavior.opaque] which means it prevents targets behind this [Scrollable] from receiving events.
+{@template flutter.widgets.scrollable.hitTestBehavior}
+定义该 [Scrollable] 中所使用手势检测器的行为。
+
+默认值为 [HitTestBehavior.opaque]，这意味着它会阻止该 [Scrollable] 背后的目标接收事件。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [HitTestBehavior], for an explanation on different behaviors.
+- [HitTestBehavior]，其中解释了不同的行为方式。
 
 ### incrementCalculator
+
 {@template flutter.widgets.Scrollable.incrementCalculator}
-An optional function that will be called to calculate the distance to scroll when the scrollable is asked to scroll via the keyboard using a [ScrollAction].
+一个可选的函数，当该可滚动组件通过 [ScrollAction] 被要求以键盘方式滚动时，会调用该函数来计算要滚动的距离。
 
-If not supplied, the [Scrollable] will scroll a default amount when a keyboard navigation key is pressed (e.g. pageUp/pageDown, control-upArrow, etc.), or otherwise invoked by a [ScrollAction].
+如果未提供，当按下键盘导航按键（如 pageUp/pageDown、control-上箭头等）或以其他方式通过 [ScrollAction] 触发滚动时，[Scrollable] 会滚动一个默认的量。
 
-If [incrementCalculator] is null, the default for [ScrollIncrementType.page] is 80% of the size of the scroll window, and for [ScrollIncrementType.line], 50 logical pixels.
+如果 [incrementCalculator] 为 null，[ScrollIncrementType.page] 的默认值为滚动窗口大小的 80%，[ScrollIncrementType.line] 的默认值为 50 个逻辑像素。
 {@endtemplate}
 
 ### physics
+
 {@template flutter.widgets.Scrollable.physics}
-How the widgets should respond to user input.
+该组件应如何响应用户输入。
 
-For example, determines how the widget continues to animate after the user stops dragging the scroll view.
+例如，决定用户停止拖动滚动视图之后该组件继续动画的方式。
 
-Defaults to matching platform conventions via the physics provided from the ambient [ScrollConfiguration].
+默认情况下，会通过外围 [ScrollConfiguration] 提供的 physics 来匹配平台惯例。
 
-If an explicit [ScrollBehavior] is provided to [Scrollable.scrollBehavior], the [ScrollPhysics] provided by that behavior will take precedence after [Scrollable.physics].
+如果为 [Scrollable.scrollBehavior] 提供了显式的 [ScrollBehavior]，则该行为提供的 [ScrollPhysics] 会优先于 [Scrollable.physics] 生效。
 
-The physics can be changed dynamically, but new physics will only take effect if the _class_ of the provided object changes. Merely constructing a new instance with a different configuration is insufficient to cause the physics to be reapplied. (This is because the final object used is generated dynamically, which can be relatively expensive, and it would be inefficient to speculatively create this object each frame to see if the physics should be updated.)
+physics 可以动态更改，但只有当所提供对象的**类**发生变化时，新的 physics 才会生效。仅仅用不同配置构造一个新实例不足以使 physics 重新生效。（这是因为最终使用的对象是动态生成的，开销可能较大，如果每一帧都主动创建该对象来判断 physics 是否应该更新，效率会很低。）
 
-See also:
+另请参阅：
 
-- [AlwaysScrollableScrollPhysics], which can be used to indicate that the scrollable should react to scroll requests (and possible overscroll) even if the scrollable's contents fit without scrolling being necessary.
-{@endtemplate}
+- [AlwaysScrollableScrollPhysics]，可用于表明即使可滚动组件的内容不需要滚动即可完全容纳，该组件仍应对滚动请求（以及可能的过量滚动）作出响应。
+  {@endtemplate}
 
 ### restorationId
+
 {@template flutter.widgets.scrollable.restorationId}
-Restoration ID to save and restore the scroll offset of the scrollable.
+用于保存和恢复该可滚动组件滚动偏移量的恢复 ID。
 
-If a restoration id is provided, the scrollable will persist its current scroll offset and restore it during state restoration.
+如果提供了恢复 ID，该可滚动组件会持久化其当前的滚动偏移量，并在状态恢复期间恢复它。
 
-The scroll offset is persisted in a [RestorationBucket] claimed from the surrounding [RestorationScope] using the provided restoration ID.
+滚动偏移量会保存在使用所提供恢复 ID 从周围 [RestorationScope] 申领的 [RestorationBucket] 中。
 
-See also:
+另请参阅：
 
-- [RestorationManager], which explains how state restoration works in Flutter.
-{@endtemplate}
+- [RestorationManager]，其中解释了 Flutter 中状态恢复的工作原理。
+  {@endtemplate}
 
 ### scrollBehavior
+
 {@template flutter.widgets.scrollable.scrollBehavior}
-A [ScrollBehavior] that will be applied to this widget individually.
+一个将单独应用于该组件的 [ScrollBehavior]。
 
-Defaults to null, wherein the inherited [ScrollBehavior] is copied and modified to alter the viewport decoration, like [Scrollbar]s.
+默认值为 null，此时继承而来的 [ScrollBehavior] 会被复制并修改，以更改 viewport 的装饰效果，例如 [Scrollbar]。
 
-[ScrollBehavior]s also provide [ScrollPhysics]. If an explicit [ScrollPhysics] is provided in [physics], it will take precedence, followed by [scrollBehavior], and then the inherited ancestor [ScrollBehavior].
+[ScrollBehavior] 也会提供 [ScrollPhysics]。如果在 [physics] 中提供了显式的 [ScrollPhysics]，它会优先生效，其次是 [scrollBehavior]，再其次是继承而来的祖先 [ScrollBehavior]。
 {@endtemplate}
 
 ### semanticChildCount
-The number of children that will contribute semantic information.
 
-The value will be null if the number of children is unknown or unbounded.
+将贡献语义信息的子组件数量。
 
-Some subtypes of [ScrollView] can infer this value automatically. For example [ListView] will use the number of widgets in the child list, while the [ListView.separated] constructor will use half that amount.
+如果子组件的数量未知或没有上限，该值为 null。
 
-For [CustomScrollView] and other types which do not receive a builder or list of widgets, the child count must be explicitly provided.
+[ScrollView] 的某些子类型可以自动推断该值。例如，[ListView] 会使用子组件列表中的组件数量，而 [ListView.separated] 构造函数使用的数量则是该数量的一半。
 
-See also:
+对于 [CustomScrollView] 以及其他不接收 builder 或组件列表的类型，必须显式提供子组件数量。
 
-- [CustomScrollView], for an explanation of scroll semantics.
-- [SemanticsConfiguration.scrollChildCount], the corresponding semantics property.
+另请参阅：
+
+- [CustomScrollView]，其中对滚动语义作了说明。
+- [SemanticsConfiguration.scrollChildCount]，对应的语义属性。
 
 ### viewportBuilder
-Builds the viewport through which the scrollable content is displayed.
 
-A typical viewport uses the given [ViewportOffset] to determine which part of its content is actually visible through the viewport.
+构建用于显示可滚动内容的 viewport。
 
-See also:
+典型的 viewport 会使用给定的 [ViewportOffset] 来确定其内容中实际通过 viewport 可见的部分。
 
-- [Viewport], which is a viewport that displays a list of slivers.
-- [ShrinkWrappingViewport], which is a viewport that displays a list of slivers and sizes itself based on the size of the slivers.
+另请参阅：
 
+- [Viewport]，一种显示 sliver 列表的 viewport。
+- [ShrinkWrappingViewport]，一种显示 sliver 列表并根据 sliver 大小调整自身大小的 viewport。

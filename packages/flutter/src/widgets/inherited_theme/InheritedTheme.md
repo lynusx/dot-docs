@@ -3,16 +3,16 @@ title: InheritedTheme
 slug: InheritedTheme-class
 ---
 
-An [InheritedWidget] that defines visual properties like colors and text styles, which the [child]'s subtree depends on.
+一个 [InheritedWidget]，用于定义诸如颜色和文本样式之类的视觉属性，[child] 的子树会依赖这些属性。
 
-The [wrap] method is used by [captureAll] and [CapturedThemes.wrap] to construct a widget that will wrap a child in all of the inherited themes which are present in a specified part of the widget tree.
+[wrap] 方法被 [captureAll] 和 [CapturedThemes.wrap] 用来构造一个组件，该组件会将某个子组件包裹在部件树指定部分中所有存在的 inherited theme 里。
 
-A widget that's shown in a different context from the one it's built in, like the contents of a new route or an overlay, will be able to see the ancestor inherited themes of the context it was built in.
+在与其构建时不同的上下文中显示的组件——例如新路由的内容或某个 overlay——将能够看到其构建时所在上下文的祖先 inherited theme。
 
 {@tool dartpad}
-This example demonstrates how `InheritedTheme.capture()` can be used to wrap the contents of a new route with the inherited themes that are present when the route was built - but are not present when route is actually shown.
+此示例演示了如何使用 `InheritedTheme.capture()`，用新路由构建时存在、但在路由实际显示时已不存在的 inherited theme 来包裹该新路由的内容。
 
-If the same code is run without `InheritedTheme.capture(), the new route's Text widget will inherit the "something must be wrong" fallback text style, rather than the default text style defined in MyApp.
+如果在不使用 `InheritedTheme.capture()` 的情况下运行相同的代码，新路由中的 Text 组件将继承 "something must be wrong" 这个后备文本样式，而不是 MyApp 中定义的默认文本样式。
 
 ** See code in examples/api/lib/widgets/inherited_theme/inherited_theme.0.dart **
 {@end-tool}
@@ -25,7 +25,7 @@ If the same code is run without `InheritedTheme.capture(), the new route's Text 
 const InheritedTheme({Key? key, required Widget child})
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 静态方法
 
@@ -38,15 +38,15 @@ CapturedThemes capture({
 })
 ```
 
-Returns a [CapturedThemes] object that includes all the [InheritedTheme]s between the given `from` and `to` [BuildContext]s.
+返回一个 [CapturedThemes] 对象，其中包含给定的 `from` 和 `to` 这两个 [BuildContext] 之间的所有 [InheritedTheme]。
 
-The `to` context must be an ancestor of the `from` context. If `to` is null, all ancestor inherited themes of `from` up to the root of the widget tree are captured.
+`to` context 必须是 `from` context 的祖先。如果 `to` 为 null，则会捕获 `from` 直至部件树根节点的所有祖先 inherited theme。
 
-After calling this method, the themes present between `from` and `to` are frozen in the returned [CapturedThemes] object. If the themes (or their theme data) change in the original subtree, those changes will not be applied to the themes captured in the [CapturedThemes] object - unless this method is called again to re-capture the updated themes.
+调用此方法后，`from` 和 `to` 之间存在的主题会被冻结在返回的 [CapturedThemes] 对象中。如果原始子树中的主题（或其主题数据）发生变化，这些变化不会应用到 [CapturedThemes] 对象中已捕获的主题上——除非再次调用此方法以重新捕获更新后的主题。
 
-To wrap a [Widget] in the captured themes, call [CapturedThemes.wrap].
+要将某个 [Widget] 包裹在已捕获的主题中，请调用 [CapturedThemes.wrap]。
 
-This method can be expensive if there are many widgets between `from` and `to` (it walks the element tree between those nodes).
+如果 `from` 和 `to` 之间存在大量组件，此方法可能开销较大（它会遍历这些节点之间的元素树）。
 
 ### captureAll
 
@@ -58,11 +58,11 @@ Widget captureAll(
 })
 ```
 
-Returns a widget that will [wrap] `child` in all of the inherited themes which are present between `context` and the specified `to` [BuildContext].
+返回一个组件，该组件会将 `child` [wrap] 在 `context` 和指定的 `to` [BuildContext] 之间存在的所有 inherited theme 中。
 
-The `to` context must be an ancestor of `context`. If `to` is not specified, all inherited themes up to the root of the widget tree are captured.
+`to` context 必须是 `context` 的祖先。如果未指定 `to`，则会捕获直至部件树根节点的所有 inherited theme。
 
-After calling this method, the themes present between `context` and `to` are frozen for the provided `child`. If the themes (or their theme data) change in the original subtree, those changes will not be visible to the wrapped `child` - unless this method is called again to re-wrap the child.
+调用此方法后，`context` 和 `to` 之间存在的主题会为所提供的 `child` 冻结。如果原始子树中的主题（或其主题数据）发生变化，这些变化对已包裹的 `child` 不可见——除非再次调用此方法以重新包裹该子组件。
 
 ## 实例方法
 
@@ -72,13 +72,12 @@ After calling this method, the themes present between `context` and `to` are fro
 Widget wrap(BuildContext context, Widget child)
 ```
 
-Return a copy of this inherited theme with the specified [child].
+返回此 inherited theme 的一个副本，其中带有指定的 [child]。
 
-This implementation for [TooltipTheme] is typical:
+以下是 [TooltipTheme] 的一个典型实现：
 
 ```dart
 Widget wrap(BuildContext context, Widget child) {
   return TooltipTheme(data: data, child: child);
 }
 ```
-

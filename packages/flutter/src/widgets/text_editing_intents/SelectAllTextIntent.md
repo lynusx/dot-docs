@@ -3,7 +3,7 @@ title: SelectAllTextIntent
 slug: SelectAllTextIntent-class
 ---
 
-An [Intent] to select everything in the field.
+一个用于选中文本框中全部内容的 [Intent]。
 
 ## 构造函数
 
@@ -13,12 +13,12 @@ An [Intent] to select everything in the field.
 const SelectAllTextIntent(SelectionChangedCause cause)
 ```
 
-Creates an instance of [SelectAllTextIntent].
+创建一个 [SelectAllTextIntent] 实例。
 
 ## 实例属性
 
 ### cause
-{@template flutter.widgets.TextEditingIntents.cause}
-The [SelectionChangedCause] that triggered the intent.
-{@endtemplate}
 
+{@template flutter.widgets.TextEditingIntents.cause}
+触发该 intent 的 [SelectionChangedCause]。
+{@endtemplate}

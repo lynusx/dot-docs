@@ -3,13 +3,13 @@ title: TextStyleTween
 slug: TextStyleTween-class
 ---
 
-An interpolation between two [TextStyle]s.
+两个 [TextStyle] 之间的插值。
 
-This class specializes the interpolation of [Tween<TextStyle>] to use [TextStyle.lerp].
+这个类将 [Tween<TextStyle>] 的插值特化为使用 [TextStyle.lerp]。
 
-This will not work well if the styles don't set the same fields.
+如果两个样式设置的字段不一致，效果就不会理想。
 
-See [Tween] for a discussion on how to use interpolation objects.
+关于如何使用插值对象的讨论见 [Tween]。
 
 ## 构造函数
 
@@ -19,9 +19,9 @@ See [Tween] for a discussion on how to use interpolation objects.
 TextStyleTween({T? begin, T? end})
 ```
 
-Creates a text style tween.
+创建一个文本样式 tween。
 
-The [begin] and [end] properties must be non-null before the tween is first used, but the arguments can be null if the values are going to be filled in later.
+[begin] 和 [end] 属性在该 tween 首次使用之前必须非空，但如果这些值将在之后再填入，构造函数的参数可以为 null。
 
 ## 实例方法
 
@@ -32,5 +32,4 @@ TextStyle lerp(double t)
 ```
 
 override
-Returns the value this variable has at the given animation clock value.
-
+返回该变量在给定动画时钟值下的值。

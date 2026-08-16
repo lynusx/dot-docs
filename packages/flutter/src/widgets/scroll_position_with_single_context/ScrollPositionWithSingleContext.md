@@ -3,17 +3,17 @@ title: ScrollPositionWithSingleContext
 slug: ScrollPositionWithSingleContext-class
 ---
 
-A scroll position that manages scroll activities for a single [ScrollContext].
+管理单个 [ScrollContext] 滚动活动的滚动位置。
 
-This class is a concrete subclass of [ScrollPosition] logic that handles a single [ScrollContext], such as a [Scrollable]. An instance of this class manages [ScrollActivity] instances, which change what content is visible in the [Scrollable]'s [Viewport].
+这个类是 [ScrollPosition] 逻辑的具体子类，处理单个 [ScrollContext](例如 [Scrollable])。该类的实例会管理 [ScrollActivity] 实例，这些实例决定了 [Scrollable] 的 [Viewport] 中哪些内容可见。
 
 {@macro flutter.widgets.scrollPosition.listening}
 
-See also:
+另请参阅：
 
-- [ScrollPosition], which defines the underlying model for a position within a [Scrollable] but is agnostic as to how that position is changed.
-- [ScrollView] and its subclasses such as [ListView], which use [ScrollPositionWithSingleContext] to manage their scroll position.
-- [ScrollController], which can manipulate one or more [ScrollPosition]s, and which uses [ScrollPositionWithSingleContext] as its default class for scroll positions.
+- [ScrollPosition]，它定义了 [Scrollable] 内位置的底层模型，但不关心该位置是如何变化的。
+- [ScrollView] 及其子类（例如 [ListView]），它们使用 [ScrollPositionWithSingleContext] 来管理各自的滚动位置。
+- [ScrollController]，它可以操控一个或多个 [ScrollPosition]，并将 [ScrollPositionWithSingleContext] 作为滚动位置的默认类。
 
 ## 构造函数
 
@@ -30,11 +30,11 @@ ScrollPositionWithSingleContext({
 })
 ```
 
-Create a [ScrollPosition] object that manages its behavior using [ScrollActivity] objects.
+创建一个使用 [ScrollActivity] 对象来管理自身行为的 [ScrollPosition] 对象。
 
-The `initialPixels` argument can be null, but in that case it is imperative that the value be set, using [correctPixels], as soon as [applyNewDimensions] is invoked, before calling the inherited implementation of that method.
+`initialPixels` 参数可以为 null，但在这种情况下，必须在调用 [applyNewDimensions] 时立即使用 [correctPixels] 设置该值，然后再调用该方法的继承实现。
 
-If [keepScrollOffset] is true (the default), the current scroll offset is saved with [PageStorage] and restored it if this scroll position's scrollable is recreated.
+如果 [keepScrollOffset] 为 true（默认值），当前滚动偏移量会通过 [PageStorage] 保存，并在该滚动位置对应的可滚动组件被重新创建时恢复。
 
 ## 实例方法
 
@@ -45,11 +45,11 @@ void goBallistic(double velocity)
 ```
 
 override
-Start a physics-driven simulation that settles the [pixels] position, starting at a particular velocity.
+启动一个由物理效果驱动的模拟，以某个特定速度开始，使 [pixels] 位置稳定下来。
 
-This method defers to [ScrollPhysics.createBallisticSimulation], which typically provides a bounce simulation when the current position is out of bounds and a friction simulation when the position is in bounds but has a non-zero velocity.
+该方法委托给 [ScrollPhysics.createBallisticSimulation]，当当前位置超出边界时，通常会提供一个回弹模拟；当位置在边界内但速度不为零时，则提供一个摩擦力模拟。
 
-The velocity should be in logical pixels per second.
+速度的单位应为逻辑像素每秒。
 
 ### updateUserScrollDirection
 
@@ -57,7 +57,6 @@ The velocity should be in logical pixels per second.
 void updateUserScrollDirection(ScrollDirection value)
 ```
 
-Set [userScrollDirection] to the given value.
+将 [userScrollDirection] 设置为给定的值。
 
-If this changes the value, then a [UserScrollNotification] is dispatched.
-
+如果该值发生了变化，则会派发一个 [UserScrollNotification]。

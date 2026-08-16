@@ -3,10 +3,11 @@ title: NotifiableElementMixin
 slug: NotifiableElementMixin-mixin
 ---
 
-Mixin this class to allow receiving [Notification] objects dispatched by child elements.
+混入这个类可以让元素接收由子元素派发的 [Notification] 对象。
 
-See also:
-- [NotificationListener], for a widget that allows consuming notifications.
+另请参阅：
+
+- [NotificationListener]：一个可用于消费通知的组件。
 
 ## 实例方法
 
@@ -16,7 +17,6 @@ See also:
 bool onNotification(Notification notification)
 ```
 
-Called when a notification of the appropriate type arrives at this location in the tree.
+当类型匹配的通知到达树中的此位置时调用。
 
-Return true to cancel the notification bubbling. Return false to allow the notification to continue to be dispatched to further ancestors.
-
+返回 true 可以阻止通知继续冒泡。返回 false 则允许通知继续派发给更上层的祖先。

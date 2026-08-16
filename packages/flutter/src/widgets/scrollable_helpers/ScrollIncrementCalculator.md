@@ -8,7 +8,6 @@ typedef ScrollIncrementCalculator =
     double Function(ScrollIncrementDetails details)
 ```
 
-A typedef for a function that can calculate the offset for a type of scroll increment given a [ScrollIncrementDetails].
+一个函数的 typedef，可根据给定的 [ScrollIncrementDetails] 计算某种滚动增量所对应的偏移量。
 
-This function is used as the type for [Scrollable.incrementCalculator], which is called from a [ScrollAction].
-
+此函数用作 [Scrollable.incrementCalculator] 的类型，会从 [ScrollAction] 中被调用。

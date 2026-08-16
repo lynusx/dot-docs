@@ -3,17 +3,17 @@ title: AnimatedSize
 slug: AnimatedSize-class
 ---
 
-Animated widget that automatically transitions its size over a given duration whenever the given child's size changes.
+一个动画组件，每当给定子组件的大小发生变化时，会在给定的时长内自动过渡到新的大小。
 
 {@tool dartpad}
-This example defines a widget that uses [AnimatedSize] to change the size of the [SizedBox] on tap.
+此示例定义了一个组件，使用 [AnimatedSize] 在点击时改变 [SizedBox] 的大小。
 
 ** See code in examples/api/lib/widgets/animated_size/animated_size.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SizeTransition], which changes its size based on an [Animation].
+- [SizeTransition]，它根据一个 [Animation] 来改变自身大小。
 
 ## 构造函数
 
@@ -32,45 +32,51 @@ const AnimatedSize({
 })
 ```
 
-Creates a widget that animates its size to match that of its child.
+创建一个组件，使其大小以动画方式过渡到与其子组件相匹配。
 
 ## 实例属性
 
 ### alignment
-The alignment of the child within the parent when the parent is not yet the same size as the child.
 
-The x and y values of the alignment control the horizontal and vertical alignment, respectively. An x value of -1.0 means that the left edge of the child is aligned with the left edge of the parent whereas an x value of 1.0 means that the right edge of the child is aligned with the right edge of the parent. Other values interpolate (and extrapolate) linearly. For example, a value of 0.0 means that the center of the child is aligned with the center of the parent.
+当父组件与子组件的大小尚未一致时，子组件在父组件内的对齐方式。
 
-Defaults to [Alignment.center].
+对齐方式的 x 值和 y 值分别控制水平方向和垂直方向的对齐。x 值为 -1.0 表示子组件的左边缘与父组件的左边缘对齐，而 x 值为 1.0 表示子组件的右边缘与父组件的右边缘对齐。其他数值则线性插值（或外推）。例如，值为 0.0 表示子组件的中心与父组件的中心对齐。
 
-See also:
+默认值为 [Alignment.center]。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个包含若干便捷常量的类，通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional]，与 [Alignment] 类似，但用于指定相对于文字方向的对齐方式。
 
 ### child
-The widget below this widget in the tree.
+
+树中位于该组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
 ### curve
-The animation curve when transitioning this widget's size to match the child's size.
+
+将该组件的大小过渡到匹配子组件大小时所使用的动画曲线。
 
 ### duration
-The duration when transitioning this widget's size to match the child's size.
+
+将该组件的大小过渡到匹配子组件大小所需的时长。
 
 ### onEnd
-Called every time an animation completes.
 
-This can be useful to trigger additional actions (e.g. another animation) at the end of the current animation.
+每次动画完成时调用。
+
+这在需要于当前动画结束时触发额外操作（例如另一个动画）时会很有用。
 
 ### reverseDuration
-The duration when transitioning this widget's size to match the child's size when going in reverse.
 
-If not specified, defaults to [duration].
+在反向过渡（将该组件的大小过渡回与子组件大小匹配）时所需的时长。
 
+如果未指定，默认使用 [duration]。

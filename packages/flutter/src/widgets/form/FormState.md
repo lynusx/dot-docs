@@ -3,17 +3,18 @@ title: FormState
 slug: FormState-class
 ---
 
-State associated with a [Form] widget.
+与一个 [Form] 组件关联的状态。
 
-A [FormState] object can be used to [save], [reset], and [validate] every [FormField] that is a descendant of the associated [Form].
+可以用 [FormState] 对象对作为关联 [Form] 后代的每个 [FormField] 进行 [save]、[reset] 和 [validate]。
 
-Typically obtained via [Form.of].
+通常通过 [Form.of] 获取。
 
 ## 实例属性
 
 ### fields
-no setter
-The [FormFieldState] objects that are currently registered with this [Form].
+
+无 setter
+当前已在此 [Form] 中注册的 [FormFieldState] 对象。
 
 ## 实例方法
 
@@ -23,11 +24,11 @@ The [FormFieldState] objects that are currently registered with this [Form].
 void clearError()
 ```
 
-Clears the validation errors for all [FormField]s in this [Form] without resetting their values.
+清除此 [Form] 中所有 [FormField] 的校验错误，但不重置它们的值。
 
-See also:
+另请参阅：
 
-- [FormFieldState.clearError], which clears the error for a single form field.
+- [FormFieldState.clearError]，它会清除单个表单字段的错误。
 
 ### reset
 
@@ -35,11 +36,11 @@ See also:
 void reset()
 ```
 
-Resets every [FormField] that is a descendant of this [Form] back to its [FormField.initialValue].
+将作为此 [Form] 后代的每个 [FormField] 重置回其 [FormField.initialValue]。
 
-The [Form.onChanged] callback will be called.
+会调用 [Form.onChanged] 回调。
 
-If the form's [Form.autovalidateMode] property is [AutovalidateMode.always], the fields will all be revalidated after being reset.
+如果该表单的 [Form.autovalidateMode] 属性为 [AutovalidateMode.always]，所有字段在重置后都会被重新校验。
 
 ### save
 
@@ -47,7 +48,7 @@ If the form's [Form.autovalidateMode] property is [AutovalidateMode.always], the
 void save()
 ```
 
-Saves every [FormField] that is a descendant of this [Form].
+保存作为此 [Form] 后代的每个 [FormField]。
 
 ### validate
 
@@ -55,12 +56,13 @@ Saves every [FormField] that is a descendant of this [Form].
 bool validate()
 ```
 
-Validates every [FormField] that is a descendant of this [Form], and returns true if there are no errors.
+校验作为此 [Form] 后代的每个 [FormField]，如果没有错误则返回 true。
 
-The form will rebuild to report the results.
+该表单会重建以反映校验结果。
 
-See also:
-- [validateGranularly], which also validates descendant [FormField]s, but instead returns a [Set] of fields with errors.
+另请参阅：
+
+- [validateGranularly]，它同样会校验后代 [FormField]，但返回的是存在错误的字段组成的 [Set]。
 
 ### validateGranularly
 
@@ -68,12 +70,12 @@ See also:
 Set<FormFieldState<Object?>> validateGranularly()
 ```
 
-Validates every [FormField] that is a descendant of this [Form], and returns a [Set] of [FormFieldState] of the invalid field(s) only, if any.
+校验作为此 [Form] 后代的每个 [FormField]，仅返回无效字段（如果有）对应的 [FormFieldState] 组成的 [Set]。
 
-This method can be useful to highlight field(s) with errors.
+此方法有助于高亮标出存在错误的字段。
 
-The form will rebuild to report the results.
+该表单会重建以反映校验结果。
 
-See also:
-- [validate], which also validates descendant [FormField]s, and return true if there are no errors.
+另请参阅：
 
+- [validate]，它同样会校验后代 [FormField]，如果没有错误则返回 true。

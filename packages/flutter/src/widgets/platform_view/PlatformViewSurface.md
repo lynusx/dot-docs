@@ -3,18 +3,18 @@ title: PlatformViewSurface
 slug: PlatformViewSurface-class
 ---
 
-Integrates a platform view with Flutter's compositor, touch, and semantics subsystems.
+将一个平台视图与 Flutter 的合成器（compositor）、触摸和语义（semantics）子系统集成在一起。
 
-The compositor integration is done by adding a [PlatformViewLayer] to the layer tree. [PlatformViewSurface] isn't supported on all platforms (e.g on Android platform views can be composited by using a [TextureLayer] or [AndroidViewSurface]). Custom Flutter embedders can support [PlatformViewLayer]s by implementing a SystemCompositor.
+合成器的集成是通过向图层树中添加一个 [PlatformViewLayer] 来完成的。并非所有平台都支持 [PlatformViewSurface]（例如在 Android 上，平台视图可以通过 [TextureLayer] 或 [AndroidViewSurface] 来合成）。自定义的 Flutter 嵌入器可以通过实现 SystemCompositor 来支持 [PlatformViewLayer]。
 
-The widget fills all available space, the parent of this object must provide bounded layout constraints.
+此组件会填充所有可用空间，此对象的父级必须提供有界的布局约束。
 
-If the associated platform view is not created the [PlatformViewSurface] does not paint any contents.
+如果关联的平台视图尚未创建，[PlatformViewSurface] 不会绘制任何内容。
 
-See also:
+另请参阅：
 
-- [AndroidView] which embeds an Android platform view in the widget hierarchy using a [TextureLayer].
-- [UiKitView] which embeds an iOS platform view in the widget hierarchy.
+- [AndroidView]：使用 [TextureLayer] 在组件层级中嵌入一个 Android 平台视图。
+- [UiKitView]：在组件层级中嵌入一个 iOS 平台视图。
 
 ## 构造函数
 
@@ -29,21 +29,23 @@ const PlatformViewSurface({
 })
 ```
 
-Construct a [PlatformViewSurface].
+构造一个 [PlatformViewSurface]。
 
 ## 实例属性
 
 ### controller
-The controller for the platform view integrated by this [PlatformViewSurface].
 
-[PlatformViewController] is used for dispatching touch events to the platform view. [PlatformViewController.viewId] identifies the platform view whose contents are painted by this widget.
+由此 [PlatformViewSurface] 集成的平台视图的控制器。
+
+[PlatformViewController] 用于把触摸事件分发给平台视图。[PlatformViewController.viewId] 用于标识由此组件绘制内容的平台视图。
 
 ### gestureRecognizers
-Which gestures should be forwarded to the PlatformView.
+
+应转发给 PlatformView 的手势。
 
 {@macro flutter.widgets.AndroidView.gestureRecognizers.descHead}
 
-For example, with the following setup vertical drags will not be dispatched to the platform view as the vertical drag gesture is claimed by the parent [GestureDetector].
+例如，在以下设置中，垂直方向的拖动手势不会被分发给平台视图，因为该垂直拖动手势已被父级 [GestureDetector] 认领。
 
 ```dart
 GestureDetector(
@@ -56,7 +58,7 @@ GestureDetector(
 )
 ```
 
-To get the [PlatformViewSurface] to claim the vertical drag gestures we can pass a vertical drag gesture recognizer factory in [gestureRecognizers] e.g:
+要让 [PlatformViewSurface] 能够认领垂直拖动手势，可以在 [gestureRecognizers] 中传入一个垂直拖动手势识别器工厂，例如：
 
 ```dart
 GestureDetector(
@@ -80,5 +82,5 @@ GestureDetector(
 {@macro flutter.widgets.AndroidView.gestureRecognizers.descFoot}
 
 ### hitTestBehavior
-{@macro flutter.widgets.AndroidView.hitTestBehavior}
 
+{@macro flutter.widgets.AndroidView.hitTestBehavior}

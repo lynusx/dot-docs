@@ -3,7 +3,7 @@ title: PasteTextIntent
 slug: PasteTextIntent-class
 ---
 
-An [Intent] to paste text from [Clipboard] to the field.
+一个用于将文本从 [Clipboard] 粘贴到文本框的 [Intent]。
 
 ## 构造函数
 
@@ -13,10 +13,10 @@ An [Intent] to paste text from [Clipboard] to the field.
 const PasteTextIntent(SelectionChangedCause cause)
 ```
 
-Creates an instance of [PasteTextIntent].
+创建一个 [PasteTextIntent] 实例。
 
 ## 实例属性
 
 ### cause
-{@macro flutter.widgets.TextEditingIntents.cause}
 
+{@macro flutter.widgets.TextEditingIntents.cause}

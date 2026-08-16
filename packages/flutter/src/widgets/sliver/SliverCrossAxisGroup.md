@@ -3,27 +3,27 @@ title: SliverCrossAxisGroup
 slug: SliverCrossAxisGroup-class
 ---
 
-A sliver that places multiple sliver children in a linear array along the cross axis.
+一个沿横轴以线性数组方式排列多个 sliver 子组件的 sliver。
 
-## Layout algorithm
+## 布局算法
 
-_This section describes how the framework causes [RenderSliverCrossAxisGroup] to position its children._
+_本节描述了框架如何使 [RenderSliverCrossAxisGroup] 对其子组件进行定位。_
 
-Layout for a [RenderSliverCrossAxisGroup] has four steps:
+[RenderSliverCrossAxisGroup] 的布局分为四个步骤：
 
-1. Layout each child with a null or zero flex factor with cross axis constraint being whatever cross axis space is remaining after laying out any previous sliver. Slivers with null or zero flex factor should determine their own [SliverGeometry.crossAxisExtent]. For example, the [SliverConstrainedCrossAxis] widget uses either [SliverConstrainedCrossAxis.maxExtent] or [SliverConstraints.crossAxisExtent], deciding between whichever is smaller. 2. Divide up the remaining cross axis space among the children with non-zero flex factors according to their flex factor. For example, a child with a flex factor of 2.0 will receive twice the amount of cross axis space as a child with a flex factor 1.0. 3. Layout each of the remaining children with the cross axis constraint allocated in the previous step. 4. Set the geometry to that of whichever child has the longest [SliverGeometry.scrollExtent] with the [SliverGeometry.crossAxisExtent] adjusted to [SliverConstraints.crossAxisExtent].
+1. 对 flex 因子为 null 或 0 的每个子组件进行布局，其横轴约束为布局完之前所有 sliver 后剩余的横轴空间。flex 因子为 null 或 0 的 sliver 应自行决定其 [SliverGeometry.crossAxisExtent]。例如，[SliverConstrainedCrossAxis] 组件会在 [SliverConstrainedCrossAxis.maxExtent] 和 [SliverConstraints.crossAxisExtent] 之间取较小者。2. 按 flex 因子的比例，将剩余的横轴空间分配给 flex 因子非零的子组件。例如，flex 因子为 2.0 的子组件获得的横轴空间将是 flex 因子为 1.0 的子组件的两倍。3. 使用上一步分配到的横轴约束对剩余的每个子组件进行布局。4. 将几何信息设置为 [SliverGeometry.scrollExtent] 最长的那个子组件的几何信息，并将 [SliverGeometry.crossAxisExtent] 调整为 [SliverConstraints.crossAxisExtent]。
 
 {@tool dartpad}
-In this sample the [SliverCrossAxisGroup] sizes its three [children] so that the first normal [SliverList] has a flex factor of 1, the second [SliverConstrainedCrossAxis] has a flex factor of 0 and a maximum cross axis extent of 200.0, and the third [SliverCrossAxisExpanded] has a flex factor of 2.
+在此示例中，[SliverCrossAxisGroup] 对其三个 [children] 进行了大小调整：第一个普通的 [SliverList] 的 flex 因子为 1，第二个 [SliverConstrainedCrossAxis] 的 flex 因子为 0、最大横轴范围为 200.0，第三个 [SliverCrossAxisExpanded] 的 flex 因子为 2。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_cross_axis_group.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SliverCrossAxisExpanded], which is the [ParentDataWidget] for setting a flex value to a widget.
-- [SliverConstrainedCrossAxis], which is a [RenderObjectWidget] for setting an extent to constrain the widget to.
-- [SliverMainAxisGroup], which is the [RenderObjectWidget] for laying out multiple slivers along the main axis.
+- [SliverCrossAxisExpanded]：用于为组件设置 flex 值的 [ParentDataWidget]。
+- [SliverConstrainedCrossAxis]：用于设置约束组件范围的 [RenderObjectWidget]。
+- [SliverMainAxisGroup]：用于沿主轴排列多个 sliver 的 [RenderObjectWidget]。
 
 ## 构造函数
 
@@ -33,5 +33,4 @@ See also:
 const SliverCrossAxisGroup({Key? key, required List<Widget> slivers})
 ```
 
-Creates a sliver that places sliver children in a linear array along the cross axis.
-
+创建一个沿横轴以线性数组方式排列 sliver 子组件的 sliver。

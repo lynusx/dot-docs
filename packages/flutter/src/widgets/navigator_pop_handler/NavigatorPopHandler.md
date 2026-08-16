@@ -3,28 +3,28 @@ title: NavigatorPopHandler
 slug: NavigatorPopHandler-class
 ---
 
-Enables the handling of system back gestures.
+支持处理系统返回手势。
 
-Typically wraps a nested [Navigator] widget and allows it to handle system back gestures in the [onPopWithResult] callback.
+通常包裹一个嵌套的 [Navigator] 组件，使其能够在 [onPopWithResult] 回调中处理系统返回手势。
 
-The type parameter `<T>` indicates the type of the [Route]'s return value, which is passed to [onPopWithResult].
+类型参数 `<T>` 表示 [Route] 返回值的类型，该值会被传递给 [onPopWithResult]。
 
 {@tool dartpad}
-This sample demonstrates how to use this widget to properly handle system back gestures when using nested [Navigator]s.
+此示例演示了在使用嵌套 [Navigator] 时，如何用此组件正确处理系统返回手势。
 
 ** See code in examples/api/lib/widgets/navigator_pop_handler/navigator_pop_handler.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This sample demonstrates how to use this widget to properly handle system back gestures with a bottom navigation bar whose tabs each have their own nested [Navigator]s.
+此示例演示了当底部导航栏的每个标签页各自拥有独立的嵌套 [Navigator] 时，如何用此组件正确处理系统返回手势。
 
 ** See code in examples/api/lib/widgets/navigator_pop_handler/navigator_pop_handler.1.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [PopScope], which allows toggling the ability of a [Navigator] to handle pops.
-- [NavigationNotification], which indicates whether a [Navigator] in a subtree can handle pops.
+- [PopScope]，它允许切换 [Navigator] 是否具备处理 pop 的能力。
+- [NavigationNotification]，它指示某个子树中的 [Navigator] 是否能够处理 pop。
 
 ## 构造函数
 
@@ -40,37 +40,40 @@ const NavigatorPopHandler({
 })
 ```
 
-Creates an instance of [NavigatorPopHandler].
+创建一个 [NavigatorPopHandler] 实例。
 
 ## 实例属性
 
 ### child
-The widget to place below this in the widget tree.
 
-Typically this is a [Navigator] that will handle the pop when [onPopWithResult] is called.
+放置在组件树中此组件之下的组件。
+
+通常这是一个会在 [onPopWithResult] 被调用时处理 pop 的 [Navigator]。
 
 ### enabled
-Whether this widget's ability to handle system back gestures is enabled or disabled.
 
-When false, there will be no effect on system back gestures. If provided, [onPop] will still be called.
+此组件处理系统返回手势的能力是否被启用。
 
-This can be used, for example, when the nested [Navigator] is no longer active but remains in the widget tree, such as in an inactive tab.
+为 false 时，不会对系统返回手势产生任何影响。若提供了 [onPop]，它仍会被调用。
 
-Defaults to true.
+例如，当嵌套的 [Navigator] 不再处于活动状态但仍保留在组件树中时（例如处于一个非活动标签页中），可以使用此属性。
+
+默认为 true。
 
 ### onPop
-Called when a handleable pop event happens.
 
-For example, a pop is handleable when a [Navigator] in [child] has multiple routes on its stack. It's not handleable when it has only a single route, and so [onPop] will not be called.
+当发生一个可处理的 pop 事件时调用。
 
-Typically this is used to pop the [Navigator] in [child]. See the sample code on [NavigatorPopHandler] for a full example of this.
+例如，当 [child] 中的 [Navigator] 的路由栈上有多个路由时，pop 是可处理的；当只有单个路由时则不可处理，此时 [onPop] 不会被调用。
+
+通常用它来 pop [child] 中的 [Navigator]。完整示例请参阅 [NavigatorPopHandler] 上的示例代码。
 
 ### onPopWithResult
-Called when a handleable pop event happens.
 
-For example, a pop is handleable when a [Navigator] in [child] has multiple routes on its stack. It's not handleable when it has only a single route, and so [onPopWithResult] will not be called.
+当发生一个可处理的 pop 事件时调用。
 
-Typically this is used to pop the [Navigator] in [child]. See the sample code on [NavigatorPopHandler] for a full example of this.
+例如，当 [child] 中的 [Navigator] 的路由栈上有多个路由时，pop 是可处理的；当只有单个路由时则不可处理，此时 [onPopWithResult] 不会被调用。
 
-The passed `result` is the result of the popped [Route].
+通常用它来 pop [child] 中的 [Navigator]。完整示例请参阅 [NavigatorPopHandler] 上的示例代码。
 
+传入的 `result` 是被 pop 的 [Route] 的结果。

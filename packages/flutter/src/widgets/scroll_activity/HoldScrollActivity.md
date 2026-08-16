@@ -3,11 +3,11 @@ title: HoldScrollActivity
 slug: HoldScrollActivity-class
 ---
 
-A scroll activity that does nothing but can be released to resume normal idle behavior.
+一个不执行任何操作、但可以被释放以恢复正常空闲行为的滚动活动。
 
-This is used while the user is touching the [Scrollable] but before the touch has become a [Drag].
+用于用户正在触摸 [Scrollable]、但该触摸尚未变为 [Drag] 的这段时间。
 
-For the purposes of [ScrollNotification]s, this activity does not constitute scrolling, and does not prevent the user from interacting with the contents of the [Scrollable] (unlike when a drag has begun or there is a scroll animation underway).
+就 [ScrollNotification] 而言，该活动不构成滚动，也不会阻止用户与 [Scrollable] 的内容进行交互（这一点与拖动已开始或滚动动画正在进行时不同）。
 
 ## 构造函数
 
@@ -20,10 +20,10 @@ HoldScrollActivity({
 })
 ```
 
-Creates a scroll activity that does nothing.
+创建一个不执行任何操作的滚动活动。
 
 ## 实例属性
 
 ### onHoldCanceled
-Called when [dispose] is called.
 
+在调用 [dispose] 时被调用。

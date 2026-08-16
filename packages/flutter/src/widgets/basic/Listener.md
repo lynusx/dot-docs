@@ -3,22 +3,22 @@ title: Listener
 slug: Listener-class
 ---
 
-A widget that calls callbacks in response to common pointer events.
+一个响应常见指针事件而调用回调的组件。
 
-It listens to events that can construct gestures, such as when the pointer is pressed, moved, then released or canceled.
+它监听可以构成手势的事件，例如指针被按下、移动、然后释放或取消。
 
-It does not listen to events that are exclusive to mouse, such as when the mouse enters, exits or hovers a region without pressing any buttons. For these events, use [MouseRegion].
+它不监听鼠标独有的事件，例如鼠标在未按下任何按钮的情况下进入、离开或悬停在某个区域上方。对于这些事件，请使用 [MouseRegion]。
 
-Rather than listening for raw pointer events, consider listening for higher-level gestures using [GestureDetector].
+与其监听原始指针事件，不如考虑使用 [GestureDetector] 来监听更高层级的手势。
 
-## Layout behavior
+## 布局行为
 
-_See [BoxConstraints] for an introduction to box layout models._
+_关于盒模型布局的入门介绍，请参阅 [BoxConstraints]。_
 
-If it has a child, this widget defers to the child for sizing behavior. If it does not have a child, it grows to fit the parent instead.
+如果该组件有子组件，则由子组件决定尺寸调整行为。如果没有子组件，它会扩展以适应父组件。
 
 {@tool dartpad}
-This example makes a [Container] react to being touched, showing a count of the number of pointer downs and ups.
+本示例让一个 [Container] 对触摸做出反应，显示指针按下和抬起的次数。
 
 ** See code in examples/api/lib/widgets/basic/listener.0.dart **
 {@end-tool}
@@ -44,45 +44,54 @@ const Listener({
 })
 ```
 
-Creates a widget that forwards point events to callbacks.
+创建一个将指针事件转发给回调的组件。
 
-The [behavior] argument defaults to [HitTestBehavior.deferToChild].
+[behavior] 参数默认为 [HitTestBehavior.deferToChild]。
 
 ## 实例属性
 
 ### behavior
-How to behave during hit testing.
+
+在命中测试期间应如何表现。
 
 ### onPointerCancel
-Called when the input from a pointer that triggered an [onPointerDown] is no longer directed towards this receiver.
+
+当触发过 [onPointerDown] 的指针的输入不再指向该接收者时调用。
 
 ### onPointerDown
-Called when a pointer comes into contact with the screen (for touch pointers), or has its button pressed (for mouse pointers) at this widget's location.
+
+当指针在该组件所在位置接触屏幕（对触摸指针而言），或按下按钮（对鼠标指针而言）时调用。
 
 ### onPointerHover
-Called when a pointer that has not triggered an [onPointerDown] changes position.
 
-This is only fired for pointers which report their location when not down (e.g. mouse pointers, but not most touch pointers).
+当尚未触发过 [onPointerDown] 的指针改变位置时调用。
+
+这只对那些在未按下时也会上报其位置的指针触发（例如鼠标指针，但大多数触摸指针不会）。
 
 ### onPointerMove
-Called when a pointer that triggered an [onPointerDown] changes position.
+
+当触发过 [onPointerDown] 的指针改变位置时调用。
 
 ### onPointerPanZoomEnd
-Called when a pan/zoom finishes.
+
+当平移/缩放（pan/zoom）结束时调用。
 
 ### onPointerPanZoomStart
-Called when a pan/zoom begins such as from a trackpad gesture.
+
+当平移/缩放开始时调用，例如触控板手势开始时。
 
 ### onPointerPanZoomUpdate
-Called when a pan/zoom is updated.
+
+当平移/缩放更新时调用。
 
 ### onPointerSignal
-Called when a pointer signal occurs over this object.
 
-See also:
+当一个指针信号（pointer signal）在该对象上方发生时调用。
 
-- [PointerSignalEvent], which goes into more detail on pointer signal events.
+另请参阅：
+
+- [PointerSignalEvent]，其中更详细地介绍了指针信号事件。
 
 ### onPointerUp
-Called when a pointer that triggered an [onPointerDown] is no longer in contact with the screen.
 
+当触发过 [onPointerDown] 的指针不再接触屏幕时调用。

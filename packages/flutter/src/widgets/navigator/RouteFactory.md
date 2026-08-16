@@ -7,11 +7,10 @@ slug: RouteFactory-typedef
 typedef RouteFactory = Route<dynamic>? Function(RouteSettings settings)
 ```
 
-Creates a route for the given route settings.
+根据给定的路由设置创建一个路由。
 
-Used by [Navigator.onGenerateRoute].
+由 [Navigator.onGenerateRoute] 使用。
 
-See also:
+另请参阅：
 
-- [Navigator], which is where all the [Route]s end up.
-
+- [Navigator]，所有 [Route] 最终都会汇集到这里。

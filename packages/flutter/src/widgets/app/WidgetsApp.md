@@ -3,24 +3,24 @@ title: WidgetsApp
 slug: WidgetsApp-class
 ---
 
-A convenience widget that wraps a number of widgets that are commonly required for an application.
+一个便捷组件，包装了应用常用的一系列组件。
 
-One of the primary roles that [WidgetsApp] provides is binding the system back button to popping the [Navigator] or quitting the application.
+[WidgetsApp] 的主要作用之一，是将系统的返回按钮与弹出 [Navigator] 或退出应用绑定起来。
 
-It is used by both [MaterialApp] and [CupertinoApp] to implement base functionality for an app.
+[MaterialApp] 和 [CupertinoApp] 都使用它来实现应用的基础功能。
 
-Find references to many of the widgets that [WidgetsApp] wraps in the "See also" section.
+在"另请参阅"部分可以找到 [WidgetsApp] 所包装的许多组件的引用。
 
-See also:
+另请参阅：
 
-- [CheckedModeBanner], which displays a [Banner] saying "DEBUG" when running in debug mode.
-- [DefaultTextStyle], the text style to apply to descendant [Text] widgets without an explicit style.
-- [MediaQuery], which establishes a subtree in which media queries resolve to a [MediaQueryData].
-- [Localizations], which defines the [Locale] for its `child`.
-- [Title], a widget that describes this app in the operating system.
-- [Navigator], a widget that manages a set of child widgets with a stack discipline.
-- [Overlay], a widget that manages a [Stack] of entries that can be managed independently.
-- [SemanticsDebugger], a widget that visualizes the semantics for the child.
+- [CheckedModeBanner]，在调试模式下运行时显示 "DEBUG" 字样的 [Banner]。
+- [DefaultTextStyle]，应用于没有显式指定样式的后代 [Text] 组件的文字样式。
+- [MediaQuery]，建立一个子树，在其中媒体查询会解析为一个 [MediaQueryData]。
+- [Localizations]，为其 `child` 定义 [Locale]。
+- [Title]，一个向操作系统描述本应用的组件。
+- [Navigator]，一个按栈规则管理一组子组件的组件。
+- [Overlay]，一个管理一组可独立管理的条目所构成的 [Stack] 的组件。
+- [SemanticsDebugger]，一个将子组件的语义可视化的组件。
 
 ## 构造函数
 
@@ -64,28 +64,28 @@ WidgetsApp({
 })
 ```
 
-Creates a widget that wraps a number of widgets that are commonly required for an application.
+创建一个包装了应用常用的一系列组件的组件。
 
-Most callers will want to use the [home] or [routes] parameters, or both. The [home] parameter is a convenience for the following [routes] map:
+大多数调用者会想使用 [home] 或 [routes] 参数，或两者都用。[home] 参数是以下 [routes] 映射的一种便捷写法：
 
 ```dart
 <String, WidgetBuilder>{ '/': (BuildContext context) => myWidget }
 ```
 
-It is possible to specify both [home] and [routes], but only if [routes] does _not_ contain an entry for `'/'`. Conversely, if [home] is omitted, [routes] _must_ contain an entry for `'/'`.
+可以同时指定 [home] 和 [routes]，但前提是 [routes] 中**不**包含 `'/'` 对应的条目。反之，如果省略了 [home]，则 [routes] **必须**包含 `'/'` 对应的条目。
 
-If [home] or [routes] are not null, the routing implementation needs to know how to appropriately build [PageRoute]s. This can be achieved by supplying the [pageRouteBuilder] parameter. The [pageRouteBuilder] is used by [MaterialApp] and [CupertinoApp] to create [MaterialPageRoute]s and [CupertinoPageRoute], respectively.
+如果 [home] 或 [routes] 不为 null，路由的实现需要知道该如何正确构建 [PageRoute]。可以通过提供 [pageRouteBuilder] 参数来实现这一点。[MaterialApp] 和 [CupertinoApp] 分别使用 [pageRouteBuilder] 来创建 [MaterialPageRoute] 和 [CupertinoPageRoute]。
 
-The [builder] parameter is designed to provide the ability to wrap the visible content of the app in some other widget. It is recommended that you use [home] rather than [builder] if you intend to only display a single route in your app.
+[builder] 参数的设计目的，是提供在应用可见内容之外再包装其他组件的能力。如果你只打算在应用中显示单一路由，建议使用 [home] 而不是 [builder]。
 
-[WidgetsApp] is also able to provide a custom implementation of routing via the [onGenerateRoute] and [onUnknownRoute] parameters. These parameters correspond to [Navigator.onGenerateRoute] and [Navigator.onUnknownRoute]. If [home], [routes], and [builder] are null, or if they fail to create a requested route, [onGenerateRoute] will be invoked. If that fails, [onUnknownRoute] will be invoked.
+[WidgetsApp] 也可以通过 [onGenerateRoute] 和 [onUnknownRoute] 参数提供自定义的路由实现。这两个参数分别对应 [Navigator.onGenerateRoute] 和 [Navigator.onUnknownRoute]。如果 [home]、[routes] 和 [builder] 均为 null，或它们无法创建所请求的路由，则会调用 [onGenerateRoute]；如果该调用也失败，则会调用 [onUnknownRoute]。
 
-The [pageRouteBuilder] is called to create a [PageRoute] that wraps newly built routes. If the [builder] is non-null and the [onGenerateRoute] argument is null, then the [builder] will be provided only with the context and the child widget, whereas the [pageRouteBuilder] will be provided with [RouteSettings]; in that configuration, the [navigatorKey], [onUnknownRoute], [navigatorObservers], and [initialRoute] properties must have their default values, as they will have no effect.
+调用 [pageRouteBuilder] 是为了创建一个包装新构建路由的 [PageRoute]。如果 [builder] 非空且 [onGenerateRoute] 参数为空，那么 [builder] 只会得到 context 和子组件，而 [pageRouteBuilder] 则会得到 [RouteSettings]；在这种配置下，[navigatorKey]、[onUnknownRoute]、[navigatorObservers] 和 [initialRoute] 属性必须保持默认值，因为它们不会起作用。
 
-The `supportedLocales` argument must be a list of one or more elements. By default supportedLocales is `[const Locale('en', 'US')]`.
+`supportedLocales` 参数必须是一个包含一个或多个元素的列表。默认情况下，supportedLocales 为 `[const Locale('en', 'US')]`。
 
 {@tool dartpad}
-This sample shows a basic Flutter application using [WidgetsApp].
+本示例展示了一个使用 [WidgetsApp] 的基础 Flutter 应用。
 
 ** See code in examples/api/lib/widgets/app/widgets_app.widgets_app.0.dart **
 {@end-tool}
@@ -126,60 +126,66 @@ WidgetsApp.router({
 })
 ```
 
-Creates a [WidgetsApp] that uses the [Router] instead of a [Navigator].
+创建一个使用 [Router] 而非 [Navigator] 的 [WidgetsApp]。
 
 {@template flutter.widgets.WidgetsApp.router}
-If the [routerConfig] is provided, the other router related delegates, [routeInformationParser], [routeInformationProvider], [routerDelegate], and [backButtonDispatcher], must all be null.
+如果提供了 [routerConfig]，则其他与路由相关的委托——[routeInformationParser]、[routeInformationProvider]、[routerDelegate] 和 [backButtonDispatcher]——都必须为 null。
 {@endtemplate}
 
 ## 静态属性
 
 ### debugAllowBannerOverride
-If false, prevents the debug banner from being visible.
 
-Used by the `debugAllowBanner` VM service extension.
+如果为 false，则阻止调试横幅显示出来。
 
-This is how `flutter run` turns off the banner when you take a screen shot with "s".
+被 `debugAllowBanner` VM service 扩展使用。
+
+这就是当你按 "s" 截图时，`flutter run` 用来关闭横幅的机制。
 
 ### debugShowWidgetInspectorOverride
-no setter
-If true, forces the widget inspector to be visible.
 
-Deprecated. Use WidgetsBinding.instance.debugShowWidgetInspectorOverrideNotifier.value instead.
+无 setter
+如果为 true，将强制显示组件检查器。
 
-Overrides the `debugShowWidgetInspector` value set in [WidgetsApp].
+已废弃。请改用 WidgetsBinding.instance.debugShowWidgetInspectorOverrideNotifier.value。
 
-Used by the `debugShowWidgetInspector` debugging extension.
+覆盖 [WidgetsApp] 中设置的 `debugShowWidgetInspector` 值。
 
-The inspector allows the selection of a location on your device or emulator and view what widgets and render objects associated with it. An outline of the selected widget and some summary information is shown on device and more detailed information is shown in the IDE or DevTools.
+被 `debugShowWidgetInspector` 调试扩展使用。
+
+该检查器允许在你的设备或模拟器上选取一个位置，并查看与之关联的组件和渲染对象。设备上会显示所选组件的轮廓及一些概要信息，更详细的信息则显示在 IDE 或 DevTools 中。
 
 ### defaultActions
-The default value of [WidgetsApp.actions].
+
+[WidgetsApp.actions] 的默认值。
 
 ### defaultShortcuts
-no setter
-Generates the default shortcut key bindings based on the [defaultTargetPlatform].
 
-Used by [WidgetsApp] to assign a default value to [WidgetsApp.shortcuts].
+无 setter
+根据 [defaultTargetPlatform] 生成默认的快捷键绑定。
+
+被 [WidgetsApp] 用来为 [WidgetsApp.shortcuts] 赋予默认值。
 
 ### showPerformanceOverlayOverride
-If true, forces the performance overlay to be visible in all instances.
 
-Used by the `showPerformanceOverlay` VM service extension.
+如果为 true，将强制在所有实例中显示性能叠加层。
+
+被 `showPerformanceOverlay` VM service 扩展使用。
 
 ## 实例属性
 
 ### actions
-{@template flutter.widgets.widgetsApp.actions}
-The default map of intent keys to actions for the application.
 
-By default, this is the output of [WidgetsApp.defaultActions], called with [defaultTargetPlatform]. Specifying [actions] for an app overrides the default, so if you wish to modify the default [actions], you can call [WidgetsApp.defaultActions] and modify the resulting map, passing it as the [actions] for this app. You may also add to the bindings, or override specific bindings for a widget subtree, by adding your own [Actions] widget.
+{@template flutter.widgets.widgetsApp.actions}
+应用的 intent 键到 action 的默认映射表。
+
+默认情况下，这是以 [defaultTargetPlatform] 为参数调用 [WidgetsApp.defaultActions] 的结果。为应用指定 [actions] 会覆盖默认值，因此如果你想修改默认的 [actions]，可以调用 [WidgetsApp.defaultActions]，修改返回的映射表，再将其作为本应用的 [actions] 传入。你也可以通过添加自己的 [Actions] 组件来追加绑定，或为某个组件子树覆盖特定的绑定。
 {@endtemplate}
 
 {@tool snippet}
-This example shows how to add a single action handling an [ActivateAction] to the default actions without needing to add your own [Actions] widget.
+本示例展示了如何为默认 actions 添加一个处理 [ActivateAction] 的单一 action，而无需添加自己的 [Actions] 组件。
 
-Alternatively, you could insert a [Actions] widget with just the mapping you want to add between the [WidgetsApp] and its child and get the same effect.
+另外，你也可以在 [WidgetsApp] 与其子组件之间插入一个只包含你想添加的映射的 [Actions] 组件，达到同样的效果。
 
 ```dart
 Widget build(BuildContext context) {
@@ -200,259 +206,281 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
 {@template flutter.widgets.widgetsApp.actions.seeAlso}
-See also:
+另请参阅：
 
-- The [shortcuts] parameter, which defines the default set of shortcuts for the application.
-- The [Shortcuts] widget, which defines a keyboard mapping.
-- The [Actions] widget, which defines the mapping from intent to action.
-- The [Intent] and [Action] classes, which allow definition of new actions.
-{@endtemplate}
+- [shortcuts] 参数，定义了应用的默认快捷键集合。
+- [Shortcuts] 组件，定义键盘映射。
+- [Actions] 组件，定义从 intent 到 action 的映射。
+- [Intent] 和 [Action] 类，可用于定义新的 action。
+  {@endtemplate}
 
 ### backButtonDispatcher
+
 {@template flutter.widgets.widgetsApp.backButtonDispatcher}
-A delegate that decide whether to handle the Android back button intent.
+一个决定是否处理 Android 返回按钮 intent 的委托。
 
-This object will be used by the underlying [Router].
+该对象会被底层的 [Router] 使用。
 
-If this is not provided, the widgets app will create a [RootBackButtonDispatcher] by default.
+如果未提供该参数，widgets app 默认会创建一个 [RootBackButtonDispatcher]。
 
-See also:
+另请参阅：
 
-- [Router.backButtonDispatcher], which receives this object when this widget builds the [Router].
-{@endtemplate}
+- [Router.backButtonDispatcher]，本组件构建 [Router] 时会接收该对象。
+  {@endtemplate}
 
 ### builder
+
 {@template flutter.widgets.widgetsApp.builder}
-A builder for inserting widgets above the [Navigator] or - when the [WidgetsApp.router] constructor is used - above the [Router] but below the other widgets created by the [WidgetsApp] widget, or for replacing the [Navigator]/[Router] entirely.
+一个构建器，用于在 [Navigator] 之上（或在使用 [WidgetsApp.router] 构造函数时，在 [Router] 之上但在 [WidgetsApp] 组件创建的其他组件之下）插入组件，或用于完全替换 [Navigator]/[Router]。
 
-For example, from the [BuildContext] passed to this method, the [Directionality], [Localizations], [DefaultTextStyle], [MediaQuery], etc, are all available. They can also be overridden in a way that impacts all the routes in the [Navigator] or [Router].
+例如，从传给该方法的 [BuildContext] 中，可以获取 [Directionality]、[Localizations]、[DefaultTextStyle]、[MediaQuery] 等。它们也可以被以某种方式覆盖，从而影响 [Navigator] 或 [Router] 中的所有路由。
 
-This is rarely useful, but can be used in applications that wish to override those defaults, e.g. to force the application into right-to-left mode despite being in English, or to override the [MediaQuery] metrics (e.g. to leave a gap for advertisements shown by a plugin from OEM code).
+这种用法很少见，但可用于希望覆盖这些默认值的应用，例如强制应用以从右到左模式运行（尽管使用的是英语），或覆盖 [MediaQuery] 的度量值（例如为 OEM 代码中插件显示的广告留出空间）。
 
-For specifically overriding the [title] with a value based on the [Localizations], consider [onGenerateTitle] instead.
+如果要基于 [Localizations] 专门覆盖 [title]，请改用 [onGenerateTitle]。
 
-The [builder] callback is passed two arguments, the [BuildContext] (as `context`) and a [Navigator] or [Router] widget (as `child`).
+[builder] 回调会接收两个参数：[BuildContext]（作为 `context`）和一个 [Navigator] 或 [Router] 组件（作为 `child`）。
 
-If no routes are provided to the regular [WidgetsApp] constructor using [home], [routes], [onGenerateRoute], or [onUnknownRoute], the `child` will be null, and it is the responsibility of the [builder] to provide the application's routing machinery.
+如果没有通过 [home]、[routes]、[onGenerateRoute] 或 [onUnknownRoute] 为常规的 [WidgetsApp] 构造函数提供任何路由，则 `child` 将为 null，此时由 [builder] 负责提供应用的路由机制。
 
-If routes _are_ provided to the regular [WidgetsApp] constructor using one or more of those properties or if the [WidgetsApp.router] constructor is used, then `child` is not null, and the returned value should include the `child` in the widget subtree; if it does not, then the application will have no [Navigator] or [Router] and the routing related properties (i.e. [navigatorKey], [home], [routes], [onGenerateRoute], [onUnknownRoute], [initialRoute], [navigatorObservers], [routeInformationProvider], [backButtonDispatcher], [routerDelegate], and [routeInformationParser]) are ignored.
+如果通过上述一个或多个属性为常规的 [WidgetsApp] 构造函数**确实**提供了路由，或者使用了 [WidgetsApp.router] 构造函数，则 `child` 不为 null，返回值应在其组件子树中包含该 `child`；如果没有包含，应用将不会有 [Navigator] 或 [Router]，并且与路由相关的属性（即 [navigatorKey]、[home]、[routes]、[onGenerateRoute]、[onUnknownRoute]、[initialRoute]、[navigatorObservers]、[routeInformationProvider]、[backButtonDispatcher]、[routerDelegate] 和 [routeInformationParser]）将被忽略。
 
-If [builder] is null, it is as if a builder was specified that returned the `child` directly. If it is null, routes must be provided using one of the other properties listed above.
+如果 [builder] 为 null，效果等同于指定了一个直接返回 `child` 的构建器。此时，必须使用上述其他属性之一来提供路由。
 
-Unless a [Navigator] is provided, either implicitly from [builder] being null, or by a [builder] including its `child` argument, or by a [builder] explicitly providing a [Navigator] of its own, or by the [routerDelegate] building one, widgets and APIs such as [Hero], [Navigator.push] and [Navigator.pop], will not function.
+除非通过以下方式之一提供了 [Navigator]——[builder] 为 null 时隐式提供、[builder] 包含了它的 `child` 参数、[builder] 显式提供了自己的 [Navigator]，或 [routerDelegate] 构建了一个——否则诸如 [Hero]、[Navigator.push] 和 [Navigator.pop] 之类的组件和 API 都将无法正常工作。
 {@endtemplate}
 
 ### color
-{@template flutter.widgets.widgetsApp.color}
-The primary color to use for the application in the operating system interface.
 
-For example, on Android this is the color used for the application in the application switcher.
+{@template flutter.widgets.widgetsApp.color}
+在操作系统界面中用于本应用的主色。
+
+例如，在 Android 上，这是应用切换器中用于该应用的颜色。
 {@endtemplate}
 
 ### debugShowCheckedModeBanner
+
 {@template flutter.widgets.widgetsApp.debugShowCheckedModeBanner}
-Turns on a little "DEBUG" banner in debug mode to indicate that the app is in debug mode. This is on by default (in debug mode), to turn it off, set the constructor argument to false. In release mode this has no effect.
+在调试模式下打开一个小的 "DEBUG" 横幅，用以表明应用处于调试模式。该选项（在调试模式下）默认开启，要关闭它，请将构造函数参数设为 false。在发布模式下该选项无效。
 
-To get this banner in your application if you're not using WidgetsApp, include a [CheckedModeBanner] widget in your app.
+如果你没有使用 WidgetsApp，但想在应用中显示该横幅，可以在应用中加入一个 [CheckedModeBanner] 组件。
 
-This banner is intended to deter people from complaining that your app is slow when it's in debug mode. In debug mode, Flutter enables a large number of expensive diagnostics to aid in development, and so performance in debug mode is not representative of what will happen in release mode.
+该横幅旨在防止用户在应用处于调试模式时抱怨应用运行缓慢。在调试模式下，Flutter 会启用大量开销较大的诊断功能以辅助开发，因此调试模式下的性能并不能代表发布模式下的实际表现。
 {@endtemplate}
 
 ### debugShowWidgetInspector
-Turns on an overlay that enables inspecting the widget tree.
 
-The inspector is only available in debug mode as it depends on [RenderObject.debugDescribeChildren] which should not be called outside of debug mode.
+打开一个可以检查组件树的叠加层。
+
+由于该检查器依赖于 [RenderObject.debugDescribeChildren]（不应在调试模式之外调用），因此它仅在调试模式下可用。
 
 ### exitWidgetSelectionButtonBuilder
-Builds the widget the [WidgetInspector] uses to exit selection mode.
 
-This lets [MaterialApp] and [CupertinoApp] use an appropriately styled button for their design systems without requiring [WidgetInspector] to depend on the Material or Cupertino packages.
+构建 [WidgetInspector] 用于退出选择模式的组件。
+
+这使得 [MaterialApp] 和 [CupertinoApp] 可以为各自的设计体系使用风格相符的按钮，而无需让 [WidgetInspector] 依赖 Material 或 Cupertino 包。
 
 ### home
+
 {@template flutter.widgets.widgetsApp.home}
-The widget for the default route of the app ([Navigator.defaultRouteName], which is `/`).
+应用默认路由（[Navigator.defaultRouteName]，即 `/`）对应的组件。
 
-This is the route that is displayed first when the application is started normally, unless [initialRoute] is specified. It's also the route that's displayed if the [initialRoute] can't be displayed.
+除非指定了 [initialRoute]，否则这是应用正常启动时首先显示的路由。它同时也是当 [initialRoute] 无法显示时所展示的路由。
 
-To be able to directly call [Theme.of], [MediaQuery.of], etc, in the code that sets the [home] argument in the constructor, you can use a [Builder] widget to get a [BuildContext].
+为了能在设置构造函数中 [home] 参数的代码里直接调用 [Theme.of]、[MediaQuery.of] 等方法，可以使用 [Builder] 组件来获取 [BuildContext]。
 
-If [home] is specified, then [routes] must not include an entry for `/`, as [home] takes its place.
+如果指定了 [home]，那么 [routes] 中不能再包含 `/` 对应的条目，因为该条目已由 [home] 取代。
 
-The [Navigator] is only built if routes are provided (either via [home], [routes], [onGenerateRoute], or [onUnknownRoute]); if they are not, [builder] must not be null.
+只有在提供了路由（通过 [home]、[routes]、[onGenerateRoute] 或 [onUnknownRoute] 之一）时，才会构建 [Navigator]；如果没有提供，[builder] 就不能为 null。
 
-The difference between using [home] and using [builder] is that the [home] subtree is inserted into the application below a [Navigator] (and thus below an [Overlay], which [Navigator] uses). With [home], therefore, dialog boxes will work automatically, the [routes] table will be used, and APIs such as [Navigator.push] and [Navigator.pop] will work as expected. In contrast, the widget returned from [builder] is inserted _above_ the app's [Navigator] (if any).
+使用 [home] 与使用 [builder] 的区别在于：[home] 子树会被插入到应用中 [Navigator]（以及 [Navigator] 所使用的 [Overlay]）之下。因此，使用 [home] 时，对话框会自动生效，[routes] 表会被使用，[Navigator.push] 和 [Navigator.pop] 等 API 也会按预期工作。相比之下，[builder] 返回的组件会被插入到应用 [Navigator]（如果有的话）**之上**。
 {@endtemplate}
 
-If this property is set, the [pageRouteBuilder] property must also be set so that the default route handler will know what kind of [PageRoute]s to build.
+如果设置了该属性，还必须同时设置 [pageRouteBuilder] 属性，这样默认的路由处理程序才能知道该构建哪种 [PageRoute]。
 
 ### initialRoute
+
 {@template flutter.widgets.widgetsApp.initialRoute}
-The name of the first route to show, if a [Navigator] is built.
+如果构建了 [Navigator]，则表示要显示的第一个路由的名称。
 
-Defaults to [dart:ui.PlatformDispatcher.defaultRouteName], which may be overridden by the code that launched the application.
+默认值为 [dart:ui.PlatformDispatcher.defaultRouteName]，启动应用的代码可以覆盖该默认值。
 
-If the route name starts with a slash, then it is treated as a "deep link", and before this route is pushed, the routes leading to this one are pushed also. For example, if the route was `/a/b/c`, then the app would start with the four routes `/`, `/a`, `/a/b`, and `/a/b/c` loaded, in that order. Even if the route was just `/a`, the app would start with `/` and `/a` loaded. You can use the [onGenerateInitialRoutes] property to override this behavior.
+如果路由名称以斜杠开头，则会被视为"深度链接"；在推入这个路由之前，会先依次推入通往它的各级路由。例如，如果路由是 `/a/b/c`，那么应用启动时会依次加载 `/`、`/a`、`/a/b`、`/a/b/c` 这四个路由。即便路由只是 `/a`，应用也会先加载 `/` 再加载 `/a`。你可以使用 [onGenerateInitialRoutes] 属性来覆盖这一行为。
 
-Intermediate routes aren't required to exist. In the example above, `/a` and `/a/b` could be skipped if they have no matching route. But `/a/b/c` is required to have a route, else [initialRoute] is ignored and [Navigator.defaultRouteName] is used instead (`/`). This can happen if the app is started with an intent that specifies a non-existent route.
+中间的路由不要求一定存在。在上面的例子中，如果 `/a` 和 `/a/b` 没有匹配的路由，可以被跳过。但 `/a/b/c` 必须要有对应的路由，否则 [initialRoute] 会被忽略，转而使用 [Navigator.defaultRouteName]（即 `/`）。当应用是由指定了一个不存在的路由的 intent 启动时，可能出现这种情况。
 
-The [Navigator] is only built if routes are provided (either via [home], [routes], [onGenerateRoute], or [onUnknownRoute]); if they are not, [initialRoute] must be null and [builder] must not be null.
+只有在提供了路由（通过 [home]、[routes]、[onGenerateRoute] 或 [onUnknownRoute] 之一）时，才会构建 [Navigator]；如果没有提供，[initialRoute] 必须为 null，且 [builder] 不能为 null。
 
-Changing the [initialRoute] will have no effect, as it only controls the _initial_ route. To change the route while the application is running, use the [Navigator] or [Router] APIs.
+更改 [initialRoute] 不会产生任何效果，因为它只控制**初始**路由。要在应用运行期间更改路由，请使用 [Navigator] 或 [Router] 的 API。
 
-See also:
+另请参阅：
 
-- [Navigator.initialRoute], which is used to implement this property.
-- [Navigator.push], for pushing additional routes.
-- [Navigator.pop], for removing a route from the stack.
+- [Navigator.initialRoute]，用于实现该属性。
+- [Navigator.push]，用于推入额外的路由。
+- [Navigator.pop]，用于从栈中移除一个路由。
 
 {@endtemplate}
 
 ### locale
+
 {@template flutter.widgets.widgetsApp.locale}
-The initial locale for this app's [Localizations] widget is based on this value.
+本应用 [Localizations] 组件的初始语言区域基于该值确定。
 
-If the 'locale' is null then the system's locale value is used.
+如果 `locale` 为 null，则使用系统的语言区域值。
 
-The value of [Localizations.locale] will equal this locale if it matches one of the [supportedLocales]. Otherwise it will be the first element of [supportedLocales].
+如果该语言区域匹配 [supportedLocales] 中的某一项，[Localizations.locale] 的值将等于该语言区域；否则将取 [supportedLocales] 的第一个元素。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [localeResolutionCallback], which can override the default [supportedLocales] matching algorithm.
-- [localizationsDelegates], which collectively define all of the localized resources used by this app.
+- [localeResolutionCallback]，可以覆盖默认的 [supportedLocales] 匹配算法。
+- [localizationsDelegates]，共同定义了本应用所使用的全部本地化资源。
 
 ### localeListResolutionCallback
+
 {@template flutter.widgets.widgetsApp.localeListResolutionCallback}
-This callback is responsible for choosing the app's locale when the app is started, and when the user changes the device's locale.
+该回调负责在应用启动时以及用户更改设备语言区域时选择应用的语言区域。
 
-When a [localeListResolutionCallback] is provided, Flutter will first attempt to resolve the locale with the provided [localeListResolutionCallback]. If the callback or result is null, it will fallback to trying the [localeResolutionCallback]. If both [localeResolutionCallback] and [localeListResolutionCallback] are left null or fail to resolve (return null), basic fallback algorithm will be used.
+提供 [localeListResolutionCallback] 后，Flutter 会首先尝试用它来解析语言区域。如果该回调或其结果为 null，会回退尝试 [localeResolutionCallback]。如果 [localeResolutionCallback] 和 [localeListResolutionCallback] 均为 null 或解析失败（返回 null），则会使用基础的回退算法。
 
-The priority of each available fallback is:
+各个可用回退方案的优先级依次为：
 
-1. [localeListResolutionCallback] is attempted. 2. [localeResolutionCallback] is attempted. 3. Flutter's basic resolution algorithm, as described in [supportedLocales], is attempted last.
+1. 首先尝试 [localeListResolutionCallback]；2. 然后尝试 [localeResolutionCallback]；3. 最后尝试 Flutter 的基础解析算法，如 [supportedLocales] 中所述。
 
-Properly localized projects should provide a more advanced algorithm than the basic method from [supportedLocales], as it does not implement a complete algorithm (such as the one defined in [Unicode TR35](https://unicode.org/reports/tr35/#LanguageMatching)) and is optimized for speed at the detriment of some uncommon edge-cases.
+正确本地化的项目应提供比 [supportedLocales] 中基础方法更高级的算法，因为该基础算法没有实现完整的算法（如 [Unicode TR35](https://unicode.org/reports/tr35/#LanguageMatching) 中定义的算法），而是为速度做了优化，牺牲了一些不常见边缘情况的准确度。
 {@endtemplate}
 
-This callback considers the entire list of preferred locales.
+该回调会考虑整个首选语言区域列表。
 
-This algorithm should be able to handle a null or empty list of preferred locales, which indicates Flutter has not yet received locale information from the platform.
+该算法应能处理首选语言区域列表为 null 或空的情况，这表示 Flutter 尚未从平台接收到语言区域信息。
 
-See also:
+另请参阅：
 
-- [MaterialApp.localeListResolutionCallback], which sets the callback of the [WidgetsApp] it creates.
-- [basicLocaleListResolution], the default locale resolution algorithm.
+- [MaterialApp.localeListResolutionCallback]，用于设置其所创建的 [WidgetsApp] 的回调。
+- [basicLocaleListResolution]，默认的语言区域解析算法。
 
 ### localeResolutionCallback
+
 {@macro flutter.widgets.widgetsApp.localeListResolutionCallback}
 
-This callback considers only the default locale, which is the first locale in the preferred locales list. It is preferred to set [localeListResolutionCallback] over [localeResolutionCallback] as it provides the full preferred locales list.
+该回调只考虑默认语言区域，即首选语言区域列表中的第一个。相比 [localeResolutionCallback]，更推荐设置 [localeListResolutionCallback]，因为它提供了完整的首选语言区域列表。
 
-This algorithm should be able to handle a null locale, which indicates Flutter has not yet received locale information from the platform.
+该算法应能处理 locale 为 null 的情况，这表示 Flutter 尚未从平台接收到语言区域信息。
 
-See also:
+另请参阅：
 
-- [MaterialApp.localeResolutionCallback], which sets the callback of the [WidgetsApp] it creates.
-- [basicLocaleListResolution], the default locale resolution algorithm.
+- [MaterialApp.localeResolutionCallback]，用于设置其所创建的 [WidgetsApp] 的回调。
+- [basicLocaleListResolution]，默认的语言区域解析算法。
 
 ### localizationsDelegates
-{@template flutter.widgets.widgetsApp.localizationsDelegates}
-The delegates for this app's [Localizations] widget.
 
-The delegates collectively define all of the localized resources for this application's [Localizations] widget.
+{@template flutter.widgets.widgetsApp.localizationsDelegates}
+本应用 [Localizations] 组件的委托集合。
+
+这些委托共同定义了本应用 [Localizations] 组件的全部本地化资源。
 {@endtemplate}
 
 ### moveExitWidgetSelectionButtonBuilder
-Builds the widget the [WidgetInspector] uses to move the exit selection mode button.
 
-This lets [MaterialApp] and [CupertinoApp] use an appropriately styled button for their design systems without requiring [WidgetInspector] to depend on the Material or Cupertino packages.
+构建 [WidgetInspector] 用于移动"退出选择模式"按钮的组件。
+
+这使得 [MaterialApp] 和 [CupertinoApp] 可以为各自的设计体系使用风格相符的按钮，而无需让 [WidgetInspector] 依赖 Material 或 Cupertino 包。
 
 ### navigatorKey
+
 {@template flutter.widgets.widgetsApp.navigatorKey}
-A key to use when building the [Navigator].
+构建 [Navigator] 时使用的 key。
 
-If a [navigatorKey] is specified, the [Navigator] can be directly manipulated without first obtaining it from a [BuildContext] via [Navigator.of]: from the [navigatorKey], use the [GlobalKey.currentState] getter.
+如果指定了 [navigatorKey]，就可以直接操作 [Navigator]，而无需先通过 [BuildContext] 用 [Navigator.of] 获取它：可以从 [navigatorKey] 出发，使用 [GlobalKey.currentState] 这个 getter。
 
-If this is changed, a new [Navigator] will be created, losing all the application state in the process; in that case, the [navigatorObservers] must also be changed, since the previous observers will be attached to the previous navigator.
+如果更改了该值，会创建一个新的 [Navigator]，导致丢失应用的全部状态；此时也必须同时更改 [navigatorObservers]，因为之前的观察者是关联在之前那个 navigator 上的。
 
-The [Navigator] is only built if [onGenerateRoute] is not null; if it is null, [navigatorKey] must also be null.
+只有在 [onGenerateRoute] 不为 null 时才会构建 [Navigator]；如果它为 null，[navigatorKey] 也必须为 null。
 {@endtemplate}
 
 ### navigatorObservers
+
 {@template flutter.widgets.widgetsApp.navigatorObservers}
-The list of observers for the [Navigator] created for this app.
+为本应用创建的 [Navigator] 所使用的观察者列表。
 
-This list must be replaced by a list of newly-created observers if the [navigatorKey] is changed.
+如果更改了 [navigatorKey]，必须用一份新创建的观察者列表来替换该列表。
 
-The [Navigator] is only built if routes are provided (either via [home], [routes], [onGenerateRoute], or [onUnknownRoute]); if they are not, [navigatorObservers] must be the empty list and [builder] must not be null.
+只有在提供了路由（通过 [home]、[routes]、[onGenerateRoute] 或 [onUnknownRoute] 之一）时，才会构建 [Navigator]；如果没有提供，[navigatorObservers] 必须为空列表，且 [builder] 不能为 null。
 {@endtemplate}
 
 ### onGenerateInitialRoutes
-{@template flutter.widgets.widgetsApp.onGenerateInitialRoutes}
-The routes generator callback used for generating initial routes if [initialRoute] is provided.
 
-If this property is not set, the underlying [Navigator.onGenerateInitialRoutes] will default to [Navigator.defaultGenerateInitialRoutes].
+{@template flutter.widgets.widgetsApp.onGenerateInitialRoutes}
+当提供了 [initialRoute] 时，用于生成初始路由的路由生成回调。
+
+如果未设置该属性，底层的 [Navigator.onGenerateInitialRoutes] 将默认使用 [Navigator.defaultGenerateInitialRoutes]。
 {@endtemplate}
 
 ### onGenerateRoute
+
 {@template flutter.widgets.widgetsApp.onGenerateRoute}
-The route generator callback used when the app is navigated to a named route.
+当应用导航到某个命名路由时使用的路由生成回调。
 
-If this returns null when building the routes to handle the specified [initialRoute], then all the routes are discarded and [Navigator.defaultRouteName] is used instead (`/`). See [initialRoute].
+如果在为指定的 [initialRoute] 构建路由时该回调返回 null，则所有路由都会被丢弃，转而使用 [Navigator.defaultRouteName]（即 `/`）。参见 [initialRoute]。
 
-During normal app operation, the [onGenerateRoute] callback will only be applied to route names pushed by the application, and so should never return null.
+在应用正常运行期间，[onGenerateRoute] 回调只会应用于应用自身推入的路由名称，因此理应不会返回 null。
 
-This is used if [routes] does not contain the requested route.
+当 [routes] 中不包含所请求的路由时，会使用该回调。
 
-The [Navigator] is only built if routes are provided (either via [home], [routes], [onGenerateRoute], or [onUnknownRoute]); if they are not, [builder] must not be null.
+只有在提供了路由（通过 [home]、[routes]、[onGenerateRoute] 或 [onUnknownRoute] 之一）时，才会构建 [Navigator]；如果没有提供，[builder] 不能为 null。
 {@endtemplate}
 
-If this property is not set, either the [routes] or [home] properties must be set, and the [pageRouteBuilder] must also be set so that the default handler will know what routes and [PageRoute]s to build.
+如果未设置该属性，则必须设置 [routes] 或 [home] 属性之一，同时还必须设置 [pageRouteBuilder]，这样默认的处理程序才能知道该构建哪些路由和 [PageRoute]。
 
 ### onGenerateTitle
+
 {@template flutter.widgets.widgetsApp.onGenerateTitle}
-If non-null this callback function is called to produce the app's title string, otherwise [title] is used.
+如果该回调函数非空，则会调用它来生成应用的标题字符串，否则使用 [title]。
 
-The [onGenerateTitle] `context` parameter includes the [WidgetsApp]'s [Localizations] widget so that this callback can be used to produce a localized title.
+[onGenerateTitle] 的 `context` 参数中包含 [WidgetsApp] 的 [Localizations] 组件，因此该回调可用于生成本地化的标题。
 
-This callback function must not return null.
+该回调函数不能返回 null。
 
-The [onGenerateTitle] callback is called each time the [WidgetsApp] rebuilds.
+每次 [WidgetsApp] 重建时都会调用 [onGenerateTitle] 回调。
 {@endtemplate}
 
 ### onNavigationNotification
+
 {@template flutter.widgets.widgetsApp.onNavigationNotification}
-The callback to use when receiving a [NavigationNotification].
+接收到 [NavigationNotification] 时使用的回调。
 
-By default this updates the engine with the navigation status and stops bubbling the notification.
+默认情况下，该回调会用导航状态更新引擎，并停止该通知的继续冒泡。
 
-See also:
+另请参阅：
 
-- [NotificationListener.onNotification], which uses this callback.
-{@endtemplate}
+- [NotificationListener.onNotification]，使用了该回调。
+  {@endtemplate}
 
 ### onUnknownRoute
+
 {@template flutter.widgets.widgetsApp.onUnknownRoute}
-Called when [onGenerateRoute] fails to generate a route, except for the [initialRoute].
+当 [onGenerateRoute] 未能生成路由时调用（[initialRoute] 除外）。
 
-This callback is typically used for error handling. For example, this callback might always generate a "not found" page that describes the route that wasn't found.
+该回调通常用于错误处理。例如，该回调可以固定生成一个描述未找到路由的"未找到"页面。
 
-Unknown routes can arise either from errors in the app or from external requests to push routes, such as from Android intents.
+未知路由既可能来自应用内部的错误，也可能来自外部推入路由的请求，例如来自 Android 的 intent。
 
-The [Navigator] is only built if routes are provided (either via [home], [routes], [onGenerateRoute], or [onUnknownRoute]); if they are not, [builder] must not be null.
+只有在提供了路由（通过 [home]、[routes]、[onGenerateRoute] 或 [onUnknownRoute] 之一）时，才会构建 [Navigator]；如果没有提供，[builder] 不能为 null。
 {@endtemplate}
 
 ### pageRouteBuilder
-The [PageRoute] generator callback used when the app is navigated to a named route.
 
-A [PageRoute] represents the page in a [Navigator], so that it can correctly animate between pages, and to represent the "return value" of a route (e.g. which button a user selected in a modal dialog).
+当应用导航到某个命名路由时使用的 [PageRoute] 生成回调。
 
-This callback can be used, for example, to specify that a [MaterialPageRoute] or a [CupertinoPageRoute] should be used for building page transitions.
+[PageRoute] 表示 [Navigator] 中的一个页面，以便在页面之间正确执行动画过渡，并表示某个路由的"返回值"（例如用户在模态对话框中选择了哪个按钮）。
 
-The [PageRouteFactory] type is generic, meaning the provided function must itself be generic. For example (with special emphasis on the `<T>` at the start of the closure):
+例如，可以使用该回调指定构建页面过渡时应使用 [MaterialPageRoute] 还是 [CupertinoPageRoute]。
+
+[PageRouteFactory] 类型是泛型的，这意味着所提供的函数本身也必须是泛型的。例如（请特别注意闭包开头的 `<T>`）：
 
 ```dart
 pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) => PageRouteBuilder<T>(
@@ -462,98 +490,105 @@ pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) => PageRout
 ```
 
 ### restorationScopeId
+
 {@template flutter.widgets.widgetsApp.restorationScopeId}
-The identifier to use for state restoration of this app.
+用于本应用状态恢复的标识符。
 
-Providing a restoration ID inserts a [RootRestorationScope] into the widget hierarchy, which enables state restoration for descendant widgets.
+提供恢复 ID 会在组件层级中插入一个 [RootRestorationScope]，从而为后代组件启用状态恢复功能。
 
-Providing a restoration ID also enables the [Navigator] or [Router] built by the [WidgetsApp] to restore its state (i.e. to restore the history stack of active [Route]s). See the documentation on [Navigator] for more details around state restoration of [Route]s.
+提供恢复 ID 还能让 [WidgetsApp] 构建的 [Navigator] 或 [Router] 恢复其状态（即恢复活跃 [Route] 的历史栈）。有关 [Route] 状态恢复的更多细节，请参见 [Navigator] 的文档。
 
-See also:
+另请参阅：
 
-- [RestorationManager], which explains how state restoration works in Flutter.
-{@endtemplate}
+- [RestorationManager]，解释了 Flutter 中状态恢复的工作原理。
+  {@endtemplate}
 
 ### routeInformationParser
+
 {@template flutter.widgets.widgetsApp.routeInformationParser}
-A delegate to parse the route information from the [routeInformationProvider] into a generic data type to be processed by the [routerDelegate] at a later stage.
+一个委托，用于将 [routeInformationProvider] 提供的路由信息解析为一种通用数据类型，供 [routerDelegate] 在后续阶段处理。
 
-This object will be used by the underlying [Router].
+该对象会被底层的 [Router] 使用。
 
-The generic type `T` must match the generic type of the [routerDelegate].
+泛型类型 `T` 必须与 [routerDelegate] 的泛型类型一致。
 
-See also:
+另请参阅：
 
-- [Router.routeInformationParser], which receives this object when this widget builds the [Router].
-{@endtemplate}
+- [Router.routeInformationParser]，本组件构建 [Router] 时会接收该对象。
+  {@endtemplate}
 
 ### routeInformationProvider
+
 {@template flutter.widgets.widgetsApp.routeInformationProvider}
-A object that provides route information through the [RouteInformationProvider.value] and notifies its listener when its value changes.
+一个对象，通过 [RouteInformationProvider.value] 提供路由信息，并在其值发生变化时通知监听者。
 
-This object will be used by the underlying [Router].
+该对象会被底层的 [Router] 使用。
 
-If this is not provided, the widgets app will create a [PlatformRouteInformationProvider] with initial route name equal to the [dart:ui.PlatformDispatcher.defaultRouteName] by default.
+如果未提供该参数，widgets app 默认会创建一个初始路由名等于 [dart:ui.PlatformDispatcher.defaultRouteName] 的 [PlatformRouteInformationProvider]。
 
-See also:
+另请参阅：
 
-- [Router.routeInformationProvider], which receives this object when this widget builds the [Router].
-{@endtemplate}
+- [Router.routeInformationProvider]，本组件构建 [Router] 时会接收该对象。
+  {@endtemplate}
 
 ### routerConfig
+
 {@template flutter.widgets.widgetsApp.routerConfig}
-An object to configure the underlying [Router].
+一个用于配置底层 [Router] 的对象。
 
-If the [routerConfig] is provided, the other router related delegates, [routeInformationParser], [routeInformationProvider], [routerDelegate], and [backButtonDispatcher], must all be null.
+如果提供了 [routerConfig]，则其他与路由相关的委托——[routeInformationParser]、[routeInformationProvider]、[routerDelegate] 和 [backButtonDispatcher]——都必须为 null。
 
-See also:
+另请参阅：
 
-- [Router.withConfig], which receives this object when this widget builds the [Router].
-{@endtemplate}
+- [Router.withConfig]，本组件构建 [Router] 时会接收该对象。
+  {@endtemplate}
 
 ### routerDelegate
+
 {@template flutter.widgets.widgetsApp.routerDelegate}
-A delegate that configures a widget, typically a [Navigator], with parsed result from the [routeInformationParser].
+一个委托，使用 [routeInformationParser] 解析出的结果来配置某个组件（通常是 [Navigator]）。
 
-This object will be used by the underlying [Router].
+该对象会被底层的 [Router] 使用。
 
-The generic type `T` must match the generic type of the [routeInformationParser].
+泛型类型 `T` 必须与 [routeInformationParser] 的泛型类型一致。
 
-See also:
+另请参阅：
 
-- [Router.routerDelegate], which receives this object when this widget builds the [Router].
-{@endtemplate}
+- [Router.routerDelegate]，本组件构建 [Router] 时会接收该对象。
+  {@endtemplate}
 
 ### routes
-The application's top-level routing table.
 
-When a named route is pushed with [Navigator.pushNamed], the route name is looked up in this map. If the name is present, the associated [WidgetBuilder] is used to construct a [PageRoute] specified by [pageRouteBuilder] to perform an appropriate transition, including [Hero] animations, to the new route.
+应用的顶层路由表。
+
+当使用 [Navigator.pushNamed] 推入一个命名路由时，会在该映射表中查找该路由名称。如果该名称存在，就会使用关联的 [WidgetBuilder] 来构建一个由 [pageRouteBuilder] 指定的 [PageRoute]，以执行合适的过渡效果（包括 [Hero] 动画），跳转到新的路由。
 
 {@template flutter.widgets.widgetsApp.routes}
-If the app only has one page, then you can specify it using [home] instead.
+如果应用只有一个页面，可以改用 [home] 来指定它。
 
-If [home] is specified, then it implies an entry in this table for the [Navigator.defaultRouteName] route (`/`), and it is an error to redundantly provide such a route in the [routes] table.
+如果指定了 [home]，就相当于该表中隐含了 [Navigator.defaultRouteName] 路由（`/`）对应的条目，此时再在 [routes] 表中重复提供该路由会导致错误。
 
-If a route is requested that is not specified in this table (or by [home]), then the [onGenerateRoute] callback is called to build the page instead.
+如果请求的路由未在该表中（也未通过 [home]）指定，则会转而调用 [onGenerateRoute] 回调来构建该页面。
 
-The [Navigator] is only built if routes are provided (either via [home], [routes], [onGenerateRoute], or [onUnknownRoute]); if they are not, [builder] must not be null.
+只有在提供了路由（通过 [home]、[routes]、[onGenerateRoute] 或 [onUnknownRoute] 之一）时，才会构建 [Navigator]；如果没有提供，[builder] 不能为 null。
 {@endtemplate}
 
-If the routes map is not empty, the [pageRouteBuilder] property must be set so that the default route handler will know what kind of [PageRoute]s to build.
+如果 routes 映射表不为空，必须设置 [pageRouteBuilder] 属性，这样默认的路由处理程序才能知道该构建哪种 [PageRoute]。
 
 ### shortcuts
+
 {@template flutter.widgets.widgetsApp.shortcuts}
-The default map of keyboard shortcuts to intents for the application.
+应用的快捷键到 intent 的默认映射表。
 
-By default, this is set to [WidgetsApp.defaultShortcuts].
+默认情况下，该值设置为 [WidgetsApp.defaultShortcuts]。
 
-Passing this will not replace [DefaultTextEditingShortcuts]. These can be overridden by using a [Shortcuts] widget lower in the widget tree.
+传入该参数不会替换掉 [DefaultTextEditingShortcuts]。可以通过在组件树中较低层级使用 [Shortcuts] 组件来覆盖这些绑定。
 {@endtemplate}
 
 {@tool snippet}
-This example shows how to add a single shortcut for [LogicalKeyboardKey.select] to the default shortcuts without needing to add your own [Shortcuts] widget.
+本示例展示了如何为默认快捷键添加一个针对 [LogicalKeyboardKey.select] 的单一快捷键，而无需添加自己的 [Shortcuts] 组件。
 
-Alternatively, you could insert a [Shortcuts] widget with just the mapping you want to add between the [WidgetsApp] and its child and get the same effect.
+另外，你也可以在 [WidgetsApp] 与其子组件之间插入一个只包含你想添加的映射的 [Shortcuts] 组件，达到同样的效果。
 
 ```dart
 Widget build(BuildContext context) {
@@ -569,46 +604,50 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
 {@template flutter.widgets.widgetsApp.shortcuts.seeAlso}
-See also:
+另请参阅：
 
-- [SingleActivator], which defines shortcut key combination of a single key and modifiers, such as "Delete" or "Control+C".
-- The [Shortcuts] widget, which defines a keyboard mapping.
-- The [Actions] widget, which defines the mapping from intent to action.
-- The [Intent] and [Action] classes, which allow definition of new actions.
-{@endtemplate}
+- [SingleActivator]，定义了单个按键与修饰键组合的快捷键，例如 "Delete" 或 "Control+C"。
+- [Shortcuts] 组件，定义键盘映射。
+- [Actions] 组件，定义从 intent 到 action 的映射。
+- [Intent] 和 [Action] 类，可用于定义新的 action。
+  {@endtemplate}
 
 ### showPerformanceOverlay
-Turns on a performance overlay.
 
-See also:
+打开性能叠加层。
+
+另请参阅：
 
 - <https://flutter.dev/to/performance-overlay>
 
 ### showSemanticsDebugger
-Turns on an overlay that shows the accessibility information reported by the framework.
+
+打开一个叠加层，用于显示框架报告的无障碍信息。
 
 ### supportedLocales
+
 {@template flutter.widgets.widgetsApp.supportedLocales}
-The list of locales that this app has been localized for.
+本应用已本地化支持的语言区域列表。
 
-By default only the American English locale is supported. Apps should configure this list to match the locales they support.
+默认情况下只支持美式英语语言区域。应用应根据其支持的语言区域来配置该列表。
 
-This list must not null. Its default value is just `[const Locale('en', 'US')]`.
+该列表不能为 null。其默认值就是 `[const Locale('en', 'US')]`。
 
-The order of the list matters. The default locale resolution algorithm, [basicLocaleListResolution], attempts to match by the following priority:
+列表的顺序很重要。默认的语言区域解析算法 [basicLocaleListResolution] 会按以下优先级尝试匹配：
 
-1. [Locale.languageCode], [Locale.scriptCode], and [Locale.countryCode] 2. [Locale.languageCode] and [Locale.scriptCode] only 3. [Locale.languageCode] and [Locale.countryCode] only 4. [Locale.languageCode] only 5. [Locale.countryCode] only when all preferred locales fail to match 6. Returns the first element of [supportedLocales] as a fallback
+1. [Locale.languageCode]、[Locale.scriptCode] 和 [Locale.countryCode]；2. 仅 [Locale.languageCode] 和 [Locale.scriptCode]；3. 仅 [Locale.languageCode] 和 [Locale.countryCode]；4. 仅 [Locale.languageCode]；5. 仅当所有首选语言区域都匹配失败时才使用 [Locale.countryCode]；6. 兜底返回 [supportedLocales] 的第一个元素。
 
-When more than one supported locale matches one of these criteria, only the first matching locale is returned.
+当多个受支持的语言区域都符合这些标准时，只会返回第一个匹配的语言区域。
 
-The default locale resolution algorithm can be overridden by providing a value for [localeListResolutionCallback]. The provided [basicLocaleListResolution] is optimized for speed and does not implement a full algorithm (such as the one defined in [Unicode TR35](https://unicode.org/reports/tr35/#LanguageMatching)) that takes distances between languages into account.
+可以通过为 [localeListResolutionCallback] 提供一个值来覆盖默认的语言区域解析算法。所提供的 [basicLocaleListResolution] 为速度做了优化，未实现考虑语言之间距离的完整算法（如 [Unicode TR35](https://unicode.org/reports/tr35/#LanguageMatching) 中定义的算法）。
 
-When supporting languages with more than one script, it is recommended to specify the [Locale.scriptCode] explicitly. Locales may also be defined without [Locale.countryCode] to specify a generic fallback for a particular script.
+在支持有多种文字系统的语言时，建议显式指定 [Locale.scriptCode]。语言区域也可以不指定 [Locale.countryCode]，作为某个特定文字系统的通用回退。
 
-A fully supported language with multiple scripts should define a generic language-only locale (e.g. 'zh'), language+script only locales (e.g. 'zh_Hans' and 'zh_Hant'), and any language+script+country locales (e.g. 'zh_Hans_CN'). Fully defining all of these locales as supported is not strictly required but allows for proper locale resolution in the most number of cases. These locales can be specified with the [Locale.fromSubtags] constructor:
+一个完整支持、拥有多种文字系统的语言应当定义一个通用的仅语言语言区域（例如 'zh'）、语言+文字系统语言区域（例如 'zh_Hans' 和 'zh_Hant'），以及各种语言+文字系统+国家语言区域（例如 'zh_Hans_CN'）。完整定义所有这些受支持的语言区域并非严格要求，但可以在最多数情况下实现正确的语言区域解析。可以使用 [Locale.fromSubtags] 构造函数来指定这些语言区域：
 
 ```dart
 // Full Chinese support for CN, TW, and HK
@@ -622,37 +661,40 @@ supportedLocales: <Locale>[
 ],
 ```
 
-Omitting some these fallbacks may result in improperly resolved edge-cases, for example, a simplified Chinese user in Taiwan ('zh_Hans_TW') may resolve to traditional Chinese if 'zh_Hans' and 'zh_Hans_CN' are omitted.
+省略其中一些回退项，可能会导致某些边缘情况解析不正确。例如，如果省略了 'zh_Hans' 和 'zh_Hans_CN'，台湾地区使用简体中文的用户（'zh_Hans_TW'）可能会被解析为繁体中文。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [MaterialApp.supportedLocales], which sets the `supportedLocales` of the [WidgetsApp] it creates.
-- [localeResolutionCallback], an app callback that resolves the app's locale when the device's locale changes.
-- [localizationsDelegates], which collectively define all of the localized resources used by this app.
-- [basicLocaleListResolution], the default locale resolution algorithm.
+- [MaterialApp.supportedLocales]，用于设置其所创建的 [WidgetsApp] 的 `supportedLocales`。
+- [localeResolutionCallback]，在设备语言区域发生变化时用于解析应用语言区域的应用回调。
+- [localizationsDelegates]，共同定义了本应用所使用的全部本地化资源。
+- [basicLocaleListResolution]，默认的语言区域解析算法。
 
 ### tapBehaviorButtonBuilder
-Builds the widget the [WidgetInspector] uses to change the default behavior when tapping on widgets in the app.
 
-This lets [MaterialApp] and [CupertinoApp] use an appropriately styled button for their design systems without requiring [WidgetInspector] to depend on the Material or Cupertino packages.
+构建 [WidgetInspector] 用于更改应用中点击组件时默认行为的组件。
+
+这使得 [MaterialApp] 和 [CupertinoApp] 可以为各自的设计体系使用风格相符的按钮，而无需让 [WidgetInspector] 依赖 Material 或 Cupertino 包。
 
 ### textStyle
-The default text style for [Text] in the application.
+
+应用中 [Text] 的默认文字样式。
 
 ### title
+
 {@template flutter.widgets.widgetsApp.title}
-A one-line description used by the device to identify the app for the user.
+设备用来向用户标识本应用的一行简短描述。
 
-On Android the titles appear above the task manager's app snapshots which are displayed when the user presses the "recent apps" button. On iOS this value cannot be used. `CFBundleDisplayName` from the app's `Info.plist` is referred to instead whenever present, `CFBundleName` otherwise. On the web it is used as the page title, which shows up in the browser's list of open tabs.
+在 Android 上，标题会显示在任务管理器的应用快照上方，用户按下"最近应用"按钮时会看到这些快照。在 iOS 上无法使用该值，而是优先使用应用 `Info.plist` 中的 `CFBundleDisplayName`（如果存在），否则使用 `CFBundleName`。在网页上，它会用作页面标题，显示在浏览器的已打开标签页列表中。
 
-To provide a localized title instead, use [onGenerateTitle].
+如果想提供本地化的标题，请改用 [onGenerateTitle]。
 {@endtemplate}
 
 ### useInheritedMediaQuery
+
 {@template flutter.widgets.widgetsApp.useInheritedMediaQuery}
-Deprecated. This setting is now ignored.
+已废弃。该设置现在会被忽略。
 
-The widget never introduces its own [MediaQuery]; the [View] widget takes care of that.
+本组件从不会引入自己的 [MediaQuery]；这一职责由 [View] 组件负责。
 {@endtemplate}
-

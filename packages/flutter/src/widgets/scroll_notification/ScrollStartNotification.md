@@ -3,12 +3,12 @@ title: ScrollStartNotification
 slug: ScrollStartNotification-class
 ---
 
-A notification that a [Scrollable] widget has started scrolling.
+一个通知：某个 [Scrollable] 组件已开始滚动。
 
-See also:
+另请参阅：
 
-- [ScrollEndNotification], which indicates that scrolling has stopped.
-- [ScrollNotification], which describes the notification lifecycle.
+- [ScrollEndNotification]，表示滚动已经停止。
+- [ScrollNotification]，描述该通知的生命周期。
 
 ## 构造函数
 
@@ -22,12 +22,12 @@ ScrollStartNotification({
 })
 ```
 
-Creates a notification that a [Scrollable] widget has started scrolling.
+创建一个通知：某个 [Scrollable] 组件已开始滚动。
 
 ## 实例属性
 
 ### dragDetails
-If the [Scrollable] started scrolling because of a drag, the details about that drag start.
 
-Otherwise, null.
+如果该 [Scrollable] 是因为拖动开始而开始滚动，此为该次拖动开始的详细信息。
 
+否则为 null。

@@ -12,11 +12,10 @@ typedef MagnifierBuilder =
     )
 ```
 
-Signature for a builder that builds a [Widget] with a [MagnifierController].
+使用 [MagnifierController] 构建 [Widget] 的构建器签名。
 
-The builder is called exactly once per magnifier.
+每个放大镜只会调用该构建器一次。
 
-If the `controller` parameter's [MagnifierController.animationController] field is set (by the builder) to an [AnimationController], the [MagnifierController] will drive the animation during entry and exit.
+若 `controller` 参数的 [MagnifierController.animationController] 字段被（由构建器）设置为一个 [AnimationController]，[MagnifierController] 会在进入和退出期间驱动该动画。
 
-The `magnifierInfo` parameter is updated with new [MagnifierInfo] instances during the lifetime of the built magnifier, e.g. as the user moves their finger around the text field.
-
+在所构建放大镜的生命周期内，`magnifierInfo` 参数会持续更新为新的 [MagnifierInfo] 实例，例如用户在文本字段周围移动手指时。

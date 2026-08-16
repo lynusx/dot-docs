@@ -3,13 +3,13 @@ title: RestorableBool
 slug: RestorableBool-class
 ---
 
-A [RestorableProperty] that knows how to store and restore a [bool].
+一个知道如何存储和恢复 [bool] 的 [RestorableProperty]。
 
 {@macro flutter.widgets.RestorableNum}
 
-See also:
+另请参阅：
 
-- [RestorableBoolN] for the nullable version of this class.
+- [RestorableBoolN]，此类的可空版本。
 
 ## 构造函数
 
@@ -19,7 +19,6 @@ See also:
 RestorableBool(super.defaultValue)
 ```
 
-Creates a [RestorableBool].
+创建一个 [RestorableBool]。
 
 {@macro flutter.widgets.RestorableNum.constructor}
-

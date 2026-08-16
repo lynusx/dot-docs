@@ -3,7 +3,7 @@ title: BannerPainter
 slug: BannerPainter-class
 ---
 
-Paints a [Banner].
+绘制一个 [Banner]。
 
 ## 构造函数
 
@@ -21,48 +21,55 @@ BannerPainter({
 })
 ```
 
-Creates a banner painter.
+创建一个横幅绘制器（banner painter）。
 
 ## 实例属性
 
 ### color
-The color to paint behind the [message].
 
-Defaults to a dark red.
+绘制在 [message] 背后的颜色。
+
+默认值为暗红色。
 
 ### layoutDirection
-The directionality of the layout.
 
-This value is used to interpret the [location] of the banner.
+布局的方向性。
 
-See also:
+该值用于解读横幅的 [location]。
 
-- [textDirection], which controls the reading direction of the [message].
+另请参阅：
+
+- [textDirection]，控制 [message] 的阅读方向。
 
 ### location
-Where to show the banner (e.g., the upper right corner).
+
+在何处显示横幅（例如右上角）。
 
 ### message
-The message to show in the banner.
+
+横幅中要显示的消息。
 
 ### shadow
-The shadow properties for the banner.
 
-Use a [BoxShadow] object to define the shadow's color, blur radius, and spread radius. These properties can be used to create different shadow effects.
+横幅的阴影属性。
+
+使用 [BoxShadow] 对象定义阴影的颜色、模糊半径与扩散半径。这些属性可用于创建不同的阴影效果。
 
 ### textDirection
-The directionality of the text.
 
-This value is used to disambiguate how to render bidirectional text. For example, if the message is an English phrase followed by a Hebrew phrase, in a [TextDirection.ltr] context the English phrase will be on the left and the Hebrew phrase to its right, while in a [TextDirection.rtl] context, the English phrase will be on the right and the Hebrew phrase on its left.
+文本的方向性。
 
-See also:
+该值用于消除双向文本渲染方式的歧义。例如，如果消息是一段英文短语后接一段希伯来语短语，在 [TextDirection.ltr] 上下文中，英文短语会在左侧、希伯来语短语在其右侧；而在 [TextDirection.rtl] 上下文中，英文短语会在右侧、希伯来语短语在其左侧。
 
-- [layoutDirection], which controls the interpretation of values in [location].
+另请参阅：
+
+- [layoutDirection]，控制 [location] 中取值的解读方式。
 
 ### textStyle
-The text style to use for the [message].
 
-Defaults to bold, white text.
+用于 [message] 的文本样式。
+
+默认值为白色粗体文本。
 
 ## 实例方法
 
@@ -72,7 +79,6 @@ Defaults to bold, white text.
 void dispose()
 ```
 
-Release resources held by this painter.
+释放该绘制器持有的资源。
 
-After calling this method, this object is no longer usable.
-
+调用此方法后，该对象将不再可用。

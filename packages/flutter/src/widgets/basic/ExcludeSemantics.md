@@ -3,15 +3,15 @@ title: ExcludeSemantics
 slug: ExcludeSemantics-class
 ---
 
-A widget that drops all the semantics of its descendants.
+一个丢弃其所有后代语义的组件。
 
-When [excluding] is true, this widget (and its subtree) is excluded from the semantics tree.
+当 [excluding] 为 true 时，该组件（及其子树）会被排除在语义树之外。
 
-This can be used to hide descendant widgets that would otherwise be reported but that would only be confusing. For example, the material library's [Chip] widget hides the avatar since it is redundant with the chip label.
+这可以用来隐藏那些原本会被上报、但只会造成困惑的后代组件。例如，material 库中的 [Chip] 组件会隐藏头像，因为它与 chip 的标签内容重复。
 
-See also:
+另请参阅：
 
-- [BlockSemantics] which drops semantics of widgets earlier in the tree.
+- [BlockSemantics]，它会丢弃组件树中更靠前的组件的语义。
 
 ## 构造函数
 
@@ -21,10 +21,10 @@ See also:
 const ExcludeSemantics({Key? key, bool excluding = true, Widget? child})
 ```
 
-Creates a widget that drops all the semantics of its descendants.
+创建一个丢弃其所有后代语义的组件。
 
 ## 实例属性
 
 ### excluding
-Whether this widget is excluded in the semantics tree.
 
+该组件是否在语义树中被排除。

@@ -3,19 +3,19 @@ title: RichText
 slug: RichText-class
 ---
 
-A paragraph of rich text.
+一段富文本段落。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=rykDVh-QFfw}
 
-The [RichText] widget displays text that uses multiple different styles. The text to display is described using a tree of [TextSpan] objects, each of which has an associated style that is used for that subtree. The text might break across multiple lines or might all be displayed on the same line depending on the layout constraints.
+[RichText] 组件用于显示使用多种不同样式的文本。要显示的文本通过一棵 [TextSpan] 对象树来描述，每个节点都关联一个用于该子树的样式。根据布局约束的不同，文本可能会跨多行显示，也可能全部显示在同一行上。
 
-Text displayed in a [RichText] widget must be explicitly styled. When picking which style to use, consider using [DefaultTextStyle.of] the current [BuildContext] to provide defaults. [MediaQuery.maybeBoldTextOf], [MediaQuery.maybeLineHeightScaleFactorOverrideOf], [MediaQuery.maybeLetterSpacingOverrideOf], [MediaQuery.maybeWordSpacingOverrideOf], and [MediaQuery.maybeParagraphSpacingOverrideOf] can also be used to ensure the styling for your text is accessible. For more details on how to style text in a [RichText] widget, see the documentation for [TextStyle].
+在 [RichText] 组件中显示的文本必须显式设置样式。在选择使用哪种样式时，可以考虑使用当前 [BuildContext] 的 [DefaultTextStyle.of] 来提供默认值。也可以使用 [MediaQuery.maybeBoldTextOf]、[MediaQuery.maybeLineHeightScaleFactorOverrideOf]、[MediaQuery.maybeLetterSpacingOverrideOf]、[MediaQuery.maybeWordSpacingOverrideOf] 和 [MediaQuery.maybeParagraphSpacingOverrideOf] 来确保文本样式具有良好的无障碍性。关于如何在 [RichText] 组件中设置文本样式的更多细节，请参阅 [TextStyle] 的文档。
 
-Consider using the [Text] widget to integrate with the [DefaultTextStyle] automatically. When all the text uses the same style, the default constructor is less verbose. The [Text.rich] constructor allows you to style multiple spans with the default text style while still allowing specified styles per span.
+可以考虑使用 [Text] 组件，以自动与 [DefaultTextStyle] 集成。当所有文本都使用相同样式时，默认构造函数的写法会更简洁。[Text.rich] 构造函数允许你在使用默认文本样式的同时，为每个 span 单独指定样式。
 
 {@tool snippet}
 
-This sample demonstrates how to mix and match text with different text styles using the [RichText] Widget. It displays the text "Hello bold world," emphasizing the word "bold" using a bold font weight.
+本示例展示了如何使用 [RichText] 组件混合搭配不同的文本样式。它会显示文本 "Hello bold world,"，并用加粗字重强调其中的 "bold" 一词。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/rich_text.png)
 
@@ -31,19 +31,20 @@ RichText(
   ),
 )
 ```
+
 {@end-tool}
 
-## Selections
+## 选择功能
 
-To make this [RichText] Selectable, the [RichText] needs to be in the subtree of a [SelectionArea] or [SelectableRegion] and a [SelectionRegistrar] needs to be assigned to the [RichText.selectionRegistrar]. One can use [SelectionContainer.maybeOf] to get the [SelectionRegistrar] from a context that is below the [SelectionArea] or [SelectableRegion] in the widget tree. This enables users to select the text in [RichText]s with mice or touch events.
+要让这个 [RichText] 可选择，该 [RichText] 需要位于 [SelectionArea] 或 [SelectableRegion] 的子树中，并且需要为 [RichText.selectionRegistrar] 指定一个 [SelectionRegistrar]。可以使用 [SelectionContainer.maybeOf]，从组件树中位于 [SelectionArea] 或 [SelectableRegion] 之下的某个 context 获取 [SelectionRegistrar]。这样用户就可以通过鼠标或触摸事件来选择 [RichText] 中的文本。
 
-If the same build method creates both the [SelectionArea] and the [RichText], use a [Builder] so that [SelectionContainer.maybeOf] is called with a [BuildContext] below the [SelectionArea] in the widget tree.
+如果同一个 build 方法同时创建了 [SelectionArea] 和 [RichText]，请使用 [Builder]，使 [SelectionContainer.maybeOf] 是用组件树中位于 [SelectionArea] 之下的 [BuildContext] 来调用的。
 
-The [selectionColor] also needs to be set if the selection is enabled to draw the selection highlights.
+如果启用了选择功能，还需要设置 [selectionColor] 才能绘制选择高亮。
 
 {@tool snippet}
 
-This sample demonstrates how to assign a [SelectionRegistrar] for RichTexts in the SelectionArea subtree.
+本示例展示了如何为 SelectionArea 子树中的 RichText 分配一个 [SelectionRegistrar]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/widgets/rich_text.png)
 
@@ -60,15 +61,16 @@ SelectionArea(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [TextStyle], which discusses how to style text.
-- [TextSpan], which is used to describe the text in a paragraph.
-- [Text], which automatically applies the ambient styles described by a [DefaultTextStyle] to a single string.
-- [Text.rich], a const text widget that provides similar functionality as [RichText]. [Text.rich] will inherit [TextStyle] from [DefaultTextStyle].
-- [SelectableRegion], which provides an overview of the selection system.
+- [TextStyle]，其中讨论了如何设置文本样式。
+- [TextSpan]，用于描述段落中的文本。
+- [Text]，它会自动将 [DefaultTextStyle] 描述的环境样式应用到单个字符串上。
+- [Text.rich]，一个提供与 [RichText] 类似功能的 const 文本组件。[Text.rich] 会从 [DefaultTextStyle] 继承 [TextStyle]。
+- [SelectableRegion]，其中概述了选择系统。
 
 ## 构造函数
 
@@ -99,78 +101,91 @@ RichText({
 })
 ```
 
-Creates a paragraph of rich text.
+创建一段富文本段落。
 
-The [maxLines] property may be null (and indeed defaults to null), but if it is not null, it must be greater than zero.
+[maxLines] 属性可以为 null（实际上默认也是 null），但如果非 null，则必须大于零。
 
-The [textDirection], if null, defaults to the ambient [Directionality], which in that case must not be null.
+如果 [textDirection] 为 null，默认为环境中的 [Directionality]，此时该值不能为 null。
 
 ## 实例属性
 
 ### locale
-Used to select a font when the same Unicode character can be rendered differently, depending on the locale.
 
-It's rarely necessary to set this property. By default its value is inherited from the enclosing app with `Localizations.localeOf(context)`.
+当同一个 Unicode 字符会因语言区域（locale）不同而呈现出不同的渲染效果时，用于选择字体。
 
-See [RenderParagraph.locale] for more information.
+这个属性很少需要设置。默认情况下，它的值通过 `Localizations.localeOf(context)` 从外层应用继承而来。
+
+更多信息请参阅 [RenderParagraph.locale]。
 
 ### maxLines
-An optional maximum number of lines for the text to span, wrapping if necessary. If the text exceeds the given number of lines, it will be truncated according to [overflow].
 
-If this is 1, text will not wrap. Otherwise, text will be wrapped at the edge of the box.
+一个可选的文本最大行数，超出时会换行。如果文本超出给定的行数，会按 [overflow] 进行截断。
+
+如果该值为 1，文本将不会换行。否则，文本会在盒子边缘处换行。
 
 ### overflow
-How visual overflow should be handled.
+
+应当如何处理视觉上的溢出。
 
 ### selectionColor
-The color to use when painting the selection.
 
-This is ignored if [selectionRegistrar] is null.
+绘制选择区域时使用的颜色。
 
-See the section on selections in the [RichText] top-level API documentation for more details on enabling selection in [RichText] widgets.
+如果 [selectionRegistrar] 为 null，该值会被忽略。
+
+关于如何在 [RichText] 组件中启用选择功能的更多细节，请参阅 [RichText] 顶层 API 文档中关于选择功能的章节。
 
 ### selectionRegistrar
-The [SelectionRegistrar] this rich text is subscribed to.
 
-If this is set, [selectionColor] must be non-null.
+该富文本所订阅的 [SelectionRegistrar]。
+
+如果设置了该值，[selectionColor] 必须非 null。
 
 ### softWrap
-Whether the text should break at soft line breaks.
 
-If false, the glyphs in the text will be positioned as if there was unlimited horizontal space.
+文本是否应在软换行处断行。
+
+如果为 false，文本中的字形会被定位得如同存在无限的水平空间。
 
 ### strutStyle
+
 {@macro flutter.painting.textPainter.strutStyle}
 
 ### text
-The text to display in this widget.
+
+要在该组件中显示的文本。
 
 ### textAlign
-How the text should be aligned horizontally.
+
+文本应如何在水平方向对齐。
 
 ### textDirection
-The directionality of the text.
 
-This decides how [textAlign] values like [TextAlign.start] and [TextAlign.end] are interpreted.
+文本的方向性。
 
-This is also used to disambiguate how to render bidirectional text. For example, if the [text] is an English phrase followed by a Hebrew phrase, in a [TextDirection.ltr] context the English phrase will be on the left and the Hebrew phrase to its right, while in a [TextDirection.rtl] context, the English phrase will be on the right and the Hebrew phrase on its left.
+这决定了 [textAlign] 中诸如 [TextAlign.start] 和 [TextAlign.end] 这样的取值应如何被解释。
 
-Defaults to the ambient [Directionality], if any. If there is no ambient [Directionality], then this must not be null.
+它还用于消除双向文本渲染方式的歧义。例如，如果 [text] 是一段英语短语后跟一段希伯来语短语，那么在 [TextDirection.ltr] 上下文中，英语短语会在左侧，希伯来语短语在其右侧；而在 [TextDirection.rtl] 上下文中，英语短语会在右侧，希伯来语短语在其左侧。
+
+默认为环境中的 [Directionality]（如果存在）。如果没有环境中的 [Directionality]，则该值不能为 null。
 
 ### textHeightBehavior
+
 {@macro dart.ui.textHeightBehavior}
 
 ### textScaleFactor
-no setter
-Deprecated. Will be removed in a future version of Flutter. Use [textScaler] instead.
 
-The number of font pixels for each logical pixel.
+无 setter
+已弃用。将在 Flutter 未来版本中移除。请改用 [textScaler]。
 
-For example, if the text scale factor is 1.5, text will be 50% larger than the specified font size.
+每个逻辑像素对应的字体像素数。
+
+例如，如果文本缩放因子为 1.5，文本将比指定的字体大小大 50%。
 
 ### textScaler
+
 {@macro flutter.painting.textPainter.textScaler}
 
 ### textWidthBasis
-{@macro flutter.painting.textPainter.textWidthBasis}
 
+{@macro flutter.painting.textPainter.textWidthBasis}

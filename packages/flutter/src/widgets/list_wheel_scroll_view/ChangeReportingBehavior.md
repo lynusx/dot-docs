@@ -3,15 +3,16 @@ title: ChangeReportingBehavior
 slug: ChangeReportingBehavior-enum
 ---
 
-The behavior of reporting the selected item index in a [ListWheelScrollView].
+在 [ListWheelScrollView] 中上报选中项索引的行为方式。
 
-This determines when the `onSelectedItemChanged` callback is called.
+它决定了 `onSelectedItemChanged` 回调何时被调用。
 
 ## 枚举值
 
 ### onScrollEnd
-Report the selected item index only when the scroll view stops scrolling.
+
+仅在滚动视图停止滚动时上报选中项索引。
 
 ### onScrollUpdate
-Report the selected item index on every scroll update.
 
+每次滚动更新时都上报选中项索引。

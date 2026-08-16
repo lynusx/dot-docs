@@ -8,5 +8,4 @@ typedef ImageErrorWidgetBuilder =
     Widget Function(BuildContext context, Object error, StackTrace? stackTrace)
 ```
 
-Signature used by [Image.errorBuilder] to create a replacement widget to render instead of the image.
-
+[Image.errorBuilder] 使用的函数签名，用于创建替代组件以代替图像进行渲染。

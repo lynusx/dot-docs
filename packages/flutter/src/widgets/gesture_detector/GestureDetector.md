@@ -3,67 +3,67 @@ title: GestureDetector
 slug: GestureDetector-class
 ---
 
-A widget that detects gestures.
+检测手势的组件。
 
-Attempts to recognize gestures that correspond to its non-null callbacks.
+尝试识别与其非空回调对应的手势。
 
-If this widget has a child, it defers to that child for its sizing behavior. If it does not have a child, it grows to fit the parent instead.
+如果该组件有子组件，它会依据子组件来确定自身的尺寸行为；如果没有子组件，它则会扩展以填满父组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=WhVXkCFPmK4}
 
-By default a GestureDetector with an invisible child ignores touches; this behavior can be controlled with [behavior].
+默认情况下，带有不可见子组件的 GestureDetector 会忽略触摸；可以通过 [behavior] 来控制这一行为。
 
-GestureDetector also listens for accessibility events and maps them to the callbacks. To ignore accessibility events, set [excludeFromSemantics] to true.
+GestureDetector 同时也会监听无障碍（accessibility）事件并将其映射到相应的回调。若要忽略无障碍事件，可将 [excludeFromSemantics] 设为 true。
 
-See <http://flutter.dev/to/gestures> for additional information.
+更多信息参见 <http://flutter.dev/to/gestures>。
 
-Material design applications typically react to touches with ink splash effects. The [InkWell] class implements this effect and can be used in place of a [GestureDetector] for handling taps.
+Material Design 应用通常以水波纹（ink splash）效果响应触摸。[InkWell] 类实现了这一效果，可用来代替 [GestureDetector] 处理点击操作。
 
 {@tool dartpad}
-This example contains a black light bulb wrapped in a [GestureDetector]. It turns the light bulb yellow when the "TURN LIGHT ON" button is tapped by setting the `_lights` field, and off again when "TURN LIGHT OFF" is tapped.
+这个示例包含一个用 [GestureDetector] 包裹的黑色灯泡。点击“TURN LIGHT ON”按钮时，通过设置 `_lights` 字段将灯泡变为黄色；再次点击“TURN LIGHT OFF”时又变回原样。
 
 ** See code in examples/api/lib/widgets/gesture_detector/gesture_detector.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This example uses a [Container] that wraps a [GestureDetector] widget which detects a tap.
+这个示例使用一个 [Container] 包裹一个用于检测点击的 [GestureDetector] 组件。
 
-Since the [GestureDetector] does not have a child, it takes on the size of its parent, making the entire area of the surrounding [Container] clickable. When tapped, the [Container] turns yellow by setting the `_color` field. When tapped again, it goes back to white.
+由于该 [GestureDetector] 没有子组件，它会采用父组件的尺寸，使外层 [Container] 的整个区域都可点击。点击时，通过设置 `_color` 字段将 [Container] 变为黄色；再次点击则恢复为白色。
 
 ** See code in examples/api/lib/widgets/gesture_detector/gesture_detector.1.dart **
 {@end-tool}
 
-### Troubleshooting
+### 故障排查
 
-Why isn't my parent [GestureDetector.onTap] method called?
+为什么父级的 [GestureDetector.onTap] 方法没有被调用？
 
-Given a parent [GestureDetector] with an onTap callback, and a child GestureDetector that also defines an onTap callback, when the inner GestureDetector is tapped, both GestureDetectors send a [GestureRecognizer] into the gesture arena. This is because the pointer coordinates are within the bounds of both GestureDetectors. The child GestureDetector wins in this scenario because it was the first to enter the arena, resolving as first come, first served. The child onTap is called, and the parent's is not as the gesture has been consumed. For more information on gesture disambiguation see: [Gesture disambiguation](https://flutter.dev/to/gesture-disambiguation).
+假设有一个带 onTap 回调的父级 [GestureDetector]，以及一个同样定义了 onTap 回调的子级 GestureDetector：当点击内层的 GestureDetector 时，两个 GestureDetector 都会向手势竞技场（gesture arena）中发送一个 [GestureRecognizer]，这是因为指针坐标同时落在两个 GestureDetector 的边界范围内。在这种情况下子级 GestureDetector 会获胜，因为它是最先进入竞技场的，遵循先到先得的规则。于是子级的 onTap 被调用，而父级的则不会被调用，因为该手势已被消耗。关于手势消歧的更多信息参见：[手势消歧](https://flutter.dev/to/gesture-disambiguation)。
 
-Setting [GestureDetector.behavior] to [HitTestBehavior.opaque] or [HitTestBehavior.translucent] has no impact on parent-child relationships: both GestureDetectors send a GestureRecognizer into the gesture arena, only one wins.
+将 [GestureDetector.behavior] 设为 [HitTestBehavior.opaque] 或 [HitTestBehavior.translucent] 对父子关系没有影响：两个 GestureDetector 仍会各自向手势竞技场发送一个 GestureRecognizer，只有一个能获胜。
 
-Some callbacks (e.g. onTapDown) can fire before a recognizer wins the arena, and others (e.g. onTapCancel) fire even when it loses the arena. Therefore, the parent detector in the example above may call some of its callbacks even though it loses in the arena.
+有些回调（例如 onTapDown）可能在识别器赢得竞技场之前就已触发，而另一些回调（例如 onTapCancel）即使识别器在竞技场中落败也依然会触发。因此上面例子中的父级检测器即便在竞技场中落败，也可能仍会调用其部分回调。
 
 {@tool dartpad}
-This example uses a [GestureDetector] that wraps a green [Container] and a second GestureDetector that wraps a yellow Container. The second GestureDetector is a child of the green Container. Both GestureDetectors define an onTap callback. When the callback is called it adds a red border to the corresponding Container.
+这个示例中，一个 [GestureDetector] 包裹了一个绿色的 [Container]，另一个 GestureDetector 包裹了一个黄色的 Container，后者是绿色 Container 的子组件。两个 GestureDetector 都定义了 onTap 回调，回调被调用时会给对应的 Container 加上红色边框。
 
-When the green Container is tapped, it's parent GestureDetector enters the gesture arena. It wins because there is no competing GestureDetector and the green Container shows a red border. When the yellow Container is tapped, it's parent GestureDetector enters the gesture arena. The GestureDetector that wraps the green Container also enters the gesture arena (the pointer events coordinates are inside both GestureDetectors bounds). The GestureDetector that wraps the yellow Container wins because it was the first detector to enter the arena.
+点击绿色 Container 时，其父级 GestureDetector 进入手势竞技场。由于没有与之竞争的 GestureDetector，它获胜，绿色 Container 随即显示红色边框。点击黄色 Container 时，其父级 GestureDetector 进入手势竞技场，同时包裹绿色 Container 的 GestureDetector 也会进入竞技场（因为指针事件坐标同时位于两个 GestureDetector 的边界内）。包裹黄色 Container 的 GestureDetector 获胜，因为它是最先进入竞技场的检测器。
 
-This example sets [debugPrintGestureArenaDiagnostics] to true. This flag prints useful information about gesture arenas.
+这个示例将 [debugPrintGestureArenaDiagnostics] 设为 true，该标志位会打印出与手势竞技场相关的有用信息。
 
-Changing the [GestureDetector.behavior] property to [HitTestBehavior.translucent] or [HitTestBehavior.opaque] has no impact: both GestureDetectors send a [GestureRecognizer] into the gesture arena, only one wins.
+将 [GestureDetector.behavior] 属性改为 [HitTestBehavior.translucent] 或 [HitTestBehavior.opaque] 没有影响：两个 GestureDetector 仍会各自向手势竞技场发送一个 [GestureRecognizer]，只有一个能获胜。
 
 ** See code in examples/api/lib/widgets/gesture_detector/gesture_detector.2.dart **
 {@end-tool}
 
-## Debugging
+## 调试
 
-To see how large the hit test box of a [GestureDetector] is for debugging purposes, set [debugPaintPointersEnabled] to true.
+出于调试目的，若要查看 [GestureDetector] 的命中测试（hit test）区域有多大，可将 [debugPaintPointersEnabled] 设为 true。
 
-See also:
+另请参阅：
 
-- [Listener], a widget for listening to lower-level raw pointer events.
-- [MouseRegion], a widget that tracks the movement of mice, even when no button is pressed.
-- [RawGestureDetector], a widget that is used to detect custom gestures.
+- [Listener]，用于监听更底层原始指针事件的组件。
+- [MouseRegion]，用于跟踪鼠标移动的组件，即使没有按下任何按键也能跟踪。
+- [RawGestureDetector]，用于检测自定义手势的组件。
 
 ## 构造函数
 
@@ -140,560 +140,624 @@ GestureDetector({
 })
 ```
 
-Creates a widget that detects gestures.
+创建一个检测手势的组件。
 
-Pan and scale callbacks cannot be used simultaneously because scale is a superset of pan. Use the scale callbacks instead.
+平移（pan）和缩放（scale）回调不能同时使用，因为缩放是平移的超集。请改用缩放回调。
 
-Horizontal and vertical drag callbacks cannot be used simultaneously because a combination of a horizontal and vertical drag is a pan. Use the pan callbacks instead.
+水平和垂直拖动回调不能同时使用，因为水平和垂直拖动的组合就是平移。请改用平移回调。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=WhVXkCFPmK4}
 
-By default, gesture detectors contribute semantic information to the tree that is used by assistive technology.
+默认情况下，手势检测器会向组件树贡献语义信息，供辅助技术使用。
 
 ## 实例属性
 
 ### behavior
-How this gesture detector should behave during hit testing when deciding how the hit test propagates to children and whether to consider targets behind this one.
 
-This defaults to [HitTestBehavior.deferToChild] if [child] is not null and [HitTestBehavior.translucent] if child is null.
+决定命中测试时该手势检测器应表现出的行为：命中测试如何向子组件传播，以及是否要考虑位于该组件后面的目标。
 
-See [HitTestBehavior] for the allowed values and their meanings.
+若 [child] 不为空，默认值为 [HitTestBehavior.deferToChild]；若 child 为空，默认值为 [HitTestBehavior.translucent]。
+
+可选值及其含义参见 [HitTestBehavior]。
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于该组件下方的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### dragStartBehavior
-Determines the way that drag start behavior is handled.
 
-If set to [DragStartBehavior.start], gesture drag behavior will begin at the position where the drag gesture won the arena. If set to [DragStartBehavior.down] it will begin at the position where a down event is first detected.
+决定拖动起始行为的处理方式。
 
-In general, setting this to [DragStartBehavior.start] will make drag animation smoother and setting it to [DragStartBehavior.down] will make drag behavior feel slightly more reactive.
+若设为 [DragStartBehavior.start]，拖动手势的行为将从其赢得竞技场的位置开始；若设为 [DragStartBehavior.down]，则从首次检测到按下事件的位置开始。
 
-By default, the drag start behavior is [DragStartBehavior.start].
+一般而言，设为 [DragStartBehavior.start] 会让拖动动画更平滑，设为 [DragStartBehavior.down] 则会让拖动行为的响应感稍强一些。
 
-Only the [DragGestureRecognizer.onStart] callbacks for the [VerticalDragGestureRecognizer], [HorizontalDragGestureRecognizer] and [PanGestureRecognizer] are affected by this setting.
+默认的拖动起始行为是 [DragStartBehavior.start]。
 
-See also:
+该设置只影响 [VerticalDragGestureRecognizer]、[HorizontalDragGestureRecognizer] 和 [PanGestureRecognizer] 的 [DragGestureRecognizer.onStart] 回调。
 
-- [DragGestureRecognizer.dragStartBehavior], which gives an example for the different behaviors.
+另请参阅：
+
+- [DragGestureRecognizer.dragStartBehavior]，其中给出了不同行为的示例。
 
 ### excludeFromSemantics
-Whether to exclude these gestures from the semantics tree. For example, the long-press gesture for showing a tooltip is excluded because the tooltip itself is included in the semantics tree directly and so having a gesture to show it would result in duplication of information.
+
+是否将这些手势排除在语义树之外。例如，用于显示工具提示（tooltip）的长按手势会被排除，因为工具提示本身已经直接包含在语义树中，若再加上一个用于显示它的手势会导致信息重复。
 
 ### onDoubleTap
-The user has tapped the screen with a primary button at the same location twice in quick succession.
 
-See also:
+用户用主按键在同一位置快速连续点击了屏幕两次。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onDoubleTapCancel
-The pointer that previously triggered [onDoubleTapDown] will not end up causing a double tap.
 
-See also:
+之前触发 [onDoubleTapDown] 的指针最终不会引发双击。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onDoubleTapDown
-A pointer that might cause a double tap has contacted the screen at a particular location.
 
-Triggered immediately after the down event of the second tap.
+一个可能引发双击的指针已在特定位置接触屏幕。
 
-If the user completes the double tap and the gesture wins, [onDoubleTap] will be called after this callback. Otherwise, [onDoubleTapCancel] will be called after this callback.
+在第二次点击的按下事件之后立即触发。
 
-See also:
+如果用户完成双击且该手势获胜，[onDoubleTap] 会在此回调之后被调用；否则 [onDoubleTapCancel] 会在此回调之后被调用。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onForcePressEnd
-The pointer tracked by [onForcePressStart] is no longer in contact with the screen.
 
-This callback will only be fired on devices with pressure detecting screens.
+由 [onForcePressStart] 跟踪的指针不再接触屏幕。
+
+该回调仅会在支持压力检测的屏幕设备上触发。
 
 ### onForcePressPeak
-The pointer is in contact with the screen and has pressed with the maximum force. The amount of force is at least [ForcePressGestureRecognizer.peakPressure].
 
-This callback will only be fired on devices with pressure detecting screens.
+指针接触屏幕并以最大力度按压。力度大小至少为 [ForcePressGestureRecognizer.peakPressure]。
+
+该回调仅会在支持压力检测的屏幕设备上触发。
 
 ### onForcePressStart
-The pointer is in contact with the screen and has pressed with sufficient force to initiate a force press. The amount of force is at least [ForcePressGestureRecognizer.startPressure].
 
-This callback will only be fired on devices with pressure detecting screens.
+指针接触屏幕并以足够的力度按压，从而引发一次力度按压（force press）。力度大小至少为 [ForcePressGestureRecognizer.startPressure]。
+
+该回调仅会在支持压力检测的屏幕设备上触发。
 
 ### onForcePressUpdate
-A pointer is in contact with the screen, has previously passed the [ForcePressGestureRecognizer.startPressure] and is either moving on the plane of the screen, pressing the screen with varying forces or both simultaneously.
 
-This callback will only be fired on devices with pressure detecting screens.
+指针接触屏幕，此前已超过 [ForcePressGestureRecognizer.startPressure]，并且正在屏幕平面上移动、以变化的力度按压屏幕，或两者同时发生。
+
+该回调仅会在支持压力检测的屏幕设备上触发。
 
 ### onHorizontalDragCancel
-The pointer that previously triggered [onHorizontalDragDown] did not complete.
 
-See also:
+之前触发 [onHorizontalDragDown] 的指针没有完成手势。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onHorizontalDragDown
-A pointer has contacted the screen with a primary button and might begin to move horizontally.
 
-See also:
+指针已用主按键接触屏幕，并可能开始水平移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onHorizontalDragEnd
-A pointer that was previously in contact with the screen with a primary button and moving horizontally is no longer in contact with the screen and was moving at a specific velocity when it stopped contacting the screen.
 
-See also:
+之前用主按键接触屏幕并水平移动的指针已不再接触屏幕，且在停止接触屏幕时正以特定速度移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onHorizontalDragStart
-A pointer has contacted the screen with a primary button and has begun to move horizontally.
 
-See also:
+指针已用主按键接触屏幕，并已开始水平移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onHorizontalDragUpdate
-A pointer that is in contact with the screen with a primary button and moving horizontally has moved in the horizontal direction.
 
-See also:
+指针正用主按键接触屏幕并水平移动，且沿水平方向发生了新的移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onLongPress
-Called when a long press gesture with a primary button has been recognized.
 
-Triggered when a pointer has remained in contact with the screen at the same location for a long period of time.
+当识别到使用主按键的长按手势时调用。
 
-This is equivalent to (and is called immediately after) [onLongPressStart]. The only difference between the two is that this callback does not contain details of the position at which the pointer initially contacted the screen.
+在指针于同一位置持续接触屏幕较长时间后触发。
 
-See also:
+这与 [onLongPressStart] 等效（且紧接在其后被调用）。两者唯一的区别在于，该回调不包含指针最初接触屏幕位置的详细信息。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onLongPress], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onLongPress]，它在手势层暴露了这个回调。
 
 ### onLongPressCancel
-A pointer that previously triggered [onLongPressDown] will not end up causing a long-press.
 
-This triggers once the gesture loses if [onLongPressDown] has previously been triggered.
+之前触发 [onLongPressDown] 的指针最终不会引发长按。
 
-If the user completed the long-press, and the gesture won, then [onLongPressStart] and [onLongPress] are called instead.
+若此前已触发过 [onLongPressDown]，则该手势在竞技场中落败时会触发本回调。
 
-See also:
+如果用户完成了长按并且该手势获胜，则改为调用 [onLongPressStart] 和 [onLongPress]。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onLongPressCancel], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onLongPressCancel]，它在手势层暴露了这个回调。
 
 ### onLongPressDown
-The pointer has contacted the screen with a primary button, which might be the start of a long-press.
 
-This triggers after the pointer down event.
+指针已用主按键接触屏幕，这可能是长按的开始。
 
-If the user completes the long-press, and this gesture wins, [onLongPressStart] will be called after this callback. Otherwise, [onLongPressCancel] will be called after this callback.
+在指针按下事件之后触发。
 
-See also:
+如果用户完成长按且该手势获胜，[onLongPressStart] 会在此回调之后被调用；否则 [onLongPressCancel] 会在此回调之后被调用。
 
-- [kPrimaryButton], the button this callback responds to.
-- [onSecondaryLongPressDown], a similar callback but for a secondary button.
-- [onTertiaryLongPressDown], a similar callback but for a tertiary button.
-- [LongPressGestureRecognizer.onLongPressDown], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
+- [onSecondaryLongPressDown]，用于次按键的类似回调。
+- [onTertiaryLongPressDown]，用于第三按键的类似回调。
+- [LongPressGestureRecognizer.onLongPressDown]，它在手势层暴露了这个回调。
 
 ### onLongPressEnd
-A pointer that has triggered a long-press with a primary button has stopped contacting the screen.
 
-This is equivalent to (and is called immediately before) [onLongPressUp]. The only difference between the two is that this callback contains details of the state of the pointer when it stopped contacting the screen, whereas [onLongPressUp] does not.
+之前用主按键触发长按的指针已停止接触屏幕。
 
-See also:
+这与 [onLongPressUp] 等效（且紧接在其之前被调用）。两者唯一的区别在于，该回调包含指针停止接触屏幕时的状态详情，而 [onLongPressUp] 不包含。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onLongPressEnd], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onLongPressEnd]，它在手势层暴露了这个回调。
 
 ### onLongPressMoveUpdate
-A pointer has been drag-moved after a long-press with a primary button.
 
-See also:
+指针在以主按键长按之后被拖动移动。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onLongPressMoveUpdate], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onLongPressMoveUpdate]，它在手势层暴露了这个回调。
 
 ### onLongPressStart
-Called when a long press gesture with a primary button has been recognized.
 
-Triggered when a pointer has remained in contact with the screen at the same location for a long period of time.
+当识别到使用主按键的长按手势时调用。
 
-This is equivalent to (and is called immediately before) [onLongPress]. The only difference between the two is that this callback contains details of the position at which the pointer initially contacted the screen, whereas [onLongPress] does not.
+在指针于同一位置持续接触屏幕较长时间后触发。
 
-See also:
+这与 [onLongPress] 等效（且紧接在其之前被调用）。两者唯一的区别在于，该回调包含指针最初接触屏幕位置的详细信息，而 [onLongPress] 不包含。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onLongPressStart], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onLongPressStart]，它在手势层暴露了这个回调。
 
 ### onLongPressUp
-A pointer that has triggered a long-press with a primary button has stopped contacting the screen.
 
-This is equivalent to (and is called immediately after) [onLongPressEnd]. The only difference between the two is that this callback does not contain details of the state of the pointer when it stopped contacting the screen.
+之前用主按键触发长按的指针已停止接触屏幕。
 
-See also:
+这与 [onLongPressEnd] 等效（且紧接在其后被调用）。两者唯一的区别在于，该回调不包含指针停止接触屏幕时的状态详情。
 
-- [kPrimaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onLongPressUp], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onLongPressUp]，它在手势层暴露了这个回调。
 
 ### onPanCancel
-The pointer that previously triggered [onPanDown] did not complete.
 
-See also:
+之前触发 [onPanDown] 的指针没有完成手势。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onPanDown
-A pointer has contacted the screen with a primary button and might begin to move.
 
-See also:
+指针已用主按键接触屏幕，并可能开始移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onPanEnd
-A pointer that was previously in contact with the screen with a primary button and moving is no longer in contact with the screen and was moving at a specific velocity when it stopped contacting the screen.
 
-See also:
+之前用主按键接触屏幕并正在移动的指针已不再接触屏幕，且在停止接触屏幕时正以特定速度移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onPanStart
-A pointer has contacted the screen with a primary button and has begun to move.
 
-See also:
+指针已用主按键接触屏幕，并已开始移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onPanUpdate
-A pointer that is in contact with the screen with a primary button and moving has moved again.
 
-See also:
+正用主按键接触屏幕并移动的指针又发生了新的移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onScaleEnd
-The pointers are no longer in contact with the screen.
+
+这些指针都已不再接触屏幕。
 
 ### onScaleStart
-The pointers in contact with the screen have established a focal point and initial scale of 1.0.
+
+接触屏幕的这些指针已确立一个焦点，且初始缩放比例为 1.0。
 
 ### onScaleUpdate
-The pointers in contact with the screen have indicated a new focal point and/or scale.
+
+接触屏幕的这些指针已指示出新的焦点和/或缩放比例。
 
 ### onSecondaryLongPress
-Called when a long press gesture with a secondary button has been recognized.
 
-Triggered when a pointer has remained in contact with the screen at the same location for a long period of time.
+当识别到使用次按键的长按手势时调用。
 
-This is equivalent to (and is called immediately after) [onSecondaryLongPressStart]. The only difference between the two is that this callback does not contain details of the position at which the pointer initially contacted the screen.
+在指针于同一位置持续接触屏幕较长时间后触发。
 
-See also:
+这与 [onSecondaryLongPressStart] 等效（且紧接在其后被调用）。两者唯一的区别在于，该回调不包含指针最初接触屏幕位置的详细信息。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onSecondaryLongPress], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onSecondaryLongPress]，它在手势层暴露了这个回调。
 
 ### onSecondaryLongPressCancel
-A pointer that previously triggered [onSecondaryLongPressDown] will not end up causing a long-press.
 
-This triggers once the gesture loses if [onSecondaryLongPressDown] has previously been triggered.
+之前触发 [onSecondaryLongPressDown] 的指针最终不会引发长按。
 
-If the user completed the long-press, and the gesture won, then [onSecondaryLongPressStart] and [onSecondaryLongPress] are called instead.
+若此前已触发过 [onSecondaryLongPressDown]，则该手势在竞技场中落败时会触发本回调。
 
-See also:
+如果用户完成了长按并且该手势获胜，则改为调用 [onSecondaryLongPressStart] 和 [onSecondaryLongPress]。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onSecondaryLongPressCancel], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onSecondaryLongPressCancel]，它在手势层暴露了这个回调。
 
 ### onSecondaryLongPressDown
-The pointer has contacted the screen with a secondary button, which might be the start of a long-press.
 
-This triggers after the pointer down event.
+指针已用次按键接触屏幕，这可能是长按的开始。
 
-If the user completes the long-press, and this gesture wins, [onSecondaryLongPressStart] will be called after this callback. Otherwise, [onSecondaryLongPressCancel] will be called after this callback.
+在指针按下事件之后触发。
 
-See also:
+如果用户完成长按且该手势获胜，[onSecondaryLongPressStart] 会在此回调之后被调用；否则 [onSecondaryLongPressCancel] 会在此回调之后被调用。
 
-- [kSecondaryButton], the button this callback responds to.
-- [onLongPressDown], a similar callback but for a secondary button.
-- [onTertiaryLongPressDown], a similar callback but for a tertiary button.
-- [LongPressGestureRecognizer.onSecondaryLongPressDown], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
+- [onLongPressDown]，用于主按键的类似回调。
+- [onTertiaryLongPressDown]，用于第三按键的类似回调。
+- [LongPressGestureRecognizer.onSecondaryLongPressDown]，它在手势层暴露了这个回调。
 
 ### onSecondaryLongPressEnd
-A pointer that has triggered a long-press with a secondary button has stopped contacting the screen.
 
-This is equivalent to (and is called immediately before) [onSecondaryLongPressUp]. The only difference between the two is that this callback contains details of the state of the pointer when it stopped contacting the screen, whereas [onSecondaryLongPressUp] does not.
+之前用次按键触发长按的指针已停止接触屏幕。
 
-See also:
+这与 [onSecondaryLongPressUp] 等效（且紧接在其之前被调用）。两者唯一的区别在于，该回调包含指针停止接触屏幕时的状态详情，而 [onSecondaryLongPressUp] 不包含。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onSecondaryLongPressEnd], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onSecondaryLongPressEnd]，它在手势层暴露了这个回调。
 
 ### onSecondaryLongPressMoveUpdate
-A pointer has been drag-moved after a long press with a secondary button.
 
-See also:
+指针在以次按键长按之后被拖动移动。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onSecondaryLongPressMoveUpdate], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onSecondaryLongPressMoveUpdate]，它在手势层暴露了这个回调。
 
 ### onSecondaryLongPressStart
-Called when a long press gesture with a secondary button has been recognized.
 
-Triggered when a pointer has remained in contact with the screen at the same location for a long period of time.
+当识别到使用次按键的长按手势时调用。
 
-This is equivalent to (and is called immediately before) [onSecondaryLongPress]. The only difference between the two is that this callback contains details of the position at which the pointer initially contacted the screen, whereas [onSecondaryLongPress] does not.
+在指针于同一位置持续接触屏幕较长时间后触发。
 
-See also:
+这与 [onSecondaryLongPress] 等效（且紧接在其之前被调用）。两者唯一的区别在于，该回调包含指针最初接触屏幕位置的详细信息，而 [onSecondaryLongPress] 不包含。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onSecondaryLongPressStart], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onSecondaryLongPressStart]，它在手势层暴露了这个回调。
 
 ### onSecondaryLongPressUp
-A pointer that has triggered a long-press with a secondary button has stopped contacting the screen.
 
-This is equivalent to (and is called immediately after) [onSecondaryLongPressEnd]. The only difference between the two is that this callback does not contain details of the state of the pointer when it stopped contacting the screen.
+之前用次按键触发长按的指针已停止接触屏幕。
 
-See also:
+这与 [onSecondaryLongPressEnd] 等效（且紧接在其后被调用）。两者唯一的区别在于，该回调不包含指针停止接触屏幕时的状态详情。
 
-- [kSecondaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onSecondaryLongPressUp], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onSecondaryLongPressUp]，它在手势层暴露了这个回调。
 
 ### onSecondaryTap
-A tap with a secondary button has occurred.
 
-This triggers when the tap gesture wins. If the tap gesture did not win, [onSecondaryTapCancel] is called instead.
+发生了一次使用次按键的点击。
 
-See also:
+在点击手势获胜时触发。如果点击手势未获胜，则改为调用 [onSecondaryTapCancel]。
 
-- [kSecondaryButton], the button this callback responds to.
-- [onSecondaryTapUp], which is called at the same time but includes details regarding the pointer position.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
+- [onSecondaryTapUp]，与本回调同时被调用，但包含指针位置的详细信息。
 
 ### onSecondaryTapCancel
-The pointer that previously triggered [onSecondaryTapDown] will not end up causing a tap.
 
-This is called after [onSecondaryTapDown], and instead of [onSecondaryTapUp], if the tap gesture did not win.
+之前触发 [onSecondaryTapDown] 的指针最终不会引发点击。
 
-See also:
+若点击手势未获胜，会在 [onSecondaryTapDown] 之后调用本回调，而不是调用 [onSecondaryTapUp]。
 
-- [kSecondaryButton], the button this callback responds to.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
 
 ### onSecondaryTapDown
-A pointer that might cause a tap with a secondary button has contacted the screen at a particular location.
 
-This is called after a short timeout, even if the winning gesture has not yet been selected. If the tap gesture wins, [onSecondaryTapUp] will be called, otherwise [onSecondaryTapCancel] will be called.
+一个可能引发次按键点击的指针已在特定位置接触屏幕。
 
-See also:
+即使获胜手势尚未选出，本回调也会在短暂超时后被调用。如果点击手势获胜，将调用 [onSecondaryTapUp]；否则调用 [onSecondaryTapCancel]。
 
-- [kSecondaryButton], the button this callback responds to.
+另请参阅：
+
+- [kSecondaryButton]，该回调所响应的按键。
 
 ### onSecondaryTapUp
-A pointer that will trigger a tap with a secondary button has stopped contacting the screen at a particular location.
 
-This triggers in the case of the tap gesture winning. If the tap gesture did not win, [onSecondaryTapCancel] is called instead.
+将要引发次按键点击的指针已在特定位置停止接触屏幕。
 
-See also:
+在点击手势获胜的情况下触发。如果点击手势未获胜，则改为调用 [onSecondaryTapCancel]。
 
-- [onSecondaryTap], a handler triggered right after this one that doesn't pass any details about the tap.
-- [kSecondaryButton], the button this callback responds to.
+另请参阅：
+
+- [onSecondaryTap]，紧随本回调之后触发的处理程序，不传递任何关于点击的详细信息。
+- [kSecondaryButton]，该回调所响应的按键。
 
 ### onTap
-A tap with a primary button has occurred.
 
-This triggers when the tap gesture wins. If the tap gesture did not win, [onTapCancel] is called instead.
+发生了一次使用主按键的点击。
 
-See also:
+在点击手势获胜时触发。如果点击手势未获胜，则改为调用 [onTapCancel]。
 
-- [kPrimaryButton], the button this callback responds to.
-- [onTapUp], which is called at the same time but includes details regarding the pointer position.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
+- [onTapUp]，与本回调同时被调用，但包含指针位置的详细信息。
 
 ### onTapCancel
-The pointer that previously triggered [onTapDown] will not end up causing a tap.
 
-This is called after [onTapDown], and instead of [onTapUp] and [onTap], if the tap gesture did not win.
+之前触发 [onTapDown] 的指针最终不会引发点击。
 
-See also:
+若点击手势未获胜，会在 [onTapDown] 之后调用本回调，而不是调用 [onTapUp] 和 [onTap]。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onTapDown
-A pointer that might cause a tap with a primary button has contacted the screen at a particular location.
 
-This is called after a short timeout, even if the winning gesture has not yet been selected. If the tap gesture wins, [onTapUp] will be called, otherwise [onTapCancel] will be called.
+一个可能引发主按键点击的指针已在特定位置接触屏幕。
 
-See also:
+即使获胜手势尚未选出，本回调也会在短暂超时后被调用。如果点击手势获胜，将调用 [onTapUp]；否则调用 [onTapCancel]。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onTapMove
-A pointer that triggered a tap has moved.
 
-This triggers when the pointer moves after the tap gesture has been recognized.
+触发点击的指针发生了移动。
 
-See also:
+在点击手势被识别后指针发生移动时触发。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onTapUp
-A pointer that will trigger a tap with a primary button has stopped contacting the screen at a particular location.
 
-This triggers immediately before [onTap] in the case of the tap gesture winning. If the tap gesture did not win, [onTapCancel] is called instead.
+将要引发主按键点击的指针已在特定位置停止接触屏幕。
 
-See also:
+在点击手势获胜的情况下，会紧接在 [onTap] 之前触发。如果点击手势未获胜，则改为调用 [onTapCancel]。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onTertiaryLongPress
-Called when a long press gesture with a tertiary button has been recognized.
 
-Triggered when a pointer has remained in contact with the screen at the same location for a long period of time.
+当识别到使用第三按键的长按手势时调用。
 
-This is equivalent to (and is called immediately after) [onTertiaryLongPressStart]. The only difference between the two is that this callback does not contain details of the position at which the pointer initially contacted the screen.
+在指针于同一位置持续接触屏幕较长时间后触发。
 
-See also:
+这与 [onTertiaryLongPressStart] 等效（且紧接在其后被调用）。两者唯一的区别在于，该回调不包含指针最初接触屏幕位置的详细信息。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onTertiaryLongPress], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onTertiaryLongPress]，它在手势层暴露了这个回调。
 
 ### onTertiaryLongPressCancel
-A pointer that previously triggered [onTertiaryLongPressDown] will not end up causing a long-press.
 
-This triggers once the gesture loses if [onTertiaryLongPressDown] has previously been triggered.
+之前触发 [onTertiaryLongPressDown] 的指针最终不会引发长按。
 
-If the user completed the long-press, and the gesture won, then [onTertiaryLongPressStart] and [onTertiaryLongPress] are called instead.
+若此前已触发过 [onTertiaryLongPressDown]，则该手势在竞技场中落败时会触发本回调。
 
-See also:
+如果用户完成了长按并且该手势获胜，则改为调用 [onTertiaryLongPressStart] 和 [onTertiaryLongPress]。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onTertiaryLongPressCancel], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onTertiaryLongPressCancel]，它在手势层暴露了这个回调。
 
 ### onTertiaryLongPressDown
-The pointer has contacted the screen with a tertiary button, which might be the start of a long-press.
 
-This triggers after the pointer down event.
+指针已用第三按键接触屏幕，这可能是长按的开始。
 
-If the user completes the long-press, and this gesture wins, [onTertiaryLongPressStart] will be called after this callback. Otherwise, [onTertiaryLongPressCancel] will be called after this callback.
+在指针按下事件之后触发。
 
-See also:
+如果用户完成长按且该手势获胜，[onTertiaryLongPressStart] 会在此回调之后被调用；否则 [onTertiaryLongPressCancel] 会在此回调之后被调用。
 
-- [kTertiaryButton], the button this callback responds to.
-- [onLongPressDown], a similar callback but for a primary button.
-- [onSecondaryLongPressDown], a similar callback but for a secondary button.
-- [LongPressGestureRecognizer.onTertiaryLongPressDown], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
+- [onLongPressDown]，用于主按键的类似回调。
+- [onSecondaryLongPressDown]，用于次按键的类似回调。
+- [LongPressGestureRecognizer.onTertiaryLongPressDown]，它在手势层暴露了这个回调。
 
 ### onTertiaryLongPressEnd
-A pointer that has triggered a long-press with a tertiary button has stopped contacting the screen.
 
-This is equivalent to (and is called immediately before) [onTertiaryLongPressUp]. The only difference between the two is that this callback contains details of the state of the pointer when it stopped contacting the screen, whereas [onTertiaryLongPressUp] does not.
+之前用第三按键触发长按的指针已停止接触屏幕。
 
-See also:
+这与 [onTertiaryLongPressUp] 等效（且紧接在其之前被调用）。两者唯一的区别在于，该回调包含指针停止接触屏幕时的状态详情，而 [onTertiaryLongPressUp] 不包含。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onTertiaryLongPressEnd], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onTertiaryLongPressEnd]，它在手势层暴露了这个回调。
 
 ### onTertiaryLongPressMoveUpdate
-A pointer has been drag-moved after a long press with a tertiary button.
 
-See also:
+指针在以第三按键长按之后被拖动移动。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onTertiaryLongPressMoveUpdate], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onTertiaryLongPressMoveUpdate]，它在手势层暴露了这个回调。
 
 ### onTertiaryLongPressStart
-Called when a long press gesture with a tertiary button has been recognized.
 
-Triggered when a pointer has remained in contact with the screen at the same location for a long period of time.
+当识别到使用第三按键的长按手势时调用。
 
-This is equivalent to (and is called immediately before) [onTertiaryLongPress]. The only difference between the two is that this callback contains details of the position at which the pointer initially contacted the screen, whereas [onTertiaryLongPress] does not.
+在指针于同一位置持续接触屏幕较长时间后触发。
 
-See also:
+这与 [onTertiaryLongPress] 等效（且紧接在其之前被调用）。两者唯一的区别在于，该回调包含指针最初接触屏幕位置的详细信息，而 [onTertiaryLongPress] 不包含。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onTertiaryLongPressStart], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onTertiaryLongPressStart]，它在手势层暴露了这个回调。
 
 ### onTertiaryLongPressUp
-A pointer that has triggered a long-press with a tertiary button has stopped contacting the screen.
 
-This is equivalent to (and is called immediately after) [onTertiaryLongPressEnd]. The only difference between the two is that this callback does not contain details of the state of the pointer when it stopped contacting the screen.
+之前用第三按键触发长按的指针已停止接触屏幕。
 
-See also:
+这与 [onTertiaryLongPressEnd] 等效（且紧接在其后被调用）。两者唯一的区别在于，该回调不包含指针停止接触屏幕时的状态详情。
 
-- [kTertiaryButton], the button this callback responds to.
-- [LongPressGestureRecognizer.onTertiaryLongPressUp], which exposes this callback at the gesture layer.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
+- [LongPressGestureRecognizer.onTertiaryLongPressUp]，它在手势层暴露了这个回调。
 
 ### onTertiaryTapCancel
-The pointer that previously triggered [onTertiaryTapDown] will not end up causing a tap.
 
-This is called after [onTertiaryTapDown], and instead of [onTertiaryTapUp], if the tap gesture did not win.
+之前触发 [onTertiaryTapDown] 的指针最终不会引发点击。
 
-See also:
+若点击手势未获胜，会在 [onTertiaryTapDown] 之后调用本回调，而不是调用 [onTertiaryTapUp]。
 
-- [kTertiaryButton], the button this callback responds to.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
 
 ### onTertiaryTapDown
-A pointer that might cause a tap with a tertiary button has contacted the screen at a particular location.
 
-This is called after a short timeout, even if the winning gesture has not yet been selected. If the tap gesture wins, [onTertiaryTapUp] will be called, otherwise [onTertiaryTapCancel] will be called.
+一个可能引发第三按键点击的指针已在特定位置接触屏幕。
 
-See also:
+即使获胜手势尚未选出，本回调也会在短暂超时后被调用。如果点击手势获胜，将调用 [onTertiaryTapUp]；否则调用 [onTertiaryTapCancel]。
 
-- [kTertiaryButton], the button this callback responds to.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
 
 ### onTertiaryTapUp
-A pointer that will trigger a tap with a tertiary button has stopped contacting the screen at a particular location.
 
-This triggers in the case of the tap gesture winning. If the tap gesture did not win, [onTertiaryTapCancel] is called instead.
+将要引发第三按键点击的指针已在特定位置停止接触屏幕。
 
-See also:
+在点击手势获胜的情况下触发。如果点击手势未获胜，则改为调用 [onTertiaryTapCancel]。
 
-- [kTertiaryButton], the button this callback responds to.
+另请参阅：
+
+- [kTertiaryButton]，该回调所响应的按键。
 
 ### onVerticalDragCancel
-The pointer that previously triggered [onVerticalDragDown] did not complete.
 
-See also:
+之前触发 [onVerticalDragDown] 的指针没有完成手势。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onVerticalDragDown
-A pointer has contacted the screen with a primary button and might begin to move vertically.
 
-See also:
+指针已用主按键接触屏幕，并可能开始垂直移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onVerticalDragEnd
-A pointer that was previously in contact with the screen with a primary button and moving vertically is no longer in contact with the screen and was moving at a specific velocity when it stopped contacting the screen.
 
-See also:
+之前用主按键接触屏幕并垂直移动的指针已不再接触屏幕，且在停止接触屏幕时正以特定速度移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onVerticalDragStart
-A pointer has contacted the screen with a primary button and has begun to move vertically.
 
-See also:
+指针已用主按键接触屏幕，并已开始垂直移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### onVerticalDragUpdate
-A pointer that is in contact with the screen with a primary button and moving vertically has moved in the vertical direction.
 
-See also:
+正用主按键接触屏幕并垂直移动的指针沿垂直方向发生了新的移动。
 
-- [kPrimaryButton], the button this callback responds to.
+另请参阅：
+
+- [kPrimaryButton]，该回调所响应的按键。
 
 ### supportedDevices
-The kind of devices that are allowed to be recognized.
 
-If set to null, events from all device types will be recognized. Defaults to null.
+允许被识别的设备种类。
+
+若设为 null，则所有设备类型的事件都会被识别。默认为 null。
 
 ### trackpadScrollCausesScale
+
 {@macro flutter.gestures.scale.trackpadScrollCausesScale}
 
 ### trackpadScrollToScaleFactor
-{@macro flutter.gestures.scale.trackpadScrollToScaleFactor}
 
+{@macro flutter.gestures.scale.trackpadScrollToScaleFactor}

@@ -3,11 +3,11 @@ title: WidgetStatePropertyAll
 slug: WidgetStatePropertyAll-class
 ---
 
-Convenience class for creating a [WidgetStateProperty] that resolves to the given value for all states.
+用于创建一个在所有状态下都解析为给定值的 [WidgetStateProperty] 的便捷类。
 
-See also:
+另请参阅：
 
-- [MaterialStatePropertyAll], the Material specific version of `WidgetStatePropertyAll`.
+- [MaterialStatePropertyAll]，`WidgetStatePropertyAll` 的 Material 专用版本。
 
 ## 构造函数
 
@@ -17,10 +17,10 @@ See also:
 const WidgetStatePropertyAll(T value)
 ```
 
-Constructs a [WidgetStateProperty] that always resolves to the given value.
+构造一个始终解析为给定值的 [WidgetStateProperty]。
 
 ## 实例属性
 
 ### value
-The value of the property that will be used for all states.
 
+该属性在所有状态下都会使用的值。

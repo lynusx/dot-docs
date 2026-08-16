@@ -3,7 +3,7 @@ title: WeakMap
 slug: WeakMap-class
 ---
 
-Does not hold keys from garbage collection.
+不会阻止键（key）被垃圾回收。
 
 ## 实例方法
 
@@ -13,7 +13,7 @@ Does not hold keys from garbage collection.
 void clear()
 ```
 
-Removes all pairs from the map.
+移除该 map 中的所有键值对。
 
 ### remove
 
@@ -21,7 +21,7 @@ Removes all pairs from the map.
 V? remove(K key)
 ```
 
-Removes the value for the given [key] from the map.
+从该 map 中移除给定 [key] 对应的值。
 
 ## 操作符
 
@@ -31,9 +31,9 @@ Removes the value for the given [key] from the map.
 V? operator [](K key)
 ```
 
-Returns the value for the given [key] or null if [key] is not in the map or garbage collected.
+返回给定 [key] 对应的值；如果该 [key] 不在 map 中或已被垃圾回收，则返回 null。
 
-Does not support records to act as keys.
+不支持使用记录（record）作为键。
 
 ### []=
 
@@ -41,5 +41,4 @@ Does not support records to act as keys.
 void operator []=(K key, V value)
 ```
 
-Associates the [key] with the given [value].
-
+将 [key] 与给定的 [value] 关联起来。

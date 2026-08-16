@@ -3,32 +3,32 @@ title: InheritedNotifier
 slug: InheritedNotifier-class
 ---
 
-An inherited widget for a [Listenable] [notifier], which updates its dependencies when the [notifier] is triggered.
+一个用于 [Listenable] [notifier] 的 inherited widget，当 [notifier] 被触发时会更新其依赖者。
 
-This is a variant of [InheritedWidget], specialized for subclasses of [Listenable], such as [ChangeNotifier] or [ValueNotifier].
+这是 [InheritedWidget] 的一个变体，专门用于 [Listenable] 的子类，例如 [ChangeNotifier] 或 [ValueNotifier]。
 
-Dependents are notified whenever the [notifier] sends notifications, or whenever the identity of the [notifier] changes.
+每当 [notifier] 发出通知，或 [notifier] 的标识发生变化时，依赖者都会收到通知。
 
-Multiple notifications are coalesced, so that dependents only rebuild once even if the [notifier] fires multiple times between two frames.
+多次通知会被合并，因此即使 [notifier] 在两帧之间多次触发，依赖者也只会重建一次。
 
-Typically this class is subclassed with a class that provides an `of` static method that calls [BuildContext.dependOnInheritedWidgetOfExactType] with that class.
+通常会为该类创建一个子类，并提供一个 `of` 静态方法，在其中以该子类为目标调用 [BuildContext.dependOnInheritedWidgetOfExactType]。
 
-The [updateShouldNotify] method may also be overridden, to change the logic in the cases where [notifier] itself is changed. The [updateShouldNotify] method is called with the old [notifier] in the case of the [notifier] being changed. When it returns true, the dependents are marked as needing to be rebuilt this frame.
+[updateShouldNotify] 方法也可以被重写，以在 [notifier] 本身发生变化的情况下改变判断逻辑。当 [notifier] 发生变化时，[updateShouldNotify] 方法会以旧的 [notifier] 作为参数被调用。当它返回 true 时，依赖者会被标记为需要在本帧重建。
 
 {@tool dartpad}
-This example shows three spinning squares that use the value of the notifier on an ancestor [InheritedNotifier] (`SpinModel`) to give them their rotation. The [InheritedNotifier] doesn't need to know about the children, and the `notifier` argument doesn't need to be an animation controller, it can be anything that implements [Listenable] (like a [ChangeNotifier]).
+此示例展示了三个旋转的方块，它们使用某个祖先 [InheritedNotifier]（`SpinModel`）上 notifier 的值来确定各自的旋转角度。该 [InheritedNotifier] 不需要了解其子组件，而 `notifier` 参数也不必是一个动画控制器，它可以是任何实现了 [Listenable] 的对象（例如 [ChangeNotifier]）。
 
-The `SpinModel` class could just as easily listen to another object (say, a separate object that keeps the value of an input or data model value) that is a [Listenable], and get the value from that. The descendants also don't need to have an instance of the [InheritedNotifier] in order to use it, they just need to know that there is one in their ancestry. This can help with decoupling widgets from their models.
+`SpinModel` 类同样可以监听另一个是 [Listenable] 的对象（比如一个单独保存输入或数据模型值的对象），并从中获取值。后代组件也不需要持有该 [InheritedNotifier] 的实例才能使用它，它们只需知道自己的祖先中存在这样一个实例即可。这有助于将组件与其模型解耦。
 
 ** See code in examples/api/lib/widgets/inherited_notifier/inherited_notifier.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Animation], an implementation of [Listenable] that ticks each frame to update a value.
-- [ViewportOffset] or its subclass [ScrollPosition], implementations of [Listenable] that trigger when a view is scrolled.
-- [InheritedWidget], an inherited widget that only notifies dependents when its value is different.
-- [InheritedModel], an inherited widget that allows clients to subscribe to changes for subparts of the value.
+- [Animation]，[Listenable] 的一种实现，每帧都会跳动以更新一个值。
+- [ViewportOffset] 或其子类 [ScrollPosition]，它们是 [Listenable] 的实现，在视图滚动时触发。
+- [InheritedWidget]，一种仅在其值发生变化时才通知依赖者的 inherited widget。
+- [InheritedModel]，一种允许客户端订阅值的某些子部分变化的 inherited widget。
 
 ## 构造函数
 
@@ -38,16 +38,16 @@ See also:
 const InheritedNotifier({Key? key, T? notifier, required Widget child})
 ```
 
-Create an inherited widget that updates its dependents when [notifier] sends notifications.
+创建一个 inherited widget，在 [notifier] 发出通知时更新其依赖者。
 
 ## 实例属性
 
 ### notifier
-The [Listenable] object to which to listen.
 
-Whenever this object sends change notifications, the dependents of this widget are triggered.
+要监听的 [Listenable] 对象。
 
-By default, whenever the [notifier] is changed (including when changing to or from null), if the old notifier is not equal to the new notifier (as determined by the `==` operator), notifications are sent. This behavior can be overridden by overriding [updateShouldNotify].
+每当该对象发出变化通知时，此组件的依赖者就会被触发。
 
-While the [notifier] is null, no notifications are sent, since the null object cannot itself send notifications.
+默认情况下，每当 [notifier] 发生变化（包括变为 null 或从 null 变化）时，如果旧的 notifier 与新的 notifier 不相等（通过 `==` 运算符判断），就会发送通知。可以通过重写 [updateShouldNotify] 来改变此行为。
 
+当 [notifier] 为 null 时，不会发送任何通知，因为 null 对象本身无法发送通知。

@@ -3,22 +3,24 @@ title: RouteInformationReportingType
 slug: RouteInformationReportingType-enum
 ---
 
-The [Router]'s intention when it reports a new [RouteInformation] to the [RouteInformationProvider].
+[Router] 向 [RouteInformationProvider] 报告新的 [RouteInformation] 时所表达的意图。
 
-See also:
+另请参阅：
 
-- [RouteInformationProvider.routerReportsNewRouteInformation]: which is called by the router when it has a new route information to report.
+- [RouteInformationProvider.routerReportsNewRouteInformation]：当路由器（router）有新的路由信息要报告时，会调用此方法。
 
 ## 枚举值
 
 ### none
-Router does not have a specific intention.
 
-The router generates a new route information every time it detects route information may have change due to a rebuild. This is the default type if neither [Router.neglect] nor [Router.navigate] was used during the rebuild.
+路由器（Router）没有特定的意图。
+
+只要路由器检测到路由信息可能因重建而发生变化，就会生成新的路由信息。如果在重建期间既没有使用 [Router.neglect] 也没有使用 [Router.navigate]，这就是默认的类型。
 
 ### neglect
-The accompanying [RouteInformation] were generated during a [Router.neglect] call.
+
+随附的 [RouteInformation] 是在一次 [Router.neglect] 调用期间生成的。
 
 ### navigate
-The accompanying [RouteInformation] were generated during a [Router.navigate] call.
 
+随附的 [RouteInformation] 是在一次 [Router.navigate] 调用期间生成的。

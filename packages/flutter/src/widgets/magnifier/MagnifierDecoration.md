@@ -3,11 +3,11 @@ title: MagnifierDecoration
 slug: MagnifierDecoration-class
 ---
 
-The decorations to put around the loupe in a [RawMagnifier].
+放置在 [RawMagnifier] 中的镜片周围的装饰。
 
-See also:
+另请参阅：
 
-- [Decoration], a more general solution for [DecoratedBox].
+- [Decoration]：[DecoratedBox] 所使用的一种更通用的方案。
 
 ## 构造函数
 
@@ -21,34 +21,36 @@ const MagnifierDecoration({
 })
 ```
 
-Constructs a [MagnifierDecoration].
+构造一个 [MagnifierDecoration]。
 
-By default, [MagnifierDecoration] is a rectangular magnifier with no shadows, and fully opaque.
+默认情况下，[MagnifierDecoration] 是一个矩形放大镜，没有阴影，且完全不透明。
 
 ## 实例属性
 
 ### opacity
-The opacity of the magnifier and decorations around the magnifier.
 
-When this is 1.0, the magnified image shows in the [shape] of the magnifier. When this is less than 1.0, the magnified image is transparent and shows through the unmagnified background.
+放大镜及其周围装饰的不透明度。
 
-Generally this is only useful for animating the magnifier in and out, as a transparent magnifier looks quite confusing.
+当该值为 1.0 时，放大后的图像会以放大镜的 [shape] 形状显示。当该值小于 1.0 时，放大后的图像是透明的，可以透过它看到未放大的背景。
+
+一般来说，该属性仅在为放大镜制作入场/出场动画时才有用，因为一个透明的放大镜看起来会相当令人困惑。
 
 ### shadows
-A list of shadows cast by the [shape].
 
-If the shadows are offset, consider setting [RawMagnifier.clipBehavior] to [Clip.hardEdge] (or similar) to ensure the shadow does not occlude the magnifier (the shadow is drawn above the magnifier).
+[shape] 所投射的阴影列表。
 
-If the shadows are _not_ offset, consider using [BlurStyle.outer] in the shadows instead, to avoid having to introduce a clip.
+如果阴影带有偏移，可以考虑将 [RawMagnifier.clipBehavior] 设为 [Clip.hardEdge]（或类似值），以确保阴影不会遮挡放大镜（阴影绘制在放大镜之上）。
 
-In the event that [shape] consists of a stack of borders, the shadow is drawn using the bounds of the last one.
+如果阴影 _没有_ 偏移，可以考虑改用 [BlurStyle.outer]，从而避免引入裁剪。
 
-See also:
+如果 [shape] 由一叠边框组成，阴影会依据最后一个边框的边界绘制。
 
-- [kElevationToShadow], which defines some shadows for Material design. Those shadows use [BlurStyle.normal] and may need to be converted to [BlurStyle.outer] for use with [MagnifierDecoration].
+另请参阅：
+
+- [kElevationToShadow]：为 Material 设计定义了一些阴影。这些阴影使用 [BlurStyle.normal]，若要在 [MagnifierDecoration] 中使用，可能需要转换为 [BlurStyle.outer]。
 
 ### shape
-The shape of the magnifier and the outline (border) around it.
 
-Shapes can be stacked (using the `+` operator). In that case, the magnifier and shadow are drawn according to the outside edge of the last shape, with the borders painted on top.
+放大镜的形状以及其周围的轮廓（边框）。
 
+形状可以叠加（使用 `+` 运算符）。此时，放大镜和阴影会依据最后一个形状的外边缘绘制，边框则绘制在最上层。

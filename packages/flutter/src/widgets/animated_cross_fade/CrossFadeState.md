@@ -3,15 +3,16 @@ title: CrossFadeState
 slug: CrossFadeState-enum
 ---
 
-Specifies which of two children to show. See [AnimatedCrossFade].
+指定两个子级中显示哪一个。参见 [AnimatedCrossFade]。
 
-The child that is shown will fade in, while the other will fade out.
+被显示的子级会淡入，另一个则会淡出。
 
 ## 枚举值
 
 ### showFirst
-Show the first child ([AnimatedCrossFade.firstChild]) and hide the second ([AnimatedCrossFade.secondChild]]).
+
+显示第一个子级（[AnimatedCrossFade.firstChild]），隐藏第二个子级（[AnimatedCrossFade.secondChild]）。
 
 ### showSecond
-Show the second child ([AnimatedCrossFade.secondChild]) and hide the first ([AnimatedCrossFade.firstChild]).
 
+显示第二个子级（[AnimatedCrossFade.secondChild]），隐藏第一个子级（[AnimatedCrossFade.firstChild]）。

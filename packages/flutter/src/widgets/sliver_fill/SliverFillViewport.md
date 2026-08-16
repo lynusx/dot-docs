@@ -3,17 +3,17 @@ title: SliverFillViewport
 slug: SliverFillViewport-class
 ---
 
-A sliver that contains multiple box children that each fills the viewport.
+一种包含多个盒模型子组件的 sliver，每个子组件都会填满 viewport。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要进一步了解 sliver，参见 [CustomScrollView.slivers]。_
 
-[SliverFillViewport] places its children in a linear array along the main axis. Each child is sized to fill the viewport, both in the main and cross axis.
+[SliverFillViewport] 会沿主轴将其子组件排列成线性数组。每个子组件的大小都被设置为在主轴和交叉轴上都填满 viewport。
 
-See also:
+另请参阅：
 
-- [SliverFixedExtentList], which has a configurable [SliverFixedExtentList.itemExtent].
-- [SliverPrototypeExtentList], which is similar to [SliverFixedExtentList] except that it uses a prototype list item instead of a pixel value to define the main axis extent of each item.
-- [SliverList], which does not require its children to have the same extent in the main axis.
+- [SliverFixedExtentList]，它具有可配置的 [SliverFixedExtentList.itemExtent]。
+- [SliverPrototypeExtentList]，它与 [SliverFixedExtentList] 类似，只是它使用一个原型列表项，而不是一个像素值，来定义每个条目在主轴上的范围。
+- [SliverList]，它不要求子组件在主轴上具有相同的范围。
 
 ## 构造函数
 
@@ -29,25 +29,28 @@ const SliverFillViewport({
 })
 ```
 
-Creates a sliver whose box children that each fill the viewport.
+创建一个盒模型子组件各自填满 viewport 的 sliver。
 
 ## 实例属性
 
 ### allowImplicitScrolling
+
 {@macro flutter.widgets.PageView.allowImplicitScrolling}
 
 ### delegate
+
 {@macro flutter.widgets.SliverMultiBoxAdaptorWidget.delegate}
 
 ### padEnds
-Whether to add padding to both ends of the list.
 
-If this is set to true and [viewportFraction] < 1.0, padding will be added such that the first and last child slivers will be in the center of the viewport when scrolled all the way to the start or end, respectively. You may want to set this to false if this [SliverFillViewport] is not the only widget along this main axis, such as in a [CustomScrollView] with multiple children.
+是否在列表两端添加内边距。
 
-If [viewportFraction] is greater than one, this option has no effect. Defaults to true.
+如果该值设为 true 且 [viewportFraction] < 1.0，就会添加内边距，使得滚动到最开始或最末尾时，第一个和最后一个子 sliver 分别位于 viewport 的中央。如果该 [SliverFillViewport] 不是该主轴上唯一的组件（例如在包含多个子组件的 [CustomScrollView] 中），可能需要将该值设为 false。
+
+如果 [viewportFraction] 大于 1，该选项不起作用。默认值为 true。
 
 ### viewportFraction
-The fraction of the viewport that each child should fill in the main axis.
 
-If this fraction is less than 1.0, more than one child will be visible at once. If this fraction is greater than 1.0, each child will be larger than the viewport in the main axis.
+每个子组件应在主轴上填满的 viewport 比例。
 
+如果该比例小于 1.0，就会同时显示多个子组件。如果该比例大于 1.0，每个子组件在主轴上的大小就会超过 viewport。

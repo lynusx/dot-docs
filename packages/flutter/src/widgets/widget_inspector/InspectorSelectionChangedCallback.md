@@ -7,5 +7,4 @@ slug: InspectorSelectionChangedCallback-typedef
 typedef InspectorSelectionChangedCallback = void Function()
 ```
 
-Signature for the selection change callback used by [WidgetInspectorService.selectionChangedCallback].
-
+[WidgetInspectorService.selectionChangedCallback] 所使用的选择变更回调的签名。

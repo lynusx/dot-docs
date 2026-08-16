@@ -3,16 +3,16 @@ title: ModalBarrier
 slug: ModalBarrier-class
 ---
 
-A widget that prevents the user from interacting with widgets behind itself.
+一个阻止用户与其后方组件进行交互的组件。
 
-The modal barrier is the scrim that is rendered behind each route, which generally prevents the user from interacting with the route below the current route, and normally partially obscures such routes.
+模态屏障（modal barrier）是渲染在每个路由（route）后方的遮罩层（scrim），通常用于阻止用户与当前路由下方的路由进行交互，并且通常会部分遮暗这些路由。
 
-For example, when a dialog is on the screen, the page below the dialog is usually darkened by the modal barrier.
+例如，当屏幕上显示一个对话框时，对话框下方的页面通常会被模态屏障调暗。
 
-See also:
+另请参阅：
 
-- [ModalRoute], which indirectly uses this widget.
-- [AnimatedModalBarrier], which is similar but takes an animated [color] instead of a single color value.
+- [ModalRoute]，它间接使用了该组件。
+- [AnimatedModalBarrier]，与之类似，但使用带动画效果的 [color]，而不是单一的颜色值。
 
 ## 构造函数
 
@@ -31,64 +31,70 @@ const ModalBarrier({
 })
 ```
 
-Creates a widget that blocks user interaction.
+创建一个阻止用户交互的组件。
 
 ## 实例属性
 
 ### barrierSemanticsDismissible
-Whether the modal barrier semantics are included in the semantics tree.
 
-See also:
+模态屏障的语义信息是否包含在语义树（semantics tree）中。
 
-- [ModalRoute.semanticsDismissible], which controls this property for the [ModalBarrier] built by [ModalRoute] pages.
+另请参阅：
+
+- [ModalRoute.semanticsDismissible]，它用于控制 [ModalRoute] 页面所构建的 [ModalBarrier] 的这一属性。
 
 ### clipDetailsNotifier
+
 {@template flutter.widgets.ModalBarrier.clipDetailsNotifier}
-Contains a value of type [EdgeInsets] that specifies how the [SemanticsNode.rect] of the widget should be clipped.
+包含一个 [EdgeInsets] 类型的值，用于指定该组件的 [SemanticsNode.rect] 应如何被裁剪。
 
-See also:
+另请参阅：
 
-- [_SemanticsClipper], which utilizes the value inside to update the [SemanticsNode.rect] for its child.
-{@endtemplate}
+- [_SemanticsClipper]，它使用其中的值来更新其子项的 [SemanticsNode.rect]。
+  {@endtemplate}
 
 ### color
-If non-null, fill the barrier with this color.
 
-See also:
+如果不为空，则用该颜色填充屏障。
 
-- [ModalRoute.barrierColor], which controls this property for the [ModalBarrier] built by [ModalRoute] pages.
+另请参阅：
+
+- [ModalRoute.barrierColor]，它用于控制 [ModalRoute] 页面所构建的 [ModalBarrier] 的这一属性。
 
 ### dismissible
-Specifies if the barrier will be dismissed when the user taps on it.
 
-If true, and [onDismiss] is non-null, [onDismiss] will be called, otherwise the current route will be popped from the ambient [Navigator].
+指定用户点击屏障时该屏障是否会被关闭。
 
-If false, tapping on the barrier will do nothing.
+如果为 true，且 [onDismiss] 不为空，则会调用 [onDismiss]；否则会从周围环境中的 [Navigator] 中弹出当前路由。
 
-See also:
+如果为 false，点击屏障将不会有任何效果。
 
-- [ModalRoute.barrierDismissible], which controls this property for the [ModalBarrier] built by [ModalRoute] pages.
+另请参阅：
+
+- [ModalRoute.barrierDismissible]，它用于控制 [ModalRoute] 页面所构建的 [ModalBarrier] 的这一属性。
 
 ### onDismiss
+
 {@template flutter.widgets.ModalBarrier.onDismiss}
-Called when the barrier is being dismissed.
+当屏障即将被关闭时调用。
 
-If non-null [onDismiss] will be called in place of popping the current route. It is up to the callback to handle dismissing the barrier.
+如果 [onDismiss] 不为空，将调用它来代替弹出当前路由的默认行为，由该回调自行负责处理屏障的关闭。
 
-If null, the ambient [Navigator]'s current route will be popped.
+如果为 null，将弹出周围环境中 [Navigator] 的当前路由。
 
-This field is ignored if [dismissible] is false.
+如果 [dismissible] 为 false，该字段将被忽略。
 {@endtemplate}
 
 ### semanticsLabel
-Semantics label used for the barrier if it is [dismissible].
 
-The semantics label is read out by accessibility tools (e.g. TalkBack on Android and VoiceOver on iOS) when the barrier is focused.
+当屏障为 [dismissible] 时，用于该屏障的语义标签（semantics label）。
 
-See also:
+当屏障获得焦点时，该语义标签会被无障碍工具（例如 Android 上的 TalkBack 和 iOS 上的 VoiceOver）朗读出来。
 
-- [ModalRoute.barrierLabel], which controls this property for the [ModalBarrier] built by [ModalRoute] pages.
+另请参阅：
+
+- [ModalRoute.barrierLabel]，它用于控制 [ModalRoute] 页面所构建的 [ModalBarrier] 的这一属性。
 
 ### semanticsOnTapHint
-{@macro flutter.material.ModalBottomSheetRoute.barrierOnTapHint}
 
+{@macro flutter.material.ModalBottomSheetRoute.barrierOnTapHint}

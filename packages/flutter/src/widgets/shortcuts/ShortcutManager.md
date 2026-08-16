@@ -3,11 +3,11 @@ title: ShortcutManager
 slug: ShortcutManager-class
 ---
 
-A manager of keyboard shortcut bindings used by [Shortcuts] to handle key events.
+由 [Shortcuts] 用于处理按键事件的键盘快捷键绑定管理器。
 
-The manager may be listened to (with [addListener]/[removeListener]) for change notifications when the shortcuts change.
+可以通过（[addListener]/[removeListener]）监听该管理器，以在快捷键发生变化时接收变更通知。
 
-Typically, a [Shortcuts] widget supplies its own manager, but in uncommon cases where overriding the usual shortcut manager behavior is desired, a subclassed [ShortcutManager] may be supplied.
+通常情况下，[Shortcuts] 组件会提供自己的管理器，但在需要覆盖默认快捷键管理器行为的少见情况下，可以提供一个 [ShortcutManager] 的子类。
 
 ## 构造函数
 
@@ -21,24 +21,26 @@ ShortcutManager({
 })
 ```
 
-Constructs a [ShortcutManager].
+构造一个 [ShortcutManager]。
 
 ## 实例属性
 
 ### modal
-True if the [ShortcutManager] should not pass on keys that it doesn't handle to any key-handling widgets that are ancestors to this one.
 
-Setting [modal] to true will prevent any key event given to this manager from being given to any ancestor managers, even if that key doesn't appear in the [shortcuts] map.
+若为 true，则 [ShortcutManager] 不会将其未处理的按键传递给作为其祖先的任何按键处理组件。
 
-The net effect of setting [modal] to true is to return [KeyEventResult.skipRemainingHandlers] from [handleKeypress] if it does not exist in the shortcut map, instead of returning [KeyEventResult.ignored].
+将 [modal] 设置为 true 会阻止传给该管理器的任何按键事件被传递给任何祖先管理器，即使该按键并未出现在 [shortcuts] 映射中。
+
+将 [modal] 设置为 true 的实际效果是：若某按键不存在于快捷键映射中，[handleKeypress] 将返回 [KeyEventResult.skipRemainingHandlers]，而不是返回 [KeyEventResult.ignored]。
 
 ### shortcuts
-no setter
-Returns the shortcut map.
 
-When the map is changed, listeners to this manager will be notified.
+无 setter
+返回快捷键映射表。
 
-The returned map should not be modified.
+当该映射发生变化时，该管理器的监听器会收到通知。
+
+不应修改返回的映射表。
 
 ## 实例方法
 
@@ -48,11 +50,10 @@ The returned map should not be modified.
 KeyEventResult handleKeypress(BuildContext context, KeyEvent event)
 ```
 
-Handles a key press `event` in the given `context`.
+在给定的 `context` 中处理按键按下事件 `event`。
 
-If a key mapping is found, then the associated action will be invoked using the [Intent] activated by the [ShortcutActivator] in the [shortcuts] map, and the currently focused widget's context (from [FocusManager.primaryFocus]).
+若找到匹配的按键映射，则会使用 [shortcuts] 映射中 [ShortcutActivator] 所激活的 [Intent]，以及当前聚焦组件的上下文（来自 [FocusManager.primaryFocus]）来调用相应的操作。
 
-Returns a [KeyEventResult.handled] if an action was invoked, otherwise a [KeyEventResult.skipRemainingHandlers] if [modal] is true, or if it maps to a [DoNothingAction] with [DoNothingAction.consumesKey] set to false, and in all other cases returns [KeyEventResult.ignored].
+若调用了某个操作，则返回 [KeyEventResult.handled]；否则，若 [modal] 为 true，或者该按键映射到一个 [DoNothingAction.consumesKey] 为 false 的 [DoNothingAction]，则返回 [KeyEventResult.skipRemainingHandlers]；其余所有情况均返回 [KeyEventResult.ignored]。
 
-In order for an action to be invoked (and [KeyEventResult.handled] returned), a [ShortcutActivator] must accept the given [KeyEvent], be mapped to an [Intent], the [Intent] must be mapped to an [Action], and the [Action] must be enabled.
-
+要使某个操作被调用（并返回 [KeyEventResult.handled]），必须满足：某个 [ShortcutActivator] 接受给定的 [KeyEvent]、该 activator 被映射到某个 [Intent]、该 [Intent] 被映射到某个 [Action]，且该 [Action] 已启用。

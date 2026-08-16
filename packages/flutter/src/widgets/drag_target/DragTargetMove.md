@@ -7,7 +7,6 @@ slug: DragTargetMove-typedef
 typedef DragTargetMove<T> = void Function(DragTargetDetails<T> details)
 ```
 
-Signature for when a [Draggable] moves within a [DragTarget].
+[Draggable] 在 [DragTarget] 内移动时触发的回调签名。
 
-Used by [DragTarget.onMove].
-
+由 [DragTarget.onMove] 使用。

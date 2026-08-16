@@ -3,14 +3,14 @@ title: ScrollMetricsNotification
 slug: ScrollMetricsNotification-class
 ---
 
-A notification that a scrollable widget's [ScrollMetrics] have changed.
+一个通知：某个可滚动组件的 [ScrollMetrics] 已发生变化。
 
-For example, when the content of a scrollable is altered, making it larger or smaller, this notification will be dispatched. Similarly, if the size of the window or parent changes, the scrollable can notify of these changes in dimensions.
+例如，当可滚动组件的内容发生改变，使其变大或变小时，会分发此通知。类似地，如果窗口或父组件的尺寸发生变化，可滚动组件也可以借此通知这些尺寸上的变化。
 
-The above behaviors usually do not trigger [ScrollNotification] events, so this is useful for listening to [ScrollMetrics] changes that are not caused by the user scrolling.
+上述行为通常不会触发 [ScrollNotification] 事件，因此该通知适用于监听并非由用户滚动引起的 [ScrollMetrics] 变化。
 
 {@tool dartpad}
-This sample shows how a [ScrollMetricsNotification] is dispatched when the `windowSize` is changed. Press the floating action button to increase the scrollable window's size.
+本示例展示了当 `windowSize` 发生变化时，[ScrollMetricsNotification] 是如何被分发的。点击悬浮操作按钮可增大可滚动窗口的尺寸。
 
 ** See code in examples/api/lib/widgets/scroll_position/scroll_metrics_notification.0.dart **
 {@end-tool}
@@ -26,17 +26,19 @@ ScrollMetricsNotification({
 })
 ```
 
-Creates a notification that the scrollable widget's [ScrollMetrics] have changed.
+创建一个通知：该可滚动组件的 [ScrollMetrics] 已发生变化。
 
 ## 实例属性
 
 ### context
-The build context of the widget that fired this notification.
 
-This can be used to find the scrollable widget's render objects to determine the size of the viewport, for instance.
+触发此通知的组件的 build context。
+
+例如，可以借此找到该可滚动组件的 render object，以确定视口的尺寸。
 
 ### metrics
-Description of a scrollable widget's [ScrollMetrics].
+
+对可滚动组件 [ScrollMetrics] 的描述。
 
 ## 实例方法
 
@@ -46,7 +48,6 @@ Description of a scrollable widget's [ScrollMetrics].
 ScrollUpdateNotification asScrollUpdate()
 ```
 
-Convert this notification to a [ScrollNotification].
+将此通知转换为一个 [ScrollNotification]。
 
-This allows it to be used with [ScrollNotificationPredicate]s.
-
+这样就可以将其用于 [ScrollNotificationPredicate]。

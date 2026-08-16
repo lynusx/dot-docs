@@ -8,7 +8,6 @@ typedef ConfirmDismissCallback =
     Future<bool?> Function(DismissDirection direction)
 ```
 
-Signature used by [Dismissible] to give the application an opportunity to confirm or veto a dismiss gesture.
+[Dismissible] 用于让应用有机会确认或否决某次清除手势的函数签名。
 
-Used by [Dismissible.confirmDismiss].
-
+由 [Dismissible.confirmDismiss] 使用。

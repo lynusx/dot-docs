@@ -3,14 +3,14 @@ title: ReorderableDragStartListener
 slug: ReorderableDragStartListener-class
 ---
 
-A wrapper widget that will recognize the start of a drag on the wrapped widget by a [PointerDownEvent], and immediately initiate dragging the wrapped item to a new location in a reorderable list.
+一个包装组件，通过 [PointerDownEvent] 识别被包装组件上的拖拽开始，并立即在可重新排序列表中启动对该条目的拖拽，将其移动到新位置。
 
-See also:
+另请参阅：
 
-- [ReorderableDelayedDragStartListener], a similar wrapper that will only recognize the start after a long press event.
-- [ReorderableList], a widget list that allows the user to reorder its items.
-- [SliverReorderableList], a sliver list that allows the user to reorder its items.
-- [ReorderableListView], a Material Design list that allows the user to reorder its items.
+- [ReorderableDelayedDragStartListener]：与本组件类似的包装组件，只会在长按事件之后才识别拖拽的开始。
+- [ReorderableList]：允许用户重新排序其条目的组件列表。
+- [SliverReorderableList]：允许用户重新排序其条目的 sliver 列表。
+- [ReorderableListView]：允许用户重新排序其条目的 Material Design 列表。
 
 ## 构造函数
 
@@ -25,22 +25,25 @@ const ReorderableDragStartListener({
 })
 ```
 
-Creates a listener for a drag immediately following a pointer down event over the given child widget.
+为给定的子组件创建一个监听器，在指针按下事件之后立即识别拖拽操作。
 
-This is most commonly used to wrap part of a list item like a drag handle.
+最常见的用法是用它包装列表项中的一部分，例如拖拽手柄。
 
 ## 实例属性
 
 ### child
-The widget for which the application would like to respond to a tap and drag gesture by starting a reordering drag on a reorderable list.
+
+应用程序希望通过它响应点按和拖拽手势、从而在可重新排序列表中启动重新排序拖拽的组件。
 
 ### enabled
-Whether the [child] item can be dragged and moved in the list.
 
-If true, the item can be moved to another location in the list when the user taps on the child. If false, tapping on the child will be ignored.
+[child] 条目是否可以在列表中被拖拽和移动。
+
+如果为 true，用户点按该子组件时可以将条目移动到列表中的另一个位置；如果为 false，点按该子组件将被忽略。
 
 ### index
-The index of the associated item that will be dragged in the list.
+
+将在列表中被拖拽的关联条目的索引。
 
 ## 实例方法
 
@@ -50,7 +53,6 @@ The index of the associated item that will be dragged in the list.
 MultiDragGestureRecognizer createRecognizer()
 ```
 
-Provides the gesture recognizer used to indicate the start of a reordering drag operation.
+提供用于指示重新排序拖拽操作开始的手势识别器。
 
-By default this returns an [ImmediateMultiDragGestureRecognizer] but subclasses can use this to customize the drag start gesture.
-
+默认返回一个 [ImmediateMultiDragGestureRecognizer]，但子类可以借此自定义拖拽开始的手势。

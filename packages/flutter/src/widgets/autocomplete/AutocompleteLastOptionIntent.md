@@ -3,7 +3,7 @@ title: AutocompleteLastOptionIntent
 slug: AutocompleteLastOptionIntent-class
 ---
 
-An [Intent] to highlight the last option in the autocomplete list.
+一个 [Intent]，用于高亮自动完成列表中的最后一个选项。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Intent] to highlight the last option in the autocomplete list.
 const AutocompleteLastOptionIntent()
 ```
 
-Creates an instance of AutocompleteLastOptionIntent.
-
+创建一个 AutocompleteLastOptionIntent 实例。

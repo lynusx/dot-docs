@@ -3,39 +3,40 @@ title: NestedScrollViewState
 slug: NestedScrollViewState-class
 ---
 
-The [State] for a [NestedScrollView].
+[NestedScrollView] 对应的 [State]。
 
-The [ScrollController]s, [innerController] and [outerController], of the [NestedScrollView]'s children may be accessed through its state. This is useful for obtaining respective scroll positions in the [NestedScrollView].
+可以通过该 state 访问 [NestedScrollView] 子级的 [ScrollController]，即 [innerController] 和 [outerController]。这对于获取 [NestedScrollView] 中各自的滚动位置很有用。
 
-If you want to access the inner or outer scroll controller of a [NestedScrollView], you can get its [NestedScrollViewState] by supplying a `GlobalKey<NestedScrollViewState>` to the [NestedScrollView.key] parameter).
+如果想访问 [NestedScrollView] 的内层或外层滚动控制器，可以通过向 [NestedScrollView.key] 参数提供一个 `GlobalKey<NestedScrollViewState>`，来获取其 [NestedScrollViewState]。
 
 {@tool dartpad}
-[NestedScrollViewState] can be obtained using a [GlobalKey]. Using the following setup, you can access the inner scroll controller using `globalKey.currentState.innerController`.
+可以使用 [GlobalKey] 获取 [NestedScrollViewState]。按照下面的示例设置，你可以通过 `globalKey.currentState.innerController` 访问内层滚动控制器。
 
-** See code in examples/api/lib/widgets/nested_scroll_view/nested_scroll_view_state.0.dart **
+** 参见 examples/api/lib/widgets/nested_scroll_view/nested_scroll_view_state.0.dart 中的代码 **
 {@end-tool}
 
 ## 实例属性
 
 ### innerController
-no setter
-The [ScrollController] provided to the [ScrollView] in [NestedScrollView.body].
 
-Manipulating the [ScrollPosition] of this controller pushes the outer header sliver(s) up and out of view. The position of the [outerController] will be set to [ScrollPosition.maxScrollExtent], unless you use [ScrollPosition.setPixels].
+无 setter
+提供给 [NestedScrollView.body] 中 [ScrollView] 的 [ScrollController]。
 
-See also:
+操纵该控制器的 [ScrollPosition] 会把外层头部的 sliver 向上推出视图。除非使用 [ScrollPosition.setPixels]，否则 [outerController] 的位置会被设为 [ScrollPosition.maxScrollExtent]。
 
-- [outerController], which exposes the [ScrollController] used by the sliver(s) contained in [NestedScrollView.headerSliverBuilder].
+另请参阅：
+
+- [outerController]：公开了 [NestedScrollView.headerSliverBuilder] 中所含 sliver 所使用的 [ScrollController]。
 
 ### outerController
-no setter
-The [ScrollController] provided to the [ScrollView] in [NestedScrollView.headerSliverBuilder].
 
-This is equivalent to [NestedScrollView.controller], if provided.
+无 setter
+提供给 [NestedScrollView.headerSliverBuilder] 中 [ScrollView] 的 [ScrollController]。
 
-Manipulating the [ScrollPosition] of this controller pushes the inner body sliver(s) down. The position of the [innerController] will be set to [ScrollPosition.minScrollExtent], unless you use [ScrollPosition.setPixels]. Visually, the inner body will be scrolled to its beginning.
+如果提供了 [NestedScrollView.controller]，则该控制器与之等价。
 
-See also:
+操纵该控制器的 [ScrollPosition] 会把内层 body 的 sliver 向下推。除非使用 [ScrollPosition.setPixels]，否则 [innerController] 的位置会被设为 [ScrollPosition.minScrollExtent]。从视觉上看，内层 body 会被滚动回其起始位置。
 
-- [innerController], which exposes the [ScrollController] used by the [ScrollView] contained in [NestedScrollView.body].
+另请参阅：
 
+- [innerController]：公开了 [NestedScrollView.body] 中所含 [ScrollView] 所使用的 [ScrollController]。

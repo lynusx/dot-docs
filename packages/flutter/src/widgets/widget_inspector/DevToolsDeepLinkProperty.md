@@ -3,9 +3,9 @@ title: DevToolsDeepLinkProperty
 slug: DevToolsDeepLinkProperty-class
 ---
 
-Debugging message for DevTools deep links.
+用于 DevTools 深链接的调试消息。
 
-The [value] for this property is a string representation of the Flutter DevTools url.
+该属性的 [value] 是 Flutter DevTools url 的字符串表示形式。
 
 ## 构造函数
 
@@ -15,7 +15,6 @@ The [value] for this property is a string representation of the Flutter DevTools
 DevToolsDeepLinkProperty(String description, String url)
 ```
 
-Creates a diagnostics property that displays a deep link to Flutter DevTools.
+创建一个用于显示 Flutter DevTools 深链接的诊断属性。
 
-The [value] of this property will return a map of data for the Flutter DevTools deep link, including the full `url`, the Flutter DevTools `screenId`, and the `objectId` in Flutter DevTools that this diagnostic references.
-
+该属性的 [value] 会返回 Flutter DevTools 深链接的数据映射，其中包括完整的 `url`、Flutter DevTools 的 `screenId`，以及该诊断信息在 Flutter DevTools 中引用的 `objectId`。

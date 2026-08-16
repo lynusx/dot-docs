@@ -3,9 +3,9 @@ title: ClipboardStatusNotifier
 slug: ClipboardStatusNotifier-class
 ---
 
-A [ValueNotifier] whose [value] indicates whether the current contents of the clipboard can be pasted.
+一个 [ValueNotifier]，其 [value] 表示剪贴板当前内容是否可以粘贴。
 
-The contents of the clipboard can only be read asynchronously, via [Clipboard.getData], so this maintains a value that can be used synchronously. Call [update] to asynchronously update value if needed.
+剪贴板的内容只能通过 [Clipboard.getData] 异步读取，因此该类维护了一个可以同步使用的值。需要时可调用 [update] 异步更新该值。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ The contents of the clipboard can only be read asynchronously, via [Clipboard.ge
 ClipboardStatusNotifier({ClipboardStatus value = ClipboardStatus.unknown})
 ```
 
-Create a new ClipboardStatusNotifier.
+创建一个新的 ClipboardStatusNotifier。
 
 ## 实例方法
 
@@ -25,5 +25,4 @@ Create a new ClipboardStatusNotifier.
 Future<void> update()
 ```
 
-Check the [Clipboard] and update [value] if needed.
-
+检查 [Clipboard] 并在需要时更新 [value]。

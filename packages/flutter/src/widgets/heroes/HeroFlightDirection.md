@@ -3,21 +3,22 @@ title: HeroFlightDirection
 slug: HeroFlightDirection-enum
 ---
 
-Direction of the hero's flight based on the navigation operation.
+根据导航操作而定的 hero 飞行方向。
 
 ## 枚举值
 
 ### push
-A flight triggered by a route push.
 
-The animation goes from 0 to 1.
+由路由 push 操作触发的飞行。
 
-If no custom [HeroFlightShuttleBuilder] is supplied, the top route's [Hero] child is shown in flight.
+动画从 0 过渡到 1。
+
+如果未提供自定义的 [HeroFlightShuttleBuilder]，飞行过程中显示的是最上层路由的 [Hero] 子组件。
 
 ### pop
-A flight triggered by a route pop.
 
-The animation goes from 1 to 0.
+由路由 pop 操作触发的飞行。
 
-If no custom [HeroFlightShuttleBuilder] is supplied, the bottom route's [Hero] child is shown in flight.
+动画从 1 过渡到 0。
 
+如果未提供自定义的 [HeroFlightShuttleBuilder]，飞行过程中显示的是最下层路由的 [Hero] 子组件。

@@ -3,9 +3,9 @@ title: TextSelectionOverlay
 slug: TextSelectionOverlay-class
 ---
 
-An object that manages a pair of text selection handles for a [RenderEditable].
+为 [RenderEditable] 管理一对文本选择控制柄的对象。
 
-This class is a wrapper of [SelectionOverlay] to provide APIs specific for [RenderEditable]s. To manage selection handles for custom widgets, use [SelectionOverlay] instead.
+该类是对 [SelectionOverlay] 的封装，用于提供特定于 [RenderEditable] 的 API。若要为自定义组件管理选择控制柄，请改用 [SelectionOverlay]。
 
 ## 构造函数
 
@@ -31,72 +31,84 @@ TextSelectionOverlay({
 })
 ```
 
-Creates an object that manages overlay entries for selection handles.
+创建一个管理选择控制柄的 overlay 条目的对象。
 
-The [context] must have an [Overlay] as an ancestor.
+[context] 必须以 [Overlay] 作为祖先节点。
 
 ## 实例属性
 
 ### context
-{@template flutter.widgets.SelectionOverlay.context}
-The context in which the selection UI should appear.
 
-This context must have an [Overlay] as an ancestor because this object will display the text selection handles in that [Overlay].
+{@template flutter.widgets.SelectionOverlay.context}
+选择 UI 应出现的上下文。
+
+该上下文必须以 [Overlay] 作为祖先节点，因为该对象会将文本选择控制柄显示在那个 [Overlay] 中。
 {@endtemplate}
 
 ### contextMenuBuilder
+
 {@macro flutter.widgets.EditableText.contextMenuBuilder}
 
-If not provided, no context menu will be built.
+如果未提供，则不会构建上下文菜单。
 
 ### handlesAreVisible
-no setter
-Whether the handles are currently visible.
+
+无 setter
+控制柄当前是否可见。
 
 ### handlesVisible
-no setter
-Whether selection handles are visible.
 
-Set to false if you want to hide the handles. Use this property to show or hide the handle without rebuilding them.
+无 setter
+选择控制柄是否可见。
 
-Defaults to false.
+如果想要隐藏控制柄，可将其设为 false。使用该属性可以在不重建控制柄的情况下显示或隐藏它们。
+
+默认值为 false。
 
 ### magnifierExists
-no setter
+
+无 setter
 {@macro flutter.widgets.SelectionOverlay.magnifierExists}
 
 ### magnifierIsVisible
-no setter
+
+无 setter
 {@macro flutter.widgets.SelectionOverlay.magnifierIsVisible}
 
 ### renderObject
-The editable line in which the selected text is being displayed.
+
+显示所选文本的可编辑行。
 
 ### selectionControls
+
 {@macro flutter.widgets.SelectionOverlay.selectionControls}
 
 ### selectionDelegate
+
 {@macro flutter.widgets.SelectionOverlay.selectionDelegate}
 
 ### spellCheckToolbarIsVisible
-no setter
-Whether the spell check menu is currently visible.
 
-See also:
+无 setter
+拼写检查菜单当前是否可见。
 
-- [toolbarIsVisible], which is whether any toolbar is visible.
+另请参阅：
+
+- [toolbarIsVisible]，表示是否有任意工具栏可见。
 
 ### toolbarIsVisible
-no setter
+
+无 setter
 {@macro flutter.widgets.SelectionOverlay.toolbarIsVisible}
 
-See also:
+另请参阅：
 
-- [spellCheckToolbarIsVisible], which is only whether the spell check menu specifically is visible.
+- [spellCheckToolbarIsVisible]，仅表示拼写检查菜单本身是否可见。
 
 ### value
-no setter
-Retrieve current value.
+
+无 setter
+获取当前值。
 
 ## 实例方法
 
@@ -164,7 +176,7 @@ void showSpellCheckSuggestionsToolbar(
 )
 ```
 
-Shows toolbar with spell check suggestions of misspelled words that are available for click-and-replace.
+显示带有可供点击替换的拼写错误单词的拼写检查建议的工具栏。
 
 ### showToolbar
 
@@ -174,7 +186,7 @@ void showToolbar()
 
 {@macro flutter.widgets.SelectionOverlay.showToolbar}
 
-This method requires a fully laid-out render tree (as it calls [RenderBox.localToGlobal]), so it should not be called during the build or layout phases.
+该方法需要一棵完全布局完成的渲染树（因为它会调用 [RenderBox.localToGlobal]），因此不应在构建或布局阶段调用。
 
 ### update
 
@@ -182,9 +194,9 @@ This method requires a fully laid-out render tree (as it calls [RenderBox.localT
 void update(TextEditingValue newValue)
 ```
 
-Updates the overlay after the selection has changed.
+在选区发生变化后更新 overlay。
 
-If this method is called while the [SchedulerBinding.schedulerPhase] is [SchedulerPhase.persistentCallbacks], i.e. during the build, layout, or paint phases (see [WidgetsBinding.drawFrame]), then the update is delayed until the post-frame callbacks phase. Otherwise the update is done synchronously. This means that it is safe to call during builds, but also that if you do call this during a build, the UI will not update until the next frame (i.e. many milliseconds later).
+如果在 [SchedulerBinding.schedulerPhase] 为 [SchedulerPhase.persistentCallbacks] 期间调用此方法，即在构建、布局或绘制阶段（见 [WidgetsBinding.drawFrame]）调用，更新会被延迟到帧后回调阶段进行；否则更新会同步完成。这意味着在构建期间调用该方法是安全的，但如果确实在构建期间调用，UI 要到下一帧（即数十毫秒之后）才会更新。
 
 ### updateForScroll
 
@@ -192,9 +204,9 @@ If this method is called while the [SchedulerBinding.schedulerPhase] is [Schedul
 void updateForScroll()
 ```
 
-Causes the overlay to update its rendering.
+使 overlay 更新其渲染。
 
-This is intended to be called when the [renderObject] may have changed its text metrics (e.g. because the text was scrolled).
+该方法用于在 [renderObject] 的文本度量可能已发生变化时调用（例如因为文本被滚动了）。
 
 ### updateMagnifier
 
@@ -203,4 +215,3 @@ void updateMagnifier(Offset positionToShow)
 ```
 
 {@macro flutter.widgets.SelectionOverlay.updateMagnifier}
-

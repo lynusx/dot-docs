@@ -12,13 +12,12 @@ typedef DragAnchorStrategy =
     )
 ```
 
-Signature for the strategy that determines the drag start point of a [Draggable].
+用于确定 [Draggable] 拖动起点的策略签名。
 
-Used by [Draggable.dragAnchorStrategy].
+由 [Draggable.dragAnchorStrategy] 使用。
 
-There are two built-in strategies:
+内置两种策略：
 
-- [childDragAnchorStrategy], which displays the feedback anchored at the position of the original child.
+- [childDragAnchorStrategy]：将反馈组件锚定在原始子组件所在位置显示。
 
-- [pointerDragAnchorStrategy], which displays the feedback anchored at the position of the touch that started the drag.
-
+- [pointerDragAnchorStrategy]：将反馈组件锚定在发起拖动的触点位置显示。

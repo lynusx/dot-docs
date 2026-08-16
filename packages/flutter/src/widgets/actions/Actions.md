@@ -3,28 +3,28 @@ title: Actions
 slug: Actions-class
 ---
 
-A widget that maps [Intent]s to [Action]s to be used by its descendants when invoking an [Action].
+一个组件，把 [Intent] 映射到 [Action]，供其后代在调用某个 [Action] 时使用。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=XawP1i314WM}
 
-Actions are typically invoked using [Shortcuts]. They can also be invoked using [Actions.invoke] on a context containing an ambient [Actions] widget.
+动作通常是使用 [Shortcuts] 来调用的。也可以在包含一个环境 [Actions] 组件的 context 上使用 [Actions.invoke] 来调用。
 
 {@tool dartpad}
-This example creates a custom [Action] subclass `ModifyAction` for modifying a model, and another, `SaveAction` for saving it.
+本示例创建了一个自定义的 [Action] 子类 `ModifyAction` 用于修改模型，以及另一个用于保存模型的 `SaveAction`。
 
-This example demonstrates passing arguments to the [Intent] to be carried to the [Action]. Actions can get data either from their own construction (like the `model` in this example), or from the intent passed to them when invoked (like the increment `amount` in this example).
+本示例演示了如何把参数通过 [Intent] 传递给 [Action]。动作可以从自身的构造过程中获取数据（如本例中的 `model`），也可以从调用时传入的 intent 中获取数据（如本例中的自增量 `amount`）。
 
-This example also demonstrates how to use Intents to limit a widget's dependencies on its surroundings. The `SaveButton` widget defined in this example can invoke actions defined in its ancestor widgets, which can be customized to match the part of the widget tree that it is in. It doesn't need to know about the `SaveAction` class, only the `SaveIntent`, and it only needs to know about a value notifier, not the entire model.
+本示例还演示了如何使用 Intent 来限制组件对其周围环境的依赖。本例中定义的 `SaveButton` 组件可以调用其祖先组件中定义的动作，这些动作可以根据它所在的组件树位置进行定制。它不需要知道 `SaveAction` 类，只需要知道 `SaveIntent`；它也只需要知道一个值通知器（value notifier），而不需要知道整个模型。
 
 ** See code in examples/api/lib/widgets/actions/actions.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Shortcuts], a widget used to bind key combinations to [Intent]s.
-- [Intent], a class that contains configuration information for running an [Action].
-- [Action], a class for containing and defining an invocation of a user action.
-- [ActionDispatcher], the object that this widget uses to manage actions.
+- [Shortcuts]：一个用于把按键组合绑定到 [Intent] 的组件。
+- [Intent]：一个包含运行某个 [Action] 所需配置信息的类。
+- [Action]：一个用于承载和定义某个用户操作调用的类。
+- [ActionDispatcher]：此组件用来管理动作的对象。
 
 ## 构造函数
 
@@ -39,7 +39,7 @@ const Actions({
 })
 ```
 
-Creates an [Actions] widget.
+创建一个 [Actions] 组件。
 
 ## 静态方法
 
@@ -49,19 +49,19 @@ Creates an [Actions] widget.
 Action<T> find(BuildContext context, {T? intent})
 ```
 
-Finds the [Action] bound to the given intent type `T` in the given `context`.
+在给定的 `context` 中查找绑定到给定意图类型 `T` 的 [Action]。
 
-Creates a dependency on the [Actions] widget that maps the bound action so that if the actions change, the context will be rebuilt and find the updated action.
+会在映射了该绑定动作的 [Actions] 组件上建立依赖，这样当动作发生变化时，该 context 会被重建，并找到更新后的动作。
 
-The optional `intent` argument supplies the type of the intent to look for if the concrete type of the intent sought isn't available. If not supplied, then `T` is used.
+可选参数 `intent` 用于在无法获得所查找意图的具体类型时提供要查找的意图类型。如果未提供，则使用 `T`。
 
-If no [Actions] widget surrounds the given context, this function will assert in debug mode, and throw an exception in release mode.
+如果给定的 context 周围没有 [Actions] 组件，此函数会在调试模式下触发断言，在发布模式下抛出异常。
 
 {@macro flutter.widgets.actions.findLimitations}
 
-See also:
+另请参阅：
 
-- [maybeFind], which is similar to this function, but will return null if no [Actions] ancestor is found.
+- [maybeFind]：与此函数类似，但如果找不到 [Actions] 祖先，会返回 null。
 
 ### handler
 
@@ -69,13 +69,13 @@ See also:
 VoidCallback? handler(BuildContext context, T intent)
 ```
 
-Returns a [VoidCallback] handler that invokes the bound action for the given `intent` if the action is enabled, and returns null if the action is not enabled, or no matching action is found.
+返回一个 [VoidCallback] 处理器：如果动作已启用，就调用为给定 `intent` 绑定的动作；如果动作未启用，或找不到匹配的动作，则返回 null。
 
-This is intended to be used in widgets which have something similar to an `onTap` handler, which takes a `VoidCallback`, and can be set to the result of calling this function.
+这适用于那些拥有类似 `onTap` 这种接受 `VoidCallback` 的处理器的组件，可以把它设置为调用此函数的结果。
 
-Creates a dependency on the [Actions] widget that maps the bound action so that if the actions change, the context will be rebuilt and find the updated action.
+会在映射了该绑定动作的 [Actions] 组件上建立依赖，这样当动作发生变化时，该 context 会被重建，并找到更新后的动作。
 
-The value returned from the [Action.invoke] method is discarded when the returned callback is called. If the return value is needed, consider using [Actions.invoke] instead.
+调用返回的回调时，[Action.invoke] 方法的返回值会被丢弃。如果需要返回值，可以考虑改用 [Actions.invoke]。
 
 ### invoke
 
@@ -83,13 +83,13 @@ The value returned from the [Action.invoke] method is discarded when the returne
 Object? invoke(BuildContext context, T intent)
 ```
 
-Invokes the action associated with the given [Intent] using the [Actions] widget that most tightly encloses the given [BuildContext].
+使用最紧密包裹给定 [BuildContext] 的 [Actions] 组件，调用与给定 [Intent] 关联的动作。
 
-This method returns the result of invoking the action's [Action.invoke] method.
+此方法返回调用该动作的 [Action.invoke] 方法所得到的结果。
 
-If the given `intent` doesn't map to an action, then it will look to the next ancestor [Actions] widget in the hierarchy until it reaches the root.
+如果给定的 `intent` 没有映射到任何动作，则会在层级结构中查找下一个祖先 [Actions] 组件，直到到达根节点。
 
-This method will throw an exception if no ambient [Actions] widget is found, or when a suitable [Action] is found but it returns false for [Action.isEnabled].
+如果找不到环境中的 [Actions] 组件，或者找到了合适的 [Action] 但其 [Action.isEnabled] 返回 false，此方法会抛出异常。
 
 ### maybeFind
 
@@ -97,30 +97,31 @@ This method will throw an exception if no ambient [Actions] widget is found, or 
 Action<T>? maybeFind(BuildContext context, {T? intent})
 ```
 
-Finds the [Action] bound to the given intent type `T` in the given `context`.
+在给定的 `context` 中查找绑定到给定意图类型 `T` 的 [Action]。
 
-Creates a dependency on the [Actions] widget that maps the bound action so that if the actions change, the context will be rebuilt and find the updated action.
+会在映射了该绑定动作的 [Actions] 组件上建立依赖，这样当动作发生变化时，该 context 会被重建，并找到更新后的动作。
 
-The optional `intent` argument supplies the type of the intent to look for if the concrete type of the intent sought isn't available. If not supplied, then `T` is used.
+可选参数 `intent` 用于在无法获得所查找意图的具体类型时提供要查找的意图类型。如果未提供，则使用 `T`。
 
-If no [Actions] widget surrounds the given context, this function will return null.
+如果给定的 context 周围没有 [Actions] 组件，此函数会返回 null。
 
 {@template flutter.widgets.actions.findLimitations}
-## Limitations:
 
-It is strongly recommended that callers explicitly set the type parameter to `Intent` when the `intent` parameter is not null:
+## 局限性：
+
+强烈建议调用方在 `intent` 参数不为 null 时，显式将类型参数设置为 `Intent`：
 
 ```dart
-Actions.find<Intent>(context, intent: intent); // GOOD
-Actions.find(context, intent: intent); // BAD
+Actions.find<Intent>(context, intent: intent); // 推荐做法
+Actions.find(context, intent: intent); // 不推荐做法
 ```
 
-If the type parameter is not set to `Intent` when the `intent` parameter is not null, this method might be unable to return a perfectly capable `Action`. For instance, this method cannot return an `Action<Intent>` - an action that can be bound to any intent - unless `T` is exactly `Intent`. This will trigger assertions in debug mode.
+如果在 `intent` 参数不为 null 时没有把类型参数设置为 `Intent`，此方法可能无法返回一个完全胜任的 `Action`。例如，除非 `T` 恰好就是 `Intent`，否则此方法无法返回一个 `Action<Intent>`——即可以绑定到任意意图的动作。这会在调试模式下触发断言。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [find], which is similar to this function, but will throw if no [Actions] ancestor is found.
+- [find]：与此函数类似，但如果找不到 [Actions] 祖先，会抛出异常。
 
 ### maybeInvoke
 
@@ -128,11 +129,11 @@ See also:
 Object? maybeInvoke(BuildContext context, T intent)
 ```
 
-Invokes the action associated with the given [Intent] using the [Actions] widget that most tightly encloses the given [BuildContext].
+使用最紧密包裹给定 [BuildContext] 的 [Actions] 组件，调用与给定 [Intent] 关联的动作。
 
-This method returns the result of invoking the action's [Action.invoke] method. If no action mapping was found for the specified intent, or if the first action found was disabled, or the action itself returns null from [Action.invoke], then this method returns null.
+此方法返回调用该动作的 [Action.invoke] 方法所得到的结果。如果没有为指定的意图找到动作映射，或者找到的第一个动作已被禁用，或者该动作本身的 [Action.invoke] 返回 null，则此方法返回 null。
 
-If the given `intent` doesn't map to an action, then it will look to the next ancestor [Actions] widget in the hierarchy until it reaches the root. If a suitable [Action] is found but its [Action.isEnabled] returns false, the search will stop and this method will return null.
+如果给定的 `intent` 没有映射到任何动作，则会在层级结构中查找下一个祖先 [Actions] 组件，直到到达根节点。如果找到了合适的 [Action]，但其 [Action.isEnabled] 返回 false，查找会停止，此方法返回 null。
 
 ### of
 
@@ -140,26 +141,28 @@ If the given `intent` doesn't map to an action, then it will look to the next an
 ActionDispatcher of(BuildContext context)
 ```
 
-Returns the [ActionDispatcher] associated with the [Actions] widget that most tightly encloses the given [BuildContext].
+返回与最紧密包裹给定 [BuildContext] 的 [Actions] 组件关联的 [ActionDispatcher]。
 
-Will return a newly created [ActionDispatcher] if no ambient [Actions] widget is found.
+如果找不到环境中的 [Actions] 组件，会返回一个新创建的 [ActionDispatcher]。
 
 ## 实例属性
 
 ### actions
-{@template flutter.widgets.actions.actions}
-A map of [Intent] keys to [Action<Intent>] objects that defines which actions this widget knows about.
 
-For performance reasons, it is recommended that a pre-built map is passed in here (e.g. a final variable from your widget class) instead of defining it inline in the build function.
+{@template flutter.widgets.actions.actions}
+一个从 [Intent] 键映射到 [Action<Intent>] 对象的 Map，定义了此组件所知道的动作。
+
+出于性能考虑，建议在此处传入一个预先构建好的 Map（例如来自组件类的 final 变量），而不是在 build 函数中内联定义。
 {@endtemplate}
 
 ### child
+
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### dispatcher
-The [ActionDispatcher] object that invokes actions.
 
-This is what is returned from [Actions.of], and used by [Actions.invoke].
+调用动作的 [ActionDispatcher] 对象。
 
-If this [dispatcher] is null, then [Actions.of] and [Actions.invoke] will look up the tree until they find an Actions widget that has a dispatcher set. If no such widget is found, then they will return/use a default-constructed [ActionDispatcher].
+这就是 [Actions.of] 返回的对象，也是 [Actions.invoke] 所使用的对象。
 
+如果此 [dispatcher] 为 null，[Actions.of] 和 [Actions.invoke] 会沿组件树向上查找，直到找到一个设置了 dispatcher 的 Actions 组件。如果找不到这样的组件，它们就会返回/使用一个默认构造的 [ActionDispatcher]。

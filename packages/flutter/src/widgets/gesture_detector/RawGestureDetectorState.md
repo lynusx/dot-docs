@@ -3,7 +3,7 @@ title: RawGestureDetectorState
 slug: RawGestureDetectorState-class
 ---
 
-State for a [RawGestureDetector].
+[RawGestureDetector] 的状态。
 
 ## 实例方法
 
@@ -15,11 +15,11 @@ void replaceGestureRecognizers(
 )
 ```
 
-This method can be called after the build phase, during the layout of the nearest descendant [RenderObjectWidget] of the gesture detector, to update the list of active gesture recognizers.
+该方法可以在构建阶段之后、手势检测器最近的后代 [RenderObjectWidget] 布局期间调用，用于更新当前生效的手势识别器列表。
 
-The typical use case is [Scrollable]s, which put their viewport in their gesture detector, and then need to know the dimensions of the viewport and the viewport's child to determine whether the gesture detector should be enabled.
+典型的使用场景是 [Scrollable]：它把自身的视口（viewport）放在其手势检测器中，随后需要知道该视口及其子组件的尺寸，才能确定是否应启用该手势检测器。
 
-The argument should follow the same conventions as [RawGestureDetector.gestures]. It acts like a temporary replacement for that value until the next build.
+传入的参数应遵循与 [RawGestureDetector.gestures] 相同的约定，其作用相当于对该值的临时替换，直到下一次构建为止。
 
 ### replaceSemanticsActions
 
@@ -27,11 +27,10 @@ The argument should follow the same conventions as [RawGestureDetector.gestures]
 void replaceSemanticsActions(Set<SemanticsAction> actions)
 ```
 
-This method can be called to filter the list of available semantic actions, after the render object was created.
+该方法可以在渲染对象创建之后调用，用于过滤可用的语义操作（semantic action）列表。
 
-The actual filtering is happening in the next frame and a frame will be scheduled if non is pending.
+实际的过滤发生在下一帧，如果当前没有待处理的帧，则会安排一帧。
 
-This is used by [Scrollable] to configure system accessibility tools so that they know in which direction a particular list can be scrolled.
+[Scrollable] 使用该方法配置系统无障碍工具，使其知晓某个列表可以向哪个方向滚动。
 
-If this is never called, then the actions are not filtered. If the list of actions to filter changes, it must be called again.
-
+如果从未调用过该方法，则不会对操作进行过滤。若要过滤的操作列表发生变化，必须再次调用该方法。

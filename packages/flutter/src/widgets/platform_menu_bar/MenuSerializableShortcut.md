@@ -3,16 +3,16 @@ title: MenuSerializableShortcut
 slug: MenuSerializableShortcut-mixin
 ---
 
-A mixin allowing a [ShortcutActivator] to provide data for serialization of the shortcut when sending to the platform.
+一个 mixin，使 [ShortcutActivator] 能够在向平台发送快捷键时，提供用于序列化该快捷键的数据。
 
-This is meant for those who have written their own [ShortcutActivator] subclass, and would like to have it work for menus in a [PlatformMenuBar] as well.
+此 mixin 适用于那些编写了自己的 [ShortcutActivator] 子类、并希望该子类也能在 [PlatformMenuBar] 的菜单中正常工作的开发者。
 
-Keep in mind that there are limits to the capabilities of the platform APIs, and not all kinds of [ShortcutActivator]s will work with them.
+请注意，平台 API 的能力是有限的，并非所有类型的 [ShortcutActivator] 都能与之配合使用。
 
-See also:
+另请参阅：
 
-- [SingleActivator], a [ShortcutActivator] which implements this mixin.
-- [CharacterActivator], another [ShortcutActivator] which implements this mixin.
+- [SingleActivator]，一个实现了此 mixin 的 [ShortcutActivator]。
+- [CharacterActivator]，另一个实现了此 mixin 的 [ShortcutActivator]。
 
 ## 实例方法
 
@@ -22,5 +22,4 @@ See also:
 ShortcutSerialization serializeForMenu()
 ```
 
-Implement this in a [ShortcutActivator] subclass to allow it to be serialized for use in a [PlatformMenuBar].
-
+在 [ShortcutActivator] 子类中实现此方法，以便将其序列化，用于 [PlatformMenuBar] 中。

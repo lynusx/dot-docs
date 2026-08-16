@@ -3,36 +3,36 @@ title: SliverList
 slug: SliverList-class
 ---
 
-A sliver that places multiple box children in a linear array along the main axis.
+一个沿主轴以线性数组方式排列多个盒模型子组件的 sliver。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要了解关于 sliver 的更多信息，请参阅 [CustomScrollView.slivers]。_
 
-Each child is forced to have the [SliverConstraints.crossAxisExtent] in the cross axis but determines its own main axis extent.
+每个子组件在横轴方向上被强制设置为 [SliverConstraints.crossAxisExtent]，但会自行决定其主轴方向上的范围。
 
-[SliverList] determines its scroll offset by "dead reckoning" because children outside the visible part of the sliver are not materialized, which means [SliverList] cannot learn their main axis extent. Instead, newly materialized children are placed adjacent to existing children.
+[SliverList] 通过“航位推算”（dead reckoning）来确定其滚动偏移量，因为该 sliver 中不可见部分的子组件并未被实例化，这意味着 [SliverList] 无法得知它们在主轴方向上的范围。因此，新实例化的子组件会被放置在已有子组件的相邻位置。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=ORiTTaVY6mM}
 
-If the children have a fixed extent in the main axis, consider using [SliverFixedExtentList] rather than [SliverList] because [SliverFixedExtentList] does not need to perform layout on its children to obtain their extent in the main axis and is therefore more efficient.
+如果子组件在主轴方向上具有固定范围，可以考虑使用 [SliverFixedExtentList] 而非 [SliverList]，因为 [SliverFixedExtentList] 无需对其子组件执行布局即可获得它们在主轴方向上的范围，因此效率更高。
 
 {@macro flutter.widgets.SliverChildDelegate.lifecycle}
 
 {@tool dartpad}
 
-This example shows a [SliverList] with a dynamic number of items.
+此示例展示了一个子项数量可动态变化的 [SliverList]。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_list.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- <https://docs.flutter.dev/ui/layout/scrolling/slivers>, a description of what slivers are and how to use them.
-- [CustomScrollView], which accepts slivers like [SliverList] to create custom scroll effects.
-- [SliverFixedExtentList], which is more efficient for children with the same extent in the main axis.
-- [SliverPrototypeExtentList], which is similar to [SliverFixedExtentList] except that it uses a prototype list item instead of a pixel value to define the main axis extent of each item.
-- [SliverAnimatedList], which animates items added to or removed from a list.
-- [SliverGrid], which places multiple children in a two dimensional grid.
-- [SliverAnimatedGrid], a sliver which animates items when they are inserted into or removed from a grid.
+- <https://docs.flutter.dev/ui/layout/scrolling/slivers>：介绍 sliver 是什么以及如何使用它们。
+- [CustomScrollView]：接受像 [SliverList] 这样的 sliver 来创建自定义滚动效果。
+- [SliverFixedExtentList]：对于在主轴方向上具有相同范围的子组件，效率更高。
+- [SliverPrototypeExtentList]：与 [SliverFixedExtentList] 类似，但它使用一个原型列表项而非像素值来定义每一项在主轴方向上的范围。
+- [SliverAnimatedList]：为添加到列表或从列表移除的项添加动画效果。
+- [SliverGrid]：将多个子组件以二维网格方式排列。
+- [SliverAnimatedGrid]：一个在项被插入网格或从网格移除时添加动画效果的 sliver。
 
 ## 构造函数
 
@@ -42,7 +42,7 @@ See also:
 const SliverList({Key? key, required SliverChildDelegate delegate})
 ```
 
-Creates a sliver that places box children in a linear array.
+创建一个将盒模型子组件以线性数组方式排列的 sliver。
 
 ### builder
 
@@ -59,22 +59,22 @@ SliverList.builder({
 })
 ```
 
-A sliver that places multiple box children in a linear array along the main axis.
+一个沿主轴以线性数组方式排列多个盒模型子组件的 sliver。
 
-This constructor is appropriate for sliver lists with a large (or infinite) number of children because the builder is called only for those children that are actually visible.
+该构造函数适用于子组件数量庞大（甚至无限）的 sliver 列表，因为构建器只会在子组件实际可见时才会被调用。
 
-Providing a non-null `itemCount` improves the ability of the [SliverList] to estimate the maximum scroll extent.
+提供非空的 `itemCount` 能提升 [SliverList] 估算最大滚动范围的能力。
 
-`itemBuilder` will be called only with indices greater than or equal to zero and less than `itemCount`.
+`itemBuilder` 只会以大于等于 0 且小于 `itemCount` 的索引被调用。
 
 {@macro flutter.widgets.ListView.builder.itemBuilder}
 
 {@macro flutter.widgets.PageView.findChildIndexCallback}
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。
 
 {@tool snippet}
-This example, which would be provided in [CustomScrollView.slivers], shows an infinite number of items in varying shades of blue:
+下面这个可以在 [CustomScrollView.slivers] 中提供的示例，展示了数量无限、颜色深浅各异的蓝色条目：
 
 ```dart
 SliverList.builder(
@@ -87,6 +87,7 @@ SliverList.builder(
   },
 )
 ```
+
 {@end-tool}
 
 ### list
@@ -101,14 +102,14 @@ SliverList.list({
 })
 ```
 
-A sliver that places multiple box children in a linear array along the main axis.
+一个沿主轴以线性数组方式排列多个盒模型子组件的 sliver。
 
-This constructor uses a list of [Widget]s to build the sliver.
+该构造函数使用一个 [Widget] 列表来构建该 sliver。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。
 
 {@tool snippet}
-This example, which would be provided in [CustomScrollView.slivers], shows a list containing two [Text] widgets:
+下面这个可以在 [CustomScrollView.slivers] 中提供的示例，展示了一个包含两个 [Text] 组件的列表：
 
 ```dart
 SliverList.list(
@@ -118,6 +119,7 @@ SliverList.list(
   ],
 );
 ```
+
 {@end-tool}
 
 ### separated
@@ -144,13 +146,13 @@ SliverList.separated({
 })
 ```
 
-A sliver that places multiple box children, separated by box widgets, in a linear array along the main axis.
+一个沿主轴以线性数组方式排列多个盒模型子组件、并用盒模型组件将它们分隔开的 sliver。
 
-This constructor is appropriate for sliver lists with a large (or infinite) number of children because the builder is called only for those children that are actually visible.
+该构造函数适用于子组件数量庞大（甚至无限）的 sliver 列表，因为构建器只会在子组件实际可见时才会被调用。
 
-Providing a non-null `itemCount` improves the ability of the [SliverList] to estimate the maximum scroll extent.
+提供非空的 `itemCount` 能提升 [SliverList] 估算最大滚动范围的能力。
 
-`itemBuilder` will be called only with indices greater than or equal to zero and less than `itemCount`.
+`itemBuilder` 只会以大于等于 0 且小于 `itemCount` 的索引被调用。
 
 {@macro flutter.widgets.ListView.builder.itemBuilder}
 
@@ -158,12 +160,12 @@ Providing a non-null `itemCount` improves the ability of the [SliverList] to est
 
 {@macro flutter.widgets.ListView.separated.findItemIndexCallback}
 
-The `separatorBuilder` is similar to `itemBuilder`, except it is the widget that gets placed between itemBuilder(context, index) and itemBuilder(context, index + 1).
+`separatorBuilder` 与 `itemBuilder` 类似，只是它是放置在 itemBuilder(context, index) 和 itemBuilder(context, index + 1) 之间的组件。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。
 
 {@tool snippet}
-This example shows how to create a [SliverList] whose [Container] items are separated by [Divider]s. The [SliverList] would be provided in [CustomScrollView.slivers].
+此示例展示了如何创建一个其 [Container] 子项由 [Divider] 分隔的 [SliverList]。该 [SliverList] 可以在 [CustomScrollView.slivers] 中提供。
 
 ```dart
 SliverList.separated(
@@ -183,5 +185,5 @@ SliverList.separated(
   },
 )
 ```
-{@end-tool}
 
+{@end-tool}

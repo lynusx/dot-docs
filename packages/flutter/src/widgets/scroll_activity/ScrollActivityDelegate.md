@@ -3,20 +3,21 @@ title: ScrollActivityDelegate
 slug: ScrollActivityDelegate-class
 ---
 
-A backend for a [ScrollActivity].
+[ScrollActivity] 的后端。
 
-Used by subclasses of [ScrollActivity] to manipulate the scroll view that they are acting upon.
+[ScrollActivity] 的子类用它来操纵所作用的滚动视图。
 
-See also:
+另请参阅：
 
-- [ScrollActivity], which uses this class as its delegate.
-- [ScrollPositionWithSingleContext], the main implementation of this interface.
+- [ScrollActivity]：使用本类作为其委托对象。
+- [ScrollPositionWithSingleContext]：本接口的主要实现。
 
 ## 实例属性
 
 ### axisDirection
-no setter
-The direction in which the scroll view scrolls.
+
+无 setter
+该滚动视图的滚动方向。
 
 ## 实例方法
 
@@ -26,9 +27,9 @@ The direction in which the scroll view scrolls.
 void applyUserOffset(double delta)
 ```
 
-Updates the scroll position by the given amount.
+按给定数值更新滚动位置。
 
-Appropriate for when the user is directly manipulating the scroll position, for example by dragging the scroll view. Typically applies [ScrollPhysics.applyPhysicsToUserOffset] and other transformations that are appropriate for user-driving scrolling.
+适用于用户直接操纵滚动位置的场景，例如拖动滚动视图。通常会应用 [ScrollPhysics.applyPhysicsToUserOffset] 以及其他适合用户驱动滚动的变换。
 
 ### goBallistic
 
@@ -36,7 +37,7 @@ Appropriate for when the user is directly manipulating the scroll position, for 
 void goBallistic(double velocity)
 ```
 
-Terminate the current activity and start a ballistic activity with the given velocity.
+终止当前活动，并以给定速度启动一个弹道活动。
 
 ### goIdle
 
@@ -44,7 +45,7 @@ Terminate the current activity and start a ballistic activity with the given vel
 void goIdle()
 ```
 
-Terminate the current activity and start an idle activity.
+终止当前活动，并启动一个空闲活动。
 
 ### setPixels
 
@@ -52,7 +53,6 @@ Terminate the current activity and start an idle activity.
 double setPixels(double pixels)
 ```
 
-Update the scroll position to the given pixel value.
+将滚动位置更新为给定的像素值。
 
-Returns the overscroll, if any. See [ScrollPosition.setPixels] for more information.
-
+返回 overscroll 值（如果有的话）。更多信息参见 [ScrollPosition.setPixels]。

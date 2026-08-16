@@ -3,9 +3,9 @@ title: CapturedThemes
 slug: CapturedThemes-class
 ---
 
-Stores a list of captured [InheritedTheme]s that can be wrapped around a child [Widget].
+存储一组已捕获的 [InheritedTheme]，可将其包裹在某个子 [Widget] 外部。
 
-Used as return type by [InheritedTheme.capture].
+作为 [InheritedTheme.capture] 的返回类型使用。
 
 ## 实例方法
 
@@ -15,5 +15,4 @@ Used as return type by [InheritedTheme.capture].
 Widget wrap(Widget child)
 ```
 
-Wraps a `child` [Widget] in the [InheritedTheme]s captured in this object.
-
+将 `child` [Widget] 包裹在此对象中已捕获的 [InheritedTheme] 中。

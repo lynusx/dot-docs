@@ -3,17 +3,17 @@ title: SliverFixedExtentList
 slug: SliverFixedExtentList-class
 ---
 
-A sliver that places multiple box children with the same main axis extent in a linear array.
+一个将多个具有相同主轴范围的盒模型子组件以线性数组方式排列的 sliver。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要了解关于 sliver 的更多信息，请参阅 [CustomScrollView.slivers]。_
 
-[SliverFixedExtentList] places its children in a linear array along the main axis starting at offset zero and without gaps. Each child is forced to have the [itemExtent] in the main axis and the [SliverConstraints.crossAxisExtent] in the cross axis.
+[SliverFixedExtentList] 会将其子组件沿主轴以线性数组方式排列，从偏移量 0 开始且不留间隙。每个子组件在主轴方向上被强制设置为 [itemExtent]，在横轴方向上被强制设置为 [SliverConstraints.crossAxisExtent]。
 
-[SliverFixedExtentList] is more efficient than [SliverList] because [SliverFixedExtentList] does not need to perform layout on its children to obtain their extent in the main axis.
+[SliverFixedExtentList] 比 [SliverList] 更高效，因为它无需对子组件执行布局即可获得它们在主轴方向上的范围。
 
 {@tool snippet}
 
-This example, which would be inserted into a [CustomScrollView.slivers] list, shows an infinite number of items in varying shades of blue:
+下面这个可以插入 [CustomScrollView.slivers] 列表中的示例，展示了数量无限、颜色深浅各异的蓝色条目：
 
 ```dart
 SliverFixedExtentList(
@@ -29,16 +29,17 @@ SliverFixedExtentList(
   ),
 )
 ```
+
 {@end-tool}
 
 {@macro flutter.widgets.SliverChildDelegate.lifecycle}
 
-See also:
+另请参阅：
 
-- [SliverPrototypeExtentList], which is similar to [SliverFixedExtentList] except that it uses a prototype list item instead of a pixel value to define the main axis extent of each item.
-- [SliverVariedExtentList], which supports children with varying (but known upfront) extents.
-- [SliverFillViewport], which determines the [itemExtent] based on [SliverConstraints.viewportMainAxisExtent].
-- [SliverList], which does not require its children to have the same extent in the main axis.
+- [SliverPrototypeExtentList]：与 [SliverFixedExtentList] 类似，但它使用一个原型列表项而非像素值来定义每一项在主轴方向上的范围。
+- [SliverVariedExtentList]：支持范围各不相同（但预先已知）的子组件。
+- [SliverFillViewport]：根据 [SliverConstraints.viewportMainAxisExtent] 决定 [itemExtent]。
+- [SliverList]：不要求其子组件在主轴方向上具有相同的范围。
 
 ## 构造函数
 
@@ -52,7 +53,7 @@ const SliverFixedExtentList({
 })
 ```
 
-Creates a sliver that places box children with the same main axis extent in a linear array.
+创建一个将具有相同主轴范围的盒模型子组件以线性数组方式排列的 sliver。
 
 ### builder
 
@@ -70,26 +71,26 @@ SliverFixedExtentList.builder({
 })
 ```
 
-A sliver that places multiple box children in a linear array along the main axis.
+一个沿主轴以线性数组方式排列多个盒模型子组件的 sliver。
 
-[SliverFixedExtentList] places its children in a linear array along the main axis starting at offset zero and without gaps. Each child is forced to have the [itemExtent] in the main axis and the [SliverConstraints.crossAxisExtent] in the cross axis.
+[SliverFixedExtentList] 会将其子组件沿主轴以线性数组方式排列，从偏移量 0 开始且不留间隙。每个子组件在主轴方向上被强制设置为 [itemExtent]，在横轴方向上被强制设置为 [SliverConstraints.crossAxisExtent]。
 
-This constructor is appropriate for sliver lists with a large (or infinite) number of children whose extent is already determined.
+该构造函数适用于子组件数量庞大（甚至无限）且其范围已经确定的 sliver 列表。
 
-Providing a non-null `itemCount` improves the ability of the [SliverFixedExtentList] to estimate the maximum scroll extent.
+提供非空的 `itemCount` 能提升 [SliverFixedExtentList] 估算最大滚动范围的能力。
 
-`itemBuilder` will be called only with indices greater than or equal to zero and less than `itemCount`.
+`itemBuilder` 只会以大于等于 0 且小于 `itemCount` 的索引被调用。
 
 {@macro flutter.widgets.ListView.builder.itemBuilder}
 
-The `itemExtent` argument is the extent of each item.
+`itemExtent` 参数是每一项的范围。
 
 {@macro flutter.widgets.PageView.findChildIndexCallback}
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。
 {@tool snippet}
 
-This example, which would be inserted into a [CustomScrollView.slivers] list, shows an infinite number of items in varying shades of blue:
+下面这个可以插入 [CustomScrollView.slivers] 列表中的示例，展示了数量无限、颜色深浅各异的蓝色条目：
 
 ```dart
 SliverFixedExtentList.builder(
@@ -103,6 +104,7 @@ SliverFixedExtentList.builder(
   },
 )
 ```
+
 {@end-tool}
 
 ### list
@@ -118,16 +120,16 @@ SliverFixedExtentList.list({
 })
 ```
 
-A sliver that places multiple box children in a linear array along the main axis.
+一个沿主轴以线性数组方式排列多个盒模型子组件的 sliver。
 
-[SliverFixedExtentList] places its children in a linear array along the main axis starting at offset zero and without gaps. Each child is forced to have the [itemExtent] in the main axis and the [SliverConstraints.crossAxisExtent] in the cross axis.
+[SliverFixedExtentList] 会将其子组件沿主轴以线性数组方式排列，从偏移量 0 开始且不留间隙。每个子组件在主轴方向上被强制设置为 [itemExtent]，在横轴方向上被强制设置为 [SliverConstraints.crossAxisExtent]。
 
-This constructor uses a list of [Widget]s to build the sliver.
+该构造函数使用一个 [Widget] 列表来构建该 sliver。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。
 
 {@tool snippet}
-This example, which would be inserted into a [CustomScrollView.slivers] list, shows an infinite number of items in varying shades of blue:
+下面这个可以插入 [CustomScrollView.slivers] 列表中的示例，展示了数量无限、颜色深浅各异的蓝色条目：
 
 ```dart
 SliverFixedExtentList.list(
@@ -138,10 +140,11 @@ SliverFixedExtentList.list(
   ],
 );
 ```
+
 {@end-tool}
 
 ## 实例属性
 
 ### itemExtent
-The extent the children are forced to have in the main axis.
 
+子组件在主轴方向上被强制设置的范围。

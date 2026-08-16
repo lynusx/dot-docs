@@ -3,7 +3,7 @@ title: ParentDataElement
 slug: ParentDataElement-class
 ---
 
-An [Element] that uses a [ParentDataWidget] as its configuration.
+以 [ParentDataWidget] 作为其配置的 [Element]。
 
 ## 构造函数
 
@@ -13,15 +13,16 @@ An [Element] that uses a [ParentDataWidget] as its configuration.
 ParentDataElement(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
+创建一个以给定组件作为其配置的元素。
 
 ## 实例属性
 
 ### debugParentDataType
-no setter
-Returns the [Type] of [ParentData] that this element has been configured for.
 
-This is only available in debug mode. It will throw in profile and release modes.
+无设置方法
+返回此元素所配置的 [ParentData] 的 [Type]。
+
+仅在 debug 模式下可用。在 profile 和 release 模式下会抛出异常。
 
 ## 实例方法
 
@@ -31,19 +32,18 @@ This is only available in debug mode. It will throw in profile and release modes
 void applyWidgetOutOfTurn(ParentDataWidget<T> newWidget)
 ```
 
-Calls [ParentDataWidget.applyParentData] on the given widget, passing it the [RenderObject] whose parent data this element is ultimately responsible for.
+在给定组件上调用 [ParentDataWidget.applyParentData]，并传入此元素最终负责其父数据的那个 [RenderObject]。
 
-This allows a render object's [RenderObject.parentData] to be modified without triggering a build. This is generally ill-advised, but makes sense in situations such as the following:
+这样可以在不触发构建的情况下修改渲染对象的 [RenderObject.parentData]。一般不建议这样做，但在以下场景中是合理的：
 
-- Build and layout are currently under way, but the [ParentData] in question does not affect layout, and the value to be applied could not be determined before build and layout (e.g. it depends on the layout of a descendant).
+- 构建和布局正在进行中，但相关的 [ParentData] 不影响布局，且要应用的值在构建和布局之前无法确定（例如它依赖于某个子孙的布局结果）。
 
-- Paint is currently under way, but the [ParentData] in question does not affect layout or paint, and the value to be applied could not be determined before paint (e.g. it depends on the compositing phase).
+- 绘制正在进行中，但相关的 [ParentData] 既不影响布局也不影响绘制，且要应用的值在绘制之前无法确定（例如它依赖于合成阶段）。
 
-In either case, the next build is expected to cause this element to be configured with the given new widget (or a widget with equivalent data).
+无论哪种情况，都预期下一次构建会让此元素使用给定的新组件（或数据等价的组件）进行配置。
 
-Only [ParentDataWidget]s that return true for [ParentDataWidget.debugCanApplyOutOfTurn] can be applied this way.
+只有 [ParentDataWidget.debugCanApplyOutOfTurn] 返回 true 的 [ParentDataWidget] 才能以这种方式应用。
 
-The new widget must have the same child as the current widget.
+新组件必须与当前组件拥有相同的子组件。
 
-An example of when this is used is the [AutomaticKeepAlive] widget. If it receives a notification during the build of one of its descendants saying that its child must be kept alive, it will apply a [KeepAlive] widget out of turn. This is safe, because by definition the child is already alive, and therefore this will not change the behavior of the parent this frame. It is more efficient than requesting an additional frame just for the purpose of updating the [KeepAlive] widget.
-
+一个使用示例是 [AutomaticKeepAlive] 组件：如果它在某个子孙组件构建期间收到一个通知，表明其子组件必须保持存活，它就会不按常规顺序地应用一个 [KeepAlive] 组件。这样做是安全的，因为按定义子组件本来就已经存活，因此这不会改变本帧内父组件的行为。相比专门为了更新 [KeepAlive] 组件而请求额外一帧，这种方式效率更高。

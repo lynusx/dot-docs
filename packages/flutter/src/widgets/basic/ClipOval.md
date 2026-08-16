@@ -3,29 +3,30 @@ title: ClipOval
 slug: ClipOval-class
 ---
 
-A widget that clips its child using an oval.
+一个使用椭圆裁剪其子组件的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=vzWWDO6whIM}
 
-By default, inscribes an axis-aligned oval into its layout dimensions and prevents its child from painting outside that oval, but the size and location of the clip oval can be customized using a custom [clipper].
+默认情况下，会在其布局尺寸内内接一个轴对齐的椭圆，并阻止子组件在该椭圆之外绘制，但裁剪椭圆的大小和位置可以通过自定义 [clipper] 来定制。
 
 {@tool snippet}
 
-This example clips an image of a cat using an oval.
+本示例使用椭圆裁剪一张猫的图片。
 
 ```dart
 ClipOval(
   child: Image.asset('images/cat.png'),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [CustomClipper], for information about creating custom clips.
-- [ClipRect], for more efficient clips without rounded corners.
-- [ClipRRect], for a clip with rounded corners.
-- [ClipPath], for an arbitrarily shaped clip.
+- [CustomClipper]，了解如何创建自定义裁剪的信息。
+- [ClipRect]，用于更高效地实现不带圆角的裁剪。
+- [ClipRRect]，用于实现带圆角的裁剪。
+- [ClipPath]，用于实现任意形状的裁剪。
 
 ## 构造函数
 
@@ -40,23 +41,24 @@ const ClipOval({
 })
 ```
 
-Creates an oval-shaped clip.
+创建一个椭圆形裁剪。
 
-If [clipper] is null, the oval will be inscribed into the layout size and position of the child.
+如果 [clipper] 为 null，椭圆会内接于子组件的布局大小和位置。
 
-If [clipBehavior] is [Clip.none], no clipping will be applied.
+如果 [clipBehavior] 为 [Clip.none]，则不会应用任何裁剪。
 
 ## 实例属性
 
 ### clipBehavior
+
 {@macro flutter.rendering.ClipRectLayer.clipBehavior}
 
-Defaults to [Clip.antiAlias].
+默认为 [Clip.antiAlias]。
 
 ### clipper
-If non-null, determines which clip to use.
 
-The delegate returns a rectangle that describes the axis-aligned bounding box of the oval. The oval's axes will themselves also be axis-aligned.
+如果非 null，决定使用哪种裁剪方式。
 
-If the [clipper] delegate is null, then the oval uses the widget's bounding box (the layout dimensions of the render object) instead.
+该委托返回一个描述椭圆轴对齐外接矩形的矩形。椭圆自身的轴也会是轴对齐的。
 
+如果 [clipper] 委托为 null，则椭圆改为使用该组件的外接矩形（即渲染对象的布局尺寸）。

@@ -3,7 +3,7 @@ title: AutocompletePreviousOptionIntent
 slug: AutocompletePreviousOptionIntent-class
 ---
 
-An [Intent] to highlight the previous option in the autocomplete list.
+用于高亮自动补全列表中上一个选项的 [Intent]。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Intent] to highlight the previous option in the autocomplete list.
 const AutocompletePreviousOptionIntent()
 ```
 
-Creates an instance of AutocompletePreviousOptionIntent.
-
+创建一个 AutocompletePreviousOptionIntent 实例。

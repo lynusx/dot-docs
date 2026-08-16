@@ -3,22 +3,22 @@ title: ClipRect
 slug: ClipRect-class
 ---
 
-A widget that clips its child using a rectangle.
+一个使用矩形裁剪其子组件的组件。
 
-By default, [ClipRect] prevents its child from painting outside its bounds, but the size and location of the clip rect can be customized using a custom [clipper].
+默认情况下，[ClipRect] 会阻止其子组件在其边界之外绘制，但裁剪矩形的大小和位置可以通过自定义 [clipper] 来定制。
 
-[ClipRect] is commonly used with these widgets, which commonly paint outside their bounds:
+[ClipRect] 通常与以下这些组件搭配使用，这些组件常常会在其边界之外绘制：
 
 - [CustomPaint]
 - [CustomSingleChildLayout]
 - [CustomMultiChildLayout]
-- [Align] and [Center] (e.g., if [Align.widthFactor] or [Align.heightFactor] is less than 1.0).
+- [Align] 和 [Center]（例如，当 [Align.widthFactor] 或 [Align.heightFactor] 小于 1.0 时）。
 - [OverflowBox]
 - [SizedOverflowBox]
 
 {@tool snippet}
 
-For example, by combining a [ClipRect] with an [Align], one can show just the top half of an [Image]:
+例如，通过将 [ClipRect] 与 [Align] 结合使用，可以只显示一张 [Image] 的上半部分：
 
 ```dart
 ClipRect(
@@ -29,14 +29,15 @@ ClipRect(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [CustomClipper], for information about creating custom clips.
-- [ClipRRect], for a clip with rounded corners.
-- [ClipOval], for an elliptical clip.
-- [ClipPath], for an arbitrarily shaped clip.
+- [CustomClipper]，了解如何创建自定义裁剪的信息。
+- [ClipRRect]，用于实现带圆角的裁剪。
+- [ClipOval]，用于实现椭圆形裁剪。
+- [ClipPath]，用于实现任意形状的裁剪。
 
 ## 构造函数
 
@@ -51,19 +52,20 @@ const ClipRect({
 })
 ```
 
-Creates a rectangular clip.
+创建一个矩形裁剪。
 
-If [clipper] is null, the clip will match the layout size and position of the child.
+如果 [clipper] 为 null，裁剪区域将与子组件的布局大小和位置一致。
 
-If [clipBehavior] is [Clip.none], no clipping will be applied.
+如果 [clipBehavior] 为 [Clip.none]，则不会应用任何裁剪。
 
 ## 实例属性
 
 ### clipBehavior
+
 {@macro flutter.rendering.ClipRectLayer.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### clipper
-If non-null, determines which clip to use.
 
+如果非 null，决定使用哪种裁剪方式。

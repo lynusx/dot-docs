@@ -7,9 +7,9 @@ slug: ReorderCallback-typedef
 typedef ReorderCallback = void Function(int oldIndex, int newIndex)
 ```
 
-A callback used by [ReorderableList] to report that a list item has moved to a new position in the list.
+[ReorderableList] 用来报告列表项已移动到列表中新位置的回调。
 
-Implementations should remove the corresponding list item at [oldIndex] and reinsert it at [newIndex].
+具体实现应当移除位于 [oldIndex] 的对应列表项，并将其重新插入到 [newIndex] 处。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=3fB1mxOsqJE}
 
@@ -23,11 +23,11 @@ void handleReorderItem(int oldIndex, int newIndex) {
   backingList.insert(newIndex, element);
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ReorderableList], a widget list that allows the user to reorder its items.
-- [SliverReorderableList], a sliver list that allows the user to reorder its items.
-- [ReorderableListView], a Material Design list that allows the user to reorder its items.
-
+- [ReorderableList]：允许用户重新排序其条目的组件列表。
+- [SliverReorderableList]：允许用户重新排序其条目的 sliver 列表。
+- [ReorderableListView]：允许用户重新排序其条目的 Material Design 列表。

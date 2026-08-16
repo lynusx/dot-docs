@@ -3,11 +3,11 @@ title: ScrollAction
 slug: ScrollAction-class
 ---
 
-An [Action] that scrolls the relevant [Scrollable] by the amount configured in the [ScrollIntent] given to it.
+一种 [Action]，会按传给它的 [ScrollIntent] 中配置的量来滚动相关的 [Scrollable]。
 
-If a Scrollable cannot be found above the given [BuildContext], the [PrimaryScrollController] will be considered for default handling of [ScrollAction]s.
+如果在给定 [BuildContext] 之上找不到可滚动组件，[PrimaryScrollController] 会被考虑用于 [ScrollAction] 的默认处理。
 
-If [Scrollable.incrementCalculator] is null for the scrollable, the default for a [ScrollIntent.type] set to [ScrollIncrementType.page] is 80% of the size of the scroll window, and for [ScrollIncrementType.line], 50 logical pixels.
+如果该可滚动组件的 [Scrollable.incrementCalculator] 为 null，当 [ScrollIntent.type] 设为 [ScrollIncrementType.page] 时默认值为滚动窗口大小的 80%，设为 [ScrollIncrementType.line] 时默认值为 50 个逻辑像素。
 
 ## 静态方法
 
@@ -20,5 +20,4 @@ double getDirectionalIncrement(
 )
 ```
 
-Find out how much of an increment to move by, taking the different directions into account.
-
+在考虑不同方向的情况下，计算出应移动的增量大小。

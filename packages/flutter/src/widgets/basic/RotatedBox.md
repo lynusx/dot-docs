@@ -3,15 +3,15 @@ title: RotatedBox
 slug: RotatedBox-class
 ---
 
-A widget that rotates its child by a integral number of quarter turns.
+一个将其子组件旋转整数个四分之一圈的组件。
 
-Unlike [Transform], which applies a transform just prior to painting, this object applies its rotation prior to layout, which means the entire rotated box consumes only as much space as required by the rotated child.
+与 [Transform] 不同（[Transform] 是在绘制前才应用变换），该对象是在布局之前应用旋转的，这意味着整个旋转后的盒子只占用旋转后子组件所需的空间。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=BFE6_UglLfQ}
 
 {@tool snippet}
 
-This snippet rotates the child (some [Text]) so that it renders from bottom to top, like an axis label on a graph:
+以下代码片段旋转了子组件（一段 [Text]），使其从下到上渲染，就像图表上的坐标轴标签一样：
 
 ```dart
 const RotatedBox(
@@ -19,13 +19,14 @@ const RotatedBox(
   child: Text('Hello World!'),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Transform], which is a paint effect that allows you to apply an arbitrary transform to a child.
-- [Transform.rotate], which applies a rotation paint effect.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Transform]，一种绘制效果，允许你为子组件应用任意的变换。
+- [Transform.rotate]，它应用一种旋转的绘制效果。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -35,10 +36,10 @@ See also:
 const RotatedBox({Key? key, required int quarterTurns, Widget? child})
 ```
 
-A widget that rotates its child.
+一个旋转其子组件的组件。
 
 ## 实例属性
 
 ### quarterTurns
-The number of clockwise quarter turns the child should be rotated.
 
+子组件应被顺时针旋转的四分之一圈数。

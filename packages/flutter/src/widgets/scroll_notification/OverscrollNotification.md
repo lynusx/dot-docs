@@ -3,12 +3,12 @@ title: OverscrollNotification
 slug: OverscrollNotification-class
 ---
 
-A notification that a [Scrollable] widget has not changed its scroll position because the change would have caused its scroll position to go outside of its scroll bounds.
+一个通知：某个 [Scrollable] 组件没有改变其滚动位置，因为该改变会导致滚动位置超出其滚动边界。
 
-See also:
+另请参阅：
 
-- [ScrollUpdateNotification], which indicates that a [Scrollable] widget has changed its scroll position.
-- [ScrollNotification], which describes the notification lifecycle.
+- [ScrollUpdateNotification]，表示某个 [Scrollable] 组件已改变其滚动位置。
+- [ScrollNotification]，描述该通知的生命周期。
 
 ## 构造函数
 
@@ -24,22 +24,24 @@ OverscrollNotification({
 })
 ```
 
-Creates a notification that a [Scrollable] widget has changed its scroll position outside of its scroll bounds.
+创建一个通知：某个 [Scrollable] 组件的滚动位置改变到了其滚动边界之外。
 
 ## 实例属性
 
 ### dragDetails
-If the [Scrollable] overscrolled because of a drag, the details about that drag update.
 
-Otherwise, null.
+如果该 [Scrollable] 是因为拖动而发生过滚动，此为该次拖动更新的详细信息。
+
+否则为 null。
 
 ### overscroll
-The number of logical pixels that the [Scrollable] avoided scrolling.
 
-This will be negative for overscroll on the "start" side and positive for overscroll on the "end" side.
+该 [Scrollable] 避免滚动的逻辑像素数。
+
+在“起始”一侧发生过滚动时该值为负，在“末尾”一侧发生过滚动时该值为正。
 
 ### velocity
-The velocity at which the [ScrollPosition] was changing when this overscroll happened.
 
-This will typically be 0.0 for touch-driven overscrolls, and positive for overscrolls that happened from a [BallisticScrollActivity] or [DrivenScrollActivity].
+发生此次过滚动时 [ScrollPosition] 变化的速度。
 
+对于由触摸驱动的过滚动，该值通常为 0.0；对于由 [BallisticScrollActivity] 或 [DrivenScrollActivity] 引发的过滚动，该值为正。

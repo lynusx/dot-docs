@@ -3,17 +3,17 @@ title: Icon
 slug: Icon-class
 ---
 
-A graphical icon widget drawn with a glyph from a font described in an [IconData] such as material's predefined [IconData]s in [Icons].
+一个图形化图标组件，使用由 [IconData] 描述的字体中的字形来绘制，例如 Material 中在 [Icons] 里预定义的那些 [IconData]。
 
-Icons are not interactive. For an interactive icon, consider material's [IconButton].
+图标本身不可交互。若需要可交互的图标，可考虑使用 Material 的 [IconButton]。
 
-There must be an ambient [Directionality] widget when using [Icon]. Typically this is introduced automatically by the [WidgetsApp] or [MaterialApp].
+使用 [Icon] 时，环境中必须存在一个 [Directionality] 组件。通常这会由 [WidgetsApp] 或 [MaterialApp] 自动引入。
 
-This widget assumes that the rendered icon is squared. Non-squared icons may render incorrectly.
+该组件假定渲染出的图标是正方形的。非正方形的图标可能渲染不正确。
 
 {@tool snippet}
 
-This example shows how to create a [Row] of [Icon]s in different colors and sizes. The first [Icon] uses a [semanticLabel] to announce in accessibility modes like TalkBack and VoiceOver.
+此示例展示了如何创建一个包含不同颜色和尺寸 [Icon] 的 [Row]。第一个 [Icon] 使用了 [semanticLabel]，以便在 TalkBack、VoiceOver 等无障碍模式下播报。
 
 ![The following code snippet would generate a row of icons consisting of a pink heart, a green musical note, and a blue umbrella, each progressively bigger than the last.](https://flutter.github.io/assets-for-api-docs/assets/widgets/icon.png)
 
@@ -40,14 +40,15 @@ const Row(
   ],
 )
 ```
+
 {@end-tool}
 
 See also:
 
-- [IconButton], for interactive icons.
-- [Icons], for the list of available Material Icons for use with this class.
-- [IconTheme], which provides ambient configuration for icons.
-- [ImageIcon], for showing icons from [AssetImage]s or other [ImageProvider]s.
+- [IconButton]，用于创建可交互的图标。
+- [Icons]，列出了可与此类配合使用的 Material 图标。
+- [IconTheme]，为图标提供环境配置。
+- [ImageIcon]，用于显示来自 [AssetImage] 或其他 [ImageProvider] 的图标。
 
 ## 构造函数
 
@@ -72,31 +73,34 @@ const Icon(
 })
 ```
 
-Creates an icon.
+创建一个图标。
 
 ## 实例属性
 
 ### applyTextScaling
-Whether to scale the size of this widget using the ambient [MediaQuery]'s [TextScaler].
 
-This is specially useful when you have an icon associated with a text, as scaling the text without scaling the icon would result in a confusing interface.
+是否使用环境中 [MediaQuery] 的 [TextScaler] 来缩放该组件的尺寸。
 
-Defaults to the nearest [IconTheme]'s [IconThemeData.applyTextScaling].
+当图标与某段文本相关联时，这一点尤其有用，因为如果只缩放文本而不缩放图标，会导致界面显得不协调。
+
+默认值取自最近的 [IconTheme] 的 [IconThemeData.applyTextScaling]。
 
 ### blendMode
-The [BlendMode] to apply to the foreground of the icon.
 
-Defaults to [BlendMode.srcOver]
+应用于图标前景的 [BlendMode]。
+
+默认值为 [BlendMode.srcOver]
 
 ### color
-The color to use when drawing the icon.
 
-Defaults to the nearest [IconTheme]'s [IconThemeData.color].
+绘制图标时使用的颜色。
 
-The color (whether specified explicitly here or obtained from the [IconTheme]) will be further adjusted by the nearest [IconTheme]'s [IconThemeData.opacity].
+默认值取自最近的 [IconTheme] 的 [IconThemeData.color]。
+
+该颜色（无论是在此处显式指定，还是从 [IconTheme] 获取）还会进一步受到最近的 [IconTheme] 的 [IconThemeData.opacity] 的调整。
 
 {@tool snippet}
-Typically, a Material Design color will be used, as follows:
+通常会使用 Material Design 的颜色，如下所示：
 
 ```dart
 Icon(
@@ -104,106 +108,120 @@ Icon(
   color: Colors.blue.shade400,
 )
 ```
+
 {@end-tool}
 
 ### fill
-The fill for drawing the icon.
 
-Requires the underlying icon font to support the `FILL` [FontVariation] axis, otherwise has no effect. Variable font filenames often indicate the supported axes. Must be between 0.0 (unfilled) and 1.0 (filled), inclusive.
+绘制图标时使用的填充度。
 
-Can be used to convey a state transition for animation or interaction.
+要求底层图标字体支持 `FILL` [FontVariation] 轴，否则不会产生任何效果。可变字体的文件名通常会标明其支持的轴。取值必须在 0.0（未填充）到 1.0（已填充）之间（含边界值）。
 
-Defaults to nearest [IconTheme]'s [IconThemeData.fill].
+可用于传达动画或交互中的状态转换。
 
-See also:
-- [weight], for controlling stroke weight.
-- [grade], for controlling stroke weight in a more granular way.
-- [opticalSize], for controlling optical size.
+默认值取自最近的 [IconTheme] 的 [IconThemeData.fill]。
+
+另请参阅：
+
+- [weight]，用于控制笔画粗细。
+- [grade]，用于以更精细的方式控制笔画粗细。
+- [opticalSize]，用于控制光学尺寸。
 
 ### fontWeight
-The typeface thickness to use when painting the text (e.g., bold).
+
+绘制文本时使用的字重（例如粗体）。
 
 ### grade
-The grade (granular stroke weight) for drawing the icon.
 
-Requires the underlying icon font to support the `GRAD` [FontVariation] axis, otherwise has no effect. Variable font filenames often indicate the supported axes. Can be negative.
+绘制图标时使用的等级（精细笔画粗细）。
 
-Grade and [weight] both affect a symbol's stroke weight (thickness), but grade has a smaller impact on the size of the symbol.
+要求底层图标字体支持 `GRAD` [FontVariation] 轴，否则不会产生任何效果。可变字体的文件名通常会标明其支持的轴。可以为负值。
 
-Grade is also available in some text fonts. One can match grade levels between text and symbols for a harmonious visual effect. For example, if the text font has a -25 grade value, the symbols can match it with a suitable value, say -25.
+grade 和 [weight] 都会影响符号的笔画粗细，但 grade 对符号尺寸的影响更小。
 
-Defaults to nearest [IconTheme]'s [IconThemeData.grade].
+某些文本字体也支持 grade。可以在文本和符号之间匹配 grade 等级，以获得协调的视觉效果。例如，如果文本字体的 grade 值为 -25，符号也可以匹配一个合适的值，比如 -25。
 
-See also:
-- [fill], for controlling fill.
-- [weight], for controlling stroke weight in a less granular way.
-- [opticalSize], for controlling optical size.
+默认值取自最近的 [IconTheme] 的 [IconThemeData.grade]。
+
+另请参阅：
+
+- [fill]，用于控制填充度。
+- [weight]，用于以较不精细的方式控制笔画粗细。
+- [opticalSize]，用于控制光学尺寸。
 - https://fonts.google.com/knowledge/glossary/grade_axis
 
 ### icon
-The icon to display. The available icons are described in [Icons].
 
-The icon can be null, in which case the widget will render as an empty space of the specified [size].
+要显示的图标。可用的图标见 [Icons] 中的说明。
+
+该图标可以为 null，此时组件会渲染为指定 [size] 大小的空白区域。
 
 ### opticalSize
-The optical size for drawing the icon.
 
-Requires the underlying icon font to support the `opsz` [FontVariation] axis, otherwise has no effect. Variable font filenames often indicate the supported axes. Must be greater than 0.
+绘制图标时使用的光学尺寸。
 
-For an icon to look the same at different sizes, the stroke weight (thickness) must change as the icon size scales. Optical size offers a way to automatically adjust the stroke weight as icon size changes.
+要求底层图标字体支持 `opsz` [FontVariation] 轴，否则不会产生任何效果。可变字体的文件名通常会标明其支持的轴。取值必须大于 0。
 
-Defaults to nearest [IconTheme]'s [IconThemeData.opticalSize].
+要使图标在不同尺寸下看起来一致，笔画粗细必须随图标尺寸的缩放而变化。光学尺寸提供了一种在图标尺寸变化时自动调整笔画粗细的方式。
 
-See also:
-- [fill], for controlling fill.
-- [weight], for controlling stroke weight.
-- [grade], for controlling stroke weight in a more granular way.
+默认值取自最近的 [IconTheme] 的 [IconThemeData.opticalSize]。
+
+另请参阅：
+
+- [fill]，用于控制填充度。
+- [weight]，用于控制笔画粗细。
+- [grade]，用于以更精细的方式控制笔画粗细。
 - https://fonts.google.com/knowledge/glossary/optical_size_axis
 
 ### semanticLabel
-Semantic label for the icon.
 
-Announced by assistive technologies (e.g TalkBack/VoiceOver). This label does not show in the UI.
+图标的语义标签。
 
-- [SemanticsProperties.label], which is set to [semanticLabel] in the underlying	 [Semantics] widget.
+会被辅助技术（例如 TalkBack/VoiceOver）播报。该标签不会显示在界面上。
+
+- [SemanticsProperties.label]，在底层 [Semantics] 组件中被设为 [semanticLabel]。
 
 ### shadows
-A list of [Shadow]s that will be painted underneath the icon.
 
-Multiple shadows are supported to replicate lighting from multiple light sources.
+一组将被绘制在图标下方的 [Shadow]。
 
-Shadows must be in the same order for [Icon] to be considered as equivalent as order produces differing transparency.
+支持多重阴影，以模拟来自多个光源的光照效果。
 
-Defaults to the nearest [IconTheme]'s [IconThemeData.shadows].
+阴影的顺序必须一致，[Icon] 才会被视为等价，因为顺序会产生不同的透明度效果。
+
+默认值取自最近的 [IconTheme] 的 [IconThemeData.shadows]。
 
 ### size
-The size of the icon in logical pixels.
 
-Icons occupy a square with width and height equal to size.
+图标的尺寸，单位为逻辑像素。
 
-Defaults to the nearest [IconTheme]'s [IconThemeData.size].
+图标占据一个宽和高都等于 size 的正方形区域。
 
-If this [Icon] is being placed inside an [IconButton], then use [IconButton.iconSize] instead, so that the [IconButton] can make the splash area the appropriate size as well. The [IconButton] uses an [IconTheme] to pass down the size to the [Icon].
+默认值取自最近的 [IconTheme] 的 [IconThemeData.size]。
+
+如果此 [Icon] 被放置在某个 [IconButton] 内部，应改用 [IconButton.iconSize]，这样 [IconButton] 也能将水波纹区域设为相应的尺寸。[IconButton] 会通过 [IconTheme] 将尺寸向下传递给 [Icon]。
 
 ### textDirection
-The text direction to use for rendering the icon.
 
-If this is null, the ambient [Directionality] is used instead.
+渲染图标时使用的文本方向。
 
-Some icons follow the reading direction. For example, "back" buttons point left in left-to-right environments and right in right-to-left environments. Such icons have their [IconData.matchTextDirection] field set to true, and the [Icon] widget uses the [textDirection] to determine the orientation in which to draw the icon.
+如果为 null，则改用环境中的 [Directionality]。
 
-This property has no effect if the [icon]'s [IconData.matchTextDirection] field is false, but for consistency a text direction value must always be specified, either directly using this property or using [Directionality].
+有些图标会遵循阅读方向。例如，"返回"按钮在从左到右的环境中指向左侧，而在从右到左的环境中指向右侧。这类图标的 [IconData.matchTextDirection] 字段会被设为 true，[Icon] 组件会使用 [textDirection] 来确定绘制图标的方向。
+
+如果 [icon] 的 [IconData.matchTextDirection] 字段为 false，此属性不会产生任何效果，但为了保持一致性，必须始终指定一个文本方向值——无论是直接通过此属性指定，还是通过 [Directionality] 指定。
 
 ### weight
-The stroke weight for drawing the icon.
 
-Requires the underlying icon font to support the `wght` [FontVariation] axis, otherwise has no effect. Variable font filenames often indicate the supported axes. Must be greater than 0.
+绘制图标时使用的笔画粗细。
 
-Defaults to nearest [IconTheme]'s [IconThemeData.weight].
+要求底层图标字体支持 `wght` [FontVariation] 轴，否则不会产生任何效果。可变字体的文件名通常会标明其支持的轴。取值必须大于 0。
 
-See also:
-- [fill], for controlling fill.
-- [grade], for controlling stroke weight in a more granular way.
-- [opticalSize], for controlling optical size.
+默认值取自最近的 [IconTheme] 的 [IconThemeData.weight]。
+
+另请参阅：
+
+- [fill]，用于控制填充度。
+- [grade]，用于以更精细的方式控制笔画粗细。
+- [opticalSize]，用于控制光学尺寸。
 - https://fonts.google.com/knowledge/glossary/weight_axis
-

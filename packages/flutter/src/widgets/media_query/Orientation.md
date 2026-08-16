@@ -3,13 +3,14 @@ title: Orientation
 slug: Orientation-enum
 ---
 
-Whether in portrait or landscape.
+表示纵向（portrait）还是横向（landscape）。
 
 ## 枚举值
 
 ### portrait
-Taller than wide.
+
+高大于宽。
 
 ### landscape
-Wider than tall.
 
+宽大于高。

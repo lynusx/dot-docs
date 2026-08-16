@@ -7,5 +7,4 @@ slug: WidgetPropertyResolver-typedef
 typedef WidgetPropertyResolver<T> = T Function(Set<WidgetState> states)
 ```
 
-Signature for the function that returns a value of type `T` based on a given set of states.
-
+根据给定的状态集合返回 `T` 类型值的函数签名。

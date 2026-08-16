@@ -3,14 +3,14 @@ title: DismissMenuAction
 slug: DismissMenuAction-class
 ---
 
-An action that closes all the menus associated with the given [MenuController].
+一个用于关闭与给定 [MenuController] 关联的所有菜单的 action。
 
-See also:
+另请参阅：
 
-- [MenuAnchor], a material-themed widget that hosts a cascading submenu.
-- [MenuBar], a widget that defines a menu bar with cascading submenus.
-- [RawMenuAnchor], a widget that hosts a cascading submenu.
-- [MenuController], a controller used to manage menus created by a [RawMenuAnchor].
+- [MenuAnchor]：一个采用 Material 主题、承载级联子菜单的组件。
+- [MenuBar]：一个定义带级联子菜单的菜单栏的组件。
+- [RawMenuAnchor]：一个承载级联子菜单的组件。
+- [MenuController]：用于管理由 [RawMenuAnchor] 创建的菜单的控制器。
 
 ## 构造函数
 
@@ -20,10 +20,10 @@ See also:
 DismissMenuAction({required MenuController controller})
 ```
 
-Creates a [DismissMenuAction].
+创建一个 [DismissMenuAction]。
 
 ## 实例属性
 
 ### controller
-The [MenuController] that manages the menu which should be dismissed upon invocation.
 
+用于管理该 action 被调用时应关闭的菜单的 [MenuController]。

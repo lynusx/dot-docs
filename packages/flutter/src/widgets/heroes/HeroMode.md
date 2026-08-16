@@ -3,13 +3,13 @@ title: HeroMode
 slug: HeroMode-class
 ---
 
-Enables or disables [Hero]es in the widget subtree.
+在部件子树中启用或禁用 [Hero]。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=AaIASk2u1C0}
 
-When [enabled] is false, all [Hero] widgets in this subtree will not be involved in hero animations.
+当 [enabled] 为 false 时，该子树中所有的 [Hero] 组件都不会参与 hero 动画。
 
-When [enabled] is true (the default), [Hero] widgets may be involved in hero animations, as usual.
+当 [enabled] 为 true（默认值）时，[Hero] 组件可以照常参与 hero 动画。
 
 ## 构造函数
 
@@ -19,17 +19,18 @@ When [enabled] is true (the default), [Hero] widgets may be involved in hero ani
 const HeroMode({Key? key, required Widget child, bool enabled = true})
 ```
 
-Creates a widget that enables or disables [Hero]es.
+创建一个用于启用或禁用 [Hero] 的组件。
 
 ## 实例属性
 
 ### child
-The subtree to place inside the [HeroMode].
+
+要放置在 [HeroMode] 内部的子树。
 
 ### enabled
-Whether or not [Hero]es are enabled in this subtree.
 
-If this property is false, the [Hero]es in this subtree will not animate on route changes. Otherwise, they will animate as usual.
+该子树中是否启用了 [Hero]。
 
-Defaults to true.
+如果此属性为 false，该子树中的 [Hero] 在路由切换时不会产生动画。否则，它们会照常产生动画。
 
+默认值为 true。

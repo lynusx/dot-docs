@@ -3,280 +3,312 @@ title: WidgetInspectorServiceExtensions
 slug: WidgetInspectorServiceExtensions-enum
 ---
 
-Service extension constants for the Widget Inspector.
+Widget Inspector 的 service extension 常量。
 
-These constants will be used when registering service extensions in the framework, and they will also be used by tools and services that call these service extensions.
+这些常量会在框架中注册 service extension 时使用，也会被调用这些 service extension 的工具和服务使用。
 
-The String value for each of these extension names should be accessed by calling the `.name` property on the enum value.
+这些扩展名各自对应的字符串值，应通过在枚举值上调用 `.name` 属性来获取。
 
 ## 枚举值
 
 ### structuredErrors
-Name of service extension that, when called, will determine whether [FlutterError] messages will be presented using a structured format.
 
-See also:
+一个 service extension 的名称，调用后会决定 [FlutterError] 消息是否以结构化格式呈现。
 
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### show
-Name of service extension that, when called, will change the value of [WidgetsBinding.debugShowWidgetInspectorOverride], which controls whether the on-device widget inspector is visible.
 
-See also:
-- [WidgetsBinding.debugShowWidgetInspectorOverride], which is the flag that this service extension exposes.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+一个 service extension 的名称，调用后会改变 [WidgetsBinding.debugShowWidgetInspectorOverride] 的值，用于控制设备端 widget inspector 是否可见。
+
+另请参阅：
+
+- [WidgetsBinding.debugShowWidgetInspectorOverride]，即该 service extension 所暴露的标志位。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### trackRebuildDirtyWidgets
-Name of service extension that, when called, determines whether a callback is invoked for every dirty [Widget] built each frame.
 
-See also:
+一个 service extension 的名称，调用后会决定是否为每一帧中被构建的脏 [Widget] 调用一个回调。
 
-- [debugOnRebuildDirtyWidget], which is the nullable callback that is called for every dirty widget built per frame
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugOnRebuildDirtyWidget]，即每帧构建的每个脏组件所调用的可空回调。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### widgetLocationIdMap
-Name of service extension that, when called, returns the mapping of widget locations to ids.
 
-This service extension is only supported if [WidgetInspectorService._widgetCreationTracked] is true.
+一个 service extension 的名称，调用后会返回组件位置到 id 的映射关系。
 
-See also:
+只有当 [WidgetInspectorService._widgetCreationTracked] 为 true 时，才支持该 service extension。
 
-- [trackRebuildDirtyWidgets], which toggles dispatching events that use these ids to efficiently indicate the locations of widgets.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [trackRebuildDirtyWidgets]，用于切换是否分发使用这些 id 来高效指示组件位置的事件。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### trackRepaintWidgets
-Name of service extension that, when called, determines whether [WidgetInspectorService._trackRepaintWidgets], which determines whether a callback is invoked for every [RenderObject] painted each frame.
 
-See also:
+一个 service extension 的名称，调用后会决定 [WidgetInspectorService._trackRepaintWidgets] 的值，该值决定了是否为每一帧中被绘制的每个 [RenderObject] 调用一个回调。
 
-- [debugOnProfilePaint], which is the nullable callback that is called for every dirty widget built per frame
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugOnProfilePaint]，即每帧构建的每个脏组件所调用的可空回调。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### disposeAllGroups
-Name of service extension that, when called, will clear all [WidgetInspectorService] object references in all groups.
 
-See also:
+一个 service extension 的名称，调用后会清除所有分组中的全部 [WidgetInspectorService] 对象引用。
 
-- [WidgetInspectorService.disposeAllGroups], the method that this service extension calls.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.disposeAllGroups]，该 service extension 所调用的方法。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### disposeGroup
-Name of service extension that, when called, will clear all [WidgetInspectorService] object references in a group.
 
-See also:
+一个 service extension 的名称，调用后会清除某个分组中的全部 [WidgetInspectorService] 对象引用。
 
-- [WidgetInspectorService.disposeGroup], the method that this service extension calls.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.disposeGroup]，该 service extension 所调用的方法。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### isWidgetTreeReady
-Name of service extension that, when called, returns whether it is appropriate to display the Widget tree in the inspector, which is only true after the application has rendered its first frame.
 
-See also:
+一个 service extension 的名称，调用后会返回当前是否适合在 inspector 中显示组件树——只有在应用渲染出第一帧之后，该值才为 true。
 
-- [WidgetInspectorService.isWidgetTreeReady], the method that this service extension calls.
-- [WidgetsBinding.debugDidSendFirstFrameEvent], which stores the value of whether the first frame has been rendered.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.isWidgetTreeReady]，该 service extension 所调用的方法。
+- [WidgetsBinding.debugDidSendFirstFrameEvent]，用于存储第一帧是否已渲染的值。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### disposeId
-Name of service extension that, when called, will remove the object with the specified `id` from the specified object group.
 
-See also:
+一个 service extension 的名称，调用后会从指定的对象分组中移除具有指定 `id` 的对象。
 
-- [WidgetInspectorService.disposeId], the method that this service extension calls.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.disposeId]，该 service extension 所调用的方法。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### setPubRootDirectories
-Name of service extension that, when called, will set the list of directories that should be considered part of the local project for the Widget inspector summary tree.
 
-See also:
+一个 service extension 的名称，调用后会设置在 Widget inspector 概要树（summary tree）中应被视为本地项目一部分的目录列表。
 
-- [WidgetInspectorService.addPubRootDirectories], which should be used in place of this method to add directories.
-- [WidgetInspectorService.removePubRootDirectories], which should be used in place of this method to remove directories.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.addPubRootDirectories]，添加目录时应改用该方法代替此方法。
+- [WidgetInspectorService.removePubRootDirectories]，移除目录时应改用该方法代替此方法。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### addPubRootDirectories
-Name of service extension that, when called, will add a list of directories that should be considered part of the local project for the Widget inspector summary tree.
 
-See also:
+一个 service extension 的名称，调用后会添加一批应被视为 Widget inspector 概要树本地项目一部分的目录。
 
-- [WidgetInspectorService.addPubRootDirectories], the method that this service extension calls.
-- [WidgetInspectorService.removePubRootDirectories], which should be used to remove directories.
-- [WidgetInspectorService.pubRootDirectories], which should be used to return the active list of directories.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.addPubRootDirectories]，该 service extension 所调用的方法。
+- [WidgetInspectorService.removePubRootDirectories]，应使用该方法来移除目录。
+- [WidgetInspectorService.pubRootDirectories]，应使用该方法来返回当前生效的目录列表。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### removePubRootDirectories
-Name of service extension that, when called, will remove a list of directories that should no longer be considered part of the local project for the Widget inspector summary tree.
 
-See also:
+一个 service extension 的名称，调用后会移除一批不再应被视为 Widget inspector 概要树本地项目一部分的目录。
 
-- [WidgetInspectorService.removePubRootDirectories], the method that this service extension calls.
-- [WidgetInspectorService.addPubRootDirectories], which should be used to add directories.
-- [WidgetInspectorService.pubRootDirectories], which should be used to return the active list of directories.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.removePubRootDirectories]，该 service extension 所调用的方法。
+- [WidgetInspectorService.addPubRootDirectories]，应使用该方法来添加目录。
+- [WidgetInspectorService.pubRootDirectories]，应使用该方法来返回当前生效的目录列表。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getPubRootDirectories
-Name of service extension that, when called, will return the list of directories that are considered part of the local project for the Widget inspector summary tree.
 
-See also:
+一个 service extension 的名称，调用后会返回被视为 Widget inspector 概要树本地项目一部分的目录列表。
 
-- [WidgetInspectorService.pubRootDirectories], the method that this service extension calls.
-- [WidgetInspectorService.addPubRootDirectories], which should be used to add directories.
-- [WidgetInspectorService.removePubRootDirectories], which should be used to remove directories.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.pubRootDirectories]，该 service extension 所调用的方法。
+- [WidgetInspectorService.addPubRootDirectories]，应使用该方法来添加目录。
+- [WidgetInspectorService.removePubRootDirectories]，应使用该方法来移除目录。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### setSelectionById
-Name of service extension that, when called, will set the [WidgetInspector] selection to the object matching the specified id and will return whether the selection was changed.
 
-See also:
+一个 service extension 的名称，调用后会将 [WidgetInspector] 的选中对象设置为与指定 id 匹配的对象，并返回选中状态是否发生了变化。
 
-- [WidgetInspectorService.setSelectionById], the method that this service extension calls.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.setSelectionById]，该 service extension 所调用的方法。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getParentChain
-Name of service extension that, when called, will retrieve the chain of [DiagnosticsNode] instances form the root of the tree to the [Element] or [RenderObject] matching the specified id, passed as an argument.
 
-See also:
+一个 service extension 的名称，调用后会获取从树的根节点到与指定 id（作为参数传入）匹配的 [Element] 或 [RenderObject] 之间的 [DiagnosticsNode] 实例链。
 
-- [WidgetInspectorService.getParentChain], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getParentChain]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getProperties
-Name of service extension that, when called, will return the properties for the [DiagnosticsNode] object matching the specified id, passed as an argument.
 
-See also:
+一个 service extension 的名称，调用后会返回与指定 id（作为参数传入）匹配的 [DiagnosticsNode] 对象的属性。
 
-- [WidgetInspectorService.getProperties], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getProperties]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getChildren
-Name of service extension that, when called, will return the children for the [DiagnosticsNode] object matching the specified id, passed as an argument.
 
-See also:
+一个 service extension 的名称，调用后会返回与指定 id（作为参数传入）匹配的 [DiagnosticsNode] 对象的子项。
 
-- [WidgetInspectorService.getChildren], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getChildren]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getChildrenSummaryTree
-Name of service extension that, when called, will return the children created by user code for the [DiagnosticsNode] object matching the specified id, passed as an argument.
 
-See also:
+一个 service extension 的名称，调用后会返回与指定 id（作为参数传入）匹配的 [DiagnosticsNode] 对象中、由用户代码创建的子项。
 
-- [WidgetInspectorService.getChildrenSummaryTree], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getChildrenSummaryTree]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getChildrenDetailsSubtree
-Name of service extension that, when called, will return all children and their properties for the [DiagnosticsNode] object matching the specified id, passed as an argument.
 
-See also:
+一个 service extension 的名称，调用后会返回与指定 id（作为参数传入）匹配的 [DiagnosticsNode] 对象的所有子项及其属性。
 
-- [WidgetInspectorService.getChildrenDetailsSubtree], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getChildrenDetailsSubtree]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getRootWidget
-Name of service extension that, when called, will return the [DiagnosticsNode] data for the root [Element].
 
-See also:
+一个 service extension 的名称，调用后会返回根 [Element] 对应的 [DiagnosticsNode] 数据。
 
-- [WidgetInspectorService.getRootWidget], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getRootWidget]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getRootWidgetTree
-Name of service extension that, when called, will return the [DiagnosticsNode] data for the root [Element] of the widget tree.
 
-If the parameter `isSummaryTree` is true, the tree will only include [Element]s that were created by user code.
+一个 service extension 的名称，调用后会返回组件树中根 [Element] 对应的 [DiagnosticsNode] 数据。
 
-If the parameter `withPreviews` is true, text previews will be included for [Element]s with a corresponding [RenderObject] of type [RenderParagraph].
+如果参数 `isSummaryTree` 为 true，该树将只包含由用户代码创建的 [Element]。
 
-See also:
+如果参数 `withPreviews` 为 true，对于具有对应 [RenderParagraph] 类型 [RenderObject] 的 [Element]，将包含文本预览内容。
 
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getRootWidgetSummaryTree
-Name of service extension that, when called, will return the [DiagnosticsNode] data for the root [Element] of the summary tree, which only includes [Element]s that were created by user code.
 
-See also:
+一个 service extension 的名称，调用后会返回概要树（summary tree）中根 [Element] 对应的 [DiagnosticsNode] 数据，该概要树只包含由用户代码创建的 [Element]。
 
-- [WidgetInspectorService.getRootWidgetSummaryTree], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getRootWidgetSummaryTree]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getRootWidgetSummaryTreeWithPreviews
-Name of service extension that, when called, will return the [DiagnosticsNode] data for the root [Element] of the summary tree with text previews included.
 
-The summary tree only includes [Element]s that were created by user code. Text previews will only be available for [Element]s with a corresponding [RenderObject] of type [RenderParagraph].
+一个 service extension 的名称，调用后会返回概要树中根 [Element] 对应的 [DiagnosticsNode] 数据，并附带文本预览内容。
 
-See also:
+该概要树只包含由用户代码创建的 [Element]。文本预览内容仅对具有对应 [RenderParagraph] 类型 [RenderObject] 的 [Element] 可用。
 
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getDetailsSubtree
-Name of service extension that, when called, will return the details subtree, which includes properties, rooted at the [DiagnosticsNode] object matching the specified id and the having a size matching the specified subtree depth, both passed as arguments.
 
-See also:
+一个 service extension 的名称，调用后会返回详情子树（details subtree，包含各项属性），该子树以与指定 id 匹配的 [DiagnosticsNode] 对象为根，深度与指定的子树深度匹配，两者均作为参数传入。
 
-- [WidgetInspectorService.getDetailsSubtree], the method that this service extension calls.
-- [WidgetInspectorService.getDetailsSubtree], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getDetailsSubtree]，该 service extension 所调用的方法。
+- [WidgetInspectorService.getDetailsSubtree]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getSelectedWidget
-Name of service extension that, when called, will return the [DiagnosticsNode] data for the currently selected [Element].
 
-See also:
+一个 service extension 的名称，调用后会返回当前选中 [Element] 对应的 [DiagnosticsNode] 数据。
 
-- [WidgetInspectorService.getSelectedWidget], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getSelectedWidget]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getSelectedSummaryWidget
-Name of service extension that, when called, will return the [DiagnosticsNode] data for the currently selected [Element] in the summary tree, which only includes [Element]s created in user code.
 
-If the selected [Element] does not exist in the summary tree, the first ancestor in the summary tree for the currently selected [Element] will be returned.
+一个 service extension 的名称，调用后会返回概要树中当前选中 [Element] 对应的 [DiagnosticsNode] 数据，该概要树只包含在用户代码中创建的 [Element]。
 
-See also:
+如果当前选中的 [Element] 不存在于概要树中，将返回该 [Element] 在概要树中最近的祖先。
 
-- [WidgetInspectorService.getSelectedSummaryWidget], which returns a json encoded String representation of this data.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.getSelectedSummaryWidget]，它返回该数据以 json 编码的字符串表示形式。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### isWidgetCreationTracked
-Name of service extension that, when called, will return whether [Widget] creation locations are available.
 
-See also:
+一个 service extension 的名称，调用后会返回 [Widget] 创建位置信息是否可用。
 
-- [WidgetInspectorService.isWidgetCreationTracked], the method that this service extension calls.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.isWidgetCreationTracked]，该 service extension 所调用的方法。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### screenshot
-Name of service extension that, when called, will return a base64 encoded image of the [RenderObject] or [Element] matching the specified 'id`, passed as an argument, and sized at the specified 'width' and 'height' values, also passed as arguments.
 
-See also:
+一个 service extension 的名称，调用后会返回与指定 `id`（作为参数传入）匹配的 [RenderObject] 或 [Element] 的 base64 编码图像，图像尺寸为指定的 `width` 和 `height` 值（同样作为参数传入）。
 
-- [WidgetInspectorService.screenshot], the method that this service extension calls.
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.screenshot]，该 service extension 所调用的方法。
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### getLayoutExplorerNode
-Name of service extension that, when called, will return the [DiagnosticsNode] data for the currently selected [Element] and will include information about the [Element]'s layout properties.
 
-See also:
+一个 service extension 的名称，调用后会返回当前选中 [Element] 对应的 [DiagnosticsNode] 数据，并包含该 [Element] 布局属性的相关信息。
 
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### setFlexFit
-Name of service extension that, when called, will set the [FlexFit] value for the [FlexParentData] of the [RenderObject] matching the specified `id`, passed as an argument.
 
-See also:
+一个 service extension 的名称，调用后会为与指定 `id`（作为参数传入）匹配的 [RenderObject] 的 [FlexParentData] 设置 [FlexFit] 值。
 
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### setFlexFactor
-Name of service extension that, when called, will set the flex value for the [FlexParentData] of the [RenderObject] matching the specified `id`, passed as an argument.
 
-See also:
+一个 service extension 的名称，调用后会为与指定 `id`（作为参数传入）匹配的 [RenderObject] 的 [FlexParentData] 设置 flex 值。
 
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。
 
 ### setFlexProperties
-Name of service extension that, when called, will set the [MainAxisAlignment] and [CrossAxisAlignment] values for the [RenderFlex] matching the specified `id`, passed as an argument.
 
-The [MainAxisAlignment] and [CrossAxisAlignment] values will be passed as arguments `mainAxisAlignment` and `crossAxisAlignment`, respectively.
+一个 service extension 的名称，调用后会为与指定 `id`（作为参数传入）匹配的 [RenderFlex] 设置 [MainAxisAlignment] 和 [CrossAxisAlignment] 值。
 
-See also:
+[MainAxisAlignment] 和 [CrossAxisAlignment] 的值将分别通过参数 `mainAxisAlignment` 和 `crossAxisAlignment` 传入。
 
-- [WidgetInspectorService.initServiceExtensions], where the service extension is registered.
+另请参阅：
 
+- [WidgetInspectorService.initServiceExtensions]，该 service extension 就是在此处注册的。

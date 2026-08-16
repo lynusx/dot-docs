@@ -8,9 +8,8 @@ typedef AutocompleteOptionToString<T extends Object> =
     String Function(T option)
 ```
 
-The type of the [RawAutocomplete] callback that converts an option value to a string which can be displayed in the widget's options menu.
+[RawAutocomplete] 回调的类型，将选项值转换为可在该组件的选项菜单中显示的字符串。
 
-See also:
+另请参阅：
 
-- [RawAutocomplete.displayStringForOption], which is of this type.
-
+- [RawAutocomplete.displayStringForOption]，属于此类型。

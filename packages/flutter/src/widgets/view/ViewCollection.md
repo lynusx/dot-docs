@@ -3,15 +3,15 @@ title: ViewCollection
 slug: ViewCollection-class
 ---
 
-A collection of sibling [View]s.
+一组兄弟 [View] 的集合。
 
-This widget can only be used in places were a [View] widget is allowed, i.e. in a non-rendering zone of the widget tree. In practical terms, it can be used at the root of the widget tree outside of any [View] widget, as a child to a another [ViewCollection], or in the [ViewAnchor.view] slot of a [ViewAnchor] widget. It is not required to be a direct child of those widgets; other non-[RenderObjectWidget]s may appear in between the two (such as an [InheritedWidget]).
+该组件只能用在允许使用 [View] 组件的位置，即组件树的非渲染区域。在实际使用中，它可以用在组件树的根部（不嵌套于任何 [View] 组件之内）、用作另一个 [ViewCollection] 的子组件，或用在 [ViewAnchor] 组件的 [ViewAnchor.view] 插槽中。它不要求必须是这些组件的直接子组件；两者之间可以出现其他非 [RenderObjectWidget]（例如 [InheritedWidget]）。
 
-Similarly, the [views] children of this widget must be [View]s, but they may be wrapped in additional non-[RenderObjectWidget]s (e.g. [InheritedWidget]s).
+同样地，该组件的 [views] 子组件必须是 [View]，但可以被包裹在额外的非 [RenderObjectWidget] 中（例如 [InheritedWidget]）。
 
-See also:
+另请参阅：
 
-- [WidgetsBinding] for an explanation of rendering and non-rendering zones.
+- [WidgetsBinding]：了解渲染区域和非渲染区域的说明。
 
 ## 构造函数
 
@@ -21,13 +21,13 @@ See also:
 const ViewCollection({Key? key, required List<Widget> views})
 ```
 
-Creates a [ViewCollection] widget.
+创建一个 [ViewCollection] 组件。
 
 ## 实例属性
 
 ### views
-no setter
-The [View] descendants of this widget.
 
-The [View]s may be wrapped in other non-[RenderObjectWidget]s (e.g. [InheritedWidget]s). However, no [RenderObjectWidget] is allowed to appear between the [ViewCollection] and the next [View] widget.
+无 setter
+该组件的 [View] 后代节点。
 
+这些 [View] 可以被包裹在其他非 [RenderObjectWidget] 中（例如 [InheritedWidget]）。但是，[ViewCollection] 与下一个 [View] 组件之间不允许出现任何 [RenderObjectWidget]。

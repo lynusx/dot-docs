@@ -3,33 +3,33 @@ title: RangeMaintainingScrollPhysics
 slug: RangeMaintainingScrollPhysics-class
 ---
 
-Scroll physics that attempt to keep the scroll position in range when the contents change dimensions suddenly.
+当内容尺寸突然变化时，试图将滚动位置保持在有效范围内的滚动物理效果。
 
-This attempts to maintain the amount of overscroll or underscroll already present, if the scroll position is already out of range _and_ the extents have decreased, meaning that some content was removed. The reason for this condition is that when new content is added, keeping the same overscroll would mean that instead of showing it to the user, all of it is being skipped by jumping right to the max extent.
+如果滚动位置已经超出范围，*并且*内容范围（extents）已经缩小（意味着有内容被移除），本类会尝试维持已有的越界滚动或欠滚动（underscroll）量。之所以有这个条件，是因为当新增内容时，若仍保持相同的越界滚动量，会导致这部分内容不是展示给用户，而是被直接跳过——因为会直接跳转到最大范围。
 
-If the scroll activity is animating the scroll position, sudden changes to the scroll dimensions are allowed to happen (so as to prevent animations from jumping back and forth between in-range and out-of-range values).
+如果滚动活动正在为滚动位置执行动画，则允许滚动尺寸发生突然变化（这样可以防止动画在"在范围内"和"超出范围"两种值之间来回跳动）。
 
-These physics should be combined with other scroll physics, e.g. [BouncingScrollPhysics] or [ClampingScrollPhysics], to obtain a complete description of typical scroll physics. See [applyTo].
+这套物理效果应当与其他滚动物理效果（例如 [BouncingScrollPhysics] 或 [ClampingScrollPhysics]）组合使用，才能得到典型滚动物理效果的完整描述。参见 [applyTo]。
 
-## Implementation details
+## 实现细节
 
-Specifically, these physics perform two adjustments.
+具体来说，这套物理效果会执行两项调整。
 
-The first is to maintain overscroll when the position is out of range.
+第一项是在位置超出范围时维持越界滚动。
 
-The second is to enforce the boundary when the position is in range.
+第二项是在位置处于范围内时强制执行边界。
 
-If the current velocity is non-zero, neither adjustment is made. The assumption is that there is an ongoing animation and therefore further changing the scroll position would disrupt the experience.
+如果当前速度非零，则不会执行任何调整。此时假定存在正在进行的动画，进一步改变滚动位置会破坏体验。
 
-If the extents haven't changed, then the overscroll adjustment is not made. The assumption is that if the position is overscrolled, it is intentional, otherwise the position could not have reached that position. (Consider [ClampingScrollPhysics] vs [BouncingScrollPhysics] for example.)
+如果内容范围没有变化，则不会执行越界滚动调整。此时假定，如果位置处于越界滚动状态，那必然是有意为之，否则位置不可能到达那里。（例如可以比较 [ClampingScrollPhysics] 与 [BouncingScrollPhysics]。）
 
-If the position itself changed since the last animation frame, then the overscroll is not maintained. The assumption is similar to the previous case: the position would not have been placed out of range unless it was intentional.
+如果自上一个动画帧以来位置本身发生了变化，则不会维持越界滚动。假定情况与前一种类似：除非是有意为之，否则位置不会被置于范围之外。
 
-In addition, if the position changed and the boundaries were and still are finite, then the boundary isn't enforced either, for the same reason. However, if any of the boundaries were or are now infinite, the boundary _is_ enforced, on the assumption that infinite boundaries indicate a lazy-loading scroll view, which cannot enforce boundaries while the full list has not loaded.
+此外，如果位置发生了变化，且边界之前和现在都是有限的，出于同样的原因，也不会强制执行边界。但是，如果任一边界之前或现在是无限的，则*会*强制执行边界，因为假定无限边界意味着这是一个惰性加载（lazy-loading）的滚动视图，在完整列表尚未加载完毕时无法强制执行边界。
 
-If the range was out of range, then the boundary is not enforced even if the range is not maintained. If the range is maintained, then the distance between the old position and the old boundary is applied to the new boundary to obtain the new position.
+如果范围原本就超出边界，那么即使范围没有被维持，也不会强制执行边界。如果范围被维持，则将旧位置与旧边界之间的距离应用到新边界上，从而得到新位置。
 
-If the range was in range, and the boundary is to be enforced, then the new position is obtained by deferring to the other physics, if any, and then clamped to the new range.
+如果范围原本在边界内，并且需要强制执行边界，则新位置的获取方式是：先委托给其他物理效果（如果有的话），然后再限制在新范围内。
 
 ## 构造函数
 
@@ -39,5 +39,4 @@ If the range was in range, and the boundary is to be enforced, then the new posi
 const RangeMaintainingScrollPhysics({ScrollPhysics? parent})
 ```
 
-Creates scroll physics that maintain the scroll position in range.
-
+创建将滚动位置维持在有效范围内的滚动物理效果。

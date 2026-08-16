@@ -3,13 +3,14 @@ title: AndroidOverscrollIndicator
 slug: AndroidOverscrollIndicator-enum
 ---
 
-Types of overscroll indicators supported by [TargetPlatform.android].
+[TargetPlatform.android] 支持的过滚动（overscroll）指示器类型。
 
 ## 枚举值
 
 ### stretch
-Utilizes a [StretchingOverscrollIndicator], which transforms the contents of a [ScrollView] when overscrolled.
+
+使用 [StretchingOverscrollIndicator]，在过滚动时对 [ScrollView] 的内容进行拉伸变换。
 
 ### glow
-Utilizes a [GlowingOverscrollIndicator], painting a glowing semi circle on top of the [ScrollView] in response to overscrolling.
 
+使用 [GlowingOverscrollIndicator]，在过滚动时于 [ScrollView] 顶部绘制一个发光的半圆形。

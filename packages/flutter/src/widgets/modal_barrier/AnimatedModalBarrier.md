@@ -3,17 +3,17 @@ title: AnimatedModalBarrier
 slug: AnimatedModalBarrier-class
 ---
 
-A widget that prevents the user from interacting with widgets behind itself, and can be configured with an animated color value.
+一个阻止用户与其后方组件进行交互的组件，且可以配置带动画效果的颜色值。
 
-The modal barrier is the scrim that is rendered behind each route, which generally prevents the user from interacting with the route below the current route, and normally partially obscures such routes.
+模态屏障（modal barrier）是渲染在每个路由（route）后方的遮罩层（scrim），通常用于阻止用户与当前路由下方的路由进行交互，并且通常会部分遮暗这些路由。
 
-For example, when a dialog is on the screen, the page below the dialog is usually darkened by the modal barrier.
+例如，当屏幕上显示一个对话框时，对话框下方的页面通常会被模态屏障调暗。
 
-This widget is similar to [ModalBarrier] except that it takes an animated [color] instead of a single color.
+该组件与 [ModalBarrier] 类似，只是它使用带动画效果的 [color]，而不是单一颜色。
 
-See also:
+另请参阅：
 
-- [ModalRoute], which uses this widget.
+- [ModalRoute]，它使用了该组件。
 
 ## 构造函数
 
@@ -32,49 +32,55 @@ const AnimatedModalBarrier({
 })
 ```
 
-Creates a widget that blocks user interaction.
+创建一个阻止用户交互的组件。
 
 ## 实例属性
 
 ### barrierSemanticsDismissible
-Whether the modal barrier semantics are included in the semantics tree.
 
-See also:
+模态屏障的语义信息是否包含在语义树（semantics tree）中。
 
-- [ModalRoute.semanticsDismissible], which controls this property for the [ModalBarrier] built by [ModalRoute] pages.
+另请参阅：
+
+- [ModalRoute.semanticsDismissible]，它用于控制 [ModalRoute] 页面所构建的 [ModalBarrier] 的这一属性。
 
 ### clipDetailsNotifier
+
 {@macro flutter.widgets.ModalBarrier.clipDetailsNotifier}
 
 ### color
-no setter
-If non-null, fill the barrier with this color.
 
-See also:
+无 setter
+如果不为空，则用该颜色填充屏障。
 
-- [ModalRoute.barrierColor], which controls this property for the [AnimatedModalBarrier] built by [ModalRoute] pages.
+另请参阅：
+
+- [ModalRoute.barrierColor]，它用于控制 [ModalRoute] 页面所构建的 [AnimatedModalBarrier] 的这一属性。
 
 ### dismissible
-Whether touching the barrier will pop the current route off the [Navigator].
 
-See also:
+触摸屏障是否会将当前路由从 [Navigator] 中弹出。
 
-- [ModalRoute.barrierDismissible], which controls this property for the [AnimatedModalBarrier] built by [ModalRoute] pages.
+另请参阅：
+
+- [ModalRoute.barrierDismissible]，它用于控制 [ModalRoute] 页面所构建的 [AnimatedModalBarrier] 的这一属性。
 
 ### onDismiss
+
 {@macro flutter.widgets.ModalBarrier.onDismiss}
 
 ### semanticsLabel
-Semantics label used for the barrier if it is [dismissible].
 
-The semantics label is read out by accessibility tools (e.g. TalkBack on Android and VoiceOver on iOS) when the barrier is focused. See also:
+当屏障为 [dismissible] 时，用于该屏障的语义标签（semantics label）。
 
-- [ModalRoute.barrierLabel], which controls this property for the [ModalBarrier] built by [ModalRoute] pages.
+当屏障获得焦点时，该语义标签会被无障碍工具（例如 Android 上的 TalkBack 和 iOS 上的 VoiceOver）朗读出来。另请参阅：
+
+- [ModalRoute.barrierLabel]，它用于控制 [ModalRoute] 页面所构建的 [ModalBarrier] 的这一属性。
 
 ### semanticsOnTapHint
-This hint text instructs users what they are able to do when they tap on the [ModalBarrier]
 
-E.g. If the hint text is 'close bottom sheet", it will be announced as "Double tap to close bottom sheet".
+这段提示文字会告知用户，点击 [ModalBarrier] 后可以进行什么操作。
 
-If this value is null, the default onTapHint will be applied, resulting in the announcement of 'Double tap to activate'.
+例如，如果提示文字是“close bottom sheet”，则会被朗读为“Double tap to close bottom sheet”。
 
+如果该值为 null，将应用默认的 onTapHint，朗读结果为“Double tap to activate”。

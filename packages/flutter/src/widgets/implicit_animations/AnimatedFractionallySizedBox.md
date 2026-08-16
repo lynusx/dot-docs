@@ -3,22 +3,22 @@ title: AnimatedFractionallySizedBox
 slug: AnimatedFractionallySizedBox-class
 ---
 
-Animated version of [FractionallySizedBox] which automatically transitions the child's size over a given duration whenever the given [widthFactor] or [heightFactor] changes, as well as the position whenever the given [alignment] changes.
+[FractionallySizedBox] 的动画版本，只要给定的 [widthFactor] 或 [heightFactor] 发生变化，就会在给定的时长内自动过渡子组件的大小；只要给定的 [alignment] 发生变化，也会自动过渡子组件的位置。
 
-For the animation, you can choose a [curve] as well as a [duration] and the widget will automatically animate to the new target [widthFactor] or [heightFactor].
+对于动画效果，你可以选择一个 [curve] 以及一个 [duration]，组件会自动动画过渡到新的目标 [widthFactor] 或 [heightFactor]。
 
 {@tool dartpad}
-The following example transitions an [AnimatedFractionallySizedBox] between two states. It adjusts the [heightFactor], [widthFactor], and [alignment] properties when tapped, using a [curve] of [Curves.fastOutSlowIn]
+以下示例在两种状态之间过渡一个 [AnimatedFractionallySizedBox]。点按时会使用 [Curves.fastOutSlowIn] 作为 [curve]，调整 [heightFactor]、[widthFactor] 以及 [alignment] 属性。
 
 ** See code in examples/api/lib/widgets/implicit_animations/animated_fractionally_sized_box.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedAlign], which is an implicitly animated version of [Align].
-- [AnimatedContainer], which can transition more values at once.
-- [AnimatedSlide], which can animate the translation of child by a given offset relative to its size.
-- [AnimatedPositioned], which, as a child of a [Stack], automatically transitions its child's position over a given duration whenever the given position changes.
+- [AnimatedAlign]，是 [Align] 的隐式动画版本。
+- [AnimatedContainer]，可以一次过渡更多的值。
+- [AnimatedSlide]，可以按相对于子组件自身大小的给定偏移量动画过渡其位移。
+- [AnimatedPositioned]，作为 [Stack] 的子组件时，只要给定的位置发生变化，就会在给定的时长内自动过渡其子组件的位置。
 
 ## 构造函数
 
@@ -37,23 +37,26 @@ const AnimatedFractionallySizedBox({
 })
 ```
 
-Creates a widget that sizes its child to a fraction of the total available space that animates implicitly, and positions its child by an alignment that animates implicitly.
+创建一个以隐式方式将子组件的大小调整为总可用空间的一个比例、并以隐式方式通过对齐方式定位子组件的组件。
 
-If non-null, the [widthFactor] and [heightFactor] arguments must be non-negative.
+如果非空，[widthFactor] 和 [heightFactor] 参数必须是非负数。
 
 ## 实例属性
 
 ### alignment
+
 {@macro flutter.widgets.basic.fractionallySizedBox.alignment}
 
 ### child
-The widget below this widget in the tree.
+
+树中此组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### heightFactor
+
 {@macro flutter.widgets.basic.fractionallySizedBox.heightFactor}
 
 ### widthFactor
-{@macro flutter.widgets.basic.fractionallySizedBox.widthFactor}
 
+{@macro flutter.widgets.basic.fractionallySizedBox.widthFactor}

@@ -13,5 +13,4 @@ typedef MoveExitWidgetSelectionButtonBuilder =
     })
 ```
 
-Signature for the builder callback used by [WidgetInspector.moveExitWidgetSelectionButtonBuilder].
-
+[WidgetInspector.moveExitWidgetSelectionButtonBuilder] 所使用的构建器回调的签名。

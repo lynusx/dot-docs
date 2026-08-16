@@ -3,21 +3,21 @@ title: RawView
 slug: RawView-class
 ---
 
-The lower level workhorse widget for [View] that bootstraps a render tree for a view.
+[View] 的底层核心组件，用于为一个视图（view）引导（bootstrap）一棵渲染树。
 
-Typically, the [View] widget is used instead of a [RawView] widget to create a view, since, in addition to creating a view, it also adds some useful widgets, such as a [MediaQuery] and [FocusScope]. The [RawView] widget is only used directly if it is not desirable to have these additional widgets around the resulting widget tree. The [View] widget uses the [RawView] widget internally to manage its [FlutterView].
+通常应使用 [View] 组件而非 [RawView] 组件来创建视图，因为除了创建视图本身，[View] 还会添加一些有用的组件，比如 [MediaQuery] 和 [FocusScope]。只有在不希望生成的组件树中包含这些额外组件时，才会直接使用 [RawView] 组件。[View] 组件在内部使用 [RawView] 组件来管理其 [FlutterView]。
 
-This widget can be used at the root of the widget tree outside of any other [View] or [RawView] widget, as a child to a [ViewCollection], or in the [ViewAnchor.view] slot of a [ViewAnchor] widget. It is not required to be a direct child of those widgets; other non-[RenderObjectWidget]s may appear in between the two (such as an [InheritedWidget]).
+该组件可以用在组件树的根部（不嵌套于任何其他 [View] 或 [RawView] 组件之内）、用作 [ViewCollection] 的子组件，或用在 [ViewAnchor] 组件的 [ViewAnchor.view] 插槽中。它不要求必须是这些组件的直接子组件；两者之间可以出现其他非 [RenderObjectWidget]（例如 [InheritedWidget]）。
 
-Each [FlutterView] can be associated with at most one [View] or [RawView] widget in the widget tree. Two or more [View] or [RawView] widgets configured with the same [FlutterView] must never exist within the same widget tree at the same time. This limitation is enforced by a [GlobalObjectKey] that derives its identity from the [view] provided to this widget.
+组件树中，每个 [FlutterView] 最多只能关联一个 [View] 或 [RawView] 组件。配置了相同 [FlutterView] 的两个或多个 [View] 或 [RawView] 组件绝不能同时存在于同一棵组件树中。这一限制通过一个 [GlobalObjectKey] 来强制实施，该 key 的身份派生自传给此组件的 [view]。
 
-Since the [RawView] widget bootstraps its own independent render tree, neither it nor any of its descendants will insert a [RenderObject] into an existing render tree. Therefore, the [RawView] widget can only be used in those parts of the widget tree where it is not required to participate in the construction of the surrounding render tree. In other words, the widget may only be used in a non-rendering zone of the widget tree (see [WidgetsBinding] for a definition of rendering and non-rendering zones).
+由于 [RawView] 组件会引导出自己独立的渲染树，因此它本身及其所有后代都不会向现有渲染树中插入 [RenderObject]。因此，[RawView] 组件只能用在组件树中那些不需要参与构建周围渲染树的部分。换句话说，该组件只能用在组件树的非渲染区域（关于渲染区域和非渲染区域的定义，参见 [WidgetsBinding]）。
 
-To find the [FlutterView] associated with a [BuildContext], use [View.of] or [View.maybeOf], even if the view was created using [RawView] instead of [View].
+要查找与某个 [BuildContext] 关联的 [FlutterView]，请使用 [View.of] 或 [View.maybeOf]，即使该视图是用 [RawView] 而非 [View] 创建的也是如此。
 
-See also:
+另请参阅：
 
-- [View] for a higher level interface that also sets up a [MediaQuery] and [FocusScope] for the view's widget tree.
+- [View]：一个更高层级的接口，同时还会为视图的组件树设置 [MediaQuery] 和 [FocusScope]。
 
 ## 构造函数
 
@@ -43,15 +43,16 @@ RawView({
 })
 ```
 
-Creates a [RawView] widget.
+创建一个 [RawView] 组件。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree, which will be drawn into the [view].
+
+组件树中位于该组件下方的组件，将被绘制到 [view] 中。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### view
-The [FlutterView] into which [child] is drawn.
 
+[child] 被绘制到的目标 [FlutterView]。

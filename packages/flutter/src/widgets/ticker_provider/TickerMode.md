@@ -3,9 +3,9 @@ title: TickerMode
 slug: TickerMode-class
 ---
 
-Enables or disables tickers (and thus animation controllers) in the widget subtree.
+在组件子树中启用或禁用 ticker（进而影响动画控制器）。
 
-This only works if [AnimationController] objects are created using widget-aware ticker providers. For example, using a [TickerProviderStateMixin] or a [SingleTickerProviderStateMixin].
+这只在 [AnimationController] 对象是通过具备组件感知能力的 ticker 提供者创建时才有效，例如使用 [TickerProviderStateMixin] 或 [SingleTickerProviderStateMixin]。
 
 ## 构造函数
 
@@ -20,7 +20,7 @@ const TickerMode({
 })
 ```
 
-Creates a widget that enables or disables tickers and optionally forces frames.
+创建一个用于启用或禁用 ticker，并可选择强制生成帧的组件。
 
 ## 静态方法
 
@@ -30,15 +30,15 @@ Creates a widget that enables or disables tickers and optionally forces frames.
 ValueListenable<bool> getNotifier(BuildContext context)
 ```
 
-Obtains a [ValueListenable] from the [TickerMode] surrounding the `context`, which indicates whether tickers are enabled in the given subtree.
+从 `context` 周围的 [TickerMode] 获取一个 [ValueListenable]，该对象指示给定子树中的 ticker 是否已启用。
 
-When that [TickerMode] enables or disables tickers, the listenable notifies its listeners.
+当该 [TickerMode] 启用或禁用 ticker 时，此可监听对象会通知它的监听者。
 
-While the [ValueListenable] is stable for the lifetime of the surrounding [TickerMode], calling this method does not establish a dependency between the `context` and the [TickerMode] and the widget owning the `context` does not rebuild when the ticker mode changes from true to false or vice versa. This is preferable when the ticker mode does not impact what is currently rendered on screen, e.g. because it is only used to mute/unmute a [Ticker]. Since no dependency is established, the widget owning the `context` is also not informed when it is moved to a new location in the tree where it may have a different [TickerMode] ancestor. When this happens, the widget must manually unsubscribe from the old listenable, obtain a new one from the new ancestor [TickerMode] by calling this method again, and re-subscribe to it. [StatefulWidget]s can, for example, do this in [State.activate], which is called after the widget has been moved to a new location.
+虽然这个 [ValueListenable] 在周围 [TickerMode] 的生命周期内是稳定的，但调用此方法并不会在 `context` 与 [TickerMode] 之间建立依赖关系，因此当 ticker mode 在 true 和 false 之间变化时，拥有该 `context` 的组件不会重建。当 ticker mode 不影响当前屏幕上渲染的内容时（例如它只是用来使某个 [Ticker] 静音或取消静音），这种方式更为合适。由于没有建立依赖关系，当拥有该 `context` 的组件被移动到树中的新位置、可能拥有不同的 [TickerMode] 祖先时，它也不会被通知。发生这种情况时，该组件必须手动取消订阅旧的可监听对象，通过再次调用此方法从新的祖先 [TickerMode] 获取一个新对象，并重新订阅它。例如，[StatefulWidget] 可以在 [State.activate] 中执行此操作，该方法会在组件被移动到新位置后调用。
 
-Alternatively, [of] can be used instead of this method to create a dependency between the provided `context` and the ancestor [TickerMode]. In this case, the widget automatically rebuilds when the ticker mode changes or when it is moved to a new [TickerMode] ancestor, which simplifies the management cost in the widget at the expense of some potential unnecessary rebuilds.
+另外，也可以使用 [of] 代替此方法，在提供的 `context` 与祖先 [TickerMode] 之间建立依赖关系。在这种情况下，当 ticker mode 发生变化或组件被移动到新的 [TickerMode] 祖先下时，组件会自动重建，这简化了组件中的管理成本，代价是可能产生一些不必要的重建。
 
-In the absence of a [TickerMode] widget, this function returns a [ValueListenable], whose [ValueListenable.value] is always true.
+如果不存在 [TickerMode] 组件，此函数会返回一个 [ValueListenable]，其 [ValueListenable.value] 始终为 true。
 
 ### getValuesNotifier
 
@@ -48,15 +48,15 @@ ValueListenable<TickerModeData> getValuesNotifier(
 )
 ```
 
-Obtains a [ValueListenable] from the [TickerMode] surrounding the `context`, which indicates whether tickers are enabled in the given subtree.
+从 `context` 周围的 [TickerMode] 获取一个 [ValueListenable]，该对象指示给定子树中的 ticker 是否已启用。
 
-When that [TickerMode] enabled or disabled tickers, the listenable notifies its listeners.
+当该 [TickerMode] 启用或禁用 ticker 时，此可监听对象会通知它的监听者。
 
-While the [ValueListenable] is stable for the lifetime of the surrounding [TickerMode], calling this method does not establish a dependency between the `context` and the [TickerMode] and the widget owning the `context` does not rebuild when the ticker mode data changes. This is preferable when the ticker mode does not impact what is currently rendered on screen, e.g. because it is only used to mute/unmute a [Ticker]. Since no dependency is established, the widget owning the `context` is also not informed when it is moved to a new location in the tree where it may have a different [TickerMode] ancestor. When this happens, the widget must manually unsubscribe from the old listenable, obtain a new one from the new ancestor [TickerMode] by calling this method again, and re-subscribe to it. [StatefulWidget]s can, for example, do this in [State.activate], which is called after the widget has been moved to a new location.
+虽然这个 [ValueListenable] 在周围 [TickerMode] 的生命周期内是稳定的，但调用此方法并不会在 `context` 与 [TickerMode] 之间建立依赖关系，因此当 ticker mode 数据发生变化时，拥有该 `context` 的组件不会重建。当 ticker mode 不影响当前屏幕上渲染的内容时（例如它只是用来使某个 [Ticker] 静音或取消静音），这种方式更为合适。由于没有建立依赖关系，当拥有该 `context` 的组件被移动到树中的新位置、可能拥有不同的 [TickerMode] 祖先时，它也不会被通知。发生这种情况时，该组件必须手动取消订阅旧的可监听对象，通过再次调用此方法从新的祖先 [TickerMode] 获取一个新对象，并重新订阅它。例如，[StatefulWidget] 可以在 [State.activate] 中执行此操作，该方法会在组件被移动到新位置后调用。
 
-Alternatively, [of] can be used instead of this method to create a dependency between the provided `context` and the ancestor [TickerMode]. In this case, the widget automatically rebuilds when the ticker mode changes or when it is moved to a new [TickerMode] ancestor, which simplifies the management cost in the widget at the expensive of some potential unnecessary rebuilds.
+另外，也可以使用 [of] 代替此方法，在提供的 `context` 与祖先 [TickerMode] 之间建立依赖关系。在这种情况下，当 ticker mode 发生变化或组件被移动到新的 [TickerMode] 祖先下时，组件会自动重建，这简化了组件中的管理成本，代价是可能产生一些不必要的重建。
 
-In the absence of a [TickerMode] widget, this function returns a [ValueListenable], whose [ValueListenable.value] is [TickerModeData.fallback].
+如果不存在 [TickerMode] 组件，此函数会返回一个 [ValueListenable]，其 [ValueListenable.value] 为 [TickerModeData.fallback]。
 
 ### merge
 
@@ -69,9 +69,9 @@ Widget merge({
 })
 ```
 
-Creates a [TickerMode] that overrides the ambient ticker mode values.
+创建一个覆盖环境 ticker mode 值的 [TickerMode]。
 
-The given `enabled` and `forceFrames` override the ambient values when not null; otherwise the ambient values are preserved.
+给定的 `enabled` 和 `forceFrames` 在非 null 时会覆盖环境值；否则保留环境值。
 
 ### of
 
@@ -79,13 +79,13 @@ The given `enabled` and `forceFrames` override the ambient values when not null;
 bool of(BuildContext context)
 ```
 
-Whether tickers in the given subtree should be enabled or disabled.
+给定子树中的 ticker 应当启用还是禁用。
 
-This is used automatically by [TickerProviderStateMixin] and [SingleTickerProviderStateMixin] to decide if their tickers should be enabled or disabled.
+[TickerProviderStateMixin] 和 [SingleTickerProviderStateMixin] 会自动使用此方法来决定它们的 ticker 应当启用还是禁用。
 
-In the absence of a [TickerMode] widget, this function defaults to true.
+如果不存在 [TickerMode] 组件，此函数默认返回 true。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 // ignore: deprecated_member_use
@@ -98,13 +98,13 @@ bool tickingEnabled = TickerMode.of(context);
 TickerModeData valuesOf(BuildContext context)
 ```
 
-Returns the requested ticker mode values for this subtree and establishes a dependency on the ancestor [TickerMode], if any.
+返回该子树所请求的 ticker mode 值，并（如果存在祖先 [TickerMode]）与其建立依赖关系。
 
-This is used automatically by [TickerProviderStateMixin] and [SingleTickerProviderStateMixin] to decide if their tickers should be enabled or disabled.
+[TickerProviderStateMixin] 和 [SingleTickerProviderStateMixin] 会自动使用此方法来决定它们的 ticker 应当启用还是禁用。
 
-In the absence of a [TickerMode] widget, this defaults to enabled tickers that don't force frames.
+如果不存在 [TickerMode] 组件，此值默认为启用 ticker 且不强制生成帧。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 bool tickingEnabled = TickerMode.valuesOf(context).enabled;
@@ -113,21 +113,23 @@ bool tickingEnabled = TickerMode.valuesOf(context).enabled;
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+树中位于该组件之下的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### enabled
-The requested ticker mode for this subtree.
 
-The effective ticker mode of this subtree may differ from this value if there is an ancestor [TickerMode] with this field set to false.
+该子树所请求的 ticker mode。
 
-If true and all ancestor [TickerMode]s are also enabled, then tickers in this subtree will tick.
+如果存在某个祖先 [TickerMode] 将此字段设为 false，则该子树实际生效的 ticker mode 可能与此值不同。
 
-If false, then tickers in this subtree will not tick regardless of any ancestor [TickerMode]s. Animations driven by such tickers are not paused, they just don't call their callbacks. Time still elapses.
+如果为 true，且所有祖先 [TickerMode] 也都启用，则该子树中的 ticker 会计时。
+
+如果为 false，则无论任何祖先 [TickerMode] 如何设置，该子树中的 ticker 都不会计时。由此类 ticker 驱动的动画不会被暂停，它们只是不再调用各自的回调；时间仍会继续流逝。
 
 ### forceFrames
-If true, tickers in this subtree will force frames even if frames would normally not be scheduled (e.g. even if the device's screen is turned off).
 
-Use sparingly as this will cause significantly higher battery usage when the device should be idle.
+如果为 true，即使通常不会安排生成帧（例如设备屏幕已关闭），该子树中的 ticker 也会强制生成帧。
 
+应谨慎使用此选项，因为它会在设备本应处于空闲状态时显著增加电量消耗。

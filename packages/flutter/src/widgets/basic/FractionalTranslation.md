@@ -3,17 +3,17 @@ title: FractionalTranslation
 slug: FractionalTranslation-class
 ---
 
-Applies a translation transformation before painting its child.
+在绘制其子组件之前应用一个平移变换。
 
-The translation is expressed as a [Offset] scaled to the child's size. For example, an [Offset] with a `dx` of 0.25 will result in a horizontal translation of one quarter the width of the child.
+该平移量以一个相对于子组件大小缩放的 [Offset] 表示。例如，`dx` 为 0.25 的 [Offset] 会产生一个相当于子组件宽度四分之一的水平平移。
 
-Hit tests will only be detected inside the bounds of the [FractionalTranslation], even if the contents are offset such that they overflow.
+即使内容因偏移而溢出，命中测试也只会在 [FractionalTranslation] 的边界内被检测到。
 
-See also:
+另请参阅：
 
-- [Transform], which applies an arbitrary transform to its child widget at paint time.
-- [Transform.translate], which applies an absolute offset translation transformation instead of an offset scaled to the child.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Transform]，它会在绘制时为其子组件应用任意的变换。
+- [Transform.translate]，它应用的是绝对偏移量的平移变换，而不是相对于子组件缩放的偏移量。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -28,15 +28,16 @@ const FractionalTranslation({
 })
 ```
 
-Creates a widget that translates its child's painting.
+创建一个平移其子组件绘制内容的组件。
 
 ## 实例属性
 
 ### transformHitTests
-Whether to apply the translation when performing hit tests.
+
+执行命中测试时是否应用该平移。
 
 ### translation
-The translation to apply to the child, scaled to the child's size.
 
-For example, an [Offset] with a `dx` of 0.25 will result in a horizontal translation of one quarter the width of the child.
+应用于子组件的平移量，以相对于子组件大小缩放的方式表示。
 
+例如，`dx` 为 0.25 的 [Offset] 会产生一个相当于子组件宽度四分之一的水平平移。

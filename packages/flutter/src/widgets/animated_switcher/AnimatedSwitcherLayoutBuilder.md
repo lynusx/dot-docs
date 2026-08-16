@@ -8,9 +8,8 @@ typedef AnimatedSwitcherLayoutBuilder =
     Widget Function(Widget? currentChild, List<Widget> previousChildren)
 ```
 
-Signature for builders used to generate custom layouts for [AnimatedSwitcher].
+用于为 [AnimatedSwitcher] 生成自定义布局的构建器签名。
 
-The builder should return a widget which contains the given children, laid out as desired. It must not return null. The builder should be able to handle an empty list of `previousChildren`, or a null `currentChild`.
+该构建器应返回一个包含给定子组件、并按需布局的组件。它不能返回 null。该构建器应能处理 `previousChildren` 为空列表、或 `currentChild` 为 null 的情况。
 
-The `previousChildren` list is an unmodifiable list, sorted with the oldest at the beginning and the newest at the end. It does not include the `currentChild`.
-
+`previousChildren` 列表是一个不可修改的列表，按从最旧到最新排序，不包含 `currentChild`。

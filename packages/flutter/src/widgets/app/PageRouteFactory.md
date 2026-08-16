@@ -8,7 +8,6 @@ typedef PageRouteFactory =
     PageRoute<T> Function<T>(RouteSettings settings, WidgetBuilder builder)
 ```
 
-The signature of [WidgetsApp.pageRouteBuilder].
+[WidgetsApp.pageRouteBuilder] 的函数签名。
 
-Creates a [PageRoute] using the given [RouteSettings] and [WidgetBuilder].
-
+使用给定的 [RouteSettings] 和 [WidgetBuilder] 创建一个 [PageRoute]。

@@ -7,7 +7,6 @@ slug: DragTargetLeave-typedef
 typedef DragTargetLeave<T> = void Function(T? data)
 ```
 
-Signature for when a [Draggable] leaves a [DragTarget].
+[Draggable] 离开 [DragTarget] 时触发的回调签名。
 
-Used by [DragTarget.onLeave].
-
+由 [DragTarget.onLeave] 使用。

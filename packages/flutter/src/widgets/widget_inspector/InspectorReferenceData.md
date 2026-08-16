@@ -3,9 +3,9 @@ title: InspectorReferenceData
 slug: InspectorReferenceData-class
 ---
 
-Structure to help reference count Dart objects referenced by a GUI tool using [WidgetInspectorService].
+用于帮助对使用 [WidgetInspectorService] 的 GUI 工具所引用的 Dart 对象进行引用计数的结构。
 
-Does not hold the object from garbage collection.
+不会阻止该对象被垃圾回收。
 
 ## 构造函数
 
@@ -15,17 +15,19 @@ Does not hold the object from garbage collection.
 InspectorReferenceData(Object object, String id)
 ```
 
-Creates an instance of [InspectorReferenceData].
+创建一个 [InspectorReferenceData] 实例。
 
 ## 实例属性
 
 ### count
-The number of times the object has been referenced.
+
+该对象被引用的次数。
 
 ### id
-The id of the object in the widget inspector records.
+
+该对象在组件检查器记录中的 id。
 
 ### value
-no setter
-The value.
 
+无 setter
+该值。

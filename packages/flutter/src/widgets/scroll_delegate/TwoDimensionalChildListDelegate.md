@@ -3,21 +3,21 @@ title: TwoDimensionalChildListDelegate
 slug: TwoDimensionalChildListDelegate-class
 ---
 
-A delegate that supplies children for a [TwoDimensionalViewport] using an explicit two dimensional array.
+一个使用显式二维数组为 [TwoDimensionalViewport] 提供子组件的委托。
 
-In general, building all the widgets in advance is not efficient. It is better to create a delegate that builds them on demand using [TwoDimensionalChildBuilderDelegate] or by subclassing [TwoDimensionalChildDelegate] directly.
+一般来说，提前构建所有组件并不高效。更好的做法是使用 [TwoDimensionalChildBuilderDelegate]，或直接继承 [TwoDimensionalChildDelegate]，创建一个按需构建子组件的委托。
 
-This class is provided for the cases where either the list of children is known well in advance (ideally the children are themselves compile-time constants, for example), and therefore will not be built each time the delegate itself is created, or the array is small, such that it's likely always visible (and thus there is nothing to be gained by building it on demand).
+在以下场景中可以使用此类：子组件列表已提前明确知晓（理想情况下，这些子组件本身就是编译期常量），因此不会在每次创建委托本身时都重新构建；或者该数组很小，几乎始终可见（因此按需构建也没有额外收益）。
 
-The widgets in the given [children] list are automatically wrapped in [RepaintBoundary] widgets if [addRepaintBoundaries] is true (also the default).
+如果 [addRepaintBoundaries] 为 true（同样是默认值），给定 [children] 列表中的组件会自动被包裹在 [RepaintBoundary] 组件中。
 
-The [children] are accessed for each [ChildVicinity.yIndex] and [ChildVicinity.xIndex] of the [TwoDimensionalViewport] as `children[vicinity.yIndex][vicinity.xIndex]`.
+对于 [TwoDimensionalViewport] 的每个 [ChildVicinity.yIndex] 和 [ChildVicinity.xIndex]，[children] 都通过 `children[vicinity.yIndex][vicinity.xIndex]` 的方式访问。
 
-See also:
+另请参阅：
 
-- [TwoDimensionalChildBuilderDelegate], which is a delegate that uses a builder callback to construct the children.
-- [SliverChildBuilderDelegate], which is a delegate that uses a builder callback to construct the children in one dimension instead of two.
-- [SliverChildListDelegate], which is a delegate that has an explicit list of children in one dimension instead of two.
+- [TwoDimensionalChildBuilderDelegate]，使用构建器回调来构造子组件的委托。
+- [SliverChildBuilderDelegate]，使用构建器回调在一维（而非二维）上构造子组件的委托。
+- [SliverChildListDelegate]，持有一维（而非二维）显式子组件列表的委托。
 
 ## 构造函数
 
@@ -31,22 +31,24 @@ TwoDimensionalChildListDelegate({
 })
 ```
 
-Creates a delegate that supplies children for a [TwoDimensionalScrollView].
+创建一个为 [TwoDimensionalScrollView] 提供子组件的委托。
 
-The [children] and [addRepaintBoundaries] must not be null.
+[children] 和 [addRepaintBoundaries] 不能为 null。
 
 ## 实例属性
 
 ### addAutomaticKeepAlives
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addAutomaticKeepAlives}
 
 ### addRepaintBoundaries
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addRepaintBoundaries}
 
 ### children
-The widgets to display.
 
-Also, a [Widget] in Flutter is immutable, so directly modifying the [children] such as `someWidget.children.add(...)` or passing a reference of the original list value to the [children] parameter will result in incorrect behaviors. Whenever the children list is modified, a new list object must be provided.
+要显示的组件。
 
-The [children] are accessed for each [ChildVicinity.yIndex] and [ChildVicinity.xIndex] of the [TwoDimensionalViewport] as `children[vicinity.yIndex][vicinity.xIndex]`.
+此外，Flutter 中的 [Widget] 是不可变的，因此像 `someWidget.children.add(...)` 这样直接修改 [children]，或者将原始列表值的引用直接传给 [children] 参数，都会导致错误的行为。每当子组件列表发生修改时，都必须提供一个新的列表对象。
 
+对于 [TwoDimensionalViewport] 的每个 [ChildVicinity.yIndex] 和 [ChildVicinity.xIndex]，[children] 都通过 `children[vicinity.yIndex][vicinity.xIndex]` 的方式访问。

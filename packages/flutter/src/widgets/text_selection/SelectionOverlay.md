@@ -3,9 +3,9 @@ title: SelectionOverlay
 slug: SelectionOverlay-class
 ---
 
-An object that manages a pair of selection handles and a toolbar.
+管理一对选择控制柄和一个工具栏的对象。
 
-The selection handles are displayed in the [Overlay] that most closely encloses the given [BuildContext].
+选择控制柄显示在最接近包裹给定 [BuildContext] 的 [Overlay] 中。
 
 ## 构造函数
 
@@ -47,182 +47,214 @@ SelectionOverlay({
 })
 ```
 
-Creates an object that manages overlay entries for selection handles.
+创建一个管理选择控制柄的 overlay 条目的对象。
 
-The [context] must have an [Overlay] as an ancestor.
+[context] 必须以 [Overlay] 作为祖先节点。
 
 ## 静态属性
 
 ### fadeDuration
-Controls the fade-in and fade-out animations for the toolbar and handles.
+
+控制工具栏和控制柄的淡入淡出动画。
 
 ## 实例属性
 
 ### clipboardStatus
-Maintains the status of the clipboard for determining if its contents can be pasted or not.
 
-Useful because the actual value of the clipboard can only be checked asynchronously (see [Clipboard.getData]).
+维护剪贴板的状态，用于判断其内容是否可以粘贴。
+
+由于剪贴板的实际值只能异步检查（见 [Clipboard.getData]），此属性因此非常有用。
 
 ### context
+
 {@macro flutter.widgets.SelectionOverlay.context}
 
 ### debugRequiredFor
-Debugging information for explaining why the [Overlay] is required.
+
+用于说明为何需要 [Overlay] 的调试信息。
 
 ### dragStartBehavior
-Determines the way that drag start behavior is handled.
 
-If set to [DragStartBehavior.start], handle drag behavior will begin at the position where the drag gesture won the arena. If set to [DragStartBehavior.down] it will begin at the position where a down event is first detected.
+决定拖动起始行为的处理方式。
 
-In general, setting this to [DragStartBehavior.start] will make drag animation smoother and setting it to [DragStartBehavior.down] will make drag behavior feel slightly more reactive.
+若设置为 [DragStartBehavior.start]，控制柄的拖动行为将从拖动手势赢得竞技场的位置开始；若设置为 [DragStartBehavior.down]，则从首次检测到按下事件的位置开始。
 
-By default, the drag start behavior is [DragStartBehavior.start].
+一般来说，将其设置为 [DragStartBehavior.start] 会使拖动动画更平滑，而设置为 [DragStartBehavior.down] 会让拖动行为的响应感觉更灵敏一些。
 
-See also:
+默认情况下，拖动起始行为为 [DragStartBehavior.start]。
 
-- [DragGestureRecognizer.dragStartBehavior], which gives an example for the different behaviors.
+另请参阅：
+
+- [DragGestureRecognizer.dragStartBehavior]，给出了不同行为的示例。
 
 ### endHandleLayerLink
-The objects supplied to the [CompositedTransformTarget] that wraps the location of end selection handle.
+
+提供给包裹结束选择控制柄位置的 [CompositedTransformTarget] 的对象。
 
 ### endHandleType
-no setter
-The type of end selection handle.
 
-Changing the value while the handles are visible causes them to rebuild.
+无 setter
+结束选择控制柄的类型。
+
+在控制柄可见时更改该值会导致它们重建。
 
 ### endHandlesVisible
-Whether the end handle is visible.
 
-If the value changes, the end handle uses [FadeTransition] to transition itself on and off the screen.
+结束控制柄是否可见。
 
-If this is null, the end selection handle will always be visible.
+如果该值发生变化，结束控制柄会使用 [FadeTransition] 来实现自身在屏幕上的显示与隐藏过渡。
+
+如果该值为 null，结束选择控制柄将始终可见。
 
 ### isDraggingEndHandle
-no setter
-Whether the selection end handle is currently being dragged.
+
+无 setter
+选区结束控制柄当前是否正被拖动。
 
 ### isDraggingStartHandle
-no setter
-Whether the selection start handle is currently being dragged.
+
+无 setter
+选区起始控制柄当前是否正被拖动。
 
 ### lineHeightAtEnd
-no setter
-The line height at the selection end.
 
-This value is used for calculating the size of the end selection handle.
+无 setter
+选区结束处的行高。
 
-Changing the value while the handles are visible causes them to rebuild.
+该值用于计算结束选择控制柄的大小。
+
+在控制柄可见时更改该值会导致它们重建。
 
 ### lineHeightAtStart
-no setter
-The line height at the selection start.
 
-This value is used for calculating the size of the start selection handle.
+无 setter
+选区起始处的行高。
 
-Changing the value while the handles are visible causes them to rebuild.
+该值用于计算起始选择控制柄的大小。
+
+在控制柄可见时更改该值会导致它们重建。
 
 ### magnifierConfiguration
-The configuration for the magnifier.
 
-By default, [SelectionOverlay]'s [TextMagnifierConfiguration] is disabled.
+放大镜的配置。
+
+默认情况下，[SelectionOverlay] 的 [TextMagnifierConfiguration] 是禁用的。
 
 {@macro flutter.widgets.magnifier.intro}
 
 ### magnifierExists
-no setter
-{@template flutter.widgets.SelectionOverlay.magnifierExists}
-Whether the magnifier currently exists.
 
-This differs from [magnifierIsVisible] in that the magnifier may exist in the overlay, but not be shown.
+无 setter
+{@template flutter.widgets.SelectionOverlay.magnifierExists}
+放大镜当前是否存在。
+
+这与 [magnifierIsVisible] 不同：放大镜可能存在于 overlay 中，但并未显示。
 {@endtemplate}
 
 ### magnifierIsVisible
-no setter
+
+无 setter
 {@template flutter.widgets.SelectionOverlay.magnifierIsVisible}
-Whether the magnifier is currently visible.
+放大镜当前是否可见。
 {@endtemplate}
 
 ### onEndHandleDragEnd
-Called when the users lift their fingers after dragging the end selection handles.
+
+在用户拖动结束选择控制柄后松开手指时调用。
 
 ### onEndHandleDragStart
-Called when the users start dragging the end selection handles.
+
+在用户开始拖动结束选择控制柄时调用。
 
 ### onEndHandleDragUpdate
-Called when the users drag the end selection handles to new locations.
+
+在用户将结束选择控制柄拖动到新位置时调用。
 
 ### onSelectionHandleTapped
-{@template flutter.widgets.SelectionOverlay.onSelectionHandleTapped}
-A callback that's optionally invoked when a selection handle is tapped.
 
-The [TextSelectionControls.buildHandle] implementation the text field uses decides where the handle's tap "hotspot" is, or whether the selection handle supports tap gestures at all. For instance, [MaterialTextSelectionControls] calls [onSelectionHandleTapped] when the selection handle's "knob" is tapped, while [CupertinoTextSelectionControls] builds a handle that's not sufficiently large for tapping (as it's not meant to be tapped) so it does not call [onSelectionHandleTapped] even when tapped.
+{@template flutter.widgets.SelectionOverlay.onSelectionHandleTapped}
+在选择控制柄被点按时可选调用的回调。
+
+文本框使用的 [TextSelectionControls.buildHandle] 实现决定了控制柄的点按“热区”位置，或者该选择控制柄是否支持点按手势。例如，[MaterialTextSelectionControls] 会在选择控制柄的“把手”被点按时调用 [onSelectionHandleTapped]，而 [CupertinoTextSelectionControls] 构建的控制柄不够大以供点按（因为它本就不是设计用来点按的），因此即使被点按也不会调用 [onSelectionHandleTapped]。
 {@endtemplate}
 
 ### onStartHandleDragEnd
-Called when the users lift their fingers after dragging the start selection handles.
+
+在用户拖动起始选择控制柄后松开手指时调用。
 
 ### onStartHandleDragStart
-Called when the users start dragging the start selection handles.
+
+在用户开始拖动起始选择控制柄时调用。
 
 ### onStartHandleDragUpdate
-Called when the users drag the start selection handles to new locations.
+
+在用户将起始选择控制柄拖动到新位置时调用。
 
 ### selectionControls
+
 {@template flutter.widgets.SelectionOverlay.selectionControls}
-Builds text selection handles and toolbar.
+构建文本选择控制柄和工具栏。
 {@endtemplate}
 
 ### selectionDelegate
+
 {@template flutter.widgets.SelectionOverlay.selectionDelegate}
-The delegate for manipulating the current selection in the owning text field.
+用于操作所属文本框中当前选区的委托。
 {@endtemplate}
 
 ### selectionEndpoints
-no setter
-The text selection positions of selection start and end.
+
+无 setter
+选区起点和终点的文本选择位置。
 
 ### startHandleLayerLink
-The objects supplied to the [CompositedTransformTarget] that wraps the location of start selection handle.
+
+提供给包裹起始选择控制柄位置的 [CompositedTransformTarget] 的对象。
 
 ### startHandleType
-no setter
-The type of start selection handle.
 
-Changing the value while the handles are visible causes them to rebuild.
+无 setter
+起始选择控制柄的类型。
+
+在控制柄可见时更改该值会导致它们重建。
 
 ### startHandlesVisible
-Whether the start handle is visible.
 
-If the value changes, the start handle uses [FadeTransition] to transition itself on and off the screen.
+起始控制柄是否可见。
 
-If this is null, the start selection handle will always be visible.
+如果该值发生变化，起始控制柄会使用 [FadeTransition] 来实现自身在屏幕上的显示与隐藏过渡。
+
+如果该值为 null，起始选择控制柄将始终可见。
 
 ### toolbarIsVisible
-no setter
-{@template flutter.widgets.SelectionOverlay.toolbarIsVisible}
-Whether the toolbar is currently visible.
 
-Includes both the text selection toolbar and the spell check menu.
+无 setter
+{@template flutter.widgets.SelectionOverlay.toolbarIsVisible}
+工具栏当前是否可见。
+
+包括文本选择工具栏和拼写检查菜单。
 {@endtemplate}
 
 ### toolbarLayerLink
-The object supplied to the [CompositedTransformTarget] that wraps the text field.
+
+提供给包裹文本框的 [CompositedTransformTarget] 的对象。
 
 ### toolbarLocation
-no setter
-The location of where the toolbar should be drawn in relative to the location of [toolbarLayerLink].
 
-If this is null, the toolbar is drawn based on [selectionEndpoints] and the rect of render object of [context].
+无 setter
+工具栏相对于 [toolbarLayerLink] 位置应绘制的位置。
 
-This is useful for displaying toolbars at the mouse right-click locations in desktop devices.
+如果该值为 null，工具栏会根据 [selectionEndpoints] 以及 [context] 的渲染对象的矩形来绘制。
+
+这在桌面设备上于鼠标右键点击位置显示工具栏时很有用。
 
 ### toolbarVisible
-Whether the toolbar is visible.
 
-If the value changes, the toolbar uses [FadeTransition] to transition itself on and off the screen.
+工具栏是否可见。
 
-If this is null the toolbar will always be visible.
+如果该值发生变化，工具栏会使用 [FadeTransition] 来实现自身在屏幕上的显示与隐藏过渡。
+
+如果该值为 null，工具栏将始终可见。
 
 ## 实例方法
 
@@ -233,7 +265,7 @@ void dispose()
 ```
 
 {@template flutter.widgets.SelectionOverlay.dispose}
-Disposes this object and release resources.
+释放该对象并回收资源。
 {@endtemplate}
 
 ### hide
@@ -243,7 +275,7 @@ void hide()
 ```
 
 {@template flutter.widgets.SelectionOverlay.hide}
-Hides the entire overlay including the toolbar and the handles.
+隐藏包括工具栏和控制柄在内的整个 overlay。
 {@endtemplate}
 
 ### hideHandles
@@ -253,7 +285,7 @@ void hideHandles()
 ```
 
 {@template flutter.widgets.SelectionOverlay.hideHandles}
-Destroys the handles by removing them from overlay.
+通过将控制柄从 overlay 中移除来销毁它们。
 {@endtemplate}
 
 ### hideMagnifier
@@ -263,9 +295,9 @@ void hideMagnifier()
 ```
 
 {@template flutter.widgets.SelectionOverlay.hideMagnifier}
-Hide the current magnifier.
+隐藏当前的放大镜。
 
-This does nothing if there is no magnifier.
+如果没有放大镜，此方法不执行任何操作。
 {@endtemplate}
 
 ### hideToolbar
@@ -275,9 +307,9 @@ void hideToolbar()
 ```
 
 {@template flutter.widgets.SelectionOverlay.hideToolbar}
-Hides the toolbar part of the overlay.
+隐藏 overlay 中工具栏部分。
 
-To hide the whole overlay, see [hide].
+要隐藏整个 overlay，见 [hide]。
 {@endtemplate}
 
 ### markNeedsBuild
@@ -286,7 +318,7 @@ To hide the whole overlay, see [hide].
 void markNeedsBuild()
 ```
 
-Rebuilds the selection toolbar or handles if they are present.
+如果选择工具栏或控制柄存在，重建它们。
 
 ### showHandles
 
@@ -295,7 +327,7 @@ void showHandles()
 ```
 
 {@template flutter.widgets.SelectionOverlay.showHandles}
-Builds the handles by inserting them into the [context]'s overlay.
+通过将控制柄插入 [context] 的 overlay 中来构建它们。
 {@endtemplate}
 
 ### showMagnifier
@@ -305,9 +337,9 @@ void showMagnifier(MagnifierInfo initialMagnifierInfo)
 ```
 
 {@template flutter.widgets.SelectionOverlay.showMagnifier}
-Shows the magnifier, and hides the toolbar if it was showing when [showMagnifier] was called. This is safe to call on platforms not mobile, since a magnifierBuilder will not be provided, or the magnifierBuilder will return null on platforms not mobile.
+显示放大镜，并在调用 [showMagnifier] 时若工具栏正在显示则将其隐藏。此方法在非移动平台上调用是安全的，因为在非移动平台上要么不会提供 magnifierBuilder，要么 magnifierBuilder 会返回 null。
 
-This is NOT the source of truth for if the magnifier is up or not, since magnifiers may hide themselves. If this info is needed, check [MagnifierController.shown].
+这**不是**判断放大镜是否处于显示状态的权威依据，因为放大镜可能会自行隐藏。如果需要这一信息，请检查 [MagnifierController.shown]。
 {@endtemplate}
 
 ### showSpellCheckSuggestionsToolbar
@@ -319,7 +351,7 @@ void showSpellCheckSuggestionsToolbar({
 })
 ```
 
-Shows toolbar with spell check suggestions of misspelled words that are available for click-and-replace.
+显示带有可供点击替换的拼写错误单词的拼写检查建议的工具栏。
 
 ### showToolbar
 
@@ -331,7 +363,7 @@ void showToolbar({
 ```
 
 {@template flutter.widgets.SelectionOverlay.showToolbar}
-Shows the toolbar by inserting it into the [context]'s overlay.
+通过将工具栏插入 [context] 的 overlay 中来显示它。
 {@endtemplate}
 
 ### updateMagnifier
@@ -341,10 +373,9 @@ void updateMagnifier(MagnifierInfo magnifierInfo)
 ```
 
 {@template flutter.widgets.SelectionOverlay.updateMagnifier}
-Update the current magnifier with new selection data, so the magnifier can respond accordingly.
+用新的选区数据更新当前放大镜，使放大镜能够相应地做出响应。
 
-If the magnifier is not shown, this still updates the magnifier position because the magnifier may have hidden itself and is looking for a cue to reshow itself.
+即使放大镜未显示，此方法仍会更新放大镜的位置，因为放大镜可能已自行隐藏，正在等待重新显示的提示。
 
-If there is no magnifier in the overlay, this does nothing.
+如果 overlay 中没有放大镜，此方法不执行任何操作。
 {@endtemplate}
-

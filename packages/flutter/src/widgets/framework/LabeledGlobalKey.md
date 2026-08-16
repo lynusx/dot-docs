@@ -3,9 +3,9 @@ title: LabeledGlobalKey
 slug: LabeledGlobalKey-class
 ---
 
-A global key with a debugging label.
+带有调试标签的全局键（global key）。
 
-The debug label is useful for documentation and for debugging. The label does not affect the key's identity.
+调试标签有助于文档说明和调试。该标签不影响键的标识。
 
 ## 构造函数
 
@@ -15,7 +15,6 @@ The debug label is useful for documentation and for debugging. The label does no
 LabeledGlobalKey(String? _debugLabel)
 ```
 
-Creates a global key with a debugging label.
+创建一个带有调试标签的全局键。
 
-The label does not affect the key's identity.
-
+该标签不影响键的标识。

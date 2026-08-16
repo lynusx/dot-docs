@@ -3,9 +3,9 @@ title: LayoutId
 slug: LayoutId-class
 ---
 
-Metadata for identifying children in a [CustomMultiChildLayout].
+用于在 [CustomMultiChildLayout] 中标识子组件的元数据。
 
-The [MultiChildLayoutDelegate.hasChild], [MultiChildLayoutDelegate.layoutChild], and [MultiChildLayoutDelegate.positionChild] methods use these identifiers.
+[MultiChildLayoutDelegate.hasChild]、[MultiChildLayoutDelegate.layoutChild] 和 [MultiChildLayoutDelegate.positionChild] 方法会使用这些标识符。
 
 ## 构造函数
 
@@ -15,12 +15,12 @@ The [MultiChildLayoutDelegate.hasChild], [MultiChildLayoutDelegate.layoutChild],
 LayoutId({Key? key, required Object id, required Widget child})
 ```
 
-Marks a child with a layout identifier.
+为一个子组件标记一个布局标识符。
 
 ## 实例属性
 
 ### id
-An object representing the identity of this child.
 
-The [id] needs to be unique among the children that the [CustomMultiChildLayout] manages.
+表示该子组件身份的对象。
 
+[id] 在 [CustomMultiChildLayout] 所管理的子组件中必须是唯一的。

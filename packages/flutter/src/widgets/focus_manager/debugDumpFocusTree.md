@@ -7,7 +7,6 @@ slug: debugDumpFocusTree-function
 void debugDumpFocusTree()
 ```
 
-Prints a text representation of the current focus tree, along with the current attributes on each node.
+打印当前焦点树的文本表示，包括每个节点当前的属性。
 
-Will do nothing in release builds.
-
+在发布构建中不会有任何效果。

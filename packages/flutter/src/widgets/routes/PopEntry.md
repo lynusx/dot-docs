@@ -3,20 +3,21 @@ title: PopEntry
 slug: PopEntry-class
 ---
 
-Allows listening to and preventing pops.
+允许监听并阻止弹出（pop）操作。
 
-Can be registered in [ModalRoute] to listen to pops with [onPopInvokedWithResult] or to enable/disable them with [canPopNotifier].
+可以注册到 [ModalRoute] 中,通过 [onPopInvokedWithResult] 监听弹出操作,或通过 [canPopNotifier] 启用/禁用弹出操作。
 
-See also:
+另请参阅：
 
-- [PopScope], which provides similar functionality in a widget.
-- [ModalRoute.registerPopEntry], which unregisters instances of this.
-- [ModalRoute.unregisterPopEntry], which unregisters instances of this.
+- [PopScope],它在 widget 中提供了类似的功能。
+- [ModalRoute.registerPopEntry],用于注册该类的实例。
+- [ModalRoute.unregisterPopEntry],用于取消注册该类的实例。
 
 ## 实例属性
 
 ### canPopNotifier
-no setter
+
+无 setter
 {@macro flutter.widgets.PopScope.canPop}
 
 ## 实例方法
@@ -36,4 +37,3 @@ void onPopInvokedWithResult(bool didPop, T? result)
 ```
 
 {@macro flutter.widgets.PopScope.onPopInvokedWithResult}
-

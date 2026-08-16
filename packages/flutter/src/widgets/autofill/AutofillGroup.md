@@ -3,29 +3,29 @@ title: AutofillGroup
 slug: AutofillGroup-class
 ---
 
-An [AutofillScope] widget that groups [AutofillClient]s together.
+将多个 [AutofillClient] 组织在一起的 [AutofillScope] 组件。
 
-[AutofillClient]s that share the same closest [AutofillGroup] ancestor must be built together, and they will be autofilled together.
+共享同一个最近 [AutofillGroup] 祖先的多个 [AutofillClient] 必须一起构建，并且会被一起自动填充。
 
 {@macro flutter.services.AutofillScope}
 
-The [AutofillGroup] widget only knows about [AutofillClient]s registered to it using the [AutofillGroupState.register] API. Typically, [AutofillGroup] will not pick up [AutofillClient]s that are not mounted, for example, an [AutofillClient] within a [Scrollable] that has never been scrolled into the viewport. To workaround this problem, ensure clients in the same [AutofillGroup] are built together.
+[AutofillGroup] 组件只了解通过 [AutofillGroupState.register] API 向其注册过的 [AutofillClient]。通常，[AutofillGroup] 不会捕获尚未挂载的 [AutofillClient]，例如某个位于 [Scrollable] 内、从未被滚动进视口的 [AutofillClient]。要解决这个问题，请确保同一个 [AutofillGroup] 内的客户端一起构建。
 
-The topmost [AutofillGroup] widgets (the ones that are closest to the root widget) can be used to clean up the current autofill context when the current autofill context is no longer relevant.
+最上层的 [AutofillGroup] 组件（即最靠近根组件的那些）可用于在当前自动填充上下文不再相关时清理该上下文。
 
 {@macro flutter.services.TextInput.finishAutofillContext}
 
-By default, [onDisposeAction] is set to [AutofillContextAction.commit], in which case when any of the topmost [AutofillGroup]s is being disposed, the platform will be informed to save the user input from the current autofill context, then the current autofill context will be destroyed, to free resources. You can, for example, wrap a route that contains a [Form] full of autofillable input fields in an [AutofillGroup], so the user input of the [Form] can be saved for future autofill by the platform.
+默认情况下，[onDisposeAction] 被设为 [AutofillContextAction.commit]；在这种情况下，当任意一个最上层的 [AutofillGroup] 被销毁时，会通知平台保存来自当前自动填充上下文的用户输入，然后销毁当前自动填充上下文以释放资源。举例来说，你可以用一个 [AutofillGroup] 包裹某个包含 [Form]（内含大量可自动填充输入字段）的路由，这样 [Form] 的用户输入就能被平台保存下来，供未来自动填充使用。
 
 {@tool dartpad}
-An example form with autofillable fields grouped into different [AutofillGroup]s.
+一个包含多个可自动填充字段、被分组到不同 [AutofillGroup] 中的示例表单。
 
 ** See code in examples/api/lib/widgets/autofill/autofill_group.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AutofillContextAction], an enum that contains predefined autofill context clean up actions to be run when a topmost [AutofillGroup] is disposed.
+- [AutofillContextAction]，一个枚举，包含在最上层 [AutofillGroup] 被销毁时要执行的预定义自动填充上下文清理操作。
 
 ## 构造函数
 
@@ -39,7 +39,7 @@ const AutofillGroup({
 })
 ```
 
-Creates a scope for autofillable input fields.
+为可自动填充的输入字段创建一个作用域。
 
 ## 静态方法
 
@@ -49,16 +49,16 @@ Creates a scope for autofillable input fields.
 AutofillGroupState? maybeOf(BuildContext context)
 ```
 
-Returns the [AutofillGroupState] of the closest [AutofillGroup] widget which encloses the given context, or null if one cannot be found.
+返回包含给定 context 的最近 [AutofillGroup] 组件的 [AutofillGroupState]；如果找不到，则返回 null。
 
-Calling this method will create a dependency on the closest [AutofillGroup] in the [context], if there is one.
+如果存在这样的 [AutofillGroup]，调用该方法会在 [context] 上创建对它的依赖关系。
 
 {@macro flutter.widgets.AutofillGroupState}
 
-See also:
+另请参阅：
 
-- [AutofillGroup.of], which is similar to this method, but asserts if an [AutofillGroup] cannot be found.
-- [EditableTextState], where this method is used to retrieve the closest [AutofillGroupState].
+- [AutofillGroup.of]，与此方法类似，但在找不到 [AutofillGroup] 时会触发断言。
+- [EditableTextState]，该方法在其中被用来获取最近的 [AutofillGroupState]。
 
 ### of
 
@@ -66,28 +66,29 @@ See also:
 AutofillGroupState of(BuildContext context)
 ```
 
-Returns the [AutofillGroupState] of the closest [AutofillGroup] widget which encloses the given context.
+返回包含给定 context 的最近 [AutofillGroup] 组件的 [AutofillGroupState]。
 
-If no instance is found, this method will assert in debug mode and throw an exception in release mode.
+如果找不到任何实例，此方法会在调试模式下触发断言，在发布模式下抛出异常。
 
-Calling this method will create a dependency on the closest [AutofillGroup] in the [context].
+调用该方法会在 [context] 上创建对最近 [AutofillGroup] 的依赖关系。
 
 {@macro flutter.widgets.AutofillGroupState}
 
-See also:
+另请参阅：
 
-- [AutofillGroup.maybeOf], which is similar to this method, but returns null if an [AutofillGroup] cannot be found.
-- [EditableTextState], where this method is used to retrieve the closest [AutofillGroupState].
+- [AutofillGroup.maybeOf]，与此方法类似，但在找不到 [AutofillGroup] 时会返回 null。
+- [EditableTextState]，该方法在其中被用来获取最近的 [AutofillGroupState]。
 
 ## 实例属性
 
 ### child
+
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### onDisposeAction
-The [AutofillContextAction] to be run when this [AutofillGroup] is the topmost [AutofillGroup] and it's being disposed, in order to clean up the current autofill context.
+
+当该 [AutofillGroup] 是最上层的 [AutofillGroup] 并且正在被销毁时，为清理当前自动填充上下文而要执行的 [AutofillContextAction]。
 
 {@macro flutter.services.TextInput.finishAutofillContext}
 
-Defaults to [AutofillContextAction.commit], which prompts the platform to save the user input and destroy the current autofill context.
-
+默认值为 [AutofillContextAction.commit]，即提示平台保存用户输入并销毁当前自动填充上下文。

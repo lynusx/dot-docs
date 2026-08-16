@@ -7,14 +7,13 @@ slug: SemanticIndexCallback-typedef
 typedef SemanticIndexCallback = int? Function(Widget widget, int localIndex)
 ```
 
-A callback which produces a semantic index given a widget and the local index.
+根据组件和局部索引生成语义索引的回调。
 
-Return a null value to prevent a widget from receiving an index.
+返回 null 可阻止某个组件获得索引。
 
-A semantic index is used to tag child semantic nodes for accessibility announcements in scroll view.
+语义索引用于标记子语义节点，以便在滚动视图中进行无障碍播报。
 
-See also:
+另请参阅：
 
-- [CustomScrollView], for an explanation of scroll semantics.
-- [SliverChildBuilderDelegate], for an explanation of how this is used to generate indexes.
-
+- [CustomScrollView]，了解滚动语义的说明。
+- [SliverChildBuilderDelegate]，了解如何使用该索引生成机制的说明。

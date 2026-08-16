@@ -3,17 +3,17 @@ title: ViewportNotificationMixin
 slug: ViewportNotificationMixin-mixin
 ---
 
-Mixin for [Notification]s that track how many [RenderAbstractViewport] they have bubbled through.
+为 [Notification] 提供的 mixin，用于跟踪它已经冒泡经过了多少个 [RenderAbstractViewport]。
 
-This is used by [ScrollNotification] and [OverscrollIndicatorNotification].
+该 mixin 被 [ScrollNotification] 和 [OverscrollIndicatorNotification] 使用。
 
 ## 实例属性
 
 ### depth
-no setter
-The number of viewports that this notification has bubbled through.
 
-Typically listeners only respond to notifications with a [depth] of zero.
+无 setter
+此通知已经冒泡经过的视口数量。
 
-Specifically, this is the number of [Widget]s representing [RenderAbstractViewport] render objects through which this notification has bubbled.
+通常监听器只会响应 [depth] 为零的通知。
 
+具体来说，这是此通知已经冒泡经过的、代表 [RenderAbstractViewport] render object 的 [Widget] 的数量。

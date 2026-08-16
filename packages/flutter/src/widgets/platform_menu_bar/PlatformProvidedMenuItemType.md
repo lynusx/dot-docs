@@ -3,115 +3,126 @@ title: PlatformProvidedMenuItemType
 slug: PlatformProvidedMenuItemType-enum
 ---
 
-The list of possible platform provided, prebuilt menus for use in a [PlatformMenuBar].
+列出可用于 [PlatformMenuBar] 中的、由平台提供的预置菜单。
 
-These are menus that the platform typically provides that cannot be reproduced in Flutter without calling platform functions, but are standard on the platform.
+这些菜单通常由平台提供，若不调用平台函数，Flutter 无法自行复现，但它们是该平台上的标准菜单。
 
-Examples include things like the "Quit" or "Services" menu items on macOS. Not all platforms support all menu item types. Use [PlatformProvidedMenuItem.hasMenu] to know if a particular type is supported on a the current platform.
+例如 macOS 上的 "Quit" 或 "Services" 菜单项。并非所有平台都支持所有类型的菜单项。使用 [PlatformProvidedMenuItem.hasMenu] 来判断当前平台是否支持某个特定类型。
 
-Add these to your [PlatformMenuBar] using the [PlatformProvidedMenuItem] class.
+使用 [PlatformProvidedMenuItem] 类将这些菜单项添加到你的 [PlatformMenuBar] 中。
 
-You can tell if the platform provides the given menu using the [PlatformProvidedMenuItem.hasMenu] method.
+可以用 [PlatformProvidedMenuItem.hasMenu] 方法判断平台是否提供给定的菜单。
 
 ## 枚举值
 
 ### about
-The system provided "About" menu item.
 
-On macOS, this is the `orderFrontStandardAboutPanel` default menu.
+系统提供的 "About" 菜单项。
+
+在 macOS 上，这是 `orderFrontStandardAboutPanel` 默认菜单。
 
 ### quit
-The system provided "Quit" menu item.
 
-On macOS, this is the `terminate` default menu.
+系统提供的 "Quit" 菜单项。
 
-This menu item will exit the application when activated.
+在 macOS 上，这是 `terminate` 默认菜单。
+
+激活该菜单项会退出应用。
 
 ### servicesSubmenu
-The system provided "Services" submenu.
 
-This submenu provides a list of system provided application services.
+系统提供的 "Services" 子菜单。
 
-This default menu is only supported on macOS.
+该子菜单提供系统所提供的应用服务列表。
+
+此默认菜单仅在 macOS 上受支持。
 
 ### hide
-The system provided "Hide" menu item.
 
-This menu item hides the application window.
+系统提供的 "Hide" 菜单项。
 
-On macOS, this is the `hide` default menu.
+该菜单项会隐藏应用窗口。
 
-This default menu is only supported on macOS.
+在 macOS 上，这是 `hide` 默认菜单。
+
+此默认菜单仅在 macOS 上受支持。
 
 ### hideOtherApplications
-The system provided "Hide Others" menu item.
 
-This menu item hides other application windows.
+系统提供的 "Hide Others" 菜单项。
 
-On macOS, this is the `hideOtherApplications` default menu.
+该菜单项会隐藏其他应用窗口。
 
-This default menu is only supported on macOS.
+在 macOS 上，这是 `hideOtherApplications` 默认菜单。
+
+此默认菜单仅在 macOS 上受支持。
 
 ### showAllApplications
-The system provided "Show All" menu item.
 
-This menu item shows all hidden application windows.
+系统提供的 "Show All" 菜单项。
 
-On macOS, this is the `unhideAllApplications` default menu.
+该菜单项会显示所有被隐藏的应用窗口。
 
-This default menu is only supported on macOS.
+在 macOS 上，这是 `unhideAllApplications` 默认菜单。
+
+此默认菜单仅在 macOS 上受支持。
 
 ### startSpeaking
-The system provided "Start Dictation..." menu item.
 
-This menu item tells the system to start the screen reader.
+系统提供的 "Start Dictation..." 菜单项。
 
-On macOS, this is the `startSpeaking` default menu.
+该菜单项会让系统启动屏幕阅读器。
 
-This default menu is currently only supported on macOS.
+在 macOS 上，这是 `startSpeaking` 默认菜单。
+
+此默认菜单目前仅在 macOS 上受支持。
 
 ### stopSpeaking
-The system provided "Stop Dictation..." menu item.
 
-This menu item tells the system to stop the screen reader.
+系统提供的 "Stop Dictation..." 菜单项。
 
-On macOS, this is the `stopSpeaking` default menu.
+该菜单项会让系统停止屏幕阅读器。
 
-This default menu is currently only supported on macOS.
+在 macOS 上，这是 `stopSpeaking` 默认菜单。
+
+此默认菜单目前仅在 macOS 上受支持。
 
 ### toggleFullScreen
-The system provided "Enter Full Screen" menu item.
 
-This menu item tells the system to toggle full screen mode for the window.
+系统提供的 "Enter Full Screen" 菜单项。
 
-On macOS, this is the `toggleFullScreen` default menu.
+该菜单项会让系统切换窗口的全屏模式。
 
-This default menu is currently only supported on macOS.
+在 macOS 上，这是 `toggleFullScreen` 默认菜单。
+
+此默认菜单目前仅在 macOS 上受支持。
 
 ### minimizeWindow
-The system provided "Minimize" menu item.
 
-This menu item tells the system to minimize the window.
+系统提供的 "Minimize" 菜单项。
 
-On macOS, this is the `performMiniaturize` default menu.
+该菜单项会让系统最小化窗口。
 
-This default menu is currently only supported on macOS.
+在 macOS 上，这是 `performMiniaturize` 默认菜单。
+
+此默认菜单目前仅在 macOS 上受支持。
 
 ### zoomWindow
-The system provided "Zoom" menu item.
 
-This menu item tells the system to expand the window size.
+系统提供的 "Zoom" 菜单项。
 
-On macOS, this is the `performZoom` default menu.
+该菜单项会让系统放大窗口尺寸。
 
-This default menu is currently only supported on macOS.
+在 macOS 上，这是 `performZoom` 默认菜单。
+
+此默认菜单目前仅在 macOS 上受支持。
 
 ### arrangeWindowsInFront
-The system provided "Bring To Front" menu item.
 
-This menu item tells the system to stack the window above other windows.
+系统提供的 "Bring To Front" 菜单项。
 
-On macOS, this is the `arrangeInFront` default menu.
+该菜单项会让系统将该窗口堆叠到其他窗口之上。
 
-This default menu is currently only supported on macOS.
+在 macOS 上，这是 `arrangeInFront` 默认菜单。
 
+此默认菜单目前仅在 macOS 上受支持。

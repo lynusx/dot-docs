@@ -3,13 +3,13 @@ title: IndexedSlot
 slug: IndexedSlot-class
 ---
 
-A value for [Element.slot] used for children of [MultiChildRenderObjectElement]s.
+供 [MultiChildRenderObjectElement] 的子元素使用的 [Element.slot] 值。
 
-A slot for a [MultiChildRenderObjectElement] consists of an [index] identifying where the child occupying this slot is located in the [MultiChildRenderObjectElement]'s child list and an arbitrary [value] that can further define where the child occupying this slot fits in its parent's child list.
+[MultiChildRenderObjectElement] 的一个槽位（slot）由一个 [index] 和一个任意的 [value] 组成：[index] 标识占据此槽位的子元素在 [MultiChildRenderObjectElement] 子列表中的位置，[value] 则可以进一步定义占据此槽位的子元素在其父级子列表中的具体位置。
 
-See also:
+另请参阅：
 
-- [RenderObjectElement.updateChildren], which discusses why this class is used as slot values for the children of a [MultiChildRenderObjectElement].
+- [RenderObjectElement.updateChildren]：讨论了为什么这个类被用作 [MultiChildRenderObjectElement] 子元素的槽位值。
 
 ## 构造函数
 
@@ -19,13 +19,14 @@ See also:
 const IndexedSlot(int index, T value)
 ```
 
-Creates an [IndexedSlot] with the provided [index] and slot [value].
+使用给定的 [index] 和槽位 [value] 创建一个 [IndexedSlot]。
 
 ## 实例属性
 
 ### index
-The index of this slot in the parent's child list.
+
+该槽位在父级子列表中的索引。
 
 ### value
-Information to define where the child occupying this slot fits in its parent's child list.
 
+用于定义占据此槽位的子元素在其父级子列表中位置的信息。

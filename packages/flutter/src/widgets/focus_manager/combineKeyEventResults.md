@@ -9,7 +9,6 @@ KeyEventResult combineKeyEventResults(
 )
 ```
 
-Combine the results returned by multiple [FocusOnKeyCallback]s or [FocusOnKeyEventCallback]s.
+合并多个 [FocusOnKeyCallback] 或 [FocusOnKeyEventCallback] 所返回的结果。
 
-If any callback returns [KeyEventResult.handled], the node considers the message handled; otherwise, if any callback returns [KeyEventResult.skipRemainingHandlers], the node skips the remaining handlers without preventing the platform to handle; otherwise the node is ignored.
-
+如果任意一个回调返回 [KeyEventResult.handled]，该节点就认为该消息已被处理；否则，如果任意一个回调返回 [KeyEventResult.skipRemainingHandlers]，该节点会跳过其余的处理器，但不会阻止平台进行处理；否则该节点被忽略。

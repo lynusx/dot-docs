@@ -3,19 +3,19 @@ title: Opacity
 slug: Opacity-class
 ---
 
-A widget that makes its child partially transparent.
+一个使其子组件部分透明的组件。
 
-This class paints its child into an intermediate buffer and then blends the child back into the scene partially transparent.
+这个类会将其子组件绘制到一个中间缓冲区中，然后再将子组件以部分透明的方式混合回场景中。
 
-For values of opacity other than 0.0 and 1.0, this class is relatively expensive because it requires painting the child into an intermediate buffer. For the value 0.0, the child is not painted at all. For the value 1.0, the child is painted immediately without an intermediate buffer.
+对于 0.0 和 1.0 以外的透明度值，这个类的开销相对较大，因为它需要将子组件绘制到一个中间缓冲区中。对于值 0.0，子组件根本不会被绘制。对于值 1.0，子组件会立即被绘制，不使用中间缓冲区。
 
-The presence of the intermediate buffer which has a transparent background by default may cause some child widgets to behave differently. For example a [BackdropFilter] child will only be able to apply its filter to the content between this widget and the backdrop child and may require adjusting the [BackdropFilter.blendMode] property to produce the desired results.
+默认背景透明的中间缓冲区的存在，可能会导致某些子组件的行为发生变化。例如，作为子组件的 [BackdropFilter] 将只能对该组件与背景子组件之间的内容应用滤镜，可能需要调整 [BackdropFilter.blendMode] 属性才能获得预期效果。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=9hltevOHQBw}
 
 {@tool snippet}
 
-This example shows some [Text] when the `_visible` member field is true, and hides it when it is false:
+本示例在 `_visible` 成员字段为 true 时显示一段 [Text]，为 false 时将其隐藏：
 
 ```dart
 Opacity(
@@ -23,26 +23,27 @@ Opacity(
   child: const Text("Now you see me, now you don't!"),
 )
 ```
+
 {@end-tool}
 
-This is more efficient than adding and removing the child widget from the tree on demand.
+这比按需在组件树中添加和移除子组件更高效。
 
-## Performance considerations for opacity animation
+## 不透明度动画的性能考虑
 
-Animating an [Opacity] widget directly causes the widget (and possibly its subtree) to rebuild each frame, which is not very efficient. Consider using one of these alternative widgets instead:
+直接对 [Opacity] 组件做动画会导致该组件（及其可能的子树）在每一帧都重建，这样效率不高。可以考虑改用以下替代组件之一：
 
-- [AnimatedOpacity], which uses an animation internally to efficiently animate opacity.
-- [FadeTransition], which uses a provided animation to efficiently animate opacity.
+- [AnimatedOpacity]，它在内部使用动画来高效地实现不透明度动画。
+- [FadeTransition]，它使用提供的动画来高效地实现不透明度动画。
 
-## Transparent image
+## 透明图片
 
-If only a single [Image] or [Color] needs to be composited with an opacity between 0.0 and 1.0, it's much faster to directly use them without [Opacity] widgets.
+如果只需要将单个 [Image] 或 [Color] 以 0.0 到 1.0 之间的不透明度进行合成，直接使用它们（不借助 [Opacity] 组件）会快得多。
 
-For example, `Container(color: Color.fromRGBO(255, 0, 0, 0.5))` is much faster than `Opacity(opacity: 0.5, child: Container(color: Colors.red))`.
+例如，`Container(color: Color.fromRGBO(255, 0, 0, 0.5))` 比 `Opacity(opacity: 0.5, child: Container(color: Colors.red))` 快得多。
 
 {@tool snippet}
 
-The following example draws an [Image] with 0.5 opacity without using [Opacity]:
+以下示例在不使用 [Opacity] 的情况下，绘制了一张不透明度为 0.5 的 [Image]：
 
 ```dart
 Image.network(
@@ -51,24 +52,25 @@ Image.network(
   colorBlendMode: BlendMode.modulate
 )
 ```
+
 {@end-tool}
 
-Directly drawing an [Image] or [Color] with opacity is faster than using [Opacity] on top of them because [Opacity] could apply the opacity to a group of widgets and therefore a costly offscreen buffer will be used. Drawing content into the offscreen buffer may also trigger render target switches and such switching is particularly slow in older GPUs.
+直接绘制带不透明度的 [Image] 或 [Color]，比在它们外面套一层 [Opacity] 更快，因为 [Opacity] 可能会将不透明度应用到一组组件上，因此会使用开销较大的离屏缓冲区。将内容绘制到离屏缓冲区中，还可能触发渲染目标切换，而这种切换在较旧的 GPU 上尤其缓慢。
 
-## Hit testing
+## 命中测试
 
-Setting the [opacity] to zero does not prevent hit testing from being applied to the descendants of the [Opacity] widget. This can be confusing for the user, who may not see anything, and may believe the area of the interface where the [Opacity] is hiding a widget to be non-interactive.
+将 [opacity] 设为零并不能阻止对 [Opacity] 组件后代进行命中测试。这可能会让用户感到困惑：他们可能什么都看不到，却可能以为 [Opacity] 隐藏组件的那块界面区域是不可交互的。
 
-With certain widgets, such as [Flow], that compute their positions only when they are painted, this can actually lead to bugs (from unexpected geometry to exceptions), because those widgets are not painted by the [Opacity] widget at all when the [opacity] is zero.
+对于某些像 [Flow] 这样只在绘制时才计算位置的组件，这实际上可能导致 bug（从异常的几何信息到抛出异常），因为当 [opacity] 为零时，[Opacity] 组件根本不会绘制这些组件。
 
-To avoid such problems, it is generally a good idea to use an [IgnorePointer] widget when setting the [opacity] to zero. This prevents interactions with any children in the subtree.
+为避免此类问题，通常建议在将 [opacity] 设为零时，同时使用一个 [IgnorePointer] 组件。这样可以阻止与该子树中任何子组件的交互。
 
-See also:
+另请参阅：
 
-- [Visibility], which can hide a child more efficiently (albeit less subtly, because it is either visible or hidden, rather than allowing fractional opacity values). Specifically, the [Visibility.maintain] constructor is equivalent to using an opacity widget with values of `0.0` or `1.0`.
-- [ShaderMask], which can apply more elaborate effects to its child.
-- [Transform], which applies an arbitrary transform to its child widget at paint time.
-- [SliverOpacity], the sliver version of this widget.
+- [Visibility]，它能更高效地隐藏子组件（虽然效果不如这个组件精细，因为它只有可见或隐藏两种状态，而不允许使用小数不透明度值）。具体来说，[Visibility.maintain] 构造函数等价于使用取值为 `0.0` 或 `1.0` 的不透明度组件。
+- [ShaderMask]，它可以为子组件应用更精细复杂的效果。
+- [Transform]，它会在绘制时为其子组件应用任意的变换。
+- [SliverOpacity]，该组件的 sliver 版本。
 
 ## 构造函数
 
@@ -83,23 +85,24 @@ const Opacity({
 })
 ```
 
-Creates a widget that makes its child partially transparent.
+创建一个使其子组件部分透明的组件。
 
-The [opacity] argument must be between zero and one, inclusive.
+[opacity] 参数必须在零到一之间（含两端）。
 
 ## 实例属性
 
 ### alwaysIncludeSemantics
-Whether the semantic information of the children is always included.
 
-Defaults to false.
+是否始终包含子组件的语义信息。
 
-When true, regardless of the opacity settings the child semantic information is exposed as if the widget were fully visible. This is useful in cases where labels may be hidden during animations that would otherwise contribute relevant semantics.
+默认为 false。
+
+当为 true 时，无论不透明度如何设置，子组件的语义信息都会像该组件完全可见时一样被暴露出来。这在动画期间标签可能被隐藏、但原本仍应贡献相关语义的场景中很有用。
 
 ### opacity
-The fraction to scale the child's alpha value.
 
-An opacity of one is fully opaque. An opacity of zero is fully transparent (i.e., invisible).
+用于缩放子组件 alpha 值的比例。
 
-Values one and zero are painted with a fast path. Other values require painting the child into an intermediate buffer, which is expensive.
+不透明度为一时完全不透明。不透明度为零时完全透明（即不可见）。
 
+值为一和零时会走快速路径进行绘制。其他值则需要将子组件绘制到一个中间缓冲区中，开销较大。

@@ -3,14 +3,13 @@ title: debugEnhanceBuildTimelineArguments
 slug: debugEnhanceBuildTimelineArguments-variable
 ---
 
-Adds debugging information to [Timeline] events related to [Widget] builds.
+为与 [Widget] 构建相关的 [Timeline] 事件添加调试信息。
 
-This flag will only add [Timeline] event arguments for debug builds. Additional arguments will be added for the "BUILD" [Timeline] event and for all [Widget] build [Timeline] events, which are the [Timeline] events that are added when either of [debugProfileBuildsEnabled] and [debugProfileBuildsEnabledUserWidgets] are true. The debugging information that will be added in trace arguments includes stats around [Widget] dirty states and [Widget] diagnostic information (i.e. [Widget] properties).
+此标志只会为调试构建添加 [Timeline] 事件参数。它会为 "BUILD" [Timeline] 事件以及所有 [Widget] 构建 [Timeline] 事件添加额外参数，这些事件正是在 [debugProfileBuildsEnabled] 或 [debugProfileBuildsEnabledUserWidgets] 为 true 时添加的 [Timeline] 事件。添加到追踪参数中的调试信息包括 [Widget] 脏状态相关的统计信息，以及 [Widget] 诊断信息（即 [Widget] 的属性）。
 
-See also:
+另请参阅：
 
-- [debugProfileBuildsEnabled], which adds [Timeline] events for every [Widget] built.
-- [debugProfileBuildsEnabledUserWidgets], which adds [Timeline] events for every user-created [Widget] built.
-- [debugEnhanceLayoutTimelineArguments], which does something similar for events related to [RenderObject] layouts.
-- [debugEnhancePaintTimelineArguments], which does something similar for events related to [RenderObject] paints.
-
+- [debugProfileBuildsEnabled]，为每个被构建的 [Widget] 添加 [Timeline] 事件。
+- [debugProfileBuildsEnabledUserWidgets]，为每个用户创建的被构建 [Widget] 添加 [Timeline] 事件。
+- [debugEnhanceLayoutTimelineArguments]，为与 [RenderObject] 布局相关的事件执行类似操作。
+- [debugEnhancePaintTimelineArguments]，为与 [RenderObject] 绘制相关的事件执行类似操作。

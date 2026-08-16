@@ -3,21 +3,24 @@ title: BannerLocation
 slug: BannerLocation-enum
 ---
 
-Where to show a [Banner].
+在何处显示 [Banner]。
 
-The start and end locations are relative to the ambient [Directionality] (which can be overridden by [Banner.layoutDirection]).
+start 和 end 位置是相对于周边环境的 [Directionality] 而言的（可通过 [Banner.layoutDirection] 覆盖）。
 
 ## 枚举值
 
 ### topStart
-Show the banner in the top-right corner when the ambient [Directionality] (or [Banner.layoutDirection]) is [TextDirection.rtl] and in the top-left corner when the ambient [Directionality] is [TextDirection.ltr].
+
+当周边环境的 [Directionality]（或 [Banner.layoutDirection]）为 [TextDirection.rtl] 时，在右上角显示该横幅；当其为 [TextDirection.ltr] 时，在左上角显示。
 
 ### topEnd
-Show the banner in the top-left corner when the ambient [Directionality] (or [Banner.layoutDirection]) is [TextDirection.rtl] and in the top-right corner when the ambient [Directionality] is [TextDirection.ltr].
+
+当周边环境的 [Directionality]（或 [Banner.layoutDirection]）为 [TextDirection.rtl] 时，在左上角显示该横幅；当其为 [TextDirection.ltr] 时，在右上角显示。
 
 ### bottomStart
-Show the banner in the bottom-right corner when the ambient [Directionality] (or [Banner.layoutDirection]) is [TextDirection.rtl] and in the bottom-left corner when the ambient [Directionality] is [TextDirection.ltr].
+
+当周边环境的 [Directionality]（或 [Banner.layoutDirection]）为 [TextDirection.rtl] 时，在右下角显示该横幅；当其为 [TextDirection.ltr] 时，在左下角显示。
 
 ### bottomEnd
-Show the banner in the bottom-left corner when the ambient [Directionality] (or [Banner.layoutDirection]) is [TextDirection.rtl] and in the bottom-right corner when the ambient [Directionality] is [TextDirection.ltr].
 
+当周边环境的 [Directionality]（或 [Banner.layoutDirection]）为 [TextDirection.rtl] 时，在左下角显示该横幅；当其为 [TextDirection.ltr] 时，在右下角显示。

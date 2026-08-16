@@ -3,42 +3,43 @@ title: RouterDelegate
 slug: RouterDelegate-class
 ---
 
-A delegate that is used by the [Router] widget to build and configure a navigating widget.
+一个由 [Router] 组件用来构建和配置导航组件的代理。
 
-This delegate is the core piece of the [Router] widget. It responds to push route and pop route intents from the engine and notifies the [Router] to rebuild. It also acts as a builder for the [Router] widget and builds a navigating widget, typically a [Navigator], when the [Router] widget builds.
+此代理是 [Router] 组件的核心部分。它响应来自引擎的推送路由和弹出路由意图，并通知 [Router] 重建。当 [Router] 组件构建时，它也充当构建器的角色，构建一个导航组件（通常是 [Navigator]）。
 
-When the engine pushes a new route, the route information is parsed by the [RouteInformationParser] to produce a configuration of type T. The router delegate receives the configuration through [setInitialRoutePath] or [setNewRoutePath] to configure itself and builds the latest navigating widget when asked ([build]).
+当引擎推送一个新路由时，路由信息会由 [RouteInformationParser] 解析，生成类型为 T 的配置。路由委托通过 [setInitialRoutePath] 或 [setNewRoutePath] 接收该配置来配置自身，并在被要求时（[build]）构建最新的导航组件。
 
-When implementing subclasses, consider defining a [Listenable] app state object to be used for building the navigating widget. The router delegate would update the app state accordingly and notify its own listeners when the app state has changed and when it receive route related engine intents (e.g. [setNewRoutePath], [setInitialRoutePath], or [popRoute]).
+在实现子类时，可以考虑定义一个 [Listenable] 的应用状态对象，用来构建导航组件。当应用状态发生变化、以及当路由委托收到与路由相关的引擎意图时（例如 [setNewRoutePath]、[setInitialRoutePath] 或 [popRoute]），路由委托应相应地更新应用状态，并通知其自身的监听器。
 
-All subclass must implement [setNewRoutePath], [popRoute], and [build].
+所有子类都必须实现 [setNewRoutePath]、[popRoute] 和 [build]。
 
-## State Restoration
+## State Restoration（状态恢复）
 
-If the [Router] owning this delegate is configured for state restoration, it will persist and restore the configuration of this [RouterDelegate] using the following mechanism: Before the app is killed by the operating system, the value of [currentConfiguration] is serialized out and persisted. After the app has restarted, the value is deserialized and passed back to the [RouterDelegate] via a call to [setRestoredRoutePath] (which by default just calls [setNewRoutePath]). It is the responsibility of the [RouterDelegate] to use the configuration information provided to restore its internal state.
+如果拥有此代理的 [Router] 配置了状态恢复功能，它会通过以下机制持久化并恢复此 [RouterDelegate] 的配置：在应用被操作系统终止之前，[currentConfiguration] 的值会被序列化并持久化保存。应用重启后，该值会被反序列化，并通过调用 [setRestoredRoutePath]（默认情况下只是调用 [setNewRoutePath]）传回给 [RouterDelegate]。使用所提供的配置信息来恢复其内部状态，是 [RouterDelegate] 的职责。
 
-See also:
+另请参阅：
 
-- [RouteInformationParser], which is responsible for parsing the route information to a configuration before passing in to router delegate.
-- [Router], which is the widget that wires all the delegates together to provide a fully functional routing solution.
+- [RouteInformationParser]：负责在把路由信息传给路由委托之前，先将其解析成一个配置。
+- [Router]：将所有代理连接在一起，提供完整可用路由方案的组件。
 
 ## 实例属性
 
 ### currentConfiguration
-no setter
-Called by the [Router] when it detects a route information may have changed as a result of rebuild.
 
-If this getter returns non-null, the [Router] will start to report new route information back to the engine. In web applications, the new route information is used for populating browser history in order to support the forward and the backward buttons.
+无 setter
+当 [Router] 检测到路由信息可能因重建而发生变化时被调用。
 
-When overriding this method, the configuration returned by this getter must be able to construct the current app state and build the widget with the same configuration in the [build] method if it is passed back to the [setNewRoutePath]. Otherwise, the browser backward and forward buttons will not work properly.
+如果此 getter 返回非空值，[Router] 将开始把新的路由信息报告回引擎。在 Web 应用中，新的路由信息会被用来填充浏览器历史记录，从而支持前进和后退按钮。
 
-By default, this getter returns null, which prevents the [Router] from reporting the route information. To opt in, a subclass can override this getter to return the current configuration.
+重写此方法时，此 getter 返回的配置必须能够在被传回 [setNewRoutePath] 时，重建出当前的应用状态，并在 [build] 方法中用相同的配置构建组件。否则，浏览器的前进和后退按钮将无法正常工作。
 
-At most one [Router] can opt in to route information reporting. Typically, only the top-most [Router] created by [WidgetsApp.router] should opt for route information reporting.
+默认情况下，此 getter 返回 null，从而阻止 [Router] 报告路由信息。要启用此功能，子类可以重写此 getter 使其返回当前配置。
 
-## State Restoration
+最多只能有一个 [Router] 启用路由信息报告功能。通常只应由 [WidgetsApp.router] 创建的最顶层 [Router] 选择启用路由信息报告。
 
-This getter is also used by the [Router] to implement state restoration. During state serialization, the [Router] will persist the current configuration and during state restoration pass it back to the delegate by calling [setRestoredRoutePath].
+## State Restoration（状态恢复）
+
+[Router] 也使用此 getter 来实现状态恢复。在状态序列化期间，[Router] 会持久化保存当前配置；在状态恢复期间，则通过调用 [setRestoredRoutePath] 把该配置传回给代理。
 
 ## 实例方法
 
@@ -48,15 +49,15 @@ This getter is also used by the [Router] to implement state restoration. During 
 Widget build(BuildContext context)
 ```
 
-Called by the [Router] to obtain the widget tree that represents the current state.
+由 [Router] 调用，用于获取表示当前状态的组件树。
 
-This is called whenever the [Future]s returned by [setInitialRoutePath], [setNewRoutePath], or [setRestoredRoutePath] complete as well as when this notifies its clients (see the [Listenable] interface, which this interface includes). In addition, it may be called at other times. It is important, therefore, that the methods above do not update the state that the [build] method uses before they complete their respective futures.
+每当 [setInitialRoutePath]、[setNewRoutePath] 或 [setRestoredRoutePath] 返回的 [Future] 完成时，以及此对象通知其客户端时（参见此接口所包含的 [Listenable] 接口），都会调用此方法。此外，它也可能在其他时机被调用。因此重要的是：上述这些方法在各自的 future 完成之前，都不应更新 [build] 方法所使用的状态。
 
-Typically this method returns a suitably-configured [Navigator]. If you do plan to create a navigator, consider using the [PopNavigatorRouterDelegateMixin]. If state restoration is enabled for the [Router] using this delegate, consider providing a non-null [Navigator.restorationScopeId] to the [Navigator] returned by this method.
+通常此方法会返回一个配置得当的 [Navigator]。如果确实打算创建一个导航器，可以考虑使用 [PopNavigatorRouterDelegateMixin]。如果使用此代理的 [Router] 启用了状态恢复功能，可以考虑为此方法返回的 [Navigator] 提供一个非空的 [Navigator.restorationScopeId]。
 
-This method must not return null.
+此方法不能返回 null。
 
-The `context` is the [Router]'s build context.
+`context` 是该 [Router] 的构建上下文（build context）。
 
 ### popRoute
 
@@ -64,11 +65,11 @@ The `context` is the [Router]'s build context.
 Future<bool> popRoute()
 ```
 
-Called by the [Router] when the [Router.backButtonDispatcher] reports that the operating system is requesting that the current route be popped.
+当 [Router.backButtonDispatcher] 报告操作系统正在请求弹出当前路由时，由 [Router] 调用。
 
-The method should return a boolean [Future] to indicate whether this delegate handles the request. Returning true indicates that the request has been handled and prevents it from bubbling up. Returning false means this delegate did not handle the request, so the request may continue to a parent [BackButtonDispatcher] in a nested [Router] setup. If the request reaches the root [WidgetsBinding] and remains unhandled, the platform is requested to pop the application by calling [SystemNavigator.pop].
+此方法应返回一个布尔类型的 [Future]，表示此代理是否处理了该请求。返回 true 表示请求已被处理，并阻止其继续向上冒泡。返回 false 表示此代理未处理该请求，因此在嵌套的 [Router] 设置中，该请求可能会继续传给父级的 [BackButtonDispatcher]。如果请求到达根 [WidgetsBinding] 时仍未被处理，则会请求平台通过调用 [SystemNavigator.pop] 来关闭应用。
 
-Consider using a [SynchronousFuture] if the result can be computed synchronously, so that the [Router] does not need to wait for the next microtask to schedule a build.
+如果结果可以同步计算得出，可以考虑使用 [SynchronousFuture]，这样 [Router] 就不需要等待下一个微任务（microtask）来安排构建。
 
 ### setInitialRoutePath
 
@@ -76,17 +77,17 @@ Consider using a [SynchronousFuture] if the result can be computed synchronously
 Future<void> setInitialRoutePath(T configuration)
 ```
 
-Called by the [Router] at startup with the structure that the [RouteInformationParser] obtained from parsing the initial route.
+在启动时由 [Router] 调用，传入 [RouteInformationParser] 解析初始路由所得到的结构。
 
-This should configure the [RouterDelegate] so that when [build] is invoked, it will create a widget tree that matches the initial route.
+此方法应配置 [RouterDelegate]，使得在调用 [build] 时，能够创建出与初始路由相匹配的组件树。
 
-By default, this method forwards the [configuration] to [setNewRoutePath].
+默认情况下，此方法会把 [configuration] 转发给 [setNewRoutePath]。
 
-Consider using a [SynchronousFuture] if the result can be computed synchronously, so that the [Router] does not need to wait for the next microtask to schedule a build.
+如果结果可以同步计算得出，可以考虑使用 [SynchronousFuture]，这样 [Router] 就不需要等待下一个微任务（microtask）来安排构建。
 
-See also:
+另请参阅：
 
-- [setRestoredRoutePath], which is called instead of this method during state restoration.
+- [setRestoredRoutePath]：在状态恢复期间，会调用此方法而不是本方法。
 
 ### setNewRoutePath
 
@@ -94,9 +95,9 @@ See also:
 Future<void> setNewRoutePath(T configuration)
 ```
 
-Called by the [Router] when the [Router.routeInformationProvider] reports that a new route has been pushed to the application by the operating system.
+当 [Router.routeInformationProvider] 报告操作系统已向应用推送了一个新路由时，由 [Router] 调用。
 
-Consider using a [SynchronousFuture] if the result can be computed synchronously, so that the [Router] does not need to wait for the next microtask to schedule a build.
+如果结果可以同步计算得出，可以考虑使用 [SynchronousFuture]，这样 [Router] 就不需要等待下一个微任务（microtask）来安排构建。
 
 ### setRestoredRoutePath
 
@@ -104,9 +105,8 @@ Consider using a [SynchronousFuture] if the result can be computed synchronously
 Future<void> setRestoredRoutePath(T configuration)
 ```
 
-Called by the [Router] during state restoration.
+在状态恢复期间由 [Router] 调用。
 
-When the [Router] is configured for state restoration, it will persist the value of [currentConfiguration] during state serialization. During state restoration, the [Router] calls this method (instead of [setInitialRoutePath]) to pass the previous configuration back to the delegate. It is the responsibility of the delegate to restore its internal state based on the provided configuration.
+当 [Router] 配置了状态恢复功能时，会在状态序列化期间持久化保存 [currentConfiguration] 的值。在状态恢复期间，[Router] 会调用此方法（而不是 [setInitialRoutePath]）把之前的配置传回给代理。根据所提供的配置恢复其内部状态，是该代理的职责。
 
-By default, this method forwards the `configuration` to [setNewRoutePath].
-
+默认情况下，此方法会把 `configuration` 转发给 [setNewRoutePath]。

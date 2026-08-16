@@ -3,20 +3,20 @@ title: DefaultTextStyle
 slug: DefaultTextStyle-class
 ---
 
-The text style to apply to descendant [Text] widgets which don't have an explicit style.
+应用于没有显式样式的后代 [Text] 组件的文本样式。
 
-A [MediaQuery] ancestor of a [Text] widget may still override the [TextStyle.height], [TextStyle.letterSpacing], and [TextStyle.wordSpacing] of the [TextStyle] set by this [DefaultTextStyle] widget through its [MediaQueryData.lineHeightScaleFactorOverride], [MediaQueryData.letterSpacingOverride], and [MediaQueryData.wordSpacingOverride] members.
+[Text] 组件的 [MediaQuery] 祖先节点仍可通过其 [MediaQueryData.lineHeightScaleFactorOverride]、[MediaQueryData.letterSpacingOverride] 和 [MediaQueryData.wordSpacingOverride] 成员，覆盖此 [DefaultTextStyle] 组件所设置的 [TextStyle] 中的 [TextStyle.height]、[TextStyle.letterSpacing] 和 [TextStyle.wordSpacing]。
 
 {@tool dartpad}
-This example shows how to use [DefaultTextStyle.merge] to create a default text style that inherits styling information from the current default text style and overrides some properties.
+此示例展示了如何使用 [DefaultTextStyle.merge] 创建一个默认文本样式，该样式继承当前默认文本样式的样式信息，并覆盖部分属性。
 
 ** See code in examples/api/lib/widgets/text/text.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedDefaultTextStyle], which animates changes in the text style smoothly over a given duration.
-- [DefaultTextStyleTransition], which takes a provided [Animation] to animate changes in text style smoothly over time.
+- [AnimatedDefaultTextStyle]：在给定的时长内平滑地为文本样式的变化添加动画。
+- [DefaultTextStyleTransition]：接收一个提供的 [Animation]，随时间平滑地为文本样式的变化添加动画。
 
 ## 构造函数
 
@@ -36,11 +36,11 @@ const DefaultTextStyle({
 })
 ```
 
-Creates a default text style for the given subtree.
+为给定子树创建一个默认文本样式。
 
-Consider using [DefaultTextStyle.merge] to inherit styling information from the current default text style for a given [BuildContext].
+可以考虑使用 [DefaultTextStyle.merge]，从给定 [BuildContext] 的当前默认文本样式中继承样式信息。
 
-The [maxLines] property may be null (and indeed defaults to null), but if it is not null, it must be greater than zero.
+[maxLines] 属性可以为 null（实际上默认值就是 null），但如果它不为 null，则必须大于零。
 
 ### fallback
 
@@ -48,11 +48,11 @@ The [maxLines] property may be null (and indeed defaults to null), but if it is 
 const DefaultTextStyle.fallback({Key? key})
 ```
 
-A const-constructable default text style that provides fallback values.
+一个可通过 const 构造的默认文本样式，提供回退值。
 
-Returned from [of] when the given [BuildContext] doesn't have an enclosing default text style.
+当给定的 [BuildContext] 没有外层默认文本样式时，[of] 会返回此值。
 
-This constructor creates a [DefaultTextStyle] with an invalid [child], which means the constructed value cannot be incorporated into the tree.
+此构造函数创建的 [DefaultTextStyle] 的 [child] 无效，这意味着构造出的值无法被并入组件树。
 
 ## 静态方法
 
@@ -72,13 +72,13 @@ Widget merge({
 })
 ```
 
-Creates a default text style that overrides the text styles in scope at this point in the widget tree.
+创建一个默认文本样式，覆盖组件树中此处作用域内的文本样式。
 
-The given [style] is merged with the [style] from the default text style for the [BuildContext] where the widget is inserted, and any of the other arguments that are not null replace the corresponding properties on that same default text style.
+给定的 [style] 会与该组件所插入的 [BuildContext] 对应默认文本样式中的 [style] 合并，其他非 null 的参数则会替换该默认文本样式中对应的属性。
 
-This constructor cannot be used to override the [maxLines] property of the ancestor with the value null, since null here is used to mean "defer to ancestor". To replace a non-null [maxLines] from an ancestor with the null value (to remove the restriction on number of lines), manually obtain the ambient [DefaultTextStyle] using [DefaultTextStyle.of], then create a new [DefaultTextStyle] using the [DefaultTextStyle.new] constructor directly. See the source below for an example of how to do this (since that's essentially what this constructor does).
+此构造函数不能用于把祖先节点的 [maxLines] 属性覆盖为 null，因为此处 null 的含义是"沿用祖先节点的值"。要用 null 值替换祖先节点非 null 的 [maxLines]（即取消行数限制），需手动通过 [DefaultTextStyle.of] 获取环境中的 [DefaultTextStyle]，然后直接使用 [DefaultTextStyle.new] 构造函数创建一个新的 [DefaultTextStyle]。具体做法可参见下方源码中的示例（因为这本质上就是此构造函数所做的事）。
 
-If a [textHeightBehavior] is provided, the existing configuration will be replaced completely. To retain part of the original [textHeightBehavior], manually obtain the ambient [DefaultTextStyle] using [DefaultTextStyle.of].
+如果提供了 [textHeightBehavior]，现有配置将被完全替换。要保留原 [textHeightBehavior] 的部分设置，需手动通过 [DefaultTextStyle.of] 获取环境中的 [DefaultTextStyle]。
 
 ### of
 
@@ -86,11 +86,11 @@ If a [textHeightBehavior] is provided, the existing configuration will be replac
 DefaultTextStyle of(BuildContext context)
 ```
 
-The closest instance of this class that encloses the given context.
+包含给定 context 的最近的此类实例。
 
-If no such instance exists, returns an instance created by [DefaultTextStyle.fallback], which contains fallback values.
+如果不存在这样的实例，则返回由 [DefaultTextStyle.fallback] 创建的、包含回退值的实例。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DefaultTextStyle style = DefaultTextStyle.of(context);
@@ -99,35 +99,41 @@ DefaultTextStyle style = DefaultTextStyle.of(context);
 ## 实例属性
 
 ### maxLines
-An optional maximum number of lines for the text to span, wrapping if necessary. If the text exceeds the given number of lines, it will be truncated according to [overflow].
 
-If this is 1, text will not wrap. Otherwise, text will be wrapped at the edge of the box.
+文本可跨越的最大行数（可选），超出部分会视需要换行。如果文本超出给定行数，将根据 [overflow] 进行截断。
 
-If this is non-null, it will override even explicit null values of [Text.maxLines].
+如果此值为 1，文本将不换行。否则，文本会在容器边缘处换行。
+
+如果此值非 null，即便 [Text.maxLines] 显式设为 null，也会被此值覆盖。
 
 ### overflow
-How visual overflow should be handled.
 
-If [softWrap] is true or null, the glyph causing overflow, and those that follow, will not be rendered. Otherwise, it will be shown with the given overflow option.
+应如何处理视觉溢出。
+
+如果 [softWrap] 为 true 或 null，导致溢出的字形及其后续字形将不会被渲染。否则，将按照给定的溢出选项显示。
 
 ### softWrap
-Whether the text should break at soft line breaks.
 
-If false, the glyphs in the text will be positioned as if there was unlimited horizontal space.
+文本是否应在软换行处换行。
 
-This also decides the [overflow] property's behavior. If this is true or null, the glyph causing overflow, and those that follow, will not be rendered.
+如果为 false，文本中的字形会被排列得如同拥有无限的水平空间。
+
+这也决定了 [overflow] 属性的行为。如果此值为 true 或 null，导致溢出的字形及其后续字形将不会被渲染。
 
 ### style
-The text style to apply.
+
+要应用的文本样式。
 
 ### textAlign
-How each line of text in the Text widget should be aligned horizontally.
+
+Text 组件中每行文本应如何水平对齐。
 
 ### textHeightBehavior
+
 {@macro dart.ui.textHeightBehavior}
 
 ### textWidthBasis
-The strategy to use when calculating the width of the Text.
 
-See [TextWidthBasis] for possible values and their implications.
+计算 Text 宽度时使用的策略。
 
+可能的取值及其含义参见 [TextWidthBasis]。

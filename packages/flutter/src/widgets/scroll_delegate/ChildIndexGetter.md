@@ -7,9 +7,8 @@ slug: ChildIndexGetter-typedef
 typedef ChildIndexGetter = int? Function(Key key)
 ```
 
-Called to find the new index of a child based on its `key` in case of reordering.
+在发生重新排序时，根据子组件的 `key` 查找其新索引。
 
-If the child with the `key` is no longer present, null is returned.
+若具有该 `key` 的子组件已不存在，则返回 null。
 
-Used by [SliverChildBuilderDelegate.findChildIndexCallback].
-
+由 [SliverChildBuilderDelegate.findChildIndexCallback] 使用。

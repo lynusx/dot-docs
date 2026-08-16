@@ -3,13 +3,13 @@ title: TextSelectionToolbarAnchors
 slug: TextSelectionToolbarAnchors-class
 ---
 
-The position information for a text selection toolbar.
+文本选择工具栏的位置信息。
 
-Typically, a menu will attempt to position itself at [primaryAnchor], and if that's not possible, then it will use [secondaryAnchor] instead, if it exists.
+通常，菜单会尝试将自身定位在 [primaryAnchor]，如果无法做到，则会改用 [secondaryAnchor]（如果存在的话）。
 
-See also:
+另请参阅：
 
-- [AdaptiveTextSelectionToolbar.anchors], which is of this type.
+- [AdaptiveTextSelectionToolbar.anchors]，其类型就是本类型。
 
 ## 构造函数
 
@@ -22,7 +22,7 @@ const TextSelectionToolbarAnchors({
 })
 ```
 
-Creates an instance of [TextSelectionToolbarAnchors] directly from the anchor points.
+直接根据锚点创建一个 [TextSelectionToolbarAnchors] 实例。
 
 ### fromSelection
 
@@ -35,7 +35,7 @@ TextSelectionToolbarAnchors.fromSelection({
 })
 ```
 
-Creates an instance of [TextSelectionToolbarAnchors] for some selection.
+为某个选区创建一个 [TextSelectionToolbarAnchors] 实例。
 
 ## 静态方法
 
@@ -50,15 +50,16 @@ Rect getSelectionRect(
 )
 ```
 
-Returns the [Rect] covering the given selection in the given [RenderBox] in global coordinates.
+以全局坐标返回覆盖给定 [RenderBox] 中给定选区的 [Rect]。
 
 ## 实例属性
 
 ### primaryAnchor
-The location that the toolbar should attempt to position itself at.
 
-If the toolbar doesn't fit at this location, use [secondaryAnchor] if it exists.
+工具栏应当尝试将自身定位到的位置。
+
+如果工具栏在该位置放不下，则在 [secondaryAnchor] 存在时使用它。
 
 ### secondaryAnchor
-The fallback position that should be used if [primaryAnchor] doesn't work.
 
+如果 [primaryAnchor] 不可行，应使用的备用位置。

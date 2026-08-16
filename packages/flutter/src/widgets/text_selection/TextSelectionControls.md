@@ -3,23 +3,23 @@ title: TextSelectionControls
 slug: TextSelectionControls-class
 ---
 
-An interface for building the selection UI, to be provided by the implementer of the toolbar widget.
+用于构建选择 UI 的接口，需要由工具栏组件的实现者提供。
 
-Parts of this class, including [buildToolbar], have been deprecated in favor of [EditableText.contextMenuBuilder], which is now the preferred way to customize the context menus.
+该类的部分内容（包括 [buildToolbar]）已被弃用，取而代之的是 [EditableText.contextMenuBuilder]，它现在是自定义上下文菜单的首选方式。
 
-## Use with [EditableText.contextMenuBuilder]
+## 与 [EditableText.contextMenuBuilder] 搭配使用
 
-For backwards compatibility during the deprecation period, when [EditableText.selectionControls] is set to an object that does not mix in [TextSelectionHandleControls], [EditableText.contextMenuBuilder] is ignored in favor of the deprecated [buildToolbar].
+为了在弃用过渡期间保持向后兼容，当 [EditableText.selectionControls] 被设置为一个未混入 [TextSelectionHandleControls] 的对象时，[EditableText.contextMenuBuilder] 会被忽略，转而使用已弃用的 [buildToolbar]。
 
-To migrate code from [buildToolbar] to the preferred [EditableText.contextMenuBuilder], while still using [buildHandle], mix in [TextSelectionHandleControls] into the [TextSelectionControls] subclass when moving any toolbar code to a callback passed to [EditableText.contextMenuBuilder].
+要将代码从 [buildToolbar] 迁移到首选的 [EditableText.contextMenuBuilder]（同时仍保留使用 [buildHandle]），需要在将任何工具栏代码迁移到传给 [EditableText.contextMenuBuilder] 的回调时，在 [TextSelectionControls] 子类中混入 [TextSelectionHandleControls]。
 
-In due course, [buildToolbar] will be removed, and the mixin will no longer be necessary as a way to flag to the framework that the code has been migrated and does not expect [buildToolbar] to be called.
+在适当的时候，[buildToolbar] 将被移除，届时该 mixin 也不再需要——它目前的作用是向框架标记代码已完成迁移，不再期望 [buildToolbar] 被调用。
 
-For more information, see <https://docs.flutter.dev/release/breaking-changes/context-menus>.
+更多信息见 <https://docs.flutter.dev/release/breaking-changes/context-menus>。
 
-See also:
+另请参阅：
 
-- [SelectionArea], which selects appropriate text selection controls based on the current platform.
+- [SelectionArea]，根据当前平台选择合适的文本选择控件。
 
 ## 实例方法
 
@@ -34,11 +34,11 @@ Widget buildHandle(
 ])
 ```
 
-Builds a selection handle of the given `type`.
+构建给定 `type` 的选择控制柄。
 
-The top left corner of this widget is positioned at the bottom of the selection position.
+该组件的左上角位于选择位置的底部。
 
-The supplied [onTap] should be invoked when the handle is tapped, if such interaction is allowed. As a counterexample, the default selection handle on iOS [cupertinoTextSelectionControls] does not call [onTap] at all, since its handles are not meant to be tapped.
+如果允许此类交互，在控制柄被点按时应调用传入的 [onTap]。作为反例，iOS 上默认的选择控制柄 [cupertinoTextSelectionControls] 完全不调用 [onTap]，因为它的控制柄本就不是设计用来点按的。
 
 ### buildToolbar
 
@@ -55,15 +55,15 @@ Widget buildToolbar(
 )
 ```
 
-Builds a toolbar near a text selection.
+在文本选区附近构建一个工具栏。
 
-Typically displays buttons for copying and pasting text.
+通常显示用于复制和粘贴文本的按钮。
 
-The [globalEditableRegion] parameter is the TextField size of the global coordinate system in logical pixels.
+[globalEditableRegion] 参数是全局坐标系下 TextField 的大小，单位为逻辑像素。
 
-The [textLineHeight] parameter is the [RenderEditable.preferredLineHeight] of the [RenderEditable] we are building a toolbar for.
+[textLineHeight] 参数是正在为其构建工具栏的 [RenderEditable] 的 [RenderEditable.preferredLineHeight]。
 
-The [selectionMidpoint] parameter is a general calculation midpoint parameter of the toolbar. More detailed position information is computable from the [endpoints] parameter.
+[selectionMidpoint] 参数是工具栏的一个通用的中点计算参数。更详细的位置信息可以根据 [endpoints] 参数计算得出。
 
 ### canCopy
 
@@ -71,11 +71,11 @@ The [selectionMidpoint] parameter is a general calculation midpoint parameter of
 bool canCopy(TextSelectionDelegate delegate)
 ```
 
-Whether the current selection of the text field managed by the given `delegate` can be copied to the [Clipboard].
+由给定 `delegate` 管理的文本框的当前选区是否可以复制到 [Clipboard]。
 
-By default, false is returned when nothing is selected in the text field.
+默认情况下，如果文本框中未选中任何内容，则返回 false。
 
-Subclasses can use this to decide if they should expose the copy functionality to the user.
+子类可以据此判断是否要向用户提供复制功能。
 
 ### canCut
 
@@ -83,11 +83,11 @@ Subclasses can use this to decide if they should expose the copy functionality t
 bool canCut(TextSelectionDelegate delegate)
 ```
 
-Whether the current selection of the text field managed by the given `delegate` can be removed from the text field and placed into the [Clipboard].
+由给定 `delegate` 管理的文本框的当前选区是否可以从文本框中移除并放入 [Clipboard]。
 
-By default, false is returned when nothing is selected in the text field.
+默认情况下，如果文本框中未选中任何内容，则返回 false。
 
-Subclasses can use this to decide if they should expose the cut functionality to the user.
+子类可以据此判断是否要向用户提供剪切功能。
 
 ### canPaste
 
@@ -95,11 +95,11 @@ Subclasses can use this to decide if they should expose the cut functionality to
 bool canPaste(TextSelectionDelegate delegate)
 ```
 
-Whether the text field managed by the given `delegate` supports pasting from the clipboard.
+由给定 `delegate` 管理的文本框是否支持从剪贴板粘贴。
 
-Subclasses can use this to decide if they should expose the paste functionality to the user.
+子类可以据此判断是否要向用户提供粘贴功能。
 
-This does not consider the contents of the clipboard. Subclasses may want to, for example, disallow pasting when the clipboard contains an empty string.
+此方法不考虑剪贴板的具体内容。例如，子类可能希望在剪贴板包含空字符串时禁止粘贴。
 
 ### canSelectAll
 
@@ -107,9 +107,9 @@ This does not consider the contents of the clipboard. Subclasses may want to, fo
 bool canSelectAll(TextSelectionDelegate delegate)
 ```
 
-Whether the current selection of the text field managed by the given `delegate` can be extended to include the entire content of the text field.
+由给定 `delegate` 管理的文本框的当前选区是否可以扩展到包含文本框的全部内容。
 
-Subclasses can use this to decide if they should expose the select all functionality to the user.
+子类可以据此判断是否要向用户提供全选功能。
 
 ### getHandleAnchor
 
@@ -120,7 +120,7 @@ Offset getHandleAnchor(
 )
 ```
 
-Get the anchor point of the handle relative to itself. The anchor point is the point that is aligned with a specific point in the text. A handle often visually "points to" that location.
+获取控制柄相对于自身的锚点。锚点是与文本中特定位置对齐的点，控制柄通常在视觉上“指向”该位置。
 
 ### getHandleSize
 
@@ -128,7 +128,7 @@ Get the anchor point of the handle relative to itself. The anchor point is the p
 Size getHandleSize(double textLineHeight)
 ```
 
-Returns the size of the selection handle.
+返回选择控制柄的大小。
 
 ### handleCopy
 
@@ -136,9 +136,9 @@ Returns the size of the selection handle.
 void handleCopy(TextSelectionDelegate delegate)
 ```
 
-Call [TextSelectionDelegate.copySelection] to copy current selection.
+调用 [TextSelectionDelegate.copySelection] 来复制当前选区。
 
-This is called by subclasses when their copy affordance is activated by the user.
+当用户激活子类的复制交互时，由子类调用此方法。
 
 ### handleCut
 
@@ -146,9 +146,9 @@ This is called by subclasses when their copy affordance is activated by the user
 void handleCut(TextSelectionDelegate delegate)
 ```
 
-Call [TextSelectionDelegate.cutSelection] to cut current selection.
+调用 [TextSelectionDelegate.cutSelection] 来剪切当前选区。
 
-This is called by subclasses when their cut affordance is activated by the user.
+当用户激活子类的剪切交互时，由子类调用此方法。
 
 ### handlePaste
 
@@ -156,11 +156,11 @@ This is called by subclasses when their cut affordance is activated by the user.
 Future<void> handlePaste(TextSelectionDelegate delegate)
 ```
 
-Call [TextSelectionDelegate.pasteText] to paste text.
+调用 [TextSelectionDelegate.pasteText] 来粘贴文本。
 
-This is called by subclasses when their paste affordance is activated by the user.
+当用户激活子类的粘贴交互时，由子类调用此方法。
 
-This function is asynchronous since interacting with the clipboard is asynchronous. Race conditions may exist with this API as currently implemented.
+由于与剪贴板的交互是异步的，此函数也是异步的。按目前的实现方式，此 API 可能存在竞态条件。
 
 ### handleSelectAll
 
@@ -168,9 +168,8 @@ This function is asynchronous since interacting with the clipboard is asynchrono
 void handleSelectAll(TextSelectionDelegate delegate)
 ```
 
-Call [TextSelectionDelegate.selectAll] to set the current selection to contain the entire text value.
+调用 [TextSelectionDelegate.selectAll]，将当前选区设置为包含整个文本值。
 
-Does not hide the toolbar.
+不会隐藏工具栏。
 
-This is called by subclasses when their select-all affordance is activated by the user.
-
+当用户激活子类的全选交互时，由子类调用此方法。

@@ -3,11 +3,11 @@ title: PlatformRouteInformationProvider
 slug: PlatformRouteInformationProvider-class
 ---
 
-The route information provider that propagates the platform route information changes.
+传播平台路由信息变化的路由信息提供者。
 
-This provider also reports the new route information from the [Router] widget back to engine using message channel method, the [SystemNavigator.routeInformationUpdated].
+此提供者还会通过消息通道方法 [SystemNavigator.routeInformationUpdated]，把来自 [Router] 组件的新路由信息报告回引擎。
 
-Each time [SystemNavigator.routeInformationUpdated] is called, the [SystemNavigator.selectMultiEntryHistory] method is also called. This overrides the initialization behavior of [Navigator.reportsRouteUpdateToEngine].
+每次调用 [SystemNavigator.routeInformationUpdated] 时，也会调用 [SystemNavigator.selectMultiEntryHistory] 方法。这会覆盖 [Navigator.reportsRouteUpdateToEngine] 的初始化行为。
 
 ## 构造函数
 
@@ -19,7 +19,6 @@ PlatformRouteInformationProvider({
 })
 ```
 
-Create a platform route information provider.
+创建一个平台路由信息提供者。
 
-Use the [initialRouteInformation] to set the default route information for this provider.
-
+使用 [initialRouteInformation] 为此提供者设置默认路由信息。

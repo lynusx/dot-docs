@@ -3,19 +3,19 @@ title: ClipPath
 slug: ClipPath-class
 ---
 
-A widget that clips its child using a path.
+一个使用路径裁剪其子组件的组件。
 
-Calls a callback on a delegate whenever the widget is to be painted. The callback returns a path and the widget prevents the child from painting outside the path.
+在每次该组件需要绘制时，都会在一个委托上调用一个回调函数。该回调返回一个路径，组件会阻止子组件在这个路径之外绘制。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=oAUebVIb-7s}
 
-Clipping to a path is expensive. Certain shapes have more optimized widgets:
+按路径裁剪的开销较大。对于某些特定形状，有更优化的组件可供选择：
 
-- To clip to a rectangle, consider [ClipRect].
-- To clip to an oval or circle, consider [ClipOval].
-- To clip to a rounded rectangle, consider [ClipRRect].
+- 要裁剪为矩形，可以考虑使用 [ClipRect]。
+- 要裁剪为椭圆或圆形，可以考虑使用 [ClipOval]。
+- 要裁剪为圆角矩形，可以考虑使用 [ClipRRect]。
 
-To clip to a particular [ShapeBorder], consider using either the [ClipPath.shape] static method or the [ShapeBorderClipper] custom clipper class.
+要裁剪为特定的 [ShapeBorder]，可以考虑使用 [ClipPath.shape] 静态方法，或者 [ShapeBorderClipper] 自定义裁剪类。
 
 ## 构造函数
 
@@ -30,11 +30,11 @@ const ClipPath({
 })
 ```
 
-Creates a path clip.
+创建一个路径裁剪。
 
-If [clipper] is null, the clip will be a rectangle that matches the layout size and location of the child. However, rather than use this default, consider using a [ClipRect], which can achieve the same effect more efficiently.
+如果 [clipper] 为 null，裁剪区域将是一个与子组件布局大小和位置一致的矩形。不过，与其使用这个默认行为，不如考虑使用 [ClipRect]，它能以更高效的方式实现相同的效果。
 
-If [clipBehavior] is [Clip.none], no clipping will be applied.
+如果 [clipBehavior] 为 [Clip.none]，则不会应用任何裁剪。
 
 ## 静态方法
 
@@ -49,19 +49,20 @@ Widget shape({
 })
 ```
 
-Creates a shape clip.
+创建一个形状裁剪。
 
-Uses a [ShapeBorderClipper] to configure the [ClipPath] to clip to the given [ShapeBorder].
+使用 [ShapeBorderClipper] 来配置 [ClipPath]，使其按给定的 [ShapeBorder] 进行裁剪。
 
 ## 实例属性
 
 ### clipBehavior
+
 {@macro flutter.rendering.ClipRectLayer.clipBehavior}
 
-Defaults to [Clip.antiAlias].
+默认为 [Clip.antiAlias]。
 
 ### clipper
-If non-null, determines which clip to use.
 
-The default clip, which is used if this property is null, is the bounding box rectangle of the widget. [ClipRect] is a more efficient way of obtaining that effect.
+如果非 null，决定使用哪种裁剪方式。
 
+如果该属性为 null，则使用的默认裁剪区域是该组件的外接矩形。[ClipRect] 是实现该效果的更高效方式。

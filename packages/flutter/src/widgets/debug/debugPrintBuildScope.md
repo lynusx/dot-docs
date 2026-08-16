@@ -3,13 +3,12 @@ title: debugPrintBuildScope
 slug: debugPrintBuildScope-variable
 ---
 
-Log all calls to [BuildOwner.buildScope].
+记录所有对 [BuildOwner.buildScope] 的调用。
 
-Combined with [debugPrintScheduleBuildForStacks], this allows you to track when a [State.setState] call gets serviced.
+与 [debugPrintScheduleBuildForStacks] 结合使用，可以追踪某次 [State.setState] 调用何时得到处理。
 
-Combined with [debugPrintRebuildDirtyWidgets] or [debugPrintBeginFrameBanner], this allows you to distinguish builds triggered by the initial mounting of a widget tree (e.g. in a call to [runApp]) from the regular builds triggered by the pipeline.
+与 [debugPrintRebuildDirtyWidgets] 或 [debugPrintBeginFrameBanner] 结合使用，可以区分由组件树初始挂载（例如在 [runApp] 调用中）触发的构建，与由渲染管线常规触发的构建。
 
-See also:
+另请参阅：
 
-- [WidgetsBinding.drawFrame], which pumps the build and rendering pipeline to generate a frame.
-
+- [WidgetsBinding.drawFrame]，它驱动构建与渲染管线以生成一帧画面。

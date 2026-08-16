@@ -3,21 +3,21 @@ title: SliverToBoxAdapter
 slug: SliverToBoxAdapter-class
 ---
 
-A sliver that contains a single box widget.
+一个包含单个 box 组件的 sliver。
 
-Slivers are special-purpose widgets that can be combined using a [CustomScrollView] to create custom scroll effects. A [SliverToBoxAdapter] is a basic sliver that creates a bridge back to one of the usual box-based widgets.
+Sliver 是一类特殊用途的组件，可以通过 [CustomScrollView] 组合使用来创建自定义滚动效果。[SliverToBoxAdapter] 是一个基础 sliver，它搭建了一座通往常规 box 类组件的桥梁。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要了解更多关于 sliver 的内容，请参阅 [CustomScrollView.slivers]。_
 
-Rather than using multiple [SliverToBoxAdapter] widgets to display multiple box widgets in a [CustomScrollView], consider using [SliverList], [SliverFixedExtentList], [SliverPrototypeExtentList], or [SliverGrid], which are more efficient because they instantiate only those children that are actually visible through the scroll view's viewport.
+如果要在 [CustomScrollView] 中显示多个 box 组件，与其使用多个 [SliverToBoxAdapter] 组件，不如考虑使用 [SliverList]、[SliverFixedExtentList]、[SliverPrototypeExtentList] 或 [SliverGrid]，它们的效率更高，因为它们只会实例化那些通过滚动视图的视口实际可见的子组件。
 
-See also:
+另请参阅：
 
-- [CustomScrollView], which displays a scrollable list of slivers.
-- [SliverList], which displays multiple box widgets in a linear array.
-- [SliverFixedExtentList], which displays multiple box widgets with the same main-axis extent in a linear array.
-- [SliverPrototypeExtentList], which displays multiple box widgets with the same main-axis extent as a prototype item, in a linear array.
-- [SliverGrid], which displays multiple box widgets in arbitrary positions.
+- [CustomScrollView]，显示一个可滚动的 sliver 列表。
+- [SliverList]，以线性数组的形式显示多个 box 组件。
+- [SliverFixedExtentList]，以线性数组的形式显示多个主轴方向尺寸相同的 box 组件。
+- [SliverPrototypeExtentList]，以线性数组的形式显示多个主轴方向尺寸与某个原型条目相同的 box 组件。
+- [SliverGrid]，在任意位置显示多个 box 组件。
 
 ## 构造函数
 
@@ -27,5 +27,4 @@ See also:
 const SliverToBoxAdapter({Key? key, Widget? child})
 ```
 
-Creates a sliver that contains a single box widget.
-
+创建一个包含单个 box 组件的 sliver。

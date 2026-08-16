@@ -3,15 +3,15 @@ title: TwoDimensionalChildBuilderDelegate
 slug: TwoDimensionalChildBuilderDelegate-class
 ---
 
-A delegate that supplies children for a [TwoDimensionalScrollView] using a builder callback.
+一个使用构建器回调为 [TwoDimensionalScrollView] 提供子组件的委托。
 
-The widgets returned from the builder callback are automatically wrapped in [RepaintBoundary] widgets if [addRepaintBoundaries] is true (also the default).
+如果 [addRepaintBoundaries] 为 true（同样是默认值），构建器回调返回的组件会自动被包裹在 [RepaintBoundary] 组件中。
 
-See also:
+另请参阅：
 
-- [TwoDimensionalChildListDelegate], which is a similar delegate that has an explicit two dimensional array of children.
-- [SliverChildBuilderDelegate], which is a delegate that uses a builder callback to construct the children in one dimension instead of two.
-- [SliverChildListDelegate], which is a delegate that has an explicit list of children in one dimension instead of two.
+- [TwoDimensionalChildListDelegate]，一个类似的委托，持有显式的二维子组件数组。
+- [SliverChildBuilderDelegate]，使用构建器回调在一维（而非二维）上构造子组件的委托。
+- [SliverChildListDelegate]，持有一维（而非二维）显式子组件列表的委托。
 
 ## 构造函数
 
@@ -27,58 +27,62 @@ TwoDimensionalChildBuilderDelegate({
 })
 ```
 
-Creates a delegate that supplies children for a [TwoDimensionalScrollView] using the given builder callback.
+创建一个使用给定构建器回调为 [TwoDimensionalScrollView] 提供子组件的委托。
 
 ## 实例属性
 
 ### addAutomaticKeepAlives
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addAutomaticKeepAlives}
 
 ### addRepaintBoundaries
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addRepaintBoundaries}
 
 ### builder
-Called to build children on demand.
 
-Implementors of [RenderTwoDimensionalViewport.layoutChildSequence] call this builder to create the children of the viewport. For [ChildVicinity] indices greater than [maxXIndex] or [maxYIndex], null will be returned by the default [build] implementation. This default behavior can be changed by overriding the build method.
+调用以按需构建子组件。
 
-Must return null if asked to build a widget with a [ChildVicinity] that does not exist.
+[RenderTwoDimensionalViewport.layoutChildSequence] 的实现者会调用此构建器来创建视口的子组件。对于超过 [maxXIndex] 或 [maxYIndex] 的 [ChildVicinity] 索引，默认的 [build] 实现将返回 null。可以通过重写 build 方法来改变这一默认行为。
 
-The delegate wraps the children returned by this builder in [RepaintBoundary] widgets if [addRepaintBoundaries] is true.
+如果被要求为不存在的 [ChildVicinity] 构建组件，必须返回 null。
+
+如果 [addRepaintBoundaries] 为 true，该委托会将此构建器返回的子组件包裹在 [RepaintBoundary] 组件中。
 
 ### maxXIndex
-no setter
-The maximum [ChildVicinity.xIndex] for children in the x axis.
+
+无 setter
+x 轴上子组件的最大 [ChildVicinity.xIndex]。
 
 {@template flutter.widgets.twoDimensionalChildBuilderDelegate.maxIndex}
-For each [ChildVicinity], the child's relative location is described in terms of x and y indices to facilitate a consistent visitor pattern for all children in the viewport.
+对于每个 [ChildVicinity]，子组件的相对位置都以 x、y 索引来描述，以便为视口中所有子组件提供一致的访问模式（visitor pattern）。
 
-This is fairly straightforward in the context of a table implementation, where there is usually the same number of columns in every row and vice versa, each aligned one after the other.
+在表格实现的场景下，这相当直观：每一行的列数通常相同，反之亦然，各行各列依次对齐排列。
 
-When plotting children more abstractly in two dimensional space, there may be more x indices for a given y index than another y index. An example of this would be a scatter plot where there are more children at the top of the graph than at the bottom.
+而当以更抽象的方式在二维空间中布置子组件时，某个 y 索引对应的 x 索引数量可能比另一个 y 索引更多。散点图就是一个例子：图表顶部的子组件数量可能比底部更多。
 
-If null, subclasses of [RenderTwoDimensionalViewport] can continue call on the [builder] until null has been returned for each known index of x and y. In some cases, null may not be a terminating result, such as a table with a merged cell spanning multiple indices. Refer to the [TwoDimensionalViewport] subclass to learn how this value is applied in the specific use case.
+如果为 null，[RenderTwoDimensionalViewport] 的子类可以持续调用 [builder]，直到已知的每个 x、y 索引都返回 null 为止。在某些情况下，null 未必是终止结果，例如某个跨越多个索引的合并单元格的表格。具体该值在特定用例中如何应用，请参阅相应的 [TwoDimensionalViewport] 子类。
 
-If not null, the value must be greater than or equal to -1, where -1 indicates there will be no children at all provided to the [TwoDimensionalViewport].
+如果不为 null，该值必须大于或等于 -1，其中 -1 表示不会为 [TwoDimensionalViewport] 提供任何子组件。
 
-If the value changes, the delegate will call [notifyListeners]. This informs the [RenderTwoDimensionalViewport] that any cached information from the delegate is invalid.
+如果该值发生变化，此委托将调用 [notifyListeners]，以此通知 [RenderTwoDimensionalViewport]：来自该委托的任何缓存信息均已失效。
 {@endtemplate}
 
-This value represents the greatest x index of all [ChildVicinity]s for the two dimensional scroll view.
+该值代表该二维滚动视图所有 [ChildVicinity] 中最大的 x 索引。
 
-See also:
+另请参阅：
 
-- [RenderTwoDimensionalViewport.buildOrObtainChildFor], the method that leads to calling on the delegate to build a child of the given [ChildVicinity].
+- [RenderTwoDimensionalViewport.buildOrObtainChildFor]，最终会调用该委托以构建给定 [ChildVicinity] 处子组件的方法。
 
 ### maxYIndex
-no setter
-The maximum [ChildVicinity.yIndex] for children in the y axis.
+
+无 setter
+y 轴上子组件的最大 [ChildVicinity.yIndex]。
 
 {@macro flutter.widgets.twoDimensionalChildBuilderDelegate.maxIndex}
 
-This value represents the greatest y index of all [ChildVicinity]s for the two dimensional scroll view.
+该值代表该二维滚动视图所有 [ChildVicinity] 中最大的 y 索引。
 
-See also:
+另请参阅：
 
-- [RenderTwoDimensionalViewport.buildOrObtainChildFor], the method that leads to calling on the delegate to build a child of the given [ChildVicinity].
-
+- [RenderTwoDimensionalViewport.buildOrObtainChildFor]，最终会调用该委托以构建给定 [ChildVicinity] 处子组件的方法。

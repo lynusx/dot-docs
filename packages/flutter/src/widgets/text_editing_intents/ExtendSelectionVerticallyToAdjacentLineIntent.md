@@ -3,7 +3,7 @@ title: ExtendSelectionVerticallyToAdjacentLineIntent
 slug: ExtendSelectionVerticallyToAdjacentLineIntent-class
 ---
 
-Extends, or moves the current selection from the current [TextSelection.extent] position to the closest position on the adjacent line.
+将当前选区从当前 [TextSelection.extent] 位置扩展（或移动）到相邻行上最接近的位置。
 
 ## 构造函数
 
@@ -16,5 +16,4 @@ const ExtendSelectionVerticallyToAdjacentLineIntent({
 })
 ```
 
-Creates an [ExtendSelectionVerticallyToAdjacentLineIntent].
-
+创建一个 [ExtendSelectionVerticallyToAdjacentLineIntent]。

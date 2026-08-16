@@ -3,19 +3,19 @@ title: ShrinkWrappingViewport
 slug: ShrinkWrappingViewport-class
 ---
 
-A widget that is bigger on the inside and shrink wraps its children in the main axis.
+一个内部空间比外观看起来更大、并在主轴方向上对其子组件进行收缩包裹（shrink wrap）的组件。
 
-[ShrinkWrappingViewport] displays a subset of its children according to its own dimensions and the given [offset]. As the offset varies, different children are visible through the viewport.
+[ShrinkWrappingViewport] 会根据自身的尺寸和给定的 [offset]，显示其子组件的一个子集。随着 offset 变化，通过该视口可见的子组件也会随之变化。
 
-[ShrinkWrappingViewport] differs from [Viewport] in that [Viewport] expands to fill the main axis whereas [ShrinkWrappingViewport] sizes itself to match its children in the main axis. This shrink wrapping behavior is expensive because the children, and hence the viewport, could potentially change size whenever the [offset] changes (e.g., because of a collapsing header).
+[ShrinkWrappingViewport] 与 [Viewport] 的区别在于：[Viewport] 会在主轴方向上扩展以填满可用空间，而 [ShrinkWrappingViewport] 会调整自身尺寸以匹配其子组件在主轴方向上的尺寸。这种收缩包裹行为的开销较大，因为每当 [offset] 变化时（例如由于头部折叠），子组件乃至视口本身的尺寸都可能发生变化。
 
-[ShrinkWrappingViewport] cannot contain box children directly. Instead, use a [SliverList], [SliverFixedExtentList], [SliverGrid], or a [SliverToBoxAdapter], for example.
+[ShrinkWrappingViewport] 不能直接包含 box 类型的子组件。作为替代，可以使用例如 [SliverList]、[SliverFixedExtentList]、[SliverGrid] 或 [SliverToBoxAdapter]。
 
-See also:
+另请参阅：
 
-- [ListView], [PageView], [GridView], and [CustomScrollView], which combine [Scrollable] and [ShrinkWrappingViewport] into widgets that are easier to use.
-- [SliverToBoxAdapter], which allows a box widget to be placed inside a sliver context (the opposite of this widget).
-- [Viewport], a viewport that does not shrink-wrap its contents.
+- [ListView]、[PageView]、[GridView] 和 [CustomScrollView]：它们将 [Scrollable] 和 [ShrinkWrappingViewport] 组合成了更易于使用的组件。
+- [SliverToBoxAdapter]：允许把 box 类型的组件放置在 sliver 上下文中（与本组件的作用相反）。
+- [Viewport]：一个不对其内容进行收缩包裹的视口。
 
 ## 构造函数
 
@@ -36,51 +36,58 @@ const ShrinkWrappingViewport({
 })
 ```
 
-Creates a widget that is bigger on the inside and shrink wraps its children in the main axis.
+创建一个内部空间比外观看起来更大、并在主轴方向上对其子组件进行收缩包裹的组件。
 
-The viewport listens to the [offset], which means you do not need to rebuild this widget when the [offset] changes.
+该视口会监听 [offset]，这意味着当 [offset] 变化时，你无需重建该组件。
 
 ## 实例属性
 
 ### axisDirection
-The direction in which the [offset]'s [ViewportOffset.pixels] increases.
 
-For example, if the [axisDirection] is [AxisDirection.down], a scroll offset of zero is at the top of the viewport and increases towards the bottom of the viewport.
+[offset] 的 [ViewportOffset.pixels] 增大的方向。
+
+例如，如果 [axisDirection] 为 [AxisDirection.down]，那么滚动偏移为零时位于视口顶部，并随偏移增大向视口底部移动。
 
 ### cacheExtent
+
 {@macro flutter.rendering.RenderViewportBase.cacheExtent}
 
-See also:
+另请参阅：
 
-- [cacheExtentStyle], which controls the units of the [cacheExtent].
+- [cacheExtentStyle]：控制 [cacheExtent] 所使用的单位。
 
 ### cacheExtentStyle
+
 {@macro flutter.rendering.RenderViewportBase.cacheExtentStyle}
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### crossAxisDirection
-The direction in which child should be laid out in the cross axis.
 
-If the [axisDirection] is [AxisDirection.down] or [AxisDirection.up], this property defaults to [AxisDirection.left] if the ambient [Directionality] is [TextDirection.rtl] and [AxisDirection.right] if the ambient [Directionality] is [TextDirection.ltr].
+子组件在交叉轴方向上应布局的方向。
 
-If the [axisDirection] is [AxisDirection.left] or [AxisDirection.right], this property defaults to [AxisDirection.down].
+如果 [axisDirection] 为 [AxisDirection.down] 或 [AxisDirection.up]，当环境中的 [Directionality] 为 [TextDirection.rtl] 时，该属性默认为 [AxisDirection.left]；当环境中的 [Directionality] 为 [TextDirection.ltr] 时，默认为 [AxisDirection.right]。
+
+如果 [axisDirection] 为 [AxisDirection.left] 或 [AxisDirection.right]，该属性默认为 [AxisDirection.down]。
 
 ### offset
-Which part of the content inside the viewport should be visible.
 
-The [ViewportOffset.pixels] value determines the scroll offset that the viewport uses to select which part of its content to display. As the user scrolls the viewport, this value changes, which changes the content that is displayed.
+视口内应显示内容的哪一部分。
 
-Typically a [ScrollPosition].
+[ViewportOffset.pixels] 的值决定了视口用来选择显示哪部分内容的滚动偏移量。当用户滚动视口时，该值会发生变化，从而改变所显示的内容。
+
+通常为一个 [ScrollPosition]。
 
 ### paintOrder
+
 {@macro flutter.rendering.RenderViewportBase.paintOrder}
 
-Defaults to [SliverPaintOrder.firstIsTop].
+默认为 [SliverPaintOrder.firstIsTop]。
 
 ### scrollCacheExtent
-{@macro flutter.rendering.RenderViewportBase.scrollCacheExtent}
 
+{@macro flutter.rendering.RenderViewportBase.scrollCacheExtent}

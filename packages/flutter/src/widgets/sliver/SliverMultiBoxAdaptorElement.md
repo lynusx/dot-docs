@@ -3,9 +3,9 @@ title: SliverMultiBoxAdaptorElement
 slug: SliverMultiBoxAdaptorElement-class
 ---
 
-An element that lazily builds children for a [SliverMultiBoxAdaptorWidget].
+一个为 [SliverMultiBoxAdaptorWidget] 懒加载构建子组件的元素（Element）。
 
-Implements [RenderSliverBoxChildManager], which lets this element manage the children of subclasses of [RenderSliverMultiBoxAdaptor].
+实现了 [RenderSliverBoxChildManager]，使该元素能够管理 [RenderSliverMultiBoxAdaptor] 各子类的子组件。
 
 ## 构造函数
 
@@ -18,7 +18,6 @@ SliverMultiBoxAdaptorElement(
 })
 ```
 
-Creates an element that lazily builds children for the given widget.
+创建一个为给定组件懒加载构建子组件的元素。
 
-If `replaceMovedChildren` is set to true, a new child is proactively inflate for the index that was previously occupied by a child that moved to a new index. The layout offset of the moved child is copied over to the new child. RenderObjects, that depend on the layout offset of existing children during [RenderObject.performLayout] should set this to true (example: [RenderSliverList]). For RenderObjects that figure out the layout offset of their children without looking at the layout offset of existing children this should be set to false (example: [RenderSliverFixedExtentList]) to avoid inflating unnecessary children.
-
+如果 `replaceMovedChildren` 设置为 true，会主动为之前被某个已移动到新索引的子组件占用的索引位置扩容（inflate）出一个新的子组件。被移动子组件的布局偏移量会被复制给这个新的子组件。对于在 [RenderObject.performLayout] 过程中依赖现有子组件布局偏移量的渲染对象（RenderObject），应将此项设置为 true（例如 [RenderSliverList]）。对于在计算子组件布局偏移量时无需查看现有子组件布局偏移量的渲染对象，应将此项设置为 false（例如 [RenderSliverFixedExtentList]），以避免扩容出不必要的子组件。

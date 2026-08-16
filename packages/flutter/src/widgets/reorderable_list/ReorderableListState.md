@@ -3,9 +3,9 @@ title: ReorderableListState
 slug: ReorderableListState-class
 ---
 
-The state for a list that allows the user to interactively reorder the list items.
+允许用户以交互方式重新排序列表项的列表状态。
 
-An app that needs to start a new item drag or cancel an existing one can refer to the [ReorderableList]'s state with a global key:
+需要开始新的条目拖拽或取消现有拖拽的应用程序，可以用全局键引用 [ReorderableList] 的状态：
 
 ```dart
 GlobalKey<ReorderableListState> listKey = GlobalKey<ReorderableListState>();
@@ -32,11 +32,11 @@ listKey.currentState!.cancelReorder();
 void cancelReorder()
 ```
 
-Cancel any item drag in progress.
+取消任何正在进行的条目拖拽。
 
-This should be called before any major changes to the item list occur so that any item drags will not get confused by changes to the underlying list.
+在对条目列表进行任何重大更改之前应当先调用此方法，以避免正在进行的条目拖拽因底层列表的更改而出现混乱。
 
-If no drag is active, this will do nothing.
+如果没有正在进行的拖拽，此方法不会执行任何操作。
 
 ### startItemDragReorder
 
@@ -48,9 +48,8 @@ void startItemDragReorder({
 })
 ```
 
-Initiate the dragging of the item at [index] that was started with the pointer down [event].
+启动对位于 [index] 处的条目的拖拽，该拖拽由指针按下的 [event] 触发。
 
-The given [recognizer] will be used to recognize and start the drag item tracking and lead to either an item reorder, or a canceled drag. The list will take ownership of the returned recognizer and will dispose it when it is no longer needed.
+给定的 [recognizer] 将用于识别并开始拖拽条目的跟踪，最终导致条目重新排序或拖拽被取消。列表将取得返回的识别器的所有权，并在不再需要时将其释放。
 
-Most applications will not use this directly, but will wrap the item (or part of the item, like a drag handle) in either a [ReorderableDragStartListener] or [ReorderableDelayedDragStartListener] which call this for the application.
-
+大多数应用程序不会直接使用此方法，而是会用 [ReorderableDragStartListener] 或 [ReorderableDelayedDragStartListener] 包装条目（或条目的一部分，例如拖拽手柄），由它们代为调用此方法。

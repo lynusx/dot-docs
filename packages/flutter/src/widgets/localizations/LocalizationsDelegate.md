@@ -3,11 +3,11 @@ title: LocalizationsDelegate
 slug: LocalizationsDelegate-class
 ---
 
-A factory for a set of localized resources of type `T`, to be loaded by a [Localizations] widget.
+一个类型为 `T` 的本地化资源集合的工厂，供 [Localizations] 组件加载使用。
 
-Typical applications have one [Localizations] widget which is created by the [WidgetsApp] and configured with the app's `localizationsDelegates` parameter (a list of delegates). The delegate's [type] is used to identify the object created by an individual delegate's [load] method.
+典型的应用只有一个 [Localizations] 组件，它由 [WidgetsApp] 创建，并通过应用的 `localizationsDelegates` 参数（一个 delegate 列表）进行配置。该 delegate 的 [type] 用于标识由某个具体 delegate 的 [load] 方法所创建的对象。
 
-An example of a class used as the value of `T` here would be [MaterialLocalizations].
+这里作为 `T` 值使用的类的一个示例是 [MaterialLocalizations]。
 
 ## 构造函数
 
@@ -17,21 +17,22 @@ An example of a class used as the value of `T` here would be [MaterialLocalizati
 const LocalizationsDelegate()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类得以提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 实例属性
 
 ### type
-no setter
-The type of the object returned by the [load] method, T by default.
 
-This type is used to retrieve the object "loaded" by this [LocalizationsDelegate] from the [Localizations] inherited widget. For example the object loaded by `LocalizationsDelegate<Foo>` would be retrieved with:
+无 setter
+[load] 方法返回的对象类型，默认为 T。
+
+此类型用于从 [Localizations] 继承组件中获取由此 [LocalizationsDelegate] "加载"的对象。例如，由 `LocalizationsDelegate<Foo>` 加载的对象可以这样获取：
 
 ```dart
 Foo foo = Localizations.of<Foo>(context, Foo)!;
 ```
 
-It's rarely necessary to override this getter.
+通常很少需要重写此 getter。
 
 ## 实例方法
 
@@ -41,9 +42,9 @@ It's rarely necessary to override this getter.
 bool isSupported(Locale locale)
 ```
 
-Whether resources for the given locale can be loaded by this delegate.
+此 delegate 是否能加载给定 locale 的资源。
 
-Return true if the instance of `T` loaded by this delegate's [load] method supports the given `locale`'s language.
+如果此 delegate 的 [load] 方法所加载的 `T` 实例支持给定 `locale` 的语言，则返回 true。
 
 ### load
 
@@ -51,9 +52,9 @@ Return true if the instance of `T` loaded by this delegate's [load] method suppo
 Future<T> load(Locale locale)
 ```
 
-Start loading the resources for `locale`. The returned future completes when the resources have finished loading.
+开始加载 `locale` 对应的资源。资源加载完成后，返回的 future 会完成。
 
-It's assumed that this method will return an object that contains a collection of related string resources (typically defined with one method per resource). The object will be retrieved with [Localizations.of].
+假定此方法会返回一个包含相关字符串资源集合的对象（通常每个资源对应一个方法）。该对象将通过 [Localizations.of] 获取。
 
 ### shouldReload
 
@@ -61,7 +62,6 @@ It's assumed that this method will return an object that contains a collection o
 bool shouldReload(covariant LocalizationsDelegate<T> old)
 ```
 
-Returns true if the resources for this delegate should be loaded again by calling the [load] method.
+如果此 delegate 的资源应该通过调用 [load] 方法重新加载，则返回 true。
 
-This method is called whenever its [Localizations] widget is rebuilt. If it returns true then dependent widgets will be rebuilt after [load] has completed.
-
+每当其 [Localizations] 组件被重建时，都会调用此方法。如果返回 true，则依赖它的组件将在 [load] 完成后被重建。

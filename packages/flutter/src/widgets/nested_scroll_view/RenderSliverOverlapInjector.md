@@ -3,9 +3,9 @@ title: RenderSliverOverlapInjector
 slug: RenderSliverOverlapInjector-class
 ---
 
-A sliver that has a sliver geometry based on the values stored in a [SliverOverlapAbsorberHandle].
+一个 sliver，其几何信息基于存储在 [SliverOverlapAbsorberHandle] 中的值确定。
 
-The [RenderSliverOverlapAbsorber] must be an earlier descendant of a common ancestor [RenderViewport] (probably a [RenderNestedScrollViewViewport]), so that it will always be laid out before the [RenderSliverOverlapInjector] during a particular frame.
+[RenderSliverOverlapAbsorber] 必须是共同祖先 [RenderViewport]（很可能是一个 [RenderNestedScrollViewViewport]）中较早的后代节点，这样才能保证在某一帧中它总是先于 [RenderSliverOverlapInjector] 完成布局。
 
 ## 构造函数
 
@@ -15,13 +15,13 @@ The [RenderSliverOverlapAbsorber] must be an earlier descendant of a common ance
 RenderSliverOverlapInjector({required SliverOverlapAbsorberHandle handle})
 ```
 
-Creates a sliver that is as tall as the value of the given [handle]'s extent.
+创建一个高度等于给定 [handle] 的范围值的 sliver。
 
 ## 实例属性
 
 ### handle
-no setter
-The object that specifies how wide to make the gap injected by this render object.
 
-This should be a handle owned by a [RenderSliverOverlapAbsorber] and a [RenderNestedScrollViewViewport].
+无 setter
+指定该渲染对象所注入间隙宽度的对象。
 
+这应该是一个由 [RenderSliverOverlapAbsorber] 和 [RenderNestedScrollViewViewport] 所拥有的 handle。

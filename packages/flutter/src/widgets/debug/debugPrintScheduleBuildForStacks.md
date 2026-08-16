@@ -3,13 +3,12 @@ title: debugPrintScheduleBuildForStacks
 slug: debugPrintScheduleBuildForStacks-variable
 ---
 
-Log the call stacks that mark widgets as needing to be rebuilt.
+记录把组件标记为需要重建的调用栈。
 
-This is called whenever [BuildOwner.scheduleBuildFor] adds an element to the dirty list. Typically this is as a result of [Element.markNeedsBuild] being called, which itself is usually a result of [State.setState] being called.
+每当 [BuildOwner.scheduleBuildFor] 把某个元素加入脏列表时都会触发这一记录。这通常是调用了 [Element.markNeedsBuild] 的结果，而后者本身通常又是调用 [State.setState] 的结果。
 
-To see when a widget is rebuilt, see [debugPrintRebuildDirtyWidgets].
+要查看组件何时被重建，参见 [debugPrintRebuildDirtyWidgets]。
 
-To see when the dirty list is flushed, see [debugPrintBuildScope].
+要查看脏列表何时被清空，参见 [debugPrintBuildScope]。
 
-To see when a frame is scheduled, see [debugPrintScheduleFrameStacks].
-
+要查看帧何时被调度，参见 [debugPrintScheduleFrameStacks]。

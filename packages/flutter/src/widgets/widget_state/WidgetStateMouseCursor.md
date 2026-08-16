@@ -3,24 +3,24 @@ title: WidgetStateMouseCursor
 slug: WidgetStateMouseCursor-class
 ---
 
-Defines a [MouseCursor] whose value depends on a set of [WidgetState]s which represent the interactive state of a component.
+定义一个 [MouseCursor]，其值取决于一组表示组件交互状态的 [WidgetState]。
 
-This kind of [MouseCursor] is useful when the set of interactive actions a widget supports varies with its state. For example, a mouse pointer hovering over a disabled [ListTile] should not display [SystemMouseCursors.click], since a disabled list tile doesn't respond to mouse clicks. [ListTile]'s default mouse cursor is a [WidgetStateMouseCursor.clickable], which resolves to [SystemMouseCursors.basic] when the button is disabled.
+当组件支持的交互操作会随其状态变化时，这种 [MouseCursor] 很有用。例如，鼠标指针悬停在禁用的 [ListTile] 上时不应显示 [SystemMouseCursors.click]，因为禁用的列表项不响应鼠标点击。[ListTile] 的默认鼠标光标是 [WidgetStateMouseCursor.clickable]，当按钮被禁用时，它会解析为 [SystemMouseCursors.basic]。
 
-This class should only be used for parameters that document their support for [WidgetStateMouseCursor].
+该类仅应在文档中明确支持 [WidgetStateMouseCursor] 的参数上使用。
 
-A [WidgetStateMouseCursor] can be created in one of the following ways: 1. Create a subclass of [WidgetStateMouseCursor] and implement the abstract `resolve` method. 2. Use [WidgetStateMouseCursor.resolveWith] and pass in a callback that will be used to resolve the color in the given states. 3. Use [WidgetStateMouseCursor.fromMap] to assign a value using a [WidgetStateMap].
+创建 [WidgetStateMouseCursor] 有以下几种方式：1. 创建 [WidgetStateMouseCursor] 的子类并实现抽象方法 `resolve`。2. 使用 [WidgetStateMouseCursor.resolveWith]，传入一个回调函数，用于在给定状态下解析颜色。3. 使用 [WidgetStateMouseCursor.fromMap]，通过 [WidgetStateMap] 来赋值。
 
 {@tool dartpad}
-This example defines a mouse cursor that resolves to [SystemMouseCursors.forbidden] when its widget is disabled.
+本示例定义了一个鼠标光标，当其组件被禁用时会解析为 [SystemMouseCursors.forbidden]。
 
 ** See code in examples/api/lib/widgets/widget_state/widget_state_mouse_cursor.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [MouseCursor] for introduction on the mouse cursor system.
-- [SystemMouseCursors], which defines cursors that are supported by native platforms.
+- [MouseCursor]，鼠标光标系统的介绍。
+- [SystemMouseCursors]，定义了原生平台支持的光标。
 
 ## 构造函数
 
@@ -30,7 +30,7 @@ See also:
 const WidgetStateMouseCursor()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。该构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ### fromMap
 
@@ -38,10 +38,10 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const WidgetStateMouseCursor.fromMap(WidgetStateMap<MouseCursor> map)
 ```
 
-Creates a [WidgetStateMouseCursor] from a [WidgetStateMap].
+通过 [WidgetStateMap] 创建一个 [WidgetStateMouseCursor]。
 
 {@macro flutter.widgets.WidgetStateProperty.fromMap}
-It should only be used with classes that document support for [WidgetStateMouseCursor] (throws an error if used as a regular [MouseCursor].)
+仅应在文档中明确支持 [WidgetStateMouseCursor] 的类上使用（若将其作为普通 [MouseCursor] 使用则会抛出错误）。
 
 ### resolveWith
 
@@ -52,34 +52,37 @@ const WidgetStateMouseCursor.resolveWith(
 })
 ```
 
-Creates a [WidgetStateMouseCursor] using a [WidgetPropertyResolver] callback.
+通过 [WidgetPropertyResolver] 回调函数创建一个 [WidgetStateMouseCursor]。
 
-A [debugDescription] may optionally be provided.
+可以选择性地提供 [debugDescription]。
 
-If used as a regular [MouseCursor], the cursor resolved in the default state (the empty set of states) will be used.
+若将其作为普通 [MouseCursor] 使用，则会使用在默认状态（空状态集合）下解析出的光标。
 
 ## 静态属性
 
 ### adaptiveClickable
-A platform-adaptive mouse cursor for clickable widgets, which resolves differently based on the widget's state and the platform.
 
-On web platforms, this cursor resolves to [SystemMouseCursors.click] by default. If the widget is disabled, it resolves to [SystemMouseCursors.basic].
+一种平台自适应的可点击组件鼠标光标，会根据组件状态和平台不同而解析出不同结果。
 
-On non-web platforms, this cursor always resolves to [SystemMouseCursors.basic].
+在 Web 平台上，该光标默认解析为 [SystemMouseCursors.click]；若组件被禁用，则解析为 [SystemMouseCursors.basic]。
 
-This cursor is commonly used for interactive widgets like buttons. The difference in behavior across platforms reflects native conventions (e.g., web uses a hand pointer for buttons, while desktop platforms do not).
+在非 Web 平台上，该光标始终解析为 [SystemMouseCursors.basic]。
+
+该光标常用于按钮等可交互组件。不同平台间的行为差异反映了各自的原生惯例（例如 Web 平台按钮使用手形指针，而桌面平台则不使用）。
 
 ### clickable
-A mouse cursor for clickable widgets, which resolves differently when the widget is disabled.
 
-By default this cursor resolves to [SystemMouseCursors.click]. If the widget is disabled, the cursor resolves to [SystemMouseCursors.basic].
+一种可点击组件的鼠标光标，当组件被禁用时会解析出不同结果。
+
+该光标默认解析为 [SystemMouseCursors.click]；若组件被禁用，则解析为 [SystemMouseCursors.basic]。
 
 ### textable
-A mouse cursor for widgets related to text, which resolves differently when the widget is disabled.
 
-By default this cursor resolves to [SystemMouseCursors.text]. If the widget is disabled, the cursor resolves to [SystemMouseCursors.basic].
+一种与文本相关组件的鼠标光标，当组件被禁用时会解析出不同结果。
 
-This cursor is the default for many widgets.
+该光标默认解析为 [SystemMouseCursors.text]；若组件被禁用，则解析为 [SystemMouseCursors.basic]。
+
+该光标是许多组件的默认光标。
 
 ## 实例方法
 
@@ -90,5 +93,4 @@ MouseCursor resolve(Set<WidgetState> states)
 ```
 
 override
-Returns a [MouseCursor] that's to be used when a component is in the specified state.
-
+返回组件处于指定状态时应使用的 [MouseCursor]。

@@ -3,13 +3,12 @@ title: debugFocusChanges
 slug: debugFocusChanges-variable
 ---
 
-Setting to true will cause extensive logging to occur when focus changes occur.
+设为 true 会导致在焦点发生变化时产生大量的日志记录。
 
-Can be used to debug focus issues: each time the focus changes, the focus tree will be printed and requests for focus and other focus operations will be logged.
+可用于调试焦点相关的问题：每次焦点发生变化时，都会打印焦点树，并记录焦点请求及其他焦点相关操作的日志。
 
-This has no effect in release builds.
+在发布构建中没有任何效果。
 
-See also:
+另请参阅：
 
-- [debugPaintFocusBoxes], which draws boxes around focus nodes.
-
+- [debugPaintFocusBoxes]：在焦点节点周围绘制方框。

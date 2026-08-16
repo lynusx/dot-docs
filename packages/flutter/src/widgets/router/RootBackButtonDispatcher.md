@@ -3,9 +3,9 @@ title: RootBackButtonDispatcher
 slug: RootBackButtonDispatcher-class
 ---
 
-The default implementation of back button dispatcher for the root router.
+根路由器（root router）的返回按钮分发器的默认实现。
 
-This dispatcher listens to platform pop route notifications. When the platform wants to pop the current route, this dispatcher calls the [BackButtonDispatcher.invokeCallback] method to handle the request.
+此分发器会监听平台的弹出路由通知。当平台想要弹出当前路由时，此分发器会调用 [BackButtonDispatcher.invokeCallback] 方法来处理该请求。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ This dispatcher listens to platform pop route notifications. When the platform w
 RootBackButtonDispatcher()
 ```
 
-Create a root back button dispatcher.
-
+创建一个根返回按钮分发器。

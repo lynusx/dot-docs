@@ -8,5 +8,4 @@ typedef SliverLayoutWidgetBuilder =
     Widget Function(BuildContext context, SliverConstraints constraints)
 ```
 
-The signature of the [SliverLayoutBuilder] builder function.
-
+[SliverLayoutBuilder] 构建器函数的签名。

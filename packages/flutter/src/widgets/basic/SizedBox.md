@@ -3,19 +3,19 @@ title: SizedBox
 slug: SizedBox-class
 ---
 
-A box with a specified size.
+一个具有指定尺寸的盒子。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=EHPu_DzRfqA}
 
-If given a child, this widget will try to size its child as close to the specified [height] and [width] as possible given the parent's constraints. If either the width or height is null, this widget will try to size itself to match the child's size in that dimension. If the child's size depends on the size of its parent, the height and width must be provided.
+如果给定了子组件，该组件会在父组件约束允许的范围内，尽量让子组件的尺寸接近指定的 [height] 和 [width]。如果 width 或 height 为 null，该组件会尝试让自身在对应维度上与子组件的尺寸一致。如果子组件的尺寸依赖于其父组件的尺寸，则必须提供 height 和 width。
 
-If not given a child, [SizedBox] will try to size itself as close to the specified height and width as possible given the parent's constraints. If [height] or [width] is null or unspecified, it will be treated as zero.
+如果没有给定子组件，[SizedBox] 会在父组件约束允许的范围内，尽量让自身尺寸接近指定的 height 和 width。如果 [height] 或 [width] 为 null 或未指定，会被当作 0 处理。
 
-The [SizedBox.expand] constructor can be used to make a [SizedBox] that sizes itself to fit the parent. It is equivalent to setting [width] and [height] to [double.infinity].
+可以使用 [SizedBox.expand] 构造函数创建一个 [SizedBox]，使其自身尺寸与父组件相匹配。这等价于将 [width] 和 [height] 都设为 [double.infinity]。
 
 {@tool snippet}
 
-This snippet makes the child widget (a [Card] with some [Text]) have the exact size 200x300, parental constraints permitting:
+在父组件约束允许的情况下，这段代码片段会让子组件（一个带有 [Text] 的 [Card]）拥有精确的 200x300 尺寸：
 
 ```dart
 const SizedBox(
@@ -24,17 +24,18 @@ const SizedBox(
   child: Card(child: Text('Hello World!')),
 )
 ```
+
 {@end-tool}
 
-## Troubleshooting
+## 故障排查
 
-### Why is my [SizedBox] ignored?
+### 为什么我的 [SizedBox] 不生效？
 
-In Flutter's layout protocol constraints go down, and sizes go up. A widget must respect the constraints passed by its parent. This can cause a [SizedBox]'s values to be ignored:
+在 Flutter 的布局协议中，约束（constraints）沿组件树向下传递，而尺寸（sizes）沿组件树向上传递。组件必须遵守其父组件传下来的约束。这可能导致 [SizedBox] 设置的值被忽略：
 
 {@tool snippet}
 
-This snippet makes the [ColoredBox] size 200x200. The 100x100 size is ignored because it is incompatible with its parent constraints of exactly 200x200:
+这段代码片段让 [ColoredBox] 的尺寸变为 200x200。100x100 的尺寸设置被忽略了，因为它与父组件精确为 200x200 的约束不兼容：
 
 ```dart
 const SizedBox(
@@ -47,19 +48,20 @@ const SizedBox(
   ),
 )
 ```
+
 {@end-tool}
 
-This can be fixed by wrapping the child [SizedBox] in a widget that lets it be any size up to the size of the parent, such as [Center] or [Align].
+解决方法是把子组件 [SizedBox] 包裹在一个允许其尺寸在父组件尺寸范围内任意变化的组件中，比如 [Center] 或 [Align]。
 
-See also:
+另请参阅：
 
-- [ConstrainedBox], a more generic version of this class that takes arbitrary [BoxConstraints] instead of an explicit width and height.
-- [UnconstrainedBox], a container that tries to let its child draw without constraints.
-- [FractionallySizedBox], a widget that sizes its child to a fraction of the total available space.
-- [AspectRatio], a widget that attempts to fit within the parent's constraints while also sizing its child to match a given aspect ratio.
-- [FittedBox], which sizes and positions its child widget to fit the parent according to a given [BoxFit] discipline.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
-- [Understanding constraints](https://docs.flutter.dev/ui/layout/constraints), an in-depth article about layout in Flutter.
+- [ConstrainedBox]，该类更通用的版本，接受任意的 [BoxConstraints] 而不是显式的宽度和高度。
+- [UnconstrainedBox]，一个尝试让子组件不受约束进行绘制的容器。
+- [FractionallySizedBox]，一个按可用空间的一部分来设置子组件尺寸的组件。
+- [AspectRatio]，一个在父组件约束范围内、同时让子组件尺寸匹配给定宽高比的组件。
+- [FittedBox]，根据给定的 [BoxFit] 规则来缩放和定位子组件以适配父组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
+- [理解约束](https://docs.flutter.dev/ui/layout/constraints)，一篇深入介绍 Flutter 布局的文章。
 
 ## 构造函数
 
@@ -69,7 +71,7 @@ See also:
 const SizedBox({Key? key, double? width, double? height, Widget? child})
 ```
 
-Creates a fixed size box. The [width] and [height] parameters can be null to indicate that the size of the box should not be constrained in the corresponding dimension.
+创建一个固定尺寸的盒子。[width] 和 [height] 参数可以为 null，表示盒子的尺寸在对应维度上不受约束。
 
 ### expand
 
@@ -77,7 +79,7 @@ Creates a fixed size box. The [width] and [height] parameters can be null to ind
 const SizedBox.expand({Key? key, Widget? child})
 ```
 
-Creates a box that will become as large as its parent allows.
+创建一个尺寸尽可能大（在父组件允许的范围内）的盒子。
 
 ### fromSize
 
@@ -85,7 +87,7 @@ Creates a box that will become as large as its parent allows.
 SizedBox.fromSize({Key? key, Widget? child, Size? size})
 ```
 
-Creates a box with the specified size.
+创建一个具有指定尺寸的盒子。
 
 ### shrink
 
@@ -93,7 +95,7 @@ Creates a box with the specified size.
 const SizedBox.shrink({Key? key, Widget? child})
 ```
 
-Creates a box that will become as small as its parent allows.
+创建一个尺寸尽可能小（在父组件允许的范围内）的盒子。
 
 ### square
 
@@ -101,13 +103,14 @@ Creates a box that will become as small as its parent allows.
 const SizedBox.square({Key? key, Widget? child, double? dimension})
 ```
 
-Creates a box whose [width] and [height] are equal.
+创建一个 [width] 和 [height] 相等的盒子。
 
 ## 实例属性
 
 ### height
-If non-null, requires the child to have exactly this height.
+
+如果非空，要求子组件的高度精确为此值。
 
 ### width
-If non-null, requires the child to have exactly this width.
 
+如果非空，要求子组件的宽度精确为此值。

@@ -3,13 +3,13 @@ title: RouterConfig
 slug: RouterConfig-class
 ---
 
-A convenient bundle to configure a [Router] widget.
+一个用于配置 [Router] 组件的便捷集合。
 
-To configure a [Router] widget, one needs to provide several delegates, [RouteInformationProvider], [RouteInformationParser], [RouterDelegate], and [BackButtonDispatcher]. This abstract class provides way to bundle these delegates into a single object to configure a [Router].
+要配置一个 [Router] 组件，需要提供多个代理：[RouteInformationProvider]、[RouteInformationParser]、[RouterDelegate] 和 [BackButtonDispatcher]。这个抽象类提供了一种方式，把这些代理打包成单个对象来配置 [Router]。
 
-The [backButtonDispatcher], [routeInformationProvider], and [routeInformationProvider] are optional.
+[backButtonDispatcher]、[routeInformationProvider] 和 [routeInformationProvider] 都是可选的。
 
-The [routeInformationProvider] and [routeInformationParser] must both be provided or both not provided.
+[routeInformationProvider] 和 [routeInformationParser] 必须同时提供，或同时不提供。
 
 ## 构造函数
 
@@ -24,23 +24,26 @@ const RouterConfig({
 })
 ```
 
-Creates a [RouterConfig].
+创建一个 [RouterConfig]。
 
-The [backButtonDispatcher], [routeInformationProvider], and [routeInformationParser] are optional.
+[backButtonDispatcher]、[routeInformationProvider] 和 [routeInformationParser] 都是可选的。
 
-The [routeInformationProvider] and [routeInformationParser] must both be provided or both not provided.
+[routeInformationProvider] 和 [routeInformationParser] 必须同时提供，或同时不提供。
 
 ## 实例属性
 
 ### backButtonDispatcher
-The [BackButtonDispatcher] that is used to configure the [Router].
+
+用于配置 [Router] 的 [BackButtonDispatcher]。
 
 ### routeInformationParser
-The [RouteInformationParser] that is used to configure the [Router].
+
+用于配置 [Router] 的 [RouteInformationParser]。
 
 ### routeInformationProvider
-The [RouteInformationProvider] that is used to configure the [Router].
+
+用于配置 [Router] 的 [RouteInformationProvider]。
 
 ### routerDelegate
-The [RouterDelegate] that is used to configure the [Router].
 
+用于配置 [Router] 的 [RouterDelegate]。

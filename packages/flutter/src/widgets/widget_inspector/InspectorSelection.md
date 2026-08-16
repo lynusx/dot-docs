@@ -3,7 +3,7 @@ title: InspectorSelection
 slug: InspectorSelection-class
 ---
 
-Mutable selection state of the inspector.
+检查器的可变选择状态。
 
 ## 构造函数
 
@@ -13,39 +13,44 @@ Mutable selection state of the inspector.
 InspectorSelection()
 ```
 
-Creates an instance of [InspectorSelection].
+创建一个 [InspectorSelection] 实例。
 
 ## 实例属性
 
 ### active
-no setter
-Whether the selected render object is attached to the tree or has gone out of scope.
+
+无 setter
+所选渲染对象是否仍附着在树上，还是已超出作用域。
 
 ### candidates
-no setter
-Render objects that are candidates to be selected.
 
-Tools may wish to iterate through the list of candidates.
+无 setter
+作为候选被选中的渲染对象。
+
+工具可能希望遍历候选列表。
 
 ### current
-no setter
-Selected render object typically from the [candidates] list.
 
-Setting [candidates] or calling [clear] resets the selection.
+无 setter
+通常来自 [candidates] 列表的所选渲染对象。
 
-Returns null if the selection is invalid.
+设置 [candidates] 或调用 [clear] 会重置该选择。
+
+如果选择无效，则返回 null。
 
 ### currentElement
-no setter
-Selected [Element] consistent with the [current] selected [RenderObject].
 
-Setting [candidates] or calling [clear] resets the selection.
+无 setter
+与所选 [current] 的 [RenderObject] 相对应的所选 [Element]。
 
-Returns null if the selection is invalid.
+设置 [candidates] 或调用 [clear] 会重置该选择。
+
+如果选择无效，则返回 null。
 
 ### index
-no setter
-Index within the list of candidates that is currently selected.
+
+无 setter
+候选列表中当前被选中的项的索引。
 
 ## 实例方法
 
@@ -55,7 +60,7 @@ Index within the list of candidates that is currently selected.
 void clear()
 ```
 
-Set the selection to empty.
+将选择设置为空。
 
 ### clearCandidates
 
@@ -63,7 +68,6 @@ Set the selection to empty.
 void clearCandidates()
 ```
 
-Clears [candidates] without changing [current] or [currentElement].
+清空 [candidates]，但不改变 [current] 或 [currentElement]。
 
-Used when the selection is updated from DevTools or another tool so stale on-device hit-test candidates are not drawn on the overlay.
-
+用于从 DevTools 或其他工具更新选择时，避免在覆盖层上绘制过时的设备端命中测试候选项。

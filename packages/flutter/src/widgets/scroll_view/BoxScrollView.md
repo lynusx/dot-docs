@@ -3,17 +3,17 @@ title: BoxScrollView
 slug: BoxScrollView-class
 ---
 
-A [ScrollView] that uses a single child layout model.
+使用单一子组件布局模型的 [ScrollView]。
 
 {@template flutter.widgets.BoxScroll.scrollBehaviour}
-[ScrollView]s are often decorated with [Scrollbar]s and overscroll indicators, which are managed by the inherited [ScrollBehavior]. Placing a [ScrollConfiguration] above a ScrollView can modify these behaviors for that ScrollView, or can be managed app-wide by providing a ScrollBehavior to [MaterialApp.scrollBehavior] or [CupertinoApp.scrollBehavior].
+[ScrollView] 通常会装饰有 [Scrollbar] 和越界滚动指示器，这些都由继承而来的 [ScrollBehavior] 管理。在 ScrollView 上方放置 [ScrollConfiguration] 可以修改该 ScrollView 的这些行为，也可以通过向 [MaterialApp.scrollBehavior] 或 [CupertinoApp.scrollBehavior] 提供 ScrollBehavior 来实现应用范围内的统一管理。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [ListView], which is a [BoxScrollView] that uses a linear layout model.
-- [GridView], which is a [BoxScrollView] that uses a 2D layout model.
-- [CustomScrollView], which can combine multiple child layout models into a single scroll view.
+- [ListView]，一种使用线性布局模型的 [BoxScrollView]。
+- [GridView]，一种使用二维布局模型的 [BoxScrollView]。
+- [CustomScrollView]，可以将多种子组件布局模型组合到单个滚动视图中。
 
 ## 构造函数
 
@@ -40,14 +40,15 @@ const BoxScrollView({
 })
 ```
 
-Creates a [ScrollView] uses a single child layout model.
+创建使用单一子组件布局模型的 [ScrollView]。
 
-If the [primary] argument is true, the [controller] must be null.
+如果 [primary] 参数为 true，则 [controller] 必须为 null。
 
 ## 实例属性
 
 ### padding
-The amount of space by which to inset the children.
+
+子组件内缩的空间大小。
 
 ## 实例方法
 
@@ -57,5 +58,4 @@ The amount of space by which to inset the children.
 Widget buildChildLayout(BuildContext context)
 ```
 
-Subclasses should override this method to build the layout model.
-
+子类应重写此方法以构建布局模型。

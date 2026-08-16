@@ -3,9 +3,9 @@ title: WidgetStatesConstraint
 slug: WidgetStatesConstraint-mixin
 ---
 
-This mixin allows [WidgetState] enum values to be combined using the `&`, `|`, and `~` operators.
+该 mixin 允许使用 `&`、`|` 和 `~` 运算符组合 [WidgetState] 枚举值。
 
-A [Map] with [WidgetStatesConstraint] objects as keys can be used in the [WidgetStateProperty.fromMap] constructor to resolve to one of its values, based on the first key that [isSatisfiedBy] the current set of states.
+以 [WidgetStatesConstraint] 对象为键的 [Map] 可以用在 [WidgetStateProperty.fromMap] 构造函数中，根据第一个满足（[isSatisfiedBy]）当前状态集合的键来解析出对应的值。
 
 {@macro flutter.widgets.WidgetStateMap}
 
@@ -17,22 +17,24 @@ A [Map] with [WidgetStatesConstraint] objects as keys can be used in the [Widget
 bool isSatisfiedBy(Set<WidgetState> states)
 ```
 
-Whether the provided [states] satisfy this object's criteria.
+给定的 [states] 是否满足该对象的条件。
 
-If the constraint is a single [WidgetState] object, it's satisfied by the set if the set contains the object.
+若约束是单个 [WidgetState] 对象，则当状态集合包含该对象时即满足条件。
 
-The constraint can also be created using one or more operators, for example:
+该约束也可以用一个或多个运算符组合创建，例如：
 
 {@template flutter.widgets.WidgetStatesConstraint.isSatisfiedBy}
+
 ```dart
 final WidgetStatesConstraint constraint = WidgetState.focused | WidgetState.hovered;
 ```
 
-In the above case, `constraint.isSatisfiedBy(states)` is equivalent to:
+在上述情形下，`constraint.isSatisfiedBy(states)` 等价于：
 
 ```dart
 states.contains(WidgetState.focused) || states.contains(WidgetState.hovered);
 ```
+
 {@endtemplate}
 
 ## 操作符
@@ -43,7 +45,7 @@ states.contains(WidgetState.focused) || states.contains(WidgetState.hovered);
 WidgetStatesConstraint operator &(WidgetStatesConstraint other)
 ```
 
-Combines two [WidgetStatesConstraint] values using logical "and".
+使用逻辑"与"组合两个 [WidgetStatesConstraint] 值。
 
 ### |
 
@@ -51,7 +53,7 @@ Combines two [WidgetStatesConstraint] values using logical "and".
 WidgetStatesConstraint operator |(WidgetStatesConstraint other)
 ```
 
-Combines two [WidgetStatesConstraint] values using logical "or".
+使用逻辑"或"组合两个 [WidgetStatesConstraint] 值。
 
 ### ~
 
@@ -59,5 +61,4 @@ Combines two [WidgetStatesConstraint] values using logical "or".
 WidgetStatesConstraint operator ~()
 ```
 
-Takes a [WidgetStatesConstraint] and applies the logical "not".
-
+对一个 [WidgetStatesConstraint] 应用逻辑"非"。

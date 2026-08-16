@@ -3,13 +3,13 @@ title: PlatformViewLink
 slug: PlatformViewLink-class
 ---
 
-Links a platform view with the Flutter framework.
+将一个平台视图与 Flutter 框架连接起来。
 
-Provides common functionality for embedding a platform view (e.g an android.view.View on Android) with the Flutter framework.
+为把平台视图（例如 Android 上的 android.view.View）与 Flutter 框架相嵌入，提供了通用的功能支持。
 
 {@macro flutter.widgets.AndroidView.lifetime}
 
-To implement a new platform view widget, return this widget in the `build` method. For example:
+要实现一个新的平台视图组件，可在 `build` 方法中返回此组件。例如：
 
 ```dart
 class FooPlatformView extends StatelessWidget {
@@ -31,7 +31,7 @@ class FooPlatformView extends StatelessWidget {
 }
 ```
 
-The `surfaceFactory` and the `onCreatePlatformView` are only called when the state of this widget is initialized, or when the `viewType` changes.
+`surfaceFactory` 和 `onCreatePlatformView` 只会在此组件的状态初始化时，或 `viewType` 发生变化时被调用。
 
 ## 构造函数
 
@@ -46,17 +46,17 @@ const PlatformViewLink({
 })
 ```
 
-Construct a [PlatformViewLink] widget.
+构造一个 [PlatformViewLink] 组件。
 
-See also:
+另请参阅：
 
-- [PlatformViewSurface] for details on the widget returned by `surfaceFactory`.
-- [PlatformViewCreationParams] for how each parameter can be used when implementing `createPlatformView`.
+- [PlatformViewSurface]：关于 `surfaceFactory` 所返回组件的详细信息。
+- [PlatformViewCreationParams]：说明实现 `createPlatformView` 时如何使用各个参数。
 
 ## 实例属性
 
 ### viewType
-The unique identifier for the view type to be embedded.
 
-Typically, this viewType has already been registered on the platform side.
+要嵌入的视图类型的唯一标识符。
 
+通常此 viewType 已经在平台侧注册过。

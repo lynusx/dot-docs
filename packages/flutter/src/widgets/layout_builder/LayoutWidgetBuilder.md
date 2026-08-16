@@ -8,5 +8,4 @@ typedef LayoutWidgetBuilder =
     Widget Function(BuildContext context, BoxConstraints constraints)
 ```
 
-The signature of the [LayoutBuilder] builder function.
-
+[LayoutBuilder] 构建器函数的签名。

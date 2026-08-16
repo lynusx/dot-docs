@@ -3,22 +3,22 @@ title: IOSSystemContextMenuItemCustom
 slug: IOSSystemContextMenuItemCustom-class
 ---
 
-Creates an instance of [IOSSystemContextMenuItem] for custom action buttons defined by the developer.
+为开发者自定义的操作按钮创建一个 [IOSSystemContextMenuItem] 实例。
 
-Only supported on iOS 16.0 and above.
+仅在 iOS 16.0 及以上版本支持。
 
-The [title] and [onPressed] callback must be provided.
+必须提供 [title] 和 [onPressed] 回调。
 
 {@tool dartpad}
-This example shows how to add custom menu items to the iOS system context menu.
+本示例展示了如何为 iOS 系统上下文菜单添加自定义菜单项。
 
 ** See code in examples/api/lib/widgets/system_context_menu/system_context_menu.1.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SystemContextMenu], a widget that can be used to display the system context menu.
-- [IOSSystemContextMenuItemDataCustom], which specifies the data to be sent to the platform for this button.
+- [SystemContextMenu]，一个可用于显示系统上下文菜单的组件。
+- [IOSSystemContextMenuItemDataCustom]，它为该按钮指定了要发送给平台的数据。
 
 ## 构造函数
 
@@ -31,10 +31,10 @@ const IOSSystemContextMenuItemCustom({
 })
 ```
 
-Creates an instance of [IOSSystemContextMenuItemCustom].
+创建一个 [IOSSystemContextMenuItemCustom] 实例。
 
 ## 实例属性
 
 ### onPressed
-The callback that is called when the button is pressed.
 
+按钮被按下时调用的回调。

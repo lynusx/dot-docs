@@ -7,5 +7,4 @@ slug: RoutePredicate-typedef
 typedef RoutePredicate = bool Function(Route<dynamic> route)
 ```
 
-Signature for the [Navigator.popUntil] predicate argument.
-
+[Navigator.popUntil] 谓词参数的函数签名。

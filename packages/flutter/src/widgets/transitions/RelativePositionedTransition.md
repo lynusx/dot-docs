@@ -3,26 +3,26 @@ title: RelativePositionedTransition
 slug: RelativePositionedTransition-class
 ---
 
-Animated version of [Positioned] which transitions the child's position based on the value of [rect] relative to a bounding box with the specified [size].
+[Positioned] 的动画版本，根据 [rect] 相对于指定 [size] 的边界框的值来过渡子组件的位置。
 
-Only works if it's the child of a [Stack].
+只有作为 [Stack] 的子组件时才能生效。
 
-Here's an illustration of the [RelativePositionedTransition] widget, with it's [rect] animated by a [CurvedAnimation] set to [Curves.elasticInOut]:
+下图展示了 [RelativePositionedTransition] 组件的效果，其 [rect] 由设置为 [Curves.elasticInOut] 的 [CurvedAnimation] 驱动：
 {@animation 300 378 https://flutter.github.io/assets-for-api-docs/assets/widgets/relative_positioned_transition.mp4}
 
 {@tool dartpad}
-The following code implements the [RelativePositionedTransition] as seen in the video above:
+以下代码实现了上面视频中展示的 [RelativePositionedTransition]：
 
 ** See code in examples/api/lib/widgets/transitions/relative_positioned_transition.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [PositionedTransition], a widget that animates its child from a start position to an end position over the lifetime of the animation.
-- [AlignTransition], an animated version of an [Align] that animates its [Align.alignment] property.
-- [ScaleTransition], a widget that animates the scale of a transformed widget.
-- [SizeTransition], a widget that animates its own size and clips and aligns its child.
-- [SlideTransition], a widget that animates the position of a widget relative to its normal position.
+- [PositionedTransition]：在动画生命周期内，将子组件从起始位置动画过渡到结束位置的组件。
+- [AlignTransition]：[Align] 的动画版本，用于对其 [Align.alignment] 属性做动画。
+- [ScaleTransition]：对经过变换的组件的缩放做动画的组件。
+- [SizeTransition]：对自身尺寸做动画，并对子组件进行裁剪和对齐的组件。
+- [SlideTransition]：对组件相对于其正常位置的位移做动画的组件。
 
 ## 构造函数
 
@@ -37,27 +37,29 @@ const RelativePositionedTransition({
 })
 ```
 
-Create an animated version of [Positioned].
+创建一个动画版的 [Positioned]。
 
-Each frame, the [Positioned] widget will be configured to represent the current value of the [rect] argument assuming that the stack has the given [size].
+在假定 stack 具有给定 [size] 的前提下，每一帧 [Positioned] 组件都会被配置为体现 [rect] 参数的当前值。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+该组件在组件树中的下级组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### rect
-no setter
-The animation that controls the child's size and position.
 
-If the animation returns a null [Rect], the rect is assumed to be [Rect.zero].
+无 setter
+控制子组件尺寸和位置的动画。
 
-See also:
+如果该动画返回空值（null）的 [Rect]，则该矩形会被视为 [Rect.zero]。
 
-- [size], which gets the size of the box that the [Positioned] widget's offsets are relative to.
+另请参阅：
+
+- [size]：获取 [Positioned] 组件偏移量所依据的盒子尺寸。
 
 ### size
-The [Positioned] widget's offsets are relative to a box of this size whose origin is 0,0.
 
+[Positioned] 组件的偏移量是相对于原点为 0,0、尺寸为此值的盒子而言的。

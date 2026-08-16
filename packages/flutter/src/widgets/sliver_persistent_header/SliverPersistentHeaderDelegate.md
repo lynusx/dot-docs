@@ -3,7 +3,7 @@ title: SliverPersistentHeaderDelegate
 slug: SliverPersistentHeaderDelegate-class
 ---
 
-Delegate for configuring a [SliverPersistentHeader].
+用于配置 [SliverPersistentHeader] 的 delegate。
 
 ## 构造函数
 
@@ -13,57 +13,63 @@ Delegate for configuring a [SliverPersistentHeader].
 const SliverPersistentHeaderDelegate()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。该构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 实例属性
 
 ### maxExtent
-no setter
-The size of the header when it is not shrinking at the top of the viewport.
 
-This must return a value equal to or greater than [minExtent].
+无 setter
+当头部在 viewport 顶部没有收缩时的大小。
 
-This value should not change over the lifetime of the delegate. It should be based entirely on the constructor arguments passed to the delegate. See [shouldRebuild], which must return true if a new delegate would return a different value.
+该值必须等于或大于 [minExtent]。
+
+该值在 delegate 的生命周期内不应发生变化，应完全基于传给该 delegate 的构造函数参数确定。参见 [shouldRebuild]：如果新的 delegate 会返回不同的值，该方法必须返回 true。
 
 ### minExtent
-no setter
-The smallest size to allow the header to reach, when it shrinks at the start of the viewport.
 
-This must return a value equal to or less than [maxExtent].
+无 setter
+当头部在 viewport 起始位置收缩时，允许达到的最小大小。
 
-This value should not change over the lifetime of the delegate. It should be based entirely on the constructor arguments passed to the delegate. See [shouldRebuild], which must return true if a new delegate would return a different value.
+该值必须等于或小于 [maxExtent]。
+
+该值在 delegate 的生命周期内不应发生变化，应完全基于传给该 delegate 的构造函数参数确定。参见 [shouldRebuild]：如果新的 delegate 会返回不同的值，该方法必须返回 true。
 
 ### showOnScreenConfiguration
-no setter
-Specifies how floating headers and pinned headers should behave in response to [RenderObject.showOnScreen] calls.
 
-Defaults to null.
+无 setter
+指定浮动头部和固定头部在响应 [RenderObject.showOnScreen] 调用时应如何表现。
+
+默认值为 null。
 
 ### snapConfiguration
-no setter
-Specifies how floating headers should animate in and out of view.
 
-If the value of this property is null, then floating headers will not animate into place.
+无 setter
+指定浮动头部应如何以动画方式进入和离开视野。
 
-This is only used for floating headers (those with [SliverPersistentHeader.floating] set to true).
+如果该属性的值为 null，浮动头部就不会以动画方式归位。
 
-Defaults to null.
+该属性仅用于浮动头部（即 [SliverPersistentHeader.floating] 设为 true 的头部）。
+
+默认值为 null。
 
 ### stretchConfiguration
-no setter
-Specifies an [AsyncCallback] and offset for execution.
 
-If the value of this property is null, then callback will not be triggered.
+无 setter
+指定一个用于执行的 [AsyncCallback] 及其偏移量。
 
-This is only used for stretching headers (those with [SliverAppBar.stretch] set to true).
+如果该属性的值为 null，则不会触发回调。
 
-Defaults to null.
+该属性仅用于可拉伸的头部（即 [SliverAppBar.stretch] 设为 true 的头部）。
+
+默认值为 null。
 
 ### vsync
-no setter
-A [TickerProvider] to use when animating the header's size changes.
 
-Must not be null if the persistent header is a floating header, and [snapConfiguration] or [showOnScreenConfiguration] is not null.
+无 setter
+用于在头部大小变化时执行动画的 [TickerProvider]。
+
+如果该固定头部是浮动头部，且 [snapConfiguration] 或 [showOnScreenConfiguration] 不为 null，则该值不能为 null。
 
 ## 实例方法
 
@@ -77,13 +83,13 @@ Widget build(
 )
 ```
 
-The widget to place inside the [SliverPersistentHeader].
+放置在 [SliverPersistentHeader] 内的组件。
 
-The `context` is the [BuildContext] of the sliver.
+`context` 是该 sliver 的 [BuildContext]。
 
-The `shrinkOffset` is a distance from [maxExtent] towards [minExtent] representing the current amount by which the sliver has been shrunk. When the `shrinkOffset` is zero, the contents will be rendered with a dimension of [maxExtent] in the main axis. When `shrinkOffset` equals the difference between [maxExtent] and [minExtent] (a positive number), the contents will be rendered with a dimension of [minExtent] in the main axis. The `shrinkOffset` will always be a positive number in that range.
+`shrinkOffset` 表示从 [maxExtent] 向 [minExtent] 方向的距离，代表该 sliver 当前已收缩的量。当 `shrinkOffset` 为零时，内容会以主轴上 [maxExtent] 的尺寸渲染。当 `shrinkOffset` 等于 [maxExtent] 与 [minExtent] 之差（一个正数）时，内容会以主轴上 [minExtent] 的尺寸渲染。`shrinkOffset` 始终是该范围内的一个正数。
 
-The `overlapsContent` argument is true if subsequent slivers (if any) will be rendered beneath this one, and false if the sliver will not have any contents below it. Typically this is used to decide whether to draw a shadow to simulate the sliver being above the contents below it. Typically this is true when `shrinkOffset` is at its greatest value and false otherwise, but that is not guaranteed. See [NestedScrollView] for an example of a case where `overlapsContent`'s value can be unrelated to `shrinkOffset`.
+`overlapsContent` 参数：如果后续的 sliver（如果有）会渲染在该 sliver 下方，则为 true；如果该 sliver 下方没有任何内容，则为 false。这个参数通常用于决定是否绘制阴影，以模拟该 sliver 悬浮在下方内容之上的效果。通常当 `shrinkOffset` 达到最大值时该参数为 true，其他情况下为 false，但这并非绝对保证。关于 `overlapsContent` 的值可能与 `shrinkOffset` 无关的示例，参见 [NestedScrollView]。
 
 ### shouldRebuild
 
@@ -93,9 +99,8 @@ bool shouldRebuild(
 )
 ```
 
-Whether this delegate is meaningfully different from the old delegate.
+该 delegate 与旧 delegate 相比是否有实质性差异。
 
-If this returns false, then the header might not be rebuilt, even though the instance of the delegate changed.
+如果该方法返回 false，即使 delegate 的实例发生了变化，头部也可能不会被重建。
 
-This must return true if `oldDelegate` and this object would return different values for [minExtent], [maxExtent], [snapConfiguration], or would return a meaningfully different widget tree from [build] for the same arguments.
-
+如果 `oldDelegate` 与该对象在 [minExtent]、[maxExtent]、[snapConfiguration] 上会返回不同的值，或者对相同的参数调用 [build] 会返回实质上不同的组件树，该方法必须返回 true。

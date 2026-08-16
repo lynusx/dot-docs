@@ -3,17 +3,17 @@ title: PageController
 slug: PageController-class
 ---
 
-A controller for [PageView].
+[PageView] 的控制器。
 
-A page controller lets you manipulate which page is visible in a [PageView]. In addition to being able to control the pixel offset of the content inside the [PageView], a [PageController] also lets you control the offset in terms of pages, which are increments of the viewport size.
+页面控制器（page controller）可用于控制 [PageView] 中当前显示的是哪个页面。除了可以控制 [PageView] 内容的像素偏移量之外，[PageController] 还可以让你以页面为单位来控制偏移量，页面的增量以视口大小为单位。
 
-See also:
+另请参阅：
 
-- [PageView], which is the widget this object controls.
+- [PageView]，此对象所控制的组件。
 
 {@tool snippet}
 
-This widget introduces a [MaterialApp], [Scaffold] and [PageView] with two pages using the default constructor. Both pages contain an [ElevatedButton] allowing you to animate the [PageView] using a [PageController].
+该组件使用默认构造函数，引入了一个包含 [MaterialApp]、[Scaffold] 和带有两个页面的 [PageView]。这两个页面中都包含一个 [ElevatedButton]，可用于借助 [PageController] 为 [PageView] 添加动画效果。
 
 ```dart
 class MyPageView extends StatefulWidget {
@@ -80,6 +80,7 @@ class _MyPageViewState extends State<MyPageView> {
   }
 }
 ```
+
 {@end-tool}
 
 ## 构造函数
@@ -96,42 +97,46 @@ PageController({
 })
 ```
 
-Creates a page controller.
+创建一个页面控制器。
 
 ## 实例属性
 
 ### initialPage
-The page to show when first creating the [PageView].
+
+首次创建 [PageView] 时要显示的页面。
 
 ### keepPage
-Save the current [page] with [PageStorage] and restore it if this controller's scrollable is recreated.
 
-If this property is set to false, the current [page] is never saved and [initialPage] is always used to initialize the scroll offset. If true (the default), the initial page is used the first time the controller's scrollable is created, since there's isn't a page to restore yet. Subsequently the saved page is restored and [initialPage] is ignored.
+使用 [PageStorage] 保存当前的 [page]，并在该控制器的可滚动组件被重新创建时将其恢复。
 
-See also:
+如果此属性设为 false，当前的 [page] 永远不会被保存，滚动偏移量将始终使用 [initialPage] 进行初始化。如果为 true（默认值），则在该控制器的可滚动组件首次创建时使用初始页面，因为此时还没有可恢复的页面。此后，已保存的页面会被恢复，并忽略 [initialPage]。
 
-- [PageStorageKey], which should be used when more than one scrollable appears in the same route, to distinguish the [PageStorage] locations used to save scroll offsets.
+另请参阅：
+
+- [PageStorageKey]，当同一路由中出现多个可滚动组件时，应使用它来区分用于保存滚动偏移量的 [PageStorage] 位置。
 
 ### page
-no setter
-The current page displayed in the controlled [PageView].
 
-There are circumstances that this [PageController] can't know the current page. Reading [page] will throw an [AssertionError] in the following cases:
+无 setter
+被控制的 [PageView] 中当前显示的页面。
 
-1. No [PageView] is currently using this [PageController]. Once a [PageView] starts using this [PageController], the new [page] position will be derived:
+在某些情况下，此 [PageController] 无法得知当前页面。在以下情况下读取 [page] 会抛出 [AssertionError]：
 
-- First, based on the attached [PageView]'s [BuildContext] and the position saved at that context's [PageStorage] if [keepPage] is true.
-- Second, from the [PageController]'s [initialPage].
+1. 当前没有 [PageView] 正在使用此 [PageController]。一旦某个 [PageView] 开始使用此 [PageController]，新的 [page] 位置将按以下方式推导：
 
-2. More than one [PageView] using the same [PageController].
+- 首先，如果 [keepPage] 为 true，则基于已附加的 [PageView] 的 [BuildContext]，以及该 context 的 [PageStorage] 中保存的位置。
+- 其次，根据 [PageController] 的 [initialPage]。
 
-The [hasClients] property can be used to check if a [PageView] is attached prior to accessing [page].
+2. 有多个 [PageView] 使用同一个 [PageController]。
+
+在访问 [page] 之前，可以使用 [hasClients] 属性来检查是否已附加了某个 [PageView]。
 
 ### viewportFraction
-{@template flutter.widgets.pageview.viewportFraction}
-The fraction of the viewport that each page should occupy.
 
-Defaults to 1.0, which means each page fills the viewport in the scrolling direction.
+{@template flutter.widgets.pageview.viewportFraction}
+每个页面应占据视口的比例。
+
+默认值为 1.0，即每个页面在滚动方向上占满整个视口。
 {@endtemplate}
 
 ## 实例方法
@@ -146,9 +151,9 @@ Future<void> animateToPage(
 })
 ```
 
-Animates the controlled [PageView] from the current page to the given page.
+为被控制的 [PageView] 添加动画，使其从当前页面切换到指定页面。
 
-The animation lasts for the given duration and follows the given curve. The returned [Future] resolves when the animation completes.
+该动画持续给定的时长，并遵循给定的曲线。返回的 [Future] 会在动画完成时 resolve。
 
 ### jumpToPage
 
@@ -156,9 +161,9 @@ The animation lasts for the given duration and follows the given curve. The retu
 void jumpToPage(int page)
 ```
 
-Changes which page is displayed in the controlled [PageView].
+更改被控制的 [PageView] 中当前显示的页面。
 
-Jumps the page position from its current value to the given value, without animation, and without checking if the new value is in range.
+将页面位置从当前值直接跳转到给定值，不带动画，也不检查新值是否在有效范围内。
 
 ### nextPage
 
@@ -169,9 +174,9 @@ Future<void> nextPage({
 })
 ```
 
-Animates the controlled [PageView] to the next page.
+为被控制的 [PageView] 添加动画，使其切换到下一个页面。
 
-The animation lasts for the given duration and follows the given curve. The returned [Future] resolves when the animation completes.
+该动画持续给定的时长，并遵循给定的曲线。返回的 [Future] 会在动画完成时 resolve。
 
 ### previousPage
 
@@ -182,7 +187,6 @@ Future<void> previousPage({
 })
 ```
 
-Animates the controlled [PageView] to the previous page.
+为被控制的 [PageView] 添加动画，使其切换到上一个页面。
 
-The animation lasts for the given duration and follows the given curve. The returned [Future] resolves when the animation completes.
-
+该动画持续给定的时长，并遵循给定的曲线。返回的 [Future] 会在动画完成时 resolve。

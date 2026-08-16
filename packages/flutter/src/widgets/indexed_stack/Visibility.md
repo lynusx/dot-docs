@@ -3,27 +3,27 @@ title: Visibility
 slug: Visibility-class
 ---
 
-Whether to show or hide a child.
+是否显示或隐藏子组件。
 
-By default, the [visible] property controls whether the [child] is included in the subtree or not; when it is not [visible], the [replacement] child (typically a zero-sized box) is included instead.
+默认情况下，[visible] 属性控制 [child] 是否包含在子树中；当它不 [visible] 时，会改为包含 [replacement] 子组件（通常是一个零尺寸的盒子）。
 
-A variety of flags can be used to tweak exactly how the child is hidden. (Changing the flags dynamically is discouraged, as it can cause the [child] subtree to be rebuilt, with any state in the subtree being discarded. Typically, only the [visible] flag is changed dynamically.)
+可以使用多种标志来精细调整子组件被隐藏的具体方式。（不建议动态更改这些标志，因为这可能导致 [child] 子树被重建，从而丢弃子树中的任何状态。通常只应动态更改 [visible] 标志。）
 
-These widgets provide some of the facets of this one:
+以下这些组件各自提供了此组件部分方面的功能：
 
-- [Opacity], which can stop its child from being painted.
-- [Offstage], which can stop its child from being laid out or painted.
-- [TickerMode], which can stop its child from being animated.
-- [ExcludeSemantics], which can hide the child from accessibility tools.
-- [IgnorePointer], which can disable touch interactions with the child.
+- [Opacity]，可以阻止其子组件被绘制。
+- [Offstage]，可以阻止其子组件参与布局或被绘制。
+- [TickerMode]，可以阻止其子组件参与动画。
+- [ExcludeSemantics]，可以将子组件对无障碍工具隐藏。
+- [IgnorePointer]，可以禁用与子组件的触摸交互。
 
-Using this widget is not necessary to hide children. The simplest way to hide a child is just to not include it, or, if a child _must_ be given (e.g. because the parent is a [StatelessWidget]) then to use [SizedBox.shrink] instead of the child that would otherwise be included.
+隐藏子组件并不一定需要使用此组件。隐藏子组件最简单的方式就是干脆不包含它；如果*必须*提供一个子组件（例如因为父组件是 [StatelessWidget]），则可以用 [SizedBox.shrink] 替代原本要包含的子组件。
 
-See also:
+另请参阅：
 
-- [AnimatedSwitcher], which can fade from one child to the next as the subtree changes.
-- [AnimatedCrossFade], which can fade between two specific children.
-- [SliverVisibility], the sliver equivalent of this widget.
+- [AnimatedSwitcher]，可以在子树变化时从一个子组件淡入淡出到下一个。
+- [AnimatedCrossFade]，可以在两个特定子组件之间淡入淡出。
+- [SliverVisibility]，此组件对应的 sliver 版本。
 
 ## 构造函数
 
@@ -44,13 +44,13 @@ const Visibility({
 })
 ```
 
-Control whether the given [child] is [visible].
+控制给定的 [child] 是否 [visible]。
 
-The [maintainSemantics] and [maintainInteractivity] arguments can only be set if [maintainSize] is set.
+只有在设置了 [maintainSize] 的情况下，才能设置 [maintainSemantics] 和 [maintainInteractivity] 参数。
 
-The [maintainSize] argument can only be set if [maintainAnimation] is set.
+只有在设置了 [maintainAnimation] 的情况下，才能设置 [maintainSize] 参数。
 
-The [maintainAnimation] argument can only be set if [maintainState] is set.
+只有在设置了 [maintainState] 的情况下，才能设置 [maintainAnimation] 参数。
 
 ### maintain
 
@@ -62,9 +62,9 @@ const Visibility.maintain({
 })
 ```
 
-Control whether the given [child] is [visible].
+控制给定的 [child] 是否 [visible]。
 
-This is equivalent to the default [Visibility] constructor with all "maintain" fields set to true. This constructor should be used in place of an [Opacity] widget that only takes on values of `0.0` or `1.0`, as it avoids extra compositing when fully opaque.
+这等价于默认的 [Visibility] 构造函数，并将所有 "maintain" 字段都设置为 true。此构造函数应该用来替代仅取值 `0.0` 或 `1.0` 的 [Opacity] 组件，因为它在完全不透明时可以避免额外的合成开销。
 
 ## 静态方法
 
@@ -74,98 +74,106 @@ This is equivalent to the default [Visibility] constructor with all "maintain" f
 bool of(BuildContext context)
 ```
 
-Tells the visibility state of an element in the tree based off its ancestor [Visibility] elements.
+根据组件树中祖先的 [Visibility] 元素，判断树中某个元素的可见性状态。
 
-If there's one or more [Visibility] widgets in the ancestor tree, this will return true if and only if all of those widgets have [visible] set to true. If there is no [Visibility] widget in the ancestor tree of the specified build context, this will return true.
+如果祖先树中存在一个或多个 [Visibility] 组件，只有当所有这些组件的 [visible] 都设置为 true 时，此方法才会返回 true。如果在指定 build context 的祖先树中不存在 [Visibility] 组件，此方法将返回 true。
 
-This will register a dependency from the specified context on any [Visibility] elements in the ancestor tree, such that if any of their visibilities changes, the specified context will be rebuilt.
+此调用会为指定的 context 注册一个对祖先树中任何 [Visibility] 元素的依赖，这样一来，一旦其中任何一个的可见性发生变化，指定的 context 就会被重建。
 
 ## 实例属性
 
 ### child
-The widget to show or hide, as controlled by [visible].
+
+根据 [visible] 控制的、用于显示或隐藏的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### maintainAnimation
-Whether to maintain animations within the [child] subtree when it is not [visible].
 
-To set this, [maintainState] must also be set.
+在 [child] 子树不 [visible] 时，是否维持其内部的动画。
 
-Keeping animations active when the widget is not visible is even more expensive than only maintaining the state.
+要设置此项，也必须设置 [maintainState]。
 
-One example when this might be useful is if the subtree is animating its layout in time with an [AnimationController], and the result of that layout is being used to influence some other logic. If this flag is false, then any [AnimationController]s hosted inside the [child] subtree will be muted while the [visible] flag is false.
+在组件不可见时保持动画运行，比仅仅维持状态开销更大。
 
-If this property is true, no [TickerMode] widget is used.
+一个有用的场景是：子树正在配合 [AnimationController] 对其布局进行同步动画，并且该布局的结果被用来影响其他逻辑。如果此标志为 false，则 [child] 子树内托管的任何 [AnimationController] 都会在 [visible] 为 false 期间被静默。
 
-If this property is false, then [maintainSize] must also be false.
+如果此属性为 true，则不会使用 [TickerMode] 组件。
 
-Dynamically changing this value may cause the current state of the subtree to be lost (and a new instance of the subtree, with new [State] objects, to be immediately created if [visible] is true).
+如果此属性为 false，则 [maintainSize] 也必须为 false。
+
+动态更改此值可能导致子树的当前状态丢失（如果 [visible] 为 true，则会立即创建一个带有新 [State] 对象的新子树实例）。
 
 ### maintainFocusability
-Whether to allow the widget to receive focus when hidden. Only in effect if [visible] is false.
 
-To set this to true, [maintainState] must also be set to true.
+是否允许组件在隐藏时接收焦点。仅在 [visible] 为 false 时生效。
 
-By default, with [maintainFocusability] set to false, focus events cannot reach the [child] when this widget is not [visible] because an [ExcludeFocus] widget is used to exclude the child subtree from the focus tree. If this flag is set to true, then focus events will reach the child subtree.
+要将其设置为 true，也必须将 [maintainState] 设置为 true。
+
+默认情况下，[maintainFocusability] 为 false，此时当此组件不 [visible] 时，焦点事件无法到达 [child]，因为会使用 [ExcludeFocus] 组件将子树从焦点树中排除。如果将此标志设置为 true，则焦点事件会到达子树。
 
 ### maintainInteractivity
-Whether to allow the widget to be interactive when hidden.
 
-To set this, [maintainSize] must also be set.
+是否允许组件在隐藏时具有交互性。
 
-By default, with [maintainInteractivity] set to false, touch events cannot reach the [child] when it is hidden from the user. If this flag is set to true, then touch events will nonetheless be passed through.
+要设置此项，也必须设置 [maintainSize]。
+
+默认情况下，[maintainInteractivity] 为 false，此时当组件对用户隐藏时，触摸事件无法到达 [child]。如果将此标志设置为 true，触摸事件仍会被传递过去。
 
 ### maintainSemantics
-Whether to maintain the semantics for the widget when it is hidden (e.g. for accessibility).
 
-To set this, [maintainSize] must also be set.
+在组件隐藏时（例如出于无障碍需要），是否维持其语义信息。
 
-By default, with [maintainSemantics] set to false, the [child] is not visible to accessibility tools when it is hidden from the user. If this flag is set to true, then accessibility tools will report the widget as if it was present.
+要设置此项，也必须设置 [maintainSize]。
+
+默认情况下，[maintainSemantics] 为 false，此时当 [child] 对用户隐藏时，无障碍工具无法感知到它。如果将此标志设置为 true，无障碍工具会将该组件报告为仍然存在。
 
 ### maintainSize
-Whether to maintain space for where the widget would have been.
 
-To set this, [maintainAnimation] and [maintainState] must also be set.
+是否为组件原本所在的位置维持空间占位。
 
-Maintaining the size when the widget is not [visible] is not notably more expensive than just keeping animations running without maintaining the size, and may in some circumstances be slightly cheaper if the subtree is simple and the [visible] property is frequently toggled, since it avoids triggering a layout change when the [visible] property is toggled. If the [child] subtree is not trivial then it is significantly cheaper to not even keep the state (see [maintainState]).
+要设置此项，也必须设置 [maintainAnimation] 和 [maintainState]。
 
-If this property is false, [Offstage] is used.
+在组件不 [visible] 时维持其尺寸，开销并不比仅保持动画运行（而不维持尺寸）明显更高；在某些情况下，如果子树结构简单且 [visible] 属性频繁切换，这样做甚至可能开销更低一些，因为它避免了在 [visible] 属性切换时触发布局变化。如果 [child] 子树并不简单，那么干脆不维持状态（参见 [maintainState]）的开销会显著更低。
 
-If this property is false, then [maintainSemantics] and [maintainInteractivity] must also be false.
+如果此属性为 false，则会使用 [Offstage]。
 
-Dynamically changing this value may cause the current state of the subtree to be lost (and a new instance of the subtree, with new [State] objects, to be immediately created if [visible] is true).
+如果此属性为 false，则 [maintainSemantics] 和 [maintainInteractivity] 也必须为 false。
 
-See also:
+动态更改此值可能导致子树的当前状态丢失（如果 [visible] 为 true，则会立即创建一个带有新 [State] 对象的新子树实例）。
 
-- [AnimatedOpacity] and [FadeTransition], which apply animations to the opacity for a more subtle effect.
+另请参阅：
+
+- [AnimatedOpacity] 和 [FadeTransition]，它们对透明度应用动画，可实现更细腻的效果。
 
 ### maintainState
-Whether to maintain the [State] objects of the [child] subtree when it is not [visible].
 
-Keeping the state of the subtree is potentially expensive (because it means all the objects are still in memory; their resources are not released). It should only be maintained if it cannot be recreated on demand. One example of when the state would be maintained is if the child subtree contains a [Navigator], since that widget maintains elaborate state that cannot be recreated on the fly.
+在 [child] 子树不 [visible] 时，是否维持其 [State] 对象。
 
-If this property is true, an [Offstage] widget is used to hide the child instead of replacing it with [replacement].
+维持子树的状态可能开销较大（因为这意味着所有对象仍留在内存中，其资源不会被释放）。只有在无法按需重新创建状态时，才应维持它。一个需要维持状态的例子是：如果子树包含一个 [Navigator]，因为该组件维护着复杂的状态，无法即时重新创建。
 
-If this property is false, then [maintainAnimation] must also be false.
+如果此属性为 true，则会使用 [Offstage] 组件来隐藏子组件，而不是用 [replacement] 替换它。
 
-If this property is false, then [maintainFocusability] must also be false.
+如果此属性为 false，则 [maintainAnimation] 也必须为 false。
 
-Dynamically changing this value may cause the current state of the subtree to be lost (and a new instance of the subtree, with new [State] objects, to be immediately created if [visible] is true).
+如果此属性为 false，则 [maintainFocusability] 也必须为 false。
+
+动态更改此值可能导致子树的当前状态丢失（如果 [visible] 为 true，则会立即创建一个带有新 [State] 对象的新子树实例）。
 
 ### replacement
-The widget to use when the child is not [visible], assuming that none of the `maintain` flags (in particular, [maintainState]) are set.
 
-The normal behavior is to replace the widget with a zero by zero box ([SizedBox.shrink]).
+在子组件不 [visible] 时使用的组件，前提是没有设置任何 `maintain` 标志（特别是 [maintainState]）。
 
-See also:
+正常行为是用一个零尺寸的盒子（[SizedBox.shrink]）替换该组件。
 
-- [AnimatedCrossFade], which can animate between two children.
+另请参阅：
+
+- [AnimatedCrossFade]，它可以在两个子组件之间做动画过渡。
 
 ### visible
-Switches between showing the [child] or hiding it.
 
-The `maintain` flags should be set to the same values regardless of the state of the [visible] property, otherwise they will not operate correctly (specifically, the state will be lost regardless of the state of [maintainState] whenever any of the `maintain` flags are changed, since doing so will result in a subtree shape change).
+在显示或隐藏 [child] 之间切换。
 
-Unless [maintainState] is set, the [child] subtree will be disposed (removed from the tree) while hidden.
+无论 [visible] 属性处于什么状态，`maintain` 标志都应设置为相同的值，否则它们将无法正常工作（具体来说，一旦任何 `maintain` 标志发生变化，无论 [maintainState] 的状态如何，状态都会丢失，因为这样做会导致子树结构发生变化）。
 
+除非设置了 [maintainState]，否则 [child] 子树在隐藏期间会被销毁（从树中移除）。

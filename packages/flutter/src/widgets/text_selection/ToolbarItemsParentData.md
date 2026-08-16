@@ -3,14 +3,14 @@ title: ToolbarItemsParentData
 slug: ToolbarItemsParentData-class
 ---
 
-ParentData that determines whether or not to paint the corresponding child.
+决定是否绘制对应子组件的 ParentData。
 
-Used in the layout of the Cupertino and Material text selection menus, which decide whether or not to paint their buttons after laying them out and determining where they overflow.
+用于 Cupertino 和 Material 文本选择菜单的布局中，这些菜单在完成子组件布局并确定溢出位置后，会据此决定是否绘制其按钮。
 
 ## 实例属性
 
 ### shouldPaint
-Whether or not this child is painted.
 
-Children in the selection toolbar may be laid out for measurement purposes but not painted. This allows these children to be identified.
+该子组件是否被绘制。
 
+选择工具栏中的子组件可能仅出于测量目的进行布局而不被绘制。此属性可用于识别这些子组件。

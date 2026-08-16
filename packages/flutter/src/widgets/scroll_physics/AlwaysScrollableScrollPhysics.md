@@ -3,17 +3,17 @@ title: AlwaysScrollableScrollPhysics
 slug: AlwaysScrollableScrollPhysics-class
 ---
 
-Scroll physics that always lets the user scroll.
+始终允许用户滚动的滚动物理效果。
 
-This overrides the default behavior which is to disable scrolling when there is no content to scroll. It does not override the handling of overscrolling.
+这会覆盖默认行为——默认情况下，当没有可滚动内容时会禁用滚动。它不会改变对越界滚动（overscroll）的处理方式。
 
-On Android, overscrolls will be clamped by default and result in an overscroll glow. On iOS, overscrolls will load a spring that will return the scroll view to its normal range when released.
+在 Android 上，越界滚动默认会被限制（clamp），并产生越界滚动辉光效果。在 iOS 上，越界滚动会加载一个弹簧效果，在释放后将滚动视图弹回其正常范围。
 
-See also:
+另请参阅：
 
-- [ScrollPhysics], which can be used instead of this class when the default behavior is desired instead.
-- [BouncingScrollPhysics], which provides the bouncing overscroll behavior found on iOS.
-- [ClampingScrollPhysics], which provides the clamping overscroll behavior found on Android.
+- [ScrollPhysics]，若需要默认行为，可用它代替本类。
+- [BouncingScrollPhysics]，提供 iOS 上的回弹式越界滚动行为。
+- [ClampingScrollPhysics]，提供 Android 上的限制式越界滚动行为。
 
 ## 构造函数
 
@@ -23,5 +23,4 @@ See also:
 const AlwaysScrollableScrollPhysics({ScrollPhysics? parent})
 ```
 
-Creates scroll physics that always lets the user scroll.
-
+创建始终允许用户滚动的滚动物理效果。

@@ -8,5 +8,4 @@ typedef ScrollNotificationPredicate =
     bool Function(ScrollNotification notification)
 ```
 
-A predicate for [ScrollNotification], used to customize widgets that listen to notifications from their children.
-
+[ScrollNotification] 的判定函数，用于自定义监听其子组件通知的组件。

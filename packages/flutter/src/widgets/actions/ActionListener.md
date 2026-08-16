@@ -3,14 +3,14 @@ title: ActionListener
 slug: ActionListener-class
 ---
 
-A helper widget for making sure that listeners on an action are removed properly.
+一个辅助组件，用于确保动作上的监听器被正确移除。
 
-Listeners on the [Action] class must have their listener callbacks removed with [Action.removeActionListener] when the listener is disposed of. This widget helps with that, by providing a lifetime for the connection between the [listener] and the [Action], and by handling the adding and removing of the [listener] at the right points in the widget lifecycle.
+[Action] 类上的监听器在被销毁时，必须通过 [Action.removeActionListener] 移除其监听回调。此组件通过为 [listener] 和 [Action] 之间的连接提供一个生命周期，并在组件生命周期的正确时机处理 [listener] 的添加与移除，从而帮助完成这项工作。
 
-If you listen to an [Action] widget in a widget hierarchy, you should use this widget. If you are using an [Action] outside of a widget context, then you must call removeListener yourself.
+如果要在组件层级结构中监听某个 [Action]，应使用此组件。如果在组件上下文之外使用 [Action]，则必须自行调用 removeListener。
 
 {@tool dartpad}
-This example shows how ActionListener handles adding and removing of the [listener] in the widget lifecycle.
+本示例展示了 ActionListener 如何在组件生命周期中处理 [listener] 的添加与移除。
 
 ** See code in examples/api/lib/widgets/actions/action_listener.0.dart **
 {@end-tool}
@@ -28,16 +28,18 @@ const ActionListener({
 })
 ```
 
-Create a const [ActionListener].
+创建一个 const 的 [ActionListener]。
 
 ## 实例属性
 
 ### action
-The [Action] that the callback will be registered with.
+
+回调将要注册到的那个 [Action]。
 
 ### child
+
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### listener
-The [ActionListenerCallback] callback to register with the [action].
 
+要注册到 [action] 上的 [ActionListenerCallback] 回调。

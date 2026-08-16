@@ -3,13 +3,13 @@ title: Banner
 slug: Banner-class
 ---
 
-Displays a diagonal message above the corner of another widget.
+在另一个组件的角落上方显示一条对角线消息。
 
-Useful for showing the execution mode of an app (e.g., that asserts are enabled.)
+适用于展示应用的执行模式（例如断言已启用）。
 
-See also:
+另请参阅：
 
-- [CheckedModeBanner], which the [WidgetsApp] widget includes by default in debug mode, to show a banner that says "DEBUG".
+- [CheckedModeBanner]，[WidgetsApp] 组件在调试模式下默认包含它，用于显示一条写着 “DEBUG” 的横幅。
 
 ## 构造函数
 
@@ -29,51 +29,58 @@ const Banner({
 })
 ```
 
-Creates a banner.
+创建一个横幅（banner）。
 
 ## 实例属性
 
 ### child
-The widget to show behind the banner.
+
+要显示在横幅背后的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### color
-The color of the banner.
+
+横幅的颜色。
 
 ### layoutDirection
-The directionality of the layout.
 
-This is used to resolve the [location] values.
+布局的方向性。
 
-Defaults to the ambient [Directionality], if any.
+用于解析 [location] 的取值。
 
-See also:
+默认使用周边环境的 [Directionality]（如果存在的话）。
 
-- [textDirection], which controls the reading direction of the [message].
+另请参阅：
+
+- [textDirection]，控制 [message] 的阅读方向。
 
 ### location
-Where to show the banner (e.g., the upper right corner).
+
+在何处显示横幅（例如右上角）。
 
 ### message
-The message to show in the banner.
+
+横幅中要显示的消息。
 
 ### shadow
-The shadow properties for the banner.
 
-Use a [BoxShadow] object to define the shadow's color, blur radius, and spread radius. These properties can be used to create different shadow effects.
+横幅的阴影属性。
+
+使用 [BoxShadow] 对象定义阴影的颜色、模糊半径与扩散半径。这些属性可用于创建不同的阴影效果。
 
 ### textDirection
-The directionality of the text.
 
-This is used to disambiguate how to render bidirectional text. For example, if the message is an English phrase followed by a Hebrew phrase, in a [TextDirection.ltr] context the English phrase will be on the left and the Hebrew phrase to its right, while in a [TextDirection.rtl] context, the English phrase will be on the right and the Hebrew phrase on its left.
+文本的方向性。
 
-Defaults to the ambient [Directionality], if any.
+用于消除双向文本渲染方式的歧义。例如，如果消息是一段英文短语后接一段希伯来语短语，在 [TextDirection.ltr] 上下文中，英文短语会在左侧、希伯来语短语在其右侧；而在 [TextDirection.rtl] 上下文中，英文短语会在右侧、希伯来语短语在其左侧。
 
-See also:
+默认使用周边环境的 [Directionality]（如果存在的话）。
 
-- [layoutDirection], which controls the interpretation of the [location].
+另请参阅：
+
+- [layoutDirection]，控制 [location] 的解读方式。
 
 ### textStyle
-The style of the text shown on the banner.
 
+横幅上显示文本的样式。

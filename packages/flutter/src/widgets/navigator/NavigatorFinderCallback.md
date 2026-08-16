@@ -7,7 +7,6 @@ slug: NavigatorFinderCallback-typedef
 typedef NavigatorFinderCallback = NavigatorState Function(BuildContext context)
 ```
 
-A callback that given a [BuildContext] finds a [NavigatorState].
+一个根据 [BuildContext] 查找 [NavigatorState] 的回调。
 
-Used by [RestorableRouteFuture.navigatorFinder] to determine the navigator to which a new route should be added.
-
+由 [RestorableRouteFuture.navigatorFinder] 使用，用来确定新路由应添加到哪个 navigator。

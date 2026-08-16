@@ -3,20 +3,20 @@ title: SliverVariedExtentList
 slug: SliverVariedExtentList-class
 ---
 
-A sliver that places its box children in a linear array and constrains them to have the corresponding extent returned by [itemExtentBuilder].
+一个将其盒模型子组件以线性数组方式排列、并约束它们具有由 [itemExtentBuilder] 返回的对应范围的 sliver。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要了解关于 sliver 的更多信息，请参阅 [CustomScrollView.slivers]。_
 
-[SliverVariedExtentList] arranges its children in a line along the main axis starting at offset zero and without gaps. Each child is constrained to the corresponding extent along the main axis and the [SliverConstraints.crossAxisExtent] along the cross axis.
+[SliverVariedExtentList] 会将其子组件沿主轴排成一行，从偏移量 0 开始且不留间隙。每个子组件在主轴方向上被约束为对应的范围，在横轴方向上被约束为 [SliverConstraints.crossAxisExtent]。
 
-[SliverVariedExtentList] is more efficient than [SliverList] because [SliverVariedExtentList] does not need to lay out its children to obtain their extent along the main axis. It's a little more flexible than [SliverFixedExtentList] because this allow the children to have different extents.
+[SliverVariedExtentList] 比 [SliverList] 更高效，因为它无需对其子组件进行布局即可获得它们在主轴方向上的范围。它比 [SliverFixedExtentList] 更灵活一些，因为它允许子组件具有不同的范围。
 
-See also:
+另请参阅：
 
-- [SliverFixedExtentList], whose children are forced to a given pixel extent.
-- [SliverPrototypeExtentList], which is similar to [SliverFixedExtentList] except that it uses a prototype list item instead of a pixel value to define the main axis extent of each item.
-- [SliverList], which does not require its children to have the same extent in the main axis.
-- [SliverFillViewport], which sizes its children based on the size of the viewport, regardless of what else is in the scroll view.
+- [SliverFixedExtentList]：其子组件被强制设置为给定的像素范围。
+- [SliverPrototypeExtentList]：与 [SliverFixedExtentList] 类似，但它使用一个原型列表项而非像素值来定义每一项在主轴方向上的范围。
+- [SliverList]：不要求其子组件在主轴方向上具有相同的范围。
+- [SliverFillViewport]：根据视口的大小来调整其子组件的大小，而不受滚动视图中其他内容的影响。
 
 ## 构造函数
 
@@ -30,7 +30,7 @@ const SliverVariedExtentList({
 })
 ```
 
-Creates a sliver that places box children with the same main axis extent in a linear array.
+创建一个将具有相同主轴范围的盒模型子组件以线性数组方式排列的 sliver。
 
 ### builder
 
@@ -47,13 +47,13 @@ SliverVariedExtentList.builder({
 })
 ```
 
-A sliver that places multiple box children in a linear array along the main axis.
+一个沿主轴以线性数组方式排列多个盒模型子组件的 sliver。
 
-[SliverVariedExtentList] places its children in a linear array along the main axis starting at offset zero and without gaps. Each child is forced to have the returned extent of [itemExtentBuilder] in the main axis and the [SliverConstraints.crossAxisExtent] in the cross axis.
+[SliverVariedExtentList] 会将其子组件沿主轴以线性数组方式排列，从偏移量 0 开始且不留间隙。每个子组件在主轴方向上被强制设置为 [itemExtentBuilder] 返回的范围，在横轴方向上被强制设置为 [SliverConstraints.crossAxisExtent]。
 
-This constructor is appropriate for sliver lists with a large (or infinite) number of children whose extent is already determined.
+该构造函数适用于子组件数量庞大（甚至无限）且其范围已经确定的 sliver 列表。
 
-Providing a non-null `itemCount` improves the ability of the [SliverVariedExtentList] to estimate the maximum scroll extent.
+提供非空的 `itemCount` 能提升 [SliverVariedExtentList] 估算最大滚动范围的能力。
 
 ### list
 
@@ -68,16 +68,16 @@ SliverVariedExtentList.list({
 })
 ```
 
-A sliver that places multiple box children in a linear array along the main axis.
+一个沿主轴以线性数组方式排列多个盒模型子组件的 sliver。
 
-[SliverVariedExtentList] places its children in a linear array along the main axis starting at offset zero and without gaps. Each child is forced to have the returned extent of [itemExtentBuilder] in the main axis and the [SliverConstraints.crossAxisExtent] in the cross axis.
+[SliverVariedExtentList] 会将其子组件沿主轴以线性数组方式排列，从偏移量 0 开始且不留间隙。每个子组件在主轴方向上被强制设置为 [itemExtentBuilder] 返回的范围，在横轴方向上被强制设置为 [SliverConstraints.crossAxisExtent]。
 
-This constructor uses a list of [Widget]s to build the sliver.
+该构造函数使用一个 [Widget] 列表来构建该 sliver。
 
 ## 实例属性
 
 ### itemExtentBuilder
-The children extent builder.
 
-Should return null if asked to build an item extent with a greater index than exists.
+子组件的范围构建器。
 
+如果被要求为超出现有数量的索引构建项目范围，应返回 null。

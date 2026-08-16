@@ -3,11 +3,11 @@ title: OverlayRoute
 slug: OverlayRoute-class
 ---
 
-A route that displays widgets in the [Navigator]'s [Overlay].
+一个在 [Navigator] 的 [Overlay] 中显示 widget 的路由。
 
-See also:
+另请参阅：
 
-- [Route], which documents the meaning of the `T` generic type argument.
+- [Route],其中记录了 `T` 泛型类型参数的含义。
 
 ## 构造函数
 
@@ -17,17 +17,18 @@ See also:
 OverlayRoute({RouteSettings? settings, bool? requestFocus})
 ```
 
-Creates a route that knows how to interact with an [Overlay].
+创建一个知道如何与 [Overlay] 交互的路由。
 
 ## 实例属性
 
 ### finishedWhenPopped
-no setter
-Controls whether [didPop] calls [NavigatorState.finalizeRoute].
 
-If true, this route removes its overlay entries during [didPop]. Subclasses can override this getter if they want to delay finalization (for example to animate the route's exit before removing it from the overlay).
+无 setter
+控制 [didPop] 是否调用 [NavigatorState.finalizeRoute]。
 
-Subclasses that return false from [finishedWhenPopped] are responsible for calling [NavigatorState.finalizeRoute] themselves.
+如果为 true,该路由会在 [didPop] 期间移除其覆盖层条目（overlay entries）。子类如果希望延迟这一销毁过程（例如在从覆盖层中移除之前先为路由的退场播放动画）,可以重写该 getter。
+
+从 [finishedWhenPopped] 返回 false 的子类,需要自行负责调用 [NavigatorState.finalizeRoute]。
 
 ## 实例方法
 
@@ -37,5 +38,4 @@ Subclasses that return false from [finishedWhenPopped] are responsible for calli
 Iterable<OverlayEntry> createOverlayEntries()
 ```
 
-Subclasses should override this getter to return the builders for the overlay.
-
+子类应重写该 getter,以返回用于该覆盖层的构建器。

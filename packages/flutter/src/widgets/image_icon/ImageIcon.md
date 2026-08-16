@@ -3,14 +3,14 @@ title: ImageIcon
 slug: ImageIcon-class
 ---
 
-An icon that comes from an [ImageProvider], e.g. an [AssetImage].
+一个来自 [ImageProvider]（例如 [AssetImage]）的图标。
 
-See also:
+另请参阅：
 
-- [IconButton], for interactive icons.
-- [IconTheme], which provides ambient configuration for icons.
-- [Icon], for icons based on glyphs from fonts instead of images.
-- [Icons], the library of Material Icons.
+- [IconButton]，用于创建可交互的图标。
+- [IconTheme]，为图标提供环境配置。
+- [Icon]，用于创建基于字体字形而非图像的图标。
+- [Icons]，Material 图标库。
 
 ## 构造函数
 
@@ -27,46 +27,50 @@ const ImageIcon(
 })
 ```
 
-Creates an image icon.
+创建一个图像图标。
 
-The [size] and [color] default to the value given by the current [IconTheme].
+[size] 和 [color] 默认使用当前 [IconTheme] 给定的值。
 
 ## 实例属性
 
 ### color
-The color to use when drawing the icon.
 
-Defaults to the current [IconTheme] color, if any. If there is no [IconTheme], then it defaults to not recolorizing the image.
+绘制图标时使用的颜色。
 
-The image will be additionally adjusted by the opacity of the current [IconTheme], if any.
+默认使用当前 [IconTheme] 的颜色（如果存在）。如果不存在 [IconTheme]，则默认不对图像重新着色。
+
+如果存在当前 [IconTheme]，图像还会额外根据其不透明度进行调整。
 
 ### image
-The image to display as the icon.
 
-The icon can be null, in which case the widget will render as an empty space of the specified [size].
+用作图标显示的图像。
+
+该图标可以为 null，此时组件会渲染为指定 [size] 大小的空白区域。
 
 ### semanticLabel
-Semantic label for the icon.
 
-Announced by assistive technologies (e.g TalkBack/VoiceOver). This label does not show in the UI.
+图标的语义标签。
 
-- [SemanticsProperties.label], which is set to [semanticLabel] in the underlying	 [Semantics] widget.
+会被辅助技术（例如 TalkBack/VoiceOver）播报。该标签不会显示在界面上。
+
+- [SemanticsProperties.label]，在底层 [Semantics] 组件中被设为 [semanticLabel]。
 
 ### size
-The size of the icon in logical pixels.
 
-Icons occupy a square with width and height equal to size.
+图标的尺寸，单位为逻辑像素。
 
-Defaults to the current [IconTheme] size, if any. If there is no [IconTheme], or it does not specify an explicit size, then it defaults to 24.0.
+图标占据一个宽和高都等于 size 的正方形区域。
+
+默认使用当前 [IconTheme] 的尺寸（如果存在）。如果不存在 [IconTheme]，或其未指定明确的尺寸，则默认为 24.0。
 
 ### useOriginalColors
-Whether to render the image using its original colors.
 
-If this is false (the default), the image is colorized by merging the [color] (or, if that is null, the [IconTheme] color) with the image using [BlendMode.srcIn]. This is the standard behavior for icons.
+是否使用图像的原始颜色进行渲染。
 
-If this is true, the color-blend filter is disabled, and the image is rendered with its original colors. This allows multi-colored images, such as brand logos, to be displayed accurately.
+如果为 false（默认值），图像会通过 [BlendMode.srcIn] 将 [color]（若其为 null，则为 [IconTheme] 的颜色）与图像混合来进行着色。这是图标的标准行为。
 
-If this is true, [color] must be null.
+如果为 true，颜色混合滤镜会被禁用，图像将以其原始颜色渲染。这使得诸如品牌标志之类的多色图像能够准确显示。
 
-Defaults to false.
+如果此值为 true，[color] 必须为 null。
 
+默认值为 false。

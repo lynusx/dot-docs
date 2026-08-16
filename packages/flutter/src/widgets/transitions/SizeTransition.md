@@ -3,27 +3,27 @@ title: SizeTransition
 slug: SizeTransition-class
 ---
 
-Animates its own size and clips and aligns its child.
+对自身尺寸做动画，并对子组件进行裁剪和对齐。
 
-[SizeTransition] acts as a [ClipRect] that animates either its width or its height, depending upon the value of [axis]. The alignment of the child is specified by the [alignment].
+[SizeTransition] 相当于一个 [ClipRect]，根据 [axis] 的值对宽度或高度做动画。子组件的对齐方式由 [alignment] 指定。
 
-Like most widgets, [SizeTransition] will conform to the constraints it is given, so be sure to put it in a context where it can change size. For instance, if you place it into a [Container] with a fixed size, then the [SizeTransition] will not be able to change size, and will appear to do nothing.
+与大多数组件一样，[SizeTransition] 会遵循其所获得的约束，因此务必将它放置在可以改变尺寸的上下文中。例如，如果将它放入一个固定尺寸的 [Container] 中，[SizeTransition] 就无法改变尺寸，看起来就像什么都没做一样。
 
-Here's an illustration of the [SizeTransition] widget, with it's [sizeFactor] animated by a [CurvedAnimation] set to [Curves.fastOutSlowIn]:
+下图展示了 [SizeTransition] 组件的效果，其 [sizeFactor] 由设置为 [Curves.fastOutSlowIn] 的 [CurvedAnimation] 驱动：
 {@animation 300 378 https://flutter.github.io/assets-for-api-docs/assets/widgets/size_transition.mp4}
 
 {@tool dartpad}
-This code defines a widget that uses [SizeTransition] to change the size of [FlutterLogo] continually. It is built with a [Scaffold] where the internal widget has space to change its size.
+以下代码定义了一个使用 [SizeTransition] 持续改变 [FlutterLogo] 尺寸的组件。它基于 [Scaffold] 构建，其内部组件有足够的空间来改变尺寸。
 
 ** See code in examples/api/lib/widgets/transitions/size_transition.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedCrossFade], for a widget that automatically animates between the sizes of two children, fading between them.
-- [ScaleTransition], a widget that scales the size of the child instead of clipping it.
-- [PositionedTransition], a widget that animates its child from a start position to an end position over the lifetime of the animation.
-- [RelativePositionedTransition], a widget that transitions its child's position based on the value of a rectangle relative to a bounding box.
+- [AnimatedCrossFade]：能在两个子组件的尺寸之间自动过渡并实现淡入淡出效果的组件。
+- [ScaleTransition]：对子组件进行缩放而非裁剪的组件。
+- [PositionedTransition]：在动画生命周期内，将子组件从起始位置动画过渡到结束位置的组件。
+- [RelativePositionedTransition]：根据某个矩形相对于边界框的值，对子组件的位置做过渡动画的组件。
 
 ## 构造函数
 
@@ -41,48 +41,54 @@ const SizeTransition({
 })
 ```
 
-Creates a size transition.
+创建一个尺寸过渡效果。
 
-The [axis] argument defaults to [Axis.vertical]. The [alignment] defaults to [Alignment.center], which centers the child within the parent during the transition.
+[axis] 参数默认为 [Axis.vertical]。[alignment] 默认为 [Alignment.center]，即在过渡期间使子组件在父组件内居中。
 
 ## 实例属性
 
 ### alignment
-The alignment of the child within the parent during the transition.
+
+过渡期间子组件在父组件内的对齐方式。
 
 ### axis
-[Axis.horizontal] if [sizeFactor] modifies the width, otherwise [Axis.vertical].
+
+如果 [sizeFactor] 改变的是宽度，则为 [Axis.horizontal]，否则为 [Axis.vertical]。
 
 ### axisAlignment
-Describes how to align the child along the axis that [sizeFactor] is modifying.
 
-A value of -1.0 indicates the top when [axis] is [Axis.vertical], and the start when [axis] is [Axis.horizontal]. The start is on the left when the text direction in effect is [TextDirection.ltr] and on the right when it is [TextDirection.rtl].
+描述子组件在 [sizeFactor] 所改变的那根轴上应如何对齐。
 
-A value of 1.0 indicates the bottom or end, depending upon the [axis].
+当 [axis] 为 [Axis.vertical] 时，值为 -1.0 表示顶部；当 [axis] 为 [Axis.horizontal] 时，表示起始端。当生效的文本方向为 [TextDirection.ltr] 时起始端在左侧，为 [TextDirection.rtl] 时在右侧。
 
-A value of 0.0 (the default) indicates the center for either [axis] value.
+值为 1.0 表示底部或末端，具体取决于 [axis]。
 
-This property has been deprecated and superseded by [alignment]. Existing usages can be migrated to [alignment] as follows:
-- If [axis] is [Axis.horizontal], replace with `Alignment(axisAlignment ?? 0.0, -1.0)`.
-- If [axis] is [Axis.vertical], replace with `Alignment(-1.0, axisAlignment ?? 0.0)`.
+值为 0.0（默认值）表示无论 [axis] 取何值都居中。
+
+该属性已被弃用，由 [alignment] 取代。现有用法可按如下方式迁移到 [alignment]：
+
+- 如果 [axis] 为 [Axis.horizontal]，替换为 `Alignment(axisAlignment ?? 0.0, -1.0)`。
+- 如果 [axis] 为 [Axis.vertical]，替换为 `Alignment(-1.0, axisAlignment ?? 0.0)`。
 
 ### child
-The widget below this widget in the tree.
+
+该组件在组件树中的下级组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### fixedCrossAxisSizeFactor
-The factor by which to multiply the cross axis size of the child.
 
-If the value of [fixedCrossAxisSizeFactor] is less than one, the child will be clipped along the appropriate axis.
+用于乘以子组件交叉轴尺寸的系数。
 
-If `null` (the default), the cross axis size is as large as the parent.
+如果 [fixedCrossAxisSizeFactor] 的值小于 1，子组件将沿相应的轴被裁剪。
+
+如果为 `null`（默认值），交叉轴尺寸会和父组件一样大。
 
 ### sizeFactor
-no setter
-The animation that controls the (clipped) size of the child.
 
-The width or height (depending on the [axis] value) of this widget will be its intrinsic width or height multiplied by [sizeFactor]'s value at the current point in the animation.
+无 setter
+控制子组件（裁剪后）尺寸的动画。
 
-If the value of [sizeFactor] is less than one, the child will be clipped in the appropriate axis.
+该组件的宽度或高度（取决于 [axis] 的值）等于其固有宽度或高度，乘以动画当前时刻 [sizeFactor] 的值。
 
+如果 [sizeFactor] 的值小于 1，子组件将在相应的轴上被裁剪。

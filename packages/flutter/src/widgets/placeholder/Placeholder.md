@@ -3,11 +3,11 @@ title: Placeholder
 slug: Placeholder-class
 ---
 
-A widget that draws a box that represents where other widgets will one day be added.
+一个绘制方框的组件，用于表示未来将添加其他组件的位置。
 
-This widget is useful during development to indicate that the interface is not yet complete.
+该组件在开发过程中很有用，可用于表明界面尚未完成。
 
-By default, the placeholder is sized to fit its container. If the placeholder is in an unbounded space, it will size itself according to the given [fallbackWidth] and [fallbackHeight].
+默认情况下，该占位符会调整大小以适配其容器。如果该占位符处于无边界的空间中，它会根据给定的 [fallbackWidth] 和 [fallbackHeight] 来确定自身大小。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=LPe56fezmoo}
 
@@ -26,32 +26,36 @@ const Placeholder({
 })
 ```
 
-Creates a widget which draws a box.
+创建一个绘制方框的组件。
 
 ## 实例属性
 
 ### child
-The [child] contained by the placeholder box.
 
-Defaults to null.
+该占位符方框所包含的 [child]。
+
+默认值为 null。
 
 ### color
-The color to draw the placeholder box.
+
+用于绘制该占位符方框的颜色。
 
 ### fallbackHeight
-The height to use when the placeholder is in a situation with an unbounded height.
 
-See also:
+当该占位符处于高度无边界的情况下所使用的高度。
 
-- [fallbackWidth], the same but horizontally.
+另请参阅：
+
+- [fallbackWidth]，作用相同，但用于水平方向。
 
 ### fallbackWidth
-The width to use when the placeholder is in a situation with an unbounded width.
 
-See also:
+当该占位符处于宽度无边界的情况下所使用的宽度。
 
-- [fallbackHeight], the same but vertically.
+另请参阅：
+
+- [fallbackHeight]，作用相同，但用于垂直方向。
 
 ### strokeWidth
-The width of the lines in the placeholder box.
 
+该占位符方框中线条的宽度。

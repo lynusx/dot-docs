@@ -3,25 +3,25 @@ title: FadeInImage
 slug: FadeInImage-class
 ---
 
-An image that shows a [placeholder] image while the target [image] is loading, then fades in the new image when it loads.
+在目标 [image] 加载期间显示一张 [placeholder] 占位图，加载完成后再淡入新图像的组件。
 
-Use this class to display long-loading images, such as [NetworkImage.new], so that the image appears on screen with a graceful animation rather than abruptly popping onto the screen.
+可以使用此类来显示加载耗时较长的图像（例如 [NetworkImage.new]），使图像以优雅的动画效果出现在屏幕上，而不是突兀地弹出。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=pK738Pg9cxc}
 
-If the [image] emits an [ImageInfo] synchronously, such as when the image has been loaded and cached, the [image] is displayed immediately, and the [placeholder] is never displayed.
+如果 [image] 同步发出了一个 [ImageInfo]（例如图像已被加载并缓存的情况），则会立即显示 [image]，而 [placeholder] 永远不会显示。
 
-The [fadeOutDuration] and [fadeOutCurve] properties control the fade-out animation of the [placeholder].
+[fadeOutDuration] 和 [fadeOutCurve] 属性用于控制 [placeholder] 的淡出动画。
 
-The [fadeInDuration] and [fadeInCurve] properties control the fade-in animation of the target [image].
+[fadeInDuration] 和 [fadeInCurve] 属性用于控制目标 [image] 的淡入动画。
 
-Prefer a [placeholder] that's already cached so that it is displayed immediately. This prevents it from popping onto the screen.
+建议使用已经缓存的 [placeholder]，这样它可以立即显示出来，从而避免图像突兀地弹出到屏幕上。
 
-When [image] changes, it is resolved to a new [ImageStream]. If the new [ImageStream.key] is different, this widget subscribes to the new stream and replaces the displayed image with images emitted by the new stream.
+当 [image] 发生变化时，它会被解析为一个新的 [ImageStream]。如果新的 [ImageStream.key] 不同，此组件会订阅新的流，并用新流发出的图像替换当前显示的图像。
 
-When [placeholder] changes and the [image] has not yet emitted an [ImageInfo], then [placeholder] is resolved to a new [ImageStream]. If the new [ImageStream.key] is different, this widget subscribes to the new stream and replaces the displayed image to images emitted by the new stream.
+当 [placeholder] 发生变化且 [image] 尚未发出 [ImageInfo] 时，[placeholder] 会被解析为一个新的 [ImageStream]。如果新的 [ImageStream.key] 不同，此组件会订阅新的流，并用新流发出的图像替换当前显示的图像。
 
-When either [placeholder] or [image] changes, this widget continues showing the previously loaded image (if any) until the new image provider provides a different image. This is known as "gapless playback" (see also [Image.gaplessPlayback]).
+当 [placeholder] 或 [image] 任一发生变化时，此组件会继续显示之前已加载的图像（如果有），直到新的图像提供者提供不同的图像为止。这被称为"无缝播放"（gapless playback，另请参阅 [Image.gaplessPlayback]）。
 
 {@tool snippet}
 
@@ -32,6 +32,7 @@ FadeInImage(
   image: const NetworkImage('https://backend.example.com/image.png'),
 )
 ```
+
 {@end-tool}
 
 ## 构造函数
@@ -67,15 +68,15 @@ const FadeInImage({
 })
 ```
 
-Creates a widget that displays a [placeholder] while an [image] is loading, then fades-out the placeholder and fades-in the image.
+创建一个在 [image] 加载期间显示 [placeholder] 的组件，加载完成后将占位图淡出并将图像淡入。
 
-The [placeholder] and [image] may be composed in a [ResizeImage] to provide a custom decode/cache size.
+[placeholder] 和 [image] 都可以被包装进 [ResizeImage] 中，以提供自定义的解码/缓存尺寸。
 
-The [placeholder] and [image] may have their own BoxFit settings via [fit] and [placeholderFit].
+[placeholder] 和 [image] 可以通过 [fit] 和 [placeholderFit] 分别设置各自的 BoxFit。
 
-The [placeholder] and [image] may have their own FilterQuality settings via [filterQuality] and [placeholderFilterQuality].
+[placeholder] 和 [image] 可以通过 [filterQuality] 和 [placeholderFilterQuality] 分别设置各自的 FilterQuality。
 
-If [excludeFromSemantics] is true, then [imageSemanticLabel] will be ignored.
+如果 [excludeFromSemantics] 为 true，则 [imageSemanticLabel] 将被忽略。
 
 ### assetNetwork
 
@@ -115,22 +116,22 @@ FadeInImage.assetNetwork({
 })
 ```
 
-Creates a widget that uses a placeholder image stored in an asset bundle while loading the final image from the network.
+创建一个组件，在从网络加载最终图像的同时，使用存储在 asset bundle 中的占位图像。
 
-The `placeholder` argument is the key of the image in the asset bundle.
+`placeholder` 参数是该图像在 asset bundle 中的 key。
 
-The `image` argument is the URL of the final image.
+`image` 参数是最终图像的 URL。
 
-The `placeholderScale` and `imageScale` arguments are passed to their respective [ImageProvider]s (see also [ImageInfo.scale]).
+`placeholderScale` 和 `imageScale` 参数会分别传递给对应的 [ImageProvider]（另请参阅 [ImageInfo.scale]）。
 
-If `placeholderScale` is omitted or is null, pixel-density-aware asset resolution will be attempted for the [placeholder] image. Otherwise, the exact asset specified will be used.
+如果省略 `placeholderScale` 或其值为 null，则会尝试对 [placeholder] 图像进行像素密度感知的资源解析；否则将使用指定的确切资源。
 
-If [placeholderCacheWidth], [placeholderCacheHeight], [imageCacheWidth], or [imageCacheHeight] are provided, it indicates to the engine that the respective image should be decoded at the specified size. The image will be rendered to the constraints of the layout or [width] and [height] regardless of these parameters. These parameters are primarily intended to reduce the memory usage of [ImageCache].
+如果提供了 [placeholderCacheWidth]、[placeholderCacheHeight]、[imageCacheWidth] 或 [imageCacheHeight]，会告知引擎应以指定尺寸对相应图像进行解码。无论这些参数如何设置，图像最终都会按布局的约束或 [width] 和 [height] 进行渲染。这些参数的主要目的是降低 [ImageCache] 的内存占用。
 
-See also:
+另请参阅：
 
-- [Image.asset], which has more details about loading images from asset bundles.
-- [Image.network], which has more details about loading images from the network.
+- [Image.asset]，其中包含关于从 asset bundle 加载图像的更多细节。
+- [Image.network]，其中包含关于从网络加载图像的更多细节。
 
 ### memoryNetwork
 
@@ -169,156 +170,178 @@ FadeInImage.memoryNetwork({
 })
 ```
 
-Creates a widget that uses a placeholder image stored in memory while loading the final image from the network.
+创建一个组件，在从网络加载最终图像的同时，使用存储在内存中的占位图像。
 
-The `placeholder` argument contains the bytes of the in-memory image.
+`placeholder` 参数包含该内存中图像的字节数据。
 
-The `image` argument is the URL of the final image.
+`image` 参数是最终图像的 URL。
 
-The `placeholderScale` and `imageScale` arguments are passed to their respective [ImageProvider]s (see also [ImageInfo.scale]).
+`placeholderScale` 和 `imageScale` 参数会分别传递给对应的 [ImageProvider]（另请参阅 [ImageInfo.scale]）。
 
-If [placeholderCacheWidth], [placeholderCacheHeight], [imageCacheWidth], or [imageCacheHeight] are provided, it indicates to the engine that the respective image should be decoded at the specified size. The image will be rendered to the constraints of the layout or [width] and [height] regardless of these parameters. These parameters are primarily intended to reduce the memory usage of [ImageCache].
+如果提供了 [placeholderCacheWidth]、[placeholderCacheHeight]、[imageCacheWidth] 或 [imageCacheHeight]，会告知引擎应以指定尺寸对相应图像进行解码。无论这些参数如何设置，图像最终都会按布局的约束或 [width] 和 [height] 进行渲染。这些参数的主要目的是降低 [ImageCache] 的内存占用。
 
-The [placeholder], [image], [placeholderScale], [imageScale], [fadeOutDuration], [fadeOutCurve], [fadeInDuration], [fadeInCurve], [alignment], [repeat], and [matchTextDirection] arguments must not be null.
+[placeholder]、[image]、[placeholderScale]、[imageScale]、[fadeOutDuration]、[fadeOutCurve]、[fadeInDuration]、[fadeInCurve]、[alignment]、[repeat] 和 [matchTextDirection] 这些参数都不能为 null。
 
-See also:
+另请参阅：
 
-- [Image.memory], which has more details about loading images from memory.
-- [Image.network], which has more details about loading images from the network.
+- [Image.memory]，其中包含关于从内存加载图像的更多细节。
+- [Image.network]，其中包含关于从网络加载图像的更多细节。
 
 ## 实例属性
 
 ### alignment
-How to align the image within its bounds.
 
-The alignment aligns the given position in the image to the given position in the layout bounds. For example, an [Alignment] alignment of (-1.0, -1.0) aligns the image to the top-left corner of its layout bounds, while an [Alignment] alignment of (1.0, 1.0) aligns the bottom right of the image with the bottom right corner of its layout bounds. Similarly, an alignment of (0.0, 1.0) aligns the bottom middle of the image with the middle of the bottom edge of its layout bounds.
+如何在其边界内对齐图像。
 
-If the [alignment] is [TextDirection]-dependent (i.e. if it is a [AlignmentDirectional]), then an ambient [Directionality] widget must be in scope.
+对齐方式将图像中的给定位置与布局边界中的给定位置对齐。例如，[Alignment] 值为 (-1.0, -1.0) 会将图像对齐到其布局边界的左上角，而 [Alignment] 值为 (1.0, 1.0) 会将图像的右下角与其布局边界的右下角对齐。类似地，值为 (0.0, 1.0) 会将图像底部中点与其布局边界底边的中点对齐。
 
-Defaults to [Alignment.center].
+如果 [alignment] 依赖于 [TextDirection]（即它是一个 [AlignmentDirectional]），则作用域内必须存在一个环境 [Directionality] 组件。
 
-See also:
+默认值为 [Alignment.center]。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个提供便捷常量的类，通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional]，与 [Alignment] 类似，但用于指定相对于文本方向的对齐方式。
 
 ### color
-If non-null, this color is blended with each image pixel using [colorBlendMode].
 
-Color applies to the [image].
+如果非 null，此颜色会通过 [colorBlendMode] 与每个图像像素混合。
 
-See Also:
+该颜色作用于 [image]。
 
-- [placeholderColor], the color which applies to the [placeholder].
+另请参阅：
+
+- [placeholderColor]，作用于 [placeholder] 的颜色。
 
 ### colorBlendMode
-Used to combine [color] with this [image].
 
-The default is [BlendMode.srcIn]. In terms of the blend mode, [color] is the source and this image is the destination.
+用于将 [color] 与此 [image] 进行组合。
 
-See also:
+默认值为 [BlendMode.srcIn]。就混合模式而言，[color] 是源（source），此图像是目标（destination）。
 
-- [BlendMode], which includes an illustration of the effect of each blend mode.
-- [placeholderColorBlendMode], the color blend mode which applies to the [placeholder].
+另请参阅：
+
+- [BlendMode]，其中包含各混合模式效果的图示。
+- [placeholderColorBlendMode]，作用于 [placeholder] 的颜色混合模式。
 
 ### excludeFromSemantics
-Whether to exclude this image from semantics.
 
-This is useful for images which do not contribute meaningful information to an application.
+是否将此图像排除在语义（semantics）之外。
+
+这对于不向应用传达有意义信息的图像很有用。
 
 ### fadeInCurve
-The curve of the fade-in animation for the [image].
+
+[image] 淡入动画所使用的曲线。
 
 ### fadeInDuration
-The duration of the fade-in animation for the [image].
+
+[image] 淡入动画的持续时间。
 
 ### fadeOutCurve
-The curve of the fade-out animation for the [placeholder].
+
+[placeholder] 淡出动画所使用的曲线。
 
 ### fadeOutDuration
-The duration of the fade-out animation for the [placeholder].
+
+[placeholder] 淡出动画的持续时间。
 
 ### filterQuality
-The rendering quality of the image.
+
+图像的渲染质量。
 
 {@macro flutter.widgets.image.filterQuality}
 
 ### fit
-How to inscribe the image into the space allocated during layout.
 
-The default varies based on the other fields. See the discussion at [paintImage].
+如何将图像嵌入布局过程中分配的空间。
+
+默认值取决于其他字段的设置，具体参见 [paintImage] 处的讨论。
 
 ### height
-If non-null, require the image to have this height.
 
-If null, the image will pick a size that best preserves its intrinsic aspect ratio. This may result in a sudden change if the size of the placeholder image does not match that of the target image. The size is also affected by the scale factor.
+如果非 null，则要求图像具有此高度。
+
+如果为 null，图像会选择一个能最好地保持其固有宽高比的尺寸。如果占位图像的尺寸与目标图像不一致，这可能导致画面突然变化。该尺寸还会受到缩放因子的影响。
 
 ### image
-The target image that is displayed once it has loaded.
+
+加载完成后所显示的目标图像。
 
 ### imageErrorBuilder
-A builder function that is called if an error occurs during image loading.
 
-If this builder is not provided, any exceptions will be reported to [FlutterError.onError]. If it is provided, the caller should either handle the exception by providing a replacement widget, or rethrow the exception.
+在图像加载过程中发生错误时调用的构建函数。
+
+如果未提供此构建函数，任何异常都会上报给 [FlutterError.onError]。如果提供了此函数，调用方应通过提供替代组件来处理该异常，或者重新抛出该异常。
 
 ### imageSemanticLabel
-A semantic description of the [image].
 
-Used to provide a description of the [image] to TalkBack on Android, and VoiceOver on iOS.
+[image] 的语义描述。
 
-This description will be used both while the [placeholder] is shown and once the image has loaded.
+用于向 Android 上的 TalkBack 和 iOS 上的 VoiceOver 提供关于 [image] 的描述。
+
+该描述在显示 [placeholder] 期间以及图像加载完成后均会使用。
 
 ### matchTextDirection
-Whether to paint the image in the direction of the [TextDirection].
 
-If this is true, then in [TextDirection.ltr] contexts, the image will be drawn with its origin in the top left (the "normal" painting direction for images); and in [TextDirection.rtl] contexts, the image will be drawn with a scaling factor of -1 in the horizontal direction so that the origin is in the top right.
+是否按照 [TextDirection] 的方向绘制图像。
 
-This is occasionally used with images in right-to-left environments, for images that were designed for left-to-right locales. Be careful, when using this, to not flip images with integral shadows, text, or other effects that will look incorrect when flipped.
+如果此值为 true，那么在 [TextDirection.ltr] 环境下，图像会以其原点位于左上角的方式绘制（图像的"常规"绘制方向）；而在 [TextDirection.rtl] 环境下，图像会在水平方向上以 -1 的缩放因子绘制，使原点位于右上角。
 
-If this is true, there must be an ambient [Directionality] widget in scope.
+这种设置有时用于为从左到右语言环境设计的图像在从右到左的环境中显示。使用此选项时要小心，不要翻转带有固有阴影、文字或其他在翻转后会显得不正确的效果的图像。
+
+如果此值为 true，作用域内必须存在一个环境 [Directionality] 组件。
 
 ### placeholder
-Image displayed while the target [image] is loading.
+
+在目标 [image] 加载期间显示的图像。
 
 ### placeholderColor
-If non-null, this color is blended with each placeholder image pixel using [placeholderColorBlendMode].
 
-Color applies to the [placeholder].
+如果非 null，此颜色会通过 [placeholderColorBlendMode] 与每个占位图像像素混合。
 
-See Also:
+该颜色作用于 [placeholder]。
 
-- [color], the color which applies to the [image].
+另请参阅：
+
+- [color]，作用于 [image] 的颜色。
 
 ### placeholderColorBlendMode
-Used to combine [placeholderColor] with the [placeholder] image.
 
-The default is [BlendMode.srcIn]. In terms of the blend mode, [placeholderColor] is the source and this placeholder is the destination.
+用于将 [placeholderColor] 与 [placeholder] 图像进行组合。
 
-See also:
+默认值为 [BlendMode.srcIn]。就混合模式而言，[placeholderColor] 是源（source），此占位图像是目标（destination）。
 
-- [BlendMode], which includes an illustration of the effect of each blend mode.
-- [colorBlendMode], the color blend mode which applies to the [image].
+另请参阅：
+
+- [BlendMode]，其中包含各混合模式效果的图示。
+- [colorBlendMode]，作用于 [image] 的颜色混合模式。
 
 ### placeholderErrorBuilder
-A builder function that is called if an error occurs during placeholder image loading.
 
-If this builder is not provided, any exceptions will be reported to [FlutterError.onError]. If it is provided, the caller should either handle the exception by providing a replacement widget, or rethrow the exception.
+在占位图像加载过程中发生错误时调用的构建函数。
+
+如果未提供此构建函数，任何异常都会上报给 [FlutterError.onError]。如果提供了此函数，调用方应通过提供替代组件来处理该异常，或者重新抛出该异常。
 
 ### placeholderFilterQuality
-The rendering quality of the placeholder image.
+
+占位图像的渲染质量。
 
 {@macro flutter.widgets.image.filterQuality}
 
 ### placeholderFit
-How to inscribe the placeholder image into the space allocated during layout.
 
-If not value set, it will fallback to [fit].
+如何将占位图像嵌入布局过程中分配的空间。
+
+如果未设置值，将回退使用 [fit]。
 
 ### repeat
-How to paint any portions of the layout bounds not covered by the image.
+
+如何绘制布局边界内未被图像覆盖的部分。
 
 ### width
-If non-null, require the image to have this width.
 
-If null, the image will pick a size that best preserves its intrinsic aspect ratio. This may result in a sudden change if the size of the placeholder image does not match that of the target image. The size is also affected by the scale factor.
+如果非 null，则要求图像具有此宽度。
 
+如果为 null，图像会选择一个能最好地保持其固有宽高比的尺寸。如果占位图像的尺寸与目标图像不一致，这可能导致画面突然变化。该尺寸还会受到缩放因子的影响。

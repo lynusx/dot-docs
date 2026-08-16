@@ -3,40 +3,43 @@ title: RawScrollbarState
 slug: RawScrollbarState-class
 ---
 
-The state for a [RawScrollbar] widget, also shared by the [Scrollbar] and [CupertinoScrollbar] widgets.
+[RawScrollbar] 组件的状态，也被 [Scrollbar] 和 [CupertinoScrollbar] 组件共用。
 
-Controls the animation that fades a scrollbar's thumb in and out of view.
+控制滚动条滑块淡入淡出的动画。
 
-Provides defaults gestures for dragging the scrollbar thumb and tapping on the scrollbar track.
+提供了用于拖动滚动条滑块和点击滚动条轨道的默认手势。
 
 ## 实例属性
 
 ### enableGestures
-no setter
-Overridable getter to indicate is gestures should be enabled on the scrollbar.
 
-When false, the scrollbar will not respond to gesture or hover events, and will allow to click through it.
+无 setter
+可重写的 getter，用于表示滚动条是否应启用手势。
 
-Subclasses can override this getter to make its value depend on an inherited theme.
+当为 false 时，滚动条将不响应手势或悬停事件，并允许点击穿透。
 
-Defaults to true when [RawScrollbar.interactive] is null.
+子类可以重写此 getter，使其取值依赖于继承的主题。
 
-See also:
+当 [RawScrollbar.interactive] 为 null 时，默认值为 true。
 
-- [RawScrollbar.interactive], which overrides the default behavior.
+另请参阅：
+
+- [RawScrollbar.interactive]，会覆盖默认行为。
 
 ### scrollbarPainter
-Used to paint the scrollbar.
 
-Can be customized by subclasses to change scrollbar behavior by overriding [updateScrollbarPainter].
+用于绘制滚动条。
+
+子类可以通过重写 [updateScrollbarPainter] 来自定义滚动条行为。
 
 ### showScrollbar
-no setter
-Overridable getter to indicate that the scrollbar should be visible, even when a scroll is not underway.
 
-Subclasses can override this getter to make its value depend on an inherited theme.
+无 setter
+可重写的 getter，用于表示滚动条应始终可见，即使当前没有正在进行的滚动。
 
-Defaults to false when [RawScrollbar.thumbVisibility] is null.
+子类可以重写此 getter，使其取值依赖于继承的主题。
+
+当 [RawScrollbar.thumbVisibility] 为 null 时，默认值为 false。
 
 ## 实例方法
 
@@ -46,7 +49,7 @@ Defaults to false when [RawScrollbar.thumbVisibility] is null.
 Axis? getScrollbarDirection()
 ```
 
-Returns the [Axis] of the child scroll view, or null if the we haven't seen a ScrollMetrics notification yet.
+返回子级滚动视图的 [Axis]，如果尚未收到 ScrollMetrics 通知，则返回 null。
 
 ### handleHover
 
@@ -54,11 +57,11 @@ Returns the [Axis] of the child scroll view, or null if the we haven't seen a Sc
 void handleHover(PointerHoverEvent event)
 ```
 
-Cancels the fade out animation so the scrollbar will remain visible for interaction.
+取消淡出动画，使滚动条保持可见以便交互。
 
-Can be overridden by subclasses to respond to a [PointerHoverEvent].
+子类可以重写此方法以响应 [PointerHoverEvent]。
 
-Helper methods [isPointerOverScrollbar], [isPointerOverThumb], and [isPointerOverTrack] can be used to determine the location of the pointer relative to the painter scrollbar elements.
+可以使用辅助方法 [isPointerOverScrollbar]、[isPointerOverThumb] 和 [isPointerOverTrack] 来判断指针相对于滚动条绘制元素的位置。
 
 ### handleHoverExit
 
@@ -66,9 +69,9 @@ Helper methods [isPointerOverScrollbar], [isPointerOverThumb], and [isPointerOve
 void handleHoverExit(PointerExitEvent event)
 ```
 
-Initiates the fade out animation.
+启动淡出动画。
 
-Can be overridden by subclasses to respond to a [PointerExitEvent].
+子类可以重写此方法以响应 [PointerExitEvent]。
 
 ### handleThumbPress
 
@@ -76,9 +79,9 @@ Can be overridden by subclasses to respond to a [PointerExitEvent].
 void handleThumbPress()
 ```
 
-Handler called when a press on the scrollbar thumb has been recognized.
+识别到对滚动条滑块的按压时调用的处理函数。
 
-Cancels the [Timer] associated with the fade animation of the scrollbar.
+取消与滚动条淡出动画关联的 [Timer]。
 
 ### handleThumbPressEnd
 
@@ -86,7 +89,7 @@ Cancels the [Timer] associated with the fade animation of the scrollbar.
 void handleThumbPressEnd(Offset localPosition, Velocity velocity)
 ```
 
-Handler called when a long press has ended.
+长按结束时调用的处理函数。
 
 ### handleThumbPressStart
 
@@ -94,9 +97,9 @@ Handler called when a long press has ended.
 void handleThumbPressStart(Offset localPosition)
 ```
 
-Handler called when a long press gesture has started.
+长按手势开始时调用的处理函数。
 
-Begins the fade out animation and creates the thumb's DragScrollController.
+启动淡出动画，并为滑块创建 DragScrollController。
 
 ### handleThumbPressUpdate
 
@@ -104,9 +107,9 @@ Begins the fade out animation and creates the thumb's DragScrollController.
 void handleThumbPressUpdate(Offset localPosition)
 ```
 
-Handler called when a currently active long press gesture moves.
+当前活跃的长按手势发生移动时调用的处理函数。
 
-Updates the position of the child scrollable via the _drag ScrollDragController.
+通过 _drag ScrollDragController 更新子级可滚动组件的位置。
 
 ### handleTrackTapDown
 
@@ -114,7 +117,7 @@ Updates the position of the child scrollable via the _drag ScrollDragController.
 void handleTrackTapDown(TapDownDetails details)
 ```
 
-Handler called when the track is tapped in order to page in the tapped direction.
+轨道被点击时调用的处理函数，用于沿点击方向翻页。
 
 ### isPointerOverScrollbar
 
@@ -126,9 +129,9 @@ bool isPointerOverScrollbar(
 })
 ```
 
-Returns true if the provided [Offset] is located over the track or thumb of the [RawScrollbar].
+如果给定的 [Offset] 位于 [RawScrollbar] 的轨道或滑块上方，则返回 true。
 
-The hit test area for mouse hovering over the scrollbar is larger than regular hit testing. This is to make it easier to interact with the scrollbar and present it to the mouse for interaction based on proximity. When `forHover` is true, the larger hit test area will be used.
+鼠标悬停在滚动条上时，其命中测试区域比常规命中测试更大。这是为了更方便与滚动条交互，使其能基于接近程度就响应鼠标。当 `forHover` 为 true 时，将使用这一更大的命中测试区域。
 
 ### isPointerOverThumb
 
@@ -136,7 +139,7 @@ The hit test area for mouse hovering over the scrollbar is larger than regular h
 bool isPointerOverThumb(Offset position, PointerDeviceKind kind)
 ```
 
-Returns true if the provided [Offset] is located over the thumb of the [RawScrollbar].
+如果给定的 [Offset] 位于 [RawScrollbar] 的滑块上方，则返回 true。
 
 ### isPointerOverTrack
 
@@ -144,9 +147,9 @@ Returns true if the provided [Offset] is located over the thumb of the [RawScrol
 bool isPointerOverTrack(Offset position, PointerDeviceKind kind)
 ```
 
-Returns true if the provided [Offset] is located over the track of the [RawScrollbar].
+如果给定的 [Offset] 位于 [RawScrollbar] 的轨道上方，则返回 true。
 
-Excludes the [RawScrollbar] thumb.
+不包括 [RawScrollbar] 的滑块。
 
 ### updateScrollbarPainter
 
@@ -154,7 +157,6 @@ Excludes the [RawScrollbar] thumb.
 void updateScrollbarPainter()
 ```
 
-This method is responsible for configuring the [scrollbarPainter] according to the [widget]'s properties and any inherited widgets the painter depends on, like [Directionality] and [MediaQuery].
+该方法负责根据 [widget] 的属性以及绘制器所依赖的继承组件（如 [Directionality] 和 [MediaQuery]）来配置 [scrollbarPainter]。
 
-Subclasses can override to configure the [scrollbarPainter].
-
+子类可以重写此方法来配置 [scrollbarPainter]。

@@ -3,104 +3,117 @@ title: ToggleableStateMixin
 slug: ToggleableStateMixin-mixin
 ---
 
-A mixin for [StatefulWidget]s that implement toggleable controls with toggle animations (e.g. [Switch]es, [CupertinoSwitch]es, [Checkbox]es, [CupertinoCheckbox]es, [Radio]s, and [CupertinoRadio]s).
+一个用于实现带切换动画的可切换（toggleable）控件的 [StatefulWidget] mixin（例如 [Switch]、[CupertinoSwitch]、[Checkbox]、[CupertinoCheckbox]、[Radio] 和 [CupertinoRadio]）。
 
-The mixin implements the logic for toggling the control (e.g. when tapped) and provides a series of animation controllers to transition the control from one state to another. It does not have any opinion about the visual representation of the toggleable widget. The visuals are defined by a [CustomPainter] passed to the [buildToggleable]. [State] objects using this mixin should call that method from their [build] method.
+该 mixin 实现了切换控件的逻辑（例如点击时），并提供一系列动画控制器，用于让控件从一个状态过渡到另一个状态。它对可切换组件的视觉表现不做任何规定，视觉效果由传给 [buildToggleable] 的 [CustomPainter] 定义。使用此 mixin 的 [State] 对象应在其 [build] 方法中调用该方法。
 
 ## 实例属性
 
 ### downPosition
-no setter
-The most recent [Offset] at which a pointer touched the Toggleable.
 
-This is null if currently no pointer is touching the Toggleable or if [isInteractive] is false.
+无 setter
+指针触碰 Toggleable 时最近一次的 [Offset] 位置。
+
+如果当前没有指针触碰 Toggleable，或 [isInteractive] 为 false，则为 null。
 
 ### isInteractive
-no setter
-Whether [value] of this control can be changed by user interaction.
 
-The control is considered interactive if the [onChanged] callback is non-null. If the callback is null, then the control is disabled, and non-interactive. A disabled checkbox, for example, is displayed using a grey color and its value cannot be changed.
+无 setter
+该控件的 [value] 是否可以通过用户交互改变。
+
+如果 [onChanged] 回调非空，则该控件被视为可交互；如果回调为 null，则该控件被禁用、不可交互。例如，被禁用的复选框会以灰色显示，且其值无法更改。
 
 ### onChanged
-no setter
-Called when the control changes value.
 
-If the control is tapped, [onChanged] is called immediately with the new value.
+无 setter
+控件值发生变化时调用。
 
-The control is considered interactive (see [isInteractive]) if this callback is non-null. If the callback is null, then the control is disabled, and non-interactive. A disabled checkbox, for example, is displayed using a grey color and its value cannot be changed.
+如果点击了该控件，[onChanged] 会立即以新的值被调用。
+
+如果该回调非空，则该控件被视为可交互（参见 [isInteractive]）；如果回调为 null，则该控件被禁用、不可交互。例如，被禁用的复选框会以灰色显示，且其值无法更改。
 
 ### position
-no setter
-The visual value of the control.
 
-When the control is inactive, the [value] is false and this animation has the value 0.0. When the control is active, the value is either true or tristate is true and the value is null. When the control is active the animation has a value of 1.0. When the control is changing from inactive to active (or vice versa), [value] is the target value and this animation gradually updates from 0.0 to 1.0 (or vice versa).
+无 setter
+该控件的视觉值。
+
+当控件处于未激活状态时，[value] 为 false，该动画的值为 0.0。当控件处于激活状态时，value 为 true，或者 tristate 为 true 且 value 为 null；此时该动画的值为 1.0。当控件从未激活变为激活（或反之）时，[value] 是目标值，该动画会从 0.0 逐渐更新到 1.0（或反之）。
 
 ### positionController
-no setter
-Used by subclasses to manipulate the visual value of the control.
 
-Some controls respond to user input by updating their visual value. For example, the thumb of a switch moves from one position to another when dragged. These controls manipulate this animation controller to update their [position] and eventually trigger an [onChanged] callback when the animation reaches either 0.0 or 1.0.
+无 setter
+供子类用于操控该控件的视觉值。
+
+某些控件会通过更新其视觉值来响应用户输入。例如，拖动开关时，滑块会从一个位置移动到另一个位置。这些控件通过操控此动画控制器来更新它们的 [position]，并在动画到达 0.0 或 1.0 时最终触发 [onChanged] 回调。
 
 ### reaction
-no setter
-The visual value of the radial reaction animation.
 
-Some controls have a radial ink reaction to user input. This animation controls the progress of these ink reactions.
+无 setter
+放射状反应动画的视觉值。
 
-To paint the actual radial reaction, [ToggleablePainter.paintRadialReaction] may be used.
+某些控件对用户输入具有放射状墨水反应效果，该动画控制这些墨水反应的进度。
+
+要绘制实际的放射状反应效果，可以使用 [ToggleablePainter.paintRadialReaction]。
 
 ### reactionAnimationDuration
-no setter
-The amount of time a circular ink response should take to expand to its full size if a radial reaction is drawn using [ToggleablePainter.paintRadialReaction].
+
+无 setter
+如果使用 [ToggleablePainter.paintRadialReaction] 绘制放射状反应效果，圆形墨水响应扩展到全尺寸所需的时间。
 
 ### reactionController
-no setter
-Used by subclasses to control the radial reaction animation.
 
-Some controls have a radial ink reaction to user input. This animation controller can be used to start or stop these ink reactions.
+无 setter
+供子类用于控制放射状反应动画。
 
-To paint the actual radial reaction, [ToggleablePainter.paintRadialReaction] may be used.
+某些控件对用户输入具有放射状墨水反应效果，该动画控制器可用于启动或停止这些墨水反应。
+
+要绘制实际的放射状反应效果，可以使用 [ToggleablePainter.paintRadialReaction]。
 
 ### reactionFocusFade
-no setter
-Controls the radial reaction's opacity animation for focus changes.
 
-Some controls have a radial ink reaction to focus. This animation controls these ink reaction fade-ins and fade-outs.
+无 setter
+控制因焦点变化而产生的放射状反应不透明度动画。
 
-To paint the actual radial reaction, [ToggleablePainter.paintRadialReaction] may be used.
+某些控件对焦点具有放射状墨水反应效果，该动画控制这些墨水反应的淡入淡出。
+
+要绘制实际的放射状反应效果，可以使用 [ToggleablePainter.paintRadialReaction]。
 
 ### reactionHoverFade
-no setter
-Controls the radial reaction's opacity animation for hover changes.
 
-Some controls have a radial ink reaction to pointer hover. This animation controls these ink reaction fade-ins and fade-outs.
+无 setter
+控制因悬停变化而产生的放射状反应不透明度动画。
 
-To paint the actual radial reaction, [ToggleablePainter.paintRadialReaction] may be used.
+某些控件对指针悬停具有放射状墨水反应效果，该动画控制这些墨水反应的淡入淡出。
+
+要绘制实际的放射状反应效果，可以使用 [ToggleablePainter.paintRadialReaction]。
 
 ### states
-no setter
-Describes the current [WidgetState] of the Toggleable.
 
-The returned set will include:
+无 setter
+描述该 Toggleable 当前的 [WidgetState]。
 
-- [WidgetState.disabled], if [isInteractive] is false
-- [WidgetState.hovered], if a pointer is hovering over the Toggleable
-- [WidgetState.focused], if the Toggleable has input focus
-- [WidgetState.selected], if [value] is true or null
+返回的集合将包含：
+
+- [WidgetState.disabled]，如果 [isInteractive] 为 false
+- [WidgetState.hovered]，如果有指针悬停在该 Toggleable 上
+- [WidgetState.focused]，如果该 Toggleable 拥有输入焦点
+- [WidgetState.selected]，如果 [value] 为 true 或 null
 
 ### tristate
-no setter
-If true, [value] can be true, false, or null, otherwise [value] must be true or false.
 
-When [tristate] is true and [value] is null, then the control is considered to be in its third or "indeterminate" state.
+无 setter
+如果为 true，则 [value] 可以是 true、false 或 null；否则 [value] 必须是 true 或 false。
+
+当 [tristate] 为 true 且 [value] 为 null 时，该控件被视为处于第三种或"不确定"状态。
 
 ### value
-no setter
-False if this control is "inactive" (not checked, off, or unselected).
 
-If value is true then the control "active" (checked, on, or selected). If tristate is true and value is null, then the control is considered to be in its third or "indeterminate" state.
+无 setter
+如果该控件为"未激活"状态（未选中、关闭或未选择），则为 false。
 
-When the value changes, this object starts the [positionController] and [position] animations to animate the visual appearance of the control to the new value.
+如果 value 为 true，则该控件为"激活"状态（已选中、开启或已选择）。如果 tristate 为 true 且 value 为 null，则该控件被视为处于第三种或"不确定"状态。
+
+当该值发生变化时，此对象会启动 [positionController] 和 [position] 动画，将控件的视觉表现动态过渡到新值。
 
 ## 实例方法
 
@@ -110,9 +123,9 @@ When the value changes, this object starts the [positionController] and [positio
 void animateToValue()
 ```
 
-Runs the [position] animation to transition the Toggleable's appearance to match [value].
+运行 [position] 动画，使 Toggleable 的外观过渡到与 [value] 匹配的状态。
 
-This method must be called whenever [value] changes to ensure that the visual representation of the Toggleable matches the current [value].
+每当 [value] 发生变化时，都必须调用此方法，以确保 Toggleable 的视觉表现与当前的 [value] 相符。
 
 ### buildToggleable
 
@@ -127,15 +140,15 @@ Widget buildToggleable({
 })
 ```
 
-Typically wraps a `painter` that draws the actual visuals of the Toggleable with logic to toggle it.
+通常会包装一个 `painter`，该 painter 负责绘制 Toggleable 的实际视觉效果，并配合切换逻辑一起使用。
 
-Use [buildToggleableWithChild] if one would like to provide a [Widget] instead of [CustomPainter].
+如果想提供一个 [Widget] 而不是 [CustomPainter]，可以使用 [buildToggleableWithChild]。
 
-If drawing a radial ink reaction is desired (in Material Design for example), consider providing a subclass of [ToggleablePainter] as a `painter`, which implements logic to draw a radial ink reaction for this control. The painter is usually configured with the [reaction], [position], [reactionHoverFade], and [reactionFocusFade] animation provided by this mixin. It is expected to draw the visuals of the Toggleable based on the current value of these animations. The animations are triggered by this mixin to transition the Toggleable from one state to another.
+如果需要绘制放射状墨水反应效果（例如在 Material Design 中），可以考虑提供一个 [ToggleablePainter] 的子类作为 `painter`，实现绘制该控件放射状墨水反应效果的逻辑。该 painter 通常会用此 mixin 提供的 [reaction]、[position]、[reactionHoverFade] 和 [reactionFocusFade] 动画进行配置，并预期根据这些动画的当前值绘制 Toggleable 的视觉效果。这些动画由此 mixin 触发，用于让 Toggleable 从一个状态过渡到另一个状态。
 
-Material Toggleables must provide a [mouseCursor] which resolves to a [MouseCursor] based on the current [WidgetState] of the Toggleable. Cupertino Toggleables may not provide a [mouseCursor]. If no [mouseCursor] is provided, [SystemMouseCursors.basic] will be used as the [mouseCursor] across all [WidgetState]s.
+Material 风格的 Toggleable 必须提供一个 [mouseCursor]，该值会根据 Toggleable 当前的 [WidgetState] 解析出对应的 [MouseCursor]。Cupertino 风格的 Toggleable 可以不提供 [mouseCursor]。如果未提供 [mouseCursor]，则所有 [WidgetState] 下都将使用 [SystemMouseCursors.basic] 作为 [mouseCursor]。
 
-This method must be called from the [build] method of the [State] class that uses this mixin. The returned [Widget] must be returned from the build method - potentially after wrapping it in other widgets.
+此方法必须在使用此 mixin 的 [State] 类的 [build] 方法中调用。返回的 [Widget] 必须从 build 方法中返回——可能需要先用其他组件包装一层。
 
 ### buildToggleableWithChild
 
@@ -149,13 +162,12 @@ Widget buildToggleableWithChild({
 })
 ```
 
-Typically wraps a child that draws the actual visuals of the Toggleable with logic to toggle it.
+通常会包装一个负责绘制 Toggleable 实际视觉效果的子组件，并配合切换逻辑一起使用。
 
 {@template flutter.widgets.ToggleableStateMixin.buildToggleableWithChild}
-If drawing a radial ink reaction is desired (in Material Design for example), consider providing [CustomPaint] with a subclass of [ToggleablePainter] as a [CustomPaint.painter], which implements logic to draw a radial ink reaction for this control. The painter is usually configured with the [ToggleableStateMixin.reaction], [ToggleableStateMixin.position], [ToggleableStateMixin.reactionHoverFade], and [ToggleableStateMixin.reactionFocusFade] animation provided by this mixin. It is expected to draw the visuals of the Toggleable based on the current value of these animations. The animations are triggered by this mixin to transition the Toggleable from one state to another.
+如果需要绘制放射状墨水反应效果（例如在 Material Design 中），可以考虑为 [CustomPaint] 提供一个 [ToggleablePainter] 的子类作为其 [CustomPaint.painter]，实现绘制该控件放射状墨水反应效果的逻辑。该 painter 通常会用此 mixin 提供的 [ToggleableStateMixin.reaction]、[ToggleableStateMixin.position]、[ToggleableStateMixin.reactionHoverFade] 和 [ToggleableStateMixin.reactionFocusFade] 动画进行配置，并预期根据这些动画的当前值绘制 Toggleable 的视觉效果。这些动画由此 mixin 触发，用于让 Toggleable 从一个状态过渡到另一个状态。
 {@endtemplate}
 
-Material Toggleables must provide a [mouseCursor] which resolves to a [MouseCursor] based on the current [WidgetState] of the Toggleable. Cupertino Toggleables may not provide a [mouseCursor]. If no [mouseCursor] is provided, [SystemMouseCursors.basic] will be used as the [mouseCursor] across all [WidgetState]s.
+Material 风格的 Toggleable 必须提供一个 [mouseCursor]，该值会根据 Toggleable 当前的 [WidgetState] 解析出对应的 [MouseCursor]。Cupertino 风格的 Toggleable 可以不提供 [mouseCursor]。如果未提供 [mouseCursor]，则所有 [WidgetState] 下都将使用 [SystemMouseCursors.basic] 作为 [mouseCursor]。
 
-This method must be called from the [build] method of the [State] class that uses this mixin. The returned [Widget] must be returned from the build method - potentially after wrapping it in other widgets.
-
+此方法必须在使用此 mixin 的 [State] 类的 [build] 方法中调用。返回的 [Widget] 必须从 build 方法中返回——可能需要先用其他组件包装一层。

@@ -3,17 +3,17 @@ title: LayoutChangedNotification
 slug: LayoutChangedNotification-class
 ---
 
-Indicates that the layout of one of the descendants of the object receiving this notification has changed in some way, and that therefore any assumptions about that layout are no longer valid.
+表示接收该通知的对象的某个后代节点的布局已经以某种方式发生了变化，因此关于该布局的任何假设都已不再成立。
 
-Useful if, for instance, you're trying to align multiple descendants.
+例如，在尝试对齐多个后代节点时，这个通知会很有用。
 
-To listen for notifications in a subtree, use a [NotificationListener<LayoutChangedNotification>].
+要监听子树中的通知，请使用 [NotificationListener<LayoutChangedNotification>]。
 
-To send a notification, call [dispatch] on the notification you wish to send. The notification will be delivered to any [NotificationListener] widgets with the appropriate type parameters that are ancestors of the given [BuildContext].
+要发送通知，请对想要发送的通知调用 [dispatch]。该通知会被投递给给定 [BuildContext] 的所有祖先节点中、具有相应类型参数的 [NotificationListener] 组件。
 
-In the widgets library, only the [SizeChangedLayoutNotifier] class and [Scrollable] classes dispatch this notification (specifically, they dispatch [SizeChangedLayoutNotification]s and [ScrollNotification]s respectively). Transitions, in particular, do not. Changing one's layout in one's build function does not cause this notification to be dispatched automatically. If an ancestor expects to be notified for any layout change, make sure you either only use widgets that never change layout, or that notify their ancestors when appropriate, or alternatively, dispatch the notifications yourself when appropriate.
+在 widgets 库中，只有 [SizeChangedLayoutNotifier] 类和 [Scrollable] 类会发送该通知（具体来说，它们分别发送 [SizeChangedLayoutNotification] 和 [ScrollNotification]）。过渡动画（transitions）则不会发送该通知。在 build 方法中改变自身的布局并不会自动触发该通知的发送。如果某个祖先节点期望在任何布局变化时都能收到通知，请确保要么只使用永远不会改变布局的组件，要么使用会在适当时机通知其祖先节点的组件，或者在适当时机自行发送通知。
 
-Also, since this notification is sent when the layout is changed, it is only useful for paint effects that depend on the layout. If you were to use this notification to change the build, for instance, you would always be one frame behind, which would look really ugly and laggy.
+另外，由于该通知是在布局发生变化时发送的，它只适用于依赖布局的绘制效果。举例来说，如果用该通知来改变 build，那么效果总会落后一帧，看起来会相当难看且有卡顿感。
 
 ## 构造函数
 
@@ -23,5 +23,4 @@ Also, since this notification is sent when the layout is changed, it is only use
 const LayoutChangedNotification()
 ```
 
-Create a new [LayoutChangedNotification].
-
+创建一个新的 [LayoutChangedNotification]。

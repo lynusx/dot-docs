@@ -3,19 +3,19 @@ title: InheritedWidget
 slug: InheritedWidget-class
 ---
 
-Base class for widgets that efficiently propagate information down the tree.
+用于高效地向组件树下层传播信息的组件的基类。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=og-vJqLzg2c}
 
-To obtain the nearest instance of a particular type of inherited widget from a build context, use [BuildContext.dependOnInheritedWidgetOfExactType].
+要从某个构建上下文获取特定类型的继承组件的最近实例，可以使用 [BuildContext.dependOnInheritedWidgetOfExactType]。
 
-Inherited widgets, when referenced in this way, will cause the consumer to rebuild when the inherited widget itself changes state.
+以这种方式被引用的继承组件，会在其自身状态发生变化时导致消费者重建。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=Zbm3hjPjQMk}
 
 {@tool snippet}
 
-The following is a skeleton of an inherited widget called `FrogColor`:
+下面是一个名为 `FrogColor` 的继承组件的骨架：
 
 ```dart
 class FrogColor extends InheritedWidget {
@@ -41,25 +41,26 @@ class FrogColor extends InheritedWidget {
   bool updateShouldNotify(FrogColor oldWidget) => color != oldWidget.color;
 }
 ```
+
 {@end-tool}
 
-## Implementing the `of` and `maybeOf` methods
+## 实现 `of` 和 `maybeOf` 方法
 
-The convention is to provide two static methods, `of` and `maybeOf`, on the [InheritedWidget] which call [BuildContext.dependOnInheritedWidgetOfExactType]. This allows the class to define its own fallback logic in case there isn't a widget in scope.
+惯例是在 [InheritedWidget] 上提供两个静态方法 `of` 和 `maybeOf`，它们内部调用 [BuildContext.dependOnInheritedWidgetOfExactType]。这样类就可以自行定义在作用域内找不到该组件时的回退逻辑。
 
-The `of` method typically returns a non-nullable instance and asserts if the [InheritedWidget] isn't found, and the `maybeOf` method returns a nullable instance, and returns null if the [InheritedWidget] isn't found. The `of` method is typically implemented by calling `maybeOf` internally.
+`of` 方法通常返回一个非空实例，如果找不到 [InheritedWidget] 就会触发断言失败；而 `maybeOf` 方法返回一个可空实例，如果找不到 [InheritedWidget] 就返回 null。`of` 方法通常是通过内部调用 `maybeOf` 来实现的。
 
-Sometimes, the `of` and `maybeOf` methods return some data rather than the inherited widget itself; for example, in this case it could have returned a [Color] instead of the `FrogColor` widget.
+有时，`of` 和 `maybeOf` 方法返回的是某些数据，而不是继承组件本身；例如在这个例子中，它本可以返回一个 [Color] 而不是 `FrogColor` 组件。
 
-Occasionally, the inherited widget is an implementation detail of another class, and is therefore private. The `of` and `maybeOf` methods in that case are typically implemented on the public class instead. For example, [Theme] is implemented as a [StatelessWidget] that builds a private inherited widget; [Theme.of] looks for that private inherited widget using [BuildContext.dependOnInheritedWidgetOfExactType] and then returns the [ThemeData] inside it.
+有时，继承组件是另一个类的实现细节，因此是私有的。这种情况下，`of` 和 `maybeOf` 方法通常改为实现在那个公开类上。例如，[Theme] 是作为一个构建了私有继承组件的 [StatelessWidget] 来实现的；[Theme.of] 使用 [BuildContext.dependOnInheritedWidgetOfExactType] 查找那个私有继承组件，然后返回其中的 [ThemeData]。
 
-## Calling the `of` or `maybeOf` methods
+## 调用 `of` 或 `maybeOf` 方法
 
-When using the `of` or `maybeOf` methods, the `context` must be a descendant of the [InheritedWidget], meaning it must be "below" the [InheritedWidget] in the tree.
+使用 `of` 或 `maybeOf` 方法时，传入的 `context` 必须是该 [InheritedWidget] 的子孙，也就是说它在树中必须位于该 [InheritedWidget] "之下"。
 
 {@tool snippet}
 
-In this example, the `context` used is the one from the [Builder], which is a child of the `FrogColor` widget, so this works.
+在这个例子中，所使用的 `context` 来自 [Builder]，它是 `FrogColor` 组件的子组件，所以这样可以正常工作。
 
 ```dart
 // continuing from previous example...
@@ -84,11 +85,12 @@ class MyPage extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool}
 
 {@tool snippet}
 
-In this example, the `context` used is the one from the `MyOtherPage` widget, which is a parent of the `FrogColor` widget, so this does not work, and will assert when `FrogColor.of` is called.
+在这个例子中，所使用的 `context` 来自 `MyOtherPage` 组件，它是 `FrogColor` 组件的父组件，所以这样无法正常工作，调用 `FrogColor.of` 时会触发断言失败。
 
 ```dart
 // continuing from previous example...
@@ -110,15 +112,16 @@ class MyOtherPage extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool} {@youtube 560 315 https://www.youtube.com/watch?v=1t-8rBCGBYw}
 
-See also:
+另请参阅：
 
-- [StatefulWidget] and [State], for widgets that can build differently several times over their lifetime.
-- [StatelessWidget], for widgets that always build the same way given a particular configuration and ambient state.
-- [Widget], for an overview of widgets in general.
-- [InheritedNotifier], an inherited widget whose value can be a [Listenable], and which will notify dependents whenever the value sends notifications.
-- [InheritedModel], an inherited widget that allows clients to subscribe to changes for subparts of the value.
+- [StatefulWidget] 与 [State]：用于在生命周期中可以多次以不同方式构建的组件。
+- [StatelessWidget]：在给定特定配置和环境状态的情况下，总是以相同方式构建的组件。
+- [Widget]：关于组件的总体概览。
+- [InheritedNotifier]：一种其值可以是 [Listenable] 的继承组件，每当该值发出通知时，就会通知其依赖者。
+- [InheritedModel]：一种允许客户端订阅其值某个子部分变化的继承组件。
 
 ## 构造函数
 
@@ -128,7 +131,7 @@ See also:
 const InheritedWidget({Key? key, required Widget child})
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。这个构造函数使子类能够提供 const 构造函数，以便在 const 表达式中使用。
 
 ## 实例方法
 
@@ -138,9 +141,8 @@ Abstract const constructor. This constructor enables subclasses to provide const
 bool updateShouldNotify(covariant InheritedWidget oldWidget)
 ```
 
-Whether the framework should notify widgets that inherit from this widget.
+框架是否应该通知继承自此组件的组件。
 
-When this widget is rebuilt, sometimes we need to rebuild the widgets that inherit from this widget but sometimes we do not. For example, if the data held by this widget is the same as the data held by `oldWidget`, then we do not need to rebuild the widgets that inherited the data held by `oldWidget`.
+当此组件被重建时，有时我们需要重建继承自它的组件，但有时不需要。例如，如果此组件所持有的数据与 `oldWidget` 所持有的数据相同，那么就不需要重建那些继承了 `oldWidget` 所持有数据的组件。
 
-The framework distinguishes these cases by calling this function with the widget that previously occupied this location in the tree as an argument. The given widget is guaranteed to have the same [runtimeType] as this object.
-
+框架通过调用这个函数来区分这些情况，调用时传入之前占据树中此位置的组件作为参数。可以保证给定的组件与此对象拥有相同的 [runtimeType]。

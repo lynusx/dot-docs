@@ -3,22 +3,22 @@ title: ScaleTransition
 slug: ScaleTransition-class
 ---
 
-Animates the scale of a transformed widget.
+对经过变换的组件的缩放做动画。
 
-Here's an illustration of the [ScaleTransition] widget, with it's [scale] animated by a [CurvedAnimation] set to [Curves.fastOutSlowIn]:
+下图展示了 [ScaleTransition] 组件的效果，其 [scale] 由设置为 [Curves.fastOutSlowIn] 的 [CurvedAnimation] 驱动：
 {@animation 300 378 https://flutter.github.io/assets-for-api-docs/assets/widgets/scale_transition.mp4}
 
 {@tool dartpad}
-The following code implements the [ScaleTransition] as seen in the video above:
+以下代码实现了上面视频中展示的 [ScaleTransition]：
 
 ** See code in examples/api/lib/widgets/transitions/scale_transition.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [PositionedTransition], a widget that animates its child from a start position to an end position over the lifetime of the animation.
-- [RelativePositionedTransition], a widget that transitions its child's position based on the value of a rectangle relative to a bounding box.
-- [SizeTransition], a widget that animates its own size and clips and aligns its child.
+- [PositionedTransition]：在动画生命周期内，将子组件从起始位置动画过渡到结束位置的组件。
+- [RelativePositionedTransition]：根据某个矩形相对于边界框的值，对子组件的位置做过渡动画的组件。
+- [SizeTransition]：对自身尺寸做动画，并对子组件进行裁剪和对齐的组件。
 
 ## 构造函数
 
@@ -34,13 +34,13 @@ const ScaleTransition({
 })
 ```
 
-Creates a scale transition.
+创建一个缩放过渡效果。
 
-The [alignment] argument defaults to [Alignment.center].
+[alignment] 参数默认为 [Alignment.center]。
 
 ## 实例属性
 
 ### scale
-no setter
-The animation that controls the scale of the child.
 
+无 setter
+控制子组件缩放的动画。

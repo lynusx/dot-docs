@@ -3,21 +3,21 @@ title: Widget
 slug: Widget-class
 ---
 
-Describes the configuration for an [Element].
+描述一个 [Element] 的配置。
 
-Widgets are the central class hierarchy in the Flutter framework. A widget is an immutable description of part of a user interface. Widgets can be inflated into elements, which manage the underlying render tree.
+组件（Widget）是 Flutter 框架中的核心类层次结构。一个组件是对用户界面某一部分的不可变描述。组件可以被膨胀（inflate）为元素（Element），元素负责管理底层的渲染树。
 
-Widgets themselves have no mutable state (all their fields must be final). If you wish to associate mutable state with a widget, consider using a [StatefulWidget], which creates a [State] object (via [StatefulWidget.createState]) whenever it is inflated into an element and incorporated into the tree.
+组件本身没有可变状态（其所有字段都必须是 final）。如果你希望将可变状态与组件关联起来，可以考虑使用 [StatefulWidget]，它会在每次被膨胀为元素并纳入树中时（通过 [StatefulWidget.createState]）创建一个 [State] 对象。
 
-A given widget can be included in the tree zero or more times. In particular a given widget can be placed in the tree multiple times. Each time a widget is placed in the tree, it is inflated into an [Element], which means a widget that is incorporated into the tree multiple times will be inflated multiple times.
+给定的组件可以在树中出现零次或多次。特别地，同一个组件可以被多次放置在树中。每次组件被放置到树中时，都会被膨胀为一个 [Element]，这意味着一个被多次纳入树中的组件会被膨胀多次。
 
-The [key] property controls how one widget replaces another widget in the tree. If the [runtimeType] and [key] properties of the two widgets are [operator==], respectively, then the new widget replaces the old widget by updating the underlying element (i.e., by calling [Element.update] with the new widget). Otherwise, the old element is removed from the tree, the new widget is inflated into an element, and the new element is inserted into the tree.
+[key] 属性控制着一个组件如何替换树中的另一个组件。如果两个组件的 [runtimeType] 和 [key] 属性分别满足 [operator==]，那么新组件会通过更新底层元素来替换旧组件（即，用新组件调用 [Element.update]）。否则，旧元素会从树中移除，新组件会被膨胀为一个元素，并将新元素插入树中。
 
-See also:
+另请参阅：
 
-- [StatefulWidget] and [State], for widgets that can build differently several times over their lifetime.
-- [InheritedWidget], for widgets that introduce ambient state that can be read by descendant widgets.
-- [StatelessWidget], for widgets that always build the same way given a particular configuration and ambient state.
+- [StatefulWidget] 与 [State]：用于在生命周期中可以多次以不同方式构建的组件。
+- [InheritedWidget]：用于引入子孙组件可读取的环境状态的组件。
+- [StatelessWidget]：在给定特定配置和环境状态的情况下，总是以相同方式构建的组件。
 
 ## 构造函数
 
@@ -27,7 +27,7 @@ See also:
 const Widget({Key? key})
 ```
 
-Initializes [key] for subclasses.
+为子类初始化 [key]。
 
 ## 静态方法
 
@@ -37,26 +37,27 @@ Initializes [key] for subclasses.
 bool canUpdate(Widget oldWidget, Widget newWidget)
 ```
 
-Whether the `newWidget` can be used to update an [Element] that currently has the `oldWidget` as its configuration.
+`newWidget` 是否可以用来更新一个当前以 `oldWidget` 作为配置的 [Element]。
 
-An element that uses a given widget as its configuration can be updated to use another widget as its configuration if, and only if, the two widgets have [runtimeType] and [key] properties that are [operator==].
+当且仅当两个组件的 [runtimeType] 和 [key] 属性满足 [operator==] 时，以给定组件作为配置的元素才能被更新为使用另一个组件作为配置。
 
-If the widgets have no key (their key is null), then they are considered a match if they have the same type, even if their children are completely different.
+如果这些组件没有键（键为 null），那么只要它们类型相同，就会被视为匹配，即使它们的子组件完全不同。
 
 ## 实例属性
 
 ### key
-Controls how one widget replaces another widget in the tree.
 
-If the [runtimeType] and [key] properties of the two widgets are [operator==], respectively, then the new widget replaces the old widget by updating the underlying element (i.e., by calling [Element.update] with the new widget). Otherwise, the old element is removed from the tree, the new widget is inflated into an element, and the new element is inserted into the tree.
+控制着一个组件如何替换树中的另一个组件。
 
-In addition, using a [GlobalKey] as the widget's [key] allows the element to be moved around the tree (changing parent) without losing state. When a new widget is found (its key and type do not match a previous widget in the same location), but there was a widget with that same global key elsewhere in the tree in the previous frame, then that widget's element is moved to the new location.
+如果两个组件的 [runtimeType] 和 [key] 属性分别满足 [operator==]，那么新组件会通过更新底层元素来替换旧组件（即，用新组件调用 [Element.update]）。否则，旧元素会从树中移除，新组件会被膨胀为一个元素，并将新元素插入树中。
 
-Generally, a widget that is the only child of another widget does not need an explicit key.
+此外，使用 [GlobalKey] 作为组件的 [key]，可以让元素在树中移动（更换父级）而不丢失状态。当发现一个新组件（其键和类型与同一位置之前的组件不匹配），但在上一帧的树中其他位置存在一个拥有相同全局键的组件时，该组件的元素就会被移动到新位置。
 
-See also:
+一般来说，作为另一个组件唯一子组件的组件不需要显式的键。
 
-- The discussions at [Key] and [GlobalKey].
+另请参阅：
+
+- [Key] 和 [GlobalKey] 处的讨论。
 
 ## 实例方法
 
@@ -66,9 +67,9 @@ See also:
 Element createElement()
 ```
 
-Inflates this configuration to a concrete instance.
+将此配置膨胀（inflate）为一个具体实例。
 
-A given widget can be included in the tree zero or more times. In particular a given widget can be placed in the tree multiple times. Each time a widget is placed in the tree, it is inflated into an [Element], which means a widget that is incorporated into the tree multiple times will be inflated multiple times.
+给定的组件可以在树中出现零次或多次。特别地，同一个组件可以被多次放置在树中。每次组件被放置到树中时，都会被膨胀为一个 [Element]，这意味着一个被多次纳入树中的组件会被膨胀多次。
 
 ### toStringShort
 
@@ -76,6 +77,5 @@ A given widget can be included in the tree zero or more times. In particular a g
 String toStringShort()
 ```
 
-override
-A short, textual description of this widget.
-
+重写
+关于此组件的简短文字描述。

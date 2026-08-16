@@ -3,21 +3,21 @@ title: SliverFloatingHeader
 slug: SliverFloatingHeader-class
 ---
 
-A sliver that shows its [child] when the user scrolls forward and hides it when the user scrolls backwards.
+一个在用户向前滚动时显示其 [child]、在用户向后滚动时将其隐藏的 sliver。
 
-This sliver is preferable to the general purpose [SliverPersistentHeader] for its relatively narrow use case because there's no need to create a [SliverPersistentHeaderDelegate] or to predict the header's size.
+对于这种相对狭窄的使用场景，此 sliver 比通用的 [SliverPersistentHeader] 更为可取，因为无需创建 [SliverPersistentHeaderDelegate]，也无需预先确定 header 的尺寸。
 
 {@tool dartpad}
-This example shows how to create a SliverFloatingHeader.
+此示例展示了如何创建一个 SliverFloatingHeader。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_floating_header.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [PinnedHeaderSliver] - which just pins the header at the top of the [CustomScrollView].
-- [SliverResizingHeader] - which similarly pins the header at the top of the [CustomScrollView] but reacts to scrolling by resizing the header between its minimum and maximum extent limits.
-- [SliverPersistentHeader] - a general purpose header that can be configured as a pinned, resizing, or floating header.
+- [PinnedHeaderSliver]——只是将 header 固定在 [CustomScrollView] 顶部。
+- [SliverResizingHeader]——同样将 header 固定在 [CustomScrollView] 顶部，但会随滚动在其最小和最大范围之间调整 header 的尺寸。
+- [SliverPersistentHeader]——一个通用 header，可配置为固定（pinned）、可调整尺寸（resizing）或浮动（floating）header。
 
 ## 构造函数
 
@@ -32,20 +32,22 @@ const SliverFloatingHeader({
 })
 ```
 
-Create a floating header sliver that animates into view when the user scrolls forward, and disappears the user starts scrolling in the opposite direction.
+创建一个浮动 header sliver，当用户向前滚动时以动画形式进入视图，当用户开始向相反方向滚动时消失。
 
 ## 实例属性
 
 ### animationStyle
-Non null properties override the default durations (300ms) and curves (Curves.easeInOut) for subsequent header animations.
 
-The reverse duration and curve apply to the animation that hides the header.
+非空属性会覆盖后续 header 动画的默认时长（300ms）和曲线（Curves.easeInOut）。
+
+reverse duration 和 curve 应用于隐藏 header 的动画。
 
 ### child
-The widget contained by this sliver.
+
+此 sliver 所包含的组件。
 
 ### snapMode
-Specifies how a partially visible [SliverFloatingHeader] animates into a view when a user scroll gesture ends.
 
-The default is [FloatingHeaderSnapMode.overlay]. This parameter doesn't modify an animation in progress, just subsequent animations.
+指定当用户滚动手势结束时，一个部分可见的 [SliverFloatingHeader] 应如何以动画形式进入视图。
 
+默认为 [FloatingHeaderSnapMode.overlay]。此参数不会修改正在进行中的动画，只影响后续的动画。

@@ -3,13 +3,13 @@ title: Matrix4Tween
 slug: Matrix4Tween-class
 ---
 
-An interpolation between two [Matrix4]s.
+两个 [Matrix4] 之间的插值。
 
-This class specializes the interpolation of [Tween<Matrix4>] to be appropriate for transformation matrices.
+这个类将 [Tween<Matrix4>] 的插值特化为适用于变换矩阵。
 
-Currently this class works only for translations.
+目前这个类仅适用于平移变换。
 
-See [Tween] for a discussion on how to use interpolation objects.
+关于如何使用插值对象的讨论见 [Tween]。
 
 ## 构造函数
 
@@ -19,7 +19,6 @@ See [Tween] for a discussion on how to use interpolation objects.
 Matrix4Tween({T? begin, T? end})
 ```
 
-Creates a [Matrix4] tween.
+创建一个 [Matrix4] tween。
 
-The [begin] and [end] properties must be non-null before the tween is first used, but the arguments can be null if the values are going to be filled in later.
-
+[begin] 和 [end] 属性在该 tween 首次使用之前必须非空，但如果这些值将在之后再填入，构造函数的参数可以为 null。

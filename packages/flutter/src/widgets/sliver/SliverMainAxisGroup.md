@@ -3,26 +3,26 @@ title: SliverMainAxisGroup
 slug: SliverMainAxisGroup-class
 ---
 
-A sliver that places multiple sliver children in a linear array along the main axis, one after another.
+一个沿主轴依次排列多个 sliver 子组件的 sliver。
 
-## Layout algorithm
+## 布局算法
 
-_This section describes how the framework causes [RenderSliverMainAxisGroup] to position its children._
+_本节描述了框架如何使 [RenderSliverMainAxisGroup] 对其子组件进行定位。_
 
-Layout for a [RenderSliverMainAxisGroup] has four steps:
+[RenderSliverMainAxisGroup] 的布局分为四个步骤：
 
-1. Keep track of an offset variable which is the total [SliverGeometry.scrollExtent] of the slivers laid out so far. 2. To determine the constraints for the next sliver child to layout, calculate the amount of paint extent occupied from 0.0 to the offset variable and subtract this from [SliverConstraints.remainingPaintExtent] minus to use as the child's [SliverConstraints.remainingPaintExtent]. For the [SliverConstraints.scrollOffset], take the provided constraint's value and subtract out the offset variable, using 0.0 if negative. 3. Once we finish laying out all the slivers, this offset variable represents the total [SliverGeometry.scrollExtent] of the sliver group. Since it is possible for specialized slivers to try to paint itself outside of the bounds of the sliver group's scroll extent (see [SliverPersistentHeader]), we must do a second pass to set a [SliverPhysicalParentData.paintOffset] to make sure it is within the bounds of the sliver group. 4. Finally, set the [RenderSliverMainAxisGroup.geometry] with the total [SliverGeometry.scrollExtent], [SliverGeometry.paintExtent] calculated from the constraints and [SliverGeometry.scrollExtent], and [SliverGeometry.maxPaintExtent].
+1. 维护一个偏移量变量，用于记录目前为止已布局的所有 sliver 的总 [SliverGeometry.scrollExtent]。2. 为确定下一个待布局 sliver 子组件的约束，计算从 0.0 到该偏移量变量所占用的绘制范围，并将其从 [SliverConstraints.remainingPaintExtent] 中减去，作为该子组件的 [SliverConstraints.remainingPaintExtent]。对于 [SliverConstraints.scrollOffset]，取给定约束的值减去该偏移量变量，若结果为负则取 0.0。3. 布局完所有 sliver 后，该偏移量变量即代表该 sliver 组的总 [SliverGeometry.scrollExtent]。由于特殊的 sliver 有可能尝试在该 sliver 组滚动范围的边界之外进行绘制（参见 [SliverPersistentHeader]），因此我们必须进行第二遍处理，设置 [SliverPhysicalParentData.paintOffset]，以确保其位于该 sliver 组的边界之内。4. 最后，使用根据约束和 [SliverGeometry.scrollExtent] 计算出的总 [SliverGeometry.scrollExtent]、[SliverGeometry.paintExtent] 以及 [SliverGeometry.maxPaintExtent] 来设置 [RenderSliverMainAxisGroup.geometry]。
 
 {@tool dartpad}
-In this sample the [CustomScrollView] renders a [SliverMainAxisGroup] and a [SliverToBoxAdapter] with some content. The [SliverMainAxisGroup] renders a [SliverAppBar], [SliverList], and [SliverToBoxAdapter]. Notice that when the [SliverMainAxisGroup] goes out of view, so does the pinned [SliverAppBar].
+在此示例中，[CustomScrollView] 渲染了一个包含若干内容的 [SliverMainAxisGroup] 和 [SliverToBoxAdapter]。该 [SliverMainAxisGroup] 渲染了一个 [SliverAppBar]、[SliverList] 和 [SliverToBoxAdapter]。请注意，当该 [SliverMainAxisGroup] 移出视图时，其中固定（pinned）的 [SliverAppBar] 也会随之移出视图。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_main_axis_group.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SliverPersistentHeader], which is a [RenderObjectWidget] which may require adjustment to its [SliverPhysicalParentData.paintOffset] to make it fit within the computed [SliverGeometry.scrollExtent] of the [SliverMainAxisGroup].
-- [SliverCrossAxisGroup], which is the [RenderObjectWidget] for laying out multiple slivers along the cross axis.
+- [SliverPersistentHeader]：一个 [RenderObjectWidget]，可能需要调整其 [SliverPhysicalParentData.paintOffset]，以使其适应 [SliverMainAxisGroup] 计算出的 [SliverGeometry.scrollExtent]。
+- [SliverCrossAxisGroup]：用于沿横轴排列多个 sliver 的 [RenderObjectWidget]。
 
 ## 构造函数
 
@@ -32,5 +32,4 @@ See also:
 const SliverMainAxisGroup({Key? key, required List<Widget> slivers})
 ```
 
-Creates a sliver that places sliver children in a linear array along the main axis.
-
+创建一个沿主轴以线性数组方式排列 sliver 子组件的 sliver。

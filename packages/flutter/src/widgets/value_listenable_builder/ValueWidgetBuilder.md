@@ -8,11 +8,10 @@ typedef ValueWidgetBuilder<T> =
     Widget Function(BuildContext context, T value, Widget? child)
 ```
 
-Builds a [Widget] when given a concrete value of a [ValueListenable<T>].
+给定某个 [ValueListenable<T>] 的具体值时构建 [Widget]。
 
-If the `child` parameter provided to the [ValueListenableBuilder] is not null, the same `child` widget is passed back to this [ValueWidgetBuilder] and should typically be incorporated in the returned widget tree.
+若提供给 [ValueListenableBuilder] 的 `child` 参数不为空，同一个 `child` 组件会被传回此 [ValueWidgetBuilder]，通常应将其纳入返回的组件树中。
 
-See also:
+另请参阅：
 
-- [ValueListenableBuilder], a widget which invokes this builder each time a [ValueListenable] changes value.
-
+- [ValueListenableBuilder]，一个每当 [ValueListenable] 的值发生变化时都会调用此构建器的组件。

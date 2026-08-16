@@ -3,13 +3,13 @@ title: UndoHistory
 slug: UndoHistory-class
 ---
 
-Provides undo/redo capabilities for a [ValueNotifier].
+为 [ValueNotifier] 提供撤销/重做能力。
 
-Listens to [value] and saves relevant values for undoing/redoing. The cadence at which values are saved is a best approximation of the native behaviors of a number of hardware keyboard on Flutter's desktop platforms, as there are subtle differences between each of the platforms.
+监听 [value]，并保存用于撤销/重做的相关值。由于 Flutter 各桌面平台之间存在细微差异，保存值的节奏是对多种硬件键盘在这些平台上原生行为的最佳近似还原。
 
-Listens to keyboard undo/redo shortcuts and calls [onTriggered] when a shortcut is triggered that would affect the state of the [value].
+监听键盘的撤销/重做快捷键，当触发的快捷键会影响 [value] 的状态时调用 [onTriggered]。
 
-The [child] must manage focus on the [focusNode]. For example, using a [TextField] or [Focus] widget.
+[child] 必须在 [focusNode] 上管理焦点，例如使用 [TextField] 或 [Focus] 组件。
 
 ## 构造函数
 
@@ -28,40 +28,46 @@ const UndoHistory({
 })
 ```
 
-Creates an instance of [UndoHistory].
+创建一个 [UndoHistory] 实例。
 
 ## 实例属性
 
 ### child
-The child widget of [UndoHistory].
+
+[UndoHistory] 的子组件。
 
 ### controller
-{@template flutter.widgets.undoHistory.controller}
-Controls the undo state.
 
-If null, this widget will create its own [UndoHistoryController].
+{@template flutter.widgets.undoHistory.controller}
+控制撤销状态。
+
+如果为 null，此组件会创建自己的 [UndoHistoryController]。
 {@endtemplate}
 
 ### focusNode
-The [FocusNode] that will be used to listen for focus to set the initial undo state for the element.
+
+用于监听焦点变化以设置该元素初始撤销状态的 [FocusNode]。
 
 ### onTriggered
-Called when an undo or redo causes a state change.
 
-If the state would still be the same before and after the undo/redo, this will not be called. For example, receiving a redo when there is nothing to redo will not call this method.
+当撤销或重做导致状态发生变化时调用。
 
-Changes to the [value] while this method is running will not be recorded on the undo stack. For example, a [TextInputFormatter] may change the value from what was on the undo stack, but this new value will not be recorded, as that would wipe out the redo history.
+如果撤销/重做前后状态保持不变，则不会调用此方法。例如，在没有可重做内容时收到一次重做操作，不会调用此方法。
+
+此方法执行期间对 [value] 的更改不会被记录到撤销栈中。例如，[TextInputFormatter] 可能会改变撤销栈中记录的值，但这个新值不会被记录，因为那样会清除重做历史。
 
 ### shouldChangeUndoStack
-Called when checking whether a value change should be pushed onto the undo stack.
+
+在检查一次值变化是否应被推入撤销栈时调用。
 
 ### undoStackModifier
-Called right before a new entry is pushed to the undo stack.
 
-The value returned from this method will be pushed to the stack instead of the original value.
+在一个新条目被推入撤销栈之前调用。
 
-If null then the original value will always be pushed to the stack.
+此方法返回的值会被推入栈中，取代原始值。
+
+如果为 null，则始终将原始值推入栈中。
 
 ### value
-The value to track over time.
 
+需要随时间跟踪的值。

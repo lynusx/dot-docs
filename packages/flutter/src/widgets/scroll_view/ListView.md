@@ -3,36 +3,36 @@ title: ListView
 slug: ListView-class
 ---
 
-A scrollable list of widgets arranged linearly.
+线性排列的可滚动组件列表。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=KJpkjHGiI5A}
 
-[ListView] is the most commonly used scrolling widget. It displays its children one after another in the scroll direction. In the cross axis, the children are required to fill the [ListView].
+[ListView] 是最常用的滚动组件。它沿滚动方向依次显示各个子组件。在交叉轴方向上，子组件需要填满 [ListView]。
 
-If non-null, the [itemExtent] forces the children to have the given extent in the scroll direction.
+如果非空，[itemExtent] 会强制子组件在滚动方向上具有指定的尺寸。
 
-If non-null, the [prototypeItem] forces the children to have the same extent as the given widget in the scroll direction.
+如果非空，[prototypeItem] 会强制子组件在滚动方向上具有与给定组件相同的尺寸。
 
-Specifying an [itemExtent] or an [prototypeItem] is more efficient than letting the children determine their own extent because the scrolling machinery can make use of the foreknowledge of the children's extent to save work, for example when the scroll position changes drastically.
+指定 [itemExtent] 或 [prototypeItem] 比让子组件自行确定尺寸更高效，因为滚动机制可以借助预先获知的子组件尺寸来节省开销，例如在滚动位置发生剧烈变化时。
 
-You can't specify both [itemExtent] and [prototypeItem], only one or none of them.
+不能同时指定 [itemExtent] 和 [prototypeItem]，只能指定其中一个或都不指定。
 
-There are four options for constructing a [ListView]:
+构造 [ListView] 有四种方式：
 
-1. The default constructor takes an explicit [List<Widget>] of children. This constructor is appropriate for list views with a small number of children because constructing the [List] requires doing work for every child that could possibly be displayed in the list view instead of just those children that are actually visible.
+1. 默认构造函数接受一个显式的子组件 [List<Widget>]。此构造函数适用于子组件数量较少的列表视图，因为构造该 [List] 需要为列表视图中可能显示的每个子组件都做处理，而不仅仅是实际可见的那些子组件。
 
-2. The [ListView.builder] constructor takes an [IndexedWidgetBuilder], which builds the children on demand. This constructor is appropriate for list views with a large (or infinite) number of children because the builder is called only for those children that are actually visible.
+2. [ListView.builder] 构造函数接受一个 [IndexedWidgetBuilder]，按需构建子组件。此构造函数适用于包含大量（或无限数量）子组件的列表视图，因为构建器只会针对实际可见的子组件调用。
 
-3. The [ListView.separated] constructor takes two [IndexedWidgetBuilder]s: `itemBuilder` builds child items on demand, and `separatorBuilder` similarly builds separator children which appear in between the child items. This constructor is appropriate for list views with a fixed number of children.
+3. [ListView.separated] 构造函数接受两个 [IndexedWidgetBuilder]：`itemBuilder` 按需构建子项，`separatorBuilder` 同样按需构建出现在子项之间的分隔符子组件。此构造函数适用于子组件数量固定的列表视图。
 
-4. The [ListView.custom] constructor takes a [SliverChildDelegate], which provides the ability to customize additional aspects of the child model. For example, a [SliverChildDelegate] can control the algorithm used to estimate the size of children that are not actually visible.
+4. [ListView.custom] 构造函数接受一个 [SliverChildDelegate]，可用于自定义子组件模型的其他方面。例如，[SliverChildDelegate] 可以控制用于估算不可见子组件尺寸的算法。
 
-To control the initial scroll offset of the scroll view, provide a [controller] with its [ScrollController.initialScrollOffset] property set.
+要控制滚动视图的初始滚动偏移量，可提供一个设置了 [ScrollController.initialScrollOffset] 属性的 [controller]。
 
-By default, [ListView] will automatically pad the list's scrollable extremities to avoid partial obstructions indicated by [MediaQuery]'s padding. To avoid this behavior, override with a zero [padding] property.
+默认情况下，[ListView] 会自动为列表可滚动区域的边界添加内边距，以避免 [MediaQuery] 所指示的部分遮挡。要避免这种行为，可将 [padding] 属性覆盖为零。
 
 {@tool snippet}
-This example uses the default constructor for [ListView] which takes an explicit [List<Widget>] of children. This [ListView]'s children are made up of [Container]s with [Text].
+此示例使用 [ListView] 的默认构造函数，接受一个显式的子组件 [List<Widget>]。该 [ListView] 的子组件由带有 [Text] 的 [Container] 组成。
 
 ![A ListView of 3 amber colored containers with sample text.](https://flutter.github.io/assets-for-api-docs/assets/widgets/list_view.png)
 
@@ -58,10 +58,11 @@ ListView(
   ],
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
-This example mirrors the previous one, creating the same list using the [ListView.builder] constructor. Using the [IndexedWidgetBuilder], children are built lazily and can be infinite in number.
+此示例与上一个示例类似，使用 [ListView.builder] 构造函数创建了相同的列表。借助 [IndexedWidgetBuilder]，子组件会被延迟构建，且数量可以是无限的。
 
 ![A ListView of 3 amber colored containers with sample text.](https://flutter.github.io/assets-for-api-docs/assets/widgets/list_view_builder.png)
 
@@ -83,10 +84,11 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
 {@tool snippet}
-This example continues to build from our the previous ones, creating a similar list using [ListView.separated]. Here, a [Divider] is used as a separator.
+此示例延续前面几个示例，使用 [ListView.separated] 创建了一个类似的列表。这里使用 [Divider] 作为分隔符。
 
 ![A ListView of 3 amber colored containers with sample text and a Divider between each of them.](https://flutter.github.io/assets-for-api-docs/assets/widgets/list_view_separated.png)
 
@@ -115,58 +117,60 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
-## Child elements' lifecycle
+## 子组件元素的生命周期
 
-### Creation
+### 创建
 
-While laying out the list, visible children's elements, states and render objects will be created lazily based on existing widgets (such as when using the default constructor) or lazily provided ones (such as when using the [ListView.builder] constructor).
+在列表布局过程中，可见子组件的元素、状态和渲染对象会基于既有组件（例如使用默认构造函数时）或延迟提供的组件（例如使用 [ListView.builder] 构造函数时）延迟创建。
 
-### Destruction
+### 销毁
 
-When a child is scrolled out of view, the associated element subtree, states and render objects are destroyed. A new child at the same position in the list will be lazily recreated along with new elements, states and render objects when it is scrolled back.
+当子组件滚出可见区域时，与之关联的元素子树、状态和渲染对象会被销毁。当滚动回来时，列表中相同位置的新子组件会连同新的元素、状态和渲染对象一起被延迟重新创建。
 
-### Destruction mitigation
+### 减少销毁的影响
 
-In order to preserve state as child elements are scrolled in and out of view, the following options are possible:
+为了在子组件元素滚入和滚出可见区域时保留状态，可以采取以下方案：
 
-- Moving the ownership of non-trivial UI-state-driving business logic out of the list child subtree. For instance, if a list contains posts with their number of upvotes coming from a cached network response, store the list of posts and upvote number in a data model outside the list. Let the list child UI subtree be easily recreate-able from the source-of-truth model object. Use [StatefulWidget]s in the child widget subtree to store instantaneous UI state only.
+- 将非平凡的 UI 状态驱动业务逻辑的所有权移出列表子组件子树。例如，如果列表包含来自缓存网络响应的帖子及其点赞数，应将帖子列表和点赞数存储在列表外部的数据模型中。让列表子组件的 UI 子树能够方便地从这个可信数据源模型对象重新创建。子组件子树中只使用 [StatefulWidget] 来存储瞬时的 UI 状态。
 
-- Letting [KeepAlive] be the root widget of the list child widget subtree that needs to be preserved. The [KeepAlive] widget marks the child subtree's top render object child for keepalive. When the associated top render object is scrolled out of view, the list keeps the child's render object (and by extension, its associated elements and states) in a cache list instead of destroying them. When scrolled back into view, the render object is repainted as-is (if it wasn't marked dirty in the interim).
+- 让 [KeepAlive] 成为需要被保留的列表子组件子树的根组件。[KeepAlive] 组件会将该子树顶层渲染对象子组件标记为需要保活。当关联的顶层渲染对象滚出可见区域时，列表会将该子组件的渲染对象（及其相关联的元素和状态）保留在缓存列表中，而不是销毁它们。当重新滚入可见区域时，该渲染对象会按原样重新绘制（前提是其间未被标记为脏）。
 
-This only works if `addAutomaticKeepAlives` and `addRepaintBoundaries` are false since those parameters cause the [ListView] to wrap each child widget subtree with other widgets.
+这种方式只有在 `addAutomaticKeepAlives` 和 `addRepaintBoundaries` 均为 false 时才有效，因为这两个参数会导致 [ListView] 用其他组件包裹每个子组件子树。
 
-- Using [AutomaticKeepAlive] widgets (inserted by default when `addAutomaticKeepAlives` is true). [AutomaticKeepAlive] allows descendant widgets to control whether the subtree is actually kept alive or not. This behavior is in contrast with [KeepAlive], which will unconditionally keep the subtree alive.
+- 使用 [AutomaticKeepAlive] 组件（当 `addAutomaticKeepAlives` 为 true 时会默认插入）。[AutomaticKeepAlive] 允许后代组件自行控制该子树是否真正被保活。这一行为与 [KeepAlive] 形成对比，后者会无条件地保活子树。
 
-As an example, the [EditableText] widget signals its list child element subtree to stay alive while its text field has input focus. If it doesn't have focus and no other descendants signaled for keepalive via a [KeepAliveNotification], the list child element subtree will be destroyed when scrolled away.
+举例来说，[EditableText] 组件会在其文本输入框获得输入焦点时，向其所在的列表子组件元素子树发出保活信号。如果它没有焦点，且没有其他后代通过 [KeepAliveNotification] 发出保活信号，那么该列表子组件元素子树在滚出可见区域时就会被销毁。
 
-[AutomaticKeepAlive] descendants typically signal it to be kept alive by using the [AutomaticKeepAliveClientMixin], then implementing the [AutomaticKeepAliveClientMixin.wantKeepAlive] getter and calling [AutomaticKeepAliveClientMixin.updateKeepAlive].
+[AutomaticKeepAlive] 的后代组件通常通过使用 [AutomaticKeepAliveClientMixin]，实现 [AutomaticKeepAliveClientMixin.wantKeepAlive] getter 并调用 [AutomaticKeepAliveClientMixin.updateKeepAlive] 来发出保活信号。
 
-## Transitioning to [CustomScrollView]
+## 迁移到 [CustomScrollView]
 
-A [ListView] is basically a [CustomScrollView] with a single [SliverList] in its [CustomScrollView.slivers] property.
+[ListView] 本质上是一个 [CustomScrollView]，其 [CustomScrollView.slivers] 属性中只包含单个 [SliverList]。
 
-If [ListView] is no longer sufficient, for example because the scroll view is to have both a list and a grid, or because the list is to be combined with a [SliverAppBar], etc, it is straight-forward to port code from using [ListView] to using [CustomScrollView] directly.
+如果 [ListView] 已无法满足需求，例如滚动视图需要同时包含列表和网格，或者列表需要与 [SliverAppBar] 组合使用等，可以直接将代码从使用 [ListView] 移植为直接使用 [CustomScrollView]。
 
-The [key], [scrollDirection], [reverse], [controller], [primary], [physics], and [shrinkWrap] properties on [ListView] map directly to the identically named properties on [CustomScrollView].
+[ListView] 上的 [key]、[scrollDirection]、[reverse]、[controller]、[primary]、[physics] 和 [shrinkWrap] 属性可直接对应到 [CustomScrollView] 上同名的属性。
 
-The [CustomScrollView.slivers] property should be a list containing either:
-- a [SliverList] if both [itemExtent] and [prototypeItem] were null;
-- a [SliverFixedExtentList] if [itemExtent] was not null; or
-- a [SliverPrototypeExtentList] if [prototypeItem] was not null.
+[CustomScrollView.slivers] 属性应是一个包含以下内容之一的列表：
 
-The [childrenDelegate] property on [ListView] corresponds to the [SliverList.delegate] (or [SliverFixedExtentList.delegate]) property. The [ListView] constructor's `children` argument corresponds to the [childrenDelegate] being a [SliverChildListDelegate] with that same argument. The [ListView.builder] constructor's `itemBuilder` and `itemCount` arguments correspond to the [childrenDelegate] being a [SliverChildBuilderDelegate] with the equivalent arguments.
+- 若 [itemExtent] 和 [prototypeItem] 均为 null，则为 [SliverList]；
+- 若 [itemExtent] 不为 null，则为 [SliverFixedExtentList]；或
+- 若 [prototypeItem] 不为 null，则为 [SliverPrototypeExtentList]。
 
-The [padding] property corresponds to having a [SliverPadding] in the [CustomScrollView.slivers] property instead of the list itself, and having the [SliverList] instead be a child of the [SliverPadding].
+[ListView] 上的 [childrenDelegate] 属性对应 [SliverList.delegate]（或 [SliverFixedExtentList.delegate]）属性。[ListView] 构造函数的 `children` 参数对应于将 [childrenDelegate] 设为使用同一参数的 [SliverChildListDelegate]。[ListView.builder] 构造函数的 `itemBuilder` 和 `itemCount` 参数对应于将 [childrenDelegate] 设为使用等效参数的 [SliverChildBuilderDelegate]。
 
-[CustomScrollView]s don't automatically avoid obstructions from [MediaQuery] like [ListView]s do. To reproduce the behavior, wrap the slivers in [SliverSafeArea]s.
+[padding] 属性对应于在 [CustomScrollView.slivers] 属性中放置一个 [SliverPadding]（而不是直接放列表本身），并让 [SliverList] 作为该 [SliverPadding] 的子组件。
 
-Once code has been ported to use [CustomScrollView], other slivers, such as [SliverGrid] or [SliverAppBar], can be put in the [CustomScrollView.slivers] list.
+[CustomScrollView] 不会像 [ListView] 那样自动避开 [MediaQuery] 造成的遮挡。要重现这一行为，需将 sliver 包裹在 [SliverSafeArea] 中。
+
+一旦代码迁移到使用 [CustomScrollView]，就可以在 [CustomScrollView.slivers] 列表中添加其他 sliver，例如 [SliverGrid] 或 [SliverAppBar]。
 
 {@tool snippet}
 
-Here are two brief snippets showing a [ListView] and its equivalent using [CustomScrollView]:
+下面是两个简短的代码片段，展示了一个 [ListView] 及其使用 [CustomScrollView] 的等效实现：
 
 ```dart
 ListView(
@@ -179,6 +183,7 @@ ListView(
   ],
 )
 ```
+
 {@end-tool}
 {@tool snippet}
 
@@ -201,15 +206,16 @@ CustomScrollView(
   ],
 )
 ```
+
 {@end-tool}
 
-## Special handling for an empty list
+## 空列表的特殊处理
 
-A common design pattern is to have a custom UI for an empty list. The best way to achieve this in Flutter is just conditionally replacing the [ListView] at build time with whatever widgets you need to show for the empty list state:
+一种常见的设计模式是为空列表提供自定义界面。在 Flutter 中实现这一点的最佳方式，就是在构建时根据条件用你想要为空列表状态展示的组件替换 [ListView]：
 
 {@tool snippet}
 
-Example of simple empty list interface:
+简单的空列表界面示例：
 
 ```dart
 Widget build(BuildContext context) {
@@ -228,14 +234,15 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
-## Selection of list items
+## 列表项的选择
 
-[ListView] has no built-in notion of a selected item or items. For a small example of how a caller might wire up basic item selection, see [ListTile.selected].
+[ListView] 没有内置的选中项概念。有关调用方如何实现基本的项目选择功能的简单示例，请参阅 [ListTile.selected]。
 
 {@tool dartpad}
-This example shows a custom implementation of [ListTile] selection in a [ListView] or [GridView]. Long press any [ListTile] to enable selection mode.
+此示例展示了在 [ListView] 或 [GridView] 中自定义实现 [ListTile] 选择功能的方式。长按任意 [ListTile] 即可启用选择模式。
 
 ** See code in examples/api/lib/widgets/scroll_view/list_view.0.dart **
 {@end-tool}
@@ -244,20 +251,20 @@ This example shows a custom implementation of [ListTile] selection in a [ListVie
 
 {@macro flutter.widgets.ScrollView.PageStorage}
 
-See also:
+另请参阅：
 
-- [SingleChildScrollView], which is a scrollable widget that has a single child.
-- [PageView], which is a scrolling list of child widgets that are each the size of the viewport.
-- [GridView], which is a scrollable, 2D array of widgets.
-- [CustomScrollView], which is a scrollable widget that creates custom scroll effects using slivers.
-- [ListBody], which arranges its children in a similar manner, but without scrolling.
-- [ScrollNotification] and [NotificationListener], which can be used to watch the scroll position without using a [ScrollController].
-- The [catalog of layout widgets](https://docs.flutter.dev/ui/widgets/layout).
-- Cookbook: [Use lists](https://docs.flutter.dev/cookbook/lists/basic-list)
-- Cookbook: [Work with long lists](https://docs.flutter.dev/cookbook/lists/long-lists)
-- Cookbook: [Create a horizontal list](https://docs.flutter.dev/cookbook/lists/horizontal-list)
-- Cookbook: [Create lists with different types of items](https://docs.flutter.dev/cookbook/lists/mixed-list)
-- Cookbook: [Implement swipe to dismiss](https://docs.flutter.dev/cookbook/gestures/dismissible)
+- [SingleChildScrollView]，具有单个子组件的可滚动组件。
+- [PageView]，一个滚动列表，其中每个子组件的尺寸都与视口相同。
+- [GridView]，可滚动的二维组件数组。
+- [CustomScrollView]，使用 sliver 创建自定义滚动效果的可滚动组件。
+- [ListBody]，以类似方式排列子组件，但不具备滚动能力。
+- [ScrollNotification] 与 [NotificationListener]，可用于在不使用 [ScrollController] 的情况下监视滚动位置。
+- [布局组件目录](https://docs.flutter.dev/ui/widgets/layout)。
+- Cookbook：[使用列表](https://docs.flutter.dev/cookbook/lists/basic-list)
+- Cookbook：[处理长列表](https://docs.flutter.dev/cookbook/lists/long-lists)
+- Cookbook：[创建水平列表](https://docs.flutter.dev/cookbook/lists/horizontal-list)
+- Cookbook：[创建含不同类型项的列表](https://docs.flutter.dev/cookbook/lists/mixed-list)
+- Cookbook：[实现滑动删除](https://docs.flutter.dev/cookbook/gestures/dismissible)
 
 ## 构造函数
 
@@ -291,15 +298,15 @@ ListView({
 })
 ```
 
-Creates a scrollable, linear array of widgets from an explicit [List].
+根据显式的 [List] 创建可滚动的线性组件数组。
 
-This constructor is appropriate for list views with a small number of children because constructing the [List] requires doing work for every child that could possibly be displayed in the list view instead of just those children that are actually visible.
+此构造函数适用于子组件数量较少的列表视图，因为构造该 [List] 需要为列表视图中可能显示的每个子组件都做处理，而不仅仅是实际可见的那些子组件。
 
-Like other widgets in the framework, this widget expects that the [children] list will not be mutated after it has been passed in here. See the documentation at [SliverChildListDelegate.children] for more details.
+与框架中的其他组件一样，此组件期望传入的 [children] 列表在传入后不会被修改。更多细节请参阅 [SliverChildListDelegate.children] 处的文档。
 
-It is usually more efficient to create children on demand using [ListView.builder] because it will create the widget children lazily as necessary.
+通常使用 [ListView.builder] 按需创建子组件效率更高，因为它会按需延迟创建子组件。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildListDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildListDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildListDelegate.addSemanticIndexes] property. None may be null.
+`addAutomaticKeepAlives` 参数对应 [SliverChildListDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildListDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildListDelegate.addSemanticIndexes] 属性。这些参数均不能为 null。
 
 ### builder
 
@@ -333,25 +340,25 @@ ListView.builder({
 })
 ```
 
-Creates a scrollable, linear array of widgets that are created on demand.
+创建按需生成的可滚动线性组件数组。
 
-This constructor is appropriate for list views with a large (or infinite) number of children because the builder is called only for those children that are actually visible.
+此构造函数适用于包含大量（或无限数量）子组件的列表视图，因为构建器只会针对实际可见的子组件调用。
 
-Providing a non-null `itemCount` improves the ability of the [ListView] to estimate the maximum scroll extent.
+提供非空的 `itemCount` 能提升 [ListView] 估算最大滚动范围的能力。
 
-The `itemBuilder` callback will be called only with indices greater than or equal to zero and less than `itemCount`.
+`itemBuilder` 回调只会以大于或等于零且小于 `itemCount` 的索引调用。
 
 {@template flutter.widgets.ListView.builder.itemBuilder}
-It is legal for `itemBuilder` to return `null`. If it does, the scroll view will stop calling `itemBuilder`, even if it has yet to reach `itemCount`. By returning `null`, the [ScrollPosition.maxScrollExtent] will not be accurate unless the user has reached the end of the [ScrollView]. This can also cause the [Scrollbar] to grow as the user scrolls.
+`itemBuilder` 允许返回 `null`。如果返回 `null`，滚动视图会停止调用 `itemBuilder`，即便尚未达到 `itemCount`。由于返回了 `null`，除非用户已到达 [ScrollView] 的末尾，否则 [ScrollPosition.maxScrollExtent] 将不准确。这也可能导致 [Scrollbar] 随用户滚动而不断变长。
 
-For more accurate [ScrollMetrics], consider specifying `itemCount`.
+若需要更精确的 [ScrollMetrics]，请考虑指定 `itemCount`。
 {@endtemplate}
 
-The `itemBuilder` should always create the widget instances when called. Avoid using a builder that returns a previously-constructed widget; if the list view's children are created in advance, or all at once when the [ListView] itself is created, it is more efficient to use the [ListView] constructor. Even more efficient, however, is to create the instances on demand using this constructor's `itemBuilder` callback.
+`itemBuilder` 每次被调用时都应始终创建新的组件实例。应避免使用返回先前已构造组件的构建器；如果列表视图的子组件是提前创建的，或者是在 [ListView] 本身创建时一次性全部创建的，使用 [ListView] 构造函数会更高效。而效率更高的做法，是使用此构造函数的 `itemBuilder` 回调按需创建实例。
 
 {@macro flutter.widgets.PageView.findChildIndexCallback}
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property. None may be null.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。这些参数均不能为 null。
 
 ### custom
 
@@ -380,12 +387,12 @@ const ListView.custom({
 })
 ```
 
-Creates a scrollable, linear array of widgets with a custom child model.
+创建具有自定义子组件模型的可滚动线性组件数组。
 
-For example, a custom child model can control the algorithm used to estimate the size of children that are not actually visible.
+例如，自定义子组件模型可以控制用于估算不可见子组件尺寸的算法。
 
 {@tool dartpad}
-This example shows a [ListView] that uses a custom [SliverChildBuilderDelegate] to support child reordering.
+此示例展示了一个使用自定义 [SliverChildBuilderDelegate] 来支持子组件重新排序的 [ListView]。
 
 ** See code in examples/api/lib/widgets/scroll_view/list_view.1.dart **
 {@end-tool}
@@ -428,35 +435,36 @@ ListView.separated({
 })
 ```
 
-Creates a fixed-length scrollable linear array of list "items" separated by list item "separators".
+创建一个固定长度、可滚动的线性数组，其中的列表"项"由列表"分隔符"隔开。
 
-This constructor is appropriate for list views with a large number of item and separator children because the builders are only called for the children that are actually visible.
+此构造函数适用于包含大量项和分隔符子组件的列表视图，因为构建器只会针对实际可见的子组件调用。
 
-The `itemBuilder` callback will be called with indices greater than or equal to zero and less than `itemCount`.
+`itemBuilder` 回调将以大于或等于零且小于 `itemCount` 的索引调用。
 
-Separators only appear between list items: separator 0 appears after item 0 and the last separator appears before the last item.
+分隔符只出现在列表项之间：分隔符 0 出现在项 0 之后，最后一个分隔符出现在最后一项之前。
 
-The `separatorBuilder` callback will be called with indices greater than or equal to zero and less than `itemCount - 1`.
+`separatorBuilder` 回调将以大于或等于零且小于 `itemCount - 1` 的索引调用。
 
-The `itemBuilder` and `separatorBuilder` callbacks should always actually create widget instances when called. Avoid using a builder that returns a previously-constructed widget; if the list view's children are created in advance, or all at once when the [ListView] itself is created, it is more efficient to use the [ListView] constructor.
+`itemBuilder` 和 `separatorBuilder` 回调每次被调用时都应始终创建新的组件实例。应避免使用返回先前已构造组件的构建器；如果列表视图的子组件是提前创建的，或者是在 [ListView] 本身创建时一次性全部创建的，使用 [ListView] 构造函数会更高效。
 
 {@macro flutter.widgets.ListView.builder.itemBuilder}
 
 {@macro flutter.widgets.PageView.findChildIndexCallback}
 
 {@template flutter.widgets.ListView.separated.findItemIndexCallback}
-The [findItemIndexCallback] returns item indices (excluding separators), unlike the deprecated [findChildIndexCallback] which returns child indices (including both items and separators).
+[findItemIndexCallback] 返回的是项索引（不含分隔符），这与已废弃的 [findChildIndexCallback] 不同，后者返回的是子组件索引（包含项和分隔符）。
 
-For example, in a list with 3 items and 2 separators:
-- Item indices: 0, 1, 2
-- Child indices: 0 (item), 1 (separator), 2 (item), 3 (separator), 4 (item)
+例如，在一个有 3 项和 2 个分隔符的列表中：
 
-This callback should be implemented if the order of items may change at a later time. If null, reordering items may result in state-loss as widgets may not map to their existing [RenderObject]s.
+- 项索引：0、1、2
+- 子组件索引：0（项）、1（分隔符）、2（项）、3（分隔符）、4（项）
+
+如果列表项的顺序日后可能发生变化，应实现此回调。如果为 null，重新排序项目可能导致状态丢失，因为组件可能无法映射到其原有的 [RenderObject]。
 {@endtemplate}
 
 {@tool snippet}
 
-This example shows how to create [ListView] whose [ListTile] list items are separated by [Divider]s.
+此示例展示了如何创建 [ListTile] 列表项由 [Divider] 分隔的 [ListView]。
 
 ```dart
 ListView.separated(
@@ -475,59 +483,63 @@ ListView.separated(
   },
 )
 ```
+
 {@end-tool}
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property. None may be null.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。这些参数均不能为 null。
 
 ## 实例属性
 
 ### childrenDelegate
-A delegate that provides the children for the [ListView].
 
-The [ListView.custom] constructor lets you specify this delegate explicitly. The [ListView] and [ListView.builder] constructors create a [childrenDelegate] that wraps the given [List] and [IndexedWidgetBuilder], respectively.
+为 [ListView] 提供子组件的代理。
+
+[ListView.custom] 构造函数允许你显式指定该代理。[ListView] 和 [ListView.builder] 构造函数分别会创建包装给定 [List] 和 [IndexedWidgetBuilder] 的 [childrenDelegate]。
 
 ### itemExtent
+
 {@template flutter.widgets.list_view.itemExtent}
-If non-null, forces the children to have the given extent in the scroll direction.
+如果非空，会强制子组件在滚动方向上具有指定的尺寸。
 
-Specifying an [itemExtent] is more efficient than letting the children determine their own extent because the scrolling machinery can make use of the foreknowledge of the children's extent to save work, for example when the scroll position changes drastically.
+指定 [itemExtent] 比让子组件自行确定尺寸更高效，因为滚动机制可以借助预先获知的子组件尺寸来节省开销，例如在滚动位置发生剧烈变化时。
 
-See also:
+另请参阅：
 
-- [SliverFixedExtentList], the sliver used internally when this property is provided. It constrains its box children to have a specific given extent along the main axis.
-- The [prototypeItem] property, which allows forcing the children's extent to be the same as the given widget.
-- The [itemExtentBuilder] property, which allows forcing the children's extent to be the value returned by the callback.
-{@endtemplate}
+- [SliverFixedExtentList]，提供此属性时内部使用的 sliver。它会限制其盒模型子组件沿主轴方向具有指定的尺寸。
+- [prototypeItem] 属性，允许强制子组件的尺寸与给定组件相同。
+- [itemExtentBuilder] 属性，允许强制子组件的尺寸为回调返回的值。
+  {@endtemplate}
 
 ### itemExtentBuilder
+
 {@template flutter.widgets.list_view.itemExtentBuilder}
-If non-null, forces the children to have the corresponding extent returned by the builder.
+如果非空，会强制子组件具有构建器返回的对应尺寸。
 
-Specifying an [itemExtentBuilder] is more efficient than letting the children determine their own extent because the scrolling machinery can make use of the foreknowledge of the children's extent to save work, for example when the scroll position changes drastically.
+指定 [itemExtentBuilder] 比让子组件自行确定尺寸更高效，因为滚动机制可以借助预先获知的子组件尺寸来节省开销，例如在滚动位置发生剧烈变化时。
 
-This will be called multiple times during the layout phase of a frame to find the items that should be loaded by the lazy loading process.
+在一帧的布局阶段中，此回调会被多次调用，以确定延迟加载过程应加载哪些项。
 
-Should return null if asked to build an item extent with a greater index than exists.
+如果被要求构建一个索引超出现有范围的项尺寸，应返回 null。
 
-Unlike [itemExtent] or [prototypeItem], this allows children to have different extents.
+与 [itemExtent] 或 [prototypeItem] 不同，此属性允许子组件具有不同的尺寸。
 
-See also:
+另请参阅：
 
-- [SliverVariedExtentList], the sliver used internally when this property is provided. It constrains its box children to have a specific given extent along the main axis.
-- The [itemExtent] property, which allows forcing the children's extent to a given value.
-- The [prototypeItem] property, which allows forcing the children's extent to be the same as the given widget.
-{@endtemplate}
+- [SliverVariedExtentList]，提供此属性时内部使用的 sliver。它会限制其盒模型子组件沿主轴方向具有指定的尺寸。
+- [itemExtent] 属性，允许强制子组件的尺寸为给定值。
+- [prototypeItem] 属性，允许强制子组件的尺寸与给定组件相同。
+  {@endtemplate}
 
 ### prototypeItem
+
 {@template flutter.widgets.list_view.prototypeItem}
-If non-null, forces the children to have the same extent as the given widget in the scroll direction.
+如果非空，会强制子组件在滚动方向上具有与给定组件相同的尺寸。
 
-Specifying an [prototypeItem] is more efficient than letting the children determine their own extent because the scrolling machinery can make use of the foreknowledge of the children's extent to save work, for example when the scroll position changes drastically.
+指定 [prototypeItem] 比让子组件自行确定尺寸更高效，因为滚动机制可以借助预先获知的子组件尺寸来节省开销，例如在滚动位置发生剧烈变化时。
 
-See also:
+另请参阅：
 
-- [SliverPrototypeExtentList], the sliver used internally when this property is provided. It constrains its box children to have the same extent as a prototype item along the main axis.
-- The [itemExtent] property, which allows forcing the children's extent to a given value.
-- The [itemExtentBuilder] property, which allows forcing the children's extent to be the value returned by the callback.
-{@endtemplate}
-
+- [SliverPrototypeExtentList]，提供此属性时内部使用的 sliver。它会限制其盒模型子组件沿主轴方向具有与原型项相同的尺寸。
+- [itemExtent] 属性，允许强制子组件的尺寸为给定值。
+- [itemExtentBuilder] 属性，允许强制子组件的尺寸为回调返回的值。
+  {@endtemplate}

@@ -3,11 +3,11 @@ title: WidgetToRenderBoxAdapter
 slug: WidgetToRenderBoxAdapter-class
 ---
 
-An adapter for placing a specific [RenderBox] in the widget tree.
+一个用于将特定 [RenderBox] 放置到组件树中的适配器。
 
-A given render object can be placed at most once in the widget tree. This widget enforces that restriction by keying itself using a [GlobalObjectKey] for the given render object.
+给定的渲染对象在组件树中最多只能放置一次。该组件通过使用给定渲染对象对应的 [GlobalObjectKey] 作为自身的 key，来强制实施这一限制。
 
-This widget will call [RenderObject.dispose] on the [renderBox] when it is unmounted. After that point, the [renderBox] will be unusable. If any children have been added to the [renderBox], they must be disposed in the [onUnmount] callback.
+该组件在被卸载时会对 [renderBox] 调用 [RenderObject.dispose]。此后，[renderBox] 将无法再使用。如果有子节点被手动添加到 [renderBox] 中，必须在 [onUnmount] 回调中将它们释放。
 
 ## 构造函数
 
@@ -21,25 +21,27 @@ WidgetToRenderBoxAdapter({
 })
 ```
 
-Creates an adapter for placing a specific [RenderBox] in the widget tree.
+创建一个用于将特定 [RenderBox] 放置到组件树中的适配器。
 
 ## 实例属性
 
 ### onBuild
-Called when it is safe to update the render box and its descendants. If you update the RenderObject subtree under this widget outside of invocations of this callback, features like hit-testing will fail as the tree will be dirty.
+
+在可以安全更新该渲染盒子及其后代时调用。如果你在此回调调用范围之外更新该组件下的 RenderObject 子树，诸如命中测试之类的功能将会失效，因为此时组件树处于脏（dirty）状态。
 
 ### onUnmount
-Called when it is safe to dispose of children that were manually added to the [renderBox].
 
-Do not dispose the [renderBox] itself, as it will be disposed by the framework automatically. However, during that process the framework will check that all children of the [renderBox] have also been disposed. Typically, child [RenderObject]s are disposed by corresponding [Element]s when they are unmounted. However, child render objects that were manually added do not have corresponding [Element]s to manage their lifecycle, and need to be manually disposed here.
+在可以安全释放那些手动添加到 [renderBox] 中的子节点时调用。
 
-See also:
+不要释放 [renderBox] 本身，因为框架会自动释放它。不过，在此过程中，框架会检查 [renderBox] 的所有子节点是否也已被释放。通常，子 [RenderObject] 会在对应的 [Element] 被卸载时由该 Element 负责释放。但是，手动添加的子渲染对象没有对应的 [Element] 来管理其生命周期，因此需要在这里手动释放。
 
-- [RenderObjectElement.unmount], which invokes this callback before disposing of its render object.
-- [RenderObject.dispose], which instructs a render object to release any resources it may be holding.
+另请参阅：
+
+- [RenderObjectElement.unmount]，在释放其渲染对象之前会调用此回调。
+- [RenderObject.dispose]，指示渲染对象释放其可能持有的任何资源。
 
 ### renderBox
-The render box to place in the widget tree.
 
-This widget takes ownership of the render object. When it is unmounted, it also calls [RenderObject.dispose].
+要放置到组件树中的渲染盒子。
 
+该组件会取得该渲染对象的所有权。当它被卸载时，也会调用 [RenderObject.dispose]。

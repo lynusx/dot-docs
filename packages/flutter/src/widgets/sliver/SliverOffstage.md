@@ -3,15 +3,15 @@ title: SliverOffstage
 slug: SliverOffstage-class
 ---
 
-A sliver that lays its sliver child out as if it was in the tree, but without painting anything, without making the sliver child available for hit testing, and without taking any room in the parent.
+一个像 sliver 子组件位于树中一样对其进行布局，但不进行任何绘制、不让该子组件参与命中测试、也不在父组件中占用任何空间的 sliver。
 
-Animations continue to run in offstage sliver children, and therefore use battery and CPU time, regardless of whether the animations end up being visible.
+无论动画最终是否可见，在幕后（offstage）的 sliver 子组件中，动画仍会继续运行，因此仍会消耗电量和 CPU 时间。
 
-To hide a sliver widget from view while it is not needed, prefer removing the widget from the tree entirely rather than keeping it alive in an [Offstage] subtree.
+若要在不需要某个 sliver 组件时将其从视图中隐藏，比起将其保留在 [Offstage] 子树中，更推荐将该组件彻底从树中移除。
 
-See also:
+另请参阅：
 
-- [Offstage], the equivalent widget for boxes.
+- [Offstage]：适用于盒模型的等效组件。
 
 ## 构造函数
 
@@ -21,14 +21,14 @@ See also:
 const SliverOffstage({Key? key, bool offstage = true, Widget? sliver})
 ```
 
-Creates a sliver that visually hides its sliver child.
+创建一个在视觉上隐藏其 sliver 子组件的 sliver。
 
 ## 实例属性
 
 ### offstage
-Whether the sliver child is hidden from the rest of the tree.
 
-If true, the sliver child is laid out as if it was in the tree, but without painting anything, without making the child available for hit testing, and without taking any room in the parent.
+该 sliver 子组件是否对树中其余部分隐藏。
 
-If false, the sliver child is included in the tree as normal.
+如果为 true，该 sliver 子组件会像位于树中一样被布局，但不进行任何绘制、不参与命中测试、也不在父组件中占用任何空间。
 
+如果为 false，该 sliver 子组件会正常包含在树中。

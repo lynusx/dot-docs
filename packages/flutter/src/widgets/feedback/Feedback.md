@@ -3,15 +3,15 @@ title: Feedback
 slug: Feedback-class
 ---
 
-Provides platform-specific acoustic and/or haptic feedback for certain actions.
+为特定操作提供特定于平台的声音和/或触觉反馈。
 
-For example, to play the Android-typically click sound when a button is tapped, call [forTap]. For the Android-specific vibration when long pressing an element, call [forLongPress]. Alternatively, you can also wrap your [GestureDetector.onTap] or [GestureDetector.onLongPress] callback in [wrapForTap] or [wrapForLongPress] to achieve the same (see example code below).
+例如，要在按钮被点击时播放 Android 上典型的点击音效，可调用 [forTap]。要在长按某个元素时触发 Android 特有的振动效果，可调用 [forLongPress]。另外，你也可以将 [GestureDetector.onTap] 或 [GestureDetector.onLongPress] 回调用 [wrapForTap] 或 [wrapForLongPress] 包裹起来，以达到相同效果（见下方示例代码）。
 
-All methods in this class are usually called from within a [StatelessWidget.build] method or from a [State]'s methods as you have to provide a [BuildContext].
+由于必须提供 [BuildContext]，该类中的所有方法通常都是从 [StatelessWidget.build] 方法内部，或从某个 [State] 的方法中调用的。
 
 {@tool snippet}
 
-To trigger platform-specific feedback before executing the actual callback:
+要在执行实际回调之前触发特定于平台的反馈：
 
 ```dart
 class WidgetWithWrappedHandler extends StatelessWidget {
@@ -35,10 +35,11 @@ class WidgetWithWrappedHandler extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool}
 {@tool snippet}
 
-Alternatively, you can also call [forTap] or [forLongPress] directly within your tap or long press handler:
+另外，你也可以直接在点击或长按处理函数中调用 [forTap] 或 [forLongPress]：
 
 ```dart
 class WidgetWithExplicitCall extends StatelessWidget {
@@ -62,6 +63,7 @@ class WidgetWithExplicitCall extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool}
 
 ## 静态方法
@@ -72,13 +74,13 @@ class WidgetWithExplicitCall extends StatelessWidget {
 Future<void> forLongPress(BuildContext context)
 ```
 
-Provides platform-specific feedback for a long press.
+为长按操作提供特定于平台的反馈。
 
-On Android the platform-typical vibration is triggered. On iOS a heavy-impact haptic feedback is triggered alongside the click system sound, which was observed to be the default behavior on a physical iPhone 15 Pro running iOS version 17.5.
+在 Android 上会触发该平台典型的振动。在 iOS 上会触发一次重触觉反馈（heavy-impact haptic feedback），并伴随系统点击音效——这是在运行 iOS 17.5 版本的实体 iPhone 15 Pro 上观察到的默认行为。
 
-See also:
+另请参阅：
 
-- [wrapForLongPress] to trigger platform-specific feedback before executing a [GestureLongPressCallback].
+- [wrapForLongPress]，用于在执行 [GestureLongPressCallback] 之前触发特定于平台的反馈。
 
 ### forTap
 
@@ -86,13 +88,13 @@ See also:
 Future<void> forTap(BuildContext context)
 ```
 
-Provides platform-specific feedback for a tap.
+为点击操作提供特定于平台的反馈。
 
-On Android the click system sound is played. On iOS this is a no-op.
+在 Android 上会播放系统点击音效。在 iOS 上此操作为空操作（no-op）。
 
-See also:
+另请参阅：
 
-- [wrapForTap] to trigger platform-specific feedback before executing a [GestureTapCallback].
+- [wrapForTap]，用于在执行 [GestureTapCallback] 之前触发特定于平台的反馈。
 
 ### wrapForLongPress
 
@@ -103,13 +105,13 @@ GestureLongPressCallback? wrapForLongPress(
 )
 ```
 
-Wraps a [GestureLongPressCallback] to provide platform specific feedback for a long press before the provided callback is executed.
+包裹一个 [GestureLongPressCallback]，使其在执行所提供的回调之前，先为长按操作提供特定于平台的反馈。
 
-On Android the platform-typical vibration is triggered. On iOS a heavy-impact haptic feedback is triggered alongside the click system sound, which was observed to be the default behavior on a physical iPhone 15 Pro running iOS version 17.5.
+在 Android 上会触发该平台典型的振动。在 iOS 上会触发一次重触觉反馈，并伴随系统点击音效——这是在运行 iOS 17.5 版本的实体 iPhone 15 Pro 上观察到的默认行为。
 
-See also:
+另请参阅：
 
-- [forLongPress] to just trigger the platform-specific feedback without wrapping a [GestureLongPressCallback].
+- [forLongPress]，仅触发特定于平台的反馈，而不包裹 [GestureLongPressCallback]。
 
 ### wrapForTap
 
@@ -120,11 +122,10 @@ GestureTapCallback? wrapForTap(
 )
 ```
 
-Wraps a [GestureTapCallback] to provide platform specific feedback for a tap before the provided callback is executed.
+包裹一个 [GestureTapCallback]，使其在执行所提供的回调之前，先为点击操作提供特定于平台的反馈。
 
-On Android the platform-typical click system sound is played. On iOS this is a no-op as that platform usually doesn't provide feedback for a tap.
+在 Android 上会播放该平台典型的系统点击音效。在 iOS 上此操作为空操作，因为该平台通常不为点击操作提供反馈。
 
-See also:
+另请参阅：
 
-- [forTap] to just trigger the platform-specific feedback without wrapping a [GestureTapCallback].
-
+- [forTap]，仅触发特定于平台的反馈，而不包裹 [GestureTapCallback]。

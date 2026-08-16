@@ -3,30 +3,32 @@ title: OptionsViewOpenDirection
 slug: OptionsViewOpenDirection-enum
 ---
 
-A direction in which to open the options-view overlay.
+选项视图浮层的打开方向。
 
-See also:
+另请参阅：
 
-- [RawAutocomplete.optionsViewOpenDirection], which is of this type.
-- [RawAutocomplete.optionsViewBuilder] to specify how to build the selectable-options widget.
-- [RawAutocomplete.fieldViewBuilder] to optionally specify how to build the corresponding field widget.
+- [RawAutocomplete.optionsViewOpenDirection]，其类型就是本类型。
+- [RawAutocomplete.optionsViewBuilder]，用于指定如何构建可选选项组件。
+- [RawAutocomplete.fieldViewBuilder]，用于可选地指定如何构建对应的字段组件。
 
 ## 枚举值
 
 ### up
-Open upward.
 
-The bottom edge of the options view will align with the top edge of the text field built by [RawAutocomplete.fieldViewBuilder].
+向上打开。
+
+选项视图的下边缘会与 [RawAutocomplete.fieldViewBuilder] 构建的文本框的上边缘对齐。
 
 ### down
-Open downward.
 
-The top edge of the options view will align with the bottom edge of the text field built by [RawAutocomplete.fieldViewBuilder].
+向下打开。
+
+选项视图的上边缘会与 [RawAutocomplete.fieldViewBuilder] 构建的文本框的下边缘对齐。
 
 ### mostSpace
-Open in the direction with the most available space within the overlay.
 
-The available space is calculated as the distance from the field's top edge to the overlay's top edge (for upward opening) or from the field's bottom edge to the overlay's bottom edge (for downward opening).
+在浮层内可用空间较多的方向上打开。
 
-If both directions have the same available space, the options view opens downward.
+可用空间的计算方式为：从文本框上边缘到浮层上边缘的距离（用于向上打开），或从文本框下边缘到浮层下边缘的距离（用于向下打开）。
 
+如果两个方向的可用空间相同，则选项视图向下打开。

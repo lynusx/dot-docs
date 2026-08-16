@@ -3,29 +3,33 @@ title: NavigatorState
 slug: NavigatorState-class
 ---
 
-The state for a [Navigator] widget.
+[Navigator] 组件的 state。
 
-A reference to this class can be obtained by calling [Navigator.of].
+可以通过调用 [Navigator.of] 获取此类的引用。
 
 ## 实例属性
 
 ### focusNode
-The [FocusNode] for the [Focus] that encloses the routes.
+
+包裹这些路由的 [Focus] 所对应的 [FocusNode]。
 
 ### overlay
-no setter
-The overlay this navigator uses for its visual presentation.
+
+无 setter
+此 navigator 用于其视觉呈现的 overlay。
 
 ### userGestureInProgress
-no setter
-Whether a route is currently being manipulated by the user, e.g. as during an iOS back gesture.
 
-See also:
+无 setter
+某个路由当前是否正被用户操控，例如在 iOS 返回手势期间。
 
-- [userGestureInProgressNotifier], which notifies its listeners if the value of [userGestureInProgress] changes.
+另请参阅：
+
+- [userGestureInProgressNotifier]，当 [userGestureInProgress] 的值发生变化时，它会通知其监听者。
 
 ### userGestureInProgressNotifier
-Notifies its listeners if the value of [userGestureInProgress] changes.
+
+当 [userGestureInProgress] 的值发生变化时，通知其监听者。
 
 ## 实例方法
 
@@ -35,13 +39,13 @@ Notifies its listeners if the value of [userGestureInProgress] changes.
 bool canPop()
 ```
 
-Whether the navigator can be popped.
+该 navigator 是否可以出栈。
 
 {@macro flutter.widgets.navigator.canPop}
 
-See also:
+另请参阅：
 
-- [Route.isFirst], which returns true for routes for which [canPop] returns false.
+- [Route.isFirst]，对于那些 [canPop] 返回 false 的路由，它会返回 true。
 
 ### didStartUserGesture
 
@@ -49,11 +53,11 @@ See also:
 void didStartUserGesture()
 ```
 
-The navigator is being controlled by a user gesture.
+该 navigator 正被用户手势控制。
 
-For example, called when the user beings an iOS back gesture.
+例如，当用户开始一个 iOS 返回手势时会调用此方法。
 
-When the gesture finishes, call [didStopUserGesture].
+手势结束时，调用 [didStopUserGesture]。
 
 ### didStopUserGesture
 
@@ -61,9 +65,9 @@ When the gesture finishes, call [didStopUserGesture].
 void didStopUserGesture()
 ```
 
-A user gesture completed.
+用户手势已完成。
 
-Notifies the navigator that a gesture regarding which the navigator was previously notified with [didStartUserGesture] has completed.
+通知该 navigator：此前通过 [didStartUserGesture] 通知过它的那次手势已经完成。
 
 ### finalizeRoute
 
@@ -71,11 +75,11 @@ Notifies the navigator that a gesture regarding which the navigator was previous
 void finalizeRoute(Route<dynamic> route)
 ```
 
-Complete the lifecycle for a route that has been popped off the navigator.
+为已从 navigator 出栈的路由完成其生命周期。
 
-When the navigator pops a route, the navigator retains a reference to the route in order to call [Route.dispose] if the navigator itself is removed from the tree. When the route is finished with any exit animation, the route should call this function to complete its lifecycle (e.g., to receive a call to [Route.dispose]).
+当 navigator 出栈某个路由时，navigator 会保留对该路由的引用，以便在 navigator 自身从组件树中移除时能够调用 [Route.dispose]。当路由完成任何退出动画后，该路由应该调用此函数来完成自己的生命周期（例如，以便接收对 [Route.dispose] 的调用）。
 
-The given `route` must have already received a call to [Route.didPop]. This function may be called directly from [Route.didPop] if [Route.didPop] will return true.
+给定的 `route` 必须已经接收过一次对 [Route.didPop] 的调用。如果 [Route.didPop] 将要返回 true，此函数可以直接从 [Route.didPop] 内部调用。
 
 ### maybePop
 
@@ -83,14 +87,14 @@ The given `route` must have already received a call to [Route.didPop]. This func
 Future<bool> maybePop([T? result])
 ```
 
-Consults the current route's [Route.popDisposition] method, and acts accordingly, potentially popping the route as a result; returns whether the pop request should be considered handled.
+查询当前路由的 [Route.popDisposition] 方法，并据此采取相应行动，其结果可能会出栈该路由；返回该出栈请求是否应被视为已处理。
 
 {@macro flutter.widgets.navigator.maybePop}
 
-See also:
+另请参阅：
 
-- [Form], which provides a [Form.canPop] boolean that enables the form to prevent any [pop]s initiated by the app's back button.
-- [ModalRoute], which provides a `scopedOnPopCallback` that can be used to define the route's `willPop` method.
+- [Form]，它提供了一个 [Form.canPop] 布尔值，使表单能够阻止由应用返回按钮触发的任何 [pop] 操作。
+- [ModalRoute]，它提供了一个 `scopedOnPopCallback`，可用于定义该路由的 `willPop` 方法。
 
 ### pop
 
@@ -98,29 +102,31 @@ See also:
 void pop([T? result])
 ```
 
-Pop the top-most route off the navigator.
+将最顶层的路由从 navigator 出栈。
 
 {@macro flutter.widgets.navigator.pop}
 
 {@tool snippet}
 
-Typical usage for closing a route is as follows:
+关闭一个路由的典型用法如下：
 
 ```dart
 void _handleClose() {
   navigator.pop();
 }
 ```
+
 {@end-tool}
 {@tool snippet}
 
-A dialog box might be closed with a result:
+对话框可能会带着一个结果被关闭：
 
 ```dart
 void _handleAccept() {
   navigator.pop(true); // dialog returns true
 }
 ```
+
 {@end-tool}
 
 ### popAndPushNamed
@@ -133,7 +139,7 @@ Future<T?> popAndPushNamed(
 })
 ```
 
-Pop the current route off the navigator and push a named route in its place.
+将当前路由从 navigator 出栈，并压入一个具名路由取而代之。
 
 {@macro flutter.widgets.navigator.popAndPushNamed}
 
@@ -143,18 +149,19 @@ Pop the current route off the navigator and push a named route in its place.
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _begin() {
   navigator.popAndPushNamed('/nyc/1776');
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePopAndPushNamed], which pushes a new route that can be restored during state restoration.
+- [restorablePopAndPushNamed]，它压入一个可以在状态恢复期间被恢复的新路由。
 
 ### popUntil
 
@@ -162,19 +169,20 @@ See also:
 void popUntil(RoutePredicate predicate)
 ```
 
-Calls [pop] repeatedly until the predicate returns true.
+反复调用 [pop]，直到该谓词返回 true 为止。
 
 {@macro flutter.widgets.navigator.popUntil}
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _doLogout() {
   navigator.popUntil(ModalRoute.withName('/login'));
 }
 ```
+
 {@end-tool}
 
 ### popUntilWithResult
@@ -183,7 +191,7 @@ void _doLogout() {
 void popUntilWithResult(RoutePredicate predicate, T? result)
 ```
 
-Calls [pop] repeatedly until the predicate returns true, returning the [result] to the last popped route.
+反复调用 [pop]，直到该谓词返回 true 为止，并将 [result] 返回给最后一个被出栈的路由。
 
 {@macro flutter.widgets.navigator.popUntil}
 
@@ -193,7 +201,7 @@ Calls [pop] repeatedly until the predicate returns true, returning the [result] 
 Future<T?> push(Route<T> route)
 ```
 
-Push the given route onto the navigator.
+将给定的路由压入 navigator。
 
 {@macro flutter.widgets.navigator.push}
 
@@ -201,7 +209,7 @@ Push the given route onto the navigator.
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _openPage() {
@@ -212,11 +220,12 @@ void _openPage() {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePush], which pushes a route that can be restored during state restoration.
+- [restorablePush]，它压入一个可以在状态恢复期间被恢复的路由。
 
 ### pushAndRemoveUntil
 
@@ -227,7 +236,7 @@ Future<T?> pushAndRemoveUntil(
 )
 ```
 
-Push the given route onto the navigator, and then remove all the previous routes until the `predicate` returns true.
+将给定的路由压入 navigator，然后移除之前的所有路由，直到 `predicate` 返回 true 为止。
 
 {@macro flutter.widgets.navigator.pushAndRemoveUntil}
 
@@ -235,7 +244,7 @@ Push the given route onto the navigator, and then remove all the previous routes
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _resetAndOpenPage() {
@@ -245,12 +254,12 @@ void _resetAndOpenPage() {
   );
 }
 ```
+
 {@end-tool}
 
+另请参阅：
 
-See also:
-
-- [restorablePushAndRemoveUntil], which pushes a route that can be restored during state restoration.
+- [restorablePushAndRemoveUntil]，它压入一个可以在状态恢复期间被恢复的路由。
 
 ### pushNamed
 
@@ -258,7 +267,7 @@ See also:
 Future<T?> pushNamed(String routeName, {Object? arguments})
 ```
 
-Push a named route onto the navigator.
+将一个具名路由压入 navigator。
 
 {@macro flutter.widgets.navigator.pushNamed}
 
@@ -268,18 +277,19 @@ Push a named route onto the navigator.
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _aaronBurrSir() {
   navigator.pushNamed('/nyc/1776');
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushNamed], which pushes a route that can be restored during state restoration.
+- [restorablePushNamed]，它压入一个可以在状态恢复期间被恢复的路由。
 
 ### pushNamedAndRemoveUntil
 
@@ -291,7 +301,7 @@ Future<T?> pushNamedAndRemoveUntil(
 })
 ```
 
-Push the route with the given name onto the navigator, and then remove all the previous routes until the `predicate` returns true.
+将具有给定名称的路由压入 navigator，然后移除之前的所有路由，直到 `predicate` 返回 true 为止。
 
 {@macro flutter.widgets.navigator.pushNamedAndRemoveUntil}
 
@@ -301,18 +311,19 @@ Push the route with the given name onto the navigator, and then remove all the p
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _handleOpenCalendar() {
   navigator.pushNamedAndRemoveUntil('/calendar', ModalRoute.withName('/'));
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushNamedAndRemoveUntil], which pushes a new route that can be restored during state restoration.
+- [restorablePushNamedAndRemoveUntil]，它压入一个可以在状态恢复期间被恢复的新路由。
 
 ### pushReplacement
 
@@ -320,7 +331,7 @@ See also:
 Future<T?> pushReplacement(Route<T> newRoute, {TO? result})
 ```
 
-Replace the current route of the navigator by pushing the given route and then disposing the previous route once the new route has finished animating in.
+通过压入给定的路由来替换 navigator 的当前路由，并在新路由完成入场动画后销毁之前的路由。
 
 {@macro flutter.widgets.navigator.pushReplacement}
 
@@ -328,7 +339,7 @@ Replace the current route of the navigator by pushing the given route and then d
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _doOpenPage() {
@@ -339,11 +350,12 @@ void _doOpenPage() {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushReplacement], which pushes a replacement route that can be restored during state restoration.
+- [restorablePushReplacement]，它压入一个可以在状态恢复期间被恢复的替换路由。
 
 ### pushReplacementNamed
 
@@ -355,7 +367,7 @@ Future<T?> pushReplacementNamed(
 })
 ```
 
-Replace the current route of the navigator by pushing the route named [routeName] and then disposing the previous route once the new route has finished animating in.
+通过压入名为 [routeName] 的路由来替换 navigator 的当前路由，并在新路由完成入场动画后销毁之前的路由。
 
 {@macro flutter.widgets.navigator.pushReplacementNamed}
 
@@ -365,18 +377,19 @@ Replace the current route of the navigator by pushing the route named [routeName
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _startBike() {
   navigator.pushReplacementNamed('/jouett/1781');
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [restorablePushReplacementNamed], which pushes a replacement route that can be restored during state restoration.
+- [restorablePushReplacementNamed]，它压入一个可以在状态恢复期间被恢复的替换路由。
 
 ### removeRoute
 
@@ -384,7 +397,7 @@ See also:
 void removeRoute(Route<T> route, [T? result])
 ```
 
-Immediately remove `route` from the navigator, and [Route.dispose] it.
+立即将 `route` 从 navigator 中移除，并对其调用 [Route.dispose]。
 
 {@macro flutter.widgets.navigator.removeRoute}
 
@@ -394,7 +407,7 @@ Immediately remove `route` from the navigator, and [Route.dispose] it.
 void removeRouteBelow(Route<T> anchorRoute, [T? result])
 ```
 
-Immediately remove a route from the navigator, and [Route.dispose] it. The route to be removed is the one below the given `anchorRoute`.
+立即从 navigator 中移除一个路由，并对其调用 [Route.dispose]。要移除的路由是给定 `anchorRoute` 下方的那个路由。
 
 {@macro flutter.widgets.navigator.removeRouteBelow}
 
@@ -407,14 +420,14 @@ void replace({
 })
 ```
 
-Replaces a route on the navigator with a new route.
+用一个新路由替换 navigator 上的某个路由。
 
 {@macro flutter.widgets.navigator.replace}
 
-See also:
+另请参阅：
 
-- [replaceRouteBelow], which is the same but identifies the route to be removed by reference to the route above it, rather than directly.
-- [restorableReplace], which adds a replacement route that can be restored during state restoration.
+- [replaceRouteBelow]，作用相同，但通过引用要移除路由上方的那个路由来确定要移除的路由，而不是直接指定。
+- [restorableReplace]，它添加一个可以在状态恢复期间被恢复的替换路由。
 
 ### replaceRouteBelow
 
@@ -425,14 +438,14 @@ void replaceRouteBelow({
 })
 ```
 
-Replaces a route on the navigator with a new route. The route to be replaced is the one below the given `anchorRoute`.
+用一个新路由替换 navigator 上的某个路由。要被替换的路由是给定 `anchorRoute` 下方的那个路由。
 
 {@macro flutter.widgets.navigator.replaceRouteBelow}
 
-See also:
+另请参阅：
 
-- [replace], which is the same but identifies the route to be removed directly.
-- [restorableReplaceRouteBelow], which adds a replacement route that can be restored during state restoration.
+- [replace]，作用相同，但直接指定要移除的路由。
+- [restorableReplaceRouteBelow]，它添加一个可以在状态恢复期间被恢复的替换路由。
 
 ### restorablePopAndPushNamed
 
@@ -444,7 +457,7 @@ String restorablePopAndPushNamed(
 })
 ```
 
-Pop the current route off the navigator and push a named route in its place.
+将当前路由从 navigator 出栈，并压入一个具名路由取而代之。
 
 {@macro flutter.widgets.navigator.restorablePopAndPushNamed}
 
@@ -456,13 +469,14 @@ Pop the current route off the navigator and push a named route in its place.
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _end() {
   navigator.restorablePopAndPushNamed('/nyc/1776');
 }
 ```
+
 {@end-tool}
 
 ### restorablePush
@@ -474,7 +488,7 @@ String restorablePush(
 })
 ```
 
-Push a new route onto the navigator.
+将一个新路由压入 navigator。
 
 {@macro flutter.widgets.navigator.restorablePush}
 
@@ -485,7 +499,7 @@ Push a new route onto the navigator.
 {@macro flutter.widgets.Navigator.restorablePushNamed.returnValue}
 
 {@tool dartpad}
-Typical usage is as follows:
+典型用法如下：
 
 ** See code in examples/api/lib/widgets/navigator/navigator_state.restorable_push.0.dart **
 {@end-tool}
@@ -500,7 +514,7 @@ String restorablePushAndRemoveUntil(
 })
 ```
 
-Push a new route onto the navigator, and then remove all the previous routes until the `predicate` returns true.
+将一个新路由压入 navigator，然后移除之前的所有路由，直到 `predicate` 返回 true 为止。
 
 {@macro flutter.widgets.navigator.restorablePushAndRemoveUntil}
 
@@ -511,7 +525,7 @@ Push a new route onto the navigator, and then remove all the previous routes unt
 {@macro flutter.widgets.Navigator.restorablePushNamed.returnValue}
 
 {@tool dartpad}
-Typical usage is as follows:
+典型用法如下：
 
 ** See code in examples/api/lib/widgets/navigator/navigator_state.restorable_push_and_remove_until.0.dart **
 {@end-tool}
@@ -522,7 +536,7 @@ Typical usage is as follows:
 String restorablePushNamed(String routeName, {Object? arguments})
 ```
 
-Push a named route onto the navigator.
+将一个具名路由压入 navigator。
 
 {@macro flutter.widgets.navigator.restorablePushNamed}
 
@@ -534,13 +548,14 @@ Push a named route onto the navigator.
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _openDetails() {
   navigator.restorablePushNamed('/nyc/1776');
 }
 ```
+
 {@end-tool}
 
 ### restorablePushNamedAndRemoveUntil
@@ -553,7 +568,7 @@ String restorablePushNamedAndRemoveUntil(
 })
 ```
 
-Push the route with the given name onto the navigator, and then remove all the previous routes until the `predicate` returns true.
+将具有给定名称的路由压入 navigator，然后移除之前的所有路由，直到 `predicate` 返回 true 为止。
 
 {@macro flutter.widgets.navigator.restorablePushNamedAndRemoveUntil}
 
@@ -565,13 +580,14 @@ Push the route with the given name onto the navigator, and then remove all the p
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _openCalendar() {
   navigator.restorablePushNamedAndRemoveUntil('/calendar', ModalRoute.withName('/'));
 }
 ```
+
 {@end-tool}
 
 ### restorablePushReplacement
@@ -584,7 +600,7 @@ String restorablePushReplacement(
 })
 ```
 
-Replace the current route of the navigator by pushing a new route and then disposing the previous route once the new route has finished animating in.
+通过压入一个新路由来替换 navigator 的当前路由，并在新路由完成入场动画后销毁之前的路由。
 
 {@macro flutter.widgets.navigator.restorablePushReplacement}
 
@@ -595,7 +611,7 @@ Replace the current route of the navigator by pushing a new route and then dispo
 {@macro flutter.widgets.Navigator.restorablePushNamed.returnValue}
 
 {@tool dartpad}
-Typical usage is as follows:
+典型用法如下：
 
 ** See code in examples/api/lib/widgets/navigator/navigator_state.restorable_push_replacement.0.dart **
 {@end-tool}
@@ -610,7 +626,7 @@ String restorablePushReplacementNamed(
 })
 ```
 
-Replace the current route of the navigator by pushing the route named [routeName] and then disposing the previous route once the new route has finished animating in.
+通过压入名为 [routeName] 的路由来替换 navigator 的当前路由，并在新路由完成入场动画后销毁之前的路由。
 
 {@macro flutter.widgets.navigator.restorablePushReplacementNamed}
 
@@ -622,13 +638,14 @@ Replace the current route of the navigator by pushing the route named [routeName
 
 {@tool snippet}
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 void _startCar() {
   navigator.restorablePushReplacementNamed('/jouett/1781');
 }
 ```
+
 {@end-tool}
 
 ### restorableReplace
@@ -641,7 +658,7 @@ String restorableReplace({
 })
 ```
 
-Replaces a route on the navigator with a new route.
+用一个新路由替换 navigator 上的某个路由。
 
 {@macro flutter.widgets.navigator.restorableReplace}
 
@@ -661,7 +678,7 @@ String restorableReplaceRouteBelow({
 })
 ```
 
-Replaces a route on the navigator with a new route. The route to be replaced is the one below the given `anchorRoute`.
+用一个新路由替换 navigator 上的某个路由。要被替换的路由是给定 `anchorRoute` 下方的那个路由。
 
 {@macro flutter.widgets.navigator.restorableReplaceRouteBelow}
 
@@ -670,4 +687,3 @@ Replaces a route on the navigator with a new route. The route to be replaced is 
 {@macro flutter.widgets.Navigator.restorablePush}
 
 {@macro flutter.widgets.Navigator.restorablePushNamed.returnValue}
-

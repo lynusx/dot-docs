@@ -3,11 +3,11 @@ title: ChildVicinity
 slug: ChildVicinity-class
 ---
 
-The relative position of a child in a [TwoDimensionalViewport] in relation to other children of the viewport.
+[TwoDimensionalViewport] 中一个子级相对于该 viewport 其他子级的相对位置。
 
-While children can be plotted arbitrarily in two dimensional space, the [ChildVicinity] is used to disambiguate their positions, determining how to traverse the children of the space.
+尽管子级可以在二维空间中被任意布置，但 [ChildVicinity] 用于消除它们位置上的歧义，决定该空间中子级的遍历方式。
 
-Combined with the [RenderTwoDimensionalViewport.mainAxis], each child's vicinity determines its paint order among all of the children.
+结合 [RenderTwoDimensionalViewport.mainAxis]，每个子级的 vicinity 决定了它在所有子级中的绘制顺序。
 
 ## 构造函数
 
@@ -17,22 +17,24 @@ Combined with the [RenderTwoDimensionalViewport.mainAxis], each child's vicinity
 const ChildVicinity({required int xIndex, required int yIndex})
 ```
 
-Creates a reference to a child in a two dimensional plane, with the [xIndex] and [yIndex] being relative to other children in the viewport.
+创建一个指向二维平面中某个子级的引用，其中 [xIndex] 和 [yIndex] 是相对于 viewport 中其他子级而言的。
 
 ## 静态属性
 
 ### invalid
-Represents an unassigned child position. The given child may be in the process of moving from one position to another.
+
+表示一个未分配的子级位置。给定的子级可能正处于从一个位置移动到另一个位置的过程中。
 
 ## 实例属性
 
 ### xIndex
-The index of the child in the horizontal axis, relative to neighboring children.
 
-While children's offset and positioning may not be strictly defined in terms of rows and columns, like a table, [ChildVicinity.xIndex] and [ChildVicinity.yIndex] represents order of traversal in row or column major format.
+子级在水平轴上相对于相邻子级的索引。
+
+尽管子级的偏移量和位置未必像表格那样严格按行和列定义，但 [ChildVicinity.xIndex] 和 [ChildVicinity.yIndex] 表示按行主序或列主序遍历的顺序。
 
 ### yIndex
-The index of the child in the vertical axis, relative to neighboring children.
 
-While children's offset and positioning may not be strictly defined in terms of rows and columns, like a table, [ChildVicinity.xIndex] and [ChildVicinity.yIndex] represents order of traversal in row or column major format.
+子级在垂直轴上相对于相邻子级的索引。
 
+尽管子级的偏移量和位置未必像表格那样严格按行和列定义，但 [ChildVicinity.xIndex] 和 [ChildVicinity.yIndex] 表示按行主序或列主序遍历的顺序。

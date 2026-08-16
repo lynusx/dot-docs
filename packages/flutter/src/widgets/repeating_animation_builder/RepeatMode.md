@@ -3,13 +3,14 @@ title: RepeatMode
 slug: RepeatMode-enum
 ---
 
-Configures how [RepeatingAnimationBuilder] loops its animation.
+配置 [RepeatingAnimationBuilder] 循环播放动画的方式。
 
 ## 枚举值
 
 ### restart
-Each iteration starts over from the beginning once 1.0 is reached.
+
+每次到达 1.0 后，都从头重新开始。
 
 ### reverse
-Each iteration runs forward, then reverses back to the beginning.
 
+每次都先向前播放，再反向播放回到起点。

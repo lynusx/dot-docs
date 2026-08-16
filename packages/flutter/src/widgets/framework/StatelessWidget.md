@@ -3,42 +3,42 @@ title: StatelessWidget
 slug: StatelessWidget-class
 ---
 
-A widget that does not require mutable state.
+不需要可变状态的组件。
 
-A stateless widget is a widget that describes part of the user interface by building a constellation of other widgets that describe the user interface more concretely. The building process continues recursively until the description of the user interface is fully concrete (e.g., consists entirely of [RenderObjectWidget]s, which describe concrete [RenderObject]s).
+无状态组件（StatelessWidget）通过构建一系列其他组件，来更具体地描述用户界面的一部分。这个构建过程会递归进行，直到用户界面的描述完全具体化（例如，完全由描述具体 [RenderObject] 的 [RenderObjectWidget] 组成）。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=wE7khGHVkYY}
 
-Stateless widget are useful when the part of the user interface you are describing does not depend on anything other than the configuration information in the object itself and the [BuildContext] in which the widget is inflated. For compositions that can change dynamically, e.g. due to having an internal clock-driven state, or depending on some system state, consider using [StatefulWidget].
+当你所描述的用户界面部分不依赖除对象自身配置信息和组件被膨胀（inflate）时所在的 [BuildContext] 之外的任何东西时，无状态组件就很有用。对于可以动态变化的组合，例如内部有一个由时钟驱动的状态，或者依赖于某些系统状态，可以考虑使用 [StatefulWidget]。
 
-## Performance considerations
+## 性能注意事项
 
-The [build] method of a stateless widget is typically only called in three situations: the first time the widget is inserted in the tree, when the widget's parent changes its configuration (see [Element.rebuild]), and when an [InheritedWidget] it depends on changes.
+无状态组件的 [build] 方法通常只在三种情况下被调用：组件首次插入树中时、组件父级更改其配置时（参见 [Element.rebuild]），以及它所依赖的 [InheritedWidget] 发生变化时。
 
-If a widget's parent will regularly change the widget's configuration, or if it depends on inherited widgets that frequently change, then it is important to optimize the performance of the [build] method to maintain a fluid rendering performance.
+如果一个组件的父级会经常改变该组件的配置，或者该组件依赖的继承组件频繁变化，那么优化 [build] 方法的性能对保持流畅的渲染性能就很重要。
 
-There are several techniques one can use to minimize the impact of rebuilding a stateless widget:
+有几种技巧可以用来减小无状态组件重建的影响：
 
-- Minimize the number of nodes transitively created by the build method and any widgets it creates. For example, instead of an elaborate arrangement of [Row]s, [Column]s, [Padding]s, and [SizedBox]es to position a single child in a particularly fancy manner, consider using just an [Align] or a [CustomSingleChildLayout]. Instead of an intricate layering of multiple [Container]s and with [Decoration]s to draw just the right graphical effect, consider a single [CustomPaint] widget.
+- 尽量减少 build 方法及其创建的组件间接创建的节点数量。例如，与其用一大堆精心排布的 [Row]、[Column]、[Padding] 和 [SizedBox] 来以某种精巧的方式定位单个子组件，不如直接使用一个 [Align] 或 [CustomSingleChildLayout]。与其用多层 [Container] 加 [Decoration] 精细叠加来绘制恰到好处的图形效果，不如使用单个 [CustomPaint] 组件。
 
-- Use `const` widgets where possible, and provide a `const` constructor for the widget so that users of the widget can also do so.
+- 尽可能使用 `const` 组件，并为该组件提供 `const` 构造函数，以便该组件的使用者也能这样做。
 
-- Consider refactoring the stateless widget into a stateful widget so that it can use some of the techniques described at [StatefulWidget], such as caching common parts of subtrees and using [GlobalKey]s when changing the tree structure.
+- 考虑将无状态组件重构为有状态组件，以便使用 [StatefulWidget] 中描述的一些技巧，例如缓存子树的公共部分，以及在改变树结构时使用 [GlobalKey]。
 
-- If the widget is likely to get rebuilt frequently due to the use of [InheritedWidget]s, consider refactoring the stateless widget into multiple widgets, with the parts of the tree that change being pushed to the leaves. For example instead of building a tree with four widgets, the inner-most widget depending on the [Theme], consider factoring out the part of the build function that builds the inner-most widget into its own widget, so that only the inner-most widget needs to be rebuilt when the theme changes.
-{@template flutter.flutter.widgets.framework.prefer_const_over_helper}
-- When trying to create a reusable piece of UI, prefer using a widget rather than a helper method. For example, if there was a function used to build a widget, a [State.setState] call would require Flutter to entirely rebuild the returned wrapping widget. If a [Widget] was used instead, Flutter would be able to efficiently re-render only those parts that really need to be updated. Even better, if the created widget is `const`, Flutter would short-circuit most of the rebuild work.
-{@endtemplate}
+- 如果由于使用了 [InheritedWidget] 而导致该组件很可能被频繁重建，可以考虑将无状态组件重构为多个组件，并把树中会变化的部分下推到叶子节点。例如，与其构建一个由四个组件组成、最内层组件依赖于 [Theme] 的树，不如把构建最内层组件的那部分 build 函数提取成它自己的组件，这样主题变化时只需要重建最内层组件。
+  {@template flutter.flutter.widgets.framework.prefer_const_over_helper}
+- 在尝试创建一段可复用的 UI 时，优先使用组件而不是辅助方法。例如，如果曾经用一个函数来构建组件，那么调用 [State.setState] 就会要求 Flutter 完全重建所返回的外层组件。如果改用 [Widget]，Flutter 就能高效地只重新渲染那些真正需要更新的部分。更进一步，如果创建的组件是 `const` 的，Flutter 就能省去大部分重建工作。
+  {@endtemplate}
 
-This video gives more explanations on why `const` constructors are important and why a [Widget] is better than a helper method.
+这段视频进一步解释了为什么 `const` 构造函数很重要，以及为什么使用 [Widget] 比使用辅助方法更好。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=IOyq-eTRhvo}
 
 {@tool snippet}
 
-The following is a skeleton of a stateless widget subclass called `GreenFrog`.
+下面是一个名为 `GreenFrog` 的无状态组件子类的骨架。
 
-Normally, widgets have more constructor arguments, each of which corresponds to a `final` property.
+通常，组件会有更多构造函数参数，每个参数对应一个 `final` 属性。
 
 ```dart
 class GreenFrog extends StatelessWidget {
@@ -50,11 +50,12 @@ class GreenFrog extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool}
 
 {@tool snippet}
 
-This next example shows the more generic widget `Frog` which can be given a color and a child:
+下一个例子展示了更通用的组件 `Frog`，它可以被赋予一个颜色和一个 child：
 
 ```dart
 class Frog extends StatelessWidget {
@@ -73,14 +74,15 @@ class Frog extends StatelessWidget {
   }
 }
 ```
+
 {@end-tool}
 
-By convention, widget constructors only use named arguments. Also by convention, the first argument is [key], and the last argument is `child`, `children`, or the equivalent.
+按照惯例，组件的构造函数只使用命名参数。同样按照惯例，第一个参数是 [key]，最后一个参数是 `child`、`children` 或类似的参数。
 
-See also:
+另请参阅：
 
-- [StatefulWidget] and [State], for widgets that can build differently several times over their lifetime.
-- [InheritedWidget], for widgets that introduce ambient state that can be read by descendant widgets.
+- [StatefulWidget] 与 [State]：用于在生命周期中可以多次以不同方式构建的组件。
+- [InheritedWidget]：用于引入子孙组件可读取的环境状态的组件。
 
 ## 构造函数
 
@@ -90,7 +92,7 @@ See also:
 const StatelessWidget({Key? key})
 ```
 
-Initializes [key] for subclasses.
+为子类初始化 [key]。
 
 ## 实例方法
 
@@ -100,26 +102,26 @@ Initializes [key] for subclasses.
 Widget build(BuildContext context)
 ```
 
-Describes the part of the user interface represented by this widget.
+描述此组件所代表的用户界面部分。
 
-The framework calls this method when this widget is inserted into the tree in a given [BuildContext] and when the dependencies of this widget change (e.g., an [InheritedWidget] referenced by this widget changes). This method can potentially be called in every frame and should not have any side effects beyond building a widget.
+框架会在这个组件以给定 [BuildContext] 插入树中时，以及此组件的依赖发生变化时（例如此组件所引用的某个 [InheritedWidget] 发生变化），调用这个方法。这个方法可能在每一帧都被调用，因此除了构建组件之外不应该有任何副作用。
 
-The framework replaces the subtree below this widget with the widget returned by this method, either by updating the existing subtree or by removing the subtree and inflating a new subtree, depending on whether the widget returned by this method can update the root of the existing subtree, as determined by calling [Widget.canUpdate].
+框架会用这个方法返回的组件替换此组件下方的子树，具体是通过更新现有子树、还是移除子树并膨胀一棵新子树，取决于此方法返回的组件是否可以更新现有子树的根节点，这一点由调用 [Widget.canUpdate] 决定。
 
-Typically implementations return a newly created constellation of widgets that are configured with information from this widget's constructor and from the given [BuildContext].
+通常，实现会返回一系列新创建的组件，这些组件根据此组件构造函数的信息以及给定的 [BuildContext] 进行配置。
 
-The given [BuildContext] contains information about the location in the tree at which this widget is being built. For example, the context provides the set of inherited widgets for this location in the tree. A given widget might be built with multiple different [BuildContext] arguments over time if the widget is moved around the tree or if the widget is inserted into the tree in multiple places at once.
+给定的 [BuildContext] 包含了关于此组件在树中构建位置的信息。例如，该上下文提供了树中此位置可用的继承组件集合。如果一个组件在树中被移动，或者同时被插入到树中的多个位置，那么随着时间推移，同一个组件可能会以多个不同的 [BuildContext] 参数被构建。
 
-The implementation of this method must only depend on:
+这个方法的实现必须只依赖于：
 
-- the fields of the widget, which themselves must not change over time, and
-- any ambient state obtained from the `context` using [BuildContext.dependOnInheritedWidgetOfExactType].
+- 该组件的字段，这些字段本身不能随时间变化；以及
+- 通过 [BuildContext.dependOnInheritedWidgetOfExactType] 从 `context` 获取的任何环境状态。
 
-If a widget's [build] method is to depend on anything else, use a [StatefulWidget] instead.
+如果一个组件的 [build] 方法需要依赖其他任何东西，应该改用 [StatefulWidget]。
 
-See also:
+另请参阅：
 
-- [StatelessWidget], which contains the discussion on performance considerations.
+- [StatelessWidget]：其中包含关于性能注意事项的讨论。
 
 ### createElement
 
@@ -127,8 +129,7 @@ See also:
 StatelessElement createElement()
 ```
 
-override
-Creates a [StatelessElement] to manage this widget's location in the tree.
+重写
+创建一个 [StatelessElement]，用于管理此组件在树中的位置。
 
-It is uncommon for subclasses to override this method.
-
+子类很少需要重写这个方法。

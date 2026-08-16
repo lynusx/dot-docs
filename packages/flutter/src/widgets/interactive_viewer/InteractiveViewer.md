@@ -3,21 +3,22 @@ title: InteractiveViewer
 slug: InteractiveViewer-class
 ---
 
-A widget that enables pan and zoom interactions with its child.
+一个使其 child 能够进行平移和缩放交互的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=zrn7V3bMJvg}
 
-The user can transform the child by dragging to pan or pinching to zoom.
+用户可以通过拖拽来平移、通过双指捏合来缩放子组件，从而对其进行变换。
 
-By default, InteractiveViewer clips its child using [Clip.hardEdge]. To prevent this behavior, consider setting [clipBehavior] to [Clip.none]. When [clipBehavior] is [Clip.none], InteractiveViewer may draw outside of its original area of the screen, such as when a child is zoomed in and increases in size. However, it will not receive gestures outside of its original area. To prevent dead areas where InteractiveViewer does not receive gestures, don't set [clipBehavior] or be sure that the InteractiveViewer widget is the size of the area that should be interactive.
+默认情况下，InteractiveViewer 会使用 [Clip.hardEdge] 裁剪其子组件。要阻止这种行为，可以考虑将 [clipBehavior] 设为 [Clip.none]。当 [clipBehavior] 为 [Clip.none] 时，InteractiveViewer 可能会在屏幕原本区域之外绘制内容——例如当子组件被放大而尺寸增大时。但是，它不会在其原本区域之外接收手势。为避免出现 InteractiveViewer 无法接收手势的死区，请不要设置 [clipBehavior]，或确保 InteractiveViewer 组件的尺寸就是应当可交互的区域尺寸。
 
-See also:
-- The [Flutter Gallery's transformations demo](https://github.com/flutter/gallery/blob/main/lib/demos/reference/transformations_demo.dart), which includes the use of InteractiveViewer.
-- The [flutter-go demo](https://github.com/justinmc/flutter-go), which includes robust positioning of an InteractiveViewer child that works for all screen sizes and child sizes.
-- The [Lazy Flutter Performance Session](https://www.youtube.com/watch?v=qax_nOpgz7E), which includes the use of an InteractiveViewer to performantly view subsets of a large set of widgets using the builder constructor.
+另请参阅：
+
+- [Flutter Gallery 的变换演示](https://github.com/flutter/gallery/blob/main/lib/demos/reference/transformations_demo.dart)，其中包含 InteractiveViewer 的使用示例。
+- [flutter-go 演示](https://github.com/justinmc/flutter-go)，其中包含针对所有屏幕尺寸和子组件尺寸都适用的 InteractiveViewer 子组件健壮定位方案。
+- [Lazy Flutter 性能专场](https://www.youtube.com/watch?v=qax_nOpgz7E)，其中展示了如何使用 InteractiveViewer 配合 builder 构造函数，高性能地查看大量组件中的一个子集。
 
 {@tool dartpad}
-This example shows a simple Container that can be panned and zoomed.
+此示例展示了一个可以被平移和缩放的简单 Container。
 
 ** See code in examples/api/lib/widgets/interactive_viewer/interactive_viewer.0.dart **
 {@end-tool}
@@ -49,7 +50,7 @@ InteractiveViewer({
 })
 ```
 
-Create an InteractiveViewer.
+创建一个 InteractiveViewer。
 
 ### builder
 
@@ -75,11 +76,11 @@ InteractiveViewer.builder({
 })
 ```
 
-Creates an InteractiveViewer for a child that is created on demand.
+为一个按需创建的子组件创建一个 InteractiveViewer。
 
-Can be used to render a child that changes in response to the current transformation.
+可用于渲染一个会随当前变换而变化的子组件。
 
-See the [builder] attribute docs for an example of using it to optimize a large child.
+有关如何使用它来优化大型子组件的示例，请参阅 [builder] 属性的文档。
 
 ## 静态方法
 
@@ -89,7 +90,7 @@ See the [builder] attribute docs for an example of using it to optimize a large 
 Quad getAxisAlignedBoundingBox(Quad quad)
 ```
 
-Given a quad, return its axis aligned bounding box.
+给定一个四边形，返回其轴对齐包围盒。
 
 ### getNearestPointInside
 
@@ -97,7 +98,7 @@ Given a quad, return its axis aligned bounding box.
 Vector3 getNearestPointInside(Vector3 point, Quad quad)
 ```
 
-Get the point inside (inclusively) the given Quad that is nearest to the given Vector3.
+获取给定 Quad 内部（含边界）距离给定 Vector3 最近的点。
 
 ### getNearestPointOnLine
 
@@ -105,7 +106,7 @@ Get the point inside (inclusively) the given Quad that is nearest to the given V
 Vector3 getNearestPointOnLine(Vector3 point, Vector3 l1, Vector3 l2)
 ```
 
-Returns the closest point to the given point on the given line segment.
+返回给定线段上距离给定点最近的点。
 
 ### pointIsInside
 
@@ -113,189 +114,206 @@ Returns the closest point to the given point on the given line segment.
 bool pointIsInside(Vector3 point, Quad quad)
 ```
 
-Returns true iff the point is inside the rectangle given by the Quad, inclusively. Algorithm from https://math.stackexchange.com/a/190373.
+当且仅当该点位于 Quad 所给出的矩形内部（含边界）时，返回 true。算法来自 https://math.stackexchange.com/a/190373。
 
 ## 实例属性
 
 ### alignment
-The alignment of the child's origin, relative to the size of the box.
+
+子组件原点相对于该盒子尺寸的对齐方式。
 
 ### boundaryMargin
-A margin for the visible boundaries of the child.
 
-Any transformation that results in the viewport being able to view outside of the boundaries will be stopped at the boundary. The boundaries do not rotate with the rest of the scene, so they are always aligned with the viewport.
+子组件可见边界的边距。
 
-To produce no boundaries at all, pass infinite [EdgeInsets], such as `EdgeInsets.all(double.infinity)`.
+任何会导致视口能够看到边界之外内容的变换，都会在边界处被阻止。这些边界不会随场景的其余部分一起旋转，因此它们始终与视口对齐。
 
-No edge can be NaN.
+要完全不产生边界，可传入无限大的 [EdgeInsets]，例如 `EdgeInsets.all(double.infinity)`。
 
-Defaults to [EdgeInsets.zero], which results in boundaries that are the exact same size and position as the [child].
+任何一条边都不能为 NaN。
+
+默认值为 [EdgeInsets.zero]，此时边界与 [child] 的尺寸和位置完全一致。
 
 ### builder
-Builds the child of this widget.
 
-Passed with the [InteractiveViewer.builder] constructor. Otherwise, the [child] parameter must be passed directly, and this is null.
+构建该组件的子组件。
+
+与 [InteractiveViewer.builder] 构造函数配合传入。否则，必须直接传入 [child] 参数，此时该属性为 null。
 
 {@tool dartpad}
-This example shows how to use builder to create a [Table] whose cell contents are only built when they are visible. Built and remove cells are logged in the console for illustration.
+此示例展示了如何使用 builder 来创建一个 [Table]，其单元格内容仅在可见时才会被构建。为便于说明，单元格的构建和移除都会记录到控制台中。
 
 ** See code in examples/api/lib/widgets/interactive_viewer/interactive_viewer.builder.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ListView.builder], which follows a similar pattern.
+- [ListView.builder]，采用了类似的模式。
 
 ### child
-The child [Widget] that is transformed by InteractiveViewer.
 
-If the [InteractiveViewer.builder] constructor is used, then this will be null, otherwise it is required.
+由 InteractiveViewer 进行变换的子 [Widget]。
+
+如果使用了 [InteractiveViewer.builder] 构造函数，则此属性为 null，否则为必需项。
 
 ### clipBehavior
-If set to [Clip.none], the child may extend beyond the size of the InteractiveViewer, but it will not receive gestures in these areas. Be sure that the InteractiveViewer is the desired size when using [Clip.none].
 
-Defaults to [Clip.hardEdge].
+如果设为 [Clip.none]，子组件可能会延伸超出 InteractiveViewer 的尺寸，但在这些区域中它不会接收手势。使用 [Clip.none] 时，请确保 InteractiveViewer 的尺寸符合预期。
+
+默认值为 [Clip.hardEdge]。
 
 ### constrained
-Whether the normal size constraints at this point in the widget tree are applied to the child.
 
-If set to false, then the child will be given infinite constraints. This is often useful when a child should be bigger than the InteractiveViewer.
+部件树中此位置的常规尺寸约束是否应用于子组件。
 
-For example, for a child which is bigger than the viewport but can be panned to reveal parts that were initially offscreen, [constrained] must be set to false to allow it to size itself properly. If [constrained] is true and the child can only size itself to the viewport, then areas initially outside of the viewport will not be able to receive user interaction events. If experiencing regions of the child that are not receptive to user gestures, make sure [constrained] is false and the child is sized properly.
+如果设为 false，子组件将获得无限约束。当子组件需要比 InteractiveViewer 更大时，这通常很有用。
 
-Defaults to true.
+例如，对于一个比视口更大、但可以通过平移来显示最初处于屏幕之外部分的子组件，必须将 [constrained] 设为 false，才能让它正确地确定自身尺寸。如果 [constrained] 为 true，而子组件只能将自身尺寸限制在视口范围内，那么最初位于视口之外的区域将无法接收用户交互事件。如果发现子组件的某些区域无法响应用户手势，请确保 [constrained] 为 false，并且子组件的尺寸设置正确。
+
+默认值为 true。
 
 {@tool dartpad}
-This example shows how to create a pannable table. Because the table is larger than the entire screen, setting [constrained] to false is necessary to allow it to be drawn to its full size. The parts of the table that exceed the screen size can then be panned into view.
+此示例展示了如何创建一个可平移的表格。由于该表格比整个屏幕还大，因此必须将 [constrained] 设为 false，才能使其按完整尺寸绘制。表格中超出屏幕尺寸的部分随后可以通过平移显示出来。
 
 ** See code in examples/api/lib/widgets/interactive_viewer/interactive_viewer.constrained.0.dart **
 {@end-tool}
 
 ### interactionEndFrictionCoefficient
-Changes the deceleration behavior after a gesture.
 
-Defaults to 0.0000135.
+改变手势结束后的减速行为。
 
-Must be a finite number greater than zero.
+默认值为 0.0000135。
+
+必须是大于零的有限数。
 
 ### maxScale
-The maximum allowed scale.
 
-The scale will be clamped between this and [minScale] inclusively.
+允许的最大缩放比例。
 
-Defaults to 2.5.
+缩放比例会被限制在该值与 [minScale] 之间（含边界值）。
 
-Must be greater than zero and greater than [minScale].
+默认值为 2.5。
+
+必须大于零且大于 [minScale]。
 
 ### minScale
-The minimum allowed scale.
 
-The scale will be clamped between this and [maxScale] inclusively.
+允许的最小缩放比例。
 
-Scale is also affected by [boundaryMargin]. If the scale would result in viewing beyond the boundary, then it will not be allowed. By default, boundaryMargin is EdgeInsets.zero, so scaling below 1.0 will not be allowed in most cases without first increasing the boundaryMargin.
+缩放比例会被限制在该值与 [maxScale] 之间（含边界值）。
 
-Defaults to 0.8.
+缩放比例还会受到 [boundaryMargin] 的影响。如果某个缩放比例会导致查看范围超出边界，则该比例将不被允许。默认情况下，boundaryMargin 为 EdgeInsets.zero，因此在大多数情况下，若不先增大 boundaryMargin，将无法缩放到低于 1.0 的比例。
 
-Must be a finite number greater than zero and less than [maxScale].
+默认值为 0.8。
+
+必须是大于零且小于 [maxScale] 的有限数。
 
 ### onInteractionEnd
-Called when the user ends a pan or scale gesture on the widget.
 
-At the time this is called, the [TransformationController] will have already been updated to reflect the change caused by the interaction, though a pan may cause an inertia animation after this is called as well.
+当用户在该组件上结束一次平移或缩放手势时调用。
+
+调用此方法时，[TransformationController] 已经完成更新，以反映此次交互所导致的变化；不过，平移操作在此方法被调用之后仍可能引发惯性动画。
 
 {@template flutter.widgets.InteractiveViewer.onInteractionEnd}
-Will be called even if the interaction is disabled with [panEnabled] or [scaleEnabled] for both touch gestures and mouse interactions.
+即使通过 [panEnabled] 或 [scaleEnabled] 禁用了交互，该回调仍会针对触摸手势和鼠标交互被调用。
 
-A [GestureDetector] wrapping the InteractiveViewer will not respond to [GestureDetector.onScaleStart], [GestureDetector.onScaleUpdate], and [GestureDetector.onScaleEnd]. Use [onInteractionStart], [onInteractionUpdate], and [onInteractionEnd] to respond to those gestures.
+包裹 InteractiveViewer 的 [GestureDetector] 不会响应 [GestureDetector.onScaleStart]、[GestureDetector.onScaleUpdate] 和 [GestureDetector.onScaleEnd]。请使用 [onInteractionStart]、[onInteractionUpdate] 和 [onInteractionEnd] 来响应这些手势。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [onInteractionStart], which handles the start of the same interaction.
-- [onInteractionUpdate], which handles an update to the same interaction.
+- [onInteractionStart]，处理同一交互的开始。
+- [onInteractionUpdate]，处理同一交互的更新。
 
 ### onInteractionStart
-Called when the user begins a pan or scale gesture on the widget.
 
-At the time this is called, the [TransformationController] will not have changed due to this interaction.
+当用户在该组件上开始一次平移或缩放手势时调用。
+
+调用此方法时，[TransformationController] 尚未因此次交互而发生变化。
 
 {@macro flutter.widgets.InteractiveViewer.onInteractionEnd}
 
-The coordinates provided in the details' `focalPoint` and `localFocalPoint` are normal Flutter event coordinates, not InteractiveViewer scene coordinates. See [TransformationController.toScene] for how to convert these coordinates to scene coordinates relative to the child.
+details 中提供的 `focalPoint` 和 `localFocalPoint` 坐标是普通的 Flutter 事件坐标，而非 InteractiveViewer 场景坐标。有关如何将这些坐标转换为相对于子组件的场景坐标，请参阅 [TransformationController.toScene]。
 
-See also:
+另请参阅：
 
-- [onInteractionUpdate], which handles an update to the same interaction.
-- [onInteractionEnd], which handles the end of the same interaction.
+- [onInteractionUpdate]，处理同一交互的更新。
+- [onInteractionEnd]，处理同一交互的结束。
 
 ### onInteractionUpdate
-Called when the user updates a pan or scale gesture on the widget.
 
-At the time this is called, the [TransformationController] will have already been updated to reflect the change caused by the interaction, if the interaction caused the matrix to change.
+当用户在该组件上更新一次平移或缩放手势时调用。
+
+如果此次交互导致了矩阵发生变化，那么调用此方法时，[TransformationController] 已经完成更新，以反映此次交互所导致的变化。
 
 {@macro flutter.widgets.InteractiveViewer.onInteractionEnd}
 
-The coordinates provided in the details' `focalPoint` and `localFocalPoint` are normal Flutter event coordinates, not InteractiveViewer scene coordinates. See [TransformationController.toScene] for how to convert these coordinates to scene coordinates relative to the child.
+details 中提供的 `focalPoint` 和 `localFocalPoint` 坐标是普通的 Flutter 事件坐标，而非 InteractiveViewer 场景坐标。有关如何将这些坐标转换为相对于子组件的场景坐标，请参阅 [TransformationController.toScene]。
 
-See also:
+另请参阅：
 
-- [onInteractionStart], which handles the start of the same interaction.
-- [onInteractionEnd], which handles the end of the same interaction.
+- [onInteractionStart]，处理同一交互的开始。
+- [onInteractionEnd]，处理同一交互的结束。
 
 ### panAxis
-When set to [PanAxis.aligned], panning is only allowed in the horizontal axis or the vertical axis, diagonal panning is not allowed.
 
-When set to [PanAxis.vertical] or [PanAxis.horizontal] panning is only allowed in the specified axis. For example, if set to [PanAxis.vertical], panning will only be allowed in the vertical axis. And if set to [PanAxis.horizontal], panning will only be allowed in the horizontal axis.
+当设为 [PanAxis.aligned] 时，仅允许沿水平轴或垂直轴进行平移，不允许对角线方向的平移。
 
-When set to [PanAxis.free] panning is allowed in all directions.
+当设为 [PanAxis.vertical] 或 [PanAxis.horizontal] 时，仅允许在指定轴上进行平移。例如，若设为 [PanAxis.vertical]，则只允许在垂直轴上平移；若设为 [PanAxis.horizontal]，则只允许在水平轴上平移。
 
-Defaults to [PanAxis.free].
+当设为 [PanAxis.free] 时，允许朝任意方向平移。
+
+默认值为 [PanAxis.free]。
 
 ### panEnabled
-If false, the user will be prevented from panning.
 
-Defaults to true.
+如果为 false，用户将无法进行平移操作。
 
-See also:
+默认值为 true。
 
-- [scaleEnabled], which is similar but for scale.
+另请参阅：
+
+- [scaleEnabled]，与之类似，但用于缩放。
 
 ### scaleEnabled
-If false, the user will be prevented from scaling.
 
-Defaults to true.
+如果为 false，用户将无法进行缩放操作。
 
-See also:
+默认值为 true。
 
-- [panEnabled], which is similar but for panning.
+另请参阅：
+
+- [panEnabled]，与之类似，但用于平移。
 
 ### scaleFactor
-Determines the amount of scale to be performed per pointer scroll.
 
-Defaults to [kDefaultMouseScrollToScaleFactor].
+决定每次指针滚动所执行的缩放量。
 
-Increasing this value above the default causes scaling to feel slower, while decreasing it causes scaling to feel faster.
+默认值为 [kDefaultMouseScrollToScaleFactor]。
 
-The amount of scale is calculated as the exponential function of the [PointerScrollEvent.scrollDelta] to [scaleFactor] ratio. In the Flutter engine, the mousewheel [PointerScrollEvent.scrollDelta] is hardcoded to 20 per scroll, while a trackpad scroll can be any amount.
+将此值调高于默认值会使缩放感觉变慢，调低则会使缩放感觉变快。
 
-Affects only pointer device scrolling, not pinch to zoom.
+缩放量是根据 [PointerScrollEvent.scrollDelta] 与 [scaleFactor] 之比的指数函数计算得出的。在 Flutter 引擎中，鼠标滚轮的 [PointerScrollEvent.scrollDelta] 被硬编码为每次滚动 20，而触控板滚动的数值则可以是任意大小。
+
+此属性仅影响指针设备的滚动操作，不影响双指捏合缩放。
 
 ### trackpadScrollCausesScale
+
 {@macro flutter.gestures.scale.trackpadScrollCausesScale}
 
 ### transformationController
-A [TransformationController] for the transformation performed on the child.
 
-Whenever the child is transformed, the [Matrix4] value is updated and all listeners are notified. If the value is set, InteractiveViewer will update to respect the new value.
+用于控制对子组件所执行变换的 [TransformationController]。
+
+每当子组件被变换时，[Matrix4] 值都会更新，并通知所有监听者。如果设置了该值，InteractiveViewer 会随之更新以遵循新的值。
 
 {@tool dartpad}
-This example shows how transformationController can be used to animate the transformation back to its starting position.
+此示例展示了如何使用 transformationController，将变换以动画方式还原到其初始位置。
 
 ** See code in examples/api/lib/widgets/interactive_viewer/interactive_viewer.transformation_controller.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ValueNotifier], the parent class of TransformationController.
-- [TextEditingController] for an example of another similar pattern.
-
+- [ValueNotifier]，TransformationController 的父类。
+- [TextEditingController]，另一个类似模式的示例。

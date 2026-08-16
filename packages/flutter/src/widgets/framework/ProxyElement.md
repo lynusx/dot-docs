@@ -3,7 +3,7 @@ title: ProxyElement
 slug: ProxyElement-class
 ---
 
-An [Element] that uses a [ProxyWidget] as its configuration.
+以 [ProxyWidget] 作为其配置的 [Element]。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ An [Element] that uses a [ProxyWidget] as its configuration.
 ProxyElement(Widget widget)
 ```
 
-Initializes fields for subclasses.
+为子类初始化字段。
 
 ## 实例方法
 
@@ -23,9 +23,9 @@ Initializes fields for subclasses.
 void notifyClients(covariant ProxyWidget oldWidget)
 ```
 
-Notify other objects that the widget associated with this element has changed.
+通知其他对象，与此元素关联的组件已发生变化。
 
-Called during [update] (via [updated]) after changing the widget associated with this element but before rebuilding this element.
+在 [update] 期间（通过 [updated]）调用，此时与该元素关联的组件已经变更，但该元素尚未重建。
 
 ### updated
 
@@ -33,7 +33,6 @@ Called during [update] (via [updated]) after changing the widget associated with
 void updated(covariant ProxyWidget oldWidget)
 ```
 
-Called during build when the [widget] has changed.
+在 [widget] 发生变化时，于构建期间调用。
 
-By default, calls [notifyClients]. Subclasses may override this method to avoid calling [notifyClients] unnecessarily (e.g. if the old and new widgets are equivalent).
-
+默认情况下会调用 [notifyClients]。子类可以重写此方法，以避免不必要地调用 [notifyClients]（例如，当新旧组件等价时）。

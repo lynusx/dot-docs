@@ -3,28 +3,28 @@ title: RepaintBoundary
 slug: RepaintBoundary-class
 ---
 
-A widget that creates a separate display list for its child.
+一个为其子组件创建独立显示列表（display list）的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=cVAGLDuc2xE}
 
-This widget creates a separate display list for its child, which can improve performance if the subtree repaints at different times than the surrounding parts of the tree.
+该组件为其子组件创建一个独立的显示列表，如果子树的重绘时机与树中其余部分不同，这可以提升性能。
 
-This is useful since [RenderObject.paint] may be triggered even if its associated [Widget] instances did not change or rebuild. A [RenderObject] will repaint whenever any [RenderObject] that shares the same [Layer] is marked as being dirty and needing paint (see [RenderObject.markNeedsPaint]), such as when an ancestor scrolls or when an ancestor or descendant animates.
+这很有用，因为即使关联的 [Widget] 实例没有发生变化或重建，[RenderObject.paint] 也可能被触发。只要有任何共享同一 [Layer] 的 [RenderObject] 被标记为脏（dirty）且需要绘制（参见 [RenderObject.markNeedsPaint]），[RenderObject] 就会重绘，比如祖先滚动、或祖先/后代产生动画时。
 
-Containing [RenderObject.paint] to parts of the render subtree that are actually visually changing using [RepaintBoundary] explicitly or implicitly is therefore critical to minimizing redundant work and improving the app's performance.
+因此，通过显式或隐式使用 [RepaintBoundary]，将 [RenderObject.paint] 限制在渲染子树中实际发生视觉变化的部分，对于最小化冗余工作、提升应用性能至关重要。
 
-When a [RenderObject] is flagged as needing to paint via [RenderObject.markNeedsPaint], the nearest ancestor [RenderObject] with [RenderObject.isRepaintBoundary], up to possibly the root of the application, is requested to repaint. That nearest ancestor's [RenderObject.paint] method will cause _all_ of its descendant [RenderObject]s to repaint in the same layer.
+当一个 [RenderObject] 通过 [RenderObject.markNeedsPaint] 被标记为需要绘制时，从它开始沿祖先链向上查找、直到（可能一路到达应用的根节点）第一个具有 [RenderObject.isRepaintBoundary] 的祖先 [RenderObject]，会被请求进行重绘。这个最近祖先的 [RenderObject.paint] 方法会导致它_所有_的后代 [RenderObject] 都在同一图层中重绘。
 
-[RepaintBoundary] is therefore used, both while propagating the `markNeedsPaint` flag up the render tree and while traversing down the render tree via [PaintingContext.paintChild], to strategically contain repaints to the render subtree that visually changed for performance. This is done because the [RepaintBoundary] widget creates a [RenderObject] that always has a [Layer], decoupling ancestor render objects from the descendant render objects.
+因此，无论是在沿渲染树向上传播 `markNeedsPaint` 标志时，还是在通过 [PaintingContext.paintChild] 沿渲染树向下遍历时，[RepaintBoundary] 都被用来出于性能考虑，策略性地将重绘限制在发生了视觉变化的渲染子树内。之所以能做到这一点，是因为 [RepaintBoundary] 组件会创建一个始终拥有 [Layer] 的 [RenderObject]，从而将祖先渲染对象与后代渲染对象解耦。
 
-[RepaintBoundary] has the further side-effect of possibly hinting to the engine that it should further optimize animation performance if the render subtree behind the [RepaintBoundary] is sufficiently complex and is static while the surrounding tree changes frequently. In those cases, the engine may choose to pay a one time cost of rasterizing and caching the pixel values of the subtree for faster future GPU re-rendering speed.
+如果 [RepaintBoundary] 背后的渲染子树足够复杂、且在周围树频繁变化时保持静态，[RepaintBoundary] 还有一个附带效果，即可能向引擎提示应该进一步优化动画性能。在这些情况下，引擎可能会选择一次性付出代价，将该子树的像素值进行光栅化并缓存，以便今后 GPU 重新渲染得更快。
 
-Several framework widgets insert [RepaintBoundary] widgets to mark natural separation points in applications. For instance, contents in Material Design drawers typically don't change while the drawer opens and closes, so repaints are automatically contained to regions inside or outside the drawer when using the [Drawer] widget during transitions.
+框架中的多个组件会插入 [RepaintBoundary] 组件，以标记应用中的自然分隔点。例如，Material Design 抽屉中的内容通常在抽屉打开和关闭期间不会发生变化，因此在过渡期间使用 [Drawer] 组件时，重绘会被自动限制在抽屉内部或外部的区域中。
 
-See also:
+另请参阅：
 
-- [debugRepaintRainbowEnabled], a debugging flag to help visually monitor render tree repaints in a running app.
-- [debugProfilePaintsEnabled], a debugging flag to show render tree repaints in Flutter DevTools' timeline view.
+- [debugRepaintRainbowEnabled]，一个调试标志，有助于在运行中的应用中可视化监控渲染树的重绘情况。
+- [debugProfilePaintsEnabled]，一个调试标志，用于在 Flutter DevTools 的时间线视图中显示渲染树的重绘情况。
 
 ## 构造函数
 
@@ -34,7 +34,7 @@ See also:
 const RepaintBoundary({Key? key, Widget? child})
 ```
 
-Creates a widget that isolates repaints.
+创建一个隔离重绘的组件。
 
 ### wrap
 
@@ -42,9 +42,9 @@ Creates a widget that isolates repaints.
 RepaintBoundary.wrap(Widget child, int childIndex)
 ```
 
-Wraps the given child in a [RepaintBoundary].
+用一个 [RepaintBoundary] 包裹给定的子组件。
 
-The key for the [RepaintBoundary] is derived either from the child's key (if the child has a non-null key) or from the given `childIndex`.
+[RepaintBoundary] 的 key 要么来自该子组件自身的 key（如果该子组件的 key 非 null），要么来自给定的 `childIndex`。
 
 ## 静态方法
 
@@ -54,7 +54,6 @@ The key for the [RepaintBoundary] is derived either from the child's key (if the
 List<RepaintBoundary> wrapAll(List<Widget> widgets)
 ```
 
-Wraps each of the given children in [RepaintBoundary]s.
+用 [RepaintBoundary] 分别包裹每一个给定的子组件。
 
-The key for each [RepaintBoundary] is derived either from the wrapped child's key (if the wrapped child has a non-null key) or from the wrapped child's index in the list.
-
+每个 [RepaintBoundary] 的 key 要么来自被包裹子组件自身的 key（如果该子组件的 key 非 null），要么来自被包裹子组件在列表中的索引。

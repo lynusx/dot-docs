@@ -3,14 +3,15 @@ title: DefaultSelectionStyle
 slug: DefaultSelectionStyle-class
 ---
 
-The selection style to apply to descendant [EditableText] widgets which don't have an explicit style.
+应用于没有显式样式的后代 [EditableText] 组件的选择样式。
 
 {@macro flutter.cupertino.CupertinoApp.defaultSelectionStyle}
 
 {@macro flutter.material.MaterialApp.defaultSelectionStyle}
 
-See also:
-- [TextSelectionTheme]: which also creates a [DefaultSelectionStyle] for the subtree.
+另请参阅：
+
+- [TextSelectionTheme]：同样会为子树创建一个 [DefaultSelectionStyle]。
 
 ## 构造函数
 
@@ -26,7 +27,7 @@ const DefaultSelectionStyle({
 })
 ```
 
-Creates a default selection style widget that specifies the selection properties for all widgets below it in the widget tree.
+创建一个默认选择样式组件，为组件树中位于它下方的所有组件指定选择相关属性。
 
 ### fallback
 
@@ -34,18 +35,19 @@ Creates a default selection style widget that specifies the selection properties
 const DefaultSelectionStyle.fallback({Key? key})
 ```
 
-A const-constructable default selection style that provides fallback values (null).
+一个可用 const 构造的默认选择样式，提供回退值（null）。
 
-Returned from [of] when the given [BuildContext] doesn't have an enclosing default selection style.
+当给定的 [BuildContext] 没有外层的默认选择样式时，[of] 会返回该构造函数创建的实例。
 
-This constructor creates a [DefaultTextStyle] with an invalid [child], which means the constructed value cannot be incorporated into the tree.
+该构造函数创建的 [DefaultTextStyle] 带有一个无效的 [child]，这意味着构造出的值无法被纳入组件树中。
 
 ## 静态属性
 
 ### defaultColor
-The default cursor and selection color (semi-transparent grey).
 
-This is the color that the [Text] widget uses when the specified selection color is null.
+默认的光标和选择颜色（半透明灰色）。
+
+当指定的选择颜色为空时，[Text] 组件会使用这个颜色。
 
 ## 静态方法
 
@@ -61,9 +63,9 @@ Widget merge({
 })
 ```
 
-Creates a default selection style that overrides the selection styles in scope at this point in the widget tree.
+创建一个默认选择样式，覆盖组件树中此处作用域内生效的选择样式。
 
-Any Arguments that are not null replace the corresponding properties on the default selection style for the [BuildContext] where the widget is inserted.
+任何非空参数都会替换该组件插入位置对应 [BuildContext] 上默认选择样式的相应属性。
 
 ### of
 
@@ -71,11 +73,11 @@ Any Arguments that are not null replace the corresponding properties on the defa
 DefaultSelectionStyle of(BuildContext context)
 ```
 
-The closest instance of this class that encloses the given context.
+包含给定 context 的最近一个该类实例。
 
-If no such instance exists, returns an instance created by [DefaultSelectionStyle.fallback], which contains fallback values.
+如果不存在这样的实例，则返回由 [DefaultSelectionStyle.fallback] 创建的、包含回退值的实例。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DefaultSelectionStyle style = DefaultSelectionStyle.of(context);
@@ -84,15 +86,17 @@ DefaultSelectionStyle style = DefaultSelectionStyle.of(context);
 ## 实例属性
 
 ### cursorColor
-The color of the text field's cursor.
 
-The cursor indicates the current location of the text insertion point in the field.
+文本框光标的颜色。
+
+光标表示文本框中当前文本插入点的位置。
 
 ### mouseCursor
-The [MouseCursor] for mouse pointers hovering over selectable Text widgets.
 
-If this property is null, [SystemMouseCursors.text] will be used.
+悬停在可选中 Text 组件上方时鼠标指针使用的 [MouseCursor]。
+
+如果此属性为空，将使用 [SystemMouseCursors.text]。
 
 ### selectionColor
-The background color of selected text.
 
+选中文本的背景颜色。

@@ -3,9 +3,9 @@ title: RestorableTextEditingController
 slug: RestorableTextEditingController-class
 ---
 
-A [RestorableProperty] that knows how to store and restore a [TextEditingController].
+一个知道如何存储和恢复 [TextEditingController] 的 [RestorableProperty]。
 
-The [TextEditingController] is accessible via the [value] getter. During state restoration, the property will restore [TextEditingController.text] to the value it had when the restoration data it is getting restored from was collected.
+[TextEditingController] 可以通过 [value] 获取器访问。在状态恢复过程中，该属性会将 [TextEditingController.text] 恢复为收集所依据的恢复数据时它所具有的值。
 
 ## 构造函数
 
@@ -15,9 +15,9 @@ The [TextEditingController] is accessible via the [value] getter. During state r
 RestorableTextEditingController({String? text})
 ```
 
-Creates a [RestorableTextEditingController].
+创建一个 [RestorableTextEditingController]。
 
-This constructor treats a null `text` argument as if it were the empty string.
+此构造函数会将空的 `text` 参数视为空字符串处理。
 
 ### fromValue
 
@@ -25,7 +25,6 @@ This constructor treats a null `text` argument as if it were the empty string.
 RestorableTextEditingController.fromValue(TextEditingValue value)
 ```
 
-Creates a [RestorableTextEditingController] from an initial [TextEditingValue].
+根据初始的 [TextEditingValue] 创建一个 [RestorableTextEditingController]。
 
-This constructor treats a null `value` argument as if it were [TextEditingValue.empty].
-
+此构造函数会将空的 `value` 参数视为 [TextEditingValue.empty] 处理。

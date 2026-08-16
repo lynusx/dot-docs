@@ -3,21 +3,23 @@ title: SelectionListenerNotifier
 slug: SelectionListenerNotifier-class
 ---
 
-Notifies listeners when the selection under a [SelectionListener] has been changed.
+当 [SelectionListener] 下的选区发生变化时通知监听器。
 
-This object is typically provided to a [SelectionListener].
+此对象通常被提供给一个 [SelectionListener]。
 
 ## 实例属性
 
 ### registered
-no setter
-Whether this [SelectionListenerNotifier] has been registered to a [SelectionListener].
+
+无 setter
+此 [SelectionListenerNotifier] 是否已注册到某个 [SelectionListener]。
 
 ### selection
-no setter
-The details of the selection under the [SelectionListener] that owns this notifier.
 
-Throws an exception if this notifier has not been registered to a [SelectionListener]. To check if a notifier has been registered to a [SelectionListener] use [registered].
+无 setter
+拥有此通知器的 [SelectionListener] 下选区的详细信息。
+
+如果此通知器尚未注册到任何 [SelectionListener]，则抛出异常。可以使用 [registered] 检查通知器是否已注册到 [SelectionListener]。
 
 ## 实例方法
 
@@ -28,7 +30,6 @@ void addListener(VoidCallback listener)
 ```
 
 override
-Calls the listener every time the [SelectionGeometry] of the selection changes under a [SelectionListener].
+每当 [SelectionListener] 下选区的 [SelectionGeometry] 发生变化时调用监听器。
 
-Listeners can be removed with [removeListener].
-
+可以使用 [removeListener] 移除监听器。

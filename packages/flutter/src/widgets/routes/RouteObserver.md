@@ -3,24 +3,25 @@ title: RouteObserver
 slug: RouteObserver-class
 ---
 
-A [Navigator] observer that notifies [RouteAware]s of changes to the state of their [Route].
+一个 [Navigator] 观察者（observer）,它会在订阅者所对应 [Route] 的状态发生变化时通知这些 [RouteAware]。
 
-[RouteObserver] informs subscribers whenever a route of type `R` is pushed on top of their own route of type `R` or popped from it. This is for example useful to keep track of page transitions, e.g. a `RouteObserver<PageRoute>` will inform subscribed [RouteAware]s whenever the user navigates away from the current page route to another page route.
+每当类型为 `R` 的路由被压入到订阅者自身同类型 `R` 的路由之上,或从中弹出时,[RouteObserver] 都会通知订阅者。例如,这在跟踪页面过渡时很有用,比如 `RouteObserver<PageRoute>` 会在用户从当前页面路由导航到另一个页面路由时,通知所有订阅的 [RouteAware]。
 
-To be informed about route changes of any type, consider instantiating a `RouteObserver<Route>`.
+如果想感知任意类型路由的变化,可以考虑实例化一个 `RouteObserver<Route>`。
 
-## Type arguments
+## 类型参数
 
-When using more aggressive [lints](https://dart.dev/lints), in particular lints such as `always_specify_types`, the Dart analyzer will require that certain types be given with their type arguments. Since the [Route] class and its subclasses have a type argument, this includes the arguments passed to this class. Consider using `dynamic` to specify the entire class of routes rather than only specific subtypes. For example, to watch for all [ModalRoute] variants, the `RouteObserver<ModalRoute<dynamic>>` type may be used.
+在使用更严格的 [lint 规则](https://dart.dev/lints)（尤其是 `always_specify_types` 之类的规则）时,Dart 分析器会要求某些类型必须带上其类型参数。由于 [Route] 类及其子类都有一个类型参数,这也包括传给该类的参数。考虑使用 `dynamic` 来表示整个路由类别,而不只是特定的子类型。例如,要观察所有 [ModalRoute] 变体,可以使用 `RouteObserver<ModalRoute<dynamic>>` 类型。
 
 {@tool dartpad}
-This example demonstrates how to implement a [RouteObserver] that notifies [RouteAware] widget of changes to the state of their [Route].
+该示例演示了如何实现一个 [RouteObserver],以便在 [RouteAware] widget 所对应 [Route] 的状态发生变化时通知它。
 
 ** See code in examples/api/lib/widgets/routes/route_observer.0.dart **
 {@end-tool}
 
-See also:
-- [RouteAware], this is used with [RouteObserver] to make a widget aware of changes to the [Navigator]'s session history.
+另请参阅：
+
+- [RouteAware],它与 [RouteObserver] 配合使用,让 widget 能够感知 [Navigator] 会话历史记录的变化。
 
 ## 实例方法
 
@@ -30,9 +31,9 @@ See also:
 bool debugObservingRoute(R route)
 ```
 
-Whether this observer is managing changes for the specified route.
+该观察者是否正在管理指定路由的变化。
 
-If asserts are disabled, this method will throw an exception.
+如果断言（assert）被禁用,该方法会抛出异常。
 
 ### subscribe
 
@@ -40,9 +41,9 @@ If asserts are disabled, this method will throw an exception.
 void subscribe(RouteAware routeAware, R route)
 ```
 
-Subscribe [routeAware] to be informed about changes to [route].
+订阅 [routeAware],以便获知 [route] 的变化通知。
 
-Going forward, [routeAware] will be informed about qualifying changes to [route], e.g. when [route] is covered by another route or when [route] is popped off the [Navigator] stack.
+此后,[routeAware] 会收到关于 [route] 相关变化的通知,例如当 [route] 被另一个路由遮挡,或 [route] 从 [Navigator] 堆栈中被弹出时。
 
 ### unsubscribe
 
@@ -50,7 +51,6 @@ Going forward, [routeAware] will be informed about qualifying changes to [route]
 void unsubscribe(RouteAware routeAware)
 ```
 
-Unsubscribe [routeAware].
+取消订阅 [routeAware]。
 
-[routeAware] is no longer informed about changes to its route. If the given argument was subscribed to multiple types, this will unregister it (once) from each type.
-
+[routeAware] 不再收到其对应路由变化的通知。如果给定的参数订阅了多种类型,该方法会将其从每种类型中取消注册（各取消一次）。

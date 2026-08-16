@@ -3,23 +3,23 @@ title: Stack
 slug: Stack-class
 ---
 
-A widget that positions its children relative to the edges of its box.
+一个根据其自身盒子边缘来定位子组件的组件。
 
-This class is useful if you want to overlap several children in a simple way, for example having some text and an image, overlaid with a gradient and a button attached to the bottom.
+如果你想以简单的方式让多个子组件重叠显示，这个类会很有用，例如让一些文字和一张图片叠加显示，上面再叠加一个渐变和一个贴在底部的按钮。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=liEGSeD3Zt8}
 
-Each child of a [Stack] widget is either _positioned_ or _non-positioned_. Positioned children are those wrapped in a [Positioned] widget that has at least one non-null property. The stack sizes itself to contain all the non-positioned children, which are positioned according to [alignment] (which defaults to the top-left corner in left-to-right environments and the top-right corner in right-to-left environments). The positioned children are then placed relative to the stack according to their top, right, bottom, and left properties.
+[Stack] 组件的每个子组件要么是_已定位（positioned）_，要么是_未定位（non-positioned）_。已定位的子组件是指那些被包裹在 [Positioned] 组件中、且该 Positioned 组件至少有一个非空属性的子组件。Stack 会调整自身尺寸以容纳所有未定位的子组件，这些未定位子组件会根据 [alignment]（在从左到右的环境中默认为左上角，在从右到左的环境中默认为右上角）进行定位。已定位的子组件随后会根据它们的 top、right、bottom 和 left 属性，相对于 stack 进行放置。
 
-The stack paints its children in order with the first child being at the bottom. If you want to change the order in which the children paint, you can rebuild the stack with the children in the new order. If you reorder the children in this way, consider giving the children non-null keys. These keys will cause the framework to move the underlying objects for the children to their new locations rather than recreate them at their new location.
+Stack 会按顺序绘制其子组件，第一个子组件位于最底层。如果你想改变子组件的绘制顺序，可以按新的顺序重建 stack。如果以这种方式重新排序子组件，建议为子组件指定非空的 key。这些 key 会让框架将子组件对应的底层对象移动到新的位置，而不是在新位置重新创建它们。
 
-For more details about the stack layout algorithm, see [RenderStack].
+关于 stack 布局算法的更多细节，请参阅 [RenderStack]。
 
-If you want to lay a number of children out in a particular pattern, or if you want to make a custom layout manager, you probably want to use [CustomMultiChildLayout] instead. In particular, when using a [Stack] you can't position children relative to their size or the stack's own size.
+如果你想按特定模式排布多个子组件，或者想制作自定义布局管理器，你可能更需要使用 [CustomMultiChildLayout]。需要特别注意的是，使用 [Stack] 时，你无法根据子组件自身的尺寸或 stack 自身的尺寸来定位子组件。
 
 {@tool snippet}
 
-Using a [Stack] you can position widgets over one another.
+使用 [Stack]，你可以将多个组件相互叠加定位。
 
 ![The sample creates a blue box that overlaps a larger green box, which itself overlaps an even larger red box.](https://flutter.github.io/assets-for-api-docs/assets/widgets/stack.png)
 
@@ -44,11 +44,12 @@ Stack(
   ],
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
 
-This example shows how [Stack] can be used to enhance text visibility by adding gradient backdrops.
+这个示例展示了如何使用 [Stack] 添加渐变背景来增强文字的可见性。
 
 ![The gradient fades from transparent to dark grey at the bottom, with white text on top of the darker portion.](https://flutter.github.io/assets-for-api-docs/assets/widgets/stack_with_gradient.png)
 
@@ -86,15 +87,16 @@ SizedBox(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Align], which sizes itself based on its child's size and positions the child according to an [Alignment] value.
-- [CustomSingleChildLayout], which uses a delegate to control the layout of a single child.
-- [CustomMultiChildLayout], which uses a delegate to position multiple children.
-- [Flow], which provides paint-time control of its children using transform matrices.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Align]，根据子组件的尺寸来调整自身尺寸，并根据 [Alignment] 值定位子组件。
+- [CustomSingleChildLayout]，使用一个委托来控制单个子组件的布局。
+- [CustomMultiChildLayout]，使用一个委托来定位多个子组件。
+- [Flow]，使用变换矩阵在绘制阶段控制其子组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -111,44 +113,47 @@ const Stack({
 })
 ```
 
-Creates a stack layout widget.
+创建一个 stack 布局组件。
 
-By default, the non-positioned children of the stack are aligned by their top left corners.
+默认情况下，stack 中未定位的子组件按其左上角对齐。
 
 ## 实例属性
 
 ### alignment
-How to align the non-positioned and partially-positioned children in the stack.
 
-The non-positioned children are placed relative to each other such that the points determined by [alignment] are co-located. For example, if the [alignment] is [Alignment.topLeft], then the top left corner of each non-positioned child will be located at the same global coordinate.
+如何在 stack 中对齐未定位和部分定位的子组件。
 
-Partially-positioned children, those that do not specify an alignment in a particular axis (e.g. that have neither `top` nor `bottom` set), use the alignment to determine how they should be positioned in that under-specified axis.
+未定位的子组件相互之间的放置方式，会使由 [alignment] 决定的那些点重合在一起。例如，如果 [alignment] 是 [Alignment.topLeft]，那么每个未定位子组件的左上角都会位于同一全局坐标处。
 
-Defaults to [AlignmentDirectional.topStart].
+部分定位的子组件——即那些没有在某个特定轴上指定对齐方式的子组件（例如既没设置 `top` 也没设置 `bottom`）——会使用 alignment 来决定它们在该未充分指定的轴上应如何定位。
 
-See also:
+默认为 [AlignmentDirectional.topStart]。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个提供便捷常量的类，通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional]，与 [Alignment] 类似，但用于指定相对文本方向的对齐方式。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Stacks only clip children whose _geometry_ overflows the stack. A child that paints outside its bounds (e.g. a box with a shadow) will not be clipped, regardless of the value of this property. Similarly, a child that itself has a descendant that overflows the stack will not be clipped, as only the geometry of the stack's direct children are considered. [Transform] is an example of a widget that can cause its children to paint outside its geometry.
+Stack 只会裁剪那些_几何形状（geometry）_溢出 stack 的子组件。一个在其自身边界之外进行绘制的子组件（例如带阴影的盒子）不会被裁剪，无论此属性的值是什么。同样，如果某个子组件自身的后代溢出了 stack，该子组件也不会被裁剪，因为只有 stack 的直接子组件的几何形状会被纳入考量。[Transform] 就是一个能让其子组件在自身几何形状之外进行绘制的组件示例。
 
-To clip children whose geometry does not overflow the stack, consider using a [ClipRect] widget.
+要裁剪那些几何形状没有溢出 stack 的子组件，可以考虑使用 [ClipRect] 组件。
 
-Even when this is set to [Clip.none], the stack itself does not extend its hit-test region: pointer events that fall outside the stack's own bounds will not reach a child even if that child is painted in that area.
+即使将此属性设为 [Clip.none]，stack 自身也不会扩展其命中测试（hit-test）区域：落在 stack 自身边界之外的指针事件不会到达任何子组件，即使该子组件在该区域内被绘制。
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### fit
-How to size the non-positioned children in the stack.
 
-The constraints passed into the [Stack] from its parent are either loosened ([StackFit.loose]) or tightened to their biggest size ([StackFit.expand]).
+如何在 stack 中确定未定位子组件的尺寸。
+
+从父组件传给 [Stack] 的约束，要么被放松（[StackFit.loose]），要么被收紧为其最大尺寸（[StackFit.expand]）。
 
 ### textDirection
-The text direction with which to resolve [alignment].
 
-Defaults to the ambient [Directionality].
+用于解析 [alignment] 的文本方向。
 
+默认为周边环境中的 [Directionality]。

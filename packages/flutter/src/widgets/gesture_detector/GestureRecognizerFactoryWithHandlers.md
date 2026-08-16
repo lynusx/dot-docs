@@ -3,9 +3,9 @@ title: GestureRecognizerFactoryWithHandlers
 slug: GestureRecognizerFactoryWithHandlers-class
 ---
 
-Factory for creating gesture recognizers that delegates to callbacks.
+用于创建手势识别器的工厂，具体逻辑委托给回调完成。
 
-Used by [RawGestureDetector.gestures].
+由 [RawGestureDetector.gestures] 使用。
 
 ## 构造函数
 
@@ -18,5 +18,4 @@ const GestureRecognizerFactoryWithHandlers(
 )
 ```
 
-Creates a gesture recognizer factory with the given callbacks.
-
+使用给定的回调创建一个手势识别器工厂。

@@ -7,9 +7,8 @@ slug: ElementVisitor-typedef
 typedef ElementVisitor = void Function(Element element)
 ```
 
-Signature for the callback to [BuildContext.visitChildElements].
+[BuildContext.visitChildElements] 回调的函数签名。
 
-The argument is the child being visited.
+参数是正在被访问的子元素。
 
-It is safe to call `element.visitChildElements` reentrantly within this callback.
-
+在此回调中可重入地调用 `element.visitChildElements` 是安全的。

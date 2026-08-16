@@ -3,9 +3,9 @@ title: HeroController
 slug: HeroController-class
 ---
 
-A [Navigator] observer that manages [Hero] transitions.
+一个管理 [Hero] 转场的 [Navigator] 观察者（observer）。
 
-An instance of [HeroController] should be used in [Navigator.observers]. This is done automatically by [MaterialApp].
+[HeroController] 的实例应该被用在 [Navigator.observers] 中。[MaterialApp] 会自动完成这一操作。
 
 ## 构造函数
 
@@ -15,16 +15,17 @@ An instance of [HeroController] should be used in [Navigator.observers]. This is
 HeroController({CreateRectTween? createRectTween})
 ```
 
-Creates a hero controller with the given [RectTween] constructor if any.
+使用给定的 [RectTween] 构造器（如果提供了的话）创建一个 hero 控制器。
 
-The [createRectTween] argument is optional. If null, the controller uses a linear [Tween<Rect>].
+[createRectTween] 参数是可选的。如果为 null，该控制器会使用一个线性的 [Tween<Rect>]。
 
 ## 实例属性
 
 ### createRectTween
-Used to create [RectTween]s that interpolate the position of heroes in flight.
 
-If null, the controller uses a linear [RectTween].
+用于创建 [RectTween]，以便在飞行过程中对 hero 的位置进行插值计算。
+
+如果为 null，该控制器会使用一个线性的 [RectTween]。
 
 ## 实例方法
 
@@ -34,5 +35,4 @@ If null, the controller uses a linear [RectTween].
 void dispose()
 ```
 
-Releases resources.
-
+释放资源。

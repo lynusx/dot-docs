@@ -3,17 +3,17 @@ title: MultiChildRenderObjectWidget
 slug: MultiChildRenderObjectWidget-class
 ---
 
-A superclass for [RenderObjectWidget]s that configure [RenderObject] subclasses that have a single list of children. (This superclass only provides the storage for that child list, it doesn't actually provide the updating logic.)
+为拥有单个子组件列表的 [RenderObject] 子类进行配置的 [RenderObjectWidget] 的超类。（这个超类只提供该子组件列表的存储，并不实际提供更新逻辑。）
 
-Subclasses must use a [RenderObject] that mixes in [ContainerRenderObjectMixin], which provides the necessary functionality to visit the children of the container render object (the render object belonging to the [children] widgets). Typically, subclasses will use a [RenderBox] that mixes in both [ContainerRenderObjectMixin] and [RenderBoxContainerDefaultsMixin].
+子类必须使用混入了 [ContainerRenderObjectMixin] 的 [RenderObject]，它提供了访问该容器渲染对象（属于 [children] 组件的渲染对象）子对象所需的功能。通常，子类会使用同时混入了 [ContainerRenderObjectMixin] 和 [RenderBoxContainerDefaultsMixin] 的 [RenderBox]。
 
-Subclasses must implement [createRenderObject] and [updateRenderObject].
+子类必须实现 [createRenderObject] 和 [updateRenderObject]。
 
-See also:
+另请参阅：
 
-- [Stack], which uses [MultiChildRenderObjectWidget].
-- [RenderStack], for an example implementation of the associated render object.
-- [SlottedMultiChildRenderObjectWidget], which configures a [RenderObject] that instead of having a single list of children organizes its children in named slots.
+- [Stack]：使用了 [MultiChildRenderObjectWidget]。
+- [RenderStack]：关联渲染对象的一个示例实现。
+- [SlottedMultiChildRenderObjectWidget]：配置的 [RenderObject] 不使用单一的子组件列表，而是将其子组件组织在命名槽位中。
 
 ## 构造函数
 
@@ -26,16 +26,17 @@ const MultiChildRenderObjectWidget({
 })
 ```
 
-Initializes fields for subclasses.
+为子类初始化字段。
 
 ## 实例属性
 
 ### children
-The widgets below this widget in the tree.
 
-If this list is going to be mutated, it is usually wise to put a [Key] on each of the child widgets, so that the framework can match old configurations to new configurations and maintain the underlying render objects.
+树中位于此组件之下的组件。
 
-Also, a [Widget] in Flutter is immutable, so directly modifying the [children] such as `someMultiChildRenderObjectWidget.children.add(...)` or as the example code below will result in incorrect behaviors. Whenever the children list is modified, a new list object should be provided.
+如果这个列表将会被修改，通常明智的做法是在每个子组件上加上 [Key]，以便框架能够将旧配置与新配置匹配起来，并维护底层的渲染对象。
+
+另外，Flutter 中的 [Widget] 是不可变的，所以像 `someMultiChildRenderObjectWidget.children.add(...)` 这样直接修改 [children]，或者像下面的示例代码那样操作，都会导致不正确的行为。每当子组件列表需要修改时，都应该提供一个新的列表对象。
 
 ```dart
 // This code is incorrect.
@@ -56,7 +57,7 @@ class SomeWidgetState extends State<SomeWidget> {
 }
 ```
 
-The following code corrects the problem mentioned above.
+下面的代码修正了上述问题。
 
 ```dart
 class SomeWidgetState extends State<SomeWidget> {
@@ -77,4 +78,3 @@ class SomeWidgetState extends State<SomeWidget> {
   }
 }
 ```
-

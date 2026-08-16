@@ -9,5 +9,4 @@ bool defaultScrollNotificationPredicate(
 )
 ```
 
-A [ScrollNotificationPredicate] that checks whether `notification.depth == 0`, which means that the notification did not bubble through any intervening scrolling widgets.
-
+一个 [ScrollNotificationPredicate]，检查 `notification.depth == 0` 是否成立，即该通知没有经过任何中间滚动组件的冒泡传递。

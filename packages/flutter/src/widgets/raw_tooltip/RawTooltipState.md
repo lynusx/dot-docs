@@ -3,9 +3,9 @@ title: RawTooltipState
 slug: RawTooltipState-class
 ---
 
-Contains the state for a [RawTooltip].
+包含一个 [RawTooltip] 的状态。
 
-This class can be used to programmatically show the [RawTooltip]. See the [ensureTooltipVisible] method.
+此类可用于以编程方式显示 [RawTooltip]。参阅 [ensureTooltipVisible] 方法。
 
 ## 实例方法
 
@@ -16,10 +16,9 @@ bool ensureTooltipVisible()
 ```
 
 {@template flutter.widgets.RawTooltipState.ensureTooltipVisible}
-Shows the tooltip if it is not already visible.
+如果提示框尚未显示，则将其显示出来。
 
-After made visible by this method, the tooltip does not automatically dismiss after [RawTooltip.hoverDelay] until the user dismisses/re-triggers it, or [RawTooltip.dismissAllToolTips] is called.
+通过此方法使提示框可见后，它不会在 [RawTooltip.hoverDelay] 之后自动关闭，直到用户将其关闭/重新触发，或调用了 [RawTooltip.dismissAllToolTips]。
 
-Returns `false` when the tooltip shouldn't be shown or when the tooltip was already visible.
+当提示框不应显示或提示框已经可见时，返回 `false`。
 {@endtemplate}
-

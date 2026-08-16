@@ -3,21 +3,22 @@ title: PrimaryScrollController
 slug: PrimaryScrollController-class
 ---
 
-Associates a [ScrollController] with a subtree.
+将一个 [ScrollController] 与子树关联起来。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=33_0ABjFJUU}
 
-When a [ScrollView] has [ScrollView.primary] set to true, the [ScrollView] uses [of] to inherit the [PrimaryScrollController] associated with its subtree.
+当 [ScrollView] 的 [ScrollView.primary] 设置为 true 时，该 [ScrollView] 会使用 [of] 来继承与其子树关联的 [PrimaryScrollController]。
 
-A ScrollView that doesn't have a controller or the primary flag set will inherit the PrimaryScrollController, if [shouldInherit] allows it. By default [shouldInherit] is true for mobile platforms when the ScrollView has a scroll direction of [Axis.vertical]. This automatic inheritance can be configured with [automaticallyInheritForPlatforms] and [scrollDirection].
+一个没有设置 controller 或 primary 标志的 ScrollView，如果 [shouldInherit] 允许，将会继承 PrimaryScrollController。默认情况下，在移动平台上当 ScrollView 的滚动方向为 [Axis.vertical] 时，[shouldInherit] 为 true。这种自动继承行为可以通过 [automaticallyInheritForPlatforms] 和 [scrollDirection] 进行配置。
 
-Inheriting this ScrollController can provide default behavior for scroll views in a subtree. For example, the [Scaffold] uses this mechanism to implement the scroll-to-top gesture on iOS.
+继承此 ScrollController 可以为子树中的滚动视图提供默认行为。例如，[Scaffold] 借助这一机制实现了 iOS 上的点击状态栏回到顶部手势。
 
-Another default behavior handled by the PrimaryScrollController is default [ScrollAction]s. If a ScrollAction is not handled by an otherwise focused part of the application, the ScrollAction will be evaluated using the scroll view associated with a PrimaryScrollController, for example, when executing [Shortcuts] key events like page up and down.
+PrimaryScrollController 处理的另一项默认行为是默认的 [ScrollAction]。如果一个 ScrollAction 没有被应用中其他获得焦点的部分处理，则会使用与 PrimaryScrollController 关联的滚动视图来求值该 ScrollAction，例如在执行诸如 Page Up/Page Down 之类的 [Shortcuts] 按键事件时。
 
-See also:
-- [ScrollAction], an [Action] that scrolls the [Scrollable] that encloses the current [primaryFocus] or is attached to the PrimaryScrollController.
-- [Shortcuts], a widget that establishes a [ShortcutManager] to be used by its descendants when invoking an [Action] via a keyboard key combination that maps to an [Intent].
+另请参阅：
+
+- [ScrollAction]，一个 [Action]，用于滚动包含当前 [primaryFocus] 的、或已附加到 PrimaryScrollController 的 [Scrollable]。
+- [Shortcuts]，一个组件，为其后代建立一个 [ShortcutManager]，用于在通过映射到某个 [Intent] 的键盘组合键调用 [Action] 时使用。
 
 ## 构造函数
 
@@ -33,7 +34,7 @@ const PrimaryScrollController({
 })
 ```
 
-Creates a widget that associates a [ScrollController] with a subtree.
+创建一个将 [ScrollController] 与子树关联起来的组件。
 
 ### none
 
@@ -41,7 +42,7 @@ Creates a widget that associates a [ScrollController] with a subtree.
 const PrimaryScrollController.none({Key? key, required Widget child})
 ```
 
-Creates a subtree without an associated [ScrollController].
+创建一个没有关联 [ScrollController] 的子树。
 
 ## 静态方法
 
@@ -51,15 +52,15 @@ Creates a subtree without an associated [ScrollController].
 ScrollController? maybeOf(BuildContext context)
 ```
 
-Returns the [ScrollController] most closely associated with the given context.
+返回与给定 context 关联最紧密的 [ScrollController]。
 
-Returns null if there is no [ScrollController] associated with the given context.
+如果没有与给定 context 关联的 [ScrollController]，则返回 null。
 
-Calling this method will create a dependency on the closest [PrimaryScrollController] in the [context], if there is one.
+调用此方法会在 [context] 中与最近的 [PrimaryScrollController]（如果存在的话）建立依赖关系。
 
-See also:
+另请参阅：
 
-- [PrimaryScrollController.maybeOf], which is similar to this method, but asserts if no [PrimaryScrollController] ancestor is found.
+- [PrimaryScrollController.maybeOf]，与此方法类似，但如果找不到 [PrimaryScrollController] 祖先，会触发 assert。
 
 ### of
 
@@ -67,15 +68,15 @@ See also:
 ScrollController of(BuildContext context)
 ```
 
-Returns the [ScrollController] most closely associated with the given context.
+返回与给定 context 关联最紧密的 [ScrollController]。
 
-If no ancestor is found, this method will assert in debug mode, and throw an exception in release mode.
+如果找不到祖先，此方法会在 debug 模式下触发 assert，在 release 模式下抛出异常。
 
-Calling this method will create a dependency on the closest [PrimaryScrollController] in the [context].
+调用此方法会在 [context] 中与最近的 [PrimaryScrollController] 建立依赖关系。
 
-See also:
+另请参阅：
 
-- [PrimaryScrollController.maybeOf], which is similar to this method, but returns null if no [PrimaryScrollController] ancestor is found.
+- [PrimaryScrollController.maybeOf]，与此方法类似，但如果找不到 [PrimaryScrollController] 祖先，会返回 null。
 
 ### shouldInherit
 
@@ -83,36 +84,38 @@ See also:
 bool shouldInherit(BuildContext context, Axis scrollDirection)
 ```
 
-Returns true if this PrimaryScrollController is configured to be automatically inherited for the current [TargetPlatform] and the given [Axis].
+如果此 PrimaryScrollController 被配置为在当前 [TargetPlatform] 和给定 [Axis] 下自动被继承，则返回 true。
 
-This method is typically not called directly. [ScrollView] will call this method if it has not been provided a [ScrollController] and [ScrollView.primary] is unset.
+通常不会直接调用此方法。如果 [ScrollView] 没有被提供 [ScrollController] 且 [ScrollView.primary] 未设置，[ScrollView] 会调用此方法。
 
-If a ScrollController has already been provided to [ScrollView.controller], or [ScrollView.primary] is set, this is method is not called by ScrollView as it will have determined whether or not to inherit the PrimaryScrollController.
+如果已经向 [ScrollView.controller] 提供了 ScrollController，或者设置了 [ScrollView.primary]，则 ScrollView 不会调用此方法，因为此时它已经自行确定了是否要继承 PrimaryScrollController。
 
 ## 实例属性
 
 ### automaticallyInheritForPlatforms
-The [TargetPlatform]s this controller is configured for [ScrollView]s to automatically inherit.
 
-Used in conjunction with [scrollDirection]. If the [Axis] provided to [shouldInherit] is not [scrollDirection], this is ignored.
+此 controller 被配置为供 [ScrollView] 自动继承的 [TargetPlatform] 集合。
 
-When empty, no ScrollView in any Axis will automatically inherit this controller. Defaults to [TargetPlatformVariant.mobile].
+与 [scrollDirection] 结合使用。如果传给 [shouldInherit] 的 [Axis] 不是 [scrollDirection]，此设置会被忽略。
+
+如果为空，则不会有任何轴向的 ScrollView 自动继承此 controller。默认值为 [TargetPlatformVariant.mobile]。
 
 ### controller
-The [ScrollController] associated with the subtree.
 
-See also:
+与子树关联的 [ScrollController]。
 
-- [ScrollView.controller], which discusses the purpose of specifying a scroll controller.
+另请参阅：
+
+- [ScrollView.controller]，其中讨论了指定滚动 controller 的用途。
 
 ### scrollDirection
-The [Axis] this controller is configured for [ScrollView]s to automatically inherit.
 
-Used in conjunction with [automaticallyInheritForPlatforms]. If the current [TargetPlatform] is not included in [automaticallyInheritForPlatforms], this is ignored.
+此 controller 被配置为供 [ScrollView] 自动继承的 [Axis]。
 
-When null, no [ScrollView] in any Axis will automatically inherit this controller. This is dissimilar to [PrimaryScrollController.none]. When a PrimaryScrollController is inherited, ScrollView will insert PrimaryScrollController.none into the tree to prevent further descendant ScrollViews from inheriting the current PrimaryScrollController.
+与 [automaticallyInheritForPlatforms] 结合使用。如果当前 [TargetPlatform] 不在 [automaticallyInheritForPlatforms] 中，此设置会被忽略。
 
-For the direction in which active scrolling may be occurring, see [ScrollDirection].
+如果为 null，则不会有任何轴向的 [ScrollView] 自动继承此 controller。这与 [PrimaryScrollController.none] 不同。当一个 PrimaryScrollController 被继承后，ScrollView 会向组件树中插入 PrimaryScrollController.none，以阻止后续的后代 ScrollView 继续继承当前的 PrimaryScrollController。
 
-Defaults to [Axis.vertical].
+关于正在发生的实际滚动方向，参见 [ScrollDirection]。
 
+默认值为 [Axis.vertical]。

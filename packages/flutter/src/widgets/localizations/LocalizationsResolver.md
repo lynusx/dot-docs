@@ -3,10 +3,11 @@ title: LocalizationsResolver
 slug: LocalizationsResolver-class
 ---
 
-A helper class used to manage localization resolution.
+用于管理本地化解析的辅助类。
 
-See also:
-- [WidgetsApp], which utilizes [LocalizationsResolver] to handle locales.
+另请参阅：
+
+- [WidgetsApp]，它借助 [LocalizationsResolver] 来处理 locale。
 
 ## 构造函数
 
@@ -22,50 +23,55 @@ LocalizationsResolver({
 })
 ```
 
-Creates a [LocalizationsResolver] that determines the best-fit locale from the set of [supportedLocales].
+创建一个 [LocalizationsResolver]，用于从 [supportedLocales] 集合中确定最匹配的 locale。
 
-If provided, locale resolution will attempt to use [locale] as the current locale rather than the system locale.
+如果提供了 [locale]，locale 解析将尝试使用它作为当前 locale，而不是系统 locale。
 
-Locale resolution behavior can be overridden by providing [localeListResolutionCallback] or [localeResolutionCallback].
+可以通过提供 [localeListResolutionCallback] 或 [localeResolutionCallback] 来覆盖默认的 locale 解析行为。
 
-The delegates set via [localizationsDelegates] collectively define all of the localized resources for a [Localizations] widget.
+通过 [localizationsDelegates] 设置的代理（delegate）共同定义了某个 [Localizations] 组件的全部本地化资源。
 
-See also:
+另请参阅：
 
-- [LocalizationsResolver.localeListResolutionCallback] and [LocalizationsResolver.localeResolutionCallback] for more details on locale resolution behavior.
-- [LocalizationsDelegate] for more details about providing localized resources to a [Localizations] widget.
+- [LocalizationsResolver.localeListResolutionCallback] 和 [LocalizationsResolver.localeResolutionCallback]，其中包含关于 locale 解析行为的更多细节。
+- [LocalizationsDelegate]，其中包含关于向 [Localizations] 组件提供本地化资源的更多细节。
 
 ## 实例属性
 
 ### locale
-no setter
-The currently resolved [Locale] based on the current platform locale and the provided set of [supportedLocales].
+
+无 setter
+根据当前平台 locale 和给定的 [supportedLocales] 集合当前解析出的 [Locale]。
 
 ### localeListResolutionCallback
-no setter
+
+无 setter
 {@macro flutter.widgets.widgetsApp.localeListResolutionCallback}
 
-See also:
+另请参阅：
 
-- [basicLocaleListResolution], the default locale resolution algorithm.
+- [basicLocaleListResolution]，默认的 locale 解析算法。
 
 ### localeResolutionCallback
-no setter
+
+无 setter
 {@macro flutter.widgets.LocaleResolutionCallback}
 
 ### localizationsDelegates
-no setter
+
+无 setter
 {@macro flutter.widgets.widgetsApp.localizationsDelegates}
 
 ### supportedLocales
-no setter
+
+无 setter
 {@macro flutter.widgets.widgetsApp.supportedLocales}
 
-See also:
+另请参阅：
 
-- [localeResolutionCallback], an app callback that resolves the app's locale when the device's locale changes.
-- [localizationsDelegates], which collectively define all of the localized resources used by this app.
-- [basicLocaleListResolution], the default locale resolution algorithm.
+- [localeResolutionCallback]，一个在设备 locale 发生变化时用于解析应用 locale 的应用回调。
+- [localizationsDelegates]，它们共同定义了此应用所使用的全部本地化资源。
+- [basicLocaleListResolution]，默认的 locale 解析算法。
 
 ## 实例方法
 
@@ -81,5 +87,4 @@ void update({
 })
 ```
 
-Replace one or more of the properties used for localization resolution and re-resolve the locale.
-
+替换一个或多个用于本地化解析的属性，并重新解析 locale。

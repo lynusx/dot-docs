@@ -10,7 +10,6 @@ typedef RenderConstrainedLayoutBuilder<
 > = RenderAbstractLayoutBuilderMixin<LayoutInfoType, ChildType>
 ```
 
-Generic mixin for [RenderObject]s created by an [AbstractLayoutBuilder] with the same `LayoutInfoType`.
+用于由 [AbstractLayoutBuilder] 创建、且拥有相同 `LayoutInfoType` 的 [RenderObject] 的通用 mixin。
 
-Use [RenderAbstractLayoutBuilderMixin] instead, which replaces this mixin.
-
+请改用 [RenderAbstractLayoutBuilderMixin]，它取代了这个 mixin。

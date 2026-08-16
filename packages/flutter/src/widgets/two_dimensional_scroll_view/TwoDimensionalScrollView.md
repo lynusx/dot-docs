@@ -3,15 +3,15 @@ title: TwoDimensionalScrollView
 slug: TwoDimensionalScrollView-class
 ---
 
-A widget that combines a [TwoDimensionalScrollable] and a [TwoDimensionalViewport] to create an interactive scrolling pane of content in both vertical and horizontal dimensions.
+一个结合了 [TwoDimensionalScrollable] 和 [TwoDimensionalViewport] 的组件，用于创建一个可在垂直和水平两个方向上交互滚动的内容窗格。
 
-A two-way scrollable widget consist of three pieces:
+一个双向可滚动组件由三部分组成：
 
-1. A [TwoDimensionalScrollable] widget, which listens for various user gestures and implements the interaction design for scrolling. 2. A [TwoDimensionalViewport] widget, which implements the visual design for scrolling by displaying only a portion of the widgets inside the scroll view. 3. A [TwoDimensionalChildDelegate], which provides the children visible in the scroll view.
+1. 一个 [TwoDimensionalScrollable] 组件，负责监听各种用户手势，并实现滚动的交互设计。2. 一个 [TwoDimensionalViewport] 组件，通过只显示滚动视图内部分组件的方式，实现滚动的视觉设计。3. 一个 [TwoDimensionalChildDelegate]，提供滚动视图中可见的子组件。
 
-[TwoDimensionalScrollView] helps orchestrate these pieces by creating the [TwoDimensionalScrollable] and deferring to its subclass to implement [buildViewport], which builds a subclass of [TwoDimensionalViewport]. The [TwoDimensionalChildDelegate] is provided by the [delegate] parameter.
+[TwoDimensionalScrollView] 通过创建 [TwoDimensionalScrollable]，并把 [buildViewport] 的实现交由其子类完成（该方法会构建一个 [TwoDimensionalViewport] 的子类），来协调这些组成部分。[TwoDimensionalChildDelegate] 由 [delegate] 参数提供。
 
-A [TwoDimensionalScrollView] has two different [ScrollPosition]s, one for each [Axis]. This means that there are also two unique [ScrollController]s for these positions. To provide a ScrollController to access the ScrollPosition, use the [ScrollableDetails.controller] property of the associated axis that is provided to this scroll view.
+一个 [TwoDimensionalScrollView] 拥有两个不同的 [ScrollPosition]，每个 [Axis] 一个。这也意味着这两个位置各自对应一个独立的 [ScrollController]。要获取用于访问 ScrollPosition 的 ScrollController，可使用传给该滚动视图的对应轴的 [ScrollableDetails.controller] 属性。
 
 ## 构造函数
 
@@ -36,66 +36,79 @@ const TwoDimensionalScrollView({
 })
 ```
 
-Creates a widget that scrolls in both dimensions.
+创建一个可在两个方向上滚动的组件。
 
-The [primary] argument is associated with the [mainAxis]. The main axis [ScrollableDetails.controller] must be null if [primary] is configured for that axis. If [primary] is true, the nearest [PrimaryScrollController] surrounding the widget is attached to the scroll position of that axis.
+[primary] 参数与 [mainAxis] 相关联。如果为主轴配置了 [primary]，则该主轴的 [ScrollableDetails.controller] 必须为 null。如果 [primary] 为 true，则会将该组件周围最近的 [PrimaryScrollController] 附加到该轴的滚动位置上。
 
 ## 实例属性
 
 ### cacheExtent
+
 {@macro flutter.rendering.RenderViewportBase.cacheExtent}
 
 ### cacheExtentStyle
+
 {@macro flutter.rendering.RenderViewportBase.cacheExtentStyle}
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### delegate
-A delegate that provides the children for the [TwoDimensionalScrollView].
+
+一个为 [TwoDimensionalScrollView] 提供子组件的 delegate。
 
 ### diagonalDragBehavior
-Whether scrolling gestures should lock to one axes, allow free movement in both axes, or be evaluated on a weighted scale.
 
-Defaults to [DiagonalDragBehavior.none], locking axes to receive input one at a time.
+滚动手势应锁定在单一轴向上、允许在两个轴向上自由移动，还是按加权比例评估。
+
+默认为 [DiagonalDragBehavior.none]，即锁定轴向，一次只接收一个方向的输入。
 
 ### dragStartBehavior
+
 {@macro flutter.widgets.scrollable.dragStartBehavior}
 
 ### hitTestBehavior
+
 {@macro flutter.widgets.scrollable.hitTestBehavior}
 
-This value applies to both axes.
+该值对两个轴向均适用。
 
 ### horizontalDetails
-The configuration of the horizontal Scrollable.
 
-These [ScrollableDetails] can be used to set the [AxisDirection], [ScrollController], [ScrollPhysics] and more for the horizontal axis.
+水平方向 Scrollable 的配置。
+
+可以通过这些 [ScrollableDetails] 为水平轴设置 [AxisDirection]、[ScrollController]、[ScrollPhysics] 等。
 
 ### keyboardDismissBehavior
+
 {@macro flutter.widgets.scroll_view.keyboardDismissBehavior}
 
-If [keyboardDismissBehavior] is null then it will fallback to the inherited [ScrollBehavior.getKeyboardDismissBehavior].
+如果 [keyboardDismissBehavior] 为 null，则会回退使用继承的 [ScrollBehavior.getKeyboardDismissBehavior]。
 
 ### mainAxis
-The main axis of the two.
 
-Used to determine how to apply [primary] when true.
+两个轴中的主轴。
 
-This value should also be provided to the subclass of [TwoDimensionalViewport], where it is used to determine paint order of children.
+用于决定 [primary] 为 true 时应如何应用。
+
+该值也应提供给 [TwoDimensionalViewport] 的子类，用于确定子组件的绘制顺序。
 
 ### primary
+
 {@macro flutter.widgets.scroll_view.primary}
 
 ### scrollCacheExtent
+
 {@macro flutter.rendering.RenderViewportBase.scrollCacheExtent}
 
 ### verticalDetails
-The configuration of the vertical Scrollable.
 
-These [ScrollableDetails] can be used to set the [AxisDirection], [ScrollController], [ScrollPhysics] and more for the vertical axis.
+垂直方向 Scrollable 的配置。
+
+可以通过这些 [ScrollableDetails] 为垂直轴设置 [AxisDirection]、[ScrollController]、[ScrollPhysics] 等。
 
 ## 实例方法
 
@@ -109,9 +122,8 @@ Widget buildViewport(
 )
 ```
 
-Build the two dimensional viewport.
+构建这个二维视口（viewport）。
 
-Subclasses may override this method to change how the viewport is built, likely a subclass of [TwoDimensionalViewport].
+子类可以重写此方法以改变视口的构建方式，通常会构建 [TwoDimensionalViewport] 的一个子类。
 
-The `verticalOffset` and `horizontalOffset` arguments are the values obtained from [TwoDimensionalScrollable.viewportBuilder].
-
+`verticalOffset` 和 `horizontalOffset` 参数的值来自 [TwoDimensionalScrollable.viewportBuilder]。

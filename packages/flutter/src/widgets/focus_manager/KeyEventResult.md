@@ -3,18 +3,20 @@ title: KeyEventResult
 slug: KeyEventResult-enum
 ---
 
-An enum that describes how to handle a key event handled by a [FocusOnKeyCallback] or [FocusOnKeyEventCallback].
+一个枚举，描述由 [FocusOnKeyCallback] 或 [FocusOnKeyEventCallback] 处理的按键事件应如何被处理。
 
 ## 枚举值
 
 ### handled
-The key event has been handled, and the event should not be propagated to other key event handlers.
+
+该按键事件已被处理，不应再传播给其他按键事件处理器。
 
 ### ignored
-The key event has not been handled, and the event should continue to be propagated to other key event handlers, even non-Flutter ones.
+
+该按键事件未被处理，应继续传播给其他按键事件处理器，甚至包括非 Flutter 的处理器。
 
 ### skipRemainingHandlers
-The key event has not been handled, but the key event should not be propagated to other key event handlers.
 
-It will be returned to the platform embedding to be propagated to text fields and non-Flutter key event handlers on the platform.
+该按键事件未被处理，但不应再传播给其他按键事件处理器。
 
+它会被返回给平台嵌入层，以便传播给平台上的文本框和非 Flutter 的按键事件处理器。

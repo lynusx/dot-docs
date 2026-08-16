@@ -3,19 +3,19 @@ title: UnconstrainedBox
 slug: UnconstrainedBox-class
 ---
 
-A widget that imposes no constraints on its child, allowing it to render at its "natural" size.
+一个不对其子组件施加任何约束、使其能以"自然"尺寸渲染的组件。
 
-This allows a child to render at the size it would render if it were alone on an infinite canvas with no constraints. This container will then attempt to adopt the same size, within the limits of its own constraints. If it ends up with a different size, it will align the child based on [alignment]. If the box cannot expand enough to accommodate the entire child, the child will be clipped.
+这使得子组件能够以它单独处于一个没有任何约束的无限画布上时所呈现的尺寸进行渲染。该容器随后会尝试在自身约束的限制范围内采用相同的尺寸。如果最终尺寸不同，它会根据 [alignment] 对齐子组件。如果盒子无法扩展到足以容纳整个子组件，子组件会被裁剪。
 
-In debug mode, if the child overflows the container, a warning will be printed on the console, and black and yellow striped areas will appear where the overflow occurs.
+在调试模式下，如果子组件溢出了容器，控制台会打印一条警告，溢出发生的区域会出现黑黄相间的条纹。
 
-See also:
+另请参阅：
 
-- [ConstrainedBox], for a box which imposes constraints on its child.
-- [Align], which loosens the constraints given to the child rather than removing them entirely.
-- [Container], a convenience widget that combines common painting, positioning, and sizing widgets.
-- [OverflowBox], a widget that imposes different constraints on its child than it gets from its parent, possibly allowing the child to overflow the parent.
-- [ConstraintsTransformBox], a widget that sizes its child using a transformed [BoxConstraints], and shows a warning if the child overflows in debug mode.
+- [ConstrainedBox]，一个对其子组件施加约束的盒子。
+- [Align]，放松传给子组件的约束，而不是完全移除约束。
+- [Container]，一个组合了常见绘制、定位和尺寸调整功能的便捷组件。
+- [OverflowBox]，一个对子组件施加与父组件传下来的约束不同的组件，可能允许子组件溢出父组件。
+- [ConstraintsTransformBox]，一个使用变换后的 [BoxConstraints] 来设置子组件尺寸的组件，在调试模式下如果子组件溢出会显示警告。
 
 ## 构造函数
 
@@ -32,35 +32,39 @@ const UnconstrainedBox({
 })
 ```
 
-Creates a widget that imposes no constraints on its child, allowing it to render at its "natural" size. If the child overflows the parents constraints, a warning will be given in debug mode.
+创建一个不对其子组件施加任何约束、使其能以"自然"尺寸渲染的组件。如果子组件溢出了父组件的约束，调试模式下会给出警告。
 
 ## 实例属性
 
 ### alignment
-The alignment to use when laying out the child.
 
-If this is an [AlignmentDirectional], then [textDirection] must not be null.
+布局子组件时使用的对齐方式。
 
-See also:
+如果该值是 [AlignmentDirectional]，那么 [textDirection] 不能为空。
 
-- [Alignment] for non-[Directionality]-aware alignments.
-- [AlignmentDirectional] for [Directionality]-aware alignments.
+另请参阅：
+
+- [Alignment]，用于非 [Directionality] 感知的对齐方式。
+- [AlignmentDirectional]，用于 [Directionality] 感知的对齐方式。
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于该组件之下的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### constrainedAxis
-The axis to retain constraints on, if any.
 
-If not set, or set to null (the default), neither axis will retain its constraints. If set to [Axis.vertical], then vertical constraints will be retained, and if set to [Axis.horizontal], then horizontal constraints will be retained.
+需要保留约束的轴（如果有的话）。
+
+如果未设置，或设为 null（默认值），则两个轴都不会保留约束。如果设为 [Axis.vertical]，则垂直方向的约束会被保留；如果设为 [Axis.horizontal]，则水平方向的约束会被保留。
 
 ### textDirection
-The text direction to use when interpreting the [alignment] if it is an [AlignmentDirectional].
 
+当 [alignment] 是 [AlignmentDirectional] 时，用于解析该 alignment 的文本方向。

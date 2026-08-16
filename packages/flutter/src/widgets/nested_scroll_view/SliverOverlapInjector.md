@@ -3,13 +3,13 @@ title: SliverOverlapInjector
 slug: SliverOverlapInjector-class
 ---
 
-A sliver that has a sliver geometry based on the values stored in a [SliverOverlapAbsorberHandle].
+一个 sliver，其几何信息基于存储在 [SliverOverlapAbsorberHandle] 中的值确定。
 
-The [SliverOverlapAbsorber] must be an earlier descendant of a common ancestor [Viewport], so that it will always be laid out before the [SliverOverlapInjector] during a particular frame.
+[SliverOverlapAbsorber] 必须是共同祖先 [Viewport] 中较早的后代节点，这样才能保证在某一帧中它总是先于 [SliverOverlapInjector] 完成布局。
 
-See also:
+另请参阅：
 
-- [NestedScrollView], which uses a [SliverOverlapAbsorber] to align its children, and which shows sample usage for this class.
+- [NestedScrollView]：使用 [SliverOverlapAbsorber] 来对齐其子级，其文档中展示了该类的使用示例。
 
 ## 构造函数
 
@@ -23,12 +23,12 @@ const SliverOverlapInjector({
 })
 ```
 
-Creates a sliver that is as tall as the value of the given [handle]'s layout extent.
+创建一个高度等于给定 [handle] 的布局范围值的 sliver。
 
 ## 实例属性
 
 ### handle
-The handle to the [SliverOverlapAbsorber] that is feeding this injector.
 
-This should be a handle owned by a [SliverOverlapAbsorber] and a [NestedScrollViewViewport].
+提供给该 injector 数据的 [SliverOverlapAbsorber] 所对应的 handle。
 
+这应该是一个由 [SliverOverlapAbsorber] 和 [NestedScrollViewViewport] 所拥有的 handle。

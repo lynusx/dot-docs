@@ -11,7 +11,6 @@ typedef RouteListFactory =
     )
 ```
 
-Creates a series of one or more routes.
+创建一个或多个路由组成的序列。
 
-Used by [Navigator.onGenerateInitialRoutes].
-
+由 [Navigator.onGenerateInitialRoutes] 使用。

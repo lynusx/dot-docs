@@ -8,9 +8,8 @@ typedef RadioBuilder =
     Widget Function(BuildContext context, ToggleableStateMixin state)
 ```
 
-Signature for [RawRadio.builder].
+[RawRadio.builder] 的函数签名。
 
-The builder can use `state` to determine the state of the radio and build the visual.
+该构建器可以使用 `state` 来确定单选按钮的状态并构建其视觉呈现。
 
 {@macro flutter.widgets.ToggleableStateMixin.buildToggleableWithChild}
-

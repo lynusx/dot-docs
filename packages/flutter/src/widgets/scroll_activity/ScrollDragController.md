@@ -3,11 +3,11 @@ title: ScrollDragController
 slug: ScrollDragController-class
 ---
 
-Scrolls a scroll view as the user drags their finger across the screen.
+随用户手指在屏幕上拖动而滚动某个滚动视图。
 
-See also:
+另请参阅：
 
-- [DragScrollActivity], which is the activity the scroll view performs while a drag is underway.
+- [DragScrollActivity]：拖动进行期间滚动视图所处的活动状态。
 
 ## 构造函数
 
@@ -23,37 +23,45 @@ ScrollDragController({
 })
 ```
 
-Creates an object that scrolls a scroll view as the user drags their finger across the screen.
+创建一个随用户手指在屏幕上拖动而滚动某个滚动视图的对象。
 
 ## 静态属性
 
 ### momentumRetainStationaryDurationThreshold
-Maximum amount of time interval the drag can have consecutive stationary pointer update events before losing the momentum carried from a previous scroll activity.
+
+拖动过程中，指针更新事件连续保持静止状态的最长时间间隔，超过该间隔就会丢失来自先前滚动活动所携带的动量。
 
 ### momentumRetainVelocityThresholdFactor
-The minimum amount of velocity needed to apply the [carriedVelocity] at the end of a drag. Expressed as a factor. For example with a [carriedVelocity] of 2000, we will need a velocity of at least 1000 to apply the [carriedVelocity] as well. If the velocity does not meet the threshold, the [carriedVelocity] is lost. Decided by fair eyeballing with the scroll_overlay platform test.
+
+在拖动结束时应用 [carriedVelocity] 所需的最小速度，以系数形式表示。例如 [carriedVelocity] 为 2000 时，需要至少 1000 的速度才能同时应用该 [carriedVelocity]。如果速度未达到该阈值，[carriedVelocity] 将被丢弃。该值是通过 scroll_overlay 平台测试目测确定的。
 
 ### motionStoppedDurationThreshold
-Maximum amount of time interval the drag can have consecutive stationary pointer update events before needing to break the [motionStartDistanceThreshold] to start motion again.
+
+拖动过程中，指针更新事件连续保持静止状态的最长时间间隔，超过该间隔就需要突破 [motionStartDistanceThreshold] 才能重新开始运动。
 
 ## 实例属性
 
 ### carriedVelocity
-Velocity that was present from a previous [ScrollActivity] when this drag began.
+
+该拖动开始时，来自先前 [ScrollActivity] 所携带的速度。
 
 ### delegate
-no setter
-The object that will actuate the scroll view as the user drags.
+
+无 setter
+在用户拖动时驱动滚动视图的对象。
 
 ### lastDetails
-no setter
-The most recently observed [DragStartDetails], [DragUpdateDetails], or [DragEndDetails] object.
+
+无 setter
+最近观测到的 [DragStartDetails]、[DragUpdateDetails] 或 [DragEndDetails] 对象。
 
 ### motionStartDistanceThreshold
-Amount of pixels in either direction the drag has to move by to start scroll movement again after each time scrolling came to a stop.
+
+每次滚动停止后，拖动需要在任一方向上移动多少像素才能重新开始滚动运动。
 
 ### onDragCanceled
-Called when [dispose] is called.
+
+在调用 [dispose] 时被调用。
 
 ## 实例方法
 
@@ -63,7 +71,7 @@ Called when [dispose] is called.
 void dispose()
 ```
 
-Called by the delegate when it is no longer sending events to this object.
+当 delegate 不再向该对象发送事件时调用。
 
 ### updateDelegate
 
@@ -71,7 +79,6 @@ Called by the delegate when it is no longer sending events to this object.
 void updateDelegate(ScrollActivityDelegate value)
 ```
 
-Updates the controller's link to the [ScrollActivityDelegate].
+更新该控制器与 [ScrollActivityDelegate] 的关联。
 
-This should only be called when a controller is being moved from a defunct (or about-to-be defunct) [ScrollActivityDelegate] object to a new one.
-
+只应在某个控制器从一个失效（或即将失效）的 [ScrollActivityDelegate] 对象转移到新对象时调用此方法。

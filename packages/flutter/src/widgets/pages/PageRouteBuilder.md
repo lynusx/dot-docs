@@ -3,15 +3,15 @@ title: PageRouteBuilder
 slug: PageRouteBuilder-class
 ---
 
-A utility class for defining one-off page routes in terms of callbacks.
+一个用于通过回调来定义一次性页面路由的工具类。
 
-Callers must define the [pageBuilder] function which creates the route's primary contents. To add transitions define the [transitionsBuilder] function.
+调用者必须定义 [pageBuilder] 函数，用于创建该路由的主要内容。要添加过渡效果，需定义 [transitionsBuilder] 函数。
 
-The `T` generic type argument corresponds to the type argument of the created [Route] objects.
+泛型类型参数 `T` 对应于所创建的 [Route] 对象的类型参数。
 
-See also:
+另请参阅：
 
-- [Route], which documents the meaning of the `T` generic type argument.
+- [Route]，其中记录了泛型类型参数 `T` 的含义。
 
 ## 构造函数
 
@@ -35,25 +35,26 @@ PageRouteBuilder({
 })
 ```
 
-Creates a route that delegates to builder callbacks.
+创建一个委托给构建器回调的路由。
 
 ## 实例属性
 
 ### pageBuilder
-{@template flutter.widgets.pageRouteBuilder.pageBuilder}
-Used to build the route's primary contents.
 
-See [ModalRoute.buildPage] for complete definition of the parameters.
+{@template flutter.widgets.pageRouteBuilder.pageBuilder}
+用于构建该路由的主要内容。
+
+关于各参数的完整定义，参见 [ModalRoute.buildPage]。
 {@endtemplate}
 
 ### transitionsBuilder
+
 {@template flutter.widgets.pageRouteBuilder.transitionsBuilder}
-Used to build the route's transitions.
+用于构建该路由的过渡效果。
 
-The [animation] argument drives this route's own entrance and exit transition. The [secondaryAnimation] argument drives transitions for this route when another route is pushed on top of it or popped from above it, if both routes allow transition coordination. See [TransitionRoute.canTransitionTo] and [TransitionRoute.canTransitionFrom].
+[animation] 参数驱动该路由自身的进入和退出过渡。当另一个路由被压入到该路由之上或从其上方弹出时，如果两个路由都允许过渡协调，[secondaryAnimation] 参数会驱动该路由的过渡效果。参见 [TransitionRoute.canTransitionTo] 和 [TransitionRoute.canTransitionFrom]。
 
-See [ModalRoute.buildTransitions] for complete definition of the parameters.
+关于各参数的完整定义，参见 [ModalRoute.buildTransitions]。
 {@endtemplate}
 
-The default transition is a jump cut (i.e. no animation).
-
+默认的过渡效果是直接切换（jump cut），即没有动画。

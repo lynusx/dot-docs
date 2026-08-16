@@ -3,18 +3,18 @@ title: SizeChangedLayoutNotification
 slug: SizeChangedLayoutNotification-class
 ---
 
-Indicates that the size of one of the descendants of the object receiving this notification has changed, and that therefore any assumptions about that layout are no longer valid.
+表示接收该通知的对象的某个后代组件的大小发生了变化，因此关于该布局的任何假设都已不再有效。
 
-For example, sent by the [SizeChangedLayoutNotifier] widget whenever that widget changes size.
+例如，当 [SizeChangedLayoutNotifier] 组件的大小发生变化时，就会由该组件发送此通知。
 
-This notification can be used for triggering repaints, but if you use this notification to trigger rebuilds or relayouts, you'll create a backwards dependency in the frame pipeline because [SizeChangedLayoutNotification]s are generated during layout, which is after the build phase and in the middle of the layout phase. This backwards dependency can lead to visual corruption or lags.
+该通知可用于触发重绘，但如果使用该通知来触发重建或重新布局，就会在帧管线中造成一种反向依赖，因为 [SizeChangedLayoutNotification] 是在布局阶段生成的，而布局阶段是在构建阶段之后、并处于布局阶段之中。这种反向依赖可能导致视觉错乱或卡顿。
 
-See [LayoutChangedNotification] for additional discussion of layout notifications such as this one.
+关于此类布局通知的更多讨论，参见 [LayoutChangedNotification]。
 
-See also:
+另请参阅：
 
-- [SizeChangedLayoutNotifier], which sends this notification.
-- [LayoutChangedNotification], of which this is a subclass.
+- [SizeChangedLayoutNotifier]，发送该通知的组件。
+- [LayoutChangedNotification]，该通知的父类。
 
 ## 构造函数
 
@@ -24,5 +24,4 @@ See also:
 const SizeChangedLayoutNotification()
 ```
 
-Create a new [SizeChangedLayoutNotification].
-
+创建一个新的 [SizeChangedLayoutNotification]。

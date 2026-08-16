@@ -3,22 +3,22 @@ title: RawTooltip
 slug: RawTooltip-class
 ---
 
-A widget that wraps a child to display an informative overlay in response to user interactions, such as hovering or long-pressing.
+一个包裹子组件的组件，用于响应用户交互（例如悬停或长按）而显示一个提供信息的浮层。
 
-Tooltips provide essential context by displaying text labels or brief descriptions that explain the function of a button or other user interface elements.
+提示框（tooltip）通过显示文本标签或简短描述来提供必要的上下文，以解释按钮或其他用户界面元素的功能。
 
-The tooltip can be triggered in several ways:
+提示框可以通过以下几种方式触发：
 
-- By hovering a mouse pointer over the widget.
-- By touch interactions, such as a long press or a tap, depending on the configuration of [triggerMode].
-- Manually, by calling [RawTooltipState.ensureTooltipVisible].
+- 将鼠标指针悬停在组件上。
+- 通过触摸交互触发，例如长按或点击，具体取决于 [triggerMode] 的配置。
+- 手动触发，调用 [RawTooltipState.ensureTooltipVisible]。
 
-See also:
+另请参阅：
 
-- [Tooltip], a Material-themed [RawTooltip].
+- [Tooltip]，一个带 Material 主题的 [RawTooltip]。
 
 {@tool dartpad}
-This example shows how [RawTooltip] can be shown manually with [TooltipTriggerMode.manual] by calling the [TooltipState.ensureTooltipVisible] function.
+此示例展示了如何通过调用 [TooltipState.ensureTooltipVisible] 函数，用 [TooltipTriggerMode.manual] 手动显示 [RawTooltip]。
 
 ** See code in examples/api/lib/widgets/raw_tooltip/raw_tooltip.0.dart **
 {@end-tool}
@@ -46,9 +46,9 @@ const RawTooltip({
 })
 ```
 
-Creates a raw tooltip.
+创建一个原始（raw）提示框。
 
-The [semanticsTooltip], [tooltipBuilder], and [child] arguments are required.
+[semanticsTooltip]、[tooltipBuilder] 和 [child] 参数是必需的。
 
 ## 静态方法
 
@@ -59,106 +59,116 @@ bool dismissAllToolTips()
 ```
 
 {@template flutter.widgets.RawTooltip.dismissAllToolTips}
-Dismiss all of the tooltips that are currently shown on the screen, including those with mouse cursors currently hovering over them.
+关闭当前屏幕上显示的所有提示框，包括鼠标光标当前正悬停其上的那些。
 
-This method returns true if it successfully dismisses at least one tooltip and returns false if there is no tooltip currently displayed.
+如果此方法成功关闭了至少一个提示框，则返回 true；如果当前没有显示任何提示框，则返回 false。
 {@endtemplate}
 
 ## 实例属性
 
 ### animationStyle
-Used to override the curve and duration of the animation that shows and hides the tooltip.
 
-If [AnimationStyle.duration] is provided, it will be used to override the show tooltip animation duration. If it is null, defaults to 150ms.
+用于覆盖显示和隐藏提示框动画的曲线和时长。
 
-If [AnimationStyle.curve] is provided, it will be used to override the show tooltip animation curve. If it is null, defaults to [Curves.fastOutSlowIn].
+如果提供了 [AnimationStyle.duration]，它会被用来覆盖显示提示框动画的时长；如果为 null，默认为 150ms。
 
-If [AnimationStyle.reverseDuration] is provided, it will be used to override the hide tooltip animation duration. If it is null, defaults to 75ms.
+如果提供了 [AnimationStyle.curve]，它会被用来覆盖显示提示框动画的曲线；如果为 null，默认为 [Curves.fastOutSlowIn]。
 
-If [AnimationStyle.reverseCurve] is provided, it will be used to override the hide tooltip animation curve. If it is null, the same curve will be used as for the show tooltip animation.
+如果提供了 [AnimationStyle.reverseDuration]，它会被用来覆盖隐藏提示框动画的时长；如果为 null，默认为 75ms。
 
-To disable the tooltip show/hide animation, use [AnimationStyle.noAnimation].
+如果提供了 [AnimationStyle.reverseCurve]，它会被用来覆盖隐藏提示框动画的曲线；如果为 null，则会使用与显示提示框动画相同的曲线。
+
+要禁用提示框的显示/隐藏动画，请使用 [AnimationStyle.noAnimation]。
 
 ### child
-The widget below this widget in the tree.
 
-The widget returned in [tooltipBuilder] will be shown when the user hovers over this child widget.
+树中位于该组件之下的组件。
+
+当用户悬停在此子组件上时，会显示 [tooltipBuilder] 返回的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### dismissDelay
-{@template flutter.widgets.RawTooltip.dismissDelay}
-The length of time that a pointer must have stopped hovering over a tooltip's widget before the tooltip will be hidden.
 
-Defaults to 100 milliseconds.
+{@template flutter.widgets.RawTooltip.dismissDelay}
+指针必须停止悬停在提示框组件上多长时间后，提示框才会被隐藏。
+
+默认为 100 毫秒。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [touchDelay], which allows configuring the length of time that a tooltip will be visible after touch events are released.
+- [touchDelay]，它允许配置触摸事件释放后提示框保持可见的时长。
 
 ### enableFeedback
+
 {@template flutter.widgets.RawTooltip.enableFeedback}
-Whether the tooltip should provide acoustic and/or haptic feedback.
+提示框是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如，在启用反馈的情况下，Android 上点击会产生点击音效，长按会产生短暂振动。
 
-When null, the default value is true.
+为 null 时，默认值为 true。
 
-See also:
+另请参阅：
 
-- [Feedback], for providing platform-specific feedback to certain actions.
-{@endtemplate}
+- [Feedback]，了解如何为某些操作提供平台特定的反馈。
+  {@endtemplate}
 
 ### enableTapToDismiss
-{@template flutter.widgets.RawTooltip.enableTapToDismiss}
-Whether the tooltip can be dismissed by tap.
 
-The default value is true.
+{@template flutter.widgets.RawTooltip.enableTapToDismiss}
+提示框是否可以通过点击关闭。
+
+默认值为 true。
 {@endtemplate}
 
 ### hoverDelay
-{@template flutter.widgets.RawTooltip.hoverDelay}
-The length of time that a pointer must hover over a tooltip's widget before the tooltip will be shown.
 
-Defaults to 0 milliseconds (the tooltip is shown immediately upon hover).
+{@template flutter.widgets.RawTooltip.hoverDelay}
+指针必须在提示框组件上悬停多长时间后，提示框才会显示。
+
+默认为 0 毫秒（悬停后提示框立即显示）。
 {@endtemplate}
 
 ### ignorePointer
-Whether the tooltip should be invisible to hit testing.
 
-Defaults to false.
+提示框是否应对命中测试不可见。
 
-See also:
+默认为 false。
 
-- [IgnorePointer], for more information about how pointer events are handled or ignored.
+另请参阅：
+
+- [IgnorePointer]，了解指针事件是如何被处理或忽略的更多信息。
 
 ### onTriggered
+
 {@template flutter.widgets.RawTooltip.onTriggered}
-Called when the [RawTooltip] is triggered programmatically, on tap, or on long press.
+当 [RawTooltip] 通过程序调用、点击或长按被触发时调用。
 
-The tooltip is triggered after a tap when [triggerMode] is [TooltipTriggerMode.tap] or after a long press when [triggerMode] is [TooltipTriggerMode.longPress].
+当 [triggerMode] 为 [TooltipTriggerMode.tap] 时，提示框在点击后触发；当 [triggerMode] 为 [TooltipTriggerMode.longPress] 时，提示框在长按后触发。
 
-Hovering over the tooltip with a mouse pointer does not trigger this callback.
+用鼠标指针悬停在提示框上不会触发此回调。
 
-See also:
+另请参阅：
 
-- [TooltipTriggerMode], which defines the different ways a tooltip can be triggered.
-{@endtemplate}
+- [TooltipTriggerMode]，它定义了触发提示框的各种不同方式。
+  {@endtemplate}
 
 ### positionDelegate
+
 {@template flutter.widgets.RawTooltip.positionDelegate}
-A custom position delegate function for computing where the tooltip should be positioned.
+一个用于计算提示框应放置位置的自定义位置 delegate 函数。
 
-If provided, this function will be called with a [TooltipPositionContext] containing all the necessary information for positioning the tooltip. The function should return an [Offset] indicating where to place the tooltip in the closest [Overlay].
+如果提供了此函数，调用时会传入一个包含定位提示框所需全部信息的 [TooltipPositionContext]。该函数应返回一个 [Offset]，指示在最近的 [Overlay] 中应将提示框放置在何处。
 
-This allows for custom positioning such as left/right positioning, or any other arbitrary positioning logic.
+这使得诸如左/右定位或其他任意定位逻辑等自定义定位方式成为可能。
 
-For example, if the [Overlay] takes up the entire screen, returning [Offset.zero] will position the tooltip at the top-left corner of the screen.
+例如，如果 [Overlay] 占据整个屏幕，返回 [Offset.zero] 会将提示框定位在屏幕左上角。
 
-The [TooltipPositionContext] provides information that can be used to position the tooltip relative to the target/child.
+[TooltipPositionContext] 提供了可用于相对目标/子组件定位提示框的信息。
 
-For example:
+例如：
+
 ```dart
 positionDelegate: (TooltipPositionContext context) {
   // Use the context information to position the tooltip to the right of
@@ -170,32 +180,34 @@ positionDelegate: (TooltipPositionContext context) {
 }
 ```
 
-If null, defaults to positioning the tooltip center-aligned and below the target using [positionDependentBox].
+如果为 null，则默认使用 [positionDependentBox] 将提示框定位在目标下方并居中对齐。
 
-See also:
+另请参阅：
 
-- [TooltipPositionContext], which contains the positioning parameters.
-- [TooltipPositionDelegate], the function signature for custom positioning.
-{@endtemplate}
+- [TooltipPositionContext]，它包含定位所需的参数。
+- [TooltipPositionDelegate]，自定义定位所用的函数签名。
+  {@endtemplate}
 
 ### semanticsTooltip
-The text to display in the tooltip's semantics announcement.
 
-This string is used by assistive technologies, most notably screen readers like TalkBack and VoiceOver, to describe the tooltip's purpose.
+在提示框的语义化播报中显示的文本。
 
-Providing a non-empty string adds a [Semantics] tooltip string for assistive technologies. If the tooltip should not have a semantic description, this property must be explicitly set to null.
+辅助技术（最常见的是 TalkBack 和 VoiceOver 等屏幕阅读器）会使用此字符串来描述提示框的用途。
+
+提供一个非空字符串会为辅助技术添加一个 [Semantics] 提示框字符串。如果提示框不应有语义描述，必须将此属性显式设为 null。
 
 ### tooltipBuilder
-Builds the widget that will be displayed in the tooltip's overlay.
 
-The `animation` parameter is an [Animation] that maps to the tooltip's show and hide animation. Its value goes from 0.0 to 1.0 when the tooltip is shown, and from 1.0 to 0.0 when it is hidden.
+构建将在提示框浮层中显示的组件。
 
-This animation can be used to create custom transitions for the tooltip, such as fading or scaling, by wrapping the tooltip's content in a [FadeTransition] or [ScaleTransition] and using the provided `animation`.
+`animation` 参数是一个与提示框显示/隐藏动画相对应的 [Animation]。提示框显示时其值从 0.0 变化到 1.0，隐藏时从 1.0 变化到 0.0。
 
-The characteristics of the animation, such as its duration and curve, can be customized using the [RawTooltip.animationStyle] property.
+可以借助此动画为提示框创建自定义过渡效果，例如淡入淡出或缩放，方法是用 [FadeTransition] 或 [ScaleTransition] 包裹提示框的内容，并使用提供的 `animation`。
+
+动画的特性（例如时长和曲线）可以通过 [RawTooltip.animationStyle] 属性自定义。
 
 {@tool snippet}
-A common use case is to fade the tooltip's content in and out.
+一个常见的用例是让提示框的内容淡入淡出。
 
 ```dart
 RawTooltip(
@@ -213,25 +225,27 @@ RawTooltip(
   child: const Icon(Icons.info),
 )
 ```
+
 {@end-tool}
 
 ### touchDelay
+
 {@template flutter.widgets.RawTooltip.touchDelay}
-The length of time that the tooltip will be shown after a long press is released (if triggerMode is [TooltipTriggerMode.longPress]) or a tap is released (if triggerMode is [TooltipTriggerMode.tap]).
+长按释放后（若 triggerMode 为 [TooltipTriggerMode.longPress]）或点击释放后（若 triggerMode 为 [TooltipTriggerMode.tap]），提示框会保持显示的时长。
 
-This property does not affect mouse pointer devices.
+此属性不影响鼠标指针设备。
 
-Defaults to 1.5 seconds (the tooltip is shown 1.5 seconds after a tap or long press is released).
+默认为 1.5 秒（点击或长按释放后 1.5 秒显示提示框）。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [dismissDelay], which allows configuring the time until a pointer disappears when hovering.
+- [dismissDelay]，它允许配置悬停时指针消失前的时长。
 
 ### triggerMode
+
 {@template flutter.widgets.RawTooltip.triggerMode}
-The [TooltipTriggerMode] that will show the tooltip.
+将会显示提示框的 [TooltipTriggerMode]。
 
-This property does not affect mouse devices. Setting [triggerMode] to [TooltipTriggerMode.manual] will not prevent the tooltip from showing when the mouse cursor hovers over it.
+此属性不影响鼠标设备。将 [triggerMode] 设为 [TooltipTriggerMode.manual] 不会阻止鼠标光标悬停时显示提示框。
 {@endtemplate}
-

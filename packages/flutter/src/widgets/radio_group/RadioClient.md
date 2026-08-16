@@ -3,45 +3,49 @@ title: RadioClient
 slug: RadioClient-mixin
 ---
 
-A client for a [RadioGroupRegistry].
+[RadioGroupRegistry] 的客户端。
 
-This is typically mixed with a [State].
+通常会被混入（mixed with）某个 [State]。
 
-To register to a [RadioGroupRegistry], assign the registry to [registry].
+要向某个 [RadioGroupRegistry] 注册，将该 registry 赋值给 [registry]。
 
-To unregister from previous [RadioGroupRegistry], either assign a different value to [registry] or set it to null.
+要从先前的 [RadioGroupRegistry] 中注销，可以给 [registry] 赋一个不同的值，或将其设为 null。
 
 ## 实例属性
 
 ### enabled
-no setter
-Whether this radio is enabled.
 
-If false, the registry skips this client when handling keyboard navigation.
+无 setter
+该 radio 是否启用。
+
+如果为 false，registry 在处理键盘导航时会跳过该客户端。
 
 ### focusNode
-no setter
-Focus node for this radio.
 
-Used by registry to provide additional feature such as keyboard support.
+无 setter
+该 radio 的焦点节点。
+
+registry 用它来提供键盘支持等附加功能。
 
 ### radioValue
-no setter
-This value this radio represents.
 
-Used by registry to provide additional feature such as keyboard support.
+无 setter
+该 radio 所代表的值。
+
+registry 用它来提供键盘支持等附加功能。
 
 ### registry
-no setter
-The [RadioGroupRegistry] this client register to.
 
-Setting this property automatically register to the new value and unregister the old value.
+无 setter
+该客户端所注册的 [RadioGroupRegistry]。
 
-This should set to null when dispose.
+设置此属性会自动向新值注册，并从旧值注销。
+
+在 dispose 时应将其设为 null。
 
 ### tristate
-no setter
-Whether this radio support toggles.
 
-Used by registry to provide additional feature such as keyboard support.
+无 setter
+该 radio 是否支持切换（toggle）。
 
+registry 用它来提供键盘支持等附加功能。

@@ -7,12 +7,11 @@ slug: ErrorWidgetBuilder-typedef
 typedef ErrorWidgetBuilder = Widget Function(FlutterErrorDetails details)
 ```
 
-Signature for the constructor that is called when an error occurs while building a widget.
+构建组件过程中发生错误时所调用的构造函数的函数签名。
 
-The argument provides information regarding the cause of the error.
+参数提供了关于错误原因的信息。
 
-See also:
+另请参阅：
 
-- [ErrorWidget.builder], which can be set to override the default [ErrorWidget] builder.
-- [FlutterError.reportError], which is typically called with the same [FlutterErrorDetails] object immediately prior to [ErrorWidget.builder] being called.
-
+- [ErrorWidget.builder]：可以设置它来覆盖默认的 [ErrorWidget] 构建器。
+- [FlutterError.reportError]：通常会在调用 [ErrorWidget.builder] 之前，使用同一个 [FlutterErrorDetails] 对象调用它。

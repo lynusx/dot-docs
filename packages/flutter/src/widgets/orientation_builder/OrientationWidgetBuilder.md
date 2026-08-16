@@ -8,7 +8,6 @@ typedef OrientationWidgetBuilder =
     Widget Function(BuildContext context, Orientation orientation)
 ```
 
-Signature for a function that builds a widget given an [Orientation].
+根据给定的 [Orientation] 构建组件的函数签名。
 
-Used by [OrientationBuilder.builder].
-
+由 [OrientationBuilder.builder] 使用。

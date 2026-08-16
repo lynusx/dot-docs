@@ -3,72 +3,83 @@ title: EditableTextState
 slug: EditableTextState-class
 ---
 
-State for an [EditableText].
+[EditableText] 的状态。
 
 ## 实例属性
 
 ### clipboardStatus
-Detects whether the clipboard can paste.
+
+检测剪贴板是否可以粘贴。
 
 ### contextMenuAnchors
-no setter
+
+无 setter
 {@template flutter.widgets.EditableText.getAnchors}
-Returns the anchor points for the default context menu.
+返回默认上下文菜单的锚点。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [contextMenuButtonItems], which provides the [ContextMenuButtonItem]s for the default context menu buttons.
+- [contextMenuButtonItems]，为默认上下文菜单按钮提供 [ContextMenuButtonItem]。
 
 ### contextMenuButtonItems
-no setter
-Returns the [ContextMenuButtonItem]s representing the buttons in this platform's default selection menu for [EditableText].
 
-See also:
+无 setter
+返回一组 [ContextMenuButtonItem]，表示该平台上 [EditableText] 默认选择菜单中的按钮。
 
-- [EditableText.getEditableButtonItems], which performs a similar role, but for any editable field, not just specifically EditableText.
-- [SystemContextMenu.getDefaultItems], which performs a similar role, but for the system-rendered context menu.
-- [SelectableRegionState.contextMenuButtonItems], which performs a similar role but for content that is selectable but not editable.
-- [contextMenuAnchors], which provides the anchor points for the default context menu.
-- [AdaptiveTextSelectionToolbar], which builds the toolbar itself, and can take a list of [ContextMenuButtonItem]s with [AdaptiveTextSelectionToolbar.buttonItems].
-- [AdaptiveTextSelectionToolbar.getAdaptiveButtons], which builds the button Widgets for the current platform given [ContextMenuButtonItem]s.
+另请参阅：
+
+- [EditableText.getEditableButtonItems]，执行类似的角色，但适用于任何可编辑字段，而不仅仅是 EditableText。
+- [SystemContextMenu.getDefaultItems]，执行类似的角色，但适用于系统渲染的上下文菜单。
+- [SelectableRegionState.contextMenuButtonItems]，执行类似的角色，但适用于可选中但不可编辑的内容。
+- [contextMenuAnchors]，为默认上下文菜单提供锚点。
+- [AdaptiveTextSelectionToolbar]，用于构建工具栏本身，可通过 [AdaptiveTextSelectionToolbar.buttonItems] 传入 [ContextMenuButtonItem] 列表。
+- [AdaptiveTextSelectionToolbar.getAdaptiveButtons]，根据给定的 [ContextMenuButtonItem] 为当前平台构建按钮组件。
 
 ### cursorBlinkInterval
-no setter
-The cursor blink interval (the amount of time the cursor is in the "on" state or the "off" state). A complete cursor blink period is twice this value (half on, half off).
+
+无 setter
+光标闪烁间隔（光标处于"开"状态或"关"状态的时长）。一个完整的光标闪烁周期是该值的两倍（一半时间开，一半时间关）。
 
 ### cursorCurrentlyVisible
-no setter
-Whether the blinking cursor is actually visible at this precise moment (it's hidden half the time, since it blinks).
+
+无 setter
+此刻闪烁光标是否实际可见（由于光标处于闪烁状态，一半时间它是隐藏的）。
 
 ### renderEditable
-The renderer for this widget's descendant.
 
-This property is typically used to notify the renderer of input gestures when [RenderEditable.ignorePointer] is true.
+该组件后代的渲染器。
+
+此属性通常用于在 [RenderEditable.ignorePointer] 为 true 时将输入手势通知给渲染器。
 
 ### selectionOverlay
-no setter
-The current status of the text selection handles.
+
+无 setter
+文本选择手柄的当前状态。
 
 ### spellCheckConfiguration
-no setter
-Configuration that determines how spell check will be performed.
 
-If possible, this configuration will contain a default for the [SpellCheckService] if it is not otherwise specified.
+无 setter
+决定如何执行拼写检查的配置。
 
-See also:
-- [DefaultSpellCheckService], the spell check service used by default.
+如果可能，当未另行指定 [SpellCheckService] 时，此配置会包含一个默认值。
+
+另请参阅：
+
+- [DefaultSpellCheckService]，默认使用的拼写检查服务。
 
 ### spellCheckEnabled
-no setter
-Whether or not spell check is enabled.
 
-Spell check is enabled when a [SpellCheckConfiguration] has been specified for the widget.
+无 setter
+是否启用了拼写检查。
+
+当为该组件指定了 [SpellCheckConfiguration] 时，拼写检查即被启用。
 
 ### spellCheckResults
-The most up-to-date spell check results for text input.
 
-These results will be updated via calls to spell check through a [SpellCheckService] and used by this widget to build the [TextSpan] tree for text input and menus for replacement suggestions of misspelled words.
+文本输入最新的拼写检查结果。
+
+这些结果会通过 [SpellCheckService] 的拼写检查调用来更新，并被该组件用于构建文本输入的 [TextSpan] 树，以及拼写错误单词替换建议的菜单。
 
 ## 实例方法
 
@@ -78,9 +89,9 @@ These results will be updated via calls to spell check through a [SpellCheckServ
 void beginBatchEdit()
 ```
 
-Begins a new batch edit, within which new updates made to the text editing value will not be sent to the platform text input plugin.
+开始一次新的批量编辑，在此期间对文本编辑值所做的新更新不会发送给平台文本输入插件。
 
-Batch edits nest. When the outermost batch edit finishes, [endBatchEdit] will attempt to send [currentTextEditingValue] to the text input plugin if it detected a change.
+批量编辑可以嵌套。当最外层的批量编辑结束时，如果检测到变化，[endBatchEdit] 会尝试将 [currentTextEditingValue] 发送给文本输入插件。
 
 ### buildTextSpan
 
@@ -88,9 +99,9 @@ Batch edits nest. When the outermost batch edit finishes, [endBatchEdit] will at
 TextSpan buildTextSpan()
 ```
 
-Builds [TextSpan] from current editing value.
+根据当前编辑值构建 [TextSpan]。
 
-By default makes text in composing range appear as underlined. Descendants can override this method to customize appearance of text.
+默认情况下会使组字范围内的文本呈现为带下划线的样式。子类可以重写此方法以自定义文本外观。
 
 ### buttonItemsForToolbarOptions
 
@@ -100,7 +111,7 @@ List<ContextMenuButtonItem>? buttonItemsForToolbarOptions([
 ])
 ```
 
-Returns the [ContextMenuButtonItem]s for the given [ToolbarOptions].
+返回给定 [ToolbarOptions] 对应的 [ContextMenuButtonItem]。
 
 ### copySelection
 
@@ -108,8 +119,8 @@ Returns the [ContextMenuButtonItem]s for the given [ToolbarOptions].
 void copySelection(SelectionChangedCause cause)
 ```
 
-override
-Copy current selection to [Clipboard].
+重写
+将当前选区复制到 [Clipboard]。
 
 ### cutSelection
 
@@ -117,8 +128,8 @@ Copy current selection to [Clipboard].
 void cutSelection(SelectionChangedCause cause)
 ```
 
-override
-Cut current selection to [Clipboard].
+重写
+将当前选区剪切到 [Clipboard]。
 
 ### endBatchEdit
 
@@ -126,9 +137,9 @@ Cut current selection to [Clipboard].
 void endBatchEdit()
 ```
 
-Ends the current batch edit started by the last call to [beginBatchEdit], and send [currentTextEditingValue] to the text input plugin if needed.
+结束由上一次调用 [beginBatchEdit] 所开始的当前批量编辑，如有需要会将 [currentTextEditingValue] 发送给文本输入插件。
 
-Throws an error in debug mode if this [EditableText] is not in a batch edit.
+如果该 [EditableText] 不处于批量编辑状态，在调试模式下会抛出错误。
 
 ### findSuggestionSpanAtCursorIndex
 
@@ -136,11 +147,11 @@ Throws an error in debug mode if this [EditableText] is not in a batch edit.
 SuggestionSpan? findSuggestionSpanAtCursorIndex(int cursorIndex)
 ```
 
-Finds specified [SuggestionSpan] that matches the provided index using binary search.
+使用二分查找，找到与给定索引匹配的指定 [SuggestionSpan]。
 
-See also:
+另请参阅：
 
-- [SpellCheckSuggestionsToolbar], the Material style spell check suggestions toolbar that uses this method to render the correct suggestions in the toolbar for a misspelled word.
+- [SpellCheckSuggestionsToolbar]，Material 风格的拼写检查建议工具栏，使用此方法为拼写错误的单词在工具栏中渲染正确的建议。
 
 ### getGlyphHeights
 
@@ -148,11 +159,11 @@ See also:
 ({double startGlyphHeight, double endGlyphHeight}) getGlyphHeights()
 ```
 
-Gets the line heights at the start and end of the selection for the given [EditableTextState].
+获取给定 [EditableTextState] 中选区起始和末尾处的行高。
 
-See also:
+另请参阅：
 
-- [TextSelectionToolbarAnchors.getSelectionRect], which depends on this information.
+- [TextSelectionToolbarAnchors.getSelectionRect]，依赖此信息。
 
 ### hideMagnifier
 
@@ -160,7 +171,7 @@ See also:
 void hideMagnifier()
 ```
 
-Hides the magnifier.
+隐藏放大镜。
 
 ### lookUpSelection
 
@@ -168,11 +179,11 @@ Hides the magnifier.
 Future<void> lookUpSelection(SelectionChangedCause cause)
 ```
 
-Look up the current selection, as in the "Look Up" edit menu button on iOS.
+查询当前选区，如同 iOS 上编辑菜单里的"查询"按钮。
 
-Currently this is only implemented for iOS.
+目前仅在 iOS 上实现。
 
-Throws an error if the selection is empty or collapsed.
+如果选区为空或已收缩，会抛出错误。
 
 ### pasteText
 
@@ -180,8 +191,8 @@ Throws an error if the selection is empty or collapsed.
 Future<void> pasteText(SelectionChangedCause cause)
 ```
 
-override
-Paste text from [Clipboard].
+重写
+从 [Clipboard] 粘贴文本。
 
 ### requestKeyboard
 
@@ -189,9 +200,9 @@ Paste text from [Clipboard].
 void requestKeyboard()
 ```
 
-Express interest in interacting with the keyboard.
+表达与键盘交互的意愿。
 
-If this control is already attached to the keyboard, this function will request that the keyboard become visible. Otherwise, this function will ask the focus system that it become focused. If successful in acquiring focus, the control will then attach to the keyboard and request that the keyboard become visible.
+如果该控件已经连接到键盘，此函数会请求让键盘可见。否则，此函数会向焦点系统请求获得焦点。如果成功获得焦点，该控件随后会连接到键盘并请求键盘变为可见。
 
 ### searchWebForSelection
 
@@ -199,11 +210,11 @@ If this control is already attached to the keyboard, this function will request 
 Future<void> searchWebForSelection(SelectionChangedCause cause)
 ```
 
-Launch a web search on the current selection, as in the "Search Web" edit menu button on iOS.
+对当前选区发起网页搜索，如同 iOS 上编辑菜单里的"网页搜索"按钮。
 
-Currently this is only implemented for iOS.
+目前仅在 iOS 上实现。
 
-When 'obscureText' is true or the selection is empty, this function will not do anything
+当 'obscureText' 为 true 或选区为空时，此函数不会执行任何操作。
 
 ### selectAll
 
@@ -211,8 +222,8 @@ When 'obscureText' is true or the selection is empty, this function will not do 
 void selectAll(SelectionChangedCause cause)
 ```
 
-override
-Select the entire text value.
+重写
+选中整个文本值。
 
 ### shareSelection
 
@@ -220,11 +231,11 @@ Select the entire text value.
 Future<void> shareSelection(SelectionChangedCause cause)
 ```
 
-Launch the share interface for the current selection, as in the "Share..." edit menu button on iOS.
+为当前选区启动分享界面，如同 iOS 上编辑菜单里的"分享……"按钮。
 
-Currently this is only implemented for iOS and Android.
+目前仅在 iOS 和 Android 上实现。
 
-When 'obscureText' is true or the selection is empty, this function will not do anything
+当 'obscureText' 为 true 或选区为空时，此函数不会执行任何操作。
 
 ### showMagnifier
 
@@ -232,11 +243,11 @@ When 'obscureText' is true or the selection is empty, this function will not do 
 void showMagnifier(Offset positionToShow)
 ```
 
-Shows the magnifier at the position given by `positionToShow`, if no magnifier exists.
+如果当前不存在放大镜，则在 `positionToShow` 给定的位置显示放大镜。
 
-Updates the magnifier to the position given by `positionToShow`, if a magnifier exits.
+如果放大镜已存在，则将其更新到 `positionToShow` 给定的位置。
 
-Does nothing if a magnifier couldn't be shown, such as when the selection overlay does not currently exist.
+如果无法显示放大镜（例如选区浮层当前不存在），则不执行任何操作。
 
 ### showSpellCheckSuggestionsToolbar
 
@@ -244,7 +255,7 @@ Does nothing if a magnifier couldn't be shown, such as when the selection overla
 bool showSpellCheckSuggestionsToolbar()
 ```
 
-Shows toolbar with spell check suggestions of misspelled words that are available for click-and-replace.
+显示工具栏，其中包含可供点击替换的拼写错误单词的拼写检查建议。
 
 ### showToolbar
 
@@ -252,10 +263,10 @@ Shows toolbar with spell check suggestions of misspelled words that are availabl
 bool showToolbar()
 ```
 
-override
-Shows the selection toolbar at the location of the current cursor.
+重写
+在当前光标位置显示选择工具栏。
 
-Returns `false` if a toolbar couldn't be shown, such as when the toolbar is already shown, or when no text selection currently exists.
+如果无法显示工具栏（例如工具栏已经显示，或当前不存在文本选区），返回 `false`。
 
 ### toggleToolbar
 
@@ -263,5 +274,5 @@ Returns `false` if a toolbar couldn't be shown, such as when the toolbar is alre
 void toggleToolbar([bool hideHandles = true])
 ```
 
-Toggles the visibility of the toolbar.
-
+切换工具栏的可见性。
+</content>

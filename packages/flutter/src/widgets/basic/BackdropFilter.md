@@ -3,20 +3,20 @@ title: BackdropFilter
 slug: BackdropFilter-class
 ---
 
-A widget that applies a filter to the existing painted content and then paints [child].
+一个对已绘制的现有内容应用滤镜、然后绘制 [child] 的组件。
 
-The filter will be applied to all the area within its parent or ancestor widget's clip. If there's no clip, the filter will be applied to the full screen.
+滤镜会应用于其父组件或祖先组件裁剪区域内的所有区域。如果没有裁剪，滤镜会应用于整个屏幕。
 
-The results of the filter will be blended back into the background using the [blendMode] parameter.
+滤镜的结果会通过 [blendMode] 参数与背景混合。
 {@template flutter.widgets.BackdropFilter.blendMode}
-The only value for [blendMode] that is supported on all platforms is [BlendMode.srcOver] which works well for most scenes. But that value may produce surprising results when a parent of the [BackdropFilter] uses a temporary buffer, or save layer, as does an [Opacity] widget. In that situation, a value of [BlendMode.src] can produce more pleasing results.
+[blendMode] 在所有平台上都支持的唯一取值是 [BlendMode.srcOver]，它适用于大多数场景。但当 [BackdropFilter] 的父组件使用了临时缓冲区（即保存图层，save layer），例如 [Opacity] 组件那样，这个值可能会产生出人意料的结果。在这种情况下，使用 [BlendMode.src] 可以获得更理想的效果。
 {@endtemplate}
 
-Multiple backdrop filters can be combined into a single rendering operation by the Flutter engine if these backdrop filters widgets all share a common [BackdropKey]. The backdrop key uniquely identifies the input for a backdrop filter, and when shared, indicates the filtering can be performed once. This can significantly reduce the overhead of using multiple backdrop filters in a scene. The key can either be provided manually via the `backdropKey` constructor parameter or looked up from a [BackdropGroup] inherited widget via the `.grouped` constructor.
+如果多个背景滤镜组件共享同一个 [BackdropKey]，Flutter 引擎可以将它们合并为一次渲染操作。背景键（backdrop key）唯一标识一个背景滤镜的输入，共享时表示滤镜只需执行一次。这可以显著降低在一个场景中使用多个背景滤镜的开销。这个键既可以通过 `backdropKey` 构造函数参数手动提供，也可以通过 `.grouped` 构造函数从 [BackdropGroup] 这个 InheritedWidget 中查找获得。
 
-Backdrop filters that overlap with each other should not use the same backdrop key, otherwise the results may look as if only one filter is applied in the overlapping regions.
+彼此重叠的背景滤镜不应使用相同的背景键，否则在重叠区域的结果可能看起来像只应用了一个滤镜。
 
-The following snippet demonstrates how to use the backdrop key to allow each list item to have an efficient blur. The engine will perform only one backdrop blur but the results will be visually identical to multiple blurs.
+以下代码片段演示了如何使用背景键，让每个列表项都能高效地实现模糊效果。引擎只会执行一次背景模糊，但视觉效果与多次模糊完全相同。
 
 ```dart
  Widget build(BuildContext context) {
@@ -47,7 +47,7 @@ The following snippet demonstrates how to use the backdrop key to allow each lis
 
 {@tool snippet}
 
-If the [BackdropFilter] needs to be applied to an area that exactly matches its child, wraps the [BackdropFilter] with a clip widget that clips exactly to that child.
+如果需要将 [BackdropFilter] 精确地应用到与其子组件完全匹配的区域，可以用一个精确裁剪到该子组件的裁剪组件包裹 [BackdropFilter]。
 
 ```dart
 Stack(
@@ -73,17 +73,18 @@ Stack(
   ],
 )
 ```
+
 {@end-tool}
 
-This effect is relatively expensive, especially if the filter is non-local, such as a blur.
+这种效果的开销相对较大，尤其是当滤镜是非局部的（non-local）时，比如模糊。
 
-If all you want to do is apply an [ImageFilter] to a single widget (as opposed to applying the filter to everything _beneath_ a widget), use [ImageFiltered] instead. For that scenario, [ImageFiltered] is both easier to use and less expensive than [BackdropFilter].
+如果你只是想将一个 [ImageFilter] 应用到单个组件上（而不是应用到某个组件_下方_的所有内容），请改用 [ImageFiltered]。对于这种场景，[ImageFiltered] 比 [BackdropFilter] 既更易用，开销也更小。
 
 {@tool snippet}
 
-This example shows how the common case of applying a [BackdropFilter] blur to a single sibling can be replaced with an [ImageFiltered] widget. This code is generally simpler and the performance will be improved dramatically for complex filters like blurs.
+本示例展示了如何将对单个兄弟组件应用 [BackdropFilter] 模糊这种常见情形，替换为使用 [ImageFiltered] 组件。这样写通常更简单，而且对于模糊这类复杂滤镜，性能会有显著提升。
 
-The implementation below is unnecessarily expensive.
+下面这种实现方式的开销是不必要的高。
 
 ```dart
  Widget buildBackdrop() {
@@ -99,10 +100,11 @@ The implementation below is unnecessarily expensive.
    );
  }
 ```
+
 {@end-tool}
 {@tool snippet}
 
-Instead consider the following approach which directly applies a blur to the child widget.
+不妨考虑改用以下方式，直接对子组件应用模糊。
 
 ```dart
  Widget buildFilter() {
@@ -112,14 +114,15 @@ Instead consider the following approach which directly applies a blur to the chi
    );
  }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ImageFiltered], which applies an [ImageFilter] to its child.
-- [DecoratedBox], which draws a background under (or over) a widget.
-- [Opacity], which changes the opacity of the widget itself.
-- https://flutter.dev/go/ios-platformview-backdrop-filter-blur for details and restrictions when an iOS PlatformView needs to be blurred.
+- [ImageFiltered]，它会为其子组件应用一个 [ImageFilter]。
+- [DecoratedBox]，它会在一个组件下方（或上方）绘制背景。
+- [Opacity]，它会改变组件自身的不透明度。
+- 关于需要对 iOS PlatformView 进行模糊处理时的细节和限制，请参阅 https://flutter.dev/go/ios-platformview-backdrop-filter-blur。
 
 ## 构造函数
 
@@ -137,11 +140,11 @@ const BackdropFilter({
 })
 ```
 
-Creates a backdrop filter.
+创建一个背景滤镜。
 
-The [blendMode] argument will default to [BlendMode.srcOver] and must not be null if provided.
+[blendMode] 参数默认值为 [BlendMode.srcOver]，如果提供了该参数则不能为 null。
 
-Exactly one of [filter] or [filterConfig] must be provided. Providing both or neither will result in an assertion error.
+必须且只能提供 [filter] 或 [filterConfig] 二者之一。同时提供或都不提供都会导致断言错误。
 
 ### grouped
 
@@ -156,42 +159,46 @@ const BackdropFilter.grouped({
 })
 ```
 
-Creates a backdrop filter that groups itself with the nearest parent [BackdropGroup].
+创建一个背景滤镜，它会与最近的父级 [BackdropGroup] 分为一组。
 
-The [blendMode] argument will default to [BlendMode.srcOver] and must not be null if provided.
+[blendMode] 参数默认值为 [BlendMode.srcOver]，如果提供了该参数则不能为 null。
 
-This constructor will automatically look up the nearest [BackdropGroup] and will share the backdrop input with sibling and child [BackdropFilter] widgets.
+这个构造函数会自动查找最近的 [BackdropGroup]，并与兄弟节点和子节点中的 [BackdropFilter] 组件共享背景输入。
 
-Exactly one of [filter] or [filterConfig] must be provided. Providing both or neither will result in an assertion error.
+必须且只能提供 [filter] 或 [filterConfig] 二者之一。同时提供或都不提供都会导致断言错误。
 
 ## 实例属性
 
 ### backdropGroupKey
-The [BackdropKey] that identifies the backdrop this filter will apply to.
 
-The default value for the backdrop key is `null`.
+标识此滤镜将应用于哪个背景的 [BackdropKey]。
+
+背景键的默认值为 `null`。
 
 ### blendMode
-The blend mode to use to apply the filtered background content onto the background surface.
+
+用于将经过滤镜处理的背景内容混合到背景表面上的混合模式。
 
 {@macro flutter.widgets.BackdropFilter.blendMode}
 
 ### enabled
-Whether or not to apply the backdrop filter operation to the child of this widget.
 
-Prefer setting enabled to `false` instead of creating a "no-op" filter type for performance reasons.
+是否对该组件的子组件应用背景滤镜操作。
+
+出于性能考虑，推荐将 enabled 设为 `false`，而不是创建一个"空操作"（no-op）类型的滤镜。
 
 ### filter
-The image filter to apply to the existing painted content before painting the child.
 
-For example, consider using [ImageFilter.blur] to create a backdrop blur effect.
+在绘制子组件之前，应用于已绘制的现有内容的图像滤镜。
 
-The [filter] parameter is equivalent to [filterConfig] (with the help of the [ImageFilterConfig.new] constructor), except for features only supported by [ImageFilterConfig] (such as the `bounds` parameter in [ImageFilterConfig.blur]).
+例如，可以考虑使用 [ImageFilter.blur] 来创建背景模糊效果。
+
+[filter] 参数与 [filterConfig]（借助 [ImageFilterConfig.new] 构造函数）等效，区别仅在于一些只有 [ImageFilterConfig] 才支持的特性（例如 [ImageFilterConfig.blur] 中的 `bounds` 参数）。
 
 ### filterConfig
-The configuration for the image filter to apply to the existing painted content.
 
-For example, consider using [ImageFilterConfig.blur] to create a backdrop blur effect.
+应用于已绘制现有内容的图像滤镜的配置。
 
-The [filterConfig] parameter is equivalent to [filter] (with the help of the [ImageFilterConfig.new] constructor), except for features only supported by [ImageFilterConfig] (such as the `bounds` parameter in [ImageFilterConfig.blur]).
+例如，可以考虑使用 [ImageFilterConfig.blur] 来创建背景模糊效果。
 
+[filterConfig] 参数与 [filter]（借助 [ImageFilterConfig.new] 构造函数）等效，区别仅在于一些只有 [ImageFilterConfig] 才支持的特性（例如 [ImageFilterConfig.blur] 中的 `bounds` 参数）。

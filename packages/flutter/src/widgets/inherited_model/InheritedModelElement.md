@@ -3,7 +3,7 @@ title: InheritedModelElement
 slug: InheritedModelElement-class
 ---
 
-An [Element] that uses a [InheritedModel] as its configuration.
+一个以 [InheritedModel] 作为其配置的 [Element]。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Element] that uses a [InheritedModel] as its configuration.
 InheritedModelElement(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
-
+创建一个以给定组件作为其配置的元素。

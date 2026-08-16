@@ -3,11 +3,10 @@ title: widgets
 slug: widgets-library
 ---
 
-The Flutter widgets framework.
+Flutter 组件（widgets）框架。
 
-To use, import `package:flutter/widgets.dart`.
+使用时导入 `package:flutter/widgets.dart`。
 
-See also:
+另请参阅：
 
-- [flutter.dev/widgets](https://flutter.dev/widgets/) for a catalog of commonly-used Flutter widgets.
-
+- [flutter.dev/widgets](https://flutter.dev/widgets/)，其中收录了常用 Flutter 组件的目录。

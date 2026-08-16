@@ -3,7 +3,7 @@ title: DirectionalCaretMovementIntent
 slug: DirectionalCaretMovementIntent-class
 ---
 
-A [DirectionalTextEditingIntent] that moves the caret or the selection to a new location.
+一个将插入符或选区移动到新位置的 [DirectionalTextEditingIntent]。
 
 ## 构造函数
 
@@ -18,26 +18,28 @@ const DirectionalCaretMovementIntent(
 ])
 ```
 
-Creates a [DirectionalCaretMovementIntent].
+创建一个 [DirectionalCaretMovementIntent]。
 
 ## 实例属性
 
 ### collapseAtReversal
-Whether to collapse the selection when it would otherwise reverse order.
 
-For example, consider when forward is true and the extent is before the base. If collapseAtReversal is true, then this will cause the selection to collapse at the base. If it's false, then the extent will be placed at the linebreak, reversing the order of base and offset.
+当选区方向本会发生反转时，是否要将其折叠。
 
-Cannot be true when collapseSelection is true.
+例如，考虑 forward 为 true 且 extent 位于 base 之前的情况：如果 collapseAtReversal 为 true，选区会在 base 处折叠；如果为 false，extent 会被放置在换行处，从而使 base 和 offset 的顺序发生反转。
+
+当 collapseSelection 为 true 时，此属性不能为 true。
 
 ### collapseSelection
-Whether this [Intent] should make the selection collapsed (so it becomes a caret), after the movement.
 
-When [collapseSelection] is false, the input field typically only moves the current [TextSelection.extent] to the new location, while maintains the current [TextSelection.base] location.
+移动完成后，此 [Intent] 是否应使选区折叠（从而变为一个插入符）。
 
-When [collapseSelection] is true, the input field typically should move both the [TextSelection.base] and the [TextSelection.extent] to the new location.
+当 [collapseSelection] 为 false 时，输入框通常只会把当前的 [TextSelection.extent] 移动到新位置，同时保持当前 [TextSelection.base] 的位置不变。
+
+当 [collapseSelection] 为 true 时，输入框通常应把 [TextSelection.base] 和 [TextSelection.extent] 都移动到新位置。
 
 ### continuesAtWrap
-Whether or not to continue to the next line at a wordwrap.
 
-If true, when an [Intent] to go to the beginning/end of a wordwrapped line is received and the selection is already at the beginning/end of the line, then the selection will be moved to the next/previous line. If false, the selection will remain at the wordwrap.
+是否在自动换行处继续移动到下一行。
 
+如果为 true，当收到一个要移动到自动换行行的开头/结尾的 [Intent]，且选区已经位于该行的开头/结尾时，选区会被移动到下一行/上一行。如果为 false，选区会停留在自动换行处。

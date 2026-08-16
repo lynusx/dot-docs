@@ -12,9 +12,8 @@ typedef DragTargetBuilder<T> =
     )
 ```
 
-Signature for building children of a [DragTarget].
+用于构建 [DragTarget] 子组件的构建器签名。
 
-The `candidateData` argument contains the list of drag data that is hovering over this [DragTarget] and that has passed [DragTarget.onWillAcceptWithDetails]. The `rejectedData` argument contains the list of drag data that is hovering over this [DragTarget] and that will not be accepted by the [DragTarget].
+`candidateData` 参数包含悬停在此 [DragTarget] 上方、且已通过 [DragTarget.onWillAcceptWithDetails] 的拖动数据列表。`rejectedData` 参数包含悬停在此 [DragTarget] 上方、但不会被该 [DragTarget] 接受的拖动数据列表。
 
-Used by [DragTarget.builder].
-
+由 [DragTarget.builder] 使用。

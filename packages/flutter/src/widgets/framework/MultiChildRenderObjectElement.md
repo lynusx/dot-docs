@@ -3,14 +3,14 @@ title: MultiChildRenderObjectElement
 slug: MultiChildRenderObjectElement-class
 ---
 
-An [Element] that uses a [MultiChildRenderObjectWidget] as its configuration.
+以 [MultiChildRenderObjectWidget] 作为其配置的 [Element]。
 
-This element subclass can be used for [RenderObjectWidget]s whose [RenderObject]s use the [ContainerRenderObjectMixin] mixin with a parent data type that implements [ContainerParentDataMixin<RenderObject>]. Such widgets are expected to inherit from [MultiChildRenderObjectWidget].
+这个元素子类可用于 [RenderObject] 使用了 [ContainerRenderObjectMixin] 混入、且父数据类型实现了 [ContainerParentDataMixin<RenderObject>] 的 [RenderObjectWidget]。这类组件应当继承自 [MultiChildRenderObjectWidget]。
 
-See also:
+另请参阅：
 
-- [IndexedSlot], which is used as [Element.slot]s for the children of a [MultiChildRenderObjectElement].
-- [RenderObjectElement.updateChildren], which discusses why [IndexedSlot] is used for the slots of the children.
+- [IndexedSlot]：被用作 [MultiChildRenderObjectElement] 子元素的 [Element.slot]。
+- [RenderObjectElement.updateChildren]：讨论了为什么子元素的槽位使用 [IndexedSlot]。
 
 ## 构造函数
 
@@ -20,13 +20,13 @@ See also:
 MultiChildRenderObjectElement(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
+创建一个以给定组件作为其配置的元素。
 
 ## 实例属性
 
 ### children
-no setter
-The current list of children of this element.
 
-This list is filtered to hide elements that have been forgotten (using [forgetChild]).
+无设置方法
+此元素当前的子元素列表。
 
+这个列表经过过滤，隐藏了已经被遗忘（通过 [forgetChild]）的元素。

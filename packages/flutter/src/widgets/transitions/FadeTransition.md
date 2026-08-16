@@ -3,33 +3,33 @@ title: FadeTransition
 slug: FadeTransition-class
 ---
 
-Animates the opacity of a widget.
+对组件的不透明度做动画。
 
-For a widget that automatically animates between the sizes of two children, fading between them, see [AnimatedCrossFade].
+如果需要在两个子组件的尺寸之间自动过渡并实现淡入淡出效果的组件，参见 [AnimatedCrossFade]。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=rLwWVbv3xDQ}
 
-Here's an illustration of the [FadeTransition] widget, with it's [opacity] animated by a [CurvedAnimation] set to [Curves.fastOutSlowIn]:
+下图展示了 [FadeTransition] 组件的效果，其 [opacity] 由设置为 [Curves.fastOutSlowIn] 的 [CurvedAnimation] 驱动：
 
 {@tool dartpad}
-The following code implements the [FadeTransition] using the Flutter logo:
+以下代码使用 Flutter 徽标实现了 [FadeTransition]：
 
 ** See code in examples/api/lib/widgets/transitions/fade_transition.0.dart **
 {@end-tool}
 
-## Hit testing
+## 命中测试
 
-Setting the [opacity] to zero does not prevent hit testing from being applied to the descendants of the [FadeTransition] widget. This can be confusing for the user, who may not see anything, and may believe the area of the interface where the [FadeTransition] is hiding a widget to be non-interactive.
+将 [opacity] 设为零并不会阻止对 [FadeTransition] 组件后代进行命中测试。这可能会让用户感到困惑——用户什么都看不到，却可能以为界面中 [FadeTransition] 隐藏组件的那块区域是不可交互的。
 
-With certain widgets, such as [Flow], that compute their positions only when they are painted, this can actually lead to bugs (from unexpected geometry to exceptions), because those widgets are not painted by the [FadeTransition] widget at all when the [opacity] animation reaches zero.
+对于某些组件（例如 [Flow]），它们只在绘制时才计算自身位置，因此这种情况实际上可能导致 bug（从意外的几何形状到异常都有可能），因为当 [opacity] 动画归零后，[FadeTransition] 根本不会绘制这些组件。
 
-To avoid such problems, it is generally a good idea to combine this widget with an [IgnorePointer] that one enables when the [opacity] animation reaches zero. This prevents interactions with any children in the subtree when the [child] is not visible. For performance reasons, when implementing this, care should be taken not to rebuild the relevant widget (e.g. by calling [State.setState]) except at the transition point.
+为避免此类问题，通常建议将该组件与 [IgnorePointer] 搭配使用，在 [opacity] 动画归零时启用 [IgnorePointer]。这样可以在 [child] 不可见时阻止子树中任何子组件的交互。出于性能考虑，在实现该逻辑时应注意，除了过渡发生的那一刻之外，不要重建相关组件（例如通过调用 [State.setState]）。
 
-See also:
+另请参阅：
 
-- [Opacity], which does not animate changes in opacity.
-- [AnimatedOpacity], which animates changes in opacity without taking an explicit [Animation] argument.
-- [SliverFadeTransition], the sliver version of this widget.
+- [Opacity]：不会对不透明度的变化做动画。
+- [AnimatedOpacity]：无需显式传入 [Animation] 参数即可对不透明度的变化做动画。
+- [SliverFadeTransition]：本组件的 sliver 版本。
 
 ## 构造函数
 
@@ -44,19 +44,20 @@ const FadeTransition({
 })
 ```
 
-Creates an opacity transition.
+创建一个不透明度过渡效果。
 
 ## 实例属性
 
 ### alwaysIncludeSemantics
-Whether the semantic information of the children is always included.
 
-Defaults to false.
+是否始终包含子组件的语义信息。
 
-When true, regardless of the opacity settings the child semantic information is exposed as if the widget were fully visible. This is useful in cases where labels may be hidden during animations that would otherwise contribute relevant semantics.
+默认为 false。
+
+当为 true 时，无论不透明度如何设置，子组件的语义信息都会像该组件完全可见一样被暴露出来。这在某些场景中很有用：动画过程中标签可能被隐藏，但本应贡献相关语义信息。
 
 ### opacity
-The animation that controls the opacity of the child.
 
-If the current value of the opacity animation is v, the child will be painted with an opacity of v. For example, if v is 0.5, the child will be blended 50% with its background. Similarly, if v is 0.0, the child will be completely transparent.
+控制子组件不透明度的动画。
 
+如果不透明度动画的当前值为 v，子组件将以 v 的不透明度进行绘制。例如，若 v 为 0.5，子组件会与其背景以 50% 的比例混合；同理，若 v 为 0.0，子组件将完全透明。

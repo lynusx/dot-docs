@@ -3,11 +3,11 @@ title: DismissUpdateDetails
 slug: DismissUpdateDetails-class
 ---
 
-Details for [DismissUpdateCallback].
+[DismissUpdateCallback] 的详细信息。
 
-See also:
+另请参阅：
 
-- [Dismissible.onUpdate], which receives this information.
+- [Dismissible.onUpdate]，用于接收此信息。
 
 ## 构造函数
 
@@ -22,25 +22,28 @@ DismissUpdateDetails({
 })
 ```
 
-Create a new instance of [DismissUpdateDetails].
+创建一个新的 [DismissUpdateDetails] 实例。
 
 ## 实例属性
 
 ### direction
-The direction that the dismissible is being dragged.
+
+可关闭组件（dismissible）被拖动的方向。
 
 ### previousReached
-Whether the dismiss threshold was reached the last time this callback was invoked.
 
-This can be used in conjunction with [DismissUpdateDetails.reached] to catch the moment that the [Dismissible] is dragged across the threshold.
+上一次调用此回调时是否已达到关闭阈值。
+
+可以将其与 [DismissUpdateDetails.reached] 结合使用，从而捕捉到 [Dismissible] 被拖动越过阈值的那一刻。
 
 ### progress
-The offset ratio of the dismissible in its parent container.
 
-A value of 0.0 represents the normal position and 1.0 means the child is completely outside its parent.
+可关闭组件相对于其父容器的偏移比例。
 
-This can be used to synchronize other elements to what the dismissible is doing on screen, e.g. using this value to set the opacity thereby fading dismissible as it's dragged offscreen.
+值为 0.0 表示处于正常位置，值为 1.0 表示子组件已完全移出父容器之外。
+
+这可用于将屏幕上其他元素与可关闭组件的状态同步，例如用该值设置透明度，从而在组件被拖出屏幕时使其逐渐淡出。
 
 ### reached
-Whether the dismiss threshold is currently reached.
 
+当前是否已达到关闭阈值。

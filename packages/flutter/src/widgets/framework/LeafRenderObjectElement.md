@@ -3,7 +3,7 @@ title: LeafRenderObjectElement
 slug: LeafRenderObjectElement-class
 ---
 
-An [Element] that uses a [LeafRenderObjectWidget] as its configuration.
+以 [LeafRenderObjectWidget] 作为其配置的 [Element]。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Element] that uses a [LeafRenderObjectWidget] as its configuration.
 LeafRenderObjectElement(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
-
+创建一个以给定组件作为其配置的元素。

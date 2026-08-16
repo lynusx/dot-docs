@@ -3,13 +3,13 @@ title: IndexedSemantics
 slug: IndexedSemantics-class
 ---
 
-A widget that annotates the child semantics with an index.
+一个用索引标注子组件语义的组件。
 
-Semantic indexes are used by TalkBack/Voiceover to make announcements about the current scroll state. Certain widgets like the [ListView] will automatically provide a child index for building semantics. A user may wish to manually provide semantic indexes if not all child of the scrollable contribute semantics.
+语义索引被 TalkBack/Voiceover 用来播报当前的滚动状态。某些组件（如 [ListView]）会自动为构建语义提供子组件索引。如果可滚动组件的子组件并非全部都贡献语义，用户可能希望手动提供语义索引。
 
 {@tool snippet}
 
-The example below handles spacers in a scrollable that don't contribute semantics. The automatic indexes would give the spaces a semantic index, causing scroll announcements to erroneously state that there are four items visible.
+以下示例处理了一个可滚动组件中不贡献语义的间隔组件（spacer）。自动索引会给这些间隔组件也分配一个语义索引，导致滚动播报错误地声明当前有四个可见项。
 
 ```dart
 ListView(
@@ -23,11 +23,12 @@ ListView(
   ],
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [CustomScrollView], for an explanation of index semantics.
+- [CustomScrollView]，其中有关于索引语义的说明。
 
 ## 构造函数
 
@@ -37,10 +38,10 @@ See also:
 const IndexedSemantics({Key? key, required int index, Widget? child})
 ```
 
-Creates a widget that annotated the first child semantics node with an index.
+创建一个用索引标注其第一个子语义节点的组件。
 
 ## 实例属性
 
 ### index
-The index used to annotate the first child semantics node.
 
+用于标注第一个子语义节点的索引。

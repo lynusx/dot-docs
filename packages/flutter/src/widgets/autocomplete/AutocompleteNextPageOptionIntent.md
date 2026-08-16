@@ -3,7 +3,7 @@ title: AutocompleteNextPageOptionIntent
 slug: AutocompleteNextPageOptionIntent-class
 ---
 
-An [Intent] to highlight the option one page after the currently highlighted option in the autocomplete list.
+用于高亮自动补全列表中当前高亮选项后一页对应选项的 [Intent]。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Intent] to highlight the option one page after the currently highlighted opt
 const AutocompleteNextPageOptionIntent()
 ```
 
-Creates an instance of AutocompleteNextPageOptionIntent.
-
+创建一个 AutocompleteNextPageOptionIntent 实例。

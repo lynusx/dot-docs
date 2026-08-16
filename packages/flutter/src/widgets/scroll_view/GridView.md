@@ -3,48 +3,48 @@ title: GridView
 slug: GridView-class
 ---
 
-A scrollable, 2D array of widgets.
+可滚动的二维组件数组。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=bLOtZDTm4H8}
 
-The main axis direction of a grid is the direction in which it scrolls (the [scrollDirection]).
+网格的主轴方向就是它滚动的方向（[scrollDirection]）。
 
-The most commonly used grid layouts are [GridView.count], which creates a layout with a fixed number of tiles in the cross axis, and [GridView.extent], which creates a layout with tiles that have a maximum cross-axis extent. A custom [SliverGridDelegate] can produce an arbitrary 2D arrangement of children, including arrangements that are unaligned or overlapping.
+最常用的网格布局是 [GridView.count]（创建交叉轴上固定数量瓦片的布局）和 [GridView.extent]（创建交叉轴最大尺寸受限的瓦片布局）。自定义的 [SliverGridDelegate] 可以生成任意的二维子组件排列方式，包括不对齐或重叠的排列。
 
-To create a grid with a large (or infinite) number of children, use the [GridView.builder] constructor with either a [SliverGridDelegateWithFixedCrossAxisCount] or a [SliverGridDelegateWithMaxCrossAxisExtent] for the [gridDelegate].
+要创建包含大量（或无限数量）子组件的网格，可使用 [GridView.builder] 构造函数，并为 [gridDelegate] 指定 [SliverGridDelegateWithFixedCrossAxisCount] 或 [SliverGridDelegateWithMaxCrossAxisExtent]。
 
-To use a custom [SliverChildDelegate], use [GridView.custom].
+要使用自定义的 [SliverChildDelegate]，请使用 [GridView.custom]。
 
-To create a linear array of children, use a [ListView].
+要创建线性排列的子组件数组，请使用 [ListView]。
 
-To control the initial scroll offset of the scroll view, provide a [controller] with its [ScrollController.initialScrollOffset] property set.
+要控制滚动视图的初始滚动偏移量，可提供一个设置了 [ScrollController.initialScrollOffset] 属性的 [controller]。
 
-## Transitioning to [CustomScrollView]
+## 迁移到 [CustomScrollView]
 
-A [GridView] is basically a [CustomScrollView] with a single [SliverGrid] in its [CustomScrollView.slivers] property.
+[GridView] 本质上是一个 [CustomScrollView]，其 [CustomScrollView.slivers] 属性中只包含单个 [SliverGrid]。
 
-If [GridView] is no longer sufficient, for example because the scroll view is to have both a grid and a list, or because the grid is to be combined with a [SliverAppBar], etc, it is straight-forward to port code from using [GridView] to using [CustomScrollView] directly.
+如果 [GridView] 已无法满足需求，例如滚动视图需要同时包含网格和列表，或者网格需要与 [SliverAppBar] 组合使用等，可以直接将代码从使用 [GridView] 移植为直接使用 [CustomScrollView]。
 
-The [key], [scrollDirection], [reverse], [controller], [primary], [physics], and [shrinkWrap] properties on [GridView] map directly to the identically named properties on [CustomScrollView].
+[GridView] 上的 [key]、[scrollDirection]、[reverse]、[controller]、[primary]、[physics] 和 [shrinkWrap] 属性可直接对应到 [CustomScrollView] 上同名的属性。
 
-The [CustomScrollView.slivers] property should be a list containing just a [SliverGrid].
+[CustomScrollView.slivers] 属性应是一个只包含单个 [SliverGrid] 的列表。
 
-The [childrenDelegate] property on [GridView] corresponds to the [SliverGrid.delegate] property, and the [gridDelegate] property on the [GridView] corresponds to the [SliverGrid.gridDelegate] property.
+[GridView] 上的 [childrenDelegate] 属性对应 [SliverGrid.delegate] 属性，[GridView] 上的 [gridDelegate] 属性对应 [SliverGrid.gridDelegate] 属性。
 
-The [GridView], [GridView.count], and [GridView.extent] constructors' `children` arguments correspond to the [childrenDelegate] being a [SliverChildListDelegate] with that same argument. The [GridView.builder] constructor's `itemBuilder` and `childCount` arguments correspond to the [childrenDelegate] being a [SliverChildBuilderDelegate] with the matching arguments.
+[GridView]、[GridView.count] 和 [GridView.extent] 构造函数的 `children` 参数对应于将 [childrenDelegate] 设为使用同一参数的 [SliverChildListDelegate]。[GridView.builder] 构造函数的 `itemBuilder` 和 `childCount` 参数对应于将 [childrenDelegate] 设为使用匹配参数的 [SliverChildBuilderDelegate]。
 
-The [GridView.count] and [GridView.extent] constructors create custom grid delegates, and have equivalently named constructors on [SliverGrid] to ease the transition: [SliverGrid.count] and [SliverGrid.extent] respectively.
+[GridView.count] 和 [GridView.extent] 构造函数会创建自定义的网格代理，[SliverGrid] 上也有同名的构造函数以简化迁移：分别为 [SliverGrid.count] 和 [SliverGrid.extent]。
 
-The [padding] property corresponds to having a [SliverPadding] in the [CustomScrollView.slivers] property instead of the grid itself, and having the [SliverGrid] instead be a child of the [SliverPadding].
+[padding] 属性对应于在 [CustomScrollView.slivers] 属性中放置一个 [SliverPadding]（而不是直接放网格本身），并让 [SliverGrid] 作为该 [SliverPadding] 的子组件。
 
-Once code has been ported to use [CustomScrollView], other slivers, such as [SliverList] or [SliverAppBar], can be put in the [CustomScrollView.slivers] list.
+一旦代码迁移到使用 [CustomScrollView]，就可以在 [CustomScrollView.slivers] 列表中添加其他 sliver，例如 [SliverList] 或 [SliverAppBar]。
 
 {@macro flutter.widgets.ScrollView.PageStorage}
 
-## Examples
+## 示例
 
 {@tool snippet}
-This example demonstrates how to create a [GridView] with two columns. The children are spaced apart using the `crossAxisSpacing` and `mainAxisSpacing` properties.
+此示例演示了如何创建一个双列的 [GridView]。子组件之间的间距通过 `crossAxisSpacing` 和 `mainAxisSpacing` 属性设置。
 
 ![The GridView displays six children with different background colors arranged in two columns](https://flutter.github.io/assets-for-api-docs/assets/widgets/grid_view.png)
 
@@ -89,10 +89,11 @@ GridView.count(
   ],
 )
 ```
+
 {@end-tool}
 
 {@tool snippet}
-This example shows how to create the same grid as the previous example using a [CustomScrollView] and a [SliverGrid].
+此示例展示了如何使用 [CustomScrollView] 和 [SliverGrid] 创建与上一个示例相同的网格。
 
 ![The CustomScrollView contains a SliverGrid that displays six children with different background colors arranged in two columns](https://flutter.github.io/assets-for-api-docs/assets/widgets/grid_view_custom_scroll.png)
 
@@ -143,28 +144,29 @@ CustomScrollView(
   ],
 )
 ```
+
 {@end-tool}
 
 {@tool dartpad}
-This example shows a custom implementation of selection in list and grid views. Use the button in the top right (possibly hidden under the DEBUG banner) to toggle between [ListView] and [GridView]. Long press any [ListTile] or [GridTile] to enable selection mode.
+此示例展示了在列表和网格视图中实现选择功能的自定义方式。使用右上角的按钮（可能隐藏在 DEBUG 横幅下）可以在 [ListView] 和 [GridView] 之间切换。长按任意 [ListTile] 或 [GridTile] 即可启用选择模式。
 
 ** See code in examples/api/lib/widgets/scroll_view/list_view.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This example shows a custom [SliverGridDelegate].
+此示例展示了自定义的 [SliverGridDelegate]。
 
 ** See code in examples/api/lib/widgets/scroll_view/grid_view.0.dart **
 {@end-tool}
 
-## Troubleshooting
+## 疑难排解
 
-### Padding
+### 内边距
 
-By default, [GridView] will automatically pad the limits of the grid's scrollable to avoid partial obstructions indicated by [MediaQuery]'s padding. To avoid this behavior, override with a zero [padding] property.
+默认情况下，[GridView] 会自动为网格可滚动区域的边界添加内边距，以避免 [MediaQuery] 所指示的部分遮挡。要避免这种行为，可将 [padding] 属性覆盖为零。
 
 {@tool snippet}
-The following example demonstrates how to override the default top padding using [MediaQuery.removePadding].
+以下示例演示了如何使用 [MediaQuery.removePadding] 覆盖默认的顶部内边距。
 
 ```dart
 Widget myWidget(BuildContext context) {
@@ -186,18 +188,19 @@ Widget myWidget(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SingleChildScrollView], which is a scrollable widget that has a single child.
-- [ListView], which is scrollable, linear list of widgets.
-- [PageView], which is a scrolling list of child widgets that are each the size of the viewport.
-- [CustomScrollView], which is a scrollable widget that creates custom scroll effects using slivers.
-- [SliverGridDelegateWithFixedCrossAxisCount], which creates a layout with a fixed number of tiles in the cross axis.
-- [SliverGridDelegateWithMaxCrossAxisExtent], which creates a layout with tiles that have a maximum cross-axis extent.
-- [ScrollNotification] and [NotificationListener], which can be used to watch the scroll position without using a [ScrollController].
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [SingleChildScrollView]，具有单个子组件的可滚动组件。
+- [ListView]，可滚动的线性组件列表。
+- [PageView]，一个滚动列表，其中每个子组件的尺寸都与视口相同。
+- [CustomScrollView]，使用 sliver 创建自定义滚动效果的可滚动组件。
+- [SliverGridDelegateWithFixedCrossAxisCount]，创建交叉轴上固定数量瓦片布局的代理。
+- [SliverGridDelegateWithMaxCrossAxisExtent]，创建交叉轴最大尺寸受限瓦片布局的代理。
+- [ScrollNotification] 与 [NotificationListener]，可用于在不使用 [ScrollController] 的情况下监视滚动位置。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -229,9 +232,9 @@ GridView({
 })
 ```
 
-Creates a scrollable, 2D array of widgets with a custom [SliverGridDelegate].
+创建具有自定义 [SliverGridDelegate] 的可滚动二维组件数组。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildListDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildListDelegate.addRepaintBoundaries] property. Both must not be null.
+`addAutomaticKeepAlives` 参数对应 [SliverChildListDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildListDelegate.addRepaintBoundaries] 属性。两者都不能为 null。
 
 ### builder
 
@@ -263,21 +266,21 @@ GridView.builder({
 })
 ```
 
-Creates a scrollable, 2D array of widgets that are created on demand.
+创建按需生成的可滚动二维组件数组。
 
-This constructor is appropriate for grid views with a large (or infinite) number of children because the builder is called only for those children that are actually visible.
+此构造函数适用于包含大量（或无限数量）子组件的网格视图，因为构建器只会针对实际可见的子组件调用。
 
-Providing a non-null `itemCount` improves the ability of the [GridView] to estimate the maximum scroll extent.
+提供非空的 `itemCount` 能提升 [GridView] 估算最大滚动范围的能力。
 
-`itemBuilder` will be called only with indices greater than or equal to zero and less than `itemCount`.
+`itemBuilder` 只会以大于或等于零且小于 `itemCount` 的索引调用。
 
 {@macro flutter.widgets.ListView.builder.itemBuilder}
 
 {@macro flutter.widgets.PageView.findChildIndexCallback}
 
-The [gridDelegate] argument is required.
+[gridDelegate] 参数是必需的。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。
 
 ### count
 
@@ -311,15 +314,15 @@ GridView.count({
 })
 ```
 
-Creates a scrollable, 2D array of widgets with a fixed number of tiles in the cross axis.
+创建在交叉轴上具有固定数量瓦片的可滚动二维组件数组。
 
-Uses a [SliverGridDelegateWithFixedCrossAxisCount] as the [gridDelegate].
+使用 [SliverGridDelegateWithFixedCrossAxisCount] 作为 [gridDelegate]。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildListDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildListDelegate.addRepaintBoundaries] property. Both must not be null.
+`addAutomaticKeepAlives` 参数对应 [SliverChildListDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildListDelegate.addRepaintBoundaries] 属性。两者都不能为 null。
 
-See also:
+另请参阅：
 
-- [SliverGrid.count], the equivalent constructor for [SliverGrid].
+- [SliverGrid.count]，[SliverGrid] 的等效构造函数。
 
 ### custom
 
@@ -346,9 +349,9 @@ const GridView.custom({
 })
 ```
 
-Creates a scrollable, 2D array of widgets with both a custom [SliverGridDelegate] and a custom [SliverChildDelegate].
+创建同时具有自定义 [SliverGridDelegate] 和自定义 [SliverChildDelegate] 的可滚动二维组件数组。
 
-To use an [IndexedWidgetBuilder] callback to build children, either use a [SliverChildBuilderDelegate] or use the [GridView.builder] constructor.
+要使用 [IndexedWidgetBuilder] 回调来构建子组件，可以使用 [SliverChildBuilderDelegate]，或者使用 [GridView.builder] 构造函数。
 
 ### extent
 
@@ -382,25 +385,26 @@ GridView.extent({
 })
 ```
 
-Creates a scrollable, 2D array of widgets with tiles that each have a maximum cross-axis extent.
+创建每个瓦片交叉轴尺寸都受限的可滚动二维组件数组。
 
-Uses a [SliverGridDelegateWithMaxCrossAxisExtent] as the [gridDelegate].
+使用 [SliverGridDelegateWithMaxCrossAxisExtent] 作为 [gridDelegate]。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildListDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildListDelegate.addRepaintBoundaries] property. Both must not be null.
+`addAutomaticKeepAlives` 参数对应 [SliverChildListDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildListDelegate.addRepaintBoundaries] 属性。两者都不能为 null。
 
-See also:
+另请参阅：
 
-- [SliverGrid.extent], the equivalent constructor for [SliverGrid].
+- [SliverGrid.extent]，[SliverGrid] 的等效构造函数。
 
 ## 实例属性
 
 ### childrenDelegate
-A delegate that provides the children for the [GridView].
 
-The [GridView.custom] constructor lets you specify this delegate explicitly. The other constructors create a [childrenDelegate] that wraps the given child list.
+为 [GridView] 提供子组件的代理。
+
+[GridView.custom] 构造函数允许你显式指定该代理。其他构造函数会创建一个包装给定子组件列表的 [childrenDelegate]。
 
 ### gridDelegate
-A delegate that controls the layout of the children within the [GridView].
 
-The [GridView], [GridView.builder], and [GridView.custom] constructors let you specify this delegate explicitly. The other constructors create a [gridDelegate] implicitly.
+控制 [GridView] 内子组件布局的代理。
 
+[GridView]、[GridView.builder] 和 [GridView.custom] 构造函数允许你显式指定该代理。其他构造函数会隐式创建 [gridDelegate]。

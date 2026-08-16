@@ -3,24 +3,24 @@ title: TapRegionSurface
 slug: TapRegionSurface-class
 ---
 
-A widget that provides notification of a tap inside or outside of a set of registered regions, without participating in the [gesture disambiguation](https://flutter.dev/to/gesture-disambiguation) system.
+一个组件，用于在检测到某组已注册区域内部或外部发生点按时发出通知，且不参与[手势消歧](https://flutter.dev/to/gesture-disambiguation)系统。
 
-The regions are defined by adding [TapRegion] widgets to the widget tree around the regions of interest, and they will register with this [TapRegionSurface]. Each of the tap regions can optionally belong to a group by assigning a [TapRegion.groupId], where all the regions with the same groupId act as if they were all one region.
+这些区域是通过在组件树中相关区域周围添加 [TapRegion] 组件来定义的，它们会向该 [TapRegionSurface] 注册。每个点按区域都可以通过指定 [TapRegion.groupId] 选择性地归属于某个分组，同一 groupId 下的所有区域会像同一个区域一样共同作用。
 
-When a tap down or tap up outside of a registered region or region group is detected, its [TapRegion.onTapOutside] or [TapRegion.onTapUpOutside] callback is called, respectively. If the tap is outside one member of a group, but inside another, no notification is made.
+当检测到某已注册区域或区域分组之外发生了按下或抬起时，会分别调用其 [TapRegion.onTapOutside] 或 [TapRegion.onTapUpOutside] 回调。如果点按发生在分组中某个成员之外，但在另一个成员之内，则不会发出通知。
 
-When a tap down or tap up inside of a registered region or region group is detected, its [TapRegion.onTapInside] or [TapRegion.onTapUpInside] callback is called, respectively. If the tap is inside one member of a group, all members are notified.
+当检测到某已注册区域或区域分组内部发生了按下或抬起时，会分别调用其 [TapRegion.onTapInside] 或 [TapRegion.onTapUpInside] 回调。如果点按发生在分组中某个成员内部，则所有成员都会收到通知。
 
-The [TapRegionSurface] should be defined at the highest level needed to encompass the entire area where taps should be monitored. This is typically around the entire app. If the entire app isn't covered, then taps outside of the [TapRegionSurface] will be ignored and no [TapRegion.onTapOutside] or [TapRegion.onTapUpOutside] calls will be made for those events. The [WidgetsApp], [MaterialApp] and [CupertinoApp] automatically include a [TapRegionSurface] around their entire app.
+[TapRegionSurface] 应当定义在能够涵盖所有需要监测点按事件的最高层级。通常是整个应用的最外层。如果没有覆盖整个应用，那么发生在 [TapRegionSurface] 之外的点按将被忽略，不会为这些事件调用任何 [TapRegion.onTapOutside] 或 [TapRegion.onTapUpOutside]。[WidgetsApp]、[MaterialApp] 和 [CupertinoApp] 都会自动在整个应用外层包含一个 [TapRegionSurface]。
 
-[TapRegionSurface] does not participate in the [gesture disambiguation](https://flutter.dev/to/gesture-disambiguation) system, so if multiple [TapRegionSurface]s are active at the same time, they will all fire, and so will any other gestures recognized by a [GestureDetector] or other pointer event handlers.
+[TapRegionSurface] 不参与[手势消歧](https://flutter.dev/to/gesture-disambiguation)系统，因此如果同时存在多个活跃的 [TapRegionSurface]，它们都会各自触发，[GestureDetector] 或其他指针事件处理器识别到的其他手势也是如此。
 
-[TapRegion]s register only with the nearest ancestor [TapRegionSurface].
+[TapRegion] 只会向距其最近的祖先 [TapRegionSurface] 注册。
 
-See also:
+另请参阅：
 
-- [RenderTapRegionSurface], the render object that is inserted into the render tree by this widget.
-- <https://flutter.dev/to/gesture-disambiguation> for more information about the gesture system and how it disambiguates inputs.
+- [RenderTapRegionSurface]，该组件插入渲染树中的渲染对象。
+- <https://flutter.dev/to/gesture-disambiguation>，了解手势系统及其如何对输入进行消歧的更多信息。
 
 ## 构造函数
 
@@ -30,7 +30,6 @@ See also:
 const TapRegionSurface({Key? key, required Widget? child})
 ```
 
-Creates a const [RenderTapRegionSurface].
+创建一个 const 的 [RenderTapRegionSurface]。
 
-The [child] attribute is required.
-
+[child] 属性是必需的。

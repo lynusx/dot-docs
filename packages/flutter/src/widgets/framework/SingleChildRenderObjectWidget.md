@@ -3,11 +3,11 @@ title: SingleChildRenderObjectWidget
 slug: SingleChildRenderObjectWidget-class
 ---
 
-A superclass for [RenderObjectWidget]s that configure [RenderObject] subclasses that have a single child slot.
+为拥有单个子槽位的 [RenderObject] 子类进行配置的 [RenderObjectWidget] 的超类。
 
-The render object assigned to this widget should make use of [RenderObjectWithChildMixin] to implement a single-child model. The mixin exposes a [RenderObjectWithChildMixin.child] property that allows retrieving the render object belonging to the [child] widget.
+赋给此组件的渲染对象应当利用 [RenderObjectWithChildMixin] 来实现单子模型。该混入暴露了一个 [RenderObjectWithChildMixin.child] 属性，用于获取属于 [child] 组件的渲染对象。
 
-Subclasses must implement [createRenderObject] and [updateRenderObject].
+子类必须实现 [createRenderObject] 和 [updateRenderObject]。
 
 ## 构造函数
 
@@ -17,12 +17,12 @@ Subclasses must implement [createRenderObject] and [updateRenderObject].
 const SingleChildRenderObjectWidget({Key? key, Widget? child})
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。这个构造函数使子类能够提供 const 构造函数，以便在 const 表达式中使用。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+树中位于此组件之下的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
-

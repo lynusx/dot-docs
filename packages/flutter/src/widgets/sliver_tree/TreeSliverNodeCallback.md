@@ -7,9 +7,8 @@ slug: TreeSliverNodeCallback-typedef
 typedef TreeSliverNodeCallback = void Function(TreeSliverNode<Object?> node)
 ```
 
-Signature for a function that is called when a [TreeSliverNode] is toggled, changing its expanded state.
+当某个 [TreeSliverNode] 被切换、其展开状态发生变化时调用的函数签名。
 
-See also:
+另请参阅：
 
-- [TreeSliver.onNodeToggle], for controlling node expansion programmatically.
-
+- [TreeSliver.onNodeToggle]，用于以编程方式控制节点展开。

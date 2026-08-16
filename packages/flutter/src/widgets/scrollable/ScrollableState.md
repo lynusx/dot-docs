@@ -3,29 +3,31 @@ title: ScrollableState
 slug: ScrollableState-class
 ---
 
-State object for a [Scrollable] widget.
+[Scrollable] 组件的 State 对象。
 
-To manipulate a [Scrollable] widget's scroll position, use the object obtained from the [position] property.
+要操纵 [Scrollable] 组件的滚动位置，请使用从 [position] 属性获得的对象。
 
-To be informed of when a [Scrollable] widget is scrolling, use a [NotificationListener] to listen for [ScrollNotification] notifications.
+要获知 [Scrollable] 组件何时正在滚动，请使用 [NotificationListener] 来监听 [ScrollNotification] 通知。
 
-This class is not intended to be subclassed. To specialize the behavior of a [Scrollable], provide it with a [ScrollPhysics].
+此类不应被子类化。要定制 [Scrollable] 的行为，请为其提供一个 [ScrollPhysics]。
 
 ## 实例属性
 
 ### deltaToScrollOrigin
-no setter
-An [Offset] that represents the absolute distance from the origin, or 0, of the [ScrollPosition] expressed in the associated [Axis].
 
-Used by [EdgeDraggingAutoScroller] to progress the position forward when a drag gesture reaches the edge of the [Viewport].
+无设置器（no setter）
+一个 [Offset]，表示以相关联的 [Axis] 表达的、[ScrollPosition] 相对于原点（即 0）的绝对距离。
+
+被 [EdgeDraggingAutoScroller] 用来在拖拽手势到达 [Viewport] 边缘时推进位置。
 
 ### position
-no setter
-The manager for this [Scrollable] widget's viewport position.
 
-To control what kind of [ScrollPosition] is created for a [Scrollable], provide it with custom [ScrollController] that creates the appropriate [ScrollPosition] in its [ScrollController.createScrollPosition] method.
+无设置器（no setter）
+此 [Scrollable] 组件视口位置的管理器。
+
+要控制为 [Scrollable] 创建哪种 [ScrollPosition]，可以为其提供自定义的 [ScrollController]，并在其 [ScrollController.createScrollPosition] 方法中创建相应的 [ScrollPosition]。
 
 ### resolvedPhysics
-no setter
-The resolved [ScrollPhysics] of the [ScrollableState].
 
+无设置器（no setter）
+[ScrollableState] 解析后得到的 [ScrollPhysics]。

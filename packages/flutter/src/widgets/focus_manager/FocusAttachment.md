@@ -3,15 +3,15 @@ title: FocusAttachment
 slug: FocusAttachment-class
 ---
 
-An attachment point for a [FocusNode].
+[FocusNode] 的一个附加点。
 
-Using a [FocusAttachment] is rarely needed, unless building something akin to the [Focus] or [FocusScope] widgets from scratch.
+除非要从零开始构建类似 [Focus] 或 [FocusScope] 这样的组件，否则很少需要用到 [FocusAttachment]。
 
-Once created, a [FocusNode] must be attached to the widget tree by its _host_ [StatefulWidget] via a [FocusAttachment] object. [FocusAttachment]s are owned by the [StatefulWidget] that hosts a [FocusNode] or [FocusScopeNode]. There can be multiple [FocusAttachment]s for each [FocusNode], but the node will only ever be attached to one of them at a time.
+[FocusNode] 一旦创建，就必须通过一个 [FocusAttachment] 对象，由其*宿主*[StatefulWidget] 附加到组件树上。[FocusAttachment] 由承载 [FocusNode] 或 [FocusScopeNode] 的 [StatefulWidget] 所拥有。每个 [FocusNode] 可以有多个 [FocusAttachment]，但该节点在任意时刻只会附加到其中一个上。
 
-This attachment is created by calling [FocusNode.attach], usually from the host widget's [State.initState] method. If the widget is updated to have a different focus node, then the new node needs to be attached in [State.didUpdateWidget], after calling [detach] on the previous [FocusAttachment]. Once detached, the attachment is defunct and will no longer make changes to the [FocusNode] through [reparent].
+此附加点是通过调用 [FocusNode.attach] 创建的，通常在宿主组件的 [State.initState] 方法中进行。如果组件被更新为使用不同的焦点节点，那么需要在对之前的 [FocusAttachment] 调用 [detach] 之后，在 [State.didUpdateWidget] 中附加新的节点。一旦被分离，该附加点就会失效，不会再通过 [reparent] 对 [FocusNode] 做出任何改动。
 
-Without these attachment points, it would be possible for a focus node to simultaneously be attached to more than one part of the widget tree during the build stage.
+如果没有这些附加点，焦点节点在构建阶段就有可能同时附加到组件树的多个部分。
 
 ## 构造函数
 
@@ -21,15 +21,16 @@ Without these attachment points, it would be possible for a focus node to simult
 FocusAttachment._(FocusNode _node)
 ```
 
-A private constructor, because [FocusAttachment]s are only to be created by [FocusNode.attach].
+一个私有构造函数，因为 [FocusAttachment] 只应由 [FocusNode.attach] 创建。
 
 ## 实例属性
 
 ### isAttached
-no setter
-Returns true if the associated node is attached to this attachment.
 
-It is possible to be attached to the widget tree, but not be placed in the focus tree (i.e. to not have a parent yet in the focus tree).
+无设置方法
+如果关联的节点已附加到此附加点，则返回 true。
+
+节点有可能已附加到组件树上，但尚未被放入焦点树中（即在焦点树中还没有父节点）。
 
 ## 实例方法
 
@@ -39,9 +40,9 @@ It is possible to be attached to the widget tree, but not be placed in the focus
 void detach()
 ```
 
-Detaches the [FocusNode] this attachment point is associated with from the focus tree, and disconnects it from this attachment point.
+把此附加点所关联的 [FocusNode] 从焦点树中分离，并断开它与此附加点的连接。
 
-Calling [FocusNode.dispose] will also automatically detach the node.
+调用 [FocusNode.dispose] 也会自动分离该节点。
 
 ### reparent
 
@@ -49,15 +50,14 @@ Calling [FocusNode.dispose] will also automatically detach the node.
 void reparent({FocusNode? parent})
 ```
 
-Ensures that the [FocusNode] attached at this attachment point has the proper parent node, changing it if necessary.
+确保附加在此附加点的 [FocusNode] 拥有正确的父节点，必要时会进行更改。
 
-If given, ensures that the given [parent] node is the parent of the node that is attached at this attachment point, changing it if necessary. However, it is usually not necessary to supply an explicit parent, since [reparent] will use [Focus.of] to determine the correct parent node for the context given in [FocusNode.attach].
+如果给定了 [parent]，会确保给定的 [parent] 节点是附加在此附加点的节点的父节点，必要时会进行更改。不过通常不需要显式提供父节点，因为 [reparent] 会使用 [Focus.of]，为 [FocusNode.attach] 中给定的 context 确定正确的父节点。
 
-If [isAttached] is false, then calling this method does nothing.
+如果 [isAttached] 为 false，调用此方法不会有任何效果。
 
-Should be called whenever the associated widget is rebuilt in order to maintain the focus hierarchy.
+每当关联的组件被重建时，都应调用此方法，以维护焦点层级结构。
 
-A [StatefulWidget] that hosts a [FocusNode] should call this method on the node it hosts during its [State.build] or [State.didChangeDependencies] methods in case the widget is moved from one location in the tree to another location that has a different [FocusScope] or context.
+承载某个 [FocusNode] 的 [StatefulWidget]，应在其 [State.build] 或 [State.didChangeDependencies] 方法中对其承载的节点调用此方法，以应对该组件从组件树的一个位置移动到具有不同 [FocusScope] 或 context 的另一个位置的情况。
 
-The optional [parent] argument must be supplied when not using [Focus] and [FocusScope] widgets to build the focus tree, or if there is a need to supply the parent explicitly (which are both uncommon).
-
+在不使用 [Focus] 和 [FocusScope] 组件构建焦点树时，或者需要显式提供父节点时（这两种情况都不常见），必须提供可选参数 [parent]。

@@ -3,13 +3,13 @@ title: RestorableDouble
 slug: RestorableDouble-class
 ---
 
-A [RestorableProperty] that knows how to store and restore a [double].
+一个知道如何存储和恢复 [double] 的 [RestorableProperty]。
 
 {@macro flutter.widgets.RestorableNum}
 
-See also:
+另请参阅：
 
-- [RestorableDoubleN] for the nullable version of this class.
+- [RestorableDoubleN]，此类的可空版本。
 
 ## 构造函数
 
@@ -19,7 +19,6 @@ See also:
 RestorableDouble(super.defaultValue)
 ```
 
-Creates a [RestorableDouble].
+创建一个 [RestorableDouble]。
 
 {@macro flutter.widgets.RestorableNum.constructor}
-

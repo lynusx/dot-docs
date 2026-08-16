@@ -3,21 +3,21 @@ title: IntrinsicWidth
 slug: IntrinsicWidth-class
 ---
 
-A widget that sizes its child to the child's maximum intrinsic width.
+一个将子组件调整为其最大固有宽度（intrinsic width）的组件。
 
-This class is useful, for example, when unlimited width is available and you would like a child that would otherwise attempt to expand infinitely to instead size itself to a more reasonable width. Additionally, putting a [Column] inside an [IntrinsicWidth] will allow all [Column] children to be as wide as the widest child.
+举例来说，这个类在存在无限宽度可用、而你希望原本会试图无限扩展的子组件改为调整为更合理宽度时非常有用。此外，在 [IntrinsicWidth] 内部放置一个 [Column]，可以让该 [Column] 的所有子组件都达到最宽子组件的宽度。
 
-The constraints that this widget passes to its child will adhere to the parent's constraints, so if the constraints are not large enough to satisfy the child's maximum intrinsic width, then the child will get less width than it otherwise would. Likewise, if the minimum width constraint is larger than the child's maximum intrinsic width, the child will be given more width than it otherwise would.
+该组件传递给其子组件的约束会遵循父组件的约束，因此如果约束不足以满足子组件的最大固有宽度，子组件获得的宽度就会比原本更小。同样，如果最小宽度约束大于子组件的最大固有宽度，子组件获得的宽度就会比原本更大。
 
-If [stepWidth] is non-null, the child's width will be snapped to a multiple of the [stepWidth]. Similarly, if [stepHeight] is non-null, the child's height will be snapped to a multiple of the [stepHeight].
+如果 [stepWidth] 非 null，子组件的宽度会被吸附到 [stepWidth] 的倍数。类似地，如果 [stepHeight] 非 null，子组件的高度会被吸附到 [stepHeight] 的倍数。
 
-This class is relatively expensive, because it adds a speculative layout pass before the final layout phase. Avoid using it where possible. In the worst case, this widget can result in a layout that is O(N²) in the depth of the tree.
+这个类的开销相对较大，因为它会在最终布局阶段之前额外增加一次试探性的布局过程。请尽量避免使用它。在最坏情况下，该组件可能导致布局复杂度相对于树的深度达到 O(N²)。
 
-See also:
+另请参阅：
 
-- [Align], a widget that aligns its child within itself. This can be used to loosen the constraints passed to the [RenderIntrinsicWidth], allowing the [RenderIntrinsicWidth]'s child to be smaller than that of its parent.
-- [Row], which when used with [CrossAxisAlignment.stretch] can be used to loosen just the width constraints that are passed to the [RenderIntrinsicWidth], allowing the [RenderIntrinsicWidth]'s child's width to be smaller than that of its parent.
-- [The catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Align]，一个在自身范围内对齐其子组件的组件。它可用于放松传递给 [RenderIntrinsicWidth] 的约束，使 [RenderIntrinsicWidth] 的子组件可以比其父组件更小。
+- [Row]，当与 [CrossAxisAlignment.stretch] 搭配使用时，可用于仅放松传递给 [RenderIntrinsicWidth] 的宽度约束，使 [RenderIntrinsicWidth] 子组件的宽度可以比其父组件更小。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -32,27 +32,28 @@ const IntrinsicWidth({
 })
 ```
 
-Creates a widget that sizes its child to the child's intrinsic width.
+创建一个将子组件调整为其固有宽度的组件。
 
-This class is relatively expensive. Avoid using it where possible.
+这个类的开销相对较大，请尽量避免使用它。
 
 ## 实例属性
 
 ### stepHeight
-If non-null, force the child's height to be a multiple of this value.
 
-If null or 0.0 the child's height will not be constrained.
+如果非 null，强制子组件的高度为该值的倍数。
 
-This value must not be negative.
+如果为 null 或 0.0，子组件的高度将不受约束。
+
+该值不能为负数。
 
 ### stepWidth
-If non-null, force the child's width to be a multiple of this value.
 
-If null or 0.0 the child's width will be the same as its maximum intrinsic width.
+如果非 null，强制子组件的宽度为该值的倍数。
 
-This value must not be negative.
+如果为 null 或 0.0，子组件的宽度将与其最大固有宽度相同。
 
-See also:
+该值不能为负数。
 
-- [RenderBox.getMaxIntrinsicWidth], which defines a widget's max intrinsic width in general.
+另请参阅：
 
+- [RenderBox.getMaxIntrinsicWidth]，它定义了组件最大固有宽度的通用概念。

@@ -3,9 +3,9 @@ title: RouteAware
 slug: RouteAware-class
 ---
 
-An interface for objects that are aware of their current [Route].
+一个用于感知自身当前 [Route] 的对象所使用的接口。
 
-This is used with [RouteObserver] to make a widget aware of changes to the [Navigator]'s session history.
+它与 [RouteObserver] 配合使用,让 widget 能够感知 [Navigator] 会话历史记录的变化。
 
 ## 实例方法
 
@@ -15,7 +15,7 @@ This is used with [RouteObserver] to make a widget aware of changes to the [Navi
 void didPop()
 ```
 
-Called when the current route has been popped off.
+当前路由被弹出（pop）时调用。
 
 ### didPopNext
 
@@ -23,7 +23,7 @@ Called when the current route has been popped off.
 void didPopNext()
 ```
 
-Called when the top route has been popped off, and the current route shows up.
+当最顶层路由被弹出、当前路由重新出现时调用。
 
 ### didPush
 
@@ -31,7 +31,7 @@ Called when the top route has been popped off, and the current route shows up.
 void didPush()
 ```
 
-Called when the current route has been pushed.
+当前路由被压入（push）时调用。
 
 ### didPushNext
 
@@ -39,11 +39,12 @@ Called when the current route has been pushed.
 void didPushNext()
 ```
 
-Called when a new route has been pushed on top of this route, temporarily obscuring it.
+当一个新路由被压入到该路由上方、暂时遮挡了该路由时调用。
 
-This method is called synchronously during the push operation, before the transition animation completes. The current route may still be partially visible as it animates out. To perform actions after the route is fully obscured, consider using [ModalRoute.secondaryAnimation] to listen for animation completion, for example:
+该方法在压入操作期间同步调用,在过渡动画完成之前就会触发。当前路由在动画退场过程中可能仍部分可见。如果需要在路由完全被遮挡后再执行操作,可以考虑使用 [ModalRoute.secondaryAnimation] 来监听动画完成,例如：
 
 {@tool snippet}
+
 ```dart
 ModalRoute.of(context)?.secondaryAnimation?.addStatusListener((AnimationStatus status) {
   if (status == AnimationStatus.completed) {
@@ -51,5 +52,5 @@ ModalRoute.of(context)?.secondaryAnimation?.addStatusListener((AnimationStatus s
   }
 });
 ```
-{@end-tool}
 
+{@end-tool}

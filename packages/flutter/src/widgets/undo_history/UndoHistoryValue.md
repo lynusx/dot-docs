@@ -3,7 +3,7 @@ title: UndoHistoryValue
 slug: UndoHistoryValue-class
 ---
 
-Represents whether the current undo stack can undo or redo.
+表示当前撤销栈是否可以撤销或重做。
 
 ## 构造函数
 
@@ -13,20 +13,22 @@ Represents whether the current undo stack can undo or redo.
 const UndoHistoryValue({bool canUndo = false, bool canRedo = false})
 ```
 
-Creates a value for whether the current undo stack can undo or redo.
+创建一个表示当前撤销栈是否可以撤销或重做的值。
 
-The [canUndo] and [canRedo] arguments must have a value, but default to false.
+[canUndo] 和 [canRedo] 参数必须有值，但默认为 false。
 
 ## 静态属性
 
 ### empty
-A value corresponding to an undo stack that can neither undo nor redo.
+
+对应一个既不能撤销也不能重做的撤销栈的值。
 
 ## 实例属性
 
 ### canRedo
-Whether the current undo stack can perform a redo operation.
+
+当前撤销栈是否可以执行重做操作。
 
 ### canUndo
-Whether the current undo stack can perform an undo operation.
 
+当前撤销栈是否可以执行撤销操作。

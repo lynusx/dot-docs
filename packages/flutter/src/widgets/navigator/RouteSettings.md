@@ -3,7 +3,7 @@ title: RouteSettings
 slug: RouteSettings-class
 ---
 
-Data that might be useful in constructing a [Route].
+在构造 [Route] 时可能有用的数据。
 
 ## 构造函数
 
@@ -13,17 +13,18 @@ Data that might be useful in constructing a [Route].
 const RouteSettings({String? name, Object? arguments})
 ```
 
-Creates data used to construct routes.
+创建用于构造路由的数据。
 
 ## 实例属性
 
 ### arguments
-The arguments passed to this route.
 
-May be used when building the route, e.g. in [Navigator.onGenerateRoute].
+传给此路由的参数。
+
+可以在构建路由时使用，例如在 [Navigator.onGenerateRoute] 中。
 
 ### name
-The name of the route (e.g., "/settings").
 
-If null, the route is anonymous.
+路由的名称（例如 "/settings"）。
 
+如果为 null，则该路由是匿名的。

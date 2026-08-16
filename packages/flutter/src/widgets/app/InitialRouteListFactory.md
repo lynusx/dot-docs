@@ -8,7 +8,6 @@ typedef InitialRouteListFactory =
     List<Route<dynamic>> Function(String initialRoute)
 ```
 
-The signature of [WidgetsApp.onGenerateInitialRoutes].
+[WidgetsApp.onGenerateInitialRoutes] 的函数签名。
 
-Creates a series of one or more initial routes.
-
+创建一个或多个初始路由组成的序列。

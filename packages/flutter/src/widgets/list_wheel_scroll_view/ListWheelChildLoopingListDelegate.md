@@ -3,13 +3,13 @@ title: ListWheelChildLoopingListDelegate
 slug: ListWheelChildLoopingListDelegate-class
 ---
 
-A delegate that supplies infinite children for [ListWheelScrollView] by looping an explicit list.
+一个通过循环显式列表为 [ListWheelScrollView] 提供无限子项的委托。
 
-[ListWheelScrollView] lazily constructs its children to avoid creating more children than are visible through the [Viewport]. This delegate provides children using an explicit list, which is convenient but reduces the benefit of building children lazily.
+[ListWheelScrollView] 会惰性构造其子项，以避免创建超出 [Viewport] 可见范围的子项。该委托通过显式列表提供子项，虽然方便，但会削弱惰性构建子项带来的好处。
 
-In general building all the widgets in advance is not efficient. It is better to create a delegate that builds them on demand using [ListWheelChildBuilderDelegate] or by subclassing [ListWheelChildDelegate] directly.
+一般来说，提前构建所有组件并不高效。更好的做法是使用 [ListWheelChildBuilderDelegate]，或直接子类化 [ListWheelChildDelegate]，创建一个按需构建子项的委托。
 
-This class is provided for the cases where either the list of children is known well in advance (ideally the children are themselves compile-time constants, for example), and therefore will not be built each time the delegate itself is created, or the list is small, such that it's likely always visible (and thus there is nothing to be gained by building it on demand). For example, the body of a dialog box might fit both of these conditions.
+该类适用于以下场景：子项列表在事先就已明确知道（理想情况下子项本身是编译期常量），因此不会在每次创建该委托时都重新构建；或者该列表较小，以至于几乎总是可见的（因此按需构建也没有额外收益）。例如，对话框的主体内容可能同时符合这两个条件。
 
 ## 构造函数
 
@@ -19,10 +19,10 @@ This class is provided for the cases where either the list of children is known 
 ListWheelChildLoopingListDelegate({required List<Widget> children})
 ```
 
-Constructs the delegate from a concrete list of children.
+通过一个具体的子项列表构造该委托。
 
 ## 实例属性
 
 ### children
-The list containing all children that can be supplied.
 
+包含所有可供提供的子项的列表。

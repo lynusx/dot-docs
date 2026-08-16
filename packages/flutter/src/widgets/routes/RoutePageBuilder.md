@@ -12,7 +12,6 @@ typedef RoutePageBuilder =
     )
 ```
 
-Signature for the function that builds a route's primary contents. Used in [PageRouteBuilder] and [showGeneralDialog].
+用于构建路由主要内容的函数签名。在 [PageRouteBuilder] 和 [showGeneralDialog] 中使用。
 
-See [ModalRoute.buildPage] for complete definition of the parameters.
-
+有关各参数的完整定义,参见 [ModalRoute.buildPage]。

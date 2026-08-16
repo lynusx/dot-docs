@@ -8,9 +8,8 @@ typedef AnimatedSwitcherTransitionBuilder =
     Widget Function(Widget child, Animation<double> animation)
 ```
 
-Signature for builders used to generate custom transitions for [AnimatedSwitcher].
+用于为 [AnimatedSwitcher] 生成自定义过渡效果的构建器签名。
 
-The `child` should be transitioning in when the `animation` is running in the forward direction.
+当 `animation` 正向运行时，`child` 应处于过渡进入的过程中。
 
-The function should return a widget which wraps the given `child`. It may also use the `animation` to inform its transition. It must not return null.
-
+该函数应返回一个包裹给定 `child` 的组件，也可以利用 `animation` 来驱动其过渡效果。它不能返回 null。

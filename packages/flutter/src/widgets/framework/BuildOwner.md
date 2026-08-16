@@ -3,18 +3,18 @@ title: BuildOwner
 slug: BuildOwner-class
 ---
 
-Manager class for the widgets framework.
+组件框架（widgets framework）的管理器类。
 
-This class tracks which widgets need rebuilding, and handles other tasks that apply to widget trees as a whole, such as managing the inactive element list for the tree and triggering the "reassemble" command when necessary during hot reload when debugging.
+该类跟踪哪些组件需要重建，并处理适用于整棵组件树的其他任务，例如管理该树的非活跃元素列表，以及在调试时进行热重载（hot reload）期间，在必要时触发“reassemble”命令。
 
-The main build owner is typically owned by the [WidgetsBinding], and is driven from the operating system along with the rest of the build/layout/paint pipeline.
+主构建所有者（build owner）通常由 [WidgetsBinding] 持有，并随着构建/布局/绘制流水线的其余部分一起，由操作系统驱动。
 
-Additional build owners can be built to manage off-screen widget trees.
+也可以创建额外的构建所有者，用于管理屏幕外（off-screen）组件树。
 
-To assign a build owner to a tree, use the [RootElementMixin.assignOwner] method on the root element of the widget tree.
+要为一棵树指定构建所有者，可以在该组件树的根元素上使用 [RootElementMixin.assignOwner] 方法。
 
 {@tool dartpad}
-This example shows how to build an off-screen widget tree used to measure the layout size of the rendered tree. For some use cases, the simpler [Offstage] widget may be a better alternative to this approach.
+此示例展示了如何构建一棵屏幕外组件树，用于测量已渲染树的布局大小。对于某些使用场景，更简单的 [Offstage] 组件可能是比这种方式更好的替代方案。
 
 ** See code in examples/api/lib/widgets/framework/build_owner.0.dart **
 {@end-tool}
@@ -27,33 +27,37 @@ This example shows how to build an off-screen widget tree used to measure the la
 BuildOwner({VoidCallback? onBuildScheduled, FocusManager? focusManager})
 ```
 
-Creates an object that manages widgets.
+创建一个管理组件的对象。
 
-If the `focusManager` argument is not specified or is null, this will construct a new [FocusManager] and register its global input handlers via [FocusManager.registerGlobalHandlers], which will modify static state. Callers wishing to avoid altering this state can explicitly pass a focus manager here.
+如果未指定 `focusManager` 参数或该参数为 null，将构造一个新的 [FocusManager]，并通过 [FocusManager.registerGlobalHandlers] 注册其全局输入处理器，这会修改静态状态。希望避免更改该状态的调用方，可以在此显式传入一个 focus manager。
 
 ## 实例属性
 
 ### debugBuilding
-no setter
-Whether this widget tree is in the build phase.
 
-Only valid when asserts are enabled.
+无 setter
+该组件树是否处于构建阶段。
+
+仅在断言（assert）启用时有效。
 
 ### focusManager
-The object in charge of the focus tree.
 
-Rarely used directly. Instead, consider using [FocusScope.of] to obtain the [FocusScopeNode] for a given [BuildContext].
+负责焦点树（focus tree）的对象。
 
-See [FocusManager] for more details.
+很少直接使用它。建议改用 [FocusScope.of] 来获取给定 [BuildContext] 对应的 [FocusScopeNode]。
 
-This field will default to a [FocusManager] that has registered its global input handlers via [FocusManager.registerGlobalHandlers]. Callers wishing to avoid registering those handlers (and modifying the associated static state) can explicitly pass a focus manager to the [BuildOwner.new] constructor.
+更多细节请参阅 [FocusManager]。
+
+该字段默认使用一个已通过 [FocusManager.registerGlobalHandlers] 注册全局输入处理器的 [FocusManager]。希望避免注册这些处理器（并避免修改相关静态状态）的调用方，可以显式向 [BuildOwner.new] 构造函数传入一个 focus manager。
 
 ### globalKeyCount
-no setter
-The number of [GlobalKey] instances that are currently associated with [Element]s that have been built by this build owner.
+
+无 setter
+当前与该构建所有者已构建的 [Element] 相关联的 [GlobalKey] 实例数量。
 
 ### onBuildScheduled
-Called on each build pass when the first buildable element is marked dirty.
+
+在每一轮构建中，当第一个可构建元素被标记为脏（dirty）时调用。
 
 ## 实例方法
 
@@ -63,19 +67,19 @@ Called on each build pass when the first buildable element is marked dirty.
 void buildScope(Element context, [VoidCallback? callback])
 ```
 
-Establishes a scope for updating the widget tree, and calls the given `callback`, if any. Then, builds all the elements that were marked as dirty using [scheduleBuildFor], in depth order.
+为更新组件树建立一个作用域，并调用给定的 `callback`（如果提供了的话）。随后，按深度顺序构建所有通过 [scheduleBuildFor] 被标记为脏的元素。
 
-This mechanism prevents build methods from transitively requiring other build methods to run, potentially causing infinite loops.
+这一机制可以防止构建方法间接要求运行其他构建方法，从而避免潜在的无限循环。
 
-The dirty list is processed after `callback` returns, building all the elements that were marked as dirty using [scheduleBuildFor], in depth order. If elements are marked as dirty while this method is running, they must be deeper than the `context` node, and deeper than any previously-built node in this pass.
+脏元素列表会在 `callback` 返回之后处理，按深度顺序构建所有通过 [scheduleBuildFor] 被标记为脏的元素。如果在该方法运行期间有元素被标记为脏，这些元素的深度必须比 `context` 节点更深，也必须比本轮中任何已构建的节点更深。
 
-To flush the current dirty list without performing any other work, this function can be called with no callback. This is what the framework does each frame, in [WidgetsBinding.drawFrame].
+如果只想清空当前的脏元素列表而不执行其他任何工作，可以在不传入回调的情况下调用此函数。这正是框架在每一帧（在 [WidgetsBinding.drawFrame] 中）所做的事情。
 
-Only one [buildScope] can be active at a time.
+同一时间只能有一个 [buildScope] 处于活跃状态。
 
-A [buildScope] implies a [lockState] scope as well.
+一个 [buildScope] 同时也隐含了一个 [lockState] 作用域。
 
-To print a console message every time this method is called, set [debugPrintBuildScope] to true. This is useful when debugging problems involving widgets not getting marked dirty, or getting marked dirty too often.
+若想在每次调用此方法时打印一条控制台消息，可以将 [debugPrintBuildScope] 设为 true。这在调试组件未被标记为脏、或被过于频繁地标记为脏的问题时会很有用。
 
 ### finalizeTree
 
@@ -83,11 +87,11 @@ To print a console message every time this method is called, set [debugPrintBuil
 void finalizeTree()
 ```
 
-Complete the element build pass by unmounting any elements that are no longer active.
+通过卸载所有不再活跃的元素，完成本轮元素构建过程。
 
-This is called by [WidgetsBinding.drawFrame].
+该方法由 [WidgetsBinding.drawFrame] 调用。
 
-In debug mode, this also runs some sanity checks, for example checking for duplicate global keys.
+在调试模式下，该方法还会运行一些完整性检查，例如检查是否存在重复的全局键（global key）。
 
 ### lockState
 
@@ -95,9 +99,9 @@ In debug mode, this also runs some sanity checks, for example checking for dupli
 void lockState(VoidCallback callback)
 ```
 
-Establishes a scope in which calls to [State.setState] are forbidden, and calls the given `callback`.
+建立一个禁止调用 [State.setState] 的作用域，并调用给定的 `callback`。
 
-This mechanism is used to ensure that, for instance, [State.dispose] does not call [State.setState].
+该机制用于确保诸如 [State.dispose] 这样的场景不会调用 [State.setState]。
 
 ### reassemble
 
@@ -105,9 +109,9 @@ This mechanism is used to ensure that, for instance, [State.dispose] does not ca
 void reassemble(Element root)
 ```
 
-Cause the entire subtree rooted at the given [Element] to be entirely rebuilt. This is used by development tools when the application code has changed and is being hot-reloaded, to cause the widget tree to pick up any changed implementations.
+使以给定 [Element] 为根的整棵子树被完全重建。开发工具在应用代码发生变化并进行热重载时会使用此方法，使组件树获取任何已更改的实现。
 
-This is expensive and should not be called except during development.
+该操作开销较大，除在开发过程中外不应调用。
 
 ### scheduleBuildFor
 
@@ -115,5 +119,4 @@ This is expensive and should not be called except during development.
 void scheduleBuildFor(Element element)
 ```
 
-Adds an element to the dirty elements list so that it will be rebuilt when [WidgetsBinding.drawFrame] calls [buildScope].
-
+将一个元素添加到脏元素列表中，以便在 [WidgetsBinding.drawFrame] 调用 [buildScope] 时对其进行重建。

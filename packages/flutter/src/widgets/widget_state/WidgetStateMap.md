@@ -7,13 +7,13 @@ slug: WidgetStateMap-typedef
 typedef WidgetStateMap<T> = Map<WidgetStatesConstraint, T>
 ```
 
-A [Map] used to resolve to a single value of type `T` based on the current set of Widget states.
+用于根据当前 Widget 状态集合解析出单个 `T` 类型值的 [Map]。
 
 {@template flutter.widgets.WidgetStateMap}
-Example:
+示例：
 
 ```dart
-// This WidgetStateMap<Color?> resolves to null if no keys match.
+// 该 WidgetStateMap<Color?> 在没有键匹配时解析为 null。
 WidgetStateProperty<Color?>.fromMap(<WidgetStatesConstraint, Color?>{
   WidgetState.error: Colors.red,
   WidgetState.hovered & WidgetState.focused: Colors.blueAccent,
@@ -21,8 +21,8 @@ WidgetStateProperty<Color?>.fromMap(<WidgetStatesConstraint, Color?>{
   ~WidgetState.disabled: Colors.black,
 });
 
-// The same can be accomplished with a WidgetPropertyResolver,
-// but it's more verbose:
+// 同样的效果也可以用 WidgetPropertyResolver 实现，
+// 但代码会更冗长：
 WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
   if (states.contains(WidgetState.error)) {
     return Colors.red;
@@ -37,7 +37,7 @@ WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
 });
 ```
 
-A widget state combination can be stored in a variable, and [WidgetState.any] can be used for non-nullable types to ensure that there's a match:
+widget state 的组合可以存储在变量中，对于不可空类型，可以使用 [WidgetState.any] 来确保总能匹配上：
 
 ```dart
 final WidgetStatesConstraint selectedError = WidgetState.selected & WidgetState.error;
@@ -50,7 +50,7 @@ final WidgetStateProperty<Color> color = WidgetStateProperty<Color>.fromMap(
   },
 );
 
-// The (more verbose) WidgetPropertyResolver implementation:
+// （更冗长的）WidgetPropertyResolver 实现方式：
 final WidgetStateProperty<Color> colorResolveWith = WidgetStateProperty.resolveWith<Color>(
   (Set<WidgetState> states) {
     if (states.containsAll(<WidgetState>{WidgetState.selected, WidgetState.error})) {
@@ -63,5 +63,5 @@ final WidgetStateProperty<Color> colorResolveWith = WidgetStateProperty.resolveW
   },
 );
 ```
-{@endtemplate}
 
+{@endtemplate}

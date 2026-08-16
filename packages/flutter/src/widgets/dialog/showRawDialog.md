@@ -14,31 +14,30 @@ Future<T?> showRawDialog({
 })
 ```
 
-Displays a dialog over the contents of the app.
+在应用内容之上显示一个对话框。
 
 {@template flutter.widgets.showRawDialog.windowing}
-If windowing is enabled via `flutter config --enable-windowing`, then the dialog is displayed in its own window using the windowing system, rather than as a modal overlay within the current window. This will only function on platforms that support the dialog window type. True dialog windows will lack barriers.
+若通过 `flutter config --enable-windowing` 启用了窗口化功能，则该对话框会使用窗口系统在其自己的窗口中显示，而不是作为当前窗口内的模态浮层显示。这只在支持对话框窗口类型的平台上生效。真正的对话框窗口不会带有屏障（barrier）。
 {@endtemplate}
 
-The parameter `builder` builds the content of the dialog.
+`builder` 参数用于构建对话框的内容。
 
 {@template flutter.widgets.showRawDialog.context}
-The `context` argument is used to look up the [Navigator] and [Theme] for the dialog. It is only used when the method is called. Its corresponding widget can be safely removed from the tree before the dialog is closed.
+`context` 参数用于查找该对话框所需的 [Navigator] 和 [Theme]。它仅在方法被调用时使用，其对应的组件可以在对话框关闭前安全地从组件树中移除。
 {@endtemplate}
 
-The parameter `routeBuilder` builds the [Route] that will be pushed to the [Navigator]. Defaults to building a [RawDialogRoute]. When windowing is available, this parameter will be silently ignored.
+`routeBuilder` 参数用于构建将被压入 [Navigator] 的 [Route]，默认构建一个 [RawDialogRoute]。当窗口化功能可用时，此参数会被静默忽略。
 
 {@template flutter.widgets.showRawDialog.navigator}
-The `useRootNavigator` argument is used to determine whether to push the dialog to the [Navigator] furthest from or nearest to the given `context`. By default, `useRootNavigator` is `true` and the dialog route created by this method is pushed to the root navigator. It can not be `null`.
+`useRootNavigator` 参数用于确定应将对话框压入距给定 `context` 最远还是最近的 [Navigator]。默认情况下 `useRootNavigator` 为 `true`，此方法创建的对话框路由会被压入根导航器。该参数不能为 `null`。
 {@endtemplate}
 
 {@template flutter.widgets.showRawDialog.routeSettings}
-The `routeSettings` argument is passed to [showGeneralDialog], see [RouteSettings] for details.
+`routeSettings` 参数会被传给 [showGeneralDialog]，详见 [RouteSettings]。
 {@endtemplate}
 
-Returns a [Future] that resolves to the value (if any) that was passed to [Navigator.pop] when the dialog was closed.
+返回一个 [Future]，当对话框关闭时，它会解析为传给 [Navigator.pop] 的值（如果有的话）。
 
-See also:
+另请参阅：
 
-- `WindowManager`, for more information on how to set up windowing.
-
+- `WindowManager`，了解如何配置窗口化的更多信息。

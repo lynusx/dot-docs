@@ -3,11 +3,11 @@ title: ExtendSelectionToLineBreakIntent
 slug: ExtendSelectionToLineBreakIntent-class
 ---
 
-Extends, or moves the current selection from the current [TextSelection.extent] position to the closest line break in the direction given by [forward].
+将当前选区从当前 [TextSelection.extent] 位置扩展（或移动）到由 [forward] 指定方向上最近的换行处。
 
-See also:
+另请参阅：
 
-[ExpandSelectionToLineBreakIntent], which is similar but always increases the size of the selection.
+[ExpandSelectionToLineBreakIntent]，与此类似，但总是会增大选区。
 
 ## 构造函数
 
@@ -22,5 +22,4 @@ const ExtendSelectionToLineBreakIntent({
 })
 ```
 
-Creates an [ExtendSelectionToLineBreakIntent].
-
+创建一个 [ExtendSelectionToLineBreakIntent]。

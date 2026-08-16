@@ -3,22 +3,22 @@ title: ColorFiltered
 slug: ColorFiltered-class
 ---
 
-Applies a [ColorFilter] to its child.
+将 [ColorFilter] 应用到其子组件上。
 
-This widget applies a function independently to each pixel of [child]'s content, according to the [ColorFilter] specified. Use the [ColorFilter.mode] constructor to apply a [Color] using a [BlendMode]. Use the [BackdropFilter] widget instead, if the [ColorFilter] needs to be applied onto the content beneath [child].
+该组件会根据指定的 [ColorFilter]，独立地对 [child] 内容的每个像素应用一个函数。使用 [ColorFilter.mode] 构造函数，可以借助 [BlendMode] 来应用一个 [Color]。如果需要将 [ColorFilter] 应用到 [child] 下方的内容上，请改用 [BackdropFilter] 组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=F7Cll22Dno8}
 
 {@tool dartpad}
-These two images have two [ColorFilter]s applied with different [BlendMode]s, one with red color and [BlendMode.modulate] another with a grey color and [BlendMode.saturation].
+下面这两张图片应用了两种不同 [BlendMode] 的 [ColorFilter]，一种使用红色和 [BlendMode.modulate]，另一种使用灰色和 [BlendMode.saturation]。
 
 ** See code in examples/api/lib/widgets/color_filter/color_filtered.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [BlendMode], describes how to blend a source image with the destination image.
-- [ColorFilter], which describes a function that modify a color to a different color.
+- [BlendMode]，描述如何将源图像与目标图像混合。
+- [ColorFilter]，描述一个将某种颜色修改为另一种颜色的函数。
 
 ## 构造函数
 
@@ -32,10 +32,10 @@ const ColorFiltered({
 })
 ```
 
-Creates a widget that applies a [ColorFilter] to its child.
+创建一个将 [ColorFilter] 应用到其子组件上的组件。
 
 ## 实例属性
 
 ### colorFilter
-The color filter to apply to the child of this widget.
 
+应用到该组件子组件上的颜色滤镜。

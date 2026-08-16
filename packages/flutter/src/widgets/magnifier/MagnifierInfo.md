@@ -3,7 +3,7 @@ title: MagnifierInfo
 slug: MagnifierInfo-class
 ---
 
-A data class that contains the geometry information of text layouts and selection gestures, used to position magnifiers.
+一个数据类，包含文本布局及选择手势的几何信息，用于定位放大镜。
 
 ## 构造函数
 
@@ -18,24 +18,28 @@ const MagnifierInfo({
 })
 ```
 
-Constructs a [MagnifierInfo] from provided geometry values.
+根据提供的几何值构造一个 [MagnifierInfo]。
 
 ## 静态属性
 
 ### empty
-Const [MagnifierInfo] with all values set to 0.
+
+所有值都为 0 的常量 [MagnifierInfo]。
 
 ## 实例属性
 
 ### caretRect
-The rect of the handle that the magnifier should follow.
+
+放大镜应跟随的手柄的矩形区域。
 
 ### currentLineBoundaries
-The rect of the current line the magnifier should be shown at, without taking into account any padding of the field; only the position of the first and last character.
+
+放大镜应显示的当前行的矩形区域，未考虑输入框的任何内边距，仅依据首尾字符的位置确定。
 
 ### fieldBounds
-The bounds of the entire text field that the magnifier is bound to.
+
+放大镜所绑定的整个文本框的边界。
 
 ### globalGesturePosition
-The offset of the gesture position that the magnifier should be shown at.
 
+放大镜应显示位置处的手势偏移量。

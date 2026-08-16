@@ -3,11 +3,11 @@ title: RenderObjectToWidgetElement
 slug: RenderObjectToWidgetElement-class
 ---
 
-The root of an element tree that is hosted by a [RenderObject].
+由 [RenderObject] 承载的 element 树的根。
 
-This element class is the instantiation of a [RenderObjectToWidgetAdapter] widget. It can be used only as the root of an [Element] tree (it cannot be mounted into another [Element]; it's parent must be null).
+该 element 类是 [RenderObjectToWidgetAdapter] 组件的实例化产物。它只能用作 [Element] 树的根（不能被挂载到另一个 [Element] 中；其父级必须为 null）。
 
-In typical usage, it will be instantiated for a [RenderObjectToWidgetAdapter] whose container is the [RenderView].
+在典型用法中，它会为 container 为 [RenderView] 的 [RenderObjectToWidgetAdapter] 而实例化。
 
 ## 构造函数
 
@@ -17,7 +17,6 @@ In typical usage, it will be instantiated for a [RenderObjectToWidgetAdapter] wh
 RenderObjectToWidgetElement(Widget widget)
 ```
 
-Creates an element that is hosted by a [RenderObject].
+创建一个由 [RenderObject] 承载的 element。
 
-The [RenderObject] created by this element is not automatically set as a child of the hosting [RenderObject]. To actually attach this element to the render tree, call [RenderObjectToWidgetAdapter.attachToRenderTree].
-
+该 element 创建的 [RenderObject] 不会自动被设为承载它的 [RenderObject] 的子级。要将该 element 实际附加到 render 树，请调用 [RenderObjectToWidgetAdapter.attachToRenderTree]。

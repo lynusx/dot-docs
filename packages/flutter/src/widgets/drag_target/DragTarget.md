@@ -3,11 +3,11 @@ title: DragTarget
 slug: DragTarget-class
 ---
 
-A widget that receives data when a [Draggable] widget is dropped.
+一个在 [Draggable] 组件被放下时接收数据的组件。
 
-When a draggable is dragged on top of a drag target, the drag target is asked whether it will accept the data the draggable is carrying. If the user does drop the draggable on top of the drag target (and the drag target has indicated that it will accept the draggable's data), then the drag target is asked to accept the draggable's data.
+当某个可拖拽对象被拖到某个拖拽目标之上时，会询问该拖拽目标是否愿意接受该可拖拽对象所携带的数据。如果用户确实将该可拖拽对象放在该拖拽目标之上（且该拖拽目标已表示愿意接受该可拖拽对象的数据），则会要求该拖拽目标接受该可拖拽对象的数据。
 
-See also:
+另请参阅：
 
 - [Draggable]
 - [LongPressDraggable]
@@ -30,61 +30,68 @@ const DragTarget({
 })
 ```
 
-Creates a widget that receives drags.
+创建一个接收拖拽的组件。
 
 ## 实例属性
 
 ### builder
-Called to build the contents of this widget.
 
-The builder can build different widgets depending on what is being dragged into this drag target.
+用于构建该组件内容的回调。
 
-[onWillAccept] or [onWillAcceptWithDetails] is called when a draggable enters the target. If true, then the data will appear in `candidateData`, else in `rejectedData`.
+该 builder 可以根据被拖入该拖拽目标的内容构建不同的组件。
 
-Typically the builder will check `candidateData` and `rejectedData` and build a widget that indicates the result of dropping the `candidateData` onto this target.
+当某个可拖拽对象进入该目标时，会调用 [onWillAccept] 或 [onWillAcceptWithDetails]。如果返回 true，则该数据会出现在 `candidateData` 中，否则会出现在 `rejectedData` 中。
 
-The `candidateData` and `rejectedData` are [List] types to support multiple simultaneous drags.
+通常，该 builder 会检查 `candidateData` 和 `rejectedData`，并构建一个用于指示将 `candidateData` 放到该目标上会产生何种结果的组件。
 
-If unexpected `null` values in `candidateData` or `rejectedData`, ensure that the `data` argument of the [Draggable] is not `null`.
+`candidateData` 和 `rejectedData` 均为 [List] 类型，以支持同时进行多个拖拽。
+
+如果 `candidateData` 或 `rejectedData` 中出现了意外的 `null` 值，请确保 [Draggable] 的 `data` 参数不为 `null`。
 
 ### hitTestBehavior
-How to behave during hit testing.
 
-Defaults to [HitTestBehavior.translucent].
+命中测试期间的行为方式。
+
+默认值为 [HitTestBehavior.translucent]。
 
 ### onAccept
-Called when an acceptable piece of data was dropped over this drag target. It will not be called if `data` is `null`.
 
-Equivalent to [onAcceptWithDetails], but only includes the data.
+当有可接受的数据被放到该拖拽目标上时调用。如果 `data` 为 `null`，则不会调用此回调。
+
+与 [onAcceptWithDetails] 等效，但只包含数据本身。
 
 ### onAcceptWithDetails
-Called when an acceptable piece of data was dropped over this drag target. It will not be called if `data` is `null`.
 
-Equivalent to [onAccept], but with information, including the data, in a [DragTargetDetails].
+当有可接受的数据被放到该拖拽目标上时调用。如果 `data` 为 `null`，则不会调用此回调。
+
+与 [onAccept] 等效，但会以 [DragTargetDetails] 的形式提供包含数据在内的相关信息。
 
 ### onLeave
-Called when a given piece of data being dragged over this target leaves the target.
+
+当某个正在该目标上方拖拽的数据离开该目标时调用。
 
 ### onMove
-Called when a [Draggable] moves within this [DragTarget]. It will not be called if `data` is `null`.
 
-This includes entering and leaving the target.
+当某个 [Draggable] 在该 [DragTarget] 内移动时调用。如果 `data` 为 `null`，则不会调用此回调。
+
+这包括进入和离开该目标的情形。
 
 ### onWillAccept
-Called to determine whether this widget is interested in receiving a given piece of data being dragged over this drag target.
 
-Called when a piece of data enters the target. This will be followed by either [onAccept] and [onAcceptWithDetails], if the data is dropped, or [onLeave], if the drag leaves the target.
+用于判断本组件是否有兴趣接收某个正在该拖拽目标上方拖拽的数据的回调。
 
-Equivalent to [onWillAcceptWithDetails], but only includes the data.
+当某个数据进入该目标时调用。之后，如果该数据被放下，会接着调用 [onAccept] 和 [onAcceptWithDetails]；如果拖拽离开该目标，则会调用 [onLeave]。
 
-Must not be provided if [onWillAcceptWithDetails] is provided.
+与 [onWillAcceptWithDetails] 等效，但只包含数据本身。
+
+如果已提供 [onWillAcceptWithDetails]，则不得再提供此项。
 
 ### onWillAcceptWithDetails
-Called to determine whether this widget is interested in receiving a given piece of data being dragged over this drag target.
 
-Called when a piece of data enters the target. This will be followed by either [onAccept] and [onAcceptWithDetails], if the data is dropped, or [onLeave], if the drag leaves the target.
+用于判断本组件是否有兴趣接收某个正在该拖拽目标上方拖拽的数据的回调。
 
-Equivalent to [onWillAccept], but with information, including the data, in a [DragTargetDetails].
+当某个数据进入该目标时调用。之后，如果该数据被放下，会接着调用 [onAccept] 和 [onAcceptWithDetails]；如果拖拽离开该目标，则会调用 [onLeave]。
 
-Must not be provided if [onWillAccept] is provided.
+与 [onWillAccept] 等效，但会以 [DragTargetDetails] 的形式提供包含数据在内的相关信息。
 
+如果已提供 [onWillAccept]，则不得再提供此项。

@@ -7,13 +7,12 @@ slug: WidgetBuilder-typedef
 typedef WidgetBuilder = Widget Function(BuildContext context)
 ```
 
-Signature for a function that creates a widget, e.g. [StatelessWidget.build] or [State.build].
+创建组件的函数的函数签名，例如 [StatelessWidget.build] 或 [State.build]。
 
-Used by [Builder.builder], [OverlayEntry.builder], etc.
+被 [Builder.builder]、[OverlayEntry.builder] 等使用。
 
-See also:
+另请参阅：
 
-- [IndexedWidgetBuilder], which is similar but also takes an index.
-- [TransitionBuilder], which is similar but also takes a child.
-- [ValueWidgetBuilder], which is similar but takes a value and a child.
-
+- [IndexedWidgetBuilder]：与之类似，但还会接收一个索引。
+- [TransitionBuilder]：与之类似，但还会接收一个 child。
+- [ValueWidgetBuilder]：与之类似，但会接收一个值和一个 child。

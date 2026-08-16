@@ -3,9 +3,9 @@ title: SemanticsDebugger
 slug: SemanticsDebugger-class
 ---
 
-A widget that visualizes the semantics for the child.
+一个用于可视化子组件语义信息的组件。
 
-This widget is useful for understand how an app presents itself to accessibility technology.
+该组件有助于了解应用是如何向辅助功能技术呈现自身的。
 
 ## 构造函数
 
@@ -23,17 +23,18 @@ const SemanticsDebugger({
 })
 ```
 
-Creates a widget that visualizes the semantics for the child.
+创建一个用于可视化子组件语义信息的组件。
 
-[labelStyle] dictates the [TextStyle] used for the semantics labels.
+[labelStyle] 决定了语义标签所使用的 [TextStyle]。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+该组件在组件树中的下一级子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### labelStyle
-The [TextStyle] to use when rendering semantics labels.
 
+渲染语义标签时使用的 [TextStyle]。

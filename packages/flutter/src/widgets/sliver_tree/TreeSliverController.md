@@ -3,11 +3,11 @@ title: TreeSliverController
 slug: TreeSliverController-class
 ---
 
-Enables control over the [TreeSliverNode]s of a [TreeSliver].
+允许控制 [TreeSliver] 的 [TreeSliverNode]。
 
-It can be useful to expand or collapse nodes of the tree programmatically, for example to reconfigure an existing node based on a system event. To do so, create a [TreeSliver] with a [TreeSliverController] that's owned by a stateful widget or look up the tree's automatically created [TreeSliverController] with [TreeSliverController.of]
+以编程方式展开或折叠树的节点会很有用，例如根据系统事件重新配置现有节点。为此，可以创建一个 [TreeSliver]，并为其指定由有状态组件（`StatefulWidget`）持有的 [TreeSliverController]，或者用 [TreeSliverController.of] 查找树自动创建的 [TreeSliverController]。
 
-The controller's methods to expand or collapse nodes cause the the [TreeSliver] to rebuild, so they may not be called from a build method.
+控制器中用于展开或折叠节点的方法会导致 [TreeSliver] 重建，因此不能在 build 方法中调用。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ The controller's methods to expand or collapse nodes cause the the [TreeSliver] 
 TreeSliverController()
 ```
 
-Create a controller to be used with [TreeSliver.controller].
+创建一个供 [TreeSliver.controller] 使用的控制器。
 
 ## 静态方法
 
@@ -27,13 +27,13 @@ Create a controller to be used with [TreeSliver.controller].
 TreeSliverController? maybeOf(BuildContext context)
 ```
 
-Finds the [TreeSliver] from the closest instance of this class that encloses the given context and returns its [TreeSliverController].
+从包含给定 context 的最近一个此类实例中查找 [TreeSliver]，并返回其 [TreeSliverController]。
 
-If no [TreeSliver] encloses the given context then return null. To throw an exception instead, use [of] instead of this function.
+如果没有 [TreeSliver] 包含给定的 context，则返回 null。如果希望在找不到时抛出异常，请改用 [of]。
 
-See also:
+另请参阅：
 
-- [of], a similar function to this one that throws if no [TreeSliver] encloses the given context. Also includes some sample code in its documentation.
+- [of]，与此函数类似，但在没有 [TreeSliver] 包含给定 context 时会抛出异常。其文档中还包含一些示例代码。
 
 ### of
 
@@ -41,15 +41,15 @@ See also:
 TreeSliverController of(BuildContext context)
 ```
 
-Finds the [TreeSliverController] for the closest [TreeSliver] instance that encloses the given context.
+查找包含给定 context 的最近一个 [TreeSliver] 实例对应的 [TreeSliverController]。
 
-If no [TreeSliver] encloses the given context, calling this method will cause an assert in debug mode, and throw an exception in release mode.
+如果没有 [TreeSliver] 包含给定的 context，调用此方法会在调试模式下触发断言，并在发布模式下抛出异常。
 
-To return null if there is no [TreeSliver] use [maybeOf] instead.
+如果希望在没有 [TreeSliver] 时返回 null，请改用 [maybeOf]。
 
-Typical usage of the [TreeSliverController.of] function is to call it from within the `build` method of a descendant of a [TreeSliver].
+[TreeSliverController.of] 函数的典型用法是在 [TreeSliver] 的后代组件的 `build` 方法内调用它。
 
-When the [TreeSliver] is actually created in the same `build` function as the callback that refers to the controller, then the `context` argument to the `build` function can't be used to find the [TreeSliverController] (since it's "above" the widget being returned in the widget tree). In cases like that you can add a [Builder] widget, which provides a new scope with a [BuildContext] that is "under" the [TreeSliver].
+当 [TreeSliver] 实际是在与引用该控制器的回调相同的 `build` 函数中创建时，该 `build` 函数的 `context` 参数无法用来查找 [TreeSliverController]（因为它在组件树中位于返回组件的"上方"）。在这种情况下，可以添加一个 [Builder] 组件，它会提供一个新的作用域，其 [BuildContext] 位于 [TreeSliver] 的"下方"。
 
 ## 实例方法
 
@@ -59,7 +59,7 @@ When the [TreeSliver] is actually created in the same `build` function as the ca
 void collapseAll()
 ```
 
-Closes all parent [TreeSliverNode]s in the tree.
+关闭树中所有的父级 [TreeSliverNode]。
 
 ### collapseNode
 
@@ -67,19 +67,19 @@ Closes all parent [TreeSliverNode]s in the tree.
 void collapseNode(TreeSliverNode<Object?> node)
 ```
 
-Collapses the [TreeSliverNode] that was built with this controller.
+折叠使用此控制器构建的 [TreeSliverNode]。
 
-If the node is already in the collapsed state (see [isExpanded]), calling this method has no effect.
+如果该节点已处于折叠状态（参见 [isExpanded]），调用此方法不会产生任何效果。
 
-Calling this method may cause the [TreeSliver] to rebuild, so it may not be called from a build method.
+调用此方法可能导致 [TreeSliver] 重建，因此不能在 build 方法中调用。
 
-Calling this method will trigger the [TreeSliver.onNodeToggle] callback.
+调用此方法会触发 [TreeSliver.onNodeToggle] 回调。
 
-See also:
+另请参阅：
 
-- [expandNode], which expands the tile.
-- [isExpanded] to check whether the tile is expanded.
-- [TreeSliver.controller] to create a TreeSliver with a controller.
+- [expandNode]，用于展开该图块。
+- [isExpanded]，用于检查该图块是否已展开。
+- [TreeSliver.controller]，用于创建带控制器的 TreeSliver。
 
 ### expandAll
 
@@ -87,7 +87,7 @@ See also:
 void expandAll()
 ```
 
-Expands all parent [TreeSliverNode]s in the tree.
+展开树中所有的父级 [TreeSliverNode]。
 
 ### expandNode
 
@@ -95,19 +95,19 @@ Expands all parent [TreeSliverNode]s in the tree.
 void expandNode(TreeSliverNode<Object?> node)
 ```
 
-Expands the [TreeSliverNode] that was built with this controller.
+展开使用此控制器构建的 [TreeSliverNode]。
 
-If the node is already in the expanded state (see [isExpanded]), calling this method has no effect.
+如果该节点已处于展开状态（参见 [isExpanded]），调用此方法不会产生任何效果。
 
-Calling this method may cause the [TreeSliver] to rebuild, so it may not be called from a build method.
+调用此方法可能导致 [TreeSliver] 重建，因此不能在 build 方法中调用。
 
-Calling this method will trigger the [TreeSliver.onNodeToggle] callback.
+调用此方法会触发 [TreeSliver.onNodeToggle] 回调。
 
-See also:
+另请参阅：
 
-- [collapseNode], which collapses the [TreeSliverNode].
-- [isExpanded] to check whether the tile is expanded.
-- [TreeSliver.controller] to create a TreeSliver with a controller.
+- [collapseNode]，用于折叠该 [TreeSliverNode]。
+- [isExpanded]，用于检查该图块是否已展开。
+- [TreeSliver.controller]，用于创建带控制器的 TreeSliver。
 
 ### getActiveIndexFor
 
@@ -115,9 +115,9 @@ See also:
 int? getActiveIndexFor(TreeSliverNode<Object?> node)
 ```
 
-Returns the current row index of the given [TreeSliverNode].
+返回给定 [TreeSliverNode] 当前所在的行索引。
 
-If the node is not currently active in the tree, meaning its parent is collapsed, this will return null.
+如果该节点当前在树中不处于活动状态（即其父节点已折叠），则返回 null。
 
 ### getNodeFor
 
@@ -125,9 +125,9 @@ If the node is not currently active in the tree, meaning its parent is collapsed
 TreeSliverNode<Object?>? getNodeFor(Object? content)
 ```
 
-Returns the [TreeSliverNode] containing the associated content, if it exists.
+返回包含关联内容的 [TreeSliverNode]（如果存在）。
 
-If no node exists, this will return null. This does not reflect whether or not a node [isActive], or if it is currently visible in the viewport.
+如果不存在这样的节点，则返回 null。这并不反映某个节点是否 [isActive]，也不反映它当前是否在视口中可见。
 
 ### isActive
 
@@ -135,9 +135,9 @@ If no node exists, this will return null. This does not reflect whether or not a
 bool isActive(TreeSliverNode<Object?> node)
 ```
 
-Whether or not the given [TreeSliverNode] is enclosed within its parent [TreeSliverNode].
+给定的 [TreeSliverNode] 是否被包含在其父级 [TreeSliverNode] 中。
 
-If the [TreeSliverNode.parent] [isExpanded], or this is a root node, the given node is active and this method will return true. This does not reflect whether or not the node is visible in the [Viewport].
+如果 [TreeSliverNode.parent] 处于 [isExpanded] 状态，或者该节点本身是根节点，则给定节点处于活动状态，此方法返回 true。这并不反映该节点是否在 [Viewport] 中可见。
 
 ### isExpanded
 
@@ -145,13 +145,13 @@ If the [TreeSliverNode.parent] [isExpanded], or this is a root node, the given n
 bool isExpanded(TreeSliverNode<Object?> node)
 ```
 
-Whether the given [TreeSliverNode] built with this controller is in an expanded state.
+使用此控制器构建的给定 [TreeSliverNode] 是否处于展开状态。
 
-See also:
+另请参阅：
 
-- [expandNode], which expands a given [TreeSliverNode].
-- [collapseNode], which collapses a given [TreeSliverNode].
-- [TreeSliver.controller] to create a TreeSliver with a controller.
+- [expandNode]，用于展开给定的 [TreeSliverNode]。
+- [collapseNode]，用于折叠给定的 [TreeSliverNode]。
+- [TreeSliver.controller]，用于创建带控制器的 TreeSliver。
 
 ### toggleNode
 
@@ -159,9 +159,8 @@ See also:
 void toggleNode(TreeSliverNode<Object?> node)
 ```
 
-Switches the given [TreeSliverNode]s expanded state.
+切换给定 [TreeSliverNode] 的展开状态。
 
-May trigger an animation to reveal or hide the node's children based on the [TreeSliver.toggleAnimationStyle].
+可能会根据 [TreeSliver.toggleAnimationStyle] 触发动画以显示或隐藏该节点的子节点。
 
-If the node does not have any children, nothing will happen.
-
+如果该节点没有任何子节点，则不会发生任何变化。

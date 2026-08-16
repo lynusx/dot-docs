@@ -3,22 +3,21 @@ title: debugPaintFocusBoxes
 slug: debugPaintFocusBoxes-variable
 ---
 
-Causes each [Focus] widget to paint a box around its bounds.
+使每个 [Focus] 组件都在其边界周围绘制一个方框。
 
-Different colors indicate different focus states:
+不同颜色表示不同的焦点状态：
 
-- Green: the node has primary focus.
-- Blue: the node is in the focus chain but does not have primary focus (i.e., it is an ancestor of the primary focus).
-- Cyan: the node is focusable and participates in focus traversal.
-- Yellow: the node skips focus traversal ([FocusNode.skipTraversal] is true) but can still receive focus directly.
-- Red: the node cannot receive focus ([FocusNode.canRequestFocus] is false).
+- 绿色：该节点拥有主焦点。
+- 蓝色：该节点处于焦点链中，但不拥有主焦点（即它是主焦点的祖先）。
+- 青色：该节点可获得焦点，并参与焦点遍历。
+- 黄色：该节点跳过焦点遍历（[FocusNode.skipTraversal] 为 true），但仍可直接获得焦点。
+- 红色：该节点无法获得焦点（[FocusNode.canRequestFocus] 为 false）。
 
-Enabling this causes each [Focus] widget to wrap its child with a widget, which can cause state loss if the child is a stateful widget that isn't keyed.
+启用此选项会使每个 [Focus] 组件用一个组件包裹其子组件，如果子组件是未设置 key 的有状态组件，这可能导致状态丢失。
 
-This has no effect in release builds.
+此设置在 release 构建中不生效。
 
-See also:
+另请参阅：
 
-- [FocusNode], which manages focus for a widget subtree.
-- [debugFocusChanges], which logs to the console when focus changes occur.
-
+- [FocusNode]，管理某个组件子树的焦点。
+- [debugFocusChanges]，在焦点发生变化时将信息记录到控制台。

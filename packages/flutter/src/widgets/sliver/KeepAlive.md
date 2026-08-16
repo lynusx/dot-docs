@@ -3,33 +3,33 @@ title: KeepAlive
 slug: KeepAlive-class
 ---
 
-Mark a child as needing to stay alive even when it's in a lazy list that would otherwise remove it.
+将子组件标记为需要保持存活，即使它位于一个原本会将其移除的懒加载列表中。
 
-This widget is used in [RenderAbstractViewport]s, such as [Viewport] or [TwoDimensionalViewport], to manage the lifecycle of widgets that need to remain alive even when scrolled out of view.
+该组件用于 [RenderAbstractViewport]（如 [Viewport] 或 [TwoDimensionalViewport]），以管理那些即使被滚出视图之外也需要保持存活的组件的生命周期。
 
-The [SliverChildBuilderDelegate] and [SliverChildListDelegate] delegates, used with [SliverList] and [SliverGrid], as well as the scroll view counterparts [ListView] and [GridView], have an `addAutomaticKeepAlives` feature, which is enabled by default. This feature inserts [AutomaticKeepAlive] widgets around each child, which in turn configure [KeepAlive] widgets in response to [KeepAliveNotification]s.
+与 [SliverList] 和 [SliverGrid] 搭配使用的 [SliverChildBuilderDelegate] 与 [SliverChildListDelegate] 委托，以及对应的滚动视图 [ListView] 和 [GridView]，都有一个默认启用的 `addAutomaticKeepAlives` 特性。该特性会在每个子组件周围插入 [AutomaticKeepAlive] 组件，后者会根据 [KeepAliveNotification] 通知来配置 [KeepAlive] 组件。
 
-The same `addAutomaticKeepAlives` feature is supported by [TwoDimensionalChildBuilderDelegate] and [TwoDimensionalChildListDelegate].
+[TwoDimensionalChildBuilderDelegate] 和 [TwoDimensionalChildListDelegate] 同样支持 `addAutomaticKeepAlives` 特性。
 
-Keep-alive behavior can be managed by using [KeepAlive] directly or by relying on notifications. For convenience, [AutomaticKeepAliveClientMixin] may be mixed into a [State] subclass. Further details are available in the documentation for [AutomaticKeepAliveClientMixin].
+保持存活的行为既可以通过直接使用 [KeepAlive]，也可以依赖通知来管理。为方便起见，可以将 [AutomaticKeepAliveClientMixin] 混入 [State] 子类中。更多细节请参阅 [AutomaticKeepAliveClientMixin] 的文档。
 
 {@tool dartpad}
-This sample demonstrates how to use the [KeepAlive] widget to preserve the state of individual list items in a [ListView] when they are scrolled out of view.
+此示例演示了如何使用 [KeepAlive] 组件在列表项被滚出视图之外时保留 [ListView] 中各个列表项的状态。
 
-By default, [ListView.builder] only keeps the widgets currently visible in the viewport alive. When an item scrolls out of view, it may be disposed to free up resources. This can cause the state of [StatefulWidget]s to be lost if not explicitly preserved.
+默认情况下，[ListView.builder] 只会保持视口中当前可见的组件存活。当某一项滚出视图后，它可能会被销毁以释放资源。如果不做显式保留，这会导致有状态组件（[StatefulWidget]）的状态丢失。
 
-In this example, each item in the list is a [StatefulWidget] that maintains a counter. Tapping the "+" button increments the counter. To selectively preserve the state, each item is wrapped in a [KeepAlive] widget, with the keepAlive parameter set based on the item’s index:
+在此示例中，列表中的每一项都是一个维护计数器的 [StatefulWidget]。点击“+”按钮会使计数器递增。为了有选择地保留状态，每一项都被包裹在一个 [KeepAlive] 组件中，其 keepAlive 参数根据该项的索引来设置：
 
-- For even-indexed items, `keepAlive: true`, so their state is preserved even when scrolled off-screen.
-- For odd-indexed items, `keepAlive: false`, so their state is discarded when they are no longer visible.
+- 对于偶数索引的项，`keepAlive: true`，因此即使滚出屏幕，其状态也会被保留。
+- 对于奇数索引的项，`keepAlive: false`，因此当它们不再可见时，其状态会被丢弃。
 
 ** See code in examples/api/lib/widgets/keep_alive/keep_alive.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AutomaticKeepAlive], which allows subtrees to request to be kept alive in lazy lists.
-- [AutomaticKeepAliveClientMixin], which is a mixin with convenience methods for clients of [AutomaticKeepAlive]. Used with [State] subclasses.
+- [AutomaticKeepAlive]：允许子树请求在懒加载列表中保持存活。
+- [AutomaticKeepAliveClientMixin]：一个为 [AutomaticKeepAlive] 的客户端提供便捷方法的混入（mixin）。与 [State] 子类搭配使用。
 
 ## 构造函数
 
@@ -39,12 +39,12 @@ See also:
 const KeepAlive({Key? key, required bool keepAlive, required Widget child})
 ```
 
-Marks a child as needing to remain alive.
+将子组件标记为需要保持存活。
 
 ## 实例属性
 
 ### keepAlive
-Whether to keep the child alive.
 
-If this is false, it is as if this widget was omitted.
+是否保持子组件存活。
 
+如果为 false，则效果等同于省略了该组件。

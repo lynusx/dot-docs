@@ -3,14 +3,14 @@ title: FixedExtentScrollController
 slug: FixedExtentScrollController-class
 ---
 
-A controller for scroll views whose items have the same size.
+用于项大小相同的滚动视图的控制器（controller）。
 
-Similar to a standard [ScrollController] but with the added convenience mechanisms to read and go to item indices rather than a raw pixel scroll offset.
+与标准的 [ScrollController] 类似，但额外提供了便捷机制，可以读取并跳转到项索引，而不是原始的像素滚动偏移量。
 
-See also:
+另请参阅：
 
-- [ListWheelScrollView], a scrollable view widget with fixed size items that this widget controls.
-- [FixedExtentMetrics], the `metrics` property exposed by [ScrollNotification] from [ListWheelScrollView] which can be used to listen to the current item index on a push basis rather than polling the [FixedExtentScrollController].
+- [ListWheelScrollView]，一个由该控制器所控制、项大小固定的可滚动视图组件。
+- [FixedExtentMetrics]，由 [ListWheelScrollView] 的 [ScrollNotification] 所暴露的 `metrics` 属性，可用于以推送方式监听当前项索引，而不必轮询 [FixedExtentScrollController]。
 
 ## 构造函数
 
@@ -26,26 +26,28 @@ FixedExtentScrollController({
 })
 ```
 
-Creates a scroll controller for scrollables whose items have the same size.
+为项大小相同的可滚动组件创建滚动控制器。
 
-[initialItem] defaults to zero.
+[initialItem] 默认为零。
 
 ## 实例属性
 
 ### initialItem
-The page to show when first creating the scroll view.
 
-Defaults to zero.
+首次创建滚动视图时显示的页面。
+
+默认为零。
 
 ### selectedItem
-no setter
-The currently selected item index that's closest to the center of the viewport.
 
-There are circumstances that this [FixedExtentScrollController] can't know the current item. Reading [selectedItem] will throw an [AssertionError] in the following cases:
+无 setter
+最靠近视口中心的当前选中项索引。
 
-1. No scroll view is currently using this [FixedExtentScrollController]. 2. More than one scroll views using the same [FixedExtentScrollController].
+在某些情况下，该 [FixedExtentScrollController] 无法确定当前项。在以下情况下读取 [selectedItem] 会抛出 [AssertionError]：
 
-The [hasClients] property can be used to check if a scroll view is attached prior to accessing [selectedItem].
+1. 当前没有滚动视图正在使用此 [FixedExtentScrollController]。2. 有多个滚动视图在使用同一个 [FixedExtentScrollController]。
+
+在访问 [selectedItem] 之前，可以用 [hasClients] 属性检查是否已附加滚动视图。
 
 ## 实例方法
 
@@ -59,9 +61,9 @@ Future<void> animateToItem(
 })
 ```
 
-Animates the controlled scroll view to the given item index.
+将受控滚动视图以动画方式滚动到指定的项索引。
 
-The animation lasts for the given duration and follows the given curve. The returned [Future] resolves when the animation completes.
+动画持续给定的时长，并遵循给定的曲线。动画完成时，返回的 [Future] 会 resolve。
 
 ### jumpToItem
 
@@ -69,7 +71,6 @@ The animation lasts for the given duration and follows the given curve. The retu
 void jumpToItem(int itemIndex)
 ```
 
-Changes which item index is centered in the controlled scroll view.
+更改受控滚动视图中居中显示的项索引。
 
-Jumps the item index position from its current value to the given value, without animation, and without checking if the new value is in range.
-
+将项索引位置从当前值直接跳转到给定值，不带动画，也不检查新值是否在有效范围内。

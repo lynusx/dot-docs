@@ -3,11 +3,11 @@ title: ContentInsertionConfiguration
 slug: ContentInsertionConfiguration-class
 ---
 
-Configures the ability to insert media content through the soft keyboard.
+用于配置通过软键盘插入媒体内容的能力。
 
-The configuration provides a handler for any rich content inserted through the system input method, and also provides the ability to limit the mime types of the inserted content.
+该配置提供了一个处理程序，用于处理通过系统输入法插入的任何富内容，同时也提供了限制所插入内容 MIME 类型的能力。
 
-See also:
+另请参阅：
 
 - [EditableText.contentInsertionConfiguration]
 
@@ -22,48 +22,49 @@ ContentInsertionConfiguration({
 })
 ```
 
-Creates a content insertion configuration with the specified options.
+使用指定的选项创建一个内容插入配置。
 
-A handler for inserted content, in the form of [onContentInserted], must be supplied.
+必须提供以 [onContentInserted] 形式给出的插入内容处理程序。
 
-The allowable mime types of inserted content may also be provided via [allowedMimeTypes], which cannot be an empty list.
+也可以通过 [allowedMimeTypes] 提供允许插入内容的 MIME 类型，该列表不能为空。
 
 ## 实例属性
 
 ### allowedMimeTypes
+
 {@template flutter.widgets.contentInsertionConfiguration.allowedMimeTypes}
-Used when a user inserts image-based content through the device keyboard, currently only used on Android.
+在用户通过设备键盘插入基于图像的内容时使用，目前仅在 Android 上使用。
 
-The passed list of strings will determine which MIME types are allowed to be inserted via the device keyboard.
+所传入的字符串列表决定了哪些 MIME 类型允许通过设备键盘插入。
 
-The default mime types are given by [kDefaultContentInsertionMimeTypes]. These are all the mime types that are able to be handled and inserted from keyboards.
+默认的 MIME 类型由 [kDefaultContentInsertionMimeTypes] 给出。这些是所有能够从键盘处理并插入的 MIME 类型。
 
-This field cannot be an empty list.
+该字段不能为空列表。
 
 {@tool dartpad}
-This example shows how to limit image insertion to specific file types.
+此示例展示了如何将图像插入限制为特定的文件类型。
 
 ** See code in examples/api/lib/widgets/editable_text/editable_text.on_content_inserted.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
 - <https://developer.android.com/guide/topics/text/image-keyboard>
-{@endtemplate}
+  {@endtemplate}
 
 ### onContentInserted
-Called when a user inserts content through the virtual / on-screen keyboard, currently only used on Android.
 
-[KeyboardInsertedContent] holds the data representing the inserted content.
+当用户通过虚拟（屏幕）键盘插入内容时调用，目前仅在 Android 上使用。
+
+[KeyboardInsertedContent] 持有表示所插入内容的数据。
 
 {@tool dartpad}
 
-This example shows how to access the data for inserted content in your `TextField`.
+此示例展示了如何在 `TextField` 中访问插入内容的数据。
 
 ** See code in examples/api/lib/widgets/editable_text/editable_text.on_content_inserted.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
 - <https://developer.android.com/guide/topics/text/image-keyboard>
-

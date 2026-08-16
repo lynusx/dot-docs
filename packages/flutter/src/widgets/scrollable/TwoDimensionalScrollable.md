@@ -3,16 +3,16 @@ title: TwoDimensionalScrollable
 slug: TwoDimensionalScrollable-class
 ---
 
-A widget that manages scrolling in both the vertical and horizontal dimensions and informs the [TwoDimensionalViewport] through which the content is viewed.
+一个同时管理垂直和水平方向滚动，并通知呈现其内容所依赖的 [TwoDimensionalViewport] 的组件。
 
-[TwoDimensionalScrollable] implements the interaction model for a scrollable widget in both the vertical and horizontal axes, including gesture recognition, but does not have an opinion about how the [TwoDimensionalViewport], which actually displays the children, is constructed.
+[TwoDimensionalScrollable] 在垂直和水平两个轴上实现了可滚动组件的交互模型，包括手势识别，但不关心实际显示子组件的 [TwoDimensionalViewport] 是如何构建的。
 
-It's rare to construct a [TwoDimensionalScrollable] directly. Instead, consider subclassing [TwoDimensionalScrollView], which combines scrolling, viewporting, and a layout model in both dimensions.
+直接构造 [TwoDimensionalScrollable] 的情况比较少见。通常应考虑继承 [TwoDimensionalScrollView]，它把两个方向上的滚动、viewport 呈现和布局模型结合在了一起。
 
-See also:
+另请参阅：
 
-- [TwoDimensionalScrollView], an abstract base class for displaying a scrolling array of children in both directions.
-- [TwoDimensionalViewport], which can be used to customize the child layout model.
+- [TwoDimensionalScrollView]，一个用于在两个方向上显示可滚动子组件数组的抽象基类。
+- [TwoDimensionalViewport]，可用于自定义子组件布局模型。
 
 ## 构造函数
 
@@ -33,9 +33,9 @@ const TwoDimensionalScrollable({
 })
 ```
 
-Creates a widget that scrolls in two dimensions.
+创建一个在两个维度上滚动的组件。
 
-The [horizontalDetails], [verticalDetails], and [viewportBuilder] must not be null.
+[horizontalDetails]、[verticalDetails] 和 [viewportBuilder] 都不能为 null。
 
 ## 静态方法
 
@@ -45,21 +45,21 @@ The [horizontalDetails], [verticalDetails], and [viewportBuilder] must not be nu
 TwoDimensionalScrollableState? maybeOf(BuildContext context)
 ```
 
-The state from the closest instance of this class that encloses the given context, or null if none is found.
+返回包含给定上下文的最近一个此类实例的 state；如果找不到，则返回 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TwoDimensionalScrollableState? scrollable = TwoDimensionalScrollable.maybeOf(context);
 ```
 
-Calling this method will create a dependency on the closest [TwoDimensionalScrollable] in the [context]. The internal [Scrollable]s can be accessed through [TwoDimensionalScrollableState.verticalScrollable] and [TwoDimensionalScrollableState.horizontalScrollable].
+调用此方法会对 [context] 中最近的 [TwoDimensionalScrollable] 建立依赖关系。内部的 [Scrollable] 可以通过 [TwoDimensionalScrollableState.verticalScrollable] 和 [TwoDimensionalScrollableState.horizontalScrollable] 访问。
 
-Alternatively, [Scrollable.maybeOf] can be used by providing the desired [Axis] to the `axis` parameter.
+另外，也可以通过为 `axis` 参数提供所需的 [Axis] 来使用 [Scrollable.maybeOf]。
 
-See also:
+另请参阅：
 
-- [TwoDimensionalScrollable.of], which is similar to this method, but asserts if no [Scrollable] ancestor is found.
+- [TwoDimensionalScrollable.of]，与此方法类似，但如果找不到 [Scrollable] 祖先节点则会触发断言。
 
 ### of
 
@@ -67,70 +67,78 @@ See also:
 TwoDimensionalScrollableState of(BuildContext context)
 ```
 
-The state from the closest instance of this class that encloses the given context.
+返回包含给定上下文的最近一个此类实例的 state。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TwoDimensionalScrollableState scrollable = TwoDimensionalScrollable.of(context);
 ```
 
-Calling this method will create a dependency on the closest [TwoDimensionalScrollable] in the [context]. The internal [Scrollable]s can be accessed through [TwoDimensionalScrollableState.verticalScrollable] and [TwoDimensionalScrollableState.horizontalScrollable].
+调用此方法会对 [context] 中最近的 [TwoDimensionalScrollable] 建立依赖关系。内部的 [Scrollable] 可以通过 [TwoDimensionalScrollableState.verticalScrollable] 和 [TwoDimensionalScrollableState.horizontalScrollable] 访问。
 
-If no [TwoDimensionalScrollable] ancestor is found, then this method will assert in debug mode, and throw an exception in release mode.
+如果找不到 [TwoDimensionalScrollable] 祖先节点，该方法会在调试模式下触发断言，并在发布模式下抛出异常。
 
-Alternatively, [Scrollable.of] can be used by providing the desired [Axis] to the `axis` parameter.
+另外，也可以通过为 `axis` 参数提供所需的 [Axis] 来使用 [Scrollable.of]。
 
-See also:
+另请参阅：
 
-- [TwoDimensionalScrollable.maybeOf], which is similar to this method, but returns null if no [TwoDimensionalScrollable] ancestor is found.
+- [TwoDimensionalScrollable.maybeOf]，与此方法类似，但如果找不到 [TwoDimensionalScrollable] 祖先节点则返回 null。
 
 ## 实例属性
 
 ### diagonalDragBehavior
-How scrolling gestures should lock to one axis, or allow free movement in both axes.
+
+滚动手势应如何锁定到某一个轴，或者允许在两个轴上自由移动。
 
 ### dragStartBehavior
+
 {@macro flutter.widgets.scrollable.dragStartBehavior}
 
-This value applies in both axes.
+该值同时应用于两个轴。
 
 ### excludeFromSemantics
+
 {@macro flutter.widgets.scrollable.excludeFromSemantics}
 
-This value applies to both axes.
+该值同时应用于两个轴。
 
 ### hitTestBehavior
+
 {@macro flutter.widgets.scrollable.hitTestBehavior}
 
-This value applies to both axes.
+该值同时应用于两个轴。
 
 ### horizontalDetails
-The configuration of the horizontal [Scrollable].
 
-These [ScrollableDetails] can be used to set the [AxisDirection], [ScrollController], [ScrollPhysics] and more for the horizontal axis.
+水平方向 [Scrollable] 的配置。
+
+这些 [ScrollableDetails] 可用于设置水平轴的 [AxisDirection]、[ScrollController]、[ScrollPhysics] 等。
 
 ### incrementCalculator
+
 {@macro flutter.widgets.Scrollable.incrementCalculator}
 
-This value applies in both axes.
+该值同时应用于两个轴。
 
 ### restorationId
+
 {@macro flutter.widgets.scrollable.restorationId}
 
-Internally, the [TwoDimensionalScrollable] will introduce a [RestorationScope] that will be assigned this value. The two [Scrollable]s within will then be given unique IDs within this scope.
+在内部，[TwoDimensionalScrollable] 会引入一个 [RestorationScope]，并为其赋予该值。其中的两个 [Scrollable] 随后会在该作用域内获得各自唯一的 ID。
 
 ### verticalDetails
-The configuration of the vertical [Scrollable].
 
-These [ScrollableDetails] can be used to set the [AxisDirection], [ScrollController], [ScrollPhysics] and more for the vertical axis.
+垂直方向 [Scrollable] 的配置。
+
+这些 [ScrollableDetails] 可用于设置垂直轴的 [AxisDirection]、[ScrollController]、[ScrollPhysics] 等。
 
 ### viewportBuilder
-Builds the viewport through which the scrollable content is displayed.
 
-A [TwoDimensionalViewport] uses two given [ViewportOffset]s to determine which part of its content is actually visible through the viewport.
+构建用于显示可滚动内容的 viewport。
 
-See also:
+[TwoDimensionalViewport] 会使用给定的两个 [ViewportOffset] 来确定其内容中实际通过 viewport 可见的部分。
 
-- [TwoDimensionalViewport], which is a viewport that displays a span of widgets in both dimensions.
+另请参阅：
 
+- [TwoDimensionalViewport]，一种在两个维度上显示一系列组件的 viewport。

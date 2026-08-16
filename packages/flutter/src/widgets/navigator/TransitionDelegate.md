@@ -3,14 +3,14 @@ title: TransitionDelegate
 slug: TransitionDelegate-class
 ---
 
-The delegate that decides how pages added and removed from [Navigator.pages] transition in or out of the screen.
+决定从 [Navigator.pages] 中添加和移除的页面如何过渡进入或离开屏幕的委托。
 
-This abstract class implements the API to be called by [Navigator] when it requires explicit decisions on how the routes transition on or off the screen.
+这个抽象类实现了 [Navigator] 在需要针对路由如何过渡进入或离开屏幕做出明确决策时所调用的 API。
 
-To make route transition decisions, subclass must implement [resolve].
+要做出路由过渡决策，子类必须实现 [resolve]。
 
 {@tool snippet}
-The following example demonstrates how to implement a subclass that always removes or adds routes without animated transitions and puts the removed routes at the top of the list.
+下面的示例演示了如何实现一个子类：它总是不带动画过渡地移除或添加路由，并把被移除的路由放在列表顶部。
 
 ```dart
 class NoAnimationTransitionDelegate extends TransitionDelegate<void> {
@@ -47,12 +47,13 @@ class NoAnimationTransitionDelegate extends TransitionDelegate<void> {
 }
 
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Navigator.transitionDelegate], which uses this class to make route transition decisions.
-- [DefaultTransitionDelegate], which implements the default way to decide how routes transition in or out of the screen.
+- [Navigator.transitionDelegate]，它使用此类来做出路由过渡决策。
+- [DefaultTransitionDelegate]，它实现了决定路由如何过渡进入或离开屏幕的默认方式。
 
 ## 构造函数
 
@@ -62,7 +63,7 @@ See also:
 const TransitionDelegate()
 ```
 
-Creates a delegate and enables subclass to create a constant class.
+创建一个委托，使子类能够创建常量类。
 
 ## 实例方法
 
@@ -78,35 +79,34 @@ Iterable<RouteTransitionRecord> resolve({
 })
 ```
 
-A method that will be called by the [Navigator] to decide how routes transition in or out of the screen when [Navigator.pages] is updated.
+当 [Navigator.pages] 更新时，[Navigator] 会调用此方法来决定路由如何过渡进入或离开屏幕。
 
-The `newPageRouteHistory` list contains all page-based routes in the order that will be on the [Navigator]'s history stack after this update completes. If a route in `newPageRouteHistory` has its [RouteTransitionRecord.isWaitingForEnteringDecision] set to true, this route requires explicit decision on how it should transition onto the Navigator. To make a decision, call [RouteTransitionRecord.markForPush] or [RouteTransitionRecord.markForAdd].
+`newPageRouteHistory` 列表按照本次更新完成后将出现在 [Navigator] 历史栈中的顺序，包含所有基于页面的路由。如果 `newPageRouteHistory` 中某个路由的 [RouteTransitionRecord.isWaitingForEnteringDecision] 为 true，就说明该路由需要一个关于如何过渡到 Navigator 上的明确决策。要做出决策，请调用 [RouteTransitionRecord.markForPush] 或 [RouteTransitionRecord.markForAdd]。
 
-The `locationToExitingPageRoute` contains the pages-based routes that are removed from the routes history after page update. This map records page-based routes to be removed with the location of the route in the original route history before the update. The keys are the locations represented by the page-based routes that are directly below the removed routes, and the value are the page-based routes to be removed. The location is null if the route to be removed is the bottom most route. If a route in `locationToExitingPageRoute` has its [RouteTransitionRecord.isWaitingForExitingDecision] set to true, this route requires explicit decision on how it should transition off the Navigator. To make a decision for a removed route, call [RouteTransitionRecord.markForPop], [RouteTransitionRecord.markForComplete]. It is possible that decisions are not required for routes in the `locationToExitingPageRoute`. This can happen if the routes have already been popped in earlier page updates and are still waiting for popping animations to finish. In such case, those routes are still included in the `locationToExitingPageRoute` with their [RouteTransitionRecord.isWaitingForExitingDecision] set to false and no decisions are required.
+`locationToExitingPageRoute` 包含页面更新后要从路由历史中移除的、基于页面的路由。这个 Map 记录了要移除的基于页面的路由，以及该路由在更新前原始路由历史中的位置。键是紧挨在被移除路由下方的、以基于页面的路由表示的位置，值是要被移除的基于页面的路由。如果要移除的路由是最底层路由，位置就是 null。如果 `locationToExitingPageRoute` 中某个路由的 [RouteTransitionRecord.isWaitingForExitingDecision] 为 true，就说明该路由需要一个关于如何过渡离开 Navigator 的明确决策。要为一个被移除的路由做出决策，请调用 [RouteTransitionRecord.markForPop]、[RouteTransitionRecord.markForComplete]。`locationToExitingPageRoute` 中的路由也可能不需要决策。这种情况可能发生在这些路由已经在更早的页面更新中被出栈、目前仍在等待出栈动画完成的时候。在这种情况下，这些路由仍会被包含在 `locationToExitingPageRoute` 中，但它们的 [RouteTransitionRecord.isWaitingForExitingDecision] 为 false，不需要做出决策。
 
-The `pageRouteToPagelessRoutes` records the page-based routes and their associated pageless routes. If a page-based route is waiting for exiting decision, its associated pageless routes also require explicit decisions on how to transition off the screen.
+`pageRouteToPagelessRoutes` 记录了基于页面的路由及其关联的无页面路由。如果某个基于页面的路由正在等待退出决策，其关联的无页面路由也同样需要关于如何过渡离开屏幕的明确决策。
 
-Once all the decisions have been made, this method must merge the removed routes (whether or not they require decisions) and the `newPageRouteHistory` and return the merged result. The order in the result will be the order the [Navigator] uses for updating the route history. The return list must preserve the same order of routes in `newPageRouteHistory`. The removed routes, however, can be inserted into the return list freely as long as all of them are included.
+一旦所有决策都已做出，此方法必须将被移除的路由（无论是否需要决策）与 `newPageRouteHistory` 合并，并返回合并后的结果。结果中的顺序就是 [Navigator] 用于更新路由历史的顺序。返回的列表必须保持 `newPageRouteHistory` 中路由的相对顺序不变。而被移除的路由则可以自由插入返回列表中的任意位置，只要全部包含在内即可。
 
-For example, consider the following case.
+例如，考虑下面这种情况。
 
 `newPageRouteHistory = [A, B, C]`
 
 `locationToExitingPageRoute = {A -> D, C -> E}`
 
-The following outputs are valid.
+以下输出是有效的。
 
-`result = [A, B ,C ,D ,E]` is valid. `result = [D, A, B ,C ,E]` is also valid because exiting route can be inserted in any place.
+`result = [A, B ,C ,D ,E]` 有效。`result = [D, A, B ,C ,E]` 也有效，因为退出的路由可以插入到任意位置。
 
-The following outputs are invalid.
+以下输出是无效的。
 
-`result = [B, A, C ,D ,E]` is invalid because B must be after A. `result = [A, B, C ,E]` is invalid because results must include D.
+`result = [B, A, C ,D ,E]` 无效，因为 B 必须排在 A 之后。`result = [A, B, C ,E]` 无效，因为结果中必须包含 D。
 
-See also:
+另请参阅：
 
-- [RouteTransitionRecord.markForPush], which makes route enter the screen with an animated transition.
-- [RouteTransitionRecord.markForAdd], which makes route enter the screen without an animated transition.
-- [RouteTransitionRecord.markForPop], which makes route exit the screen with an animated transition.
-- [RouteTransitionRecord.markForComplete], which completes the route and makes it exit the screen without an animated transition.
-- [DefaultTransitionDelegate.resolve], which implements the default way to decide how routes transition in or out of the screen.
-
+- [RouteTransitionRecord.markForPush]，它让路由带动画过渡地进入屏幕。
+- [RouteTransitionRecord.markForAdd]，它让路由不带动画过渡地进入屏幕。
+- [RouteTransitionRecord.markForPop]，它让路由带动画过渡地离开屏幕。
+- [RouteTransitionRecord.markForComplete]，它完成该路由，并让它不带动画过渡地离开屏幕。
+- [DefaultTransitionDelegate.resolve]，它实现了决定路由如何过渡进入或离开屏幕的默认方式。

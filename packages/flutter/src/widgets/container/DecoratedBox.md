@@ -3,17 +3,17 @@ title: DecoratedBox
 slug: DecoratedBox-class
 ---
 
-A widget that paints a [Decoration] either before or after its child paints.
+一个在其子组件绘制之前或之后绘制 [Decoration] 的组件。
 
-[Container] insets its child by the widths of the borders; this widget does not.
+[Container] 会按边框宽度向内收缩其子组件；而该组件不会这样做。
 
-Commonly used with [BoxDecoration].
+常与 [BoxDecoration] 搭配使用。
 
-The [child] is not clipped. To clip a child to the shape of a particular [ShapeDecoration], consider using a [ClipPath] widget.
+[child] 不会被裁剪。要将子组件裁剪为特定 [ShapeDecoration] 的形状，可以考虑使用 [ClipPath] 组件。
 
 {@tool snippet}
 
-This sample shows a radial gradient that draws a moon on a night sky:
+这个示例展示了一个在夜空中绘制月亮的径向渐变：
 
 ```dart
 const DecoratedBox(
@@ -30,15 +30,16 @@ const DecoratedBox(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Ink], which paints a [Decoration] on a [Material], allowing [InkResponse] and [InkWell] splashes to paint over them.
-- [DecoratedBoxTransition], the version of this class that animates on the [decoration] property.
-- [Decoration], which you can extend to provide other effects with [DecoratedBox].
-- [CustomPaint], another way to draw custom effects from the widget layer.
-- [DecoratedSliver], which applies a [Decoration] to a sliver.
+- [Ink]，在 [Material] 上绘制 [Decoration]，使 [InkResponse] 和 [InkWell] 的水波纹能够在其上方绘制。
+- [DecoratedBoxTransition]，该类对应的版本，会为 [decoration] 属性添加动画。
+- [Decoration]，你可以继承它来为 [DecoratedBox] 提供其他效果。
+- [CustomPaint]，另一种从组件层绘制自定义效果的方式。
+- [DecoratedSliver]，将 [Decoration] 应用到 sliver 上。
 
 ## 构造函数
 
@@ -53,17 +54,18 @@ const DecoratedBox({
 })
 ```
 
-Creates a widget that paints a [Decoration].
+创建一个绘制 [Decoration] 的组件。
 
-By default the decoration paints behind the child.
+默认情况下，decoration 绘制在子组件后方。
 
 ## 实例属性
 
 ### decoration
-What decoration to paint.
 
-Commonly a [BoxDecoration].
+要绘制的 decoration。
+
+通常为 [BoxDecoration]。
 
 ### position
-Whether to paint the box decoration behind or in front of the child.
 
+box decoration 应绘制在子组件的后方还是前方。

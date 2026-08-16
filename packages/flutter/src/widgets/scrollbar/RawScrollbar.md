@@ -3,38 +3,38 @@ title: RawScrollbar
 slug: RawScrollbar-class
 ---
 
-An extendable base class for building scrollbars that fade in and out.
+一个可扩展的基类，用于构建带淡入淡出效果的滚动条。
 
-To add a scrollbar to a [ScrollView], like a [ListView] or a [CustomScrollView], wrap the scroll view widget in a [RawScrollbar] widget.
+要为 [ScrollView]（如 [ListView] 或 [CustomScrollView]）添加滚动条，可以用 [RawScrollbar] 组件包裹该滚动视图组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=DbkIQSvwnZc}
 
 {@template flutter.widgets.Scrollbar}
-A scrollbar thumb indicates which portion of a [ScrollView] is actually visible.
+滚动条滑块表示 [ScrollView] 中当前实际可见的部分。
 
-By default, the thumb will fade in and out as the child scroll view scrolls. When [thumbVisibility] is true, the scrollbar thumb will remain visible without the fade animation. This requires that the [ScrollController] associated with the Scrollable widget is provided to [controller], or that the [PrimaryScrollController] is being used by that Scrollable widget.
+默认情况下，滑块会随子级滚动视图的滚动而淡入淡出。当 [thumbVisibility] 为 true 时，滚动条滑块将始终保持可见，不再应用淡入淡出动画。这要求给 [controller] 提供与该可滚动组件关联的 [ScrollController]，或者该可滚动组件正在使用 [PrimaryScrollController]。
 
-If the scrollbar is wrapped around multiple [ScrollView]s, it only responds to the nearest ScrollView and shows the corresponding scrollbar thumb by default. The [notificationPredicate] allows the ability to customize which [ScrollNotification]s the Scrollbar should listen to.
+如果滚动条包裹了多个 [ScrollView]，它默认只响应最近的那个 ScrollView，并显示对应的滚动条滑块。可以通过 [notificationPredicate] 自定义 Scrollbar 应该监听哪些 [ScrollNotification]。
 
-If the child [ScrollView] is infinitely long, the [RawScrollbar] will not be painted. In this case, the scrollbar cannot accurately represent the relative location of the visible area, or calculate the accurate delta to apply when dragging on the thumb or tapping on the track.
+如果子级 [ScrollView] 的长度是无限的，[RawScrollbar] 将不会被绘制。这种情况下，滚动条无法准确表示可见区域的相对位置，也无法在拖动滑块或点击轨道时计算出准确的偏移量。
 
-### Interaction
+### 交互
 
-Scrollbars are interactive and can use the [PrimaryScrollController] if a [controller] is not set. Interactive Scrollbar thumbs can be dragged along the main axis of the [ScrollView] to change the [ScrollPosition]. Tapping along the track exclusive of the thumb will trigger a [ScrollIncrementType.page] based on the relative position to the thumb.
+滚动条是可交互的，若未设置 [controller]，则可以使用 [PrimaryScrollController]。可交互的滚动条滑块可以沿 [ScrollView] 的主轴方向拖动，以改变 [ScrollPosition]。点击滑块之外的轨道区域会根据相对于滑块的位置触发 [ScrollIncrementType.page]。
 
-When using the [PrimaryScrollController], it must not be attached to more than one [ScrollPosition]. [ScrollView]s that have not been provided a [ScrollController] and have a [ScrollView.scrollDirection] of [Axis.vertical] will automatically attach their ScrollPosition to the PrimaryScrollController. Provide a unique ScrollController to each [Scrollable] in this case to prevent having multiple ScrollPositions attached to the PrimaryScrollController.
+使用 [PrimaryScrollController] 时，它不能同时关联多个 [ScrollPosition]。未提供 [ScrollController] 且 [ScrollView.scrollDirection] 为 [Axis.vertical] 的 [ScrollView] 会自动将其 ScrollPosition 关联到 PrimaryScrollController。这种情况下，请为每个 [Scrollable] 提供唯一的 ScrollController，以避免多个 ScrollPosition 关联到同一个 PrimaryScrollController。
 
 {@tool dartpad}
-This sample shows an app with two scrollables in the same route. Since by default, there is one [PrimaryScrollController] per route, and they both have a scroll direction of [Axis.vertical], they would both try to attach to that controller on mobile platforms. The [Scrollbar] cannot support multiple positions attached to the same controller, so one [ListView], and its [Scrollbar] have been provided a unique [ScrollController]. Desktop platforms do not automatically attach to the PrimaryScrollController, requiring [ScrollView.primary] to be true instead in order to use the PrimaryScrollController.
+本示例展示了一个在同一路由中包含两个可滚动组件的应用。由于每个路由默认只有一个 [PrimaryScrollController]，且这两个可滚动组件的滚动方向都是 [Axis.vertical]，它们在移动平台上都会尝试关联到该控制器。[Scrollbar] 不支持多个位置关联到同一个控制器，因此为其中一个 [ListView] 及其 [Scrollbar] 提供了唯一的 [ScrollController]。桌面平台不会自动关联到 PrimaryScrollController，需要将 [ScrollView.primary] 设为 true 才能使用 PrimaryScrollController。
 
-Alternatively, a new PrimaryScrollController could be created above one of the [ListView]s.
+另外，也可以在其中一个 [ListView] 之上新建一个 PrimaryScrollController。
 
 ** See code in examples/api/lib/widgets/scrollbar/raw_scrollbar.0.dart **
 {@end-tool}
 
-### Automatic Scrollbars on Desktop Platforms
+### 桌面平台上的自动滚动条
 
-Scrollbars are added to most [Scrollable] widgets by default on [TargetPlatformVariant.desktop] platforms. This is done through [ScrollBehavior.buildScrollbar] as part of an app's [ScrollConfiguration]. Scrollables that do not use the [PrimaryScrollController] or have a [ScrollController] provided to them will receive a unique ScrollController for use with the Scrollbar. In this case, only one Scrollable can be using the PrimaryScrollController, unless [interactive] is false. To prevent [Axis.vertical] Scrollables from using the PrimaryScrollController, set [ScrollView.primary] to false. Scrollable widgets that do not have automatically applied Scrollbars include
+在 [TargetPlatformVariant.desktop] 平台上，大多数 [Scrollable] 组件默认都会添加滚动条。这是通过应用 [ScrollConfiguration] 中的 [ScrollBehavior.buildScrollbar] 实现的。未使用 [PrimaryScrollController] 或未提供 [ScrollController] 的可滚动组件，会获得一个专用于该 Scrollbar 的 ScrollController。这种情况下，除非 [interactive] 为 false，否则只能有一个可滚动组件使用 PrimaryScrollController。要阻止 [Axis.vertical] 的可滚动组件使用 PrimaryScrollController，可将 [ScrollView.primary] 设为 false。以下可滚动组件不会自动应用滚动条：
 
 - [EditableText]
 - [ListWheelScrollView]
@@ -42,9 +42,10 @@ Scrollbars are added to most [Scrollable] widgets by default on [TargetPlatformV
 - [NestedScrollView]
 - [DropdownButton]
 
-Default Scrollbars can be disabled for the whole app by setting a [ScrollBehavior] with `scrollbars` set to false.
+可以通过设置 `scrollbars` 为 false 的 [ScrollBehavior] 来为整个应用禁用默认滚动条。
 
 {@tool snippet}
+
 ```dart
 MaterialApp(
   scrollBehavior: const MaterialScrollBehavior()
@@ -54,31 +55,32 @@ MaterialApp(
   ),
 )
 ```
+
 {@end-tool}
 
 {@tool dartpad}
-This sample shows how to disable the default Scrollbar for a [Scrollable] widget to avoid duplicate Scrollbars when running on desktop platforms.
+本示例展示了如何为一个 [Scrollable] 组件禁用默认滚动条，以避免在桌面平台运行时出现重复的滚动条。
 
 ** See code in examples/api/lib/widgets/scrollbar/raw_scrollbar.desktop.0.dart **
 {@end-tool}
 {@endtemplate}
 
 {@tool dartpad}
-This sample shows a [RawScrollbar] that executes a fade animation as scrolling occurs. The RawScrollbar will fade into view as the user scrolls, and fade out when scrolling stops. The [GridView] uses the [PrimaryScrollController] since it has an [Axis.vertical] scroll direction and has not been provided a [ScrollController].
+本示例展示了一个在滚动过程中执行淡入淡出动画的 [RawScrollbar]。RawScrollbar 会在用户滚动时淡入，在滚动停止时淡出。由于 [GridView] 的滚动方向为 [Axis.vertical] 且未提供 [ScrollController]，它使用了 [PrimaryScrollController]。
 
 ** See code in examples/api/lib/widgets/scrollbar/raw_scrollbar.1.dart **
 {@end-tool}
 
 {@tool dartpad}
-When `thumbVisibility` is true, the scrollbar thumb will remain visible without the fade animation. This requires that a [ScrollController] is provided to `controller` for both the [RawScrollbar] and the [GridView]. Alternatively, the [PrimaryScrollController] can be used automatically so long as it is attached to the singular [ScrollPosition] associated with the GridView.
+当 `thumbVisibility` 为 true 时，滚动条滑块将始终保持可见，不再应用淡入淡出动画。这要求为 [RawScrollbar] 和 [GridView] 的 `controller` 都提供 [ScrollController]。另外，只要 [PrimaryScrollController] 关联到与 GridView 对应的唯一 [ScrollPosition]，也可以自动使用它。
 
 ** See code in examples/api/lib/widgets/scrollbar/raw_scrollbar.2.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ListView], which displays a linear, scrollable list of children.
-- [GridView], which displays a 2 dimensional, scrollable array of children.
+- [ListView]，用于显示线性、可滚动的子组件列表。
+- [GridView]，用于显示二维、可滚动的子组件数组。
 
 ## 构造函数
 
@@ -113,31 +115,33 @@ const RawScrollbar({
 })
 ```
 
-Creates a basic raw scrollbar that wraps the given [child].
+创建一个包裹给定 [child] 的基本原始滚动条。
 
-The [child], or a descendant of the [child], should be a source of [ScrollNotification] notifications, typically a [Scrollable] widget.
+[child]，或 [child] 的某个后代组件，应当是 [ScrollNotification] 通知的来源，通常是一个 [Scrollable] 组件。
 
 ## 实例属性
 
 ### child
+
 {@template flutter.widgets.Scrollbar.child}
-The widget below this widget in the tree.
+该组件树中位于本组件下方的子组件。
 
-The scrollbar will be stacked on top of this child. This child (and its subtree) should include a source of [ScrollNotification] notifications. Typically a [Scrollbar] is created on desktop platforms by a [ScrollBehavior.buildScrollbar] method, in which case the child is usually the one provided as an argument to that method.
+滚动条将叠加显示在该子组件之上。该子组件（及其子树）应包含 [ScrollNotification] 通知的来源。在桌面平台上，[Scrollbar] 通常由 [ScrollBehavior.buildScrollbar] 方法创建，此时 child 通常就是传给该方法的参数。
 
-Typically a [ListView] or [CustomScrollView].
+通常是 [ListView] 或 [CustomScrollView]。
 {@endtemplate}
 
 ### controller
+
 {@template flutter.widgets.Scrollbar.controller}
-The [ScrollController] used to implement Scrollbar dragging.
+用于实现滚动条拖动功能的 [ScrollController]。
 
-If nothing is passed to controller, the default behavior is to automatically enable scrollbar dragging on the nearest ScrollController using [PrimaryScrollController.of].
+如果没有向 controller 传值，默认行为是使用 [PrimaryScrollController.of] 自动在最近的 ScrollController 上启用滚动条拖动。
 
-If a ScrollController is passed, then dragging on the scrollbar thumb will update the [ScrollPosition] attached to the controller. A stateful ancestor of this widget needs to manage the ScrollController and either pass it to a scrollable descendant or use a PrimaryScrollController to share it.
+如果传入了 ScrollController，则在滚动条滑块上拖动会更新与该控制器关联的 [ScrollPosition]。该组件的某个有状态祖先组件需要管理这个 ScrollController，并将其传递给可滚动的后代组件，或者使用 PrimaryScrollController 来共享它。
 
 {@tool snippet}
-Here is an example of using the [controller] attribute to enable scrollbar dragging for multiple independent ListViews:
+下面是一个使用 [controller] 属性为多个独立的 ListView 启用滚动条拖动的示例：
 
 ```dart
 // (e.g. in a stateful widget)
@@ -175,121 +179,137 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 {@endtemplate}
 
 ### crossAxisMargin
-Distance from the scrollbar thumb's side to the nearest cross axis edge in logical pixels.
 
-The scrollbar track consumes this space.
+从滚动条滑块的侧边到最近的交叉轴边缘的距离，单位为逻辑像素。
 
-Defaults to zero.
+滚动条轨道会占用这部分空间。
+
+默认为零。
 
 ### fadeDuration
-The [Duration] of the fade animation.
 
-Defaults to a [Duration] of 300 milliseconds.
+淡入淡出动画的 [Duration]。
+
+默认为 300 毫秒的 [Duration]。
 
 ### interactive
+
 {@template flutter.widgets.Scrollbar.interactive}
-Whether the Scrollbar should be interactive and respond to dragging on the thumb, or tapping in the track area.
+Scrollbar 是否应可交互，响应滑块上的拖动或轨道区域的点击。
 
-Does not apply to the [CupertinoScrollbar], which is always interactive to match native behavior. On Android, the scrollbar is not interactive by default.
+不适用于 [CupertinoScrollbar]，后者始终是可交互的，以匹配原生行为。在 Android 上，滚动条默认不可交互。
 
-When false, the scrollbar will not respond to gesture or hover events, and will allow to click through it.
+当为 false 时，滚动条将不响应手势或悬停事件，并允许点击穿透。
 
-Defaults to true when null, unless on Android, which will default to false when null.
+为 null 时默认值为 true，但在 Android 上为 null 时默认值为 false。
 
-See also:
+另请参阅：
 
-- [RawScrollbarState.enableGestures], an overridable getter which uses this value to override the default behavior.
-{@endtemplate}
+- [RawScrollbarState.enableGestures]，一个可重写的 getter，使用该值来覆盖默认行为。
+  {@endtemplate}
 
 ### mainAxisMargin
-Distance from the scrollbar thumb's start or end to the nearest edge of the viewport in logical pixels. It affects the amount of available paint area.
 
-The scrollbar track consumes this space.
+从滚动条滑块的起点或终点到视口最近边缘的距离，单位为逻辑像素。它会影响可用绘制区域的大小。
 
-Mustn't be null and defaults to 0.
+滚动条轨道会占用这部分空间。
+
+不能为 null，默认值为 0。
 
 ### minOverscrollLength
-The preferred smallest size the scrollbar thumb can shrink to when viewport is overscrolled.
 
-When overscrolling, the size of the scrollbar's thumb may shrink to a smaller size than [minOverscrollLength] to fit in the available paint area (e.g., when [minOverscrollLength] is greater than [ScrollMetrics.viewportDimension] and [mainAxisMargin] combined).
+在视口发生过度滚动时，滚动条滑块可以收缩到的最小首选尺寸。
 
-Overscrolling can be made possible by setting the `physics` property of the `child` Widget to a `BouncingScrollPhysics`, which is a special `ScrollPhysics` that allows overscrolling.
+在过度滚动时，为了适配可用的绘制区域，滚动条滑块的尺寸可能会缩小到比 [minOverscrollLength] 更小（例如当 [minOverscrollLength] 大于 [ScrollMetrics.viewportDimension] 与 [mainAxisMargin] 之和时）。
 
-The value is less than or equal to [minThumbLength] and greater than or equal to 0. When null, it will default to the value of [minThumbLength].
+可以通过将 `child` 组件的 `physics` 属性设为 `BouncingScrollPhysics`（一种允许过度滚动的特殊 `ScrollPhysics`）来启用过度滚动。
+
+该值应小于等于 [minThumbLength] 且大于等于 0。为 null 时，默认取 [minThumbLength] 的值。
 
 ### minThumbLength
-The preferred smallest size the scrollbar thumb can shrink to when the total scrollable extent is large, the current visible viewport is small, and the viewport is not overscrolled.
 
-The size of the scrollbar's thumb may shrink to a smaller size than [minThumbLength] to fit in the available paint area (e.g., when [minThumbLength] is greater than [ScrollMetrics.viewportDimension] and [mainAxisMargin] combined).
+当可滚动总范围很大、当前可见视口很小，且视口未发生过度滚动时，滚动条滑块可以收缩到的最小首选尺寸。
 
-Mustn't be null and the value has to be greater or equal to [minOverscrollLength], which in turn is >= 0. Defaults to 18.0.
+为了适配可用的绘制区域，滚动条滑块的尺寸可能会缩小到比 [minThumbLength] 更小（例如当 [minThumbLength] 大于 [ScrollMetrics.viewportDimension] 与 [mainAxisMargin] 之和时）。
+
+不能为 null，且该值必须大于等于 [minOverscrollLength]（后者又必须 >= 0）。默认值为 18.0。
 
 ### notificationPredicate
-{@template flutter.widgets.Scrollbar.notificationPredicate}
-A check that specifies whether a [ScrollNotification] should be handled by this widget.
 
-By default, checks whether `notification.depth == 0`. That means if the scrollbar is wrapped around multiple [ScrollView]s, it only responds to the nearest scrollView and shows the corresponding scrollbar thumb.
+{@template flutter.widgets.Scrollbar.notificationPredicate}
+用于判断某个 [ScrollNotification] 是否应由本组件处理的检查函数。
+
+默认检查 `notification.depth == 0`。也就是说，如果滚动条包裹了多个 [ScrollView]，它只会响应最近的那个 scrollView，并显示对应的滚动条滑块。
 {@endtemplate}
 
 ### padding
-The insets by which the scrollbar thumb and track should be padded.
 
-When null, the inherited [MediaQueryData.padding] is used.
+滚动条滑块和轨道应内缩的边距。
 
-Defaults to null.
+为 null 时，使用继承的 [MediaQueryData.padding]。
+
+默认为 null。
 
 ### pressDuration
-The [Duration] of time that a LongPress will trigger the drag gesture of the scrollbar thumb.
 
-Defaults to [Duration.zero].
+长按触发滚动条滑块拖动手势所需的时长 [Duration]。
+
+默认为 [Duration.zero]。
 
 ### radius
-The [Radius] of the scrollbar thumb's rounded rectangle corners.
 
-Scrollbar will be rectangular if [radius] is null, which is the default behavior.
+滚动条滑块圆角矩形的圆角 [Radius]。
+
+若 [radius] 为 null（默认行为），滚动条将呈矩形。
 
 ### scrollbarOrientation
+
 {@macro flutter.widgets.Scrollbar.scrollbarOrientation}
 
 ### shape
-The [OutlinedBorder] of the scrollbar's thumb.
 
-Only one of [radius] and [shape] may be specified. For a rounded rectangle, it's simplest to just specify [radius]. By default, the scrollbar thumb's shape is a simple rectangle.
+滚动条滑块的 [OutlinedBorder]。
 
-If [shape] is specified, the thumb will take the shape of the passed [OutlinedBorder] and fill itself with [thumbColor] (or grey if it is unspecified).
+[radius] 和 [shape] 只能指定其中一个。如果只是想要圆角矩形，直接指定 [radius] 最简单。默认情况下，滚动条滑块的形状是一个简单的矩形。
+
+如果指定了 [shape]，滑块将采用传入的 [OutlinedBorder] 的形状，并用 [thumbColor]（未指定时为灰色）填充。
 
 {@tool dartpad}
-This is an example of using a [StadiumBorder] for drawing the [shape] of the thumb in a [RawScrollbar].
+本示例展示了如何使用 [StadiumBorder] 来绘制 [RawScrollbar] 中滑块的 [shape]。
 
 ** See code in examples/api/lib/widgets/scrollbar/raw_scrollbar.shape.0.dart **
 {@end-tool}
 
 ### thickness
-The thickness of the scrollbar in the cross axis of the scrollable.
 
-If null, will default to 6.0 pixels.
+滚动条在可滚动组件交叉轴方向上的厚度。
+
+若为 null，默认值为 6.0 像素。
 
 ### thumbColor
-The color of the scrollbar thumb.
 
-If null, defaults to Color(0x66BCBCBC).
+滚动条滑块的颜色。
+
+若为 null，默认值为 Color(0x66BCBCBC)。
 
 ### thumbVisibility
+
 {@template flutter.widgets.Scrollbar.thumbVisibility}
-Indicates that the scrollbar thumb should be visible, even when a scroll is not underway.
+表示滚动条滑块应始终可见，即使当前没有正在进行的滚动。
 
-When false, the scrollbar will be shown during scrolling and will fade out otherwise.
+当为 false 时，滚动条将在滚动期间显示，其他情况下淡出。
 
-When true, the scrollbar will always be visible and never fade out. This requires that the Scrollbar can access the [ScrollController] of the associated Scrollable widget. This can either be the provided [controller], or the [PrimaryScrollController] of the current context.
+当为 true 时，滚动条将始终可见，永不淡出。这要求 Scrollbar 能够访问关联的可滚动组件的 [ScrollController]，可以是提供的 [controller]，也可以是当前上下文的 [PrimaryScrollController]。
 
-- When providing a controller, the same ScrollController must also be provided to the associated Scrollable widget.
-- The [PrimaryScrollController] is used by default for a [ScrollView] that has not been provided a [ScrollController] and that has a [ScrollView.scrollDirection] of [Axis.vertical]. This automatic behavior does not apply to those with [Axis.horizontal]. To explicitly use the PrimaryScrollController, set [ScrollView.primary] to true.
+- 提供 controller 时，必须将同一个 ScrollController 也提供给关联的可滚动组件。
+- 对于未提供 [ScrollController] 且 [ScrollView.scrollDirection] 为 [Axis.vertical] 的 [ScrollView]，默认会使用 [PrimaryScrollController]。这一自动行为不适用于 [Axis.horizontal] 的情况。要显式使用 PrimaryScrollController，请将 [ScrollView.primary] 设为 true。
 
-Defaults to false when null.
+为 null 时默认值为 false。
 
 {@tool snippet}
 
@@ -336,49 +356,54 @@ return Column(
   );
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RawScrollbarState.showScrollbar], an overridable getter which uses this value to override the default behavior.
-- [ScrollView.primary], which indicates whether the ScrollView is the primary scroll view associated with the parent [PrimaryScrollController].
-- [PrimaryScrollController], which associates a [ScrollController] with a subtree.
-{@endtemplate}
+- [RawScrollbarState.showScrollbar]，一个可重写的 getter，使用该值来覆盖默认行为。
+- [ScrollView.primary]，表示该 ScrollView 是否是与父级 [PrimaryScrollController] 关联的主滚动视图。
+- [PrimaryScrollController]，将一个 [ScrollController] 与某个子树关联起来。
+  {@endtemplate}
 
-Subclass [Scrollbar] can hide and show the scrollbar thumb in response to [WidgetState]s by using [ScrollbarThemeData.thumbVisibility].
+[Scrollbar] 的子类可以使用 [ScrollbarThemeData.thumbVisibility]，根据 [WidgetState] 来隐藏和显示滚动条滑块。
 
 ### timeToFade
-The [Duration] of time until the fade animation begins.
 
-Defaults to a [Duration] of 600 milliseconds.
+淡出动画开始前的等待时长 [Duration]。
+
+默认为 600 毫秒的 [Duration]。
 
 ### trackBorderColor
-The color of the scrollbar track's border.
 
-The scrollbar track will only be visible when [trackVisibility] and [thumbVisibility] are true.
+滚动条轨道边框的颜色。
 
-If null, defaults to Color(0x1a000000).
+只有当 [trackVisibility] 和 [thumbVisibility] 都为 true 时，滚动条轨道才会可见。
+
+若为 null，默认值为 Color(0x1a000000)。
 
 ### trackColor
-The color of the scrollbar track.
 
-The scrollbar track will only be visible when [trackVisibility] and [thumbVisibility] are true.
+滚动条轨道的颜色。
 
-If null, defaults to Color(0x08000000).
+只有当 [trackVisibility] 和 [thumbVisibility] 都为 true 时，滚动条轨道才会可见。
+
+若为 null，默认值为 Color(0x08000000)。
 
 ### trackRadius
-The [Radius] of the scrollbar track's rounded rectangle corners.
 
-Scrollbar's track will be rectangular if [trackRadius] is null, which is the default behavior.
+滚动条轨道圆角矩形的圆角 [Radius]。
+
+若 [trackRadius] 为 null（默认行为），滚动条的轨道将呈矩形。
 
 ### trackVisibility
+
 {@template flutter.widgets.Scrollbar.trackVisibility}
-Indicates that the scrollbar track should be visible.
+表示滚动条轨道应当可见。
 
-When true, the scrollbar track will always be visible so long as the thumb is visible. If the scrollbar thumb is not visible, the track will not be visible either.
+当为 true 时，只要滑块可见，滚动条轨道就会始终可见。如果滚动条滑块不可见，轨道也不会可见。
 
-Defaults to false when null.
+为 null 时默认值为 false。
 {@endtemplate}
 
-Subclass [Scrollbar] can hide and show the scrollbar thumb in response to [WidgetState]s by using [ScrollbarThemeData.trackVisibility].
-
+[Scrollbar] 的子类可以使用 [ScrollbarThemeData.trackVisibility]，根据 [WidgetState] 来隐藏和显示滚动条滑块。

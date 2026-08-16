@@ -3,7 +3,7 @@ title: StatusTransitionWidget
 slug: StatusTransitionWidget-class
 ---
 
-A widget that rebuilds when the given animation changes status.
+一个会在给定动画状态发生变化时重建的组件。
 
 ## 构造函数
 
@@ -16,12 +16,13 @@ const StatusTransitionWidget({
 })
 ```
 
-Initializes fields for subclasses.
+为子类初始化字段。
 
 ## 实例属性
 
 ### animation
-The animation to which this widget is listening.
+
+该组件所监听的动画。
 
 ## 实例方法
 
@@ -31,5 +32,4 @@ The animation to which this widget is listening.
 Widget build(BuildContext context)
 ```
 
-Override this method to build widgets that depend on the current status of the animation.
-
+重写此方法以构建依赖于该动画当前状态的组件。

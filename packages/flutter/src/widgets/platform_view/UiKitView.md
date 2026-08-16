@@ -3,9 +3,9 @@ title: UiKitView
 slug: UiKitView-class
 ---
 
-Embeds an iOS view in the Widget hierarchy.
+在组件层级中嵌入一个 iOS view。
 
-Embedding iOS views is an expensive operation and should be avoided when a Flutter equivalent is possible.
+嵌入 iOS view 是一项开销较大的操作，如果有 Flutter 等效方案，应尽量避免使用。
 
 {@macro flutter.widgets.AndroidView.layout}
 
@@ -13,9 +13,9 @@ Embedding iOS views is an expensive operation and should be avoided when a Flutt
 
 {@macro flutter.widgets.AndroidView.lifetime}
 
-Construction of UIViews is done asynchronously, before the UIView is ready this widget paints nothing while maintaining the same layout constraints.
+UIView 的构造是异步完成的，在 UIView 就绪之前，此组件不会绘制任何内容，但会保持相同的布局约束。
 
-Clipping operations on a UiKitView can result slow performance. If a conic path clipping is applied to a UIKitView, a quad path is used to approximate the clip due to limitation of Quartz.
+在 UiKitView 上进行裁剪操作可能导致性能下降。如果对 UIKitView 应用了圆锥曲线路径（conic path）裁剪，由于 Quartz 的限制，会使用四次曲线路径（quad path）来近似该裁剪效果。
 
 ## 构造函数
 
@@ -37,12 +37,12 @@ const UiKitView({
 })
 ```
 
-Creates a widget that embeds an iOS view.
+创建一个嵌入 iOS view 的组件。
 
 {@macro flutter.widgets.AndroidView.constructorArgs}
 
 ## 实例属性
 
 ### gestureBlockingPolicy
-The gesture blocking policy that controls touch and gesture blocking behaviors.
 
+控制触摸和手势阻塞行为的手势阻塞策略。

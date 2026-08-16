@@ -8,11 +8,10 @@ typedef PlatformViewSurfaceFactory =
     Widget Function(BuildContext context, PlatformViewController controller)
 ```
 
-A factory for a surface presenting a platform view as part of the widget hierarchy.
+一个用于展示平台视图（作为组件层级一部分）的表面（surface）工厂。
 
-The returned widget should present the platform view associated with `controller`.
+返回的组件应展示与 `controller` 相关联的平台视图。
 
-See also:
+另请参阅：
 
-- [PlatformViewSurface], a common widget for presenting platform views.
-
+- [PlatformViewSurface]：用于展示平台视图的通用组件。

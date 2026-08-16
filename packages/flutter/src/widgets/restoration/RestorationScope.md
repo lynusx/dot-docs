@@ -3,22 +3,22 @@ title: RestorationScope
 slug: RestorationScope-class
 ---
 
-Creates a new scope for restoration IDs used by descendant widgets to claim [RestorationBucket]s.
+为后代组件用于获取 [RestorationBucket] 的恢复 ID 创建一个新的作用域。
 
 {@template flutter.widgets.RestorationScope}
-A restoration scope inserts a [RestorationBucket] into the widget tree, which descendant widgets can access via [RestorationScope.of]. It is uncommon for descendants to directly store data in this bucket. Instead, descendant widgets should consider storing their own restoration data in a child bucket claimed with [RestorationBucket.claimChild] from the bucket provided by this scope.
+恢复作用域会向组件树中插入一个 [RestorationBucket]，后代组件可以通过 [RestorationScope.of] 访问它。后代组件通常不会直接在该 bucket 中存储数据，而应当考虑使用 [RestorationBucket.claimChild] 从该作用域提供的 bucket 中获取一个子 bucket，并将自己的恢复数据存储在该子 bucket 中。
 {@endtemplate}
 
-The bucket inserted into the widget tree by this scope has been claimed from the surrounding [RestorationScope] using the provided [restorationId]. If the [RestorationScope] is moved to a different part of the widget tree under a different [RestorationScope], the bucket owned by this scope with all its children and the data contained in them is moved to the new scope as well.
+该作用域插入组件树中的 bucket，是使用提供的 [restorationId] 从外层 [RestorationScope] 中获取的。如果该 [RestorationScope] 被移动到组件树中另一个 [RestorationScope] 之下的不同位置，那么该作用域所拥有的 bucket 及其所有子项和其中包含的数据也会一并移动到新的作用域。
 
-This widget will not make a [RestorationBucket] available to descendants if [restorationId] is null or when there is no surrounding restoration scope to claim a bucket from. In this case, descendant widgets invoking [RestorationScope.of] will receive null as a return value indicating that no bucket is available for storing restoration data. This will turn off state restoration for the widget subtree.
+如果 [restorationId] 为 null，或者不存在外层恢复作用域可供获取 bucket，那么本组件不会向后代提供 [RestorationBucket]。在这种情况下，后代组件调用 [RestorationScope.of] 时会得到 null 作为返回值，表示没有可用于存储恢复数据的 bucket，这会关闭该组件子树的状态恢复功能。
 
-See also:
+另请参阅：
 
-- [RootRestorationScope], which inserts the root bucket provided by the [RestorationManager] into the widget tree and makes it accessible for descendants via [RestorationScope.of].
-- [UnmanagedRestorationScope], which inserts a provided [RestorationBucket] into the widget tree and makes it accessible for descendants via [RestorationScope.of].
-- [RestorationMixin], which may be used in [State] objects to manage the restoration data of a [StatefulWidget] instead of manually interacting with [RestorationScope]s and [RestorationBucket]s.
-- [RestorationManager], which describes the basic concepts of state restoration in Flutter.
+- [RootRestorationScope]，将 [RestorationManager] 提供的根 bucket 插入组件树，并使其可通过 [RestorationScope.of] 供后代访问。
+- [UnmanagedRestorationScope]，将一个给定的 [RestorationBucket] 插入组件树，并使其可通过 [RestorationScope.of] 供后代访问。
+- [RestorationMixin]，可在 [State] 对象中使用它来管理 [StatefulWidget] 的恢复数据，而无需手动操作 [RestorationScope] 和 [RestorationBucket]。
+- [RestorationManager]，介绍了 Flutter 中状态恢复的基本概念。
 
 ## 构造函数
 
@@ -32,9 +32,9 @@ const RestorationScope({
 })
 ```
 
-Creates a [RestorationScope].
+创建一个 [RestorationScope]。
 
-Providing null as the [restorationId] turns off state restoration for the [child] and its descendants.
+将 [restorationId] 设为 null，会关闭 [child] 及其后代的状态恢复功能。
 
 ## 静态方法
 
@@ -44,19 +44,19 @@ Providing null as the [restorationId] turns off state restoration for the [child
 RestorationBucket? maybeOf(BuildContext context)
 ```
 
-Returns the [RestorationBucket] inserted into the widget tree by the closest ancestor [RestorationScope] of `context`.
+返回距 `context` 最近的祖先 [RestorationScope] 插入组件树中的 [RestorationBucket]。
 
 {@template flutter.widgets.restoration.RestorationScope.bucket_warning}
-To avoid accidentally overwriting data already stored in the bucket by its owner, data should not be stored directly in the bucket returned by this method. Instead, consider claiming a child bucket from the returned bucket (via [RestorationBucket.claimChild]) and store the restoration data in that child.
+为避免意外覆盖该 bucket 所有者已存储的数据，不应直接将数据存储在该方法返回的 bucket 中。应当考虑从返回的 bucket 中获取一个子 bucket（通过 [RestorationBucket.claimChild]），并将恢复数据存储在该子 bucket 中。
 {@endtemplate}
 
-This method returns null if state restoration is turned off for this subtree.
+如果该子树的状态恢复功能已关闭，此方法会返回 null。
 
-Calling this method will create a dependency on the closest [RestorationScope] in the [context], if there is one.
+调用此方法会在 [context] 中最近的 [RestorationScope]（如果存在的话）上创建一个依赖关系。
 
-See also:
+另请参阅：
 
-- [RestorationScope.maybeOf], which is similar to this method, but asserts if no [RestorationScope] ancestor is found.
+- [RestorationScope.maybeOf]，与此方法类似，但如果找不到 [RestorationScope] 祖先则会触发断言。
 
 ### of
 
@@ -64,29 +64,30 @@ See also:
 RestorationBucket of(BuildContext context)
 ```
 
-Returns the [RestorationBucket] inserted into the widget tree by the closest ancestor [RestorationScope] of `context`.
+返回距 `context` 最近的祖先 [RestorationScope] 插入组件树中的 [RestorationBucket]。
 
 {@macro flutter.widgets.restoration.RestorationScope.bucket_warning}
 
-This method will assert in debug mode and throw an exception in release mode if state restoration is turned off for this subtree.
+如果该子树的状态恢复功能已关闭，此方法会在调试模式下触发断言，在发布模式下抛出异常。
 
-Calling this method will create a dependency on the closest [RestorationScope] in the [context].
+调用此方法会在 [context] 中最近的 [RestorationScope] 上创建一个依赖关系。
 
-See also:
+另请参阅：
 
-- [RestorationScope.maybeOf], which is similar to this method, but returns null if no [RestorationScope] ancestor is found.
+- [RestorationScope.maybeOf]，与此方法类似，但如果找不到 [RestorationScope] 祖先则返回 null。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于本组件之下的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### restorationId
-The restoration ID used by this widget to obtain a child bucket from the surrounding [RestorationScope].
 
-The child bucket obtained from the surrounding scope is made available to descendant widgets via [RestorationScope.of].
+本组件用于从外层 [RestorationScope] 获取子 bucket 的恢复 ID。
 
-If this is null, [RestorationScope.of] invoked by descendants will return null which effectively turns off state restoration for this subtree.
+从外层作用域获取到的子 bucket，会通过 [RestorationScope.of] 提供给后代组件使用。
 
+如果该值为 null，后代调用 [RestorationScope.of] 会返回 null，这会实际关闭该子树的状态恢复功能。

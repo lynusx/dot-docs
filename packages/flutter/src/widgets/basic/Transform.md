@@ -3,15 +3,15 @@ title: Transform
 slug: Transform-class
 ---
 
-A widget that applies a transformation before painting its child.
+一个在绘制其子组件之前应用变换的组件。
 
-Unlike [RotatedBox], which applies a rotation prior to layout, this object applies its transformation just prior to painting, which means the transformation is not taken into account when calculating how much space this widget's child (and thus this widget) consumes.
+与 [RotatedBox]（在布局之前应用旋转）不同，该对象是在绘制之前才应用变换的，这意味着在计算该组件的子组件（以及该组件自身）占用多少空间时，不会将该变换考虑在内。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=9z_YNlRlWfA}
 
 {@tool snippet}
 
-This example rotates and skews an orange box containing text, keeping the top right corner pinned to its original position.
+这个示例对一个包含文字的橙色盒子进行旋转和倾斜，同时将其右上角固定在原始位置。
 
 ```dart
 ColoredBox(
@@ -27,14 +27,15 @@ ColoredBox(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RotatedBox], which rotates the child widget during layout, not just during painting.
-- [FractionalTranslation], which applies a translation to the child that is relative to the child's size.
-- [FittedBox], which sizes and positions its child widget to fit the parent according to a given [BoxFit] discipline.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [RotatedBox]，在布局阶段而不仅仅是绘制阶段旋转子组件。
+- [FractionalTranslation]，对子组件应用一个相对于子组件自身尺寸的平移。
+- [FittedBox]，根据给定的 [BoxFit] 规则来缩放和定位子组件以适配父组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -52,7 +53,7 @@ const Transform({
 })
 ```
 
-Creates a widget that transforms its child.
+创建一个对其子组件应用变换的组件。
 
 ### flip
 
@@ -68,17 +69,17 @@ Transform.flip({
 })
 ```
 
-Creates a widget that mirrors its child about the widget's center point.
+创建一个围绕该组件中心点对其子组件进行镜像的组件。
 
-If `flipX` is true, the child widget will be flipped horizontally. Defaults to false.
+如果 `flipX` 为 true，子组件会被水平翻转。默认为 false。
 
-If `flipY` is true, the child widget will be flipped vertically. Defaults to false.
+如果 `flipY` 为 true，子组件会被垂直翻转。默认为 false。
 
-If both are true, the child widget will be flipped both vertically and horizontally, equivalent to a 180 degree rotation.
+如果两者都为 true，子组件会同时被垂直和水平翻转，等价于旋转 180 度。
 
 {@tool snippet}
 
-This example flips the text horizontally.
+这个示例将文字水平翻转。
 
 ```dart
 Transform.flip(
@@ -86,6 +87,7 @@ Transform.flip(
   child: const Text('Horizontal Flip'),
 )
 ```
+
 {@end-tool}
 
 ### rotate
@@ -102,13 +104,13 @@ Transform.rotate({
 })
 ```
 
-Creates a widget that transforms its child using a rotation around the center.
+创建一个使用绕中心旋转来变换其子组件的组件。
 
-The `angle` argument gives the rotation in clockwise radians.
+`angle` 参数以顺时针弧度给出旋转角度。
 
 {@tool snippet}
 
-This example rotates an orange box containing text around its center by fifteen degrees.
+这个示例将一个包含文字的橙色盒子绕其中心旋转十五度。
 
 ```dart
 Transform.rotate(
@@ -120,11 +122,12 @@ Transform.rotate(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RotationTransition], which animates changes in rotation smoothly over a given duration.
+- [RotationTransition]，在给定时长内平滑地为旋转变化添加动画。
 
 ### scale
 
@@ -142,19 +145,19 @@ Transform.scale({
 })
 ```
 
-Creates a widget that scales its child along the 2D plane.
+创建一个沿二维平面缩放其子组件的组件。
 
-The `scaleX` argument provides the scalar by which to multiply the `x` axis, and the `scaleY` argument provides the scalar by which to multiply the `y` axis. Either may be omitted, in which case the scaling factor for that axis defaults to 1.0.
+`scaleX` 参数提供 `x` 轴的缩放倍数，`scaleY` 参数提供 `y` 轴的缩放倍数。两者都可以省略，此时对应轴的缩放系数默认为 1.0。
 
-For convenience, to scale the child uniformly, instead of providing `scaleX` and `scaleY`, the `scale` parameter may be used.
+为方便起见，如果要对子组件进行等比缩放，可以使用 `scale` 参数，而不必分别提供 `scaleX` 和 `scaleY`。
 
-At least one of `scale`, `scaleX`, and `scaleY` must be non-null. If `scale` is provided, the other two must be null; similarly, if it is not provided, one of the other two must be provided.
+`scale`、`scaleX`、`scaleY` 中至少要有一个非空。如果提供了 `scale`，则另外两个必须为 null；同样，如果没有提供 `scale`，则另外两个中必须提供一个。
 
-The [alignment] controls the origin of the scale; by default, this is the center of the box.
+[alignment] 用于控制缩放的原点；默认情况下，原点是盒子的中心。
 
 {@tool snippet}
 
-This example shrinks an orange box containing text such that each dimension is half the size it would otherwise be.
+这个示例将一个包含文字的橙色盒子缩小，使其每个维度都变为原来的一半。
 
 ```dart
 Transform.scale(
@@ -166,11 +169,12 @@ Transform.scale(
   ),
 )
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ScaleTransition], which animates changes in scale smoothly over a given duration.
+- [ScaleTransition]，在给定时长内平滑地为缩放变化添加动画。
 
 ### translate
 
@@ -184,13 +188,13 @@ Transform.translate({
 })
 ```
 
-Creates a widget that transforms its child using a translation.
+创建一个使用平移来变换其子组件的组件。
 
-The `offset` argument specifies the translation.
+`offset` 参数指定平移量。
 
 {@tool snippet}
 
-This example shifts the silver-colored child down by fifteen pixels.
+这个示例将银色的子组件向下移动十五个像素。
 
 ```dart
 Transform.translate(
@@ -202,32 +206,36 @@ Transform.translate(
   ),
 )
 ```
+
 {@end-tool}
 
 ## 实例属性
 
 ### alignment
-The alignment of the origin, relative to the size of the box.
 
-When this and [origin] are both null, the origin is the upper-left corner of this render object. The default for this field is null for some constructors, and [Alignment.center] for others.
+相对于盒子尺寸而言的原点对齐方式。
 
-This is equivalent to setting an origin based on the size of the box. If it is specified at the same time as the [origin], both are applied.
+当该属性和 [origin] 都为 null 时，原点为该渲染对象的左上角。对于某些构造函数，此字段的默认值为 null，对于其他构造函数则为 [Alignment.center]。
 
-An [AlignmentDirectional.centerStart] value is the same as an [Alignment] whose [Alignment.x] value is `-1.0` if [Directionality.of] returns [TextDirection.ltr], and `1.0` if [Directionality.of] returns [TextDirection.rtl].	 Similarly [AlignmentDirectional.centerEnd] is the same as an [Alignment] whose [Alignment.x] value is `1.0` if [Directionality.of] returns	 [TextDirection.ltr], and `-1.0` if [Directionality.of] returns [TextDirection.rtl].
+这等价于根据盒子的尺寸来设置原点。如果与 [origin] 同时指定，两者都会生效。
+
+如果 [Directionality.of] 返回 [TextDirection.ltr]，[AlignmentDirectional.centerStart] 值等同于 [Alignment.x] 值为 `-1.0` 的 [Alignment]；如果 [Directionality.of] 返回 [TextDirection.rtl]，则等同于 `1.0`。类似地，如果 [Directionality.of] 返回 [TextDirection.ltr]，[AlignmentDirectional.centerEnd] 等同于 [Alignment.x] 值为 `1.0` 的 [Alignment]；如果 [Directionality.of] 返回 [TextDirection.rtl]，则等同于 `-1.0`。
 
 ### filterQuality
-The filter quality with which to apply the transform as a bitmap operation.
+
+以位图操作方式应用变换时所使用的滤镜质量。
 
 {@template flutter.widgets.Transform.optional.FilterQuality}
-The transform will be applied by re-rendering the child if [filterQuality] is null, otherwise it controls the quality of an [ImageFilter.matrix] applied to a bitmap rendering of the child.
+如果 [filterQuality] 为 null，变换会通过重新渲染子组件来应用；否则它会控制应用于子组件位图渲染结果的 [ImageFilter.matrix] 的质量。
 {@endtemplate}
 
 ### origin
-The origin of the coordinate system in which to apply the matrix, described relative to the point given by [alignment].
 
-Setting an origin is equivalent to conjugating the transform matrix by a translation. This property is provided just for convenience.
+应用矩阵变换所在坐标系的原点，该原点是相对于 [alignment] 给出的点来描述的。
 
-This offset is applied in addition to any [alignment] transformation, so in this example, the child is rotated about its center, since [alignment] in [Transform.rotate] defaults to [Alignment.center]:
+设置 origin 等价于用一个平移来对变换矩阵做共轭。提供该属性只是为了方便。
+
+该偏移量是在任何 [alignment] 变换之外额外施加的，因此在下面这个示例中，子组件会绕其自身中心旋转，因为 [Transform.rotate] 中的 [alignment] 默认为 [Alignment.center]：
 
 ```dart
 Transform.rotate(
@@ -240,7 +248,7 @@ Transform.rotate(
 )
 ```
 
-However, in this example the [origin] offset is applied after the `alignment`, so the child rotates about its bottom-right corner:
+但是，在下面这个示例中，[origin] 偏移量是在 `alignment` 之后应用的，因此子组件会绕其右下角旋转：
 
 ```dart
 Transform.rotate(
@@ -255,24 +263,27 @@ Transform.rotate(
 ```
 
 ### transform
-The matrix to transform the child by during painting.
+
+绘制期间用于变换子组件的矩阵。
 
 ### transformHitTests
-Whether to transform registered hits into the child's resulting coordinate system.
 
-When `true`, hit coordinates within the parent's bounds are transformed to match where the child appears visually after any transformation such as translation, rotation, scaling, or skewing.
+是否将已注册的命中（hits）变换到子组件最终所在的坐标系中。
 
-When `false`, hit coordinates are not transformed, potentially causing taps to register in a different location relative to the child's visual position.
+当为 `true` 时，父组件边界内的命中坐标会被变换，以匹配子组件经过平移、旋转、缩放或倾斜等任何变换后在视觉上出现的位置。
 
-**Important:** Even when [transformHitTests] is true, children cannot receive events outside the parent's bounds. Hit testing always starts with the parent's own bounds check in [RenderBox.hitTest]. If the pointer is outside the parent's bounds, [RenderBox.hitTestChildren] is not invoked and the children are not considered for hit testing.
+当为 `false` 时，命中坐标不会被变换，这可能导致点击相对于子组件的视觉位置注册在不同的位置。
 
-For interactive elements that need to be tappable outside their parent's original bounds, consider:
-- Expanding the parent widget's bounds to encompass the transformed child.
-- Using an [OverlayEntry] or [OverlayPortal] to place the widget in an [Overlay].
-- Restructuring the widget hierarchy.
+**重要提示：** 即使 [transformHitTests] 为 true，子组件也无法接收父组件边界之外的事件。命中测试总是从 [RenderBox.hitTest] 中父组件自身的边界检查开始。如果指针位于父组件边界之外，[RenderBox.hitTestChildren] 不会被调用，子组件也不会被纳入命中测试的考量。
+
+对于需要在其父组件原始边界之外也能被点击的交互元素，可以考虑：
+
+- 扩大父组件的边界，使其涵盖变换后的子组件。
+- 使用 [OverlayEntry] 或 [OverlayPortal] 将该组件放置在 [Overlay] 中。
+- 重新调整组件层级结构。
 
 {@tool snippet}
-This example shows a `Container` that is scaled up. Even though it appears larger, taps are only registered within the original 100x100 area of the parent `SizedBox`.
+这个示例展示了一个被放大的 `Container`。尽管它在视觉上显得更大，但点击操作只会在父组件 `SizedBox` 原始的 100x100 区域内被注册。
 
 ```dart
 Center(
@@ -291,7 +302,7 @@ Center(
   ),
 )
 ```
+
 {@end-tool}
 
-Defaults to true.
-
+默认为 true。

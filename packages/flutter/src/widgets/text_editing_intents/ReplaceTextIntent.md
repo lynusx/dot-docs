@@ -3,7 +3,7 @@ title: ReplaceTextIntent
 slug: ReplaceTextIntent-class
 ---
 
-An [Intent] that represents a user interaction that attempts to modify the current [TextEditingValue] in an input field.
+一个表示用户尝试修改输入框中当前 [TextEditingValue] 的交互的 [Intent]。
 
 ## 构造函数
 
@@ -18,19 +18,22 @@ const ReplaceTextIntent(
 )
 ```
 
-Creates a [ReplaceTextIntent].
+创建一个 [ReplaceTextIntent]。
 
 ## 实例属性
 
 ### cause
+
 {@macro flutter.widgets.TextEditingIntents.cause}
 
 ### currentTextEditingValue
-The [TextEditingValue] that this [Intent]'s action should perform on.
+
+此 [Intent] 的动作应作用于的 [TextEditingValue]。
 
 ### replacementRange
-The range of text in [currentTextEditingValue] that needs to be replaced.
+
+[currentTextEditingValue] 中需要被替换的文本范围。
 
 ### replacementText
-The text to replace the original text within the [replacementRange] with.
 
+用于替换 [replacementRange] 范围内原文本的新文本。

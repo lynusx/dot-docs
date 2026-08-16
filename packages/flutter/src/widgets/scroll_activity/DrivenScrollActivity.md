@@ -3,17 +3,17 @@ title: DrivenScrollActivity
 slug: DrivenScrollActivity-class
 ---
 
-An activity that drives a scroll view through a given animation.
+一个通过给定动画驱动滚动视图的活动。
 
-For example, a [DrivenScrollActivity] is used to implement [ScrollController.animateTo].
+例如，[DrivenScrollActivity] 用于实现 [ScrollController.animateTo]。
 
-The scrolling will be driven by the given animation parameters or the given [Simulation].
+滚动将由给定的动画参数或给定的 [Simulation] 驱动。
 
-Unlike a [BallisticScrollActivity], if a [DrivenScrollActivity] is in progress when the scroll metrics change, the activity will continue with its original animation.
+与 [BallisticScrollActivity] 不同，如果滚动度量发生变化时正有一个 [DrivenScrollActivity] 在进行中，该活动会继续沿用其原本的动画。
 
-See also:
+另请参阅：
 
-- [BallisticScrollActivity], which sets into motion a scroll view.
+- [BallisticScrollActivity]：使滚动视图开始运动。
 
 ## 构造函数
 
@@ -30,7 +30,7 @@ DrivenScrollActivity(
 })
 ```
 
-Creates an activity that drives a scroll view through an animation given by animation parameters.
+创建一个通过给定的动画参数驱动滚动视图的活动。
 
 ### simulation
 
@@ -42,15 +42,16 @@ DrivenScrollActivity.simulation(
 })
 ```
 
-Creates an activity that drives a scroll view through an animation given by a [Simulation].
+创建一个通过给定的 [Simulation] 驱动滚动视图的活动。
 
 ## 实例属性
 
 ### done
-no setter
-A [Future] that completes when the activity stops.
 
-For example, this [Future] will complete if the animation reaches the end or if the user interacts with the scroll view in way that causes the animation to stop before it reaches the end.
+无 setter
+一个在该活动停止时完成的 [Future]。
+
+例如，如果动画播放到结束，或用户以某种方式与滚动视图交互、导致动画在结束前停止，该 [Future] 都会完成。
 
 ## 实例方法
 
@@ -60,9 +61,8 @@ For example, this [Future] will complete if the animation reaches the end or if 
 bool applyMoveTo(double value)
 ```
 
-Move the position to the given location.
+将位置移动到给定位置。
 
-If the new position was fully applied, returns true. If there was any overflow, returns false.
+如果新位置被完全应用，返回 true；如果出现任何溢出，返回 false。
 
-The default implementation calls [ScrollActivityDelegate.setPixels] and returns true if the overflow was zero.
-
+默认实现调用 [ScrollActivityDelegate.setPixels]，如果溢出量为零则返回 true。

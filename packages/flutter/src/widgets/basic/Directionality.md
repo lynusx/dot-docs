@@ -3,13 +3,13 @@ title: Directionality
 slug: Directionality-class
 ---
 
-A widget that determines the ambient directionality of text and text-direction-sensitive render objects.
+一个确定文本及对文本方向敏感的渲染对象的环境方向性的组件。
 
-For example, [Padding] depends on the [Directionality] to resolve [EdgeInsetsDirectional] objects into absolute [EdgeInsets] objects.
+例如，[Padding] 依赖 [Directionality] 来将 [EdgeInsetsDirectional] 对象解析为绝对的 [EdgeInsets] 对象。
 
 {@tool snippet}
 
-This example uses a right-to-left [TextDirection] and draws a blue box with a right margin of 8 pixels.
+本示例使用从右到左的 [TextDirection]，绘制了一个右边距为 8 像素的蓝色盒子。
 
 ```dart
 Directionality(
@@ -20,6 +20,7 @@ Directionality(
   ),
 )
 ```
+
 {@end-tool}
 
 ## 构造函数
@@ -34,7 +35,7 @@ const Directionality({
 })
 ```
 
-Creates a widget that determines the directionality of text and text-direction-sensitive render objects.
+创建一个确定文本及对文本方向敏感的渲染对象的方向性的组件。
 
 ## 静态方法
 
@@ -44,19 +45,19 @@ Creates a widget that determines the directionality of text and text-direction-s
 TextDirection? maybeOf(BuildContext context)
 ```
 
-The text direction from the closest instance of this class that encloses the given context.
+包含给定 context 的最近一个该类实例所提供的文本方向。
 
-If there is no [Directionality] ancestor widget in the tree at the given context, then this will return null.
+如果在给定 context 处的组件树中没有 [Directionality] 祖先组件，则返回 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TextDirection? textDirection = Directionality.maybeOf(context);
 ```
 
-See also:
+另请参阅：
 
-- [of], which will throw if no [Directionality] ancestor widget is in the tree.
+- [of]，如果组件树中没有 [Directionality] 祖先组件，它会抛出异常。
 
 ### of
 
@@ -64,22 +65,22 @@ See also:
 TextDirection of(BuildContext context)
 ```
 
-The text direction from the closest instance of this class that encloses the given context.
+包含给定 context 的最近一个该类实例所提供的文本方向。
 
-If there is no [Directionality] ancestor widget in the tree at the given context, then this will throw a descriptive [FlutterError] in debug mode and an exception in release mode.
+如果在给定 context 处的组件树中没有 [Directionality] 祖先组件，那么在调试模式下会抛出一个描述性的 [FlutterError]，在发布模式下则会抛出一个异常。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TextDirection textDirection = Directionality.of(context);
 ```
 
-See also:
+另请参阅：
 
-- [maybeOf], which will return null if no [Directionality] ancestor widget is in the tree.
+- [maybeOf]，如果组件树中没有 [Directionality] 祖先组件，它会返回 null。
 
 ## 实例属性
 
 ### textDirection
-The text direction for this subtree.
 
+该子树的文本方向。

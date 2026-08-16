@@ -12,23 +12,22 @@ Future<void> precacheImage(
 })
 ```
 
-Prefetches an image into the image cache.
+将图像预先获取到图像缓存中。
 
-Returns a [Future] that will complete when the first image yielded by the [ImageProvider] is available or failed to load.
+返回一个 [Future]，当该 [ImageProvider] 产出的第一张图像可用或加载失败时，该 Future 会完成。
 
-If the image is later used by an [Image] or [BoxDecoration] or [FadeInImage], it will probably be loaded faster. The consumer of the image does not need to use the same [ImageProvider] instance. The [ImageCache] will find the image as long as both images share the same key, and the image is held by the cache.
+如果该图像之后被 [Image]、[BoxDecoration] 或 [FadeInImage] 使用，加载速度很可能会更快。图像的使用方不需要使用同一个 [ImageProvider] 实例。只要两个图像共享相同的 key，且该图像仍被缓存持有，[ImageCache] 就能找到该图像。
 
-The cache may refuse to hold the image if it is disabled, the image is too large, or some other criteria implemented by a custom [ImageCache] implementation.
+如果缓存被禁用、图像过大，或自定义 [ImageCache] 实现了其他判定条件，缓存可能会拒绝保留该图像。
 
-The [ImageCache] holds a reference to all images passed to [ImageCache.putIfAbsent] as long as their [ImageStreamCompleter] has at least one listener. This method will wait until the end of the frame after its future completes before releasing its own listener. This gives callers a chance to listen to the stream if necessary. A caller can determine if the image ended up in the cache by calling [ImageProvider.obtainCacheStatus]. If it is only held as [ImageCacheStatus.live], and the caller wishes to keep the resolved image in memory, the caller should immediately call `provider.resolve` and add a listener to the returned [ImageStream]. The image will remain pinned in memory at least until the caller removes its listener from the stream, even if it would not otherwise fit into the cache.
+只要传递给 [ImageCache.putIfAbsent] 的图像所对应的 [ImageStreamCompleter] 至少还有一个监听者，[ImageCache] 就会持有对该图像的引用。此方法会在其 Future 完成后，等到该帧结束才会释放自身的监听者。这让调用方有机会在必要时监听该流。调用方可以通过调用 [ImageProvider.obtainCacheStatus] 来判断该图像最终是否进入了缓存。如果它仅以 [ImageCacheStatus.live] 状态持有，而调用方希望将已解析的图像保留在内存中，调用方应立即调用 `provider.resolve` 并为返回的 [ImageStream] 添加一个监听者。即使该图像原本不适合放入缓存，只要调用方还未从流中移除其监听者，该图像就会一直被固定在内存中。
 
-Callers should be cautious about pinning large images or a large number of images in memory, as this can result in running out of memory and being killed by the operating system. The lower the available physical memory, the more susceptible callers will be to running into OOM issues. These issues manifest as immediate process death, sometimes with no other error messages.
+调用方在内存中固定大图像或大量图像时应保持谨慎，因为这可能导致内存耗尽，进而被操作系统终止进程。可用物理内存越低，调用方就越容易遇到 OOM（内存溢出）问题。这类问题通常表现为进程立即被终止，有时不会伴随任何其他错误信息。
 
-The [BuildContext] and [Size] are used to select an image configuration (see [createLocalImageConfiguration]).
+[BuildContext] 和 [Size] 用于选择图像配置（参见 [createLocalImageConfiguration]）。
 
-The returned future will not complete with error, even if precaching failed. The `onError` argument can be used to manually handle errors while pre-caching.
+即使预缓存失败，返回的 Future 也不会以错误状态完成。可以使用 `onError` 参数手动处理预缓存过程中的错误。
 
-See also:
+另请参阅：
 
-- [ImageCache], which holds images that may be reused.
-
+- [ImageCache]，用于持有可能被复用的图像。

@@ -3,25 +3,25 @@ title: Draggable
 slug: Draggable-class
 ---
 
-A widget that can be dragged from to a [DragTarget].
+一个可以拖拽到 [DragTarget] 的组件。
 
-When a draggable widget recognizes the start of a drag gesture, it displays a [feedback] widget that tracks the user's finger across the screen. If the user lifts their finger while on top of a [DragTarget], that target is given the opportunity to accept the [data] carried by the draggable.
+当某个可拖拽组件识别到某个拖拽手势开始时，它会显示一个 [feedback] 组件，该组件会跟随用户手指在屏幕上移动。如果用户在 [DragTarget] 之上抬起手指，该目标就会获得接受该可拖拽对象所携带的 [data] 的机会。
 
-The [ignoringFeedbackPointer] defaults to true, which means that the [feedback] widget ignores the pointer during hit testing. Similarly, [ignoringFeedbackSemantics] defaults to true, and the [feedback] also ignores semantics when building the semantics tree.
+[ignoringFeedbackPointer] 默认为 true，这意味着 [feedback] 组件在命中测试期间会忽略指针。类似地，[ignoringFeedbackSemantics] 默认也为 true，[feedback] 在构建语义树时同样会忽略语义信息。
 
-On multitouch devices, multiple drags can occur simultaneously because there can be multiple pointers in contact with the device at once. To limit the number of simultaneous drags, use the [maxSimultaneousDrags] property. The default is to allow an unlimited number of simultaneous drags.
+在多点触控设备上，由于设备可能同时接触多个指针，因此可以同时发生多个拖拽。要限制同时进行的拖拽数量，可以使用 [maxSimultaneousDrags] 属性。默认情况下允许同时进行的拖拽数量不受限制。
 
-This widget displays [child] when zero drags are under way. If [childWhenDragging] is non-null, this widget instead displays [childWhenDragging] when one or more drags are underway. Otherwise, this widget always displays [child].
+当没有拖拽正在进行时，本组件会显示 [child]。如果 [childWhenDragging] 不为 null，则当有一个或多个拖拽正在进行时，本组件会改为显示 [childWhenDragging]；否则本组件会一直显示 [child]。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=q4x2G_9-Mu0}
 
 {@tool dartpad}
-The following example has a [Draggable] widget along with a [DragTarget] in a row demonstrating an incremented `acceptedData` integer value when you drag the element to the target.
+以下示例在一行中展示了一个 [Draggable] 组件和一个 [DragTarget]，演示了当你将该元素拖到目标上时，`acceptedData` 这个整数值会递增。
 
 ** See code in examples/api/lib/widgets/drag_target/draggable.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
 - [DragTarget]
 - [LongPressDraggable]
@@ -55,136 +55,155 @@ const Draggable({
 })
 ```
 
-Creates a widget that can be dragged to a [DragTarget].
+创建一个可以拖拽到 [DragTarget] 的组件。
 
-If [maxSimultaneousDrags] is non-null, it must be non-negative.
+如果 [maxSimultaneousDrags] 不为 null，则必须为非负数。
 
 ## 实例属性
 
 ### affinity
-Controls how this widget competes with other gestures to initiate a drag.
 
-If affinity is null, this widget initiates a drag as soon as it recognizes a tap down gesture, regardless of any directionality. If affinity is horizontal (or vertical), then this widget will compete with other horizontal (or vertical, respectively) gestures.
+控制本组件如何与其他手势竞争以发起拖拽。
 
-For example, if this widget is placed in a vertically scrolling region and has horizontal affinity, pointer motion in the vertical direction will result in a scroll and pointer motion in the horizontal direction will result in a drag. Conversely, if the widget has a null or vertical affinity, pointer motion in any direction will result in a drag rather than in a scroll because the draggable widget, being the more specific widget, will out-compete the [Scrollable] for vertical gestures.
+如果 affinity 为 null，本组件会在识别到按下手势后立即发起拖拽，而不考虑任何方向性。如果 affinity 为水平方向（或垂直方向），本组件则会与其他水平方向（或相应地，垂直方向）的手势竞争。
 
-For the directions this widget can be dragged in after the drag event starts, see [Draggable.axis].
+例如，如果本组件被放置在一个纵向可滚动的区域内，且 affinity 为水平方向，那么指针在垂直方向上的移动会产生滚动，而在水平方向上的移动会产生拖拽。反之，如果 affinity 为 null 或垂直方向，那么指针在任意方向上的移动都会产生拖拽而非滚动，因为该可拖拽组件作为更具体的组件，会在垂直方向手势的竞争中胜过 [Scrollable]。
+
+关于拖拽事件开始之后本组件可被拖拽的方向，参见 [Draggable.axis]。
 
 ### allowedButtonsFilter
+
 {@macro flutter.gestures.multidrag._allowedButtonsFilter}
 
 ### axis
-The [Axis] to restrict this draggable's movement, if specified.
 
-When axis is set to [Axis.horizontal], this widget can only be dragged horizontally. Behavior is similar for [Axis.vertical].
+如果指定了该值，则用于限制该可拖拽对象移动方向的 [Axis]。
 
-Defaults to allowing drag on both [Axis.horizontal] and [Axis.vertical].
+当 axis 设为 [Axis.horizontal] 时，本组件只能水平拖拽。[Axis.vertical] 的行为与之类似。
 
-When null, allows drag on both [Axis.horizontal] and [Axis.vertical].
+默认情况下允许沿 [Axis.horizontal] 和 [Axis.vertical] 两个方向拖拽。
 
-For the direction of gestures this widget competes with to start a drag event, see [Draggable.affinity].
+当该值为 null 时，也允许沿 [Axis.horizontal] 和 [Axis.vertical] 两个方向拖拽。
+
+关于本组件为发起拖拽事件而竞争的手势方向，参见 [Draggable.affinity]。
 
 ### child
-The widget below this widget in the tree.
 
-This widget displays [child] when zero drags are under way. If [childWhenDragging] is non-null, this widget instead displays [childWhenDragging] when one or more drags are underway. Otherwise, this widget always displays [child].
+组件树中位于本组件之下的组件。
 
-The [feedback] widget is shown under the pointer when a drag is under way.
+当没有拖拽正在进行时，本组件会显示 [child]。如果 [childWhenDragging] 不为 null，则当有一个或多个拖拽正在进行时，本组件会改为显示 [childWhenDragging]；否则本组件会一直显示 [child]。
 
-To limit the number of simultaneous drags on multitouch devices, see [maxSimultaneousDrags].
+当拖拽正在进行时，会在指针下方显示 [feedback] 组件。
+
+关于如何限制多点触控设备上同时进行的拖拽数量，参见 [maxSimultaneousDrags]。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### childWhenDragging
-The widget to display instead of [child] when one or more drags are under way.
 
-If this is null, then this widget will always display [child] (and so the drag source representation will not change while a drag is under way).
+当有一个或多个拖拽正在进行时，用于替代 [child] 显示的组件。
 
-The [feedback] widget is shown under the pointer when a drag is under way.
+如果该值为 null，则本组件将始终显示 [child]（因此在拖拽进行期间，拖拽源的外观不会发生变化）。
 
-To limit the number of simultaneous drags on multitouch devices, see [maxSimultaneousDrags].
+当拖拽正在进行时，会在指针下方显示 [feedback] 组件。
+
+关于如何限制多点触控设备上同时进行的拖拽数量，参见 [maxSimultaneousDrags]。
 
 ### data
-The data that will be dropped by this draggable.
+
+该可拖拽对象将要放下的数据。
 
 ### dragAnchorStrategy
-A strategy that is used by this draggable to get the anchor offset when it is dragged.
 
-The anchor offset refers to the distance between the users' fingers and the [feedback] widget when this draggable is dragged.
+该可拖拽对象被拖拽时，用于获取锚点偏移量的策略。
 
-This property's value is a function that implements [DragAnchorStrategy]. There are two built-in functions that can be used:
+锚点偏移量指的是该可拖拽对象被拖拽时，用户手指与 [feedback] 组件之间的距离。
 
-- [childDragAnchorStrategy], which displays the feedback anchored at the position of the original child.
+该属性的值是一个实现了 [DragAnchorStrategy] 的函数。有两个内置函数可供使用：
 
-- [pointerDragAnchorStrategy], which displays the feedback anchored at the position of the touch that started the drag.
+- [childDragAnchorStrategy]，将 feedback 锚定在原始子组件的位置显示。
 
-Defaults to [childDragAnchorStrategy].
+- [pointerDragAnchorStrategy]，将 feedback 锚定在发起拖拽的触摸点位置显示。
+
+默认值为 [childDragAnchorStrategy]。
 
 ### feedback
-The widget to show under the pointer when a drag is under way.
 
-See [child] and [childWhenDragging] for information about what is shown at the location of the [Draggable] itself when a drag is under way.
+拖拽进行期间，在指针下方显示的组件。
+
+关于拖拽进行期间，[Draggable] 自身所在位置显示的内容，参见 [child] 和 [childWhenDragging]。
 
 ### feedbackOffset
-The feedbackOffset can be used to set the hit test target point for the purposes of finding a drag target. It is especially useful if the feedback is transformed compared to the child.
+
+feedbackOffset 可用于设置命中测试目标点，以便查找拖拽目标。当 feedback 相对于 child 发生了变换时，这个属性尤其有用。
 
 ### hitTestBehavior
-How to behave during hit test.
 
-Defaults to [HitTestBehavior.deferToChild].
+命中测试期间的行为方式。
+
+默认值为 [HitTestBehavior.deferToChild]。
 
 ### ignoringFeedbackPointer
-Whether the [feedback] widget is ignored during hit testing.
 
-Regardless of whether this widget is ignored during hit testing, it will still consume space during layout and be visible during painting.
+[feedback] 组件在命中测试期间是否被忽略。
 
-Defaults to true.
+无论本组件在命中测试期间是否被忽略，它在布局期间仍会占据空间，并在绘制期间可见。
+
+默认值为 true。
 
 ### ignoringFeedbackSemantics
-Whether the semantics of the [feedback] widget is ignored when building the semantics tree.
 
-This value should be set to false when the [feedback] widget is intended to be the same object as the [child]. Placing a [GlobalKey] on this widget will ensure semantic focus is kept on the element as it moves in and out of the feedback position.
+构建语义树时，是否忽略 [feedback] 组件的语义。
 
-Defaults to true.
+当 [feedback] 组件意在成为与 [child] 相同的对象时，该值应设为 false。在本组件上放置一个 [GlobalKey]，可以确保当该元素在 feedback 位置之间移入移出时，语义焦点仍保留在该元素上。
+
+默认值为 true。
 
 ### maxSimultaneousDrags
-How many simultaneous drags to support.
 
-When null, no limit is applied. Set this to 1 if you want to only allow the drag source to have one item dragged at a time. Set this to 0 if you want to prevent the draggable from actually being dragged.
+支持同时进行的拖拽数量。
 
-If you set this property to 1, consider supplying an "empty" widget for [childWhenDragging] to create the illusion of actually moving [child].
+当该值为 null 时，不施加任何限制。如果你希望拖拽源一次只能拖拽一个项目，请将其设为 1。如果你希望阻止该可拖拽对象实际被拖拽，请将其设为 0。
+
+如果你将该属性设为 1，可以考虑为 [childWhenDragging] 提供一个"空"组件，从而营造出 [child] 正在真正移动的错觉。
 
 ### onDragCompleted
-Called when the draggable is dropped and accepted by a [DragTarget].
 
-This function might be called after this widget has been removed from the tree. For example, if a drag was in progress when this widget was removed from the tree and the drag ended up completing, this callback will still be called. For this reason, implementations of this callback might need to check [State.mounted] to check whether the state receiving the callback is still in the tree.
+当该可拖拽对象被放下并被某个 [DragTarget] 接受时调用。
+
+即使本组件已从组件树中移除，该函数仍可能被调用。例如，如果在本组件从组件树中移除时某个拖拽正在进行，且该拖拽最终完成，此回调仍会被调用。因此，该回调的实现可能需要检查 [State.mounted]，以判断接收该回调的 state 是否仍在组件树中。
 
 ### onDragEnd
-Called when the draggable is dropped.
 
-The velocity and offset at which the pointer was moving when it was dropped is available in the [DraggableDetails]. Also included in the `details` is whether the draggable's [DragTarget] accepted it.
+当该可拖拽对象被放下时调用。
 
-This function will only be called while this widget is still mounted to the tree (i.e. [State.mounted] is true).
+放下时指针移动的速度和偏移量可在 [DraggableDetails] 中获取。`details` 中还包含该可拖拽对象的 [DragTarget] 是否接受了它这一信息。
+
+只有当本组件仍挂载在组件树中时（即 [State.mounted] 为 true），才会调用此函数。
 
 ### onDragStarted
-Called when the draggable starts being dragged.
+
+当该可拖拽对象开始被拖拽时调用。
 
 ### onDragUpdate
-Called when the draggable is dragged.
 
-This function will only be called while this widget is still mounted to the tree (i.e. [State.mounted] is true), and if this widget has actually moved.
+当该可拖拽对象被拖拽时调用。
+
+只有当本组件仍挂载在组件树中（即 [State.mounted] 为 true），且本组件确实发生了移动时，才会调用此函数。
 
 ### onDraggableCanceled
-Called when the draggable is dropped without being accepted by a [DragTarget].
 
-This function might be called after this widget has been removed from the tree. For example, if a drag was in progress when this widget was removed from the tree and the drag ended up being canceled, this callback will still be called. For this reason, implementations of this callback might need to check [State.mounted] to check whether the state receiving the callback is still in the tree.
+当该可拖拽对象被放下但未被任何 [DragTarget] 接受时调用。
+
+即使本组件已从组件树中移除，该函数仍可能被调用。例如，如果在本组件从组件树中移除时某个拖拽正在进行，且该拖拽最终被取消，此回调仍会被调用。因此，该回调的实现可能需要检查 [State.mounted]，以判断接收该回调的 state 是否仍在组件树中。
 
 ### rootOverlay
-Whether the feedback widget will be put on the root [Overlay].
 
-When false, the feedback widget will be put on the closest [Overlay]. When true, the [feedback] widget will be put on the farthest (aka root) [Overlay].
+feedback 组件是否会被放置在根 [Overlay] 上。
 
-Defaults to false.
+当该值为 false 时，feedback 组件会被放置在最近的 [Overlay] 上。当该值为 true 时，[feedback] 组件会被放置在最远的（即根）[Overlay] 上。
+
+默认值为 false。
 
 ## 实例方法
 
@@ -196,7 +215,6 @@ MultiDragGestureRecognizer createRecognizer(
 )
 ```
 
-Creates a gesture recognizer that recognizes the start of the drag.
+创建一个用于识别拖拽开始的手势识别器。
 
-Subclasses can override this function to customize when they start recognizing a drag.
-
+子类可以重写此函数，以自定义何时开始识别拖拽。

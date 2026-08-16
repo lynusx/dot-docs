@@ -3,11 +3,11 @@ title: ChildBackButtonDispatcher
 slug: ChildBackButtonDispatcher-class
 ---
 
-A variant of [BackButtonDispatcher] which listens to notifications from a parent back button dispatcher, and can take priority from its parent for the handling of such notifications.
+[BackButtonDispatcher] 的一个变体，它会监听来自父级返回按钮分发器的通知，并可以从父级夺取处理这类通知的优先权。
 
-Useful when [Router]s are being nested within each other.
+在多个 [Router] 相互嵌套时会很有用。
 
-Use [Router.of] to obtain a reference to the nearest ancestor [Router], from which the [Router.backButtonDispatcher] can be found, and then used as the [parent] of the [ChildBackButtonDispatcher].
+可以使用 [Router.of] 获取最近的祖先 [Router] 的引用，从中找到 [Router.backButtonDispatcher]，然后将其作为 [ChildBackButtonDispatcher] 的 [parent]。
 
 ## 构造函数
 
@@ -17,14 +17,15 @@ Use [Router.of] to obtain a reference to the nearest ancestor [Router], from whi
 ChildBackButtonDispatcher(BackButtonDispatcher parent)
 ```
 
-Creates a back button dispatcher that acts as the child of another.
+创建一个作为另一个返回按钮分发器子级的分发器。
 
 ## 实例属性
 
 ### parent
-The back button dispatcher that this object will attempt to take priority over when [takePriority] is called.
 
-The parent must have a listener registered before this child object can have its [takePriority] or [deferTo] methods used.
+调用 [takePriority] 时，此对象将尝试从中夺取优先权的返回按钮分发器。
+
+该父级必须先注册监听器，此子对象的 [takePriority] 或 [deferTo] 方法才能被使用。
 
 ## 实例方法
 
@@ -34,7 +35,6 @@ The parent must have a listener registered before this child object can have its
 Future<bool> notifiedByParent(Future<bool> defaultValue)
 ```
 
-The parent of this child back button dispatcher decide to let this child to handle the invoke the callback request in [BackButtonDispatcher.invokeCallback].
+此子级返回按钮分发器的父级决定让此子级处理 [BackButtonDispatcher.invokeCallback] 中的回调调用请求。
 
-Return a boolean future with true if this child will handle the request; otherwise, return a boolean future with false.
-
+如果此子级将处理该请求，返回值为 true 的布尔 future；否则返回值为 false 的布尔 future。

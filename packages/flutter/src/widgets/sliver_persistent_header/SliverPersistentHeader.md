@@ -3,13 +3,13 @@ title: SliverPersistentHeader
 slug: SliverPersistentHeader-class
 ---
 
-A sliver whose size varies when the sliver is scrolled to the edge of the viewport opposite the sliver's [GrowthDirection].
+一种当滚动到与其 [GrowthDirection] 相反一侧的 viewport 边缘时大小会发生变化的 sliver。
 
-In the normal case of a [CustomScrollView] with no centered sliver, this sliver will vary its size when scrolled to the leading edge of the viewport.
+在没有居中 sliver 的普通 [CustomScrollView] 中，该 sliver 会在滚动到 viewport 前缘时改变大小。
 
-This is the layout primitive that [SliverAppBar] uses for its shrinking/growing effect.
+这是 [SliverAppBar] 用于实现其收缩/增长效果的布局基础组件。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要进一步了解 sliver，参见 [CustomScrollView.slivers]。_
 
 ## 构造函数
 
@@ -24,30 +24,32 @@ const SliverPersistentHeader({
 })
 ```
 
-Creates a sliver that varies its size when it is scrolled to the start of a viewport.
+创建一个在滚动到 viewport 起始位置时会改变大小的 sliver。
 
 ## 实例属性
 
 ### delegate
-Configuration for the sliver's layout.
 
-The delegate provides the following information:
+该 sliver 布局的配置。
 
-- The minimum and maximum dimensions of the sliver.
+该 delegate 提供以下信息：
 
-- The builder for generating the widgets of the sliver.
+- 该 sliver 的最小和最大尺寸。
 
-- The instructions for snapping the scroll offset, if [floating] is true.
+- 用于生成该 sliver 各组件的 builder。
+
+- 如果 [floating] 为 true，还包括滚动偏移量吸附的相关指令。
 
 ### floating
-Whether the header should immediately grow again if the user reverses scroll direction.
 
-If this is false, the header only grows again once the user reaches the part of the viewport that contains the sliver.
+当用户反向滚动时，该头部是否应立即再次增长。
 
-The [delegate]'s [SliverPersistentHeaderDelegate.snapConfiguration] is ignored unless [floating] is true.
+如果该值为 false，头部只有在用户滚动到包含该 sliver 的 viewport 部分时才会再次增长。
+
+除非 [floating] 为 true，否则会忽略 [delegate] 的 [SliverPersistentHeaderDelegate.snapConfiguration]。
 
 ### pinned
-Whether to stick the header to the start of the viewport once it has reached its minimum size.
 
-If this is false, the header will continue scrolling off the screen after it has shrunk to its minimum extent.
+该头部一旦达到最小尺寸后，是否应固定在 viewport 的起始位置。
 
+如果该值为 false，头部收缩到最小范围后仍会继续滚出屏幕。

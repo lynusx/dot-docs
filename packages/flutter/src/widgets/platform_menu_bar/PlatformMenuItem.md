@@ -3,13 +3,13 @@ title: PlatformMenuItem
 slug: PlatformMenuItem-class
 ---
 
-A class for [PlatformMenuItem]s that do not have submenus (as a [PlatformMenu] would), but can be selected.
+这个类用于表示没有子菜单（不像 [PlatformMenu] 那样）、但可以被选中的 [PlatformMenuItem]。
 
-These [PlatformMenuItem]s are the leaves of the menu item tree, and [onSelected] will be called when they are selected by clicking on them, or via an optional keyboard [shortcut].
+这些 [PlatformMenuItem] 是菜单项树的叶子节点，当用户点击它们、或通过可选的键盘快捷键（[shortcut]）选中它们时，会调用 [onSelected]。
 
-See also:
+另请参阅：
 
-- [PlatformMenu], a menu item that opens a submenu.
+- [PlatformMenu]：会打开子菜单的菜单项。
 
 ## 构造函数
 
@@ -25,9 +25,9 @@ const PlatformMenuItem({
 })
 ```
 
-Creates a const [PlatformMenuItem].
+创建一个 const 的 [PlatformMenuItem]。
 
-The [label] attribute is required.
+[label] 属性是必需的。
 
 ## 静态方法
 
@@ -41,64 +41,73 @@ Map<String, Object?> serialize(
 )
 ```
 
-Converts the given [PlatformMenuItem] into a data structure accepted by the 'flutter/menu' method channel method 'Menu.SetMenu'.
+将给定的 [PlatformMenuItem] 转换为 'flutter/menu' 方法通道中 'Menu.SetMenu' 方法所接受的数据结构。
 
-This API is supplied so that implementers of [PlatformMenuItem] can share this implementation.
+提供此 API 是为了让 [PlatformMenuItem] 的实现者能够共用这一实现。
 
 ## 实例属性
 
 ### descendants
-no setter
-Returns all descendant [PlatformMenuItem]s of this item.
 
-Returns an empty list if this type of menu item doesn't have descendants.
+无 setter
+返回该菜单项的所有后代 [PlatformMenuItem]。
+
+如果这类菜单项没有后代，则返回空列表。
 
 ### label
-The required label used for rendering the menu item.
+
+渲染菜单项时使用的必需标签。
 
 ### members
-no setter
-Returns the list of group members if this menu item is a "grouping" menu item, such as [PlatformMenuItemGroup].
 
-Defaults to an empty list.
+无 setter
+如果该菜单项是像 [PlatformMenuItemGroup] 这样的"分组"菜单项，则返回其成员列表。
+
+默认为空列表。
 
 ### onClose
-no setter
-Returns a callback, if any, to be invoked if the platform menu receives a "Menu.closed" method call from the platform for this item.
 
-Only items that have submenus will have this callback invoked.
+无 setter
+如果平台针对该菜单项向平台菜单发送 "Menu.closed" 方法调用，则返回要调用的回调（如果有的话）。
 
-The default implementation returns null.
+只有带子菜单的菜单项才会触发此回调。
+
+默认实现返回 null。
 
 ### onOpen
-no setter
-Returns a callback, if any, to be invoked if the platform menu receives a "Menu.opened" method call from the platform for this item.
 
-Only items that have submenus will have this callback invoked.
+无 setter
+如果平台针对该菜单项向平台菜单发送 "Menu.opened" 方法调用，则返回要调用的回调（如果有的话）。
 
-The default implementation returns null.
+只有带子菜单的菜单项才会触发此回调。
+
+默认实现返回 null。
 
 ### onSelected
-An optional callback that is called when this [PlatformMenuItem] is selected.
 
-At most one of [onSelected] and [onSelectedIntent] may be set. If neither field is set, this menu item will be disabled.
+一个可选回调，在选中该 [PlatformMenuItem] 时调用。
+
+[onSelected] 与 [onSelectedIntent] 最多只能设置一个。如果两者都未设置，该菜单项将被禁用。
 
 ### onSelectedIntent
-An optional intent that is invoked when this [PlatformMenuItem] is selected.
 
-At most one of [onSelected] and [onSelectedIntent] may be set. If neither field is set, this menu item will be disabled.
+一个可选 intent，在选中该 [PlatformMenuItem] 时触发。
+
+[onSelected] 与 [onSelectedIntent] 最多只能设置一个。如果两者都未设置，该菜单项将被禁用。
 
 ### shortcut
-The optional shortcut that selects this [PlatformMenuItem].
 
-This shortcut is only enabled when [onSelected] is set.
+用于选中该 [PlatformMenuItem] 的可选快捷键。
+
+只有在设置了 [onSelected] 时，此快捷键才会生效。
 
 ### tooltip
-The optional tooltip text.
 
-This text is displayed when the user hovers over the menu item.
+可选的工具提示文本。
 
-If null, no tooltip will be displayed.
+当用户将鼠标悬停在菜单项上时会显示此文本。
+
+如果为 null，则不显示工具提示。
 
 ## 实例方法
 
@@ -111,9 +120,8 @@ Iterable<Map<String, Object?>> toChannelRepresentation(
 })
 ```
 
-Converts the representation of this item into a map suitable for sending over the default "flutter/menu" channel used by [DefaultPlatformMenuDelegate].
+将该菜单项转换为适合通过 [DefaultPlatformMenuDelegate] 所使用的默认 "flutter/menu" 通道发送的映射（map）表示形式。
 
-The `delegate` is the [PlatformMenuDelegate] that is requesting the serialization.
+`delegate` 是发起此次序列化请求的 [PlatformMenuDelegate]。
 
-The `getId` parameter is a [MenuItemSerializableIdGenerator] function that generates a unique ID for each menu item, which is to be returned in the "id" field of the menu item data.
-
+`getId` 参数是一个 [MenuItemSerializableIdGenerator] 函数，用于为每个菜单项生成唯一 ID，该 ID 会写入菜单项数据的 "id" 字段中返回。

@@ -8,10 +8,9 @@ typedef AsyncWidgetBuilder<T> =
     Widget Function(BuildContext context, AsyncSnapshot<T> snapshot)
 ```
 
-Signature for strategies that build widgets based on asynchronous interaction.
+基于异步交互构建组件的策略签名。
 
-See also:
+另请参阅：
 
-- [StreamBuilder], which delegates to an [AsyncWidgetBuilder] to build itself based on a snapshot from interacting with a [Stream].
-- [FutureBuilder], which delegates to an [AsyncWidgetBuilder] to build itself based on a snapshot from interacting with a [Future].
-
+- [StreamBuilder]，它委托 [AsyncWidgetBuilder] 根据与 [Stream] 交互所得的快照来构建自身。
+- [FutureBuilder]，它委托 [AsyncWidgetBuilder] 根据与 [Future] 交互所得的快照来构建自身。

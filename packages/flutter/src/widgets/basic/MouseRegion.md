@@ -3,29 +3,29 @@ title: MouseRegion
 slug: MouseRegion-class
 ---
 
-A widget that tracks the movement of mice.
+一个跟踪鼠标移动的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=1oF3pI5umck}
 
-[MouseRegion] is used when it is needed to compare the list of objects that a mouse pointer is hovering over between this frame and the last frame. This means entering events, exiting events, and mouse cursors.
+当需要比较鼠标指针在本帧和上一帧所悬停的对象列表时，会使用 [MouseRegion]。这包括进入事件、离开事件和鼠标光标。
 
-To listen to general pointer events, use [Listener], or more preferably, [GestureDetector].
+要监听通用的指针事件，请使用 [Listener]，或者更推荐使用 [GestureDetector]。
 
-## Layout behavior
+## 布局行为
 
-_See [BoxConstraints] for an introduction to box layout models._
+_关于盒模型布局的入门介绍，请参阅 [BoxConstraints]。_
 
-If it has a child, this widget defers to the child for sizing behavior. If it does not have a child, it grows to fit the parent instead.
+如果该组件有子组件，则由子组件决定尺寸调整行为。如果没有子组件，它会扩展以适应父组件。
 
 {@tool dartpad}
-This example makes a [Container] react to being entered by a mouse pointer, showing a count of the number of entries and exits.
+本示例让一个 [Container] 对鼠标指针进入做出反应，显示进入和离开的次数。
 
 ** See code in examples/api/lib/widgets/basic/mouse_region.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Listener], a similar widget that tracks pointer events when the pointer has buttons pressed.
+- [Listener]，一个类似的组件，用于在指针按下按钮时跟踪指针事件。
 
 ## 构造函数
 
@@ -44,108 +44,113 @@ const MouseRegion({
 })
 ```
 
-Creates a widget that forwards mouse events to callbacks.
+创建一个将鼠标事件转发给回调的组件。
 
-By default, all callbacks are empty, [cursor] is [MouseCursor.defer], and [opaque] is true.
+默认情况下，所有回调都为空，[cursor] 为 [MouseCursor.defer]，[opaque] 为 true。
 
 ## 实例属性
 
 ### cursor
-The mouse cursor for mouse pointers that are hovering over the region.
 
-When a mouse enters the region, its cursor will be changed to the [cursor]. When the mouse leaves the region, the cursor will be decided by the region found at the new location.
+悬停在该区域上方的鼠标指针所使用的鼠标光标。
 
-The [cursor] defaults to [MouseCursor.defer], deferring the choice of cursor to the next region behind it in hit-test order.
+当鼠标进入该区域时，其光标会变为 [cursor]。当鼠标离开该区域时，光标由新位置处所在的区域决定。
+
+[cursor] 默认为 [MouseCursor.defer]，将光标的选择权交给命中测试顺序中其后面的下一个区域。
 
 ### hitTestBehavior
-How to behave during hit testing.
 
-This defaults to [HitTestBehavior.opaque] if null.
+在命中测试期间应如何表现。
+
+如果为 null，默认为 [HitTestBehavior.opaque]。
 
 ### onEnter
-Triggered when a mouse pointer has entered this widget.
 
-This callback is triggered when the pointer, with or without buttons pressed, has started to be contained by the region of this widget. More specifically, the callback is triggered by the following cases:
+当鼠标指针进入该组件时触发。
 
-- This widget has appeared under a pointer.
-- This widget has moved to under a pointer.
-- A new pointer has been added to somewhere within this widget.
-- An existing pointer has moved into this widget.
+当指针（无论是否按下按钮）开始被该组件的区域所包含时，会触发这个回调。更具体地说，以下情形会触发该回调：
 
-This callback is not always matched by an [onExit]. If the [MouseRegion] is unmounted while being hovered by a pointer, the [onExit] of the widget callback will never called. For more details, see [onExit].
+- 该组件出现在了一个指针下方。
+- 该组件移动到了一个指针下方。
+- 一个新的指针被添加到了该组件内的某个位置。
+- 一个已存在的指针移动进入了该组件。
+
+这个回调不一定总有对应的 [onExit] 与之匹配。如果 [MouseRegion] 在被指针悬停时被卸载，该组件的 [onExit] 回调将永远不会被调用。更多细节请参阅 [onExit]。
 
 {@template flutter.widgets.MouseRegion.onEnter.triggerTime}
-The time that this callback is triggered is always between frames: either during the post-frame callbacks, or during the callback of a pointer event.
+这个回调的触发时机总是在帧与帧之间：要么在帧后回调（post-frame callbacks）期间，要么在指针事件的回调期间。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [onExit], which is triggered when a mouse pointer exits the region.
-- [MouseTrackerAnnotation.onEnter], which is how this callback is internally implemented.
+- [onExit]，当鼠标指针离开该区域时触发。
+- [MouseTrackerAnnotation.onEnter]，该回调内部就是通过它实现的。
 
 ### onExit
-Triggered when a mouse pointer has exited this widget when the widget is still mounted.
 
-This callback is triggered when the pointer, with or without buttons pressed, has stopped being contained by the region of this widget, except when the exit is caused by the disappearance of this widget. More specifically, this callback is triggered by the following cases:
+当鼠标指针离开该组件、且该组件仍处于挂载状态时触发。
 
-- A pointer that is hovering this widget has moved away.
-- A pointer that is hovering this widget has been removed.
-- This widget, which is being hovered by a pointer, has moved away.
+当指针（无论是否按下按钮）不再被该组件的区域所包含时，会触发这个回调，但如果离开是由该组件消失引起的，则不会触发。更具体地说，以下情形会触发该回调：
 
-And is __not__ triggered by the following case:
+- 一个正悬停在该组件上的指针移开了。
+- 一个正悬停在该组件上的指针被移除了。
+- 该组件（正被某个指针悬停）自身移开了。
 
-- This widget, which is being hovered by a pointer, has disappeared.
+而以下情形则__不会__触发该回调：
 
-This means that a [MouseRegion.onExit] might not be matched by a [MouseRegion.onEnter].
+- 该组件（正被某个指针悬停）自身消失了。
 
-This restriction aims to prevent a common misuse: if [State.setState] is called during [MouseRegion.onExit] without checking whether the widget is still mounted, an exception will occur. This is because the callback is triggered during the post-frame phase, at which point the widget has been unmounted. Since [State.setState] is exclusive to widgets, the restriction is specific to [MouseRegion], and does not apply to its lower-level counterparts, [RenderMouseRegion] and [MouseTrackerAnnotation].
+这意味着 [MouseRegion.onExit] 不一定总有对应的 [MouseRegion.onEnter] 与之匹配。
 
-There are a few ways to mitigate this restriction:
+这个限制旨在防止一种常见的误用：如果在 [MouseRegion.onExit] 期间调用 [State.setState] 而没有检查该组件是否仍处于挂载状态，就会发生异常。这是因为该回调是在帧后阶段触发的，此时组件已经被卸载。由于 [State.setState] 是组件专属的，因此这个限制是 [MouseRegion] 特有的，并不适用于其更底层的对应物 [RenderMouseRegion] 和 [MouseTrackerAnnotation]。
 
-- If the hover state is completely contained within a widget that unconditionally creates this [MouseRegion], then this will not be a concern, since after the [MouseRegion] is unmounted the state is no longer used.
-- Otherwise, the outer widget very likely has access to the variable that controls whether this [MouseRegion] is present. If so, call [onExit] at the event that turns the condition from true to false.
-- In cases where the solutions above won't work, you can always override [State.dispose] and call [onExit], or create your own widget using [RenderMouseRegion].
+有几种方法可以缓解这个限制：
+
+- 如果悬停状态完全被包含在一个无条件创建该 [MouseRegion] 的组件内部，那么这就不是问题，因为在 [MouseRegion] 被卸载之后，这个状态也不再被使用。
+- 否则，外层组件很可能可以访问控制该 [MouseRegion] 是否存在的变量。如果是这样，可以在使该条件从 true 变为 false 的事件中调用 [onExit]。
+- 在上述方案都不适用的情况下，你始终可以重写 [State.dispose] 并在其中调用 [onExit]，或者使用 [RenderMouseRegion] 创建自己的组件。
 
 {@tool dartpad}
-The following example shows a blue rectangular that turns yellow when hovered. Since the hover state is completely contained within a widget that unconditionally creates the `MouseRegion`, you can ignore the aforementioned restriction.
+以下示例展示了一个蓝色矩形，悬停时会变为黄色。由于悬停状态完全被包含在一个无条件创建 `MouseRegion` 的组件内部，你可以忽略上述限制。
 
 ** See code in examples/api/lib/widgets/basic/mouse_region.on_exit.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-The following example shows a widget that hides its content one second after being hovered, and also exposes the enter and exit callbacks. Because the widget conditionally creates the `MouseRegion`, and leaks the hover state, it needs to take the restriction into consideration. In this case, since it has access to the event that triggers the disappearance of the `MouseRegion`, it triggers the exit callback during that event as well.
+以下示例展示了一个组件，它在被悬停一秒钟后隐藏其内容，同时也暴露了进入和离开回调。由于该组件是有条件地创建 `MouseRegion`，并泄漏了悬停状态，因此需要考虑上述限制。在这个例子中，由于它能够访问触发 `MouseRegion` 消失的事件，因此也会在该事件中同时触发离开回调。
 
 ** See code in examples/api/lib/widgets/basic/mouse_region.on_exit.1.dart **
 {@end-tool}
 
 {@macro flutter.widgets.MouseRegion.onEnter.triggerTime}
 
-See also:
+另请参阅：
 
-- [onEnter], which is triggered when a mouse pointer enters the region.
-- [RenderMouseRegion] and [MouseTrackerAnnotation.onExit], which are how this callback is internally implemented, but without the restriction.
+- [onEnter]，当鼠标指针进入该区域时触发。
+- [RenderMouseRegion] 和 [MouseTrackerAnnotation.onExit]，该回调内部就是通过它们实现的，但没有上述限制。
 
 ### onHover
-Triggered when a pointer moves into a position within this widget without buttons pressed.
 
-Usually this is only fired for pointers which report their location when not down (e.g. mouse pointers). Certain devices also fire this event on single taps in accessibility mode.
+当一个未按下按钮的指针移动到该组件内的某个位置时触发。
 
-This callback is not triggered by the movement of the widget.
+通常这只对那些在未按下时也会上报其位置的指针触发（例如鼠标指针）。某些设备在无障碍模式下的单击也会触发这个事件。
 
-The time that this callback is triggered is during the callback of a pointer event, which is always between frames.
+该组件自身的移动不会触发这个回调。
 
-See also:
+该回调的触发时机是在指针事件的回调期间，也就是总是在帧与帧之间。
 
-- [Listener.onPointerHover], which does the same job. Prefer using [Listener.onPointerHover], since hover events are similar to other regular events.
+另请参阅：
+
+- [Listener.onPointerHover]，它执行相同的工作。由于悬停事件与其他常规事件类似，推荐优先使用 [Listener.onPointerHover]。
 
 ### opaque
-Whether this widget should prevent other [MouseRegion]s visually behind it from detecting the pointer.
 
-This changes the list of regions that a pointer hovers, thus affecting how their [onHover], [onEnter], [onExit], and [cursor] behave.
+该组件是否应阻止其视觉上位于其后方的其他 [MouseRegion] 检测到指针。
 
-If [opaque] is true, this widget will absorb the mouse pointer and prevent this widget's siblings (or any other widgets that are not ancestors or descendants of this widget) from detecting the mouse pointer even when the pointer is within their areas.
+这会改变指针所悬停的区域列表，从而影响它们的 [onHover]、[onEnter]、[onExit] 和 [cursor] 的行为。
 
-If [opaque] is false, this object will not affect how [MouseRegion]s behind it behave, which will detect the mouse pointer as long as the pointer is within their areas.
+如果 [opaque] 为 true，该组件会吸收鼠标指针，阻止其兄弟组件（或任何非该组件祖先或后代的其他组件）检测到鼠标指针，即使指针位于它们的区域内。
 
-This defaults to true.
+如果 [opaque] 为 false，该对象不会影响其后方 [MouseRegion] 的行为，只要指针位于它们的区域内，它们仍会检测到鼠标指针。
 
+默认为 true。

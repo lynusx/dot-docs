@@ -7,7 +7,6 @@ slug: ActionListenerCallback-typedef
 typedef ActionListenerCallback = void Function(Action<Intent> action)
 ```
 
-The kind of callback that an [Action] uses to notify of changes to the action's state.
+[Action] 用来通知其状态变化的一类回调。
 
-To register an action listener, call [Action.addActionListener].
-
+要注册一个动作监听器，请调用 [Action.addActionListener]。

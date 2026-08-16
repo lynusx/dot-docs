@@ -3,13 +3,13 @@ title: RestorableString
 slug: RestorableString-class
 ---
 
-A [RestorableProperty] that knows how to store and restore a [String].
+一个知道如何存储和恢复 [String] 的 [RestorableProperty]。
 
 {@macro flutter.widgets.RestorableNum}
 
-See also:
+另请参阅：
 
-- [RestorableStringN] for the nullable version of this class.
+- [RestorableStringN]，此类的可空版本。
 
 ## 构造函数
 
@@ -19,7 +19,6 @@ See also:
 RestorableString(super.defaultValue)
 ```
 
-Creates a [RestorableString].
+创建一个 [RestorableString]。
 
 {@macro flutter.widgets.RestorableNum.constructor}
-

@@ -8,12 +8,11 @@ typedef ExpansibleComponentBuilder =
     Widget Function(BuildContext context, Animation<double> animation)
 ```
 
-The type of the callback that returns the header or body of an [Expansible].
+返回某个 [Expansible] 的头部或主体的回调类型。
 
-The `animation` property exposes the underlying expanding or collapsing animation, which has a value of 0 when the [Expansible] is completely collapsed and 1 when it is completely expanded. This can be used to drive animations that sync up with the expanding or collapsing animation, such as rotating an icon.
+`animation` 属性暴露了底层的展开或折叠动画，[Expansible] 完全折叠时其值为 0，完全展开时其值为 1。可以用它来驱动与该展开/折叠动画同步的其他动画，例如旋转一个图标。
 
-See also:
+另请参阅：
 
-- [Expansible.headerBuilder], which is of this type.
-- [Expansible.bodyBuilder], which is also of this type.
-
+- [Expansible.headerBuilder]，属于此类型。
+- [Expansible.bodyBuilder]，同样属于此类型。

@@ -3,12 +3,13 @@ title: DragBoundaryDelegate
 slug: DragBoundaryDelegate-class
 ---
 
-The interface for defining the algorithm for a boundary that a specified shape is dragged within.
+用于定义某个指定形状在边界内拖拽算法的接口。
 
-See also:
-- [DragBoundary], an [InheritedWidget] that provides a [DragBoundaryDelegate] to its descendants.
+另请参阅：
 
-`T` is a data class that defines the shape being dragged. For example, when dragging a rectangle within the boundary, `T` should be a `Rect`.
+- [DragBoundary]，一个为其后代提供 [DragBoundaryDelegate] 的 [InheritedWidget]。
+
+`T` 是一个定义被拖拽形状的数据类。例如，当在边界内拖拽一个矩形时，`T` 应当是 `Rect`。
 
 ## 实例方法
 
@@ -18,7 +19,7 @@ See also:
 bool isWithinBoundary(T draggedObject)
 ```
 
-Returns whether the specified dragged object is within the boundary.
+返回指定的被拖拽对象是否位于边界之内。
 
 ### nearestPositionWithinBoundary
 
@@ -26,7 +27,6 @@ Returns whether the specified dragged object is within the boundary.
 T nearestPositionWithinBoundary(T draggedObject)
 ```
 
-Returns the given dragged object after moving it fully inside the boundary with the shortest distance.
+以最短距离将给定的被拖拽对象完全移动到边界内之后，返回该对象。
 
-If the bounds cannot contain the dragged object, an exception is thrown.
-
+如果该边界无法容纳被拖拽对象，则会抛出异常。

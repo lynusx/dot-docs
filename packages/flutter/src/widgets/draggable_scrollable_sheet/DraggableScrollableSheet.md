@@ -3,31 +3,31 @@ title: DraggableScrollableSheet
 slug: DraggableScrollableSheet-class
 ---
 
-A container for a [Scrollable] that responds to drag gestures by resizing the scrollable until a limit is reached, and then scrolling.
+一个 [Scrollable] 的容器，会响应拖拽手势，先调整可滚动组件的尺寸，直到达到某个限制后再开始滚动。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=Hgw819mL_78}
 
-This widget can be dragged along the vertical axis between its [minChildSize], which defaults to `0.25` and [maxChildSize], which defaults to `1.0`. These sizes are percentages of the height of the parent container.
+该组件可以在垂直轴上拖拽，范围介于默认值为 `0.25` 的 [minChildSize] 和默认值为 `1.0` 的 [maxChildSize] 之间。这些尺寸是父容器高度的百分比。
 
-The widget coordinates resizing and scrolling of the widget returned by builder as the user drags along the horizontal axis.
+当用户沿水平轴拖拽时，该组件会协调由 builder 返回的组件的尺寸调整与滚动。
 
-The widget will initially be displayed at its initialChildSize which defaults to `0.5`, meaning half the height of its parent. Dragging will work between the range of minChildSize and maxChildSize (as percentages of the parent container's height) as long as the builder creates a widget which uses the provided [ScrollController]. If the widget created by the [ScrollableWidgetBuilder] does not use the provided [ScrollController], the sheet will remain at the initialChildSize.
+该组件最初会以 initialChildSize（默认值为 `0.5`）显示，即其父容器高度的一半。只要 builder 创建的组件使用了所提供的 [ScrollController]，拖拽就能在 minChildSize 和 maxChildSize（作为父容器高度的百分比）范围内正常工作。如果 [ScrollableWidgetBuilder] 创建的组件没有使用所提供的 [ScrollController]，面板将保持在 initialChildSize。
 
-By default, the widget will stay at whatever size the user drags it to. To make the widget snap to specific sizes whenever they lift their finger during a drag, set [snap] to `true`. The sheet will snap between [minChildSize] and [maxChildSize]. Use [snapSizes] to add more sizes for the sheet to snap between.
+默认情况下，该组件会停留在用户拖拽到的任意尺寸。若要让组件在用户拖拽过程中松开手指时吸附到特定尺寸，请将 [snap] 设为 `true`。面板会在 [minChildSize] 和 [maxChildSize] 之间吸附。可使用 [snapSizes] 添加更多供面板吸附的尺寸。
 
-The snapping effect is only applied on user drags. Programmatically manipulating the sheet size via [DraggableScrollableController.animateTo] or [DraggableScrollableController.jumpTo] will ignore [snap] and [snapSizes].
+吸附效果仅在用户拖拽时生效。通过 [DraggableScrollableController.animateTo] 或 [DraggableScrollableController.jumpTo] 以编程方式操作面板尺寸时，会忽略 [snap] 和 [snapSizes]。
 
-By default, the widget will expand its non-occupied area to fill available space in the parent. If this is not desired, e.g. because the parent wants to position sheet based on the space it is taking, the [expand] property may be set to false.
+默认情况下，该组件会扩展其未占用的区域以填充父容器中的可用空间。如果不需要这种效果——例如父容器希望根据面板所占用的空间来定位它——可以将 [expand] 属性设为 false。
 
 {@tool dartpad}
 
-This is a sample widget which shows a [ListView] that has 25 [ListTile]s. It starts out as taking up half the body of the [Scaffold], and can be dragged up to the full height of the scaffold or down to 25% of the height of the scaffold. Upon reaching full height, the list contents will be scrolled up or down, until they reach the top of the list again and the user drags the sheet back down.
+这是一个示例组件，展示了一个包含 25 个 [ListTile] 的 [ListView]。它最初占据 [Scaffold] 主体高度的一半，可以向上拖拽至 scaffold 的全高，也可以向下拖拽至 scaffold 高度的 25%。到达全高后，列表内容会向上或向下滚动，直到重新回到列表顶部，用户才能再次将面板向下拖回。
 
-On desktop and web running on desktop platforms, dragging to scroll with a mouse is disabled by default to align with the natural behavior found in other desktop applications.
+在桌面平台以及运行于桌面平台的 Web 上，为了与其他桌面应用中的自然行为保持一致，默认禁用了通过鼠标拖拽来滚动的功能。
 
-This behavior is dictated by the [ScrollBehavior], and can be changed by adding [PointerDeviceKind.mouse] to [ScrollBehavior.dragDevices]. For more info on this, please refer to https://docs.flutter.dev/release/breaking-changes/default-scroll-behavior-drag
+此行为由 [ScrollBehavior] 决定，可以通过将 [PointerDeviceKind.mouse] 添加到 [ScrollBehavior.dragDevices] 来更改。更多相关信息请参阅 https://docs.flutter.dev/release/breaking-changes/default-scroll-behavior-drag
 
-Alternatively, this example illustrates how to add a drag handle for desktop applications.
+另外，此示例还演示了如何为桌面应用添加一个拖拽手柄。
 
 ** See code in examples/api/lib/widgets/draggable_scrollable_sheet/draggable_scrollable_sheet.0.dart **
 {@end-tool}
@@ -52,67 +52,76 @@ const DraggableScrollableSheet({
 })
 ```
 
-Creates a widget that can be dragged and scrolled in a single gesture.
+创建一个可以通过单一手势进行拖拽和滚动的组件。
 
 ## 实例属性
 
 ### builder
-The builder that creates a child to display in this widget, which will use the provided [ScrollController] to enable dragging and scrolling of the contents.
+
+用于创建要在此组件中显示的子组件的 builder，该子组件会使用所提供的 [ScrollController] 以支持内容的拖拽和滚动。
 
 ### controller
-A controller that can be used to programmatically control this sheet.
+
+可用于以编程方式控制此面板的控制器。
 
 ### expand
-Whether the widget should expand to fill the available space in its parent or not.
 
-In most cases, this should be true. However, in the case of a parent widget that will position this one based on its desired size (such as a [Center]), this should be set to false.
+该组件是否应扩展以填充其父容器中的可用空间。
 
-The default value is true.
+在大多数情况下应设为 true。但如果父组件会根据自身期望的尺寸来定位该组件（例如 [Center]），则应将其设为 false。
+
+默认值为 true。
 
 ### initialChildSize
-The initial fractional value of the parent container's height to use when displaying the widget.
 
-Rebuilding the sheet with a new [initialChildSize] will only move the sheet to the new value if the sheet has not yet been dragged since it was first built or since the last call to [DraggableScrollableActuator.reset].
+显示该组件时使用的、相对于父容器高度的初始分数值。
 
-The default value is `0.5`.
+只有当面板自首次构建或自上次调用 [DraggableScrollableActuator.reset] 以来尚未被拖拽过时，使用新的 [initialChildSize] 重新构建面板才会将其移动到新值。
+
+默认值为 `0.5`。
 
 ### maxChildSize
-The maximum fractional value of the parent container's height to use when displaying the widget.
 
-The default value is `1.0`.
+显示该组件时使用的、相对于父容器高度的最大分数值。
+
+默认值为 `1.0`。
 
 ### minChildSize
-The minimum fractional value of the parent container's height to use when displaying the widget.
 
-The default value is `0.25`.
+显示该组件时使用的、相对于父容器高度的最小分数值。
+
+默认值为 `0.25`。
 
 ### shouldCloseOnMinExtent
-Whether the sheet, when dragged (or flung) to its minimum size, should cause its parent sheet to close.
 
-Set on emitted [DraggableScrollableNotification]s. It is up to parent classes to properly read and handle this value.
+当面板被拖拽（或快速滑动）到其最小尺寸时，是否应导致其父面板关闭。
+
+该值会被设置到发出的 [DraggableScrollableNotification] 中。如何正确读取和处理该值取决于父类。
 
 ### snap
-Whether the widget should snap between [snapSizes] when the user lifts their finger during a drag.
 
-If the user's finger was still moving when they lifted it, the widget will snap to the next snap size (see [snapSizes]) in the direction of the drag. If their finger was still, the widget will snap to the nearest snap size.
+当用户在拖拽过程中松开手指时，该组件是否应在 [snapSizes] 之间吸附。
 
-Snapping is not applied when the sheet is programmatically moved by calling [DraggableScrollableController.animateTo] or [DraggableScrollableController.jumpTo].
+如果用户松开手指时手指仍在移动，组件会沿拖拽方向吸附到下一个吸附尺寸（参见 [snapSizes]）。如果手指是静止的，组件会吸附到最接近的吸附尺寸。
 
-Rebuilding the sheet with snap newly enabled will immediately trigger a snap unless the sheet has not yet been dragged away from [initialChildSize] since first being built or since the last call to [DraggableScrollableActuator.reset].
+当通过调用 [DraggableScrollableController.animateTo] 或 [DraggableScrollableController.jumpTo] 以编程方式移动面板时，不会应用吸附。
+
+如果面板自首次构建或自上次调用 [DraggableScrollableActuator.reset] 以来尚未从 [initialChildSize] 被拖拽过，那么以新启用 snap 的方式重新构建面板会立即触发一次吸附。
 
 ### snapAnimationDuration
-Defines a duration for the snap animations.
 
-If it's not set, then the animation duration is the distance to the snap target divided by the velocity of the widget.
+定义吸附动画的持续时间。
+
+如果未设置，动画持续时间将由到吸附目标的距离除以组件的速度得出。
 
 ### snapSizes
-A list of target sizes that the widget should snap to.
 
-Snap sizes are fractional values of the parent container's height. They must be listed in increasing order and be between [minChildSize] and [maxChildSize].
+该组件应吸附到的目标尺寸列表。
 
-The [minChildSize] and [maxChildSize] are implicitly included in snap sizes and do not need to be specified here. For example, `snapSizes = [.5]` will result in a sheet that snaps between [minChildSize], `.5`, and [maxChildSize].
+吸附尺寸是父容器高度的分数值。它们必须按递增顺序列出，且介于 [minChildSize] 和 [maxChildSize] 之间。
 
-Any modifications to the [snapSizes] list will not take effect until the `build` function containing this widget is run again.
+[minChildSize] 和 [maxChildSize] 已隐式包含在吸附尺寸中，无需在此处再次指定。例如，`snapSizes = [.5]` 会得到一个在 [minChildSize]、`.5` 和 [maxChildSize] 之间吸附的面板。
 
-Rebuilding with a modified or new list will trigger a snap unless the sheet has not yet been dragged away from [initialChildSize] since first being built or since the last call to [DraggableScrollableActuator.reset].
+对 [snapSizes] 列表的任何修改，只有在包含该组件的 `build` 函数再次运行后才会生效。
 
+如果面板自首次构建或自上次调用 [DraggableScrollableActuator.reset] 以来尚未从 [initialChildSize] 被拖拽过，使用修改过的或新的列表重新构建会触发一次吸附。

@@ -7,5 +7,4 @@ slug: MenuItemSerializableIdGenerator-typedef
 typedef MenuItemSerializableIdGenerator = int Function(PlatformMenuItem item)
 ```
 
-The signature for a function that generates unique menu item IDs for serialization of a [PlatformMenuItem].
-
+用于生成 [PlatformMenuItem] 序列化所需唯一菜单项 ID 的函数签名。

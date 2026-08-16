@@ -13,11 +13,11 @@ typedef AnimatedCrossFadeBuilder =
     )
 ```
 
-Signature for the [AnimatedCrossFade.layoutBuilder] callback.
+[AnimatedCrossFade.layoutBuilder] 回调的函数签名。
 
-The `topChild` is the child fading in, which is normally drawn on top. The `bottomChild` is the child fading out, normally drawn on the bottom.
+`topChild` 是正在淡入的子组件，通常绘制在上方。`bottomChild` 是正在淡出的子组件，通常绘制在下方。
 
-For good performance, the returned widget tree should contain both the `topChild` and the `bottomChild`; the depth of the tree, and the types of the widgets in the tree, from the returned widget to each of the children should be the same; and where there is a widget with multiple children, the top child and the bottom child should be keyed using the provided `topChildKey` and `bottomChildKey` keys respectively.
+为了获得良好性能，返回的组件树应同时包含 `topChild` 和 `bottomChild`；从返回的组件到这两个子组件的树深度以及树中组件的类型应保持一致；在某个组件拥有多个子组件的位置，应分别用提供的 `topChildKey` 和 `bottomChildKey` 为顶部子组件和底部子组件设置 key。
 
 {@tool snippet}
 
@@ -40,5 +40,5 @@ Widget defaultLayoutBuilder(Widget topChild, Key topChildKey, Widget bottomChild
   );
 }
 ```
-{@end-tool}
 
+{@end-tool}

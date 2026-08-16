@@ -3,16 +3,18 @@ title: LockState
 slug: LockState-enum
 ---
 
-Determines how the state of a lock key is used to accept a shortcut.
+决定锁定键的状态如何用于判断是否接受某个快捷键。
 
 ## 枚举值
 
 ### ignored
-The lock key state is not used to determine [SingleActivator.accepts] result.
+
+锁定键的状态不参与 [SingleActivator.accepts] 结果的判断。
 
 ### locked
-The lock key must be locked to trigger the shortcut.
+
+锁定键必须处于锁定状态才能触发该快捷键。
 
 ### unlocked
-The lock key must be unlocked to trigger the shortcut.
 
+锁定键必须处于解锁状态才能触发该快捷键。

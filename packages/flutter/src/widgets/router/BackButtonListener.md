@@ -3,13 +3,13 @@ title: BackButtonListener
 slug: BackButtonListener-class
 ---
 
-A convenience widget that registers a callback for when the back button is pressed.
+一个便捷组件，用于在返回按钮被按下时注册回调。
 
-In order to use this widget, there must be an ancestor [Router] widget in the tree that has a [RootBackButtonDispatcher]. e.g. The [Router] widget created by the [MaterialApp.router] has a built-in [RootBackButtonDispatcher] by default.
+要使用此组件，组件树中必须存在一个祖先 [Router] 组件，且该组件持有 [RootBackButtonDispatcher]。例如，由 [MaterialApp.router] 创建的 [Router] 组件默认就内置了一个 [RootBackButtonDispatcher]。
 
-It only applies to platforms that accept back button clicks, such as Android.
+此组件仅适用于接受返回按钮点击的平台，例如 Android。
 
-It can be useful for scenarios, in which you create a different state in your screen but don't want to use a new page for that.
+在你想为屏幕创建不同状态、但又不想为此使用新页面的场景中，它会很有用。
 
 ## 构造函数
 
@@ -23,15 +23,16 @@ const BackButtonListener({
 })
 ```
 
-Creates a BackButtonListener widget .
+创建一个 BackButtonListener 组件。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于此组件下方的组件。
 
 ### onBackButtonPressed
-The callback function that will be called when the back button is pressed.
 
-It must return a boolean future with true if this child will handle the request; otherwise, return a boolean future with false.
+返回按钮被按下时会调用的回调函数。
 
+如果此子级要处理该请求，此回调必须返回值为 true 的布尔 future；否则返回值为 false 的布尔 future。

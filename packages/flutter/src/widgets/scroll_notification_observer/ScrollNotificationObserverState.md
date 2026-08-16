@@ -3,9 +3,9 @@ title: ScrollNotificationObserverState
 slug: ScrollNotificationObserverState-class
 ---
 
-The listener list state for a [ScrollNotificationObserver] returned by [ScrollNotificationObserver.of].
+[ScrollNotificationObserver.of] 返回的、对应 [ScrollNotificationObserver] 的监听器列表状态。
 
-[ScrollNotificationObserver] is similar to [NotificationListener]. It supports a listener list instead of just a single listener and its listeners run unconditionally, they do not require a gating boolean return value.
+[ScrollNotificationObserver] 与 [NotificationListener] 类似。它支持一个监听器列表，而不仅仅是单个监听器，并且其监听器的运行是无条件的，不需要通过布尔返回值来控制是否继续冒泡。
 
 ## 实例方法
 
@@ -15,7 +15,7 @@ The listener list state for a [ScrollNotificationObserver] returned by [ScrollNo
 void addListener(ScrollNotificationCallback listener)
 ```
 
-Add a [ScrollNotificationCallback] that will be called each time a descendant scrolls.
+添加一个 [ScrollNotificationCallback]，它会在每次后代滚动时被调用。
 
 ### removeListener
 
@@ -23,5 +23,4 @@ Add a [ScrollNotificationCallback] that will be called each time a descendant sc
 void removeListener(ScrollNotificationCallback listener)
 ```
 
-Remove the specified [ScrollNotificationCallback].
-
+移除指定的 [ScrollNotificationCallback]。

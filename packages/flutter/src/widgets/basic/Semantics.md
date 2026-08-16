@@ -3,12 +3,13 @@ title: Semantics
 slug: Semantics-class
 ---
 
-A widget that annotates the widget tree with a description of the meaning of the widgets.
+一个为组件树标注组件含义描述的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=NvtMt_DtFrQ}
 
 {@macro flutter.widgets.SemanticsBase}
-- [SliverSemantics], the sliver variant of this widget.
+
+- [SliverSemantics]，该组件的 sliver 变体。
 
 ## 构造函数
 
@@ -103,9 +104,9 @@ Semantics({
 })
 ```
 
-Creates a semantic annotation.
+创建一个语义标注。
 
-To create a `const` instance of [Semantics], use the [Semantics.fromProperties] constructor.
+要创建 [Semantics] 的 `const` 实例，请使用 [Semantics.fromProperties] 构造函数。
 
 {@macro flutter.widgets.SemanticsBase}
 
@@ -125,4 +126,3 @@ const Semantics.fromProperties({
 ```
 
 {@macro flutter.widgets.SemanticsBase.fromProperties}
-

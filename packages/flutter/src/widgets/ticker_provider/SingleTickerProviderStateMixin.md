@@ -3,9 +3,8 @@ title: SingleTickerProviderStateMixin
 slug: SingleTickerProviderStateMixin-mixin
 ---
 
-Provides a single [Ticker] that is configured to only tick while the current tree is enabled, as defined by [TickerMode].
+提供一个根据 [TickerMode] 配置、仅在当前组件树处于启用状态时才计时的单个 [Ticker]。
 
-To create the [AnimationController] in a [State] that only uses a single [AnimationController], mix in this class, then pass `vsync: this` to the animation controller constructor.
+要在只使用单个 [AnimationController] 的 [State] 中创建该 [AnimationController]，混入此类，然后把 `vsync: this` 传给该动画控制器的构造函数。
 
-This mixin only supports vending a single ticker. If you might have multiple [AnimationController] objects over the lifetime of the [State], use a full [TickerProviderStateMixin] instead.
-
+此 mixin 仅支持提供单个 ticker。如果在 [State] 的生命周期内可能存在多个 [AnimationController] 对象，请改用完整的 [TickerProviderStateMixin]。

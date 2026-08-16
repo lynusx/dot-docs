@@ -3,11 +3,11 @@ title: IdleScrollActivity
 slug: IdleScrollActivity-class
 ---
 
-A scroll activity that does nothing.
+一个不执行任何操作的滚动活动。
 
-When a scroll view is not scrolling, it is performing the idle activity.
+当滚动视图未在滚动时，它就处于空闲活动状态。
 
-If the [Scrollable] changes dimensions, this activity triggers a ballistic activity to restore the view.
+如果 [Scrollable] 的尺寸发生变化，该活动会触发一个弹道活动，以恢复视图。
 
 ## 构造函数
 
@@ -17,5 +17,4 @@ If the [Scrollable] changes dimensions, this activity triggers a ballistic activ
 IdleScrollActivity(super.delegate)
 ```
 
-Creates a scroll activity that does nothing.
-
+创建一个不执行任何操作的滚动活动。

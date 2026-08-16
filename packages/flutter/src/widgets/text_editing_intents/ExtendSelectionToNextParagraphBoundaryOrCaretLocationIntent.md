@@ -3,11 +3,11 @@ title: ExtendSelectionToNextParagraphBoundaryOrCaretLocationIntent
 slug: ExtendSelectionToNextParagraphBoundaryOrCaretLocationIntent-class
 ---
 
-Extends, or moves the current selection from the current [TextSelection.extent] position to the previous or the next paragraph boundary depending on the [forward] parameter.
+根据 [forward] 参数，将当前选区从当前 [TextSelection.extent] 位置扩展（或移动）到上一个或下一个段落边界处。
 
-This [Intent] typically has the same effect as an [ExtendSelectionToNextParagraphBoundaryIntent], except it collapses the selection when the order of [TextSelection.base] and [TextSelection.extent] would reverse.
+此 [Intent] 通常与 [ExtendSelectionToNextParagraphBoundaryIntent] 效果相同，唯一区别是当 [TextSelection.base] 与 [TextSelection.extent] 的顺序本会发生反转时，它会将选区折叠。
 
-This is typically only used on MacOS.
+此行为通常仅在 MacOS 上使用。
 
 ## 构造函数
 
@@ -19,5 +19,4 @@ const ExtendSelectionToNextParagraphBoundaryOrCaretLocationIntent({
 })
 ```
 
-Creates an [ExtendSelectionToNextParagraphBoundaryOrCaretLocationIntent].
-
+创建一个 [ExtendSelectionToNextParagraphBoundaryOrCaretLocationIntent]。

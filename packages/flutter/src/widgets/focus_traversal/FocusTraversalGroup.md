@@ -3,28 +3,28 @@ title: FocusTraversalGroup
 slug: FocusTraversalGroup-class
 ---
 
-A widget that describes the inherited focus policy for focus traversal for its descendants, grouping them into a separate traversal group.
+一个组件，为其后代描述所继承的焦点遍历策略，并将它们分到一个独立的遍历组中。
 
-A traversal group is treated as one entity when sorted by the traversal algorithm, so it can be used to segregate different parts of the widget tree that need to be sorted using different algorithms and/or sort orders when using an [OrderedTraversalPolicy].
+遍历算法在排序时会把一个遍历组视为一个整体，因此当使用 [OrderedTraversalPolicy] 时，可以用它来分隔组件树中需要采用不同算法和/或排序方式的不同部分。
 
-Within the group, it will use the given [policy] to order the elements. The group itself will be ordered using the parent group's policy.
+在组内，会使用给定的 [policy] 对元素排序；该组本身则会按父级组的策略进行排序。
 
-By default, traverses in reading order using [ReadingOrderTraversalPolicy].
+默认情况下，使用 [ReadingOrderTraversalPolicy] 按阅读顺序遍历。
 
-To prevent the members of the group from being focused, set the [descendantsAreFocusable] attribute to false.
+要阻止该组内的成员获得焦点，将 [descendantsAreFocusable] 属性设为 false 即可。
 
 {@tool dartpad}
-This sample shows three rows of buttons, each grouped by a [FocusTraversalGroup], each with different traversal order policies. Use tab traversal to see the order they are traversed in. The first row follows a numerical order, the second follows a lexical order (ordered to traverse right to left), and the third ignores the numerical order assigned to it and traverses in widget order.
+本示例展示了三行按钮，每行都通过 [FocusTraversalGroup] 分组，并各自采用不同的遍历顺序策略。使用 Tab 键遍历，可以观察它们的遍历顺序：第一行按数字顺序遍历，第二行按词法顺序遍历（从右到左），第三行则忽略了赋予它的数字顺序，按组件顺序遍历。
 
 ** See code in examples/api/lib/widgets/focus_traversal/focus_traversal_group.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [FocusNode], for a description of the focus system.
-- [WidgetOrderTraversalPolicy], a policy that relies on the widget creation order to describe the order of traversal.
-- [ReadingOrderTraversalPolicy], a policy that describes the order as the natural "reading order" for the current [Directionality].
-- [DirectionalFocusTraversalPolicyMixin] a mixin class that implements focus traversal in a direction.
+- [FocusNode]：关于焦点系统的说明。
+- [WidgetOrderTraversalPolicy]：依据组件创建顺序来描述遍历顺序的策略。
+- [ReadingOrderTraversalPolicy]：按照当前 [Directionality] 下自然的"阅读顺序"来描述遍历顺序的策略。
+- [DirectionalFocusTraversalPolicyMixin]：实现按方向进行焦点遍历的 mixin 类。
 
 ## 构造函数
 
@@ -42,7 +42,7 @@ FocusTraversalGroup({
 })
 ```
 
-Creates a [FocusTraversalGroup] object.
+创建一个 [FocusTraversalGroup] 对象。
 
 ## 静态方法
 
@@ -52,16 +52,16 @@ Creates a [FocusTraversalGroup] object.
 FocusTraversalPolicy? maybeOf(BuildContext context)
 ```
 
-Returns the [FocusTraversalPolicy] that applies to the [FocusNode] of the nearest ancestor [Focus] widget, or null, given a [BuildContext].
+给定一个 [BuildContext]，返回适用于最近的祖先 [Focus] 组件的 [FocusNode] 的 [FocusTraversalPolicy]，找不到则返回空值。
 
-Will return null if it doesn't find an ancestor [Focus] or [FocusScope] widget, or doesn't find a [FocusTraversalPolicy] that applies to the node.
+如果没有找到祖先 [Focus] 或 [FocusScope] 组件，或没有找到适用于该节点的 [FocusTraversalPolicy]，将返回空值。
 
 {@macro flutter.widgets.focus_traversal.FocusTraversalGroup.of}
 
-See also:
+另请参阅：
 
-- [maybeOfNode] for a similar function that will look for a policy using a given [FocusNode].
-- [of] for a similar function that will throw if no [FocusTraversalPolicy] applies.
+- [maybeOfNode]：功能类似的函数，会使用给定的 [FocusNode] 来查找策略。
+- [of]：功能类似的函数，如果没有适用的 [FocusTraversalPolicy] 会抛出异常。
 
 ### maybeOfNode
 
@@ -69,13 +69,13 @@ See also:
 FocusTraversalPolicy? maybeOfNode(FocusNode node)
 ```
 
-Returns the [FocusTraversalPolicy] that applies to the nearest ancestor of the given [FocusNode].
+返回适用于给定 [FocusNode] 最近祖先的 [FocusTraversalPolicy]。
 
-Will return null if no [FocusTraversalPolicy] ancestor applies to the given [FocusNode].
+如果没有 [FocusTraversalPolicy] 祖先适用于给定的 [FocusNode]，将返回空值。
 
-The [FocusTraversalPolicy] is set by introducing a [FocusTraversalGroup] into the widget tree, which will associate a policy with the focus tree under the nearest ancestor [Focus] widget.
+[FocusTraversalPolicy] 是通过在组件树中引入 [FocusTraversalGroup] 来设置的，它会将一个策略与最近的祖先 [Focus] 组件下方的焦点树关联起来。
 
-This function differs from [maybeOf] in that it takes a [FocusNode] and only traverses the focus tree to determine the policy in effect. Unlike this function, the [maybeOf] function takes a [BuildContext] and first walks up the widget tree to find the nearest ancestor [Focus] or [FocusScope] widget, and then calls this function with the focus node associated with that widget to determine the policy in effect.
+该函数与 [maybeOf] 的区别在于，它接受一个 [FocusNode]，只遍历焦点树来确定生效的策略。而 [maybeOf] 函数接受一个 [BuildContext]，先沿组件树向上查找最近的祖先 [Focus] 或 [FocusScope] 组件，然后用与该组件关联的焦点节点调用本函数，来确定生效的策略。
 
 ### of
 
@@ -83,56 +83,61 @@ This function differs from [maybeOf] in that it takes a [FocusNode] and only tra
 FocusTraversalPolicy of(BuildContext context)
 ```
 
-Returns the [FocusTraversalPolicy] that applies to the [FocusNode] of the nearest ancestor [Focus] widget, given a [BuildContext].
+给定一个 [BuildContext]，返回适用于最近的祖先 [Focus] 组件的 [FocusNode] 的 [FocusTraversalPolicy]。
 
-Will throw a [FlutterError] in debug mode, and throw a null check exception in release mode, if no [Focus] ancestor is found, or if no [FocusTraversalPolicy] applies to the associated [FocusNode].
+如果没有找到 [Focus] 祖先，或没有 [FocusTraversalPolicy] 适用于关联的 [FocusNode]，在调试模式下会抛出 [FlutterError]，在发布模式下会抛出空值检查异常。
 
 {@template flutter.widgets.focus_traversal.FocusTraversalGroup.of}
-This function looks up the nearest ancestor [Focus] (or [FocusScope]) widget, and uses its [FocusNode] (or [FocusScopeNode]) to walk up the focus tree to find the applicable [FocusTraversalPolicy] for that node.
+该函数查找最近的祖先 [Focus]（或 [FocusScope]）组件，并使用其 [FocusNode]（或 [FocusScopeNode]）沿焦点树向上查找，找到适用于该节点的 [FocusTraversalPolicy]。
 
-Calling this function does not create a rebuild dependency because changing the traversal order doesn't change the widget tree, so nothing needs to be rebuilt as a result of an order change.
+调用该函数不会创建重建依赖，因为改变遍历顺序不会改变组件树，因此顺序变化不需要重建任何内容。
 
-The [FocusTraversalPolicy] is set by introducing a [FocusTraversalGroup] into the widget tree, which will associate a policy with the focus tree under the nearest ancestor [Focus] widget.
+[FocusTraversalPolicy] 是通过在组件树中引入 [FocusTraversalGroup] 来设置的，它会将一个策略与最近的祖先 [Focus] 组件下方的焦点树关联起来。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [maybeOf] for a similar function that will return null if no [FocusTraversalGroup] ancestor is found.
-- [maybeOfNode] for a function that will look for a policy using a given [FocusNode], and return null if no policy applies.
+- [maybeOf]：功能类似的函数，如果没有找到 [FocusTraversalGroup] 祖先会返回空值。
+- [maybeOfNode]：使用给定的 [FocusNode] 来查找策略的函数，如果没有适用的策略会返回空值。
 
 ## 实例属性
 
 ### child
-The child widget of this [FocusTraversalGroup].
+
+该 [FocusTraversalGroup] 的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### descendantsAreFocusable
+
 {@macro flutter.widgets.Focus.descendantsAreFocusable}
 
 ### descendantsAreTraversable
+
 {@macro flutter.widgets.Focus.descendantsAreTraversable}
 
 ### onFocusNodeCreated
-Called when the [FocusNode] of this widget is created.
+
+当该组件的 [FocusNode] 创建完成时调用。
 
 ### parentNode
-The optional parent node to use when reparenting this group's [FocusNode].
 
-If null, the enclosing [FocusScope] is used as the parent, which mirrors the widget tree and is typically what is desired.
+在为该组的 [FocusNode] 重新指定父节点时使用的可选父节点。
 
-Setting this attaches the group (and the focus subtree below it) to the given node instead of the enclosing [FocusScope], which is useful to keep a subtree's focus independent from the surrounding focus tree (for example, so each [View] forms its own focus root).
+如果为空值，则使用外层的 [FocusScope] 作为父节点，这与组件树保持一致，通常也是所需的行为。
 
-Defaults to null.
+设置该属性会将该组（以及其下方的焦点子树）附加到给定节点，而不是外层的 [FocusScope]，这在需要让某个子树的焦点独立于周围焦点树时很有用（例如，让每个 [View] 各自形成独立的焦点根节点）。
+
+默认为空值。
 
 ### policy
-The policy used to move the focus from one focus node to another when traversing them using a keyboard.
 
-If not specified, traverses in reading order using [ReadingOrderTraversalPolicy].
+使用键盘遍历焦点节点时，用于将焦点从一个节点移动到另一个节点的策略。
 
-See also:
+如果未指定，则使用 [ReadingOrderTraversalPolicy] 按阅读顺序遍历。
 
-- [FocusTraversalPolicy] for the API used to impose traversal order policy.
-- [WidgetOrderTraversalPolicy] for a traversal policy that traverses nodes in the order they are added to the widget tree.
-- [ReadingOrderTraversalPolicy] for a traversal policy that traverses nodes in the reading order defined in the widget tree, and then top to bottom.
+另请参阅：
 
+- [FocusTraversalPolicy]：用于施加遍历顺序策略的 API。
+- [WidgetOrderTraversalPolicy]：按节点被添加到组件树的顺序进行遍历的策略。
+- [ReadingOrderTraversalPolicy]：按组件树中定义的阅读顺序、再自上而下进行遍历的策略。

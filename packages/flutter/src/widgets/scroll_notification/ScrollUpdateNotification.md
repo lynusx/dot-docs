@@ -3,12 +3,12 @@ title: ScrollUpdateNotification
 slug: ScrollUpdateNotification-class
 ---
 
-A notification that a [Scrollable] widget has changed its scroll position.
+一个通知：某个 [Scrollable] 组件已改变其滚动位置。
 
-See also:
+另请参阅：
 
-- [OverscrollNotification], which indicates that a [Scrollable] widget has not changed its scroll position because the change would have caused its scroll position to go outside its scroll bounds.
-- [ScrollNotification], which describes the notification lifecycle.
+- [OverscrollNotification]，表示某个 [Scrollable] 组件没有改变其滚动位置，因为该改变会导致滚动位置超出其滚动边界。
+- [ScrollNotification]，描述该通知的生命周期。
 
 ## 构造函数
 
@@ -24,15 +24,16 @@ ScrollUpdateNotification({
 })
 ```
 
-Creates a notification that a [Scrollable] widget has changed its scroll position.
+创建一个通知：某个 [Scrollable] 组件已改变其滚动位置。
 
 ## 实例属性
 
 ### dragDetails
-If the [Scrollable] changed its scroll position because of a drag, the details about that drag update.
 
-Otherwise, null.
+如果该 [Scrollable] 是因为拖动而改变了滚动位置，此为该次拖动更新的详细信息。
+
+否则为 null。
 
 ### scrollDelta
-The distance by which the [Scrollable] was scrolled, in logical pixels.
 
+该 [Scrollable] 被滚动的距离，以逻辑像素为单位。

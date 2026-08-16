@@ -3,12 +3,12 @@ title: AsyncSnapshot
 slug: AsyncSnapshot-class
 ---
 
-Immutable representation of the most recent interaction with an asynchronous computation.
+与某次异步计算最近一次交互的不可变表示。
 
-See also:
+另请参阅：
 
-- [StreamBuilder], which builds itself based on a snapshot from interacting with a [Stream].
-- [FutureBuilder], which builds itself based on a snapshot from interacting with a [Future].
+- [StreamBuilder]，根据与 [Stream] 交互得到的快照进行自身构建。
+- [FutureBuilder]，根据与 [Future] 交互得到的快照进行自身构建。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ const AsyncSnapshot._(
 )
 ```
 
-Creates an [AsyncSnapshot] with the specified [connectionState], and optionally either [data] or [error] with an optional [stackTrace] (but not both data and error).
+创建一个具有指定 [connectionState] 的 [AsyncSnapshot]，并可选地附带 [data] 或 [error]（以及可选的 [stackTrace]），但不能同时提供 data 和 error。
 
 ### nothing
 
@@ -31,7 +31,7 @@ Creates an [AsyncSnapshot] with the specified [connectionState], and optionally 
 const AsyncSnapshot.nothing()
 ```
 
-Creates an [AsyncSnapshot] in [ConnectionState.none] with null data and error.
+创建一个处于 [ConnectionState.none] 状态、data 和 error 均为 null 的 [AsyncSnapshot]。
 
 ### waiting
 
@@ -39,7 +39,7 @@ Creates an [AsyncSnapshot] in [ConnectionState.none] with null data and error.
 const AsyncSnapshot.waiting()
 ```
 
-Creates an [AsyncSnapshot] in [ConnectionState.waiting] with null data and error.
+创建一个处于 [ConnectionState.waiting] 状态、data 和 error 均为 null 的 [AsyncSnapshot]。
 
 ### withData
 
@@ -47,7 +47,7 @@ Creates an [AsyncSnapshot] in [ConnectionState.waiting] with null data and error
 const AsyncSnapshot.withData(ConnectionState state, T data)
 ```
 
-Creates an [AsyncSnapshot] in the specified [state] and with the specified [data].
+创建一个处于指定 [state]、具有指定 [data] 的 [AsyncSnapshot]。
 
 ### withError
 
@@ -59,55 +59,62 @@ const AsyncSnapshot.withError(
 ])
 ```
 
-Creates an [AsyncSnapshot] in the specified [state] with the specified [error] and a [stackTrace].
+创建一个处于指定 [state]、具有指定 [error] 和 [stackTrace] 的 [AsyncSnapshot]。
 
-If no [stackTrace] is explicitly specified, [StackTrace.empty] will be used instead.
+如果未显式指定 [stackTrace]，则会改用 [StackTrace.empty]。
 
 ## 实例属性
 
 ### connectionState
-Current state of connection to the asynchronous computation.
+
+与该异步计算连接的当前状态。
 
 ### data
-The latest data received by the asynchronous computation.
 
-If this is non-null, [hasData] will be true.
+该异步计算收到的最新数据。
 
-If [error] is not null, this will be null. See [hasError].
+如果该值非 null，[hasData] 将为 true。
 
-If the asynchronous computation has never returned a value, this may be set to an initial data value specified by the relevant widget. See [FutureBuilder.initialData] and [StreamBuilder.initialData].
+如果 [error] 不为 null，该值将为 null。参见 [hasError]。
+
+如果该异步计算从未返回过值，则该值可能被设为相关组件指定的初始数据值。参见 [FutureBuilder.initialData] 和 [StreamBuilder.initialData]。
 
 ### error
-The latest error object received by the asynchronous computation.
 
-If this is non-null, [hasError] will be true.
+该异步计算收到的最新错误对象。
 
-If [data] is not null, this will be null.
+如果该值非 null，[hasError] 将为 true。
+
+如果 [data] 不为 null，该值将为 null。
 
 ### hasData
-no setter
-Returns whether this snapshot contains a non-null [data] value.
 
-This can be false even when the asynchronous computation has completed successfully, if the computation did not return a non-null value. For example, a [Future<void>] will complete with the null value even if it completes successfully.
+无 setter
+返回该快照是否包含非 null 的 [data] 值。
+
+即便异步计算已成功完成，该值也可能为 false——如果计算没有返回非 null 的值。例如，[Future<void>] 即使成功完成，其结果值也是 null。
 
 ### hasError
-no setter
-Returns whether this snapshot contains a non-null [error] value.
 
-This is always true if the asynchronous computation's last result was failure.
+无 setter
+返回该快照是否包含非 null 的 [error] 值。
+
+如果该异步计算的最近一次结果是失败，该值恒为 true。
 
 ### requireData
-no setter
-Returns latest data received, failing if there is no data.
 
-Throws [error], if [hasError]. Throws [StateError], if neither [hasData] nor [hasError].
+无 setter
+返回收到的最新数据，如果没有数据则抛出异常。
+
+若 [hasError]，则抛出 [error]；若既不满足 [hasData] 也不满足 [hasError]，则抛出 [StateError]。
 
 ### stackTrace
-The latest stack trace object received by the asynchronous computation.
 
-This will not be null iff [error] is not null. Consequently, [stackTrace] will be non-null when [hasError] is true.
+该异步计算收到的最新堆栈跟踪对象。
 
-However, even when not null, [stackTrace] might be empty. The stack trace is empty when there is an error but no stack trace has been provided.
+当且仅当 [error] 不为 null 时该值才不为 null。因此，当 [hasError] 为 true 时，[stackTrace] 也不为 null。
+
+不过，即便不为 null，[stackTrace] 也可能为空。当存在错误但未提供堆栈跟踪时，堆栈跟踪即为空。
 
 ## 实例方法
 
@@ -117,7 +124,6 @@ However, even when not null, [stackTrace] might be empty. The stack trace is emp
 AsyncSnapshot<T> inState(ConnectionState state)
 ```
 
-Returns a snapshot like this one, but in the specified [state].
+返回一个与该快照相似、但处于指定 [state] 的快照。
 
-The [data], [error], and [stackTrace] fields persist unmodified, even if the new state is [ConnectionState.none].
-
+即使新状态为 [ConnectionState.none]，[data]、[error] 和 [stackTrace] 字段也会原样保留、不被修改。

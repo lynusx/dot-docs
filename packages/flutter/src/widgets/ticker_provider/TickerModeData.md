@@ -3,15 +3,16 @@ title: TickerModeData
 slug: TickerModeData-class
 ---
 
-Immutable compound values that describe the effective ticker behavior for a subtree.
+描述某个子树实际生效的 ticker 行为的不可变复合值。
 
-Instances of this class are produced by [TickerMode.valuesOf] and [TickerMode.getValuesNotifier] and reflect the values that apply at a given location in the widget tree after taking ancestor [TickerMode] widgets into account.
+此类的实例由 [TickerMode.valuesOf] 和 [TickerMode.getValuesNotifier] 生成，反映了在考虑所有祖先 [TickerMode] 组件之后，组件树中某个位置实际适用的值。
 
-Semantics of the fields:
-- [enabled]: A ticker is considered enabled only if all ancestor [TickerMode.enabled] values and the local [TickerMode.enabled] are true (logical AND). When false, tickers are muted (time still elapses but callbacks are not invoked).
-- [forceFrames]: When true, tickers in the subtree request frames using [SchedulerBinding.scheduleForcedFrame] while active. This value is combined across ancestors using logical OR, so any ancestor requesting forced frames enables it for the subtree.
+各字段的语义：
 
-For most widgets, reading these values is unnecessary; mixins such as [SingleTickerProviderStateMixin] and [TickerProviderStateMixin] apply them automatically to the [Ticker]s they vend. Use this class when you need to observe or react to ticker policy explicitly.
+- [enabled]：只有当所有祖先 [TickerMode.enabled] 值与本地 [TickerMode.enabled] 都为 true（逻辑与）时，ticker 才被视为已启用。为 false 时，ticker 处于静音状态（时间仍会流逝，但不会调用回调）。
+- [forceFrames]：为 true 时，子树中的 ticker 在活动期间会使用 [SchedulerBinding.scheduleForcedFrame] 请求生成帧。此值在各祖先之间按逻辑或组合，因此只要有任意祖先请求强制生成帧，该子树就会启用此行为。
+
+对大多数组件而言，无需读取这些值；[SingleTickerProviderStateMixin] 和 [TickerProviderStateMixin] 等 mixin 会自动将它们应用到自己提供的 [Ticker] 上。只有需要显式观察或响应 ticker 策略时，才需要使用此类。
 
 ## 构造函数
 
@@ -21,24 +22,26 @@ For most widgets, reading these values is unnecessary; mixins such as [SingleTic
 const TickerModeData({required bool enabled, required bool forceFrames})
 ```
 
-Creates a [TickerModeData].
+创建一个 [TickerModeData]。
 
 ## 静态属性
 
 ### fallback
-Fallback values used when there is no ancestor [TickerMode].
 
-This corresponds to tickers being enabled and not forcing frames.
+不存在祖先 [TickerMode] 时使用的回退值。
+
+对应 ticker 处于启用状态且不强制生成帧。
 
 ## 实例属性
 
 ### enabled
-Whether tickers are enabled (not muted) for the subtree.
 
-Effective value is the logical AND of all ancestor and local [TickerMode.enabled] values.
+该子树的 ticker 是否已启用（未被静音）。
+
+实际生效值为所有祖先与本地 [TickerMode.enabled] 值的逻辑与。
 
 ### forceFrames
-Whether tickers should request forced frames while active.
 
-Effective value is the logical OR of all ancestor and local [TickerMode.forceFrames] values. Forcing frames may increase battery usage, so use sparingly.
+ticker 在活动期间是否应请求强制生成帧。
 
+实际生效值为所有祖先与本地 [TickerMode.forceFrames] 值的逻辑或。强制生成帧可能增加电量消耗，应谨慎使用。

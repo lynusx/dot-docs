@@ -3,19 +3,19 @@ title: SliverGrid
 slug: SliverGrid-class
 ---
 
-A sliver that places multiple box children in a two dimensional arrangement.
+一个将多个盒模型子组件以二维方式排列的 sliver。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要了解关于 sliver 的更多信息，请参阅 [CustomScrollView.slivers]。_
 
-[SliverGrid] places its children in arbitrary positions determined by [gridDelegate]. Each child is forced to have the size specified by the [gridDelegate].
+[SliverGrid] 会将其子组件放置在由 [gridDelegate] 决定的任意位置。每个子组件都被强制设置为 [gridDelegate] 指定的大小。
 
-The main axis direction of a grid is the direction in which it scrolls; the cross axis direction is the orthogonal direction.
+网格的主轴方向就是其滚动的方向；横轴方向则是与之正交的方向。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=ORiTTaVY6mM}
 
 {@tool snippet}
 
-This example, which would be inserted into a [CustomScrollView.slivers] list, shows twenty boxes in a pretty teal grid:
+下面这个可以插入 [CustomScrollView.slivers] 列表中的示例，展示了一个由二十个盒子组成的漂亮青色网格：
 
 ```dart
 SliverGrid.builder(
@@ -35,15 +35,16 @@ SliverGrid.builder(
   },
 )
 ```
+
 {@end-tool}
 
 {@macro flutter.widgets.SliverChildDelegate.lifecycle}
 
-See also:
+另请参阅：
 
-- [SliverList], which places its children in a linear array.
-- [SliverFixedExtentList], which places its children in a linear array with a fixed extent in the main axis.
-- [SliverPrototypeExtentList], which is similar to [SliverFixedExtentList] except that it uses a prototype list item instead of a pixel value to define the main axis extent of each item.
+- [SliverList]：以线性数组方式排列其子组件。
+- [SliverFixedExtentList]：以在主轴方向上范围固定的线性数组方式排列其子组件。
+- [SliverPrototypeExtentList]：与 [SliverFixedExtentList] 类似，但它使用一个原型列表项而非像素值来定义每一项在主轴方向上的范围。
 
 ## 构造函数
 
@@ -57,7 +58,7 @@ const SliverGrid({
 })
 ```
 
-Creates a sliver that places multiple box children in a two dimensional arrangement.
+创建一个将多个盒模型子组件以二维方式排列的 sliver。
 
 ### builder
 
@@ -75,21 +76,21 @@ SliverGrid.builder({
 })
 ```
 
-A sliver that creates a 2D array of widgets that are created on demand.
+一个创建按需生成的二维组件数组的 sliver。
 
-This constructor is appropriate for sliver grids with a large (or infinite) number of children because the builder is called only for those children that are actually visible.
+该构造函数适用于子组件数量庞大（甚至无限）的 sliver 网格，因为构建器只会在子组件实际可见时才会被调用。
 
-Providing a non-null `itemCount` improves the ability of the [SliverGrid] to estimate the maximum scroll extent.
+提供非空的 `itemCount` 能提升 [SliverGrid] 估算最大滚动范围的能力。
 
-`itemBuilder` will be called only with indices greater than or equal to zero and less than `itemCount`.
+`itemBuilder` 只会以大于等于 0 且小于 `itemCount` 的索引被调用。
 
 {@macro flutter.widgets.ListView.builder.itemBuilder}
 
 {@macro flutter.widgets.PageView.findChildIndexCallback}
 
-The [gridDelegate] argument is required.
+[gridDelegate] 参数是必需的。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildBuilderDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildBuilderDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildBuilderDelegate.addSemanticIndexes] property.
+`addAutomaticKeepAlives` 参数对应 [SliverChildBuilderDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildBuilderDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildBuilderDelegate.addSemanticIndexes] 属性。
 
 ### count
 
@@ -104,13 +105,13 @@ SliverGrid.count({
 })
 ```
 
-Creates a sliver that places multiple box children in a two dimensional arrangement with a fixed number of tiles in the cross axis.
+创建一个将多个盒模型子组件以二维方式排列、且横轴方向上图块数量固定的 sliver。
 
-Uses a [SliverGridDelegateWithFixedCrossAxisCount] as the [gridDelegate], and a [SliverChildListDelegate] as the [delegate].
+使用 [SliverGridDelegateWithFixedCrossAxisCount] 作为 [gridDelegate]，使用 [SliverChildListDelegate] 作为 [delegate]。
 
-See also:
+另请参阅：
 
-- [GridView.count], the equivalent constructor for [GridView] widgets.
+- [GridView.count]：[GridView] 组件对应的等效构造函数。
 
 ### extent
 
@@ -125,13 +126,13 @@ SliverGrid.extent({
 })
 ```
 
-Creates a sliver that places multiple box children in a two dimensional arrangement with tiles that each have a maximum cross-axis extent.
+创建一个将多个盒模型子组件以二维方式排列、且各图块横轴范围均有上限的 sliver。
 
-Uses a [SliverGridDelegateWithMaxCrossAxisExtent] as the [gridDelegate], and a [SliverChildListDelegate] as the [delegate].
+使用 [SliverGridDelegateWithMaxCrossAxisExtent] 作为 [gridDelegate]，使用 [SliverChildListDelegate] 作为 [delegate]。
 
-See also:
+另请参阅：
 
-- [GridView.extent], the equivalent constructor for [GridView] widgets.
+- [GridView.extent]：[GridView] 组件对应的等效构造函数。
 
 ### list
 
@@ -147,16 +148,16 @@ SliverGrid.list({
 })
 ```
 
-Creates a sliver that places multiple box children in a two dimensional arrangement.
+创建一个将多个盒模型子组件以二维方式排列的 sliver。
 
-_To learn more about slivers, see [CustomScrollView.slivers]._
+_要了解关于 sliver 的更多信息，请参阅 [CustomScrollView.slivers]。_
 
-Uses a [SliverChildListDelegate] as the [delegate].
+使用 [SliverChildListDelegate] 作为 [delegate]。
 
-The `addAutomaticKeepAlives` argument corresponds to the [SliverChildListDelegate.addAutomaticKeepAlives] property. The `addRepaintBoundaries` argument corresponds to the [SliverChildListDelegate.addRepaintBoundaries] property. The `addSemanticIndexes` argument corresponds to the [SliverChildListDelegate.addSemanticIndexes] property. The `semanticIndexOffset` argument corresponds to the [SliverChildListDelegate.semanticIndexOffset] property.
+`addAutomaticKeepAlives` 参数对应 [SliverChildListDelegate.addAutomaticKeepAlives] 属性。`addRepaintBoundaries` 参数对应 [SliverChildListDelegate.addRepaintBoundaries] 属性。`addSemanticIndexes` 参数对应 [SliverChildListDelegate.addSemanticIndexes] 属性。`semanticIndexOffset` 参数对应 [SliverChildListDelegate.semanticIndexOffset] 属性。
 
 {@tool snippet}
-This example, which would be inserted into a [CustomScrollView.slivers] list, shows a grid of [Container] widgets.
+下面这个可以插入 [CustomScrollView.slivers] 列表中的示例，展示了一个由 [Container] 组件组成的网格。
 
 ```dart
 SliverGrid.list(
@@ -173,10 +174,11 @@ SliverGrid.list(
   ],
 );
 ```
+
 {@end-tool}
 
 ## 实例属性
 
 ### gridDelegate
-The delegate that controls the size and position of the children.
 
+控制子组件大小和位置的委托。

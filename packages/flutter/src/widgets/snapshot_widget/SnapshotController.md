@@ -3,13 +3,13 @@ title: SnapshotController
 slug: SnapshotController-class
 ---
 
-A controller for the [SnapshotWidget] that controls when the child image is displayed and when to regenerated the child image.
+[SnapshotWidget] 的控制器，用于控制何时显示子组件的图像快照，以及何时重新生成该图像快照。
 
-When the value of [allowSnapshotting] is true, the [SnapshotWidget] will paint the child widgets based on the [SnapshotMode] of the snapshot widget.
+当 [allowSnapshotting] 的值为 true 时，[SnapshotWidget] 会根据该快照组件的 [SnapshotMode] 来绘制子组件。
 
-The controller notifies its listeners when the value of [allowSnapshotting] changes or when [clear] is called.
+当 [allowSnapshotting] 的值发生变化，或调用了 [clear] 时，该控制器会通知其监听器。
 
-To force [SnapshotWidget] to recreate the child image, call [clear].
+要强制 [SnapshotWidget] 重新创建子组件的图像快照，可以调用 [clear]。
 
 ## 构造函数
 
@@ -19,15 +19,16 @@ To force [SnapshotWidget] to recreate the child image, call [clear].
 SnapshotController({bool allowSnapshotting = false})
 ```
 
-Create a new [SnapshotController].
+创建一个新的 [SnapshotController]。
 
-By default, [allowSnapshotting] is `false` and cannot be `null`.
+默认情况下，[allowSnapshotting] 为 `false`，且不能为 `null`。
 
 ## 实例属性
 
 ### allowSnapshotting
-no setter
-Whether a snapshot of this child widget is painted in its place.
+
+无 setter
+是否用该子组件的快照替代它本身进行绘制。
 
 ## 实例方法
 
@@ -37,7 +38,6 @@ Whether a snapshot of this child widget is painted in its place.
 void clear()
 ```
 
-Reset the snapshot held by any listening [SnapshotWidget].
+重置所有正在监听的 [SnapshotWidget] 所持有的快照。
 
-This has no effect if [allowSnapshotting] is `false`.
-
+如果 [allowSnapshotting] 为 `false`，此操作不会产生任何效果。

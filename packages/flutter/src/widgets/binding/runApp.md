@@ -7,40 +7,41 @@ slug: runApp-function
 void runApp(Widget app)
 ```
 
-Inflate the given widget and attach it to the view.
+膨胀给定的组件并将其附加到 view 上。
 
-The [runApp] method renders the provided `app` widget into the [PlatformDispatcher.implicitView] by wrapping it in a [View] widget, which will bootstrap the render tree for the app. Apps that want to control which [FlutterView] they render into can use [runWidget] instead.
+[runApp] 方法会把给定的 `app` 组件包裹进一个 [View] 组件中，再渲染到 [PlatformDispatcher.implicitView] 上，这会为应用启动渲染树。想要自行控制渲染到哪个 [FlutterView] 中的应用，可以改用 [runWidget]。
 
-The widget is given constraints during layout that force it to fill the entire view. If you wish to align your widget to one side of the view (e.g., the top), consider using the [Align] widget. If you wish to center your widget, you can also use the [Center] widget.
+布局期间会给该组件施加约束，强制其填满整个 view。如果希望将组件对齐到 view 的某一侧（例如顶部），可以考虑使用 [Align] 组件；如果希望让组件居中，也可以使用 [Center] 组件。
 
-Calling [runApp] again will detach the previous root widget from the view and attach the given widget in its place. The new widget tree is compared against the previous widget tree and any differences are applied to the underlying render tree, similar to what happens when a [StatefulWidget] rebuilds after calling [State.setState].
+再次调用 [runApp] 会把之前的根组件从 view 上分离，并将给定的组件附加到原位置。新的组件树会与之前的组件树进行比较，任何差异都会被应用到底层渲染树上，这与 [StatefulWidget] 在调用 [State.setState] 后重建时的情形类似。
 
-Initializes the binding using [WidgetsFlutterBinding] if necessary.
+必要时会使用 [WidgetsFlutterBinding] 来初始化 binding。
 
 {@template flutter.widgets.runApp.shutdown}
-## Application shutdown
 
-This widget tree is not torn down when the application shuts down, because there is no way to predict when that will happen. For example, a user could physically remove power from their device, or the application could crash unexpectedly, or the malware on the device could forcibly terminate the process.
+## 应用关闭
 
-Applications are responsible for ensuring that they are well-behaved even in the face of a rapid unscheduled termination.
+应用关闭时，这棵组件树并不会被拆除，因为无法预知关闭会在何时发生。例如，用户可能直接切断设备电源，应用可能意外崩溃，设备上的恶意软件也可能强行终止进程。
 
-To listen for platform shutdown messages (and other lifecycle changes), consider the [AppLifecycleListener] API.
+应用需要自行确保，即便面对这种没有预兆的快速终止，也能保持良好的行为。
+
+要监听平台关闭消息（以及其他生命周期变化），可以考虑使用 [AppLifecycleListener] API。
 {@endtemplate}
 
-To artificially cause the entire widget tree to be disposed, consider calling [runApp] with a widget such as [SizedBox.shrink].
+若要人为地让整棵组件树被销毁，可以考虑用类似 [SizedBox.shrink] 这样的组件来调用 [runApp]。
 
 {@template flutter.widgets.runApp.dismissal}
-## Dismissing Flutter UI via platform native methods
 
-An application may have both Flutter and non-Flutter UI in it. If the application calls non-Flutter methods to remove Flutter based UI such as platform native API to manipulate the platform native navigation stack, the framework does not know if the developer intends to eagerly free resources or not. The widget tree remains mounted and ready to render as soon as it is displayed again.
+## 通过平台原生方法关闭 Flutter UI
+
+一个应用中可能同时存在 Flutter UI 和非 Flutter UI。如果应用调用非 Flutter 方法（例如用于操作平台原生导航栈的平台原生 API）来移除基于 Flutter 的 UI，框架并不知道开发者是否打算尽快释放资源。此时组件树仍会保持挂载状态，一旦再次显示便可随时渲染。
 {@endtemplate}
 
-To release resources more eagerly, establish a [platform channel](https://flutter.dev/to/platform-channels) and use it to call [runApp] with a widget such as [SizedBox.shrink] when the framework should dispose of the active widget tree.
+要更积极地释放资源，可以建立一个[平台通道](https://flutter.dev/to/platform-channels)，并在框架应当释放当前活动组件树时，用它来调用 [runApp]，传入类似 [SizedBox.shrink] 这样的组件。
 
-See also:
+另请参阅：
 
-- [runWidget], which bootstraps a widget tree without assuming the [FlutterView] into which it will be rendered.
-- [WidgetsBinding.attachRootWidget], which creates the root widget for the widget hierarchy.
-- [RenderObjectToWidgetAdapter.attachToRenderTree], which creates the root element for the element hierarchy.
-- [WidgetsBinding.handleBeginFrame], which pumps the widget pipeline to ensure the widget, element, and render trees are all built.
-
+- [runWidget]，它可以在不预设渲染目标 [FlutterView] 的情况下启动一棵组件树。
+- [WidgetsBinding.attachRootWidget]，用于为组件层级创建根组件。
+- [RenderObjectToWidgetAdapter.attachToRenderTree]，用于为元素层级创建根元素。
+- [WidgetsBinding.handleBeginFrame]，用于推动组件管线，确保组件树、元素树和渲染树都已构建完成。

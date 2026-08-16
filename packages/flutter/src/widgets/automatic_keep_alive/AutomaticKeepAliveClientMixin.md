@@ -3,41 +3,42 @@ title: AutomaticKeepAliveClientMixin
 slug: AutomaticKeepAliveClientMixin-mixin
 ---
 
-A mixin with convenience methods for clients of [AutomaticKeepAlive]. It is used with [State] subclasses to manage keep-alive behavior in lazily built lists.
+一个为 [AutomaticKeepAlive] 的客户端提供便捷方法的 mixin。它与 [State] 子类配合使用，用于在惰性构建的列表中管理保持存活的行为。
 
-This mixin simplifies interaction with [AutomaticKeepAlive] by automatically sending [KeepAliveNotification]s when necessary. Subclasses must implement [wantKeepAlive] to indicate whether the widget should be kept alive and call [updateKeepAlive] whenever its value changes.
+该 mixin 通过在必要时自动发送 [KeepAliveNotification] 来简化与 [AutomaticKeepAlive] 的交互。子类必须实现 [wantKeepAlive] 来表明该组件是否应保持存活，并在其值发生变化时调用 [updateKeepAlive]。
 
-The mixin internally manages a [KeepAliveHandle], which is used to notify the nearest [AutomaticKeepAlive] ancestor of changes in keep-alive requirements. [AutomaticKeepAlive] listens for [KeepAliveNotification]s sent by this mixin and dynamically wraps the subtree in a [KeepAlive] widget to preserve its state when it is no longer visible in the viewport.
+该 mixin 内部管理着一个 [KeepAliveHandle]，用来将保持存活需求的变化通知给最近的 [AutomaticKeepAlive] 祖先。[AutomaticKeepAlive] 会监听该 mixin 发送的 [KeepAliveNotification]，并在子树不再于视口中可见时，动态地用 [KeepAlive] 组件将其包裹，以保留其状态。
 
-Subclasses must implement [wantKeepAlive], and their [build] methods must call `super.build` (though the return value should be ignored).
+子类必须实现 [wantKeepAlive]，且其 [build] 方法必须调用 `super.build`（不过应忽略其返回值）。
 
-Then, whenever [wantKeepAlive]'s value changes (or might change), the subclass should call [updateKeepAlive].
+之后，每当 [wantKeepAlive] 的值发生变化（或可能发生变化）时，子类应调用 [updateKeepAlive]。
 
-The type argument `T` is the type of the [StatefulWidget] subclass of the [State] into which this class is being mixed.
+类型参数 `T` 是混入该类的 [State] 所对应的 [StatefulWidget] 子类的类型。
 
-The [SliverChildBuilderDelegate] and [SliverChildListDelegate] delegates, used with [SliverList] and [SliverGrid], as well as the scroll view counterparts [ListView] and [GridView], have an `addAutomaticKeepAlives` feature, which is enabled by default. This feature inserts [AutomaticKeepAlive] widgets around each child, which in turn configure [KeepAlive] widgets in response to [KeepAliveNotification]s.
+用于 [SliverList] 和 [SliverGrid] 的 [SliverChildBuilderDelegate] 与 [SliverChildListDelegate] delegate，以及对应的滚动视图 [ListView] 和 [GridView]，都有一个默认启用的 `addAutomaticKeepAlives` 特性。该特性会在每个子级周围插入 [AutomaticKeepAlive] 组件，这些组件又会根据 [KeepAliveNotification] 配置 [KeepAlive] 组件。
 
-The same `addAutomaticKeepAlives` feature is supported by [TwoDimensionalChildBuilderDelegate] and [TwoDimensionalChildListDelegate].
+[TwoDimensionalChildBuilderDelegate] 和 [TwoDimensionalChildListDelegate] 也支持相同的 `addAutomaticKeepAlives` 特性。
 
 {@tool dartpad}
-This example demonstrates how to use the [AutomaticKeepAliveClientMixin] to keep the state of a widget alive even when it is scrolled out of view.
+本示例演示如何使用 [AutomaticKeepAliveClientMixin]，让某个组件即使滚出视图之外也能保持其状态存活。
 
 ** See code in examples/api/lib/widgets/keep_alive/automatic_keep_alive_client_mixin.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AutomaticKeepAlive], which listens to messages from this mixin.
-- [KeepAliveNotification], the notifications sent by this mixin.
-- [KeepAlive] which marks a child as needing to stay alive even when it's in a lazy list that would otherwise remove it.
+- [AutomaticKeepAlive]，监听来自该 mixin 的消息。
+- [KeepAliveNotification]，该 mixin 发送的通知。
+- [KeepAlive]，将某个子级标记为即使处于本会将其移除的惰性列表中，也需要保持存活。
 
 ## 实例属性
 
 ### wantKeepAlive
-no setter
-Whether the current instance should be kept alive.
 
-Call [updateKeepAlive] whenever this getter's value changes.
+无 setter
+当前实例是否应保持存活。
+
+每当该 getter 的值发生变化时，都应调用 [updateKeepAlive]。
 
 ## 实例方法
 
@@ -47,5 +48,4 @@ Call [updateKeepAlive] whenever this getter's value changes.
 void updateKeepAlive()
 ```
 
-Ensures that any [AutomaticKeepAlive] ancestors are in a good state, by firing a [KeepAliveNotification] or triggering the [KeepAliveHandle] as appropriate.
-
+通过在适当时机触发 [KeepAliveNotification] 或 [KeepAliveHandle]，确保任何 [AutomaticKeepAlive] 祖先都处于正确的状态。

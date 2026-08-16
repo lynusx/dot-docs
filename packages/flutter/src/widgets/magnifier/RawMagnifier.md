@@ -3,22 +3,23 @@ title: RawMagnifier
 slug: RawMagnifier-class
 ---
 
-A common base class for magnifiers.
+放大镜的通用基类。
 
 {@tool dartpad}
-This sample demonstrates what a magnifier is, and how it can be used.
+该示例演示了放大镜是什么，以及如何使用它。
 
-** See code in examples/api/lib/widgets/magnifier/magnifier.0.dart **
+** 参见 examples/api/lib/widgets/magnifier/magnifier.0.dart 中的代码 **
 {@end-tool}
 
 {@template flutter.widgets.magnifier.intro}
-This magnifying glass is useful for scenarios on mobile devices where the user's finger may be covering part of the screen where a granular action is being performed, such as navigating a small cursor with a drag gesture, on an image or text.
+这种放大镜适用于移动设备上的这类场景：用户的手指可能会遮住屏幕上正在进行精细操作的部分区域，例如在图片或文本上通过拖动手势控制一个很小的光标。
 {@endtemplate}
 
-A magnifier can be conveniently managed by [MagnifierController], which handles showing and hiding the magnifier, with an optional entry / exit animation.
+放大镜可以方便地由 [MagnifierController] 管理，后者负责处理放大镜的显示与隐藏，并可选择配合入场/出场动画。
 
-See:
-- [MagnifierController], a controller to handle magnifiers in an overlay.
+参见：
+
+- [MagnifierController]：在 overlay 中处理放大镜的控制器。
 
 ## 构造函数
 
@@ -36,47 +37,52 @@ const RawMagnifier({
 })
 ```
 
-Constructs a [RawMagnifier].
+构造一个 [RawMagnifier]。
 
-By default, this magnifier uses the default [MagnifierDecoration] (which draws nothing), the focal point is directly under the magnifier, and there is no magnification; this means that a default magnifier will be entirely invisible to the naked eye, painting exactly what is under it, exactly where it was painted originally.
+默认情况下，该放大镜使用默认的 [MagnifierDecoration]（不绘制任何内容），焦点直接位于放大镜正下方，且不进行任何放大；这意味着一个默认的放大镜在肉眼看来会完全不可见——它绘制的内容与其原本所在位置的内容完全一致。
 
 ## 实例属性
 
 ### child
-An optional widget to position inside the len of the [RawMagnifier].
 
-This is positioned over the [RawMagnifier] - it may be useful for tinting the [RawMagnifier], or drawing a crosshair-like UI.
+一个可选的组件，会被放置在 [RawMagnifier] 的镜片内部。
+
+它会被放置在 [RawMagnifier] 之上，可用于为 [RawMagnifier] 着色，或绘制一个类似十字准星的界面。
 
 ### clipBehavior
-Whether and how to clip the parts of [decoration] that render inside the loupe.
 
-Defaults to [Clip.none].
+是否以及如何裁剪渲染在镜片内部的那部分 [decoration]。
 
-See the discussion at [decoration].
+默认为 [Clip.none]。
+
+参见 [decoration] 处的讨论。
 
 ### decoration
-This magnifier's decoration.
 
-This sets the shape of the loupe, plus any borders and shadows that it casts. The default has no border and no shadow; combined with the default [magnificationScale] of 1.0, this results in the magnifier having no visible effect.
+该放大镜的装饰。
 
-If the [decoration] has a [MagnifierDecoration.shadows] that uses offset shadows or uses a [BlurStyle] that would obscure the magnified image, consider setting [clipBehavior] to [Clip.hardEdge] (or similar) to ensure the magnified image is visible.
+它设置了镜片的形状，以及镜片投射的所有边框和阴影。默认情况下没有边框也没有阴影；结合默认为 1.0 的 [magnificationScale]，这会导致放大镜没有任何可见效果。
+
+如果 [decoration] 的 [MagnifierDecoration.shadows] 使用了带偏移的阴影，或使用了会遮挡放大图像的 [BlurStyle]，可以考虑将 [clipBehavior] 设为 [Clip.hardEdge]（或类似值），以确保放大后的图像清晰可见。
 
 ### focalPointOffset
-The offset of the magnifier from [RawMagnifier]'s center.
+
+放大镜相对于 [RawMagnifier] 中心的偏移量。
 
 {@template flutter.widgets.magnifier.offset}
-For example, if [RawMagnifier] is globally positioned at Offset(100, 100), and [focalPointOffset] is Offset(-20, -20), then [RawMagnifier] will see the content at global offset (80, 80).
+例如，如果 [RawMagnifier] 的全局定位坐标为 Offset(100, 100)，且 [focalPointOffset] 为 Offset(-20, -20)，那么 [RawMagnifier] 会显示全局偏移坐标 (80, 80) 处的内容。
 
-If left as [Offset.zero], the [RawMagnifier] will show the content that is directly below it.
+如果保持为 [Offset.zero]，[RawMagnifier] 会显示其正下方的内容。
 {@endtemplate}
 
 ### magnificationScale
-How "zoomed in" the magnification subject is in the lens.
 
-The default is 1.0, which is no magnification.
+放大主体在镜片中被"放大"的程度。
+
+默认值为 1.0，即不进行放大。
 
 ### size
-The size of the magnifier.
 
-This does not include the border from the [decoration]; it only includes the size of the magnifier.
+放大镜的尺寸。
 
+该尺寸不包含 [decoration] 带来的边框，仅包含放大镜本身的尺寸。

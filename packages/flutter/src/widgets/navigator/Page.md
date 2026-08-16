@@ -3,21 +3,21 @@ title: Page
 slug: Page-class
 ---
 
-Describes the configuration of a [Route].
+描述一个 [Route] 的配置。
 
-The type argument `T` is the corresponding [Route]'s return type, as used by [Route.currentResult], [Route.popped], and [Route.didPop].
+类型参数 `T` 是对应 [Route] 的返回类型，会被 [Route.currentResult]、[Route.popped] 和 [Route.didPop] 使用。
 
-The [canPop] and [onPopInvoked] are used for intercepting pops.
+[canPop] 和 [onPopInvoked] 用于拦截出栈（pop）操作。
 
 {@tool dartpad}
-This sample demonstrates how to use this [canPop] and [onPopInvoked] to intercept pops.
+此示例演示了如何使用 [canPop] 和 [onPopInvoked] 来拦截出栈操作。
 
 ** See code in examples/api/lib/widgets/page/page_can_pop.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Navigator.pages], which accepts a list of [Page]s and updates its routes history.
+- [Navigator.pages]，它接受一个 [Page] 列表并更新其路由历史。
 
 ## 构造函数
 
@@ -34,37 +34,41 @@ const Page({
 })
 ```
 
-Creates a page and initializes [key] for subclasses.
+创建一个页面，并为子类初始化 [key]。
 
 ## 实例属性
 
 ### canPop
-When false, blocks the associated route from being popped.
 
-If this is set to false for first page in the Navigator. It prevents Flutter app from exiting.
+为 false 时，会阻止关联的路由被出栈（pop）。
 
-If there are any [PopScope] widgets in a route's widget subtree, each of their `canPop` must be `true`, in addition to this canPop, in order for the route to be able to pop.
+如果对 Navigator 中的第一个页面将其设为 false，会阻止 Flutter 应用退出。
+
+如果某个路由的组件子树中存在任何 [PopScope] 组件，那么除了这里的 canPop 之外，这些组件各自的 `canPop` 也都必须为 `true`，该路由才能出栈。
 
 ### key
-The key associated with this page.
 
-This key will be used for comparing pages in [canUpdate].
+与此页面关联的 key。
+
+该 key 会在 [canUpdate] 中用于比较页面。
 
 ### onPopInvoked
-Called after a pop on the associated route was handled.
 
-It's not possible to prevent the pop from happening at the time that this method is called; the pop has already happened. Use [canPop] to disable pops in advance.
+在关联路由上的出栈（pop）操作被处理之后调用。
 
-This will still be called even when the pop is canceled. A pop is canceled when the associated [Route.popDisposition] returns false, or when [canPop] is set to false. The `didPop` parameter indicates whether or not the back navigation actually happened successfully.
+在此方法被调用时，已经无法阻止出栈发生了——出栈已经完成。要提前禁止出栈，请使用 [canPop]。
+
+即使出栈被取消，这个方法仍然会被调用。当关联的 [Route.popDisposition] 返回 false，或者 [canPop] 被设为 false 时，出栈就会被取消。`didPop` 参数表明返回导航是否真正成功发生。
 
 ### restorationId
-Restoration ID to save and restore the state of the [Route] configured by this page.
 
-If no restoration ID is provided, the [Route] will not restore its state.
+用于保存和恢复此页面所配置 [Route] 状态的恢复 ID（restoration ID）。
 
-See also:
+如果未提供恢复 ID，该 [Route] 将不会恢复其状态。
 
-- [RestorationManager], which explains how state restoration works in Flutter.
+另请参阅：
+
+- [RestorationManager]，其中解释了 Flutter 中状态恢复的工作原理。
 
 ## 实例方法
 
@@ -74,9 +78,9 @@ See also:
 bool canUpdate(Page<dynamic> other)
 ```
 
-Whether this page can be updated with the [other] page.
+此页面是否可以用 [other] 页面来更新。
 
-Two pages are consider updatable if they have same the [runtimeType] and [key].
+如果两个页面拥有相同的 [runtimeType] 和 [key]，就认为它们是可以互相更新的。
 
 ### createRoute
 
@@ -84,7 +88,6 @@ Two pages are consider updatable if they have same the [runtimeType] and [key].
 Route<T> createRoute(BuildContext context)
 ```
 
-Creates the [Route] that corresponds to this page.
+创建与此页面对应的 [Route]。
 
-The created [Route] must have its [Route.settings] property set to this [Page].
-
+创建出的 [Route] 的 [Route.settings] 属性必须被设为此 [Page]。

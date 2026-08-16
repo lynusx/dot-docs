@@ -3,30 +3,30 @@ title: Action
 slug: Action-class
 ---
 
-Base class for an action or command to be performed.
+要执行的动作或命令的基类。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=XawP1i314WM}
 
-[Action]s are typically invoked as a result of a user action. For example, the [Shortcuts] widget will map a keyboard shortcut into an [Intent], which is given to an [ActionDispatcher] to map the [Intent] to an [Action] and invoke it.
+[Action] 通常是作为用户操作的结果而被调用的。例如，[Shortcuts] 组件会把一个键盘快捷键映射为一个 [Intent]，再交给 [ActionDispatcher] 把该 [Intent] 映射到某个 [Action] 并调用它。
 
-The [ActionDispatcher] can invoke an [Action] on the primary focus, or without regard for focus.
+[ActionDispatcher] 可以在主焦点上调用 [Action]，也可以不考虑焦点直接调用。
 
-### Action Overriding
+### Action 重写
 
-When using a leaf widget to build a more specialized widget, it's sometimes desirable to change the default handling of an [Intent] defined in the leaf widget. For instance, [TextField]'s [SelectAllTextIntent] by default selects the text it currently contains, but in a US phone number widget that consists of 3 different [TextField]s (area code, prefix and line number), [SelectAllTextIntent] should instead select the text within all 3 [TextField]s.
+在用叶子组件构建更特化的组件时，有时需要改变叶子组件中定义的某个 [Intent] 的默认处理方式。例如，[TextField] 的 [SelectAllTextIntent] 默认会选中其当前包含的文本，但在一个由 3 个不同 [TextField]（区号、前缀和后四位）组成的美国电话号码组件中，[SelectAllTextIntent] 应该选中全部 3 个 [TextField] 中的文本。
 
-An overridable [Action] is a special kind of [Action] created using the [Action.overridable] constructor. It has access to a default [Action], and a nullable override [Action]. It has the same behavior as its override if that exists, and mirrors the behavior of its `defaultAction` otherwise.
+可重写的 [Action] 是通过 [Action.overridable] 构造函数创建的一种特殊 [Action]。它持有一个默认 [Action]，以及一个可为空的重写 [Action]。如果重写存在，它的行为与该重写相同；否则就沿用其 `defaultAction` 的行为。
 
-The [Action.overridable] constructor creates overridable [Action]s that use a [BuildContext] to find a suitable override in its ancestor [Actions] widget. This can be used to provide a default implementation when creating a general purpose leaf widget, and later override it when building a more specialized widget using that leaf widget. Using the [TextField] example above, the [TextField] widget uses an overridable [Action] to provide a sensible default for [SelectAllTextIntent], while still allowing app developers to change that if they add an ancestor [Actions] widget that maps [SelectAllTextIntent] to a different [Action].
+[Action.overridable] 构造函数创建的可重写 [Action] 会使用 [BuildContext] 在其祖先 [Actions] 组件中查找合适的重写。这可用于在创建通用叶子组件时提供一个默认实现，之后在基于该叶子组件构建更特化的组件时再进行重写。以上面的 [TextField] 为例，[TextField] 组件使用可重写的 [Action] 为 [SelectAllTextIntent] 提供了一个合理的默认行为，同时仍允许应用开发者在添加一个把 [SelectAllTextIntent] 映射到另一个 [Action] 的祖先 [Actions] 组件后改变这一行为。
 
-See the article on [Using Actions and Shortcuts](https://flutter.dev/to/actions-shortcuts) for a detailed explanation.
+详细说明请参阅文章 [Using Actions and Shortcuts](https://flutter.dev/to/actions-shortcuts)。
 
-See also:
+另请参阅：
 
-- [Shortcuts], which is a widget that contains a key map, in which it looks up key combinations in order to invoke actions.
-- [Actions], which is a widget that defines a map of [Intent] to [Action] and allows redefining of actions for its descendants.
-- [ActionDispatcher], a class that takes an [Action] and invokes it, passing a given [Intent].
-- [Action.overridable] for an example on how to make an [Action] overridable.
+- [Shortcuts]：一个包含按键映射表的组件，用于查找按键组合以调用相应的动作。
+- [Actions]：一个定义了 [Intent] 到 [Action] 映射关系的组件，允许为其后代重新定义动作。
+- [ActionDispatcher]：一个接收 [Action] 并调用它、同时传入给定 [Intent] 的类。
+- [Action.overridable]：展示如何使一个 [Action] 可被重写的示例。
 
 ## 构造函数
 
@@ -36,7 +36,7 @@ See also:
 Action()
 ```
 
-Creates an [Action].
+创建一个 [Action]。
 
 ### overridable
 
@@ -47,22 +47,22 @@ Action.overridable({
 })
 ```
 
-Creates an [Action] that allows itself to be overridden by the closest ancestor [Action] in the given [context] that handles the same [Intent], if one exists.
+创建一个可被重写的 [Action]：如果在给定 [context] 中存在处理同一个 [Intent] 的最近祖先 [Action]，则该 [Action] 会被那个祖先重写。
 
-When invoked, the resulting [Action] tries to find the closest [Action] in the given `context` that handles the same type of [Intent] as the `defaultAction`, then calls its [Action.invoke] method. When no override [Action]s can be found, it invokes the `defaultAction`.
+调用时，得到的 [Action] 会尝试在给定的 `context` 中查找处理与 `defaultAction` 相同类型 [Intent] 的最近 [Action]，然后调用其 [Action.invoke] 方法。如果找不到任何重写 [Action]，则调用 `defaultAction`。
 
-An overridable action delegates everything to its override if one exists, and has the same behavior as its `defaultAction` otherwise. For this reason, the override has full control over whether and how an [Intent] should be handled, or a key event should be consumed. An override [Action]'s [callingAction] property will be set to the [Action] it currently overrides, giving it access to the default behavior. See the [callingAction] property for an example.
+可重写的动作如果存在重写，就会把一切都委托给该重写；否则就沿用其 `defaultAction` 的行为。因此，重写方对是否以及如何处理 [Intent]、或是否消费某个按键事件拥有完全的控制权。重写 [Action] 的 [callingAction] 属性会被设置为它当前所重写的那个 [Action]，从而使其能够访问默认行为。示例见 [callingAction] 属性。
 
-The `context` argument is the [BuildContext] to find the override with. It is typically a [BuildContext] above the [Actions] widget that contains this overridable [Action].
+`context` 参数是用来查找重写对象的 [BuildContext]，通常是包含此可重写 [Action] 的 [Actions] 组件之上的某个 [BuildContext]。
 
-The `defaultAction` argument is the [Action] to be invoked where there's no ancestor [Action]s can't be found in `context` that handle the same type of [Intent].
+`defaultAction` 参数是在 `context` 中找不到处理同一类型 [Intent] 的祖先 [Action] 时要调用的 [Action]。
 
-This is useful for providing a set of default [Action]s in a leaf widget to allow further overriding, or to allow the [Intent] to propagate to parent widgets that also support this [Intent].
+这在以下场景中很有用：在叶子组件中提供一组默认 [Action]，以便进一步重写，或者让 [Intent] 传播到同样支持该 [Intent] 的父组件。
 
 {@tool dartpad}
-This sample shows how to implement a rudimentary `CopyableText` widget that responds to Ctrl-C by copying its own content to the clipboard.
+本示例展示如何实现一个简单的 `CopyableText` 组件，它会在按下 Ctrl-C 时把自身内容复制到剪贴板。
 
-if `CopyableText` is to be provided in a package, developers using the widget may want to change how copying is handled. As the author of the package, you can enable that by making the corresponding [Action] overridable. In the second part of the code sample, three `CopyableText` widgets are used to build a verification code widget which overrides the "copy" action by copying the combined numbers from all three `CopyableText` widgets.
+如果 `CopyableText` 是以包的形式提供的，使用该组件的开发者可能想改变复制的处理方式。作为包的作者，你可以把相应的 [Action] 设为可重写来实现这一点。在示例代码的第二部分，用三个 `CopyableText` 组件构建了一个验证码组件，它重写了"复制"动作，将三个 `CopyableText` 组件中的数字合并后再复制。
 
 ** See code in examples/api/lib/widgets/actions/action.action_overridable.0.dart **
 {@end-tool}
@@ -70,19 +70,20 @@ if `CopyableText` is to be provided in a package, developers using the widget ma
 ## 实例属性
 
 ### callingAction
-no setter
-The [Action] overridden by this [Action].
 
-The [Action.overridable] constructor creates an overridable [Action] that allows itself to be overridden by the closest ancestor [Action], and falls back to its own `defaultAction` when no overrides can be found. When an override is present, an overridable [Action] forwards all incoming method calls to the override, and allows the override to access the `defaultAction` via its [callingAction] property.
+无设置方法
+被此 [Action] 重写的那个 [Action]。
 
-Before forwarding the call to the override, the overridable [Action] is responsible for setting [callingAction] to its `defaultAction`, which is already taken care of by the overridable [Action] created using [Action.overridable].
+[Action.overridable] 构造函数创建的可重写 [Action] 允许自身被最近的祖先 [Action] 重写，并在找不到任何重写时回退到自己的 `defaultAction`。当存在重写时，可重写的 [Action] 会把所有收到的方法调用转发给该重写，并允许重写通过其 [callingAction] 属性访问 `defaultAction`。
 
-This property is only non-null when this [Action] is an override of the [callingAction], and is currently being invoked from [callingAction].
+在把调用转发给重写之前，可重写的 [Action] 负责把 [callingAction] 设置为其 `defaultAction`；使用 [Action.overridable] 创建的可重写 [Action] 已经处理好了这一点。
 
-Invoking [callingAction]'s methods, or accessing its properties, is allowed and does not introduce infinite loops or infinite recursions.
+只有当此 [Action] 是 [callingAction] 的重写，且当前正是从 [callingAction] 被调用时，此属性才不为 null。
+
+调用 [callingAction] 的方法或访问其属性是被允许的，不会引发无限循环或无限递归。
 
 {@tool snippet}
-An example `Action` that handles [PasteTextIntent] but has mostly the same behavior as the overridable action. It's OK to call `callingAction?.isActionEnabled` in the implementation of this `Action`.
+下面是一个处理 [PasteTextIntent] 的 `Action` 示例，其行为与可重写的动作大致相同。在这个 `Action` 的实现中调用 `callingAction?.isActionEnabled` 是没问题的。
 
 ```dart
 class MyPasteAction extends Action<PasteTextIntent> {
@@ -99,19 +100,22 @@ class MyPasteAction extends Action<PasteTextIntent> {
   bool consumesKey(PasteTextIntent intent) => callingAction?.consumesKey(intent) ?? false;
 }
 ```
+
 {@end-tool}
 
 ### intentType
-no setter
-Gets the type of intent this action responds to.
+
+无设置方法
+获取此动作所响应的意图类型。
 
 ### isActionEnabled
-no setter
-Whether this [Action] is inherently enabled.
 
-If [isActionEnabled] is false, then this [Action] is disabled for any given [Intent]. If the enabled state changes, overriding subclasses must call [notifyActionListeners] to notify any listeners of the change.
+无设置方法
+此 [Action] 本身是否处于启用状态。
 
-In the case of an overridable `Action`, accessing this property creates an dependency on the overridable `Action`s `lookupContext`.
+如果 [isActionEnabled] 为 false，则此 [Action] 对任何给定的 [Intent] 都是禁用的。如果启用状态发生变化，重写的子类必须调用 [notifyActionListeners] 来通知所有监听器该变化。
+
+对于可重写的 `Action`，访问此属性会在该可重写 `Action` 的 `lookupContext` 上建立一个依赖关系。
 
 ## 实例方法
 
@@ -121,14 +125,14 @@ In the case of an overridable `Action`, accessing this property creates an depen
 void addActionListener(ActionListenerCallback listener)
 ```
 
-Register a callback to listen for changes to the state of this action.
+注册一个回调，用于监听此动作状态的变化。
 
-If you call this, you must call [removeActionListener] a matching number of times, or memory leaks will occur. To help manage this and avoid memory leaks, use of the [ActionListener] widget to register and unregister your listener appropriately is highly recommended.
+如果调用此方法，就必须以相同的次数调用 [removeActionListener]，否则会造成内存泄漏。为了帮助管理并避免内存泄漏，强烈建议使用 [ActionListener] 组件在合适的时机注册和注销监听器。
 
 {@template flutter.widgets.Action.addActionListener}
-If a listener had been added twice, and is removed once during an iteration (i.e. in response to a notification), it will still be called again. If, on the other hand, it is removed as many times as it was registered, then it will no longer be called. This odd behavior is the result of the [Action] not being able to determine which listener is being removed, since they are identical, and therefore conservatively still calling all the listeners when it knows that any are still registered.
+如果同一个监听器被添加了两次，并且在一次迭代过程中（即响应某次通知时）只被移除一次，那么它仍然会被再次调用。反之，如果它被移除的次数与注册的次数相同，就不会再被调用。这种看似奇怪的行为是因为 [Action] 无法判断正在移除的是哪一个监听器（因为它们是完全相同的），所以在得知仍有监听器处于注册状态时，会保守地继续调用所有监听器。
 
-This surprising behavior can be unexpectedly observed when registering a listener on two separate objects which are both forwarding all registrations to a common upstream object.
+当在两个各自把所有注册都转发给同一个上游对象的独立对象上注册监听器时，可能会意外观察到这种令人意外的行为。
 {@endtemplate}
 
 ### consumesKey
@@ -137,13 +141,13 @@ This surprising behavior can be unexpectedly observed when registering a listene
 bool consumesKey(T intent)
 ```
 
-Indicates whether this action should treat key events mapped to this action as being "handled" when it is invoked via the key event.
+指示当此动作通过按键事件被调用时，是否应把映射到此动作的按键事件视为已"处理"。
 
-If the key is handled, then no other key event handlers in the focus chain will receive the event.
+如果按键被处理，焦点链上的其他按键事件处理器将不会收到该事件。
 
-If the key event is not handled, it will be passed back to the engine, and continue to be processed there, allowing text fields and non-Flutter widgets to receive the key event.
+如果按键事件未被处理，它会被传回引擎并继续在那里被处理，从而使文本框和非 Flutter 组件也能收到该按键事件。
 
-The default implementation returns true.
+默认实现返回 true。
 
 ### invoke
 
@@ -151,15 +155,15 @@ The default implementation returns true.
 Object? invoke(T intent)
 ```
 
-Called when the action is to be performed.
+在动作要被执行时调用。
 
-This is called by the [ActionDispatcher] when an action is invoked via [Actions.invoke], or when an action is invoked using [ActionDispatcher.invokeAction] directly.
+当动作通过 [Actions.invoke] 被调用，或直接使用 [ActionDispatcher.invokeAction] 调用时，此方法会被 [ActionDispatcher] 调用。
 
-This method is only meant to be invoked by an [ActionDispatcher], or by its subclasses, and only when [isEnabled] is true.
+此方法只应由 [ActionDispatcher] 或其子类调用，且仅在 [isEnabled] 为 true 时调用。
 
-When overriding this method, the returned value can be any [Object], but changing the return type of the override to match the type of the returned value provides more type safety.
+重写此方法时，返回值可以是任意 [Object]；但把重写的返回类型改为与实际返回值匹配的类型，能提供更好的类型安全性。
 
-For instance, if an override of [invoke] returned an `int`, then it might be defined like so:
+例如，如果对 [invoke] 的重写返回一个 `int`，可能会这样定义：
 
 ```dart
 class IncrementIntent extends Intent {
@@ -176,9 +180,9 @@ class MyIncrementAction extends Action<IncrementIntent> {
 }
 ```
 
-To receive the result of invoking an action, it must be invoked using [Actions.invoke], or by invoking it using an [ActionDispatcher]. An action invoked via a [Shortcuts] widget will have its return value ignored.
+要接收调用某个动作的结果，必须通过 [Actions.invoke] 调用它，或使用 [ActionDispatcher] 调用它。通过 [Shortcuts] 组件调用的动作，其返回值会被忽略。
 
-If the action's behavior depends on a [BuildContext], subclass [ContextAction] instead of [Action].
+如果动作的行为依赖于 [BuildContext]，应改为继承 [ContextAction] 而不是 [Action]。
 
 ### isEnabled
 
@@ -186,11 +190,11 @@ If the action's behavior depends on a [BuildContext], subclass [ContextAction] i
 bool isEnabled(T intent)
 ```
 
-Returns true if the action is enabled and is ready to be invoked.
+如果该动作已启用并已准备好被调用，则返回 true。
 
-This will be called by the [ActionDispatcher] before attempting to invoke the action.
+[ActionDispatcher] 会在尝试调用该动作之前调用此方法。
 
-If the action's enable state depends on a [BuildContext], subclass [ContextAction] instead of [Action].
+如果动作的启用状态依赖于 [BuildContext]，应改为继承 [ContextAction] 而不是 [Action]。
 
 ### notifyActionListeners
 
@@ -198,13 +202,13 @@ If the action's enable state depends on a [BuildContext], subclass [ContextActio
 void notifyActionListeners()
 ```
 
-Call all the registered listeners.
+调用所有已注册的监听器。
 
-Subclasses should call this method whenever the object changes, to notify any clients the object may have changed. Listeners that are added during this iteration will not be visited. Listeners that are removed during this iteration will not be visited after they are removed.
+子类应在对象发生变化时调用此方法，以通知可能持有该对象的所有客户端。在本次迭代过程中新添加的监听器不会被访问；在本次迭代过程中被移除的监听器，移除之后也不会再被访问。
 
-Exceptions thrown by listeners will be caught and reported using [FlutterError.reportError].
+监听器抛出的异常会被捕获，并通过 [FlutterError.reportError] 上报。
 
-Surprising behavior can result when reentrantly removing a listener (i.e. in response to a notification) that has been registered multiple times. See the discussion at [removeActionListener].
+在重入式地移除一个已被多次注册的监听器时（例如响应某次通知时），可能会出现令人意外的行为。相关讨论见 [removeActionListener]。
 
 ### removeActionListener
 
@@ -212,11 +216,11 @@ Surprising behavior can result when reentrantly removing a listener (i.e. in res
 void removeActionListener(ActionListenerCallback listener)
 ```
 
-Remove a previously registered closure from the list of closures that are notified when the object changes.
+从对象变化时会被通知的闭包列表中移除先前注册的闭包。
 
-If the given listener is not registered, the call is ignored.
+如果给定的监听器未被注册，该调用会被忽略。
 
-If you call [addActionListener], you must call this method a matching number of times, or memory leaks will occur. To help manage this and avoid memory leaks, use of the [ActionListener] widget to register and unregister your listener appropriately is highly recommended.
+如果调用了 [addActionListener]，就必须以相同的次数调用此方法，否则会造成内存泄漏。为了帮助管理并避免内存泄漏，强烈建议使用 [ActionListener] 组件在合适的时机注册和注销监听器。
 
 {@macro flutter.widgets.Action.addActionListener}
 
@@ -229,13 +233,12 @@ KeyEventResult toKeyEventResult(
 )
 ```
 
-Converts the result of [invoke] of this action to a [KeyEventResult].
+把此动作的 [invoke] 结果转换为 [KeyEventResult]。
 
-This is typically used when the action is invoked in response to a keyboard shortcut.
+这通常在动作是响应键盘快捷键而被调用时使用。
 
-The [invokeResult] argument is the value returned by the [invoke] method.
+[invokeResult] 参数是 [invoke] 方法返回的值。
 
-By default, calls [consumesKey] and converts the returned boolean to [KeyEventResult.handled] if it's true, and [KeyEventResult.skipRemainingHandlers] if it's false.
+默认情况下会调用 [consumesKey]，并把返回的布尔值转换为对应结果：为 true 时转换为 [KeyEventResult.handled]，为 false 时转换为 [KeyEventResult.skipRemainingHandlers]。
 
-Concrete implementations may refine the type of [invokeResult], since they know the type returned by [invoke].
-
+具体实现可以细化 [invokeResult] 的类型，因为它们知道 [invoke] 返回的具体类型。

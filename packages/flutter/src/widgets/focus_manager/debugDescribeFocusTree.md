@@ -7,7 +7,6 @@ slug: debugDescribeFocusTree-function
 String debugDescribeFocusTree()
 ```
 
-Returns a text representation of the current focus tree, along with the current attributes on each node.
+返回当前焦点树的文本表示，包括每个节点当前的属性。
 
-Will return an empty string in release builds.
-
+在发布构建中会返回空字符串。

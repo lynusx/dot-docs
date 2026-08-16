@@ -14,5 +14,4 @@ typedef TraversalRequestFocusCallback =
     })
 ```
 
-Signature for the callback that's called when a traversal policy requests focus.
-
+当遍历策略请求焦点时所调用回调的签名。

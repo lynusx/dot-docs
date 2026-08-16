@@ -8,9 +8,8 @@ typedef RestorableRouteBuilder<T> =
     Route<T> Function(BuildContext context, Object? arguments)
 ```
 
-Creates a [Route] that is to be added to a [Navigator].
+创建一个要添加到 [Navigator] 的 [Route]。
 
-The route can be configured with the provided `arguments`. The provided `context` is the `BuildContext` of the [Navigator] to which the route is added.
+可以使用传入的 `arguments` 来配置该路由。传入的 `context` 是添加该路由所在 [Navigator] 的 `BuildContext`。
 
-Used by the restorable methods of the [Navigator] that add anonymous routes (e.g. [NavigatorState.restorablePush]). For this use case, the [RestorableRouteBuilder] must be static function annotated with `@pragma('vm:entry-point')`. The [Navigator] will call it again during state restoration to re-create the route.
-
+由 [Navigator] 中用于添加匿名路由的可恢复方法（如 [NavigatorState.restorablePush]）使用。在这种场景下，[RestorableRouteBuilder] 必须是标注了 `@pragma('vm:entry-point')` 的静态函数。[Navigator] 会在状态恢复期间再次调用它来重新创建该路由。

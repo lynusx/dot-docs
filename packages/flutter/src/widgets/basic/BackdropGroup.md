@@ -3,9 +3,9 @@ title: BackdropGroup
 slug: BackdropGroup-class
 ---
 
-A widget that establishes a shared backdrop layer for all child [BackdropFilter] widgets that opt into using it.
+一个为所有选择使用它的子级 [BackdropFilter] 组件建立共享背景图层的组件。
 
-Sharing a backdrop filter layer will improve the performance of multiple backdrop filters. To opt into using a shared [BackdropGroup], the special [BackdropFilter.grouped] constructor must be used.
+共享一个背景滤镜图层可以提升多个背景滤镜的性能。要选择使用共享的 [BackdropGroup]，必须使用专门的 [BackdropFilter.grouped] 构造函数。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ Sharing a backdrop filter layer will improve the performance of multiple backdro
 BackdropGroup({Key? key, required Widget child, BackdropKey? backdropKey})
 ```
 
-Create a new [BackdropGroup] widget.
+创建一个新的 [BackdropGroup] 组件。
 
 ## 静态方法
 
@@ -25,10 +25,10 @@ Create a new [BackdropGroup] widget.
 BackdropGroup? of(BuildContext context)
 ```
 
-Look up the nearest [BackdropGroup], or `null` if there is not one.
+查找最近的 [BackdropGroup]，如果没有则返回 `null`。
 
 ## 实例属性
 
 ### backdropKey
-The backdrop key this backdrop group will use with shared child layers.
 
+该背景组与共享的子级图层一起使用的背景键。

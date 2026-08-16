@@ -3,28 +3,28 @@ title: AnimatedContainer
 slug: AnimatedContainer-class
 ---
 
-Animated version of [Container] that gradually changes its values over a period of time.
+[Container] 的动画版本，会在一段时间内逐渐改变自身的值。
 
-The [AnimatedContainer] will automatically animate between the old and new values of properties when they change using the provided curve and duration. Properties that are null are not animated. Its child and descendants are not animated.
+当属性发生变化时，[AnimatedContainer] 会根据提供的 curve 和 duration，在属性的新旧值之间自动执行动画。为 null 的属性不会执行动画。它的子组件及后代组件不会执行动画。
 
-This class is useful for generating simple implicit transitions between different parameters to [Container] with its internal [AnimationController]. For more complex animations, you'll likely want to use a subclass of [AnimatedWidget] such as the [DecoratedBoxTransition] or use your own [AnimationController].
+这个类适合用内部的 [AnimationController] 在 [Container] 的不同参数之间生成简单的隐式过渡效果。对于更复杂的动画，你可能需要使用 [AnimatedWidget] 的子类，例如 [DecoratedBoxTransition]，或者使用自己的 [AnimationController]。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=yI-8QHpGIP4}
 
 {@tool dartpad}
-The following example (depicted above) transitions an AnimatedContainer between two states. It adjusts the `height`, `width`, `color`, and [alignment] properties when tapped.
+以下示例（如上图所示）在两种状态之间过渡一个 AnimatedContainer。点按时会调整 `height`、`width`、`color` 以及 [alignment] 属性。
 
 ** See code in examples/api/lib/widgets/implicit_animations/animated_container.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AnimatedPadding], which is a subset of this widget that only supports animating the [padding].
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
-- [AnimatedPositioned], which, as a child of a [Stack], automatically transitions its child's position over a given duration whenever the given position changes.
-- [AnimatedAlign], which automatically transitions its child's position over a given duration whenever the given [AnimatedAlign.alignment] changes.
-- [AnimatedSwitcher], which switches out a child for a new one with a customizable transition.
-- [AnimatedCrossFade], which fades between two children and interpolates their sizes.
+- [AnimatedPadding]，是此组件的一个子集，只支持动画过渡 [padding]。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
+- [AnimatedPositioned]，作为 [Stack] 的子组件时，只要给定的位置发生变化，就会在给定的时长内自动过渡其子组件的位置。
+- [AnimatedAlign]，只要给定的 [AnimatedAlign.alignment] 发生变化，就会在给定的时长内自动过渡其子组件的位置。
+- [AnimatedSwitcher]，通过可自定义的过渡效果将一个子组件替换为新的子组件。
+- [AnimatedCrossFade]，在两个子组件之间执行淡入淡出效果，并对它们的大小进行插值过渡。
 
 ## 构造函数
 
@@ -52,68 +52,77 @@ AnimatedContainer({
 })
 ```
 
-Creates a container that animates its parameters implicitly.
+创建一个以隐式方式对其参数执行动画的容器。
 
 ## 实例属性
 
 ### alignment
-Align the [child] within the container.
 
-If non-null, the container will expand to fill its parent and position its child within itself according to the given value. If the incoming constraints are unbounded, then the child will be shrink-wrapped instead.
+在容器内对齐 [child]。
 
-Ignored if [child] is null.
+如果非空，容器会扩展以填满其父组件，并根据给定的值在自身内部定位子组件。如果传入的约束是无边界的，那么子组件会改为按其自身大小收缩包裹。
 
-See also:
+如果 [child] 为 null，则此属性会被忽略。
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+另请参阅：
+
+- [Alignment]，一个带有便捷常量的类，通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional]，类似 [Alignment]，用于指定相对于文本方向的对齐方式。
 
 ### child
-The [child] contained by the container.
 
-If null, and if the [constraints] are unbounded or also null, the container will expand to fill all available space in its parent, unless the parent provides unbounded constraints, in which case the container will attempt to be as small as possible.
+容器所包含的 [child]。
+
+如果为 null，并且 [constraints] 是无边界的或同样为 null，容器会扩展以填满其父组件中所有可用空间，除非父组件提供无边界约束，在这种情况下容器会尝试尽可能小。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### clipBehavior
-The clip behavior when [AnimatedContainer.decoration] is not null.
 
-Defaults to [Clip.none]. Must be [Clip.none] if [decoration] is null.
+当 [AnimatedContainer.decoration] 非空时的裁剪行为。
 
-Unlike other properties of [AnimatedContainer], changes to this property apply immediately and have no animation.
+默认为 [Clip.none]。如果 [decoration] 为 null，则此属性必须为 [Clip.none]。
 
-If a clip is to be applied, the [Decoration.getClipPath] method for the provided decoration must return a clip path. (This is not supported by all decorations; the default implementation of that method throws an [UnsupportedError].)
+与 [AnimatedContainer] 的其他属性不同，此属性的变化会立即生效，不会执行动画。
+
+如果要应用裁剪，所提供 decoration 的 [Decoration.getClipPath] 方法必须返回一条裁剪路径。（并非所有 decoration 都支持这一点；该方法的默认实现会抛出 [UnsupportedError]。）
 
 ### constraints
-Additional constraints to apply to the child.
 
-The constructor `width` and `height` arguments are combined with the `constraints` argument to set this property.
+应用于子组件的附加约束。
 
-The [padding] goes inside the constraints.
+构造函数中的 `width` 和 `height` 参数会与 `constraints` 参数合并，共同设置此属性。
+
+[padding] 位于约束的内侧。
 
 ### decoration
-The decoration to paint behind the [child].
 
-A shorthand for specifying just a solid color is available in the constructor: set the `color` argument instead of the `decoration` argument.
+绘制在 [child] 后面的 decoration。
+
+构造函数中提供了一种指定纯色的简写方式：设置 `color` 参数而不是 `decoration` 参数。
 
 ### foregroundDecoration
-The decoration to paint in front of the child.
+
+绘制在子组件前面的 decoration。
 
 ### margin
-Empty space to surround the [decoration] and [child].
+
+围绕 [decoration] 和 [child] 的空白区域。
 
 ### padding
-Empty space to inscribe inside the [decoration]. The [child], if any, is placed inside this padding.
+
+嵌入在 [decoration] 内侧的空白区域。如果存在 [child]，会被放置在这块内边距之内。
 
 ### transform
-The transformation matrix to apply before painting the container.
+
+在绘制容器之前应用的变换矩阵。
 
 ### transformAlignment
-The alignment of the origin, relative to the size of the container, if [transform] is specified.
 
-When [transform] is null, the value of this property is ignored.
+指定了 [transform] 时，相对于容器大小的原点对齐方式。
 
-See also:
+当 [transform] 为 null 时，此属性的值会被忽略。
 
-- [Transform.alignment], which is set by this property.
+另请参阅：
 
+- [Transform.alignment]，此属性正是用来设置它的。

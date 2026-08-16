@@ -3,19 +3,19 @@ title: ClipRSuperellipse
 slug: ClipRSuperellipse-class
 ---
 
-A widget that clips its child using a rounded superellipse.
+一个使用圆角超椭圆（rounded superellipse）裁剪其子组件的组件。
 
-A rounded superellipse is a shape similar to a typical rounded rectangle ([ClipRRect]), but with smoother transitions between the straight sides and the rounded corners. It resembles the `RoundedRectangle` shape in SwiftUI with the `.continuous` corner style. Technically, it is created by replacing the four corners of a superellipse (also known as a Lamé curve) with circular arcs.
+圆角超椭圆是一种与常见圆角矩形（[ClipRRect]）相似的形状，但在直边与圆角之间的过渡更加平滑。它类似于 SwiftUI 中带有 `.continuous` 圆角样式的 `RoundedRectangle` 形状。从技术上讲，它是通过将超椭圆（也称为拉梅曲线，Lamé curve）的四个角替换为圆弧而创建的。
 
-By default, [ClipRSuperellipse] uses its own bounds as the base rectangle for the clip, but the size and location of the clip can be customized using a custom [clipper].
+默认情况下，[ClipRSuperellipse] 使用自身边界作为裁剪的基础矩形，但裁剪区域的大小和位置可以通过自定义 [clipper] 来定制。
 
-See also:
+另请参阅：
 
-- [CustomClipper], for information about creating custom clips.
-- [ClipRect], for more efficient clips without rounded corners.
-- [ClipRRect], for a typical rounded rectangle, which is created by replacing the four corners of a rectangle with circular arcs.
-- [ClipOval], for an elliptical clip.
-- [ClipPath], for an arbitrarily shaped clip.
+- [CustomClipper]，了解如何创建自定义裁剪的信息。
+- [ClipRect]，用于更高效地实现不带圆角的裁剪。
+- [ClipRRect]，一种常见的圆角矩形，它是通过将矩形的四个角替换为圆弧而创建的。
+- [ClipOval]，用于实现椭圆形裁剪。
+- [ClipPath]，用于实现任意形状的裁剪。
 
 ## 构造函数
 
@@ -31,26 +31,28 @@ const ClipRSuperellipse({
 })
 ```
 
-Creates a rounded-superellipse clip.
+创建一个圆角超椭圆裁剪。
 
-The [borderRadius] defaults to [BorderRadius.zero], i.e. a rectangle with right-angled corners.
+[borderRadius] 默认为 [BorderRadius.zero]，即一个直角矩形。
 
-If [clipBehavior] is [Clip.none], no clipping will be applied.
+如果 [clipBehavior] 为 [Clip.none]，则不会应用任何裁剪。
 
 ## 实例属性
 
 ### borderRadius
-The border radius of the rounded corners.
 
-Values are clamped so that horizontal and vertical radii sums do not exceed width/height.
+圆角的边框半径。
 
-This value is ignored if [clipper] is non-null.
+数值会被限制在合理范围内，使水平和垂直方向的半径之和不超过宽度/高度。
+
+如果 [clipper] 非 null，该值会被忽略。
 
 ### clipBehavior
+
 {@macro flutter.rendering.ClipRectLayer.clipBehavior}
 
-Defaults to [Clip.antiAlias].
+默认为 [Clip.antiAlias]。
 
 ### clipper
-If non-null, determines which clip to use.
 
+如果非 null，决定使用哪种裁剪方式。

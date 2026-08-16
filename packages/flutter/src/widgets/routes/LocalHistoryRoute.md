@@ -3,13 +3,13 @@ title: LocalHistoryRoute
 slug: LocalHistoryRoute-mixin
 ---
 
-A mixin used by routes to handle back navigations internally by popping a list.
+一个供路由使用的 mixin,用于通过弹出（pop）一个列表来在内部处理返回导航。
 
-When a [Navigator] is instructed to pop, the current route is given an opportunity to handle the pop internally. A [LocalHistoryRoute] handles the pop internally if its list of local history entries is non-empty. Rather than being removed as the current route, the most recent [LocalHistoryEntry] is removed from the list and its [LocalHistoryEntry.onRemove] is called.
+当 [Navigator] 被要求弹出（pop）时,当前路由会获得一个在内部处理该弹出操作的机会。如果 [LocalHistoryRoute] 的本地历史记录条目列表非空,它就会在内部处理该弹出操作。此时不会移除当前路由,而是从列表中移除最近添加的 [LocalHistoryEntry],并调用其 [LocalHistoryEntry.onRemove]。
 
-See also:
+另请参阅：
 
-- [Route], which documents the meaning of the `T` generic type argument.
+- [Route],其中记录了 `T` 泛型类型参数的含义。
 
 ## 实例方法
 
@@ -19,17 +19,17 @@ See also:
 void addLocalHistoryEntry(LocalHistoryEntry entry)
 ```
 
-Adds a local history entry to this route.
+向该路由添加一个本地历史记录条目。
 
-When asked to pop, if this route has any local history entries, this route will handle the pop internally by removing the most recently added local history entry.
+当被要求弹出（pop）时,如果该路由存在任何本地历史记录条目,该路由会通过移除最近添加的本地历史记录条目来在内部处理该弹出操作。
 
-The given local history entry must not already be part of another local history route.
+给定的本地历史记录条目不能已经属于另一个本地历史记录路由。
 
 {@tool snippet}
 
-The following example is an app with 2 pages: `HomePage` and `SecondPage`. The `HomePage` can navigate to the `SecondPage`.
+下面的示例是一个包含两个页面的应用：`HomePage` 和 `SecondPage`。`HomePage` 可以导航到 `SecondPage`。
 
-The `SecondPage` uses a [LocalHistoryEntry] to implement local navigation within that page. Pressing 'show rectangle' displays a red rectangle and adds a local history entry. At that point, pressing the '< back' button pops the latest route, which is the local history entry, and the red rectangle disappears. Pressing the '< back' button a second time once again pops the latest route, which is the `SecondPage`, itself. Therefore, the second press navigates back to the `HomePage`.
+`SecondPage` 使用 [LocalHistoryEntry] 在该页面内实现本地导航。按下"show rectangle"会显示一个红色矩形,并添加一个本地历史记录条目。此时,按下"< back"按钮会弹出最新的路由,也就是这个本地历史记录条目,红色矩形随之消失。再次按下"< back"按钮会再次弹出最新的路由,也就是 `SecondPage` 本身。因此,第二次按下会导航回 `HomePage`。
 
 ```dart
 class App extends StatelessWidget {
@@ -139,6 +139,7 @@ class _SecondPageState extends State<SecondPage> {
   }
 }
 ```
+
 {@end-tool}
 
 ### removeLocalHistoryEntry
@@ -147,7 +148,6 @@ class _SecondPageState extends State<SecondPage> {
 void removeLocalHistoryEntry(LocalHistoryEntry entry)
 ```
 
-Remove a local history entry from this route.
+从该路由中移除一个本地历史记录条目。
 
-The entry's [LocalHistoryEntry.onRemove] callback, if any, will be called synchronously.
-
+该条目的 [LocalHistoryEntry.onRemove] 回调（如果有）会被同步调用。

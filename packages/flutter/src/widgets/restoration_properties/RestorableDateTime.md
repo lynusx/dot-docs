@@ -3,9 +3,9 @@ title: RestorableDateTime
 slug: RestorableDateTime-class
 ---
 
-A [RestorableValue] that knows how to save and restore [DateTime].
+一个知道如何保存和恢复 [DateTime] 的 [RestorableValue]。
 
-{@macro flutter.widgets.RestorableNum}.
+{@macro flutter.widgets.RestorableNum}。
 
 ## 构造函数
 
@@ -15,7 +15,6 @@ A [RestorableValue] that knows how to save and restore [DateTime].
 RestorableDateTime(DateTime defaultValue)
 ```
 
-Creates a [RestorableDateTime].
+创建一个 [RestorableDateTime]。
 
 {@macro flutter.widgets.RestorableNum.constructor}
-

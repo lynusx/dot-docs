@@ -3,13 +3,13 @@ title: TransformationController
 slug: TransformationController-class
 ---
 
-A thin wrapper on [ValueNotifier] whose value is a [Matrix4] representing a transformation.
+对 [ValueNotifier] 的一层简单封装，其值是表示某个变换的 [Matrix4]。
 
-The [value] defaults to the identity matrix, which corresponds to no transformation.
+[value] 默认值为单位矩阵，即不做任何变换。
 
-See also:
+另请参阅：
 
-- [InteractiveViewer.transformationController] for detailed documentation on how to use TransformationController with [InteractiveViewer].
+- [InteractiveViewer.transformationController]，其中详细介绍了如何将 TransformationController 与 [InteractiveViewer] 配合使用。
 
 ## 构造函数
 
@@ -19,9 +19,9 @@ See also:
 TransformationController([Matrix4? value])
 ```
 
-Create an instance of [TransformationController].
+创建一个 [TransformationController] 实例。
 
-The [value] defaults to the identity matrix, which corresponds to no transformation.
+[value] 默认值为单位矩阵，即不做任何变换。
 
 ## 实例方法
 
@@ -31,13 +31,13 @@ The [value] defaults to the identity matrix, which corresponds to no transformat
 Offset toScene(Offset viewportPoint)
 ```
 
-Return the scene point at the given viewport point.
+返回给定视口坐标点对应的场景坐标点。
 
-A viewport point is relative to the parent while a scene point is relative to the child, regardless of transformation. Calling toScene with a viewport point essentially returns the scene coordinate that lies underneath the viewport point given the transform.
+视口坐标点相对于父级，而场景坐标点则相对于子级——无论进行了何种变换。以某个视口坐标点调用 toScene，本质上是返回在当前变换下位于该视口坐标点之下的场景坐标。
 
-The viewport transforms as the inverse of the child (i.e. moving the child left is equivalent to moving the viewport right).
+视口的变换与子级的变换互为逆运算（例如，将子级向左移动等价于将视口向右移动）。
 
-This method is often useful when determining where an event on the parent occurs on the child. This example shows how to determine where a tap on the parent occurred on the child.
+该方法常用于确定父级上发生的某个事件对应到子级上的位置。下面的示例展示了如何确定父级上的一次点击对应到子级上的位置。
 
 ```dart
 @override
@@ -55,4 +55,3 @@ Widget build(BuildContext context) {
   );
 }
 ```
-

@@ -3,7 +3,7 @@ title: IconDataProperty
 slug: IconDataProperty-class
 ---
 
-[DiagnosticsProperty] that has an [IconData] as value.
+一个以 [IconData] 为值的 [DiagnosticsProperty]。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ IconDataProperty(
 })
 ```
 
-Create a diagnostics property for [IconData].
-
+为 [IconData] 创建一个诊断属性。

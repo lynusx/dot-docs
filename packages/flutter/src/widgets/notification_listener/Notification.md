@@ -3,26 +3,26 @@ title: Notification
 slug: Notification-class
 ---
 
-A notification that can bubble up the widget tree.
+一种可以在组件树中向上冒泡的通知。
 
-You can determine the type of a notification using the `is` operator to check the [runtimeType] of the notification.
+可以使用 `is` 运算符检查通知的 [runtimeType]，从而判断该通知的具体类型。
 
-To listen for notifications in a subtree, use a [NotificationListener].
+要监听子树中的通知，请使用 [NotificationListener]。
 
-To send a notification, call [dispatch] on the notification you wish to send. The notification will be delivered to any [NotificationListener] widgets with the appropriate type parameters that are ancestors of the given [BuildContext].
+要发送通知，请对想要发送的通知调用 [dispatch]。该通知会被投递给给定 [BuildContext] 的所有祖先节点中、具有相应类型参数的 [NotificationListener] 组件。
 
 {@tool dartpad}
-This example shows a [NotificationListener] widget that listens for [ScrollNotification] notifications. When a scroll event occurs in the [NestedScrollView], this widget is notified. The events could be either a [ScrollStartNotification]or[ScrollEndNotification].
+该示例展示了一个监听 [ScrollNotification] 通知的 [NotificationListener] 组件。当 [NestedScrollView] 中发生滚动事件时，该组件会收到通知。这些事件可能是 [ScrollStartNotification] 或 [ScrollEndNotification]。
 
-** See code in examples/api/lib/widgets/notification_listener/notification.0.dart **
+** 参见 examples/api/lib/widgets/notification_listener/notification.0.dart 中的代码 **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [ScrollNotification] which describes the notification lifecycle.
-- [ScrollStartNotification] which returns the start position of scrolling.
-- [ScrollEndNotification] which returns the end position of scrolling.
-- [NestedScrollView] which creates a nested scroll view.
+- [ScrollNotification]：描述了该通知的生命周期。
+- [ScrollStartNotification]：返回滚动的起始位置。
+- [ScrollEndNotification]：返回滚动的结束位置。
+- [NestedScrollView]：用于创建嵌套滚动视图。
 
 ## 构造函数
 
@@ -32,7 +32,7 @@ See also:
 const Notification()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象常量构造函数。该构造函数使子类得以提供常量构造函数，从而可以在常量表达式中使用。
 
 ## 实例方法
 
@@ -42,11 +42,11 @@ Abstract const constructor. This constructor enables subclasses to provide const
 void debugFillDescription(List<String> description)
 ```
 
-Add additional information to the given description for use by [toString].
+向给定的描述中添加额外信息，供 [toString] 使用。
 
-This method makes it easier for subclasses to coordinate to provide a high-quality [toString] implementation. The [toString] implementation on the [Notification] base class calls [debugFillDescription] to collect useful information from subclasses to incorporate into its return value.
+该方法让子类之间更容易协调，从而提供高质量的 [toString] 实现。[Notification] 基类的 [toString] 实现会调用 [debugFillDescription]，从子类收集有用信息并纳入其返回值中。
 
-Implementations of this method should start with a call to the inherited method, as in `super.debugFillDescription(description)`.
+该方法的实现应以调用父类方法开始，即 `super.debugFillDescription(description)`。
 
 ### dispatch
 
@@ -54,7 +54,6 @@ Implementations of this method should start with a call to the inherited method,
 void dispatch(BuildContext? target)
 ```
 
-Start bubbling this notification at the given build context.
+在给定的构建上下文处，开始让该通知冒泡。
 
-The notification will be delivered to any [NotificationListener] widgets with the appropriate type parameters that are ancestors of the given [BuildContext]. If the [BuildContext] is null, the notification is not dispatched.
-
+该通知会被投递给给定 [BuildContext] 的所有祖先节点中、具有相应类型参数的 [NotificationListener] 组件。如果 [BuildContext] 为 null，则不会发送该通知。

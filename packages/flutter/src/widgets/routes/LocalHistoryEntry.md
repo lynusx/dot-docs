@@ -3,25 +3,25 @@ title: LocalHistoryEntry
 slug: LocalHistoryEntry-class
 ---
 
-An entry in the history of a [LocalHistoryRoute].
+[LocalHistoryRoute] 历史记录中的一个条目。
 
-A [LocalHistoryEntry] represents a "mini" navigation state within a route. It allows widgets or UI components to handle the back button or pop operations locally without affecting the main navigator stack.
+[LocalHistoryEntry] 表示某个路由内部的"迷你"导航状态。它允许 widget 或 UI 组件在本地处理返回按钮或弹出（pop）操作,而不影响主导航器堆栈。
 
-It is typically used for widgets such as dialogs, bottom sheets, or inline expandable panels that can be dismissed independently of the surrounding route.
+它通常用于对话框、底部弹出表单（bottom sheet）或可独立于所在路由关闭的行内可展开面板等 widget。
 
-When a local history entry is removed (e.g., via the back button), the [onRemove] callback is called first. Only after all local history entries have been removed will the route itself be popped.
+当移除某个本地历史记录条目时（例如通过返回按钮）,系统会先调用 [onRemove] 回调。只有在所有本地历史记录条目都被移除后,该路由本身才会被弹出。
 
 {@tool sample}
-This sample demonstrates how to use a [LocalHistoryEntry] to show a panel that can be dismissed with the back button.
+这个示例演示了如何使用 [LocalHistoryEntry] 显示一个可以用返回按钮关闭的面板。
 
 ** See code in examples/api/lib/widgets/routes/local_history_entry.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [LocalHistoryRoute], which manages a stack of local history entries.
-- [ModalRoute.addLocalHistoryEntry], which adds an entry to a route.
-- [showModalBottomSheet], which internally uses local history entries to handle back button behavior.
+- [LocalHistoryRoute],用于管理本地历史记录条目的堆栈。
+- [ModalRoute.addLocalHistoryEntry],用于向路由添加一个条目。
+- [showModalBottomSheet],它在内部使用本地历史记录条目来处理返回按钮行为。
 
 ## 构造函数
 
@@ -34,19 +34,21 @@ LocalHistoryEntry({
 })
 ```
 
-Creates an entry in the history of a [LocalHistoryRoute].
+创建 [LocalHistoryRoute] 历史记录中的一个条目。
 
-The [impliesAppBarDismissal] defaults to true if not provided.
+如果未提供 [impliesAppBarDismissal],默认值为 true。
 
 ## 实例属性
 
 ### impliesAppBarDismissal
-Whether an [AppBar] in the route this entry belongs to should automatically add a back button or close button.
 
-Defaults to true.
+该条目所属路由中的 [AppBar] 是否应该自动添加返回按钮或关闭按钮。
+
+默认值为 true。
 
 ### onRemove
-Called when this entry is removed from the history of its associated [LocalHistoryRoute].
+
+当该条目从其关联的 [LocalHistoryRoute] 历史记录中移除时调用。
 
 ## 实例方法
 
@@ -56,5 +58,4 @@ Called when this entry is removed from the history of its associated [LocalHisto
 void remove()
 ```
 
-Remove this entry from the history of its associated [LocalHistoryRoute].
-
+将该条目从其关联的 [LocalHistoryRoute] 历史记录中移除。

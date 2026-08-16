@@ -3,108 +3,112 @@ title: EditableText
 slug: EditableText-class
 ---
 
-A basic text input field.
+一个基本的文本输入字段。
 
-This widget interacts with the [TextInput] service to let the user edit the text it contains. It also provides scrolling, selection, and cursor movement.
+该组件与 [TextInput] 服务交互，让用户能够编辑其包含的文本，同时也提供滚动、选择和光标移动功能。
 
-The [EditableText] widget is a low-level widget that is intended as a building block for custom widget sets. For a complete user experience, consider using a [TextField] or [CupertinoTextField].
+[EditableText] 组件是一个底层组件，旨在作为自定义组件集合的构建基石。若要获得完整的用户体验，建议使用 [TextField] 或 [CupertinoTextField]。
 
-## Handling User Input
+## 处理用户输入
 
-Currently the user may change the text this widget contains via keyboard or the text selection menu. When the user inserted or deleted text, you will be notified of the change and get a chance to modify the new text value:
+目前用户可以通过键盘或文本选择菜单更改该组件所包含的文本。当用户插入或删除文本时，你会收到变更通知，并有机会修改新的文本值：
 
-- The [inputFormatters] will be first applied to the user input.
+- [inputFormatters] 会首先应用于用户输入。
 
-- The [controller]'s [TextEditingController.value] will be updated with the formatted result, and the [controller]'s listeners will be notified.
+- [controller] 的 [TextEditingController.value] 会更新为格式化后的结果，并通知 [controller] 的监听器。
 
-- The [onChanged] callback, if specified, will be called last.
+- 最后才会调用 [onChanged] 回调（如果指定了的话）。
 
-## Input Actions
+## 输入操作
 
-A [TextInputAction] can be provided to customize the appearance of the action button on the soft keyboard for Android and iOS. The default action is [TextInputAction.done].
+可以提供 [TextInputAction] 来自定义 Android 和 iOS 软键盘上操作按钮的外观。默认操作是 [TextInputAction.done]。
 
-Many [TextInputAction]s are common between Android and iOS. However, if a [textInputAction] is provided that is not supported by the current platform in debug mode, an error will be thrown when the corresponding EditableText receives focus. For example, providing iOS's "emergencyCall" action when running on an Android device will result in an error when in debug mode. In release mode, incompatible [TextInputAction]s are replaced either with "unspecified" on Android, or "default" on iOS. Appropriate [textInputAction]s can be chosen by checking the current platform and then selecting the appropriate action.
+许多 [TextInputAction] 在 Android 和 iOS 上是通用的。但是，如果在调试模式下提供的 [textInputAction] 不受当前平台支持，相应的 EditableText 获得焦点时将抛出错误。例如，在 Android 设备上运行时提供 iOS 的 "emergencyCall" 操作会在调试模式下导致错误。在发布模式下，不兼容的 [TextInputAction] 会被替换为 Android 上的 "unspecified" 或 iOS 上的 "default"。可以通过检测当前平台再选择合适的操作，来选出适当的 [textInputAction]。
 
 {@template flutter.widgets.EditableText.lifeCycle}
-## Lifecycle
 
-Upon completion of editing, like pressing the "done" button on the keyboard, two actions take place:
+## 生命周期
 
-1st: Editing is finalized. The default behavior of this step includes an invocation of [onChanged]. That default behavior can be overridden. See [onEditingComplete] for details.
+编辑完成时（例如按下键盘上的 "done" 按钮），会发生两个动作：
 
-2nd: [onSubmitted] is invoked with the user's input value.
+第一步：编辑操作被最终确定。此步骤的默认行为包括调用一次 [onChanged]，该默认行为可以被重写。详情参见 [onEditingComplete]。
 
-[onSubmitted] can be used to manually move focus to another input widget when a user finishes with the currently focused input widget.
+第二步：以用户的输入值调用 [onSubmitted]。
 
-When the widget has focus, it will prevent itself from disposing via [AutomaticKeepAliveClientMixin.wantKeepAlive] in order to avoid losing the selection. Removing the focus will allow it to be disposed.
+当用户完成当前聚焦的输入组件的操作后，[onSubmitted] 可用于手动将焦点移动到另一个输入组件。
+
+当该组件拥有焦点时，它会通过 [AutomaticKeepAliveClientMixin.wantKeepAlive] 阻止自身被销毁，以避免丢失选区。移除焦点后，才允许它被销毁。
 {@endtemplate}
 
-Rather than using this widget directly, consider using [TextField], which is a full-featured, material-design text input field with placeholder text, labels, and [Form] integration.
+建议使用 [TextField] 而非直接使用该组件，[TextField] 是一个功能完备、遵循 Material Design 风格的文本输入字段，带有占位文本、标签，并与 [Form] 集成。
 
-## Text Editing [Intent]s and Their Default [Action]s
+## 文本编辑 [Intent] 及其默认 [Action]
 
-This widget provides default [Action]s for handling common text editing [Intent]s such as deleting, copying and pasting in the text field. These [Action]s can be directly invoked using [Actions.invoke] or the [Actions.maybeInvoke] method. The default text editing keyboard [Shortcuts], typically declared in [DefaultTextEditingShortcuts], also use these [Intent]s and [Action]s to perform the text editing operations they are bound to.
+该组件为处理文本字段中常见的文本编辑 [Intent]（如删除、复制和粘贴）提供了默认的 [Action]。这些 [Action] 可以直接通过 [Actions.invoke] 或 [Actions.maybeInvoke] 方法调用。默认的文本编辑键盘 [Shortcuts]（通常在 [DefaultTextEditingShortcuts] 中声明）也使用这些 [Intent] 和 [Action] 来执行它们所绑定的文本编辑操作。
 
-The default handling of a specific [Intent] can be overridden by placing an [Actions] widget above this widget. See the [Action] class and the [Action.overridable] constructor for more information on how a pre-defined overridable [Action] can be overridden.
+可以通过在该组件之上放置一个 [Actions] 组件来重写特定 [Intent] 的默认处理方式。有关如何重写预定义的可重写 [Action]，请参阅 [Action] 类和 [Action.overridable] 构造函数。
 
-### Intents for Deleting Text and Their Default Behavior
+### 删除文本的 Intent 及其默认行为
 
-| **Intent Class**                 | **Default Behavior when there's selected text**      | **Default Behavior when there is a [caret](https://en.wikipedia.org/wiki/Caret_navigation) (The selection is [TextSelection.collapsed])**  | | :------------------------------- | :--------------------------------------------------- | :----------------------------------------------------------------------- | | [DeleteCharacterIntent]          | Deletes the selected text                            | Deletes the user-perceived character before or after the caret location. | | [DeleteToNextWordBoundaryIntent] | Deletes the selected text and the word before/after the selection's [TextSelection.extent] position | Deletes from the caret location to the previous or the next word boundary | | [DeleteToLineBreakIntent]        | Deletes the selected text, and deletes to the start/end of the line from the selection's [TextSelection.extent] position | Deletes from the caret location to the logical start or end of the current line |
+| **Intent 类** | **存在选中文本时的默认行为** | **存在插入符（[caret](https://en.wikipedia.org/wiki/Caret_navigation)）时的默认行为（选区为 [TextSelection.collapsed]）** | | :------------------------------- | :--------------------------------------------------- | :----------------------------------------------------------------------- | | [DeleteCharacterIntent] | 删除选中的文本 | 删除插入符前面或后面用户视角下的一个字符。 | | [DeleteToNextWordBoundaryIntent] | 删除选中的文本，以及选区 [TextSelection.extent] 位置前面或后面的单词 | 从插入符位置删除到前一个或下一个单词边界 | | [DeleteToLineBreakIntent] | 删除选中的文本，并从选区 [TextSelection.extent] 位置删除到该行的起始/末尾 | 从插入符位置删除到当前行的逻辑起始或末尾 |
 
-### Intents for Moving the [Caret](https://en.wikipedia.org/wiki/Caret_navigation)
+### 移动[插入符](https://en.wikipedia.org/wiki/Caret_navigation)的 Intent
 
-| **Intent Class**                                                                     | **Default Behavior when there's selected text**                  | **Default Behavior when there is a caret ([TextSelection.collapsed])**  | | :----------------------------------------------------------------------------------- | :--------------------------------------------------------------- | :---------------------------------------------------------------------- | | [ExtendSelectionByCharacterIntent](`collapseSelection: true`)                        | Collapses the selection to the logical start/end of the selection | Moves the caret past the user-perceived character before or after the current caret location. | | [ExtendSelectionToNextWordBoundaryIntent](`collapseSelection: true`)                 | Collapses the selection to the word boundary before/after the selection's [TextSelection.extent] position | Moves the caret to the previous/next word boundary. | | [ExtendSelectionToNextWordBoundaryOrCaretLocationIntent](`collapseSelection: true`)  | Collapses the selection to the word boundary before/after the selection's [TextSelection.extent] position, or [TextSelection.base], whichever is closest in the given direction | Moves the caret to the previous/next word boundary. | | [ExtendSelectionToLineBreakIntent](`collapseSelection: true`)                        | Collapses the selection to the start/end of the line at the selection's [TextSelection.extent] position | Moves the caret to the start/end of the current line .| | [ExtendSelectionVerticallyToAdjacentLineIntent](`collapseSelection: true`)           | Collapses the selection to the position closest to the selection's [TextSelection.extent], on the previous/next adjacent line | Moves the caret to the closest position on the previous/next adjacent line. | | [ExtendSelectionVerticallyToAdjacentPageIntent](`collapseSelection: true`)           | Collapses the selection to the position closest to the selection's [TextSelection.extent], on the previous/next adjacent page | Moves the caret to the closest position on the previous/next adjacent page. | | [ExtendSelectionToDocumentBoundaryIntent](`collapseSelection: true`)                 | Collapses the selection to the start/end of the document | Moves the caret to the start/end of the document. |
+| **Intent 类** | **存在选中文本时的默认行为** | **存在插入符时的默认行为（[TextSelection.collapsed]）** | | :----------------------------------------------------------------------------------- | :--------------------------------------------------------------- | :---------------------------------------------------------------------- | | [ExtendSelectionByCharacterIntent](`collapseSelection: true`) | 将选区收缩到选区逻辑上的起始/末尾位置 | 将插入符移动到当前插入符位置之前或之后用户视角下的一个字符处。 | | [ExtendSelectionToNextWordBoundaryIntent](`collapseSelection: true`) | 将选区收缩到选区 [TextSelection.extent] 位置前/后的单词边界处 | 将插入符移动到前一个/下一个单词边界处。 | | [ExtendSelectionToNextWordBoundaryOrCaretLocationIntent](`collapseSelection: true`) | 将选区收缩到选区 [TextSelection.extent] 位置前/后的单词边界处，或收缩到 [TextSelection.base]（取给定方向上距离更近的一个） | 将插入符移动到前一个/下一个单词边界处。 | | [ExtendSelectionToLineBreakIntent](`collapseSelection: true`) | 将选区收缩到选区 [TextSelection.extent] 位置所在行的起始/末尾 | 将插入符移动到当前行的起始/末尾。 | | [ExtendSelectionVerticallyToAdjacentLineIntent](`collapseSelection: true`) | 将选区收缩到前一行/下一行上与选区 [TextSelection.extent] 最接近的位置 | 将插入符移动到前一行/下一行上最接近的位置。 | | [ExtendSelectionVerticallyToAdjacentPageIntent](`collapseSelection: true`) | 将选区收缩到前一页/下一页上与选区 [TextSelection.extent] 最接近的位置 | 将插入符移动到前一页/下一页上最接近的位置。 | | [ExtendSelectionToDocumentBoundaryIntent](`collapseSelection: true`) | 将选区收缩到文档的起始/末尾 | 将插入符移动到文档的起始/末尾。 |
 
-#### Intents for Extending the Selection
+#### 扩展选区的 Intent
 
-| **Intent Class**                                                                     | **Default Behavior when there's selected text**                  | **Default Behavior when there is a caret ([TextSelection.collapsed])**  | | :----------------------------------------------------------------------------------- | :--------------------------------------------------------------- | :---------------------------------------------------------------------- | | [ExtendSelectionByCharacterIntent](`collapseSelection: false`)                       | Moves the selection's [TextSelection.extent] past the user-perceived character before/after it | | [ExtendSelectionToNextWordBoundaryIntent](`collapseSelection: false`)                | Moves the selection's [TextSelection.extent] to the previous/next word boundary | | [ExtendSelectionToNextWordBoundaryOrCaretLocationIntent](`collapseSelection: false`) | Moves the selection's [TextSelection.extent] to the previous/next word boundary, or [TextSelection.base] whichever is closest in the given direction | Moves the selection's [TextSelection.extent] to the previous/next word boundary. | | [ExtendSelectionToLineBreakIntent](`collapseSelection: false`)                       | Moves the selection's [TextSelection.extent] to the start/end of the line | | [ExtendSelectionVerticallyToAdjacentLineIntent](`collapseSelection: false`)          | Moves the selection's [TextSelection.extent] to the closest position on the previous/next adjacent line | | [ExtendSelectionVerticallyToAdjacentPageIntent](`collapseSelection: false`)          | Moves the selection's [TextSelection.extent] to the closest position on the previous/next adjacent page | | [ExtendSelectionToDocumentBoundaryIntent](`collapseSelection: false`)                | Moves the selection's [TextSelection.extent] to the start/end of the document | | [SelectAllTextIntent]  | Selects the entire document |
+| **Intent 类** | **存在选中文本时的默认行为** | **存在插入符时的默认行为（[TextSelection.collapsed]）** | | :----------------------------------------------------------------------------------- | :--------------------------------------------------------------- | :---------------------------------------------------------------------- | | [ExtendSelectionByCharacterIntent](`collapseSelection: false`) | 将选区的 [TextSelection.extent] 移动到它前面/后面用户视角下的一个字符处 | | [ExtendSelectionToNextWordBoundaryIntent](`collapseSelection: false`) | 将选区的 [TextSelection.extent] 移动到前一个/下一个单词边界处 | | [ExtendSelectionToNextWordBoundaryOrCaretLocationIntent](`collapseSelection: false`) | 将选区的 [TextSelection.extent] 移动到前一个/下一个单词边界处，或移动到 [TextSelection.base]（取给定方向上距离更近的一个） | 将选区的 [TextSelection.extent] 移动到前一个/下一个单词边界处。 | | [ExtendSelectionToLineBreakIntent](`collapseSelection: false`) | 将选区的 [TextSelection.extent] 移动到该行的起始/末尾 | | [ExtendSelectionVerticallyToAdjacentLineIntent](`collapseSelection: false`) | 将选区的 [TextSelection.extent] 移动到前一行/下一行上最接近的位置 | | [ExtendSelectionVerticallyToAdjacentPageIntent](`collapseSelection: false`) | 将选区的 [TextSelection.extent] 移动到前一页/下一页上最接近的位置 | | [ExtendSelectionToDocumentBoundaryIntent](`collapseSelection: false`) | 将选区的 [TextSelection.extent] 移动到文档的起始/末尾 | | [SelectAllTextIntent] | 选中整个文档 |
 
-### Other Intents
+### 其他 Intent
 
-| **Intent Class**                        | **Default Behavior**                                 | | :-------------------------------------- | :--------------------------------------------------- | | [DoNothingAndStopPropagationTextIntent] | Does nothing in the input field, and prevents the key event from further propagating in the widget tree. | | [ReplaceTextIntent]                     | Replaces the current [TextEditingValue] in the input field's [TextEditingController], and triggers all related user callbacks and [TextInputFormatter]s. | | [UpdateSelectionIntent]                 | Updates the current selection in the input field's [TextEditingController], and triggers the [onSelectionChanged] callback. | | [CopySelectionTextIntent]               | Copies or cuts the selected text into the clipboard | | [PasteTextIntent]                       | Inserts the current text in the clipboard after the caret location, or replaces the selected text if the selection is not collapsed. |
+| **Intent 类** | **默认行为** | | :-------------------------------------- | :--------------------------------------------------- | | [DoNothingAndStopPropagationTextIntent] | 在输入字段中不执行任何操作，并阻止按键事件在组件树中进一步传播。 | | [ReplaceTextIntent] | 替换输入字段的 [TextEditingController] 中当前的 [TextEditingValue]，并触发所有相关的用户回调和 [TextInputFormatter]。 | | [UpdateSelectionIntent] | 更新输入字段的 [TextEditingController] 中的当前选区，并触发 [onSelectionChanged] 回调。 | | [CopySelectionTextIntent] | 将选中的文本复制或剪切到剪贴板 | | [PasteTextIntent] | 将剪贴板中的当前文本插入到插入符位置之后；若选区未收缩，则替换选中的文本。 |
 
-## Text Editing [Shortcuts]
+## 文本编辑 [Shortcuts]
 
-It's also possible to directly remap keyboard shortcuts to new [Intent]s by inserting a [Shortcuts] widget above this in the widget tree. When using [WidgetsApp], the large set of default text editing keyboard shortcuts are declared near the top of the widget tree in [DefaultTextEditingShortcuts], and any [Shortcuts] widget between it and this [EditableText] will override those defaults.
+也可以通过在组件树中该组件之上插入一个 [Shortcuts] 组件，直接将键盘快捷键重新映射到新的 [Intent]。使用 [WidgetsApp] 时，大量默认的文本编辑键盘快捷键在组件树靠近顶部的位置由 [DefaultTextEditingShortcuts] 声明，介于它和这个 [EditableText] 之间的任何 [Shortcuts] 组件都会覆盖这些默认设置。
 
 {@template flutter.widgets.editableText.shortcutsAndTextInput}
-### Interactions Between [Shortcuts] and Text Input
 
-Shortcuts prevent text input fields from receiving their keystrokes as text input. For example, placing a [Shortcuts] widget in the widget tree above a text input field and creating a shortcut for [LogicalKeyboardKey.keyA] will prevent the field from receiving that key as text input. In other words, typing key "A" into the field will trigger the shortcut and will not insert a letter "a" into the field.
+### [Shortcuts] 与文本输入之间的交互
 
-This happens because of the way that key strokes are handled in Flutter. When a keystroke is received in Flutter's engine, it first gives the framework the opportunity to handle it as a raw key event through [SystemChannels.keyEvent]. This is what [Shortcuts] listens to indirectly through its [FocusNode]. If it is not handled, then it will proceed to try handling it as text input through [SystemChannels.textInput], which is what [EditableTextState] listens to through [TextInputClient].
+快捷键会阻止文本输入字段将按键当作文本输入接收。例如，在文本输入字段之上的组件树中放置一个 [Shortcuts] 组件，并为 [LogicalKeyboardKey.keyA] 创建一个快捷键，会阻止该字段将该按键当作文本输入接收。换句话说，在字段中输入字符 "A" 会触发该快捷键，而不会向字段中插入字母 "a"。
 
-This behavior, where a shortcut prevents text input into some field, can be overridden by using another [Shortcuts] widget lower in the widget tree and mapping the desired key stroke(s) to [DoNothingAndStopPropagationIntent]. The key event will be reported as unhandled by the framework and will then be sent as text input as usual.
+之所以会发生这种情况，是因为 Flutter 处理按键的方式。当 Flutter 引擎收到一次按键时，它首先让框架有机会通过 [SystemChannels.keyEvent] 将其作为原始按键事件处理，[Shortcuts] 正是通过其 [FocusNode] 间接监听这个通道的。如果该事件未被处理，接下来会尝试通过 [SystemChannels.textInput] 将其作为文本输入处理，[EditableTextState] 正是通过 [TextInputClient] 监听这个通道的。
+
+这种"快捷键阻止文本输入某个字段"的行为，可以通过在组件树更靠下的位置使用另一个 [Shortcuts] 组件，并将所需的按键映射到 [DoNothingAndStopPropagationIntent] 来重写。这样该按键事件会被框架报告为未处理，随后会照常作为文本输入发送。
 {@endtemplate}
 
-## Gesture Events Handling
+## 手势事件处理
 
-When [rendererIgnoresPointer] is false (the default), this widget provides rudimentary, platform-agnostic gesture handling for user actions such as tapping, long-pressing, and scrolling.
+当 [rendererIgnoresPointer] 为 false（默认值）时，该组件会为点击、长按和滚动等用户操作提供基本的、与平台无关的手势处理。
 
-To provide more complete gesture handling, including double-click to select a word, drag selection, and platform-specific handling of gestures such as long presses, consider setting [rendererIgnoresPointer] to true and using [TextSelectionGestureDetectorBuilder].
+若要提供更完整的手势处理，包括双击选中单词、拖动选择，以及针对长按等手势的平台特定处理，建议将 [rendererIgnoresPointer] 设为 true，并使用 [TextSelectionGestureDetectorBuilder]。
 
 {@template flutter.widgets.editableText.showCaretOnScreen}
-## Keep the caret visible when focused
 
-When focused, this widget will make attempts to keep the text area and its caret (even when [showCursor] is `false`) visible, on these occasions:
+## 聚焦时保持插入符可见
 
-- When the user focuses this text field and it is not [readOnly].
-- When the user changes the selection of the text field, or changes the text when the text field is not [readOnly].
-- When the virtual keyboard pops up.
-{@endtemplate}
+聚焦时，该组件会在以下情况下尝试保持文本区域及其插入符（即使 [showCursor] 为 `false`）可见：
 
-## Scrolling Considerations
+- 当用户聚焦该文本字段且它不是 [readOnly] 时。
+- 当用户更改文本字段的选区，或在文本字段不是 [readOnly] 时更改文本时。
+- 当虚拟键盘弹出时。
+  {@endtemplate}
 
-If this [EditableText] is not a descendant of [Scaffold] and is being used within a [Scrollable] or nested [Scrollable]s, consider placing a [ScrollNotificationObserver] above the root [Scrollable] that contains this [EditableText] to ensure proper scroll coordination for [EditableText] and its components like [TextSelectionOverlay].
+## 滚动方面的考虑
+
+如果该 [EditableText] 不是 [Scaffold] 的后代，而是在 [Scrollable] 或嵌套的 [Scrollable] 中使用，建议在包含该 [EditableText] 的根 [Scrollable] 之上放置一个 [ScrollNotificationObserver]，以确保 [EditableText] 及其 [TextSelectionOverlay] 等组件之间正确的滚动协调。
 
 {@template flutter.widgets.editableText.accessibility}
-## Troubleshooting Common Accessibility Issues
 
-### Customizing User Input Accessibility Announcements
+## 排查常见的无障碍问题
 
-To customize user input accessibility announcements triggered by text changes, use [SemanticsService.sendAnnouncement] to make the desired accessibility announcement.
+### 自定义用户输入无障碍播报内容
 
-On iOS, the on-screen keyboard may announce the most recent input incorrectly when a [TextInputFormatter] inserts a thousands separator to a currency value text field. The following example demonstrates how to suppress the default accessibility announcements by always announcing the content of the text field as a US currency value (the `\$` inserts a dollar sign, the `$newText` interpolates the `newText` variable):
+要自定义文本更改所触发的用户输入无障碍播报内容，可使用 [SemanticsService.sendAnnouncement] 发出所需的无障碍播报。
+
+在 iOS 上，当 [TextInputFormatter] 为货币值文本字段插入千位分隔符时，屏幕键盘可能会错误地播报最近一次输入。以下示例演示了如何通过始终将文本字段的内容播报为美元货币值来抑制默认的无障碍播报（`\$` 会插入美元符号，`$newText` 会插值 `newText` 变量）：
 
 ```dart
 onChanged: (String newText) {
@@ -120,9 +124,9 @@ onChanged: (String newText) {
 
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [TextField], which is a full-featured, material-design text input field with placeholder text, labels, and [Form] integration.
+- [TextField]，一个功能完备、遵循 Material Design 风格的文本输入字段，带有占位文本、标签，并与 [Form] 集成。
 
 ## 构造函数
 
@@ -215,41 +219,45 @@ EditableText({
 })
 ```
 
-Creates a basic text input control.
+创建一个基本的文本输入控件。
 
-The [maxLines] property can be set to null to remove the restriction on the number of lines. By default, it is one, meaning this is a single-line text field. [maxLines] must be null or greater than zero.
+可以将 [maxLines] 属性设置为 null 来移除对行数的限制。默认情况下它为 1，表示这是一个单行文本字段。[maxLines] 必须为 null 或大于零。
 
-If [keyboardType] is not set or is null, its value will be inferred from [autofillHints], if [autofillHints] is not empty. Otherwise it defaults to [TextInputType.text] if [maxLines] is exactly one, and [TextInputType.multiline] if [maxLines] is null or greater than one.
+如果 [keyboardType] 未设置或为 null，且 [autofillHints] 不为空，其值将从 [autofillHints] 推断得出。否则，当 [maxLines] 恰好为 1 时默认为 [TextInputType.text]，当 [maxLines] 为 null 或大于 1 时默认为 [TextInputType.multiline]。
 
-The text cursor is not shown if [showCursor] is false or if [showCursor] is null (the default) and [readOnly] is true.
+当 [showCursor] 为 false，或 [showCursor] 为 null（默认值）且 [readOnly] 为 true 时，不会显示文本光标。
 
 ## 静态属性
 
 ### debugDeterministicCursor
-Setting this property to true makes the cursor stop blinking or fading on and off once the cursor appears on focus. This property is useful for testing purposes.
 
-It does not affect the necessity to focus the EditableText for the cursor to appear in the first place.
+将该属性设为 true 会使光标在获得焦点出现后停止闪烁或淡入淡出。此属性主要用于测试目的。
 
-Defaults to false, resulting in a typical blinking cursor.
+它不影响 EditableText 首先获得焦点才能显示光标这一必要条件。
+
+默认为 false，此时呈现典型的闪烁光标。
 
 ### defaultSelectionHeightStyle
-no setter
-The default value for [selectionHeightStyle].
 
-On web platforms, this defaults to [ui.BoxHeightStyle.max].
+无 setter
+[selectionHeightStyle] 的默认值。
 
-On native platforms, this defaults to [ui.BoxHeightStyle.includeLineSpacingMiddle] for all platforms.
+在 web 平台上，默认为 [ui.BoxHeightStyle.max]。
+
+在原生平台上，所有平台的默认值均为 [ui.BoxHeightStyle.includeLineSpacingMiddle]。
 
 ### defaultSelectionWidthStyle
-no setter
-The default value for [selectionWidthStyle].
 
-On web platforms, this defaults to [ui.BoxWidthStyle.max] for Apple platforms running Safari (webkit) based browsers and [ui.BoxWidthStyle.tight] for all others.
+无 setter
+[selectionWidthStyle] 的默认值。
 
-On non-web platforms, this defaults to [ui.BoxWidthStyle.max].
+在 web 平台上，对于运行基于 Safari（webkit）浏览器的苹果平台，默认为 [ui.BoxWidthStyle.max]；对其他平台默认为 [ui.BoxWidthStyle.tight]。
+
+在非 web 平台上，默认为 [ui.BoxWidthStyle.max]。
 
 ### defaultStylusHandwritingEnabled
-The default value for [stylusHandwritingEnabled].
+
+[stylusHandwritingEnabled] 的默认值。
 
 ## 静态方法
 
@@ -269,805 +277,895 @@ List<ContextMenuButtonItem> getEditableButtonItems({
 })
 ```
 
-Returns the [ContextMenuButtonItem]s representing the buttons in this platform's default selection menu for an editable field.
+返回一组 [ContextMenuButtonItem]，表示当前平台上可编辑字段默认选择菜单中的按钮。
 
-For example, [EditableText] uses this to generate the default buttons for its context menu.
+例如，[EditableText] 使用它来生成上下文菜单的默认按钮。
 
-See also:
+另请参阅：
 
-- [EditableTextState.contextMenuButtonItems], which gives the [ContextMenuButtonItem]s for a specific EditableText.
-- [SelectableRegion.getSelectableButtonItems], which performs a similar role but for content that is selectable but not editable.
-- [AdaptiveTextSelectionToolbar], which builds the toolbar itself, and can take a list of [ContextMenuButtonItem]s with [AdaptiveTextSelectionToolbar.buttonItems].
-- [AdaptiveTextSelectionToolbar.getAdaptiveButtons], which builds the button Widgets for the current platform given [ContextMenuButtonItem]s.
+- [EditableTextState.contextMenuButtonItems]，可给出特定 EditableText 的 [ContextMenuButtonItem]。
+- [SelectableRegion.getSelectableButtonItems]，为可选中但不可编辑的内容执行类似的角色。
+- [AdaptiveTextSelectionToolbar]，用于构建工具栏本身，可通过 [AdaptiveTextSelectionToolbar.buttonItems] 传入 [ContextMenuButtonItem] 列表。
+- [AdaptiveTextSelectionToolbar.getAdaptiveButtons]，根据给定的 [ContextMenuButtonItem] 为当前平台构建按钮组件。
 
 ## 实例属性
 
 ### autocorrect
-{@template flutter.widgets.editableText.autocorrect}
-Whether to enable autocorrection.
 
-False on iOS if [autofillHints] contains password-related hints, otherwise true.
+{@template flutter.widgets.editableText.autocorrect}
+是否启用自动纠错。
+
+在 iOS 上，如果 [autofillHints] 包含与密码相关的提示，则为 false，否则为 true。
 {@endtemplate}
 
 ### autocorrectionTextRectColor
-The color to use when painting the autocorrection Rect.
 
-For [CupertinoTextField]s, the value is set to the ambient [CupertinoThemeData.primaryColor] with 20% opacity. For [TextField]s, the value is null on non-iOS platforms and the same color used in [CupertinoTextField] on iOS.
+绘制自动纠错矩形框时使用的颜色。
 
-Currently the autocorrection Rect only appears on iOS.
+对于 [CupertinoTextField]，该值设为环境 [CupertinoThemeData.primaryColor] 的 20% 不透明度。对于 [TextField]，在非 iOS 平台上该值为 null，在 iOS 上则使用与 [CupertinoTextField] 相同的颜色。
 
-Defaults to null, which disables autocorrection Rect painting.
+目前自动纠错矩形框仅在 iOS 上出现。
+
+默认为 null，此时禁用自动纠错矩形框的绘制。
 
 ### autofillClient
-The [AutofillClient] that controls this input field's autofill behavior.
 
-When null, this widget's [EditableTextState] will be used as the [AutofillClient]. This property may override [autofillHints].
+控制该输入字段自动填充行为的 [AutofillClient]。
+
+若为 null，该组件的 [EditableTextState] 会被用作 [AutofillClient]。此属性可能会覆盖 [autofillHints]。
 
 ### autofillHints
+
 {@template flutter.widgets.editableText.autofillHints}
-A list of strings that helps the autofill service identify the type of this text input.
+一组字符串列表，帮助自动填充服务识别该文本输入的类型。
 
-When set to null, this text input will not send its autofill information to the platform, preventing it from participating in autofills triggered by a different [AutofillClient], even if they're in the same [AutofillScope]. Additionally, on Android and web, setting this to null will disable autofill for this text field.
+若设为 null，该文本输入不会将其自动填充信息发送给平台，从而无法参与由不同 [AutofillClient] 触发的自动填充，即使它们处于同一 [AutofillScope] 中。此外，在 Android 和 web 上，将其设为 null 会禁用该文本字段的自动填充功能。
 
-The minimum platform SDK version that supports Autofill is API level 26 for Android, and iOS 10.0 for iOS.
+支持自动填充的最低平台 SDK 版本为：Android API level 26，iOS 10.0。
 
-Defaults to an empty list.
+默认为空列表。
 
-### Setting up iOS autofill:
+### 设置 iOS 自动填充：
 
-To provide the best user experience and ensure your app fully supports password autofill on iOS, follow these steps:
+为提供最佳用户体验并确保应用在 iOS 上完全支持密码自动填充，请遵循以下步骤：
 
-- Set up your iOS app's [associated domains](https://developer.apple.com/documentation/safariservices/supporting_associated_domains_in_your_app).
-- Some autofill hints only work with specific [keyboardType]s. For example, [AutofillHints.name] requires [TextInputType.name] and [AutofillHints.email] works only with [TextInputType.emailAddress]. Make sure the input field has a compatible [keyboardType]. Empirically, [TextInputType.name] works well with many autofill hints that are predefined on iOS.
+- 设置 iOS 应用的[关联域名](https://developer.apple.com/documentation/safariservices/supporting_associated_domains_in_your_app)。
+- 部分自动填充提示只能配合特定的 [keyboardType] 使用。例如，[AutofillHints.name] 需要 [TextInputType.name]，[AutofillHints.email] 仅能配合 [TextInputType.emailAddress] 使用。请确保输入字段具有兼容的 [keyboardType]。经验表明，[TextInputType.name] 能与许多 iOS 上预定义的自动填充提示良好配合。
 
-### Troubleshooting Autofill
+### 排查自动填充问题
 
-Autofill service providers rely heavily on [autofillHints]. Make sure the entries in [autofillHints] are supported by the autofill service currently in use (the name of the service can typically be found in your mobile device's system settings).
+自动填充服务提供商严重依赖 [autofillHints]。请确保 [autofillHints] 中的条目受当前使用的自动填充服务支持（该服务的名称通常可以在移动设备的系统设置中找到）。
 
-#### Autofill UI refuses to show up when I tap on the text field
+#### 点击文本字段时自动填充界面不出现
 
-Check the device's system settings and make sure autofill is turned on, and there are available credentials stored in the autofill service.
+请检查设备的系统设置，确保自动填充功能已开启，并且自动填充服务中存有可用的凭据。
 
-- iOS password autofill: Go to Settings -> Password, turn on "Autofill Passwords", and add new passwords for testing by pressing the top right "+" button. Use an arbitrary "website" if you don't have associated domains set up for your app. As long as there's at least one password stored, you should be able to see a key-shaped icon in the quick type bar on the software keyboard, when a password related field is focused.
+- iOS 密码自动填充：进入"设置" -> "密码"，开启"自动填充密码"，然后点击右上角的"+"按钮添加新密码用于测试。如果尚未为应用设置关联域名，可使用任意"网站"。只要存有至少一个密码，聚焦与密码相关的字段时，应该能在软键盘的快速输入栏中看到一个钥匙形图标。
 
-- iOS contact information autofill: iOS seems to pull contact info from the Apple ID currently associated with the device. Go to Settings -> Apple ID (usually the first entry, or "Sign in to your iPhone" if you haven't set up one on the device), and fill out the relevant fields. If you wish to test more contact info types, try adding them in Contacts -> My Card.
+- iOS 联系人信息自动填充：iOS 似乎会从设备当前关联的 Apple ID 中提取联系人信息。进入"设置" -> "Apple ID"（通常是第一项，若设备尚未设置则显示为"登录 iPhone"），并填写相关字段。如果想测试更多联系人信息类型，可尝试在"通讯录" -> "我的名片"中添加。
 
-- Android autofill: Go to Settings -> System -> Languages & input -> Autofill service. Enable the autofill service of your choice, and make sure there are available credentials associated with your app.
+- Android 自动填充：进入"设置" -> "系统" -> "语言和输入法" -> "自动填充服务"。启用你所选择的自动填充服务，并确保存在与你的应用关联的可用凭据。
 
-Specifying [InputDecoration.hintText] may also help autofill services (like Samsung Pass) determine the expected content type of an input field, although this is typically not required when autofillHints are present.
+指定 [InputDecoration.hintText] 也可能有助于自动填充服务（如 Samsung Pass）判断输入字段所期望的内容类型，不过在存在 autofillHints 的情况下通常不是必需的。
 
-#### I called `TextInput.finishAutofillContext` but the autofill save
-prompt isn't showing
+#### 调用了 `TextInput.finishAutofillContext`，但没有出现自动填充保存
 
-- iOS: iOS may not show a prompt or any other visual indication when it saves user password. Go to Settings -> Password and check if your new password is saved. Neither saving password nor auto-generating strong password works without properly setting up associated domains in your app. To set up associated domains, follow the instructions in <https://developer.apple.com/documentation/safariservices/supporting_associated_domains_in_your_app>.
+提示
+
+- iOS：iOS 在保存用户密码时可能不会显示提示或任何其他视觉提示。进入"设置" -> "密码"，检查新密码是否已保存。如果应用未正确设置关联域名，无论是保存密码还是自动生成强密码都无法正常工作。要设置关联域名，请遵循 <https://developer.apple.com/documentation/safariservices/supporting_associated_domains_in_your_app> 中的说明。
 
 {@endtemplate}
 {@macro flutter.services.AutofillConfiguration.autofillHints}
 
 ### autofocus
+
 {@template flutter.widgets.editableText.autofocus}
-Whether this text field should focus itself if nothing else is already focused.
+在没有其他组件已获得焦点时，该文本字段是否应自行获得焦点。
 
-If true, the keyboard will open as soon as this text field obtains focus. Otherwise, the keyboard is only shown after the user taps the text field.
+若为 true，该文本字段一旦获得焦点，键盘就会立即弹出。否则，只有在用户点击文本字段后才会显示键盘。
 
-Defaults to false.
+默认为 false。
 {@endtemplate}
 
 ### backgroundCursorColor
-The color to use when painting the background cursor aligned with the text while rendering the floating cursor.
 
-Typically this would be set to [CupertinoColors.inactiveGray].
+在渲染浮动光标时，用于绘制与文本对齐的背景光标的颜色。
 
-See also:
+通常将其设为 [CupertinoColors.inactiveGray]。
 
-- [FloatingCursorDragState], which explains the floating cursor feature in detail.
+另请参阅：
+
+- [FloatingCursorDragState]，其中详细说明了浮动光标功能。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### contentInsertionConfiguration
+
 {@template flutter.widgets.editableText.contentInsertionConfiguration}
-Configuration of handler for media content inserted via the system input method.
+通过系统输入法插入的媒体内容的处理程序配置。
 
-Defaults to null in which case media content insertion will be disabled, and the system will display a message informing the user that the text field does not support inserting media content.
+默认为 null，此时禁用媒体内容插入功能，系统会显示一条消息，告知用户该文本字段不支持插入媒体内容。
 
-Set [ContentInsertionConfiguration.onContentInserted] to provide a handler. Additionally, set [ContentInsertionConfiguration.allowedMimeTypes] to limit the allowable mime types for inserted content.
+设置 [ContentInsertionConfiguration.onContentInserted] 以提供处理程序。此外，可设置 [ContentInsertionConfiguration.allowedMimeTypes] 来限制所插入内容允许的 MIME 类型。
 
 {@tool dartpad}
 
-This example shows how to access the data for inserted content in your `TextField`.
+此示例展示了如何在 `TextField` 中访问插入内容的数据。
 
 ** See code in examples/api/lib/widgets/editable_text/editable_text.on_content_inserted.0.dart **
 {@end-tool}
 
-If [contentInsertionConfiguration] is not provided, by default an empty list of mime types will be sent to the Flutter Engine. A handler function must be provided in order to customize the allowable mime types for inserted content.
+如果未提供 [contentInsertionConfiguration]，默认情况下会向 Flutter 引擎发送一个空的 MIME 类型列表。必须提供处理程序函数才能自定义所插入内容允许的 MIME 类型。
 
-If rich content is inserted without a handler, the system will display a message informing the user that the current text input does not support inserting rich content.
+如果在没有处理程序的情况下插入了富内容，系统会显示一条消息，告知用户当前的文本输入不支持插入富内容。
 {@endtemplate}
 
 ### contextMenuBuilder
+
 {@template flutter.widgets.EditableText.contextMenuBuilder}
-Builds the text selection toolbar when requested by the user.
+在用户请求时构建文本选择工具栏。
 
-The context menu is built when [EditableTextState.showToolbar] is called, typically by one of the callbacks installed by the widget created by [TextSelectionGestureDetectorBuilder.buildGestureDetector]. The widget returned by [contextMenuBuilder] is passed to a [ContextMenuController].
+上下文菜单会在调用 [EditableTextState.showToolbar] 时构建，该调用通常来自 [TextSelectionGestureDetectorBuilder.buildGestureDetector] 所创建组件安装的回调之一。[contextMenuBuilder] 返回的组件会被传递给 [ContextMenuController]。
 
-If no callback is provided, no context menu will be shown.
+如果未提供回调，则不会显示上下文菜单。
 
-The [EditableTextContextMenuBuilder] signature used by the [contextMenuBuilder] callback has two parameters, the [BuildContext] of the [EditableText] and the [EditableTextState] of the [EditableText].
+[contextMenuBuilder] 回调所使用的 [EditableTextContextMenuBuilder] 签名有两个参数：[EditableText] 的 [BuildContext] 以及 [EditableText] 的 [EditableTextState]。
 
-The [EditableTextState] has two properties that are especially useful when building the widgets for the context menu:
+[EditableTextState] 有两个属性在构建上下文菜单组件时尤其有用：
 
-- [EditableTextState.contextMenuAnchors] specifies the desired anchor position for the context menu.
+- [EditableTextState.contextMenuAnchors] 指定了上下文菜单期望的锚点位置。
 
-- [EditableTextState.contextMenuButtonItems] represents the buttons that should typically be built for this widget (e.g. cut, copy, paste).
+- [EditableTextState.contextMenuButtonItems] 表示通常应为该组件构建的按钮（例如剪切、复制、粘贴）。
 
-The [TextSelectionToolbarLayoutDelegate] class may be particularly useful in honoring the preferred anchor positions.
+[TextSelectionToolbarLayoutDelegate] 类在遵循首选锚点位置方面可能特别有用。
 
-For backwards compatibility, when [EditableText.selectionControls] is set to an object that does not mix in [TextSelectionHandleControls], [contextMenuBuilder] is ignored and the [TextSelectionControls.buildToolbar] method is used instead.
+出于向后兼容的考虑，当 [EditableText.selectionControls] 被设置为一个未混入 [TextSelectionHandleControls] 的对象时，[contextMenuBuilder] 会被忽略，转而使用 [TextSelectionControls.buildToolbar] 方法。
 
 {@tool dartpad}
-This example shows how to customize the menu, in this case by keeping the default buttons for the platform but modifying their appearance.
+此示例展示了如何自定义菜单，在此例中保留了该平台的默认按钮，但修改了它们的外观。
 
 ** See code in examples/api/lib/material/context_menu/editable_text_toolbar_builder.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This example shows how to show a custom button only when an email address is currently selected.
+此示例展示了如何仅在当前选中电子邮件地址时显示一个自定义按钮。
 
 ** See code in examples/api/lib/material/context_menu/editable_text_toolbar_builder.1.dart **
 {@end-tool}
 
-See also:
-- [AdaptiveTextSelectionToolbar], which builds the default text selection toolbar for the current platform, but allows customization of the buttons.
-- [AdaptiveTextSelectionToolbar.getAdaptiveButtons], which builds the button Widgets for the current platform given [ContextMenuButtonItem]s.
-- [BrowserContextMenu], which allows the browser's context menu on web to be disabled and Flutter-rendered context menus to appear.
-{@endtemplate}
+另请参阅：
+
+- [AdaptiveTextSelectionToolbar]，为当前平台构建默认的文本选择工具栏，但允许自定义按钮。
+- [AdaptiveTextSelectionToolbar.getAdaptiveButtons]，根据给定的 [ContextMenuButtonItem] 为当前平台构建按钮组件。
+- [BrowserContextMenu]，允许在 web 上禁用浏览器的上下文菜单，转而显示 Flutter 渲染的上下文菜单。
+  {@endtemplate}
 
 ### controller
-Controls the text being edited.
+
+控制正在编辑的文本。
 
 ### cursorColor
-The color to use when painting the cursor.
+
+绘制光标时使用的颜色。
 
 ### cursorHeight
-{@template flutter.widgets.editableText.cursorHeight}
-How tall the cursor will be.
 
-If this property is null, [RenderEditable.preferredLineHeight] will be used.
+{@template flutter.widgets.editableText.cursorHeight}
+光标的高度。
+
+若此属性为 null，将使用 [RenderEditable.preferredLineHeight]。
 {@endtemplate}
 
 ### cursorOffset
+
 {@macro flutter.rendering.RenderEditable.cursorOffset}
 
 ### cursorOpacityAnimates
-{@template flutter.widgets.editableText.cursorOpacityAnimates}
-Whether the cursor will animate from fully transparent to fully opaque during each cursor blink.
 
-By default, the cursor opacity will animate on iOS platforms and will not animate on Android platforms.
+{@template flutter.widgets.editableText.cursorOpacityAnimates}
+光标在每次闪烁时是否会从完全透明动画过渡到完全不透明。
+
+默认情况下，光标不透明度动画在 iOS 平台上启用，在 Android 平台上不启用。
 {@endtemplate}
 
 ### cursorRadius
-{@template flutter.widgets.editableText.cursorRadius}
-How rounded the corners of the cursor should be.
 
-By default, the cursor has no radius.
+{@template flutter.widgets.editableText.cursorRadius}
+光标的圆角程度。
+
+默认情况下，光标没有圆角。
 {@endtemplate}
 
 ### cursorWidth
+
 {@template flutter.widgets.editableText.cursorWidth}
-How thick the cursor will be.
+光标的粗细。
 
-Defaults to 2.0.
+默认为 2.0。
 
-The cursor will draw under the text. The cursor width will extend to the right of the boundary between characters for left-to-right text and to the left for right-to-left text. This corresponds to extending downstream relative to the selected position. Negative values may be used to reverse this behavior.
+光标会在文本下方绘制。对于从左到右的文本，光标宽度会向字符边界右侧延伸；对于从右到左的文本，则向左侧延伸。这相当于相对于选中位置向下游延伸。可以使用负值来反转该行为。
 {@endtemplate}
 
 ### dragStartBehavior
+
 {@macro flutter.widgets.scrollable.dragStartBehavior}
 
 ### enableIMEPersonalizedLearning
+
 {@macro flutter.services.TextInputConfiguration.enableIMEPersonalizedLearning}
 
 ### enableInlinePrediction
+
 {@macro flutter.services.TextInputConfiguration.enableInlinePrediction}
 
 ### enableInteractiveSelection
+
 {@template flutter.widgets.editableText.enableInteractiveSelection}
-Whether to enable user interface affordances for changing the text selection.
+是否启用用于更改文本选区的用户界面功能。
 
-For example, setting this to true will enable features such as long-pressing the TextField to select text and show the cut/copy/paste menu, and tapping to move the text caret.
+例如，将其设为 true 会启用诸如长按 TextField 以选择文本并显示剪切/复制/粘贴菜单，以及点击移动文本插入符等功能。
 
-When this is false, the text selection cannot be adjusted by the user, the cut/copy/paste menu is hidden, and the shortcuts to cut/copy/paste text do nothing but stop propagation of the key event to other key event handlers in the focus chain.
+当其为 false 时，用户无法调整文本选区，剪切/复制/粘贴菜单被隐藏，剪切/复制/粘贴文本的快捷键除了阻止按键事件向焦点链中其他按键事件处理程序传播外不会做任何事。
 
-Defaults to true.
+默认为 true。
 {@endtemplate}
 
 ### enableSuggestions
+
 {@macro flutter.services.TextInputConfiguration.enableSuggestions}
 
 ### expands
+
 {@template flutter.widgets.editableText.expands}
-Whether this widget's height will be sized to fill its parent.
+该组件的高度是否会调整为填满其父组件。
 
-If set to true and wrapped in a parent widget like [Expanded] or [SizedBox], the input will expand to fill the parent.
+若设为 true 并包裹在 [Expanded] 或 [SizedBox] 等父组件中，输入框会扩展以填满父组件。
 
-[maxLines] and [minLines] must both be null when this is set to true, otherwise an error is thrown.
+设为 true 时，[maxLines] 和 [minLines] 都必须为 null，否则会抛出错误。
 
-Defaults to false.
+默认为 false。
 
-See the examples in [maxLines] for the complete picture of how [maxLines], [minLines], and [expands] interact to produce various behaviors.
+有关 [maxLines]、[minLines] 和 [expands] 如何相互作用产生各种行为的完整说明，参见 [maxLines] 中的示例。
 
-Input that matches the height of its parent:
+高度与父组件一致的输入框：
+
 ```dart
 const Expanded(
   child: TextField(maxLines: null, expands: true),
 )
 ```
+
 {@endtemplate}
 
 ### focusNode
-Controls whether this widget has keyboard focus.
+
+控制该组件是否拥有键盘焦点。
 
 ### forceLine
-Whether the text will take the full width regardless of the text width.
 
-When this is set to false, the width will be based on text width, which will also be affected by [textWidthBasis].
+文本是否会占满整个宽度，而不论文本宽度如何。
 
-Defaults to true.
+设为 false 时，宽度将基于文本宽度，同时也会受 [textWidthBasis] 影响。
 
-See also:
+默认为 true。
 
-- [textWidthBasis], which controls the calculation of text width.
+另请参阅：
+
+- [textWidthBasis]，控制文本宽度的计算方式。
 
 ### groupId
+
 {@template flutter.widgets.editableText.groupId}
-The group identifier for the [TextFieldTapRegion] of this text field.
+该文本字段所属 [TextFieldTapRegion] 的分组标识符。
 
-Text fields with the same group identifier share the same tap region. Defaults to the type of [EditableText].
+具有相同分组标识符的文本字段共享同一个点击区域。默认为 [EditableText] 的类型。
 
-See also:
+另请参阅：
 
-- [TextFieldTapRegion], to give a [groupId] to a widget that is to be included in a [EditableText]'s tap region that has [groupId] set.
-{@endtemplate}
+- [TextFieldTapRegion]，用于为一个应被纳入设置了 [groupId] 的 [EditableText] 点击区域的组件指定 [groupId]。
+  {@endtemplate}
 
 ### hintLocales
+
 {@macro flutter.services.TextInputConfiguration.hintLocales}
 
 ### inputFormatters
+
 {@template flutter.widgets.editableText.inputFormatters}
-Optional input validation and formatting overrides.
+可选的输入验证及格式化重写。
 
-Formatters are run in the provided order when the user changes the text this widget contains. When this parameter changes, the new formatters will not be applied until the next time the user inserts or deletes text. Similar to the [onChanged] callback, formatters don't run when the text is changed programmatically via [controller].
+当用户更改该组件所包含的文本时，会按提供的顺序依次运行这些格式化器。当此参数发生变化时，新的格式化器要到用户下一次插入或删除文本时才会生效。与 [onChanged] 回调类似，通过 [controller] 以编程方式更改文本时，格式化器不会运行。
 
-See also:
+另请参阅：
 
-- [TextEditingController], which implements the [Listenable] interface and notifies its listeners on [TextEditingValue] changes.
-{@endtemplate}
+- [TextEditingController]，实现了 [Listenable] 接口，会在 [TextEditingValue] 发生变化时通知其监听器。
+  {@endtemplate}
 
 ### keyboardAppearance
-The appearance of the keyboard.
 
-This setting is only honored on iOS devices.
+键盘的外观。
 
-Defaults to [Brightness.light].
+此设置仅在 iOS 设备上生效。
+
+默认为 [Brightness.light]。
 
 ### keyboardType
-{@template flutter.widgets.editableText.keyboardType}
-The type of keyboard to use for editing the text.
 
-Defaults to [TextInputType.text] if [maxLines] is one and [TextInputType.multiline] otherwise.
+{@template flutter.widgets.editableText.keyboardType}
+用于编辑文本的键盘类型。
+
+当 [maxLines] 为 1 时默认为 [TextInputType.text]，否则默认为 [TextInputType.multiline]。
 {@endtemplate}
 
 ### locale
-Used to select a font when the same Unicode character can be rendered differently, depending on the locale.
 
-It's rarely necessary to set this property. By default its value is inherited from the enclosing app with `Localizations.localeOf(context)`.
+当同一个 Unicode 字符可能因区域设置不同而呈现不同渲染效果时，用于选择字体。
 
-See [RenderEditable.locale] for more information.
+很少需要设置此属性。默认情况下，它的值继承自 `Localizations.localeOf(context)` 所在的外层应用。
+
+更多信息参见 [RenderEditable.locale]。
 
 ### magnifierConfiguration
-The configuration for the magnifier to use with selections in this text field.
+
+用于该文本字段中选区的放大镜配置。
 
 {@macro flutter.widgets.magnifier.intro}
 
 ### maxLines
+
 {@template flutter.widgets.editableText.maxLines}
-The maximum number of lines to show at one time, wrapping if necessary.
+一次最多显示的行数，超出时会自动换行。
 
-This affects the height of the field itself and does not limit the number of lines that can be entered into the field.
+这会影响字段本身的高度，但不会限制可以输入到字段中的行数。
 
-If this is 1 (the default), the text will not wrap, but will scroll horizontally instead.
+若为 1（默认值），文本不会换行，而是改为水平滚动。
 
-If this is null, there is no limit to the number of lines, and the text container will start with enough vertical space for one line and automatically grow to accommodate additional lines as they are entered, up to the height of its constraints.
+若为 null，则行数没有限制，文本容器一开始会有足够容纳一行的垂直空间，并随着行的输入自动增长，直到达到约束的高度上限。
 
-If this is not null, the value must be greater than zero, and it will lock the input to the given number of lines and take up enough horizontal space to accommodate that number of lines. Setting [minLines] as well allows the input to grow and shrink between the indicated range.
+若不为 null，该值必须大于零，此时输入框将被锁定为给定的行数，并占用足以容纳该行数的水平空间。同时设置 [minLines] 可以让输入框在指定范围内增长和收缩。
 
-The full set of behaviors possible with [minLines] and [maxLines] are as follows. These examples apply equally to [TextField], [TextFormField], [CupertinoTextField], and [EditableText].
+[minLines] 和 [maxLines] 所能产生的全部行为如下。这些示例同样适用于 [TextField]、[TextFormField]、[CupertinoTextField] 和 [EditableText]。
 
-Input that occupies a single line and scrolls horizontally as needed.
+占据单行并根据需要水平滚动的输入框。
+
 ```dart
 const TextField()
 ```
 
-Input whose height grows from one line up to as many lines as needed for the text that was entered. If a height limit is imposed by its parent, it will scroll vertically when its height reaches that limit.
+高度从一行开始，随着输入文本所需增长到任意行数。如果父组件施加了高度限制，达到该限制后会垂直滚动。
+
 ```dart
 const TextField(maxLines: null)
 ```
 
-The input's height is large enough for the given number of lines. If additional lines are entered the input scrolls vertically.
+输入框的高度足以容纳给定的行数。如果输入了更多行，输入框会垂直滚动。
+
 ```dart
 const TextField(maxLines: 2)
 ```
 
-Input whose height grows with content between a min and max. An infinite max is possible with `maxLines: null`.
+高度随内容在最小值和最大值之间增长的输入框。使用 `maxLines: null` 可实现无限的最大值。
+
 ```dart
 const TextField(minLines: 2, maxLines: 4)
 ```
 
-See also:
+另请参阅：
 
-- [minLines], which sets the minimum number of lines visible.
-{@endtemplate}
-- [expands], which determines whether the field should fill the height of its parent.
+- [minLines]，设置可见的最小行数。
+  {@endtemplate}
+- [expands]，决定该字段是否应填满其父组件的高度。
 
 ### minLines
+
 {@template flutter.widgets.editableText.minLines}
-The minimum number of lines to occupy when the content spans fewer lines.
+当内容占据的行数少于此值时，该字段所占据的最小行数。
 
-This affects the height of the field itself and does not limit the number of lines that can be entered into the field.
+这会影响字段本身的高度，但不会限制可以输入到字段中的行数。
 
-If this is null (default), text container starts with enough vertical space for one line and grows to accommodate additional lines as they are entered.
+若为 null（默认值），文本容器一开始会有足够容纳一行的垂直空间，并随着行的输入而增长。
 
-This can be used in combination with [maxLines] for a varying set of behaviors.
+它可以与 [maxLines] 结合使用，以产生多种不同的行为。
 
-If the value is set, it must be greater than zero. If the value is greater than 1, [maxLines] should also be set to either null or greater than this value.
+如果设置了该值，必须大于零。如果该值大于 1，[maxLines] 也应设置为 null 或大于该值。
 
-When [maxLines] is set as well, the height will grow between the indicated range of lines. When [maxLines] is null, it will grow as high as needed, starting from [minLines].
+同时设置 [maxLines] 时，高度会在指定的行数范围内增长。当 [maxLines] 为 null 时，高度会从 [minLines] 开始，按需增长。
 
-A few examples of behaviors possible with [minLines] and [maxLines] are as follows. These apply equally to [TextField], [TextFormField], [CupertinoTextField], and [EditableText].
+[minLines] 和 [maxLines] 所能产生的部分行为示例如下。这些同样适用于 [TextField]、[TextFormField]、[CupertinoTextField] 和 [EditableText]。
 
-Input that always occupies at least 2 lines and has an infinite max. Expands vertically as needed.
+始终占据至少 2 行且最大值无限制的输入框，按需垂直扩展。
+
 ```dart
 TextField(minLines: 2)
 ```
 
-Input whose height starts from 2 lines and grows up to 4 lines at which point the height limit is reached. If additional lines are entered it will scroll vertically.
+高度从 2 行开始，最多增长到 4 行，达到该高度上限。如果输入了更多行，会垂直滚动。
+
 ```dart
 const TextField(minLines:2, maxLines: 4)
 ```
 
-Defaults to null.
+默认为 null。
 
-See also:
+另请参阅：
 
-- [maxLines], which sets the maximum number of lines visible, and has several examples of how minLines and maxLines interact to produce various behaviors.
-{@endtemplate}
-- [expands], which determines whether the field should fill the height of its parent.
+- [maxLines]，设置可见的最大行数，并提供了几个说明 minLines 与 maxLines 如何相互作用产生各种行为的示例。
+  {@endtemplate}
+- [expands]，决定该字段是否应填满其父组件的高度。
 
 ### mouseCursor
-The cursor for a mouse pointer when it enters or is hovering over the widget.
 
-If this property is null, [SystemMouseCursors.text] will be used.
+鼠标指针进入或悬停在该组件上时使用的光标样式。
 
-The [mouseCursor] is the only property of [EditableText] that controls the appearance of the mouse pointer. All other properties related to "cursor" stands for the text cursor, which is usually a blinking vertical line at the editing position.
+若此属性为 null，将使用 [SystemMouseCursors.text]。
+
+[mouseCursor] 是 [EditableText] 中唯一控制鼠标指针外观的属性。所有其他与"cursor"相关的属性指的都是文本光标，通常是编辑位置处的一条闪烁竖线。
 
 ### obscureText
+
 {@template flutter.widgets.editableText.obscureText}
-Whether to hide the text being edited (e.g., for passwords).
+是否隐藏正在编辑的文本（例如用于密码）。
 
-When this is set to true, all the characters in the text field are replaced by [obscuringCharacter], and the text in the field cannot be copied with copy or cut. If [readOnly] is also true, then the text cannot be selected.
+设为 true 时，文本字段中的所有字符都会被替换为 [obscuringCharacter]，且该字段中的文本无法通过复制或剪切来获取。如果 [readOnly] 同时为 true，那么该文本将无法被选中。
 
-Defaults to false.
+默认为 false。
 {@endtemplate}
 
 ### obscuringCharacter
+
 {@template flutter.widgets.editableText.obscuringCharacter}
-Character used for obscuring text if [obscureText] is true.
+当 [obscureText] 为 true 时用于遮蔽文本的字符。
 
-Must be only a single character.
+必须仅为单个字符。
 
-Defaults to the character U+2022 BULLET (•).
+默认为字符 U+2022 BULLET（•）。
 {@endtemplate}
 
 ### onAppPrivateCommand
+
 {@template flutter.widgets.editableText.onAppPrivateCommand}
-This is used to receive a private command from the input method.
+用于从输入法接收私有命令。
 
-Called when the result of [TextInputClient.performPrivateCommand] is received.
+在收到 [TextInputClient.performPrivateCommand] 的结果时调用。
 
-This can be used to provide domain-specific features that are only known between certain input methods and their clients.
+它可用于提供仅特定输入法与其客户端之间已知的、特定于领域的功能。
 
-See also:
-- [performPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputConnection#performPrivateCommand\(java.lang.String,%20android.os.Bundle\)), which is the Android documentation for performPrivateCommand, used to send a command from the input method.
-- [sendAppPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#sendAppPrivateCommand), which is the Android documentation for sendAppPrivateCommand, used to send a command to the input method.
-{@endtemplate}
+另请参阅：
+
+- [performPrivateCommand](<https://developer.android.com/reference/android/view/inputmethod/InputConnection#performPrivateCommand(java.lang.String,%20android.os.Bundle)>)，performPrivateCommand 的 Android 文档，用于从输入法发送命令。
+- [sendAppPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#sendAppPrivateCommand)，sendAppPrivateCommand 的 Android 文档，用于向输入法发送命令。
+  {@endtemplate}
 
 ### onChanged
+
 {@template flutter.widgets.editableText.onChanged}
-Called when the user initiates a change to the TextField's value: when they have inserted or deleted text.
+当用户主动更改 TextField 的值时调用：即用户插入或删除了文本。
 
-This callback doesn't run when the TextField's text is changed programmatically, via the TextField's [controller]. Typically it isn't necessary to be notified of such changes, since they're initiated by the app itself.
+当 TextField 的文本是通过其 [controller] 以编程方式更改时，该回调不会运行。通常不需要针对这类更改收到通知，因为它们是由应用自身发起的。
 
-To be notified of all changes to the TextField's text, cursor, and selection, one can add a listener to its [controller] with [TextEditingController.addListener].
+如果要收到 TextField 文本、光标和选区所有变化的通知，可以通过 [TextEditingController.addListener] 给它的 [controller] 添加一个监听器。
 
-[onChanged] is called before [onSubmitted] when user indicates completion of editing, such as when pressing the "done" button on the keyboard. That default behavior can be overridden. See [onEditingComplete] for details.
+当用户表明编辑已完成时（例如按下键盘上的"done"按钮），[onChanged] 会在 [onSubmitted] 之前被调用。该默认行为可以被重写，详情参见 [onEditingComplete]。
 
 {@tool dartpad}
-This example shows how onChanged could be used to check the TextField's current value each time the user inserts or deletes a character.
+此示例展示了如何使用 onChanged 在用户每次插入或删除字符时检查 TextField 的当前值。
 
 ** See code in examples/api/lib/widgets/editable_text/editable_text.on_changed.0.dart **
 {@end-tool}
 {@endtemplate}
 
-## Handling emojis and other complex characters
-{@template flutter.widgets.EditableText.onChanged}
-It's important to always use [characters](https://pub.dev/packages/characters) when dealing with user input text that may contain complex characters. This will ensure that extended grapheme clusters and surrogate pairs are treated as single characters, as they appear to the user.
+## 处理表情符号及其他复杂字符
 
-For example, when finding the length of some user input, use `string.characters.length`. Do NOT use `string.length` or even `string.runes.length`. For the complex character "👨‍👩‍👦", this appears to the user as a single character, and `string.characters.length` intuitively returns 1. On the other hand, `string.length` returns 8, and `string.runes.length` returns 5!
+{@template flutter.widgets.EditableText.onChanged}
+在处理可能包含复杂字符的用户输入文本时，务必始终使用 [characters](https://pub.dev/packages/characters)。这能确保扩展字位簇（extended grapheme cluster）和代理对（surrogate pair）被当作用户所看到的单个字符处理。
+
+例如，在计算某段用户输入的长度时，应使用 `string.characters.length`，不要使用 `string.length`，甚至不要使用 `string.runes.length`。对于复杂字符 "👨‍👩‍👦"，用户看来这是一个字符，`string.characters.length` 会直观地返回 1；而 `string.length` 会返回 8，`string.runes.length` 会返回 5！
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [inputFormatters], which are called before [onChanged] runs and can validate and change ("format") the input value.
-- [onEditingComplete], [onSubmitted], [onSelectionChanged]: which are more specialized input change notifications.
-- [TextEditingController], which implements the [Listenable] interface and notifies its listeners on [TextEditingValue] changes.
+- [inputFormatters]，在 [onChanged] 运行之前调用，可以校验并更改（"格式化"）输入值。
+- [onEditingComplete]、[onSubmitted]、[onSelectionChanged]：更为专用的输入变化通知。
+- [TextEditingController]，实现了 [Listenable] 接口，会在 [TextEditingValue] 发生变化时通知其监听器。
 
 ### onEditingComplete
+
 {@template flutter.widgets.editableText.onEditingComplete}
-Called when the user submits editable content (e.g., user presses the "done" button on the keyboard).
+当用户提交可编辑内容时调用（例如用户按下键盘上的"done"按钮）。
 
-The default implementation of [onEditingComplete] executes 2 different behaviors based on the situation:
+[onEditingComplete] 的默认实现会根据情况执行两种不同的行为：
 
-- When a completion action is pressed, such as "done", "go", "send", or "search", the user's content is submitted to the [controller] and then focus is given up.
+- 当按下的是完成类操作，如"done"、"go"、"send" 或 "search" 时，用户的内容会提交给 [controller]，随后放弃焦点。
 
-- When a non-completion action is pressed, such as "next" or "previous", the user's content is submitted to the [controller], but focus is not given up because developers may want to immediately move focus to another input widget within [onSubmitted].
+- 当按下的是非完成类操作，如"next" 或 "previous" 时，用户的内容会提交给 [controller]，但不会放弃焦点，因为开发者可能希望在 [onSubmitted] 中立即将焦点转移到另一个输入组件。
 
-Providing [onEditingComplete] prevents the aforementioned default behavior.
+提供 [onEditingComplete] 会阻止上述默认行为。
 {@endtemplate}
 
 ### onSelectionChanged
+
 {@template flutter.widgets.editableText.onSelectionChanged}
-Called when the user changes the selection of text (including the cursor location).
+当用户更改文本选区（包括光标位置）时调用。
 {@endtemplate}
 
 ### onSelectionHandleTapped
+
 {@macro flutter.widgets.SelectionOverlay.onSelectionHandleTapped}
 
 ### onSubmitted
+
 {@template flutter.widgets.editableText.onSubmitted}
-Called when the user indicates that they are done editing the text in the field.
+当用户表明已完成对该字段中文本的编辑时调用。
 
-By default, [onSubmitted] is called after [onChanged] when the user has finalized editing; or, if the default behavior has been overridden, after [onEditingComplete]. See [onEditingComplete] for details.
+默认情况下，当用户完成编辑后，[onSubmitted] 会在 [onChanged] 之后被调用；如果默认行为已被重写，则在 [onEditingComplete] 之后调用。详情参见 [onEditingComplete]。
 
-## Testing
-The following is the recommended way to trigger [onSubmitted] in a test:
+## 测试
+
+以下是在测试中触发 [onSubmitted] 的推荐方式：
 
 ```dart
 await tester.testTextInput.receiveAction(TextInputAction.done);
 ```
 
-Sending a `LogicalKeyboardKey.enter` via `tester.sendKeyEvent` will not trigger [onSubmitted]. This is because on a real device, the engine translates the enter key to a done action, but `tester.sendKeyEvent` sends the key to the framework only.
+通过 `tester.sendKeyEvent` 发送 `LogicalKeyboardKey.enter` 不会触发 [onSubmitted]。这是因为在真实设备上，引擎会将回车键转换为完成操作，而 `tester.sendKeyEvent` 只会将按键发送给框架。
 {@endtemplate}
 
 ### onTapOutside
+
 {@template flutter.widgets.editableText.onTapOutside}
-Called for each tap down that occurs outside of the [TextFieldTapRegion] group when the text field is focused.
+当文本字段拥有焦点时，每次在 [TextFieldTapRegion] 分组之外发生按下事件时调用。
 
-If this is null, [EditableTextTapOutsideIntent] will be invoked. In the default implementation, [FocusNode.unfocus] will be called on the [focusNode] for this text field when a [PointerDownEvent] is received on another part of the UI. However, it will not unfocus as a result of mobile application touch events (which does not include mouse clicks), to conform with the platform conventions. To change this behavior, a callback may be set here or [EditableTextTapOutsideIntent] may be overridden.
+若此值为 null，将调用 [EditableTextTapOutsideIntent]。在默认实现中，当在 UI 的其他部分收到 [PointerDownEvent] 时，会对该文本字段的 [focusNode] 调用 [FocusNode.unfocus]。但为了遵循平台惯例，移动应用的触摸事件（不包括鼠标点击）不会导致失焦。要更改此行为，可以在此处设置回调，或重写 [EditableTextTapOutsideIntent]。
 
-When adding additional controls to a text field (for example, a spinner, a button that copies the selected text, or modifies formatting), it is helpful if tapping on that control doesn't unfocus the text field. In order for an external widget to be considered as part of the text field for the purposes of tapping "outside" of the field, wrap the control in a [TextFieldTapRegion].
+在向文本字段添加额外控件时（例如一个数值步进器、一个复制所选文本的按钮，或修改格式的按钮），如果点击这些控件不会使文本字段失焦会很有帮助。为了让外部组件在判断是否点击到字段"外部"时被视为该字段的一部分，可将该控件包裹在 [TextFieldTapRegion] 中。
 
-The [PointerDownEvent] passed to the function is the event that caused the notification. It is possible that the event may occur outside of the immediate bounding box defined by the text field, although it will be within the bounding box of a [TextFieldTapRegion] member.
+传递给该函数的 [PointerDownEvent] 是触发该通知的事件。该事件可能发生在文本字段直接定义的边界框之外，但仍会位于某个 [TextFieldTapRegion] 成员的边界框之内。
 {@endtemplate}
 
 {@tool dartpad}
-This example shows how to use a `TextFieldTapRegion` to wrap a set of "spinner" buttons that increment and decrement a value in the [TextField] without causing the text field to lose keyboard focus.
+此示例展示了如何使用 `TextFieldTapRegion` 包裹一组"步进器"按钮，用于在 [TextField] 中递增和递减一个值，同时不会导致文本字段失去键盘焦点。
 
-This example includes a generic `SpinnerField<T>` class that you can copy into your own project and customize.
+此示例包含一个通用的 `SpinnerField<T>` 类，你可以将其复制到自己的项目中并进行自定义。
 
 ** See code in examples/api/lib/widgets/tap_region/text_field_tap_region.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [TapRegion] for how the region group is determined.
-- [onTapUpOutside] which is called for each tap up.
-- [EditableTextTapOutsideIntent] for the intent that is invoked if this is null.
+- [TapRegion]，了解区域分组是如何确定的。
+- [onTapUpOutside]，在每次抬起事件时调用。
+- [EditableTextTapOutsideIntent]，此值为 null 时所调用的 intent。
 
 ### onTapUpOutside
+
 {@template flutter.widgets.editableText.onTapUpOutside}
-Called for each tap up that occurs outside of the [TextFieldTapRegion] group when the text field is focused.
+当文本字段拥有焦点时，每次在 [TextFieldTapRegion] 分组之外发生抬起事件时调用。
 
-If this is null, [EditableTextTapUpOutsideIntent] will be invoked. In the default implementation, this is a no-op. To change this behavior, set a callback here or override [EditableTextTapUpOutsideIntent].
+若此值为 null，将调用 [EditableTextTapUpOutsideIntent]。在默认实现中，这是一个空操作。要更改此行为，可以在此处设置回调，或重写 [EditableTextTapUpOutsideIntent]。
 
-The [PointerUpEvent] passed to the function is the event that caused the notification. It is possible that the event may occur outside of the immediate bounding box defined by the text field, although it will be within the bounding box of a [TextFieldTapRegion] member.
+传递给该函数的 [PointerUpEvent] 是触发该通知的事件。该事件可能发生在文本字段直接定义的边界框之外，但仍会位于某个 [TextFieldTapRegion] 成员的边界框之内。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [TapRegion] for how the region group is determined.
-- [onTapOutside], which is called for each tap down.
-- [EditableTextTapOutsideIntent], the intent that is invoked if this is null.
+- [TapRegion]，了解区域分组是如何确定的。
+- [onTapOutside]，在每次按下事件时调用。
+- [EditableTextTapOutsideIntent]，此值为 null 时所调用的 intent。
 
 ### paintCursorAboveText
+
 {@macro flutter.rendering.RenderEditable.paintCursorAboveText}
 
 ### readOnly
+
 {@template flutter.widgets.editableText.readOnly}
-Whether the text can be changed.
+文本是否可以被更改。
 
-When this is set to true, the text cannot be modified by any shortcut or keyboard operation. The text is still selectable.
+设为 true 时，任何快捷键或键盘操作都无法修改该文本。该文本仍然可以被选中。
 
-Defaults to false.
+默认为 false。
 {@endtemplate}
 
 ### rendererIgnoresPointer
-Whether the caller will provide gesture handling (true), or if the [EditableText] is expected to handle basic gestures (false).
 
-When this is false, the [EditableText] (or more specifically, the [RenderEditable]) enables some rudimentary gestures (tap to position the cursor, long-press to select all, and some scrolling behavior).
+是调用方负责提供手势处理（true），还是期望由 [EditableText] 自己处理基本手势（false）。
 
-These behaviors are sufficient for debugging purposes but are inadequate for user-facing applications. To enable platform-specific behaviors, use a [TextSelectionGestureDetectorBuilder] to wrap the [EditableText], and set [rendererIgnoresPointer] to true.
+当此值为 false 时，[EditableText]（更具体地说是 [RenderEditable]）会启用一些基本手势（点击定位光标、长按全选，以及一些滚动行为）。
 
-When [rendererIgnoresPointer] is true, the [RenderEditable] created by this widget will not handle pointer events.
+这些行为在调试时已经足够，但对于面向用户的应用来说是不够的。要启用特定于平台的行为，可使用 [TextSelectionGestureDetectorBuilder] 包裹 [EditableText]，并将 [rendererIgnoresPointer] 设为 true。
 
-This property is false by default.
+当 [rendererIgnoresPointer] 为 true 时，该组件所创建的 [RenderEditable] 将不处理指针事件。
 
-See also:
+此属性默认为 false。
 
-- [RenderEditable.ignorePointer], which implements this feature.
-- [TextSelectionGestureDetectorBuilder], which implements platform-specific gestures and behaviors.
+另请参阅：
+
+- [RenderEditable.ignorePointer]，实现了此功能。
+- [TextSelectionGestureDetectorBuilder]，实现了特定于平台的手势和行为。
 
 ### restorationId
-Restoration ID to save and restore the scroll offset of the [EditableText].
 
-If a restoration id is provided, the [EditableText] will persist its current scroll offset and restore it during state restoration.
+用于保存和恢复 [EditableText] 滚动偏移量的 restoration ID。
 
-The scroll offset is persisted in a [RestorationBucket] claimed from the surrounding [RestorationScope] using the provided restoration ID.
+如果提供了 restoration id，[EditableText] 会持久化其当前的滚动偏移量，并在状态恢复期间将其还原。
 
-Persisting and restoring the content of the [EditableText] is the responsibility of the owner of the [controller], who may use a [RestorableTextEditingController] for that purpose.
+滚动偏移量保存在从周围 [RestorationScope] 中、使用给定 restoration ID 申领的 [RestorationBucket] 中。
 
-See also:
+持久化和恢复 [EditableText] 内容的责任在于 [controller] 的所有者，其可为此目的使用 [RestorableTextEditingController]。
 
-- [RestorationManager], which explains how state restoration works in Flutter.
+另请参阅：
+
+- [RestorationManager]，其中说明了 Flutter 中状态恢复的工作原理。
 
 ### scribbleEnabled
+
 {@template flutter.widgets.editableText.scribbleEnabled}
-Whether iOS 14 Scribble features are enabled for this widget.
+是否为该组件启用 iOS 14 的涂鸦（Scribble）功能。
 
-Only available on iPads.
+仅在 iPad 上可用。
 
-Defaults to true.
+默认为 true。
 {@endtemplate}
 
 ### scrollBehavior
+
 {@template flutter.widgets.editableText.scrollBehavior}
-A [ScrollBehavior] that will be applied to this widget individually.
+单独应用于该组件的 [ScrollBehavior]。
 
-Defaults to null, wherein the inherited [ScrollBehavior] is copied and modified to alter the viewport decoration, like [Scrollbar]s.
+默认为 null，此时会复制并修改继承来的 [ScrollBehavior]，以改变视口装饰（如 [Scrollbar]）。
 
-[ScrollBehavior]s also provide [ScrollPhysics]. If an explicit [ScrollPhysics] is provided in [scrollPhysics], it will take precedence, followed by [scrollBehavior], and then the inherited ancestor [ScrollBehavior].
+[ScrollBehavior] 同时也提供 [ScrollPhysics]。如果在 [scrollPhysics] 中显式提供了 [ScrollPhysics]，会优先于该值，其次是 [scrollBehavior]，再次是继承而来的祖先 [ScrollBehavior]。
 {@endtemplate}
 
-The [ScrollBehavior] of the inherited [ScrollConfiguration] will be modified by default to only apply a [Scrollbar] if [maxLines] is greater than 1.
+继承的 [ScrollConfiguration] 中的 [ScrollBehavior] 默认会被修改为仅在 [maxLines] 大于 1 时才应用 [Scrollbar]。
 
 ### scrollController
+
 {@template flutter.widgets.editableText.scrollController}
-The [ScrollController] to use when vertically scrolling the input.
+垂直滚动输入框时使用的 [ScrollController]。
 
-If null, it will instantiate a new ScrollController.
+若为 null，将实例化一个新的 ScrollController。
 
-See [Scrollable.controller].
+参见 [Scrollable.controller]。
 {@endtemplate}
 
 ### scrollPadding
+
 {@template flutter.widgets.editableText.scrollPadding}
-Configures the padding for the edges surrounding a [Scrollable] when the text field scrolls into view.
+配置当文本字段滚动进入视野时，[Scrollable] 周围边缘的内边距。
 
-When this widget receives focus and is not completely visible (for example scrolled partially off the screen or overlapped by the keyboard), then it will attempt to make itself visible by scrolling a surrounding [Scrollable], if one is present. This value controls how far from the edges of a [Scrollable] the TextField will be positioned after the scroll.
+当该组件获得焦点且未完全可见（例如部分滚动出屏幕，或被键盘遮挡）时，如果存在周围的 [Scrollable]，它会尝试通过滚动该 [Scrollable] 让自己变得可见。此值控制滚动后 TextField 距离 [Scrollable] 边缘有多远。
 
-Defaults to EdgeInsets.all(20.0).
+默认为 EdgeInsets.all(20.0)。
 {@endtemplate}
 
 ### scrollPhysics
+
 {@template flutter.widgets.editableText.scrollPhysics}
-The [ScrollPhysics] to use when vertically scrolling the input.
+垂直滚动输入框时使用的 [ScrollPhysics]。
 
-If not specified, it will behave according to the current platform.
+如果未指定，将按照当前平台的行为运作。
 
-See [Scrollable.physics].
+参见 [Scrollable.physics]。
 {@endtemplate}
 
-If an explicit [ScrollBehavior] is provided to [scrollBehavior], the [ScrollPhysics] provided by that behavior will take precedence after [scrollPhysics].
+如果向 [scrollBehavior] 提供了显式的 [ScrollBehavior]，该行为提供的 [ScrollPhysics] 将优先于 [scrollPhysics]。
 
 ### selectAllOnFocus
+
 {@template flutter.widgets.editableText.selectAllOnFocus}
-Whether this field should select all text when gaining focus.
+该字段在获得焦点时是否应选中全部文本。
 
-When false, focusing this text field will leave its existing text selection unchanged.
+若为 false，聚焦该文本字段时其现有的文本选区不会改变。
 
-Defaults to true on web and desktop platforms, and false on mobile platforms.
+在 web 和桌面平台上默认为 true，在移动平台上默认为 false。
 {@endtemplate}
 
 ### selectionColor
-The color to use when painting the selection.
 
-If this property is null, this widget gets the selection color from the [DefaultSelectionStyle].
+绘制选区时使用的颜色。
 
-For [CupertinoTextField]s, the value is set to the ambient [CupertinoThemeData.primaryColor] with 20% opacity. For [TextField]s, the value is set to the ambient [TextSelectionThemeData.selectionColor].
+如果此属性为 null，该组件会从 [DefaultSelectionStyle] 获取选区颜色。
+
+对于 [CupertinoTextField]，该值设为环境 [CupertinoThemeData.primaryColor] 的 20% 不透明度。对于 [TextField]，该值设为环境 [TextSelectionThemeData.selectionColor]。
 
 ### selectionControls
-{@template flutter.widgets.editableText.selectionControls}
-Optional delegate for building the text selection handles.
 
-Historically, this field also controlled the toolbar. This is now handled by [contextMenuBuilder] instead. However, for backwards compatibility, when [selectionControls] is set to an object that does not mix in [TextSelectionHandleControls], [contextMenuBuilder] is ignored and the [TextSelectionControls.buildToolbar] method is used instead.
+{@template flutter.widgets.editableText.selectionControls}
+用于构建文本选择手柄的可选委托。
+
+历史上，该字段也控制工具栏，现在改由 [contextMenuBuilder] 处理。但出于向后兼容的考虑，当 [selectionControls] 被设置为一个未混入 [TextSelectionHandleControls] 的对象时，[contextMenuBuilder] 会被忽略，转而使用 [TextSelectionControls.buildToolbar] 方法。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [CupertinoTextField], which wraps an [EditableText] and which shows the selection toolbar upon user events that are appropriate on the iOS platform.
-- [TextField], a Material Design themed wrapper of [EditableText], which shows the selection toolbar upon appropriate user events based on the user's platform set in [ThemeData.platform].
+- [CupertinoTextField]，包裹了一个 [EditableText]，并会在符合 iOS 平台习惯的用户事件发生时显示选择工具栏。
+- [TextField]，一个采用 Material Design 风格的 [EditableText] 包装，会根据 [ThemeData.platform] 中设置的用户平台，在适当的用户事件发生时显示选择工具栏。
 
 ### selectionEnabled
-no setter
-{@template flutter.widgets.editableText.selectionEnabled}
-Same as [enableInteractiveSelection].
 
-This getter exists primarily for consistency with [RenderEditable.selectionEnabled].
+无 setter
+{@template flutter.widgets.editableText.selectionEnabled}
+与 [enableInteractiveSelection] 相同。
+
+该 getter 的存在主要是为了与 [RenderEditable.selectionEnabled] 保持一致。
 {@endtemplate}
 
 ### selectionHeightStyle
-Controls how tall the selection highlight boxes are computed to be.
 
-See [ui.BoxHeightStyle] for details on available styles.
+控制选区高亮框的计算高度。
+
+有关可用样式的详细信息，参见 [ui.BoxHeightStyle]。
 
 ### selectionWidthStyle
-Controls how wide the selection highlight boxes are computed to be.
 
-See [ui.BoxWidthStyle] for details on available styles.
+控制选区高亮框的计算宽度。
+
+有关可用样式的详细信息，参见 [ui.BoxWidthStyle]。
 
 ### showCursor
-{@template flutter.widgets.editableText.showCursor}
-Whether to show cursor.
 
-The cursor refers to the blinking caret when the [EditableText] is focused.
+{@template flutter.widgets.editableText.showCursor}
+是否显示光标。
+
+此处的光标指的是 [EditableText] 获得焦点时闪烁的插入符。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [showSelectionHandles], which controls the visibility of the selection handles.
+- [showSelectionHandles]，控制选择手柄的可见性。
 
 ### showSelectionHandles
-Whether to show selection handles.
 
-When a selection is active, there will be two handles at each side of boundary, or one handle if the selection is collapsed. The handles can be dragged to adjust the selection.
+是否显示选择手柄。
 
-See also:
+当存在活动选区时，边界两侧各有一个手柄；如果选区已收缩，则只有一个手柄。可以拖动这些手柄来调整选区。
 
-- [showCursor], which controls the visibility of the cursor.
+另请参阅：
+
+- [showCursor]，控制光标的可见性。
 
 ### smartDashesType
+
 {@macro flutter.services.TextInputConfiguration.smartDashesType}
 
 ### smartQuotesType
+
 {@macro flutter.services.TextInputConfiguration.smartQuotesType}
 
 ### spellCheckConfiguration
+
 {@template flutter.widgets.EditableText.spellCheckConfiguration}
-Configuration that details how spell check should be performed.
+详细说明拼写检查应如何执行的配置。
 
-Specifies the [SpellCheckService] used to spell check text input and the [TextStyle] used to style text with misspelled words.
+指定用于对文本输入进行拼写检查的 [SpellCheckService]，以及用于为拼写错误的单词添加样式的 [TextStyle]。
 
-Spell check is disabled for password input, including when [obscureText] is true, [keyboardType] is [TextInputType.visiblePassword], or [autofillHints] contains [AutofillHints.password] or [AutofillHints.newPassword].
+对于密码输入，拼写检查会被禁用，包括 [obscureText] 为 true、[keyboardType] 为 [TextInputType.visiblePassword]，或 [autofillHints] 包含 [AutofillHints.password] 或 [AutofillHints.newPassword] 的情况。
 
-If the [SpellCheckService] is left null, spell check is disabled by default unless the [DefaultSpellCheckService] is supported, in which case it is used. It is currently supported only on Android and iOS.
+若 [SpellCheckService] 保留为 null，默认情况下拼写检查会被禁用，除非支持 [DefaultSpellCheckService]，此时会使用该服务。目前仅在 Android 和 iOS 上受支持。
 
-If this configuration is left null, then spell check is disabled by default.
+若该配置保留为 null，则拼写检查默认被禁用。
 {@endtemplate}
 
 ### strutStyle
-no setter
+
+无 setter
 {@template flutter.widgets.editableText.strutStyle}
-The strut style used for the vertical layout.
+用于垂直布局的支柱样式（strut style）。
 
-[StrutStyle] is used to establish a predictable vertical layout. Since fonts may vary depending on user input and due to font fallback, [StrutStyle.forceStrutHeight] is enabled by default to lock all lines to the height of the base [TextStyle], provided by [style]. This ensures the typed text fits within the allotted space.
+[StrutStyle] 用于建立可预测的垂直布局。由于字体可能因用户输入和字体回退而有所不同，默认启用 [StrutStyle.forceStrutHeight]，将所有行锁定为由 [style] 提供的基础 [TextStyle] 的高度，以确保所输入的文本能够容纳在分配的空间内。
 
-If null, the strut used will inherit values from the [style] and will have [StrutStyle.forceStrutHeight] set to true. When no [style] is passed, the theme's [TextStyle] will be used to generate [strutStyle] instead.
+若为 null，所使用的支柱将继承 [style] 中的值，并将 [StrutStyle.forceStrutHeight] 设为 true。如果未传入 [style]，则会改用主题的 [TextStyle] 来生成 [strutStyle]。
 
-To disable strut-based vertical alignment and allow dynamic vertical layout based on the glyphs typed, use [StrutStyle.disabled].
+要禁用基于支柱的垂直对齐，改为根据所输入的字形进行动态垂直布局，请使用 [StrutStyle.disabled]。
 
-Flutter's strut is based on [typesetting strut](https://en.wikipedia.org/wiki/Strut_(typesetting)) and CSS's [line-height](https://www.w3.org/TR/CSS2/visudet.html#line-height).
+Flutter 的支柱基于[排版支柱](<https://en.wikipedia.org/wiki/Strut_(typesetting)>)概念以及 CSS 的 [line-height](https://www.w3.org/TR/CSS2/visudet.html#line-height)。
 {@endtemplate}
 
-Within editable text and text fields, [StrutStyle] will not use its standalone default values, and will instead inherit omitted/null properties from the [TextStyle] instead. See [StrutStyle.inheritFromTextStyle].
+在可编辑文本和文本字段内，[StrutStyle] 不会使用其独立的默认值，而是会从 [TextStyle] 中继承被省略/为 null 的属性。参见 [StrutStyle.inheritFromTextStyle]。
 
-The user or platform may override this [strutStyle]'s [StrutStyle.height] via a [MediaQuery] ancestor's [MediaQueryData.lineHeightScaleFactorOverride].
+用户或平台可以通过 [MediaQuery] 祖先的 [MediaQueryData.lineHeightScaleFactorOverride] 覆盖该 [strutStyle] 的 [StrutStyle.height]。
 
 ### style
-The text style to use for the editable text.
 
-The user or platform may override this [style]'s [TextStyle.fontWeight], [TextStyle.height], [TextStyle.letterSpacing], and [TextStyle.wordSpacing] via a [MediaQuery] ancestor's [MediaQueryData.boldText], [MediaQueryData.lineHeightScaleFactorOverride], [MediaQueryData.letterSpacingOverride], and [MediaQueryData.wordSpacingOverride] regardless of its [TextStyle.inherit] value.
+用于可编辑文本的文本样式。
+
+无论其 [TextStyle.inherit] 值如何，用户或平台都可以通过 [MediaQuery] 祖先的 [MediaQueryData.boldText]、[MediaQueryData.lineHeightScaleFactorOverride]、[MediaQueryData.letterSpacingOverride] 和 [MediaQueryData.wordSpacingOverride] 覆盖该 [style] 的 [TextStyle.fontWeight]、[TextStyle.height]、[TextStyle.letterSpacing] 和 [TextStyle.wordSpacing]。
 
 ### stylusHandwritingEnabled
+
 {@template flutter.widgets.editableText.stylusHandwritingEnabled}
-Whether this input supports stylus handwriting, where the user can write directly on top of a field.
+该输入是否支持手写笔手写，即用户可以直接在字段上方书写。
 
-Currently only the following devices are supported:
+目前仅支持以下设备：
 
-- iPads running iOS 14 and above using an Apple Pencil.
-- Android devices running API 34 and above and using an active stylus.
-{@endtemplate}
+- 使用 Apple Pencil、运行 iOS 14 及以上版本的 iPad。
+- 使用主动式手写笔、运行 API 34 及以上版本的 Android 设备。
+  {@endtemplate}
 
-On Android, Scribe gestures are detected outside of [EditableText], typically by [TextSelectionGestureDetectorBuilder]. This is handled automatically in [TextField].
+在 Android 上，Scribe 手势是在 [EditableText] 之外检测的，通常由 [TextSelectionGestureDetectorBuilder] 处理。在 [TextField] 中这是自动处理的。
 
-See also:
+另请参阅：
 
-- [ScribbleClient], which can be mixed into an arbitrary widget to provide iOS Scribble functionality.
-- [Scribe], which can be used to interact with Android Scribe directly.
+- [ScribbleClient]，可以混入任意组件以提供 iOS Scribble 功能。
+- [Scribe]，可用于直接与 Android Scribe 交互。
 
 ### textAlign
-{@template flutter.widgets.editableText.textAlign}
-How the text should be aligned horizontally.
 
-Defaults to [TextAlign.start].
+{@template flutter.widgets.editableText.textAlign}
+文本应如何水平对齐。
+
+默认为 [TextAlign.start]。
 {@endtemplate}
 
 ### textCapitalization
+
 {@template flutter.widgets.editableText.textCapitalization}
-Configures how the platform keyboard will select an uppercase or lowercase keyboard.
+配置平台键盘如何选择大写或小写键盘。
 
-Only supports text keyboards, other keyboard types will ignore this configuration. Capitalization is locale-aware.
+仅支持文本键盘，其他键盘类型会忽略此配置。大小写转换会感知区域设置。
 
-Defaults to [TextCapitalization.none].
+默认为 [TextCapitalization.none]。
 
-See also:
+另请参阅：
 
-- [TextCapitalization], for a description of each capitalization behavior.
+- [TextCapitalization]，说明了每种大小写转换行为。
 
 {@endtemplate}
 
 ### textDirection
+
 {@template flutter.widgets.editableText.textDirection}
-The directionality of the text.
+文本的方向性。
 
-This decides how [textAlign] values like [TextAlign.start] and [TextAlign.end] are interpreted.
+这决定了 [textAlign] 中诸如 [TextAlign.start] 和 [TextAlign.end] 之类的值该如何解读。
 
-This is also used to disambiguate how to render bidirectional text. For example, if the text is an English phrase followed by a Hebrew phrase, in a [TextDirection.ltr] context the English phrase will be on the left and the Hebrew phrase to its right, while in a [TextDirection.rtl] context, the English phrase will be on the right and the Hebrew phrase on its left.
+它同时也用于消除双向文本渲染方式的歧义。例如，如果文本是一段英文短语后跟一段希伯来语短语，在 [TextDirection.ltr] 环境下英文短语会在左边，希伯来语短语在其右边；而在 [TextDirection.rtl] 环境下，英文短语会在右边，希伯来语短语在其左边。
 
-Defaults to the ambient [Directionality], if any.
+默认为环境中的 [Directionality]（如果存在）。
 {@endtemplate}
 
 ### textHeightBehavior
+
 {@macro dart.ui.textHeightBehavior}
 
 ### textInputAction
-The type of action button to use with the soft keyboard.
+
+配合软键盘使用的操作按钮类型。
 
 ### textScaleFactor
+
 {@template flutter.widgets.editableText.textScaleFactor}
-Deprecated. Will be removed in a future version of Flutter. Use [textScaler] instead.
+已弃用。将在未来版本的 Flutter 中移除。请改用 [textScaler]。
 
-The number of font pixels for each logical pixel.
+每个逻辑像素对应的字体像素数。
 
-For example, if the text scale factor is 1.5, text will be 50% larger than the specified font size.
+例如，如果文本缩放系数为 1.5，文本会比指定的字体大小大 50%。
 
-Defaults to the [MediaQueryData.textScaleFactor] obtained from the ambient [MediaQuery], or 1.0 if there is no [MediaQuery] in scope.
+默认为从环境 [MediaQuery] 获取的 [MediaQueryData.textScaleFactor]；若范围内不存在 [MediaQuery]，则默认为 1.0。
 {@endtemplate}
 
 ### textScaler
+
 {@macro flutter.painting.textPainter.textScaler}
 
 ### textWidthBasis
+
 {@macro flutter.painting.textPainter.textWidthBasis}
 
 ### toolbarOptions
-Configuration of toolbar options.
 
-By default, all options are enabled. If [readOnly] is true, paste and cut will be disabled regardless. If [obscureText] is true, cut and copy will be disabled regardless. If [readOnly] and [obscureText] are both true, select all will also be disabled.
+工具栏选项的配置。
+
+默认情况下所有选项均已启用。如果 [readOnly] 为 true，粘贴和剪切将始终被禁用。如果 [obscureText] 为 true，剪切和复制将始终被禁用。如果 [readOnly] 和 [obscureText] 同时为 true，全选也会被禁用。
 
 ### undoController
-Controls the undo state of the current editable text.
 
-If null, this widget will create its own [UndoHistoryController].
+控制当前可编辑文本的撤销状态。
 
+若为 null，该组件会创建自己的 [UndoHistoryController]。
+</content>

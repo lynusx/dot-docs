@@ -3,11 +3,11 @@ title: RootWidget
 slug: RootWidget-class
 ---
 
-A widget for the root of the widget tree.
+用于组件树根节点的组件。
 
-Exposes an [attach] method to attach the widget tree to a [BuildOwner]. That method also bootstraps the element tree.
+它暴露了一个 [attach] 方法，用于将组件树附加到 [BuildOwner] 上；该方法同时也会启动元素树。
 
-Used by [WidgetsBinding.attachRootWidget] (which is indirectly called by [runApp]) to bootstrap applications.
+由 [WidgetsBinding.attachRootWidget]（间接由 [runApp] 调用）用来启动应用。
 
 ## 构造函数
 
@@ -17,17 +17,19 @@ Used by [WidgetsBinding.attachRootWidget] (which is indirectly called by [runApp
 const RootWidget({Key? key, Widget? child, String? debugShortDescription})
 ```
 
-Creates a [RootWidget].
+创建一个 [RootWidget]。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于该组件下方的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### debugShortDescription
-A short description of this widget used by debugging aids.
+
+供调试工具使用的、对该组件的简短描述。
 
 ## 实例方法
 
@@ -37,9 +39,8 @@ A short description of this widget used by debugging aids.
 RootElement attach(BuildOwner owner, [RootElement? element])
 ```
 
-Inflate this widget and attaches it to the provided [BuildOwner].
+膨胀（inflate）该组件并将其附加到给定的 [BuildOwner] 上。
 
-If `element` is null, this function will create a new element. Otherwise, the given element will have an update scheduled to switch to this widget.
+若 `element` 为 null，该函数会创建一个新的元素；否则，会为给定的元素安排一次更新，使其切换为该组件。
 
-Used by [WidgetsBinding.attachToBuildOwner] (which is indirectly called by [runApp]) to bootstrap applications.
-
+由 [WidgetsBinding.attachToBuildOwner]（间接由 [runApp] 调用）用来启动应用。

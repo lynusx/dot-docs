@@ -3,14 +3,14 @@ title: ExcludeFocus
 slug: ExcludeFocus-class
 ---
 
-A widget that controls whether or not the descendants of this widget are focusable.
+一个控制其后代是否可获得焦点的组件。
 
-Does not affect the value of [Focus.canRequestFocus] on the descendants.
+不影响后代上 [Focus.canRequestFocus] 的值。
 
-See also:
+另请参阅：
 
-- [Focus], a widget for adding and managing a [FocusNode] in the widget tree.
-- [FocusTraversalGroup], a widget that groups widgets for focus traversal, and can also be used in the same way as this widget by setting its `descendantsAreFocusable` attribute.
+- [Focus]，一个用于在组件树中添加和管理 [FocusNode] 的组件。
+- [FocusTraversalGroup]，一个将组件分组以进行焦点遍历的组件,也可以通过设置其 `descendantsAreFocusable` 属性以与本组件相同的方式使用。
 
 ## 构造函数
 
@@ -20,26 +20,27 @@ See also:
 const ExcludeFocus({Key? key, bool excluding = true, required Widget child})
 ```
 
-Const constructor for [ExcludeFocus] widget.
+[ExcludeFocus] 组件的常量构造函数。
 
 ## 实例属性
 
 ### child
-The child widget of this [ExcludeFocus].
+
+此 [ExcludeFocus] 的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### excluding
-If true, will make this widget's descendants unfocusable.
 
-Defaults to true.
+如果为 true,将使此组件的后代不可获得焦点。
 
-If any descendants are focused when this is set to true, they will be unfocused. When [excluding] is set to false again, they will not be refocused, although they will be able to accept focus again.
+默认为 true。
 
-Does not affect the value of [FocusNode.canRequestFocus] on the descendants.
+如果在设置为 true 时有后代正处于焦点状态,它们将失去焦点。当 [excluding] 再次设为 false 时,它们不会被重新赋予焦点,不过它们将能够再次接受焦点。
 
-See also:
+不影响后代上 [FocusNode.canRequestFocus] 的值。
 
-- [Focus.descendantsAreFocusable], the attribute of a [Focus] widget that controls this same property for focus widgets.
-- [FocusTraversalGroup], a widget used to group together and configure the focus traversal policy for a widget subtree that has a `descendantsAreFocusable` parameter to conditionally block focus for a subtree.
+另请参阅：
 
+- [Focus.descendantsAreFocusable],[Focus] 组件上控制焦点组件同一属性的属性。
+- [FocusTraversalGroup],一个用于将组件分组并为具有 `descendantsAreFocusable` 参数的组件子树配置焦点遍历策略的组件,以便有条件地阻止子树获得焦点。

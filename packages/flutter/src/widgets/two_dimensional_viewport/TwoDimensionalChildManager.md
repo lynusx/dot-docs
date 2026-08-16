@@ -3,7 +3,6 @@ title: TwoDimensionalChildManager
 slug: TwoDimensionalChildManager-class
 ---
 
-A delegate used by [RenderTwoDimensionalViewport] to manage its children.
+[RenderTwoDimensionalViewport] 用于管理其子组件的委托。
 
-[RenderTwoDimensionalViewport] objects reify their children lazily to avoid spending resources on children that are not visible in the viewport. This delegate lets these objects create, reuse and remove children.
-
+[RenderTwoDimensionalViewport] 对象会惰性地具体化其子组件，以避免在视口中不可见的子组件上耗费资源。这个委托让这些对象得以创建、复用和移除子组件。

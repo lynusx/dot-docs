@@ -3,7 +3,7 @@ title: AutocompleteFirstOptionIntent
 slug: AutocompleteFirstOptionIntent-class
 ---
 
-An [Intent] to highlight the first option in the autocomplete list.
+用于高亮自动补全列表中第一个选项的 [Intent]。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Intent] to highlight the first option in the autocomplete list.
 const AutocompleteFirstOptionIntent()
 ```
 
-Creates an instance of AutocompleteFirstOptionIntent.
-
+创建一个 AutocompleteFirstOptionIntent 实例。

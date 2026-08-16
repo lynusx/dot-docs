@@ -3,22 +3,22 @@ title: RepeatingAnimationBuilder
 slug: RepeatingAnimationBuilder-class
 ---
 
-Widget that animates an [Animatable] value and repeats indefinitely.
+对某个 [Animatable] 值进行动画处理并无限重复的组件。
 
-The animation continuously cycles from the value produced by the [Animatable] at 0.0 to the value at 1.0. The [builder] receives the current value produced by this [Animatable] and builds the child from it. When the animation reaches 1.0, it either restarts from 0.0 or reverses direction, based on the configured [repeatMode]. When [paused] is true, the animation stops at its current value.
+该动画持续循环，从 [Animatable] 在 0.0 处产生的值变化到 1.0 处的值。[builder] 接收该 [Animatable] 产生的当前值，并据此构建子组件。当动画到达 1.0 时，会根据配置的 [repeatMode]，要么从 0.0 重新开始，要么反向播放。当 [paused] 为 true 时，动画会停在当前值上。
 
 {@tool dartpad}
-This example shows a continuously rotating square that can be paused and resumed.
+本示例展示了一个可暂停和恢复的持续旋转方块。
 
 ** See code in examples/api/lib/widgets/repeating_animation_builder/repeating_animation_builder.0.dart **
 {@end-tool}
 
-For more complex, stateful, or coordinated animations, consider managing an [AnimationController] directly and composing it with [AnimatedBuilder] or an [AnimatedWidget].
+对于更复杂、有状态或需要协调的动画，可以考虑直接管理一个 [AnimationController]，并将其与 [AnimatedBuilder] 或 [AnimatedWidget] 组合使用。
 
-See also:
+另请参阅：
 
-- [TweenAnimationBuilder], which animates a tween value once.
-- [AnimationController.repeat], the underlying mechanism.
+- [TweenAnimationBuilder]：对某个 tween 值播放一次动画。
+- [AnimationController.repeat]：本组件底层所依赖的机制。
 
 ## 构造函数
 
@@ -37,50 +37,56 @@ const RepeatingAnimationBuilder({
 })
 ```
 
-Creates a widget that repeats an animation.
+创建一个重复播放动画的组件。
 
 ## 实例属性
 
 ### animatable
-The animatable to drive repeatedly.
 
-Typically this is a [Tween] or a [TweenSequence], but any [Animatable] that produces values of type [T] is accepted.
+要反复驱动的 animatable。
+
+通常是 [Tween] 或 [TweenSequence]，但也接受任何能产生 [T] 类型值的 [Animatable]。
 
 ### builder
-A builder that creates the animated widget subtree.
 
-The builder is called every time the animation value changes. The optional child can be used to avoid unnecessary rebuilds if a part of the subtree does not depend on the animation.
+用于创建带动画效果的组件子树的构建器。
+
+每当动画值发生变化时都会调用该构建器。如果子树的某一部分不依赖动画，可以用可选的 child 来避免不必要的重建。
 
 ### child
-An optional widget to pass to the builder.
 
-If a builder callback's return value contains a subtree that does not depend on the animation, it's more efficient to build that subtree once instead of rebuilding it on every animation tick.
+传给构建器的可选组件。
 
-If the pre-built subtree is passed as the child parameter, the [RepeatingAnimationBuilder] will pass it back to the [builder] function so that it can be incorporated into the build.
+如果某个构建器回调的返回值中包含不依赖动画的子树，一次性构建该子树、而不是在每个动画帧都重建它，效率会更高。
 
-Using this pre-built child is entirely optional, but can improve performance significantly in some cases and is therefore a good practice.
+如果将预先构建好的子树作为 child 参数传入，[RepeatingAnimationBuilder] 会把它传回 [builder] 函数，以便将其纳入构建结果。
+
+使用这种预构建的 child 完全是可选的，但在某些情况下可以显著提升性能，因此是一种良好实践。
 
 ### curve
-The curve applied to the animation input before it is passed to the [animatable].
 
-In other words, the curve transforms the controller's 0.0..1.0 timeline and the resulting value is then fed into the [animatable].
+在动画输入被传给 [animatable] 之前所应用的曲线。
 
-Defaults to [Curves.linear].
+换句话说，该曲线会对控制器 0.0 到 1.0 的时间线进行变换，变换后的值再被送入 [animatable]。
+
+默认为 [Curves.linear]。
 
 ### duration
-The duration of the animation.
 
-If [repeatMode] is [RepeatMode.restart], this is the duration of the entire animation sequence from 0.0 to 1.0.
+动画的持续时间。
 
-If [repeatMode] is [RepeatMode.reverse], both the forward segment (0.0 to 1.0) and the backward segment (1.0 to 0.0) will each take this duration separately. The total time for one complete forward-and-reverse cycle will be twice this value.
+如果 [repeatMode] 为 [RepeatMode.restart]，此值就是从 0.0 到 1.0 整个动画序列的持续时间。
+
+如果 [repeatMode] 为 [RepeatMode.reverse]，正向段（0.0 到 1.0）和反向段（1.0 到 0.0）各自都会持续这段时间。完整的一次正向加反向循环所需的总时间是此值的两倍。
 
 ### paused
-Whether the animation is currently paused.
 
-When true, the animation stops at its current value. When changed to false, the animation resumes from that value. Defaults to false.
+动画当前是否处于暂停状态。
+
+为 true 时，动画会停在当前值上。改为 false 时，动画会从该值继续播放。默认为 false。
 
 ### repeatMode
-How the animation behaves after reaching 1.0.
 
-When set to [RepeatMode.reverse], the animation plays forward and then backward. Defaults to [RepeatMode.restart], which jumps back to 0.0 and resumes from there.
+动画到达 1.0 之后的行为方式。
 
+设为 [RepeatMode.reverse] 时，动画会先正向播放再反向播放。默认为 [RepeatMode.restart]，即跳回 0.0 并从那里继续播放。

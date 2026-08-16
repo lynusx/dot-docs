@@ -3,25 +3,25 @@ title: Positioned
 slug: Positioned-class
 ---
 
-A widget that controls where a child of a [Stack] is positioned.
+一个控制 [Stack] 中某个子组件定位方式的组件。
 
-A [Positioned] widget must be a descendant of a [Stack], and the path from the [Positioned] widget to its enclosing [Stack] must contain only [StatelessWidget]s or [StatefulWidget]s (not other kinds of widgets, like [RenderObjectWidget]s).
+[Positioned] 组件必须是 [Stack] 的后代，并且从 [Positioned] 组件到其所在的 [Stack] 之间的路径上，只能包含 [StatelessWidget] 或 [StatefulWidget]（不能包含其他类型的组件，比如 [RenderObjectWidget]）。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=EgtPleVwxBQ}
 
-If a widget is wrapped in a [Positioned], then it is a _positioned_ widget in its [Stack]. If the [top] property is non-null, the top edge of this child will be positioned [top] layout units from the top of the stack widget. The [right], [bottom], and [left] properties work analogously.
+如果一个组件被 [Positioned] 包裹，那么它就是其 [Stack] 中一个_已定位（positioned）_的组件。如果 [top] 属性非 null，该子组件的顶边会被定位在距 stack 组件顶部 [top] 个布局单位处。[right]、[bottom] 和 [left] 属性的作用类似。
 
-If both the [top] and [bottom] properties are non-null, then the child will be forced to have exactly the height required to satisfy both constraints. Similarly, setting the [right] and [left] properties to non-null values will force the child to have a particular width. Alternatively the [width] and [height] properties can be used to give the dimensions, with one corresponding position property (e.g. [top] and [height]).
+如果 [top] 和 [bottom] 属性都非 null，那么子组件将被强制具有恰好满足这两项约束所需的高度。类似地，将 [right] 和 [left] 属性设为非 null 值，会强制子组件具有特定的宽度。另外，也可以使用 [width] 和 [height] 属性来给出尺寸，并搭配一个对应的位置属性（例如 [top] 与 [height]）。
 
-If all three values on a particular axis are null, then the [Stack.alignment] property is used to position the child.
+如果某一轴上的三个值都为 null，则使用 [Stack.alignment] 属性来定位该子组件。
 
-If all six values are null, the child is a non-positioned child. The [Stack] uses only the non-positioned children to size itself.
+如果全部六个值都为 null，则该子组件是一个未定位（non-positioned）的子组件。[Stack] 仅使用未定位的子组件来确定自身大小。
 
-See also:
+另请参阅：
 
-- [AnimatedPositioned], which automatically transitions the child's position over a given duration whenever the given position changes.
-- [PositionedTransition], which takes a provided [Animation] to transition changes in the child's position over a given duration.
-- [PositionedDirectional], which adapts to the ambient [Directionality].
+- [AnimatedPositioned]，每当给定的位置发生变化时，它会自动在给定时长内过渡子组件的位置。
+- [PositionedTransition]，它使用提供的 [Animation] 在给定时长内过渡子组件位置的变化。
+- [PositionedDirectional]，它会感知环境中的 [Directionality]。
 
 ## 构造函数
 
@@ -40,14 +40,14 @@ const Positioned({
 })
 ```
 
-Creates a widget that controls where a child of a [Stack] is positioned.
+创建一个控制 [Stack] 中某个子组件定位方式的组件。
 
-Only two out of the three horizontal values ([left], [right], [width]), and only two out of the three vertical values ([top], [bottom], [height]), can be set. In each case, at least one of the three must be null.
+三个水平方向的值（[left]、[right]、[width]）中只能设置两个，三个垂直方向的值（[top]、[bottom]、[height]）中也只能设置两个。在每种情况下，三者中至少要有一个为 null。
 
-See also:
+另请参阅：
 
-- [Positioned.directional], which specifies the widget's horizontal position using `start` and `end` rather than `left` and `right`.
-- [PositionedDirectional], which is similar to [Positioned.directional] but adapts to the ambient [Directionality].
+- [Positioned.directional]，它使用 `start` 和 `end`（而不是 `left` 和 `right`）来指定组件的水平位置。
+- [PositionedDirectional]，它与 [Positioned.directional] 类似，但会感知环境中的 [Directionality]。
 
 ### directional
 
@@ -65,15 +65,15 @@ Positioned.directional({
 })
 ```
 
-Creates a widget that controls where a child of a [Stack] is positioned.
+创建一个控制 [Stack] 中某个子组件定位方式的组件。
 
-Only two out of the three horizontal values (`start`, `end`, [width]), and only two out of the three vertical values ([top], [bottom], [height]), can be set. In each case, at least one of the three must be null.
+三个水平方向的值（`start`、`end`、[width]）中只能设置两个，三个垂直方向的值（[top]、[bottom]、[height]）中也只能设置两个。在每种情况下，三者中至少要有一个为 null。
 
-If `textDirection` is [TextDirection.rtl], then the `start` argument is used for the [right] property and the `end` argument is used for the [left] property. Otherwise, if `textDirection` is [TextDirection.ltr], then the `start` argument is used for the [left] property and the `end` argument is used for the [right] property.
+如果 `textDirection` 为 [TextDirection.rtl]，则 `start` 参数会用作 [right] 属性，`end` 参数会用作 [left] 属性。否则，如果 `textDirection` 为 [TextDirection.ltr]，则 `start` 参数会用作 [left] 属性，`end` 参数会用作 [right] 属性。
 
-See also:
+另请参阅：
 
-- [PositionedDirectional], which adapts to the ambient [Directionality].
+- [PositionedDirectional]，它会感知环境中的 [Directionality]。
 
 ### fill
 
@@ -88,7 +88,7 @@ const Positioned.fill({
 })
 ```
 
-Creates a Positioned object with [left], [top], [right], and [bottom] set to 0.0 unless a value for them is passed.
+创建一个 Positioned 对象，除非另行传入取值，否则 [left]、[top]、[right] 和 [bottom] 都会被设为 0.0。
 
 ### fromRect
 
@@ -96,9 +96,9 @@ Creates a Positioned object with [left], [top], [right], and [bottom] set to 0.0
 Positioned.fromRect({Key? key, required Rect rect, required Widget child})
 ```
 
-Creates a Positioned object with the values from the given [Rect].
+根据给定的 [Rect] 中的值创建一个 Positioned 对象。
 
-This sets the [left], [top], [width], and [height] properties from the given [Rect]. The [right] and [bottom] properties are set to null.
+这会根据给定的 [Rect] 设置 [left]、[top]、[width] 和 [height] 属性。[right] 和 [bottom] 属性会被设为 null。
 
 ### fromRelativeRect
 
@@ -110,51 +110,56 @@ Positioned.fromRelativeRect({
 })
 ```
 
-Creates a Positioned object with the values from the given [RelativeRect].
+根据给定的 [RelativeRect] 中的值创建一个 Positioned 对象。
 
-This sets the [left], [top], [right], and [bottom] properties from the given [RelativeRect]. The [height] and [width] properties are set to null.
+这会根据给定的 [RelativeRect] 设置 [left]、[top]、[right] 和 [bottom] 属性。[height] 和 [width] 属性会被设为 null。
 
 ## 实例属性
 
 ### bottom
-The distance that the child's bottom edge is inset from the bottom of the stack.
 
-Only two out of the three vertical values ([top], [bottom], [height]) can be set. The third must be null.
+子组件底边相对于 stack 底部的内缩距离。
 
-If all three are null, the [Stack.alignment] is used to position the child vertically.
+三个垂直方向的值（[top]、[bottom]、[height]）中只能设置两个。第三个必须为 null。
+
+如果三者都为 null，则使用 [Stack.alignment] 在垂直方向上定位该子组件。
 
 ### height
-The child's height.
 
-Only two out of the three vertical values ([top], [bottom], [height]) can be set. The third must be null.
+子组件的高度。
 
-If all three are null, the [Stack.alignment] is used to position the child vertically.
+三个垂直方向的值（[top]、[bottom]、[height]）中只能设置两个。第三个必须为 null。
+
+如果三者都为 null，则使用 [Stack.alignment] 在垂直方向上定位该子组件。
 
 ### left
-The distance that the child's left edge is inset from the left of the stack.
 
-Only two out of the three horizontal values ([left], [right], [width]) can be set. The third must be null.
+子组件左边相对于 stack 左侧的内缩距离。
 
-If all three are null, the [Stack.alignment] is used to position the child horizontally.
+三个水平方向的值（[left]、[right]、[width]）中只能设置两个。第三个必须为 null。
+
+如果三者都为 null，则使用 [Stack.alignment] 在水平方向上定位该子组件。
 
 ### right
-The distance that the child's right edge is inset from the right of the stack.
 
-Only two out of the three horizontal values ([left], [right], [width]) can be set. The third must be null.
+子组件右边相对于 stack 右侧的内缩距离。
 
-If all three are null, the [Stack.alignment] is used to position the child horizontally.
+三个水平方向的值（[left]、[right]、[width]）中只能设置两个。第三个必须为 null。
+
+如果三者都为 null，则使用 [Stack.alignment] 在水平方向上定位该子组件。
 
 ### top
-The distance that the child's top edge is inset from the top of the stack.
 
-Only two out of the three vertical values ([top], [bottom], [height]) can be set. The third must be null.
+子组件顶边相对于 stack 顶部的内缩距离。
 
-If all three are null, the [Stack.alignment] is used to position the child vertically.
+三个垂直方向的值（[top]、[bottom]、[height]）中只能设置两个。第三个必须为 null。
+
+如果三者都为 null，则使用 [Stack.alignment] 在垂直方向上定位该子组件。
 
 ### width
-The child's width.
 
-Only two out of the three horizontal values ([left], [right], [width]) can be set. The third must be null.
+子组件的宽度。
 
-If all three are null, the [Stack.alignment] is used to position the child horizontally.
+三个水平方向的值（[left]、[right]、[width]）中只能设置两个。第三个必须为 null。
 
+如果三者都为 null，则使用 [Stack.alignment] 在水平方向上定位该子组件。

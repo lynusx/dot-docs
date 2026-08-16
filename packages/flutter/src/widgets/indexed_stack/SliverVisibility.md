@@ -3,25 +3,25 @@ title: SliverVisibility
 slug: SliverVisibility-class
 ---
 
-Whether to show or hide a sliver child.
+是否显示或隐藏一个 sliver 子组件。
 
-By default, the [visible] property controls whether the [sliver] is included in the subtree or not; when it is not [visible], the [replacementSliver] is included instead.
+默认情况下，[visible] 属性控制 [sliver] 是否包含在子树中；当它不 [visible] 时，会改为包含 [replacementSliver]。
 
-A variety of flags can be used to tweak exactly how the sliver is hidden. (Changing the flags dynamically is discouraged, as it can cause the [sliver] subtree to be rebuilt, with any state in the subtree being discarded. Typically, only the [visible] flag is changed dynamically.)
+可以使用多种标志来精细调整 sliver 被隐藏的具体方式。（不建议动态更改这些标志，因为这可能导致 [sliver] 子树被重建，从而丢弃子树中的任何状态。通常只应动态更改 [visible] 标志。）
 
-These widgets provide some of the facets of this one:
+以下这些组件各自提供了此组件部分方面的功能：
 
-- [SliverOpacity], which can stop its sliver child from being painted.
-- [SliverOffstage], which can stop its sliver child from being laid out or painted.
-- [TickerMode], which can stop its child from being animated.
-- [ExcludeSemantics], which can hide the child from accessibility tools.
-- [SliverIgnorePointer], which can disable touch interactions with the sliver child.
+- [SliverOpacity]，可以阻止其 sliver 子组件被绘制。
+- [SliverOffstage]，可以阻止其 sliver 子组件参与布局或被绘制。
+- [TickerMode]，可以阻止其子组件参与动画。
+- [ExcludeSemantics]，可以将子组件对无障碍工具隐藏。
+- [SliverIgnorePointer]，可以禁用与 sliver 子组件的触摸交互。
 
-Using this widget is not necessary to hide children. The simplest way to hide a child is just to not include it. If a child _must_ be given (e.g. because the parent is a [StatelessWidget]), then including a childless [SliverToBoxAdapter] instead of the child that would otherwise be included is typically more efficient than using [SliverVisibility].
+隐藏子组件并不一定需要使用此组件。隐藏子组件最简单的方式就是干脆不包含它。如果*必须*提供一个子组件（例如因为父组件是 [StatelessWidget]），那么包含一个不带子组件的 [SliverToBoxAdapter] 来替代原本要包含的子组件，通常比使用 [SliverVisibility] 更高效。
 
-See also:
+另请参阅：
 
-- [Visibility], the equivalent widget for boxes.
+- [Visibility]，用于盒模型的等价组件。
 
 ## 构造函数
 
@@ -41,13 +41,13 @@ const SliverVisibility({
 })
 ```
 
-Control whether the given [sliver] is [visible].
+控制给定的 [sliver] 是否 [visible]。
 
-The [maintainSemantics] and [maintainInteractivity] arguments can only be set if [maintainSize] is set.
+只有在设置了 [maintainSize] 的情况下，才能设置 [maintainSemantics] 和 [maintainInteractivity] 参数。
 
-The [maintainSize] argument can only be set if [maintainAnimation] is set.
+只有在设置了 [maintainAnimation] 的情况下，才能设置 [maintainSize] 参数。
 
-The [maintainAnimation] argument can only be set if [maintainState] is set.
+只有在设置了 [maintainState] 的情况下，才能设置 [maintainAnimation] 参数。
 
 ### maintain
 
@@ -60,77 +60,84 @@ const SliverVisibility.maintain({
 })
 ```
 
-Control whether the given [sliver] is [visible].
+控制给定的 [sliver] 是否 [visible]。
 
-This is equivalent to the default [SliverVisibility] constructor with all "maintain" fields set to true. This constructor should be used in place of a [SliverOpacity] widget that only takes on values of `0.0` or `1.0`, as it avoids extra compositing when fully opaque.
+这等价于默认的 [SliverVisibility] 构造函数，并将所有 "maintain" 字段都设置为 true。此构造函数应该用来替代仅取值 `0.0` 或 `1.0` 的 [SliverOpacity] 组件，因为它在完全不透明时可以避免额外的合成开销。
 
 ## 实例属性
 
 ### maintainAnimation
-Whether to maintain animations within the [sliver] subtree when it is not [visible].
 
-To set this, [maintainState] must also be set.
+在 [sliver] 子树不 [visible] 时，是否维持其内部的动画。
 
-Keeping animations active when the widget is not visible is even more expensive than only maintaining the state.
+要设置此项，也必须设置 [maintainState]。
 
-One example when this might be useful is if the subtree is animating its layout in time with an [AnimationController], and the result of that layout is being used to influence some other logic. If this flag is false, then any [AnimationController]s hosted inside the [sliver] subtree will be muted while the [visible] flag is false.
+在组件不可见时保持动画运行，比仅仅维持状态开销更大。
 
-If this property is true, no [TickerMode] widget is used.
+一个有用的场景是：子树正在配合 [AnimationController] 对其布局进行同步动画，并且该布局的结果被用来影响其他逻辑。如果此标志为 false，则 [sliver] 子树内托管的任何 [AnimationController] 都会在 [visible] 为 false 期间被静默。
 
-If this property is false, then [maintainSize] must also be false.
+如果此属性为 true，则不会使用 [TickerMode] 组件。
 
-Dynamically changing this value may cause the current state of the subtree to be lost (and a new instance of the subtree, with new [State] objects, to be immediately created if [visible] is true).
+如果此属性为 false，则 [maintainSize] 也必须为 false。
+
+动态更改此值可能导致子树的当前状态丢失（如果 [visible] 为 true，则会立即创建一个带有新 [State] 对象的新子树实例）。
 
 ### maintainInteractivity
-Whether to allow the sliver to be interactive when hidden.
 
-To set this, [maintainSize] must also be set.
+是否允许 sliver 在隐藏时具有交互性。
 
-By default, with [maintainInteractivity] set to false, touch events cannot reach the [sliver] when it is hidden from the user. If this flag is set to true, then touch events will nonetheless be passed through.
+要设置此项，也必须设置 [maintainSize]。
+
+默认情况下，[maintainInteractivity] 为 false，此时当 sliver 对用户隐藏时，触摸事件无法到达 [sliver]。如果将此标志设置为 true，触摸事件仍会被传递过去。
 
 ### maintainSemantics
-Whether to maintain the semantics for the sliver when it is hidden (e.g. for accessibility).
 
-To set this, [maintainSize] must also be set.
+在 sliver 隐藏时（例如出于无障碍需要），是否维持其语义信息。
 
-By default, with [maintainSemantics] set to false, the [sliver] is not visible to accessibility tools when it is hidden from the user. If this flag is set to true, then accessibility tools will report the widget as if it was present.
+要设置此项，也必须设置 [maintainSize]。
+
+默认情况下，[maintainSemantics] 为 false，此时当 [sliver] 对用户隐藏时，无障碍工具无法感知到它。如果将此标志设置为 true，无障碍工具会将该组件报告为仍然存在。
 
 ### maintainSize
-Whether to maintain space for where the sliver would have been.
 
-To set this, [maintainAnimation] must also be set.
+是否为 sliver 原本所在的位置维持空间占位。
 
-Maintaining the size when the sliver is not [visible] is not notably more expensive than just keeping animations running without maintaining the size, and may in some circumstances be slightly cheaper if the subtree is simple and the [visible] property is frequently toggled, since it avoids triggering a layout change when the [visible] property is toggled. If the [sliver] subtree is not trivial then it is significantly cheaper to not even keep the state (see [maintainState]).
+要设置此项，也必须设置 [maintainAnimation]。
 
-If this property is false, [SliverOffstage] is used.
+在 sliver 不 [visible] 时维持其尺寸，开销并不比仅保持动画运行（而不维持尺寸）明显更高；在某些情况下，如果子树结构简单且 [visible] 属性频繁切换，这样做甚至可能开销更低一些，因为它避免了在 [visible] 属性切换时触发布局变化。如果 [sliver] 子树并不简单，那么干脆不维持状态（参见 [maintainState]）的开销会显著更低。
 
-If this property is false, then [maintainSemantics] and [maintainInteractivity] must also be false.
+如果此属性为 false，则会使用 [SliverOffstage]。
 
-Dynamically changing this value may cause the current state of the subtree to be lost (and a new instance of the subtree, with new [State] objects, to be immediately created if [visible] is true).
+如果此属性为 false，则 [maintainSemantics] 和 [maintainInteractivity] 也必须为 false。
+
+动态更改此值可能导致子树的当前状态丢失（如果 [visible] 为 true，则会立即创建一个带有新 [State] 对象的新子树实例）。
 
 ### maintainState
-Whether to maintain the [State] objects of the [sliver] subtree when it is not [visible].
 
-Keeping the state of the subtree is potentially expensive (because it means all the objects are still in memory; their resources are not released). It should only be maintained if it cannot be recreated on demand. One example of when the state would be maintained is if the sliver subtree contains a [Navigator], since that widget maintains elaborate state that cannot be recreated on the fly.
+在 [sliver] 子树不 [visible] 时，是否维持其 [State] 对象。
 
-If this property is true, a [SliverOffstage] widget is used to hide the sliver instead of replacing it with [replacementSliver].
+维持子树的状态可能开销较大（因为这意味着所有对象仍留在内存中，其资源不会被释放）。只有在无法按需重新创建状态时，才应维持它。一个需要维持状态的例子是：如果 sliver 子树包含一个 [Navigator]，因为该组件维护着复杂的状态，无法即时重新创建。
 
-If this property is false, then [maintainAnimation] must also be false.
+如果此属性为 true，则会使用 [SliverOffstage] 组件来隐藏 sliver，而不是用 [replacementSliver] 替换它。
 
-Dynamically changing this value may cause the current state of the subtree to be lost (and a new instance of the subtree, with new [State] objects, to be immediately created if [visible] is true).
+如果此属性为 false，则 [maintainAnimation] 也必须为 false。
+
+动态更改此值可能导致子树的当前状态丢失（如果 [visible] 为 true，则会立即创建一个带有新 [State] 对象的新子树实例）。
 
 ### replacementSliver
-The widget to use when the sliver child is not [visible], assuming that none of the `maintain` flags (in particular, [maintainState]) are set.
 
-The normal behavior is to replace the widget with a childless [SliverToBoxAdapter], which by default has a geometry of [SliverGeometry.zero].
+在 sliver 子组件不 [visible] 时使用的组件，前提是没有设置任何 `maintain` 标志（特别是 [maintainState]）。
+
+正常行为是用一个不带子组件的 [SliverToBoxAdapter] 替换该组件，其默认几何形状为 [SliverGeometry.zero]。
 
 ### sliver
-The sliver to show or hide, as controlled by [visible].
+
+根据 [visible] 控制的、用于显示或隐藏的 sliver。
 
 ### visible
-Switches between showing the [sliver] or hiding it.
 
-The `maintain` flags should be set to the same values regardless of the state of the [visible] property, otherwise they will not operate correctly (specifically, the state will be lost regardless of the state of [maintainState] whenever any of the `maintain` flags are changed, since doing so will result in a subtree shape change).
+在显示或隐藏 [sliver] 之间切换。
 
-Unless [maintainState] is set, the [sliver] subtree will be disposed (removed from the tree) while hidden.
+无论 [visible] 属性处于什么状态，`maintain` 标志都应设置为相同的值，否则它们将无法正常工作（具体来说，一旦任何 `maintain` 标志发生变化，无论 [maintainState] 的状态如何，状态都会丢失，因为这样做会导致子树结构发生变化）。
 
+除非设置了 [maintainState]，否则 [sliver] 子树在隐藏期间会被销毁（从树中移除）。

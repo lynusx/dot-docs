@@ -3,20 +3,20 @@ title: FormField
 slug: FormField-class
 ---
 
-A single form field.
+一个单一的表单字段。
 
-This widget maintains the current state of the form field, so that updates and validation errors are visually reflected in the UI.
+此组件维护该表单字段的当前状态，从而使更新和校验错误能在 UI 中可视化地反映出来。
 
-When used inside a [Form], you can use methods on [FormState] to query or manipulate the form data as a whole. For example, calling [FormState.save] will invoke each [FormField]'s [onSaved] callback in turn.
+在 [Form] 内使用时，可以调用 [FormState] 上的方法来整体查询或操作表单数据。例如，调用 [FormState.save] 会依次调用每个 [FormField] 的 [onSaved] 回调。
 
-Use a [GlobalKey] with [FormField] if you want to retrieve its current state, for example if you want one form field to depend on another.
+如果想获取 [FormField] 的当前状态（例如希望一个表单字段依赖于另一个），可以为其配一个 [GlobalKey]。
 
-A [Form] ancestor is not required. The [Form] allows one to save, reset, or validate multiple fields at once. To use without a [Form], pass a [GlobalKey] to the constructor and use [GlobalKey.currentState] to save or reset the form field.
+不要求一定要有 [Form] 祖先。[Form] 使人可以一次性保存、重置或校验多个字段。若要在没有 [Form] 的情况下使用，可以向构造函数传入一个 [GlobalKey]，并使用 [GlobalKey.currentState] 来保存或重置该表单字段。
 
-See also:
+另请参阅：
 
-- [Form], which is the widget that aggregates the form fields.
-- [TextField], which is a commonly used form field for entering text.
+- [Form]，聚合各个表单字段的组件。
+- [TextField]，一种常用于输入文本的表单字段。
 
 ## 构造函数
 
@@ -38,73 +38,82 @@ const FormField({
 })
 ```
 
-Creates a single form field.
+创建一个单一的表单字段。
 
 ## 实例属性
 
 ### autovalidateMode
-Used to enable/disable this form field auto validation and update its error text.
+
+用于启用/禁用此表单字段的自动校验，并更新其错误文本。
 
 {@template flutter.widgets.FormField.autovalidateMode}
-If [AutovalidateMode.onUserInteraction], this FormField will only auto-validate after its content changes. If [AutovalidateMode.always], it will auto-validate even without user interaction. If [AutovalidateMode.disabled], auto-validation will be disabled.
+如果为 [AutovalidateMode.onUserInteraction]，此 FormField 只会在其内容发生变化后自动校验；如果为 [AutovalidateMode.always]，即使没有用户交互也会自动校验；如果为 [AutovalidateMode.disabled]，则会禁用自动校验。
 
-Defaults to [AutovalidateMode.disabled].
+默认为 [AutovalidateMode.disabled]。
 {@endtemplate}
 
 ### builder
-Function that returns the widget representing this form field.
 
-It is passed the form field state as input, containing the current value and validation state of this field.
+返回代表此表单字段的组件的函数。
+
+会将该字段的表单字段状态作为输入传入，其中包含该字段的当前值和校验状态。
 
 ### enabled
-Whether the form is able to receive user input.
 
-Defaults to true. If [autovalidateMode] is not [AutovalidateMode.disabled], the field will be auto validated. Likewise, if this field is false, the widget will not be validated regardless of [autovalidateMode].
+该表单是否能够接收用户输入。
+
+默认为 true。如果 [autovalidateMode] 不是 [AutovalidateMode.disabled]，该字段会被自动校验。同样地，如果此字段为 false，则无论 [autovalidateMode] 如何设置，该组件都不会被校验。
 
 ### errorBuilder
-Function that returns the widget representing the error to display.
 
-It is passed the form field validator error string as input. The resulting widget is passed to [InputDecoration.error].
+返回代表要显示的错误的组件的函数。
 
-If null, the validator error string is passed to [InputDecoration.errorText].
+会将表单字段校验器返回的错误字符串作为输入传入。产生的组件会被传给 [InputDecoration.error]。
+
+如果为 null，校验器错误字符串会被传给 [InputDecoration.errorText]。
 
 ### forceErrorText
-An optional property that forces the [FormFieldState] into an error state by directly setting the [FormFieldState.errorText] property without running the validator function.
 
-When the [forceErrorText] property is provided, the [FormFieldState.errorText] will be set to the provided value, causing the form field to be considered invalid and to display the error message specified.
+一个可选属性，通过直接设置 [FormFieldState.errorText] 属性（而不运行校验函数）来强制 [FormFieldState] 进入错误状态。
 
-When [validator] is provided, [forceErrorText] will override any error that it returns. [validator] will not be called unless [forceErrorText] is null.
+提供 [forceErrorText] 属性后，[FormFieldState.errorText] 会被设为提供的值，导致该表单字段被视为无效，并显示指定的错误消息。
 
-See also:
+当提供了 [validator] 时，[forceErrorText] 会覆盖它返回的任何错误。除非 [forceErrorText] 为 null，否则不会调用 [validator]。
 
-- [InputDecoration.errorText], which is used to display error messages in the text field's decoration without effecting the field's state. When [forceErrorText] is not null, it will override [InputDecoration.errorText] value.
+另请参阅：
+
+- [InputDecoration.errorText]，用于在文本字段的装饰中显示错误消息而不影响字段状态。当 [forceErrorText] 不为 null 时，它会覆盖 [InputDecoration.errorText] 的值。
 
 ### initialValue
-An optional value to initialize the form field to, or null otherwise.
 
-The `initialValue` affects the form field's state in two cases: 1. When the form field is first built, `initialValue` determines the field's initial state. 2. When [FormFieldState.reset] is called (either directly or by calling [FormFieldState.reset]), the form field is reset to this `initialValue`.
+用于初始化表单字段的可选值，否则为 null。
+
+`initialValue` 在两种情况下会影响表单字段的状态：1. 表单字段首次构建时，`initialValue` 决定该字段的初始状态。2. 当调用 [FormFieldState.reset]（无论是直接调用，还是通过调用 [FormFieldState.reset]）时，该表单字段会被重置为此 `initialValue`。
 
 ### onReset
-An optional method to call when the form field is reset via [FormFieldState.reset].
+
+当表单字段通过 [FormFieldState.reset] 被重置时要调用的可选方法。
 
 ### onSaved
-An optional method to call with the final value when the form is saved via [FormState.save].
+
+当表单通过 [FormState.save] 被保存时，用最终值调用的可选方法。
 
 ### restorationId
-Restoration ID to save and restore the state of the form field.
 
-Setting the restoration ID to a non-null value results in whether or not the form field validation persists.
+用于保存和恢复表单字段状态的 restoration ID。
 
-The state of this widget is persisted in a [RestorationBucket] claimed from the surrounding [RestorationScope] using the provided restoration ID.
+将 restoration ID 设为非空值会影响表单字段校验是否会被持久化。
 
-See also:
+此组件的状态会保存在使用所提供 restoration ID 从周围 [RestorationScope] 获取的 [RestorationBucket] 中。
 
-- [RestorationManager], which explains how state restoration works in Flutter.
+另请参阅：
+
+- [RestorationManager]，解释了 Flutter 中状态恢复的工作原理。
 
 ### validator
-An optional method that validates an input. Returns an error string to display if the input is invalid, or null otherwise.
 
-The returned value is exposed by the [FormFieldState.errorText] property. The [TextFormField] uses this to override the [InputDecoration.errorText] value.
+一个用于校验输入的可选方法。如果输入无效，返回要显示的错误字符串；否则返回 null。
 
-Alternating between error and normal state can cause the height of the [TextFormField] to change if no other subtext decoration is set on the field. To create a field whose height is fixed regardless of whether or not an error is displayed, either wrap the  [TextFormField] in a fixed height parent like [SizedBox], or set the [InputDecoration.helperText] parameter to a space.
+返回值会通过 [FormFieldState.errorText] 属性暴露出来。[TextFormField] 会用它来覆盖 [InputDecoration.errorText] 的值。
 
+如果字段上没有设置其他子文本装饰，在错误状态和正常状态之间切换可能导致 [TextFormField] 的高度发生变化。要创建一个无论是否显示错误、高度都固定的字段，可以将 [TextFormField] 包裹在像 [SizedBox] 这样的固定高度父组件中，或者将 [InputDecoration.helperText] 参数设为一个空格。

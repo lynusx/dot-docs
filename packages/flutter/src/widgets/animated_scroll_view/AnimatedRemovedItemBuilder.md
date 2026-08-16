@@ -8,11 +8,10 @@ typedef AnimatedRemovedItemBuilder =
     Widget Function(BuildContext context, Animation<double> animation)
 ```
 
-Signature for the builder callback used in [AnimatedListState.removeItem] and [AnimatedGridState.removeItem] to animate their children after they have been removed.
+[AnimatedListState.removeItem] 与 [AnimatedGridState.removeItem] 中使用的构建器回调签名，用于在子组件被移除后为其播放动画。
 
-The [context] argument is the build context where the widget will be created, and the [animation] is an [Animation] that should be used to animate an exit transition for the widget that is built.
+[context] 参数是构建组件所在的构建上下文，[animation] 是一个 [Animation]，应当用它为所构建组件的退出过渡播放动画。
 
-See also:
+另请参阅：
 
-- [AnimatedItemBuilder], a builder that is for adding items with animations instead of removing them.
-
+- [AnimatedItemBuilder]，一个用于以动画方式添加条目而非移除条目的构建器。

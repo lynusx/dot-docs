@@ -7,7 +7,6 @@ slug: SharedAppDataInitCallback-typedef
 typedef SharedAppDataInitCallback<T> = T Function()
 ```
 
-The type of the [SharedAppData.getValue] `init` parameter.
+[SharedAppData.getValue] 的 `init` 参数的类型。
 
-This callback is used to lazily create the initial value for a [SharedAppData] keyword.
-
+此回调用于为某个 [SharedAppData] 关键字惰性创建初始值。

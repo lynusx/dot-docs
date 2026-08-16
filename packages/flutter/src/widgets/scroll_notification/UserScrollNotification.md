@@ -3,15 +3,15 @@ title: UserScrollNotification
 slug: UserScrollNotification-class
 ---
 
-A notification that the user has changed the [ScrollDirection] in which they are scrolling, or have stopped scrolling.
+一个通知：用户改变了滚动的 [ScrollDirection]，或已停止滚动。
 
-For the direction that the [ScrollView] is oriented to, and the direction contents are being laid out in, see [AxisDirection] & [GrowthDirection].
+关于 [ScrollView] 所朝向的方向、以及内容布局所沿的方向，请参见 [AxisDirection] 和 [GrowthDirection]。
 
 {@macro flutter.rendering.ScrollDirection.sample}
 
-See also:
+另请参阅：
 
-- [ScrollNotification], which describes the notification lifecycle.
+- [ScrollNotification]，描述该通知的生命周期。
 
 ## 构造函数
 
@@ -25,14 +25,14 @@ UserScrollNotification({
 })
 ```
 
-Creates a notification that the user has changed the direction in which they are scrolling.
+创建一个通知：用户改变了滚动的方向。
 
 ## 实例属性
 
 ### direction
-The direction in which the user is scrolling.
 
-This does not represent the current [AxisDirection] or [GrowthDirection] of the [Viewport], which respectively represent the direction that the scroll offset is increasing in, and the direction that contents are being laid out in.
+用户滚动的方向。
+
+此值并不代表 [Viewport] 当前的 [AxisDirection] 或 [GrowthDirection]，后两者分别代表滚动偏移量递增的方向，以及内容布局所沿的方向。
 
 {@macro flutter.rendering.ScrollDirection.sample}
-

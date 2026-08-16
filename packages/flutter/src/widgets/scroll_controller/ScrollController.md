@@ -3,23 +3,23 @@ title: ScrollController
 slug: ScrollController-class
 ---
 
-Controls a scrollable widget.
+控制一个可滚动组件。
 
-Scroll controllers are typically stored as member variables in [State] objects and are reused in each [State.build]. A single scroll controller can be used to control multiple scrollable widgets, but some operations, such as reading the scroll [offset], require the controller to be used with a single scrollable widget.
+滚动控制器通常作为成员变量存储在 [State] 对象中，并在每次 [State.build] 时被复用。一个滚动控制器可以用来控制多个可滚动组件，但某些操作（比如读取滚动 [offset]）要求该控制器只与单个可滚动组件配合使用。
 
-A scroll controller creates a [ScrollPosition] to manage the state specific to an individual [Scrollable] widget. To use a custom [ScrollPosition], subclass [ScrollController] and override [createScrollPosition].
+滚动控制器会创建一个 [ScrollPosition]，用于管理单个 [Scrollable] 组件特有的状态。若要使用自定义的 [ScrollPosition]，可以继承 [ScrollController] 并重写 [createScrollPosition]。
 
 {@macro flutter.widgets.scrollPosition.listening}
 
-Typically used with [ListView], [GridView], [CustomScrollView].
+通常与 [ListView]、[GridView]、[CustomScrollView] 搭配使用。
 
-See also:
+另请参阅：
 
-- [ListView], [GridView], [CustomScrollView], which can be controlled by a [ScrollController].
-- [Scrollable], which is the lower-level widget that creates and associates [ScrollPosition] objects with [ScrollController] objects.
-- [PageController], which is an analogous object for controlling a [PageView].
-- [ScrollPosition], which manages the scroll offset for an individual scrolling widget.
-- [ScrollNotification] and [NotificationListener], which can be used to listen to scrolling occur without using a [ScrollController].
+- [ListView]、[GridView]、[CustomScrollView]，均可由 [ScrollController] 控制。
+- [Scrollable]，创建 [ScrollPosition] 对象并将其与 [ScrollController] 对象关联的更底层组件。
+- [PageController]，用于控制 [PageView] 的类似对象。
+- [ScrollPosition]，管理单个滚动组件的滚动偏移量。
+- [ScrollNotification] 和 [NotificationListener]，可用于监听滚动发生，而无需使用 [ScrollController]。
 
 ## 构造函数
 
@@ -35,75 +35,84 @@ ScrollController({
 })
 ```
 
-Creates a controller for a scrollable widget.
+为一个可滚动组件创建控制器。
 
 ## 实例属性
 
 ### debugLabel
-A label that is used in the [toString] output. Intended to aid with identifying scroll controller instances in debug output.
+
+用于 [toString] 输出的标签，旨在帮助在调试输出中识别滚动控制器实例。
 
 ### hasClients
-no setter
-Whether any [ScrollPosition] objects have attached themselves to the [ScrollController] using the [attach] method.
 
-If this is false, then members that interact with the [ScrollPosition], such as [position], [offset], [animateTo], and [jumpTo], must not be called.
+无 setter
+是否已有 [ScrollPosition] 对象通过 [attach] 方法附加到该 [ScrollController]。
+
+如果此值为 false，则不得调用与 [ScrollPosition] 交互的成员，例如 [position]、[offset]、[animateTo] 和 [jumpTo]。
 
 ### initialScrollOffset
-no setter
-The initial value to use for [offset].
 
-New [ScrollPosition] objects that are created and attached to this controller will have their offset initialized to this value if [keepScrollOffset] is false or a scroll offset hasn't been saved yet.
+无 setter
+用作 [offset] 的初始值。
 
-Defaults to 0.0.
+如果 [keepScrollOffset] 为 false，或尚未保存过滚动偏移量，那么新创建并附加到此控制器的 [ScrollPosition] 对象的偏移量将被初始化为此值。
+
+默认值为 0.0。
 
 ### keepScrollOffset
-Each time a scroll completes, save the current scroll [offset] with [PageStorage] and restore it if this controller's scrollable is recreated.
 
-If this property is set to false, the scroll offset is never saved and [initialScrollOffset] is always used to initialize the scroll offset. If true (the default), the initial scroll offset is used the first time the controller's scrollable is created, since there's no scroll offset to restore yet. Subsequently the saved offset is restored and [initialScrollOffset] is ignored.
+每次滚动完成时，将当前的滚动 [offset] 保存到 [PageStorage] 中，并在该控制器所对应的可滚动组件被重新创建时恢复该偏移量。
 
-See also:
+如果此属性设为 false，滚动偏移量将永远不会被保存，滚动偏移量始终使用 [initialScrollOffset] 来初始化。如果为 true（默认值），则在该控制器所对应的可滚动组件首次创建时使用初始滚动偏移量，因为此时还没有可恢复的滚动偏移量。此后，保存的偏移量将被恢复，[initialScrollOffset] 将被忽略。
 
-- [PageStorageKey], which should be used when more than one scrollable appears in the same route, to distinguish the [PageStorage] locations used to save scroll offsets.
+另请参阅：
+
+- [PageStorageKey]，当同一路由中出现多个可滚动组件时应使用它，以区分用于保存滚动偏移量的各个 [PageStorage] 位置。
 
 ### offset
-no setter
-The current scroll offset of the scrollable widget.
 
-Requires the controller to be controlling exactly one scrollable widget.
+无 setter
+该可滚动组件当前的滚动偏移量。
+
+要求该控制器只控制恰好一个可滚动组件。
 
 ### onAttach
-Called when a [ScrollPosition] is attached to the scroll controller.
 
-Since a scroll position is not attached until a [Scrollable] is actually built, this can be used to respond to a new position being attached.
+当某个 [ScrollPosition] 附加到该滚动控制器时调用。
 
-At the time that a scroll position is attached, the [ScrollMetrics], such as the [ScrollMetrics.maxScrollExtent], are not yet available. These are not determined until the [Scrollable] has finished laying out its contents and computing things like the full extent of that content. [ScrollPosition.hasContentDimensions] can be used to know when the metrics are available, or a [ScrollMetricsNotification] can be used, discussed further below.
+由于滚动位置要等到 [Scrollable] 真正构建完成后才会附加，因此可以借此响应新位置的附加事件。
+
+在滚动位置附加的那一刻，诸如 [ScrollMetrics.maxScrollExtent] 之类的 [ScrollMetrics] 尚不可用。这些值要等到 [Scrollable] 完成其内容的布局，并计算出内容的完整范围等信息后才会确定。可以使用 [ScrollPosition.hasContentDimensions] 来判断这些度量值何时可用，也可以使用 [ScrollMetricsNotification]，详见下文进一步讨论。
 
 {@tool dartpad}
-This sample shows how to apply a listener to the [ScrollPosition.isScrollingNotifier] using [ScrollController.onAttach]. This is used to change the [AppBar]'s color when scrolling is occurring.
+本示例展示了如何使用 [ScrollController.onAttach] 为 [ScrollPosition.isScrollingNotifier] 添加监听器。它用于在滚动发生时改变 [AppBar] 的颜色。
 
 ** See code in examples/api/lib/widgets/scroll_position/scroll_controller_on_attach.0.dart **
 {@end-tool}
 
 ### onDetach
-Called when a [ScrollPosition] is detached from the scroll controller.
+
+当某个 [ScrollPosition] 从该滚动控制器分离时调用。
 
 {@tool dartpad}
-This sample shows how to apply a listener to the [ScrollPosition.isScrollingNotifier] using [ScrollController.onAttach] & [ScrollController.onDetach]. This is used to change the [AppBar]'s color when scrolling is occurring.
+本示例展示了如何结合使用 [ScrollController.onAttach] 和 [ScrollController.onDetach]，为 [ScrollPosition.isScrollingNotifier] 添加监听器。它用于在滚动发生时改变 [AppBar] 的颜色。
 
 ** See code in examples/api/lib/widgets/scroll_position/scroll_controller_on_attach.0.dart **
 {@end-tool}
 
 ### position
-no setter
-Returns the attached [ScrollPosition], from which the actual scroll offset of the [ScrollView] can be obtained.
 
-Calling this is only valid when only a single position is attached.
+无 setter
+返回已附加的 [ScrollPosition]，可从中获取 [ScrollView] 的实际滚动偏移量。
+
+只有在仅附加了一个位置的情况下，调用此方法才有效。
 
 ### positions
-no setter
-The currently attached positions.
 
-This should not be mutated directly. [ScrollPosition] objects can be added and removed using [attach] and [detach].
+无 setter
+当前已附加的所有位置。
+
+不应直接修改此值。可以使用 [attach] 和 [detach] 来添加和移除 [ScrollPosition] 对象。
 
 ## 实例方法
 
@@ -117,23 +126,23 @@ Future<void> animateTo(
 })
 ```
 
-Animates the position from its current value to the given value.
+将位置从当前值动画过渡到给定值。
 
-Any active animation is canceled. If the user is currently scrolling, that action is canceled.
+任何正在进行的动画都会被取消。如果用户当前正在滚动，该操作也会被取消。
 
-The returned [Future] will complete when the animation ends, whether it completed successfully or whether it was interrupted prematurely.
+无论动画是正常结束还是被提前中断，返回的 [Future] 都会在动画结束时完成。
 
-An animation will be interrupted whenever the user attempts to scroll manually, or whenever another activity is started, or whenever the animation reaches the edge of the viewport and attempts to overscroll. (If the [ScrollPosition] does not overscroll but instead allows scrolling beyond the extents, then going beyond the extents will not interrupt the animation.)
+当用户尝试手动滚动、有其他活动开始、或动画到达视口边缘并尝试过滚动时，动画都会被中断。（如果 [ScrollPosition] 不会过滚动，而是允许滚动超出范围，那么超出范围本身不会中断动画。）
 
-The animation is indifferent to changes to the viewport or content dimensions.
+该动画不受视口或内容尺寸变化的影响。
 
-For scrollables that lazily construct their contents, such as [ListView.builder], a value based on [ScrollPosition.maxScrollExtent] can be an estimate. It may not reach newly added content outside the current cache extent because the animation target is computed from the current [ScrollMetrics.maxScrollExtent] estimate. The target is not updated as more children are laid out during the animation. To reveal a built child, use [Scrollable.ensureVisible] with the child's [BuildContext].
+对于像 [ListView.builder] 这样惰性构建内容的可滚动组件，基于 [ScrollPosition.maxScrollExtent] 得到的值可能只是一个估计值。由于动画目标是根据当前 [ScrollMetrics.maxScrollExtent] 的估计值计算出来的，它可能无法到达当前缓存范围之外新增加的内容；在动画过程中，即使有更多子组件被布局出来，该目标也不会更新。若要显示某个已构建的子组件，请使用该子组件的 [BuildContext] 调用 [Scrollable.ensureVisible]。
 
-Once the animation has completed, the scroll position will attempt to begin a ballistic activity in case its value is not stable (for example, if it is scrolled beyond the extents and in that situation the scroll position would normally bounce back).
+动画完成后，如果滚动位置的值不稳定（例如滚动超出了范围，此时滚动位置通常会回弹），滚动位置会尝试开始一个惯性滚动（ballistic）活动。
 
-The duration must not be zero. To jump to a particular value without an animation, use [jumpTo].
+duration 不能为零。若要在没有动画的情况下跳转到某个特定值，请使用 [jumpTo]。
 
-When calling [animateTo] in widget tests, `await`ing the returned [Future] may cause the test to hang and timeout. Instead, use [WidgetTester.pumpAndSettle].
+在组件测试中调用 [animateTo] 时，`await` 返回的 [Future] 可能导致测试挂起并超时。此时应改用 [WidgetTester.pumpAndSettle]。
 
 ### attach
 
@@ -141,9 +150,9 @@ When calling [animateTo] in widget tests, `await`ing the returned [Future] may c
 void attach(ScrollPosition position)
 ```
 
-Register the given position with this controller.
+将给定的位置注册到此控制器。
 
-After this function returns, the [animateTo] and [jumpTo] methods on this controller will manipulate the given position.
+此函数返回后，该控制器上的 [animateTo] 和 [jumpTo] 方法将操作给定的这个位置。
 
 ### createScrollPosition
 
@@ -155,17 +164,17 @@ ScrollPosition createScrollPosition(
 )
 ```
 
-Creates a [ScrollPosition] for use by a [Scrollable] widget.
+创建一个供 [Scrollable] 组件使用的 [ScrollPosition]。
 
-Subclasses can override this function to customize the [ScrollPosition] used by the scrollable widgets they control. For example, [PageController] overrides this function to return a page-oriented scroll position subclass that keeps the same page visible when the scrollable widget resizes.
+子类可以重写此函数，以自定义其所控制的可滚动组件所使用的 [ScrollPosition]。例如，[PageController] 重写了此函数，以返回一个面向分页的滚动位置子类，从而在可滚动组件调整大小时保持同一页可见。
 
-By default, returns a [ScrollPositionWithSingleContext].
+默认情况下，返回一个 [ScrollPositionWithSingleContext]。
 
-The arguments are generally passed to the [ScrollPosition] being created:
+这些参数通常会被传递给正在创建的 [ScrollPosition]：
 
-- `physics`: An instance of [ScrollPhysics] that determines how the [ScrollPosition] should react to user interactions, how it should simulate scrolling when released or flung, etc. The value will not be null. It typically comes from the [ScrollView] or other widget that creates the [Scrollable], or, if none was provided, from the ambient [ScrollConfiguration].
-- `context`: A [ScrollContext] used for communicating with the object that is to own the [ScrollPosition] (typically, this is the [Scrollable] itself).
-- `oldPosition`: If this is not the first time a [ScrollPosition] has been created for this [Scrollable], this will be the previous instance. This is used when the environment has changed and the [Scrollable] needs to recreate the [ScrollPosition] object. It is null the first time the [ScrollPosition] is created.
+- `physics`：一个 [ScrollPhysics] 实例，决定 [ScrollPosition] 应如何响应用户交互、在松手或甩动后应如何模拟滚动等。该值不会为 null，通常来自创建 [Scrollable] 的 [ScrollView] 或其他组件；若未提供，则来自环境中的 [ScrollConfiguration]。
+- `context`：用于与将要持有该 [ScrollPosition] 的对象（通常就是 [Scrollable] 本身）通信的 [ScrollContext]。
+- `oldPosition`：如果这不是首次为该 [Scrollable] 创建 [ScrollPosition]，此参数就是上一个实例。当环境发生变化、[Scrollable] 需要重新创建 [ScrollPosition] 对象时会用到它。首次创建 [ScrollPosition] 时该值为 null。
 
 ### debugFillDescription
 
@@ -173,11 +182,11 @@ The arguments are generally passed to the [ScrollPosition] being created:
 void debugFillDescription(List<String> description)
 ```
 
-Add additional information to the given description for use by [toString].
+向给定的描述中添加额外信息，供 [toString] 使用。
 
-This method makes it easier for subclasses to coordinate to provide a high-quality [toString] implementation. The [toString] implementation on the [ScrollController] base class calls [debugFillDescription] to collect useful information from subclasses to incorporate into its return value.
+此方法使子类更容易协同提供高质量的 [toString] 实现。[ScrollController] 基类的 [toString] 实现会调用 [debugFillDescription]，以收集来自子类的有用信息并纳入其返回值中。
 
-Implementations of this method should start with a call to the inherited method, as in `super.debugFillDescription(description)`.
+此方法的实现应以调用继承方法开始，如 `super.debugFillDescription(description)`。
 
 ### detach
 
@@ -185,9 +194,9 @@ Implementations of this method should start with a call to the inherited method,
 void detach(ScrollPosition position)
 ```
 
-Unregister the given position with this controller.
+将给定的位置从此控制器中注销。
 
-After this function returns, the [animateTo] and [jumpTo] methods on this controller will not manipulate the given position.
+此函数返回后，该控制器上的 [animateTo] 和 [jumpTo] 方法将不再操作给定的这个位置。
 
 ### jumpTo
 
@@ -195,11 +204,10 @@ After this function returns, the [animateTo] and [jumpTo] methods on this contro
 void jumpTo(double value)
 ```
 
-Jumps the scroll position from its current value to the given value, without animation, and without checking if the new value is in range.
+将滚动位置从当前值直接跳转到给定值，不做动画，也不检查新值是否在有效范围内。
 
-Any active animation is canceled. If the user is currently scrolling, that action is canceled.
+任何正在进行的动画都会被取消。如果用户当前正在滚动，该操作也会被取消。
 
-If this method changes the scroll position, a sequence of start/update/end scroll notifications will be dispatched. No overscroll notifications can be generated by this method.
+如果此方法改变了滚动位置，将会依次分发开始/更新/结束滚动通知。此方法不会产生任何过滚动通知。
 
-Immediately after the jump, a ballistic activity is started, in case the value was out of range.
-
+跳转完成后会立即启动一个惯性滚动（ballistic）活动，以防该值超出了有效范围。

@@ -3,18 +3,18 @@ title: MenuController
 slug: MenuController-class
 ---
 
-A controller used to manage a menu created by a subclass of [RawMenuAnchor], such as [MenuAnchor], [MenuBar], [SubmenuButton].
+用于管理由 [RawMenuAnchor] 子类（例如 [MenuAnchor]、[MenuBar]、[SubmenuButton]）创建的菜单的控制器。
 
-A [MenuController] is used to control and interrogate a menu after it has been created, with methods such as [open] and [close], and state accessors like [isOpen].
+[MenuController] 用于在菜单创建后对其进行控制和查询，提供 [open]、[close] 等方法，以及 [isOpen] 等状态访问器。
 
-[MenuController.maybeOf] can be used to retrieve a controller from the [BuildContext] of a widget that is a descendant of a [MenuAnchor], [MenuBar], [SubmenuButton], or [RawMenuAnchor]. Doing so will not establish a dependency relationship.
+可以使用 [MenuController.maybeOf]，从 [MenuAnchor]、[MenuBar]、[SubmenuButton] 或 [RawMenuAnchor] 的后代组件的 [BuildContext] 中获取控制器。这样做不会建立依赖关系。
 
-See also:
+另请参阅：
 
-- [MenuAnchor], a menu anchor that follows the Material Design guidelines.
-- [MenuBar], a widget that creates a menu bar that can take an optional [MenuController].
-- [SubmenuButton], a widget that has a button that manages a submenu.
-- [RawMenuAnchor], a widget that defines a region that has submenu.
+- [MenuAnchor]：遵循 Material Design 规范的菜单锚点。
+- [MenuBar]：创建菜单栏、可选接收 [MenuController] 的组件。
+- [SubmenuButton]：带有管理子菜单按钮的组件。
+- [RawMenuAnchor]：定义具有子菜单的区域的组件。
 
 ## 静态方法
 
@@ -24,9 +24,9 @@ See also:
 bool? maybeIsOpenOf(BuildContext context)
 ```
 
-Returns the value of [MenuController.isOpen] of the ancestor [RawMenuAnchor] or [RawMenuAnchorGroup] nearest to the given `context`, if one exists. Otherwise, returns null.
+返回距给定 `context` 最近的祖先 [RawMenuAnchor] 或 [RawMenuAnchorGroup]（如果存在）的 [MenuController.isOpen] 值；否则返回 null。
 
-This method will establish a dependency relationship, so the calling widget will rebuild when the menu opens and closes.
+该方法会建立依赖关系，因此调用方组件会在菜单打开和关闭时重建。
 
 ### maybeOf
 
@@ -34,15 +34,16 @@ This method will establish a dependency relationship, so the calling widget will
 MenuController? maybeOf(BuildContext context)
 ```
 
-Returns the [MenuController] of the ancestor [RawMenuAnchor] nearest to the given `context`, if one exists. Otherwise, returns null.
+返回距给定 `context` 最近的祖先 [RawMenuAnchor] 的 [MenuController]（如果存在）；否则返回 null。
 
-This method will not establish a dependency relationship, so the calling widget will not rebuild when the menu opens and closes, nor when the [MenuController] changes.
+该方法不会建立依赖关系，因此调用方组件不会在菜单打开、关闭或 [MenuController] 变化时重建。
 
 ## 实例属性
 
 ### isOpen
-no setter
-Whether or not the menu associated with this [MenuController] is open.
+
+无 setter
+与该 [MenuController] 关联的菜单是否处于打开状态。
 
 ## 实例方法
 
@@ -52,11 +53,11 @@ Whether or not the menu associated with this [MenuController] is open.
 void close()
 ```
 
-Close the menu that this [MenuController] is associated with.
+关闭与该 [MenuController] 关联的菜单。
 
-Associating with a menu is done by passing a [MenuController] to a [MenuAnchor], [RawMenuAnchor], or [RawMenuAnchorGroup].
+通过将 [MenuController] 传给 [MenuAnchor]、[RawMenuAnchor] 或 [RawMenuAnchorGroup] 即可建立关联。
 
-If the menu's anchor point is scrolled by an ancestor, or the view changes size, then any open menu will automatically close.
+如果菜单的锚点因祖先滚动，或视图尺寸发生变化，任何已打开的菜单都会自动关闭。
 
 ### closeChildren
 
@@ -64,7 +65,7 @@ If the menu's anchor point is scrolled by an ancestor, or the view changes size,
 void closeChildren()
 ```
 
-Close the children of the menu associated with this [MenuController], without closing the menu itself.
+关闭与该 [MenuController] 关联的菜单的子菜单，但不关闭菜单本身。
 
 ### open
 
@@ -72,11 +73,10 @@ Close the children of the menu associated with this [MenuController], without cl
 void open({Offset? position})
 ```
 
-Opens the menu that this [MenuController] is associated with.
+打开与该 [MenuController] 关联的菜单。
 
-If `position` is given, then the menu will open at the position given, in the coordinate space of the [RawMenuAnchor] that this controller is attached to.
+如果给定了 `position`，菜单会在该控制器所附加的 [RawMenuAnchor] 坐标空间中的这一位置打开。
 
-If given, the `position` will override the [MenuAnchor.alignmentOffset] given to the [MenuAnchor].
+如果给定了 `position`，它会覆盖传给 [MenuAnchor] 的 [MenuAnchor.alignmentOffset]。
 
-If the menu's anchor point is scrolled by an ancestor, or the view changes size, then any open menu will automatically close.
-
+如果菜单的锚点因祖先滚动，或视图尺寸发生变化，任何已打开的菜单都会自动关闭。

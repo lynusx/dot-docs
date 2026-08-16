@@ -3,28 +3,28 @@ title: TreeSliver
 slug: TreeSliver-class
 ---
 
-A widget that displays [TreeSliverNode]s that expand and collapse in a vertically and horizontally scrolling [Viewport].
+一个用于在可垂直和水平滚动的 [Viewport] 中显示可展开和折叠的 [TreeSliverNode] 的组件。
 
-The type [T] correlates to the type of [TreeSliver] and [TreeSliverNode], representing the type of [TreeSliverNode.content].
+类型 [T] 与 [TreeSliver] 和 [TreeSliverNode] 的类型相关联，表示 [TreeSliverNode.content] 的类型。
 
-The rows of the tree are laid out on demand by the [Viewport]'s render object, using [TreeSliver.treeNodeBuilder]. This will only be called for the nodes that are visible, or within the [Viewport.cacheExtent].
+树的各行由 [Viewport] 的渲染对象按需布局，使用的是 [TreeSliver.treeNodeBuilder]。该 builder 只会为可见节点，或位于 [Viewport.cacheExtent] 范围内的节点调用。
 
-The [TreeSliver.treeNodeBuilder] returns the [Widget] that represents the given [TreeSliverNode].
+[TreeSliver.treeNodeBuilder] 返回代表给定 [TreeSliverNode] 的 [Widget]。
 
-The [TreeSliver.treeRowExtentBuilder] returns a double representing the extent of a given node in the main axis.
+[TreeSliver.treeRowExtentBuilder] 返回一个 double 值，表示给定节点在主轴上的范围。
 
-Providing a [TreeSliverController] will enable querying and controlling the state of nodes in the tree.
+提供 [TreeSliverController] 后，即可查询和控制树中各节点的状态。
 
-A [TreeSliver] only supports a vertical axis direction of [AxisDirection.down] and a horizontal axis direction of [AxisDirection.right].
+[TreeSliver] 仅支持垂直方向为 [AxisDirection.down]、水平方向为 [AxisDirection.right] 的轴方向。
 
 {@tool dartpad}
-This example uses a [TreeSliver] to display nodes, highlighting nodes as they are selected.
+本示例使用 [TreeSliver] 显示节点，并在节点被选中时高亮显示。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_tree.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-This example shows a highly customized [TreeSliver] configured to [TreeSliverIndentationType.none]. This allows the indentation to be handled by the developer in [TreeSliver.treeNodeBuilder], where a decoration is used to fill the indented space.
+本示例展示了一个高度自定义的 [TreeSliver]，其配置为 [TreeSliverIndentationType.none]。这使得缩进可以由开发者在 [TreeSliver.treeNodeBuilder] 中自行处理，其中使用了一个装饰效果来填充缩进空间。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_tree.1.dart **
 {@end-tool}
@@ -54,18 +54,21 @@ const TreeSliver({
 })
 ```
 
-Creates an instance of a [TreeSliver] for displaying [TreeSliverNode]s that animate expanding and collapsing of nodes.
+创建一个 [TreeSliver] 实例，用于显示节点展开和折叠带有动画效果的 [TreeSliverNode]。
 
 ## 静态属性
 
 ### defaultAnimationCurve
-A default of [Curves.linear], which is used in the tree's expanding and collapsing node animation.
+
+默认值为 [Curves.linear]，用于树的节点展开和折叠动画。
 
 ### defaultAnimationDuration
-A default [Duration] of 150 milliseconds, which is used in the tree's expanding and collapsing node animation.
+
+默认 [Duration] 为 150 毫秒，用于树的节点展开和折叠动画。
 
 ### defaultToggleAnimationStyle
-The default [AnimationStyle] used for node expand and collapse animations, when one has not been provided in [toggleAnimationStyle].
+
+当 [toggleAnimationStyle] 未提供时，用于节点展开和折叠动画的默认 [AnimationStyle]。
 
 ## 静态方法
 
@@ -79,11 +82,11 @@ Widget defaultTreeNodeBuilder(
 )
 ```
 
-Returns the default tree row for a given [TreeSliverNode].
+返回给定 [TreeSliverNode] 的默认树行。
 
-Used by [TreeSliver.treeNodeBuilder].
+由 [TreeSliver.treeNodeBuilder] 使用。
 
-This will return a [Row] containing the [toString] of [TreeSliverNode.content]. If the [TreeSliverNode] is a parent of additional nodes, a arrow icon will precede the content, and will trigger an expand and collapse animation when tapped.
+该方法会返回一个 [Row]，其中包含 [TreeSliverNode.content] 的 [toString]。如果该 [TreeSliverNode] 是其他节点的父节点，内容前面会有一个箭头图标，点击该图标会触发展开和折叠动画。
 
 ### defaultTreeRowExtentBuilder
 
@@ -94,9 +97,9 @@ double defaultTreeRowExtentBuilder(
 )
 ```
 
-Returns the fixed default extent for rows in the tree, which is 40 pixels.
+返回树中各行的固定默认范围，即 40 像素。
 
-Used by [TreeSliver.treeRowExtentBuilder].
+由 [TreeSliver.treeRowExtentBuilder] 使用。
 
 ### wrapChildToToggleNode
 
@@ -107,70 +110,82 @@ Widget wrapChildToToggleNode({
 })
 ```
 
-A wrapper method for triggering the expansion or collapse of a [TreeSliverNode].
+用于触发 [TreeSliverNode] 展开或折叠的包装方法。
 
-Used as part of [TreeSliver.defaultTreeNodeBuilder] to wrap the leading icon of parent [TreeSliverNode]s such that tapping on it triggers the animation.
+作为 [TreeSliver.defaultTreeNodeBuilder] 的一部分，用于包装父级 [TreeSliverNode] 的前导图标，使点击该图标时触发动画。
 
-If defining your own [TreeSliver.treeNodeBuilder], this method can be used to wrap any part, or all, of the returned widget in order to trigger the change in state for the node.
+如果你要定义自己的 [TreeSliver.treeNodeBuilder]，可以使用此方法包装所返回组件的部分或全部内容，以便触发该节点的状态变化。
 
 ## 实例属性
 
 ### addAutomaticKeepAlives
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addAutomaticKeepAlives}
 
 ### addRepaintBoundaries
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addRepaintBoundaries}
 
 ### addSemanticIndexes
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.addSemanticIndexes}
 
 ### controller
-If provided, the controller can be used to expand and collapse [TreeSliverNode]s, or lookup information about the current state of the [TreeSliver].
+
+如果提供了该 controller，就可以用它来展开和折叠 [TreeSliverNode]，或查询 [TreeSliver] 当前状态的相关信息。
 
 ### findChildIndexCallback
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.findChildIndexCallback}
 
 ### indentation
-The number of pixels children will be offset by in the cross axis based on their [TreeSliverNode.depth].
+
+子节点根据其 [TreeSliverNode.depth] 在交叉轴上偏移的像素数。
 
 {@macro flutter.rendering.TreeSliverIndentationType}
 
 ### onNodeToggle
-Called when a [TreeSliverNode] expands or collapses.
 
-This will not be called if a [TreeSliverNode] does not have any children.
+当某个 [TreeSliverNode] 展开或折叠时调用。
+
+如果某个 [TreeSliverNode] 没有任何子节点，则不会调用该回调。
 
 ### semanticIndexCallback
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.semanticIndexCallback}
 
 ### semanticIndexOffset
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.semanticIndexOffset}
 
 ### toggleAnimationStyle
-The default [AnimationStyle] for expanding and collapsing nodes in the [TreeSliver].
 
-The default [AnimationStyle.duration] uses [TreeSliver.defaultAnimationDuration], which is 150 milliseconds.
+[TreeSliver] 中节点展开和折叠的默认 [AnimationStyle]。
 
-The default [AnimationStyle.curve] uses [TreeSliver.defaultAnimationCurve], which is [Curves.linear].
+默认的 [AnimationStyle.duration] 使用 [TreeSliver.defaultAnimationDuration]，即 150 毫秒。
 
-To disable the tree animation, use [AnimationStyle.noAnimation].
+默认的 [AnimationStyle.curve] 使用 [TreeSliver.defaultAnimationCurve]，即 [Curves.linear]。
+
+要禁用树的动画，可使用 [AnimationStyle.noAnimation]。
 
 ### tree
-The list of [TreeSliverNode]s that may be displayed in the [TreeSliver].
 
-Beyond root nodes, whether or not a given [TreeSliverNode] is displayed depends on the [TreeSliverNode.isExpanded] value of its parent. The [TreeSliver] will set the [TreeSliverNode.parent] and [TreeSliverNode.depth] as nodes are built on demand to ensure the integrity of the tree.
+[TreeSliver] 中可能显示的 [TreeSliverNode] 列表。
+
+除根节点外，某个给定 [TreeSliverNode] 是否显示，取决于其父节点的 [TreeSliverNode.isExpanded] 值。在按需构建节点时，[TreeSliver] 会设置 [TreeSliverNode.parent] 和 [TreeSliverNode.depth]，以确保树结构的完整性。
 
 ### treeNodeBuilder
-Called to build and entry of the [TreeSliver] for the given node.
 
-By default, if this is unset, the [TreeSliver.defaultTreeNodeBuilder] is used.
+用于为给定节点构建 [TreeSliver] 条目时调用。
+
+默认情况下，如果未设置该属性，则使用 [TreeSliver.defaultTreeNodeBuilder]。
 
 ### treeRowExtentBuilder
-Called to calculate the extent of the widget built for the given [TreeSliverNode].
 
-By default, if this is unset, the [TreeSliver.defaultTreeRowExtentBuilder] is used.
+用于计算给定 [TreeSliverNode] 所构建组件范围时调用。
 
-See also:
+默认情况下，如果未设置该属性，则使用 [TreeSliver.defaultTreeRowExtentBuilder]。
 
-- [SliverVariedExtentList.itemExtentBuilder], a very similar method that allows users to dynamically compute extents on demand.
+另请参阅：
 
+- [SliverVariedExtentList.itemExtentBuilder]，一个非常类似的方法，允许用户按需动态计算范围。

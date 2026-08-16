@@ -3,69 +3,72 @@ title: RestorationMixin
 slug: RestorationMixin-mixin
 ---
 
-Manages the restoration data for a [State] object of a [StatefulWidget].
+管理某个 [StatefulWidget] 的 [State] 对象的恢复数据。
 
-Restoration data can be serialized out and, at a later point in time, be used to restore the stateful members in the [State] object to the same values they had when the data was generated.
+恢复数据可以被序列化输出，并在之后的某个时间点用于将 [State] 对象中的有状态成员恢复为生成该数据时的相同值。
 
-This mixin organizes the restoration data of a [State] object in [RestorableProperty]. All the information that the [State] object wants to get restored during state restoration need to be saved in a subclass of [RestorableProperty]. For example, to restore the count value in a counter app, that value should be stored in a member variable of type [RestorableInt] instead of a plain member variable of type [int].
+该 mixin 会将 [State] 对象的恢复数据组织在 [RestorableProperty] 中。[State] 对象希望在状态恢复期间恢复的所有信息，都需要保存在 [RestorableProperty] 的子类中。例如，要恢复某个计数器应用中的计数值，该值应当存储在一个类型为 [RestorableInt] 的成员变量中，而不是一个类型为 [int] 的普通成员变量中。
 
-The mixin ensures that the current values of the [RestorableProperty]s are serialized as part of the restoration state. It is up to the [State] to ensure that the data stored in the properties is always up to date. When the widget is restored from previously generated restoration data, the values of the [RestorableProperty]s are automatically restored to the values that had when the restoration data was serialized out.
+该 mixin 确保 [RestorableProperty] 的当前值会作为恢复状态的一部分被序列化。至于属性中存储的数据是否始终保持最新，则由 [State] 自行负责。当组件根据先前生成的恢复数据进行恢复时，[RestorableProperty] 的值会自动恢复为恢复数据被序列化输出时的值。
 
-Within a [State] that uses this mixin, [RestorableProperty]s are usually instantiated to initialize member variables. Users of the mixin must override [restoreState] and register their previously instantiated [RestorableProperty]s in this method by calling [registerForRestoration]. The mixin calls this method for the first time right after [State.initState]. After registration, the values stored in the property have either been restored to their previous value or - if no restoration data for restoring is available - they are initialized with a property-specific default value. At the end of a [State] object's life cycle, all restorable properties must be disposed in [State.dispose].
+在使用该 mixin 的 [State] 中，[RestorableProperty] 通常在初始化成员变量时被实例化。该 mixin 的使用者必须重写 [restoreState]，并在此方法中通过调用 [registerForRestoration] 注册之前实例化的 [RestorableProperty]。该 mixin 会在 [State.initState] 之后立即首次调用此方法。注册完成后，属性中存储的值要么已恢复为其先前的值，要么——如果没有可用于恢复的恢复数据——会被初始化为该属性特定的默认值。在 [State] 对象生命周期结束时，所有可恢复属性都必须在 [State.dispose] 中被销毁。
 
-In addition to being invoked right after [State.initState], [restoreState] is invoked again when new restoration data has been provided to the mixin. When this happens, the [State] object must re-register all properties with [registerForRestoration] again to restore them to their previous values as described by the new restoration data. All initialization logic that depends on the current value of a restorable property should be included in the [restoreState] method to ensure it re-executes when the properties are restored to a different value during the life time of the [State] object.
+除了在 [State.initState] 之后立即被调用之外，每当有新的恢复数据提供给该 mixin 时，[restoreState] 也会再次被调用。这种情况发生时，[State] 对象必须再次通过 [registerForRestoration] 重新注册所有属性，以将它们恢复为新恢复数据所描述的先前值。所有依赖某个可恢复属性当前值的初始化逻辑都应当放在 [restoreState] 方法中，以确保在 [State] 对象生命周期内属性被恢复为不同值时，这些逻辑能够重新执行。
 
-Internally, the mixin stores the restoration data from all registered properties in a [RestorationBucket] claimed from the surrounding [RestorationScope] using the [State]-provided [restorationId]. The [restorationId] must be unique in the surrounding [RestorationScope]. State restoration is disabled for the [State] object using this mixin if [restorationId] is null or when there is no surrounding [RestorationScope]. In that case, the values of the registered properties will not be restored during state restoration.
+在内部，该 mixin 会使用 [State] 提供的 [restorationId]，从外层 [RestorationScope] 获取一个 [RestorationBucket]，并将所有已注册属性的恢复数据存储在其中。该 [restorationId] 在外层 [RestorationScope] 中必须唯一。如果 [restorationId] 为 null，或者不存在外层 [RestorationScope]，则使用该 mixin 的 [State] 对象的状态恢复功能会被禁用。在这种情况下，已注册属性的值在状态恢复期间将不会被恢复。
 
-The [RestorationBucket] used to store the registered properties is available via the [bucket] getter. Interacting directly with the bucket is uncommon, but the [State] object may make this bucket available for its descendants to claim child buckets from. For that, the [bucket] is injected into the widget tree in [State.build] with the help of an [UnmanagedRestorationScope].
+用于存储已注册属性的 [RestorationBucket] 可通过 [bucket] getter 获取。直接操作该 bucket 并不常见，不过 [State] 对象可以将该 bucket 提供给其后代，供它们获取子 bucket。为此，会借助 [UnmanagedRestorationScope]，在 [State.build] 中将 [bucket] 注入组件树。
 
-The [bucket] getter returns null if state restoration is turned off. If state restoration is turned on or off during the lifetime of the widget (e.g. because [restorationId] changes from null to non-null) the value returned by the getter will also change from null to non-null or vice versa. The mixin calls [didToggleBucket] on itself to notify the [State] object about this change. Overriding this method is not necessary as long as the [State] object does not directly interact with the [bucket].
+如果状态恢复功能已关闭，[bucket] getter 会返回 null。如果在组件生命周期内状态恢复功能被开启或关闭（例如因为 [restorationId] 从 null 变为非 null），该 getter 返回的值也会相应地在 null 和非 null 之间切换。此时该 mixin 会自行调用 [didToggleBucket]，以将这一变化通知给 [State] 对象。只要 [State] 对象不直接操作 [bucket]，就无需重写此方法。
 
-Whenever the value returned by [restorationId] changes, [didUpdateRestorationId] must be called (unless the change already triggers a call to [didUpdateWidget]).
+每当 [restorationId] 返回的值发生变化时，都必须调用 [didUpdateRestorationId]（除非该变化已经触发了对 [didUpdateWidget] 的调用）。
 
 {@tool dartpad}
-This example demonstrates how to make a simple counter app restorable by using the [RestorationMixin] and a [RestorableInt].
+本示例演示了如何使用 [RestorationMixin] 和 [RestorableInt] 让一个简单的计数器应用支持状态恢复。
 
 ** See code in examples/api/lib/widgets/restoration/restoration_mixin.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RestorableProperty], which is the base class for all restoration properties managed by this mixin.
-- [RestorationManager], which describes how state restoration in Flutter works.
-- [RestorationScope], which creates a new namespace for restoration IDs in the widget tree.
+- [RestorableProperty]，该 mixin 所管理的所有恢复属性的基类。
+- [RestorationManager]，介绍了 Flutter 中状态恢复的工作原理。
+- [RestorationScope]，在组件树中为恢复 ID 创建一个新的命名空间。
 
 ## 实例属性
 
 ### bucket
-no setter
-The [RestorationBucket] used for the restoration data of the [RestorableProperty]s registered to this mixin.
 
-The bucket has been claimed from the surrounding [RestorationScope] using [restorationId].
+无 setter
+用于存储注册到该 mixin 的 [RestorableProperty] 的恢复数据的 [RestorationBucket]。
 
-The getter returns null if state restoration is turned off. When state restoration is turned on or off during the lifetime of this mixin (and hence the return value of this getter switches between null and non-null) [didToggleBucket] is called.
+该 bucket 是使用 [restorationId] 从外层 [RestorationScope] 获取的。
 
-Interacting directly with this bucket is uncommon. However, the bucket may be injected into the widget tree in the [State]'s `build` method using an [UnmanagedRestorationScope]. That allows descendants to claim child buckets from this bucket for their own restoration needs.
+如果状态恢复功能已关闭，该 getter 会返回 null。当该 mixin 在其生命周期内开启或关闭状态恢复功能时（因此该 getter 的返回值在 null 与非 null 之间切换时），会调用 [didToggleBucket]。
+
+直接操作该 bucket 并不常见。不过，可以借助 [UnmanagedRestorationScope]，在 [State] 的 `build` 方法中将该 bucket 注入组件树，从而允许后代从该 bucket 获取子 bucket，以满足自身的恢复需求。
 
 ### restorationId
-no setter
-The restoration ID used for the [RestorationBucket] in which the mixin will store the restoration data of all registered properties.
 
-The restoration ID is used to claim a child [RestorationScope] from the surrounding [RestorationScope] (accessed via [RestorationScope.of]) and the ID must be unique in that scope (otherwise an exception is triggered in debug mode).
+无 setter
+用于存储该 mixin 中所有已注册属性恢复数据的 [RestorationBucket] 所使用的恢复 ID。
 
-State restoration for this mixin is turned off when this getter returns null or when there is no surrounding [RestorationScope] available. When state restoration is turned off, the values of the registered properties cannot be restored.
+该恢复 ID 用于从外层 [RestorationScope]（通过 [RestorationScope.of] 访问）获取一个子 [RestorationScope]，且该 ID 在该作用域内必须唯一（否则在调试模式下会触发异常）。
 
-Whenever the value returned by this getter changes, [didUpdateRestorationId] must be called unless the (unless the change already triggered a call to [didUpdateWidget]).
+如果该 getter 返回 null，或者不存在可用的外层 [RestorationScope]，则该 mixin 的状态恢复功能会被关闭。当状态恢复功能关闭时，已注册属性的值将无法被恢复。
 
-The restoration ID returned by this getter is often provided in the constructor of the [StatefulWidget] that this [State] object is associated with.
+每当该 getter 返回的值发生变化时，都必须调用 [didUpdateRestorationId]（除非该变化已经触发了对 [didUpdateWidget] 的调用）。
+
+该 getter 返回的恢复 ID 通常是在该 [State] 对象所关联的 [StatefulWidget] 的构造函数中提供的。
 
 ### restorePending
-no setter
-Whether [restoreState] will be called at the beginning of the next build phase.
 
-Returns true when new restoration data has been provided to the mixin, but the registered [RestorableProperty]s have not been restored to their new values (as described by the new restoration data) yet. The properties will get the values restored when [restoreState] is invoked at the beginning of the next build cycle.
+无 setter
+是否会在下一次构建阶段开始时调用 [restoreState]。
 
-While this is true, [bucket] will also still return the old bucket with the old restoration data. It will update to the new bucket with the new data just before [restoreState] is invoked.
+当有新的恢复数据提供给该 mixin，但已注册的 [RestorableProperty] 尚未恢复为新恢复数据所描述的新值时，返回 true。当下一次构建周期开始时调用 [restoreState] 后，这些属性就会恢复相应的值。
+
+在此值为 true 期间，[bucket] 仍会返回带有旧恢复数据的旧 bucket。它会在 [restoreState] 被调用之前更新为带有新数据的新 bucket。
 
 ## 实例方法
 
@@ -75,15 +78,15 @@ While this is true, [bucket] will also still return the old bucket with the old 
 void didToggleBucket(RestorationBucket? oldBucket)
 ```
 
-Called when [bucket] switches between null and non-null values.
+当 [bucket] 在 null 与非 null 值之间切换时调用。
 
-[State] objects that wish to directly interact with the bucket may override this method to store additional values in the bucket when one becomes available or to save values stored in a bucket elsewhere when the bucket goes away. This is uncommon and storing those values in [RestorableProperty]s should be considered instead.
+希望直接操作该 bucket 的 [State] 对象可以重写此方法，以便在有新 bucket 可用时向其中存储额外的值，或者在该 bucket 消失时将存储在其中的值保存到别处。这种做法并不常见，应当优先考虑将这些值存储在 [RestorableProperty] 中。
 
-The `oldBucket` is provided to the method when the [bucket] getter changes from non-null to null. The `oldBucket` argument is null when the [bucket] changes from null to non-null.
+当 [bucket] getter 从非 null 变为 null 时，会向此方法提供 `oldBucket`。当 [bucket] 从 null 变为非 null 时，`oldBucket` 参数为 null。
 
-See also:
+另请参阅：
 
-- [restoreState], which is called when the [bucket] changes from one non-null value to another non-null value.
+- [restoreState]，当 [bucket] 从一个非 null 值变为另一个非 null 值时会调用它。
 
 ### didUpdateRestorationId
 
@@ -91,9 +94,9 @@ See also:
 void didUpdateRestorationId()
 ```
 
-Must be called when the value returned by [restorationId] changes.
+当 [restorationId] 返回的值发生变化时，必须调用此方法。
 
-This method is automatically called from [didUpdateWidget]. Therefore, manually invoking this method may be omitted when the change in [restorationId] was caused by an updated widget.
+该方法会由 [didUpdateWidget] 自动调用。因此，如果 [restorationId] 的变化是由组件更新引起的，则可以省略对此方法的手动调用。
 
 ### registerForRestoration
 
@@ -104,15 +107,15 @@ void registerForRestoration(
 )
 ```
 
-Registers a [RestorableProperty] for state restoration.
+为状态恢复注册一个 [RestorableProperty]。
 
-The registration associates the provided `property` with the provided `restorationId`. If restoration data is available for the provided `restorationId`, the property's value is restored to the value described by the restoration data. If no restoration data is available, the property will be initialized to a property-specific default value.
+此注册操作会将提供的 `property` 与提供的 `restorationId` 关联起来。如果存在该 `restorationId` 对应的恢复数据，该属性的值会恢复为恢复数据所描述的值。如果没有可用的恢复数据，该属性会被初始化为该属性特定的默认值。
 
-Each property within a [State] object must be registered under a unique ID. Only registered properties will have their values restored during state restoration.
+[State] 对象中的每个属性都必须以唯一的 ID 注册。只有已注册的属性才会在状态恢复期间恢复其值。
 
-Typically, this method is called from within [restoreState] to register all restorable properties of the owning [State] object. However, if a given [RestorableProperty] is only needed when certain conditions are met within the [State], [registerForRestoration] may also be called at any time after [restoreState] has been invoked for the first time.
+通常，此方法会在 [restoreState] 内部被调用，以注册所属 [State] 对象的所有可恢复属性。不过，如果某个 [RestorableProperty] 只在 [State] 内满足特定条件时才需要，也可以在首次调用 [restoreState] 之后的任意时刻调用 [registerForRestoration]。
 
-A property that has been registered outside of [restoreState] must be re-registered within [restoreState] the next time that method is called unless it has been unregistered with [unregisterFromRestoration].
+在 [restoreState] 之外注册的属性，除非已通过 [unregisterFromRestoration] 取消注册，否则必须在下一次调用 [restoreState] 时在该方法内重新注册。
 
 ### restoreState
 
@@ -120,17 +123,17 @@ A property that has been registered outside of [restoreState] must be re-registe
 void restoreState(RestorationBucket? oldBucket, bool initialRestore)
 ```
 
-Called to initialize or restore the [RestorableProperty]s used by the [State] object.
+用于初始化或恢复 [State] 对象所使用的 [RestorableProperty]。
 
-This method is always invoked at least once right after [State.initState] to register the [RestorableProperty]s with the mixin even when state restoration is turned off or no restoration data is available for this [State] object.
+即使状态恢复功能已关闭，或该 [State] 对象没有可用的恢复数据，此方法也总会在 [State.initState] 之后立即被调用至少一次，以便将 [RestorableProperty] 注册到该 mixin 中。
 
-Typically, [registerForRestoration] is called from this method to register all [RestorableProperty]s used by the [State] object with the mixin. The registration will either restore the property's value to the value described by the restoration data, if available, or, if no restoration data is available - initialize it to a property-specific default value.
+通常，会在此方法内调用 [registerForRestoration]，将 [State] 对象所使用的所有 [RestorableProperty] 注册到该 mixin 中。此注册操作要么会将该属性的值恢复为恢复数据所描述的值（如果有可用数据的话），要么——如果没有可用的恢复数据——会将其初始化为该属性特定的默认值。
 
-The method is called again whenever new restoration data (in the form of a new [bucket]) has been provided to the mixin. When that happens, the [State] object must re-register all previously registered properties, which will restore their values to the value described by the new restoration data.
+每当有新的恢复数据（以新 [bucket] 的形式）提供给该 mixin 时，此方法都会再次被调用。这种情况发生时，[State] 对象必须重新注册之前注册过的所有属性，这会将它们的值恢复为新恢复数据所描述的值。
 
-Since the method may change the value of the registered properties when new restoration state is provided, all initialization logic that depends on a specific value of a [RestorableProperty] should be included in this method. That way, that logic re-executes when the [RestorableProperty]s have their values restored from newly provided restoration data.
+由于当提供新的恢复状态时，此方法可能会更改已注册属性的值，因此所有依赖某个 [RestorableProperty] 特定值的初始化逻辑都应当包含在此方法中。这样，当 [RestorableProperty] 根据新提供的恢复数据恢复其值时，这些逻辑就能重新执行。
 
-The first time the method is invoked, the provided `oldBucket` argument is always null. In subsequent calls triggered by new restoration data in the form of a new bucket, the argument given is the previous value of [bucket].
+此方法首次被调用时，提供的 `oldBucket` 参数始终为 null。在之后由新恢复数据（以新 bucket 的形式）触发的调用中，提供的参数是 [bucket] 的前一个值。
 
 ### unregisterFromRestoration
 
@@ -138,9 +141,8 @@ The first time the method is invoked, the provided `oldBucket` argument is alway
 void unregisterFromRestoration(RestorableProperty<Object?> property)
 ```
 
-Unregisters a [RestorableProperty] from state restoration.
+将某个 [RestorableProperty] 从状态恢复中取消注册。
 
-The value of the `property` is removed from the restoration data and it will not be restored if that data is used in a future state restoration.
+`property` 的值会从恢复数据中移除，如果该数据在未来的状态恢复中被使用，该属性将不会被恢复。
 
-Calling this method is uncommon, but may be necessary if the data of a [RestorableProperty] is only relevant when the [State] object is in a certain state. When the data of a property is no longer necessary to restore the internal state of a [State] object, it may be removed from the restoration data by calling this method.
-
+调用此方法并不常见，但如果某个 [RestorableProperty] 的数据只在 [State] 对象处于特定状态时才有意义，则可能有必要这样做。当某个属性的数据不再需要用于恢复 [State] 对象的内部状态时，可以通过调用此方法将其从恢复数据中移除。

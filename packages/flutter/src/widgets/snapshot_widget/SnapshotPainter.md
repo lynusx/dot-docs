@@ -3,15 +3,15 @@ title: SnapshotPainter
 slug: SnapshotPainter-class
 ---
 
-A painter used to paint either a snapshot or the child widgets that would be a snapshot.
+一个画笔（painter），用于绘制快照，或绘制将被制成快照的那些子组件。
 
-The painter can call [notifyListeners] to have the [SnapshotWidget] re-paint (re-using the same raster). This allows animations to be performed without re-snapshotting of children. For certain scale or perspective changing transforms, such as a rotation, this can be significantly faster than performing the same animation at the widget level.
+该画笔可以调用 [notifyListeners]，使 [SnapshotWidget] 重新绘制（复用同一份光栅图）。这样便可以在不重新生成子组件快照的情况下执行动画。对于某些会改变缩放或透视的变换（例如旋转），这种方式比在组件层级执行同样的动画要快得多。
 
-By default, the [SnapshotWidget] includes a delegate that draws the child raster exactly as the child widgets would have been drawn. Nevertheless, this can also be used to efficiently transform the child raster and apply complex paint effects.
+默认情况下，[SnapshotWidget] 内置了一个委托（delegate），它会按照子组件本应被绘制的方式，原样绘制子组件的光栅图。不过，该委托同样可以用来高效地对子组件光栅图进行变换，并应用复杂的绘制效果。
 
 {@tool snippet}
 
-The following method shows how to efficiently rotate the child raster.
+以下方法展示了如何高效地旋转子组件的光栅图。
 
 ```dart
 void paint(PaintingContext context, Offset offset, Size size, ui.Image image, double pixelRatio) {
@@ -25,6 +25,7 @@ void paint(PaintingContext context, Offset offset, Size size, ui.Image image, do
   context.canvas.drawImageRect(image, src, dst, paint);
 }
 ```
+
 {@end-tool}
 
 ## 构造函数
@@ -35,7 +36,7 @@ void paint(PaintingContext context, Offset offset, Size size, ui.Image image, do
 SnapshotPainter()
 ```
 
-Creates an instance of [SnapshotPainter].
+创建一个 [SnapshotPainter] 实例。
 
 ## 实例方法
 
@@ -50,11 +51,11 @@ void paint(
 )
 ```
 
-Paint the child via [painter], applying any effects that would have been painted in [SnapshotPainter.paintSnapshot].
+通过 [painter] 绘制子组件，同时应用本应在 [SnapshotPainter.paintSnapshot] 中绘制的各种效果。
 
-This method is called when snapshotting is disabled, or when [SnapshotMode.permissive] is used and a child platform view prevents snapshotting.
+当快照功能被禁用时，或使用了 [SnapshotMode.permissive] 且某个子平台视图（platform view）阻止了快照生成时，会调用该方法。
 
-The [offset] and [size] are the location and dimensions of the render object.
+[offset] 和 [size] 分别是该渲染对象的位置和尺寸。
 
 ### paintSnapshot
 
@@ -69,13 +70,13 @@ void paintSnapshot(
 )
 ```
 
-Called whenever the [image] that represents a [SnapshotWidget]s child should be painted.
+每当代表 [SnapshotWidget] 子组件的 [image] 需要被绘制时调用。
 
-The image is rasterized at the physical pixel resolution and should be scaled down by [pixelRatio] to account for device independent pixels.
+该图像是以物理像素分辨率进行光栅化的，绘制时应按 [pixelRatio] 进行缩小，以适配设备无关像素（device independent pixel）。
 
 {@tool snippet}
 
-The following method shows how the default implementation of the delegate used by the [SnapshotPainter] paints the snapshot. This must account for the fact that the image width and height will be given in physical pixels, while the image must be painted with device independent pixels. That is, the width and height of the image is the widget and height of the provided `size`, multiplied by the `pixelRatio`. In addition, the actual size of the scene captured by the `image` is not `image.width` or `image.height`, but indeed `sourceSize`, because the former is a rounded inaccurate integer:
+以下方法展示了 [SnapshotPainter] 所使用委托的默认实现是如何绘制快照的。这里必须考虑到：图像的宽度和高度是以物理像素给出的，而绘制该图像时必须使用设备无关像素。也就是说，该图像的宽度和高度等于给定 `size` 的宽度和高度乘以 `pixelRatio`。此外，`image` 所捕获场景的实际尺寸并不是 `image.width` 或 `image.height`，而是 `sourceSize`，因为前者是经过四舍五入、并不精确的整数：
 
 ```dart
 void paint(PaintingContext context, Offset offset, Size size, ui.Image image, Size sourceSize, double pixelRatio) {
@@ -86,6 +87,7 @@ void paint(PaintingContext context, Offset offset, Size size, ui.Image image, Si
   context.canvas.drawImageRect(image, src, dst, paint);
 }
 ```
+
 {@end-tool}
 
 ### shouldRepaint
@@ -94,15 +96,14 @@ void paint(PaintingContext context, Offset offset, Size size, ui.Image image, Si
 bool shouldRepaint(covariant SnapshotPainter oldPainter)
 ```
 
-Called whenever a new instance of the snapshot widget delegate class is provided to the [SnapshotWidget] object, or any time that a new [SnapshotPainter] object is created with a new instance of the delegate class (which amounts to the same thing, because the latter is implemented in terms of the former).
+每当给 [SnapshotWidget] 对象提供了该快照组件委托类的新实例时，或每当用该委托类的新实例创建了新的 [SnapshotPainter] 对象时（这两种情况实质上等价，因为后者正是基于前者实现的），都会调用该方法。
 
-If the new instance represents different information than the old instance, then the method should return true, otherwise it should return false.
+如果新实例所代表的信息与旧实例不同，该方法应返回 true，否则应返回 false。
 
-If the method returns false, then the [paint] call might be optimized away.
+如果该方法返回 false，那么对 [paint] 的调用可能会被优化省略。
 
-It's possible that the [paint] method will get called even if [shouldRepaint] returns false (e.g. if an ancestor or descendant needed to be repainted). It's also possible that the [paint] method will get called without [shouldRepaint] being called at all (e.g. if the box changes size).
+即使 [shouldRepaint] 返回 false，[paint] 方法仍有可能被调用（例如某个祖先或后代需要重绘时）。同样，[paint] 方法也有可能在完全不调用 [shouldRepaint] 的情况下被调用（例如当该盒子的大小发生变化时）。
 
-Changing the delegate will not cause the child image retained by the [SnapshotWidget] to be updated. Instead, [SnapshotController.clear] can be used to force the generation of a new image.
+更换委托不会使 [SnapshotWidget] 所保留的子组件图像自动更新，而应使用 [SnapshotController.clear] 来强制生成新的图像。
 
-The `oldPainter` argument will never be null.
-
+`oldPainter` 参数永远不会为 null。

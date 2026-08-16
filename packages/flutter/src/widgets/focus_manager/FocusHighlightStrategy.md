@@ -3,16 +3,18 @@ title: FocusHighlightStrategy
 slug: FocusHighlightStrategy-enum
 ---
 
-An enum to describe how the current value of [FocusManager.highlightMode] is determined. The strategy is set on [FocusManager.highlightStrategy].
+一个用于描述如何确定 [FocusManager.highlightMode] 当前值的枚举。该策略是在 [FocusManager.highlightStrategy] 上设置的。
 
 ## 枚举值
 
 ### automatic
-Automatic switches between the various highlight modes based on the last kind of input that was received. This is the default.
+
+根据最近一次收到的输入类型自动在各种高亮模式之间切换。这是默认值。
 
 ### alwaysTouch
-[FocusManager.highlightMode] always returns [FocusHighlightMode.touch].
+
+[FocusManager.highlightMode] 始终返回 [FocusHighlightMode.touch]。
 
 ### alwaysTraditional
-[FocusManager.highlightMode] always returns [FocusHighlightMode.traditional].
 
+[FocusManager.highlightMode] 始终返回 [FocusHighlightMode.traditional]。

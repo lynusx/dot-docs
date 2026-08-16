@@ -3,12 +3,12 @@ title: DeleteCharacterIntent
 slug: DeleteCharacterIntent-class
 ---
 
-Deletes the character before or after the caret location, based on whether `forward` is true.
+根据 `forward` 是否为 true，删除插入符位置之前或之后的字符。
 
 {@template flutter.widgets.TextEditingIntents.logicalOrder}
 {@endtemplate}
 
-Typically a text field will not respond to this intent if it has no active caret ([TextSelection.isValid] is false for the current selection).
+如果文本框没有激活的插入符（即当前选区的 [TextSelection.isValid] 为 false），通常不会响应此 intent。
 
 ## 构造函数
 
@@ -18,5 +18,4 @@ Typically a text field will not respond to this intent if it has no active caret
 const DeleteCharacterIntent({required bool forward})
 ```
 
-Creates a [DeleteCharacterIntent].
-
+创建一个 [DeleteCharacterIntent]。

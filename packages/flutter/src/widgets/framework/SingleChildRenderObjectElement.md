@@ -3,11 +3,11 @@ title: SingleChildRenderObjectElement
 slug: SingleChildRenderObjectElement-class
 ---
 
-An [Element] that uses a [SingleChildRenderObjectWidget] as its configuration.
+以 [SingleChildRenderObjectWidget] 作为其配置的 [Element]。
 
-The child is optional.
+子组件是可选的。
 
-This element subclass can be used for [RenderObjectWidget]s whose [RenderObject]s use the [RenderObjectWithChildMixin] mixin. Such widgets are expected to inherit from [SingleChildRenderObjectWidget].
+这个元素子类可用于 [RenderObject] 使用了 [RenderObjectWithChildMixin] 混入的 [RenderObjectWidget]。这类组件应当继承自 [SingleChildRenderObjectWidget]。
 
 ## 构造函数
 
@@ -17,5 +17,4 @@ This element subclass can be used for [RenderObjectWidget]s whose [RenderObject]
 SingleChildRenderObjectElement(Widget widget)
 ```
 
-Creates an element that uses the given widget as its configuration.
-
+创建一个以给定组件作为其配置的元素。

@@ -3,9 +3,9 @@ title: RootElementMixin
 slug: RootElementMixin-mixin
 ---
 
-Mixin for the element at the root of the tree.
+供树的根节点元素使用的 Mixin。
 
-Only root elements may have their owner set explicitly. All other elements inherit their owner from their parent.
+只有根元素才能显式设置其 owner。所有其他元素都从其父级继承 owner。
 
 ## 实例方法
 
@@ -15,9 +15,8 @@ Only root elements may have their owner set explicitly. All other elements inher
 void assignOwner(BuildOwner owner)
 ```
 
-Set the owner of the element. The owner will be propagated to all the descendants of this element.
+设置该元素的 owner。该 owner 会传播给此元素的所有子孙元素。
 
-The owner manages the dirty elements list.
+owner 负责管理脏元素列表。
 
-The [WidgetsBinding] introduces the primary owner, [WidgetsBinding.buildOwner], and assigns it to the widget tree in the call to [runApp]. The binding is responsible for driving the build pipeline by calling the build owner's [BuildOwner.buildScope] method. See [WidgetsBinding.drawFrame].
-
+[WidgetsBinding] 引入了主 owner，即 [WidgetsBinding.buildOwner]，并在调用 [runApp] 时将其赋给组件树。绑定负责通过调用 build owner 的 [BuildOwner.buildScope] 方法来驱动构建流水线。参见 [WidgetsBinding.drawFrame]。

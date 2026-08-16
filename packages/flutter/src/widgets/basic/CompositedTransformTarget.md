@@ -3,21 +3,21 @@ title: CompositedTransformTarget
 slug: CompositedTransformTarget-class
 ---
 
-A widget that can be targeted by a [CompositedTransformFollower].
+一个可以被 [CompositedTransformFollower] 作为目标的组件。
 
-When this widget is composited during the compositing phase (which comes after the paint phase, as described in [WidgetsBinding.drawFrame]), it updates the [link] object so that any [CompositedTransformFollower] widgets that are subsequently composited in the same frame and were given the same [LayerLink] can position themselves at the same screen location.
+当该组件在合成阶段（compositing phase，紧随绘制阶段之后，具体见 [WidgetsBinding.drawFrame] 的说明）中被合成时，会更新 [link] 对象，使得任何在同一帧中随后被合成、且被指定了相同 [LayerLink] 的 [CompositedTransformFollower] 组件，都能将自身定位在同一屏幕位置。
 
-A single [CompositedTransformTarget] can be followed by multiple [CompositedTransformFollower] widgets.
+一个 [CompositedTransformTarget] 可以被多个 [CompositedTransformFollower] 组件跟随。
 
-The [CompositedTransformTarget] must come earlier in the paint order than any linked [CompositedTransformFollower]s.
+[CompositedTransformTarget] 在绘制顺序上必须早于任何与之关联的 [CompositedTransformFollower]。
 
 {@macro flutter.widgets.CompositedTransformFollower.overlayPortal}
 
-See also:
+另请参阅：
 
-- [CompositedTransformFollower], the widget that can target this one.
-- [LeaderLayer], the layer that implements this widget's logic.
-- [OverlayPortal.overlayChildLayoutBuilder], which achieves a similar target-following effect, but also allows the follower to be sized and positioned dynamically based on the target's size and position.
+- [CompositedTransformFollower]，可以以该组件为目标的组件。
+- [LeaderLayer]，实现该组件逻辑的图层。
+- [OverlayPortal.overlayChildLayoutBuilder]，它能实现类似的目标跟随效果，还允许根据目标的大小和位置动态调整跟随者的大小和位置。
 
 ## 构造函数
 
@@ -31,14 +31,14 @@ const CompositedTransformTarget({
 })
 ```
 
-Creates a composited transform target widget.
+创建一个合成变换目标组件。
 
-The [link] property must not be currently used by any other [CompositedTransformTarget] object that is in the tree.
+[link] 属性当前不能被组件树中任何其他 [CompositedTransformTarget] 对象使用。
 
 ## 实例属性
 
 ### link
-The link object that connects this [CompositedTransformTarget] with one or more [CompositedTransformFollower]s.
 
-The link must not be associated with another [CompositedTransformTarget] that is also being painted.
+将此 [CompositedTransformTarget] 与一个或多个 [CompositedTransformFollower] 连接起来的链接对象。
 
+该链接不能与另一个同时也在被绘制的 [CompositedTransformTarget] 关联。

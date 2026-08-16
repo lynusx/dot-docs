@@ -12,15 +12,14 @@ typedef AnimatedItemBuilder =
     )
 ```
 
-Signature for the builder callback used by [AnimatedList], [AnimatedList.separated] & [AnimatedGrid] to build their animated children.
+[AnimatedList]、[AnimatedList.separated] 与 [AnimatedGrid] 用于构建其带动画子组件的构建器回调签名。
 
-This signature is also used by [AnimatedList.separated] to build its separators and to animate their exit transition after their corresponding item has been removed.
+[AnimatedList.separated] 也用这个签名构建其分隔符，并在对应条目被移除后为分隔符的退出过渡播放动画。
 
-The [context] argument is the build context where the widget will be created, the [index] is the index of the item to be built, and the [animation] is an [Animation] that should be used to animate an entry transition for the widget that is built.
+[context] 参数是构建组件所在的构建上下文，[index] 是待构建条目的索引，[animation] 是一个 [Animation]，应当用它为所构建组件的进入过渡播放动画。
 
-For [AnimatedList.separated], the [index] is the index of the corresponding item of the separator that is built or removed. For [AnimatedList.separated] `removedSeparatorBuilder`, the [animation] should be used to animate an exit transition for the widget that is built.
+对于 [AnimatedList.separated]，[index] 是被构建或移除的分隔符所对应条目的索引。对于 [AnimatedList.separated] 的 `removedSeparatorBuilder`，应使用 [animation] 为所构建组件的退出过渡播放动画。
 
-See also:
+另请参阅：
 
-- [AnimatedRemovedItemBuilder], a builder that is for removing items with animations instead of adding them.
-
+- [AnimatedRemovedItemBuilder]，一个用于以动画方式移除条目而非添加条目的构建器。

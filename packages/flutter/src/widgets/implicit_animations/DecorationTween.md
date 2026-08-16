@@ -3,17 +3,17 @@ title: DecorationTween
 slug: DecorationTween-class
 ---
 
-An interpolation between two [Decoration]s.
+两个 [Decoration] 之间的插值。
 
-This class specializes the interpolation of [Tween<BoxConstraints>] to use [Decoration.lerp].
+这个类将 [Tween<BoxConstraints>] 的插值特化为使用 [Decoration.lerp]。
 
-For [ShapeDecoration]s which know how to [ShapeDecoration.lerpTo] or [ShapeDecoration.lerpFrom] each other, this will produce a smooth interpolation between decorations.
+对于知道如何通过 [ShapeDecoration.lerpTo] 或 [ShapeDecoration.lerpFrom] 相互插值的 [ShapeDecoration]，这会产生 decoration 之间的平滑插值。
 
-See also:
+另请参阅：
 
-- [Tween] for a discussion on how to use interpolation objects.
-- [ShapeDecoration], [RoundedRectangleBorder], [CircleBorder], and [StadiumBorder] for examples of shape borders that can be smoothly interpolated.
-- [BoxBorder] for a border that can only be smoothly interpolated between other [BoxBorder]s.
+- [Tween]，其中讨论了如何使用插值对象。
+- [ShapeDecoration]、[RoundedRectangleBorder]、[CircleBorder] 和 [StadiumBorder]，这些是可以平滑插值的形状边框示例。
+- [BoxBorder]，一种只能在其他 [BoxBorder] 之间平滑插值的边框。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ See also:
 DecorationTween({T? begin, T? end})
 ```
 
-Creates a decoration tween.
+创建一个 decoration tween。
 
-The [begin] and [end] properties may be null. If both are null, then the result is always null. If [end] is not null, then its lerping logic is used (via [Decoration.lerpTo]). Otherwise, [begin]'s lerping logic is used (via [Decoration.lerpFrom]).
+[begin] 和 [end] 属性可以为 null。如果两者都为 null，结果始终为 null。如果 [end] 非空，则使用其插值逻辑（通过 [Decoration.lerpTo]）。否则，使用 [begin] 的插值逻辑（通过 [Decoration.lerpFrom]）。
 
 ## 实例方法
 
@@ -36,5 +36,4 @@ Decoration lerp(double t)
 ```
 
 override
-Returns the value this variable has at the given animation clock value.
-
+返回该变量在给定动画时钟值下的值。

@@ -3,20 +3,20 @@ title: SliverSafeArea
 slug: SliverSafeArea-class
 ---
 
-A sliver that insets another sliver by sufficient padding to avoid intrusions by the operating system.
+一个通过施加足够内边距来使另一个 sliver 避开操作系统侵入区域的 sliver。
 
-For example, this will indent the sliver by enough to avoid the status bar at the top of the screen.
+例如，它会让 sliver 缩进足够的距离，以避开屏幕顶部的状态栏。
 
-It will also indent the sliver by the amount necessary to avoid The Notch on the iPhone X, or other similar creative physical features of the display.
+它同样会让 sliver 缩进足够的距离，以避开 iPhone X 的“刘海”（The Notch），或显示屏其他类似的特殊物理特征。
 
-When a [minimum] padding is specified, the greater of the minimum padding or the safe area padding will be applied.
+如果指定了 [minimum] 内边距，将应用该最小内边距与安全区域内边距二者中较大的一个。
 
-See also:
+另请参阅：
 
-- [SafeArea], for insetting box widgets to avoid operating system intrusions.
-- [SliverPadding], for insetting slivers in general.
-- [MediaQuery], from which the window padding is obtained.
-- [dart:ui.FlutterView.padding], which reports the padding from the operating system.
+- [SafeArea]，用于让盒状组件避开操作系统侵入区域。
+- [SliverPadding]，用于对 sliver 施加一般性的内边距。
+- [MediaQuery]，窗口内边距即从中获取。
+- [dart:ui.FlutterView.padding]，用于报告来自操作系统的内边距。
 
 ## 构造函数
 
@@ -34,29 +34,34 @@ const SliverSafeArea({
 })
 ```
 
-Creates a sliver that avoids operating system interfaces.
+创建一个避开操作系统界面元素的 sliver。
 
 ## 实例属性
 
 ### bottom
-Whether to avoid system intrusions on the bottom side of the screen.
+
+是否避开屏幕底部的系统侵入区域。
 
 ### left
-Whether to avoid system intrusions on the left.
+
+是否避开左侧的系统侵入区域。
 
 ### minimum
-This minimum padding to apply.
 
-The greater of the minimum padding and the media padding is be applied.
+要施加的最小内边距。
+
+将应用最小内边距与媒体内边距二者中较大的一个。
 
 ### right
-Whether to avoid system intrusions on the right.
+
+是否避开右侧的系统侵入区域。
 
 ### sliver
-The sliver below this sliver in the tree.
 
-The padding on the [MediaQuery] for the [sliver] will be suitably adjusted to zero out any sides that were avoided by this sliver.
+树中位于该 sliver 下方的 sliver。
+
+传递给 [sliver] 的 [MediaQuery] 内边距会相应调整，将该 sliver 已避开的那些边归零。
 
 ### top
-Whether to avoid system intrusions at the top of the screen, typically the system status bar.
 
+是否避开屏幕顶部的系统侵入区域，通常指系统状态栏。

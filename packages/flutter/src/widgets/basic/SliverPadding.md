@@ -3,16 +3,16 @@ title: SliverPadding
 slug: SliverPadding-class
 ---
 
-A sliver that applies padding on each side of another sliver.
+一个为另一个 sliver 的每一侧施加内边距的 sliver。
 
-Slivers are special-purpose widgets that can be combined using a [CustomScrollView] to create custom scroll effects. A [SliverPadding] is a basic sliver that insets another sliver by applying padding on each side.
+Sliver 是一类特殊用途的组件，可以通过 [CustomScrollView] 组合使用来创建自定义滚动效果。[SliverPadding] 是一个基础 sliver，它通过在每一侧施加内边距，将另一个 sliver 向内收缩。
 
 {@macro flutter.rendering.RenderSliverEdgeInsetsPadding}
 
-See also:
+另请参阅：
 
-- [CustomScrollView], which displays a scrollable list of slivers.
-- [Padding], the box version of this widget.
+- [CustomScrollView]，显示一个可滚动的 sliver 列表。
+- [Padding]，该组件对应的 box 版本。
 
 ## 构造函数
 
@@ -26,10 +26,10 @@ const SliverPadding({
 })
 ```
 
-Creates a sliver that applies padding on each side of another sliver.
+创建一个为另一个 sliver 的每一侧施加内边距的 sliver。
 
 ## 实例属性
 
 ### padding
-The amount of space by which to inset the child sliver.
 
+用于向内收缩子 sliver 的空间大小。

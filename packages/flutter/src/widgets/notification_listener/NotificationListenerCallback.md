@@ -8,9 +8,8 @@ typedef NotificationListenerCallback<T extends Notification> =
     bool Function(T notification)
 ```
 
-Signature for [Notification] listeners.
+[Notification] 监听器的函数签名。
 
-Return true to cancel the notification bubbling. Return false to allow the notification to continue to be dispatched to further ancestors.
+返回 true 以取消通知的冒泡传递；返回 false 则允许该通知继续分发给更上层的祖先。
 
-[NotificationListener] is useful when listening scroll events in [ListView],[NestedScrollView],[GridView] or any Scrolling widgets. Used by [NotificationListener.onNotification].
-
+在 [ListView]、[NestedScrollView]、[GridView] 或任意滚动组件中监听滚动事件时，[NotificationListener] 会很有用。由 [NotificationListener.onNotification] 使用。

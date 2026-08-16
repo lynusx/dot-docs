@@ -3,19 +3,19 @@ title: CustomScrollView
 slug: CustomScrollView-class
 ---
 
-A [ScrollView] that creates custom scroll effects using [slivers].
+使用 [slivers] 创建自定义滚动效果的 [ScrollView]。
 
-A [CustomScrollView] lets you supply [slivers] directly to create various scrolling effects, such as lists, grids, and expanding headers. For example, to create a scroll view that contains an expanding app bar followed by a list and a grid, use a list of three slivers: [SliverAppBar], [SliverList], and [SliverGrid].
+[CustomScrollView] 允许你直接提供 [slivers] 来创建各种滚动效果，例如列表、网格和可展开的标题栏。例如，要创建一个包含可展开应用栏、后接列表和网格的滚动视图，可使用一个包含三个 sliver 的列表：[SliverAppBar]、[SliverList] 和 [SliverGrid]。
 
-[Widget]s in these [slivers] must produce [RenderSliver] objects.
+这些 [slivers] 中的 [Widget] 必须生成 [RenderSliver] 对象。
 
-To control the initial scroll offset of the scroll view, provide a [controller] with its [ScrollController.initialScrollOffset] property set.
+要控制滚动视图的初始滚动偏移量，可提供一个设置了 [ScrollController.initialScrollOffset] 属性的 [controller]。
 
 {@animation 400 376 https://flutter.github.io/assets-for-api-docs/assets/widgets/custom_scroll_view.mp4}
 
 {@tool snippet}
 
-This sample code shows a scroll view that contains a flexible pinned app bar, a grid, and an infinite list.
+以下示例代码展示了一个包含可伸缩固定应用栏、网格和无限列表的滚动视图。
 
 ```dart
 CustomScrollView(
@@ -60,41 +60,42 @@ CustomScrollView(
   ],
 )
 ```
+
 {@end-tool}
 
 {@tool dartpad}
-By default, if items are inserted at the "top" of a scrolling container like [ListView] or [CustomScrollView], the top item and all of the items below it are scrolled downwards. In some applications, it's preferable to have the top of the list just grow upwards, without changing the scroll position. This example demonstrates how to do that with a [CustomScrollView] with two [SliverList] children, and the [CustomScrollView.center] set to the key of the bottom SliverList. The top one SliverList will grow upwards, and the bottom SliverList will grow downwards.
+默认情况下，如果在像 [ListView] 或 [CustomScrollView] 这样的滚动容器"顶部"插入项目，顶部项目及其下方的所有项目都会向下滚动。在某些应用中，更希望列表顶部只是向上生长，而不改变滚动位置。此示例演示了如何用一个包含两个 [SliverList] 子组件的 [CustomScrollView] 实现这一效果，将 [CustomScrollView.center] 设置为底部 SliverList 的 key。顶部的 SliverList 会向上生长，底部的 SliverList 会向下生长。
 
 ** See code in examples/api/lib/widgets/scroll_view/custom_scroll_view.1.dart **
 {@end-tool}
 
-## Accessibility
+## 无障碍功能
 
-A [CustomScrollView] can allow Talkback/VoiceOver to make announcements to the user when the scroll state changes. For example, on Android an announcement might be read as "showing items 1 to 10 of 23". To produce this announcement, the scroll view needs three pieces of information:
+[CustomScrollView] 可以让 Talkback/VoiceOver 在滚动状态发生变化时向用户播报提示。例如，在 Android 上，播报内容可能是"正在显示第 1 项到第 10 项，共 23 项"。要生成这样的播报，滚动视图需要三项信息：
 
-- The first visible child index.
-- The total number of children.
-- The total number of visible children.
+- 第一个可见子组件的索引。
+- 子组件的总数。
+- 可见子组件的总数。
 
-The last value can be computed exactly by the framework, however the first two must be provided. Most of the higher-level scrollable widgets provide this information automatically. For example, [ListView] provides each child widget with a semantic index automatically and sets the semantic child count to the length of the list.
+最后一项可以由框架精确计算得出，但前两项必须由用户提供。大多数高级滚动组件会自动提供这些信息。例如，[ListView] 会自动为每个子组件提供语义索引，并将语义子组件数量设置为列表的长度。
 
-To determine visible indexes, the scroll view needs a way to associate the generated semantics of each scrollable item with a semantic index. This can be done by wrapping the child widgets in an [IndexedSemantics].
+为了确定可见索引，滚动视图需要一种方式将每个可滚动项目生成的语义信息与语义索引关联起来。这可以通过将子组件包裹在 [IndexedSemantics] 中来实现。
 
-This semantic index is not necessarily the same as the index of the widget in the scrollable, because some widgets may not contribute semantic information. Consider a [ListView.separated]: every other widget is a divider with no semantic information. In this case, only odd numbered widgets have a semantic index (equal to the index ~/ 2). Furthermore, the total number of children in this example would be half the number of widgets. (The [ListView.separated] constructor handles this automatically; this is only used here as an example.)
+这个语义索引不一定与组件在可滚动容器中的索引相同，因为有些组件可能不提供语义信息。以 [ListView.separated] 为例：每隔一个组件就是一个没有语义信息的分隔符。在这种情况下，只有序号为奇数的组件才有语义索引（等于 index ~/ 2）。此外，在这个例子中，子组件的总数将是组件数量的一半。（[ListView.separated] 构造函数会自动处理这一点；这里仅作为示例说明。）
 
-The total number of visible children can be provided by the constructor parameter `semanticChildCount`. This should always be the same as the number of widgets wrapped in [IndexedSemantics].
+可见子组件的总数可以通过构造函数参数 `semanticChildCount` 提供。这个值应当始终与包裹在 [IndexedSemantics] 中的组件数量相同。
 
 {@macro flutter.widgets.ScrollView.PageStorage}
 
-See also:
+另请参阅：
 
-- [SliverList], which is a sliver that displays linear list of children.
-- [SliverFixedExtentList], which is a more efficient sliver that displays linear list of children that have the same extent along the scroll axis.
-- [SliverGrid], which is a sliver that displays a 2D array of children.
-- [SliverPadding], which is a sliver that adds blank space around another sliver.
-- [SliverAppBar], which is a sliver that displays a header that can expand and float as the scroll view scrolls.
-- [ScrollNotification] and [NotificationListener], which can be used to watch the scroll position without using a [ScrollController].
-- [IndexedSemantics], which allows annotating child lists with an index for scroll announcements.
+- [SliverList]，显示子组件线性列表的 sliver。
+- [SliverFixedExtentList]，一种效率更高的 sliver，显示沿滚动轴方向具有相同尺寸的子组件线性列表。
+- [SliverGrid]，显示子组件二维数组的 sliver。
+- [SliverPadding]，在另一个 sliver 周围添加空白间距的 sliver。
+- [SliverAppBar]，显示可随滚动视图滚动而展开和浮动的标题栏的 sliver。
+- [ScrollNotification] 与 [NotificationListener]，可用于在不使用 [ScrollController] 的情况下监视滚动位置。
+- [IndexedSemantics]，允许为子组件列表标注索引以支持滚动播报。
 
 ## 构造函数
 
@@ -125,71 +126,71 @@ const CustomScrollView({
 })
 ```
 
-Creates a [ScrollView] that creates custom scroll effects using slivers.
+创建使用 slivers 生成自定义滚动效果的 [ScrollView]。
 
-See the [ScrollView] constructor for more details on these arguments.
+关于这些参数的更多细节，请参阅 [ScrollView] 构造函数。
 
 ## 实例属性
 
 ### slivers
-The slivers to place inside the viewport.
 
-## What is a sliver?
+放置在视口内的 sliver。
 
-> _**sliver** (noun): a small, thin piece of something._
+## 什么是 sliver？
 
-A _sliver_ is a widget backed by a [RenderSliver] subclass, i.e. one that implements the constraint/geometry protocol that uses [SliverConstraints] and [SliverGeometry].
+> _**sliver**（名词）：某物的一小片、薄片。_
 
-This is as distinct from those widgets that are backed by [RenderBox] subclasses, which use [BoxConstraints] and [Size] respectively, and are known as box widgets. (Widgets like [Container], [Row], and [SizedBox] are box widgets.)
+_sliver_ 是由 [RenderSliver] 子类支撑的组件，即实现了使用 [SliverConstraints] 和 [SliverGeometry] 的约束/几何协议的组件。
 
-While boxes are much more straightforward (implementing a simple two-dimensional Cartesian layout system), slivers are much more powerful, and are optimized for one-axis scrolling environments.
+这与由 [RenderBox] 子类支撑的组件不同，后者分别使用 [BoxConstraints] 和 [Size]，被称为盒模型组件（box widget）。（像 [Container]、[Row] 和 [SizedBox] 这样的组件都是盒模型组件。）
 
-Slivers are hosted in viewports, also known as scroll views, most notably [CustomScrollView].
+盒模型要简单得多（实现了一个简单的二维笛卡尔布局系统），而 sliver 则强大得多，专为单轴滚动场景优化。
 
-## Examples of slivers
+sliver 由视口（也称为滚动视图）承载，其中最典型的就是 [CustomScrollView]。
 
-The Flutter framework has many built-in sliver widgets, and custom widgets can be created in the same manner. By convention, sliver widgets always start with the prefix `Sliver` and are always used in properties called `sliver` or `slivers` (as opposed to `child` and `children` which are used for box widgets).
+## sliver 示例
 
-Examples of widgets unique to the sliver world include:
+Flutter 框架内置了许多 sliver 组件，也可以按照相同方式创建自定义组件。按照惯例，sliver 组件的名称始终以 `Sliver` 前缀开头，并总是用于名为 `sliver` 或 `slivers` 的属性（相对地，`child` 和 `children` 用于盒模型组件）。
 
-- [SliverList], a lazily-loading list of variably-sized box widgets.
-- [SliverFixedExtentList], a lazily-loading list of box widgets that are all forced to the same height.
-- [SliverPrototypeExtentList], a lazily-loading list of box widgets that are all forced to the same height as a given prototype widget.
-- [SliverGrid], a lazily-loading grid of box widgets.
-- [SliverAnimatedList] and [SliverAnimatedGrid], animated variants of [SliverList] and [SliverGrid].
-- [SliverFillRemaining], a widget that fills all remaining space in a scroll view, and lays a box widget out inside that space.
-- [SliverFillViewport], a widget that lays a list of boxes out, each being sized to fit the whole viewport.
-- [SliverPersistentHeader], a sliver that implements pinned and floating headers, e.g. used to implement [SliverAppBar].
-- [SliverToBoxAdapter], a sliver that wraps a box widget.
+sliver 领域特有的组件示例包括：
 
-Examples of sliver variants of common box widgets include:
+- [SliverList]，延迟加载的可变尺寸盒模型组件列表。
+- [SliverFixedExtentList]，延迟加载的盒模型组件列表，所有组件被强制设为相同高度。
+- [SliverPrototypeExtentList]，延迟加载的盒模型组件列表，所有组件被强制设为与给定原型组件相同的高度。
+- [SliverGrid]，延迟加载的盒模型组件网格。
+- [SliverAnimatedList] 和 [SliverAnimatedGrid]，[SliverList] 和 [SliverGrid] 的动画版本。
+- [SliverFillRemaining]，一个填充滚动视图中所有剩余空间的组件，并在该空间内布局一个盒模型组件。
+- [SliverFillViewport]，一个将盒模型组件列表逐个布局的组件，每个组件的尺寸都调整为适应整个视口。
+- [SliverPersistentHeader]，实现固定和浮动标题栏的 sliver，例如用于实现 [SliverAppBar]。
+- [SliverToBoxAdapter]，包装盒模型组件的 sliver。
 
-- [SliverOpacity], [SliverAnimatedOpacity], and [SliverFadeTransition], sliver versions of [Opacity], [AnimatedOpacity], and [FadeTransition].
-- [SliverIgnorePointer], a sliver version of [IgnorePointer].
-- [SliverLayoutBuilder], a sliver version of [LayoutBuilder].
-- [SliverOffstage], a sliver version of [Offstage].
-- [SliverPadding], a sliver version of [Padding].
-- [SliverReorderableList], a sliver version of [ReorderableList]
-- [SliverSafeArea], a sliver version of [SafeArea].
-- [SliverVisibility], a sliver version of [Visibility].
+常见盒模型组件的 sliver 变体示例包括：
 
-## Benefits of slivers over boxes
+- [SliverOpacity]、[SliverAnimatedOpacity] 和 [SliverFadeTransition]，分别是 [Opacity]、[AnimatedOpacity] 和 [FadeTransition] 的 sliver 版本。
+- [SliverIgnorePointer]，[IgnorePointer] 的 sliver 版本。
+- [SliverLayoutBuilder]，[LayoutBuilder] 的 sliver 版本。
+- [SliverOffstage]，[Offstage] 的 sliver 版本。
+- [SliverPadding]，[Padding] 的 sliver 版本。
+- [SliverReorderableList]，[ReorderableList] 的 sliver 版本
+- [SliverSafeArea]，[SafeArea] 的 sliver 版本。
+- [SliverVisibility]，[Visibility] 的 sliver 版本。
 
-The sliver protocol ([SliverConstraints] and [SliverGeometry]) enables _scroll effects_, such as floating app bars, widgets that expand and shrink during scroll, section headers that are pinned only while the section's children are visible, etc.
+## sliver 相对于盒模型的优势
+
+sliver 协议（[SliverConstraints] 和 [SliverGeometry]）支持实现各种 _滚动效果_，例如浮动应用栏、随滚动展开和收缩的组件、仅在所属分区的子组件可见时才固定的分区标题等。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=Mz3kHQxBjGg}
 
-## Mixing slivers and boxes
+## 混合使用 sliver 与盒模型组件
 
-In general, slivers always wrap box widgets to actually render anything (for example, there is no sliver equivalent of [Text] or [Container]); the sliver part of the equation is mostly about how these boxes should be laid out in a viewport (i.e. when scrolling).
+一般来说，sliver 总是需要包裹盒模型组件才能实际渲染出内容（例如，[Text] 或 [Container] 就没有对应的 sliver 版本）；sliver 这部分主要负责的是这些盒模型组件在视口中（即滚动时）应如何布局。
 
-Typically, the simplest way to combine boxes into a sliver environment is to use a [SliverList] (maybe using a [ListView], which is a convenient combination of a [CustomScrollView] and a [SliverList]). In rare cases, e.g. if a single [Divider] widget is needed between two [SliverGrid]s, a [SliverToBoxAdapter] can be used to wrap the box widgets.
+通常，将盒模型组件融入 sliver 环境最简单的方法是使用 [SliverList]（或者使用 [ListView]，它是 [CustomScrollView] 与 [SliverList] 的便捷组合）。在极少数情况下，例如需要在两个 [SliverGrid] 之间插入一个 [Divider] 组件，可以使用 [SliverToBoxAdapter] 来包裹盒模型组件。
 
-## Performance considerations
+## 性能考量
 
-Because the purpose of scroll views is to, well, scroll, it is common for scroll views to contain more contents than are rendered on the screen at any particular time.
+由于滚动视图的目的就是滚动，滚动视图往往会包含比屏幕上任意时刻实际渲染的内容更多的内容。
 
-To improve the performance of scroll views, the content can be rendered in _lazy_ widgets, notably [SliverList] and [SliverGrid] (and their variants, such as [SliverFixedExtentList] and [SliverAnimatedGrid]). These widgets ensure that only the portion of their child lists that are actually visible get built, laid out, and painted.
+为了提升滚动视图的性能，内容可以渲染在 _延迟加载_ 组件中，特别是 [SliverList] 和 [SliverGrid]（以及它们的变体，如 [SliverFixedExtentList] 和 [SliverAnimatedGrid]）。这些组件确保只有其子组件列表中实际可见的部分才会被构建、布局和绘制。
 
-The [ListView] and [GridView] widgets provide a convenient way to combine a [CustomScrollView] and a [SliverList] or [SliverGrid] (respectively).
-
+[ListView] 和 [GridView] 组件提供了一种便捷的方式，分别将 [CustomScrollView] 与 [SliverList] 或 [SliverGrid] 组合在一起。

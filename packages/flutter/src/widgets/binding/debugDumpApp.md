@@ -7,5 +7,4 @@ slug: debugDumpApp-function
 void debugDumpApp()
 ```
 
-Print a string representation of the currently running app.
-
+打印当前正在运行的应用的字符串表示形式。

@@ -3,9 +3,9 @@ title: PageStorageBucket
 slug: PageStorageBucket-class
 ---
 
-A storage bucket associated with a page in an app.
+与应用中某个页面关联的存储桶。
 
-Useful for storing per-page state that persists across navigations from one page to another.
+适用于存储需要在页面导航之间持久保留的、按页面区分的状态。
 
 ## 实例方法
 
@@ -15,9 +15,9 @@ Useful for storing per-page state that persists across navigations from one page
 dynamic readState(BuildContext context, {Object? identifier})
 ```
 
-Read given data from into this page storage bucket using the specified identifier or an identifier computed from the given context. The computed identifier is based on the [PageStorageKey]s found in the path from context to the [PageStorage] widget that owns this page storage bucket.
+使用指定的标识符，或根据给定 context 计算出的标识符，从此页面存储桶中读取数据。计算出的标识符基于从 context 到拥有此页面存储桶的 [PageStorage] 组件路径中所找到的 [PageStorageKey]。
 
-If an explicit identifier is not provided and no [PageStorageKey]s are found, then null is returned.
+如果未提供显式标识符，且没有找到任何 [PageStorageKey]，则返回 null。
 
 ### writeState
 
@@ -29,7 +29,6 @@ void writeState(
 })
 ```
 
-Write the given data into this page storage bucket using the specified identifier or an identifier computed from the given context. The computed identifier is based on the [PageStorageKey]s found in the path from context to the [PageStorage] widget that owns this page storage bucket.
+使用指定的标识符，或根据给定 context 计算出的标识符，将给定的数据写入此页面存储桶。计算出的标识符基于从 context 到拥有此页面存储桶的 [PageStorage] 组件路径中所找到的 [PageStorageKey]。
 
-If an explicit identifier is not provided and no [PageStorageKey]s are found, then the `data` is not saved.
-
+如果未提供显式标识符，且没有找到任何 [PageStorageKey]，则不会保存该 `data`。

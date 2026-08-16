@@ -3,7 +3,7 @@ title: ExtendSelectionVerticallyToAdjacentPageIntent
 slug: ExtendSelectionVerticallyToAdjacentPageIntent-class
 ---
 
-Expands, or moves the current selection from the current [TextSelection.extent] position to the closest position on the adjacent page.
+将当前选区从当前 [TextSelection.extent] 位置扩展（或移动）到相邻页面上最接近的位置。
 
 ## 构造函数
 
@@ -16,5 +16,4 @@ const ExtendSelectionVerticallyToAdjacentPageIntent({
 })
 ```
 
-Creates an [ExtendSelectionVerticallyToAdjacentPageIntent].
-
+创建一个 [ExtendSelectionVerticallyToAdjacentPageIntent]。

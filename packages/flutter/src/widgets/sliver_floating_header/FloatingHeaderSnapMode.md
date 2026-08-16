@@ -3,15 +3,16 @@ title: FloatingHeaderSnapMode
 slug: FloatingHeaderSnapMode-enum
 ---
 
-Specifies how a partially visible [SliverFloatingHeader] animates into a view when a user scroll gesture ends.
+指定当用户滚动手势结束时，一个部分可见的 [SliverFloatingHeader] 应如何以动画形式进入视图。
 
-During a user scroll gesture the header and the rest of the scrollable content move in sync. If the header is partially visible when the scroll gesture ends, [SliverFloatingHeader.snapMode] specifies if the header should [FloatingHeaderSnapMode.overlay] the scrollable's content as it expands until it's completely visible, or if the content should scroll out of the way as the header expands.
+在用户滚动手势期间，header 与其余可滚动内容会同步移动。如果滚动手势结束时 header 只是部分可见，[SliverFloatingHeader.snapMode] 会指定 header 在展开至完全可见的过程中是应该 [FloatingHeaderSnapMode.overlay]（覆盖）可滚动内容，还是应该让内容随 header 展开而让开。
 
 ## 枚举值
 
 ### overlay
-At the end of a user scroll gesture, the [SliverFloatingHeader] will expand over the scrollable's content.
+
+在用户滚动手势结束时，[SliverFloatingHeader] 会展开并覆盖在可滚动内容之上。
 
 ### scroll
-At the end of a user scroll gesture, the [SliverFloatingHeader] will expand and the scrollable's content will continue to scroll out of the way.
 
+在用户滚动手势结束时，[SliverFloatingHeader] 会展开，可滚动内容会继续滚动让开。

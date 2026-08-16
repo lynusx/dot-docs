@@ -3,11 +3,11 @@ title: DirectionalFocusIntent
 slug: DirectionalFocusIntent-class
 ---
 
-An [Intent] that represents moving to the next focusable node in the given [direction].
+一个 [Intent]，表示移动到给定 [direction] 方向上的下一个可聚焦节点。
 
-This is the [Intent] bound by default to the [LogicalKeyboardKey.arrowUp], [LogicalKeyboardKey.arrowDown], [LogicalKeyboardKey.arrowLeft], and [LogicalKeyboardKey.arrowRight] keys in the [WidgetsApp], with the appropriate associated directions.
+这是在 [WidgetsApp] 中默认绑定到 [LogicalKeyboardKey.arrowUp]、[LogicalKeyboardKey.arrowDown]、[LogicalKeyboardKey.arrowLeft] 和 [LogicalKeyboardKey.arrowRight] 这几个按键的 [Intent]，并各自对应相应的方向。
 
-See [FocusTraversalPolicy] for more information about focus traversal.
+关于焦点遍历的更多信息，参见 [FocusTraversalPolicy]。
 
 ## 构造函数
 
@@ -20,15 +20,16 @@ const DirectionalFocusIntent(
 })
 ```
 
-Creates an intent used to move the focus in the given [direction].
+创建一个用于将焦点沿给定 [direction] 方向移动的 intent。
 
 ## 实例属性
 
 ### direction
-The direction in which to look for the next focusable node when the associated [DirectionalFocusAction] is invoked.
+
+当关联的 [DirectionalFocusAction] 被调用时，用于查找下一个可聚焦节点的方向。
 
 ### ignoreTextFields
-If true, then directional focus actions that occur within a text field will not happen when the focus node which received the key is a text field.
 
-Defaults to true.
+如果为 true，当接收按键的焦点节点是文本输入框时，方向性的焦点操作将不会在该文本输入框内发生。
 
+默认为 true。

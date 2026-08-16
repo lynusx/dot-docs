@@ -3,15 +3,15 @@ title: SliverLayoutBuilder
 slug: SliverLayoutBuilder-class
 ---
 
-Builds a sliver widget tree that can depend on its own [SliverConstraints].
+构建一个可以依赖自身 [SliverConstraints] 的 sliver 组件树。
 
-Similar to the [LayoutBuilder] widget except its builder should return a sliver widget, and [SliverLayoutBuilder] is itself a sliver. The framework calls the [builder] function at layout time and provides the current [SliverConstraints]. The [SliverLayoutBuilder]'s final [SliverGeometry] will match the [SliverGeometry] of its child.
+与 [LayoutBuilder] 组件类似，只是它的 builder 应返回一个 sliver 组件，且 [SliverLayoutBuilder] 本身就是一个 sliver。框架会在布局时调用 [builder] 函数，并提供当前的 [SliverConstraints]。[SliverLayoutBuilder] 最终的 [SliverGeometry] 会与其子组件的 [SliverGeometry] 保持一致。
 
 {@macro flutter.widgets.ConstrainedLayoutBuilder}
 
-See also:
+另请参阅：
 
-- [LayoutBuilder], the non-sliver version of this widget.
+- [LayoutBuilder]，该组件的非 sliver 版本。
 
 ## 构造函数
 
@@ -25,5 +25,4 @@ const SliverLayoutBuilder({
 })
 ```
 
-Creates a sliver widget that defers its building until layout.
-
+创建一个将其构建过程推迟到布局阶段的 sliver 组件。

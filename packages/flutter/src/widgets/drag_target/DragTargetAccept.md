@@ -7,7 +7,6 @@ slug: DragTargetAccept-typedef
 typedef DragTargetAccept<T> = void Function(T data)
 ```
 
-Signature for causing a [DragTarget] to accept the given data.
+使 [DragTarget] 接受给定数据的回调签名。
 
-Used by [DragTarget.onAccept].
-
+由 [DragTarget.onAccept] 使用。

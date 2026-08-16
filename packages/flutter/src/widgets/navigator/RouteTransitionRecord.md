@@ -3,25 +3,28 @@ title: RouteTransitionRecord
 slug: RouteTransitionRecord-class
 ---
 
-A [Route] wrapper interface that can be staged for [TransitionDelegate] to decide how its underlying [Route] should transition on or off screen.
+一个 [Route] 包装接口，可以暂存起来，供 [TransitionDelegate] 决定其内部的 [Route] 应该如何过渡进入或离开屏幕。
 
 ## 实例属性
 
 ### isWaitingForEnteringDecision
-no setter
-Whether this route is waiting for the decision on how to enter the screen.
 
-If this property is true, this route requires an explicit decision on how to transition into the screen. Such a decision should be made in the [TransitionDelegate.resolve].
+无 setter
+该路由是否正在等待关于如何进入屏幕的决策。
+
+如果此属性为 true，该路由就需要一个关于如何过渡进入屏幕的明确决策。这一决策应该在 [TransitionDelegate.resolve] 中做出。
 
 ### isWaitingForExitingDecision
-no setter
-Whether this route is waiting for the decision on how to exit the screen.
 
-If this property is true, this route requires an explicit decision on how to transition off the screen. Such a decision should be made in the [TransitionDelegate.resolve].
+无 setter
+该路由是否正在等待关于如何离开屏幕的决策。
+
+如果此属性为 true，该路由就需要一个关于如何过渡离开屏幕的明确决策。这一决策应该在 [TransitionDelegate.resolve] 中做出。
 
 ### route
-no setter
-Retrieves the wrapped [Route].
+
+无 setter
+获取被包装的 [Route]。
 
 ## 实例方法
 
@@ -31,9 +34,9 @@ Retrieves the wrapped [Route].
 void markForAdd()
 ```
 
-Marks the [route] to be added without transition.
+将 [route] 标记为不带过渡直接添加。
 
-During [TransitionDelegate.resolve], this can be called on an entering route (where [RouteTransitionRecord.isWaitingForEnteringDecision] is true) in indicate that the route should be added onto the [Navigator] without an animated transition.
+在 [TransitionDelegate.resolve] 期间，可以对一个正在进入的路由（即 [RouteTransitionRecord.isWaitingForEnteringDecision] 为 true 的路由）调用此方法，表示该路由应该不带动画过渡地被添加到 [Navigator] 上。
 
 ### markForComplete
 
@@ -41,9 +44,9 @@ During [TransitionDelegate.resolve], this can be called on an entering route (wh
 void markForComplete([dynamic result])
 ```
 
-Marks the [route] to be completed without transition.
+将 [route] 标记为不带过渡直接完成。
 
-During [TransitionDelegate.resolve], this can be called on an exiting route to indicate that the route should be completed with the provided result and removed from the [Navigator] without an animated transition.
+在 [TransitionDelegate.resolve] 期间，可以对一个正在退出的路由调用此方法，表示该路由应该以提供的结果完成，并不带动画过渡地从 [Navigator] 中移除。
 
 ### markForPop
 
@@ -51,9 +54,9 @@ During [TransitionDelegate.resolve], this can be called on an exiting route to i
 void markForPop([dynamic result])
 ```
 
-Marks the [route] to be popped with transition.
+将 [route] 标记为带过渡出栈。
 
-During [TransitionDelegate.resolve], this can be called on an exiting route to indicate that the route should be popped off the [Navigator] with an animated transition.
+在 [TransitionDelegate.resolve] 期间，可以对一个正在退出的路由调用此方法，表示该路由应该带动画过渡地从 [Navigator] 中出栈。
 
 ### markForPush
 
@@ -61,9 +64,9 @@ During [TransitionDelegate.resolve], this can be called on an exiting route to i
 void markForPush()
 ```
 
-Marks the [route] to be pushed with transition.
+将 [route] 标记为带过渡压入。
 
-During [TransitionDelegate.resolve], this can be called on an entering route (where [RouteTransitionRecord.isWaitingForEnteringDecision] is true) in indicate that the route should be pushed onto the [Navigator] with an animated transition.
+在 [TransitionDelegate.resolve] 期间，可以对一个正在进入的路由（即 [RouteTransitionRecord.isWaitingForEnteringDecision] 为 true 的路由）调用此方法，表示该路由应该带动画过渡地被压入 [Navigator]。
 
 ### markForRemove
 
@@ -71,7 +74,6 @@ During [TransitionDelegate.resolve], this can be called on an entering route (wh
 void markForRemove()
 ```
 
-Marks the [route] to be removed without transition.
+将 [route] 标记为不带过渡直接移除。
 
-During [TransitionDelegate.resolve], this can be called on an exiting route to indicate that the route should be removed from the [Navigator] without completing and without an animated transition.
-
+在 [TransitionDelegate.resolve] 期间，可以对一个正在退出的路由调用此方法，表示该路由应该在不完成、也不带动画过渡的情况下从 [Navigator] 中移除。

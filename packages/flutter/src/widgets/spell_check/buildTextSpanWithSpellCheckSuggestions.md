@@ -13,7 +13,6 @@ TextSpan buildTextSpanWithSpellCheckSuggestions(
 )
 ```
 
-Builds the [TextSpan] tree given the current state of the text input and spell check results.
+根据文本输入的当前状态和拼写检查结果构建 [TextSpan] 树。
 
-The [value] is the current [TextEditingValue] requested to be rendered by a text input widget. The [composingWithinCurrentTextRange] value represents whether or not there is a valid composing region in the [value]. The [style] is the [TextStyle] to render the [value]'s text with, and the [misspelledTextStyle] is the [TextStyle] to render misspelled words within the [value]'s text with. The [spellCheckResults] are the results of spell checking the [value]'s text.
-
+[value] 是文本输入组件请求渲染的当前 [TextEditingValue]。[composingWithinCurrentTextRange] 表示 [value] 中是否存在有效的组字范围。[style] 是用于渲染 [value] 文本的 [TextStyle]，[misspelledTextStyle] 是用于渲染 [value] 文本中拼写错误单词的 [TextStyle]。[spellCheckResults] 是对 [value] 文本进行拼写检查所得的结果。

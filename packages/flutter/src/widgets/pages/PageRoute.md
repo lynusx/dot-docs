@@ -3,15 +3,15 @@ title: PageRoute
 slug: PageRoute-class
 ---
 
-A modal route that replaces the entire screen.
+替换整个屏幕的模态路由。
 
-The [PageRouteBuilder] subclass provides a way to create a [PageRoute] using callbacks rather than by defining a new class via subclassing.
+[PageRouteBuilder] 子类提供了一种通过回调创建 [PageRoute] 的方式，而不需要通过子类化来定义新的类。
 
-If `barrierDismissible` is true, then pressing the escape key on the keyboard will cause the current route to be popped with null as the value.
+如果 `barrierDismissible` 为 true，按下键盘上的 Esc 键会使当前路由以 null 作为返回值被弹出（pop）。
 
-See also:
+另请参阅：
 
-- [Route], which documents the meaning of the `T` generic type argument.
+- [Route]，其中记录了泛型类型参数 `T` 的含义。
 
 ## 构造函数
 
@@ -29,15 +29,15 @@ PageRoute({
 })
 ```
 
-Creates a modal route that replaces the entire screen.
+创建一个替换整个屏幕的模态路由。
 
 ## 实例属性
 
 ### fullscreenDialog
+
 override
 {@template flutter.widgets.PageRoute.fullscreenDialog}
-Whether this page route is a full-screen dialog.
+此页面路由是否为全屏对话框。
 
-In Material and Cupertino, being fullscreen has the effects of making the app bars have a close button instead of a back button. On iOS, dialogs transitions animate differently and are also not closeable with the back swipe gesture.
+在 Material 和 Cupertino 中，全屏会使应用栏（app bar）显示关闭按钮而不是返回按钮。在 iOS 上，对话框的过渡动画方式不同，也无法通过返回滑动手势来关闭。
 {@endtemplate}
-

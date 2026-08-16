@@ -3,11 +3,11 @@ title: DraggableScrollableActuator
 slug: DraggableScrollableActuator-class
 ---
 
-A widget that can notify a descendent [DraggableScrollableSheet] that it should reset its position to the initial state.
+一个可以通知其后代 [DraggableScrollableSheet] 应将其位置重置为初始状态的组件。
 
-The [Scaffold] uses this widget to notify a persistent bottom sheet that the user has tapped back if the sheet has started to cover more of the body than when at its initial position. This is important for users of assistive technology, where dragging may be difficult to communicate.
+如果面板已经开始覆盖比初始位置更多的主体内容，[Scaffold] 会使用此组件来通知持久化底部面板，让其得知用户点击了返回。这对使用辅助技术的用户来说很重要，因为拖拽操作对他们而言可能难以感知。
 
-This is just a wrapper on top of [DraggableScrollableController]. It is primarily useful for controlling a sheet in a part of the widget tree that the current code does not control (e.g. library code trying to affect a sheet in library users' code). Generally, it's easier to control the sheet directly by creating a controller and passing the controller to the sheet in its constructor (see [DraggableScrollableSheet.controller]).
+这只是对 [DraggableScrollableController] 的一层封装。它主要用于控制当前代码无法直接管理的部件树中某一部分的面板（例如库代码试图影响库使用者代码中的面板）。通常情况下，直接创建一个控制器并将其传入面板的构造函数会更简单（参见 [DraggableScrollableSheet.controller]）。
 
 ## 构造函数
 
@@ -17,9 +17,9 @@ This is just a wrapper on top of [DraggableScrollableController]. It is primaril
 const DraggableScrollableActuator({Key? key, required Widget child})
 ```
 
-Creates a widget that can notify descendent [DraggableScrollableSheet]s to reset to their initial position.
+创建一个可以通知后代 [DraggableScrollableSheet] 重置到其初始位置的组件。
 
-The [child] parameter is required.
+[child] 参数是必需的。
 
 ## 静态方法
 
@@ -29,12 +29,12 @@ The [child] parameter is required.
 bool reset(BuildContext context)
 ```
 
-Notifies any descendant [DraggableScrollableSheet] that it should reset to its initial position.
+通知任何后代 [DraggableScrollableSheet] 应重置到其初始位置。
 
-Returns `true` if a [DraggableScrollableActuator] is available and some [DraggableScrollableSheet] is listening for updates, `false` otherwise.
+如果存在可用的 [DraggableScrollableActuator]，并且有某个 [DraggableScrollableSheet] 正在监听更新，则返回 `true`；否则返回 `false`。
 
 ## 实例属性
 
 ### child
-This child's [DraggableScrollableSheet] descendant will be reset when the [reset] method is applied to a context that includes it.
 
+当在包含此子组件的 context 上调用 [reset] 方法时，该子组件的 [DraggableScrollableSheet] 后代将被重置。

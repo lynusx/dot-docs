@@ -3,18 +3,18 @@ title: WidgetsBindingObserver
 slug: WidgetsBindingObserver-class
 ---
 
-Interface for classes that register with the Widgets layer binding.
+用于向 Widgets 层的 binding 注册的类所应实现的接口。
 
-This can be used by any class, not just widgets. It provides an interface which is used by [WidgetsBinding.addObserver] and [WidgetsBinding.removeObserver] to notify objects of changes in the environment, such as changes to the device metrics or accessibility settings. It is used to implement features such as [MediaQuery].
+该接口不仅可用于组件，任何类都可以使用。它为 [WidgetsBinding.addObserver] 和 [WidgetsBinding.removeObserver] 提供支持，使这些方法能够在环境发生变化时（例如设备度量指标或无障碍设置发生变化）通知相应对象。[MediaQuery] 等特性正是借助它来实现的。
 
-This class can be extended directly, or mixed in, to get default behaviors for all of the handlers. Alternatively it can be used with the `implements` keyword, in which case all the handlers must be implemented (and the analyzer will list those that have been omitted).
+该类可以被直接继承，也可以作为 mixin 混入，从而为所有处理程序获得默认行为；也可以配合 `implements` 关键字使用，此时必须实现所有处理程序（分析器会列出遗漏的部分）。
 
-To start receiving notifications, call `WidgetsBinding.instance.addObserver` with a reference to the object implementing the [WidgetsBindingObserver] interface. To avoid memory leaks, call `WidgetsBinding.instance.removeObserver` to unregister the object when it reaches the end of its lifecycle.
+要开始接收通知，需持有实现了 [WidgetsBindingObserver] 接口的对象的引用，并调用 `WidgetsBinding.instance.addObserver`。为避免内存泄漏，应在该对象生命周期结束时调用 `WidgetsBinding.instance.removeObserver` 将其注销。
 
 {@tool dartpad}
-This sample shows how to implement parts of the [State] and [WidgetsBindingObserver] protocols necessary to react to application lifecycle messages. See [didChangeAppLifecycleState].
+这个示例展示了如何实现 [State] 和 [WidgetsBindingObserver] 协议中响应应用生命周期消息所需的部分，参见 [didChangeAppLifecycleState]。
 
-To respond to other notifications, replace the [didChangeAppLifecycleState] method in this example with other methods from this class.
+若要响应其他通知，可将示例中的 [didChangeAppLifecycleState] 方法替换为该类中的其他方法。
 
 ** See code in examples/api/lib/widgets/binding/widget_binding_observer.0.dart **
 {@end-tool}
@@ -27,9 +27,9 @@ To respond to other notifications, replace the [didChangeAppLifecycleState] meth
 void didChangeAccessibilityFeatures()
 ```
 
-Called when the system changes the set of currently active accessibility features.
+当系统改变当前生效的无障碍特性集合时调用。
 
-This method exposes notifications from [dart:ui.PlatformDispatcher.onAccessibilityFeaturesChanged].
+该方法暴露了来自 [dart:ui.PlatformDispatcher.onAccessibilityFeaturesChanged] 的通知。
 
 ### didChangeAppLifecycleState
 
@@ -37,15 +37,15 @@ This method exposes notifications from [dart:ui.PlatformDispatcher.onAccessibili
 void didChangeAppLifecycleState(AppLifecycleState state)
 ```
 
-Called when the system puts the app in the background or returns the app to the foreground.
+在系统将应用切换到后台，或将应用带回前台时调用。
 
-An example of implementing this method is provided in the class-level documentation for the [WidgetsBindingObserver] class.
+实现该方法的示例可在 [WidgetsBindingObserver] 类级别的文档中找到。
 
-This method exposes notifications from [SystemChannels.lifecycle].
+该方法暴露了来自 [SystemChannels.lifecycle] 的通知。
 
-See also:
+另请参阅：
 
-- [AppLifecycleListener], an alternative API for responding to application lifecycle changes.
+- [AppLifecycleListener]，响应应用生命周期变化的另一种 API。
 
 ### didChangeLocales
 
@@ -53,9 +53,9 @@ See also:
 void didChangeLocales(List<Locale>? locales)
 ```
 
-Called when the system tells the app that the user's locale has changed. For example, if the user changes the system language settings.
+当系统告知应用用户的语言区域已发生变化时调用，例如用户更改了系统语言设置。
 
-This method exposes notifications from [dart:ui.PlatformDispatcher.onLocaleChanged].
+该方法暴露了来自 [dart:ui.PlatformDispatcher.onLocaleChanged] 的通知。
 
 ### didChangeMetrics
 
@@ -63,13 +63,13 @@ This method exposes notifications from [dart:ui.PlatformDispatcher.onLocaleChang
 void didChangeMetrics()
 ```
 
-Called when the application's dimensions change. For example, when a phone is rotated.
+当应用的尺寸发生变化时调用，例如手机被旋转时。
 
-This method exposes notifications from [dart:ui.PlatformDispatcher.onMetricsChanged].
+该方法暴露了来自 [dart:ui.PlatformDispatcher.onMetricsChanged] 的通知。
 
 {@tool snippet}
 
-This [StatefulWidget] implements the parts of the [State] and [WidgetsBindingObserver] protocols necessary to react when the device is rotated (or otherwise changes dimensions).
+这个 [StatefulWidget] 实现了 [State] 和 [WidgetsBindingObserver] 协议中，在设备被旋转（或以其他方式改变尺寸）时做出响应所需的部分。
 
 ```dart
 class MetricsReactor extends StatefulWidget {
@@ -113,13 +113,14 @@ class _MetricsReactorState extends State<MetricsReactor> with WidgetsBindingObse
   }
 }
 ```
+
 {@end-tool}
 
-In general, this is unnecessary as the layout system takes care of automatically recomputing the application geometry when the application size changes.
+一般来说这并非必需，因为布局系统会在应用尺寸发生变化时自动重新计算应用的几何信息。
 
-See also:
+另请参阅：
 
-- [MediaQuery.sizeOf], which provides a similar service with less boilerplate.
+- [MediaQuery.sizeOf]，以更少的样板代码提供类似的服务。
 
 ### didChangePlatformBrightness
 
@@ -127,13 +128,13 @@ See also:
 void didChangePlatformBrightness()
 ```
 
-Called when the platform brightness changes.
+当平台的明暗模式（brightness）发生变化时调用。
 
-This method exposes notifications from [dart:ui.PlatformDispatcher.onPlatformBrightnessChanged].
+该方法暴露了来自 [dart:ui.PlatformDispatcher.onPlatformBrightnessChanged] 的通知。
 
-See also:
+另请参阅：
 
-- [MediaQuery.platformBrightnessOf], which provides a similar service with less boilerplate.
+- [MediaQuery.platformBrightnessOf]，以更少的样板代码提供类似的服务。
 
 ### didChangeTextScaleFactor
 
@@ -141,11 +142,11 @@ See also:
 void didChangeTextScaleFactor()
 ```
 
-Called when the platform's text scale factor changes.
+当平台的文本缩放系数（text scale factor）发生变化时调用。
 
-This typically happens as the result of the user changing system preferences, and it should affect all of the text sizes in the application.
+这通常是用户更改系统偏好设置的结果，它应当影响应用中所有文本的大小。
 
-This method exposes notifications from [dart:ui.PlatformDispatcher.onTextScaleFactorChanged].
+该方法暴露了来自 [dart:ui.PlatformDispatcher.onTextScaleFactorChanged] 的通知。
 
 {@tool snippet}
 
@@ -188,11 +189,12 @@ class _TextScaleFactorReactorState extends State<TextScaleFactorReactor>
   }
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [MediaQuery.textScaleFactorOf], which provides a similar service with less boilerplate.
+- [MediaQuery.textScaleFactorOf]，以更少的样板代码提供类似的服务。
 
 ### didChangeViewFocus
 
@@ -200,11 +202,11 @@ See also:
 void didChangeViewFocus(ViewFocusEvent event)
 ```
 
-Called whenever the [PlatformDispatcher] receives a notification that the focus state on a view has changed.
+每当 [PlatformDispatcher] 收到某个 view 焦点状态发生变化的通知时调用。
 
-The [event] contains the view ID for the view that changed its focus state.
+[event] 包含了焦点状态发生变化的那个 view 的 ID。
 
-The view ID of the [FlutterView] in which a particular [BuildContext] resides can be retrieved with `View.of(context).viewId`, so that it may be compared with the view ID in the `event` to see if the event pertains to the given context.
+某个特定 [BuildContext] 所在 [FlutterView] 的 view ID 可以通过 `View.of(context).viewId` 获取，从而可以将其与 `event` 中的 view ID 进行比较，判断该事件是否与给定的 context 相关。
 
 ### didHaveMemoryPressure
 
@@ -212,9 +214,9 @@ The view ID of the [FlutterView] in which a particular [BuildContext] resides ca
 void didHaveMemoryPressure()
 ```
 
-Called when the system is running low on memory.
+当系统内存不足时调用。
 
-This method exposes the `memoryPressure` notification from [SystemChannels.system].
+该方法暴露了来自 [SystemChannels.system] 的 `memoryPressure` 通知。
 
 ### didPopRoute
 
@@ -222,13 +224,13 @@ This method exposes the `memoryPressure` notification from [SystemChannels.syste
 Future<bool> didPopRoute()
 ```
 
-Called when the system tells the app to pop the current route, such as after a system back button press or back gesture.
+当系统告知应用应弹出（pop）当前路由时调用，例如在系统返回按钮被按下或发生返回手势之后。
 
-Observers are notified in registration order until one returns true. If none return true, the application quits.
+观察者会按注册顺序收到通知，直到有一个返回 true。如果没有观察者返回 true，应用会退出。
 
-Observers are expected to return true if they were able to handle the notification, for example by closing an active dialog box, and false otherwise. The [WidgetsApp] widget uses this mechanism to notify the [Navigator] widget that it should pop its current route if possible.
+观察者若能够处理该通知（例如关闭一个正在显示的对话框），应返回 true，否则返回 false。[WidgetsApp] 组件借助这一机制通知 [Navigator] 组件，告知它应尽可能弹出当前路由。
 
-This method exposes the `popRoute` notification from [SystemChannels.navigation].
+该方法暴露了来自 [SystemChannels.navigation] 的 `popRoute` 通知。
 
 {@macro flutter.widgets.AndroidPredictiveBack}
 
@@ -238,11 +240,11 @@ This method exposes the `popRoute` notification from [SystemChannels.navigation]
 Future<bool> didPushRoute(String route)
 ```
 
-Called when the host tells the application to push a new route onto the navigator.
+当宿主告知应用应向导航器推入一个新路由时调用。
 
-Observers are expected to return true if they were able to handle the notification. Observers are notified in registration order until one returns true.
+观察者若能够处理该通知应返回 true。观察者会按注册顺序收到通知，直到有一个返回 true。
 
-This method exposes the `pushRoute` notification from [SystemChannels.navigation].
+该方法暴露了来自 [SystemChannels.navigation] 的 `pushRoute` 通知。
 
 ### didPushRouteInformation
 
@@ -252,13 +254,13 @@ Future<bool> didPushRouteInformation(
 )
 ```
 
-Called when the host tells the application to push a new [RouteInformation] and a restoration state onto the router.
+当宿主告知应用应向路由器（router）推入一个新的 [RouteInformation] 及一个还原状态（restoration state）时调用。
 
-Observers are expected to return true if they were able to handle the notification. Observers are notified in registration order until one returns true.
+观察者若能够处理该通知应返回 true。观察者会按注册顺序收到通知，直到有一个返回 true。
 
-This method exposes the `pushRouteInformation` notification from [SystemChannels.navigation].
+该方法暴露了来自 [SystemChannels.navigation] 的 `pushRouteInformation` 通知。
 
-The default implementation is to call the [didPushRoute] directly with the string constructed from [RouteInformation.uri]'s path and query parameters.
+默认实现是直接调用 [didPushRoute]，并传入根据 [RouteInformation.uri] 的路径和查询参数构造出的字符串。
 
 ### didRequestAppExit
 
@@ -266,15 +268,15 @@ The default implementation is to call the [didPushRoute] directly with the strin
 Future<AppExitResponse> didRequestAppExit()
 ```
 
-Called when a request is received from the system to exit the application.
+当收到系统要求退出应用的请求时调用。
 
-If any observer responds with [AppExitResponse.cancel], it will cancel the exit. All observers will be asked before exiting.
+如果任何观察者以 [AppExitResponse.cancel] 响应，就会取消这次退出。退出前会依次询问所有观察者。
 
 {@macro flutter.services.binding.ServicesBinding.requestAppExit}
 
-See also:
+另请参阅：
 
-- [ServicesBinding.exitApplication] for a function to call that will request that the application exits.
+- [ServicesBinding.exitApplication]，可调用该函数请求应用退出。
 
 ### handleCancelBackGesture
 
@@ -282,11 +284,11 @@ See also:
 void handleCancelBackGesture()
 ```
 
-Called when a predictive back gesture is canceled, indicating that no navigation should occur.
+当一次预测性返回手势被取消（表示不应发生导航）时调用。
 
-The observer which was notified of this gesture's [handleStartBackGesture] is the same observer notified for this.
+被通知该手势 [handleStartBackGesture] 的那个观察者，同样会收到本方法的通知。
 
-Currently, this is only used on Android devices that support the predictive back feature.
+目前该方法仅在支持预测性返回功能的 Android 设备上使用。
 
 ### handleCommitBackGesture
 
@@ -294,11 +296,11 @@ Currently, this is only used on Android devices that support the predictive back
 void handleCommitBackGesture()
 ```
 
-Called when a predictive back gesture is finished successfully, indicating that the current route should be popped.
+当一次预测性返回手势成功完成（表示应弹出当前路由）时调用。
 
-The observer which was notified of this gesture's [handleStartBackGesture] is the same observer notified for this. If there is none, then a navigation pop will result, as in a non-predictive system back gesture.
+被通知该手势 [handleStartBackGesture] 的那个观察者，同样会收到本方法的通知。如果不存在这样的观察者，就会像非预测性系统返回手势一样触发一次导航弹出（pop）。
 
-Currently, this is only used on Android devices that support the predictive back feature.
+目前该方法仅在支持预测性返回功能的 Android 设备上使用。
 
 ### handleStartBackGesture
 
@@ -306,15 +308,15 @@ Currently, this is only used on Android devices that support the predictive back
 bool handleStartBackGesture(PredictiveBackEvent backEvent)
 ```
 
-Called at the start of a predictive back gesture.
+在一次预测性返回手势开始时调用。
 
-Observers are notified in registration order until one returns true or all observers have been notified. If an observer returns true then that observer, and only that observer, will be notified of subsequent events in this same gesture (for example [handleUpdateBackGestureProgress], etc.).
+观察者会按注册顺序收到通知，直到有一个返回 true，或所有观察者都已收到通知。如果某个观察者返回 true，那么只有这个观察者会收到该手势后续事件（例如 [handleUpdateBackGestureProgress] 等）的通知。
 
-Observers are expected to return true if they were able to handle the notification, for example by starting a predictive back animation, and false otherwise. [PredictiveBackPageTransitionsBuilder] uses this mechanism to listen for predictive back gestures.
+观察者若能够处理该通知（例如启动一个预测性返回动画）应返回 true，否则返回 false。[PredictiveBackPageTransitionsBuilder] 借助这一机制监听预测性返回手势。
 
-If all observers indicate they are not handling this back gesture by returning false, then a navigation pop will result when [handleCommitBackGesture] is called, as in a non-predictive system back gesture.
+如果所有观察者都通过返回 false 表示自己不处理这次返回手势，那么当 [handleCommitBackGesture] 被调用时，就会像非预测性系统返回手势一样触发一次导航弹出。
 
-Currently, this is only used on Android devices that support the predictive back feature.
+目前该方法仅在支持预测性返回功能的 Android 设备上使用。
 
 ### handleStatusBarTap
 
@@ -322,15 +324,15 @@ Currently, this is only used on Android devices that support the predictive back
 void handleStatusBarTap()
 ```
 
-Called when the user taps the status bar on iOS, to scroll a scroll view to the top.
+当用户在 iOS 上点击状态栏、以将某个滚动视图滚动到顶部时调用。
 
-This event should usually only be handled by at most one scroll view, so implementer(s) of this callback must coordinate to determine the most suitable scroll view for handling this event.
+该事件通常最多应由一个滚动视图处理，因此该回调的实现方需要相互协调，确定由哪个滚动视图来处理这个事件最为合适。
 
-This callback is only called on iOS. The default implementation provided by [WidgetsBindingObserver] does nothing.
+该回调仅在 iOS 上被调用。[WidgetsBindingObserver] 提供的默认实现不执行任何操作。
 
-See also:
+另请参阅：
 
-- [Scaffold] and [CupertinoPageScaffold] which use this callback to implement iOS scroll-to-top.
+- [Scaffold] 和 [CupertinoPageScaffold]，它们借助该回调实现 iOS 上的滚动到顶部功能。
 
 ### handleUpdateBackGestureProgress
 
@@ -338,9 +340,8 @@ See also:
 void handleUpdateBackGestureProgress(PredictiveBackEvent backEvent)
 ```
 
-Called when a predictive back gesture moves.
+当一次预测性返回手势发生移动时调用。
 
-The observer which was notified of this gesture's [handleStartBackGesture] is the same observer notified for this.
+被通知该手势 [handleStartBackGesture] 的那个观察者，同样会收到本方法的通知。
 
-Currently, this is only used on Android devices that support the predictive back feature.
-
+目前该方法仅在支持预测性返回功能的 Android 设备上使用。

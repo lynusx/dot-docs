@@ -3,29 +3,29 @@ title: GlobalKey
 slug: GlobalKey-class
 ---
 
-A key that is unique across the entire app.
+在整个应用中唯一的键。
 
-Global keys uniquely identify elements. Global keys provide access to other objects that are associated with those elements, such as [BuildContext]. For [StatefulWidget]s, global keys also provide access to [State].
+全局键（global key）唯一地标识元素。全局键还能访问与这些元素关联的其他对象，例如 [BuildContext]。对于 [StatefulWidget]，全局键还能访问 [State]。
 
-Widgets that have global keys reparent their subtrees when they are moved from one location in the tree to another location in the tree. In order to reparent its subtree, a widget must arrive at its new location in the tree in the same animation frame in which it was removed from its old location in the tree.
+拥有全局键的组件，在从组件树中的一个位置移动到另一个位置时，会重新挂接（reparent）其子树。为了重新挂接子树，组件必须在从旧位置移除的同一个动画帧内到达其在树中的新位置。
 
-Reparenting an [Element] using a global key is relatively expensive, as this operation will trigger a call to [State.deactivate] on the associated [State] and all of its descendants; then force all widgets that depends on an [InheritedWidget] to rebuild.
+使用全局键重新挂接一个 [Element] 相对代价较高，因为这个操作会触发对关联 [State] 及其所有子孙调用 [State.deactivate]，然后强制所有依赖于某个 [InheritedWidget] 的组件重建。
 
-If you don't need any of the features listed above, consider using a [Key], [ValueKey], [ObjectKey], or [UniqueKey] instead.
+如果不需要上述任何特性，可以考虑改用 [Key]、[ValueKey]、[ObjectKey] 或 [UniqueKey]。
 
-You cannot simultaneously include two widgets in the tree with the same global key. Attempting to do so will assert at runtime.
+不能在树中同时包含两个拥有相同全局键的组件。这样做会在运行时触发断言失败。
 
-## Pitfalls
+## 常见陷阱
 
-GlobalKeys should not be re-created on every build. They should usually be long-lived objects owned by a [State] object, for example.
+不应该在每次构建时都重新创建 GlobalKey。它们通常应该是生命周期较长的对象，例如由某个 [State] 对象持有。
 
-Creating a new GlobalKey on every build will throw away the state of the subtree associated with the old key and create a new fresh subtree for the new key. Besides harming performance, this can also cause unexpected behavior in widgets in the subtree. For example, a [GestureDetector] in the subtree will be unable to track ongoing gestures since it will be recreated on each build.
+在每次构建时都创建新的 GlobalKey，会丢弃与旧键关联的子树状态，并为新键创建一个全新的子树。这样做除了损害性能，还可能导致子树中组件出现意外行为。例如，子树中的 [GestureDetector] 将无法跟踪正在进行的手势，因为它会在每次构建时被重新创建。
 
-Instead, a good practice is to let a State object own the GlobalKey, and instantiate it outside the build method, such as in [State.initState].
+更好的做法是，让一个 State 对象持有这个 GlobalKey，并在 build 方法之外实例化它，例如在 [State.initState] 中。
 
-See also:
+另请参阅：
 
-- The discussion at [Widget.key] for more information about how widgets use keys.
+- [Widget.key] 处的讨论：了解更多关于组件如何使用键的信息。
 
 ## 构造函数
 
@@ -35,9 +35,9 @@ See also:
 GlobalKey({String? debugLabel})
 ```
 
-Creates a [LabeledGlobalKey], which is a [GlobalKey] with a label used for debugging.
+创建一个 [LabeledGlobalKey]，它是带有调试标签的 [GlobalKey]。
 
-The label is purely for debugging and not used for comparing the identity of the key.
+这个标签纯粹用于调试，不会用于比较键的标识。
 
 ### constructor
 
@@ -45,27 +45,29 @@ The label is purely for debugging and not used for comparing the identity of the
 const GlobalKey.constructor()
 ```
 
-Creates a global key without a label.
+创建一个不带标签的全局键。
 
-Used by subclasses because the factory constructor shadows the implicit constructor.
+供子类使用，因为工厂构造函数会遮蔽隐式构造函数。
 
 ## 实例属性
 
 ### currentContext
-no setter
-The build context in which the widget with this key builds.
 
-The current context is null if there is no widget in the tree that matches this global key.
+无设置方法
+拥有此键的组件用于构建的构建上下文。
+
+如果树中没有匹配此全局键的组件，则当前上下文为 null。
 
 ### currentState
-no setter
-The [State] for the widget in the tree that currently has this global key.
 
-The current state is null if (1) there is no widget in the tree that matches this global key, (2) that widget is not a [StatefulWidget], or the associated [State] object is not a subtype of `T`.
+无设置方法
+树中当前拥有此全局键的组件所对应的 [State]。
+
+在以下情况下当前状态为 null：（1）树中没有匹配此全局键的组件；（2）该组件不是 [StatefulWidget]；或者（3）关联的 [State] 对象不是 `T` 的子类型。
 
 ### currentWidget
-no setter
-The widget in the tree that currently has this global key.
 
-The current widget is null if there is no widget in the tree that matches this global key.
+无设置方法
+树中当前拥有此全局键的组件。
 
+如果树中没有匹配此全局键的组件，则当前组件为 null。

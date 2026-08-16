@@ -3,17 +3,17 @@ title: Baseline
 slug: Baseline-class
 ---
 
-A widget that positions its child according to the child's baseline.
+一个根据子组件基线来定位子组件的组件。
 
-This widget shifts the child down such that the child's baseline (or the bottom of the child, if the child has no baseline) is [baseline] logical pixels below the top of this box, then sizes this box to contain the child. If [baseline] is less than the distance from the top of the child to the baseline of the child, then the child is top-aligned instead.
+该组件会将子组件向下偏移，使子组件的基线（如果子组件没有基线，则为其底部）位于该盒子顶部下方 [baseline] 个逻辑像素处，然后调整这个盒子的大小以容纳子组件。如果 [baseline] 小于子组件顶部到子组件基线的距离，则子组件改为顶部对齐。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=8ZaFk0yvNlI}
 
-See also:
+另请参阅：
 
-- [Align], a widget that aligns its child within itself and optionally sizes itself based on the child's size.
-- [Center], a widget that centers its child within itself.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Align]，一个在自身范围内对齐其子组件、并可选择根据子组件大小调整自身大小的组件。
+- [Center]，一个将子组件在自身范围内居中的组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -28,13 +28,14 @@ const Baseline({
 })
 ```
 
-Creates a widget that positions its child according to the child's baseline.
+创建一个根据子组件基线来定位子组件的组件。
 
 ## 实例属性
 
 ### baseline
-The number of logical pixels from the top of this box at which to position the child's baseline.
+
+从该盒子顶部起，用于定位子组件基线的逻辑像素数。
 
 ### baselineType
-The type of baseline to use for positioning the child.
 
+用于定位子组件的基线类型。

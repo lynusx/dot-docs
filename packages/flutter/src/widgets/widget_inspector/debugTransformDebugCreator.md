@@ -9,9 +9,8 @@ Iterable<DiagnosticsNode> debugTransformDebugCreator(
 )
 ```
 
-Transformer to parse and gather information about [DiagnosticsDebugCreator].
+用于解析并收集有关 [DiagnosticsDebugCreator] 信息的转换器。
 
-This function will be registered to [FlutterErrorDetails.propertiesTransformers] in [WidgetsBinding.initInstances].
+该函数会在 [WidgetsBinding.initInstances] 中被注册到 [FlutterErrorDetails.propertiesTransformers]。
 
-This is meant to be called only in debug mode. In other modes, it yields an empty list.
-
+该函数只应在调试模式下被调用。在其他模式下，它会产出一个空列表。

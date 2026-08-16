@@ -3,43 +3,43 @@ title: Flow
 slug: Flow-class
 ---
 
-A widget that sizes and positions children efficiently, according to the logic in a [FlowDelegate].
+一个根据 [FlowDelegate] 中的逻辑高效调整子组件大小和位置的组件。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=NG6pvXpnIso}
 
-Flow layouts are optimized for repositioning children using transformation matrices.
+Flow 布局针对使用变换矩阵重新定位子组件进行了优化。
 
-The flow container is sized independently from the children by the [FlowDelegate.getSize] function of the delegate. The children are then sized independently given the constraints from the [FlowDelegate.getConstraintsForChild] function.
+flow 容器的大小由委托的 [FlowDelegate.getSize] 函数独立于子组件确定。之后，各子组件根据 [FlowDelegate.getConstraintsForChild] 函数给出的约束独立确定各自的大小。
 
-Rather than positioning the children during layout, the children are positioned using transformation matrices during the paint phase using the matrices from the [FlowDelegate.paintChildren] function. The children can be repositioned efficiently by only _repainting_ the flow, which happens without the children being laid out again (contrast this with a [Stack], which does the sizing and positioning together during layout).
+子组件不是在布局期间被定位，而是在绘制阶段使用 [FlowDelegate.paintChildren] 函数提供的矩阵、通过变换矩阵来定位的。通过仅仅_重新绘制_这个 flow（而不需要重新布局子组件），就能高效地重新定位子组件（与之相对，[Stack] 会在布局期间同时完成大小调整和定位）。
 
-The most efficient way to trigger a repaint of the flow is to supply an animation to the constructor of the [FlowDelegate]. The flow will listen to this animation and repaint whenever the animation ticks, avoiding both the build and layout phases of the pipeline.
+触发 flow 重绘最高效的方式，是给 [FlowDelegate] 的构造函数提供一个动画。flow 会监听这个动画，并在动画每次跳动（tick）时重绘，从而避免流水线中的构建和布局阶段。
 
 {@tool dartpad}
-This example uses the [Flow] widget to create a menu that opens and closes as it is interacted with, shown above. The color of the button in the menu changes to indicate which one has been selected.
+本示例使用 [Flow] 组件创建了一个如上图所示的、随交互而展开和关闭的菜单。菜单中按钮的颜色会发生变化，以指示当前选中的是哪一个。
 
 ** See code in examples/api/lib/widgets/basic/flow.0.dart **
 {@end-tool}
 
-## Hit testing and hidden [Flow] widgets
+## 命中测试与隐藏的 [Flow] 组件
 
-The [Flow] widget recomputes its children's positions (as used by hit testing) during the _paint_ phase rather than during the _layout_ phase.
+[Flow] 组件是在_绘制_阶段而不是_布局_阶段重新计算其子组件的位置（该位置会用于命中测试）的。
 
-Widgets like [Opacity] avoid painting their children when those children would be invisible due to their opacity being zero.
+像 [Opacity] 这样的组件，在其子组件因不透明度为零而不可见时，会避免绘制这些子组件。
 
-Unfortunately, this means that hiding a [Flow] widget using an [Opacity] widget will cause bugs when the user attempts to interact with the hidden region, for example, by tapping it or clicking it.
+遗憾的是，这意味着如果用户尝试与隐藏区域交互（例如点击它），使用 [Opacity] 组件隐藏 [Flow] 组件会引发 bug。
 
-Such bugs will manifest either as out-of-date geometry (taps going to different widgets than might be expected by the currently-specified [FlowDelegate]s), or exceptions (e.g. if the last time the [Flow] was painted, a different set of children was specified).
+这类 bug 表现为几何信息过期（点击命中的是与当前指定的 [FlowDelegate] 预期不同的组件），或者抛出异常（例如，如果上一次绘制 [Flow] 时指定的是另一组子组件）。
 
-To avoid this, when hiding a [Flow] widget with an [Opacity] widget (or [AnimatedOpacity] or similar), it is wise to also disable hit testing on the widget by using [IgnorePointer]. This is generally good advice anyway as hit-testing invisible widgets is often confusing for the user.
+为避免这种情况，在用 [Opacity] 组件（或 [AnimatedOpacity] 之类）隐藏 [Flow] 组件时，明智的做法是同时使用 [IgnorePointer] 禁用该组件上的命中测试。无论如何，这通常都是个好建议，因为对不可见的组件进行命中测试往往会让用户感到困惑。
 
-See also:
+另请参阅：
 
-- [Wrap], which provides the layout model that some other frameworks call "flow", and is otherwise unrelated to [Flow].
-- [Stack], which arranges children relative to the edges of the container.
-- [CustomSingleChildLayout], which uses a delegate to control the layout of a single child.
-- [CustomMultiChildLayout], which uses a delegate to position multiple children.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Wrap]，它提供了一些其他框架称为"flow"的布局模型，除此之外与 [Flow] 并无关联。
+- [Stack]，它相对于容器的边缘排列子组件。
+- [CustomSingleChildLayout]，它使用一个委托来控制单个子组件的布局。
+- [CustomMultiChildLayout]，它使用一个委托来定位多个子组件。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -54,9 +54,9 @@ Flow({
 })
 ```
 
-Creates a flow layout.
+创建一个 flow 布局。
 
-Wraps each of the given children in a [RepaintBoundary] to avoid repainting the children when the flow repaints.
+将每个给定的子组件包裹在一个 [RepaintBoundary] 中，以避免在 flow 重绘时重新绘制子组件。
 
 ### unwrapped
 
@@ -69,17 +69,18 @@ const Flow.unwrapped({
 })
 ```
 
-Creates a flow layout.
+创建一个 flow 布局。
 
-Does not wrap the given children in repaint boundaries, unlike the default constructor. Useful when the child is trivial to paint or already contains a repaint boundary.
+与默认构造函数不同，它不会将给定的子组件包裹在重绘边界（repaint boundary）中。适用于子组件绘制成本很低、或已经包含一个重绘边界的情况。
 
 ## 实例属性
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### delegate
-The delegate that controls the transformation matrices of the children.
 
+控制子组件变换矩阵的委托。

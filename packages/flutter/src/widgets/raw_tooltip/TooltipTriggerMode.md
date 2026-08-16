@@ -3,38 +3,40 @@ title: TooltipTriggerMode
 slug: TooltipTriggerMode-enum
 ---
 
-How touch events should trigger a tooltip.
+触摸事件应如何触发提示框（tooltip）。
 
-When using a pointer device like a mouse, a tooltip is shown as soon as a pointer hovers over the widget, regardless of the value of [RawTooltip.triggerMode].
+当使用鼠标等指针设备时，一旦指针悬停在组件上，提示框就会显示，与 [RawTooltip.triggerMode] 的值无关。
 
-A tooltip might also be triggered through other means regardless of this option, such as by calling `ensureTooltipVisible`.
+无论此选项如何设置，提示框也可能通过其他方式被触发，例如调用 `ensureTooltipVisible`。
 
-See also:
+另请参阅：
 
-- [RawTooltip.triggerMode], which uses this enum.
+- [RawTooltip.triggerMode]，它使用了此枚举。
 
-See also:
+另请参阅：
 
-- [RawTooltip.hoverDelay], which defines the length of time that a pointer must hover over a tooltip's widget before the tooltip will be shown.
+- [RawTooltip.hoverDelay]，它定义了指针必须在提示框组件上悬停多长时间才会显示该提示框。
 
 ## 枚举值
 
 ### manual
-Tooltip will not be triggered by touch events.
+
+提示框不会被触摸事件触发。
 
 ### longPress
-Tooltip will be shown after a long press.
 
-See also:
+提示框会在长按后显示。
 
-- [GestureDetector.onLongPress], the event that is used for trigger.
-- [Feedback.forLongPress], the feedback method called when feedback is enabled.
+另请参阅：
+
+- [GestureDetector.onLongPress]，用于触发的事件。
+- [Feedback.forLongPress]，启用反馈时调用的反馈方法。
 
 ### tap
-Tooltip will be shown after a single tap.
 
-See also:
+提示框会在单击后显示。
 
-- [GestureDetector.onTap], the event that is used for trigger.
-- [Feedback.forTap], the feedback method called when feedback is enabled.
+另请参阅：
 
+- [GestureDetector.onTap]，用于触发的事件。
+- [Feedback.forTap]，启用反馈时调用的反馈方法。

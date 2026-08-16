@@ -3,17 +3,17 @@ title: WidgetSpan
 slug: WidgetSpan-class
 ---
 
-An immutable widget that is embedded inline within text.
+一个不可变组件，会内嵌于文本中显示。
 
-The [child] property is the widget that will be embedded. Children are constrained by the width of the paragraph.
+[child] 属性即为将被嵌入的组件。子组件的宽度会受段落宽度的约束。
 
-The [child] property may contain its own [Widget] children (if applicable), including [Text] and [RichText] widgets which may include additional [WidgetSpan]s. Child [Text] and [RichText] widgets will be laid out independently and occupy a rectangular space in the parent text layout.
+[child] 属性可以（在适用的情况下）包含它自己的 [Widget] 子组件，包括 [Text] 和 [RichText] 组件，而这些组件还可以包含额外的 [WidgetSpan]。子级的 [Text] 和 [RichText] 组件会被独立布局，并在父级文本布局中占据一块矩形空间。
 
-[WidgetSpan]s will be ignored when passed into a [TextPainter] directly. To properly layout and paint the [child] widget, [WidgetSpan] should be passed into a [Text.rich] widget.
+如果直接将 [WidgetSpan] 传给 [TextPainter]，它会被忽略。要正确地布局并绘制 [child] 组件，应将 [WidgetSpan] 传给 [Text.rich] 组件。
 
 {@tool snippet}
 
-A card with `Hello World!` embedded inline within a TextSpan tree.
+一个卡片，内嵌显示 `Hello World!` 于 TextSpan 树中。
 
 ```dart
 const Text.rich(
@@ -36,16 +36,17 @@ const Text.rich(
   )
 )
 ```
+
 {@end-tool}
 
-[WidgetSpan] contributes the semantics of the [WidgetSpan.child] to the semantics tree.
+[WidgetSpan] 会把 [WidgetSpan.child] 的语义信息贡献给语义树。
 
-See also:
+另请参阅：
 
-- [TextSpan], a node that represents text in an [InlineSpan] tree.
-- [Text], a widget for showing uniformly-styled text.
-- [RichText], a widget for finer control of text rendering.
-- [TextPainter], a class for painting [InlineSpan] objects on a [Canvas].
+- [TextSpan]：在 [InlineSpan] 树中表示文本的节点。
+- [Text]：用于显示统一样式文本的组件。
+- [RichText]：用于对文本渲染进行更精细控制的组件。
+- [TextPainter]：用于在 [Canvas] 上绘制 [InlineSpan] 对象的类。
 
 ## 构造函数
 
@@ -60,11 +61,11 @@ const WidgetSpan({
 })
 ```
 
-Creates a [WidgetSpan] with the given values.
+用给定的值创建一个 [WidgetSpan]。
 
-[WidgetSpan] is a leaf node in the [InlineSpan] tree. Child widgets are constrained by the width of the paragraph they occupy. Child widget heights are unconstrained, and may cause the text to overflow and be ellipsized/truncated.
+[WidgetSpan] 是 [InlineSpan] 树中的一个叶子节点。子组件的宽度会受其所处段落宽度的约束。子组件的高度不受约束，可能导致文本溢出并被省略/截断。
 
-A [TextStyle] may be provided with the [style] property, but only the decoration, foreground, background, and spacing options will be used.
+可以通过 [style] 属性提供一个 [TextStyle]，但只有其中的 decoration、foreground、background 和 spacing 选项会被使用。
 
 ## 静态方法
 
@@ -77,16 +78,17 @@ List<Widget> extractFromInlineSpan(
 )
 ```
 
-Helper function for extracting [WidgetSpan]s in preorder, from the given [InlineSpan] as a list of widgets.
+一个辅助函数，用于从给定的 [InlineSpan] 中按前序遍历提取 [WidgetSpan]，并以组件列表的形式返回。
 
-The `textScaler` is the scaling strategy for scaling the content.
+`textScaler` 是用于缩放内容的缩放策略。
 
-This function is used by [EditableText] and [RichText] so calling it directly is rarely necessary.
+该函数被 [EditableText] 和 [RichText] 使用，因此通常不需要直接调用它。
 
 ## 实例属性
 
 ### child
-The widget to embed inline within text.
+
+要内嵌显示于文本中的组件。
 
 ## 实例方法
 
@@ -100,12 +102,12 @@ void build(
 })
 ```
 
-override
-Adds a placeholder box to the paragraph builder if a size has been calculated for the widget.
+重写
+如果已经为该组件计算出尺寸，则向该段落构建器（paragraph builder）添加一个占位框。
 
-Sizes are provided through `dimensions`, which should contain a 1:1 in-order mapping of widget to laid-out dimensions. If no such dimension is provided, the widget will be skipped.
+尺寸通过 `dimensions` 提供，其中应包含组件与已布局尺寸按顺序一一对应的映射关系。如果未提供对应的尺寸，该组件会被跳过。
 
-The `textScaler` will be applied to the laid-out size of the widget.
+`textScaler` 会作用于该组件已布局的尺寸上。
 
 ### debugAssertIsValid
 
@@ -113,10 +115,10 @@ The `textScaler` will be applied to the laid-out size of the widget.
 bool debugAssertIsValid()
 ```
 
-override
-In debug mode, throws an exception if the object is not in a valid configuration. Otherwise, returns true.
+重写
+在调试模式下，如果对象配置无效，则抛出异常；否则返回 true。
 
-This is intended to be used as follows:
+该方法用于如下用法：
 
 ```dart
 assert(myWidgetSpan.debugAssertIsValid());
@@ -128,8 +130,8 @@ assert(myWidgetSpan.debugAssertIsValid());
 InlineSpan? getSpanForPosition(TextPosition position)
 ```
 
-override
-Returns the text span that contains the given position in the text.
+重写
+返回文本中包含给定位置的 text span。
 
 ### visitChildren
 
@@ -137,6 +139,5 @@ Returns the text span that contains the given position in the text.
 bool visitChildren(InlineSpanVisitor visitor)
 ```
 
-override
-Calls `visitor` on this [WidgetSpan]. There are no children spans to walk.
-
+重写
+对该 [WidgetSpan] 调用 `visitor`。它没有子 span 可供遍历。

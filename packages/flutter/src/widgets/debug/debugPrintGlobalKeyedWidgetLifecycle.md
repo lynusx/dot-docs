@@ -3,7 +3,6 @@ title: debugPrintGlobalKeyedWidgetLifecycle
 slug: debugPrintGlobalKeyedWidgetLifecycle-variable
 ---
 
-Log when widgets with global keys are deactivated and log when they are reactivated (retaken).
+记录带有全局键的组件何时被停用，以及何时被重新激活（被重新取用）。
 
-This can help track down framework bugs relating to the [GlobalKey] logic.
-
+这有助于排查与 [GlobalKey] 逻辑相关的框架 bug。

@@ -3,11 +3,11 @@ title: BackButtonDispatcher
 slug: BackButtonDispatcher-class
 ---
 
-Report to a [Router] when the user taps the back button on platforms that support back buttons (such as Android).
+在支持返回按钮的平台（例如 Android）上，当用户点击返回按钮时向 [Router] 报告。
 
-When [Router] widgets are nested, consider using a [ChildBackButtonDispatcher], passing it the parent [BackButtonDispatcher], so that the back button requests get dispatched to the appropriate [Router]. To make this work properly, it's important that whenever a [Router] thinks it should get the back button messages (e.g. after the user taps inside it), it calls [takePriority] on its [BackButtonDispatcher] (or [ChildBackButtonDispatcher]) instance.
+当 [Router] 组件嵌套时，可以考虑使用 [ChildBackButtonDispatcher]，并把父级 [BackButtonDispatcher] 传给它，这样返回按钮请求就会被分发到合适的 [Router]。要让这套机制正常工作，关键在于：每当某个 [Router] 认为自己应该接收返回按钮消息时（例如用户在其内部点击之后），都要在它的 [BackButtonDispatcher]（或 [ChildBackButtonDispatcher]）实例上调用 [takePriority]。
 
-The class takes a single callback, which must return a [Future<bool>]. The callback's semantics match [WidgetsBindingObserver.didPopRoute]'s, namely, the callback should return a future that completes to true if it can handle the pop request, and a future that completes to false otherwise.
+该类接受一个回调，该回调必须返回 [Future<bool>]。回调的语义与 [WidgetsBindingObserver.didPopRoute] 一致：如果能够处理该弹出请求，回调应返回一个最终完成为 true 的 future；否则返回完成为 false 的 future。
 
 ## 实例方法
 
@@ -17,11 +17,11 @@ The class takes a single callback, which must return a [Future<bool>]. The callb
 ChildBackButtonDispatcher createChildBackButtonDispatcher()
 ```
 
-Creates a [ChildBackButtonDispatcher] that is a direct descendant of this back button dispatcher.
+创建一个作为此返回按钮分发器直接子级的 [ChildBackButtonDispatcher]。
 
-To participate in handling the pop route request, call the [takePriority] on the [ChildBackButtonDispatcher] created from this method.
+要参与处理弹出路由请求，需要在通过此方法创建的 [ChildBackButtonDispatcher] 上调用 [takePriority]。
 
-When the pop route request is handled by this back button dispatcher, it propagate the request to its direct descendants that have called the [takePriority] method. If there are multiple candidates, the latest one that called the [takePriority] wins the right to handle the request. If the latest one does not handle the request (by returning a future of false in [ChildBackButtonDispatcher.notifiedByParent]), the second latest one will then have the right to handle the request. This dispatcher continues finding the next candidate until there are no more candidates and finally handles the request itself.
+当此返回按钮分发器处理弹出路由请求时，会把请求传播给已调用过 [takePriority] 方法的直接子级。如果存在多个候选者，最近一个调用 [takePriority] 的子级将赢得处理该请求的权利。如果这个最新的子级没有处理该请求（即在 [ChildBackButtonDispatcher.notifiedByParent] 中返回了 false 的 future），那么第二新的子级将获得处理权。此分发器会持续寻找下一个候选者，直到没有更多候选者为止，最终自行处理该请求。
 
 ### deferTo
 
@@ -29,15 +29,15 @@ When the pop route request is handled by this back button dispatcher, it propaga
 void deferTo(ChildBackButtonDispatcher child)
 ```
 
-Mark the given child as taking priority over this object and the other children.
+将指定子级标记为优先于此对象和其他子级。
 
-This causes [invokeCallback] to defer to the given child instead of calling this object's callback.
+这会使 [invokeCallback] 转而委托给指定子级处理，而不是调用此对象自身的回调。
 
-Children are stored in a list, so that if the current child is removed using [forget], a previous child will return to take its place. When [takePriority] is called, the list is cleared.
+子级会存放在一个列表中，因此如果使用 [forget] 移除当前子级，之前的子级会重新取代它的位置。调用 [takePriority] 时，该列表会被清空。
 
-Calling this again without first calling [forget] moves the child back to the head of the list.
+如果在未先调用 [forget] 的情况下再次调用此方法，会把该子级移回列表头部。
 
-The [BackButtonDispatcher] must have a listener registered before it can be told to defer to a child.
+[BackButtonDispatcher] 必须先注册监听器，才能被告知要委托给某个子级处理。
 
 ### forget
 
@@ -45,11 +45,11 @@ The [BackButtonDispatcher] must have a listener registered before it can be told
 void forget(ChildBackButtonDispatcher child)
 ```
 
-Causes the given child to be removed from the list of children to which this object might defer, as if [deferTo] had never been called for that child.
+使指定子级从此对象可能委托的子级列表中移除，效果如同从未对该子级调用过 [deferTo]。
 
-This should only be called once per child, even if [deferTo] was called multiple times for that child.
+对每个子级，此方法只应调用一次，即便 [deferTo] 曾针对该子级被多次调用。
 
-If no children are left in the list, this object will stop deferring to its children. (This is not the same as calling [takePriority], since, if this object itself is a [ChildBackButtonDispatcher], [takePriority] would additionally attempt to claim priority from its parent, whereas removing the last child does not.)
+如果列表中不再有子级，此对象将停止向其子级委托。（这与调用 [takePriority] 不同：如果此对象本身是一个 [ChildBackButtonDispatcher]，[takePriority] 还会额外尝试从其父级夺取优先权，而移除最后一个子级不会这样做。）
 
 ### invokeCallback
 
@@ -58,11 +58,11 @@ Future<bool> invokeCallback(Future<bool> defaultValue)
 ```
 
 override
-Handles a pop route request.
+处理弹出路由请求。
 
-This method prioritizes the children list in reverse order and calls [ChildBackButtonDispatcher.notifiedByParent] on them. If any of them handles the request (by returning a future with true), it exits this method by returning this future. Otherwise, it keeps moving on to the next child until a child handles the request. If none of the children handles the request, this back button dispatcher will then try to handle the request by itself. This back button dispatcher handles the request by notifying the router which in turn calls the [RouterDelegate.popRoute] and returns its result.
+此方法按逆序遍历子级列表，并对它们调用 [ChildBackButtonDispatcher.notifiedByParent]。如果其中任意一个处理了该请求（即返回了值为 true 的 future），此方法就会返回该 future 并退出。否则会继续尝试下一个子级，直到某个子级处理了该请求。如果所有子级都没有处理该请求，此返回按钮分发器将尝试自行处理。它的处理方式是通知路由器（router），路由器随即调用 [RouterDelegate.popRoute] 并返回其结果。
 
-To decide whether this back button dispatcher will handle the pop route request, you can override the [RouterDelegate.popRoute] of the router delegate you pass into the router with this back button dispatcher to return a future of true or false.
+要决定此返回按钮分发器是否处理弹出路由请求，可以重写传给路由器（配合此分发器使用）的路由委托的 [RouterDelegate.popRoute]，使其返回值为 true 或 false 的 future。
 
 ### takePriority
 
@@ -70,9 +70,8 @@ To decide whether this back button dispatcher will handle the pop route request,
 void takePriority()
 ```
 
-Make this [BackButtonDispatcher] take priority among its peers.
+让此 [BackButtonDispatcher] 在其同级中获得优先权。
 
-This has no effect when a [BackButtonDispatcher] has no parents and no children. If a [BackButtonDispatcher] does have parents or children, however, it causes this object to be the one to dispatch the notification when the parent would normally notify its callback.
+如果一个 [BackButtonDispatcher] 既没有父级也没有子级，调用此方法不会产生任何效果。但如果一个 [BackButtonDispatcher] 确实有父级或子级，此方法会使该对象成为父级原本会通知其回调时，实际负责分发通知的对象。
 
-The [BackButtonDispatcher] must have a listener registered before it can be told to take priority.
-
+[BackButtonDispatcher] 必须先注册监听器，才能被告知要获得优先权。

@@ -3,26 +3,28 @@ title: TextSelectionGestureDetectorBuilderDelegate
 slug: TextSelectionGestureDetectorBuilderDelegate-class
 ---
 
-Delegate interface for the [TextSelectionGestureDetectorBuilder].
+[TextSelectionGestureDetectorBuilder] 的委托接口。
 
-The interface is usually implemented by the [State] of text field implementations wrapping [EditableText], so that they can use a [TextSelectionGestureDetectorBuilder] to build a [TextSelectionGestureDetector] for their [EditableText]. The delegate provides the builder with information about the current state of the text field. Based on that information, the builder adds the correct gesture handlers to the gesture detector.
+该接口通常由包裹 [EditableText] 的文本框实现的 [State] 实现，以便它们能够使用 [TextSelectionGestureDetectorBuilder] 为自己的 [EditableText] 构建 [TextSelectionGestureDetector]。该委托为构建器提供有关文本框当前状态的信息。构建器据此为手势检测器添加正确的手势处理程序。
 
-See also:
+另请参阅：
 
-- [TextField], which implements this delegate for the Material text field.
-- [CupertinoTextField], which implements this delegate for the Cupertino text field.
+- [TextField]，为 Material 文本框实现了该委托。
+- [CupertinoTextField]，为 Cupertino 文本框实现了该委托。
 
 ## 实例属性
 
 ### editableTextKey
-no setter
-[GlobalKey] to the [EditableText] for which the [TextSelectionGestureDetectorBuilder] will build a [TextSelectionGestureDetector].
+
+无 setter
+指向 [EditableText] 的 [GlobalKey]，[TextSelectionGestureDetectorBuilder] 将为其构建 [TextSelectionGestureDetector]。
 
 ### forcePressEnabled
-no setter
-Whether the text field should respond to force presses.
+
+无 setter
+文本框是否应响应强按压。
 
 ### selectionEnabled
-no setter
-Whether the user may select text in the text field.
 
+无 setter
+用户是否可以在文本框中选择文本。

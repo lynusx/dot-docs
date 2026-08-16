@@ -8,7 +8,6 @@ typedef DraggableCanceledCallback =
     void Function(Velocity velocity, Offset offset)
 ```
 
-Signature for when a [Draggable] is dropped without being accepted by a [DragTarget].
+[Draggable] 被放下但未被任何 [DragTarget] 接受时触发的回调签名。
 
-Used by [Draggable.onDraggableCanceled].
-
+由 [Draggable.onDraggableCanceled] 使用。

@@ -7,5 +7,4 @@ slug: RebuildDirtyWidgetCallback-typedef
 typedef RebuildDirtyWidgetCallback = void Function(Element e, bool builtOnce)
 ```
 
-Signature for [debugOnRebuildDirtyWidget] implementations.
-
+[debugOnRebuildDirtyWidget] 实现的函数签名。

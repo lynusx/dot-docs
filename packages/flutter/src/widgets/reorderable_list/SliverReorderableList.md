@@ -3,16 +3,16 @@ title: SliverReorderableList
 slug: SliverReorderableList-class
 ---
 
-A sliver list that allows the user to interactively reorder the list items.
+一个允许用户以交互方式重新排序列表项的 sliver 列表。
 
-It is up to the application to wrap each child (or an internal part of the child) with a drag listener that will recognize the start of an item drag and then start the reorder by calling [SliverReorderableListState.startItemDragReorder]. This is most easily achieved by wrapping each child in a [ReorderableDragStartListener] or a [ReorderableDelayedDragStartListener]. These will take care of recognizing the start of a drag gesture and call the list state's start item drag method.
+应用程序需要为每个子组件（或子组件内部的一部分）包装一个拖拽监听器，用来识别条目拖拽的开始，并通过调用 [SliverReorderableListState.startItemDragReorder] 来启动重新排序。最简单的做法是用 [ReorderableDragStartListener] 或 [ReorderableDelayedDragStartListener] 包装每个子组件，它们会负责识别拖拽手势的开始，并调用列表状态的启动条目拖拽方法。
 
-This widget's [SliverReorderableListState] can be used to manually start an item reorder, or cancel a current drag that's already underway. To refer to the [SliverReorderableListState] either provide a [GlobalKey] or use the static [SliverReorderableList.of] method from an item's build method.
+该组件的 [SliverReorderableListState] 可用于手动开始条目重新排序，或取消已经在进行中的拖拽。要引用 [SliverReorderableListState]，可以提供一个 [GlobalKey]，或在条目的 build 方法中使用静态方法 [SliverReorderableList.of]。
 
-See also:
+另请参阅：
 
-- [ReorderableList], a regular widget list that allows the user to reorder its items.
-- [ReorderableListView], a Material Design list that allows the user to reorder its items.
+- [ReorderableList]：允许用户重新排序其条目的普通组件列表。
+- [ReorderableListView]：允许用户重新排序其条目的 Material Design 列表。
 
 ## 构造函数
 
@@ -37,9 +37,9 @@ const SliverReorderableList({
 })
 ```
 
-Creates a sliver list that allows the user to interactively reorder its items.
+创建一个允许用户以交互方式重新排序条目的 sliver 列表。
 
-The [itemCount] must be greater than or equal to zero.
+[itemCount] 必须大于或等于零。
 
 ## 静态方法
 
@@ -49,17 +49,17 @@ The [itemCount] must be greater than or equal to zero.
 SliverReorderableListState? maybeOf(BuildContext context)
 ```
 
-The state from the closest instance of this class that encloses the given context.
+包含给定上下文的、离它最近的该类实例的状态。
 
-This method is typically used by [SliverReorderableList] item widgets that insert or remove items in response to user input.
+该方法通常由 [SliverReorderableList] 的条目组件使用，用于响应用户输入以插入或移除条目。
 
-If no [SliverReorderableList] surrounds the context given, this function will return null.
+如果给定上下文周围没有 [SliverReorderableList]，此函数将返回 null。
 
-This method can be expensive (it walks the element tree).
+该方法可能开销较大（它会遍历元素树）。
 
-See also:
+另请参阅：
 
-- [of], a similar function that will throw if no [SliverReorderableList] ancestor is found.
+- [of]：一个类似的函数，如果找不到 [SliverReorderableList] 祖先，将会抛出异常。
 
 ### of
 
@@ -67,60 +67,72 @@ See also:
 SliverReorderableListState of(BuildContext context)
 ```
 
-The state from the closest instance of this class that encloses the given context.
+包含给定上下文的、离它最近的该类实例的状态。
 
-This method is typically used by [SliverReorderableList] item widgets to start or cancel an item drag operation.
+该方法通常由 [SliverReorderableList] 的条目组件使用，用于开始或取消条目拖拽操作。
 
-If no [SliverReorderableList] surrounds the context given, this function will assert in debug mode and throw an exception in release mode.
+如果给定上下文周围没有 [SliverReorderableList]，此函数在调试模式下将触发断言，在发布模式下将抛出异常。
 
-This method can be expensive (it walks the element tree).
+该方法可能开销较大（它会遍历元素树）。
 
-See also:
+另请参阅：
 
-- [maybeOf], a similar function that will return null if no [SliverReorderableList] ancestor is found.
+- [maybeOf]：一个类似的函数，如果找不到 [SliverReorderableList] 祖先，将返回 null。
 
 ## 实例属性
 
 ### autoScrollerVelocityScalar
+
 {@macro flutter.widgets.EdgeDraggingAutoScroller.velocityScalar}
 
 {@template flutter.widgets.SliverReorderableList.autoScrollerVelocityScalar.default}
-Defaults to 50 if not set or set to null.
+未设置或设为 null 时默认为 50。
 {@endtemplate}
 
 ### dragBoundaryProvider
+
 {@macro flutter.widgets.reorderable_list.dragBoundaryProvider}
 
 ### findChildIndexCallback
+
 {@macro flutter.widgets.SliverChildBuilderDelegate.findChildIndexCallback}
 
 ### itemBuilder
+
 {@macro flutter.widgets.reorderable_list.itemBuilder}
 
 ### itemCount
+
 {@macro flutter.widgets.reorderable_list.itemCount}
 
 ### itemExtent
+
 {@macro flutter.widgets.list_view.itemExtent}
 
 ### itemExtentBuilder
+
 {@macro flutter.widgets.list_view.itemExtentBuilder}
 
 ### onReorder
+
 {@macro flutter.widgets.reorderable_list.onReorder}
 
 ### onReorderEnd
+
 {@macro flutter.widgets.reorderable_list.onReorderEnd}
 
 ### onReorderItem
+
 {@macro flutter.widgets.reorderable_list.onReorderItem}
 
 ### onReorderStart
+
 {@macro flutter.widgets.reorderable_list.onReorderStart}
 
 ### prototypeItem
+
 {@macro flutter.widgets.list_view.prototypeItem}
 
 ### proxyDecorator
-{@macro flutter.widgets.reorderable_list.proxyDecorator}
 
+{@macro flutter.widgets.reorderable_list.proxyDecorator}

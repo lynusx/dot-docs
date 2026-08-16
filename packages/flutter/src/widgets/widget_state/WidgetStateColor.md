@@ -3,17 +3,17 @@ title: WidgetStateColor
 slug: WidgetStateColor-class
 ---
 
-Defines a [Color] that is also a [WidgetStateProperty].
+定义一个同时也是 [WidgetStateProperty] 的 [Color]。
 
-This class exists to enable widgets with [Color] valued properties to also accept [WidgetStateProperty<Color>] values. A widget state color property represents a color which depends on a widget's "interactive state". This state is represented as a [Set] of [WidgetState]s, like [WidgetState.pressed], [WidgetState.focused] and [WidgetState.hovered].
+该类使得带有 [Color] 类型属性的组件也能接受 [WidgetStateProperty<Color>] 值。widget state 颜色属性表示一种取决于组件"交互状态"的颜色，这种状态用 [WidgetState] 的 [Set] 表示，例如 [WidgetState.pressed]、[WidgetState.focused] 和 [WidgetState.hovered]。
 
-[WidgetStateColor] should only be used with widgets that document their support, like [TimePickerThemeData.dayPeriodColor].
+[WidgetStateColor] 仅应在文档中明确支持的组件上使用，例如 [TimePickerThemeData.dayPeriodColor]。
 
-A [WidgetStateColor] can be created in one of the following ways: 1. Create a subclass of [WidgetStateColor] and implement the abstract `resolve` method. 2. Use [WidgetStateColor.resolveWith] and pass in a callback that will be used to resolve the color in the given states. 3. Use [WidgetStateColor.fromMap] to assign a value using a [WidgetStateMap].
+创建 [WidgetStateColor] 有以下几种方式：1. 创建 [WidgetStateColor] 的子类并实现抽象方法 `resolve`。2. 使用 [WidgetStateColor.resolveWith]，传入一个回调函数，用于在给定状态下解析颜色。3. 使用 [WidgetStateColor.fromMap]，通过 [WidgetStateMap] 来赋值。
 
 {@tool snippet}
 
-This example defines a [WidgetStateColor] with a const constructor.
+本示例通过 const 构造函数定义了一个 [WidgetStateColor]。
 
 ```dart
 class MyColor extends WidgetStateColor {
@@ -31,6 +31,7 @@ class MyColor extends WidgetStateColor {
   }
 }
 ```
+
 {@end-tool}
 
 ## 构造函数
@@ -41,7 +42,7 @@ class MyColor extends WidgetStateColor {
 const WidgetStateColor(super.defaultValue)
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。该构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ### fromMap
 
@@ -49,10 +50,10 @@ Abstract const constructor. This constructor enables subclasses to provide const
 const WidgetStateColor.fromMap(WidgetStateMap<Color> map)
 ```
 
-Creates a [WidgetStateColor] from a [WidgetStateMap<Color>].
+通过 [WidgetStateMap<Color>] 创建一个 [WidgetStateColor]。
 
 {@macro flutter.widgets.WidgetStateProperty.fromMap}
-It should only be used with widgets that document support for [WidgetStateColor] (throws an error if used as a normal [Color]).
+仅应在文档中明确支持 [WidgetStateColor] 的组件上使用（若将其作为普通 [Color] 使用则会抛出错误）。
 
 {@macro flutter.widgets.WidgetState.any}
 
@@ -62,16 +63,17 @@ It should only be used with widgets that document support for [WidgetStateColor]
 WidgetStateColor.resolveWith(WidgetPropertyResolver<Color> callback)
 ```
 
-Creates a [WidgetStateColor] from a [WidgetPropertyResolver<Color>] callback function.
+通过 [WidgetPropertyResolver<Color>] 回调函数创建一个 [WidgetStateColor]。
 
-If used as a regular color, the color resolved in the default state (the empty set of states) will be used.
+若将其作为普通颜色使用，则会使用在默认状态（空状态集合）下解析出的颜色。
 
-The given callback parameter must return a non-null color in the default state.
+给定的回调参数必须在默认状态下返回一个非空颜色。
 
 ## 静态属性
 
 ### transparent
-A constant whose value is transparent for all states.
+
+一个在所有状态下都为透明色的常量。
 
 ## 实例方法
 
@@ -82,5 +84,4 @@ Color resolve(Set<WidgetState> states)
 ```
 
 override
-Returns a [Color] that's to be used when a component is in the specified state.
-
+返回组件处于指定状态时应使用的 [Color]。

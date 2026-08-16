@@ -7,9 +7,8 @@ slug: DragEndCallback-typedef
 typedef DragEndCallback = void Function(DraggableDetails details)
 ```
 
-Signature for when the draggable is dropped.
+可拖动组件被放下时触发的回调签名。
 
-The velocity and offset at which the pointer was moving when the draggable was dropped is available in the [DraggableDetails]. Also included in the `details` is whether the draggable's [DragTarget] accepted it.
+[DraggableDetails] 中包含放下可拖动组件时指针的移动速度与偏移量；`details` 中还包含该可拖动组件是否被其 [DragTarget] 接受的信息。
 
-Used by [Draggable.onDragEnd].
-
+由 [Draggable.onDragEnd] 使用。

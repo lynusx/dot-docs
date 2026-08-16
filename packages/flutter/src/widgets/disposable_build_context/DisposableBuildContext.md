@@ -3,15 +3,15 @@ title: DisposableBuildContext
 slug: DisposableBuildContext-class
 ---
 
-Provides non-leaking access to a [BuildContext].
+提供对 [BuildContext] 的非泄漏（non-leaking）访问。
 
-A [BuildContext] is only valid if it is pointing to an active [Element]. Once the [Element] is unmounted, the [BuildContext] should not be accessed further. This class makes it possible for a [StatefulWidget] to share its build context safely with other objects.
+只有当 [BuildContext] 指向一个活跃的 [Element] 时，它才是有效的。一旦该 [Element] 被卸载，就不应再访问该 [BuildContext]。这个类使得 [StatefulWidget] 能够安全地与其他对象共享其构建上下文（build context）。
 
-Creators of this object must guarantee the following:
+该对象的创建者必须保证以下几点：
 
-1. They create this object at or after [State.initState] but before [State.dispose]. In particular, do not attempt to create this from the constructor of a state. 2. They call [dispose] from [State.dispose].
+1. 在 [State.initState] 期间或之后、[State.dispose] 之前创建该对象。特别要注意，不要试图从 state 的构造函数中创建它。2. 在 [State.dispose] 中调用 [dispose]。
 
-This object will not hold on to the [State] after disposal.
+该对象在被释放（dispose）之后，不会继续持有该 [State]。
 
 ## 构造函数
 
@@ -21,21 +21,22 @@ This object will not hold on to the [State] after disposal.
 DisposableBuildContext(T? _state)
 ```
 
-Creates an object that provides access to a [BuildContext] without leaking a [State].
+创建一个提供 [BuildContext] 访问能力、且不会造成 [State] 泄漏的对象。
 
-Creators must call [dispose] when the [State] is disposed.
+创建者必须在 [State] 被释放时调用 [dispose]。
 
-[State.mounted] must be true.
+此时 [State.mounted] 必须为 true。
 
 ## 实例属性
 
 ### context
-no setter
-Provides safe access to the build context.
 
-If [dispose] has been called, will return null.
+无 setter
+提供对构建上下文的安全访问。
 
-Otherwise, asserts the [_state] is still mounted and returns its context.
+如果 [dispose] 已被调用，则返回 null。
+
+否则，会断言 [_state] 仍处于挂载状态，并返回其上下文。
 
 ## 实例方法
 
@@ -45,7 +46,6 @@ Otherwise, asserts the [_state] is still mounted and returns its context.
 void dispose()
 ```
 
-Marks the [BuildContext] as disposed.
+将该 [BuildContext] 标记为已释放。
 
-Creators of this object must call [dispose] when their [Element] is unmounted, i.e. when [State.dispose] is called.
-
+该对象的创建者必须在其 [Element] 被卸载时（即 [State.dispose] 被调用时）调用 [dispose]。

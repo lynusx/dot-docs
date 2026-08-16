@@ -3,33 +3,33 @@ title: PageView
 slug: PageView-class
 ---
 
-A scrollable list that works page by page.
+一个按页组织、可滚动的列表。
 
-Each child of a page view is forced to be the same size as the viewport.
+page view 的每个子组件都会被强制设为与视口相同的大小。
 
-You can use a [PageController] to control which page is visible in the view. In addition to being able to control the pixel offset of the content inside the [PageView], a [PageController] also lets you control the offset in terms of pages, which are increments of the viewport size.
+你可以使用 [PageController] 来控制该视图中当前显示的是哪个页面。除了可以控制 [PageView] 内容的像素偏移量之外，[PageController] 还可以让你以页面为单位来控制偏移量，页面的增量以视口大小为单位。
 
-The [PageController] can also be used to control the [PageController.initialPage], which determines which page is shown when the [PageView] is first constructed, and the [PageController.viewportFraction], which determines the size of the pages as a fraction of the viewport size.
+[PageController] 还可以用于控制 [PageController.initialPage]（决定 [PageView] 首次构建时显示哪个页面）以及 [PageController.viewportFraction]（以视口大小的比例形式决定各页面的大小）。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=J1gE9xvph-A}
 
 {@tool dartpad}
-Here is an example of [PageView]. It creates a centered [Text] in each of the three pages which scroll horizontally.
+这是一个 [PageView] 的示例。它会在三个可水平滚动的页面中各创建一个居中的 [Text]。
 
 ** See code in examples/api/lib/widgets/page_view/page_view.0.dart **
 {@end-tool}
 
-## Persisting the scroll position during a session
+## 在会话期间持久化滚动位置
 
-Scroll views attempt to persist their scroll position using [PageStorage]. For a [PageView], this can be disabled by setting [PageController.keepPage] to false on the [controller]. If it is enabled, using a [PageStorageKey] for the [key] of this widget is recommended to help disambiguate different scroll views from each other.
+可滚动视图会尝试使用 [PageStorage] 持久化其滚动位置。对于 [PageView]，可以通过在 [controller] 上将 [PageController.keepPage] 设为 false 来禁用此功能。如果启用了此功能，建议为该组件的 [key] 使用 [PageStorageKey]，以帮助区分不同的可滚动视图。
 
-See also:
+另请参阅：
 
-- [PageController], which controls which page is visible in the view.
-- [SingleChildScrollView], when you need to make a single child scrollable.
-- [ListView], for a scrollable list of boxes.
-- [GridView], for a scrollable grid of boxes.
-- [ScrollNotification] and [NotificationListener], which can be used to watch the scroll position without using a [ScrollController].
+- [PageController]，用于控制视图中当前显示的是哪个页面。
+- [SingleChildScrollView]，当你需要让单个子组件可滚动时使用。
+- [ListView]，用于可滚动的盒状列表。
+- [GridView]，用于可滚动的盒状网格。
+- [ScrollNotification] 和 [NotificationListener]，可用于在不使用 [ScrollController] 的情况下监视滚动位置。
 
 ## 构造函数
 
@@ -56,14 +56,14 @@ PageView({
 })
 ```
 
-Creates a scrollable list that works page by page from an explicit [List] of widgets.
+根据显式给定的组件 [List]，创建一个按页组织、可滚动的列表。
 
-This constructor is appropriate for page views with a small number of children because constructing the [List] requires doing work for every child that could possibly be displayed in the page view, instead of just those children that are actually visible.
+此构造函数适用于子组件数量较少的 page view，因为构建 [List] 需要为该 page view 中可能显示的每一个子组件都完成相应的工作，而不仅仅是那些实际可见的子组件。
 
-Like other widgets in the framework, this widget expects that the [children] list will not be mutated after it has been passed in here. See the documentation at [SliverChildListDelegate.children] for more details.
+与框架中的其他组件一样，该组件期望 [children] 列表在传入这里之后不会再被修改。更多详情参见 [SliverChildListDelegate.children] 的文档。
 
 {@template flutter.widgets.PageView.allowImplicitScrolling}
-If [allowImplicitScrolling] is true, the [PageView] will participate in accessibility scrolling more like a [ListView], where implicit scroll actions will move to the next page rather than into the contents of the [PageView].
+如果 [allowImplicitScrolling] 为 true，[PageView] 在无障碍（accessibility）滚动方面的表现会更接近 [ListView]，即隐式滚动操作会移动到下一个页面，而不是进入 [PageView] 的内容内部。
 {@endtemplate}
 
 ### builder
@@ -91,18 +91,18 @@ PageView.builder({
 })
 ```
 
-Creates a scrollable list that works page by page using widgets that are created on demand.
+使用按需创建的组件，创建一个按页组织、可滚动的列表。
 
-This constructor is appropriate for page views with a large (or infinite) number of children because the builder is called only for those children that are actually visible.
+此构造函数适用于子组件数量较大（或无限）的 page view，因为该 builder 只会针对实际可见的子组件被调用。
 
-Providing a non-null [itemCount] lets the [PageView] compute the maximum scroll extent.
+提供非空的 [itemCount] 可以让 [PageView] 计算出最大滚动范围。
 
-[itemBuilder] will be called only with indices greater than or equal to zero and less than [itemCount].
+[itemBuilder] 只会以大于等于零且小于 [itemCount] 的索引被调用。
 
 {@macro flutter.widgets.ListView.builder.itemBuilder}
 
 {@template flutter.widgets.PageView.findChildIndexCallback}
-The [findChildIndexCallback] corresponds to the [SliverChildBuilderDelegate.findChildIndexCallback] property. If null, a child widget may not map to its existing [RenderObject] when the order of children returned from the children builder changes. This may result in state-loss. This callback needs to be implemented if the order of the children may change at a later time.
+[findChildIndexCallback] 对应于 [SliverChildBuilderDelegate.findChildIndexCallback] 属性。如果为 null，当子组件 builder 返回的子组件顺序发生变化时，某个子组件可能无法映射到其已有的 [RenderObject]，这可能导致状态丢失。如果子组件的顺序日后可能会发生变化，就需要实现此回调。
 {@endtemplate}
 
 {@macro flutter.widgets.PageView.allowImplicitScrolling}
@@ -130,10 +130,10 @@ PageView.custom({
 })
 ```
 
-Creates a scrollable list that works page by page with a custom child model.
+使用自定义的子组件模型，创建一个按页组织、可滚动的列表。
 
 {@tool dartpad}
-This example shows a [PageView] that uses a custom [SliverChildBuilderDelegate] to support child reordering.
+本示例展示了一个使用自定义 [SliverChildBuilderDelegate] 来支持子组件重新排序的 [PageView]。
 
 ** See code in examples/api/lib/widgets/page_view/page_view.1.dart **
 {@end-tool}
@@ -143,99 +143,113 @@ This example shows a [PageView] that uses a custom [SliverChildBuilderDelegate] 
 ## 实例属性
 
 ### allowImplicitScrolling
+
 {@template flutter.widgets.PageView.allowImplicitScrolling}
-Controls whether the widget's pages will respond to [RenderObject.showOnScreen], which will allow for implicit accessibility scrolling.
+控制该组件的各个页面是否响应 [RenderObject.showOnScreen]，从而支持隐式的无障碍滚动。
 
-With this flag set to false, when accessibility focus reaches the end of the current page and the user attempts to move it to the next element, the focus will traverse to the next widget outside of the page view.
+当此标志设为 false 时，当无障碍焦点到达当前页面的末尾、用户试图将焦点移动到下一个元素时，焦点会转移到 page view 之外的下一个组件。
 
-With this flag set to true, when accessibility focus reaches the end of the current page and user attempts to move it to the next element, focus will traverse to the next page in the page view.
+当此标志设为 true 时，当无障碍焦点到达当前页面的末尾、用户试图将焦点移动到下一个元素时，焦点会转移到 page view 中的下一个页面。
 {@endtemplate}
 
 ### childrenDelegate
-A delegate that provides the children for the [PageView].
 
-The [PageView.custom] constructor lets you specify this delegate explicitly. The [PageView] and [PageView.builder] constructors create a [childrenDelegate] that wraps the given [List] and [IndexedWidgetBuilder], respectively.
+为 [PageView] 提供子组件的委托（delegate）。
+
+[PageView.custom] 构造函数允许你显式指定此委托。[PageView] 和 [PageView.builder] 构造函数则分别创建一个包装给定 [List] 或 [IndexedWidgetBuilder] 的 [childrenDelegate]。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
 ### controller
-An object that can be used to control the position to which this page view is scrolled.
+
+一个可用于控制该 page view 滚动位置的对象。
 
 ### dragStartBehavior
+
 {@macro flutter.widgets.scrollable.dragStartBehavior}
 
 ### hitTestBehavior
+
 {@macro flutter.widgets.scrollable.hitTestBehavior}
 
-Defaults to [HitTestBehavior.opaque].
+默认值为 [HitTestBehavior.opaque]。
 
 ### onPageChanged
-Called whenever the page in the center of the viewport changes.
+
+每当视口中心的页面发生变化时调用。
 
 ### padEnds
-Whether to add padding to both ends of the list.
 
-If this is set to true and [PageController.viewportFraction] < 1.0, padding will be added such that the first and last child slivers will be in the center of the viewport when scrolled all the way to the start or end, respectively.
+是否在列表两端添加内边距（padding）。
 
-If [PageController.viewportFraction] >= 1.0, this property has no effect.
+如果此项设为 true，且 [PageController.viewportFraction] < 1.0，则会添加内边距，使得第一个和最后一个子 sliver 在分别滚动到起始端或末端时，能位于视口的中心。
 
-This property defaults to true.
+如果 [PageController.viewportFraction] >= 1.0，此属性不起作用。
+
+此属性默认值为 true。
 
 ### pageSnapping
-Set to false to disable page snapping, useful for custom scroll behavior.
 
-If the [padEnds] is false and [PageController.viewportFraction] < 1.0, the page will snap to the beginning of the viewport; otherwise, the page will snap to the center of the viewport.
+设为 false 可禁用页面吸附（snapping），这对自定义滚动行为很有用。
+
+如果 [padEnds] 为 false 且 [PageController.viewportFraction] < 1.0，页面会吸附到视口的起始位置；否则，页面会吸附到视口的中心位置。
 
 ### physics
-How the page view should respond to user input.
 
-For example, determines how the page view continues to animate after the user stops dragging the page view.
+该 page view 应如何响应用户输入。
 
-The physics are modified to snap to page boundaries using [PageScrollPhysics] prior to being used.
+例如，它决定了在用户停止拖动 page view 后，该 page view 会如何继续播放动画。
 
-If an explicit [ScrollBehavior] is provided to [scrollBehavior], the [ScrollPhysics] provided by that behavior will take precedence after [physics].
+在使用之前，这些物理效果会通过 [PageScrollPhysics] 被修改为可吸附到页面边界。
 
-Defaults to matching platform conventions.
+如果为 [scrollBehavior] 提供了显式的 [ScrollBehavior]，则该行为所提供的 [ScrollPhysics] 会在 [physics] 之后优先生效。
+
+默认值与平台惯例保持一致。
 
 ### restorationId
+
 {@macro flutter.widgets.scrollable.restorationId}
 
 ### reverse
-Whether the page view scrolls in the reading direction.
 
-For example, if the reading direction is left-to-right and [scrollDirection] is [Axis.horizontal], then the page view scrolls from left to right when [reverse] is false and from right to left when [reverse] is true.
+该 page view 是否沿阅读方向滚动。
 
-Similarly, if [scrollDirection] is [Axis.vertical], then the page view scrolls from top to bottom when [reverse] is false and from bottom to top when [reverse] is true.
+例如，如果阅读方向为从左到右，且 [scrollDirection] 为 [Axis.horizontal]，那么当 [reverse] 为 false 时，该 page view 从左向右滚动；当 [reverse] 为 true 时，则从右向左滚动。
 
-Defaults to false.
+类似地，如果 [scrollDirection] 为 [Axis.vertical]，那么当 [reverse] 为 false 时，该 page view 从上向下滚动；当 [reverse] 为 true 时，则从下向上滚动。
+
+默认值为 false。
 
 ### scrollBehavior
+
 {@macro flutter.widgets.scrollable.scrollBehavior}
 
-The [ScrollBehavior] of the inherited [ScrollConfiguration] will be modified by default to not apply a [Scrollbar].
+默认情况下，继承的 [ScrollConfiguration] 的 [ScrollBehavior] 会被修改为不应用 [Scrollbar]。
 
 ### scrollCacheExtent
+
 {@macro flutter.rendering.RenderViewportBase.scrollCacheExtent}
 
-In [PageView], the default [scrollCacheExtent] uses [ScrollCacheExtent.viewport], where the value represents the number of viewport lengths to cache beyond the visible area.
+在 [PageView] 中，默认的 [scrollCacheExtent] 使用 [ScrollCacheExtent.viewport]，其值表示在可见区域之外需要缓存的视口长度数量。
 
-When [PageController.viewportFraction] is 1.0 (the default), this is equivalent to the number of pages. For example, `ScrollCacheExtent.viewport(2.0)` caches 2 pages before and after the visible page.
+当 [PageController.viewportFraction] 为 1.0（默认值）时，这相当于页面的数量。例如，`ScrollCacheExtent.viewport(2.0)` 会在可见页面的前后各缓存 2 个页面。
 
-When [PageController.viewportFraction] is less than 1.0, multiple pages may be visible in a single viewport, so `ScrollCacheExtent.viewport(1.0)` may cache more than one additional page in each direction.
+当 [PageController.viewportFraction] 小于 1.0 时，单个视口中可能会显示多个页面，因此 `ScrollCacheExtent.viewport(1.0)` 可能会在每个方向上缓存不止一个额外的页面。
 
-[ScrollCacheExtent.pixels] can also be used to specify the cache extent in logical pixels instead of viewport sizes.
+也可以使用 [ScrollCacheExtent.pixels]，以逻辑像素（而不是视口大小）来指定缓存范围。
 
-If [scrollCacheExtent] is specified, its value must be consistent with [allowImplicitScrolling]: the value must be greater than 0.0 when [allowImplicitScrolling] is true, and must be 0.0 when [allowImplicitScrolling] is false.
+如果指定了 [scrollCacheExtent]，其值必须与 [allowImplicitScrolling] 保持一致：当 [allowImplicitScrolling] 为 true 时，该值必须大于 0.0；当 [allowImplicitScrolling] 为 false 时，该值必须为 0.0。
 
-Defaults to `ScrollCacheExtent.viewport(1.0)` if [allowImplicitScrolling] is true, and `ScrollCacheExtent.viewport(0.0)` if [allowImplicitScrolling] is false.
+如果 [allowImplicitScrolling] 为 true，默认值为 `ScrollCacheExtent.viewport(1.0)`；如果 [allowImplicitScrolling] 为 false，默认值为 `ScrollCacheExtent.viewport(0.0)`。
 
 ### scrollDirection
-The [Axis] along which the scroll view's offset increases with each page.
 
-For the direction in which active scrolling may be occurring, see [ScrollDirection].
+可滚动视图的偏移量随每个页面增加所沿的 [Axis]。
 
-Defaults to [Axis.horizontal].
+关于正在发生的实际滚动方向，参见 [ScrollDirection]。
 
+默认值为 [Axis.horizontal]。

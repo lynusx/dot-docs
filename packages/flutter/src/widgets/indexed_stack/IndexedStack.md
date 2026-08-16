@@ -3,24 +3,24 @@ title: IndexedStack
 slug: IndexedStack-class
 ---
 
-A [Stack] that shows a single child from a list of children.
+从子组件列表中只显示单个子组件的 [Stack]。
 
-The displayed child is the one with the given [index]. The stack is always as big as the largest child.
+所显示的子组件是给定 [index] 所对应的那一个。此堆栈的尺寸始终与最大的子组件一致。
 
-If value is null, then nothing is displayed.
+如果该值为 null，则不显示任何内容。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=_O0PPD1Xfbk}
 
 {@tool dartpad}
-This example shows a [IndexedStack] widget being used to lay out one card at a time from a series of cards, each keeping their respective states.
+此示例展示了如何使用 [IndexedStack] 组件从一系列卡片中每次布局显示一张卡片，同时各自保留其状态。
 
 ** See code in examples/api/lib/widgets/basic/indexed_stack.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [Stack], for more details about stacks.
-- The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
+- [Stack]，其中有关于堆栈的更多细节。
+- [布局组件目录](https://flutter.dev/widgets/layout/)。
 
 ## 构造函数
 
@@ -38,43 +38,48 @@ const IndexedStack({
 })
 ```
 
-Creates a [Stack] widget that paints a single child.
+创建一个只绘制单个子组件的 [Stack] 组件。
 
 ## 实例属性
 
 ### alignment
-How to align the non-positioned and partially-positioned children in the stack.
 
-Defaults to [AlignmentDirectional.topStart].
+如何在堆栈中对齐未定位和部分定位的子组件。
 
-See [Stack.alignment] for more information.
+默认值为 [AlignmentDirectional.topStart]。
+
+更多信息参见 [Stack.alignment]。
 
 ### children
-The child widgets of the stack.
 
-Only the child at index [index] will be shown.
+堆栈的子组件。
 
-See [Stack.children] for more information.
+只有索引为 [index] 的子组件会被显示。
+
+更多信息参见 [Stack.children]。
 
 ### clipBehavior
+
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
 ### index
-The index of the child to show.
 
-If this is null, none of the children will be shown.
+要显示的子组件的索引。
+
+如果为 null，则不会显示任何子组件。
 
 ### sizing
-How to size the non-positioned children in the stack.
 
-Defaults to [StackFit.loose].
+如何为堆栈中未定位的子组件设置尺寸。
 
-See [Stack.fit] for more information.
+默认值为 [StackFit.loose]。
+
+更多信息参见 [Stack.fit]。
 
 ### textDirection
-The text direction with which to resolve [alignment].
 
-Defaults to the ambient [Directionality].
+用于解析 [alignment] 的文本方向。
 
+默认值为环境中的 [Directionality]。

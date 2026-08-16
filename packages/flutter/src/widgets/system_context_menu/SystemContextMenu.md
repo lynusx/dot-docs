@@ -3,29 +3,29 @@ title: SystemContextMenu
 slug: SystemContextMenu-class
 ---
 
-Displays the system context menu on top of the Flutter view.
+在 Flutter 视图之上显示系统上下文菜单。
 
-Currently, only supports iOS 16.0 and above and displays nothing on other platforms.
+目前仅支持 iOS 16.0 及以上版本，在其他平台上不显示任何内容。
 
-The context menu is the menu that appears, for example, when doing text selection. Flutter typically draws this menu itself, but this class deals with the platform-rendered context menu instead.
+上下文菜单是指例如在进行文本选择时出现的菜单。Flutter 通常会自行绘制这个菜单，但此类处理的是由平台渲染的上下文菜单。
 
-There can only be one system context menu visible at a time. Building this widget when the system context menu is already visible will hide the old one and display this one. A system context menu that is hidden is informed via [onSystemHide].
+同一时间只能显示一个系统上下文菜单。如果在系统上下文菜单已经显示时构建此组件，会隐藏旧菜单并显示新的菜单。当系统上下文菜单被隐藏时，会通过 [onSystemHide] 通知。
 
-Pass [items] to specify the buttons that will appear in the menu. Any items without a title will be given a default title from [WidgetsLocalizations].
+传入 [items] 以指定菜单中会出现的按钮。任何没有标题的菜单项都会从 [WidgetsLocalizations] 获得一个默认标题。
 
-By default, [items] will be set to the result of [getDefaultItems]. This method considers the state of the [EditableTextState] so that, for example, it will only include [IOSSystemContextMenuItemCopy] if there is currently a selection to copy.
+默认情况下，[items] 会被设置为 [getDefaultItems] 的返回结果。此方法会考虑 [EditableTextState] 的状态，因此，例如只有在当前存在可复制的选区时，才会包含 [IOSSystemContextMenuItemCopy]。
 
-To check if the current device supports showing the system context menu, call [isSupported].
+要检查当前设备是否支持显示系统上下文菜单，请调用 [isSupported]。
 
 {@tool dartpad}
-This example shows how to create a [TextField] that uses the system context menu where supported and does not show a system notification when the user presses the "Paste" button.
+本示例展示了如何创建一个 [TextField]，使其在支持的平台上使用系统上下文菜单，并且在用户按下“粘贴”按钮时不显示系统通知。
 
 ** See code in examples/api/lib/widgets/system_context_menu/system_context_menu.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SystemContextMenuController], which directly controls the hiding and showing of the system context menu.
+- [SystemContextMenuController]，它直接控制系统上下文菜单的隐藏和显示。
 
 ## 构造函数
 
@@ -40,7 +40,7 @@ const SystemContextMenu._({
 })
 ```
 
-Creates an instance of [SystemContextMenu] that points to the given [anchor].
+创建一个指向给定 [anchor] 的 [SystemContextMenu] 实例。
 
 ### editableText
 
@@ -52,7 +52,7 @@ SystemContextMenu.editableText({
 })
 ```
 
-Creates an instance of [SystemContextMenu] for the field indicated by the given [EditableTextState].
+为给定的 [EditableTextState] 所指示的字段创建一个 [SystemContextMenu] 实例。
 
 ## 静态方法
 
@@ -64,13 +64,13 @@ List<IOSSystemContextMenuItem> getDefaultItems(
 )
 ```
 
-The default [items] for the given [EditableTextState].
+给定 [EditableTextState] 对应的默认 [items]。
 
-For example, [IOSSystemContextMenuItemCopy] will only be included when the field represented by the [EditableTextState] has a selection.
+例如，只有当 [EditableTextState] 所代表的字段存在选区时，才会包含 [IOSSystemContextMenuItemCopy]。
 
-See also:
+另请参阅：
 
-- [EditableTextState.contextMenuButtonItems], which provides the default [ContextMenuButtonItem]s for the Flutter-rendered context menu.
+- [EditableTextState.contextMenuButtonItems]，它为由 Flutter 渲染的上下文菜单提供默认的 [ContextMenuButtonItem]。
 
 ### isSupported
 
@@ -78,13 +78,13 @@ See also:
 bool isSupported(BuildContext context)
 ```
 
-Whether the current device supports showing the system context menu.
+当前设备是否支持显示系统上下文菜单。
 
-Currently, this is only supported on newer versions of iOS.
+目前，这仅在较新版本的 iOS 上受支持。
 
-See also:
+另请参阅：
 
-- [isSupportedByField], which uses this method and determines whether an individual [EditableTextState] supports the system context menu.
+- [isSupportedByField]，它使用此方法来判断某个具体的 [EditableTextState] 是否支持系统上下文菜单。
 
 ### isSupportedByField
 
@@ -92,36 +92,38 @@ See also:
 bool isSupportedByField(EditableTextState editableTextState)
 ```
 
-Whether the given field supports showing the system context menu.
+给定的字段是否支持显示系统上下文菜单。
 
-Currently [SystemContextMenu] is only supported with an active [TextInputConnection]. In cases where this isn't possible, such as in a read-only field, fall back to using a Flutter-rendered context menu like [AdaptiveTextSelectionToolbar].
+目前 [SystemContextMenu] 只在存在活动的 [TextInputConnection] 时才受支持。在无法满足此条件的情况下（例如只读字段），请改用由 Flutter 渲染的上下文菜单，例如 [AdaptiveTextSelectionToolbar]。
 
-See also:
+另请参阅：
 
-- [isSupported], which is used by this method and determines whether the platform in general supports showing the system context menu.
+- [isSupported]，此方法会使用它来判断平台整体上是否支持显示系统上下文菜单。
 
 ## 实例属性
 
 ### anchor
-The [Rect] that the context menu should point to.
+
+上下文菜单应指向的 [Rect]。
 
 ### items
-A list of the items to be displayed in the system context menu.
 
-When passed, items will be shown regardless of the state of text input. For example, [IOSSystemContextMenuItemCopy] will produce a copy button even when there is no selection to copy. Use [EditableTextState] and/or the result of [getDefaultItems] to add and remove items based on the state of the input.
+要在系统上下文菜单中显示的项目列表。
 
-Defaults to the result of [getDefaultItems].
+一旦传入，无论文本输入处于何种状态，都会显示这些项目。例如，即使当前没有可复制的选区，[IOSSystemContextMenuItemCopy] 也会生成一个复制按钮。请使用 [EditableTextState] 和／或 [getDefaultItems] 的返回结果，根据输入状态添加或移除项目。
 
-To add custom menu items, pass [IOSSystemContextMenuItemCustom] instances in the [items] list. Each custom item requires a title and an onPressed callback.
+默认值为 [getDefaultItems] 的返回结果。
 
-See also:
+要添加自定义菜单项，请在 [items] 列表中传入 [IOSSystemContextMenuItemCustom] 实例。每个自定义项都需要一个标题和一个 onPressed 回调。
 
-- [IOSSystemContextMenuItemCustom], which creates custom menu items.
+另请参阅：
+
+- [IOSSystemContextMenuItemCustom]，用于创建自定义菜单项。
 
 ### onSystemHide
-Called when the system hides this context menu.
 
-For example, tapping outside of the context menu typically causes the system to hide the menu.
+当系统隐藏此上下文菜单时调用。
 
-This is not called when showing a new system context menu causes another to be hidden.
+例如，点击上下文菜单外部通常会导致系统隐藏该菜单。
 
+当显示新的系统上下文菜单导致另一个菜单被隐藏时，不会调用此回调。

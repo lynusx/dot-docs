@@ -7,9 +7,8 @@ slug: TweenConstructor-typedef
 typedef TweenConstructor<T extends Object> = Tween<T> Function(T targetValue)
 ```
 
-Signature for a [Tween] factory.
+[Tween] 工厂函数的签名。
 
-This is the type of one of the arguments of [TweenVisitor], the signature used by [AnimatedWidgetBaseState.forEachTween].
+这是 [TweenVisitor] 参数之一的类型，[TweenVisitor] 是 [AnimatedWidgetBaseState.forEachTween] 所使用的签名。
 
-Instances of this function are expected to take a value and return a tween beginning at that value.
-
+此函数的实例应接受一个值，并返回一个从该值开始的 tween。

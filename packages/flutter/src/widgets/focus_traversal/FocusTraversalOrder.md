@@ -3,11 +3,11 @@ title: FocusTraversalOrder
 slug: FocusTraversalOrder-class
 ---
 
-An inherited widget that describes the order in which its child subtree should be traversed.
+一个 inherited widget，描述其子组件子树应按怎样的顺序遍历。
 
 {@macro flutter.widgets.FocusOrder.comparable}
 
-The order for a widget is determined by the [FocusOrder] returned by [FocusTraversalOrder.of] for a particular context.
+某个组件的顺序，由 [FocusTraversalOrder.of] 针对特定上下文所返回的 [FocusOrder] 决定。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ const FocusTraversalOrder({
 })
 ```
 
-Creates an inherited widget used to describe the focus order of the [child] subtree.
+创建一个 inherited widget，用于描述 [child] 子树的焦点顺序。
 
 ## 静态方法
 
@@ -31,11 +31,11 @@ Creates an inherited widget used to describe the focus order of the [child] subt
 FocusOrder? maybeOf(BuildContext context)
 ```
 
-Finds the [FocusOrder] in the nearest ancestor [FocusTraversalOrder] widget.
+在最近的祖先 [FocusTraversalOrder] 组件中查找 [FocusOrder]。
 
-It does not create a rebuild dependency because changing the traversal order doesn't change the widget tree, so nothing needs to be rebuilt as a result of an order change.
+不会创建重建依赖，因为改变遍历顺序不会改变组件树，因此顺序变化不需要重建任何内容。
 
-If no [FocusTraversalOrder] ancestor exists, or the order is null, returns null.
+如果不存在 [FocusTraversalOrder] 祖先，或该顺序为空值，则返回空值。
 
 ### of
 
@@ -43,14 +43,14 @@ If no [FocusTraversalOrder] ancestor exists, or the order is null, returns null.
 FocusOrder of(BuildContext context)
 ```
 
-Finds the [FocusOrder] in the nearest ancestor [FocusTraversalOrder] widget.
+在最近的祖先 [FocusTraversalOrder] 组件中查找 [FocusOrder]。
 
-It does not create a rebuild dependency because changing the traversal order doesn't change the widget tree, so nothing needs to be rebuilt as a result of an order change.
+不会创建重建依赖，因为改变遍历顺序不会改变组件树，因此顺序变化不需要重建任何内容。
 
-If no [FocusTraversalOrder] ancestor exists, or the order is null, this will assert in debug mode, and throw an exception in release mode.
+如果不存在 [FocusTraversalOrder] 祖先，或该顺序为空值，调试模式下会触发断言，发布模式下会抛出异常。
 
 ## 实例属性
 
 ### order
-The order for the widget descendants of this [FocusTraversalOrder].
 
+该 [FocusTraversalOrder] 下组件后代所使用的顺序。

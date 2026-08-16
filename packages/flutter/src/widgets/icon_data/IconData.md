@@ -3,11 +3,11 @@ title: IconData
 slug: IconData-class
 ---
 
-A description of an icon fulfilled by a font glyph.
+对一个由字体字形实现的图标的描述。
 
-See [Icons] for a number of predefined icons available for material design applications.
+请参阅 [Icons]，其中包含大量可用于 Material Design 应用的预定义图标。
 
-In release builds, the Flutter tool will tree shake out of bundled fonts the code points (or instances of [IconData]) which are not referenced from Dart app code. See the [staticIconProvider] annotation for more details.
+在发布构建中，Flutter 工具会对捆绑字体进行 tree shaking，移除 Dart 应用代码中未引用到的码点（即 [IconData] 实例）。更多细节请参阅 [staticIconProvider] 注解。
 
 ## 构造函数
 
@@ -23,49 +23,55 @@ const IconData(
 })
 ```
 
-Creates icon data.
+创建图标数据。
 
-Rarely used directly. Instead, consider using one of the predefined icons like the [Icons] collection.
+很少直接使用。建议改用像 [Icons] 集合这样的预定义图标。
 
-The [fontFamily] argument is normally required when using custom icons.
+使用自定义图标时，通常需要提供 [fontFamily] 参数。
 
-e.g. When using a [codePoint] from a `CustomIcons` font
+例如，当使用来自 `CustomIcons` 字体的 [codePoint] 时：
+
 ```yaml
 fonts:
   - family: CustomIcons
     fonts:
       - asset: assets/fonts/CustomIcons.ttf
 ```
-`IconData` usages should specify `fontFamily: 'CustomIcons'`.
 
-The [fontPackage] argument must be non-null when using a font family that is included in a package. This is used when selecting the font.
+此时 `IconData` 的用法应指定 `fontFamily: 'CustomIcons'`。
 
-Instantiating non-const instances of this class in your app will mean the app cannot be built in release mode with icon tree-shaking (it need to be explicitly opted out at build time). See [staticIconProvider] for more context.
+使用包含在某个包中的字体家族时，[fontPackage] 参数必须非空。该参数用于选择正确的字体。
+
+在你的应用中实例化此类的非 const 实例，意味着应用将无法在启用图标 tree-shaking 的发布模式下构建（需要在构建时显式选择退出）。更多背景请参阅 [staticIconProvider]。
 
 ## 实例属性
 
 ### codePoint
-The Unicode code point at which this icon is stored in the icon font.
+
+该图标在图标字体中存储所使用的 Unicode 码点。
 
 ### fontFamily
-The font family from which the glyph for the [codePoint] will be selected.
+
+用于选取 [codePoint] 对应字形的字体家族。
 
 ### fontFamilyFallback
-The ordered list of font families to fall back on when a glyph cannot be found in a higher priority font family.
 
-For more details, refer to the documentation of [TextStyle]
+当在优先级更高的字体家族中找不到字形时，按顺序回退使用的字体家族列表。
+
+更多细节请参阅 [TextStyle] 的文档。
 
 ### fontPackage
-The name of the package from which the font family is included.
 
-The name is used by the [Icon] widget when configuring the [TextStyle] so that the given [fontFamily] is obtained from the appropriate asset.
+包含该字体家族的包名称。
 
-See also:
+[Icon] 组件在配置 [TextStyle] 时会使用该名称，以便从正确的资源中获取指定的 [fontFamily]。
 
-- [TextStyle], which describes how to use fonts from other packages.
+另请参阅：
+
+- [TextStyle]，其中描述了如何使用来自其他包的字体。
 
 ### matchTextDirection
-Whether this icon should be automatically mirrored in right-to-left environments.
 
-The [Icon] widget respects this value by mirroring the icon when the [Directionality] is [TextDirection.rtl].
+在从右到左的环境中，该图标是否应被自动镜像。
 
+当 [Directionality] 为 [TextDirection.rtl] 时，[Icon] 组件会通过镜像图标来遵循该值。

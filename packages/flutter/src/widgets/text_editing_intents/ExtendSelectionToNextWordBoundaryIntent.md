@@ -3,7 +3,7 @@ title: ExtendSelectionToNextWordBoundaryIntent
 slug: ExtendSelectionToNextWordBoundaryIntent-class
 ---
 
-Extends, or moves the current selection from the current [TextSelection.extent] position to the previous or the next word boundary.
+将当前选区从当前 [TextSelection.extent] 位置扩展（或移动）到上一个或下一个单词边界处。
 
 ## 构造函数
 
@@ -16,5 +16,4 @@ const ExtendSelectionToNextWordBoundaryIntent({
 })
 ```
 
-Creates an [ExtendSelectionToNextWordBoundaryIntent].
-
+创建一个 [ExtendSelectionToNextWordBoundaryIntent]。

@@ -3,11 +3,11 @@ title: ScrollActivity
 slug: ScrollActivity-class
 ---
 
-Base class for scrolling activities like dragging and flinging.
+拖动、抛掷等滚动活动的基类。
 
-See also:
+另请参阅：
 
-- [ScrollPosition], which uses [ScrollActivity] objects to manage the [ScrollPosition] of a [Scrollable].
+- [ScrollPosition]：使用 [ScrollActivity] 对象来管理 [Scrollable] 的 [ScrollPosition]。
 
 ## 构造函数
 
@@ -17,36 +17,40 @@ See also:
 ScrollActivity(ScrollActivityDelegate _delegate)
 ```
 
-Initializes [delegate] for subclasses.
+为子类初始化 [delegate]。
 
 ## 实例属性
 
 ### delegate
-no setter
-The delegate that this activity will use to actuate the scroll view.
+
+无 setter
+该活动用于驱动滚动视图的委托对象。
 
 ### isScrolling
-no setter
-Whether performing this activity constitutes scrolling.
 
-Used, for example, to determine whether the user scroll direction (see [ScrollPosition.userScrollDirection]) is [ScrollDirection.idle].
+无 setter
+执行该活动是否构成滚动。
 
-See also:
+例如，可用于判断用户滚动方向（参见 [ScrollPosition.userScrollDirection]）是否为 [ScrollDirection.idle]。
 
-- [shouldIgnorePointer], which controls whether pointer events are allowed while the activity is live.
-- [UserScrollNotification], which exposes this status.
+另请参阅：
+
+- [shouldIgnorePointer]：控制该活动进行期间是否允许指针事件。
+- [UserScrollNotification]：暴露该状态。
 
 ### shouldIgnorePointer
-no setter
-Whether the scroll view should ignore pointer events while performing this activity.
 
-See also:
+无 setter
+执行该活动期间，滚动视图是否应忽略指针事件。
 
-- [isScrolling], which describes whether the activity is considered to represent user interaction or not.
+另请参阅：
+
+- [isScrolling]：描述该活动是否被视为代表用户交互。
 
 ### velocity
-no setter
-If applicable, the velocity at which the scroll offset is currently independently changing (i.e. without external stimuli such as a dragging gestures) in logical pixels per second for this activity.
+
+无 setter
+如果适用，表示该活动当前滚动偏移量独立变化的速度（即不受拖动手势等外部刺激影响），单位为逻辑像素每秒。
 
 ## 实例方法
 
@@ -56,7 +60,7 @@ If applicable, the velocity at which the scroll offset is currently independentl
 void applyNewDimensions()
 ```
 
-Called when the scroll view that is performing this activity changes its metrics.
+当正在执行该活动的滚动视图度量发生变化时调用。
 
 ### dispatchOverscrollNotification
 
@@ -68,7 +72,7 @@ void dispatchOverscrollNotification(
 )
 ```
 
-Dispatch an [OverscrollNotification] with the given metrics and overscroll.
+用给定的度量和 overscroll 值派发一个 [OverscrollNotification]。
 
 ### dispatchScrollEndNotification
 
@@ -79,7 +83,7 @@ void dispatchScrollEndNotification(
 )
 ```
 
-Dispatch a [ScrollEndNotification] with the given metrics and overscroll.
+用给定的度量和 overscroll 值派发一个 [ScrollEndNotification]。
 
 ### dispatchScrollStartNotification
 
@@ -90,7 +94,7 @@ void dispatchScrollStartNotification(
 )
 ```
 
-Dispatch a [ScrollStartNotification] with the given metrics.
+用给定的度量派发一个 [ScrollStartNotification]。
 
 ### dispatchScrollUpdateNotification
 
@@ -102,7 +106,7 @@ void dispatchScrollUpdateNotification(
 )
 ```
 
-Dispatch a [ScrollUpdateNotification] with the given metrics and scroll delta.
+用给定的度量和滚动增量（scroll delta）派发一个 [ScrollUpdateNotification]。
 
 ### dispose
 
@@ -110,7 +114,7 @@ Dispatch a [ScrollUpdateNotification] with the given metrics and scroll delta.
 void dispose()
 ```
 
-Called when the scroll view stops performing this activity.
+在滚动视图停止执行该活动时调用。
 
 ### resetActivity
 
@@ -118,9 +122,9 @@ Called when the scroll view stops performing this activity.
 void resetActivity()
 ```
 
-Called by the [ScrollActivityDelegate] when it has changed type (for example, when changing from an Android-style scroll position to an iOS-style scroll position). If this activity can differ between the two modes, then it should tell the position to restart that activity appropriately.
+当 [ScrollActivityDelegate] 改变类型时（例如从 Android 风格的滚动位置切换到 iOS 风格的滚动位置）调用。如果该活动在两种模式下的表现有所不同，就应该通知 position 以适当方式重新开始该活动。
 
-For example, [BallisticScrollActivity]'s implementation calls [ScrollActivityDelegate.goBallistic].
+例如，[BallisticScrollActivity] 的实现会调用 [ScrollActivityDelegate.goBallistic]。
 
 ### updateDelegate
 
@@ -128,7 +132,6 @@ For example, [BallisticScrollActivity]'s implementation calls [ScrollActivityDel
 void updateDelegate(ScrollActivityDelegate value)
 ```
 
-Updates the activity's link to the [ScrollActivityDelegate].
+更新该活动与 [ScrollActivityDelegate] 的关联。
 
-This should only be called when an activity is being moved from a defunct (or about-to-be defunct) [ScrollActivityDelegate] object to a new one.
-
+只应在某个活动从一个失效（或即将失效）的 [ScrollActivityDelegate] 对象转移到新对象时调用此方法。

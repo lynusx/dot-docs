@@ -3,12 +3,12 @@ title: FixedScrollMetrics
 slug: FixedScrollMetrics-class
 ---
 
-An immutable snapshot of values associated with a [Scrollable] viewport.
+与某个 [Scrollable] 视口相关联的一份不可变数值快照。
 
-For details, see [ScrollMetrics], which defines this object's interfaces.
+具体细节参见 [ScrollMetrics]，该对象定义了这些接口。
 
 {@tool dartpad}
-This sample shows how a [ScrollMetricsNotification] is dispatched when the [ScrollMetrics] changed as a result of resizing the [Viewport]. Press the floating action button to increase the scrollable window's size.
+本示例展示了当 [Viewport] 因调整大小而导致 [ScrollMetrics] 发生变化时，[ScrollMetricsNotification] 是如何被分发的。点击悬浮操作按钮可增大可滚动窗口的尺寸。
 
 ** See code in examples/api/lib/widgets/scroll_position/scroll_metrics_notification.0.dart **
 {@end-tool}
@@ -28,5 +28,4 @@ FixedScrollMetrics({
 })
 ```
 
-Creates an immutable snapshot of values associated with a [Scrollable] viewport.
-
+创建一份与某个 [Scrollable] 视口相关联的不可变数值快照。

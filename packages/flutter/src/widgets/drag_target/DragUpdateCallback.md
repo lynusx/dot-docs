@@ -7,7 +7,6 @@ slug: DragUpdateCallback-typedef
 typedef DragUpdateCallback = void Function(DragUpdateDetails details)
 ```
 
-Signature for when a [Draggable] is dragged across the screen.
+[Draggable] 在屏幕上被拖动时触发的回调签名。
 
-Used by [Draggable.onDragUpdate].
-
+由 [Draggable.onDragUpdate] 使用。

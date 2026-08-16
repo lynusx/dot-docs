@@ -3,17 +3,17 @@ title: SizeChangedLayoutNotifier
 slug: SizeChangedLayoutNotifier-class
 ---
 
-A widget that automatically dispatches a [SizeChangedLayoutNotification] when the layout dimensions of its child change.
+一个当子组件的布局尺寸发生变化时，会自动派发 [SizeChangedLayoutNotification] 的组件。
 
-The notification is not sent for the initial layout (since the size doesn't change in that case, it's just established).
+初次布局时不会发送该通知（因为在这种情况下大小并没有发生变化，只是刚刚确定下来）。
 
-To listen for the notification dispatched by this widget, use a [NotificationListener<SizeChangedLayoutNotification>].
+要监听该组件派发的通知，可使用 [NotificationListener<SizeChangedLayoutNotification>]。
 
-The [Material] class listens for [LayoutChangedNotification]s, including [SizeChangedLayoutNotification]s, to repaint [InkResponse] and [InkWell] ink effects. When a widget is likely to change size, wrapping it in a [SizeChangedLayoutNotifier] will cause the ink effects to correctly repaint when the child changes size.
+[Material] 类会监听包括 [SizeChangedLayoutNotification] 在内的 [LayoutChangedNotification]，以便重绘 [InkResponse] 和 [InkWell] 的墨水效果。当某个组件的大小可能发生变化时，将其包裹在 [SizeChangedLayoutNotifier] 中，可以使墨水效果在子组件大小变化时正确重绘。
 
-See also:
+另请参阅：
 
-- [Notification], the base class for notifications that bubble through the widget tree.
+- [Notification]，在组件树中冒泡传递的通知基类。
 
 ## 构造函数
 
@@ -23,5 +23,4 @@ See also:
 const SizeChangedLayoutNotifier({Key? key, Widget? child})
 ```
 
-Creates a [SizeChangedLayoutNotifier] that dispatches layout changed notifications when [child] changes layout size.
-
+创建一个 [SizeChangedLayoutNotifier]，当 [child] 的布局大小发生变化时派发布局变化通知。

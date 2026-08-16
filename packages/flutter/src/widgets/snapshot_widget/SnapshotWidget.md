@@ -3,21 +3,21 @@ title: SnapshotWidget
 slug: SnapshotWidget-class
 ---
 
-A widget that can replace its child with a snapshotted version of the child.
+一个可以将其子组件替换为该子组件快照版本的组件。
 
-A snapshot is a frozen texture-backed representation of all child pictures and layers stored as a [ui.Image].
+快照是所有子组件图形和图层的一份静态表示，以纹理为后端存储，并保存为一个 [ui.Image]。
 
-This widget is useful for performing short animations that would otherwise be expensive or that cannot rely on raster caching. For example, scale and skew animations are often expensive to perform on complex children, as are blurs. For a short animation, a widget that contains these expensive effects can be replaced with a snapshot of itself and manipulated instead.
+该组件适用于执行本会比较耗费性能、或无法依赖光栅缓存（raster caching）的短时动画。例如，缩放和倾斜动画在复杂子组件上执行时往往开销较大，模糊效果同样如此。对于一段短时动画，可以先将包含这些高开销效果的组件替换为其自身的快照，再对该快照进行操作。
 
-For example, the Android Q [ZoomPageTransitionsBuilder] uses a snapshot widget for the forward and entering route to avoid the expensive scale animation. This also has the effect of briefly pausing any animations on the page.
+例如，Android Q 的 [ZoomPageTransitionsBuilder] 会为前进和进入的路由使用快照组件，以避免高开销的缩放动画，这同时也会带来暂时暂停页面上任何动画的效果。
 
-Generally, this widget should not be used in places where users expect the child widget to continue animating or to be responsive, such as an unbounded animation.
+一般来说，如果用户期望子组件持续播放动画或保持响应（例如无限循环的动画），就不应在这类场合使用该组件。
 
-Caveats:
+需要注意的事项：
 
-- The contents of platform views cannot be captured by a snapshot widget. If a platform view is encountered, then the snapshot widget will determine how to render its children based on the [SnapshotMode]. This defaults to [SnapshotMode.normal] which will throw an exception if a platform view is encountered.
+- 平台视图（platform view）的内容无法被快照组件捕获。如果遇到平台视图，快照组件会根据 [SnapshotMode] 决定如何渲染其子组件。该模式默认值为 [SnapshotMode.normal]，遇到平台视图时会抛出异常。
 
-- On the CanvasKit backend of Flutter, the performance of using this widget may regress performance due to the fact that both the UI and engine share a single thread.
+- 在 Flutter 的 CanvasKit 后端上，由于 UI 与引擎共享同一个线程，使用该组件可能会导致性能下降。
 
 ## 构造函数
 
@@ -34,27 +34,30 @@ const SnapshotWidget({
 })
 ```
 
-Create a new [SnapshotWidget].
+创建一个新的 [SnapshotWidget]。
 
-The [controller] and [child] arguments are required.
+[controller] 和 [child] 参数都是必需的。
 
 ## 实例属性
 
 ### autoresize
-Whether or not changes in render object size should automatically re-create the snapshot.
 
-Defaults to false.
+渲染对象的大小发生变化时，是否应自动重新生成快照。
+
+默认值为 false。
 
 ### controller
-The controller that determines when to display the children as a snapshot.
+
+决定何时以快照形式显示子组件的控制器。
 
 ### mode
-Configuration that controls how the snapshot widget decides to paint its children.
 
-Defaults to [SnapshotMode.normal], which throws an error when a platform view or texture view is encountered.
+用于控制该快照组件如何决定绘制其子组件的配置项。
 
-See [SnapshotMode] for more information.
+默认值为 [SnapshotMode.normal]，遇到平台视图或纹理视图时会抛出错误。
+
+更多信息请参阅 [SnapshotMode]。
 
 ### painter
-The painter used to paint the child snapshot or child widgets.
 
+用于绘制子组件快照或子组件本身的画笔（painter）。

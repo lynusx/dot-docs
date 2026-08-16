@@ -3,107 +3,123 @@ title: ScrollMetrics
 slug: ScrollMetrics-mixin
 ---
 
-A description of a [Scrollable]'s contents, useful for modeling the state of its viewport.
+对某个 [Scrollable] 内容的描述，有助于对其视口状态进行建模。
 
-This class defines a current position, [pixels], and a range of values considered "in bounds" for that position. The range has a minimum value at [minScrollExtent] and a maximum value at [maxScrollExtent] (inclusive). The viewport scrolls in the direction and axis described by [axisDirection] and [axis].
+该类定义了一个当前位置 [pixels]，以及该位置被视为“在范围内”的取值区间。该区间的最小值为 [minScrollExtent]，最大值为 [maxScrollExtent]（含边界值）。视口沿 [axisDirection] 和 [axis] 所描述的方向和轴进行滚动。
 
-The [outOfRange] getter will return true if [pixels] is outside this defined range. The [atEdge] getter will return true if the [pixels] position equals either the [minScrollExtent] or the [maxScrollExtent].
+如果 [pixels] 超出了这个定义的区间，[outOfRange] getter 将返回 true。如果 [pixels] 位置恰好等于 [minScrollExtent] 或 [maxScrollExtent]，[atEdge] getter 将返回 true。
 
-The dimensions of the viewport in the given [axis] are described by [viewportDimension].
+视口在给定 [axis] 上的尺寸由 [viewportDimension] 描述。
 
-The above values are also exposed in terms of [extentBefore], [extentInside], and [extentAfter], which may be more useful for use cases such as scroll bars; for example, see [Scrollbar].
+上述这些值也以 [extentBefore]、[extentInside] 和 [extentAfter] 的形式暴露出来，这对于滚动条之类的使用场景可能更有用；例如可参见 [Scrollbar]。
 
 {@tool dartpad}
-This sample shows how a [ScrollMetricsNotification] is dispatched when the [ScrollMetrics] changed as a result of resizing the [Viewport]. Press the floating action button to increase the scrollable window's size.
+本示例展示了当 [Viewport] 因调整大小而导致 [ScrollMetrics] 发生变化时，[ScrollMetricsNotification] 是如何被分发的。点击悬浮操作按钮可增大可滚动窗口的尺寸。
 
 ** See code in examples/api/lib/widgets/scroll_position/scroll_metrics_notification.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [FixedScrollMetrics], which is an immutable object that implements this interface.
+- [FixedScrollMetrics]，实现了此接口的不可变对象。
 
 ## 实例属性
 
 ### atEdge
-no setter
-Whether the [pixels] value is exactly at the [minScrollExtent] or the [maxScrollExtent].
+
+无 setter
+[pixels] 值是否恰好位于 [minScrollExtent] 或 [maxScrollExtent] 处。
 
 ### axis
-no setter
-The axis in which the scroll view scrolls.
+
+无 setter
+该滚动视图滚动所沿的轴。
 
 ### axisDirection
-no setter
-The direction in which the scroll view scrolls.
+
+无 setter
+该滚动视图滚动的方向。
 
 ### devicePixelRatio
-no setter
-The [FlutterView.devicePixelRatio] of the view that the [Scrollable] associated with this metrics object is drawn into.
+
+无 setter
+与该度量对象关联的 [Scrollable] 所绘制到的视图的 [FlutterView.devicePixelRatio]。
 
 ### extentAfter
-no setter
-The quantity of content conceptually "below" the viewport in the scrollable. This is the content below the content described by [extentInside].
+
+无 setter
+可滚动区域中，概念上位于视口“下方”的内容量。即 [extentInside] 所描述内容之后的那部分内容。
 
 ### extentBefore
-no setter
-The quantity of content conceptually "above" the viewport in the scrollable. This is the content above the content described by [extentInside].
+
+无 setter
+可滚动区域中，概念上位于视口“上方”的内容量。即 [extentInside] 所描述内容之前的那部分内容。
 
 ### extentInside
-no setter
-The quantity of content conceptually "inside" the viewport in the scrollable (including empty space if the total amount of content is less than the [viewportDimension]).
 
-The value is typically the extent of the viewport ([viewportDimension]) when [outOfRange] is false. It can be less when overscrolling.
+无 setter
+可滚动区域中，概念上位于视口“内部”的内容量（如果内容总量小于 [viewportDimension]，则包含空白部分）。
 
-The value is always non-negative, and less than or equal to [viewportDimension].
+当 [outOfRange] 为 false 时，该值通常等于视口的范围（[viewportDimension]）；在过滚动时可能会小于该值。
+
+该值始终为非负数，且小于或等于 [viewportDimension]。
 
 ### extentTotal
-no setter
-The total quantity of content available.
 
-This is the sum of [extentBefore], [extentInside], and [extentAfter], modulo any rounding errors.
+无 setter
+可用内容的总量。
+
+即 [extentBefore]、[extentInside] 和 [extentAfter] 三者之和（可能存在舍入误差）。
 
 ### hasContentDimensions
-no setter
-Whether the [minScrollExtent] and the [maxScrollExtent] properties are available.
+
+无 setter
+[minScrollExtent] 和 [maxScrollExtent] 属性是否可用。
 
 ### hasPixels
-no setter
-Whether the [pixels] property is available.
+
+无 setter
+[pixels] 属性是否可用。
 
 ### hasViewportDimension
-no setter
-Whether the [viewportDimension] property is available.
+
+无 setter
+[viewportDimension] 属性是否可用。
 
 ### maxScrollExtent
-no setter
-The maximum in-range value for [pixels].
 
-The actual [pixels] value might be [outOfRange].
+无 setter
+[pixels] 在有效范围内的最大值。
 
-This value is typically greater than or equal to [minScrollExtent]. It can be infinity, if the scroll is unbounded.
+[pixels] 的实际值可能会 [outOfRange]。
 
-For scrollables that lazily construct their contents, such as [ListView.builder], this value can be an estimate that changes as more children are laid out.
+该值通常大于或等于 [minScrollExtent]。如果滚动没有边界，该值可以为无穷大。
+
+对于像 [ListView.builder] 这样惰性构建内容的可滚动组件，该值可能只是一个估计值，会随着更多子组件被布局而发生变化。
 
 ### minScrollExtent
-no setter
-The minimum in-range value for [pixels].
 
-The actual [pixels] value might be [outOfRange].
+无 setter
+[pixels] 在有效范围内的最小值。
 
-This value is typically less than or equal to [maxScrollExtent]. It can be negative infinity, if the scroll is unbounded.
+[pixels] 的实际值可能会 [outOfRange]。
+
+该值通常小于或等于 [maxScrollExtent]。如果滚动没有边界，该值可以为负无穷大。
 
 ### outOfRange
-no setter
-Whether the [pixels] value is outside the [minScrollExtent] and [maxScrollExtent].
+
+无 setter
+[pixels] 值是否超出了 [minScrollExtent] 和 [maxScrollExtent] 所界定的范围。
 
 ### pixels
-no setter
-The current scroll position, in logical pixels along the [axisDirection].
+
+无 setter
+当前滚动位置，以沿 [axisDirection] 方向的逻辑像素为单位。
 
 ### viewportDimension
-no setter
-The extent of the viewport along the [axisDirection].
+
+无 setter
+视口沿 [axisDirection] 方向的范围。
 
 ## 实例方法
 
@@ -120,9 +136,8 @@ ScrollMetrics copyWith({
 })
 ```
 
-Creates a [ScrollMetrics] that has the same properties as this object.
+创建一个与此对象具有相同属性的 [ScrollMetrics]。
 
-This is useful if this object is mutable, but you want to get a snapshot of the current state.
+如果此对象是可变的，但你想获取其当前状态的一份快照，这个方法会很有用。
 
-The named arguments allow the values to be adjusted in the process. This is useful to examine hypothetical situations, for example "would applying this delta unmodified take the position [outOfRange]?".
-
+具名参数允许在创建过程中调整这些值。这对于考察一些假设情形很有用，例如“如果原样应用这个增量，位置会不会 [outOfRange]？”。

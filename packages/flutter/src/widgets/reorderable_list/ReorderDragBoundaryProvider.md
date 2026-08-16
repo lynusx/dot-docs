@@ -8,9 +8,10 @@ typedef ReorderDragBoundaryProvider =
     DragBoundaryDelegate<Rect>? Function(BuildContext context)
 ```
 
-Used to provide drag boundaries during drag-and-drop reordering.
+用于在拖放式重新排序过程中提供拖拽边界。
 
 {@tool snippet}
+
 ```dart
 DragBoundary(
  child: CustomScrollView(
@@ -33,8 +34,9 @@ DragBoundary(
  )
 )
 ```
+
 {@end-tool}
 
-See also:
-- [DragBoundary], a widget that provides drag boundaries.
+另请参阅：
 
+- [DragBoundary]：提供拖拽边界的组件。

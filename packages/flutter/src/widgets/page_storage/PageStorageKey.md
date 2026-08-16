@@ -3,13 +3,13 @@ title: PageStorageKey
 slug: PageStorageKey-class
 ---
 
-A [Key] that can be used to persist the widget state in storage after the destruction and will be restored when recreated.
+一种 [Key]，可用于在组件被销毁后将其状态持久化保存到存储中，并在重新创建时恢复。
 
-Each key with its value plus the ancestor chain of other [PageStorageKey]s need to be unique within the widget's closest ancestor [PageStorage]. To make it possible for a saved value to be found when a widget is recreated, the key's value must not be objects whose identity will change each time the widget is created.
+每个 key 及其值，加上其他 [PageStorageKey] 组成的祖先链，需要在该组件最近的祖先 [PageStorage] 范围内保持唯一。为了在组件被重新创建时能够找到已保存的值，key 的值不能是那些每次创建组件时其标识（identity）都会发生变化的对象。
 
-See also:
+另请参阅：
 
-- [PageStorage], which manages the data storage for widgets using [PageStorageKey]s.
+- [PageStorage]，负责管理使用了 [PageStorageKey] 的组件的数据存储。
 
 ## 构造函数
 
@@ -19,5 +19,4 @@ See also:
 const PageStorageKey(T value)
 ```
 
-Creates a [ValueKey] that defines where [PageStorage] values will be saved.
-
+创建一个 [ValueKey]，用于定义 [PageStorage] 的值将保存到何处。

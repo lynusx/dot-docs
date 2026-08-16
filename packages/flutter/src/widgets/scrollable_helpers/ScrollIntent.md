@@ -3,9 +3,9 @@ title: ScrollIntent
 slug: ScrollIntent-class
 ---
 
-An [Intent] that represents scrolling the nearest scrollable by an amount appropriate for the [type] specified.
+一种 [Intent]，表示按指定 [type] 对应的量来滚动最近的可滚动组件。
 
-The actual amount of the scroll is determined by the [Scrollable.incrementCalculator], or by its defaults if that is not specified.
+滚动的实际数量由 [Scrollable.incrementCalculator] 决定；如果未指定，则使用其默认值。
 
 ## 构造函数
 
@@ -18,13 +18,14 @@ const ScrollIntent({
 })
 ```
 
-Creates a const [ScrollIntent] that requests scrolling in the given [direction], with the given [type].
+创建一个 const [ScrollIntent]，请求以给定的 [type] 沿给定的 [direction] 滚动。
 
 ## 实例属性
 
 ### direction
-The direction in which to scroll the scrollable containing the focused widget.
+
+包含聚焦组件的可滚动组件应滚动的方向。
 
 ### type
-The type of scrolling that is intended.
 
+本次滚动意图的类型。

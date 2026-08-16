@@ -3,9 +3,9 @@ title: ListWheelChildBuilderDelegate
 slug: ListWheelChildBuilderDelegate-class
 ---
 
-A delegate that supplies children for [ListWheelScrollView] using a builder callback.
+一个通过构建器回调为 [ListWheelScrollView] 提供子项的委托（delegate）。
 
-[ListWheelScrollView] lazily constructs its children to avoid creating more children than are visible through the [Viewport]. This delegate provides children using an [IndexedWidgetBuilder] callback, so that the children do not have to be built until they are displayed.
+[ListWheelScrollView] 会惰性构造其子项，以避免创建超出 [Viewport] 可见范围的子项。该委托通过 [IndexedWidgetBuilder] 回调提供子项，因此子项无需在显示前就被构建。
 
 ## 构造函数
 
@@ -18,17 +18,18 @@ ListWheelChildBuilderDelegate({
 })
 ```
 
-Constructs the delegate from a builder callback.
+通过构建器回调构造该委托。
 
 ## 实例属性
 
 ### builder
-Called lazily to build children.
+
+惰性调用以构建子项。
 
 ### childCount
+
 {@template flutter.widgets.ListWheelChildBuilderDelegate.childCount}
-If non-null, [childCount] is the maximum number of children that can be provided, and children are available from 0 to [childCount] - 1.
+如果非空，[childCount] 表示可提供的最大子项数量，子项的可用索引范围是 0 到 [childCount] - 1。
 
-If null, then the lower and upper limit are not known. However the [builder] must provide children for a contiguous segment. If the builder returns null at some index, the segment terminates there.
+如果为空，则上下限未知。但 [builder] 必须为一段连续的区间提供子项。如果 builder 在某个索引处返回 null，该区间就在此处终止。
 {@endtemplate}
-

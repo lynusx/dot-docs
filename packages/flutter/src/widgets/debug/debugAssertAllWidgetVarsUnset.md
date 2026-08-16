@@ -7,9 +7,8 @@ slug: debugAssertAllWidgetVarsUnset-function
 bool debugAssertAllWidgetVarsUnset(String reason)
 ```
 
-Returns true if none of the widget library debug variables have been changed.
+若 widgets 库的调试变量均未被修改，则返回 true。
 
-This function is used by the test framework to ensure that debug variables haven't been inadvertently changed.
+测试框架用此函数来确保调试变量没有被无意中修改。
 
-See [the widgets library](widgets/widgets-library.html) for a complete list.
-
+完整列表参见[组件库](widgets/widgets-library.html)。

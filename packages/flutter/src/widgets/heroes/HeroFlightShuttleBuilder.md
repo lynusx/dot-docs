@@ -14,5 +14,4 @@ typedef HeroFlightShuttleBuilder =
     )
 ```
 
-A function that lets [Hero]es self supply a [Widget] that is shown during the hero's flight from one route to another instead of default (which is to show the destination route's instance of the Hero).
-
+一个函数，让 [Hero] 自行提供在其从一个路由飞跃到另一个路由过程中所显示的 [Widget]，取代默认行为（默认是显示目标路由中 Hero 的实例）。

@@ -3,15 +3,14 @@ title: debugPrintRebuildDirtyWidgets
 slug: debugPrintRebuildDirtyWidgets-variable
 ---
 
-Log the dirty widgets that are built each frame.
+记录每帧被构建的脏组件。
 
-Combined with [debugPrintBuildScope] or [debugPrintBeginFrameBanner], this allows you to distinguish builds triggered by the initial mounting of a widget tree (e.g. in a call to [runApp]) from the regular builds triggered by the pipeline.
+与 [debugPrintBuildScope] 或 [debugPrintBeginFrameBanner] 结合使用，可以区分由组件树初始挂载（例如在 [runApp] 调用中）触发的构建，与由渲染管线常规触发的构建。
 
-Combined with [debugPrintScheduleBuildForStacks], this lets you watch a widget's dirty/clean lifecycle.
+与 [debugPrintScheduleBuildForStacks] 结合使用，可以观察某个组件的脏/干净生命周期。
 
-To get similar information but showing it on the timeline available from Flutter DevTools rather than getting it in the console (where it can be overwhelming), consider [debugProfileBuildsEnabled].
+若想获得类似信息，但通过 Flutter DevTools 提供的时间线展示，而不是在控制台中查看（那里信息量可能过大），可以考虑使用 [debugProfileBuildsEnabled]。
 
-See also:
+另请参阅：
 
-- [WidgetsBinding.drawFrame], which pumps the build and rendering pipeline to generate a frame.
-
+- [WidgetsBinding.drawFrame]，它驱动构建与渲染管线以生成一帧画面。

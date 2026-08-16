@@ -8,5 +8,4 @@ typedef OverlayChildLayoutBuilder =
     Widget Function(BuildContext context, OverlayChildLayoutInfo info)
 ```
 
-The signature of the widget builder callback used in [OverlayPortal.overlayChildLayoutBuilder].
-
+[OverlayPortal.overlayChildLayoutBuilder] 所使用的组件构建器回调签名。

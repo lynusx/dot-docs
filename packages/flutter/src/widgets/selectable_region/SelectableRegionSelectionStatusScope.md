@@ -3,9 +3,9 @@ title: SelectableRegionSelectionStatusScope
 slug: SelectableRegionSelectionStatusScope-class
 ---
 
-Notifies its listeners when the selection under a [SelectableRegion] or [SelectionArea] is being changed or finalized.
+当 [SelectableRegion] 或 [SelectionArea] 下的选区正在变化或已完成时，通知其监听器。
 
-Use [SelectableRegionSelectionStatusScope.maybeOf], to access the [ValueListenable] of type [SelectableRegionSelectionStatus] under a [SelectableRegion]. Its listeners will be called even when the value of the [SelectableRegionSelectionStatus] does not change.
+使用 [SelectableRegionSelectionStatusScope.maybeOf] 获取某个 [SelectableRegion] 下类型为 [SelectableRegionSelectionStatus] 的 [ValueListenable]。即使 [SelectableRegionSelectionStatus] 的值未发生变化，其监听器也会被调用。
 
 ## 静态方法
 
@@ -17,16 +17,16 @@ ValueListenable<SelectableRegionSelectionStatus>? maybeOf(
 )
 ```
 
-The closest instance of this class that encloses the given context.
+包裹给定 context 的最近一个此类实例。
 
-If there is no enclosing [SelectableRegion] or [SelectionArea] widget, then null is returned.
+如果没有外层的 [SelectableRegion] 或 [SelectionArea] 组件，则返回 null。
 
-Calling this method will create a dependency on the closest [SelectableRegionSelectionStatusScope] in the [context], if there is one.
+调用此方法会在 [context] 中最近的 [SelectableRegionSelectionStatusScope]（如果存在）上建立依赖关系。
 
 ## 实例属性
 
 ### selectionStatusNotifier
-Tracks updates to the [SelectableRegionSelectionStatus] of the owning [SelectableRegion].
 
-Listeners will be called even when the value of the [SelectableRegionSelectionStatus] does not change. The selection under the [SelectableRegion] still may have changed.
+跟踪所属 [SelectableRegion] 的 [SelectableRegionSelectionStatus] 更新情况。
 
+即使 [SelectableRegionSelectionStatus] 的值未发生变化，监听器也会被调用。此 [SelectableRegion] 下的选区仍有可能已经改变。

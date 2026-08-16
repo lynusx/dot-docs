@@ -7,15 +7,14 @@ slug: debugItemsHaveDuplicateKeys-function
 bool debugItemsHaveDuplicateKeys(Iterable<Widget> items)
 ```
 
-Asserts if the given list of items contains any duplicate non-null keys.
+断言给定的条目列表中是否存在重复的非空 key。
 
-To invoke this function, use the following pattern:
+要调用此函数，请使用以下模式：
 
 ```dart
 assert(!debugItemsHaveDuplicateKeys(items));
 ```
 
-For a version of this function specifically intended for parents checking their children lists, see [debugChildrenHaveDuplicateKeys].
+若需要专门用于父组件检查其子组件列表的版本，参见 [debugChildrenHaveDuplicateKeys]。
 
-Does nothing if asserts are disabled. Always returns false.
-
+若断言被禁用，则此函数什么都不做，始终返回 false。

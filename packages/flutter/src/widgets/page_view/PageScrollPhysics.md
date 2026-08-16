@@ -3,14 +3,14 @@ title: PageScrollPhysics
 slug: PageScrollPhysics-class
 ---
 
-Scroll physics used by a [PageView].
+[PageView] 所使用的滚动物理效果。
 
-These physics cause the page view to snap to page boundaries.
+这种物理效果会使页面视图自动吸附到页面边界。
 
-See also:
+另请参阅：
 
-- [ScrollPhysics], the base class which defines the API for scrolling physics.
-- [PageView.physics], which can override the physics used by a page view.
+- [ScrollPhysics]，定义滚动物理效果 API 的基类。
+- [PageView.physics]，可用于覆盖页面视图所使用的物理效果。
 
 ## 构造函数
 
@@ -20,5 +20,4 @@ See also:
 const PageScrollPhysics({ScrollPhysics? parent})
 ```
 
-Creates physics for a [PageView].
-
+为 [PageView] 创建物理效果。

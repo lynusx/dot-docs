@@ -3,11 +3,11 @@ title: DraggableDetails
 slug: DraggableDetails-class
 ---
 
-Represents the details when a specific pointer event occurred on the [Draggable].
+表示在该 [Draggable] 上发生某个特定指针事件时的详细信息。
 
-This includes the [Velocity] at which the pointer was moving and [Offset] when the draggable event occurred, and whether its [DragTarget] accepted it.
+其中包括该拖拽事件发生时指针移动的 [Velocity] 与 [Offset]，以及其 [DragTarget] 是否接受了它。
 
-Also, this is the details object for callbacks that use [DragEndCallback].
+此外，这也是使用 [DragEndCallback] 的回调所对应的详细信息对象。
 
 ## 构造函数
 
@@ -21,20 +21,22 @@ DraggableDetails({
 })
 ```
 
-Creates details for a [DraggableDetails].
+为 [DraggableDetails] 创建详细信息。
 
-If [wasAccepted] is not specified, it will default to `false`.
+如果未指定 [wasAccepted]，其默认值为 `false`。
 
-The [velocity] or [offset] arguments must not be `null`.
+[velocity] 和 [offset] 参数都不能为 `null`。
 
 ## 实例属性
 
 ### offset
-The global position when the specific pointer event occurred on the draggable.
+
+该特定指针事件在该可拖拽对象上发生时的全局位置。
 
 ### velocity
-The velocity at which the pointer was moving when the specific pointer event occurred on the draggable.
+
+该特定指针事件在该可拖拽对象上发生时，指针移动的速度。
 
 ### wasAccepted
-Determines whether the [DragTarget] accepted this draggable.
 
+表示该 [DragTarget] 是否接受了该可拖拽对象。

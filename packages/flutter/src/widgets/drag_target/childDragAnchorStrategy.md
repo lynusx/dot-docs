@@ -11,14 +11,13 @@ Offset childDragAnchorStrategy(
 )
 ```
 
-Display the feedback anchored at the position of the original child.
+将反馈组件锚定在原始子组件所在位置显示。
 
-If feedback is identical to the child, then this means the feedback will exactly overlap the original child when the drag starts.
+如果 feedback 与 child 相同，这意味着拖动开始时反馈组件会与原始子组件完全重合。
 
-This is the default [DragAnchorStrategy].
+这是默认的 [DragAnchorStrategy]。
 
-See also:
+另请参阅：
 
-- [DragAnchorStrategy], the typedef that this function implements.
-- [Draggable.dragAnchorStrategy], for which this is a built-in value.
-
+- [DragAnchorStrategy]，此函数所实现的 typedef。
+- [Draggable.dragAnchorStrategy]，这是它的一个内置取值。

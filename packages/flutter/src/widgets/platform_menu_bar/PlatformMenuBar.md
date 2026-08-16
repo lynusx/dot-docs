@@ -3,26 +3,26 @@ title: PlatformMenuBar
 slug: PlatformMenuBar-class
 ---
 
-A menu bar that uses the platform's native APIs to construct and render a menu described by a [PlatformMenu]/[PlatformMenuItem] hierarchy.
+一种菜单栏，使用平台原生 API 来构建和渲染由 [PlatformMenu]/[PlatformMenuItem] 层级结构所描述的菜单。
 
-This widget is especially useful on macOS, where a system menu is a required part of every application. Flutter only includes support for macOS out of the box, but support for other platforms may be provided via plugins that set [WidgetsBinding.platformMenuDelegate] in their initialization.
+该组件在 macOS 上尤其有用，因为系统菜单是每个应用必需的组成部分。Flutter 开箱即用地仅支持 macOS，但其他平台的支持可以通过插件提供，这些插件会在初始化时设置 [WidgetsBinding.platformMenuDelegate]。
 
-The [menus] member contains [PlatformMenuItem]s, which configure the properties of the menus on the platform menu bar.
+[menus] 成员包含若干 [PlatformMenuItem]，用于配置平台菜单栏上各菜单的属性。
 
-As far as Flutter is concerned, this widget has no visual representation, and intercepts no events: it just returns the [child] from its build function. This is because all of the rendering, shortcuts, and event handling for the menu is handled by the plugin on the host platform. It is only part of the widget tree to provide a convenient refresh mechanism for the menu data.
+从 Flutter 的角度来看，该组件没有任何视觉表现，也不拦截任何事件：它的 build 函数只是简单地返回 [child]。这是因为菜单的所有渲染、快捷键以及事件处理都由宿主平台上的插件负责。它之所以是组件树的一部分，仅仅是为了给菜单数据提供一种便捷的刷新机制。
 
-There can only be one [PlatformMenuBar] at a time using the same [PlatformMenuDelegate]. It will assert if more than one is detected.
+同一时刻，使用同一个 [PlatformMenuDelegate] 的 [PlatformMenuBar] 只能存在一个。如果检测到多个，会触发断言。
 
-When calling [toStringDeep] on this widget, it will give a tree of [PlatformMenuItem]s, not a tree of widgets.
+在该组件上调用 [toStringDeep] 时，得到的是 [PlatformMenuItem] 的树形结构，而不是组件树。
 
-{@tool sample} This example shows a [PlatformMenuBar] that contains a single top level menu, containing three items for "About", a toggleable menu item for showing a message, a cascading submenu with message choices, and "Quit".
+{@tool sample} 本示例展示了一个 [PlatformMenuBar]，其中包含一个单独的顶层菜单，该菜单包含三项内容：“About”、一个可切换的用于显示消息的菜单项、一个带有消息选项的级联子菜单，以及“Quit”。
 
-**This example will only work on macOS.**
+**此示例仅在 macOS 上可用。**
 
 ** See code in examples/api/lib/material/platform_menu_bar/platform_menu_bar.0.dart **
 {@end-tool}
 
-The menus could just as effectively be managed without using the widget tree by using the following code, but mixing this usage with [PlatformMenuBar] is not recommended, since it will overwrite the menu configuration when it is rebuilt:
+使用以下代码同样可以在不借助组件树的情况下有效地管理这些菜单，但不建议将这种用法与 [PlatformMenuBar] 混用，因为组件树重建时会覆盖菜单配置：
 
 ```dart
 List<PlatformMenuItem> menus = <PlatformMenuItem>[ /* Define menus... */ ];
@@ -41,21 +41,22 @@ const PlatformMenuBar({
 })
 ```
 
-Creates a const [PlatformMenuBar].
+创建一个 const 的 [PlatformMenuBar]。
 
-The [child] and [menus] attributes are required.
+[child] 和 [menus] 属性是必需的。
 
 ## 实例属性
 
 ### child
-The widget below this widget in the tree.
+
+组件树中位于该组件之下的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### menus
-The list of menu items that are the top level children of the [PlatformMenuBar].
 
-The [menus] member contains [PlatformMenuItem]s. They will not be part of the widget tree, since they are not widgets. They are provided to configure the properties of the menus on the platform menu bar.
+作为 [PlatformMenuBar] 顶层子项的菜单项列表。
 
-Also, a Widget in Flutter is immutable, so directly modifying the [menus] with `List` APIs such as `somePlatformMenuBarWidget.menus.add(...)` will result in incorrect behaviors. Whenever the menus list is modified, a new list object should be provided.
+[menus] 成员包含若干 [PlatformMenuItem]。由于它们不是组件（widget），因此不会成为组件树的一部分。提供它们是为了配置平台菜单栏上各菜单的属性。
 
+另外，Flutter 中的 Widget 是不可变的，因此直接使用诸如 `somePlatformMenuBarWidget.menus.add(...)` 之类的 `List` API 来修改 [menus] 会导致不正确的行为。每当需要修改菜单列表时，都应当提供一个新的 list 对象。

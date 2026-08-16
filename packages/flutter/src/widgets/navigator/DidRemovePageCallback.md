@@ -7,7 +7,6 @@ slug: DidRemovePageCallback-typedef
 typedef DidRemovePageCallback = void Function(Page<Object?> page)
 ```
 
-Signature for the [Navigator.onDidRemovePage] callback.
+[Navigator.onDidRemovePage] 回调的函数签名。
 
-This must properly update the pages list the next time it is passed into [Navigator.pages] so that it no longer includes the input `page`. (Otherwise, the page will be interpreted as a new page to show when the [Navigator.pages] list is next updated.)
-
+下次将页面列表传入 [Navigator.pages] 时，必须正确更新该列表，使其不再包含输入的 `page`。（否则，当 [Navigator.pages] 列表下次更新时，该页面会被当作要展示的新页面处理。）

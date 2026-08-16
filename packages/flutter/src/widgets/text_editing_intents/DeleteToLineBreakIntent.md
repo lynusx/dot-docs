@@ -3,7 +3,7 @@ title: DeleteToLineBreakIntent
 slug: DeleteToLineBreakIntent-class
 ---
 
-Deletes from the current caret location to the previous or next soft or hard line break, based on whether `forward` is true.
+根据 `forward` 是否为 true，从当前插入符位置删除到上一个或下一个软换行符或硬换行符处。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ Deletes from the current caret location to the previous or next soft or hard lin
 const DeleteToLineBreakIntent({required bool forward})
 ```
 
-Creates a [DeleteToLineBreakIntent].
-
+创建一个 [DeleteToLineBreakIntent]。

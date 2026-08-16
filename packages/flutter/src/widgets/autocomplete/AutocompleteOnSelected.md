@@ -7,9 +7,8 @@ slug: AutocompleteOnSelected-typedef
 typedef AutocompleteOnSelected<T extends Object> = void Function(T option)
 ```
 
-The type of the callback used by the [RawAutocomplete] widget to indicate that the user has selected an option.
+[RawAutocomplete] 组件用于表示用户已选中某个选项的回调类型。
 
-See also:
+另请参阅：
 
-- [RawAutocomplete.onSelected], which is of this type.
-
+- [RawAutocomplete.onSelected]，属于此类型。

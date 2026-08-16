@@ -3,7 +3,7 @@ title: VoidCallbackIntent
 slug: VoidCallbackIntent-class
 ---
 
-An [Intent] that keeps a [VoidCallback] to be invoked by a [VoidCallbackAction] when it receives this intent.
+一个 [Intent]，持有一个 [VoidCallback]，当 [VoidCallbackAction] 收到此意图时会调用该回调。
 
 ## 构造函数
 
@@ -13,10 +13,10 @@ An [Intent] that keeps a [VoidCallback] to be invoked by a [VoidCallbackAction] 
 const VoidCallbackIntent(VoidCallback callback)
 ```
 
-Creates a [VoidCallbackIntent].
+创建一个 [VoidCallbackIntent]。
 
 ## 实例属性
 
 ### callback
-The callback that is to be called by the [VoidCallbackAction] that receives this intent.
 
+接收此意图的 [VoidCallbackAction] 要调用的回调。

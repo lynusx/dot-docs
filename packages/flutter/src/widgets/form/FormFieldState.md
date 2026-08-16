@@ -3,41 +3,46 @@ title: FormFieldState
 slug: FormFieldState-class
 ---
 
-The current state of a [FormField]. Passed to the [FormFieldBuilder] method for use in constructing the form field's widget.
+一个 [FormField] 的当前状态。会被传给 [FormFieldBuilder] 方法，用于构建该表单字段的组件。
 
 ## 实例属性
 
 ### errorText
-no setter
-The current validation error returned by the [FormField.validator] callback, or the manually provided error message using the [FormField.forceErrorText] property.
 
-This property is automatically updated when [validate] is called and the [FormField.validator] callback is invoked, or If [FormField.forceErrorText] is set directly to a non-null value.
+无 setter
+[FormField.validator] 回调返回的当前校验错误，或通过 [FormField.forceErrorText] 属性手动提供的错误消息。
+
+当调用 [validate] 并触发 [FormField.validator] 回调时，或当 [FormField.forceErrorText] 被直接设为非空值时，此属性会自动更新。
 
 ### hasError
-no setter
-True if this field has any validation errors.
+
+无 setter
+如果该字段存在任何校验错误，则为 true。
 
 ### hasInteractedByUser
-no setter
-Returns true if the user has modified the value of this field.
 
-This only updates to true once [didChange] has been called and resets to false when [reset] is called.
+无 setter
+如果用户修改过此字段的值，返回 true。
+
+只有在 [didChange] 被调用后此值才会变为 true，并在 [reset] 被调用时重置为 false。
 
 ### isValid
-no setter
-True if the current value is valid.
 
-This will not set [errorText] or [hasError] and it will not update error display.
+无 setter
+如果当前值有效，则为 true。
 
-See also:
+这不会设置 [errorText] 或 [hasError]，也不会更新错误显示。
 
-- [validate], which may update [errorText] and [hasError].
+另请参阅：
 
-- [FormField.forceErrorText], which also may update [errorText] and [hasError].
+- [validate]，它可能会更新 [errorText] 和 [hasError]。
+
+- [FormField.forceErrorText]，它同样可能会更新 [errorText] 和 [hasError]。
 
 ### value
-no setter
-The current value of the form field.
+
+无 setter
+该表单字段的当前值。
 
 ## 实例方法
 
@@ -47,13 +52,13 @@ The current value of the form field.
 void clearError()
 ```
 
-Clears any visible validation error for this field without resetting the field's value.
+清除此字段任何可见的校验错误，但不重置该字段的值。
 
-This sets [errorText] to null and [hasInteractedByUser] to false.
+这会将 [errorText] 设为 null，将 [hasInteractedByUser] 设为 false。
 
-If [AutovalidateMode.always] is used, the error may reappear immediately because the field will trigger a new validation cycle during the next build. See also:
+如果使用了 [AutovalidateMode.always]，错误可能会立即重新出现，因为该字段会在下一次构建期间触发新一轮校验。另请参阅：
 
-- [FormState.clearError], which clears errors across all fields in the form.
+- [FormState.clearError]，它会清除表单中所有字段的错误。
 
 ### didChange
 
@@ -61,9 +66,9 @@ If [AutovalidateMode.always] is used, the error may reappear immediately because
 void didChange(T? value)
 ```
 
-Updates this field's state to the new value. Useful for responding to child widget changes, e.g. [Slider]'s [Slider.onChanged] argument.
+将此字段的状态更新为新值。适用于响应子组件的变化，例如 [Slider] 的 [Slider.onChanged] 参数。
 
-Triggers the [Form.onChanged] callback and, if [Form.autovalidateMode] is [AutovalidateMode.always] or [AutovalidateMode.onUserInteraction], revalidates all the fields of the form.
+触发 [Form.onChanged] 回调，并且如果 [Form.autovalidateMode] 为 [AutovalidateMode.always] 或 [AutovalidateMode.onUserInteraction]，会重新校验该表单的所有字段。
 
 ### reset
 
@@ -71,7 +76,7 @@ Triggers the [Form.onChanged] callback and, if [Form.autovalidateMode] is [Autov
 void reset()
 ```
 
-Resets the field to its initial value.
+将此字段重置为其初始值。
 
 ### save
 
@@ -79,7 +84,7 @@ Resets the field to its initial value.
 void save()
 ```
 
-Calls the [FormField]'s onSaved method with the current value.
+用当前值调用 [FormField] 的 onSaved 方法。
 
 ### setValue
 
@@ -87,9 +92,9 @@ Calls the [FormField]'s onSaved method with the current value.
 void setValue(T? value)
 ```
 
-Sets the value associated with this form field.
+设置与此表单字段关联的值。
 
-This method should only be called by subclasses that need to update the form field value due to state changes identified during the widget build phase, when calling `setState` is prohibited. In all other cases, the value should be set by a call to [didChange], which ensures that `setState` is called.
+此方法只应由这样的子类调用：它们需要根据组件构建阶段发现的状态变化来更新表单字段的值，而此时禁止调用 `setState`。在所有其他情况下，都应通过调用 [didChange] 来设置该值，这样可以确保 `setState` 会被调用。
 
 ### validate
 
@@ -97,9 +102,8 @@ This method should only be called by subclasses that need to update the form fie
 bool validate()
 ```
 
-Calls [FormField.validator] to set the [errorText] only if [FormField.forceErrorText] is null. When [FormField.forceErrorText] is not null, [FormField.validator] will not be called.
+仅当 [FormField.forceErrorText] 为 null 时，才会调用 [FormField.validator] 来设置 [errorText]。当 [FormField.forceErrorText] 不为 null 时，不会调用 [FormField.validator]。
 
-Returns true if there were no errors. See also:
+如果没有错误，返回 true。另请参阅：
 
-- [isValid], which passively gets the validity without setting [errorText] or [hasError].
-
+- [isValid]，它以被动方式获取有效性，而不设置 [errorText] 或 [hasError]。

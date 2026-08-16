@@ -7,10 +7,9 @@ slug: ToolbarBuilder-typedef
 typedef ToolbarBuilder = Widget Function(BuildContext context, Widget child)
 ```
 
-The type for a Function that builds a toolbar's container with the given child.
+用给定的 child 构建工具栏容器的函数类型。
 
-See also:
+另请参阅：
 
-- [TextSelectionToolbar.toolbarBuilder], which is of this type. type.
-- [CupertinoTextSelectionToolbar.toolbarBuilder], which is similar, but for a Cupertino-style toolbar.
-
+- [TextSelectionToolbar.toolbarBuilder]，属于该类型。
+- [CupertinoTextSelectionToolbar.toolbarBuilder]，与之类似，但用于 Cupertino 风格的工具栏。

@@ -3,7 +3,7 @@ title: TransposeCharactersIntent
 slug: TransposeCharactersIntent-class
 ---
 
-An [Intent] that represents a user interaction that attempts to swap the characters immediately around the cursor.
+一个表示用户尝试交换光标紧邻两侧字符的交互的 [Intent]。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ An [Intent] that represents a user interaction that attempts to swap the charact
 const TransposeCharactersIntent()
 ```
 
-Creates a [TransposeCharactersIntent].
-
+创建一个 [TransposeCharactersIntent]。

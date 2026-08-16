@@ -3,11 +3,11 @@ title: IgnoreBaseline
 slug: IgnoreBaseline-class
 ---
 
-A widget that causes the parent to ignore the [child] for the purposes of baseline alignment.
+一个使父组件在基线对齐时忽略 [child] 的组件。
 
-See also:
+另请参阅：
 
-- [Baseline], a widget that positions a child relative to a baseline.
+- [Baseline]，一个根据基线相对定位子组件的组件。
 
 ## 构造函数
 
@@ -17,5 +17,4 @@ See also:
 const IgnoreBaseline({Key? key, Widget? child})
 ```
 
-Creates a widget that ignores the child for baseline alignment purposes.
-
+创建一个在基线对齐时忽略子组件的组件。
