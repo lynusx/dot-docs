@@ -38,12 +38,15 @@ TextEditingDelta.fromJSON(Map<String, dynamic> encoded)
 ## 实例属性
 
 ### composing
+
 增量应用之后，仍处于组字状态的文本范围。
 
 ### oldText
+
 增量发生之前的旧文本状态。
 
 ### selection
+
 增量应用之后，当前被选中的文本范围。
 
 ## 实例方法
@@ -55,4 +58,3 @@ TextEditingValue apply(TextEditingValue value)
 ```
 
 此方法接收给定的 [TextEditingValue]，将该 [TextEditingDelta] 实例应用到其上，并返回一个新的 [TextEditingValue]。
-

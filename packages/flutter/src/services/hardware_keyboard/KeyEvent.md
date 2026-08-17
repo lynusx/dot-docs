@@ -34,6 +34,7 @@ const KeyEvent({
 ## 实例属性
 
 ### character
+
 返回此次按键完成时输入的 Unicode 字符（字形簇），如果有的话。
 
 只有当此次按键——连同任何在此之前的按键——生成了一个字符，且仅在"按下"事件中，此方法才会返回字符。如果该按键没有生成任何字符（例如"死键"或"组合键"），或对应的按键是没有可视表示形式的按键（如修饰键或控制键），则返回 null。如果这是一个"释放"事件，同样返回 null。
@@ -45,6 +46,7 @@ const KeyEvent({
 [character] 在 [KeyUpEvent] 中不可用。
 
 ### deviceType
+
 此按键事件的来源设备类型。
 
 并非所有平台都能提供准确的类型。
@@ -52,6 +54,7 @@ const KeyEvent({
 默认为 [ui.KeyEventDeviceType.keyboard]。
 
 ### logicalKey
+
 返回一个代表所按下逻辑按键的对象。
 
 {@template flutter.services.KeyEvent.logicalKey}
@@ -63,6 +66,7 @@ const KeyEvent({
 {@endtemplate}
 
 ### physicalKey
+
 返回一个代表此按键物理位置的对象。
 
 [PhysicalKeyboardKey] 表示从键盘发送的 USB HID 代码，忽略按键映射表、修饰键（如 SHIFT）以及按键上的标签。
@@ -81,6 +85,7 @@ const KeyEvent({
 - [character]，获取此次按键产生的字符（如果有的话）。
 
 ### synthesized
+
 此事件是否由 Flutter 合成，以同步按键状态。
 
 非 [synthesized] 事件是从原生事件转换而来的，一个原生事件只能转换为一个非 [synthesized] 事件。转换过程中某些属性可能会发生变化（例如，必要时原生的重复事件可能被转换为 Flutter 的按下事件）。
@@ -92,6 +97,7 @@ const KeyEvent({
 默认为 false。
 
 ### timeStamp
+
 事件发生的时间，相对于某个任意的起始点。
 
 所有事件共享同一个 timeStamp 原点。

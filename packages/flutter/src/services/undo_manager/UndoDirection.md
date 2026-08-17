@@ -8,8 +8,9 @@ slug: UndoDirection-enum
 ## 枚举值
 
 ### undo
+
 执行撤销操作。
 
 ### redo
-执行重做操作。
 
+执行重做操作。

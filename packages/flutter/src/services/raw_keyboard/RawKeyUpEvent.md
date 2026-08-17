@@ -20,4 +20,3 @@ const RawKeyUpEvent({required RawKeyEventData data, String? character})
 ```
 
 创建一个表示用户释放某个键的按键事件。
-

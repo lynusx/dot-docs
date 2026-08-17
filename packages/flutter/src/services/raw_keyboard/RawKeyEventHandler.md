@@ -16,4 +16,3 @@ typedef RawKeyEventHandler = bool Function(RawKeyEvent event)
 此类型定义已废弃，即将被移除。请改用 [KeyEventCallback]。
 
 如果按键已被处理，该处理器应返回 true；如果未被处理，则返回 false。不得返回 null。
-

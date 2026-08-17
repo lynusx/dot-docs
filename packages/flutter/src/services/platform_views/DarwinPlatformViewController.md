@@ -20,6 +20,7 @@ DarwinPlatformViewController(int id, TextDirection layoutDirection)
 ## 实例属性
 
 ### id
+
 由此控制器所控制的 iOS 视图的唯一标识符。
 
 该标识符通常由 [PlatformViewsRegistry.getNextPlatformViewId] 生成。
@@ -63,4 +64,3 @@ Future<void> setLayoutDirection(TextDirection layoutDirection)
 ```
 
 设置该 iOS UIView 的布局方向。
-

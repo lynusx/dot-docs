@@ -64,12 +64,14 @@ Flutter 不区分多个键盘。Flutter 会将所有事件当作来自单一键�
 ## 静态属性
 
 ### instance
+
 no setter
 提供从 [ServicesBinding] 实例便捷访问当前 [HardwareKeyboard] 单例的方式。
 
 ## 实例属性
 
 ### isAltPressed
+
 no setter
 如果某个逻辑 ALT 修饰键被按下，则返回 true，无论它位于键盘的哪一侧。
 
@@ -78,24 +80,28 @@ no setter
 如果需要知道具体按下的是哪个 alt 键，请使用 [isLogicalKeyPressed]。
 
 ### isControlPressed
+
 no setter
 如果某个逻辑 CTRL 修饰键被按下，则返回 true，无论它位于键盘的哪一侧。
 
 如果需要知道具体按下的是哪个 control 键，请使用 [isLogicalKeyPressed]。
 
 ### isMetaPressed
+
 no setter
 如果某个逻辑 META 修饰键被按下，则返回 true，无论它位于键盘的哪一侧。
 
 如果需要知道具体按下的是哪个 meta 键，请使用 [isLogicalKeyPressed]。
 
 ### isShiftPressed
+
 no setter
 如果某个逻辑 SHIFT 修饰键被按下，则返回 true，无论它位于键盘的哪一侧。
 
 如果需要知道具体按下的是哪个 shift 键，请使用 [isLogicalKeyPressed]。
 
 ### lockModesEnabled
+
 no setter
 已启用的 [KeyboardLockMode] 集合。
 
@@ -104,6 +110,7 @@ no setter
 如果在按键事件处理程序中调用，返回结果会已经包含该事件带来的影响。
 
 ### logicalKeysPressed
+
 no setter
 已被按下的 [LogicalKeyboardKey] 集合。
 
@@ -114,6 +121,7 @@ no setter
 - [physicalKeysPressed]，用于判断某个物理按键是否正被按下。
 
 ### physicalKeysPressed
+
 no setter
 已被按下的 [PhysicalKeyboardKey] 集合。
 

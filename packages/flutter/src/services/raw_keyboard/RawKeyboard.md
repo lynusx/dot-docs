@@ -32,21 +32,25 @@ slug: RawKeyboard-class
 ## 静态属性
 
 ### instance
+
 [RawKeyboard] 的共享实例。
 
 ## 实例属性
 
 ### keyEventHandler
+
 无设置器
 原始硬件键盘事件的处理器，如果该处理器返回 true，则会阻止事件继续传播。
 
 此属性只是对 [KeyEventManager.keyMessageHandler] 的一层封装，仅为向后兼容而保留。新代码应使用 [KeyEventManager.keyMessageHandler] 来设置自定义的全局按键事件处理器。设置 [keyEventHandler] 会导致 [KeyEventManager.keyMessageHandler] 被设为一个转换后的处理器。如果 [KeyEventManager.keyMessageHandler] 是由 [FocusManager] 设置的（这是最常见的情况），那么 [keyEventHandler] 的具体值只是一个占位回调，不得被调用。
 
 ### keysPressed
+
 无设置器
 返回当前已按下的按键集合。
 
 ### physicalKeysPressed
+
 无设置器
 返回当前已按下的物理键集合。
 
@@ -103,4 +107,3 @@ void removeListener(ValueChanged<RawKeyEvent> listener)
 停止在用户按下或释放硬件键盘按键时调用给定的监听器。
 
 可以通过 [addListener] 添加监听器。
-

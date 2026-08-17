@@ -87,18 +87,21 @@ RestorationBucket.root({
 ## 实例属性
 
 ### debugOwner
+
 无设置器
 通过 [claimChild] 获取此 bucket 时提供的 bucket 所有者。
 
 此值用于错误消息中。仅在调试模式下访问此值才有效，否则将返回 null。
 
 ### isReplacing
+
 无设置器
 当处理此 bucket 的实体应该从 bucket 中的信息恢复其状态（例如通过 [read] 和 [claimChild]），而不是把当前状态信息复制到 bucket 中（例如通过 [write] 和 [adoptChild]）时，返回 true。
 
 在 [RestorationManager] 被指示使用新提供的恢复数据恢复应用程序之后的那一帧，此标志为 true。
 
 ### restorationId
+
 无设置器
 此 bucket 在其父 bucket 中当前存储所使用的恢复 ID（如果当前没有父 bucket，则表示它希望被存储所使用的 ID）。
 
@@ -236,4 +239,3 @@ null 值会被原样存储到 bucket 中。要移除一个值，使用 [remove]�
 - [read]，从 bucket 中获取存储的值。
 - [remove]，从 bucket 中移除一个值。
 - [contains]，检查给定的恢复 ID 下是否存储了任何值。
-

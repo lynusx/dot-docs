@@ -8,42 +8,52 @@ slug: TextSelectionDelegate-mixin
 ## 实例属性
 
 ### copyEnabled
+
 无设置器（setter）
 是否启用复制。
 
 ### cutEnabled
+
 无设置器（setter）
 是否启用剪切。
 
 ### liveTextInputEnabled
+
 无设置器（setter）
 是否启用实时文本（Live Text）输入。
 
 另请参阅：
+
 - [LiveText]，可从中获取实时文本输入的可用性。
 - [LiveTextInputStatusNotifier]，可从中监听实时文本的状态。
 
 ### lookUpEnabled
+
 无设置器（setter）
 是否启用查询。
 
 ### pasteEnabled
+
 无设置器（setter）
 是否启用粘贴。
 
 ### searchWebEnabled
+
 无设置器（setter）
 是否启用网页搜索。
 
 ### selectAllEnabled
+
 无设置器（setter）
 是否启用全选。
 
 ### shareEnabled
+
 无设置器（setter）
 是否启用分享。
 
 ### textEditingValue
+
 无设置器（setter）
 获取当前的文本输入。
 
@@ -125,4 +135,3 @@ void userUpdateTextEditingValue(
 另请参阅：
 
 - [EditableTextState.userUpdateTextEditingValue]：一个在更新文本编辑状态之前，会对指定的 [value] 应用额外预处理的实现。
-

@@ -25,13 +25,14 @@ const TextEditingDeltaInsertion({
 另请参阅：
 
 - [TextInputConfiguration]，若要让 [DeltaTextInputClient] 选择接收 [TextEditingDelta]，必须将 [TextInputConfiguration.enableDeltaModel] 设为 true。
-{@endtemplate}
+  {@endtemplate}
 
 ## 实例属性
 
 ### insertionOffset
+
 [oldText] 中插入操作开始的偏移量。
 
 ### textInserted
-被插入到 [oldText] 中的文本。
 
+被插入到 [oldText] 中的文本。

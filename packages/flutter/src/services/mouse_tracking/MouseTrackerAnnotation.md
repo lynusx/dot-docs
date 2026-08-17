@@ -31,6 +31,7 @@ const MouseTrackerAnnotation({
 ## 实例属性
 
 ### cursor
+
 悬停在该区域上的鼠标指针所使用的鼠标光标。
 
 当鼠标进入该区域时，其光标将被更改为 [cursor]。当鼠标离开该区域时，光标将由新位置所在的区域来设置。
@@ -42,6 +43,7 @@ const MouseTrackerAnnotation({
 - [MouseRegion.cursor]，为此字段提供值。
 
 ### onEnter
+
 当鼠标指针（无论是否按下按钮）进入该区域且 [validForMouseTracker] 为 true 时触发。
 
 当指针因指针事件，或因该区域的移动或消失而开始被该区域包含时，会触发此回调。此方法总会与之后的 [onExit] 相匹配。
@@ -52,6 +54,7 @@ const MouseTrackerAnnotation({
 - [MouseRegion.onEnter]，使用此回调。
 
 ### onExit
+
 当鼠标指针（无论是否按下按钮）退出该区域且 [validForMouseTracker] 为 true 时触发。
 
 当指针因指针事件，或因该区域的移动或消失而不再被该区域包含时，会触发此回调。此方法总会与之前的 [onEnter] 相匹配。
@@ -62,9 +65,9 @@ const MouseTrackerAnnotation({
 - [MouseRegion.onExit]，使用此回调，但在某些情况下不会触发，也不总是与之前的 [MouseRegion.onEnter] 相匹配。
 
 ### validForMouseTracker
+
 在 [MouseTracker] 收集注解列表时，是否包含此对象。
 
 如果 [validForMouseTracker] 为 false，即使此对象包含在命中测试中，也会将其从当前注解列表中排除，从而影响进入事件、退出事件和鼠标光标等与鼠标相关的行为。[validForMouseTracker] 不影响命中测试本身。
 
 通过构造函数构建的 [MouseTrackerAnnotation]，其 [validForMouseTracker] 均为 true。
-

@@ -57,7 +57,7 @@ Future<void> lightImpact()
 另请参阅：
 
 - [Human Interface Selection Playing Impact Haptic](https://developer.apple.com/design/human-interface-guidelines/playing-haptics#Impact)
-{@endtemplate}
+  {@endtemplate}
 
 ### mediumImpact
 
@@ -105,7 +105,7 @@ Future<void> successNotification()
 另请参阅：
 
 - [Human Interface Guidelines Playing Haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics#Notification)
-{@endtemplate}
+  {@endtemplate}
 
 ### vibrate
 

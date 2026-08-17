@@ -34,10 +34,12 @@ SystemContextMenuController({VoidCallback? onSystemHide})
 ## 实例属性
 
 ### isVisible
+
 无设置器（setter）
 指示此控制器管理的系统上下文菜单当前是否正在向用户显示。
 
 ### onSystemHide
+
 当系统隐藏上下文菜单时调用。
 
 例如，点击上下文菜单外部区域通常会导致系统直接隐藏它。Flutter 通过此回调得知上下文菜单已不再可见。
@@ -117,4 +119,3 @@ Future<void> showWithItems(
 
 - [hide]，用于隐藏由此方法显示的菜单。
 - [MediaQuery.supportsShowingSystemContextMenu]，指示当前平台是否支持此方法。
-

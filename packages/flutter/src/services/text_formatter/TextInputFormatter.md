@@ -12,6 +12,7 @@ slug: TextInputFormatter-class
 要创建自定义格式化器，请继承 [TextInputFormatter] 类并实现 [formatEditUpdate] 方法。
 
 ## 处理表情符号及其他复杂字符
+
 {@macro flutter.widgets.EditableText.onChanged}
 
 另请参阅：
@@ -53,4 +54,3 @@ TextEditingValue formatEditUpdate(
 你可以基于之前的文本值和新传入的文本值来覆盖最终的文本结果。
 
 当多个格式化器串联使用时，`oldValue` 反映的是链条起始处 [TextEditingValue] 的初始值。
-

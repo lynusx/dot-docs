@@ -22,4 +22,3 @@ const TextEditingDeltaNonTextUpdate({
 拖动选区手柄就是会产生此类增量的一种场景：文本本身没有变化，但选区、也可能包括组字区域会发生更新。
 
 {@macro flutter.services.TextEditingDelta.optIn}
-

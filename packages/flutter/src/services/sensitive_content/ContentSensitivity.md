@@ -20,6 +20,7 @@ slug: ContentSensitivity-enum
 ## 枚举值
 
 ### autoSensitive
+
 内容敏感度由原生平台自动检测。
 
 通过 `SensitiveContent` 组件设置此级别时，只有当组件树中存在其他设置了 [sensitive] 级别的 Flutter 应用 `SensitiveContent` 组件时，承载屏幕的窗口才会被标记为敏感。
@@ -29,6 +30,7 @@ slug: ContentSensitivity-enum
 对于 Android 的 `View`，此模式会尝试自动检测密码、双因素验证令牌以及其他敏感内容。截至 API 35，Android 尚无法自动判断 Flutter `View` 是否包含敏感内容，因此永远不会遮挡屏幕。
 
 ### sensitive
+
 组件树包含敏感内容。
 
 通过 `SensitiveContent` 组件设置此级别时，承载屏幕的窗口在活动的媒体投影会话期间会被标记为敏感。
@@ -36,9 +38,9 @@ slug: ContentSensitivity-enum
 参见 https://developer.android.com/reference/android/view/View#CONTENT_SENSITIVITY_SENSITIVE。
 
 ### notSensitive
+
 组件树不包含敏感内容。
 
 通过 `SensitiveContent` 组件设置此级别时，只有当组件树中存在其他设置了 [sensitive] 级别的 Flutter 应用 `SensitiveContent` 组件时，承载屏幕的窗口才会被标记为敏感。
 
 参见 https://developer.android.com/reference/android/view/View#CONTENT_SENSITIVITY_NOT_SENSITIVE。
-

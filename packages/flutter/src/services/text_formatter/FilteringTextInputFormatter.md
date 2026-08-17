@@ -67,14 +67,17 @@ FilteringTextInputFormatter.deny(
 ## 静态属性
 
 ### digitsOnly
+
 一个只接受数字 `[0-9]` 的 [TextInputFormatter]。
 
 ### singleLineFormatter
+
 一个强制输入为单行的 [TextInputFormatter]。
 
 ## 实例属性
 
 ### allow
+
 该模式是否为允许列表。
 
 为 true 时，[filterPattern] 表示一份允许列表：字符必须匹配该过滤条件才会被允许。
@@ -82,6 +85,7 @@ FilteringTextInputFormatter.deny(
 为 false 时，[filterPattern] 表示一份拒绝列表：匹配该过滤条件的字符会被禁止。
 
 ### filterPattern
+
 用于在传入的 [TextEditingValue] 中匹配或替换内容的 [Pattern]。
 
 该模式的行为取决于 [allow] 属性。如果为 true，则这是一份允许列表，指定字符必须匹配才会被接受的模式；否则，这是一份拒绝列表，指定字符必须不匹配才会被接受的模式。
@@ -92,6 +96,7 @@ FilteringTextInputFormatter.deny(
 ```dart
 FilteringTextInputFormatter onlyDigits = FilteringTextInputFormatter.allow(RegExp(r'[0-9]'));
 ```
+
 {@end-tool}
 
 {@tool snippet}
@@ -100,9 +105,11 @@ FilteringTextInputFormatter onlyDigits = FilteringTextInputFormatter.allow(RegEx
 ```dart
 FilteringTextInputFormatter noTabs = FilteringTextInputFormatter.deny('\t');
 ```
+
 {@end-tool}
 
 ### replacementString
+
 用于替换被禁止模式的字符串。
 
 对于拒绝列表（[allow] 为 false），[filterPattern] 的每处匹配都会被替换为这个字符串。如果 [filterPattern] 一次能匹配多个字符，那么可能会出现多个字符被替换成单个 [replacementString] 实例的情况。
@@ -120,4 +127,3 @@ FilteringTextInputFormatter noTabs = FilteringTextInputFormatter.deny('\t');
 在应用文本替换之后，过滤器可能会调整文本的选区和组字区域，使其依然覆盖同一段文本。举例来说，如果模式是 `o+`，且最后一个字符 "s" 处于选中状态："Into The Wood|s|"，那么结果会是 "Into The W*d|s|"，选区仍然围绕同一个字符 "s"，尽管它现在已经是第 12 个字符。
 
 如果选区（或组字区域）的某个端点严格位于被禁止的模式内部（例如 "Into The |Wo|ods"），该端点会被移动到替换字符串的末尾（如果模式是 `o+`，且原始文本和选区为 "Into The |Wo|ods"，结果会变为 "Into The |W*|ds"）。
-

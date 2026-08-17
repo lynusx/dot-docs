@@ -32,27 +32,35 @@ const TextInputStyle({
 ## 实例属性
 
 ### fontFamily
+
 绘制文本时使用的字体名称（例如 Roboto）。
 
 ### fontSize
+
 绘制文本时使用的字体大小（以逻辑像素为单位）。
 
 ### fontWeight
+
 绘制文本时使用的字重（例如粗体）。
 
 ### letterSpacing
+
 每个字母之间添加的间距量（以逻辑像素为单位）。
 
 ### lineHeight
+
 行高，以逻辑像素为单位。
 
 ### textAlign
+
 文本应如何水平对齐。
 
 ### textDirection
+
 文本的方向性。
 
 ### wordSpacing
+
 在每个连续空白（即每个单词之间）添加的间距量（以逻辑像素为单位）。
 
 ## 实例方法
@@ -64,4 +72,3 @@ Map<String, dynamic> toJson()
 ```
 
 返回此对象表示为 JSON 对象的形式。
-

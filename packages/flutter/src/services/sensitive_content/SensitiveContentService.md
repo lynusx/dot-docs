@@ -20,6 +20,7 @@ SensitiveContentService()
 ## 实例属性
 
 ### sensitiveContentChannel
+
 用于与 shell 端通信、获取和设置应用窗口（Android `View`）内容敏感度的通道。
 
 ## 实例方法
@@ -53,4 +54,3 @@ Future<void> setContentSensitivity(
 ```
 
 通过调用原生嵌入层，将承载应用组件树的应用窗口（Android `View`）的内容敏感度级别设置为 [contentSensitivity] 指定的级别。
-

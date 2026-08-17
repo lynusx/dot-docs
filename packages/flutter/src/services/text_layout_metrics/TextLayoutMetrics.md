@@ -70,4 +70,3 @@ TextRange getWordBoundary(TextPosition position)
 ```
 
 {@macro flutter.painting.TextPainter.getWordBoundary}
-

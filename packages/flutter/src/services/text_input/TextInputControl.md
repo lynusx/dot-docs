@@ -178,4 +178,3 @@ void updateStyle(TextInputStyle style)
 通知文本输入控件文本样式发生了变化。
 
 当已连接输入客户端的文本样式发生变化时，会调用此方法。
-

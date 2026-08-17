@@ -31,6 +31,7 @@ slug: TextInput-class
 ## 静态属性
 
 ### scribbleClients
+
 无设置器（setter）
 用于在 Flutter SDK 内部测试，以获取当前已注册的 [ScribbleClient] 列表。
 
@@ -159,6 +160,6 @@ void updateEditingValue(TextEditingValue value)
 ## 实例属性
 
 ### scribbleInProgress
+
 无设置器（setter）
 如果当前正在进行手写（scribble）交互，则返回 true。
-

@@ -36,15 +36,18 @@ const MethodChannel(
 ## 实例属性
 
 ### binaryMessenger
+
 无设置器
 为此通道发送字节数据的信使（messenger）。
 
 在根 Isolate 或 Web 上，默认使用 [ServicesBinding.defaultBinaryMessenger]。在其他上下文中，默认值是来自 [BackgroundIsolateBinaryMessenger.ensureInitialized] 的一个 [BackgroundIsolateBinaryMessenger]。
 
 ### codec
+
 此通道所使用的消息编解码器，不能为 null。
 
 ### name
+
 进行通信所依据的逻辑通道，不能为 null。
 
 ## 实例方法
@@ -152,6 +155,7 @@ class Song {
   }
 }
 ```
+
 {@end-tool}
 
 {@tool snippet}
@@ -192,6 +196,7 @@ public class MusicPlugin implements MethodCallHandler {
   // Other methods elided.
 }
 ```
+
 {@end-tool}
 
 {@tool snippet}
@@ -233,6 +238,7 @@ Objective-C（针对 iOS）：
 // Other methods elided.
 @end
 ```
+
 {@end-tool}
 
 另请参阅：
@@ -256,4 +262,3 @@ void setMethodCallHandler(
 给定的回调将替换此通道当前已注册的回调（如果有的话）。若要移除处理器，请将 `handler` 参数传入 null。
 
 如果处理器返回的 future 以某个结果完成，该值会按此通道的 [codec] 所定义的格式，包装在一个成功信封（success envelope）中发送回平台插件调用方。如果该 future 以一个 [PlatformException] 完成，则会使用该异常的字段来填充一个错误信封并将其发送回去。如果该 future 以一个 [MissingPluginException] 完成，则会发送一个空回复，效果与未设置方法调用处理器时相同。任何其他异常都会导致发送一个错误信封。
-

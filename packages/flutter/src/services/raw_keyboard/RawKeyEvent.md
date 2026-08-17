@@ -47,6 +47,7 @@ RawKeyEvent.fromMessage(Map<String, Object?> message)
 ## 实例属性
 
 ### character
+
 返回此次按键完成的 Unicode 字符（字形簇），如果有的话。
 
 只有当此次按键（结合之前的按键，如果有的话）生成了一个字符时，此属性才会返回该字符，且仅在“按下”事件中返回。如果此次按键没有生成任何字符（例如“死键”或“组合键”），或对应的按键没有可视化表示（如修饰键或控制键），则返回 null。
@@ -56,9 +57,11 @@ RawKeyEvent.fromMessage(Map<String, Object?> message)
 [character] 不会考虑输入法编辑器（IME）所做的编辑，也不会管理触屏设备上软键盘的可见性。若要合成文本，请使用 [TextField] 或 [CupertinoTextField] 组件，它们会自动处理键盘输入管理中的许多复杂细节。
 
 ### data
+
 与该按键事件相关的、特定于平台的信息。
 
 ### isAltPressed
+
 无设置器
 如果按下了 ALT 修饰键，无论位于键盘的哪一侧，均返回 true。
 
@@ -69,6 +72,7 @@ RawKeyEvent.fromMessage(Map<String, Object?> message)
 如果需要知道具体按下的是哪个 alt 键，请使用 [isKeyPressed]。
 
 ### isControlPressed
+
 无设置器
 如果按下了 CTRL 修饰键，无论位于键盘的哪一侧，均返回 true。
 
@@ -77,6 +81,7 @@ RawKeyEvent.fromMessage(Map<String, Object?> message)
 如果需要知道具体按下的是哪个 control 键，请使用 [isKeyPressed]。
 
 ### isMetaPressed
+
 无设置器
 如果按下了 META 修饰键，无论位于键盘的哪一侧，均返回 true。
 
@@ -85,6 +90,7 @@ RawKeyEvent.fromMessage(Map<String, Object?> message)
 如果需要知道具体按下的是哪个 meta 键，请使用 [isKeyPressed]。
 
 ### isShiftPressed
+
 无设置器
 如果按下了 SHIFT 修饰键，无论位于键盘的哪一侧，均返回 true。
 
@@ -93,6 +99,7 @@ RawKeyEvent.fromMessage(Map<String, Object?> message)
 如果需要知道具体按下的是哪个 shift 键，请使用 [isKeyPressed]。
 
 ### logicalKey
+
 无设置器
 返回一个表示所按下逻辑键的对象。
 
@@ -105,6 +112,7 @@ RawKeyEvent.fromMessage(Map<String, Object?> message)
 {@endtemplate}
 
 ### physicalKey
+
 无设置器
 返回一个表示此按键物理位置的对象。
 
@@ -124,6 +132,7 @@ RawKeyEvent.fromMessage(Map<String, Object?> message)
 - [character]，了解此次按键产生的字符（如果有的话）。
 
 ### repeat
+
 此事件是否为重复的按下事件。
 
 当一个键被持续按住时，系统通常会先触发一次按下事件，随后触发一系列重复的按下事件。第一次事件的 [repeat] 为 false，后续事件的 [repeat] 为 true。
@@ -141,4 +150,3 @@ bool isKeyPressed(LogicalKeyboardKey key)
 如果给定的 [LogicalKeyboardKey] 已被按下，返回 true。
 
 此方法已废弃，即将被移除。请改用 [HardwareKeyboard.isLogicalKeyPressed]。
-

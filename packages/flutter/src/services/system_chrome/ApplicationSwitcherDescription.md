@@ -20,10 +20,11 @@ const ApplicationSwitcherDescription({String? label, int? primaryColor})
 ## 实例属性
 
 ### label
+
 应用当前状态的标签和描述。
 
 ### primaryColor
+
 应用的主色调。
 
 这可能会影响操作系统用于代表该应用的颜色。
-

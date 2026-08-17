@@ -29,17 +29,21 @@ PlatformException({
 ## 实例属性
 
 ### code
+
 错误码。
 
 ### details
+
 错误详情，可能为 null。
 
 此属性为 `dynamic` 类型，这意味着访问该属性时会跳过类型检查。为了将运行时类型错误的风险降到最低，访问该值时应将其转换为 `Object?`。
 
 ### message
+
 一条人类可读的错误消息，可能为 null。
 
 ### stacktrace
+
 该错误的原生堆栈跟踪，可能为 null。
 
 此字段包含的是原生平台的堆栈跟踪，而不是 Dart 的堆栈跟踪。

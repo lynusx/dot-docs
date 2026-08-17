@@ -8,6 +8,7 @@ slug: Clipboard-class
 ## 静态属性
 
 ### kTextPlain
+
 纯文本数据格式字符串。
 
 与 [getData] 一起使用。
@@ -35,6 +36,7 @@ Future<bool> hasStrings()
 返回一个 future，当且仅当剪贴板包含字符串数据时，其完成结果为 true。
 
 另请参阅：
+
 - [iOS 的 hasStrings 方法](https://developer.apple.com/documentation/uikit/uipasteboard/1829416-hasstrings?language=objc)。
 
 ### setData

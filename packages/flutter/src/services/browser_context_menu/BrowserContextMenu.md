@@ -14,6 +14,7 @@ slug: BrowserContextMenu-class
 ## 静态属性
 
 ### enabled
+
 no setter
 是否启用了显示浏览器的上下文菜单。
 
@@ -38,6 +39,7 @@ Future<void> disableContextMenu()
 这是一个异步操作。可以认为上下文菜单是在 Future 完成时被禁用的。在此之前，[enabled] 不会反映这一变化。
 
 另请参阅：
+
 - [enableContextMenu]，执行相反的操作。
 
 ### enableContextMenu
@@ -53,4 +55,5 @@ Future<void> enableContextMenu()
 这是一个异步操作。可以认为上下文菜单是在 Future 完成时被启用的。在此之前，[enabled] 不会反映这一变化。
 
 另请参阅：
+
 - [disableContextMenu]，执行相反的操作。

@@ -32,15 +32,18 @@ const BasicMessageChannel(
 ## 实例属性
 
 ### binaryMessenger
+
 无设置器
 为此通道发送字节数据的信使（messenger）。
 
 在根 Isolate 或 Web 上，默认使用 [ServicesBinding.defaultBinaryMessenger]。在其他上下文中，默认值是来自 [BackgroundIsolateBinaryMessenger.ensureInitialized] 的一个 [BackgroundIsolateBinaryMessenger]。
 
 ### codec
+
 此通道所使用的消息编解码器，不能为 null。
 
 ### name
+
 进行通信所依据的逻辑通道，不能为 null。
 
 ## 实例方法
@@ -66,4 +69,3 @@ void setMessageHandler(Future<T> Function(T? message)? handler)
 给定的回调将替换此通道当前已注册的回调（如果有的话）。若要移除处理器，请将 `handler` 参数传入 null。
 
 处理器的返回值会作为消息回复发送回平台插件，该返回值可能为 null。
-

@@ -25,7 +25,7 @@ slug: SystemMouseCursor-class
 ## 实例属性
 
 ### kind
+
 用于标识光标种类的字符串。
 
 [kind] 的具体含义取决于平台。
-

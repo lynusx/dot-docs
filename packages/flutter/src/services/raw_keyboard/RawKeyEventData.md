@@ -29,6 +29,7 @@ const RawKeyEventData()
 ## 实例属性
 
 ### isAltPressed
+
 无设置器
 如果此事件发生时按下了 ALT 修饰键，无论位于键盘的哪一侧，均返回 true。
 
@@ -37,6 +38,7 @@ const RawKeyEventData()
 如果需要知道具体按下的是哪个 alt 键，请使用 [isModifierPressed]。
 
 ### isControlPressed
+
 无设置器
 如果此事件发生时按下了 CTRL 修饰键，无论位于键盘的哪一侧，均返回 true。
 
@@ -45,6 +47,7 @@ const RawKeyEventData()
 如果需要知道具体按下的是哪个 control 键，请使用 [isModifierPressed]。
 
 ### isMetaPressed
+
 无设置器
 如果此事件发生时按下了 META 修饰键，无论位于键盘的哪一侧，均返回 true。
 
@@ -53,6 +56,7 @@ const RawKeyEventData()
 如果需要知道具体按下的是哪个 meta 键，请使用 [isModifierPressed]。
 
 ### isShiftPressed
+
 无设置器
 如果此事件发生时按下了 SHIFT 修饰键，无论位于键盘的哪一侧，均返回 true。
 
@@ -61,6 +65,7 @@ const RawKeyEventData()
 如果需要知道具体按下的是哪个 shift 键，请使用 [isModifierPressed]。
 
 ### keyLabel
+
 无设置器
 返回表示此按键标签的 Unicode 字符串。
 
@@ -75,6 +80,7 @@ const RawKeyEventData()
 {@endtemplate}
 
 ### logicalKey
+
 无设置器
 返回一个表示所按下逻辑键的对象。
 
@@ -86,12 +92,14 @@ const RawKeyEventData()
 - [RawKeyEvent.logicalKey]，在事件上可以获取到此值。
 
 ### modifiersPressed
+
 无设置器
 返回一个映射，记录此事件发生时所按下的修饰键及其所在的键盘一侧或两侧。
 
 此方法已废弃，即将被移除。若需要等效信息，请查看 [HardwareKeyboard.logicalKeysPressed]。
 
 ### physicalKey
+
 无设置器
 返回一个对象，表示此按键在 QWERTY 键盘上的物理位置。
 
@@ -142,4 +150,3 @@ bool shouldDispatchEvent()
 按照 Flutter 的事件模型，某些平台上的特定事件不应派发给监听器。例如在 macOS 上，为了与其他平台保持一致，Fn 键会被跳过；在 Win32 上，为 IME 派发的事件（`VK_PROCESSKEY`）也会被跳过。
 
 每次按下事件都会调用此方法。默认情况下，此方法始终返回 true。子类应重写此方法，以定义特定平台的过滤规则。如果此方法对某条事件消息返回 false，该事件将不会被派发给监听器，而是立即以 “handled: true” 响应。此外，随后使用相同物理键的松开事件也会被一并跳过。
-

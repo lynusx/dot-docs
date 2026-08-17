@@ -52,6 +52,7 @@ const KeyMessage(List<KeyEvent> events, RawKeyEvent? rawEvent)
 ## 实例属性
 
 ### events
+
 从原生按键消息转换而来的 [KeyEvent] 列表。
 
 一条原生按键消息在规整化的事件模型中会被转换为多个 [KeyEvent]。[events] 可能包含零个或任意数量的 [KeyEvent]。
@@ -62,6 +63,7 @@ const KeyMessage(List<KeyEvent> events, RawKeyEvent? rawEvent)
 - [HardwareKeyboard.addHandler]、[KeyboardListener]、[Focus.onKeyEvent]，[KeyEvent] 常用于这些地方。
 
 ### rawEvent
+
 以原始按键事件形式呈现的原生按键消息。
 
 一条原生按键消息以 JSON 形式发送给框架，并以平台特定的形式表示为 [RawKeyEventData]，以平台中立的形式表示为 [RawKeyEvent]。它们的事件流不像 [KeyEvent] 那样规整，但会尽量保留原生信息和结构。

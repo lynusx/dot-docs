@@ -14,6 +14,7 @@ Flutter 应用默认使用 [SystemUiMode.edgeToEdge]，除非按照 https://docs
 ## 枚举值
 
 ### leanBack
+
 全屏显示，点击屏幕上的任意位置即可显示状态栏和导航栏。
 
 从 Android SDK 4.1（API 16）开始可用。此设置不会影响更早版本的 Android。但是，如果你的应用目标 SDK 为 Android SDK 15（API 35），则必须按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，才能使用此模式。
@@ -29,6 +30,7 @@ Flutter 应用默认使用 [SystemUiMode.edgeToEdge]，除非按照 https://docs
 - [SystemUiChangeCallback]，用于监听并响应系统覆盖层的变化。
 
 ### immersive
+
 全屏显示，在屏幕边缘通过滑动手势即可显示状态栏和导航栏。
 
 从 Android SDK 4.4（API 19）开始可用。此设置不会影响更早版本的 Android。但是，如果你的应用目标 SDK 为 Android SDK 15（API 35），则必须按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，才能使用此模式。
@@ -44,6 +46,7 @@ Flutter 应用默认使用 [SystemUiMode.edgeToEdge]，除非按照 https://docs
 - [SystemUiChangeCallback]，用于监听并响应系统覆盖层的变化。
 
 ### immersiveSticky
+
 全屏显示，在屏幕边缘通过滑动手势即可显示状态栏和导航栏。
 
 从 Android SDK 4.4（API 19）开始可用。此设置不会影响更早版本的 Android。但是，如果你的应用目标 SDK 为 Android SDK 15（API 35），则必须按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，才能使用此模式。
@@ -59,6 +62,7 @@ Flutter 应用默认使用 [SystemUiMode.edgeToEdge]，除非按照 https://docs
 - [SystemUiChangeCallback]，用于监听并响应系统覆盖层的变化。
 
 ### edgeToEdge
+
 全屏显示，状态栏和导航元素渲染在应用之上。
 
 从 Android SDK 10（API 29）开始可用。此设置不会影响更早版本的 Android。
@@ -74,6 +78,7 @@ Flutter 应用默认使用 [SystemUiMode.edgeToEdge]，除非按照 https://docs
 - [SystemUiOverlayStyle]，可用于配置带或不带对比度暗幕的透明状态栏和导航栏。
 
 ### manual
+
 声明手动配置的 [SystemUiOverlay]。
 
 将此模式与 [SystemChrome.setEnabledSystemUIMode] 一起使用时，必须由开发者设置期望的覆盖层。
@@ -87,4 +92,3 @@ Flutter 应用默认使用 [SystemUiMode.edgeToEdge]，除非按照 https://docs
 如果你的应用目标 SDK 为 Android SDK 15（API 35），则必须按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，才能使用此模式。
 
 如果你的应用目标 SDK 为 Android SDK 16（API 36）或更高版本，Android 系统将忽略此取值。
-

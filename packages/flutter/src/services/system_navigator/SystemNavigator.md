@@ -95,4 +95,3 @@ Future<void> setFrameworkHandlesBack(bool frameworkHandlesBack)
 另请参阅：
 
 - 原生 Android 应用中预测性返回手势的[迁移指南](https://developer.android.com/guide/navigation/predictive-back-gesture)。
-

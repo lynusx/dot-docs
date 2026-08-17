@@ -20,11 +20,13 @@ slug: UndoManager-class
 ## 静态属性
 
 ### client
+
 接收来自系统 [UndoManager] 的撤销和重做事件。
 
 设置 [client] 后，当系统触发撤销或重做时（例如通过点按键盘上的撤销/重做按钮，或使用三指滑动手势），会调用 [UndoManagerClient.handlePlatformUndo]。
 
 ### client
+
 无设置器（setter）
 返回当前的 [UndoManagerClient]。
 
@@ -47,4 +49,3 @@ void setUndoState({bool canUndo = false, bool canRedo = false})
 ```
 
 设置系统 UndoManager 的当前状态。[canUndo] 和 [canRedo] 分别控制系统 UndoManager 的“撤销”和“重做”按钮。
-

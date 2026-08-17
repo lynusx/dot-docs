@@ -14,16 +14,19 @@ slug: DeviceOrientation-enum
 ## 枚举值
 
 ### portraitUp
+
 如果设备以竖屏方式显示开机图标，那么开机图标显示的方向就是 [portraitUp]。否则，设备以横屏方式显示开机图标，此方向是将设备从开机方向顺时针旋转 90 度得到的。
 
 ### landscapeLeft
+
 从 [portraitUp] 逆时针旋转 90 度得到的方向。
 
 如果设备以横屏方式显示开机图标，那么开机图标显示的方向就是 [landscapeLeft]。
 
 ### portraitDown
+
 与 [portraitUp] 相差 180 度的方向。
 
 ### landscapeRight
-从 [portraitUp] 顺时针旋转 90 度得到的方向。
 
+从 [portraitUp] 顺时针旋转 90 度得到的方向。

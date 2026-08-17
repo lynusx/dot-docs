@@ -10,12 +10,14 @@ slug: AutofillClient-class
 ## 实例属性
 
 ### autofillId
+
 no setter
 此 [AutofillClient] 的唯一标识符。
 
 该标识符不得更改。
 
 ### textInputConfiguration
+
 no setter
 描述此 [AutofillClient] 的 [TextInputConfiguration]。
 

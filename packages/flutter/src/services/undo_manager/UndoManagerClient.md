@@ -8,10 +8,12 @@ slug: UndoManagerClient-mixin
 ## 实例属性
 
 ### canRedo
+
 无设置器（setter）
 如果栈中存在未来值，则为 true。
 
 ### canUndo
+
 无设置器（setter）
 如果栈中存在过去值，则为 true。
 
@@ -42,4 +44,3 @@ void undo()
 ```
 
 将栈中的值还原为上一个值。
-

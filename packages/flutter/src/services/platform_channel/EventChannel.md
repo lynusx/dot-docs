@@ -32,15 +32,18 @@ const EventChannel(
 ## 实例属性
 
 ### binaryMessenger
+
 无设置器
 为此通道发送字节数据的信使（messenger）。
 
 在根 Isolate 或 Web 上，默认使用 [ServicesBinding.defaultBinaryMessenger]。在其他上下文中，默认值是来自 [BackgroundIsolateBinaryMessenger.ensureInitialized] 的一个 [BackgroundIsolateBinaryMessenger]。
 
 ### codec
+
 此通道所使用的消息编解码器，不能为 null。
 
 ### name
+
 进行通信所依据的逻辑通道，不能为 null。
 
 ## 实例方法
@@ -59,4 +62,3 @@ Stream<dynamic> receiveBroadcastStream([dynamic arguments])
 - 对于从平台插件接收到的每个错误事件，发出一个包含 [PlatformException] 的错误事件。
 
 在流激活或停用期间发生的错误，会通过 [FlutterError] 机制报告。只有当流的监听者数量从 0 变为 1 时，才会发生流激活；只有当流的监听者数量从 1 变为 0 时，才会发生流停用。
-

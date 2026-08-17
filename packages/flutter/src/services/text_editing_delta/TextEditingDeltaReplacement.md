@@ -30,12 +30,14 @@ const TextEditingDeltaReplacement({
 ## 实例属性
 
 ### replacedRange
+
 [oldText] 中被替换的范围。
 
 ### replacementText
+
 用于替换 [oldText] 中 [replacedRange] 部分的新文本。
 
 ### textReplaced
+
 no setter
 [oldText] 中被替换掉的原始文本。
-

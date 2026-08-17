@@ -16,4 +16,3 @@ const LineBoundary(TextLayoutMetrics _textLayout)
 ```
 
 用文本和布局信息创建一个 [LineBoundary]。
-

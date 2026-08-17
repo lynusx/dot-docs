@@ -6,6 +6,7 @@ slug: KeyboardInsertedContent-class
 一个表示通过系统输入法插入的富内容（如 PNG 图片）的类。
 
 此类中表示了以下数据：
+
 - MIME 类型
 - 字节数据
 - URI
@@ -37,15 +38,19 @@ KeyboardInsertedContent.fromJson(Map<String, dynamic> metadata)
 ## 实例属性
 
 ### data
+
 所插入内容的字节数据。
 
 ### hasData
+
 no setter
 一个便捷的获取器，用于检查所插入内容是否有可用的字节数据。
 
 ### mimeType
+
 所插入内容的 mime 类型。
 
 ### uri
+
 所插入内容的 URI（位置），通常是一个 "content://" URI。
 </content>

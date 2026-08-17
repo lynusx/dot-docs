@@ -15,12 +15,13 @@ slug: SmartQuotesType-enum
 ## 枚举值
 
 ### disabled
+
 禁用智能引号。
 
 对应 [UITextSmartQuotesType 的 "no" 值](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/no)。
 
 ### enabled
+
 启用智能引号。
 
 对应 [UITextSmartQuotesType 的 "yes" 值](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/yes)。
-

@@ -22,4 +22,3 @@ const OptionalMethodChannel(
 ```
 
 创建一个会忽略缺失平台插件的 [MethodChannel]。
-

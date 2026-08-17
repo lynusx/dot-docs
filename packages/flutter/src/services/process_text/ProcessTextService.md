@@ -34,4 +34,3 @@ Future<List<ProcessTextAction>> queryTextActions()
 返回一个 [Future]，解析为一个包含所有可用文本处理操作的 [ProcessTextAction] [List]。
 
 如果没有可用的操作，将返回一个空列表。
-

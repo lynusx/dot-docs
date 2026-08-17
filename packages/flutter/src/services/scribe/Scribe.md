@@ -37,6 +37,7 @@ if (!await Scribe.isFeatureAvailable()) {
 // Scribe is supported, so start it.
 Scribe.startStylusHandwriting();
 ```
+
 {@end-tool}
 
 另请参阅：
@@ -79,6 +80,7 @@ try {
 // Scribe is supported, so start it.
 Scribe.startStylusHandwriting();
 ```
+
 {@end-tool}
 
 另请参阅：
@@ -103,4 +105,3 @@ Future<void> startStylusHandwriting()
 
 - <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#startStylusHandwriting(android.view.View)>，此方法试图对应的 Android 底层 API。
 - [EditableText.stylusHandwritingEnabled]，控制 Flutter 内置文本框是否支持手写输入。
-

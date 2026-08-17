@@ -52,4 +52,3 @@ int? getTrailingTextBoundaryAt(int position)
 如果返回值不为 null，它通常大于 `position`。
 
 返回值的范围由闭区间 `[0, string.length]` 给出。
-

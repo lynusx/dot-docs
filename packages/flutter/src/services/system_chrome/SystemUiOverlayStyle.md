@@ -29,34 +29,41 @@ const SystemUiOverlayStyle({
 ## 静态属性
 
 ### dark
+
 系统覆盖层应以深色绘制。适用于背景为浅色的应用。
 
 ### light
+
 系统覆盖层应以浅色绘制。适用于背景为深色的应用。
 
 ## 实例属性
 
 ### statusBarBrightness
+
 顶部状态栏的亮度。
 
 仅在 iOS 上生效。
 
 ### statusBarColor
+
 顶部状态栏的颜色。
 
 仅在 Android M 及以上版本生效。
 
 ### statusBarIconBrightness
+
 顶部状态栏图标的亮度。
 
 仅在 Android M 及以上版本生效。
 
 ### systemNavigationBarColor
+
 系统底部导航栏的颜色。
 
 仅在 Android O 及以上版本生效。
 
 ### systemNavigationBarContrastEnforced
+
 设置透明导航栏时覆盖对比度强制策略。
 
 在 SDK 29+（即 Android 10 及以上版本）设置透明导航栏时，可能会在按钮导航栏后方应用一层半透明的背景暗幕（body scrim），以确保按钮与应用背景之间有足够的对比度。
@@ -70,16 +77,19 @@ SDK 28 及以下版本（即 Android P 及更低版本）不会应用此背景�
 - [SystemUiOverlayStyle.systemNavigationBarColor]，设为透明时会被覆盖，以强制执行此对比度策略。
 
 ### systemNavigationBarDividerColor
+
 系统底部导航栏与应用内容之间分隔线的颜色。
 
 仅在 Android P 及以上版本生效。
 
 ### systemNavigationBarIconBrightness
+
 系统导航栏图标的亮度。
 
 仅在 Android O 及以上版本生效。设为 [Brightness.light] 时，系统导航栏图标为浅色。设为 [Brightness.dark] 时，系统导航栏图标为深色。
 
 ### systemStatusBarContrastEnforced
+
 设置透明状态栏时覆盖对比度强制策略。
 
 在 SDK 29+（即 Android 10 及以上版本）设置透明状态栏时，可能会应用一层半透明的背景暗幕，以确保图标与应用背景之间有足够的对比度。
@@ -110,4 +120,3 @@ SystemUiOverlayStyle copyWith({
 ```
 
 创建此主题的一份副本，其中给定字段被替换为新值。
-

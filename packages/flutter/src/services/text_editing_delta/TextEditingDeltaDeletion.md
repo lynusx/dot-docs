@@ -25,9 +25,10 @@ const TextEditingDeltaDeletion({
 ## 实例属性
 
 ### deletedRange
+
 [oldText] 中被删除的范围。
 
 ### textDeleted
+
 no setter
 [oldText] 中被删除的文本。
-

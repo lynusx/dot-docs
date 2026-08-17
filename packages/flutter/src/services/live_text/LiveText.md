@@ -8,6 +8,7 @@ slug: LiveText-class
 例如，iOS 的 Live Text 输入功能会将键盘转变为摄像头视图，以便将通过 OCR 获取的文本直接插入当前活动的输入框。
 
 另请参阅：
+
 - <https://developer.apple.com/documentation/uikit/uiresponder/3778577-capturetextfromcamera>
 - <https://support.apple.com/guide/iphone/use-live-text-iphcf0b71b0e/ios>
 

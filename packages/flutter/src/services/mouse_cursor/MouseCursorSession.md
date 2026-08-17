@@ -26,9 +26,11 @@ MouseCursorSession(MouseCursor cursor, int device)
 ## 实例属性
 
 ### cursor
+
 创建此会话的光标。
 
 ### device
+
 该指针设备的设备 ID。
 
 ## 实例方法
@@ -56,4 +58,3 @@ void dispose()
 调用此方法之后，此会话实例将不再被使用。
 
 在子类中实现此方法时，应释放资源，并防止 [activate] 在释放（dispose）之后产生副作用。
-

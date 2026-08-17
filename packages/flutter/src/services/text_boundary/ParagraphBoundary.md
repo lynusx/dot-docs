@@ -36,4 +36,3 @@ int? getTrailingTextBoundaryAt(int position)
 
 override
 返回一个 [int]，表示包含给定 `position` 的段落的结束位置。返回的 [int] 是该段落末尾行终止符所在的代码单元的位置。
-

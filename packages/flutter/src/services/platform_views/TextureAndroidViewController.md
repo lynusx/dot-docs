@@ -8,4 +8,3 @@ slug: TextureAndroidViewController-class
 调用 [create] 并传入初始尺寸即可创建该平台视图。
 
 该控制器通常通过 [PlatformViewsService.initAndroidView] 创建。
-

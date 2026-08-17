@@ -22,12 +22,14 @@ KeyHelper(String toolkit)
 ## 实例属性
 
 ### debugToolkit
+
 无设置器
 返回该工具包的名称。
 
 用于在调试模式下生成可读字符串。
 
 ### platformPlane
+
 无设置器
 此平台的平台位平面掩码值。
 
@@ -70,4 +72,3 @@ LogicalKeyboardKey? numpadKey(int keyCode)
 ```
 
 根据特定的按键代码映射得到的数字键盘按键。
-

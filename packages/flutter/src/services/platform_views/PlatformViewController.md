@@ -10,6 +10,7 @@ slug: PlatformViewController-class
 ## 实例属性
 
 ### awaitingCreation
+
 无设置器
 如果尚未在该平台视图上成功调用 [create]，则为 true。
 
@@ -18,6 +19,7 @@ slug: PlatformViewController-class
 返回值为 `false` 并不一定表示 [create] 返回的 [Future] 已经完成，而只表示创建过程已经开始。
 
 ### viewId
+
 无设置器
 与此控制器关联的 viewId。
 
@@ -66,4 +68,3 @@ Future<void> dispose()
 释放该平台视图。
 
 调用 dispose 之后，[PlatformViewController] 将不可再使用。
-

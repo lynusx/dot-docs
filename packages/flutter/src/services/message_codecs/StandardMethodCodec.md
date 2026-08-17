@@ -24,5 +24,5 @@ const StandardMethodCodec([
 ## 实例属性
 
 ### messageCodec
-此方法编解码器用于编码值的消息编解码器。
 
+此方法编解码器用于编码值的消息编解码器。

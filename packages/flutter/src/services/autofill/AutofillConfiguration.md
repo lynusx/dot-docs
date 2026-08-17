@@ -25,11 +25,13 @@ const AutofillConfiguration({
 ## 静态属性
 
 ### disabled
+
 一个 [AutofillConfiguration]，表示该 [AutofillClient] 不希望被自动填充。
 
 ## 实例属性
 
 ### autofillHints
+
 一组字符串，帮助自动填充服务识别该 [AutofillClient] 的类型。
 
 {@template flutter.services.AutofillConfiguration.autofillHints}
@@ -53,25 +55,29 @@ const AutofillConfiguration({
 
 - [UITextContentType](https://developer.apple.com/documentation/uikit/uitextcontenttype)，其 iOS 对应项。
 
-- Android 的 [autofillHints](https://developer.android.com/reference/android/view/View#setAutofillHints(java.lang.String...))，其 Android 对应项。
+- Android 的 [autofillHints](<https://developer.android.com/reference/android/view/View#setAutofillHints(java.lang.String...)>)，其 Android 对应项。
 
 - [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) 属性，其 Web 对应项。
-{@endtemplate}
+  {@endtemplate}
 
 ### currentEditingValue
+
 该 [AutofillClient] 当前的 [TextEditingValue]。
 
 ### enabled
+
 该 [AutofillClient] 是否应启用自动填充。
 
 若要获取一个已禁用的 [AutofillConfiguration]，请使用 [disabled]。
 
 ### hintText
+
 放置在视图上的可选提示文本，通常用于提示该字段接受哪种类型的输入，例如“在此输入你的密码”。
 
 如果开发者没有指定任何 [autofillHints]，[hintText] 可以为平台自动填充服务提供有用的指示。
 
 ### uniqueIdentifier
+
 唯一标识当前 [AutofillClient] 的字符串。
 
 该标识符需要在 [AutofillScope] 内保持唯一，[AutofillClient] 才能收到正确的自动填充值。

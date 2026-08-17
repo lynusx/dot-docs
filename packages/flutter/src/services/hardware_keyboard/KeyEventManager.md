@@ -40,6 +40,7 @@ KeyEventManager(HardwareKeyboard _hardwareKeyboard, RawKeyboard _rawKeyboard)
 ## 实例属性
 
 ### keyMessageHandler
+
 处理所有发送给 Flutter 的按键事件的全局入口。
 
 此处理程序已被弃用，将来会被移除。请改用 [HardwareKeyboard.addHandler]/[HardwareKeyboard.removeHandler]。

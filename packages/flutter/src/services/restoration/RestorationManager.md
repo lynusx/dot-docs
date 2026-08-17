@@ -58,6 +58,7 @@ RestorationManager()
 ## 实例属性
 
 ### isReplacing
+
 无设置器
 在 [rootBucket] 被替换为新的非空 bucket 之后的那一帧，返回 true。
 
@@ -66,6 +67,7 @@ RestorationManager()
 当此标志从 false 变为 true 时，[RestorationManager] 会通知其监听器（通过 [addListener] 添加）。
 
 ### rootBucket
+
 无设置器
 包含恢复数据的 [RestorationBucket] 层级结构的根节点。
 
@@ -161,4 +163,3 @@ void unscheduleSerializationFor(RestorationBucket bucket)
 即使该 bucket 之前并未被调度为待序列化，调用此方法也是安全的。
 
 暴露此方法是为了便于对 [RestorationBucket] 进行独立测试。
-

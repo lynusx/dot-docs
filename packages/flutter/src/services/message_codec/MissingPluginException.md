@@ -23,4 +23,5 @@ MissingPluginException([String? message])
 ## 实例属性
 
 ### message
+
 一条人类可读的错误消息，可能为 null。

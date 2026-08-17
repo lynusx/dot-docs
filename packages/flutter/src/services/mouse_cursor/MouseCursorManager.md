@@ -22,6 +22,7 @@ MouseCursorManager(MouseCursor fallbackMouseCursor)
 ## 实例属性
 
 ### fallbackMouseCursor
+
 当所有候选光标都选择推迟（defer）时所使用的鼠标光标。
 
 另请参阅：
@@ -55,4 +56,3 @@ void handleDeviceCursorUpdate(
 处理导致指针设备获得新鼠标光标候选列表的变化。
 
 这种变化可能由指针事件引起，此时 `triggeringEvent` 不应为 null；也可能由其他变化引起，例如当组件在静止的鼠标下方移动时（这种情况在当前帧完成后才会被检测到）。无论哪种情况，`cursorCandidates` 都应是鼠标所在位置的光标列表，按命中测试顺序排列。
-

@@ -25,10 +25,12 @@ void debugResetId({int to = 1})
 ## 实例属性
 
 ### attached
+
 无设置器（setter）
 此连接当前是否正在与文本输入控件交互。
 
 ### scribbleInProgress
+
 无设置器（setter）
 当前是否有正在进行的 Scribble 交互。
 
@@ -166,4 +168,3 @@ void updateStyle(TextInputStyle style)
 发送文本样式信息。
 
 Flutter Web 引擎使用此信息来更改隐藏原生输入框内容的样式，从而使内容尺寸与可编辑组件的内容尺寸相匹配。
-

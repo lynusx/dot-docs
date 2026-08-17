@@ -10,11 +10,13 @@ slug: GLFWKeyHelper-class
 ## 静态属性
 
 ### modifierAlt
+
 此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断是否有一个 ALT 修饰键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 
 ### modifierCapsLock
+
 此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断 CAPS LOCK 修饰键是否处于开启状态。
 
 {@template flutter.services.GLFWKeyHelper.modifierCapsLock}
@@ -22,22 +24,25 @@ slug: GLFWKeyHelper-class
 {@endtemplate}
 
 ### modifierControl
+
 此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断是否有一个 CTRL 修饰键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 
 ### modifierMeta
+
 此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断是否有一个 Meta（SUPER）修饰键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 
 ### modifierNumericPad
+
 此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断数字小键盘上是否有任意键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 
 ### modifierShift
+
 此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断是否有一个 SHIFT 修饰键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
-

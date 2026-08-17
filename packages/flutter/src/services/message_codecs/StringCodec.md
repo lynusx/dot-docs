@@ -16,4 +16,3 @@ const StringCodec()
 ```
 
 创建一个使用 UTF-8 编码的 String 消息的 [MessageCodec]。
-

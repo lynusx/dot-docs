@@ -24,11 +24,13 @@ const SelectionRect({
 ## 实例属性
 
 ### bounds
+
 表示此选区矩形在当前获得焦点的 [RenderEditable] 坐标空间内边界的矩形。
 
 ### direction
+
 此选区矩形内文本的流动方向。
 
 ### position
-此选区矩形在文本字符串中的位置。
 
+此选区矩形在文本字符串中的位置。

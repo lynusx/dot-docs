@@ -10,18 +10,21 @@ slug: ServicesBinding-mixin
 ## 静态属性
 
 ### instance
+
 no setter
 当前的 [ServicesBinding]（如果已经创建）。
 
 用于访问此混入所暴露的功能。使用此 getter 之前必须先初始化绑定，这通常通过调用 [runApp] 或 [WidgetsFlutterBinding.ensureInitialized] 完成。
 
 ### rootIsolateToken
+
 no setter
 一个代表根 Isolate 的令牌，用于与后台 Isolate 协同工作。
 
 此属性主要用于配合 [BackgroundIsolateBinaryMessenger.ensureInitialized] 使用，后者将 [RootIsolateToken] 作为参数。从后台 Isolate 执行时会返回 `null`。
 
 ### systemContextMenuClient
+
 注册一个 [SystemContextMenuClient]，用于接收引擎发出的系统上下文菜单调用。
 
 要取消注册，将其设为 null 即可。
@@ -29,9 +32,11 @@ no setter
 ## 实例属性
 
 ### accessibilityFocus
+
 一个可监听对象，在系统上的无障碍焦点发生变化时发出通知。
 
 ### channelBuffers
+
 no setter
 用于发送消息的底层缓冲与分发机制，这些消息由引擎侧的插件发送给框架侧对应的插件代码。
 
@@ -45,6 +50,7 @@ no setter
 - [platformDispatcher]，即 [PlatformDispatcher] 单例。
 
 ### defaultBinaryMessenger
+
 no setter
 [BinaryMessenger] 的默认实例。
 
@@ -53,16 +59,19 @@ no setter
 默认实现返回的 [BinaryMessenger] 会按照消息发送的顺序传递消息。
 
 ### keyEventManager
+
 no setter
 [KeyEventManager] 的全局单例，在内部用于分发按键消息。
 
 此属性已弃用，即将被移除。请改用 [HardwareKeyboard.addHandler]。
 
 ### keyboard
+
 no setter
 [HardwareKeyboard] 的全局单例，可用于查询键盘状态。
 
 ### restorationManager
+
 no setter
 [RestorationManager] 负责在引擎和框架之间同步恢复数据。
 

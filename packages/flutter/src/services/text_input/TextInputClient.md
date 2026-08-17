@@ -16,6 +16,7 @@ slug: TextInputClient-mixin
 ## 实例属性
 
 ### currentAutofillScope
+
 无设置器（setter）
 此 [TextInputClient] 所属的 [AutofillScope]（如果有的话）。
 
@@ -26,6 +27,7 @@ slug: TextInputClient-mixin
 - [AutofillGroup]，一个为其可自动填充的后代 [TextInputClient] 创建 [AutofillScope] 的组件。
 
 ### currentTextEditingValue
+
 无设置器（setter）
 此客户端持有的 [TextEditingValue] 的当前状态。
 
@@ -108,7 +110,8 @@ void performPrivateCommand(String action, Map<String, dynamic> data)
 这可用于提供仅为特定输入法及其客户端所知晓的特定领域功能。
 
 另请参阅：
-- [performPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputConnection#performPrivateCommand\(java.lang.String,%20android.os.Bundle\))，performPrivateCommand 的 Android 文档，用于从输入法发送命令。
+
+- [performPrivateCommand](<https://developer.android.com/reference/android/view/inputmethod/InputConnection#performPrivateCommand(java.lang.String,%20android.os.Bundle)>)，performPrivateCommand 的 Android 文档，用于从输入法发送命令。
 - [sendAppPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#sendAppPrivateCommand)，sendAppPrivateCommand 的 Android 文档，用于向输入法发送命令。
 
 ### performSelector
@@ -166,4 +169,3 @@ void updateFloatingCursor(RawFloatingCursorPoint point)
 另请参阅：
 
 - [FloatingCursorDragState]，其中详细解释了浮动光标功能。
-

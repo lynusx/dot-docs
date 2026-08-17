@@ -20,4 +20,5 @@ const ClipboardData({required String? text})
 ## 实例属性
 
 ### text
+
 此剪贴板数据的纯文本形式。

@@ -20,20 +20,23 @@ Flutter 使用两种机制来实现这一点：1. **同步阻塞（命中测试�
 ## 枚举值
 
 ### eager
+
 一旦 Flutter 判定应当阻塞平台视图上的所有 UIGestureRecognizer，就会立即阻塞它们。
 
 此策略采用双重阻塞方案：通过 hitTest 结果实现同步阻塞，并通过框架的手势竞技场实现异步阻塞。使用此策略时，只能保证所有 UIGestureRecognizer 的 `touchesBegan` 方法一定会被调用。
 
 ### waitUntilTouchesEnded
+
 Flutter 只在 touchesEnded 被调用之后，才阻塞平台视图上的所有 UIGestureRecognizer。
 
 这会导致平台视图的 UIGestureRecognizer 能看到完整的触摸序列，但永远无法识别出手势（也永远不会触发相应动作）。使用此策略可能导致平台视图错误地接收到本应被阻塞的触摸事件。
 
 ### doNotBlockGesture
+
 如果 iOS 引擎判定该命中测试不应由 Flutter 框架处理，则会阻塞平台视图上的所有 UIGestureRecognizer。
 
 与 [eager] 不同，此策略不依赖 Flutter 的手势竞技场。这是为解决平台视图手势识别器卡在过期状态的若干缺陷而采取的变通方案，详见：https://github.com/flutter/flutter/issues/175099。使用此策略可能导致平台视图错误地识别出本应被阻塞的手势。
 
 ### fallbackToPluginDefault
-回退使用 FlutterPlugin.h 中 `registerViewFactory` 引擎 API 所设置的策略。
 
+回退使用 FlutterPlugin.h 中 `registerViewFactory` 引擎 API 所设置的策略。

@@ -18,8 +18,9 @@ const ProcessTextAction(String id, String label)
 ## 实例属性
 
 ### id
+
 该操作的唯一标识符。
 
 ### label
-该操作的本地化标签。
 
+该操作的本地化标签。

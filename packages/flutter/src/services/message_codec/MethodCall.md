@@ -18,6 +18,7 @@ const MethodCall(String method, [dynamic arguments])
 ## 实例属性
 
 ### arguments
+
 该方法的参数。
 
 必须是所使用的 [MethodCodec] 的有效值。
@@ -25,4 +26,5 @@ const MethodCall(String method, [dynamic arguments])
 此属性为 `dynamic` 类型，这意味着访问该属性时会跳过类型检查。为了将运行时类型错误的风险降到最低，访问该值时应将其转换为 `Object?`。
 
 ### method
+
 要调用的方法名称。

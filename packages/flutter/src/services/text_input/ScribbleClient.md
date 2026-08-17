@@ -13,10 +13,12 @@ iOS 手写笔（stylus）手写文本输入的接口。
 ## 实例属性
 
 ### bounds
+
 无设置器（setter）
 [ScribbleClient] 的当前边界。
 
 ### elementIdentifier
+
 无设置器（setter）
 此元素的唯一标识符。
 
@@ -39,4 +41,3 @@ void onScribbleFocus(Offset offset)
 当 [ScribbleClient] 应获得焦点时，由引擎调用。
 
 例如，此方法会在 UIIndirectScribbleInteraction 期间被调用。
-

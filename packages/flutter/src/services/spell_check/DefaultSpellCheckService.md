@@ -42,8 +42,9 @@ List<SuggestionSpan> mergeResults(
 ## 实例属性
 
 ### lastSavedResults
+
 从 shell 端收到的最后一批结果。
 
 ### spellCheckChannel
-用于与 shell 端通信、完成拼写检查请求的通道。
 
+用于与 shell 端通信、完成拼写检查请求的通道。

@@ -34,11 +34,13 @@ TextEditingValue.fromJSON(Map<String, dynamic> encoded)
 ## 静态属性
 
 ### empty
+
 对应空字符串、无选区且无编辑中范围的值。
 
 ## 实例属性
 
 ### composing
+
 仍处于编辑中（composing）状态的文本范围。
 
 编辑中区域由输入法（IME）创建，用于表示某一范围内的文本尚处于临时状态。例如，Android Gboard 应用的英文键盘会将插入符下的当前单词放入一个编辑中区域，以表示该单词可能会被自动更正或预测修改。
@@ -52,6 +54,7 @@ TextEditingValue.fromJSON(Map<String, dynamic> encoded)
 如果此属性表示的范围是 [TextRange.empty]，则表示文本当前未处于编辑中状态。
 
 ### isComposingRangeValid
+
 无设置器（setter）
 [composing] 范围在 [text] 内是否为有效范围。
 
@@ -60,6 +63,7 @@ TextEditingValue.fromJSON(Map<String, dynamic> encoded)
 如果此属性为 false，而 [composing] 范围的 `isValid` 为 true，通常表示由于编程错误，当前的 [composing] 范围无效。
 
 ### selection
+
 当前选中的文本范围。
 
 当 [selection] 是一个 `baseOffset` 和 `extentOffset` 相同且均为非负数的 [TextSelection] 时，[selection] 属性表示插入符的位置。
@@ -67,6 +71,7 @@ TextEditingValue.fromJSON(Map<String, dynamic> encoded)
 如果当前 [selection] 的 `baseOffset` 或 `extentOffset` 为负数，则表示文本当前没有选区或插入符位置，大多数依赖当前选区的文本编辑操作（例如在插入符位置插入一个字符）将不执行任何操作。
 
 ### text
+
 当前正在编辑的文本。
 
 ## 实例方法
@@ -109,4 +114,3 @@ Map<String, dynamic> toJSON()
 ```
 
 返回此对象表示为 JSON 对象的形式。
-

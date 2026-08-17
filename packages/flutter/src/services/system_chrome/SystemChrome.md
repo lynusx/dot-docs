@@ -8,6 +8,7 @@ slug: SystemChrome-class
 ## 静态属性
 
 ### latestStyle
+
 无设置器
 上一次通过 [SystemChrome.setSystemUIOverlayStyle] 设置的样式。
 
@@ -223,6 +224,7 @@ void setSystemUIOverlayStyle(SystemUiOverlayStyle style)
 
 {@tool snippet}
 以下示例使用 SystemChrome，根据系统亮度设置状态栏图标的亮度。
+
 ```dart
   final Brightness brightness = MediaQuery.platformBrightnessOf(context);
   SystemChrome.setSystemUIOverlayStyle(
@@ -231,10 +233,10 @@ void setSystemUIOverlayStyle(SystemUiOverlayStyle style)
       ),
     );
 ```
+
 {@end-tool}
 
 另请参阅：
 
 - [AppBar.systemOverlayStyle]，一个便捷属性，用于以声明式方式设置系统覆盖层的样式。
 - [AnnotatedRegion]，用于将 `SystemUiOverlayStyle` 放入图层树的组件。
-

@@ -16,4 +16,3 @@ const CharacterBoundary(String _text)
 ```
 
 用给定文本创建一个 [CharacterBoundary]。
-

@@ -142,4 +142,3 @@ Future<UiKitViewController> initUiKitView({
 `onFocus` 参数是一个回调，当 UIKit 视图请求获取输入焦点时会被调用。如果 `creationParams` 非空，那么 `creationParamsCodec` 也必须非空。
 
 参见：https://docs.flutter.dev/platform-integration/ios/platform-views
-

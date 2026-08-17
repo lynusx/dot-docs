@@ -10,54 +10,67 @@ slug: AndroidViewController-class
 ## 静态属性
 
 ### kActionCancel
+
 当一个 motion event 被取消时的操作代码。
 
 对应 Android 的 [MotionEvent.ACTION_CANCEL](https://developer.android.com/reference/android/view/MotionEvent#ACTION_CANCEL)
 
 ### kActionDown
+
 当主指针触碰屏幕时的操作代码。
 
 对应 Android 的 [MotionEvent.ACTION_DOWN](https://developer.android.com/reference/android/view/MotionEvent#ACTION_DOWN)
 
 ### kActionMove
+
 当事件只包含指针移动信息时的操作代码。
 
 对应 Android 的 [MotionEvent.ACTION_MOVE](https://developer.android.com/reference/android/view/MotionEvent#ACTION_MOVE)
 
 ### kActionPointerDown
+
 当次指针触碰屏幕时的操作代码。
 
 对应 Android 的 [MotionEvent.ACTION_POINTER_DOWN](https://developer.android.com/reference/android/view/MotionEvent#ACTION_POINTER_DOWN)
 
 ### kActionPointerUp
+
 当次指针停止触碰屏幕时的操作代码。
 
 对应 Android 的 [MotionEvent.ACTION_POINTER_UP](https://developer.android.com/reference/android/view/MotionEvent#ACTION_POINTER_UP)
 
 ### kActionUp
+
 当主指针停止触碰屏幕时的操作代码。
 
 对应 Android 的 [MotionEvent.ACTION_UP](https://developer.android.com/reference/android/view/MotionEvent#ACTION_UP)
 
 ### kAndroidLayoutDirectionLtr
+
 对应 Android 的 [View.LAYOUT_DIRECTION_LTR](https://developer.android.com/reference/android/view/View.html#LAYOUT_DIRECTION_LTR) 值。
 
 ### kAndroidLayoutDirectionRtl
+
 对应 Android 的 [View.LAYOUT_DIRECTION_RTL](https://developer.android.com/reference/android/view/View.html#LAYOUT_DIRECTION_RTL) 值。
 
 ### kInputDeviceSourceMouse
+
 对应 Android 的 [InputDevice.SOURCE_MOUSE](https://developer.android.com/reference/android/view/InputDevice#SOURCE_MOUSE)
 
 ### kInputDeviceSourceStylus
+
 对应 Android 的 [InputDevice.SOURCE_STYLUS](https://developer.android.com/reference/android/view/InputDevice#SOURCE_STYLUS)
 
 ### kInputDeviceSourceTouchPad
+
 对应 Android 的 [InputDevice.SOURCE_TOUCHPAD](https://developer.android.com/reference/android/view/InputDevice#SOURCE_TOUCHPAD)
 
 ### kInputDeviceSourceTouchScreen
+
 对应 Android 的 [InputDevice.SOURCE_TOUCHSCREEN](https://developer.android.com/reference/android/view/InputDevice#SOURCE_TOUCHSCREEN)
 
 ### kInputDeviceSourceUnknown
+
 对应 Android 的 [InputDevice.SOURCE_UNKNOWN](https://developer.android.com/reference/android/view/InputDevice#SOURCE_UNKNOWN)
 
 ## 静态方法
@@ -73,32 +86,38 @@ int pointerAction(int pointerId, int action)
 ## 实例属性
 
 ### createdCallbacks
+
 无设置器
 在平台视图创建完成后被调用的已创建回调。
 
 ### isCreated
+
 无设置器
 该平台视图是否已经被创建。
 
 ### pointTransformer
+
 无设置器
 将给定的点从以逻辑像素表示的全局坐标系，转换为此盒（box）的局部坐标系。
 
 这是将 [PointerEvent] 转换为 [AndroidMotionEvent] 所必需的。通常通过使用 [RenderBox.globalToLocal] 来提供。
 
 ### requiresViewComposition
+
 无设置器
 如果该视图需要原生视图合成而非使用纹理进行渲染，则为 true。
 
 此值可能在 [create] 过程中发生变化，但在该调用返回的 future 完成后不会再变化。
 
 ### textureId
+
 无设置器
 返回该 Android 视图正在渲染的纹理条目 ID（texture entry id）。
 
 如果该 Android 视图尚未成功创建、已被释放，或该实现未使用纹理，则返回 null。
 
 ### viewId
+
 重写
 由此控制器所控制的 Android 视图的唯一标识符。
 
@@ -134,7 +153,7 @@ Future<void> dispatchPointerEvent(PointerEvent event)
 
 此方法只有在为 [AndroidViewController.pointTransformer] 提供了 [PointTransformer] 时才能使用，否则会抛出 [AssertionError]。若要在没有 [PointTransformer] 的情况下发送 `MotionEvent`，请参见 [AndroidViewController.sendMotionEvent]。
 
-Android MotionEvent 对象是通过 [MotionEvent.obtain](https://developer.android.com/reference/android/view/MotionEvent.html#obtain(long,%20long,%20int,%20float,%20float,%20float,%20float,%20int,%20float,%20float,%20int,%20int)) 创建的。有关参数的说明，请参见 [MotionEvent.obtain](https://developer.android.com/reference/android/view/MotionEvent.html#obtain(long,%20long,%20int,%20float,%20float,%20float,%20float,%20int,%20float,%20float,%20int,%20int)) 的文档。
+Android MotionEvent 对象是通过 [MotionEvent.obtain](<https://developer.android.com/reference/android/view/MotionEvent.html#obtain(long,%20long,%20int,%20float,%20float,%20float,%20float,%20int,%20float,%20float,%20int,%20int)>) 创建的。有关参数的说明，请参见 [MotionEvent.obtain](<https://developer.android.com/reference/android/view/MotionEvent.html#obtain(long,%20long,%20int,%20float,%20float,%20float,%20float,%20int,%20float,%20float,%20int,%20int)>) 的文档。
 
 ### dispose
 
@@ -165,7 +184,7 @@ Future<void> sendMotionEvent(AndroidMotionEvent event)
 
 向该视图发送一个 Android [MotionEvent](https://developer.android.com/reference/android/view/MotionEvent)。
 
-Android MotionEvent 对象是通过 [MotionEvent.obtain](https://developer.android.com/reference/android/view/MotionEvent.html#obtain(long,%20long,%20int,%20float,%20float,%20float,%20float,%20int,%20float,%20float,%20int,%20int)) 创建的。有关参数的说明，请参见 [MotionEvent.obtain](https://developer.android.com/reference/android/view/MotionEvent.html#obtain(long,%20long,%20int,%20float,%20float,%20float,%20float,%20int,%20float,%20float,%20int,%20int)) 的文档。
+Android MotionEvent 对象是通过 [MotionEvent.obtain](<https://developer.android.com/reference/android/view/MotionEvent.html#obtain(long,%20long,%20int,%20float,%20float,%20float,%20float,%20int,%20float,%20float,%20int,%20int)>) 创建的。有关参数的说明，请参见 [MotionEvent.obtain](<https://developer.android.com/reference/android/view/MotionEvent.html#obtain(long,%20long,%20int,%20float,%20float,%20float,%20float,%20int,%20float,%20float,%20int,%20int)>) 的文档。
 
 若要发送 [PointerEvent]，请参见 [AndroidViewController.dispatchPointerEvent]。
 
@@ -206,4 +225,3 @@ Future<Size> setSize(Size size)
 该缓冲区大小可能与 [size] 相同，也可能不同。
 
 因此，使用方应当使用 [size] 对纹理进行裁剪，同时使用返回值来设置纹理的大小。
-

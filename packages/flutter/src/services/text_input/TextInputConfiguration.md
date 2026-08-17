@@ -48,38 +48,46 @@ const TextInputConfiguration({
 ## 实例属性
 
 ### actionLabel
+
 文本输入控件操作按钮中要显示的文本。
 
 ### allowedMimeTypes
+
 {@macro flutter.widgets.contentInsertionConfiguration.allowedMimeTypes}
 
 ### autocorrect
+
 是否启用自动更正。
 
 默认值为 true。
 
 ### autofillConfiguration
+
 用于自动填充的配置。
 
 默认值为 null，此时不会向平台提供任何自动填充信息。这会阻止相应的输入字段参与由其他字段触发的自动填充。此外，在 Android 和 web 上，将 [autofillConfiguration] 设为 null 会禁用自动填充。
 
 ### enableDeltaModel
+
 是否启用引擎以 [TextEditingDelta] 的形式向框架发送文本输入更新，而不是以单一 [TextEditingValue] 的形式发送。
 
 启用此标志会使得从平台文本输入控件接收到细粒度的文本更新。
 
 启用此标志时：
+
 - 必须实现 [DeltaTextInputClient] 而不是 [TextInputClient]，才能从平台文本输入接收细粒度更新。
 - 平台文本输入更新将通过 [DeltaTextInputClient.updateEditingValueWithDeltas] 传入。
 - 如果在启用此属性的情况下实现的是 [TextInputClient]，会出现意料之外的行为，因为 [TextInputClient] 没有实现增量（delta）通道。
 
 禁用此标志时：
+
 - 如果实现的是 [DeltaTextInputClient]，编辑状态的更新将继续通过 [DeltaTextInputClient.updateEditingValue] 通道传入。
 - 如果实现的是 [TextInputClient]，编辑状态的更新将通过 [TextInputClient.updateEditingValue] 传入。
 
 默认值为 false。
 
 ### enableIMEPersonalizedLearning
+
 {@template flutter.services.TextInputConfiguration.enableIMEPersonalizedLearning}
 是否允许输入法（IME）更新个性化数据，例如输入历史和用户词典数据。
 
@@ -90,9 +98,10 @@ const TextInputConfiguration({
 另请参阅：
 
 - <https://developer.android.com/reference/android/view/inputmethod/EditorInfo#IME_FLAG_NO_PERSONALIZED_LEARNING>
-{@endtemplate}
+  {@endtemplate}
 
 ### enableInlinePrediction
+
 {@template flutter.services.TextInputConfiguration.enableInlinePrediction}
 是否启用行内预测文本。
 
@@ -102,6 +111,7 @@ const TextInputConfiguration({
 {@endtemplate}
 
 ### enableInteractiveSelection
+
 用户是否可以更改其选区。
 
 此标志仅影响 iOS 的 VoiceOver。在 Android TalkBack 上，选区变化通过语义化操作发送，并直接从组件层面禁用。
@@ -109,6 +119,7 @@ const TextInputConfiguration({
 默认值为 true。
 
 ### enableSuggestions
+
 {@template flutter.services.TextInputConfiguration.enableSuggestions}
 是否在用户输入时显示输入建议。
 
@@ -119,9 +130,10 @@ const TextInputConfiguration({
 另请参阅：
 
 - <https://developer.android.com/reference/android/text/InputType.html#TYPE_TEXT_FLAG_NO_SUGGESTIONS>
-{@endtemplate}
+  {@endtemplate}
 
 ### hintLocales
+
 {@template flutter.services.TextInputConfiguration.hintLocales}
 用户预期使用的语言列表。
 
@@ -136,15 +148,18 @@ const TextInputConfiguration({
 另请参阅：
 
 - <https://developer.android.com/reference/android/view/inputmethod/EditorInfo#hintLocales>
-{@endtemplate}
+  {@endtemplate}
 
 ### inputAction
+
 为输入法（IME）操作按钮请求何种操作。
 
 ### inputType
+
 文本输入控件要针对哪种类型的信息进行优化。
 
 ### keyboardAppearance
+
 键盘的外观。
 
 此设置仅在 iOS 设备上生效。
@@ -152,16 +167,19 @@ const TextInputConfiguration({
 默认值为 [Brightness.light]。
 
 ### obscureText
+
 是否隐藏正在编辑的文本（例如用于密码）。
 
 默认值为 false。
 
 ### readOnly
+
 文本框是否可以编辑。
 
 默认值为 false。
 
 ### smartDashesType
+
 {@template flutter.services.TextInputConfiguration.smartDashesType}
 是否允许平台自动格式化破折号。
 
@@ -175,9 +193,10 @@ const TextInputConfiguration({
 
 - [smartQuotesType]
 - <https://developer.apple.com/documentation/uikit/uitextinputtraits>
-{@endtemplate}
+  {@endtemplate}
 
 ### smartQuotesType
+
 {@template flutter.services.TextInputConfiguration.smartQuotesType}
 是否允许平台自动格式化引号。
 
@@ -191,9 +210,10 @@ const TextInputConfiguration({
 
 - [smartDashesType]
 - <https://developer.apple.com/documentation/uikit/uitextinputtraits>
-{@endtemplate}
+  {@endtemplate}
 
 ### textCapitalization
+
 指定平台如何自动将用户输入的文本大写。
 
 默认值为 [TextCapitalization.none]。
@@ -203,6 +223,7 @@ const TextInputConfiguration({
 - [TextCapitalization]，其中描述了各种大写行为。
 
 ### viewId
+
 文本输入所属视图的 ID。
 
 另请参阅：
@@ -247,4 +268,3 @@ Map<String, dynamic> toJson()
 ```
 
 返回此对象表示为 JSON 对象的形式。
-

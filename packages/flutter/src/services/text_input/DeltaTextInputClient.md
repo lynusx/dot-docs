@@ -46,5 +46,5 @@ class MyClient with DeltaTextInputClient {
   // ...
 }
 ```
-{@end-tool}
 
+{@end-tool}

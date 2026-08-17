@@ -21,12 +21,13 @@ const SpellCheckResults(
 ## 实例属性
 
 ### spellCheckedText
+
 [suggestionSpans] 所对应的文本。
 
 ### suggestionSpans
+
 [spellCheckedText] 的拼写检查结果。
 
 另请参阅：
 
 - [SuggestionSpan]，拼写错误文本的范围及对应的替换建议。
-

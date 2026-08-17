@@ -14,4 +14,3 @@ Future<bool> checkIfSupported()
 ```
 
 执行一次运行时检查，以确定当前设备是否支持 HCPP 模式。
-

@@ -8,6 +8,7 @@ Flutter 系统使用的平台通道（platform channels）。
 ## 静态属性
 
 ### accessibility
+
 用于无障碍事件的 [BasicMessageChannel]。
 
 另请参阅：
@@ -16,6 +17,7 @@ Flutter 系统使用的平台通道（platform channels）。
 - [SemanticsNode.sendEvent]，使用此通道派发事件。
 
 ### backGesture
+
 用于处理预测性返回手势（predictive back gesture）的 [MethodChannel]。
 
 目前此功能仅在 Android U 及以上版本可用。
@@ -30,6 +32,7 @@ Flutter 系统使用的平台通道（platform channels）。
 - `cancelBackGesture`：用户已取消一次预测性返回手势，表示不应发生任何导航。
 
 ### contextMenu
+
 用于在 Web 平台上配置浏览器右键菜单（context menu）的 [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -38,6 +41,7 @@ Flutter 系统使用的平台通道（platform channels）。
 - `disableContextMenu`：禁用浏览器的右键菜单。
 
 ### deferredComponent
+
 用于安装和管理延迟组件（deferred component）的 [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -46,6 +50,7 @@ Flutter 系统使用的平台通道（platform channels）。
 - `uninstallDeferredComponent`：请求卸载由给定的 loadingUnitId 或 componentName 标识的延迟组件。由于卸载通常需要大量的磁盘 I/O，此方法只是表明卸载意图。实际的卸载操作（例如移除资源和文件）可能会在稍后进行。但是，一旦发出卸载请求，在再次调用 `installDeferredComponent` 或 `loadLibrary` 之前，就不应再使用该延迟组件。
 
 ### keyEvent
+
 用于键盘事件的 JSON [BasicMessageChannel]。
 
 此通道上收到的每条入站消息（使用 [BasicMessageChannel.setMessageHandler] 注册）都由一个 [Map] 构成，其中包含特定于平台的数据，以及一个 `type` 字段，取值为 `keydown` 或 `keyup`。
@@ -62,6 +67,7 @@ Flutter 系统使用的平台通道（platform channels）。
 - [RawKeyEvent.fromMessage]，可以将此数据解码为上述提到的 [RawKeyEvent] 子类。
 
 ### keyboard
+
 用于从引擎获取当前按下的键盘按键的 [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -75,6 +81,7 @@ Flutter 系统使用的平台通道（platform channels）。
 - [HardwareKeyboard.syncKeyboardState]，使用此通道同步 `HardwareKeyboard` 的按下状态。
 
 ### lifecycle
+
 用于生命周期事件的字符串 [BasicMessageChannel]。
 
 有效的消息是 [AppLifecycleState] 枚举各取值的字符串表示形式。可以使用 [BasicMessageChannel.setMessageHandler] 注册处理器。
@@ -84,6 +91,7 @@ Flutter 系统使用的平台通道（platform channels）。
 - [WidgetsBindingObserver.didChangeAppLifecycleState]，每当此通道收到消息时都会触发。
 
 ### localization
+
 用于本地化的 JSON [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -91,6 +99,7 @@ Flutter 系统使用的平台通道（platform channels）。
 - `Localization.getStringResource`：获取特定区域设置下的原生字符串资源。参数是一个 [Map]，包含两个键：`key` 给出定义该资源所用的 [String]，可选的 `locale` 是一个 [String]，包含所请求区域设置的 BCP47 区域标识符（参见 [Locale.toLanguageTag]）。未指定 `locale` 时，会改用当前系统区域设置。
 
 ### menu
+
 用于平台菜单规格定义和控制的 [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -129,6 +138,7 @@ Map<String, Object?> menu = <String, Object?>{
 - [DefaultPlatformMenuDelegate]，使用此通道。
 
 ### mouseCursor
+
 用于配置鼠标指针样式的 [MethodChannel]。
 
 此通道定义的所有出站方法都使用 `Map<String, Object?>` 来容纳多个参数，包括以下方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -136,6 +146,7 @@ Map<String, Object?> menu = <String, Object?>{
 - `activateSystemCursor`：请求将某个指针设备的光标设置为某个系统光标。参数为整数 `device` 和字符串 `kind`。
 
 ### navigation
+
 用于导航的 JSON [MethodChannel]。
 
 此通道定义了以下入站方法（使用 [MethodChannel.setMethodCallHandler] 注册）：
@@ -164,6 +175,7 @@ Map<String, Object?> menu = <String, Object?>{
 - [Navigator]，管理从一个页面到另一个页面的过渡。[Navigator.push]、[Navigator.pushReplacement]、[Navigator.pop] 和 [Navigator.replace] 利用此通道的方法，将路由变化信息从框架发送到引擎。
 
 ### platform
+
 用于调用各种平台方法的 JSON [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -201,6 +213,7 @@ Map<String, Object?> menu = <String, Object?>{
 对 shell 端未实现的方法发起的调用会被忽略（因此在相关插件可能缺失的情况下调用方法也是安全的）。
 
 ### platform_views
+
 用于控制平台视图（platform view）的 [MethodChannel]。
 
 另请参阅：
@@ -208,6 +221,7 @@ Map<String, Object?> menu = <String, Object?>{
 - [PlatformViewsService]，了解此通道上可用的操作。
 
 ### platform_views_2
+
 用于控制平台视图（platform view）的 [MethodChannel]。
 
 另请参阅：
@@ -215,11 +229,13 @@ Map<String, Object?> menu = <String, Object?>{
 - [PlatformViewsService]，了解此通道上可用的操作。
 
 ### processText
+
 用于处理文本处理操作的 [MethodChannel]。
 
 此通道为受支持的平台暴露文本处理功能。目前仅 Android 支持此功能。
 
 ### restoration
+
 用于将恢复数据与引擎同步的 [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -236,6 +252,7 @@ Map<String, Object?> menu = <String, Object?>{
 - [RestorationManager]，使用此通道，其中还描述了恢复数据在 Flutter 中的使用方式。
 
 ### scribe
+
 用于处理 Android Scribe 触控笔手写输入的 [MethodChannel]。
 
 Android 的 Scribe 功能支持使用触控笔直接在文本输入框上方书写。
@@ -253,6 +270,7 @@ Android 的 Scribe 功能支持使用触控笔直接在文本输入框上方书�
 - <https://developer.android.com/develop/ui/views/touch-and-input/stylus-input/stylus-input-in-text-fields>，解释 Scribe 功能的 Android 官方文档。
 
 ### sensitiveContent
+
 用于设置和获取 Flutter Android View 内容敏感度的 [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -264,6 +282,7 @@ Android 的 Scribe 功能支持使用触控笔直接在文本输入框上方书�
 - `isSupported`：返回设备是否支持设置内容敏感度级别。
 
 ### skia
+
 用于配置 Skia 图形库的 [MethodChannel]。
 
 此通道定义了以下出站方法（使用 [OptionalMethodChannel.invokeMethod] 调用）：
@@ -271,6 +290,7 @@ Android 的 Scribe 功能支持使用触控笔直接在文本输入框上方书�
 - `Skia.setResourceCacheMaxBytes`：设置 GPU 资源缓存所能容纳的最大字节数。
 
 ### spellCheck
+
 用于处理文本输入拼写检查的 [MethodChannel]。
 
 此通道为受支持的平台暴露拼写检查框架。目前仅 Android 和 iOS 支持此功能。
@@ -282,6 +302,7 @@ Android 的 Scribe 功能支持使用触控笔直接在文本输入框上方书�
 - `SpellCheck.initiateSpellCheck`：发送请求，要求对指定文本进行拼写检查，并返回结果——要么是表示该文本拼写检查结果的 [List<SuggestionSpan>]，要么在请求被取消时返回 null。参数为待拼写检查的 [String]，以及用于拼写检查该文本的 [Locale]。
 
 ### statusBar
+
 用于从 iOS 接收状态栏相关事件的单向 JSON [MethodChannel]。
 
 此通道唯一接收的方法是 `handleScrollToTop`，在 iOS 上用户点击状态栏、要求某个可滚动视图滚动到顶部时调用。
@@ -293,6 +314,7 @@ Android 的 Scribe 功能支持使用触控笔直接在文本输入框上方书�
 - [WidgetsBindingObserver.handleStatusBarTap]，widgets 库中用于将状态栏点击事件派发给组件树的回调。
 
 ### system
+
 用于系统事件的 JSON [BasicMessageChannel]。
 
 事件以带字符串键的 [Map] 形式暴露。`type` 键指定事件的类型；目前支持的系统事件类型如下所列。可以使用 [BasicMessageChannel.setMessageHandler] 注册处理器。
@@ -300,6 +322,7 @@ Android 的 Scribe 功能支持使用触控笔直接在文本输入框上方书�
 - `memoryPressure`：表示操作系统希望应用释放缓存以腾出更多内存。参见 [WidgetsBindingObserver.didHaveMemoryPressure]，每当此通道收到消息时都会触发。
 
 ### textInput
+
 用于处理文本输入的 JSON [MethodChannel]。
 
 此通道暴露了一个用于与输入法（IME，例如屏幕软键盘）交互的系统文本输入控件。系统中只有一个此类控件，且在任意时刻它只能有一个活动事务（transaction）。事务用一个整数表示。新事务由 `TextInput.setClient` 开启。发送的消息都假定是针对当前事务的（即最近一次由 `TextInput.setClient` 设置的 “client”）。从 shell 端收到的消息会指明其所属的事务，以便可以忽略引用过往事务的过期消息。
@@ -335,5 +358,5 @@ Android 的 Scribe 功能支持使用触控笔直接在文本输入框上方书�
 对 shell 端未实现的方法发起的调用会被忽略（因此在相关插件可能缺失的情况下调用方法也是安全的）。
 
 ### undoManager
-用于处理撤销事件的 JSON [MethodChannel]。
 
+用于处理撤销事件的 JSON [MethodChannel]。
