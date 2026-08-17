@@ -7,7 +7,7 @@ slug: MoveCursorHandler-typedef
 typedef MoveCursorHandler = void Function(bool extendSelection)
 ```
 
-Signature for [SemanticsAction]s that move the cursor.
+用于移动光标的 [SemanticsAction] 的签名。
 
-If `extendSelection` is set to true the cursor movement should extend the current selection or (if nothing is currently selected) start a selection.
+如果 `extendSelection` 设置为 true，光标移动应扩展当前选区（如果当前没有选中内容，则开始一个新的选区）。
 

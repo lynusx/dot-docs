@@ -3,11 +3,11 @@ title: SemanticsLabelBuilder
 slug: SemanticsLabelBuilder-class
 ---
 
-Builder for creating semantically correct concatenated labels with proper text direction handling and spacing.
+用于创建语义正确的拼接标签的构建器，能正确处理文本方向和间距。
 
-This builder helps address the complexity of concatenating multiple text parts while handling language-specific nuances like RTL vs LTR text direction and proper spacing.
+此构建器有助于解决拼接多个文本片段时的复杂性，同时处理特定语言的细微差异，例如从右到左（RTL）与从左到右（LTR）的文本方向，以及正确的间距。
 
-Example usage:
+用法示例：
 ```dart
 SemanticsLabelBuilder builder = SemanticsLabelBuilder()
   ..addPart('Hello')
@@ -15,7 +15,7 @@ SemanticsLabelBuilder builder = SemanticsLabelBuilder()
 String label = builder.build(); // "Hello world"
 ```
 
-For multilingual text with proper RTL support:
+对于需要正确支持 RTL 的多语言文本：
 ```dart
 SemanticsLabelBuilder builder = SemanticsLabelBuilder(textDirection: TextDirection.ltr)
   ..addPart('Welcome', textDirection: TextDirection.ltr)
@@ -31,25 +31,25 @@ String label = builder.build(); // "Welcome \u202Bمرحبا\u202C" (with Unicod
 SemanticsLabelBuilder({String separator = ' ', TextDirection? textDirection})
 ```
 
-Creates a new [SemanticsLabelBuilder].
+创建一个新的 [SemanticsLabelBuilder]。
 
-The [separator] is used between text parts (defaults to space). The [textDirection] specifies the overall text direction for the concatenated label.
+[separator] 用于文本片段之间（默认为空格）。[textDirection] 指定拼接后标签的整体文本方向。
 
 ## 实例属性
 
 ### isEmpty
 no setter
-Returns true if no parts have been added to this builder.
+如果尚未向此构建器添加任何片段，则返回 true。
 
 ### length
 no setter
-Returns the number of parts added to this builder.
+返回已添加到此构建器的片段数量。
 
 ### separator
-The separator used between text parts.
+文本片段之间使用的分隔符。
 
 ### textDirection
-The overall text direction for the concatenated label.
+拼接后标签的整体文本方向。
 
 ## 实例方法
 
@@ -59,9 +59,9 @@ The overall text direction for the concatenated label.
 void addPart(String label, {TextDirection? textDirection})
 ```
 
-Adds a text part.
+添加一个文本片段。
 
-If [textDirection] is specified, it will be used for this specific part. Empty parts are ignored.
+如果指定了 [textDirection]，则会将其用于此特定片段。空片段会被忽略。
 
 ### build
 
@@ -69,9 +69,9 @@ If [textDirection] is specified, it will be used for this specific part. Empty p
 String build()
 ```
 
-Builds and returns the concatenated label from the added parts.
+根据已添加的片段构建并返回拼接后的标签。
 
-This method concatenates all parts with proper text direction handling and spacing.
+此方法会正确处理文本方向和间距，拼接所有片段。
 
 ### clear
 
@@ -79,5 +79,5 @@ This method concatenates all parts with proper text direction handling and spaci
 void clear()
 ```
 
-Clears all parts from this builder, allowing it to be reused.
+清除此构建器中的所有片段，使其可以被重复使用。
 

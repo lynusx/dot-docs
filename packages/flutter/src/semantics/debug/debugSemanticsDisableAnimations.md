@@ -3,7 +3,7 @@ title: debugSemanticsDisableAnimations
 slug: debugSemanticsDisableAnimations-variable
 ---
 
-Overrides the setting of [SemanticsBinding.disableAnimations] for debugging and testing.
+覆盖 [SemanticsBinding.disableAnimations] 的设置，用于调试和测试。
 
-This value is ignored in non-debug builds.
+该值在非调试版本中会被忽略。
 

@@ -3,9 +3,9 @@ title: TooltipSemanticsEvent
 slug: TooltipSemanticsEvent-class
 ---
 
-An event for a semantic announcement of a tooltip.
+工具提示的语义播报事件。
 
-This is only used by Android to announce tooltip values.
+仅由 Android 用于播报工具提示的值。
 
 ## 构造函数
 
@@ -15,10 +15,10 @@ This is only used by Android to announce tooltip values.
 const TooltipSemanticsEvent(String message)
 ```
 
-Constructs an event that triggers a tooltip announcement by the platform.
+构造一个由平台触发工具提示播报的事件。
 
 ## 实例属性
 
 ### message
-The text content of the tooltip.
+工具提示的文本内容。
 

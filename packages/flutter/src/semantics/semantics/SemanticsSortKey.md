@@ -3,17 +3,17 @@ title: SemanticsSortKey
 slug: SemanticsSortKey-class
 ---
 
-Base class for all sort keys for [SemanticsProperties.sortKey] accessibility traversal order sorting.
+[SemanticsProperties.sortKey] 无障碍遍历顺序排序中所有排序键的基类。
 
-Sort keys are sorted by [name], then by the comparison that the subclass implements. If [SemanticsProperties.sortKey] is specified, sort keys within the same semantic group must all be of the same type.
+排序键先按 [name] 排序，再按子类实现的比较方式排序。如果指定了 [SemanticsProperties.sortKey]，则同一语义分组内的排序键必须是同一类型。
 
-Keys with no [name] are compared to other keys with no [name], and will be traversed before those with a [name].
+没有 [name] 的键只会与其他没有 [name] 的键相比较，且会先于带有 [name] 的键被遍历。
 
-If no sort key is applied to a semantics node, then it will be ordered using a platform dependent default algorithm.
+如果某个语义节点没有应用排序键，则会使用与平台相关的默认算法对其排序。
 
-See also:
+另请参阅：
 
-- [OrdinalSortKey] for a sort key that sorts using an ordinal.
+- [OrdinalSortKey]，一种使用序数进行排序的排序键。
 
 ## 构造函数
 
@@ -23,16 +23,16 @@ See also:
 const SemanticsSortKey({String? name})
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的常量构造函数。此构造函数使子类能够提供常量构造函数，从而可以在常量表达式中使用。
 
 ## 实例属性
 
 ### name
-An optional name that will group this sort key with other sort keys of the same [name].
+一个可选的名称，会将此排序键与具有相同 [name] 的其他排序键分为一组。
 
-Sort keys must have the same `runtimeType` when compared.
+比较时，排序键必须具有相同的 `runtimeType`。
 
-Keys with no [name] are compared to other keys with no [name], and will be traversed before those with a [name].
+没有 [name] 的键只会与其他没有 [name] 的键相比较，且会先于带有 [name] 的键被遍历。
 
 ## 实例方法
 
@@ -42,9 +42,9 @@ Keys with no [name] are compared to other keys with no [name], and will be trave
 int doCompare(covariant SemanticsSortKey other)
 ```
 
-The implementation of [compareTo].
+[compareTo] 的实现。
 
-The argument is guaranteed to be of the same type as this object and have the same [name].
+该参数保证与此对象类型相同，且具有相同的 [name]。
 
-The method should return a negative number if this object comes earlier in the sort order than the argument; and a positive number if it comes later in the sort order. Returning zero causes the system to use default sort order.
+如果此对象在排序顺序中排在参数之前，该方法应返回一个负数；如果排在参数之后，则应返回一个正数。返回零会导致系统使用默认排序顺序。
 

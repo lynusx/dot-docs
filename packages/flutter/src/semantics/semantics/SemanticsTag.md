@@ -3,13 +3,13 @@ title: SemanticsTag
 slug: SemanticsTag-class
 ---
 
-A tag for a [SemanticsNode].
+[SemanticsNode] 的标签。
 
-Tags can be interpreted by the parent of a [SemanticsNode] and depending on the presence of a tag the parent can for example decide how to add the tagged node as a child. Tags are not sent to the engine.
+[SemanticsNode] 的父节点可以解读标签，并根据标签的存在与否，决定如何将被打标签的节点添加为子节点。标签不会被发送到引擎。
 
-As an example, the [RenderSemanticsGestureHandler] uses tags to determine if a child node should be excluded from the scrollable area for semantic purposes.
+例如，[RenderSemanticsGestureHandler] 使用标签来判断某个子节点在语义上是否应从可滚动区域中排除。
 
-The provided [name] is only used for debugging. Two tags created with the same [name] and the `new` operator are not considered identical. However, two tags created with the same [name] and the `const` operator are always identical.
+所提供的 [name] 仅用于调试。使用相同的 [name] 和 `new` 运算符创建的两个标签不会被视为相同；而使用相同的 [name] 和 `const` 运算符创建的两个标签则始终相同。
 
 ## 构造函数
 
@@ -19,14 +19,14 @@ The provided [name] is only used for debugging. Two tags created with the same [
 const SemanticsTag(String name)
 ```
 
-Creates a [SemanticsTag].
+创建一个 [SemanticsTag]。
 
-The provided [name] is only used for debugging. Two tags created with the same [name] and the `new` operator are not considered identical. However, two tags created with the same [name] and the `const` operator are always identical.
+所提供的 [name] 仅用于调试。使用相同的 [name] 和 `new` 运算符创建的两个标签不会被视为相同；而使用相同的 [name] 和 `const` 运算符创建的两个标签则始终相同。
 
 ## 实例属性
 
 ### name
-A human-readable name for this tag used for debugging.
+用于调试的、人类可读的标签名称。
 
-This string is not used to determine if two tags are identical.
+该字符串不用于判断两个标签是否相同。
 

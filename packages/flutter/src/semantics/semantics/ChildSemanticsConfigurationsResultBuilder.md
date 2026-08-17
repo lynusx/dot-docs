@@ -3,9 +3,9 @@ title: ChildSemanticsConfigurationsResultBuilder
 slug: ChildSemanticsConfigurationsResultBuilder-class
 ---
 
-The builder to build a [ChildSemanticsConfigurationsResult] based on its annotations.
+根据其标注构建 [ChildSemanticsConfigurationsResult] 的构建器。
 
-To use this builder, one can use [markAsMergeUp] and [markAsSiblingMergeGroup] to annotate the arrangement of [SemanticsConfiguration]s. Once all the configs are annotated, use [build] to generate the [ChildSemanticsConfigurationsResult].
+要使用此构建器，可以使用 [markAsMergeUp] 和 [markAsSiblingMergeGroup] 来标注 [SemanticsConfiguration] 的排列方式。所有配置都标注完成后，使用 [build] 生成 [ChildSemanticsConfigurationsResult]。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ To use this builder, one can use [markAsMergeUp] and [markAsSiblingMergeGroup] t
 ChildSemanticsConfigurationsResultBuilder()
 ```
 
-Creates a [ChildSemanticsConfigurationsResultBuilder].
+创建一个 [ChildSemanticsConfigurationsResultBuilder]。
 
 ## 实例方法
 
@@ -25,7 +25,7 @@ Creates a [ChildSemanticsConfigurationsResultBuilder].
 ChildSemanticsConfigurationsResult build()
 ```
 
-Builds a [ChildSemanticsConfigurationsResult] contains the arrangement.
+构建一个包含该排列方式的 [ChildSemanticsConfigurationsResult]。
 
 ### markAsMergeUp
 
@@ -33,9 +33,9 @@ Builds a [ChildSemanticsConfigurationsResult] contains the arrangement.
 void markAsMergeUp(SemanticsConfiguration config)
 ```
 
-Marks the [SemanticsConfiguration] to be merged into the parent semantics node.
+将 [SemanticsConfiguration] 标记为应合并到父语义节点中。
 
-The [SemanticsConfiguration] will be added to the [ChildSemanticsConfigurationsResult.mergeUp] that this builder builds.
+此 [SemanticsConfiguration] 会被添加到此构建器所构建的 [ChildSemanticsConfigurationsResult.mergeUp] 中。
 
 ### markAsSiblingMergeGroup
 
@@ -43,7 +43,7 @@ The [SemanticsConfiguration] will be added to the [ChildSemanticsConfigurationsR
 void markAsSiblingMergeGroup(List<SemanticsConfiguration> configs)
 ```
 
-Marks a group of [SemanticsConfiguration]s to merge together and form a sibling [SemanticsNode].
+将一组 [SemanticsConfiguration] 标记为应合并在一起并组成兄弟 [SemanticsNode]。
 
-The group of [SemanticsConfiguration]s will be added to the [ChildSemanticsConfigurationsResult.siblingMergeGroups] that this builder builds.
+此 [SemanticsConfiguration] 分组会被添加到此构建器所构建的 [ChildSemanticsConfigurationsResult.siblingMergeGroups] 中。
 

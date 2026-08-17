@@ -3,11 +3,11 @@ title: SemanticsData
 slug: SemanticsData-class
 ---
 
-Summary information about a [SemanticsNode] object.
+关于 [SemanticsNode] 对象的摘要信息。
 
-A semantics node might [SemanticsNode.mergeAllDescendantsIntoThisNode], which means the individual fields on the semantics node don't fully describe the semantics at that node. This data structure contains the full semantics for the node.
+某个语义节点可能会 [SemanticsNode.mergeAllDescendantsIntoThisNode]，这意味着该语义节点上的各个字段无法完整描述该节点处的语义。此数据结构包含该节点的完整语义。
 
-Typically obtained from [SemanticsNode.getSemanticsData].
+通常通过 [SemanticsNode.getSemanticsData] 获取。
 
 ## 构造函数
 
@@ -53,49 +53,49 @@ SemanticsData({
 })
 ```
 
-Creates a semantics data object.
+创建一个语义数据对象。
 
-If [label] is not empty, then [textDirection] must also not be null.
+如果 [label] 不为空，则 [textDirection] 也不得为 null。
 
 ## 实例属性
 
 ### actions
-A bit field of [SemanticsAction]s that apply to this node.
+适用于此节点的 [SemanticsAction] 位字段。
 
 ### attributedDecreasedValue
-The value that [value] will become after performing a [SemanticsAction.decrease] action in [AttributedString] format.
+执行 [SemanticsAction.decrease] 操作后 [value] 将变成的值，采用 [AttributedString] 格式。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [decreasedValue], which exposes just the raw text.
+另请参阅 [decreasedValue]，它仅暴露原始文本。
 
 ### attributedHint
-A brief description of the result of performing an action on this node in [AttributedString] format.
+对该节点执行操作后所产生结果的简要描述，采用 [AttributedString] 格式。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [hint], which exposes just the raw text.
+另请参阅 [hint]，它仅暴露原始文本。
 
 ### attributedIncreasedValue
-The value that [value] will become after performing a [SemanticsAction.increase] action in [AttributedString] format.
+执行 [SemanticsAction.increase] 操作后 [value] 将变成的值，采用 [AttributedString] 格式。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [increasedValue], which exposes just the raw text.
+另请参阅 [increasedValue]，它仅暴露原始文本。
 
 ### attributedLabel
-A textual description for the current label of the node in [AttributedString] format.
+该节点当前标签的文本描述，采用 [AttributedString] 格式。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [label], which exposes just the raw text.
+另请参阅 [label]，它仅暴露原始文本。
 
 ### attributedValue
-A textual description for the current value of the node in [AttributedString] format.
+该节点当前值的文本描述，采用 [AttributedString] 格式。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [value], which exposes just the raw text.
+另请参阅 [value]，它仅暴露原始文本。
 
 ### controlsNodes
 {@macro flutter.semantics.SemanticsNode.controlsNodes}
@@ -103,48 +103,48 @@ See also [value], which exposes just the raw text.
 {@macro flutter.semantics.SemanticsProperties.controlsNodes}
 
 ### currentValueLength
-The current number of characters that have been entered into an editable text field.
+当前已输入到可编辑文本字段中的字符数。
 
-For the purpose of this function a character is defined as one Unicode scalar value.
+就此函数而言，字符定义为一个 Unicode 标量值。
 
-This should only be set when [SemanticsFlag.isTextField] is set. This must be set when [maxValueLength] is set.
+仅应在设置了 [SemanticsFlag.isTextField] 时设置此项。当设置了 [maxValueLength] 时，必须同时设置此项。
 
 ### customSemanticsActionIds
-The identifiers for the custom semantics actions and standard action overrides for this node.
+此节点的自定义语义操作和标准操作覆盖的标识符。
 
-The list must be sorted in increasing order.
+该列表必须按升序排列。
 
-See also:
+另请参阅：
 
-- [CustomSemanticsAction], for an explanation of custom actions.
+- [CustomSemanticsAction]，其中说明了自定义操作。
 
 ### decreasedValue
 no setter
-The value that [value] will become after performing a [SemanticsAction.decrease] action.
+执行 [SemanticsAction.decrease] 操作后 [value] 将变成的值。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedDecreasedValue].
+此属性暴露 [attributedDecreasedValue] 的原始文本。
 
 ### flags
 no setter
-A bit field of [SemanticsFlag]s that apply to this node.
+适用于此节点的 [SemanticsFlag] 位字段。
 
 ### flagsCollection
-Semantics flags.
+语义标志。
 
 ### headingLevel
-Indicates that this subtree represents a heading.
+表示此子树代表一个标题。
 
-A value of 0 indicates that it is not a heading. The value should be a number between 1 and 6, indicating the hierarchical level as a heading.
+值为 0 表示这不是标题。该值应为 1 到 6 之间的数字，表示作为标题的层级。
 
 ### hint
 no setter
-A brief description of the result of performing an action on this node.
+对该节点执行操作后所产生结果的简要描述。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedHint].
+此属性暴露 [attributedHint] 的原始文本。
 
 ### hitTestBehavior
 {@macro flutter.semantics.SemanticsProperties.hitTestBehavior}
@@ -154,117 +154,117 @@ This exposes the raw text of the [attributedHint].
 
 ### increasedValue
 no setter
-The value that [value] will become after performing a [SemanticsAction.increase] action.
+执行 [SemanticsAction.increase] 操作后 [value] 将变成的值。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedIncreasedValue].
+此属性暴露 [attributedIncreasedValue] 的原始文本。
 
 ### inputType
 {@macro flutter.semantics.SemanticsNode.inputType}
 
 ### label
 no setter
-A textual description for the current label of the node.
+该节点当前标签的文本描述。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedLabel].
+此属性暴露 [attributedLabel] 的原始文本。
 
 ### linkUrl
-The URL that this node links to.
+此节点所链接到的 URL。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.isLink], which indicates that this node is a link.
+- [SemanticsFlag.isLink]，用于表示此节点是一个链接。
 
 ### locale
-The locale for this semantics node.
+此语义节点的语言区域。
 
-Assistive technologies uses this property to correctly interpret the content of this semantics node.
+辅助技术使用此属性来正确解读此语义节点的内容。
 
 ### maxValue
 {@macro flutter.semantics.SemanticsProperties.maxValue}
 
 ### maxValueLength
-The maximum number of characters that can be entered into an editable text field.
+可以输入到可编辑文本字段中的最大字符数。
 
-For the purpose of this function a character is defined as one Unicode scalar value.
+就此函数而言，字符定义为一个 Unicode 标量值。
 
-This should only be set when [SemanticsFlag.isTextField] is set. Defaults to null, which means no limit is imposed on the text field.
+仅应在设置了 [SemanticsFlag.isTextField] 时设置此项。默认为 null，表示不对该文本字段施加限制。
 
 ### minValue
 {@macro flutter.semantics.SemanticsProperties.minValue}
 
 ### platformViewId
-The id of the platform view, whose semantics nodes will be added as children to this node.
+该平台视图的 id，其语义节点将作为此节点的子节点被添加进来。
 
-If this value is non-null, the SemanticsNode must not have any children as those would be replaced by the semantics nodes of the referenced platform view.
+如果此值非 null，则该 SemanticsNode 不得拥有任何子节点，因为它们会被所引用平台视图的语义节点替换。
 
-See also:
+另请参阅：
 
-- [AndroidView], which is the platform view for Android.
-- [UiKitView], which is the platform view for iOS.
+- [AndroidView]，即 Android 上的平台视图。
+- [UiKitView]，即 iOS 上的平台视图。
 
 ### rect
-The bounding box for this node in its coordinate system.
+此节点在其坐标系中的边界框。
 
 ### role
 {@macro flutter.semantics.SemanticsNode.role}
 
 ### scrollChildCount
-The total number of scrollable children that contribute to semantics.
+对语义有贡献的可滚动子项总数。
 
-If the number of children are unknown or unbounded, this value will be null.
+如果子项数量未知或无界，则此值为 null。
 
 ### scrollExtentMax
-Indicates the maximum in-range value for [scrollPosition] if the node is scrollable.
+如果该节点可滚动，表示 [scrollPosition] 的有效范围内的最大值。
 
-This value may be infinity if the scroll is unbound.
+如果滚动是无界的，此值可能为无穷大。
 
-See also:
+另请参阅：
 
-- [ScrollPosition.maxScrollExtent], from where this value is usually taken.
+- [ScrollPosition.maxScrollExtent]，此值通常取自该处。
 
 ### scrollExtentMin
-Indicates the minimum in-range value for [scrollPosition] if the node is scrollable.
+如果该节点可滚动，表示 [scrollPosition] 的有效范围内的最小值。
 
-This value may be infinity if the scroll is unbound.
+如果滚动是无界的，此值可能为无穷大。
 
-See also:
+另请参阅：
 
-- [ScrollPosition.minScrollExtent], from where this value is usually taken.
+- [ScrollPosition.minScrollExtent]，此值通常取自该处。
 
 ### scrollIndex
-The index of the first visible semantic child of a scroll node.
+滚动节点中第一个可见语义子项的索引。
 
 ### scrollPosition
-Indicates the current scrolling position in logical pixels if the node is scrollable.
+如果该节点可滚动，表示当前的滚动位置，单位为逻辑像素。
 
-The properties [scrollExtentMin] and [scrollExtentMax] indicate the valid in-range values for this property. The value for [scrollPosition] may (temporarily) be outside that range, e.g. during an overscroll.
+属性 [scrollExtentMin] 和 [scrollExtentMax] 表示该属性的有效范围。[scrollPosition] 的值可能（临时）超出该范围，例如在过度滚动期间。
 
-See also:
+另请参阅：
 
-- [ScrollPosition.pixels], from where this value is usually taken.
+- [ScrollPosition.pixels]，此值通常取自该处。
 
 ### tags
-The set of [SemanticsTag]s associated with this node.
+与此节点关联的 [SemanticsTag] 集合。
 
 ### textDirection
-The reading direction for the text in [label], [value], [increasedValue], [decreasedValue], and [hint].
+[label]、[value]、[increasedValue]、[decreasedValue] 和 [hint] 中文本的朗读方向。
 
 ### textSelection
-The currently selected text (or the position of the cursor) within [value] if this node represents a text field.
+如果此节点表示一个文本字段，则为 [value] 中当前选中的文本（或光标位置）。
 
 ### tooltip
-A textual description of the widget's tooltip.
+该组件工具提示的文本描述。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
 ### transform
-The transform from this node's coordinate system to its parent's coordinate system.
+从此节点的坐标系到其父节点坐标系的变换。
 
-By default, the transform is null, which represents the identity transformation (i.e., that this node has the same coordinate system as its parent).
+默认情况下，该变换为 null，表示恒等变换（即此节点与其父节点拥有相同的坐标系）。
 
 ### traversalChildIdentifier
 {@macro flutter.semantics.SemanticsProperties.traversalChildIdentifier}
@@ -277,11 +277,11 @@ By default, the transform is null, which represents the identity transformation 
 
 ### value
 no setter
-A textual description for the current value of the node.
+该节点当前值的文本描述。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedValue].
+此属性暴露 [attributedValue] 的原始文本。
 
 ## 实例方法
 
@@ -291,7 +291,7 @@ This exposes the raw text of the [attributedValue].
 bool hasAction(SemanticsAction action)
 ```
 
-Whether [actions] contains the given action.
+[actions] 中是否包含给定操作。
 
 ### hasFlag
 
@@ -299,5 +299,5 @@ Whether [actions] contains the given action.
 bool hasFlag(SemanticsFlag flag)
 ```
 
-Whether [flags] contains the given flag.
+[flags] 中是否包含给定标志。
 

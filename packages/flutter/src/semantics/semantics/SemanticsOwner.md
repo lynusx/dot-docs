@@ -3,9 +3,9 @@ title: SemanticsOwner
 slug: SemanticsOwner-class
 ---
 
-Owns [SemanticsNode] objects and notifies listeners of changes to the render tree semantics.
+拥有 [SemanticsNode] 对象，并在渲染树的语义发生变化时通知监听器。
 
-To listen for semantic updates, call [SemanticsBinding.ensureSemantics] or [PipelineOwner.ensureSemantics] to obtain a [SemanticsHandle]. This will create a [SemanticsOwner] if necessary.
+如需监听语义更新，请调用 [SemanticsBinding.ensureSemantics] 或 [PipelineOwner.ensureSemantics] 以获取 [SemanticsHandle]。如有必要，这会创建一个 [SemanticsOwner]。
 
 ## 构造函数
 
@@ -15,20 +15,20 @@ To listen for semantic updates, call [SemanticsBinding.ensureSemantics] or [Pipe
 SemanticsOwner({required SemanticsUpdateCallback onSemanticsUpdate})
 ```
 
-Creates a [SemanticsOwner] that manages zero or more [SemanticsNode] objects.
+创建一个管理零个或多个 [SemanticsNode] 对象的 [SemanticsOwner]。
 
 ## 实例属性
 
 ### onSemanticsUpdate
-The [onSemanticsUpdate] callback is expected to dispatch [SemanticsUpdate]s to the [FlutterView] that is associated with this [PipelineOwner] and/or [SemanticsOwner].
+[onSemanticsUpdate] 回调应向与此 [PipelineOwner] 和/或 [SemanticsOwner] 关联的 [FlutterView] 派发 [SemanticsUpdate]。
 
-A [SemanticsOwner] calls [onSemanticsUpdate] during [sendSemanticsUpdate] after the [SemanticsUpdate] has been build, but before the [SemanticsOwner]'s listeners have been notified.
+[SemanticsOwner] 会在 [sendSemanticsUpdate] 期间、[SemanticsUpdate] 构建完成之后，但在通知 [SemanticsOwner] 的监听器之前，调用 [onSemanticsUpdate]。
 
 ### rootSemanticsNode
 no setter
-The root node of the semantics tree, if any.
+语义树的根节点（如果存在）。
 
-If the semantics tree is empty, returns null.
+如果语义树为空，则返回 null。
 
 ## 实例方法
 
@@ -38,7 +38,7 @@ If the semantics tree is empty, returns null.
 SemanticsNode? getSemanticsNode(int id)
 ```
 
-Returns the [SemanticsNode] with the given [id], if any.
+返回具有给定 [id] 的 [SemanticsNode]（如果存在）。
 
 ### performAction
 
@@ -46,11 +46,11 @@ Returns the [SemanticsNode] with the given [id], if any.
 void performAction(int id, SemanticsAction action, [Object? args])
 ```
 
-Asks the [SemanticsNode] with the given id to perform the given action.
+要求具有给定 id 的 [SemanticsNode] 执行给定操作。
 
-If the [SemanticsNode] has not indicated that it can perform the action, this function does nothing.
+如果该 [SemanticsNode] 未表明自己能够执行该操作，则此函数不执行任何操作。
 
-If the given `action` requires arguments they need to be passed in via the `args` parameter.
+如果给定的 `action` 需要参数，则需要通过 `args` 参数传入。
 
 ### performActionAt
 
@@ -62,11 +62,11 @@ void performActionAt(
 ])
 ```
 
-Asks the [SemanticsNode] at the given position to perform the given action.
+要求位于给定位置的 [SemanticsNode] 执行给定操作。
 
-If the [SemanticsNode] has not indicated that it can perform the action, this function does nothing.
+如果该 [SemanticsNode] 未表明自己能够执行该操作，则此函数不执行任何操作。
 
-If the given `action` requires arguments they need to be passed in via the `args` parameter.
+如果给定的 `action` 需要参数，则需要通过 `args` 参数传入。
 
 ### sendSemanticsUpdate
 
@@ -74,5 +74,5 @@ If the given `action` requires arguments they need to be passed in via the `args
 void sendSemanticsUpdate()
 ```
 
-Update the semantics using [onSemanticsUpdate].
+使用 [onSemanticsUpdate] 更新语义。
 

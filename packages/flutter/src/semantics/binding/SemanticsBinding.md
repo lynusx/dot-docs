@@ -3,45 +3,45 @@ title: SemanticsBinding
 slug: SemanticsBinding-mixin
 ---
 
-The glue between the semantics layer and the Flutter engine.
+语义层与 Flutter 引擎之间的桥梁。
 
 ## 静态属性
 
 ### instance
 no setter
-The current [SemanticsBinding], if one has been created.
+当前的 [SemanticsBinding]（如果已创建）。
 
-Provides access to the features exposed by this mixin. The binding must be initialized before using this getter; this is typically done by calling [runApp] or [WidgetsFlutterBinding.ensureInitialized].
+提供对此 mixin 所暴露功能的访问。在使用此 getter 之前，必须先初始化该绑定，通常通过调用 [runApp] 或 [WidgetsFlutterBinding.ensureInitialized] 来完成。
 
 ## 实例属性
 
 ### accessibilityFeatures
 no setter
-The currently active set of [ui.AccessibilityFeatures].
+当前生效的 [ui.AccessibilityFeatures] 集合。
 
-This is set when the binding is first initialized and updated whenever a flag is changed.
+该值在绑定首次初始化时被设置，并在任何标志发生变化时更新。
 
-To listen to changes to accessibility features, create a [WidgetsBindingObserver] and listen to [WidgetsBindingObserver.didChangeAccessibilityFeatures].
+如需监听无障碍特性的变化，请创建一个 [WidgetsBindingObserver] 并监听 [WidgetsBindingObserver.didChangeAccessibilityFeatures]。
 
 ### debugOutstandingSemanticsHandles
 no setter
-The number of clients registered to listen for semantics.
+已注册以监听语义的客户端数量。
 
-The number is increased whenever [ensureSemantics] is called and decreased when [SemanticsHandle.dispose] is called.
+每次调用 [ensureSemantics] 时该数值会增加，每次调用 [SemanticsHandle.dispose] 时该数值会减少。
 
 ### disableAnimations
 no setter
-The platform is requesting that animations be disabled or simplified.
+平台请求禁用或简化动画。
 
-This setting can be overridden for testing or debugging by setting [debugSemanticsDisableAnimations].
+可通过设置 [debugSemanticsDisableAnimations] 在测试或调试时覆盖此设置。
 
 ### semanticsEnabled
 no setter
-Whether semantics information must be collected.
+是否必须收集语义信息。
 
-Returns true if either the platform has requested semantics information to be generated or if [ensureSemantics] has been called otherwise.
+如果平台已请求生成语义信息，或者已调用过 [ensureSemantics]，则返回 true。
 
-To get notified when this value changes register a listener with [addSemanticsEnabledListener].
+如需在此值发生变化时收到通知，请通过 [addSemanticsEnabledListener] 注册一个监听器。
 
 ## 实例方法
 
@@ -53,11 +53,11 @@ void addSemanticsActionListener(
 )
 ```
 
-Adds a listener that is called for every [ui.SemanticsActionEvent] received.
+添加一个监听器，每当收到 [ui.SemanticsActionEvent] 时都会调用它。
 
-The listeners are called before [performSemanticsAction] is invoked.
+这些监听器会在 [performSemanticsAction] 被调用之前调用。
 
-To remove the listener, call [removeSemanticsActionListener].
+如需移除该监听器，请调用 [removeSemanticsActionListener]。
 
 ### addSemanticsEnabledListener
 
@@ -65,12 +65,12 @@ To remove the listener, call [removeSemanticsActionListener].
 void addSemanticsEnabledListener(VoidCallback listener)
 ```
 
-Adds a `listener` to be called when [semanticsEnabled] changes.
+添加一个 `listener`，在 [semanticsEnabled] 发生变化时调用。
 
-See also:
+另请参阅：
 
-- [removeSemanticsEnabledListener] to remove the listener again.
-- [ValueNotifier.addListener], which documents how and when listeners are called.
+- [removeSemanticsEnabledListener]，用于再次移除该监听器。
+- [ValueNotifier.addListener]，其中记录了监听器的调用方式和时机。
 
 ### createSemanticsUpdateBuilder
 
@@ -78,11 +78,11 @@ See also:
 ui.SemanticsUpdateBuilder createSemanticsUpdateBuilder()
 ```
 
-Creates an empty semantics update builder.
+创建一个空的语义更新构建器。
 
-The caller is responsible for filling out the semantics node updates.
+调用方负责填充语义节点更新内容。
 
-This method is used by the [SemanticsOwner] to create builder for all its semantics updates.
+[SemanticsOwner] 使用此方法为其所有语义更新创建构建器。
 
 ### ensureSemantics
 
@@ -90,11 +90,11 @@ This method is used by the [SemanticsOwner] to create builder for all its semant
 SemanticsHandle ensureSemantics()
 ```
 
-Creates a new [SemanticsHandle] and requests the collection of semantics information.
+创建一个新的 [SemanticsHandle]，并请求收集语义信息。
 
-Semantics information are only collected when there are clients interested in them. These clients express their interest by holding a [SemanticsHandle].
+只有在存在对语义信息感兴趣的客户端时，才会收集语义信息。这些客户端通过持有一个 [SemanticsHandle] 来表达自己的兴趣。
 
-Clients can close their [SemanticsHandle] by calling [SemanticsHandle.dispose]. Once all outstanding [SemanticsHandle] objects are closed, semantics information are no longer collected.
+客户端可以通过调用 [SemanticsHandle.dispose] 来关闭其 [SemanticsHandle]。一旦所有未关闭的 [SemanticsHandle] 对象都被关闭，就不再收集语义信息。
 
 ### getRectOfSemanticsNodeInViewCoordinates
 
@@ -105,11 +105,11 @@ ui.Rect? getRectOfSemanticsNodeInViewCoordinates(
 )
 ```
 
-Returns the global rect for the semantics node with the given [nodeId] in the view with the given [viewId].
+返回给定 [viewId] 所对应视图中，具有给定 [nodeId] 的语义节点的全局矩形。
 
-The rect is in the global coordinate space of the view's render tree, in logical pixels. This is useful for widgets that react to semantics actions and need the on-screen position of the semantics node that received the action.
+该矩形位于该视图渲染树的全局坐标空间中，单位为逻辑像素。这对于需要响应语义操作、并需要获取接收该操作的语义节点在屏幕上的位置的组件很有用。
 
-Asserts in non-release builds and returns null if the view is unknown, the view has no semantics owner, or the node cannot be found. Callers should only invoke this in response to a semantics action, in which case all three lookups are expected to succeed.
+如果该视图未知、该视图没有语义所有者，或找不到该节点，则会在非发布版本中触发断言，并返回 null。调用方应仅在响应语义操作时调用此方法，在这种情况下，上述三项查找预期都会成功。
 
 ### handleAccessibilityFeaturesChanged
 
@@ -117,9 +117,9 @@ Asserts in non-release builds and returns null if the view is unknown, the view 
 void handleAccessibilityFeaturesChanged()
 ```
 
-Called when the platform accessibility features change.
+在平台无障碍特性发生变化时调用。
 
-See [dart:ui.PlatformDispatcher.onAccessibilityFeaturesChanged].
+参见 [dart:ui.PlatformDispatcher.onAccessibilityFeaturesChanged]。
 
 ### performSemanticsAction
 
@@ -127,13 +127,13 @@ See [dart:ui.PlatformDispatcher.onAccessibilityFeaturesChanged].
 void performSemanticsAction(ui.SemanticsActionEvent action)
 ```
 
-Called whenever the platform requests an action to be performed on a [SemanticsNode].
+每当平台请求对某个 [SemanticsNode] 执行操作时调用。
 
-This callback is invoked when a user interacts with the app via an accessibility service (e.g. TalkBack and VoiceOver) and initiates an action on the focused node.
+当用户通过无障碍服务（例如 TalkBack 和 VoiceOver）与应用交互，并对已获得焦点的节点发起操作时，会触发此回调。
 
-Bindings that mixin the [SemanticsBinding] must implement this method and perform the given `action` on the [SemanticsNode] specified by [ui.SemanticsActionEvent.nodeId].
+混入 [SemanticsBinding] 的绑定必须实现此方法，并对 [ui.SemanticsActionEvent.nodeId] 指定的 [SemanticsNode] 执行给定的 `action`。
 
-See [dart:ui.PlatformDispatcher.onSemanticsActionEvent].
+参见 [dart:ui.PlatformDispatcher.onSemanticsActionEvent]。
 
 ### removeSemanticsActionListener
 
@@ -143,7 +143,7 @@ void removeSemanticsActionListener(
 )
 ```
 
-Removes a listener previously added with [addSemanticsActionListener].
+移除先前通过 [addSemanticsActionListener] 添加的监听器。
 
 ### removeSemanticsEnabledListener
 
@@ -151,9 +151,9 @@ Removes a listener previously added with [addSemanticsActionListener].
 void removeSemanticsEnabledListener(VoidCallback listener)
 ```
 
-Removes a `listener` added by [addSemanticsEnabledListener].
+移除通过 [addSemanticsEnabledListener] 添加的 `listener`。
 
-See also:
+另请参阅：
 
-- [ValueNotifier.removeListener], which documents how listeners are removed.
+- [ValueNotifier.removeListener]，其中记录了监听器的移除方式。
 

@@ -3,11 +3,11 @@ title: SemanticsService
 slug: SemanticsService-class
 ---
 
-Allows access to the platform's accessibility services.
+提供对平台无障碍服务的访问。
 
-Events sent by this service are handled by the platform-specific accessibility bridge in Flutter's engine.
+由此服务发送的事件由 Flutter 引擎中平台特定的无障碍桥接层处理。
 
-When possible, prefer using mechanisms like [Semantics] to implicitly trigger announcements over using this event.
+如有可能，应优先使用 [Semantics] 等机制隐式触发播报，而不是使用此事件。
 
 ## 静态方法
 
@@ -21,21 +21,21 @@ Future<void> announce(
 })
 ```
 
-Sends a semantic announcement.
+发送一次语义播报。
 
-This method is deprecated. Prefer using [sendAnnouncement] instead.
+此方法已弃用，请改用 [sendAnnouncement]。
 
 {@template flutter.semantics.service.announce}
-This should be used for announcement that are not seamlessly announced by the system as a result of a UI state change.
+此事件应用于那些不会因 UI 状态变化而被系统无缝播报的通知。
 
-For example a camera application can use this method to make accessibility announcements regarding objects in the viewfinder.
+例如，相机应用可以使用此方法，就取景器中的对象发出无障碍播报。
 
-The assertiveness level of the announcement is determined by [assertiveness]. Currently, this is only supported by the web engine and has no effect on other platforms. The default mode is [Assertiveness.polite].
+播报的强断言级别由 [assertiveness] 决定。目前，此设置仅在 Web 引擎上受支持，对其他平台没有效果。默认模式为 [Assertiveness.polite]。
 
-Not all platforms support announcements. Check to see if it is supported using [MediaQuery.supportsAnnounceOf] before calling this method.
+并非所有平台都支持播报功能。调用此方法前，请使用 [MediaQuery.supportsAnnounceOf] 检查是否受支持。
 
 ### Android
-Android has [deprecated announcement events][1] due to its disruptive behavior with TalkBack forcing it to clear its speech queue and speak the provided text. Instead, use mechanisms like [Semantics] to implicitly trigger announcements.
+Android 已经[弃用播报事件][1]，因为它会强制 TalkBack 清空其语音队列并朗读提供的文本，这种行为具有干扰性。请改用 [Semantics] 等机制来隐式触发播报。
 
 [1]: https://developer.android.com/reference/android/view/View#announceForAccessibility(java.lang.CharSequence)
 {@endtemplate}
@@ -51,9 +51,9 @@ Future<void> sendAnnouncement(
 })
 ```
 
-Sends a semantic announcement for a particular view.
+为特定视图发送一次语义播报。
 
-One can use [View.of] to get the current [FlutterView].
+可以使用 [View.of] 获取当前的 [FlutterView]。
 
 {@macro flutter.semantics.service.announce}
 
@@ -63,7 +63,7 @@ One can use [View.of] to get the current [FlutterView].
 Future<void> tooltip(String message)
 ```
 
-Sends a semantic announcement of a tooltip.
+发送一次工具提示的语义播报。
 
-Currently only honored on Android. The contents of [message] will be read by TalkBack.
+目前仅在 Android 上生效。[message] 的内容会由 TalkBack 朗读。
 

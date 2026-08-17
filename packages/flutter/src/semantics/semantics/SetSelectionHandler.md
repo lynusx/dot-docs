@@ -7,5 +7,5 @@ slug: SetSelectionHandler-typedef
 typedef SetSelectionHandler = void Function(TextSelection selection)
 ```
 
-Signature for the [SemanticsAction.setSelection] handlers to change the text selection (or re-position the cursor) to `selection`.
+[SemanticsAction.setSelection] 处理器的签名，用于将文本选区（或光标位置）更改为 `selection`。
 

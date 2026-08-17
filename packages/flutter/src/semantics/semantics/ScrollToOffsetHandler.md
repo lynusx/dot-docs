@@ -7,5 +7,5 @@ slug: ScrollToOffsetHandler-typedef
 typedef ScrollToOffsetHandler = void Function(Offset targetOffset)
 ```
 
-Signature for the [SemanticsAction.scrollToOffset] handlers to scroll the scrollable container to the given `targetOffset`.
+[SemanticsAction.scrollToOffset] 处理器的签名，用于将可滚动容器滚动到给定的 `targetOffset`。
 

@@ -7,9 +7,9 @@ slug: SemanticsNodeVisitor-typedef
 typedef SemanticsNodeVisitor = bool Function(SemanticsNode node)
 ```
 
-Signature for a function that is called for each [SemanticsNode].
+针对每个 [SemanticsNode] 调用的函数签名。
 
-Return false to stop visiting nodes.
+返回 false 以停止访问节点。
 
-Used by [SemanticsNode.visitChildren].
+由 [SemanticsNode.visitChildren] 使用。
 

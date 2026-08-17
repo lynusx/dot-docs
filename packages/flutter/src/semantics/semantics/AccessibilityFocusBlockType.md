@@ -3,20 +3,20 @@ title: AccessibilityFocusBlockType
 slug: AccessibilityFocusBlockType-enum
 ---
 
-Controls how accessibility focus is blocked.
+控制无障碍焦点的阻止方式。
 
-This is typically used to prevent screen readers from focusing on parts of the UI.
+通常用于阻止屏幕阅读器聚焦到 UI 的某些部分。
 
-Setting this property also blocks the reporting of keyboard focusability for the semantics node, but it does not affect the actual keyboard focus handled by [FocusNode].
+设置该属性还会阻止上报该语义节点的键盘可聚焦性，但不会影响由 [FocusNode] 处理的实际键盘焦点。
 
 ## 枚举值
 
 ### none
-Accessibility focus is **not blocked**.
+无障碍焦点**不会被阻止**。
 
 ### blockSubtree
-Blocks accessibility focus for the entire subtree.
+阻止整个子树的无障碍焦点。
 
 ### blockNode
-Blocks accessibility focus for the **current node only**. Its descendants may still be focusable.
+仅阻止**当前节点**的无障碍焦点，其后代节点仍可能是可聚焦的。
 

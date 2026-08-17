@@ -7,7 +7,7 @@ slug: SemanticsActionHandler-typedef
 typedef SemanticsActionHandler = void Function(Object? args)
 ```
 
-Signature for a handler of a [SemanticsAction].
+[SemanticsAction] 处理器的签名。
 
-Returned by [SemanticsConfiguration.getActionHandler].
+由 [SemanticsConfiguration.getActionHandler] 返回。
 

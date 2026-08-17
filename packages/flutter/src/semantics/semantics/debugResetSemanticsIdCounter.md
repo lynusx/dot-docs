@@ -7,5 +7,5 @@ slug: debugResetSemanticsIdCounter-function
 void debugResetSemanticsIdCounter()
 ```
 
-In tests use this function to reset the counter used to generate [SemanticsNode.id].
+在测试中使用此函数重置用于生成 [SemanticsNode.id] 的计数器。
 

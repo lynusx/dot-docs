@@ -7,7 +7,7 @@ slug: SemanticsUpdateCallback-typedef
 typedef SemanticsUpdateCallback = void Function(SemanticsUpdate update)
 ```
 
-Signature for a function that receives a semantics update and returns no result.
+接收语义更新且不返回结果的函数签名。
 
-Used by [SemanticsOwner.onSemanticsUpdate].
+由 [SemanticsOwner.onSemanticsUpdate] 使用。
 

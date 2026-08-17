@@ -8,11 +8,11 @@ typedef ChildSemanticsConfigurationsDelegate =
     ChildSemanticsConfigurationsResult Function(List<SemanticsConfiguration>)
 ```
 
-Signature for the [SemanticsConfiguration.childConfigurationsDelegate].
+[SemanticsConfiguration.childConfigurationsDelegate] 的签名。
 
-The input list contains all [SemanticsConfiguration]s that rendering children want to merge upward. One can tag a render child with a [SemanticsTag] and look up its [SemanticsConfiguration]s through [SemanticsConfiguration.tagsChildrenWith].
+输入列表包含渲染子节点希望向上合并的所有 [SemanticsConfiguration]。可以用 [SemanticsTag] 标记某个渲染子节点，再通过 [SemanticsConfiguration.tagsChildrenWith] 查找其 [SemanticsConfiguration]。
 
-The return value is the arrangement of these configs, including which configs continue to merge upward and which configs form sibling merge group.
+返回值表示这些配置的排列方式，包括哪些配置继续向上合并，哪些配置组成兄弟合并组。
 
-Use [ChildSemanticsConfigurationsResultBuilder] to generate the return value.
+使用 [ChildSemanticsConfigurationsResultBuilder] 生成返回值。
 

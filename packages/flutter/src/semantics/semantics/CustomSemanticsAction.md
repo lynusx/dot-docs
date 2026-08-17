@@ -3,19 +3,19 @@ title: CustomSemanticsAction
 slug: CustomSemanticsAction-class
 ---
 
-An identifier of a custom semantics action.
+自定义语义操作的标识符。
 
-Custom semantics actions can be provided to make complex user interactions more accessible. For instance, if an application has a drag-and-drop list that requires the user to press and hold an item to move it, users interacting with the application using a hardware switch may have difficulty. This can be made accessible by creating custom actions and pairing them with handlers that move a list item up or down in the list.
+可以提供自定义语义操作，使复杂的用户交互更易于无障碍访问。例如，如果应用有一个拖放列表，需要用户按住某项才能移动它，那么使用硬件开关与应用交互的用户可能会遇到困难。此时可以创建自定义操作，并将其与在列表中上移或下移某项的处理器配对，从而实现无障碍访问。
 
-In Android, these actions are presented in the local context menu. In iOS, these are presented in the radial context menu.
+在 Android 上，这些操作会显示在本地上下文菜单中；在 iOS 上，则会显示在径向上下文菜单中。
 
-Localization and text direction do not automatically apply to the provided label or hint.
+本地化和文本方向不会自动应用于所提供的 label 或 hint。
 
-Instances of this class should either be instantiated with const or new instances cached in static fields.
+此类的实例应使用 const 创建，或将新实例缓存在静态字段中。
 
-See also:
+另请参阅：
 
-- [SemanticsProperties], where the handler for a custom action is provided.
+- [SemanticsProperties]，可在其中提供自定义操作的处理器。
 
 ## 构造函数
 
@@ -25,9 +25,9 @@ See also:
 const CustomSemanticsAction({required String? label})
 ```
 
-Creates a new [CustomSemanticsAction].
+创建一个新的 [CustomSemanticsAction]。
 
-The [label] must not be empty.
+[label] 不得为空。
 
 ### overridingAction
 
@@ -38,9 +38,9 @@ const CustomSemanticsAction.overridingAction({
 })
 ```
 
-Creates a new [CustomSemanticsAction] that overrides a standard semantics action.
+创建一个覆盖标准语义操作的新 [CustomSemanticsAction]。
 
-The [hint] must not be empty.
+[hint] 不得为空。
 
 ## 静态方法
 
@@ -50,7 +50,7 @@ The [hint] must not be empty.
 CustomSemanticsAction? getAction(int id)
 ```
 
-Get the `action` for a given identifier.
+获取给定标识符对应的 `action`。
 
 ### getIdentifier
 
@@ -58,7 +58,7 @@ Get the `action` for a given identifier.
 int getIdentifier(CustomSemanticsAction action)
 ```
 
-Get the identifier for a given `action`.
+获取给定 `action` 对应的标识符。
 
 ### resetForTests
 
@@ -66,16 +66,16 @@ Get the identifier for a given `action`.
 void resetForTests()
 ```
 
-Resets internal state between tests. Does nothing if asserts are disabled.
+在测试之间重置内部状态。如果断言被禁用，则不执行任何操作。
 
 ## 实例属性
 
 ### action
-The standard semantics action this action replaces.
+此操作所替代的标准语义操作。
 
 ### hint
-The hint description of this custom semantics action.
+此自定义语义操作的提示描述。
 
 ### label
-The user readable name of this custom semantics action.
+此自定义语义操作的用户可读名称。
 

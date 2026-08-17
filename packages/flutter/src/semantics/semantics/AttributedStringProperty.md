@@ -3,7 +3,7 @@ title: AttributedStringProperty
 slug: AttributedStringProperty-class
 ---
 
-A [DiagnosticsProperty] for [AttributedString]s, which shows a string when there are no attributes, and more details otherwise.
+面向 [AttributedString] 的 [DiagnosticsProperty]，在没有属性时显示字符串本身，否则显示更多细节。
 
 ## 构造函数
 
@@ -21,14 +21,14 @@ AttributedStringProperty(
 })
 ```
 
-Create a diagnostics property for an [AttributedString] object.
+为 [AttributedString] 对象创建一个诊断属性。
 
-Such properties are used with [SemanticsData] objects.
+此类属性用于 [SemanticsData] 对象。
 
 ## 实例属性
 
 ### showWhenEmpty
-Whether to show the property when the [value] is an [AttributedString] whose [AttributedString.string] is the empty string.
+当 [value] 是一个 [AttributedString.string] 为空字符串的 [AttributedString] 时，是否显示该属性。
 
-This overrides [defaultValue].
+此设置会覆盖 [defaultValue]。
 

@@ -3,9 +3,9 @@ title: SemanticsNode
 slug: SemanticsNode-class
 ---
 
-A node that represents some semantic data.
+表示某些语义数据的节点。
 
-The semantics tree is maintained during the semantics phase of the pipeline (i.e., during [PipelineOwner.flushSemantics]), which happens after compositing. The semantics tree is then uploaded into the engine for use by assistive technology.
+语义树在流水线的语义阶段（即 [PipelineOwner.flushSemantics] 期间）维护，该阶段发生在合成之后。随后，语义树会被上传到引擎，供辅助技术使用。
 
 ## 构造函数
 
@@ -15,9 +15,9 @@ The semantics tree is maintained during the semantics phase of the pipeline (i.e
 SemanticsNode({Key? key, VoidCallback? showOnScreen})
 ```
 
-Creates a semantic node.
+创建一个语义节点。
 
-Each semantic node has a unique identifier that is assigned when the node is created.
+每个语义节点都有一个唯一标识符，该标识符在节点创建时被分配。
 
 ### root
 
@@ -29,143 +29,143 @@ SemanticsNode.root({
 })
 ```
 
-Creates a semantic node to represent the root of the semantics tree.
+创建一个代表语义树根节点的语义节点。
 
-The root node is assigned an identifier of zero.
+根节点被分配标识符 0。
 
 ## 实例属性
 
 ### areUserActionsBlocked
 no setter
-Whether the user can interact with this node in assistive technologies.
+用户是否可以在辅助技术中与此节点交互。
 
-This node can still receive accessibility focus even if this is true. Setting this to true prevents the user from activating pointer related [SemanticsAction]s, such as [SemanticsAction.tap] or [SemanticsAction.longPress].
+即使此值为 true，此节点仍可以获得无障碍焦点。将此值设为 true 会阻止用户激活与指针相关的 [SemanticsAction]，例如 [SemanticsAction.tap] 或 [SemanticsAction.longPress]。
 
 ### attached
 no setter
-Whether the semantics tree this node belongs to is attached to a [SemanticsOwner].
+此节点所属的语义树是否已附加到某个 [SemanticsOwner]。
 
-This becomes true during the call to [attach].
+此值在调用 [attach] 期间变为 true。
 
-This becomes false during the call to [detach].
+此值在调用 [detach] 期间变为 false。
 
 ### attributedDecreasedValue
 no setter
-The value in [AttributedString] format that [value] or [attributedValue] will have after a [SemanticsAction.decrease] action has been performed.
+执行 [SemanticsAction.decrease] 操作后 [value] 或 [attributedValue] 将拥有的值，采用 [AttributedString] 格式。
 
-This property is only valid if the [SemanticsAction.decrease] action is available on this node.
+仅当此节点上可执行 [SemanticsAction.decrease] 操作时，此属性才有效。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [decreasedValue], which exposes just the raw text.
+另请参阅 [decreasedValue]，它仅暴露原始文本。
 
 ### attributedHint
 no setter
-A brief description of the result of performing an action on this node in [AttributedString] format.
+对该节点执行操作后所产生结果的简要描述，采用 [AttributedString] 格式。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [hint], which exposes just the raw text.
+另请参阅 [hint]，它仅暴露原始文本。
 
 ### attributedIncreasedValue
 no setter
-The value in [AttributedString] format that [value] or [attributedValue] will have after a [SemanticsAction.increase] action has been performed.
+执行 [SemanticsAction.increase] 操作后 [value] 或 [attributedValue] 将拥有的值，采用 [AttributedString] 格式。
 
-This property is only valid if the [SemanticsAction.increase] action is available on this node.
+仅当此节点上可执行 [SemanticsAction.increase] 操作时，此属性才有效。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [increasedValue], which exposes just the raw text.
+另请参阅 [increasedValue]，它仅暴露原始文本。
 
 ### attributedLabel
 no setter
-A textual description of this node in [AttributedString] format.
+此节点的文本描述，采用 [AttributedString] 格式。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [label], which exposes just the raw text.
+另请参阅 [label]，它仅暴露原始文本。
 
 ### attributedValue
 no setter
-A textual description for the current value of the node in [AttributedString] format.
+该节点当前值的文本描述，采用 [AttributedString] 格式。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-See also [value], which exposes just the raw text.
+另请参阅 [value]，它仅暴露原始文本。
 
 ### childrenCount
 no setter
-The number of children this node has in hit-test(paint) order.
+此节点按命中测试（绘制）顺序排列的子节点数量。
 
 ### childrenCountInTraversalOrder
 no setter
-The number of children this node has in traversal order.
+此节点按遍历顺序排列的子节点数量。
 
 ### controlsNodes
 no setter
 {@template flutter.semantics.SemanticsNode.controlsNodes}
-The [SemanticsNode.identifier]s of widgets controlled by this node.
+此节点所控制组件的 [SemanticsNode.identifier]。
 {@endtemplate}
 
 {@macro flutter.semantics.SemanticsProperties.controlsNodes}
 
 ### currentValueLength
 no setter
-The current number of characters that have been entered into an editable text field.
+当前已输入到可编辑文本字段中的字符数。
 
-For the purpose of this function a character is defined as one Unicode scalar value.
+就此函数而言，字符定义为一个 Unicode 标量值。
 
-This should only be set when [SemanticsFlag.isTextField] is set. Must be set when [maxValueLength] is set.
+仅应在设置了 [SemanticsFlag.isTextField] 时设置此项。当设置了 [maxValueLength] 时，必须设置此项。
 
 ### debugIsDirty
 no setter
-When asserts are enabled, returns whether node is marked as dirty.
+启用断言时，返回该节点是否被标记为脏（dirty）。
 
-Otherwise, returns null.
+否则返回 null。
 
-This getter is intended for use in framework unit tests. Applications must not depend on its value.
+此 getter 仅供框架单元测试使用，应用程序不得依赖其值。
 
 ### decreasedValue
 no setter
-The value that [value] will have after a [SemanticsAction.decrease] action has been performed.
+执行 [SemanticsAction.decrease] 操作后 [value] 将拥有的值。
 
-This property is only valid if the [SemanticsAction.decrease] action is available on this node.
+仅当此节点上可执行 [SemanticsAction.decrease] 操作时，此属性才有效。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedDecreasedValue].
+此属性暴露 [attributedDecreasedValue] 的原始文本。
 
 ### depth
 no setter
-The depth of this node in the semantics tree.
+此节点在语义树中的深度。
 
-The depth of nodes in a tree monotonically increases as you traverse down the tree.  There's no guarantee regarding depth between siblings.
+在树中向下遍历时，节点的深度会单调递增。兄弟节点之间的深度没有任何保证。
 
-The depth is used to ensure that nodes are processed in depth order.
+深度用于确保节点按深度顺序被处理。
 
 ### flagsCollection
 no setter
-Semantics flags.
+语义标志。
 
 ### hasChildren
 no setter
-Whether this node has a non-zero number of children.
+此节点是否拥有非零数量的子节点。
 
 ### headingLevel
 no setter
-The level of the widget as a heading within the structural hierarchy of the screen. A value of 1 indicates the highest level of structural hierarchy. A value of 2 indicates the next level, and so on.
+该组件在屏幕结构层次中作为标题的级别。值为 1 表示最高的结构层级，值为 2 表示下一级，依此类推。
 
 ### hint
 no setter
-A brief description of the result of performing an action on this node.
+对该节点执行操作后所产生结果的简要描述。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedHint].
+此属性暴露 [attributedHint] 的原始文本。
 
 ### hintOverrides
 no setter
-Provides hint values which override the default hints on supported platforms.
+提供在受支持平台上覆盖默认提示的提示值。
 
 ### hitTestBehavior
 no setter
@@ -173,11 +173,11 @@ no setter
 
 ### id
 no setter
-The unique identifier for this node.
+此节点的唯一标识符。
 
-The root node has an id of zero. Other nodes are given a unique id when they are attached to a [SemanticsOwner]. If they are detached, their ids are invalid and should not be used.
+根节点的 id 为 0。其他节点在附加到 [SemanticsOwner] 时会被分配一个唯一 id。如果节点被分离，其 id 将失效，不应再使用。
 
-In rare circumstances, id may change if this node is detached and re-attached to the [SemanticsOwner]. This should only happen when the application has generated too many semantics nodes.
+在极少数情况下，如果此节点被分离后又重新附加到 [SemanticsOwner]，其 id 可能会发生变化。这种情况仅应在应用生成了过多语义节点时发生。
 
 ### identifier
 no setter
@@ -185,74 +185,74 @@ no setter
 
 ### increasedValue
 no setter
-The value that [value] will have after a [SemanticsAction.increase] action has been performed.
+执行 [SemanticsAction.increase] 操作后 [value] 将拥有的值。
 
-This property is only valid if the [SemanticsAction.increase] action is available on this node.
+仅当此节点上可执行 [SemanticsAction.increase] 操作时，此属性才有效。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedIncreasedValue].
+此属性暴露 [attributedIncreasedValue] 的原始文本。
 
 ### indexInParent
-The index of this node within the parent's list of semantic children.
+此节点在其父节点的语义子节点列表中的索引。
 
-This includes all semantic nodes, not just those currently in the child list. For example, if a scrollable has five children but the first two are not visible (and thus not included in the list of children), then the index of the last node will still be 4.
+这包括所有语义节点，而不仅仅是当前在子节点列表中的节点。例如，如果某个可滚动组件有五个子项，但前两个不可见（因而未包含在子节点列表中），那么最后一个节点的索引仍然是 4。
 
 ### inputType
 no setter
 {@template flutter.semantics.SemanticsNode.inputType}
-The input type for of a editable node.
+可编辑节点的输入类型。
 
-This property is only used when this node represents a text field.
+此属性仅在此节点表示文本字段时使用。
 
-Assistive technologies use this property to provide better information to users. For example, screen reader reads out the input type of text field when focused.
+辅助技术使用此属性向用户提供更好的信息。例如，屏幕阅读器在文本字段获得焦点时会朗读其输入类型。
 {@endtemplate}
 
 ### isInvisible
 no setter
-Whether the node is invisible.
+此节点是否不可见。
 
-A node whose [rect] is outside of the bounds of the screen and hence not reachable for users is considered invisible if its semantic information is not merged into a (partially) visible parent as indicated by [isMergedIntoParent].
+如果某个节点的 [rect] 位于屏幕边界之外、因而用户无法触及，并且其语义信息未按 [isMergedIntoParent] 所指示的那样合并到一个（部分）可见的父节点中，则认为该节点不可见。
 
-An invisible node can be safely dropped from the semantic tree without losing semantic information that is relevant for describing the content currently shown on screen.
+可以安全地将不可见节点从语义树中移除，而不会丢失与描述屏幕上当前显示内容相关的语义信息。
 
 ### isMergedIntoParent
 no setter
-Whether this node merges its semantic information into an ancestor node.
+此节点是否将其语义信息合并到某个祖先节点中。
 
-This value indicates whether this node has any ancestors with [mergeAllDescendantsIntoThisNode] set to true.
+此值表示此节点是否存在任何将 [mergeAllDescendantsIntoThisNode] 设为 true 的祖先节点。
 
 ### isMultiline
 no setter
-If this node represents a text field, this indicates whether or not it's a multiline text field.
+如果此节点表示一个文本字段，此属性表示它是否为多行文本字段。
 
 ### isPartOfNodeMerging
 no setter
-Whether this node is taking part in a merge of semantic information.
+此节点是否参与了语义信息的合并。
 
-This returns true if the node is either merged into an ancestor node or if decedent nodes are merged into this node.
+如果该节点被合并到某个祖先节点中，或者有后代节点被合并到此节点中，则返回 true。
 
-See also:
+另请参阅：
 
 - [isMergedIntoParent]
 - [mergeAllDescendantsIntoThisNode]
 
 ### key
-Uniquely identifies this node in the list of sibling nodes.
+在兄弟节点列表中唯一标识此节点。
 
-Keys are used during the construction of the semantics tree. They are not transferred to the engine.
+键（Key）用于语义树的构建过程，不会被传递给引擎。
 
 ### label
 no setter
-A textual description of this node.
+此节点的文本描述。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedLabel].
+此属性暴露 [attributedLabel] 的原始文本。
 
 ### linkUrl
 no setter
-The URL that this node links to.
+此节点所链接到的 URL。
 
 ### maxValue
 no setter
@@ -260,15 +260,15 @@ no setter
 
 ### maxValueLength
 no setter
-The maximum number of characters that can be entered into an editable text field.
+可以输入到可编辑文本字段中的最大字符数。
 
-For the purpose of this function a character is defined as one Unicode scalar value.
+就此函数而言，字符定义为一个 Unicode 标量值。
 
-This should only be set when [SemanticsFlag.isTextField] is set. Defaults to null, which means no limit is imposed on the text field.
+仅应在设置了 [SemanticsFlag.isTextField] 时设置此项。默认为 null，表示不对该文本字段施加限制。
 
 ### mergeAllDescendantsIntoThisNode
 no setter
-Whether this node and all of its descendants should be treated as one logical entity.
+此节点及其所有后代是否应被视为一个逻辑实体。
 
 ### minValue
 no setter
@@ -276,133 +276,133 @@ no setter
 
 ### owner
 no setter
-The owner for this node (null if unattached).
+此节点的所有者（如果未附加，则为 null）。
 
-The entire semantics tree that this node belongs to will have the same owner.
+此节点所属的整个语义树都拥有相同的所有者。
 
 ### parent
 no setter
-The parent of this node in the semantics tree.
+此节点在语义树中的父节点。
 
-The [parent] of the root node in the semantics tree is null.
+语义树中根节点的 [parent] 为 null。
 
 ### parentPaintClipRect
-The paint clip from an ancestor that was applied to this node.
+祖先节点应用于此节点的绘制裁剪区域。
 
-Expressed in the coordinate system of the node. May be null if no clip has been applied.
+以该节点的坐标系表示。如果未应用任何裁剪，则可能为 null。
 
-Descendant [SemanticsNode]s that are positioned outside of this rect will either be excluded from the semantics tree (if they have no overlap with [parentSemanticsClipRect]) or they will be included and marked as hidden (if they are overlapping with [parentSemanticsClipRect]).
+位于此矩形之外的后代 [SemanticsNode] 要么会被排除在语义树之外（如果它们与 [parentSemanticsClipRect] 没有重叠），要么会被包含在内并标记为隐藏（如果它们与 [parentSemanticsClipRect] 有重叠）。
 
-This rect is completely enclosed by [parentSemanticsClipRect].
+此矩形完全被 [parentSemanticsClipRect] 包含。
 
-If this rect is null [parentSemanticsClipRect] also has to be null.
+如果此矩形为 null，则 [parentSemanticsClipRect] 也必须为 null。
 
 ### parentSemanticsClipRect
-The semantic clip from an ancestor that was applied to this node.
+祖先节点应用于此节点的语义裁剪区域。
 
-Expressed in the coordinate system of the node. May be null if no clip has been applied.
+以该节点的坐标系表示。如果未应用任何裁剪，则可能为 null。
 
-Descendant [SemanticsNode]s that are positioned outside of this rect will be excluded from the semantics tree. Descendant [SemanticsNode]s that are overlapping with this rect, but are outside of [parentPaintClipRect] will be included in the tree, but they will be marked as hidden because they are assumed to be not visible on screen.
+位于此矩形之外的后代 [SemanticsNode] 会被排除在语义树之外。与此矩形有重叠、但位于 [parentPaintClipRect] 之外的后代 [SemanticsNode] 会被包含在树中，但会被标记为隐藏，因为它们被假定在屏幕上不可见。
 
-If this rect is null, all descendant [SemanticsNode]s outside of [parentPaintClipRect] will be excluded from the tree.
+如果此矩形为 null，则所有位于 [parentPaintClipRect] 之外的后代 [SemanticsNode] 都会被排除在树之外。
 
-If this rect is non-null it has to completely enclose [parentPaintClipRect]. If [parentPaintClipRect] is null this property is also null.
+如果此矩形非 null，则它必须完全包含 [parentPaintClipRect]。如果 [parentPaintClipRect] 为 null，则此属性也为 null。
 
 ### platformViewId
 no setter
-The id of the platform view, whose semantics nodes will be added as children to this node.
+该平台视图的 id，其语义节点将作为此节点的子节点被添加进来。
 
-If this value is non-null, the SemanticsNode must not have any children as those would be replaced by the semantics nodes of the referenced platform view.
+如果此值非 null，则该 SemanticsNode 不得拥有任何子节点，因为它们会被所引用平台视图的语义节点替换。
 
-See also:
+另请参阅：
 
-- [AndroidView], which is the platform view for Android.
-- [UiKitView], which is the platform view for iOS.
+- [AndroidView]，即 Android 上的平台视图。
+- [UiKitView]，即 iOS 上的平台视图。
 
 ### rect
 no setter
-The bounding box for this node in its coordinate system.
+此节点在其坐标系中的边界框。
 
 ### role
 no setter
 {@template flutter.semantics.SemanticsNode.role}
-The role this node represents
+此节点所代表的角色
 
-A semantics node's role helps assistive technologies, such as screen readers, understand and interact with the UI correctly.
+语义节点的角色有助于屏幕阅读器等辅助技术正确理解 UI 并与之交互。
 
-For a list of possible roles, see [SemanticsRole].
+有关可能角色的列表，请参阅 [SemanticsRole]。
 {@endtemplate}
 
 ### scrollChildCount
 no setter
-The total number of scrollable children that contribute to semantics.
+对语义有贡献的可滚动子项总数。
 
-If the number of children are unknown or unbounded, this value will be null.
+如果子项数量未知或无界，则此值为 null。
 
 ### scrollExtentMax
 no setter
-Indicates the maximum in-range value for [scrollPosition] if the node is scrollable.
+如果该节点可滚动，表示 [scrollPosition] 的有效范围内的最大值。
 
-This value may be infinity if the scroll is unbound.
+如果滚动是无界的，此值可能为无穷大。
 
-See also:
+另请参阅：
 
-- [ScrollPosition.maxScrollExtent], from where this value is usually taken.
+- [ScrollPosition.maxScrollExtent]，此值通常取自该处。
 
 ### scrollExtentMin
 no setter
-Indicates the minimum in-range value for [scrollPosition] if the node is scrollable.
+如果该节点可滚动，表示 [scrollPosition] 的有效范围内的最小值。
 
-This value may be infinity if the scroll is unbound.
+如果滚动是无界的，此值可能为无穷大。
 
-See also:
+另请参阅：
 
-- [ScrollPosition.minScrollExtent] from where this value is usually taken.
+- [ScrollPosition.minScrollExtent]，此值通常取自该处。
 
 ### scrollIndex
 no setter
-The index of the first visible semantic child of a scroll node.
+滚动节点中第一个可见语义子项的索引。
 
 ### scrollPosition
 no setter
-Indicates the current scrolling position in logical pixels if the node is scrollable.
+如果该节点可滚动，表示当前的滚动位置，单位为逻辑像素。
 
-The properties [scrollExtentMin] and [scrollExtentMax] indicate the valid in-range values for this property. The value for [scrollPosition] may (temporarily) be outside that range, e.g. during an overscroll.
+属性 [scrollExtentMin] 和 [scrollExtentMax] 表示该属性的有效范围。[scrollPosition] 的值可能（临时）超出该范围，例如在过度滚动期间。
 
-See also:
+另请参阅：
 
-- [ScrollPosition.pixels], from where this value is usually taken.
+- [ScrollPosition.pixels]，此值通常取自该处。
 
 ### sortKey
 no setter
-Determines the position of this node among its siblings in the traversal sort order.
+决定此节点在遍历排序顺序中，相对于其兄弟节点的位置。
 
-This is used to describe the order in which the semantic node should be traversed by the accessibility services on the platform (e.g. VoiceOver on iOS and TalkBack on Android).
+用于描述平台无障碍服务（例如 iOS 上的 VoiceOver 和 Android 上的 TalkBack）遍历该语义节点的顺序。
 
 ### tags
-The [SemanticsTag]s this node is tagged with.
+此节点被打上的 [SemanticsTag] 标签。
 
-Tags are used during the construction of the semantics tree. They are not transferred to the engine.
+标签用于语义树的构建过程，不会被传递给引擎。
 
 ### textDirection
 no setter
-The reading direction for [label], [value], [hint], [increasedValue], and [decreasedValue].
+[label]、[value]、[hint]、[increasedValue] 和 [decreasedValue] 的朗读方向。
 
 ### textSelection
 no setter
-The currently selected text (or the position of the cursor) within [value] if this node represents a text field.
+如果此节点表示一个文本字段，则为 [value] 中当前选中的文本（或光标位置）。
 
 ### tooltip
 no setter
-A textual description of the widget's tooltip.
+该组件工具提示的文本描述。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
 ### transform
 no setter
-The transform from this node's coordinate system to its parent's coordinate system.
+从此节点的坐标系到其父节点坐标系的变换。
 
-By default, the transform is null, which represents the identity transformation (i.e., that this node has the same coordinate system as its parent).
+默认情况下，该变换为 null，表示恒等变换（即此节点与其父节点拥有相同的坐标系）。
 
 ### traversalChildIdentifier
 no setter
@@ -410,9 +410,9 @@ no setter
 
 ### traversalParent
 no setter
-The real parent of this node in traversal order.
+此节点在遍历顺序中的真实父节点。
 
-This is useful for an [OverlayPortal] or a similar scenario where the node's hit-test parent (i.e., [parent]) and its traversal parent (i.e., [traversalParent]) are different. If this node indicates an overlay portal child, [traversalParent] is its overlay portal parent node in traversal order. Otherwise, it is the same as [parent]. The [traversalParent] is used when the transform of this node needs to be updated in traversal order.
+这在 [OverlayPortal] 或类似场景中很有用，此时节点的命中测试父节点（即 [parent]）与其遍历父节点（即 [traversalParent]）不同。如果此节点表示一个 overlay portal 子节点，则 [traversalParent] 是其在遍历顺序中的 overlay portal 父节点；否则，它与 [parent] 相同。当需要按遍历顺序更新此节点的变换时，会用到 [traversalParent]。
 
 ### traversalParentIdentifier
 no setter
@@ -424,11 +424,11 @@ no setter
 
 ### value
 no setter
-A textual description for the current value of the node.
+该节点当前值的文本描述。
 
-The reading direction is given by [textDirection].
+朗读方向由 [textDirection] 指定。
 
-This exposes the raw text of the [attributedValue].
+此属性暴露 [attributedValue] 的原始文本。
 
 ## 实例方法
 
@@ -438,7 +438,7 @@ This exposes the raw text of the [attributedValue].
 void attach(SemanticsOwner owner)
 ```
 
-Mark this node as attached to the given owner.
+将此节点标记为已附加到给定的所有者。
 
 ### debugListChildrenInOrder
 
@@ -448,7 +448,7 @@ List<SemanticsNode> debugListChildrenInOrder(
 )
 ```
 
-Returns the list of direct children of this node in the specified order.
+按指定顺序返回此节点的直接子节点列表。
 
 ### detach
 
@@ -456,7 +456,7 @@ Returns the list of direct children of this node in the specified order.
 void detach()
 ```
 
-Mark this node as detached from its owner.
+将此节点标记为已从其所有者分离。
 
 ### getSemanticsData
 
@@ -464,9 +464,9 @@ Mark this node as detached from its owner.
 SemanticsData getSemanticsData()
 ```
 
-Returns a summary of the semantics for this node.
+返回此节点语义的摘要。
 
-If this node has [mergeAllDescendantsIntoThisNode], then the returned data includes the information from this node's descendants. Otherwise, the returned data matches the data on this node.
+如果此节点设置了 [mergeAllDescendantsIntoThisNode]，则返回的数据会包含此节点后代的信息；否则，返回的数据与此节点上的数据一致。
 
 ### hasFlag
 
@@ -474,7 +474,7 @@ If this node has [mergeAllDescendantsIntoThisNode], then the returned data inclu
 bool hasFlag(SemanticsFlag flag)
 ```
 
-Whether this node currently has a given [SemanticsFlag].
+此节点当前是否具有给定的 [SemanticsFlag]。
 
 ### isTagged
 
@@ -482,7 +482,7 @@ Whether this node currently has a given [SemanticsFlag].
 bool isTagged(SemanticsTag tag)
 ```
 
-Whether this node is tagged with `tag`.
+此节点是否被打上了 `tag` 标签。
 
 ### sendEvent
 
@@ -490,9 +490,9 @@ Whether this node is tagged with `tag`.
 void sendEvent(SemanticsEvent event)
 ```
 
-Sends a [SemanticsEvent] associated with this [SemanticsNode].
+发送一个与此 [SemanticsNode] 关联的 [SemanticsEvent]。
 
-Semantics events should be sent to inform interested parties (like the accessibility system of the operating system) about changes to the UI.
+应发送语义事件，以将 UI 的变化告知感兴趣的各方（例如操作系统的无障碍系统）。
 
 ### toStringDeep
 
@@ -507,9 +507,9 @@ String toStringDeep({
 ```
 
 override
-Returns a string representation of this node and its descendants.
+返回此节点及其后代的字符串表示形式。
 
-The order in which the children of the [SemanticsNode] will be printed is controlled by the [childOrder] parameter.
+[SemanticsNode] 的子节点打印顺序由 [childOrder] 参数控制。
 
 ### updateWith
 
@@ -520,11 +520,11 @@ void updateWith({
 })
 ```
 
-Reconfigures the properties of this object to describe the configuration provided in the `config` argument and the children listed in the `childrenInInversePaintOrder` argument.
+重新配置此对象的属性，以描述 `config` 参数中提供的配置以及 `childrenInInversePaintOrder` 参数中列出的子节点。
 
-The arguments may be null; this represents an empty configuration (all values at their defaults, no children).
+这些参数可以为 null，表示一个空配置（所有值均为默认值，没有子节点）。
 
-No reference is kept to the [SemanticsConfiguration] object, but the child list is used as-is and should therefore not be changed after this call.
+不会保留对 [SemanticsConfiguration] 对象的引用，但子节点列表会被原样使用，因此在此调用之后不应再更改该列表。
 
 ### visitChildren
 
@@ -532,7 +532,7 @@ No reference is kept to the [SemanticsConfiguration] object, but the child list 
 void visitChildren(SemanticsNodeVisitor visitor)
 ```
 
-Visits the immediate children of this node.
+访问此节点的直接子节点。
 
-This function calls visitor for each immediate child until visitor returns false.
+此函数会对每个直接子节点调用 visitor，直到 visitor 返回 false 为止。
 

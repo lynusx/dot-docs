@@ -3,9 +3,9 @@ title: SemanticsEvent
 slug: SemanticsEvent-class
 ---
 
-An event sent by the application to notify interested listeners that something happened to the user interface (e.g. a view scrolled).
+应用发送的事件，用于通知感兴趣的监听器用户界面发生了某些变化（例如视图发生了滚动）。
 
-These events are usually interpreted by assistive technologies to give the user additional clues about the current state of the UI.
+这些事件通常由辅助技术解读，从而为用户提供有关 UI 当前状态的额外线索。
 
 ## 构造函数
 
@@ -15,16 +15,16 @@ These events are usually interpreted by assistive technologies to give the user 
 const SemanticsEvent(String type)
 ```
 
-Initializes internal fields.
+初始化内部字段。
 
-[type] is a string that identifies this class of [SemanticsEvent]s.
+[type] 是一个字符串，用于标识这一类 [SemanticsEvent]。
 
 ## 实例属性
 
 ### type
-The type of this event.
+此事件的类型。
 
-The type is used by the engine to translate this event into the appropriate native event (`UIAccessibility*Notification` on iOS and `AccessibilityEvent` on Android).
+引擎使用该类型将此事件转换为相应的原生事件（在 iOS 上为 `UIAccessibility*Notification`，在 Android 上为 `AccessibilityEvent`）。
 
 ## 实例方法
 
@@ -34,7 +34,7 @@ The type is used by the engine to translate this event into the appropriate nati
 Map<String, dynamic> getDataMap()
 ```
 
-Returns the event's data object.
+返回此事件的数据对象。
 
 ### toMap
 
@@ -42,7 +42,7 @@ Returns the event's data object.
 Map<String, dynamic> toMap({int? nodeId})
 ```
 
-Converts this event to a Map that can be encoded with [StandardMessageCodec].
+将此事件转换为可用 [StandardMessageCodec] 编码的 Map。
 
-[nodeId] is the unique identifier of the semantics node associated with the event, or null if the event is not associated with a semantics node.
+[nodeId] 是与该事件关联的语义节点的唯一标识符；如果该事件未关联任何语义节点，则为 null。
 

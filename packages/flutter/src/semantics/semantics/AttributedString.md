@@ -3,7 +3,7 @@ title: AttributedString
 slug: AttributedString-class
 ---
 
-A string that carries a list of [StringAttribute]s.
+携带一组 [StringAttribute] 列表的字符串。
 
 ## 构造函数
 
@@ -16,21 +16,21 @@ AttributedString(
 })
 ```
 
-Creates a attributed string.
+创建一个带属性的字符串。
 
-The [TextRange] in the [attributes] must be inside the length of the [string].
+[attributes] 中的 [TextRange] 必须在 [string] 的长度范围之内。
 
-The [attributes] must not be changed after the attributed string is created.
+创建该带属性字符串后，不得再修改 [attributes]。
 
 ## 实例属性
 
 ### attributes
-The attributes this string carries.
+此字符串携带的属性。
 
-The list must not be modified after this string is created.
+创建此字符串后，不得再修改该列表。
 
 ### string
-The plain string stored in the attributed string.
+存储在该带属性字符串中的纯文本字符串。
 
 ## 操作符
 
@@ -40,9 +40,9 @@ The plain string stored in the attributed string.
 AttributedString operator +(AttributedString other)
 ```
 
-Returns a new [AttributedString] by concatenate the operands
+通过拼接操作数返回一个新的 [AttributedString]。
 
-The string attribute list of the returned [AttributedString] will contains the string attributes from both operands with updated text ranges.
+返回的 [AttributedString] 的字符串属性列表将包含两个操作数中的字符串属性，且文本范围会相应更新。
 
 ### ==
 
@@ -51,5 +51,5 @@ bool operator ==(Object other)
 ```
 
 override
-Two [AttributedString]s are equal if their string and attributes are.
+当两个 [AttributedString] 的字符串和属性均相等时，二者相等。
 

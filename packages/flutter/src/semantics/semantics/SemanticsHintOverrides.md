@@ -3,9 +3,9 @@ title: SemanticsHintOverrides
 slug: SemanticsHintOverrides-class
 ---
 
-Provides hint values which override the default hints on supported platforms.
+提供在受支持平台上覆盖默认提示的提示值。
 
-On iOS, these values are always ignored.
+在 iOS 上，这些值始终会被忽略。
 
 ## 构造函数
 
@@ -15,29 +15,29 @@ On iOS, these values are always ignored.
 const SemanticsHintOverrides({String? onTapHint, String? onLongPressHint})
 ```
 
-Creates a semantics hint overrides.
+创建一个语义提示覆盖。
 
 ## 实例属性
 
 ### isNotEmpty
 no setter
-Whether there are any non-null hint values.
+是否存在任何非空的提示值。
 
 ### onLongPressHint
-The hint text for a long press action.
+长按操作的提示文本。
 
-If null, the standard hint is used instead.
+如果为 null，则改用标准提示。
 
-The hint should describe what happens when a long press occurs, not the manner in which the long press is accomplished.
+该提示应描述长按发生时会出现什么结果，而不是描述如何完成长按操作。
 
-Bad: 'Double tap and hold to show tooltip'. Good: 'show tooltip'.
+不推荐："Double tap and hold to show tooltip"。推荐："show tooltip"。
 
 ### onTapHint
-The hint text for a tap action.
+点击操作的提示文本。
 
-If null, the standard hint is used instead.
+如果为 null，则改用标准提示。
 
-The hint should describe what happens when a tap occurs, not the manner in which a tap is accomplished.
+该提示应描述点击发生时会出现什么结果，而不是描述如何完成点击操作。
 
-Bad: 'Double tap to show movies'. Good: 'show movies'.
+不推荐："Double tap to show movies"。推荐："show movies"。
 

@@ -3,9 +3,9 @@ title: TapSemanticEvent
 slug: TapSemanticEvent-class
 ---
 
-An event which triggers tap semantic feedback.
+触发点击语义反馈的事件。
 
-Currently only honored on Android. Triggers a tap specific sound when TalkBack is enabled.
+目前仅在 Android 上生效。当启用 TalkBack 时，会触发特定的点击音效。
 
 ## 构造函数
 
@@ -15,5 +15,5 @@ Currently only honored on Android. Triggers a tap specific sound when TalkBack i
 const TapSemanticEvent()
 ```
 
-Constructs an event that triggers a long-press semantic feedback by the platform.
+构造一个由平台触发长按语义反馈的事件。
 
