@@ -3,7 +3,7 @@ title: AssetManifest
 slug: AssetManifest-class
 ---
 
-Contains details about available assets and their variants. See [Resolution-aware image assets](https://flutter.dev/to/resolution-aware-images) to learn about asset variants and how to declare them.
+包含可用资源及其变体的详细信息。要了解资源变体及其声明方式，请参阅[分辨率感知的图片资源](https://flutter.dev/to/resolution-aware-images)。
 
 ## 静态方法
 
@@ -13,7 +13,7 @@ Contains details about available assets and their variants. See [Resolution-awar
 Future<AssetManifest> loadFromAssetBundle(AssetBundle bundle)
 ```
 
-Loads asset manifest data from an [AssetBundle] object and creates an [AssetManifest] object from that data.
+从 [AssetBundle] 对象加载资源清单数据，并根据该数据创建一个 [AssetManifest] 对象。
 
 ## 实例方法
 
@@ -23,9 +23,9 @@ Loads asset manifest data from an [AssetBundle] object and creates an [AssetMani
 List<AssetMetadata>? getAssetVariants(String key)
 ```
 
-Retrieves metadata about an asset and its variants. Returns null if the key was not found in the asset manifest.
+检索某个资源及其变体的元数据。如果在资源清单中找不到该键，则返回 null。
 
-This method considers a main asset to be a variant of itself. The returned list will include it if it exists.
+此方法将主资源视为其自身的一个变体。如果主资源存在，返回的列表中会包含它。
 
 ### listAssets
 
@@ -33,9 +33,8 @@ This method considers a main asset to be a variant of itself. The returned list 
 List<String> listAssets()
 ```
 
-Lists the keys of all main assets. This does not include assets that are variants of other assets.
+列出所有主资源的键。这不包括作为其他资源变体的资源。
 
-The logical key maps to the path of an asset specified in the pubspec.yaml file at build time.
+逻辑键映射到构建时 pubspec.yaml 文件中指定的资源路径。
 
-See [Specifying assets](https://docs.flutter.dev/ui/assets/assets-and-images#specifying-assets) and [Loading assets](https://docs.flutter.dev/ui/assets/assets-and-images#loading-assets) for more information.
-
+更多信息请参阅[指定资源](https://docs.flutter.dev/ui/assets/assets-and-images#specifying-assets)和[加载资源](https://docs.flutter.dev/ui/assets/assets-and-images#loading-assets)。

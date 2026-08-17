@@ -3,7 +3,7 @@ title: SystemSound
 slug: SystemSound-class
 ---
 
-Provides access to the library of short system specific sounds for common tasks.
+提供对一套用于常见任务的、系统特定短音效库的访问。
 
 ## 静态方法
 
@@ -13,7 +13,7 @@ Provides access to the library of short system specific sounds for common tasks.
 Future<void> play(SystemSoundType type)
 ```
 
-Play the specified system sound. If that sound is not present on the system, the call is ignored.
+播放指定的系统音效。如果该系统上不存在这个音效，此调用会被忽略。
 
-The web platform currently does not support playing sounds, so this call will yield no behavior on that platform.
+Web 平台目前不支持播放音效，因此此调用在该平台上不会产生任何行为。
 

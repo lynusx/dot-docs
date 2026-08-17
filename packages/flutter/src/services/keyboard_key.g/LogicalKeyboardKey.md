@@ -3,26 +3,26 @@ title: LogicalKeyboardKey
 slug: LogicalKeyboardKey-class
 ---
 
-A class with static values that describe the keys that are returned from [RawKeyEvent.logicalKey].
+一个具有静态值的类，用于描述从 [RawKeyEvent.logicalKey] 返回的按键。
 
-These represent *logical* keys, which are keys which are interpreted in the context of any modifiers, modes, or keyboard layouts which may be in effect.
+这些值表示*逻辑*按键，即在当前生效的任何修饰键、模式或键盘布局的上下文中被解释的按键。
 
-This is contrast to [PhysicalKeyboardKey], which represents a physical key in a particular location on the keyboard, without regard for the modifier state, mode, or keyboard layout.
+这与 [PhysicalKeyboardKey] 形成对比，后者表示键盘上某个特定位置的物理按键，不考虑修饰键状态、模式或键盘布局。
 
-As an example, if you wanted to implement an app where the "Q" key "quit" something, you'd want to look at the logical key to detect this, since you would like to have it match the key with "Q" on it, instead of always looking for "the key next to the TAB key", since on a French keyboard, the key next to the TAB key has an "A" on it.
+举例来说，如果你想实现一个应用，其中按 "Q" 键会"退出"某个功能，那么你需要查看逻辑按键来检测这一点，因为你希望它匹配标有 "Q" 的按键，而不是始终查找"TAB 键旁边的按键"——因为在法语键盘上，TAB 键旁边的按键标的是 "A"。
 
-Conversely, if you wanted a game where the key next to the CAPS LOCK (the "A" key on a QWERTY keyboard) moved the player to the left, you'd want to look at the physical key to make sure that regardless of the character the key produces, you got the key that is in that location on the keyboard.
+反过来，如果你想做一个游戏，让 CAPS LOCK 旁边的按键（在 QWERTY 键盘上是 "A" 键）控制玩家向左移动，那么你需要查看物理按键，以确保无论该按键产生什么字符，你得到的都是键盘上该位置的按键。
 
 {@tool dartpad}
-This example shows how to detect if the user has selected the logical "Q" key and handle the key if they have.
+此示例展示了如何检测用户是否选择了逻辑 "Q" 键，并在选中时进行处理。
 
 ** See code in examples/api/lib/services/keyboard_key/logical_keyboard_key.0.dart **
 {@end-tool}
-See also:
+另请参阅：
 
-- [RawKeyEvent], the keyboard event object received by widgets that listen to keyboard events.
-- [Focus.onKey], the handler on a widget that lets you handle key events.
-- [RawKeyboardListener], a widget used to listen to keyboard events (but not handle them).
+- [RawKeyEvent]，监听键盘事件的组件所接收的键盘事件对象。
+- [Focus.onKey]，组件上用于处理按键事件的处理程序。
+- [RawKeyboardListener]，一个用于监听（但不处理）键盘事件的组件。
 
 ## 构造函数
 
@@ -32,2303 +32,2303 @@ See also:
 const LogicalKeyboardKey(int keyId)
 ```
 
-Creates a new LogicalKeyboardKey object for a key ID.
+为某个按键 ID 创建一个新的 LogicalKeyboardKey 对象。
 
 ## 静态属性
 
 ### abort
-Represents the logical "Abort" key on the keyboard.
+表示键盘上的逻辑按键“Abort”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### accel
-Represents the logical "Accel" key on the keyboard.
+表示键盘上的逻辑按键“Accel”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### accept
-Represents the logical "Accept" key on the keyboard.
+表示键盘上的逻辑按键“Accept”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### add
-Represents the logical "Add" key on the keyboard.
+表示键盘上的逻辑按键“Add”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### again
-Represents the logical "Again" key on the keyboard.
+表示键盘上的逻辑按键“Again”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### allCandidates
-Represents the logical "All Candidates" key on the keyboard.
+表示键盘上的逻辑按键“All Candidates”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### alphanumeric
-Represents the logical "Alphanumeric" key on the keyboard.
+表示键盘上的逻辑按键“Alphanumeric”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### alt
-Represents the logical "Alt" key on the keyboard.
+表示键盘上的逻辑按键“Alt”。
 
-This key represents the union of the keys {altLeft, altRight} when comparing keys. This key will never be generated directly, its main use is in defining key maps.
+此键代表比较按键时 {altLeft, altRight} 的并集，该键不会被直接生成，主要用于定义按键映射。
 
 ### altGraph
-Represents the logical "Alt Graph" key on the keyboard.
+表示键盘上的逻辑按键“Alt Graph”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### altLeft
-Represents the logical "Alt Left" key on the keyboard.
+表示键盘上的逻辑按键“Alt Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### altRight
-Represents the logical "Alt Right" key on the keyboard.
+表示键盘上的逻辑按键“Alt Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### ampersand
-Represents the logical "Ampersand" key on the keyboard.
+表示键盘上的逻辑按键“Ampersand”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### androidPlane
-The plane value for the private keys defined by the Android embedding.
+为 Android 嵌入层定义的私有按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### appSwitch
-Represents the logical "App Switch" key on the keyboard.
+表示键盘上的逻辑按键“App Switch”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### arrowDown
-Represents the logical "Arrow Down" key on the keyboard.
+表示键盘上的逻辑按键“Arrow Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### arrowLeft
-Represents the logical "Arrow Left" key on the keyboard.
+表示键盘上的逻辑按键“Arrow Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### arrowRight
-Represents the logical "Arrow Right" key on the keyboard.
+表示键盘上的逻辑按键“Arrow Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### arrowUp
-Represents the logical "Arrow Up" key on the keyboard.
+表示键盘上的逻辑按键“Arrow Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### asterisk
-Represents the logical "Asterisk" key on the keyboard.
+表示键盘上的逻辑按键“Asterisk”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### at
-Represents the logical "At" key on the keyboard.
+表示键盘上的逻辑按键“At”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### attn
-Represents the logical "Attn" key on the keyboard.
+表示键盘上的逻辑按键“Attn”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioBalanceLeft
-Represents the logical "Audio Balance Left" key on the keyboard.
+表示键盘上的逻辑按键“Audio Balance Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioBalanceRight
-Represents the logical "Audio Balance Right" key on the keyboard.
+表示键盘上的逻辑按键“Audio Balance Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioBassBoostDown
-Represents the logical "Audio Bass Boost Down" key on the keyboard.
+表示键盘上的逻辑按键“Audio Bass Boost Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioBassBoostToggle
-Represents the logical "Audio Bass Boost Toggle" key on the keyboard.
+表示键盘上的逻辑按键“Audio Bass Boost Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioBassBoostUp
-Represents the logical "Audio Bass Boost Up" key on the keyboard.
+表示键盘上的逻辑按键“Audio Bass Boost Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioFaderFront
-Represents the logical "Audio Fader Front" key on the keyboard.
+表示键盘上的逻辑按键“Audio Fader Front”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioFaderRear
-Represents the logical "Audio Fader Rear" key on the keyboard.
+表示键盘上的逻辑按键“Audio Fader Rear”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioSurroundModeNext
-Represents the logical "Audio Surround Mode Next" key on the keyboard.
+表示键盘上的逻辑按键“Audio Surround Mode Next”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioTrebleDown
-Represents the logical "Audio Treble Down" key on the keyboard.
+表示键盘上的逻辑按键“Audio Treble Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioTrebleUp
-Represents the logical "Audio Treble Up" key on the keyboard.
+表示键盘上的逻辑按键“Audio Treble Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioVolumeDown
-Represents the logical "Audio Volume Down" key on the keyboard.
+表示键盘上的逻辑按键“Audio Volume Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioVolumeMute
-Represents the logical "Audio Volume Mute" key on the keyboard.
+表示键盘上的逻辑按键“Audio Volume Mute”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### audioVolumeUp
-Represents the logical "Audio Volume Up" key on the keyboard.
+表示键盘上的逻辑按键“Audio Volume Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### avrInput
-Represents the logical "AVR Input" key on the keyboard.
+表示键盘上的逻辑按键“AVR Input”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### avrPower
-Represents the logical "AVR Power" key on the keyboard.
+表示键盘上的逻辑按键“AVR Power”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### backquote
-Represents the logical "Backquote" key on the keyboard.
+表示键盘上的逻辑按键“Backquote”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### backslash
-Represents the logical "Backslash" key on the keyboard.
+表示键盘上的逻辑按键“Backslash”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### backspace
-Represents the logical "Backspace" key on the keyboard.
+表示键盘上的逻辑按键“Backspace”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### bar
-Represents the logical "Bar" key on the keyboard.
+表示键盘上的逻辑按键“Bar”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### braceLeft
-Represents the logical "Brace Left" key on the keyboard.
+表示键盘上的逻辑按键“Brace Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### braceRight
-Represents the logical "Brace Right" key on the keyboard.
+表示键盘上的逻辑按键“Brace Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### bracketLeft
-Represents the logical "Bracket Left" key on the keyboard.
+表示键盘上的逻辑按键“Bracket Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### bracketRight
-Represents the logical "Bracket Right" key on the keyboard.
+表示键盘上的逻辑按键“Bracket Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### brightnessDown
-Represents the logical "Brightness Down" key on the keyboard.
+表示键盘上的逻辑按键“Brightness Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### brightnessUp
-Represents the logical "Brightness Up" key on the keyboard.
+表示键盘上的逻辑按键“Brightness Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### browserBack
-Represents the logical "Browser Back" key on the keyboard.
+表示键盘上的逻辑按键“Browser Back”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### browserFavorites
-Represents the logical "Browser Favorites" key on the keyboard.
+表示键盘上的逻辑按键“Browser Favorites”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### browserForward
-Represents the logical "Browser Forward" key on the keyboard.
+表示键盘上的逻辑按键“Browser Forward”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### browserHome
-Represents the logical "Browser Home" key on the keyboard.
+表示键盘上的逻辑按键“Browser Home”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### browserRefresh
-Represents the logical "Browser Refresh" key on the keyboard.
+表示键盘上的逻辑按键“Browser Refresh”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### browserSearch
-Represents the logical "Browser Search" key on the keyboard.
+表示键盘上的逻辑按键“Browser Search”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### browserStop
-Represents the logical "Browser Stop" key on the keyboard.
+表示键盘上的逻辑按键“Browser Stop”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### call
-Represents the logical "Call" key on the keyboard.
+表示键盘上的逻辑按键“Call”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### camera
-Represents the logical "Camera" key on the keyboard.
+表示键盘上的逻辑按键“Camera”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### cameraFocus
-Represents the logical "Camera Focus" key on the keyboard.
+表示键盘上的逻辑按键“Camera Focus”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### cancel
-Represents the logical "Cancel" key on the keyboard.
+表示键盘上的逻辑按键“Cancel”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### capsLock
-Represents the logical "Caps Lock" key on the keyboard.
+表示键盘上的逻辑按键“Caps Lock”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### caret
-Represents the logical "Caret" key on the keyboard.
+表示键盘上的逻辑按键“Caret”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### channelDown
-Represents the logical "Channel Down" key on the keyboard.
+表示键盘上的逻辑按键“Channel Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### channelUp
-Represents the logical "Channel Up" key on the keyboard.
+表示键盘上的逻辑按键“Channel Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### clear
-Represents the logical "Clear" key on the keyboard.
+表示键盘上的逻辑按键“Clear”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### close
-Represents the logical "Close" key on the keyboard.
+表示键盘上的逻辑按键“Close”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### closedCaptionToggle
-Represents the logical "Closed Caption Toggle" key on the keyboard.
+表示键盘上的逻辑按键“Closed Caption Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### codeInput
-Represents the logical "Code Input" key on the keyboard.
+表示键盘上的逻辑按键“Code Input”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### colon
-Represents the logical "Colon" key on the keyboard.
+表示键盘上的逻辑按键“Colon”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### colorF0Red
-Represents the logical "Color F0 Red" key on the keyboard.
+表示键盘上的逻辑按键“Color F0 Red”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### colorF1Green
-Represents the logical "Color F1 Green" key on the keyboard.
+表示键盘上的逻辑按键“Color F1 Green”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### colorF2Yellow
-Represents the logical "Color F2 Yellow" key on the keyboard.
+表示键盘上的逻辑按键“Color F2 Yellow”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### colorF3Blue
-Represents the logical "Color F3 Blue" key on the keyboard.
+表示键盘上的逻辑按键“Color F3 Blue”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### colorF4Grey
-Represents the logical "Color F4 Grey" key on the keyboard.
+表示键盘上的逻辑按键“Color F4 Grey”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### colorF5Brown
-Represents the logical "Color F5 Brown" key on the keyboard.
+表示键盘上的逻辑按键“Color F5 Brown”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### comma
-Represents the logical "Comma" key on the keyboard.
+表示键盘上的逻辑按键“Comma”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### compose
-Represents the logical "Compose" key on the keyboard.
+表示键盘上的逻辑按键“Compose”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### contextMenu
-Represents the logical "Context Menu" key on the keyboard.
+表示键盘上的逻辑按键“Context Menu”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### control
-Represents the logical "Control" key on the keyboard.
+表示键盘上的逻辑按键“Control”。
 
-This key represents the union of the keys {controlLeft, controlRight} when comparing keys. This key will never be generated directly, its main use is in defining key maps.
+此键代表比较按键时 {controlLeft, controlRight} 的并集，该键不会被直接生成，主要用于定义按键映射。
 
 ### controlLeft
-Represents the logical "Control Left" key on the keyboard.
+表示键盘上的逻辑按键“Control Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### controlRight
-Represents the logical "Control Right" key on the keyboard.
+表示键盘上的逻辑按键“Control Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### convert
-Represents the logical "Convert" key on the keyboard.
+表示键盘上的逻辑按键“Convert”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### copy
-Represents the logical "Copy" key on the keyboard.
+表示键盘上的逻辑按键“Copy”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### crSel
-Represents the logical "Cr Sel" key on the keyboard.
+表示键盘上的逻辑按键“Cr Sel”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### cut
-Represents the logical "Cut" key on the keyboard.
+表示键盘上的逻辑按键“Cut”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### delete
-Represents the logical "Delete" key on the keyboard.
+表示键盘上的逻辑按键“Delete”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit0
-Represents the logical "Digit 0" key on the keyboard.
+表示键盘上的逻辑按键“Digit 0”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit1
-Represents the logical "Digit 1" key on the keyboard.
+表示键盘上的逻辑按键“Digit 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit2
-Represents the logical "Digit 2" key on the keyboard.
+表示键盘上的逻辑按键“Digit 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit3
-Represents the logical "Digit 3" key on the keyboard.
+表示键盘上的逻辑按键“Digit 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit4
-Represents the logical "Digit 4" key on the keyboard.
+表示键盘上的逻辑按键“Digit 4”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit5
-Represents the logical "Digit 5" key on the keyboard.
+表示键盘上的逻辑按键“Digit 5”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit6
-Represents the logical "Digit 6" key on the keyboard.
+表示键盘上的逻辑按键“Digit 6”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit7
-Represents the logical "Digit 7" key on the keyboard.
+表示键盘上的逻辑按键“Digit 7”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit8
-Represents the logical "Digit 8" key on the keyboard.
+表示键盘上的逻辑按键“Digit 8”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### digit9
-Represents the logical "Digit 9" key on the keyboard.
+表示键盘上的逻辑按键“Digit 9”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### dimmer
-Represents the logical "Dimmer" key on the keyboard.
+表示键盘上的逻辑按键“Dimmer”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### displaySwap
-Represents the logical "Display Swap" key on the keyboard.
+表示键盘上的逻辑按键“Display Swap”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### dollar
-Represents the logical "Dollar" key on the keyboard.
+表示键盘上的逻辑按键“Dollar”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### dvr
-Represents the logical "DVR" key on the keyboard.
+表示键盘上的逻辑按键“DVR”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### eisu
-Represents the logical "Eisu" key on the keyboard.
+表示键盘上的逻辑按键“Eisu”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### eject
-Represents the logical "Eject" key on the keyboard.
+表示键盘上的逻辑按键“Eject”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### end
-Represents the logical "End" key on the keyboard.
+表示键盘上的逻辑按键“End”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### endCall
-Represents the logical "End Call" key on the keyboard.
+表示键盘上的逻辑按键“End Call”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### enter
-Represents the logical "Enter" key on the keyboard.
+表示键盘上的逻辑按键“Enter”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### equal
-Represents the logical "Equal" key on the keyboard.
+表示键盘上的逻辑按键“Equal”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### eraseEof
-Represents the logical "Erase Eof" key on the keyboard.
+表示键盘上的逻辑按键“Erase Eof”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### escape
-Represents the logical "Escape" key on the keyboard.
+表示键盘上的逻辑按键“Escape”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### exSel
-Represents the logical "Ex Sel" key on the keyboard.
+表示键盘上的逻辑按键“Ex Sel”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### exclamation
-Represents the logical "Exclamation" key on the keyboard.
+表示键盘上的逻辑按键“Exclamation”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### execute
-Represents the logical "Execute" key on the keyboard.
+表示键盘上的逻辑按键“Execute”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### exit
-Represents the logical "Exit" key on the keyboard.
+表示键盘上的逻辑按键“Exit”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f1
-Represents the logical "F1" key on the keyboard.
+表示键盘上的逻辑按键“F1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f10
-Represents the logical "F10" key on the keyboard.
+表示键盘上的逻辑按键“F10”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f11
-Represents the logical "F11" key on the keyboard.
+表示键盘上的逻辑按键“F11”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f12
-Represents the logical "F12" key on the keyboard.
+表示键盘上的逻辑按键“F12”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f13
-Represents the logical "F13" key on the keyboard.
+表示键盘上的逻辑按键“F13”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f14
-Represents the logical "F14" key on the keyboard.
+表示键盘上的逻辑按键“F14”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f15
-Represents the logical "F15" key on the keyboard.
+表示键盘上的逻辑按键“F15”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f16
-Represents the logical "F16" key on the keyboard.
+表示键盘上的逻辑按键“F16”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f17
-Represents the logical "F17" key on the keyboard.
+表示键盘上的逻辑按键“F17”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f18
-Represents the logical "F18" key on the keyboard.
+表示键盘上的逻辑按键“F18”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f19
-Represents the logical "F19" key on the keyboard.
+表示键盘上的逻辑按键“F19”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f2
-Represents the logical "F2" key on the keyboard.
+表示键盘上的逻辑按键“F2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f20
-Represents the logical "F20" key on the keyboard.
+表示键盘上的逻辑按键“F20”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f21
-Represents the logical "F21" key on the keyboard.
+表示键盘上的逻辑按键“F21”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f22
-Represents the logical "F22" key on the keyboard.
+表示键盘上的逻辑按键“F22”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f23
-Represents the logical "F23" key on the keyboard.
+表示键盘上的逻辑按键“F23”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f24
-Represents the logical "F24" key on the keyboard.
+表示键盘上的逻辑按键“F24”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f3
-Represents the logical "F3" key on the keyboard.
+表示键盘上的逻辑按键“F3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f4
-Represents the logical "F4" key on the keyboard.
+表示键盘上的逻辑按键“F4”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f5
-Represents the logical "F5" key on the keyboard.
+表示键盘上的逻辑按键“F5”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f6
-Represents the logical "F6" key on the keyboard.
+表示键盘上的逻辑按键“F6”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f7
-Represents the logical "F7" key on the keyboard.
+表示键盘上的逻辑按键“F7”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f8
-Represents the logical "F8" key on the keyboard.
+表示键盘上的逻辑按键“F8”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### f9
-Represents the logical "F9" key on the keyboard.
+表示键盘上的逻辑按键“F9”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteClear0
-Represents the logical "Favorite Clear 0" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Clear 0”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteClear1
-Represents the logical "Favorite Clear 1" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Clear 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteClear2
-Represents the logical "Favorite Clear 2" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Clear 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteClear3
-Represents the logical "Favorite Clear 3" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Clear 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteRecall0
-Represents the logical "Favorite Recall 0" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Recall 0”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteRecall1
-Represents the logical "Favorite Recall 1" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Recall 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteRecall2
-Represents the logical "Favorite Recall 2" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Recall 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteRecall3
-Represents the logical "Favorite Recall 3" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Recall 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteStore0
-Represents the logical "Favorite Store 0" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Store 0”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteStore1
-Represents the logical "Favorite Store 1" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Store 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteStore2
-Represents the logical "Favorite Store 2" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Store 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### favoriteStore3
-Represents the logical "Favorite Store 3" key on the keyboard.
+表示键盘上的逻辑按键“Favorite Store 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### finalMode
-Represents the logical "Final Mode" key on the keyboard.
+表示键盘上的逻辑按键“Final Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### find
-Represents the logical "Find" key on the keyboard.
+表示键盘上的逻辑按键“Find”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### flutterPlane
-The plane value for keys defined by Flutter.
+为 Flutter 定义的按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### fn
-Represents the logical "Fn" key on the keyboard.
+表示键盘上的逻辑按键“Fn”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### fnLock
-Represents the logical "Fn Lock" key on the keyboard.
+表示键盘上的逻辑按键“Fn Lock”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### fuchsiaPlane
-The plane value for the private keys defined by the Fuchsia embedding.
+为 Fuchsia 嵌入层定义的私有按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### gameButton1
-Represents the logical "Game Button 1" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton10
-Represents the logical "Game Button 10" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 10”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton11
-Represents the logical "Game Button 11" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 11”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton12
-Represents the logical "Game Button 12" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 12”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton13
-Represents the logical "Game Button 13" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 13”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton14
-Represents the logical "Game Button 14" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 14”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton15
-Represents the logical "Game Button 15" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 15”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton16
-Represents the logical "Game Button 16" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 16”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton2
-Represents the logical "Game Button 2" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton3
-Represents the logical "Game Button 3" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton4
-Represents the logical "Game Button 4" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 4”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton5
-Represents the logical "Game Button 5" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 5”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton6
-Represents the logical "Game Button 6" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 6”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton7
-Represents the logical "Game Button 7" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 7”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton8
-Represents the logical "Game Button 8" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 8”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButton9
-Represents the logical "Game Button 9" key on the keyboard.
+表示键盘上的逻辑按键“Game Button 9”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonA
-Represents the logical "Game Button A" key on the keyboard.
+表示键盘上的逻辑按键“Game Button A”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonB
-Represents the logical "Game Button B" key on the keyboard.
+表示键盘上的逻辑按键“Game Button B”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonC
-Represents the logical "Game Button C" key on the keyboard.
+表示键盘上的逻辑按键“Game Button C”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonLeft1
-Represents the logical "Game Button Left 1" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Left 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonLeft2
-Represents the logical "Game Button Left 2" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Left 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonMode
-Represents the logical "Game Button Mode" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonRight1
-Represents the logical "Game Button Right 1" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Right 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonRight2
-Represents the logical "Game Button Right 2" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Right 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonSelect
-Represents the logical "Game Button Select" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Select”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonStart
-Represents the logical "Game Button Start" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Start”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonThumbLeft
-Represents the logical "Game Button Thumb Left" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Thumb Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonThumbRight
-Represents the logical "Game Button Thumb Right" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Thumb Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonX
-Represents the logical "Game Button X" key on the keyboard.
+表示键盘上的逻辑按键“Game Button X”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonY
-Represents the logical "Game Button Y" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Y”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gameButtonZ
-Represents the logical "Game Button Z" key on the keyboard.
+表示键盘上的逻辑按键“Game Button Z”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### glfwPlane
-The plane value for the private keys defined by the GLFW embedding.
+为 GLFW 嵌入层定义的私有按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### goBack
-Represents the logical "Go Back" key on the keyboard.
+表示键盘上的逻辑按键“Go Back”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### goHome
-Represents the logical "Go Home" key on the keyboard.
+表示键盘上的逻辑按键“Go Home”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### greater
-Represents the logical "Greater" key on the keyboard.
+表示键盘上的逻辑按键“Greater”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### groupFirst
-Represents the logical "Group First" key on the keyboard.
+表示键盘上的逻辑按键“Group First”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### groupLast
-Represents the logical "Group Last" key on the keyboard.
+表示键盘上的逻辑按键“Group Last”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### groupNext
-Represents the logical "Group Next" key on the keyboard.
+表示键盘上的逻辑按键“Group Next”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### groupPrevious
-Represents the logical "Group Previous" key on the keyboard.
+表示键盘上的逻辑按键“Group Previous”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### gtkPlane
-The plane value for the private keys defined by the Gtk embedding.
+为 Gtk 嵌入层定义的私有按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### guide
-Represents the logical "Guide" key on the keyboard.
+表示键盘上的逻辑按键“Guide”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### guideNextDay
-Represents the logical "Guide Next Day" key on the keyboard.
+表示键盘上的逻辑按键“Guide Next Day”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### guidePreviousDay
-Represents the logical "Guide Previous Day" key on the keyboard.
+表示键盘上的逻辑按键“Guide Previous Day”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### hangulMode
-Represents the logical "Hangul Mode" key on the keyboard.
+表示键盘上的逻辑按键“Hangul Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### hanjaMode
-Represents the logical "Hanja Mode" key on the keyboard.
+表示键盘上的逻辑按键“Hanja Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### hankaku
-Represents the logical "Hankaku" key on the keyboard.
+表示键盘上的逻辑按键“Hankaku”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### headsetHook
-Represents the logical "Headset Hook" key on the keyboard.
+表示键盘上的逻辑按键“Headset Hook”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### help
-Represents the logical "Help" key on the keyboard.
+表示键盘上的逻辑按键“Help”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### hibernate
-Represents the logical "Hibernate" key on the keyboard.
+表示键盘上的逻辑按键“Hibernate”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### hiragana
-Represents the logical "Hiragana" key on the keyboard.
+表示键盘上的逻辑按键“Hiragana”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### hiraganaKatakana
-Represents the logical "Hiragana Katakana" key on the keyboard.
+表示键盘上的逻辑按键“Hiragana Katakana”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### home
-Represents the logical "Home" key on the keyboard.
+表示键盘上的逻辑按键“Home”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### hyper
-Represents the logical "Hyper" key on the keyboard.
+表示键盘上的逻辑按键“Hyper”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### info
-Represents the logical "Info" key on the keyboard.
+表示键盘上的逻辑按键“Info”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### insert
-Represents the logical "Insert" key on the keyboard.
+表示键盘上的逻辑按键“Insert”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### instantReplay
-Represents the logical "Instant Replay" key on the keyboard.
+表示键盘上的逻辑按键“Instant Replay”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### intlBackslash
-Represents the logical "Intl Backslash" key on the keyboard.
+表示键盘上的逻辑按键“Intl Backslash”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### intlRo
-Represents the logical "Intl Ro" key on the keyboard.
+表示键盘上的逻辑按键“Intl Ro”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### intlYen
-Represents the logical "Intl Yen" key on the keyboard.
+表示键盘上的逻辑按键“Intl Yen”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### iosPlane
-The plane value for the private keys defined by the iOS embedding.
+为 iOS 嵌入层定义的私有按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### junjaMode
-Represents the logical "Junja Mode" key on the keyboard.
+表示键盘上的逻辑按键“Junja Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### kanaMode
-Represents the logical "Kana Mode" key on the keyboard.
+表示键盘上的逻辑按键“Kana Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### kanjiMode
-Represents the logical "Kanji Mode" key on the keyboard.
+表示键盘上的逻辑按键“Kanji Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### katakana
-Represents the logical "Katakana" key on the keyboard.
+表示键盘上的逻辑按键“Katakana”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### key11
-Represents the logical "Key 11" key on the keyboard.
+表示键盘上的逻辑按键“Key 11”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### key12
-Represents the logical "Key 12" key on the keyboard.
+表示键盘上的逻辑按键“Key 12”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyA
-Represents the logical "Key A" key on the keyboard.
+表示键盘上的逻辑按键“Key A”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyB
-Represents the logical "Key B" key on the keyboard.
+表示键盘上的逻辑按键“Key B”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyC
-Represents the logical "Key C" key on the keyboard.
+表示键盘上的逻辑按键“Key C”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyD
-Represents the logical "Key D" key on the keyboard.
+表示键盘上的逻辑按键“Key D”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyE
-Represents the logical "Key E" key on the keyboard.
+表示键盘上的逻辑按键“Key E”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyF
-Represents the logical "Key F" key on the keyboard.
+表示键盘上的逻辑按键“Key F”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyG
-Represents the logical "Key G" key on the keyboard.
+表示键盘上的逻辑按键“Key G”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyH
-Represents the logical "Key H" key on the keyboard.
+表示键盘上的逻辑按键“Key H”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyI
-Represents the logical "Key I" key on the keyboard.
+表示键盘上的逻辑按键“Key I”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyJ
-Represents the logical "Key J" key on the keyboard.
+表示键盘上的逻辑按键“Key J”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyK
-Represents the logical "Key K" key on the keyboard.
+表示键盘上的逻辑按键“Key K”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyL
-Represents the logical "Key L" key on the keyboard.
+表示键盘上的逻辑按键“Key L”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyM
-Represents the logical "Key M" key on the keyboard.
+表示键盘上的逻辑按键“Key M”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyN
-Represents the logical "Key N" key on the keyboard.
+表示键盘上的逻辑按键“Key N”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyO
-Represents the logical "Key O" key on the keyboard.
+表示键盘上的逻辑按键“Key O”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyP
-Represents the logical "Key P" key on the keyboard.
+表示键盘上的逻辑按键“Key P”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyQ
-Represents the logical "Key Q" key on the keyboard.
+表示键盘上的逻辑按键“Key Q”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyR
-Represents the logical "Key R" key on the keyboard.
+表示键盘上的逻辑按键“Key R”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyS
-Represents the logical "Key S" key on the keyboard.
+表示键盘上的逻辑按键“Key S”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyT
-Represents the logical "Key T" key on the keyboard.
+表示键盘上的逻辑按键“Key T”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyU
-Represents the logical "Key U" key on the keyboard.
+表示键盘上的逻辑按键“Key U”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyV
-Represents the logical "Key V" key on the keyboard.
+表示键盘上的逻辑按键“Key V”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyW
-Represents the logical "Key W" key on the keyboard.
+表示键盘上的逻辑按键“Key W”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyX
-Represents the logical "Key X" key on the keyboard.
+表示键盘上的逻辑按键“Key X”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyY
-Represents the logical "Key Y" key on the keyboard.
+表示键盘上的逻辑按键“Key Y”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### keyZ
-Represents the logical "Key Z" key on the keyboard.
+表示键盘上的逻辑按键“Key Z”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### knownLogicalKeys
 no setter
-A list of all predefined constant [LogicalKeyboardKey]s.
+所有预定义常量 [LogicalKeyboardKey] 的列表。
 
 ### lang1
-Represents the logical "Lang 1" key on the keyboard.
+表示键盘上的逻辑按键“Lang 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### lang2
-Represents the logical "Lang 2" key on the keyboard.
+表示键盘上的逻辑按键“Lang 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### lang3
-Represents the logical "Lang 3" key on the keyboard.
+表示键盘上的逻辑按键“Lang 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### lang4
-Represents the logical "Lang 4" key on the keyboard.
+表示键盘上的逻辑按键“Lang 4”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### lang5
-Represents the logical "Lang 5" key on the keyboard.
+表示键盘上的逻辑按键“Lang 5”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### lastNumberRedial
-Represents the logical "Last Number Redial" key on the keyboard.
+表示键盘上的逻辑按键“Last Number Redial”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchApplication1
-Represents the logical "Launch Application 1" key on the keyboard.
+表示键盘上的逻辑按键“Launch Application 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchApplication2
-Represents the logical "Launch Application 2" key on the keyboard.
+表示键盘上的逻辑按键“Launch Application 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchAssistant
-Represents the logical "Launch Assistant" key on the keyboard.
+表示键盘上的逻辑按键“Launch Assistant”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchCalendar
-Represents the logical "Launch Calendar" key on the keyboard.
+表示键盘上的逻辑按键“Launch Calendar”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchContacts
-Represents the logical "Launch Contacts" key on the keyboard.
+表示键盘上的逻辑按键“Launch Contacts”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchControlPanel
-Represents the logical "Launch Control Panel" key on the keyboard.
+表示键盘上的逻辑按键“Launch Control Panel”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchMail
-Represents the logical "Launch Mail" key on the keyboard.
+表示键盘上的逻辑按键“Launch Mail”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchMediaPlayer
-Represents the logical "Launch Media Player" key on the keyboard.
+表示键盘上的逻辑按键“Launch Media Player”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchMusicPlayer
-Represents the logical "Launch Music Player" key on the keyboard.
+表示键盘上的逻辑按键“Launch Music Player”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchPhone
-Represents the logical "Launch Phone" key on the keyboard.
+表示键盘上的逻辑按键“Launch Phone”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchScreenSaver
-Represents the logical "Launch Screen Saver" key on the keyboard.
+表示键盘上的逻辑按键“Launch Screen Saver”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchSpreadsheet
-Represents the logical "Launch Spreadsheet" key on the keyboard.
+表示键盘上的逻辑按键“Launch Spreadsheet”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchWebBrowser
-Represents the logical "Launch Web Browser" key on the keyboard.
+表示键盘上的逻辑按键“Launch Web Browser”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchWebCam
-Represents the logical "Launch Web Cam" key on the keyboard.
+表示键盘上的逻辑按键“Launch Web Cam”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### launchWordProcessor
-Represents the logical "Launch Word Processor" key on the keyboard.
+表示键盘上的逻辑按键“Launch Word Processor”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### less
-Represents the logical "Less" key on the keyboard.
+表示键盘上的逻辑按键“Less”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### link
-Represents the logical "Link" key on the keyboard.
+表示键盘上的逻辑按键“Link”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### listProgram
-Represents the logical "List Program" key on the keyboard.
+表示键盘上的逻辑按键“List Program”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### liveContent
-Represents the logical "Live Content" key on the keyboard.
+表示键盘上的逻辑按键“Live Content”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### lock
-Represents the logical "Lock" key on the keyboard.
+表示键盘上的逻辑按键“Lock”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### logOff
-Represents the logical "Log Off" key on the keyboard.
+表示键盘上的逻辑按键“Log Off”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### macosPlane
-The plane value for the private keys defined by the macOS embedding.
+为 macOS 嵌入层定义的私有按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### mailForward
-Represents the logical "Mail Forward" key on the keyboard.
+表示键盘上的逻辑按键“Mail Forward”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mailReply
-Represents the logical "Mail Reply" key on the keyboard.
+表示键盘上的逻辑按键“Mail Reply”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mailSend
-Represents the logical "Mail Send" key on the keyboard.
+表示键盘上的逻辑按键“Mail Send”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mannerMode
-Represents the logical "Manner Mode" key on the keyboard.
+表示键盘上的逻辑按键“Manner Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaApps
-Represents the logical "Media Apps" key on the keyboard.
+表示键盘上的逻辑按键“Media Apps”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaAudioTrack
-Represents the logical "Media Audio Track" key on the keyboard.
+表示键盘上的逻辑按键“Media Audio Track”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaClose
-Represents the logical "Media Close" key on the keyboard.
+表示键盘上的逻辑按键“Media Close”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaFastForward
-Represents the logical "Media Fast Forward" key on the keyboard.
+表示键盘上的逻辑按键“Media Fast Forward”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaLast
-Represents the logical "Media Last" key on the keyboard.
+表示键盘上的逻辑按键“Media Last”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaPause
-Represents the logical "Media Pause" key on the keyboard.
+表示键盘上的逻辑按键“Media Pause”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaPlay
-Represents the logical "Media Play" key on the keyboard.
+表示键盘上的逻辑按键“Media Play”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaPlayPause
-Represents the logical "Media Play Pause" key on the keyboard.
+表示键盘上的逻辑按键“Media Play Pause”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaRecord
-Represents the logical "Media Record" key on the keyboard.
+表示键盘上的逻辑按键“Media Record”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaRewind
-Represents the logical "Media Rewind" key on the keyboard.
+表示键盘上的逻辑按键“Media Rewind”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaSkip
-Represents the logical "Media Skip" key on the keyboard.
+表示键盘上的逻辑按键“Media Skip”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaSkipBackward
-Represents the logical "Media Skip Backward" key on the keyboard.
+表示键盘上的逻辑按键“Media Skip Backward”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaSkipForward
-Represents the logical "Media Skip Forward" key on the keyboard.
+表示键盘上的逻辑按键“Media Skip Forward”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaStepBackward
-Represents the logical "Media Step Backward" key on the keyboard.
+表示键盘上的逻辑按键“Media Step Backward”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaStepForward
-Represents the logical "Media Step Forward" key on the keyboard.
+表示键盘上的逻辑按键“Media Step Forward”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaStop
-Represents the logical "Media Stop" key on the keyboard.
+表示键盘上的逻辑按键“Media Stop”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaTopMenu
-Represents the logical "Media Top Menu" key on the keyboard.
+表示键盘上的逻辑按键“Media Top Menu”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaTrackNext
-Represents the logical "Media Track Next" key on the keyboard.
+表示键盘上的逻辑按键“Media Track Next”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### mediaTrackPrevious
-Represents the logical "Media Track Previous" key on the keyboard.
+表示键盘上的逻辑按键“Media Track Previous”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### meta
-Represents the logical "Meta" key on the keyboard.
+表示键盘上的逻辑按键“Meta”。
 
-This key represents the union of the keys {metaLeft, metaRight} when comparing keys. This key will never be generated directly, its main use is in defining key maps.
+此键代表比较按键时 {metaLeft, metaRight} 的并集，该键不会被直接生成，主要用于定义按键映射。
 
 ### metaLeft
-Represents the logical "Meta Left" key on the keyboard.
+表示键盘上的逻辑按键“Meta Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### metaRight
-Represents the logical "Meta Right" key on the keyboard.
+表示键盘上的逻辑按键“Meta Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### microphoneToggle
-Represents the logical "Microphone Toggle" key on the keyboard.
+表示键盘上的逻辑按键“Microphone Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### microphoneVolumeDown
-Represents the logical "Microphone Volume Down" key on the keyboard.
+表示键盘上的逻辑按键“Microphone Volume Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### microphoneVolumeMute
-Represents the logical "Microphone Volume Mute" key on the keyboard.
+表示键盘上的逻辑按键“Microphone Volume Mute”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### microphoneVolumeUp
-Represents the logical "Microphone Volume Up" key on the keyboard.
+表示键盘上的逻辑按键“Microphone Volume Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### minus
-Represents the logical "Minus" key on the keyboard.
+表示键盘上的逻辑按键“Minus”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### modeChange
-Represents the logical "Mode Change" key on the keyboard.
+表示键盘上的逻辑按键“Mode Change”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### navigateIn
-Represents the logical "Navigate In" key on the keyboard.
+表示键盘上的逻辑按键“Navigate In”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### navigateNext
-Represents the logical "Navigate Next" key on the keyboard.
+表示键盘上的逻辑按键“Navigate Next”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### navigateOut
-Represents the logical "Navigate Out" key on the keyboard.
+表示键盘上的逻辑按键“Navigate Out”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### navigatePrevious
-Represents the logical "Navigate Previous" key on the keyboard.
+表示键盘上的逻辑按键“Navigate Previous”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### newKey
-Represents the logical "New" key on the keyboard.
+表示键盘上的逻辑按键“New”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### nextCandidate
-Represents the logical "Next Candidate" key on the keyboard.
+表示键盘上的逻辑按键“Next Candidate”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### nextFavoriteChannel
-Represents the logical "Next Favorite Channel" key on the keyboard.
+表示键盘上的逻辑按键“Next Favorite Channel”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### nextUserProfile
-Represents the logical "Next User Profile" key on the keyboard.
+表示键盘上的逻辑按键“Next User Profile”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### nonConvert
-Represents the logical "Non Convert" key on the keyboard.
+表示键盘上的逻辑按键“Non Convert”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### notification
-Represents the logical "Notification" key on the keyboard.
+表示键盘上的逻辑按键“Notification”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numLock
-Represents the logical "Num Lock" key on the keyboard.
+表示键盘上的逻辑按键“Num Lock”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numberSign
-Represents the logical "Number Sign" key on the keyboard.
+表示键盘上的逻辑按键“Number Sign”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad0
-Represents the logical "Numpad 0" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 0”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad1
-Represents the logical "Numpad 1" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad2
-Represents the logical "Numpad 2" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad3
-Represents the logical "Numpad 3" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad4
-Represents the logical "Numpad 4" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 4”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad5
-Represents the logical "Numpad 5" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 5”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad6
-Represents the logical "Numpad 6" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 6”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad7
-Represents the logical "Numpad 7" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 7”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad8
-Represents the logical "Numpad 8" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 8”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpad9
-Represents the logical "Numpad 9" key on the keyboard.
+表示键盘上的逻辑按键“Numpad 9”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadAdd
-Represents the logical "Numpad Add" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Add”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadComma
-Represents the logical "Numpad Comma" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Comma”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadDecimal
-Represents the logical "Numpad Decimal" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Decimal”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadDivide
-Represents the logical "Numpad Divide" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Divide”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadEnter
-Represents the logical "Numpad Enter" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Enter”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadEqual
-Represents the logical "Numpad Equal" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Equal”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadMultiply
-Represents the logical "Numpad Multiply" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Multiply”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadParenLeft
-Represents the logical "Numpad Paren Left" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Paren Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadParenRight
-Represents the logical "Numpad Paren Right" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Paren Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### numpadSubtract
-Represents the logical "Numpad Subtract" key on the keyboard.
+表示键盘上的逻辑按键“Numpad Subtract”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### onDemand
-Represents the logical "On Demand" key on the keyboard.
+表示键盘上的逻辑按键“On Demand”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### open
-Represents the logical "Open" key on the keyboard.
+表示键盘上的逻辑按键“Open”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### pInPDown
-Represents the logical "P In P Down" key on the keyboard.
+表示键盘上的逻辑按键“P In P Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### pInPMove
-Represents the logical "P In P Move" key on the keyboard.
+表示键盘上的逻辑按键“P In P Move”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### pInPToggle
-Represents the logical "P In P Toggle" key on the keyboard.
+表示键盘上的逻辑按键“P In P Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### pInPUp
-Represents the logical "P In P Up" key on the keyboard.
+表示键盘上的逻辑按键“P In P Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### pageDown
-Represents the logical "Page Down" key on the keyboard.
+表示键盘上的逻辑按键“Page Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### pageUp
-Represents the logical "Page Up" key on the keyboard.
+表示键盘上的逻辑按键“Page Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### pairing
-Represents the logical "Pairing" key on the keyboard.
+表示键盘上的逻辑按键“Pairing”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### parenthesisLeft
-Represents the logical "Parenthesis Left" key on the keyboard.
+表示键盘上的逻辑按键“Parenthesis Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### parenthesisRight
-Represents the logical "Parenthesis Right" key on the keyboard.
+表示键盘上的逻辑按键“Parenthesis Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### paste
-Represents the logical "Paste" key on the keyboard.
+表示键盘上的逻辑按键“Paste”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### pause
-Represents the logical "Pause" key on the keyboard.
+表示键盘上的逻辑按键“Pause”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### percent
-Represents the logical "Percent" key on the keyboard.
+表示键盘上的逻辑按键“Percent”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### period
-Represents the logical "Period" key on the keyboard.
+表示键盘上的逻辑按键“Period”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### planeMask
-Mask for the plane prefix portion of the key code.
+按键代码中平面前缀部分的掩码。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### play
-Represents the logical "Play" key on the keyboard.
+表示键盘上的逻辑按键“Play”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### playSpeedDown
-Represents the logical "Play Speed Down" key on the keyboard.
+表示键盘上的逻辑按键“Play Speed Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### playSpeedReset
-Represents the logical "Play Speed Reset" key on the keyboard.
+表示键盘上的逻辑按键“Play Speed Reset”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### playSpeedUp
-Represents the logical "Play Speed Up" key on the keyboard.
+表示键盘上的逻辑按键“Play Speed Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### power
-Represents the logical "Power" key on the keyboard.
+表示键盘上的逻辑按键“Power”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### powerOff
-Represents the logical "Power Off" key on the keyboard.
+表示键盘上的逻辑按键“Power Off”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### previousCandidate
-Represents the logical "Previous Candidate" key on the keyboard.
+表示键盘上的逻辑按键“Previous Candidate”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### print
-Represents the logical "Print" key on the keyboard.
+表示键盘上的逻辑按键“Print”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### printScreen
-Represents the logical "Print Screen" key on the keyboard.
+表示键盘上的逻辑按键“Print Screen”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### process
-Represents the logical "Process" key on the keyboard.
+表示键盘上的逻辑按键“Process”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### props
-Represents the logical "Props" key on the keyboard.
+表示键盘上的逻辑按键“Props”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### question
-Represents the logical "Question" key on the keyboard.
+表示键盘上的逻辑按键“Question”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### quote
-Represents the logical "Quote" key on the keyboard.
+表示键盘上的逻辑按键“Quote”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### quoteSingle
-Represents the logical "Quote Single" key on the keyboard.
+表示键盘上的逻辑按键“Quote Single”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### randomToggle
-Represents the logical "Random Toggle" key on the keyboard.
+表示键盘上的逻辑按键“Random Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### rcLowBattery
-Represents the logical "Rc Low Battery" key on the keyboard.
+表示键盘上的逻辑按键“Rc Low Battery”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### recordSpeedNext
-Represents the logical "Record Speed Next" key on the keyboard.
+表示键盘上的逻辑按键“Record Speed Next”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### redo
-Represents the logical "Redo" key on the keyboard.
+表示键盘上的逻辑按键“Redo”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### resume
-Represents the logical "Resume" key on the keyboard.
+表示键盘上的逻辑按键“Resume”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### rfBypass
-Represents the logical "Rf Bypass" key on the keyboard.
+表示键盘上的逻辑按键“Rf Bypass”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### romaji
-Represents the logical "Romaji" key on the keyboard.
+表示键盘上的逻辑按键“Romaji”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### save
-Represents the logical "Save" key on the keyboard.
+表示键盘上的逻辑按键“Save”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### scanChannelsToggle
-Represents the logical "Scan Channels Toggle" key on the keyboard.
+表示键盘上的逻辑按键“Scan Channels Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### screenModeNext
-Represents the logical "Screen Mode Next" key on the keyboard.
+表示键盘上的逻辑按键“Screen Mode Next”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### scrollLock
-Represents the logical "Scroll Lock" key on the keyboard.
+表示键盘上的逻辑按键“Scroll Lock”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### select
-Represents the logical "Select" key on the keyboard.
+表示键盘上的逻辑按键“Select”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### semicolon
-Represents the logical "Semicolon" key on the keyboard.
+表示键盘上的逻辑按键“Semicolon”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### settings
-Represents the logical "Settings" key on the keyboard.
+表示键盘上的逻辑按键“Settings”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### shift
-Represents the logical "Shift" key on the keyboard.
+表示键盘上的逻辑按键“Shift”。
 
-This key represents the union of the keys {shiftLeft, shiftRight} when comparing keys. This key will never be generated directly, its main use is in defining key maps.
+此键代表比较按键时 {shiftLeft, shiftRight} 的并集，该键不会被直接生成，主要用于定义按键映射。
 
 ### shiftLeft
-Represents the logical "Shift Left" key on the keyboard.
+表示键盘上的逻辑按键“Shift Left”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### shiftLevel5
-Represents the logical "Shift Level 5" key on the keyboard.
+表示键盘上的逻辑按键“Shift Level 5”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### shiftRight
-Represents the logical "Shift Right" key on the keyboard.
+表示键盘上的逻辑按键“Shift Right”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### singleCandidate
-Represents the logical "Single Candidate" key on the keyboard.
+表示键盘上的逻辑按键“Single Candidate”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### slash
-Represents the logical "Slash" key on the keyboard.
+表示键盘上的逻辑按键“Slash”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### sleep
-Represents the logical "Sleep" key on the keyboard.
+表示键盘上的逻辑按键“Sleep”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### soft1
-Represents the logical "Soft 1" key on the keyboard.
+表示键盘上的逻辑按键“Soft 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### soft2
-Represents the logical "Soft 2" key on the keyboard.
+表示键盘上的逻辑按键“Soft 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### soft3
-Represents the logical "Soft 3" key on the keyboard.
+表示键盘上的逻辑按键“Soft 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### soft4
-Represents the logical "Soft 4" key on the keyboard.
+表示键盘上的逻辑按键“Soft 4”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### soft5
-Represents the logical "Soft 5" key on the keyboard.
+表示键盘上的逻辑按键“Soft 5”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### soft6
-Represents the logical "Soft 6" key on the keyboard.
+表示键盘上的逻辑按键“Soft 6”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### soft7
-Represents the logical "Soft 7" key on the keyboard.
+表示键盘上的逻辑按键“Soft 7”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### soft8
-Represents the logical "Soft 8" key on the keyboard.
+表示键盘上的逻辑按键“Soft 8”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### space
-Represents the logical "Space" key on the keyboard.
+表示键盘上的逻辑按键“Space”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### speechCorrectionList
-Represents the logical "Speech Correction List" key on the keyboard.
+表示键盘上的逻辑按键“Speech Correction List”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### speechInputToggle
-Represents the logical "Speech Input Toggle" key on the keyboard.
+表示键盘上的逻辑按键“Speech Input Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### spellCheck
-Represents the logical "Spell Check" key on the keyboard.
+表示键盘上的逻辑按键“Spell Check”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### splitScreenToggle
-Represents the logical "Split Screen Toggle" key on the keyboard.
+表示键盘上的逻辑按键“Split Screen Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### standby
-Represents the logical "Standby" key on the keyboard.
+表示键盘上的逻辑按键“Standby”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### startOfPlatformPlanes
-The platform plane with the lowest mask value, beyond which the keys are considered autogenerated.
+掩码值最低的平台平面，超过此值的按键都被视为自动生成。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### stbInput
-Represents the logical "STB Input" key on the keyboard.
+表示键盘上的逻辑按键“STB Input”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### stbPower
-Represents the logical "STB Power" key on the keyboard.
+表示键盘上的逻辑按键“STB Power”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### subtitle
-Represents the logical "Subtitle" key on the keyboard.
+表示键盘上的逻辑按键“Subtitle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### superKey
-Represents the logical "Super" key on the keyboard.
+表示键盘上的逻辑按键“Super”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### suspend
-Represents the logical "Suspend" key on the keyboard.
+表示键盘上的逻辑按键“Suspend”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### symbol
-Represents the logical "Symbol" key on the keyboard.
+表示键盘上的逻辑按键“Symbol”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### symbolLock
-Represents the logical "Symbol Lock" key on the keyboard.
+表示键盘上的逻辑按键“Symbol Lock”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tab
-Represents the logical "Tab" key on the keyboard.
+表示键盘上的逻辑按键“Tab”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### teletext
-Represents the logical "Teletext" key on the keyboard.
+表示键盘上的逻辑按键“Teletext”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tilde
-Represents the logical "Tilde" key on the keyboard.
+表示键盘上的逻辑按键“Tilde”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tv
-Represents the logical "TV" key on the keyboard.
+表示键盘上的逻辑按键“TV”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tv3DMode
-Represents the logical "TV 3 D Mode" key on the keyboard.
+表示键盘上的逻辑按键“TV 3 D Mode”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvAntennaCable
-Represents the logical "TV Antenna Cable" key on the keyboard.
+表示键盘上的逻辑按键“TV Antenna Cable”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvAudioDescription
-Represents the logical "TV Audio Description" key on the keyboard.
+表示键盘上的逻辑按键“TV Audio Description”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvAudioDescriptionMixDown
-Represents the logical "TV Audio Description Mix Down" key on the keyboard.
+表示键盘上的逻辑按键“TV Audio Description Mix Down”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvAudioDescriptionMixUp
-Represents the logical "TV Audio Description Mix Up" key on the keyboard.
+表示键盘上的逻辑按键“TV Audio Description Mix Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvContentsMenu
-Represents the logical "TV Contents Menu" key on the keyboard.
+表示键盘上的逻辑按键“TV Contents Menu”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvDataService
-Represents the logical "TV Data Service" key on the keyboard.
+表示键盘上的逻辑按键“TV Data Service”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInput
-Represents the logical "TV Input" key on the keyboard.
+表示键盘上的逻辑按键“TV Input”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputComponent1
-Represents the logical "TV Input Component 1" key on the keyboard.
+表示键盘上的逻辑按键“TV Input Component 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputComponent2
-Represents the logical "TV Input Component 2" key on the keyboard.
+表示键盘上的逻辑按键“TV Input Component 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputComposite1
-Represents the logical "TV Input Composite 1" key on the keyboard.
+表示键盘上的逻辑按键“TV Input Composite 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputComposite2
-Represents the logical "TV Input Composite 2" key on the keyboard.
+表示键盘上的逻辑按键“TV Input Composite 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputHDMI1
-Represents the logical "TV Input HDMI 1" key on the keyboard.
+表示键盘上的逻辑按键“TV Input HDMI 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputHDMI2
-Represents the logical "TV Input HDMI 2" key on the keyboard.
+表示键盘上的逻辑按键“TV Input HDMI 2”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputHDMI3
-Represents the logical "TV Input HDMI 3" key on the keyboard.
+表示键盘上的逻辑按键“TV Input HDMI 3”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputHDMI4
-Represents the logical "TV Input HDMI 4" key on the keyboard.
+表示键盘上的逻辑按键“TV Input HDMI 4”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvInputVGA1
-Represents the logical "TV Input VGA 1" key on the keyboard.
+表示键盘上的逻辑按键“TV Input VGA 1”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvMediaContext
-Represents the logical "TV Media Context" key on the keyboard.
+表示键盘上的逻辑按键“TV Media Context”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvNetwork
-Represents the logical "TV Network" key on the keyboard.
+表示键盘上的逻辑按键“TV Network”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvNumberEntry
-Represents the logical "TV Number Entry" key on the keyboard.
+表示键盘上的逻辑按键“TV Number Entry”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvPower
-Represents the logical "TV Power" key on the keyboard.
+表示键盘上的逻辑按键“TV Power”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvRadioService
-Represents the logical "TV Radio Service" key on the keyboard.
+表示键盘上的逻辑按键“TV Radio Service”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvSatellite
-Represents the logical "TV Satellite" key on the keyboard.
+表示键盘上的逻辑按键“TV Satellite”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvSatelliteBS
-Represents the logical "TV Satellite BS" key on the keyboard.
+表示键盘上的逻辑按键“TV Satellite BS”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvSatelliteCS
-Represents the logical "TV Satellite CS" key on the keyboard.
+表示键盘上的逻辑按键“TV Satellite CS”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvSatelliteToggle
-Represents the logical "TV Satellite Toggle" key on the keyboard.
+表示键盘上的逻辑按键“TV Satellite Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvTerrestrialAnalog
-Represents the logical "TV Terrestrial Analog" key on the keyboard.
+表示键盘上的逻辑按键“TV Terrestrial Analog”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvTerrestrialDigital
-Represents the logical "TV Terrestrial Digital" key on the keyboard.
+表示键盘上的逻辑按键“TV Terrestrial Digital”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### tvTimer
-Represents the logical "TV Timer" key on the keyboard.
+表示键盘上的逻辑按键“TV Timer”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### underscore
-Represents the logical "Underscore" key on the keyboard.
+表示键盘上的逻辑按键“Underscore”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### undo
-Represents the logical "Undo" key on the keyboard.
+表示键盘上的逻辑按键“Undo”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### unicodePlane
-The plane value for keys which have a Unicode representation.
+具有 Unicode 表示形式的按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### unidentified
-Represents the logical "Unidentified" key on the keyboard.
+表示键盘上的逻辑按键“Unidentified”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### unprintablePlane
-The plane value for keys defined by Chromium and does not have a Unicode representation.
+由 Chromium 定义且没有 Unicode 表示形式的按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### valueMask
-Mask for the 32-bit value portion of the key code.
+按键代码中 32 位数值部分的掩码。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### videoModeNext
-Represents the logical "Video Mode Next" key on the keyboard.
+表示键盘上的逻辑按键“Video Mode Next”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### voiceDial
-Represents the logical "Voice Dial" key on the keyboard.
+表示键盘上的逻辑按键“Voice Dial”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### wakeUp
-Represents the logical "Wake Up" key on the keyboard.
+表示键盘上的逻辑按键“Wake Up”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### webPlane
-The plane value for the private keys defined by the Web embedding.
+为 Web 嵌入层定义的私有按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### windowsPlane
-The plane value for the private keys defined by the Windows embedding.
+为 Windows 嵌入层定义的私有按键的平面值。
 
-This is used by platform-specific code to generate Flutter key codes.
+此值用于平台特定代码生成 Flutter 按键代码。
 
 ### wink
-Represents the logical "Wink" key on the keyboard.
+表示键盘上的逻辑按键“Wink”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### zenkaku
-Represents the logical "Zenkaku" key on the keyboard.
+表示键盘上的逻辑按键“Zenkaku”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### zenkakuHankaku
-Represents the logical "Zenkaku Hankaku" key on the keyboard.
+表示键盘上的逻辑按键“Zenkaku Hankaku”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### zoomIn
-Represents the logical "Zoom In" key on the keyboard.
+表示键盘上的逻辑按键“Zoom In”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### zoomOut
-Represents the logical "Zoom Out" key on the keyboard.
+表示键盘上的逻辑按键“Zoom Out”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ### zoomToggle
-Represents the logical "Zoom Toggle" key on the keyboard.
+表示键盘上的逻辑按键“Zoom Toggle”。
 
-See the function [RawKeyEvent.logicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.logicalKey]。
 
 ## 静态方法
 
@@ -2340,9 +2340,9 @@ Set<LogicalKeyboardKey> collapseSynonyms(
 )
 ```
 
-Takes a set of keys, and returns the same set, but with any keys that have synonyms replaced.
+接收一组按键，返回同一组按键，但其中带有同义关系的按键会被替换。
 
-It is used, for example, to take sets of keys with members like [controlRight] and [controlLeft] and convert that set to contain just [control], so that the question "is any control key down?" can be asked.
+例如，可用它把包含 [controlRight]、[controlLeft] 等成员的按键集合，转换为只包含 [control] 的集合，从而可以提出"是否有任意一个 control 键被按下"这样的问题。
 
 ### expandSynonyms
 
@@ -2352,9 +2352,9 @@ Set<LogicalKeyboardKey> expandSynonyms(
 )
 ```
 
-Returns the given set with any pseudo-keys expanded into their synonyms.
+返回给定集合，其中任何伪按键都被展开为它们的同义按键。
 
-It is used, for example, to take sets of keys with members like [control] and [shift] and convert that set to contain [controlLeft], [controlRight], [shiftLeft], and [shiftRight].
+例如，可用它把包含 [control]、[shift] 等成员的按键集合，转换为包含 [controlLeft]、[controlRight]、[shiftLeft] 和 [shiftRight] 的集合。
 
 ### findKeyByKeyId
 
@@ -2362,7 +2362,7 @@ It is used, for example, to take sets of keys with members like [control] and [s
 LogicalKeyboardKey? findKeyByKeyId(int keyId)
 ```
 
-Returns the [LogicalKeyboardKey] constant that matches the given ID, or null, if not found.
+返回与给定 ID 匹配的 [LogicalKeyboardKey] 常量；如果找不到，则返回 null。
 
 ### isControlCharacter
 
@@ -2370,62 +2370,62 @@ Returns the [LogicalKeyboardKey] constant that matches the given ID, or null, if
 bool isControlCharacter(String label)
 ```
 
-Returns true if the given label represents a Unicode control character.
+如果给定的标签代表一个 Unicode 控制字符，则返回 true。
 
-Examples of control characters are characters like "U+000A LINE FEED (LF)" or "U+001B ESCAPE (ESC)".
+控制字符的例子包括 "U+000A LINE FEED (LF)" 或 "U+001B ESCAPE (ESC)" 这样的字符。
 
-See <https://en.wikipedia.org/wiki/Unicode_control_characters> for more information.
+更多信息请参阅 <https://en.wikipedia.org/wiki/Unicode_control_characters>。
 
-Used by [RawKeyEvent] subclasses to help construct IDs.
+[RawKeyEvent] 的子类用它来辅助构造 ID。
 
 ## 实例属性
 
 ### debugName
 no setter
-The debug string to print for this keyboard key, which will be null in release mode.
+此键盘按键要打印的调试字符串，在发布模式下为 null。
 
-For printable keys, this is usually a more descriptive name related to [keyLabel], such as 'Key A', 'Digit 1', 'Backslash'. This might also return accented letters (such as 'Key Ù') for keys labeled as so.
+对于可打印按键，这通常是与 [keyLabel] 相关、更具描述性的名称，如 "Key A"、"Digit 1"、"Backslash"。对于标有重音字母的按键，也可能返回带重音的字母（如 "Key Ù"）。
 
-For other keys, this looks up the full key name from a predefined map (the same value as [keyLabel]), such as 'F1', 'Shift Left', or 'Media Down'. If there's no key label data for a key, this returns a name that explains the ID (such as 'Key with ID 0x00100012345').
+对于其他按键，此值会从预定义映射表中查找完整的按键名称（与 [keyLabel] 的值相同），如 "F1"、"Shift Left" 或 "Media Down"。如果某个按键没有按键标签数据，则返回一个说明该 ID 的名称（如 "Key with ID 0x00100012345"）。
 
 ### isAutogenerated
 no setter
-Returns true if the [keyId] of this object is one that is auto-generated by Flutter.
+如果此对象的 [keyId] 是由 Flutter 自动生成的，则返回 true。
 
-Auto-generated key IDs are generated in response to platform key codes which Flutter doesn't recognize, and their IDs shouldn't be used in a persistent way.
+自动生成的按键 ID 是针对 Flutter 无法识别的平台按键代码而生成的，不应以持久化的方式使用这些 ID。
 
-Auto-generated IDs should be a rare occurrence: Flutter supports most keys.
+自动生成的 ID 应该很少出现：Flutter 支持绝大多数按键。
 
-Keys that generate Unicode characters (even if unknown to Flutter) will not return true for [isAutogenerated], since they will be assigned a Unicode-based code that will remain stable.
+生成 Unicode 字符的按键（即使 Flutter 不认识）不会让 [isAutogenerated] 返回 true，因为它们会被分配一个基于 Unicode、保持稳定的代码。
 
-If Flutter adds support for a previously unsupported key code, the ID it reports will change, but the ID will remain stable on the platform it is produced on until Flutter adds support for recognizing it.
+如果 Flutter 之后为此前不支持的按键代码添加了支持，其报告的 ID 会发生变化，但在 Flutter 添加识别支持之前，该 ID 在其产生的平台上会保持稳定。
 
-So, hypothetically, if Android added a new key code of 0xffff, representing a new "do what I mean" key, then the auto-generated code would be 0x1020000ffff, but once Flutter added the "doWhatIMean" key to the definitions below, the new code would be 0x0020000ffff for all platforms that had a "do what I mean" key from then on.
+举例来说，假设 Android 新增了一个按键代码 0xffff，代表一个新的"随心所欲"按键，那么此时自动生成的代码会是 0x1020000ffff；但一旦 Flutter 在下方的定义中加入了 "doWhatIMean" 按键，从那时起，所有拥有该"随心所欲"按键的平台上，其新代码就会变为 0x0020000ffff。
 
 ### keyId
-A unique code representing this key.
+代表此按键的唯一代码。
 
-This is an opaque code. It should not be unpacked to derive information from it, as the representation of the code could change at any time.
+这是一个不透明的代码，不应通过拆解它来推导信息，因为该代码的表示形式可能随时发生变化。
 
 ### keyLabel
 no setter
-A description representing the character produced by a [RawKeyEvent].
+代表 [RawKeyEvent] 所产生字符的描述文字。
 
-This value is useful for providing readable strings for keys or keyboard shortcuts. Do not use this value to compare equality of keys; compare [keyId] instead.
+此值可用于为按键或键盘快捷键提供可读的字符串。不要用此值比较按键是否相等，请改用 [keyId] 比较。
 
-For printable keys, this is usually the printable character in upper case ignoring modifiers or combining keys, such as 'A', '1', or '/'. This might also return accented letters (such as 'Ù') for keys labeled as so, but not if such character is a result from preceding combining keys ('`̀' followed by key U).
+对于可打印按键，这通常是忽略修饰键或组合按键、以大写形式呈现的可打印字符，如 "A"、"1" 或 "/"。对于标有重音字母的按键，也可能返回带重音的字母（如 "Ù"），但如果该字符是由前面的组合按键产生的（如 "`̀" 之后接键 U），则不会返回。
 
-For other keys, [keyLabel] looks up the full key name from a predefined map, such as 'F1', 'Shift Left', or 'Media Down'. This value is an empty string if there's no key label data for a key.
+对于其他按键，[keyLabel] 会从预定义映射表中查找完整的按键名称，如 "F1"、"Shift Left" 或 "Media Down"。如果某个按键没有按键标签数据，此值为空字符串。
 
-For the printable representation that takes into consideration the modifiers and combining keys, see [RawKeyEvent.character].
+若要获取考虑了修饰键和组合按键的可打印表示形式，请参阅 [RawKeyEvent.character]。
 
 {@macro flutter.services.RawKeyEventData.keyLabel}
 
 ### synonyms
 no setter
-Returns a set of pseudo-key synonyms for the given `key`.
+返回给定 `key` 的一组伪按键同义词。
 
-This allows finding the pseudo-keys that also represent a concrete `key` so that a class with a key map can match pseudo-keys as well as the actual generated keys.
+这样便于找到同样代表某个具体 `key` 的伪按键，从而让带有按键映射表的类既能匹配伪按键，也能匹配实际生成的按键。
 
-Pseudo-keys returned in the set are typically used to represent keys which appear in multiple places on the keyboard, such as the [shift], [alt], [control], and [meta] keys. Pseudo-keys in the returned set won't ever be generated directly, but if a more specific key event is received, then this set can be used to find the more general pseudo-key. For example, if this is a [shiftLeft] key, this accessor will return the set `<LogicalKeyboardKey>{ shift }`.
+返回集合中的伪按键通常用于代表在键盘上多处出现的按键，例如 [shift]、[alt]、[control] 和 [meta] 键。返回集合中的伪按键永远不会被直接生成，但如果收到更具体的按键事件，就可以用这个集合找到更通用的伪按键。例如，如果这是一个 [shiftLeft] 键，此访问器会返回集合 `<LogicalKeyboardKey>{ shift }`。
 

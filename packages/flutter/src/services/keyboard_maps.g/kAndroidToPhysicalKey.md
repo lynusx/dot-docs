@@ -3,5 +3,5 @@ title: kAndroidToPhysicalKey
 slug: kAndroidToPhysicalKey-variable
 ---
 
-Maps Android-specific scan codes to the matching [PhysicalKeyboardKey].
-
+把 Android 特有的扫描代码映射到相应的 [PhysicalKeyboardKey]。
+</content>

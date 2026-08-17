@@ -3,596 +3,595 @@ title: AutofillHints
 slug: AutofillHints-class
 ---
 
-A collection of commonly used autofill hint strings on different platforms.
+不同平台上常用的自动填充提示字符串集合。
 
-Each hint is pre-defined on at least one supported platform. See their documentation for their availability on each platform, and the platform values each autofill hint corresponds to.
+每个提示都在至少一个受支持的平台上预定义。有关它们在各平台上的可用性，以及每个自动填充提示对应的平台值，请参阅相应文档。
 
 ## 静态属性
 
 ### addressCity
-The input field expects an address locality (city/town).
+该输入字段期望一个地址所在的市镇（城市/城镇）。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_POSTAL_ADDRESS_LOCALITY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_LOCALITY).
-- iOS: [addressCity](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_POSTAL_ADDRESS_LOCALITY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_LOCALITY)。
+- iOS：[addressCity](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### addressCityAndState
-The input field expects a city name combined with a state name.
+该输入字段期望一个城市名称与州名称的组合。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [addressCityAndState](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- Otherwise, the hint string will be used as-is.
+- iOS：[addressCityAndState](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### addressState
-The input field expects a region/state.
+该输入字段期望一个地区/州。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_POSTAL_ADDRESS_REGION](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_REGION).
-- iOS: [addressState](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_POSTAL_ADDRESS_REGION](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_REGION)。
+- iOS：[addressState](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### birthday
-The input field expects a person's full birth date.
+该输入字段期望一个人的完整出生日期。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_BIRTH_DATE_FULL](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_BIRTH_DATE_FULL).
-- web: ["bday"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_BIRTH_DATE_FULL](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_BIRTH_DATE_FULL)。
+- Web：["bday"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### birthdayDay
-The input field expects a person's birth day(of the month).
+该输入字段期望一个人出生的日（几号）。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_BIRTH_DATE_DAY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_BIRTH_DATE_DAY).
-- web: ["bday-day"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_BIRTH_DATE_DAY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_BIRTH_DATE_DAY)。
+- Web：["bday-day"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### birthdayMonth
-The input field expects a person's birth month.
+该输入字段期望一个人出生的月份。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_BIRTH_DATE_MONTH](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_BIRTH_DATE_MONTH).
-- web: ["bday-month"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_BIRTH_DATE_MONTH](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_BIRTH_DATE_MONTH)。
+- Web：["bday-month"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### birthdayYear
-The input field expects a person's birth year.
+该输入字段期望一个人的出生年份。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_BIRTH_DATE_YEAR](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_BIRTH_DATE_YEAR).
-- web: ["bday-year"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_BIRTH_DATE_YEAR](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_BIRTH_DATE_YEAR)。
+- Web：["bday-year"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### countryCode
-The input field expects an [ISO 3166-1-alpha-2](https://www.iso.org/standard/63545.html) country code.
+该输入字段期望一个 [ISO 3166-1-alpha-2](https://www.iso.org/standard/63545.html) 国家代码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["country"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["country"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### countryName
-The input field expects a country name.
+该输入字段期望一个国家名称。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_POSTAL_ADDRESS_COUNTRY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_COUNTRY).
-- iOS: [countryName](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["country-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_POSTAL_ADDRESS_COUNTRY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_COUNTRY)。
+- iOS：[countryName](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["country-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardExpirationDate
-The input field expects a credit card expiration date.
+该输入字段期望一个信用卡有效期。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_CREDIT_CARD_NUMBER](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_NUMBER).
-- web: ["cc-exp"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_CREDIT_CARD_NUMBER](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_NUMBER)。
+- Web：["cc-exp"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardExpirationDay
-The input field expects a credit card expiration day.
+该输入字段期望一个信用卡有效期的日。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_DAY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_DAY).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_DAY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_DAY)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardExpirationMonth
-The input field expects a credit card expiration month.
+该输入字段期望一个信用卡有效期的月。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_MONTH](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_MONTH).
-- web: ["cc-exp-month"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_MONTH](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_MONTH)。
+- Web：["cc-exp-month"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardExpirationYear
-The input field expects a credit card expiration year.
+该输入字段期望一个信用卡有效期的年。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_YEAR](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_YEAR).
-- web: ["cc-exp-year"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_YEAR](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_YEAR)。
+- Web：["cc-exp-year"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardFamilyName
-The input field expects the holder's last/family name as given on a credit card.
+该输入字段期望信用卡上持卡人的姓（家族姓氏）。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["cc-family-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["cc-family-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardGivenName
-The input field expects the holder's first/given name as given on a credit card.
+该输入字段期望信用卡上持卡人的名（名字）。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["cc-given-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["cc-given-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardMiddleName
-The input field expects the holder's middle name as given on a credit card.
+该输入字段期望信用卡上持卡人的中间名。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["cc-additional-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["cc-additional-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardName
-The input field expects the holder's full name as given on a credit card.
+该输入字段期望信用卡上持卡人的全名。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["cc-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["cc-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardNumber
-The input field expects a credit card number.
+该输入字段期望一个信用卡号。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_CREDIT_CARD_NUMBER](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_NUMBER).
-- iOS: [creditCardNumber](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["cc-number"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_CREDIT_CARD_NUMBER](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_NUMBER)。
+- iOS：[creditCardNumber](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["cc-number"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardSecurityCode
-The input field expects a credit card security code.
+该输入字段期望一个信用卡安全码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_CREDIT_CARD_SECURITY_CODE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_SECURITY_CODE).
-- web: ["cc-csc"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_CREDIT_CARD_SECURITY_CODE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_CREDIT_CARD_SECURITY_CODE)。
+- Web：["cc-csc"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### creditCardType
-The input field expects the type of a credit card, for example "Visa".
+该输入字段期望信用卡的类型，例如“Visa”。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["cc-type"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["cc-type"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### email
-The input field expects an email address.
+该输入字段期望一个电子邮件地址。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_EMAIL_ADDRESS](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_EMAIL_ADDRESS).
-- iOS: [emailAddress](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["email"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_EMAIL_ADDRESS](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_EMAIL_ADDRESS)。
+- iOS：[emailAddress](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["email"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### emailOTPCode
-The input field expects an email one-time code.
+该输入字段期望一个邮箱一次性验证码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_EMAIL_OTP](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_EMAIL_OTP).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_EMAIL_OTP](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_EMAIL_OTP)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### familyName
-The input field expects a person's last/family name.
+该输入字段期望一个人的姓（家族姓氏）。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PERSON_NAME_FAMILY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_FAMILY).
-- iOS: [familyName](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["family-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PERSON_NAME_FAMILY](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_FAMILY)。
+- iOS：[familyName](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["family-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### fullStreetAddress
-The input field expects a street address that fully identifies a location.
+该输入字段期望一个能完整标识一个位置的街道地址。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_POSTAL_ADDRESS_STREET_ADDRESS](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_STREET_ADDRESS).
-- iOS: [fullStreetAddress](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["street-address"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_POSTAL_ADDRESS_STREET_ADDRESS](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_STREET_ADDRESS)。
+- iOS：[fullStreetAddress](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["street-address"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### gender
-The input field expects a gender.
+该输入字段期望一个性别。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_GENDER](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_GENDER).
-- web: ["sex"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_GENDER](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_GENDER)。
+- Web：["sex"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### givenName
-The input field expects a person's first/given name.
+该输入字段期望一个人的名（名字）。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PERSON_NAME_GIVEN](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_GIVEN).
-- iOS: [givenName](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["given-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PERSON_NAME_GIVEN](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_GIVEN)。
+- iOS：[givenName](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["given-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### impp
-The input field expects a URL representing an instant messaging protocol endpoint.
+该输入字段期望一个代表即时通讯协议端点的 URL。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["impp"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["impp"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### jobTitle
-The input field expects a job title.
+该输入字段期望一个职位名称。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [jobTitle](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["organization-title"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- iOS：[jobTitle](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["organization-title"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### language
-The input field expects the preferred language of the user.
+该输入字段期望用户的首选语言。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["language"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["language"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### location
-The input field expects a location, such as a point of interest, an address,or another way to identify a location.
+该输入字段期望一个位置，例如一个兴趣点、一个地址，或其他标识位置的方式。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [location](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- Otherwise, the hint string will be used as-is.
+- iOS：[location](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### middleInitial
-The input field expects a person's middle initial.
+该输入字段期望一个人的中间名首字母。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PERSON_NAME_MIDDLE_INITIAL](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_MIDDLE_INITIAL).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PERSON_NAME_MIDDLE_INITIAL](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_MIDDLE_INITIAL)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### middleName
-The input field expects a person's middle name.
+该输入字段期望一个人的中间名。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PERSON_NAME_MIDDLE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_MIDDLE).
-- iOS: [middleName](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["additional-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PERSON_NAME_MIDDLE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_MIDDLE)。
+- iOS：[middleName](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["additional-name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### name
-The input field expects a person's full name.
+该输入字段期望一个人的全名。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PERSON_NAME](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME).
-- iOS: [name](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PERSON_NAME](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME)。
+- iOS：[name](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["name"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### namePrefix
-The input field expects a person's name prefix or title, such as "Dr.".
+该输入字段期望一个人的名称前缀或头衔，例如“Dr.”。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PERSON_NAME_PREFIX](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_PREFIX).
-- iOS: [namePrefix](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["honorific-prefix"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PERSON_NAME_PREFIX](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_PREFIX)。
+- iOS：[namePrefix](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["honorific-prefix"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### nameSuffix
-The input field expects a person's name suffix, such as "Jr.".
+该输入字段期望一个人的名称后缀，例如“Jr.”。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PERSON_NAME_SUFFIX](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_SUFFIX).
-- iOS: [nameSuffix](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["honorific-suffix"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PERSON_NAME_SUFFIX](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PERSON_NAME_SUFFIX)。
+- iOS：[nameSuffix](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["honorific-suffix"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### newPassword
-The input field expects a newly created password for save/update.
+该输入字段期望一个用于保存/更新的新创建密码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_NEW_PASSWORD](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_NEW_PASSWORD).
-- iOS: [newPassword](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["new-password"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_NEW_PASSWORD](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_NEW_PASSWORD)。
+- iOS：[newPassword](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["new-password"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### newUsername
-The input field expects a newly created username for save/update.
+该输入字段期望一个用于保存/更新的新创建用户名。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_NEW_USERNAME](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_NEW_USERNAME).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_NEW_USERNAME](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_NEW_USERNAME)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### nickname
-The input field expects a nickname.
+该输入字段期望一个昵称。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [nickname](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["nickname"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- iOS：[nickname](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["nickname"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### oneTimeCode
-The input field expects a SMS one-time code.
+该输入字段期望一个短信一次性验证码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_SMS_OTP](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_SMS_OTP).
-- iOS: [oneTimeCode](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["one-time-code"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_SMS_OTP](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_SMS_OTP)。
+- iOS：[oneTimeCode](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["one-time-code"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### organizationName
-The input field expects an organization name corresponding to the person, address, or contact information in the other fields associated with this field.
+该输入字段期望与该字段相关联的其他字段中的人物、地址或联系信息相对应的组织名称。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [organizationName](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["organization"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- iOS：[organizationName](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["organization"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### password
-The input field expects a password.
+该输入字段期望一个密码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PASSWORD](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PASSWORD).
-- iOS: [password](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["current-password"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PASSWORD](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PASSWORD)。
+- iOS：[password](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["current-password"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### photo
-The input field expects a photograph, icon, or other image corresponding to the company, person, address, or contact information in the other fields associated with this field.
+该输入字段期望与该字段相关联的其他字段中的公司、人物、地址或联系信息相对应的照片、图标或其他图片。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["photo"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["photo"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### postalAddress
-The input field expects a postal address.
+该输入字段期望一个邮政地址。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_POSTAL_ADDRESS](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_POSTAL_ADDRESS](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### postalAddressExtended
-The input field expects an auxiliary address details.
+该输入字段期望一个辅助地址详情。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_POSTAL_ADDRESS_EXTENDED_ADDRESS](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_EXTENDED_ADDRESS).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_POSTAL_ADDRESS_EXTENDED_ADDRESS](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_EXTENDED_ADDRESS)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### postalAddressExtendedPostalCode
-The input field expects an extended ZIP/POSTAL code.
+该输入字段期望一个扩展邮政编码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_POSTAL_ADDRESS_EXTENDED_POSTAL_CODE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_EXTENDED_POSTAL_CODE).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_POSTAL_ADDRESS_EXTENDED_POSTAL_CODE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_ADDRESS_EXTENDED_POSTAL_CODE)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### postalCode
-The input field expects a postal code.
+该输入字段期望一个邮政编码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_POSTAL_CODE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_CODE).
-- iOS: [postalCode](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["postal-code"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_POSTAL_CODE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_POSTAL_CODE)。
+- iOS：[postalCode](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["postal-code"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### streetAddressLevel1
-The first administrative level in the address. This is typically the province in which the address is located. In the United States, this would be the state. In Switzerland, the canton. In the United Kingdom, the post town.
+地址中的第一级行政区划。这通常是地址所在的省。在美国，这是州。在瑞士，是州（canton）。在英国，是邮政城镇。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["address-level1"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["address-level1"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### streetAddressLevel2
-The second administrative level, in addresses with at least two of them. In countries with two administrative levels, this would typically be the city, town, village, or other locality in which the address is located.
+第二级行政区划，用于至少包含两级行政区划的地址。在有两级行政区划的国家，这通常是地址所在的城市、城镇、村庄或其他地方。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["address-level2"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["address-level2"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### streetAddressLevel3
-The third administrative level, in addresses with at least three administrative levels.
+第三级行政区划，用于至少包含三级行政区划的地址。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["address-level3"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["address-level3"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### streetAddressLevel4
-The finest-grained administrative level, in addresses which have four levels.
+最细粒度的行政区划，用于具有四级行政区划的地址。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["address-level4"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["address-level4"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### streetAddressLine1
-The input field expects the first line of a street address.
+该输入字段期望街道地址的第一行。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [streetAddressLine1](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["address-line1"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- iOS：[streetAddressLine1](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["address-line1"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### streetAddressLine2
-The input field expects the second line of a street address.
+该输入字段期望街道地址的第二行。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [streetAddressLine2](https://developer.apple.com/documentation/uikit/uitextcontenttype). As of iOS 14.2 this hint does not trigger autofill.
-- web: ["address-line2"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- iOS：[streetAddressLine2](https://developer.apple.com/documentation/uikit/uitextcontenttype)。从 iOS 14.2 起，此提示不会触发自动填充。
+- Web：["address-line2"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### streetAddressLine3
-The input field expects the third line of a street address.
+该输入字段期望街道地址的第三行。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["address-line3"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["address-line3"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### sublocality
-The input field expects a sublocality.
+该输入字段期望一个次级行政区。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [sublocality](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- Otherwise, the hint string will be used as-is.
+- iOS：[sublocality](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumber
-The input field expects a telephone number.
+该输入字段期望一个电话号码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PHONE_NUMBER](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PHONE_NUMBER).
-- iOS: [telephoneNumber](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["tel"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PHONE_NUMBER](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PHONE_NUMBER)。
+- iOS：[telephoneNumber](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["tel"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumberAreaCode
-The input field expects a phone number's area code, with a country -internal prefix applied if applicable.
+该输入字段期望电话号码的区号，若适用则应用了国内前缀。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["tel-area-code"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["tel-area-code"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumberCountryCode
-The input field expects a phone number's country code.
+该输入字段期望一个电话号码的国家代码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PHONE_COUNTRY_CODE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PHONE_COUNTRY_CODE).
-- web: ["tel-country-code"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PHONE_COUNTRY_CODE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PHONE_COUNTRY_CODE)。
+- Web：["tel-country-code"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumberDevice
-The input field expects the current device's phone number, usually for Sign Up / OTP flows.
+该输入字段期望当前设备的电话号码，通常用于注册/一次性验证码流程。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PHONE_NUMBER_DEVICE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PHONE_NUMBER_DEVICE).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PHONE_NUMBER_DEVICE](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PHONE_NUMBER_DEVICE)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumberExtension
-The input field expects a phone number's internal extension code.
+该输入字段期望电话号码的内部分机号。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["tel-extension"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["tel-extension"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumberLocal
-The input field expects a phone number without the country code and area code components.
+该输入字段期望一个不含国家代码和区号部分的电话号码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["tel-local"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["tel-local"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumberLocalPrefix
-The input field expects the first part of the component of the telephone number that follows the area code, when that component is split into two components.
+当区号之后的部分被拆分为两部分时，该输入字段期望电话号码中该部分的第一段。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["tel-local-prefix"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["tel-local-prefix"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumberLocalSuffix
-The input field expects the second part of the component of the telephone number that follows the area code, when that component is split into two components.
+当区号之后的部分被拆分为两部分时，该输入字段期望电话号码中该部分的第二段。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["tel-local-suffix"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["tel-local-suffix"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### telephoneNumberNational
-The input field expects a phone number without country code.
+该输入字段期望一个不含国家代码的电话号码。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_PHONE_NATIONAL](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PHONE_NATIONAL).
-- web: ["tel-national"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Android：[AUTOFILL_HINT_PHONE_NATIONAL](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_PHONE_NATIONAL)。
+- Web：["tel-national"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### transactionAmount
-The amount that the user would like for the transaction (e.g. when entering a bid or sale price).
+用户希望用于该笔交易的金额（例如输入出价或售价时）。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["transaction-amount"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["transaction-amount"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### transactionCurrency
-The currency that the user would prefer the transaction to use, in [ISO 4217 currency code](https://www.iso.org/iso-4217-currency-codes.html).
+用户希望该笔交易使用的货币，以 [ISO 4217 货币代码](https://www.iso.org/iso-4217-currency-codes.html)表示。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- web: ["transaction-currency"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- Web：["transaction-currency"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### url
-The input field expects a URL.
+该输入字段期望一个 URL。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- iOS: [URL](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["url"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
+- iOS：[URL](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["url"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。
 
 ### username
-The input field expects a username or an account name.
+该输入字段期望一个用户名或账户名。
 
-This hint will be translated to the below values on different platforms:
+此提示会在不同平台上转换为以下值：
 
-- Android: [AUTOFILL_HINT_USERNAME](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_USERNAME).
-- iOS: [username](https://developer.apple.com/documentation/uikit/uitextcontenttype).
-- web: ["username"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute).
-- Otherwise, the hint string will be used as-is.
-
+- Android：[AUTOFILL_HINT_USERNAME](https://developer.android.com/reference/androidx/autofill/HintConstants#AUTOFILL_HINT_USERNAME)。
+- iOS：[username](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
+- Web：["username"](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)。
+- 其他情况下，会按原样使用该提示字符串。

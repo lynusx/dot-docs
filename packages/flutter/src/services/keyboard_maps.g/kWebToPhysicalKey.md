@@ -3,5 +3,5 @@ title: kWebToPhysicalKey
 slug: kWebToPhysicalKey-variable
 ---
 
-Maps Web KeyboardEvent codes to the matching [PhysicalKeyboardKey].
+将 Web KeyboardEvent 键码映射到对应的 [PhysicalKeyboardKey]。
 

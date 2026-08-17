@@ -3,11 +3,11 @@ title: RawFloatingCursorPoint
 slug: RawFloatingCursorPoint-class
 ---
 
-The current state and position of the floating cursor.
+浮动光标（floating cursor）的当前状态和位置。
 
-See also:
+另请参阅：
 
-- [FloatingCursorDragState], which explains the floating cursor feature in detail.
+- [FloatingCursorDragState]，其中详细解释了浮动光标功能。
 
 ## 构造函数
 
@@ -21,18 +21,18 @@ RawFloatingCursorPoint({
 })
 ```
 
-Creates information for setting the position and state of a floating cursor.
+创建用于设置浮动光标位置和状态的信息。
 
-[state] must not be null and [offset] must not be null if the state is [FloatingCursorDragState.Update].
+[state] 不能为空；如果状态为 [FloatingCursorDragState.Update]，则 [offset] 也不能为空。
 
 ## 实例属性
 
 ### offset
-The raw position of the floating cursor as determined by the iOS sdk.
+浮动光标的原始位置，由 iOS SDK 确定。
 
 ### startLocation
-Represents the starting location when initiating a floating cursor via long press. This is a tuple where the first item is the local offset and the second item is the new caret position. This is only non-null when a floating cursor is started.
+表示通过长按启动浮动光标时的起始位置。这是一个元组（tuple），第一项是本地偏移量，第二项是新的插入符位置。仅当浮动光标已启动时该值才不为空。
 
 ### state
-The state of the floating cursor.
+浮动光标的状态。
 

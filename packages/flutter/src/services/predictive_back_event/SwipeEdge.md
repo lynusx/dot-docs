@@ -3,15 +3,15 @@ title: SwipeEdge
 slug: SwipeEdge-enum
 ---
 
-Enum representing the edge from which a swipe starts in a back gesture.
+表示返回手势中滑动起始边缘的枚举。
 
-This is used in [PredictiveBackEvent] to indicate the starting edge of the swipe gesture.
+在 [PredictiveBackEvent] 中用来指示滑动手势的起始边缘。
 
 ## 枚举值
 
 ### left
-Indicates that the swipe gesture starts from the left edge of the screen.
+表示滑动手势从屏幕左侧边缘开始。
 
 ### right
-Indicates that the swipe gesture starts from the right edge of the screen.
+表示滑动手势从屏幕右侧边缘开始。
 

@@ -3,7 +3,7 @@ title: SystemNavigator
 slug: SystemNavigator-class
 ---
 
-Controls specific aspects of the system navigation stack.
+控制系统导航栈的特定方面。
 
 ## 静态方法
 
@@ -13,15 +13,15 @@ Controls specific aspects of the system navigation stack.
 Future<void> pop({bool? animated})
 ```
 
-Removes the topmost Flutter instance, presenting what was before it.
+移除最顶层的 Flutter 实例，显示其之前所在的内容。
 
-On Android, removes this activity from the stack and returns to the previous activity.
+在 Android 上，会将此 activity 从栈中移除，并返回上一个 activity。
 
-On iOS, calls `popViewControllerAnimated:` if the root view controller is a `UINavigationController`, or `dismissViewControllerAnimated:completion:` if the top view controller is a `FlutterViewController`.
+在 iOS 上，如果根视图控制器是 `UINavigationController`，则调用 `popViewControllerAnimated:`；如果最顶层的视图控制器是 `FlutterViewController`，则调用 `dismissViewControllerAnimated:completion:`。
 
-The optional `animated` parameter is ignored on all platforms except iOS where it is an argument to the aforementioned methods.
+可选参数 `animated` 在除 iOS 外的所有平台上都会被忽略，在 iOS 上它是上述方法的一个参数。
 
-This method should be preferred over calling `dart:io`'s [exit] method, as the latter may cause the underlying platform to act as if the application had crashed.
+应优先使用此方法，而不是调用 `dart:io` 的 [exit] 方法，因为后者可能导致底层平台表现得如同应用崩溃了一样。
 
 ### routeInformationUpdated
 
@@ -38,17 +38,17 @@ Future<void> routeInformationUpdated({
 })
 ```
 
-Notifies the platform for a route information change.
+通知平台路由信息发生了变化。
 
-On web, this method behaves differently based on the single-entry or multiple-entries history mode. Use the [selectSingleEntryHistory] and [selectMultiEntryHistory] to toggle between modes.
+在 Web 平台上，此方法的行为会根据单条目历史模式或多条目历史模式而有所不同。使用 [selectSingleEntryHistory] 和 [selectMultiEntryHistory] 在两种模式之间切换。
 
-For single-entry mode, this method replaces the current URL and state in the current history entry. The flag `replace` is ignored.
+对于单条目模式，此方法会替换当前历史条目中的 URL 和状态，`replace` 标志会被忽略。
 
-For multiple-entries mode, this method creates a new history entry on top of the current entry if the `replace` is false, thus the user will be on a new history entry as if the user has visited a new page, and the browser back button brings the user back to the previous entry. If `replace` is true, this method only updates the URL and the state in the current history entry without pushing a new one.
+对于多条目模式，如果 `replace` 为 false，此方法会在当前条目之上创建一条新的历史条目，因此用户会处于一个新的历史条目上，就像访问了一个新页面一样，浏览器的后退按钮会把用户带回上一个条目。如果 `replace` 为 true，此方法只会更新当前历史条目中的 URL 和状态，而不会推入新的条目。
 
-This method is ignored on other platforms.
+此方法在其他平台上会被忽略。
 
-The `replace` flag defaults to false.
+`replace` 标志默认为 false。
 
 ### selectMultiEntryHistory
 
@@ -56,15 +56,15 @@ The `replace` flag defaults to false.
 Future<void> selectMultiEntryHistory()
 ```
 
-Selects the multiple-entry history mode.
+选择多条目历史模式。
 
-On web, this switches the browser history model to one that tracks all updates to [routeInformationUpdated] to form a history stack. This is the default.
+在 Web 平台上，这会将浏览器的历史模型切换为跟踪 [routeInformationUpdated] 全部更新、以形成一个历史栈的模式。这是默认模式。
 
-Currently, this is ignored on other platforms.
+目前此方法在其他平台上会被忽略。
 
-See also:
+另请参阅：
 
-- [selectSingleEntryHistory], which forces the history to only have one entry.
+- [selectSingleEntryHistory]，强制历史记录只保留一个条目。
 
 ### selectSingleEntryHistory
 
@@ -72,15 +72,15 @@ See also:
 Future<void> selectSingleEntryHistory()
 ```
 
-Selects the single-entry history mode.
+选择单条目历史模式。
 
-On web, this switches the browser history model to one that only tracks a single entry, so that calling [routeInformationUpdated] replaces the current entry.
+在 Web 平台上，这会将浏览器的历史模型切换为只跟踪单个条目的模式，因此调用 [routeInformationUpdated] 会替换当前条目。
 
-Currently, this is ignored on other platforms.
+目前此方法在其他平台上会被忽略。
 
-See also:
+另请参阅：
 
-- [selectMultiEntryHistory], which enables the browser history to have multiple entries.
+- [selectMultiEntryHistory]，使浏览器历史记录可以拥有多个条目。
 
 ### setFrameworkHandlesBack
 
@@ -88,11 +88,11 @@ See also:
 Future<void> setFrameworkHandlesBack(bool frameworkHandlesBack)
 ```
 
-Informs the platform of whether or not the Flutter framework will handle back events.
+通知平台 Flutter 框架是否会处理返回事件。
 
-Currently, this is used only on Android to inform its use of the predictive back gesture when exiting the app. When true, predictive back is disabled.
+目前，此方法仅用于 Android，用于告知系统在应用退出时是否使用预测性返回手势。当此值为 true 时，预测性返回会被禁用。
 
-See also:
+另请参阅：
 
-- The [migration guide](https://developer.android.com/guide/navigation/predictive-back-gesture) for predictive back in native Android apps.
+- 原生 Android 应用中预测性返回手势的[迁移指南](https://developer.android.com/guide/navigation/predictive-back-gesture)。
 

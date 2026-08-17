@@ -3,11 +3,11 @@ title: HapticFeedback
 slug: HapticFeedback-class
 ---
 
-Allows access to the haptic feedback interface on the device.
+允许访问设备上的触感反馈接口。
 
-This API is intentionally terse since it calls default platform behavior. It is not suitable for precise control of the system's haptic feedback module.
+此 API 有意设计得十分简洁，因为它调用的是平台默认行为，不适合用于对系统触感反馈模块进行精细控制。
 
-See also:
+另请参阅：
 
 - [Human Interface Haptics Guidelines](https://developer.apple.com/design/human-interface-guidelines/playing-haptics)
 
@@ -19,11 +19,11 @@ See also:
 Future<void> errorNotification()
 ```
 
-Provides a haptic feedback indicating that a task or action has failed.
+提供一次触感反馈，表示某个任务或操作已失败。
 
-On iOS, this uses a `UINotificationFeedbackGenerator` with `UINotificationFeedbackTypeError`.
+在 iOS 上，使用带有 `UINotificationFeedbackTypeError` 的 `UINotificationFeedbackGenerator`。
 
-On Android, this uses `HapticFeedbackConstants.REJECT` on API levels 30 and above. This call has no effects on Android API levels below 30.
+在 Android 上，在 API 30 及以上级别使用 `HapticFeedbackConstants.REJECT`。在 30 以下的 Android API 级别调用此方法没有效果。
 
 {@macro flutter.services.HapticFeedback.notification}
 
@@ -33,11 +33,11 @@ On Android, this uses `HapticFeedbackConstants.REJECT` on API levels 30 and abov
 Future<void> heavyImpact()
 ```
 
-Provides a haptic feedback corresponding a collision impact with a heavy mass.
+提供一次对应重物碰撞冲击的触感反馈。
 
-On iOS versions 10 and above, this uses a `UIImpactFeedbackGenerator` with `UIImpactFeedbackStyleHeavy`. This call has no effects on iOS versions below 10.
+在 iOS 10 及以上版本，使用带有 `UIImpactFeedbackStyleHeavy` 的 `UIImpactFeedbackGenerator`。在 10 以下的 iOS 版本调用此方法没有效果。
 
-On Android, this uses `HapticFeedbackConstants.CONTEXT_CLICK` on API levels 23 and above. This call has no effects on Android API levels below 23.
+在 Android 上，在 API 23 及以上级别使用 `HapticFeedbackConstants.CONTEXT_CLICK`。在 23 以下的 Android API 级别调用此方法没有效果。
 
 {@macro flutter.services.HapticFeedback.impact}
 
@@ -47,14 +47,14 @@ On Android, this uses `HapticFeedbackConstants.CONTEXT_CLICK` on API levels 23 a
 Future<void> lightImpact()
 ```
 
-Provides a haptic feedback corresponding a collision impact with a light mass.
+提供一次对应轻物碰撞冲击的触感反馈。
 
-On iOS versions 10 and above, this uses a `UIImpactFeedbackGenerator` with `UIImpactFeedbackStyleLight`. This call has no effects on iOS versions below 10.
+在 iOS 10 及以上版本，使用带有 `UIImpactFeedbackStyleLight` 的 `UIImpactFeedbackGenerator`。在 10 以下的 iOS 版本调用此方法没有效果。
 
-On Android, this uses `HapticFeedbackConstants.VIRTUAL_KEY`.
+在 Android 上，使用 `HapticFeedbackConstants.VIRTUAL_KEY`。
 
 {@template flutter.services.HapticFeedback.impact}
-See also:
+另请参阅：
 
 - [Human Interface Selection Playing Impact Haptic](https://developer.apple.com/design/human-interface-guidelines/playing-haptics#Impact)
 {@endtemplate}
@@ -65,11 +65,11 @@ See also:
 Future<void> mediumImpact()
 ```
 
-Provides a haptic feedback corresponding a collision impact with a medium mass.
+提供一次对应中等物体碰撞冲击的触感反馈。
 
-On iOS versions 10 and above, this uses a `UIImpactFeedbackGenerator` with `UIImpactFeedbackStyleMedium`. This call has no effects on iOS versions below 10.
+在 iOS 10 及以上版本，使用带有 `UIImpactFeedbackStyleMedium` 的 `UIImpactFeedbackGenerator`。在 10 以下的 iOS 版本调用此方法没有效果。
 
-On Android, this uses `HapticFeedbackConstants.KEYBOARD_TAP`.
+在 Android 上，使用 `HapticFeedbackConstants.KEYBOARD_TAP`。
 
 {@macro flutter.services.HapticFeedback.impact}
 
@@ -79,13 +79,13 @@ On Android, this uses `HapticFeedbackConstants.KEYBOARD_TAP`.
 Future<void> selectionClick()
 ```
 
-Provides a haptic feedback indication selection changing through discrete values.
+提供一次触感反馈，表示选择正在通过离散值发生变化。
 
-On iOS versions 10 and above, this uses a `UISelectionFeedbackGenerator`. This call has no effects on iOS versions below 10.
+在 iOS 10 及以上版本，使用 `UISelectionFeedbackGenerator`。在 10 以下的 iOS 版本调用此方法没有效果。
 
-On Android, this uses `HapticFeedbackConstants.CLOCK_TICK`.
+在 Android 上，使用 `HapticFeedbackConstants.CLOCK_TICK`。
 
-See also:
+另请参阅：
 
 - [Human Interface Selection Playing Selection Haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics#Selection)
 
@@ -95,14 +95,14 @@ See also:
 Future<void> successNotification()
 ```
 
-Provides a haptic feedback indicating that a task or action has completed successfully.
+提供一次触感反馈，表示某个任务或操作已成功完成。
 
-On iOS, this uses a `UINotificationFeedbackGenerator` with `UINotificationFeedbackTypeSuccess`.
+在 iOS 上，使用带有 `UINotificationFeedbackTypeSuccess` 的 `UINotificationFeedbackGenerator`。
 
-On Android, this uses `HapticFeedbackConstants.CONFIRM` on API levels 30 and above. This call has no effects on Android API levels below 30.
+在 Android 上，在 API 30 及以上级别使用 `HapticFeedbackConstants.CONFIRM`。在 30 以下的 Android API 级别调用此方法没有效果。
 
 {@template flutter.services.HapticFeedback.notification}
-See also:
+另请参阅：
 
 - [Human Interface Guidelines Playing Haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics#Notification)
 {@endtemplate}
@@ -113,11 +113,11 @@ See also:
 Future<void> vibrate()
 ```
 
-Provides vibration haptic feedback to the user for a short duration.
+为用户提供一次短时间的振动触感反馈。
 
-On iOS devices that support haptic feedback, this uses the default system vibration value (`kSystemSoundID_Vibrate`).
+在支持触感反馈的 iOS 设备上，使用默认的系统振动值（`kSystemSoundID_Vibrate`）。
 
-On Android, this uses the platform haptic feedback API to simulate a response to a long press (`HapticFeedbackConstants.LONG_PRESS`).
+在 Android 上，使用平台触感反馈 API 模拟长按响应（`HapticFeedbackConstants.LONG_PRESS`）。
 
 ### warningNotification
 
@@ -125,11 +125,11 @@ On Android, this uses the platform haptic feedback API to simulate a response to
 Future<void> warningNotification()
 ```
 
-Provides a haptic feedback indicating that a task or action has produced a warning.
+提供一次触感反馈，表示某个任务或操作产生了警告。
 
-On iOS, this uses a `UINotificationFeedbackGenerator` with `UINotificationFeedbackTypeWarning`.
+在 iOS 上，使用带有 `UINotificationFeedbackTypeWarning` 的 `UINotificationFeedbackGenerator`。
 
-On Android, this uses `HapticFeedbackConstants.KEYBOARD_TAP` on API levels 30 and above. This call has no effects on Android API levels below 30.
+在 Android 上，在 API 30 及以上级别使用 `HapticFeedbackConstants.KEYBOARD_TAP`。在 30 以下的 Android API 级别调用此方法没有效果。
 
 {@macro flutter.services.HapticFeedback.notification}
-
+</content>

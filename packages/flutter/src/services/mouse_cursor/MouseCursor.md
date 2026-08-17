@@ -3,33 +3,33 @@ title: MouseCursor
 slug: MouseCursor-class
 ---
 
-An interface for mouse cursor definitions.
+鼠标光标定义的接口。
 
-A mouse cursor is a graphical image on the screen that echoes the movement of a pointing device, such as a mouse or a stylus. A [MouseCursor] object defines a kind of mouse cursor, such as an arrow, a pointing hand, or an I-beam.
+鼠标光标是屏幕上的一个图形图像，随指针设备（如鼠标或触控笔）的移动而移动。一个 [MouseCursor] 对象定义了一种鼠标光标，比如箭头、指向的手形，或是文本插入符（I-beam）。
 
-During the painting phase, [MouseCursor] objects are assigned to regions on the screen via annotations. Later during a device update (e.g. when a mouse moves), [MouseTracker] finds the _active cursor_ of each mouse device, which is the front-most region associated with the position of each mouse cursor, or defaults to [SystemMouseCursors.basic] if no cursors are associated with the position. [MouseTracker] changes the cursor of the pointer if the new active cursor is different from the previous active cursor, whose effect is defined by the session created by [createSession].
+在绘制阶段，[MouseCursor] 对象通过注解（annotation）被分配给屏幕上的各个区域。之后，在设备状态更新时（例如鼠标移动时），[MouseTracker] 会找出每个鼠标设备的*活动光标*——即与该鼠标光标所在位置关联的、位于最前面的区域；如果该位置没有关联任何光标，则默认为 [SystemMouseCursors.basic]。如果新的活动光标与之前的活动光标不同，[MouseTracker] 就会更改该指针的光标，其效果由 [createSession] 创建的会话定义。
 
-## Cursor classes
+## 光标类
 
-A [SystemMouseCursor] is a cursor that is natively supported by the platform that the program is running on. All supported system mouse cursors are enumerated in [SystemMouseCursors].
+[SystemMouseCursor] 是程序运行平台原生支持的光标。所有受支持的系统鼠标光标都枚举在 [SystemMouseCursors] 中。
 
-## Using cursors
+## 使用光标
 
-A [MouseCursor] object is used by being assigned to a [MouseRegion] or another widget that exposes the [MouseRegion] API, such as [InkResponse.mouseCursor].
+[MouseCursor] 对象通过被分配给 [MouseRegion]，或暴露 [MouseRegion] API 的其他组件（例如 [InkResponse.mouseCursor]）来使用。
 
 {@tool dartpad}
-This sample creates a rectangular region that is wrapped by a [MouseRegion] with a system mouse cursor. The mouse pointer becomes an I-beam when hovering over the region.
+本示例创建了一个矩形区域，该区域被 [MouseRegion] 包裹，并设置了一个系统鼠标光标。当鼠标指针悬停在该区域上时，会变为文本插入符（I-beam）。
 
 ** See code in examples/api/lib/services/mouse_cursor/mouse_cursor.0.dart **
 {@end-tool}
 
-Assigning regions with mouse cursors on platforms that do not support mouse cursors, or when there are no mice connected, will have no effect.
+在不支持鼠标光标的平台上，或者没有连接鼠标时，为区域分配鼠标光标不会产生任何效果。
 
-## Related classes
+## 相关类
 
-[MouseCursorSession] represents the duration when a pointing device displays a cursor, and defines the states and behaviors of the cursor. Every mouse cursor class usually has a corresponding [MouseCursorSession] class.
+[MouseCursorSession] 表示指针设备显示某个光标的持续期间，并定义了该光标的状态与行为。每个鼠标光标类通常都有一个对应的 [MouseCursorSession] 类。
 
-[MouseCursorManager] is a class that adds the feature of changing cursors to [MouseTracker], which tracks the relationship between mouse devices and annotations. [MouseCursorManager] is usually used as a part of [MouseTracker].
+[MouseCursorManager] 是一个类，它为 [MouseTracker] 增加了更改光标的功能，[MouseTracker] 负责跟踪鼠标设备与注解之间的关系。[MouseCursorManager] 通常作为 [MouseTracker] 的一部分使用。
 
 ## 构造函数
 
@@ -39,31 +39,31 @@ Assigning regions with mouse cursors on platforms that do not support mouse curs
 const MouseCursor()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 静态属性
 
 ### defer
-A special class that indicates that the region with this cursor defers the choice of cursor to the next region behind it.
+一个特殊的类，表示带有此光标的区域会将光标的选择权交给其后面的下一个区域。
 
-When an event occurs, [MouseTracker] will update each pointer's cursor by finding the list of regions that contain the pointer's location, from front to back in hit-test order. The pointer's cursor will be the first cursor in the list that is not a [MouseCursor.defer].
+当事件发生时，[MouseTracker] 会通过按命中测试顺序、从前到后查找包含该指针位置的区域列表，来更新每个指针的光标。该指针的光标将是列表中第一个不是 [MouseCursor.defer] 的光标。
 
 ### uncontrolled
-A special value that doesn't change cursor by itself, but make a region that blocks other regions behind it from changing the cursor.
+一个特殊的值，它本身不改变光标，但会让所在区域阻止其后面的其他区域更改光标。
 
-When a pointer enters a region with a cursor of [uncontrolled], the pointer retains its previous cursor and keeps so until it moves out of the region. Technically, this region absorb the mouse cursor hit test without changing the pointer's cursor.
+当指针进入光标为 [uncontrolled] 的区域时，该指针会保留其之前的光标，并一直保持，直到移出该区域为止。从技术上讲，该区域会吸收鼠标光标的命中测试，而不改变指针的光标。
 
-This is useful in a region that displays a platform view, which let the operating system handle pointer events and change cursors accordingly. To achieve this, the region's cursor must not be any Flutter cursor, since that might overwrite the system request upon pointer entering; the cursor must not be null either, since that allows the widgets behind the region to change cursors.
+这在显示平台视图（platform view）的区域中很有用，因为平台视图让操作系统自行处理指针事件并相应地更改光标。为实现这一点，该区域的光标不能是任何 Flutter 光标，因为那样可能会在指针进入时覆盖系统的请求；同时该光标也不能是 null，因为那样会允许该区域后面的组件更改光标。
 
 ## 实例属性
 
 ### debugDescription
-no setter
-A very short description of the mouse cursor.
+无设置器
+鼠标光标的简短描述。
 
-The [debugDescription] should be a few words that can describe this cursor to make debug information more readable. It is returned as the [toString] when the diagnostic level is at or above [DiagnosticLevel.info].
+[debugDescription] 应为寥寥数词，用于描述此光标，以使调试信息更易读。当诊断级别达到或超过 [DiagnosticLevel.info] 时，它会作为 [toString] 的返回值。
 
-The [debugDescription] must not be empty.
+[debugDescription] 不能为空。
 
 ## 实例方法
 
@@ -73,9 +73,9 @@ The [debugDescription] must not be empty.
 MouseCursorSession createSession(int device)
 ```
 
-Associate a pointing device to this cursor.
+将一个指针设备与此光标关联。
 
-A mouse cursor class usually has a corresponding [MouseCursorSession] class, and instantiates such class in this method.
+一个鼠标光标类通常都有一个对应的 [MouseCursorSession] 类，并在此方法中实例化该类。
 
-This method is called each time a pointing device starts displaying this cursor. A given cursor can be displayed by multiple devices at the same time, in which case this method will be called separately for each device.
+每当一个指针设备开始显示此光标时，就会调用此方法。同一个光标可以同时被多个设备显示，此时会针对每个设备分别调用此方法。
 

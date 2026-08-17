@@ -3,11 +3,11 @@ title: TextInputConfiguration
 slug: TextInputConfiguration-class
 ---
 
-Controls the visual appearance of the text input control.
+控制文本输入控件的视觉外观。
 
-Many [TextInputAction]s are common between Android and iOS. However, if an [inputAction] is provided that is not supported by the current platform in debug mode, an error will be thrown when the corresponding text input is attached. For example, providing iOS's "emergencyCall" action when running on an Android device will result in an error when in debug mode. In release mode, incompatible [TextInputAction]s are replaced either with "unspecified" on Android, or "default" on iOS. Appropriate [inputAction]s can be chosen by checking the current platform and then selecting the appropriate action.
+许多 [TextInputAction] 在 Android 和 iOS 之间是通用的。但是，如果在调试模式下提供了当前平台不支持的 [inputAction]，则在相应的文本输入连接（attach）时会抛出错误。例如，在 Android 设备上运行时提供 iOS 的 "emergencyCall" 操作，会在调试模式下导致错误。在发布模式下，不兼容的 [TextInputAction] 会被替换：在 Android 上替换为 "unspecified"，在 iOS 上替换为 "default"。可以通过检查当前平台，然后选择合适的操作，来选取恰当的 [inputAction]。
 
-See also:
+另请参阅：
 
 - [TextInput.attach]
 - [TextInputAction]
@@ -41,137 +41,137 @@ const TextInputConfiguration({
 })
 ```
 
-Creates configuration information for a text input control.
+为文本输入控件创建配置信息。
 
-All arguments have default values, except [actionLabel]. Only [actionLabel] may be null.
+除 [actionLabel] 外，所有参数都有默认值。只有 [actionLabel] 可以为 null。
 
 ## 实例属性
 
 ### actionLabel
-What text to display in the text input control's action button.
+文本输入控件操作按钮中要显示的文本。
 
 ### allowedMimeTypes
 {@macro flutter.widgets.contentInsertionConfiguration.allowedMimeTypes}
 
 ### autocorrect
-Whether to enable autocorrection.
+是否启用自动更正。
 
-Defaults to true.
+默认值为 true。
 
 ### autofillConfiguration
-The configuration to use for autofill.
+用于自动填充的配置。
 
-Defaults to null, in which case no autofill information will be provided to the platform. This will prevent the corresponding input field from participating in autofills triggered by other fields. Additionally, on Android and web, setting [autofillConfiguration] to null disables autofill.
+默认值为 null，此时不会向平台提供任何自动填充信息。这会阻止相应的输入字段参与由其他字段触发的自动填充。此外，在 Android 和 web 上，将 [autofillConfiguration] 设为 null 会禁用自动填充。
 
 ### enableDeltaModel
-Whether to enable that the engine sends text input updates to the framework as [TextEditingDelta]'s or as one [TextEditingValue].
+是否启用引擎以 [TextEditingDelta] 的形式向框架发送文本输入更新，而不是以单一 [TextEditingValue] 的形式发送。
 
-Enabling this flag results in granular text updates being received from the platform's text input control.
+启用此标志会使得从平台文本输入控件接收到细粒度的文本更新。
 
-When this is enabled:
-- You must implement [DeltaTextInputClient] and not [TextInputClient] to receive granular updates from the platform's text input.
-- Platform text input updates will come through [DeltaTextInputClient.updateEditingValueWithDeltas].
-- If [TextInputClient] is implemented with this property enabled then you will experience unexpected behavior as [TextInputClient] does not implement a delta channel.
+启用此标志时：
+- 必须实现 [DeltaTextInputClient] 而不是 [TextInputClient]，才能从平台文本输入接收细粒度更新。
+- 平台文本输入更新将通过 [DeltaTextInputClient.updateEditingValueWithDeltas] 传入。
+- 如果在启用此属性的情况下实现的是 [TextInputClient]，会出现意料之外的行为，因为 [TextInputClient] 没有实现增量（delta）通道。
 
-When this is disabled:
-- If [DeltaTextInputClient] is implemented then updates for the editing state will continue to come through the [DeltaTextInputClient.updateEditingValue] channel.
-- If [TextInputClient] is implemented then updates for the editing state will come through [TextInputClient.updateEditingValue].
+禁用此标志时：
+- 如果实现的是 [DeltaTextInputClient]，编辑状态的更新将继续通过 [DeltaTextInputClient.updateEditingValue] 通道传入。
+- 如果实现的是 [TextInputClient]，编辑状态的更新将通过 [TextInputClient.updateEditingValue] 传入。
 
-Defaults to false.
+默认值为 false。
 
 ### enableIMEPersonalizedLearning
 {@template flutter.services.TextInputConfiguration.enableIMEPersonalizedLearning}
-Whether to enable that the IME update personalized data such as typing history and user dictionary data.
+是否允许输入法（IME）更新个性化数据，例如输入历史和用户词典数据。
 
-This flag only affects Android. On iOS, there is no equivalent flag.
+此标志仅影响 Android。iOS 上没有等效的标志。
 
-Defaults to true.
+默认值为 true。
 
-See also:
+另请参阅：
 
 - <https://developer.android.com/reference/android/view/inputmethod/EditorInfo#IME_FLAG_NO_PERSONALIZED_LEARNING>
 {@endtemplate}
 
 ### enableInlinePrediction
 {@template flutter.services.TextInputConfiguration.enableInlinePrediction}
-Whether to enable inline predictive text.
+是否启用行内预测文本。
 
-This feature is specific to iOS 17 and later. It has no effect on other platforms.
+此功能是 iOS 17 及以上版本专属的功能，在其他平台上没有效果。
 
-By default, this property is null, which means inline prediction is disabled on iOS. Setting this flag overrides the platform behavior: when true, inline prediction is enabled; when false, it is disabled.
+默认情况下，此属性为 null，表示在 iOS 上禁用行内预测。设置此标志会覆盖平台的默认行为：为 true 时启用行内预测；为 false 时禁用。
 {@endtemplate}
 
 ### enableInteractiveSelection
-Whether a user can change its selection.
+用户是否可以更改其选区。
 
-This flag only affects iOS VoiceOver. On Android Talkback, the selection change is sent through semantics actions and is directly disabled from the widget side.
+此标志仅影响 iOS 的 VoiceOver。在 Android TalkBack 上，选区变化通过语义化操作发送，并直接从组件层面禁用。
 
-Defaults to true.
+默认值为 true。
 
 ### enableSuggestions
 {@template flutter.services.TextInputConfiguration.enableSuggestions}
-Whether to show input suggestions as the user types.
+是否在用户输入时显示输入建议。
 
-This flag only affects Android. On iOS, suggestions are tied directly to [autocorrect], so that suggestions are only shown when [autocorrect] is true. On Android autocorrection and suggestion are controlled separately.
+此标志仅影响 Android。在 iOS 上，建议直接与 [autocorrect] 关联，因此只有当 [autocorrect] 为 true 时才会显示建议。在 Android 上，自动更正和建议是分别控制的。
 
-Defaults to true.
+默认值为 true。
 
-See also:
+另请参阅：
 
 - <https://developer.android.com/reference/android/text/InputType.html#TYPE_TEXT_FLAG_NO_SUGGESTIONS>
 {@endtemplate}
 
 ### hintLocales
 {@template flutter.services.TextInputConfiguration.hintLocales}
-List of the languages that the user is expected to use.
+用户预期使用的语言列表。
 
-This special "hint" can be used mainly for, but not limited to, multilingual users who want IMEs to switch language based on editor's context.
+这个特殊的“提示”主要（但不限于）可用于多语言用户，他们希望输入法根据编辑器上下文切换语言。
 
-Pass an empty list to express the intention that a specific hint should not be set.
+传入空列表表示明确不设置特定提示的意图。
 
-Defaults to null, which indicates no preference in keyboard language.
+默认值为 null，表示对键盘语言没有偏好。
 
-This setting is only honored on Android devices running API 24 and above.
+此设置仅在运行 API 24 及以上版本的 Android 设备上生效。
 
-See also:
+另请参阅：
 
 - <https://developer.android.com/reference/android/view/inputmethod/EditorInfo#hintLocales>
 {@endtemplate}
 
 ### inputAction
-What kind of action to request for the action button on the IME.
+为输入法（IME）操作按钮请求何种操作。
 
 ### inputType
-The type of information for which to optimize the text input control.
+文本输入控件要针对哪种类型的信息进行优化。
 
 ### keyboardAppearance
-The appearance of the keyboard.
+键盘的外观。
 
-This setting is only honored on iOS devices.
+此设置仅在 iOS 设备上生效。
 
-Defaults to [Brightness.light].
+默认值为 [Brightness.light]。
 
 ### obscureText
-Whether to hide the text being edited (e.g., for passwords).
+是否隐藏正在编辑的文本（例如用于密码）。
 
-Defaults to false.
+默认值为 false。
 
 ### readOnly
-Whether the text field can be edited or not.
+文本框是否可以编辑。
 
-Defaults to false.
+默认值为 false。
 
 ### smartDashesType
 {@template flutter.services.TextInputConfiguration.smartDashesType}
-Whether to allow the platform to automatically format dashes.
+是否允许平台自动格式化破折号。
 
-This flag only affects iOS versions 11 and above. It sets [`UITextSmartDashesType`](https://developer.apple.com/documentation/uikit/uitextsmartdashestype?language=objc) in the engine. When true, it passes [`UITextSmartDashesTypeYes`](https://developer.apple.com/documentation/uikit/uitextsmartdashestype/uitextsmartdashestypeyes?language=objc), and when false, it passes [`UITextSmartDashesTypeNo`](https://developer.apple.com/documentation/uikit/uitextsmartdashestype/uitextsmartdashestypeno?language=objc).
+此标志仅影响 iOS 11 及以上版本。它会在引擎中设置 [`UITextSmartDashesType`](https://developer.apple.com/documentation/uikit/uitextsmartdashestype?language=objc)。为 true 时传入 [`UITextSmartDashesTypeYes`](https://developer.apple.com/documentation/uikit/uitextsmartdashestype/uitextsmartdashestypeyes?language=objc)，为 false 时传入 [`UITextSmartDashesTypeNo`](https://developer.apple.com/documentation/uikit/uitextsmartdashestype/uitextsmartdashestypeno?language=objc)。
 
-As an example of what this does, two consecutive hyphen characters will be automatically replaced with one en dash, and three consecutive hyphens will become one em dash.
+举例来说，此功能会将两个连续的连字符自动替换为一个短破折号，将三个连续的连字符替换为一个长破折号。
 
-Defaults to true, unless [obscureText] is true, when it defaults to false. This is to avoid the problem where password fields receive autoformatted characters.
+默认值为 true，除非 [obscureText] 为 true，此时默认值为 false。这是为了避免密码输入框接收到自动格式化字符的问题。
 
-See also:
+另请参阅：
 
 - [smartQuotesType]
 - <https://developer.apple.com/documentation/uikit/uitextinputtraits>
@@ -179,36 +179,36 @@ See also:
 
 ### smartQuotesType
 {@template flutter.services.TextInputConfiguration.smartQuotesType}
-Whether to allow the platform to automatically format quotes.
+是否允许平台自动格式化引号。
 
-This flag only affects iOS. It sets [`UITextSmartQuotesType`](https://developer.apple.com/documentation/uikit/uitextsmartquotestype?language=objc) in the engine. When true, it passes [`UITextSmartQuotesTypeYes`](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/uitextsmartquotestypeyes?language=objc), and when false, it passes [`UITextSmartQuotesTypeNo`](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/uitextsmartquotestypeno?language=objc).
+此标志仅影响 iOS。它会在引擎中设置 [`UITextSmartQuotesType`](https://developer.apple.com/documentation/uikit/uitextsmartquotestype?language=objc)。为 true 时传入 [`UITextSmartQuotesTypeYes`](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/uitextsmartquotestypeyes?language=objc)，为 false 时传入 [`UITextSmartQuotesTypeNo`](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/uitextsmartquotestypeno?language=objc)。
 
-As an example of what this does, a standard vertical double quote character will be automatically replaced by a left or right double quote depending on its position in a word.
+举例来说，此功能会根据标准竖直双引号字符在单词中的位置，将其自动替换为左双引号或右双引号。
 
-Defaults to true, unless [obscureText] is true, when it defaults to false. This is to avoid the problem where password fields receive autoformatted characters.
+默认值为 true，除非 [obscureText] 为 true，此时默认值为 false。这是为了避免密码输入框接收到自动格式化字符的问题。
 
-See also:
+另请参阅：
 
 - [smartDashesType]
 - <https://developer.apple.com/documentation/uikit/uitextinputtraits>
 {@endtemplate}
 
 ### textCapitalization
-Specifies how platforms may automatically capitalize text entered by the user.
+指定平台如何自动将用户输入的文本大写。
 
-Defaults to [TextCapitalization.none].
+默认值为 [TextCapitalization.none]。
 
-See also:
+另请参阅：
 
-- [TextCapitalization], for a description of each capitalization behavior.
+- [TextCapitalization]，其中描述了各种大写行为。
 
 ### viewId
-The ID of the view that the text input belongs to.
+文本输入所属视图的 ID。
 
-See also:
+另请参阅：
 
-- [FlutterView], which is the view that the ID points to.
-- [View], which is a widget that wraps a [FlutterView].
+- [FlutterView]，此 ID 所指向的视图。
+- [View]，一个封装 [FlutterView] 的组件。
 
 ## 实例方法
 
@@ -238,7 +238,7 @@ TextInputConfiguration copyWith({
 })
 ```
 
-Creates a copy of this [TextInputConfiguration] with the given fields replaced with new values.
+创建此 [TextInputConfiguration] 的副本，并用给定的值替换指定字段。
 
 ### toJson
 
@@ -246,5 +246,5 @@ Creates a copy of this [TextInputConfiguration] with the given fields replaced w
 Map<String, dynamic> toJson()
 ```
 
-Returns a representation of this object as a JSON object.
+返回此对象表示为 JSON 对象的形式。
 

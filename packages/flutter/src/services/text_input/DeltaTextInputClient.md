@@ -3,12 +3,12 @@ title: DeltaTextInputClient
 slug: DeltaTextInputClient-mixin
 ---
 
-An interface to receive granular information from [TextInput].
+一个接口，用于从 [TextInput] 接收细粒度的信息。
 
-See also:
+另请参阅：
 
 - [TextInput.attach]
-- [TextInputConfiguration], to opt-in to receive [TextEditingDelta]'s from the platforms [TextInput] you must set [TextInputConfiguration.enableDeltaModel] to true.
+- [TextInputConfiguration]，若要选择接收来自平台 [TextInput] 的 [TextEditingDelta]，必须将 [TextInputConfiguration.enableDeltaModel] 设为 true。
 
 ## 实例方法
 
@@ -20,12 +20,12 @@ void updateEditingValueWithDeltas(
 )
 ```
 
-Requests that this client update its editing state by applying the deltas received from the engine.
+请求此客户端应用从引擎接收到的增量，以更新其编辑状态。
 
-The list of [TextEditingDelta]'s are treated as changes that will be applied to the client's editing state. A change is any mutation to the raw text value, or any updates to the selection and/or composing region.
+这组 [TextEditingDelta] 会被视为将要应用到客户端编辑状态上的一系列变更。变更既可以是对原始文本值的修改，也可以是对选区和（或）组字区域的更新。
 
 {@tool snippet}
-This example shows what an implementation of this method could look like.
+下面这个示例展示了此方法的一种可能实现。
 
 ```dart
 class MyClient with DeltaTextInputClient {

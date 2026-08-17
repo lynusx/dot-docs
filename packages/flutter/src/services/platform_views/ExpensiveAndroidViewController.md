@@ -3,5 +3,5 @@ title: ExpensiveAndroidViewController
 slug: ExpensiveAndroidViewController-class
 ---
 
-Controls an Android view that is composed using the Android view hierarchy. This controller is created from the [PlatformViewsService.initExpensiveAndroidView] factory.
+控制一个使用 Android 视图层级（view hierarchy）合成的 Android 视图。此控制器由 [PlatformViewsService.initExpensiveAndroidView] 工厂方法创建。
 

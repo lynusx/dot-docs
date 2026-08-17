@@ -3,7 +3,7 @@ title: TextLayoutMetrics
 slug: TextLayoutMetrics-class
 ---
 
-A read-only interface for accessing visual information about the implementing text.
+用于访问实现该接口的文本的可视信息的一个只读接口。
 
 ## 静态方法
 
@@ -13,9 +13,9 @@ A read-only interface for accessing visual information about the implementing te
 bool isLineTerminator(int codeUnit)
 ```
 
-Check if the given code unit is a line terminator character.
+检查给定的码元（code unit）是否为行终止符字符。
 
-Includes newline characters from ASCII (https://www.unicode.org/standard/reports/tr13/tr13-5.html).
+包括来自 ASCII 的换行符 (https://www.unicode.org/standard/reports/tr13/tr13-5.html)。
 
 ### isWhitespace
 
@@ -23,9 +23,9 @@ Includes newline characters from ASCII (https://www.unicode.org/standard/reports
 bool isWhitespace(int codeUnit)
 ```
 
-Check if the given code unit is a white space or separator character.
+检查给定的码元（code unit）是否为空白符或分隔符字符。
 
-Includes newline characters from ASCII and separators from the [unicode separator category](https://www.compart.com/en/unicode/category/Zs)
+包括来自 ASCII 的换行符，以及来自 [Unicode 分隔符类别](https://www.compart.com/en/unicode/category/Zs) 的分隔符。
 
 ## 实例方法
 
@@ -36,7 +36,7 @@ TextSelection getLineAtOffset(TextPosition position)
 ```
 
 {@template flutter.services.TextLayoutMetrics.getLineAtOffset}
-Return a [TextSelection] containing the line of the given [TextPosition].
+返回一个 [TextSelection]，其中包含给定 [TextPosition] 所在的行。
 {@endtemplate}
 
 ### getTextPositionAbove
@@ -46,9 +46,9 @@ TextPosition getTextPositionAbove(TextPosition position)
 ```
 
 {@template flutter.services.TextLayoutMetrics.getTextPositionAbove}
-Returns the TextPosition above the given offset into the text.
+返回文本中给定偏移量上方一行的 TextPosition。
 
-If the offset is already on the first line, the given offset will be returned.
+如果该偏移量已经在第一行，则返回给定的偏移量本身。
 {@endtemplate}
 
 ### getTextPositionBelow
@@ -58,9 +58,9 @@ TextPosition getTextPositionBelow(TextPosition position)
 ```
 
 {@template flutter.services.TextLayoutMetrics.getTextPositionBelow}
-Returns the TextPosition below the given offset into the text.
+返回文本中给定偏移量下方一行的 TextPosition。
 
-If the offset is already on the last line, the given offset will be returned.
+如果该偏移量已经在最后一行，则返回给定的偏移量本身。
 {@endtemplate}
 
 ### getWordBoundary

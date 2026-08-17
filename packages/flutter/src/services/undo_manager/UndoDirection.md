@@ -3,13 +3,13 @@ title: UndoDirection
 slug: UndoDirection-enum
 ---
 
-The direction in which an undo action should be performed, whether undo or redo.
+应执行撤销操作的方向，即撤销或重做。
 
 ## 枚举值
 
 ### undo
-Perform an undo action.
+执行撤销操作。
 
 ### redo
-Perform a redo action.
+执行重做操作。
 

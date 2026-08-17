@@ -3,26 +3,26 @@ title: FloatingCursorDragState
 slug: FloatingCursorDragState-enum
 ---
 
-The state of a "floating cursor" drag on an iOS soft keyboard.
+iOS 软键盘上"浮动光标"（floating cursor）拖动操作的状态。
 
-The "floating cursor" cursor-positioning mode is an iOS feature used to precisely position the caret in some editable text using certain touch gestures. As an example, when the user long-presses the spacebar on the iOS virtual keyboard, iOS enters floating cursor mode where the whole keyboard becomes a trackpad. In this mode, there are two visible cursors. One, the floating cursor, hovers over the text, following the user's horizontal movements exactly and snapping to lines vertically. The other, the placeholder cursor, is a "shadow" that also snaps to the actual location where the cursor will go horizontally when the user releases the trackpad.
+"浮动光标"这一光标定位模式是 iOS 的一项功能，用户可以通过特定的触控手势在可编辑文本中精确定位插入符（caret）。举例来说，当用户长按 iOS 虚拟键盘上的空格键时，iOS 会进入浮动光标模式，此时整个键盘会变成一块触控板。在这个模式下，会出现两个可见的光标：其一是浮动光标，它会悬停在文本上方，精确跟随用户的水平移动，并在垂直方向上吸附到行上；另一个是占位光标，它是一个"影子"，同样会吸附到用户松开触控板时光标在水平方向上实际落下的位置。
 
-The floating cursor renders over the text field, while the placeholder cursor is a faint shadow of the cursor rendered in the text field in the location between characters where the cursor will drop into when released. The placeholder cursor is a faint vertical bar, while the floating cursor has the same appearance as a normal cursor (a blue vertical bar).
+浮动光标会渲染在文本字段上方，而占位光标则是渲染在文本字段中、位于光标松开后将要落入的字符之间位置的一道淡淡的阴影。占位光标是一条淡淡的竖线，而浮动光标的外观与普通光标相同（一条蓝色竖线）。
 
-This feature works out-of-the-box with Flutter. Support is built into [EditableText].
+此功能在 Flutter 中开箱即用，[EditableText] 已内置支持。
 
-See also:
+另请参阅：
 
-- [EditableText.backgroundCursorColor], which configures the color of the placeholder cursor while the floating cursor is being dragged.
+- [EditableText.backgroundCursorColor]，用于配置浮动光标被拖动期间占位光标的颜色。
 
 ## 枚举值
 
 ### Start
-A user has just activated a floating cursor by long pressing on the spacebar.
+用户刚刚通过长按空格键激活了浮动光标。
 
 ### Update
-A user is dragging a floating cursor.
+用户正在拖动浮动光标。
 
 ### End
-A user has lifted their finger off the screen after using a floating cursor.
+用户在使用浮动光标之后，将手指从屏幕上抬起。
 

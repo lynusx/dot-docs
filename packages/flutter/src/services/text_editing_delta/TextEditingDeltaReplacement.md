@@ -3,7 +3,7 @@ title: TextEditingDeltaReplacement
 slug: TextEditingDeltaReplacement-class
 ---
 
-A structure representing a replacement of a range of characters with a new sequence of text.
+一种结构，表示用一段新文本序列替换一段字符范围的操作。
 
 ## 构造函数
 
@@ -19,23 +19,23 @@ const TextEditingDeltaReplacement({
 })
 ```
 
-Creates a replacement delta for a given change to the editing state.
+为编辑状态的某次变更创建一个替换增量。
 
-The range that is being replaced can either grow or shrink based on the given replacement text.
+被替换的范围可能因替换文本的不同而扩大或缩小。
 
-A replacement can occur in cases such as auto-correct, suggestions, and when a selection is replaced by a single character.
+替换操作可能发生在自动更正、输入建议，或某个选区被单个字符替换等场景中。
 
 {@macro flutter.services.TextEditingDelta.optIn}
 
 ## 实例属性
 
 ### replacedRange
-The range in [oldText] that is being replaced.
+[oldText] 中被替换的范围。
 
 ### replacementText
-The new text that is replacing [replacedRange] in [oldText].
+用于替换 [oldText] 中 [replacedRange] 部分的新文本。
 
 ### textReplaced
 no setter
-The original text that is being replaced in [oldText].
+[oldText] 中被替换掉的原始文本。
 

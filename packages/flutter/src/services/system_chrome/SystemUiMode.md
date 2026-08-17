@@ -3,88 +3,88 @@ title: SystemUiMode
 slug: SystemUiMode-enum
 ---
 
-Describes different display configurations for both Android and iOS.
+描述 Android 和 iOS 上不同的显示配置。
 
-These modes mimic Android-specific display setups.
+这些模式模拟了 Android 特有的显示设置。
 
-Used by [SystemChrome.setEnabledSystemUIMode].
+由 [SystemChrome.setEnabledSystemUIMode] 使用。
 
-Flutter apps use [SystemUiMode.edgeToEdge] by default and setting any of the other [SystemUiMode]s will NOT work unless you perform the migration detailed in https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge.
+Flutter 应用默认使用 [SystemUiMode.edgeToEdge]，除非按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，否则设置其他任何 [SystemUiMode] 都不会生效。
 
 ## 枚举值
 
 ### leanBack
-Fullscreen display with status and navigation bars presentable by tapping anywhere on the display.
+全屏显示，点击屏幕上的任意位置即可显示状态栏和导航栏。
 
-Available starting at Android SDK 4.1 (API 16). Earlier versions of Android will not be affected by this setting. However, if your app targets Android SDK 15 (API 35), then you must migrate using the instructions in https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge to use this mode.
+从 Android SDK 4.1（API 16）开始可用。此设置不会影响更早版本的 Android。但是，如果你的应用目标 SDK 为 Android SDK 15（API 35），则必须按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，才能使用此模式。
 
-If your app targets Android SDK 16 (API 36) or later, then the Android system will ignore this value.
+如果你的应用目标 SDK 为 Android SDK 16（API 36）或更高版本，Android 系统将忽略此取值。
 
-For applications running on iOS, the status bar and home indicator will be hidden for a similar fullscreen experience.
+对于在 iOS 上运行的应用，状态栏和主屏幕指示条会被隐藏，以实现类似的全屏体验。
 
-Tapping on the screen displays overlays, this gesture is not received by the application.
+点击屏幕会显示覆盖层，此手势不会被应用接收到。
 
-See also:
+另请参阅：
 
-- [SystemUiChangeCallback], used to listen and respond to the change in system overlays.
+- [SystemUiChangeCallback]，用于监听并响应系统覆盖层的变化。
 
 ### immersive
-Fullscreen display with status and navigation bars presentable through a swipe gesture at the edges of the display.
+全屏显示，在屏幕边缘通过滑动手势即可显示状态栏和导航栏。
 
-Available starting at Android SDK 4.4 (API 19). Earlier versions of Android will not be affected by this setting. However, if your app targets Android SDK 15 (API 35), then you must migrate using the instructions in https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge to use this mode.
+从 Android SDK 4.4（API 19）开始可用。此设置不会影响更早版本的 Android。但是，如果你的应用目标 SDK 为 Android SDK 15（API 35），则必须按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，才能使用此模式。
 
-If your app targets Android SDK 16 (API 36) or later, then the Android system will ignore this value.
+如果你的应用目标 SDK 为 Android SDK 16（API 36）或更高版本，Android 系统将忽略此取值。
 
-For applications running on iOS, the status bar and home indicator will be hidden for a similar fullscreen experience.
+对于在 iOS 上运行的应用，状态栏和主屏幕指示条会被隐藏，以实现类似的全屏体验。
 
-A swipe gesture from the edge of the screen displays overlays. In contrast to [SystemUiMode.immersiveSticky], this gesture is not received by the application.
+从屏幕边缘滑动可以显示覆盖层。与 [SystemUiMode.immersiveSticky] 不同的是，此手势不会被应用接收到。
 
-See also:
+另请参阅：
 
-- [SystemUiChangeCallback], used to listen and respond to the change in system overlays.
+- [SystemUiChangeCallback]，用于监听并响应系统覆盖层的变化。
 
 ### immersiveSticky
-Fullscreen display with status and navigation bars presentable through a swipe gesture at the edges of the display.
+全屏显示，在屏幕边缘通过滑动手势即可显示状态栏和导航栏。
 
-Available starting at Android SDK 4.4 (API 19). Earlier versions of Android will not be affected by this setting. However, if your app targets Android SDK 15 (API 35), then you must migrate using the instructions in https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge to use this mode.
+从 Android SDK 4.4（API 19）开始可用。此设置不会影响更早版本的 Android。但是，如果你的应用目标 SDK 为 Android SDK 15（API 35），则必须按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，才能使用此模式。
 
-If your app targets Android SDK 16 (API 36) or later, then the Android system will ignore this value.
+如果你的应用目标 SDK 为 Android SDK 16（API 36）或更高版本，Android 系统将忽略此取值。
 
-For applications running on iOS, the status bar and home indicator will be hidden for a similar fullscreen experience.
+对于在 iOS 上运行的应用，状态栏和主屏幕指示条会被隐藏，以实现类似的全屏体验。
 
-A swipe gesture from the edge of the screen displays overlays. In contrast to [SystemUiMode.immersive], this gesture is received by the application.
+从屏幕边缘滑动可以显示覆盖层。与 [SystemUiMode.immersive] 不同的是，此手势会被应用接收到。
 
-See also:
+另请参阅：
 
-- [SystemUiChangeCallback], used to listen and respond to the change in system overlays.
+- [SystemUiChangeCallback]，用于监听并响应系统覆盖层的变化。
 
 ### edgeToEdge
-Fullscreen display with status and navigation elements rendered over the application.
+全屏显示，状态栏和导航元素渲染在应用之上。
 
-Available starting at Android SDK 10 (API 29). Earlier versions of Android will not be affected by this setting.
+从 Android SDK 10（API 29）开始可用。此设置不会影响更早版本的 Android。
 
-If your app targets Android SDK 15 (API 35) or later (Flutter does this by default), then this mode is used by default on Android. This mode is also used by default on iOS.
+如果你的应用目标 SDK 为 Android SDK 15（API 35）或更高版本（Flutter 默认如此），则在 Android 上默认使用此模式。在 iOS 上也默认使用此模式。
 
-For applications running on iOS, the status bar and home indicator will be visible.
+对于在 iOS 上运行的应用，状态栏和主屏幕指示条将保持可见。
 
-The system overlays will not disappear or reappear in this mode as they are permanently displayed on top of the application.
+在此模式下，系统覆盖层不会消失或重新出现，因为它们始终永久显示在应用之上。
 
-See also:
+另请参阅：
 
-- [SystemUiOverlayStyle], can be used to configure transparent status and navigation bars with or without a contrast scrim.
+- [SystemUiOverlayStyle]，可用于配置带或不带对比度暗幕的透明状态栏和导航栏。
 
 ### manual
-Declares manually configured [SystemUiOverlay]s.
+声明手动配置的 [SystemUiOverlay]。
 
-When using this mode with [SystemChrome.setEnabledSystemUIMode], the preferred overlays must be set by the developer.
+将此模式与 [SystemChrome.setEnabledSystemUIMode] 一起使用时，必须由开发者设置期望的覆盖层。
 
-When [SystemUiOverlay.top] is enabled, the status bar will remain visible on all platforms. Omitting this overlay will hide the status bar on iOS & Android.
+启用 [SystemUiOverlay.top] 时，状态栏会在所有平台上保持可见。省略此覆盖层会在 iOS 和 Android 上隐藏状态栏。
 
-When [SystemUiOverlay.bottom] is enabled, the navigation bar and home indicator of Android and iOS applications will remain visible. Omitting this overlay will hide them.
+启用 [SystemUiOverlay.bottom] 时，Android 和 iOS 应用的导航栏与主屏幕指示条会保持可见。省略此覆盖层会将它们隐藏。
 
-Omitting both overlays will result in the same configuration as [SystemUiMode.leanBack].
+同时省略两个覆盖层，会得到与 [SystemUiMode.leanBack] 相同的配置。
 
-If your app targets Android SDK 15 (API 35), then you must migrate using the instructions in https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge to use this mode.
+如果你的应用目标 SDK 为 Android SDK 15（API 35），则必须按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，才能使用此模式。
 
-If your app targets Android SDK 16 (API 36) or later, then the Android system will ignore this value.
+如果你的应用目标 SDK 为 Android SDK 16（API 36）或更高版本，Android 系统将忽略此取值。
 

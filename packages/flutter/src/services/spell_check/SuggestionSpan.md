@@ -3,9 +3,9 @@ title: SuggestionSpan
 slug: SuggestionSpan-class
 ---
 
-A data structure representing a range of misspelled text and the suggested replacements for this range.
+一种数据结构，表示一段拼写错误的文本范围，以及针对该范围的替换建议。
 
-For example, one [SuggestionSpan] of the [List<SuggestionSpan>] suggestions of the [SpellCheckResults] corresponding to "Hello, wrold!" may be:
+例如，对于 “Hello, wrold!” 对应的 [SpellCheckResults] 中 suggestions 列表（[List<SuggestionSpan>]）里的一个 [SuggestionSpan]，可能是这样的：
 ```dart
 SuggestionSpan suggestionSpan =
   const SuggestionSpan(
@@ -22,15 +22,15 @@ SuggestionSpan suggestionSpan =
 const SuggestionSpan(TextRange range, List<String> suggestions)
 ```
 
-Creates a span representing a misspelled range of text and the replacements suggested by a spell checker.
+创建一个 span，表示一段拼写错误的文本范围，以及拼写检查器给出的替换建议。
 
-The [range] and replacement [suggestions] must all not be null.
+[range] 和替换建议 [suggestions] 都不能为 null。
 
 ## 实例属性
 
 ### range
-The misspelled range of text.
+拼写错误的文本范围。
 
 ### suggestions
-The alternate suggestions for the misspelled range of text.
+针对该拼写错误文本范围的替代建议。
 

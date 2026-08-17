@@ -3,13 +3,13 @@ title: RawKeyDownEvent
 slug: RawKeyDownEvent-class
 ---
 
-The user has pressed a key on the keyboard.
+用户在键盘上按下了一个键。
 
-This class has been deprecated and will be removed. Use [KeyDownEvent] instead.
+此类已废弃，即将被移除。请改用 [KeyDownEvent]。
 
-See also:
+另请参阅：
 
-- [RawKeyboard], which uses this interface to expose key data.
+- [RawKeyboard]，通过此接口暴露按键数据。
 
 ## 构造函数
 
@@ -23,5 +23,5 @@ const RawKeyDownEvent({
 })
 ```
 
-Creates a key event that represents the user pressing a key.
+创建一个表示用户按下某个键的按键事件。
 

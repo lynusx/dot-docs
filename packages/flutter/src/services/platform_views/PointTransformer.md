@@ -7,7 +7,7 @@ slug: PointTransformer-typedef
 typedef PointTransformer = Offset Function(Offset position)
 ```
 
-Converts a given point from the global coordinate system in logical pixels to the local coordinate system for a box.
+将给定点从全局坐标系（以逻辑像素表示）转换到某个盒模型的局部坐标系。
 
-Used by [AndroidViewController.pointTransformer].
+由 [AndroidViewController.pointTransformer] 使用。
 

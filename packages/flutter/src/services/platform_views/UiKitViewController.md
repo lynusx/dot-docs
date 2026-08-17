@@ -3,9 +3,9 @@ title: UiKitViewController
 slug: UiKitViewController-class
 ---
 
-Controller for an iOS platform view.
+iOS 平台视图的控制器。
 
-View controllers create and interact with the underlying UIView.
+视图控制器负责创建底层的 UIView 并与之交互。
 
-Typically created with [PlatformViewsService.initUiKitView].
+通常通过 [PlatformViewsService.initUiKitView] 创建。
 

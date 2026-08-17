@@ -3,9 +3,9 @@ title: JSONMethodCodec
 slug: JSONMethodCodec-class
 ---
 
-[MethodCodec] with UTF-8 encoded JSON method calls and result envelopes.
+使用 UTF-8 编码 JSON 方法调用和结果信封（envelope）的 [MethodCodec]。
 
-Values supported as method arguments and result payloads are those supported by [JSONMessageCodec].
+作为方法参数和结果负载所支持的值，与 [JSONMessageCodec] 所支持的值相同。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ Values supported as method arguments and result payloads are those supported by 
 const JSONMethodCodec()
 ```
 
-Creates a [MethodCodec] with UTF-8 encoded JSON method calls and result envelopes.
-
+创建一个 [MethodCodec]，使用 UTF-8 编码 JSON 方法调用和结果信封（envelope）。

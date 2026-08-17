@@ -3,9 +3,9 @@ title: AndroidPointerCoords
 slug: AndroidPointerCoords-class
 ---
 
-Position information for an Android pointer.
+Android 指针的位置信息。
 
-A Dart version of Android's [MotionEvent.PointerCoords](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords).
+Android [MotionEvent.PointerCoords](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords) 的 Dart 版本。
 
 ## 构造函数
 
@@ -25,44 +25,44 @@ const AndroidPointerCoords({
 })
 ```
 
-Creates an AndroidPointerCoords.
+创建一个 AndroidPointerCoords。
 
 ## 实例属性
 
 ### orientation
-The orientation of the touch area and tool area in radians clockwise from vertical.
+触摸区域和工具区域的方向，以相对垂直方向顺时针方向的弧度表示。
 
-See Android's [MotionEvent.PointerCoords#orientation](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#orientation).
+参见 Android 的 [MotionEvent.PointerCoords#orientation](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#orientation)。
 
 ### pressure
-A normalized value that describes the pressure applied to the device by a finger or other tool.
+一个归一化的值，描述手指或其他工具施加在设备上的压力。
 
-See Android's [MotionEvent.PointerCoords#pressure](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#pressure).
+参见 Android 的 [MotionEvent.PointerCoords#pressure](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#pressure)。
 
 ### size
-A normalized value that describes the approximate size of the pointer touch area in relation to the maximum detectable size of the device.
+一个归一化的值，描述指针触摸区域相对于设备可检测最大尺寸的大致大小。
 
-See Android's [MotionEvent.PointerCoords#size](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#size).
+参见 Android 的 [MotionEvent.PointerCoords#size](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#size)。
 
 ### toolMajor
-See Android's [MotionEvent.PointerCoords#toolMajor](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#toolMajor).
+参见 Android 的 [MotionEvent.PointerCoords#toolMajor](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#toolMajor)。
 
 ### toolMinor
-See Android's [MotionEvent.PointerCoords#toolMinor](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#toolMinor).
+参见 Android 的 [MotionEvent.PointerCoords#toolMinor](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#toolMinor)。
 
 ### touchMajor
-See Android's [MotionEvent.PointerCoords#touchMajor](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#touchMajor).
+参见 Android 的 [MotionEvent.PointerCoords#touchMajor](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#touchMajor)。
 
 ### touchMinor
-See Android's [MotionEvent.PointerCoords#touchMinor](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#touchMinor).
+参见 Android 的 [MotionEvent.PointerCoords#touchMinor](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#touchMinor)。
 
 ### x
-The X component of the pointer movement.
+指针移动的 X 分量。
 
-See Android's [MotionEvent.PointerCoords#x](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#x).
+参见 Android 的 [MotionEvent.PointerCoords#x](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#x)。
 
 ### y
-The Y component of the pointer movement.
+指针移动的 Y 分量。
 
-See Android's [MotionEvent.PointerCoords#y](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#y).
+参见 Android 的 [MotionEvent.PointerCoords#y](https://developer.android.com/reference/android/view/MotionEvent.PointerCoords.html#y)。
 

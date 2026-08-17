@@ -3,31 +3,31 @@ title: TextInputClient
 slug: TextInputClient-mixin
 ---
 
-An interface to receive information from [TextInput].
+用于从 [TextInput] 接收信息的接口。
 
-If [TextInputConfiguration.enableDeltaModel] is set to true, [DeltaTextInputClient] must be implemented instead of this class.
+如果 [TextInputConfiguration.enableDeltaModel] 被设为 true，则必须实现 [DeltaTextInputClient]，而不是此类。
 
-See also:
+另请参阅：
 
 - [TextInput.attach]
-- [EditableText], a [TextInputClient] implementation.
-- [DeltaTextInputClient], a [TextInputClient] extension that receives granular information from the platform's text input.
+- [EditableText]，一个 [TextInputClient] 实现。
+- [DeltaTextInputClient]，[TextInputClient] 的一个扩展，用于从平台文本输入接收细粒度信息。
 
 ## 实例属性
 
 ### currentAutofillScope
-no setter
-The [AutofillScope] this [TextInputClient] belongs to, if any.
+无设置器（setter）
+此 [TextInputClient] 所属的 [AutofillScope]（如果有的话）。
 
-It should return null if this [TextInputClient] does not need autofill support. For a [TextInputClient] that supports autofill, returning null causes it to participate in autofill alone.
+如果此 [TextInputClient] 不需要自动填充支持，应返回 null。对于支持自动填充的 [TextInputClient]，返回 null 会导致它单独参与自动填充。
 
-See also:
+另请参阅：
 
-- [AutofillGroup], a widget that creates an [AutofillScope] for its descendent autofillable [TextInputClient]s.
+- [AutofillGroup]，一个为其可自动填充的后代 [TextInputClient] 创建 [AutofillScope] 的组件。
 
 ### currentTextEditingValue
-no setter
-The current state of the [TextEditingValue] held by this client.
+无设置器（setter）
+此客户端持有的 [TextEditingValue] 的当前状态。
 
 ## 实例方法
 
@@ -37,9 +37,9 @@ The current state of the [TextEditingValue] held by this client.
 void connectionClosed()
 ```
 
-Platform notified framework of closed connection.
+平台通知框架连接已关闭。
 
-[TextInputClient] should cleanup its connection and finalize editing.
+[TextInputClient] 应清理其连接并结束编辑。
 
 ### didChangeInputControl
 
@@ -50,14 +50,14 @@ void didChangeInputControl(
 )
 ```
 
-The framework calls this method to notify that the text input control has been changed.
+框架调用此方法通知文本输入控件已发生变化。
 
-The [TextInputClient] may switch to the new text input control by hiding the old and showing the new input control.
+[TextInputClient] 可以通过隐藏旧控件、显示新控件来切换到新的文本输入控件。
 
-See also:
+另请参阅：
 
-- [TextInputControl.hide], a method to hide the old input control.
-- [TextInputControl.show], a method to show the new input control.
+- [TextInputControl.hide]，用于隐藏旧输入控件的方法。
+- [TextInputControl.show]，用于显示新输入控件的方法。
 
 ### insertContent
 
@@ -65,7 +65,7 @@ See also:
 void insertContent(KeyboardInsertedContent content)
 ```
 
-Notify client about new content insertion from Android keyboard.
+通知客户端来自 Android 键盘的新内容插入。
 
 ### insertTextPlaceholder
 
@@ -73,9 +73,9 @@ Notify client about new content insertion from Android keyboard.
 void insertTextPlaceholder(Size size)
 ```
 
-Requests that the client add a text placeholder to reserve visual space in the text.
+请求客户端添加一个文本占位符，以在文本中预留视觉空间。
 
-For example, this is called when responding to UIKit requesting a text placeholder be added at the current selection, such as when requesting additional writing space with iPadOS14 Scribble.
+例如，此方法会在响应 UIKit 请求在当前选区处添加文本占位符时被调用，比如通过 iPadOS 14 Scribble 请求额外的书写空间时。
 
 ### onFocusReceived
 
@@ -83,11 +83,11 @@ For example, this is called when responding to UIKit requesting a text placehold
 bool onFocusReceived()
 ```
 
-Notifies the client that the platform moved focus back to this input.
+通知客户端平台已将焦点移回此输入控件。
 
-This is necessary to support autofill on some browsers (e.g. iOS Safari) that blur the text field and refocus it before autofilling.
+这对于支持某些浏览器（例如 iOS Safari）上的自动填充是必要的，因为这些浏览器会在自动填充之前使文本框失焦然后重新聚焦。
 
-Returns true if the client acquired focus, false otherwise.
+如果客户端获得了焦点则返回 true，否则返回 false。
 
 ### performAction
 
@@ -95,7 +95,7 @@ Returns true if the client acquired focus, false otherwise.
 void performAction(TextInputAction action)
 ```
 
-Requests that this client perform the given action.
+请求此客户端执行给定的操作。
 
 ### performPrivateCommand
 
@@ -103,13 +103,13 @@ Requests that this client perform the given action.
 void performPrivateCommand(String action, Map<String, dynamic> data)
 ```
 
-Request from the input method that this client perform the given private command.
+来自输入法的请求，要求此客户端执行给定的私有命令。
 
-This can be used to provide domain-specific features that are only known between certain input methods and their clients.
+这可用于提供仅为特定输入法及其客户端所知晓的特定领域功能。
 
-See also:
-- [performPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputConnection#performPrivateCommand\(java.lang.String,%20android.os.Bundle\)), which is the Android documentation for performPrivateCommand, used to send a command from the input method.
-- [sendAppPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#sendAppPrivateCommand), which is the Android documentation for sendAppPrivateCommand, used to send a command to the input method.
+另请参阅：
+- [performPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputConnection#performPrivateCommand\(java.lang.String,%20android.os.Bundle\))，performPrivateCommand 的 Android 文档，用于从输入法发送命令。
+- [sendAppPrivateCommand](https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#sendAppPrivateCommand)，sendAppPrivateCommand 的 Android 文档，用于向输入法发送命令。
 
 ### performSelector
 
@@ -117,7 +117,7 @@ See also:
 void performSelector(String selectorName)
 ```
 
-Performs the specified MacOS-specific selector from the `NSStandardKeyBindingResponding` protocol or user-specified selector from `DefaultKeyBinding.Dict`.
+执行来自 `NSStandardKeyBindingResponding` 协议的指定 macOS 专属选择器，或来自 `DefaultKeyBinding.Dict` 的用户指定选择器。
 
 ### removeTextPlaceholder
 
@@ -125,7 +125,7 @@ Performs the specified MacOS-specific selector from the `NSStandardKeyBindingRes
 void removeTextPlaceholder()
 ```
 
-Requests that the client remove the text placeholder.
+请求客户端移除文本占位符。
 
 ### showAutocorrectionPromptRect
 
@@ -133,9 +133,9 @@ Requests that the client remove the text placeholder.
 void showAutocorrectionPromptRect(int start, int end)
 ```
 
-Requests that this client display a prompt rectangle for the given text range, to indicate the range of text that will be changed by a pending autocorrection.
+请求此客户端为给定的文本范围显示一个提示矩形，以指示待处理自动更正将改变的文本范围。
 
-This method will only be called on iOS.
+此方法仅会在 iOS 上被调用。
 
 ### showToolbar
 
@@ -143,7 +143,7 @@ This method will only be called on iOS.
 void showToolbar()
 ```
 
-Requests that the client show the editing toolbar, for example when the platform changes the selection through a non-flutter method such as scribble.
+请求客户端显示编辑工具栏，例如当平台通过非 Flutter 方式（如 Scribble）改变选区时。
 
 ### updateEditingValue
 
@@ -151,9 +151,9 @@ Requests that the client show the editing toolbar, for example when the platform
 void updateEditingValue(TextEditingValue value)
 ```
 
-Requests that this client update its editing state to the given value.
+请求此客户端将其编辑状态更新为给定的值。
 
-The new [value] is treated as user input and thus may subject to input formatting.
+新的 [value] 会被视为用户输入，因此可能会被应用输入格式化处理。
 
 ### updateFloatingCursor
 
@@ -161,9 +161,9 @@ The new [value] is treated as user input and thus may subject to input formattin
 void updateFloatingCursor(RawFloatingCursorPoint point)
 ```
 
-Updates the floating cursor position and state.
+更新浮动光标（floating cursor）的位置和状态。
 
-See also:
+另请参阅：
 
-- [FloatingCursorDragState], which explains the floating cursor feature in detail.
+- [FloatingCursorDragState]，其中详细解释了浮动光标功能。
 

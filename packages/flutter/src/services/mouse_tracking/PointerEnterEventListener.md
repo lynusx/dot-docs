@@ -7,7 +7,7 @@ slug: PointerEnterEventListener-typedef
 typedef PointerEnterEventListener = void Function(PointerEnterEvent event)
 ```
 
-Signature for listening to [PointerEnterEvent] events.
+用于监听 [PointerEnterEvent] 事件的签名。
 
-Used by [MouseTrackerAnnotation], [MouseRegion] and [RenderMouseRegion].
+由 [MouseTrackerAnnotation]、[MouseRegion] 和 [RenderMouseRegion] 使用。
 

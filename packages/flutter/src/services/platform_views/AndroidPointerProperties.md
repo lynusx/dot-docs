@@ -3,9 +3,9 @@ title: AndroidPointerProperties
 slug: AndroidPointerProperties-class
 ---
 
-Properties of an Android pointer.
+Android 指针的属性。
 
-A Dart version of Android's [MotionEvent.PointerProperties](https://developer.android.com/reference/android/view/MotionEvent.PointerProperties).
+Android [MotionEvent.PointerProperties](https://developer.android.com/reference/android/view/MotionEvent.PointerProperties) 的 Dart 版本。
 
 ## 构造函数
 
@@ -15,30 +15,30 @@ A Dart version of Android's [MotionEvent.PointerProperties](https://developer.an
 const AndroidPointerProperties({required int id, required int toolType})
 ```
 
-Creates an [AndroidPointerProperties] object.
+创建一个 [AndroidPointerProperties] 对象。
 
 ## 静态属性
 
 ### kToolTypeEraser
-Value for `toolType` when the tool type is an eraser.
+当工具类型为橡皮擦时，`toolType` 的取值。
 
 ### kToolTypeFinger
-Value for `toolType` when the tool type is a finger.
+当工具类型为手指时，`toolType` 的取值。
 
 ### kToolTypeMouse
-Value for `toolType` when the tool type is a mouse.
+当工具类型为鼠标时，`toolType` 的取值。
 
 ### kToolTypeStylus
-Value for `toolType` when the tool type is a stylus.
+当工具类型为触控笔时，`toolType` 的取值。
 
 ### kToolTypeUnknown
-Value for `toolType` when the tool type is unknown.
+当工具类型未知时，`toolType` 的取值。
 
 ## 实例属性
 
 ### id
-See Android's [MotionEvent.PointerProperties#id](https://developer.android.com/reference/android/view/MotionEvent.PointerProperties.html#id).
+参见 Android 的 [MotionEvent.PointerProperties#id](https://developer.android.com/reference/android/view/MotionEvent.PointerProperties.html#id)。
 
 ### toolType
-The type of tool used to make contact such as a finger or stylus, if known. See Android's [MotionEvent.PointerProperties#toolType](https://developer.android.com/reference/android/view/MotionEvent.PointerProperties.html#toolType).
+用于接触的工具类型（例如手指或触控笔），如果已知的话。参见 Android 的 [MotionEvent.PointerProperties#toolType](https://developer.android.com/reference/android/view/MotionEvent.PointerProperties.html#toolType)。
 

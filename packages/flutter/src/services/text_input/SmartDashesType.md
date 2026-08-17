@@ -3,9 +3,9 @@ title: SmartDashesType
 slug: SmartDashesType-enum
 ---
 
-Indicates how to handle the intelligent replacement of dashes in text input.
+指示如何处理文本输入中破折号的智能替换。
 
-See also:
+另请参阅：
 
 - [TextField.smartDashesType]
 - [CupertinoTextField.smartDashesType]
@@ -16,12 +16,12 @@ See also:
 ## 枚举值
 
 ### disabled
-Smart dashes is disabled.
+禁用智能破折号。
 
-This corresponds to the ["no" value of UITextSmartDashesType](https://developer.apple.com/documentation/uikit/uitextsmartdashestype/no).
+对应 [UITextSmartDashesType 的 "no" 值](https://developer.apple.com/documentation/uikit/uitextsmartdashestype/no)。
 
 ### enabled
-Smart dashes is enabled.
+启用智能破折号。
 
-This corresponds to the ["yes" value of UITextSmartDashesType](https://developer.apple.com/documentation/uikit/uitextsmartdashestype/yes).
+对应 [UITextSmartDashesType 的 "yes" 值](https://developer.apple.com/documentation/uikit/uitextsmartdashestype/yes)。
 

@@ -3,7 +3,7 @@ title: TextEditingDeltaDeletion
 slug: TextEditingDeltaDeletion-class
 ---
 
-A structure representing the deletion of a single/or contiguous sequence of characters in an editing state.
+一种结构，表示编辑状态中删除单个字符或一段连续字符序列的操作。
 
 ## 构造函数
 
@@ -18,16 +18,16 @@ const TextEditingDeltaDeletion({
 })
 ```
 
-Creates a deletion delta for a given change to the editing state.
+为编辑状态的某次变更创建一个删除增量。
 
 {@macro flutter.services.TextEditingDelta.optIn}
 
 ## 实例属性
 
 ### deletedRange
-The range in [oldText] that is being deleted.
+[oldText] 中被删除的范围。
 
 ### textDeleted
 no setter
-The text from [oldText] that is being deleted.
+[oldText] 中被删除的文本。
 

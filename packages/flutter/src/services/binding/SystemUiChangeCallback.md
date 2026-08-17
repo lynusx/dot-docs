@@ -8,7 +8,6 @@ typedef SystemUiChangeCallback =
     Future<void> Function(bool systemOverlaysAreVisible)
 ```
 
-Signature for listening to changes in the [SystemUiMode].
+用于监听 [SystemUiMode] 变化的函数签名。
 
-Set by [SystemChrome.setSystemUIChangeCallback].
-
+由 [SystemChrome.setSystemUIChangeCallback] 设置。

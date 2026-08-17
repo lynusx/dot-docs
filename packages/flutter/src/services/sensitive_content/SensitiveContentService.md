@@ -3,9 +3,9 @@ title: SensitiveContentService
 slug: SensitiveContentService-class
 ---
 
-Service for setting the content sensitivity of the native app window (Android `View`) that contains the app's widget tree.
+用于设置承载应用组件树的原生应用窗口（Android `View`）内容敏感度的服务。
 
-This service is only currently supported on Android API 35+.
+此服务目前仅在 Android API 35 及以上版本上受支持。
 
 ## 构造函数
 
@@ -15,12 +15,12 @@ This service is only currently supported on Android API 35+.
 SensitiveContentService()
 ```
 
-Creates service to set content sensitivity of an app window (Android `View`) via communication over the sensitive content [MethodChannel].
+创建一个服务，通过 sensitive content [MethodChannel] 进行通信，设置应用窗口（Android `View`）的内容敏感度。
 
 ## 实例属性
 
 ### sensitiveContentChannel
-The channel used to communicate with the shell side to get and set the content sensitivity of an app window (Android `View`).
+用于与 shell 端通信、获取和设置应用窗口（Android `View`）内容敏感度的通道。
 
 ## 实例方法
 
@@ -30,7 +30,7 @@ The channel used to communicate with the shell side to get and set the content s
 Future<ContentSensitivity> getContentSensitivity()
 ```
 
-Gets content sensitivity level of the app window (Android `View`) that contains the app's widget tree.
+获取承载应用组件树的应用窗口（Android `View`）的内容敏感度级别。
 
 ### isSupported
 
@@ -38,11 +38,11 @@ Gets content sensitivity level of the app window (Android `View`) that contains 
 Future<bool> isSupported()
 ```
 
-Returns whether or not setting content sensitivity levels is supported by the device.
+返回设备是否支持设置内容敏感度级别。
 
-This method must be called before attempting to call [getContentSensitivity] or [setContentSensitivity].
+在尝试调用 [getContentSensitivity] 或 [setContentSensitivity] 之前，必须先调用此方法。
 
-This feature is only supported on Android 35+ currently. Its return value will not change and thus, is safe to cache.
+此功能目前仅在 Android 35 及以上版本上受支持。其返回值不会发生变化，因此可以安全地缓存。
 
 ### setContentSensitivity
 
@@ -52,5 +52,5 @@ Future<void> setContentSensitivity(
 )
 ```
 
-Sets content sensitivity level of the app window (Android `View`) that contains the app's widget tree to the level specified by [contentSensitivity] via a call to the native embedder.
+通过调用原生嵌入层，将承载应用组件树的应用窗口（Android `View`）的内容敏感度级别设置为 [contentSensitivity] 指定的级别。
 

@@ -3,7 +3,7 @@ title: TextEditingDeltaNonTextUpdate
 slug: TextEditingDeltaNonTextUpdate-class
 ---
 
-A structure representing changes to the selection and/or composing regions of an editing state and no changes to the text value.
+一种结构，表示编辑状态的选区和（或）组字区域发生了变化，而文本值本身没有变化。
 
 ## 构造函数
 
@@ -17,9 +17,9 @@ const TextEditingDeltaNonTextUpdate({
 })
 ```
 
-Creates a delta representing no updates to the text value of the current editing state. This delta includes updates to the selection and/or composing regions.
+创建一个增量，表示当前编辑状态的文本值没有更新。此增量包括对选区和（或）组字区域的更新。
 
-A situation where this delta would be created is when dragging the selection handles. There are no changes to the text, but there are updates to the selection and potentially the composing region as well.
+拖动选区手柄就是会产生此类增量的一种场景：文本本身没有变化，但选区、也可能包括组字区域会发生更新。
 
 {@macro flutter.services.TextEditingDelta.optIn}
 

@@ -3,25 +3,25 @@ title: KeyboardSide
 slug: KeyboardSide-enum
 ---
 
-An enum describing the side of the keyboard that a key is on, to allow discrimination between which key is pressed (e.g. the left or right SHIFT key).
+描述某个按键位于键盘哪一侧的枚举，用于区分具体按下的是哪个键（例如左侧还是右侧的 SHIFT 键）。
 
-This enum is deprecated and will be removed. There is no direct substitute planned, since this enum will no longer be necessary once [RawKeyEvent] and associated APIs are removed.
+此枚举已废弃，即将被移除。目前没有计划提供直接替代方案，因为一旦 [RawKeyEvent] 及相关 API 被移除，此枚举也就不再需要了。
 
-See also:
+另请参阅：
 
-- [RawKeyEventData.isModifierPressed], which accepts this enum as an argument.
+- [RawKeyEventData.isModifierPressed]，接受此枚举作为参数。
 
 ## 枚举值
 
 ### any
-Matches if either the left, right or both versions of the key are pressed.
+只要按下左侧、右侧或两侧的该键，均匹配。
 
 ### left
-Matches the left version of the key.
+匹配该键的左侧版本。
 
 ### right
-Matches the right version of the key.
+匹配该键的右侧版本。
 
 ### all
-Matches the left and right version of the key pressed simultaneously.
+匹配左右两侧的该键被同时按下的情况。
 

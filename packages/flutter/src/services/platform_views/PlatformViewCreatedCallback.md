@@ -7,7 +7,7 @@ slug: PlatformViewCreatedCallback-typedef
 typedef PlatformViewCreatedCallback = void Function(int id)
 ```
 
-Callback signature for when a platform view was created.
+平台视图创建完成时的回调签名。
 
-The `id` parameter is the platform view's unique identifier.
+`id` 参数是该平台视图的唯一标识符。
 

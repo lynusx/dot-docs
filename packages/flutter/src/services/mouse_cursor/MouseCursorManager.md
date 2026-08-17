@@ -3,9 +3,9 @@ title: MouseCursorManager
 slug: MouseCursorManager-class
 ---
 
-Maintains the state of mouse cursors and manages how cursors are searched for.
+维护鼠标光标的状态，并管理如何查找光标。
 
-This is typically created as a global singleton and owned by [MouseTracker].
+通常将其创建为一个全局单例，并由 [MouseTracker] 持有。
 
 ## 构造函数
 
@@ -15,18 +15,18 @@ This is typically created as a global singleton and owned by [MouseTracker].
 MouseCursorManager(MouseCursor fallbackMouseCursor)
 ```
 
-Create a [MouseCursorManager] by specifying the fallback cursor.
+通过指定回退光标来创建一个 [MouseCursorManager]。
 
-The `fallbackMouseCursor` must not be [MouseCursor.defer] (typically [SystemMouseCursors.basic]).
+`fallbackMouseCursor` 不能是 [MouseCursor.defer]（通常应为 [SystemMouseCursors.basic]）。
 
 ## 实例属性
 
 ### fallbackMouseCursor
-The mouse cursor to use if all cursor candidates choose to defer.
+当所有候选光标都选择推迟（defer）时所使用的鼠标光标。
 
-See also:
+另请参阅：
 
-- [MouseCursor.defer], the mouse cursor object to use to defer.
+- [MouseCursor.defer]，用于推迟的鼠标光标对象。
 
 ## 实例方法
 
@@ -36,11 +36,11 @@ See also:
 MouseCursor? debugDeviceActiveCursor(int device)
 ```
 
-Returns the active mouse cursor of a device.
+返回某设备的活动鼠标光标。
 
-The return value is the last [MouseCursor] activated onto this device, even if the activation failed.
+返回值是最后一个在此设备上被激活的 [MouseCursor]，即使激活失败也是如此。
 
-Only valid when asserts are enabled. In release builds, always returns null.
+仅在启用断言时有效。在发布版本（release build）中，始终返回 null。
 
 ### handleDeviceCursorUpdate
 
@@ -52,7 +52,7 @@ void handleDeviceCursorUpdate(
 )
 ```
 
-Handles the changes that cause a pointer device to have a new list of mouse cursor candidates.
+处理导致指针设备获得新鼠标光标候选列表的变化。
 
-This change can be caused by a pointer event, in which case `triggeringEvent` should not be null, or by other changes, such as when a widget has moved under a still mouse, which is detected after the current frame is complete. In either case, `cursorCandidates` should be the list of cursors at the location of the mouse in hit-test order.
+这种变化可能由指针事件引起，此时 `triggeringEvent` 不应为 null；也可能由其他变化引起，例如当组件在静止的鼠标下方移动时（这种情况在当前帧完成后才会被检测到）。无论哪种情况，`cursorCandidates` 都应是鼠标所在位置的光标列表，按命中测试顺序排列。
 

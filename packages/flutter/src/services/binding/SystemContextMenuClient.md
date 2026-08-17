@@ -3,15 +3,15 @@ title: SystemContextMenuClient
 slug: SystemContextMenuClient-mixin
 ---
 
-An interface to receive calls related to the system context menu from the engine.
+一个接口，用于从引擎接收与系统上下文菜单相关的调用。
 
-Currently this is only supported on iOS 16+.
+目前仅在 iOS 16 及以上版本支持。
 
-See also:
-- [SystemContextMenuController], which uses this to provide a fully featured way to control the system context menu.
-- [ServicesBinding.systemContextMenuClient], which can be set to a [SystemContextMenuClient] to register it to receive events, or null to unregister.
-- [MediaQuery.maybeSupportsShowingSystemContextMenu], which indicates whether the system context menu is supported.
-- [SystemContextMenu], which provides a widget interface for displaying the system context menu.
+另请参阅：
+- [SystemContextMenuController]，它使用此接口提供一种功能完备的方式来控制系统上下文菜单。
+- [ServicesBinding.systemContextMenuClient]，可以设为一个 [SystemContextMenuClient] 以注册它来接收事件，或设为 null 以取消注册。
+- [MediaQuery.maybeSupportsShowingSystemContextMenu]，指示是否支持系统上下文菜单。
+- [SystemContextMenu]，提供用于显示系统上下文菜单的组件接口。
 
 ## 实例方法
 
@@ -21,7 +21,7 @@ See also:
 void handleCustomContextMenuAction(String actionId)
 ```
 
-Called when a custom context menu action is triggered.
+在触发自定义上下文菜单操作时调用。
 
 ### handleSystemHide
 
@@ -29,7 +29,6 @@ Called when a custom context menu action is triggered.
 void handleSystemHide()
 ```
 
-Handles the system hiding a context menu.
+处理系统隐藏上下文菜单的情况。
 
-Called only on the single active instance registered with [ServicesBinding.systemContextMenuClient].
-
+只会在与 [ServicesBinding.systemContextMenuClient] 关联的单个活动实例上调用。

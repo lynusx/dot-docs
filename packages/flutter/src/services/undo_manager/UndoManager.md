@@ -3,30 +3,30 @@ title: UndoManager
 slug: UndoManager-class
 ---
 
-A low-level interface to the system's undo manager.
+面向系统撤销管理器（undo manager）的一个底层接口。
 
-To receive events from the system undo manager, create an [UndoManagerClient] and set it as the [client] on [UndoManager].
+要接收来自系统撤销管理器的事件，需创建一个 [UndoManagerClient]，并将其设为 [UndoManager] 上的 [client]。
 
-The [setUndoState] method can be used to update the system's undo manager using the `canUndo` and `canRedo` parameters.
+可以使用 [setUndoState] 方法，通过 `canUndo` 和 `canRedo` 参数来更新系统撤销管理器的状态。
 
-When the system undo or redo button is tapped, the current [UndoManagerClient] will receive [UndoManagerClient.handlePlatformUndo] with an [UndoDirection] representing whether the event is "undo" or "redo".
+当点按系统的撤销或重做按钮时，当前的 [UndoManagerClient] 会收到 [UndoManagerClient.handlePlatformUndo] 调用，其中带有一个表示该事件是“撤销”还是“重做”的 [UndoDirection]。
 
-Currently, only iOS has an UndoManagerPlugin implemented on the engine side. On iOS, this can be used to listen to the keyboard undo/redo buttons and the undo/redo gestures.
+目前，只有 iOS 在引擎侧实现了 UndoManagerPlugin。在 iOS 上，此接口可用于监听键盘上的撤销/重做按钮以及撤销/重做手势。
 
-See also:
+另请参阅：
 
 - [NSUndoManager](https://developer.apple.com/documentation/foundation/nsundomanager)
 
 ## 静态属性
 
 ### client
-Receive undo and redo events from the system's [UndoManager].
+接收来自系统 [UndoManager] 的撤销和重做事件。
 
-Setting the [client] will cause [UndoManagerClient.handlePlatformUndo] to be called when a system undo or redo is triggered, such as by tapping the undo/redo keyboard buttons or using the 3-finger swipe gestures.
+设置 [client] 后，当系统触发撤销或重做时（例如通过点按键盘上的撤销/重做按钮，或使用三指滑动手势），会调用 [UndoManagerClient.handlePlatformUndo]。
 
 ### client
-no setter
-Return the current [UndoManagerClient].
+无设置器（setter）
+返回当前的 [UndoManagerClient]。
 
 ## 静态方法
 
@@ -36,9 +36,9 @@ Return the current [UndoManagerClient].
 void setChannel(MethodChannel newChannel)
 ```
 
-Set the [MethodChannel] used to communicate with the system's undo manager.
+设置用于与系统撤销管理器通信的 [MethodChannel]。
 
-This is only meant for testing within the Flutter SDK. Changing this will break the ability to set the undo status or receive undo and redo events from the system. This has no effect if asserts are disabled.
+此方法仅用于 Flutter SDK 内部测试。更改此设置会破坏设置撤销状态或接收系统撤销、重做事件的能力。如果断言被禁用，此方法无效。
 
 ### setUndoState
 
@@ -46,5 +46,5 @@ This is only meant for testing within the Flutter SDK. Changing this will break 
 void setUndoState({bool canUndo = false, bool canRedo = false})
 ```
 
-Set the current state of the system UndoManager. [canUndo] and [canRedo] control the respective "undo" and "redo" buttons of the system UndoManager.
+设置系统 UndoManager 的当前状态。[canUndo] 和 [canRedo] 分别控制系统 UndoManager 的“撤销”和“重做”按钮。
 

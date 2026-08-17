@@ -3,14 +3,14 @@ title: IOSSystemContextMenuItemDataSelectAll
 slug: IOSSystemContextMenuItemDataSelectAll-class
 ---
 
-An [IOSSystemContextMenuItemData] for the system's built-in select all button.
+用于系统内置全选按钮的 [IOSSystemContextMenuItemData]。
 
-The title and action are both handled by the platform.
+标题和操作均由平台处理。
 
-See also:
+另请参阅：
 
-- [SystemContextMenuController], which is used to show the system context menu.
-- [IOSSystemContextMenuItemSelectAll], which performs a similar role but at the widget level.
+- [SystemContextMenuController]，用于显示系统上下文菜单。
+- [IOSSystemContextMenuItemSelectAll]，在组件层面执行类似的角色。
 
 ## 构造函数
 
@@ -20,5 +20,5 @@ See also:
 const IOSSystemContextMenuItemDataSelectAll()
 ```
 
-Creates an instance of [IOSSystemContextMenuItemDataSelectAll].
+创建一个 [IOSSystemContextMenuItemDataSelectAll] 实例。
 

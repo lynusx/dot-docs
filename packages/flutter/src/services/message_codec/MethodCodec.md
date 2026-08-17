@@ -3,14 +3,14 @@ title: MethodCodec
 slug: MethodCodec-class
 ---
 
-A codec for method calls and enveloped results.
+一种用于方法调用和封装结果的编解码器。
 
-All operations throw an exception, if conversion fails.
+如果转换失败，所有操作都会抛出异常。
 
-See also:
+另请参阅：
 
-- [MethodChannel], which use [MethodCodec]s for communication between Flutter and platform plugins.
-- [EventChannel], which use [MethodCodec]s for communication between Flutter and platform plugins.
+- [MethodChannel]，它使用 [MethodCodec] 在 Flutter 与平台插件之间进行通信。
+- [EventChannel]，它使用 [MethodCodec] 在 Flutter 与平台插件之间进行通信。
 
 ## 实例方法
 
@@ -20,11 +20,11 @@ See also:
 dynamic decodeEnvelope(ByteData envelope)
 ```
 
-Decodes the specified result [envelope] from binary.
+将指定的结果 [envelope] 从二进制解码。
 
-Throws [PlatformException], if [envelope] represents an error, otherwise returns the enveloped result.
+如果 [envelope] 表示一个错误，则抛出 [PlatformException]；否则返回封装的结果。
 
-The type returned from [decodeEnvelope] is `dynamic` (not `Object?`), which means *no type checking is performed on its return value*. It is strongly recommended that the return value be immediately cast to a known type to prevent runtime errors due to typos that the type checker could otherwise catch.
+[decodeEnvelope] 返回的类型是 `dynamic`（而非 `Object?`），这意味着*不会对其返回值执行类型检查*。强烈建议立即将返回值转换为已知类型，以防止因拼写错误而产生本可被类型检查器捕获的运行时错误。
 
 ### decodeMethodCall
 
@@ -32,7 +32,7 @@ The type returned from [decodeEnvelope] is `dynamic` (not `Object?`), which mean
 MethodCall decodeMethodCall(ByteData? methodCall)
 ```
 
-Decodes the specified [methodCall] from binary.
+将指定的 [methodCall] 从二进制解码。
 
 ### encodeErrorEnvelope
 
@@ -44,9 +44,9 @@ ByteData encodeErrorEnvelope({
 })
 ```
 
-Encodes an error result into a binary envelope.
+将错误结果编码为二进制信封（envelope）。
 
-The specified error [code], human-readable error [message] and error [details] correspond to the fields of [PlatformException].
+指定的错误码 [code]、人类可读的错误消息 [message] 和错误详情 [details]，分别对应 [PlatformException] 的各个字段。
 
 ### encodeMethodCall
 
@@ -54,7 +54,7 @@ The specified error [code], human-readable error [message] and error [details] c
 ByteData encodeMethodCall(MethodCall methodCall)
 ```
 
-Encodes the specified [methodCall] into binary.
+将指定的 [methodCall] 编码为二进制形式。
 
 ### encodeSuccessEnvelope
 
@@ -62,5 +62,4 @@ Encodes the specified [methodCall] into binary.
 ByteData encodeSuccessEnvelope(Object? result)
 ```
 
-Encodes a successful [result] into a binary envelope.
-
+将成功的 [result] 编码为二进制信封（envelope）。

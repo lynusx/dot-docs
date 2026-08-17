@@ -3,13 +3,13 @@ title: AndroidMotionEvent
 slug: AndroidMotionEvent-class
 ---
 
-A Dart version of Android's [MotionEvent](https://developer.android.com/reference/android/view/MotionEvent).
+Android [MotionEvent](https://developer.android.com/reference/android/view/MotionEvent) 的 Dart 版本。
 
-This is used by [AndroidViewController] to describe pointer events that are forwarded to a platform view when Flutter receives an event that it determines is to be handled by that platform view rather than by another Flutter widget.
+当 Flutter 接收到一个事件、并判定该事件应由某个平台视图（而非其他 Flutter 组件）处理时，[AndroidViewController] 会使用此类来描述转发给该平台视图的指针事件。
 
-See also:
+另请参阅：
 
-- [AndroidViewController.sendMotionEvent], which can be used to send an [AndroidMotionEvent] explicitly.
+- [AndroidViewController.sendMotionEvent]，可用于显式发送一个 [AndroidMotionEvent]。
 
 ## 构造函数
 
@@ -35,72 +35,72 @@ AndroidMotionEvent({
 })
 ```
 
-Creates an AndroidMotionEvent.
+创建一个 AndroidMotionEvent。
 
 ## 实例属性
 
 ### action
-A value representing the kind of action being performed.
+表示所执行操作种类的值。
 
-See Android's [MotionEvent#getAction](https://developer.android.com/reference/android/view/MotionEvent.html#getAction()).
+参见 Android 的 [MotionEvent#getAction](https://developer.android.com/reference/android/view/MotionEvent.html#getAction())。
 
 ### buttonState
-The state of all buttons that are pressed such as a mouse or stylus button.
+当前所有被按下的按钮（例如鼠标或触控笔按钮）的状态。
 
-See Android's [MotionEvent#getButtonState](https://developer.android.com/reference/android/view/MotionEvent.html#getButtonState()).
+参见 Android 的 [MotionEvent#getButtonState](https://developer.android.com/reference/android/view/MotionEvent.html#getButtonState())。
 
 ### deviceId
-See Android's [MotionEvent#getDeviceId](https://developer.android.com/reference/android/view/MotionEvent.html#getDeviceId()).
+参见 Android 的 [MotionEvent#getDeviceId](https://developer.android.com/reference/android/view/MotionEvent.html#getDeviceId())。
 
 ### downTime
-The time (in ms) when the user originally pressed down to start a stream of position events, relative to an arbitrary timeline.
+用户最初按下、从而开始一系列位置事件时的时间（毫秒），相对于某个任意的时间线。
 
-See Android's [MotionEvent#getDownTime](https://developer.android.com/reference/android/view/MotionEvent.html#getDownTime()).
+参见 Android 的 [MotionEvent#getDownTime](https://developer.android.com/reference/android/view/MotionEvent.html#getDownTime())。
 
 ### edgeFlags
-A bit field indicating which edges, if any, were touched by this MotionEvent.
+一个位字段，指示此 MotionEvent 触碰了哪些边缘（如果有的话）。
 
-See Android's [MotionEvent#getEdgeFlags](https://developer.android.com/reference/android/view/MotionEvent.html#getEdgeFlags()).
+参见 Android 的 [MotionEvent#getEdgeFlags](https://developer.android.com/reference/android/view/MotionEvent.html#getEdgeFlags())。
 
 ### eventTime
-The time this event occurred, relative to an arbitrary timeline.
+此事件发生的时间，相对于某个任意的时间线。
 
-See Android's [MotionEvent#getEventTime](https://developer.android.com/reference/android/view/MotionEvent.html#getEventTime()).
+参见 Android 的 [MotionEvent#getEventTime](https://developer.android.com/reference/android/view/MotionEvent.html#getEventTime())。
 
 ### flags
-See Android's [MotionEvent#getFlags](https://developer.android.com/reference/android/view/MotionEvent.html#getFlags()).
+参见 Android 的 [MotionEvent#getFlags](https://developer.android.com/reference/android/view/MotionEvent.html#getFlags())。
 
 ### metaState
-The state of any meta / modifier keys that were in effect when the event was generated.
+事件生成时生效的所有 meta / 修饰键的状态。
 
-See Android's [MotionEvent#getMetaState](https://developer.android.com/reference/android/view/MotionEvent.html#getMetaState()).
+参见 Android 的 [MotionEvent#getMetaState](https://developer.android.com/reference/android/view/MotionEvent.html#getMetaState())。
 
 ### motionEventId
-Used to identify this [MotionEvent](https://developer.android.com/reference/android/view/MotionEvent.html) uniquely in the Flutter Engine.
+用于在 Flutter 引擎中唯一标识此 [MotionEvent](https://developer.android.com/reference/android/view/MotionEvent.html)。
 
 ### pointerCoords
-List of [AndroidPointerCoords] for each pointer that is part of this event.
+此事件中每个指针对应的 [AndroidPointerCoords] 列表。
 
 ### pointerCount
-The number of pointers that are part of this event. This must be equivalent to the length of `pointerProperties` and `pointerCoords`.
+此事件中包含的指针数量。此值必须与 `pointerProperties` 和 `pointerCoords` 的长度相等。
 
-See Android's [MotionEvent#getPointerCount](https://developer.android.com/reference/android/view/MotionEvent.html#getPointerCount()).
+参见 Android 的 [MotionEvent#getPointerCount](https://developer.android.com/reference/android/view/MotionEvent.html#getPointerCount())。
 
 ### pointerProperties
-List of [AndroidPointerProperties] for each pointer that is part of this event.
+此事件中每个指针对应的 [AndroidPointerProperties] 列表。
 
 ### source
-The source of this event (e.g a touchpad or stylus).
+此事件的来源（例如触控板或触控笔）。
 
-See Android's [MotionEvent#getSource](https://developer.android.com/reference/android/view/MotionEvent.html#getSource()).
+参见 Android 的 [MotionEvent#getSource](https://developer.android.com/reference/android/view/MotionEvent.html#getSource())。
 
 ### xPrecision
-The precision of the X coordinates being reported, in physical pixels.
+所报告的 X 坐标的精度，以物理像素为单位。
 
-See Android's [MotionEvent#getXPrecision](https://developer.android.com/reference/android/view/MotionEvent.html#getXPrecision()).
+参见 Android 的 [MotionEvent#getXPrecision](https://developer.android.com/reference/android/view/MotionEvent.html#getXPrecision())。
 
 ### yPrecision
-The precision of the Y coordinates being reported, in physical pixels.
+所报告的 Y 坐标的精度，以物理像素为单位。
 
-See Android's [MotionEvent#getYPrecision](https://developer.android.com/reference/android/view/MotionEvent.html#getYPrecision()).
+参见 Android 的 [MotionEvent#getYPrecision](https://developer.android.com/reference/android/view/MotionEvent.html#getYPrecision())。
 

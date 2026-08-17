@@ -3,9 +3,9 @@ title: TextureAndroidViewController
 slug: TextureAndroidViewController-class
 ---
 
-Controls an Android view that is rendered as a texture. This is typically used by [AndroidView] to display a View in the Android view hierarchy.
+控制一个以纹理形式渲染的 Android 视图。[AndroidView] 通常用它在 Android 视图层级中显示一个 View。
 
-The platform view is created by calling [create] with an initial size.
+调用 [create] 并传入初始尺寸即可创建该平台视图。
 
-The controller is typically created with [PlatformViewsService.initAndroidView].
+该控制器通常通过 [PlatformViewsService.initAndroidView] 创建。
 

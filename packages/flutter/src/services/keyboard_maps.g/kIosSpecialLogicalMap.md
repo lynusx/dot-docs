@@ -3,7 +3,7 @@ title: kIosSpecialLogicalMap
 slug: kIosSpecialLogicalMap-variable
 ---
 
-Maps iOS specific string values of nonvisible keys to logical keys
+将 iOS 特定的不可见键字符串值映射到逻辑键。
 
-Some unprintable keys on iOS has literal names on their key label, such as "UIKeyInputEscape". See: https://developer.apple.com/documentation/uikit/uikeycommand/input_strings_for_special_keys?language=objc
+iOS 上一些不可打印的键在其键标签上有字面名称，例如 “UIKeyInputEscape”。参见：https://developer.apple.com/documentation/uikit/uikeycommand/input_strings_for_special_keys?language=objc
 

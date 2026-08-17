@@ -3,20 +3,20 @@ title: JSONMessageCodec
 slug: JSONMessageCodec-class
 ---
 
-[MessageCodec] with UTF-8 encoded JSON messages.
+使用 UTF-8 编码 JSON 消息的 [MessageCodec]。
 
-Supported messages are acyclic values of these forms:
+支持的消息是以下几种形式的无环值：
 
 - null
-- [bool]s
-- [num]s
-- [String]s
-- [List]s of supported values
-- [Map]s from strings to supported values
+- [bool]
+- [num]
+- [String]
+- 由受支持值组成的 [List]
+- 从字符串映射到受支持值的 [Map]
 
-On Android, messages are decoded using the `org.json` library. On iOS, messages are decoded using the `NSJSONSerialization` library. In both cases, the use of top-level simple messages (null, [bool], [num], and [String]) is supported (by the Flutter SDK). The decoded value will be null/nil for null, and identical to what would result from decoding a singleton JSON array with a Boolean, number, or string value, and then extracting its single element.
+在 Android 上，消息使用 `org.json` 库解码。在 iOS 上，消息使用 `NSJSONSerialization` 库解码。两种情况下，Flutter SDK 都支持使用顶层简单消息（null、[bool]、[num] 和 [String]）。解码后的值：对于 null 会是 null/nil，其余情况则与解码一个只含单个布尔值、数字或字符串值的 JSON 数组、再取出其中唯一元素得到的结果相同。
 
-The type returned from [decodeMessage] is `dynamic` (not `Object?`), which means *no type checking is performed on its return value*. It is strongly recommended that the return value be immediately cast to a known type to prevent runtime errors due to typos that the type checker could otherwise catch.
+[decodeMessage] 返回的类型是 `dynamic`（而非 `Object?`），这意味着*不会对其返回值执行类型检查*。强烈建议立即将返回值转换为已知类型，以防止因拼写错误而产生本可被类型检查器捕获的运行时错误。
 
 ## 构造函数
 
@@ -26,5 +26,4 @@ The type returned from [decodeMessage] is `dynamic` (not `Object?`), which means
 const JSONMessageCodec()
 ```
 
-Creates a [MessageCodec] with UTF-8 encoded JSON messages.
-
+创建一个 [MessageCodec]，使用 UTF-8 编码 JSON 消息。

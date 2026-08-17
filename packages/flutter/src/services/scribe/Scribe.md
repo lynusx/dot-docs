@@ -3,15 +3,15 @@ title: Scribe
 slug: Scribe-class
 ---
 
-An interface into Android's stylus handwriting text input.
+Android 触控笔手写文本输入的接口。
 
-Allows handwriting directly on top of a text input using a stylus.
+支持使用触控笔直接在文本输入框上方书写手写内容。
 
-See also:
+另请参阅：
 
-- [EditableText.stylusHandwritingEnabled], which controls whether Flutter's built-in text fields support handwriting input.
-- [SystemChannels.scribe], which is the [MethodChannel] used by this class, and which has a list of the methods that this class handles.
-- <https://developer.android.com/develop/ui/views/touch-and-input/stylus-input/stylus-input-in-text-fields>, which is the Android documentation explaining the Scribe feature.
+- [EditableText.stylusHandwritingEnabled]，控制 Flutter 内置文本框是否支持手写输入。
+- [SystemChannels.scribe]，此类所使用的 [MethodChannel]，其中列出了此类所处理的方法。
+- <https://developer.android.com/develop/ui/views/touch-and-input/stylus-input/stylus-input-in-text-fields>，解释 Scribe 功能的 Android 官方文档。
 
 ## 静态方法
 
@@ -21,12 +21,12 @@ See also:
 Future<bool> isFeatureAvailable()
 ```
 
-A convenience method to check if the device currently supports Scribe stylus handwriting input.
+一个便捷方法，用于检查设备当前是否支持 Scribe 触控笔手写输入。
 
-Call this each time before calling [startStylusHandwriting] to make sure it's available.
+每次调用 [startStylusHandwriting] 之前都应调用此方法，以确保该功能可用。
 
 {@tool snippet}
-This example shows using [isFeatureAvailable] to confirm that [startStylusHandwriting] can be called.
+下面的示例展示了如何使用 [isFeatureAvailable] 来确认可以调用 [startStylusHandwriting]。
 
 ```dart
 if (!await Scribe.isFeatureAvailable()) {
@@ -39,10 +39,10 @@ Scribe.startStylusHandwriting();
 ```
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [isStylusHandwritingAvailable], which is similar, but throws an error when called by an unsupported API level. It directly corresponds to the underlying Android API <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#isStylusHandwritingAvailable()>.
-- [EditableText.stylusHandwritingEnabled], which controls whether Flutter's built-in text fields support handwriting input.
+- [isStylusHandwritingAvailable]，与此方法类似，但在不受支持的 API 级别上调用时会抛出错误。它直接对应底层的 Android API <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#isStylusHandwritingAvailable()>。
+- [EditableText.stylusHandwritingEnabled]，控制 Flutter 内置文本框是否支持手写输入。
 
 ### isStylusHandwritingAvailable
 
@@ -50,14 +50,14 @@ See also:
 Future<bool> isStylusHandwritingAvailable()
 ```
 
-Returns true if the InputMethodManager supports Scribe stylus handwriting input, false otherwise.
+如果 InputMethodManager 支持 Scribe 触控笔手写输入，则返回 true，否则返回 false。
 
-Call this each time before calling [startStylusHandwriting] to make sure it's available.
+每次调用 [startStylusHandwriting] 之前都应调用此方法，以确保该功能可用。
 
-Supported on Android API 34 and above. If called by an unsupported API level, a [PlatformException] will be thrown. To avoid error handling, use the convenience method [isFeatureAvailable] instead.
+支持 Android API 34 及以上版本。如果在不受支持的 API 级别上调用，将抛出 [PlatformException]。若要避免处理错误，可改用便捷方法 [isFeatureAvailable]。
 
 {@tool snippet}
-This example shows using [isStylusHandwritingAvailable] to confirm that [startStylusHandwriting] can be called.
+下面的示例展示了如何使用 [isStylusHandwritingAvailable] 来确认可以调用 [startStylusHandwriting]。
 
 ```dart
 try {
@@ -81,9 +81,9 @@ Scribe.startStylusHandwriting();
 ```
 {@end-tool}
 
-See also:
+另请参阅：
 
-- <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#isStylusHandwritingAvailable()>, which is the corresponding API on Android that this method attempts to mirror.
+- <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#isStylusHandwritingAvailable()>，此方法试图对应的 Android 底层 API。
 
 ### startStylusHandwriting
 
@@ -91,16 +91,16 @@ See also:
 Future<void> startStylusHandwriting()
 ```
 
-Tell Android to begin receiving stylus handwriting input.
+通知 Android 开始接收触控笔手写输入。
 
-This is typically called after detecting a [PointerDownEvent] from a [PointerDeviceKind.stylus] on an active text field, indicating the start of stylus handwriting input. If there is no active [TextInputConnection], the call will be ignored.
+通常在检测到活动文本框上来自 [PointerDeviceKind.stylus] 的 [PointerDownEvent]、表示触控笔手写输入开始时调用此方法。如果没有活动的 [TextInputConnection]，此调用将被忽略。
 
-Call [isFeatureAvailable] each time before calling this to make sure that stylus handwriting input is supported and available.
+每次调用此方法之前都应调用 [isFeatureAvailable]，以确保触控笔手写输入受支持且可用。
 
-Supported on Android API 33 and above.
+支持 Android API 33 及以上版本。
 
-See also:
+另请参阅：
 
-- <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#startStylusHandwriting(android.view.View)>, which is the corresponding API on Android that this method attempts to mirror.
-- [EditableText.stylusHandwritingEnabled], which controls whether Flutter's built-in text fields support handwriting input.
+- <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#startStylusHandwriting(android.view.View)>，此方法试图对应的 Android 底层 API。
+- [EditableText.stylusHandwritingEnabled]，控制 Flutter 内置文本框是否支持手写输入。
 

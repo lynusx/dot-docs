@@ -3,14 +3,14 @@ title: LengthLimitingTextInputFormatter
 slug: LengthLimitingTextInputFormatter-class
 ---
 
-A [TextInputFormatter] that prevents the insertion of more characters than allowed.
+一个 [TextInputFormatter]，阻止插入超过允许数量的字符。
 
-Since this formatter only prevents new characters from being added to the text, it preserves the existing [TextEditingValue.selection].
+由于此格式化器只会阻止向文本中添加新字符，因此它会保留现有的 [TextEditingValue.selection]。
 
-Characters are counted as user-perceived characters using the [characters](https://pub.dev/packages/characters) package, so even complex characters like extended grapheme clusters and surrogate pairs are counted as single characters.
+字符数量使用 [characters](https://pub.dev/packages/characters) 包按用户感知字符（user-perceived character）计数，因此即使是扩展字形集群（extended grapheme cluster）和代理对（surrogate pair）这类复杂字符，也会被计为单个字符。
 
-See also:
-- [maxLength], which discusses the precise meaning of "number of characters".
+另请参阅：
+- [maxLength]，其中详细讨论了"字符数量"的确切含义。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ LengthLimitingTextInputFormatter(
 })
 ```
 
-Creates a formatter that prevents the insertion of more characters than a limit.
+创建一个格式化器，阻止插入超过限制数量的字符。
 
-The [maxLength] must be null, -1 or greater than zero. If it is null or -1 then no limit is enforced.
+[maxLength] 必须为 null、-1，或大于零。若为 null 或 -1，则不施加任何限制。
 
 ## 静态方法
 
@@ -37,15 +37,15 @@ MaxLengthEnforcement getDefaultMaxLengthEnforcement([
 ])
 ```
 
-Returns a [MaxLengthEnforcement] that follows the specified [platform]'s convention.
+返回一个遵循指定 [platform] 惯例的 [MaxLengthEnforcement]。
 
 {@template flutter.services.textFormatter.effectiveMaxLengthEnforcement}
-### Platform specific behaviors
+### 平台特定行为
 
-Different platforms follow different behaviors by default, according to their native behavior.
-- Android, Windows: [MaxLengthEnforcement.enforced]. The native behavior of these platforms is enforced. The composing will be handled by the IME while users are entering CJK characters.
-- iOS: [MaxLengthEnforcement.truncateAfterCompositionEnds]. iOS has no default behavior and it requires users implement the behavior themselves. Allow the composition to exceed to avoid breaking CJK input.
-- Web, macOS, linux, fuchsia: [MaxLengthEnforcement.truncateAfterCompositionEnds]. These platforms allow the composition to exceed by default.
+不同平台会根据其原生行为，默认遵循不同的行为方式。
+- Android、Windows：[MaxLengthEnforcement.enforced]。遵循这些平台的原生行为。用户输入 CJK 字符时，组字过程由输入法（IME）负责处理。
+- iOS：[MaxLengthEnforcement.truncateAfterCompositionEnds]。iOS 没有默认行为，需要用户自行实现。允许组字内容超出限制，以避免破坏 CJK 输入。
+- Web、macOS、Linux、Fuchsia：[MaxLengthEnforcement.truncateAfterCompositionEnds]。这些平台默认允许组字内容超出限制。
 {@endtemplate}
 
 ### truncate
@@ -54,39 +54,39 @@ Different platforms follow different behaviors by default, according to their na
 TextEditingValue truncate(TextEditingValue value, int maxLength)
 ```
 
-Truncate the given TextEditingValue to maxLength user-perceived characters.
+将给定的 TextEditingValue 截断为 maxLength 个用户感知字符。
 
-See also:
-- [Dart's characters package](https://pub.dev/packages/characters).
-- [Dart's documentation on runes and grapheme clusters](https://dart.dev/guides/language/language-tour#runes-and-grapheme-clusters).
+另请参阅：
+- [Dart 的 characters 包](https://pub.dev/packages/characters)。
+- [Dart 关于代码点（rune）和字形集群的文档](https://dart.dev/guides/language/language-tour#runes-and-grapheme-clusters)。
 
 ## 实例属性
 
 ### maxLength
-The limit on the number of user-perceived characters that this formatter will allow.
+此格式化器允许的用户感知字符数量上限。
 
-The value must be null or greater than zero. If it is null or -1, then no limit is enforced.
+该值必须为 null 或大于零。若为 null 或 -1，则不施加任何限制。
 
 {@template flutter.services.lengthLimitingTextInputFormatter.maxLength}
-## Characters
+## 字符
 
-For a specific definition of what is considered a character, see the [characters](https://pub.dev/packages/characters) package on Pub, which is what Flutter uses to delineate characters. In general, even complex characters like surrogate pairs and extended grapheme clusters are correctly interpreted by Flutter as each being a single user-perceived character.
+关于"字符"的具体定义，请参阅 Pub 上的 [characters](https://pub.dev/packages/characters) 包，Flutter 正是用它来界定字符边界的。一般来说，即使是代理对和扩展字形集群这类复杂字符，Flutter 也能正确地将它们各自识别为一个用户感知字符。
 
-For instance, the character "ö" can be represented as '\u{006F}\u{0308}', which is the letter "o" followed by a composed diaeresis "¨", or it can be represented as '\u{00F6}', which is the Unicode scalar value "LATIN SMALL LETTER O WITH DIAERESIS". It will be counted as a single character in both cases.
+例如，字符 "ö" 既可以表示为 '\u{006F}\u{0308}'（即字母 "o" 后面跟一个组合波浪符 "¨"），也可以表示为 '\u{00F6}'（即 Unicode 标量值 "带分音符的拉丁小写字母 O"）。这两种情况都会被计为单个字符。
 
-Similarly, some emoji are represented by multiple scalar values. The Unicode "THUMBS UP SIGN + MEDIUM SKIN TONE MODIFIER", "👍🏽"is counted as a single character, even though it is a combination of two Unicode scalar values, '\u{1F44D}\u{1F3FD}'.
+类似地，有些表情符号是由多个标量值表示的。Unicode 中的"竖起大拇指 + 中等肤色修饰符"表情 "👍🏽" 虽然由 '\u{1F44D}\u{1F3FD}' 两个 Unicode 标量值组合而成，但仍会被计为单个字符。
 {@endtemplate}
 
-### Composing text behaviors
+### 组字文本行为
 
-There is no guarantee for the final value before the composing ends. So while the value is composing, the constraint of [maxLength] will be temporary lifted until the composing ends.
+在组字结束之前，无法保证最终值。因此在组字过程中，[maxLength] 的限制会被暂时解除，直到组字结束为止。
 
-In addition, if the current value already reached the [maxLength], composing is not allowed.
+此外，如果当前值已经达到 [maxLength]，则不允许继续组字。
 
 ### maxLengthEnforcement
-Determines how the [maxLength] limit should be enforced.
+决定 [maxLength] 限制应如何被强制执行。
 
-Defaults to [MaxLengthEnforcement.enforced].
+默认值为 [MaxLengthEnforcement.enforced]。
 
 {@macro flutter.services.textFormatter.maxLengthEnforcement}
 

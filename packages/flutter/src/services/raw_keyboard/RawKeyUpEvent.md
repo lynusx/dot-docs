@@ -3,13 +3,13 @@ title: RawKeyUpEvent
 slug: RawKeyUpEvent-class
 ---
 
-The user has released a key on the keyboard.
+用户在键盘上释放了一个键。
 
-This class has been deprecated and will be removed. Use [KeyUpEvent] instead.
+此类已废弃，即将被移除。请改用 [KeyUpEvent]。
 
-See also:
+另请参阅：
 
-- [RawKeyboard], which uses this interface to expose key data.
+- [RawKeyboard]，通过此接口暴露按键数据。
 
 ## 构造函数
 
@@ -19,5 +19,5 @@ See also:
 const RawKeyUpEvent({required RawKeyEventData data, String? character})
 ```
 
-Creates a key event that represents the user releasing a key.
+创建一个表示用户释放某个键的按键事件。
 

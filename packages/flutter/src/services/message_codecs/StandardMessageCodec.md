@@ -3,54 +3,54 @@ title: StandardMessageCodec
 slug: StandardMessageCodec-class
 ---
 
-[MessageCodec] using the Flutter standard binary encoding.
+使用 Flutter 标准二进制编码的 [MessageCodec]。
 
-Supported messages are acyclic values of these forms:
+支持的消息是以下形式的无环值：
 
 - null
-- [bool]s
-- [num]s
-- [String]s
-- [Uint8List]s, [Int32List]s, [Int64List]s, [Float64List]s
-- [List]s of supported values
-- [Map]s from supported values to supported values
+- [bool]
+- [num]
+- [String]
+- [Uint8List]、[Int32List]、[Int64List]、[Float64List]
+- 由受支持值组成的 [List]
+- 从受支持值映射到受支持值的 [Map]
 
-Decoded values will use `List<Object?>` and `Map<Object?, Object?>` irrespective of content.
+无论内容如何，解码后的值都会使用 `List<Object?>` 和 `Map<Object?, Object?>`。
 
-The type returned from [decodeMessage] is `dynamic` (not `Object?`), which means *no type checking is performed on its return value*. It is strongly recommended that the return value be immediately cast to a known type to prevent runtime errors due to typos that the type checker could otherwise catch.
+[decodeMessage] 返回的类型是 `dynamic`（而非 `Object?`），这意味着*不会对其返回值执行任何类型检查*。强烈建议立即将返回值转换为已知类型，以防止因拼写错误而导致运行时错误——而这类错误原本是类型检查器可以捕获的。
 
-The codec is extensible by subclasses overriding [writeValue] and [readValueOfType].
+该编解码器可以通过子类重写 [writeValue] 和 [readValueOfType] 来扩展。
 
-## Android specifics
+## Android 特定说明
 
-On Android, messages are represented as follows:
+在 Android 上，消息的表示方式如下：
 
-- null: null
-- [bool]\: `java.lang.Boolean`
-- [int]\: `java.lang.Integer` for values that are representable using 32-bit two's complement; `java.lang.Long` otherwise
-- [double]\: `java.lang.Double`
-- [String]\: `java.lang.String`
-- [Uint8List]\: `byte[]`
-- [Int32List]\: `int[]`
-- [Int64List]\: `long[]`
-- [Float64List]\: `double[]`
-- [List]\: `java.util.ArrayList`
-- [Map]\: `java.util.HashMap`
+- null：null
+- [bool]\：`java.lang.Boolean`
+- [int]\：可用 32 位补码表示的值用 `java.lang.Integer`；否则用 `java.lang.Long`
+- [double]\：`java.lang.Double`
+- [String]\：`java.lang.String`
+- [Uint8List]\：`byte[]`
+- [Int32List]\：`int[]`
+- [Int64List]\：`long[]`
+- [Float64List]\：`double[]`
+- [List]\：`java.util.ArrayList`
+- [Map]\：`java.util.HashMap`
 
-When sending a `java.math.BigInteger` from Java, it is converted into a [String] with the hexadecimal representation of the integer. (The value is tagged as being a big integer; subclasses of this class could be made to support it natively; see the discussion at [writeValue].) This codec does not support sending big integers from Dart.
+从 Java 端发送 `java.math.BigInteger` 时，会将其转换为一个 [String]，内容为该整数的十六进制表示。（该值会被标记为大整数；此类的子类可以做成原生支持它；相关讨论参见 [writeValue]。）此编解码器不支持从 Dart 端发送大整数。
 
-## iOS specifics
+## iOS 特定说明
 
-On iOS, messages are represented as follows:
+在 iOS 上，消息的表示方式如下：
 
-- null: nil
-- [bool]\: `NSNumber numberWithBool:`
-- [int]\: `NSNumber numberWithInt:` for values that are representable using 32-bit two's complement; `NSNumber numberWithLong:` otherwise
-- [double]\: `NSNumber numberWithDouble:`
-- [String]\: `NSString`
-- [Uint8List], [Int32List], [Int64List], [Float64List]\: `FlutterStandardTypedData`
-- [List]\: `NSArray`
-- [Map]\: `NSDictionary`
+- null：nil
+- [bool]\：`NSNumber numberWithBool:`
+- [int]\：可用 32 位补码表示的值用 `NSNumber numberWithInt:`；否则用 `NSNumber numberWithLong:`
+- [double]\：`NSNumber numberWithDouble:`
+- [String]\：`NSString`
+- [Uint8List]、[Int32List]、[Int64List]、[Float64List]\：`FlutterStandardTypedData`
+- [List]\：`NSArray`
+- [Map]\：`NSDictionary`
 
 ## 构造函数
 
@@ -60,7 +60,7 @@ On iOS, messages are represented as follows:
 const StandardMessageCodec()
 ```
 
-Creates a [MessageCodec] using the Flutter standard binary encoding.
+创建一个使用 Flutter 标准二进制编码的 [MessageCodec]。
 
 ## 实例方法
 
@@ -70,9 +70,9 @@ Creates a [MessageCodec] using the Flutter standard binary encoding.
 int readSize(ReadBuffer buffer)
 ```
 
-Reads a non-negative int from [buffer] as written by [writeSize].
+从 [buffer] 中读取一个由 [writeSize] 写入的非负整数。
 
-This method is intended for use by subclasses overriding [readValueOfType].
+此方法供重写 [readValueOfType] 的子类使用。
 
 ### readValue
 
@@ -80,9 +80,9 @@ This method is intended for use by subclasses overriding [readValueOfType].
 Object? readValue(ReadBuffer buffer)
 ```
 
-Reads a value from [buffer] as written by [writeValue].
+从 [buffer] 中读取一个由 [writeValue] 写入的值。
 
-This method is intended for use by subclasses overriding [readValueOfType].
+此方法供重写 [readValueOfType] 的子类使用。
 
 ### readValueOfType
 
@@ -90,9 +90,9 @@ This method is intended for use by subclasses overriding [readValueOfType].
 Object? readValueOfType(int type, ReadBuffer buffer)
 ```
 
-Reads a value of the indicated [type] from [buffer].
+从 [buffer] 中读取指定 [type] 的值。
 
-The codec can be extended by overriding this method, calling super for types that the extension does not handle. See the discussion at [writeValue].
+可以通过重写此方法来扩展该编解码器，对扩展未处理的类型调用 super。相关讨论参见 [writeValue]。
 
 ### writeSize
 
@@ -100,9 +100,9 @@ The codec can be extended by overriding this method, calling super for types tha
 void writeSize(WriteBuffer buffer, int value)
 ```
 
-Writes a non-negative 32-bit integer [value] to [buffer] using an expanding 1-5 byte encoding that optimizes for small values.
+将非负的 32 位整数 [value] 写入 [buffer]，使用一种针对小数值优化的可变长（1~5 字节）编码。
 
-This method is intended for use by subclasses overriding [writeValue].
+此方法供重写 [writeValue] 的子类使用。
 
 ### writeValue
 
@@ -110,19 +110,19 @@ This method is intended for use by subclasses overriding [writeValue].
 void writeValue(WriteBuffer buffer, Object? value)
 ```
 
-Writes [value] to [buffer] by first writing a type discriminator byte, then the value itself.
+将 [value] 写入 [buffer]：先写入一个类型判别字节，再写入值本身。
 
-This method may be called recursively to serialize container values.
+此方法可能被递归调用，以序列化容器类型的值。
 
-Type discriminators 0 through 127 inclusive are reserved for use by the base class, as follows:
+类型判别符 0 到 127（含）保留供基类使用，具体如下：
 
 - null = 0
 - true = 1
 - false = 2
-- 32 bit integer = 3
-- 64 bit integer = 4
-- larger integers = 5 (see below)
-- 64 bit floating-point number = 6
+- 32 位整数 = 3
+- 64 位整数 = 4
+- 更大的整数 = 5（见下文）
+- 64 位浮点数 = 6
 - String = 7
 - Uint8List = 8
 - Int32List = 9
@@ -131,9 +131,9 @@ Type discriminators 0 through 127 inclusive are reserved for use by the base cla
 - List = 12
 - Map = 13
 - Float32List = 14
-- Reserved for future expansion: 15..127
+- 保留供未来扩展使用：15..127
 
-The codec can be extended by overriding this method, calling super for values that the extension does not handle. Type discriminators used by extensions must be greater than or equal to 128 in order to avoid clashes with any later extensions to the base class.
+可以通过重写此方法来扩展该编解码器，对扩展未处理的值调用 super。扩展所使用的类型判别符必须大于或等于 128，以避免与该基类未来的其他扩展冲突。
 
-The "larger integers" type, 5, is never used by [writeValue]. A subclass could represent big integers from another package using that type. The format is first the type byte (0x05), then the actual number as an ASCII string giving the hexadecimal representation of the integer, with the string's length as encoded by [writeSize] followed by the string bytes. On Android, that would get converted to a `java.math.BigInteger` object. On iOS, the string representation is returned.
+"更大的整数"类型（值为 5）从不会被 [writeValue] 使用。子类可以用该类型来表示来自其他包的大整数。其格式是先写入类型字节（0x05），再写入实际数字——以 ASCII 字符串形式给出该整数的十六进制表示，该字符串的长度按 [writeSize] 编码，随后是字符串字节本身。在 Android 上，这会被转换为一个 `java.math.BigInteger` 对象。在 iOS 上，返回的是该字符串表示形式。
 

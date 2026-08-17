@@ -3,5 +3,5 @@ title: kWindowsToPhysicalKey
 slug: kWindowsToPhysicalKey-variable
 ---
 
-Maps Windows KeyboardEvent codes to the matching [PhysicalKeyboardKey].
+将 Windows KeyboardEvent 键码映射到对应的 [PhysicalKeyboardKey]。
 

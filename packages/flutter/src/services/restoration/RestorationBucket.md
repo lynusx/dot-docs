@@ -3,25 +3,25 @@ title: RestorationBucket
 slug: RestorationBucket-class
 ---
 
-A [RestorationBucket] holds pieces of the restoration data that a part of the application needs to restore its state.
+[RestorationBucket] 保存着应用程序某一部分用于恢复其状态所需的一份份恢复数据。
 
-For a general overview of how state restoration works in Flutter, see the [RestorationManager].
+有关 Flutter 中状态恢复机制的总体概述，参见 [RestorationManager]。
 
-[RestorationBucket]s are organized in a tree that is rooted in [RestorationManager.rootBucket] and managed by a [RestorationManager]. The tree is serializable and must contain all the data an application needs to restore its current state at a later point in time.
+[RestorationBucket] 以一棵树的形式组织，该树以 [RestorationManager.rootBucket] 为根节点，并由 [RestorationManager] 管理。这棵树是可序列化的，必须包含应用程序日后恢复到当前状态所需的全部数据。
 
-A [RestorationBucket] stores restoration data as key-value pairs. The key is a [String] representing a restoration ID that identifies a piece of data uniquely within a bucket. The value can be anything that is serializable via the [StandardMessageCodec]. Furthermore, a [RestorationBucket] may have child buckets, which are identified within their parent via a unique restoration ID as well.
+[RestorationBucket] 以键值对的形式存储恢复数据。键是一个 [String]，表示在某个 bucket 内唯一标识一份数据的恢复 ID。值可以是任何能通过 [StandardMessageCodec] 序列化的内容。此外，[RestorationBucket] 还可以拥有子 bucket，子 bucket 在其父 bucket 内同样通过唯一的恢复 ID 标识。
 
-During state restoration, the data previously stored in the [RestorationBucket] hierarchy will be made available again to the application to restore it to the state it had when the data was collected. State restoration to a previous state may happen when the app is launched (e.g. after it has been terminated gracefully while running in the background) or after the app has already been running for a while.
+在状态恢复期间，先前存储在 [RestorationBucket] 层级结构中的数据会重新提供给应用程序，用于将其恢复到数据被收集时的状态。恢复到之前状态的操作，可能发生在应用启动时（例如应用在后台运行时被正常终止后），也可能发生在应用已经运行了一段时间之后。
 
-## Lifecycle
+## 生命周期
 
-A [RestorationBucket] is rarely instantiated directly via its constructors. Instead, when an entity wants to store data in or retrieve data from a restoration bucket, it typically obtains a child bucket from a parent by calling [claimChild]. If no parent is available, [RestorationManager.rootBucket] may be used as a parent. When claiming a child, the claimer must provide the restoration ID of the child it would like to own. A child bucket with a given restoration ID can at most have one owner. If another owner tries to claim a bucket with the same ID from the same parent, an exception is thrown (see discussion in [claimChild]). The restoration IDs that a given owner uses to claim a child (and to store data in that child, see below) must be stable across app launches to ensure that after the app restarts the owner can retrieve the same data again that it stored during a previous run.
+很少直接通过构造函数实例化 [RestorationBucket]。相反，当某个实体想要在恢复 bucket 中存储或获取数据时，通常会通过调用 [claimChild] 从父 bucket 获取一个子 bucket。如果没有可用的父 bucket，可以使用 [RestorationManager.rootBucket] 作为父 bucket。在获取子 bucket 时，获取者必须提供它想要拥有的子 bucket 的恢复 ID。给定恢复 ID 的子 bucket 最多只能有一个所有者。如果另一个所有者尝试从同一个父 bucket 获取具有相同 ID 的 bucket，将会抛出异常（参见 [claimChild] 中的讨论）。给定所有者用于获取子 bucket（以及在该子 bucket 中存储数据，见下文）的恢复 ID，必须在多次应用启动之间保持稳定，以确保应用重启后，所有者能够重新获取到它在上一次运行期间存储的相同数据。
 
-Per convention, the owner of the bucket has exclusive access to the values stored in the bucket. It can read, add, modify, and remove values via the [read], [write], and [remove] methods. In general, the owner should store all the data in the bucket that it needs to restore its current state. If its current state changes, the data in the bucket must be updated. At the same time, the data in the bucket should be kept to a minimum. For example, for data that can be retrieved from other sources (like a database or web service) only enough information (e.g. an ID or resource locator) to re-obtain that data should be stored in the bucket. In addition to managing the data in a bucket, an owner may also make the bucket available to other entities so they can claim child buckets from it via [claimChild] for their own restoration needs.
+按照惯例，bucket 的所有者对存储在 bucket 中的值拥有独占访问权限。它可以通过 [read]、[write] 和 [remove] 方法读取、添加、修改和删除值。总体而言，所有者应该把恢复其当前状态所需的全部数据存储在该 bucket 中。如果其当前状态发生变化，bucket 中的数据必须相应更新。同时，bucket 中的数据应保持在最小限度。例如，对于可以从其他来源（如数据库或 Web 服务）获取的数据，bucket 中只需存储足以重新获取该数据的信息（例如 ID 或资源定位符）。除了管理 bucket 中的数据外，所有者还可以将该 bucket 提供给其他实体，供它们通过 [claimChild] 从中获取子 bucket，满足自身的恢复需求。
 
-The bucket returned by [claimChild] may either contain state information that the owner had previously (e.g. during a previous run of the application) stored in it or it may be empty. If the bucket contains data, the owner is expected to restore its state with the information previously stored in the bucket. If the bucket is empty, it may initialize itself to default values.
+由 [claimChild] 返回的 bucket，可能包含所有者先前（例如在应用程序上一次运行期间）存储在其中的状态信息，也可能是空的。如果 bucket 中包含数据，所有者应该使用之前存储在 bucket 中的信息来恢复其状态。如果 bucket 是空的，它可以将自身初始化为默认值。
 
-When the data stored in a bucket is no longer needed to restore the application to its current state (e.g. because the owner of the bucket is no longer shown on screen), the bucket must be [dispose]d. This will remove all information stored in the bucket from the app's restoration data and that information will not be available again when the application is restored to this state in the future.
+当某个 bucket 中存储的数据不再需要用于将应用程序恢复到其当前状态时（例如因为该 bucket 的所有者已不再显示在屏幕上），必须对该 bucket 调用 [dispose]。这会将该 bucket 中存储的所有信息从应用程序的恢复数据中移除，日后应用程序恢复到此状态时，这些信息将不再可用。
 
 ## 构造函数
 
@@ -35,9 +35,9 @@ RestorationBucket.child({
 })
 ```
 
-Creates a child bucket initialized with the data that the provided `parent` has stored under the provided [restorationId].
+创建一个子 bucket，并使用给定的 `parent` 在给定的 [restorationId] 下存储的数据对其进行初始化。
 
-This constructor cannot be used if the `parent` does not have any child data stored under the given ID. In that case, create an empty bucket (via [RestorationBucket.empty] and have the parent adopt it via [adoptChild].
+如果 `parent` 在给定 ID 下没有存储任何子数据，则不能使用此构造函数。在这种情况下，应先创建一个空 bucket（通过 [RestorationBucket.empty]），再让父 bucket 通过 [adoptChild] 收养它。
 
 {@macro flutter.services.RestorationBucket.empty.bucketCreation}
 
@@ -50,10 +50,10 @@ RestorationBucket.empty({
 })
 ```
 
-Creates an empty [RestorationBucket] to be provided to [adoptChild] to add it to the bucket hierarchy.
+创建一个空的 [RestorationBucket]，供 [adoptChild] 使用，以将其添加到 bucket 层级结构中。
 
 {@template flutter.services.RestorationBucket.empty.bucketCreation}
-Instantiating a bucket directly is rare, most buckets are created by claiming a child from a parent via [claimChild]. If no parent bucket is available, [RestorationManager.rootBucket] may be used as a parent.
+直接实例化 bucket 的情况很少见，大多数 bucket 都是通过 [claimChild] 从父 bucket 获取子 bucket 创建的。如果没有可用的父 bucket，可以使用 [RestorationManager.rootBucket] 作为父 bucket。
 {@endtemplate}
 
 ### root
@@ -65,9 +65,9 @@ RestorationBucket.root({
 })
 ```
 
-Creates the root [RestorationBucket] for the provided restoration `manager`.
+为给定的恢复 `manager` 创建根 [RestorationBucket]。
 
-The `rawData` must either be null (in which case an empty bucket will be instantiated) or it must be a nested map describing the entire bucket hierarchy in the following format:
+`rawData` 必须为 null（在这种情况下会实例化一个空 bucket），或者必须是一个描述整个 bucket 层级结构的嵌套映射，格式如下：
 
 ```javascript
 {
@@ -87,22 +87,22 @@ The `rawData` must either be null (in which case an empty bucket will be instant
 ## 实例属性
 
 ### debugOwner
-no setter
-The owner of the bucket that was provided when the bucket was claimed via [claimChild].
+无设置器
+通过 [claimChild] 获取此 bucket 时提供的 bucket 所有者。
 
-The value is used in error messages. Accessing the value is only valid in debug mode, otherwise it will return null.
+此值用于错误消息中。仅在调试模式下访问此值才有效，否则将返回 null。
 
 ### isReplacing
-no setter
-Returns true when entities processing this bucket should restore their state from the information in the bucket (e.g. via [read] and [claimChild]) instead of copying their current state information into the bucket (e.g. via [write] and [adoptChild].
+无设置器
+当处理此 bucket 的实体应该从 bucket 中的信息恢复其状态（例如通过 [read] 和 [claimChild]），而不是把当前状态信息复制到 bucket 中（例如通过 [write] 和 [adoptChild]）时，返回 true。
 
-This flag is true for the frame after the [RestorationManager] has been instructed to restore the application from newly provided restoration data.
+在 [RestorationManager] 被指示使用新提供的恢复数据恢复应用程序之后的那一帧，此标志为 true。
 
 ### restorationId
-no setter
-The restoration ID under which the bucket is currently stored in the parent of this bucket (or wants to be stored if it is currently parent-less).
+无设置器
+此 bucket 在其父 bucket 中当前存储所使用的恢复 ID（如果当前没有父 bucket，则表示它希望被存储所使用的 ID）。
 
-This value is never null.
+此值永远不为 null。
 
 ## 实例方法
 
@@ -112,13 +112,13 @@ This value is never null.
 void adoptChild(RestorationBucket child)
 ```
 
-Adopts the provided `child` bucket.
+收养给定的 `child` bucket。
 
-The `child` will be dropped from its old parent, if it had one.
+如果 `child` 原本有父 bucket，它将从原父 bucket 中被移除。
 
-The `child` is stored under its [restorationId] in this bucket. If this bucket already contains a child bucket under the same id, the owner of that existing bucket must give it up (e.g. by moving the child bucket to a different parent or by disposing it) before the end of the current frame. Otherwise an exception indicating the illegal use of duplicated restoration IDs will trigger in debug mode.
+`child` 会在此 bucket 中以其 [restorationId] 存储。如果此 bucket 下已经有一个使用相同 ID 的子 bucket，那个已存在 bucket 的所有者必须在当前帧结束前放弃它（例如将其子 bucket 移动到另一个父 bucket，或将其销毁）。否则，调试模式下会触发异常，提示存在非法的重复恢复 ID。
 
-No-op if the provided bucket is already a child of this bucket.
+如果给定的 bucket 已经是此 bucket 的子 bucket，则此调用不产生任何效果。
 
 ### claimChild
 
@@ -129,15 +129,15 @@ RestorationBucket claimChild(
 })
 ```
 
-Claims ownership of the child with the provided `restorationId` from this bucket.
+从此 bucket 中获取具有给定 `restorationId` 的子 bucket 的所有权。
 
-If the application is getting restored to a previous state, the bucket will contain all the data that was previously stored in the bucket. Otherwise, an empty bucket is returned.
+如果应用程序正在恢复到之前的状态，此 bucket 将包含先前存储在其中的全部数据。否则，将返回一个空 bucket。
 
-The claimer of the bucket is expected to use the data stored in the bucket to restore itself to its previous state described by the data in the bucket. If the bucket is empty, it should initialize itself to default values. Whenever the information that the claimer needs to restore its state changes, the data in the bucket should be updated to reflect that.
+bucket 的获取者应使用 bucket 中存储的数据，将自身恢复到 bucket 中数据所描述的先前状态。如果 bucket 是空的，应将自身初始化为默认值。每当获取者恢复其状态所需的信息发生变化时，都应更新 bucket 中的数据以反映这一变化。
 
-A child bucket with a given `restorationId` can only have one owner. If another owner claims a child bucket with the same `restorationId` an exception will be thrown at the end of the current frame unless the previous owner has either deleted its bucket by calling [dispose] or has moved it to a new parent via [adoptChild].
+给定 `restorationId` 的子 bucket 只能有一个所有者。如果另一个所有者获取了具有相同 `restorationId` 的子 bucket，除非之前的所有者已经通过调用 [dispose] 删除了其 bucket，或通过 [adoptChild] 将其移动到新的父 bucket，否则会在当前帧结束时抛出异常。
 
-When the returned bucket is no longer needed, it must be [dispose]d to delete the information stored in it from the app's restoration data.
+当不再需要返回的 bucket 时，必须对其调用 [dispose]，以从应用程序的恢复数据中删除存储在其中的信息。
 
 ### contains
 
@@ -145,13 +145,13 @@ When the returned bucket is no longer needed, it must be [dispose]d to delete th
 bool contains(String restorationId)
 ```
 
-Checks whether a value stored in the bucket under the provided `restorationId`.
+检查是否有值以给定的 `restorationId` 存储在此 bucket 中。
 
-See also:
+另请参阅：
 
-- [read], which retrieves a stored value from the bucket.
-- [write], which stores a value in the bucket.
-- [remove], which removes a value from the bucket.
+- [read]，从 bucket 中获取存储的值。
+- [write]，向 bucket 中存储一个值。
+- [remove]，从 bucket 中移除一个值。
 
 ### dispose
 
@@ -159,11 +159,11 @@ See also:
 void dispose()
 ```
 
-Deletes the bucket and all the data stored in it from the bucket hierarchy.
+从 bucket 层级结构中删除该 bucket 以及其中存储的全部数据。
 
-After [dispose] has been called, the data stored in this bucket and its children are no longer part of the app's restoration data. The data originally stored in the bucket will not be available again when the application is restored to this state in the future. It is up to the owners of the children to either move them (via [adoptChild]) to a new parent that is still part of the bucket hierarchy or to [dispose] of them as well.
+调用 [dispose] 后，存储在此 bucket 及其子 bucket 中的数据将不再是应用程序恢复数据的一部分。日后应用程序恢复到此状态时，原本存储在此 bucket 中的数据将不再可用。子 bucket 的所有者需要自行决定，是将其（通过 [adoptChild]）移动到仍属于 bucket 层级结构的新父 bucket，还是同样对其调用 [dispose]。
 
-This method must only be called by the object's owner.
+此方法只能由该对象的所有者调用。
 
 ### finalize
 
@@ -171,9 +171,9 @@ This method must only be called by the object's owner.
 void finalize()
 ```
 
-Called by the [RestorationManager] just before the data of the bucket is serialized and send to the engine.
+由 [RestorationManager] 在此 bucket 的数据被序列化并发送到引擎之前调用。
 
-It is exposed to allow testing of [RestorationBucket]s in isolation.
+暴露此方法是为了便于对 [RestorationBucket] 进行独立测试。
 
 ### read
 
@@ -181,15 +181,15 @@ It is exposed to allow testing of [RestorationBucket]s in isolation.
 P? read(String restorationId)
 ```
 
-Returns the value of type `P` that is currently stored in the bucket under the provided `restorationId`.
+返回当前以给定 `restorationId` 存储在此 bucket 中的、类型为 `P` 的值。
 
-Returns null if nothing is stored under that id. Throws, if the value stored under the ID is not of type `P`.
+如果该 ID 下没有存储任何内容，则返回 null。如果该 ID 下存储的值不是 `P` 类型，则会抛出异常。
 
-See also:
+另请参阅：
 
-- [write], which stores a value in the bucket.
-- [remove], which removes a value from the bucket.
-- [contains], which checks whether any value is stored under a given restoration ID.
+- [write]，向 bucket 中存储一个值。
+- [remove]，从 bucket 中移除一个值。
+- [contains]，检查给定的恢复 ID 下是否存储了任何值。
 
 ### remove
 
@@ -197,15 +197,15 @@ See also:
 P? remove(String restorationId)
 ```
 
-Deletes the value currently stored under the provided `restorationId` from the bucket.
+从此 bucket 中删除当前以给定 `restorationId` 存储的值。
 
-The value removed from the bucket is casted to `P` and returned. If no value was stored under that id, null is returned.
+从 bucket 中移除的值会被转换为 `P` 类型并返回。如果该 ID 下没有存储任何值，则返回 null。
 
-See also:
+另请参阅：
 
-- [read], which retrieves a stored value from the bucket.
-- [write], which stores a value in the bucket.
-- [contains], which checks whether any value is stored under a given restoration ID.
+- [read]，从 bucket 中获取存储的值。
+- [write]，向 bucket 中存储一个值。
+- [contains]，检查给定的恢复 ID 下是否存储了任何值。
 
 ### rename
 
@@ -213,11 +213,11 @@ See also:
 void rename(String newRestorationId)
 ```
 
-Changes the restoration ID under which the bucket is (or will be) stored in its parent to `newRestorationId`.
+将此 bucket 在其父 bucket 中已存储（或即将存储）所使用的恢复 ID 更改为 `newRestorationId`。
 
-No-op if the bucket is already stored under the provided id.
+如果此 bucket 已经以给定的 ID 存储，则此调用不产生任何效果。
 
-If another owner has already claimed a bucket with the provided `newId` an exception will be thrown at the end of the current frame unless the other owner has deleted its bucket by calling [dispose], [rename]ed it using another ID, or has moved it to a new parent via [adoptChild].
+如果另一个所有者已经获取了具有给定 `newId` 的 bucket，除非该所有者已经通过调用 [dispose] 删除了其 bucket、通过 [rename] 将其重命名为另一个 ID，或通过 [adoptChild] 将其移动到新的父 bucket，否则会在当前帧结束时抛出异常。
 
 ### write
 
@@ -225,15 +225,15 @@ If another owner has already claimed a bucket with the provided `newId` an excep
 void write(String restorationId, P value)
 ```
 
-Stores the provided `value` of type `P` under the provided `restorationId` in the bucket.
+在此 bucket 中，以给定的 `restorationId` 存储给定的、类型为 `P` 的 `value`。
 
-Any value that has previously been stored under that ID is overwritten with the new value. The provided `value` must be serializable with the [StandardMessageCodec].
+先前以该 ID 存储的任何值都会被新值覆盖。给定的 `value` 必须能通过 [StandardMessageCodec] 序列化。
 
-Null values will be stored in the bucket as-is. To remove a value, use [remove].
+null 值会被原样存储到 bucket 中。要移除一个值，使用 [remove]。
 
-See also:
+另请参阅：
 
-- [read], which retrieves a stored value from the bucket.
-- [remove], which removes a value from the bucket.
-- [contains], which checks whether any value is stored under a given restoration ID.
+- [read]，从 bucket 中获取存储的值。
+- [remove]，从 bucket 中移除一个值。
+- [contains]，检查给定的恢复 ID 下是否存储了任何值。
 

@@ -3,9 +3,9 @@ title: BinaryMessenger
 slug: BinaryMessenger-class
 ---
 
-A messenger which sends binary data across the Flutter platform barrier.
+一个用于跨越 Flutter 平台屏障发送二进制数据的通信器。
 
-This class also registers handlers for incoming messages.
+此类还负责为传入消息注册处理程序。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ This class also registers handlers for incoming messages.
 const BinaryMessenger()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类能够提供 const 构造函数，以便在 const 表达式中使用。
 
 ## 实例方法
 
@@ -29,23 +29,23 @@ Future<void> handlePlatformMessage(
 )
 ```
 
-Queues a message.
+将一条消息加入队列。
 
-The returned future completes immediately.
+返回的 future 会立即完成。
 
-This method adds the provided message to the given channel (named by the `channel` argument) of the [ChannelBuffers] object. This simulates what happens when a plugin on the platform thread (e.g. Kotlin or Swift code) sends a message to the plugin package on the Dart thread.
+此方法会将提供的消息添加到 [ChannelBuffers] 对象中由 `channel` 参数命名的对应通道。这模拟了平台线程上的插件（例如 Kotlin 或 Swift 代码）向 Dart 线程上的插件包发送消息时发生的情况。
 
-The `data` argument contains the message as encoded bytes. (The format used for the message depends on the channel.)
+`data` 参数以编码字节的形式包含该消息（消息所用的格式取决于具体通道）。
 
-The `callback` argument, if non-null, is eventually invoked with the response that would have been sent to the platform thread.
+如果 `callback` 参数非空，最终会以本应发送给平台线程的响应来调用它。
 
-In production code, it is more efficient to call `ServicesBinding.instance.channelBuffers.push` directly.
+在生产代码中，直接调用 `ServicesBinding.instance.channelBuffers.push` 效率更高。
 
-In tests, consider using `tester.binding.defaultBinaryMessenger.handlePlatformMessage` (see [WidgetTester], [TestWidgetsFlutterBinding], [TestDefaultBinaryMessenger], and [TestDefaultBinaryMessenger.handlePlatformMessage] respectively).
+在测试中，可以考虑使用 `tester.binding.defaultBinaryMessenger.handlePlatformMessage`（分别参见 [WidgetTester]、[TestWidgetsFlutterBinding]、[TestDefaultBinaryMessenger] 和 [TestDefaultBinaryMessenger.handlePlatformMessage]）。
 
-To register a handler for a given message channel, see [setMessageHandler].
+要为给定的消息通道注册处理程序，请参阅 [setMessageHandler]。
 
-To send a message _to_ a plugin on the platform thread, see [send].
+要向平台线程上的插件发送消息，请参阅 [send]。
 
 ### send
 
@@ -53,9 +53,9 @@ To send a message _to_ a plugin on the platform thread, see [send].
 Future<ByteData?>? send(String channel, ByteData? message)
 ```
 
-Send a binary message to the platform plugins on the given channel.
+在给定通道上向平台插件发送一条二进制消息。
 
-Returns a [Future] which completes to the received response, undecoded, in binary form.
+返回一个 [Future]，其完成结果是收到的响应，以未解码的二进制形式呈现。
 
 ### setMessageHandler
 
@@ -63,9 +63,8 @@ Returns a [Future] which completes to the received response, undecoded, in binar
 void setMessageHandler(String channel, MessageHandler? handler)
 ```
 
-Set a callback for receiving messages from the platform plugins on the given channel, without decoding them.
+为在给定通道上接收来自平台插件的消息设置一个回调，不对消息进行解码。
 
-The given callback will replace the currently registered callback for that channel, if any. To remove the handler, pass null as the [handler] argument.
+给定的回调会替换该通道上当前注册的回调（如果有的话）。要移除处理程序，将 [handler] 参数传入 null 即可。
 
-The handler's return value, if non-null, is sent as a response, unencoded.
-
+如果处理程序的返回值非空，会以未编码的形式作为响应发送出去。

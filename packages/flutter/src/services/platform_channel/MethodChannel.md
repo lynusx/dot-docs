@@ -3,17 +3,17 @@ title: MethodChannel
 slug: MethodChannel-class
 ---
 
-A named channel for communicating with platform plugins using asynchronous method calls.
+一个具名通道，使用异步方法调用与平台插件通信。
 
-Method calls are encoded into binary before being sent, and binary results received are decoded into Dart values. The [MethodCodec] used must be compatible with the one used by the platform plugin. This can be achieved by creating a method channel counterpart of this channel on the platform side. The Dart type of arguments and results is `dynamic`, but only values supported by the specified [MethodCodec] can be used. The use of unsupported values should be considered programming errors, and will result in exceptions being thrown. The null value is supported for all codecs.
+方法调用在发送前会被编码为二进制形式，接收到的二进制结果则会被解码为 Dart 值。所使用的 [MethodCodec] 必须与平台插件所使用的编解码器兼容，这可以通过在平台端为此通道创建一个对应的 method channel 来实现。参数和结果的 Dart 类型是 `dynamic`，但只能使用指定 [MethodCodec] 所支持的值。使用不受支持的值应被视为编程错误，并会导致抛出异常。所有编解码器都支持 null 值。
 
-The logical identity of the channel is given by its name. Identically named channels will interfere with each other's communication.
+通道的逻辑身份由其名称决定。同名的通道会相互干扰彼此的通信。
 
 {@template flutter.services.method_channel.FIFO}
-All [MethodChannel]s provided by the Flutter framework guarantee FIFO ordering. Applications can assume method calls sent via a built-in [MethodChannel] are received by the platform plugins in the same order as they're sent.
+Flutter 框架提供的所有 [MethodChannel] 都保证 FIFO（先进先出）顺序。应用程序可以认为，通过内置 [MethodChannel] 发送的方法调用，平台插件接收到的顺序与发送顺序一致。
 {@endtemplate}
 
-See: <https://flutter.dev/to/platform-channels/>
+参见：<https://flutter.dev/to/platform-channels/>
 
 ## 构造函数
 
@@ -27,25 +27,25 @@ const MethodChannel(
 ])
 ```
 
-Creates a [MethodChannel] with the specified [name].
+创建一个具有指定 [name] 的 [MethodChannel]。
 
-The [codec] used will be [StandardMethodCodec], unless otherwise specified.
+除非另有指定，否则所使用的 [codec] 将为 [StandardMethodCodec]。
 
-The default [ServicesBinding.defaultBinaryMessenger] instance is used if [binaryMessenger] is null.
+如果 [binaryMessenger] 为 null，则使用默认的 [ServicesBinding.defaultBinaryMessenger] 实例。
 
 ## 实例属性
 
 ### binaryMessenger
-no setter
-The messenger which sends the bytes for this channel.
+无设置器
+为此通道发送字节数据的信使（messenger）。
 
-On the root isolate or web, this defaults to the [ServicesBinding.defaultBinaryMessenger]. In other contexts the default value is a [BackgroundIsolateBinaryMessenger] from [BackgroundIsolateBinaryMessenger.ensureInitialized].
+在根 Isolate 或 Web 上，默认使用 [ServicesBinding.defaultBinaryMessenger]。在其他上下文中，默认值是来自 [BackgroundIsolateBinaryMessenger.ensureInitialized] 的一个 [BackgroundIsolateBinaryMessenger]。
 
 ### codec
-The message codec used by this channel, not null.
+此通道所使用的消息编解码器，不能为 null。
 
 ### name
-The logical channel on which communication happens, not null.
+进行通信所依据的逻辑通道，不能为 null。
 
 ## 实例方法
 
@@ -58,13 +58,13 @@ Future<List<T>?> invokeListMethod(
 ])
 ```
 
-An implementation of [invokeMethod] that can return typed lists.
+[invokeMethod] 的一种实现，可以返回带类型的列表。
 
-Dart generics are reified, meaning that an untyped `List<dynamic>` cannot masquerade as a `List<T>`. Since [invokeMethod] can only return dynamic lists, we instead create a new typed list using [List.cast].
+Dart 泛型是具体化（reified）的，这意味着一个无类型的 `List<dynamic>` 不能伪装成 `List<T>`。由于 [invokeMethod] 只能返回 `dynamic` 类型的列表，因此我们改为使用 [List.cast] 创建一个新的带类型列表。
 
-See also:
+另请参阅：
 
-- [invokeMethod], which this call delegates to.
+- [invokeMethod]，此调用委托给它执行。
 
 ### invokeMapMethod
 
@@ -75,13 +75,13 @@ Future<Map<K, V>?> invokeMapMethod(
 ])
 ```
 
-An implementation of [invokeMethod] that can return typed maps.
+[invokeMethod] 的一种实现，可以返回带类型的映射。
 
-Dart generics are reified, meaning that an untyped `Map<dynamic, dynamic>` cannot masquerade as a `Map<K, V>`. Since [invokeMethod] can only return dynamic maps, we instead create a new typed map using [Map.cast].
+Dart 泛型是具体化（reified）的，这意味着一个无类型的 `Map<dynamic, dynamic>` 不能伪装成 `Map<K, V>`。由于 [invokeMethod] 只能返回 `dynamic` 类型的映射，因此我们改为使用 [Map.cast] 创建一个新的带类型映射。
 
-See also:
+另请参阅：
 
-- [invokeMethod], which this call delegates to.
+- [invokeMethod]，此调用委托给它执行。
 
 ### invokeMethod
 
@@ -89,47 +89,46 @@ See also:
 Future<T?> invokeMethod(String method, [dynamic arguments])
 ```
 
-Invokes a [method] on this channel with the specified [arguments].
+在此通道上以指定的 [arguments] 调用某个 [method]。
 
-The static type of [arguments] is `dynamic`, but only values supported by the [codec] of this channel can be used. The same applies to the returned result. The values supported by the default codec and their platform-specific counterparts are documented with [StandardMessageCodec].
+[arguments] 的静态类型是 `dynamic`，但只能使用此通道的 [codec] 所支持的值。返回结果同样如此。默认编解码器所支持的值，以及它们在各平台上对应的表示方式，记录在 [StandardMessageCodec] 中。
 
-The generic argument `T` of the method can be inferred by the surrounding context, or provided explicitly. If it does not match the returned type of the channel, a [TypeError] will be thrown at runtime. `T` cannot be a class with generics other than `dynamic`. For example, `Map<String, String>` is not supported but `Map<dynamic, dynamic>` or `Map` is.
+该方法的泛型参数 `T` 可以由周围的上下文推断得出，也可以显式提供。如果它与该通道返回的实际类型不匹配，将在运行时抛出 [TypeError]。`T` 不能是带有除 `dynamic` 之外泛型参数的类。例如，不支持 `Map<String, String>`，但支持 `Map<dynamic, dynamic>` 或 `Map`。
 
-Returns a [Future] which completes to one of the following:
+返回一个 [Future]，其结果为以下之一：
 
-- a result (possibly null), on successful invocation;
-- a [PlatformException], if the invocation failed in the platform plugin;
-- a [MissingPluginException], if the method has not been implemented by a platform plugin.
+- 一个结果（可能为 null），表示调用成功；
+- 一个 [PlatformException]，表示调用在平台插件中失败；
+- 一个 [MissingPluginException]，表示该方法尚未被任何平台插件实现。
 
-The following code snippets demonstrate how to invoke platform methods in Dart using a MethodChannel and how to implement those methods in Java (for Android) and Objective-C (for iOS).
+以下代码片段演示了如何在 Dart 中使用 MethodChannel 调用平台方法，以及如何在 Java（针对 Android）和 Objective-C（针对 iOS）中实现这些方法。
 
 {@tool snippet}
 
-The code might be packaged up as a musical plugin, see <https://flutter.dev/to/develop-packages>:
+这段代码可能会被打包成一个音乐插件，参见 <https://flutter.dev/to/develop-packages>：
 
 ```dart
 abstract final class Music {
   static const MethodChannel _channel = MethodChannel('music');
 
   static Future<bool> isLicensed() async {
-    // invokeMethod returns a Future<T?>, so we handle the case where
-    // the return value is null by treating null as false.
+    // invokeMethod 返回一个 Future<T?>，因此我们通过将返回值为 null 的
+    // 情况视为 false 来处理该情况。
     return _channel.invokeMethod<bool>('isLicensed').then<bool>((bool? value) => value ?? false);
   }
 
   static Future<List<Song>> songs() async {
-    // invokeMethod here returns a Future<dynamic> that completes to a
-    // List<dynamic> with Map<dynamic, dynamic> entries. Post-processing
-    // code thus cannot assume e.g. List<Map<String, String>> even though
-    // the actual values involved would support such a typed container.
-    // The correct type cannot be inferred with any value of `T`.
+    // 这里的 invokeMethod 返回一个 Future<dynamic>，其结果是一个
+    // List<dynamic>，其中元素为 Map<dynamic, dynamic>。因此，即使
+    // 涉及的实际值能够支持诸如 List<Map<String, String>> 这样的带类型
+    // 容器，后续处理代码也不能假定其类型如此。
+    // 无论 `T` 取何值，都无法推断出正确的类型。
     final List<dynamic>? songs = await _channel.invokeMethod<List<dynamic>>('getSongs');
     return songs?.cast<Map<String, Object?>>().map<Song>(Song.fromJson).toList() ?? <Song>[];
   }
 
   static Future<void> play(Song song, double volume) async {
-    // Errors occurring on the platform side cause invokeMethod to throw
-    // PlatformExceptions.
+    // 平台端发生的错误会导致 invokeMethod 抛出 PlatformException。
     try {
       return await _channel.invokeMethod('play', <String, dynamic>{
         'song': song.id,
@@ -157,7 +156,7 @@ class Song {
 
 {@tool snippet}
 
-Java (for Android):
+Java（针对 Android）：
 
 ```java
 // Assumes existence of an Android MusicApi.
@@ -197,7 +196,7 @@ public class MusicPlugin implements MethodCallHandler {
 
 {@tool snippet}
 
-Objective-C (for iOS):
+Objective-C（针对 iOS）：
 
 ```objectivec
 @interface MusicPlugin : NSObject<FlutterPlugin>
@@ -236,13 +235,13 @@ Objective-C (for iOS):
 ```
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [invokeListMethod], for automatically returning typed lists.
-- [invokeMapMethod], for automatically returning typed maps.
-- [StandardMessageCodec] which defines the payload values supported by [StandardMethodCodec].
-- [JSONMessageCodec] which defines the payload values supported by [JSONMethodCodec].
-- <https://api.flutter.dev/javadoc/io/flutter/plugin/common/MethodCall.html> for how to access method call arguments on Android.
+- [invokeListMethod]，用于自动返回带类型的列表。
+- [invokeMapMethod]，用于自动返回带类型的映射。
+- [StandardMessageCodec]，它定义了 [StandardMethodCodec] 所支持的负载（payload）值。
+- [JSONMessageCodec]，它定义了 [JSONMethodCodec] 所支持的负载值。
+- <https://api.flutter.dev/javadoc/io/flutter/plugin/common/MethodCall.html>，了解如何在 Android 上访问方法调用的参数。
 
 ### setMethodCallHandler
 
@@ -252,9 +251,9 @@ void setMethodCallHandler(
 )
 ```
 
-Sets a callback for receiving method calls on this channel.
+为在此通道上接收方法调用设置一个回调。
 
-The given callback will replace the currently registered callback for this channel, if any. To remove the handler, pass null as the `handler` argument.
+给定的回调将替换此通道当前已注册的回调（如果有的话）。若要移除处理器，请将 `handler` 参数传入 null。
 
-If the future returned by the handler completes with a result, that value is sent back to the platform plugin caller wrapped in a success envelope as defined by the [codec] of this channel. If the future completes with a [PlatformException], the fields of that exception will be used to populate an error envelope which is sent back instead. If the future completes with a [MissingPluginException], an empty reply is sent similarly to what happens if no method call handler has been set. Any other exception results in an error envelope being sent.
+如果处理器返回的 future 以某个结果完成，该值会按此通道的 [codec] 所定义的格式，包装在一个成功信封（success envelope）中发送回平台插件调用方。如果该 future 以一个 [PlatformException] 完成，则会使用该异常的字段来填充一个错误信封并将其发送回去。如果该 future 以一个 [MissingPluginException] 完成，则会发送一个空回复，效果与未设置方法调用处理器时相同。任何其他异常都会导致发送一个错误信封。
 

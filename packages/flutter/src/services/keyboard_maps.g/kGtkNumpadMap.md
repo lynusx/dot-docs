@@ -3,5 +3,5 @@ title: kGtkNumpadMap
 slug: kGtkNumpadMap-variable
 ---
 
-A map of GTK key codes which have printable representations, but appear on the number pad. Used to provide different key objects for keys like KEY_EQUALS and NUMPAD_EQUALS.
+一个 GTK 键码的映射表，这些键码具有可打印的表示形式，但出现在数字小键盘上。用于为 KEY_EQUALS 和 NUMPAD_EQUALS 这类键提供不同的键对象。
 

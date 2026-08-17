@@ -3,27 +3,27 @@ title: DeviceOrientation
 slug: DeviceOrientation-enum
 ---
 
-Specifies a particular device orientation.
+指定某个特定的设备方向。
 
-To determine which values correspond to which orientations, first position the device in its default orientation (this is the orientation that the system first uses for its boot logo, or the orientation in which the hardware logos or markings are upright, or the orientation in which the cameras are at the top). If this is a portrait orientation, then this is [portraitUp]. Otherwise, it's [landscapeLeft]. As you rotate the device by 90 degrees in a counter-clockwise direction around the axis that pierces the screen, you step through each value in this enum in the order given.
+要确定各个取值分别对应哪种方向，首先将设备摆放为其默认方向（即系统显示开机图标时最初使用的方向，或硬件 logo 或标记朝上的方向，或摄像头朝上的方向）。如果这是竖屏方向，那么它就是 [portraitUp]；否则就是 [landscapeLeft]。围绕贯穿屏幕的轴，将设备逆时针旋转 90 度时，你就会依次经过此枚举中按给定顺序排列的每一个取值。
 
-For a device with a landscape default orientation, the orientation obtained by rotating the device 90 degrees clockwise from its default orientation is [portraitUp].
+对于默认方向为横屏的设备，将设备从默认方向顺时针旋转 90 度得到的方向是 [portraitUp]。
 
-Used by [SystemChrome.setPreferredOrientations].
+由 [SystemChrome.setPreferredOrientations] 使用。
 
 ## 枚举值
 
 ### portraitUp
-If the device shows its boot logo in portrait, then the boot logo is shown in [portraitUp]. Otherwise, the device shows its boot logo in landscape and this orientation is obtained by rotating the device 90 degrees clockwise from its boot orientation.
+如果设备以竖屏方式显示开机图标，那么开机图标显示的方向就是 [portraitUp]。否则，设备以横屏方式显示开机图标，此方向是将设备从开机方向顺时针旋转 90 度得到的。
 
 ### landscapeLeft
-The orientation that is 90 degrees counterclockwise from [portraitUp].
+从 [portraitUp] 逆时针旋转 90 度得到的方向。
 
-If the device shows its boot logo in landscape, then the boot logo is shown in [landscapeLeft].
+如果设备以横屏方式显示开机图标，那么开机图标显示的方向就是 [landscapeLeft]。
 
 ### portraitDown
-The orientation that is 180 degrees from [portraitUp].
+与 [portraitUp] 相差 180 度的方向。
 
 ### landscapeRight
-The orientation that is 90 degrees clockwise from [portraitUp].
+从 [portraitUp] 顺时针旋转 90 度得到的方向。
 

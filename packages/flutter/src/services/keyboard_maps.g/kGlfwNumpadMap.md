@@ -3,5 +3,5 @@ title: kGlfwNumpadMap
 slug: kGlfwNumpadMap-variable
 ---
 
-A map of GLFW key codes which have printable representations, but appear on the number pad. Used to provide different key objects for keys like KEY_EQUALS and NUMPAD_EQUALS.
-
+一个 GLFW 按键代码的映射表，这些代码具有可打印表示形式，但出现在数字键盘上。用于为 KEY_EQUALS 和 NUMPAD_EQUALS 这类按键提供不同的按键对象。
+</content>

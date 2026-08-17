@@ -11,9 +11,9 @@ slug: RawKeyEventHandler-typedef
 typedef RawKeyEventHandler = bool Function(RawKeyEvent event)
 ```
 
-A callback type used by [RawKeyboard.keyEventHandler] to send key events to a handler that can determine if the key has been handled or not.
+[RawKeyboard.keyEventHandler] 使用的回调类型，用于把按键事件发送给一个处理器，由该处理器判定按键是否已被处理。
 
-This typedef has been deprecated and will be removed. Use [KeyEventCallback] instead.
+此类型定义已废弃，即将被移除。请改用 [KeyEventCallback]。
 
-The handler should return true if the key has been handled, and false if the key was not handled. It must not return null.
+如果按键已被处理，该处理器应返回 true；如果未被处理，则返回 false。不得返回 null。
 

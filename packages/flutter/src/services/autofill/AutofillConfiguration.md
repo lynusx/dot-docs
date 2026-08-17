@@ -3,9 +3,9 @@ title: AutofillConfiguration
 slug: AutofillConfiguration-class
 ---
 
-A collection of autofill related information that represents an [AutofillClient].
+代表一个 [AutofillClient] 的自动填充相关信息集合。
 
-Typically used in [TextInputConfiguration.autofillConfiguration].
+通常用于 [TextInputConfiguration.autofillConfiguration]。
 
 ## 构造函数
 
@@ -20,61 +20,61 @@ const AutofillConfiguration({
 })
 ```
 
-Creates autofill related configuration information that can be sent to the platform.
+创建可发送给平台的自动填充相关配置信息。
 
 ## 静态属性
 
 ### disabled
-An [AutofillConfiguration] that indicates the [AutofillClient] does not wish to be autofilled.
+一个 [AutofillConfiguration]，表示该 [AutofillClient] 不希望被自动填充。
 
 ## 实例属性
 
 ### autofillHints
-A list of strings that helps the autofill service identify the type of the [AutofillClient].
+一组字符串，帮助自动填充服务识别该 [AutofillClient] 的类型。
 
 {@template flutter.services.AutofillConfiguration.autofillHints}
-For the best results, hint strings need to be understood by the platform's autofill service. The common values of hint strings can be found in [AutofillHints], as well as their availability on different platforms.
+为获得最佳效果，提示字符串需要能被平台的自动填充服务理解。常用的提示字符串值可以在 [AutofillHints] 中找到，其中也说明了它们在不同平台上的可用性。
 
-If an autofillable input field needs to use a custom hint that translates to different strings on different platforms, the easiest way to achieve that is to return different hint strings based on the value of [defaultTargetPlatform].
+如果一个可自动填充的输入字段需要使用自定义提示，且该提示在不同平台上要转换为不同的字符串，最简单的做法是根据 [defaultTargetPlatform] 的值返回不同的提示字符串。
 
-Each hint in the list, if not ignored, will be translated to the platform's autofill hint type understood by its autofill services:
+列表中的每个提示（如果没有被忽略）都会被转换为其自动填充服务所理解的平台自动填充提示类型：
 
-- On iOS, only the first hint in the list is accounted for. The hint will be translated to a [UITextContentType](https://developer.apple.com/documentation/uikit/uitextcontenttype).
+- 在 iOS 上，只有列表中的第一个提示会被采用。该提示会被转换为 [UITextContentType](https://developer.apple.com/documentation/uikit/uitextcontenttype)。
 
-- On Android, all hints in the list are translated to Android hint strings.
+- 在 Android 上，列表中的所有提示都会被转换为 Android 提示字符串。
 
-- On web, only the first hint is accounted for and will be translated to an "autocomplete" string.
+- 在 Web 上，只有第一个提示会被采用，并会被转换为“autocomplete”字符串。
 
-Providing an autofill hint that is predefined on the platform does not automatically grant the input field eligibility for autofill. Ultimately, it comes down to the autofill service currently in charge to determine whether an input field is suitable for autofill and what the autofill candidates are.
+提供一个在平台上预定义的自动填充提示，并不会自动使该输入字段获得自动填充资格。最终，是否适合自动填充以及自动填充的候选项是什么，取决于当前负责的自动填充服务。
 
-See also:
+另请参阅：
 
-- [AutofillHints], a list of autofill hint strings that is predefined on at least one platform.
+- [AutofillHints]，一份在至少一个平台上预定义的自动填充提示字符串列表。
 
-- [UITextContentType](https://developer.apple.com/documentation/uikit/uitextcontenttype), the iOS equivalent.
+- [UITextContentType](https://developer.apple.com/documentation/uikit/uitextcontenttype)，其 iOS 对应项。
 
-- Android [autofillHints](https://developer.android.com/reference/android/view/View#setAutofillHints(java.lang.String...)), the Android equivalent.
+- Android 的 [autofillHints](https://developer.android.com/reference/android/view/View#setAutofillHints(java.lang.String...))，其 Android 对应项。
 
-- The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute, the web equivalent.
+- [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) 属性，其 Web 对应项。
 {@endtemplate}
 
 ### currentEditingValue
-The current [TextEditingValue] of the [AutofillClient].
+该 [AutofillClient] 当前的 [TextEditingValue]。
 
 ### enabled
-Whether autofill should be enabled for the [AutofillClient].
+该 [AutofillClient] 是否应启用自动填充。
 
-To retrieve a disabled [AutofillConfiguration], use [disabled].
+若要获取一个已禁用的 [AutofillConfiguration]，请使用 [disabled]。
 
 ### hintText
-The optional hint text placed on the view that typically suggests what sort of input the field accepts, for example "enter your password here".
+放置在视图上的可选提示文本，通常用于提示该字段接受哪种类型的输入，例如“在此输入你的密码”。
 
-If the developer does not specify any [autofillHints], the [hintText] can be a useful indication to the platform autofill service.
+如果开发者没有指定任何 [autofillHints]，[hintText] 可以为平台自动填充服务提供有用的指示。
 
 ### uniqueIdentifier
-A string that uniquely identifies the current [AutofillClient].
+唯一标识当前 [AutofillClient] 的字符串。
 
-The identifier needs to be unique within the [AutofillScope] for the [AutofillClient] to receive the correct autofill value.
+该标识符需要在 [AutofillScope] 内保持唯一，[AutofillClient] 才能收到正确的自动填充值。
 
 ## 实例方法
 
@@ -84,5 +84,4 @@ The identifier needs to be unique within the [AutofillScope] for the [AutofillCl
 Map<String, dynamic>? toJson()
 ```
 
-Returns a representation of this object as a JSON object.
-
+以 JSON 对象的形式返回此对象的表示。

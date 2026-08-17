@@ -3,7 +3,7 @@ title: ProcessTextAction
 slug: ProcessTextAction-class
 ---
 
-A data structure describing text processing actions.
+描述文本处理操作的数据结构。
 
 ## 构造函数
 
@@ -13,13 +13,13 @@ A data structure describing text processing actions.
 const ProcessTextAction(String id, String label)
 ```
 
-Creates text processing actions based on those returned by the engine.
+根据引擎返回的数据创建文本处理操作。
 
 ## 实例属性
 
 ### id
-The action unique id.
+该操作的唯一标识符。
 
 ### label
-The action localized label.
+该操作的本地化标签。
 

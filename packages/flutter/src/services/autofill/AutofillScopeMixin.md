@@ -3,7 +3,6 @@ title: AutofillScopeMixin
 slug: AutofillScopeMixin-mixin
 ---
 
-A partial implementation of [AutofillScope].
+[AutofillScope] 的部分实现。
 
-The mixin provides a default implementation for [AutofillScope.attach].
-
+此混入为 [AutofillScope.attach] 提供了默认实现。

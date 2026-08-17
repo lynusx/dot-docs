@@ -3,36 +3,36 @@ title: TextInput
 slug: TextInput-class
 ---
 
-An low-level interface to the system's text input control.
+面向系统文本输入控件的一个底层接口。
 
-To start interacting with the system's text input control, call [attach] to establish a [TextInputConnection] between the system's text input control and a [TextInputClient]. The majority of commands available for interacting with the text input control reside in the returned [TextInputConnection]. The communication between the system text input and the [TextInputClient] is asynchronous.
+要开始与系统的文本输入控件交互，需调用 [attach]，以在系统文本输入控件与 [TextInputClient] 之间建立一个 [TextInputConnection]。用于与文本输入控件交互的大多数命令都位于返回的 [TextInputConnection] 中。系统文本输入与 [TextInputClient] 之间的通信是异步的。
 
-The platform text input plugin (which represents the system's text input) and the [TextInputClient] usually maintain their own text editing states ([TextEditingValue]) separately. They must be kept in sync as long as the [TextInputClient] is connected. The following methods can be used to send [TextEditingValue] to update the other party, when either party's text editing states change:
+平台文本输入插件（代表系统的文本输入）与 [TextInputClient] 通常各自独立维护自己的文本编辑状态（[TextEditingValue]）。只要 [TextInputClient] 保持连接，就必须让两者保持同步。当任意一方的文本编辑状态发生变化时，可以使用以下方法发送 [TextEditingValue] 来更新另一方：
 
-- The [TextInput.attach] method allows a [TextInputClient] to establish a connection to the text input. An optional field in its `configuration` parameter can be used to specify an initial value for the platform text input plugin's [TextEditingValue].
+- [TextInput.attach] 方法允许 [TextInputClient] 建立与文本输入的连接。其 `configuration` 参数中的一个可选字段可用于指定平台文本输入插件 [TextEditingValue] 的初始值。
 
-- The [TextInputClient] sends its [TextEditingValue] to the platform text input plugin using [TextInputConnection.setEditingState].
+- [TextInputClient] 使用 [TextInputConnection.setEditingState] 将自己的 [TextEditingValue] 发送给平台文本输入插件。
 
-- The platform text input plugin sends its [TextEditingValue] to the connected [TextInputClient] via a "TextInput.setEditingState" message.
+- 平台文本输入插件通过 "TextInput.setEditingState" 消息，将自己的 [TextEditingValue] 发送给已连接的 [TextInputClient]。
 
-- When autofill happens on a disconnected [TextInputClient], the platform text input plugin sends the [TextEditingValue] to the connected [TextInputClient]'s [AutofillScope], and the [AutofillScope] will further relay the value to the correct [TextInputClient].
+- 当自动填充发生在一个已断开连接的 [TextInputClient] 上时，平台文本输入插件会将 [TextEditingValue] 发送给已连接的 [TextInputClient] 所属的 [AutofillScope]，再由 [AutofillScope] 将该值转发给正确的 [TextInputClient]。
 
-When synchronizing the [TextEditingValue]s, the communication may get stuck in an infinite when both parties are trying to send their own update. To mitigate the problem, only [TextInputClient]s are allowed to alter the received [TextEditingValue]s while platform text input plugins are to accept the received [TextEditingValue]s unmodified. More specifically:
+在同步 [TextEditingValue] 时，如果双方都试图发送各自的更新，通信可能会陷入死循环。为缓解这一问题，规定只有 [TextInputClient] 可以修改收到的 [TextEditingValue]，而平台文本输入插件必须原样接受收到的 [TextEditingValue]。具体来说：
 
-- When a [TextInputClient] receives a new [TextEditingValue] from the platform text input plugin, it's allowed to modify the value (for example, apply [TextInputFormatter]s). If it decides to do so, it must send the updated [TextEditingValue] back to the platform text input plugin to keep the [TextEditingValue]s in sync.
+- 当 [TextInputClient] 从平台文本输入插件收到新的 [TextEditingValue] 时，可以修改该值（例如应用 [TextInputFormatter]）。如果决定这样做，就必须将更新后的 [TextEditingValue] 发回平台文本输入插件，以保持 [TextEditingValue] 的同步。
 
-- When the platform text input plugin receives a new value from the connected [TextInputClient], it must accept the new value as-is, to avoid sending back an updated value.
+- 当平台文本输入插件从已连接的 [TextInputClient] 收到新值时，必须原样接受该新值，以避免再发回一个更新后的值。
 
-See also:
+另请参阅：
 
-- [TextField], a widget in which the user may enter text.
-- [EditableText], a [TextInputClient] that connects to [TextInput] when it wants to take user input from the keyboard.
+- [TextField]，一个允许用户输入文本的组件。
+- [EditableText]，一个 [TextInputClient]，在需要从键盘获取用户输入时会连接到 [TextInput]。
 
 ## 静态属性
 
 ### scribbleClients
-no setter
-Used for testing within the Flutter SDK to get the currently registered [ScribbleClient] list.
+无设置器（setter）
+用于在 Flutter SDK 内部测试，以获取当前已注册的 [ScribbleClient] 列表。
 
 ## 静态方法
 
@@ -45,11 +45,11 @@ TextInputConnection attach(
 )
 ```
 
-Begin interacting with the text input control.
+开始与文本输入控件交互。
 
-Calling this function helps multiple clients coordinate about which one is currently interacting with the text input control. The returned [TextInputConnection] provides an interface for actually interacting with the text input control.
+调用此函数有助于多个客户端协调，判断当前是哪一个正在与文本输入控件交互。返回的 [TextInputConnection] 提供了实际与文本输入控件交互的接口。
 
-A client that no longer wishes to interact with the text input control should call [TextInputConnection.close] on the returned [TextInputConnection].
+不再希望与文本输入控件交互的客户端，应对返回的 [TextInputConnection] 调用 [TextInputConnection.close]。
 
 ### ensureInitialized
 
@@ -57,7 +57,7 @@ A client that no longer wishes to interact with the text input control should ca
 void ensureInitialized()
 ```
 
-Ensure that a [TextInput] instance has been set up so that the platform can handle messages on the text input method channel.
+确保已设置好 [TextInput] 实例，使平台可以在文本输入方法通道上处理消息。
 
 ### finishAutofillContext
 
@@ -65,26 +65,26 @@ Ensure that a [TextInput] instance has been set up so that the platform can hand
 void finishAutofillContext({bool shouldSave = true})
 ```
 
-Finishes the current autofill context, and potentially saves the user input for future use if `shouldSave` is true.
+结束当前的自动填充上下文；如果 `shouldSave` 为 true，还会保存用户输入以供将来使用。
 
-Typically, this method should be called when the user has finalized their input. For example, in a [Form], it's typically done immediately before or after its content is submitted.
+通常应在用户完成输入后调用此方法。例如，在 [Form] 中，一般会在其内容提交前后立即调用。
 
-The topmost [AutofillGroup]s also call [finishAutofillContext] automatically when they are disposed. The default behavior can be overridden in [AutofillGroup.onDisposeAction].
+最顶层的 [AutofillGroup] 在被释放（dispose）时，也会自动调用 [finishAutofillContext]。可以在 [AutofillGroup.onDisposeAction] 中覆盖默认行为。
 
 {@template flutter.services.TextInput.finishAutofillContext}
-An autofill context is a collection of input fields that live in the platform's text input plugin. The platform is encouraged to save the user input stored in the current autofill context before the context is destroyed, when [TextInput.finishAutofillContext] is called with `shouldSave` set to true.
+自动填充上下文是存在于平台文本输入插件中的一组输入字段的集合。当以 `shouldSave` 设为 true 的方式调用 [TextInput.finishAutofillContext] 时，鼓励平台在该上下文被销毁之前，保存当前自动填充上下文中存储的用户输入。
 
-Currently, there can only be at most one autofill context at any given time. When any input field in an [AutofillGroup] requests for autofill (which is done automatically when an autofillable [EditableText] gains focus), the current autofill context will merge the content of that [AutofillGroup] into itself. When there isn't an existing autofill context, one will be created to hold the newly added input fields from the group.
+目前，任何时刻至多只能存在一个自动填充上下文。当 [AutofillGroup] 中的任意输入字段请求自动填充时（当支持自动填充的 [EditableText] 获得焦点时会自动发生），当前的自动填充上下文会将该 [AutofillGroup] 的内容合并进自身。如果不存在现有的自动填充上下文，则会创建一个新的上下文，用于容纳该组中新增的输入字段。
 
-Once added to an autofill context, an input field will stay in the context until the context is destroyed. To prevent leaks, call [TextInput.finishAutofillContext] to signal the text input plugin that the user has finalized their input in the current autofill context. The platform text input plugin either encourages or discourages the platform from saving the user input based on the value of the `shouldSave` parameter. The platform usually shows a "Save for autofill?" prompt for user confirmation.
+输入字段一旦被加入某个自动填充上下文，就会一直留在该上下文中，直到该上下文被销毁。为防止泄漏，应调用 [TextInput.finishAutofillContext]，以向文本输入插件发出信号，表明用户已完成当前自动填充上下文中的输入。平台文本输入插件会根据 `shouldSave` 参数的值，鼓励或不鼓励平台保存用户输入。平台通常会显示一个“是否保存以供自动填充？”的提示，供用户确认。
 {@endtemplate}
 
-On many platforms, calling [finishAutofillContext] shows the save user input dialog and disrupts the user's flow. Ideally the dialog should only be shown no more than once for every screen. Consider removing premature [finishAutofillContext] calls to prevent showing the save user input UI too frequently. However, calling [finishAutofillContext] when there's no existing autofill context usually does not bring up the save user input UI.
+在许多平台上，调用 [finishAutofillContext] 会显示保存用户输入的对话框，并打断用户的操作流程。理想情况下，每个屏幕最多只应显示一次该对话框。可以考虑移除过早调用的 [finishAutofillContext]，以避免过于频繁地显示保存用户输入的界面。不过，在不存在现有自动填充上下文的情况下调用 [finishAutofillContext]，通常不会弹出保存用户输入的界面。
 
-See also:
+另请参阅：
 
-- [EditableText.autofillHints] for autofill save troubleshooting tips.
-- [AutofillGroup.onDisposeAction], a configurable action that runs when a topmost [AutofillGroup] is getting disposed.
+- [EditableText.autofillHints]，其中有关于自动填充保存问题排查的提示。
+- [AutofillGroup.onDisposeAction]，一个可配置的操作，会在最顶层的 [AutofillGroup] 被释放时运行。
 
 ### registerScribbleElement
 
@@ -95,9 +95,9 @@ void registerScribbleElement(
 )
 ```
 
-Registers a [ScribbleClient] with [elementIdentifier] that can be focused by the engine.
+使用 [elementIdentifier] 注册一个可被引擎聚焦的 [ScribbleClient]。
 
-For example, the registered [ScribbleClient] list is used to respond to UIIndirectScribbleInteraction on an iPad.
+例如，已注册的 [ScribbleClient] 列表用于响应 iPad 上的 UIIndirectScribbleInteraction。
 
 ### restorePlatformInputControl
 
@@ -105,11 +105,11 @@ For example, the registered [ScribbleClient] list is used to respond to UIIndire
 void restorePlatformInputControl()
 ```
 
-Restores the default platform text input control.
+恢复默认的平台文本输入控件。
 
-See also:
+另请参阅：
 
-- [TextInput.setInputControl], a method to set a custom input control, or to remove the visual input control.
+- [TextInput.setInputControl]，用于设置自定义输入控件，或移除可视化输入控件的方法。
 
 ### setChannel
 
@@ -117,9 +117,9 @@ See also:
 void setChannel(MethodChannel newChannel)
 ```
 
-Set the [MethodChannel] used to communicate with the system's text input control.
+设置用于与系统文本输入控件通信的 [MethodChannel]。
 
-This is only meant for testing within the Flutter SDK. Changing this will break the ability to input text. This has no effect if asserts are disabled.
+此方法仅用于 Flutter SDK 内部测试。更改此设置会破坏文本输入功能。如果断言被禁用，此方法无效。
 
 ### setInputControl
 
@@ -127,16 +127,16 @@ This is only meant for testing within the Flutter SDK. Changing this will break 
 void setInputControl(TextInputControl? newControl)
 ```
 
-Sets the current text input control.
+设置当前的文本输入控件。
 
-The current text input control receives text input state changes and visual text input control requests, such as showing and hiding the input control, from the framework.
+当前的文本输入控件会接收来自框架的文本输入状态变化，以及可视化文本输入控件请求（例如显示和隐藏输入控件）。
 
-Setting the current text input control as `null` removes the visual text input control.
+将当前文本输入控件设为 `null` 会移除可视化文本输入控件。
 
-See also:
+另请参阅：
 
-- [TextInputControl], an interface for implementing text input controls.
-- [TextInput.restorePlatformInputControl], a method to restore the default platform text input control.
+- [TextInputControl]，用于实现文本输入控件的接口。
+- [TextInput.restorePlatformInputControl]，用于恢复默认平台文本输入控件的方法。
 
 ### unregisterScribbleElement
 
@@ -144,7 +144,7 @@ See also:
 void unregisterScribbleElement(String elementIdentifier)
 ```
 
-Unregisters a [ScribbleClient] with [elementIdentifier].
+注销使用 [elementIdentifier] 的 [ScribbleClient]。
 
 ### updateEditingValue
 
@@ -152,13 +152,13 @@ Unregisters a [ScribbleClient] with [elementIdentifier].
 void updateEditingValue(TextEditingValue value)
 ```
 
-Updates the editing value of the attached input client.
+更新已连接的输入客户端的编辑值。
 
-This method should be called by the text input control implementation to send editing value updates to the attached input client.
+文本输入控件的实现应调用此方法，向已连接的输入客户端发送编辑值更新。
 
 ## 实例属性
 
 ### scribbleInProgress
-no setter
-Returns true if a scribble interaction is currently happening.
+无设置器（setter）
+如果当前正在进行手写（scribble）交互，则返回 true。
 

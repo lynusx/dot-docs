@@ -3,5 +3,5 @@ title: kGtkToLogicalKey
 slug: kGtkToLogicalKey-variable
 ---
 
-Maps GTK-specific key codes to the matching [LogicalKeyboardKey].
+将 GTK 特定的键码映射到对应的 [LogicalKeyboardKey]。
 

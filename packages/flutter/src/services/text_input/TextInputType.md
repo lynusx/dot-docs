@@ -3,11 +3,11 @@ title: TextInputType
 slug: TextInputType-class
 ---
 
-The type of information for which to optimize the text input control.
+文本输入控件要针对哪种类型的信息进行优化。
 
-On Android, behavior may vary across device and keyboard provider.
+在 Android 上，行为可能因设备和键盘提供方而异。
 
-This class stays as close to `Enum` interface as possible, and allows for additional flags for some input types. For example, numeric input can specify whether it supports decimal numbers and/or signed numbers.
+此类尽可能贴近 `Enum` 接口，并为某些输入类型提供额外的标志。例如，数字输入可以指定是否支持小数和/或带符号数字。
 
 ## 构造函数
 
@@ -20,106 +20,106 @@ const TextInputType.numberWithOptions({
 })
 ```
 
-Optimize for numerical information.
+针对数字信息进行优化。
 
-Requests a numeric keyboard with additional settings. The [signed] and [decimal] parameters are optional.
+请求带有附加设置的数字键盘。[signed] 和 [decimal] 参数是可选的。
 
 ## 静态属性
 
 ### datetime
-Optimize for date and time information.
+针对日期和时间信息进行优化。
 
-On iOS, requests the default keyboard.
+在 iOS 上，请求默认键盘。
 
-On Android, requests a keyboard with ready access to the number keys, ":", and "-".
+在 Android 上，请求可直接访问数字键、“:” 和 “-” 的键盘。
 
 ### emailAddress
-Optimize for email addresses.
+针对邮箱地址进行优化。
 
-Requests a keyboard with ready access to the "@" and "." keys.
+请求可直接访问 “@” 和 “.” 键的键盘。
 
 ### multiline
-Optimize for multiline textual information.
+针对多行文本信息进行优化。
 
-Requests the default platform keyboard, but accepts newlines when the enter key is pressed. This is the input type used for all multiline text fields.
+请求默认的平台键盘，但在按下回车键时接受换行符。这是所有多行文本框使用的输入类型。
 
 ### name
-Optimized for a person's name.
+针对人名进行优化。
 
-On iOS, requests the [UIKeyboardType.namePhonePad](https://developer.apple.com/documentation/uikit/uikeyboardtype/namephonepad) keyboard, a keyboard optimized for entering a person’s name or phone number. Does not support auto-capitalization.
+在 iOS 上，请求 [UIKeyboardType.namePhonePad](https://developer.apple.com/documentation/uikit/uikeyboardtype/namephonepad) 键盘，这是一种针对输入人名或电话号码优化的键盘，不支持自动大写。
 
-On Android, requests a keyboard optimized for [TYPE_TEXT_VARIATION_PERSON_NAME](https://developer.android.com/reference/android/text/InputType#TYPE_TEXT_VARIATION_PERSON_NAME).
+在 Android 上，请求针对 [TYPE_TEXT_VARIATION_PERSON_NAME](https://developer.android.com/reference/android/text/InputType#TYPE_TEXT_VARIATION_PERSON_NAME) 优化的键盘。
 
 ### none
-Prevent the OS from showing the on-screen virtual keyboard.
+阻止操作系统显示屏幕上的虚拟键盘。
 
 ### number
-Optimize for unsigned numerical information without a decimal point.
+针对无符号、不含小数点的数字信息进行优化。
 
-Requests a default keyboard with ready access to the number keys. Additional options, such as decimal point and/or positive/negative signs, can be requested using [TextInputType.numberWithOptions].
+请求可直接访问数字键的默认键盘。可以使用 [TextInputType.numberWithOptions] 请求诸如小数点和/或正负号之类的附加选项。
 
 ### phone
-Optimize for telephone numbers.
+针对电话号码进行优化。
 
-Requests a keyboard with ready access to the number keys, "*", and "#".
+请求可直接访问数字键、“*” 和 “#” 的键盘。
 
 ### streetAddress
-Optimized for postal mailing addresses.
+针对邮政地址进行优化。
 
-On iOS, requests the default keyboard.
+在 iOS 上，请求默认键盘。
 
-On Android, requests a keyboard optimized for [TYPE_TEXT_VARIATION_POSTAL_ADDRESS](https://developer.android.com/reference/android/text/InputType#TYPE_TEXT_VARIATION_POSTAL_ADDRESS).
+在 Android 上，请求针对 [TYPE_TEXT_VARIATION_POSTAL_ADDRESS](https://developer.android.com/reference/android/text/InputType#TYPE_TEXT_VARIATION_POSTAL_ADDRESS) 优化的键盘。
 
 ### text
-Optimize for textual information.
+针对文本信息进行优化。
 
-Requests the default platform keyboard.
+请求默认的平台键盘。
 
 ### twitter
-Optimized for social media.
+针对社交媒体进行优化。
 
-Requests a keyboard that includes keys useful for handles and tags.
+请求包含对用户名和标签有用的按键的键盘。
 
-On iOS, requests a default keyboard with ready access to the "@" and "#" keys.
+在 iOS 上，请求可直接访问 “@” 和 “#” 键的默认键盘。
 
-On Android this is remapped to the [emailAddress] keyboard type as it always shows the "@" key.
+在 Android 上，此类型会被重新映射为 [emailAddress] 键盘类型，因为该键盘始终显示 “@” 键。
 
 ### url
-Optimize for URLs.
+针对 URL 进行优化。
 
-Requests a keyboard with ready access to the "/" and "." keys.
+请求可直接访问 “/” 和 “.” 键的键盘。
 
 ### values
-All possible enum values.
+所有可能的枚举值。
 
 ### visiblePassword
-Optimize for passwords that are visible to the user.
+针对对用户可见的密码进行优化。
 
-Requests a keyboard with ready access to both letters and numbers.
+请求可直接访问字母和数字的键盘。
 
 ### webSearch
-Optimized for web searches.
+针对网页搜索进行优化。
 
-Requests a keyboard that includes keys useful for web searches as well as URLs.
+请求包含对网页搜索及 URL 都有用的按键的键盘。
 
-On iOS, requests a default keyboard with ready access to the "." key. In contrast to [url], a space bar is available.
+在 iOS 上，请求可直接访问 “.” 键的默认键盘。与 [url] 不同的是，此键盘会提供空格键。
 
-On Android this is remapped to the [url] keyboard type as it always shows a space bar.
+在 Android 上，此类型会被重新映射为 [url] 键盘类型，因为该键盘始终显示空格键。
 
 ## 实例属性
 
 ### decimal
-The number is decimal, allowing a decimal point to provide fractional.
+该数字是否为小数，是否允许通过小数点表示分数部分。
 
-This flag is only used for the [number] input type, otherwise `null`. Use `const TextInputType.numberWithOptions(decimal: true)` to set this.
+此标志仅用于 [number] 输入类型，其他情况下为 `null`。使用 `const TextInputType.numberWithOptions(decimal: true)` 来设置此项。
 
 ### index
-Enum value index, corresponds to one of the [values].
+枚举值的索引，对应 [values] 中的某一个值。
 
 ### signed
-The number is signed, allowing a positive or negative sign at the start.
+该数字是否带符号，是否允许在开头带有正号或负号。
 
-This flag is only used for the [number] input type, otherwise `null`. Use `const TextInputType.numberWithOptions(signed: true)` to set this.
+此标志仅用于 [number] 输入类型，其他情况下为 `null`。使用 `const TextInputType.numberWithOptions(signed: true)` 来设置此项。
 
 ## 实例方法
 
@@ -129,5 +129,5 @@ This flag is only used for the [number] input type, otherwise `null`. Use `const
 Map<String, dynamic> toJson()
 ```
 
-Returns a representation of this object as a JSON object.
+返回此对象表示为 JSON 对象的形式。
 

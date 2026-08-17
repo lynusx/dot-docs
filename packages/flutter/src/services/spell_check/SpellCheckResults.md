@@ -3,7 +3,7 @@ title: SpellCheckResults
 slug: SpellCheckResults-class
 ---
 
-A data structure grouping together the [SuggestionSpan]s and related text of results returned by a spell checker.
+一种数据结构，将拼写检查器返回结果中的 [SuggestionSpan] 与相关文本组合在一起。
 
 ## 构造函数
 
@@ -16,17 +16,17 @@ const SpellCheckResults(
 )
 ```
 
-Creates results based off those received by spell checking some text input.
+基于对某段文本输入进行拼写检查所收到的结果创建 results。
 
 ## 实例属性
 
 ### spellCheckedText
-The text that the [suggestionSpans] correspond to.
+[suggestionSpans] 所对应的文本。
 
 ### suggestionSpans
-The spell check results of the [spellCheckedText].
+[spellCheckedText] 的拼写检查结果。
 
-See also:
+另请参阅：
 
-- [SuggestionSpan], the ranges of misspelled text and corresponding replacement suggestions.
+- [SuggestionSpan]，拼写错误文本的范围及对应的替换建议。
 

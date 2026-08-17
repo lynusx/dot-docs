@@ -3,22 +3,22 @@ title: SystemSoundType
 slug: SystemSoundType-enum
 ---
 
-A sound provided by the system.
+由系统提供的一种音效。
 
-These sounds may be played with [SystemSound.play].
+这些音效可以通过 [SystemSound.play] 播放。
 
 ## 枚举值
 
 ### click
-A short indication that a button was pressed.
+表示某个按钮被按下的短促提示音。
 
 ### tick
-A short indication that a picker value was changed.
+表示某个选择器的值发生了变化的短促提示音。
 
-This is ignored on all platforms except iOS.
+除 iOS 外的所有平台都会忽略此音效。
 
 ### alert
-A short system alert sound indicating the need for user attention.
+表示需要用户注意的短促系统提示音。
 
-Desktop platforms are the only platforms that support a system alert sound, so on mobile platforms (Android, iOS), this will be ignored. The web platform does not support playing any sounds, so this will be ignored on the web as well.
+只有桌面平台支持系统提示音，因此在移动平台（Android、iOS）上此音效会被忽略。Web 平台不支持播放任何音效，因此在 Web 上此音效同样会被忽略。
 

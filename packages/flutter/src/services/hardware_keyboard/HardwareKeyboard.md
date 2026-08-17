@@ -3,125 +3,125 @@ title: HardwareKeyboard
 slug: HardwareKeyboard-class
 ---
 
-Manages key events from hardware keyboards.
+管理来自硬件键盘的按键事件。
 
-[HardwareKeyboard] manages all key events of the Flutter application from hardware keyboards (in contrast to on-screen keyboards). It receives key data from the native platform, dispatches key events to registered handlers, and records the keyboard state.
+[HardwareKeyboard] 管理 Flutter 应用中所有来自硬件键盘（相对于屏幕键盘而言）的按键事件。它从原生平台接收按键数据，把按键事件分发给已注册的处理程序，并记录键盘状态。
 
-To stay notified whenever keys are pressed, held, or released, add a handler with [addHandler]. To only be notified when a specific part of the app is focused, use a [Focus] widget's `onFocusChanged` attribute instead of [addHandler]. Handlers should be removed with [removeHandler] when notification is no longer necessary, or when the handler is being disposed.
+若要在按键被按下、按住或释放时持续收到通知，请用 [addHandler] 添加处理程序。如果只想在应用的特定部分获得焦点时收到通知，请改用 [Focus] 组件的 `onFocusChanged` 属性，而不是 [addHandler]。当不再需要通知，或处理程序正被销毁时，应使用 [removeHandler] 移除该处理程序。
 
-To query whether a key is being held, or a lock mode is enabled, use [physicalKeysPressed], [logicalKeysPressed], or [lockModesEnabled]. These states will have been updated with the event when used during a key event handler.
+若要查询某个按键是否正被按住，或某个锁定模式是否已启用，请使用 [physicalKeysPressed]、[logicalKeysPressed] 或 [lockModesEnabled]。在按键事件处理程序中使用这些状态时，它们已经包含了该事件带来的更新。
 
-The singleton [HardwareKeyboard] instance is held by the [ServicesBinding] as [ServicesBinding.keyboard], and can be conveniently accessed using the [HardwareKeyboard.instance] static accessor.
+单例的 [HardwareKeyboard] 实例由 [ServicesBinding] 持有，作为 [ServicesBinding.keyboard]，也可以方便地通过静态访问器 [HardwareKeyboard.instance] 来获取。
 
-## Event model
+## 事件模型
 
-Flutter uses a universal event model ([KeyEvent]) and key options ([LogicalKeyboardKey] and [PhysicalKeyboardKey]) regardless of the native platform, while preserving platform-specific features as much as possible.
+无论原生平台是什么，Flutter 都使用统一的事件模型（[KeyEvent]）和按键选项（[LogicalKeyboardKey] 和 [PhysicalKeyboardKey]），同时尽量保留平台特有的功能。
 
-[HardwareKeyboard] guarantees that the key model is "regularized": The key event stream consists of "key tap sequences", where a key tap sequence is defined as one [KeyDownEvent], zero or more [KeyRepeatEvent]s, and one [KeyUpEvent] in order, all with the same physical key and logical key.
+[HardwareKeyboard] 保证按键模型是"规整的"：按键事件流由一系列"按键操作序列"组成，一个按键操作序列被定义为按顺序发生的一个 [KeyDownEvent]、零个或多个 [KeyRepeatEvent]，以及一个 [KeyUpEvent]，它们都对应相同的物理按键和逻辑按键。
 
-Example:
+示例：
 
-- Tap and hold key A, US layout:
+- 按住 A 键不放，美式布局：
 - KeyDownEvent(physicalKey: keyA, logicalKey: keyA, character: "a")
 - KeyRepeatEvent(physicalKey: keyA, logicalKey: keyA, character: "a")
 - KeyUpEvent(physicalKey: keyA, logicalKey: keyA)
-- Press ShiftLeft, tap key A, then release ShiftLeft, US layout:
+- 按住 ShiftLeft，敲击 A 键，然后释放 ShiftLeft，美式布局：
 - KeyDownEvent(physicalKey: shiftLeft, logicalKey: shiftLeft)
 - KeyDownEvent(physicalKey: keyA, logicalKey: keyA, character: "A")
 - KeyRepeatEvent(physicalKey: keyA, logicalKey: keyA, character: "A")
 - KeyUpEvent(physicalKey: keyA, logicalKey: keyA)
 - KeyUpEvent(physicalKey: shiftLeft, logicalKey: shiftLeft)
-- Tap key Q, French layout:
+- 敲击 Q 键，法语布局：
 - KeyDownEvent(physicalKey: keyA, logicalKey: keyQ, character: "q")
 - KeyUpEvent(physicalKey: keyA, logicalKey: keyQ)
-- Tap CapsLock:
+- 敲击 CapsLock：
 - KeyDownEvent(physicalKey: capsLock, logicalKey: capsLock)
 - KeyUpEvent(physicalKey: capsLock, logicalKey: capsLock)
 
-When the Flutter application starts, all keys are released, and all lock modes are disabled. Upon key events, [HardwareKeyboard] will update its states, then dispatch callbacks: [KeyDownEvent]s and [KeyUpEvent]s set or reset the pressing state, while [KeyDownEvent]s also toggle lock modes.
+Flutter 应用启动时，所有按键都处于释放状态，所有锁定模式都被禁用。发生按键事件时，[HardwareKeyboard] 会先更新自身状态，然后分发回调：[KeyDownEvent] 和 [KeyUpEvent] 会设置或重置按下状态，而 [KeyDownEvent] 还会切换锁定模式。
 
-Flutter will try to synchronize with the ground truth of keyboard states using synthesized events ([KeyEvent.synthesized]), subject to the availability of the platform. The desynchronization can be caused by non-empty initial state or a change in the focused window or application. For example, if CapsLock is enabled when the application starts, then immediately before the first key event, a synthesized [KeyDownEvent] and [KeyUpEvent] of CapsLock will be dispatched.
+在平台条件允许的情况下，Flutter 会尝试通过合成事件（[KeyEvent.synthesized]）与键盘状态的真实情况保持同步。这种不同步可能由非空的初始状态，或焦点窗口/应用发生变化引起。例如，如果应用启动时 CapsLock 已启用，那么在第一个按键事件发生之前，会立即分发一个合成的 CapsLock [KeyDownEvent] 和 [KeyUpEvent]。
 
-The resulting event stream does not map one-to-one to the native key event stream. Some native events might be skipped, while some events might be synthesized and do not correspond to native events. Synthesized events will be indicated by [KeyEvent.synthesized].
+由此产生的事件流与原生按键事件流并非一一对应。某些原生事件可能被跳过，而某些事件可能是合成产生的，并不对应任何原生事件。合成事件会通过 [KeyEvent.synthesized] 标示出来。
 
-Example:
+示例：
 
-- Flutter starts with CapsLock on, the first press of keyA:
+- Flutter 在 CapsLock 开启的状态下启动，此时首次按下 keyA：
 - KeyDownEvent(physicalKey: capsLock, logicalKey: capsLock, synthesized: true)
 - KeyUpEvent(physicalKey: capsLock, logicalKey: capsLock, synthesized: true)
 - KeyDownEvent(physicalKey: keyA, logicalKey: keyA, character: "a")
-- While holding ShiftLeft, lose window focus, release shiftLeft, then focus back and press keyA:
+- 在按住 ShiftLeft 的过程中失去窗口焦点、释放 shiftLeft，然后重新获得焦点并按下 keyA：
 - KeyUpEvent(physicalKey: shiftLeft, logicalKey: shiftLeft, synthesized: true)
 - KeyDownEvent(physicalKey: keyA, logicalKey: keyA, character: "a")
 
-Flutter does not distinguish between multiple keyboards. Flutter will process all events as if they come from a single keyboard, and try to resolve any conflicts and provide a regularized key event stream, which can deviate from the ground truth.
+Flutter 不区分多个键盘。Flutter 会将所有事件当作来自单一键盘来处理，并尝试解决任何冲突，提供一个规整的按键事件流，这可能会与真实情况有所偏差。
 
-See also:
+另请参阅：
 
-- [KeyDownEvent], [KeyRepeatEvent], and [KeyUpEvent], the classes used to describe specific key events.
-- [instance], the singleton instance of this class.
+- [KeyDownEvent]、[KeyRepeatEvent] 和 [KeyUpEvent]，用于描述具体按键事件的类。
+- [instance]，此类的单例实例。
 
 ## 静态属性
 
 ### instance
 no setter
-Provides convenient access to the current [HardwareKeyboard] singleton from the [ServicesBinding] instance.
+提供从 [ServicesBinding] 实例便捷访问当前 [HardwareKeyboard] 单例的方式。
 
 ## 实例属性
 
 ### isAltPressed
 no setter
-Returns true if a logical ALT modifier key is pressed, regardless of which side of the keyboard it is on.
+如果某个逻辑 ALT 修饰键被按下，则返回 true，无论它位于键盘的哪一侧。
 
-The `AltGr` key that appears on some keyboards is considered to be the same as [LogicalKeyboardKey.altRight] on some platforms (notably Android). On platforms that can distinguish between `altRight` and `altGr`, a press of `AltGr` will not return true here, and will need to be tested for separately.
+某些键盘上出现的 `AltGr` 键，在部分平台（尤其是 Android）上被视为与 [LogicalKeyboardKey.altRight] 相同。在能够区分 `altRight` 和 `altGr` 的平台上，按下 `AltGr` 不会使此处返回 true，需要单独检测。
 
-Use [isLogicalKeyPressed] if you need to know which alt key was pressed.
+如果需要知道具体按下的是哪个 alt 键，请使用 [isLogicalKeyPressed]。
 
 ### isControlPressed
 no setter
-Returns true if a logical CTRL modifier key is pressed, regardless of which side of the keyboard it is on.
+如果某个逻辑 CTRL 修饰键被按下，则返回 true，无论它位于键盘的哪一侧。
 
-Use [isLogicalKeyPressed] if you need to know which control key was pressed.
+如果需要知道具体按下的是哪个 control 键，请使用 [isLogicalKeyPressed]。
 
 ### isMetaPressed
 no setter
-Returns true if a logical META modifier key is pressed, regardless of which side of the keyboard it is on.
+如果某个逻辑 META 修饰键被按下，则返回 true，无论它位于键盘的哪一侧。
 
-Use [isLogicalKeyPressed] if you need to know which meta key was pressed.
+如果需要知道具体按下的是哪个 meta 键，请使用 [isLogicalKeyPressed]。
 
 ### isShiftPressed
 no setter
-Returns true if a logical SHIFT modifier key is pressed, regardless of which side of the keyboard it is on.
+如果某个逻辑 SHIFT 修饰键被按下，则返回 true，无论它位于键盘的哪一侧。
 
-Use [isLogicalKeyPressed] if you need to know which shift key was pressed.
+如果需要知道具体按下的是哪个 shift 键，请使用 [isLogicalKeyPressed]。
 
 ### lockModesEnabled
 no setter
-The set of [KeyboardLockMode] that are enabled.
+已启用的 [KeyboardLockMode] 集合。
 
-Lock keys, such as CapsLock, are logical keys that toggle their respective boolean states on key down events. Such flags are usually used as modifier to other keys or events.
+锁定键（如 CapsLock）是一类逻辑按键，在按下时会切换其各自的布尔状态。此类标志通常用作其他按键或事件的修饰符。
 
-If called from a key event handler, the result will already include the effect of the event.
+如果在按键事件处理程序中调用，返回结果会已经包含该事件带来的影响。
 
 ### logicalKeysPressed
 no setter
-The set of [LogicalKeyboardKey]s that are pressed.
+已被按下的 [LogicalKeyboardKey] 集合。
 
-If called from a key event handler, the result will already include the effect of the event.
+如果在按键事件处理程序中调用，返回结果会已经包含该事件带来的影响。
 
-See also:
+另请参阅：
 
-- [physicalKeysPressed], which tells if a physical key is being pressed.
+- [physicalKeysPressed]，用于判断某个物理按键是否正被按下。
 
 ### physicalKeysPressed
 no setter
-The set of [PhysicalKeyboardKey]s that are pressed.
+已被按下的 [PhysicalKeyboardKey] 集合。
 
-If called from a key event handler, the result will already include the effect of the event.
+如果在按键事件处理程序中调用，返回结果会已经包含该事件带来的影响。
 
-See also:
+另请参阅：
 
-- [logicalKeysPressed], which tells if a logical key is being pressed.
+- [logicalKeysPressed]，用于判断某个逻辑按键是否正被按下。
 
 ## 实例方法
 
@@ -131,17 +131,17 @@ See also:
 void addHandler(KeyEventCallback handler)
 ```
 
-Register a listener that is called every time a hardware key event occurs.
+注册一个监听器，每次发生硬件按键事件时都会被调用。
 
-All registered handlers will be invoked in order regardless of their return value. The return value indicates whether Flutter "handles" the event. If any handler returns true, the event will not be propagated to other native components in the add-to-app scenario.
+无论返回值如何，所有已注册的处理程序都会按顺序被调用。返回值表示 Flutter 是否"处理"了该事件。如果任意一个处理程序返回 true，在 add-to-app 场景下，该事件就不会再传播给其他原生组件。
 
-If an object added a handler, it must remove the handler before it is disposed.
+如果某个对象添加了处理程序，就必须在其被销毁之前移除该处理程序。
 
-If used during event dispatching, the addition will not take effect until after the dispatching.
+如果在事件分发过程中调用此方法，新添加的处理程序要等本次分发结束之后才会生效。
 
-See also:
+另请参阅：
 
-- [removeHandler], which removes the handler.
+- [removeHandler]，用于移除处理程序。
 
 ### clearState
 
@@ -149,11 +149,11 @@ See also:
 void clearState()
 ```
 
-Clear all keyboard states and additional handlers.
+清除所有键盘状态和额外的处理程序。
 
-All handlers are removed except for the first one, which is added by [ServicesBinding].
+除了由 [ServicesBinding] 添加的第一个处理程序之外，所有处理程序都会被移除。
 
-This is used by the testing framework to make sure that tests are hermetic.
+测试框架用它来确保测试是隔离且可重复的（hermetic）。
 
 ### handleKeyEvent
 
@@ -161,9 +161,9 @@ This is used by the testing framework to make sure that tests are hermetic.
 bool handleKeyEvent(KeyEvent event)
 ```
 
-Process a new [KeyEvent] by recording the state changes and dispatching to handlers.
+通过记录状态变化并分发给处理程序，来处理一个新的 [KeyEvent]。
 
-Returns true if any handler handled the event.
+如果任意处理程序处理了该事件，则返回 true。
 
 ### isLogicalKeyPressed
 
@@ -171,7 +171,7 @@ Returns true if any handler handled the event.
 bool isLogicalKeyPressed(LogicalKeyboardKey key)
 ```
 
-Returns true if the given [LogicalKeyboardKey] is pressed, according to the [HardwareKeyboard].
+根据 [HardwareKeyboard] 的记录，如果给定的 [LogicalKeyboardKey] 正被按下，则返回 true。
 
 ### isPhysicalKeyPressed
 
@@ -179,7 +179,7 @@ Returns true if the given [LogicalKeyboardKey] is pressed, according to the [Har
 bool isPhysicalKeyPressed(PhysicalKeyboardKey key)
 ```
 
-Returns true if the given [PhysicalKeyboardKey] is pressed, according to the [HardwareKeyboard].
+根据 [HardwareKeyboard] 的记录，如果给定的 [PhysicalKeyboardKey] 正被按下，则返回 true。
 
 ### lookUpLayout
 
@@ -187,9 +187,9 @@ Returns true if the given [PhysicalKeyboardKey] is pressed, according to the [Ha
 LogicalKeyboardKey? lookUpLayout(PhysicalKeyboardKey physicalKey)
 ```
 
-Returns the logical key that corresponds to the given pressed physical key.
+返回与给定的、当前被按下的物理按键相对应的逻辑按键。
 
-Returns null if the physical key is not currently pressed.
+如果该物理按键当前未被按下，则返回 null。
 
 ### removeHandler
 
@@ -197,11 +197,11 @@ Returns null if the physical key is not currently pressed.
 void removeHandler(KeyEventCallback handler)
 ```
 
-Stop calling the given listener every time a hardware key event occurs.
+停止在每次发生硬件按键事件时调用给定的监听器。
 
-The `handler` argument must be [identical] to the one used in [addHandler]. If multiple exist, the first one will be removed. If none is found, then this method is a no-op.
+`handler` 参数必须与 [addHandler] 中使用的处理程序[identical]（完全相同）。如果存在多个匹配项，只会移除第一个。如果没有找到匹配项，则此方法为空操作。
 
-If used during event dispatching, the removal will not take effect until after the event has been dispatched.
+如果在事件分发过程中调用此方法，移除操作要等事件分发结束之后才会生效。
 
 ### syncKeyboardState
 
@@ -209,5 +209,5 @@ If used during event dispatching, the removal will not take effect until after t
 Future<void> syncKeyboardState()
 ```
 
-Query the engine and update _pressedKeys accordingly to the engine answer. Both the framework and the engine maintain a state of the current pressed keys. There are edge cases, related to startup and restart, where the framework needs to resynchronize its keyboard state.
-
+查询引擎，并根据引擎给出的结果相应地更新 _pressedKeys。框架和引擎都各自维护着一份当前按下按键的状态。在启动和重启相关的一些边界情况下，框架需要重新同步其键盘状态。
+</content>

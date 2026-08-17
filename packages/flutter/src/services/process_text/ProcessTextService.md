@@ -3,7 +3,7 @@ title: ProcessTextService
 slug: ProcessTextService-class
 ---
 
-Determines how to interact with the text processing feature.
+决定如何与文本处理功能进行交互。
 
 ## 实例方法
 
@@ -17,13 +17,13 @@ Future<String?> processTextAction(
 )
 ```
 
-Returns a [Future] that resolves to a [String] when the text action returns a transformed text or null when the text action did not return a transformed text.
+返回一个 [Future]：如果该文本操作返回了转换后的文本，则解析为一个 [String]；如果没有返回转换后的文本，则解析为 null。
 
-The `id` parameter is the text action unique identifier returned by [queryTextActions].
+`id` 参数是 [queryTextActions] 返回的文本操作唯一标识符。
 
-The `text` parameter is the text to be processed.
+`text` 参数是待处理的文本。
 
-The `readOnly` parameter indicates that the transformed text, if it exists, will be used as read-only.
+`readOnly` 参数指示转换后的文本（如果存在）将以只读方式使用。
 
 ### queryTextActions
 
@@ -31,7 +31,7 @@ The `readOnly` parameter indicates that the transformed text, if it exists, will
 Future<List<ProcessTextAction>> queryTextActions()
 ```
 
-Returns a [Future] that resolves to a [List] of [ProcessTextAction]s containing all text processing actions available.
+返回一个 [Future]，解析为一个包含所有可用文本处理操作的 [ProcessTextAction] [List]。
 
-If there are no actions available, an empty list will be returned.
+如果没有可用的操作，将返回一个空列表。
 

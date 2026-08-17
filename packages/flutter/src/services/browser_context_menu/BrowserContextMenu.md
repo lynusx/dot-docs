@@ -3,25 +3,25 @@ title: BrowserContextMenu
 slug: BrowserContextMenu-class
 ---
 
-Controls the browser's context menu on the web platform.
+控制 Web 平台上浏览器的上下文菜单。
 
-The context menu is the menu that appears on right clicking or selecting text in the browser, for example.
+上下文菜单是指例如右键点击或在浏览器中选中文本时出现的菜单。
 
-On web, by default, the browser's context menu is enabled and Flutter's context menus are hidden.
+在 Web 上，浏览器的上下文菜单默认是启用的，而 Flutter 自身的上下文菜单则默认隐藏。
 
-On all non-web platforms, this does nothing.
+在所有非 Web 平台上，此类不执行任何操作。
 
 ## 静态属性
 
 ### enabled
 no setter
-Whether showing the browser's context menu is enabled.
+是否启用了显示浏览器的上下文菜单。
 
-When true, any event that the browser typically uses to trigger its context menu (e.g. right click) will do so. When false, the browser's context menu will not show.
+为 true 时，任何浏览器通常用于触发其上下文菜单的事件（例如右键点击）都会照常触发。为 false 时，浏览器的上下文菜单将不会显示。
 
-It's possible for this to be true but for the browser's context menu to not show due to direct manipulation of the DOM. For example, handlers for the browser's `contextmenu` event could be added/removed in the browser's JavaScript console, and this boolean wouldn't know about it. This boolean only indicates the results of calling [disableContextMenu] and [enableContextMenu] here.
+即使此值为 true，浏览器的上下文菜单也可能由于对 DOM 的直接操作而不显示。例如，可以在浏览器的 JavaScript 控制台中添加/移除浏览器 `contextmenu` 事件的处理程序，而这个布尔值无法感知到这类操作。此布尔值仅反映在此处调用 [disableContextMenu] 和 [enableContextMenu] 的结果。
 
-Defaults to true.
+默认值为 true。
 
 ## 静态方法
 
@@ -31,14 +31,14 @@ Defaults to true.
 Future<void> disableContextMenu()
 ```
 
-Disable the browser's context menu.
+禁用浏览器的上下文菜单。
 
-By default, when the app starts, the browser's context menu is already enabled.
+默认情况下，应用启动时浏览器的上下文菜单已经是启用的。
 
-This is an asynchronous action. The context menu can be considered to be disabled at the time that the Future resolves. [enabled] won't reflect the change until that time.
+这是一个异步操作。可以认为上下文菜单是在 Future 完成时被禁用的。在此之前，[enabled] 不会反映这一变化。
 
-See also:
-- [enableContextMenu], which performs the opposite operation.
+另请参阅：
+- [enableContextMenu]，执行相反的操作。
 
 ### enableContextMenu
 
@@ -46,12 +46,11 @@ See also:
 Future<void> enableContextMenu()
 ```
 
-Enable the browser's context menu.
+启用浏览器的上下文菜单。
 
-By default, when the app starts, the browser's context menu is already enabled. Typically this method would be called after first calling [disableContextMenu].
+默认情况下，应用启动时浏览器的上下文菜单已经是启用的。通常此方法会在先调用 [disableContextMenu] 之后再被调用。
 
-This is an asynchronous action. The context menu can be considered to be enabled at the time that the Future resolves. [enabled] won't reflect the change until that time.
+这是一个异步操作。可以认为上下文菜单是在 Future 完成时被启用的。在此之前，[enabled] 不会反映这一变化。
 
-See also:
-- [disableContextMenu], which performs the opposite operation.
-
+另请参阅：
+- [disableContextMenu]，执行相反的操作。

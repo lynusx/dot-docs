@@ -3,9 +3,8 @@ title: services
 slug: services-library
 ---
 
-Platform services exposed to Flutter apps.
+暴露给 Flutter 应用的平台服务。
 
-To use, import `package:flutter/services.dart`.
+要使用它，请导入 `package:flutter/services.dart`。
 
-This library depends only on core Dart libraries and the `foundation` library.
-
+此库仅依赖核心 Dart 库和 `foundation` 库。

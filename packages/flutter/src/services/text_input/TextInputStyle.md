@@ -3,12 +3,12 @@ title: TextInputStyle
 slug: TextInputStyle-class
 ---
 
-Text styling information for the current input client.
+当前输入客户端的文本样式信息。
 
-See also:
+另请参阅：
 
-- [TextInputConnection.updateStyle], which uses this class to send style information to the platform.
-- [TextInputControl.updateStyle], which receives this style information in custom text input controls.
+- [TextInputConnection.updateStyle]，使用此类向平台发送样式信息。
+- [TextInputControl.updateStyle]，在自定义文本输入控件中接收此样式信息。
 
 ## 构造函数
 
@@ -27,33 +27,33 @@ const TextInputStyle({
 })
 ```
 
-Creates text styling information for the current input client.
+为当前输入客户端创建文本样式信息。
 
 ## 实例属性
 
 ### fontFamily
-The name of the font to use when painting the text (e.g., Roboto).
+绘制文本时使用的字体名称（例如 Roboto）。
 
 ### fontSize
-The size of fonts (in logical pixels) to use when painting the text.
+绘制文本时使用的字体大小（以逻辑像素为单位）。
 
 ### fontWeight
-The typeface thickness to use when painting the text (e.g., bold).
+绘制文本时使用的字重（例如粗体）。
 
 ### letterSpacing
-The amount of space (in logical pixels) to add between each letter.
+每个字母之间添加的间距量（以逻辑像素为单位）。
 
 ### lineHeight
-The line height in logical pixels.
+行高，以逻辑像素为单位。
 
 ### textAlign
-How the text should be aligned horizontally.
+文本应如何水平对齐。
 
 ### textDirection
-The directionality of the text.
+文本的方向性。
 
 ### wordSpacing
-The amount of space (in logical pixels) to add at each sequence of white-space (i.e. between each word).
+在每个连续空白（即每个单词之间）添加的间距量（以逻辑像素为单位）。
 
 ## 实例方法
 
@@ -63,5 +63,5 @@ The amount of space (in logical pixels) to add at each sequence of white-space (
 Map<String, dynamic> toJson()
 ```
 
-Returns a representation of this object as a JSON object.
+返回此对象表示为 JSON 对象的形式。
 

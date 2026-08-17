@@ -7,5 +7,4 @@ slug: MessageHandler-typedef
 typedef MessageHandler = Future<ByteData?>? Function(ByteData? message)
 ```
 
-A function which takes a platform message and asynchronously returns an encoded response.
-
+一个函数，接收一条平台消息，并异步返回一个编码后的响应。

@@ -3,13 +3,13 @@ title: MessageCodec
 slug: MessageCodec-class
 ---
 
-A message encoding/decoding mechanism.
+一种消息编码/解码机制。
 
-Both operations throw an exception, if conversion fails. Such situations should be treated as programming errors.
+如果转换失败，这两种操作都会抛出异常。这类情况应被视为编程错误。
 
-See also:
+另请参阅：
 
-- [BasicMessageChannel], which use [MessageCodec]s for communication between Flutter and platform plugins.
+- [BasicMessageChannel]，它使用 [MessageCodec] 在 Flutter 与平台插件之间进行通信。
 
 ## 实例方法
 
@@ -19,9 +19,9 @@ See also:
 T? decodeMessage(ByteData? message)
 ```
 
-Decodes the specified [message] from binary.
+将指定的 [message] 从二进制解码。
 
-Returns null if the message is null.
+如果消息为空，则返回 null。
 
 ### encodeMessage
 
@@ -29,7 +29,6 @@ Returns null if the message is null.
 ByteData? encodeMessage(T message)
 ```
 
-Encodes the specified [message] in binary.
+将指定的 [message] 编码为二进制形式。
 
-Returns null if the message is null.
-
+如果消息为空，则返回 null。

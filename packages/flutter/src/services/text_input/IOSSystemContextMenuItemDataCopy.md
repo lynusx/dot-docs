@@ -3,14 +3,14 @@ title: IOSSystemContextMenuItemDataCopy
 slug: IOSSystemContextMenuItemDataCopy-class
 ---
 
-An [IOSSystemContextMenuItemData] for the system's built-in copy button.
+用于系统内置复制按钮的 [IOSSystemContextMenuItemData]。
 
-The title and action are both handled by the platform.
+标题和操作都由平台处理。
 
-See also:
+另请参阅：
 
-- [SystemContextMenuController], which is used to show the system context menu.
-- [IOSSystemContextMenuItemCopy], which performs a similar role but at the widget level.
+- [SystemContextMenuController]，用于显示系统上下文菜单。
+- [IOSSystemContextMenuItemCopy]，在组件层面发挥类似的作用。
 
 ## 构造函数
 
@@ -20,5 +20,5 @@ See also:
 const IOSSystemContextMenuItemDataCopy()
 ```
 
-Creates an instance of [IOSSystemContextMenuItemDataCopy].
+创建一个 [IOSSystemContextMenuItemDataCopy] 实例。
 

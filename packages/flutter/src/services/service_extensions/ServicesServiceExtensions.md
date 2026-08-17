@@ -3,28 +3,28 @@ title: ServicesServiceExtensions
 slug: ServicesServiceExtensions-enum
 ---
 
-Service extension constants for the services library.
+services 库的服务扩展常量。
 
-These constants will be used when registering service extensions in the framework, and they will also be used by tools and services that call these service extensions.
+框架在注册服务扩展时会使用这些常量，调用这些服务扩展的工具和服务同样也会用到它们。
 
-The String value for each of these extension names should be accessed by calling the `.name` property on the enum value.
+应通过在枚举值上调用 `.name` 属性，获取每个扩展名对应的 String 值。
 
 ## 枚举值
 
 ### profilePlatformChannels
-Name of service extension that, when called, will toggle whether statistics about the usage of Platform Channels will be printed out periodically to the console and Timeline events will show the time between sending and receiving a message (encoding and decoding time excluded).
+服务扩展的名称，调用后会切换是否定期向控制台打印有关 Platform Channels 使用情况的统计信息，同时 Timeline 事件会显示发送消息与接收消息之间的耗时（不含编码和解码时间）。
 
-See also:
+另请参阅：
 
-- [debugProfilePlatformChannels], which is the flag that this service extension exposes.
-- [ServicesBinding.initServiceExtensions], where the service extension is registered.
+- [debugProfilePlatformChannels]，此服务扩展所暴露的标志位。
+- [ServicesBinding.initServiceExtensions]，该服务扩展在此处注册。
 
 ### evict
-Name of service extension that, when called, will evict an image from the rootBundle cache and cause the image cache to be cleared.
+服务扩展的名称，调用后会从 rootBundle 缓存中驱逐某张图片，并导致图片缓存被清空。
 
-This is used by hot reload mode to clear out the cache of resources that have changed. This service extension should be called with a String value of the image path (e.g. foo.png).
+热重载模式使用它来清除已发生变化的资源缓存。调用此服务扩展时应传入图片路径的 String 值（例如 foo.png）。
 
-See also:
+另请参阅：
 
-- [ServicesBinding.initServiceExtensions], where the service extension is registered.
+- [ServicesBinding.initServiceExtensions]，该服务扩展在此处注册。
 

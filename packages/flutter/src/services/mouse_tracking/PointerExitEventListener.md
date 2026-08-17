@@ -7,7 +7,7 @@ slug: PointerExitEventListener-typedef
 typedef PointerExitEventListener = void Function(PointerExitEvent event)
 ```
 
-Signature for listening to [PointerExitEvent] events.
+用于监听 [PointerExitEvent] 事件的签名。
 
-Used by [MouseTrackerAnnotation], [MouseRegion] and [RenderMouseRegion].
+由 [MouseTrackerAnnotation]、[MouseRegion] 和 [RenderMouseRegion] 使用。
 

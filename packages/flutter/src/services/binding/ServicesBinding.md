@@ -3,72 +3,72 @@ title: ServicesBinding
 slug: ServicesBinding-mixin
 ---
 
-Listens for platform messages and directs them to the [defaultBinaryMessenger].
+监听平台消息，并将其转发给 [defaultBinaryMessenger]。
 
-The [ServicesBinding] also registers a [LicenseEntryCollector] that exposes the licenses found in the `NOTICES` file (or its compressed variant, `NOTICES.Z`) stored at the root of the asset bundle, and implements the `ext.flutter.evict` service extension (see [evict]).
+[ServicesBinding] 还会注册一个 [LicenseEntryCollector]，用于暴露资源包根目录下 `NOTICES` 文件（或其压缩变体 `NOTICES.Z`）中的许可证信息，并实现 `ext.flutter.evict` 服务扩展（参见 [evict]）。
 
 ## 静态属性
 
 ### instance
 no setter
-The current [ServicesBinding], if one has been created.
+当前的 [ServicesBinding]（如果已经创建）。
 
-Provides access to the features exposed by this mixin. The binding must be initialized before using this getter; this is typically done by calling [runApp] or [WidgetsFlutterBinding.ensureInitialized].
+用于访问此混入所暴露的功能。使用此 getter 之前必须先初始化绑定，这通常通过调用 [runApp] 或 [WidgetsFlutterBinding.ensureInitialized] 完成。
 
 ### rootIsolateToken
 no setter
-A token that represents the root isolate, used for coordinating with background isolates.
+一个代表根 Isolate 的令牌，用于与后台 Isolate 协同工作。
 
-This property is primarily intended for use with [BackgroundIsolateBinaryMessenger.ensureInitialized], which takes a [RootIsolateToken] as its argument. The value `null` is returned when executed from background isolates.
+此属性主要用于配合 [BackgroundIsolateBinaryMessenger.ensureInitialized] 使用，后者将 [RootIsolateToken] 作为参数。从后台 Isolate 执行时会返回 `null`。
 
 ### systemContextMenuClient
-Registers a [SystemContextMenuClient] that will receive system context menu calls from the engine.
+注册一个 [SystemContextMenuClient]，用于接收引擎发出的系统上下文菜单调用。
 
-To unregister, set to null.
+要取消注册，将其设为 null 即可。
 
 ## 实例属性
 
 ### accessibilityFocus
-Listenable that notifies when the accessibility focus on the system have changed.
+一个可监听对象，在系统上的无障碍焦点发生变化时发出通知。
 
 ### channelBuffers
 no setter
-The low level buffering and dispatch mechanism for messages sent by plugins on the engine side to their corresponding plugin code on the framework side.
+用于发送消息的底层缓冲与分发机制，这些消息由引擎侧的插件发送给框架侧对应的插件代码。
 
-This exposes the [dart:ui.channelBuffers] object. Bindings can override this getter to intercept calls to the [ChannelBuffers] mechanism (for example, for tests).
+这暴露了 [dart:ui.channelBuffers] 对象。绑定可以重写此 getter，以拦截对 [ChannelBuffers] 机制的调用（例如用于测试）。
 
-In production, direct access to this object should not be necessary. Messages are received and dispatched by the [defaultBinaryMessenger]. This object is primarily used to send mock messages in tests, via the [ChannelBuffers.push] method (simulating a plugin sending a message to the framework).
+在生产环境中，通常不需要直接访问此对象。消息由 [defaultBinaryMessenger] 接收和分发。此对象主要用于在测试中通过 [ChannelBuffers.push] 方法发送模拟消息（模拟插件向框架发送消息）。
 
-See also:
+另请参阅：
 
-- [PlatformDispatcher.sendPlatformMessage], which is used for sending messages to plugins from the framework (the opposite of [channelBuffers]).
-- [platformDispatcher], the [PlatformDispatcher] singleton.
+- [PlatformDispatcher.sendPlatformMessage]，用于从框架向插件发送消息（与 [channelBuffers] 相反的方向）。
+- [platformDispatcher]，即 [PlatformDispatcher] 单例。
 
 ### defaultBinaryMessenger
 no setter
-The default instance of [BinaryMessenger].
+[BinaryMessenger] 的默认实例。
 
-This is used to send messages from the application to the platform, and keeps track of which handlers have been registered on each channel so it may dispatch incoming messages to the registered handler.
+用于从应用向平台发送消息，并跟踪每个通道上注册了哪些处理程序，以便将收到的消息分发给已注册的处理程序。
 
-The default implementation returns a [BinaryMessenger] that delivers the messages in the same order in which they are sent.
+默认实现返回的 [BinaryMessenger] 会按照消息发送的顺序传递消息。
 
 ### keyEventManager
 no setter
-The global singleton instance of [KeyEventManager], which is used internally to dispatch key messages.
+[KeyEventManager] 的全局单例，在内部用于分发按键消息。
 
-This property is deprecated, and will be removed. See [HardwareKeyboard.addHandler] instead.
+此属性已弃用，即将被移除。请改用 [HardwareKeyboard.addHandler]。
 
 ### keyboard
 no setter
-The global singleton instance of [HardwareKeyboard], which can be used to query keyboard states.
+[HardwareKeyboard] 的全局单例，可用于查询键盘状态。
 
 ### restorationManager
 no setter
-The [RestorationManager] synchronizes the restoration data between engine and framework.
+[RestorationManager] 负责在引擎和框架之间同步恢复数据。
 
-See the docs for [RestorationManager] for a discussion of restoration state and how it is organized in Flutter.
+关于恢复状态及其在 Flutter 中的组织方式，请参阅 [RestorationManager] 的文档。
 
-To use a different [RestorationManager] subclasses can override [createRestorationManager], which is called to create the instance returned by this getter.
+要使用不同的 [RestorationManager]，子类可以重写 [createRestorationManager]，该方法会被调用以创建此 getter 所返回的实例。
 
 ## 实例方法
 
@@ -78,9 +78,9 @@ To use a different [RestorationManager] subclasses can override [createRestorati
 BinaryMessenger createBinaryMessenger()
 ```
 
-Creates a default [BinaryMessenger] instance that can be used for sending platform messages.
+创建一个默认的 [BinaryMessenger] 实例，可用于发送平台消息。
 
-Many Flutter framework components that communicate with the platform assume messages are received by the platform in the same order in which they are sent. When overriding this method, be sure the [BinaryMessenger] implementation guarantees FIFO delivery.
+许多与平台通信的 Flutter 框架组件都假定消息会以发送时的相同顺序被平台接收。重写此方法时，请确保 [BinaryMessenger] 的实现能保证先进先出（FIFO）的传递顺序。
 
 ### createRestorationManager
 
@@ -88,9 +88,9 @@ Many Flutter framework components that communicate with the platform assume mess
 RestorationManager createRestorationManager()
 ```
 
-Creates the [RestorationManager] instance available via [restorationManager].
+创建可通过 [restorationManager] 获取的 [RestorationManager] 实例。
 
-Can be overridden in subclasses to create a different [RestorationManager].
+子类可以重写此方法，以创建不同的 [RestorationManager]。
 
 ### evict
 
@@ -98,9 +98,9 @@ Can be overridden in subclasses to create a different [RestorationManager].
 void evict(String asset)
 ```
 
-Called in response to the `ext.flutter.evict` service extension.
+响应 `ext.flutter.evict` 服务扩展时调用。
 
-This is used by the `flutter` tool during hot reload so that any images that have changed on disk get cleared from caches.
+`flutter` 工具在热重载期间会使用它，以便将磁盘上已更改的图片从缓存中清除。
 
 ### exitApplication
 
@@ -111,19 +111,19 @@ Future<ui.AppExitResponse> exitApplication(
 ])
 ```
 
-Exits the application by calling the native application API method for exiting an application cleanly.
+通过调用原生应用的退出应用 API 方法来干净地退出应用。
 
-This differs from calling `dart:io`'s [exit] function in that it gives the engine a chance to clean up resources so that it doesn't crash on exit, so calling this is always preferred over calling [exit]. It also optionally gives handlers of [handleRequestAppExit] a chance to cancel the application exit.
+这与调用 `dart:io` 的 [exit] 函数不同：它会给引擎一个清理资源的机会，使其不会在退出时崩溃，因此调用此方法总是优于调用 [exit]。它还可以选择性地让 [handleRequestAppExit] 的处理程序有机会取消应用退出。
 
-The [exitType] indicates what kind of exit to perform. For [ui.AppExitType.cancelable] exits, the application is queried through a call to [handleRequestAppExit], where the application can optionally cancel the request for exit. If the [exitType] is [ui.AppExitType.required], then the application exits immediately without querying the application.
+[exitType] 指示要执行的退出类型。对于 [ui.AppExitType.cancelable] 类型的退出，会通过调用 [handleRequestAppExit] 向应用发起查询，应用可以选择取消该退出请求。如果 [exitType] 为 [ui.AppExitType.required]，则应用会立即退出，而不会查询应用。
 
-For [ui.AppExitType.cancelable] exits, the returned response value is the response obtained from the application as to whether the exit was canceled or not. Practically, the response will never be [ui.AppExitResponse.exit], since the application will have already exited by the time the result would have been received.
+对于 [ui.AppExitType.cancelable] 类型的退出，返回的响应值是应用关于该退出是否被取消所给出的响应。实际上，该响应永远不会是 [ui.AppExitResponse.exit]，因为等到能够收到结果时，应用早已退出。
 
-The optional [exitCode] argument will be used as the application exit code on platforms where an exit code is supported. On other platforms it may be ignored. It defaults to zero.
+可选参数 [exitCode] 会在支持退出码的平台上用作应用的退出码。在其他平台上可能会被忽略。默认值为零。
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver.didRequestAppExit] for a handler you can override on a [WidgetsBindingObserver] to receive exit requests.
+- [WidgetsBindingObserver.didRequestAppExit]，可在 [WidgetsBindingObserver] 上重写以接收退出请求的处理程序。
 
 ### handleMemoryPressure
 
@@ -131,9 +131,9 @@ See also:
 void handleMemoryPressure()
 ```
 
-Called when the operating system notifies the application of a memory pressure situation.
+当操作系统通知应用出现内存压力情况时调用。
 
-This method exposes the `memoryPressure` notification from [SystemChannels.system].
+此方法暴露了来自 [SystemChannels.system] 的 `memoryPressure` 通知。
 
 ### handleRequestAppExit
 
@@ -141,24 +141,24 @@ This method exposes the `memoryPressure` notification from [SystemChannels.syste
 Future<ui.AppExitResponse> handleRequestAppExit()
 ```
 
-Handles any requests for application exit that may be received on the [SystemChannels.platform] method channel.
+处理在 [SystemChannels.platform] 方法通道上可能收到的任何应用退出请求。
 
-By default, returns [ui.AppExitResponse.exit].
+默认返回 [ui.AppExitResponse.exit]。
 
 {@template flutter.services.binding.ServicesBinding.requestAppExit}
-Not all exits are cancelable, so not all exits will call this function. Do not rely on this function as a place to save critical data, because you will be disappointed. There are a number of ways that the application can exit without letting the application know first: power can be unplugged, the battery removed, the application can be killed in a task manager or command line, or the device could have a rapid unplanned disassembly (i.e. it could explode). In all of those cases (and probably others), no notification will be given to the application that it is about to exit.
+并非所有退出都是可取消的，因此并非所有退出都会调用此函数。不要指望此函数能作为保存关键数据的地方，因为你会大失所望。应用在没有事先告知的情况下退出的方式有很多：可能断电、拔出电池、应用可能在任务管理器或命令行中被杀死，设备甚至可能发生意外的快速解体（也就是说，它可能会爆炸）。在所有这些情况下（可能还有其他情况），应用都不会收到即将退出的通知。
 {@endtemplate}
 
 {@tool sample}
-This examples shows how an application can cancel (or not) OS requests for quitting an application. Currently this is only supported on macOS and Linux.
+此示例展示了应用如何取消（或不取消）操作系统发出的退出应用请求。目前仅在 macOS 和 Linux 上支持。
 
 ** See code in examples/api/lib/services/binding/handle_request_app_exit.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver.didRequestAppExit], which can be overridden to respond to this message.
-- [WidgetsBinding.handleRequestAppExit] which overrides this method to notify its observers.
+- [WidgetsBindingObserver.didRequestAppExit]，可重写以响应此消息。
+- [WidgetsBinding.handleRequestAppExit]，它重写了此方法以通知其观察者。
 
 ### handleSystemMessage
 
@@ -166,9 +166,9 @@ See also:
 Future<void> handleSystemMessage(Object systemMessage)
 ```
 
-Handler called for messages received on the [SystemChannels.system] message channel.
+在 [SystemChannels.system] 消息通道上收到消息时调用的处理程序。
 
-Other bindings may override this to respond to incoming system messages.
+其他绑定可以重写此方法，以响应传入的系统消息。
 
 ### handleViewFocusChanged
 
@@ -176,13 +176,13 @@ Other bindings may override this to respond to incoming system messages.
 void handleViewFocusChanged(ui.ViewFocusEvent event)
 ```
 
-Called whenever the [PlatformDispatcher] receives a notification that the focus state on a view has changed.
+每当 [PlatformDispatcher] 收到某个视图的焦点状态已发生变化的通知时调用。
 
-The [event] contains the view ID for the view that changed its focus state.
+[event] 包含了改变了焦点状态的视图的视图 ID。
 
-See also:
+另请参阅：
 
-- [PlatformDispatcher.onViewFocusChange], which calls this method.
+- [PlatformDispatcher.onViewFocusChange]，它会调用此方法。
 
 ### initLicenses
 
@@ -190,9 +190,9 @@ See also:
 void initLicenses()
 ```
 
-Adds relevant licenses to the [LicenseRegistry].
+将相关许可证添加到 [LicenseRegistry]。
 
-By default, the [ServicesBinding]'s implementation of [initLicenses] adds all the licenses collected by the `flutter` tool during compilation.
+默认情况下，[ServicesBinding] 的 [initLicenses] 实现会添加 `flutter` 工具在编译期间收集到的所有许可证。
 
 ### initializationComplete
 
@@ -200,7 +200,7 @@ By default, the [ServicesBinding]'s implementation of [initLicenses] adds all th
 Future<void> initializationComplete()
 ```
 
-Alert the engine that the binding is registered. This instructs the engine to register its top level window handler on Windows. This signals that the app is able to process "System.requestAppExit" signals from the engine.
+告知引擎绑定已完成注册。这会指示引擎在 Windows 上注册其顶层窗口处理程序。这标志着应用已能够处理来自引擎的“System.requestAppExit”信号。
 
 ### readInitialLifecycleStateFromNativeWindow
 
@@ -208,11 +208,11 @@ Alert the engine that the binding is registered. This instructs the engine to re
 void readInitialLifecycleStateFromNativeWindow()
 ```
 
-Initializes the [lifecycleState] with the [dart:ui.PlatformDispatcher.initialLifecycleState].
+用 [dart:ui.PlatformDispatcher.initialLifecycleState] 初始化 [lifecycleState]。
 
-Once the [lifecycleState] is populated through any means (including this method), this method will do nothing. This is because the [dart:ui.PlatformDispatcher.initialLifecycleState] may already be stale and it no longer makes sense to use the initial state at dart vm startup as the current state anymore.
+一旦 [lifecycleState] 通过任何方式（包括此方法）被填充，此方法便不再执行任何操作。这是因为 [dart:ui.PlatformDispatcher.initialLifecycleState] 此时可能已经过时，再把 Dart VM 启动时的初始状态当作当前状态使用就没有意义了。
 
-The latest state should be obtained by subscribing to [WidgetsBindingObserver.didChangeAppLifecycleState].
+应通过订阅 [WidgetsBindingObserver.didChangeAppLifecycleState] 来获取最新状态。
 
 ### setSystemUiChangeCallback
 
@@ -220,11 +220,10 @@ The latest state should be obtained by subscribing to [WidgetsBindingObserver.di
 void setSystemUiChangeCallback(SystemUiChangeCallback? callback)
 ```
 
-Sets the callback for the `SystemChrome.systemUIChange` method call received on the [SystemChannels.platform] channel.
+为在 [SystemChannels.platform] 通道上收到的 `SystemChrome.systemUIChange` 方法调用设置回调。
 
-This is typically not called directly. System UI changes that this method responds to are associated with [SystemUiMode]s, which are configured using [SystemChrome]. Use [SystemChrome.setSystemUIChangeCallback] to configure along with other SystemChrome settings.
+通常不会直接调用此方法。此方法所响应的系统 UI 变化与 [SystemUiMode] 相关联，而后者通过 [SystemChrome] 配置。请使用 [SystemChrome.setSystemUIChangeCallback]，与其他 SystemChrome 设置一起配置。
 
-See also:
+另请参阅：
 
-- [SystemChrome.setEnabledSystemUIMode], which specifies the [SystemUiMode] to have visible when the application is running.
-
+- [SystemChrome.setEnabledSystemUIMode]，用于指定应用运行时应显示哪种 [SystemUiMode]。

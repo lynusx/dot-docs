@@ -7,7 +7,7 @@ slug: PointerHoverEventListener-typedef
 typedef PointerHoverEventListener = void Function(PointerHoverEvent event)
 ```
 
-Signature for listening to [PointerHoverEvent] events.
+用于监听 [PointerHoverEvent] 事件的签名。
 
-Used by [MouseTrackerAnnotation], [MouseRegion] and [RenderMouseRegion].
+由 [MouseTrackerAnnotation]、[MouseRegion] 和 [RenderMouseRegion] 使用。
 

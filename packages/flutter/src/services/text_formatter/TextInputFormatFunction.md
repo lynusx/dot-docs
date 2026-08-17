@@ -11,5 +11,5 @@ typedef TextInputFormatFunction =
     )
 ```
 
-Function signature expected for creating custom [TextInputFormatter] shorthands via [TextInputFormatter.withFunction].
+通过 [TextInputFormatter.withFunction] 创建自定义 [TextInputFormatter] 简写形式时所需的函数签名。
 

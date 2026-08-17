@@ -3,41 +3,41 @@ title: GLFWKeyHelper
 slug: GLFWKeyHelper-class
 ---
 
-Helper class that uses GLFW-specific key mappings.
+使用 GLFW 特有按键映射的辅助类。
 
-This class is deprecated and will be removed. Platform specific key event data will no longer be available. See [KeyEvent] for what is available.
+此类已废弃，即将被移除。特定于平台的按键事件数据将不再可用，可用内容请参见 [KeyEvent]。
 
 ## 静态属性
 
 ### modifierAlt
-This mask is used to check the [RawKeyEventDataLinux.modifiers] field to test whether one of the ALT modifier keys is pressed.
+此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断是否有一个 ALT 修饰键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 
 ### modifierCapsLock
-This mask is used to check the [RawKeyEventDataLinux.modifiers] field to test whether the CAPS LOCK modifier key is on.
+此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断 CAPS LOCK 修饰键是否处于开启状态。
 
 {@template flutter.services.GLFWKeyHelper.modifierCapsLock}
-Use this value if you need to decode the [RawKeyEventDataLinux.modifiers] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed. This is especially true on GLFW, since its modifiers don't include the effects of the current key event.
+如果需要自行解码 [RawKeyEventDataLinux.modifiers] 字段，可以使用此值；但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。在 GLFW 上尤其如此，因为它的 modifiers 不包含当前按键事件带来的影响。
 {@endtemplate}
 
 ### modifierControl
-This mask is used to check the [RawKeyEventDataLinux.modifiers] field to test whether one of the CTRL modifier keys is pressed.
+此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断是否有一个 CTRL 修饰键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 
 ### modifierMeta
-This mask is used to check the [RawKeyEventDataLinux.modifiers] field to test whether one of the Meta(SUPER) modifier keys is pressed.
+此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断是否有一个 Meta（SUPER）修饰键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 
 ### modifierNumericPad
-This mask is used to check the [RawKeyEventDataLinux.modifiers] field to test whether any key in the numeric keypad is pressed.
+此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断数字小键盘上是否有任意键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 
 ### modifierShift
-This mask is used to check the [RawKeyEventDataLinux.modifiers] field to test whether one of the SHIFT modifier keys is pressed.
+此掩码用于检查 [RawKeyEventDataLinux.modifiers] 字段，判断是否有一个 SHIFT 修饰键被按下。
 
 {@macro flutter.services.GLFWKeyHelper.modifierCapsLock}
 

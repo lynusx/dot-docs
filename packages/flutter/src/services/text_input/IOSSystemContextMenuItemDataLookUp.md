@@ -3,16 +3,16 @@ title: IOSSystemContextMenuItemDataLookUp
 slug: IOSSystemContextMenuItemDataLookUp-class
 ---
 
-An [IOSSystemContextMenuItemData] for the system's built-in look up button.
+用于系统内置"查询"（look up）按钮的 [IOSSystemContextMenuItemData]。
 
-Must specify a [title], typically [WidgetsLocalizations.lookUpButtonLabel].
+必须指定 [title]，通常取值为 [WidgetsLocalizations.lookUpButtonLabel]。
 
-The action is handled by the platform.
+该操作由平台处理。
 
-See also:
+另请参阅：
 
-- [SystemContextMenuController], which is used to show the system context menu.
-- [IOSSystemContextMenuItemLookUp], which performs a similar role but at the widget level, where the title can be replaced with a default localized value.
+- [SystemContextMenuController]，用于显示系统上下文菜单。
+- [IOSSystemContextMenuItemLookUp]，在组件层面发挥类似的作用，其标题可以替换为默认的本地化取值。
 
 ## 构造函数
 
@@ -22,5 +22,5 @@ See also:
 const IOSSystemContextMenuItemDataLookUp({required String title})
 ```
 
-Creates an instance of [IOSSystemContextMenuItemDataLookUp].
+创建一个 [IOSSystemContextMenuItemDataLookUp] 实例。
 

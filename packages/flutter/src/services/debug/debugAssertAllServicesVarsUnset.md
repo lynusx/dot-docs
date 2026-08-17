@@ -7,9 +7,8 @@ slug: debugAssertAllServicesVarsUnset-function
 bool debugAssertAllServicesVarsUnset(String reason)
 ```
 
-Returns true if none of the widget library debug variables have been changed.
+如果组件库的调试变量都没有被修改过，则返回 true。
 
-This function is used by the test framework to ensure that debug variables haven't been inadvertently changed.
+测试框架使用此函数来确保调试变量没有被意外修改。
 
-See [the services library](services/services-library.html) for a complete list.
-
+完整列表请参阅 [services 库](services/services-library.html)。

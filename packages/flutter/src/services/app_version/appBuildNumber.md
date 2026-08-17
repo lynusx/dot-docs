@@ -3,9 +3,8 @@ title: appBuildNumber
 slug: appBuildNumber-variable
 ---
 
-The build number this application was built with.
+构建此应用时使用的构建号。
 
-This is the part of the `version` field in the app's `pubspec.yaml` after the `+` separator (for example `45` for `version: 1.2.3+45`), or the value of the `--build-number` option if it was provided at build time.
+这是应用 `pubspec.yaml` 中 `version` 字段里 `+` 分隔符之后的部分（例如 `version: 1.2.3+45` 对应的 `45`），若在构建时提供了 `--build-number` 选项，则为该选项的值。
 
-This will be `null` if the version has no build number and no `--build-number` option was provided.
-
+如果版本号没有构建号，且构建时也未提供 `--build-number` 选项，则此值为 `null`。

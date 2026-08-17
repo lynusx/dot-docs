@@ -3,5 +3,5 @@ title: kWebToLogicalKey
 slug: kWebToLogicalKey-variable
 ---
 
-Maps Web KeyboardEvent codes to the matching [LogicalKeyboardKey].
+将 Web KeyboardEvent 键码映射到对应的 [LogicalKeyboardKey]。
 

@@ -3,11 +3,11 @@ title: KeyHelper
 slug: KeyHelper-class
 ---
 
-Abstract class for window-specific key mappings.
+用于处理特定窗口系统按键映射的抽象类。
 
-Given that there might be multiple window toolkit implementations (GLFW, GTK, QT, etc), this creates a common interface for each of the different toolkits.
+考虑到可能存在多种窗口工具包实现（GLFW、GTK、QT 等），此类为各种不同的工具包创建了一个通用接口。
 
-This class is deprecated and will be removed. Platform specific key event data will no longer be available. See [KeyEvent] for what is available.
+此类已废弃，即将被移除。特定于平台的按键事件数据将不再可用。可用内容参见 [KeyEvent]。
 
 ## 构造函数
 
@@ -17,19 +17,19 @@ This class is deprecated and will be removed. Platform specific key event data w
 KeyHelper(String toolkit)
 ```
 
-Create a KeyHelper implementation depending on the given toolkit.
+根据给定的工具包创建一个 KeyHelper 实现。
 
 ## 实例属性
 
 ### debugToolkit
-no setter
-Returns the name for the toolkit.
+无设置器
+返回该工具包的名称。
 
-This is used in debug mode to generate readable string.
+用于在调试模式下生成可读字符串。
 
 ### platformPlane
-no setter
-The platform plane mask value of this platform.
+无设置器
+此平台的平台位平面掩码值。
 
 ## 实例方法
 
@@ -39,7 +39,7 @@ The platform plane mask value of this platform.
 KeyboardSide getModifierSide(ModifierKey key)
 ```
 
-Returns a [KeyboardSide] enum value that describes which side or sides of the given keyboard modifier key were pressed at the time of this event.
+返回一个 [KeyboardSide] 枚举值，描述在此事件发生时按下的是给定键盘修饰键的哪一侧或哪几侧。
 
 ### isModifierPressed
 
@@ -53,7 +53,7 @@ bool isModifierPressed(
 })
 ```
 
-Returns true if the given [ModifierKey] was pressed at the time of this event.
+如果给定的 [ModifierKey] 在此事件发生时被按下，则返回 true。
 
 ### logicalKey
 
@@ -61,7 +61,7 @@ Returns true if the given [ModifierKey] was pressed at the time of this event.
 LogicalKeyboardKey? logicalKey(int keyCode)
 ```
 
-The logical key from the specific key code mapping.
+根据特定的按键代码映射得到的逻辑按键。
 
 ### numpadKey
 
@@ -69,5 +69,5 @@ The logical key from the specific key code mapping.
 LogicalKeyboardKey? numpadKey(int keyCode)
 ```
 
-The numpad key from the specific key code mapping.
+根据特定的按键代码映射得到的数字键盘按键。
 

@@ -3,9 +3,9 @@ title: TextBoundary
 slug: TextBoundary-class
 ---
 
-An interface for retrieving the logical text boundary (as opposed to the visual boundary) at a given code unit offset in a document.
+一个接口，用于在文档中给定的代码单元偏移处获取逻辑文本边界（区别于视觉边界）。
 
-Either the [getTextBoundaryAt] method, or both the [getLeadingTextBoundaryAt] method and the [getTrailingTextBoundaryAt] method must be implemented.
+必须实现 [getTextBoundaryAt] 方法，或者同时实现 [getLeadingTextBoundaryAt] 方法和 [getTrailingTextBoundaryAt] 方法。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ Either the [getTextBoundaryAt] method, or both the [getLeadingTextBoundaryAt] me
 const TextBoundary()
 ```
 
-A constant constructor to enable subclass override.
+一个常量构造函数，用于支持子类重写。
 
 ## 实例方法
 
@@ -25,11 +25,11 @@ A constant constructor to enable subclass override.
 int? getLeadingTextBoundaryAt(int position)
 ```
 
-Returns the offset of the closest text boundary before or at the given `position`, or null if no boundaries can be found.
+返回给定 `position` 之前或恰好位于该处的最近文本边界的偏移量；如果找不到边界，则返回 null。
 
-The return value, if not null, is usually less than or equal to `position`.
+如果返回值不为 null，它通常小于或等于 `position`。
 
-The range of the return value is given by the closed interval `[0, string.length]`.
+返回值的范围由闭区间 `[0, string.length]` 给出。
 
 ### getTextBoundaryAt
 
@@ -37,9 +37,9 @@ The range of the return value is given by the closed interval `[0, string.length
 TextRange getTextBoundaryAt(int position)
 ```
 
-Returns the text boundary range that encloses the input position.
+返回包含输入位置的文本边界范围。
 
-The returned [TextRange] may contain `-1`, which indicates no boundaries can be found in that direction.
+返回的 [TextRange] 可能包含 `-1`，这表示在该方向上找不到边界。
 
 ### getTrailingTextBoundaryAt
 
@@ -47,9 +47,9 @@ The returned [TextRange] may contain `-1`, which indicates no boundaries can be 
 int? getTrailingTextBoundaryAt(int position)
 ```
 
-Returns the offset of the closest text boundary after the given `position`, or null if there is no boundary can be found after `position`.
+返回给定 `position` 之后最近文本边界的偏移量；如果在 `position` 之后找不到边界，则返回 null。
 
-The return value, if not null, is usually greater than `position`.
+如果返回值不为 null，它通常大于 `position`。
 
-The range of the return value is given by the closed interval `[0, string.length]`.
+返回值的范围由闭区间 `[0, string.length]` 给出。
 

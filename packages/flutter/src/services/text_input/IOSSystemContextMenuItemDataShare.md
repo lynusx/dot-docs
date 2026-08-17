@@ -3,16 +3,16 @@ title: IOSSystemContextMenuItemDataShare
 slug: IOSSystemContextMenuItemDataShare-class
 ---
 
-An [IOSSystemContextMenuItemData] for the system's built-in share button.
+用于系统内置分享按钮的 [IOSSystemContextMenuItemData]。
 
-Must specify a [title], typically [WidgetsLocalizations.shareButtonLabel].
+必须指定 [title]，通常为 [WidgetsLocalizations.shareButtonLabel]。
 
-The action is handled by the platform.
+操作由平台处理。
 
-See also:
+另请参阅：
 
-- [SystemContextMenuController], which is used to show the system context menu.
-- [IOSSystemContextMenuItemShare], which performs a similar role but at the widget level, where the title can be replaced with a default localized value.
+- [SystemContextMenuController]，用于显示系统上下文菜单。
+- [IOSSystemContextMenuItemShare]，在组件层面执行类似的角色，其标题可替换为默认的本地化值。
 
 ## 构造函数
 
@@ -22,5 +22,5 @@ See also:
 const IOSSystemContextMenuItemDataShare({required String title})
 ```
 
-Creates an instance of [IOSSystemContextMenuItemDataShare].
+创建一个 [IOSSystemContextMenuItemDataShare] 实例。
 

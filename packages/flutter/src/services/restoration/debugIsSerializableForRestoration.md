@@ -7,7 +7,7 @@ slug: debugIsSerializableForRestoration-function
 bool debugIsSerializableForRestoration(Object? object)
 ```
 
-Returns true when the provided `object` is serializable for state restoration.
+当给定的 `object` 可用于状态恢复的序列化时，返回 true。
 
-Should only be called from within asserts. Always returns false outside of debug builds.
+只应在断言内部调用。在非 debug 构建下始终返回 false。
 

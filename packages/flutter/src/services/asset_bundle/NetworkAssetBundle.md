@@ -3,9 +3,9 @@ title: NetworkAssetBundle
 slug: NetworkAssetBundle-class
 ---
 
-An [AssetBundle] that loads resources over the network.
+一个通过网络加载资源的 [AssetBundle]。
 
-This asset bundle does not cache any resources, though the underlying network stack may implement some level of caching itself.
+此资源包不会缓存任何资源，不过底层的网络栈本身可能实现某种程度的缓存。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ This asset bundle does not cache any resources, though the underlying network st
 NetworkAssetBundle(Uri baseUrl)
 ```
 
-Creates a network asset bundle that resolves asset keys as URLs relative to the given base URL.
-
+创建一个网络资源包，它会将资源键解析为相对于给定基础 URL 的 URL。

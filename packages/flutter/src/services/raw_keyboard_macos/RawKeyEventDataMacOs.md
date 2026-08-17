@@ -3,15 +3,15 @@ title: RawKeyEventDataMacOs
 slug: RawKeyEventDataMacOs-class
 ---
 
-Platform-specific key event data for macOS.
+macOS 平台特定的按键事件数据。
 
-This class is deprecated and will be removed. Platform specific key event data will no longer be available. See [KeyEvent] for what is available.
+此类已废弃，即将被移除。特定于平台的按键事件数据将不再可用。可用内容参见 [KeyEvent]。
 
-This object contains information about key events obtained from macOS's `NSEvent` interface.
+此对象包含从 macOS 的 `NSEvent` 接口获取的按键事件信息。
 
-See also:
+另请参阅：
 
-- [RawKeyboard], which uses this interface to expose key data.
+- [RawKeyboard]，它使用此接口来暴露按键数据。
 
 ## 构造函数
 
@@ -27,129 +27,129 @@ const RawKeyEventDataMacOs({
 })
 ```
 
-Creates a key event data structure specific for macOS.
+创建一个 macOS 特定的按键事件数据结构。
 
 ## 静态属性
 
 ### deviceIndependentMask
-Used to retrieve only the device-independent modifier flags, allowing applications to mask off the device-dependent modifier flags, including event coalescing information.
+用于仅获取与设备无关的修饰符标志，使应用程序能够屏蔽掉与设备相关的修饰符标志（包括事件合并信息）。
 
 ### modifierCapsLock
-This mask is used to check the [modifiers] field to test whether the CAPS LOCK modifier key is on.
+此掩码用于检测 [modifiers] 字段，判断 CAPS LOCK 修饰键是否处于开启状态。
 
 {@template flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
-Use this value if you need to decode the [modifiers] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [modifiers] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 {@endtemplate}
 
 ### modifierCommand
-This mask is used to check the [modifiers] field to test whether one of the CMD modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断某个 CMD 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierControl
-This mask is used to check the [modifiers] field to test whether one of the CTRL modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断某个 CTRL 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierFunction
-This mask is used to check the [modifiers] field to test whether one of the FUNCTION modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断某个 FUNCTION 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierHelp
-This mask is used to check the [modifiers] field to test whether the HELP modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断 HELP 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierLeftCommand
-This mask is used to check the [modifiers] field to test whether the left CMD modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断左侧 CMD 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierLeftControl
-This mask is used to check the [modifiers] field to test whether the left CTRL modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断左侧 CTRL 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierLeftOption
-This mask is used to check the [modifiers] field to test whether the left ALT modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断左侧 ALT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierLeftShift
-This mask is used to check the [modifiers] field to test whether the left SHIFT modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断左侧 SHIFT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierNumericPad
-This mask is used to check the [modifiers] field to test whether any key in the numeric keypad is pressed.
+此掩码用于检测 [modifiers] 字段，判断数字键盘中是否有按键被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierOption
-This mask is used to check the [modifiers] field to test whether one of the ALT modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断某个 ALT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierRightCommand
-This mask is used to check the [modifiers] field to test whether the right CMD modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断右侧 CMD 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierRightControl
-This mask is used to check the [modifiers] field to test whether the right CTRL modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断右侧 CTRL 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierRightOption
-This mask is used to check the [modifiers] field to test whether the right ALT modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断右侧 ALT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierRightShift
-This mask is used to check the [modifiers] field to test whether the right SHIFT modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断右侧 SHIFT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ### modifierShift
-This mask is used to check the [modifiers] field to test whether one of the SHIFT modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断某个 SHIFT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataMacOs.modifierCapsLock}
 
 ## 实例属性
 
 ### characters
-The Unicode characters associated with a key-up or key-down event.
+与按键抬起或按下事件相关联的 Unicode 字符。
 
-See also:
+另请参阅：
 
-- [Apple's NSEvent documentation](https://developer.apple.com/documentation/appkit/nsevent/1534183-characters?language=objc)
+- [Apple 的 NSEvent 文档](https://developer.apple.com/documentation/appkit/nsevent/1534183-characters?language=objc)
 
 ### charactersIgnoringModifiers
-The characters generated by a key event as if no modifier key (except for Shift) applies.
+按键事件产生的字符，视为没有任何修饰键（Shift 除外）生效时的情况。
 
-See also:
+另请参阅：
 
-- [Apple's NSEvent documentation](https://developer.apple.com/documentation/appkit/nsevent/1524605-charactersignoringmodifiers?language=objc)
+- [Apple 的 NSEvent 文档](https://developer.apple.com/documentation/appkit/nsevent/1524605-charactersignoringmodifiers?language=objc)
 
 ### keyCode
-The virtual key code for the keyboard key associated with a key event.
+与按键事件相关联的键盘按键的虚拟按键代码。
 
-See also:
+另请参阅：
 
-- [Apple's NSEvent documentation](https://developer.apple.com/documentation/appkit/nsevent/1534513-keycode?language=objc)
+- [Apple 的 NSEvent 文档](https://developer.apple.com/documentation/appkit/nsevent/1534513-keycode?language=objc)
 
 ### modifiers
-A mask of the current modifiers using the values in Modifier Flags.
+使用修饰符标志（Modifier Flags）中值表示的当前修饰键掩码。
 
-See also:
+另请参阅：
 
-- [Apple's NSEvent documentation](https://developer.apple.com/documentation/appkit/nsevent/1535211-modifierflags?language=objc)
+- [Apple 的 NSEvent 文档](https://developer.apple.com/documentation/appkit/nsevent/1535211-modifierflags?language=objc)
 
 ### specifiedLogicalKey
-A logical key specified by the embedding that should be used instead of deriving from raw data.
+由嵌入层指定的逻辑按键，应使用该值而不是从原始数据推导得出。
 
-The macOS embedding detects the keyboard layout and maps some keys to logical keys in a way that can not be derived from per-key information.
+macOS 嵌入层会检测键盘布局，并以一种无法从单个按键信息推导出的方式，把某些按键映射到逻辑按键。
 
-This is not part of the native macOS key event.
+这不是原生 macOS 按键事件的一部分。
 

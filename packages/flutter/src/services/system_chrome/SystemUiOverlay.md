@@ -3,15 +3,15 @@ title: SystemUiOverlay
 slug: SystemUiOverlay-enum
 ---
 
-Specifies a system overlay at a particular location.
+指定位于特定位置的系统覆盖层。
 
-Used by [SystemChrome.setEnabledSystemUIMode].
+由 [SystemChrome.setEnabledSystemUIMode] 使用。
 
 ## 枚举值
 
 ### top
-The status bar provided by the embedder on the top of the application surface, if any.
+嵌入层在应用表面顶部提供的状态栏（如果有的话）。
 
 ### bottom
-The status bar provided by the embedder on the bottom of the application surface, if any.
+嵌入层在应用表面底部提供的状态栏（如果有的话）。
 

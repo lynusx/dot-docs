@@ -3,123 +3,123 @@ title: TextInputAction
 slug: TextInputAction-enum
 ---
 
-An action the user has requested the text input control to perform.
+用户请求文本输入控件执行的操作。
 
-Each action represents a logical meaning, and also configures the soft keyboard to display a certain kind of action button. The visual appearance of the action button might differ between versions of the same OS.
+每种操作都表示一种逻辑含义，也会配置软键盘显示特定类型的操作按钮。操作按钮的视觉外观在同一操作系统的不同版本之间可能有所不同。
 
-Despite the logical meaning of each action, choosing a particular [TextInputAction] does not necessarily cause any specific behavior to happen, other than changing the focus when appropriate. It is up to the developer to ensure that the behavior that occurs when an action button is pressed is appropriate for the action button chosen.
+尽管每种操作都有其逻辑含义，选择某个特定的 [TextInputAction] 并不必然导致任何特定行为的发生，除了在适当时机改变焦点之外。确保按下操作按钮时发生的行为与所选操作按钮相符，这是开发者的职责。
 
-For example: If the user presses the keyboard action button on iOS when it reads "Emergency Call", the result should not be a focus change to the next TextField. This behavior is not logically appropriate for a button that says "Emergency Call".
+例如：如果用户在 iOS 上按下显示为“紧急呼叫”的键盘操作按钮，结果不应是焦点切换到下一个 TextField。这种行为对于一个写着“紧急呼叫”的按钮来说在逻辑上是不合适的。
 
-See [EditableText] for more information about customizing action button behavior.
+关于自定义操作按钮行为的更多信息，请参阅 [EditableText]。
 
-Most [TextInputAction]s are supported equally by both Android and iOS. However, there is not a complete, direct mapping between Android's IME input types and iOS's keyboard return types. Therefore, some [TextInputAction]s are inappropriate for one of the platforms. If a developer chooses an inappropriate [TextInputAction] when running in debug mode, an error will be thrown. If the same thing is done in release mode, then instead of sending the inappropriate value, Android will use "unspecified" on the platform side and iOS will use "default" on the platform side.
+大多数 [TextInputAction] 在 Android 和 iOS 上都受到同等支持。但是，Android 的 IME 输入类型和 iOS 的键盘返回键类型之间并没有完整、直接的映射关系。因此，某些 [TextInputAction] 并不适用于其中一个平台。如果开发者在调试模式下运行时选择了不适用的 [TextInputAction]，将抛出错误。如果在发布模式下做同样的事，则不会发送该不适用的值，Android 平台侧会使用 “unspecified”，iOS 平台侧会使用 “default”。
 
-See also:
+另请参阅：
 
-- [TextInput], which configures the platform's keyboard setup.
-- [EditableText], which invokes callbacks when the action button is pressed.
+- [TextInput]，用于配置平台的键盘设置。
+- [EditableText]，会在操作按钮被按下时调用回调。
 
 ## 枚举值
 
 ### none
-Logical meaning: There is no relevant input action for the current input source, e.g., [TextField].
+逻辑含义：当前输入源（例如 [TextField]）没有相关的输入操作。
 
-Android: Corresponds to Android's "IME_ACTION_NONE". The keyboard setup is decided by the OS. The keyboard will likely show a return key.
+Android：对应 Android 的 “IME_ACTION_NONE”。键盘设置由操作系统决定，键盘很可能会显示一个回车键。
 
-iOS: iOS does not have a keyboard return type of "none." It is inappropriate to choose this [TextInputAction] when running on iOS.
+iOS：iOS 没有 “none” 这种键盘返回键类型。在 iOS 上运行时选择此 [TextInputAction] 是不合适的。
 
 ### unspecified
-Logical meaning: Let the OS decide which action is most appropriate.
+逻辑含义：让操作系统决定最合适的操作。
 
-Android: Corresponds to Android's "IME_ACTION_UNSPECIFIED". The OS chooses which keyboard action to display. The decision will likely be a done button or a return key.
+Android：对应 Android 的 “IME_ACTION_UNSPECIFIED”。操作系统会选择要显示哪种键盘操作，通常会是完成按钮或回车键。
 
-iOS: Corresponds to iOS's "UIReturnKeyDefault". The title displayed in the action button is "return".
+iOS：对应 iOS 的 “UIReturnKeyDefault”。操作按钮显示的标题为 “return”。
 
 ### done
-Logical meaning: The user is done providing input to a group of inputs (like a form). Some kind of finalization behavior should now take place.
+逻辑含义：用户已完成对一组输入（如表单）的输入，此时应执行某种最终确定的行为。
 
-Android: Corresponds to Android's "IME_ACTION_DONE". The OS displays a button that represents completion, e.g., a checkmark button.
+Android：对应 Android 的 “IME_ACTION_DONE”。操作系统会显示一个表示完成的按钮，例如对勾按钮。
 
-iOS: Corresponds to iOS's "UIReturnKeyDone". The title displayed in the action button is "Done".
+iOS：对应 iOS 的 “UIReturnKeyDone”。操作按钮显示的标题为 “Done”。
 
 ### go
-Logical meaning: The user has entered some text that represents a destination, e.g., a restaurant name. The "go" button is intended to take the user to a part of the app that corresponds to this destination.
+逻辑含义：用户输入了一些表示目的地的文本，例如餐厅名称。“go” 按钮旨在将用户带到应用中与该目的地对应的部分。
 
-Android: Corresponds to Android's "IME_ACTION_GO". The OS displays a button that represents taking "the user to the target of the text they typed", e.g., a right-facing arrow button.
+Android：对应 Android 的 “IME_ACTION_GO”。操作系统会显示一个表示“将用户带到其输入文本目标位置”的按钮，例如一个向右的箭头按钮。
 
-iOS: Corresponds to iOS's "UIReturnKeyGo". The title displayed in the action button is "Go".
+iOS：对应 iOS 的 “UIReturnKeyGo”。操作按钮显示的标题为 “Go”。
 
 ### search
-Logical meaning: Execute a search query.
+逻辑含义：执行搜索查询。
 
-Android: Corresponds to Android's "IME_ACTION_SEARCH". The OS displays a button that represents a search, e.g., a magnifying glass button.
+Android：对应 Android 的 “IME_ACTION_SEARCH”。操作系统会显示一个表示搜索的按钮，例如放大镜按钮。
 
-iOS: Corresponds to iOS's "UIReturnKeySearch". The title displayed in the action button is "Search".
+iOS：对应 iOS 的 “UIReturnKeySearch”。操作按钮显示的标题为 “Search”。
 
 ### send
-Logical meaning: Sends something that the user has composed, e.g., an email or a text message.
+逻辑含义：发送用户已撰写的内容，例如一封邮件或一条短信。
 
-Android: Corresponds to Android's "IME_ACTION_SEND". The OS displays a button that represents sending something, e.g., a paper plane button.
+Android：对应 Android 的 “IME_ACTION_SEND”。操作系统会显示一个表示发送内容的按钮，例如纸飞机按钮。
 
-iOS: Corresponds to iOS's "UIReturnKeySend". The title displayed in the action button is "Send".
+iOS：对应 iOS 的 “UIReturnKeySend”。操作按钮显示的标题为 “Send”。
 
 ### next
-Logical meaning: The user is done with the current input source and wants to move to the next one.
+逻辑含义：用户已完成当前输入源的操作，希望移动到下一个输入源。
 
-Moves the focus to the next focusable item in the same [FocusScope].
+将焦点移动到同一 [FocusScope] 内下一个可获取焦点的项。
 
-Android: Corresponds to Android's "IME_ACTION_NEXT". The OS displays a button that represents moving forward, e.g., a right-facing arrow button.
+Android：对应 Android 的 “IME_ACTION_NEXT”。操作系统会显示一个表示前进的按钮，例如一个向右的箭头按钮。
 
-iOS: Corresponds to iOS's "UIReturnKeyNext". The title displayed in the action button is "Next".
+iOS：对应 iOS 的 “UIReturnKeyNext”。操作按钮显示的标题为 “Next”。
 
 ### previous
-Logical meaning: The user wishes to return to the previous input source in the group, e.g., a form with multiple [TextField]s.
+逻辑含义：用户希望返回到该组中的上一个输入源，例如包含多个 [TextField] 的表单。
 
-Moves the focus to the previous focusable item in the same [FocusScope].
+将焦点移动到同一 [FocusScope] 内上一个可获取焦点的项。
 
-Android: Corresponds to Android's "IME_ACTION_PREVIOUS". The OS displays a button that represents moving backward, e.g., a left-facing arrow button.
+Android：对应 Android 的 “IME_ACTION_PREVIOUS”。操作系统会显示一个表示后退的按钮，例如一个向左的箭头按钮。
 
-iOS: iOS does not have a keyboard return type of "previous." It is inappropriate to choose this [TextInputAction] when running on iOS.
+iOS：iOS 没有 “previous” 这种键盘返回键类型。在 iOS 上运行时选择此 [TextInputAction] 是不合适的。
 
 ### continueAction
-Logical meaning: In iOS apps, it is common for a "Back" button and "Continue" button to appear at the top of the screen. However, when the keyboard is open, these buttons are often hidden off-screen. Therefore, the purpose of the "Continue" return key on iOS is to make the "Continue" button available when the user is entering text.
+逻辑含义：在 iOS 应用中，屏幕顶部常见“返回”按钮和“继续”按钮。但是，键盘打开时，这些按钮往往会被隐藏到屏幕外。因此，iOS 上 “Continue” 返回键的作用，是在用户输入文本时使“继续”按钮仍可用。
 
-Historical context aside, [TextInputAction.continueAction] can be used any time that the term "Continue" seems most appropriate for the given action.
+抛开历史背景不谈，只要“继续”这个术语对给定操作而言最为合适，就可以使用 [TextInputAction.continueAction]。
 
-Android: Android does not have an IME input type of "continue." It is inappropriate to choose this [TextInputAction] when running on Android.
+Android：Android 没有 “continue” 这种 IME 输入类型。在 Android 上运行时选择此 [TextInputAction] 是不合适的。
 
-iOS: Corresponds to iOS's "UIReturnKeyContinue". The title displayed in the action button is "Continue". This action is only available on iOS 9.0+.
+iOS：对应 iOS 的 “UIReturnKeyContinue”。操作按钮显示的标题为 “Continue”。此操作仅在 iOS 9.0 及以上版本可用。
 
-The reason that this value has "Action" post-fixed to it is because "continue" is a reserved word in Dart, as well as many other languages.
+该值之所以带有 “Action” 后缀，是因为 “continue” 在 Dart 以及许多其他语言中都是保留字。
 
 ### join
-Logical meaning: The user wants to join something, e.g., a wireless network.
+逻辑含义：用户想要加入某个事物，例如一个无线网络。
 
-Android: Android does not have an IME input type of "join." It is inappropriate to choose this [TextInputAction] when running on Android.
+Android：Android 没有 “join” 这种 IME 输入类型。在 Android 上运行时选择此 [TextInputAction] 是不合适的。
 
-iOS: Corresponds to iOS's "UIReturnKeyJoin". The title displayed in the action button is "Join".
+iOS：对应 iOS 的 “UIReturnKeyJoin”。操作按钮显示的标题为 “Join”。
 
 ### route
-Logical meaning: The user wants routing options, e.g., driving directions.
+逻辑含义：用户想要获取路线选项，例如驾车导航路线。
 
-Android: Android does not have an IME input type of "route." It is inappropriate to choose this [TextInputAction] when running on Android.
+Android：Android 没有 “route” 这种 IME 输入类型。在 Android 上运行时选择此 [TextInputAction] 是不合适的。
 
-iOS: Corresponds to iOS's "UIReturnKeyRoute". The title displayed in the action button is "Route".
+iOS：对应 iOS 的 “UIReturnKeyRoute”。操作按钮显示的标题为 “Route”。
 
 ### emergencyCall
-Logical meaning: Initiate a call to emergency services.
+逻辑含义：发起紧急服务呼叫。
 
-Android: Android does not have an IME input type of "emergencyCall." It is inappropriate to choose this [TextInputAction] when running on Android.
+Android：Android 没有 “emergencyCall” 这种 IME 输入类型。在 Android 上运行时选择此 [TextInputAction] 是不合适的。
 
-iOS: Corresponds to iOS's "UIReturnKeyEmergencyCall". The title displayed in the action button is "Emergency Call".
+iOS：对应 iOS 的 “UIReturnKeyEmergencyCall”。操作按钮显示的标题为 “Emergency Call”。
 
 ### newline
-Logical meaning: Insert a newline character in the focused text input, e.g., [TextField].
+逻辑含义：在获得焦点的文本输入控件（例如 [TextField]）中插入一个换行符。
 
-Android: Corresponds to Android's "IME_ACTION_NONE". The OS displays a button that represents a new line, e.g., a carriage return button.
+Android：对应 Android 的 “IME_ACTION_NONE”。操作系统会显示一个表示换行的按钮，例如回车符按钮。
 
-iOS: Corresponds to iOS's "UIReturnKeyDefault". The title displayed in the action button is "return".
+iOS：对应 iOS 的 “UIReturnKeyDefault”。操作按钮显示的标题为 “return”。
 
-The term [TextInputAction.newline] exists in Flutter but not in Android or iOS. The reason for introducing this term is so that developers can achieve the common result of inserting new lines without needing to understand the various IME actions on Android and return keys on iOS. Thus, [TextInputAction.newline] is a convenience term that alleviates the need to understand the underlying platforms to achieve this common behavior.
+[TextInputAction.newline] 这一术语存在于 Flutter 中，但在 Android 或 iOS 中并不存在。引入这一术语的原因是，让开发者无需了解 Android 上各种 IME 操作以及 iOS 上各种返回键类型，也能实现插入换行这一常见效果。因此，[TextInputAction.newline] 是一个便利术语，省去了为实现这一常见行为而理解底层平台细节的必要。
 

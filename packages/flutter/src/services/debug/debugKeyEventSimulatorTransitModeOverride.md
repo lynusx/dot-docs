@@ -3,9 +3,8 @@ title: debugKeyEventSimulatorTransitModeOverride
 slug: debugKeyEventSimulatorTransitModeOverride-variable
 ---
 
-Override the transit mode with which key events are simulated.
+覆盖模拟按键事件时所使用的传输模式。
 
-Setting [debugKeyEventSimulatorTransitModeOverride] is a good way to make certain tests simulate the behavior of different type of platforms in terms of their extent of support for keyboard API.
+设置 [debugKeyEventSimulatorTransitModeOverride] 是让特定测试模拟不同类型平台在键盘 API 支持程度上的行为的好方法。
 
-This value is deprecated and will be removed.
-
+此值已弃用，即将被移除。

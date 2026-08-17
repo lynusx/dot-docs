@@ -3,7 +3,7 @@ title: DocumentBoundary
 slug: DocumentBoundary-class
 ---
 
-A text boundary that uses the entire document as logical boundary.
+一种文本边界，把整个文档当作逻辑边界。
 
 ## 构造函数
 
@@ -13,5 +13,5 @@ A text boundary that uses the entire document as logical boundary.
 const DocumentBoundary(String _text)
 ```
 
-Creates a [DocumentBoundary] with the text.
+用给定文本创建一个 [DocumentBoundary]。
 

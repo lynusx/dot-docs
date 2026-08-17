@@ -3,25 +3,25 @@ title: TextInputControl
 slug: TextInputControl-mixin
 ---
 
-An interface for implementing text input controls that receive text editing state changes and visual input control requests.
+用于实现文本输入控件的接口，该控件接收文本编辑状态变化和可视化输入控件请求。
 
-Editing state changes and input control requests are sent by the framework when the editing state of the attached text input client changes, or it requests the input control to be shown or hidden, for example.
+例如，当已连接的文本输入客户端的编辑状态发生变化，或它请求显示或隐藏输入控件时，框架会发送编辑状态变化和输入控件请求。
 
-The input control can be installed with [TextInput.setInputControl], and the default platform text input control can be restored with [TextInput.restorePlatformInputControl].
+可以使用 [TextInput.setInputControl] 安装输入控件，并可使用 [TextInput.restorePlatformInputControl] 恢复默认的平台文本输入控件。
 
-The [TextInputControl] class must be extended. [TextInputControl] implementations should call [TextInput.updateEditingValue] to send user input to the attached input client.
+必须继承 [TextInputControl] 类。[TextInputControl] 的实现应调用 [TextInput.updateEditingValue]，将用户输入发送给已连接的输入客户端。
 
 {@tool dartpad}
-This example illustrates a basic [TextInputControl] implementation.
+此示例展示了一个基本的 [TextInputControl] 实现。
 
 ** See code in examples/api/lib/services/text_input/text_input_control.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [TextInput.setInputControl], a method to install a custom text input control.
-- [TextInput.restorePlatformInputControl], a method to restore the default platform text input control.
-- [TextInput.updateEditingValue], a method to send user input to the framework.
+- [TextInput.setInputControl]，用于安装自定义文本输入控件的方法。
+- [TextInput.restorePlatformInputControl]，用于恢复默认平台文本输入控件的方法。
+- [TextInput.updateEditingValue]，用于向框架发送用户输入的方法。
 
 ## 实例方法
 
@@ -34,9 +34,9 @@ void attach(
 )
 ```
 
-Requests the text input control to attach to the given input client.
+请求文本输入控件连接到给定的输入客户端。
 
-This method is called when a text input client is attached. The input control should update its configuration to match the client's configuration.
+当文本输入客户端连接时，会调用此方法。输入控件应更新自己的配置，以匹配客户端的配置。
 
 ### detach
 
@@ -44,9 +44,9 @@ This method is called when a text input client is attached. The input control sh
 void detach(TextInputClient client)
 ```
 
-Requests the text input control to detach from the given input client.
+请求文本输入控件与给定的输入客户端断开连接。
 
-This method is called when a text input client is detached. The input control should release any resources allocated for the client.
+当文本输入客户端断开连接时，会调用此方法。输入控件应释放为该客户端分配的所有资源。
 
 ### finishAutofillContext
 
@@ -54,9 +54,9 @@ This method is called when a text input client is detached. The input control sh
 void finishAutofillContext({bool shouldSave = true})
 ```
 
-Requests that the autofill context is finalized.
+请求结束自动填充上下文。
 
-See also:
+另请参阅：
 
 - [TextInput.finishAutofillContext]
 
@@ -66,9 +66,9 @@ See also:
 void hide()
 ```
 
-Requests that the text input control is hidden.
+请求隐藏文本输入控件。
 
-This method is called when the input control should hide.
+当输入控件应隐藏时，会调用此方法。
 
 ### requestAutofill
 
@@ -76,9 +76,9 @@ This method is called when the input control should hide.
 void requestAutofill()
 ```
 
-Requests autofill from the text input control.
+向文本输入控件请求自动填充。
 
-This method is called when the autofill UI should appear.
+当自动填充界面应出现时，会调用此方法。
 
 ### setCaretRect
 
@@ -86,9 +86,9 @@ This method is called when the autofill UI should appear.
 void setCaretRect(Rect rect)
 ```
 
-Informs the text input control about caret area changes.
+通知文本输入控件插入符区域发生了变化。
 
-This method is called when the attached input client's caret area changes.
+当已连接输入客户端的插入符区域发生变化时，会调用此方法。
 
 ### setComposingRect
 
@@ -96,9 +96,9 @@ This method is called when the attached input client's caret area changes.
 void setComposingRect(Rect rect)
 ```
 
-Informs the text input control about composing area changes.
+通知文本输入控件编辑中区域发生了变化。
 
-This method is called when the attached input client's composing area changes.
+当已连接输入客户端的编辑中区域发生变化时，会调用此方法。
 
 ### setEditableSizeAndTransform
 
@@ -109,9 +109,9 @@ void setEditableSizeAndTransform(
 )
 ```
 
-Informs the text input control about client position changes.
+通知文本输入控件客户端位置发生了变化。
 
-This method is called on when the input control should position itself in relation to the attached input client.
+当输入控件应相对于已连接输入客户端定位自身时，会调用此方法。
 
 ### setEditingState
 
@@ -119,9 +119,9 @@ This method is called on when the input control should position itself in relati
 void setEditingState(TextEditingValue value)
 ```
 
-Informs the text input control about editing state changes.
+通知文本输入控件编辑状态发生了变化。
 
-This method is called when the editing state of the attached input client has changed.
+当已连接输入客户端的编辑状态发生变化时，会调用此方法。
 
 ### setSelectionRects
 
@@ -129,9 +129,9 @@ This method is called when the editing state of the attached input client has ch
 void setSelectionRects(List<SelectionRect> selectionRects)
 ```
 
-Informs the text input control about selection area changes.
+通知文本输入控件选区区域发生了变化。
 
-This method is called when the attached input client's selection area changes.
+当已连接输入客户端的选区区域发生变化时，会调用此方法。
 
 ### setStyle
 
@@ -145,9 +145,9 @@ void setStyle({
 })
 ```
 
-Informs the text input control about text style changes.
+通知文本输入控件文本样式发生了变化。
 
-This method is called on the when the attached input client's text style changes.
+当已连接输入客户端的文本样式发生变化时，会调用此方法。
 
 ### show
 
@@ -155,9 +155,9 @@ This method is called on the when the attached input client's text style changes
 void show()
 ```
 
-Requests that the text input control is shown.
+请求显示文本输入控件。
 
-This method is called when the input control should become visible.
+当输入控件应变为可见时，会调用此方法。
 
 ### updateConfig
 
@@ -165,9 +165,9 @@ This method is called when the input control should become visible.
 void updateConfig(TextInputConfiguration configuration)
 ```
 
-Informs the text input control about input configuration changes.
+通知文本输入控件输入配置发生了变化。
 
-This method is called when the configuration of the attached input client has changed.
+当已连接输入客户端的配置发生变化时，会调用此方法。
 
 ### updateStyle
 
@@ -175,7 +175,7 @@ This method is called when the configuration of the attached input client has ch
 void updateStyle(TextInputStyle style)
 ```
 
-Informs the text input control about text style changes.
+通知文本输入控件文本样式发生了变化。
 
-This method is called on the when the attached input client's text style changes.
+当已连接输入客户端的文本样式发生变化时，会调用此方法。
 

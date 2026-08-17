@@ -3,13 +3,13 @@ title: KeyUpEvent
 slug: KeyUpEvent-class
 ---
 
-An event indicating that the user has released a key on the keyboard.
+表示用户释放键盘上某个键的事件。
 
-See also:
+另请参阅：
 
-- [KeyDownEvent], a key event representing the user pressing a key.
-- [KeyRepeatEvent], a key event representing the user holding a key, causing repeated events.
-- [HardwareKeyboard], which produces this event.
+- [KeyDownEvent]，表示用户按下某个键的按键事件。
+- [KeyRepeatEvent]，表示用户按住某个键、导致重复事件发生的按键事件。
+- [HardwareKeyboard]，产生此事件的类。
 
 ## 构造函数
 
@@ -25,5 +25,5 @@ const KeyUpEvent({
 })
 ```
 
-Creates a key event that represents the user pressing a key.
-
+创建一个表示用户按下某个键的按键事件。
+</content>

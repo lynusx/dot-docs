@@ -3,9 +3,9 @@ title: ClipboardData
 slug: ClipboardData-class
 ---
 
-Data stored on the system clipboard.
+存储在系统剪贴板上的数据。
 
-The system clipboard can contain data of various media types. This data structure currently supports only plain text data, in the [text] property.
+系统剪贴板可以包含各种媒体类型的数据。此数据结构目前仅支持纯文本数据，存放在 [text] 属性中。
 
 ## 构造函数
 
@@ -15,10 +15,9 @@ The system clipboard can contain data of various media types. This data structur
 const ClipboardData({required String? text})
 ```
 
-Creates data for the system clipboard.
+为系统剪贴板创建数据。
 
 ## 实例属性
 
 ### text
-Plain text variant of this clipboard data.
-
+此剪贴板数据的纯文本形式。

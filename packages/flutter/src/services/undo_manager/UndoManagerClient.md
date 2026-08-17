@@ -3,17 +3,17 @@ title: UndoManagerClient
 slug: UndoManagerClient-mixin
 ---
 
-An interface to receive events from a native UndoManager.
+用于接收来自原生 UndoManager 事件的接口。
 
 ## 实例属性
 
 ### canRedo
-no setter
-Will be true if there are future values on the stack.
+无设置器（setter）
+如果栈中存在未来值，则为 true。
 
 ### canUndo
-no setter
-Will be true if there are past values on the stack.
+无设置器（setter）
+如果栈中存在过去值，则为 true。
 
 ## 实例方法
 
@@ -23,9 +23,9 @@ Will be true if there are past values on the stack.
 void handlePlatformUndo(UndoDirection direction)
 ```
 
-Requests that the client perform an undo or redo operation.
+请求客户端执行撤销或重做操作。
 
-Currently only used on iOS 9+ when the undo or redo methods are invoked by the platform. For example, when using three-finger swipe gestures, the iPad keyboard, or voice control.
+目前仅在 iOS 9+ 上、平台调用撤销或重做方法时使用。例如，当使用三指滑动手势、iPad 键盘或语音控制时。
 
 ### redo
 
@@ -33,7 +33,7 @@ Currently only used on iOS 9+ when the undo or redo methods are invoked by the p
 void redo()
 ```
 
-Updates the value on the stack to the next value.
+将栈中的值更新为下一个值。
 
 ### undo
 
@@ -41,5 +41,5 @@ Updates the value on the stack to the next value.
 void undo()
 ```
 
-Reverts the value on the stack to the previous value.
+将栈中的值还原为上一个值。
 

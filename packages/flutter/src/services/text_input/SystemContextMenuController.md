@@ -3,21 +3,21 @@ title: SystemContextMenuController
 slug: SystemContextMenuController-class
 ---
 
-Allows access to the system context menu.
+用于访问系统上下文菜单。
 
-The context menu is the menu that appears, for example, when doing text selection. Flutter typically draws this menu itself, but this class deals with the platform-rendered context menu.
+上下文菜单是指，例如在进行文本选择时出现的菜单。Flutter 通常会自行绘制此菜单，但此类处理的是由平台渲染的上下文菜单。
 
-Only one instance can be visible at a time. Calling [show] while the system context menu is already visible will hide it and show it again at the new [Rect]. An instance that is hidden is informed via [onSystemHide].
+同一时间只能显示一个实例。如果系统上下文菜单已经显示，再次调用 [show] 会先将其隐藏，然后在新的 [Rect] 处重新显示。被隐藏的实例会通过 [onSystemHide] 收到通知。
 
-Currently this system context menu is bound to text input. The buttons that are shown and the actions they perform are dependent on the currently active [TextInputConnection]. Using this without an active [TextInputConnection] is a noop.
+目前，此系统上下文菜单与文本输入相绑定。显示的按钮及其执行的操作取决于当前活跃的 [TextInputConnection]。在没有活跃 [TextInputConnection] 的情况下使用此功能不会产生任何效果。
 
-Call [dispose] when no longer needed.
+不再需要时应调用 [dispose]。
 
-See also:
+另请参阅：
 
-- [ContextMenuController], which controls Flutter-drawn context menus.
-- [SystemContextMenu], which wraps this functionality in a widget.
-- [MediaQuery.maybeSupportsShowingSystemContextMenu], which indicates whether the system context menu is supported.
+- [ContextMenuController]，用于控制由 Flutter 绘制的上下文菜单。
+- [SystemContextMenu]，将此功能封装为一个组件。
+- [MediaQuery.maybeSupportsShowingSystemContextMenu]，指示是否支持系统上下文菜单。
 
 ## 构造函数
 
@@ -27,22 +27,22 @@ See also:
 SystemContextMenuController({VoidCallback? onSystemHide})
 ```
 
-Creates an instance of [SystemContextMenuController].
+创建一个 [SystemContextMenuController] 实例。
 
-Not shown until [show] is called.
+在调用 [show] 之前不会显示。
 
 ## 实例属性
 
 ### isVisible
-no setter
-Indicates whether the system context menu managed by this controller is currently being displayed to the user.
+无设置器（setter）
+指示此控制器管理的系统上下文菜单当前是否正在向用户显示。
 
 ### onSystemHide
-Called when the system has hidden the context menu.
+当系统隐藏上下文菜单时调用。
 
-For example, tapping outside of the context menu typically causes the system to hide it directly. Flutter is made aware that the context menu is no longer visible through this callback.
+例如，点击上下文菜单外部区域通常会导致系统直接隐藏它。Flutter 通过此回调得知上下文菜单已不再可见。
 
-This is not called when [show]ing a new system context menu causes another to be hidden.
+当显示新的系统上下文菜单导致另一个菜单被隐藏时，不会调用此回调。
 
 ## 实例方法
 
@@ -52,7 +52,7 @@ This is not called when [show]ing a new system context menu causes another to be
 void dispose()
 ```
 
-Used to release resources when this instance will never be used again.
+用于在此实例将不再被使用时释放资源。
 
 ### hide
 
@@ -60,16 +60,16 @@ Used to release resources when this instance will never be used again.
 Future<void> hide()
 ```
 
-Hides this system context menu.
+隐藏此系统上下文菜单。
 
-If this hasn't been shown, or if another instance has hidden this menu, does nothing.
+如果该菜单尚未显示，或已被另一个实例隐藏，则不执行任何操作。
 
-Currently this is only supported on iOS 16.0 and later.
+目前仅支持 iOS 16.0 及以上版本。
 
-See also:
+另请参阅：
 
-- [show], which shows the menu hidden by this method.
-- [MediaQuery.supportsShowingSystemContextMenu], which indicates whether the system context menu is supported on the current platform.
+- [show]，用于显示被此方法隐藏的菜单。
+- [MediaQuery.supportsShowingSystemContextMenu]，指示当前平台是否支持系统上下文菜单。
 
 ### show
 
@@ -77,20 +77,20 @@ See also:
 Future<void> show(Rect targetRect)
 ```
 
-Shows the system context menu anchored on the given [Rect].
+在给定的 [Rect] 处锚定显示系统上下文菜单。
 
-Currently only supported on iOS 16.0 and later. Check [MediaQuery.maybeSupportsShowingSystemContextMenu] before calling this.
+目前仅支持 iOS 16.0 及以上版本。调用此方法前请检查 [MediaQuery.maybeSupportsShowingSystemContextMenu]。
 
-The [Rect] represents what the context menu is pointing to. For example, for some text selection, this would be the selection [Rect].
+[Rect] 表示上下文菜单所指向的位置。例如，对于某段文本选择，这就是选区的 [Rect]。
 
-Currently this system context menu is bound to text input. Using this without an active [TextInputConnection] will be a noop.
+目前，此系统上下文菜单与文本输入相绑定。在没有活跃 [TextInputConnection] 的情况下使用此功能不会产生任何效果。
 
-There can only be one system context menu visible at a time. Calling this while another system context menu is already visible will remove the old menu before showing the new menu.
+同一时间只能显示一个系统上下文菜单。如果另一个系统上下文菜单已经显示，再次调用此方法会先移除旧菜单，然后再显示新菜单。
 
-See also:
+另请参阅：
 
-- [hide], which hides the menu shown by this method.
-- [MediaQuery.supportsShowingSystemContextMenu], which indicates whether this method is supported on the current platform.
+- [hide]，用于隐藏由此方法显示的菜单。
+- [MediaQuery.supportsShowingSystemContextMenu]，指示当前平台是否支持此方法。
 
 ### showWithItems
 
@@ -101,20 +101,20 @@ Future<void> showWithItems(
 )
 ```
 
-Shows the system context menu anchored on the given [Rect] with the given buttons.
+在给定的 [Rect] 处锚定显示带有给定按钮的系统上下文菜单。
 
-Currently only supported on iOS 16.0 and later. Check [MediaQuery.maybeSupportsShowingSystemContextMenu] before calling this.
+目前仅支持 iOS 16.0 及以上版本。调用此方法前请检查 [MediaQuery.maybeSupportsShowingSystemContextMenu]。
 
-The [Rect] represents what the context menu is pointing to. For example, for some text selection, this would be the selection [Rect].
+[Rect] 表示上下文菜单所指向的位置。例如，对于某段文本选择，这就是选区的 [Rect]。
 
-`items` specifies the buttons that appear in the menu. The buttons that appear in the menu will be exactly as given and will not automatically update based on the state of the input field. See [SystemContextMenu.getDefaultItems] for the default items for a given [EditableTextState].
+`items` 指定菜单中显示的按钮。菜单中显示的按钮将与给定内容完全一致，不会根据输入框的状态自动更新。有关给定 [EditableTextState] 的默认条目，请参阅 [SystemContextMenu.getDefaultItems]。
 
-Currently this system context menu is bound to text input. Using this without an active [TextInputConnection] will be a noop.
+目前，此系统上下文菜单与文本输入相绑定。在没有活跃 [TextInputConnection] 的情况下使用此功能不会产生任何效果。
 
-There can only be one system context menu visible at a time. Calling this while another system context menu is already visible will remove the old menu before showing the new menu.
+同一时间只能显示一个系统上下文菜单。如果另一个系统上下文菜单已经显示，再次调用此方法会先移除旧菜单，然后再显示新菜单。
 
-See also:
+另请参阅：
 
-- [hide], which hides the menu shown by this method.
-- [MediaQuery.supportsShowingSystemContextMenu], which indicates whether this method is supported on the current platform.
+- [hide]，用于隐藏由此方法显示的菜单。
+- [MediaQuery.supportsShowingSystemContextMenu]，指示当前平台是否支持此方法。
 

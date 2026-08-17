@@ -3,13 +3,13 @@ title: RawKeyEventDataWeb
 slug: RawKeyEventDataWeb-class
 ---
 
-Platform-specific key event data for Web.
+Web 平台特定的按键事件数据。
 
-This class is DEPRECATED. Platform specific key event data will no longer available. See [KeyEvent] for what is available.
+此类已废弃。特定于平台的按键事件数据将不再可用。可用内容参见 [KeyEvent]。
 
-See also:
+另请参阅：
 
-- [RawKeyboard], which uses this interface to expose key data.
+- [RawKeyboard]，它使用此接口来暴露按键数据。
 
 ## 构造函数
 
@@ -25,89 +25,89 @@ const RawKeyEventDataWeb({
 })
 ```
 
-Creates a key event data structure specific for Web.
+创建一个 Web 特定的按键事件数据结构。
 
 ## 静态属性
 
 ### modifierAlt
-This mask is used to check the [metaState] field to test whether one of the ALT modifier keys is pressed.
+此掩码用于检测 [metaState] 字段，判断某个 ALT 修饰键是否被按下。
 
-Use this value if you need to decode the [metaState] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [metaState] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 
 ### modifierCapsLock
-This mask is used to check the [metaState] field to test whether the CAPS LOCK modifier key is on.
+此掩码用于检测 [metaState] 字段，判断 CAPS LOCK 修饰键是否处于开启状态。
 
-Use this value if you need to decode the [metaState] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [metaState] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 
 ### modifierControl
-This mask is used to check the [metaState] field to test whether one of the CTRL modifier keys is pressed.
+此掩码用于检测 [metaState] 字段，判断某个 CTRL 修饰键是否被按下。
 
-Use this value if you need to decode the [metaState] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [metaState] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 
 ### modifierMeta
-This mask is used to check the [metaState] field to test whether one of the META modifier keys is pressed.
+此掩码用于检测 [metaState] 字段，判断某个 META 修饰键是否被按下。
 
-Use this value if you need to decode the [metaState] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [metaState] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 
 ### modifierNone
-No modifier keys are pressed in the [metaState] field.
+[metaState] 字段中没有任何修饰键被按下。
 
-Use this value if you need to decode the [metaState] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [metaState] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 
 ### modifierNumLock
-This mask is used to check the [metaState] field to test whether the NUM LOCK modifier key is on.
+此掩码用于检测 [metaState] 字段，判断 NUM LOCK 修饰键是否处于开启状态。
 
-Use this value if you need to decode the [metaState] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [metaState] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 
 ### modifierScrollLock
-This mask is used to check the [metaState] field to test whether the SCROLL LOCK modifier key is on.
+此掩码用于检测 [metaState] 字段，判断 SCROLL LOCK 修饰键是否处于开启状态。
 
-Use this value if you need to decode the [metaState] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [metaState] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 
 ### modifierShift
-This mask is used to check the [metaState] field to test whether one of the SHIFT modifier keys is pressed.
+此掩码用于检测 [metaState] 字段，判断某个 SHIFT 修饰键是否被按下。
 
-Use this value if you need to decode the [metaState] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [metaState] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 
 ## 实例属性
 
 ### code
-The `KeyboardEvent.code` corresponding to this event.
+与此事件对应的 `KeyboardEvent.code`。
 
-The [code] represents a physical key on the keyboard, a value that isn't altered by keyboard layout or the state of the modifier keys.
+[code] 代表键盘上的一个物理按键，其值不会因键盘布局或修饰键的状态而改变。
 
-See <https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code> for more information.
+更多信息参见 <https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code>。
 
 ### key
-The `KeyboardEvent.key` corresponding to this event.
+与此事件对应的 `KeyboardEvent.key`。
 
-The [key] represents the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.
+[key] 代表用户按下的按键，会考虑到 Shift 等修饰键的状态，以及键盘的区域设置和布局。
 
-See <https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key> for more information.
+更多信息参见 <https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key>。
 
 ### keyCode
-The `KeyboardEvent.keyCode` corresponding to this event.
+与此事件对应的 `KeyboardEvent.keyCode`。
 
-See <https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode> for more information.
+更多信息参见 <https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode>。
 
 ### location
-The `KeyboardEvent.location` corresponding to this event.
+与此事件对应的 `KeyboardEvent.location`。
 
-The [location] represents the location of the key on the keyboard or other input device, such as left or right modifier keys, or Numpad keys.
+[location] 代表按键在键盘或其他输入设备上的位置，例如左右修饰键，或数字键盘上的按键。
 
-See <https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/location> for more information.
+更多信息参见 <https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/location>。
 
 ### metaState
-The modifiers that were present when the key event occurred.
+按键事件发生时存在的修饰键状态。
 
-See `lib/src/engine/keyboard.dart` in the web engine for the numerical values of the [metaState]. These constants are also replicated as static constants in this class.
+[metaState] 的数值参见 Web 引擎中的 `lib/src/engine/keyboard.dart`。这些常量在此类中也以静态常量的形式被复制了一份。
 
-See also:
+另请参阅：
 
-- [modifiersPressed], which returns a Map of currently pressed modifiers and their keyboard side.
-- [isModifierPressed], to see if a specific modifier is pressed.
-- [isControlPressed], to see if a CTRL key is pressed.
-- [isShiftPressed], to see if a SHIFT key is pressed.
-- [isAltPressed], to see if an ALT key is pressed.
-- [isMetaPressed], to see if a META key is pressed.
+- [modifiersPressed]，返回一个映射（Map），表示当前被按下的修饰键及其所在的键盘侧。
+- [isModifierPressed]，用于查看某个特定修饰键是否被按下。
+- [isControlPressed]，用于查看 CTRL 键是否被按下。
+- [isShiftPressed]，用于查看 SHIFT 键是否被按下。
+- [isAltPressed]，用于查看 ALT 键是否被按下。
+- [isMetaPressed]，用于查看 META 键是否被按下。
 

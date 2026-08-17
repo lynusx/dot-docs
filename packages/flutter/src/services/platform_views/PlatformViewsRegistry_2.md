@@ -3,9 +3,9 @@ title: PlatformViewsRegistry
 slug: PlatformViewsRegistry-class
 ---
 
-A registry responsible for generating unique identifier for platform views.
+一个负责为平台视图生成唯一标识符的注册表。
 
-A Flutter application has a single [PlatformViewsRegistry] which can be accesses through the [platformViewsRegistry] getter.
+一个 Flutter 应用只有一个 [PlatformViewsRegistry]，可以通过 [platformViewsRegistry] 获取器访问它。
 
 ## 实例方法
 
@@ -15,9 +15,9 @@ A Flutter application has a single [PlatformViewsRegistry] which can be accesses
 int getNextPlatformViewId()
 ```
 
-Allocates a unique identifier for a platform view.
+为平台视图分配一个唯一标识符。
 
-A platform view identifier can refer to a platform view that was never created, a platform view that was disposed, or a platform view that is alive.
+平台视图标识符可以指向一个从未创建过的平台视图、一个已被销毁的平台视图，或一个处于存活状态的平台视图。
 
-Typically a platform view identifier is passed to a platform view widget which creates the platform view and manages its lifecycle.
+平台视图标识符通常会被传给平台视图组件，由该组件负责创建平台视图并管理其生命周期。
 

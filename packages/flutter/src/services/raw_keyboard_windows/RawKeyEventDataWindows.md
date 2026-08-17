@@ -3,15 +3,15 @@ title: RawKeyEventDataWindows
 slug: RawKeyEventDataWindows-class
 ---
 
-Platform-specific key event data for Windows.
+Windows 平台特定的按键事件数据。
 
-This class is DEPRECATED. Platform specific key event data will no longer available. See [KeyEvent] for what is available.
+此类已废弃。特定于平台的按键事件数据将不再可用。可用内容参见 [KeyEvent]。
 
-This object contains information about key events obtained from Windows's win32 API.
+此对象包含从 Windows 的 win32 API 获取的按键事件信息。
 
-See also:
+另请参阅：
 
-- [RawKeyboard], which uses this interface to expose key data.
+- [RawKeyboard]，它使用此接口来暴露按键数据。
 
 ## 构造函数
 
@@ -26,99 +26,99 @@ const RawKeyEventDataWindows({
 })
 ```
 
-Creates a key event data structure specific for Windows.
+创建一个 Windows 特定的按键事件数据结构。
 
 ## 静态属性
 
 ### modifierAlt
-This mask is used to check the [modifiers] field to test whether one of the ALT modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断某个 ALT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierCaps
-This mask is used to check the [modifiers] field to test whether the CAPS LOCK key is pressed.
+此掩码用于检测 [modifiers] 字段，判断 CAPS LOCK 键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierControl
-This mask is used to check the [modifiers] field to test whether one of the CTRL modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断某个 CTRL 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierLeftAlt
-This mask is used to check the [modifiers] field to test whether the left ALT modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断左侧 ALT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierLeftControl
-This mask is used to check the [modifiers] field to test whether the left CTRL modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断左侧 CTRL 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierLeftMeta
-This mask is used to check the [modifiers] field to test whether the left WIN modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断左侧 WIN 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierLeftShift
-This mask is used to check the [modifiers] field to test whether the left SHIFT modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断左侧 SHIFT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierNumLock
-This mask is used to check the [modifiers] field to test whether the NUM LOCK key is pressed.
+此掩码用于检测 [modifiers] 字段，判断 NUM LOCK 键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierRightAlt
-This mask is used to check the [modifiers] field to test whether the right ALT modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断右侧 ALT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierRightControl
-This mask is used to check the [modifiers] field to test whether the right CTRL modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断右侧 CTRL 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierRightMeta
-This mask is used to check the [modifiers] field to test whether the right WIN modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断右侧 WIN 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierRightShift
-This mask is used to check the [modifiers] field to test whether the right SHIFT modifier key is pressed.
+此掩码用于检测 [modifiers] 字段，判断右侧 SHIFT 修饰键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierScrollLock
-This mask is used to check the [modifiers] field to test whether the SCROLL LOCK key is pressed.
+此掩码用于检测 [modifiers] 字段，判断 SCROLL LOCK 键是否被按下。
 
 {@macro flutter.services.RawKeyEventDataWindows.modifierShift}
 
 ### modifierShift
-This mask is used to check the [modifiers] field to test whether one of the SHIFT modifier keys is pressed.
+此掩码用于检测 [modifiers] 字段，判断某个 SHIFT 修饰键是否被按下。
 
 {@template flutter.services.RawKeyEventDataWindows.modifierShift}
-Use this value if you need to decode the [modifiers] field yourself, but it's much easier to use [isModifierPressed] if you just want to know if a modifier is pressed.
+如果需要自行解码 [modifiers] 字段可使用此值，但如果只是想知道某个修饰键是否被按下，使用 [isModifierPressed] 会容易得多。
 {@endtemplate}
 
 ## 实例属性
 
 ### characterCodePoint
-The Unicode code point represented by the key event, if any.
+按键事件所代表的 Unicode 码位（如果有的话）。
 
-If there is no Unicode code point, this value is zero.
+如果没有 Unicode 码位，则此值为 0。
 
 ### keyCode
-The hardware key code corresponding to this key event.
+此按键事件对应的硬件按键代码。
 
-This is the physical key that was pressed, not the Unicode character. See [characterCodePoint] for the Unicode character.
+这是被按下的物理按键，而不是 Unicode 字符。Unicode 字符参见 [characterCodePoint]。
 
 ### modifiers
-A mask of the current modifiers. The modifier values must be in sync with the Windows embedder. See: https://github.com/flutter/flutter/blob/230240c56880f2c19bf92d2c32203b064054f173/engine/src/flutter/shell/platform/windows/keyboard_key_channel_handler.cc#L44
+当前修饰键的掩码。修饰键的取值必须与 Windows 嵌入层保持同步。参见：https://github.com/flutter/flutter/blob/230240c56880f2c19bf92d2c32203b064054f173/engine/src/flutter/shell/platform/windows/keyboard_key_channel_handler.cc#L44
 
 ### scanCode
-The hardware scan code id corresponding to this key event.
+此按键事件对应的硬件扫描代码 ID。
 
-These values are not reliable and vary from device to device, so this information is mainly useful for debugging.
+这些值并不可靠，且因设备而异，因此这些信息主要用于调试。
 

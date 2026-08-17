@@ -3,9 +3,9 @@ title: StringCodec
 slug: StringCodec-class
 ---
 
-[MessageCodec] with UTF-8 encoded String messages.
+使用 UTF-8 编码的 String 消息的 [MessageCodec]。
 
-On Android, messages will be represented using `java.util.String`. On iOS, messages will be represented using `NSString`.
+在 Android 上，消息将使用 `java.util.String` 表示。在 iOS 上，消息将使用 `NSString` 表示。
 
 ## 构造函数
 
@@ -15,5 +15,5 @@ On Android, messages will be represented using `java.util.String`. On iOS, messa
 const StringCodec()
 ```
 
-Creates a [MessageCodec] with UTF-8 encoded String messages.
+创建一个使用 UTF-8 编码的 String 消息的 [MessageCodec]。
 

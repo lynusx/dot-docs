@@ -3,7 +3,7 @@ title: MethodCall
 slug: MethodCall-class
 ---
 
-A command object representing the invocation of a named method.
+一个命令对象，表示对某个具名方法的调用。
 
 ## 构造函数
 
@@ -13,17 +13,16 @@ A command object representing the invocation of a named method.
 const MethodCall(String method, [dynamic arguments])
 ```
 
-Creates a [MethodCall] representing the invocation of [method] with the specified [arguments].
+创建一个 [MethodCall]，表示使用指定的 [arguments] 调用 [method]。
 
 ## 实例属性
 
 ### arguments
-The arguments for the method.
+该方法的参数。
 
-Must be a valid value for the [MethodCodec] used.
+必须是所使用的 [MethodCodec] 的有效值。
 
-This property is `dynamic`, which means type-checking is skipped when accessing this property. To minimize the risk of type errors at runtime, the value should be cast to `Object?` when accessed.
+此属性为 `dynamic` 类型，这意味着访问该属性时会跳过类型检查。为了将运行时类型错误的风险降到最低，访问该值时应将其转换为 `Object?`。
 
 ### method
-The name of the method to be called.
-
+要调用的方法名称。

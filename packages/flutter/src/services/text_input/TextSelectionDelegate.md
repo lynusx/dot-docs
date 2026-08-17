@@ -3,49 +3,49 @@ title: TextSelectionDelegate
 slug: TextSelectionDelegate-mixin
 ---
 
-A mixin for manipulating the selection, provided for toolbar or shortcut keys.
+用于操纵选区的一个 mixin，供工具栏或快捷键使用。
 
 ## 实例属性
 
 ### copyEnabled
-no setter
-Whether copy is enabled.
+无设置器（setter）
+是否启用复制。
 
 ### cutEnabled
-no setter
-Whether cut is enabled.
+无设置器（setter）
+是否启用剪切。
 
 ### liveTextInputEnabled
-no setter
-Whether Live Text input is enabled.
+无设置器（setter）
+是否启用实时文本（Live Text）输入。
 
-See also:
-- [LiveText], where the availability of Live Text input can be obtained.
-- [LiveTextInputStatusNotifier], where the status of Live Text can be listened to.
+另请参阅：
+- [LiveText]，可从中获取实时文本输入的可用性。
+- [LiveTextInputStatusNotifier]，可从中监听实时文本的状态。
 
 ### lookUpEnabled
-no setter
-Whether look up is enabled.
+无设置器（setter）
+是否启用查询。
 
 ### pasteEnabled
-no setter
-Whether paste is enabled.
+无设置器（setter）
+是否启用粘贴。
 
 ### searchWebEnabled
-no setter
-Whether search web is enabled.
+无设置器（setter）
+是否启用网页搜索。
 
 ### selectAllEnabled
-no setter
-Whether select all is enabled.
+无设置器（setter）
+是否启用全选。
 
 ### shareEnabled
-no setter
-Whether share is enabled.
+无设置器（setter）
+是否启用分享。
 
 ### textEditingValue
-no setter
-Gets the current text input.
+无设置器（setter）
+获取当前的文本输入。
 
 ## 实例方法
 
@@ -55,7 +55,7 @@ Gets the current text input.
 void bringIntoView(TextPosition position)
 ```
 
-Brings the provided [TextPosition] into the visible area of the text input.
+将给定的 [TextPosition] 带入文本输入的可见区域。
 
 ### copySelection
 
@@ -63,9 +63,9 @@ Brings the provided [TextPosition] into the visible area of the text input.
 void copySelection(SelectionChangedCause cause)
 ```
 
-Copy current selection to [Clipboard].
+将当前选区复制到 [Clipboard]。
 
-If [cause] is [SelectionChangedCause.toolbar], the position of [bringIntoView] to selection will be called and hide toolbar.
+如果 [cause] 为 [SelectionChangedCause.toolbar]，将调用把选区带入可见区域的 [bringIntoView]，并隐藏工具栏。
 
 ### cutSelection
 
@@ -73,9 +73,9 @@ If [cause] is [SelectionChangedCause.toolbar], the position of [bringIntoView] t
 void cutSelection(SelectionChangedCause cause)
 ```
 
-Cut current selection to [Clipboard].
+将当前选区剪切到 [Clipboard]。
 
-If and only if [cause] is [SelectionChangedCause.toolbar], the toolbar will be hidden and the current selection will be scrolled into view.
+当且仅当 [cause] 为 [SelectionChangedCause.toolbar] 时，工具栏会被隐藏，并将当前选区滚动到可见区域。
 
 ### hideToolbar
 
@@ -83,9 +83,9 @@ If and only if [cause] is [SelectionChangedCause.toolbar], the toolbar will be h
 void hideToolbar([bool hideHandles = true])
 ```
 
-Hides the text selection toolbar.
+隐藏文本选择工具栏。
 
-By default, hideHandles is true, and the toolbar is hidden along with its handles. If hideHandles is set to false, then the toolbar will be hidden but the handles will remain.
+默认情况下 hideHandles 为 true，工具栏会连同其手柄（handle）一起隐藏。如果将 hideHandles 设为 false，则工具栏会被隐藏，但手柄会保留。
 
 ### pasteText
 
@@ -93,11 +93,11 @@ By default, hideHandles is true, and the toolbar is hidden along with its handle
 Future<void> pasteText(SelectionChangedCause cause)
 ```
 
-Paste text from [Clipboard].
+从 [Clipboard] 粘贴文本。
 
-If there is currently a selection, it will be replaced.
+如果当前存在选区，该选区将被替换。
 
-If and only if [cause] is [SelectionChangedCause.toolbar], the toolbar will be hidden and the current selection will be scrolled into view.
+当且仅当 [cause] 为 [SelectionChangedCause.toolbar] 时，工具栏会被隐藏，并将当前选区滚动到可见区域。
 
 ### selectAll
 
@@ -105,9 +105,9 @@ If and only if [cause] is [SelectionChangedCause.toolbar], the toolbar will be h
 void selectAll(SelectionChangedCause cause)
 ```
 
-Set the current selection to contain the entire text value.
+将当前选区设置为包含整个文本值。
 
-If and only if [cause] is [SelectionChangedCause.toolbar], the selection will be scrolled into view.
+当且仅当 [cause] 为 [SelectionChangedCause.toolbar] 时，选区会被滚动到可见区域。
 
 ### userUpdateTextEditingValue
 
@@ -118,11 +118,11 @@ void userUpdateTextEditingValue(
 )
 ```
 
-Indicates that the user has requested the delegate to replace its current text editing state with [value].
+表示用户已请求委托对象（delegate）将其当前文本编辑状态替换为 [value]。
 
-The new [value] is treated as user input and thus may subject to input formatting.
+新的 [value] 会被视为用户输入，因此可能会被应用输入格式化处理。
 
-See also:
+另请参阅：
 
-- [EditableTextState.userUpdateTextEditingValue]: an implementation that applies additional pre-processing to the specified [value], before updating the text editing state.
+- [EditableTextState.userUpdateTextEditingValue]：一个在更新文本编辑状态之前，会对指定的 [value] 应用额外预处理的实现。
 

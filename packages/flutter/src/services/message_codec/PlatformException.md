@@ -3,13 +3,13 @@ title: PlatformException
 slug: PlatformException-class
 ---
 
-Thrown to indicate that a platform interaction failed in the platform plugin.
+当平台交互在平台插件中失败时抛出。
 
-See also:
+另请参阅：
 
-- [MethodCodec], which throws a [PlatformException], if a received result envelope represents an error.
-- [MethodChannel.invokeMethod], which completes the returned future with a [PlatformException], if invoking the platform plugin method results in an error envelope.
-- [EventChannel.receiveBroadcastStream], which emits [PlatformException]s as error events, whenever an event received from the platform plugin is wrapped in an error envelope.
+- [MethodCodec]，如果收到的结果信封（envelope）表示一个错误，它会抛出 [PlatformException]。
+- [MethodChannel.invokeMethod]，如果调用平台插件方法产生了错误信封，它会以 [PlatformException] 完成返回的 future。
+- [EventChannel.receiveBroadcastStream]，每当从平台插件收到的事件被包装在错误信封中时，它都会以 [PlatformException] 的形式发出错误事件。
 
 ## 构造函数
 
@@ -24,27 +24,27 @@ PlatformException({
 })
 ```
 
-Creates a [PlatformException] with the specified error [code] and optional [message], and with the optional error [details] which must be a valid value for the [MethodCodec] involved in the interaction.
+创建一个 [PlatformException]，包含指定的错误码 [code] 和可选的错误消息 [message]，以及可选的错误详情 [details]（该详情必须是本次交互所用 [MethodCodec] 的有效值）。
 
 ## 实例属性
 
 ### code
-An error code.
+错误码。
 
 ### details
-Error details, possibly null.
+错误详情，可能为 null。
 
-This property is `dynamic`, which means type-checking is skipped when accessing this property. To minimize the risk of type errors at runtime, the value should be cast to `Object?` when accessed.
+此属性为 `dynamic` 类型，这意味着访问该属性时会跳过类型检查。为了将运行时类型错误的风险降到最低，访问该值时应将其转换为 `Object?`。
 
 ### message
-A human-readable error message, possibly null.
+一条人类可读的错误消息，可能为 null。
 
 ### stacktrace
-Native stacktrace for the error, possibly null.
+该错误的原生堆栈跟踪，可能为 null。
 
-This contains the native platform stack trace, not the Dart stack trace.
+此字段包含的是原生平台的堆栈跟踪，而不是 Dart 的堆栈跟踪。
 
-The stack trace for Dart exceptions can be obtained using try-catch blocks, for example:
+Dart 异常的堆栈跟踪可以通过 try-catch 代码块获取，例如：
 
 ```dart
 try {
@@ -54,7 +54,7 @@ try {
 }
 ```
 
-On Android this field is populated when a `RuntimeException` or a subclass of it is thrown in the method call handler, as shown in the following example:
+在 Android 上，当方法调用处理程序中抛出 `RuntimeException` 或其子类时，会填充此字段，如以下示例所示：
 
 ```kotlin
 import androidx.annotation.NonNull
@@ -74,7 +74,7 @@ class MainActivity: FlutterActivity() {
 }
 ```
 
-It is also populated on Android if the method channel result is not serializable. If the result is not serializable, an exception gets thrown during the serialization process. This can be seen in the following example:
+如果方法通道的结果不可序列化，Android 上也会填充此字段。如果结果不可序列化，序列化过程中会抛出异常，如以下示例所示：
 
 ```kotlin
 import androidx.annotation.NonNull
@@ -94,9 +94,8 @@ class MainActivity: FlutterActivity() {
 }
 ```
 
-In the cases described above, the content of [stacktrace] will be the unprocessed output of calling `toString()` on the exception.
+在上述情况下，[stacktrace] 的内容将是对该异常调用 `toString()` 后未经处理的输出。
 
-MacOS, iOS, Linux and Windows don't support querying the native stacktrace.
+macOS、iOS、Linux 和 Windows 不支持查询原生堆栈跟踪。
 
-On custom Flutter embedders this value will be null on platforms that don't support querying the call stack.
-
+在自定义 Flutter 嵌入器（embedder）上，如果平台不支持查询调用栈，则此值将为 null。

@@ -3,11 +3,11 @@ title: KeyboardInsertedContent
 slug: KeyboardInsertedContent-class
 ---
 
-A class representing rich content (such as a PNG image) inserted via the system input method.
+一个表示通过系统输入法插入的富内容（如 PNG 图片）的类。
 
-The following data is represented in this class:
-- MIME Type
-- Bytes
+此类中表示了以下数据：
+- MIME 类型
+- 字节数据
 - URI
 
 ## 构造函数
@@ -22,9 +22,9 @@ const KeyboardInsertedContent({
 })
 ```
 
-Creates an object to represent content that is inserted from the virtual keyboard.
+创建一个对象，用于表示从虚拟键盘插入的内容。
 
-The mime type and URI will always be provided, but the bytedata may be null.
+mime 类型和 URI 总会被提供，但字节数据可能为 null。
 
 ### fromJson
 
@@ -32,20 +32,20 @@ The mime type and URI will always be provided, but the bytedata may be null.
 KeyboardInsertedContent.fromJson(Map<String, dynamic> metadata)
 ```
 
-Converts JSON received from the Flutter Engine into the Dart class.
+把从 Flutter 引擎接收到的 JSON 转换为此 Dart 类。
 
 ## 实例属性
 
 ### data
-The bytedata of the inserted content.
+所插入内容的字节数据。
 
 ### hasData
 no setter
-Convenience getter to check if bytedata is available for the inserted content.
+一个便捷的获取器，用于检查所插入内容是否有可用的字节数据。
 
 ### mimeType
-The mime type of the inserted content.
+所插入内容的 mime 类型。
 
 ### uri
-The URI (location) of the inserted content, usually a "content://" URI.
-
+所插入内容的 URI（位置），通常是一个 "content://" URI。
+</content>

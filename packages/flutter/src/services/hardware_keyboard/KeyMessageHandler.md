@@ -11,9 +11,9 @@ slug: KeyMessageHandler-typedef
 typedef KeyMessageHandler = bool Function(KeyMessage message)
 ```
 
-The signature for [KeyEventManager.keyMessageHandler].
+[KeyEventManager.keyMessageHandler] 的函数签名。
 
-A [KeyMessageHandler] processes a [KeyMessage] and returns whether the message is considered handled. Handled messages should not be propagated to other native components.
+[KeyMessageHandler] 处理一个 [KeyMessage]，并返回该消息是否被视为已处理。已处理的消息不应再传播给其他原生组件。
 
-This message handler signature is deprecated, and will be removed. There is no direct substitute planned, since this handler type will no longer be necessary once [RawKeyEvent] and associated APIs are removed.
-
+此消息处理程序签名已被弃用，将来会被移除。目前没有计划提供直接的替代方案，因为一旦 [RawKeyEvent] 及相关 API 被移除，此处理程序类型也将不再需要。
+</content>

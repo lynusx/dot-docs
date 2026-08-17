@@ -3,20 +3,20 @@ title: KeyMessage
 slug: KeyMessage-class
 ---
 
-The assembled information converted from a native key message.
+由原生按键消息转换、组装而成的信息。
 
-This class is deprecated, and will be removed. There is no direct substitute planned, since this class will no longer be necessary once [RawKeyEvent] and associated APIs are removed.
+此类已被弃用，将来会被移除。目前没有计划提供直接的替代方案，因为一旦 [RawKeyEvent] 及相关 API 被移除，此类也将不再需要。
 
-Native key messages, produced by physically pressing or releasing keyboard keys, are translated into two different event streams in Flutter:
+原生按键消息由物理按下或释放键盘按键产生，在 Flutter 中会被转换为两条不同的事件流：
 
-- The [KeyEvent] stream, represented by [KeyMessage.events] (recommended).
-- The [RawKeyEvent] stream, represented by [KeyMessage.rawEvent] (legacy, to be deprecated).
+- [KeyEvent] 流，由 [KeyMessage.events] 表示（推荐使用）。
+- [RawKeyEvent] 流，由 [KeyMessage.rawEvent] 表示（旧版，将被弃用）。
 
-Either the [KeyEvent] stream or the [RawKeyEvent] stream alone provides a complete description of the keyboard messages, but in different event models. Flutter is still transitioning from the legacy model to the new model, therefore it dispatches both streams simultaneously until the transition is completed. [KeyMessage] is used to bundle the stream segments of both models from a native key message together for the convenience of propagation.
+[KeyEvent] 流或 [RawKeyEvent] 流单独任意一个，都能完整地描述键盘消息，只不过采用了不同的事件模型。Flutter 目前仍在从旧模型过渡到新模型，因此在过渡完成之前会同时分发这两条事件流。[KeyMessage] 用于把来自同一个原生按键消息的两种模型的事件流片段捆绑在一起，方便传播。
 
-Typically, an application either processes [KeyMessage.events] or [KeyMessage.rawEvent], not both. For example, handling a [KeyMessage], means handling each event in [KeyMessage.events].
+通常，应用要么处理 [KeyMessage.events]，要么处理 [KeyMessage.rawEvent]，二者不会同时处理。例如，处理一个 [KeyMessage]，意味着处理 [KeyMessage.events] 中的每一个事件。
 
-In advanced cases, a widget needs to process both streams at the same time. For example, [FocusNode] has an `onKey` that dispatches [RawKeyEvent]s and an `onKeyEvent` that dispatches [KeyEvent]s. To processes a [KeyMessage], it first calls `onKeyEvent` with each [KeyEvent] of [events], and then `onKey` with [rawEvent]. All callbacks are invoked regardless of their [KeyEventResult]. Their results are combined into the result of the node using [combineKeyEventResults].
+在高级场景中，某个组件需要同时处理这两条事件流。例如，[FocusNode] 有一个分发 [RawKeyEvent] 的 `onKey`，以及一个分发 [KeyEvent] 的 `onKeyEvent`。要处理一个 [KeyMessage]，它会先用 [events] 中的每一个 [KeyEvent] 调用 `onKeyEvent`，然后再用 [rawEvent] 调用 `onKey`。所有回调都会被调用，无论它们的 [KeyEventResult] 是什么。它们的结果会通过 [combineKeyEventResults] 合并为该节点的最终结果。
 
 ```dart
 // ignore: deprecated_member_use
@@ -45,32 +45,32 @@ void handleMessage(FocusNode node, KeyMessage message) {
 const KeyMessage(List<KeyEvent> events, RawKeyEvent? rawEvent)
 ```
 
-Create a [KeyMessage] by providing all information.
+通过提供所有信息来创建一个 [KeyMessage]。
 
-The [events] might be empty.
+[events] 可能为空。
 
 ## 实例属性
 
 ### events
-The list of [KeyEvent]s converted from the native key message.
+从原生按键消息转换而来的 [KeyEvent] 列表。
 
-A native key message is converted into multiple [KeyEvent]s in a regular event model. The [events] might contain zero or any number of [KeyEvent]s.
+一条原生按键消息在规整化的事件模型中会被转换为多个 [KeyEvent]。[events] 可能包含零个或任意数量的 [KeyEvent]。
 
-See also:
+另请参阅：
 
-- [HardwareKeyboard], which describes the regular event model.
-- [HardwareKeyboard.addHandler], [KeyboardListener], [Focus.onKeyEvent], where [KeyEvent]s are commonly used.
+- [HardwareKeyboard]，描述了规整化事件模型。
+- [HardwareKeyboard.addHandler]、[KeyboardListener]、[Focus.onKeyEvent]，[KeyEvent] 常用于这些地方。
 
 ### rawEvent
-The native key message in the form of a raw key event.
+以原始按键事件形式呈现的原生按键消息。
 
-A native key message is sent to the framework in JSON and represented in a platform-specific form as [RawKeyEventData] and a platform-neutral form as [RawKeyEvent]. Their stream is not as regular as [KeyEvent]'s, but keeps as much native information and structure as possible.
+一条原生按键消息以 JSON 形式发送给框架，并以平台特定的形式表示为 [RawKeyEventData]，以平台中立的形式表示为 [RawKeyEvent]。它们的事件流不像 [KeyEvent] 那样规整，但会尽量保留原生信息和结构。
 
-The [rawEvent] field might be empty, for example, when the event converting system dispatches solitary synthesized events.
+[rawEvent] 字段可能为空，例如当事件转换系统分发孤立的合成事件时。
 
-The [rawEvent] field will be deprecated in the future.
+[rawEvent] 字段未来会被弃用。
 
-See also:
+另请参阅：
 
-- [RawKeyboard.addListener], [RawKeyboardListener], [Focus.onKey], where [RawKeyEvent]s are commonly used.
-
+- [RawKeyboard.addListener]、[RawKeyboardListener]、[Focus.onKey]，[RawKeyEvent] 常用于这些地方。
+</content>

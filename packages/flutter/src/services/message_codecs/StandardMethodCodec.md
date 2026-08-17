@@ -3,11 +3,11 @@ title: StandardMethodCodec
 slug: StandardMethodCodec-class
 ---
 
-[MethodCodec] using the Flutter standard binary encoding.
+使用 Flutter 标准二进制编码的 [MethodCodec]。
 
-The standard codec is guaranteed to be compatible with the corresponding standard codec for FlutterMethodChannels on the host platform. These parts of the Flutter SDK are evolved synchronously.
+该标准编解码器保证与宿主平台上 FlutterMethodChannel 所对应的标准编解码器兼容。Flutter SDK 的这些部分是同步演进的。
 
-Values supported as method arguments and result payloads are those supported by [StandardMessageCodec].
+作为方法参数和结果负载所支持的值，与 [StandardMessageCodec] 所支持的值相同。
 
 ## 构造函数
 
@@ -19,10 +19,10 @@ const StandardMethodCodec([
 ])
 ```
 
-Creates a [MethodCodec] using the Flutter standard binary encoding.
+创建一个使用 Flutter 标准二进制编码的 [MethodCodec]。
 
 ## 实例属性
 
 ### messageCodec
-The message codec that this method codec uses for encoding values.
+此方法编解码器用于编码值的消息编解码器。
 

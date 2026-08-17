@@ -3,5 +3,5 @@ title: kFuchsiaToLogicalKey
 slug: kFuchsiaToLogicalKey-variable
 ---
 
-Maps Fuchsia-specific IDs to the matching [LogicalKeyboardKey].
-
+把 Fuchsia 特有的 ID 映射到相应的 [LogicalKeyboardKey]。
+</content>

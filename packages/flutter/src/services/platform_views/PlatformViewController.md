@@ -3,29 +3,29 @@ title: PlatformViewController
 slug: PlatformViewController-class
 ---
 
-An interface for controlling a single platform view.
+用于控制单个平台视图的接口。
 
-Used by [PlatformViewSurface] to interface with the platform view it embeds.
+由 [PlatformViewSurface] 使用，以与其嵌入的平台视图进行交互。
 
 ## 实例属性
 
 ### awaitingCreation
-no setter
-True if [create] has not been successfully called the platform view.
+无设置器
+如果尚未在该平台视图上成功调用 [create]，则为 true。
 
-This can indicate either that [create] was never called, or that [create] was deferred for implementation-specific reasons.
+这可能表示 [create] 从未被调用过，也可能表示由于具体实现的原因，[create] 被推迟了。
 
-A `false` return value does not necessarily indicate that the [Future] returned by [create] has completed, only that creation has been started.
+返回值为 `false` 并不一定表示 [create] 返回的 [Future] 已经完成，而只表示创建过程已经开始。
 
 ### viewId
-no setter
-The viewId associated with this controller.
+无设置器
+与此控制器关联的 viewId。
 
-The viewId should always be unique and non-negative.
+viewId 应始终唯一且非负。
 
-See also:
+另请参阅：
 
-- [PlatformViewsRegistry], which is a helper for managing platform view IDs.
+- [PlatformViewsRegistry]，一个用于管理平台视图 ID 的辅助工具。
 
 ## 实例方法
 
@@ -35,7 +35,7 @@ See also:
 Future<void> clearFocus()
 ```
 
-Clears the view's focus on the platform side.
+在平台端清除该视图的焦点。
 
 ### create
 
@@ -43,11 +43,11 @@ Clears the view's focus on the platform side.
 Future<void> create({Size? size, Offset? position})
 ```
 
-Creates the platform view with the initial [size].
+以初始 [size] 创建该平台视图。
 
-[size] is the view's initial size in logical pixel. [size] can be omitted if the concrete implementation doesn't require an initial size to create the platform view.
+[size] 是该视图的初始大小，以逻辑像素为单位。如果具体实现在创建平台视图时不需要初始大小，则可以省略 [size]。
 
-[position] is the view's initial position in logical pixels. [position] can be omitted if the concrete implementation doesn't require an initial position.
+[position] 是该视图的初始位置，以逻辑像素为单位。如果具体实现不需要初始位置，则可以省略 [position]。
 
 ### dispatchPointerEvent
 
@@ -55,7 +55,7 @@ Creates the platform view with the initial [size].
 Future<void> dispatchPointerEvent(PointerEvent event)
 ```
 
-Dispatches the `event` to the platform view.
+将 `event` 派发给该平台视图。
 
 ### dispose
 
@@ -63,7 +63,7 @@ Dispatches the `event` to the platform view.
 Future<void> dispose()
 ```
 
-Disposes the platform view.
+释放该平台视图。
 
-The [PlatformViewController] is unusable after calling dispose.
+调用 dispose 之后，[PlatformViewController] 将不可再使用。
 

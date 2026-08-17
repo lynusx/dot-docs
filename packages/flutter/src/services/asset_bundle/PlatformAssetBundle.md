@@ -3,5 +3,4 @@ title: PlatformAssetBundle
 slug: PlatformAssetBundle-class
 ---
 
-An [AssetBundle] that loads resources using platform messages.
-
+一个通过平台消息加载资源的 [AssetBundle]。

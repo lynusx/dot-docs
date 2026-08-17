@@ -3,7 +3,7 @@ title: TextSelection
 slug: TextSelection-class
 ---
 
-A range of text that represents a selection.
+代表一个选区的文本范围。
 
 ## 构造函数
 
@@ -18,7 +18,7 @@ const TextSelection({
 })
 ```
 
-Creates a text selection.
+创建一个文本选区。
 
 ### collapsed
 
@@ -29,9 +29,9 @@ const TextSelection.collapsed({
 })
 ```
 
-Creates a collapsed selection at the given offset.
+在给定偏移量处创建一个折叠（collapsed）选区。
 
-A collapsed selection starts and ends at the same offset, which means it contains zero characters but instead serves as an insertion point in the text.
+折叠选区的起点和终点是同一个偏移量，因此它不包含任何字符，而是作为文本中的一个插入点。
 
 ### fromPosition
 
@@ -39,54 +39,54 @@ A collapsed selection starts and ends at the same offset, which means it contain
 TextSelection.fromPosition(TextPosition position)
 ```
 
-Creates a collapsed selection at the given text position.
+在给定的文本位置创建一个折叠选区。
 
-A collapsed selection starts and ends at the same offset, which means it contains zero characters but instead serves as an insertion point in the text.
+折叠选区的起点和终点是同一个偏移量，因此它不包含任何字符，而是作为文本中的一个插入点。
 
 ## 实例属性
 
 ### affinity
-If the text range is collapsed and has more than one visual location (e.g., occurs at a line break), which of the two locations to use when painting the caret.
+当文本范围已折叠且存在不止一个视觉位置时（例如出现在换行处），指定绘制光标时该使用两个位置中的哪一个。
 
 ### base
 no setter
-The position at which the selection originates.
+选区起始的位置。
 
 {@template flutter.services.TextSelection.TextAffinity}
-The [TextAffinity] of the resulting [TextPosition] is based on the relative logical position in the text to the other selection endpoint:
-- if [baseOffset] < [extentOffset], [base] will have [TextAffinity.downstream] and [extent] will have [TextAffinity.upstream].
-- if [baseOffset] > [extentOffset], [base] will have [TextAffinity.upstream] and [extent] will have [TextAffinity.downstream].
-- if [baseOffset] == [extentOffset], [base] and [extent] will both have the collapsed selection's [affinity].
+所得 [TextPosition] 的 [TextAffinity] 取决于该文本位置相对于另一个选区端点的逻辑位置：
+- 如果 [baseOffset] < [extentOffset]，[base] 的取值为 [TextAffinity.downstream]，[extent] 的取值为 [TextAffinity.upstream]。
+- 如果 [baseOffset] > [extentOffset]，[base] 的取值为 [TextAffinity.upstream]，[extent] 的取值为 [TextAffinity.downstream]。
+- 如果 [baseOffset] == [extentOffset]，[base] 和 [extent] 都取该折叠选区的 [affinity]。
 {@endtemplate}
 
-Might be larger than, smaller than, or equal to extent.
+可能大于、小于或等于 extent。
 
 ### baseOffset
-The offset at which the selection originates.
+选区起始处的偏移量。
 
-Might be larger than, smaller than, or equal to extent.
+可能大于、小于或等于 extent。
 
 ### extent
 no setter
-The position at which the selection terminates.
+选区终止的位置。
 
-When the user uses the arrow keys to adjust the selection, this is the value that changes. Similarly, if the current theme paints a caret on one side of the selection, this is the location at which to paint the caret.
+当用户使用方向键调整选区时，改变的正是这个值。同样，如果当前主题在选区一侧绘制光标，这里就是绘制光标的位置。
 
 {@macro flutter.services.TextSelection.TextAffinity}
 
-Might be larger than, smaller than, or equal to base.
+可能大于、小于或等于 base。
 
 ### extentOffset
-The offset at which the selection terminates.
+选区终止处的偏移量。
 
-When the user uses the arrow keys to adjust the selection, this is the value that changes. Similarly, if the current theme paints a caret on one side of the selection, this is the location at which to paint the caret.
+当用户使用方向键调整选区时，改变的正是这个值。同样，如果当前主题在选区一侧绘制光标，这里就是绘制光标的位置。
 
-Might be larger than, smaller than, or equal to base.
+可能大于、小于或等于 base。
 
 ### isDirectional
-Whether this selection has disambiguated its base and extent.
+此选区是否已经区分出了其 base 和 extent。
 
-On some platforms, the base and extent are not disambiguated until the first time the user adjusts the selection. At that point, either the start or the end of the selection becomes the base and the other one becomes the extent and is adjusted.
+在某些平台上，base 和 extent 在用户首次调整选区之前是不会被区分的。此时，选区的起点或终点之一会成为 base，另一个则成为 extent 并随之调整。
 
 ## 实例方法
 
@@ -101,7 +101,7 @@ TextSelection copyWith({
 })
 ```
 
-Creates a new [TextSelection] based on the current selection, with the provided parameters overridden.
+基于当前选区创建一个新的 [TextSelection]，并覆盖所提供的参数。
 
 ### expandTo
 
@@ -112,16 +112,16 @@ TextSelection expandTo(
 ])
 ```
 
-Returns the smallest [TextSelection] that this could expand to in order to include the given [TextPosition].
+返回能够扩展当前选区、以包含给定 [TextPosition] 的最小 [TextSelection]。
 
-If the given [TextPosition] is already inside of the selection, then returns `this` without change.
+如果给定的 [TextPosition] 已经在选区之内，则原样返回 `this`，不做改动。
 
-The returned selection will always be a strict superset of the current selection. In other words, the selection grows to include the given [TextPosition].
+返回的选区始终是当前选区的严格超集。换句话说，选区会扩大以包含给定的 [TextPosition]。
 
-If extentAtIndex is true, then the [TextSelection.extentOffset] will be placed at the given index regardless of the original order of it and [TextSelection.baseOffset]. Otherwise, their order will be preserved.
+如果 extentAtIndex 为 true，那么无论 [TextSelection.extentOffset] 与 [TextSelection.baseOffset] 原本的顺序如何，[TextSelection.extentOffset] 都会被放置在给定索引处。否则，它们的原有顺序会被保留。
 
-## Difference with [extendTo]
-In contrast with this method, [extendTo] is a pivot; it holds [TextSelection.baseOffset] fixed while moving [TextSelection.extentOffset] to the given [TextPosition]. It doesn't strictly grow the selection and may collapse it or flip its order.
+## 与 [extendTo] 的区别
+与此方法不同，[extendTo] 是一种"支点"式操作：它固定住 [TextSelection.baseOffset]，只把 [TextSelection.extentOffset] 移动到给定的 [TextPosition]。它并不严格地扩大选区，可能会使选区折叠或翻转其顺序。
 
 ### extendTo
 
@@ -129,10 +129,10 @@ In contrast with this method, [extendTo] is a pivot; it holds [TextSelection.bas
 TextSelection extendTo(TextPosition position)
 ```
 
-Keeping the selection's [TextSelection.baseOffset] fixed, pivot the [TextSelection.extentOffset] to the given [TextPosition].
+固定选区的 [TextSelection.baseOffset]，把 [TextSelection.extentOffset] 作为支点移动到给定的 [TextPosition]。
 
-In some cases, the [TextSelection.baseOffset] and [TextSelection.extentOffset] may flip during this operation, and/or the size of the selection may shrink.
+在某些情况下，此操作可能导致 [TextSelection.baseOffset] 和 [TextSelection.extentOffset] 互换，选区的大小也可能因此缩小。
 
-## Difference with [expandTo]
-In contrast with this method, [expandTo] is strictly growth; the selection is grown to include the given [TextPosition] and will never shrink.
+## 与 [expandTo] 的区别
+与此方法不同，[expandTo] 是严格的扩大操作：选区会被扩大以包含给定的 [TextPosition]，且不会缩小。
 

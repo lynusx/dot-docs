@@ -3,12 +3,12 @@ title: KeyboardKey
 slug: KeyboardKey-class
 ---
 
-A base class for all keyboard key types.
+所有键盘按键类型的基类。
 
-See also:
+另请参阅：
 
-- [PhysicalKeyboardKey], a class with static values that describe the keys that are returned from [RawKeyEvent.physicalKey].
-- [LogicalKeyboardKey], a class with static values that describe the keys that are returned from [RawKeyEvent.logicalKey].
+- [PhysicalKeyboardKey]，一个具有静态值的类，用于描述从 [RawKeyEvent.physicalKey] 返回的按键。
+- [LogicalKeyboardKey]，一个具有静态值的类，用于描述从 [RawKeyEvent.logicalKey] 返回的按键。
 
 ## 构造函数
 
@@ -18,5 +18,5 @@ See also:
 const KeyboardKey()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
-
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
+</content>

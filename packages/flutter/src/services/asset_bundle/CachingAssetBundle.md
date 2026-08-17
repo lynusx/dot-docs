@@ -3,11 +3,11 @@ title: CachingAssetBundle
 slug: CachingAssetBundle-class
 ---
 
-An [AssetBundle] that permanently caches string and structured resources that have been fetched.
+一个 [AssetBundle]，会永久缓存已获取的字符串和结构化资源。
 
-Strings (for [loadString] and [loadStructuredData]) are decoded as UTF-8. Data that is cached is cached for the lifetime of the asset bundle (typically the lifetime of the application).
+字符串（用于 [loadString] 和 [loadStructuredData]）以 UTF-8 解码。被缓存的数据会在资源包的生命周期内一直保留（通常也就是应用的生命周期）。
 
-Binary resources (from [load]) are not cached.
+二进制资源（来自 [load]）不会被缓存。
 
 ## 实例方法
 
@@ -21,13 +21,13 @@ Future<T> loadStructuredBinaryData(
 ```
 
 override
-Retrieve bytedata from the asset bundle, parse it with the given function, and return the function's result.
+从资源包中检索字节数据，用给定的函数解析它，并返回该函数的结果。
 
-The result of parsing the bytedata is cached (the bytedata itself is not). For any given `key`, the `parser` is only run the first time.
+解析字节数据得到的结果会被缓存（字节数据本身不会被缓存）。对于任意给定的 `key`，`parser` 只会在第一次调用时运行。
 
-Once the value has been successfully parsed, the future returned by this function for subsequent calls will be a [SynchronousFuture], which resolves its callback synchronously.
+一旦值被成功解析，此函数在后续调用中返回的 future 都会是一个 [SynchronousFuture]，其回调会被同步执行。
 
-Failures are not cached, and are returned as [Future]s with errors.
+失败不会被缓存，而是以带错误的 [Future] 形式返回。
 
 ### loadStructuredData
 
@@ -39,11 +39,10 @@ Future<T> loadStructuredData(
 ```
 
 override
-Retrieve a string from the asset bundle, parse it with the given function, and return the function's result.
+从资源包中检索字符串，用给定的函数解析它，并返回该函数的结果。
 
-The result of parsing the string is cached (the string itself is not, unless you also fetch it with [loadString]). For any given `key`, the `parser` is only run the first time.
+解析字符串得到的结果会被缓存（字符串本身不会被缓存，除非你也通过 [loadString] 获取过它）。对于任意给定的 `key`，`parser` 只会在第一次调用时运行。
 
-Once the value has been successfully parsed, the future returned by this function for subsequent calls will be a [SynchronousFuture], which resolves its callback synchronously.
+一旦值被成功解析，此函数在后续调用中返回的 future 都会是一个 [SynchronousFuture]，其回调会被同步执行。
 
-Failures are not cached, and are returned as [Future]s with errors.
-
+失败不会被缓存，而是以带错误的 [Future] 形式返回。

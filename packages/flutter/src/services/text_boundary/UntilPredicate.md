@@ -7,5 +7,5 @@ slug: UntilPredicate-typedef
 typedef UntilPredicate = bool Function(int offset, bool forward)
 ```
 
-Signature for a predicate that takes an offset into a UTF-16 string, and a boolean that indicates the search direction.
+谓词（predicate）的函数签名，接收一个指向 UTF-16 字符串内部的偏移量，以及一个表示搜索方向的布尔值。
 

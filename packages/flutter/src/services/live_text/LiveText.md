@@ -3,11 +3,11 @@ title: LiveText
 slug: LiveText-class
 ---
 
-Utility methods for interacting with the system's Live Text.
+用于与系统 Live Text 交互的实用方法。
 
-For example, the Live Text input feature of iOS turns the keyboard into a camera view for directly inserting text obtained through OCR into the active field.
+例如，iOS 的 Live Text 输入功能会将键盘转变为摄像头视图，以便将通过 OCR 获取的文本直接插入当前活动的输入框。
 
-See also:
+另请参阅：
 - <https://developer.apple.com/documentation/uikit/uiresponder/3778577-capturetextfromcamera>
 - <https://support.apple.com/guide/iphone/use-live-text-iphcf0b71b0e/ios>
 
@@ -19,7 +19,7 @@ See also:
 Future<bool> isLiveTextInputAvailable()
 ```
 
-Returns true if the Live Text input feature is available on the current device.
+如果当前设备支持 Live Text 输入功能，则返回 true。
 
 ### startLiveTextInput
 
@@ -27,7 +27,6 @@ Returns true if the Live Text input feature is available on the current device.
 Future<void> startLiveTextInput()
 ```
 
-Start Live Text input.
+开始 Live Text 输入。
 
-If any [TextInputConnection] is currently active, calling this method will tell the text field to start Live Text input. If the current device doesn't support Live Text input, nothing will happen.
-
+如果当前有任何 [TextInputConnection] 处于活动状态，调用此方法会通知文本框开始 Live Text 输入。如果当前设备不支持 Live Text 输入，则不会发生任何操作。

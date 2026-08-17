@@ -3,25 +3,25 @@ title: PhysicalKeyboardKey
 slug: PhysicalKeyboardKey-class
 ---
 
-A class with static values that describe the keys that are returned from [RawKeyEvent.physicalKey].
+一个具有静态值的类，用于描述从 [RawKeyEvent.physicalKey] 返回的按键。
 
-These represent *physical* keys, which are keys which represent a particular key location on a QWERTY keyboard. It ignores any modifiers, modes, or keyboard layouts which may be in effect. This is contrast to [LogicalKeyboardKey], which represents a logical key interpreted in the context of modifiers, modes, and/or keyboard layouts.
+这些值表示*物理*按键，即代表 QWERTY 键盘上某个特定按键位置的按键，忽略当前生效的任何修饰键、模式或键盘布局。这与 [LogicalKeyboardKey] 形成对比，后者表示在修饰键、模式和/或键盘布局的上下文中被解释的逻辑按键。
 
-As an example, if you wanted a game where the key next to the CAPS LOCK (the "A" key on a QWERTY keyboard) moved the player to the left, you'd want to look at the physical key to make sure that regardless of the character the key produces, you got the key that is in that location on the keyboard.
+举例来说，如果你想做一个游戏，让 CAPS LOCK 旁边的按键（在 QWERTY 键盘上是 "A" 键）控制玩家向左移动，那么你需要查看物理按键，以确保无论该按键产生什么字符，你得到的都是键盘上该位置的按键。
 
-Conversely, if you wanted to implement an app where the "Q" key "quit" something, you'd want to look at the logical key to detect this, since you would like to have it match the key with "Q" on it, instead of always looking for "the key next to the TAB key", since on a French keyboard, the key next to the TAB key has an "A" on it.
+反过来，如果你想实现一个应用，其中按 "Q" 键会"退出"某个功能，那么你需要查看逻辑按键来检测这一点，因为你希望它匹配标有 "Q" 的按键，而不是始终查找"TAB 键旁边的按键"——因为在法语键盘上，TAB 键旁边的按键标的是 "A"。
 
 {@tool dartpad}
-This example shows how to detect if the user has selected the physical key to the right of the CAPS LOCK key.
+此示例展示了如何检测用户是否选择了 CAPS LOCK 键右侧的物理按键。
 
 ** See code in examples/api/lib/services/keyboard_key/physical_keyboard_key.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RawKeyEvent], the keyboard event object received by widgets that listen to keyboard events.
-- [Focus.onKey], the handler on a widget that lets you handle key events.
-- [RawKeyboardListener], a widget used to listen to keyboard events (but not handle them).
+- [RawKeyEvent]，监听键盘事件的组件所接收的键盘事件对象。
+- [Focus.onKey]，组件上用于处理按键事件的处理程序。
+- [RawKeyboardListener]，一个用于监听（但不处理）键盘事件的组件。
 
 ## 构造函数
 
@@ -31,1358 +31,1359 @@ See also:
 const PhysicalKeyboardKey(int usbHidUsage)
 ```
 
-Creates a new PhysicalKeyboardKey object for a USB HID usage.
+为某个 USB HID 用途创建一个新的 PhysicalKeyboardKey 对象。
 
 ## 静态属性
 
 ### abort
-Represents the location of the "Abort" key on a generalized keyboard.
+表示通用键盘上按键“Abort”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### again
-Represents the location of the "Again" key on a generalized keyboard.
+表示通用键盘上按键“Again”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### altLeft
-Represents the location of the "Alt Left" key on a generalized keyboard.
+表示通用键盘上按键“Alt Left”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### altRight
-Represents the location of the "Alt Right" key on a generalized keyboard.
+表示通用键盘上按键“Alt Right”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### arrowDown
-Represents the location of the "Arrow Down" key on a generalized keyboard.
+表示通用键盘上按键“Arrow Down”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### arrowLeft
-Represents the location of the "Arrow Left" key on a generalized keyboard.
+表示通用键盘上按键“Arrow Left”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### arrowRight
-Represents the location of the "Arrow Right" key on a generalized keyboard.
+表示通用键盘上按键“Arrow Right”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### arrowUp
-Represents the location of the "Arrow Up" key on a generalized keyboard.
+表示通用键盘上按键“Arrow Up”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### audioVolumeDown
-Represents the location of the "Audio Volume Down" key on a generalized keyboard.
+表示通用键盘上按键“Audio Volume Down”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### audioVolumeMute
-Represents the location of the "Audio Volume Mute" key on a generalized keyboard.
+表示通用键盘上按键“Audio Volume Mute”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### audioVolumeUp
-Represents the location of the "Audio Volume Up" key on a generalized keyboard.
+表示通用键盘上按键“Audio Volume Up”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### backquote
-Represents the location of the "Backquote" key on a generalized keyboard.
+表示通用键盘上按键“Backquote”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### backslash
-Represents the location of the "Backslash" key on a generalized keyboard.
+表示通用键盘上按键“Backslash”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### backspace
-Represents the location of the "Backspace" key on a generalized keyboard.
+表示通用键盘上按键“Backspace”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### bassBoost
-Represents the location of the "Bass Boost" key on a generalized keyboard.
+表示通用键盘上按键“Bass Boost”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### bracketLeft
-Represents the location of the "Bracket Left" key on a generalized keyboard.
+表示通用键盘上按键“Bracket Left”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### bracketRight
-Represents the location of the "Bracket Right" key on a generalized keyboard.
+表示通用键盘上按键“Bracket Right”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### brightnessAuto
-Represents the location of the "Brightness Auto" key on a generalized keyboard.
+表示通用键盘上按键“Brightness Auto”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### brightnessDown
-Represents the location of the "Brightness Down" key on a generalized keyboard.
+表示通用键盘上按键“Brightness Down”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### brightnessMaximum
-Represents the location of the "Brightness Maximum" key on a generalized keyboard.
+表示通用键盘上按键“Brightness Maximum”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### brightnessMinimum
-Represents the location of the "Brightness Minimum" key on a generalized keyboard.
+表示通用键盘上按键“Brightness Minimum”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### brightnessToggle
-Represents the location of the "Brightness Toggle" key on a generalized keyboard.
+表示通用键盘上按键“Brightness Toggle”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### brightnessUp
-Represents the location of the "Brightness Up" key on a generalized keyboard.
+表示通用键盘上按键“Brightness Up”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### browserBack
-Represents the location of the "Browser Back" key on a generalized keyboard.
+表示通用键盘上按键“Browser Back”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### browserFavorites
-Represents the location of the "Browser Favorites" key on a generalized keyboard.
+表示通用键盘上按键“Browser Favorites”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### browserForward
-Represents the location of the "Browser Forward" key on a generalized keyboard.
+表示通用键盘上按键“Browser Forward”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### browserHome
-Represents the location of the "Browser Home" key on a generalized keyboard.
+表示通用键盘上按键“Browser Home”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### browserRefresh
-Represents the location of the "Browser Refresh" key on a generalized keyboard.
+表示通用键盘上按键“Browser Refresh”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### browserSearch
-Represents the location of the "Browser Search" key on a generalized keyboard.
+表示通用键盘上按键“Browser Search”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### browserStop
-Represents the location of the "Browser Stop" key on a generalized keyboard.
+表示通用键盘上按键“Browser Stop”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### capsLock
-Represents the location of the "Caps Lock" key on a generalized keyboard.
+表示通用键盘上按键“Caps Lock”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### channelDown
-Represents the location of the "Channel Down" key on a generalized keyboard.
+表示通用键盘上按键“Channel Down”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### channelUp
-Represents the location of the "Channel Up" key on a generalized keyboard.
+表示通用键盘上按键“Channel Up”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### close
-Represents the location of the "Close" key on a generalized keyboard.
+表示通用键盘上按键“Close”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### closedCaptionToggle
-Represents the location of the "Closed Caption Toggle" key on a generalized keyboard.
+表示通用键盘上按键“Closed Caption Toggle”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### comma
-Represents the location of the "Comma" key on a generalized keyboard.
+表示通用键盘上按键“Comma”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### contextMenu
-Represents the location of the "Context Menu" key on a generalized keyboard.
+表示通用键盘上按键“Context Menu”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### controlLeft
-Represents the location of the "Control Left" key on a generalized keyboard.
+表示通用键盘上按键“Control Left”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### controlRight
-Represents the location of the "Control Right" key on a generalized keyboard.
+表示通用键盘上按键“Control Right”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### convert
-Represents the location of the "Convert" key on a generalized keyboard.
+表示通用键盘上按键“Convert”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### copy
-Represents the location of the "Copy" key on a generalized keyboard.
+表示通用键盘上按键“Copy”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### cut
-Represents the location of the "Cut" key on a generalized keyboard.
+表示通用键盘上按键“Cut”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### delete
-Represents the location of the "Delete" key on a generalized keyboard.
+表示通用键盘上按键“Delete”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit0
-Represents the location of the "Digit 0" key on a generalized keyboard.
+表示通用键盘上按键“Digit 0”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit1
-Represents the location of the "Digit 1" key on a generalized keyboard.
+表示通用键盘上按键“Digit 1”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit2
-Represents the location of the "Digit 2" key on a generalized keyboard.
+表示通用键盘上按键“Digit 2”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit3
-Represents the location of the "Digit 3" key on a generalized keyboard.
+表示通用键盘上按键“Digit 3”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit4
-Represents the location of the "Digit 4" key on a generalized keyboard.
+表示通用键盘上按键“Digit 4”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit5
-Represents the location of the "Digit 5" key on a generalized keyboard.
+表示通用键盘上按键“Digit 5”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit6
-Represents the location of the "Digit 6" key on a generalized keyboard.
+表示通用键盘上按键“Digit 6”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit7
-Represents the location of the "Digit 7" key on a generalized keyboard.
+表示通用键盘上按键“Digit 7”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit8
-Represents the location of the "Digit 8" key on a generalized keyboard.
+表示通用键盘上按键“Digit 8”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### digit9
-Represents the location of the "Digit 9" key on a generalized keyboard.
+表示通用键盘上按键“Digit 9”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### displayToggleIntExt
-Represents the location of the "Display Toggle Int Ext" key on a generalized keyboard.
+表示通用键盘上按键“Display Toggle Int Ext”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### eject
-Represents the location of the "Eject" key on a generalized keyboard.
+表示通用键盘上按键“Eject”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### end
-Represents the location of the "End" key on a generalized keyboard.
+表示通用键盘上按键“End”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### enter
-Represents the location of the "Enter" key on a generalized keyboard.
+表示通用键盘上按键“Enter”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### equal
-Represents the location of the "Equal" key on a generalized keyboard.
+表示通用键盘上按键“Equal”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### escape
-Represents the location of the "Escape" key on a generalized keyboard.
+表示通用键盘上按键“Escape”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### exit
-Represents the location of the "Exit" key on a generalized keyboard.
+表示通用键盘上按键“Exit”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f1
-Represents the location of the "F1" key on a generalized keyboard.
+表示通用键盘上按键“F1”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f10
-Represents the location of the "F10" key on a generalized keyboard.
+表示通用键盘上按键“F10”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f11
-Represents the location of the "F11" key on a generalized keyboard.
+表示通用键盘上按键“F11”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f12
-Represents the location of the "F12" key on a generalized keyboard.
+表示通用键盘上按键“F12”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f13
-Represents the location of the "F13" key on a generalized keyboard.
+表示通用键盘上按键“F13”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f14
-Represents the location of the "F14" key on a generalized keyboard.
+表示通用键盘上按键“F14”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f15
-Represents the location of the "F15" key on a generalized keyboard.
+表示通用键盘上按键“F15”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f16
-Represents the location of the "F16" key on a generalized keyboard.
+表示通用键盘上按键“F16”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f17
-Represents the location of the "F17" key on a generalized keyboard.
+表示通用键盘上按键“F17”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f18
-Represents the location of the "F18" key on a generalized keyboard.
+表示通用键盘上按键“F18”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f19
-Represents the location of the "F19" key on a generalized keyboard.
+表示通用键盘上按键“F19”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f2
-Represents the location of the "F2" key on a generalized keyboard.
+表示通用键盘上按键“F2”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f20
-Represents the location of the "F20" key on a generalized keyboard.
+表示通用键盘上按键“F20”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f21
-Represents the location of the "F21" key on a generalized keyboard.
+表示通用键盘上按键“F21”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f22
-Represents the location of the "F22" key on a generalized keyboard.
+表示通用键盘上按键“F22”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f23
-Represents the location of the "F23" key on a generalized keyboard.
+表示通用键盘上按键“F23”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f24
-Represents the location of the "F24" key on a generalized keyboard.
+表示通用键盘上按键“F24”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f3
-Represents the location of the "F3" key on a generalized keyboard.
+表示通用键盘上按键“F3”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f4
-Represents the location of the "F4" key on a generalized keyboard.
+表示通用键盘上按键“F4”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f5
-Represents the location of the "F5" key on a generalized keyboard.
+表示通用键盘上按键“F5”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f6
-Represents the location of the "F6" key on a generalized keyboard.
+表示通用键盘上按键“F6”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f7
-Represents the location of the "F7" key on a generalized keyboard.
+表示通用键盘上按键“F7”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f8
-Represents the location of the "F8" key on a generalized keyboard.
+表示通用键盘上按键“F8”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### f9
-Represents the location of the "F9" key on a generalized keyboard.
+表示通用键盘上按键“F9”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### find
-Represents the location of the "Find" key on a generalized keyboard.
+表示通用键盘上按键“Find”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### fn
-Represents the location of the "Fn" key on a generalized keyboard.
+表示通用键盘上按键“Fn”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### fnLock
-Represents the location of the "Fn Lock" key on a generalized keyboard.
+表示通用键盘上按键“Fn Lock”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton1
-Represents the location of the "Game Button 1" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 1”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton10
-Represents the location of the "Game Button 10" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 10”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton11
-Represents the location of the "Game Button 11" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 11”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton12
-Represents the location of the "Game Button 12" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 12”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton13
-Represents the location of the "Game Button 13" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 13”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton14
-Represents the location of the "Game Button 14" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 14”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton15
-Represents the location of the "Game Button 15" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 15”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton16
-Represents the location of the "Game Button 16" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 16”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton2
-Represents the location of the "Game Button 2" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 2”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton3
-Represents the location of the "Game Button 3" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 3”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton4
-Represents the location of the "Game Button 4" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 4”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton5
-Represents the location of the "Game Button 5" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 5”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton6
-Represents the location of the "Game Button 6" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 6”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton7
-Represents the location of the "Game Button 7" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 7”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton8
-Represents the location of the "Game Button 8" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 8”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButton9
-Represents the location of the "Game Button 9" key on a generalized keyboard.
+表示通用键盘上按键“Game Button 9”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonA
-Represents the location of the "Game Button A" key on a generalized keyboard.
+表示通用键盘上按键“Game Button A”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonB
-Represents the location of the "Game Button B" key on a generalized keyboard.
+表示通用键盘上按键“Game Button B”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonC
-Represents the location of the "Game Button C" key on a generalized keyboard.
+表示通用键盘上按键“Game Button C”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonLeft1
-Represents the location of the "Game Button Left 1" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Left 1”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonLeft2
-Represents the location of the "Game Button Left 2" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Left 2”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonMode
-Represents the location of the "Game Button Mode" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Mode”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonRight1
-Represents the location of the "Game Button Right 1" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Right 1”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonRight2
-Represents the location of the "Game Button Right 2" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Right 2”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonSelect
-Represents the location of the "Game Button Select" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Select”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonStart
-Represents the location of the "Game Button Start" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Start”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonThumbLeft
-Represents the location of the "Game Button Thumb Left" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Thumb Left”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonThumbRight
-Represents the location of the "Game Button Thumb Right" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Thumb Right”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonX
-Represents the location of the "Game Button X" key on a generalized keyboard.
+表示通用键盘上按键“Game Button X”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonY
-Represents the location of the "Game Button Y" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Y”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### gameButtonZ
-Represents the location of the "Game Button Z" key on a generalized keyboard.
+表示通用键盘上按键“Game Button Z”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### help
-Represents the location of the "Help" key on a generalized keyboard.
+表示通用键盘上按键“Help”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### home
-Represents the location of the "Home" key on a generalized keyboard.
+表示通用键盘上按键“Home”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### hyper
-Represents the location of the "Hyper" key on a generalized keyboard.
+表示通用键盘上按键“Hyper”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### info
-Represents the location of the "Info" key on a generalized keyboard.
+表示通用键盘上按键“Info”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### insert
-Represents the location of the "Insert" key on a generalized keyboard.
+表示通用键盘上按键“Insert”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### intlBackslash
-Represents the location of the "Intl Backslash" key on a generalized keyboard.
+表示通用键盘上按键“Intl Backslash”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### intlRo
-Represents the location of the "Intl Ro" key on a generalized keyboard.
+表示通用键盘上按键“Intl Ro”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### intlYen
-Represents the location of the "Intl Yen" key on a generalized keyboard.
+表示通用键盘上按键“Intl Yen”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### kanaMode
-Represents the location of the "Kana Mode" key on a generalized keyboard.
+表示通用键盘上按键“Kana Mode”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### kbdIllumDown
-Represents the location of the "Kbd Illum Down" key on a generalized keyboard.
+表示通用键盘上按键“Kbd Illum Down”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### kbdIllumUp
-Represents the location of the "Kbd Illum Up" key on a generalized keyboard.
+表示通用键盘上按键“Kbd Illum Up”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyA
-Represents the location of the "Key A" key on a generalized keyboard.
+表示通用键盘上按键“Key A”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyB
-Represents the location of the "Key B" key on a generalized keyboard.
+表示通用键盘上按键“Key B”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyC
-Represents the location of the "Key C" key on a generalized keyboard.
+表示通用键盘上按键“Key C”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyD
-Represents the location of the "Key D" key on a generalized keyboard.
+表示通用键盘上按键“Key D”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyE
-Represents the location of the "Key E" key on a generalized keyboard.
+表示通用键盘上按键“Key E”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyF
-Represents the location of the "Key F" key on a generalized keyboard.
+表示通用键盘上按键“Key F”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyG
-Represents the location of the "Key G" key on a generalized keyboard.
+表示通用键盘上按键“Key G”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyH
-Represents the location of the "Key H" key on a generalized keyboard.
+表示通用键盘上按键“Key H”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyI
-Represents the location of the "Key I" key on a generalized keyboard.
+表示通用键盘上按键“Key I”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyJ
-Represents the location of the "Key J" key on a generalized keyboard.
+表示通用键盘上按键“Key J”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyK
-Represents the location of the "Key K" key on a generalized keyboard.
+表示通用键盘上按键“Key K”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyL
-Represents the location of the "Key L" key on a generalized keyboard.
+表示通用键盘上按键“Key L”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyM
-Represents the location of the "Key M" key on a generalized keyboard.
+表示通用键盘上按键“Key M”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyN
-Represents the location of the "Key N" key on a generalized keyboard.
+表示通用键盘上按键“Key N”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyO
-Represents the location of the "Key O" key on a generalized keyboard.
+表示通用键盘上按键“Key O”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyP
-Represents the location of the "Key P" key on a generalized keyboard.
+表示通用键盘上按键“Key P”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyQ
-Represents the location of the "Key Q" key on a generalized keyboard.
+表示通用键盘上按键“Key Q”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyR
-Represents the location of the "Key R" key on a generalized keyboard.
+表示通用键盘上按键“Key R”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyS
-Represents the location of the "Key S" key on a generalized keyboard.
+表示通用键盘上按键“Key S”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyT
-Represents the location of the "Key T" key on a generalized keyboard.
+表示通用键盘上按键“Key T”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyU
-Represents the location of the "Key U" key on a generalized keyboard.
+表示通用键盘上按键“Key U”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyV
-Represents the location of the "Key V" key on a generalized keyboard.
+表示通用键盘上按键“Key V”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyW
-Represents the location of the "Key W" key on a generalized keyboard.
+表示通用键盘上按键“Key W”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyX
-Represents the location of the "Key X" key on a generalized keyboard.
+表示通用键盘上按键“Key X”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyY
-Represents the location of the "Key Y" key on a generalized keyboard.
+表示通用键盘上按键“Key Y”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyZ
-Represents the location of the "Key Z" key on a generalized keyboard.
+表示通用键盘上按键“Key Z”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### keyboardLayoutSelect
-Represents the location of the "Keyboard Layout Select" key on a generalized keyboard.
+表示通用键盘上按键“Keyboard Layout Select”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### knownPhysicalKeys
 no setter
-A list of all predefined constant [PhysicalKeyboardKey]s.
+所有预定义常量 [PhysicalKeyboardKey] 的列表。
+
 
 ### lang1
-Represents the location of the "Lang 1" key on a generalized keyboard.
+表示通用键盘上按键“Lang 1”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### lang2
-Represents the location of the "Lang 2" key on a generalized keyboard.
+表示通用键盘上按键“Lang 2”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### lang3
-Represents the location of the "Lang 3" key on a generalized keyboard.
+表示通用键盘上按键“Lang 3”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### lang4
-Represents the location of the "Lang 4" key on a generalized keyboard.
+表示通用键盘上按键“Lang 4”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### lang5
-Represents the location of the "Lang 5" key on a generalized keyboard.
+表示通用键盘上按键“Lang 5”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchApp1
-Represents the location of the "Launch App1" key on a generalized keyboard.
+表示通用键盘上按键“Launch App1”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchApp2
-Represents the location of the "Launch App2" key on a generalized keyboard.
+表示通用键盘上按键“Launch App2”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchAssistant
-Represents the location of the "Launch Assistant" key on a generalized keyboard.
+表示通用键盘上按键“Launch Assistant”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchAudioBrowser
-Represents the location of the "Launch Audio Browser" key on a generalized keyboard.
+表示通用键盘上按键“Launch Audio Browser”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchCalendar
-Represents the location of the "Launch Calendar" key on a generalized keyboard.
+表示通用键盘上按键“Launch Calendar”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchContacts
-Represents the location of the "Launch Contacts" key on a generalized keyboard.
+表示通用键盘上按键“Launch Contacts”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchControlPanel
-Represents the location of the "Launch Control Panel" key on a generalized keyboard.
+表示通用键盘上按键“Launch Control Panel”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchDocuments
-Represents the location of the "Launch Documents" key on a generalized keyboard.
+表示通用键盘上按键“Launch Documents”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchInternetBrowser
-Represents the location of the "Launch Internet Browser" key on a generalized keyboard.
+表示通用键盘上按键“Launch Internet Browser”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchKeyboardLayout
-Represents the location of the "Launch Keyboard Layout" key on a generalized keyboard.
+表示通用键盘上按键“Launch Keyboard Layout”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchMail
-Represents the location of the "Launch Mail" key on a generalized keyboard.
+表示通用键盘上按键“Launch Mail”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchPhone
-Represents the location of the "Launch Phone" key on a generalized keyboard.
+表示通用键盘上按键“Launch Phone”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchScreenSaver
-Represents the location of the "Launch Screen Saver" key on a generalized keyboard.
+表示通用键盘上按键“Launch Screen Saver”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchSpreadsheet
-Represents the location of the "Launch Spreadsheet" key on a generalized keyboard.
+表示通用键盘上按键“Launch Spreadsheet”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### launchWordProcessor
-Represents the location of the "Launch Word Processor" key on a generalized keyboard.
+表示通用键盘上按键“Launch Word Processor”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### lockScreen
-Represents the location of the "Lock Screen" key on a generalized keyboard.
+表示通用键盘上按键“Lock Screen”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### logOff
-Represents the location of the "Log Off" key on a generalized keyboard.
+表示通用键盘上按键“Log Off”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mailForward
-Represents the location of the "Mail Forward" key on a generalized keyboard.
+表示通用键盘上按键“Mail Forward”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mailReply
-Represents the location of the "Mail Reply" key on a generalized keyboard.
+表示通用键盘上按键“Mail Reply”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mailSend
-Represents the location of the "Mail Send" key on a generalized keyboard.
+表示通用键盘上按键“Mail Send”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaFastForward
-Represents the location of the "Media Fast Forward" key on a generalized keyboard.
+表示通用键盘上按键“Media Fast Forward”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaLast
-Represents the location of the "Media Last" key on a generalized keyboard.
+表示通用键盘上按键“Media Last”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaPause
-Represents the location of the "Media Pause" key on a generalized keyboard.
+表示通用键盘上按键“Media Pause”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaPlay
-Represents the location of the "Media Play" key on a generalized keyboard.
+表示通用键盘上按键“Media Play”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaPlayPause
-Represents the location of the "Media Play Pause" key on a generalized keyboard.
+表示通用键盘上按键“Media Play Pause”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaRecord
-Represents the location of the "Media Record" key on a generalized keyboard.
+表示通用键盘上按键“Media Record”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaRewind
-Represents the location of the "Media Rewind" key on a generalized keyboard.
+表示通用键盘上按键“Media Rewind”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaSelect
-Represents the location of the "Media Select" key on a generalized keyboard.
+表示通用键盘上按键“Media Select”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaStop
-Represents the location of the "Media Stop" key on a generalized keyboard.
+表示通用键盘上按键“Media Stop”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaTrackNext
-Represents the location of the "Media Track Next" key on a generalized keyboard.
+表示通用键盘上按键“Media Track Next”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### mediaTrackPrevious
-Represents the location of the "Media Track Previous" key on a generalized keyboard.
+表示通用键盘上按键“Media Track Previous”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### metaLeft
-Represents the location of the "Meta Left" key on a generalized keyboard.
+表示通用键盘上按键“Meta Left”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### metaRight
-Represents the location of the "Meta Right" key on a generalized keyboard.
+表示通用键盘上按键“Meta Right”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### microphoneMuteToggle
-Represents the location of the "Microphone Mute Toggle" key on a generalized keyboard.
+表示通用键盘上按键“Microphone Mute Toggle”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### minus
-Represents the location of the "Minus" key on a generalized keyboard.
+表示通用键盘上按键“Minus”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### newKey
-Represents the location of the "New Key" key on a generalized keyboard.
+表示通用键盘上按键“New Key”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### nonConvert
-Represents the location of the "Non Convert" key on a generalized keyboard.
+表示通用键盘上按键“Non Convert”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numLock
-Represents the location of the "Num Lock" key on a generalized keyboard.
+表示通用键盘上按键“Num Lock”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad0
-Represents the location of the "Numpad 0" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 0”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad1
-Represents the location of the "Numpad 1" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 1”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad2
-Represents the location of the "Numpad 2" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 2”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad3
-Represents the location of the "Numpad 3" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 3”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad4
-Represents the location of the "Numpad 4" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 4”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad5
-Represents the location of the "Numpad 5" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 5”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad6
-Represents the location of the "Numpad 6" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 6”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad7
-Represents the location of the "Numpad 7" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 7”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad8
-Represents the location of the "Numpad 8" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 8”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpad9
-Represents the location of the "Numpad 9" key on a generalized keyboard.
+表示通用键盘上按键“Numpad 9”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadAdd
-Represents the location of the "Numpad Add" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Add”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadBackspace
-Represents the location of the "Numpad Backspace" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Backspace”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadClear
-Represents the location of the "Numpad Clear" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Clear”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadClearEntry
-Represents the location of the "Numpad Clear Entry" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Clear Entry”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadComma
-Represents the location of the "Numpad Comma" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Comma”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadDecimal
-Represents the location of the "Numpad Decimal" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Decimal”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadDivide
-Represents the location of the "Numpad Divide" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Divide”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadEnter
-Represents the location of the "Numpad Enter" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Enter”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadEqual
-Represents the location of the "Numpad Equal" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Equal”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadMemoryAdd
-Represents the location of the "Numpad Memory Add" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Memory Add”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadMemoryClear
-Represents the location of the "Numpad Memory Clear" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Memory Clear”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadMemoryRecall
-Represents the location of the "Numpad Memory Recall" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Memory Recall”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadMemoryStore
-Represents the location of the "Numpad Memory Store" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Memory Store”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadMemorySubtract
-Represents the location of the "Numpad Memory Subtract" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Memory Subtract”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadMultiply
-Represents the location of the "Numpad Multiply" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Multiply”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadParenLeft
-Represents the location of the "Numpad Paren Left" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Paren Left”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadParenRight
-Represents the location of the "Numpad Paren Right" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Paren Right”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadSignChange
-Represents the location of the "Numpad Sign Change" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Sign Change”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### numpadSubtract
-Represents the location of the "Numpad Subtract" key on a generalized keyboard.
+表示通用键盘上按键“Numpad Subtract”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### open
-Represents the location of the "Open" key on a generalized keyboard.
+表示通用键盘上按键“Open”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### pageDown
-Represents the location of the "Page Down" key on a generalized keyboard.
+表示通用键盘上按键“Page Down”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### pageUp
-Represents the location of the "Page Up" key on a generalized keyboard.
+表示通用键盘上按键“Page Up”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### paste
-Represents the location of the "Paste" key on a generalized keyboard.
+表示通用键盘上按键“Paste”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### pause
-Represents the location of the "Pause" key on a generalized keyboard.
+表示通用键盘上按键“Pause”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### period
-Represents the location of the "Period" key on a generalized keyboard.
+表示通用键盘上按键“Period”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### power
-Represents the location of the "Power" key on a generalized keyboard.
+表示通用键盘上按键“Power”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### print
-Represents the location of the "Print" key on a generalized keyboard.
+表示通用键盘上按键“Print”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### printScreen
-Represents the location of the "Print Screen" key on a generalized keyboard.
+表示通用键盘上按键“Print Screen”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### privacyScreenToggle
-Represents the location of the "Privacy Screen Toggle" key on a generalized keyboard.
+表示通用键盘上按键“Privacy Screen Toggle”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### programGuide
-Represents the location of the "Program Guide" key on a generalized keyboard.
+表示通用键盘上按键“Program Guide”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### props
-Represents the location of the "Props" key on a generalized keyboard.
+表示通用键盘上按键“Props”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### quote
-Represents the location of the "Quote" key on a generalized keyboard.
+表示通用键盘上按键“Quote”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### redo
-Represents the location of the "Redo" key on a generalized keyboard.
+表示通用键盘上按键“Redo”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### resume
-Represents the location of the "Resume" key on a generalized keyboard.
+表示通用键盘上按键“Resume”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### save
-Represents the location of the "Save" key on a generalized keyboard.
+表示通用键盘上按键“Save”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### scrollLock
-Represents the location of the "Scroll Lock" key on a generalized keyboard.
+表示通用键盘上按键“Scroll Lock”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### select
-Represents the location of the "Select" key on a generalized keyboard.
+表示通用键盘上按键“Select”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### selectTask
-Represents the location of the "Select Task" key on a generalized keyboard.
+表示通用键盘上按键“Select Task”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### semicolon
-Represents the location of the "Semicolon" key on a generalized keyboard.
+表示通用键盘上按键“Semicolon”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### shiftLeft
-Represents the location of the "Shift Left" key on a generalized keyboard.
+表示通用键盘上按键“Shift Left”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### shiftRight
-Represents the location of the "Shift Right" key on a generalized keyboard.
+表示通用键盘上按键“Shift Right”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### showAllWindows
-Represents the location of the "Show All Windows" key on a generalized keyboard.
+表示通用键盘上按键“Show All Windows”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### slash
-Represents the location of the "Slash" key on a generalized keyboard.
+表示通用键盘上按键“Slash”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### sleep
-Represents the location of the "Sleep" key on a generalized keyboard.
+表示通用键盘上按键“Sleep”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### space
-Represents the location of the "Space" key on a generalized keyboard.
+表示通用键盘上按键“Space”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### speechInputToggle
-Represents the location of the "Speech Input Toggle" key on a generalized keyboard.
+表示通用键盘上按键“Speech Input Toggle”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### spellCheck
-Represents the location of the "Spell Check" key on a generalized keyboard.
+表示通用键盘上按键“Spell Check”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### superKey
-Represents the location of the "Super Key" key on a generalized keyboard.
+表示通用键盘上按键“Super Key”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### suspend
-Represents the location of the "Suspend" key on a generalized keyboard.
+表示通用键盘上按键“Suspend”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### tab
-Represents the location of the "Tab" key on a generalized keyboard.
+表示通用键盘上按键“Tab”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### turbo
-Represents the location of the "Turbo" key on a generalized keyboard.
+表示通用键盘上按键“Turbo”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### undo
-Represents the location of the "Undo" key on a generalized keyboard.
+表示通用键盘上按键“Undo”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### usbErrorRollOver
-Represents the location of the "Usb Error Roll Over" key on a generalized keyboard.
+表示通用键盘上按键“Usb Error Roll Over”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### usbErrorUndefined
-Represents the location of the "Usb Error Undefined" key on a generalized keyboard.
+表示通用键盘上按键“Usb Error Undefined”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### usbPostFail
-Represents the location of the "Usb Post Fail" key on a generalized keyboard.
+表示通用键盘上按键“Usb Post Fail”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### usbReserved
-Represents the location of the "Usb Reserved" key on a generalized keyboard.
+表示通用键盘上按键“Usb Reserved”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### wakeUp
-Represents the location of the "Wake Up" key on a generalized keyboard.
+表示通用键盘上按键“Wake Up”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### zoomIn
-Represents the location of the "Zoom In" key on a generalized keyboard.
+表示通用键盘上按键“Zoom In”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### zoomOut
-Represents the location of the "Zoom Out" key on a generalized keyboard.
+表示通用键盘上按键“Zoom Out”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ### zoomToggle
-Represents the location of the "Zoom Toggle" key on a generalized keyboard.
+表示通用键盘上按键“Zoom Toggle”的物理位置。
 
-See the function [RawKeyEvent.physicalKey] for more information.
+更多信息请参阅函数 [RawKeyEvent.physicalKey]。
 
 ## 静态方法
 
@@ -1392,18 +1393,18 @@ See the function [RawKeyEvent.physicalKey] for more information.
 PhysicalKeyboardKey? findKeyByCode(int usageCode)
 ```
 
-Finds a known [PhysicalKeyboardKey] that matches the given USB HID usage code.
+查找与给定 USB HID 用途代码匹配的已知 [PhysicalKeyboardKey]。
 
 ## 实例属性
 
 ### debugName
 no setter
-The debug string to print for this keyboard key, which will be null in release mode.
+此键盘按键要打印的调试字符串，在发布模式下为 null。
 
 ### usbHidUsage
-The unique USB HID usage ID of this physical key on the keyboard.
+此键盘上该物理按键唯一的 USB HID 用途 ID。
 
-Due to the variations in platform APIs, this may not be the actual HID usage code from the hardware, but a value derived from available information on the platform.
+由于平台 API 存在差异，这可能不是硬件实际的 HID 用途代码，而是根据平台上可获取的信息推导出的值。
 
-See <https://www.usb.org/sites/default/files/documents/hut1_12v2.pdf> for the HID usage values and their meanings.
+有关 HID 用途值及其含义，请参阅 <https://www.usb.org/sites/default/files/documents/hut1_12v2.pdf>。
 

@@ -3,13 +3,13 @@ title: EventChannel
 slug: EventChannel-class
 ---
 
-A named channel for communicating with platform plugins using event streams.
+一个具名通道，使用事件流与平台插件通信。
 
-Stream setup requests are encoded into binary before being sent, and binary events and errors received are decoded into Dart values. The [MethodCodec] used must be compatible with the one used by the platform plugin. This can be achieved by creating an [EventChannel] counterpart of this channel on the platform side. The Dart type of events sent and received is `dynamic`, but only values supported by the specified [MethodCodec] can be used.
+流的设置请求在发送前会被编码为二进制形式，接收到的二进制事件和错误则会被解码为 Dart 值。所使用的 [MethodCodec] 必须与平台插件所使用的编解码器兼容，这可以通过在平台端为此通道创建一个对应的 [EventChannel] 来实现。发送和接收的事件的 Dart 类型是 `dynamic`，但只能使用指定 [MethodCodec] 所支持的值。
 
-The logical identity of the channel is given by its name. Identically named channels will interfere with each other's communication.
+通道的逻辑身份由其名称决定。同名的通道会相互干扰彼此的通信。
 
-See: <https://flutter.dev/to/platform-channels/>
+参见：<https://flutter.dev/to/platform-channels/>
 
 ## 构造函数
 
@@ -23,25 +23,25 @@ const EventChannel(
 ])
 ```
 
-Creates an [EventChannel] with the specified [name].
+创建一个具有指定 [name] 的 [EventChannel]。
 
-The [codec] used will be [StandardMethodCodec], unless otherwise specified.
+除非另有指定，否则所使用的 [codec] 将为 [StandardMethodCodec]。
 
-Neither [name] nor [codec] may be null. The default [ServicesBinding.defaultBinaryMessenger] instance is used if [binaryMessenger] is null.
+[name] 和 [codec] 均不能为 null。如果 [binaryMessenger] 为 null，则使用默认的 [ServicesBinding.defaultBinaryMessenger] 实例。
 
 ## 实例属性
 
 ### binaryMessenger
-no setter
-The messenger which sends the bytes for this channel.
+无设置器
+为此通道发送字节数据的信使（messenger）。
 
-On the root isolate or web, this defaults to the [ServicesBinding.defaultBinaryMessenger]. In other contexts the default value is a [BackgroundIsolateBinaryMessenger] from [BackgroundIsolateBinaryMessenger.ensureInitialized].
+在根 Isolate 或 Web 上，默认使用 [ServicesBinding.defaultBinaryMessenger]。在其他上下文中，默认值是来自 [BackgroundIsolateBinaryMessenger.ensureInitialized] 的一个 [BackgroundIsolateBinaryMessenger]。
 
 ### codec
-The message codec used by this channel, not null.
+此通道所使用的消息编解码器，不能为 null。
 
 ### name
-The logical channel on which communication happens, not null.
+进行通信所依据的逻辑通道，不能为 null。
 
 ## 实例方法
 
@@ -51,12 +51,12 @@ The logical channel on which communication happens, not null.
 Stream<dynamic> receiveBroadcastStream([dynamic arguments])
 ```
 
-Sets up a broadcast stream for receiving events on this channel.
+为在此通道上接收事件设置一个广播流。
 
-Returns a broadcast [Stream] which emits events to listeners as follows:
+返回一个广播 [Stream]，它会按以下方式向监听者发出事件：
 
-- a decoded data event (possibly null) for each successful event received from the platform plugin;
-- an error event containing a [PlatformException] for each error event received from the platform plugin.
+- 对于从平台插件成功接收到的每个事件，发出一个解码后的数据事件（可能为 null）；
+- 对于从平台插件接收到的每个错误事件，发出一个包含 [PlatformException] 的错误事件。
 
-Errors occurring during stream activation or deactivation are reported through the [FlutterError] facility. Stream activation happens only when stream listener count changes from 0 to 1. Stream deactivation happens only when stream listener count changes from 1 to 0.
+在流激活或停用期间发生的错误，会通过 [FlutterError] 机制报告。只有当流的监听者数量从 0 变为 1 时，才会发生流激活；只有当流的监听者数量从 1 变为 0 时，才会发生流停用。
 

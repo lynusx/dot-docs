@@ -3,13 +3,13 @@ title: KeyDownEvent
 slug: KeyDownEvent-class
 ---
 
-An event indicating that the user has pressed a key down on the keyboard.
+表示用户在键盘上按下某个键的事件。
 
-See also:
+另请参阅：
 
-- [KeyRepeatEvent], a key event representing the user holding a key, causing repeated events.
-- [KeyUpEvent], a key event representing the user releasing a key.
-- [HardwareKeyboard], which produces this event.
+- [KeyRepeatEvent]，表示用户按住某个键、导致重复事件发生的按键事件。
+- [KeyUpEvent]，表示用户释放某个键的按键事件。
+- [HardwareKeyboard]，产生此事件的类。
 
 ## 构造函数
 
@@ -26,5 +26,5 @@ const KeyDownEvent({
 })
 ```
 
-Creates a key event that represents the user pressing a key.
-
+创建一个表示用户按下某个键的按键事件。
+</content>

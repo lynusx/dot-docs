@@ -3,10 +3,10 @@ title: kProfilePlatformChannels
 slug: kProfilePlatformChannels-variable
 ---
 
-Controls whether platform channel usage can be debugged in release mode.
+控制在 release 模式下是否可以调试平台通道（platform channel）的使用情况。
 
-See also:
+另请参阅：
 
-- [shouldProfilePlatformChannels], which checks both [kProfilePlatformChannels] and [debugProfilePlatformChannels] for the current run mode.
-- [debugProfilePlatformChannels], which determines whether platform channel usage can be debugged in non-release mode.
+- [shouldProfilePlatformChannels]，它会根据当前运行模式，同时检查 [kProfilePlatformChannels] 和 [debugProfilePlatformChannels]。
+- [debugProfilePlatformChannels]，它决定在非 release 模式下是否可以调试平台通道的使用情况。
 

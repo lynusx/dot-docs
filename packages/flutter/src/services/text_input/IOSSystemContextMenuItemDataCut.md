@@ -3,14 +3,14 @@ title: IOSSystemContextMenuItemDataCut
 slug: IOSSystemContextMenuItemDataCut-class
 ---
 
-An [IOSSystemContextMenuItemData] for the system's built-in cut button.
+用于系统内置剪切按钮的 [IOSSystemContextMenuItemData]。
 
-The title and action are both handled by the platform.
+标题和操作都由平台处理。
 
-See also:
+另请参阅：
 
-- [SystemContextMenuController], which is used to show the system context menu.
-- [IOSSystemContextMenuItemCut], which performs a similar role but at the widget level.
+- [SystemContextMenuController]，用于显示系统上下文菜单。
+- [IOSSystemContextMenuItemCut]，在组件层面发挥类似的作用。
 
 ## 构造函数
 
@@ -20,5 +20,5 @@ See also:
 const IOSSystemContextMenuItemDataCut()
 ```
 
-Creates an instance of [IOSSystemContextMenuItemDataCut].
+创建一个 [IOSSystemContextMenuItemDataCut] 实例。
 

@@ -3,22 +3,22 @@ title: ScribbleClient
 slug: ScribbleClient-class
 ---
 
-An interface into iOS's stylus handwriting text input.
+iOS 手写笔（stylus）手写文本输入的接口。
 
-See also:
+另请参阅：
 
-- [Scribe], which provides similar functionality for Android.
-- [UIIndirectScribbleInteraction](https://developer.apple.com/documentation/uikit/uiindirectscribbleinteraction), which is iOS's API for Scribble.
+- [Scribe]，为 Android 提供类似的功能。
+- [UIIndirectScribbleInteraction](https://developer.apple.com/documentation/uikit/uiindirectscribbleinteraction)，iOS 用于 Scribble 的 API。
 
 ## 实例属性
 
 ### bounds
-no setter
-The current bounds of the [ScribbleClient].
+无设置器（setter）
+[ScribbleClient] 的当前边界。
 
 ### elementIdentifier
-no setter
-A unique identifier for this element.
+无设置器（setter）
+此元素的唯一标识符。
 
 ## 实例方法
 
@@ -28,7 +28,7 @@ A unique identifier for this element.
 bool isInScribbleRect(Rect rect)
 ```
 
-Tests whether the [ScribbleClient] overlaps the given rectangle bounds.
+测试 [ScribbleClient] 是否与给定的矩形边界重叠。
 
 ### onScribbleFocus
 
@@ -36,7 +36,7 @@ Tests whether the [ScribbleClient] overlaps the given rectangle bounds.
 void onScribbleFocus(Offset offset)
 ```
 
-Called by the engine when the [ScribbleClient] should receive focus.
+当 [ScribbleClient] 应获得焦点时，由引擎调用。
 
-For example, this method is called during a UIIndirectScribbleInteraction.
+例如，此方法会在 UIIndirectScribbleInteraction 期间被调用。
 

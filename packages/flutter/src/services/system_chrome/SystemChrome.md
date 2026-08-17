@@ -3,13 +3,13 @@ title: SystemChrome
 slug: SystemChrome-class
 ---
 
-Controls specific aspects of the operating system's graphical interface and how it interacts with the application.
+控制操作系统图形界面的特定方面，以及它与应用之间的交互方式。
 
 ## 静态属性
 
 ### latestStyle
-no setter
-The last style that was set using [SystemChrome.setSystemUIOverlayStyle].
+无设置器
+上一次通过 [SystemChrome.setSystemUIOverlayStyle] 设置的样式。
 
 ## 静态方法
 
@@ -19,7 +19,7 @@ The last style that was set using [SystemChrome.setSystemUIOverlayStyle].
 void handleAppLifecycleStateChanged(AppLifecycleState state)
 ```
 
-Called by the binding during a transition to a new app lifecycle state.
+在过渡到新的应用生命周期状态期间，由 binding 调用。
 
 ### restoreSystemUIOverlays
 
@@ -27,11 +27,11 @@ Called by the binding during a transition to a new app lifecycle state.
 Future<void> restoreSystemUIOverlays()
 ```
 
-Restores the system overlays to the last settings provided via [setEnabledSystemUIMode]. May be used when the platform force enables/disables UI elements.
+将系统覆盖层恢复为通过 [setEnabledSystemUIMode] 提供的最后一次设置。当平台强制启用/禁用某些 UI 元素时可以使用此方法。
 
-For example, when the Android keyboard disables hidden status and navigation bars, this can be called to re-disable the bars when the keyboard is closed.
+例如，当 Android 键盘导致隐藏的状态栏和导航栏被禁用时，可以在键盘关闭时调用此方法来重新禁用这些栏。
 
-On Android, the system UI cannot be changed until 1 second after the previous change. This is to prevent malware from permanently hiding navigation buttons.
+在 Android 上，系统 UI 在上一次更改后的 1 秒内无法再次更改，这是为了防止恶意软件永久隐藏导航按钮。
 
 ### setApplicationSwitcherDescription
 
@@ -41,9 +41,9 @@ Future<void> setApplicationSwitcherDescription(
 )
 ```
 
-Specifies the description of the current state of the application as it pertains to the application switcher (also known as "recent tasks").
+指定应用当前状态的描述信息，用于应用切换器（也称为“最近任务”）。
 
-Any part of the description that is unsupported on the current platform will be ignored.
+描述中在当前平台上不受支持的部分会被忽略。
 
 ### setEnabledSystemUIMode
 
@@ -54,23 +54,23 @@ Future<void> setEnabledSystemUIMode(
 })
 ```
 
-Specifies the [SystemUiMode] to have visible when the application is running.
+指定应用运行期间应可见的 [SystemUiMode]。
 
-The `overlays` argument is a list of [SystemUiOverlay] enum values denoting the overlays to show when configured with [SystemUiMode.manual].
+`overlays` 参数是一个 [SystemUiOverlay] 枚举值列表，表示配置为 [SystemUiMode.manual] 时要显示的覆盖层。
 
-If a particular mode is unsupported on the platform, enabling or disabling that mode will be ignored.
+如果某个特定模式在该平台上不受支持，启用或禁用该模式的操作将被忽略。
 
-The settings here can be overridden by the platform when System UI becomes necessary for functionality.
+当系统 UI 对功能而言变得必要时，平台可以覆盖此处的设置。
 
-For example, on Android, when the keyboard becomes visible, it will enable the navigation bar and status bar system UI overlays. When the keyboard is closed, Android will not restore the previous UI visibility settings, and the UI visibility cannot be changed until 1 second after the keyboard is closed to prevent malware locking users from navigation buttons.
+例如，在 Android 上，当键盘变为可见时，会启用导航栏和状态栏这两个系统 UI 覆盖层。键盘关闭时，Android 不会恢复之前的 UI 可见性设置，且键盘关闭后的 1 秒内无法更改 UI 可见性，以防止恶意软件将导航按钮锁定不可用。
 
-To regain "fullscreen" after text entry, the UI overlays can be set again after a delay of at least 1 second through [restoreSystemUIOverlays] or calling this again. Otherwise, the original UI overlay settings will be automatically restored only when the application loses and regains focus.
+要在文本输入之后重新获得“全屏”效果，可以在至少延迟 1 秒后，通过 [restoreSystemUIOverlays] 或再次调用此方法来重新设置 UI 覆盖层。否则，只有当应用失去焦点又重新获得焦点时，才会自动恢复原来的 UI 覆盖层设置。
 
-Alternatively, a [SystemUiChangeCallback] can be provided to respond to changes in the System UI. This will be called, for example, when in [SystemUiMode.leanBack] and the user taps the screen to bring up the system overlays. The callback provides a boolean to represent if the application is currently in a fullscreen mode or not, so that the application can respond to these changes. When `systemOverlaysAreVisible` is true, the application is not fullscreen. See [SystemChrome.setSystemUIChangeCallback] to respond to these changes in a fullscreen application.
+另外，也可以提供一个 [SystemUiChangeCallback] 来响应系统 UI 的变化。例如，在 [SystemUiMode.leanBack] 模式下，用户点击屏幕唤出系统覆盖层时会调用此回调。该回调提供一个布尔值，表示应用当前是否处于全屏模式，以便应用能够响应这些变化。当 `systemOverlaysAreVisible` 为 true 时，表示应用不处于全屏状态。参见 [SystemChrome.setSystemUIChangeCallback]，了解如何在全屏应用中响应这些变化。
 
-If your app targets Android SDK 15 (API 35), then your Flutter app uses [SystemUiMode.edgeToEdge] by default on Android and setting any of the other [SystemUiMode]s will NOT work unless you perform the migration detailed in https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge.
+如果你的应用目标 SDK 为 Android SDK 15（API 35），那么你的 Flutter 应用在 Android 上默认使用 [SystemUiMode.edgeToEdge]，除非按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明完成迁移，否则设置其他任何 [SystemUiMode] 都不会生效。
 
-If your app targets Android SDK 16 (API 36) or later, then your Flutter app uses [SystemUiMode.edgeToEdge] by default on Android and setting any of the other [SystemUiMode]s will NOT work. There is no way to opt out of [SystemUiMode.edgeToEdge].
+如果你的应用目标 SDK 为 Android SDK 16（API 36）或更高版本，那么你的 Flutter 应用在 Android 上默认使用 [SystemUiMode.edgeToEdge]，设置其他任何 [SystemUiMode] 都不会生效，且没有办法退出 [SystemUiMode.edgeToEdge]。
 
 ### setPreferredOrientations
 
@@ -80,29 +80,29 @@ Future<void> setPreferredOrientations(
 )
 ```
 
-Specifies the set of orientations the application interface can be displayed in.
+指定应用界面可以显示的方向集合。
 
-The `orientation` argument is a list of [DeviceOrientation] enum values. The empty list causes the application to defer to the operating system default.
+`orientation` 参数是一个 [DeviceOrientation] 枚举值列表。空列表会使应用回退使用操作系统的默认设置。
 
-## Limitations
+## 限制
 
 ### Android
 
-If your Flutter app is targeting Android 16 (API 36) or later and you are using a device with a display width >= 600 dp, then you cannot set the device orientation via [SystemChrome.setPreferredOrientations]. For more details see Android 16 docs [here](https://developer.android.com/about/versions/16/behavior-changes-16#ignore-orientation).
+如果你的 Flutter 应用目标 SDK 为 Android 16（API 36）或更高版本，且使用的设备显示宽度 ≥ 600 dp，那么无法通过 [SystemChrome.setPreferredOrientations] 设置设备方向。更多详情参见 Android 16 官方文档[此处](https://developer.android.com/about/versions/16/behavior-changes-16#ignore-orientation)。
 
-Android limits the [orientations](https://developer.android.com/reference/android/R.attr#screenOrientation) to the following combinations:
+Android 将[方向](https://developer.android.com/reference/android/R.attr#screenOrientation)限制为以下几种组合：
 
-- None (empty) - Corresponds to unspecified
-- portraitUp - Corresponds to portrait
-- landscapeLeft - Corresponds to landscape
-- portraitDown - Corresponds to reversePortrait
-- portraitUp, portraitDown - Corresponds to userPortrait
-- landscapeRight - Corresponds to reverseLandscape
-- landscapeLeft, landscapeRight - Corresponds to userLandscape
-- portraitUp, landscapeLeft, landscapeRight - Corresponds to user
-- portraitUp, portraitDown, landscapeLeft, landscapeRight - Corresponds to fullUser
+- 无（空）——对应 unspecified
+- portraitUp——对应 portrait
+- landscapeLeft——对应 landscape
+- portraitDown——对应 reversePortrait
+- portraitUp、portraitDown——对应 userPortrait
+- landscapeRight——对应 reverseLandscape
+- landscapeLeft、landscapeRight——对应 userLandscape
+- portraitUp、landscapeLeft、landscapeRight——对应 user
+- portraitUp、portraitDown、landscapeLeft、landscapeRight——对应 fullUser
 
-Android screens may choose to [letterbox](https://developer.android.com/guide/practices/enhanced-letterboxing) applications that lock orientation, particularly on larger screens. When letterboxing occurs on Android, the [MediaQueryData.size] reports the letterboxed size, not the full screen size. Applications that make decisions about whether to lock orientation based on the screen size must use the `display` property of the current [FlutterView].
+Android 屏幕可能会选择对锁定方向的应用进行[黑边显示（letterbox）](https://developer.android.com/guide/practices/enhanced-letterboxing)，在较大的屏幕上尤其如此。在 Android 上发生黑边显示时，[MediaQueryData.size] 报告的是黑边显示后的尺寸，而不是全屏尺寸。需要根据屏幕尺寸决定是否锁定方向的应用，必须使用当前 [FlutterView] 的 `display` 属性。
 
 ```dart
 // A widget that locks the screen to portrait if it is less than 600
@@ -163,11 +163,11 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
 ### iOS
 
-This setting will only be respected on iPad if multitasking is disabled.
+此设置只有在 iPad 上禁用了多任务处理（multitasking）时才会生效。
 
-You can decide to opt out of multitasking on iPad, then setPreferredOrientations will work but your app will not support Slide Over and Split View multitasking anymore.
+你可以选择在 iPad 上关闭多任务处理，这样 setPreferredOrientations 就会生效，但你的应用将不再支持“分屏浮窗（Slide Over）”和“分屏视图（Split View）”多任务处理。
 
-Should you decide to opt out of multitasking you can do this by setting "Requires full screen" to true in the Xcode Deployment Info.
+如果你决定关闭多任务处理，可以在 Xcode 的 Deployment Info 中将“Requires full screen”设置为 true。
 
 ### setSystemUIChangeCallback
 
@@ -177,13 +177,13 @@ Future<void> setSystemUIChangeCallback(
 )
 ```
 
-Sets the callback method for responding to changes in the system UI.
+设置用于响应系统 UI 变化的回调方法。
 
-This is relevant when using [SystemUiMode.leanBack] and [SystemUiMode.immersive] and [SystemUiMode.immersiveSticky] on Android platforms, where the [SystemUiOverlay]s can appear and disappear based on user interaction.
+这在 Android 平台上使用 [SystemUiMode.leanBack]、[SystemUiMode.immersive] 和 [SystemUiMode.immersiveSticky] 时是相关的，在这些模式下 [SystemUiOverlay] 可能会根据用户交互出现或消失。
 
-This will be called, for example, when in [SystemUiMode.leanBack] and the user taps the screen to bring up the system overlays. The callback provides a boolean to represent if the application is currently in a fullscreen mode or not, so that the application can respond to these changes. When `systemOverlaysAreVisible` is true, the application is not fullscreen.
+例如，在 [SystemUiMode.leanBack] 模式下，用户点击屏幕唤出系统覆盖层时会调用此回调。该回调提供一个布尔值，表示应用当前是否处于全屏模式，以便应用能够响应这些变化。当 `systemOverlaysAreVisible` 为 true 时，表示应用不处于全屏状态。
 
-When using [SystemUiMode.edgeToEdge], system overlays are always visible and do not change. When manually configuring [SystemUiOverlay]s with [SystemUiMode.manual], this callback will only be triggered when all overlays have been disabled. This results in the same behavior as [SystemUiMode.leanBack].
+使用 [SystemUiMode.edgeToEdge] 时，系统覆盖层始终可见且不会改变。使用 [SystemUiMode.manual] 手动配置 [SystemUiOverlay] 时，只有当所有覆盖层都已禁用时才会触发此回调，此时的行为与 [SystemUiMode.leanBack] 相同。
 
 ### setSystemUIOverlayStyle
 
@@ -191,38 +191,38 @@ When using [SystemUiMode.edgeToEdge], system overlays are always visible and do 
 void setSystemUIOverlayStyle(SystemUiOverlayStyle style)
 ```
 
-Specifies the style to use for the system overlays (e.g. the status bar on Android or iOS, the system navigation bar on Android) that are visible (if any).
+指定用于（如果存在的话）可见系统覆盖层（例如 Android 或 iOS 上的状态栏、Android 上的系统导航栏）的样式。
 
-This method will schedule the embedder update to be run in a microtask. Any subsequent calls to this method during the current event loop will overwrite the pending value, such that only the last specified value takes effect.
+此方法会将嵌入层更新调度到一个微任务（microtask）中执行。在当前事件循环期间对此方法的任何后续调用，都会覆盖待处理的值，因此只有最后一次指定的值会生效。
 
-Call this API in code whose lifecycle matches that of the desired system UI styles. For instance, to change the system UI style on a new page, consider calling when pushing/popping a new [PageRoute].
+应在生命周期与目标系统 UI 样式相匹配的代码中调用此 API。例如，要在新页面上更改系统 UI 样式，可以考虑在推入/弹出新的 [PageRoute] 时调用。
 
-The [AppBar] widget automatically sets the system overlay style based on its [AppBar.systemOverlayStyle], so configure that instead of calling this method directly. Likewise, do the same for [CupertinoNavigationBar] via [CupertinoNavigationBar.backgroundColor].
+[AppBar] 组件会根据其 [AppBar.systemOverlayStyle] 自动设置系统覆盖层样式，因此应配置该属性，而不是直接调用此方法。对于 [CupertinoNavigationBar]，同样应通过 [CupertinoNavigationBar.backgroundColor] 来配置，而不是直接调用此方法。
 
-If a particular style is not supported on the platform, selecting it will have no effect.
+如果某个平台不支持特定样式，选择该样式将不会产生任何效果。
 
 {@tool sample}
-The following example uses an `AppBar` to set the system status bar color and the system navigation bar color.
+以下示例使用 `AppBar` 来设置系统状态栏颜色和系统导航栏颜色。
 
 ** See code in examples/api/lib/services/system_chrome/system_chrome.set_system_u_i_overlay_style.0.dart **
 {@end-tool}
 
-For more complex control of the system overlay styles, consider using an [AnnotatedRegion] widget instead of calling [setSystemUIOverlayStyle] directly. This widget places a value directly into the layer tree where it can be hit-tested by the framework. On every frame, the framework will hit-test and select the annotated region it finds under the status and navigation bar and synthesize them into a single style. This can be used to configure the system styles when an app bar is not used. When an app bar is used, apps should not enclose the app bar in an annotated region because one is automatically created. If an app bar is used and the app bar is enclosed in an annotated region, the app bar overlay style supersedes the status bar properties defined in the enclosing annotated region overlay style and the enclosing annotated region overlay style supersedes the app bar overlay style navigation bar properties.
+如需对系统覆盖层样式进行更复杂的控制，可以考虑使用 [AnnotatedRegion] 组件，而不是直接调用 [setSystemUIOverlayStyle]。此组件会将一个值直接放入图层树（layer tree）中，框架可以对其进行命中测试（hit-test）。在每一帧，框架都会进行命中测试，选出在状态栏和导航栏下方找到的带注解区域，并将它们合成为单一样式。当未使用 app bar 时，可以用它来配置系统样式。当使用 app bar 时，应用不应将 app bar 包裹在带注解区域内，因为系统会自动创建一个。如果使用了 app bar 且该 app bar 被包裹在带注解区域内，app bar 的覆盖层样式会覆盖外层带注解区域样式中定义的状态栏属性，而外层带注解区域样式会覆盖 app bar 覆盖层样式中的导航栏属性。
 
 {@tool sample}
-The following example uses an `AnnotatedRegion<SystemUiOverlayStyle>` to set the system status bar color and the system navigation bar color.
+以下示例使用 `AnnotatedRegion<SystemUiOverlayStyle>` 来设置系统状态栏颜色和系统导航栏颜色。
 
 ** See code in examples/api/lib/services/system_chrome/system_chrome.set_system_u_i_overlay_style.1.dart **
 {@end-tool}
 
-If your app targets Android SDK 15 (API 35), then your Flutter app uses [SystemUiMode.edgeToEdge] by default on Android. When in [SystemUiMode.edgeToEdge], [SystemUiOverlayStyle.statusBarColor] and [SystemUiOverlayStyle.systemNavigationBarColor] will not work unless the app opts out instructions found in https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge.
+如果你的应用目标 SDK 为 Android SDK 15（API 35），那么你的 Flutter 应用在 Android 上默认使用 [SystemUiMode.edgeToEdge]。在 [SystemUiMode.edgeToEdge] 模式下，除非应用按照 https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge 中的说明选择退出，否则 [SystemUiOverlayStyle.statusBarColor] 和 [SystemUiOverlayStyle.systemNavigationBarColor] 都不会生效。
 
-If your app targets Android SDK 16 (API 36) or later, then your Flutter app uses [SystemUiMode.edgeToEdge] by default on Android, and there is no way to opt out. This means [SystemUiOverlayStyle.statusBarColor] and [SystemUiOverlayStyle.systemNavigationBarColor] will not work.
+如果你的应用目标 SDK 为 Android SDK 16（API 36）或更高版本，那么你的 Flutter 应用在 Android 上默认使用 [SystemUiMode.edgeToEdge]，且没有办法退出。这意味着 [SystemUiOverlayStyle.statusBarColor] 和 [SystemUiOverlayStyle.systemNavigationBarColor] 都不会生效。
 
-To imperatively set the style of the system overlays, use [SystemChrome.setSystemUIOverlayStyle].
+要以命令式方式设置系统覆盖层的样式，使用 [SystemChrome.setSystemUIOverlayStyle]。
 
 {@tool snippet}
-The following example uses SystemChrome to set the status bar icon brightness based on system brightness.
+以下示例使用 SystemChrome，根据系统亮度设置状态栏图标的亮度。
 ```dart
   final Brightness brightness = MediaQuery.platformBrightnessOf(context);
   SystemChrome.setSystemUIOverlayStyle(
@@ -233,8 +233,8 @@ The following example uses SystemChrome to set the status bar icon brightness ba
 ```
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [AppBar.systemOverlayStyle], a convenient property for declaratively setting the style of the system overlays.
-- [AnnotatedRegion], the widget used to place a `SystemUiOverlayStyle` into the layer tree.
+- [AppBar.systemOverlayStyle]，一个便捷属性，用于以声明式方式设置系统覆盖层的样式。
+- [AnnotatedRegion]，用于将 `SystemUiOverlayStyle` 放入图层树的组件。
 

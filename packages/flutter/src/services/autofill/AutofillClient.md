@@ -3,23 +3,23 @@ title: AutofillClient
 slug: AutofillClient-class
 ---
 
-An object that represents an autofillable input field in the autofill workflow.
+一个代表自动填充工作流中可自动填充输入字段的对象。
 
-An [AutofillClient] provides autofill-related information of the input field it represents to the platform, and consumes autofill inputs from the platform.
+[AutofillClient] 会将其所代表的输入字段的自动填充相关信息提供给平台，并接收来自平台的自动填充输入。
 
 ## 实例属性
 
 ### autofillId
 no setter
-The unique identifier of this [AutofillClient].
+此 [AutofillClient] 的唯一标识符。
 
-The identifier must not be changed.
+该标识符不得更改。
 
 ### textInputConfiguration
 no setter
-The [TextInputConfiguration] that describes this [AutofillClient].
+描述此 [AutofillClient] 的 [TextInputConfiguration]。
 
-In order to participate in autofill, its [TextInputConfiguration.autofillConfiguration] must not be null.
+要参与自动填充，其 [TextInputConfiguration.autofillConfiguration] 不能为 null。
 
 ## 实例方法
 
@@ -29,5 +29,4 @@ In order to participate in autofill, its [TextInputConfiguration.autofillConfigu
 void autofill(TextEditingValue newEditingValue)
 ```
 
-Requests this [AutofillClient] update its [TextEditingValue] to the given value.
-
+请求此 [AutofillClient] 将其 [TextEditingValue] 更新为给定的值。

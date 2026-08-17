@@ -3,23 +3,23 @@ title: DefaultProcessTextService
 slug: DefaultProcessTextService-class
 ---
 
-The service used by default for the text processing feature.
+文本处理功能默认使用的服务。
 
-Any widget may use this service to get a list of text processing actions and send requests to activate these text actions.
+任何组件都可以使用此服务获取文本处理操作列表，并发送请求以激活这些文本操作。
 
-This is currently only supported on Android and it requires adding the following '<queries>' element to the Android manifest file:
+目前仅在 Android 上受支持，且要求在 Android manifest 文件中添加以下 `<queries>` 元素：
 
 <manifest ...> <application ...> ... </application> <!-- Required to query activities that can process text, see: https://developer.android.com/training/package-visibility and https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
 
 In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. --> <queries> <intent> <action android:name="android.intent.action.PROCESS_TEXT"/> <data android:mimeType="text/plain"/> </intent> </queries> </manifest>
 
-The '<queries>' element is part of the Android manifest file generated when running the 'flutter create' command.
+`<queries>` 元素是运行 `flutter create` 命令时生成的 Android manifest 文件的一部分。
 
-If the '<queries>' element is not found, `queryTextActions()` will return an empty list of `ProcessTextAction`.
+如果找不到 `<queries>` 元素，`queryTextActions()` 将返回一个空的 `ProcessTextAction` 列表。
 
-See also:
+另请参阅：
 
-- [ProcessTextService], the service that this implements.
+- [ProcessTextService]，此类实现的服务接口。
 
 ## 构造函数
 
@@ -29,7 +29,7 @@ See also:
 DefaultProcessTextService()
 ```
 
-Creates the default service to interact with the platform text processing feature via communication over the text processing [MethodChannel].
+创建默认服务，通过文本处理 [MethodChannel] 上的通信与平台的文本处理功能交互。
 
 ## 实例方法
 
@@ -43,8 +43,8 @@ Future<String?> processTextAction(
 )
 ```
 
-override
-On Android, the readOnly parameter might be used by the targeted activity, see: https://developer.android.com/reference/android/content/Intent#EXTRA_PROCESS_TEXT_READONLY.
+重写
+在 Android 上，目标 Activity 可能会用到 readOnly 参数，详见：https://developer.android.com/reference/android/content/Intent#EXTRA_PROCESS_TEXT_READONLY。
 
 ### setChannel
 
@@ -52,7 +52,7 @@ On Android, the readOnly parameter might be used by the targeted activity, see: 
 void setChannel(MethodChannel newChannel)
 ```
 
-Set the [MethodChannel] used to communicate with the engine text processing feature.
+设置用于与引擎文本处理功能通信的 [MethodChannel]。
 
-This is only meant for testing within the Flutter SDK.
+这仅用于 Flutter SDK 内部的测试。
 

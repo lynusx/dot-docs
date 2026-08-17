@@ -3,9 +3,9 @@ title: ParagraphBoundary
 slug: ParagraphBoundary-class
 ---
 
-A text boundary that uses paragraphs as logical boundaries.
+一种文本边界，把段落当作逻辑边界。
 
-A paragraph is defined as the range between line terminators. If no line terminators exist then the paragraph boundary is the entire document.
+段落被定义为两个行终止符之间的范围。如果不存在行终止符，则段落边界就是整个文档。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ A paragraph is defined as the range between line terminators. If no line termina
 const ParagraphBoundary(String _text)
 ```
 
-Creates a [ParagraphBoundary] with the text.
+用给定文本创建一个 [ParagraphBoundary]。
 
 ## 实例方法
 
@@ -26,7 +26,7 @@ int? getLeadingTextBoundaryAt(int position)
 ```
 
 override
-Returns the [int] representing the start position of the paragraph that bounds the given `position`. The returned [int] is the position of the code unit that follows the line terminator that encloses the desired paragraph.
+返回一个 [int]，表示包含给定 `position` 的段落的起始位置。返回的 [int] 是该段落前面的行终止符之后紧跟的那个代码单元的位置。
 
 ### getTrailingTextBoundaryAt
 
@@ -35,5 +35,5 @@ int? getTrailingTextBoundaryAt(int position)
 ```
 
 override
-Returns the [int] representing the end position of the paragraph that bounds the given `position`. The returned [int] is the position of the code unit representing the trailing line terminator that encloses the desired paragraph.
+返回一个 [int]，表示包含给定 `position` 的段落的结束位置。返回的 [int] 是该段落末尾行终止符所在的代码单元的位置。
 

@@ -3,7 +3,7 @@ title: TextEditingValue
 slug: TextEditingValue-class
 ---
 
-The current text, selection, and composing state for editing a run of text.
+编辑一段文本时的当前文本、选区和编辑中（composing）状态。
 
 ## 构造函数
 
@@ -17,11 +17,11 @@ const TextEditingValue({
 })
 ```
 
-Creates information for editing a run of text.
+创建用于编辑一段文本的信息。
 
-The selection and composing range must be within the text. This is not checked during construction, and must be guaranteed by the caller.
+选区和编辑中范围必须在文本范围之内。构造时不会检查这一点，调用方必须自行保证。
 
-The default value of [selection] is `TextSelection.collapsed(offset: -1)`. This indicates that there is no selection at all.
+[selection] 的默认值是 `TextSelection.collapsed(offset: -1)`，表示完全没有选区。
 
 ### fromJSON
 
@@ -29,45 +29,45 @@ The default value of [selection] is `TextSelection.collapsed(offset: -1)`. This 
 TextEditingValue.fromJSON(Map<String, dynamic> encoded)
 ```
 
-Creates an instance of this class from a JSON object.
+根据一个 JSON 对象创建此类的实例。
 
 ## 静态属性
 
 ### empty
-A value that corresponds to the empty string with no selection and no composing range.
+对应空字符串、无选区且无编辑中范围的值。
 
 ## 实例属性
 
 ### composing
-The range of text that is still being composed.
+仍处于编辑中（composing）状态的文本范围。
 
-Composing regions are created by input methods (IMEs) to indicate the text within a certain range is provisional. For instance, the Android Gboard app's English keyboard puts the current word under the caret into a composing region to indicate the word is subject to autocorrect or prediction changes.
+编辑中区域由输入法（IME）创建，用于表示某一范围内的文本尚处于临时状态。例如，Android Gboard 应用的英文键盘会将插入符下的当前单词放入一个编辑中区域，以表示该单词可能会被自动更正或预测修改。
 
-Composing regions can also be used for performing multistage input, which is typically used by IMEs designed for phonetic keyboard to enter ideographic symbols. As an example, many CJK keyboards require the user to enter a Latin alphabet sequence and then convert it to CJK characters. On iOS, the default software keyboards do not have a dedicated view to show the unfinished Latin sequence, so it's displayed directly in the text field, inside of a composing region.
+编辑中区域还可用于执行多阶段输入，这通常用于面向拼音键盘、输入表意文字符号的输入法。举例来说，许多中日韩（CJK）键盘要求用户先输入一串拉丁字母，再将其转换为中日韩字符。在 iOS 上，默认的软键盘没有专门的视图来显示尚未完成的拉丁字母序列，因此该序列会直接显示在文本框内的编辑中区域中。
 
-On iOS 17 and later, the composing region can also be used to display inline text predictions. The user can accept the predicted text by tapping the Space bar.
+在 iOS 17 及以上版本，编辑中区域还可用于显示行内文本预测。用户可通过点按空格键来接受预测文本。
 
-The composing region should typically only be changed by the IME, or the user via interacting with the IME.
+编辑中区域通常只应由输入法更改，或由用户通过与输入法交互来更改。
 
-If the range represented by this property is [TextRange.empty], then the text is not currently being composed.
+如果此属性表示的范围是 [TextRange.empty]，则表示文本当前未处于编辑中状态。
 
 ### isComposingRangeValid
-no setter
-Whether the [composing] range is a valid range within [text].
+无设置器（setter）
+[composing] 范围在 [text] 内是否为有效范围。
 
-Returns true if and only if the [composing] range is normalized, its start is greater than or equal to 0, and its end is less than or equal to [text]'s length.
+当且仅当 [composing] 范围已规范化、其起点大于或等于 0、且其终点小于或等于 [text] 的长度时，返回 true。
 
-If this property is false while the [composing] range's `isValid` is true, it usually indicates the current [composing] range is invalid because of a programming error.
+如果此属性为 false，而 [composing] 范围的 `isValid` 为 true，通常表示由于编程错误，当前的 [composing] 范围无效。
 
 ### selection
-The range of text that is currently selected.
+当前选中的文本范围。
 
-When [selection] is a [TextSelection] that has the same non-negative `baseOffset` and `extentOffset`, the [selection] property represents the caret position.
+当 [selection] 是一个 `baseOffset` 和 `extentOffset` 相同且均为非负数的 [TextSelection] 时，[selection] 属性表示插入符的位置。
 
-If the current [selection] has a negative `baseOffset` or `extentOffset`, then the text currently does not have a selection or a caret location, and most text editing operations that rely on the current selection (for instance, insert a character at the caret location) will do nothing.
+如果当前 [selection] 的 `baseOffset` 或 `extentOffset` 为负数，则表示文本当前没有选区或插入符位置，大多数依赖当前选区的文本编辑操作（例如在插入符位置插入一个字符）将不执行任何操作。
 
 ### text
-The current text being edited.
+当前正在编辑的文本。
 
 ## 实例方法
 
@@ -81,7 +81,7 @@ TextEditingValue copyWith({
 })
 ```
 
-Creates a copy of this value but with the given fields replaced with the new values.
+创建此值的副本，并用给定的值替换指定字段。
 
 ### replaced
 
@@ -92,15 +92,15 @@ TextEditingValue replaced(
 )
 ```
 
-Returns a new [TextEditingValue], which is this [TextEditingValue] with its [text] partially replaced by the `replacementString`.
+返回一个新的 [TextEditingValue]，它是此 [TextEditingValue] 将 [text] 的部分内容替换为 `replacementString` 后的结果。
 
-The `replacementRange` parameter specifies the range of the [TextEditingValue.text] that needs to be replaced.
+`replacementRange` 参数指定 [TextEditingValue.text] 中需要被替换的范围。
 
-The `replacementString` parameter specifies the string to replace the given range of text with.
+`replacementString` 参数指定用于替换给定文本范围的字符串。
 
-This method also adjusts the selection range and the composing range of the resulting [TextEditingValue], such that they point to the same substrings as the corresponding ranges in the original [TextEditingValue]. For example, if the original [TextEditingValue] is "Hello world" with the word "world" selected, replacing "Hello" with a different string using this method will not change the selected word.
+此方法还会调整结果 [TextEditingValue] 的选区范围和编辑中范围，使其指向与原始 [TextEditingValue] 中对应范围相同的子字符串。例如，如果原始 [TextEditingValue] 是 "Hello world"，其中 "world" 被选中，使用此方法将 "Hello" 替换为其他字符串不会改变被选中的单词。
 
-This method does nothing if the given `replacementRange` is not [TextRange.isValid].
+如果给定的 `replacementRange` 不是 [TextRange.isValid]，此方法不执行任何操作。
 
 ### toJSON
 
@@ -108,5 +108,5 @@ This method does nothing if the given `replacementRange` is not [TextRange.isVal
 Map<String, dynamic> toJSON()
 ```
 
-Returns a representation of this object as a JSON object.
+返回此对象表示为 JSON 对象的形式。
 

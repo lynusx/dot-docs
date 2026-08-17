@@ -3,9 +3,9 @@ title: SmartQuotesType
 slug: SmartQuotesType-enum
 ---
 
-Indicates how to handle the intelligent replacement of quotes in text input.
+指示如何处理文本输入中引号的智能替换。
 
-See also:
+另请参阅：
 
 - [TextField.smartQuotesType]
 - [CupertinoTextField.smartQuotesType]
@@ -15,12 +15,12 @@ See also:
 ## 枚举值
 
 ### disabled
-Smart quotes is disabled.
+禁用智能引号。
 
-This corresponds to the ["no" value of UITextSmartQuotesType](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/no).
+对应 [UITextSmartQuotesType 的 "no" 值](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/no)。
 
 ### enabled
-Smart quotes is enabled.
+启用智能引号。
 
-This corresponds to the ["yes" value of UITextSmartQuotesType](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/yes).
+对应 [UITextSmartQuotesType 的 "yes" 值](https://developer.apple.com/documentation/uikit/uitextsmartquotestype/yes)。
 

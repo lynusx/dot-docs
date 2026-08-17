@@ -3,9 +3,9 @@ title: SelectionRect
 slug: SelectionRect-class
 ---
 
-Represents a selection rect for a character and it's position in the text.
+表示某个字符的选区矩形（selection rect）及其在文本中的位置。
 
-This is used to report the current text selection rect and position data to the engine for Scribble support on iPadOS 14.
+用于向引擎报告当前文本选区矩形和位置数据，以支持 iPadOS 14 上的 Scribble 功能。
 
 ## 构造函数
 
@@ -19,16 +19,16 @@ const SelectionRect({
 })
 ```
 
-Constructor for creating a [SelectionRect] from a text [position] and [bounds].
+根据文本 [position] 和 [bounds] 创建 [SelectionRect] 的构造函数。
 
 ## 实例属性
 
 ### bounds
-The rectangle representing the bounds of this selection rect within the currently focused [RenderEditable]'s coordinate space.
+表示此选区矩形在当前获得焦点的 [RenderEditable] 坐标空间内边界的矩形。
 
 ### direction
-The direction text flows within this selection rect.
+此选区矩形内文本的流动方向。
 
 ### position
-The position of this selection rect within the text String.
+此选区矩形在文本字符串中的位置。
 

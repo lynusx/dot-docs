@@ -3,5 +3,5 @@ title: AppKitViewController
 slug: AppKitViewController-class
 ---
 
-Controller for a macOS platform view.
+macOS 平台视图的控制器。
 

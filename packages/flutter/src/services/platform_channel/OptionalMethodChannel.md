@@ -3,9 +3,9 @@ title: OptionalMethodChannel
 slug: OptionalMethodChannel-class
 ---
 
-A [MethodChannel] that ignores missing platform plugins.
+一种会忽略缺失平台插件的 [MethodChannel]。
 
-When [invokeMethod] fails to find the platform plugin, it returns null instead of throwing an exception.
+当 [invokeMethod] 未能找到平台插件时，它会返回 null，而不是抛出异常。
 
 {@macro flutter.services.method_channel.FIFO}
 
@@ -21,5 +21,5 @@ const OptionalMethodChannel(
 ])
 ```
 
-Creates a [MethodChannel] that ignores missing platform plugins.
+创建一个会忽略缺失平台插件的 [MethodChannel]。
 

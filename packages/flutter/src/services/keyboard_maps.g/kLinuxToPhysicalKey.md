@@ -3,5 +3,5 @@ title: kLinuxToPhysicalKey
 slug: kLinuxToPhysicalKey-variable
 ---
 
-Maps XKB specific key code values representing [PhysicalKeyboardKey].
+将 XKB 特定的键码值映射到表示 [PhysicalKeyboardKey] 的对象。
 
