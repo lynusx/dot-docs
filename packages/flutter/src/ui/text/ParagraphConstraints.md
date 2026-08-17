@@ -3,11 +3,11 @@ title: ParagraphConstraints
 slug: ParagraphConstraints-class
 ---
 
-Layout constraints for [Paragraph] objects.
+[Paragraph] 对象的布局约束。
 
-Instances of this class are typically used with [Paragraph.layout].
+此类的实例通常与 [Paragraph.layout] 搭配使用。
 
-The only constraint that can be specified is the [width]. See the discussion at [width] for more details.
+唯一可以指定的约束是 [width]，详情参阅 [width] 处的说明。
 
 ## 构造函数
 
@@ -17,18 +17,18 @@ The only constraint that can be specified is the [width]. See the discussion at 
 const ParagraphConstraints({required double width})
 ```
 
-Creates constraints for laying out a paragraph.
+创建用于布局段落的约束。
 
-The [width] argument must not be null.
+[width] 参数不能为空。
 
 ## 实例属性
 
 ### width
-The width the paragraph should use whey computing the positions of glyphs.
 
-If possible, the paragraph will select a soft line break prior to reaching this width. If no soft line break is available, the paragraph will select a hard line break prior to reaching this width. If that would force a line break without any characters having been placed (i.e. if the next character to be laid out does not fit within the given width constraint) then the next character is allowed to overflow the width constraint and a forced line break is placed after it (even if an explicit line break follows).
+段落在计算字形位置时应使用的宽度。
 
-The width influences how ellipses are applied. See the discussion at [ParagraphStyle.new] for more details.
+如果可能，段落会在达到此宽度之前选择一处软换行；如果没有可用的软换行，段落会在达到此宽度之前选择一处硬换行。如果这会导致在还未放置任何字符的情况下就强制换行（即待布局的下一个字符无法容纳在给定的宽度约束内），则允许该字符溢出宽度约束，并在其后强制换行（即使紧接着还有一个显式换行符）。
 
-This width is also used to position glyphs according to the [TextAlign] alignment described in the [ParagraphStyle] used when building the [Paragraph] with a [ParagraphBuilder].
+宽度会影响省略号的应用方式，详情参阅 [ParagraphStyle.new] 处的说明。
 
+在使用 [ParagraphBuilder] 构建 [Paragraph] 时，此宽度也用于根据 [ParagraphStyle] 中描述的 [TextAlign] 对齐方式来定位字形。

@@ -18,13 +18,12 @@ void decodeImageFromPixels(
 })
 ```
 
-Convert an array of pixel values into an [Image] object.
+将一个像素值数组转换为一个 [Image] 对象。
 
-The `pixels` parameter is the pixel data. They are packed in bytes in the order described by `format`, then grouped in rows, from left to right, then top to bottom.
+`pixels` 参数是像素数据，按 `format` 描述的顺序打包为字节，再按行分组，从左到右、从上到下排列。
 
-The `rowBytes` parameter is the number of bytes consumed by each row of pixels in the data buffer. If unspecified, it defaults to `width` multiplied by the number of bytes per pixel in the provided `format`.
+`rowBytes` 参数是数据缓冲区中每行像素所占的字节数。如果未指定，默认为 `width` 乘以给定 `format` 下每像素的字节数。
 
-The `targetWidth` and `targetHeight` arguments specify the size of the output image, in image pixels. If they are not equal to the intrinsic dimensions of the image, then the image will be scaled after being decoded. If the `allowUpscaling` parameter is not set to true, both dimensions will be capped at the intrinsic dimensions of the image, even if only one of them would have exceeded those intrinsic dimensions. If exactly one of these two arguments is specified, then the aspect ratio will be maintained while forcing the image to match the other given dimension. If neither is specified, then the image maintains its intrinsic size.
+`targetWidth` 和 `targetHeight` 参数以图像像素为单位指定输出图像的大小。如果它们与图像的固有尺寸不同，图像在解码后会被缩放。如果 `allowUpscaling` 参数未设为 `true`，即使只有一个维度会超出固有尺寸，两个维度也都会被限制在图像固有尺寸以内。如果这两个参数中恰好指定了一个，图像会在保持宽高比的同时按该维度缩放，另一个维度随之调整。如果两者都未指定，图像会保持其固有尺寸。
 
-Scaling the image to larger than its intrinsic size should usually be avoided, since it causes the image to use more memory than necessary. Instead, prefer scaling the [Canvas] transform. If the image must be scaled up, the `allowUpscaling` parameter must be set to true.
-
+通常应避免将图像放大到超出其固有尺寸，因为这会导致图像占用比必要更多的内存；应优先缩放 [Canvas] 的变换。如果确实需要放大图像，必须将 `allowUpscaling` 参数设为 `true`。

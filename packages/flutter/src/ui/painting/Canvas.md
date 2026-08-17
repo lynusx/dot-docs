@@ -3,21 +3,21 @@ title: Canvas
 slug: Canvas-class
 ---
 
-An interface for recording graphical operations.
+用于记录图形操作的接口。
 
-[Canvas] objects are used in creating [Picture] objects, which can themselves be used with a [SceneBuilder] to build a [Scene]. In normal usage, however, this is all handled by the framework.
+[Canvas] 对象用于创建 [Picture] 对象，而 [Picture] 对象本身又可与 [SceneBuilder] 搭配使用来构建一个 [Scene]。不过在通常使用中，这一切都由框架处理。
 
-A canvas has a current transformation matrix which is applied to all operations. Initially, the transformation matrix is the identity transform. It can be modified using the [translate], [scale], [rotate], [skew], and [transform] methods.
+每个画布都有一个应用于所有操作的当前变换矩阵。初始时，该变换矩阵是单位变换，可以使用 [translate]、[scale]、[rotate]、[skew] 和 [transform] 方法修改它。
 
-A canvas also has a current clip region which is applied to all operations. Initially, the clip region is infinite. It can be modified using the [clipRect], [clipRRect], and [clipPath] methods.
+每个画布还有一个应用于所有操作的当前裁剪区域。初始时，该裁剪区域是无限的，可以使用 [clipRect]、[clipRRect] 和 [clipPath] 方法修改它。
 
-The current transform and clip can be saved and restored using the stack managed by the [save], [saveLayer], and [restore] methods.
+可以使用由 [save]、[saveLayer] 和 [restore] 方法管理的栈，来保存和恢复当前的变换和裁剪状态。
 
-## Use with the Flutter framework
+## 与 Flutter 框架配合使用
 
-The Flutter framework's [RendererBinding] provides a hook for creating [Canvas] objects ([RendererBinding.createCanvas]) that allows tests to hook into the scene creation logic. When creating a [Canvas] that will be used with a [PictureLayer] as part of the [Scene] in the context of the Flutter framework, consider calling [RendererBinding.createCanvas] instead of calling the [Canvas.new] constructor directly.
+Flutter 框架的 [RendererBinding] 提供了一个创建 [Canvas] 对象的钩子（[RendererBinding.createCanvas]），使测试能够介入场景创建逻辑。在 Flutter 框架的上下文中创建将与 [PictureLayer]（作为 [Scene] 的一部分）配合使用的 [Canvas] 时，应考虑调用 [RendererBinding.createCanvas]，而不是直接调用 [Canvas.new] 构造函数。
 
-This does not apply when using a canvas to generate a bitmap for other purposes, e.g. for generating a PNG image using [Picture.toImage].
+在其他场合使用 canvas 生成位图时（例如使用 [Picture.toImage] 生成 PNG 图像），则不适用此建议。
 
 ## 构造函数
 
@@ -27,11 +27,11 @@ This does not apply when using a canvas to generate a bitmap for other purposes,
 Canvas(PictureRecorder recorder, [Rect? cullRect])
 ```
 
-Creates a canvas for recording graphical operations into the given picture recorder.
+创建一个画布，用于将图形操作记录到给定的 picture recorder 中。
 
-Graphical operations that affect pixels entirely outside the given `cullRect` might be discarded by the implementation. However, the implementation might draw outside these bounds if, for example, a command draws partially inside and outside the `cullRect`. To ensure that pixels outside a given region are discarded, consider using a [clipRect]. The `cullRect` is optional; by default, all operations are kept.
+完全落在给定 `cullRect` 之外的图形操作，可能会被实现丢弃。但如果某个命令部分位于 `cullRect` 内、部分位于外部，实现仍可能绘制到边界之外。要确保给定区域之外的像素被丢弃，可考虑使用 [clipRect]。`cullRect` 是可选的，默认情况下所有操作都会被保留。
 
-To end the recording, call [PictureRecorder.endRecording] on the given recorder.
+要结束记录，需对给定的 recorder 调用 [PictureRecorder.endRecording]。
 
 ## 实例方法
 
@@ -41,13 +41,13 @@ To end the recording, call [PictureRecorder.endRecording] on the given recorder.
 void clipPath(Path path, {bool doAntiAlias = true})
 ```
 
-Reduces the clip region to the intersection of the current clip and the given [Path].
+将裁剪区域缩小为当前裁剪与给定 [Path] 的交集。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/clip_path.png)
 
-If [doAntiAlias] is true, then the clip will be anti-aliased.
+如果 [doAntiAlias] 为 `true`，该裁剪将启用抗锯齿。
 
-If multiple draw commands intersect with the clip boundary, this can result in incorrect blending at the clip boundary. See [saveLayer] for a discussion of how to address that.
+如果多个绘制命令与裁剪边界相交，可能会导致裁剪边界处的混合结果不正确。关于如何解决此问题，参阅 [saveLayer] 中的讨论。
 
 ### clipRRect
 
@@ -55,13 +55,13 @@ If multiple draw commands intersect with the clip boundary, this can result in i
 void clipRRect(RRect rrect, {bool doAntiAlias = true})
 ```
 
-Reduces the clip region to the intersection of the current clip and the given rounded rectangle.
+将裁剪区域缩小为当前裁剪与给定圆角矩形的交集。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/clip_rrect.png)
 
-If [doAntiAlias] is true, then the clip will be anti-aliased.
+如果 [doAntiAlias] 为 `true`，该裁剪将启用抗锯齿。
 
-If multiple draw commands intersect with the clip boundary, this can result in incorrect blending at the clip boundary. See [saveLayer] for a discussion of how to address that and some examples of using [clipRRect].
+如果多个绘制命令与裁剪边界相交，可能会导致裁剪边界处的混合结果不正确。关于如何解决此问题及使用 [clipRRect] 的一些示例，参阅 [saveLayer] 中的讨论。
 
 ### clipRSuperellipse
 
@@ -72,13 +72,13 @@ void clipRSuperellipse(
 })
 ```
 
-Reduces the clip region to the intersection of the current clip and the given rounded superellipse.
+将裁剪区域缩小为当前裁剪与给定圆角超椭圆的交集。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/clip_rsuperellipse.png)
 
-If [doAntiAlias] is true, then the clip will be anti-aliased.
+如果 [doAntiAlias] 为 `true`，该裁剪将启用抗锯齿。
 
-If multiple draw commands intersect with the clip boundary, this can result in incorrect blending at the clip boundary. See [saveLayer] for a discussion of how to address that and some examples of using [clipRSuperellipse].
+如果多个绘制命令与裁剪边界相交，可能会导致裁剪边界处的混合结果不正确。关于如何解决此问题及使用 [clipRSuperellipse] 的一些示例，参阅 [saveLayer] 中的讨论。
 
 ### clipRect
 
@@ -90,15 +90,15 @@ void clipRect(
 })
 ```
 
-Reduces the clip region to the intersection of the current clip and the given rectangle.
+将裁剪区域缩小为当前裁剪与给定矩形的交集。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/clip_rect.png)
 
-If [doAntiAlias] is true, then the clip will be anti-aliased.
+如果 [doAntiAlias] 为 `true`，该裁剪将启用抗锯齿。
 
-If multiple draw commands intersect with the clip boundary, this can result in incorrect blending at the clip boundary. See [saveLayer] for a discussion of how to address that.
+如果多个绘制命令与裁剪边界相交，可能会导致裁剪边界处的混合结果不正确。关于如何解决此问题，参阅 [saveLayer] 中的讨论。
 
-Use [ClipOp.difference] to subtract the provided rectangle from the current clip.
+使用 [ClipOp.difference] 可从当前裁剪中减去给定矩形。
 
 ### drawArc
 
@@ -112,13 +112,13 @@ void drawArc(
 )
 ```
 
-Draw an arc scaled to fit inside the given rectangle.
+绘制一段缩放以适配给定矩形的圆弧。
 
-It starts from `startAngle` radians around the oval up to `startAngle` + `sweepAngle` radians around the oval, with zero radians being the point on the right hand side of the oval that crosses the horizontal line that intersects the center of the rectangle and with positive angles going clockwise around the oval. If `useCenter` is true, the arc is closed back to the center, forming a circle sector. Otherwise, the arc is not closed, forming a circle segment.
+该圆弧从椭圆上 `startAngle` 弧度处延伸到 `startAngle` + `sweepAngle` 弧度处；0 弧度是椭圆右侧与经过矩形中心的水平线相交的点，正角度沿椭圆顺时针方向增加。如果 `useCenter` 为 `true`，该圆弧会闭合回圆心，形成一个扇形；否则该圆弧不闭合，形成一段弓形。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_draw_arc.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_draw_arc_dark.png#gh-dark-mode-only)
 
-This method is optimized for drawing arcs and should be faster than [Path.arcTo].
+此方法针对绘制圆弧做了优化，应该比 [Path.arcTo] 更快。
 
 ### drawAtlas
 
@@ -134,20 +134,20 @@ void drawAtlas(
 )
 ```
 
-Draws many parts of an image - the [atlas] - onto the canvas.
+将一张图像——即 [atlas]（图集）——的多个部分绘制到画布上。
 
-This method allows for optimization when you want to draw many parts of an image onto the canvas, such as when using sprites or zooming. It is more efficient than using multiple calls to [drawImageRect] and provides more functionality to individually transform each image part by a separate rotation or scale and blend or modulate those parts with a solid color.
+当需要将一张图像的许多部分绘制到画布上时（例如使用精灵图或进行缩放），此方法可以带来优化。相比多次调用 [drawImageRect]，它效率更高，还提供了更多功能，可以为每个图像部分单独应用不同的旋转或缩放，并用纯色对这些部分进行混合或调制。
 
-The method takes a list of [Rect] objects that each define a piece of the [atlas] image to be drawn independently. Each [Rect] is associated with an [RSTransform] entry in the [transforms] list which defines the location, rotation, and (uniform) scale with which to draw that portion of the image. Each [Rect] can also be associated with an optional [Color] which will be composed with the associated image part using the [blendMode] before blending the result onto the canvas. The full operation can be broken down as:
+此方法接收一个 [Rect] 对象列表，其中每个 [Rect] 都定义了要独立绘制的 [atlas] 图像的一部分。每个 [Rect] 都关联着 [transforms] 列表中的一个 [RSTransform] 条目，用于定义绘制该图像部分时的位置、旋转和（统一的）缩放。每个 [Rect] 还可以关联一个可选的 [Color]，在将结果混合到画布之前，会先用 [blendMode] 把该颜色与关联的图像部分组合起来。整个操作可以拆解为：
 
-- Blend each rectangular portion of the image specified by an entry in the [rects] argument with its associated entry in the [colors] list using the [blendMode] argument (if a color is specified). In this part of the operation, the image part will be considered the source of the operation and the associated color will be considered the destination.
-- Blend the result from the first step onto the canvas using the translation, rotation, and scale properties expressed in the associated entry in the [transforms] list using the properties of the [Paint] object.
+- 使用 [blendMode] 参数，将 [rects] 参数中每个条目指定的矩形图像部分，与 [colors] 列表中对应的条目混合（如果指定了颜色）。在这一步中，图像部分被视为该操作的源，关联的颜色被视为目标。
+- 使用 [Paint] 对象的属性，按 [transforms] 列表中对应条目所表达的平移、旋转和缩放属性，将第一步的结果混合到画布上。
 
-If the first stage of the operation which blends each part of the image with a color is needed, then both the [colors] and [blendMode] arguments must not be null and there must be an entry in the [colors] list for each image part. If that stage is not needed, then the [colors] argument can be either null or an empty list and the [blendMode] argument may also be null.
+如果需要第一阶段将每个图像部分与颜色混合的操作，则 [colors] 和 [blendMode] 参数都不能为空，且 [colors] 列表中每个图像部分都必须有对应的条目。如果不需要该阶段，[colors] 参数可以为空或为空列表，[blendMode] 参数也可以为空。
 
-The optional [cullRect] argument can provide an estimate of the bounds of the coordinates rendered by all components of the atlas to be compared against the clip to quickly reject the operation if it does not intersect.
+可选的 [cullRect] 参数可以提供整个图集所有组件渲染坐标范围的估计值，用于与裁剪区域比较，以便在不相交时快速跳过该操作。
 
-An example usage to render many sprites from a single sprite atlas with no rotations or scales:
+以下是一个用法示例，从单个精灵图集渲染多个精灵，不做任何旋转或缩放：
 
 ```dart
 class Sprite {
@@ -188,7 +188,7 @@ class MyPainter extends CustomPainter {
 }
 ```
 
-Another example usage which renders sprites with an optional opacity and rotation:
+以下是另一个用法示例，渲染带可选不透明度和旋转的精灵：
 
 ```dart
 class Sprite {
@@ -234,11 +234,11 @@ class MyPainter extends CustomPainter {
 }
 ```
 
-The length of the [transforms] and [rects] lists must be equal and if the [colors] argument is not null then it must either be empty or have the same length as the other two lists.
+[transforms] 和 [rects] 两个列表的长度必须相等；如果 [colors] 参数非空，它必须为空或与前两个列表长度相同。
 
-See also:
+另请参阅：
 
-- [drawRawAtlas], which takes its arguments as typed data lists rather than objects.
+- [drawRawAtlas]，以类型化数据列表（而非对象）形式接收参数。
 
 ### drawCircle
 
@@ -246,7 +246,7 @@ See also:
 void drawCircle(Offset c, double radius, Paint paint)
 ```
 
-Draws a circle centered at the point given by the first argument and that has the radius given by the second argument, with the [Paint] given in the third argument. Whether the circle is filled or stroked (or both) is controlled by [Paint.style].
+以第一个参数给出的点为圆心，绘制一个半径为第二个参数所给出值的圆，使用第三个参数给出的 [Paint]。该圆是填充、描边还是两者都做，由 [Paint.style] 控制。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_circle.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_circle_dark.png#gh-dark-mode-only)
 
@@ -256,7 +256,7 @@ Draws a circle centered at the point given by the first argument and that has th
 void drawColor(Color color, BlendMode blendMode)
 ```
 
-Paints the given [Color] onto the canvas, applying the given [BlendMode], with the given color being the source and the background being the destination.
+将给定的 [Color] 应用给定的 [BlendMode] 绘制到画布上，以给定颜色为源、背景为目标。
 
 ### drawDRRect
 
@@ -264,9 +264,9 @@ Paints the given [Color] onto the canvas, applying the given [BlendMode], with t
 void drawDRRect(RRect outer, RRect inner, Paint paint)
 ```
 
-Draws a shape consisting of the difference between two rounded rectangles with the given [Paint]. Whether this shape is filled or stroked (or both) is controlled by [Paint.style].
+使用给定的 [Paint] 绘制一个由两个圆角矩形之差构成的形状。该形状是填充、描边还是两者都做，由 [Paint.style] 控制。
 
-This shape is almost but not quite entirely unlike an annulus.
+此形状几乎——但又不完全——像一个圆环。
 
 ### drawImage
 
@@ -274,7 +274,7 @@ This shape is almost but not quite entirely unlike an annulus.
 void drawImage(Image image, Offset offset, Paint paint)
 ```
 
-Draws the given [Image] into the canvas with its top-left corner at the given [Offset]. The image is composited into the canvas using the given [Paint].
+将给定的 [Image] 绘制到画布上，其左上角位于给定的 [Offset] 处。该图像使用给定的 [Paint] 合成到画布中。
 
 ### drawImageNine
 
@@ -282,11 +282,11 @@ Draws the given [Image] into the canvas with its top-left corner at the given [O
 void drawImageNine(Image image, Rect center, Rect dst, Paint paint)
 ```
 
-Draws the given [Image] into the canvas using the given [Paint].
+使用给定的 [Paint] 将给定的 [Image] 绘制到画布上。
 
-The image is drawn in nine portions described by splitting the image by drawing two horizontal lines and two vertical lines, where the `center` argument describes the rectangle formed by the four points where these four lines intersect each other. (This forms a 3-by-3 grid of regions, the center region being described by the `center` argument.)
+该图像通过绘制两条水平线和两条垂直线被拆分为九个部分，`center` 参数描述了这四条线彼此相交形成的四个点所构成的矩形。（这样会形成一个 3x3 的区域网格，中心区域由 `center` 参数描述。）
 
-The four regions in the corners are drawn, without scaling, in the four corners of the destination rectangle described by `dst`. The remaining five regions are drawn by stretching them to fit such that they exactly cover the destination rectangle while maintaining their relative positions.
+四个角上的区域会不经缩放地绘制到 `dst` 描述的目标矩形的四个角上。其余五个区域会被拉伸，以在保持相对位置的同时精确覆盖目标矩形。
 
 ### drawImageRect
 
@@ -294,11 +294,11 @@ The four regions in the corners are drawn, without scaling, in the four corners 
 void drawImageRect(Image image, Rect src, Rect dst, Paint paint)
 ```
 
-Draws the subset of the given image described by the `src` argument into the canvas in the axis-aligned rectangle given by the `dst` argument.
+将给定图像中 `src` 参数所描述的子区域，绘制到画布上由 `dst` 参数给出的坐标轴对齐矩形中。
 
-This might sample from outside the `src` rect by up to half the width of an applied filter.
+这可能会从 `src` 矩形之外采样，最多超出所应用滤镜宽度的一半。
 
-Multiple calls to this method with different arguments (from the same image) can be batched into a single call to [drawAtlas] to improve performance.
+对同一张图像使用不同参数多次调用此方法时，可以合并为对 [drawAtlas] 的单次调用，以提升性能。
 
 ### drawLine
 
@@ -306,9 +306,9 @@ Multiple calls to this method with different arguments (from the same image) can
 void drawLine(Offset p1, Offset p2, Paint paint)
 ```
 
-Draws a line between the given points using the given paint. The line is stroked, the value of the [Paint.style] is ignored for this call.
+使用给定的画笔在给定的两点之间绘制一条线。此线条会被描边，此次调用会忽略 [Paint.style] 的值。
 
-The `p1` and `p2` arguments are interpreted as offsets from the origin.
+`p1` 和 `p2` 参数会被解读为相对于原点的偏移量。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_line.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_line_dark.png#gh-dark-mode-only)
 
@@ -318,7 +318,7 @@ The `p1` and `p2` arguments are interpreted as offsets from the origin.
 void drawOval(Rect rect, Paint paint)
 ```
 
-Draws an axis-aligned oval that fills the given axis-aligned rectangle with the given [Paint]. Whether the oval is filled or stroked (or both) is controlled by [Paint.style].
+使用给定的 [Paint] 绘制一个填满给定坐标轴对齐矩形的坐标轴对齐椭圆。该椭圆是填充、描边还是两者都做，由 [Paint.style] 控制。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_oval.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_oval_dark.png#gh-dark-mode-only)
 
@@ -328,9 +328,9 @@ Draws an axis-aligned oval that fills the given axis-aligned rectangle with the 
 void drawPaint(Paint paint)
 ```
 
-Fills the canvas with the given [Paint].
+用给定的 [Paint] 填满整个画布。
 
-To fill the canvas with a solid color and blend mode, consider [drawColor] instead.
+要用纯色和混合模式填满画布，可考虑改用 [drawColor]。
 
 ### drawParagraph
 
@@ -338,17 +338,17 @@ To fill the canvas with a solid color and blend mode, consider [drawColor] inste
 void drawParagraph(Paragraph paragraph, Offset offset)
 ```
 
-Draws the text in the given [Paragraph] into this canvas at the given [Offset].
+将给定 [Paragraph] 中的文本绘制到此画布上给定的 [Offset] 处。
 
-The [Paragraph] object must have had [Paragraph.layout] called on it first.
+该 [Paragraph] 对象必须已先调用过 [Paragraph.layout]。
 
-To align the text, set the `textAlign` on the [ParagraphStyle] object passed to the [ParagraphBuilder.new] constructor. For more details see [TextAlign] and the discussion at [ParagraphStyle.new].
+要对齐文本，需在传给 [ParagraphBuilder.new] 构造函数的 [ParagraphStyle] 对象上设置 `textAlign`。更多详情参阅 [TextAlign] 以及 [ParagraphStyle.new] 处的讨论。
 
-If the text is left aligned or justified, the left margin will be at the position specified by the `offset` argument's [Offset.dx] coordinate.
+如果文本左对齐或两端对齐，左边距会位于 `offset` 参数的 [Offset.dx] 坐标所指定的位置。
 
-If the text is right aligned or justified, the right margin will be at the position described by adding the [ParagraphConstraints.width] given to [Paragraph.layout], to the `offset` argument's [Offset.dx] coordinate.
+如果文本右对齐或两端对齐，右边距会位于 `offset` 参数的 [Offset.dx] 坐标加上传给 [Paragraph.layout] 的 [ParagraphConstraints.width] 所描述的位置。
 
-If the text is centered, the centering axis will be at the position described by adding half of the [ParagraphConstraints.width] given to [Paragraph.layout], to the `offset` argument's [Offset.dx] coordinate.
+如果文本居中，居中轴会位于 `offset` 参数的 [Offset.dx] 坐标加上传给 [Paragraph.layout] 的 [ParagraphConstraints.width] 的一半所描述的位置。
 
 ### drawPath
 
@@ -356,11 +356,11 @@ If the text is centered, the centering axis will be at the position described by
 void drawPath(Path path, Paint paint)
 ```
 
-Draws the given [Path] with the given [Paint].
+使用给定的 [Paint] 绘制给定的 [Path]。
 
-Whether this shape is filled or stroked (or both) is controlled by [Paint.style]. If the path is filled, then sub-paths within it are implicitly closed (see [Path.close]).
+该形状是填充、描边还是两者都做，由 [Paint.style] 控制。如果该路径被填充，其中的子路径会被隐式闭合（参阅 [Path.close]）。
 
-When drawing simple shapes (such as rectangles, ovals, or rounded rectangles), prefer using methods such as [drawRect], [drawOval], or [drawRRect] over [drawPath]. Methods that draw simple shapes are generally more efficient than drawing a [Path].
+绘制简单形状（如矩形、椭圆或圆角矩形）时，应优先使用 [drawRect]、[drawOval] 或 [drawRRect] 等方法，而非 [drawPath]。绘制简单形状的方法通常比绘制一个 [Path] 更高效。
 
 ### drawPicture
 
@@ -368,7 +368,7 @@ When drawing simple shapes (such as rectangles, ovals, or rounded rectangles), p
 void drawPicture(Picture picture)
 ```
 
-Draw the given picture onto the canvas. To create a picture, see [PictureRecorder].
+将给定的 picture 绘制到画布上。要创建一个 picture，参阅 [PictureRecorder]。
 
 ### drawPoints
 
@@ -380,15 +380,15 @@ void drawPoints(
 )
 ```
 
-Draws a sequence of points according to the given [PointMode].
+按照给定的 [PointMode] 绘制一系列点。
 
-The `points` argument is interpreted as offsets from the origin.
+`points` 参数会被解读为相对于原点的偏移量。
 
-The `paint` is used for each point ([PointMode.points]) or line ([PointMode.lines] or [PointMode.polygon]), ignoring [Paint.style].
+`paint` 用于绘制每个点（[PointMode.points]）或线条（[PointMode.lines] 或 [PointMode.polygon]），会忽略 [Paint.style]。
 
-See also:
+另请参阅：
 
-- [drawRawPoints], which takes `points` as a [Float32List] rather than a [List<Offset>].
+- [drawRawPoints]，以 [Float32List]（而非 `List<Offset>`）形式接收 `points`。
 
 ### drawRRect
 
@@ -396,7 +396,7 @@ See also:
 void drawRRect(RRect rrect, Paint paint)
 ```
 
-Draws a rounded rectangle with the given [Paint]. Whether the rectangle is filled or stroked (or both) is controlled by [Paint.style].
+使用给定的 [Paint] 绘制一个圆角矩形。该矩形是填充、描边还是两者都做，由 [Paint.style] 控制。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_rrect.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_rrect_dark.png#gh-dark-mode-only)
 
@@ -406,7 +406,7 @@ Draws a rounded rectangle with the given [Paint]. Whether the rectangle is fille
 void drawRSuperellipse(RSuperellipse rsuperellipse, Paint paint)
 ```
 
-Draws a rounded superellipse with the given [Paint]. The shape is filled, and the value of the [Paint.style] is ignored for this call.
+使用给定的 [Paint] 绘制一个圆角超椭圆。该形状会被填充，此次调用会忽略 [Paint.style] 的值。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_rsuperellipse.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_rsuperellipse.png#gh-dark-mode-only)
 
@@ -424,19 +424,19 @@ void drawRawAtlas(
 )
 ```
 
-Draws many parts of an image - the [atlas] - onto the canvas.
+将一张图像——即 [atlas]（图集）——的多个部分绘制到画布上。
 
-This method allows for optimization when you want to draw many parts of an image onto the canvas, such as when using sprites or zooming. It is more efficient than using multiple calls to [drawImageRect] and provides more functionality to individually transform each image part by a separate rotation or scale and blend or modulate those parts with a solid color. It is also more efficient than [drawAtlas] as the data in the arguments is already packed in a format that can be directly used by the rendering code.
+当需要将一张图像的许多部分绘制到画布上时（例如使用精灵图或进行缩放），此方法可以带来优化。相比多次调用 [drawImageRect]，它效率更高，还提供了更多功能，可以为每个图像部分单独应用不同的旋转或缩放，并用纯色对这些部分进行混合或调制。由于参数中的数据已经打包为渲染代码可直接使用的格式，此方法也比 [drawAtlas] 更高效。
 
-A full description of how this method uses its arguments to draw onto the canvas can be found in the description of the [drawAtlas] method.
+关于此方法如何使用其参数在画布上绘制的完整说明，参阅 [drawAtlas] 方法的描述。
 
-The [rstTransforms] argument is interpreted as a list of four-tuples, with each tuple being ([RSTransform.scos], [RSTransform.ssin], [RSTransform.tx], [RSTransform.ty]).
+[rstTransforms] 参数会被解读为一组四元组的列表，每个四元组为 ([RSTransform.scos]、[RSTransform.ssin]、[RSTransform.tx]、[RSTransform.ty])。
 
-The [rects] argument is interpreted as a list of four-tuples, with each tuple being ([Rect.left], [Rect.top], [Rect.right], [Rect.bottom]).
+[rects] 参数会被解读为一组四元组的列表，每个四元组为 ([Rect.left]、[Rect.top]、[Rect.right]、[Rect.bottom])。
 
-The [colors] argument, which can be null, is interpreted as a list of 32-bit colors, with the same packing as [Color.value]. If the [colors] argument is not null then the [blendMode] argument must also not be null.
+[colors] 参数可以为空，会被解读为一组 32 位颜色的列表，打包方式与 [Color.value] 相同。如果 [colors] 参数非空，则 [blendMode] 参数也不能为空。
 
-An example usage to render many sprites from a single sprite atlas with no rotations or scales:
+以下是一个用法示例，从单个精灵图集渲染多个精灵，不做任何旋转或缩放：
 
 ```dart
 class Sprite {
@@ -485,7 +485,7 @@ class MyPainter extends CustomPainter {
 }
 ```
 
-Another example usage which renders sprites with an optional opacity and rotation:
+以下是另一个用法示例，渲染带可选不透明度和旋转的精灵：
 
 ```dart
 class Sprite {
@@ -520,11 +520,10 @@ class MyPainter extends CustomPainter {
       rectList[i * 4 + 2] = rectX + 10.0;
       rectList[i * 4 + 3] = 10.0;
 
-      // This example uses an RSTransform object to compute the necessary values for
-      // the transform using a factory helper method because the sprites contain
-      // rotation values which are not trivial to work with. But if the math for the
-      // values falls out from other calculations on the sprites then the values could
-      // possibly be generated directly from the sprite update code.
+      // 由于精灵包含不易直接处理的旋转值，此示例使用一个 RSTransform
+      // 对象，通过工厂辅助方法计算变换所需的各个值。但如果这些值的数学
+      // 计算可以从精灵的其他计算中直接推导出来，也可以在精灵更新代码
+      // 中直接生成这些值。
       final RSTransform transform = RSTransform.fromComponents(
         rotation: sprite.rotation,
         scale: 1.0,
@@ -540,10 +539,10 @@ class MyPainter extends CustomPainter {
       transformList[i * 4 + 2] = transform.tx;
       transformList[i * 4 + 3] = transform.ty;
 
-      // This example computes the color value directly, but one could also compute
-      // an actual Color object and use its Color.value getter for the same result.
-      // Since we are using BlendMode.srcIn, only the alpha component matters for
-      // these colors which makes this a simple shift operation.
+      // 此示例直接计算颜色值，但也可以计算出一个真正的 Color 对象，
+      // 并使用其 Color.value 获取器得到同样的结果。由于这里使用的是
+      // BlendMode.srcIn，这些颜色只有 alpha 分量有意义，因此这里
+      // 只是一个简单的位移操作。
       colorList[i] = sprite.alpha << 24;
     }
     Paint paint = Paint();
@@ -554,9 +553,9 @@ class MyPainter extends CustomPainter {
 }
 ```
 
-See also:
+另请参阅：
 
-- [drawAtlas], which takes its arguments as objects rather than typed data lists.
+- [drawAtlas]，以对象（而非类型化数据列表）形式接收参数。
 
 ### drawRawPoints
 
@@ -568,15 +567,15 @@ void drawRawPoints(
 )
 ```
 
-Draws a sequence of points according to the given [PointMode].
+按照给定的 [PointMode] 绘制一系列点。
 
-The `points` argument is interpreted as a list of pairs of floating point numbers, where each pair represents an x and y offset from the origin.
+`points` 参数会被解读为一组浮点数对的列表，每一对分别表示相对于原点的 x、y 偏移量。
 
-The `paint` is used for each point ([PointMode.points]) or line ([PointMode.lines] or [PointMode.polygon]), ignoring [Paint.style].
+`paint` 用于绘制每个点（[PointMode.points]）或线条（[PointMode.lines] 或 [PointMode.polygon]），会忽略 [Paint.style]。
 
-See also:
+另请参阅：
 
-- [drawPoints], which takes `points` as a [List<Offset>] rather than a [List<Float32List>].
+- [drawPoints]，以 `List<Offset>`（而非 `List<Float32List>`）形式接收 `points`。
 
 ### drawRect
 
@@ -584,7 +583,7 @@ See also:
 void drawRect(Rect rect, Paint paint)
 ```
 
-Draws a rectangle with the given [Paint]. Whether the rectangle is filled or stroked (or both) is controlled by [Paint.style].
+使用给定的 [Paint] 绘制一个矩形。该矩形是填充、描边还是两者都做，由 [Paint.style] 控制。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_rect.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/canvas_rect_dark.png#gh-dark-mode-only)
 
@@ -599,11 +598,11 @@ void drawShadow(
 )
 ```
 
-Draws a shadow for a [Path] representing the given material elevation.
+为一个 [Path] 绘制阴影，表示给定的 material 高度（elevation）。
 
-The `transparentOccluder` argument should be true if the occluding object is not opaque.
+如果遮挡对象不透明，`transparentOccluder` 参数应为 `false`；如果遮挡对象不是不透明的，则应为 `true`。
 
-The arguments must not be null.
+参数不能为空。
 
 ### drawVertices
 
@@ -615,20 +614,21 @@ void drawVertices(
 )
 ```
 
-Draws a set of [Vertices] onto the canvas as one or more triangles.
+将一组 [Vertices] 作为一个或多个三角形绘制到画布上。
 
-The [Paint.color] property specifies the default color to use for the triangles.
+[Paint.color] 属性指定用于这些三角形的默认颜色。
 
-The [Paint.shader] property, if set, overrides the color entirely, replacing it with the colors from the specified [ImageShader], [Gradient], or other shader.
+如果设置了 [Paint.shader] 属性，会完全覆盖该颜色，改用指定的 [ImageShader]、[Gradient] 或其他着色器给出的颜色。
 
-The `blendMode` parameter is used to control how the colors in the `vertices` are combined with the colors in the `paint`. If there are no colors specified in `vertices` then the `blendMode` has no effect. If there are colors in the `vertices`, then the color taken from the [Paint.shader] or [Paint.color] in the `paint` is blended with the colors specified in the `vertices` using the `blendMode` parameter. For the purposes of this blending, the colors from the `paint` parameter are considered the source, and the colors from the `vertices` are considered the destination. [BlendMode.dst] ignores the `paint` and uses only the colors of the `vertices`; [BlendMode.src] ignores the colors of the `vertices` and uses only the colors in the `paint`.
+`blendMode` 参数用于控制 `vertices` 中的颜色与 `paint` 中的颜色如何组合。如果 `vertices` 中没有指定颜色，`blendMode` 不产生任何效果。如果 `vertices` 中有颜色，则会使用 `blendMode` 参数，将 `paint` 中 [Paint.shader] 或 [Paint.color] 给出的颜色与 `vertices` 中指定的颜色混合。在此混合过程中，`paint` 参数给出的颜色被视为源，`vertices` 给出的颜色被视为目标。[BlendMode.dst] 会忽略 `paint`，只使用 `vertices` 的颜色；[BlendMode.src] 会忽略 `vertices` 的颜色，只使用 `paint` 中的颜色。
 
-All parameters must not be null.
+所有参数都不能为空。
 
-See also:
-- [Vertices.new], which creates a set of vertices to draw on the canvas.
-- [Vertices.raw], which creates the vertices using typed data lists rather than unencoded lists.
-- [paint], Image shaders can be used to draw images on a triangular mesh.
+另请参阅：
+
+- [Vertices.new]，创建一组用于在画布上绘制的顶点。
+- [Vertices.raw]，使用类型化数据列表（而非未编码的列表）创建顶点。
+- [paint]，图像着色器可用于在三角网格上绘制图像。
 
 ### getDestinationClipBounds
 
@@ -636,9 +636,9 @@ See also:
 Rect getDestinationClipBounds()
 ```
 
-Returns the conservative bounds of the combined result of all clip methods executed within the current save stack of this [Canvas] object, as measured in the destination coordinate space in which the [Picture] will be rendered.
+返回此 [Canvas] 对象当前保存栈内所有已执行裁剪方法组合结果的保守边界，以 [Picture] 将被渲染到的目标坐标空间来度量。
 
-Unlike [getLocalClipBounds], the bounds are not rounded out to an integer pixel boundary as the Destination coordinate space may not represent pixels if the [Picture] being constructed will be further transformed when it is rendered or added to a scene. In order to determine the true pixels being affected, those external transforms should be applied first before rounding out the result to integer pixel boundaries. Most typically, [Picture] objects are rendered in a scene with a scale transform representing the Device Pixel Ratio.
+与 [getLocalClipBounds] 不同，此边界不会向外舍入到整数像素边界，因为如果正在构建的 [Picture] 在渲染或添加到场景时还会进一步变换，目标坐标空间可能并不代表像素。要确定真正受影响的像素，应先应用这些外部变换，再将结果向外舍入到整数像素边界。最常见的情况是，[Picture] 对象会在场景中以代表设备像素比（Device Pixel Ratio）的缩放变换来渲染。
 
 {@macro dart.ui.canvas.conservativeClipBounds}
 
@@ -648,14 +648,14 @@ Unlike [getLocalClipBounds], the bounds are not rounded out to an integer pixel 
 Rect getLocalClipBounds()
 ```
 
-Returns the conservative bounds of the combined result of all clip methods executed within the current save stack of this [Canvas] object, as measured in the local coordinate space under which rendering operations are currently performed.
+返回此 [Canvas] 对象当前保存栈内所有已执行裁剪方法组合结果的保守边界，以当前执行渲染操作所处的局部坐标空间来度量。
 
-The combined clip results are rounded out to an integer pixel boundary before they are transformed back into the local coordinate space which accounts for the pixel roundoff in rendering operations, particularly when antialiasing. Because the [Picture] may eventually be rendered into a scene within the context of transforming widgets or layers, the result may thus be overly conservative due to premature rounding. Using the [getDestinationClipBounds] method combined with the external transforms and rounding in the true device coordinate system will produce more accurate results, but this value may provide a more convenient approximation to compare rendering operations to the established clip.
+组合后的裁剪结果会先向外舍入到整数像素边界，再变换回局部坐标空间，这样可以顾及渲染操作（尤其是抗锯齿时）中的像素舍入误差。由于 [Picture] 最终可能会在变换中的组件或图层的上下文中渲染到场景中，此结果可能因为过早舍入而显得过于保守。结合外部变换、在真实设备坐标系中进行舍入，使用 [getDestinationClipBounds] 方法能得到更精确的结果，但此值可能提供一种更便捷的近似方式，用于将渲染操作与已确立的裁剪进行比较。
 
 {@template dart.ui.canvas.conservativeClipBounds}
-The conservative estimate of the bounds is based on intersecting the bounds of each clip method that was executed with [ClipOp.intersect] and potentially ignoring any clip method that was executed with [ClipOp.difference]. The [ClipOp] argument is only present on the [clipRect] method.
+此边界的保守估计，是基于对所有以 [ClipOp.intersect] 执行的裁剪方法的边界取交集，并可能忽略任何以 [ClipOp.difference] 执行的裁剪方法。[ClipOp] 参数只存在于 [clipRect] 方法中。
 
-To understand how the bounds estimate can be conservative, consider the following two clip method calls:
+要理解此边界估计为何可能是保守的，可以考虑以下两次裁剪方法调用：
 
 ```dart
 void draw(Canvas canvas) {
@@ -669,11 +669,11 @@ void draw(Canvas canvas) {
 }
 ```
 
-After executing both of those calls there is no area left in which to draw because the two paths have no overlapping regions. But, in this case, [getLocalClipBounds] would return a rectangle from `10, 10` to `100, 100` because it only intersects the bounds of the two path objects to obtain its conservative estimate.
+执行完这两次调用后，由于两条路径没有重叠区域，实际上已经没有可绘制的区域了。但在这种情况下，[getLocalClipBounds] 会返回一个从 `10, 10` 到 `100, 100` 的矩形，因为它在计算保守估计时只对两个路径对象的边界取交集。
 
-The clip bounds are not affected by the bounds of any enclosing [saveLayer] call as the engine does not currently guarantee the strict enforcement of those bounds during rendering.
+裁剪边界不受任何外层 [saveLayer] 调用边界的影响，因为引擎目前并不保证在渲染期间严格遵循这些边界。
 
-Methods that can change the current clip include [clipRect], [clipRRect], and [clipPath]. The [restore] method can also modify the current clip by restoring it to the same value it had before its associated [save] or [saveLayer] call.
+能够改变当前裁剪的方法包括 [clipRect]、[clipRRect] 和 [clipPath]。[restore] 方法也可以将当前裁剪恢复为其关联的 [save] 或 [saveLayer] 调用之前的值，从而改变当前裁剪。
 {@endtemplate}
 
 ### getSaveCount
@@ -682,9 +682,9 @@ Methods that can change the current clip include [clipRect], [clipRRect], and [c
 int getSaveCount()
 ```
 
-Returns the number of items on the save stack, including the initial state. This means it returns 1 for a clean canvas, and that each call to [save] and [saveLayer] increments it, and that each matching call to [restore] decrements it.
+返回保存栈中的条目数，包含初始状态在内。也就是说，对于一个全新的画布返回 1；每次调用 [save] 和 [saveLayer] 都会使其递增，每次与之匹配的 [restore] 调用都会使其递减。
 
-This number cannot go below 1.
+此数值不会低于 1。
 
 ### getTransform
 
@@ -692,9 +692,9 @@ This number cannot go below 1.
 Float64List getTransform()
 ```
 
-Returns the current transform including the combined result of all transform methods executed since the creation of this [Canvas] object, and respecting the save/restore history.
+返回当前变换，它是自此 [Canvas] 对象创建以来所有已执行变换方法的组合结果，并遵循保存/恢复的历史记录。
 
-Methods that can change the current transform include [translate], [scale], [rotate], [skew], and [transform]. The [restore] method can also modify the current transform by restoring it to the same value it had before its associated [save] or [saveLayer] call.
+能够改变当前变换的方法包括 [translate]、[scale]、[rotate]、[skew] 和 [transform]。[restore] 方法也可以将当前变换恢复为其关联的 [save] 或 [saveLayer] 调用之前的值，从而改变当前变换。
 
 ### restore
 
@@ -702,11 +702,11 @@ Methods that can change the current transform include [translate], [scale], [rot
 void restore()
 ```
 
-Pops the current save stack, if there is anything to pop. Otherwise, does nothing.
+弹出当前保存栈中的一项（如果有的话），否则不做任何操作。
 
-Use [save] and [saveLayer] to push state onto the stack.
+使用 [save] 和 [saveLayer] 将状态压入栈中。
 
-If the state was pushed with [saveLayer], then this call will also cause the new layer to be composited into the previous layer.
+如果该状态是通过 [saveLayer] 压入的，此调用还会使新图层合成到前一个图层中。
 
 ### restoreToCount
 
@@ -714,11 +714,11 @@ If the state was pushed with [saveLayer], then this call will also cause the new
 void restoreToCount(int count)
 ```
 
-Restores the save stack to a previous level as might be obtained from [getSaveCount]. If [count] is less than 1, the stack is restored to its initial state. If [count] is greater than the current [getSaveCount] then nothing happens.
+将保存栈恢复到此前的某个层级，该层级值可以从 [getSaveCount] 获得。如果 [count] 小于 1，栈会恢复到其初始状态。如果 [count] 大于当前的 [getSaveCount]，则不做任何操作。
 
-Use [save] and [saveLayer] to push state onto the stack.
+使用 [save] 和 [saveLayer] 将状态压入栈中。
 
-If any of the state stack levels restored by this call were pushed with [saveLayer], then this call will also cause those layers to be composited into their previous layers.
+如果此调用恢复的任意状态栈层级是通过 [saveLayer] 压入的，此调用还会使那些图层合成到它们各自的前一个图层中。
 
 ### rotate
 
@@ -726,7 +726,7 @@ If any of the state stack levels restored by this call were pushed with [saveLay
 void rotate(double radians)
 ```
 
-Add a rotation to the current transform. The argument is in radians clockwise.
+为当前变换添加一个旋转。参数以弧度表示，沿顺时针方向。
 
 ### save
 
@@ -734,13 +734,13 @@ Add a rotation to the current transform. The argument is in radians clockwise.
 void save()
 ```
 
-Saves a copy of the current transform and clip on the save stack.
+将当前变换和裁剪的一份副本保存到保存栈中。
 
-Call [restore] to pop the save stack.
+调用 [restore] 可弹出保存栈。
 
-See also:
+另请参阅：
 
-- [saveLayer], which does the same thing but additionally also groups the commands done until the matching [restore].
+- [saveLayer]，效果相同，但额外还会将直到匹配的 [restore] 之间执行的命令分组。
 
 ### saveLayer
 
@@ -748,19 +748,19 @@ See also:
 void saveLayer(Rect? bounds, Paint paint)
 ```
 
-Saves a copy of the current transform and clip on the save stack, and then creates a new group which subsequent calls will become a part of. When the save stack is later popped, the group will be flattened into a layer and have the given `paint`'s [Paint.colorFilter] and [Paint.blendMode] applied.
+将当前变换和裁剪的一份副本保存到保存栈中，然后创建一个新的分组，之后的调用都会成为该分组的一部分。当保存栈稍后被弹出时，该分组会被压平为一个图层，并应用给定 `paint` 的 [Paint.colorFilter] 和 [Paint.blendMode]。
 
-This lets you create composite effects, for example making a group of drawing commands semi-transparent. Without using [saveLayer], each part of the group would be painted individually, so where they overlap would be darker than where they do not. By using [saveLayer] to group them together, they can be drawn with an opaque color at first, and then the entire group can be made transparent using the [saveLayer]'s paint.
+这样就可以创建复合效果，例如让一组绘制命令整体呈现半透明。如果不使用 [saveLayer]，该组中的每个部分都会单独绘制，因此重叠的地方会比不重叠的地方更暗。通过使用 [saveLayer] 将它们分组，可以先用不透明的颜色绘制它们，再使用 [saveLayer] 的画笔让整个组变为半透明。
 
-Call [restore] to pop the save stack and apply the paint to the group.
+调用 [restore] 可弹出保存栈，并将画笔应用到该分组上。
 
-## Using saveLayer with clips
+## 将 saveLayer 与裁剪配合使用
 
-When a rectangular clip operation (from [clipRect]) is not axis-aligned with the raster buffer, or when the clip operation is not rectilinear (e.g. because it is a rounded rectangle clip created by [clipRRect] or an arbitrarily complicated path clip created by [clipPath]), the edge of the clip needs to be anti-aliased.
+当一个矩形裁剪操作（来自 [clipRect]）与光栅缓冲区不是坐标轴对齐的，或者当该裁剪操作不是直边的（例如由 [clipRRect] 创建的圆角矩形裁剪，或由 [clipPath] 创建的任意复杂路径裁剪），裁剪的边缘就需要做抗锯齿处理。
 
-If two draw calls overlap at the edge of such a clipped region, without using [saveLayer], the first drawing will be anti-aliased with the background first, and then the second will be anti-aliased with the result of blending the first drawing and the background. On the other hand, if [saveLayer] is used immediately after establishing the clip, the second drawing will cover the first in the layer, and thus the second alone will be anti-aliased with the background when the layer is clipped and composited (when [restore] is called).
+如果两次绘制调用在这样一个裁剪区域的边缘重叠，且不使用 [saveLayer]，第一次绘制会先与背景做抗锯齿处理，然后第二次绘制会与第一次绘制和背景混合后的结果做抗锯齿处理。另一方面，如果在建立裁剪后立即使用 [saveLayer]，第二次绘制会在该图层中覆盖第一次绘制，因此当该图层被裁剪并合成时（即调用 [restore] 时），只有第二次绘制会单独与背景做抗锯齿处理。
 
-For example, this [CustomPainter.paint] method paints a clean white rounded rectangle:
+例如，下面这个 [CustomPainter.paint] 方法绘制出一个干净的白色圆角矩形：
 
 ```dart
 void paint(Canvas canvas, Size size) {
@@ -775,7 +775,7 @@ void paint(Canvas canvas, Size size) {
 }
 ```
 
-On the other hand, this one renders a red outline, the result of the red paint being anti-aliased with the background at the clip edge, then the white paint being similarly anti-aliased with the background _including the clipped red paint_:
+而下面这个方法则会渲染出一圈红色轮廓——因为红色画笔在裁剪边缘与背景做了抗锯齿处理，随后白色画笔同样与背景（_包括已裁剪的红色画笔_）做了抗锯齿处理：
 
 ```dart
 void paint(Canvas canvas, Size size) {
@@ -789,7 +789,7 @@ void paint(Canvas canvas, Size size) {
 }
 ```
 
-This point is moot if the clip only clips one draw operation. For example, the following paint method paints a pair of clean white rounded rectangles, even though the clips are not done on a separate layer:
+如果裁剪只影响一次绘制操作，这个问题就不存在了。例如，下面的 paint 方法绘制出一对干净的白色圆角矩形，即使这些裁剪并未在单独的图层上完成：
 
 ```dart
 void paint(Canvas canvas, Size size) {
@@ -804,18 +804,18 @@ void paint(Canvas canvas, Size size) {
 }
 ```
 
-(Incidentally, rather than using [clipRRect] and [drawPaint] to draw rounded rectangles like this, prefer the [drawRRect] method. These examples are using [drawPaint] as a proxy for "complicated draw operations that will get clipped", to illustrate the point.)
+（顺带一提，与其像这样使用 [clipRRect] 和 [drawPaint] 来绘制圆角矩形，不如优先使用 [drawRRect] 方法。这些示例中使用 [drawPaint] 只是作为"会被裁剪的复杂绘制操作"的代表，用来说明这一点。）
 
-## Performance considerations
+## 性能考量
 
-Generally speaking, [saveLayer] is relatively expensive.
+总的来说，[saveLayer] 的开销相对较高。
 
-There are a several different hardware architectures for GPUs (graphics processing units, the hardware that handles graphics), but most of them involve batching commands and reordering them for performance. When layers are used, they cause the rendering pipeline to have to switch render target (from one layer to another). Render target switches can flush the GPU's command buffer, which typically means that optimizations that one could get with larger batching are lost. Render target switches also generate a lot of memory churn because the GPU needs to copy out the current frame buffer contents from the part of memory that's optimized for writing, and then needs to copy it back in once the previous render target (layer) is restored.
+GPU（图形处理单元，即处理图形的硬件）有多种不同的硬件架构，但大多数都会为了性能而对命令进行批处理和重新排序。使用图层时，会导致渲染管线不得不切换渲染目标（从一个图层切换到另一个图层）。渲染目标切换可能会刷新 GPU 的命令缓冲区，这通常意味着更大批处理所能带来的优化会因此失效。渲染目标切换还会产生大量内存搬迁，因为 GPU 需要把当前帧缓冲区的内容从针对写入优化的内存区域拷贝出来，等之前的渲染目标（图层）恢复时再拷贝回去。
 
-See also:
+另请参阅：
 
-- [save], which saves the current state, but does not create a new layer for subsequent commands.
-- [BlendMode], which discusses the use of [Paint.blendMode] with [saveLayer].
+- [save]，保存当前状态，但不会为后续命令创建新图层。
+- [BlendMode]，讨论了 [Paint.blendMode] 与 [saveLayer] 的配合使用。
 
 ### scale
 
@@ -823,9 +823,9 @@ See also:
 void scale(double sx, [double? sy])
 ```
 
-Add an axis-aligned scale to the current transform, scaling by the first argument in the horizontal direction and the second in the vertical direction.
+为当前变换添加一个坐标轴对齐的缩放，第一个参数控制水平方向的缩放，第二个参数控制垂直方向的缩放。
 
-If [sy] is unspecified, [sx] will be used for the scale in both directions.
+如果未指定 [sy]，两个方向都会使用 [sx] 作为缩放系数。
 
 ### skew
 
@@ -833,7 +833,7 @@ If [sy] is unspecified, [sx] will be used for the scale in both directions.
 void skew(double sx, double sy)
 ```
 
-Add an axis-aligned skew to the current transform, with the first argument being the horizontal skew in rise over run units clockwise around the origin, and the second argument being the vertical skew in rise over run units clockwise around the origin.
+为当前变换添加一个坐标轴对齐的错切，第一个参数是围绕原点顺时针方向的水平错切量（以"升高/前进"的单位表示），第二个参数是围绕原点顺时针方向的垂直错切量（同样以"升高/前进"的单位表示）。
 
 ### transform
 
@@ -841,7 +841,7 @@ Add an axis-aligned skew to the current transform, with the first argument being
 void transform(Float64List matrix4)
 ```
 
-Multiply the current transform by the specified 4⨉4 transformation matrix specified as a list of values in column-major order.
+将当前变换与指定的 4x4 变换矩阵相乘，该矩阵以列主序的数值列表形式给出。
 
 ### translate
 
@@ -849,5 +849,4 @@ Multiply the current transform by the specified 4⨉4 transformation matrix spec
 void translate(double dx, double dy)
 ```
 
-Add a translation to the current transform, shifting the coordinate space horizontally by the first argument and vertically by the second argument.
-
+为当前变换添加一个平移，第一个参数使坐标空间沿水平方向平移，第二个参数使其沿垂直方向平移。

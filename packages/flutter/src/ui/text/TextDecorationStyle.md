@@ -3,22 +3,26 @@ title: TextDecorationStyle
 slug: TextDecorationStyle-enum
 ---
 
-The style in which to draw a text decoration
+绘制文本装饰线所采用的样式
 
 ## 枚举值
 
 ### solid
-Draw a solid line
+
+绘制一条实线
 
 ### double
-Draw two lines
+
+绘制两条线
 
 ### dotted
-Draw a dotted line
+
+绘制一条点线
 
 ### dashed
-Draw a dashed line
+
+绘制一条虚线
 
 ### wavy
-Draw a sinusoidal line
 
+绘制一条正弦波浪线

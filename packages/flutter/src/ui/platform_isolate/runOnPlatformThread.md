@@ -7,19 +7,18 @@ slug: runOnPlatformThread-function
 Future<R> runOnPlatformThread(FutureOr<R> Function() computation)
 ```
 
-Runs [computation] on the platform thread and returns the result.
+在平台线程上运行 [computation] 并返回结果。
 
-This may run the computation on a separate isolate. That isolate will be reused for subsequent [runOnPlatformThread] calls. This means that global state is maintained in that isolate between calls.
+此方法可能会在一个单独的 isolate 上运行该计算。该 isolate 会在后续的 [runOnPlatformThread] 调用中被复用，这意味着全局状态会在多次调用之间保留在该 isolate 中。
 
-The [computation] and any state it captures may be sent to that isolate. See [SendPort.send] for information about what types can be sent.
+[computation] 及其捕获的任何状态都可能被发送到该 isolate。关于哪些类型可以被发送，参阅 [SendPort.send]。
 
-If [computation] is asynchronous (returns a `Future<R>`) then that future is awaited in the new isolate, completing the entire asynchronous computation, before returning the result.
+如果 [computation] 是异步的（返回一个 `Future<R>`），则会在新的 isolate 中等待该 future，完成整个异步计算之后再返回结果。
 
-If [computation] throws, the `Future` returned by this function completes with that error.
+如果 [computation] 抛出异常，此函数返回的 `Future` 会以该错误结束。
 
-The [computation] function and its result (or error) must be sendable between isolates. Objects that cannot be sent include open files and sockets (see [SendPort.send] for details).
+[computation] 函数及其结果（或错误）必须能够在 isolate 之间发送。无法发送的对象包括已打开的文件和 socket（详情参阅 [SendPort.send]）。
 
-This method can only be invoked from the main isolate.
+此方法只能从主 isolate 调用。
 
-This API is currently experimental.
-
+此 API 目前是实验性的。

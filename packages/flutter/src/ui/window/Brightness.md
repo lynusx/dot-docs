@@ -3,17 +3,18 @@ title: Brightness
 slug: Brightness-enum
 ---
 
-Describes the contrast of a theme or color palette.
+描述某个主题或调色板的对比度。
 
 ## 枚举值
 
 ### dark
-The color is dark and will require a light text color to achieve readable contrast.
 
-For example, the color might be dark grey, requiring white text.
+该颜色较深，需要使用浅色文字才能实现清晰的对比度。
+
+例如，该颜色可能是深灰色，需要使用白色文字。
 
 ### light
-The color is light and will require a dark text color to achieve readable contrast.
 
-For example, the color might be bright white, requiring black text.
+该颜色较浅，需要使用深色文字才能实现清晰的对比度。
 
+例如，该颜色可能是明亮的白色，需要使用黑色文字。

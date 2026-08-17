@@ -3,9 +3,9 @@ title: ImageDescriptor
 slug: ImageDescriptor-class
 ---
 
-A descriptor of data that can be turned into an [Image] via a [Codec].
+对可通过 [Codec] 转换为 [Image] 的数据的描述符。
 
-Use this class to determine the height, width, and byte size of image data before decoding it.
+在解码图像数据之前，可用此类确定其高度、宽度和字节大小。
 
 ## 构造函数
 
@@ -21,11 +21,11 @@ ImageDescriptor.raw(
 })
 ```
 
-Creates an image descriptor from raw image pixels.
+从原始图像像素创建一个图像描述符。
 
-The `pixels` parameter is the pixel data. They are packed in bytes in the order described by `pixelFormat`, then grouped in rows, from left to right, then top to bottom.
+`pixels` 参数是像素数据，按 `pixelFormat` 描述的顺序打包为字节，再按行分组，从左到右、从上到下排列。
 
-The `rowBytes` parameter is the number of bytes consumed by each row of pixels in the data buffer. If unspecified, it defaults to `width` multiplied by the number of bytes per pixel in the provided `format`.
+`rowBytes` 参数是数据缓冲区中每行像素所占的字节数。如果未指定，默认为 `width` 乘以给定 `format` 下每像素的字节数。
 
 ## 静态方法
 
@@ -35,27 +35,30 @@ The `rowBytes` parameter is the number of bytes consumed by each row of pixels i
 Future<ImageDescriptor> encoded(ImmutableBuffer buffer)
 ```
 
-Creates an image descriptor from encoded data in a supported format.
+从某种受支持格式的已编码数据创建一个图像描述符。
 
 ## 实例属性
 
 ### bytesPerPixel
-no setter
-The number of bytes per pixel in the image.
 
-On web, this is only supported for [raw] images.
+无设置器（no setter）
+该图像每像素的字节数。
+
+在 Web 上，此属性只支持 [raw] 图像。
 
 ### height
-no setter
-The height, in pixels, of the image.
 
-On the Web, this is only supported for [raw] images.
+无设置器（no setter）
+该图像的高度，单位为像素。
+
+在 Web 上，此属性只支持 [raw] 图像。
 
 ### width
-no setter
-The width, in pixels, of the image.
 
-On the Web, this is only supported for [raw] images.
+无设置器（no setter）
+该图像的宽度，单位为像素。
+
+在 Web 上，此属性只支持 [raw] 图像。
 
 ## 实例方法
 
@@ -65,9 +68,9 @@ On the Web, this is only supported for [raw] images.
 void dispose()
 ```
 
-Release the resources used by this object. The object is no longer usable after this method is called.
+释放此对象占用的资源。调用此方法后，该对象将无法继续使用。
 
-This can't be a leaf call because the native function calls Dart API (Dart_SetNativeInstanceField).
+由于该原生函数会调用 Dart API（`Dart_SetNativeInstanceField`），因此不能是叶子调用。
 
 ### instantiateCodec
 
@@ -79,9 +82,8 @@ Future<Codec> instantiateCodec({
 })
 ```
 
-Creates a [Codec] object which is suitable for decoding the data in the buffer to an [Image].
+创建一个适合将缓冲区中的数据解码为 [Image] 的 [Codec] 对象。
 
-If only one of targetWidth or  targetHeight are specified, the other dimension will be scaled according to the aspect ratio of the supplied dimension.
+如果只指定了 targetWidth 或 targetHeight 中的一个，另一个维度会按所给维度的宽高比缩放。
 
-If either targetWidth or targetHeight is less than or equal to zero, it will be treated as if it is null.
-
+如果 targetWidth 或 targetHeight 小于等于零，会被当作 `null` 处理。

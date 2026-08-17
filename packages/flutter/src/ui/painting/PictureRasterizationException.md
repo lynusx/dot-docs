@@ -3,15 +3,16 @@ title: PictureRasterizationException
 slug: PictureRasterizationException-class
 ---
 
-An exception thrown by [Canvas.drawImage] and related methods when drawing an [Image] created via [Picture.toImageSync] that is in an invalid state.
+当绘制通过 [Picture.toImageSync] 创建、但处于无效状态的 [Image] 时，[Canvas.drawImage] 及相关方法抛出的异常。
 
-This exception may be thrown if the requested image dimensions exceeded the maximum 2D texture size allowed by the GPU, or if no GPU surface or context was available for rasterization at request time.
+如果请求的图像尺寸超过了 GPU 允许的最大二维纹理尺寸，或者在请求栅格化时没有可用的 GPU surface 或 context，就可能抛出此异常。
 
 ## 实例属性
 
 ### message
-A string containing details about the failure.
+
+一个包含失败详情的字符串。
 
 ### stack
-If available, the stack trace at the time [Picture.toImageSync] was called.
 
+如果可用，则为调用 [Picture.toImageSync] 时的调用栈跟踪信息。

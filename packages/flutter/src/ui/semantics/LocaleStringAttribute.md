@@ -3,12 +3,12 @@ title: LocaleStringAttribute
 slug: LocaleStringAttribute-class
 ---
 
-A string attribute that causes the assistive technologies, e.g. VoiceOver, to treat string as a certain language.
+一种字符串属性，使辅助技术（例如 VoiceOver）将字符串按特定语言处理。
 
-See also:
+另请参阅：
 
-- [AttributedString], where the string attributes are used.
-- [SpellOutStringAttribute], which causes the assistive technologies to spell out the string character by character when announcing the string.
+- [AttributedString]，字符串属性的使用场景。
+- [SpellOutStringAttribute]，使辅助技术在朗读字符串时逐字母拼读。
 
 ## 构造函数
 
@@ -18,10 +18,10 @@ See also:
 LocaleStringAttribute({required TextRange range, required Locale locale})
 ```
 
-Creates a string attribute that denotes the text in [range] must be treated as the language specified by the [locale] when the assistive technologies announce the string.
+创建一个字符串属性，表示辅助技术在朗读该字符串时，必须将 [range] 范围内的文本按 [locale] 指定的语言处理。
 
 ## 实例属性
 
 ### locale
-The language of this attribute.
 
+此属性的语言。

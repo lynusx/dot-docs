@@ -3,35 +3,40 @@ title: TextAlign
 slug: TextAlign-enum
 ---
 
-Whether and how to align text horizontally.
+是否以及如何在水平方向上对齐文本。
 
 ## 枚举值
 
 ### left
-Align the text on the left edge of the container.
+
+将文本对齐到容器的左边缘。
 
 ### right
-Align the text on the right edge of the container.
+
+将文本对齐到容器的右边缘。
 
 ### center
-Align the text in the center of the container.
+
+将文本对齐到容器的中心。
 
 ### justify
-Stretch lines of text that end with a soft line break to fill the width of the container.
 
-Lines that end with hard line breaks are aligned towards the [start] edge.
+将以软换行结尾的文本行拉伸，使其填满容器的宽度。
+
+以硬换行结尾的文本行则朝 [start] 边缘对齐。
 
 ### start
-Align the text on the leading edge of the container.
 
-For left-to-right text ([TextDirection.ltr]), this is the left edge.
+将文本对齐到容器的前缘。
 
-For right-to-left text ([TextDirection.rtl]), this is the right edge.
+对于从左到右的文本（[TextDirection.ltr]），这是左边缘。
+
+对于从右到左的文本（[TextDirection.rtl]），这是右边缘。
 
 ### end
-Align the text on the trailing edge of the container.
 
-For left-to-right text ([TextDirection.ltr]), this is the right edge.
+将文本对齐到容器的后缘。
 
-For right-to-left text ([TextDirection.rtl]), this is the left edge.
+对于从左到右的文本（[TextDirection.ltr]），这是右边缘。
 
+对于从右到左的文本（[TextDirection.rtl]），这是左边缘。

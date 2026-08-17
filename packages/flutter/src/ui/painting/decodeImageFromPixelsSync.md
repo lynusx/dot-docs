@@ -12,11 +12,10 @@ Image decodeImageFromPixelsSync(
 )
 ```
 
-Decodes the given [pixels] into an [Image] synchronously.
+将给定的 [pixels] 同步解码为一个 [Image]。
 
-The [pixels] are expected to be in the format specified by [format].
+[pixels] 应采用 [format] 指定的格式。
 
-The [width] and [height] arguments specify the dimensions of the image.
+[width] 和 [height] 参数指定图像的尺寸。
 
-This function returns an [Image] immediately. The image might not be fully decoded yet, but it can be drawn to a [Canvas].
-
+此函数会立即返回一个 [Image]。此时图像可能尚未完全解码，但已经可以绘制到 [Canvas] 上。

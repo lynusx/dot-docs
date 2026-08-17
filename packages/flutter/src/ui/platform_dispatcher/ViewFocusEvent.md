@@ -3,9 +3,9 @@ title: ViewFocusEvent
 slug: ViewFocusEvent-class
 ---
 
-An event for the engine to communicate view focus changes to the app.
+供引擎向应用传达 view 焦点变化的一个事件。
 
-This value will be typically passed to the [PlatformDispatcher.onViewFocusChange] callback.
+此值通常会被传给 [PlatformDispatcher.onViewFocusChange] 回调。
 
 ## 构造函数
 
@@ -19,16 +19,18 @@ const ViewFocusEvent({
 })
 ```
 
-Creates a [ViewFocusChange].
+创建一个 [ViewFocusChange]。
 
 ## 实例属性
 
 ### direction
-The direction focus changed to.
+
+焦点变化到的方向。
 
 ### state
-The state focus changed to.
+
+焦点变化到的状态。
 
 ### viewId
-The ID of the [FlutterView] that experienced a focus change.
 
+发生焦点变化的 [FlutterView] 的 ID。

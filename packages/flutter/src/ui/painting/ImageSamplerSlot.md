@@ -3,16 +3,18 @@ title: ImageSamplerSlot
 slug: ImageSamplerSlot-class
 ---
 
-A binding to a shader's image sampler. Calling [set] on this object updates a sampler's bound image.
+对着色器图像采样器的一个绑定。对此对象调用 [set] 会更新该采样器绑定的图像。
 
 ## 实例属性
 
 ### name
-The name of the bound uniform.
+
+所绑定 uniform 的名称。
 
 ### shaderIndex
-no setter
-VisibleForTesting: This is the index one would use with [FragmentShader.setImageSampler] for this sampler.
+
+无设置器（no setter）
+仅用于测试可见（VisibleForTesting）：这是在 [FragmentShader.setImageSampler] 中用于此采样器的索引。
 
 ## 实例方法
 
@@ -22,5 +24,4 @@ VisibleForTesting: This is the index one would use with [FragmentShader.setImage
 void set(Image val)
 ```
 
-Set the [Image] value for the bound sampler associated with this slot.
-
+为与此槽位关联的绑定采样器设置 [Image] 值。

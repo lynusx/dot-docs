@@ -3,9 +3,9 @@ title: UniformVec4Slot
 slug: UniformVec4Slot-class
 ---
 
-A binding to a uniform of type vec4. Calling [set] on this object updates the uniform's value.
+对一个 vec4 类型 uniform 的绑定。对此对象调用 [set] 会更新该 uniform 的值。
 
-Example:
+示例：
 
 ```dart
 void updateShader(ui.FragmentShader shader) {
@@ -13,7 +13,7 @@ void updateShader(ui.FragmentShader shader) {
 }
 ```
 
-See also: [FragmentShader.getUniformVec4] - How [UniformVec4Slot] instances are acquired.
+另请参阅：[FragmentShader.getUniformVec4]——[UniformVec4Slot] 实例的获取方式。
 
 ## 实例方法
 
@@ -23,5 +23,4 @@ See also: [FragmentShader.getUniformVec4] - How [UniformVec4Slot] instances are 
 void set(double x, double y, double z, double w)
 ```
 
-Set the float value of the bound uniform.
-
+设置所绑定 uniform 的 float 值。

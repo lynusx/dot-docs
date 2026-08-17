@@ -3,305 +3,337 @@ title: SemanticsFlag
 slug: SemanticsFlag-class
 ---
 
-A Boolean value that can be associated with a semantics node.
+一个可以与某个语义节点关联的布尔值。
 
 ## 静态属性
 
 ### hasCheckedState
+
 {@template dart.ui.semantics.hasCheckedState}
-The semantics node has the quality of either being "checked" or "unchecked".
+该语义节点具有"已勾选"或"未勾选"的性质。
 
-This flag is mutually exclusive with [hasToggledState].
+此标志与 [hasToggledState] 互斥。
 
-For example, a checkbox or a radio button widget has checked state.
+例如，复选框或单选按钮组件具有勾选状态。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.isChecked], which controls whether the node is "checked" or "unchecked".
-{@endtemplate}
+- [SemanticsFlag.isChecked]，控制该节点是"已勾选"还是"未勾选"。
+  {@endtemplate}
 
 ### hasEnabledState
-{@template dart.ui.semantics.hasEnabledState}
-The semantics node has the quality of either being "enabled" or "disabled".
 
-For example, a button can be enabled or disabled and therefore has an "enabled" state. Static text is usually neither enabled nor disabled and therefore does not have an "enabled" state.
+{@template dart.ui.semantics.hasEnabledState}
+该语义节点具有"启用"或"禁用"的性质。
+
+例如，按钮可以启用或禁用，因此具有"启用"状态；静态文本通常既非启用也非禁用，因此不具有"启用"状态。
 {@endtemplate}
 
 ### hasExpandedState
+
 {@template dart.ui.semantics.hasExpandedState}
-The semantics node has the quality of either being "expanded" or "collapsed".
+该语义节点具有"展开"或"折叠"的性质。
 
-For example, a [SubmenuButton] widget has expanded state.
+例如，[SubmenuButton] 组件具有展开状态。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.isExpanded], which controls whether the node is "expanded" or "collapsed".
-{@endtemplate}
+- [SemanticsFlag.isExpanded]，控制该节点是"展开"还是"折叠"。
+  {@endtemplate}
 
 ### hasImplicitScrolling
-{@template dart.ui.semantics.hasImplicitScrolling}
-Whether the platform can scroll the semantics node when the user attempts to move focus to an offscreen child.
 
-For example, a [ListView] widget has implicit scrolling so that users can easily move the accessibility focus to the next set of children. A [PageView] widget does not have implicit scrolling, so that users don't navigate to the next page when reaching the end of the current one.
+{@template dart.ui.semantics.hasImplicitScrolling}
+当用户尝试将焦点移动到屏幕外的子节点时，平台是否可以滚动此语义节点。
+
+例如，[ListView] 组件具有隐式滚动，使用户能轻松将无障碍焦点移动到下一组子节点；[PageView] 组件没有隐式滚动，因此用户在到达当前页末尾时不会导航到下一页。
 {@endtemplate}
 
 ### hasRequiredState
+
 {@template dart.ui.semantics.hasRequiredState}
-The semantics node has the quality of either being required or not.
+该语义节点具有是否为必填的性质。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.isRequired], which controls whether the node is required.
-{@endtemplate}
+- [SemanticsFlag.isRequired]，控制该节点是否为必填。
+  {@endtemplate}
 
 ### hasSelectedState
+
 {@template dart.ui.semantics.hasSelectedState}
-The semantics node has the quality of either being "selected" or "unselected".
+该语义节点具有"已选中"或"未选中"的性质。
 
-Whether the widget corresponding to this node is currently selected or not is determined by the [isSelected] flag.
+此节点对应的组件当前是否被选中，由 [isSelected] 标志决定。
 
-When this flag is not set, the corresponding widget cannot be selected by the user, and the presence or the lack of [isSelected] does not carry any meaning.
+未设置此标志时，用户无法选中对应的组件，此时 [isSelected] 是否存在都不具有任何意义。
 {@endtemplate}
 
 ### hasToggledState
+
 {@template dart.ui.semantics.hasToggledState}
-The semantics node has the quality of either being "on" or "off".
+该语义节点具有"开"或"关"的性质。
 
-This flag is mutually exclusive with [hasCheckedState].
+此标志与 [hasCheckedState] 互斥。
 
-For example, a switch has toggled state.
+例如，开关具有切换状态。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.isToggled], which controls whether the node is "on" or "off".
-{@endtemplate}
+- [SemanticsFlag.isToggled]，控制该节点是"开"还是"关"。
+  {@endtemplate}
 
 ### isButton
-{@template dart.ui.semantics.isButton}
-Whether the semantic node represents a button.
 
-Platforms have special handling for buttons, for example Android's TalkBack and iOS's VoiceOver provides an additional hint when the focused object is a button.
+{@template dart.ui.semantics.isButton}
+该语义节点是否代表一个按钮。
+
+各平台对按钮有特殊处理，例如 Android 的 TalkBack 和 iOS 的 VoiceOver 在聚焦对象为按钮时，会提供额外的提示。
 {@endtemplate}
 
 ### isCheckStateMixed
+
 {@template dart.ui.semantics.isCheckStateMixed}
-Whether a tristate checkbox is in its mixed state.
+一个三态复选框是否处于混合状态。
 
-If this is true, the check box this semantics node represents is in a mixed state.
+如果此值为 `true`，此语义节点所代表的复选框处于混合状态。
 
-For example, a [Checkbox] with [Checkbox.tristate] set to true can have checked,  unchecked, or mixed state.
+例如，[Checkbox.tristate] 设为 `true` 的 [Checkbox] 可以有已勾选、未勾选或混合三种状态。
 
-Must be false when the checkbox is either checked or unchecked.
+当复选框处于已勾选或未勾选状态时，此值必须为 `false`。
 {@endtemplate}
 
 ### isChecked
+
 {@template dart.ui.semantics.isChecked}
-Whether a semantics node that [hasCheckedState] is checked.
+一个 [hasCheckedState] 的语义节点是否已被勾选。
 
-If true, the semantics node is "checked". If false, the semantics node is "unchecked".
+如果为 `true`，此语义节点为"已勾选"；如果为 `false`，此语义节点为"未勾选"。
 
-For example, if a checkbox has a visible checkmark, [isChecked] is true.
+例如，如果一个复选框显示了勾选标记，[isChecked] 为 `true`。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.hasCheckedState], which enables a checked state.
-{@endtemplate}
+- [SemanticsFlag.hasCheckedState]，启用勾选状态。
+  {@endtemplate}
 
 ### isEnabled
-{@template dart.ui.semantics.isEnabled}
-Whether a semantic node that [hasEnabledState] is currently enabled.
 
-A disabled element does not respond to user interaction. For example, a button that currently does not respond to user interaction should be marked as disabled.
+{@template dart.ui.semantics.isEnabled}
+一个 [hasEnabledState] 的语义节点当前是否已启用。
+
+禁用的元素不响应用户交互。例如，一个当前不响应用户交互的按钮应被标记为禁用。
 {@endtemplate}
 
 ### isExpanded
+
 {@template dart.ui.semantics.isExpanded}
-Whether a semantics node is expanded.
+某个语义节点是否已展开。
 
-If true, the semantics node is "expanded". If false, the semantics node is "collapsed".
+如果为 `true`，此语义节点为"已展开"；如果为 `false`，此语义节点为"已折叠"。
 
-For example, if a [SubmenuButton] shows its children, [isExpanded] is true.
+例如，如果 [SubmenuButton] 显示了其子项，[isExpanded] 为 `true`。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.hasExpandedState], which enables an expanded/collapsed state.
-{@endtemplate}
+- [SemanticsFlag.hasExpandedState]，启用展开/折叠状态。
+  {@endtemplate}
 
 ### isFocusable
-{@template dart.ui.semantics.isFocusable}
-Whether the semantic node is able to hold the user's focus.
 
-The focused element is usually the current receiver of keyboard inputs.
+{@template dart.ui.semantics.isFocusable}
+该语义节点是否能够持有用户焦点。
+
+拥有焦点的元素通常是键盘输入的当前接收方。
 {@endtemplate}
 
 ### isFocused
-{@template dart.ui.semantics.isFocused}
-Whether the semantic node currently holds the user's focus.
 
-The focused element is usually the current receiver of keyboard inputs.
+{@template dart.ui.semantics.isFocused}
+该语义节点当前是否持有用户焦点。
+
+拥有焦点的元素通常是键盘输入的当前接收方。
 {@endtemplate}
 
 ### isHeader
-{@template dart.ui.semantics.isHeader}
-Whether a semantic node is a header that divides content into sections.
 
-For example, headers can be used to divide a list of alphabetically sorted words into the sections A, B, C, etc. as can be found in many address book applications.
+{@template dart.ui.semantics.isHeader}
+某个语义节点是否是一个将内容划分为若干区块的标题。
+
+例如，在许多通讯录应用中，标题可用于将按字母排序的单词列表划分为 A、B、C 等区块。
 {@endtemplate}
 
 ### isHidden
+
 {@template dart.ui.semantics.isHidden}
-Whether the semantics node is considered hidden.
+该语义节点是否被视为隐藏。
 
-Hidden elements are currently not visible on screen. They may be covered by other elements or positioned outside of the visible area of a viewport.
+隐藏元素当前在屏幕上不可见，它们可能被其他元素遮挡，或位于视口的可见区域之外。
 
-Hidden elements cannot gain accessibility focus though regular touch. The only way they can be focused is by moving the focus to them via linear navigation.
+隐藏元素无法通过常规触摸获得无障碍焦点，唯一能让它们获得焦点的方式是通过线性导航将焦点移动到它们身上。
 
-Platforms are free to completely ignore hidden elements and new platforms are encouraged to do so.
+平台可以自由地完全忽略隐藏元素，也鼓励新平台这样做。
 
-Instead of marking an element as hidden it should usually be excluded from the semantics tree altogether. Hidden elements are only included in the semantics tree to work around platform limitations and they are mainly used to implement accessibility scrolling on iOS.
+通常应将某个元素从语义树中完全排除，而不是将其标记为隐藏。隐藏元素之所以被包含在语义树中，只是为了绕过平台的某些限制，主要用于在 iOS 上实现无障碍滚动。
 
-See also:
+另请参阅：
 
 - [RenderObject.describeSemanticsClip]
-{@endtemplate}
+  {@endtemplate}
 
 ### isImage
-{@template dart.ui.semantics.isImage}
-Whether the semantics node represents an image.
 
-Both TalkBack and VoiceOver will inform the user the semantics node represents an image.
+{@template dart.ui.semantics.isImage}
+该语义节点是否代表一张图像。
+
+TalkBack 和 VoiceOver 都会告知用户此语义节点代表一张图像。
 {@endtemplate}
 
 ### isInMutuallyExclusiveGroup
-{@template dart.ui.semantics.isInMutuallyExclusiveGroup}
-Whether a semantic node is in a mutually exclusive group.
 
-For example, a radio button is in a mutually exclusive group because only one radio button in that group can be marked as [isChecked].
+{@template dart.ui.semantics.isInMutuallyExclusiveGroup}
+某个语义节点是否处于一个互斥组中。
+
+例如，单选按钮就处于一个互斥组中，因为该组中只能有一个单选按钮被标记为 [isChecked]。
 {@endtemplate}
 
 ### isKeyboardKey
+
 {@template dart.ui.semantics.isKeyboardKey}
-Whether the semantic node represents a keyboard key.
+该语义节点是否代表一个键盘按键。
 {@endtemplate}
 
 ### isLink
-{@template dart.ui.semantics.isLink}
-Whether the semantic node is an interactive link.
 
-Platforms have special handling for links, for example iOS's VoiceOver provides an additional hint when the focused object is a link, as well as the ability to parse the links through another navigation menu.
+{@template dart.ui.semantics.isLink}
+该语义节点是否是一个可交互链接。
+
+各平台对链接有特殊处理，例如 iOS 的 VoiceOver 在聚焦对象为链接时会提供额外的提示，并支持通过另一个导航菜单解析这些链接。
 {@endtemplate}
 
 ### isLiveRegion
+
 {@template dart.ui.semantics.isLiveRegion}
-Whether the semantics node is a live region.
+该语义节点是否是一个实时区域（live region）。
 
-A live region indicates that updates to semantics node are important. Platforms may use this information to make polite announcements to the user to inform them of updates to this node.
+实时区域表示该语义节点的更新很重要。平台可能会利用这一信息，向用户发出委婉的播报，告知其此节点已更新。
 
-An example of a live region is a [SnackBar] widget. On Android and iOS, live region causes a polite announcement to be generated automatically, even if the widget does not have accessibility focus. This announcement may not be spoken if the OS accessibility services are already announcing something else, such as reading the label of a focused widget or providing a system announcement.
+[SnackBar] 组件就是实时区域的一个例子。在 Android 和 iOS 上，即使该组件没有无障碍焦点，实时区域也会自动生成一条委婉的播报。如果操作系统的无障碍服务当时正在播报其他内容（例如朗读某个已获焦组件的标签，或提供系统播报），此播报可能不会被朗读出来。
 {@endtemplate}
 
 ### isMultiline
-{@template dart.ui.semantics.isMultiline}
-Whether the value of the semantics node is coming from a multi-line text field.
 
-This is used for text fields to distinguish single-line text fields from multi-line ones.
+{@template dart.ui.semantics.isMultiline}
+该语义节点的值是否来自一个多行文本框。
+
+用于让文本框区分单行文本框和多行文本框。
 {@endtemplate}
 
 ### isObscured
-{@template dart.ui.semantics.isObscured}
-Whether the value of the semantics node is obscured.
 
-This is usually used for text fields to indicate that its content is a password or contains other sensitive information.
+{@template dart.ui.semantics.isObscured}
+该语义节点的值是否被遮蔽。
+
+通常用于文本框，以表示其内容是密码或包含其他敏感信息。
 {@endtemplate}
 
 ### isReadOnly
-{@template dart.ui.semantics.isReadOnly}
-Whether the semantic node is read only.
 
-Only applicable when [isTextField] is true.
+{@template dart.ui.semantics.isReadOnly}
+该语义节点是否为只读。
+
+仅在 [isTextField] 为 `true` 时适用。
 {@endtemplate}
 
 ### isRequired
+
 {@template dart.ui.semantics.isRequired}
-Whether a semantics node is required.
+某个语义节点是否为必填项。
 
-If true, user input is required on the semantics node before a form can be submitted.
+如果为 `true`，在表单可以提交之前，必须在此语义节点上完成用户输入。
 
-For example, a login form requires its email text field to be non-empty.
+例如，登录表单要求其邮箱文本框不能为空。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.hasRequiredState], which enables a required state state.
-{@endtemplate}
+- [SemanticsFlag.hasRequiredState]，启用必填状态。
+  {@endtemplate}
 
 ### isSelected
+
 {@template dart.ui.semantics.isSelected}
-Whether a semantics node is selected.
+某个语义节点是否已被选中。
 
-This flag only has meaning in nodes that have [hasSelectedState] flag set.
+此标志只在设置了 [hasSelectedState] 标志的节点上才有意义。
 
-If true, the semantics node is "selected". If false, the semantics node is "unselected".
+如果为 `true`，此语义节点为"已选中"；如果为 `false`，此语义节点为"未选中"。
 
-For example, the active tab in a tab bar has [isSelected] set to true.
+例如，标签栏中处于激活状态的标签页，其 [isSelected] 为 `true`。
 {@endtemplate}
 
 ### isSlider
+
 {@template dart.ui.semantics.isSlider}
-Whether the semantic node represents a slider.
+该语义节点是否代表一个滑块。
 {@endtemplate}
 
 ### isTextField
-{@template dart.ui.semantics.isTextField}
-Whether the semantic node represents a text field.
 
-Text fields are announced as such and allow text input via accessibility affordances.
+{@template dart.ui.semantics.isTextField}
+该语义节点是否代表一个文本框。
+
+文本框会被相应地播报，并支持通过无障碍功能进行文本输入。
 {@endtemplate}
 
 ### isToggled
+
 {@template dart.ui.semantics.isToggled}
-If true, the semantics node is "on". If false, the semantics node is "off".
+如果为 `true`，此语义节点为"开"；如果为 `false`，此语义节点为"关"。
 
-For example, if a switch is in the on position, [isToggled] is true.
+例如，如果某个开关处于打开位置，[isToggled] 为 `true`。
 
-See also:
+另请参阅：
 
-- [SemanticsFlag.hasToggledState], which enables a toggled state.
-{@endtemplate}
+- [SemanticsFlag.hasToggledState]，启用切换状态。
+  {@endtemplate}
 
 ### namesRoute
+
 {@template dart.ui.semantics.namesRoute}
-Whether the semantics node label is the name of a visually distinct route.
+该语义节点的标签是否是某个视觉上独立路由的名称。
 
-This is used by certain widgets like Drawers and Dialogs, to indicate that the node's semantic label can be used to announce an edge triggered semantics update.
+某些组件（如抽屉和对话框）会用此标志，来表示该节点的语义标签可用于播报一次由边缘触发的语义更新。
 
-Semantic nodes annotated with this flag will still receive a11y focus.
+标注了此标志的语义节点仍会获得无障碍焦点。
 
-Updating this label within the same active route subtree will not cause additional announcements.
+在同一个活动路由子树内更新此标签，不会引发额外的播报。
 {@endtemplate}
 
 ### scopesRoute
+
 {@template dart.ui.semantics.scopesRoute}
-Whether the semantics node is the root of a subtree for which a route name should be announced.
+该语义节点是否是某个应播报路由名称子树的根节点。
 
-When a node with this flag is removed from the semantics tree, the framework will select the last in depth-first, paint order node with this flag.  When a node with this flag is added to the semantics tree, it is selected automatically, unless there were multiple nodes with this flag added.  In this case, the last added node in depth-first, paint order will be selected.
+当带有此标志的节点从语义树中移除时，框架会按深度优先、绘制顺序选择最后一个带此标志的节点；当带有此标志的节点被添加到语义树中时，它会被自动选中，除非同时添加了多个带此标志的节点——此时会选择按深度优先、绘制顺序添加的最后一个节点。
 
-From this selected node, the framework will search in depth-first, paint order for the first node with a [namesRoute] flag and a non-null, non-empty label. The [namesRoute] and [scopesRoute] flags may be on the same node. The label of the found node will be announced as an edge transition. If no non-empty, non-null label is found then:
+从这个被选中的节点开始，框架会按深度优先、绘制顺序，查找第一个带有 [namesRoute] 标志、且标签非空的节点。[namesRoute] 和 [scopesRoute] 标志可以在同一个节点上。找到的节点的标签会作为一次边缘过渡被播报出来。如果未找到非空标签，则：
 
-- VoiceOver will make a chime announcement.
-- TalkBack will make no announcement
+- VoiceOver 会发出一声提示音。
+- TalkBack 不会做任何播报。
 
-Semantic nodes annotated with this flag are generally not a11y focusable.
+标注了此标志的语义节点通常不能获得无障碍焦点。
 
-This is used in widgets such as Routes, Drawers, and Dialogs to communicate significant changes in the visible screen.
+此标志用于路由、抽屉、对话框等组件，以传达可见屏幕上的重大变化。
 {@endtemplate}
 
 ## 实例属性
 
 ### index
-The numerical value for this flag.
 
-Each flag has one bit set in this bit field.
+此标志对应的数值。
+
+每个标志在此位字段中占据一位。
 
 ### name
-A human-readable name for this flag, used for debugging purposes.
 
+此标志的一个人类可读名称，用于调试目的。

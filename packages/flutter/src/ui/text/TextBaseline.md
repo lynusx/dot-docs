@@ -3,19 +3,20 @@ title: TextBaseline
 slug: TextBaseline-enum
 ---
 
-A horizontal line used for aligning text.
+用于对齐文本的一条水平线。
 
 ## 枚举值
 
 ### alphabetic
-The horizontal line used to align the bottom of glyphs for alphabetic characters.
 
-This baseline is often used for alphabetical scripts like Latin, Greek, Cyrillic, etc.
+用于对齐字母字符字形底部的水平线。
 
-Characters with descenders (like 'p', 'g', or 'y') extend below this line.
+此基线常用于拉丁文、希腊文、西里尔文等字母文字。
+
+带下延部分的字符（如 "p"、"g"、"y"）会延伸到此线以下。
 
 ### ideographic
-The horizontal line used to align ideographic characters.
 
-This baseline is often used for scripts with uniform square heights, like Chinese, Japanese, Korean, etc.
+用于对齐表意文字字符的水平线。
 
+此基线常用于具有统一方块高度的文字，如中文、日文、韩文等。

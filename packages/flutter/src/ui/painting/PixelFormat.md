@@ -3,19 +3,22 @@ title: PixelFormat
 slug: PixelFormat-enum
 ---
 
-The format of pixel data given to [decodeImageFromPixels].
+传给 [decodeImageFromPixels] 的像素数据格式。
 
 ## 枚举值
 
 ### rgba8888
-Each pixel is 32 bits, with the highest 8 bits encoding red, the next 8 bits encoding green, the next 8 bits encoding blue, and the lowest 8 bits encoding alpha. Premultiplied alpha is used.
+
+每个像素占 32 位：最高 8 位编码红色，接下来 8 位编码绿色，再接下来 8 位编码蓝色，最低 8 位编码 alpha。使用预乘 alpha。
 
 ### bgra8888
-Each pixel is 32 bits, with the highest 8 bits encoding blue, the next 8 bits encoding green, the next 8 bits encoding red, and the lowest 8 bits encoding alpha. Premultiplied alpha is used.
+
+每个像素占 32 位：最高 8 位编码蓝色，接下来 8 位编码绿色，再接下来 8 位编码红色，最低 8 位编码 alpha。使用预乘 alpha。
 
 ### rgbaFloat32
-Each pixel is 128 bits, where each color component is a 32 bit float that is normalized across the sRGB gamut.  The first float is the red component, followed by: green, blue and alpha. Premultiplied alpha isn't used, matching [ImageByteFormat.rawExtendedRgba128].
+
+每个像素占 128 位，每个颜色分量是一个在 sRGB 色域上归一化的 32 位浮点数。第一个浮点数是红色分量，随后依次是绿色、蓝色和 alpha。不使用预乘 alpha，与 [ImageByteFormat.rawExtendedRgba128] 一致。
 
 ### rFloat32
-Each pixel is 32 bits, the red channel is just one 32 bit float.
 
+每个像素占 32 位，红色通道就是一个 32 位浮点数。

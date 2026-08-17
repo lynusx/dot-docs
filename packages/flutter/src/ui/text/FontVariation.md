@@ -3,23 +3,23 @@ title: FontVariation
 slug: FontVariation-class
 ---
 
-An axis tag and value that can be used to customize variable fonts.
+用于自定义可变字体的一个轴标签和数值。
 
-Some fonts are variable fonts that can generate a range of different font faces by altering the values of the font's design axes.
+有些字体是可变字体，能通过改变字体设计轴的值，生成一系列不同的字形样式。
 
-For example:
+例如：
 
 ```dart
 const TextStyle(fontVariations: <ui.FontVariation>[ui.FontVariation('slnt', -5.0)])
 ```
 
-Font variations are distinct from font features, as exposed by the [FontFeature] class. Where features can be enabled or disabled in a discrete manner, font variations provide a continuous axis of control.
+字体变体（font variation）与 [FontFeature] 类所暴露的字体特性（font feature）不同：特性可以离散地启用或禁用，而字体变体提供一条连续的控制轴。
 
-See also:
+另请参阅：
 
-- <https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxisreg#registered-axis-tags>, which lists registered axis tags.
+- <https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxisreg#registered-axis-tags>，列出了已注册的轴标签。
 
-- <https://docs.microsoft.com/en-us/typography/opentype/spec/otvaroverview>, an overview of the font variations technology.
+- <https://docs.microsoft.com/en-us/typography/opentype/spec/otvaroverview>，字体变体技术概览。
 
 ## 构造函数
 
@@ -29,11 +29,11 @@ See also:
 const FontVariation(String axis, double value)
 ```
 
-Creates a [FontVariation] object, which can be added to a [TextStyle] to change the variable attributes of a font.
+创建一个 [FontVariation] 对象，可添加到 [TextStyle] 中以改变字体的可变属性。
 
-`axis` is the four-character tag that identifies the design axis. OpenType lists the [currently registered axis tags](https://docs.microsoft.com/en-us/typography/opentype/spec/dvaraxisreg).
+`axis` 是标识设计轴的四字符标签，OpenType 列出了[当前已注册的轴标签](https://docs.microsoft.com/en-us/typography/opentype/spec/dvaraxisreg)。
 
-`value` is the value that the axis will be set to. The behavior depends on how the font implements the axis.
+`value` 是要为该轴设置的值，其具体行为取决于字体如何实现该轴。
 
 ### italic
 
@@ -41,15 +41,15 @@ Creates a [FontVariation] object, which can be added to a [TextStyle] to change 
 const FontVariation.italic(double value)
 ```
 
-Variable font style. (`ital`)
+可变字体样式。（`ital`）
 
-Varies the style of glyphs in the font between normal and italic.
+在正常和斜体之间调整字体字形的样式。
 
-Values must in the range 0.0 (meaning normal, or Roman, as in [FontStyle.normal]) to 1.0 (meaning fully italic, as in [FontStyle.italic]).
+值必须在 0.0（表示正常，即罗马体，对应 [FontStyle.normal]）到 1.0（表示完全斜体，对应 [FontStyle.italic]）之间。
 
-This is distinct from [FontVariation.slant], which leans the characters without changing the font style.
+这与 [FontVariation.slant] 不同，后者只是让字符倾斜，而不改变字体样式。
 
-See also:
+另请参阅：
 
 - <https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxistag_ital>
 
@@ -59,17 +59,17 @@ See also:
 const FontVariation.opticalSize(double value)
 ```
 
-Optical size optimization. (`opzs`)
+光学尺寸优化。（`opzs`）
 
-Changes the rendering of the font to be optimized for the given text size. Normally, the optical size of the font will be derived from the font size.
+改变字体的渲染方式，使其针对给定的文本大小进行优化。通常，字体的光学尺寸会根据字号推导得出。
 
-This feature could be used when the text represents a particular physical font size, for example text in the representation of a hardcopy magazine, which does not correspond to the actual font size being used to render the text. By setting the optical size explicitly, font variations that might be applied as the text is zoomed will be fixed at the size being represented by the text.
+当文本代表某个特定的物理字号时（例如印刷版杂志的文本表示），该字号可能与实际渲染文本所用的字号不对应，此时可以使用此特性。通过显式设置光学尺寸，可以将文本缩放时可能应用的字体变体固定为该文本所代表的尺寸。
 
-This feature could also be used to smooth animations. If a font varies its rendering as the font size is adjusted, it may appear to "quiver" (or, one might even say, "flutter") if the font size is animated. By setting a fixed optical size, the rendering can be fixed to one particular style as the text size animates.
+此特性也可用于平滑动画。如果某个字体的渲染会随字号调整而变化，那么在对字号做动画时，它可能会显得"抖动"（甚至可以说是"flutter"）。通过设置一个固定的光学尺寸，可以在文本大小动画期间将渲染固定为一种特定样式。
 
-Values must be greater than zero, and are interpreted as points. A point is 1/72 of an inch, or 1.333 logical pixels (96/72).
+值必须大于零，以磅（point）为单位解读。1 磅等于 1/72 英寸，即 1.333 逻辑像素（96/72）。
 
-See also:
+另请参阅：
 
 - <https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxistag_opsz>
 
@@ -79,17 +79,17 @@ See also:
 const FontVariation.slant(double value)
 ```
 
-Variable font width. (`slnt`)
+可变字体宽度。（`slnt`）
 
-Varies the slant of glyphs in the font.
+调整字体字形的倾斜角度。
 
-Values must be greater than -90.0 and less than +90.0, and represents the angle in _counter-clockwise_ degrees relative to "normal", at 0.0.
+值必须大于 -90.0 且小于 +90.0，表示相对于"正常"（0.0）的角度，以*逆时针*方向的度数表示。
 
-For example, to lean the glyphs forward by 45 degrees, one would use `FontVariation.slant(-45.0)`.
+例如，要将字形向前倾斜 45 度，应使用 `FontVariation.slant(-45.0)`。
 
-This is distinct from [FontVariation.italic], in that slant leans the characters without changing the font style.
+这与 [FontVariation.italic] 不同，倾斜（slant）只是让字符倾斜，而不改变字体样式。
 
-See also:
+另请参阅：
 
 - <https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxistag_slnt>
 
@@ -99,15 +99,15 @@ See also:
 const FontVariation.weight(double value)
 ```
 
-Variable font weight. (`wght`)
+可变字体字重。（`wght`）
 
-Applications should avoid using this and should instead declare font weight by specifying a [FontWeight], which will implicitly set this attribute. However, if a value is provided for this attribute, then it will override the [FontWeight].
+应用应避免直接使用此项，而应通过指定 [FontWeight] 来声明字重，这会隐式设置此属性。但是，如果为此属性提供了值，它会覆盖 [FontWeight]。
 
-Varies the stroke thickness of the font.
+调整字体的笔画粗细。
 
-Values must be in the range 1..1000, and are to be interpreted in a manner consistent with the values of [FontWeight]. For instance, `400` is the "normal" weight, and `700` is "bold".
+值必须在 1 到 1000 之间，其解读方式应与 [FontWeight] 的取值保持一致。例如，`400` 是"正常"字重，`700` 是"粗体"。
 
-See also:
+另请参阅：
 
 - <https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxistag_wght>
 
@@ -117,13 +117,13 @@ See also:
 const FontVariation.width(double value)
 ```
 
-Variable font width. (`wdth`)
+可变字体宽度。（`wdth`）
 
-Varies the width of glyphs in the font.
+调整字体字形的宽度。
 
-Values must be greater than zero, with no upper limit. 100.0 represents the "normal" width. Smaller values are "condensed", greater values are "extended".
+值必须大于零，没有上限。100.0 代表"正常"宽度，更小的值表示"收缩"，更大的值表示"扩展"。
 
-See also:
+另请参阅：
 
 - <https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxistag_wdth>
 
@@ -135,29 +135,30 @@ See also:
 FontVariation? lerp(FontVariation? a, FontVariation? b, double t)
 ```
 
-Linearly interpolates between two font variations.
+在两个字体变体之间进行线性插值。
 
-If the two variations have different axis tags, the interpolation switches abruptly from one to the other at t=0.5. Otherwise, the value is interpolated (see [lerpDouble].
+如果这两个变体的轴标签不同，插值会在 t=0.5 时从一个突然切换到另一个；否则会对数值进行插值（参阅 [lerpDouble]）。
 
-The value is not clamped to the valid values of the axis tag, but it is clamped to the valid range of font variations values in general (the range of signed 16.16 fixed point numbers).
+该值不会被限制在该轴标签的合法取值范围内，但会被限制在字体变体数值的通用合法范围内（有符号 16.16 定点数的范围）。
 
-The `t` argument represents position on the timeline, with 0.0 meaning that the interpolation has not started, returning `a` (or something equivalent to `a`), 1.0 meaning that the interpolation has finished, returning `b` (or something equivalent to `b`), and values in between meaning that the interpolation is at the relevant point on the timeline between `a` and `b`. The interpolation can be extrapolated beyond 0.0 and 1.0, so negative values and values greater than 1.0 are valid (and can easily be generated by curves such as [Curves.elasticInOut]).
+`t` 参数表示时间线上的位置：0.0 表示插值尚未开始，返回 `a`（或与 `a` 等价的值）；1.0 表示插值已经完成，返回 `b`（或与 `b` 等价的值）；介于两者之间的值表示插值处于 `a` 与 `b` 之间时间线上的相应位置。插值可以外推到 0.0 到 1.0 的范围之外，因此负值和大于 1.0 的值也是合法的（例如使用 [Curves.elasticInOut] 这类曲线就很容易产生这样的值）。
 
-Values for `t` are usually obtained from an [Animation<double>], such as an [AnimationController].
+`t` 的取值通常来自 [Animation\<double\>]，例如 [AnimationController]。
 
 ## 实例属性
 
 ### axis
-The tag that identifies the design axis.
 
-An axis tag must consist of 4 ASCII characters.
+标识设计轴的标签。
+
+轴标签必须由 4 个 ASCII 字符组成。
 
 ### value
-The value assigned to this design axis.
 
-The range of usable values depends on the specification of the axis.
+分配给此设计轴的值。
 
-While this property is represented as a [double] in this API ([binary64](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)), fonts use the fixed-point 16.16 format to represent the value of font variations. This means that the actual range is -32768.0 to approximately 32767.999985 and in principle the smallest increment between two values is approximately 0.000015 (1/65536).
+可用值的范围取决于该轴的规范定义。
 
-Unfortunately for technical reasons the value is first converted to the [binary32 floating point format](https://en.wikipedia.org/wiki/Single-precision_floating-point_format), which only has 24 bits of precision. This means that for values outside the range -256.0 to 256.0, the smallest increment is larger than what is technically supported by OpenType. At the extreme edge of the range, the smallest increment is only approximately ±0.002.
+虽然此属性在该 API 中以 [double]（[binary64](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)）表示，但字体使用定点的 16.16 格式来表示字体变体的值。这意味着实际范围是 -32768.0 到约 32767.999985，理论上两个值之间的最小增量约为 0.000015（1/65536）。
 
+不幸的是，出于技术原因，该值会先被转换为 [binary32 浮点格式](https://en.wikipedia.org/wiki/Single-precision_floating-point_format)，该格式只有 24 位精度。这意味着对于 -256.0 到 256.0 范围之外的值，最小增量会大于 OpenType 技术上所支持的精度。在该范围的极端边缘，最小增量仅约为 ±0.002。

@@ -3,9 +3,8 @@ title: ImageFilterEngineLayer
 slug: ImageFilterEngineLayer-class
 ---
 
-An opaque handle to an image filter engine layer.
+图像滤镜引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushImageFilter].
+此类的实例由 [SceneBuilder.pushImageFilter] 创建。
 
 {@macro dart.ui.sceneBuilder.oldLayerCompatibility}
-

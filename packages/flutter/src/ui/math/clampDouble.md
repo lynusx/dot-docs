@@ -7,7 +7,6 @@ slug: clampDouble-function
 double clampDouble(double x, double min, double max)
 ```
 
-Same as [num.clamp] but optimized for a non-null [double].
+与 [num.clamp] 功能相同，但针对非空 [double] 做了优化。
 
-This is faster because it avoids polymorphism, boxing, and special cases for floating point numbers.
-
+由于避免了多态、装箱以及针对浮点数的特殊情况处理，因此速度更快。

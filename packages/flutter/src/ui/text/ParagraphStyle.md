@@ -3,7 +3,7 @@ title: ParagraphStyle
 slug: ParagraphStyle-class
 ---
 
-An opaque object that determines the configuration used by [ParagraphBuilder] to position lines within a [Paragraph] of text.
+一个不透明对象，决定 [ParagraphBuilder] 用于在文本 [Paragraph] 中定位各行的配置。
 
 ## 构造函数
 
@@ -26,31 +26,30 @@ ParagraphStyle({
 })
 ```
 
-Creates a new ParagraphStyle object.
+创建一个新的 ParagraphStyle 对象。
 
-- `textAlign`: The alignment of the text within the lines of the paragraph. If the last line is ellipsized (see `ellipsis` below), the alignment is applied to that line after it has been truncated but before the ellipsis has been added. See: https://github.com/flutter/flutter/issues/9819
+- `textAlign`：文本在段落各行内的对齐方式。如果最后一行被省略号截断（参阅下方的 `ellipsis`），对齐方式会在该行被截断之后、添加省略号之前应用。参阅：https://github.com/flutter/flutter/issues/9819
 
-- `textDirection`: The directionality of the text, left-to-right (e.g. Norwegian) or right-to-left (e.g. Hebrew). This controls the overall directionality of the paragraph, as well as the meaning of [TextAlign.start] and [TextAlign.end] in the `textAlign` field.
+- `textDirection`：文本的方向性，从左到右（例如挪威语）或从右到左（例如希伯来语）。它控制该段落的整体方向性，以及 `textAlign` 字段中 [TextAlign.start] 和 [TextAlign.end] 的含义。
 
-- `maxLines`: The maximum number of lines painted. Lines beyond this number are silently dropped. For example, if `maxLines` is 1, then only one line is rendered. If `maxLines` is null, but `ellipsis` is not null, then lines after the first one that overflows the width constraints are dropped. The width constraints are those set in the [ParagraphConstraints] object passed to the [Paragraph.layout] method.
+- `maxLines`：绘制的最大行数，超过此数量的行会被静默丢弃。例如，如果 `maxLines` 为 1，则只渲染一行。如果 `maxLines` 为空但 `ellipsis` 非空，则第一行超出宽度约束之后的所有行都会被丢弃。这里的宽度约束是传给 [Paragraph.layout] 方法的 [ParagraphConstraints] 对象中设置的约束。
 
-- `fontFamily`: The name of the font family to apply when painting the text, in the absence of a `textStyle` being attached to the span.
+- `fontFamily`：在没有 `textStyle` 附加到某个 span 时，绘制文本所使用的字体族名称。
 
-- `fontSize`: The fallback size of glyphs (in logical pixels) to use when painting the text. This is used when there is no [TextStyle].
+- `fontSize`：绘制文本时使用的后备字形大小（以逻辑像素表示）。在没有 [TextStyle] 时使用此值。
 
-- `height`: The fallback height of the spans as a multiplier of the font size. The fallback height is used when no height is provided through [TextStyle.height]. Omitting `height` here (or setting it to [kTextHeightNone]) and in [TextStyle] will allow the line height to take the height as defined by the font, which may not be exactly the height of the `fontSize`.
+- `height`：各 span 的后备高度，以字号的倍数表示。当未通过 [TextStyle.height] 提供高度时，会使用此后备高度。此处省略 `height`（或将其设为 [kTextHeightNone]），并在 [TextStyle] 中同样省略，会使行高采用字体定义的高度，该高度可能并不精确等于 `fontSize` 的高度。
 
-- `textHeightBehavior`: Specifies how the `height` multiplier is applied to ascent of the first line and the descent of the last line.
+- `textHeightBehavior`：指定 `height` 倍数应如何应用于第一行的上升高度和最后一行的下降高度。
 
-- `leadingDistribution`: Specifies how the extra vertical space added by the `height` multiplier should be distributed over and under the text. Defaults to [TextLeadingDistribution.proportional].
+- `leadingDistribution`：指定 `height` 倍数所添加的额外垂直空间应如何分布在文本上方和下方，默认为 [TextLeadingDistribution.proportional]。
 
-- `fontWeight`: The typeface thickness to use when painting the text (e.g., bold).
+- `fontWeight`：绘制文本时使用的字重（例如粗体）。
 
-- `fontStyle`: The typeface variant to use when drawing the letters (e.g., italics).
+- `fontStyle`：绘制字母时使用的字体变体（例如斜体）。
 
-- `strutStyle`: The properties of the strut. Strut defines a set of minimum vertical line height related metrics and can be used to obtain more advanced line spacing behavior.
+- `strutStyle`：strut 的各项属性。strut 定义了一组与最小垂直行高相关的度量，可用于实现更高级的行间距行为。
 
-- `ellipsis`: String used to ellipsize overflowing text. If `maxLines` is not null, then the `ellipsis`, if any, is applied to the last rendered line, if that line overflows the width constraints. If `maxLines` is null, then the `ellipsis` is applied to the first line that overflows the width constraints, and subsequent lines are dropped. The width constraints are those set in the [ParagraphConstraints] object passed to the [Paragraph.layout] method. The empty string and the null value are considered equivalent and turn off this behavior.
+- `ellipsis`：用于省略溢出文本的字符串。如果 `maxLines` 非空，`ellipsis`（如果有）会应用到最后一个渲染行（如果该行超出宽度约束）；如果 `maxLines` 为空，`ellipsis` 会应用到第一个超出宽度约束的行，后续行则被丢弃。这里的宽度约束是传给 [Paragraph.layout] 方法的 [ParagraphConstraints] 对象中设置的约束。空字符串和 `null` 值被视为等价，都会关闭此行为。
 
-- `locale`: The locale used to select region-specific glyphs.
-
+- `locale`：用于选择特定地区字形的 locale。

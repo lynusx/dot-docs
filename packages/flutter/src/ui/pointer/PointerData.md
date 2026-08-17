@@ -3,7 +3,7 @@ title: PointerData
 slug: PointerData-class
 ---
 
-Information about the state of a pointer.
+关于某个指针状态的信息。
 
 ## 构造函数
 
@@ -51,159 +51,195 @@ const PointerData({
 })
 ```
 
-Creates an object that represents the state of a pointer.
+创建一个表示某个指针状态的对象。
 
 ## 实例属性
 
 ### buttons
-Bit field using the *Button constants (primaryMouseButton, secondaryStylusButton, etc). For example, if this has the value 6 and the [kind] is [PointerDeviceKind.invertedStylus], then this indicates an upside-down stylus with both its primary and secondary buttons pressed.
+
+使用 *Button 常量（primaryMouseButton、secondaryStylusButton 等）的位字段。例如，如果此值为 6 且 [kind] 为 [PointerDeviceKind.invertedStylus]，表示这是一支倒置的手写笔，其主按钮和副按钮同时被按下。
 
 ### change
-How the pointer has changed since the last report.
+
+自上次报告以来该指针的变化情况。
 
 ### device
-Unique identifier for the pointing device, reused across interactions.
+
+该指针设备的唯一标识符，在多次交互中复用。
 
 ### distance
-The distance of the detected object from the input surface (e.g. the distance of a stylus or finger from a touch screen), in arbitrary units on an arbitrary (not necessarily linear) scale. If the pointer is down, this is 0.0 by definition.
+
+被检测对象与输入表面之间的距离（例如手写笔或手指与触摸屏之间的距离），使用任意（不一定是线性的）尺度下的任意单位表示。如果指针处于按下状态，此值按定义为 0.0。
 
 ### distanceMax
-The maximum value that a distance can return for this pointer. If this input device cannot detect "hover touch" input events, then this will be 0.0.
+
+此指针的 distance 可能返回的最大值。如果此输入设备无法检测"悬停触摸"输入事件，此值将为 0.0。
 
 ### embedderId
-Unique identifier that ties the [PointerEvent] to the embedder event that created it. it.
 
-No two pointer events can have the same [embedderId]. This is different from [pointerIdentifier] - used for hit-testing, whereas [embedderId] is used to identify the platform event.
+将 [PointerEvent] 与创建它的嵌入层事件关联起来的唯一标识符。
+
+不会有两个指针事件具有相同的 [embedderId]。这与 [pointerIdentifier] 不同——[pointerIdentifier] 用于命中测试，而 [embedderId] 用于标识该平台事件。
 
 ### kind
-The kind of input device for which the event was generated.
+
+产生此事件的输入设备种类。
 
 ### obscured
-Set if an application from a different security domain is in any way obscuring this application's window. (Aspirational; not currently implemented.)
+
+如果来自不同安全域的应用以任何方式遮挡了此应用的窗口，则设置此值。（这是一个理想目标，目前尚未实现。）
 
 ### orientation
-For PointerDeviceKind.touch events:
 
-The angle of the contact ellipse, in radius in the range:
+对于 PointerDeviceKind.touch 事件：
+
+接触椭圆的角度，以弧度表示，范围为：
 
 -pi/2 < orientation <= pi/2
 
-...giving the angle of the major axis of the ellipse with the y-axis (negative angles indicating an orientation along the top-left / bottom-right diagonal, positive angles indicating an orientation along the top-right / bottom-left diagonal, and zero indicating an orientation parallel with the y-axis).
+……表示该椭圆长轴与 y 轴的夹角（负角度表示方向沿左上/右下对角线，正角度表示方向沿右上/左下对角线，零表示方向与 y 轴平行）。
 
-For PointerDeviceKind.stylus and PointerDeviceKind.invertedStylus events:
+对于 PointerDeviceKind.stylus 和 PointerDeviceKind.invertedStylus 事件：
 
-The angle of the stylus, in radians in the range:
+手写笔的角度，以弧度表示，范围为：
 
 -pi < orientation <= pi
 
-...giving the angle of the axis of the stylus projected onto the input surface, relative to the positive y-axis of that surface (thus 0.0 indicates the stylus, if projected onto that surface, would go from the contact point vertically up in the positive y-axis direction, pi would indicate that the stylus would go down in the negative y-axis direction; pi/4 would indicate that the stylus goes up and to the right, -pi/2 would indicate that the stylus goes to the left, etc).
+……表示手写笔投影到输入表面上的轴线相对于该表面 y 轴正方向的夹角（因此 0.0 表示手写笔投影到该表面后，会从接触点沿 y 轴正方向垂直向上；pi 表示手写笔会沿 y 轴负方向向下；pi/4 表示手写笔朝右上方；-pi/2 表示手写笔朝左方，依此类推）。
 
 ### panDeltaX
-For events with change of PointerChange.panZoomUpdate:
 
-The difference in panning of the pan/zoom in the x direction since the latest panZoomUpdate event, in physical pixels.
+对于 change 为 PointerChange.panZoomUpdate 的事件：
+
+自上一次 panZoomUpdate 事件以来，平移/缩放在 x 方向上的平移量差值，以物理像素表示。
 
 ### panDeltaY
-For events with change of PointerChange.panZoomUpdate:
 
-The difference in panning of the pan/zoom in the y direction since the last panZoomUpdate event, in physical pixels.
+对于 change 为 PointerChange.panZoomUpdate 的事件：
+
+自上一次 panZoomUpdate 事件以来，平移/缩放在 y 方向上的平移量差值，以物理像素表示。
 
 ### panX
-For events with change of PointerChange.panZoomUpdate:
 
-The current panning magnitude of the pan/zoom in the x direction, in physical pixels.
+对于 change 为 PointerChange.panZoomUpdate 的事件：
+
+平移/缩放在 x 方向上的当前平移量，以物理像素表示。
 
 ### panY
-For events with change of PointerChange.panZoomUpdate:
 
-The current panning magnitude of the pan/zoom in the y direction, in physical pixels.
+对于 change 为 PointerChange.panZoomUpdate 的事件：
+
+平移/缩放在 y 方向上的当前平移量，以物理像素表示。
 
 ### physicalDeltaX
-The distance of pointer movement on X coordinate in physical pixels.
+
+指针在 X 坐标上的移动距离，以物理像素表示。
 
 ### physicalDeltaY
-The distance of pointer movement on Y coordinate in physical pixels.
+
+指针在 Y 坐标上的移动距离，以物理像素表示。
 
 ### physicalX
-X coordinate of the position of the pointer, in physical pixels in the global coordinate space.
+
+指针位置的 X 坐标，在全局坐标空间中以物理像素表示。
 
 ### physicalY
-Y coordinate of the position of the pointer, in physical pixels in the global coordinate space.
+
+指针位置的 Y 坐标，在全局坐标空间中以物理像素表示。
 
 ### platformData
-Opaque platform-specific data associated with the event.
+
+与此事件关联的、特定平台的不透明数据。
 
 ### pointerIdentifier
-Unique identifier for the pointer.
 
-This field changes for each new pointer down event. Framework uses this identifier to determine hit test result.
+该指针的唯一标识符。
+
+每次新的指针按下事件都会改变此字段。框架使用此标识符来确定命中测试结果。
 
 ### pressure
-The pressure of the touch as a number ranging from 0.0, indicating a touch with no discernible pressure, to 1.0, indicating a touch with "normal" pressure, and possibly beyond, indicating a stronger touch. For devices that do not detect pressure (e.g. mice), returns 1.0.
+
+触摸的压力，取值范围从 0.0（表示没有可辨识压力的触摸）到 1.0（表示"正常"压力的触摸），也可能超出此范围，表示更强的触摸。对于无法检测压力的设备（如鼠标），返回 1.0。
 
 ### pressureMax
-The maximum value that [pressure] can return for this pointer. For devices that do not detect pressure (e.g. mice), returns 1.0. This will always be a greater than or equal to 1.0.
+
+此指针的 [pressure] 可能返回的最大值。对于无法检测压力的设备（如鼠标），返回 1.0。此值始终大于或等于 1.0。
 
 ### pressureMin
-The minimum value that [pressure] can return for this pointer. For devices that do not detect pressure (e.g. mice), returns 1.0. This will always be a number less than or equal to 1.0.
+
+此指针的 [pressure] 可能返回的最小值。对于无法检测压力的设备（如鼠标），返回 1.0。此值始终是小于或等于 1.0 的数字。
 
 ### radiusMajor
-The radius of the contact ellipse along the major axis, in logical pixels.
+
+接触椭圆沿长轴方向的半径，以逻辑像素表示。
 
 ### radiusMax
-The minimum value that could be reported for radiusMajor and radiusMinor for this pointer, in logical pixels.
+
+此指针的 radiusMajor 和 radiusMinor 可能报告的最大值，以逻辑像素表示。
 
 ### radiusMin
-The minimum value that could be reported for radiusMajor and radiusMinor for this pointer, in logical pixels.
+
+此指针的 radiusMajor 和 radiusMinor 可能报告的最小值，以逻辑像素表示。
 
 ### radiusMinor
-The radius of the contact ellipse along the minor axis, in logical pixels.
+
+接触椭圆沿短轴方向的半径，以逻辑像素表示。
 
 ### rotation
-For events with change of PointerChange.panZoomUpdate:
 
-The current angle of the pan/zoom in radians, with 0.0 as the initial angle.
+对于 change 为 PointerChange.panZoomUpdate 的事件：
+
+平移/缩放的当前角度，以弧度表示，初始角度为 0.0。
 
 ### scale
-For events with change of PointerChange.panZoomUpdate:
 
-The current scale of the pan/zoom (unitless), with 1.0 as the initial scale.
+对于 change 为 PointerChange.panZoomUpdate 的事件：
+
+平移/缩放的当前缩放比例（无单位），初始比例为 1.0。
 
 ### scrollDeltaX
-For events with signalKind of PointerSignalKind.scroll:
 
-The amount to scroll in the x direction, in physical pixels.
+对于 signalKind 为 PointerSignalKind.scroll 的事件：
+
+在 x 方向上要滚动的量，以物理像素表示。
 
 ### scrollDeltaY
-For events with signalKind of PointerSignalKind.scroll:
 
-The amount to scroll in the y direction, in physical pixels.
+对于 signalKind 为 PointerSignalKind.scroll 的事件：
+
+在 y 方向上要滚动的量，以物理像素表示。
 
 ### signalKind
-The kind of signal for a pointer signal event.
+
+指针信号事件的种类。
 
 ### size
-The area of the screen being pressed, scaled to a value between 0 and 1. The value of size can be used to determine fat touch events. This value is only set on Android, and is a device specific approximation within the range of detectable values. So, for example, the value of 0.1 could mean a touch with the tip of the finger, 0.2 a touch with full finger, and 0.3 the full palm.
+
+被按压屏幕区域的面积，缩放为 0 到 1 之间的值。size 的值可用于判定"胖手指"触摸事件。此值仅在 Android 上设置，是一个针对特定设备、在可检测值范围内的近似值。因此，例如，0.1 可能表示用指尖触摸，0.2 可能表示用整个手指触摸，0.3 可能表示用整个手掌触摸。
 
 ### synthesized
-Set if this pointer data was synthesized by pointer data packet converter. pointer data packet converter will synthesize additional pointer datas if the input sequence of pointer data is illegal.
 
-For example, a down pointer data will be synthesized if the converter receives a move pointer data while the pointer is not previously down.
+如果此指针数据是由指针数据包转换器合成的，则设置此值。如果输入的指针数据序列不合法，指针数据包转换器会合成额外的指针数据。
+
+例如，如果转换器在指针此前未处于按下状态时收到一个移动指针数据，就会合成一个按下指针数据。
 
 ### tilt
-For PointerDeviceKind.stylus and PointerDeviceKind.invertedStylus events:
 
-The angle of the stylus, in radians in the range:
+对于 PointerDeviceKind.stylus 和 PointerDeviceKind.invertedStylus 事件：
+
+手写笔的角度，以弧度表示，范围为：
 
 0 <= tilt <= pi/2
 
-...giving the angle of the axis of the stylus, relative to the axis perpendicular to the input surface (thus 0.0 indicates the stylus is orthogonal to the plane of the input surface, while pi/2 indicates that the stylus is flat on that surface).
+……表示手写笔轴线相对于垂直于输入表面的轴线的夹角（因此 0.0 表示手写笔与输入表面平面垂直，pi/2 表示手写笔平放在该表面上）。
 
 ### timeStamp
-Time of event dispatch, relative to an arbitrary timeline.
+
+事件分发的时间，相对于一个任意的时间线。
 
 ### viewId
-The ID of the [FlutterView] this [PointerEvent] originated from.
+
+此 [PointerEvent] 来源的 [FlutterView] 的 ID。
 
 ## 实例方法
 
@@ -213,17 +249,17 @@ The ID of the [FlutterView] this [PointerEvent] originated from.
 void respond({required bool allowPlatformDefault})
 ```
 
-Method that the framework/app can call to respond to the native event that triggered this [PointerData].
+框架/应用可以调用此方法，来响应触发此 [PointerData] 的原生事件。
 
-The parameter [allowPlatformDefault] allows the platform to perform the default action associated with the native event when it's set to `true`.
+参数 [allowPlatformDefault] 设为 `true` 时，允许平台执行与该原生事件关联的默认操作。
 
-This method can be called any number of times, but once `allowPlatformDefault` is set to `true`, it can't be set to `false` again.
+此方法可以被调用任意次数，但一旦 `allowPlatformDefault` 被设为 `true`，就不能再改回 `false`。
 
-If `allowPlatformDefault` is never set to `true`, the Flutter engine will consume the event, so it won't be seen by the platform. In the web, this means that `preventDefault` will be called in the DOM event that triggered the `PointerData`. See [Event: preventDefault() method in MDN][EpDmiMDN].
+如果 `allowPlatformDefault` 从未被设为 `true`，Flutter 引擎会消费掉该事件，因此平台不会看到它。在 Web 上，这意味着会在触发该 `PointerData` 的 DOM 事件上调用 `preventDefault`。参阅 [MDN 中的 Event: preventDefault() 方法][EpDmiMDN]。
 
-The implementation of this method is configured through the `onRespond` parameter of the [PointerData] constructor.
+此方法的具体实现通过 [PointerData] 构造函数的 `onRespond` 参数配置。
 
-See also [PointerDataRespondCallback].
+另请参阅 [PointerDataRespondCallback]。
 
 [EpDmiMDN]: https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
 
@@ -233,5 +269,4 @@ See also [PointerDataRespondCallback].
 String toStringFull()
 ```
 
-Returns a complete textual description of the information in this object.
-
+返回此对象中信息的完整文本描述。

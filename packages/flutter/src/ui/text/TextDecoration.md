@@ -3,7 +3,7 @@ title: TextDecoration
 slug: TextDecoration-class
 ---
 
-A linear decoration to draw near the text.
+在文本附近绘制的一种线性装饰。
 
 ## 构造函数
 
@@ -13,27 +13,32 @@ A linear decoration to draw near the text.
 TextDecoration.combine(List<TextDecoration> decorations)
 ```
 
-Creates a decoration that paints the union of all the given decorations.
+创建一个绘制所有给定装饰之并集的装饰。
 
 ## 静态属性
 
 ### lineThrough
-Draw a line through each line of text
+
+在每行文本中间画一条穿过线
 
 ### none
-Do not draw a decoration
+
+不绘制任何装饰
 
 ### overline
-Draw a line above each line of text
+
+在每行文本上方画一条线
 
 ### underline
-Draw a line underneath each line of text
+
+在每行文本下方画一条线
 
 ## 实例属性
 
 ### maskValue
-no setter
-The bit mask value that represents this decoration.
+
+无设置器（no setter）
+表示此装饰的位掩码值。
 
 ## 实例方法
 
@@ -43,5 +48,4 @@ The bit mask value that represents this decoration.
 bool contains(TextDecoration other)
 ```
 
-Whether this decoration will paint at least as much decoration as the given decoration.
-
+此装饰绘制的内容是否至少涵盖给定装饰绘制的内容。

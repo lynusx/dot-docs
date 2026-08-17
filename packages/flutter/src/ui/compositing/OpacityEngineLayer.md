@@ -3,9 +3,8 @@ title: OpacityEngineLayer
 slug: OpacityEngineLayer-class
 ---
 
-An opaque handle to an opacity engine layer.
+不透明度引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushOpacity].
+此类的实例由 [SceneBuilder.pushOpacity] 创建。
 
 {@macro dart.ui.sceneBuilder.oldLayerCompatibility}
-

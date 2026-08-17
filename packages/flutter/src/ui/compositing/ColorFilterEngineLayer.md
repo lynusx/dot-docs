@@ -3,9 +3,8 @@ title: ColorFilterEngineLayer
 slug: ColorFilterEngineLayer-class
 ---
 
-An opaque handle to a color filter engine layer.
+颜色滤镜引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushColorFilter].
+此类的实例由 [SceneBuilder.pushColorFilter] 创建。
 
 {@macro dart.ui.sceneBuilder.oldLayerCompatibility}
-

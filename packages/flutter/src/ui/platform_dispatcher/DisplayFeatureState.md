@@ -3,25 +3,27 @@ title: DisplayFeatureState
 slug: DisplayFeatureState-enum
 ---
 
-State of the display feature, which contains information about the posture for foldable features.
+显示特征的状态，包含可折叠特征姿态的相关信息。
 
-The posture is the shape made by the parts of the flexible screen or physical screen panels. They are inspired by and similar to [Android Postures](https://developer.android.com/guide/topics/ui/foldables#postures).
+姿态是柔性屏幕各部分或物理屏幕面板所构成的形状，其设计灵感来自并类似于 [Android 的姿态（Postures）](https://developer.android.com/guide/topics/ui/foldables#postures)。
 
-- For [DisplayFeatureType.fold]s & [DisplayFeatureType.hinge]s, the state is the posture.
-- For [DisplayFeatureType.cutout]s, the state is not used and has the [DisplayFeatureState.unknown] value.
+- 对于 [DisplayFeatureType.fold] 和 [DisplayFeatureType.hinge]，该状态即为姿态。
+- 对于 [DisplayFeatureType.cutout]，此状态不会被使用，取值为 [DisplayFeatureState.unknown]。
 
 ## 枚举值
 
 ### unknown
-The display feature is a [DisplayFeatureType.cutout] or this state is new and not yet known to Flutter.
+
+该显示特征是一个 [DisplayFeatureType.cutout]，或该状态是新出现的、Flutter 尚未识别。
 
 ### postureFlat
-The foldable device is completely open.
 
-The screen space that is presented to the user is flat.
+可折叠设备完全展开。
+
+呈现给用户的屏幕空间是平坦的。
 
 ### postureHalfOpened
-Fold angle is in an intermediate position between opened and closed state.
 
-There is a non-flat angle between parts of the flexible screen or between physical screen panels such that the screens start to face each other.
+折叠角度处于展开与闭合状态之间的中间位置。
 
+柔性屏幕各部分之间、或物理屏幕面板之间存在一个非平坦的夹角，使得各屏幕开始彼此面对。

@@ -3,23 +3,24 @@ title: PathFillType
 slug: PathFillType-enum
 ---
 
-Determines the winding rule that decides how the interior of a [Path] is calculated.
+决定如何计算 [Path]（路径）内部区域的缠绕规则（winding rule）。
 
-This enum is used by the [Path.fillType] property.
+此枚举由 [Path.fillType] 属性使用。
 
 ## 枚举值
 
 ### nonZero
-The interior is defined by a non-zero sum of signed edge crossings.
 
-For a given point, the point is considered to be on the inside of the path if a line drawn from the point to infinity crosses lines going clockwise around the point a different number of times than it crosses lines going counter-clockwise around that point.
+内部区域由带符号边缘穿越次数的非零之和来定义。
 
-See: <https://en.wikipedia.org/wiki/Nonzero-rule>
+对于给定的一个点，如果从该点画一条延伸到无穷远的直线，它顺时针穿越该点周围线条的次数与逆时针穿越的次数不同，则认为该点位于路径内部。
+
+参阅：<https://en.wikipedia.org/wiki/Nonzero-rule>
 
 ### evenOdd
-The interior is defined by an odd number of edge crossings.
 
-For a given point, the point is considered to be on the inside of the path if a line drawn from the point to infinity crosses an odd number of lines.
+内部区域由奇数次边缘穿越来定义。
 
-See: <https://en.wikipedia.org/wiki/Even-odd_rule>
+对于给定的一个点，如果从该点画一条延伸到无穷远的直线穿越了奇数条线，则认为该点位于路径内部。
 
+参阅：<https://en.wikipedia.org/wiki/Even-odd_rule>

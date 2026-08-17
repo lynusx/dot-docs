@@ -10,17 +10,16 @@ Future<Codec> instantiateImageCodecWithSize(
 })
 ```
 
-Instantiates an image [Codec].
+实例化一个图像 [Codec]。
 
-This method is a convenience wrapper around the [ImageDescriptor] API.
+此方法是围绕 [ImageDescriptor] API 的一个便捷封装。
 
-The [buffer] parameter is the binary image data (e.g a PNG or GIF binary data). The data can be for either static or animated images. The following image formats are supported: {@macro dart.ui.imageFormats}
+[buffer] 参数是二进制图像数据（例如 PNG 或 GIF 的二进制数据），可以是静态或动态图像的数据。支持以下图像格式：{@macro dart.ui.imageFormats}
 
-The [buffer] will be disposed by this method once the codec has been created, so the caller must relinquish ownership of the [buffer] when they call this method.
+一旦 codec 创建完成，此方法就会释放 [buffer]，因此调用方在调用此方法时必须放弃对 [buffer] 的所有权。
 
-The [getTargetSize] parameter, when specified, will be invoked and passed the image's intrinsic size to determine the size to decode the image to. The width and the height of the size it returns must be positive values greater than or equal to 1, or null. It is valid to return a [TargetImageSize] that specifies only one of `width` and `height` with the other remaining null, in which case the omitted dimension will be scaled to maintain the aspect ratio of the original dimensions. When both are null or omitted, the image will be decoded at its native resolution (as will be the case if the [getTargetSize] parameter is omitted).
+如果指定了 [getTargetSize] 参数，会调用它并传入图像的固有尺寸，以确定图像应解码到的尺寸。它返回的尺寸的宽度和高度必须是大于等于 1 的正数，或为 `null`。可以只在返回的 [TargetImageSize] 中指定 `width` 或 `height` 之一，另一个保留为 `null`，此时被省略的维度会按原始尺寸的宽高比缩放。当两者都为 `null` 或被省略时，图像会按原生分辨率解码（省略 [getTargetSize] 参数时也是如此）。
 
-Scaling the image to larger than its intrinsic size should usually be avoided, since it causes the image to use more memory than necessary. Instead, prefer scaling the [Canvas] transform.
+通常应避免将图像放大到超出其固有尺寸，因为这会导致图像占用比必要更多的内存；应优先缩放 [Canvas] 的变换。
 
-The returned future can complete with an error if the image decoding has failed.
-
+如果图像解码失败，返回的 future 可能以错误结束。

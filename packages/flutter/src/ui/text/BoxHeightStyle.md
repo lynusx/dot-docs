@@ -3,47 +3,52 @@ title: BoxHeightStyle
 slug: BoxHeightStyle-enum
 ---
 
-Defines various ways to vertically bound the boxes returned by [Paragraph.getBoxesForRange].
+定义 [Paragraph.getBoxesForRange] 返回的方框在垂直方向上的多种限定方式。
 
-See [BoxWidthStyle] for a similar property to control width.
+控制宽度的类似属性参阅 [BoxWidthStyle]。
 
 ## 枚举值
 
 ### tight
-Provide tight bounding boxes that fit heights per run. This style may result in uneven bounding boxes that do not nicely connect with adjacent boxes.
+
+提供紧凑的边界框，各方框的高度分别贴合各自的文本片段。此样式可能导致边界框高度不一，无法与相邻方框很好地衔接。
 
 ### max
-The height of the boxes will be the maximum height of all runs in the line. All boxes in the same line will be the same height.
 
-This does not guarantee that the boxes will cover the entire vertical height of the line when there is additional line spacing.
+方框的高度取该行所有文本片段中的最大高度，同一行内的所有方框高度相同。
 
-See [BoxHeightStyle.includeLineSpacingTop], [BoxHeightStyle.includeLineSpacingMiddle], and [BoxHeightStyle.includeLineSpacingBottom] for styles that will cover the entire line.
+存在额外行间距时，这不保证方框会覆盖该行的整个垂直高度。
+
+要覆盖整行，参阅 [BoxHeightStyle.includeLineSpacingTop]、[BoxHeightStyle.includeLineSpacingMiddle] 和 [BoxHeightStyle.includeLineSpacingBottom] 这几种样式。
 
 ### includeLineSpacingMiddle
-Extends the top and bottom edge of the bounds to fully cover any line spacing.
 
-The top and bottom of each box will cover half of the space above and half of the space below the line.
+扩展边界的上下边缘，以完全覆盖任何行间距。
+
+每个方框的上下边缘会分别覆盖该行上方一半、下方一半的间距空间。
 
 {@template dart.ui.boxHeightStyle.includeLineSpacing}
-The top edge of each line should be the same as the bottom edge of the line above. There should be no gaps in vertical coverage given any amount of line spacing. Line spacing is not included above the first line and below the last line due to no additional space present there.
+每行的上边缘应与上一行的下边缘重合，无论存在多少行间距，垂直方向的覆盖都不应出现空隙。由于第一行之上和最后一行之下不存在额外空间，因此不会为它们添加行间距。
 {@endtemplate}
 
 ### includeLineSpacingTop
-Extends the top edge of the bounds to fully cover any line spacing.
 
-The line spacing will be added to the top of the box.
+扩展边界的上边缘，以完全覆盖任何行间距。
+
+行间距会被添加到方框的顶部。
 
 {@macro dart.ui.boxHeightStyle.includeLineSpacing}
 
 ### includeLineSpacingBottom
-Extends the bottom edge of the bounds to fully cover any line spacing.
 
-The line spacing will be added to the bottom of the box.
+扩展边界的下边缘，以完全覆盖任何行间距。
+
+行间距会被添加到方框的底部。
 
 {@macro dart.ui.boxHeightStyle.includeLineSpacing}
 
 ### strut
-Calculate box heights based on the metrics of this paragraph's [StrutStyle].
 
-Boxes based on the strut will have consistent heights throughout the entire paragraph.  The top edge of each line will align with the bottom edge of the previous line.  It is possible for glyphs to extend outside these boxes.
+根据此段落 [StrutStyle] 的度量信息计算方框高度。
 
+基于 strut 的方框在整个段落中会保持一致的高度，每行的上边缘会与上一行的下边缘对齐。字形有可能延伸到这些方框之外。

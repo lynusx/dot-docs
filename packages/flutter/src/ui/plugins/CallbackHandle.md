@@ -3,9 +3,9 @@ title: CallbackHandle
 slug: CallbackHandle-class
 ---
 
-A wrapper for a raw callback handle.
+对一个原始回调句柄的封装。
 
-This is the return type for [PluginUtilities.getCallbackHandle].
+这是 [PluginUtilities.getCallbackHandle] 的返回类型。
 
 ## 构造函数
 
@@ -15,9 +15,9 @@ This is the return type for [PluginUtilities.getCallbackHandle].
 CallbackHandle.fromRawHandle(int _handle)
 ```
 
-Create an instance using a raw callback handle.
+使用一个原始回调句柄创建实例。
 
-Only values produced by a call to [CallbackHandle.toRawHandle] should be used, otherwise this object will be an invalid handle.
+只应使用通过调用 [CallbackHandle.toRawHandle] 产生的值，否则此对象将是一个无效句柄。
 
 ## 实例方法
 
@@ -27,5 +27,4 @@ Only values produced by a call to [CallbackHandle.toRawHandle] should be used, o
 int toRawHandle()
 ```
 
-Get the raw callback handle to pass over a [MethodChannel] or [SendPort] (to pass to another [Isolate]).
-
+获取用于通过 [MethodChannel] 或 [SendPort] 传递（以传给另一个 [Isolate]）的原始回调句柄。

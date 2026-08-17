@@ -3,9 +3,9 @@ title: UniformMat3Slot
 slug: UniformMat3Slot-class
 ---
 
-A binding to a uniform of type mat3. Calling [set] on this object updates the uniform's value.
+对一个 mat3 类型 uniform 的绑定。对此对象调用 [set] 会更新该 uniform 的值。
 
-Example:
+示例：
 
 ```dart
 void updateShader(ui.FragmentShader shader) {
@@ -17,7 +17,7 @@ void updateShader(ui.FragmentShader shader) {
 }
 ```
 
-See also: [FragmentShader.getUniformMat3] - How [UniformMat3Slot] instances are acquired.
+另请参阅：[FragmentShader.getUniformMat3]——[UniformMat3Slot] 实例的获取方式。
 
 ## 实例方法
 
@@ -37,5 +37,4 @@ void set(
 )
 ```
 
-Set the float value of the matrix in row-major order.
-
+按行主序设置该矩阵的 float 值。

@@ -3,27 +3,28 @@ title: ViewFocusState
 slug: ViewFocusState-enum
 ---
 
-Represents the focus state of a given [FlutterView].
+表示给定 [FlutterView] 的焦点状态。
 
-When focus is lost, the view's focus state changes to [ViewFocusState.unfocused].
+当焦点丢失时，该 view 的焦点状态会变为 [ViewFocusState.unfocused]。
 
-When focus is gained, the view's focus state changes to [ViewFocusState.focused].
+当获得焦点时，该 view 的焦点状态会变为 [ViewFocusState.focused]。
 
-Valid transitions within a view are:
+同一个 view 内合法的转换有：
 
-- [ViewFocusState.focused] to [ViewFocusState.unfocused].
-- [ViewFocusState.unfocused] to [ViewFocusState.focused].
+- 从 [ViewFocusState.focused] 到 [ViewFocusState.unfocused]。
+- 从 [ViewFocusState.unfocused] 到 [ViewFocusState.focused]。
 
-See also:
+另请参阅：
 
-- [ViewFocusDirection], that specifies the focus direction.
-- [ViewFocusEvent], that conveys information about a [FlutterView] focus change.
+- [ViewFocusDirection]，指定焦点转移的方向。
+- [ViewFocusEvent]，传达某个 [FlutterView] 焦点变化的信息。
 
 ## 枚举值
 
 ### unfocused
-Specifies that a view does not have platform focus.
+
+表示某个 view 不具有平台焦点。
 
 ### focused
-Specifies that a view has platform focus.
 
+表示某个 view 具有平台焦点。

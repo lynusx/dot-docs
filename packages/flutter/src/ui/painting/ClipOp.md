@@ -3,15 +3,16 @@ title: ClipOp
 slug: ClipOp-enum
 ---
 
-Defines how a new clip region should be merged with the existing clip region.
+定义新的裁剪区域应如何与现有裁剪区域合并。
 
-Used by [Canvas.clipRect].
+由 [Canvas.clipRect] 使用。
 
 ## 枚举值
 
 ### difference
-Subtract the new region from the existing region.
+
+从现有区域中减去新区域。
 
 ### intersect
-Intersect the new region from the existing region.
 
+将新区域与现有区域取交集。

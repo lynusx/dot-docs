@@ -3,9 +3,9 @@ title: ImmutableBuffer
 slug: ImmutableBuffer-class
 ---
 
-A handle to a read-only byte buffer that is managed by the engine.
+由引擎管理的一个只读字节缓冲区的句柄。
 
-The creator of this object is responsible for calling [dispose] when it is no longer needed.
+此对象的创建者负责在不再需要它时调用 [dispose]。
 
 ## 静态方法
 
@@ -15,9 +15,9 @@ The creator of this object is responsible for calling [dispose] when it is no lo
 Future<ImmutableBuffer> fromAsset(String assetKey)
 ```
 
-Create a buffer from the asset with key [assetKey].
+从键为 [assetKey] 的资源创建一个缓冲区。
 
-Throws an [Exception] if the asset does not exist.
+如果该资源不存在，会抛出 [Exception]。
 
 ### fromFilePath
 
@@ -25,9 +25,9 @@ Throws an [Exception] if the asset does not exist.
 Future<ImmutableBuffer> fromFilePath(String path)
 ```
 
-Create a buffer from the file with [path].
+从路径为 [path] 的文件创建一个缓冲区。
 
-Throws an [Exception] if the asset does not exist.
+如果该资源不存在，会抛出 [Exception]。
 
 ### fromUint8List
 
@@ -35,19 +35,21 @@ Throws an [Exception] if the asset does not exist.
 Future<ImmutableBuffer> fromUint8List(Uint8List list)
 ```
 
-Creates a copy of the data from a [Uint8List] suitable for internal use in the engine.
+从一个 [Uint8List] 创建一份数据副本，供引擎内部使用。
 
 ## 实例属性
 
 ### debugDisposed
-no setter
-Whether [dispose] has been called.
 
-This must only be used when asserts are enabled. Otherwise, it will throw.
+无设置器（no setter）
+是否已调用过 [dispose]。
+
+此属性只能在启用断言时使用，否则会抛出异常。
 
 ### length
-no setter
-The length, in bytes, of the underlying data.
+
+无设置器（no setter）
+底层数据的长度，单位为字节。
 
 ## 实例方法
 
@@ -57,7 +59,6 @@ The length, in bytes, of the underlying data.
 void dispose()
 ```
 
-Release the resources used by this object. The object is no longer usable after this method is called.
+释放此对象占用的资源。调用此方法后，该对象将无法继续使用。
 
-The underlying memory allocated by this object will be retained beyond this call if it is still needed by another object that has not been disposed. For example, an [ImageDescriptor] that has not been disposed may still retain a reference to the memory from this buffer even if it has been disposed. Freeing that memory requires disposing all resources that may still hold it.
-
+如果此对象分配的底层内存仍被另一个尚未释放的对象需要，该内存会在此调用之后继续保留。例如，一个尚未释放的 [ImageDescriptor] 即使自身已被释放，也可能仍持有对此缓冲区内存的引用。要释放该内存，必须释放所有可能仍持有它的资源。

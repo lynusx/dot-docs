@@ -3,24 +3,26 @@ title: Codec
 slug: Codec-class
 ---
 
-A handle to an image codec.
+图像编解码器的一个句柄。
 
-This class is created by the engine, and should not be instantiated or extended directly.
+此类由引擎创建，不应直接实例化或继承。
 
-To obtain an instance of the [Codec] interface, see [instantiateImageCodec].
+要获取 [Codec] 接口的实例，参阅 [instantiateImageCodec]。
 
 ## 实例属性
 
 ### frameCount
-no setter
-Number of frames in this image.
+
+无设置器（no setter）
+此图像的帧数。
 
 ### repetitionCount
-no setter
-Number of times to repeat the animation.
 
-- 0 when the animation should be played once.
-- -1 for infinity repetitions.
+无设置器（no setter）
+动画重复播放的次数。
+
+- 0 表示动画只播放一次。
+- -1 表示无限循环。
 
 ## 实例方法
 
@@ -30,9 +32,9 @@ Number of times to repeat the animation.
 void dispose()
 ```
 
-Release the resources used by this object. The object is no longer usable after this method is called.
+释放此对象占用的资源。调用此方法后，该对象将无法继续使用。
 
-This can't be a leaf call because the native function calls Dart API (Dart_SetNativeInstanceField).
+由于该原生函数会调用 Dart API（`Dart_SetNativeInstanceField`），因此不能是叶子调用。
 
 ### getNextFrame
 
@@ -40,11 +42,10 @@ This can't be a leaf call because the native function calls Dart API (Dart_SetNa
 Future<FrameInfo> getNextFrame()
 ```
 
-Fetches the next animation frame.
+获取下一个动画帧。
 
-Wraps back to the first frame after returning the last frame.
+返回最后一帧之后会回到第一帧。
 
-The returned future can complete with an error if the decoding has failed.
+如果解码失败，返回的 future 可能以错误结束。
 
-The caller of this method is responsible for disposing the [FrameInfo.image] on the returned object.
-
+此方法的调用方负责释放返回对象上的 [FrameInfo.image]。

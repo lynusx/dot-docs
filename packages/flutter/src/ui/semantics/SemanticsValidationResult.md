@@ -3,20 +3,22 @@ title: SemanticsValidationResult
 slug: SemanticsValidationResult-enum
 ---
 
-The validation result of a form field.
+某个表单字段的校验结果。
 
-The type, shape, and correctness of the value is specific to the kind of form field used. For example, a phone number text field may check that the value is a properly formatted phone number, and/or that the phone number has the right area code. A group of radio buttons may validate that the user selected at least one radio option.
+值的类型、形状和正确性取决于所使用表单字段的种类。例如，一个电话号码文本框可能会检查该值是否是格式正确的电话号码，以及/或者该电话号码的区号是否正确；一组单选按钮可能会校验用户是否至少选择了一个选项。
 
 ## 枚举值
 
 ### none
-The node has no validation information attached to it.
 
-This is the default value. Most semantics nodes do not contain validation information. Typically, only nodes that are part of an input form - text fields, checkboxes, radio buttons, dropdowns - are validated and attach validation results to their corresponding semantics nodes.
+该节点未附带任何校验信息。
+
+这是默认值。大多数语义节点不包含校验信息，通常只有输入表单的一部分节点——文本框、复选框、单选按钮、下拉菜单——才会被校验，并将校验结果附加到其对应的语义节点上。
 
 ### valid
-The entered value is valid, and no error should be displayed to the user.
+
+输入的值合法，不应向用户显示错误信息。
 
 ### invalid
-The entered value is invalid, and an error message should be communicated to the user.
 
+输入的值不合法，应向用户传达一条错误信息。

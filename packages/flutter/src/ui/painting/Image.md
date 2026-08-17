@@ -3,55 +3,61 @@ title: Image
 slug: Image-class
 ---
 
-Opaque handle to raw decoded image data (pixels).
+对已解码原始图像数据（像素）的一个不透明句柄。
 
-To obtain an [Image] object, use the [ImageDescriptor] API.
+要获取一个 [Image] 对象，请使用 [ImageDescriptor] API。
 
-To draw an [Image], use one of the methods on the [Canvas] class, such as [Canvas.drawImage].
+要绘制一个 [Image]，请使用 [Canvas] 类上的某个方法，例如 [Canvas.drawImage]。
 
-A class or method that receives an image object must call [dispose] on the handle when it is no longer needed. To create a shareable reference to the underlying image, call [clone]. The method or object that receives the new instance will then be responsible for disposing it, and the underlying image itself will be disposed when all outstanding handles are disposed.
+接收图像对象的类或方法，必须在不再需要该句柄时对其调用 [dispose]。要创建一个对底层图像的可共享引用，请调用 [clone]。之后接收新实例的方法或对象将负责释放该实例，而底层图像本身会在所有未释放的句柄都被释放后才被释放。
 
-If `dart:ui` passes an `Image` object and the recipient wishes to share that handle with other callers, [clone] must be called _before_ [dispose]. A handle that has been disposed cannot create new handles anymore.
+如果 `dart:ui` 传递了一个 `Image` 对象，接收方希望与其他调用方共享该句柄，则必须在调用 [dispose] *之前*调用 [clone]。已释放的句柄不能再用于创建新句柄。
 
-See also:
+另请参阅：
 
-- [Image](https://api.flutter.dev/flutter/widgets/Image-class.html), the class in the [widgets] library.
-- [ImageDescriptor], which allows reading information about the image and creating a codec to decode it.
-- [instantiateImageCodec], a utility method that wraps [ImageDescriptor].
+- [Image](https://api.flutter.dev/flutter/widgets/Image-class.html)，[widgets] 库中的类。
+- [ImageDescriptor]，可用于读取图像信息并创建用于解码的 codec。
+- [instantiateImageCodec]，一个封装了 [ImageDescriptor] 的工具方法。
 
 ## 静态属性
 
 ### onCreate
-A callback that is invoked to report an image creation.
 
-It's preferred to use [MemoryAllocations] in flutter/foundation.dart than to use [onCreate] directly because [MemoryAllocations] allows multiple callbacks.
+一个用于报告图像创建事件的回调。
+
+相比直接使用 [onCreate]，更推荐使用 flutter/foundation.dart 中的 [MemoryAllocations]，因为 [MemoryAllocations] 支持注册多个回调。
 
 ### onDispose
-A callback that is invoked to report the image disposal.
 
-It's preferred to use [MemoryAllocations] in flutter/foundation.dart than to use [onDispose] directly because [MemoryAllocations] allows multiple callbacks.
+一个用于报告图像释放事件的回调。
+
+相比直接使用 [onDispose]，更推荐使用 flutter/foundation.dart 中的 [MemoryAllocations]，因为 [MemoryAllocations] 支持注册多个回调。
 
 ## 实例属性
 
 ### colorSpace
-no setter
-The color space that is used by the [Image]'s colors.
 
-This value is a consequence of how the [Image] has been created.  For example, loading a PNG that is in the Display P3 color space will result in a [ColorSpace.extendedSRGB] image.
+无设置器（no setter）
+该 [Image] 颜色所使用的色彩空间。
 
-On rendering backends that don't support wide gamut colors (anything but iOS impeller), wide gamut images will still report [ColorSpace.sRGB] if rendering wide gamut colors isn't supported.
+此值取决于该 [Image] 的创建方式。例如，加载一张处于 Display P3 色彩空间的 PNG 图像，会得到一个 [ColorSpace.extendedSRGB] 的图像。
+
+在不支持广色域颜色的渲染后端上（除 iOS Impeller 外的所有后端），如果不支持渲染广色域颜色，广色域图像仍会报告为 [ColorSpace.sRGB]。
 
 ### debugDisposed
-no setter
-Whether this reference to the underlying image is [dispose]d.
 
-This only returns a valid value if asserts are enabled, and must not be used otherwise.
+无设置器（no setter）
+此底层图像的引用是否已被 [dispose]。
+
+此属性只有在启用断言时才返回有效值，不得在其他情况下使用。
 
 ### height
-The number of image pixels along the image's vertical axis.
+
+沿图像垂直轴方向的图像像素数。
 
 ### width
-The number of image pixels along the image's horizontal axis.
+
+沿图像水平轴方向的图像像素数。
 
 ## 实例方法
 
@@ -61,15 +67,15 @@ The number of image pixels along the image's horizontal axis.
 Image clone()
 ```
 
-Creates a disposable handle to this image.
+创建一个指向此图像的可释放句柄。
 
-Holders of an [Image] must dispose of the image when they no longer need to access it or draw it. However, once the underlying image is disposed, it is no longer possible to use it. If a holder of an image needs to share access to that image with another object or method, [clone] creates a duplicate handle. The underlying image will only be disposed once all outstanding handles are disposed. This allows for safe sharing of image references while still disposing of the underlying resources when all consumers are finished.
+[Image] 的持有者必须在不再需要访问或绘制该图像时释放它。但是，一旦底层图像被释放，就无法再使用它。如果某个图像的持有者需要与另一个对象或方法共享对该图像的访问权限，[clone] 会创建一个副本句柄。底层图像只有在所有未释放的句柄都被释放后才会被释放。这样既能安全地共享图像引用，又能在所有使用方结束后释放底层资源。
 
-It is safe to pass an [Image] handle to another object or method if the current holder no longer needs it.
+如果当前持有者不再需要某个 [Image] 句柄，可以安全地将其传给另一个对象或方法。
 
-To check whether two [Image] references are referring to the same underlying image memory, use [isCloneOf] rather than the equality operator or [identical].
+要检查两个 [Image] 引用是否指向同一块底层图像内存，应使用 [isCloneOf]，而不是相等运算符或 [identical]。
 
-The following example demonstrates valid usage.
+以下示例演示了正确的用法。
 
 ```dart
 import 'dart:async';
@@ -83,9 +89,8 @@ Future<Image> _loadImage(int width, int height) {
     width,
     height,
     PixelFormat.rgba8888,
-    // Don't worry about disposing or cloning this image - responsibility
-    // is transferred to the caller, and that is safe since this method
-    // will not touch it again.
+    // 不必担心释放或克隆这个图像——责任已转移给调用方，
+    // 这样做是安全的，因为此方法之后不会再接触该图像。
     (Image image) => completer.complete(image),
   );
   return completer.future;
@@ -93,11 +98,11 @@ Future<Image> _loadImage(int width, int height) {
 
 Future<void> main() async {
   final Image image = await _loadImage(5, 5);
-  // Make sure to clone the image, because MyHolder might dispose it
-  // and we need to access it again.
+  // 一定要克隆该图像，因为 MyHolder 可能会释放它，
+  // 而我们之后还需要再次访问它。
   final MyImageHolder holder = MyImageHolder(image.clone());
   final MyImageHolder holder2 = MyImageHolder(image.clone());
-  // Now we dispose it because we won't need it again.
+  // 现在释放它，因为我们不会再需要它了。
   image.dispose();
 
   final PictureRecorder recorder = PictureRecorder();
@@ -124,7 +129,7 @@ class MyImageHolder {
 }
 ```
 
-The returned object behaves identically to this image. Calling [dispose] on it will only dispose the underlying native resources if it is the last remaining handle.
+返回的对象与此图像行为完全相同。只有当它是最后一个剩余句柄时，对其调用 [dispose] 才会真正释放底层原生资源。
 
 ### debugGetOpenHandleStackTraces
 
@@ -132,9 +137,9 @@ The returned object behaves identically to this image. Calling [dispose] on it w
 List<StackTrace>? debugGetOpenHandleStackTraces()
 ```
 
-If asserts are enabled, returns the [StackTrace]s of each open handle from [clone], in creation order.
+如果启用了断言，按创建顺序返回来自 [clone] 的每个未关闭句柄的 [StackTrace]。
 
-If asserts are disabled, this method always returns null.
+如果未启用断言，此方法始终返回 `null`。
 
 ### dispose
 
@@ -142,11 +147,11 @@ If asserts are disabled, this method always returns null.
 void dispose()
 ```
 
-Release this handle's claim on the underlying Image. This handle is no longer usable after this method is called.
+释放此句柄对底层 Image 的占用。调用此方法后，该句柄将无法继续使用。
 
-Once all outstanding handles have been disposed, the underlying image will be disposed as well.
+一旦所有未释放的句柄都被释放，底层图像也会随之被释放。
 
-In debug mode, [debugGetOpenHandleStackTraces] will return a list of [StackTrace] objects from all open handles' creation points. This is useful when trying to determine what parts of the program are keeping an image resident in memory.
+在调试模式下，[debugGetOpenHandleStackTraces] 会返回来自所有未关闭句柄创建点的 [StackTrace] 对象列表。这在需要判断程序中哪些部分导致某张图像一直驻留在内存中时很有用。
 
 ### isCloneOf
 
@@ -154,9 +159,9 @@ In debug mode, [debugGetOpenHandleStackTraces] will return a list of [StackTrace
 bool isCloneOf(Image other)
 ```
 
-Returns true if `other` is a [clone] of this and thus shares the same underlying image memory, even if this or `other` is [dispose]d.
+如果 `other` 是此对象的 [clone]，因而共享同一块底层图像内存，则返回 `true`，即使此对象或 `other` 已被 [dispose] 也是如此。
 
-This method may return false for two images that were decoded from the same underlying asset, if they are not sharing the same memory. For example, if the same file is decoded using [instantiateImageCodec] twice, or the same bytes are decoded using [decodeImageFromPixels] twice, there will be two distinct [Image]s that render the same but do not share underlying memory, and so will not be treated as clones of each other.
+对于从同一底层资源解码出的两张图像，如果它们没有共享同一块内存，此方法可能返回 `false`。例如，如果同一个文件用 [instantiateImageCodec] 解码两次，或同样的字节数据用 [decodeImageFromPixels] 解码两次，就会得到两个渲染结果相同、但不共享底层内存的独立 [Image]，因此不会被视为彼此的克隆。
 
 ### toByteData
 
@@ -166,11 +171,10 @@ Future<ByteData?> toByteData({
 })
 ```
 
-Converts the [Image] object into a byte array.
+将该 [Image] 对象转换为一个字节数组。
 
-The [format] argument specifies the format in which the bytes will be returned.
+[format] 参数指定返回字节所采用的格式。
 
-Using [ImageByteFormat.rawRgba] on an image in the color space [ColorSpace.extendedSRGB] will result in the gamut being squished to fit into the sRGB gamut, resulting in the loss of wide-gamut colors.
+对处于 [ColorSpace.extendedSRGB] 色彩空间的图像使用 [ImageByteFormat.rawRgba]，会导致其色域被压缩以适配 sRGB 色域，从而丢失广色域颜色。
 
-Returns a future that completes with the binary image data or an error if encoding fails.
-
+返回一个 future，其在编码成功时以二进制图像数据完成，编码失败时以错误结束。

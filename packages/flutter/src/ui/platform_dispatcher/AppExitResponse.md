@@ -3,15 +3,16 @@ title: AppExitResponse
 slug: AppExitResponse-enum
 ---
 
-The possible responses to a request to exit the application.
+对应用退出请求可能做出的响应。
 
-The request is typically responded to by creating an [AppLifecycleListener] and supplying an [AppLifecycleListener.onExitRequested] callback, or by overriding [WidgetsBindingObserver.didRequestAppExit].
+通常通过创建一个 [AppLifecycleListener] 并提供 [AppLifecycleListener.onExitRequested] 回调，或重写 [WidgetsBindingObserver.didRequestAppExit] 来响应此请求。
 
 ## 枚举值
 
 ### exit
-Exiting the application can proceed.
+
+可以继续退出应用。
 
 ### cancel
-Cancel the exit: do not exit the application.
 
+取消退出：不要退出应用。

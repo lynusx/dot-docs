@@ -8,5 +8,4 @@ typedef SemanticsActionEventCallback =
     void Function(SemanticsActionEvent action)
 ```
 
-Signature for [PlatformDispatcher.onSemanticsActionEvent].
-
+[PlatformDispatcher.onSemanticsActionEvent] 的签名。

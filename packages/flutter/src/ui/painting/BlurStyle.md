@@ -3,19 +3,22 @@ title: BlurStyle
 slug: BlurStyle-enum
 ---
 
-Styles to use for blurs in [MaskFilter] objects.
+[MaskFilter] 对象中用于模糊效果的样式。
 
 ## 枚举值
 
 ### normal
-Fuzzy inside and outside. This is useful for painting shadows that are offset from the shape that ostensibly is casting the shadow.
+
+内外都模糊。适用于绘制那些相对于其阴影投射形状存在偏移的阴影。
 
 ### solid
-Solid inside, fuzzy outside. This corresponds to drawing the shape, and additionally drawing the blur. This can make objects appear brighter, maybe even as if they were fluorescent.
+
+内部实心，外部模糊。相当于先绘制形状，再额外绘制模糊效果。这可以让对象看起来更明亮，甚至有种发光的感觉。
 
 ### outer
-Nothing inside, fuzzy outside. This is useful for painting shadows for partially transparent shapes, when they are painted separately but without an offset, so that the shadow doesn't paint below the shape.
+
+内部无内容，外部模糊。适用于为部分透明的形状绘制阴影：这类阴影单独绘制且不带偏移，从而避免阴影绘制到形状下方。
 
 ### inner
-Fuzzy inside, nothing outside. This can make shapes appear to be lit from within.
 
+内部模糊，外部无内容。这可以让形状看起来像是从内部发光。

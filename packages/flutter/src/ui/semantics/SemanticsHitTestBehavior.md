@@ -3,41 +3,46 @@ title: SemanticsHitTestBehavior
 slug: SemanticsHitTestBehavior-enum
 ---
 
-Describes how a semantic node should behave during hit testing.
+描述某个语义节点在命中测试期间应有的行为。
 
-This enum allows the framework to communicate pointer event handling behavior to the platform's accessibility layer. Different platforms may implement this behavior differently based on their accessibility infrastructure.
+此枚举使框架能够向平台的无障碍层传达指针事件的处理行为，不同平台可能会根据各自的无障碍基础设施，以不同方式实现此行为。
 
-See also:
-- [SemanticsUpdateBuilder.updateNode], which accepts this enum.
+另请参阅：
+
+- [SemanticsUpdateBuilder.updateNode]，接受此枚举。
 
 ## 枚举值
 
 ### defer
-Defer to the platform's default hit test behavior inference.
 
-When set to defer, the platform will infer the appropriate behavior based on the semantic node's properties such as interactive behaviors, route scoping, etc.
+交由平台默认的命中测试行为推断机制处理。
 
-On the web, the default inferred behavior is `transparent` for non-interactive semantic nodes, allowing pointer events to pass through.
+设为 defer 时，平台会根据该语义节点的属性（如是否可交互、路由作用域等）推断出合适的行为。
 
-This is the default value and provides backward compatibility.
+在 Web 上，对于非交互式语义节点，默认推断出的行为是 `transparent`，允许指针事件穿透。
+
+这是默认值，用于提供向后兼容性。
 
 ### opaque
-The semantic element is opaque to hit testing, consuming any pointer events within its bounds and preventing them from reaching elements behind it in Z-order (siblings and ancestors).
 
-Children of this node can still receive pointer events normally. Only elements that are visually behind this node (lower in the stacking order) will be blocked from receiving events.
+该语义元素对命中测试不透明，会消费其边界内的任何指针事件，阻止这些事件在 Z 轴顺序上到达其后方的元素（同级和祖先元素）。
 
-This is typically used for modal surfaces like dialogs, bottom sheets, and drawers that should block interaction with content behind them while still allowing interaction with their own content.
+此节点的子元素仍可正常接收指针事件，只有在视觉上位于此节点之后（层叠顺序更低）的元素才会被阻止接收事件。
 
-Platform implementations:
-- On the web, this results in `pointer-events: all` CSS property.
+此设置通常用于对话框、底部弹出层、抽屉等模态界面，这类界面应阻止与其后方内容的交互，同时仍允许与自身内容交互。
+
+平台实现：
+
+- 在 Web 上，这会产生 `pointer-events: all` CSS 属性。
 
 ### transparent
-The semantic element is transparent to hit testing.
 
-Transparent nodes do not receive hit test events and allow events to pass through to elements behind them.
+该语义元素对命中测试透明。
 
-Note: This differs from the framework's `HitTestBehavior.translucent`, which receives events while also allowing pass-through. Web's binary `pointer-events` property (all or none) cannot support true translucent behavior.
+透明节点不会接收命中测试事件，并允许事件穿透到其后方的元素。
 
-Platform implementations:
-- On the web, this results in `pointer-events: none` CSS property.
+注意：这与框架的 `HitTestBehavior.translucent` 不同，后者在接收事件的同时也允许事件穿透。Web 的 `pointer-events` 属性是二值的（all 或 none），无法支持真正的半透明行为。
 
+平台实现：
+
+- 在 Web 上，这会产生 `pointer-events: none` CSS 属性。

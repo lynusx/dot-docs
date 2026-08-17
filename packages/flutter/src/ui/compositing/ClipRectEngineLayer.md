@@ -3,9 +3,8 @@ title: ClipRectEngineLayer
 slug: ClipRectEngineLayer-class
 ---
 
-An opaque handle to a clip rect engine layer.
+矩形裁剪引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushClipRect].
+此类的实例由 [SceneBuilder.pushClipRect] 创建。
 
 {@macro dart.ui.sceneBuilder.oldLayerCompatibility}
-

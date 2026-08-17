@@ -3,15 +3,15 @@ title: ImageFilter
 slug: ImageFilter-class
 ---
 
-A filter operation to apply to a raster image.
+对光栅图像应用的一种滤镜操作。
 
-See also:
+另请参阅：
 
-- [BackdropFilter], a widget that applies [ImageFilter] to its rendering.
-- [ClipRect], a widget that limits the area affected by the [ImageFilter] when used with [BackdropFilter].
-- [ImageFiltered], a widget that applies [ImageFilter] to its children.
-- [SceneBuilder.pushBackdropFilter], which is the low-level API for using this class as a backdrop filter.
-- [SceneBuilder.pushImageFilter], which is the low-level API for using this class as a child layer filter.
+- [BackdropFilter]，一个将 [ImageFilter] 应用于其渲染内容的组件。
+- [ClipRect]，与 [BackdropFilter] 搭配使用时，用于限制 [ImageFilter] 影响区域的组件。
+- [ImageFiltered]，一个将 [ImageFilter] 应用于其子组件的组件。
+- [SceneBuilder.pushBackdropFilter]，将此类用作背景滤镜的底层 API。
+- [SceneBuilder.pushImageFilter]，将此类用作子图层滤镜的底层 API。
 
 ## 构造函数
 
@@ -26,17 +26,17 @@ ImageFilter.blur({
 })
 ```
 
-Creates an image filter that applies a Gaussian blur.
+创建一个应用高斯模糊的图像滤镜。
 
-The `sigma_x` and `sigma_y` are the standard deviation of the Gaussian kernel in the X direction and the Y direction, respectively.
+`sigma_x` 和 `sigma_y` 分别是高斯核在 X 方向和 Y 方向上的标准差。
 
-The `tile_mode` defines the behavior of sampling pixels at the edges when performing a standard, unbounded blur.
+`tile_mode` 定义了在执行标准的、无边界模糊时，如何采样边缘像素的行为。
 
-The `bounds` argument is optional and enables "bounded blur" mode. When `bounds` is non-null, the image filter substitutes transparent black for any sample it reads from outside the defined bounding rectangle. The final weighted sum is then divided by the total weight of the non-transparent samples (the effective alpha), resulting in opaque output.
+`bounds` 参数是可选的，启用后会开启"有界模糊"模式。当 `bounds` 非空时，图像滤镜会用透明黑色替代任何从给定边界矩形之外读取的采样值，最终的加权和会除以非透明采样值的总权重（即有效 alpha 值），从而得到不透明的输出。
 
-The bounded mode prevents color bleeding from content adjacent to the bounds into the blurred area, and is typically used when the blur must be strictly contained within a clipped region, such as for iOS-style frosted glass effects.
+有界模式可以防止边界相邻内容的颜色渗入模糊区域，通常用于模糊效果必须严格限制在某个裁剪区域内的场景，例如 iOS 风格的毛玻璃效果。
 
-The `bounds` rectangle is specified in the canvas's current coordinate space and is affected by the current transform; consequently, the bounds may not be axis-aligned in the final canvas coordinates.
+`bounds` 矩形是在画布当前坐标空间中指定的，会受到当前变换的影响；因此，在最终的画布坐标中，该边界可能并非坐标轴对齐的。
 
 ### compose
 
@@ -44,9 +44,9 @@ The `bounds` rectangle is specified in the canvas's current coordinate space and
 ImageFilter.compose({required ImageFilter outer, required ImageFilter inner})
 ```
 
-Composes the `inner` filter with `outer`, to combine their effects.
+将 `inner` 滤镜与 `outer` 滤镜组合，合并两者的效果。
 
-Creates a single [ImageFilter] that when applied, has the same effect as subsequently applying `inner` and `outer`, i.e., result = outer(inner(source)).
+创建一个单一的 [ImageFilter]，应用它时的效果与先后应用 `inner` 和 `outer` 相同，即 result = outer(inner(source))。
 
 ### dilate
 
@@ -54,7 +54,7 @@ Creates a single [ImageFilter] that when applied, has the same effect as subsequ
 ImageFilter.dilate({double radiusX = 0.0, double radiusY = 0.0})
 ```
 
-Creates an image filter that dilates each input pixel's channel values to the max value within the given radii along the x and y axes.
+创建一个图像滤镜，将每个输入像素的通道值膨胀为沿 x、y 轴给定半径范围内的最大值。
 
 ### erode
 
@@ -62,7 +62,7 @@ Creates an image filter that dilates each input pixel's channel values to the ma
 ImageFilter.erode({double radiusX = 0.0, double radiusY = 0.0})
 ```
 
-Create a filter that erodes each input pixel's channel values to the minimum channel value within the given radii along the x and y axes.
+创建一个滤镜，将每个输入像素的通道值腐蚀为沿 x、y 轴给定半径范围内的最小通道值。
 
 ### matrix
 
@@ -73,9 +73,9 @@ ImageFilter.matrix(
 })
 ```
 
-Creates an image filter that applies a matrix transformation.
+创建一个应用矩阵变换的图像滤镜。
 
-For example, applying a positive scale matrix (see [Matrix4.diagonal3]) when used with [BackdropFilter] would magnify the background image.
+例如，与 [BackdropFilter] 搭配使用时应用一个正的缩放矩阵（参阅 [Matrix4.diagonal3]），会放大背景图像。
 
 ### shader
 
@@ -83,13 +83,13 @@ For example, applying a positive scale matrix (see [Matrix4.diagonal3]) when use
 ImageFilter.shader(FragmentShader shader)
 ```
 
-Creates an image filter from a [FragmentShader].
+从一个 [FragmentShader] 创建一个图像滤镜。
 
-> [!WARNING] > This API is only supported when using the Impeller rendering engine. > On other backends, an [UnsupportedError] will be thrown.
+> [!WARNING] > 此 API 仅在使用 Impeller 渲染引擎时受支持。> 在其他后端上会抛出 [UnsupportedError]。
 
-> To check at runtime whether this API is supported, use [isShaderFilterSupported].
+> 要在运行时检查此 API 是否受支持，请使用 [isShaderFilterSupported]。
 
-Example usage:
+用法示例：
 
 ```dart
 if (ui.ImageFilter.isShaderFilterSupported) {
@@ -97,11 +97,11 @@ if (ui.ImageFilter.isShaderFilterSupported) {
 }
 ```
 
-The fragment shader provided here has additional requirements to be used by the engine for filtering. The first uniform value must be a vec2, this will be set by the engine to the size of the bound texture. There must also be at least one sampler2D uniform, the first of which will be set by the engine to contain the filter input.
+要被引擎用于滤镜处理，这里提供的 fragment shader 有额外的要求：第一个 uniform 值必须是 vec2 类型，引擎会将其设为所绑定纹理的大小；还必须至少有一个 sampler2D uniform，其中第一个会被引擎设为包含该滤镜的输入内容。
 
-When Impeller uses the OpenGL(ES) backend, the y-axis direction is reversed. Custom fragment shaders must invert the y-axis on GLES or they will render upside-down.
+当 Impeller 使用 OpenGL(ES) 后端时，y 轴方向是反转的。自定义 fragment shader 必须在 GLES 上反转 y 轴，否则渲染结果会是上下颠倒的。
 
-For example, the following is a valid fragment shader that can be used with this API. Note that the uniform names are not required to have any particular value.
+例如，以下是一个可用于此 API 的合法 fragment shader。注意，uniform 的名称不要求取任何特定值。
 
 ```glsl
 #include <flutter/runtime_effect.glsl>
@@ -128,14 +128,15 @@ void main() {
 ## 静态属性
 
 ### isShaderFilterSupported
-no setter
-Whether [ImageFilter.shader] is supported on the current backend.
 
-> [!WARNING] > This property will only return true when the Impeller rendering engine is enabled. > Attempting to create an [ImageFilter.shader] when this property is `false` will throw an [UnsupportedError].
+无设置器（no setter）
+当前后端是否支持 [ImageFilter.shader]。
+
+> [!WARNING] > 只有启用 Impeller 渲染引擎时，此属性才会返回 `true`。> 当此属性为 `false` 时尝试创建 [ImageFilter.shader] 会抛出 [UnsupportedError]。
 
 ## 实例属性
 
 ### debugShortDescription
-no setter
-The description text to show when the filter is part of a composite [ImageFilter] created using [ImageFilter.compose].
 
+无设置器（no setter）
+当此滤镜是使用 [ImageFilter.compose] 创建的复合 [ImageFilter] 的一部分时，用于展示的描述文本。

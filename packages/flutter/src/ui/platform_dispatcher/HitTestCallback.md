@@ -7,5 +7,4 @@ slug: HitTestCallback-typedef
 typedef HitTestCallback = HitTestResponse Function(HitTestRequest request)
 ```
 
-Signature for [PlatformDispatcher.onHitTest].
-
+[PlatformDispatcher.onHitTest] 的签名。

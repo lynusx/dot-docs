@@ -10,7 +10,6 @@ void decodeImageFromList(
 )
 ```
 
-Loads a single image frame from a byte array into an [Image] object.
+从字节数组中加载单帧图像，得到一个 [Image] 对象。
 
-This is a convenience wrapper around [instantiateImageCodec]. Prefer using [instantiateImageCodec] which also supports multi frame images and offers better error handling. This function swallows asynchronous errors.
-
+这是围绕 [instantiateImageCodec] 的一个便捷封装。建议优先使用 [instantiateImageCodec]，它同时支持多帧图像，并提供更好的错误处理；此函数会吞掉异步错误。

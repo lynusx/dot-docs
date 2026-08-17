@@ -3,64 +3,67 @@ title: Clip
 slug: Clip-enum
 ---
 
-Different ways to clip content.
+裁剪内容的几种不同方式。
 
-See also:
+另请参阅：
 
-- [Paint.isAntiAlias], the anti-aliasing switch for general draw operations.
+- [Paint.isAntiAlias]，通用绘制操作的抗锯齿开关。
 
 ## 枚举值
 
 ### none
-No clip at all.
 
-This is the default option for most widgets: if the content does not overflow the widget boundary, don't pay any performance cost for clipping.
+完全不裁剪。
 
-If the content does overflow, consider the following [Clip] options:
+这是大多数组件的默认选项：如果内容没有超出组件边界，就不必为裁剪付出任何性能开销。
 
-- [hardEdge], which is the fastest clipping, but with lower fidelity.
-- [antiAlias], which is a little slower than [hardEdge], but with smoothed edges.
-- [antiAliasWithSaveLayer], which is much slower than [antiAlias], and should rarely be used.
+如果内容确实溢出，可以考虑以下 [Clip] 选项：
+
+- [hardEdge]，裁剪速度最快，但精度较低。
+- [antiAlias]，比 [hardEdge] 稍慢，但边缘经过平滑处理。
+- [antiAliasWithSaveLayer]，比 [antiAlias] 慢得多，应尽量少用。
 
 ### hardEdge
-Clip, but do not apply anti-aliasing.
 
-This mode enables clipping, but curves and non-axis-aligned straight lines will be jagged as no effort is made to anti-alias.
+进行裁剪，但不做抗锯齿处理。
 
-Faster than other clipping modes, but slower than [none].
+此模式启用裁剪，但由于不做任何抗锯齿处理，曲线和非坐标轴对齐的直线边缘会呈现锯齿状。
 
-This is a reasonable choice when clipping is needed, if the container is an axis- aligned rectangle or an axis-aligned rounded rectangle with very small corner radii.
+比其他裁剪模式更快，但比 [none] 慢。
 
-See also:
+如果容器是坐标轴对齐的矩形，或圆角半径极小的坐标轴对齐圆角矩形，且需要裁剪，这是一个合理的选择。
 
-- [antiAlias], recommended when clipping is needed and the shape is not an axis-aligned rectangle.
+另请参阅：
+
+- [antiAlias]，当需要裁剪且形状不是坐标轴对齐矩形时推荐使用。
 
 ### antiAlias
-Clip with anti-aliasing.
 
-This mode has anti-aliased clipping edges, which reduces jagged edges when the clip shape itself has edges that are diagonal, curved, or otherwise not axis-aligned.
+带抗锯齿的裁剪。
 
-This is much faster than [antiAliasWithSaveLayer], but slower than [hardEdge].
+此模式的裁剪边缘经过抗锯齿处理，当裁剪形状本身带有斜边、曲线或其他非坐标轴对齐的边缘时，能减少锯齿感。
 
-Unlike [hardEdge] and [antiAliasWithSaveLayer], this clipping can have bleeding edge artifacts ([Skia Fiddle example](https://fiddle.skia.org/c/21cb4c2b2515996b537f36e7819288ae)).
+比 [antiAliasWithSaveLayer] 快得多，但比 [hardEdge] 慢。
 
-See also:
+与 [hardEdge] 和 [antiAliasWithSaveLayer] 不同，这种裁剪可能出现边缘渗色的瑕疵（参见这个 [Skia Fiddle 示例](https://fiddle.skia.org/c/21cb4c2b2515996b537f36e7819288ae)）。
 
-- [hardEdge], which is faster, but with lower fidelity.
-- [antiAliasWithSaveLayer], which is much slower, but avoids bleeding edge artifacts.
-- [Paint.isAntiAlias], which is the anti-aliasing switch for general draw operations.
+另请参阅：
+
+- [hardEdge]，速度更快，但精度较低。
+- [antiAliasWithSaveLayer]，速度慢得多，但可避免边缘渗色瑕疵。
+- [Paint.isAntiAlias]，通用绘制操作的抗锯齿开关。
 
 ### antiAliasWithSaveLayer
-Clip with anti-aliasing and `saveLayer` immediately following the clip.
 
-This mode not only clips with anti-aliasing, but also allocates an offscreen buffer. All subsequent paints are carried out on that buffer before finally being clipped and composited back.
+带抗锯齿的裁剪，并在裁剪后立即执行 `saveLayer`。
 
-This is very slow. It has no bleeding edge artifacts, unlike [antiAlias], but it changes the semantics as it introduces an offscreen buffer. For example, see this [Skia Fiddle without `saveLayer`](https://fiddle.skia.org/c/83ed46ceadaf90f36a4df3b98cbe1c35) and this [Skia Fiddle with `saveLayer`](https://fiddle.skia.org/c/704acfa049a7e99fbe685232c45d1582).
+此模式不仅会做抗锯齿裁剪，还会分配一个离屏缓冲区。后续所有绘制操作都会先在该缓冲区上进行，最后再裁剪并合成回来。
 
-Use this mode only if necessary. For example, if you have an image overlaid on a very different background color. In these cases, consider if you can avoid overlaying multiple colors in one location (e.g. by having the background color only present where the image is absent). If possible, prefer [antiAlias] as it is much faster.
+此模式非常慢。与 [antiAlias] 不同，它不会出现边缘渗色瑕疵，但由于引入了离屏缓冲区，语义会发生变化。例如可参见这个[不使用 `saveLayer` 的 Skia Fiddle](https://fiddle.skia.org/c/83ed46ceadaf90f36a4df3b98cbe1c35) 以及这个[使用 `saveLayer` 的 Skia Fiddle](https://fiddle.skia.org/c/704acfa049a7e99fbe685232c45d1582)。
 
-See also:
+仅在必要时使用此模式，例如当图像叠加在与之差异很大的背景色之上时。此时可以考虑是否能避免在同一位置叠加多种颜色（例如让背景色只出现在图像缺失的位置）。如果可行，应优先使用 [antiAlias]，因为它快得多。
 
-- [antiAlias], which is much faster, and has similar clipping results.
-- [Canvas.saveLayer].
+另请参阅：
 
+- [antiAlias]，速度快得多，裁剪效果相近。
+- [Canvas.saveLayer]。

@@ -7,5 +7,4 @@ slug: ViewFocusChangeCallback-typedef
 typedef ViewFocusChangeCallback = void Function(ViewFocusEvent viewFocusEvent)
 ```
 
-Signature for [PlatformDispatcher.onViewFocusChange].
-
+[PlatformDispatcher.onViewFocusChange] 的签名。

@@ -3,10 +3,11 @@ title: Tangent
 slug: Tangent-class
 ---
 
-The geometric description of a tangent: the angle at a point.
+切线的几何描述：某一点处的角度。
 
-See also:
-- [PathMetric.getTangentForOffset], which returns the tangent of an offset along a path.
+另请参阅：
+
+- [PathMetric.getTangentForOffset]，返回沿路径某个偏移处的切线。
 
 ## 构造函数
 
@@ -16,9 +17,9 @@ See also:
 const Tangent(Offset position, Offset vector)
 ```
 
-Creates a [Tangent] with the given values.
+使用给定的值创建一个 [Tangent]。
 
-The arguments must not be null.
+参数不能为空。
 
 ### fromAngle
 
@@ -26,27 +27,29 @@ The arguments must not be null.
 Tangent.fromAngle(Offset position, double angle)
 ```
 
-Creates a [Tangent] based on the angle rather than the vector.
+基于角度而非向量创建一个 [Tangent]。
 
-The [vector] is computed to be the unit vector at the given angle, interpreted as clockwise radians from the x axis.
+[vector] 会被计算为给定角度下的单位向量，该角度按从 x 轴顺时针方向的弧度解读。
 
 ## 实例属性
 
 ### angle
-no setter
-The direction of the curve at [position].
 
-When used with [PathMetric.getTangentForOffset], this is the angle of the curve that is the given offset along the path (i.e. the direction of the curve at [position]).
+无设置器（no setter）
+曲线在 [position] 处的方向。
 
-This value is in radians, with 0.0 meaning pointing along the x axis in the positive x-axis direction, positive numbers pointing downward toward the negative y-axis, i.e. in a clockwise direction, and negative numbers pointing upward toward the positive y-axis, i.e. in a counter-clockwise direction.
+与 [PathMetric.getTangentForOffset] 搭配使用时，这是曲线上沿路径给定偏移处的角度（即曲线在 [position] 处的方向）。
+
+此值以弧度表示，0.0 表示沿 x 轴正方向，正数表示朝 y 轴负方向偏转（即顺时针方向），负数表示朝 y 轴正方向偏转（即逆时针方向）。
 
 ### position
-Position of the tangent.
 
-When used with [PathMetric.getTangentForOffset], this represents the precise position that the given offset along the path corresponds to.
+该切线的位置。
+
+与 [PathMetric.getTangentForOffset] 搭配使用时，这表示沿路径给定偏移所对应的精确位置。
 
 ### vector
-The vector of the curve at [position].
 
-When used with [PathMetric.getTangentForOffset], this is the vector of the curve that is at the given offset along the path (i.e. the direction of the curve at [position]).
+曲线在 [position] 处的向量。
 
+与 [PathMetric.getTangentForOffset] 搭配使用时，这是曲线上沿路径给定偏移处的向量（即曲线在 [position] 处的方向）。

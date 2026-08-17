@@ -7,9 +7,8 @@ slug: TimingsCallback-typedef
 typedef TimingsCallback = void Function(List<FrameTiming> timings)
 ```
 
-Signature for [PlatformDispatcher.onReportTimings].
+[PlatformDispatcher.onReportTimings] 的签名。
 
 {@template dart.ui.TimingsCallback.list}
-The callback takes a list of [FrameTiming] because it may not be immediately triggered after each frame. Instead, Flutter tries to batch frames together and send all their timings at once to decrease the overhead (as this is available in the release mode). The list is sorted in ascending order of time (earliest frame first). The timing of any frame will be sent within about 1 second (100ms if in the profile/debug mode) even if there are no later frames to batch. The timing of the first frame will be sent immediately without batching.
+此回调接收一个 [FrameTiming] 列表，因为它不一定会在每一帧之后立即触发。相反，Flutter 会尝试将多帧批量处理，一次性发送它们的所有计时信息，以降低开销（此功能在 release 模式下可用）。该列表按时间升序排列（最早的帧在前）。即使没有更晚的帧可供批处理，任意一帧的计时信息也会在大约 1 秒内（profile/debug 模式下为 100ms）发送出去。第一帧的计时信息会立即发送，不做批处理。
 {@endtemplate}
-

@@ -3,12 +3,12 @@ title: HitTestRequest
 slug: HitTestRequest-class
 ---
 
-A request to evaluate the content of a view at a specific position.
+一个在特定位置评估某个 view 内容的请求。
 
-See also:
+另请参阅：
 
-- [PlatformDispatcher.onHitTest], the callback that the platform invokes to hit test a view at a specific position.
-- [HitTestResponse], the result of a hit test request.
+- [PlatformDispatcher.onHitTest]，平台为在特定位置对某个 view 进行命中测试而调用的回调。
+- [HitTestResponse]，一次命中测试请求的结果。
 
 ## 构造函数
 
@@ -18,13 +18,14 @@ See also:
 const HitTestRequest({required FlutterView view, required Offset offset})
 ```
 
-Creates a hit test request.
+创建一个命中测试请求。
 
 ## 实例属性
 
 ### offset
-The position in the [view] that should be hit tested.
+
+应在 [view] 中进行命中测试的位置。
 
 ### view
-The view that should be hit tested.
 
+应进行命中测试的 view。

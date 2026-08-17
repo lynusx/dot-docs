@@ -3,7 +3,7 @@ title: UniformArray
 slug: UniformArray-class
 ---
 
-An array of bindings to uniforms of the same type T. Access elements via [] and set them individually. Example:
+一组指向同一类型 T 的 uniform 绑定的数组。通过 `[]` 访问各个元素，并可分别对其赋值。示例：
 
 ```dart
 void updateShader(ui.FragmentShader shader) {
@@ -12,13 +12,14 @@ void updateShader(ui.FragmentShader shader) {
 }
 ```
 
-See also: [FragmentShader.getUniformFloatArray] - How [UniformArray<Float>] instances are acquired.
+另请参阅：[FragmentShader.getUniformFloatArray]——[UniformArray\<Float\>] 实例的获取方式。
 
 ## 实例属性
 
 ### length
-no setter
-The number of Uniforms in the UniformArray.
+
+无设置器（no setter）
+UniformArray 中 Uniform 的数量。
 
 ## 操作符
 
@@ -28,5 +29,4 @@ The number of Uniforms in the UniformArray.
 T operator [](int index)
 ```
 
-Access an element of the UniformArray.
-
+访问 UniformArray 中的一个元素。

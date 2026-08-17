@@ -3,317 +3,345 @@ title: SingletonFlutterWindow
 slug: SingletonFlutterWindow-class
 ---
 
-Deprecated. Will be removed in a future version of Flutter.
+已弃用，将在未来版本的 Flutter 中移除。
 
-This class is deprecated to prepare for Flutter's upcoming support for multiple views and eventually multiple windows.
+弃用此类，是为了给 Flutter 即将支持的多视图、乃至最终多窗口功能做准备。
 
-This class has been split into two classes: [FlutterView] and [PlatformDispatcher]. A [FlutterView] gives an application access to view-specific functionality while the [PlatformDispatcher] contains platform-specific functionality that applies to all views.
+此类已被拆分为两个类：[FlutterView] 和 [PlatformDispatcher]。[FlutterView] 使应用能够访问特定 view 的功能，而 [PlatformDispatcher] 包含适用于所有 view 的特定平台功能。
 
-This class backs the global [window] singleton, which is also deprecated. See the docs on [window] for migration options.
+此类支撑着全局 [window] 单例，该单例同样已被弃用。关于迁移方案，参阅 [window] 的文档。
 
-See also:
+另请参阅：
 
-- [FlutterView], which gives an application access to view-specific functionality.
-- [PlatformDispatcher], which gives an application access to platform-specific functionality.
+- [FlutterView]，使应用能够访问特定 view 的功能。
+- [PlatformDispatcher]，使应用能够访问特定平台的功能。
 
 ## 实例属性
 
 ### accessibilityFeatures
-no setter
-Additional accessibility features that may be enabled by the platform.
+
+无设置器（no setter）
+平台可能启用的其他无障碍功能。
 
 ### alwaysUse24HourFormat
-no setter
-The setting indicating whether time should always be shown in the 24-hour format.
+
+无设置器（no setter）
+指示时间是否应始终以 24 小时制显示的设置。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-This option is used by [showTimePicker].
+此选项由 [showTimePicker] 使用。
 
 ### brieflyShowPassword
-no setter
-Whether briefly displaying the characters as you type in obscured text fields is enabled in system settings.
 
-See also:
+无设置器（no setter）
+系统设置中是否启用了在遮蔽文本框中输入时短暂显示字符的功能。
 
-- [EditableText.obscureText], which when set to true hides the text in the text field.
+另请参阅：
+
+- [EditableText.obscureText]，设为 `true` 时会隐藏文本框中的文字。
 
 ### defaultRouteName
-no setter
-The route or path that the embedder requested when the application was launched.
+
+无设置器（no setter）
+应用启动时嵌入层请求的路由或路径。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-This will be the string "`/`" if no particular route was requested.
+如果没有请求特定路由，此值将为字符串 "`/`"。
 
 ## Android
 
-On Android, the initial route can be set on the [initialRoute](/javadoc/io/flutter/embedding/android/FlutterActivity.NewEngineIntentBuilder.html#initialRoute-java.lang.String-) method of the [FlutterActivity](/javadoc/io/flutter/embedding/android/FlutterActivity.html)'s intent builder.
+在 Android 上，可以通过 [FlutterActivity](/javadoc/io/flutter/embedding/android/FlutterActivity.html) intent builder 的 [initialRoute](/javadoc/io/flutter/embedding/android/FlutterActivity.NewEngineIntentBuilder.html#initialRoute-java.lang.String-) 方法设置初始路由。
 
-On a standalone engine, see https://docs.flutter.dev/development/add-to-app/android/add-flutter-screen#initial-route-with-a-cached-engine.
+对于独立引擎，参阅 https://docs.flutter.dev/development/add-to-app/android/add-flutter-screen#initial-route-with-a-cached-engine。
 
 ## iOS
 
-On iOS, the initial route can be set with the [`FlutterViewController.setInitialRoute`](/ios-embedder/interface_flutter_view_controller.html#a7f269c2da73312f856d42611cc12a33f) initializer.
+在 iOS 上，可以使用 [`FlutterViewController.setInitialRoute`](/ios-embedder/interface_flutter_view_controller.html#a7f269c2da73312f856d42611cc12a33f) 初始化方法设置初始路由。
 
-On a standalone engine, see https://docs.flutter.dev/development/add-to-app/ios/add-flutter-screen#route.
+对于独立引擎，参阅 https://docs.flutter.dev/development/add-to-app/ios/add-flutter-screen#route。
 
-See also:
+另请参阅：
 
-- [Navigator], a widget that handles routing.
-- [SystemChannels.navigation], which handles subsequent navigation requests from the embedder.
+- [Navigator]，一个处理路由的组件。
+- [SystemChannels.navigation]，处理来自嵌入层的后续导航请求。
 
 ### frameData
-no setter
-The [FrameData] object for the current frame.
+
+无设置器（no setter）
+当前帧对应的 [FrameData] 对象。
 
 ### initialLifecycleState
-no setter
-The lifecycle state immediately after dart isolate initialization.
+
+无设置器（no setter）
+Dart isolate 初始化后立即处于的生命周期状态。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-This property will not be updated as the lifecycle changes.
+此属性不会随生命周期变化而更新。
 
-It is used to initialize [SchedulerBinding.lifecycleState] at startup with any buffered lifecycle state events.
+它用于在启动时，根据任何已缓冲的生命周期状态事件来初始化 [SchedulerBinding.lifecycleState]。
 
 ### locale
-no setter
-The system-reported default locale of the device.
+
+无设置器（no setter）
+系统报告的设备默认 locale。
 
 {@template dart.ui.window.accessorForwardWarning}
-Accessing this value returns the value contained in the [PlatformDispatcher] singleton, so instead of getting it from here, you should consider getting it from `WidgetsBinding.instance.platformDispatcher` instead (or, when `WidgetsBinding` isn't available, from [PlatformDispatcher.instance]). The reason this value forwards to the [PlatformDispatcher] is to provide convenience for applications that only use a single main window.
+访问此值返回的是 [PlatformDispatcher] 单例中包含的值，因此不应从这里获取它，而应考虑改从 `WidgetsBinding.instance.platformDispatcher` 获取（如果 `WidgetsBinding` 不可用，则从 [PlatformDispatcher.instance] 获取）。此值之所以转发到 [PlatformDispatcher]，是为了给只使用单个主窗口的应用提供便利。
 {@endtemplate}
 
-This establishes the language and formatting conventions that window should, if possible, use to render their user interface.
+它确立了 window 在渲染用户界面时应尽可能遵循的语言和格式约定。
 
-This is the first locale selected by the user and is the user's primary locale (the locale the device UI is displayed in)
+这是用户选择的第一个 locale，也是用户的主 locale（即设备 UI 显示所使用的 locale）。
 
-This is equivalent to `locales.first` and will provide an empty non-null locale if the [locales] list has not been set or is empty.
+这等价于 `locales.first`；如果 [locales] 列表未被设置或为空，会提供一个非空的空 locale。
 
 ### locales
-no setter
-The full system-reported supported locales of the device.
+
+无设置器（no setter）
+系统报告的设备完整支持 locale 列表。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-This establishes the language and formatting conventions that window should, if possible, use to render their user interface.
+它确立了 window 在渲染用户界面时应尽可能遵循的语言和格式约定。
 
-The list is ordered in order of priority, with lower-indexed locales being preferred over higher-indexed ones. The first element is the primary [locale].
+该列表按优先级排序，索引较小的 locale 优先于索引较大的。第一个元素是主 [locale]。
 
-The [onLocaleChanged] callback is called whenever this value changes.
+每当此值发生变化时，都会调用 [onLocaleChanged] 回调。
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver], for a mechanism at the widgets layer to observe when this value changes.
+- [WidgetsBindingObserver]，组件层用于观察此值变化的一种机制。
 
 ### nativeSpellCheckServiceDefined
-no setter
-Whether the spell check service is supported on the current platform.
+
+无设置器（no setter）
+当前平台是否支持拼写检查服务。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-This option is used by [EditableTextState] to define its [SpellCheckConfiguration] when spell check is enabled, but no spell check service is specified.
+当启用拼写检查、但未指定拼写检查服务时，[EditableTextState] 会用此选项来定义其 [SpellCheckConfiguration]。
 
 ### onAccessibilityFeaturesChanged
-no setter
-A callback that is invoked when the value of [accessibilityFeatures] changes.
+
+无设置器（no setter）
+[accessibilityFeatures] 的值发生变化时调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
 ### onBeginFrame
-no setter
-A callback that is invoked to notify the window that it is an appropriate time to provide a scene using the [SceneBuilder] API and the [render] method.
+
+无设置器（no setter）
+用于通知 window：现在是使用 [SceneBuilder] API 和 [render] 方法提供场景的合适时机的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-When possible, this is driven by the hardware VSync signal. This is only called if [scheduleFrame] has been called since the last time this callback was invoked.
+在可能的情况下，此回调由硬件 VSync 信号驱动。只有在自上次调用此回调以来，[scheduleFrame] 已被调用过的情况下，才会调用此回调。
 
-The [onDrawFrame] callback is invoked immediately after [onBeginFrame], after draining any microtasks (e.g. completions of any [Future]s) queued by the [onBeginFrame] handler.
+[onDrawFrame] 回调会在 [onBeginFrame] 之后、在排空 [onBeginFrame] 处理程序排队的任何微任务（例如任何 [Future] 的完成）之后立即被调用。
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
-See also:
+另请参阅：
 
-- [SchedulerBinding], the Flutter framework class which manages the scheduling of frames.
-- [RendererBinding], the Flutter framework class which manages layout and painting.
+- [SchedulerBinding]，管理帧调度的 Flutter 框架类。
+- [RendererBinding]，管理布局和绘制的 Flutter 框架类。
 
 ### onDrawFrame
-no setter
-A callback that is invoked for each frame after [onBeginFrame] has completed and after the microtask queue has been drained.
+
+无设置器（no setter）
+在 [onBeginFrame] 完成、且微任务队列排空之后，为每一帧调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-This can be used to implement a second phase of frame rendering that happens after any deferred work queued by the [onBeginFrame] phase.
+可用它来实现帧渲染的第二阶段，在 [onBeginFrame] 阶段排队的任何延迟工作之后执行。
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
-See also:
+另请参阅：
 
-- [SchedulerBinding], the Flutter framework class which manages the scheduling of frames.
-- [RendererBinding], the Flutter framework class which manages layout and painting.
+- [SchedulerBinding]，管理帧调度的 Flutter 框架类。
+- [RendererBinding]，管理布局和绘制的 Flutter 框架类。
 
 ### onFrameDataChanged
-no setter
-A callback that is invoked when the window updates the [FrameData].
+
+无设置器（no setter）
+window 更新 [FrameData] 时调用的回调。
 
 ### onKeyData
-no setter
-A callback that is invoked when key data is available.
 
-The framework invokes this callback in the same zone in which the callback was set.
+无设置器（no setter）
+按键数据可用时调用的回调。
+
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
 ### onLocaleChanged
-no setter
-A callback that is invoked whenever [locale] changes value.
+
+无设置器（no setter）
+每当 [locale] 值发生变化时调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver], for a mechanism at the widgets layer to observe when this callback is invoked.
+- [WidgetsBindingObserver]，组件层用于观察此回调何时被调用的一种机制。
 
 ### onMetricsChanged
-no setter
-A callback that is invoked whenever the [devicePixelRatio], [physicalSize], [padding], [viewInsets], [PlatformDispatcher.views], or [systemGestureInsets] values change.
+
+无设置器（no setter）
+每当 [devicePixelRatio]、[physicalSize]、[padding]、[viewInsets]、[PlatformDispatcher.views] 或 [systemGestureInsets] 的值发生变化时调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-When using the Flutter framework, the [MediaQuery] widget exposes much of these metrics. Using [MediaQuery.of] to obtain them allows the framework to automatically rebuild widgets that depend on them, without having to manage the [onMetricsChanged] callback.
+使用 Flutter 框架时，[MediaQuery] 组件暴露了这些度量信息的大部分内容。通过 [MediaQuery.of] 获取它们，可以让框架自动重建依赖它们的组件，而不必自行管理 [onMetricsChanged] 回调。
 
-See [PlatformDispatcher.onMetricsChanged] for more information.
+更多信息参阅 [PlatformDispatcher.onMetricsChanged]。
 
 ### onPlatformBrightnessChanged
-no setter
-A callback that is invoked whenever [platformBrightness] changes value.
+
+无设置器（no setter）
+每当 [platformBrightness] 值发生变化时调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver], for a mechanism at the widgets layer to observe when this callback is invoked.
+- [WidgetsBindingObserver]，组件层用于观察此回调何时被调用的一种机制。
 
 ### onPlatformMessage
-no setter
-Deprecated. Migrate to [ChannelBuffers.setListener] instead.
 
-Called whenever this window receives a message from a platform-specific plugin.
+无设置器（no setter）
+已弃用。请改用 [ChannelBuffers.setListener]。
+
+每当此 window 收到来自特定平台插件的消息时调用。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The `name` parameter determines which plugin sent the message. The `data` parameter is the payload and is typically UTF-8 encoded JSON but can be arbitrary data.
+`name` 参数决定了消息的发送方是哪个插件。`data` 参数是消息负载，通常是 UTF-8 编码的 JSON，但也可以是任意数据。
 
-Message handlers must call the function given in the `callback` parameter. If the handler does not need to respond, the handler should pass null to the callback.
+消息处理程序必须调用 `callback` 参数给出的函数。如果处理程序不需要响应，应向该回调传入 `null`。
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
 ### onPointerDataPacket
-no setter
-A callback that is invoked when pointer data is available.
+
+无设置器（no setter）
+指针数据可用时调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
-See also:
+另请参阅：
 
-- [GestureBinding], the Flutter framework class which manages pointer events.
+- [GestureBinding]，管理指针事件的 Flutter 框架类。
 
 ### onReportTimings
-no setter
-A callback that is invoked to report the [FrameTiming] of recently rasterized frames.
+
+无设置器（no setter）
+用于报告最近栅格化帧的 [FrameTiming] 而调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-It's preferred to use [SchedulerBinding.addTimingsCallback] than to use [PlatformDispatcher.onReportTimings] directly because [SchedulerBinding.addTimingsCallback] allows multiple callbacks.
+相比直接使用 [PlatformDispatcher.onReportTimings]，更推荐使用 [SchedulerBinding.addTimingsCallback]，因为 [SchedulerBinding.addTimingsCallback] 支持注册多个回调。
 
-This can be used to see if the window has missed frames (through [FrameTiming.buildDuration] and [FrameTiming.rasterDuration]), or high latencies (through [FrameTiming.totalSpan]).
+可以用它来查看 window 是否丢帧（通过 [FrameTiming.buildDuration] 和 [FrameTiming.rasterDuration]），或是否存在高延迟（通过 [FrameTiming.totalSpan]）。
 
-Unlike [Timeline], the timing information here is available in the release mode (additional to the profile and the debug mode). Hence this can be used to monitor the application's performance in the wild.
+与 [Timeline] 不同，这里的计时信息在 release 模式下也可用（此外 profile 和 debug 模式下同样可用）。因此可以用它来监控应用在实际环境中的性能表现。
 
 {@macro dart.ui.TimingsCallback.list}
 
-If this is null, no additional work will be done. If this is not null, Flutter spends less than 0.1ms every 1 second to report the timings (measured on iPhone6S). The 0.1ms is about 0.6% of 16ms (frame budget for 60fps), or 0.01% CPU usage per second.
+如果此值为空，不会做任何额外工作。如果此值非空，Flutter 每秒钟花费在报告计时上的时间不到 0.1ms（在 iPhone 6S 上测得）。这 0.1ms 大约是 16ms（60fps 的帧预算）的 0.6%，即每秒约 0.01% 的 CPU 占用。
 
 ### onSemanticsEnabledChanged
-no setter
-A callback that is invoked when the value of [semanticsEnabled] changes.
+
+无设置器（no setter）
+[semanticsEnabled] 的值发生变化时调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
 ### onSystemFontFamilyChanged
-no setter
-A callback that is invoked whenever [systemFontFamily] changes value.
+
+无设置器（no setter）
+每当 [systemFontFamily] 值发生变化时调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver], for a mechanism at the widgets layer to observe when this callback is invoked.
+- [WidgetsBindingObserver]，组件层用于观察此回调何时被调用的一种机制。
 
 ### onTextScaleFactorChanged
-no setter
-A callback that is invoked whenever [textScaleFactor] changes value.
+
+无设置器（no setter）
+每当 [textScaleFactor] 值发生变化时调用的回调。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The framework invokes this callback in the same zone in which the callback was set.
+框架会在设置此回调时所处的同一个 zone 中调用它。
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver], for a mechanism at the widgets layer to observe when this callback is invoked.
+- [WidgetsBindingObserver]，组件层用于观察此回调何时被调用的一种机制。
 
 ### platformBrightness
-no setter
-The setting indicating the current brightness mode of the host platform.
+
+无设置器（no setter）
+指示宿主平台当前亮度模式的设置。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-If the platform has no preference, [platformBrightness] defaults to [Brightness.light].
+如果平台没有偏好设置，[platformBrightness] 默认为 [Brightness.light]。
 
 ### semanticsEnabled
-no setter
-Whether the user has requested that [updateSemantics] be called when the semantic contents of window changes.
+
+无设置器（no setter）
+用户是否已请求：当 window 的语义内容发生变化时调用 [updateSemantics]。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-The [onSemanticsEnabledChanged] callback is called whenever this value changes.
+每当此值发生变化时，都会调用 [onSemanticsEnabledChanged] 回调。
 
 ### supportsShowingSystemContextMenu
-no setter
-Whether showing system context menu is supported on the current platform.
 
-This option is used by [AdaptiveTextSelectionToolbar] to decide whether to show system context menu, or to fallback to the default Flutter context menu.
+无设置器（no setter）
+当前平台是否支持显示系统上下文菜单。
+
+[AdaptiveTextSelectionToolbar] 用此选项来决定是显示系统上下文菜单，还是回退使用 Flutter 默认的上下文菜单。
 
 ### systemFontFamily
-no setter
-The setting indicating the system font of the host platform.
+
+无设置器（no setter）
+指示宿主平台系统字体的设置。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
 ### textScaleFactor
-no setter
-The system-reported text scale.
+
+无设置器（no setter）
+系统报告的文本缩放比例。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-This establishes the text scaling factor to use when rendering text, according to the user's platform preferences.
+它确立了根据用户平台偏好，渲染文本时应使用的文本缩放系数。
 
-The [onTextScaleFactorChanged] callback is called whenever this value changes.
+每当此值发生变化时，都会调用 [onTextScaleFactorChanged] 回调。
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver], for a mechanism at the widgets layer to observe when this value changes.
+- [WidgetsBindingObserver]，组件层用于观察此值变化的一种机制。
 
 ## 实例方法
 
@@ -323,13 +351,13 @@ See also:
 Locale? computePlatformResolvedLocale(List<Locale> supportedLocales)
 ```
 
-Performs the platform-native locale resolution.
+执行平台原生的 locale 解析。
 
-Each platform may return different results.
+不同平台可能返回不同的结果。
 
-If the platform fails to resolve a locale, then this will return null.
+如果平台未能解析出 locale，此方法将返回空。
 
-This method returns synchronously and is a direct call to platform specific APIs without invoking method channels.
+此方法同步返回，是对特定平台 API 的直接调用，不涉及方法通道（method channel）。
 
 ### scheduleFrame
 
@@ -337,15 +365,15 @@ This method returns synchronously and is a direct call to platform specific APIs
 void scheduleFrame()
 ```
 
-Requests that, at the next appropriate opportunity, the [onBeginFrame] and [onDrawFrame] callbacks be invoked.
+请求在下一个合适的时机调用 [onBeginFrame] 和 [onDrawFrame] 回调。
 
 {@template dart.ui.window.functionForwardWarning}
-Calling this function forwards the call to the same function on the [PlatformDispatcher] singleton, so instead of calling it here, you should consider calling it on `WidgetsBinding.instance.platformDispatcher` instead (or, when `WidgetsBinding` isn't available, on [PlatformDispatcher.instance]). The reason this function forwards to the [PlatformDispatcher] is to provide convenience for applications that only use a single main window.
+调用此函数会将调用转发给 [PlatformDispatcher] 单例上的同名函数，因此不应在这里调用它，而应考虑改在 `WidgetsBinding.instance.platformDispatcher` 上调用（如果 `WidgetsBinding` 不可用，则在 [PlatformDispatcher.instance] 上调用）。此函数之所以转发到 [PlatformDispatcher]，是为了给只使用单个主窗口的应用提供便利。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [SchedulerBinding], the Flutter framework class which manages the scheduling of frames.
+- [SchedulerBinding]，管理帧调度的 Flutter 框架类。
 
 ### sendPlatformMessage
 
@@ -357,13 +385,13 @@ void sendPlatformMessage(
 )
 ```
 
-Sends a message to a platform-specific plugin.
+向特定平台插件发送一条消息。
 
 {@macro dart.ui.window.functionForwardWarning}
 
-The `name` parameter determines which plugin receives the message. The `data` parameter contains the message payload and is typically UTF-8 encoded JSON but can be arbitrary data. If the plugin replies to the message, `callback` will be called with the response.
+`name` 参数决定了哪个插件接收该消息。`data` 参数包含消息负载，通常是 UTF-8 编码的 JSON，但也可以是任意数据。如果插件对该消息做出回复，会调用 `callback` 并传入响应。
 
-The framework invokes [callback] in the same zone in which this method was called.
+框架会在调用此方法时所处的同一个 zone 中调用 [callback]。
 
 ### setIsolateDebugName
 
@@ -371,11 +399,10 @@ The framework invokes [callback] in the same zone in which this method was calle
 void setIsolateDebugName(String name)
 ```
 
-Set the debug name associated with this platform dispatcher's root isolate.
+设置与此平台分发器的根 isolate 关联的调试名称。
 
 {@macro dart.ui.window.accessorForwardWarning}
 
-Normally debug names are automatically generated from the Dart port, entry point, and source file. For example: `main.dart$main-1234`.
+通常调试名称是根据 Dart 端口、入口点和源文件自动生成的，例如：`main.dart$main-1234`。
 
-This can be combined with flutter tools `--isolate-filter` flag to debug specific root isolates. For example: `flutter attach --isolate-filter=[name]`. Note that this does not rename any child isolates of the root.
-
+此方法可与 flutter 工具的 `--isolate-filter` 标志结合使用，以调试特定的根 isolate。例如：`flutter attach --isolate-filter=[name]`。注意，这不会重命名根的任何子 isolate。

@@ -3,23 +3,27 @@ title: Tristate
 slug: Tristate-enum
 ---
 
-Tristate flags for a semantics not
+语义节点的三态标志。
 
 ## 枚举值
 
 ### none
-The property is not applicable to this semantics node.
+
+此属性不适用于该语义节点。
 
 ### isTrue
-The property is applicable and its state is "true" or "on".
+
+此属性适用，且其状态为"true"或"开"。
 
 ### isFalse
-The property is applicable and its state is "false" or "off".
+
+此属性适用，且其状态为"false"或"关"。
 
 ## 实例属性
 
 ### value
-The value of the flag.
+
+该标志的值。
 
 ## 实例方法
 
@@ -29,7 +33,7 @@ The value of the flag.
 bool hasConflict(Tristate other)
 ```
 
-If two semantics nodes both have this property, they have conflict and can't be merged.
+如果两个语义节点都带有此属性，它们之间存在冲突，无法合并。
 
 ### merge
 
@@ -37,7 +41,7 @@ If two semantics nodes both have this property, they have conflict and can't be 
 Tristate merge(Tristate other)
 ```
 
-Semantics nodes will only be merged when they are not in conflict.
+只有在不存在冲突时，语义节点才会被合并。
 
 ### toBoolOrNull
 
@@ -45,5 +49,4 @@ Semantics nodes will only be merged when they are not in conflict.
 bool? toBoolOrNull()
 ```
 
-Convert a Tristate flag to bool or null.
-
+将一个 Tristate 标志转换为 bool 或 null。

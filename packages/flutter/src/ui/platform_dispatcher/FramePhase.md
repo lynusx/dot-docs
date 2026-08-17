@@ -3,39 +3,44 @@ title: FramePhase
 slug: FramePhase-enum
 ---
 
-Various important time points in the lifetime of a frame.
+一帧生命周期中的几个重要时间点。
 
-[FrameTiming] records a timestamp of each phase for performance analysis.
+[FrameTiming] 会为性能分析记录每个阶段的时间戳。
 
 ## 枚举值
 
 ### vsyncStart
-The timestamp of the vsync signal given by the operating system.
 
-See also [FrameTiming.vsyncOverhead].
+操作系统给出的 vsync 信号的时间戳。
+
+另请参阅 [FrameTiming.vsyncOverhead]。
 
 ### buildStart
-When the UI thread starts building a frame.
 
-See also [FrameTiming.buildDuration].
+UI 线程开始构建一帧的时间。
+
+另请参阅 [FrameTiming.buildDuration]。
 
 ### buildFinish
-When the UI thread finishes building a frame.
 
-See also [FrameTiming.buildDuration].
+UI 线程完成构建一帧的时间。
+
+另请参阅 [FrameTiming.buildDuration]。
 
 ### rasterStart
-When the raster thread starts rasterizing a frame.
 
-See also [FrameTiming.rasterDuration].
+光栅线程开始对一帧进行栅格化的时间。
+
+另请参阅 [FrameTiming.rasterDuration]。
 
 ### rasterFinish
-When the raster thread finishes rasterizing a frame.
 
-See also [FrameTiming.rasterDuration].
+光栅线程完成对一帧栅格化的时间。
+
+另请参阅 [FrameTiming.rasterDuration]。
 
 ### rasterFinishWallTime
-When the raster thread finished rasterizing a frame in wall-time.
 
-This is useful for correlating time raster finish time with the system clock to integrate with other profiling tools.
+光栅线程以真实时间（wall-time）表示完成一帧栅格化的时间。
 
+这有助于将栅格化完成时间与系统时钟对应起来，以便与其他性能分析工具集成。

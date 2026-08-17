@@ -3,11 +3,11 @@ title: FragmentShader
 slug: FragmentShader-class
 ---
 
-A [Shader] generated from a [FragmentProgram].
+从 [FragmentProgram] 生成的 [Shader]。
 
-Instances of this class can be obtained from the [FragmentProgram.fragmentShader] method. The float uniforms list is initialized to the size expected by the shader and is zero-filled. Uniforms of float type can then be set by calling [setFloat]. Sampler uniforms are set by calling [setImageSampler].
+此类的实例可通过 [FragmentProgram.fragmentShader] 方法获取。float uniform 列表会初始化为着色器所需的大小，并填充为零。之后可通过调用 [setFloat] 设置 float 类型的 uniform，通过调用 [setImageSampler] 设置采样器 uniform。
 
-A [FragmentShader] can be re-used, and this is an efficient way to avoid allocating and re-initializing the uniform buffer and samplers. However, if two [FragmentShader] objects with different float uniforms or samplers are required to exist simultaneously, they must be obtained from two different calls to [FragmentProgram.fragmentShader].
+[FragmentShader] 可以重复使用，这是避免重新分配并初始化 uniform 缓冲区和采样器的一种高效方式。但是，如果需要同时存在两个具有不同 float uniform 或采样器的 [FragmentShader] 对象，就必须通过两次不同的 [FragmentProgram.fragmentShader] 调用分别获取。
 
 ## 实例方法
 
@@ -17,10 +17,10 @@ A [FragmentShader] can be re-used, and this is an efficient way to avoid allocat
 void dispose()
 ```
 
-override
-Releases the native resources held by the [FragmentShader].
+重写（override）
+释放 [FragmentShader] 持有的原生资源。
 
-After this method is called, calling methods on the shader, or attaching it to a [Paint] object will fail with an exception. Calling [dispose] twice will also result in an exception being thrown.
+调用此方法后，再调用该着色器上的方法，或将其附加到 [Paint] 对象，都会因异常而失败。多次调用 [dispose] 同样会抛出异常。
 
 ### getImageSampler
 
@@ -28,9 +28,9 @@ After this method is called, calling methods on the shader, or attaching it to a
 ImageSamplerSlot getImageSampler(String name)
 ```
 
-Access the [ImageSamplerSlot] binding associated with the sampler named [name].
+访问与名为 [name] 的采样器相关联的 [ImageSamplerSlot] 绑定。
 
-The index provided to setImageSampler is the index of the sampler uniform defined in the fragment program, excluding all non-sampler uniforms.
+传给 setImageSampler 的索引，是该采样器 uniform 在 fragment program 中定义的索引，不计入所有非采样器 uniform。
 
 ### getUniformFloat
 
@@ -38,9 +38,9 @@ The index provided to setImageSampler is the index of the sampler uniform define
 UniformFloatSlot getUniformFloat(String name, [int? index])
 ```
 
-Access the float binding for uniform named [name] with optional offset [index]. Example [index] values: 1 for 'foo.y', 2 for 'foo.b'.
+访问名为 [name] 的 uniform 的 float 绑定，可选带偏移量 [index]。[index] 取值示例：`.y` 为 1，`.b` 为 2。
 
-Example:
+示例：
 
 ```glsl
 uniform float uScale;
@@ -67,9 +67,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformArray<UniformFloatSlot> getUniformFloatArray(String name)
 ```
 
-Access the binding for a float[] uniform named [name].
+访问名为 [name] 的 float[] uniform 的绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform float[10] uValues;
@@ -88,9 +88,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformMat2Slot getUniformMat2(String name)
 ```
 
-Access the float binding for a mat2 uniform named [name].
+访问名为 [name] 的 mat2 uniform 的 float 绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform mat2 uIdentity;
@@ -108,9 +108,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformArray<UniformMat2Slot> getUniformMat2Array(String name)
 ```
 
-Access the binding for a mat2[] uniform named [name].
+访问名为 [name] 的 mat2[] uniform 的绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform mat2[10] uMatricies;
@@ -132,9 +132,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformMat3Slot getUniformMat3(String name)
 ```
 
-Access the float binding for a mat3 uniform named [name].
+访问名为 [name] 的 mat3 uniform 的 float 绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform mat3 uIdentity;
@@ -152,9 +152,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformArray<UniformMat3Slot> getUniformMat3Array(String name)
 ```
 
-Access the binding for a mat3[] uniform named [name].
+访问名为 [name] 的 mat3[] uniform 的绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform mat3[10] uMatricies;
@@ -177,9 +177,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformMat4Slot getUniformMat4(String name)
 ```
 
-Access the float binding for a mat4 uniform named [name].
+访问名为 [name] 的 mat4 uniform 的 float 绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform mat4 uIdentity;
@@ -197,9 +197,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformArray<UniformMat4Slot> getUniformMat4Array(String name)
 ```
 
-Access the binding for a mat4[] uniform named [name].
+访问名为 [name] 的 mat4[] uniform 的绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform mat4[10] uMatricies;
@@ -223,9 +223,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformVec2Slot getUniformVec2(String name)
 ```
 
-Access the float binding for a vec2 uniform named [name].
+访问名为 [name] 的 vec2 uniform 的 float 绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform float uScale;
@@ -245,9 +245,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformArray<UniformVec2Slot> getUniformVec2Array(String name)
 ```
 
-Access the binding for a vec2[] uniform named [name].
+访问名为 [name] 的 vec2[] uniform 的绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform vec2[10] uPositions;
@@ -266,9 +266,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformVec3Slot getUniformVec3(String name)
 ```
 
-Access the float binding for a vec3 uniform named [name].
+访问名为 [name] 的 vec3 uniform 的 float 绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform float uScale;
@@ -288,9 +288,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformArray<UniformVec3Slot> getUniformVec3Array(String name)
 ```
 
-Access the binding for a vec3[] uniform named [name].
+访问名为 [name] 的 vec3[] uniform 的绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform vec3[10] uColors;
@@ -309,9 +309,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformVec4Slot getUniformVec4(String name)
 ```
 
-Access the float binding for a vec4 uniform named [name].
+访问名为 [name] 的 vec4 uniform 的 float 绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform float uScale;
@@ -331,9 +331,9 @@ void updateShader(ui.FragmentShader shader) {
 UniformArray<UniformVec4Slot> getUniformVec4Array(String name)
 ```
 
-Access the binding for a vec4[] uniform named [name].
+访问名为 [name] 的 vec4[] uniform 的绑定。
 
-Example:
+示例：
 
 ```glsl
 uniform vec4[10] uColors;
@@ -352,11 +352,11 @@ void updateShader(ui.FragmentShader shader) {
 void setFloat(int index, double value)
 ```
 
-Sets the float uniform at [index] to [value].
+将索引 [index] 处的 float uniform 设为 [value]。
 
-All uniforms defined in a fragment shader that are not samplers must be set through this method. This includes floats and vec2, vec3, and vec4. The correct index for each uniform is determined by the order of the uniforms as defined in the fragment program, ignoring any samplers. For data types that are composed of multiple floats such as a vec4, more than one call to [setFloat] is required.
+fragment shader 中定义的所有非采样器 uniform 都必须通过此方法设置，包括 float 以及 vec2、vec3、vec4。每个 uniform 的正确索引由其在 fragment program 中定义的顺序决定，不计入任何采样器。对于由多个 float 组成的数据类型（如 vec4），需要多次调用 [setFloat]。
 
-For example, given the following uniforms in a fragment program:
+例如，给定 fragment program 中如下 uniform：
 
 ```glsl
 uniform float uScale;
@@ -365,7 +365,7 @@ uniform vec2 uMagnitude;
 uniform vec4 uColor;
 ```
 
-Then the corresponding Dart code to correctly initialize these uniforms is:
+正确初始化这些 uniform 对应的 Dart 代码为：
 
 ```dart
 void updateShader(ui.FragmentShader shader, Color color, ui.Image image) {
@@ -384,9 +384,9 @@ void updateShader(ui.FragmentShader shader, Color color, ui.Image image) {
 }
 ```
 
-Note how the indexes used does not count the `sampler2D` uniform. This uniform will be set separately with [setImageSampler], with the index starting over at 0.
+注意，这里使用的索引不计入 `sampler2D` uniform，该 uniform 需要另外通过 [setImageSampler] 设置，其索引从 0 重新开始计数。
 
-Any float uniforms that are left uninitialized will default to `0`.
+任何未被初始化的 float uniform 都会默认为 `0`。
 
 ### setImageSampler
 
@@ -398,11 +398,10 @@ void setImageSampler(
 })
 ```
 
-Sets the sampler uniform at [index] to [image].
+将索引 [index] 处的采样器 uniform 设为 [image]。
 
-The index provided to setImageSampler is the index of the sampler uniform defined in the fragment program, excluding all non-sampler uniforms.
+传给 setImageSampler 的索引，是该采样器 uniform 在 fragment program 中定义的索引，不计入所有非采样器 uniform。
 
-The optional [filterQuality] argument may be provided to set the quality level used to sample the image. By default, it is set to [FilterQuality.none].
+可选提供 [filterQuality] 参数，用于设置采样该图像时使用的质量等级，默认值为 [FilterQuality.none]。
 
-All the sampler uniforms that a shader expects must be provided or the results will be undefined.
-
+必须提供着色器所需的全部采样器 uniform，否则结果将是未定义的。

@@ -3,22 +3,26 @@ title: PointerSignalKind
 slug: PointerSignalKind-enum
 ---
 
-The kind of pointer signal event.
+指针信号事件的种类。
 
 ## 枚举值
 
 ### none
-The event is not associated with a pointer signal.
+
+此事件不关联任何指针信号。
 
 ### scroll
-A pointer-generated scroll (e.g., mouse wheel or trackpad scroll).
+
+指针产生的滚动（例如鼠标滚轮或触控板滚动）。
 
 ### scrollInertiaCancel
-A pointer-generated scroll-inertia cancel.
+
+指针产生的滚动惯性取消。
 
 ### scale
-A pointer-generated scale event (e.g. trackpad pinch).
+
+指针产生的缩放事件（例如触控板双指捏合）。
 
 ### unknown
-An unknown pointer signal kind.
 
+未知的指针信号种类。

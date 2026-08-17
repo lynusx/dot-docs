@@ -3,27 +3,32 @@ title: SemanticsInputType
 slug: SemanticsInputType-enum
 ---
 
-Describe the type of data for an input field.
+描述某个输入字段的数据类型。
 
-This is typically used to complement text fields.
+通常用于补充说明文本框。
 
 ## 枚举值
 
 ### none
-The default for non text field.
+
+非文本框的默认值。
 
 ### text
-Describes a generic text field.
+
+描述一个通用文本框。
 
 ### url
-Describes a url text field.
+
+描述一个 URL 文本框。
 
 ### phone
-Describes a text field for phone input.
+
+描述一个用于输入电话号码的文本框。
 
 ### search
-Describes a text field that act as a search box.
+
+描述一个作为搜索框使用的文本框。
 
 ### email
-Describes a text field for email input.
 
+描述一个用于输入邮箱地址的文本框。

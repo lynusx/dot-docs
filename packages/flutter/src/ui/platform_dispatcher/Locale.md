@@ -3,15 +3,15 @@ title: Locale
 slug: Locale-class
 ---
 
-An identifier used to select a user's language and formatting preferences.
+用于选择用户语言及格式偏好的标识符。
 
-This represents a [Unicode Language Identifier](https://www.unicode.org/reports/tr35/#Unicode_language_identifier) (i.e. without Locale extensions), except variants are not supported.
+它代表一个 [Unicode 语言标识符](https://www.unicode.org/reports/tr35/#Unicode_language_identifier)（即不带 Locale 扩展），但不支持变体（variant）。
 
-Locales are canonicalized according to the "preferred value" entries in the [IANA Language Subtag Registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry). For example, `const Locale('he')` and `const Locale('iw')` are equal and both have the [languageCode] `he`, because `iw` is a deprecated language subtag that was replaced by the subtag `he`.
+Locale 会根据 [IANA 语言子标签注册表](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry) 中的"首选值"条目进行规范化。例如，`const Locale('he')` 和 `const Locale('iw')` 相等，且都具有 [languageCode] `he`，因为 `iw` 是一个已弃用的语言子标签，已被子标签 `he` 取代。
 
-See also:
+另请参阅：
 
-- [PlatformDispatcher.locale], which specifies the system's currently selected [Locale].
+- [PlatformDispatcher.locale]，指定系统当前选择的 [Locale]。
 
 ## 构造函数
 
@@ -21,24 +21,24 @@ See also:
 const Locale(String _languageCode, [String? _countryCode])
 ```
 
-Creates a new Locale object. The first argument is the primary language subtag, the second is the region (also referred to as 'country') subtag.
+创建一个新的 Locale 对象。第一个参数是主要的语言子标签，第二个参数是地区（也称"国家"）子标签。
 
-For example:
+例如：
 
 ```dart
 const Locale swissFrench = Locale('fr', 'CH');
 const Locale canadianFrench = Locale('fr', 'CA');
 ```
 
-The primary language subtag must not be null. The region subtag is optional. When there is no region/country subtag, the parameter should be omitted or passed `null` instead of an empty-string.
+主要语言子标签不能为空。地区子标签是可选的：如果没有地区/国家子标签，应省略该参数，或传入 `null` 而非空字符串。
 
-The subtag values are _case sensitive_ and must be one of the valid subtags according to CLDR supplemental data: [language](https://github.com/unicode-org/cldr/blob/master/common/validity/language.xml), [region](https://github.com/unicode-org/cldr/blob/master/common/validity/region.xml). The primary language subtag must be at least two and at most eight lowercase letters, but not four letters. The region subtag must be two uppercase letters or three digits. See the [Unicode Language Identifier](https://www.unicode.org/reports/tr35/#Unicode_language_identifier) specification.
+子标签的值*区分大小写*，必须是根据 CLDR 补充数据认定的合法子标签：[language](https://github.com/unicode-org/cldr/blob/master/common/validity/language.xml)、[region](https://github.com/unicode-org/cldr/blob/master/common/validity/region.xml)。主要语言子标签必须是 2 到 8 个小写字母，但不能是 4 个字母；地区子标签必须是两个大写字母或三位数字。参阅 [Unicode 语言标识符](https://www.unicode.org/reports/tr35/#Unicode_language_identifier)规范。
 
-Validity is not checked by default, but some methods may throw away invalid data.
+默认情况下不会检查合法性，但某些方法可能会丢弃非法数据。
 
-See also:
+另请参阅：
 
-- [Locale.fromSubtags], which also allows a [scriptCode] to be specified.
+- [Locale.fromSubtags]，同时还支持指定 [scriptCode]。
 
 ### fromSubtags
 
@@ -50,60 +50,63 @@ const Locale.fromSubtags({
 })
 ```
 
-Creates a new Locale object.
+创建一个新的 Locale 对象。
 
-The keyword arguments specify the subtags of the Locale.
+各个具名参数分别指定该 Locale 的各个子标签。
 
-The subtag values are _case sensitive_ and must be valid subtags according to CLDR supplemental data: [language](https://github.com/unicode-org/cldr/blob/master/common/validity/language.xml), [script](https://github.com/unicode-org/cldr/blob/master/common/validity/script.xml) and [region](https://github.com/unicode-org/cldr/blob/master/common/validity/region.xml) for each of languageCode, scriptCode and countryCode respectively.
+子标签的值*区分大小写*，必须分别根据 CLDR 补充数据的 [language](https://github.com/unicode-org/cldr/blob/master/common/validity/language.xml)、[script](https://github.com/unicode-org/cldr/blob/master/common/validity/script.xml)、[region](https://github.com/unicode-org/cldr/blob/master/common/validity/region.xml) 认定为合法的子标签，分别对应 languageCode、scriptCode、countryCode。
 
-The [languageCode] subtag is optional. When there is no language subtag, the parameter should be omitted or set to "und". When not supplied, the [languageCode] defaults to "und", an undefined language code.
+[languageCode] 子标签是可选的：如果没有语言子标签，应省略该参数或设为 "und"。未提供时，[languageCode] 默认为 "und"，即未定义的语言代码。
 
-The [countryCode] subtag is optional. When there is no country subtag, the parameter should be omitted or passed `null` instead of an empty-string.
+[countryCode] 子标签是可选的：如果没有国家子标签，应省略该参数，或传入 `null` 而非空字符串。
 
-Validity is not checked by default, but some methods may throw away invalid data.
+默认情况下不会检查合法性，但某些方法可能会丢弃非法数据。
 
 ## 实例属性
 
 ### countryCode
-no setter
-The region subtag for the locale.
 
-This may be null, indicating that there is no specified region subtag.
+无设置器（no setter）
+该 locale 的地区子标签。
 
-This is expected to be string registered in the [IANA Language Subtag Registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry) with the type "region". The string specified must match the case of the string in the registry.
+此值可以为空，表示未指定地区子标签。
 
-Region subtags that are deprecated in the registry and have a preferred code are changed to their preferred code. For example, `const Locale('de', 'DE')` and `const Locale('de', 'DD')` are equal, and both have the [countryCode] `DE`, because `DD` is a deprecated language subtag that was replaced by the subtag `DE`.
+此值应为 [IANA 语言子标签注册表](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry) 中类型为 "region" 的已注册字符串，指定的字符串大小写必须与注册表中的一致。
 
-See also:
+在注册表中已弃用且存在首选代码的地区子标签，会被改为其首选代码。例如，`const Locale('de', 'DE')` 和 `const Locale('de', 'DD')` 相等，且都具有 [countryCode] `DE`，因为 `DD` 是一个已弃用的语言子标签，已被子标签 `DE` 取代。
 
-- [Locale.fromSubtags], which describes the conventions for creating [Locale] objects.
+另请参阅：
+
+- [Locale.fromSubtags]，描述了创建 [Locale] 对象的约定。
 
 ### languageCode
-no setter
-The primary language subtag for the locale.
 
-This must not be null. It may be 'und', representing 'undefined'.
+无设置器（no setter）
+该 locale 的主要语言子标签。
 
-This is expected to be string registered in the [IANA Language Subtag Registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry) with the type "language". The string specified must match the case of the string in the registry.
+此值不能为空，可以是 'und'，表示"未定义"。
 
-Language subtags that are deprecated in the registry and have a preferred code are changed to their preferred code. For example, `const Locale('he')` and `const Locale('iw')` are equal, and both have the [languageCode] `he`, because `iw` is a deprecated language subtag that was replaced by the subtag `he`.
+此值应为 [IANA 语言子标签注册表](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry) 中类型为 "language" 的已注册字符串，指定的字符串大小写必须与注册表中的一致。
 
-This must be a valid Unicode Language subtag as listed in [Unicode CLDR supplemental data](https://github.com/unicode-org/cldr/blob/master/common/validity/language.xml).
+在注册表中已弃用且存在首选代码的语言子标签，会被改为其首选代码。例如，`const Locale('he')` 和 `const Locale('iw')` 相等，且都具有 [languageCode] `he`，因为 `iw` 是一个已弃用的语言子标签，已被子标签 `he` 取代。
 
-See also:
+此值必须是 [Unicode CLDR 补充数据](https://github.com/unicode-org/cldr/blob/master/common/validity/language.xml)中列出的合法 Unicode 语言子标签。
 
-- [Locale.fromSubtags], which describes the conventions for creating [Locale] objects.
+另请参阅：
+
+- [Locale.fromSubtags]，描述了创建 [Locale] 对象的约定。
 
 ### scriptCode
-The script subtag for the locale.
 
-This may be null, indicating that there is no specified script subtag.
+该 locale 的文字（script）子标签。
 
-This must be a valid Unicode Language Identifier script subtag as listed in [Unicode CLDR supplemental data](https://github.com/unicode-org/cldr/blob/master/common/validity/script.xml).
+此值可以为空，表示未指定文字子标签。
 
-See also:
+此值必须是 [Unicode CLDR 补充数据](https://github.com/unicode-org/cldr/blob/master/common/validity/script.xml)中列出的合法 Unicode 语言标识符文字子标签。
 
-- [Locale.fromSubtags], which describes the conventions for creating [Locale] objects.
+另请参阅：
+
+- [Locale.fromSubtags]，描述了创建 [Locale] 对象的约定。
 
 ## 实例方法
 
@@ -113,9 +116,9 @@ See also:
 String toLanguageTag()
 ```
 
-Returns a syntactically valid Unicode BCP47 Locale Identifier.
+返回一个语法上合法的 Unicode BCP47 Locale 标识符。
 
-Some examples of such identifiers: "en", "es-419", "hi-Deva-IN" and "zh-Hans-CN". See http://www.unicode.org/reports/tr35/ for technical details.
+这类标识符的一些示例："en"、"es-419"、"hi-Deva-IN" 和 "zh-Hans-CN"。技术细节参阅 http://www.unicode.org/reports/tr35/。
 
 ### toString
 
@@ -123,8 +126,7 @@ Some examples of such identifiers: "en", "es-419", "hi-Deva-IN" and "zh-Hans-CN"
 String toString()
 ```
 
-override
-Returns a string representing the locale.
+重写（override）
+返回表示该 locale 的一个字符串。
 
-This identifier happens to be a valid Unicode Locale Identifier using underscores as separator, however it is intended to be used for debugging purposes only. For parsable results, use [toLanguageTag] instead.
-
+这个标识符恰好是一个以下划线为分隔符的合法 Unicode Locale 标识符，但它仅用于调试目的。如需可解析的结果，请改用 [toLanguageTag]。

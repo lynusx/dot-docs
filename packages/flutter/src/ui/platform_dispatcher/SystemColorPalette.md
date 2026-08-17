@@ -3,164 +3,183 @@ title: SystemColorPalette
 slug: SystemColorPalette-class
 ---
 
-A palette of system colors specified in the operating system for a given [brightness].
+操作系统针对给定 [brightness] 指定的一组系统颜色调色板。
 
-The getters in this class, such as [accentColor] and [buttonText], provide standard system colors defined by the [W3C CSS specification](https://drafts.csswg.org/css-color/#css-system-colors).
+此类中的获取器（如 [accentColor] 和 [buttonText]）提供由 [W3C CSS 规范](https://drafts.csswg.org/css-color/#css-system-colors)定义的标准系统颜色。
 
 ## 实例属性
 
 ### accentColor
-no setter
-Returns system color named "AccentColor".
 
-See also:
+无设置器（no setter）
+返回名称为 "AccentColor" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### accentColorText
-no setter
-Returns system color named "AccentColorText".
 
-See also:
+无设置器（no setter）
+返回名称为 "AccentColorText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### activeText
-no setter
-Returns system color named "ActiveText".
 
-See also:
+无设置器（no setter）
+返回名称为 "ActiveText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### brightness
-The brightness mode for which this palette is defined.
+
+此调色板所定义的亮度模式。
 
 ### buttonBorder
-no setter
-Returns system color named "ButtonBorder".
 
-See also:
+无设置器（no setter）
+返回名称为 "ButtonBorder" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### buttonFace
-no setter
-Returns system color named "ButtonFace".
 
-See also:
+无设置器（no setter）
+返回名称为 "ButtonFace" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### buttonText
-no setter
-Returns system color named "ButtonText".
 
-See also:
+无设置器（no setter）
+返回名称为 "ButtonText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### canvas
-no setter
-Returns system color named "Canvas".
 
-See also:
+无设置器（no setter）
+返回名称为 "Canvas" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### canvasText
-no setter
-Returns system color named "CanvasText".
 
-See also:
+无设置器（no setter）
+返回名称为 "CanvasText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### field
-no setter
-Returns system color named "Field".
 
-See also:
+无设置器（no setter）
+返回名称为 "Field" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### fieldText
-no setter
-Returns system color named "FieldText".
 
-See also:
+无设置器（no setter）
+返回名称为 "FieldText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### grayText
-no setter
-Returns system color named "GrayText".
 
-See also:
+无设置器（no setter）
+返回名称为 "GrayText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### highlight
-no setter
-Returns system color named "Highlight".
 
-See also:
+无设置器（no setter）
+返回名称为 "Highlight" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### highlightText
-no setter
-Returns system color named "HighlightText".
 
-See also:
+无设置器（no setter）
+返回名称为 "HighlightText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### linkText
-no setter
-Returns system color named "LinkText".
 
-See also:
+无设置器（no setter）
+返回名称为 "LinkText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### mark
-no setter
-Returns system color named "Mark".
 
-See also:
+无设置器（no setter）
+返回名称为 "Mark" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### markText
-no setter
-Returns system color named "MarkText".
 
-See also:
+无设置器（no setter）
+返回名称为 "MarkText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### selectedItem
-no setter
-Returns system color named "SelectedItem".
 
-See also:
+无设置器（no setter）
+返回名称为 "SelectedItem" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### selectedItemText
-no setter
-Returns system color named "SelectedItemText".
 
-See also:
+无设置器（no setter）
+返回名称为 "SelectedItemText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
 
 ### visitedText
-no setter
-Returns system color named "VisitedText".
 
-See also:
+无设置器（no setter）
+返回名称为 "VisitedText" 的系统颜色。
+
+另请参阅：
 
 - https://drafts.csswg.org/css-color/#css-system-colors
-

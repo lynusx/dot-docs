@@ -3,27 +3,28 @@ title: TextAffinity
 slug: TextAffinity-enum
 ---
 
-A way to disambiguate a [TextPosition] when its offset could match two different locations in the rendered string.
+当某个 [TextPosition] 的偏移量在渲染出的字符串中可能对应两个不同位置时，用于消除歧义的一种方式。
 
-For example, at an offset where the rendered text wraps, there are two visual positions that the offset could represent: one prior to the line break (at the end of the first line) and one after the line break (at the start of the second line). A text affinity disambiguates between these two cases.
+例如，在渲染文本发生换行的偏移处，该偏移可能代表两个视觉位置之一：一个位于换行之前（第一行末尾），另一个位于换行之后（第二行开头）。文本亲和性（affinity）用于消除这两种情况之间的歧义。
 
-This affects only line breaks caused by wrapping, not explicit newline characters. For newline characters, the position is fully specified by the offset alone, and there is no ambiguity.
+这只影响由自动换行引起的断行，不影响显式的换行符。对于换行符，仅凭偏移量就能完全确定位置，不存在歧义。
 
-[TextAffinity] also affects bidirectional text at the interface between LTR and RTL text. Consider the following string, where the lowercase letters will be displayed as LTR and the uppercase letters RTL: "helloHELLO".  When rendered, the string would appear visually as "helloOLLEH".  An offset of 5 would be ambiguous without a corresponding [TextAffinity].  Looking at the string in code, the offset represents the position just after the "o" and just before the "H".  When rendered, this offset could be either in the middle of the string to the right of the "o" or at the end of the string to the right of the "H".
+[TextAffinity] 还会影响 LTR（从左到右）与 RTL（从右到左）文本交界处的双向文本。考虑以下字符串，其中小写字母按 LTR 显示，大写字母按 RTL 显示："helloHELLO"。渲染时，该字符串在视觉上会呈现为 "helloOLLEH"。如果没有对应的 [TextAffinity]，偏移量 5 就会产生歧义：从代码角度看该字符串，此偏移代表紧跟在 "o" 之后、紧邻 "H" 之前的位置；而渲染后，该偏移可能位于字符串中间 "o" 的右侧，也可能位于字符串末尾 "H" 的右侧。
 
 ## 枚举值
 
 ### upstream
-The position has affinity for the upstream side of the text position, i.e. in the direction of the beginning of the string.
 
-In the example of an offset at the place where text is wrapping, upstream indicates the end of the first line.
+该位置亲和于文本位置的上游一侧，即朝向字符串开头的方向。
 
-In the bidirectional text example "helloHELLO", an offset of 5 with [TextAffinity] upstream would appear in the middle of the rendered text, just to the right of the "o". See the definition of [TextAffinity] for the full example.
+在文本换行处的偏移量示例中，upstream 表示第一行的末尾。
+
+在双向文本示例 "helloHELLO" 中，偏移量 5 配合 upstream [TextAffinity] 会出现在渲染文本的中间、紧邻 "o" 的右侧。完整示例参阅 [TextAffinity] 的定义。
 
 ### downstream
-The position has affinity for the downstream side of the text position, i.e. in the direction of the end of the string.
 
-In the example of an offset at the place where text is wrapping, downstream indicates the beginning of the second line.
+该位置亲和于文本位置的下游一侧，即朝向字符串结尾的方向。
 
-In the bidirectional text example "helloHELLO", an offset of 5 with [TextAffinity] downstream would appear at the end of the rendered text, just to the right of the "H". See the definition of [TextAffinity] for the full example.
+在文本换行处的偏移量示例中，downstream 表示第二行的开头。
 
+在双向文本示例 "helloHELLO" 中，偏移量 5 配合 downstream [TextAffinity] 会出现在渲染文本的末尾、紧邻 "H" 的右侧。完整示例参阅 [TextAffinity] 的定义。

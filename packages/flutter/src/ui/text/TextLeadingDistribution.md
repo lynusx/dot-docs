@@ -8,18 +8,19 @@ slug: TextLeadingDistribution-enum
 ## 枚举值
 
 ### proportional
-Distributes the [leading](https://en.wikipedia.org/wiki/Leading) of the text proportionally above and below the text, to the font's ascent/descent ratio.
+
+按字体上升高度/下降高度的比例，将文本的[行距](https://en.wikipedia.org/wiki/Leading)按比例分布在文本上方和下方。
 
 {@template dart.ui.leading}
-The leading of a text run is defined as `TextStyle.height * TextStyle.fontSize - TextStyle.fontSize`. When [TextStyle.height] is not set, the text run uses the leading specified by the font instead.
+一个文本片段的行距定义为 `TextStyle.height * TextStyle.fontSize - TextStyle.fontSize`。当未设置 [TextStyle.height] 时，该文本片段改用字体指定的行距。
 {@endtemplate}
 
 ### even
-Distributes the ["leading"](https://en.wikipedia.org/wiki/Leading) of the text evenly above and below the text (i.e. evenly above the font's ascender and below the descender).
+
+将文本的["行距"](https://en.wikipedia.org/wiki/Leading)平均分布在文本上方和下方（即在字体的上升部分之上和下降部分之下平均分布）。
 
 {@macro dart.ui.leading}
 
-The leading can become negative when [TextStyle.height] is smaller than 1.0.
+当 [TextStyle.height] 小于 1.0 时，行距可能变为负值。
 
-This is the default strategy used by CSS, known as ["half-leading"](https://www.w3.org/TR/css-inline-3/#half-leading).
-
+这是 CSS 使用的默认策略，称为["半行距"（half-leading）](https://www.w3.org/TR/css-inline-3/#half-leading)。

@@ -3,47 +3,56 @@ title: PointerChange
 slug: PointerChange-enum
 ---
 
-How the pointer has changed since the last report.
+自上次报告以来该指针的变化情况。
 
 ## 枚举值
 
 ### cancel
-The input from the pointer is no longer directed towards this receiver.
+
+来自该指针的输入不再指向此接收方。
 
 ### add
-The device has started tracking the pointer.
 
-For example, the pointer might be hovering above the device, having not yet made contact with the surface of the device.
+设备已开始跟踪该指针。
+
+例如，该指针可能正悬停在设备上方，尚未接触设备表面。
 
 ### remove
-The device is no longer tracking the pointer.
 
-For example, the pointer might have drifted out of the device's hover detection range or might have been disconnected from the system entirely.
+设备不再跟踪该指针。
+
+例如，该指针可能已漂移出设备的悬停检测范围，或已完全与系统断开连接。
 
 ### hover
-The pointer has moved with respect to the device while not in contact with the device.
+
+该指针相对于设备发生了移动，但未与设备接触。
 
 ### down
-The pointer has made contact with the device.
+
+该指针已与设备接触。
 
 ### move
-The pointer has moved with respect to the device while in contact with the device.
+
+该指针在与设备接触的状态下，相对于设备发生了移动。
 
 ### up
-The pointer has stopped making contact with the device.
+
+该指针已停止与设备接触。
 
 ### panZoomStart
-A pan/zoom has started on this pointer.
 
-This type of event will always have kind [PointerDeviceKind.trackpad].
+此指针上的一次平移/缩放已经开始。
+
+此类型的事件总是具有 [PointerDeviceKind.trackpad] 种类。
 
 ### panZoomUpdate
-The pan/zoom on this pointer has updated.
 
-This type of event will always have kind [PointerDeviceKind.trackpad].
+此指针上的平移/缩放已更新。
+
+此类型的事件总是具有 [PointerDeviceKind.trackpad] 种类。
 
 ### panZoomEnd
-The pan/zoom on this pointer has ended.
 
-This type of event will always have kind [PointerDeviceKind.trackpad].
+此指针上的平移/缩放已经结束。
 
+此类型的事件总是具有 [PointerDeviceKind.trackpad] 种类。

@@ -3,13 +3,13 @@ title: FrameInfo
 slug: FrameInfo-class
 ---
 
-Information for a single frame of an animation.
+动画中单帧的信息。
 
-To obtain an instance of the [FrameInfo] interface, see [Codec.getNextFrame].
+要获取 [FrameInfo] 接口的实例，参阅 [Codec.getNextFrame]。
 
-The recipient of an instance of this class is responsible for calling [Image.dispose] on [image]. To share the image with other interested parties, use [Image.clone]. If the [FrameInfo] object itself is passed to another method or object, that method or object must assume it is responsible for disposing the image when done, and the passer must not access the [image] after that point.
+此类实例的接收方负责对 [image] 调用 [Image.dispose]。要将该图像与其他感兴趣的对象共享，请使用 [Image.clone]。如果将 [FrameInfo] 对象本身传给另一个方法或对象，该方法或对象必须假定自己负责在用完后释放该图像，而传递方在此之后不得再访问该 [image]。
 
-For example, the following code sample is incorrect:
+例如，下面的代码示例是错误的：
 
 ```dart
 /// BAD
@@ -25,7 +25,7 @@ Future<void> nextFrameRoutine(ui.Codec codec) async {
 }
 ```
 
-Correct usage is:
+正确的用法是：
 
 ```dart
 /// GOOD
@@ -49,21 +49,22 @@ Future<void> nextFrameRoutine(ui.Codec codec) async {
 FrameInfo._({required Duration duration, required Image image})
 ```
 
-This class is created by the engine, and should not be instantiated or extended directly.
+此类由引擎创建，不应直接实例化或继承。
 
-To obtain an instance of the [FrameInfo] interface, see [Codec.getNextFrame].
+要获取 [FrameInfo] 接口的实例，参阅 [Codec.getNextFrame]。
 
 ## 实例属性
 
 ### duration
-The duration this frame should be shown.
 
-A zero duration indicates that the frame should be shown indefinitely.
+此帧应显示的时长。
+
+时长为零表示该帧应无限期显示。
 
 ### image
-The [Image] object for this frame.
 
-This object must be disposed by the recipient of this frame info.
+此帧对应的 [Image] 对象。
 
-To share this image with other interested parties, use [Image.clone].
+此对象必须由该帧信息的接收方负责释放。
 
+要将此图像与其他感兴趣的对象共享，请使用 [Image.clone]。

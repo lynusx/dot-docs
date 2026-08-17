@@ -3,47 +3,48 @@ title: TextDirection
 slug: TextDirection-enum
 ---
 
-A direction in which text flows.
+文本流动的方向。
 
-Some languages are written from the left to the right (for example, English, Tamil, or Chinese), while others are written from the right to the left (for example Aramaic, Hebrew, or Urdu). Some are also written in a mixture, for example Arabic is mostly written right-to-left, with numerals written left-to-right.
+有些语言从左向右书写（例如英语、泰米尔语或中文），有些语言则从右向左书写（例如阿拉姆语、希伯来语或乌尔都语）。还有一些语言是混合书写的，例如阿拉伯语大部分从右向左书写，但数字从左向右书写。
 
-The text direction must be provided to APIs that render text or lay out boxes horizontally, so that they can determine which direction to start in: either right-to-left, [TextDirection.rtl]; or left-to-right, [TextDirection.ltr].
+对文本进行渲染、或在水平方向上布局方框的 API，必须提供文本方向，以便确定应从哪个方向开始：从右到左，[TextDirection.rtl]；或从左到右，[TextDirection.ltr]。
 
-## Design discussion
+## 设计讨论
 
-Flutter is designed to address the needs of applications written in any of the world's currently-used languages, whether they use a right-to-left or left-to-right writing direction. Flutter does not support other writing modes, such as vertical text or boustrophedon text, as these are rarely used in computer programs.
+Flutter 旨在满足使用世界上任何一种现行语言（无论其书写方向是从右到左还是从左到右）编写的应用的需求。Flutter 不支持其他书写模式，例如竖排文本或牛耕式转行书写（boustrophedon），因为这些模式在计算机程序中很少使用。
 
-It is common when developing user interface frameworks to pick a default text direction — typically left-to-right, the direction most familiar to the engineers working on the framework — because this simplifies the development of applications on the platform. Unfortunately, this frequently results in the platform having unexpected left-to-right biases or assumptions, as engineers will typically miss places where they need to support right-to-left text. This then results in bugs that only manifest in right-to-left environments.
+在开发用户界面框架时，选定一个默认文本方向（通常是从左到右，即框架开发工程师最熟悉的方向）是很常见的做法，因为这样能简化该平台上应用的开发。但不幸的是，这经常导致平台带有意料之外的从左到右偏向或假设，因为工程师通常会遗漏需要支持从右到左文本的地方，进而产生只在从右到左环境中才会显现的 bug。
 
-In an effort to minimize the extent to which Flutter experiences this category of issues, the lowest levels of the Flutter framework do not have a default text reading direction. Any time a reading direction is necessary, for example when text is to be displayed, or when a writing-direction-dependent value is to be interpreted, the reading direction must be explicitly specified. Where possible, such as in `switch` statements, the right-to-left case is listed first, to avoid the impression that it is an afterthought.
+为了尽量减少 Flutter 出现这类问题，Flutter 框架的最底层没有默认的文本阅读方向。任何时候需要用到阅读方向——例如要显示文本时，或需要解读某个依赖书写方向的值时——都必须显式指定阅读方向。在可能的地方（例如 `switch` 语句中），从右到左的情形会被列在前面，以避免给人一种"事后才想到"的印象。
 
-At the higher levels (specifically starting at the widgets library), an ambient [Directionality] is introduced, which provides a default. Thus, for instance, a [widgets.Text] widget in the scope of a [MaterialApp] widget does not need to be given an explicit writing direction. The [Directionality.of] static method can be used to obtain the ambient text direction for a particular [BuildContext].
+在更高的层级（具体来说是从 widgets 库开始），会引入一个环境性的 [Directionality]，用于提供默认值。因此，例如在 [MaterialApp] 组件作用域内的 [widgets.Text] 组件，就不需要显式指定书写方向。可以使用 [Directionality.of] 静态方法，获取特定 [BuildContext] 下的环境文本方向。
 
-### Known left-to-right biases in Flutter
+### Flutter 中已知的从左到右偏向
 
-Despite the design intent described above, certain left-to-right biases have nonetheless crept into Flutter's design. These include:
+尽管有上述设计意图，Flutter 的设计中仍不可避免地出现了一些从左到右的偏向，包括：
 
-- The [Canvas] origin is at the top left, and the x-axis increases in a left-to-right direction.
+- [Canvas] 的原点位于左上角，x 轴沿从左到右的方向递增。
 
-- The default localization in the widgets and material libraries is American English, which is left-to-right.
+- widgets 和 material 库中的默认本地化语言是美式英语，属于从左到右书写。
 
-### Visual properties vs directional properties
+### 视觉属性与方向性属性
 
-Many classes in the Flutter framework are offered in two versions, a visually-oriented variant, and a text-direction-dependent variant. For example, [EdgeInsets] is described in terms of top, left, right, and bottom, while [EdgeInsetsDirectional] is described in terms of top, start, end, and bottom, where start and end correspond to right and left in right-to-left text and left and right in left-to-right text.
+Flutter 框架中的许多类都提供两个版本：一个面向视觉的变体，以及一个依赖文本方向的变体。例如，[EdgeInsets] 用上、左、右、下来描述，而 [EdgeInsetsDirectional] 用上、start、end、下来描述，其中 start 和 end 在从右到左文本中对应右和左，在从左到右文本中对应左和右。
 
-There are distinct use cases for each of these variants.
+这两种变体各有不同的适用场景。
 
-Text-direction-dependent variants are useful when developing user interfaces that should "flip" with the text direction. For example, a paragraph of text in English will typically be left-aligned and a quote will be indented from the left, while in Arabic it will be right-aligned and indented from the right. Both of these cases are described by the direction-dependent [TextAlign.start] and [EdgeInsetsDirectional.start].
+依赖文本方向的变体适用于开发那些应随文本方向"翻转"的用户界面。例如，一段英语文本通常左对齐，引用内容从左侧缩进；而在阿拉伯语中则右对齐，引用内容从右侧缩进。这两种情形都可以用与方向相关的 [TextAlign.start] 和 [EdgeInsetsDirectional.start] 来描述。
 
-In contrast, the visual variants are useful when the text direction is known and not affected by the reading direction. For example, an application giving driving directions might show a "turn left" arrow on the left and a "turn right" arrow on the right — and would do so whether the application was localized to French (left-to-right) or Hebrew (right-to-left).
+相比之下，面向视觉的变体适用于文本方向已知、且不受阅读方向影响的场景。例如，一个提供驾驶导航的应用可能会在左侧显示"左转"箭头，在右侧显示"右转"箭头——无论该应用本地化为法语（从左到右）还是希伯来语（从右到左），都会如此。
 
-In practice, it is also expected that many developers will only be targeting one language, and in that case it may be simpler to think in visual terms.
+在实践中，也可以预见许多开发者只会面向单一语言，这种情况下按视觉方式思考可能更简单。
 
 ## 枚举值
 
 ### rtl
-The text flows from right to left (e.g. Arabic, Hebrew).
+
+文本从右向左流动（例如阿拉伯语、希伯来语）。
 
 ### ltr
-The text flows from left to right (e.g., English, French).
 
+文本从左向右流动（例如英语、法语）。

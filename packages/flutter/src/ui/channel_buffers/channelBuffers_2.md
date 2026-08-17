@@ -3,9 +3,8 @@ title: channelBuffers
 slug: channelBuffers-variable
 ---
 
-[ChannelBuffers] that allow the storage of messages between the Engine and the Framework.  Typically messages that can't be delivered are stored here until the Framework is able to process them.
+用于在引擎与框架之间存储消息的 [ChannelBuffers]。通常，无法被投递的消息会先存储在这里，直到框架能够处理它们。
 
-See also:
+另请参阅：
 
-- [BinaryMessenger], where [ChannelBuffers] are typically read.
-
+- [BinaryMessenger]，通常从这里读取 [ChannelBuffers]。

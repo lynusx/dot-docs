@@ -3,9 +3,9 @@ title: SemanticsUpdateBuilder
 slug: SemanticsUpdateBuilder-class
 ---
 
-An object that creates [SemanticsUpdate] objects.
+一个用于创建 [SemanticsUpdate] 对象的对象。
 
-Once created, the [SemanticsUpdate] objects can be passed to [PlatformDispatcher.updateSemantics] to update the semantics conveyed to the user.
+创建完成后，[SemanticsUpdate] 对象可传给 [PlatformDispatcher.updateSemantics]，以更新传达给用户的语义信息。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ Once created, the [SemanticsUpdate] objects can be passed to [PlatformDispatcher
 SemanticsUpdateBuilder()
 ```
 
-Creates an empty [SemanticsUpdateBuilder] object.
+创建一个空的 [SemanticsUpdateBuilder] 对象。
 
 ## 实例方法
 
@@ -25,11 +25,11 @@ Creates an empty [SemanticsUpdateBuilder] object.
 SemanticsUpdate build()
 ```
 
-Creates a [SemanticsUpdate] object that encapsulates the updates recorded by this object.
+创建一个 [SemanticsUpdate] 对象，封装此对象所记录的各项更新。
 
-The returned object can be passed to [PlatformDispatcher.updateSemantics] to actually update the semantics retained by the system.
+返回的对象可传给 [PlatformDispatcher.updateSemantics]，以实际更新系统保留的语义信息。
 
-This object is unusable after calling build.
+调用 build 之后，此对象将无法继续使用。
 
 ### updateCustomAction
 
@@ -42,15 +42,15 @@ void updateCustomAction({
 })
 ```
 
-Update the custom semantics action associated with the given `id`.
+更新与给定 `id` 关联的自定义语义操作。
 
-The name of the action exposed to the user is the `label`. For overridden standard actions this value is ignored.
+暴露给用户的操作名称是 `label`。对于重写标准操作的情况，此值会被忽略。
 
-The `hint` should describe what happens when an action occurs, not the manner in which a tap is accomplished. For example, use "delete" instead of "double tap to delete".
+`hint` 应描述执行该操作后会发生什么，而不是描述完成一次点击的方式。例如，应使用"删除"而非"双击以删除"。
 
-The text direction of the `hint` and `label` is the same as the global window.
+`hint` 和 `label` 的文本方向与全局窗口相同。
 
-For overridden standard actions, `overrideId` corresponds with a [SemanticsAction.index] value. For custom actions this argument should not be provided.
+对于重写标准操作的情况，`overrideId` 对应一个 [SemanticsAction.index] 值；对于自定义操作，不应提供此参数。
 
 ### updateNode
 
@@ -102,56 +102,55 @@ void updateNode({
 })
 ```
 
-Update the information associated with the node with the given `id`.
+更新与给定 `id` 关联节点的信息。
 
-The semantics nodes form a tree, with the root of the tree always having an id of zero. The `childrenInTraversalOrder` and `childrenInHitTestOrder` are the ids of the nodes that are immediate children of this node. The former enumerates children in traversal order, and the latter enumerates the same children in the hit test order. The two lists must have the same length and contain the same ids. They may only differ in the order the ids are listed in. For more information about different child orders, see [DebugSemanticsDumpOrder].
+语义节点构成一棵树，树的根节点 id 始终为零。`childrenInTraversalOrder` 和 `childrenInHitTestOrder` 是此节点直接子节点的 id：前者按遍历顺序枚举各子节点，后者按命中测试顺序枚举相同的子节点。这两个列表长度必须相同，且包含相同的 id，只能在 id 的排列顺序上有所不同。关于不同子节点顺序的更多信息，参阅 [DebugSemanticsDumpOrder]。
 
-The system retains the nodes that are currently reachable from the root. A given update need not contain information for nodes that do not change in the update. If a node is not reachable from the root after an update, the node will be discarded from the tree.
+系统会保留当前可从根节点到达的所有节点。某次给定的更新不需要包含未发生变化节点的信息。如果某个节点在一次更新后已无法从根节点到达，该节点会被从树中丢弃。
 
-The `flags` are a bit field of [SemanticsFlag]s that apply to this node.
+`flags` 是应用于此节点的 [SemanticsFlag] 位字段。
 
-The `actions` are a bit field of [SemanticsAction]s that can be undertaken by this node. If the user wishes to undertake one of these actions on this node, the [PlatformDispatcher.onSemanticsActionEvent] will be called with a [SemanticsActionEvent] specifying the action to be performed. Because the semantics tree is maintained asynchronously, the [PlatformDispatcher.onSemanticsActionEvent] callback might be called with an action that is no longer possible.
+`actions` 是此节点可执行的 [SemanticsAction] 位字段。如果用户希望在此节点上执行这些操作之一，会调用 [PlatformDispatcher.onSemanticsActionEvent]，并传入一个指定待执行操作的 [SemanticsActionEvent]。由于语义树是异步维护的，[PlatformDispatcher.onSemanticsActionEvent] 回调被调用时，其指定的操作有可能已不再可行。
 
-The `identifier` is a string that describes the node for UI automation tools that work by querying the accessibility hierarchy, such as Android UI Automator, iOS XCUITest, or Appium. It's not exposed to users.
+`identifier` 是一个字符串，供通过查询无障碍层级来工作的 UI 自动化工具（如 Android UI Automator、iOS XCUITest 或 Appium）用来描述该节点，不会暴露给用户。
 
-The `label` is a string that describes this node. The `value` property describes the current value of the node as a string. The `increasedValue` string will become the `value` string after a [SemanticsAction.increase] action is performed. The `decreasedValue` string will become the `value` string after a [SemanticsAction.decrease] action is performed. The `hint` string describes what result an action performed on this node has. The reading direction of all these strings is given by `textDirection`.
+`label` 是描述此节点的字符串。`value` 属性以字符串形式描述该节点的当前值。执行 [SemanticsAction.increase] 操作后，`value` 字符串会变为 `increasedValue` 字符串；执行 [SemanticsAction.decrease] 操作后，`value` 字符串会变为 `decreasedValue` 字符串。`hint` 字符串描述在此节点上执行某个操作会产生的结果。所有这些字符串的阅读方向由 `textDirection` 给出。
 
-The `labelAttributes`, `valueAttributes`, `hintAttributes`, `increasedValueAttributes`, and `decreasedValueAttributes` are the lists of [StringAttribute] carried by the `label`, `value`, `hint`, `increasedValue`, and `decreasedValue` respectively. Their contents must not be changed during the semantics update.
+`labelAttributes`、`valueAttributes`、`hintAttributes`、`increasedValueAttributes` 和 `decreasedValueAttributes` 分别是 `label`、`value`、`hint`、`increasedValue` 和 `decreasedValue` 所携带的 [StringAttribute] 列表。在此次语义更新期间，它们的内容不得改变。
 
-The `tooltip` is a string that describe additional information when user hover or long press on the backing widget of this semantics node.
+`tooltip` 是一个字符串，描述用户悬停或长按此语义节点所支持组件时的附加信息。
 
-The fields `textSelectionBase` and `textSelectionExtent` describe the currently selected text within `value`. A value of -1 indicates no current text selection base or extent.
+`textSelectionBase` 和 `textSelectionExtent` 字段描述 `value` 内当前被选中的文本，值为 -1 表示当前没有文本选区的起点或终点。
 
-The field `maxValueLength` is used to indicate that an editable text field has a limit on the number of characters entered. If it is -1 there is no limit on the number of characters entered. The field `currentValueLength` indicates how much of that limit has already been used up. When `maxValueLength` is >= 0, `currentValueLength` must also be >= 0, otherwise it should be specified to be -1.
+`maxValueLength` 字段用于表示某个可编辑文本框对输入字符数量存在限制；如果为 -1，表示对输入字符数量没有限制。`currentValueLength` 字段表示该限制已被使用了多少。当 `maxValueLength` >= 0 时，`currentValueLength` 也必须 >= 0，否则应将其指定为 -1。
 
-The field `platformViewId` references the platform view, whose semantics nodes will be added as children to this node. If a platform view is specified, `childrenInHitTestOrder` and `childrenInTraversalOrder` must be empty. A value of -1 indicates that this node is not associated with a platform view.
+`platformViewId` 字段引用了某个平台视图，该视图的语义节点会作为此节点的子节点添加。如果指定了平台视图，`childrenInHitTestOrder` 和 `childrenInTraversalOrder` 必须为空。值为 -1 表示此节点未与任何平台视图关联。
 
-For scrollable nodes `scrollPosition` describes the current scroll position in logical pixel. `scrollExtentMax` and `scrollExtentMin` describe the maximum and minimum in-range values that `scrollPosition` can be. Both or either may be infinity to indicate unbound scrolling. The value for `scrollPosition` can (temporarily) be outside this range, for example during an overscroll. `scrollChildren` is the count of the total number of child nodes that contribute semantics and `scrollIndex` is the index of the first visible child node that contributes semantics.
+对于可滚动节点，`scrollPosition` 以逻辑像素描述当前的滚动位置，`scrollExtentMax` 和 `scrollExtentMin` 描述 `scrollPosition` 可取值范围的最大值和最小值，两者都可以（或其中一个可以）为无穷大，以表示无边界滚动。`scrollPosition` 的值（暂时）可以超出此范围，例如在过度滚动期间。`scrollChildren` 是提供语义信息的子节点总数，`scrollIndex` 是当前第一个可见、且提供语义信息的子节点的索引。
 
-The `traversalParent` specifies the ID of the semantics node that serves as the logical parent of this node for accessibility traversal. This parameter is only used by the web engine to establish parent-child relationships between nodes that are not directly connected in paint order. To ensure correct accessibility traversal, `traversalParent` should be set to the logical traversal parent node ID. This parameter is web-specific because other platforms can complete grafting when generating the semantics tree in traversal order. After grafting, the traversal order and hit-test order will be different, which is acceptable for other platforms. However, the web engine assumes these two orders are exactly the same, so grafting cannot be performed ahead of time on web. Instead, the traversal order is updated in the web engine by setting the `aria-owns` attribute through this parameter. A value of -1 indicates no special traversal parent. This parameter has no effect on other platforms.
+`traversalParent` 指定了在无障碍遍历中作为此节点逻辑父节点的语义节点的 ID。此参数仅由 Web 引擎用于在绘制顺序上未直接相连的节点之间建立父子关系。为确保正确的无障碍遍历，应将 `traversalParent` 设为逻辑遍历父节点的 ID。此参数是 Web 专属的，因为其他平台可以在按遍历顺序生成语义树时完成"嫁接"，嫁接之后遍历顺序和命中测试顺序会有所不同，这对其他平台是可以接受的；但 Web 引擎假定这两种顺序完全相同，因此无法在 Web 上提前完成嫁接，而是通过此参数在 Web 引擎中设置 `aria-owns` 属性来更新遍历顺序。值为 -1 表示没有特殊的遍历父节点。此参数在其他平台上没有任何效果。
 
-The `rect` is the region occupied by this node in its own coordinate system.
+`rect` 是此节点在其自身坐标系中所占据的区域。
 
-The `transform` is a matrix that maps this node's coordinate system into its parent's coordinate system.
+`transform` 是一个将此节点的坐标系映射到其父节点坐标系的矩阵。
 
-The `headingLevel` describes that this node is a heading and the hierarchy level this node represents as a heading. A value of 0 indicates that this node is not a heading. A value of 1 or greater indicates that this node is a heading at the specified level. The valid value range is from 1 to 6, inclusive. This attribute is only used for Web platform, and it will have no effect on other platforms.
+`headingLevel` 描述此节点是一个标题，以及此节点作为标题所代表的层级。值为 0 表示此节点不是标题，值为 1 或更大表示此节点是指定层级的标题，合法取值范围为 1 到 6（含两端）。此属性仅用于 Web 平台，在其他平台上没有任何效果。
 
-The `linkUrl` describes the URI that this node links to. If the node is not a link, this should be an empty string.
+`linkUrl` 描述此节点链接到的 URI。如果该节点不是链接，此值应为空字符串。
 
-The `role` describes the role of this node. Defaults to [SemanticsRole.none] if not set.
+`role` 描述此节点的角色，如果未设置，默认为 [SemanticsRole.none]。
 
-The `locale` describes the language of the content in this node. i.e. label, value, and hint.
+`locale` 描述此节点内容（即 label、value 和 hint）所使用的语言。
 
-If `validationResult` is not null, indicates the result of validating a form field. If null, indicates that the node is not being validated, or that the result is unknown. Form fields that validate user input but do not use this argument should use other ways to communicate validation errors to the user, such as embedding validation error text in the label.
+如果 `validationResult` 非空，表示某个表单字段的校验结果；如果为空，表示该节点未被校验，或校验结果未知。对于校验用户输入、但不使用此参数的表单字段，应使用其他方式向用户传达校验错误，例如将校验错误文本嵌入 label 中。
 
-The `hitTestBehavior` describes how this node should behave during hit testing. When set to [SemanticsHitTestBehavior.defer] (the default), the platform will infer appropriate behavior based on other semantic properties of the node itself (not inherited from parent). Different platforms may implement this differently.
+`hitTestBehavior` 描述此节点在命中测试期间应有的行为。设为 [SemanticsHitTestBehavior.defer]（默认值）时，平台会根据该节点自身的其他语义属性（不从父节点继承）推断出合适的行为，不同平台可能会以不同方式实现这一点。
 
-For example, modal surfaces like dialogs can set this to [SemanticsHitTestBehavior.opaque] to block pointer events from reaching content behind them, while non-interactive decorative elements can set it to [SemanticsHitTestBehavior.transparent] to allow pointer events to pass through.
+例如，对话框等模态界面可以将此值设为 [SemanticsHitTestBehavior.opaque]，阻止指针事件到达其后方的内容；而非交互式的装饰性元素可以将此值设为 [SemanticsHitTestBehavior.transparent]，允许指针事件穿透。
 
-See also:
+另请参阅：
 
 - https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/heading_role
 - https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-level
-- [SemanticsValidationResult], that describes possible values for the `validationResult` argument.
-- [SemanticsHitTestBehavior], which describes how hit testing behaves.
-
+- [SemanticsValidationResult]，描述 `validationResult` 参数的可能取值。
+- [SemanticsHitTestBehavior]，描述命中测试的行为方式。

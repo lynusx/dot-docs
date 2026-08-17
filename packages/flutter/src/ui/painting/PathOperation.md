@@ -3,50 +3,56 @@ title: PathOperation
 slug: PathOperation-enum
 ---
 
-Strategies for combining paths.
+组合路径的几种策略。
 
-See also:
+另请参阅：
 
-- [Path.combine], which uses this enum to decide how to combine two paths.
+- [Path.combine]，使用此枚举来决定如何组合两条路径。
 
 ## 枚举值
 
 ### difference
-Subtract the second path from the first path.
 
-For example, if the two paths are overlapping circles of equal diameter but differing centers, the result would be a crescent portion of the first circle that was not overlapped by the second circle.
+从第一条路径中减去第二条路径。
 
-See also:
+例如，如果两条路径是直径相同但圆心不同的两个重叠圆，结果会是第一个圆中未被第二个圆重叠的那部分新月形区域。
 
-- [reverseDifference], which is the same but subtracting the first path from the second.
+另请参阅：
+
+- [reverseDifference]，操作相同，但方向相反，从第二条路径中减去第一条路径。
 
 ### intersect
-Create a new path that is the intersection of the two paths, leaving the overlapping pieces of the path.
 
-For example, if the two paths are overlapping circles of equal diameter but differing centers, the result would be only the overlapping portion of the two circles.
+创建一条新路径，作为两条路径的交集，保留路径重叠的部分。
 
-See also:
-- [xor], which is the inverse of this operation
+例如，如果两条路径是直径相同但圆心不同的两个重叠圆，结果只会是这两个圆重叠的部分。
+
+另请参阅：
+
+- [xor]，此操作的反操作
 
 ### union
-Create a new path that is the union (inclusive-or) of the two paths.
 
-For example, if the two paths are overlapping circles of equal diameter but differing centers, the result would be a figure-eight like shape matching the outer boundaries of both circles.
+创建一条新路径，作为两条路径的并集（含边界的或运算）。
+
+例如，如果两条路径是直径相同但圆心不同的两个重叠圆，结果会是一个类似数字 8 的形状，与两个圆各自的外边界重合。
 
 ### xor
-Create a new path that is the exclusive-or of the two paths, leaving everything but the overlapping pieces of the path.
 
-For example, if the two paths are overlapping circles of equal diameter but differing centers, the figure-eight like shape less the overlapping parts
+创建一条新路径，作为两条路径的异或，保留除重叠部分之外的所有区域。
 
-See also:
-- [intersect], which is the inverse of this operation
+例如，如果两条路径是直径相同但圆心不同的两个重叠圆，结果就是那个类似数字 8 的形状去掉重叠部分。
+
+另请参阅：
+
+- [intersect]，此操作的反操作
 
 ### reverseDifference
-Subtract the first path from the second path.
 
-For example, if the two paths are overlapping circles of equal diameter but differing centers, the result would be a crescent portion of the second circle that was not overlapped by the first circle.
+从第二条路径中减去第一条路径。
 
-See also:
+例如，如果两条路径是直径相同但圆心不同的两个重叠圆，结果会是第二个圆中未被第一个圆重叠的那部分新月形区域。
 
-- [difference], which is the same but subtracting the second path from the first.
+另请参阅：
 
+- [difference]，操作相同，但方向相反，从第一条路径中减去第二条路径。

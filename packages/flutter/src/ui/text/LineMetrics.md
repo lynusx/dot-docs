@@ -3,11 +3,11 @@ title: LineMetrics
 slug: LineMetrics-class
 ---
 
-[LineMetrics] stores the measurements and statistics of a single line in the paragraph.
+[LineMetrics] 存储段落中单行的度量和统计信息。
 
-The measurements here are for the line as a whole, and represent the maximum extent of the line instead of per-run or per-glyph metrics. For more detailed metrics, see [TextBox] and [Paragraph.getBoxesForRange].
+这里的度量针对整行，代表该行的最大范围，而非按文本片段或按字形的度量。更详细的度量参阅 [TextBox] 和 [Paragraph.getBoxesForRange]。
 
-[LineMetrics] should be obtained directly from the [Paragraph.computeLineMetrics] method.
+应直接从 [Paragraph.computeLineMetrics] 方法获取 [LineMetrics]。
 
 ## 构造函数
 
@@ -27,59 +27,67 @@ LineMetrics({
 })
 ```
 
-Creates a [LineMetrics] object with only the specified values.
+仅使用指定的值创建一个 [LineMetrics] 对象。
 
 ## 实例属性
 
 ### ascent
-The rise from the [baseline] as calculated from the font and style for this line.
 
-This is the final computed ascent and can be impacted by the strut, height, scaling, as well as outlying runs that are very tall.
+此行根据字体和样式计算出的、相对 [baseline] 的上升高度。
 
-The [ascent] is provided as a positive value, even though it is typically defined in fonts as negative. This is to ensure the signage of operations with these metrics directly reflects the intended signage of the value. For example, the y coordinate of the top edge of the line is `baseline - ascent`.
+这是最终计算出的上升高度，会受到 strut、高度、缩放，以及个别过高文本片段的影响。
+
+[ascent] 以正值提供，尽管字体中通常将其定义为负值——这是为了确保对这些度量值的运算符号能直接反映预期的符号含义。例如，该行上边缘的 y 坐标为 `baseline - ascent`。
 
 ### baseline
-The y coordinate of the baseline for this line from the top of the paragraph.
 
-The bottom edge of the paragraph up to and including this line may be obtained through `baseline + descent`.
+此行基线相对于段落顶部的 y 坐标。
+
+段落从顶部到（且包括）此行的下边缘，可以通过 `baseline + descent` 获得。
 
 ### descent
-The drop from the [baseline] as calculated from the font and style for this line.
 
-This is the final computed ascent and can be impacted by the strut, height, scaling, as well as outlying runs that are very tall.
+此行根据字体和样式计算出的、相对 [baseline] 的下降高度。
 
-The y coordinate of the bottom edge of the line is `baseline + descent`.
+这是最终计算出的下降高度，会受到 strut、高度、缩放，以及个别过高文本片段的影响。
+
+该行下边缘的 y 坐标为 `baseline + descent`。
 
 ### hardBreak
-True if this line ends with an explicit line break (e.g. '\n') or is the end of the paragraph. False otherwise.
+
+如果此行以显式换行符（如 `'\n'`）结束，或是该段落的末尾，则为 `true`，否则为 `false`。
 
 ### height
-Total height of the line from the top edge to the bottom edge.
 
-This is equivalent to `round(ascent + descent)`. This value is provided separately due to rounding causing sub-pixel differences from the unrounded values.
+此行从上边缘到下边缘的总高度。
+
+等价于 `round(ascent + descent)`。由于舍入会使该值与未舍入的值之间产生亚像素级差异，因此单独提供此值。
 
 ### left
-The x coordinate of left edge of the line.
 
-The right edge can be obtained with `left + width`.
+此行左边缘的 x 坐标。
+
+右边缘可以通过 `left + width` 获得。
 
 ### lineNumber
-The number of this line in the overall paragraph, with the first line being index zero.
 
-For example, the first line is line 0, second line is line 1.
+此行在整个段落中的行号，第一行的索引为零。
+
+例如，第一行是第 0 行，第二行是第 1 行。
 
 ### unscaledAscent
-The rise from the [baseline] as calculated from the font and style for this line ignoring the [TextStyle.height].
 
-The [unscaledAscent] is provided as a positive value, even though it is typically defined in fonts as negative. This is to ensure the signage of operations with these metrics directly reflects the intended signage of the value.
+此行根据字体和样式计算出的、相对 [baseline] 的上升高度，忽略 [TextStyle.height]。
+
+[unscaledAscent] 以正值提供，尽管字体中通常将其定义为负值——这是为了确保对这些度量值的运算符号能直接反映预期的符号含义。
 
 ### width
-Width of the line from the left edge of the leftmost glyph to the right edge of the rightmost glyph.
 
-This is not the same as the width of the pargraph.
+此行从最左侧字形的左边缘到最右侧字形的右边缘的宽度。
 
-See also:
+这与段落的宽度不同。
 
-- [Paragraph.width], the max width passed in during layout.
-- [Paragraph.longestLine], the width of the longest line in the paragraph.
+另请参阅：
 
+- [Paragraph.width]，布局期间传入的最大宽度。
+- [Paragraph.longestLine]，该段落中最长一行的宽度。

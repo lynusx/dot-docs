@@ -7,5 +7,4 @@ slug: VoidCallback-typedef
 typedef VoidCallback = void Function()
 ```
 
-Signature of callbacks that have no arguments and return no data.
-
+没有参数、不返回任何数据的回调的签名。

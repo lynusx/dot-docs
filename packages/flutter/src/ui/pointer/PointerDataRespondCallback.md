@@ -7,5 +7,4 @@ slug: PointerDataRespondCallback-typedef
 typedef PointerDataRespondCallback = void Function({bool allowPlatformDefault})
 ```
 
-A function that implements the [PointerData.respond] method.
-
+实现 [PointerData.respond] 方法的函数。

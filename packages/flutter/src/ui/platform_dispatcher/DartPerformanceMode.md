@@ -3,21 +3,24 @@ title: DartPerformanceMode
 slug: DartPerformanceMode-enum
 ---
 
-Various performance modes for tuning the Dart VM's GC performance.
+用于调优 Dart VM 垃圾回收性能的各种性能模式。
 
-For the editor of this enum, please keep the order in sync with `Dart_PerformanceMode` in [dart_api.h](https://github.com/dart-lang/sdk/blob/main/runtime/include/dart_api.h#L1302).
+维护此枚举的开发者请注意，其顺序需要与 [dart_api.h](https://github.com/dart-lang/sdk/blob/main/runtime/include/dart_api.h#L1302) 中的 `Dart_PerformanceMode` 保持一致。
 
 ## 枚举值
 
 ### balanced
-This is the default mode that the Dart VM is in.
+
+这是 Dart VM 所处的默认模式。
 
 ### latency
-Optimize for low latency, at the expense of throughput and memory overhead by performing work in smaller batches (requiring more overhead) or by delaying work (requiring more memory). An embedder should not remain in this mode indefinitely.
+
+以吞吐量和内存开销为代价，优化低延迟：通过以更小的批次执行工作（需要更多开销）或延迟执行工作（需要更多内存）来实现。嵌入层不应无限期地停留在此模式下。
 
 ### throughput
-Optimize for high throughput, at the expense of latency and memory overhead by performing work in larger batches with more intervening growth.
+
+以延迟和内存开销为代价，优化高吞吐量：通过以更大的批次、伴随更多中间增长来执行工作实现。
 
 ### memory
-Optimize for low memory, at the expensive of throughput and latency by more frequently performing work.
 
+以吞吐量和延迟为代价，优化低内存占用：通过更频繁地执行工作来实现。

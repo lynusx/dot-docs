@@ -3,9 +3,9 @@ title: SemanticsActionEvent
 slug: SemanticsActionEvent-class
 ---
 
-An event to request a [SemanticsAction] of [type] to be performed on the [SemanticsNode] identified by [nodeId] owned by the [FlutterView] identified by [viewId].
+一个事件，请求在由 [viewId] 标识的 [FlutterView] 所拥有的、由 [nodeId] 标识的 [SemanticsNode] 上执行类型为 [type] 的 [SemanticsAction]。
 
-Used by [SemanticsBinding.performSemanticsAction].
+由 [SemanticsBinding.performSemanticsAction] 使用。
 
 ## 构造函数
 
@@ -20,21 +20,25 @@ const SemanticsActionEvent({
 })
 ```
 
-Creates a [SemanticsActionEvent].
+创建一个 [SemanticsActionEvent]。
 
 ## 实例属性
 
 ### arguments
-Optional arguments for the action.
+
+该操作的可选参数。
 
 ### nodeId
-The id of the [SemanticsNode] on which the action is to be performed.
+
+要在其上执行该操作的 [SemanticsNode] 的 id。
 
 ### type
-The type of action to be performed.
+
+要执行的操作类型。
 
 ### viewId
-The id of the [FlutterView] the [SemanticsNode] identified by [nodeId] is associated with.
+
+由 [nodeId] 标识的 [SemanticsNode] 所关联的 [FlutterView] 的 id。
 
 ## 实例方法
 
@@ -49,5 +53,4 @@ SemanticsActionEvent copyWith({
 })
 ```
 
-Create a clone of the [SemanticsActionEvent] but with provided parameters replaced.
-
+创建此 [SemanticsActionEvent] 的一个克隆，并替换提供的参数。

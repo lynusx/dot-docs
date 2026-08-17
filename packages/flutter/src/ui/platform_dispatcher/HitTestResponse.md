@@ -3,12 +3,12 @@ title: HitTestResponse
 slug: HitTestResponse-class
 ---
 
-The results of hit testing a view at a specific position.
+在特定位置对某个 view 进行命中测试的结果。
 
-See also:
+另请参阅：
 
-- [PlatformDispatcher.onHitTest], the callback that the platform invokes to hit test a view at a specific position.
-- [HitTestRequest], the request to hit test a view at a specific position.
+- [PlatformDispatcher.onHitTest]，平台为在特定位置对某个 view 进行命中测试而调用的回调。
+- [HitTestRequest]，在特定位置对某个 view 进行命中测试的请求。
 
 ## 构造函数
 
@@ -18,19 +18,20 @@ See also:
 const HitTestResponse({required bool hasPlatformView})
 ```
 
-Creates a hit test response.
+创建一个命中测试响应。
 
 ## 静态属性
 
 ### empty
-A response with no hit entries.
+
+一个不包含任何命中条目的响应。
 
 ## 实例属性
 
 ### hasPlatformView
-Whether the hit test result contains a platform view.
 
-See also:
+该命中测试结果是否包含一个平台视图。
 
-- [NativeHitTestTarget], the Flutter framework mixin that represents a hit test target backed by a platform view.
+另请参阅：
 
+- [NativeHitTestTarget]，Flutter 框架中表示一个由平台视图支持的命中测试目标的 mixin。

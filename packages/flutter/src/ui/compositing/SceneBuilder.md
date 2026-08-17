@@ -3,17 +3,17 @@ title: SceneBuilder
 slug: SceneBuilder-class
 ---
 
-Builds a [Scene] containing the given visuals.
+构建一个包含给定视觉内容的 [Scene]。
 
-A [Scene] can then be rendered using [FlutterView.render].
+构建出的 [Scene] 可以使用 [FlutterView.render] 进行渲染。
 
-To draw graphical operations onto a [Scene], first create a [Picture] using a [PictureRecorder] and a [Canvas], and then add it to the scene using [addPicture].
+要将图形操作绘制到 [Scene] 上，需先使用 [PictureRecorder] 和 [Canvas] 创建一个 [Picture]，再通过 [addPicture] 将其添加到场景中。
 
-## Use with the Flutter framework
+## 与 Flutter 框架配合使用
 
-The Flutter framework's [RendererBinding] provides a hook for creating [SceneBuilder] objects ([RendererBinding.createSceneBuilder]) that allows tests to hook into the scene creation logic. When creating a [SceneBuilder] in the context of the Flutter framework, consider calling [RendererBinding.createSceneBuilder] instead of calling the [SceneBuilder.new] constructor directly.
+Flutter 框架的 [RendererBinding] 提供了一个创建 [SceneBuilder] 对象的钩子（[RendererBinding.createSceneBuilder]），使测试能够介入场景创建逻辑。在 Flutter 框架的上下文中创建 [SceneBuilder] 时，应考虑调用 [RendererBinding.createSceneBuilder]，而不是直接调用 [SceneBuilder.new] 构造函数。
 
-This does not apply when using the `dart:ui` API directly, without using the Flutter framework bindings, `flutter_test` framework, et al.
+直接使用 `dart:ui` API、不经过 Flutter 框架绑定或 `flutter_test` 框架等场景，则不适用此建议。
 
 ## 实例方法
 
@@ -23,19 +23,20 @@ This does not apply when using the `dart:ui` API directly, without using the Flu
 void addPerformanceOverlay(int enabledOptions, Rect bounds)
 ```
 
-Adds an object to the scene that displays performance statistics.
+向场景中添加一个用于显示性能统计信息的对象。
 
-Useful during development to assess the performance of the application. The enabledOptions controls which statistics are displayed. The bounds controls where the statistics are displayed.
+此功能在开发期间用于评估应用的性能。`enabledOptions` 控制显示哪些统计信息，`bounds` 控制在何处显示这些统计信息。
 
-enabledOptions is a bit field with the following bits defined:
-- 0x01: displayRasterizerStatistics - show raster thread frame time
-- 0x02: visualizeRasterizerStatistics - graph raster thread frame times
-- 0x04: displayEngineStatistics - show UI thread frame time
-- 0x08: visualizeEngineStatistics - graph UI thread frame times Set enabledOptions to 0x0F to enable all the currently defined features.
+`enabledOptions` 是一个位字段，定义了以下位：
 
-The "UI thread" is the thread that includes all the execution of the main Dart isolate (the isolate that can call [FlutterView.render]). The UI thread frame time is the total time spent executing the [PlatformDispatcher.onBeginFrame] callback. The "raster thread" is the thread (running on the CPU) that subsequently processes the [Scene] provided by the Dart code to turn it into GPU commands and send it to the GPU.
+- 0x01：displayRasterizerStatistics —— 显示光栅线程帧时间
+- 0x02：visualizeRasterizerStatistics —— 以图形方式呈现光栅线程帧时间
+- 0x04：displayEngineStatistics —— 显示 UI 线程帧时间
+- 0x08：visualizeEngineStatistics —— 以图形方式呈现 UI 线程帧时间。将 `enabledOptions` 设为 0x0F 即可启用当前定义的全部功能。
 
-See also the [PerformanceOverlayOption] enum in the rendering library. for more details.
+"UI 线程"是包含主 Dart isolate（即能够调用 [FlutterView.render] 的 isolate）全部执行过程的线程。UI 线程帧时间是执行 [PlatformDispatcher.onBeginFrame] 回调所花费的总时间。"光栅线程"是（在 CPU 上运行的）线程，负责随后处理 Dart 代码提供的 [Scene]，将其转换为 GPU 命令并发送给 GPU。
+
+更多详情另请参阅 rendering 库中的 [PerformanceOverlayOption] 枚举。
 
 ### addPicture
 
@@ -48,13 +49,13 @@ void addPicture(
 })
 ```
 
-Adds a [Picture] to the scene.
+向场景中添加一个 [Picture]。
 
-The picture is rasterized at the given `offset`.
+该 Picture 会在给定的 `offset` 处进行栅格化。
 
-The rendering _may_ be cached to reduce the cost of painting the picture if it is reused in subsequent frames. Whether a picture is cached or not depends on the backend implementation. When caching is considered, the choice to cache or not cache is a heuristic based on how often the picture is being painted and the cost of painting the picture. To disable this caching, set `willChangeHint` to true. To force the caching to happen (in backends that do caching), set `isComplexHint` to true. When both are set, `willChangeHint` prevails.
+如果该 Picture 在后续帧中被重复使用，渲染结果*可能*会被缓存，以降低绘制该 Picture 的开销。是否缓存取决于具体后端实现。在考虑是否缓存时，会根据该 Picture 被绘制的频率及绘制开销进行启发式判断。要禁用此缓存，可将 `willChangeHint` 设为 `true`；要强制启用缓存（对于支持缓存的后端），可将 `isComplexHint` 设为 `true`。两者同时设置时，以 `willChangeHint` 为准。
 
-In general, setting these hints is not very useful. Backends that cache pictures only do so for pictures that have been rendered three times already; setting `willChangeHint` to true to avoid caching an animating picture that changes every frame is therefore redundant, the picture wouldn't have been cached anyway. Similarly, backends that cache pictures are relatively aggressive about doing so, such that any image complicated enough to warrant caching is probably already being cached even without `isComplexHint` being set to true.
+一般来说，设置这些提示参数的实际作用不大。支持缓存 Picture 的后端只会对已渲染过三次的 Picture 进行缓存，因此为了避免缓存一个每帧都在变化的动画 Picture 而将 `willChangeHint` 设为 `true` 是多余的——该 Picture 本来就不会被缓存。同样，支持缓存 Picture 的后端在判断是否缓存时相对积极，因此任何复杂到值得缓存的图像，即使不将 `isComplexHint` 设为 `true`，也很可能已经被缓存了。
 
 ### addPlatformView
 
@@ -67,17 +68,17 @@ void addPlatformView(
 })
 ```
 
-Adds a platform view (e.g an iOS UIView) to the scene.
+向场景中添加一个平台视图（例如 iOS 的 UIView）。
 
-On iOS this layer splits the current output surface into two surfaces, one for the scene nodes preceding the platform view, and one for the scene nodes following the platform view.
+在 iOS 上，该图层会把当前的输出 surface 拆分为两个 surface：一个用于该平台视图之前的场景节点，另一个用于该平台视图之后的场景节点。
 
-## Performance impact
+## 性能影响
 
-Adding an additional surface doubles the amount of graphics memory directly used by Flutter for output buffers. Quartz might allocated extra buffers for compositing the Flutter surfaces and the platform view.
+添加额外的 surface 会使 Flutter 直接用于输出缓冲区的图形内存量翻倍。Quartz 可能会为合成 Flutter surface 与平台视图分配额外的缓冲区。
 
-With a platform view in the scene, Quartz has to composite the two Flutter surfaces and the embedded UIView. In addition to that, on iOS versions greater than 9, the Flutter frames are synchronized with the UIView frames adding additional performance overhead.
+场景中存在平台视图时，Quartz 必须合成两个 Flutter surface 以及嵌入的 UIView。此外，在高于 iOS 9 的系统版本上，Flutter 帧会与 UIView 帧同步，带来额外的性能开销。
 
-The `offset` argument is not used for iOS and Android.
+`offset` 参数在 iOS 和 Android 上不会被使用。
 
 ### addRetained
 
@@ -85,11 +86,11 @@ The `offset` argument is not used for iOS and Android.
 void addRetained(EngineLayer retainedLayer)
 ```
 
-Add a retained engine layer subtree from previous frames.
+添加一个来自先前帧、被保留（retained）的引擎图层子树。
 
-All the engine layers that are in the subtree of the retained layer will be automatically appended to the current engine layer tree.
+该保留图层子树中的所有引擎图层，都会自动追加到当前的引擎图层树中。
 
-Therefore, when implementing a subclass of the [Layer] concept defined in the rendering layer of Flutter's framework, once this is called, there's no need to call [Layer.addToScene] for its children layers.
+因此，在实现 Flutter 框架渲染层中定义的 [Layer] 概念的子类时，一旦调用了此方法，就不需要再为其子图层调用 [Layer.addToScene]。
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
@@ -106,11 +107,11 @@ void addTexture(
 })
 ```
 
-Adds a backend texture to the scene.
+向场景中添加一个后端纹理。
 
-The texture is scaled to the given size and rasterized at the given offset.
+该纹理会被缩放到给定的大小，并在给定的偏移处进行栅格化。
 
-If `freeze` is true the texture that is added to the scene will not be updated with new frames. `freeze` is used when resizing an embedded Android view: When resizing an Android view there is a short period during which the framework cannot tell if the newest texture frame has the previous or new size, to workaround this the framework "freezes" the texture just before resizing the Android view and un-freezes it when it is certain that a frame with the new size is ready.
+如果 `freeze` 为 `true`，则添加到场景中的纹理不会随新帧更新。`freeze` 用于调整已嵌入 Android 视图的大小时的场景：在调整 Android 视图大小时，有一段短暂时间框架无法判断最新的纹理帧使用的是旧尺寸还是新尺寸；为规避此问题，框架会在调整 Android 视图大小前先"冻结"该纹理，并在确认某一帧已采用新尺寸后再解除冻结。
 
 ### build
 
@@ -118,11 +119,11 @@ If `freeze` is true the texture that is added to the scene will not be updated w
 Scene build()
 ```
 
-Finishes building the scene.
+完成场景的构建。
 
-Returns a [Scene] containing the objects that have been added to this scene builder. The [Scene] can then be displayed on the screen with [FlutterView.render].
+返回一个 [Scene]，其中包含已添加到此场景构建器中的对象。随后可使用 [FlutterView.render] 将该 [Scene] 显示在屏幕上。
 
-After calling this function, the scene builder object is invalid and cannot be used further.
+调用此函数后，该场景构建器对象即失效，无法继续使用。
 
 ### pop
 
@@ -130,9 +131,9 @@ After calling this function, the scene builder object is invalid and cannot be u
 void pop()
 ```
 
-Ends the effect of the most recently pushed operation.
+结束最近一次入栈操作的效果。
 
-Internally the scene builder maintains a stack of operations. Each of the operations in the stack applies to each of the objects added to the scene. Calling this function removes the most recently added operation from the stack.
+场景构建器内部维护一个操作栈，栈中的每个操作都会应用于添加到场景中的每个对象。调用此函数会从栈中移除最近添加的操作。
 
 ### pushBackdropFilter
 
@@ -145,19 +146,19 @@ BackdropFilterEngineLayer pushBackdropFilter(
 })
 ```
 
-Pushes a backdrop filter operation onto the operation stack.
+将一个背景滤镜操作压入操作栈。
 
-The given filter is applied to the current contents of the scene as far back as the most recent save layer and rendered back to the scene using the indicated [blendMode] prior to rasterizing the child layers.
+在栅格化子图层之前，给定的滤镜会应用到场景中回溯至最近一次保存图层为止的当前内容上，并使用指定的 [blendMode] 重新渲染回场景中。
 
-If [backdropId] is provided and not null, then this value is treated as a unique identifier for the backdrop. When the first backdrop filter with a given id is processed during rasterization, the state of the backdrop is recorded and cached. All subsequent backdrop filters with the same identifier will apply their filter to the cached backdrop. The correct usage of the backdrop id has the benefit of dramatically improving performance for applications with multiple backdrop filters. For example, an application that uses a backdrop blur filter for each item in a list view should set all filters to have the same backdrop id.
+如果提供了非空的 [backdropId]，该值会被视为背景的唯一标识符。在栅格化期间，第一次处理具有给定 id 的背景滤镜时，会记录并缓存背景的状态；之后所有具有相同标识符的背景滤镜都会将其滤镜应用到该缓存的背景上。正确使用 backdrop id 能够显著提升带有多个背景滤镜的应用的性能。例如，某个应用为列表视图中的每一项都使用了背景模糊滤镜，就应该让所有滤镜使用相同的 backdrop id。
 
-If overlapping backdrop filters use the same backdropId, then each filter will apply to the backdrop before the overlapping filter components were rendered.
+如果多个重叠的背景滤镜使用相同的 backdropId，那么每个滤镜都会应用到重叠滤镜组件渲染之前的背景上。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack.
+有关操作栈的详情参阅 [pop]。
 
 ### pushClipPath
 
@@ -169,15 +170,15 @@ ClipPathEngineLayer pushClipPath(
 })
 ```
 
-Pushes a path clip operation onto the operation stack.
+将一个路径裁剪操作压入操作栈。
 
-Rasterization outside the given path is discarded.
+给定路径之外的栅格化内容会被丢弃。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack. See [Clip] for different clip modes. By default, the clip will be anti-aliased (clip = [Clip.antiAlias]).
+有关操作栈的详情参阅 [pop]。不同裁剪模式参阅 [Clip]。默认情况下，裁剪会启用抗锯齿（clip = [Clip.antiAlias]）。
 
 ### pushClipRRect
 
@@ -189,15 +190,15 @@ ClipRRectEngineLayer pushClipRRect(
 })
 ```
 
-Pushes a rounded-rectangular clip operation onto the operation stack.
+将一个圆角矩形裁剪操作压入操作栈。
 
-Rasterization outside the given rounded rectangle is discarded.
+给定圆角矩形之外的栅格化内容会被丢弃。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack, and [Clip] for different clip modes. By default, the clip will be anti-aliased (clip = [Clip.antiAlias]).
+有关操作栈的详情参阅 [pop]，不同裁剪模式参阅 [Clip]。默认情况下，裁剪会启用抗锯齿（clip = [Clip.antiAlias]）。
 
 ### pushClipRSuperellipse
 
@@ -209,15 +210,15 @@ ClipRSuperellipseEngineLayer pushClipRSuperellipse(
 })
 ```
 
-Pushes a rounded-superellipse clip operation onto the operation stack.
+将一个圆角超椭圆裁剪操作压入操作栈。
 
-Rasterization outside the given rounded superellipse is discarded.
+给定圆角超椭圆之外的栅格化内容会被丢弃。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack, and [Clip] for different clip modes. By default, the clip will be anti-aliased (clip = [Clip.antiAlias]).
+有关操作栈的详情参阅 [pop]，不同裁剪模式参阅 [Clip]。默认情况下，裁剪会启用抗锯齿（clip = [Clip.antiAlias]）。
 
 ### pushClipRect
 
@@ -229,15 +230,15 @@ ClipRectEngineLayer pushClipRect(
 })
 ```
 
-Pushes a rectangular clip operation onto the operation stack.
+将一个矩形裁剪操作压入操作栈。
 
-Rasterization outside the given rectangle is discarded.
+给定矩形之外的栅格化内容会被丢弃。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack, and [Clip] for different clip modes. By default, the clip will be anti-aliased (clip = [Clip.antiAlias]).
+有关操作栈的详情参阅 [pop]，不同裁剪模式参阅 [Clip]。默认情况下，裁剪会启用抗锯齿（clip = [Clip.antiAlias]）。
 
 ### pushColorFilter
 
@@ -248,15 +249,15 @@ ColorFilterEngineLayer pushColorFilter(
 })
 ```
 
-Pushes a color filter operation onto the operation stack.
+将一个颜色滤镜操作压入操作栈。
 
-The given color is applied to the objects' rasterization using the given blend mode.
+给定颜色会使用给定的混合模式应用到对象的栅格化结果上。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack.
+有关操作栈的详情参阅 [pop]。
 
 ### pushImageFilter
 
@@ -268,15 +269,15 @@ ImageFilterEngineLayer pushImageFilter(
 })
 ```
 
-Pushes an image filter operation onto the operation stack.
+将一个图像滤镜操作压入操作栈。
 
-The given filter is applied to the children's rasterization before compositing them into the scene.
+给定滤镜会在子对象的栅格化结果合成进场景之前，先应用到这些结果上。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack.
+有关操作栈的详情参阅 [pop]。
 
 ### pushOffset
 
@@ -288,15 +289,15 @@ OffsetEngineLayer pushOffset(
 })
 ```
 
-Pushes an offset operation onto the operation stack.
+将一个偏移操作压入操作栈。
 
-This is equivalent to [pushTransform] with a matrix with only translation.
+这等价于使用一个只含平移分量的矩阵调用 [pushTransform]。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack.
+有关操作栈的详情参阅 [pop]。
 
 ### pushOpacity
 
@@ -308,15 +309,15 @@ OpacityEngineLayer pushOpacity(
 })
 ```
 
-Pushes an opacity operation onto the operation stack.
+将一个不透明度操作压入操作栈。
 
-The given alpha value is blended into the alpha value of the objects' rasterization. An alpha value of 0 makes the objects entirely invisible. An alpha value of 255 has no effect (i.e., the objects retain the current opacity).
+给定的 alpha 值会与对象栅格化结果的 alpha 值混合。alpha 值为 0 会使对象完全不可见；alpha 值为 255 则不产生任何效果（即对象保持当前的不透明度）。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack.
+有关操作栈的详情参阅 [pop]。
 
 ### pushShaderMask
 
@@ -330,15 +331,15 @@ ShaderMaskEngineLayer pushShaderMask(
 })
 ```
 
-Pushes a shader mask operation onto the operation stack.
+将一个着色器遮罩操作压入操作栈。
 
-The given shader is applied to the object's rasterization in the given rectangle using the given blend mode.
+给定的着色器会使用给定的混合模式，应用到给定矩形范围内对象的栅格化结果上。
 
 {@macro dart.ui.sceneBuilder.oldLayer}
 
 {@macro dart.ui.sceneBuilder.oldLayerVsRetained}
 
-See [pop] for details about the operation stack.
+有关操作栈的详情参阅 [pop]。
 
 ### pushTransform
 
@@ -349,21 +350,20 @@ TransformEngineLayer pushTransform(
 })
 ```
 
-Pushes a transform operation onto the operation stack.
+将一个变换操作压入操作栈。
 
-The objects are transformed by the given matrix before rasterization.
+对象在栅格化之前会先经过给定矩阵的变换。
 
 {@template dart.ui.sceneBuilder.oldLayer}
-If `oldLayer` is not null the engine will attempt to reuse the resources allocated for the old layer when rendering the new layer. This is purely an optimization. It has no effect on the correctness of rendering.
+如果 `oldLayer` 不为空，引擎在渲染新图层时会尝试复用为旧图层分配的资源。这纯粹是一种性能优化，不影响渲染的正确性。
 {@endtemplate}
 
 {@template dart.ui.sceneBuilder.oldLayerVsRetained}
-Passing a layer to [addRetained] or as `oldLayer` argument to a push method counts as _usage_. A layer can be used no more than once in a scene. For example, it may not be passed simultaneously to two push methods, or to a push method and to `addRetained`.
+将某个图层传给 [addRetained]，或作为 push 方法的 `oldLayer` 参数传入，都算作一次*使用*。一个图层在一个场景中最多只能被使用一次。例如，不能同时把它传给两个 push 方法，或者同时传给一个 push 方法和 `addRetained`。
 
-When a layer is passed to [addRetained] all descendant layers are also considered as used in this scene. The same single-usage restriction applies to descendants.
+当某个图层被传给 [addRetained] 时，其所有后代图层在此场景中也会被视为已使用，同样的单次使用限制也适用于这些后代图层。
 
-When a layer is passed as an `oldLayer` argument to a push method, it may no longer be used in subsequent frames. If you would like to continue reusing the resources associated with the layer, store the layer object returned by the push method and use that in the next frame instead of the original object.
+当某个图层作为 `oldLayer` 参数传给 push 方法时，它在后续帧中将不能再被使用。如果希望继续复用该图层关联的资源，应保存 push 方法返回的图层对象，并在下一帧中使用该返回对象，而不是原始对象。
 {@endtemplate}
 
-See [pop] for details about the operation stack.
-
+有关操作栈的详情参阅 [pop]。

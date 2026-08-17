@@ -3,9 +3,9 @@ title: UniformFloatSlot
 slug: UniformFloatSlot-class
 ---
 
-A binding to a uniform of type float. Calling [set] on this object updates a float uniform's value.
+对一个 float 类型 uniform 的绑定。对此对象调用 [set] 会更新该 float uniform 的值。
 
-Example:
+示例：
 
 ```dart
 void updateShader(ui.FragmentShader shader) {
@@ -15,19 +15,22 @@ void updateShader(ui.FragmentShader shader) {
 }
 ```
 
-See also: [FragmentShader.getUniformFloat] - How [UniformFloatSlot] instances are acquired.
+另请参阅：[FragmentShader.getUniformFloat]——[UniformFloatSlot] 实例的获取方式。
 
 ## 实例属性
 
 ### index
-The offset into the bound uniform. For example, 1 for `.y` or 2 for `.b`.
+
+在所绑定 uniform 中的偏移量。例如，`.y` 对应 1，`.b` 对应 2。
 
 ### name
-The name of the bound uniform.
+
+所绑定 uniform 的名称。
 
 ### shaderIndex
-no setter
-VisibleForTesting: This is the index one would use with [FragmentShader.setFloat] for this uniform.
+
+无设置器（no setter）
+仅用于测试可见（VisibleForTesting）：这是在 [FragmentShader.setFloat] 中用于此 uniform 的索引。
 
 ## 实例方法
 
@@ -37,5 +40,4 @@ VisibleForTesting: This is the index one would use with [FragmentShader.setFloat
 void set(double val)
 ```
 
-Set the float value of the bound uniform.
-
+设置所绑定 uniform 的 float 值。

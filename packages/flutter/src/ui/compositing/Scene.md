@@ -3,11 +3,11 @@ title: Scene
 slug: Scene-class
 ---
 
-An opaque object representing a composited scene.
+表示一个已合成场景的不透明对象。
 
-To create a Scene object, use a [SceneBuilder].
+要创建一个 Scene 对象，请使用 [SceneBuilder]。
 
-Scene objects can be displayed on the screen using the [FlutterView.render] method.
+可以使用 [FlutterView.render] 方法在屏幕上显示 Scene 对象。
 
 ## 实例方法
 
@@ -17,11 +17,11 @@ Scene objects can be displayed on the screen using the [FlutterView.render] meth
 void dispose()
 ```
 
-Releases the resources used by this scene.
+释放此场景所占用的资源。
 
-After calling this function, the scene is cannot be used further.
+调用此函数后，该场景将无法继续使用。
 
-This can't be a leaf call because the native function calls Dart API (Dart_SetNativeInstanceField).
+由于该原生函数会调用 Dart API（`Dart_SetNativeInstanceField`），因此不能是叶子调用。
 
 ### toImage
 
@@ -29,11 +29,11 @@ This can't be a leaf call because the native function calls Dart API (Dart_SetNa
 Future<Image> toImage(int width, int height)
 ```
 
-Creates a raster image representation of the current state of the scene.
+创建当前场景状态的一份栅格图像表示。
 
-This is a slow operation that is performed on a background thread.
+这是一个耗时较长的操作，在后台线程上执行。
 
-Callers must dispose the [Image] when they are done with it. If the result will be shared with other methods or classes, [Image.clone] should be used and each handle created must be disposed.
+调用方在用完 [Image] 后必须将其释放（dispose）。如果结果会与其他方法或类共享，应使用 [Image.clone]，并且创建的每个句柄都必须单独释放。
 
 ### toImageSync
 
@@ -41,7 +41,6 @@ Callers must dispose the [Image] when they are done with it. If the result will 
 Image toImageSync(int width, int height)
 ```
 
-Synchronously creates a handle to an image from this scene.
+同步创建此场景图像的一个句柄。
 
 {@macro dart.ui.painting.Picture.toImageSync}
-

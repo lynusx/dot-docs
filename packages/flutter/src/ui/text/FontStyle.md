@@ -3,17 +3,18 @@ title: FontStyle
 slug: FontStyle-enum
 ---
 
-Whether to use the italic type variation of glyphs in the font.
+是否使用该字体中字形的斜体变体。
 
-Some modern fonts allow this to be selected in a more fine-grained manner. See [FontVariation.italic] for details.
+一些现代字体支持以更细粒度的方式选择这一点，详情参阅 [FontVariation.italic]。
 
-Italic type is distinct from slanted glyphs. To control the slant of a glyph, consider the [FontVariation.slant] font feature.
+斜体（italic type）与倾斜字形（slanted glyphs）不同。要控制字形的倾斜角度，可考虑使用 [FontVariation.slant] 字体特性。
 
 ## 枚举值
 
 ### normal
-Use the upright ("Roman") glyphs.
+
+使用直立（"罗马体"）字形。
 
 ### italic
-Use glyphs that have a more pronounced angle and typically a cursive style ("italic type").
 
+使用角度更明显、通常呈手写风格的字形（"斜体"）。

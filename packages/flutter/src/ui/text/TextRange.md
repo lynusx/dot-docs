@@ -3,7 +3,7 @@ title: TextRange
 slug: TextRange-class
 ---
 
-A range of characters in a string of text.
+文本字符串中的一段字符范围。
 
 ## 构造函数
 
@@ -13,13 +13,13 @@ A range of characters in a string of text.
 const TextRange({required int start, required int end})
 ```
 
-Creates a text range.
+创建一个文本范围。
 
-The [start] and [end] arguments must not be null. Both the [start] and [end] must either be greater than or equal to zero or both exactly -1.
+[start] 和 [end] 参数不能为空，两者必须都大于或等于零，或者都恰好为 -1。
 
-The text included in the range includes the character at [start], but not the one at [end].
+此范围所包含的文本包括 [start] 处的字符，但不包括 [end] 处的字符。
 
-Instead of creating an empty text range, consider using the [empty] constant.
+不要创建一个空文本范围，可考虑使用 [empty] 常量。
 
 ### collapsed
 
@@ -27,38 +27,44 @@ Instead of creating an empty text range, consider using the [empty] constant.
 const TextRange.collapsed(int offset)
 ```
 
-A text range that starts and ends at offset.
+一个起点和终点都在 offset 处的文本范围。
 
-The [offset] argument must be non-null and greater than or equal to -1.
+[offset] 参数不能为空，且必须大于或等于 -1。
 
 ## 静态属性
 
 ### empty
-A text range that contains nothing and is not in the text.
+
+一个不包含任何内容、且不在文本中的文本范围。
 
 ## 实例属性
 
 ### end
-The next index after the characters in this range.
 
-If [start] and [end] are both -1, the text range is empty.
+此范围内字符之后紧接的下一个索引。
+
+如果 [start] 和 [end] 都为 -1，此文本范围为空。
 
 ### isCollapsed
-no setter
-Whether this range is empty (but still potentially placed inside the text).
+
+无设置器（no setter）
+此范围是否为空（但仍可能被放置在文本内部）。
 
 ### isNormalized
-no setter
-Whether the start of this range precedes the end.
+
+无设置器（no setter）
+此范围的起点是否在终点之前。
 
 ### isValid
-no setter
-Whether this range represents a valid position in the text.
+
+无设置器（no setter）
+此范围是否代表文本中的一个合法位置。
 
 ### start
-The index of the first character in the range.
 
-If [start] and [end] are both -1, the text range is empty.
+此范围内第一个字符的索引。
+
+如果 [start] 和 [end] 都为 -1，此文本范围为空。
 
 ## 实例方法
 
@@ -68,7 +74,7 @@ If [start] and [end] are both -1, the text range is empty.
 String textAfter(String text)
 ```
 
-The text after this range.
+此范围之后的文本。
 
 ### textBefore
 
@@ -76,7 +82,7 @@ The text after this range.
 String textBefore(String text)
 ```
 
-The text before this range.
+此范围之前的文本。
 
 ### textInside
 
@@ -84,5 +90,4 @@ The text before this range.
 String textInside(String text)
 ```
 
-The text inside this range.
-
+此范围内部的文本。

@@ -3,19 +3,19 @@ title: FrameData
 slug: FrameData-class
 ---
 
-Additional data available on each flutter frame.
+每个 Flutter 帧上可用的附加数据。
 
-See also:
+另请参阅：
 
-- [Window.frameData] and [PlatformDispatcher.frameData], which expose the frame data for the current frame.
-- [PlatformDispatcher.onFrameDataChanged], which notifies listeners when a window's frame data has changed.
+- [Window.frameData] 和 [PlatformDispatcher.frameData]，暴露当前帧的帧数据。
+- [PlatformDispatcher.onFrameDataChanged]，当某个窗口的帧数据发生变化时通知监听方。
 
 ## 实例属性
 
 ### frameNumber
-The number of the current frame.
 
-This number monotonically increases, but doesn't necessarily start at a particular value.
+当前帧的编号。
 
-If not provided, defaults to -1.
+此数字单调递增，但不一定从某个特定值开始。
 
+如果未提供，默认为 -1。

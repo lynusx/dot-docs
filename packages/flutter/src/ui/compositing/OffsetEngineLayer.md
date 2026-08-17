@@ -3,9 +3,8 @@ title: OffsetEngineLayer
 slug: OffsetEngineLayer-class
 ---
 
-An opaque handle to an offset engine layer.
+偏移引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushOffset].
+此类的实例由 [SceneBuilder.pushOffset] 创建。
 
 {@macro dart.ui.sceneBuilder.oldLayerCompatibility}
-

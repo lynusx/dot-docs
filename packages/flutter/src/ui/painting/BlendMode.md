@@ -3,343 +3,371 @@ title: BlendMode
 slug: BlendMode-enum
 ---
 
-Algorithms to use when painting on the canvas.
+在画布上绘制时使用的算法。
 
-When drawing a shape or image onto a canvas, different algorithms can be used to blend the pixels. The different values of [BlendMode] specify different such algorithms.
+在画布上绘制形状或图像时，可以使用不同的算法来混合像素。[BlendMode] 的各个取值指定了这些不同的算法。
 
-Each algorithm has two inputs, the _source_, which is the image being drawn, and the _destination_, which is the image into which the source image is being composited. The destination is often thought of as the _background_. The source and destination both have four color channels, the red, green, blue, and alpha channels. These are typically represented as numbers in the range 0.0 to 1.0. The output of the algorithm also has these same four channels, with values computed from the source and destination.
+每种算法都有两个输入：_源（source）_，即正在绘制的图像；_目标（destination）_，即源图像要合成到的那个图像。目标通常被理解为*背景*。源和目标都有四个颜色通道：红、绿、蓝、alpha（透明度），通常用 0.0 到 1.0 范围内的数字表示。算法的输出同样有这四个通道，其值由源和目标计算得出。
 
-The documentation of each value below describes how the algorithm works. In each case, an image shows the output of blending a source image with a destination image. In the images below, the destination is represented by an image with horizontal lines and an opaque landscape photograph, and the source is represented by an image with vertical lines (the same lines but rotated) and a bird clip-art image. The [src] mode shows only the source image, and the [dst] mode shows only the destination image. In the documentation below, the transparency is illustrated by a checkerboard pattern. The [clear] mode drops both the source and destination, resulting in an output that is entirely transparent (illustrated by a solid checkerboard pattern).
+下面每个取值的文档都描述了该算法的工作方式。每种情况都配有一张展示源图像与目标图像混合结果的图片。在这些图片中，目标由一张带水平线条、不透明的风景照片表示，源由一张带竖直线条（旋转后的同一组线条）以及一张小鸟剪贴画图案的图片表示。[src] 模式只显示源图像，[dst] 模式只显示目标图像。下面的文档中，透明度用棋盘格图案表示。[clear] 模式会丢弃源和目标，结果完全透明（用纯棋盘格图案表示）。
 
-The horizontal and vertical bars in these images show the red, green, and blue channels with varying opacity levels, then all three color channels together with those same varying opacity levels, then all three color channels set to zero with those varying opacity levels, then two bars showing a red/green/blue repeating gradient, the first with full opacity and the second with partial opacity, and finally a bar with the three color channels set to zero but the opacity varying in a repeating gradient.
+这些图片中的水平和垂直色条依次展示：不同不透明度下的红、绿、蓝通道；不同不透明度下三个颜色通道叠加的效果；不透明度不同但三个颜色通道都为零的效果；两条展示红/绿/蓝重复渐变的色条（第一条完全不透明，第二条部分不透明）；最后一条三个颜色通道都为零、但不透明度呈重复渐变的色条。
 
-## Application to the [Canvas] API
+## 在 [Canvas] API 中的应用
 
-When using [Canvas.saveLayer] and [Canvas.restore], the blend mode of the [Paint] given to the [Canvas.saveLayer] will be applied when [Canvas.restore] is called. Each call to [Canvas.saveLayer] introduces a new layer onto which shapes and images are painted; when [Canvas.restore] is called, that layer is then composited onto the parent layer, with the source being the most-recently-drawn shapes and images, and the destination being the parent layer. (For the first [Canvas.saveLayer] call, the parent layer is the canvas itself.)
+使用 [Canvas.saveLayer] 和 [Canvas.restore] 时，传给 [Canvas.saveLayer] 的 [Paint] 的混合模式会在调用 [Canvas.restore] 时生效。每次调用 [Canvas.saveLayer] 都会引入一个新图层，形状和图像会绘制在其上；调用 [Canvas.restore] 时，该图层会合成到父图层上，其中源是最近绘制的形状和图像，目标是父图层。（对于第一次调用 [Canvas.saveLayer]，父图层就是画布本身。）
 
-See also:
+另请参阅：
 
-- [Paint.blendMode], which uses [BlendMode] to define the compositing strategy.
+- [Paint.blendMode]，使用 [BlendMode] 来定义合成策略。
 
 ## 枚举值
 
 ### clear
-Drop both the source and destination images, leaving nothing.
 
-This corresponds to the "clear" Porter-Duff operator.
+丢弃源和目标图像，不留下任何内容。
+
+对应 Porter-Duff 中的 "clear" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_clear.png)
 
 ### src
-Drop the destination image, only paint the source image.
 
-Conceptually, the destination is first cleared, then the source image is painted.
+丢弃目标图像，只绘制源图像。
 
-This corresponds to the "Copy" Porter-Duff operator.
+从概念上讲，先清空目标，再绘制源图像。
+
+对应 Porter-Duff 中的 "Copy" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_src.png)
 
 ### dst
-Drop the source image, only paint the destination image.
 
-Conceptually, the source image is discarded, leaving the destination untouched.
+丢弃源图像，只绘制目标图像。
 
-This corresponds to the "Destination" Porter-Duff operator.
+从概念上讲，源图像被丢弃，目标保持不变。
+
+对应 Porter-Duff 中的 "Destination" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_dst.png)
 
 ### srcOver
-Composite the source image over the destination image.
 
-This is the default value. It represents the most intuitive case, where shapes are painted on top of what is below, with transparent areas showing the destination layer.
+将源图像合成到目标图像之上。
 
-This corresponds to the "Source over Destination" Porter-Duff operator, also known as the Painter's Algorithm.
+这是默认值，代表最直观的情形：形状绘制在下方内容之上，透明区域会显露出目标图层。
+
+对应 Porter-Duff 中的 "Source over Destination" 运算符，也称为画家算法（Painter's Algorithm）。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_srcOver.png)
 
 ### dstOver
-Composite the source image under the destination image.
 
-This is the opposite of [srcOver].
+将源图像合成到目标图像之下。
 
-This corresponds to the "Destination over Source" Porter-Duff operator.
+这与 [srcOver] 相反。
+
+对应 Porter-Duff 中的 "Destination over Source" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_dstOver.png)
 
-This is useful when the source image should have been painted before the destination image, but could not be.
+当源图像本应在目标图像之前绘制、但实际无法做到时，此模式很有用。
 
 ### srcIn
-Show the source image, but only where the two images overlap. The destination image is not rendered, it is treated merely as a mask. The color channels of the destination are ignored, only the opacity has an effect.
 
-To show the destination image instead, consider [dstIn].
+只在两张图像重叠的区域显示源图像。目标图像不会被渲染，只被当作一个遮罩使用：目标的颜色通道被忽略，只有不透明度起作用。
 
-To reverse the semantic of the mask (only showing the source where the destination is absent, rather than where it is present), consider [srcOut].
+如果想改为显示目标图像，可考虑使用 [dstIn]。
 
-This corresponds to the "Source in Destination" Porter-Duff operator.
+如果想反转遮罩的语义（只在目标不存在的区域显示源，而非目标存在的区域），可考虑使用 [srcOut]。
+
+对应 Porter-Duff 中的 "Source in Destination" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_srcIn.png)
 
 ### dstIn
-Show the destination image, but only where the two images overlap. The source image is not rendered, it is treated merely as a mask. The color channels of the source are ignored, only the opacity has an effect.
 
-To show the source image instead, consider [srcIn].
+只在两张图像重叠的区域显示目标图像。源图像不会被渲染，只被当作一个遮罩使用：源的颜色通道被忽略，只有不透明度起作用。
 
-To reverse the semantic of the mask (only showing the source where the destination is present, rather than where it is absent), consider [dstOut].
+如果想改为显示源图像，可考虑使用 [srcIn]。
 
-This corresponds to the "Destination in Source" Porter-Duff operator.
+如果想反转遮罩的语义（只在目标存在的区域显示源，而非目标不存在的区域），可考虑使用 [dstOut]。
+
+对应 Porter-Duff 中的 "Destination in Source" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_dstIn.png)
 
 ### srcOut
-Show the source image, but only where the two images do not overlap. The destination image is not rendered, it is treated merely as a mask. The color channels of the destination are ignored, only the opacity has an effect.
 
-To show the destination image instead, consider [dstOut].
+只在两张图像不重叠的区域显示源图像。目标图像不会被渲染，只被当作一个遮罩使用：目标的颜色通道被忽略，只有不透明度起作用。
 
-To reverse the semantic of the mask (only showing the source where the destination is present, rather than where it is absent), consider [srcIn].
+如果想改为显示目标图像，可考虑使用 [dstOut]。
 
-This corresponds to the "Source out Destination" Porter-Duff operator.
+如果想反转遮罩的语义（只在目标存在的区域显示源，而非目标不存在的区域），可考虑使用 [srcIn]。
+
+对应 Porter-Duff 中的 "Source out Destination" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_srcOut.png)
 
 ### dstOut
-Show the destination image, but only where the two images do not overlap. The source image is not rendered, it is treated merely as a mask. The color channels of the source are ignored, only the opacity has an effect.
 
-To show the source image instead, consider [srcOut].
+只在两张图像不重叠的区域显示目标图像。源图像不会被渲染，只被当作一个遮罩使用：源的颜色通道被忽略，只有不透明度起作用。
 
-To reverse the semantic of the mask (only showing the destination where the source is present, rather than where it is absent), consider [dstIn].
+如果想改为显示源图像，可考虑使用 [srcOut]。
 
-This corresponds to the "Destination out Source" Porter-Duff operator.
+如果想反转遮罩的语义（只在源存在的区域显示目标，而非源不存在的区域），可考虑使用 [dstIn]。
+
+对应 Porter-Duff 中的 "Destination out Source" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_dstOut.png)
 
 ### srcATop
-Composite the source image over the destination image, but only where it overlaps the destination.
 
-This corresponds to the "Source atop Destination" Porter-Duff operator.
+将源图像合成到目标图像之上，但只在与目标重叠的区域生效。
 
-This is essentially the [srcOver] operator, but with the output's opacity channel being set to that of the destination image instead of being a combination of both image's opacity channels.
+对应 Porter-Duff 中的 "Source atop Destination" 运算符。
 
-For a variant with the destination on top instead of the source, see [dstATop].
+这本质上是 [srcOver] 运算符，但输出的不透明度通道取自目标图像，而不是两张图像不透明度通道的组合。
+
+如果想要目标在上、源在下的变体，参阅 [dstATop]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_srcATop.png)
 
 ### dstATop
-Composite the destination image over the source image, but only where it overlaps the source.
 
-This corresponds to the "Destination atop Source" Porter-Duff operator.
+将目标图像合成到源图像之上，但只在与源重叠的区域生效。
 
-This is essentially the [dstOver] operator, but with the output's opacity channel being set to that of the source image instead of being a combination of both image's opacity channels.
+对应 Porter-Duff 中的 "Destination atop Source" 运算符。
 
-For a variant with the source on top instead of the destination, see [srcATop].
+这本质上是 [dstOver] 运算符，但输出的不透明度通道取自源图像，而不是两张图像不透明度通道的组合。
+
+如果想要源在上、目标在下的变体，参阅 [srcATop]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_dstATop.png)
 
 ### xor
-Apply a bitwise `xor` operator to the source and destination images. This leaves transparency where they would overlap.
 
-This corresponds to the "Source xor Destination" Porter-Duff operator.
+对源图像和目标图像应用按位 `xor`（异或）运算，两者重叠的区域会变为透明。
+
+对应 Porter-Duff 中的 "Source xor Destination" 运算符。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_xor.png)
 
 ### plus
-Sum the components of the source and destination images.
 
-Transparency in a pixel of one of the images reduces the contribution of that image to the corresponding output pixel, as if the color of that pixel in that image was darker.
+将源图像和目标图像的分量相加。
 
-This corresponds to the "Source plus Destination" Porter-Duff operator.
+某张图像中某个像素的透明度会降低该图像对相应输出像素的贡献，就好像该像素在该图像中的颜色更暗一样。
 
-This is the right blend mode for cross-fading between two images. Consider two images A and B, and an interpolation time variable _t_ (from 0.0 to 1.0). To cross fade between them, A should be drawn with opacity 1.0 - _t_ into a new layer using [BlendMode.srcOver], and B should be drawn on top of it, at opacity _t_, into the same layer, using [BlendMode.plus].
+对应 Porter-Duff 中的 "Source plus Destination" 运算符。
+
+这是在两张图像之间实现交叉淡入淡出（cross-fade）的正确混合模式。设有两张图像 A 和 B，以及一个插值时间变量 _t_（从 0.0 到 1.0）。要实现两者之间的交叉淡入淡出，应使用 [BlendMode.srcOver] 以不透明度 1.0 - _t_ 将 A 绘制到一个新图层，再使用 [BlendMode.plus] 以不透明度 _t_ 将 B 绘制到同一图层的 A 之上。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_plus.png)
 
 ### modulate
-Multiply the color components of the source and destination images.
 
-This can only result in the same or darker colors (multiplying by white, 1.0, results in no change; multiplying by black, 0.0, results in black).
+将源图像和目标图像的颜色分量相乘。
 
-When compositing two opaque images, this has similar effect to overlapping two transparencies on a projector.
+结果只会是相同或更暗的颜色（乘以白色 1.0 不产生变化，乘以黑色 0.0 得到黑色）。
 
-For a variant that also multiplies the alpha channel, consider [multiply].
+在合成两张不透明图像时，效果类似于在投影仪上叠加两张透明胶片。
+
+如果想要同时也对 alpha 通道相乘的变体，可考虑使用 [multiply]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_modulate.png)
 
-See also:
+另请参阅：
 
-- [screen], which does a similar computation but inverted.
-- [overlay], which combines [modulate] and [screen] to favor the destination image.
-- [hardLight], which combines [modulate] and [screen] to favor the source image.
+- [screen]，进行类似但相反的计算。
+- [overlay]，结合 [modulate] 和 [screen]，偏向目标图像。
+- [hardLight]，结合 [modulate] 和 [screen]，偏向源图像。
 
 ### screen
-Multiply the inverse of the components of the source and destination images, and inverse the result.
 
-Inverting the components means that a fully saturated channel (opaque white) is treated as the value 0.0, and values normally treated as 0.0 (black, transparent) are treated as 1.0.
+将源图像和目标图像分量的反相值相乘，再将结果反相。
 
-This is essentially the same as [modulate] blend mode, but with the values of the colors inverted before the multiplication and the result being inverted back before rendering.
+反相分量意味着完全饱和的通道（不透明白色）被当作值 0.0，而通常被当作 0.0 的值（黑色、透明）被当作 1.0。
 
-This can only result in the same or lighter colors (multiplying by black, 1.0, results in no change; multiplying by white, 0.0, results in white). Similarly, in the alpha channel, it can only result in more opaque colors.
+这本质上与 [modulate] 混合模式相同，只是在相乘之前先将颜色值反相，渲染前再将结果反相回来。
 
-This has similar effect to two projectors displaying their images on the same screen simultaneously.
+结果只会是相同或更亮的颜色（乘以黑色 1.0 不产生变化，乘以白色 0.0 得到白色）。同样，在 alpha 通道上，结果只会是更不透明的颜色。
+
+其效果类似于两台投影仪同时向同一屏幕投射图像。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_screen.png)
 
-See also:
+另请参阅：
 
-- [modulate], which does a similar computation but without inverting the values.
-- [overlay], which combines [modulate] and [screen] to favor the destination image.
-- [hardLight], which combines [modulate] and [screen] to favor the source image.
+- [modulate]，进行类似的计算但不反相数值。
+- [overlay]，结合 [modulate] 和 [screen]，偏向目标图像。
+- [hardLight]，结合 [modulate] 和 [screen]，偏向源图像。
 
 ### overlay
-Multiply the components of the source and destination images after adjusting them to favor the destination.
 
-Specifically, if the destination value is smaller, this multiplies it with the source value, whereas is the source value is smaller, it multiplies the inverse of the source value with the inverse of the destination value, then inverts the result.
+在调整源图像和目标图像分量以偏向目标之后，再将其相乘。
 
-Inverting the components means that a fully saturated channel (opaque white) is treated as the value 0.0, and values normally treated as 0.0 (black, transparent) are treated as 1.0.
+具体来说：如果目标值较小，就用它乘以源值；如果源值较小，就用源值的反相值乘以目标值的反相值，再将结果反相。
+
+反相分量意味着完全饱和的通道（不透明白色）被当作值 0.0，而通常被当作 0.0 的值（黑色、透明）被当作 1.0。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_overlay.png)
 
-See also:
+另请参阅：
 
-- [modulate], which always multiplies the values.
-- [screen], which always multiplies the inverses of the values.
-- [hardLight], which is similar to [overlay] but favors the source image instead of the destination image.
+- [modulate]，始终对数值相乘。
+- [screen]，始终对数值的反相值相乘。
+- [hardLight]，与 [overlay] 类似，但偏向源图像而非目标图像。
 
 ### darken
-Composite the source and destination image by choosing the lowest value from each color channel.
 
-The opacity of the output image is computed in the same way as for [srcOver].
+通过选取每个颜色通道中较小的值来合成源图像和目标图像。
+
+输出图像的不透明度计算方式与 [srcOver] 相同。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_darken.png)
 
 ### lighten
-Composite the source and destination image by choosing the highest value from each color channel.
 
-The opacity of the output image is computed in the same way as for [srcOver].
+通过选取每个颜色通道中较大的值来合成源图像和目标图像。
+
+输出图像的不透明度计算方式与 [srcOver] 相同。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_lighten.png)
 
 ### colorDodge
-Divide the destination by the inverse of the source.
 
-Inverting the components means that a fully saturated channel (opaque white) is treated as the value 0.0, and values normally treated as 0.0 (black, transparent) are treated as 1.0.
+用目标除以源的反相值。
+
+反相分量意味着完全饱和的通道（不透明白色）被当作值 0.0，而通常被当作 0.0 的值（黑色、透明）被当作 1.0。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_colorDodge.png)
 
 ### colorBurn
-Divide the inverse of the destination by the source, and inverse the result.
 
-Inverting the components means that a fully saturated channel (opaque white) is treated as the value 0.0, and values normally treated as 0.0 (black, transparent) are treated as 1.0.
+用目标的反相值除以源，再将结果反相。
+
+反相分量意味着完全饱和的通道（不透明白色）被当作值 0.0，而通常被当作 0.0 的值（黑色、透明）被当作 1.0。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_colorBurn.png)
 
 ### hardLight
-Multiply the components of the source and destination images after adjusting them to favor the source.
 
-Specifically, if the source value is smaller, this multiplies it with the destination value, whereas is the destination value is smaller, it multiplies the inverse of the destination value with the inverse of the source value, then inverts the result.
+在调整源图像和目标图像分量以偏向源之后，再将其相乘。
 
-Inverting the components means that a fully saturated channel (opaque white) is treated as the value 0.0, and values normally treated as 0.0 (black, transparent) are treated as 1.0.
+具体来说：如果源值较小，就用它乘以目标值；如果目标值较小，就用目标值的反相值乘以源值的反相值，再将结果反相。
+
+反相分量意味着完全饱和的通道（不透明白色）被当作值 0.0，而通常被当作 0.0 的值（黑色、透明）被当作 1.0。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_hardLight.png)
 
-See also:
+另请参阅：
 
-- [modulate], which always multiplies the values.
-- [screen], which always multiplies the inverses of the values.
-- [overlay], which is similar to [hardLight] but favors the destination image instead of the source image.
+- [modulate]，始终对数值相乘。
+- [screen]，始终对数值的反相值相乘。
+- [overlay]，与 [hardLight] 类似，但偏向目标图像而非源图像。
 
 ### softLight
-Use [colorDodge] for source values below 0.5 and [colorBurn] for source values above 0.5.
 
-This results in a similar but softer effect than [overlay].
+源值低于 0.5 时使用 [colorDodge]，高于 0.5 时使用 [colorBurn]。
+
+产生的效果与 [overlay] 类似，但更柔和。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_softLight.png)
 
-See also:
+另请参阅：
 
-- [color], which is a more subtle tinting effect.
+- [color]，一种更细腻的着色效果。
 
 ### difference
-Subtract the smaller value from the bigger value for each channel.
 
-Compositing black has no effect; compositing white inverts the colors of the other image.
+每个通道用较大的值减去较小的值。
 
-The opacity of the output image is computed in the same way as for [srcOver].
+与黑色合成没有效果；与白色合成会反转另一张图像的颜色。
 
-The effect is similar to [exclusion] but harsher.
+输出图像的不透明度计算方式与 [srcOver] 相同。
+
+效果与 [exclusion] 类似，但更强烈。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_difference.png)
 
 ### exclusion
-Subtract double the product of the two images from the sum of the two images.
 
-Compositing black has no effect; compositing white inverts the colors of the other image.
+用两张图像之和减去两张图像乘积的两倍。
 
-The opacity of the output image is computed in the same way as for [srcOver].
+与黑色合成没有效果；与白色合成会反转另一张图像的颜色。
 
-The effect is similar to [difference] but softer.
+输出图像的不透明度计算方式与 [srcOver] 相同。
+
+效果与 [difference] 类似，但更柔和。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_exclusion.png)
 
 ### multiply
-Multiply the components of the source and destination images, including the alpha channel.
 
-This can only result in the same or darker colors (multiplying by white, 1.0, results in no change; multiplying by black, 0.0, results in black).
+将源图像和目标图像的分量相乘，包括 alpha 通道。
 
-Since the alpha channel is also multiplied, a fully-transparent pixel (opacity 0.0) in one image results in a fully transparent pixel in the output. This is similar to [dstIn], but with the colors combined.
+结果只会是相同或更暗的颜色（乘以白色 1.0 不产生变化，乘以黑色 0.0 得到黑色）。
 
-For a variant that multiplies the colors but does not multiply the alpha channel, consider [modulate].
+由于 alpha 通道也参与相乘，其中一张图像中完全透明的像素（不透明度 0.0）会使输出中对应像素也完全透明。这与 [dstIn] 类似，但颜色会被组合在一起。
+
+如果想要只对颜色相乘、不对 alpha 通道相乘的变体，可考虑使用 [modulate]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_multiply.png)
 
 ### hue
-Take the hue of the source image, and the saturation and luminosity of the destination image.
 
-The effect is to tint the destination image with the source image.
+取源图像的色相，以及目标图像的饱和度和明度。
 
-The opacity of the output image is computed in the same way as for [srcOver]. Regions that are entirely transparent in the source image take their hue from the destination.
+效果是用源图像给目标图像染色。
+
+输出图像的不透明度计算方式与 [srcOver] 相同。源图像中完全透明的区域，其色相取自目标图像。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_hue.png)
 
-See also:
+另请参阅：
 
-- [color], which is a similar but stronger effect as it also applies the saturation of the source image.
-- [HSVColor], which allows colors to be expressed using Hue rather than the red/green/blue channels of [Color].
+- [color]，效果类似但更强烈，因为它同时应用了源图像的饱和度。
+- [HSVColor]，允许使用色相而非 [Color] 的红/绿/蓝通道来表达颜色。
 
 ### saturation
-Take the saturation of the source image, and the hue and luminosity of the destination image.
 
-The opacity of the output image is computed in the same way as for [srcOver]. Regions that are entirely transparent in the source image take their saturation from the destination.
+取源图像的饱和度，以及目标图像的色相和明度。
+
+输出图像的不透明度计算方式与 [srcOver] 相同。源图像中完全透明的区域，其饱和度取自目标图像。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_saturation.png)
 
-See also:
+另请参阅：
 
-- [color], which also applies the hue of the source image.
-- [luminosity], which applies the luminosity of the source image to the destination.
+- [color]，同时还会应用源图像的色相。
+- [luminosity]，将源图像的明度应用到目标图像。
 
 ### color
-Take the hue and saturation of the source image, and the luminosity of the destination image.
 
-The effect is to tint the destination image with the source image.
+取源图像的色相和饱和度，以及目标图像的明度。
 
-The opacity of the output image is computed in the same way as for [srcOver]. Regions that are entirely transparent in the source image take their hue and saturation from the destination.
+效果是用源图像给目标图像染色。
+
+输出图像的不透明度计算方式与 [srcOver] 相同。源图像中完全透明的区域，其色相和饱和度取自目标图像。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_color.png)
 
-See also:
+另请参阅：
 
-- [hue], which is a similar but weaker effect.
-- [softLight], which is a similar tinting effect but also tints white.
-- [saturation], which only applies the saturation of the source image.
+- [hue]，效果类似但较弱。
+- [softLight]，同样是一种染色效果，但也会给白色染色。
+- [saturation]，只应用源图像的饱和度。
 
 ### luminosity
-Take the luminosity of the source image, and the hue and saturation of the destination image.
 
-The opacity of the output image is computed in the same way as for [srcOver]. Regions that are entirely transparent in the source image take their luminosity from the destination.
+取源图像的明度，以及目标图像的色相和饱和度。
+
+输出图像的不透明度计算方式与 [srcOver] 相同。源图像中完全透明的区域，其明度取自目标图像。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/blend_mode_luminosity.png)
 
-See also:
+另请参阅：
 
-- [saturation], which applies the saturation of the source image to the destination.
-- [ImageFilter.blur], which can be used with [BackdropFilter] for a related effect.
-
+- [saturation]，将源图像的饱和度应用到目标图像。
+- [ImageFilter.blur]，可与 [BackdropFilter] 搭配使用，实现相关的效果。

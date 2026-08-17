@@ -3,7 +3,7 @@ title: ImageShader
 slug: ImageShader-class
 ---
 
-A shader (as used by [Paint.shader]) that tiles an image.
+一种平铺图像的着色器（由 [Paint.shader] 使用）。
 
 ## 构造函数
 
@@ -19,13 +19,12 @@ ImageShader(
 })
 ```
 
-Creates an image-tiling shader.
+创建一个图像平铺着色器。
 
-The first argument specifies the image to render. The [decodeImageFromList] function can be used to decode an image from bytes into the form expected here. (In production code, starting from [instantiateImageCodec] may be preferable.)
+第一个参数指定要渲染的图像。可以使用 [decodeImageFromList] 函数从字节数据解码出这里所需形式的图像（在生产代码中，从 [instantiateImageCodec] 开始可能更好）。
 
-The second and third arguments specify the [TileMode] for the x direction and y direction respectively. [TileMode.repeated] can be used for tiling images.
+第二个和第三个参数分别指定 x 方向和 y 方向的 [TileMode]，可用 [TileMode.repeated] 来平铺图像。
 
-The fourth argument gives the matrix to apply to the effect. The expression `Matrix4.identity().storage` creates a [Float64List] prepopulated with the identity matrix.
+第四个参数给出应用于该效果的矩阵。表达式 `Matrix4.identity().storage` 会创建一个预先填充了单位矩阵的 [Float64List]。
 
-All the arguments are required and must not be null, except for [filterQuality]. If [filterQuality] is not specified at construction time it will be deduced from the environment where it is used, such as from [Paint.filterQuality].
-
+除 [filterQuality] 外，所有参数都是必需的，不能为空。如果构造时未指定 [filterQuality]，会根据其使用环境（例如 [Paint.filterQuality]）推断得出。

@@ -7,5 +7,4 @@ slug: ImageDecoderCallback-typedef
 typedef ImageDecoderCallback = void Function(Image result)
 ```
 
-Callback signature for [decodeImageFromList].
-
+[decodeImageFromList] 的回调签名。

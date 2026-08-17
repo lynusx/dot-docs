@@ -3,7 +3,7 @@ title: Shader
 slug: Shader-class
 ---
 
-Base class for objects such as [Gradient] and [ImageShader] which correspond to shaders as used by [Paint.shader].
+[Gradient]、[ImageShader] 等对象的基类，这些对象对应 [Paint.shader] 所使用的着色器。
 
 ## 构造函数
 
@@ -13,15 +13,16 @@ Base class for objects such as [Gradient] and [ImageShader] which correspond to 
 Shader._()
 ```
 
-This class is created by the engine, and should not be instantiated or extended directly.
+此类由引擎创建，不应直接实例化或继承。
 
 ## 实例属性
 
 ### debugDisposed
-no setter
-Whether [dispose] has been called.
 
-This must only be used when asserts are enabled. Otherwise, it will throw.
+无设置器（no setter）
+是否已调用过 [dispose]。
+
+此属性只能在启用断言时使用，否则会抛出异常。
 
 ## 实例方法
 
@@ -31,9 +32,8 @@ This must only be used when asserts are enabled. Otherwise, it will throw.
 void dispose()
 ```
 
-Release the resources used by this object. The object is no longer usable after this method is called.
+释放此对象占用的资源。调用此方法后，该对象将无法继续使用。
 
-The underlying memory allocated by this object will be retained beyond this call if it is still needed by another object that has not been disposed. For example, a [Picture] that has not been disposed that refers to an [ImageShader] may keep its underlying resources alive.
+如果此对象分配的底层内存仍被另一个尚未释放的对象需要，该内存会在此调用之后继续保留。例如，一个尚未释放、引用了某个 [ImageShader] 的 [Picture]，可能会使其底层资源继续存活。
 
-Classes that override this method must call `super.dispose()`.
-
+重写此方法的子类必须调用 `super.dispose()`。

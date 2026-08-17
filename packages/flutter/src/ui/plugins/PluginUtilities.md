@@ -3,11 +3,11 @@ title: PluginUtilities
 slug: PluginUtilities-class
 ---
 
-Functionality for Flutter plugin authors.
+供 Flutter 插件作者使用的功能。
 
-See also:
+另请参阅：
 
-- [IsolateNameServer], which provides utilities for dealing with [Isolate]s.
+- [IsolateNameServer]，提供用于处理 [Isolate] 的工具方法。
 
 ## 静态方法
 
@@ -17,11 +17,11 @@ See also:
 Function? getCallbackFromHandle(CallbackHandle handle)
 ```
 
-Get a tear-off of a named top-level or static callback represented by a handle.
+获取一个句柄所代表的具名顶层函数或静态回调的 tear-off。
 
-The `handle` argument must not be null.
+`handle` 参数不能为空。
 
-If `handle` is not a valid handle returned by [PluginUtilities.getCallbackHandle], null is returned. Otherwise, a tear-off of the callback associated with `handle` is returned.
+如果 `handle` 不是 [PluginUtilities.getCallbackHandle] 返回的合法句柄，则返回空；否则返回与 `handle` 关联的回调的 tear-off。
 
 ### getCallbackHandle
 
@@ -29,9 +29,8 @@ If `handle` is not a valid handle returned by [PluginUtilities.getCallbackHandle
 CallbackHandle? getCallbackHandle(Function callback)
 ```
 
-Get a handle to a named top-level or static callback function which can be easily passed between isolates.
+获取一个指向具名顶层函数或静态回调函数的句柄，该句柄可以方便地在 isolate 之间传递。
 
-The `callback` argument must not be null.
+`callback` 参数不能为空。
 
-Returns a [CallbackHandle] that can be provided to [PluginUtilities.getCallbackFromHandle] to retrieve a tear-off of the original callback. If `callback` is not a top-level or static function, null is returned.
-
+返回一个 [CallbackHandle]，可传给 [PluginUtilities.getCallbackFromHandle] 以获取原始回调的 tear-off。如果 `callback` 不是顶层函数或静态函数，则返回空。

@@ -8,13 +8,12 @@ typedef ChannelCallback =
     void Function(ByteData? data, PlatformMessageResponseCallback callback)
 ```
 
-Signature for [ChannelBuffers.setListener]'s `callback` argument.
+[ChannelBuffers.setListener] 的 `callback` 参数的签名。
 
-The first argument is the data sent by the plugin.
+第一个参数是插件发送的数据。
 
-The second argument is a closure that, when called, will send messages back to the plugin.
+第二个参数是一个闭包，调用时会把消息发回给插件。
 
-See also:
+另请参阅：
 
-- [PlatformMessageResponseCallback], the type used for replies.
-
+- [PlatformMessageResponseCallback]，用于回复的类型。

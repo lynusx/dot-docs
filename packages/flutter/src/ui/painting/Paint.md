@@ -3,9 +3,9 @@ title: Paint
 slug: Paint-class
 ---
 
-A description of the style to use when drawing on a [Canvas].
+对在 [Canvas] 上绘制时所用样式的描述。
 
-Most APIs on [Canvas] take a [Paint] object to describe the style to use for that operation.
+[Canvas] 上的大多数 API 都接受一个 [Paint] 对象，用于描述该操作所使用的样式。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ Most APIs on [Canvas] take a [Paint] object to describe the style to use for tha
 Paint()
 ```
 
-Constructs an empty [Paint] object with all fields initialized to their defaults.
+构造一个空的 [Paint] 对象，所有字段都初始化为默认值。
 
 ### from
 
@@ -23,62 +23,67 @@ Constructs an empty [Paint] object with all fields initialized to their defaults
 Paint.from(Paint other)
 ```
 
-Constructs a new [Paint] object with the same fields as [other].
+构造一个与 [other] 字段相同的新 [Paint] 对象。
 
-Any changes made to the object returned will not affect [other], and changes to [other] will not affect the object returned.
+对返回对象所做的任何更改都不会影响 [other]，对 [other] 的更改也不会影响返回的对象。
 
-Backends (for example web versus native) may have different performance characteristics. If the code is performance-sensitive, consider profiling and falling back to reusing a single [Paint] object if necessary.
+不同后端（例如 Web 与原生）的性能特征可能不同。如果代码对性能敏感，可以考虑先做性能分析，必要时退回到复用单个 [Paint] 对象。
 
 ## 实例属性
 
 ### blendMode
-no setter
-A blend mode to apply when a shape is drawn or a layer is composited.
 
-The source colors are from the shape being drawn (e.g. from [Canvas.drawPath]) or layer being composited (the graphics that were drawn between the [Canvas.saveLayer] and [Canvas.restore] calls), after applying the [colorFilter], if any.
+无设置器（no setter）
+绘制形状或合成图层时应用的混合模式。
 
-The destination colors are from the background onto which the shape or layer is being composited.
+源颜色来自正在绘制的形状（例如来自 [Canvas.drawPath]）或正在合成的图层（[Canvas.saveLayer] 和 [Canvas.restore] 调用之间绘制的图形内容），如果设置了 [colorFilter]，则是应用该滤镜之后的结果。
 
-Defaults to [BlendMode.srcOver].
+目标颜色来自该形状或图层正在合成到的背景。
 
-See also:
+默认值为 [BlendMode.srcOver]。
 
-- [Canvas.saveLayer], which uses its [Paint]'s [blendMode] to composite the layer when [Canvas.restore] is called.
-- [BlendMode], which discusses the user of [Canvas.saveLayer] with [blendMode].
+另请参阅：
+
+- [Canvas.saveLayer]，调用 [Canvas.restore] 时，会使用其 [Paint] 的 [blendMode] 来合成该图层。
+- [BlendMode]，讨论了 [Canvas.saveLayer] 与 [blendMode] 的配合使用。
 
 ### color
-no setter
-The color to use when stroking or filling a shape.
 
-Defaults to opaque black.
+无设置器（no setter）
+描边或填充形状时使用的颜色。
 
-See also:
+默认值为不透明黑色。
 
-- [style], which controls whether to stroke or fill (or both).
-- [colorFilter], which overrides [color].
-- [shader], which overrides [color] with more elaborate effects.
+另请参阅：
 
-This color is not used when compositing. To colorize a layer, use [colorFilter].
+- [style]，控制是描边、填充还是两者都做。
+- [colorFilter]，会覆盖 [color]。
+- [shader]，会用更复杂的效果覆盖 [color]。
+
+合成时不会使用此颜色。要为图层着色，应使用 [colorFilter]。
 
 ### colorFilter
-no setter
-A color filter to apply when a shape is drawn or when a layer is composited.
 
-See [ColorFilter] for details.
+无设置器（no setter）
+绘制形状或合成图层时应用的颜色滤镜。
 
-When a shape is being drawn, [colorFilter] overrides [color] and [shader].
+详情参阅 [ColorFilter]。
+
+绘制形状时，[colorFilter] 会覆盖 [color] 和 [shader]。
 
 ### filterQuality
-no setter
-Controls the performance vs quality trade-off to use when sampling bitmaps, as with an [ImageShader], or when drawing images, as with [Canvas.drawImage], [Canvas.drawImageRect], [Canvas.drawImageNine] or [Canvas.drawAtlas].
 
-Defaults to [FilterQuality.none].
+无设置器（no setter）
+控制采样位图（如使用 [ImageShader] 时），或绘制图像（如使用 [Canvas.drawImage]、[Canvas.drawImageRect]、[Canvas.drawImageNine] 或 [Canvas.drawAtlas] 时）在性能与质量之间的取舍。
+
+默认值为 [FilterQuality.none]。
 
 ### imageFilter
-no setter
-The [ImageFilter] to use when drawing raster images.
 
-For example, to blur an image using [Canvas.drawImage], apply an [ImageFilter.blur]:
+无设置器（no setter）
+绘制光栅图像时使用的 [ImageFilter]。
+
+例如，要在使用 [Canvas.drawImage] 时对图像做模糊处理，可应用一个 [ImageFilter.blur]：
 
 ```dart
 void paint(Canvas canvas, Size size) {
@@ -90,56 +95,62 @@ void paint(Canvas canvas, Size size) {
 }
 ```
 
-See also:
+另请参阅：
 
-- [MaskFilter], which is used for drawing geometry.
+- [MaskFilter]，用于绘制几何图形。
 
 ### invertColors
-no setter
-Whether the colors of the image are inverted when drawn.
 
-Inverting the colors of an image applies a new color filter that will be composed with any user provided color filters. This is primarily used for implementing smart invert on iOS.
+无设置器（no setter）
+绘制图像时是否反转其颜色。
+
+反转图像颜色会应用一个新的颜色滤镜，它会与用户提供的任何颜色滤镜组合。此功能主要用于在 iOS 上实现智能反色。
 
 ### isAntiAlias
-no setter
-Whether to apply anti-aliasing to lines and images drawn on the canvas.
 
-Defaults to true.
+无设置器（no setter）
+是否对画布上绘制的线条和图像应用抗锯齿。
+
+默认值为 `true`。
 
 ### maskFilter
-no setter
-A mask filter (for example, a blur) to apply to a shape after it has been drawn but before it has been composited into the image.
 
-See [MaskFilter] for details.
+无设置器（no setter）
+在形状绘制完成之后、合成到图像之前，对其应用的遮罩滤镜（例如模糊）。
+
+详情参阅 [MaskFilter]。
 
 ### shader
-no setter
-The shader to use when stroking or filling a shape.
 
-When this is null, the [color] is used instead.
+无设置器（no setter）
+描边或填充形状时使用的着色器。
 
-See also:
+如果此值为 `null`，则改用 [color]。
 
-- [Gradient], a shader that paints a color gradient.
-- [ImageShader], a shader that tiles an [Image].
-- [colorFilter], which overrides [shader].
-- [color], which is used if [shader] and [colorFilter] are null.
+另请参阅：
+
+- [Gradient]，一种绘制颜色渐变的着色器。
+- [ImageShader]，一种平铺 [Image] 的着色器。
+- [colorFilter]，会覆盖 [shader]。
+- [color]，当 [shader] 和 [colorFilter] 都为空时使用。
 
 ### strokeCap
-no setter
-The kind of finish to place on the end of lines drawn when [style] is set to [PaintingStyle.stroke].
 
-Defaults to [StrokeCap.butt], i.e. no caps.
+无设置器（no setter）
+[style] 设为 [PaintingStyle.stroke] 时，绘制线条端点使用的收尾方式。
+
+默认值为 [StrokeCap.butt]，即不带端点。
 
 ### strokeJoin
-no setter
-The kind of finish to place on the joins between segments.
 
-This applies to paths drawn when [style] is set to [PaintingStyle.stroke], It does not apply to points drawn as lines with [Canvas.drawPoints].
+无设置器（no setter）
+线段连接处使用的收尾方式。
 
-Defaults to [StrokeJoin.miter], i.e. sharp corners.
+这适用于 [style] 设为 [PaintingStyle.stroke] 时绘制的路径，不适用于用 [Canvas.drawPoints] 绘制成线条的点。
 
-Some examples of joins:
+默认值为 [StrokeJoin.miter]，即尖角。
+
+以下是几种连接方式的示例：
 
 {@animation 300 300 https://flutter.github.io/assets-for-api-docs/assets/dart-ui/miter_4_join.mp4}
 
@@ -147,21 +158,22 @@ Some examples of joins:
 
 {@animation 300 300 https://flutter.github.io/assets-for-api-docs/assets/dart-ui/bevel_join.mp4}
 
-The centers of the line segments are colored in the diagrams above to highlight the joins, but in normal usage the join is the same color as the line.
+上图中线段中心着色是为了突出显示连接处；正常使用时连接处颜色与线条相同。
 
-See also:
+另请参阅：
 
-- [strokeMiterLimit] to control when miters are replaced by bevels when this is set to [StrokeJoin.miter].
-- [strokeCap] to control what is drawn at the ends of the stroke.
-- [StrokeJoin] for the definitive list of stroke joins.
+- [strokeMiterLimit]，用于控制此值设为 [StrokeJoin.miter] 时，何时用斜角替代尖角。
+- [strokeCap]，用于控制描边端点处绘制的内容。
+- [StrokeJoin]，查看线条连接方式的完整列表。
 
 ### strokeMiterLimit
-no setter
-The limit for miters to be drawn on segments when the join is set to [StrokeJoin.miter] and the [style] is set to [PaintingStyle.stroke]. If this limit is exceeded, then a [StrokeJoin.bevel] join will be drawn instead. This may cause some 'popping' of the corners of a path if the angle between line segments is animated, as seen in the diagrams below.
 
-This limit is expressed as a limit on the length of the miter.
+无设置器（no setter）
+当连接方式设为 [StrokeJoin.miter] 且 [style] 设为 [PaintingStyle.stroke] 时，线段上绘制尖角的限制值。如果超出此限制，则会改为绘制 [StrokeJoin.bevel] 斜角连接。如下图所示，如果线段之间的夹角带有动画效果，这可能导致路径拐角处出现某种"跳变"。
 
-Defaults to 4.0.  Using zero as a limit will cause a [StrokeJoin.bevel] join to be used all the time.
+此限制以尖角长度的上限来表示。
+
+默认值为 4.0。将此限制设为零，会导致始终使用 [StrokeJoin.bevel] 斜角连接。
 
 {@animation 300 300 https://flutter.github.io/assets-for-api-docs/assets/dart-ui/miter_0_join.mp4}
 
@@ -169,22 +181,23 @@ Defaults to 4.0.  Using zero as a limit will cause a [StrokeJoin.bevel] join to 
 
 {@animation 300 300 https://flutter.github.io/assets-for-api-docs/assets/dart-ui/miter_6_join.mp4}
 
-The centers of the line segments are colored in the diagrams above to highlight the joins, but in normal usage the join is the same color as the line.
+上图中线段中心着色是为了突出显示连接处；正常使用时连接处颜色与线条相同。
 
-See also:
+另请参阅：
 
-- [strokeJoin] to control the kind of finish to place on the joins between segments.
-- [strokeCap] to control what is drawn at the ends of the stroke.
+- [strokeJoin]，用于控制线段连接处使用的收尾方式。
+- [strokeCap]，用于控制描边端点处绘制的内容。
 
 ### strokeWidth
-no setter
-How wide to make edges drawn when [style] is set to [PaintingStyle.stroke]. The width is given in logical pixels measured in the direction orthogonal to the direction of the path.
 
-Defaults to 0.0, which correspond to a hairline width.
+无设置器（no setter）
+[style] 设为 [PaintingStyle.stroke] 时，绘制边缘的宽度。此宽度以逻辑像素表示，沿垂直于路径方向的方向度量。
+
+默认值为 0.0，对应细如发丝的宽度。
 
 ### style
-no setter
-Whether to paint inside shapes, the edges of shapes, or both.
 
-Defaults to [PaintingStyle.fill].
+无设置器（no setter）
+是绘制形状内部、形状边缘，还是两者都绘制。
 
+默认值为 [PaintingStyle.fill]。

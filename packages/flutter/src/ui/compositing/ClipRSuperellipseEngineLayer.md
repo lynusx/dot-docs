@@ -3,9 +3,8 @@ title: ClipRSuperellipseEngineLayer
 slug: ClipRSuperellipseEngineLayer-class
 ---
 
-An opaque handle to a clip rounded superellipse engine layer.
+圆角超椭圆裁剪引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushClipRSuperellipse].
+此类的实例由 [SceneBuilder.pushClipRSuperellipse] 创建。
 
 {@macro dart.ui.sceneBuilder.oldLayerCompatibility}
-

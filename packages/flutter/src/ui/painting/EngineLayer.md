@@ -3,7 +3,7 @@ title: EngineLayer
 slug: EngineLayer-class
 ---
 
-A handle for the framework to hold and retain an engine layer across frames.
+供框架持有并在多帧之间保留一个引擎图层的句柄。
 
 ## 实例方法
 
@@ -13,11 +13,10 @@ A handle for the framework to hold and retain an engine layer across frames.
 void dispose()
 ```
 
-Release the resources used by this object. The object is no longer usable after this method is called.
+释放此对象占用的资源。调用此方法后，该对象将无法继续使用。
 
-EngineLayers indirectly retain platform specific graphics resources. Some of these resources, such as images, may be memory intensive. It is important to dispose of EngineLayer objects that will no longer be used as soon as possible to avoid retaining these resources until the next garbage collection.
+EngineLayer 间接持有特定平台的图形资源，其中一些资源（例如图像）可能占用大量内存。应尽快释放不再使用的 EngineLayer 对象，以避免这些资源被一直保留到下一次垃圾回收。
 
-Once this EngineLayer is disposed, it is no longer eligible for use as a retained layer, and must not be passed as an `oldLayer` to any of the [SceneBuilder] methods which accept that parameter.
+一旦此 EngineLayer 被释放，它就不能再作为保留图层使用，也不能作为 `oldLayer` 参数传给任何接受该参数的 [SceneBuilder] 方法。
 
-This can't be a leaf call because the native function calls Dart API (Dart_SetNativeInstanceField).
-
+由于该原生函数会调用 Dart API（`Dart_SetNativeInstanceField`），因此不能是叶子调用。

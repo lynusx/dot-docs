@@ -7,7 +7,6 @@ slug: PlatformMessageResponseCallback-typedef
 typedef PlatformMessageResponseCallback = void Function(ByteData? data)
 ```
 
-Signature for responses to platform messages.
+对平台消息响应的签名。
 
-Used as a parameter to [PlatformDispatcher.sendPlatformMessage] and [PlatformDispatcher.onPlatformMessage].
-
+作为 [PlatformDispatcher.sendPlatformMessage] 和 [PlatformDispatcher.onPlatformMessage] 的参数使用。

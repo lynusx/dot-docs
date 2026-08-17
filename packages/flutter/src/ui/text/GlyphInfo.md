@@ -3,12 +3,12 @@ title: GlyphInfo
 slug: GlyphInfo-class
 ---
 
-The measurements of a character (or a sequence of visually connected characters) within a paragraph.
+段落内某个字符（或一串视觉上相连的字符）的度量信息。
 
-See also:
+另请参阅：
 
-- [Paragraph.getGlyphInfoAt], which finds the [GlyphInfo] associated with a code unit in the text.
-- [Paragraph.getClosestGlyphInfoForOffset], which finds the [GlyphInfo] of the glyph(s) onscreen that's closest to the given [Offset].
+- [Paragraph.getGlyphInfoAt]，查找与文本中某个代码单元关联的 [GlyphInfo]。
+- [Paragraph.getClosestGlyphInfoForOffset]，查找屏幕上最接近给定 [Offset] 的字形的 [GlyphInfo]。
 
 ## 构造函数
 
@@ -22,18 +22,20 @@ GlyphInfo(
 )
 ```
 
-Creates a [GlyphInfo] with the specified values.
+使用给定的值创建一个 [GlyphInfo]。
 
 ## 实例属性
 
 ### graphemeClusterCodeUnitRange
-The UTF-16 range of the associated character in the text.
+
+文本中该关联字符的 UTF-16 范围。
 
 ### graphemeClusterLayoutBounds
-The layout bounding rect of the associated character, in the paragraph's coordinates.
 
-This is **not** a tight bounding box that encloses the character's outline. The vertical extent reported is derived from the font metrics (instead of glyph metrics), and the horizontal extent is the horizontal advance of the character.
+该关联字符的布局边界矩形，以段落坐标系表示。
+
+这**不是**紧密贴合字符轮廓的边界框。所报告的垂直范围来自字体度量（而非字形度量），水平范围是该字符的水平步进量。
 
 ### writingDirection
-The writing direction within the [GlyphInfo].
 
+此 [GlyphInfo] 内的书写方向。

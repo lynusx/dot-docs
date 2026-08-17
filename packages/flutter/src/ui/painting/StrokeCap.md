@@ -3,35 +3,37 @@ title: StrokeCap
 slug: StrokeCap-enum
 ---
 
-Styles to use for line endings.
+用于线条端点的样式。
 
-See also:
+另请参阅：
 
-- [Paint.strokeCap] for how this value is used.
-- [StrokeJoin] for the different kinds of line segment joins.
+- [Paint.strokeCap]，了解此值的使用方式。
+- [StrokeJoin]，了解不同种类的线段连接方式。
 
 ## 枚举值
 
 ### butt
-Begin and end contours with a flat edge and no extension.
 
-![A butt cap ends line segments with a square end that stops at the end of the line segment.](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/butt_cap.png)
+轮廓的起点和终点为平边，没有任何延伸。
 
-Compare to the [square] cap, which has the same shape, but extends past the end of the line by half a stroke width.
+![平头端点（butt cap）以一个方形端点结束线段，恰好停在线段末端。](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/butt_cap.png)
+
+与 [square] 端点相比，两者形状相同，但 [square] 会在线条末端之外再延伸半个描边宽度。
 
 ### round
-Begin and end contours with a semi-circle extension.
 
-![A round cap adds a rounded end to the line segment that protrudes by one half of the thickness of the line (which is the radius of the cap) past the end of the segment.](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/round_cap.png)
+轮廓的起点和终点带有半圆形延伸。
 
-The cap is colored in the diagram above to highlight it: in normal use it is the same color as the line.
+![圆头端点（round cap）会在线段末端添加一个圆形端点，突出的长度为线条粗细的一半（即端点的半径）。](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/round_cap.png)
+
+上图中端点着色是为了突出显示；正常使用时端点颜色与线条相同。
 
 ### square
-Begin and end contours with a half square extension. This is similar to extending each contour by half the stroke width (as given by [Paint.strokeWidth]).
 
-![A square cap has a square end that effectively extends the line length by half of the stroke width.](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/square_cap.png)
+轮廓的起点和终点带有半个方形的延伸，相当于每条轮廓各延伸半个描边宽度（由 [Paint.strokeWidth] 给出）。
 
-The cap is colored in the diagram above to highlight it: in normal use it is the same color as the line.
+![方头端点（square cap）具有一个方形端点，实际上把线条长度延伸了半个描边宽度。](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/square_cap.png)
 
-Compare to the [butt] cap, which has the same shape, but doesn't extend past the end of the line.
+上图中端点着色是为了突出显示；正常使用时端点颜色与线条相同。
 
+与 [butt] 端点相比，两者形状相同，但 [butt] 不会在线条末端之外延伸。

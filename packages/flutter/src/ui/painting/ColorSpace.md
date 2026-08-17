@@ -3,30 +3,32 @@ title: ColorSpace
 slug: ColorSpace-enum
 ---
 
-The color space describes the colors that are available to an [Image].
+色彩空间描述了某个 [Image] 可用的颜色范围。
 
-This value can help decide which [ImageByteFormat] to use with [Image.toByteData]. Images that are in the [extendedSRGB] color space should use something like [ImageByteFormat.rawExtendedRgba128] so that colors outside of the sRGB gamut aren't lost.
+此值有助于决定在 [Image.toByteData] 中应使用哪种 [ImageByteFormat]。处于 [extendedSRGB] 色彩空间的图像应使用类似 [ImageByteFormat.rawExtendedRgba128] 的格式，以免丢失超出 sRGB 色域的颜色。
 
-This is also the result of [Image.colorSpace].
+这也是 [Image.colorSpace] 的返回值类型。
 
-See also: https://en.wikipedia.org/wiki/Color_space
+另请参阅：https://en.wikipedia.org/wiki/Color_space
 
 ## 枚举值
 
 ### sRGB
-The sRGB color space.
 
-You may know this as the standard color space for the web or the color space of non-wide-gamut Flutter apps.
+sRGB 色彩空间。
 
-See also: https://en.wikipedia.org/wiki/SRGB
+这通常被理解为网页标准的色彩空间，也是非广色域 Flutter 应用所使用的色彩空间。
+
+另请参阅：https://en.wikipedia.org/wiki/SRGB
 
 ### extendedSRGB
-A color space that is backwards compatible with sRGB but can represent colors outside of that gamut with values outside of [0..1]. In order to see the extended values an [ImageByteFormat] like [ImageByteFormat.rawExtendedRgba128] must be used.
+
+一种向后兼容 sRGB、但可以用 [0..1] 范围之外的值表示该色域之外颜色的色彩空间。要看到这些扩展值，必须使用类似 [ImageByteFormat.rawExtendedRgba128] 的 [ImageByteFormat]。
 
 ### displayP3
-The Display P3 color space.
 
-This is a wide gamut color space that has broad hardware support. It's supported in cases like using Impeller on iOS. When used on a platform that doesn't support Display P3, the colors will be clamped to sRGB.
+Display P3 色彩空间。
 
-See also: https://en.wikipedia.org/wiki/DCI-P3
+这是一种拥有广泛硬件支持的广色域色彩空间，例如在 iOS 上使用 Impeller 时就支持它。在不支持 Display P3 的平台上使用时，颜色会被限制到 sRGB 范围内。
 
+另请参阅：https://en.wikipedia.org/wiki/DCI-P3

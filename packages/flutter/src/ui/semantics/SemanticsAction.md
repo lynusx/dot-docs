@@ -3,173 +3,200 @@ title: SemanticsAction
 slug: SemanticsAction-class
 ---
 
-The possible actions that can be conveyed from the operating system accessibility APIs to a semantics node.
+操作系统无障碍 API 可以传达给某个语义节点的可能操作。
 
 ## 静态属性
 
 ### collapse
-A request that the node should be collapsed.
 
-For example, this action might be recognized by a dropdown.
+一个请求，表示该节点应被折叠。
+
+例如，下拉菜单可能会识别此操作。
 
 ### copy
-Copy the current selection to the clipboard.
+
+将当前选中内容复制到剪贴板。
 
 ### customAction
-Indicates that the user has invoked a custom accessibility action.
 
-This handler is added automatically whenever a custom accessibility action is added to a semantics node.
+表示用户已触发一个自定义无障碍操作。
+
+每当向某个语义节点添加自定义无障碍操作时，都会自动添加此处理程序。
 
 ### cut
-Cut the current selection and place it in the clipboard.
+
+剪切当前选中内容并放入剪贴板。
 
 ### decrease
-A request to decrease the value represented by the semantics node.
 
-For example, this action might be recognized by a slider control.
+一个请求，要求减小该语义节点所代表的值。
+
+例如，滑块控件可能会识别此操作。
 
 ### didGainAccessibilityFocus
-Indicates that the node has gained accessibility focus.
 
-This handler is invoked when the node annotated with this handler gains the accessibility focus. The accessibility focus is the green (on Android with TalkBack) or black (on iOS with VoiceOver) rectangle shown on screen to indicate what element an accessibility user is currently interacting with.
+表示该节点已获得无障碍焦点。
 
-The accessibility focus is different from the input focus. The input focus is usually held by the element that currently responds to keyboard inputs. Accessibility focus and input focus can be held by two different nodes!
+当标注了此处理程序的节点获得无障碍焦点时，会调用此处理程序。无障碍焦点是屏幕上显示的绿色（Android 上使用 TalkBack 时）或黑色（iOS 上使用 VoiceOver 时）矩形框，用于指示无障碍用户当前正在与哪个元素交互。
 
-See also:
+无障碍焦点与输入焦点不同。输入焦点通常由当前响应键盘输入的元素持有，无障碍焦点和输入焦点可能由两个不同的节点分别持有！
 
-- [focus], which controls the input focus.
+另请参阅：
+
+- [focus]，控制输入焦点。
 
 ### didLoseAccessibilityFocus
-Indicates that the node has lost accessibility focus.
 
-This handler is invoked when the node annotated with this handler loses the accessibility focus. The accessibility focus is the green (on Android with TalkBack) or black (on iOS with VoiceOver) rectangle shown on screen to indicate what element an accessibility user is currently interacting with.
+表示该节点已失去无障碍焦点。
 
-The accessibility focus is different from the input focus. The input focus is usually held by the element that currently responds to keyboard inputs. Accessibility focus and input focus can be held by two different nodes!
+当标注了此处理程序的节点失去无障碍焦点时，会调用此处理程序。无障碍焦点是屏幕上显示的绿色（Android 上使用 TalkBack 时）或黑色（iOS 上使用 VoiceOver 时）矩形框，用于指示无障碍用户当前正在与哪个元素交互。
+
+无障碍焦点与输入焦点不同。输入焦点通常由当前响应键盘输入的元素持有，无障碍焦点和输入焦点可能由两个不同的节点分别持有！
 
 ### dismiss
-A request that the node should be dismissed.
 
-A [SnackBar], for example, may have a dismiss action to indicate to the user that it can be removed after it is no longer relevant. On Android, (with TalkBack) special hint text is spoken when focusing the node and a custom action is available in the local context menu. On iOS, (with VoiceOver) users can perform a standard gesture to dismiss it.
+一个请求，表示该节点应被关闭。
+
+例如，[SnackBar] 可能带有一个关闭操作，用于向用户表明它在不再相关后可以被移除。在 Android 上（使用 TalkBack 时），聚焦该节点时会朗读特殊的提示文字，本地上下文菜单中也会提供一个自定义操作。在 iOS 上（使用 VoiceOver 时），用户可以执行一个标准手势来关闭它。
 
 ### expand
-A request that the node should be expanded.
 
-For example, this action might be recognized by a dropdown.
+一个请求，表示该节点应被展开。
+
+例如，下拉菜单可能会识别此操作。
 
 ### focus
-Move the input focus to the respective widget.
 
-Most commonly, the input focus determines which widget will receive keyboard input. Semantics nodes that can receive this action are expected to have [SemanticsFlag.isFocusable] set. Examples of such focusable widgets include buttons, checkboxes, switches, and text fields.
+将输入焦点移动到对应的组件上。
 
-Upon receiving this action, the corresponding widget must move input focus to itself. Doing otherwise is likely to lead to a poor user experience, such as user input routed to a wrong widget. Text fields in particular, must immediately become editable, opening a virtual keyboard, if needed. Buttons must respond to tap/click events from the keyboard.
+最常见的情况是，输入焦点决定哪个组件将接收键盘输入。能够接收此操作的语义节点应设置了 [SemanticsFlag.isFocusable]。此类可获得焦点组件的例子包括按钮、复选框、开关和文本框。
 
-Widget reaction to this action must be idempotent. It is possible to receive this action more than once, or when the widget is already focused.
+收到此操作后，对应的组件必须将输入焦点移动到自身，否则很可能导致糟糕的用户体验，例如用户输入被路由到错误的组件。文本框尤其必须立即变为可编辑状态，并在需要时打开虚拟键盘；按钮必须响应来自键盘的点击/单击事件。
 
-Focus behavior is specific to the platform and to the assistive technology used. Typically on desktop operating systems, such as Windows, macOS, and Linux, moving accessibility focus will also move the input focus. On mobile it is more common for the accessibility focus to be detached from the input focus. In order to synchronize the two, a user takes an explicit action (e.g. double-tap to activate). Sometimes this behavior is configurable. For example, VoiceOver on macOS can be configured in the global OS user settings to either move the input focus together with the VoiceOver focus, or to keep the two detached. For this reason, widgets should not expect to receive [didGainAccessibilityFocus] and [focus] actions to be reported in any particular combination or order.
+组件对此操作的响应必须是幂等的：有可能会多次收到此操作，或在组件已经拥有焦点时收到此操作。
 
-On the web, the DOM "focus" event is equivalent to [SemanticsAction.focus]. Accessibility focus is not observable from within the browser. Instead, the browser, based on the platform features and user preferences, makes the determination on whether input focus should be moved to an element and, if so, fires a DOM "focus" event. This event is forwarded to the framework as [SemanticsAction.focus]. For this reason, on the web, the engine never sends [didGainAccessibilityFocus].
+焦点行为因平台和所用辅助技术而异。通常在桌面操作系统（如 Windows、macOS 和 Linux）上，移动无障碍焦点也会移动输入焦点；而在移动平台上，无障碍焦点与输入焦点分离则更为常见——用户需要采取一个显式操作（例如双击以激活）才能使两者同步。有时这种行为是可配置的。例如，macOS 上的 VoiceOver 可以在系统全局用户设置中配置为让输入焦点随 VoiceOver 焦点一起移动，或让两者保持分离。因此，组件不应期望以任何特定的组合或顺序收到 [didGainAccessibilityFocus] 和 [focus] 操作。
 
-On Android input focus is observable as `AccessibilityAction#ACTION_FOCUS` and is separate from accessibility focus, which is observed as `AccessibilityAction#ACTION_ACCESSIBILITY_FOCUS`.
+在 Web 上，DOM 的 "focus" 事件等价于 [SemanticsAction.focus]。无障碍焦点在浏览器内部是不可观察的；相反，浏览器会根据平台特性和用户偏好，自行判断是否应将输入焦点移动到某个元素，如果是，则触发一个 DOM "focus" 事件。此事件会作为 [SemanticsAction.focus] 转发给框架。因此，在 Web 上，引擎从不发送 [didGainAccessibilityFocus]。
 
-See also:
+在 Android 上，输入焦点以 `AccessibilityAction#ACTION_FOCUS` 的形式可被观察到，与以 `AccessibilityAction#ACTION_ACCESSIBILITY_FOCUS` 观察到的无障碍焦点是分开的。
 
-- [didGainAccessibilityFocus], which informs the framework about accessibility focus ring, such as the TalkBack (Android) and VoiceOver (iOS), moving which does not move the input focus.
+另请参阅：
+
+- [didGainAccessibilityFocus]，用于告知框架无障碍焦点环（如 Android 的 TalkBack 和 iOS 的 VoiceOver）的移动情况，此类移动不会移动输入焦点。
 
 ### increase
-A request to increase the value represented by the semantics node.
 
-For example, this action might be recognized by a slider control.
+一个请求，要求增大该语义节点所代表的值。
+
+例如，滑块控件可能会识别此操作。
 
 ### longPress
-The equivalent of a user pressing and holding the screen with the finger for a few seconds without moving it.
+
+相当于用户用手指按住屏幕几秒钟且不移动。
 
 ### moveCursorBackwardByCharacter
-Move the cursor backward by one character.
 
-This is for example used by the cursor control in text fields.
+将光标向后移动一个字符。
 
-The action includes a boolean argument, which indicates whether the cursor movement should extend (or start) a selection.
+例如，文本框中的光标控制会使用此操作。
+
+此操作包含一个布尔参数，指示光标移动是否应扩展（或开始）一个选区。
 
 ### moveCursorBackwardByWord
-Move the cursor backward by one word.
 
-This is for example used by the cursor control in text fields.
+将光标向后移动一个单词。
 
-The action includes a boolean argument, which indicates whether the cursor movement should extend (or start) a selection.
+例如，文本框中的光标控制会使用此操作。
+
+此操作包含一个布尔参数，指示光标移动是否应扩展（或开始）一个选区。
 
 ### moveCursorForwardByCharacter
-Move the cursor forward by one character.
 
-This is for example used by the cursor control in text fields.
+将光标向前移动一个字符。
 
-The action includes a boolean argument, which indicates whether the cursor movement should extend (or start) a selection.
+例如，文本框中的光标控制会使用此操作。
+
+此操作包含一个布尔参数，指示光标移动是否应扩展（或开始）一个选区。
 
 ### moveCursorForwardByWord
-Move the cursor forward by one word.
 
-This is for example used by the cursor control in text fields.
+将光标向前移动一个单词。
 
-The action includes a boolean argument, which indicates whether the cursor movement should extend (or start) a selection.
+例如，文本框中的光标控制会使用此操作。
+
+此操作包含一个布尔参数，指示光标移动是否应扩展（或开始）一个选区。
 
 ### paste
-Paste the current content of the clipboard.
+
+粘贴剪贴板的当前内容。
 
 ### scrollDown
-The equivalent of a user moving their finger across the screen from top to bottom.
 
-This action should be recognized by controls that are vertically scrollable.
+相当于用户手指在屏幕上从上向下滑动。
+
+支持垂直滚动的控件应识别此操作。
 
 ### scrollLeft
-The equivalent of a user moving their finger across the screen from right to left.
 
-This action should be recognized by controls that are horizontally scrollable.
+相当于用户手指在屏幕上从右向左滑动。
+
+支持水平滚动的控件应识别此操作。
 
 ### scrollRight
-The equivalent of a user moving their finger across the screen from left to right.
 
-This action should be recognized by controls that are horizontally scrollable.
+相当于用户手指在屏幕上从左向右滑动。
+
+支持水平滚动的控件应识别此操作。
 
 ### scrollToOffset
-A request to scroll the scrollable container to a given scroll offset.
 
-The payload of this [SemanticsAction] is a flutter-standard-encoded [Float64List] of length 2 containing the target horizontal and vertical offsets (in logical pixels) the receiving scrollable container should scroll to.
+一个请求，要求将可滚动容器滚动到给定的滚动偏移量。
 
-This action is used by iOS Full Keyboard Access to reveal contents that are currently not visible in the viewport.
+此 [SemanticsAction] 的负载是一个长度为 2 的、按 flutter 标准编码的 [Float64List]，包含接收方可滚动容器应滚动到的目标水平和垂直偏移量（以逻辑像素表示）。
+
+iOS 的完整键盘访问（Full Keyboard Access）功能会使用此操作，来显示视口中当前不可见的内容。
 
 ### scrollUp
-The equivalent of a user moving their finger across the screen from bottom to top.
 
-This action should be recognized by controls that are vertically scrollable.
+相当于用户手指在屏幕上从下向上滑动。
+
+支持垂直滚动的控件应识别此操作。
 
 ### setSelection
-Set the text selection to the given range.
 
-The provided argument is a Map<String, int> which includes the keys `base` and `extent` indicating where the selection within the `value` of the semantics node should start and where it should end. Values for both keys can range from 0 to length of `value` (inclusive).
+将文本选区设为给定的范围。
 
-Setting `base` and `extent` to the same value will move the cursor to that position (without selecting anything).
+提供的参数是一个 `Map<String, int>`，包含 `base` 和 `extent` 两个键，指示该语义节点 `value` 内选区应从何处开始、到何处结束。两个键的取值范围都是 0 到 `value` 长度（含两端）。
+
+将 `base` 和 `extent` 设为相同的值，会将光标移动到该位置（不选中任何内容）。
 
 ### setText
-Replaces the current text in the text field.
 
-This is for example used by the text editing in voice access.
+替换文本框中的当前文本。
 
-The action includes a string argument, which is the new text to replace.
+例如，语音辅助功能中的文本编辑会使用此操作。
+
+此操作包含一个字符串参数，即用于替换的新文本。
 
 ### showOnScreen
-A request to fully show the semantics node on screen.
 
-For example, this action might be send to a node in a scrollable list that is partially off screen to bring it on screen.
+一个请求，要求在屏幕上完整显示该语义节点。
+
+例如，此操作可能会被发送给可滚动列表中一个部分位于屏幕之外的节点，以将其带入屏幕内。
 
 ### tap
-The equivalent of a user briefly tapping the screen with the finger without moving it.
+
+相当于用户用手指短暂轻触屏幕且不移动。
 
 ## 实例属性
 
 ### index
-The numerical value for this action.
 
-Each action has one bit set in this bit field.
+此操作对应的数值。
+
+每个操作在此位字段中占据一位。
 
 ### name
-A human-readable name for this flag, used for debugging purposes.
 
+此标志的一个人类可读名称，用于调试目的。

@@ -3,26 +3,31 @@ title: CheckedState
 slug: CheckedState-enum
 ---
 
-Checked state of a semantics node.
+某个语义节点的选中状态。
 
 ## 枚举值
 
 ### none
-The semantics node does not have a check state.
+
+该语义节点没有选中状态。
 
 ### isTrue
-The semantics node is checked.
+
+该语义节点已被选中。
 
 ### isFalse
-The semantics node is not checked.
+
+该语义节点未被选中。
 
 ### mixed
-The semantics node represents a tristate checkbox in a mixed state.
+
+该语义节点表示一个处于混合状态的三态复选框。
 
 ## 实例属性
 
 ### value
-The value of the flag.
+
+该标志的值。
 
 ## 实例方法
 
@@ -32,7 +37,7 @@ The value of the flag.
 bool hasConflict(CheckedState other)
 ```
 
-If two semantics nodes both have check state, they have conflict and can't be merged.
+如果两个语义节点都带有选中状态，它们之间存在冲突，无法合并。
 
 ### merge
 
@@ -40,5 +45,4 @@ If two semantics nodes both have check state, they have conflict and can't be me
 CheckedState merge(CheckedState other)
 ```
 
-Semantics nodes will only be merged when they are not in conflict.
-
+只有在不存在冲突时，语义节点才会被合并。

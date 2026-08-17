@@ -3,9 +3,9 @@ title: RSTransform
 slug: RSTransform-class
 ---
 
-A transform consisting of a translation, a rotation, and a uniform scale.
+一个由平移、旋转和统一缩放组合而成的变换。
 
-Used by [Canvas.drawAtlas]. This is a more efficient way to represent these simple transformations than a full matrix.
+由 [Canvas.drawAtlas] 使用。相比完整的矩阵，这是一种表示这些简单变换更高效的方式。
 
 ## 构造函数
 
@@ -15,19 +15,19 @@ Used by [Canvas.drawAtlas]. This is a more efficient way to represent these simp
 RSTransform(double scos, double ssin, double tx, double ty)
 ```
 
-Creates an RSTransform.
+创建一个 RSTransform。
 
-An [RSTransform] expresses the combination of a translation, a rotation around a particular point, and a scale factor.
+[RSTransform] 表示平移、围绕特定点的旋转以及缩放系数的组合。
 
-The first argument, `scos`, is the cosine of the rotation, multiplied by the scale factor.
+第一个参数 `scos` 是旋转角的余弦值乘以缩放系数。
 
-The second argument, `ssin`, is the sine of the rotation, multiplied by that same scale factor.
+第二个参数 `ssin` 是旋转角的正弦值乘以同一个缩放系数。
 
-The third argument is the x coordinate of the translation, minus the `scos` argument multiplied by the x-coordinate of the rotation point, plus the `ssin` argument multiplied by the y-coordinate of the rotation point.
+第三个参数是平移的 x 坐标，减去 `scos` 参数乘以旋转点 x 坐标的值，再加上 `ssin` 参数乘以旋转点 y 坐标的值。
 
-The fourth argument is the y coordinate of the translation, minus the `ssin` argument multiplied by the x-coordinate of the rotation point, minus the `scos` argument multiplied by the y-coordinate of the rotation point.
+第四个参数是平移的 y 坐标，减去 `ssin` 参数乘以旋转点 x 坐标的值，再减去 `scos` 参数乘以旋转点 y 坐标的值。
 
-The [RSTransform.fromComponents] method may be a simpler way to construct these values. However, if there is a way to factor out the computations of the sine and cosine of the rotation so that they can be reused over multiple calls to this constructor, it may be more efficient to directly use this constructor instead.
+[RSTransform.fromComponents] 方法可能是构造这些值更简单的方式。但是，如果能把旋转角正弦、余弦值的计算提取出来，以便在多次调用此构造函数时复用，直接使用此构造函数可能会更高效。
 
 ### fromComponents
 
@@ -42,33 +42,36 @@ RSTransform.fromComponents({
 })
 ```
 
-Creates an RSTransform from its individual components.
+通过各个独立的分量创建一个 RSTransform。
 
-The `rotation` parameter gives the rotation in radians.
+`rotation` 参数以弧度给出旋转角。
 
-The `scale` parameter describes the uniform scale factor.
+`scale` 参数描述统一缩放系数。
 
-The `anchorX` and `anchorY` parameters give the coordinate of the point around which to rotate.
+`anchorX` 和 `anchorY` 参数给出旋转所围绕的点的坐标。
 
-The `translateX` and `translateY` parameters give the coordinate of the offset by which to translate.
+`translateX` 和 `translateY` 参数给出平移偏移量的坐标。
 
-This constructor computes the arguments of the [RSTransform.new] constructor and then defers to that constructor to actually create the object. If many [RSTransform] objects are being created and there is a way to factor out the computations of the sine and cosine of the rotation (which are computed each time this constructor is called) and reuse them over multiple [RSTransform] objects, it may be more efficient to directly use the more direct [RSTransform.new] constructor instead.
+此构造函数会先计算出 [RSTransform.new] 构造函数所需的参数，再交由该构造函数实际创建对象。如果需要创建大量 [RSTransform] 对象，并且能够把旋转角正弦、余弦值的计算（每次调用此构造函数都会重新计算）提取出来，在多个 [RSTransform] 对象间复用，那么直接使用更底层的 [RSTransform.new] 构造函数可能会更高效。
 
 ## 实例属性
 
 ### scos
-no setter
-The cosine of the rotation multiplied by the scale factor.
+
+无设置器（no setter）
+旋转角的余弦值乘以缩放系数。
 
 ### ssin
-no setter
-The sine of the rotation multiplied by that same scale factor.
+
+无设置器（no setter）
+旋转角的正弦值乘以同一个缩放系数。
 
 ### tx
-no setter
-The x coordinate of the translation, minus [scos] multiplied by the x-coordinate of the rotation point, plus [ssin] multiplied by the y-coordinate of the rotation point.
+
+无设置器（no setter）
+平移的 x 坐标，减去 [scos] 乘以旋转点 x 坐标的值，再加上 [ssin] 乘以旋转点 y 坐标的值。
 
 ### ty
-no setter
-The y coordinate of the translation, minus [ssin] multiplied by the x-coordinate of the rotation point, minus [scos] multiplied by the y-coordinate of the rotation point.
 
+无设置器（no setter）
+平移的 y 坐标，减去 [ssin] 乘以旋转点 x 坐标的值，再减去 [scos] 乘以旋转点 y 坐标的值。

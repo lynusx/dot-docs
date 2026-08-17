@@ -3,39 +3,39 @@ title: ChannelBuffers
 slug: ChannelBuffers-class
 ---
 
-The buffering and dispatch mechanism for messages sent by plugins on the engine side to their corresponding plugin code on the framework side.
+这是插件在引擎侧发送消息，到框架侧对应插件代码之间的缓冲与分发机制。
 
-Messages for a channel are stored until a listener is provided for that channel, using [setListener]. Only one listener may be configured per channel.
+某个通道的消息会被一直保存，直到通过 [setListener] 为该通道提供了监听器。每个通道最多只能配置一个监听器。
 
-Typically these buffers are drained once a callback is set up on the [BinaryMessenger] in the Flutter framework. (See [setListener].)
+通常，一旦在 Flutter 框架中的 [BinaryMessenger] 上设置了回调，这些缓冲区就会被清空。（参阅 [setListener]。）
 
-## Channel names
+## 通道命名
 
-By convention, channels are normally named with a reverse-DNS prefix, a slash, and then a domain-specific name. For example, `com.example/demo`.
+按照惯例，通道通常以反向 DNS 前缀加斜杠，再加上特定领域的名称来命名。例如，`com.example/demo`。
 
-Channel names cannot contain the U+0000 NULL character, because they are passed through APIs that use null-terminated strings.
+通道名不能包含 U+0000 空字符，因为它们要经过使用空终止字符串的 API 传递。
 
-## Buffer capacity and overflow
+## 缓冲区容量与溢出
 
-Each channel has a finite buffer capacity and messages will be deleted in a first-in-first-out (FIFO) manner if the capacity is exceeded.
+每个通道都有一个有限的缓冲区容量，如果超出容量，消息将按照先进先出（FIFO）的方式被删除。
 
-By default buffers store one message per channel, and when a message overflows, in debug mode, a message is printed to the console. The message looks like the following:
+默认情况下，每个通道的缓冲区只存储一条消息；当消息溢出时，调试模式下控制台会打印一条消息。该消息内容类似如下：
 
-> A message on the com.example channel was discarded before it could be > handled. > This happens when a plugin sends messages to the framework side before the > framework has had an opportunity to register a listener. See the > ChannelBuffers API documentation for details on how to configure the channel > to expect more messages, or to expect messages to get discarded: >   https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html
+> A message on the com.example channel was discarded before it could be > handled. > This happens when a plugin sends messages to the framework side before the > framework has had an opportunity to register a listener. See the > ChannelBuffers API documentation for details on how to configure the channel > to expect more messages, or to expect messages to get discarded: > https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html
 
-There are tradeoffs associated with any size. The correct size should be chosen for the semantics of the channel. To change the size a plugin can send a message using the control channel, as described below.
+任何缓冲区大小都存在取舍，应根据通道的具体语义选择合适的大小。插件可以通过下文所述的控制通道发送消息来修改该大小。
 
-Size 0 is appropriate for channels where messages sent before the engine and framework are ready should be ignored. For example, a plugin that notifies the framework any time a radiation sensor detects an ionization event might set its size to zero since past ionization events are typically not interesting, only instantaneous readings are worth tracking.
+大小为 0 适用于那些在引擎和框架就绪之前发送的消息应当被忽略的通道。例如，一个每当辐射传感器检测到电离事件就通知框架的插件，可能会把大小设为零，因为过去的电离事件通常不重要，只有即时读数才值得关注。
 
-Size 1 is appropriate for level-triggered plugins. For example, a plugin that notifies the framework of the current value of a pressure sensor might leave its size at one (the default), while sending messages continually; once the framework side of the plugin registers with the channel, it will immediately receive the most up to date value and earlier messages will have been discarded.
+大小为 1 适用于电平触发型插件。例如，一个持续通知框架当前压力传感器数值的插件，可能会将大小保留为 1（默认值），并持续发送消息；一旦该插件的框架侧向通道注册，就会立即收到最新数值，而更早的消息会被丢弃。
 
-Sizes greater than one are appropriate for plugins where every message is important. For example, a plugin that itself registers with another system that has been buffering events, and immediately forwards all the previously-buffered events, would likely wish to avoid having any messages dropped on the floor. In such situations, it is important to select a size that will avoid overflows. It is also important to consider the potential for the framework side to never fully initialize (e.g. if the user starts the application, but terminates it soon afterwards, leaving time for the platform side of a plugin to run but not the framework side).
+大小大于 1 适用于每条消息都很重要的插件。例如，一个自身向另一个已缓冲事件的系统注册、并立即转发所有先前已缓冲事件的插件，通常希望避免任何消息被丢弃。在这类场景中，选择一个能避免溢出的大小非常重要，同时也要考虑框架侧可能永远无法完全初始化的情况（例如用户启动应用后很快又终止了它，使得插件的平台侧有时间运行，但框架侧却没有）。
 
-## The control channel
+## 控制通道
 
-A plugin can configure its channel's buffers by sending messages to the control channel, `dev.flutter/channel-buffers` (see [kControlChannelName]).
+插件可以通过向控制通道 `dev.flutter/channel-buffers`（参阅 [kControlChannelName]）发送消息，来配置其通道的缓冲区。
 
-There are two messages that can be sent to this control channel, to adjust the buffer size and to disable the overflow warnings. See [handleMessage] for details on these messages.
+可以向该控制通道发送两种消息，分别用于调整缓冲区大小和禁用溢出警告。这些消息的详情参阅 [handleMessage]。
 
 ## 构造函数
 
@@ -45,19 +45,21 @@ There are two messages that can be sent to this control channel, to adjust the b
 ChannelBuffers()
 ```
 
-Create a buffer pool for platform messages.
+为平台消息创建一个缓冲池。
 
-It is generally not necessary to create an instance of this class; the global [channelBuffers] instance is the one used by the engine.
+通常不需要创建此类的实例；引擎实际使用的是全局的 [channelBuffers] 实例。
 
 ## 静态属性
 
 ### kControlChannelName
-The name of the channel that plugins can use to communicate with the channel buffers system.
 
-These messages are handled by [handleMessage].
+插件用来与通道缓冲系统通信的通道名称。
+
+这些消息由 [handleMessage] 处理。
 
 ### kDefaultBufferSize
-The number of messages that channel buffers will store by default.
+
+通道缓冲区默认存储的消息数量。
 
 ## 实例方法
 
@@ -67,13 +69,13 @@ The number of messages that channel buffers will store by default.
 void allowOverflow(String name, bool allowed)
 ```
 
-Toggles whether the channel should show warning messages when discarding messages due to overflow.
+切换该通道在因溢出丢弃消息时是否显示警告信息。
 
-This is expected to be called by platform-specific plugin code (indirectly via the control channel), not by code on the framework side. See [handleMessage].
+这一般由特定平台的插件代码调用（通过控制通道间接调用），而非由框架侧代码调用。参阅 [handleMessage]。
 
-Calling this from framework code is redundant since by the time framework code can be running, it can just subscribe to the relevant channel and there is therefore no need for any messages to overflow.
+从框架代码调用此方法是多余的，因为框架代码一旦能够运行，就可以直接订阅相应通道，因此不会再有消息需要溢出。
 
-This method has no effect in release builds.
+此方法在 release 构建中无效。
 
 ### clearListener
 
@@ -81,9 +83,9 @@ This method has no effect in release builds.
 void clearListener(String name)
 ```
 
-Clears the listener for the specified channel.
+清除指定通道的监听器。
 
-When there is no listener, messages on that channel are queued, up to [kDefaultBufferSize] (or the size configured via the control channel), and then discarded in a first-in-first-out fashion.
+没有监听器时，该通道上的消息会被排队，最多排到 [kDefaultBufferSize]（或通过控制通道配置的大小），之后按先进先出的方式丢弃。
 
 ### drain
 
@@ -91,13 +93,13 @@ When there is no listener, messages on that channel are queued, up to [kDefaultB
 Future<void> drain(String name, DrainChannelCallback callback)
 ```
 
-Deprecated. Migrate to [setListener] instead.
+已弃用。请改用 [setListener]。
 
-Remove and process all stored messages for a given channel.
+移除并处理指定通道中所有已存储的消息。
 
-This should be called once a channel is prepared to handle messages (i.e. when a message handler is set up in the framework).
+应在通道准备好处理消息时调用此方法（即框架中设置好消息处理程序时）。
 
-The messages are processed by calling the given `callback`. Each message is processed in its own microtask.
+消息通过调用给定的 `callback` 来处理，每条消息都在各自独立的微任务中处理。
 
 ### handleMessage
 
@@ -105,25 +107,25 @@ The messages are processed by calling the given `callback`. Each message is proc
 void handleMessage(ByteData data)
 ```
 
-Handle a control message.
+处理一条控制消息。
 
-This is intended to be called by the platform messages dispatcher, forwarding messages from plugins to the [kControlChannelName] channel.
+此方法用于供平台消息分发器调用，将插件发来的消息转发到 [kControlChannelName] 通道。
 
-Messages use the [StandardMethodCodec] format. There are two methods supported: `resize` and `overflow`. The `resize` method changes the size of the buffer, and the `overflow` method controls whether overflow is expected or not.
+消息使用 [StandardMethodCodec] 格式。支持两种方法：`resize` 和 `overflow`。`resize` 方法用于改变缓冲区大小，`overflow` 方法用于控制是否预期会发生溢出。
 
 ## `resize`
 
-The `resize` method takes as its argument a list with two values, first the channel name (a UTF-8 string less than 254 bytes long and not containing any null bytes), and second the allowed size of the channel buffer (an integer between 0 and 2147483647).
+`resize` 方法的参数是一个包含两个值的列表：第一个是通道名（一个长度小于 254 字节、且不包含任何空字节的 UTF-8 字符串），第二个是允许的通道缓冲区大小（一个介于 0 到 2147483647 之间的整数）。
 
-Upon receiving the message, the channel's buffer is resized. If necessary, messages are silently discarded to ensure the buffer is no bigger than specified.
+收到该消息后，通道的缓冲区会被调整大小。如有必要，消息会被静默丢弃，以确保缓冲区不超过指定大小。
 
-For historical reasons, this message can also be sent using a bespoke format consisting of a UTF-8-encoded string with three parts separated from each other by U+000D CARRIAGE RETURN (CR) characters, the three parts being the string `resize`, the string giving the channel name, and then the string giving the decimal serialization of the new channel buffer size. For example: `resize\rchannel\r1`
+由于历史原因，该消息也可以使用一种自定义格式发送：一个 UTF-8 编码的字符串，由三部分组成，各部分之间用 U+000D 回车符（CR）分隔，这三部分分别是字符串 `resize`、通道名字符串，以及新通道缓冲区大小的十进制字符串。例如：`resize\rchannel\r1`
 
 ## `overflow`
 
-The `overflow` method takes as its argument a list with two values, first the channel name (a UTF-8 string less than 254 bytes long and not containing any null bytes), and second a boolean which is true if overflow is expected and false if it is not.
+`overflow` 方法的参数是一个包含两个值的列表：第一个是通道名（一个长度小于 254 字节、且不包含任何空字节的 UTF-8 字符串），第二个是一个布尔值，为 `true` 表示预期会发生溢出，为 `false` 则表示不预期。
 
-This sets a flag on the channel in debug mode. In release mode the message is silently ignored. The flag indicates whether overflow is expected on this channel. When the flag is set, messages are discarded silently. When the flag is cleared (the default), any overflow on the channel causes a message to be printed to the console, warning that a message was lost.
+此方法会在调试模式下为该通道设置一个标志位，release 模式下该消息会被静默忽略。该标志位表示此通道上是否预期会发生溢出：标志位置位时，消息会被静默丢弃；标志位清除（默认状态）时，该通道上一旦发生溢出，就会在控制台打印一条消息，警告有消息丢失。
 
 ### push
 
@@ -135,13 +137,13 @@ void push(
 )
 ```
 
-Adds a message (`data`) to the named channel buffer (`name`).
+将一条消息（`data`）添加到指定名称的通道缓冲区（`name`）。
 
-The `callback` argument is a closure that, when called, will send messages back to the plugin.
+`callback` 参数是一个闭包，调用时会把消息发回给插件。
 
-If a message overflows the channel, and the channel has not been configured to expect overflow, then, in debug mode, a message will be printed to the console warning about the overflow.
+如果消息使通道溢出，且该通道未配置为预期溢出，那么在调试模式下控制台会打印一条警告消息。
 
-Channel names cannot contain the U+0000 NULL character, because they are passed through APIs that use null-terminated strings.
+通道名不能包含 U+0000 空字符，因为它要经过使用空终止字符串的 API 传递。
 
 ### resize
 
@@ -149,13 +151,13 @@ Channel names cannot contain the U+0000 NULL character, because they are passed 
 void resize(String name, int newSize)
 ```
 
-Changes the capacity of the queue associated with the given channel.
+改变与给定通道关联的队列容量。
 
-This could result in the dropping of messages if newSize is less than the current length of the queue.
+如果 newSize 小于队列的当前长度，可能会导致消息被丢弃。
 
-This is expected to be called by platform-specific plugin code (indirectly via the control channel), not by code on the framework side. See [handleMessage].
+这一般由特定平台的插件代码调用（通过控制通道间接调用），而非由框架侧代码调用。参阅 [handleMessage]。
 
-Calling this from framework code is redundant since by the time framework code can be running, it can just subscribe to the relevant channel and there is therefore no need for any buffering.
+从框架代码调用此方法是多余的，因为框架代码一旦能够运行，就可以直接订阅相应通道，因此不需要任何缓冲。
 
 ### setListener
 
@@ -163,19 +165,18 @@ Calling this from framework code is redundant since by the time framework code c
 void setListener(String name, ChannelCallback callback)
 ```
 
-Sets the listener for the specified channel.
+设置指定通道的监听器。
 
-When there is a listener, messages are sent immediately.
+有监听器时，消息会被立即发送。
 
-Each channel may have up to one listener set at a time. Setting a new listener on a channel with an existing listener clears the previous one.
+每个通道一次最多只能设置一个监听器。在已有监听器的通道上设置新的监听器，会清除之前的监听器。
 
-Callbacks are invoked in their own stack frame and use the zone that was current when the callback was registered.
+回调在各自独立的栈帧中被调用，并使用注册该回调时所处的 zone。
 
-## Draining
+## 排空
 
-If any messages were queued before the listener is added, they are drained asynchronously after this method returns.
+如果在添加监听器之前已有消息排队，这些消息会在此方法返回后异步排空。
 
-Each message is handled in its own microtask. No messages can be queued by plugins while the queue is being drained, but any microtasks queued by the handler itself will be processed before the next message is handled.
+每条消息都在各自独立的微任务中处理。队列排空期间插件无法再排队新消息，但处理程序自身排队的微任务会在处理下一条消息之前完成。
 
-The draining stops if the listener is removed.
-
+如果监听器被移除，排空过程也会随之停止。

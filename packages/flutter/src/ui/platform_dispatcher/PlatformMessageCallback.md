@@ -16,7 +16,6 @@ typedef PlatformMessageCallback =
     )
 ```
 
-Deprecated. Migrate to [ChannelBuffers.setListener] instead.
+已弃用。请改用 [ChannelBuffers.setListener]。
 
-Signature for [PlatformDispatcher.onPlatformMessage].
-
+[PlatformDispatcher.onPlatformMessage] 的签名。

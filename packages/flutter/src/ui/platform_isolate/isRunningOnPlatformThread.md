@@ -3,5 +3,4 @@ title: isRunningOnPlatformThread
 slug: isRunningOnPlatformThread-variable
 ---
 
-Whether the current isolate is running on the platform thread.
-
+当前 isolate 是否运行在平台线程上。

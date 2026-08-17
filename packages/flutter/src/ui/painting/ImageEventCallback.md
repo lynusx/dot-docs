@@ -7,5 +7,4 @@ slug: ImageEventCallback-typedef
 typedef ImageEventCallback = void Function(Image image)
 ```
 
-Signature for [Image] lifecycle events.
-
+[Image] 生命周期事件的签名。

@@ -3,21 +3,21 @@ title: ViewConstraints
 slug: ViewConstraints-class
 ---
 
-Immutable layout constraints for [FlutterView]s.
+[FlutterView] 的不可变布局约束。
 
-Similar to [BoxConstraints], a [Size] respects a [ViewConstraints] if, and only if, all of the following relations hold:
+与 [BoxConstraints] 类似，当且仅当以下所有关系都成立时，一个 [Size] 才满足某个 [ViewConstraints]：
 
 - [minWidth] <= [Size.width] <= [maxWidth]
 - [minHeight] <= [Size.height] <= [maxHeight]
 
-The constraints themselves must satisfy these relations:
+约束本身必须满足以下关系：
 
 - 0.0 <= [minWidth] <= [maxWidth] <= [double.infinity]
 - 0.0 <= [minHeight] <= [maxHeight] <= [double.infinity]
 
-For each constraint, [double.infinity] is a legal value.
+对于每个约束，[double.infinity] 都是合法值。
 
-For a generic class that represents these kind of constraints, see the [BoxConstraints] class.
+如需一个表示此类约束的通用类，参阅 [BoxConstraints] 类。
 
 ## 构造函数
 
@@ -32,7 +32,7 @@ const ViewConstraints({
 })
 ```
 
-Creates view constraints with the given constraints.
+使用给定的约束创建 view 约束。
 
 ### tight
 
@@ -40,29 +40,34 @@ Creates view constraints with the given constraints.
 ViewConstraints.tight(Size size)
 ```
 
-Creates view constraints that is respected only by the given size.
+创建只有给定尺寸才能满足的 view 约束。
 
 ## 实例属性
 
 ### isTight
-no setter
-Whether there is exactly one size that satisfies the constraints.
+
+无设置器（no setter）
+是否恰好只有一个尺寸满足该约束。
 
 ### maxHeight
-The maximum height that satisfies the constraints.
 
-Might be [double.infinity].
+满足该约束的最大高度。
+
+可能为 [double.infinity]。
 
 ### maxWidth
-The maximum width that satisfies the constraints.
 
-Might be [double.infinity].
+满足该约束的最大宽度。
+
+可能为 [double.infinity]。
 
 ### minHeight
-The minimum height that satisfies the constraints.
+
+满足该约束的最小高度。
 
 ### minWidth
-The minimum width that satisfies the constraints.
+
+满足该约束的最小宽度。
 
 ## 实例方法
 
@@ -72,7 +77,7 @@ The minimum width that satisfies the constraints.
 bool isSatisfiedBy(Size size)
 ```
 
-Whether the given size satisfies the constraints.
+给定的尺寸是否满足该约束。
 
 ## 操作符
 
@@ -82,5 +87,4 @@ Whether the given size satisfies the constraints.
 ViewConstraints operator /(double factor)
 ```
 
-Scales each constraint parameter by the inverse of the given factor.
-
+将每个约束参数按给定系数的倒数缩放。

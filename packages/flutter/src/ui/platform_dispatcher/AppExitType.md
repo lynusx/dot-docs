@@ -3,15 +3,16 @@ title: AppExitType
 slug: AppExitType-enum
 ---
 
-The type of application exit to perform when calling [ServicesBinding.exitApplication].
+调用 [ServicesBinding.exitApplication] 时要执行的应用退出类型。
 
 ## 枚举值
 
 ### cancelable
-Requests that the application start an orderly exit, sending a request back to the framework through the [WidgetsBinding]. If that responds with [AppExitResponse.exit], then proceed with the same steps as a [required] exit. If that responds with [AppExitResponse.cancel], then the exit request is canceled and the application continues executing normally.
+
+请求应用开始有序退出，通过 [WidgetsBinding] 向框架发回一个请求。如果框架以 [AppExitResponse.exit] 响应，则会按与 [required] 退出相同的步骤继续；如果以 [AppExitResponse.cancel] 响应，则退出请求会被取消，应用继续正常运行。
 
 ### required
-A non-cancelable orderly exit request. The engine will shut down the engine and call the native UI toolkit's exit API.
 
-If you need an even faster and more dangerous exit, then call `dart:io`'s `exit()` directly, and even the native toolkit's exit API won't be called. This is quite dangerous, though, since it's possible that the engine will crash because it hasn't been properly shut down, causing the app to crash on exit.
+一个不可取消的有序退出请求。引擎会关闭自身并调用原生 UI 工具包的退出 API。
 
+如果需要更快、也更危险的退出方式，可以直接调用 `dart:io` 的 `exit()`，此时连原生工具包的退出 API 都不会被调用。这种方式相当危险，因为引擎可能因未被正确关闭而崩溃，导致应用在退出时崩溃。

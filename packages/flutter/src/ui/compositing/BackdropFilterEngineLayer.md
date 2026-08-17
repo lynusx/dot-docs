@@ -3,9 +3,8 @@ title: BackdropFilterEngineLayer
 slug: BackdropFilterEngineLayer-class
 ---
 
-An opaque handle to a backdrop filter engine layer.
+背景滤镜引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushBackdropFilter].
+此类的实例由 [SceneBuilder.pushBackdropFilter] 创建。
 
 {@macro dart.ui.sceneBuilder.oldLayerCompatibility}
-

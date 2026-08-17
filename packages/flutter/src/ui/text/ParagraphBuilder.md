@@ -3,15 +3,15 @@ title: ParagraphBuilder
 slug: ParagraphBuilder-class
 ---
 
-Builds a [Paragraph] containing text with the given styling information.
+构建一个包含文本、并附带给定样式信息的 [Paragraph]。
 
-To set the paragraph's alignment, truncation, and ellipsizing behavior, pass an appropriately-configured [ParagraphStyle] object to the [ParagraphBuilder.new] constructor.
+要设置该段落的对齐方式、截断和省略号处理行为，需向 [ParagraphBuilder.new] 构造函数传入一个配置得当的 [ParagraphStyle] 对象。
 
-Then, call combinations of [pushStyle], [addText], and [pop] to add styled text to the object.
+之后，通过组合调用 [pushStyle]、[addText] 和 [pop]，向该对象添加带样式的文本。
 
-Finally, call [build] to obtain the constructed [Paragraph] object. After this point, the builder is no longer usable.
+最后，调用 [build] 获取构建出的 [Paragraph] 对象。此后，该构建器将无法继续使用。
 
-After constructing a [Paragraph], call [Paragraph.layout] on it and then paint it with [Canvas.drawParagraph].
+构造出 [Paragraph] 后，对其调用 [Paragraph.layout]，然后使用 [Canvas.drawParagraph] 绘制它。
 
 ## 构造函数
 
@@ -21,17 +21,19 @@ After constructing a [Paragraph], call [Paragraph.layout] on it and then paint i
 ParagraphBuilder(ParagraphStyle style)
 ```
 
-Creates a new [ParagraphBuilder] object, which is used to create a [Paragraph].
+创建一个新的 [ParagraphBuilder] 对象，用于创建 [Paragraph]。
 
 ## 实例属性
 
 ### placeholderCount
-no setter
-The number of placeholders currently in the paragraph.
+
+无设置器（no setter）
+段落中当前占位符的数量。
 
 ### placeholderScales
-no setter
-The scales of the placeholders in the paragraph.
+
+无设置器（no setter）
+段落中各占位符的缩放比例。
 
 ## 实例方法
 
@@ -48,30 +50,30 @@ void addPlaceholder(
 })
 ```
 
-Adds an inline placeholder space to the paragraph.
+向段落中添加一个行内占位空间。
 
-The paragraph will contain a rectangular space with no text of the dimensions specified.
+该段落将包含一个不含文本、具有指定尺寸的矩形空间。
 
-The `width` and `height` parameters specify the size of the placeholder rectangle.
+`width` 和 `height` 参数指定该占位矩形的大小。
 
-The `alignment` parameter specifies how the placeholder rectangle will be vertically aligned with the surrounding text. When [PlaceholderAlignment.baseline], [PlaceholderAlignment.aboveBaseline], and [PlaceholderAlignment.belowBaseline] alignment modes are used, the baseline needs to be set with the `baseline`. When using [PlaceholderAlignment.baseline], `baselineOffset` indicates the distance of the baseline down from the top of the rectangle. The default `baselineOffset` is the `height`.
+`alignment` 参数指定该占位矩形在垂直方向上应如何与周围文本对齐。使用 [PlaceholderAlignment.baseline]、[PlaceholderAlignment.aboveBaseline] 和 [PlaceholderAlignment.belowBaseline] 对齐模式时，需要通过 `baseline` 设置基线。使用 [PlaceholderAlignment.baseline] 时，`baselineOffset` 表示基线在矩形顶部以下的距离，`baselineOffset` 的默认值为 `height`。
 
-Examples:
+示例：
 
-- For a 30x50 placeholder with the bottom edge aligned with the bottom of the text, use: `addPlaceholder(30, 50, PlaceholderAlignment.bottom);`
-- For a 30x50 placeholder that is vertically centered around the text, use: `addPlaceholder(30, 50, PlaceholderAlignment.middle);`.
-- For a 30x50 placeholder that sits completely on top of the alphabetic baseline, use: `addPlaceholder(30, 50, PlaceholderAlignment.aboveBaseline, baseline: TextBaseline.alphabetic)`.
-- For a 30x50 placeholder with 40 pixels above and 10 pixels below the alphabetic baseline, use: `addPlaceholder(30, 50, PlaceholderAlignment.baseline, baseline: TextBaseline.alphabetic, baselineOffset: 40)`.
+- 要创建一个 30x50 的占位符，且下边缘与文本底部对齐，使用：`addPlaceholder(30, 50, PlaceholderAlignment.bottom);`
+- 要创建一个 30x50、垂直居中于文本的占位符，使用：`addPlaceholder(30, 50, PlaceholderAlignment.middle);`。
+- 要创建一个 30x50、完全位于字母基线之上的占位符，使用：`addPlaceholder(30, 50, PlaceholderAlignment.aboveBaseline, baseline: TextBaseline.alphabetic)`。
+- 要创建一个 30x50、字母基线以上 40 像素、以下 10 像素的占位符，使用：`addPlaceholder(30, 50, PlaceholderAlignment.baseline, baseline: TextBaseline.alphabetic, baselineOffset: 40)`。
 
-Lines are permitted to break around each placeholder.
+允许在每个占位符周围进行换行。
 
-Decorations will be drawn based on the font defined in the most recently pushed [TextStyle]. The decorations are drawn as if unicode text were present in the placeholder space, and will draw the same regardless of the height and alignment of the placeholder. To hide or manually adjust decorations to fit, a text style with the desired decoration behavior should be pushed before adding a placeholder.
+装饰会根据最近一次压入的 [TextStyle] 中定义的字体来绘制。这些装饰的绘制方式，就好像占位空间中存在 Unicode 文本一样，无论占位符的高度和对齐方式如何，绘制结果都相同。要隐藏或手动调整装饰以适配，应在添加占位符之前压入一个具有所需装饰行为的文本样式。
 
-Any decorations drawn through a placeholder will exist on the same canvas/layer as the text. This means any content drawn on top of the space reserved by the placeholder will be drawn over the decoration, possibly obscuring the decoration.
+通过占位符绘制的任何装饰，都与文本处于同一个画布/图层上。这意味着，绘制在占位符所占空间之上的任何内容，都会覆盖在该装饰之上，可能会遮挡该装饰。
 
-Placeholders are represented by a unicode 0xFFFC "object replacement character" in the text buffer. For each placeholder, one object replacement character is added on to the text buffer.
+占位符在文本缓冲区中以一个 Unicode 0xFFFC"对象替换字符"表示。每个占位符都会在文本缓冲区中添加一个对象替换字符。
 
-The `scale` parameter will scale the `width` and `height` by the specified amount, and keep track of the scale. The scales of placeholders added can be accessed through [placeholderScales]. This is primarily used for accessibility scaling.
+`scale` 参数会按指定的量缩放 `width` 和 `height`，并记录该缩放比例。已添加占位符的缩放比例可通过 [placeholderScales] 访问，主要用于无障碍缩放。
 
 ### addText
 
@@ -79,9 +81,9 @@ The `scale` parameter will scale the `width` and `height` by the specified amoun
 void addText(String text)
 ```
 
-Adds the given text to the paragraph.
+向段落中添加给定的文本。
 
-The text will be styled according to the current stack of text styles.
+该文本会根据当前文本样式栈进行样式化。
 
 ### build
 
@@ -89,9 +91,9 @@ The text will be styled according to the current stack of text styles.
 Paragraph build()
 ```
 
-Applies the given paragraph style and returns a [Paragraph] containing the added text and associated styling.
+应用给定的段落样式，返回一个包含已添加文本及相应样式的 [Paragraph]。
 
-After calling this function, the paragraph builder object is invalid and cannot be used further.
+调用此函数后，该段落构建器对象即失效，无法继续使用。
 
 ### pop
 
@@ -99,9 +101,9 @@ After calling this function, the paragraph builder object is invalid and cannot 
 void pop()
 ```
 
-Ends the effect of the most recent call to [pushStyle].
+结束最近一次 [pushStyle] 调用的效果。
 
-Internally, the paragraph builder maintains a stack of text styles. Text added to the paragraph is affected by all the styles in the stack. Calling [pop] removes the topmost style in the stack, leaving the remaining styles in effect.
+段落构建器内部维护一个文本样式栈，添加到段落中的文本会受栈中所有样式的影响。调用 [pop] 会移除栈顶的样式，其余样式继续生效。
 
 ### pushStyle
 
@@ -109,7 +111,6 @@ Internally, the paragraph builder maintains a stack of text styles. Text added t
 void pushStyle(TextStyle style)
 ```
 
-Applies the given style to the added text until [pop] is called.
+将给定样式应用于之后添加的文本，直到调用 [pop] 为止。
 
-See [pop] for details.
-
+详情参阅 [pop]。

@@ -3,7 +3,7 @@ title: PointerDataPacket
 slug: PointerDataPacket-class
 ---
 
-A sequence of reports about the state of pointers.
+一系列关于各指针状态的报告。
 
 ## 构造函数
 
@@ -13,12 +13,12 @@ A sequence of reports about the state of pointers.
 const PointerDataPacket({List<PointerData> data = const <PointerData>[]})
 ```
 
-Creates a packet of pointer data reports.
+创建一个指针数据报告的数据包。
 
 ## 实例属性
 
 ### data
-Data about the individual pointers in this packet.
 
-This list might contain multiple pieces of data about the same pointer.
+此数据包中关于各个指针的数据。
 
+此列表可能包含关于同一个指针的多份数据。

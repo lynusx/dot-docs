@@ -3,16 +3,18 @@ title: KeyEventType
 slug: KeyEventType-enum
 ---
 
-The type of a key event.
+按键事件的类型。
 
 ## 枚举值
 
 ### down
-The key is pressed.
+
+按键被按下。
 
 ### up
-The key is released.
+
+按键被释放。
 
 ### repeat
-The key is held, causing a repeated key input.
 
+按键被持续按住，产生重复的按键输入。

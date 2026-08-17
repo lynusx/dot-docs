@@ -3,13 +3,13 @@ title: IsolateNameServer
 slug: IsolateNameServer-class
 ---
 
-Static methods to allow for simple sharing of [SendPort]s across [Isolate]s.
+一组静态方法，用于在各个 [Isolate] 之间简单地共享 [SendPort]。
 
-All isolates share a global mapping of names to ports. An isolate can register a [SendPort] with a given name using [registerPortWithName]; another isolate can then look up that port using [lookupPortByName].
+所有 isolate 共享一个从名称到端口的全局映射。一个 isolate 可以使用 [registerPortWithName] 用给定名称注册一个 [SendPort]；随后，另一个 isolate 就可以使用 [lookupPortByName] 查找该端口。
 
-To create a [SendPort], first create a [ReceivePort], then use [ReceivePort.sendPort].
+要创建 [SendPort]，需先创建一个 [ReceivePort]，再使用 [ReceivePort.sendPort]。
 
-Since multiple isolates can each obtain the same [SendPort] associated with a particular [ReceivePort], the protocol built on top of this mechanism should typically consist of a single message. If more elaborate two-way communication or multiple-message communication is necessary, it is recommended to establish a separate communication channel in that first message (e.g. by passing a dedicated [SendPort]).
+由于多个 isolate 都可能获取到与某个特定 [ReceivePort] 关联的同一个 [SendPort]，构建在此机制之上的协议通常应只包含单条消息。如果需要更复杂的双向通信或多消息通信，建议在这第一条消息中建立一个独立的通信渠道（例如传递一个专用的 [SendPort]）。
 
 ## 静态方法
 
@@ -19,11 +19,11 @@ Since multiple isolates can each obtain the same [SendPort] associated with a pa
 SendPort? lookupPortByName(String name)
 ```
 
-Looks up the [SendPort] associated with a given name.
+查找与给定名称关联的 [SendPort]。
 
-Returns null if the name does not exist. To register the name in the first place, consider [registerPortWithName].
+如果该名称不存在则返回 `null`。要先注册该名称，可考虑使用 [registerPortWithName]。
 
-The `name` argument must not be null.
+`name` 参数不能为空。
 
 ### registerPortWithName
 
@@ -31,15 +31,15 @@ The `name` argument must not be null.
 bool registerPortWithName(SendPort port, String name)
 ```
 
-Registers a [SendPort] with a given name.
+用给定名称注册一个 [SendPort]。
 
-Returns true if registration is successful, and false if the name entry already existed (in which case the earlier registration is left unchanged). To remove a registration, consider [removePortNameMapping].
+如果注册成功则返回 `true`；如果该名称条目已存在则返回 `false`（此时原有的注册保持不变）。要移除某个注册，可考虑使用 [removePortNameMapping]。
 
-Once a port has been registered with a name, it can be obtained from any [Isolate] using [lookupPortByName].
+一旦某个端口以某个名称注册后，任何 [Isolate] 都可以使用 [lookupPortByName] 获取它。
 
-Multiple isolates should avoid attempting to register ports with the same name, as there is an inherent race condition in doing so.
+多个 isolate 应避免尝试用同一个名称注册端口，因为这样做本身就存在竞态条件。
 
-The `port` and `name` arguments must not be null.
+`port` 和 `name` 参数都不能为空。
 
 ### removePortNameMapping
 
@@ -47,11 +47,10 @@ The `port` and `name` arguments must not be null.
 bool removePortNameMapping(String name)
 ```
 
-Removes a name-to-[SendPort] mapping given its name.
+根据名称移除一个名称到 [SendPort] 的映射。
 
-Returns true if the mapping was successfully removed, false if the mapping did not exist. To add a registration, consider [registerPortWithName].
+如果映射成功移除则返回 `true`；如果该映射不存在则返回 `false`。要添加注册，可考虑使用 [registerPortWithName]。
 
-Generally, removing a port name mapping is an inherently racy operation (another isolate could have obtained the name just prior to the name being removed, and thus would still be able to communicate over the port even after it has been removed).
+一般来说，移除端口名称映射本身是一个存在竞态的操作（另一个 isolate 可能恰好在该名称被移除之前获取到它，因此即便映射已被移除，仍能通过该端口通信）。
 
-The `name` argument must not be null.
-
+`name` 参数不能为空。

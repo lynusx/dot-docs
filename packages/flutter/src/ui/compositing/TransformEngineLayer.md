@@ -3,11 +3,10 @@ title: TransformEngineLayer
 slug: TransformEngineLayer-class
 ---
 
-An opaque handle to a transform engine layer.
+变换引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushTransform].
+此类的实例由 [SceneBuilder.pushTransform] 创建。
 
 {@template dart.ui.sceneBuilder.oldLayerCompatibility}
-`oldLayer` parameter in [SceneBuilder] methods only accepts objects created by the engine. [SceneBuilder] will throw an [AssertionError] if you pass it a custom implementation of this class.
+[SceneBuilder] 方法中的 `oldLayer` 参数只接受由引擎创建的对象。如果传入此类的自定义实现，[SceneBuilder] 将抛出 [AssertionError]。
 {@endtemplate}
-

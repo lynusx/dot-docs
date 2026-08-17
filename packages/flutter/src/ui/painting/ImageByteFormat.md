@@ -3,31 +3,35 @@ title: ImageByteFormat
 slug: ImageByteFormat-enum
 ---
 
-The format in which image bytes should be returned when using [Image.toByteData].
+使用 [Image.toByteData] 时，返回的图像字节应采用的格式。
 
 ## 枚举值
 
 ### rawRgba
-Raw RGBA format.
 
-Unencoded bytes, in RGBA row-primary form with premultiplied alpha, 8 bits per channel.
+原始 RGBA 格式。
+
+未编码的字节，采用逐行的 RGBA 形式，使用预乘 alpha，每通道 8 位。
 
 ### rawStraightRgba
-Raw straight RGBA format.
 
-Unencoded bytes, in RGBA row-primary form with straight alpha, 8 bits per channel.
+原始直通 RGBA 格式。
+
+未编码的字节，采用逐行的 RGBA 形式，使用直通（非预乘）alpha，每通道 8 位。
 
 ### rawUnmodified
-Raw unmodified format.
 
-Unencoded bytes, in the image's existing format. For example, a grayscale image may use a single 8-bit channel for each pixel.
+原始未修改格式。
+
+未编码的字节，采用图像原有的格式。例如，灰度图像每个像素可能只使用单个 8 位通道。
 
 ### rawExtendedRgba128
-Raw extended range RGBA format.
 
-Unencoded bytes, in RGBA row-primary form with straight alpha, 32 bit float (IEEE 754 binary32) per channel.
+原始扩展范围 RGBA 格式。
 
-Example usage:
+未编码的字节，采用逐行的 RGBA 形式，使用直通（非预乘）alpha，每通道为 32 位浮点数（IEEE 754 binary32）。
+
+用法示例：
 
 ```dart
 import 'dart:ui' as ui;
@@ -47,14 +51,14 @@ Future<Map<String, double>> getFirstPixel(ui.Image image) async {
 ```
 
 ### png
-PNG format.
 
-A loss-less compression format for images. This format is well suited for images with hard edges, such as screenshots or sprites, and images with text. Transparency is supported. The PNG format supports images up to 2,147,483,647 pixels in either dimension, though in practice available memory provides a more immediate limitation on maximum image size.
+PNG 格式。
 
-PNG images normally use the `.png` file extension and the `image/png` MIME type.
+一种用于图像的无损压缩格式。此格式非常适合边缘锐利的图像，例如截图或精灵图，以及带文字的图像，并支持透明度。PNG 格式支持任一维度最多 2,147,483,647 像素的图像，但实际上可用内存往往才是限制最大图像尺寸的更直接因素。
 
-See also:
+PNG 图像通常使用 `.png` 文件扩展名和 `image/png` MIME 类型。
 
-- <https://en.wikipedia.org/wiki/Portable_Network_Graphics>, the Wikipedia page on PNG.
-- <https://tools.ietf.org/rfc/rfc2083.txt>, the PNG standard.
+另请参阅：
 
+- <https://en.wikipedia.org/wiki/Portable_Network_Graphics>，维基百科上关于 PNG 的页面。
+- <https://tools.ietf.org/rfc/rfc2083.txt>，PNG 标准。

@@ -3,7 +3,7 @@ title: OffsetBase
 slug: OffsetBase-class
 ---
 
-Base class for [Size] and [Offset], which are both ways to describe a distance as a two-dimensional axis-aligned vector.
+[Size] 和 [Offset] 的基类，二者都是用二维坐标轴对齐的向量来描述距离的方式。
 
 ## 构造函数
 
@@ -13,29 +13,31 @@ Base class for [Size] and [Offset], which are both ways to describe a distance a
 const OffsetBase(double _dx, double _dy)
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
-The first argument sets the horizontal component, and the second the vertical component.
+第一个参数设置水平分量，第二个参数设置垂直分量。
 
 ## 实例属性
 
 ### isFinite
-no setter
-Whether both components are finite (neither infinite nor NaN).
 
-See also:
+无设置器（no setter）
+两个分量是否都是有限值（既非无穷大也非 NaN）。
 
-- [isInfinite], which returns true if either component is equal to positive infinity.
+另请参阅：
+
+- [isInfinite]，若任一分量等于正无穷则返回 `true`。
 
 ### isInfinite
-no setter
-Returns true if either component is [double.infinity], and false if both are finite (or negative infinity, or NaN).
 
-This is different than comparing for equality with an instance that has _both_ components set to [double.infinity].
+无设置器（no setter）
+若任一分量为 [double.infinity] 则返回 `true`；若两个分量都是有限值（或为负无穷，或为 NaN）则返回 `false`。
 
-See also:
+这与判断两个分量*都*等于 [double.infinity] 的实例是否相等不同。
 
-- [isFinite], which is true if both components are finite (and not NaN).
+另请参阅：
+
+- [isFinite]，若两个分量都是有限值（且非 NaN）则为 `true`。
 
 ## 操作符
 
@@ -45,9 +47,9 @@ See also:
 bool operator <(OffsetBase other)
 ```
 
-Less-than operator. Compares an [Offset] or [Size] to another [Offset] or [Size], and returns true if both the horizontal and vertical values of the left-hand-side operand are smaller than the horizontal and vertical values of the right-hand-side operand respectively. Returns false otherwise.
+小于运算符。将一个 [Offset] 或 [Size] 与另一个 [Offset] 或 [Size] 比较，如果左操作数的水平值和垂直值分别都小于右操作数的水平值和垂直值，则返回 `true`，否则返回 `false`。
 
-This is a partial ordering. It is possible for two values to be neither less, nor greater than, nor equal to, another.
+这是一种偏序关系，两个值之间可能既不小于、不大于，也不等于对方。
 
 ### <=
 
@@ -55,9 +57,9 @@ This is a partial ordering. It is possible for two values to be neither less, no
 bool operator <=(OffsetBase other)
 ```
 
-Less-than-or-equal-to operator. Compares an [Offset] or [Size] to another [Offset] or [Size], and returns true if both the horizontal and vertical values of the left-hand-side operand are smaller than or equal to the horizontal and vertical values of the right-hand-side operand respectively. Returns false otherwise.
+小于等于运算符。将一个 [Offset] 或 [Size] 与另一个 [Offset] 或 [Size] 比较，如果左操作数的水平值和垂直值分别都小于或等于右操作数的水平值和垂直值，则返回 `true`，否则返回 `false`。
 
-This is a partial ordering. It is possible for two values to be neither less, nor greater than, nor equal to, another.
+这是一种偏序关系，两个值之间可能既不小于、不大于，也不等于对方。
 
 ### ==
 
@@ -65,8 +67,8 @@ This is a partial ordering. It is possible for two values to be neither less, no
 bool operator ==(Object other)
 ```
 
-override
-Equality operator. Compares an [Offset] or [Size] to another [Offset] or [Size], and returns true if the horizontal and vertical values of the left-hand-side operand are equal to the horizontal and vertical values of the right-hand-side operand respectively. Returns false otherwise.
+重写（override）
+相等运算符。将一个 [Offset] 或 [Size] 与另一个 [Offset] 或 [Size] 比较，如果左操作数的水平值和垂直值分别都等于右操作数的水平值和垂直值，则返回 `true`，否则返回 `false`。
 
 ### >
 
@@ -74,9 +76,9 @@ Equality operator. Compares an [Offset] or [Size] to another [Offset] or [Size],
 bool operator >(OffsetBase other)
 ```
 
-Greater-than operator. Compares an [Offset] or [Size] to another [Offset] or [Size], and returns true if both the horizontal and vertical values of the left-hand-side operand are bigger than the horizontal and vertical values of the right-hand-side operand respectively. Returns false otherwise.
+大于运算符。将一个 [Offset] 或 [Size] 与另一个 [Offset] 或 [Size] 比较，如果左操作数的水平值和垂直值分别都大于右操作数的水平值和垂直值，则返回 `true`，否则返回 `false`。
 
-This is a partial ordering. It is possible for two values to be neither less, nor greater than, nor equal to, another.
+这是一种偏序关系，两个值之间可能既不小于、不大于，也不等于对方。
 
 ### >=
 
@@ -84,7 +86,6 @@ This is a partial ordering. It is possible for two values to be neither less, no
 bool operator >=(OffsetBase other)
 ```
 
-Greater-than-or-equal-to operator. Compares an [Offset] or [Size] to another [Offset] or [Size], and returns true if both the horizontal and vertical values of the left-hand-side operand are bigger than or equal to the horizontal and vertical values of the right-hand-side operand respectively. Returns false otherwise.
+大于等于运算符。将一个 [Offset] 或 [Size] 与另一个 [Offset] 或 [Size] 比较，如果左操作数的水平值和垂直值分别都大于或等于右操作数的水平值和垂直值，则返回 `true`，否则返回 `false`。
 
-This is a partial ordering. It is possible for two values to be neither less, nor greater than, nor equal to, another.
-
+这是一种偏序关系，两个值之间可能既不小于、不大于，也不等于对方。

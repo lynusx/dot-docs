@@ -11,7 +11,6 @@ slug: WindowPadding-typedef
 typedef WindowPadding = ViewPadding
 ```
 
-Deprecated. Will be removed in a future version of Flutter.
+已弃用，将在未来版本的 Flutter 中移除。
 
-Use [ViewPadding] instead.
-
+请改用 [ViewPadding]。

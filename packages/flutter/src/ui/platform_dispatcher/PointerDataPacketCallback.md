@@ -7,5 +7,4 @@ slug: PointerDataPacketCallback-typedef
 typedef PointerDataPacketCallback = void Function(PointerDataPacket packet)
 ```
 
-Signature for [PlatformDispatcher.onPointerDataPacket].
-
+[PlatformDispatcher.onPointerDataPacket] 的签名。

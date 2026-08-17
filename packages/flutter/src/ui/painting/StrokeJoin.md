@@ -3,48 +3,50 @@ title: StrokeJoin
 slug: StrokeJoin-enum
 ---
 
-Styles to use for line segment joins.
+用于线段连接的样式。
 
-This only affects line joins for polygons drawn by [Canvas.drawPath] and rectangles, not points drawn as lines with [Canvas.drawPoints].
+此设置只影响 [Canvas.drawPath] 绘制的多边形和矩形的线条连接方式，不影响用 [Canvas.drawPoints] 绘制的点线。
 
-See also:
+另请参阅：
 
-- [Paint.strokeJoin] and [Paint.strokeMiterLimit] for how this value is used.
-- [StrokeCap] for the different kinds of line endings.
+- [Paint.strokeJoin] 和 [Paint.strokeMiterLimit]，了解此值的使用方式。
+- [StrokeCap]，了解不同种类的线条端点。
 
 ## 枚举值
 
 ### miter
-Joins between line segments form sharp corners.
+
+线段之间的连接形成尖角。
 
 {@animation 300 300 https://flutter.github.io/assets-for-api-docs/assets/dart-ui/miter_4_join.mp4}
 
-The center of the line segment is colored in the diagram above to highlight the join, but in normal usage the join is the same color as the line.
+上图中线段中心着色是为了突出显示连接处；正常使用时连接处颜色与线条相同。
 
-See also:
+另请参阅：
 
-- [Paint.strokeJoin], used to set the line segment join style to this value.
-- [Paint.strokeMiterLimit], used to define when a miter is drawn instead of a bevel when the join is set to this value.
+- [Paint.strokeJoin]，用于将线段连接样式设为此值。
+- [Paint.strokeMiterLimit]，用于定义连接样式设为此值时，何时绘制尖角而非斜角。
 
 ### round
-Joins between line segments are semi-circular.
+
+线段之间的连接为半圆形。
 
 {@animation 300 300 https://flutter.github.io/assets-for-api-docs/assets/dart-ui/round_join.mp4}
 
-The center of the line segment is colored in the diagram above to highlight the join, but in normal usage the join is the same color as the line.
+上图中线段中心着色是为了突出显示连接处；正常使用时连接处颜色与线条相同。
 
-See also:
+另请参阅：
 
-- [Paint.strokeJoin], used to set the line segment join style to this value.
+- [Paint.strokeJoin]，用于将线段连接样式设为此值。
 
 ### bevel
-Joins between line segments connect the corners of the butt ends of the line segments to give a beveled appearance.
+
+线段之间的连接会把各线段平头端点的边角连接起来，形成斜切外观。
 
 {@animation 300 300 https://flutter.github.io/assets-for-api-docs/assets/dart-ui/bevel_join.mp4}
 
-The center of the line segment is colored in the diagram above to highlight the join, but in normal usage the join is the same color as the line.
+上图中线段中心着色是为了突出显示连接处；正常使用时连接处颜色与线条相同。
 
-See also:
+另请参阅：
 
-- [Paint.strokeJoin], used to set the line segment join style to this value.
-
+- [Paint.strokeJoin]，用于将线段连接样式设为此值。

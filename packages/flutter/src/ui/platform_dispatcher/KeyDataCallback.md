@@ -7,7 +7,6 @@ slug: KeyDataCallback-typedef
 typedef KeyDataCallback = bool Function(KeyData data)
 ```
 
-Signature for [PlatformDispatcher.onKeyData].
+[PlatformDispatcher.onKeyData] 的签名。
 
-The callback should return true if the key event has been handled by the framework and should not be propagated further.
-
+如果该按键事件已被框架处理、不应再继续传播，此回调应返回 `true`。

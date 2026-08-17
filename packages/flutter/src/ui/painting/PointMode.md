@@ -3,28 +3,30 @@ title: PointMode
 slug: PointMode-enum
 ---
 
-Defines how a list of points is interpreted when drawing a set of points.
+定义在绘制一组点时，点的列表应如何解读。
 
-Used by [Canvas.drawPoints] and [Canvas.drawRawPoints].
+由 [Canvas.drawPoints] 和 [Canvas.drawRawPoints] 使用。
 
 ## 枚举值
 
 ### points
-Draw each point separately.
 
-If the [Paint.strokeCap] is [StrokeCap.round], then each point is drawn as a circle with the diameter of the [Paint.strokeWidth], filled as described by the [Paint] (ignoring [Paint.style]).
+将每个点分别绘制。
 
-Otherwise, each point is drawn as an axis-aligned square with sides of length [Paint.strokeWidth], filled as described by the [Paint] (ignoring [Paint.style]).
+如果 [Paint.strokeCap] 为 [StrokeCap.round]，每个点会绘制为一个直径等于 [Paint.strokeWidth] 的圆，按 [Paint] 描述的方式填充（忽略 [Paint.style]）。
+
+否则，每个点会绘制为一个边长为 [Paint.strokeWidth] 的坐标轴对齐正方形，按 [Paint] 描述的方式填充（忽略 [Paint.style]）。
 
 ### lines
-Draw each sequence of two points as a line segment.
 
-If the number of points is odd, then the last point is ignored.
+将每两个点组成的序列绘制为一条线段。
 
-The lines are stroked as described by the [Paint] (ignoring [Paint.style]).
+如果点的数量为奇数，最后一个点会被忽略。
+
+线条按 [Paint] 描述的方式描边（忽略 [Paint.style]）。
 
 ### polygon
-Draw the entire sequence of points as one line.
 
-The lines are stroked as described by the [Paint] (ignoring [Paint.style]).
+将整个点序列绘制为一条连续的线。
 
+线条按 [Paint] 描述的方式描边（忽略 [Paint.style]）。

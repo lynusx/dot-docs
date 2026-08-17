@@ -3,15 +3,16 @@ title: PaintingStyle
 slug: PaintingStyle-enum
 ---
 
-Strategies for painting shapes and paths on a canvas.
+在画布上绘制形状和路径的几种策略。
 
-See [Paint.style].
+参阅 [Paint.style]。
 
 ## 枚举值
 
 ### fill
-Apply the [Paint] to the inside of the shape. For example, when applied to the [Canvas.drawCircle] call, this results in a disc of the given size being painted.
+
+将 [Paint] 应用到形状内部。例如应用到 [Canvas.drawCircle] 调用上时，会绘制出一个给定大小的实心圆盘。
 
 ### stroke
-Apply the [Paint] to the edge of the shape. For example, when applied to the [Canvas.drawCircle] call, this results is a hoop of the given size being painted. The line drawn on the edge will be the width given by the [Paint.strokeWidth] property.
 
+将 [Paint] 应用到形状边缘。例如应用到 [Canvas.drawCircle] 调用上时，会绘制出一个给定大小的圆环。边缘绘制的线条宽度由 [Paint.strokeWidth] 属性给出。

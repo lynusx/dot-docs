@@ -3,7 +3,7 @@ title: DartPluginRegistrant
 slug: DartPluginRegistrant-class
 ---
 
-Helper functions for Dart Plugin Registrants.
+用于 Dart 插件注册器（Dart Plugin Registrant）的辅助函数。
 
 ## 静态方法
 
@@ -13,5 +13,4 @@ Helper functions for Dart Plugin Registrants.
 void ensureInitialized()
 ```
 
-Makes sure the that the Dart Plugin Registrant has been called for this isolate. This can safely be executed multiple times on the same isolate, but should not be called on the Root isolate.
-
+确保此 isolate 已调用过 Dart 插件注册器。在同一个 isolate 上多次执行此方法是安全的，但不应在根（Root）isolate 上调用。

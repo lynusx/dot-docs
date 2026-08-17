@@ -3,39 +3,44 @@ title: PlaceholderAlignment
 slug: PlaceholderAlignment-enum
 ---
 
-Where to vertically align the placeholder relative to the surrounding text.
+占位符相对于周围文本在垂直方向上的对齐方式。
 
-Used by [ParagraphBuilder.addPlaceholder].
+由 [ParagraphBuilder.addPlaceholder] 使用。
 
 ## 枚举值
 
 ### baseline
-Match the baseline of the placeholder with the baseline.
 
-The [TextBaseline] to use must be specified and non-null when using this alignment mode.
+将占位符的基线与该基线对齐。
+
+使用此对齐模式时，必须指定一个非空的 [TextBaseline]。
 
 ### aboveBaseline
-Align the bottom edge of the placeholder with the baseline such that the placeholder sits on top of the baseline.
 
-The [TextBaseline] to use must be specified and non-null when using this alignment mode.
+将占位符的下边缘与基线对齐，使占位符位于基线之上。
+
+使用此对齐模式时，必须指定一个非空的 [TextBaseline]。
 
 ### belowBaseline
-Align the top edge of the placeholder with the baseline specified such that the placeholder hangs below the baseline.
 
-The [TextBaseline] to use must be specified and non-null when using this alignment mode.
+将占位符的上边缘与指定的基线对齐，使占位符悬挂在基线之下。
+
+使用此对齐模式时，必须指定一个非空的 [TextBaseline]。
 
 ### top
-Align the top edge of the placeholder with the top edge of the text.
 
-When the placeholder is very tall, the extra space will hang from the top and extend through the bottom of the line.
+将占位符的上边缘与文本的上边缘对齐。
+
+当占位符非常高时，多出的空间会从顶部悬挂下来，延伸穿过该行的底部。
 
 ### bottom
-Align the bottom edge of the placeholder with the bottom edge of the text.
 
-When the placeholder is very tall, the extra space will rise from the bottom and extend through the top of the line.
+将占位符的下边缘与文本的下边缘对齐。
+
+当占位符非常高时，多出的空间会从底部升起，延伸穿过该行的顶部。
 
 ### middle
-Align the middle of the placeholder with the middle of the text.
 
-When the placeholder is very tall, the extra space will grow equally from the top and bottom of the line.
+将占位符的中点与文本的中点对齐。
 
+当占位符非常高时，多出的空间会从该行的顶部和底部均等地增长。

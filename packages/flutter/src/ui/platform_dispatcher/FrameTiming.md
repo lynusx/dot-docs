@@ -3,11 +3,11 @@ title: FrameTiming
 slug: FrameTiming-class
 ---
 
-Time-related performance metrics of a frame.
+一帧与时间相关的性能指标。
 
-If you're using the whole Flutter framework, please use [SchedulerBinding.addTimingsCallback] to get this. It's preferred over using [PlatformDispatcher.onReportTimings] directly because [SchedulerBinding.addTimingsCallback] allows multiple callbacks. If [SchedulerBinding] is unavailable, then see [PlatformDispatcher.onReportTimings] for how to get this.
+如果使用完整的 Flutter 框架，请通过 [SchedulerBinding.addTimingsCallback] 获取此信息。相比直接使用 [PlatformDispatcher.onReportTimings]，更推荐这种方式，因为 [SchedulerBinding.addTimingsCallback] 支持注册多个回调。如果 [SchedulerBinding] 不可用，参阅 [PlatformDispatcher.onReportTimings] 了解如何获取此信息。
 
-The metrics in debug mode (`flutter run` without any flags) may be very different from those in profile and release modes due to the debug overhead. Therefore it's recommended to only monitor and analyze performance metrics in profile and release modes.
+由于调试开销的存在，调试模式（不带任何参数运行 `flutter run`）下的指标可能与 profile 和 release 模式下的指标有很大差异，因此建议只在 profile 和 release 模式下监控和分析性能指标。
 
 ## 构造函数
 
@@ -29,11 +29,11 @@ FrameTiming({
 })
 ```
 
-Construct [FrameTiming] with raw timestamps in microseconds.
+使用以微秒为单位的原始时间戳构造 [FrameTiming]。
 
-This constructor is used for unit test only. Real [FrameTiming]s should be retrieved from [PlatformDispatcher.onReportTimings].
+此构造函数仅用于单元测试。真实的 [FrameTiming] 应从 [PlatformDispatcher.onReportTimings] 获取。
 
-If the [frameNumber] is not provided, it defaults to `-1`.
+如果未提供 [frameNumber]，默认为 `-1`。
 
 ### _
 
@@ -41,88 +41,99 @@ If the [frameNumber] is not provided, it defaults to `-1`.
 FrameTiming._(List<int> _data)
 ```
 
-Construct [FrameTiming] with raw timestamps in microseconds.
+使用以微秒为单位的原始时间戳构造 [FrameTiming]。
 
-List [timestamps] must have the same number of elements as [FramePhase.values].
+[timestamps] 列表的元素个数必须与 [FramePhase.values] 相同。
 
-This constructor is usually only called by the Flutter engine, or a test. To get the [FrameTiming] of your app, see [PlatformDispatcher.onReportTimings].
+此构造函数通常只由 Flutter 引擎或测试调用。要获取应用的 [FrameTiming]，参阅 [PlatformDispatcher.onReportTimings]。
 
 ## 实例属性
 
 ### buildDuration
-no setter
-The duration to build the frame on the UI thread.
 
-The build starts approximately when [PlatformDispatcher.onBeginFrame] is called. The [Duration] in the [PlatformDispatcher.onBeginFrame] callback is exactly the `Duration(microseconds: timestampInMicroseconds(FramePhase.buildStart))`.
+无设置器（no setter）
+在 UI 线程上构建此帧所花费的时长。
 
-The build finishes when [FlutterView.render] is called.
+构建大约在调用 [PlatformDispatcher.onBeginFrame] 时开始。[PlatformDispatcher.onBeginFrame] 回调中的 [Duration] 恰好等于 `Duration(microseconds: timestampInMicroseconds(FramePhase.buildStart))`。
+
+构建在调用 [FlutterView.render] 时结束。
 
 {@template dart.ui.FrameTiming.fps_smoothness_milliseconds}
-To ensure smooth animations of X fps, this should not exceed 1000/X milliseconds.
+要确保 X fps 下动画的流畅度，此值不应超过 1000/X 毫秒。
 {@endtemplate}
 {@template dart.ui.FrameTiming.fps_milliseconds}
-That's about 16ms for 60fps, and 8ms for 120fps.
+对于 60fps 大约是 16ms，对于 120fps 大约是 8ms。
 {@endtemplate}
 
 ### frameNumber
-no setter
-The frame key associated with this frame measurement.
+
+无设置器（no setter）
+与此帧测量数据关联的帧键。
 
 ### layerCacheBytes
-no setter
-The number of bytes of image data used to cache layers during the frame.
 
-See also [layerCacheCount], [layerCacheMegabytes], [pictureCacheCount] and [pictureCacheBytes].
+无设置器（no setter）
+该帧期间用于缓存图层的图像数据字节数。
+
+另请参阅 [layerCacheCount]、[layerCacheMegabytes]、[pictureCacheCount] 和 [pictureCacheBytes]。
 
 ### layerCacheCount
-no setter
-The number of layers stored in the raster cache during the frame.
 
-See also [layerCacheBytes], [pictureCacheCount] and [pictureCacheBytes].
+无设置器（no setter）
+该帧期间光栅缓存中存储的图层数量。
+
+另请参阅 [layerCacheBytes]、[pictureCacheCount] 和 [pictureCacheBytes]。
 
 ### layerCacheMegabytes
-no setter
-The number of megabytes of image data used to cache layers during the frame.
 
-See also [layerCacheCount], [layerCacheBytes], [pictureCacheCount] and [pictureCacheBytes].
+无设置器（no setter）
+该帧期间用于缓存图层的图像数据兆字节数。
+
+另请参阅 [layerCacheCount]、[layerCacheBytes]、[pictureCacheCount] 和 [pictureCacheBytes]。
 
 ### pictureCacheBytes
-no setter
-The number of bytes of image data used to cache pictures during the frame.
 
-See also [layerCacheCount], [layerCacheBytes], [pictureCacheCount] and [pictureCacheMegabytes].
+无设置器（no setter）
+该帧期间用于缓存 picture 的图像数据字节数。
+
+另请参阅 [layerCacheCount]、[layerCacheBytes]、[pictureCacheCount] 和 [pictureCacheMegabytes]。
 
 ### pictureCacheCount
-no setter
-The number of pictures stored in the raster cache during the frame.
 
-See also [layerCacheCount], [layerCacheBytes] and [pictureCacheBytes].
+无设置器（no setter）
+该帧期间光栅缓存中存储的 picture 数量。
+
+另请参阅 [layerCacheCount]、[layerCacheBytes] 和 [pictureCacheBytes]。
 
 ### pictureCacheMegabytes
-no setter
-The number of megabytes of image data used to cache pictures during the frame.
 
-See also [layerCacheCount], [layerCacheBytes], [pictureCacheCount] and [pictureCacheBytes].
+无设置器（no setter）
+该帧期间用于缓存 picture 的图像数据兆字节数。
+
+另请参阅 [layerCacheCount]、[layerCacheBytes]、[pictureCacheCount] 和 [pictureCacheBytes]。
 
 ### rasterDuration
-no setter
-The duration to rasterize the frame on the raster thread.
+
+无设置器（no setter）
+在光栅线程上栅格化此帧所花费的时长。
 
 {@macro dart.ui.FrameTiming.fps_smoothness_milliseconds}
 {@macro dart.ui.FrameTiming.fps_milliseconds}
 
 ### totalSpan
-no setter
-The timespan between vsync start and raster finish.
 
-To achieve the lowest latency on an X fps display, this should not exceed 1000/X milliseconds.
+无设置器（no setter）
+从 vsync 开始到光栅化完成之间的时间跨度。
+
+要在 X fps 的显示屏上实现最低延迟，此值不应超过 1000/X 毫秒。
 {@macro dart.ui.FrameTiming.fps_milliseconds}
 
-See also [vsyncOverhead], [buildDuration] and [rasterDuration].
+另请参阅 [vsyncOverhead]、[buildDuration] 和 [rasterDuration]。
 
 ### vsyncOverhead
-no setter
-The duration between receiving the vsync signal and starting building the frame.
+
+无设置器（no setter）
+从收到 vsync 信号到开始构建该帧之间的时长。
 
 ## 实例方法
 
@@ -132,5 +143,4 @@ The duration between receiving the vsync signal and starting building the frame.
 int timestampInMicroseconds(FramePhase phase)
 ```
 
-This is a raw timestamp in microseconds from some epoch. The epoch in all [FrameTiming] is the same, but it may not match [DateTime]'s epoch.
-
+这是一个以微秒为单位、相对于某个纪元（epoch）的原始时间戳。所有 [FrameTiming] 使用的纪元都相同，但可能与 [DateTime] 的纪元不一致。

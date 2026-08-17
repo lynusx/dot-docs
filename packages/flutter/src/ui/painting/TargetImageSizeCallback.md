@@ -8,9 +8,8 @@ typedef TargetImageSizeCallback =
     TargetImageSize Function(int intrinsicWidth, int intrinsicHeight)
 ```
 
-Signature for a callback that determines the size to which an image should be decoded given its intrinsic size.
+一个回调的签名，用于根据图像的固有尺寸确定应将其解码到的目标尺寸。
 
-See also:
+另请参阅：
 
-- [instantiateImageCodecWithSize], which used this signature for its `getTargetSize` argument.
-
+- [instantiateImageCodecWithSize]，其 `getTargetSize` 参数使用此签名。

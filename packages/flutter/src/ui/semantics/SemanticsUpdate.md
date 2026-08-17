@@ -3,11 +3,11 @@ title: SemanticsUpdate
 slug: SemanticsUpdate-class
 ---
 
-An opaque object representing a batch of semantics updates.
+表示一批语义更新的不透明对象。
 
-To create a SemanticsUpdate object, use a [SemanticsUpdateBuilder].
+要创建一个 SemanticsUpdate 对象，请使用 [SemanticsUpdateBuilder]。
 
-Semantics updates can be applied to the system's retained semantics tree using the [PlatformDispatcher.updateSemantics] method.
+可以使用 [PlatformDispatcher.updateSemantics] 方法将语义更新应用到系统保留的语义树上。
 
 ## 实例方法
 
@@ -17,9 +17,8 @@ Semantics updates can be applied to the system's retained semantics tree using t
 void dispose()
 ```
 
-Releases the resources used by this semantics update.
+释放此语义更新占用的资源。
 
-After calling this function, the semantics update is cannot be used further.
+调用此函数后，该语义更新将无法继续使用。
 
-This can't be a leaf call because the native function calls Dart API (Dart_SetNativeInstanceField).
-
+由于该原生函数会调用 Dart API（`Dart_SetNativeInstanceField`），因此不能是叶子调用。

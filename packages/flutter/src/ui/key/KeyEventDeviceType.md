@@ -3,24 +3,28 @@ title: KeyEventDeviceType
 slug: KeyEventDeviceType-enum
 ---
 
-The source device for the key event.
+此按键事件的来源设备。
 
-Not all platforms supply an accurate type.
+并非所有平台都会提供准确的设备类型。
 
 ## 枚举值
 
 ### keyboard
-The device is a keyboard.
+
+该设备是键盘。
 
 ### directionalPad
-The device is a directional pad on something like a television remote control or similar.
+
+该设备是电视遥控器之类设备上的方向键盘。
 
 ### gamepad
-The device is a gamepad button
+
+该设备是手柄上的按钮。
 
 ### joystick
-The device is a joystick button
+
+该设备是摇杆上的按钮。
 
 ### hdmi
-The device is a device connected to an HDMI bus.
 
+该设备是连接到 HDMI 总线的设备。

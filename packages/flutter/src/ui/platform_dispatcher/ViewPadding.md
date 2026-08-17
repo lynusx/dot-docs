@@ -3,32 +3,36 @@ title: ViewPadding
 slug: ViewPadding-class
 ---
 
-A representation of distances for each of the four edges of a rectangle, used to encode the view insets and padding that applications should place around their user interface, as exposed by [FlutterView.viewInsets] and [FlutterView.padding]. View insets and padding are preferably read via [MediaQuery.of].
+对矩形四条边各自距离的一种表示，用于编码应用应在其用户界面周围留出的 view 内边距（insets）和内边距（padding），由 [FlutterView.viewInsets] 和 [FlutterView.padding] 暴露。建议通过 [MediaQuery.of] 读取 view insets 和 padding。
 
-For a generic class that represents distances around a rectangle, see the [EdgeInsets] class.
+如需一个表示矩形周边距离的通用类，参阅 [EdgeInsets] 类。
 
-See also:
+另请参阅：
 
-- [WidgetsBindingObserver], for a widgets layer mechanism to receive notifications when the padding changes.
-- [MediaQuery.of], for the preferred mechanism for accessing these values.
-- [Scaffold], which automatically applies the padding in material design applications.
+- [WidgetsBindingObserver]，组件层用于在 padding 变化时接收通知的一种机制。
+- [MediaQuery.of]，访问这些值的推荐机制。
+- [Scaffold]，在 Material Design 应用中自动应用此 padding。
 
 ## 静态属性
 
 ### zero
-A view padding that has zeros for each edge.
+
+四条边均为零的 view padding。
 
 ## 实例属性
 
 ### bottom
-The distance from the bottom edge to the first unpadded pixel, in physical pixels.
+
+从下边缘到第一个未被 padding 覆盖的像素之间的距离，以物理像素表示。
 
 ### left
-The distance from the left edge to the first unpadded pixel, in physical pixels.
+
+从左边缘到第一个未被 padding 覆盖的像素之间的距离，以物理像素表示。
 
 ### right
-The distance from the right edge to the first unpadded pixel, in physical pixels.
+
+从右边缘到第一个未被 padding 覆盖的像素之间的距离，以物理像素表示。
 
 ### top
-The distance from the top edge to the first unpadded pixel, in physical pixels.
 
+从上边缘到第一个未被 padding 覆盖的像素之间的距离，以物理像素表示。

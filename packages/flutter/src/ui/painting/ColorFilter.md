@@ -3,9 +3,9 @@ title: ColorFilter
 slug: ColorFilter-class
 ---
 
-A description of a color filter to apply when drawing a shape or compositing a layer with a particular [Paint]. A color filter is a function that takes two colors, and outputs one color. When applied during compositing, it is independently applied to each pixel of the layer being drawn before the entire layer is merged with the destination.
+对绘制形状或将某个图层与特定 [Paint] 合成时应用的颜色滤镜的描述。颜色滤镜是一个接收两种颜色、输出一种颜色的函数。在合成期间应用时，它会在整个图层与目标合并之前，独立应用于所绘图层的每个像素。
 
-Instances of this class are used with [Paint.colorFilter] on [Paint] objects.
+此类的实例通过 [Paint] 对象上的 [Paint.colorFilter] 使用。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ Instances of this class are used with [Paint.colorFilter] on [Paint] objects.
 const ColorFilter.linearToSrgbGamma()
 ```
 
-Construct a color filter that applies the sRGB gamma curve to the RGB channels.
+构造一个将 sRGB 伽马曲线应用到 RGB 通道的颜色滤镜。
 
 ### matrix
 
@@ -23,13 +23,13 @@ Construct a color filter that applies the sRGB gamma curve to the RGB channels.
 const ColorFilter.matrix(List<double> matrix)
 ```
 
-Construct a color filter from a 4x5 row-major matrix. The matrix is interpreted as a 5x5 matrix, where the fifth row is the identity configuration.
+从一个 4x5 的行主序矩阵构造一个颜色滤镜。该矩阵会被解读为一个 5x5 矩阵，其中第五行为单位配置。
 
-Every pixel's color value, represented as an `[R, G, B, A]`, is matrix multiplied to create a new color:
+每个像素的颜色值（表示为 `[R, G, B, A]`）都会与该矩阵相乘，得到新的颜色：
 
-| R' |   | a00 a01 a02 a03 a04 |   | R | | G' |   | a10 a11 a12 a13 a14 |   | G | | B' | = | a20 a21 a22 a23 a24 | * | B | | A' |   | a30 a31 a32 a33 a34 |   | A | | 1  |   |  0   0   0   0   1  |   | 1 |
+| R' | | a00 a01 a02 a03 a04 | | R | | G' | | a10 a11 a12 a13 a14 | | G | | B' | = | a20 a21 a22 a23 a24 | * | B | | A' | | a30 a31 a32 a33 a34 | | A | | 1 | | 0 0 0 0 1 | | 1 |
 
-The matrix is in row-major order and the translation column is specified in unnormalized, 0...255, space. For example, the identity matrix is:
+矩阵按行主序排列，平移列以 0...255 的非归一化空间指定。例如，单位矩阵为：
 
 ```dart
 const ColorFilter identity = ColorFilter.matrix(<double>[
@@ -40,9 +40,9 @@ const ColorFilter identity = ColorFilter.matrix(<double>[
 ]);
 ```
 
-## Examples
+## 示例
 
-An inversion color matrix:
+一个反色（inversion）颜色矩阵：
 
 ```dart
 const ColorFilter invert = ColorFilter.matrix(<double>[
@@ -53,7 +53,7 @@ const ColorFilter invert = ColorFilter.matrix(<double>[
 ]);
 ```
 
-A sepia-toned color matrix (values based on the [Filter Effects Spec](https://www.w3.org/TR/filter-effects-1/#sepiaEquivalent)):
+一个棕褐色调（sepia-toned）颜色矩阵（数值依据 [Filter Effects 规范](https://www.w3.org/TR/filter-effects-1/#sepiaEquivalent)）：
 
 ```dart
 const ColorFilter sepia = ColorFilter.matrix(<double>[
@@ -64,7 +64,7 @@ const ColorFilter sepia = ColorFilter.matrix(<double>[
 ]);
 ```
 
-A greyscale color filter (values based on the [Filter Effects Spec](https://www.w3.org/TR/filter-effects-1/#grayscaleEquivalent)):
+一个灰度颜色滤镜（数值依据 [Filter Effects 规范](https://www.w3.org/TR/filter-effects-1/#grayscaleEquivalent)）：
 
 ```dart
 const ColorFilter greyscale = ColorFilter.matrix(<double>[
@@ -81,9 +81,9 @@ const ColorFilter greyscale = ColorFilter.matrix(<double>[
 const ColorFilter.mode(Color color, BlendMode blendMode)
 ```
 
-Creates a color filter that applies the blend mode given as the second argument. The source color is the one given as the first argument, and the destination color is the one from the layer being composited.
+创建一个应用第二个参数给出的混合模式的颜色滤镜。源颜色是第一个参数给出的颜色，目标颜色是被合成图层的颜色。
 
-The output of this filter is then composited into the background according to the [Paint.blendMode], using the output of this filter as the source and the background as the destination.
+此滤镜的输出随后会根据 [Paint.blendMode]，以该滤镜的输出作为源、以背景作为目标，合成到背景中。
 
 ### saturation
 
@@ -91,7 +91,7 @@ The output of this filter is then composited into the background according to th
 ColorFilter.saturation(double saturation)
 ```
 
-Creates a color filter that applies the given saturation to the RGB channels.
+创建一个将给定饱和度应用到 RGB 通道的颜色滤镜。
 
 ### srgbToLinearGamma
 
@@ -99,5 +99,4 @@ Creates a color filter that applies the given saturation to the RGB channels.
 const ColorFilter.srgbToLinearGamma()
 ```
 
-Creates a color filter that applies the inverse of the sRGB gamma curve to the RGB channels.
-
+创建一个将 sRGB 伽马曲线的反函数应用到 RGB 通道的颜色滤镜。

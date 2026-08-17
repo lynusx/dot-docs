@@ -3,27 +3,29 @@ title: ViewFocusDirection
 slug: ViewFocusDirection-enum
 ---
 
-Represents the direction in which the focus transitioned across [FlutterView]s.
+表示焦点在各个 [FlutterView] 之间转移的方向。
 
-See also:
+另请参阅：
 
-- [ViewFocusState], that specifies the current focus state of a [FlutterView].
-- [ViewFocusEvent], that conveys information about a [FlutterView] focus change.
+- [ViewFocusState]，指定某个 [FlutterView] 的当前焦点状态。
+- [ViewFocusEvent]，传达某个 [FlutterView] 焦点变化的信息。
 
 ## 枚举值
 
 ### undefined
-Indicates the focus transition did not have a direction.
 
-This is typically associated with focus being programmatically requested or when focus is lost.
+表示此次焦点转移没有方向性。
+
+这通常与以编程方式请求焦点，或焦点丢失的情况相关。
 
 ### forward
-Indicates the focus transition was performed in a forward direction.
 
-This is typically result of the user pressing tab.
+表示此次焦点转移是沿正向进行的。
+
+这通常是用户按下 Tab 键的结果。
 
 ### backward
-Indicates the focus transition was performed in a backward direction.
 
-This is typically result of the user pressing shift + tab.
+表示此次焦点转移是沿反向进行的。
 
+这通常是用户按下 Shift + Tab 键的结果。

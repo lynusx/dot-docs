@@ -3,17 +3,17 @@ title: Path
 slug: Path-class
 ---
 
-A complex, one-dimensional subset of a plane.
+平面上一个复杂的一维子集。
 
-A path consists of a number of sub-paths, and a _current point_.
+一条路径由若干条子路径和一个*当前点*组成。
 
-Sub-paths consist of segments of various types, such as lines, arcs, or beziers. Sub-paths can be open or closed, and can self-intersect.
+子路径由各种类型的线段组成，例如直线、圆弧或贝塞尔曲线。子路径可以是开放的或闭合的，也可以自相交。
 
-Closed sub-paths enclose a (possibly discontiguous) region of the plane based on the current [fillType].
+闭合子路径根据当前的 [fillType] 围出平面上一个（可能不连续的）区域。
 
-The _current point_ is initially at the origin. After each operation adding a segment to a sub-path, the current point is updated to the end of that segment.
+*当前点*初始位于原点。每次向子路径添加一个线段的操作之后，当前点都会更新为该线段的终点。
 
-Paths can be drawn on canvases using [Canvas.drawPath], and can used to create clip regions using [Canvas.clipPath].
+路径可以使用 [Canvas.drawPath] 在画布上绘制，也可以使用 [Canvas.clipPath] 创建裁剪区域。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ Paths can be drawn on canvases using [Canvas.drawPath], and can used to create c
 Path.from(Path source)
 ```
 
-Creates a copy of another [Path].
+创建另一个 [Path] 的副本。
 
-This copy is fast and does not require additional memory unless either the `source` path or the path returned by this constructor are modified.
+此复制操作很快，除非 `source` 路径或此构造函数返回的路径被修改，否则不需要额外内存。
 
 ## 静态方法
 
@@ -35,17 +35,18 @@ This copy is fast and does not require additional memory unless either the `sour
 Path combine(PathOperation operation, Path path1, Path path2)
 ```
 
-Combines the two paths according to the manner specified by the given `operation`.
+按照给定 `operation` 指定的方式组合两条路径。
 
-The resulting path will be constructed from non-overlapping contours. The curve order is reduced where possible so that cubics may be turned into quadratics, and quadratics maybe turned into lines.
+得到的路径由不重叠的轮廓构成。曲线阶数会尽可能降低，使三次曲线可能转换为二次曲线，二次曲线可能转换为直线。
 
 ## 实例属性
 
 ### fillType
-no setter
-Determines how the interior of this path is calculated.
 
-Defaults to the non-zero winding rule, [PathFillType.nonZero].
+无设置器（no setter）
+决定如何计算此路径的内部区域。
+
+默认值为非零环绕规则，即 [PathFillType.nonZero]。
 
 ## 实例方法
 
@@ -55,7 +56,7 @@ Defaults to the non-zero winding rule, [PathFillType.nonZero].
 void addArc(Rect oval, double startAngle, double sweepAngle)
 ```
 
-Adds a new sub-path with one arc segment that consists of the arc that follows the edge of the oval bounded by the given rectangle, from startAngle radians around the oval up to startAngle + sweepAngle radians around the oval, with zero radians being the point on the right hand side of the oval that crosses the horizontal line that intersects the center of the rectangle and with positive angles going clockwise around the oval.
+添加一条只含一段圆弧的新子路径，该圆弧沿给定矩形所限定椭圆的边缘，从椭圆上 startAngle 弧度处延伸到 startAngle + sweepAngle 弧度处；0 弧度是椭圆右侧与经过矩形中心的水平线相交的点，正角度沿椭圆顺时针方向增加。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_add_arc.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_add_arc_dark.png#gh-dark-mode-only)
 
@@ -67,9 +68,9 @@ Adds a new sub-path with one arc segment that consists of the arc that follows t
 void addOval(Rect oval)
 ```
 
-Adds a new sub-path that consists of a curve that forms the ellipse that fills the given rectangle.
+添加一条新子路径，由填满给定矩形的椭圆曲线组成。
 
-To add a circle, pass an appropriate rectangle as `oval`. [Rect.fromCircle] can be used to easily describe the circle's center [Offset] and radius.
+要添加一个圆，可传入合适的矩形作为 `oval`。可以使用 [Rect.fromCircle] 方便地根据圆心 [Offset] 和半径描述这个圆。
 
 ### addPath
 
@@ -77,9 +78,9 @@ To add a circle, pass an appropriate rectangle as `oval`. [Rect.fromCircle] can 
 void addPath(Path path, Offset offset, {Float64List? matrix4})
 ```
 
-Adds the sub-paths of `path`, offset by `offset`, to this path.
+将 `path` 的各条子路径（按 `offset` 偏移后）添加到此路径中。
 
-If `matrix4` is specified, the path will be transformed by this matrix after the matrix is translated by the given offset. The matrix is a 4x4 matrix stored in column major order.
+如果指定了 `matrix4`，路径会先按给定的偏移量平移，再按此矩阵进行变换。该矩阵是一个以列主序存储的 4x4 矩阵。
 
 ### addPolygon
 
@@ -87,11 +88,11 @@ If `matrix4` is specified, the path will be transformed by this matrix after the
 void addPolygon(List<Offset> points, bool close)
 ```
 
-Adds a new sub-path with a sequence of line segments that connect the given points.
+添加一条新子路径，由连接给定各点的一系列线段组成。
 
-If `close` is true, a final line segment will be added that connects the last point to the first point.
+如果 `close` 为 `true`，会额外添加一条连接最后一个点和第一个点的线段。
 
-The `points` argument is interpreted as offsets from the origin.
+`points` 参数会被解读为相对于原点的偏移量。
 
 ### addRRect
 
@@ -99,7 +100,7 @@ The `points` argument is interpreted as offsets from the origin.
 void addRRect(RRect rrect)
 ```
 
-Adds a new sub-path that consists of the straight lines and curves needed to form the rounded rectangle described by the argument.
+添加一条新子路径，由构成参数所描述圆角矩形所需的直线和曲线组成。
 
 ### addRSuperellipse
 
@@ -107,7 +108,7 @@ Adds a new sub-path that consists of the straight lines and curves needed to for
 void addRSuperellipse(RSuperellipse rsuperellipse)
 ```
 
-Adds a new sub-path that consists of curves needed to form the rounded superellipse described by the argument.
+添加一条新子路径，由构成参数所描述圆角超椭圆所需的曲线组成。
 
 ### addRect
 
@@ -115,7 +116,7 @@ Adds a new sub-path that consists of curves needed to form the rounded superelli
 void addRect(Rect rect)
 ```
 
-Adds a new sub-path that consists of four lines that outline the given rectangle.
+添加一条新子路径，由勾勒出给定矩形轮廓的四条直线组成。
 
 ### arcTo
 
@@ -128,13 +129,13 @@ void arcTo(
 )
 ```
 
-If the `forceMoveTo` argument is false, adds a straight line segment and an arc segment.
+如果 `forceMoveTo` 参数为 `false`，会添加一条直线段和一段圆弧。
 
-If the `forceMoveTo` argument is true, starts a new sub-path consisting of an arc segment.
+如果 `forceMoveTo` 参数为 `true`，会开始一条只含一段圆弧的新子路径。
 
-In either case, the arc segment consists of the arc that follows the edge of the oval bounded by the given rectangle, from startAngle radians around the oval up to startAngle + sweepAngle radians around the oval, with zero radians being the point on the right hand side of the oval that crosses the horizontal line that intersects the center of the rectangle and with positive angles going clockwise around the oval.
+无论哪种情况，该圆弧都沿给定矩形所限定椭圆的边缘，从椭圆上 startAngle 弧度处延伸到 startAngle + sweepAngle 弧度处；0 弧度是椭圆右侧与经过矩形中心的水平线相交的点，正角度沿椭圆顺时针方向增加。
 
-The line segment added if `forceMoveTo` is false starts at the current point and ends at the start of the arc. Note that this method does not draw anything if the [sweepAngle] is a multiple of $2\pi$ (e.g., $2\pi$, $4\pi$). If you need to draw a full circle or an overlapping arc, use [addArc] as a workaround.
+当 `forceMoveTo` 为 `false` 时添加的线段，起点为当前点，终点为圆弧的起点。注意，如果 [sweepAngle] 是 $2\pi$ 的倍数（例如 $2\pi$、$4\pi$），此方法不会绘制任何内容。如果需要绘制一个完整的圆或有重叠的圆弧，可用 [addArc] 作为变通方案。
 
 ### arcToPoint
 
@@ -148,11 +149,11 @@ void arcToPoint(
 })
 ```
 
-Appends up to four conic curves weighted to describe an oval of `radius` and rotated by `rotation` (measured in degrees and clockwise).
+追加最多四段带权重的圆锥曲线，共同描述一个半径为 `radius`、旋转角度为 `rotation`（以度为单位、顺时针方向）的椭圆。
 
-The first curve begins from the last point in the path and the last ends at `arcEnd`. The curves follow a path in a direction determined by `clockwise` and `largeArc` in such a way that the sweep angle is always less than 360 degrees.
+第一段曲线从路径的最后一个点开始，最后一段曲线止于 `arcEnd`。这些曲线沿由 `clockwise` 和 `largeArc` 决定的方向延伸，使扫描角度始终小于 360 度。
 
-A simple line is appended if either radii are zero or the last point in the path is `arcEnd`. The radii are scaled to fit the last path point if both are greater than zero but too small to describe an arc.
+如果两个半径均为零，或路径的最后一个点就是 `arcEnd`，则会追加一条简单直线。如果两个半径都大于零但太小、不足以描述一段圆弧，则会将半径缩放以适配路径的最后一个点。
 
 ### close
 
@@ -160,7 +161,7 @@ A simple line is appended if either radii are zero or the last point in the path
 void close()
 ```
 
-Closes the last sub-path, as if a straight line had been drawn from the current point to the first point of the sub-path.
+闭合最后一条子路径，效果相当于从当前点到该子路径起点画一条直线。
 
 ### computeMetrics
 
@@ -168,19 +169,19 @@ Closes the last sub-path, as if a straight line had been drawn from the current 
 PathMetrics computeMetrics({bool forceClosed = false})
 ```
 
-Creates a [PathMetrics] object for this path, which can describe various properties about the contours of the path.
+为此路径创建一个 [PathMetrics] 对象，可用于描述路径各轮廓的各种属性。
 
-A [Path] is made up of zero or more contours. A contour is made up of connected curves and segments, created via methods like [lineTo], [cubicTo], [arcTo], [quadraticBezierTo], their relative counterparts, as well as the add* methods such as [addRect]. Creating a new [Path] starts a new contour once it has any drawing instructions, and another new contour is started for each [moveTo] instruction.
+一个 [Path] 由零个或多个轮廓组成。轮廓由相连的曲线和线段组成，通过 [lineTo]、[cubicTo]、[arcTo]、[quadraticBezierTo] 等方法及其相对版本，以及 [addRect] 等 add* 方法创建。创建一个新 [Path] 时，一旦有任何绘制指令就会开始一条新轮廓，之后每个 [moveTo] 指令都会开始另一条新轮廓。
 
-A [PathMetric] object describes properties of an individual contour, such as its length, whether it is closed, what the tangent vector of a particular offset along the path is. It also provides a method for creating sub-paths: [PathMetric.extractPath].
+一个 [PathMetric] 对象描述单条轮廓的属性，例如其长度、是否闭合、路径上特定偏移处的切线向量等，它还提供了一个用于创建子路径的方法：[PathMetric.extractPath]。
 
-Calculating [PathMetric] objects is not trivial. The [PathMetrics] object returned by this method is a lazy [Iterable], meaning it only performs calculations when the iterator is moved to the next [PathMetric]. Callers that wish to memoize this iterable can easily do so by using [Iterable.toList] on the result of this method. In particular, callers looking for information about how many contours are in the path should either store the result of `path.computeMetrics().length`, or should use `path.computeMetrics().toList()` so they can repeatedly check the length, since calling `Iterable.length` causes traversal of the entire iterable.
+计算 [PathMetric] 对象并非无关紧要的操作。此方法返回的 [PathMetrics] 对象是一个惰性的 [Iterable]，只有当迭代器移动到下一个 [PathMetric] 时才会执行计算。想要记忆化此可迭代对象的调用方，可以简单地对此方法的结果调用 [Iterable.toList]。特别是，想了解路径中轮廓数量的调用方，应保存 `path.computeMetrics().length` 的结果，或者使用 `path.computeMetrics().toList()` 以便反复检查长度——因为调用 `Iterable.length` 会遍历整个可迭代对象。
 
-In particular, callers should be aware that [PathMetrics.length] is the number of contours, **not the length of the path**. To get the length of a contour in a path, use [PathMetric.length].
+需要特别注意的是，[PathMetrics.length] 是轮廓的*数量*，**不是路径的长度**。要获取路径中某条轮廓的长度，应使用 [PathMetric.length]。
 
-Zero-length contours (where the start and end points are the same, such as `Path()..lineTo(0, 0)`) are not included in the returned [PathMetrics]. Only contours with a positive length will have a corresponding [PathMetric].
+长度为零的轮廓（起点和终点相同，例如 `Path()..lineTo(0, 0)`）不会包含在返回的 [PathMetrics] 中，只有长度为正的轮廓才会有对应的 [PathMetric]。
 
-If `forceClosed` is set to true, the contours of the path will be measured as if they had been closed, even if they were not explicitly closed.
+如果 `forceClosed` 设为 `true`，路径的各轮廓会被当作已闭合来测量，即使它们并未被显式闭合。
 
 ### conicTo
 
@@ -188,7 +189,7 @@ If `forceClosed` is set to true, the contours of the path will be measured as if
 void conicTo(double x1, double y1, double x2, double y2, double w)
 ```
 
-Adds a bezier segment that curves from the current point to the given point (x2,y2), using the control points (x1,y1) and the weight w. If the weight is greater than 1, then the curve is a hyperbola; if the weight equals 1, it's a parabola; and if it is less than 1, it is an ellipse.
+添加一段贝塞尔曲线，从当前点弯曲延伸到给定点 (x2,y2)，使用控制点 (x1,y1) 和权重 w。如果权重大于 1，该曲线是双曲线；如果权重等于 1，是抛物线；如果小于 1，是椭圆。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_conic_to.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_conic_to_dark.png#gh-dark-mode-only)
 
@@ -198,11 +199,11 @@ Adds a bezier segment that curves from the current point to the given point (x2,
 bool contains(Offset point)
 ```
 
-Tests to see if the given point is within the path. (That is, whether the point would be in the visible portion of the path if the path was used with [Canvas.clipPath].)
+测试给定点是否位于此路径内部。（也就是说，如果该路径被用于 [Canvas.clipPath]，此点是否会位于路径的可见部分内。）
 
-The `point` argument is interpreted as an offset from the origin.
+`point` 参数会被解读为相对于原点的偏移量。
 
-Returns true if the point is in the path, and false otherwise.
+如果该点在路径内则返回 `true`，否则返回 `false`。
 
 ### cubicTo
 
@@ -217,7 +218,7 @@ void cubicTo(
 )
 ```
 
-Adds a cubic bezier segment that curves from the current point to the given point (x3,y3), using the control points (x1,y1) and (x2,y2).
+添加一段三次贝塞尔曲线，从当前点弯曲延伸到给定点 (x3,y3)，使用控制点 (x1,y1) 和 (x2,y2)。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_cubic_to.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_cubic_to_dark.png#gh-dark-mode-only)
 
@@ -231,9 +232,9 @@ void extendWithPath(
 })
 ```
 
-Adds the sub-paths of `path`, offset by `offset`, to this path. The current sub-path is extended with the first sub-path of `path`, connecting them with a lineTo if necessary.
+将 `path` 的各条子路径（按 `offset` 偏移后）添加到此路径中。当前子路径会与 `path` 的第一条子路径连接延伸，必要时用一条 lineTo 将两者连接起来。
 
-If `matrix4` is specified, the path will be transformed by this matrix after the matrix is translated by the given `offset`.  The matrix is a 4x4 matrix stored in column major order.
+如果指定了 `matrix4`，路径会先按给定的 `offset` 平移，再按此矩阵进行变换。该矩阵是一个以列主序存储的 4x4 矩阵。
 
 ### getBounds
 
@@ -241,11 +242,11 @@ If `matrix4` is specified, the path will be transformed by this matrix after the
 Rect getBounds()
 ```
 
-Computes the bounding rectangle for this path.
+计算此路径的边界矩形。
 
-A path containing only axis-aligned points on the same straight line will have no area, and therefore `Rect.isEmpty` will return true for such a path. Consider checking `rect.width + rect.height > 0.0` instead, or using the [computeMetrics] API to check the path length.
+一条只包含位于同一条直线上、坐标轴对齐的点的路径不会有面积，因此对这样的路径调用 `Rect.isEmpty` 会返回 `true`。可以考虑改为检查 `rect.width + rect.height > 0.0`，或使用 [computeMetrics] API 来检查路径长度。
 
-For many more elaborate paths, the bounds may be inaccurate.  For example, when a path contains a circle, the points used to compute the bounds are the circle's implied control points, which form a square around the circle; if the circle has a transformation applied using [transform] then that square is rotated, and the (axis-aligned, non-rotated) bounding box therefore ends up grossly overestimating the actual area covered by the circle.
+对于更复杂的路径，边界可能并不精确。例如，当路径包含一个圆时，用于计算边界的点是该圆隐含的控制点，它们围成一个包住该圆的正方形；如果该圆使用 [transform] 应用了变换，那个正方形也会随之旋转，因此（坐标轴对齐、不旋转的）边界框最终会大大高估该圆实际覆盖的面积。
 
 ### lineTo
 
@@ -253,7 +254,7 @@ For many more elaborate paths, the bounds may be inaccurate.  For example, when 
 void lineTo(double x, double y)
 ```
 
-Adds a straight line segment from the current point to the given point.
+添加一条从当前点到给定点的直线段。
 
 ### moveTo
 
@@ -261,7 +262,7 @@ Adds a straight line segment from the current point to the given point.
 void moveTo(double x, double y)
 ```
 
-Starts a new sub-path at the given coordinate.
+在给定坐标处开始一条新子路径。
 
 ### quadraticBezierTo
 
@@ -269,7 +270,7 @@ Starts a new sub-path at the given coordinate.
 void quadraticBezierTo(double x1, double y1, double x2, double y2)
 ```
 
-Adds a quadratic bezier segment that curves from the current point to the given point (x2,y2), using the control point (x1,y1).
+添加一段二次贝塞尔曲线，从当前点弯曲延伸到给定点 (x2,y2)，使用控制点 (x1,y1)。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_quadratic_to.png#gh-light-mode-only) ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_quadratic_to_dark.png#gh-dark-mode-only)
 
@@ -285,13 +286,13 @@ void relativeArcToPoint(
 })
 ```
 
-Appends up to four conic curves weighted to describe an oval of `radius` and rotated by `rotation` (measured in degrees and clockwise).
+追加最多四段带权重的圆锥曲线，共同描述一个半径为 `radius`、旋转角度为 `rotation`（以度为单位、顺时针方向）的椭圆。
 
-The last path point is described by (px, py).
+路径的最后一个点用 (px, py) 描述。
 
-The first curve begins from the last point in the path and the last ends at `arcEndDelta.dx + px` and `arcEndDelta.dy + py`. The curves follow a path in a direction determined by `clockwise` and `largeArc` in such a way that the sweep angle is always less than 360 degrees.
+第一段曲线从路径的最后一个点开始，最后一段曲线止于 `arcEndDelta.dx + px` 和 `arcEndDelta.dy + py`。这些曲线沿由 `clockwise` 和 `largeArc` 决定的方向延伸，使扫描角度始终小于 360 度。
 
-A simple line is appended if either radii are zero, or, both `arcEndDelta.dx` and `arcEndDelta.dy` are zero. The radii are scaled to fit the last path point if both are greater than zero but too small to describe an arc.
+如果两个半径均为零，或 `arcEndDelta.dx` 和 `arcEndDelta.dy` 都为零，则会追加一条简单直线。如果两个半径都大于零但太小、不足以描述一段圆弧，则会将半径缩放以适配路径的最后一个点。
 
 ### relativeConicTo
 
@@ -305,7 +306,7 @@ void relativeConicTo(
 )
 ```
 
-Adds a bezier segment that curves from the current point to the point at the offset (x2,y2) from the current point, using the control point at the offset (x1,y1) from the current point and the weight w. If the weight is greater than 1, then the curve is a hyperbola; if the weight equals 1, it's a parabola; and if it is less than 1, it is an ellipse.
+添加一段贝塞尔曲线，从当前点弯曲延伸到相对当前点偏移 (x2,y2) 处的点，使用相对当前点偏移 (x1,y1) 处的控制点和权重 w。如果权重大于 1，该曲线是双曲线；如果权重等于 1，是抛物线；如果小于 1，是椭圆。
 
 ### relativeCubicTo
 
@@ -320,7 +321,7 @@ void relativeCubicTo(
 )
 ```
 
-Adds a cubic bezier segment that curves from the current point to the point at the offset (x3,y3) from the current point, using the control points at the offsets (x1,y1) and (x2,y2) from the current point.
+添加一段三次贝塞尔曲线，从当前点弯曲延伸到相对当前点偏移 (x3,y3) 处的点，使用相对当前点偏移 (x1,y1) 和 (x2,y2) 处的控制点。
 
 ### relativeLineTo
 
@@ -328,7 +329,7 @@ Adds a cubic bezier segment that curves from the current point to the point at t
 void relativeLineTo(double dx, double dy)
 ```
 
-Adds a straight line segment from the current point to the point at the given offset from the current point.
+添加一条从当前点到相对当前点给定偏移处的点的直线段。
 
 ### relativeMoveTo
 
@@ -336,7 +337,7 @@ Adds a straight line segment from the current point to the point at the given of
 void relativeMoveTo(double dx, double dy)
 ```
 
-Starts a new sub-path at the given offset from the current point.
+在相对当前点给定偏移处开始一条新子路径。
 
 ### relativeQuadraticBezierTo
 
@@ -349,7 +350,7 @@ void relativeQuadraticBezierTo(
 )
 ```
 
-Adds a quadratic bezier segment that curves from the current point to the point at the offset (x2,y2) from the current point, using the control point at the offset (x1,y1) from the current point.
+添加一段二次贝塞尔曲线，从当前点弯曲延伸到相对当前点偏移 (x2,y2) 处的点，使用相对当前点偏移 (x1,y1) 处的控制点。
 
 ### reset
 
@@ -357,7 +358,7 @@ Adds a quadratic bezier segment that curves from the current point to the point 
 void reset()
 ```
 
-Clears the [Path] object of all sub-paths, returning it to the same state it had when it was created. The _current point_ is reset to the origin.
+清空此 [Path] 对象的所有子路径，使其恢复到刚创建时的状态。*当前点*会被重置为原点。
 
 ### shift
 
@@ -365,7 +366,7 @@ Clears the [Path] object of all sub-paths, returning it to the same state it had
 Path shift(Offset offset)
 ```
 
-Returns a copy of the path with all the segments of every sub-path translated by the given offset.
+返回此路径的一个副本，其中每条子路径的所有线段都按给定的偏移量平移。
 
 ### transform
 
@@ -373,5 +374,4 @@ Returns a copy of the path with all the segments of every sub-path translated by
 Path transform(Float64List matrix4)
 ```
 
-Returns a copy of the path with all the segments of every sub-path transformed by the given matrix.
-
+返回此路径的一个副本，其中每条子路径的所有线段都按给定的矩阵进行了变换。

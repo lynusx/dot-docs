@@ -3,9 +3,8 @@ title: ui
 slug: ui-library
 ---
 
-Built-in types and core primitives for a Flutter application.
+Flutter 应用程序的内置类型和核心原语。
 
-To use, import `dart:ui`.
+使用前需导入 `dart:ui`。
 
-This library exposes the lowest-level services that Flutter frameworks use to bootstrap applications, such as classes for driving the input, graphics text, layout, and rendering subsystems.
-
+此库暴露了 Flutter 框架用于启动应用程序的最底层服务，例如用于驱动输入、图形文本、布局和渲染子系统的类。

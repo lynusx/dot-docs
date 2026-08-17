@@ -3,9 +3,8 @@ title: ClipPathEngineLayer
 slug: ClipPathEngineLayer-class
 ---
 
-An opaque handle to a clip path engine layer.
+路径裁剪引擎图层的一个不透明句柄。
 
-Instances of this class are created by [SceneBuilder.pushClipPath].
+此类的实例由 [SceneBuilder.pushClipPath] 创建。
 
 {@macro dart.ui.sceneBuilder.oldLayerCompatibility}
-

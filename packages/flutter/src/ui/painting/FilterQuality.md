@@ -3,58 +3,61 @@ title: FilterQuality
 slug: FilterQuality-enum
 ---
 
-Quality levels for image sampling in [ImageFilter] and [Shader] objects that sample images and for [Canvas] operations that render images.
+用于对图像进行采样的 [ImageFilter]、[Shader] 对象，以及渲染图像的 [Canvas] 操作的质量等级。
 
-When scaling up typically the quality is lowest at [none], higher at [low] and [medium], and for very large scale factors (over 10x) the highest at [high].
+放大时，质量通常在 [none] 时最低，在 [low] 和 [medium] 时较高，在缩放系数非常大（超过 10 倍）时以 [high] 质量最高。
 
-When scaling down, [medium] provides the best quality especially when scaling an image to less than half its size or for animating the scale factor between such reductions. Otherwise, [low] and [high] provide similar effects for reductions of between 50% and 100% but the image may lose detail and have dropouts below 50%.
+缩小时，[medium] 能提供最佳质量，尤其是将图像缩小到不到原尺寸一半，或在这类缩小比例之间做缩放系数动画时。除此之外，[low] 和 [high] 在缩小 50% 到 100% 之间效果相近，但缩小到 50% 以下时图像可能会丢失细节并出现掉帧。
 
-To get high quality when scaling images up and down, or when the scale is unknown, [medium] is typically a good balanced choice.
+无论放大还是缩小图像，或是在缩放比例未知的情况下，要获得高质量效果，[medium] 通常是一个平衡的好选择。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/filter_quality.png)
 
-See also:
+另请参阅：
 
-- [Paint.filterQuality], which is used to pass [FilterQuality] to the engine while using drawImage calls on a [Canvas].
-- [ImageShader].
-- [FragmentShader.setImageSampler].
-- [ImageFilter.matrix].
-- [Canvas.drawImage].
-- [Canvas.drawImageRect].
-- [Canvas.drawImageNine].
-- [Canvas.drawAtlas].
+- [Paint.filterQuality]，在 [Canvas] 上调用 drawImage 系列方法时，用于将 [FilterQuality] 传递给引擎。
+- [ImageShader]。
+- [FragmentShader.setImageSampler]。
+- [ImageFilter.matrix]。
+- [Canvas.drawImage]。
+- [Canvas.drawImageRect]。
+- [Canvas.drawImageNine]。
+- [Canvas.drawAtlas]。
 
 ## 枚举值
 
 ### none
-The fastest filtering method, albeit also the lowest quality.
 
-This value results in a "Nearest Neighbor" algorithm which just repeats or eliminates pixels as an image is scaled up or down.
+最快的过滤方法，但质量也最低。
+
+此取值采用"最近邻"（Nearest Neighbor）算法，在放大或缩小图像时只是简单地重复或去除像素。
 
 ### low
-Better quality than [none], faster than [medium].
 
-This value results in a "Bilinear" algorithm which smoothly interpolates between pixels in an image.
+质量优于 [none]，速度快于 [medium]。
+
+此取值采用"双线性"（Bilinear）算法，在图像的像素之间进行平滑插值。
 
 ### medium
-The best all around filtering method that is only worse than [high] at extremely large scale factors.
 
-This value improves upon the "Bilinear" algorithm specified by [low] by utilizing a Mipmap that pre-computes high quality lower resolutions of the image at half (and quarter and eighth, etc.) sizes and then blends between those to prevent loss of detail at small scale sizes.
+综合表现最好的过滤方法，只有在缩放系数极大时才不如 [high]。
+
+此取值在 [low] 所用"双线性"算法的基础上进行了改进，利用 Mipmap 预先计算图像在一半（以及四分之一、八分之一等）尺寸下的高质量低分辨率版本，再在这些版本之间进行混合，从而在缩小到较小尺寸时防止细节丢失。
 
 {@template dart.ui.filterQuality.seeAlso}
-See also:
+另请参阅：
 
-- [FilterQuality] class-level documentation that goes into detail about relative qualities of the constant values.
-{@endtemplate}
+- [FilterQuality] 类级别的文档，其中详细说明了各个常量值的相对质量。
+  {@endtemplate}
 
 ### high
-Best possible quality when scaling up images by scale factors larger than 5-10x.
 
-When images are scaled down, this can be worse than [medium] for scales smaller than 0.5x, or when animating the scale factor.
+在放大系数大于 5 到 10 倍时能达到最佳质量。
 
-This option is also the slowest.
+缩小图像时，如果缩放比例小于 0.5 倍，或者在对缩放系数做动画时，此选项的效果可能不如 [medium]。
 
-This value results in a standard "Bicubic" algorithm which uses a 3rd order equation to smooth the abrupt transitions between pixels while preserving some of the sense of an edge and avoiding sharp peaks in the result.
+此选项也是速度最慢的。
+
+此取值采用标准的"双三次"（Bicubic）算法，使用三阶方程来平滑像素之间的突变过渡，同时保留一定的边缘感并避免结果中出现尖锐的峰值。
 
 {@macro dart.ui.filterQuality.seeAlso}
-
