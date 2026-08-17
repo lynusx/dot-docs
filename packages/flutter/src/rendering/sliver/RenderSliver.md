@@ -3,103 +3,106 @@ title: RenderSliver
 slug: RenderSliver-class
 ---
 
-Base class for the render objects that implement scroll effects in viewports.
+在视口中实现滚动效果的渲染对象的基类。
 
-A [RenderViewport] has a list of child slivers. Each sliver — literally a slice of the viewport's contents — is laid out in turn, covering the viewport in the process. (Every sliver is laid out each time, including those that have zero extent because they are "scrolled off" or are beyond the end of the viewport.)
+[RenderViewport] 持有一个子 sliver 列表。每个 sliver ——字面意思是视口内容的一个切片——依次进行布局，在此过程中覆盖整个视口。（每个 sliver 每次都会进行布局，即便是那些因为已"滚出视口"或位于视口末端之外而尺寸为零的 sliver。）
 
-Slivers participate in the _sliver protocol_, wherein during [layout] each sliver receives a [SliverConstraints] object and computes a corresponding [SliverGeometry] that describes where it fits in the viewport. This is analogous to the box protocol used by [RenderBox], which gets a [BoxConstraints] as input and computes a [Size].
+sliver 遵循 _sliver 协议_：在 [layout] 期间，每个 sliver 会接收一个 [SliverConstraints] 对象，并计算出相应的 [SliverGeometry]，描述它在视口中的位置。这与 [RenderBox] 使用的 box 协议类似：后者以 [BoxConstraints] 作为输入，计算出一个 [Size]。
 
-Slivers have a leading edge, which is where the position described by [SliverConstraints.scrollOffset] for this sliver begins. Slivers have several dimensions, the primary of which is [SliverGeometry.paintExtent], which describes the extent of the sliver along the main axis, starting from the leading edge, reaching either the end of the viewport or the end of the sliver, whichever comes first.
+sliver 有一个前导边缘（leading edge），即该 sliver 的 [SliverConstraints.scrollOffset] 所描述的位置的起点。sliver 有若干维度，其中最主要的是 [SliverGeometry.paintExtent]，它描述该 sliver 沿主轴方向的范围，从前导边缘开始，到达视口末端或 sliver 末端（以先到者为准）为止。
 
-Slivers can change dimensions based on the changing constraints in a non-linear fashion, to achieve various scroll effects. For example, the various [RenderSliverPersistentHeader] subclasses, on which [SliverAppBar] is based, achieve effects such as staying visible despite the scroll offset, or reappearing at different offsets based on the user's scroll direction ([SliverConstraints.userScrollDirection]).
+sliver 可以根据不断变化的约束，以非线性的方式改变自身尺寸，以实现各种滚动效果。例如，[SliverAppBar] 所依赖的各种 [RenderSliverPersistentHeader] 子类，可以实现"无论滚动偏移量如何变化都保持可见"，或者"根据用户滚动方向（[SliverConstraints.userScrollDirection]）在不同偏移量处重新出现"等效果。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=Mz3kHQxBjGg}
 
-## Writing a RenderSliver subclass
+## 编写 RenderSliver 子类
 
-Slivers can have sliver children, or children from another coordinate system, typically box children. (For details on the box protocol, see [RenderBox].) Slivers can also have different child models, typically having either one child, or a list of children.
+sliver 可以拥有 sliver 类型的子级，也可以拥有来自另一坐标系统的子级，通常是 box 类型的子级。（关于 box 协议的详细信息，参见 [RenderBox]。）sliver 也可以有不同的子级模型，通常是拥有单个子级，或拥有一个子级列表。
 
-### Examples of slivers
+### sliver 示例
 
-A good example of a sliver with a single child that is also itself a sliver is [RenderSliverPadding], which indents its child. A sliver-to-sliver render object such as this must construct a [SliverConstraints] object for its child, then must take its child's [SliverGeometry] and use it to form its own [geometry].
+一个拥有单个子级、且该子级本身也是 sliver 的典型例子是 [RenderSliverPadding]，它对其子级施加缩进。像这样的 sliver 到 sliver 的渲染对象，必须为其子级构造一个 [SliverConstraints] 对象，然后获取子级的 [SliverGeometry]，并用它来构成自身的 [geometry]。
 
-The other common kind of one-child sliver is a sliver that has a single [RenderBox] child. An example of that would be [RenderSliverToBoxAdapter], which lays out a single box and sizes itself around the box. Such a sliver must use its [SliverConstraints] to create a [BoxConstraints] for the child, lay the child out (using the child's [layout] method), and then use the child's [RenderBox.size] to generate the sliver's [SliverGeometry].
+另一种常见的单子级 sliver，是拥有单个 [RenderBox] 子级的 sliver。[RenderSliverToBoxAdapter] 就是一个例子，它布局单个 box 并让自身尺寸围绕该 box。这种 sliver 必须使用其 [SliverConstraints] 为子级创建一个 [BoxConstraints]，对子级进行布局（使用子级的 [layout] 方法），然后使用子级的 [RenderBox.size] 生成该 sliver 的 [SliverGeometry]。
 
-The most common kind of sliver though is one with multiple children. The most straight-forward example of this is [RenderSliverList], which arranges its children one after the other in the main axis direction. As with the one-box-child sliver case, it uses its [constraints] to create a [BoxConstraints] for the children, and then it uses the aggregate information from all its children to generate its [geometry]. Unlike the one-child cases, however, it is judicious in which children it actually lays out (and later paints). If the scroll offset is 1000 pixels, and it previously determined that the first three children are each 400 pixels tall, then it will skip the first two and start the layout with its third child.
+不过最常见的 sliver 是拥有多个子级的 sliver。最直观的例子是 [RenderSliverList]，它沿主轴方向依次排列其子级。与单 box 子级的 sliver 情况类似，它使用自身的 [constraints] 为子级创建 [BoxConstraints]，然后使用来自所有子级的汇总信息生成自身的 [geometry]。但与单子级情况不同的是，它会审慎选择实际要布局（以及之后要绘制）的子级。如果滚动偏移量是 1000 像素，且此前已确定前三个子级各自高 400 像素，那么它会跳过前两个子级，从第三个子级开始布局。
 
-### Layout
+### 布局
 
-As they are laid out, slivers decide their [geometry], which includes their size ([SliverGeometry.paintExtent]) and the position of the next sliver ([SliverGeometry.layoutExtent]), as well as the position of each of their children, based on the input [constraints] from the viewport such as the scroll offset ([SliverConstraints.scrollOffset]).
+在布局过程中，sliver 需要确定自身的 [geometry]，其中包括它的尺寸（[SliverGeometry.paintExtent]）以及下一个 sliver 的位置（[SliverGeometry.layoutExtent]），还包括其每个子级的位置——这些都基于视口传入的 [constraints]，例如滚动偏移量（[SliverConstraints.scrollOffset]）。
 
-For example, a sliver that just paints a box 100 pixels high would say its [SliverGeometry.paintExtent] was 100 pixels when the scroll offset was zero, but would say its [SliverGeometry.paintExtent] was 25 pixels when the scroll offset was 75 pixels, and would say it was zero when the scroll offset was 100 pixels or more. (This is assuming that [SliverConstraints.remainingPaintExtent] was more than 100 pixels.)
+例如，一个只绘制高 100 像素的 box 的 sliver，在滚动偏移量为零时会将其 [SliverGeometry.paintExtent] 报告为 100 像素；当滚动偏移量为 75 像素时，会将其 [SliverGeometry.paintExtent] 报告为 25 像素；当滚动偏移量达到或超过 100 像素时，会报告为零。（这里假设 [SliverConstraints.remainingPaintExtent] 大于 100 像素。）
 
-The various dimensions that are provided as input to this system are in the [constraints]. They are described in detail in the documentation for the [SliverConstraints] class.
+作为该系统输入的各种维度都包含在 [constraints] 中，详细说明参见 [SliverConstraints] 类的文档。
 
-The [performLayout] function must take these [constraints] and create a [SliverGeometry] object that it must then assign to the [geometry] property. The different dimensions of the geometry that can be configured are described in detail in the documentation for the [SliverGeometry] class.
+[performLayout] 函数必须接收这些 [constraints]，并创建一个 [SliverGeometry] 对象，然后将其赋值给 [geometry] 属性。geometry 中可配置的各个维度，详细说明参见 [SliverGeometry] 类的文档。
 
-### Painting
+### 绘制
 
-In addition to implementing layout, a sliver must also implement painting. This is achieved by overriding the [paint] method.
+除了实现布局，sliver 还必须实现绘制，具体做法是重写 [paint] 方法。
 
-The [paint] method is called with an [Offset] from the [Canvas] origin to the top-left corner of the sliver, _regardless of the axis direction_.
+调用 [paint] 方法时会传入一个 [Offset]，表示从 [Canvas] 原点到该 sliver 左上角的偏移量，_无论轴方向如何_。
 
-Subclasses should also override [applyPaintTransform] to provide the [Matrix4] describing the position of each child relative to the sliver. (This is used by, among other things, the accessibility layer, to determine the bounds of the child.)
+子类还应重写 [applyPaintTransform]，以提供描述每个子级相对于该 sliver 位置的 [Matrix4]。（这个方法在无障碍功能层等场景中用于确定子级的边界。）
 
-### Hit testing
+### 命中测试
 
-To implement hit testing, either override the [hitTestSelf] and [hitTestChildren] methods, or, for more complex cases, instead override the [hitTest] method directly.
+要实现命中测试，可以重写 [hitTestSelf] 和 [hitTestChildren] 方法；对于更复杂的情况，也可以直接重写 [hitTest] 方法。
 
-To actually react to pointer events, the [handleEvent] method may be implemented. By default it does nothing. (Typically gestures are handled by widgets in the box protocol, not by slivers directly.)
+要真正响应指针事件，可以实现 [handleEvent] 方法。默认情况下它什么都不做。（通常手势是由 box 协议中的组件处理的，而不是直接由 sliver 处理。）
 
-### Helper methods
+### 辅助方法
 
-There are a number of methods that a sliver should implement which will make the other methods easier to implement. Each method listed below has detailed documentation. In addition, the [RenderSliverHelpers] class can be used to mix in some helpful methods.
+sliver 应当实现若干方法，这些方法能让其他方法的实现更容易。下面列出的每个方法都有详细文档。此外，可以混入 [RenderSliverHelpers] 类来使用一些有用的方法。
 
 #### childScrollOffset
 
-If the subclass positions children anywhere other than at scroll offset zero, it should override [childScrollOffset]. For example, [RenderSliverList] and [RenderSliverGrid] override this method, but [RenderSliverToBoxAdapter] does not.
+如果子类将子级定位在滚动偏移量为零以外的位置，则应重写 [childScrollOffset]。例如，[RenderSliverList] 和 [RenderSliverGrid] 重写了此方法，而 [RenderSliverToBoxAdapter] 没有。
 
-This is used by, among other things, [Scrollable.ensureVisible].
+[Scrollable.ensureVisible] 等场景会用到此方法。
 
 #### childMainAxisPosition
 
-Subclasses should implement [childMainAxisPosition] to describe where their children are positioned.
+子类应实现 [childMainAxisPosition]，以描述其子级的位置。
 
 #### childCrossAxisPosition
 
-If the subclass positions children in the cross-axis at a position other than zero, then it should override [childCrossAxisPosition]. For example [RenderSliverGrid] overrides this method.
+如果子类将子级定位在交叉轴上非零的位置，则应重写 [childCrossAxisPosition]。例如 [RenderSliverGrid] 就重写了此方法。
 
 ## 实例属性
 
 ### centerOffsetAdjustment
+
 no setter
-For a center sliver, the distance before the absolute zero scroll offset that this sliver can cover.
+对于居中 sliver 而言，指该 sliver 在绝对零滚动偏移量之前所能覆盖的距离。
 
-For example, if an [AxisDirection.down] viewport with an [RenderViewport.anchor] of 0.5 has a single sliver with a height of 100.0 and its [centerOffsetAdjustment] returns 50.0, then the sliver will be centered in the viewport when the scroll offset is 0.0.
+例如，如果一个 [AxisDirection.down] 方向、[RenderViewport.anchor] 为 0.5 的视口中有一个高度为 100.0 的单个 sliver，且它的 [centerOffsetAdjustment] 返回 50.0，那么当滚动偏移量为 0.0 时，该 sliver 会在视口中居中显示。
 
-The distance here is in the opposite direction of the [RenderViewport.axisDirection], so values will typically be positive.
+这里的距离方向与 [RenderViewport.axisDirection] 相反，因此该值通常为正。
 
 ### ensureSemantics
+
 no setter
-Whether this sliver should be included in the semantics tree.
+此 sliver 是否应包含在语义树中。
 
-This value is used by [RenderViewportBase] to ensure a sliver is included in the semantics tree regardless of its geometry.
+[RenderViewportBase] 使用此值来确保某个 sliver 无论其 geometry 如何都会被包含在语义树中。
 
-A [RenderSliver] should override this value to `true` to ensure its child is included in the semantics tree. For example if your sliver is under a [RenderViewport] you may want to wrap it with a [SliverEnsureSemantics] to ensure that:
+[RenderSliver] 应将此值重写为 `true`，以确保其子级被包含在语义树中。例如，如果你的 sliver 位于某个 [RenderViewport] 之下，你可能想用 [SliverEnsureSemantics] 包装它，以确保：
 
-1. It is still visited by [RenderViewportBase.visitChildrenForSemantics] regardless of its geometry. This includes cases where your sliver is outside the current viewport and cache extent. 2. Its semantic information is not clipped out by the [RenderViewport] in [RenderViewportBase.describeSemanticsClip] or [RenderViewportBase.describeApproximatePaintClip].
+1. 无论其 geometry 如何，它仍会被 [RenderViewportBase.visitChildrenForSemantics] 访问到，即使该 sliver 处于当前视口和缓存范围之外。2. 它的语义信息不会被 [RenderViewport] 在 [RenderViewportBase.describeSemanticsClip] 或 [RenderViewportBase.describeApproximatePaintClip] 中裁剪掉。
 
-If a given [RenderSliver] does not provide a valid [semanticBounds] it will still be dropped from the semantics tree.
+如果某个 [RenderSliver] 没有提供有效的 [semanticBounds]，它仍会从语义树中被剔除。
 
-Defaults to `false`.
+默认为 `false`。
 
 ### geometry
+
 no setter
-The amount of space this sliver occupies.
+此 sliver 占用的空间量。
 
-This value is stale whenever this object is marked as needing layout. During [performLayout], do not read the [geometry] of a child unless you pass true for parentUsesSize when calling the child's [layout] function.
+当该对象被标记为需要布局时，此值处于过期状态。在 [performLayout] 期间，除非调用子级的 [layout] 函数时将 parentUsesSize 传为 true，否则不要读取子级的 [geometry]。
 
-The geometry of a sliver should be set only during the sliver's [performLayout] or [performResize] functions. If you wish to change the geometry of a sliver outside of those functions, call [markNeedsLayout] instead to schedule a layout of the sliver.
+sliver 的 geometry 只应在该 sliver 的 [performLayout] 或 [performResize] 函数中设置。如果你想在这些函数之外修改某个 sliver 的 geometry，应改为调用 [markNeedsLayout] 来安排该 sliver 的布局。
 
 ## 实例方法
 
@@ -113,9 +116,9 @@ double calculateCacheOffset(
 })
 ```
 
-Computes the portion of the region from `from` to `to` that is within the cache extent of the viewport, assuming that only the region from the [SliverConstraints.cacheOrigin] that is [SliverConstraints.remainingCacheExtent] high is visible, and that the relationship between scroll offsets and paint offsets is linear.
+计算从 `from` 到 `to` 这段区域中，位于视口缓存范围内的部分。这里假设只有从 [SliverConstraints.cacheOrigin] 开始、高度为 [SliverConstraints.remainingCacheExtent] 的区域是可见的，且滚动偏移量与绘制偏移量之间是线性关系。
 
-This method is not useful if there is not a 1:1 relationship between consumed scroll offset and consumed cache extent.
+如果已消耗的滚动偏移量与已消耗的缓存范围之间不存在 1:1 的关系，此方法就没有意义。
 
 ### calculatePaintOffset
 
@@ -127,11 +130,11 @@ double calculatePaintOffset(
 })
 ```
 
-Computes the portion of the region from `from` to `to` that is visible, assuming that only the region from the [SliverConstraints.scrollOffset] that is [SliverConstraints.remainingPaintExtent] high is visible, and that the relationship between scroll offsets and paint offsets is linear.
+计算从 `from` 到 `to` 这段区域中可见的部分。这里假设只有从 [SliverConstraints.scrollOffset] 开始、高度为 [SliverConstraints.remainingPaintExtent] 的区域是可见的，且滚动偏移量与绘制偏移量之间是线性关系。
 
-For example, if the constraints have a scroll offset of 100 and a remaining paint extent of 100, and the arguments to this method describe the region 50..150, then the returned value would be 50 (from scroll offset 100 to scroll offset 150).
+例如，如果约束中滚动偏移量为 100、剩余绘制范围为 100，而传给此方法的参数描述的是 50..150 这段区域，那么返回值将是 50（从滚动偏移量 100 到滚动偏移量 150）。
 
-This method is not useful if there is not a 1:1 relationship between consumed scroll offset and consumed paint extent. For example, if the sliver always paints the same amount but consumes a scroll offset extent that is proportional to the [SliverConstraints.scrollOffset], then this function's results will not be consistent.
+如果已消耗的滚动偏移量与已消耗的绘制范围之间不存在 1:1 的关系，此方法就没有意义。例如，如果该 sliver 每次绘制的量始终相同，但消耗的滚动偏移量范围却与 [SliverConstraints.scrollOffset] 成正比，那么这个函数的结果就不会一致。
 
 ### childCrossAxisPosition
 
@@ -139,11 +142,11 @@ This method is not useful if there is not a 1:1 relationship between consumed sc
 double childCrossAxisPosition(covariant RenderObject child)
 ```
 
-Returns the distance along the cross axis from the zero of the cross axis in this sliver's [paint] coordinate space to the nearest side of the given child.
+返回从该 sliver 的 [paint] 坐标系中交叉轴零点，到给定子级最近一侧之间沿交叉轴方向的距离。
 
-For example, if the [constraints] describe this sliver as having an axis direction of [AxisDirection.down], then this is the distance from the left of the sliver to the left of the child. Similarly, if the [constraints] describe this sliver as having an axis direction of [AxisDirection.up], then this is value is the same. If the axis direction is [AxisDirection.left] or [AxisDirection.right], then it is the distance from the top of the sliver to the top of the child.
+例如，如果 [constraints] 描述该 sliver 的轴方向为 [AxisDirection.down]，那么这就是从该 sliver 左侧到子级左侧的距离。同样，如果 [constraints] 描述该 sliver 的轴方向为 [AxisDirection.up]，这个值也是相同的。如果轴方向是 [AxisDirection.left] 或 [AxisDirection.right]，那么这就是从该 sliver 顶部到子级顶部的距离。
 
-Calling this for a child that is not visible is not valid.
+对不可见的子级调用此方法是无效的。
 
 ### childMainAxisPosition
 
@@ -151,15 +154,15 @@ Calling this for a child that is not visible is not valid.
 double childMainAxisPosition(covariant RenderObject child)
 ```
 
-Returns the distance from the leading _visible_ edge of the sliver to the side of the given child closest to that edge.
+返回从该 sliver _可见_ 的前导边缘，到给定子级最靠近该边缘一侧的距离。
 
-For example, if the [constraints] describe this sliver as having an axis direction of [AxisDirection.down], then this is the distance from the top of the visible portion of the sliver to the top of the child. On the other hand, if the [constraints] describe this sliver as having an axis direction of [AxisDirection.up], then this is the distance from the bottom of the visible portion of the sliver to the bottom of the child. In both cases, this is the direction of increasing [SliverConstraints.scrollOffset] and [SliverLogicalParentData.layoutOffset].
+例如，如果 [constraints] 描述该 sliver 的轴方向为 [AxisDirection.down]，那么这就是从该 sliver 可见部分的顶部到子级顶部的距离。反之，如果 [constraints] 描述该 sliver 的轴方向为 [AxisDirection.up]，那么这就是从该 sliver 可见部分的底部到子级底部的距离。在这两种情况下，这个方向都是 [SliverConstraints.scrollOffset] 和 [SliverLogicalParentData.layoutOffset] 增大的方向。
 
-For children that are [RenderSliver]s, the leading edge of the _child_ will be the leading _visible_ edge of the child, not the part of the child that would locally be a scroll offset 0.0. For children that are not [RenderSliver]s, for example a [RenderBox] child, it's the actual distance to the edge of the box, since those boxes do not know how to handle being scrolled.
+对于 [RenderSliver] 类型的子级，其前导边缘是该 _子级_ 可见部分的前导边缘，而不是该子级本地坐标系中滚动偏移量为 0.0 的那部分。对于非 [RenderSliver] 类型的子级，例如 [RenderBox] 子级，则是到该 box 边缘的实际距离，因为这些 box 不知道如何处理被滚动的情况。
 
-This method differs from [childScrollOffset] in that [childMainAxisPosition] gives the distance from the leading _visible_ edge of the sliver whereas [childScrollOffset] gives the distance from the sliver's zero scroll offset.
+此方法与 [childScrollOffset] 的区别在于：[childMainAxisPosition] 给出的是从该 sliver _可见_ 前导边缘起算的距离，而 [childScrollOffset] 给出的是从该 sliver 零滚动偏移量起算的距离。
 
-Calling this for a child that is not visible is not valid.
+对不可见的子级调用此方法是无效的。
 
 ### childScrollOffset
 
@@ -167,13 +170,13 @@ Calling this for a child that is not visible is not valid.
 double? childScrollOffset(covariant RenderObject child)
 ```
 
-Returns the scroll offset for the leading edge of the given child.
+返回给定子级前导边缘所对应的滚动偏移量。
 
-The `child` must be a child of this sliver.
+`child` 必须是该 sliver 的子级。
 
-If there are pinned slivers before [child], the offset should be reduced by the extent of the pinned children. This can occur in [RenderSliver]s that have multiple sliver children, such as [RenderSliverMainAxisGroup].
+如果 [child] 之前存在被固定（pinned）的 sliver，则该偏移量应减去这些被固定子级的范围。这种情况可能出现在拥有多个 sliver 子级的 [RenderSliver] 中，例如 [RenderSliverMainAxisGroup]。
 
-This method differs from [childMainAxisPosition] in that [childMainAxisPosition] gives the distance from the leading _visible_ edge of the sliver whereas [childScrollOffset] gives the distance from sliver's zero scroll offset.
+此方法与 [childMainAxisPosition] 的区别在于：[childMainAxisPosition] 给出的是从该 sliver _可见_ 前导边缘起算的距离，而 [childScrollOffset] 给出的是从该 sliver 零滚动偏移量起算的距离。
 
 ### getAbsoluteSize
 
@@ -181,13 +184,13 @@ This method differs from [childMainAxisPosition] in that [childMainAxisPosition]
 Size getAbsoluteSize()
 ```
 
-This returns the absolute [Size] of the sliver.
+返回该 sliver 的绝对 [Size]。
 
-The dimensions are always positive and calling this is only valid after [layout] has completed.
+各维度值始终为正，且只有在 [layout] 完成之后调用此方法才有效。
 
-See also:
+另请参阅：
 
-- [getAbsoluteSizeRelativeToOrigin], which returns the size relative to the leading edge of the sliver.
+- [getAbsoluteSizeRelativeToOrigin]，返回相对于该 sliver 前导边缘的尺寸。
 
 ### getAbsoluteSizeRelativeToOrigin
 
@@ -195,13 +198,13 @@ See also:
 Size getAbsoluteSizeRelativeToOrigin()
 ```
 
-This returns a [Size] with dimensions relative to the leading edge of the sliver, specifically the same offset that is given to the [paint] method. This means that the dimensions may be negative.
+返回一个 [Size]，其维度是相对于该 sliver 前导边缘计算的，具体来说与传给 [paint] 方法的偏移量相同。这意味着这些维度值可能为负。
 
-This is only valid after [layout] has completed.
+只有在 [layout] 完成之后调用此方法才有效。
 
-See also:
+另请参阅：
 
-- [getAbsoluteSize], which returns absolute size.
+- [getAbsoluteSize]，返回绝对尺寸。
 
 ### getMaxPaintRect
 
@@ -209,9 +212,9 @@ See also:
 Rect getMaxPaintRect()
 ```
 
-Returns the [Rect] that covers the total paint extent of the sliver.
+返回覆盖该 sliver 全部绘制范围的 [Rect]。
 
-[Rect] is expressed in the [RenderSliver]'s local coordinate system, which is axis-aligned with the [PaintingContext]'s canvas. The coordinate system's origin (0,0) corresponds to the `offset` argument passed to the [paint] method.
+[Rect] 用该 [RenderSliver] 的本地坐标系表示，该坐标系与 [PaintingContext] 画布的轴对齐。坐标系的原点 (0,0) 对应传给 [paint] 方法的 `offset` 参数。
 
 ### hitTest
 
@@ -223,23 +226,23 @@ bool hitTest(
 })
 ```
 
-Determines the set of render objects located at the given position.
+确定位于给定位置的一组渲染对象。
 
-Returns true if the given point is contained in this render object or one of its descendants. Adds any render objects that contain the point to the given hit test result.
+如果给定的点位于此渲染对象或其某个后代内部，则返回 true。将所有包含该点的渲染对象添加到给定的命中测试结果中。
 
-The caller is responsible for providing the position in the local coordinate space of the callee. The callee is responsible for checking whether the given position is within its bounds.
+调用方负责以被调用方的本地坐标系提供位置信息；被调用方负责检查给定位置是否位于其边界内。
 
-Hit testing requires layout to be up-to-date but does not require painting to be up-to-date. That means a render object can rely upon [performLayout] having been called in [hitTest] but cannot rely upon [paint] having been called. For example, a render object might be a child of a [RenderOpacity] object, which calls [hitTest] on its children when its opacity is zero even though it does not [paint] its children.
+命中测试要求布局是最新的，但不要求绘制是最新的。也就是说，渲染对象在 [hitTest] 中可以依赖 [performLayout] 已被调用，但不能依赖 [paint] 已被调用。例如，某个渲染对象可能是 [RenderOpacity] 对象的子级，而后者在其透明度为零时，即使不 [paint] 其子级，也会对子级调用 [hitTest]。
 
-## Coordinates for RenderSliver objects
+## RenderSliver 对象的坐标系
 
-The `mainAxisPosition` is the distance in the [AxisDirection] (after applying the [GrowthDirection]) from the edge of the sliver's painted area. This can be an unusual direction, for example in the [AxisDirection.up] case this is a distance from the _bottom_ of the sliver's painted area.
+`mainAxisPosition` 是沿 [AxisDirection]（应用 [GrowthDirection] 之后）方向、从该 sliver 已绘制区域边缘算起的距离。这个方向可能不太符合直觉，例如在 [AxisDirection.up] 的情况下，这是从该 sliver 已绘制区域 _底部_ 算起的距离。
 
-The `crossAxisPosition` is the distance in the other axis. If the cross axis is horizontal (i.e. the [SliverConstraints.axisDirection] is either [AxisDirection.down] or [AxisDirection.up]), then the `crossAxisPosition` is a distance from the left edge of the sliver. If the cross axis is vertical (i.e. the [SliverConstraints.axisDirection] is either [AxisDirection.right] or [AxisDirection.left]), then the `crossAxisPosition` is a distance from the top edge of the sliver.
+`crossAxisPosition` 是另一根轴方向上的距离。如果交叉轴是水平方向（即 [SliverConstraints.axisDirection] 为 [AxisDirection.down] 或 [AxisDirection.up]），那么 `crossAxisPosition` 是从该 sliver 左边缘算起的距离。如果交叉轴是垂直方向（即 [SliverConstraints.axisDirection] 为 [AxisDirection.right] 或 [AxisDirection.left]），那么 `crossAxisPosition` 是从该 sliver 顶边缘算起的距离。
 
-## Implementing hit testing for slivers
+## 为 sliver 实现命中测试
 
-The most straight-forward way to implement hit testing for a new sliver render object is to override its [hitTestSelf] and [hitTestChildren] methods.
+为新的 sliver 渲染对象实现命中测试，最直接的方式是重写其 [hitTestSelf] 和 [hitTestChildren] 方法。
 
 ### hitTestChildren
 
@@ -251,13 +254,13 @@ bool hitTestChildren(
 })
 ```
 
-Override this method to check whether any children are located at the given position.
+重写此方法，检查是否有子级位于给定位置。
 
-Typically children should be hit-tested in reverse paint order so that hit tests at locations where children overlap hit the child that is visually "on top" (i.e., paints later).
+通常应按绘制顺序的逆序对子级进行命中测试，这样在子级重叠的位置进行命中测试时，会命中视觉上"位于最上层"（即后绘制）的子级。
 
-Used by [hitTest]. If you override [hitTest] and do not call this function, then you don't need to implement this function.
+由 [hitTest] 使用。如果你重写了 [hitTest] 且不调用此函数，则不需要实现此函数。
 
-For a discussion of the semantics of the arguments, see [hitTest].
+关于参数语义的讨论，参见 [hitTest]。
 
 ### hitTestSelf
 
@@ -268,9 +271,8 @@ bool hitTestSelf({
 })
 ```
 
-Override this method if this render object can be hit even if its children were not hit.
+如果此渲染对象即使其子级未被命中也可能被命中，则重写此方法。
 
-Used by [hitTest]. If you override [hitTest] and do not call this function, then you don't need to implement this function.
+由 [hitTest] 使用。如果你重写了 [hitTest] 且不调用此函数，则不需要实现此函数。
 
-For a discussion of the semantics of the arguments, see [hitTest].
-
+关于参数语义的讨论，参见 [hitTest]。

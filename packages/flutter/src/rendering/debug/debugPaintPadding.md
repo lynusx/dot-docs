@@ -12,13 +12,12 @@ void debugPaintPadding(
 })
 ```
 
-Paint a diagram showing the given area as padding.
+绘制一张图示，将给定区域展示为内边距。
 
-The `innerRect` argument represents the position of the child, if any.
+`innerRect` 参数表示子组件（如果存在）的位置。
 
-When `innerRect` is null, the method draws the entire `outerRect` in a grayish color representing _spacing_.
+当 `innerRect` 为 null 时，此方法会用灰色绘制整个 `outerRect`，表示间距（_spacing_）。
 
-When `innerRect` is non-null, the method draws the padding region around the `innerRect` in a tealish color, with a solid outline around the inner region.
+当 `innerRect` 非 null 时，此方法会用青绿色在 `innerRect` 周围绘制内边距区域，并为内部区域绘制一条实心轮廓线。
 
-This method is used by [RenderPadding.debugPaintSize] when [debugPaintSizeEnabled] is true.
-
+当 [debugPaintSizeEnabled] 为 true 时，[RenderPadding.debugPaintSize] 会使用此方法。

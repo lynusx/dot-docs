@@ -3,9 +3,9 @@ title: ChildLayoutHelper
 slug: ChildLayoutHelper-class
 ---
 
-A collection of static functions to layout a [RenderBox] child with the given set of [BoxConstraints].
+一组静态函数的集合，用于使用给定的一组 [BoxConstraints] 布局 [RenderBox] 子组件。
 
-All of the functions adhere to the [ChildLayouter] signature.
+所有这些函数都符合 [ChildLayouter] 签名。
 
 ## 静态方法
 
@@ -15,15 +15,15 @@ All of the functions adhere to the [ChildLayouter] signature.
 Size dryLayoutChild(RenderBox child, BoxConstraints constraints)
 ```
 
-Returns the [Size] that the [RenderBox] would have if it were to be laid out with the given [BoxConstraints].
+返回该 [RenderBox] 如果以给定 [BoxConstraints] 布局时会具有的 [Size]。
 
-This method calls [RenderBox.getDryLayout] on the given [RenderBox].
+此方法会对给定的 [RenderBox] 调用 [RenderBox.getDryLayout]。
 
-This method should only be called by the parent of the provided [RenderBox] child as it binds parent and child together (if the child is marked as dirty, the child will also be marked as dirty).
+此方法只应由所提供的 [RenderBox] 子组件的父组件调用，因为它会将父子组件绑定在一起（如果子组件被标记为脏，父组件也会被标记为脏）。
 
-See also:
+另请参阅：
 
-- [layoutChild], which actually lays out the child with the given constraints.
+- [layoutChild]，它会以给定约束实际布局该子组件。
 
 ### getBaseline
 
@@ -35,9 +35,9 @@ double? getBaseline(
 )
 ```
 
-Convenience function that calls [RenderBox.getDistanceToBaseline].
+调用 [RenderBox.getDistanceToBaseline] 的便捷函数。
 
-The given `child` must be already laid out with `constraints`.
+给定的 `child` 必须已经以 `constraints` 完成布局。
 
 ### getDryBaseline
 
@@ -49,7 +49,7 @@ double? getDryBaseline(
 )
 ```
 
-Convenience function that calls [RenderBox.getDryBaseline].
+调用 [RenderBox.getDryBaseline] 的便捷函数。
 
 ### layoutChild
 
@@ -57,13 +57,12 @@ Convenience function that calls [RenderBox.getDryBaseline].
 Size layoutChild(RenderBox child, BoxConstraints constraints)
 ```
 
-Lays out the [RenderBox] with the given constraints and returns its [Size].
+以给定约束布局该 [RenderBox]，并返回其 [Size]。
 
-This method calls [RenderBox.layout] on the given [RenderBox] with `parentUsesSize` set to true to receive its [Size].
+此方法会对给定的 [RenderBox] 调用 [RenderBox.layout]，并将 `parentUsesSize` 设为 true 以获取其 [Size]。
 
-This method should only be called by the parent of the provided [RenderBox] child as it binds parent and child together (if the child is marked as dirty, the child will also be marked as dirty).
+此方法只应由所提供的 [RenderBox] 子组件的父组件调用，因为它会将父子组件绑定在一起（如果子组件被标记为脏，父组件也会被标记为脏）。
 
-See also:
+另请参阅：
 
-- [dryLayoutChild], which does not perform a real layout of the child.
-
+- [dryLayoutChild]，它不会对子组件执行真正的布局。

@@ -3,11 +3,11 @@ title: RenderPositionedBox
 slug: RenderPositionedBox-class
 ---
 
-Positions its child using an [AlignmentGeometry].
+使用 [AlignmentGeometry] 定位其子组件。
 
-For example, to align a box at the bottom right, you would pass this box a tight constraint that is bigger than the child's natural size, with an alignment of [Alignment.bottomRight].
+例如，要将一个盒子对齐到右下角，可以给这个盒子传入一个比子组件的自然尺寸更大的紧约束（tight constraint），并将对齐方式设置为 [Alignment.bottomRight]。
 
-By default, sizes to be as big as possible in both axes. If either axis is unconstrained, then in that direction it will be sized to fit the child's dimensions. Using widthFactor and heightFactor you can force this latter behavior in all cases.
+默认情况下，会在两个轴上都调整为尽可能大的尺寸。如果某个轴没有约束，则会在该方向上调整为适合子组件尺寸的大小。使用 widthFactor 和 heightFactor 可以在所有情况下强制采用后一种行为。
 
 ## 构造函数
 
@@ -23,19 +23,20 @@ RenderPositionedBox({
 })
 ```
 
-Creates a render object that positions its child.
+创建一个用于定位其子组件的渲染对象。
 
 ## 实例属性
 
 ### heightFactor
-no setter
-If non-null, sets its height to the child's height multiplied by this factor.
 
-Can be both greater and less than 1.0 but must be positive.
+无设置器（setter）
+如果非 null，将其高度设置为子组件高度乘以此因子。
+
+该值可以大于或小于 1.0，但必须为正数。
 
 ### widthFactor
-no setter
-If non-null, sets its width to the child's width multiplied by this factor.
 
-Can be both greater and less than 1.0 but must be positive.
+无设置器（setter）
+如果非 null，将其宽度设置为子组件宽度乘以此因子。
 
+该值可以大于或小于 1.0，但必须为正数。

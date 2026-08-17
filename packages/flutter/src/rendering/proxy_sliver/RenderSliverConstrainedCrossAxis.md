@@ -3,9 +3,9 @@ title: RenderSliverConstrainedCrossAxis
 slug: RenderSliverConstrainedCrossAxis-class
 ---
 
-Applies a cross-axis constraint to its sliver child.
+将交叉轴约束应用于其 Sliver 子组件。
 
-This render object takes a [maxExtent] parameter and uses the smaller of [maxExtent] and the parent's [SliverConstraints.crossAxisExtent] as the cross axis extent of the [SliverConstraints] passed to the sliver child.
+此渲染对象接收一个 [maxExtent] 参数，并使用 [maxExtent] 与父级 [SliverConstraints.crossAxisExtent] 两者中较小的值，作为传递给 Sliver 子组件的 [SliverConstraints] 的交叉轴范围。
 
 ## 构造函数
 
@@ -15,15 +15,15 @@ This render object takes a [maxExtent] parameter and uses the smaller of [maxExt
 RenderSliverConstrainedCrossAxis({required double maxExtent})
 ```
 
-Creates a render object that constrains the cross axis extent of its sliver child.
+创建一个约束其 Sliver 子组件交叉轴范围的渲染对象。
 
-The [maxExtent] parameter must be nonnegative.
+[maxExtent] 参数必须为非负数。
 
 ## 实例属性
 
 ### maxExtent
-no setter
-The cross axis extent to apply to the sliver child.
 
-This value must be nonnegative.
+无设置器（setter）
+应用于 Sliver 子组件的交叉轴范围。
 
+此值必须为非负数。

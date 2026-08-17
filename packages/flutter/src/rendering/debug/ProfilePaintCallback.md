@@ -7,5 +7,4 @@ slug: ProfilePaintCallback-typedef
 typedef ProfilePaintCallback = void Function(RenderObject renderObject)
 ```
 
-Signature for [debugOnProfilePaint] implementations.
-
+[debugOnProfilePaint] 实现所使用的函数签名。

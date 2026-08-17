@@ -3,7 +3,6 @@ title: debugPrintMarkNeedsLayoutStacks
 slug: debugPrintMarkNeedsLayoutStacks-variable
 ---
 
-Log the call stacks that mark render objects as needing layout.
+记录将渲染对象标记为需要布局的调用堆栈。
 
-For sanity, this only logs the stack traces of cases where an object is added to the list of nodes needing layout. This avoids printing multiple redundant stack traces as a single [RenderObject.markNeedsLayout] call walks up the tree.
-
+为保持理智，此选项只会记录对象被添加到需要布局的节点列表这一情形下的堆栈跟踪。这样可以避免在单次 [RenderObject.markNeedsLayout] 调用沿树向上传播时打印多条冗余的堆栈跟踪。

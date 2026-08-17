@@ -3,13 +3,13 @@ title: ParentData
 slug: ParentData-class
 ---
 
-Base class for data associated with a [RenderObject] by its parent.
+由父组件关联到 [RenderObject] 的数据的基类。
 
-Some render objects wish to store data on their children, such as the children's input parameters to the parent's layout algorithm or the children's position relative to other children.
+有些渲染对象希望在其子组件上存储数据，例如子组件在父组件布局算法中的输入参数，或子组件相对于其他子组件的位置。
 
-See also:
+另请参阅：
 
-- [RenderObject.setupParentData], which [RenderObject] subclasses may override to attach specific types of parent data to children.
+- [RenderObject.setupParentData]，[RenderObject] 子类可以重写此方法，为子组件附加特定类型的父数据。
 
 ## 实例方法
 
@@ -19,5 +19,4 @@ See also:
 void detach()
 ```
 
-Called when the RenderObject is removed from the tree.
-
+当 RenderObject 从树中移除时调用。

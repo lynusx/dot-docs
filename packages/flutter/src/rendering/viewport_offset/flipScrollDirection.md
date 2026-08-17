@@ -7,7 +7,6 @@ slug: flipScrollDirection-function
 ScrollDirection flipScrollDirection(ScrollDirection direction)
 ```
 
-Returns the opposite of the given [ScrollDirection].
+返回给定 [ScrollDirection] 的反方向。
 
-Specifically, returns [ScrollDirection.reverse] for [ScrollDirection.forward] (and vice versa) and returns [ScrollDirection.idle] for [ScrollDirection.idle].
-
+具体来说，对 [ScrollDirection.forward] 返回 [ScrollDirection.reverse]（反之亦然），对 [ScrollDirection.idle] 返回 [ScrollDirection.idle]。

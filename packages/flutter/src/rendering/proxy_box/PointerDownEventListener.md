@@ -7,7 +7,6 @@ slug: PointerDownEventListener-typedef
 typedef PointerDownEventListener = void Function(PointerDownEvent event)
 ```
 
-Signature for listening to [PointerDownEvent] events.
+用于监听 [PointerDownEvent] 事件的函数签名。
 
-Used by [Listener] and [RenderPointerListener].
-
+由 [Listener] 和 [RenderPointerListener] 使用。

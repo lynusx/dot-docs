@@ -3,7 +3,7 @@ title: ImageFilterLayer
 slug: ImageFilterLayer-class
 ---
 
-A composite layer that applies an [ui.ImageFilter] to its children.
+一个组合图层（composite layer），为其子节点应用 [ui.ImageFilter]。
 
 ## 构造函数
 
@@ -13,15 +13,15 @@ A composite layer that applies an [ui.ImageFilter] to its children.
 ImageFilterLayer({ui.ImageFilter? imageFilter, Offset offset})
 ```
 
-Creates a layer that applies an [ui.ImageFilter] to its children.
+创建一个为其子节点应用 [ui.ImageFilter] 的图层。
 
-The [imageFilter] property must be non-null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[imageFilter] 属性必须非空。
 
 ## 实例属性
 
 ### imageFilter
+
 no setter
-The image filter to apply to children.
+应用于子节点的图像滤镜。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
-
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。

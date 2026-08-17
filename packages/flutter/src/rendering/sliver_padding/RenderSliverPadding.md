@@ -3,9 +3,9 @@ title: RenderSliverPadding
 slug: RenderSliverPadding-class
 ---
 
-Insets a [RenderSliver], applying padding on each side.
+在各边施加内边距，从而向内收缩一个 [RenderSliver]。
 
-A [RenderSliverPadding] object wraps the [SliverGeometry.layoutExtent] of its child. Any incoming [SliverConstraints.overlap] is ignored and not passed on to the child.
+[RenderSliverPadding] 对象会包裹其子级的 [SliverGeometry.layoutExtent]。传入的任何 [SliverConstraints.overlap] 都会被忽略，不会传递给子级。
 
 {@macro flutter.rendering.RenderSliverEdgeInsetsPadding}
 
@@ -21,21 +21,22 @@ RenderSliverPadding({
 })
 ```
 
-Creates a render object that insets its child in a viewport.
+创建一个在视口中向内收缩其子级的渲染对象。
 
-The [padding] argument must have non-negative insets.
+[padding] 参数的内边距值必须为非负数。
 
 ## 实例属性
 
 ### padding
-no setter
-The amount to pad the child in each dimension.
 
-If this is set to an [EdgeInsetsDirectional] object, then [textDirection] must not be null.
+no setter
+在每个维度上对子级施加的内边距量。
+
+如果将其设为一个 [EdgeInsetsDirectional] 对象，则 [textDirection] 不能为 null。
 
 ### textDirection
+
 no setter
-The text direction with which to resolve [padding].
+用于解析 [padding] 的文本方向。
 
-This may be changed to null, but only after the [padding] has been changed to a value that does not depend on the direction.
-
+可以将其改为 null，但前提是 [padding] 已被改为不依赖方向的值。

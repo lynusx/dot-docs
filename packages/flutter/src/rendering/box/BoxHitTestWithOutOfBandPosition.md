@@ -8,11 +8,11 @@ typedef BoxHitTestWithOutOfBandPosition =
     bool Function(BoxHitTestResult result)
 ```
 
-Method signature for hit testing a [RenderBox] with a manually managed position (one that is passed out-of-band).
+对带有手动管理位置（即带外传递的位置）的 [RenderBox] 进行命中测试的方法签名。
 
-Used by [RenderSliverSingleBoxAdapter.hitTestBoxChild] to hit test [RenderBox] children of a [RenderSliver].
+由 [RenderSliverSingleBoxAdapter.hitTestBoxChild] 用于对 [RenderSliver] 的 [RenderBox] 子级进行命中测试。
 
-See also:
+另请参阅：
 
-- [RenderBox.hitTest], which documents more details around hit testing [RenderBox]es.
-
+- [RenderBox.hitTest]，其中记录了有关 [RenderBox] 命中测试的更多细节。
+</content>

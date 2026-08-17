@@ -3,23 +3,23 @@ title: SliverGridDelegate
 slug: SliverGridDelegate-class
 ---
 
-Controls the layout of tiles in a grid.
+控制网格中瓦片（tile）的布局。
 
-Given the current constraints on the grid, a [SliverGridDelegate] computes the layout for the tiles in the grid. The tiles can be placed arbitrarily, but it is more efficient to place tiles roughly in order by scroll offset because grids reify a contiguous sequence of children.
+给定网格当前的约束，[SliverGridDelegate] 会计算网格中瓦片的布局。瓦片可以被放置在任意位置，但由于网格会具体化一段连续的子级序列，大致按滚动偏移量顺序放置瓦片会更高效。
 
 {@tool dartpad}
-This example shows how a [SliverGridDelegate] returns a [SliverGridLayout] configured based on the provided [SliverConstraints] in [getLayout].
+此示例展示了 [SliverGridDelegate] 如何在 [getLayout] 中根据提供的 [SliverConstraints] 返回一个配置好的 [SliverGridLayout]。
 
 ** See code in examples/api/lib/widgets/scroll_view/grid_view.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SliverGridDelegateWithFixedCrossAxisCount], which creates a layout with a fixed number of tiles in the cross axis.
-- [SliverGridDelegateWithMaxCrossAxisExtent], which creates a layout with tiles that have a maximum cross-axis extent.
-- [GridView], which uses this delegate to control the layout of its tiles.
-- [SliverGrid], which uses this delegate to control the layout of its tiles.
-- [RenderSliverGrid], which uses this delegate to control the layout of its tiles.
+- [SliverGridDelegateWithFixedCrossAxisCount]，创建交叉轴上瓦片数量固定的布局。
+- [SliverGridDelegateWithMaxCrossAxisExtent]，创建瓦片有最大交叉轴范围限制的布局。
+- [GridView]，使用此委托控制其瓦片的布局。
+- [SliverGrid]，使用此委托控制其瓦片的布局。
+- [RenderSliverGrid]，使用此委托控制其瓦片的布局。
 
 ## 构造函数
 
@@ -29,7 +29,7 @@ See also:
 const SliverGridDelegate()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 实例方法
 
@@ -39,7 +39,7 @@ Abstract const constructor. This constructor enables subclasses to provide const
 SliverGridLayout getLayout(SliverConstraints constraints)
 ```
 
-Returns information about the size and position of the tiles in the grid.
+返回网格中瓦片尺寸和位置的相关信息。
 
 ### shouldRelayout
 
@@ -47,7 +47,6 @@ Returns information about the size and position of the tiles in the grid.
 bool shouldRelayout(covariant SliverGridDelegate oldDelegate)
 ```
 
-Override this method to return true when the children need to be laid out.
+重写此方法，在子级需要重新布局时返回 true。
 
-This should compare the fields of the current delegate and the given `oldDelegate` and return true if the fields are such that the layout would be different.
-
+此方法应比较当前委托与给定 `oldDelegate` 的字段，如果这些字段会导致布局不同，则返回 true。

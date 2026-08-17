@@ -3,17 +3,17 @@ title: SelectionRegistrant
 slug: SelectionRegistrant-mixin
 ---
 
-A mixin to auto-register the mixer to the [registrar].
+一个混入（mixin），用于将混入者自动注册到 [registrar]。
 
-To use this mixin, the mixer needs to set the [registrar] to the [SelectionRegistrar] it wants to register to.
+要使用此混入，混入者需要将 [registrar] 设置为其想要注册的 [SelectionRegistrar]。
 
-This mixin only registers the mixer with the [registrar] if the [SelectionGeometry.hasContent] returned by the mixer is true.
+只有当混入者返回的 [SelectionGeometry.hasContent] 为 true 时，此混入才会将混入者注册到 [registrar]。
 
 ## 实例属性
 
 ### registrar
-no setter
-The [SelectionRegistrar] the mixer will be or is registered to.
 
-This [Selectable] only registers the mixer if the [SelectionGeometry.hasContent] returned by the [Selectable] is true.
+无设置器
+混入者将要注册或已经注册到的 [SelectionRegistrar]。
 
+只有当此 [Selectable] 返回的 [SelectionGeometry.hasContent] 为 true 时，才会注册该混入者。

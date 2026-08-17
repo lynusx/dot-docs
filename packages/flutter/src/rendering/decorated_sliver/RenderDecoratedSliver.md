@@ -3,9 +3,9 @@ title: RenderDecoratedSliver
 slug: RenderDecoratedSliver-class
 ---
 
-Paints a [Decoration] either before or after its child paints.
+在其子级绘制之前或之后绘制一个 [Decoration]。
 
-If the child has infinite scroll extent, then the [Decoration] paints itself up to the bottom cache extent.
+如果子级的滚动范围为无限，则 [Decoration] 会一直绘制到底部缓存范围为止。
 
 ## 构造函数
 
@@ -19,27 +19,29 @@ RenderDecoratedSliver({
 })
 ```
 
-Creates a decorated sliver.
+创建一个带装饰的 sliver。
 
-The [decoration], [position], and [configuration] arguments must not be null. By default the decoration paints behind the child.
+[decoration]、[position] 和 [configuration] 参数不能为 null。默认情况下，装饰绘制在子级后面。
 
-The [ImageConfiguration] will be passed to the decoration (with the size filled in) to let it resolve images.
+[ImageConfiguration]（填入尺寸后）会被传给该装饰，以便它解析图像。
 
 ## 实例属性
 
 ### configuration
-no setter
-The settings to pass to the decoration when painting, so that it can resolve images appropriately. See [ImageProvider.resolve] and [BoxPainter.paint].
 
-The [ImageConfiguration.textDirection] field is also used by direction-sensitive [Decoration]s for painting and hit-testing.
+no setter
+绘制时传给装饰的设置，以便它能正确解析图像。参见 [ImageProvider.resolve] 和 [BoxPainter.paint]。
+
+方向敏感的 [Decoration] 在绘制和命中测试时也会使用 [ImageConfiguration.textDirection] 字段。
 
 ### decoration
-no setter
-What decoration to paint.
 
-Commonly a [BoxDecoration].
+no setter
+要绘制的装饰。
+
+通常是一个 [BoxDecoration]。
 
 ### position
-no setter
-Whether to paint the box decoration behind or in front of the child.
 
+no setter
+盒子装饰应绘制在子级后面还是前面。

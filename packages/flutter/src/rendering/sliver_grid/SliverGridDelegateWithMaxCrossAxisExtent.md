@@ -3,24 +3,24 @@ title: SliverGridDelegateWithMaxCrossAxisExtent
 slug: SliverGridDelegateWithMaxCrossAxisExtent-class
 ---
 
-Creates grid layouts with tiles that each have a maximum cross-axis extent.
+创建瓦片各自具有最大交叉轴范围限制的网格布局。
 
-This delegate will select a cross-axis extent for the tiles that is as large as possible subject to the following conditions:
+此委托会为瓦片选取一个尽可能大的交叉轴范围，同时满足以下条件：
 
-- The extent evenly divides the cross-axis extent of the grid.
-- The extent is at most [maxCrossAxisExtent].
+- 该范围能整除网格的交叉轴范围。
+- 该范围至多为 [maxCrossAxisExtent]。
 
-For example, if the grid is vertical, the grid is 500.0 pixels wide, and [maxCrossAxisExtent] is 150.0, this delegate will create a grid with 4 columns that are 125.0 pixels wide.
+例如，如果网格是垂直的，网格宽度为 500.0 像素，[maxCrossAxisExtent] 为 150.0，此委托会创建一个 4 列、每列宽 125.0 像素的网格。
 
-This delegate creates grids with equally sized and spaced tiles.
+此委托创建的网格中，瓦片的尺寸和间距都是相等的。
 
-See also:
+另请参阅：
 
-- [SliverGridDelegateWithFixedCrossAxisCount], which creates a layout with a fixed number of tiles in the cross axis.
-- [SliverGridDelegate], which creates arbitrary layouts.
-- [GridView], which can use this delegate to control the layout of its tiles.
-- [SliverGrid], which can use this delegate to control the layout of its tiles.
-- [RenderSliverGrid], which can use this delegate to control the layout of its tiles.
+- [SliverGridDelegateWithFixedCrossAxisCount]，创建交叉轴上瓦片数量固定的布局。
+- [SliverGridDelegate]，创建任意布局。
+- [GridView]，可使用此委托控制其瓦片的布局。
+- [SliverGrid]，可使用此委托控制其瓦片的布局。
+- [RenderSliverGrid]，可使用此委托控制其瓦片的布局。
 
 ## 构造函数
 
@@ -36,33 +36,37 @@ const SliverGridDelegateWithMaxCrossAxisExtent({
 })
 ```
 
-Creates a delegate that makes grid layouts with tiles that have a maximum cross-axis extent.
+创建一个生成瓦片有最大交叉轴范围限制的网格布局的委托。
 
-The [maxCrossAxisExtent], [mainAxisExtent], [mainAxisSpacing], and [crossAxisSpacing] arguments must not be negative. The [childAspectRatio] argument must be greater than zero.
+[maxCrossAxisExtent]、[mainAxisExtent]、[mainAxisSpacing] 和 [crossAxisSpacing] 参数不能为负数。[childAspectRatio] 参数必须大于零。
 
 ## 实例属性
 
 ### childAspectRatio
-The ratio of the cross-axis to the main-axis extent of each child.
+
+每个子级交叉轴范围与主轴范围的比值。
 
 ### crossAxisSpacing
-The number of logical pixels between each child along the cross axis.
+
+沿交叉轴方向，每个子级之间的逻辑像素数。
 
 ### mainAxisExtent
-The extent of each tile in the main axis. If provided it would define the logical pixels taken by each tile in the main-axis.
 
-If null, [childAspectRatio] is used instead.
+每个瓦片在主轴方向上的范围。如果提供了此值，它会决定每个瓦片在主轴方向上所占的逻辑像素数。
+
+如果为 null，则改用 [childAspectRatio]。
 
 ### mainAxisSpacing
-The number of logical pixels between each child along the main axis.
+
+沿主轴方向，每个子级之间的逻辑像素数。
 
 ### maxCrossAxisExtent
-The maximum extent of tiles in the cross axis.
 
-This delegate will select a cross-axis extent for the tiles that is as large as possible subject to the following conditions:
+瓦片在交叉轴方向上的最大范围。
 
-- The extent evenly divides the cross-axis extent of the grid.
-- The extent is at most [maxCrossAxisExtent].
+此委托会为瓦片选取一个尽可能大的交叉轴范围，同时满足以下条件：
 
-For example, if the grid is vertical, the grid is 500.0 pixels wide, and [maxCrossAxisExtent] is 150.0, this delegate will create a grid with 4 columns that are 125.0 pixels wide.
+- 该范围能整除网格的交叉轴范围。
+- 该范围至多为 [maxCrossAxisExtent]。
 
+例如，如果网格是垂直的，网格宽度为 500.0 像素，[maxCrossAxisExtent] 为 150.0，此委托会创建一个 4 列、每列宽 125.0 像素的网格。

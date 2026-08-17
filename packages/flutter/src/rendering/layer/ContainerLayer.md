@@ -3,23 +3,26 @@ title: ContainerLayer
 slug: ContainerLayer-class
 ---
 
-A composited layer that has a list of children.
+一个组合图层（composited layer），持有一个子节点列表。
 
-A [ContainerLayer] instance merely takes a list of children and inserts them into the composited rendering in order. There are subclasses of [ContainerLayer] which apply more elaborate effects in the process.
+[ContainerLayer] 实例只是简单地接收一个子节点列表，并按顺序将它们插入组合渲染结果中。[ContainerLayer] 有一些子类会在此过程中应用更复杂的效果。
 
 ## 实例属性
 
 ### firstChild
+
 no setter
-The first composited layer in this layer's child list.
+此图层子节点列表中的第一个组合图层。
 
 ### hasChildren
+
 no setter
-Returns whether this layer has at least one child layer.
+返回此图层是否至少有一个子图层。
 
 ### lastChild
+
 no setter
-The last composited layer in this layer's child list.
+此图层子节点列表中的最后一个组合图层。
 
 ## 实例方法
 
@@ -29,9 +32,9 @@ The last composited layer in this layer's child list.
 void addChildrenToScene(ui.SceneBuilder builder)
 ```
 
-Uploads all of this layer's children to the engine.
+将此图层的所有子节点上传到引擎。
 
-This method is typically used by [addToScene] to insert the children into the scene. Subclasses of [ContainerLayer] typically override [addToScene] to apply effects to the scene using the [ui.SceneBuilder] API, then insert their children using [addChildrenToScene], then reverse the aforementioned effects before returning from [addToScene].
+此方法通常由 [addToScene] 用于将子节点插入场景。[ContainerLayer] 的子类通常会重写 [addToScene]，先使用 [ui.SceneBuilder] API 为场景应用效果，然后通过 [addChildrenToScene] 插入其子节点，最后在 [addToScene] 返回前撤销前述效果。
 
 ### append
 
@@ -39,7 +42,7 @@ This method is typically used by [addToScene] to insert the children into the sc
 void append(Layer child)
 ```
 
-Adds the given layer to the end of this layer's child list.
+将给定图层添加到此图层子节点列表的末尾。
 
 ### applyTransform
 
@@ -47,19 +50,19 @@ Adds the given layer to the end of this layer's child list.
 void applyTransform(Layer? child, Matrix4 transform)
 ```
 
-Applies the transform that would be applied when compositing the given child to the given matrix.
+将合成给定子节点时会应用的变换，应用到给定的矩阵上。
 
-Specifically, this should apply the transform that is applied to child's _origin_. When using [applyTransform] with a chain of layers, results will be unreliable unless the deepest layer in the chain collapses the `layerOffset` in [addToScene] to zero, meaning that it passes [Offset.zero] to its children, and bakes any incoming `layerOffset` into the [ui.SceneBuilder] as (for instance) a transform (which is then also included in the transformation applied by [applyTransform]).
+具体来说，此方法应该应用作用于子节点 _原点（origin）_ 的变换。在对一串图层链使用 [applyTransform] 时，除非该链中最深的图层在 [addToScene] 中把 `layerOffset` 归零（即向其子节点传递 [Offset.zero]，并将传入的任何 `layerOffset` 以变换等形式固化进 [ui.SceneBuilder]，而该变换也会包含在 [applyTransform] 所应用的变换中），否则结果是不可靠的。
 
-For example, if [addToScene] applies the `layerOffset` and then passes [Offset.zero] to the children, then it should be included in the transform applied here, whereas if [addToScene] just passes the `layerOffset` to the child, then it should not be included in the transform applied here.
+举例来说，如果 [addToScene] 应用了 `layerOffset`，然后向子节点传递 [Offset.zero]，那么此处应用的变换中就应该包含它；反之，如果 [addToScene] 只是将 `layerOffset` 传给子节点，那么此处应用的变换中就不应包含它。
 
-This method is only valid immediately after [addToScene] has been called, before any of the properties have been changed.
+此方法只有在刚调用完 [addToScene]、且任何属性尚未被修改的情况下才有效。
 
-The default implementation does nothing, since [ContainerLayer], by default, composites its children at the origin of the [ContainerLayer] itself.
+默认实现不执行任何操作，因为默认情况下，[ContainerLayer] 会在 [ContainerLayer] 自身的原点处合成其子节点。
 
-The `child` argument should generally not be null, since in principle a layer could transform each child independently. However, certain layers may explicitly allow null as a value, for example if they know that they transform all their children identically.
+`child` 参数通常不应为空，因为原则上一个图层可以对每个子节点分别进行变换。不过某些图层可能明确允许其值为空，例如它们知道会对所有子节点应用相同的变换。
 
-Used by [FollowerLayer] to transform its child to a [LeaderLayer]'s position.
+此方法由 [FollowerLayer] 使用，用于将其子节点变换到 [LeaderLayer] 的位置。
 
 ### buildScene
 
@@ -67,7 +70,7 @@ Used by [FollowerLayer] to transform its child to a [LeaderLayer]'s position.
 ui.Scene buildScene(ui.SceneBuilder builder)
 ```
 
-Consider this layer as the root and build a scene (a tree of layers) in the engine.
+将此图层视为根节点，在引擎中构建一个场景（一棵图层树）。
 
 ### depthFirstIterateChildren
 
@@ -75,7 +78,7 @@ Consider this layer as the root and build a scene (a tree of layers) in the engi
 List<Layer> depthFirstIterateChildren()
 ```
 
-Returns the descendants of this layer in depth first order.
+按深度优先顺序返回此图层的后代节点。
 
 ### redepthChild
 
@@ -83,9 +86,9 @@ Returns the descendants of this layer in depth first order.
 void redepthChild(Layer child)
 ```
 
-Adjust the [depth] of the given [child] to be greater than this node's own [depth].
+调整给定 [child] 的 [depth]，使其大于此节点自身的 [depth]。
 
-Only call this method from overrides of [redepthChildren].
+只应在 [redepthChildren] 的重写方法中调用此方法。
 
 ### removeAllChildren
 
@@ -93,5 +96,4 @@ Only call this method from overrides of [redepthChildren].
 void removeAllChildren()
 ```
 
-Removes all of this layer's children from its child list.
-
+从此图层的子节点列表中移除所有子节点。

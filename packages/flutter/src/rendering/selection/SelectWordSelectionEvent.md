@@ -3,9 +3,9 @@ title: SelectWordSelectionEvent
 slug: SelectWordSelectionEvent-class
 ---
 
-Selects the whole word at the location.
+选中该位置所在的整个单词。
 
-This event can be sent as the result of mobile long press selection.
+此事件可作为移动端长按选择操作的结果发送。
 
 ## 构造函数
 
@@ -15,10 +15,10 @@ This event can be sent as the result of mobile long press selection.
 const SelectWordSelectionEvent({required Offset globalPosition})
 ```
 
-Creates a select word event at the [globalPosition].
+在 [globalPosition] 处创建一个选择单词事件。
 
 ## 实例属性
 
 ### globalPosition
-The position in global coordinates to select word at.
 
+选择单词所在位置的全局坐标。

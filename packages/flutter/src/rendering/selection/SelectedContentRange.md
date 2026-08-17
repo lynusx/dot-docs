@@ -3,9 +3,9 @@ title: SelectedContentRange
 slug: SelectedContentRange-class
 ---
 
-This class stores the range information of the selection under a [Selectable] or [SelectionHandler].
+此类存储 [Selectable] 或 [SelectionHandler] 下选区的范围信息。
 
-The [SelectedContentRange] for a given [Selectable] or [SelectionHandler] can be retrieved by calling [SelectionHandler.getSelection].
+对于给定的 [Selectable] 或 [SelectionHandler]，可通过调用 [SelectionHandler.getSelection] 获取其 [SelectedContentRange]。
 
 ## 构造函数
 
@@ -18,24 +18,27 @@ const SelectedContentRange({
 })
 ```
 
-Creates a [SelectedContentRange] with the given values.
+使用给定的值创建一个 [SelectedContentRange]。
 
 ## 实例属性
 
 ### endOffset
-The end of the selection relative to the start of the content.
+
+选区结束位置相对于内容起始处的偏移量。
 
 {@macro flutter.rendering.selection.SelectedContentRange.selectionOffsets}
 
 ### startOffset
-The start of the selection relative to the start of the content.
+
+选区起始位置相对于内容起始处的偏移量。
 
 {@template flutter.rendering.selection.SelectedContentRange.selectionOffsets}
-For example a [Text] widget's content is in the format of an [TextSpan] tree.
+例如，[Text] 组件的内容采用 [TextSpan] 树的格式。
 
-Take the [Text] widget and [TextSpan] tree below:
+以下面的 [Text] 组件和 [TextSpan] 树为例：
 
 {@tool snippet}
+
 ```dart
 const Text.rich(
   TextSpan(
@@ -51,8 +54,8 @@ const Text.rich(
   ),
 )
 ```
+
 {@end-tool}
 
-If we select from the beginning of 'world' to the end of the '.' at the end of the [TextSpan] tree, the [SelectedContentRange] from [SelectionHandler.getSelection] will be relative to the text of the [TextSpan] tree, with [WidgetSpan] content being flattened. The [startOffset] will be 6, and [endOffset] will be 56. This takes into account the length of the content in the [WidgetSpan], which is 19, making the overall length of the content 56.
+如果从 'world' 的开头选到 [TextSpan] 树末尾 '.' 的结尾，[SelectionHandler.getSelection] 返回的 [SelectedContentRange] 将相对于该 [TextSpan] 树的文本计算，其中 [WidgetSpan] 的内容会被展平处理。此时 [startOffset] 为 6，[endOffset] 为 56。这里考虑了 [WidgetSpan] 中内容的长度（即 19），因此内容总长度为 56。
 {@endtemplate}
-

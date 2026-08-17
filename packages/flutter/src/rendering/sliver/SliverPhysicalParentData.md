@@ -3,31 +3,33 @@ title: SliverPhysicalParentData
 slug: SliverPhysicalParentData-class
 ---
 
-Parent data structure used by parents of slivers that position their children using absolute coordinates.
+使用绝对坐标来定位子级的 sliver 父级所使用的父数据结构。
 
-For example, used by [RenderViewport].
+例如由 [RenderViewport] 使用。
 
-This data structure is optimized for fast painting, at the cost of requiring additional work during layout when the children change their offsets. It is best used by parents that expect to have few children, especially if those children will themselves be very tall relative to the parent.
+该数据结构针对快速绘制做了优化，代价是当子级改变其偏移量时，需要在布局期间做额外的工作。最适合用于预期子级数量较少的父级，尤其是那些子级相对于父级会非常高的情况。
 
 ## 实例属性
 
 ### crossAxisFlex
-The [crossAxisFlex] factor to use for this sliver child.
 
-If used outside of a [SliverCrossAxisGroup] widget, this value has no meaning.
+该 sliver 子级所使用的 [crossAxisFlex] 系数。
 
-If null or zero, the child is inflexible and determines its own size in the cross axis. If non-zero, the amount of space the child can occupy in the cross axis is determined by dividing the free space (after placing the inflexible children) according to the flex factors of the flexible children.
+如果在 [SliverCrossAxisGroup] 组件之外使用，此值没有意义。
 
-This value is only used by the [SliverCrossAxisGroup] widget to determine how to allocate its [SliverConstraints.crossAxisExtent] to its children.
+如果为空或为零，则该子级不可伸缩，自行决定其在交叉轴方向上的尺寸。如果非零，该子级在交叉轴方向上可占用的空间量，会在放置完不可伸缩的子级后，根据可伸缩子级的伸缩系数来分配剩余空间。
 
-See also:
+此值仅由 [SliverCrossAxisGroup] 组件使用，用于决定如何将其 [SliverConstraints.crossAxisExtent] 分配给各子级。
 
-- [SliverCrossAxisGroup], which lays out multiple slivers along the cross axis direction.
+另请参阅：
+
+- [SliverCrossAxisGroup]，沿交叉轴方向布局多个 sliver。
 
 ### paintOffset
-The position of the child relative to the parent.
 
-This is the distance from the top left visible corner of the parent to the top left visible corner of the sliver.
+子级相对于父级的位置。
+
+这是从父级左上角可见角点到该 sliver 左上角可见角点的距离。
 
 ## 实例方法
 
@@ -37,7 +39,6 @@ This is the distance from the top left visible corner of the parent to the top l
 void applyPaintTransform(Matrix4 transform)
 ```
 
-Apply the [paintOffset] to the given [transform].
+将 [paintOffset] 应用到给定的 [transform] 上。
 
-Used to implement [RenderObject.applyPaintTransform] by slivers that use [SliverPhysicalParentData].
-
+供使用 [SliverPhysicalParentData] 的 sliver 实现 [RenderObject.applyPaintTransform] 时使用。

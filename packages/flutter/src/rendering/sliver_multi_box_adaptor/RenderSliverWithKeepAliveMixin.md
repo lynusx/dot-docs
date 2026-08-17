@@ -3,9 +3,9 @@ title: RenderSliverWithKeepAliveMixin
 slug: RenderSliverWithKeepAliveMixin-mixin
 ---
 
-This class exists to dissociate [KeepAlive] from [RenderSliverMultiBoxAdaptor].
+此类的存在是为了将 [KeepAlive] 与 [RenderSliverMultiBoxAdaptor] 解耦。
 
-[RenderSliverWithKeepAliveMixin.setupParentData] must be implemented to use a parentData class that uses the right mixin or whatever is appropriate.
+必须实现 [RenderSliverWithKeepAliveMixin.setupParentData]，以使用正确混入了相应 mixin（或其他合适方式）的 parentData 类。
 
 ## 实例方法
 
@@ -15,6 +15,5 @@ This class exists to dissociate [KeepAlive] from [RenderSliverMultiBoxAdaptor].
 void setupParentData(RenderObject child)
 ```
 
-override
-Alerts the developer that the child's parentData needs to be of type [KeepAliveParentDataMixin].
-
+重写
+提醒开发者：该子组件的 parentData 需要是 [KeepAliveParentDataMixin] 类型。

@@ -3,9 +3,9 @@ title: RenderPhysicalModel
 slug: RenderPhysicalModel-class
 ---
 
-Creates a physical model layer that clips its child to a rounded rectangle.
+创建一个物理模型图层，将其子组件裁剪成圆角矩形。
 
-A physical model layer casts a shadow based on its [elevation].
+物理模型图层会根据其 [elevation] 投射阴影。
 
 ## 构造函数
 
@@ -23,27 +23,28 @@ RenderPhysicalModel({
 })
 ```
 
-Creates a rounded-rectangular clip.
+创建一个圆角矩形裁剪。
 
-The [color] is required.
+[color] 是必需的。
 
-The [elevation] parameter must be non-negative.
+[elevation] 参数必须为非负数。
 
 ## 实例属性
 
 ### borderRadius
-no setter
-The border radius of the rounded corners.
 
-Values are clamped so that horizontal and vertical radii sums do not exceed width/height.
+无设置器
+圆角的边框半径。
 
-This property is ignored if the [shape] is not [BoxShape.rectangle].
+该值会被限制，使水平和垂直方向的半径之和不超过宽度/高度。
 
-The value null is treated like [BorderRadius.zero].
+如果 [shape] 不是 [BoxShape.rectangle]，此属性会被忽略。
+
+null 值会被当作 [BorderRadius.zero] 处理。
 
 ### shape
-no setter
-The shape of the layer.
 
-Defaults to [BoxShape.rectangle]. The [borderRadius] affects the corners of the rectangle.
+无设置器
+该图层的形状。
 
+默认值为 [BoxShape.rectangle]。[borderRadius] 会影响该矩形的角。

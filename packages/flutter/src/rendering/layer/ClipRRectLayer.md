@@ -3,9 +3,9 @@ title: ClipRRectLayer
 slug: ClipRRectLayer-class
 ---
 
-A composite layer that clips its children using a rounded rectangle.
+一个组合图层（composite layer），使用圆角矩形裁剪其子节点。
 
-When debugging, setting [debugDisableClipLayers] to true will cause this layer to be skipped (directly replaced by its children). This can be helpful to track down the cause of performance problems.
+调试时，将 [debugDisableClipLayers] 设为 true 会使此图层被跳过（直接替换为其子节点）。这有助于排查性能问题的成因。
 
 ## 构造函数
 
@@ -15,21 +15,22 @@ When debugging, setting [debugDisableClipLayers] to true will cause this layer t
 ClipRRectLayer({RRect? clipRRect, Clip clipBehavior = Clip.antiAlias})
 ```
 
-Creates a layer with a rounded-rectangular clip.
+创建一个基于圆角矩形裁剪的图层。
 
-The [clipRRect] and [clipBehavior] properties must be non-null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[clipRRect] 和 [clipBehavior] 属性必须非空。
 
 ## 实例属性
 
 ### clipBehavior
+
 no setter
 {@macro flutter.rendering.ClipRectLayer.clipBehavior}
 
-Defaults to [Clip.antiAlias].
+默认为 [Clip.antiAlias]。
 
 ### clipRRect
+
 no setter
-The rounded-rect to clip in the parent's coordinate system.
+在父级坐标系中用于裁剪的圆角矩形。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
-
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。

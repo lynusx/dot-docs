@@ -3,12 +3,12 @@ title: FloatingHeaderSnapConfiguration
 slug: FloatingHeaderSnapConfiguration-class
 ---
 
-Specifies how a floating header is to be "snapped" (animated) into or out of view.
+指定浮动页眉如何"吸附"（即以动画方式）进入或离开视图。
 
-See also:
+另请参阅：
 
-- [RenderSliverFloatingPersistentHeader.maybeStartSnapAnimation] and [RenderSliverFloatingPersistentHeader.maybeStopSnapAnimation], which start or stop the floating header's animation.
-- [SliverAppBar], which creates a header that can be pinned, floating, and snapped into view via the corresponding parameters.
+- [RenderSliverFloatingPersistentHeader.maybeStartSnapAnimation] 和 [RenderSliverFloatingPersistentHeader.maybeStopSnapAnimation]，用于开始或停止浮动页眉的动画。
+- [SliverAppBar]，用于创建可通过相应参数实现固定、浮动及吸附进入视图的页眉。
 
 ## 构造函数
 
@@ -21,13 +21,14 @@ FloatingHeaderSnapConfiguration({
 })
 ```
 
-Creates an object that specifies how a floating header is to be "snapped" (animated) into or out of view.
+创建一个对象，用于指定浮动页眉如何"吸附"（即以动画方式）进入或离开视图。
 
 ## 实例属性
 
 ### curve
-The snap animation curve.
+
+吸附动画曲线。
 
 ### duration
-The snap animation's duration.
 
+吸附动画的持续时长。

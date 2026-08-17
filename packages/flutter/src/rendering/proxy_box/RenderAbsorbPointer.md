@@ -3,21 +3,21 @@ title: RenderAbsorbPointer
 slug: RenderAbsorbPointer-class
 ---
 
-A render object that absorbs pointers during hit testing.
+一个在命中测试中吸收指针的渲染对象。
 
-When [absorbing] is true, this render object prevents its subtree from receiving pointer events by terminating hit testing at itself. It still consumes space during layout and paints its child as usual. It just prevents its children from being the target of located events, because its render object returns true from [hitTest].
+当 [absorbing] 为 true 时，此渲染对象会通过在自身处终止命中测试，阻止其子树接收指针事件。它在布局期间仍会占用空间，并像往常一样绘制其子组件，只是会阻止其子组件成为定位事件的目标，因为该渲染对象的 [hitTest] 会返回 true。
 
-## Semantics
+## 语义
 
-Using this class may also affect how the semantics subtree underneath is collected.
+使用此类也可能影响其下方语义子树的收集方式。
 
 {@macro flutter.widgets.AbsorbPointer.semantics}
 
 {@macro flutter.widgets.AbsorbPointer.ignoringSemantics}
 
-See also:
+另请参阅：
 
-- [RenderIgnorePointer], which has the opposite effect: removing the subtree from considering entirely for the purposes of hit testing.
+- [RenderIgnorePointer]，效果与此相反：在命中测试中完全不考虑该子树。
 
 ## 构造函数
 
@@ -35,23 +35,24 @@ RenderAbsorbPointer({
 })
 ```
 
-Creates a render object that absorbs pointers during hit testing.
+创建一个在命中测试中吸收指针的渲染对象。
 
 ## 实例属性
 
 ### absorbing
-no setter
-Whether this render object absorbs pointers during hit testing.
 
-Regardless of whether this render object absorbs pointers during hit testing, it will still consume space during layout and be visible during painting.
+无设置器
+此渲染对象是否在命中测试中吸收指针。
+
+无论此渲染对象是否在命中测试中吸收指针，它在布局期间仍会占用空间，并在绘制时可见。
 
 {@macro flutter.widgets.AbsorbPointer.semantics}
 
 ### ignoringSemantics
-no setter
-Whether the semantics of this render object is ignored when compiling the semantics tree.
+
+无设置器
+在编译语义树时，是否忽略此渲染对象的语义信息。
 
 {@macro flutter.widgets.AbsorbPointer.ignoringSemantics}
 
-See [SemanticsNode] for additional information about the semantics tree.
-
+有关语义树的更多信息，请参阅 [SemanticsNode]。

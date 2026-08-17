@@ -3,13 +3,13 @@ title: RenderPhysicalShape
 slug: RenderPhysicalShape-class
 ---
 
-Creates a physical shape layer that clips its child to a [Path].
+创建一个物理形状图层，将其子组件裁剪成指定的 [Path]。
 
-A physical shape layer casts a shadow based on its [elevation].
+物理形状图层会根据其 [elevation] 投射阴影。
 
-See also:
+另请参阅：
 
-- [RenderPhysicalModel], which is optimized for rounded rectangles and circles.
+- [RenderPhysicalModel]，针对圆角矩形和圆形做了优化。
 
 ## 构造函数
 
@@ -26,9 +26,8 @@ RenderPhysicalShape({
 })
 ```
 
-Creates an arbitrary shape clip.
+创建一个任意形状的裁剪。
 
-The [color] and [clipper] parameters are required.
+[color] 和 [clipper] 参数是必需的。
 
-The [elevation] parameter must be non-negative.
-
+[elevation] 参数必须为非负数。

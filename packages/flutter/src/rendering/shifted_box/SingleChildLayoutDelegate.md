@@ -3,20 +3,20 @@ title: SingleChildLayoutDelegate
 slug: SingleChildLayoutDelegate-class
 ---
 
-A delegate for computing the layout of a render object with a single child.
+用于计算具有单个子组件的渲染对象的布局的委托对象（delegate）。
 
-Used by [CustomSingleChildLayout] (in the widgets library) and [RenderCustomSingleChildLayoutBox] (in the rendering library).
+由 [CustomSingleChildLayout]（widgets 库中）和 [RenderCustomSingleChildLayoutBox]（rendering 库中）使用。
 
-When asked to layout, [CustomSingleChildLayout] first calls [getSize] with its incoming constraints to determine its size. It then calls [getConstraintsForChild] to determine the constraints to apply to the child. After the child completes its layout, [RenderCustomSingleChildLayoutBox] calls [getPositionForChild] to determine the child's position.
+在被要求进行布局时，[CustomSingleChildLayout] 首先会使用传入的约束调用 [getSize] 来确定自身尺寸，然后调用 [getConstraintsForChild] 来确定要施加给子组件的约束。子组件完成布局后，[RenderCustomSingleChildLayoutBox] 会调用 [getPositionForChild] 来确定子组件的位置。
 
-The [shouldRelayout] method is called when a new instance of the class is provided, to check if the new instance actually represents different information.
+当提供了该类的新实例时，会调用 [shouldRelayout] 方法，以检查新实例所表示的信息是否确实发生了变化。
 
-The most efficient way to trigger a relayout is to supply a `relayout` argument to the constructor of the [SingleChildLayoutDelegate]. The custom layout will listen to this value and relayout whenever the Listenable notifies its listeners, such as when an [Animation] ticks. This allows the custom layout to avoid the build phase of the pipeline.
+触发重新布局最高效的方式是在 [SingleChildLayoutDelegate] 的构造函数中提供一个 `relayout` 参数。自定义布局会监听此值，并在该 Listenable 通知其监听器时（例如 [Animation] 每次触发时）重新布局。这样自定义布局就可以避开管线中的构建阶段。
 
-See also:
+另请参阅：
 
-- [CustomSingleChildLayout], the widget that uses this delegate.
-- [RenderCustomSingleChildLayoutBox], render object that uses this delegate.
+- [CustomSingleChildLayout]，使用此委托对象的组件。
+- [RenderCustomSingleChildLayoutBox]，使用此委托对象的渲染对象。
 
 ## 构造函数
 
@@ -26,9 +26,9 @@ See also:
 const SingleChildLayoutDelegate({Listenable? relayout})
 ```
 
-Creates a layout delegate.
+创建一个布局委托对象。
 
-The layout will update whenever [relayout] notifies its listeners.
+每当 [relayout] 通知其监听器时，布局都会更新。
 
 ## 实例方法
 
@@ -38,11 +38,11 @@ The layout will update whenever [relayout] notifies its listeners.
 BoxConstraints getConstraintsForChild(BoxConstraints constraints)
 ```
 
-The constraints for the child given the incoming constraints.
+给定传入约束后，子组件应使用的约束。
 
-During layout, the child is given the layout constraints returned by this function. The child is required to pick a size for itself that satisfies these constraints.
+在布局期间，子组件会获得此函数返回的布局约束。子组件必须为自身选择一个满足这些约束的尺寸。
 
-Defaults to the given constraints.
+默认值为给定的约束。
 
 ### getPositionForChild
 
@@ -50,11 +50,11 @@ Defaults to the given constraints.
 Offset getPositionForChild(Size size, Size childSize)
 ```
 
-The position where the child should be placed.
+子组件应放置的位置。
 
-The `size` argument is the size of the parent, which might be different from the value returned by [getSize] if that size doesn't satisfy the constraints passed to [getSize]. The `childSize` argument is the size of the child, which will satisfy the constraints returned by [getConstraintsForChild].
+`size` 参数是父级的尺寸，如果该尺寸不满足传给 [getSize] 的约束，那么它可能与 [getSize] 返回的值不同。`childSize` 参数是子组件的尺寸，该尺寸将满足 [getConstraintsForChild] 返回的约束。
 
-Defaults to positioning the child in the upper left corner of the parent.
+默认值是将子组件定位在父级的左上角。
 
 ### getSize
 
@@ -62,9 +62,9 @@ Defaults to positioning the child in the upper left corner of the parent.
 Size getSize(BoxConstraints constraints)
 ```
 
-The size of this object given the incoming constraints.
+给定传入约束后，此对象的尺寸。
 
-Defaults to the biggest size that satisfies the given constraints.
+默认值为满足给定约束的最大尺寸。
 
 ### shouldRelayout
 
@@ -72,11 +72,10 @@ Defaults to the biggest size that satisfies the given constraints.
 bool shouldRelayout(covariant SingleChildLayoutDelegate oldDelegate)
 ```
 
-Called whenever a new instance of the custom layout delegate class is provided to the [RenderCustomSingleChildLayoutBox] object, or any time that a new [CustomSingleChildLayout] object is created with a new instance of the custom layout delegate class (which amounts to the same thing, because the latter is implemented in terms of the former).
+每当向 [RenderCustomSingleChildLayoutBox] 对象提供自定义布局委托类的新实例时，或者每当使用自定义布局委托类的新实例创建新的 [CustomSingleChildLayout] 对象时（这两者其实是同一件事，因为后者是基于前者实现的），都会调用此方法。
 
-If the new instance represents different information than the old instance, then the method should return true, otherwise it should return false.
+如果新实例所表示的信息与旧实例不同，则此方法应返回 true，否则应返回 false。
 
-If the method returns false, then the [getSize], [getConstraintsForChild], and [getPositionForChild] calls might be optimized away.
+如果此方法返回 false，那么对 [getSize]、[getConstraintsForChild] 和 [getPositionForChild] 的调用可能会被优化掉。
 
-It's possible that the layout methods will get called even if [shouldRelayout] returns false (e.g. if an ancestor changed its layout). It's also possible that the layout method will get called without [shouldRelayout] being called at all (e.g. if the parent changes size).
-
+即使 [shouldRelayout] 返回 false，布局方法仍有可能被调用（例如，如果祖先节点改变了其布局）。布局方法也有可能在完全不调用 [shouldRelayout] 的情况下被调用（例如，如果父级改变了尺寸）。

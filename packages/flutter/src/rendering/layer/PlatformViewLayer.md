@@ -3,7 +3,7 @@ title: PlatformViewLayer
 slug: PlatformViewLayer-class
 ---
 
-A layer that shows an embedded [UIView](https://developer.apple.com/documentation/uikit/uiview) on iOS.
+一个在 iOS 上显示嵌入式 [UIView](https://developer.apple.com/documentation/uikit/uiview) 的图层。
 
 ## 构造函数
 
@@ -13,15 +13,16 @@ A layer that shows an embedded [UIView](https://developer.apple.com/documentatio
 PlatformViewLayer({required Rect rect, required int viewId})
 ```
 
-Creates a platform view layer.
+创建一个平台视图图层。
 
 ## 实例属性
 
 ### rect
-Bounding rectangle of this layer in the global coordinate space.
+
+此图层在全局坐标空间中的边界矩形。
 
 ### viewId
-The unique identifier of the UIView displayed on this layer.
 
-A UIView with this identifier must have been created by [PlatformViewsService.initUiKitView].
+在此图层上显示的 UIView 的唯一标识符。
 
+具有此标识符的 UIView 必须是由 [PlatformViewsService.initUiKitView] 创建的。

@@ -3,7 +3,7 @@ title: ColorFilterLayer
 slug: ColorFilterLayer-class
 ---
 
-A composite layer that applies a [ColorFilter] to its children.
+一个组合图层（composite layer），为其子节点应用 [ColorFilter]。
 
 ## 构造函数
 
@@ -13,15 +13,15 @@ A composite layer that applies a [ColorFilter] to its children.
 ColorFilterLayer({ColorFilter? colorFilter})
 ```
 
-Creates a layer that applies a [ColorFilter] to its children.
+创建一个为其子节点应用 [ColorFilter] 的图层。
 
-The [colorFilter] property must be non-null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[colorFilter] 属性必须非空。
 
 ## 实例属性
 
 ### colorFilter
+
 no setter
-The color filter to apply to children.
+应用于子节点的颜色滤镜。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
-
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。

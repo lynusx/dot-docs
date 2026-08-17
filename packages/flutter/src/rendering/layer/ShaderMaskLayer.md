@@ -3,11 +3,11 @@ title: ShaderMaskLayer
 slug: ShaderMaskLayer-class
 ---
 
-A composited layer that applies a shader to its children.
+一个将着色器应用于其子级的组合图层。
 
-The shader is only applied inside the given [maskRect]. The shader itself uses the top left of the [maskRect] as its origin.
+该着色器仅在给定的 [maskRect] 内应用。着色器本身以 [maskRect] 的左上角作为原点。
 
-The [maskRect] does not affect the positions of any child layers.
+[maskRect] 不影响任何子图层的位置。
 
 ## 构造函数
 
@@ -17,35 +17,37 @@ The [maskRect] does not affect the positions of any child layers.
 ShaderMaskLayer({Shader? shader, Rect? maskRect, BlendMode? blendMode})
 ```
 
-Creates a shader mask layer.
+创建一个着色器蒙版图层。
 
-The [shader], [maskRect], and [blendMode] properties must be non-null before the compositing phase of the pipeline.
+在流水线的合成阶段之前，[shader]、[maskRect] 和 [blendMode] 属性都不能为 null。
 
 ## 实例属性
 
 ### blendMode
-no setter
-The blend mode to apply when blending the shader with the children.
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
+no setter
+将着色器与子级混合时使用的混合模式。
+
+此属性发生变化后，必须显式地重新合成场景（如 [Layer] 中所述）。
 
 ### maskRect
+
 no setter
-The position and size of the shader.
+着色器的位置和尺寸。
 
-The [shader] is only rendered inside this rectangle, using the top left of the rectangle as its origin.
+[shader] 只会在此矩形内渲染，以该矩形的左上角作为原点。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
+此属性发生变化后，必须显式地重新合成场景（如 [Layer] 中所述）。
 
 ### shader
+
 no setter
-The shader to apply to the children.
+应用于子级的着色器。
 
-The origin of the shader (e.g. of the coordinate system used by the `from` and `to` arguments to [ui.Gradient.linear]) is at the top left of the [maskRect].
+该着色器的原点（例如 [ui.Gradient.linear] 的 `from` 和 `to` 参数所使用坐标系的原点）位于 [maskRect] 的左上角。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
+此属性发生变化后，必须显式地重新合成场景（如 [Layer] 中所述）。
 
-See also:
+另请参阅：
 
-- [ui.Gradient] and [ui.ImageShader], two shader types that can be used.
-
+- [ui.Gradient] 和 [ui.ImageShader]，两种可用的着色器类型。

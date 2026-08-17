@@ -3,41 +3,49 @@ title: StackParentData
 slug: StackParentData-class
 ---
 
-Parent data for use with [RenderStack].
+与 [RenderStack] 配合使用的父数据。
 
 ## 实例属性
 
 ### bottom
-The distance by which the child's bottom edge is inset from the bottom of the stack.
+
+该子组件底边相对于层叠布局底部的内缩距离。
 
 ### height
-The child's height.
 
-Ignored if both top and bottom are non-null.
+该子组件的高度。
+
+如果 top 和 bottom 均非 null，则忽略此属性。
 
 ### isPositioned
-no setter
-Whether this child is considered positioned.
 
-A child is positioned if any of the top, right, bottom, or left properties are non-null. Positioned children do not factor into determining the size of the stack but are instead placed relative to the non-positioned children in the stack.
+无 setter
+此子组件是否被视为定位子组件。
+
+如果 top、right、bottom 或 left 属性中任意一个非 null，该子组件即为定位子组件。定位子组件不参与决定层叠布局的尺寸，而是相对于层叠布局中的非定位子组件放置。
 
 ### left
-The distance by which the child's left edge is inset from the left of the stack.
+
+该子组件左边相对于层叠布局左侧的内缩距离。
 
 ### rect
-no setter
-Get or set the current values in terms of a RelativeRect object.
+
+无 setter
+以 RelativeRect 对象的形式获取或设置当前的值。
 
 ### right
-The distance by which the child's right edge is inset from the right of the stack.
+
+该子组件右边相对于层叠布局右侧的内缩距离。
 
 ### top
-The distance by which the child's top edge is inset from the top of the stack.
+
+该子组件顶边相对于层叠布局顶部的内缩距离。
 
 ### width
-The child's width.
 
-Ignored if both left and right are non-null.
+该子组件的宽度。
+
+如果 left 和 right 均非 null，则忽略此属性。
 
 ## 实例方法
 
@@ -47,7 +55,6 @@ Ignored if both left and right are non-null.
 BoxConstraints positionedChildConstraints(Size stackSize)
 ```
 
-Computes the [BoxConstraints] the stack layout algorithm would give to this child, given the [Size] of the stack.
+给定层叠布局的 [Size]，计算层叠布局算法将赋予该子组件的 [BoxConstraints]。
 
-This method should only be called when [isPositioned] is true for the child.
-
+只应在该子组件的 [isPositioned] 为 true 时调用此方法。

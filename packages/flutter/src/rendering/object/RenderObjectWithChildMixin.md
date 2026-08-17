@@ -3,17 +3,18 @@ title: RenderObjectWithChildMixin
 slug: RenderObjectWithChildMixin-mixin
 ---
 
-Generic mixin for render objects with one child.
+用于带有单个子组件的渲染对象的通用 mixin。
 
-Provides a child model for a render object subclass that has a unique child, which is accessible via the [child] getter.
+为具有唯一子组件的渲染对象子类提供子组件模型，该子组件可通过 [child] 获取器访问。
 
-This mixin is typically used to implement render objects created in a [SingleChildRenderObjectWidget].
+此 mixin 通常用于实现在 [SingleChildRenderObjectWidget] 中创建的渲染对象。
 
 ## 实例属性
 
 ### child
+
 no setter
-The render object's unique child.
+该渲染对象的唯一子组件。
 
 ## 实例方法
 
@@ -23,9 +24,8 @@ The render object's unique child.
 bool debugValidateChild(RenderObject child)
 ```
 
-Checks whether the given render object has the correct [runtimeType] to be a child of this render object.
+检查给定的渲染对象是否具有正确的 [runtimeType]，从而可以作为此渲染对象的子组件。
 
-Does nothing if assertions are disabled.
+如果断言被禁用，则不执行任何操作。
 
-Always returns true.
-
+始终返回 true。

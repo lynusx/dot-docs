@@ -3,9 +3,9 @@ title: RenderIndexedStack
 slug: RenderIndexedStack-class
 ---
 
-Implements the same layout algorithm as RenderStack but only paints the child specified by index.
+实现与 RenderStack 相同的布局算法，但只绘制由索引指定的子组件。
 
-Although only one child is displayed, the cost of the layout algorithm is still O(N), like an ordinary stack.
+尽管只显示一个子组件，此布局算法的开销仍与普通的层叠布局一样为 O(N)。
 
 ## 构造函数
 
@@ -22,13 +22,13 @@ RenderIndexedStack({
 })
 ```
 
-Creates a stack render object that paints a single child.
+创建一个只绘制单个子组件的层叠布局渲染对象。
 
-If the [index] parameter is null, nothing is displayed.
+如果 [index] 参数为 null，则不显示任何内容。
 
 ## 实例属性
 
 ### index
-no setter
-The index of the child to show, null if nothing is to be displayed.
 
+无 setter
+要显示的子组件的索引；如果不显示任何内容，则为 null。

@@ -3,13 +3,13 @@ title: RenderRepaintBoundary
 slug: RenderRepaintBoundary-class
 ---
 
-Creates a separate display list for its child.
+为其子级创建一个独立的显示列表（display list）。
 
-This render object creates a separate display list for its child, which can improve performance if the subtree repaints at different times than the surrounding parts of the tree. Specifically, when the child does not repaint but its parent does, we can re-use the display list we recorded previously. Similarly, when the child repaints but the surround tree does not, we can re-record its display list without re-recording the display list for the surround tree.
+此渲染对象为其子级创建一个独立的显示列表，如果该子树的重绘时机与树中周围部分不同，这样做可以提升性能。具体来说，当子级不重绘而父级重绘时，我们可以复用之前记录的显示列表。同样，当子级重绘而周围树不重绘时，我们可以只重新记录子级的显示列表，而不必重新记录周围树的显示列表。
 
-In some cases, it is necessary to place _two_ (or more) repaint boundaries to get a useful effect. Consider, for example, an e-mail application that shows an unread count and a list of e-mails. Whenever a new e-mail comes in, the list would update, but so would the unread count. If only one of these two parts of the application was behind a repaint boundary, the entire application would repaint each time. On the other hand, if both were behind a repaint boundary, a new e-mail would only change those two parts of the application and the rest of the application would not repaint.
+在某些情况下，需要放置_两个_（或更多）重绘边界才能获得实际效果。例如，考虑一个显示未读数量和邮件列表的邮件应用。每当有新邮件到达时，列表会更新，未读数量也会更新。如果这两部分中只有一个位于重绘边界之内，那么每次都会导致整个应用重绘。反之，如果两者都位于重绘边界之内，那么一封新邮件只会改变应用的这两部分，应用的其余部分不会重绘。
 
-To tell if a particular RenderRepaintBoundary is useful, run your application in debug mode, interacting with it in typical ways, and then call [debugDumpRenderTree]. Each RenderRepaintBoundary will include the ratio of cases where the repaint boundary was useful vs the cases where it was not. These counts can also be inspected programmatically using [debugAsymmetricPaintCount] and [debugSymmetricPaintCount] respectively.
+要判断某个特定的 RenderRepaintBoundary 是否有用，可以在调试模式下运行你的应用，按典型方式与其交互，然后调用 [debugDumpRenderTree]。每个 RenderRepaintBoundary 都会给出重绘边界发挥作用与未发挥作用的比例。也可以分别使用 [debugAsymmetricPaintCount] 和 [debugSymmetricPaintCount] 以编程方式查看这些计数。
 
 ## 构造函数
 
@@ -19,25 +19,27 @@ To tell if a particular RenderRepaintBoundary is useful, run your application in
 RenderRepaintBoundary({RenderBox? child})
 ```
 
-Creates a repaint boundary around [child].
+在 [child] 周围创建一个重绘边界。
 
 ## 实例属性
 
 ### debugAsymmetricPaintCount
+
 no setter
-The number of times that either this render object repainted without the parent being painted, or the parent repainted without this object being painted. When a repaint boundary is used at a seam in the render tree where the parent tends to repaint at entirely different times than the child, it can improve performance by reducing the number of paint operations that have to be recorded each frame.
+此渲染对象在父级未绘制的情况下重绘、或父级重绘而此对象未重绘的次数。当在渲染树的某个接缝处使用重绘边界，且该处父级与子级往往在完全不同的时机重绘时，这可以通过减少每帧需要记录的绘制操作数量来提升性能。
 
-Only valid when asserts are enabled. In release builds, always returns zero.
+仅在启用断言时有效。在发布版构建中始终返回零。
 
-Can be reset using [debugResetMetrics]. See [debugSymmetricPaintCount] for the corresponding count of times where both the parent and the child painted together.
+可使用 [debugResetMetrics] 重置。关于父级与子级同时重绘次数的对应计数，参见 [debugSymmetricPaintCount]。
 
 ### debugSymmetricPaintCount
+
 no setter
-The number of times that this render object repainted at the same time as its parent. Repaint boundaries are only useful when the parent and child paint at different times. When both paint at the same time, the repaint boundary is redundant, and may be actually making performance worse.
+此渲染对象与其父级同时重绘的次数。重绘边界只有在父级和子级于不同时机绘制时才有用。当两者同时绘制时，该重绘边界就是多余的，甚至可能让性能变得更差。
 
-Only valid when asserts are enabled. In release builds, always returns zero.
+仅在启用断言时有效。在发布版构建中始终返回零。
 
-Can be reset using [debugResetMetrics]. See [debugAsymmetricPaintCount] for the corresponding count of times where only the parent or only the child painted.
+可使用 [debugResetMetrics] 重置。关于仅父级或仅子级绘制次数的对应计数，参见 [debugAsymmetricPaintCount]。
 
 ## 实例方法
 
@@ -47,9 +49,9 @@ Can be reset using [debugResetMetrics]. See [debugAsymmetricPaintCount] for the 
 void debugResetMetrics()
 ```
 
-Resets the [debugSymmetricPaintCount] and [debugAsymmetricPaintCount] counts to zero.
+将 [debugSymmetricPaintCount] 和 [debugAsymmetricPaintCount] 的计数重置为零。
 
-Only valid when asserts are enabled. Does nothing in release builds.
+仅在启用断言时有效。在发布版构建中不执行任何操作。
 
 ### toImage
 
@@ -57,17 +59,17 @@ Only valid when asserts are enabled. Does nothing in release builds.
 Future<ui.Image> toImage({double pixelRatio = 1.0})
 ```
 
-Capture an image of the current state of this render object and its children.
+捕获此渲染对象及其子级当前状态的图像。
 
-The returned [ui.Image] has uncompressed raw RGBA bytes in the dimensions of the render object, multiplied by the [pixelRatio].
+返回的 [ui.Image] 包含未压缩的原始 RGBA 字节，尺寸为该渲染对象的尺寸乘以 [pixelRatio]。
 
-To use [toImage], the render object must have gone through the paint phase (i.e. [debugNeedsPaint] must be false).
+要使用 [toImage]，该渲染对象必须已经历过绘制阶段（即 [debugNeedsPaint] 必须为 false）。
 
-The [pixelRatio] describes the scale between the logical pixels and the size of the output image. It is independent of the [dart:ui.FlutterView.devicePixelRatio] for the device, so specifying 1.0 (the default) will give you a 1:1 mapping between logical pixels and the output pixels in the image.
+[pixelRatio] 描述了逻辑像素与输出图像尺寸之间的缩放比例。它与设备的 [dart:ui.FlutterView.devicePixelRatio] 无关，因此指定 1.0（默认值）会让逻辑像素与输出图像中的像素之间形成 1:1 的映射。
 
 {@tool snippet}
 
-The following is an example of how to go from a `GlobalKey` on a `RepaintBoundary` to a PNG:
+以下示例展示了如何从 `RepaintBoundary` 上的 `GlobalKey` 生成一张 PNG 图片：
 
 ```dart
 class PngHome extends StatefulWidget {
@@ -102,12 +104,13 @@ class _PngHomeState extends State<PngHome> {
   }
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [OffsetLayer.toImage] for a similar API at the layer level.
-- [dart:ui.Scene.toImage] for more information about the image returned.
+- [OffsetLayer.toImage]，图层层面的类似 API。
+- [dart:ui.Scene.toImage]，了解关于返回图像的更多信息。
 
 ### toImageSync
 
@@ -115,19 +118,19 @@ See also:
 ui.Image toImageSync({double pixelRatio = 1.0})
 ```
 
-Capture an image of the current state of this render object and its children synchronously.
+同步捕获此渲染对象及其子级当前状态的图像。
 
-The returned [ui.Image] has uncompressed raw RGBA bytes in the dimensions of the render object, multiplied by the [pixelRatio].
+返回的 [ui.Image] 包含未压缩的原始 RGBA 字节，尺寸为该渲染对象的尺寸乘以 [pixelRatio]。
 
-To use [toImageSync], the render object must have gone through the paint phase (i.e. [debugNeedsPaint] must be false).
+要使用 [toImageSync]，该渲染对象必须已经历过绘制阶段（即 [debugNeedsPaint] 必须为 false）。
 
-The [pixelRatio] describes the scale between the logical pixels and the size of the output image. It is independent of the [dart:ui.FlutterView.devicePixelRatio] for the device, so specifying 1.0 (the default) will give you a 1:1 mapping between logical pixels and the output pixels in the image.
+[pixelRatio] 描述了逻辑像素与输出图像尺寸之间的缩放比例。它与设备的 [dart:ui.FlutterView.devicePixelRatio] 无关，因此指定 1.0（默认值）会让逻辑像素与输出图像中的像素之间形成 1:1 的映射。
 
-This API functions like [toImage], except that rasterization begins eagerly on the raster thread and the image is returned before this is completed.
+此 API 的功能与 [toImage] 类似，区别在于栅格化会在光栅线程上立即开始，图像会在栅格化完成之前就被返回。
 
 {@tool snippet}
 
-The following is an example of how to go from a `GlobalKey` on a `RepaintBoundary` to an image handle:
+以下示例展示了如何从 `RepaintBoundary` 上的 `GlobalKey` 生成一个图像句柄：
 
 ```dart
 class ImageCaptureHome extends StatefulWidget {
@@ -160,10 +163,10 @@ class _ImageCaptureHomeState extends State<ImageCaptureHome> {
   }
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [OffsetLayer.toImageSync] for a similar API at the layer level.
-- [dart:ui.Scene.toImageSync] for more information about the image returned.
-
+- [OffsetLayer.toImageSync]，图层层面的类似 API。
+- [dart:ui.Scene.toImageSync]，了解关于返回图像的更多信息。

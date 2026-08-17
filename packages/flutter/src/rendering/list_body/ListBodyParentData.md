@@ -3,5 +3,4 @@ title: ListBodyParentData
 slug: ListBodyParentData-class
 ---
 
-Parent data for use with [RenderListBody].
-
+配合 [RenderListBody] 使用的父数据。

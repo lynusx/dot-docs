@@ -3,25 +3,26 @@ title: PipelineManifold
 slug: PipelineManifold-class
 ---
 
-Manages a tree of [PipelineOwner]s.
+管理 [PipelineOwner] 树。
 
-All [PipelineOwner]s within a tree are attached to the same [PipelineManifold], which gives them access to shared functionality such as requesting a visual update (by calling [requestVisualUpdate]). As such, the [PipelineManifold] gives the [PipelineOwner]s access to functionality usually provided by the bindings without tying the [PipelineOwner]s to a particular binding implementation.
+同一棵树内的所有 [PipelineOwner] 都附加到同一个 [PipelineManifold] 上，这使它们能够访问共享功能，例如请求视觉更新（通过调用 [requestVisualUpdate]）。这样一来，[PipelineManifold] 让 [PipelineOwner] 能够访问通常由绑定提供的功能，而无需将 [PipelineOwner] 与特定的绑定实现绑定在一起。
 
-The root of the [PipelineOwner] tree is attached to a [PipelineManifold] by passing the manifold to [PipelineOwner.attach]. Children are attached to the same [PipelineManifold] as their parent when they are adopted via [PipelineOwner.adoptChild].
+[PipelineOwner] 树的根节点通过将 manifold 传递给 [PipelineOwner.attach] 来附加到 [PipelineManifold] 上。子节点通过 [PipelineOwner.adoptChild] 被接纳时，会附加到与其父节点相同的 [PipelineManifold] 上。
 
-[PipelineOwner]s can register listeners with the [PipelineManifold] to be informed when certain values provided by the [PipelineManifold] change.
+[PipelineOwner] 可以向 [PipelineManifold] 注册监听器，以便在 [PipelineManifold] 提供的某些值发生变化时收到通知。
 
 ## 实例属性
 
 ### semanticsEnabled
+
 no setter
-Whether [PipelineOwner]s connected to this [PipelineManifold] should collect semantics information and produce a semantics tree.
+连接到此 [PipelineManifold] 的 [PipelineOwner] 是否应收集语义信息并生成语义树。
 
-The [PipelineManifold] notifies its listeners (managed with [addListener] and [removeListener]) when this property changes its value.
+当此属性值发生变化时，[PipelineManifold] 会通知其监听器（通过 [addListener] 和 [removeListener] 管理）。
 
-See also:
+另请参阅：
 
-- [SemanticsBinding.semanticsEnabled], which [PipelineManifold] implementations typically use to back this property.
+- [SemanticsBinding.semanticsEnabled]，[PipelineManifold] 的实现通常用它来支撑此属性。
 
 ## 实例方法
 
@@ -31,13 +32,12 @@ See also:
 void requestVisualUpdate()
 ```
 
-Called by a [PipelineOwner] connected to this [PipelineManifold] when a [RenderObject] associated with that pipeline owner wishes to update its visual appearance.
+当与此 [PipelineManifold] 相连的某个 [PipelineOwner] 所关联的 [RenderObject] 希望更新其视觉外观时，由该 [PipelineOwner] 调用此方法。
 
-Typical implementations of this function will schedule a task to flush the various stages of the pipeline. This function might be called multiple times in quick succession. Implementations should take care to discard duplicate calls quickly.
+此函数的典型实现会调度一个任务，用于刷新流水线的各个阶段。此函数可能会在短时间内被多次调用，实现时应注意快速丢弃重复调用。
 
-A [PipelineOwner] connected to this [PipelineManifold] will call [PipelineOwner.onNeedVisualUpdate] instead of this method if it has been configured with a non-null [PipelineOwner.onNeedVisualUpdate] callback.
+如果与此 [PipelineManifold] 相连的某个 [PipelineOwner] 配置了非空的 [PipelineOwner.onNeedVisualUpdate] 回调，则该 [PipelineOwner] 会调用该回调，而不是调用此方法。
 
-See also:
+另请参阅：
 
-- [SchedulerBinding.ensureVisualUpdate], which [PipelineManifold] implementations typically call to implement this method.
-
+- [SchedulerBinding.ensureVisualUpdate]，[PipelineManifold] 的实现通常调用它来实现此方法。

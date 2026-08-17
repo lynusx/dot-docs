@@ -7,7 +7,6 @@ slug: LayoutCallback-typedef
 typedef LayoutCallback<T extends Constraints> = void Function(T constraints)
 ```
 
-Signature for a function that is called during layout.
+在布局期间被调用的函数签名。
 
-Used by [RenderObject.invokeLayoutCallback].
-
+由 [RenderObject.invokeLayoutCallback] 使用。

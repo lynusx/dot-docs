@@ -3,9 +3,9 @@ title: RenderDarwinPlatformView
 slug: RenderDarwinPlatformView-class
 ---
 
-Common render-layer functionality for iOS and macOS platform views.
+iOS 和 macOS 平台视图的通用渲染层功能。
 
-Provides the basic rendering logic for iOS and macOS platformviews. Subclasses shall override handleEvent in order to execute custom event logic. T represents the class of the view controller for the corresponding widget.
+为 iOS 和 macOS 平台视图提供基本的渲染逻辑。子类应重写 handleEvent 以执行自定义事件逻辑。T 表示对应组件的视图控制器的类。
 
 ## 构造函数
 
@@ -19,16 +19,18 @@ RenderDarwinPlatformView({
 })
 ```
 
-Creates a render object for a platform view.
+为平台视图创建一个渲染对象。
 
 ## 实例属性
 
 ### hitTestBehavior
-How to behave during hit testing.
+
+在命中测试（hit test）期间的行为方式。
 
 ### viewController
-no setter
-The unique identifier of the platform view controlled by this controller.
+
+无设置器（setter）
+由此控制器控制的平台视图的唯一标识符。
 
 ## 实例方法
 
@@ -41,4 +43,3 @@ void updateGestureRecognizers(
 ```
 
 {@macro flutter.rendering.PlatformViewRenderBox.updateGestureRecognizers}
-

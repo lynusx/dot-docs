@@ -3,11 +3,11 @@ title: IntrinsicColumnWidth
 slug: IntrinsicColumnWidth-class
 ---
 
-Sizes the column according to the intrinsic dimensions of all the cells in that column.
+根据该列中所有单元格的固有尺寸来确定列的尺寸。
 
-This is a very expensive way to size a column.
+这是为列设置尺寸开销非常大的一种方式。
 
-A flex value can be provided. If specified (and non-null), the column will participate in the distribution of remaining space once all the non-flexible columns have been sized.
+可以提供一个 flex 值。如果指定了该值（且非 null），该列将参与在所有非弹性列完成尺寸设置后剩余空间的分配。
 
 ## 构造函数
 
@@ -17,9 +17,8 @@ A flex value can be provided. If specified (and non-null), the column will parti
 const IntrinsicColumnWidth({double? flex})
 ```
 
-Creates a column width based on intrinsic sizing.
+基于固有尺寸创建一个列宽。
 
-This sizing algorithm is very expensive.
+此尺寸计算算法开销非常大。
 
-The `flex` argument specifies the flex factor to apply to the column if there is any room left over when laying out the table. If `flex` is null (the default), the table will not distribute any extra space to the column.
-
+`flex` 参数指定了在布局表格时如果有剩余空间，应用于该列的弹性系数。如果 `flex` 为 null（默认值），表格不会为该列分配任何额外空间。

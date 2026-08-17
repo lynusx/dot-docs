@@ -7,7 +7,6 @@ slug: MouseTrackerHitTest-typedef
 typedef MouseTrackerHitTest = HitTestResult Function(Offset offset, int viewId)
 ```
 
-Signature for hit testing at the given offset for the specified view.
+在指定视图中，针对给定偏移量进行命中测试的签名。
 
-It is used by the [MouseTracker] to fetch annotations for the mouse position.
-
+[MouseTracker] 使用它来获取鼠标位置处的标注（annotation）。

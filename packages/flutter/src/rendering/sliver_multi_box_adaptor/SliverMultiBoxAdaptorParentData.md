@@ -3,10 +3,10 @@ title: SliverMultiBoxAdaptorParentData
 slug: SliverMultiBoxAdaptorParentData-class
 ---
 
-Parent data structure used by [RenderSliverMultiBoxAdaptor].
+[RenderSliverMultiBoxAdaptor] 使用的父数据结构。
 
 ## 实例属性
 
 ### index
-The index of this child according to the [RenderSliverBoxChildManager].
 
+根据 [RenderSliverBoxChildManager] 得出的该子组件的索引。

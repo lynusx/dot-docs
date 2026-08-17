@@ -3,7 +3,7 @@ title: RenderShiftedBox
 slug: RenderShiftedBox-class
 ---
 
-Abstract class for one-child-layout render boxes that provide control over the child's position.
+抽象类，用于可以控制子组件位置的单子布局渲染盒（render box）。
 
 ## 构造函数
 
@@ -13,5 +13,4 @@ Abstract class for one-child-layout render boxes that provide control over the c
 RenderShiftedBox(RenderBox? child)
 ```
 
-Initializes the [child] property for subclasses.
-
+为子类初始化 [child] 属性。

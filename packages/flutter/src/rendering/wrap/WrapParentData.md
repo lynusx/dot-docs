@@ -3,5 +3,4 @@ title: WrapParentData
 slug: WrapParentData-class
 ---
 
-Parent data for use with [RenderWrap].
-
+配合 [RenderWrap] 使用的父数据。

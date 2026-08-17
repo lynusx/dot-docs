@@ -3,9 +3,9 @@ title: PerformanceOverlayLayer
 slug: PerformanceOverlayLayer-class
 ---
 
-A layer that indicates to the compositor that it should display certain performance statistics within it.
+一个向合成器指示应在其中显示某些性能统计信息的图层。
 
-Performance overlay layers are always leaves in the layer tree.
+性能叠加层始终是图层树中的叶子节点。
 
 ## 构造函数
 
@@ -18,16 +18,17 @@ PerformanceOverlayLayer({
 })
 ```
 
-Creates a layer that displays a performance overlay.
+创建一个显示性能叠加层的图层。
 
 ## 实例属性
 
 ### optionsMask
-The mask is created by shifting 1 by the index of the specific [PerformanceOverlayOption] to enable.
+
+该掩码是通过将 1 左移指定 [PerformanceOverlayOption] 的索引位数来创建的，以启用对应选项。
 
 ### overlayRect
+
 no setter
-The rectangle in this layer's coordinate system that the overlay should occupy.
+该叠加层在此图层坐标系中应占据的矩形。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
-
+此属性发生变化后，必须显式地重新合成场景（如 [Layer] 中所述）。

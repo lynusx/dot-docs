@@ -3,39 +3,39 @@ title: RenderListWheelViewport
 slug: RenderListWheelViewport-class
 ---
 
-Render, onto a wheel, a bigger sequential set of objects inside this viewport.
+在此视口内，将一个更大的连续对象集合渲染到一个轮子（wheel）上。
 
-Takes a scrollable set of fixed sized [RenderBox]es and renders them sequentially from top down on a vertical scrolling axis.
+接收一组尺寸固定、可滚动的 [RenderBox]，并沿垂直滚动轴从上到下依次渲染它们。
 
-It starts with the first scrollable item in the center of the main axis and ends with the last scrollable item in the center of the main axis. This is in contrast to typical lists that start with the first scrollable item at the start of the main axis and ends with the last scrollable item at the end of the main axis.
+它从主轴中心的第一个可滚动条目开始，到主轴中心的最后一个可滚动条目结束。这与典型列表不同：典型列表以主轴起始位置的第一个可滚动条目开始，以主轴末端的最后一个可滚动条目结束。
 
-Instead of rendering its children on a flat plane, it renders them as if each child is broken into its own plane and that plane is perpendicularly fixed onto a cylinder which rotates along the scrolling axis.
+它不是在一个平面上渲染其子组件，而是将每个子组件视为拆分到各自的独立平面上，且该平面垂直固定在一个沿滚动轴旋转的圆柱体上。
 
-This class works in 3 coordinate systems:
+此类工作于 3 个坐标系中：
 
-1. The **scrollable layout coordinates**. This coordinate system is used to communicate with [ViewportOffset] and describes its children's abstract offset from the beginning of the scrollable list at (0.0, 0.0).
+1. **可滚动布局坐标系**。此坐标系用于与 [ViewportOffset] 通信，描述子组件相对于可滚动列表起点 (0.0, 0.0) 的抽象偏移量。
 
-The list is scrollable from the start of the first child item to the start of the last child item.
+该列表可从第一个子条目的起始位置滚动到最后一个子条目的起始位置。
 
-Children's layout coordinates don't change as the viewport scrolls.
+子组件的布局坐标不会随视口滚动而改变。
 
-2. The **untransformed plane's viewport painting coordinates**. Children are not painted in this coordinate system. It's an abstract intermediary used before transforming into the next cylindrical coordinate system.
+2. **未变换平面的视口绘制坐标系**。子组件不会在此坐标系中绘制。它是转换到下一个圆柱坐标系之前使用的一个抽象中间坐标系。
 
-This system is the **scrollable layout coordinates** translated by the scroll offset such that (0.0, 0.0) is the top left corner of the viewport.
+此坐标系是 **可滚动布局坐标系** 按滚动偏移量平移后的结果，使得 (0.0, 0.0) 位于视口的左上角。
 
-Because the viewport is centered at the scrollable list's scroll offset instead of starting at the scroll offset, there are paintable children ~1/2 viewport length before and after the scroll offset instead of ~1 viewport length after the scroll offset.
+由于视口是以可滚动列表的滚动偏移量为中心，而不是从滚动偏移量处开始，因此可绘制的子组件会分布在滚动偏移量前后各约 1/2 个视口长度的范围内，而不是滚动偏移量之后约 1 个视口长度的范围内。
 
-Children's visibility inclusion in the viewport is determined in this system regardless of the cylinder's properties such as [diameterRatio] or [perspective]. In other words, a 100px long viewport will always paint 10-11 visible 10px children if there are enough children in the viewport.
+子组件在视口中的可见性判定是在此坐标系中进行的，与圆柱体的属性（如 [diameterRatio] 或 [perspective]）无关。换句话说，如果视口中有足够多的子组件，一个 100px 长的视口将始终绘制 10 到 11 个可见的 10px 子组件。
 
-3. The **transformed cylindrical space viewport painting coordinates**. Children from system 2 get their positions transformed into a cylindrical projection matrix instead of its Cartesian offset with respect to the scroll offset.
+3. **变换后的圆柱空间视口绘制坐标系**。坐标系 2 中子组件的位置会被转换为圆柱投影矩阵，而不再是相对于滚动偏移量的笛卡尔偏移。
 
-Children in this coordinate system are painted.
+子组件正是在此坐标系中被绘制的。
 
-The wheel's size and the maximum and minimum visible angles are both controlled by [diameterRatio]. Children visible in the **untransformed plane's viewport painting coordinates**'s viewport will be radially evenly laid out between the maximum and minimum angles determined by intersecting the viewport's main axis length with a cylinder whose diameter is [diameterRatio] times longer, as long as those angles are between -pi/2 and pi/2.
+轮子的尺寸以及最大和最小可见角度均由 [diameterRatio] 控制。在 **未变换平面的视口绘制坐标系** 的视口中可见的子组件，只要其角度介于 -pi/2 和 pi/2 之间，就会在通过视口主轴长度与直径为 [diameterRatio] 倍长的圆柱体相交所确定的最大和最小角度之间径向均匀排列。
 
-For example, if [diameterRatio] is 2.0 and this [RenderListWheelViewport] is 100.0px in the main axis, then the diameter is 200.0. And children will be evenly laid out between that cylinder's -arcsin(1/2) and arcsin(1/2) angles.
+例如，如果 [diameterRatio] 为 2.0，并且此 [RenderListWheelViewport] 在主轴方向上为 100.0px，那么直径就是 200.0。子组件会在该圆柱体的 -arcsin(1/2) 到 arcsin(1/2) 角度范围内均匀排列。
 
-The cylinder's 0 degree side is always centered in the [RenderListWheelViewport]. The transformation from **untransformed plane's viewport painting coordinates** is also done such that the child in the center of that plane will be mostly untransformed with children above and below it being transformed more as the angle increases.
+圆柱体 0 度的一侧始终位于 [RenderListWheelViewport] 的中心。从 **未变换平面的视口绘制坐标系** 进行的变换也保证了：位于该平面中心的子组件基本不会被变换，而其上下两侧的子组件则随角度增大而变换程度增加。
 
 ## 构造函数
 
@@ -59,150 +59,167 @@ RenderListWheelViewport({
 })
 ```
 
-Creates a [RenderListWheelViewport] which renders children on a wheel.
+创建一个 [RenderListWheelViewport]，将子组件渲染在一个轮子上。
 
-Optional arguments have reasonable defaults.
+可选参数均有合理的默认值。
 
 ## 静态属性
 
 ### clipBehaviorAndRenderChildrenOutsideViewportConflict
-An error message to show when [clipBehavior] and [renderChildrenOutsideViewport] are set to conflicting values.
+
+当 [clipBehavior] 和 [renderChildrenOutsideViewport] 被设置为互相冲突的取值时显示的错误消息。
 
 ### defaultDiameterRatio
-An arbitrary but aesthetically reasonable default value for [diameterRatio].
+
+[diameterRatio] 的一个任意但美观合理的默认值。
 
 ### defaultPerspective
-An arbitrary but aesthetically reasonable default value for [perspective].
+
+[perspective] 的一个任意但美观合理的默认值。
 
 ### diameterRatioZeroMessage
-An error message to show when the provided [diameterRatio] is zero.
+
+当提供的 [diameterRatio] 为零时显示的错误消息。
 
 ### perspectiveTooHighMessage
-An error message to show when the [perspective] value is too high.
+
+当 [perspective] 值过高时显示的错误消息。
 
 ## 实例属性
 
 ### childManager
-The delegate that manages the children of this object.
 
-This delegate must maintain the [ListWheelParentData.index] value.
+管理此对象子组件的委托。
+
+此委托必须维护 [ListWheelParentData.index] 值。
 
 ### clipBehavior
-no setter
+
+无设置器
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### diameterRatio
-no setter
+
+无设置器
 {@template flutter.rendering.RenderListWheelViewport.diameterRatio}
-A ratio between the diameter of the cylinder and the viewport's size in the main axis.
+圆柱体直径与视口在主轴方向尺寸之间的比值。
 
-A value of 1 means the cylinder has the same diameter as the viewport's size.
+值为 1 表示圆柱体的直径与视口的尺寸相同。
 
-A value smaller than 1 means items at the edges of the cylinder are entirely contained inside the viewport.
+小于 1 的值表示圆柱体边缘处的条目完全包含在视口内。
 
-A value larger than 1 means angles less than ±[math.pi] / 2 from the center of the cylinder are visible.
+大于 1 的值表示与圆柱体中心夹角小于 ±[math.pi] / 2 的部分是可见的。
 
-The same number of children will be visible in the viewport regardless of the [diameterRatio]. The number of children visible is based on the viewport's length along the main axis divided by the children's [itemExtent]. Then the children are evenly distributed along the visible angles up to ±[math.pi] / 2.
+无论 [diameterRatio] 取值如何，视口中可见的子组件数量都相同。可见的子组件数量取决于视口沿主轴方向的长度除以子组件的 [itemExtent]。随后，子组件会在直到 ±[math.pi] / 2 的可见角度范围内均匀分布。
 
-Just as it's impossible to stretch a paper to cover the an entire half of a cylinder's surface where the cylinder has the same diameter as the paper's length, choosing a [diameterRatio] smaller than [math.pi] will leave same gaps between the children.
+正如无法把一张纸拉伸覆盖住一个直径与纸张长度相同的圆柱体表面的一半那样，选择比 [math.pi] 更小的 [diameterRatio] 会在子组件之间留下相同的间隙。
 
-Defaults to an arbitrary but aesthetically reasonable number of 2.0.
+默认为一个任意但美观合理的数值 2.0。
 
-Must be a positive number.
+必须为正数。
 {@endtemplate}
 
 ### itemExtent
-no setter
-{@template flutter.rendering.RenderListWheelViewport.itemExtent}
-The size of the children along the main axis. Children [RenderBox]es will be given the [BoxConstraints] of this exact size.
 
-Must be a positive number.
+无设置器
+{@template flutter.rendering.RenderListWheelViewport.itemExtent}
+子组件在主轴方向上的尺寸。子组件 [RenderBox] 会得到这个精确尺寸的 [BoxConstraints]。
+
+必须为正数。
 {@endtemplate}
 
 ### magnification
-no setter
+
+无设置器
 {@template flutter.rendering.RenderListWheelViewport.magnification}
-The zoomed-in rate of the magnifier, if it is used.
+放大镜（如果使用）的放大倍率。
 
-The default value is 1.0, which will not change anything. If the value is > 1.0, the center item will be zoomed in by that rate, and it will also be rendered as flat, not cylindrical like the rest of the list. The item will be zoomed out if magnification < 1.0.
+默认值为 1.0，不会改变任何效果。如果该值 > 1.0，中心条目会按该倍率放大，并且会以平面（而非圆柱体）方式渲染，与列表中其余部分不同。如果 magnification < 1.0，该条目会被缩小。
 
-Must be positive.
+必须为正数。
 {@endtemplate}
 
 ### offAxisFraction
-no setter
+
+无设置器
 {@template flutter.rendering.RenderListWheelViewport.offAxisFraction}
-How much the wheel is horizontally off-center, as a fraction of its width. This property creates the visual effect of looking at a vertical wheel from its side where its vanishing points at the edge curves to one side instead of looking at the wheel head-on.
+轮子在水平方向上偏离中心的程度，以其宽度的一个比例表示。此属性可产生一种视觉效果，就像从侧面观察一个垂直的轮子，其消失点在边缘向一侧弯曲，而不是正对着轮子观看。
 
-The value is horizontal distance between the wheel's center and the vertical vanishing line at the edges of the wheel, represented as a fraction of the wheel's width.
+此值表示轮子中心与轮子边缘处垂直消失线之间的水平距离，以轮子宽度的一个比例表示。
 
-The value `0.0` means the wheel is looked at head-on and its vanishing line runs through the center of the wheel. Negative values means moving the wheel to the left of the observer, thus the edges curve to the right. Positive values means moving the wheel to the right of the observer, thus the edges curve to the left.
+值为 `0.0` 表示正对轮子观看，其消失线穿过轮子中心。负值表示将轮子向观察者的左侧移动，因此边缘向右弯曲。正值表示将轮子向观察者的右侧移动，因此边缘向左弯曲。
 
-The visual effect causes the wheel's edges to curve rather than moving the center. So a value of `0.5` means the edges' vanishing line will touch the wheel's size's left edge.
+此视觉效果会使轮子的边缘发生弯曲，而不是移动中心位置。因此值为 `0.5` 意味着边缘的消失线将触及轮子尺寸的左边缘。
 
-Defaults to `0.0`, which means looking at the wheel head-on. The visual effect can be unaesthetic if this value is too far from the range `[-0.5, 0.5]`.
+默认为 `0.0`，表示正对轮子观看。如果此值离 `[-0.5, 0.5]` 范围太远，视觉效果可能不美观。
 {@endtemplate}
 
 ### offset
-no setter
-The associated ViewportOffset object for the viewport describing the part of the content inside that's visible.
 
-The [ViewportOffset.pixels] value determines the scroll offset that the viewport uses to select which part of its content to display. As the user scrolls the viewport, this value changes, which changes the content that is displayed.
+无设置器
+与此视口关联的 ViewportOffset 对象，描述其内容中当前可见的部分。
+
+[ViewportOffset.pixels] 值决定了视口用于选择显示哪部分内容的滚动偏移量。随着用户滚动视口，此值会发生变化，进而改变所显示的内容。
 
 ### overAndUnderCenterOpacity
-no setter
+
+无设置器
 {@template flutter.rendering.RenderListWheelViewport.overAndUnderCenterOpacity}
-The opacity value that will be applied to the wheel that appears below and above the magnifier.
+应用于放大镜上方和下方轮子部分的不透明度值。
 
-The default value is 1.0, which will not change anything.
+默认值为 1.0，不会改变任何效果。
 
-Must be greater than or equal to 0, and less than or equal to 1.
+必须大于或等于 0，且小于或等于 1。
 {@endtemplate}
 
 ### perspective
-no setter
+
+无设置器
 {@template flutter.rendering.RenderListWheelViewport.perspective}
-Perspective of the cylindrical projection.
+圆柱投影的透视强度。
 
-A number between 0 and 0.01 where 0 means looking at the cylinder from infinitely far with an infinitely small field of view and 1 means looking at the cylinder from infinitely close with an infinitely large field of view (which cannot be rendered).
+一个介于 0 和 0.01 之间的数值，其中 0 表示从无限远处以无限小的视野观察圆柱体，1 表示从无限近处以无限大的视野观察圆柱体（这种情况无法渲染）。
 
-Defaults to an arbitrary but aesthetically reasonable number of 0.003. A larger number brings the vanishing point closer and a smaller number pushes the vanishing point further.
+默认为一个任意但美观合理的数值 0.003。数值越大，消失点越近；数值越小，消失点越远。
 
-Must be a positive number.
+必须为正数。
 {@endtemplate}
 
 ### renderChildrenOutsideViewport
-no setter
+
+无设置器
 {@template flutter.rendering.RenderListWheelViewport.renderChildrenOutsideViewport}
-Whether to paint children inside the viewport only.
+是否只绘制视口内的子组件。
 
-If false, every child will be painted. However the [Scrollable] is still the size of the viewport and detects gestures inside only.
+如果为 false，则每个子组件都会被绘制。不过 [Scrollable] 的尺寸仍与视口相同，也只在视口内检测手势。
 
-Defaults to false. Cannot be true if [clipBehavior] is not [Clip.none] since children outside the viewport will be clipped, and therefore cannot render children outside the viewport.
+默认为 false。如果 [clipBehavior] 不是 [Clip.none]，则此值不能为 true，因为视口之外的子组件会被裁剪，因此也就无法渲染视口之外的子组件。
 {@endtemplate}
 
 ### squeeze
-no setter
+
+无设置器
 {@template flutter.rendering.RenderListWheelViewport.squeeze}
-The angular compactness of the children on the wheel.
+轮子上子组件的角度紧凑程度。
 
-This denotes a ratio of the number of children on the wheel vs the number of children that would fit on a flat list of equivalent size, assuming [diameterRatio] of 1.
+此值表示轮子上的子组件数量与同等尺寸的平面列表（假设 [diameterRatio] 为 1）中能容纳的子组件数量之比。
 
-For instance, if this RenderListWheelViewport has a height of 100px and [itemExtent] is 20px, 5 items would fit on an equivalent flat list. With a [squeeze] of 1, 5 items would also be shown in the RenderListWheelViewport. With a [squeeze] of 2, 10 items would be shown in the RenderListWheelViewport.
+例如，如果此 RenderListWheelViewport 高度为 100px，[itemExtent] 为 20px，那么同等尺寸的平面列表能容纳 5 个条目。如果 [squeeze] 为 1，此 RenderListWheelViewport 中也会显示 5 个条目。如果 [squeeze] 为 2，此 RenderListWheelViewport 中会显示 10 个条目。
 
-Changing this value will change the number of children built and shown inside the wheel.
+更改此值会改变轮子内构建和显示的子组件数量。
 
-Must be a positive number.
+必须为正数。
 {@endtemplate}
 
-Defaults to 1.
+默认为 1。
 
 ### useMagnifier
-no setter
+
+无设置器
 {@template flutter.rendering.RenderListWheelViewport.useMagnifier}
-Whether to use the magnifier for the center item of the wheel.
+是否为轮子的中心条目使用放大镜效果。
 {@endtemplate}
 
 ## 实例方法
@@ -213,9 +230,9 @@ Whether to use the magnifier for the center item of the wheel.
 int indexOf(RenderBox child)
 ```
 
-Gets the index of a child by looking at its [parentData].
+通过查看子组件的 [parentData] 来获取其索引。
 
-This relies on the [childManager] maintaining [ListWheelParentData.index].
+此方法依赖于 [childManager] 对 [ListWheelParentData.index] 的维护。
 
 ### indexToScrollOffset
 
@@ -223,7 +240,7 @@ This relies on the [childManager] maintaining [ListWheelParentData.index].
 double indexToScrollOffset(int index)
 ```
 
-Returns the scroll offset of the child with the given index.
+返回给定索引处子组件的滚动偏移量。
 
 ### performLayout
 
@@ -231,10 +248,10 @@ Returns the scroll offset of the child with the given index.
 void performLayout()
 ```
 
-override
-Performs layout based on how [childManager] provides children.
+重写
+根据 [childManager] 提供子组件的方式执行布局。
 
-From the current scroll offset, the minimum index and maximum index that is visible in the viewport can be calculated. The index range of the currently active children can also be acquired by looking directly at the current child list. This function has to modify the current index range to match the target index range by removing children that are no longer visible and creating those that are visible but not yet provided by [childManager].
+根据当前滚动偏移量，可以计算出视口中可见的最小索引和最大索引。通过直接查看当前子组件列表，也可以获取当前活跃子组件的索引范围。此函数必须调整当前索引范围以匹配目标索引范围：移除不再可见的子组件，并创建那些可见但尚未由 [childManager] 提供的子组件。
 
 ### scrollOffsetToIndex
 
@@ -242,5 +259,4 @@ From the current scroll offset, the minimum index and maximum index that is visi
 int scrollOffsetToIndex(double scrollOffset)
 ```
 
-Returns the index of the child at the given offset.
-
+返回给定偏移量处子组件的索引。

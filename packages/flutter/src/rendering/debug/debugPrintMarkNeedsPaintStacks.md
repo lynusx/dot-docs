@@ -3,5 +3,4 @@ title: debugPrintMarkNeedsPaintStacks
 slug: debugPrintMarkNeedsPaintStacks-variable
 ---
 
-Log the call stacks that mark render objects as needing paint.
-
+记录将渲染对象标记为需要绘制的调用堆栈。

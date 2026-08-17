@@ -3,12 +3,12 @@ title: RenderLeaderLayer
 slug: RenderLeaderLayer-class
 ---
 
-Provides an anchor for a [RenderFollowerLayer].
+为 [RenderFollowerLayer] 提供一个锚点。
 
-See also:
+另请参阅：
 
-- [CompositedTransformTarget], the corresponding widget.
-- [LeaderLayer], the layer that this render object creates.
+- [CompositedTransformTarget]，对应的组件。
+- [LeaderLayer]，此渲染对象所创建的图层。
 
 ## 构造函数
 
@@ -18,13 +18,13 @@ See also:
 RenderLeaderLayer({required LayerLink link, RenderBox? child})
 ```
 
-Creates a render object that uses a [LeaderLayer].
+创建一个使用 [LeaderLayer] 的渲染对象。
 
 ## 实例属性
 
 ### link
-no setter
-The link object that connects this [RenderLeaderLayer] with one or more [RenderFollowerLayer]s.
 
-The object must not be associated with another [RenderLeaderLayer] that is also being painted.
+无设置器
+将此 [RenderLeaderLayer] 与一个或多个 [RenderFollowerLayer] 连接起来的链接对象。
 
+该对象不得与另一个同样正在绘制的 [RenderLeaderLayer] 相关联。

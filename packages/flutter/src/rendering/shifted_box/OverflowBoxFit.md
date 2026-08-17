@@ -3,15 +3,16 @@ title: OverflowBoxFit
 slug: OverflowBoxFit-enum
 ---
 
-How much space should be occupied by the [OverflowBox] if there is no overflow.
+在没有溢出的情况下，[OverflowBox] 应占用多少空间。
 
 ## 枚举值
 
 ### max
-The widget will size itself to be as large as the parent allows.
+
+该组件会将自身尺寸调整为父级所允许的最大尺寸。
 
 ### deferToChild
-The widget will follow the child's size.
 
-More specifically, the render object will size itself to match the size of its child within the constraints of its parent, or as small as the parent allows if no child is set.
+该组件会跟随其子组件的尺寸。
 
+更具体地说，该渲染对象会在父级约束范围内将自身尺寸调整为与其子组件的尺寸相匹配；如果未设置子组件，则将自身尺寸调整为父级所允许的最小尺寸。

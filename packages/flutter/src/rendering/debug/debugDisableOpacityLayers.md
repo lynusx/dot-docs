@@ -3,11 +3,10 @@ title: debugDisableOpacityLayers
 slug: debugDisableOpacityLayers-variable
 ---
 
-Setting to true will cause all opacity effects from the layer tree to be ignored.
+设为 true 会导致图层树中的所有不透明度效果被忽略。
 
-An optimization to not paint the child at all when opacity is 0 will still remain.
+当不透明度为 0 时完全不绘制子组件的优化仍会保留。
 
-Can be used to check whether excessive use of opacity effects is affecting performance.
+可用于检查过度使用不透明度效果是否影响了性能。
 
-This will not reduce the number of [Layer] objects created; the compositing strategy is unaffected. It merely causes the opacity layers to be skipped when building the scene.
-
+这不会减少创建的 [Layer] 对象数量，合成策略不受影响；它只是在构建场景时跳过不透明度图层。

@@ -3,19 +3,19 @@ title: RenderMouseRegion
 slug: RenderMouseRegion-class
 ---
 
-Calls callbacks in response to pointer events that are exclusive to mice.
+调用回调函数以响应鼠标专属的指针事件。
 
-It responds to events that are related to hovering, i.e. when the mouse enters, exits (with or without pressing buttons), or moves over a region without pressing buttons.
+它响应与悬停相关的事件，即当鼠标进入、离开（无论是否按下按钮）某个区域，或在不按下按钮的情况下在该区域内移动时。
 
-It does not respond to common events that construct gestures, such as when the pointer is pressed, moved, then released or canceled. For these events, use [RenderPointerListener].
+它不响应构成手势的常见事件，例如指针按下、移动，然后释放或取消。对于这些事件，请使用 [RenderPointerListener]。
 
-If it has a child, it defers to the child for sizing behavior.
+如果它有子组件，会将尺寸调整行为交由该子组件处理。
 
-If it does not have a child, it grows to fit the parent-provided constraints.
+如果它没有子组件，则会扩展以适配父组件提供的约束。
 
-See also:
+另请参阅：
 
-- [MouseRegion], a widget that listens to hover events using [RenderMouseRegion].
+- [MouseRegion]，一个使用 [RenderMouseRegion] 监听悬停事件的组件。
 
 ## 构造函数
 
@@ -34,30 +34,32 @@ RenderMouseRegion({
 })
 ```
 
-Creates a render object that forwards pointer events to callbacks.
+创建一个将指针事件转发给回调函数的渲染对象。
 
-All parameters are optional. By default this method creates an opaque mouse region with no callbacks and cursor being [MouseCursor.defer].
+所有参数都是可选的。默认情况下，此方法会创建一个不透明的鼠标区域，不带任何回调，光标为 [MouseCursor.defer]。
 
 ## 实例属性
 
 ### hitTestBehavior
-no setter
-How to behave during hit testing.
 
-This defaults to [HitTestBehavior.opaque] if null.
+无设置器
+在命中测试期间应表现出的行为。
+
+如果为 null，默认值为 [HitTestBehavior.opaque]。
 
 ### onHover
-Triggered when a pointer has moved onto or within the region without buttons pressed.
 
-This callback is not triggered by the movement of the object.
+当指针在未按下按钮的情况下移入该区域或在其中移动时触发。
+
+该对象自身的移动不会触发此回调。
 
 ### opaque
-no setter
-Whether this object should prevent [RenderMouseRegion]s visually behind it from detecting the pointer, thus affecting how their [onHover], [onEnter], and [onExit] behave.
 
-If [opaque] is true, this object will absorb the mouse pointer and prevent this object's siblings (or any other objects that are not ancestors or descendants of this object) from detecting the mouse pointer even when the pointer is within their areas.
+无设置器
+此对象是否应阻止视觉上位于其后方的 [RenderMouseRegion] 检测到指针，从而影响它们的 [onHover]、[onEnter] 和 [onExit] 的行为。
 
-If [opaque] is false, this object will not affect how [RenderMouseRegion]s behind it behave, which will detect the mouse pointer as long as the pointer is within their areas.
+如果 [opaque] 为 true，此对象会吸收鼠标指针，阻止其兄弟对象（或任何非其祖先或后代的其他对象）检测到鼠标指针，即使指针位于它们的区域内也是如此。
 
-This defaults to true.
+如果 [opaque] 为 false，此对象不会影响其后方 [RenderMouseRegion] 的行为，只要指针位于它们的区域内，它们仍会检测到该指针。
 
+默认值为 true。

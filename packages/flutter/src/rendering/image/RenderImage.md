@@ -3,11 +3,11 @@ title: RenderImage
 slug: RenderImage-class
 ---
 
-An image in the render tree.
+渲染树中的图像。
 
-The render image attempts to find a size for itself that fits in the given constraints and preserves the image's intrinsic aspect ratio.
+渲染图像会尝试为自身找到一个既符合给定约束、又能保持图像固有宽高比的大小。
 
-The image is painted using [paintImage], which describes the meanings of the various fields on this class in more detail.
+图像使用 [paintImage] 进行绘制，该方法更详细地说明了此类各个字段的含义。
 
 ## 构造函数
 
@@ -36,118 +36,135 @@ RenderImage({
 })
 ```
 
-Creates a render box that displays an image.
+创建一个显示图像的渲染盒子。
 
-The [textDirection] argument must not be null if [alignment] will need resolving or if [matchTextDirection] is true.
+如果 [alignment] 需要解析，或者 [matchTextDirection] 为 true，则 [textDirection] 参数不能为 null。
 
 ## 实例属性
 
 ### alignment
-no setter
-How to align the image within its bounds.
 
-If this is set to a text-direction-dependent value, [textDirection] must not be null.
+无 setter
+图像在其边界内的对齐方式。
+
+如果将其设为依赖文本方向的值，[textDirection] 不能为 null。
 
 ### blendMode
-no setter
-Used to combine the image with the destination when painting onto the canvas. This is forwarded to [paintImage].
 
-Defaults to [BlendMode.srcOver].
+无 setter
+在绘制到画布上时，用于将图像与目标进行合成。该值会转发给 [paintImage]。
 
-See also:
+默认为 [BlendMode.srcOver]。
 
-- [BlendMode], which includes an illustration of the effect of each blend mode.
+另请参阅：
+
+- [BlendMode]，其中包含每种混合模式效果的图示。
 
 ### centerSlice
-no setter
-The center slice for a nine-patch image.
 
-The region of the image inside the center slice will be stretched both horizontally and vertically to fit the image into its destination. The region of the image above and below the center slice will be stretched only horizontally and the region of the image to the left and right of the center slice will be stretched only vertically.
+无 setter
+九宫格图像的中心切片。
+
+中心切片内的图像区域会被水平和垂直方向同时拉伸，以适应图像的目标大小。中心切片上方和下方的图像区域只会被水平拉伸，中心切片左侧和右侧的图像区域只会被垂直拉伸。
 
 ### color
-no setter
-If non-null, this color is blended with each image pixel using [colorBlendMode].
+
+无 setter
+如果非 null，此颜色会使用 [colorBlendMode] 与每个图像像素混合。
 
 ### colorBlendMode
-no setter
-Used to combine [color] with this image.
 
-The default is [BlendMode.srcIn]. In terms of the blend mode, [color] is the source and this image is the destination.
+无 setter
+用于将 [color] 与此图像合成。
 
-See also:
+默认值为 [BlendMode.srcIn]。就混合模式而言，[color] 是源，此图像是目标。
 
-- [BlendMode], which includes an illustration of the effect of each blend mode.
+另请参阅：
+
+- [BlendMode]，其中包含每种混合模式效果的图示。
 
 ### debugImageLabel
-A string used to identify the source of the image.
+
+用于标识图像来源的字符串。
 
 ### filterQuality
-no setter
-Used to set the filterQuality of the image.
 
-Defaults to [FilterQuality.medium].
+无 setter
+用于设置图像的 filterQuality。
+
+默认为 [FilterQuality.medium]。
 
 ### fit
-no setter
-How to inscribe the image into the space allocated during layout.
 
-The default varies based on the other fields. See the discussion at [paintImage].
+无 setter
+如何将图像嵌入布局期间分配的空间。
+
+默认值因其他字段而异。详见 [paintImage] 处的讨论。
 
 ### height
-no setter
-If non-null, require the image to have this height.
 
-If null, the image will pick a size that best preserves its intrinsic aspect ratio.
+无 setter
+如果非 null，则要求图像具有此高度。
+
+如果为 null，图像会选择最能保持其固有宽高比的大小。
 
 ### image
-no setter
-The image to display.
+
+无 setter
+要显示的图像。
 
 ### invertColors
-no setter
-Whether to invert the colors of the image.
 
-Inverting the colors of an image applies a new color filter to the paint. If there is another specified color filter, the invert will be applied after it. This is primarily used for implementing smart invert on iOS.
+无 setter
+是否反转图像的颜色。
+
+反转图像颜色会对绘制应用一个新的颜色滤镜。如果已指定了另一个颜色滤镜，反转会在其之后应用。这主要用于在 iOS 上实现智能反转。
 
 ### isAntiAlias
-no setter
-Whether to paint the image with anti-aliasing.
 
-Anti-aliasing alleviates the sawtooth artifact when the image is rotated.
+无 setter
+是否以抗锯齿方式绘制图像。
+
+抗锯齿可以缓解图像旋转时出现的锯齿状伪影。
 
 ### matchTextDirection
-no setter
-Whether to paint the image in the direction of the [TextDirection].
 
-If this is true, then in [TextDirection.ltr] contexts, the image will be drawn with its origin in the top left (the "normal" painting direction for images); and in [TextDirection.rtl] contexts, the image will be drawn with a scaling factor of -1 in the horizontal direction so that the origin is in the top right.
+无 setter
+是否按照 [TextDirection] 的方向绘制图像。
 
-This is occasionally used with images in right-to-left environments, for images that were designed for left-to-right locales. Be careful, when using this, to not flip images with integral shadows, text, or other effects that will look incorrect when flipped.
+如果为 true，则在 [TextDirection.ltr] 语境下，图像会以原点位于左上角绘制（图像的“正常”绘制方向）；在 [TextDirection.rtl] 语境下，图像会在水平方向上以 -1 的缩放系数绘制，使原点位于右上角。
 
-If this is set to true, [textDirection] must not be null.
+这偶尔用于在从右到左的环境中显示为从左到右的语言环境设计的图像。使用此选项时要小心，不要翻转带有完整阴影、文字或其他效果的图像，否则翻转后会显得不正确。
+
+如果将其设为 true，[textDirection] 不能为 null。
 
 ### opacity
-no setter
-If non-null, the value from the [Animation] is multiplied with the opacity of each image pixel before painting onto the canvas.
+
+无 setter
+如果非 null，在绘制到画布之前，会将 [Animation] 的值与每个图像像素的不透明度相乘。
 
 ### repeat
-no setter
-How to repeat this image if it doesn't fill its layout bounds.
+
+无 setter
+如果图像未填满其布局边界，应如何重复该图像。
 
 ### scale
-no setter
-Specifies the image's scale.
 
-Used when determining the best display size for the image.
+无 setter
+指定图像的缩放比例。
+
+在确定图像的最佳显示大小时使用。
 
 ### textDirection
-no setter
-The text direction with which to resolve [alignment].
 
-This may be changed to null, but only after the [alignment] and [matchTextDirection] properties have been changed to values that do not depend on the direction.
+无 setter
+用于解析 [alignment] 的文本方向。
+
+可以将其改为 null，但只有在 [alignment] 和 [matchTextDirection] 属性已改为不依赖方向的值之后才可以。
 
 ### width
-no setter
-If non-null, requires the image to have this width.
 
-If null, the image will pick a size that best preserves its intrinsic aspect ratio.
+无 setter
+如果非 null，则要求图像具有此宽度。
 
+如果为 null，图像会选择最能保持其固有宽高比的大小。

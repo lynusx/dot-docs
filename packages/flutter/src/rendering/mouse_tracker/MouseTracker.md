@@ -3,17 +3,17 @@ title: MouseTracker
 slug: MouseTracker-class
 ---
 
-Tracks the relationship between mouse devices and annotations, and triggers mouse events and cursor changes accordingly.
+跟踪鼠标设备与标注（annotation）之间的关系，并据此触发鼠标事件和光标变化。
 
-The [MouseTracker] tracks the relationship between mouse devices and [MouseTrackerAnnotation], notified by [updateWithEvent] and [updateAllDevices]. At every update, [MouseTracker] triggers the following changes if applicable:
+[MouseTracker] 跟踪鼠标设备与 [MouseTrackerAnnotation] 之间的关系，通过 [updateWithEvent] 和 [updateAllDevices] 获得通知。每次更新时，[MouseTracker] 会在适用的情况下触发以下变化：
 
-- Dispatches mouse-related pointer events (pointer enter, hover, and exit).
-- Changes mouse cursors.
-- Notifies when [mouseIsConnected] changes.
+- 分发与鼠标相关的指针事件（指针进入、悬停和退出）。
+- 更改鼠标光标。
+- 当 [mouseIsConnected] 发生变化时发出通知。
 
-This class is a [ChangeNotifier] that notifies its listeners if the value of [mouseIsConnected] changes.
+此类是一个 [ChangeNotifier]，当 [mouseIsConnected] 的值发生变化时会通知其监听器。
 
-An instance of [MouseTracker] is owned by the global singleton [RendererBinding].
+[MouseTracker] 的实例由全局单例 [RendererBinding] 持有。
 
 ## 构造函数
 
@@ -23,15 +23,16 @@ An instance of [MouseTracker] is owned by the global singleton [RendererBinding]
 MouseTracker(MouseTrackerHitTest hitTestInView)
 ```
 
-Create a mouse tracker.
+创建一个鼠标跟踪器。
 
-The `hitTestInView` is used to find the render objects on a given position in the specific view. It is typically provided by the [RendererBinding].
+`hitTestInView` 用于在指定视图中查找给定位置上的渲染对象，通常由 [RendererBinding] 提供。
 
 ## 实例属性
 
 ### mouseIsConnected
-no setter
-Whether or not at least one mouse is connected and has produced events.
+
+无设置器
+是否至少有一个鼠标已连接并产生过事件。
 
 ## 实例方法
 
@@ -41,11 +42,11 @@ Whether or not at least one mouse is connected and has produced events.
 MouseCursor? debugDeviceActiveCursor(int device)
 ```
 
-Returns the active mouse cursor for a device.
+返回某个设备当前生效的鼠标光标。
 
-The return value is the last [MouseCursor] activated onto this device, even if the activation failed.
+返回值是最后一个在此设备上被激活的 [MouseCursor]，即使该次激活失败也是如此。
 
-This function is only active when asserts are enabled. In release builds, it always returns null.
+此函数仅在启用断言时生效。在发布构建中，它始终返回 null。
 
 ### updateAllDevices
 
@@ -53,11 +54,11 @@ This function is only active when asserts are enabled. In release builds, it alw
 void updateAllDevices()
 ```
 
-Perform a device update for all detected devices.
+为所有已检测到的设备执行一次设备更新。
 
-The [updateAllDevices] is typically called during the post frame phase, indicating a frame has passed and all objects have potentially moved. For each connected device, the [updateAllDevices] will make a hit test on the device's last seen position, and check if necessary changes need to be made.
+[updateAllDevices] 通常在帧后阶段被调用，表示一帧已经过去，所有对象都可能已经移动。对于每个已连接的设备，[updateAllDevices] 会在该设备最后已知的位置进行命中测试，并检查是否需要进行必要的更改。
 
-The [updateAllDevices] is one of the two ways of updating mouse states, the other one being [updateWithEvent].
+[updateAllDevices] 是更新鼠标状态的两种方式之一，另一种是 [updateWithEvent]。
 
 ### updateWithEvent
 
@@ -68,11 +69,10 @@ void updateWithEvent(
 )
 ```
 
-Perform a device update for one device according to the given new event.
+根据给定的新事件，为某一个设备执行设备更新。
 
-The [updateWithEvent] is typically called by [RendererBinding] during the handler of a pointer event. All pointer events should call this method, and let [MouseTracker] filter which to react to.
+[updateWithEvent] 通常在处理指针事件时由 [RendererBinding] 调用。所有指针事件都应调用此方法，并由 [MouseTracker] 过滤出需要响应的事件。
 
-The `hitTestResult` serves as an optional optimization, and is the hit test result already performed by [RendererBinding] for other gestures. It can be null, but when it's not null, it should be identical to the result from directly calling `hitTestInView` given in the constructor (which means that it should not use the cached result for [PointerMoveEvent]).
+`hitTestResult` 是一项可选的优化，指的是 [RendererBinding] 已为其他手势执行过的命中测试结果。它可以为 null；但当它不为 null 时，应与直接调用构造函数中给定的 `hitTestInView` 得到的结果完全一致（也就是说，对于 [PointerMoveEvent] 不应使用缓存结果）。
 
-The [updateWithEvent] is one of the two ways of updating mouse states, the other one being [updateAllDevices].
-
+[updateWithEvent] 是更新鼠标状态的两种方式之一，另一种是 [updateAllDevices]。

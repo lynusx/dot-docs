@@ -3,9 +3,9 @@ title: RenderAnimatedOpacity
 slug: RenderAnimatedOpacity-class
 ---
 
-Makes its child partially transparent, driven from an [Animation].
+使其子组件部分透明，透明度由一个 [Animation] 驱动。
 
-This is a variant of [RenderOpacity] that uses an [Animation<double>] rather than a [double] to control the opacity.
+这是 [RenderOpacity] 的一个变体，使用 [Animation<double>] 而非 [double] 来控制透明度。
 
 ## 构造函数
 
@@ -19,5 +19,4 @@ RenderAnimatedOpacity({
 })
 ```
 
-Creates a partially transparent render object.
-
+创建一个部分透明的渲染对象。

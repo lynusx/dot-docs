@@ -3,14 +3,14 @@ title: RenderSliverSingleBoxAdapter
 slug: RenderSliverSingleBoxAdapter-class
 ---
 
-An abstract class for [RenderSliver]s that contains a single [RenderBox].
+一个抽象类，用于包含单个 [RenderBox] 的 [RenderSliver]。
 
-See also:
+另请参阅：
 
-- [RenderSliver], which explains more about the Sliver protocol.
-- [RenderBox], which explains more about the Box protocol.
-- [RenderSliverToBoxAdapter], which extends this class to size the child according to its preferred size.
-- [RenderSliverFillRemaining], which extends this class to size the child to fill the remaining space in the viewport.
+- [RenderSliver]，其中详细说明了 sliver 协议。
+- [RenderBox]，其中详细说明了 box 协议。
+- [RenderSliverToBoxAdapter]，此类的扩展，按子级的首选尺寸来确定其大小。
+- [RenderSliverFillRemaining]，此类的扩展，让子级尺寸填满视口中的剩余空间。
 
 ## 构造函数
 
@@ -20,7 +20,7 @@ See also:
 RenderSliverSingleBoxAdapter({RenderBox? child})
 ```
 
-Creates a [RenderSliver] that wraps a [RenderBox].
+创建一个包裹 [RenderBox] 的 [RenderSliver]。
 
 ## 实例方法
 
@@ -34,5 +34,4 @@ void setChildParentData(
 )
 ```
 
-Sets the [SliverPhysicalParentData.paintOffset] for the given child according to the [SliverConstraints.axisDirection] and [SliverConstraints.growthDirection] and the given geometry.
-
+根据 [SliverConstraints.axisDirection]、[SliverConstraints.growthDirection] 以及给定的 geometry，为给定子级设置 [SliverPhysicalParentData.paintOffset]。

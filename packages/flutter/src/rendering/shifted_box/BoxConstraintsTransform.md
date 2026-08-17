@@ -8,7 +8,6 @@ typedef BoxConstraintsTransform =
     BoxConstraints Function(BoxConstraints constraints)
 ```
 
-Signature for a function that transforms a [BoxConstraints] to another [BoxConstraints].
+用于将一个 [BoxConstraints] 转换为另一个 [BoxConstraints] 的函数签名。
 
-Used by [RenderConstraintsTransformBox] and [ConstraintsTransformBox]. Typically the caller requires the returned [BoxConstraints] to be [BoxConstraints.isNormalized].
-
+由 [RenderConstraintsTransformBox] 和 [ConstraintsTransformBox] 使用。通常调用方要求返回的 [BoxConstraints] 满足 [BoxConstraints.isNormalized]。

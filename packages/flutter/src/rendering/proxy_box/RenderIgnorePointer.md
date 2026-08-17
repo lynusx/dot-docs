@@ -3,21 +3,21 @@ title: RenderIgnorePointer
 slug: RenderIgnorePointer-class
 ---
 
-A render object that is invisible during hit testing.
+一个在命中测试中不可见的渲染对象。
 
-When [ignoring] is true, this render object (and its subtree) is invisible to hit testing. It still consumes space during layout and paints its child as usual. It just cannot be the target of located events, because its render object returns false from [hitTest].
+当 [ignoring] 为 true 时，此渲染对象（及其子树）对命中测试不可见。它在布局期间仍会占用空间，并像往常一样绘制其子组件，只是无法成为定位事件的目标，因为该渲染对象的 [hitTest] 会返回 false。
 
-## Semantics
+## 语义
 
-Using this class may also affect how the semantics subtree underneath is collected.
+使用此类也可能影响其下方语义子树的收集方式。
 
 {@macro flutter.widgets.IgnorePointer.semantics}
 
 {@macro flutter.widgets.IgnorePointer.ignoringSemantics}
 
-See also:
+另请参阅：
 
-- [RenderAbsorbPointer], which takes the pointer events but prevents any nodes in the subtree from seeing them.
+- [RenderAbsorbPointer]，它会接收指针事件，但阻止子树中的任何节点看到这些事件。
 
 ## 构造函数
 
@@ -35,23 +35,24 @@ RenderIgnorePointer({
 })
 ```
 
-Creates a render object that is invisible to hit testing.
+创建一个对命中测试不可见的渲染对象。
 
 ## 实例属性
 
 ### ignoring
-no setter
-Whether this render object is ignored during hit testing.
 
-Regardless of whether this render object is ignored during hit testing, it will still consume space during layout and be visible during painting.
+无设置器
+此渲染对象在命中测试中是否被忽略。
+
+无论此渲染对象在命中测试中是否被忽略，它在布局期间仍会占用空间，并在绘制时可见。
 
 {@macro flutter.widgets.IgnorePointer.semantics}
 
 ### ignoringSemantics
-no setter
-Whether the semantics of this render object is ignored when compiling the semantics tree.
+
+无设置器
+在编译语义树时，是否忽略此渲染对象的语义信息。
 
 {@macro flutter.widgets.IgnorePointer.ignoringSemantics}
 
-See [SemanticsNode] for additional information about the semantics tree.
-
+有关语义树的更多信息，请参阅 [SemanticsNode]。

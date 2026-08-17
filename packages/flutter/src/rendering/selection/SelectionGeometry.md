@@ -3,11 +3,11 @@ title: SelectionGeometry
 slug: SelectionGeometry-class
 ---
 
-The geometry of the current selection.
+当前选区的几何信息。
 
-This includes details such as the locations of the selection start and end, line height, the rects that encompass the selection, etc. This information is used for drawing selection controls for mobile platforms.
+包括选区起始和结束位置、行高、包含选区的矩形等细节。此信息用于在移动端平台上绘制选择控件。
 
-The positions in geometry are in local coordinates of the [SelectionHandler] or [Selectable].
+几何信息中的位置使用 [SelectionHandler] 或 [Selectable] 的本地坐标。
 
 ## 构造函数
 
@@ -23,42 +23,48 @@ const SelectionGeometry({
 })
 ```
 
-Creates a selection geometry object.
+创建一个选区几何信息对象。
 
-If any of the [startSelectionPoint] and [endSelectionPoint] is not null, the [status] must not be [SelectionStatus.none].
+如果 [startSelectionPoint] 和 [endSelectionPoint] 中任意一个不为 null，则 [status] 不能为 [SelectionStatus.none]。
 
 ## 实例属性
 
 ### endSelectionPoint
-The geometry information at the selection end.
 
-This information is used for drawing mobile selection controls. The [SelectionPoint.localPosition] of the selection end is typically at the end of the selection highlight at where the end selection handle should be drawn.
+选区结束处的几何信息。
 
-The [SelectionPoint.handleType] should be [TextSelectionHandleType.right] for forward selection or [TextSelectionHandleType.left] for backward selection in most cases.
+此信息用于绘制移动端选择控件。选区结束处的 [SelectionPoint.localPosition] 通常位于选区高亮末尾，即结束选择控点应绘制的位置。
 
-Can be null if the selection end is offstage, for example, when the selection is outside of the viewport or is kept alive by a scrollable.
+在大多数情况下，正向选择时 [SelectionPoint.handleType] 应为 [TextSelectionHandleType.right]，反向选择时应为 [TextSelectionHandleType.left]。
+
+如果选区结束处不在显示区域内（例如选区位于视口之外，或被可滚动组件保持存活），则该值可以为 null。
 
 ### hasContent
-Whether there is any selectable content in the [Selectable] or [SelectionHandler].
+
+[Selectable] 或 [SelectionHandler] 中是否存在任何可选内容。
 
 ### hasSelection
-no setter
-Whether there is an ongoing selection.
+
+无设置器
+是否存在正在进行的选区。
 
 ### selectionRects
-The rects in the local coordinates of the containing [Selectable] that represent the selection if there is any.
+
+包含此选区的一组矩形（如果存在选区），使用所在 [Selectable] 的本地坐标。
 
 ### startSelectionPoint
-The geometry information at the selection start.
 
-This information is used for drawing mobile selection controls. The [SelectionPoint.localPosition] of the selection start is typically at the start of the selection highlight at where the start selection handle should be drawn.
+选区起始处的几何信息。
 
-The [SelectionPoint.handleType] should be [TextSelectionHandleType.left] for forward selection or [TextSelectionHandleType.right] for backward selection in most cases.
+此信息用于绘制移动端选择控件。选区起始处的 [SelectionPoint.localPosition] 通常位于选区高亮开头，即起始选择控点应绘制的位置。
 
-Can be null if the selection start is offstage, for example, when the selection is outside of the viewport or is kept alive by a scrollable.
+在大多数情况下，正向选择时 [SelectionPoint.handleType] 应为 [TextSelectionHandleType.left]，反向选择时应为 [TextSelectionHandleType.right]。
+
+如果选区起始处不在显示区域内（例如选区位于视口之外，或被可滚动组件保持存活），则该值可以为 null。
 
 ### status
-The status of ongoing selection in the [Selectable] or [SelectionHandler].
+
+[Selectable] 或 [SelectionHandler] 中正在进行的选区状态。
 
 ## 实例方法
 
@@ -74,5 +80,4 @@ SelectionGeometry copyWith({
 })
 ```
 
-Makes a copy of this object with the given values updated.
-
+复制此对象，并更新为给定的值。

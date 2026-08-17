@@ -3,9 +3,9 @@ title: RelayoutWhenSystemFontsChangeMixin
 slug: RelayoutWhenSystemFontsChangeMixin-mixin
 ---
 
-Mixin for [RenderObject] that will call [systemFontsDidChange] whenever the system fonts change.
+供 [RenderObject] 使用的 mixin，在系统字体发生变化时调用 [systemFontsDidChange]。
 
-System fonts can change when the OS installs or removes a font. Use this mixin if the [RenderObject] uses [TextPainter] or [Paragraph] to correctly update the text when it happens.
+系统字体可能会在操作系统安装或移除字体时发生变化。如果 [RenderObject] 使用了 [TextPainter] 或 [Paragraph]，应使用此 mixin，以便在这种情况发生时正确更新文本。
 
 ## 实例方法
 
@@ -15,11 +15,10 @@ System fonts can change when the OS installs or removes a font. Use this mixin i
 void systemFontsDidChange()
 ```
 
-A callback that is called when system fonts have changed.
+系统字体发生变化时调用的回调。
 
-The framework defers the invocation of the callback to the [SchedulerPhase.transientCallbacks] phase to ensure that the [RenderObject]'s text layout is still valid when user interactions are in progress (which usually take place during the [SchedulerPhase.idle] phase).
+框架会将该回调的调用推迟到 [SchedulerPhase.transientCallbacks] 阶段，以确保在用户交互进行期间（通常发生在 [SchedulerPhase.idle] 阶段），[RenderObject] 的文本布局仍然有效。
 
-By default, [markNeedsLayout] is called on the [RenderObject] implementing this mixin.
+默认情况下，会在实现此 mixin 的 [RenderObject] 上调用 [markNeedsLayout]。
 
-Subclass should override this method to clear any extra cache that depend on font-related metrics.
-
+子类应重写此方法，以清除任何依赖于字体相关度量的额外缓存。

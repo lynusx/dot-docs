@@ -3,16 +3,16 @@ title: CustomPainterSemantics
 slug: CustomPainterSemantics-class
 ---
 
-Contains properties describing information drawn in a rectangle contained by the [Canvas] used by a [CustomPaint].
+包含用于描述信息的属性，这些信息绘制在 [CustomPaint] 所使用的 [Canvas] 内的一个矩形区域中。
 
-This information is used, for example, by assistive technologies to improve the accessibility of applications.
+例如，辅助技术会使用这些信息来提升应用的无障碍性。
 
-Implement [CustomPainter.semanticsBuilder] to build the semantic description of the whole picture drawn by a [CustomPaint], rather than one particular rectangle.
+要为 [CustomPaint] 所绘制的整幅图像构建语义描述（而非某个特定矩形），请实现 [CustomPainter.semanticsBuilder]。
 
-See also:
+另请参阅：
 
-- [SemanticsNode], which is created using the properties of this class.
-- [CustomPainter], which creates instances of this class.
+- [SemanticsNode]，使用此类的属性创建而来。
+- [CustomPainter]，创建此类实例的类。
 
 ## 构造函数
 
@@ -28,38 +28,42 @@ const CustomPainterSemantics({
 })
 ```
 
-Creates semantics information describing a rectangle on a canvas.
+创建描述画布上某个矩形的语义信息。
 
 ## 实例属性
 
 ### key
-Identifies this object in a list of siblings.
 
-[SemanticsNode] inherits this key, so that when the list of nodes is updated, its nodes are updated from [CustomPainterSemantics] with matching keys.
+在兄弟对象列表中标识此对象。
 
-If this is null, the update algorithm does not guarantee which [SemanticsNode] will be updated using this instance.
+[SemanticsNode] 会继承此键，因此当节点列表更新时，其节点会根据具有匹配键的 [CustomPainterSemantics] 进行更新。
 
-This value is assigned to [SemanticsNode.key] during update.
+如果此值为 null，更新算法不保证哪个 [SemanticsNode] 会用此实例进行更新。
+
+更新时，此值会被赋给 [SemanticsNode.key]。
 
 ### properties
-Contains properties that are assigned to the [SemanticsNode] created or updated from this object.
 
-See also:
+包含从此对象创建或更新时赋给 [SemanticsNode] 的属性。
 
-- [Semantics], which is a widget that also uses [SemanticsProperties] to annotate.
+另请参阅：
+
+- [Semantics]，一个同样使用 [SemanticsProperties] 进行标注的组件。
 
 ### rect
-The location and size of the box on the canvas where this piece of semantic information applies.
 
-This value is assigned to [SemanticsNode.rect] during update.
+此语义信息所对应的画布上盒子的位置和大小。
+
+更新时，此值会被赋给 [SemanticsNode.rect]。
 
 ### tags
-Tags used by the parent [SemanticsNode] to determine the layout of the semantics tree.
 
-This value is assigned to [SemanticsNode.tags] during update.
+父级 [SemanticsNode] 用于确定语义树布局的标签。
+
+更新时，此值会被赋给 [SemanticsNode.tags]。
 
 ### transform
-The transform from the canvas' coordinate system to its parent's coordinate system.
 
-This value is assigned to [SemanticsNode.transform] during update.
+从画布坐标系到其父级坐标系的变换。
 
+更新时，此值会被赋给 [SemanticsNode.transform]。

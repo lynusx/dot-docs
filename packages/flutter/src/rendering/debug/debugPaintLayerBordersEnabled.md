@@ -3,5 +3,4 @@ title: debugPaintLayerBordersEnabled
 slug: debugPaintLayerBordersEnabled-variable
 ---
 
-Causes each Layer to paint a box around its bounds.
-
+使每个 Layer 在其边界处绘制一个方框。

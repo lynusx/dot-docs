@@ -3,9 +3,9 @@ title: RenderCustomSingleChildLayoutBox
 slug: RenderCustomSingleChildLayoutBox-class
 ---
 
-Defers the layout of its single child to a delegate.
+将其单个子组件的布局委托给一个委托对象（delegate）。
 
-The delegate can determine the layout constraints for the child and can decide where to position the child. The delegate can also determine the size of the parent, but the size of the parent cannot depend on the size of the child.
+该委托对象可以确定子组件的布局约束，并决定子组件的放置位置。该委托对象也可以确定父级的尺寸，但父级的尺寸不能依赖于子组件的尺寸。
 
 ## 构造函数
 
@@ -18,13 +18,13 @@ RenderCustomSingleChildLayoutBox({
 })
 ```
 
-Creates a render box that defers its layout to a delegate.
+创建一个将布局委托给委托对象的渲染盒（render box）。
 
-The [delegate] argument must not be null.
+[delegate] 参数不能为 null。
 
 ## 实例属性
 
 ### delegate
-no setter
-A delegate that controls this object's layout.
 
+无设置器（setter）
+控制此对象布局的委托对象。

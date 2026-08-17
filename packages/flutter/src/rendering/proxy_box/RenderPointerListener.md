@@ -3,15 +3,15 @@ title: RenderPointerListener
 slug: RenderPointerListener-class
 ---
 
-Calls callbacks in response to common pointer events.
+响应常见的指针事件调用相应回调。
 
-It responds to events that can construct gestures, such as when the pointer is pointer is pressed and moved, and then released or canceled.
+它会响应可以构成手势的事件，例如指针被按下、移动，然后释放或取消的过程。
 
-It does not respond to events that are exclusive to mouse, such as when the mouse enters and exits a region without pressing any buttons. For these events, use [RenderMouseRegion].
+它不会响应鼠标专属的事件，例如鼠标在未按下任何按键的情况下进入和移出某个区域。对于这类事件，请使用 [RenderMouseRegion]。
 
-If it has a child, defers to the child for sizing behavior.
+如果它有子级，则由子级决定其尺寸行为。
 
-If it does not have a child, grows to fit the parent-provided constraints.
+如果它没有子级，则会扩展以适应父级提供的约束。
 
 ## 构造函数
 
@@ -33,36 +33,44 @@ RenderPointerListener({
 })
 ```
 
-Creates a render object that forwards pointer events to callbacks.
+创建一个将指针事件转发给回调函数的渲染对象。
 
-The [behavior] argument defaults to [HitTestBehavior.deferToChild].
+[behavior] 参数默认为 [HitTestBehavior.deferToChild]。
 
 ## 实例属性
 
 ### onPointerCancel
-Called when the input from a pointer that triggered an [onPointerDown] is no longer directed towards this receiver.
+
+当触发了 [onPointerDown] 的指针的输入不再指向此接收者时调用。
 
 ### onPointerDown
-Called when a pointer comes into contact with the screen (for touch pointers), or has its button pressed (for mouse pointers) at this widget's location.
+
+当指针在此组件所在位置接触屏幕（对于触摸指针），或按下按键（对于鼠标指针）时调用。
 
 ### onPointerHover
-Called when a pointer that has not an [onPointerDown] changes position.
+
+当尚未触发 [onPointerDown] 的指针改变位置时调用。
 
 ### onPointerMove
-Called when a pointer that triggered an [onPointerDown] changes position.
+
+当触发了 [onPointerDown] 的指针改变位置时调用。
 
 ### onPointerPanZoomEnd
-Called when a pan/zoom finishes.
+
+当平移/缩放结束时调用。
 
 ### onPointerPanZoomStart
-Called when a pan/zoom begins such as from a trackpad gesture.
+
+当平移/缩放开始时调用，例如触控板手势。
 
 ### onPointerPanZoomUpdate
-Called when a pan/zoom is updated.
+
+当平移/缩放更新时调用。
 
 ### onPointerSignal
-Called when a pointer signal occurs over this object.
+
+当此对象上方发生指针信号时调用。
 
 ### onPointerUp
-Called when a pointer that triggered an [onPointerDown] is no longer in contact with the screen.
 
+当触发了 [onPointerDown] 的指针不再接触屏幕时调用。

@@ -3,7 +3,7 @@ title: BoxHitTestEntry
 slug: BoxHitTestEntry-class
 ---
 
-A hit test entry used by [RenderBox].
+[RenderBox] 使用的命中测试条目。
 
 ## 构造函数
 
@@ -13,10 +13,11 @@ A hit test entry used by [RenderBox].
 BoxHitTestEntry(T target, Offset localPosition)
 ```
 
-Creates a box hit test entry.
+创建一个盒命中测试条目。
 
 ## 实例属性
 
 ### localPosition
-The position of the hit test in the local coordinates of [target].
 
+命中测试位置在 [target] 本地坐标系中的坐标。
+</content>

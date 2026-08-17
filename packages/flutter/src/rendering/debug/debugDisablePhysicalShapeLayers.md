@@ -3,9 +3,8 @@ title: debugDisablePhysicalShapeLayers
 slug: debugDisablePhysicalShapeLayers-variable
 ---
 
-Setting to true will cause all physical modeling effects from the layer tree, such as shadows from elevations, to be ignored.
+设为 true 会导致图层树中的所有物理建模效果（例如由高度产生的阴影）被忽略。
 
-Can be used to check whether excessive use of physical models is affecting performance.
+可用于检查过度使用物理模型是否影响了性能。
 
-This will not reduce the number of [Layer] objects created; the compositing strategy is unaffected. It merely causes the physical shape layers to be skipped when building the scene.
-
+这不会减少创建的 [Layer] 对象数量，合成策略不受影响；它只是在构建场景时跳过物理形状图层。

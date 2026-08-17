@@ -3,7 +3,7 @@ title: ShapeBorderClipper
 slug: ShapeBorderClipper-class
 ---
 
-A [CustomClipper] that clips to the outer path of a [ShapeBorder].
+一个按 [ShapeBorder] 外部路径进行裁剪的 [CustomClipper]。
 
 ## 构造函数
 
@@ -16,19 +16,21 @@ const ShapeBorderClipper({
 })
 ```
 
-Creates a [ShapeBorder] clipper.
+创建一个 [ShapeBorder] 裁剪器。
 
-The [textDirection] argument must be provided non-null if [shape] has a text direction dependency (for example if it is expressed in terms of "start" and "end" instead of "left" and "right"). It may be null if the border will not need the text direction to paint itself.
+如果 [shape] 依赖文本方向（例如它是用 "start" 和 "end" 而非 "left" 和 "right" 来表达的），则必须提供非 null 的 [textDirection] 参数。如果该边框在绘制自身时不需要文本方向，则该参数可以为 null。
 
 ## 实例属性
 
 ### shape
-The shape border whose outer path this clipper clips to.
+
+此裁剪器裁剪其外部路径所依据的形状边框。
 
 ### textDirection
-The text direction to use for getting the outer path for [shape].
 
-[ShapeBorder]s can depend on the text direction (e.g having a "dent" towards the start of the shape).
+用于获取 [shape] 外部路径的文本方向。
+
+[ShapeBorder] 的形态可能依赖文本方向（例如在形状起始处带有一个"凹陷"）。
 
 ## 实例方法
 
@@ -38,6 +40,5 @@ The text direction to use for getting the outer path for [shape].
 Path getClip(Size size)
 ```
 
-override
-Returns the outer path of [shape] as the clip.
-
+重写
+返回 [shape] 的外部路径作为裁剪区域。

@@ -3,15 +3,15 @@ title: RenderAspectRatio
 slug: RenderAspectRatio-class
 ---
 
-Attempts to size the child to a specific aspect ratio.
+尝试将子组件的尺寸调整为特定的宽高比。
 
-The render object first tries the largest width permitted by the layout constraints. The height of the render object is determined by applying the given aspect ratio to the width, expressed as a ratio of width to height.
+该渲染对象首先尝试使用布局约束允许的最大宽度。渲染对象的高度通过将给定的宽高比应用于该宽度来确定，宽高比以宽度与高度的比值表示。
 
-For example, a 16:9 width:height aspect ratio would have a value of 16.0/9.0. If the maximum width is infinite, the initial width is determined by applying the aspect ratio to the maximum height.
+例如，16:9 的宽高比对应的值为 16.0/9.0。如果最大宽度为无穷大，初始宽度会通过将宽高比应用于最大高度来确定。
 
-Now consider a second example, this time with an aspect ratio of 2.0 and layout constraints that require the width to be between 0.0 and 100.0 and the height to be between 0.0 and 100.0. We'll select a width of 100.0 (the biggest allowed) and a height of 50.0 (to match the aspect ratio).
+现在考虑第二个例子：宽高比为 2.0，布局约束要求宽度介于 0.0 到 100.0 之间、高度介于 0.0 到 100.0 之间。此时会选择宽度 100.0（允许的最大值）和高度 50.0（以匹配宽高比）。
 
-In that same situation, if the aspect ratio is 0.5, we'll also select a width of 100.0 (still the biggest allowed) and we'll attempt to use a height of 200.0. Unfortunately, that violates the constraints because the child can be at most 100.0 pixels tall. The render object will then take that value and apply the aspect ratio again to obtain a width of 50.0. That width is permitted by the constraints and the child receives a width of 50.0 and a height of 100.0. If the width were not permitted, the render object would continue iterating through the constraints. If the render object does not find a feasible size after consulting each constraint, the render object will eventually select a size for the child that meets the layout constraints but fails to meet the aspect ratio constraints.
+在相同情况下，如果宽高比为 0.5，同样会选择宽度 100.0（仍是允许的最大值），并尝试使用高度 200.0。遗憾的是，这违反了约束，因为子组件的高度最多只能为 100.0 像素。此时渲染对象会取该高度值，再次应用宽高比以求得宽度 50.0。该宽度被约束所允许，于是子组件获得宽度 50.0 和高度 100.0。如果这个宽度也不被允许，渲染对象会继续在约束条件中迭代。如果渲染对象在遍历所有约束后仍未找到可行的尺寸，最终会为子组件选择一个满足布局约束、但不满足宽高比约束的尺寸。
 
 ## 构造函数
 
@@ -21,15 +21,15 @@ In that same situation, if the aspect ratio is 0.5, we'll also select a width of
 RenderAspectRatio({RenderBox? child, required double aspectRatio})
 ```
 
-Creates as render object with a specific aspect ratio.
+创建一个具有特定宽高比的渲染对象。
 
-The [aspectRatio] argument must be a finite, positive value.
+[aspectRatio] 参数必须是有限的正数。
 
 ## 实例属性
 
 ### aspectRatio
-no setter
-The aspect ratio to attempt to use.
 
-The aspect ratio is expressed as a ratio of width to height. For example, a 16:9 width:height aspect ratio would have a value of 16.0/9.0.
+无设置器
+尝试使用的宽高比。
 
+宽高比以宽度与高度的比值表示。例如，16:9 的宽高比对应的值为 16.0/9.0。

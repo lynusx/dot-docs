@@ -3,7 +3,7 @@ title: RenderAligningShiftedBox
 slug: RenderAligningShiftedBox-class
 ---
 
-Abstract class for one-child-layout render boxes that use a [AlignmentGeometry] to align their children.
+抽象类，用于使用 [AlignmentGeometry] 对齐子组件的单子布局渲染盒（render box）。
 
 ## 构造函数
 
@@ -17,36 +17,40 @@ RenderAligningShiftedBox({
 })
 ```
 
-Initializes member variables for subclasses.
+为子类初始化成员变量。
 
-The [textDirection] must be non-null if the [alignment] is direction-sensitive.
+如果 [alignment] 与方向相关，则 [textDirection] 不能为 null。
 
 ## 实例属性
 
 ### alignment
-no setter
-How to align the child.
 
-The x and y values of the alignment control the horizontal and vertical alignment, respectively. An x value of -1.0 means that the left edge of the child is aligned with the left edge of the parent whereas an x value of 1.0 means that the right edge of the child is aligned with the right edge of the parent. Other values interpolate (and extrapolate) linearly. For example, a value of 0.0 means that the center of the child is aligned with the center of the parent.
+无设置器（setter）
+如何对齐子组件。
 
-If this is set to an [AlignmentDirectional] object, then [textDirection] must not be null.
+对齐方式的 x 值和 y 值分别控制水平对齐和垂直对齐。x 值为 -1.0 表示子组件的左边缘与父级的左边缘对齐，而 x 值为 1.0 表示子组件的右边缘与父级的右边缘对齐。其他值按线性方式进行插值（及外插）。例如，值为 0.0 表示子组件的中心与父级的中心对齐。
+
+如果将其设置为 [AlignmentDirectional] 对象，则 [textDirection] 不能为 null。
 
 ### alignment
-Sets the alignment to a new value, and triggers a layout update.
+
+将对齐方式设置为新值，并触发布局更新。
 
 ### resolvedAlignment
-no setter
-The [Alignment] to use for aligning the child.
 
-This is the [alignment] resolved against [textDirection]. Subclasses should use [resolvedAlignment] instead of [alignment] directly, for computing the child's offset.
+无设置器（setter）
+用于对齐子组件的 [Alignment]。
 
-The [performLayout] method will be called when the value changes.
+这是根据 [textDirection] 解析后的 [alignment]。子类在计算子组件的偏移量时，应使用 [resolvedAlignment] 而非直接使用 [alignment]。
+
+该值发生变化时会调用 [performLayout] 方法。
 
 ### textDirection
-no setter
-The text direction with which to resolve [alignment].
 
-This may be changed to null, but only after [alignment] has been changed to a value that does not depend on the direction.
+无设置器（setter）
+用于解析 [alignment] 的文本方向。
+
+此值可以被更改为 null，但前提是 [alignment] 已被更改为不依赖方向的值。
 
 ## 实例方法
 
@@ -56,9 +60,8 @@ This may be changed to null, but only after [alignment] has been changed to a va
 void alignChild()
 ```
 
-Apply the current [alignment] to the [child].
+将当前的 [alignment] 应用于 [child]。
 
-Subclasses should call this method if they have a child, to have this class perform the actual alignment. If there is no child, do not call this method.
+如果子类具有子组件，应调用此方法，以让此类执行实际的对齐操作。如果没有子组件，则不要调用此方法。
 
-This method must be called after the child has been laid out and this object's own size has been set.
-
+此方法必须在子组件完成布局、且此对象自身的尺寸已设置之后调用。

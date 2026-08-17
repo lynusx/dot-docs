@@ -3,7 +3,7 @@ title: ViewConfiguration
 slug: ViewConfiguration-class
 ---
 
-The layout constraints for the root render object.
+根渲染对象的布局约束。
 
 ## 构造函数
 
@@ -23,11 +23,11 @@ const ViewConfiguration({
 })
 ```
 
-Creates a view configuration.
+创建一个视图配置。
 
-By default, the view has [logicalConstraints] and [physicalConstraints] with all dimensions set to zero (i.e. the view is forced to [Size.zero]) and a [devicePixelRatio] of 1.0.
+默认情况下，视图的 [logicalConstraints] 和 [physicalConstraints] 各维度都设为零（即该视图被强制设为 [Size.zero]），[devicePixelRatio] 为 1.0。
 
-[ViewConfiguration.fromView] is a more convenient way for deriving a [ViewConfiguration] from a given [ui.FlutterView].
+[ViewConfiguration.fromView] 是从给定 [ui.FlutterView] 推导 [ViewConfiguration] 更便捷的方式。
 
 ### fromView
 
@@ -35,22 +35,25 @@ By default, the view has [logicalConstraints] and [physicalConstraints] with all
 ViewConfiguration.fromView(ui.FlutterView view)
 ```
 
-Creates a view configuration for the provided [ui.FlutterView].
+为提供的 [ui.FlutterView] 创建一个视图配置。
 
 ## 实例属性
 
 ### devicePixelRatio
-The pixel density of the output surface.
+
+输出表面的像素密度。
 
 ### logicalConstraints
-The constraints of the output surface in logical pixel.
 
-The constraints are passed to the child of the root render object.
+输出表面以逻辑像素表示的约束。
+
+该约束会被传给根渲染对象的子级。
 
 ### physicalConstraints
-The constraints of the output surface in physical pixel.
 
-These constraints are enforced in [toPhysicalSize] when translating the logical size of the root render object back to physical pixels for the [ui.FlutterView.render] method.
+输出表面以物理像素表示的约束。
+
+在 [toPhysicalSize] 中，将根渲染对象的逻辑尺寸转换回供 [ui.FlutterView.render] 方法使用的物理像素时，会强制施加此约束。
 
 ## 实例方法
 
@@ -60,7 +63,7 @@ These constraints are enforced in [toPhysicalSize] when translating the logical 
 bool shouldUpdateMatrix(ViewConfiguration oldConfiguration)
 ```
 
-Returns whether [toMatrix] would return a different value for this configuration than it would for the given `oldConfiguration`.
+判断对于此配置，[toMatrix] 返回的值是否会与给定 `oldConfiguration` 对应的值不同。
 
 ### toMatrix
 
@@ -68,9 +71,9 @@ Returns whether [toMatrix] would return a different value for this configuration
 Matrix4 toMatrix()
 ```
 
-Creates a transformation matrix that applies the [devicePixelRatio].
+创建一个应用了 [devicePixelRatio] 的变换矩阵。
 
-The matrix translates points from the local coordinate system of the app (in logical pixels) to the global coordinate system of the [ui.FlutterView] (in physical pixels).
+该矩阵将点从应用的本地坐标系（以逻辑像素为单位）转换到 [ui.FlutterView] 的全局坐标系（以物理像素为单位）。
 
 ### toPhysicalSize
 
@@ -78,9 +81,8 @@ The matrix translates points from the local coordinate system of the app (in log
 Size toPhysicalSize(Size logicalSize)
 ```
 
-Transforms the provided [Size] in logical pixels to physical pixels.
+将以逻辑像素表示的给定 [Size] 转换为物理像素。
 
-The [ui.FlutterView.render] method accepts only sizes in physical pixels, but the framework operates in logical pixels. This method is used to transform the logical size calculated for a [RenderView] back to a physical size suitable to be passed to [ui.FlutterView.render].
+[ui.FlutterView.render] 方法只接受以物理像素表示的尺寸，但框架以逻辑像素运作。此方法用于将为 [RenderView] 计算出的逻辑尺寸转换回适合传给 [ui.FlutterView.render] 的物理尺寸。
 
-By default, this method just multiplies the provided [Size] with the [devicePixelRatio] and constraints the results to the [physicalConstraints].
-
+默认情况下，此方法只是将给定的 [Size] 乘以 [devicePixelRatio]，并将结果约束在 [physicalConstraints] 范围内。

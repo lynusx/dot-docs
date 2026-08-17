@@ -3,20 +3,20 @@ title: RenderSliverFixedExtentBoxAdaptor
 slug: RenderSliverFixedExtentBoxAdaptor-class
 ---
 
-A sliver that contains multiple box children that have the explicit extent in the main axis.
+一个包含多个盒子子组件的 Sliver，这些子组件在主轴方向上具有显式的范围（extent）。
 
-[RenderSliverFixedExtentBoxAdaptor] places its children in a linear array along the main axis. Each child is forced to have the returned value of [itemExtentBuilder] when the [itemExtentBuilder] is non-null or the [itemExtent] when [itemExtentBuilder] is null in the main axis and the [SliverConstraints.crossAxisExtent] in the cross axis.
+[RenderSliverFixedExtentBoxAdaptor] 沿主轴方向以线性数组的形式排列其子组件。每个子组件在主轴方向上都被强制设置为：当 [itemExtentBuilder] 非 null 时使用 [itemExtentBuilder] 的返回值，当 [itemExtentBuilder] 为 null 时使用 [itemExtent]；在交叉轴方向上则被强制设置为 [SliverConstraints.crossAxisExtent]。
 
-Subclasses should override [itemExtent] or [itemExtentBuilder] to control the size of the children in the main axis. For a concrete subclass with a configurable [itemExtent], see [RenderSliverFixedExtentList] or [RenderSliverVariedExtentList].
+子类应重写 [itemExtent] 或 [itemExtentBuilder] 来控制子组件在主轴方向上的尺寸。关于具有可配置 [itemExtent] 的具体子类，请参阅 [RenderSliverFixedExtentList] 或 [RenderSliverVariedExtentList]。
 
-[RenderSliverFixedExtentBoxAdaptor] is more efficient than [RenderSliverList] because [RenderSliverFixedExtentBoxAdaptor] does not need to perform layout on its children to obtain their extent in the main axis.
+[RenderSliverFixedExtentBoxAdaptor] 比 [RenderSliverList] 更高效，因为 [RenderSliverFixedExtentBoxAdaptor] 无需对其子组件执行布局即可获得它们在主轴方向上的范围。
 
-See also:
+另请参阅：
 
-- [RenderSliverFixedExtentList], which has a configurable [itemExtent].
-- [RenderSliverFillViewport], which determines the [itemExtent] based on [SliverConstraints.viewportMainAxisExtent].
-- [RenderSliverFillRemaining], which determines the [itemExtent] based on [SliverConstraints.remainingPaintExtent].
-- [RenderSliverList], which does not require its children to have the same extent in the main axis.
+- [RenderSliverFixedExtentList]，具有可配置的 [itemExtent]。
+- [RenderSliverFillViewport]，根据 [SliverConstraints.viewportMainAxisExtent] 确定 [itemExtent]。
+- [RenderSliverFillRemaining]，根据 [SliverConstraints.remainingPaintExtent] 确定 [itemExtent]。
+- [RenderSliverList]，不要求其子组件在主轴方向上具有相同的范围。
 
 ## 构造函数
 
@@ -28,27 +28,30 @@ RenderSliverFixedExtentBoxAdaptor({
 })
 ```
 
-Creates a sliver that contains multiple box children that have the same extent in the main axis.
+创建一个包含多个盒子子组件的 Sliver，这些子组件在主轴方向上具有相同的范围。
 
 ## 实例属性
 
 ### itemExtent
-no setter
-The main-axis extent of each item.
 
-If this is non-null, the [itemExtentBuilder] must be null. If this is null, the [itemExtentBuilder] must be non-null.
+无设置器（setter）
+每个条目在主轴方向上的范围。
+
+如果此值非 null，则 [itemExtentBuilder] 必须为 null。如果此值为 null，则 [itemExtentBuilder] 必须非 null。
 
 ### itemExtentBuilder
-no setter
-The main-axis extent builder of each item.
 
-If this is non-null, the [itemExtent] must be null. If this is null, the [itemExtent] must be non-null.
+无设置器（setter）
+每个条目在主轴方向上的范围构建器。
+
+如果此值非 null，则 [itemExtent] 必须为 null。如果此值为 null，则 [itemExtent] 必须非 null。
 
 ### layoutDimensions
-no setter
-The layout dimensions for the sliver.
 
-If the sliver has not been laid out yet, this returns a [SliverLayoutDimensions] based on the current [constraints].
+无设置器（setter）
+该 Sliver 的布局尺寸。
+
+如果该 Sliver 尚未完成布局，此值会返回一个基于当前 [constraints] 的 [SliverLayoutDimensions]。
 
 ## 实例方法
 
@@ -65,17 +68,17 @@ double computeMaxScrollOffset(
 )
 ```
 
-Called to obtain a precise measure of the total scrollable extents of this object.
+调用此方法可获得此对象总可滚动范围的精确度量值。
 
-Must return the precise total distance from the start of the child with the earliest possible index to the end of the child with the last possible index.
+必须返回从可能的最早索引的子组件起始位置到可能的最后索引的子组件结束位置之间的精确总距离。
 
-This is used when no child is available for the index corresponding to the current scroll offset, to determine the precise dimensions of the sliver. It must return a precise value. It will not be called if the [childManager] returns an infinite number of children for positive indices.
+当没有子组件可用于对应当前滚动偏移量的索引时，会使用此方法来确定该 Sliver 的精确尺寸。它必须返回一个精确的值。如果 [childManager] 为正索引返回无限数量的子组件，则不会调用此方法。
 
-If [itemExtentBuilder] is null, multiplies the [itemExtent] by the number of children reported by [RenderSliverBoxChildManager.childCount]. If [itemExtentBuilder] is non-null, sum the extents of the first [RenderSliverBoxChildManager.childCount] children.
+如果 [itemExtentBuilder] 为 null，则将 [itemExtent] 乘以 [RenderSliverBoxChildManager.childCount] 报告的子组件数量。如果 [itemExtentBuilder] 非 null，则对前 [RenderSliverBoxChildManager.childCount] 个子组件的范围求和。
 
-See also:
+另请参阅：
 
-- [estimateMaxScrollOffset], which is similar but may provide inaccurate values.
+- [estimateMaxScrollOffset]，与此方法类似，但可能提供不准确的值。
 
 ### estimateMaxScrollOffset
 
@@ -89,15 +92,15 @@ double estimateMaxScrollOffset(
 })
 ```
 
-Called to estimate the total scrollable extents of this object.
+调用此方法可估算此对象的总可滚动范围。
 
-Must return the total distance from the start of the child with the earliest possible index to the end of the child with the last possible index.
+必须返回从可能的最早索引的子组件起始位置到可能的最后索引的子组件结束位置之间的总距离。
 
-By default, defers to [RenderSliverBoxChildManager.estimateMaxScrollOffset].
+默认情况下，委托给 [RenderSliverBoxChildManager.estimateMaxScrollOffset]。
 
-See also:
+另请参阅：
 
-- [computeMaxScrollOffset], which is similar but must provide a precise value.
+- [computeMaxScrollOffset]，与此方法类似，但必须提供精确的值。
 
 ### getMaxChildIndexForScrollOffset
 
@@ -112,11 +115,11 @@ int getMaxChildIndexForScrollOffset(
 )
 ```
 
-The maximum child index that is visible at the given scroll offset.
+在给定滚动偏移量下可见的最大子组件索引。
 
-This function uses the returned value of [itemExtentBuilder] or the [itemExtent] to avoid recomputing item size repeatedly during layout.
+此函数使用 [itemExtentBuilder] 的返回值或 [itemExtent]，以避免在布局期间重复计算条目尺寸。
 
-By default, returns a value consistent with the children being placed in order, without gaps, starting from layout offset zero.
+默认情况下，返回的值与子组件从布局偏移量零开始、按顺序、无间隙排列的结果保持一致。
 
 ### getMinChildIndexForScrollOffset
 
@@ -131,11 +134,11 @@ int getMinChildIndexForScrollOffset(
 )
 ```
 
-The minimum child index that is visible at the given scroll offset.
+在给定滚动偏移量下可见的最小子组件索引。
 
-This function uses the returned value of [itemExtentBuilder] or the [itemExtent] to avoid recomputing item size repeatedly during layout.
+此函数使用 [itemExtentBuilder] 的返回值或 [itemExtent]，以避免在布局期间重复计算条目尺寸。
 
-By default, returns a value consistent with the children being placed in order, without gaps, starting from layout offset zero.
+默认情况下，返回的值与子组件从布局偏移量零开始、按顺序、无间隙排列的结果保持一致。
 
 ### indexToLayoutOffset
 
@@ -150,9 +153,8 @@ double indexToLayoutOffset(
 )
 ```
 
-The layout offset for the child with the given index.
+具有给定索引的子组件的布局偏移量。
 
-This function uses the returned value of [itemExtentBuilder] or the [itemExtent] to avoid recomputing item size repeatedly during layout.
+此函数使用 [itemExtentBuilder] 的返回值或 [itemExtent]，以避免在布局期间重复计算条目尺寸。
 
-By default, places the children in order, without gaps, starting from layout offset zero.
-
+默认情况下，将子组件从布局偏移量零开始、按顺序、无间隙地排列。

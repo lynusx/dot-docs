@@ -8,9 +8,8 @@ typedef SemanticsBuilderCallback =
     List<CustomPainterSemantics> Function(Size size)
 ```
 
-Signature of the function returned by [CustomPainter.semanticsBuilder].
+[CustomPainter.semanticsBuilder] 返回的函数的签名。
 
-Builds semantics information describing the picture drawn by a [CustomPainter]. Each [CustomPainterSemantics] in the returned list is converted into a [SemanticsNode] by copying its properties.
+构建描述 [CustomPainter] 所绘图像的语义信息。返回列表中的每个 [CustomPainterSemantics] 会通过复制其属性转换为一个 [SemanticsNode]。
 
-The returned list must not be mutated after this function completes. To change the semantic information, the function must return a new list instead.
-
+此函数完成后，不得再修改返回的列表。若要更改语义信息，该函数必须返回一个新的列表。

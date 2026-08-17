@@ -3,11 +3,11 @@ title: TableColumnWidth
 slug: TableColumnWidth-class
 ---
 
-Base class to describe how wide a column in a [RenderTable] should be.
+用于描述 [RenderTable] 中某列应有多宽的基类。
 
-To size a column to a specific number of pixels, use a [FixedColumnWidth]. This is the cheapest way to size a column.
+要将列的尺寸设为特定的像素数，请使用 [FixedColumnWidth]，这是为列设置尺寸最廉价的方式。
 
-Other algorithms that are relatively cheap include [FlexColumnWidth], which distributes the space equally among the flexible columns, [FractionColumnWidth], which sizes a column based on the size of the table's container.
+其他开销相对较小的算法还包括：[FlexColumnWidth]，将空间平均分配给各弹性列；[FractionColumnWidth]，根据表格容器的尺寸来确定列的尺寸。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ Other algorithms that are relatively cheap include [FlexColumnWidth], which dist
 const TableColumnWidth()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 实例方法
 
@@ -27,9 +27,9 @@ Abstract const constructor. This constructor enables subclasses to provide const
 double? flex(Iterable<RenderBox> cells)
 ```
 
-The flex factor to apply to the cell if there is any room left over when laying out the table. The remaining space is distributed to any columns with flex in proportion to their flex value (higher values get more space).
+布局表格时如果有剩余空间，应用于该单元格的弹性系数。剩余空间会按弹性值的比例分配给具有弹性的列（值越大分配到的空间越多）。
 
-The `cells` argument is an iterable that provides all the cells in the table for this column. Walking the cells is by definition O(N), so algorithms that do that should be considered expensive.
+`cells` 参数是一个可迭代对象，提供了该列在表格中的所有单元格。遍历这些单元格的复杂度按定义为 O(N)，因此这样做的算法应被视为开销较大。
 
 ### maxIntrinsicWidth
 
@@ -40,11 +40,11 @@ double maxIntrinsicWidth(
 )
 ```
 
-The ideal width that the column should have. This must be equal to or greater than the [minIntrinsicWidth]. The column might be bigger than this width, e.g. if the column is flexible or if the table's width ends up being forced to be bigger than the sum of all the maxIntrinsicWidth values.
+该列应有的理想宽度。此值必须大于或等于 [minIntrinsicWidth]。该列可能比此宽度更宽，例如当该列是弹性的，或者表格的宽度最终被强制大于所有 maxIntrinsicWidth 值之和时。
 
-The `cells` argument is an iterable that provides all the cells in the table for this column. Walking the cells is by definition O(N), so algorithms that do that should be considered expensive.
+`cells` 参数是一个可迭代对象，提供了该列在表格中的所有单元格。遍历这些单元格的复杂度按定义为 O(N)，因此这样做的算法应被视为开销较大。
 
-The `containerWidth` argument is the `maxWidth` of the incoming constraints for the table, and might be infinite.
+`containerWidth` 参数是表格传入约束的 `maxWidth`，可能为无穷大。
 
 ### minIntrinsicWidth
 
@@ -55,9 +55,8 @@ double minIntrinsicWidth(
 )
 ```
 
-The smallest width that the column can have.
+该列可以拥有的最小宽度。
 
-The `cells` argument is an iterable that provides all the cells in the table for this column. Walking the cells is by definition O(N), so algorithms that do that should be considered expensive.
+`cells` 参数是一个可迭代对象，提供了该列在表格中的所有单元格。遍历这些单元格的复杂度按定义为 O(N)，因此这样做的算法应被视为开销较大。
 
-The `containerWidth` argument is the `maxWidth` of the incoming constraints for the table, and might be infinite.
-
+`containerWidth` 参数是表格传入约束的 `maxWidth`，可能为无穷大。

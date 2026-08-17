@@ -3,20 +3,20 @@ title: TextureBox
 slug: TextureBox-class
 ---
 
-A rectangle upon which a backend texture is mapped.
+一个映射了后端纹理的矩形。
 
-Backend textures are images that can be applied (mapped) to an area of the Flutter view. They are created, managed, and updated using a platform-specific texture registry. This is typically done by a plugin that integrates with host platform video player, camera, or OpenGL APIs, or similar image sources.
+后端纹理是可以应用（映射）到 Flutter 视图某个区域的图像。它们通过特定平台的纹理注册表创建、管理和更新。这通常由与宿主平台视频播放器、摄像头、OpenGL API 或类似图像源集成的插件完成。
 
-A texture box refers to its backend texture using an integer ID. Texture IDs are obtained from the texture registry and are scoped to the Flutter view. Texture IDs may be reused after deregistration, at the discretion of the registry. The use of texture IDs currently unknown to the registry will silently result in a blank rectangle.
+纹理盒使用一个整数 ID 来引用其后端纹理。纹理 ID 从纹理注册表获取，作用域限定于该 Flutter 视图。纹理注销后，其 ID 可能会被复用，具体取决于注册表的实现。使用注册表当前未知的纹理 ID，会静默地得到一个空白矩形。
 
-Texture boxes are repainted autonomously as dictated by the backend (e.g. on arrival of a video frame). Such repainting generally does not involve executing Dart code.
+纹理盒会按后端的指示自主重绘（例如在新视频帧到达时）。这类重绘通常不涉及执行 Dart 代码。
 
-The size of the rectangle is determined by the parent, and the texture is automatically scaled to fit.
+该矩形的尺寸由父级决定，纹理会自动缩放以适应该尺寸。
 
-See also:
+另请参阅：
 
-- [TextureRegistry](/javadoc/io/flutter/view/TextureRegistry.html) for how to create and manage backend textures on Android.
-- [TextureRegistry Protocol](/ios-embedder/protocol_flutter_texture_registry-p.html) for how to create and manage backend textures on iOS.
+- [TextureRegistry](/javadoc/io/flutter/view/TextureRegistry.html)，了解如何在 Android 上创建和管理后端纹理。
+- [TextureRegistry Protocol](/ios-embedder/protocol_flutter_texture_registry-p.html)，了解如何在 iOS 上创建和管理后端纹理。
 
 ## 构造函数
 
@@ -30,19 +30,21 @@ TextureBox({
 })
 ```
 
-Creates a box backed by the texture identified by [textureId], and use [filterQuality] to set texture's [FilterQuality].
+创建一个由 [textureId] 标识的纹理支撑的盒子，并使用 [filterQuality] 设置纹理的 [FilterQuality]。
 
 ## 实例属性
 
 ### filterQuality
+
 no setter
 {@macro flutter.widgets.Texture.filterQuality}
 
 ### freeze
+
 no setter
-When true the texture will not be updated with new frames.
+为 true 时，该纹理不会被新帧更新。
 
 ### textureId
-no setter
-The identity of the backend texture.
 
+no setter
+后端纹理的标识。

@@ -3,11 +3,11 @@ title: FollowerLayer
 slug: FollowerLayer-class
 ---
 
-A composited layer that applies a transformation matrix to its children such that they are positioned to match a [LeaderLayer].
+一个组合图层（composited layer），为其子节点应用一个变换矩阵，使它们的位置与某个 [LeaderLayer] 相匹配。
 
-If any of the ancestors of this layer have a degenerate matrix (e.g. scaling by zero), then the [FollowerLayer] will not be able to transform its child to the coordinate space of the [LeaderLayer].
+如果此图层的任何祖先节点具有退化矩阵（degenerate matrix，例如缩放系数为零），那么 [FollowerLayer] 将无法把其子节点变换到 [LeaderLayer] 的坐标空间中。
 
-A [linkedOffset] property can be provided to further offset the child layer from the leader layer, for example if the child is to follow the linked layer at a distance rather than directly overlapping it.
+可以提供 [linkedOffset] 属性，进一步使子图层相对领导者图层（leader layer）产生偏移，例如子节点需要与被链接的图层保持一定距离跟随，而不是直接重叠。
 
 ## 构造函数
 
@@ -22,56 +22,61 @@ FollowerLayer({
 })
 ```
 
-Creates a follower layer.
+创建一个跟随者图层（follower layer）。
 
-The [unlinkedOffset], [linkedOffset], and [showWhenUnlinked] properties must be non-null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[unlinkedOffset]、[linkedOffset] 和 [showWhenUnlinked] 属性必须非空。
 
 ## 实例属性
 
 ### alwaysNeedsAddToScene
+
 override
 no setter
 {@template flutter.rendering.FollowerLayer.alwaysNeedsAddToScene}
-This disables retained rendering.
+这会禁用保留渲染（retained rendering）。
 
-A [FollowerLayer] copies changes from a [LeaderLayer] that could be anywhere in the Layer tree, and that leader layer could change without notifying the follower layer. Therefore we have to always call a follower layer's [addToScene]. In order to call follower layer's [addToScene], leader layer's [addToScene] must be called first so leader layer must also be considered as [alwaysNeedsAddToScene].
+[FollowerLayer] 会复制来自某个 [LeaderLayer] 的变化，而该领导者图层可能位于图层树中的任意位置，并且它的变化不会通知到跟随者图层。因此我们必须总是调用跟随者图层的 [addToScene]。而要调用跟随者图层的 [addToScene]，就必须先调用领导者图层的 [addToScene]，所以领导者图层也必须被视为 [alwaysNeedsAddToScene]。
 {@endtemplate}
 
 ### link
-The link to the [LeaderLayer].
 
-The same object should be provided to a [LeaderLayer] that is earlier in the layer tree. When this layer is composited, it will apply a transform that moves its children to match the position of the [LeaderLayer].
+到 [LeaderLayer] 的链接。
+
+应该向图层树中位置更靠前的某个 [LeaderLayer] 提供同一个对象。当此图层被合成时，会应用一个变换，将其子节点移动到与该 [LeaderLayer] 相匹配的位置。
 
 ### linkedOffset
-Offset from the origin of the leader layer to the origin of the child layers, used when the layer is linked to a [LeaderLayer].
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
+当此图层链接到某个 [LeaderLayer] 时使用的偏移量，即从领导者图层的原点到子图层原点的偏移。
 
-The [linkedOffset] property must be non-null before the compositing phase of the pipeline.
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。
 
-See also:
+在合成管线的合成阶段之前，[linkedOffset] 属性必须非空。
 
-- [unlinkedOffset], for when the layer is not linked.
+另请参阅：
+
+- [unlinkedOffset]，用于此图层未链接的情况。
 
 ### showWhenUnlinked
-Whether to show the layer's contents when the [link] does not point to a [LeaderLayer].
 
-When the layer is linked, children layers are positioned such that they have the same global position as the linked [LeaderLayer].
+当 [link] 未指向任何 [LeaderLayer] 时，是否显示此图层的内容。
 
-When the layer is not linked, then: if [showWhenUnlinked] is true, children are positioned as if the [FollowerLayer] was a [ContainerLayer]; if it is false, then children are hidden.
+当此图层已链接时，子图层的位置会被设置为与被链接的 [LeaderLayer] 具有相同的全局位置。
 
-The [showWhenUnlinked] property must be non-null before the compositing phase of the pipeline.
+当此图层未链接时：如果 [showWhenUnlinked] 为 true，子节点的位置就如同 [FollowerLayer] 是一个 [ContainerLayer] 一样；如果为 false，则子节点会被隐藏。
+
+在合成管线的合成阶段之前，[showWhenUnlinked] 属性必须非空。
 
 ### unlinkedOffset
-Offset from parent in the parent's coordinate system, used when the layer is not linked to a [LeaderLayer].
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
+当此图层未链接到任何 [LeaderLayer] 时使用的偏移量，即在父级坐标系中相对父节点的偏移。
 
-The [unlinkedOffset] property must be non-null before the compositing phase of the pipeline.
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。
 
-See also:
+在合成管线的合成阶段之前，[unlinkedOffset] 属性必须非空。
 
-- [linkedOffset], for when the layers are linked.
+另请参阅：
+
+- [linkedOffset]，用于图层已链接的情况。
 
 ## 实例方法
 
@@ -81,9 +86,8 @@ See also:
 Matrix4? getLastTransform()
 ```
 
-The transform that was used during the last composition phase.
+上一次合成阶段所使用的变换。
 
-If the [link] was not linked to a [LeaderLayer], or if this layer has a degenerate matrix applied, then this will be null.
+如果 [link] 未链接到任何 [LeaderLayer]，或者此图层被应用了退化矩阵，则此值为空。
 
-This method returns a new [Matrix4] instance each time it is invoked.
-
+每次调用此方法时都会返回一个新的 [Matrix4] 实例。

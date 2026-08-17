@@ -3,9 +3,9 @@ title: SliverHitTestEntry
 slug: SliverHitTestEntry-class
 ---
 
-A hit test entry used by [RenderSliver].
+供 [RenderSliver] 使用的命中测试条目。
 
-The coordinate system used by this hit test entry is relative to the [AxisDirection] of the target sliver.
+此命中测试条目所使用的坐标系相对于目标 sliver 的 [AxisDirection]。
 
 ## 构造函数
 
@@ -19,17 +19,18 @@ SliverHitTestEntry(
 })
 ```
 
-Creates a sliver hit test entry.
+创建一个 sliver 命中测试条目。
 
 ## 实例属性
 
 ### crossAxisPosition
-The distance to the hit point in the axis opposite the [SliverConstraints.axis].
 
-If the cross axis is horizontal (i.e. the [SliverConstraints.axisDirection] is either [AxisDirection.down] or [AxisDirection.up]), then the [crossAxisPosition] is a distance from the left edge of the sliver. If the cross axis is vertical (i.e. the [SliverConstraints.axisDirection] is either [AxisDirection.right] or [AxisDirection.left]), then the [crossAxisPosition] is a distance from the top edge of the sliver.
+到命中点在与 [SliverConstraints.axis] 相反的轴上的距离。
 
-This is always a distance from the left or top of the parent, never a distance from the right or bottom.
+如果交叉轴是水平方向（即 [SliverConstraints.axisDirection] 为 [AxisDirection.down] 或 [AxisDirection.up]），那么 [crossAxisPosition] 是从该 sliver 左边缘算起的距离。如果交叉轴是垂直方向（即 [SliverConstraints.axisDirection] 为 [AxisDirection.right] 或 [AxisDirection.left]），那么 [crossAxisPosition] 是从该 sliver 顶边缘算起的距离。
+
+此值始终是从父级左侧或顶部算起的距离，而不是从右侧或底部算起的距离。
 
 ### mainAxisPosition
-The distance in the [AxisDirection] from the edge of the sliver's painted area (as given by the [SliverConstraints.scrollOffset]) to the hit point. This can be an unusual direction, for example in the [AxisDirection.up] case this is a distance from the _bottom_ of the sliver's painted area.
 
+沿 [AxisDirection] 方向，从该 sliver 已绘制区域边缘（由 [SliverConstraints.scrollOffset] 给出）到命中点的距离。这个方向可能不太符合直觉，例如在 [AxisDirection.up] 的情况下，这是从该 sliver 已绘制区域 _底部_ 算起的距离。

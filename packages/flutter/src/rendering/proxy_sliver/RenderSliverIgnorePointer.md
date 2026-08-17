@@ -3,13 +3,13 @@ title: RenderSliverIgnorePointer
 slug: RenderSliverIgnorePointer-class
 ---
 
-A render object that is invisible during hit testing.
+一个在命中测试（hit test）期间不可见的渲染对象。
 
-When [ignoring] is true, this render object (and its subtree) is invisible to hit testing. It still consumes space during layout and paints its sliver child as usual. It just cannot be the target of located events, because its render object returns false from [hitTest].
+当 [ignoring] 为 true 时，此渲染对象（及其子树）在命中测试中不可见。它仍会在布局期间占用空间，并像往常一样绘制其 Sliver 子组件，只是无法成为定位事件的目标，因为其渲染对象的 [hitTest] 会返回 false。
 
-## Semantics
+## 语义
 
-Using this class may also affect how the semantics subtree underneath is collected.
+使用此类也可能影响下方语义子树的收集方式。
 
 {@macro flutter.widgets.IgnorePointer.semantics}
 
@@ -31,21 +31,22 @@ RenderSliverIgnorePointer({
 })
 ```
 
-Creates a render object that is invisible to hit testing.
+创建一个在命中测试中不可见的渲染对象。
 
 ## 实例属性
 
 ### ignoring
-no setter
-Whether this render object is ignored during hit testing.
 
-Regardless of whether this render object is ignored during hit testing, it will still consume space during layout and be visible during painting.
+无设置器（setter）
+此渲染对象在命中测试期间是否被忽略。
+
+无论此渲染对象在命中测试期间是否被忽略，它都仍会在布局期间占用空间，并在绘制期间保持可见。
 
 {@macro flutter.widgets.IgnorePointer.semantics}
 
 ### ignoringSemantics
-no setter
-Whether the semantics of this render object is ignored when compiling the semantics tree.
+
+无设置器（setter）
+在编译语义树时，是否忽略此渲染对象的语义。
 
 {@macro flutter.widgets.IgnorePointer.ignoringSemantics}
-

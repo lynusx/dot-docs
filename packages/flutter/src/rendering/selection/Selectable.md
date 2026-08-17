@@ -3,30 +3,33 @@ title: Selectable
 slug: Selectable-mixin
 ---
 
-A mixin that can be selected by users when under a [SelectionArea] widget.
+一个混入（mixin），使内容在处于 [SelectionArea] 组件下时可被用户选中。
 
-This object receives selection events and the [value] must reflect the current selection in this [Selectable]. The object must also notify its listener if the [value] ever changes.
+此对象接收选择事件，且其 [value] 必须反映此 [Selectable] 当前的选区状态。当 [value] 发生变化时，该对象还必须通知其监听器。
 
-This object is responsible for drawing the selection highlight.
+此对象负责绘制选区高亮。
 
-In order to receive the selection event, the mixer needs to register itself to [SelectionRegistrar]s. Use [SelectionContainer.maybeOf] to get the selection registrar, and mix the [SelectionRegistrant] to subscribe to the [SelectionRegistrar] automatically.
+为了接收选择事件，混入者需要将自身注册到 [SelectionRegistrar]。可使用 [SelectionContainer.maybeOf] 获取选择注册器（selection registrar），并混入 [SelectionRegistrant] 以自动订阅该 [SelectionRegistrar]。
 
-This mixin is typically mixed by [RenderObject]s. The [RenderObject.paint] methods are responsible to push the [LayerLink]s provided to [pushHandleLayers].
+此混入通常由 [RenderObject] 混入使用。[RenderObject.paint] 方法负责推送提供给 [pushHandleLayers] 的 [LayerLink]。
 
 {@macro flutter.rendering.SelectionHandler}
 
-See also:
-- [SelectableRegion], which provides an overview of selection system.
+另请参阅：
+
+- [SelectableRegion]，其中提供了选择系统的概述。
 
 ## 实例属性
 
 ### boundingBoxes
-no setter
-A list of [Rect]s that represent the bounding box of this [Selectable] in local coordinates.
+
+无设置器
+一组 [Rect]，表示此 [Selectable] 在本地坐标系中的包围盒。
 
 ### size
-no setter
-The size of this [Selectable].
+
+无设置器
+此 [Selectable] 的大小。
 
 ## 实例方法
 
@@ -36,7 +39,7 @@ The size of this [Selectable].
 void dispose()
 ```
 
-Disposes resources held by the mixer.
+释放混入者持有的资源。
 
 ### getTransformTo
 
@@ -45,4 +48,3 @@ Matrix4 getTransformTo(RenderObject? ancestor)
 ```
 
 {@macro flutter.rendering.RenderObject.getTransformTo}
-

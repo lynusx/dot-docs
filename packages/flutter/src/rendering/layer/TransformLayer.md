@@ -3,9 +3,9 @@ title: TransformLayer
 slug: TransformLayer-class
 ---
 
-A composited layer that applies a given transformation matrix to its children.
+一个将给定变换矩阵应用于其子级的组合图层。
 
-This class inherits from [OffsetLayer] to make it one of the layers that can be used at the root of a [RenderObject] hierarchy.
+此类继承自 [OffsetLayer]，因此它是可以用作 [RenderObject] 层级结构根节点的图层之一。
 
 ## 构造函数
 
@@ -15,19 +15,19 @@ This class inherits from [OffsetLayer] to make it one of the layers that can be 
 TransformLayer({Matrix4? transform, Offset offset})
 ```
 
-Creates a transform layer.
+创建一个变换图层。
 
-The [transform] and [offset] properties must be non-null before the compositing phase of the pipeline.
+在流水线的合成阶段之前，[transform] 和 [offset] 属性都不能为 null。
 
 ## 实例属性
 
 ### transform
+
 no setter
-The matrix to apply.
+要应用的矩阵。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
+此属性发生变化后，必须显式地重新合成场景（如 [Layer] 中所述）。
 
-This transform is applied before [offset], if both are set.
+如果 [transform] 和 [offset] 均被设置，此变换会先于 [offset] 应用。
 
-The [transform] property must be non-null before the compositing phase of the pipeline.
-
+在流水线的合成阶段之前，[transform] 属性不能为 null。

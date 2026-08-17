@@ -3,20 +3,21 @@ title: RenderAbstractViewport
 slug: RenderAbstractViewport-class
 ---
 
-An interface for render objects that are bigger on the inside.
+一个用于渲染对象的接口，这类渲染对象的内部尺寸大于外部尺寸。
 
-Some render objects, such as [RenderViewport], present a portion of their content, which can be controlled by a [ViewportOffset]. This interface lets the framework recognize such render objects and interact with them without having specific knowledge of all the various types of viewports.
+有些渲染对象（如 [RenderViewport]）只展示其内容的一部分，这部分内容可通过 [ViewportOffset] 控制。此接口让框架能够识别这类渲染对象并与之交互，而无需了解各种视口的具体类型。
 
 ## 静态属性
 
 ### defaultCacheExtent
-The default value for the cache extent of the viewport.
 
-This default assumes [CacheExtentStyle.pixel].
+视口缓存范围的默认值。
 
-See also:
+此默认值假定使用 [CacheExtentStyle.pixel]。
 
-- [RenderViewportBase.cacheExtent] for a definition of the cache extent.
+另请参阅：
+
+- [RenderViewportBase.cacheExtent]，了解缓存范围的定义。
 
 ## 静态方法
 
@@ -26,13 +27,13 @@ See also:
 RenderAbstractViewport? maybeOf(RenderObject? object)
 ```
 
-Returns the [RenderAbstractViewport] that most tightly encloses the given render object.
+返回最紧密包裹给定渲染对象的 [RenderAbstractViewport]。
 
-If the object does not have a [RenderAbstractViewport] as an ancestor, this function returns null.
+如果该对象没有 [RenderAbstractViewport] 类型的祖先，此函数返回 null。
 
-See also:
+另请参阅：
 
-- [RenderAbstractViewport.of], which is similar to this method, but asserts if no [RenderAbstractViewport] ancestor is found.
+- [RenderAbstractViewport.of]，与此方法类似，但在找不到 [RenderAbstractViewport] 祖先时会触发断言。
 
 ### of
 
@@ -40,13 +41,13 @@ See also:
 RenderAbstractViewport of(RenderObject? object)
 ```
 
-Returns the [RenderAbstractViewport] that most tightly encloses the given render object.
+返回最紧密包裹给定渲染对象的 [RenderAbstractViewport]。
 
-If the object does not have a [RenderAbstractViewport] as an ancestor, this function will assert in debug mode, and throw an exception in release mode.
+如果该对象没有 [RenderAbstractViewport] 类型的祖先，此函数在调试模式下会触发断言，在发布模式下会抛出异常。
 
-See also:
+另请参阅：
 
-- [RenderAbstractViewport.maybeOf], which is similar to this method, but returns null if no [RenderAbstractViewport] ancestor is found.
+- [RenderAbstractViewport.maybeOf]，与此方法类似，但在找不到 [RenderAbstractViewport] 祖先时返回 null。
 
 ## 实例方法
 
@@ -61,23 +62,22 @@ RevealedOffset getOffsetToReveal(
 })
 ```
 
-Returns the offset that would be needed to reveal the `target` [RenderObject].
+返回显示 `target` [RenderObject] 所需的偏移量。
 
-This is used by [RenderViewportBase.showInViewport], which is itself used by [RenderObject.showOnScreen] for [RenderViewportBase], which is in turn used by the semantics system to implement scrolling for accessibility tools.
+此方法被 [RenderViewportBase.showInViewport] 使用，而后者又被 [RenderViewportBase] 的 [RenderObject.showOnScreen] 使用，最终由无障碍系统用于实现辅助工具的滚动功能。
 
-The optional `rect` parameter describes which area of that `target` object should be revealed in the viewport. If `rect` is null, the entire `target` [RenderObject] (as defined by its [RenderObject.paintBounds]) will be revealed. If `rect` is provided it has to be given in the coordinate system of the `target` object.
+可选参数 `rect` 描述了应在视口中显示 `target` 对象的哪个区域。如果 `rect` 为 null，则会显示整个 `target` [RenderObject]（由其 [RenderObject.paintBounds] 定义）。如果提供了 `rect`，则必须以 `target` 对象的坐标系给出。
 
-The `alignment` argument describes where the target should be positioned after applying the returned offset. If `alignment` is 0.0, the child must be positioned as close to the leading edge of the viewport as possible. If `alignment` is 1.0, the child must be positioned as close to the trailing edge of the viewport as possible. If `alignment` is 0.5, the child must be positioned as close to the center of the viewport as possible.
+`alignment` 参数描述了应用返回的偏移量后目标应处的位置。如果 `alignment` 为 0.0，则子组件必须尽可能靠近视口的前缘。如果 `alignment` 为 1.0，则子组件必须尽可能靠近视口的后缘。如果 `alignment` 为 0.5，则子组件必须尽可能靠近视口的中心。
 
-The `target` might not be a direct child of this viewport but it must be a descendant of the viewport. Other viewports in between this viewport and the `target` will not be adjusted.
+`target` 可能不是此视口的直接子组件，但必须是该视口的后代。此视口与 `target` 之间的其他视口不会被调整。
 
-This method assumes that the content of the viewport moves linearly, i.e. when the offset of the viewport is changed by x then `target` also moves by x within the viewport.
+此方法假定视口的内容按线性方式移动，即当视口的偏移量变化 x 时，`target` 在视口内也会移动 x。
 
-The optional [Axis] is used by [RenderTwoDimensionalViewport.getOffsetToReveal] to determine which of the two axes to compute an offset for. One dimensional subclasses like [RenderViewportBase] and [RenderListWheelViewport] will ignore the `axis` value if provided, since there is only one [Axis].
+可选的 [Axis] 参数被 [RenderTwoDimensionalViewport.getOffsetToReveal] 用于确定应为哪个轴计算偏移量。一维子类（如 [RenderViewportBase] 和 [RenderListWheelViewport]）即使提供了 `axis` 值也会忽略它，因为它们只有一个 [Axis]。
 
-If the `axis` is omitted when called on [RenderTwoDimensionalViewport], the [RenderTwoDimensionalViewport.mainAxis] is used. To reveal an object properly in both axes, this method should be called for each [Axis] as the returned [RevealedOffset.offset] only represents the offset of one of the the two [ScrollPosition]s.
+在 [RenderTwoDimensionalViewport] 上调用此方法时，如果省略了 `axis`，则使用 [RenderTwoDimensionalViewport.mainAxis]。要在两个轴上都正确显示一个对象，应对每个 [Axis] 分别调用此方法，因为返回的 [RevealedOffset.offset] 只代表两个 [ScrollPosition] 中一个的偏移量。
 
-See also:
+另请参阅：
 
-- [RevealedOffset], which describes the return value of this method.
-
+- [RevealedOffset]，描述此方法的返回值。

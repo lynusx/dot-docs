@@ -3,17 +3,17 @@ title: RenderSliverPersistentHeader
 slug: RenderSliverPersistentHeader-class
 ---
 
-A base class for slivers that have a [RenderBox] child which scrolls normally, except that when it hits the leading edge (typically the top) of the viewport, it shrinks to a minimum size ([minExtent]).
+拥有一个 [RenderBox] 子组件的 sliver 的基类，该子组件正常滚动，但当它到达视口的前缘（通常是顶部）时，会收缩至最小尺寸（[minExtent]）。
 
-This class primarily provides helpers for managing the child, in particular:
+此类主要提供了一些用于管理子组件的辅助方法，具体包括：
 
-- [layoutChild], which applies min and max extents and a scroll offset to lay out the child. This is normally called from [performLayout].
+- [layoutChild]，应用最小和最大尺寸及滚动偏移来布局子组件。通常从 [performLayout] 中调用。
 
-- [childExtent], to convert the child's box layout dimensions to the sliver geometry model.
+- [childExtent]，将子组件的盒状布局尺寸转换为 sliver 的几何模型。
 
-- hit testing, painting, and other details of the sliver protocol.
+- 命中测试、绘制以及 sliver 协议的其他细节。
 
-Subclasses must implement [performLayout], [minExtent], and [maxExtent], and typically also will implement [updateChild].
+子类必须实现 [performLayout]、[minExtent] 和 [maxExtent]，通常还会实现 [updateChild]。
 
 ## 构造函数
 
@@ -26,44 +26,50 @@ RenderSliverPersistentHeader({
 })
 ```
 
-Creates a sliver that changes its size when scrolled to the start of the viewport.
+创建一个 sliver，在滚动到视口起始位置时改变其大小。
 
-This is an abstract class; this constructor only initializes the [child].
+这是一个抽象类；此构造函数仅初始化 [child]。
 
 ## 实例属性
 
 ### childExtent
-no setter
-The dimension of the child in the main axis.
+
+无 setter
+子组件在主轴方向上的尺寸。
 
 ### lastOverlapsContent
-no setter
-The most recent `overlapsContent` passed to [updateChild].
+
+无 setter
+最近一次传递给 [updateChild] 的 `overlapsContent`。
 
 ### lastShrinkOffset
-no setter
-The most recent `shrinkOffset` passed to [updateChild].
+
+无 setter
+最近一次传递给 [updateChild] 的 `shrinkOffset`。
 
 ### maxExtent
-no setter
-The biggest that this render object can become, in the main axis direction.
 
-This value should not be based on the child. If it changes, call [markNeedsLayout].
+无 setter
+此渲染对象在主轴方向上能达到的最大尺寸。
+
+此值不应基于子组件计算。如果它发生变化，需调用 [markNeedsLayout]。
 
 ### minExtent
-no setter
-The smallest that this render object can become, in the main axis direction.
 
-If this is based on the intrinsic dimensions of the child, the child should be measured during [updateChild] and the value cached and returned here. The [updateChild] method will automatically be invoked any time the child changes its intrinsic dimensions.
+无 setter
+此渲染对象在主轴方向上能达到的最小尺寸。
+
+如果该值基于子组件的固有尺寸，则应在 [updateChild] 期间测量子组件，并将结果缓存后在此返回。每当子组件的固有尺寸发生变化时，都会自动调用 [updateChild] 方法。
 
 ### stretchConfiguration
-Defines the parameters used to execute an [AsyncCallback] when a stretching header over-scrolls.
 
-If [stretchConfiguration] is null then callback is not triggered.
+定义拉伸页眉在过度滚动时用于执行 [AsyncCallback] 的参数。
 
-See also:
+如果 [stretchConfiguration] 为 null，则不会触发回调。
 
-- [SliverAppBar], which creates a header that can stretched into an overscroll area and trigger a callback function.
+另请参阅：
+
+- [SliverAppBar]，用于创建可拉伸进入过度滚动区域并触发回调函数的页眉。
 
 ## 实例方法
 
@@ -73,18 +79,18 @@ See also:
 double childMainAxisPosition(covariant RenderObject child)
 ```
 
-override
-Returns the distance from the leading _visible_ edge of the sliver to the side of the child closest to that edge, in the scroll axis direction.
+重写
+返回 sliver 前缘*可见*边缘到子组件最靠近该边缘一侧之间的距离，方向沿滚动轴。
 
-For example, if the [constraints] describe this sliver as having an axis direction of [AxisDirection.down], then this is the distance from the top of the visible portion of the sliver to the top of the child. If the child is scrolled partially off the top of the viewport, then this will be negative. On the other hand, if the [constraints] describe this sliver as having an axis direction of [AxisDirection.up], then this is the distance from the bottom of the visible portion of the sliver to the bottom of the child. In both cases, this is the direction of increasing [SliverConstraints.scrollOffset].
+例如，如果 [constraints] 描述此 sliver 的轴方向为 [AxisDirection.down]，则该距离是 sliver 可见部分顶部到子组件顶部之间的距离。如果子组件有部分已滚出视口顶部，则该值为负数。反之，如果 [constraints] 描述此 sliver 的轴方向为 [AxisDirection.up]，则该距离是 sliver 可见部分底部到子组件底部之间的距离。在这两种情况下，该方向都是 [SliverConstraints.scrollOffset] 增大的方向。
 
-Calling this when the child is not visible is not valid.
+在子组件不可见时调用此方法是无效的。
 
-The argument must be the value of the [child] property.
+参数必须是 [child] 属性的值。
 
-This must be implemented by [RenderSliverPersistentHeader] subclasses.
+[RenderSliverPersistentHeader] 的子类必须实现此方法。
 
-If there is no child, this should return 0.0.
+如果没有子组件，应返回 0.0。
 
 ### layoutChild
 
@@ -96,11 +102,11 @@ void layoutChild(
 })
 ```
 
-Lays out the [child].
+布局 [child]。
 
-This is called by [performLayout]. It applies the given `scrollOffset` (which need not match the offset given by the [constraints]) and the `maxExtent` (which need not match the value returned by the [maxExtent] getter).
+此方法由 [performLayout] 调用。它会应用给定的 `scrollOffset`（不必与 [constraints] 给出的偏移一致）和 `maxExtent`（不必与 [maxExtent] getter 返回的值一致）。
 
-The `overlapsContent` argument is passed to [updateChild].
+`overlapsContent` 参数会被传递给 [updateChild]。
 
 ### updateChild
 
@@ -108,13 +114,12 @@ The `overlapsContent` argument is passed to [updateChild].
 void updateChild(double shrinkOffset, bool overlapsContent)
 ```
 
-Update the child render object if necessary.
+如有必要，更新子渲染对象。
 
-Called before the first layout, any time [markNeedsLayout] is called, and any time the scroll offset changes. The `shrinkOffset` is the difference between the [maxExtent] and the current size. Zero means the header is fully expanded, any greater number up to [maxExtent] means that the header has been scrolled by that much. The `overlapsContent` argument is true if the sliver's leading edge is beyond its normal place in the viewport contents, and false otherwise. It may still paint beyond its normal place if the [minExtent] after this call is greater than the amount of space that would normally be left.
+在首次布局之前、每次调用 [markNeedsLayout] 时，以及每次滚动偏移发生变化时都会调用此方法。`shrinkOffset` 是 [maxExtent] 与当前尺寸之间的差值。零表示页眉已完全展开，任何大于零、直到 [maxExtent] 的数值都表示页眉已滚动了相应的量。如果 sliver 的前缘超出了其在视口内容中的正常位置，则 `overlapsContent` 参数为 true，否则为 false。如果此调用之后的 [minExtent] 大于正常情况下会留出的空间量，它仍可能绘制到其正常位置之外。
 
-The render object will size itself to the larger of (a) the [maxExtent] minus the child's intrinsic height and (b) the [maxExtent] minus the shrink offset.
+渲染对象会将自身尺寸设置为以下两者中较大的一个：(a) [maxExtent] 减去子组件的固有高度，(b) [maxExtent] 减去收缩偏移量。
 
-When this method is called by [layoutChild], the [child] can be set, mutated, or replaced. (It should not be called outside [layoutChild].)
+当 [layoutChild] 调用此方法时，可以设置、修改或替换 [child]。（不应在 [layoutChild] 之外调用此方法。）
 
-Any time this method would mutate the child, call [markNeedsLayout].
-
+每当此方法会修改子组件时，都要调用 [markNeedsLayout]。

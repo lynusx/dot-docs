@@ -3,11 +3,11 @@ title: OpacityLayer
 slug: OpacityLayer-class
 ---
 
-A composited layer that makes its children partially transparent.
+一个组合图层（composited layer），使其子节点部分透明。
 
-When debugging, setting [debugDisableOpacityLayers] to true will cause this layer to be skipped (directly replaced by its children). This can be helpful to track down the cause of performance problems.
+调试时，将 [debugDisableOpacityLayers] 设为 true 会使此图层被跳过（直接替换为其子节点）。这有助于排查性能问题的成因。
 
-Try to avoid an [OpacityLayer] with no children. Remove that layer if possible to save some tree walks.
+尽量避免使用不含任何子节点的 [OpacityLayer]。如果可能，移除该图层以节省一些树遍历开销。
 
 ## 构造函数
 
@@ -17,17 +17,17 @@ Try to avoid an [OpacityLayer] with no children. Remove that layer if possible t
 OpacityLayer({int? alpha, Offset offset})
 ```
 
-Creates an opacity layer.
+创建一个不透明度图层。
 
-The [alpha] property must be non-null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[alpha] 属性必须非空。
 
 ## 实例属性
 
 ### alpha
+
 no setter
-The amount to multiply into the alpha channel.
+要与 alpha 通道相乘的数值。
 
-The opacity is expressed as an integer from 0 to 255, where 0 is fully transparent and 255 is fully opaque.
+不透明度以 0 到 255 之间的整数表示，其中 0 表示完全透明，255 表示完全不透明。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
-
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。

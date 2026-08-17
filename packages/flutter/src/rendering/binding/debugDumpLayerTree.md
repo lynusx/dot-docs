@@ -7,7 +7,6 @@ slug: debugDumpLayerTree-function
 void debugDumpLayerTree()
 ```
 
-Prints a textual representation of the layer trees.
+打印图层树的文本表示形式。
 
 {@macro flutter.rendering.debugDumpRenderTree}
-

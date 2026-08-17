@@ -3,12 +3,12 @@ title: RenderAnnotatedRegion
 slug: RenderAnnotatedRegion-class
 ---
 
-Render object which inserts an [AnnotatedRegionLayer] into the layer tree.
+将 [AnnotatedRegionLayer] 插入图层树的渲染对象。
 
-See also:
+另请参阅：
 
-- [Layer.find], for an example of how this value is retrieved.
-- [AnnotatedRegionLayer], the layer this render object creates.
+- [Layer.find]，展示了如何检索此值的一个示例。
+- [AnnotatedRegionLayer]，此渲染对象所创建的图层。
 
 ## 构造函数
 
@@ -22,19 +22,20 @@ RenderAnnotatedRegion({
 })
 ```
 
-Creates a new [RenderAnnotatedRegion] to insert [value] into the layer tree.
+创建一个新的 [RenderAnnotatedRegion]，用于将 [value] 插入图层树。
 
-If [sized] is true, the layer is provided with the size of this render object to clip the results of [Layer.find].
+如果 [sized] 为 true，会将此渲染对象的尺寸提供给该图层，用于裁剪 [Layer.find] 的结果。
 
-Neither [value] nor [sized] can be null.
+[value] 和 [sized] 均不能为 null。
 
 ## 实例属性
 
 ### sized
-no setter
-Whether the render object will pass its [size] to the [AnnotatedRegionLayer].
+
+无设置器
+此渲染对象是否会将其 [size] 传递给 [AnnotatedRegionLayer]。
 
 ### value
-no setter
-A value which can be retrieved using [Layer.find].
 
+无设置器
+一个可通过 [Layer.find] 检索到的值。

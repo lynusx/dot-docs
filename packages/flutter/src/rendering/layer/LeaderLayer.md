@@ -3,9 +3,9 @@ title: LeaderLayer
 slug: LeaderLayer-class
 ---
 
-A composited layer that can be followed by a [FollowerLayer].
+一个组合图层（composited layer），可以被某个 [FollowerLayer] 跟随。
 
-This layer collapses the accumulated offset into a transform and passes [Offset.zero] to its child layers in the [addToScene]/[addChildrenToScene] methods, so that [applyTransform] will work reliably.
+此图层会将累积的偏移量归并为一个变换，并在 [addToScene]/[addChildrenToScene] 方法中向其子图层传递 [Offset.zero]，从而使 [applyTransform] 能够可靠地工作。
 
 ## 构造函数
 
@@ -15,27 +15,29 @@ This layer collapses the accumulated offset into a transform and passes [Offset.
 LeaderLayer({required LayerLink link, Offset offset = Offset.zero})
 ```
 
-Creates a leader layer.
+创建一个领导者图层（leader layer）。
 
-The [link] property must not have been provided to any other [LeaderLayer] layers that are [attached] to the layer tree at the same time.
+同一时刻，不能将 [link] 属性提供给其他任何同时 [attached] 到图层树上的 [LeaderLayer] 图层。
 
-The [offset] property must be non-null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[offset] 属性必须非空。
 
 ## 实例属性
 
 ### link
-no setter
-The object with which this layer should register.
 
-The link will be established when this layer is [attach]ed, and will be cleared when this layer is [detach]ed.
+no setter
+此图层应向其注册的对象。
+
+链接会在此图层被 [attach] 时建立，并在此图层被 [detach] 时清除。
 
 ### offset
+
 no setter
-Offset from parent in the parent's coordinate system.
+在父级坐标系中相对父节点的偏移量。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。
 
-The [offset] property must be non-null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[offset] 属性必须非空。
 
 ## 实例方法
 
@@ -46,9 +48,8 @@ void applyTransform(Layer? child, Matrix4 transform)
 ```
 
 override
-Applies the transform that would be applied when compositing the given child to the given matrix.
+将合成给定子节点时会应用的变换，应用到给定的矩阵上。
 
-See [ContainerLayer.applyTransform] for details.
+详情请参阅 [ContainerLayer.applyTransform]。
 
-The `child` argument may be null, as the same transform is applied to all children.
-
+`child` 参数可以为空，因为同一个变换会应用于所有子节点。

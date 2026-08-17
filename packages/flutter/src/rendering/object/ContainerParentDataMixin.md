@@ -3,17 +3,19 @@ title: ContainerParentDataMixin
 slug: ContainerParentDataMixin-mixin
 ---
 
-Parent data to support a doubly-linked list of children.
+支持子组件双向链表的父数据。
 
-The children can be traversed using [nextSibling] or [previousSibling], which can be called on the parent data of the render objects obtained via [ContainerRenderObjectMixin.firstChild] or [ContainerRenderObjectMixin.lastChild].
+可以通过 [nextSibling] 或 [previousSibling] 遍历子组件，这两者可以在通过 [ContainerRenderObjectMixin.firstChild] 或 [ContainerRenderObjectMixin.lastChild] 获取的渲染对象的父数据上调用。
 
 ## 实例属性
 
 ### nextSibling
-The next sibling in the parent's child list.
+
+父组件子列表中的下一个兄弟节点。
 
 ### previousSibling
-The previous sibling in the parent's child list.
+
+父组件子列表中的上一个兄弟节点。
 
 ## 实例方法
 
@@ -24,5 +26,4 @@ void detach()
 ```
 
 override
-Clear the sibling pointers.
-
+清除兄弟节点指针。

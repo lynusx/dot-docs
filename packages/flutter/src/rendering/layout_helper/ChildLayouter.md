@@ -8,7 +8,6 @@ typedef ChildLayouter =
     Size Function(RenderBox child, BoxConstraints constraints)
 ```
 
-Signature for a function that takes a [RenderBox] and returns the [Size] that the [RenderBox] would have if it were laid out with the given [BoxConstraints].
+一个函数的签名，该函数接受一个 [RenderBox]，并返回该 [RenderBox] 如果以给定 [BoxConstraints] 布局时会具有的 [Size]。
 
-[ChildLayoutHelper.dryLayoutChild] and [ChildLayoutHelper.layoutChild] adhere to this signature.
-
+[ChildLayoutHelper.dryLayoutChild] 和 [ChildLayoutHelper.layoutChild] 均符合此签名。

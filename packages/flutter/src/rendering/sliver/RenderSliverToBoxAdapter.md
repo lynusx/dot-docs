@@ -3,15 +3,15 @@ title: RenderSliverToBoxAdapter
 slug: RenderSliverToBoxAdapter-class
 ---
 
-A [RenderSliver] that contains a single [RenderBox].
+一个包含单个 [RenderBox] 的 [RenderSliver]。
 
-The child will not be laid out if it is not visible. It is sized according to the child's preferences in the main axis, and with a tight constraint forcing it to the dimensions of the viewport in the cross axis.
+如果该子级不可见，则不会对其进行布局。它在主轴方向上按子级的首选尺寸确定大小，在交叉轴方向上则施加紧约束，强制其尺寸与视口一致。
 
-See also:
+另请参阅：
 
-- [RenderSliver], which explains more about the Sliver protocol.
-- [RenderBox], which explains more about the Box protocol.
-- [RenderViewport], which allows [RenderSliver] objects to be placed inside a [RenderBox] (the opposite of this class).
+- [RenderSliver]，其中详细说明了 sliver 协议。
+- [RenderBox]，其中详细说明了 box 协议。
+- [RenderViewport]，它允许将 [RenderSliver] 对象放置在 [RenderBox] 内部（与此类的做法相反）。
 
 ## 构造函数
 
@@ -21,5 +21,4 @@ See also:
 RenderSliverToBoxAdapter({RenderBox? child})
 ```
 
-Creates a [RenderSliver] that wraps a [RenderBox].
-
+创建一个包裹 [RenderBox] 的 [RenderSliver]。

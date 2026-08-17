@@ -3,24 +3,26 @@ title: WrapCrossAlignment
 slug: WrapCrossAlignment-enum
 ---
 
-Who [Wrap] should align children within a run in the cross axis.
+[Wrap] 应如何在交叉轴方向上对齐一行内的子级。
 
 ## 枚举值
 
 ### start
-Place the children as close to the start of the run in the cross axis as possible.
 
-If this value is used in a horizontal direction, a [TextDirection] must be available to determine if the start is the left or the right.
+将子级在交叉轴方向上尽可能靠近该行的起始端放置。
 
-If this value is used in a vertical direction, a [VerticalDirection] must be available to determine if the start is the top or the bottom.
+如果此值用于水平方向，则必须提供 [TextDirection] 以确定起始端是左边还是右边。
+
+如果此值用于垂直方向，则必须提供 [VerticalDirection] 以确定起始端是顶部还是底部。
 
 ### end
-Place the children as close to the end of the run in the cross axis as possible.
 
-If this value is used in a horizontal direction, a [TextDirection] must be available to determine if the end is the left or the right.
+将子级在交叉轴方向上尽可能靠近该行的末端放置。
 
-If this value is used in a vertical direction, a [VerticalDirection] must be available to determine if the end is the top or the bottom.
+如果此值用于水平方向，则必须提供 [TextDirection] 以确定末端是左边还是右边。
+
+如果此值用于垂直方向，则必须提供 [VerticalDirection] 以确定末端是顶部还是底部。
 
 ### center
-Place the children as close to the middle of the run in the cross axis as possible.
 
+将子级在交叉轴方向上尽可能靠近该行的中间放置。

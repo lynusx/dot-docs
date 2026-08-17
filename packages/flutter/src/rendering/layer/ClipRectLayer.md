@@ -3,9 +3,9 @@ title: ClipRectLayer
 slug: ClipRectLayer-class
 ---
 
-A composite layer that clips its children using a rectangle.
+一个组合图层（composite layer），使用矩形裁剪其子节点。
 
-When debugging, setting [debugDisableClipLayers] to true will cause this layer to be skipped (directly replaced by its children). This can be helpful to track down the cause of performance problems.
+调试时，将 [debugDisableClipLayers] 设为 true 会使此图层被跳过（直接替换为其子节点）。这有助于排查性能问题的成因。
 
 ## 构造函数
 
@@ -15,27 +15,28 @@ When debugging, setting [debugDisableClipLayers] to true will cause this layer t
 ClipRectLayer({Rect? clipRect, Clip clipBehavior = Clip.hardEdge})
 ```
 
-Creates a layer with a rectangular clip.
+创建一个基于矩形裁剪的图层。
 
-The [clipRect] argument must not be null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[clipRect] 参数不能为空。
 
-The [clipBehavior] argument must not be [Clip.none].
+[clipBehavior] 参数不能为 [Clip.none]。
 
 ## 实例属性
 
 ### clipBehavior
+
 no setter
 {@template flutter.rendering.ClipRectLayer.clipBehavior}
-Controls how to clip.
+控制如何进行裁剪。
 
-Must not be set to null or [Clip.none].
+不能设为 null 或 [Clip.none]。
 {@endtemplate}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### clipRect
+
 no setter
-The rectangle to clip in the parent's coordinate system.
+在父级坐标系中用于裁剪的矩形。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
-
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。

@@ -3,11 +3,10 @@ title: debugPaintTextLayoutBoxes
 slug: debugPaintTextLayoutBoxes-variable
 ---
 
-Causes each RenderParagraph to paint the layout boxes of its text.
+使每个 RenderParagraph 绘制其文本的布局框。
 
 {@macro flutter.painting.textPainter.debugPaintTextLayoutBoxes}
 
-See also:
+另请参阅：
 
-- [debugPaintBaselinesEnabled] which helps debug text alignment.
-
+- [debugPaintBaselinesEnabled]，有助于调试文本对齐。

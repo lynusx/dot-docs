@@ -3,11 +3,11 @@ title: FlexColumnWidth
 slug: FlexColumnWidth-class
 ---
 
-Sizes the column by taking a part of the remaining space once all the other columns have been laid out.
+在所有其他列都完成布局后，通过占据剩余空间的一部分来确定该列的尺寸。
 
-For example, if two columns have a [FlexColumnWidth], then half the space will go to one and half the space will go to the other.
+举例来说，如果两列都设置了 [FlexColumnWidth]，那么这两列会各占一半空间。
 
-This is a cheap way to size a column.
+这是为列设置尺寸的一种廉价方式。
 
 ## 构造函数
 
@@ -17,10 +17,10 @@ This is a cheap way to size a column.
 const FlexColumnWidth([double value = 1.0])
 ```
 
-Creates a column width based on a fraction of the remaining space once all the other columns have been laid out.
+基于所有其他列完成布局后剩余空间的一个比例创建一个列宽。
 
 ## 实例属性
 
 ### value
-The fraction of the remaining space once all the other columns have been laid out that this column should occupy.
 
+在所有其他列完成布局后，该列应占用剩余空间的比例。

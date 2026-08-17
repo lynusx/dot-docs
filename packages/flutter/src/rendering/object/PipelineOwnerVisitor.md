@@ -7,7 +7,6 @@ slug: PipelineOwnerVisitor-typedef
 typedef PipelineOwnerVisitor = void Function(PipelineOwner child)
 ```
 
-Signature for the callback to [PipelineOwner.visitChildren].
+[PipelineOwner.visitChildren] 回调的函数签名。
 
-The argument is the child being visited.
-
+参数是正在被访问的子对象。

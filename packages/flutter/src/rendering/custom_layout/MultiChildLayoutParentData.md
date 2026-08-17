@@ -3,10 +3,10 @@ title: MultiChildLayoutParentData
 slug: MultiChildLayoutParentData-class
 ---
 
-[ParentData] used by [RenderCustomMultiChildLayoutBox].
+[RenderCustomMultiChildLayoutBox] 使用的 [ParentData]。
 
 ## 实例属性
 
 ### id
-An object representing the identity of this child.
 
+表示该子组件身份的对象。

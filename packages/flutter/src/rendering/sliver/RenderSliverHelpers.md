@@ -3,7 +3,7 @@ title: RenderSliverHelpers
 slug: RenderSliverHelpers-mixin
 ---
 
-Mixin for [RenderSliver] subclasses that provides some utility functions.
+供 [RenderSliver] 子类混入的 mixin，提供了一些实用函数。
 
 ## 实例方法
 
@@ -16,11 +16,11 @@ void applyPaintTransformForBoxChild(
 )
 ```
 
-Utility function for [applyPaintTransform] for use when the children are [RenderBox] widgets.
+供 [applyPaintTransform] 使用的实用函数，用于子级是 [RenderBox] 组件的情况。
 
-This function turns the value returned by [childMainAxisPosition] and [childCrossAxisPosition]for the child in question into a translation that it then applies to the given matrix.
+此函数将该子级对应的 [childMainAxisPosition] 和 [childCrossAxisPosition] 所返回的值转换为一次平移，然后将其应用到给定的矩阵上。
 
-Calling this for a child that is not visible is not valid.
+对不可见的子级调用此方法是无效的。
 
 ### hitTestBoxChild
 
@@ -33,11 +33,10 @@ bool hitTestBoxChild(
 })
 ```
 
-Utility function for [hitTestChildren] for use when the children are [RenderBox] widgets.
+供 [hitTestChildren] 使用的实用函数，用于子级是 [RenderBox] 组件的情况。
 
-This function takes care of converting the position from the sliver coordinate system to the Cartesian coordinate system used by [RenderBox].
+此函数负责将位置从 sliver 坐标系转换到 [RenderBox] 使用的笛卡尔坐标系。
 
-This function relies on [childMainAxisPosition] to determine the position of child in question.
+此函数依赖 [childMainAxisPosition] 来确定该子级的位置。
 
-Calling this for a child that is not visible is not valid.
-
+对不可见的子级调用此方法是无效的。

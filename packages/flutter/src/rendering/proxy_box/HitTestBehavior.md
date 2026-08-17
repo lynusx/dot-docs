@@ -3,16 +3,18 @@ title: HitTestBehavior
 slug: HitTestBehavior-enum
 ---
 
-How to behave during hit tests.
+在命中测试过程中应表现出的行为。
 
 ## 枚举值
 
 ### deferToChild
-Targets that defer to their children receive events within their bounds only if one of their children is hit by the hit test.
+
+将命中测试交由子组件处理的目标，只有在其某个子组件被命中测试命中时，才会在其边界内接收事件。
 
 ### opaque
-Opaque targets can be hit by hit tests, causing them to both receive events within their bounds and prevent targets visually behind them from also receiving events.
+
+不透明目标可以被命中测试命中，这会使其在边界内接收事件，同时阻止视觉上位于其后方的目标接收事件。
 
 ### translucent
-Translucent targets both receive events within their bounds and permit targets visually behind them to also receive events.
 
+半透明目标既会在边界内接收事件，也允许视觉上位于其后方的目标接收事件。

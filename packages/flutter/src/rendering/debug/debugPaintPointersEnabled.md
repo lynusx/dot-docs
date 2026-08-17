@@ -3,7 +3,6 @@ title: debugPaintPointersEnabled
 slug: debugPaintPointersEnabled-variable
 ---
 
-Causes objects like [RenderPointerListener] to flash while they are being tapped. This can be useful to see how large the hit box is, e.g. when debugging buttons that are harder to hit than expected.
+使 [RenderPointerListener] 之类的对象在被点按时闪烁。这在调试比预期更难点中的按钮时很有用，可以查看命中框（hit box）的大小。
 
-For details on how to support this in your [RenderBox] subclass, see [RenderBox.debugHandleEvent].
-
+关于如何在你的 [RenderBox] 子类中支持此功能，请参阅 [RenderBox.debugHandleEvent]。

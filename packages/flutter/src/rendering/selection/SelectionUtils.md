@@ -3,7 +3,7 @@ title: SelectionUtils
 slug: SelectionUtils-class
 ---
 
-A utility class that provides useful methods for handling selection events.
+一个实用工具类，提供了用于处理选择事件的实用方法。
 
 ## 静态方法
 
@@ -17,19 +17,19 @@ Offset adjustDragOffset(
 })
 ```
 
-Adjusts the dragging offset based on the target rect.
+根据目标矩形调整拖动偏移量。
 
-This method moves the offsets to be within the target rect in case they are outside the rect.
+如果偏移量位于目标矩形之外，此方法会将其移动到矩形内部。
 
-This is used in the case where a drag happens outside of the rectangle of a [Selectable].
+用于处理拖动发生在某个 [Selectable] 矩形之外的情况。
 
-The logic works as the following: ![](https://flutter.github.io/assets-for-api-docs/assets/rendering/adjust_drag_offset.png)
+具体逻辑如下：![](https://flutter.github.io/assets-for-api-docs/assets/rendering/adjust_drag_offset.png)
 
-For points inside the rect: Their effective locations are unchanged.
+对于矩形内部的点：其有效位置保持不变。
 
-For points in Area 1: Move them to top-left of the rect if text direction is ltr, or top-right if rtl.
+对于区域 1 内的点：若文字方向为 ltr，则移动到矩形的左上角；若为 rtl，则移动到右上角。
 
-For points in Area 2: Move them to bottom-right of the rect if text direction is ltr, or bottom-left if rtl.
+对于区域 2 内的点：若文字方向为 ltr，则移动到矩形的右下角；若为 rtl，则移动到左下角。
 
 ### getResultBasedOnRect
 
@@ -37,7 +37,6 @@ For points in Area 2: Move them to bottom-right of the rect if text direction is
 SelectionResult getResultBasedOnRect(Rect targetRect, Offset point)
 ```
 
-Determines [SelectionResult] purely based on the target rectangle.
+仅根据目标矩形确定 [SelectionResult]。
 
-This method returns [SelectionResult.end] if the `point` is inside the `targetRect`. Returns [SelectionResult.previous] if the `point` is considered to be lower than `targetRect` in screen order. Returns [SelectionResult.next] if the point is considered to be higher than `targetRect` in screen order.
-
+如果 `point` 位于 `targetRect` 内部，此方法返回 [SelectionResult.end]；如果 `point` 在屏幕顺序中被认为低于 `targetRect`，则返回 [SelectionResult.previous]；如果该点在屏幕顺序中被认为高于 `targetRect`，则返回 [SelectionResult.next]。

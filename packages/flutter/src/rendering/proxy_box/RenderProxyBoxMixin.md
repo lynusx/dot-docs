@@ -3,11 +3,11 @@ title: RenderProxyBoxMixin
 slug: RenderProxyBoxMixin-mixin
 ---
 
-Implementation of [RenderProxyBox].
+[RenderProxyBox] 的实现。
 
-Use this mixin in situations where the proxying behavior of [RenderProxyBox] is desired but inheriting from [RenderProxyBox] is impractical (e.g. because you want to inherit from a different class).
+在需要 [RenderProxyBox] 的代理行为、但继承自 [RenderProxyBox] 不切实际的场景下（例如你想继承自另一个类），可以使用此混入。
 
-If a class already inherits from [RenderProxyBox] and also uses this mixin, you can safely delete the use of the mixin.
+如果某个类已经继承自 [RenderProxyBox] 且同时使用了此混入，可以放心删除对该混入的使用。
 
 ## 实例方法
 
@@ -17,5 +17,4 @@ If a class already inherits from [RenderProxyBox] and also uses this mixin, you 
 Size computeSizeForNoChild(BoxConstraints constraints)
 ```
 
-Calculate the size the [RenderProxyBox] would have under the given [BoxConstraints] for the case where it does not have a child.
-
+计算 [RenderProxyBox] 在给定的 [BoxConstraints] 下、没有子组件时应具有的尺寸。

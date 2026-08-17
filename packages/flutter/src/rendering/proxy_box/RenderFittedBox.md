@@ -3,7 +3,7 @@ title: RenderFittedBox
 slug: RenderFittedBox-class
 ---
 
-Scales and positions its child within itself according to [fit].
+根据 [fit] 在自身范围内缩放并定位其子组件。
 
 ## 构造函数
 
@@ -19,31 +19,34 @@ RenderFittedBox({
 })
 ```
 
-Scales and positions its child within itself.
+在自身范围内缩放并定位其子组件。
 
 ## 实例属性
 
 ### alignment
-no setter
-How to align the child within its parent's bounds.
 
-An alignment of (0.0, 0.0) aligns the child to the top-left corner of its parent's bounds. An alignment of (1.0, 0.5) aligns the child to the middle of the right edge of its parent's bounds.
+无设置器
+如何在父组件的边界内对齐子组件。
 
-If this is set to an [AlignmentDirectional] object, then [textDirection] must not be null.
+对齐值 (0.0, 0.0) 会将子组件对齐到其父组件边界的左上角。对齐值 (1.0, 0.5) 会将子组件对齐到其父组件边界右边缘的中点。
+
+如果将此属性设为 [AlignmentDirectional] 对象，则 [textDirection] 不能为 null。
 
 ### clipBehavior
-no setter
+
+无设置器
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认值为 [Clip.none]。
 
 ### fit
-no setter
-How to inscribe the child into the space allocated during layout.
+
+无设置器
+在布局分配的空间内如何嵌入子组件。
 
 ### textDirection
-no setter
-The text direction with which to resolve [alignment].
 
-This may be changed to null, but only after [alignment] has been changed to a value that does not depend on the direction.
+无设置器
+用于解析 [alignment] 的文本方向。
 
+可以将此属性改为 null，但前提是 [alignment] 已被改为不依赖文本方向的值。

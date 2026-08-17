@@ -8,9 +8,8 @@ typedef PaintingContextCallback =
     void Function(PaintingContext context, Offset offset)
 ```
 
-Signature for painting into a [PaintingContext].
+用于向 [PaintingContext] 绘制内容的函数签名。
 
-The `offset` argument is the offset from the origin of the coordinate system of the [PaintingContext.canvas] to the coordinate system of the callee.
+`offset` 参数是从 [PaintingContext.canvas] 坐标系的原点到被调用方坐标系的偏移量。
 
-Used by many of the methods of [PaintingContext].
-
+[PaintingContext] 的许多方法都会用到此签名。

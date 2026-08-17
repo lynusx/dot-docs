@@ -3,9 +3,9 @@ title: BoxHitTestResult
 slug: BoxHitTestResult-class
 ---
 
-The result of performing a hit test on [RenderBox]es.
+对 [RenderBox] 执行命中测试的结果。
 
-An instance of this class is provided to [RenderBox.hitTest] to record the result of the hit test.
+此类的实例被提供给 [RenderBox.hitTest]，用于记录命中测试的结果。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ An instance of this class is provided to [RenderBox.hitTest] to record the resul
 BoxHitTestResult()
 ```
 
-Creates an empty hit test result for hit testing on [RenderBox].
+创建一个空的命中测试结果，用于对 [RenderBox] 进行命中测试。
 
 ### wrap
 
@@ -23,16 +23,16 @@ Creates an empty hit test result for hit testing on [RenderBox].
 BoxHitTestResult.wrap(HitTestResult result)
 ```
 
-Wraps `result` to create a [HitTestResult] that implements the [BoxHitTestResult] protocol for hit testing on [RenderBox]es.
+包装 `result`，创建一个实现了 [BoxHitTestResult] 协议的 [HitTestResult]，用于对 [RenderBox]es 进行命中测试。
 
-This method is used by [RenderObject]s that adapt between the [RenderBox]-world and the non-[RenderBox]-world to convert a (subtype of) [HitTestResult] to a [BoxHitTestResult] for hit testing on [RenderBox]es.
+此方法由在 [RenderBox] 世界与非 [RenderBox] 世界之间进行适配的 [RenderObject] 使用，用于将（某个子类型的）[HitTestResult] 转换为 [BoxHitTestResult]，以便对 [RenderBox]es 进行命中测试。
 
-The [HitTestEntry] instances added to the returned [BoxHitTestResult] are also added to the wrapped `result` (both share the same underlying data structure to store [HitTestEntry] instances).
+添加到返回的 [BoxHitTestResult] 中的 [HitTestEntry] 实例也会被添加到被包装的 `result` 中（两者共享同一套底层数据结构来存储 [HitTestEntry] 实例）。
 
-See also:
+另请参阅：
 
-- [HitTestResult.wrap], which turns a [BoxHitTestResult] back into a generic [HitTestResult].
-- [SliverHitTestResult.wrap], which turns a [BoxHitTestResult] into a [SliverHitTestResult] for hit testing on [RenderSliver] children.
+- [HitTestResult.wrap]，将 [BoxHitTestResult] 转回通用的 [HitTestResult]。
+- [SliverHitTestResult.wrap]，将 [BoxHitTestResult] 转换为 [SliverHitTestResult]，以便对 [RenderSliver] 子级进行命中测试。
 
 ## 实例方法
 
@@ -47,25 +47,25 @@ bool addWithOutOfBandPosition({
 })
 ```
 
-Pass-through method for adding a hit test while manually managing the position transformation logic.
+在手动管理位置变换逻辑的同时添加命中测试的透传方法。
 
-The actual hit testing of the child needs to be implemented in the provided `hitTest` callback. The position needs to be handled by the caller.
+子级的实际命中测试需要在提供的 `hitTest` 回调中实现。位置需要由调用方处理。
 
-The function returns the return value of the `hitTest` callback.
+该函数返回 `hitTest` 回调的返回值。
 
-A `paintOffset`, `paintTransform`, or `rawTransform` should be passed to the method to update the hit test stack.
+调用此方法时应传入 `paintOffset`、`paintTransform` 或 `rawTransform` 之一，以更新命中测试栈。
 
-- `paintOffset` has the semantics of the `offset` passed to [addWithPaintOffset].
+- `paintOffset` 具有与传给 [addWithPaintOffset] 的 `offset` 相同的语义。
 
-- `paintTransform` has the semantics of the `transform` passed to [addWithPaintTransform], except that it must be invertible; it is the responsibility of the caller to ensure this.
+- `paintTransform` 具有与传给 [addWithPaintTransform] 的 `transform` 相同的语义，只是它必须是可逆的；确保这一点是调用方的责任。
 
-- `rawTransform` has the semantics of the `transform` passed to [addWithRawTransform].
+- `rawTransform` 具有与传给 [addWithRawTransform] 的 `transform` 相同的语义。
 
-Exactly one of these must be non-null.
+这三者中必须恰好有一个非空。
 
-See also:
+另请参阅：
 
-- [addWithPaintTransform], which takes a generic paint transform matrix and documents the intended usage of this API in more detail.
+- [addWithPaintTransform]，接受一个通用的绘制变换矩阵，并更详细地记录了此 API 的预期用法。
 
 ### addWithPaintOffset
 
@@ -77,19 +77,19 @@ bool addWithPaintOffset({
 })
 ```
 
-Convenience method for hit testing children, that are translated by an [Offset].
+用于对通过 [Offset] 平移的子级进行命中测试的便捷方法。
 
-The actual hit testing of the child needs to be implemented in the provided `hitTest` callback, which is invoked with the transformed `position` as argument.
+子级的实际命中测试需要在提供的 `hitTest` 回调中实现，该回调会以变换后的 `position` 作为参数被调用。
 
-This method can be used as a convenience over [addWithPaintTransform] if a parent paints a child at an `offset`.
+如果父级以某个 `offset` 绘制子级，可以将此方法作为 [addWithPaintTransform] 的便捷替代。
 
-A null value for `offset` is treated as if [Offset.zero] was provided.
+`offset` 为 null 时会被当作提供了 [Offset.zero]。
 
-The function returns the return value of the `hitTest` callback.
+该函数返回 `hitTest` 回调的返回值。
 
-See also:
+另请参阅：
 
-- [addWithPaintTransform], which takes a generic paint transform matrix and documents the intended usage of this API in more detail.
+- [addWithPaintTransform]，接受一个通用的绘制变换矩阵，并更详细地记录了此 API 的预期用法。
 
 ### addWithPaintTransform
 
@@ -101,20 +101,20 @@ bool addWithPaintTransform({
 })
 ```
 
-Transforms `position` to the local coordinate system of a child for hit-testing the child.
+将 `position` 变换到子级的本地坐标系，以便对该子级进行命中测试。
 
-The actual hit testing of the child needs to be implemented in the provided `hitTest` callback, which is invoked with the transformed `position` as argument.
+子级的实际命中测试需要在提供的 `hitTest` 回调中实现，该回调会以变换后的 `position` 作为参数被调用。
 
-The provided paint `transform` (which describes the transform from the child to the parent in 3D) is processed by [PointerEvent.removePerspectiveTransform] to remove the perspective component and inverted before it is used to transform `position` from the coordinate system of the parent to the system of the child.
+提供的绘制 `transform`（描述从子级到父级的 3D 变换）会先经由 [PointerEvent.removePerspectiveTransform] 移除透视分量，再取逆，然后才用于将 `position` 从父级的坐标系变换到子级的坐标系。
 
-If `transform` is null it will be treated as the identity transform and `position` is provided to the `hitTest` callback as-is. If `transform` cannot be inverted, the `hitTest` callback is not invoked and false is returned. Otherwise, the return value of the `hitTest` callback is returned.
+如果 `transform` 为 null，则会被当作单位变换处理，`position` 会原样传给 `hitTest` 回调。如果 `transform` 无法求逆，则不会调用 `hitTest` 回调，并返回 false。否则，将返回 `hitTest` 回调的返回值。
 
-The `position` argument may be null, which will be forwarded to the `hitTest` callback as-is. Using null as the position can be useful if the child speaks a different hit test protocol than the parent and the position is not required to do the actual hit testing in that protocol.
+`position` 参数可以为 null，此时会原样转发给 `hitTest` 回调。当子级使用与父级不同的命中测试协议、且该协议中的实际命中测试并不需要位置信息时，将位置设为 null 会很有用。
 
-The function returns the return value of the `hitTest` callback.
+该函数返回 `hitTest` 回调的返回值。
 
 {@tool snippet}
-This method is used in [RenderBox.hitTestChildren] when the child and parent don't share the same origin.
+当子级与父级不共享同一原点时，此方法用于 [RenderBox.hitTestChildren] 中。
 
 ```dart
 abstract class RenderFoo extends RenderBox {
@@ -137,12 +137,13 @@ abstract class RenderFoo extends RenderBox {
   }
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [addWithPaintOffset], which can be used for `transform`s that are just simple matrix translations by an [Offset].
-- [addWithRawTransform], which takes a transform matrix that is directly used to transform the position without any pre-processing.
+- [addWithPaintOffset]，可用于仅通过 [Offset] 做简单矩阵平移的 `transform`。
+- [addWithRawTransform]，接受一个直接用于变换位置、不做任何预处理的变换矩阵。
 
 ### addWithRawTransform
 
@@ -154,17 +155,17 @@ bool addWithRawTransform({
 })
 ```
 
-Transforms `position` to the local coordinate system of a child for hit-testing the child.
+将 `position` 变换到子级的本地坐标系，以便对该子级进行命中测试。
 
-The actual hit testing of the child needs to be implemented in the provided `hitTest` callback, which is invoked with the transformed `position` as argument.
+子级的实际命中测试需要在提供的 `hitTest` 回调中实现，该回调会以变换后的 `position` 作为参数被调用。
 
-Unlike [addWithPaintTransform], the provided `transform` matrix is used directly to transform `position` without any pre-processing.
+与 [addWithPaintTransform] 不同，提供的 `transform` 矩阵会被直接用于变换 `position`，不做任何预处理。
 
-If `transform` is null it will be treated as the identity transform ad `position` is provided to the `hitTest` callback as-is.
+如果 `transform` 为 null，则会被当作单位变换处理，`position` 会原样传给 `hitTest` 回调。
 
-The function returns the return value of the `hitTest` callback.
+该函数返回 `hitTest` 回调的返回值。
 
-See also:
+另请参阅：
 
-- [addWithPaintTransform], which accomplishes the same thing, but takes a _paint_ transform matrix.
-
+- [addWithPaintTransform]，完成相同的功能，但接受的是**绘制**变换矩阵。
+</content>

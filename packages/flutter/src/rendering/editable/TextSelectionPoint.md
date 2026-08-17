@@ -3,7 +3,7 @@ title: TextSelectionPoint
 slug: TextSelectionPoint-class
 ---
 
-Represents the coordinates of the point in a selection, and the text direction at that point, relative to top left of the [RenderEditable] that holds the selection.
+表示选区中某个点的坐标，以及该点处的文本方向，坐标相对于持有该选区的 [RenderEditable] 的左上角。
 
 ## 构造函数
 
@@ -13,13 +13,14 @@ Represents the coordinates of the point in a selection, and the text direction a
 const TextSelectionPoint(Offset point, TextDirection? direction)
 ```
 
-Creates a description of a point in a text selection.
+创建一个文本选区中某个点的描述。
 
 ## 实例属性
 
 ### direction
-Direction of the text at this edge of the selection.
+
+选区该边缘处的文本方向。
 
 ### point
-Coordinates of the lower left or lower right corner of the selection, relative to the top left of the [RenderEditable] object.
 
+选区左下角或右下角的坐标，相对于 [RenderEditable] 对象的左上角。

@@ -3,9 +3,8 @@ title: RenderSliverMainAxisGroup
 slug: RenderSliverMainAxisGroup-class
 ---
 
-A sliver that places multiple sliver children in a linear array along the main axis.
+沿主轴方向将多个 sliver 子项排列成线性数组的 sliver。
 
-The layout algorithm lays out slivers one by one. If the sliver is at the top of the viewport or above the top, then we pass in a nonzero [SliverConstraints.scrollOffset] to inform the sliver at what point along the main axis we should start layout. For the slivers that come after it, we compute the amount of space taken up so far to be used as the [SliverPhysicalParentData.paintOffset] and the [SliverConstraints.remainingPaintExtent] to be passed in as a constraint.
+布局算法会逐个对 sliver 进行布局。如果某个 sliver 位于视口顶部或顶部以上，就会传入一个非零的 [SliverConstraints.scrollOffset]，以告知该 sliver 应从主轴上的哪个位置开始布局。对于排在它之后的 sliver，则会计算目前已占用的空间量，将其作为 [SliverPhysicalParentData.paintOffset]，并将 [SliverConstraints.remainingPaintExtent] 作为约束传入。
 
-Finally, this sliver will also ensure that all child slivers are painted within the total scroll extent of the group by adjusting the child's [SliverPhysicalParentData.paintOffset] as necessary. This can happen for slivers such as [SliverPersistentHeader] which, when pinned, positions itself at the top of the [Viewport] regardless of the scroll offset.
-
+最后，该 sliver 还会按需调整子项的 [SliverPhysicalParentData.paintOffset]，以确保所有子 sliver 都在该组的总滚动范围内被绘制。这种情况可能出现在 [SliverPersistentHeader] 这类 sliver 上——当它被固定（pinned）时，无论滚动偏移量是多少，都会将自身定位在 [Viewport] 顶部。

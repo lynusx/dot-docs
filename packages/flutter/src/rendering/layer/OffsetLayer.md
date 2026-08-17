@@ -3,9 +3,9 @@ title: OffsetLayer
 slug: OffsetLayer-class
 ---
 
-A layer that is displayed at an offset from its parent layer.
+一个相对其父图层有偏移量的图层。
 
-Offset layers are key to efficient repainting because they are created by repaint boundaries in the [RenderObject] tree (see [RenderObject.isRepaintBoundary]). When a render object that is a repaint boundary is asked to paint at given offset in a [PaintingContext], the render object first checks whether it needs to repaint itself. If not, it reuses its existing [OffsetLayer] (and its entire subtree) by mutating its [offset] property, cutting off the paint walk.
+偏移图层（offset layer）是高效重绘的关键，因为它们是由 [RenderObject] 树中的重绘边界（repaint boundary，见 [RenderObject.isRepaintBoundary]）创建的。当一个作为重绘边界的渲染对象被要求在某个 [PaintingContext] 中的给定偏移处进行绘制时，该渲染对象会先检查自己是否需要重绘。如果不需要，它会通过修改 [offset] 属性来复用其现有的 [OffsetLayer]（及其整棵子树），从而中断绘制遍历。
 
 ## 构造函数
 
@@ -15,19 +15,20 @@ Offset layers are key to efficient repainting because they are created by repain
 OffsetLayer({Offset offset = Offset.zero})
 ```
 
-Creates an offset layer.
+创建一个偏移图层。
 
-By default, [offset] is zero. It must be non-null before the compositing phase of the pipeline.
+[offset] 默认为零。在合成管线的合成阶段之前，此值必须非空。
 
 ## 实例属性
 
 ### offset
+
 no setter
-Offset from parent in the parent's coordinate system.
+在父级坐标系中相对父节点的偏移量。
 
-The scene must be explicitly recomposited after this property is changed (as described at [Layer]).
+修改此属性后，必须显式地重新合成场景（详见 [Layer] 中的说明）。
 
-The [offset] property must be non-null before the compositing phase of the pipeline.
+在合成管线的合成阶段之前，[offset] 属性必须非空。
 
 ## 实例方法
 
@@ -37,18 +38,18 @@ The [offset] property must be non-null before the compositing phase of the pipel
 Future<ui.Image> toImage(Rect bounds, {double pixelRatio = 1.0})
 ```
 
-Capture an image of the current state of this layer and its children.
+捕获此图层及其子节点当前状态的一张图像。
 
-The returned [ui.Image] has uncompressed raw RGBA bytes, will be offset by the top-left corner of [bounds], and have dimensions equal to the size of [bounds] multiplied by [pixelRatio].
+返回的 [ui.Image] 包含未压缩的原始 RGBA 字节数据，会以 [bounds] 的左上角为偏移起点，尺寸等于 [bounds] 的大小乘以 [pixelRatio]。
 
-The [pixelRatio] describes the scale between the logical pixels and the size of the output image. It is independent of the [dart:ui.FlutterView.devicePixelRatio] for the device, so specifying 1.0 (the default) will give you a 1:1 mapping between logical pixels and the output pixels in the image.
+[pixelRatio] 描述逻辑像素与输出图像大小之间的缩放比例，与设备的 [dart:ui.FlutterView.devicePixelRatio] 无关，因此指定 1.0（默认值）会让逻辑像素与图像中的输出像素形成一一对应的映射。
 
-This API functions like [toImageSync], except that it only returns after rasterization is complete.
+此 API 的功能类似于 [toImageSync]，区别在于它只会在光栅化（rasterization）完成后才返回。
 
-See also:
+另请参阅：
 
-- [RenderRepaintBoundary.toImage] for a similar API at the render object level.
-- [dart:ui.Scene.toImage] for more information about the image returned.
+- [RenderRepaintBoundary.toImage]，渲染对象层面上的类似 API。
+- [dart:ui.Scene.toImage]，了解关于返回图像的更多信息。
 
 ### toImageSync
 
@@ -56,16 +57,15 @@ See also:
 ui.Image toImageSync(Rect bounds, {double pixelRatio = 1.0})
 ```
 
-Capture an image of the current state of this layer and its children.
+捕获此图层及其子节点当前状态的一张图像。
 
-The returned [ui.Image] has uncompressed raw RGBA bytes, will be offset by the top-left corner of [bounds], and have dimensions equal to the size of [bounds] multiplied by [pixelRatio].
+返回的 [ui.Image] 包含未压缩的原始 RGBA 字节数据，会以 [bounds] 的左上角为偏移起点，尺寸等于 [bounds] 的大小乘以 [pixelRatio]。
 
-The [pixelRatio] describes the scale between the logical pixels and the size of the output image. It is independent of the [dart:ui.FlutterView.devicePixelRatio] for the device, so specifying 1.0 (the default) will give you a 1:1 mapping between logical pixels and the output pixels in the image.
+[pixelRatio] 描述逻辑像素与输出图像大小之间的缩放比例，与设备的 [dart:ui.FlutterView.devicePixelRatio] 无关，因此指定 1.0（默认值）会让逻辑像素与图像中的输出像素形成一一对应的映射。
 
-This API functions like [toImage], except that rasterization begins eagerly on the raster thread and the image is returned before this is completed.
+此 API 的功能类似于 [toImage]，区别在于光栅化会在光栅线程（raster thread）上立即开始，图像会在光栅化完成之前就被返回。
 
-See also:
+另请参阅：
 
-- [RenderRepaintBoundary.toImage] for a similar API at the render object level.
-- [dart:ui.Scene.toImage] for more information about the image returned.
-
+- [RenderRepaintBoundary.toImage]，渲染对象层面上的类似 API。
+- [dart:ui.Scene.toImage]，了解关于返回图像的更多信息。

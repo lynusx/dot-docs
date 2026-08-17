@@ -3,11 +3,10 @@ title: debugPaintSizeEnabled
 slug: debugPaintSizeEnabled-variable
 ---
 
-Causes each RenderBox to paint a box around its bounds, and some extra boxes, such as [RenderPadding], to draw construction lines.
+使每个 RenderBox 在其边界处绘制一个方框，并为一些额外的对象（例如 [RenderPadding]）绘制构造线。
 
-The edges of the boxes are painted as a one-pixel-thick `const Color(0xFF00FFFF)` outline.
+方框的边缘会以 1 像素宽的 `const Color(0xFF00FFFF)` 轮廓线绘制。
 
-Spacing is painted as a solid `const Color(0x90909090)` area.
+间距会以纯色的 `const Color(0x90909090)` 区域绘制。
 
-Padding is filled in solid `const Color(0x900090FF)`, with the inner edge outlined in `const Color(0xFF0090FF)`, using [debugPaintPadding].
-
+内边距会使用 [debugPaintPadding]，以纯色 `const Color(0x900090FF)` 填充，其内侧边缘以 `const Color(0xFF0090FF)` 描边。

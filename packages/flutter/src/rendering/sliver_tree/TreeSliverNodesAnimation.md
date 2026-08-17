@@ -7,9 +7,8 @@ slug: TreeSliverNodesAnimation-typedef
 typedef TreeSliverNodesAnimation = ({int fromIndex, int toIndex, double value})
 ```
 
-Represents the animation of the children of a parent [TreeSliverNode] that are animating into or out of view.
+表示某个父级 [TreeSliverNode] 的子项在动画进入或移出视图时的动画状态。
 
-The `fromIndex` and `toIndex` are identify the animating children following the parent, with the `value` representing the status of the current animation. The value of `toIndex` is inclusive, meaning the child at that index is included in the animating segment.
+`fromIndex` 和 `toIndex` 用于标识跟在父项之后、正在执行动画的子项，`value` 则表示当前动画的进度状态。`toIndex` 的取值是包含在内的，即该索引处的子项也属于正在执行动画的区段。
 
-Provided to [RenderTreeSliver] as part of [RenderTreeSliver.activeAnimations] by [TreeSliver] to properly offset animating children.
-
+由 [TreeSliver] 作为 [RenderTreeSliver.activeAnimations] 的一部分提供给 [RenderTreeSliver]，以便正确地为正在执行动画的子项设置偏移量。

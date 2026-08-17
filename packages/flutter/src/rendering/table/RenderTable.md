@@ -3,7 +3,7 @@ title: RenderTable
 slug: RenderTable-class
 ---
 
-A table where the columns and rows are sized to fit the contents of the cells.
+一个表格，其列和行的尺寸会根据单元格的内容进行调整。
 
 ## 构造函数
 
@@ -26,70 +26,80 @@ RenderTable({
 })
 ```
 
-Creates a table render object.
+创建一个表格渲染对象。
 
-- `columns` must either be null or non-negative. If `columns` is null, the number of columns will be inferred from length of the first sublist of `children`.
-- `rows` must either be null or non-negative. If `rows` is null, the number of rows will be inferred from the `children`. If `rows` is not null, then `children` must be null.
-- `children` must either be null or contain lists of all the same length. if `children` is not null, then `rows` must be null.
-- [columnWidths] may be null, in which case it defaults to an empty map.
+- `columns` 必须为 null 或非负数。如果 `columns` 为 null，列数将根据 `children` 第一个子列表的长度推断得出。
+- `rows` 必须为 null 或非负数。如果 `rows` 为 null，行数将根据 `children` 推断得出。如果 `rows` 不为 null，则 `children` 必须为 null。
+- `children` 必须为 null，或者包含长度均相同的多个列表。如果 `children` 不为 null，则 `rows` 必须为 null。
+- [columnWidths] 可以为 null，此时默认使用一个空映射。
 
 ## 实例属性
 
 ### border
-no setter
-The style to use when painting the boundary and interior divisions of the table.
+
+无设置器
+绘制表格边界及内部分隔线时使用的样式。
 
 ### columnWidths
-no setter
-How the horizontal extents of the columns of this table should be determined.
 
-If the [Map] has a null entry for a given column, the table uses the [defaultColumnWidth] instead.
+无设置器
+应如何确定此表格各列的水平范围。
 
-The layout performance of the table depends critically on which column sizing algorithms are used here. In particular, [IntrinsicColumnWidth] is quite expensive because it needs to measure each cell in the column to determine the intrinsic size of the column.
+如果 [Map] 中给定列对应的条目为 null，表格将改用 [defaultColumnWidth]。
 
-This property can never return null. If it is set to null, and the existing map is not empty, then the value is replaced by an empty map. (If it is set to null while the current value is an empty map, the value is not changed.)
+表格的布局性能很大程度上取决于此处使用了哪种列尺寸算法。特别是 [IntrinsicColumnWidth] 开销相当大，因为它需要测量该列中的每个单元格才能确定该列的固有尺寸。
+
+此属性永远不会返回 null。如果将其设为 null，且现有映射非空，则该值会被替换为一个空映射。（如果在当前值已经是空映射的情况下将其设为 null，则该值不会改变。）
 
 ### columns
-no setter
-The number of vertical alignment lines in this table.
 
-Changing the number of columns will remove any children that no longer fit in the table.
+无设置器
+此表格中垂直对齐线的数量。
 
-Changing the number of columns is an expensive operation because the table needs to rearrange its internal representation.
+改变列数会移除任何不再适合此表格的子组件。
+
+改变列数是一项开销较大的操作，因为表格需要重新排列其内部表示。
 
 ### configuration
-no setter
-The settings to pass to the [rowDecorations] when painting, so that they can resolve images appropriately. See [ImageProvider.resolve] and [BoxPainter.paint].
+
+无设置器
+绘制时传给 [rowDecorations] 的设置，以便它们能正确解析图片。参见 [ImageProvider.resolve] 和 [BoxPainter.paint]。
 
 ### defaultColumnWidth
-no setter
-How to determine with widths of columns that don't have an explicit sizing algorithm.
 
-Specifically, the [defaultColumnWidth] is used for column `i` if `columnWidths[i]` is null.
+无设置器
+如何确定没有明确指定尺寸算法的列的宽度。
+
+具体来说，如果 `columnWidths[i]` 为 null，则第 `i` 列使用 [defaultColumnWidth]。
 
 ### defaultVerticalAlignment
-no setter
-How cells that do not explicitly specify a vertical alignment are aligned vertically.
+
+无设置器
+未明确指定垂直对齐方式的单元格应如何垂直对齐。
 
 ### rowDecorations
-no setter
-The decorations to use for each row of the table.
 
-Row decorations fill the horizontal and vertical extent of each row in the table, unlike decorations for individual cells, which might not fill either.
+无设置器
+用于表格每一行的装饰。
+
+行装饰会填满表格中每一行的水平和垂直范围，而单个单元格的装饰则可能不会填满这两者中的任何一个。
 
 ### rows
-no setter
-The number of horizontal alignment lines in this table.
 
-Changing the number of rows will remove any children that no longer fit in the table.
+无设置器
+此表格中水平对齐线的数量。
+
+改变行数会移除任何不再适合此表格的子组件。
 
 ### textBaseline
-no setter
-The text baseline to use when aligning rows using [TableCellVerticalAlignment.baseline].
+
+无设置器
+使用 [TableCellVerticalAlignment.baseline] 对齐各行时所使用的文本基线。
 
 ### textDirection
-no setter
-The direction in which the columns are ordered.
+
+无设置器
+各列排列的方向。
 
 ## 实例方法
 
@@ -99,9 +109,9 @@ The direction in which the columns are ordered.
 void addRow(List<RenderBox?> cells)
 ```
 
-Adds a row to the end of the table.
+在表格末尾添加一行。
 
-The newly added children must not already have parents.
+新添加的子组件不能已经拥有父组件。
 
 ### assembleSemanticsNode
 
@@ -113,10 +123,10 @@ void assembleSemanticsNode(
 )
 ```
 
-override
-Provides custom semantics for tables by generating nodes for rows and maybe cells.
+重写
+通过为行（可能还有单元格）生成节点，为表格提供自定义的语义信息。
 
-Table rows are not RenderObjects, so their semantics nodes must be created separately. And if a cell has multiple semantics node or has a different semantic role, we create a new semantics node to wrap it.
+表格的行不是 RenderObject，因此其语义化节点必须单独创建。而且，如果某个单元格有多个语义化节点，或者具有不同的语义角色，我们会创建一个新的语义化节点将其包裹起来。
 
 ### column
 
@@ -124,9 +134,9 @@ Table rows are not RenderObjects, so their semantics nodes must be created separ
 Iterable<RenderBox> column(int x)
 ```
 
-Returns the list of [RenderBox] objects that are in the given column, in row order, starting from the first row.
+返回给定列中的 [RenderBox] 对象列表，按行的顺序排列，从第一行开始。
 
-This is a lazily-evaluated iterable.
+这是一个惰性求值的可迭代对象。
 
 ### getRowBox
 
@@ -134,11 +144,11 @@ This is a lazily-evaluated iterable.
 Rect getRowBox(int row)
 ```
 
-Returns the position and dimensions of the box that the given row covers, in this render object's coordinate space (so the left coordinate is always 0.0).
+返回给定行所覆盖区域的位置和尺寸，以此渲染对象的坐标空间表示（因此左侧坐标始终为 0.0）。
 
-The row being queried must exist.
+所查询的行必须存在。
 
-This is only valid after layout.
+此方法仅在布局完成后有效。
 
 ### row
 
@@ -146,9 +156,9 @@ This is only valid after layout.
 Iterable<RenderBox> row(int y)
 ```
 
-Returns the list of [RenderBox] objects that are on the given row, in column order, starting with the first column.
+返回给定行中的 [RenderBox] 对象列表，按列的顺序排列，从第一列开始。
 
-This is a lazily-evaluated iterable.
+这是一个惰性求值的可迭代对象。
 
 ### setChild
 
@@ -156,9 +166,9 @@ This is a lazily-evaluated iterable.
 void setChild(int x, int y, RenderBox? value)
 ```
 
-Replaces the child at the given position with the given child.
+用给定的子组件替换给定位置上的子组件。
 
-If the given child is already located at the given position, this function does not modify the table. Otherwise, the given child must not already have a parent.
+如果给定的子组件已经位于给定位置，此函数不会修改该表格。否则，给定的子组件不能已经拥有父组件。
 
 ### setChildren
 
@@ -166,7 +176,7 @@ If the given child is already located at the given position, this function does 
 void setChildren(List<List<RenderBox>>? cells)
 ```
 
-Replaces the children of this table with the given cells.
+用给定的单元格替换此表格的子组件。
 
 ### setColumnWidth
 
@@ -174,7 +184,7 @@ Replaces the children of this table with the given cells.
 void setColumnWidth(int column, TableColumnWidth value)
 ```
 
-Determines how the width of column with the given index is determined.
+确定给定索引的列宽应如何计算。
 
 ### setFlatChildren
 
@@ -182,9 +192,8 @@ Determines how the width of column with the given index is determined.
 void setFlatChildren(int columns, List<RenderBox?> cells)
 ```
 
-Replaces the children of this table with the given cells.
+用给定的单元格替换此表格的子组件。
 
-The cells are divided into the specified number of columns before replacing the existing children.
+在替换现有子组件之前，这些单元格会按指定的列数进行划分。
 
-If the new cells contain any existing children of the table, those children are moved to their new location in the table rather than removed from the table and re-added.
-
+如果新的单元格中包含此表格现有的子组件，这些子组件会被移动到表格中的新位置，而不是先移除再重新添加。

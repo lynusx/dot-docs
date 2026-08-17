@@ -3,7 +3,7 @@ title: RenderProxyBoxWithHitTestBehavior
 slug: RenderProxyBoxWithHitTestBehavior-class
 ---
 
-A RenderProxyBox subclass that allows you to customize the hit-testing behavior.
+一个 RenderProxyBox 子类，允许自定义命中测试行为。
 
 ## 构造函数
 
@@ -16,16 +16,16 @@ RenderProxyBoxWithHitTestBehavior({
 })
 ```
 
-Initializes member variables for subclasses.
+为子类初始化成员变量。
 
-By default, the [behavior] is [HitTestBehavior.deferToChild].
+默认情况下，[behavior] 为 [HitTestBehavior.deferToChild]。
 
 ## 实例属性
 
 ### behavior
-How to behave during hit testing when deciding how the hit test propagates to children and whether to consider targets behind this one.
 
-Defaults to [HitTestBehavior.deferToChild].
+在决定命中测试如何向子组件传播、以及是否考虑其后方的目标时，应表现出的命中测试行为。
 
-See [HitTestBehavior] for the allowed values and their meanings.
+默认值为 [HitTestBehavior.deferToChild]。
 
+可选值及其含义参见 [HitTestBehavior]。

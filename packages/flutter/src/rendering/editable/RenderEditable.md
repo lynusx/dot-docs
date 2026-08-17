@@ -3,13 +3,13 @@ title: RenderEditable
 slug: RenderEditable-class
 ---
 
-Displays some text in a scrollable container with a potentially blinking cursor and with gesture recognizers.
+在可滚动容器中显示文本，可能带有闪烁的光标，并支持手势识别器。
 
-This is the renderer for an editable text field. It does not directly provide affordances for editing the text, but it does handle text selection and manipulation of the text cursor.
+这是可编辑文本字段的渲染器。它不直接提供文本编辑功能，但会处理文本选择和文本光标的操作。
 
-The [text] is displayed, scrolled by the given [offset], aligned according to [textAlign]. The [maxLines] property controls whether the text displays on one line or many. The [selection], if it is not collapsed, is painted in the [selectionColor]. If it _is_ collapsed, then it represents the cursor position. The cursor is shown while [showCursor] is true. It is painted in the [cursorColor].
+[text] 会显示出来，按给定的 [offset] 滚动，并根据 [textAlign] 对齐。[maxLines] 属性控制文本是显示为一行还是多行。如果 [selection] 未折叠，则会以 [selectionColor] 绘制；如果它*已*折叠，则表示光标位置。当 [showCursor] 为 true 时会显示光标，并以 [cursorColor] 绘制。
 
-Keyboard handling, IME handling, scrolling, toggling the [showCursor] value to actually blink the cursor, and other features not mentioned above are the responsibility of higher layers and not handled by this object.
+键盘处理、输入法（IME）处理、滚动、切换 [showCursor] 值以实现光标真正闪烁，以及上面未提及的其他功能，均由上层负责，本对象不处理。
 
 ## 构造函数
 
@@ -73,327 +73,379 @@ RenderEditable({
 })
 ```
 
-Creates a render object that implements the visual aspects of a text field.
+创建一个渲染对象，用于实现文本字段的视觉呈现。
 
-The [textAlign] argument defaults to [TextAlign.start].
+[textAlign] 参数默认为 [TextAlign.start]。
 
-If [showCursor] is not specified, then it defaults to hiding the cursor.
+如果未指定 [showCursor]，则默认隐藏光标。
 
-The [maxLines] property can be set to null to remove the restriction on the number of lines. By default, it is 1, meaning this is a single-line text field. If it is not null, it must be greater than zero.
+可以将 [maxLines] 属性设为 null 以取消行数限制。默认值为 1，表示这是单行文本字段。如果不为 null，则必须大于零。
 
-Use [ViewportOffset.zero] for the [offset] if there is no need for scrolling.
+如果不需要滚动，[offset] 可使用 [ViewportOffset.zero]。
 
 ## 实例属性
 
 ### backgroundCursorColor
-no setter
-The color to use when painting the cursor aligned to the text while rendering the floating cursor.
 
-Typically this would be set to [CupertinoColors.inactiveGray].
+无 setter
+绘制浮动光标时，用于绘制随文本对齐的光标的颜色。
 
-If this is null, the background cursor is not painted.
+通常应设为 [CupertinoColors.inactiveGray]。
 
-See also:
+如果为 null，则不绘制背景光标。
 
-- [FloatingCursorDragState], which explains the floating cursor feature in detail.
+另请参阅：
+
+- [FloatingCursorDragState]，其中详细说明了浮动光标功能。
 
 ### clipBehavior
-no setter
+
+无 setter
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### cursorColor
-no setter
-The color to use when painting the cursor.
+
+无 setter
+绘制光标时使用的颜色。
 
 ### cursorHeight
-no setter
-How tall the cursor will be.
 
-This can be null, in which case the getter will actually return [preferredLineHeight].
+无 setter
+光标的高度。
 
-Setting this to itself fixes the value to the current [preferredLineHeight]. Setting this to null returns the behavior of deferring to [preferredLineHeight].
+该值可以为 null，此时获取器实际上会返回 [preferredLineHeight]。
+
+将其设为自身会把值固定为当前的 [preferredLineHeight]；将其设为 null 则恢复为依赖 [preferredLineHeight] 的行为。
 
 ### cursorOffset
-no setter
-{@template flutter.rendering.RenderEditable.cursorOffset}
-The offset that is used, in pixels, when painting the cursor on screen.
 
-By default, the cursor position should be set to an offset of (-[cursorWidth] * 0.5, 0.0) on iOS platforms and (0, 0) on Android platforms. The origin from where the offset is applied to is the arbitrary location where the cursor ends up being rendered from by default.
+无 setter
+{@template flutter.rendering.RenderEditable.cursorOffset}
+绘制屏幕上的光标时所使用的偏移量（以像素为单位）。
+
+默认情况下，光标位置在 iOS 平台上应设为偏移 (-[cursorWidth] * 0.5, 0.0)，在 Android 平台上应设为 (0, 0)。偏移量的应用起点是默认情况下光标最终渲染出的任意位置。
 {@endtemplate}
 
 ### cursorRadius
-no setter
-How rounded the corners of the cursor should be.
 
-A null value is the same as [Radius.zero].
+无 setter
+光标圆角的圆润程度。
+
+null 值等同于 [Radius.zero]。
 
 ### cursorWidth
-no setter
-How thick the cursor will be.
+
+无 setter
+光标的粗细。
 
 ### devicePixelRatio
-no setter
-The pixel ratio of the current device.
 
-Should be obtained by querying MediaQuery for the devicePixelRatio.
+无 setter
+当前设备的像素比。
+
+应通过查询 MediaQuery 的 devicePixelRatio 获取。
 
 ### enableInteractiveSelection
-no setter
-Whether to allow the user to change the selection.
 
-Since [RenderEditable] does not handle selection manipulation itself, this actually only affects whether the accessibility hints provided to the system (via [describeSemanticsConfiguration]) will enable selection manipulation. It's the responsibility of this object's owner to provide selection manipulation affordances.
+无 setter
+是否允许用户更改选区。
 
-This field is used by [selectionEnabled] (which then controls the accessibility hints mentioned above). When null, [obscureText] is used to determine the value of [selectionEnabled] instead.
+由于 [RenderEditable] 本身不处理选区操作，该属性实际上只影响提供给系统的无障碍提示（通过 [describeSemanticsConfiguration]）是否启用选区操作。为此对象提供选区操作功能是其所有者的责任。
+
+此字段由 [selectionEnabled] 使用（进而控制上述无障碍提示）。当为 null 时，会改用 [obscureText] 来决定 [selectionEnabled] 的值。
 
 ### endHandleLayerLink
-no setter
-The [LayerLink] of end selection handle.
 
-[RenderEditable] is responsible for calculating the [Offset] of this [LayerLink], which will be used as [CompositedTransformTarget] of end handle.
+无 setter
+选区结束手柄的 [LayerLink]。
+
+[RenderEditable] 负责计算此 [LayerLink] 的 [Offset]，该值将作为结束手柄的 [CompositedTransformTarget] 使用。
 
 ### expands
-no setter
+
+无 setter
 {@macro flutter.widgets.editableText.expands}
 
 ### floatingCursorAddedMargin
-The padding applied to text field. Used to determine the bounds when moving the floating cursor.
 
-Defaults to a padding with left, top and right set to 4, bottom to 5.
+应用于文本字段的内边距，用于确定移动浮动光标时的边界。
 
-See also:
+默认使用左、上、右均为 4，下为 5 的内边距。
 
-- [FloatingCursorDragState], which explains the floating cursor feature in detail.
+另请参阅：
+
+- [FloatingCursorDragState]，其中详细说明了浮动光标功能。
 
 ### floatingCursorOn
-no setter
-Returns true if the floating cursor is visible, false otherwise.
+
+无 setter
+如果浮动光标可见则返回 true，否则返回 false。
 
 ### forceLine
-no setter
-Whether this rendering object will take a full line regardless the text width.
+
+无 setter
+该渲染对象是否无论文本宽度如何都占满整行。
 
 ### foregroundPainter
-no setter
-The [RenderEditablePainter] to use for painting above this [RenderEditable]'s text content.
 
-The new [RenderEditablePainter] will replace the previously specified foreground painter, and schedule a repaint if the new painter's `shouldRepaint` method returns true.
+无 setter
+用于在此 [RenderEditable] 的文本内容上方绘制的 [RenderEditablePainter]。
+
+新的 [RenderEditablePainter] 将替换先前指定的前景绘制器，如果新绘制器的 `shouldRepaint` 方法返回 true，则会安排重绘。
 
 ### hasFocus
-no setter
-Whether the editable is currently focused.
+
+无 setter
+该可编辑对象当前是否获得焦点。
 
 ### ignorePointer
-Whether the [handleEvent] will propagate pointer events to selection handlers.
 
-If this property is true, the [handleEvent] assumes that this renderer will be notified of input gestures via [handleTapDown], [handleTap], [handleDoubleTap], and [handleLongPress].
+[handleEvent] 是否会将指针事件传播给选区处理程序。
 
-If there are any gesture recognizers in the text span, the [handleEvent] will still propagate pointer events to those recognizers.
+如果此属性为 true，[handleEvent] 会假定此渲染器将通过 [handleTapDown]、[handleTap]、[handleDoubleTap] 和 [handleLongPress] 收到输入手势的通知。
 
-The default value of this property is false.
+如果文本 span 中存在任何手势识别器，[handleEvent] 仍会将指针事件传播给这些识别器。
+
+此属性的默认值为 false。
 
 ### lastSecondaryTapDownPosition
-no setter
+
+无 setter
 {@template flutter.rendering.RenderEditable.lastSecondaryTapDownPosition}
-The position of the most recent secondary tap down event on this text input.
+此文本输入上最近一次次要点击按下事件的位置。
 {@endtemplate}
 
 ### locale
-no setter
-Used by this renderer's internal [TextPainter] to select a locale-specific font.
 
-In some cases the same Unicode character may be rendered differently depending on the locale. For example the '骨' character is rendered differently in the Chinese and Japanese locales. In these cases the [locale] may be used to select a locale-specific font.
+无 setter
+供该渲染器内部的 [TextPainter] 用于选择特定区域设置字体。
 
-If this value is null, a system-dependent algorithm is used to select the font.
+在某些情况下，同一个 Unicode 字符在不同的区域设置下渲染方式可能不同。例如，"骨"字在中文和日文的区域设置下渲染方式不同。在这类情况下，可使用 [locale] 来选择特定区域设置的字体。
 
-### maxLines
-no setter
-The maximum number of lines for the text to span, wrapping if necessary.
-
-If this is 1 (the default), the text will not wrap, but will extend indefinitely instead.
-
-If this is null, there is no limit to the number of lines.
-
-When this is not null, the intrinsic height of the render object is the height of one line of text multiplied by this value. In other words, this also controls the height of the actual editing widget.
+如果该值为 null，则会使用一种依赖系统的算法来选择字体。
 
 ### maxLines
-The value may be null. If it is not null, then it must be greater than zero.
+
+无 setter
+文本可跨越的最大行数，必要时会换行。
+
+如果为 1（默认值），文本不会换行，而是无限延伸。
+
+如果为 null，则行数没有限制。
+
+当此值不为 null 时，该渲染对象的固有高度为一行文本的高度乘以此值。换句话说，这也控制着实际编辑组件的高度。
+
+### maxLines
+
+该值可以为 null。如果不为 null，则必须大于零。
 
 ### maxScrollExtent
-no setter
-The maximum amount the text is allowed to scroll.
 
-This value is only valid after layout and can change as additional text is entered or removed in order to accommodate expanding when [expands] is set to true.
+无 setter
+允许文本滚动的最大量。
+
+此值仅在布局完成后有效，并且可能随着文本的增删而变化，以便在 [expands] 设为 true 时适应展开。
 
 ### minLines
-no setter
+
+无 setter
 {@macro flutter.widgets.editableText.minLines}
 
 ### minLines
-The value may be null. If it is not null, then it must be greater than zero.
+
+该值可以为 null。如果不为 null，则必须大于零。
 
 ### obscureText
-no setter
-Whether to hide the text being edited (e.g., for passwords).
+
+无 setter
+是否隐藏正在编辑的文本（例如用于密码）。
 
 ### obscuringCharacter
-no setter
-Character used for obscuring text if [obscureText] is true.
 
-Must have a length of exactly one.
+无 setter
+当 [obscureText] 为 true 时，用于遮蔽文本的字符。
+
+其长度必须恰好为一。
 
 ### offset
-no setter
-The offset at which the text should be painted.
 
-If the text content is larger than the editable line itself, the editable line clips the text. This property controls which part of the text is visible by shifting the text by the given offset before clipping.
+无 setter
+绘制文本时所使用的偏移量。
+
+如果文本内容比可编辑行本身更大，可编辑行会裁剪文本。此属性通过在裁剪前按给定偏移量移动文本，来控制文本的哪一部分可见。
 
 ### paintCursorAboveText
-no setter
-{@template flutter.rendering.RenderEditable.paintCursorAboveText}
-If the cursor should be painted on top of the text or underneath it.
 
-By default, the cursor should be painted on top for iOS platforms and underneath for Android platforms.
+无 setter
+{@template flutter.rendering.RenderEditable.paintCursorAboveText}
+光标应绘制在文本上方还是下方。
+
+默认情况下，在 iOS 平台上光标绘制在上方，在 Android 平台上绘制在下方。
 {@endtemplate}
 
 ### painter
-no setter
-Sets the [RenderEditablePainter] to use for painting beneath this [RenderEditable]'s text content.
 
-The new [RenderEditablePainter] will replace the previously specified painter, and schedule a repaint if the new painter's `shouldRepaint` method returns true.
+无 setter
+用于在此 [RenderEditable] 的文本内容下方绘制的 [RenderEditablePainter]。
+
+新的 [RenderEditablePainter] 将替换先前指定的绘制器，如果新绘制器的 `shouldRepaint` 方法返回 true，则会安排重绘。
 
 ### plainText
-no setter
-Returns a plain text version of the text in [TextPainter].
 
-If [obscureText] is true, returns the obscured text. See [obscureText] and [obscuringCharacter]. In order to get the styled text as an [InlineSpan] tree, use [text].
+无 setter
+返回 [TextPainter] 中文本的纯文本版本。
+
+如果 [obscureText] 为 true，则返回被遮蔽的文本。参见 [obscureText] 和 [obscuringCharacter]。若要获取带样式的文本（以 [InlineSpan] 树的形式），请使用 [text]。
 
 ### preferredLineHeight
-no setter
-An estimate of the height of a line in the text. See [TextPainter.preferredLineHeight]. This does not require the layout to be updated.
+
+无 setter
+文本中一行高度的估计值。参见 [TextPainter.preferredLineHeight]。这不需要更新布局。
 
 ### promptRectColor
-no setter
-The color used to paint the prompt rectangle.
 
-The prompt rectangle will only be requested on non-web iOS applications.
+无 setter
+用于绘制提示矩形的颜色。
+
+提示矩形仅会在非 web 的 iOS 应用中被请求。
 
 ### readOnly
-no setter
-Whether this rendering object is read only.
+
+无 setter
+此渲染对象是否为只读。
 
 ### selection
-no setter
-The region of text that is selected, if any.
 
-The caret position is represented by a collapsed selection.
+无 setter
+被选中的文本区域（如果有）。
 
-If [selection] is null, there is no selection and attempts to manipulate the selection will throw.
+光标位置由一个折叠的选区表示。
+
+如果 [selection] 为 null，则表示没有选区，此时尝试操作选区将抛出异常。
 
 ### selectionColor
-no setter
-The color to use when painting the selection.
+
+无 setter
+绘制选区时使用的颜色。
 
 ### selectionEnabled
-no setter
-Whether interactive selection are enabled based on the values of [enableInteractiveSelection] and [obscureText].
 
-Since [RenderEditable] does not handle selection manipulation itself, this actually only affects whether the accessibility hints provided to the system (via [describeSemanticsConfiguration]) will enable selection manipulation. It's the responsibility of this object's owner to provide selection manipulation affordances.
+无 setter
+是否根据 [enableInteractiveSelection] 和 [obscureText] 的值启用交互式选择。
 
-By default, [enableInteractiveSelection] is null, [obscureText] is false, and this getter returns true.
+由于 [RenderEditable] 本身不处理选区操作，该属性实际上只影响提供给系统的无障碍提示（通过 [describeSemanticsConfiguration]）是否启用选区操作。为此对象提供选区操作功能是其所有者的责任。
 
-If [enableInteractiveSelection] is null and [obscureText] is true, then this getter returns false. This is the common case for password fields.
+默认情况下，[enableInteractiveSelection] 为 null，[obscureText] 为 false，此获取器返回 true。
 
-If [enableInteractiveSelection] is non-null then its value is returned. An application might [enableInteractiveSelection] to true to enable interactive selection for a password field, or to false to unconditionally disable interactive selection.
+如果 [enableInteractiveSelection] 为 null 且 [obscureText] 为 true，则此获取器返回 false。这是密码字段的常见情形。
+
+如果 [enableInteractiveSelection] 非 null，则返回其值。应用可将 [enableInteractiveSelection] 设为 true 以便为密码字段启用交互式选择，或设为 false 以无条件禁用交互式选择。
 
 ### selectionEndInViewport
-no setter
-Track whether position of the end of the selected text is within the viewport.
 
-For example, if the text contains "Hello World", and the user selects "World", then scrolls so only "Hello" is visible, this will become 'false'. If the user scrolls back so that the "d" is visible again, this will become 'true'.
+无 setter
+跟踪所选文本末尾的位置是否在视口内。
 
-This bool indicates whether the text is scrolled so that the handle is inside the text field viewport, as opposed to whether it is actually visible on the screen.
+例如，如果文本内容为“Hello World”，用户选中了“World”，然后滚动到只有“Hello”可见，此值将变为“false”。如果用户滚动回去使“d”重新可见，此值将变为“true”。
+
+此布尔值表示文本是否已滚动到使手柄位于文本字段视口内，而不是表示其是否真正在屏幕上可见。
 
 ### selectionHeightStyle
-no setter
-Controls how tall the selection highlight boxes are computed to be.
 
-See [ui.BoxHeightStyle] for details on available styles.
+无 setter
+控制选区高亮框的计算高度。
+
+参见 [ui.BoxHeightStyle] 了解可用样式的详情。
 
 ### selectionStartInViewport
-no setter
-Track whether position of the start of the selected text is within the viewport.
 
-For example, if the text contains "Hello World", and the user selects "Hello", then scrolls so only "World" is visible, this will become false. If the user scrolls back so that the "H" is visible again, this will become true.
+无 setter
+跟踪所选文本起始位置是否在视口内。
 
-This bool indicates whether the text is scrolled so that the handle is inside the text field viewport, as opposed to whether it is actually visible on the screen.
+例如，如果文本内容为“Hello World”，用户选中了“Hello”，然后滚动到只有“World”可见，此值将变为 false。如果用户滚动回去使“H”重新可见，此值将变为 true。
+
+此布尔值表示文本是否已滚动到使手柄位于文本字段视口内，而不是表示其是否真正在屏幕上可见。
 
 ### selectionWidthStyle
-no setter
-Controls how wide the selection highlight boxes are computed to be.
 
-See [ui.BoxWidthStyle] for details on available styles.
+无 setter
+控制选区高亮框的计算宽度。
+
+参见 [ui.BoxWidthStyle] 了解可用样式的详情。
 
 ### showCursor
-no setter
-Whether to paint the cursor.
+
+无 setter
+是否绘制光标。
 
 ### startHandleLayerLink
-no setter
-The [LayerLink] of start selection handle.
 
-[RenderEditable] is responsible for calculating the [Offset] of this [LayerLink], which will be used as [CompositedTransformTarget] of start handle.
+无 setter
+选区起始手柄的 [LayerLink]。
+
+[RenderEditable] 负责计算此 [LayerLink] 的 [Offset]，该值将作为起始手柄的 [CompositedTransformTarget] 使用。
 
 ### strutStyle
-no setter
-The [StrutStyle] used by the renderer's internal [TextPainter] to determine the strut to use.
+
+无 setter
+渲染器内部的 [TextPainter] 用于确定所用 strut 的 [StrutStyle]。
 
 ### text
-no setter
-The text to paint in the form of a tree of [InlineSpan]s.
 
-In order to get the plain text representation, use [plainText].
+无 setter
+以 [InlineSpan] 树形式表示的、要绘制的文本。
+
+若要获取纯文本表示形式，请使用 [plainText]。
 
 ### textAlign
-no setter
-How the text should be aligned horizontally.
+
+无 setter
+文本应如何水平对齐。
 
 ### textDirection
-no setter
-The directionality of the text.
 
-This decides how the [TextAlign.start], [TextAlign.end], and [TextAlign.justify] values of [textAlign] are interpreted.
+无 setter
+文本的方向性。
 
-This is also used to disambiguate how to render bidirectional text. For example, if the [text] is an English phrase followed by a Hebrew phrase, in a [TextDirection.ltr] context the English phrase will be on the left and the Hebrew phrase to its right, while in a [TextDirection.rtl] context, the English phrase will be on the right and the Hebrew phrase on its left.
+这决定了 [textAlign] 的 [TextAlign.start]、[TextAlign.end] 和 [TextAlign.justify] 取值应如何解释。
+
+这也用于消除双向文本渲染方式的歧义。例如，如果 [text] 是一段英文短语后跟一段希伯来文短语，在 [TextDirection.ltr] 语境下，英文短语在左、希伯来文短语在其右侧；而在 [TextDirection.rtl] 语境下，英文短语在右、希伯来文短语在其左侧。
 
 ### textHeightBehavior
-no setter
+
+无 setter
 {@macro dart.ui.textHeightBehavior}
 
 ### textScaleFactor
-no setter
-Deprecated. Will be removed in a future version of Flutter. Use [textScaler] instead.
 
-The number of font pixels for each logical pixel.
+无 setter
+已弃用。将在 Flutter 未来版本中移除。请改用 [textScaler]。
 
-For example, if the text scale factor is 1.5, text will be 50% larger than the specified font size.
+每个逻辑像素对应的字体像素数。
+
+例如，如果文本缩放因子为 1.5，文本将比指定字号大 50%。
 
 ### textScaler
-no setter
+
+无 setter
 {@macro flutter.painting.textPainter.textScaler}
 
 ### textSelectionDelegate
-The object that controls the text selection, used by this render object for implementing cut, copy, and paste keyboard shortcuts.
 
-It will make cut, copy and paste functionality work with the most recently set [TextSelectionDelegate].
+控制文本选区的对象，此渲染对象用它来实现剪切、复制和粘贴键盘快捷键。
+
+它会让剪切、复制和粘贴功能与最近设置的 [TextSelectionDelegate] 配合工作。
 
 ### textWidthBasis
-no setter
+
+无 setter
 {@macro flutter.painting.textPainter.textWidthBasis}
 
 ### wordBoundaries
-no setter
+
+无 setter
 {@macro flutter.painting.TextPainter.wordBoundaries}
 
 ## 实例方法
@@ -407,11 +459,11 @@ Offset calculateBoundedFloatingCursorOffset(
 })
 ```
 
-Returns the position within the text field closest to the raw cursor offset.
+返回文本字段中最接近原始光标偏移量的位置。
 
-See also:
+另请参阅：
 
-- [FloatingCursorDragState], which explains the floating cursor feature in detail.
+- [FloatingCursorDragState]，其中详细说明了浮动光标功能。
 
 ### getBoxesForSelection
 
@@ -419,9 +471,9 @@ See also:
 List<TextBox> getBoxesForSelection(TextSelection selection)
 ```
 
-Returns a list of rects that bound the given selection, and the text direction. The text direction is used by the engine to calculate the closest position to a given point.
+返回一个矩形列表，用于界定给定选区的边界，以及文本方向。文本方向由引擎用于计算距给定点最近的位置。
 
-See [TextPainter.getBoxesForSelection] for more details.
+更多详情参见 [TextPainter.getBoxesForSelection]。
 
 ### getEndpointsForSelection
 
@@ -431,13 +483,13 @@ List<TextSelectionPoint> getEndpointsForSelection(
 )
 ```
 
-Returns the local coordinates of the endpoints of the given selection.
+返回给定选区端点的本地坐标。
 
-If the selection is collapsed (and therefore occupies a single point), the returned list is of length one. Otherwise, the selection is not collapsed and the returned list is of length two. In this case, however, the two points might actually be co-located (e.g., because of a bidirectional selection that contains some text but whose ends meet in the middle).
+如果选区已折叠（因此仅占据一个点），返回的列表长度为一；否则选区未折叠，返回的列表长度为二。在后一种情况下，这两个点实际上仍可能位于同一位置（例如，由于双向选区包含一些文本，但其两端在中间相遇）。
 
-See also:
+另请参阅：
 
-- [getLocalRectForCaret], which is the equivalent but for a [TextPosition] rather than a [TextSelection].
+- [getLocalRectForCaret]，其作用等价，但针对的是 [TextPosition] 而非 [TextSelection]。
 
 ### getLineAtOffset
 
@@ -445,7 +497,7 @@ See also:
 TextSelection getLineAtOffset(TextPosition position)
 ```
 
-override
+重写
 {@macro flutter.services.TextLayoutMetrics.getLineAtOffset}
 
 ### getLocalRectForCaret
@@ -454,13 +506,13 @@ override
 Rect getLocalRectForCaret(TextPosition caretPosition)
 ```
 
-Returns the [Rect] in local coordinates for the caret at the given text position.
+返回给定文本位置处光标在本地坐标系中的 [Rect]。
 
-See also:
+另请参阅：
 
-- [getPositionForPoint], which is the reverse operation, taking an [Offset] in global coordinates and returning a [TextPosition].
-- [getEndpointsForSelection], which is the equivalent but for a selection rather than a particular text position.
-- [TextPainter.getOffsetForCaret], the equivalent method for a [TextPainter] object.
+- [getPositionForPoint]，其为反向操作，接收全局坐标系中的 [Offset] 并返回 [TextPosition]。
+- [getEndpointsForSelection]，其作用等价，但针对的是选区而非某个具体文本位置。
+- [TextPainter.getOffsetForCaret]，[TextPainter] 对象上的等价方法。
 
 ### getPositionForPoint
 
@@ -468,12 +520,12 @@ See also:
 TextPosition getPositionForPoint(Offset globalPosition)
 ```
 
-Returns the position in the text for the given global coordinate.
+返回给定全局坐标在文本中对应的位置。
 
-See also:
+另请参阅：
 
-- [getLocalRectForCaret], which is the reverse operation, taking a [TextPosition] and returning a [Rect].
-- [TextPainter.getPositionForOffset], which is the equivalent method for a [TextPainter] object.
+- [getLocalRectForCaret]，其为反向操作，接收 [TextPosition] 并返回 [Rect]。
+- [TextPainter.getPositionForOffset]，[TextPainter] 对象上的等价方法。
 
 ### getRectForComposingRange
 
@@ -481,11 +533,11 @@ See also:
 Rect? getRectForComposingRange(TextRange range)
 ```
 
-Returns the smallest [Rect], in the local coordinate system, that covers the text within the [TextRange] specified.
+返回本地坐标系中能覆盖指定 [TextRange] 内文本的最小 [Rect]。
 
-This method is used to calculate the approximate position of the IME bar on iOS.
+此方法用于计算 iOS 上输入法（IME）状态栏的大致位置。
 
-Returns null if [TextRange.isValid] is false for the given `range`, or the given `range` is collapsed.
+如果给定 `range` 的 [TextRange.isValid] 为 false，或给定的 `range` 已折叠，则返回 null。
 
 ### getTextPositionAbove
 
@@ -493,7 +545,7 @@ Returns null if [TextRange.isValid] is false for the given `range`, or the given
 TextPosition getTextPositionAbove(TextPosition position)
 ```
 
-override
+重写
 {@macro flutter.services.TextLayoutMetrics.getTextPositionAbove}
 
 ### getTextPositionBelow
@@ -502,7 +554,7 @@ override
 TextPosition getTextPositionBelow(TextPosition position)
 ```
 
-override
+重写
 {@macro flutter.services.TextLayoutMetrics.getTextPositionBelow}
 
 ### getWordAtOffset
@@ -511,7 +563,7 @@ override
 TextSelection getWordAtOffset(TextPosition position)
 ```
 
-Returns a [TextSelection] that encompasses the word at the given [TextPosition].
+返回一个 [TextSelection]，涵盖给定 [TextPosition] 处的单词。
 
 ### getWordBoundary
 
@@ -519,7 +571,7 @@ Returns a [TextSelection] that encompasses the word at the given [TextPosition].
 TextRange getWordBoundary(TextPosition position)
 ```
 
-override
+重写
 {@macro flutter.painting.TextPainter.getWordBoundary}
 
 ### handleDoubleTap
@@ -528,9 +580,9 @@ override
 void handleDoubleTap()
 ```
 
-If [ignorePointer] is false (the default) then this method is called by the internal gesture recognizer's [DoubleTapGestureRecognizer.onDoubleTap] callback.
+如果 [ignorePointer] 为 false（默认值），则内部手势识别器的 [DoubleTapGestureRecognizer.onDoubleTap] 回调会调用此方法。
 
-When [ignorePointer] is true, an ancestor widget must respond to double tap events by calling this method.
+当 [ignorePointer] 为 true 时，祖先组件必须通过调用此方法来响应双击事件。
 
 ### handleLongPress
 
@@ -538,9 +590,9 @@ When [ignorePointer] is true, an ancestor widget must respond to double tap even
 void handleLongPress()
 ```
 
-If [ignorePointer] is false (the default) then this method is called by the internal gesture recognizer's [LongPressGestureRecognizer.onLongPress] callback.
+如果 [ignorePointer] 为 false（默认值），则内部手势识别器的 [LongPressGestureRecognizer.onLongPress] 回调会调用此方法。
 
-When [ignorePointer] is true, an ancestor widget must respond to long press events by calling this method.
+当 [ignorePointer] 为 true 时，祖先组件必须通过调用此方法来响应长按事件。
 
 ### handleSecondaryTapDown
 
@@ -548,9 +600,9 @@ When [ignorePointer] is true, an ancestor widget must respond to long press even
 void handleSecondaryTapDown(TapDownDetails details)
 ```
 
-Tracks the position of a secondary tap event.
+跟踪次要点击按下事件的位置。
 
-Should be called before attempting to change the selection based on the position of a secondary tap.
+在根据次要点击的位置尝试更改选区之前，应先调用此方法。
 
 ### handleTap
 
@@ -558,9 +610,9 @@ Should be called before attempting to change the selection based on the position
 void handleTap()
 ```
 
-If [ignorePointer] is false (the default) then this method is called by the internal gesture recognizer's [TapGestureRecognizer.onTap] callback.
+如果 [ignorePointer] 为 false（默认值），则内部手势识别器的 [TapGestureRecognizer.onTap] 回调会调用此方法。
 
-When [ignorePointer] is true, an ancestor widget must respond to tap events by calling this method.
+当 [ignorePointer] 为 true 时，祖先组件必须通过调用此方法来响应点击事件。
 
 ### handleTapDown
 
@@ -568,9 +620,9 @@ When [ignorePointer] is true, an ancestor widget must respond to tap events by c
 void handleTapDown(TapDownDetails details)
 ```
 
-If [ignorePointer] is false (the default) then this method is called by the internal gesture recognizer's [TapGestureRecognizer.onTapDown] callback.
+如果 [ignorePointer] 为 false（默认值），则内部手势识别器的 [TapGestureRecognizer.onTapDown] 回调会调用此方法。
 
-When [ignorePointer] is true, an ancestor widget must respond to tap down events by calling this method.
+当 [ignorePointer] 为 true 时，祖先组件必须通过调用此方法来响应点击按下事件。
 
 ### selectPosition
 
@@ -578,12 +630,12 @@ When [ignorePointer] is true, an ancestor widget must respond to tap down events
 void selectPosition({required SelectionChangedCause cause})
 ```
 
-Move selection to the location of the last tap down.
+将选区移动到最近一次点击按下的位置。
 
 {@template flutter.rendering.RenderEditable.selectPosition}
-This method is mainly used to translate user inputs in global positions into a [TextSelection]. When used in conjunction with a [EditableText], the selection change is fed back into [TextEditingController.selection].
+此方法主要用于将全局位置的用户输入转换为 [TextSelection]。当与 [EditableText] 配合使用时，选区变化会反馈到 [TextEditingController.selection]。
 
-If you have a [TextEditingController], it's generally easier to programmatically manipulate its `value` or `selection` directly.
+如果有 [TextEditingController]，通常直接以编程方式操作其 `value` 或 `selection` 会更简单。
 {@endtemplate}
 
 ### selectPositionAt
@@ -596,9 +648,9 @@ void selectPositionAt({
 })
 ```
 
-Select text between the global positions [from] and [to].
+在全局位置 [from] 和 [to] 之间选择文本。
 
-[from] corresponds to the [TextSelection.baseOffset], and [to] corresponds to the [TextSelection.extentOffset].
+[from] 对应 [TextSelection.baseOffset]，[to] 对应 [TextSelection.extentOffset]。
 
 ### selectWord
 
@@ -606,7 +658,7 @@ Select text between the global positions [from] and [to].
 void selectWord({required SelectionChangedCause cause})
 ```
 
-Select a word around the location of the last tap down.
+选中最近一次点击按下位置周围的单词。
 
 {@macro flutter.rendering.RenderEditable.selectPosition}
 
@@ -616,7 +668,7 @@ Select a word around the location of the last tap down.
 void selectWordEdge({required SelectionChangedCause cause})
 ```
 
-Move the selection to the beginning or end of a word.
+将选区移动到单词的开头或结尾。
 
 {@macro flutter.rendering.RenderEditable.selectPosition}
 
@@ -630,11 +682,11 @@ void selectWordsInRange({
 })
 ```
 
-Selects the set words of a paragraph that intersect a given range of global positions.
+选中与给定全局位置范围相交的一段文本中的所有单词。
 
-The set of words selected are not strictly bounded by the range of global positions.
+被选中的单词集合并不严格受限于该全局位置范围。
 
-The first and last endpoints of the selection will always be at the beginning and end of a word respectively.
+选区的首尾端点始终分别位于一个单词的开头和结尾。
 
 {@macro flutter.rendering.RenderEditable.selectPosition}
 
@@ -649,11 +701,11 @@ void setFloatingCursor(
 })
 ```
 
-Sets the screen position of the floating cursor and the text position closest to the cursor.
+设置浮动光标的屏幕位置，以及距该光标最近的文本位置。
 
-See also:
+另请参阅：
 
-- [FloatingCursorDragState], which explains the floating cursor feature in detail.
+- [FloatingCursorDragState]，其中详细说明了浮动光标功能。
 
 ### setPromptRectRange
 
@@ -661,11 +713,11 @@ See also:
 void setPromptRectRange(TextRange? newRange)
 ```
 
-Dismisses the currently displayed prompt rectangle and displays a new prompt rectangle over [newRange] in the given color [promptRectColor].
+关闭当前显示的提示矩形，并以 [promptRectColor] 指定的颜色在 [newRange] 上显示一个新的提示矩形。
 
-The prompt rectangle will only be requested on non-web iOS applications.
+提示矩形仅会在非 web 的 iOS 应用中被请求。
 
-When set to null, the currently displayed prompt rectangle (if any) will be dismissed.
+设为 null 时，会关闭当前显示的提示矩形（如果有）。
 
 ### startVerticalCaretMovement
 
@@ -675,13 +727,12 @@ VerticalCaretMovementRun startVerticalCaretMovement(
 )
 ```
 
-Starts a [VerticalCaretMovementRun] at the given location in the text, for handling consecutive vertical caret movements.
+在文本中给定位置开始一个 [VerticalCaretMovementRun]，用于处理连续的垂直光标移动。
 
-This can be used to handle consecutive upward/downward arrow key movements in an input field.
+这可用于处理输入字段中连续的向上/向下方向键移动。
 
 {@macro flutter.rendering.RenderEditable.verticalArrowKeyMovement}
 
-The [VerticalCaretMovementRun.isValid] property indicates whether the text layout has changed and the vertical caret run is invalidated.
+[VerticalCaretMovementRun.isValid] 属性表示文本布局是否已发生变化，从而使该垂直光标序列失效。
 
-The caller should typically discard a [VerticalCaretMovementRun] when its [VerticalCaretMovementRun.isValid] becomes false, or on other occasions where the vertical caret run should be interrupted.
-
+调用方通常应在 [VerticalCaretMovementRun.isValid] 变为 false 时，或在其他应中断该垂直光标序列的场合，丢弃该 [VerticalCaretMovementRun]。

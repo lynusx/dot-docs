@@ -3,9 +3,9 @@ title: PlaceholderSpanIndexSemanticsTag
 slug: PlaceholderSpanIndexSemanticsTag-class
 ---
 
-Used by the [RenderParagraph] to map its rendering children to their corresponding semantics nodes.
+由 [RenderParagraph] 使用，用于将其渲染子级映射到对应的语义节点。
 
-The [RichText] uses this to tag the relation between its placeholder spans and their semantics nodes.
+[RichText] 使用它来标记其占位符 span 与其语义节点之间的关联。
 
 ## 构造函数
 
@@ -15,12 +15,12 @@ The [RichText] uses this to tag the relation between its placeholder spans and t
 const PlaceholderSpanIndexSemanticsTag(int index)
 ```
 
-Creates a semantics tag with the input `index`.
+使用给定的 `index` 创建一个语义标签。
 
-Different [PlaceholderSpanIndexSemanticsTag]s with the same `index` are consider the same.
+`index` 相同的不同 [PlaceholderSpanIndexSemanticsTag] 会被视为相同。
 
 ## 实例属性
 
 ### index
-The index of this tag.
 
+此标签的索引。

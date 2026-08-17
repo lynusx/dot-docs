@@ -3,9 +3,9 @@ title: GranularlyExtendSelectionEvent
 slug: GranularlyExtendSelectionEvent-class
 ---
 
-Extends the start or end of the selection by a given [TextGranularity].
+按照给定的 [TextGranularity] 扩展选区的起始或结束位置。
 
-To handle this event, move the associated selection edge, as dictated by [isEnd], according to the [granularity].
+要处理此事件，需根据 [isEnd] 指定的选区边缘，按 [granularity] 移动对应的选区边缘。
 
 ## 构造函数
 
@@ -19,16 +19,18 @@ const GranularlyExtendSelectionEvent({
 })
 ```
 
-Creates a [GranularlyExtendSelectionEvent].
+创建一个 [GranularlyExtendSelectionEvent]。
 
 ## 实例属性
 
 ### forward
-Whether to extend the selection forward.
+
+是否向前扩展选区。
 
 ### granularity
-The granularity for which the selection extend.
+
+选区扩展所使用的粒度。
 
 ### isEnd
-Whether this event is updating the end selection edge.
 
+此事件是否正在更新选区的结束边缘。

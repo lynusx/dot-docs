@@ -3,17 +3,17 @@ title: LayerHandle
 slug: LayerHandle-class
 ---
 
-A handle to prevent a [Layer]'s platform graphics resources from being disposed.
+一个句柄（handle），用于防止某个 [Layer] 的平台图形资源被释放。
 
-[Layer] objects retain native resources such as [ui.EngineLayer]s and [ui.Picture] objects. These objects may in turn retain large chunks of texture memory, either directly or indirectly.
+[Layer] 对象持有诸如 [ui.EngineLayer] 和 [ui.Picture] 之类的原生资源。这些对象可能直接或间接地持有大量纹理内存。
 
-The layer's native resources must be retained as long as there is some object that can add it to a scene. Typically, this is either its [Layer.parent] or an undisposed [RenderObject] that will append it to a [ContainerLayer]. Layers automatically hold a handle to their children, and RenderObjects automatically hold a handle to their [RenderObject.layer] as well as any [PictureLayer]s that they paint into using the [PaintingContext.canvas]. A layer automatically releases its resources once at least one handle has been acquired and all handles have been disposed. [RenderObject]s that create additional layer objects must manually manage the handles for that layer similarly to the implementation of [RenderObject.layer].
+只要还有某个对象可以将某图层添加到场景中，就必须保留该图层的原生资源。通常这个对象要么是该图层的 [Layer.parent]，要么是某个未释放的、会将其追加到某 [ContainerLayer] 的 [RenderObject]。图层会自动持有其子节点的句柄，RenderObject 也会自动持有其 [RenderObject.layer] 的句柄，以及它们通过 [PaintingContext.canvas] 绘制到的任何 [PictureLayer] 的句柄。一旦某图层至少获得过一个句柄，并且所有句柄都已被释放，该图层就会自动释放自己的资源。创建额外图层对象的 [RenderObject] 必须仿照 [RenderObject.layer] 的实现方式，手动管理该图层的句柄。
 
-A handle is automatically managed for [RenderObject.layer].
+[RenderObject.layer] 的句柄是自动管理的。
 
-If a [RenderObject] creates layers in addition to its [RenderObject.layer] and it intends to reuse those layers separately from [RenderObject.layer], it must create a handle to that layer and dispose of it when the layer is no longer needed. For example, if it re-creates or nulls out an existing layer in [RenderObject.paint], it should dispose of the handle to the old layer. It should also dispose of any layer handles it holds in [RenderObject.dispose].
+如果某个 [RenderObject] 除了 [RenderObject.layer] 之外还创建了其他图层，并打算与 [RenderObject.layer] 分开复用这些图层，就必须为该图层创建一个句柄，并在不再需要该图层时释放该句柄。举例来说，如果它在 [RenderObject.paint] 中重新创建或将某个现有图层置空，就应释放旧图层的句柄。它还应该在 [RenderObject.dispose] 中释放自己持有的所有图层句柄。
 
-To dispose of a layer handle, set its [layer] property to null.
+要释放一个图层句柄，将其 [layer] 属性设为空即可。
 
 ## 构造函数
 
@@ -23,13 +23,13 @@ To dispose of a layer handle, set its [layer] property to null.
 LayerHandle([T? _layer])
 ```
 
-Create a new layer handle, optionally referencing a [Layer].
+创建一个新的图层句柄，可以选择性地引用一个 [Layer]。
 
 ## 实例属性
 
 ### layer
+
 no setter
-The [Layer] whose resources this object keeps alive.
+此对象使其资源保持存活的 [Layer]。
 
-Setting a new value or null will dispose the previously held layer if there are no other open handles to that layer.
-
+如果没有其他打开的句柄引用同一图层，将此值设为新值或空都会释放先前持有的图层。

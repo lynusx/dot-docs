@@ -3,20 +3,20 @@ title: TextureLayer
 slug: TextureLayer-class
 ---
 
-A composited layer that maps a backend texture to a rectangle.
+一个将后端纹理映射到矩形区域的组合图层。
 
-Backend textures are images that can be applied (mapped) to an area of the Flutter view. They are created, managed, and updated using a platform-specific texture registry. This is typically done by a plugin that integrates with host platform video player, camera, or OpenGL APIs, or similar image sources.
+后端纹理是可以应用（映射）到 Flutter 视图某个区域的图像。它们通过特定平台的纹理注册表创建、管理和更新。这通常由与宿主平台视频播放器、摄像头、OpenGL API 或类似图像源集成的插件完成。
 
-A texture layer refers to its backend texture using an integer ID. Texture IDs are obtained from the texture registry and are scoped to the Flutter view. Texture IDs may be reused after deregistration, at the discretion of the registry. The use of texture IDs currently unknown to the registry will silently result in a blank rectangle.
+纹理图层使用一个整数 ID 来引用其后端纹理。纹理 ID 从纹理注册表获取，作用域限定于该 Flutter 视图。纹理注销后，其 ID 可能会被复用，具体取决于注册表的实现。使用注册表当前未知的纹理 ID，会静默地得到一个空白矩形。
 
-Once inserted into the layer tree, texture layers are repainted autonomously as dictated by the backend (e.g. on arrival of a video frame). Such repainting generally does not involve executing Dart code.
+一旦插入图层树，纹理图层会按后端的指示自主重绘（例如在新视频帧到达时）。这类重绘通常不涉及执行 Dart 代码。
 
-Texture layers are always leaves in the layer tree.
+纹理图层始终是图层树中的叶子节点。
 
-See also:
+另请参阅：
 
-- [TextureRegistry](/javadoc/io/flutter/view/TextureRegistry.html) for how to create and manage backend textures on Android.
-- [TextureRegistry Protocol](/ios-embedder/protocol_flutter_texture_registry-p.html) for how to create and manage backend textures on iOS.
+- [TextureRegistry](/javadoc/io/flutter/view/TextureRegistry.html)，了解如何在 Android 上创建和管理后端纹理。
+- [TextureRegistry Protocol](/ios-embedder/protocol_flutter_texture_registry-p.html)，了解如何在 iOS 上创建和管理后端纹理。
 
 ## 构造函数
 
@@ -31,21 +31,24 @@ TextureLayer({
 })
 ```
 
-Creates a texture layer bounded by [rect] and with backend texture identified by [textureId], if [freeze] is true new texture frames will not be populated to the texture, and use [filterQuality] to set layer's [FilterQuality].
+创建一个以 [rect] 为边界、后端纹理由 [textureId] 标识的纹理图层；如果 [freeze] 为 true，新的纹理帧将不会填充到该纹理中；并使用 [filterQuality] 设置图层的 [FilterQuality]。
 
 ## 实例属性
 
 ### filterQuality
+
 {@macro flutter.widgets.Texture.filterQuality}
 
 ### freeze
-When true the texture will not be updated with new frames.
 
-This is used for resizing embedded Android views: when resizing there is a short period during which the framework cannot tell if the newest texture frame has the previous or new size; to work around this, the framework "freezes" the texture just before resizing the Android view and un-freezes it when it is certain that a frame with the new size is ready.
+为 true 时，该纹理不会被新帧更新。
+
+这用于调整已嵌入 Android 视图的大小：在调整大小期间，有一小段时间框架无法判断最新的纹理帧尺寸是旧尺寸还是新尺寸；为规避此问题，框架会在调整 Android 视图大小之前"冻结"该纹理，并在确定尺寸正确的新帧已就绪后再解冻。
 
 ### rect
-Bounding rectangle of this layer.
+
+此图层的边界矩形。
 
 ### textureId
-The identity of the backend texture.
 
+后端纹理的标识。

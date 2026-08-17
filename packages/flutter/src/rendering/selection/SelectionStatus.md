@@ -3,22 +3,24 @@ title: SelectionStatus
 slug: SelectionStatus-enum
 ---
 
-The status that indicates whether there is a selection and whether the selection is collapsed.
+表示是否存在选区，以及该选区是否折叠的状态。
 
-A collapsed selection means the selection starts and ends at the same location.
+折叠选区是指选区的起始和结束位置相同。
 
 ## 枚举值
 
 ### uncollapsed
-The selection is not collapsed.
 
-For example if `{}` represent the selection edges: 'ab{cd}', the collapsing status is [uncollapsed]. '{abcd}', the collapsing status is [uncollapsed].
+选区未折叠。
+
+例如，若用 `{}` 表示选区边缘：'ab{cd}' 的折叠状态为 [uncollapsed]，'{abcd}' 的折叠状态也为 [uncollapsed]。
 
 ### collapsed
-The selection is collapsed.
 
-For example if `{}` represent the selection edges: 'ab{}cd', the collapsing status is [collapsed]. '{}abcd', the collapsing status is [collapsed]. 'abcd{}', the collapsing status is [collapsed].
+选区已折叠。
+
+例如，若用 `{}` 表示选区边缘：'ab{}cd' 的折叠状态为 [collapsed]，'{}abcd' 的折叠状态为 [collapsed]，'abcd{}' 的折叠状态也为 [collapsed]。
 
 ### none
-No selection.
 
+没有选区。

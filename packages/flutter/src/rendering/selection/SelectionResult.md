@@ -3,42 +3,46 @@ title: SelectionResult
 slug: SelectionResult-enum
 ---
 
-The result after handling a [SelectionEvent].
+处理 [SelectionEvent] 之后的结果。
 
-[SelectionEvent]s are sent from [SelectionRegistrar] to be handled by [SelectionHandler.dispatchSelectionEvent]. The subclasses of [SelectionHandler] or [Selectable] must return appropriate [SelectionResult]s after handling the events.
+[SelectionEvent] 由 [SelectionRegistrar] 发送，交由 [SelectionHandler.dispatchSelectionEvent] 处理。[SelectionHandler] 或 [Selectable] 的子类在处理事件后必须返回合适的 [SelectionResult]。
 
-This is used by the [SelectionContainer] to determine how a selection expands across its [Selectable] children.
+[SelectionContainer] 使用此结果来确定选区如何在其 [Selectable] 子组件之间扩展。
 
 ## 枚举值
 
 ### next
-There is nothing left to select forward in this [Selectable], and further selection should extend to the next [Selectable] in screen order.
+
+在此 [Selectable] 中已没有可继续向前选择的内容，进一步的选择应扩展到屏幕顺序中的下一个 [Selectable]。
 
 {@template flutter.rendering.selection.SelectionResult.footNote}
-This is used after subclasses [SelectionHandler] or [Selectable] handled [SelectionEdgeUpdateEvent].
+此值用于 [SelectionHandler] 或 [Selectable] 的子类处理完 [SelectionEdgeUpdateEvent] 之后。
 {@endtemplate}
 
 ### previous
-Selection does not reach this [Selectable] and is located before it in screen order.
+
+选区未到达此 [Selectable]，且在屏幕顺序中位于其之前。
 
 {@macro flutter.rendering.selection.SelectionResult.footNote}
 
 ### end
-Selection ends in this [Selectable].
 
-Part of the [Selectable] may or may not be selected, but there is still content to select forward or backward.
+选区在此 [Selectable] 中结束。
+
+此 [Selectable] 的部分内容可能被选中，也可能没有，但仍有内容可继续向前或向后选择。
 
 {@macro flutter.rendering.selection.SelectionResult.footNote}
 
 ### pending
-The result can't be determined in this frame.
 
-This is typically used when the subtree is scrolling to reveal more content.
+在当前帧中无法确定结果。
+
+这通常用于子树正在滚动以显示更多内容的情况。
 
 {@macro flutter.rendering.selection.SelectionResult.footNote}
 
 ### none
-There is no result for the selection event.
 
-This is used when a selection result is not applicable, e.g. [SelectAllSelectionEvent], [ClearSelectionEvent], and [SelectWordSelectionEvent].
+此选择事件没有对应的结果。
 
+用于选区结果不适用的情况，例如 [SelectAllSelectionEvent]、[ClearSelectionEvent] 和 [SelectWordSelectionEvent]。

@@ -3,34 +3,36 @@ title: StackFit
 slug: StackFit-enum
 ---
 
-How to size the non-positioned children of a [Stack].
+[Stack]（层叠布局）中非定位子组件的尺寸调整方式。
 
-This enum is used with [Stack.fit] and [RenderStack.fit] to control how the [BoxConstraints] passed from the stack's parent to the stack's child are adjusted.
+此枚举与 [Stack.fit] 和 [RenderStack.fit] 一起使用，用于控制从层叠布局父级传递给其子组件的 [BoxConstraints] 应如何调整。
 
-See also:
+另请参阅：
 
-- [Stack], the widget that uses this.
-- [RenderStack], the render object that implements the stack algorithm.
+- [Stack]，使用此枚举的 Widget。
+- [RenderStack]，实现层叠布局算法的渲染对象。
 
 ## 枚举值
 
 ### loose
-The constraints passed to the stack from its parent are loosened.
 
-For example, if the stack has constraints that force it to 350x600, then this would allow the non-positioned children of the stack to have any width from zero to 350 and any height from zero to 600.
+从父级传递给层叠布局的约束会被放宽。
 
-See also:
+例如，如果层叠布局的约束强制其尺寸为 350x600，那么这会允许层叠布局中的非定位子组件拥有从零到 350 的任意宽度，以及从零到 600 的任意高度。
 
-- [Center], which loosens the constraints passed to its child and then centers the child in itself.
-- [BoxConstraints.loosen], which implements the loosening of box constraints.
+另请参阅：
+
+- [Center]，会放宽传递给其子组件的约束，然后将子组件在自身范围内居中。
+- [BoxConstraints.loosen]，实现了盒状约束的放宽操作。
 
 ### expand
-The constraints passed to the stack from its parent are tightened to the biggest size allowed.
 
-For example, if the stack has loose constraints with a width in the range 10 to 100 and a height in the range 0 to 600, then the non-positioned children of the stack would all be sized as 100 pixels wide and 600 high.
+从父级传递给层叠布局的约束会被收紧到允许的最大尺寸。
+
+例如，如果层叠布局的宽松约束范围为宽度 10 到 100、高度 0 到 600，那么层叠布局中的非定位子组件都会被设置为宽 100 像素、高 600 像素。
 
 ### passthrough
-The constraints passed to the stack from its parent are passed unmodified to the non-positioned children.
 
-For example, if a [Stack] is an [Expanded] child of a [Row], the horizontal constraints will be tight and the vertical constraints will be loose.
+从父级传递给层叠布局的约束会原样传递给非定位子组件，不做任何修改。
 
+例如，如果 [Stack] 是 [Row] 的 [Expanded] 子组件，那么水平方向的约束会是紧约束，垂直方向的约束则是宽松约束。

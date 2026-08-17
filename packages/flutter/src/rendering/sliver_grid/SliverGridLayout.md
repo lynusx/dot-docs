@@ -3,24 +3,24 @@ title: SliverGridLayout
 slug: SliverGridLayout-class
 ---
 
-The size and position of all the tiles in a [RenderSliverGrid].
+[RenderSliverGrid] 中所有瓦片的尺寸和位置。
 
-Rather that providing a grid with a [SliverGridLayout] directly, the grid is provided a [SliverGridDelegate], which computes a [SliverGridLayout] given a set of [SliverConstraints]. This allows the algorithm to dynamically respond to changes in the environment (e.g. the user rotating the device).
+网格不会被直接提供一个 [SliverGridLayout]，而是被提供一个 [SliverGridDelegate]，该委托会根据给定的一组 [SliverConstraints] 计算出 [SliverGridLayout]。这使得该算法能够动态响应环境变化（例如用户旋转设备）。
 
-The tiles can be placed arbitrarily, but it is more efficient to place tiles roughly in order by scroll offset because grids reify a contiguous sequence of children.
+瓦片可以被放置在任意位置，但由于网格会具体化一段连续的子级序列，大致按滚动偏移量顺序放置瓦片会更高效。
 
 {@tool dartpad}
-This example shows how to construct a custom [SliverGridLayout] to lay tiles in a grid form with some cells stretched to fit the entire width of the grid (sometimes called "hero tiles").
+此示例展示了如何构造一个自定义 [SliverGridLayout]，以网格形式排布瓦片，其中部分单元格会被拉伸以撑满整个网格宽度（有时称为"英雄瓦片"）。
 
 ** See code in examples/api/lib/widgets/scroll_view/grid_view.0.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SliverGridRegularTileLayout], which represents a layout that uses equally sized and spaced tiles.
-- [SliverGridGeometry], which represents the size and position of a single tile in a grid.
-- [SliverGridDelegate.getLayout], which returns this object to describe the delegate's layout.
-- [RenderSliverGrid], which uses this class during its [RenderSliverGrid.performLayout] method.
+- [SliverGridRegularTileLayout]，表示使用等尺寸、等间距瓦片的布局。
+- [SliverGridGeometry]，表示网格中单个瓦片的尺寸和位置。
+- [SliverGridDelegate.getLayout]，返回此对象以描述该委托的布局。
+- [RenderSliverGrid]，在其 [RenderSliverGrid.performLayout] 方法中使用此类。
 
 ## 构造函数
 
@@ -30,7 +30,7 @@ See also:
 const SliverGridLayout()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 实例方法
 
@@ -40,9 +40,9 @@ Abstract const constructor. This constructor enables subclasses to provide const
 double computeMaxScrollOffset(int childCount)
 ```
 
-The scroll extent needed to fully display all the tiles if there are `childCount` children in total.
+如果总共有 `childCount` 个子级，完整显示所有瓦片所需的滚动范围。
 
-The child count will never be null.
+子级数量永远不会为 null。
 
 ### getGeometryForChildIndex
 
@@ -50,7 +50,7 @@ The child count will never be null.
 SliverGridGeometry getGeometryForChildIndex(int index)
 ```
 
-The size and position of the child with the given index.
+给定索引处子级的尺寸和位置。
 
 ### getMaxChildIndexForScrollOffset
 
@@ -58,7 +58,7 @@ The size and position of the child with the given index.
 int getMaxChildIndexForScrollOffset(double scrollOffset)
 ```
 
-The maximum child index that intersects with (or is before) this scroll offset.
+与此滚动偏移量相交（或位于其之前）的最大子级索引。
 
 ### getMinChildIndexForScrollOffset
 
@@ -66,5 +66,4 @@ The maximum child index that intersects with (or is before) this scroll offset.
 int getMinChildIndexForScrollOffset(double scrollOffset)
 ```
 
-The minimum child index that intersects with (or is after) this scroll offset.
-
+与此滚动偏移量相交（或位于其之后）的最小子级索引。

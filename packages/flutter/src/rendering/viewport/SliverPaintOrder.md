@@ -3,25 +3,26 @@ title: SliverPaintOrder
 slug: SliverPaintOrder-enum
 ---
 
-Specifies an order in which to paint the slivers of a [Viewport].
+指定 [Viewport] 内各 Sliver 的绘制顺序。
 
-The slivers of a [ScrollView] are the list returned by [ScrollView.buildSlivers].  For a [CustomScrollView], this is the same list as [CustomScrollView.slivers]. For the other built-in subclasses of [ScrollView], there is only one sliver in the list, and this ordering has no effect.
+[ScrollView] 的各个 Sliver 是 [ScrollView.buildSlivers] 返回的列表。对于 [CustomScrollView]，此列表与 [CustomScrollView.slivers] 相同。对于 [ScrollView] 的其他内置子类，列表中只有一个 Sliver，此排序不产生任何效果。
 
-Whichever order the slivers are painted in, they will be hit-tested in the opposite order.
+无论 Sliver 按何种顺序绘制，它们都会按相反的顺序进行命中测试。
 
-This can also be thought of as an ordering in the z-direction: whichever sliver is painted last (and hit-tested first) is on top, because it will paint over other slivers if there is overlap. Similarly, whichever sliver is painted first (and hit-tested last) is on the bottom.
+也可以将其理解为 z 方向上的排序：最后绘制（最先命中测试）的 Sliver 处于最上层，因为如果发生重叠，它会覆盖其他 Sliver。类似地，最先绘制（最后命中测试）的 Sliver 处于最下层。
 
 ## 枚举值
 
 ### firstIsTop
-The first sliver paints on top, and the last sliver on bottom.
 
-The slivers are painted in the reverse order of [Viewport.slivers] (for example, the reverse order of [ScrollView.buildSlivers] or [CustomScrollView.slivers]), and hit-tested in the same order as [Viewport.slivers].
+第一个 Sliver 绘制在最上层，最后一个 Sliver 绘制在最下层。
 
-This is the default order.
+各 Sliver 按 [Viewport.slivers]（例如 [ScrollView.buildSlivers] 或 [CustomScrollView.slivers]）的逆序绘制，并按与 [Viewport.slivers] 相同的顺序进行命中测试。
+
+这是默认顺序。
 
 ### lastIsTop
-The last sliver paints on top, and the first sliver on bottom.
 
-The slivers are painted in the same order as [Viewport.slivers] (for example, the same order as [ScrollView.buildSlivers] or [CustomScrollView.slivers]), and hit-tested in the reverse order.
+最后一个 Sliver 绘制在最上层，第一个 Sliver 绘制在最下层。
 
+各 Sliver 按与 [Viewport.slivers]（例如与 [ScrollView.buildSlivers] 或 [CustomScrollView.slivers] 相同）相同的顺序绘制，并按逆序进行命中测试。

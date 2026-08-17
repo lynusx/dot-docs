@@ -7,5 +7,4 @@ slug: CompositionCallback-typedef
 typedef CompositionCallback = void Function(Layer layer)
 ```
 
-The signature of the callback added in [Layer.addCompositionCallback].
-
+在 [Layer.addCompositionCallback] 中添加的回调函数的签名。

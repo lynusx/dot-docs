@@ -3,19 +3,19 @@ title: RenderStack
 slug: RenderStack-class
 ---
 
-Implements the stack layout algorithm.
+实现层叠布局算法。
 
-In a stack layout, the children are positioned on top of each other in the order in which they appear in the child list. First, the non-positioned children (those with null values for top, right, bottom, and left) are laid out and initially placed in the upper-left corner of the stack. The stack is then sized to enclose all of the non-positioned children. If there are no non-positioned children, the stack becomes as large as possible.
+在层叠布局中，子组件按照它们在子组件列表中出现的顺序层层叠放。首先，非定位子组件（即 top、right、bottom、left 均为 null 的子组件）被布局，并初始放置在层叠布局的左上角。然后层叠布局的尺寸会调整为恰好容纳所有非定位子组件。如果没有非定位子组件，层叠布局会尽可能占满可用空间。
 
-The final location of non-positioned children is determined by the alignment parameter. The left of each non-positioned child becomes the difference between the stack's width and the child's width multiplied by (alignment.x + 1.0) / 2.0. The top of each non-positioned child is computed similarly from the stack's height, the child's height, and `alignment.y`.
+非定位子组件的最终位置由 alignment 参数决定。每个非定位子组件的左边距为层叠布局宽度与该子组件宽度之差，乘以 (alignment.x + 1.0) / 2.0。每个非定位子组件的顶边距同样由层叠布局的高度、该子组件的高度和 `alignment.y` 计算得出。
 
-So if the alignment x and y properties are -1.0, then the non-positioned children remain in the upper-left corner (the top-start). If the alignment x and y properties are 0.0, then the non-positioned children are centered within the stack.
+因此，如果 alignment 的 x 和 y 属性均为 -1.0，非定位子组件会停留在左上角（即起始端顶部）。如果 alignment 的 x 和 y 属性均为 0.0，非定位子组件会在层叠布局中居中。
 
-Next, the positioned children are laid out. If a child has top and bottom values that are both non-null, the child is given a fixed height determined by subtracting the sum of the top and bottom values from the height of the stack. Similarly, if the child has right and left values that are both non-null, the child is given a fixed width derived from the stack's width. Otherwise, the child is given unbounded constraints in the non-fixed dimensions.
+接下来，定位子组件会被布局。如果某个子组件的 top 和 bottom 值均非 null，则该子组件会被赋予一个固定高度，即层叠布局的高度减去 top 与 bottom 值之和。类似地，如果该子组件的 right 和 left 值均非 null，则该子组件会被赋予一个由层叠布局宽度推导出的固定宽度。否则，该子组件在未固定的维度上会得到无边界约束。
 
-Once the child is laid out, the stack positions the child according to the top, right, bottom, and left properties of their [StackParentData]. For example, if the bottom value is 10.0, the bottom edge of the child will be inset 10.0 pixels from the bottom edge of the stack. If the child extends beyond the bounds of the stack, the stack will clip the child's painting to the bounds of the stack.
+子组件完成布局后，层叠布局会根据其 [StackParentData] 中的 top、right、bottom、left 属性来定位该子组件。例如，如果 bottom 值为 10.0，该子组件的底边会从层叠布局的底边向内缩进 10.0 像素。如果子组件超出层叠布局的边界，层叠布局会将该子组件的绘制内容裁剪到自身边界内。
 
-See also:
+另请参阅：
 
 - [RenderFlow]
 
@@ -33,9 +33,9 @@ RenderStack({
 })
 ```
 
-Creates a stack render object.
+创建一个层叠布局渲染对象。
 
-By default, the non-positioned children of the stack are aligned by their top left corners.
+默认情况下，层叠布局中的非定位子组件按其左上角对齐。
 
 ## 静态方法
 
@@ -48,7 +48,7 @@ double getIntrinsicDimension(
 )
 ```
 
-Helper function for calculating the intrinsics metrics of a Stack.
+用于计算 Stack 固有尺寸指标的辅助函数。
 
 ### layoutPositionedChild
 
@@ -61,43 +61,47 @@ bool layoutPositionedChild(
 )
 ```
 
-Lays out the positioned `child` according to `alignment` within a Stack of `size`.
+在尺寸为 `size` 的 Stack 内，根据 `alignment` 布局定位子组件 `child`。
 
-Returns true when the child has visual overflow.
+当该子组件出现视觉溢出时返回 true。
 
 ## 实例属性
 
 ### alignment
-no setter
-How to align the non-positioned or partially-positioned children in the stack.
 
-The non-positioned children are placed relative to each other such that the points determined by [alignment] are co-located. For example, if the [alignment] is [Alignment.topLeft], then the top left corner of each non-positioned child will be located at the same global coordinate.
+无 setter
+层叠布局中非定位或部分定位子组件的对齐方式。
 
-Partially-positioned children, those that do not specify an alignment in a particular axis (e.g. that have neither `top` nor `bottom` set), use the alignment to determine how they should be positioned in that under-specified axis.
+非定位子组件之间会相对彼此放置，使得由 [alignment] 确定的各点重合。例如，如果 [alignment] 为 [Alignment.topLeft]，则每个非定位子组件的左上角都会位于相同的全局坐标处。
 
-If this is set to an [AlignmentDirectional] object, then [textDirection] must not be null.
+部分定位子组件，即那些没有在某一轴上指定对齐方式的子组件（例如既未设置 `top` 也未设置 `bottom`），会使用 alignment 来确定它们在该未指定轴上的位置。
+
+如果此属性被设置为 [AlignmentDirectional] 对象，则 [textDirection] 不能为 null。
 
 ### clipBehavior
-no setter
+
+无 setter
 {@macro flutter.material.Material.clipBehavior}
 
-Stacks only clip children whose geometry overflow the stack. A child that paints outside its bounds (e.g. a box with a shadow) will not be clipped, regardless of the value of this property. Similarly, a child that itself has a descendant that overflows the stack will not be clipped, as only the geometry of the stack's direct children are considered.
+层叠布局只会裁剪几何上溢出自身的子组件。绘制内容超出自身边界的子组件（例如带阴影的盒子）不会被裁剪，无论此属性的值如何。同样，如果某个子组件自身的后代溢出了层叠布局，该子组件也不会被裁剪，因为只考虑层叠布局直接子组件的几何范围。
 
-To clip children whose geometry does not overflow the stack, consider using a [RenderClipRect] render object.
+要裁剪几何上未溢出层叠布局的子组件，可考虑使用 [RenderClipRect] 渲染对象。
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
 ### fit
-no setter
-How to size the non-positioned children in the stack.
 
-The constraints passed into the [RenderStack] from its parent are either loosened ([StackFit.loose]) or tightened to their biggest size ([StackFit.expand]).
+无 setter
+层叠布局中非定位子组件的尺寸调整方式。
+
+从父级传递给 [RenderStack] 的约束，要么会被放宽（[StackFit.loose]），要么会被收紧到其允许的最大尺寸（[StackFit.expand]）。
 
 ### textDirection
-no setter
-The text direction with which to resolve [alignment].
 
-This may be changed to null, but only after the [alignment] has been changed to a value that does not depend on the direction.
+无 setter
+用于解析 [alignment] 的文本方向。
+
+可以将其改为 null，但前提是 [alignment] 已经改为不依赖方向的值。
 
 ## 实例方法
 
@@ -107,7 +111,6 @@ This may be changed to null, but only after the [alignment] has been changed to 
 void paintStack(PaintingContext context, Offset offset)
 ```
 
-Override in subclasses to customize how the stack paints.
+在子类中重写，以自定义层叠布局的绘制方式。
 
-By default, the stack uses [defaultPaint]. This function is called by [paint] after potentially applying a clip to contain visual overflow.
-
+默认情况下，层叠布局使用 [defaultPaint]。此函数在可能应用了裁剪以约束视觉溢出之后，由 [paint] 调用。

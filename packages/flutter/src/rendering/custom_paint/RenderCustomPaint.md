@@ -3,20 +3,20 @@ title: RenderCustomPaint
 slug: RenderCustomPaint-class
 ---
 
-Provides a canvas on which to draw during the paint phase.
+提供一个画布，用于在绘制阶段进行绘制。
 
-When asked to paint, [RenderCustomPaint] first asks its [painter] to paint on the current canvas, then it paints its child, and then, after painting its child, it asks its [foregroundPainter] to paint. The coordinate system of the canvas matches the coordinate system of the [CustomPaint] object. The painters are expected to paint within a rectangle starting at the origin and encompassing a region of the given size. (If the painters paint outside those bounds, there might be insufficient memory allocated to rasterize the painting commands and the resulting behavior is undefined.)
+当被要求进行绘制时，[RenderCustomPaint] 首先会让 [painter] 在当前画布上绘制，然后绘制其子组件，绘制完子组件后，再让 [foregroundPainter] 进行绘制。画布的坐标系与 [CustomPaint] 对象的坐标系一致。绘制器应在一个从原点开始、覆盖给定大小区域的矩形内进行绘制（如果绘制器在这些边界之外绘制，可能没有足够的内存来光栅化绘制命令，由此产生的行为是未定义的）。
 
-Painters are implemented by subclassing or implementing [CustomPainter].
+绘制器通过继承或实现 [CustomPainter] 来实现。
 
-Because custom paint calls its painters during paint, you cannot mark the tree as needing a new layout during the callback (the layout for this frame has already happened).
+由于自定义绘制会在绘制期间调用其绘制器，因此不能在回调中将树标记为需要重新布局（此帧的布局已经完成）。
 
-Custom painters normally size themselves to their child. If they do not have a child, they attempt to size themselves to the [preferredSize], which defaults to [Size.zero].
+自定义绘制器通常会根据其子组件调整自身大小。如果没有子组件，则会尝试将自身大小调整为 [preferredSize]，其默认值为 [Size.zero]。
 
-See also:
+另请参阅：
 
-- [CustomPainter], the class that custom painter delegates should extend.
-- [Canvas], the API provided to custom painter delegates.
+- [CustomPainter]，自定义绘制委托应继承的类。
+- [Canvas]，提供给自定义绘制委托使用的 API。
 
 ## 构造函数
 
@@ -33,59 +33,65 @@ RenderCustomPaint({
 })
 ```
 
-Creates a render object that delegates its painting.
+创建一个将绘制工作委托出去的渲染对象。
 
 ## 实例属性
 
 ### foregroundPainter
-no setter
-The foreground custom paint delegate.
 
-This painter, if non-null, is called to paint in front of the children.
+无 setter
+前景自定义绘制委托。
+
+如果此绘制器非 null，会被调用以在子组件之前绘制。
 
 ### foregroundPainter
-Set a new foreground custom paint delegate.
 
-If the new delegate is the same as the previous one, this does nothing.
+设置一个新的前景自定义绘制委托。
 
-If the new delegate is the same class as the previous one, then the new delegate has its [CustomPainter.shouldRepaint] called; if the result is true, then the delegate will be called.
+如果新委托与之前的相同，则不执行任何操作。
 
-If the new delegate is a different class than the previous one, then the delegate will be called.
+如果新委托与之前的属于同一个类，则会调用新委托的 [CustomPainter.shouldRepaint]；如果结果为 true，则会调用该委托。
 
-If the new value is null, then there is no foreground custom painter.
+如果新委托与之前的属于不同的类，则会调用该委托。
+
+如果新值为 null，则没有前景自定义绘制器。
 
 ### isComplex
-Whether to hint that this layer's painting should be cached.
 
-The compositor contains a raster cache that holds bitmaps of layers in order to avoid the cost of repeatedly rendering those layers on each frame. If this flag is not set, then the compositor will apply its own heuristics to decide whether the layer containing this render object is complex enough to benefit from caching.
+是否提示应缓存此图层的绘制内容。
 
-### painter
-no setter
-The background custom paint delegate.
-
-This painter, if non-null, is called to paint behind the children.
+合成器包含一个光栅缓存，用于保存图层的位图，以避免每帧重复渲染这些图层的开销。如果未设置此标志，合成器将应用自己的启发式方法，来决定包含此渲染对象的图层是否足够复杂，值得进行缓存。
 
 ### painter
-Set a new background custom paint delegate.
 
-If the new delegate is the same as the previous one, this does nothing.
+无 setter
+背景自定义绘制委托。
 
-If the new delegate is the same class as the previous one, then the new delegate has its [CustomPainter.shouldRepaint] called; if the result is true, then the delegate will be called.
+如果此绘制器非 null，会被调用以在子组件之后（即背景）绘制。
 
-If the new delegate is a different class than the previous one, then the delegate will be called.
+### painter
 
-If the new value is null, then there is no background custom painter.
+设置一个新的背景自定义绘制委托。
+
+如果新委托与之前的相同，则不执行任何操作。
+
+如果新委托与之前的属于同一个类，则会调用新委托的 [CustomPainter.shouldRepaint]；如果结果为 true，则会调用该委托。
+
+如果新委托与之前的属于不同的类，则会调用该委托。
+
+如果新值为 null，则没有背景自定义绘制器。
 
 ### preferredSize
-no setter
-The size that this [RenderCustomPaint] should aim for, given the layout constraints, if there is no child.
 
-Defaults to [Size.zero].
+无 setter
+在没有子组件的情况下，给定布局约束时，此 [RenderCustomPaint] 应达到的目标大小。
 
-If there's a child, this is ignored, and the size of the child is used instead.
+默认为 [Size.zero]。
+
+如果存在子组件，此值会被忽略，转而使用子组件的大小。
 
 ### willChange
-Whether the raster cache should be told that this painting is likely to change in the next frame.
 
-This hint tells the compositor not to cache the layer containing this render object because the cache will not be used in the future. If this hint is not set, the compositor will apply its own heuristics to decide whether this layer is likely to be reused in the future.
+是否应告知光栅缓存，此绘制内容在下一帧很可能会发生变化。
 
+此提示会告诉合成器不要缓存包含此渲染对象的图层，因为该缓存今后不会被使用。如果未设置此提示，合成器将应用自己的启发式方法，来决定此图层今后是否可能被复用。

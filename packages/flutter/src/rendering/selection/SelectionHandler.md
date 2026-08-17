@@ -3,19 +3,20 @@ title: SelectionHandler
 slug: SelectionHandler-class
 ---
 
-The abstract interface to handle [SelectionEvent]s.
+用于处理 [SelectionEvent] 的抽象接口。
 
-This interface is extended by [Selectable] and [SelectionContainerDelegate] and is typically not used directly.
+此接口由 [Selectable] 和 [SelectionContainerDelegate] 扩展，通常不直接使用。
 
 {@template flutter.rendering.SelectionHandler}
-This class returns a [SelectionGeometry] as its [value], and is responsible to notify its listener when its selection geometry has changed as the result of receiving selection events.
+此类将 [SelectionGeometry] 作为其 [value] 返回，并负责在接收到选择事件导致其选区几何信息发生变化时通知其监听器。
 {@endtemplate}
 
 ## 实例属性
 
 ### contentLength
-no setter
-The length of the content in this object.
+
+无设置器
+此对象中内容的长度。
 
 ## 实例方法
 
@@ -25,14 +26,15 @@ The length of the content in this object.
 SelectionResult dispatchSelectionEvent(SelectionEvent event)
 ```
 
-Handles the [SelectionEvent] sent to this object.
+处理发送给此对象的 [SelectionEvent]。
 
-The subclasses need to update their selections or delegate the [SelectionEvent]s to their subtrees.
+子类需要更新自身的选区，或将 [SelectionEvent] 委托给其子树处理。
 
-The `event`s are subclasses of [SelectionEvent]. Check [SelectionEvent.type] to determine what kinds of event are dispatched to this handler and handle them accordingly.
+这里的 `event` 是 [SelectionEvent] 的子类。检查 [SelectionEvent.type] 以确定分发给此处理器的是哪种事件，并相应地处理。
 
-See also:
-- [SelectionEventType], which contains all of the possible types.
+另请参阅：
+
+- [SelectionEventType]，其中包含所有可能的类型。
 
 ### getSelectedContent
 
@@ -40,9 +42,9 @@ See also:
 SelectedContent? getSelectedContent()
 ```
 
-Gets the selected content in this object.
+获取此对象中已选中的内容。
 
-Return `null` if nothing is selected.
+如果没有任何内容被选中，则返回 `null`。
 
 ### getSelection
 
@@ -50,9 +52,9 @@ Return `null` if nothing is selected.
 SelectedContentRange? getSelection()
 ```
 
-Gets the [SelectedContentRange] representing the selected range in this object.
+获取表示此对象中已选范围的 [SelectedContentRange]。
 
-When nothing is selected, subclasses should return `null`.
+如果没有任何内容被选中，子类应返回 `null`。
 
 ### pushHandleLayers
 
@@ -60,9 +62,8 @@ When nothing is selected, subclasses should return `null`.
 void pushHandleLayers(LayerLink? startHandle, LayerLink? endHandle)
 ```
 
-Marks this handler to be responsible for pushing [LeaderLayer]s for the selection handles.
+将此处理器标记为负责推送选择控点的 [LeaderLayer]。
 
-This handler is responsible for pushing the leader layers with the given layer links if they are not null. It is possible that only one layer is non-null if this handler is only responsible for pushing one layer link.
+如果给定的层链接（layer link）不为 null，此处理器负责用它们推送对应的 leader layer。如果此处理器只负责推送一个层链接，则可能只有一个层为非 null。
 
-The `startHandle` needs to be placed at the visual location of selection start, the `endHandle` needs to be placed at the visual location of selection end. Typically, the visual locations should be the same as [SelectionGeometry.startSelectionPoint] and [SelectionGeometry.endSelectionPoint].
-
+`startHandle` 需要放置在选区起始位置的视觉位置上，`endHandle` 需要放置在选区结束位置的视觉位置上。通常这些视觉位置应与 [SelectionGeometry.startSelectionPoint] 和 [SelectionGeometry.endSelectionPoint] 相同。

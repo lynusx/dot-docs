@@ -7,5 +7,4 @@ slug: debugDumpPipelineOwnerTree-function
 void debugDumpPipelineOwnerTree()
 ```
 
-Prints a textual representation of the [PipelineOwner] tree rooted at [RendererBinding.rootPipelineOwner].
-
+打印以 [RendererBinding.rootPipelineOwner] 为根的 [PipelineOwner] 树的文本表示形式。

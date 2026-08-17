@@ -3,11 +3,11 @@ title: AnnotationEntry
 slug: AnnotationEntry-class
 ---
 
-Information collected for an annotation that is found in the layer tree.
+为在图层树中找到的某个标注收集的信息。
 
-See also:
+另请参阅：
 
-- [Layer.findAnnotations], which create and use objects of this class.
+- [Layer.findAnnotations]，它会创建并使用此类的对象。
 
 ## 构造函数
 
@@ -17,13 +17,14 @@ See also:
 const AnnotationEntry({required T annotation, required Offset localPosition})
 ```
 
-Create an entry of found annotation by providing the object and related information.
+通过提供对象及相关信息，创建一个已找到标注的条目。
 
 ## 实例属性
 
 ### annotation
-The annotation object that is found.
+
+被找到的标注对象。
 
 ### localPosition
-The target location described by the local coordinate space of the annotation object.
 
+以该标注对象的本地坐标空间描述的目标位置。

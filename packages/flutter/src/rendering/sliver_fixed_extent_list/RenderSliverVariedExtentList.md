@@ -3,7 +3,7 @@ title: RenderSliverVariedExtentList
 slug: RenderSliverVariedExtentList-class
 ---
 
-A sliver that places multiple box children with the corresponding main axis extent in a linear array.
+一个 Sliver，以线性数组的形式排列多个具有相应主轴范围的盒子子组件。
 
 ## 构造函数
 
@@ -16,5 +16,4 @@ RenderSliverVariedExtentList({
 })
 ```
 
-Creates a sliver that contains multiple box children that have a explicit extent in the main axis.
-
+创建一个包含多个盒子子组件的 Sliver，这些子组件在主轴方向上具有显式的范围。

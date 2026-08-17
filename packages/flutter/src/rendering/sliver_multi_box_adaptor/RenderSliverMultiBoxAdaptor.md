@@ -3,21 +3,21 @@ title: RenderSliverMultiBoxAdaptor
 slug: RenderSliverMultiBoxAdaptor-class
 ---
 
-A sliver with multiple box children.
+拥有多个盒状子组件的 sliver。
 
-[RenderSliverMultiBoxAdaptor] is a base class for slivers that have multiple box children. The children are managed by a [RenderSliverBoxChildManager], which lets subclasses create children lazily during layout. Typically subclasses will create only those children that are actually needed to fill the [SliverConstraints.remainingPaintExtent].
+[RenderSliverMultiBoxAdaptor] 是拥有多个盒状子组件的 sliver 的基类。这些子组件由 [RenderSliverBoxChildManager] 管理，后者让子类可以在布局期间惰性创建子组件。子类通常只会创建填满 [SliverConstraints.remainingPaintExtent] 实际所需的那些子组件。
 
-The contract for adding and removing children from this render object is more strict than for normal render objects:
+对该渲染对象添加和移除子组件的约定，比普通渲染对象更严格：
 
-- Children can be removed except during a layout pass if they have already been laid out during that layout pass.
-- Children cannot be added except during a call to [childManager], and then only if there is no child corresponding to that index (or the child corresponding to that index was first removed).
+- 子组件可以被移除，除非它在本次布局过程中已经完成了布局。
+- 子组件只能在 [childManager] 的调用期间被添加，且仅当没有对应该索引的子组件时才能添加（或者对应该索引的子组件已先被移除）。
 
-See also:
+另请参阅：
 
-- [RenderSliverToBoxAdapter], which has a single box child.
-- [RenderSliverList], which places its children in a linear array.
-- [RenderSliverFixedExtentList], which places its children in a linear array with a fixed extent in the main axis.
-- [RenderSliverGrid], which places its children in arbitrary positions.
+- [RenderSliverToBoxAdapter]，只有单个盒状子组件。
+- [RenderSliverList]，将其子组件排列成线性数组。
+- [RenderSliverFixedExtentList]，将其子组件排列成主轴方向上具有固定范围的线性数组。
+- [RenderSliverGrid]，将其子组件排列在任意位置。
 
 ## 构造函数
 
@@ -29,25 +29,27 @@ RenderSliverMultiBoxAdaptor({
 })
 ```
 
-Creates a sliver with multiple box children.
+创建一个拥有多个盒状子组件的 sliver。
 
 ## 实例属性
 
 ### childManager
-no setter
-The delegate that manages the children of this object.
 
-Rather than having a concrete list of children, a [RenderSliverMultiBoxAdaptor] uses a [RenderSliverBoxChildManager] to create children during layout in order to fill the [SliverConstraints.remainingPaintExtent].
+无 setter
+管理此对象子组件的委托对象。
+
+[RenderSliverMultiBoxAdaptor] 并不持有一份具体的子组件列表，而是使用 [RenderSliverBoxChildManager] 在布局期间创建子组件，以填满 [SliverConstraints.remainingPaintExtent]。
 
 ### debugChildIntegrityEnabled
-no setter
-Indicates whether integrity check is enabled.
 
-Setting this property to true will immediately perform an integrity check.
+无 setter
+表示是否启用了完整性检查。
 
-The integrity check consists of:
+将此属性设置为 true 会立即执行一次完整性检查。
 
-1. Verify that the children index in childList is in ascending order. 2. Verify that there is no dangling keepalive child as the result of [move].
+完整性检查包括：
+
+1. 验证 childList 中子组件的索引是升序排列的。2. 验证不存在因 [move] 而产生的悬空 keepalive 子组件。
 
 ## 实例方法
 
@@ -57,15 +59,15 @@ The integrity check consists of:
 bool addInitialChild({int index = 0, double layoutOffset = 0.0})
 ```
 
-Called during layout to create and add the child with the given index and scroll offset.
+在布局期间调用，创建并添加具有给定索引和滚动偏移的子组件。
 
-Calls [RenderSliverBoxChildManager.createChild] to actually create and add the child if necessary. The child may instead be obtained from a cache; see [SliverMultiBoxAdaptorParentData.keepAlive].
+如有必要，会调用 [RenderSliverBoxChildManager.createChild] 来实际创建并添加子组件；子组件也可能是从缓存中获取的，参见 [SliverMultiBoxAdaptorParentData.keepAlive]。
 
-Returns false if there was no cached child and `createChild` did not add any child, otherwise returns true.
+如果没有缓存的子组件、且 `createChild` 也没有添加任何子组件，则返回 false；否则返回 true。
 
-Does not layout the new child.
+不会对新的子组件进行布局。
 
-When this is called, there are no visible children, so no children can be removed during the call to `createChild`. No child should be added during that call either, except for the one that is created and returned by `createChild`.
+调用此方法时不存在任何可见的子组件，因此在调用 `createChild` 期间不能移除任何子组件。同样，除了 `createChild` 创建并返回的那个子组件外，也不应在该调用期间添加任何其他子组件。
 
 ### calculateLeadingGarbage
 
@@ -73,12 +75,12 @@ When this is called, there are no visible children, so no children can be remove
 int calculateLeadingGarbage({required int firstIndex})
 ```
 
-Returns the number of children preceding the `firstIndex` that need to be garbage collected.
+返回 `firstIndex` 之前需要被垃圾回收的子组件数量。
 
-See also:
+另请参阅：
 
-- [collectGarbage], which takes the leading and trailing number of children to be garbage collected.
-- [calculateTrailingGarbage], which similarly returns the number of trailing children to be garbage collected.
+- [collectGarbage]，接收需要被垃圾回收的前导和后置子组件数量。
+- [calculateTrailingGarbage]，类似地返回需要被垃圾回收的后置子组件数量。
 
 ### calculateTrailingGarbage
 
@@ -86,12 +88,12 @@ See also:
 int calculateTrailingGarbage({required int lastIndex})
 ```
 
-Returns the number of children following the `lastIndex` that need to be garbage collected.
+返回 `lastIndex` 之后需要被垃圾回收的子组件数量。
 
-See also:
+另请参阅：
 
-- [collectGarbage], which takes the leading and trailing number of children to be garbage collected.
-- [calculateLeadingGarbage], which similarly returns the number of leading children to be garbage collected.
+- [collectGarbage]，接收需要被垃圾回收的前导和后置子组件数量。
+- [calculateLeadingGarbage]，类似地返回需要被垃圾回收的前导子组件数量。
 
 ### collectGarbage
 
@@ -99,16 +101,16 @@ See also:
 void collectGarbage(int leadingGarbage, int trailingGarbage)
 ```
 
-Called after layout with the number of children that can be garbage collected at the head and tail of the child list.
+在布局之后调用，传入子组件列表首尾两端可被垃圾回收的子组件数量。
 
-Children whose [SliverMultiBoxAdaptorParentData.keepAlive] property is set to true will be removed to a cache instead of being dropped.
+[SliverMultiBoxAdaptorParentData.keepAlive] 属性被设置为 true 的子组件会被移入缓存，而不是直接丢弃。
 
-This method also collects any children that were previously kept alive but are now no longer necessary. As such, it should be called every time [performLayout] is run, even if the arguments are both zero.
+此方法还会回收此前被保持存活、但现在已不再需要的子组件。因此，每次运行 [performLayout] 时都应调用它，即使两个参数均为零也不例外。
 
-See also:
+另请参阅：
 
-- [calculateLeadingGarbage], which can be used to determine `leadingGarbage` here.
-- [calculateTrailingGarbage], which can be used to determine `trailingGarbage` here.
+- [calculateLeadingGarbage]，可用于确定此处的 `leadingGarbage`。
+- [calculateTrailingGarbage]，可用于确定此处的 `trailingGarbage`。
 
 ### debugAssertChildListIsNonEmptyAndContiguous
 
@@ -116,9 +118,9 @@ See also:
 bool debugAssertChildListIsNonEmptyAndContiguous()
 ```
 
-Asserts that the reified child list is not empty and has a contiguous sequence of indices.
+断言已具象化的子组件列表非空，且索引序列是连续的。
 
-Always returns true.
+始终返回 true。
 
 ### indexOf
 
@@ -126,7 +128,7 @@ Always returns true.
 int indexOf(RenderBox child)
 ```
 
-Returns the index of the given child, as given by the [SliverMultiBoxAdaptorParentData.index] field of the child's [parentData].
+返回给定子组件的索引，该索引取自子组件 [parentData] 中的 [SliverMultiBoxAdaptorParentData.index] 字段。
 
 ### insertAndLayoutChild
 
@@ -138,13 +140,13 @@ RenderBox? insertAndLayoutChild(
 })
 ```
 
-Called during layout to create, add, and layout the child after the given child.
+在布局期间调用，在给定子组件之后创建、添加并布局新的子组件。
 
-Calls [RenderSliverBoxChildManager.createChild] to actually create and add the child if necessary. The child may instead be obtained from a cache; see [SliverMultiBoxAdaptorParentData.keepAlive].
+如有必要，会调用 [RenderSliverBoxChildManager.createChild] 来实际创建并添加子组件；子组件也可能是从缓存中获取的，参见 [SliverMultiBoxAdaptorParentData.keepAlive]。
 
-Returns the new child. It is the responsibility of the caller to configure the child's scroll offset.
+返回新的子组件。配置该子组件滚动偏移的责任由调用方承担。
 
-Children after the `after` child may be removed in the process. Only the new child may be added.
+在此过程中，`after` 子组件之后的子组件可能会被移除。只能添加这一个新的子组件。
 
 ### insertAndLayoutLeadingChild
 
@@ -155,13 +157,13 @@ RenderBox? insertAndLayoutLeadingChild(
 })
 ```
 
-Called during layout to create, add, and layout the child before [firstChild].
+在布局期间调用，在 [firstChild] 之前创建、添加并布局新的子组件。
 
-Calls [RenderSliverBoxChildManager.createChild] to actually create and add the child if necessary. The child may instead be obtained from a cache; see [SliverMultiBoxAdaptorParentData.keepAlive].
+如有必要，会调用 [RenderSliverBoxChildManager.createChild] 来实际创建并添加子组件；子组件也可能是从缓存中获取的，参见 [SliverMultiBoxAdaptorParentData.keepAlive]。
 
-Returns the new child or null if no child was obtained.
+返回新的子组件；如果没有获取到子组件，则返回 null。
 
-The child that was previously the first child, as well as any subsequent children, may be removed by this call if they have not yet been laid out during this layout pass. No child should be added during that call except for the one that is created and returned by `createChild`.
+如果此前的第一个子组件及其后续子组件尚未在本次布局过程中完成布局，此调用可能会将它们移除。除了 `createChild` 创建并返回的那个子组件外，不应在该调用期间添加任何其他子组件。
 
 ### paintExtentOf
 
@@ -169,5 +171,4 @@ The child that was previously the first child, as well as any subsequent childre
 double paintExtentOf(RenderBox child)
 ```
 
-Returns the dimension of the given child in the main axis, as given by the child's [RenderBox.size] property. This is only valid after layout.
-
+返回给定子组件在主轴方向上的尺寸，取自该子组件的 [RenderBox.size] 属性。此值仅在布局完成后才有效。

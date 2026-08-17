@@ -3,31 +3,31 @@ title: SliverGridDelegateWithFixedCrossAxisCount
 slug: SliverGridDelegateWithFixedCrossAxisCount-class
 ---
 
-Creates grid layouts with a fixed number of tiles in the cross axis.
+创建交叉轴上瓦片数量固定的网格布局。
 
-For example, if the grid is vertical, this delegate will create a layout with a fixed number of columns. If the grid is horizontal, this delegate will create a layout with a fixed number of rows.
+例如，如果网格是垂直的，此委托会创建一个列数固定的布局；如果网格是水平的，此委托会创建一个行数固定的布局。
 
-This delegate creates grids with equally sized and spaced tiles.
+此委托创建的网格中，瓦片的尺寸和间距都是相等的。
 
 {@tool dartpad}
-Here is an example using the [childAspectRatio] property. On a device with a screen width of 800.0, it creates a GridView with each tile with a width of 200.0 and a height of 100.0.
+以下是使用 [childAspectRatio] 属性的示例。在屏幕宽度为 800.0 的设备上，它会创建一个每个瓦片宽 200.0、高 100.0 的 GridView。
 
 ** See code in examples/api/lib/rendering/sliver_grid/sliver_grid_delegate_with_fixed_cross_axis_count.0.dart **
 {@end-tool}
 
 {@tool dartpad}
-Here is an example using the [mainAxisExtent] property. On a device with a screen width of 800.0, it creates a GridView with each tile with a width of 200.0 and a height of 150.0.
+以下是使用 [mainAxisExtent] 属性的示例。在屏幕宽度为 800.0 的设备上，它会创建一个每个瓦片宽 200.0、高 150.0 的 GridView。
 
 ** See code in examples/api/lib/rendering/sliver_grid/sliver_grid_delegate_with_fixed_cross_axis_count.1.dart **
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [SliverGridDelegateWithMaxCrossAxisExtent], which creates a layout with tiles that have a maximum cross-axis extent.
-- [SliverGridDelegate], which creates arbitrary layouts.
-- [GridView], which can use this delegate to control the layout of its tiles.
-- [SliverGrid], which can use this delegate to control the layout of its tiles.
-- [RenderSliverGrid], which can use this delegate to control the layout of its tiles.
+- [SliverGridDelegateWithMaxCrossAxisExtent]，创建瓦片有最大交叉轴范围限制的布局。
+- [SliverGridDelegate]，创建任意布局。
+- [GridView]，可使用此委托控制其瓦片的布局。
+- [SliverGrid]，可使用此委托控制其瓦片的布局。
+- [RenderSliverGrid]，可使用此委托控制其瓦片的布局。
 
 ## 构造函数
 
@@ -43,26 +43,30 @@ const SliverGridDelegateWithFixedCrossAxisCount({
 })
 ```
 
-Creates a delegate that makes grid layouts with a fixed number of tiles in the cross axis.
+创建一个生成交叉轴上瓦片数量固定的网格布局的委托。
 
-The `mainAxisSpacing`, `mainAxisExtent` and `crossAxisSpacing` arguments must not be negative. The `crossAxisCount` and `childAspectRatio` arguments must be greater than zero.
+`mainAxisSpacing`、`mainAxisExtent` 和 `crossAxisSpacing` 参数不能为负数。`crossAxisCount` 和 `childAspectRatio` 参数必须大于零。
 
 ## 实例属性
 
 ### childAspectRatio
-The ratio of the cross-axis to the main-axis extent of each child.
+
+每个子级交叉轴范围与主轴范围的比值。
 
 ### crossAxisCount
-The number of children in the cross axis.
+
+交叉轴方向上的子级数量。
 
 ### crossAxisSpacing
-The number of logical pixels between each child along the cross axis.
+
+沿交叉轴方向，每个子级之间的逻辑像素数。
 
 ### mainAxisExtent
-The extent of each tile in the main axis. If provided it would define the logical pixels taken by each tile in the main-axis.
 
-If null, [childAspectRatio] is used instead.
+每个瓦片在主轴方向上的范围。如果提供了此值，它会决定每个瓦片在主轴方向上所占的逻辑像素数。
+
+如果为 null，则改用 [childAspectRatio]。
 
 ### mainAxisSpacing
-The number of logical pixels between each child along the main axis.
 
+沿主轴方向，每个子级之间的逻辑像素数。

@@ -3,13 +3,13 @@ title: MaxColumnWidth
 slug: MaxColumnWidth-class
 ---
 
-Sizes the column such that it is the size that is the maximum of two column width specifications.
+将列的尺寸设为两个列宽规格中较大的那个。
 
-For example, to have a column be 10% of the container width or 100px, whichever is bigger, you could use:
+举例来说，要让一列的宽度为容器宽度的 10% 或 100px 中较大的那个，可以这样使用：
 
 const MaxColumnWidth(const FixedColumnWidth(100.0), FractionColumnWidth(0.1))
 
-Both specifications are evaluated, so if either specification is expensive, so is this.
+两个规格都会被求值，因此如果其中任一规格开销较大，此操作的开销也会较大。
 
 ## 构造函数
 
@@ -19,13 +19,14 @@ Both specifications are evaluated, so if either specification is expensive, so i
 const MaxColumnWidth(TableColumnWidth a, TableColumnWidth b)
 ```
 
-Creates a column width that is the maximum of two other column widths.
+创建一个取两个其他列宽中较大值的列宽。
 
 ## 实例属性
 
 ### a
-A lower bound for the width of this column.
+
+此列宽度的一个下界。
 
 ### b
-Another lower bound for the width of this column.
 
+此列宽度的另一个下界。

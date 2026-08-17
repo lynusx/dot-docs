@@ -3,9 +3,8 @@ title: debugDisableClipLayers
 slug: debugDisableClipLayers-variable
 ---
 
-Setting to true will cause all clipping effects from the layer tree to be ignored.
+设为 true 会导致图层树中的所有裁剪效果被忽略。
 
-Can be used to debug whether objects being clipped are painting excessively in clipped areas. Can also be used to check whether excessive use of clipping is affecting performance.
+可用于调试被裁剪的对象是否在裁剪区域之外进行了过度绘制，也可用于检查过度使用裁剪是否影响了性能。
 
-This will not reduce the number of [Layer] objects created; the compositing strategy is unaffected. It merely causes the clipping layers to be skipped when building the scene.
-
+这不会减少创建的 [Layer] 对象数量，合成策略不受影响；它只是在构建场景时跳过裁剪图层。

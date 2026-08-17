@@ -3,5 +3,4 @@ title: debugPaintBaselinesEnabled
 slug: debugPaintBaselinesEnabled-variable
 ---
 
-Causes each RenderBox to paint a line at each of its baselines.
-
+使每个 RenderBox 在其每条基线处绘制一条线。

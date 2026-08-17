@@ -3,17 +3,18 @@ title: FlexParentData
 slug: FlexParentData-class
 ---
 
-Parent data for use with [RenderFlex].
+供 [RenderFlex] 使用的父数据。
 
 ## 实例属性
 
 ### fit
-How a flexible child is inscribed into the available space.
 
-If [flex] is non-zero, the [fit] determines whether the child fills the space the parent makes available during layout. If the fit is [FlexFit.tight], the child is required to fill the available space. If the fit is [FlexFit.loose], the child can be at most as large as the available space (but is allowed to be smaller).
+可伸缩子组件如何嵌入可用空间。
+
+如果 [flex] 非零，[fit] 决定该子组件是否填满父组件在布局时提供的空间。如果 fit 为 [FlexFit.tight]，子组件必须填满可用空间。如果 fit 为 [FlexFit.loose]，子组件最大可以达到可用空间的大小（但也可以更小）。
 
 ### flex
-The flex factor to use for this child.
 
-If null or zero, the child is inflexible and determines its own size. If non-zero, the amount of space the child's can occupy in the main axis is determined by dividing the free space (after placing the inflexible children) according to the flex factors of the flexible children.
+此子组件使用的弹性系数（flex factor）。
 
+如果为 null 或零，该子组件不具备伸缩性，由其自行决定尺寸。如果非零，该子组件在主轴上可占用的空间量，由所有可伸缩子组件的弹性系数按比例划分（在放置完不可伸缩子组件之后的）剩余空间来决定。

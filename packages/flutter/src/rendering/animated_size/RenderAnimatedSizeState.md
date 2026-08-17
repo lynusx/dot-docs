@@ -3,33 +3,37 @@ title: RenderAnimatedSizeState
 slug: RenderAnimatedSizeState-enum
 ---
 
-A [RenderAnimatedSize] can be in exactly one of these states.
+一个 [RenderAnimatedSize] 必然处于以下状态之一。
 
 ## 枚举值
 
 ### start
-The initial state, when we do not yet know what the starting and target sizes are to animate.
 
-The next state is [stable].
+初始状态，此时尚不知道要动画过渡的起始尺寸和目标尺寸。
+
+下一个状态是 [stable]。
 
 ### stable
-At this state the child's size is assumed to be stable and we are either animating, or waiting for the child's size to change.
 
-If the child's size changes, the state will become [changed]. Otherwise, it remains [stable].
+在此状态下，假定子级的尺寸是稳定的，此时要么正在进行动画，要么在等待子级尺寸发生变化。
+
+如果子级的尺寸发生变化，状态将变为 [changed]。否则，保持 [stable]。
 
 ### changed
-At this state we know that the child has changed once after being assumed [stable].
 
-The next state will be one of:
+在此状态下，已知子级在被假定为 [stable] 之后发生过一次变化。
 
-- [stable] if the child's size stabilized immediately. This is a signal for the render object to begin animating the size towards the child's new size.
+下一个状态将是以下之一：
 
-- [unstable] if the child's size continues to change.
+- [stable]，如果子级的尺寸立即趋于稳定。这向渲染对象发出信号，表明应开始将尺寸动画过渡到子级的新尺寸。
+
+- [unstable]，如果子级的尺寸持续变化。
 
 ### unstable
-At this state the child's size is assumed to be unstable (changing each frame).
 
-Instead of chasing the child's size in this state, the render object tightly tracks the child's size until it stabilizes.
+在此状态下，假定子级的尺寸不稳定（每一帧都在变化）。
 
-The render object remains in this state until a frame where the child's size remains the same as the previous frame. At that time, the next state is [stable].
+在此状态下，渲染对象不会去追赶子级的尺寸，而是紧紧跟踪子级的尺寸，直到其稳定下来。
 
+渲染对象会一直保持此状态，直到某一帧中子级的尺寸与前一帧相同。此时，下一个状态是 [stable]。
+</content>

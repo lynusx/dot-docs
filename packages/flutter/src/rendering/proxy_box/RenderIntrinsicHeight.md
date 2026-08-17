@@ -3,18 +3,18 @@ title: RenderIntrinsicHeight
 slug: RenderIntrinsicHeight-class
 ---
 
-Sizes its child to the child's intrinsic height.
+将子组件的尺寸调整为其固有高度。
 
-This class is useful, for example, when unlimited height is available and you would like a child that would otherwise attempt to expand infinitely to instead size itself to a more reasonable height.
+例如，当可用高度不受限制、而你希望一个原本会试图无限扩展的子组件改为调整成更合理的高度时，此类就很有用。
 
-The constraints that this object passes to its child will adhere to the parent's constraints, so if the constraints are not large enough to satisfy the child's maximum intrinsic height, then the child will get less height than it otherwise would. Likewise, if the minimum height constraint is larger than the child's maximum intrinsic height, the child will be given more height than it otherwise would.
+此对象传递给其子组件的约束会遵循父组件的约束，因此如果约束不足以满足子组件的最大固有高度，子组件获得的高度就会比原本应有的更小。同样，如果最小高度约束大于子组件的最大固有高度，子组件获得的高度就会比原本应有的更大。
 
-This class is relatively expensive, because it adds a speculative layout pass before the final layout phase. Avoid using it where possible. In the worst case, this render object can result in a layout that is O(N²) in the depth of the tree.
+此类的开销相对较大，因为它会在最终布局阶段之前额外添加一次试探性的布局过程。应尽量避免使用它。在最坏情况下，此渲染对象可能导致布局复杂度相对于树的深度达到 O(N²)。
 
-See also:
+另请参阅：
 
-- [Align], a widget that aligns its child within itself. This can be used to loosen the constraints passed to the [RenderIntrinsicHeight], allowing the [RenderIntrinsicHeight]'s child to be smaller than that of its parent.
-- [Column], which when used with [CrossAxisAlignment.stretch] can be used to loosen just the height constraints that are passed to the [RenderIntrinsicHeight], allowing the [RenderIntrinsicHeight]'s child's height to be smaller than that of its parent.
+- [Align]，一个在自身范围内对齐子组件的组件。可用它放宽传递给 [RenderIntrinsicHeight] 的约束，使 [RenderIntrinsicHeight] 的子组件可以小于其父组件。
+- [Column]，与 [CrossAxisAlignment.stretch] 搭配使用时，可以只放宽传递给 [RenderIntrinsicHeight] 的高度约束，使 [RenderIntrinsicHeight] 的子组件高度可以小于其父组件。
 
 ## 构造函数
 
@@ -24,5 +24,4 @@ See also:
 RenderIntrinsicHeight({RenderBox? child})
 ```
 
-Creates a render object that sizes itself to its child's intrinsic height.
-
+创建一个将自身尺寸调整为子组件固有高度的渲染对象。

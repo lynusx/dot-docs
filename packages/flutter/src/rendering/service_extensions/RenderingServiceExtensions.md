@@ -3,111 +3,123 @@ title: RenderingServiceExtensions
 slug: RenderingServiceExtensions-enum
 ---
 
-Service extension constants for the rendering library.
+rendering 库的服务扩展常量。
 
-These constants will be used when registering service extensions in the framework, and they will also be used by tools and services that call these service extensions.
+这些常量在框架中注册服务扩展时使用，调用这些服务扩展的工具和服务也会用到它们。
 
-The String value for each of these extension names should be accessed by calling the `.name` property on the enum value.
+每个扩展名对应的字符串值，应通过调用该枚举值的 `.name` 属性来获取。
 
 ## 枚举值
 
 ### invertOversizedImages
-Name of service extension that, when called, will toggle whether the framework will color invert and horizontally flip images that have been decoded to a size taking at least [debugImageOverheadAllowance] bytes more than necessary.
 
-See also:
+服务扩展的名称，调用后将切换框架是否对解码后尺寸至少比所需尺寸多出 [debugImageOverheadAllowance] 字节的图像进行颜色反转和水平翻转。
 
-- [debugInvertOversizedImages], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugInvertOversizedImages]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugPaint
-Name of service extension that, when called, will toggle whether each [RenderBox] will paint a box around its bounds as well as additional boxes showing construction lines.
 
-See also:
+服务扩展的名称，调用后将切换每个 [RenderBox] 是否在其边界周围绘制方框，以及绘制显示构造线的附加方框。
 
-- [debugPaintSizeEnabled], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugPaintSizeEnabled]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugPaintBaselinesEnabled
-Name of service extension that, when called, will toggle whether each [RenderBox] will paint a line at each of its baselines.
 
-See also:
+服务扩展的名称，调用后将切换每个 [RenderBox] 是否在其每条基线处绘制一条线。
 
-- [debugPaintBaselinesEnabled], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugPaintBaselinesEnabled]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### repaintRainbow
-Name of service extension that, when called, will toggle whether a rotating set of colors will be overlaid on the device when repainting layers in debug mode.
 
-See also:
+服务扩展的名称，调用后将切换在调试模式下重绘图层时，设备上是否叠加一组轮换显示的颜色。
 
-- [debugRepaintRainbowEnabled], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugRepaintRainbowEnabled]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugDumpLayerTree
-Name of service extension that, when called, will dump a [String] representation of the layer tree to console.
 
-See also:
+服务扩展的名称，调用后将把图层树的 [String] 表示形式转储到控制台。
 
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugDisableClipLayers
-Name of service extension that, when called, will toggle whether all clipping effects from the layer tree will be ignored.
 
-See also:
+服务扩展的名称，调用后将切换是否忽略图层树中的所有裁剪效果。
 
-- [debugDisableClipLayers], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugDisableClipLayers]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugDisablePhysicalShapeLayers
-Name of service extension that, when called, will toggle whether all physical modeling effects from the layer tree will be ignored.
 
-See also:
+服务扩展的名称，调用后将切换是否忽略图层树中的所有物理建模效果。
 
-- [debugDisablePhysicalShapeLayers], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugDisablePhysicalShapeLayers]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugDisableOpacityLayers
-Name of service extension that, when called, will toggle whether all opacity effects from the layer tree will be ignored.
 
-See also:
+服务扩展的名称，调用后将切换是否忽略图层树中的所有不透明度效果。
 
-- [debugDisableOpacityLayers], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugDisableOpacityLayers]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugDumpRenderTree
-Name of service extension that, when called, will dump a [String] representation of the render tree to console.
 
-See also:
+服务扩展的名称，调用后将把渲染树的 [String] 表示形式转储到控制台。
 
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugDumpSemanticsTreeInTraversalOrder
-Name of service extension that, when called, will dump a [String] representation of the semantics tree (in traversal order) to console.
 
-See also:
+服务扩展的名称，调用后将把语义树（按遍历顺序）的 [String] 表示形式转储到控制台。
 
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### debugDumpSemanticsTreeInInverseHitTestOrder
-Name of service extension that, when called, will dump a [String] representation of the semantics tree (in inverse hit test order) to console.
 
-See also:
+服务扩展的名称，调用后将把语义树（按反向命中测试顺序）的 [String] 表示形式转储到控制台。
 
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### profileRenderObjectPaints
-Name of service extension that, when called, will toggle whether [Timeline] events are added for every [RenderObject] painted.
 
-See also:
+服务扩展的名称，调用后将切换是否为每次 [RenderObject] 绘制添加 [Timeline] 事件。
 
-- [debugProfilePaintsEnabled], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
+
+- [debugProfilePaintsEnabled]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。
 
 ### profileRenderObjectLayouts
-Name of service extension that, when called, will toggle whether [Timeline] events are added for every [RenderObject] laid out.
 
-See also:
+服务扩展的名称，调用后将切换是否为每次 [RenderObject] 布局添加 [Timeline] 事件。
 
-- [debugProfileLayoutsEnabled], which is the flag that this service extension exposes.
-- [RendererBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
 
+- [debugProfileLayoutsEnabled]，该服务扩展所暴露的标志位。
+- [RendererBinding.initServiceExtensions]，服务扩展在此处注册。

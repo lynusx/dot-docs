@@ -3,59 +3,63 @@ title: CrossAxisAlignment
 slug: CrossAxisAlignment-enum
 ---
 
-How the children should be placed along the cross axis in a flex layout.
+在弹性布局（flex layout）中，子组件应如何沿交叉轴（cross axis）排列。
 
-See also:
+另请参阅：
 
-- [Column], [Row], and [Flex], the flex widgets.
-- [Flex.crossAxisAlignment], the property on flex widgets that has this type.
-- [RenderFlex], the flex render object.
+- [Column]、[Row] 和 [Flex]，弹性组件。
+- [Flex.crossAxisAlignment]，弹性组件上具有此类型的属性。
+- [RenderFlex]，弹性渲染对象。
 
 ## 枚举值
 
 ### start
-Place the children with their start edge aligned with the start side of the cross axis.
 
-For example, in a column (a flex with a vertical axis) whose [TextDirection] is [TextDirection.ltr], this aligns the left edge of the children along the left edge of the column.
+将子组件放置在交叉轴的起始一侧，使其起始边与交叉轴的起始边对齐。
 
-If this value is used in a horizontal direction, a [TextDirection] must be available to determine if the start is the left or the right.
+例如，在一个 [TextDirection] 为 [TextDirection.ltr] 的列（column，即主轴为垂直方向的弹性布局）中，此值会使子组件的左边缘与该列的左边缘对齐。
 
-If this value is used in a vertical direction, a [VerticalDirection] must be available to determine if the start is the top or the bottom.
+如果此值用于水平方向，则必须有可用的 [TextDirection] 来确定起始位置是左侧还是右侧。
+
+如果此值用于垂直方向，则必须有可用的 [VerticalDirection] 来确定起始位置是顶部还是底部。
 
 ### end
-Place the children as close to the end of the cross axis as possible.
 
-For example, in a column (a flex with a vertical axis) whose [TextDirection] is [TextDirection.ltr], this aligns the right edge of the children along the right edge of the column.
+将子组件尽可能靠近交叉轴的末端放置。
 
-If this value is used in a horizontal direction, a [TextDirection] must be available to determine if the end is the left or the right.
+例如，在一个 [TextDirection] 为 [TextDirection.ltr] 的列（column，即主轴为垂直方向的弹性布局）中，此值会使子组件的右边缘与该列的右边缘对齐。
 
-If this value is used in a vertical direction, a [VerticalDirection] must be available to determine if the end is the top or the bottom.
+如果此值用于水平方向，则必须有可用的 [TextDirection] 来确定末端位置是左侧还是右侧。
+
+如果此值用于垂直方向，则必须有可用的 [VerticalDirection] 来确定末端位置是顶部还是底部。
 
 ### center
-Place the children so that their centers align with the middle of the cross axis.
 
-This is the default cross-axis alignment.
+将子组件放置在使其中心与交叉轴中点对齐的位置。
+
+这是默认的交叉轴对齐方式。
 
 ### stretch
-Require the children to fill the cross axis.
 
-This causes the constraints passed to the children to be tight in the cross axis.
+要求子组件填满交叉轴。
+
+这会使传递给子组件的约束在交叉轴方向上是紧约束（tight）。
 
 ### baseline
-Place the children along the cross axis such that their baselines match.
 
-Consider using this value for any horizontal main axis (as with [Row]) where the children primarily contain text.  If the different children have text with different font metrics (for example because they differ in [TextStyle.fontSize] or other [TextStyle] properties, or because they use different fonts due to being written in different scripts), then this typically produces better visual alignment than the other [CrossAxisAlignment] values, which use no information about where the text sits vertically within its bounding box.
+沿交叉轴放置子组件，使其基线（baseline）对齐。
 
-The baseline of a widget is typically the typographic baseline of the first text in the first [Text] or [RichText] widget it encloses, if any. The typographic baseline is a horizontal line used for aligning text, which is specified by each font; for alphabetic scripts, it ordinarily runs along the bottom of letters excluding any descenders.
+如果主轴为水平方向（如 [Row]）且子组件主要包含文本，可以考虑使用此值。如果不同子组件中的文本具有不同的字体度量（例如 [TextStyle.fontSize] 或其他 [TextStyle] 属性不同，或者由于使用了不同的书写系统而使用了不同的字体），那么此值通常比其他 [CrossAxisAlignment] 取值能产生更好的视觉对齐效果，因为其他取值不使用文本在其边界框内垂直位置的相关信息。
 
-Because baselines are always horizontal, this alignment is intended for horizontal main axes (as with [Row]). If the main axis is vertical (as with [Column]), then this value is treated like [start].
+组件的基线通常是其所包含的第一个 [Text] 或 [RichText] 组件中第一段文本的印刷学基线（如果存在的话）。印刷学基线是用于对齐文本的一条水平线，由每种字体自行指定；对于字母书写系统，它通常沿字母底部延伸，不包括任何下伸部分。
 
-For horizontal main axes, if the minimum height constraint passed to the flex layout exceeds the intrinsic height of the cross axis, children will be aligned as close to the top as they can be while honoring the baseline alignment. In other words, the extra space will be below all the children.
+由于基线始终是水平的，此对齐方式适用于水平主轴（如 [Row]）。如果主轴是垂直方向（如 [Column]），则此值会被当作 [start] 处理。
 
-Children who report no baseline will be top-aligned.
+对于水平主轴，如果传递给弹性布局的最小高度约束超过了交叉轴的固有高度，子组件会在保持基线对齐的前提下尽可能靠上放置。换句话说，多余的空间会留在所有子组件下方。
 
-See also:
+未报告基线的子组件会靠顶部对齐。
 
-- [RenderBox.getDistanceToBaseline], which defines the baseline of a box.
-- [IgnoreBaseline], which can be used to ignore a child for the purpose of baseline alignment.
+另请参阅：
 
+- [RenderBox.getDistanceToBaseline]，定义了一个盒子的基线。
+- [IgnoreBaseline]，可用于在基线对齐时忽略某个子组件。

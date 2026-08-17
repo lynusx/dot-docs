@@ -3,38 +3,43 @@ title: MainAxisAlignment
 slug: MainAxisAlignment-enum
 ---
 
-How the children should be placed along the main axis in a flex layout.
+在弹性布局（flex layout）中，子组件应如何沿主轴（main axis）排列。
 
-See also:
+另请参阅：
 
-- [Column], [Row], and [Flex], the flex widgets.
-- [RenderFlex], the flex render object.
+- [Column]、[Row] 和 [Flex]，弹性组件。
+- [RenderFlex]，弹性渲染对象。
 
 ## 枚举值
 
 ### start
-Place the children as close to the start of the main axis as possible.
 
-If this value is used in a horizontal direction, a [TextDirection] must be available to determine if the start is the left or the right.
+将子组件尽可能靠近主轴的起始位置放置。
 
-If this value is used in a vertical direction, a [VerticalDirection] must be available to determine if the start is the top or the bottom.
+如果此值用于水平方向，则必须有可用的 [TextDirection] 来确定起始位置是左侧还是右侧。
+
+如果此值用于垂直方向，则必须有可用的 [VerticalDirection] 来确定起始位置是顶部还是底部。
 
 ### end
-Place the children as close to the end of the main axis as possible.
 
-If this value is used in a horizontal direction, a [TextDirection] must be available to determine if the end is the left or the right.
+将子组件尽可能靠近主轴的末端放置。
 
-If this value is used in a vertical direction, a [VerticalDirection] must be available to determine if the end is the top or the bottom.
+如果此值用于水平方向，则必须有可用的 [TextDirection] 来确定末端位置是左侧还是右侧。
+
+如果此值用于垂直方向，则必须有可用的 [VerticalDirection] 来确定末端位置是顶部还是底部。
 
 ### center
-Place the children as close to the middle of the main axis as possible.
+
+将子组件尽可能靠近主轴中点放置。
 
 ### spaceBetween
-Place the free space evenly between the children.
+
+将剩余空间均匀分布在各子组件之间。
 
 ### spaceAround
-Place the free space evenly between the children as well as half of that space before and after the first and last child.
+
+将剩余空间均匀分布在各子组件之间，并在第一个和最后一个子组件的前后各留出该间距的一半。
 
 ### spaceEvenly
-Place the free space evenly between the children as well as before and after the first and last child.
 
+将剩余空间均匀分布在各子组件之间，以及第一个子组件之前和最后一个子组件之后。

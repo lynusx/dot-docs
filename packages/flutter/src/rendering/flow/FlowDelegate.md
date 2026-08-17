@@ -3,11 +3,11 @@ title: FlowDelegate
 slug: FlowDelegate-class
 ---
 
-A delegate that controls the appearance of a flow layout.
+一个控制流式布局（flow layout）外观的委托（delegate）。
 
-Flow layouts are optimized for moving children around the screen using transformation matrices. For optimal performance, construct the [FlowDelegate] with an [Animation] that ticks whenever the delegate wishes to change the transformation matrices for the children and avoid rebuilding the [Flow] widget itself every animation frame.
+流式布局针对使用变换矩阵在屏幕上移动子组件的场景进行了优化。为获得最佳性能，构造 [FlowDelegate] 时应传入一个 [Animation]，每当该委托希望改变子组件的变换矩阵时就让此动画推进（tick），并避免在每个动画帧都重新构建 [Flow] 组件本身。
 
-See also:
+另请参阅：
 
 - [Flow]
 - [RenderFlow]
@@ -20,7 +20,7 @@ See also:
 const FlowDelegate({Listenable? repaint})
 ```
 
-The flow will repaint whenever [repaint] notifies its listeners.
+每当 [repaint] 通知其监听器时，该流式布局都会重新绘制。
 
 ## 实例方法
 
@@ -33,11 +33,11 @@ BoxConstraints getConstraintsForChild(
 )
 ```
 
-Override to control the layout constraints given to each child.
+重写此方法可控制传递给每个子组件的布局约束。
 
-By default, the children will receive the given constraints, which are the constraints used to size the container. The children need not respect the given constraints, but they are required to respect the returned constraints. For example, the incoming constraints might require the container to have a width of exactly 100.0 and a height of exactly 100.0, but this function might give the children looser constraints that let them be larger or smaller than 100.0 by 100.0.
+默认情况下，子组件会收到给定的约束，即用于确定容器尺寸的约束。子组件不必遵守给定的约束，但必须遵守返回的约束。例如，传入的约束可能要求容器的宽度恰好为 100.0、高度恰好为 100.0，但此函数可以给子组件更宽松的约束，让它们的宽高可以大于或小于 100.0 x 100.0。
 
-If this function depends on information other than the given constraints, override [shouldRelayout] to indicate when the container should relayout.
+如果此函数依赖于给定约束之外的其他信息，请重写 [shouldRelayout]，以指明容器何时应重新布局。
 
 ### getSize
 
@@ -45,11 +45,11 @@ If this function depends on information other than the given constraints, overri
 Size getSize(BoxConstraints constraints)
 ```
 
-Override to control the size of the container for the children.
+重写此方法可控制容纳子组件的容器的尺寸。
 
-By default, the flow will be as large as possible. If this function returns a size that does not respect the given constraints, the size will be adjusted to be as close to the returned size as possible while still respecting the constraints.
+默认情况下，流式布局会尽可能大。如果此函数返回的尺寸不满足给定的约束，返回的尺寸会被调整，使其在满足约束的前提下尽可能接近所返回的尺寸。
 
-If this function depends on information other than the given constraints, override [shouldRelayout] to indicate when the container should relayout.
+如果此函数依赖于给定约束之外的其他信息，请重写 [shouldRelayout]，以指明容器何时应重新布局。
 
 ### paintChildren
 
@@ -57,13 +57,13 @@ If this function depends on information other than the given constraints, overri
 void paintChildren(FlowPaintingContext context)
 ```
 
-Override to paint the children of the flow.
+重写此方法以绘制流式布局的子组件。
 
-Children can be painted in any order, but each child can be painted at most once. Although the container clips the children to its own bounds, it is more efficient to skip painting a child altogether rather than having it paint entirely outside the container's clip.
+子组件可以按任意顺序绘制，但每个子组件最多只能被绘制一次。虽然容器会将子组件裁剪到自身边界内，但相较于让某个子组件完全绘制在容器裁剪区域之外，直接跳过该子组件的绘制效率更高。
 
-To paint a child, call [FlowPaintingContext.paintChild] on the given [FlowPaintingContext] (the `context` argument). The given context is valid only within the scope of this function call and contains information (such as the size of the container) that is useful for picking transformation matrices for the children.
+要绘制某个子组件，请对给定的 [FlowPaintingContext]（即 `context` 参数）调用 [FlowPaintingContext.paintChild]。给定的上下文只在此函数调用的作用域内有效，其中包含的信息（例如容器的尺寸）有助于为子组件选取变换矩阵。
 
-If this function depends on information other than the given context, override [shouldRepaint] to indicate when the container should relayout.
+如果此函数依赖于给定上下文之外的其他信息，请重写 [shouldRepaint]，以指明容器何时应重新绘制。
 
 ### shouldRelayout
 
@@ -71,7 +71,7 @@ If this function depends on information other than the given context, override [
 bool shouldRelayout(covariant FlowDelegate oldDelegate)
 ```
 
-Override this method to return true when the children need to be laid out. This should compare the fields of the current delegate and the given oldDelegate and return true if the fields are such that the layout would be different.
+当子组件需要重新布局时，重写此方法使其返回 true。此方法应比较当前委托与给定 oldDelegate 的字段，如果字段的差异会导致布局结果不同，则返回 true。
 
 ### shouldRepaint
 
@@ -79,11 +79,11 @@ Override this method to return true when the children need to be laid out. This 
 bool shouldRepaint(covariant FlowDelegate oldDelegate)
 ```
 
-Override this method to return true when the children need to be repainted. This should compare the fields of the current delegate and the given oldDelegate and return true if the fields are such that paintChildren would act differently.
+当子组件需要重新绘制时，重写此方法使其返回 true。此方法应比较当前委托与给定 oldDelegate 的字段，如果字段的差异会导致 paintChildren 的行为不同，则返回 true。
 
-The delegate can also trigger a repaint if the delegate provides the repaint animation argument to this object's constructor and that animation ticks. Triggering a repaint using this animation-based mechanism is more efficient than rebuilding the [Flow] widget to change its delegate.
+如果在构造此对象时提供了 repaint 动画参数，且该动画发生推进（tick），委托也可以借此触发重绘。相比重新构建 [Flow] 组件以更改其委托，使用这种基于动画的机制触发重绘效率更高。
 
-The flow container might repaint even if this function returns false, for example if layout triggers painting (e.g., if [shouldRelayout] returns true).
+即使此函数返回 false，流式容器仍可能重新绘制，例如当布局触发了绘制时（即 [shouldRelayout] 返回 true 的情况）。
 
 ### toString
 
@@ -91,8 +91,7 @@ The flow container might repaint even if this function returns false, for exampl
 String toString()
 ```
 
-override
-Override this method to include additional information in the debugging data printed by [debugDumpRenderTree] and friends.
+重写
+重写此方法，可在 [debugDumpRenderTree] 等打印的调试数据中包含额外信息。
 
-By default, returns the [runtimeType] of the class.
-
+默认返回该类的 [runtimeType]。

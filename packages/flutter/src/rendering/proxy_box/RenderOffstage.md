@@ -3,7 +3,7 @@ title: RenderOffstage
 slug: RenderOffstage-class
 ---
 
-Lays the child out as if it was in the tree, but without painting anything, without making the child available for hit testing, and without taking any room in the parent.
+像子组件位于树中一样对其进行布局，但不绘制任何内容、不使子组件参与命中测试，也不占用父组件的任何空间。
 
 ## 构造函数
 
@@ -13,15 +13,15 @@ Lays the child out as if it was in the tree, but without painting anything, with
 RenderOffstage({bool offstage = true, RenderBox? child})
 ```
 
-Creates an offstage render object.
+创建一个离屏渲染对象。
 
 ## 实例属性
 
 ### offstage
-no setter
-Whether the child is hidden from the rest of the tree.
 
-If true, the child is laid out as if it was in the tree, but without painting anything, without making the child available for hit testing, and without taking any room in the parent.
+无设置器
+子组件是否对树的其余部分隐藏。
 
-If false, the child is included in the tree as normal.
+如果为 true，会像子组件位于树中一样对其进行布局，但不绘制任何内容、不使子组件参与命中测试，也不占用父组件的任何空间。
 
+如果为 false，子组件会正常纳入树中。

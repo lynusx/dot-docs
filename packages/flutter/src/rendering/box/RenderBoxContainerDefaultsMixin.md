@@ -3,9 +3,9 @@ title: RenderBoxContainerDefaultsMixin
 slug: RenderBoxContainerDefaultsMixin-mixin
 ---
 
-A mixin that provides useful default behaviors for boxes with children managed by the [ContainerRenderObjectMixin] mixin.
+一个混入，为由 [ContainerRenderObjectMixin] 混入管理子级的盒提供有用的默认行为。
 
-By convention, this class doesn't override any members of the superclass. Instead, it provides helpful functions that subclasses can call as appropriate.
+按照惯例，此类不重写父类的任何成员。相反，它提供了一些有用的函数，供子类按需调用。
 
 ## 实例方法
 
@@ -17,9 +17,9 @@ double? defaultComputeDistanceToFirstActualBaseline(
 )
 ```
 
-Returns the baseline of the first child with a baseline.
+返回第一个具有基线的子级的基线。
 
-Useful when the children are displayed vertically in the same order they appear in the child list.
+当子级按其在子级列表中出现的顺序垂直排列显示时，这很有用。
 
 ### defaultComputeDistanceToHighestActualBaseline
 
@@ -29,9 +29,9 @@ double? defaultComputeDistanceToHighestActualBaseline(
 )
 ```
 
-Returns the minimum baseline value among every child.
+返回所有子级中的最小基线值。
 
-Useful when the vertical position of the children isn't determined by the order in the child list.
+当子级的垂直位置不是由子级列表中的顺序决定时，这很有用。
 
 ### defaultHitTestChildren
 
@@ -42,13 +42,13 @@ bool defaultHitTestChildren(
 })
 ```
 
-Performs a hit test on each child by walking the child list backwards.
+通过反向遍历子级列表，对每个子级执行命中测试。
 
-Stops walking once after the first child reports that it contains the given point. Returns whether any children contain the given point.
+一旦有子级报告其包含给定的点，就在此后停止遍历。返回是否有任何子级包含给定的点。
 
-See also:
+另请参阅：
 
-- [defaultPaint], which paints the children appropriate for this hit-testing strategy.
+- [defaultPaint]，以与此命中测试策略相匹配的方式绘制子级。
 
 ### defaultPaint
 
@@ -56,11 +56,11 @@ See also:
 void defaultPaint(PaintingContext context, Offset offset)
 ```
 
-Paints each child by walking the child list forwards.
+通过正向遍历子级列表，绘制每个子级。
 
-See also:
+另请参阅：
 
-- [defaultHitTestChildren], which implements hit-testing of the children in a manner appropriate for this painting strategy.
+- [defaultHitTestChildren]，以与此绘制策略相匹配的方式实现子级的命中测试。
 
 ### getChildrenAsList
 
@@ -68,7 +68,7 @@ See also:
 List<ChildType> getChildrenAsList()
 ```
 
-Returns a list containing the children of this render object.
+返回一个包含此渲染对象所有子级的列表。
 
-This function is useful when you need random-access to the children of this render object. If you're accessing the children in order, consider walking the child list directly.
-
+当需要随机访问此渲染对象的子级时，此函数很有用。如果是按顺序访问子级，请考虑直接遍历子级列表。
+</content>

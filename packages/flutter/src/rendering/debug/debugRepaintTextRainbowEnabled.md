@@ -3,5 +3,4 @@ title: debugRepaintTextRainbowEnabled
 slug: debugRepaintTextRainbowEnabled-variable
 ---
 
-Overlay a rotating set of colors when repainting text in debug mode.
-
+在调试模式下重新绘制文本时，叠加一组轮换的颜色。

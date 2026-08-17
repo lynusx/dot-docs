@@ -3,7 +3,7 @@ title: RenderSemanticsGestureHandler
 slug: RenderSemanticsGestureHandler-class
 ---
 
-Listens for the specified gestures from the semantics server (e.g. an accessibility tool).
+监听来自语义服务（例如无障碍工具）的指定手势。
 
 ## 构造函数
 
@@ -21,34 +21,39 @@ RenderSemanticsGestureHandler({
 })
 ```
 
-Creates a render object that listens for specific semantic gestures.
+创建一个监听特定语义手势的渲染对象。
 
 ## 实例属性
 
 ### onHorizontalDragUpdate
-no setter
-Called when the user scrolls to the left or to the right.
+
+无设置器
+用户向左或向右滚动时调用。
 
 ### onLongPress
-no setter
-Called when the user presses on the render object for a long period of time.
+
+无设置器
+用户在该渲染对象上长按时调用。
 
 ### onTap
-no setter
-Called when the user taps on the render object.
+
+无设置器
+用户点击该渲染对象时调用。
 
 ### onVerticalDragUpdate
-no setter
-Called when the user scrolls up or down.
+
+无设置器
+用户向上或向下滚动时调用。
 
 ### scrollFactor
-The fraction of the dimension of this render box to use when scrolling. For example, if this is 0.8 and the box is 200 pixels wide, then when a left-scroll action is received from the accessibility system, it will translate into a 160 pixel leftwards drag.
+
+滚动时使用的该渲染盒尺寸的比例。例如，如果此值为 0.8 且该盒宽 200 像素，那么当从无障碍系统接收到向左滚动操作时，会转化为一次 160 像素的向左拖动。
 
 ### validActions
-no setter
-If non-null, the set of actions to allow. Other actions will be omitted, even if their callback is provided.
 
-For example, if [onTap] is non-null but [validActions] does not contain [SemanticsAction.tap], then the semantic description of this node will not claim to support taps.
+无设置器
+如果不为 null，则表示允许的操作集合。其他操作即使提供了对应的回调也会被忽略。
 
-This is normally used to filter the actions made available by [onHorizontalDragUpdate] and [onVerticalDragUpdate]. Normally, these make both the right and left, or up and down, actions available. For example, if [onHorizontalDragUpdate] is set but [validActions] only contains [SemanticsAction.scrollLeft], then the [SemanticsAction.scrollRight] action will be omitted.
+例如，如果 [onTap] 不为 null，但 [validActions] 不包含 [SemanticsAction.tap]，那么此节点的语义描述就不会声称支持点击。
 
+此属性通常用于过滤 [onHorizontalDragUpdate] 和 [onVerticalDragUpdate] 所提供的操作。通常情况下，这两者会同时提供左右或上下两个方向的操作。例如，如果设置了 [onHorizontalDragUpdate]，但 [validActions] 只包含 [SemanticsAction.scrollLeft]，那么 [SemanticsAction.scrollRight] 操作就会被忽略。

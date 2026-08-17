@@ -3,15 +3,15 @@ title: TreeSliverIndentationType
 slug: TreeSliverIndentationType-class
 ---
 
-The style of indentation for [TreeSliverNode]s in a [TreeSliver], as handled by [RenderTreeSliver].
+[TreeSliver] 中 [TreeSliverNode] 的缩进样式，由 [RenderTreeSliver] 处理。
 
 {@template flutter.rendering.TreeSliverIndentationType}
-By default, the indentation is handled by [RenderTreeSliver]. Child nodes are offset by the indentation specified by [TreeSliverIndentationType.value] in the cross axis of the viewport. This means the space allotted to the indentation will not be part of the space made available to the Widget returned by [TreeSliver.treeNodeBuilder].
+默认情况下，缩进由 [RenderTreeSliver] 处理。子节点会在视口的交叉轴方向上，按 [TreeSliverIndentationType.value] 指定的缩进量偏移。这意味着分配给缩进的空间不会计入 [TreeSliver.treeNodeBuilder] 返回的组件可用的空间。
 
-Alternatively, the indentation can be implemented in [TreeSliver.treeNodeBuilder], with the depth of the given tree row accessed by [TreeSliverNode.depth]. This allows for more customization in building tree rows, such as filling the indented area with decorations or ink effects.
+另一种方式是在 [TreeSliver.treeNodeBuilder] 中实现缩进，此时可通过 [TreeSliverNode.depth] 获取给定树行的深度。这种方式在构建树行时可以有更多自定义空间，例如用装饰或水波纹效果填充缩进区域。
 
 {@tool dartpad}
-This example shows a highly customized [TreeSliver] configured to [TreeSliverIndentationType.none]. This allows the indentation to be handled by the developer in [TreeSliver.treeNodeBuilder], where a decoration is used to fill the indented space.
+此示例展示了一个高度自定义的 [TreeSliver]，配置为 [TreeSliverIndentationType.none]。这使得开发者可以在 [TreeSliver.treeNodeBuilder] 中自行处理缩进，并用装饰填充缩进空间。
 
 ** See code in examples/api/lib/widgets/sliver/sliver_tree.1.dart **
 {@end-tool}
@@ -21,16 +21,18 @@ This example shows a highly customized [TreeSliver] configured to [TreeSliverInd
 ## 静态属性
 
 ### none
-Configures no offsetting of child nodes in a [TreeSliver].
 
-Useful if the indentation is implemented in the [TreeSliver.treeNodeBuilder] instead for more customization options.
+配置 [TreeSliver] 中子节点不进行任何偏移。
 
-Child nodes will not be offset in the tree.
+如果改为在 [TreeSliver.treeNodeBuilder] 中实现缩进以获得更多自定义选项，此配置会很有用。
+
+子节点在树中不会被偏移。
 
 ### standard
-The default indentation of child [TreeSliverNode]s in a [TreeSliver].
 
-Child nodes will be offset by 10 pixels for each level in the tree.
+[TreeSliver] 中子级 [TreeSliverNode] 的默认缩进。
+
+子节点在树中每一层级会偏移 10 像素。
 
 ## 静态方法
 
@@ -40,13 +42,13 @@ Child nodes will be offset by 10 pixels for each level in the tree.
 TreeSliverIndentationType custom(double value)
 ```
 
-Configures a custom offset for indenting child nodes in a [TreeSliver].
+为 [TreeSliver] 中子节点的缩进配置一个自定义偏移量。
 
-Child nodes will be offset by the provided number of pixels in the tree. The [value] must be a non negative number.
+子节点在树中会按提供的像素数偏移。[value] 必须是非负数。
 
 ## 实例属性
 
 ### value
-no setter
-The number of pixels by which [TreeSliverNode]s will be offset according to their [TreeSliverNode.depth].
 
+no setter
+[TreeSliverNode] 根据其 [TreeSliverNode.depth] 所偏移的像素数。

@@ -3,14 +3,14 @@ title: RenderSizedOverflowBox
 slug: RenderSizedOverflowBox-class
 ---
 
-A render object that is a specific size but passes its original constraints through to its child, which it allows to overflow.
+一个具有特定尺寸的渲染对象，但会将其原始约束传递给子组件，并允许子组件溢出。
 
-If the child's resulting size differs from this render object's size, then the child is aligned according to the [alignment] property.
+如果子组件最终得到的尺寸与此渲染对象的尺寸不同，则子组件会根据 [alignment] 属性进行对齐。
 
-See also:
+另请参阅：
 
-- [RenderConstraintsTransformBox] for a render object that applies an arbitrary transform to its constraints before sizing its child using the new constraints, treating any overflow as error.
-- [RenderConstrainedOverflowBox] for a render object that imposes different constraints on its child than it gets from its parent, possibly allowing the child to overflow the parent.
+- [RenderConstraintsTransformBox]，一个渲染对象，它会先对约束应用任意变换，再用新约束调整子组件的尺寸，并将任何溢出视为错误。
+- [RenderConstrainedOverflowBox]，一个渲染对象，它对子组件施加的约束不同于从父级获得的约束，可能允许子组件溢出父级。
 
 ## 构造函数
 
@@ -25,13 +25,13 @@ RenderSizedOverflowBox({
 })
 ```
 
-Creates a render box of a given size that lets its child overflow.
+创建一个具有给定尺寸、并允许其子组件溢出的渲染盒（render box）。
 
-The [textDirection] argument must not be null if the [alignment] is direction-sensitive.
+如果 [alignment] 与方向相关，则 [textDirection] 参数不能为 null。
 
 ## 实例属性
 
 ### requestedSize
-no setter
-The size this render box should attempt to be.
 
+无设置器（setter）
+此渲染盒应尝试达到的尺寸。

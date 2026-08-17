@@ -3,25 +3,25 @@ title: RenderBox
 slug: RenderBox-class
 ---
 
-A render object in a 2D Cartesian coordinate system.
+二维笛卡尔坐标系中的渲染对象。
 
-The [size] of each box is expressed as a width and a height. Each box has its own coordinate system in which its upper left corner is placed at (0, 0). The lower right corner of the box is therefore at (width, height). The box contains all the points including the upper left corner and extending to, but not including, the lower right corner.
+每个盒的 [size] 由宽度和高度表示。每个盒都有自己的坐标系，其左上角位于 (0, 0)。因此盒的右下角位于 (width, height)。盒包含左上角在内的所有点，一直延伸到（但不包括）右下角。
 
-Box layout is performed by passing a [BoxConstraints] object down the tree. The box constraints establish a min and max value for the child's width and height. In determining its size, the child must respect the constraints given to it by its parent.
+盒布局通过沿渲染树向下传递 [BoxConstraints] 对象来完成。盒约束为子级的宽度和高度设定了最小值和最大值。在确定自身尺寸时，子级必须遵守父级给定的约束。
 
-This protocol is sufficient for expressing a number of common box layout data flows. For example, to implement a width-in-height-out data flow, call your child's [layout] function with a set of box constraints with a tight width value (and pass true for parentUsesSize). After the child determines its height, use the child's height to determine your size.
+这套协议足以表达许多常见的盒布局数据流。例如，要实现宽度决定高度（width-in-height-out）的数据流，可以调用子级的 [layout] 函数，传入一组宽度为紧约束的盒约束（并为 parentUsesSize 传入 true）。在子级确定其高度后，再用子级的高度来确定自己的尺寸。
 
-## Writing a RenderBox subclass
+## 编写 RenderBox 子类
 
-One would implement a new [RenderBox] subclass to describe a new layout model, new paint model, new hit-testing model, or new semantics model, while remaining in the Cartesian space defined by the [RenderBox] protocol.
+如果要描述新的布局模型、新的绘制模型、新的命中测试模型或新的语义模型，同时仍处于 [RenderBox] 协议所定义的笛卡尔空间中，就应该实现一个新的 [RenderBox] 子类。
 
-To create a new protocol, consider subclassing [RenderObject] instead.
+如果要创建新的协议，应考虑改为继承 [RenderObject]。
 
-### Constructors and properties of a new RenderBox subclass
+### 新 RenderBox 子类的构造函数与属性
 
-The constructor will typically take a named argument for each property of the class. The value is then passed to a private field of the class and the constructor asserts its correctness (e.g. if it should not be null, it asserts it's not null).
+构造函数通常会为类的每个属性接受一个命名参数。该值随后被赋给类的一个私有字段，构造函数会断言其正确性（例如，如果该值不应为 null，就断言它不为 null）。
 
-Properties have the form of a getter/setter/field group like the following:
+属性通常呈现为如下形式的 getter/setter/字段组：
 
 ```dart
 AxisDirection get axis => _axis;
@@ -35,53 +35,53 @@ set axis(AxisDirection value) {
 }
 ```
 
-The setter will typically finish with either a call to [markNeedsLayout], if the layout uses this property, or [markNeedsPaint], if only the painter function does. (No need to call both, [markNeedsLayout] implies [markNeedsPaint].)
+如果布局用到了该属性，setter 通常以调用 [markNeedsLayout] 结尾；如果只有绘制函数用到该属性，则以调用 [markNeedsPaint] 结尾。（不需要同时调用两者，因为 [markNeedsLayout] 隐含了 [markNeedsPaint]。）
 
-Consider layout and paint to be expensive; be conservative about calling [markNeedsLayout] or [markNeedsPaint]. They should only be called if the layout (or paint, respectively) has actually changed.
+布局和绘制的开销都应视为昂贵；应谨慎调用 [markNeedsLayout] 或 [markNeedsPaint]。只有在布局（或绘制）确实发生了变化时才应调用它们。
 
-### Children
+### 子级
 
-If a render object is a leaf, that is, it cannot have any children, then ignore this section. (Examples of leaf render objects are [RenderImage] and [RenderParagraph].)
+如果某个渲染对象是叶子节点，即它不能有任何子级，可以忽略本节。（叶子渲染对象的例子有 [RenderImage] 和 [RenderParagraph]。）
 
-For render objects with children, there are four possible scenarios:
+对于有子级的渲染对象，存在四种可能的场景：
 
-- A single [RenderBox] child. In this scenario, consider inheriting from [RenderProxyBox] (if the render object sizes itself to match the child) or [RenderShiftedBox] (if the child will be smaller than the box and the box will align the child inside itself).
+- 单个 [RenderBox] 子级。在这种场景下，可以考虑继承 [RenderProxyBox]（如果渲染对象的尺寸与子级一致）或 [RenderShiftedBox]（如果子级比盒本身小，且盒会在自身内部对齐子级）。
 
-- A single child, but it isn't a [RenderBox]. Use the [RenderObjectWithChildMixin] mixin.
+- 单个子级，但它不是 [RenderBox]。使用 [RenderObjectWithChildMixin] 混入。
 
-- A single list of children. Use the [ContainerRenderObjectMixin] mixin.
+- 单个子级列表。使用 [ContainerRenderObjectMixin] 混入。
 
-- A more complicated child model.
+- 更复杂的子级模型。
 
-#### Using RenderProxyBox
+#### 使用 RenderProxyBox
 
-By default, a [RenderProxyBox] render object sizes itself to fit its child, or to be as small as possible if there is no child; it passes all hit testing and painting on to the child, and intrinsic dimensions and baseline measurements similarly are proxied to the child.
+默认情况下，[RenderProxyBox] 渲染对象会将自身尺寸调整为与子级一致，如果没有子级则尽可能小；它会将所有命中测试和绘制都转交给子级，本征尺寸和基线测量同样也会转交给子级。
 
-A subclass of [RenderProxyBox] just needs to override the parts of the [RenderBox] protocol that matter. For example, [RenderOpacity] just overrides the paint method (and [alwaysNeedsCompositing] to reflect what the paint method does, and the [visitChildrenForSemantics] method so that the child is hidden from accessibility tools when it's invisible), and adds an [RenderOpacity.opacity] field.
+[RenderProxyBox] 的子类只需要重写 [RenderBox] 协议中真正相关的部分。例如，[RenderOpacity] 只重写了 paint 方法（以及反映 paint 方法行为的 [alwaysNeedsCompositing]，还有 [visitChildrenForSemantics] 方法，以便在子级不可见时将其对无障碍工具隐藏），并新增了一个 [RenderOpacity.opacity] 字段。
 
-[RenderProxyBox] assumes that the child is the size of the parent and positioned at 0,0. If this is not true, then use [RenderShiftedBox] instead.
+[RenderProxyBox] 假设子级的尺寸与父级相同，且位于 0,0 位置。如果情况并非如此，则应改用 [RenderShiftedBox]。
 
-See [proxy_box.dart](https://github.com/flutter/flutter/blob/main/packages/flutter/lib/src/rendering/proxy_box.dart) for examples of inheriting from [RenderProxyBox].
+有关继承自 [RenderProxyBox] 的示例，请参阅 [proxy_box.dart](https://github.com/flutter/flutter/blob/main/packages/flutter/lib/src/rendering/proxy_box.dart)。
 
-#### Using RenderShiftedBox
+#### 使用 RenderShiftedBox
 
-By default, a [RenderShiftedBox] acts much like a [RenderProxyBox] but without assuming that the child is positioned at 0,0 (the actual position recorded in the child's [parentData] field is used), and without providing a default layout algorithm.
+默认情况下，[RenderShiftedBox] 的行为与 [RenderProxyBox] 很相似，但不假设子级位于 0,0 位置（而是使用记录在子级 [parentData] 字段中的实际位置），并且不提供默认的布局算法。
 
-See [shifted_box.dart](https://github.com/flutter/flutter/blob/main/packages/flutter/lib/src/rendering/shifted_box.dart) for examples of inheriting from [RenderShiftedBox].
+有关继承自 [RenderShiftedBox] 的示例，请参阅 [shifted_box.dart](https://github.com/flutter/flutter/blob/main/packages/flutter/lib/src/rendering/shifted_box.dart)。
 
-#### Kinds of children and child-specific data
+#### 子级的种类与子级特定数据
 
-A [RenderBox] doesn't have to have [RenderBox] children. One can use another subclass of [RenderObject] for a [RenderBox]'s children. See the discussion at [RenderObject].
+[RenderBox] 的子级不一定要是 [RenderBox]。可以为 [RenderBox] 的子级使用 [RenderObject] 的其他子类。参见 [RenderObject] 处的讨论。
 
-Children can have additional data owned by the parent but stored on the child using the [parentData] field. The class used for that data must inherit from [ParentData]. The [setupParentData] method is used to initialize the [parentData] field of a child when the child is attached.
+子级可以拥有由父级持有、但存储在子级上的附加数据，这通过 [parentData] 字段实现。用于该数据的类必须继承自 [ParentData]。当子级被附加时，[setupParentData] 方法用于初始化子级的 [parentData] 字段。
 
-By convention, [RenderBox] objects that have [RenderBox] children use the [BoxParentData] class, which has a [BoxParentData.offset] field to store the position of the child relative to the parent. ([RenderProxyBox] does not need this offset and therefore is an exception to this rule.)
+按照惯例，拥有 [RenderBox] 子级的 [RenderBox] 对象使用 [BoxParentData] 类，该类具有一个 [BoxParentData.offset] 字段，用于存储子级相对于父级的位置。（[RenderProxyBox] 不需要这个偏移量，因此是这条惯例的例外。）
 
-#### Using RenderObjectWithChildMixin
+#### 使用 RenderObjectWithChildMixin
 
-If a render object has a single child but it isn't a [RenderBox], then the [RenderObjectWithChildMixin] class, which is a mixin that will handle the boilerplate of managing a child, will be useful.
+如果渲染对象有单个子级，但它不是 [RenderBox]，那么可以使用 [RenderObjectWithChildMixin] 类，这是一个能处理管理子级所需样板代码的混入。
 
-It's a generic class with one type argument, the type of the child. For example, if you are building a `RenderFoo` class which takes a single `RenderBar` child, you would use the mixin as follows:
+这是一个带有一个类型参数（子级的类型）的泛型类。例如，如果要构建一个接受单个 `RenderBar` 子级的 `RenderFoo` 类，可以按如下方式使用该混入：
 
 ```dart
 class RenderFoo extends RenderBox
@@ -90,13 +90,13 @@ class RenderFoo extends RenderBox
 }
 ```
 
-Since the `RenderFoo` class itself is still a [RenderBox] in this case, you still have to implement the [RenderBox] layout algorithm, as well as features like intrinsics and baselines, painting, and hit testing.
+由于在这种情况下 `RenderFoo` 类本身仍然是 [RenderBox]，因此仍需实现 [RenderBox] 的布局算法，以及本征尺寸和基线等特性、绘制和命中测试。
 
-#### Using ContainerRenderObjectMixin
+#### 使用 ContainerRenderObjectMixin
 
-If a render box can have multiple children, then the [ContainerRenderObjectMixin] mixin can be used to handle the boilerplate. It uses a linked list to model the children in a manner that is easy to mutate dynamically and that can be walked efficiently. Random access is not efficient in this model; if you need random access to the children consider the next section on more complicated child models.
+如果一个渲染盒可以有多个子级，则可以使用 [ContainerRenderObjectMixin] 混入来处理样板代码。它使用链表来建模子级，这种方式便于动态修改，也可以高效地遍历。这种模型下随机访问的效率不高；如果需要随机访问子级，请参考下一节中更复杂的子级模型。
 
-The [ContainerRenderObjectMixin] class has two type arguments. The first is the type of the child objects. The second is the type for their [parentData]. The class used for [parentData] must itself have the [ContainerParentDataMixin] class mixed into it; this is where [ContainerRenderObjectMixin] stores the linked list. A [ParentData] class can extend [ContainerBoxParentData]; this is essentially [BoxParentData] mixed with [ContainerParentDataMixin]. For example, if a `RenderFoo` class wanted to have a linked list of [RenderBox] children, one might create a `FooParentData` class as follows:
+[ContainerRenderObjectMixin] 类有两个类型参数。第一个是子级对象的类型。第二个是其 [parentData] 的类型。用于 [parentData] 的类本身必须混入了 [ContainerParentDataMixin] 类；[ContainerRenderObjectMixin] 正是在这里存储链表的。[ParentData] 类可以继承 [ContainerBoxParentData]；这本质上就是 [BoxParentData] 混入了 [ContainerParentDataMixin]。例如，如果 `RenderFoo` 类想要拥有一个 [RenderBox] 子级的链表，可以按如下方式创建 `FooParentData` 类：
 
 ```dart
 class FooParentData extends ContainerBoxParentData<RenderBox> {
@@ -104,9 +104,9 @@ class FooParentData extends ContainerBoxParentData<RenderBox> {
 }
 ```
 
-When using [ContainerRenderObjectMixin] in a [RenderBox], consider mixing in [RenderBoxContainerDefaultsMixin], which provides a collection of utility methods that implement common parts of the [RenderBox] protocol (such as painting the children).
+在 [RenderBox] 中使用 [ContainerRenderObjectMixin] 时，应考虑混入 [RenderBoxContainerDefaultsMixin]，它提供了一组工具方法，实现了 [RenderBox] 协议中的常见部分（例如绘制子级）。
 
-The declaration of the `RenderFoo` class itself would thus look like this:
+因此，`RenderFoo` 类的声明看起来会是这样：
 
 ```dart
 // continuing from previous example...
@@ -117,7 +117,7 @@ class RenderFoo extends RenderBox with
 }
 ```
 
-When walking the children (e.g. during layout), the following pattern is commonly used (in this case assuming that the children are all [RenderBox] objects and that this render object uses `FooParentData` objects for its children's [parentData] fields):
+在遍历子级时（例如在布局过程中），常用如下模式（此处假设所有子级都是 [RenderBox] 对象，且此渲染对象的子级 [parentData] 字段使用 `FooParentData` 对象）：
 
 ```dart
 // continuing from previous example...
@@ -130,33 +130,33 @@ while (child != null) {
 }
 ```
 
-#### More complicated child models
+#### 更复杂的子级模型
 
-Render objects can have more complicated models, for example a map of children keyed on an enum, or a 2D grid of efficiently randomly-accessible children, or multiple lists of children, etc. If a render object has a model that can't be handled by the mixins above, it must implement the [RenderObject] child protocol, as follows:
+渲染对象可以拥有更复杂的模型，例如以枚举为键的子级映射、可高效随机访问的二维子级网格，或多个子级列表等。如果渲染对象的模型无法由上述混入处理，就必须实现 [RenderObject] 的子级协议，具体如下：
 
-- Any time a child is removed, call [dropChild] with the child.
+- 每当移除一个子级时，对该子级调用 [dropChild]。
 
-- Any time a child is added, call [adoptChild] with the child.
+- 每当添加一个子级时，对该子级调用 [adoptChild]。
 
-- Implement the [attach] method such that it calls [attach] on each child.
+- 实现 [attach] 方法，使其对每个子级调用 [attach]。
 
-- Implement the [detach] method such that it calls [detach] on each child.
+- 实现 [detach] 方法，使其对每个子级调用 [detach]。
 
-- Implement the [redepthChildren] method such that it calls [redepthChild] on each child.
+- 实现 [redepthChildren] 方法，使其对每个子级调用 [redepthChild]。
 
-- Implement the [visitChildren] method such that it calls its argument for each child, typically in paint order (back-most to front-most).
+- 实现 [visitChildren] 方法，使其对每个子级调用其参数指定的函数，通常按绘制顺序（从最底层到最顶层）。
 
-- Implement [debugDescribeChildren] such that it outputs a [DiagnosticsNode] for each child.
+- 实现 [debugDescribeChildren]，使其为每个子级输出一个 [DiagnosticsNode]。
 
-Implementing these seven bullet points is essentially all that the two aforementioned mixins do.
+实现上述七个要点，基本就是前述两个混入所做的全部事情。
 
-### Layout
+### 布局
 
-[RenderBox] classes implement a layout algorithm. They have a set of constraints provided to them, and they size themselves based on those constraints and whatever other inputs they may have (for example, their children or properties).
+[RenderBox] 类实现了布局算法。它们会收到一组约束，并根据这些约束以及可能拥有的其他输入（例如它们的子级或属性）来确定自身尺寸。
 
-When implementing a [RenderBox] subclass, one must make a choice. Does it size itself exclusively based on the constraints, or does it use any other information in sizing itself? An example of sizing purely based on the constraints would be growing to fit the parent.
+在实现 [RenderBox] 子类时，必须做出一个选择：它是完全根据约束来确定自身尺寸，还是会使用其他信息来确定自身尺寸？完全根据约束确定尺寸的一个例子是让自身增长以填满父级。
 
-Sizing purely based on the constraints allows the system to make some significant optimizations. Classes that use this approach should override [sizedByParent] to return true, and then override [computeDryLayout] to compute the [Size] using nothing but the constraints, e.g.:
+完全根据约束确定尺寸能让系统进行一些重要的优化。采用这种方式的类应重写 [sizedByParent] 使其返回 true，然后重写 [computeDryLayout]，仅使用约束来计算 [Size]，例如：
 
 ```dart
 @override
@@ -168,100 +168,105 @@ Size computeDryLayout(BoxConstraints constraints) {
 }
 ```
 
-Otherwise, the size is set in the [performLayout] function.
+否则，尺寸在 [performLayout] 函数中设置。
 
-The [performLayout] function is where render boxes decide, if they are not [sizedByParent], what [size] they should be, and also where they decide where their children should be.
+[performLayout] 函数是渲染盒（在非 [sizedByParent] 的情况下）决定自身应为何种 [size]、以及决定子级应处于何种位置的地方。
 
-#### Layout of RenderBox children
+#### RenderBox 子级的布局
 
-The [performLayout] function should call the [layout] function of each (box) child, passing it a [BoxConstraints] object describing the constraints within which the child can render. Passing tight constraints (see [BoxConstraints.isTight]) to the child will allow the rendering library to apply some optimizations, as it knows that if the constraints are tight, the child's dimensions cannot change even if the layout of the child itself changes.
+[performLayout] 函数应对每个（盒）子级调用其 [layout] 函数，并传入一个 [BoxConstraints] 对象，描述子级可以在其中渲染的约束。传入紧约束（参见 [BoxConstraints.isTight]）能让渲染库应用一些优化，因为它知道如果约束是紧约束，子级的尺寸就不会改变，即使子级本身的布局发生了变化。
 
-If the [performLayout] function will use the child's size to affect other aspects of the layout, for example if the render box sizes itself around the child, or positions several children based on the size of those children, then it must specify the `parentUsesSize` argument to the child's [layout] function, setting it to true.
+如果 [performLayout] 函数会使用子级的尺寸来影响布局的其他方面——例如渲染盒根据子级调整自身尺寸，或根据若干子级的尺寸来定位它们——那么它必须为子级的 [layout] 函数指定 `parentUsesSize` 参数，并将其设为 true。
 
-This flag turns off some optimizations; algorithms that do not rely on the children's sizes will be more efficient. (In particular, relying on the child's [size] means that if the child is marked dirty for layout, the parent will probably also be marked dirty for layout, unless the [constraints] given by the parent to the child were tight constraints.)
+该标志会关闭一些优化；不依赖子级尺寸的算法效率会更高。（特别是，依赖子级的 [size] 意味着，如果子级被标记为需要布局，父级也很可能会被标记为需要布局，除非父级传给子级的 [constraints] 是紧约束。）
 
-For [RenderBox] classes that do not inherit from [RenderProxyBox], once they have laid out their children, they should also position them, by setting the [BoxParentData.offset] field of each child's [parentData] object.
+对于不继承自 [RenderProxyBox] 的 [RenderBox] 类，一旦完成子级布局，还应通过设置每个子级 [parentData] 对象的 [BoxParentData.offset] 字段来定位它们。
 
-#### Layout of non-RenderBox children
+#### 非 RenderBox 子级的布局
 
-The children of a [RenderBox] do not have to be [RenderBox]es themselves. If they use another protocol (as discussed at [RenderObject]), then instead of [BoxConstraints], the parent would pass in the appropriate [Constraints] subclass, and instead of reading the child's size, the parent would read whatever the output of [layout] is for that layout protocol. The `parentUsesSize` flag is still used to indicate whether the parent is going to read that output, and optimizations still kick in if the child has tight constraints (as defined by [Constraints.isTight]).
+[RenderBox] 的子级不一定是 [RenderBox]。如果它们使用其他协议（如 [RenderObject] 处所讨论的），那么父级传入的将不是 [BoxConstraints]，而是相应的 [Constraints] 子类，父级读取的也不再是子级的尺寸，而是该布局协议下 [layout] 的输出。`parentUsesSize` 标志仍用于指示父级是否会读取该输出，如果子级具有紧约束（由 [Constraints.isTight] 定义），优化依然会生效。
 
-### Painting
+### 绘制
 
-To describe how a render box paints, implement the [paint] method. It is given a [PaintingContext] object and an [Offset]. The painting context provides methods to affect the layer tree as well as a [PaintingContext.canvas] which can be used to add drawing commands. The canvas object should not be cached across calls to the [PaintingContext]'s methods; every time a method on [PaintingContext] is called, there is a chance that the canvas will change identity. The offset specifies the position of the top left corner of the box in the coordinate system of the [PaintingContext.canvas].
+要描述渲染盒如何绘制，需实现 [paint] 方法。该方法会收到一个 [PaintingContext] 对象和一个 [Offset]。绘制上下文提供了影响图层树的方法，还有一个 [PaintingContext.canvas]，可用于添加绘制命令。canvas 对象不应在多次调用 [PaintingContext] 的方法之间被缓存；每次调用 [PaintingContext] 上的方法时，canvas 都有可能改变身份。offset 指定了盒左上角在 [PaintingContext.canvas] 坐标系中的位置。
 
-To draw text on a canvas, use a [TextPainter].
+要在 canvas 上绘制文本，使用 [TextPainter]。
 
-To draw an image to a canvas, use the [paintImage] method.
+要向 canvas 绘制图像，使用 [paintImage] 方法。
 
-A [RenderBox] that uses methods on [PaintingContext] that introduce new layers should override the [alwaysNeedsCompositing] getter and set it to true. If the object sometimes does and sometimes does not, it can have that getter return true in some cases and false in others. In that case, whenever the return value would change, call [markNeedsCompositingBitsUpdate]. (This is done automatically when a child is added or removed, so you don't have to call it explicitly if the [alwaysNeedsCompositing] getter only changes value based on the presence or absence of children.)
+如果 [RenderBox] 使用了 [PaintingContext] 上会引入新图层的方法，则应重写 [alwaysNeedsCompositing] getter 并将其设为 true。如果该对象有时需要、有时不需要，则该 getter 可以在某些情况下返回 true，在另一些情况下返回 false。在这种情况下，每当返回值将要改变时，都应调用 [markNeedsCompositingBitsUpdate]。（当添加或移除子级时，这一操作会自动完成，因此如果 [alwaysNeedsCompositing] 这个 getter 只根据子级的有无而改变取值，就不需要显式调用它。）
 
-Anytime anything changes on the object that would cause the [paint] method to paint something different (but would not cause the layout to change), the object should call [markNeedsPaint].
+只要对象上发生的任何变化会导致 [paint] 方法绘制出不同的内容（但不会导致布局改变），该对象就应调用 [markNeedsPaint]。
 
-#### Painting children
+#### 绘制子级
 
-The [paint] method's `context` argument has a [PaintingContext.paintChild] method, which should be called for each child that is to be painted. It should be given a reference to the child, and an [Offset] giving the position of the child relative to the parent.
+[paint] 方法的 `context` 参数有一个 [PaintingContext.paintChild] 方法，应对每个需要绘制的子级调用它。调用时应传入对该子级的引用，以及一个表示子级相对父级位置的 [Offset]。
 
-If the [paint] method applies a transform to the painting context before painting children (or generally applies an additional offset beyond the offset it was itself given as an argument), then the [applyPaintTransform] method should also be overridden. That method must adjust the matrix that it is given in the same manner as it transformed the painting context and offset before painting the given child. This is used by the [globalToLocal] and [localToGlobal] methods.
+如果 [paint] 方法在绘制子级之前对绘制上下文应用了变换（或者更一般地说，在自身收到的偏移量之外额外施加了偏移量），那么也应重写 [applyPaintTransform] 方法。该方法必须以与其在绘制给定子级之前对绘制上下文和偏移量所做变换相同的方式来调整传入的矩阵。[globalToLocal] 和 [localToGlobal] 方法都用到了这一点。
 
-#### Hit Tests
+#### 命中测试
 
-Hit testing for render boxes is implemented by the [hitTest] method. The default implementation of this method defers to [hitTestSelf] and [hitTestChildren]. When implementing hit testing, you can either override these latter two methods, or ignore them and just override [hitTest].
+渲染盒的命中测试由 [hitTest] 方法实现。该方法的默认实现会转交给 [hitTestSelf] 和 [hitTestChildren]。在实现命中测试时，可以选择重写这两个后置方法，也可以不管它们、直接重写 [hitTest]。
 
-The [hitTest] method itself is given an [Offset], and must return true if the object or one of its children has absorbed the hit (preventing objects below this one from being hit), or false if the hit can continue to other objects below this one.
+[hitTest] 方法本身接受一个 [Offset]，如果该对象或其某个子级吸收了此次命中（从而阻止此对象下方的对象被命中），必须返回 true；如果命中可以继续传递到该对象下方的其他对象，则返回 false。
 
-For each child [RenderBox], the [hitTest] method on the child should be called with the same [HitTestResult] argument and with the point transformed into the child's coordinate space (in the same manner that the [applyPaintTransform] method would). The default implementation defers to [hitTestChildren] to call the children. [RenderBoxContainerDefaultsMixin] provides a [RenderBoxContainerDefaultsMixin.defaultHitTestChildren] method that does this assuming that the children are axis-aligned, not transformed, and positioned according to the [BoxParentData.offset] field of the [parentData]; more elaborate boxes can override [hitTestChildren] accordingly.
+对于每个子级 [RenderBox]，应使用相同的 [HitTestResult] 参数、并将点变换到子级的坐标空间（方式与 [applyPaintTransform] 方法相同）后，调用子级的 [hitTest] 方法。默认实现会转交给 [hitTestChildren] 来调用子级。[RenderBoxContainerDefaultsMixin] 提供了一个 [RenderBoxContainerDefaultsMixin.defaultHitTestChildren] 方法，它在假设子级都是轴对齐、未经变换、且按 [parentData] 的 [BoxParentData.offset] 字段定位的前提下完成这一操作；更复杂的盒可以相应地重写 [hitTestChildren]。
 
-If the object is hit, then it should also add itself to the [HitTestResult] object that is given as an argument to the [hitTest] method, using [HitTestResult.add]. The default implementation defers to [hitTestSelf] to determine if the box is hit. If the object adds itself before the children can add themselves, then it will be as if the object was above the children. If it adds itself after the children, then it will be as if it was below the children. Entries added to the [HitTestResult] object should use the [BoxHitTestEntry] class. The entries are subsequently walked by the system in the order they were added, and for each entry, the target's [handleEvent] method is called, passing in the [HitTestEntry] object.
+如果对象被命中，那么它还应将自身添加到作为 [hitTest] 方法参数传入的 [HitTestResult] 对象中，使用 [HitTestResult.add]。默认实现会转交给 [hitTestSelf] 来判断该盒是否被命中。如果对象在子级能够添加自身之前就添加了自身，效果就相当于该对象位于子级之上；如果在子级之后添加，效果就相当于位于子级之下。添加到 [HitTestResult] 对象的条目应使用 [BoxHitTestEntry] 类。这些条目随后由系统按添加顺序遍历，对每个条目都会调用目标的 [handleEvent] 方法，并传入该 [HitTestEntry] 对象。
 
-Hit testing cannot rely on painting having happened.
+命中测试不能依赖于绘制已经发生。
 
-### Semantics
+### 语义
 
-For a render box to be accessible, implement the [describeApproximatePaintClip], [visitChildrenForSemantics], and [describeSemanticsConfiguration] methods. The default implementations are sufficient for objects that only affect layout, but nodes that represent interactive components or information (diagrams, text, images, etc) should provide more complete implementations. For more information, see the documentation for these members.
+要让渲染盒具有无障碍能力，需实现 [describeApproximatePaintClip]、[visitChildrenForSemantics] 和 [describeSemanticsConfiguration] 方法。对于只影响布局的对象，默认实现已经足够，但代表可交互组件或信息（图表、文本、图像等）的节点应提供更完整的实现。更多信息请参阅这些成员的文档。
 
-### Intrinsics and Baselines
+### 本征尺寸与基线
 
-The layout, painting, hit testing, and semantics protocols are common to all render objects. [RenderBox] objects must implement two additional protocols: intrinsic sizing and baseline measurements.
+布局、绘制、命中测试和语义协议是所有渲染对象共有的。[RenderBox] 对象还必须实现另外两个协议：本征尺寸和基线测量。
 
-There are four methods to implement for intrinsic sizing, to compute the minimum and maximum intrinsic width and height of the box. The documentation for these methods discusses the protocol in detail: [computeMinIntrinsicWidth], [computeMaxIntrinsicWidth], [computeMinIntrinsicHeight], [computeMaxIntrinsicHeight].
+实现本征尺寸涉及四个方法，用于计算盒的最小和最大本征宽度、高度。这些方法的文档详细讨论了相应协议：[computeMinIntrinsicWidth]、[computeMaxIntrinsicWidth]、[computeMinIntrinsicHeight]、[computeMaxIntrinsicHeight]。
 
-Be sure to set [debugCheckIntrinsicSizes] to true in your unit tests if you do override any of these methods, which will add additional checks to help validate your implementation.
+如果重写了这些方法中的任何一个，请务必在单元测试中将 [debugCheckIntrinsicSizes] 设为 true，这会添加额外的检查以帮助验证实现是否正确。
 
-In addition, if the box has any children, it must implement [computeDistanceToActualBaseline]. [RenderProxyBox] provides a simple implementation that forwards to the child; [RenderShiftedBox] provides an implementation that offsets the child's baseline information by the position of the child relative to the parent. If you do not inherited from either of these classes, however, you must implement the algorithm yourself.
+此外，如果盒有任何子级，就必须实现 [computeDistanceToActualBaseline]。[RenderProxyBox] 提供了一个转发给子级的简单实现；[RenderShiftedBox] 提供的实现会按子级相对父级的位置对子级的基线信息做偏移。如果没有继承自这两个类中的任何一个，则必须自行实现该算法。
 
 ## 实例属性
 
 ### constraints
+
 override
-no setter
-The box constraints most recently received from the parent.
+无 setter
+最近一次从父级收到的盒约束。
 
 ### hasSize
-no setter
-Whether this render object has undergone layout and has a [size].
+
+无 setter
+此渲染对象是否已完成布局并拥有 [size]。
 
 ### paintBounds
+
 override
-no setter
-Returns a rectangle that contains all the pixels painted by this box.
+无 setter
+返回一个包含此盒所绘制的全部像素的矩形。
 
-The paint bounds can be larger or smaller than [size], which is the amount of space this box takes up during layout. For example, if this box casts a shadow, that shadow might extend beyond the space allocated to this box during layout.
+绘制边界可能比 [size]（即此盒在布局期间占用的空间大小）更大或更小。例如，如果此盒投下了阴影，该阴影可能会延伸到布局期间分配给此盒的空间之外。
 
-The paint bounds are used to size the buffers into which this box paints. If the box attempts to paints outside its paint bounds, there might not be enough memory allocated to represent the box's visual appearance, which can lead to undefined behavior.
+绘制边界用于确定此盒绘制所需缓冲区的大小。如果盒尝试在其绘制边界之外绘制，可能没有足够的内存来表示该盒的视觉外观，从而导致未定义的行为。
 
-The returned paint bounds are in the local coordinate system of this box.
-
-### size
-no setter
-The size of this render box computed during layout.
-
-This value is stale whenever this object is marked as needing layout. During [performLayout], do not read the size of a child unless you pass true for parentUsesSize when calling the child's [layout] function.
-
-The size of a box should be set only during the box's [performLayout] or [performResize] functions. If you wish to change the size of a box outside of those functions, call [markNeedsLayout] instead to schedule a layout of the box.
+返回的绘制边界处于此盒的本地坐标系中。
 
 ### size
-Setting the size, in debug mode, triggers some analysis of the render box, as implemented by [debugAssertDoesMeetConstraints], including calling the intrinsic sizing methods and checking that they meet certain invariants.
+
+无 setter
+布局期间计算出的此渲染盒的尺寸。
+
+只要此对象被标记为需要布局，此值就是过期的。在 [performLayout] 期间，除非在调用子级的 [layout] 函数时为 parentUsesSize 传入了 true，否则不要读取子级的尺寸。
+
+盒的尺寸只应在盒的 [performLayout] 或 [performResize] 函数中设置。如果希望在这些函数之外更改盒的尺寸，应改为调用 [markNeedsLayout] 来安排对该盒的一次布局。
+
+### size
+
+在调试模式下设置尺寸会触发对渲染盒的一些分析，具体由 [debugAssertDoesMeetConstraints] 实现，包括调用本征尺寸相关方法并检查它们是否满足特定的不变式。
 
 ## 实例方法
 
@@ -272,11 +277,11 @@ void applyPaintTransform(RenderObject child, Matrix4 transform)
 ```
 
 override
-Multiply the transform from the parent's coordinate system to this box's coordinate system into the given transform.
+将从父级坐标系到此盒坐标系的变换乘入给定的变换中。
 
-This function is used to convert coordinate systems between boxes. Subclasses that apply transforms during painting should override this function to factor those transforms into the calculation.
+此函数用于在各个盒之间转换坐标系。在绘制过程中应用了变换的子类应重写此函数，以将这些变换纳入计算。
 
-The [RenderBox] implementation takes care of adjusting the matrix for the position of the given child as determined during layout and stored on the child's [parentData] in the [BoxParentData.offset] field.
+[RenderBox] 的实现负责根据布局期间确定、并存储在子级 [parentData] 的 [BoxParentData.offset] 字段中的位置来调整矩阵。
 
 ### computeDistanceToActualBaseline
 
@@ -284,17 +289,17 @@ The [RenderBox] implementation takes care of adjusting the matrix for the positi
 double? computeDistanceToActualBaseline(TextBaseline baseline)
 ```
 
-Returns the distance from the y-coordinate of the position of the box to the y-coordinate of the first given baseline in the box's contents, if any, or null otherwise.
+返回从盒位置的 y 坐标到盒内容中第一条给定基线的 y 坐标之间的距离（如果存在的话），否则返回 null。
 
-Do not call this function directly. If you need to know the baseline of a child from an invocation of [performLayout] or [paint], call [getDistanceToBaseline].
+不要直接调用此函数。如果需要在 [performLayout] 或 [paint] 的调用过程中获知某个子级的基线，请调用 [getDistanceToBaseline]。
 
-Subclasses should override this method to supply the distances to their baselines. When implementing this method, there are generally three strategies:
+子类应重写此方法以提供其基线的距离。实现此方法时，通常有三种策略：
 
-- For classes that use the [ContainerRenderObjectMixin] child model, consider mixing in the [RenderBoxContainerDefaultsMixin] class and using [RenderBoxContainerDefaultsMixin.defaultComputeDistanceToFirstActualBaseline].
+- 对于使用 [ContainerRenderObjectMixin] 子级模型的类，可以考虑混入 [RenderBoxContainerDefaultsMixin] 类，并使用 [RenderBoxContainerDefaultsMixin.defaultComputeDistanceToFirstActualBaseline]。
 
-- For classes that define a particular baseline themselves, return that value directly.
+- 对于自行定义特定基线的类，直接返回该值。
 
-- For classes that have a child to which they wish to defer the computation, call [getDistanceToActualBaseline] on the child (not [computeDistanceToActualBaseline], the internal implementation, and not [getDistanceToBaseline], the public entry point for this API).
+- 对于希望将计算转交给某个子级的类，对该子级调用 [getDistanceToActualBaseline]（不是 [computeDistanceToActualBaseline]，即内部实现；也不是 [getDistanceToBaseline]，即此 API 的公共入口）。
 
 ### computeDryBaseline
 
@@ -305,15 +310,15 @@ double? computeDryBaseline(
 )
 ```
 
-Computes the value returned by [getDryBaseline].
+计算 [getDryBaseline] 返回的值。
 
-This method is for overriding only and shouldn't be called directly. To get this [RenderBox]'s speculative baseline location for the given `constraints`, call [getDryBaseline] instead.
+此方法仅供重写，不应直接调用。要获取此 [RenderBox] 在给定 `constraints` 下的推测基线位置，请改为调用 [getDryBaseline]。
 
-The "dry" in the method name means the implementation must not produce observable side effects when called. For example, it must not change the [size] of the [RenderBox], or its children's paint offsets, otherwise that would results in UI changes when [paint] is called, or hit-testing behavior changes when [hitTest] is called. Moreover, accessing the current layout of this [RenderBox] or child [RenderBox]es (including accessing [size], or `child.size`) usually indicates a bug in the implementation, as the current layout is typically calculated using a set of [BoxConstraints] that's different from the `constraints` given as the first parameter. To get the size of this [RenderBox] or a child [RenderBox] in this method's implementation, use the [getDryLayout] method instead.
+方法名中的 "dry" 意味着该实现在被调用时不得产生可观察的副作用。例如，它不得改变 [RenderBox] 的 [size]，也不得改变其子级的绘制偏移量，否则会导致在调用 [paint] 时出现界面变化，或在调用 [hitTest] 时出现命中测试行为的变化。此外，访问此 [RenderBox] 或子级 [RenderBox]es 的当前布局（包括访问 [size] 或 `child.size`）通常表明实现中存在错误，因为当前布局通常是使用一组与作为第一个参数传入的 `constraints` 不同的 [BoxConstraints] 计算出来的。要在此方法的实现中获取此 [RenderBox] 或子级 [RenderBox] 的尺寸，请改用 [getDryLayout] 方法。
 
-The implementation must return a value that represents the distance from the top of the box to the first baseline of the box's contents, for the given `constraints`, or `null` if the [RenderBox] has no baselines. It's the same exact value [RenderBox.computeDistanceToActualBaseline] would return, when this [RenderBox] was laid out at `constraints` in the same exact state.
+该实现必须返回一个值，表示在给定 `constraints` 下，从盒顶部到盒内容第一条基线的距离；如果此 [RenderBox] 在完全相同的状态下以完全相同的 `constraints` 被布局，这个值应与 [RenderBox.computeDistanceToActualBaseline] 返回的值完全一致；如果 [RenderBox] 没有基线，则应返回 `null`。
 
-Not all [RenderBox]es support dry baseline computation. For example, to compute the dry baseline of a [LayoutBuilder], its `builder` may have to be called with different constraints, which may have side effects such as updating the widget tree, violating the "dry" contract. In such cases the [RenderBox] must call [debugCannotComputeDryLayout] in an assert, and return a dummy baseline offset value (such as `null`).
+并非所有 [RenderBox]es 都支持 dry 基线计算。例如，要计算 [LayoutBuilder] 的 dry 基线，可能需要用不同的约束调用其 `builder`，而这可能会产生副作用，例如更新组件树，从而违反 "dry" 约定。在这种情况下，[RenderBox] 必须在断言中调用 [debugCannotComputeDryLayout]，并返回一个占位的基线偏移值（例如 `null`）。
 
 ### computeDryLayout
 
@@ -321,21 +326,21 @@ Not all [RenderBox]es support dry baseline computation. For example, to compute 
 Size computeDryLayout(covariant BoxConstraints constraints)
 ```
 
-Computes the value returned by [getDryLayout]. Do not call this function directly, instead, call [getDryLayout].
+计算 [getDryLayout] 返回的值。不要直接调用此函数，而应调用 [getDryLayout]。
 
-Override in subclasses that implement [performLayout] or [performResize] or when setting [sizedByParent] to true without overriding [performResize]. This method should return the [Size] that this [RenderBox] would like to be given the provided [BoxConstraints].
+应在实现了 [performLayout] 或 [performResize] 的子类中重写，或在将 [sizedByParent] 设为 true 但未重写 [performResize] 时重写。此方法应返回此 [RenderBox] 在给定 [BoxConstraints] 下希望获得的 [Size]。
 
-The size returned by this method must match the [size] that the [RenderBox] will compute for itself in [performLayout] (or [performResize], if [sizedByParent] is true).
+此方法返回的尺寸必须与 [RenderBox] 在 [performLayout]（或在 [sizedByParent] 为 true 时的 [performResize]）中为自身计算出的 [size] 相匹配。
 
-If this algorithm depends on the size of a child, the size of that child should be obtained using its [getDryLayout] method.
+如果此算法依赖于某个子级的尺寸，应通过该子级的 [getDryLayout] 方法获取其尺寸。
 
-This layout is called "dry" layout as opposed to the regular "wet" layout run performed by [performLayout] because it computes the desired size for the given constraints without changing any internal state.
+之所以称此布局为 "dry" 布局，是相对于由 [performLayout] 执行的常规 "wet" 布局而言的，因为它在给定约束下计算所需尺寸时不会改变任何内部状态。
 
-### When the size cannot be known
+### 无法确定尺寸的情况
 
-There are cases where render objects do not have an efficient way to compute their size. For example, the size may computed by a callback about which the render object cannot reason.
+存在渲染对象没有高效方式计算自身尺寸的情况。例如，尺寸可能由渲染对象无法推理的回调计算得出。
 
-In such cases, it may be impossible (or at least impractical) to actually return a valid answer. In such cases, the function should call [debugCannotComputeDryLayout] from within an assert and return a dummy value of `const Size(0, 0)`.
+在这种情况下，实际返回一个有效答案可能是不可能的（或至少是不切实际的）。此时，该函数应在断言内部调用 [debugCannotComputeDryLayout]，并返回一个占位值 `const Size(0, 0)`。
 
 ### computeMaxIntrinsicHeight
 
@@ -343,27 +348,27 @@ In such cases, it may be impossible (or at least impractical) to actually return
 double computeMaxIntrinsicHeight(double width)
 ```
 
-Computes the value returned by [getMaxIntrinsicHeight]. Do not call this function directly, instead, call [getMaxIntrinsicHeight].
+计算 [getMaxIntrinsicHeight] 返回的值。不要直接调用此函数，而应调用 [getMaxIntrinsicHeight]。
 
-Override in subclasses that implement [performLayout]. Should return the smallest height beyond which increasing the height never decreases the preferred width. The preferred width is the value that would be returned by [computeMinIntrinsicWidth] for that height.
+应在实现了 [performLayout] 的子类中重写。应返回超过该高度后再增加高度也不会减小首选宽度的最小高度值。首选宽度是 [computeMinIntrinsicWidth] 在该高度下会返回的值。
 
-If the layout algorithm is strictly width-in-height-out, or is width-in-height-out when the height is unconstrained, then this should return the same value as [computeMinIntrinsicHeight] for the same width.
+如果布局算法严格为宽度决定高度（width-in-height-out），或者在高度不受约束时为宽度决定高度，那么此方法应返回与 [computeMinIntrinsicHeight] 在相同宽度下相同的值。
 
-Otherwise, the width argument should be ignored, and the returned value should be equal to or bigger than the value returned by [computeMinIntrinsicHeight].
+否则，应忽略 width 参数，返回值应等于或大于 [computeMinIntrinsicHeight] 返回的值。
 
-The `width` argument will never be negative or null. It may be infinite.
+`width` 参数永远不会为负数或 null。它可以是无限的。
 
-The value returned by this method might not match the size that the object would actually take. For example, a [RenderBox] subclass that always exactly sizes itself using [BoxConstraints.biggest] might well size itself bigger than its max intrinsic size.
+此方法返回的值可能与对象实际会采用的尺寸不匹配。例如，总是使用 [BoxConstraints.biggest] 精确确定自身尺寸的 [RenderBox] 子类，其自身尺寸完全有可能大于其最大本征尺寸。
 
-If this algorithm depends on the intrinsic dimensions of a child, the intrinsic dimensions of that child should be obtained using the functions whose names start with `get`, not `compute`.
+如果此算法依赖于某个子级的本征尺寸，应使用名称以 `get` 开头（而不是 `compute` 开头）的函数来获取该子级的本征尺寸。
 
-This function should never return a negative or infinite value.
+此函数不应返回负值或无限值。
 
-Be sure to set [debugCheckIntrinsicSizes] to true in your unit tests if you do override this method, which will add additional checks to help validate your implementation.
+如果重写了此方法，请务必在单元测试中将 [debugCheckIntrinsicSizes] 设为 true，这会添加额外的检查以帮助验证实现是否正确。
 
-See also:
+另请参阅：
 
-- [computeMinIntrinsicWidth], which has usage examples.
+- [computeMinIntrinsicWidth]，其中有使用示例。
 
 ### computeMaxIntrinsicWidth
 
@@ -371,27 +376,27 @@ See also:
 double computeMaxIntrinsicWidth(double height)
 ```
 
-Computes the value returned by [getMaxIntrinsicWidth]. Do not call this function directly, instead, call [getMaxIntrinsicWidth].
+计算 [getMaxIntrinsicWidth] 返回的值。不要直接调用此函数，而应调用 [getMaxIntrinsicWidth]。
 
-Override in subclasses that implement [performLayout]. This should return the smallest width beyond which increasing the width never decreases the preferred height. The preferred height is the value that would be returned by [computeMinIntrinsicHeight] for that width.
+应在实现了 [performLayout] 的子类中重写。应返回超过该宽度后再增加宽度也不会减小首选高度的最小宽度值。首选高度是 [computeMinIntrinsicHeight] 在该宽度下会返回的值。
 
-If the layout algorithm is strictly height-in-width-out, or is height-in-width-out when the width is unconstrained, then this should return the same value as [computeMinIntrinsicWidth] for the same height.
+如果布局算法严格为高度决定宽度（height-in-width-out），或者在宽度不受约束时为高度决定宽度，那么此方法应返回与 [computeMinIntrinsicWidth] 在相同高度下相同的值。
 
-Otherwise, the height argument should be ignored, and the returned value should be equal to or bigger than the value returned by [computeMinIntrinsicWidth].
+否则，应忽略 height 参数，返回值应等于或大于 [computeMinIntrinsicWidth] 返回的值。
 
-The `height` argument will never be negative or null. It may be infinite.
+`height` 参数永远不会为负数或 null。它可以是无限的。
 
-The value returned by this method might not match the size that the object would actually take. For example, a [RenderBox] subclass that always exactly sizes itself using [BoxConstraints.biggest] might well size itself bigger than its max intrinsic size.
+此方法返回的值可能与对象实际会采用的尺寸不匹配。例如，总是使用 [BoxConstraints.biggest] 精确确定自身尺寸的 [RenderBox] 子类，其自身尺寸完全有可能大于其最大本征尺寸。
 
-If this algorithm depends on the intrinsic dimensions of a child, the intrinsic dimensions of that child should be obtained using the functions whose names start with `get`, not `compute`.
+如果此算法依赖于某个子级的本征尺寸，应使用名称以 `get` 开头（而不是 `compute` 开头）的函数来获取该子级的本征尺寸。
 
-This function should never return a negative or infinite value.
+此函数不应返回负值或无限值。
 
-Be sure to set [debugCheckIntrinsicSizes] to true in your unit tests if you do override this method, which will add additional checks to help validate your implementation.
+如果重写了此方法，请务必在单元测试中将 [debugCheckIntrinsicSizes] 设为 true，这会添加额外的检查以帮助验证实现是否正确。
 
-See also:
+另请参阅：
 
-- [computeMinIntrinsicWidth], which has usage examples.
+- [computeMinIntrinsicWidth]，其中有使用示例。
 
 ### computeMinIntrinsicHeight
 
@@ -399,26 +404,26 @@ See also:
 double computeMinIntrinsicHeight(double width)
 ```
 
-Computes the value returned by [getMinIntrinsicHeight]. Do not call this function directly, instead, call [getMinIntrinsicHeight].
+计算 [getMinIntrinsicHeight] 返回的值。不要直接调用此函数，而应调用 [getMinIntrinsicHeight]。
 
-Override in subclasses that implement [performLayout]. Should return the minimum height that this box could be without failing to correctly paint its contents within itself, without clipping.
+应在实现了 [performLayout] 的子类中重写。应返回此盒在不裁剪的情况下、仍能正确绘制其内容所需的最小高度。
 
-If the layout algorithm is independent of the context (e.g. it always tries to be a particular size), or if the layout algorithm is height-in-width-out, or if the layout algorithm uses both the incoming height and width constraints (e.g. it always sizes itself to [BoxConstraints.biggest]), then the `width` argument should be ignored.
+如果布局算法与上下文无关（例如始终尝试成为特定的尺寸），或者布局算法为高度决定宽度（height-in-width-out），或者布局算法同时使用了传入的高度和宽度约束（例如始终将自身调整为 [BoxConstraints.biggest]），则应忽略 `width` 参数。
 
-If the layout algorithm is strictly width-in-height-out, or is width-in-height-out when the height is unconstrained, then the width argument is the width to use.
+如果布局算法严格为宽度决定高度（width-in-height-out），或者在高度不受约束时为宽度决定高度，则 width 参数就是应使用的宽度。
 
-The `width` argument will never be negative or null. It may be infinite.
+`width` 参数永远不会为负数或 null。它可以是无限的。
 
-If this algorithm depends on the intrinsic dimensions of a child, the intrinsic dimensions of that child should be obtained using the functions whose names start with `get`, not `compute`.
+如果此算法依赖于某个子级的本征尺寸，应使用名称以 `get` 开头（而不是 `compute` 开头）的函数来获取该子级的本征尺寸。
 
-This function should never return a negative or infinite value.
+此函数不应返回负值或无限值。
 
-Be sure to set [debugCheckIntrinsicSizes] to true in your unit tests if you do override this method, which will add additional checks to help validate your implementation.
+如果重写了此方法，请务必在单元测试中将 [debugCheckIntrinsicSizes] 设为 true，这会添加额外的检查以帮助验证实现是否正确。
 
-See also:
+另请参阅：
 
-- [computeMinIntrinsicWidth], which has usage examples.
-- [computeMaxIntrinsicHeight], which computes the smallest height beyond which increasing the height never decreases the preferred width.
+- [computeMinIntrinsicWidth]，其中有使用示例。
+- [computeMaxIntrinsicHeight]，计算超过该高度后再增加高度也不会减小首选宽度的最小高度。
 
 ### computeMinIntrinsicWidth
 
@@ -426,57 +431,57 @@ See also:
 double computeMinIntrinsicWidth(double height)
 ```
 
-Computes the value returned by [getMinIntrinsicWidth]. Do not call this function directly, instead, call [getMinIntrinsicWidth].
+计算 [getMinIntrinsicWidth] 返回的值。不要直接调用此函数，而应调用 [getMinIntrinsicWidth]。
 
-Override in subclasses that implement [performLayout]. This method should return the minimum width that this box could be without failing to correctly paint its contents within itself, without clipping.
+应在实现了 [performLayout] 的子类中重写。此方法应返回此盒在不裁剪的情况下、仍能正确绘制其内容所需的最小宽度。
 
-If the layout algorithm is independent of the context (e.g. it always tries to be a particular size), or if the layout algorithm is width-in-height-out, or if the layout algorithm uses both the incoming width and height constraints (e.g. it always sizes itself to [BoxConstraints.biggest]), then the `height` argument should be ignored.
+如果布局算法与上下文无关（例如始终尝试成为特定的尺寸），或者布局算法为宽度决定高度（width-in-height-out），或者布局算法同时使用了传入的宽度和高度约束（例如始终将自身调整为 [BoxConstraints.biggest]），则应忽略 `height` 参数。
 
-If the layout algorithm is strictly height-in-width-out, or is height-in-width-out when the width is unconstrained, then the height argument is the height to use.
+如果布局算法严格为高度决定宽度（height-in-width-out），或者在宽度不受约束时为高度决定宽度，则 height 参数就是应使用的高度。
 
-The `height` argument will never be negative or null. It may be infinite.
+`height` 参数永远不会为负数或 null。它可以是无限的。
 
-If this algorithm depends on the intrinsic dimensions of a child, the intrinsic dimensions of that child should be obtained using the functions whose names start with `get`, not `compute`.
+如果此算法依赖于某个子级的本征尺寸，应使用名称以 `get` 开头（而不是 `compute` 开头）的函数来获取该子级的本征尺寸。
 
-This function should never return a negative or infinite value.
+此函数不应返回负值或无限值。
 
-Be sure to set [debugCheckIntrinsicSizes] to true in your unit tests if you do override this method, which will add additional checks to help validate your implementation.
+如果重写了此方法，请务必在单元测试中将 [debugCheckIntrinsicSizes] 设为 true，这会添加额外的检查以帮助验证实现是否正确。
 
-## Examples
+## 示例
 
-### Text
+### 文本
 
-English text is the canonical example of a width-in-height-out algorithm. The `height` argument is therefore ignored.
+英文文本是宽度决定高度（width-in-height-out）算法的典型例子。因此 `height` 参数会被忽略。
 
-Consider the string "Hello World". The _maximum_ intrinsic width (as returned from [computeMaxIntrinsicWidth]) would be the width of the string with no line breaks.
+考虑字符串 "Hello World"。其**最大**本征宽度（由 [computeMaxIntrinsicWidth] 返回）就是该字符串在不换行情况下的宽度。
 
-The minimum intrinsic width would be the width of the widest word, "Hello" or "World". If the text is rendered in an even narrower width, however, it might still not overflow. For example, maybe the rendering would put a line-break half-way through the words, as in "Hel⁞lo⁞Wor⁞ld". However, this wouldn't be a _correct_ rendering, and [computeMinIntrinsicWidth] is defined as returning the minimum width that the box could be without failing to _correctly_ paint the contents within itself.
+最小本征宽度就是最宽单词的宽度，即 "Hello" 或 "World"。但如果文本在更窄的宽度下渲染，也可能不会溢出。例如，渲染可能会在单词中间插入换行，如 "Hel⁞lo⁞Wor⁞ld"。然而这样的渲染并不**正确**，而 [computeMinIntrinsicWidth] 的定义就是：盒在不失去**正确**绘制内容能力的前提下所能达到的最小宽度。
 
-The minimum intrinsic _height_ for a given width _smaller_ than the minimum intrinsic width could therefore be greater than the minimum intrinsic height for the minimum intrinsic width.
+因此，对于比最小本征宽度更**窄**的给定宽度，其最小本征**高度**可能会大于最小本征宽度所对应的最小本征高度。
 
-### Viewports (e.g. scrolling lists)
+### 视口（例如可滚动列表）
 
-Some render boxes are intended to clip their children. For example, the render box for a scrolling list might always size itself to its parents' size (or rather, to the maximum incoming constraints), regardless of the children's sizes, and then clip the children and position them based on the current scroll offset.
+有些渲染盒会裁剪其子级。例如，滚动列表的渲染盒可能始终将自身调整为父级的尺寸（或者更准确地说，调整为传入的最大约束），而不管子级的尺寸如何，然后根据当前的滚动偏移量对子级进行裁剪和定位。
 
-The intrinsic dimensions in these cases still depend on the children, even though the layout algorithm sizes the box in a way independent of the children. It is the size that is needed to paint the box's contents (in this case, the children) _without clipping_ that matters.
+在这类情况下，本征尺寸仍然依赖于子级，即使布局算法以与子级无关的方式确定盒的尺寸。真正重要的是绘制该盒内容（此处即子级）**而不裁剪**所需要的尺寸。
 
-### When the intrinsic dimensions cannot be known
+### 无法确定本征尺寸的情况
 
-There are cases where render objects do not have an efficient way to compute their intrinsic dimensions. For example, it may be prohibitively expensive to reify and measure every child of a lazy viewport (viewports generally only instantiate the actually visible children), or the dimensions may be computed by a callback about which the render object cannot reason.
+存在渲染对象没有高效方式计算其本征尺寸的情况。例如，实体化并测量惰性视口的每一个子级可能开销过大（视口通常只实例化实际可见的子级），或者尺寸可能由渲染对象无法推理的回调计算得出。
 
-In such cases, it may be impossible (or at least impractical) to actually return a valid answer. In such cases, the intrinsic functions should throw when [RenderObject.debugCheckingIntrinsics] is false and asserts are enabled, and return 0.0 otherwise.
+在这种情况下，实际返回一个有效答案可能是不可能的（或至少是不切实际的）。此时，当 [RenderObject.debugCheckingIntrinsics] 为 false 且断言已启用时，本征尺寸相关函数应抛出异常；否则应返回 0.0。
 
-See the implementations of [LayoutBuilder] or [RenderViewportBase] for examples (in particular, [RenderViewportBase.debugThrowIfNotCheckingIntrinsics]).
+有关示例，请参阅 [LayoutBuilder] 或 [RenderViewportBase] 的实现（特别是 [RenderViewportBase.debugThrowIfNotCheckingIntrinsics]）。
 
-### Aspect-ratio-driven boxes
+### 由宽高比决定的盒
 
-Some boxes always return a fixed size based on the constraints. For these boxes, the intrinsic functions should return the appropriate size when the incoming `height` or `width` argument is finite, treating that as a tight constraint in the respective direction and treating the other direction's constraints as unbounded. This is because the definitions of [computeMinIntrinsicWidth] and [computeMinIntrinsicHeight] are in terms of what the dimensions _could be_, and such boxes can only be one size in such cases.
+有些盒始终根据约束返回一个固定尺寸。对于这类盒，当传入的 `height` 或 `width` 参数为有限值时，本征尺寸相关函数应返回相应的尺寸，将其视为该方向上的紧约束，并将另一方向的约束视为无界。这是因为 [computeMinIntrinsicWidth] 和 [computeMinIntrinsicHeight] 的定义是基于尺寸**可能是什么**，而这类盒在这种情况下只能是一种尺寸。
 
-When the incoming argument is not finite, then they should return the actual intrinsic dimensions based on the contents, as any other box would.
+当传入的参数不是有限值时，这类盒应像其他任何盒一样，根据内容返回实际的本征尺寸。
 
-See also:
+另请参阅：
 
-- [computeMaxIntrinsicWidth], which computes the smallest width beyond which increasing the width never decreases the preferred height.
+- [computeMaxIntrinsicWidth]，计算超过该宽度后再增加宽度也不会减小首选高度的最小宽度。
 
 ### debugAdoptSize
 
@@ -484,11 +489,11 @@ See also:
 Size debugAdoptSize(Size value)
 ```
 
-Claims ownership of the given [Size].
+声明对给定 [Size] 的所有权。
 
-In debug mode, the [RenderBox] class verifies that [Size] objects obtained from other [RenderBox] objects are only used according to the semantics of the [RenderBox] protocol, namely that a [Size] from a [RenderBox] can only be used by its parent, and then only if `parentUsesSize` was set.
+在调试模式下，[RenderBox] 类会验证从其他 [RenderBox] 对象获取的 [Size] 对象是否仅按照 [RenderBox] 协议的语义被使用，即某个 [RenderBox] 的 [Size] 只能由其父级使用，而且仅当已设置 `parentUsesSize` 时才能使用。
 
-Sometimes, a [Size] that can validly be used ends up no longer being valid over time. The common example is a [Size] taken from a child that is later removed from the parent. In such cases, this method can be called to first check whether the size can legitimately be used, and if so, to then create a new [Size] that can be used going forward, regardless of what happens to the original owner.
+有时，一个原本可以合法使用的 [Size] 会随着时间推移不再有效。常见的例子是从某个子级获取的 [Size]，而该子级之后被从父级中移除。在这种情况下，可以调用此方法，先检查该尺寸是否仍可合法使用，如果可以，则创建一个新的 [Size]，无论原所有者之后发生什么，都可以继续使用这个新的 [Size]。
 
 ### debugCannotComputeDryLayout
 
@@ -499,15 +504,15 @@ bool debugCannotComputeDryLayout({
 })
 ```
 
-Called from [computeDryLayout] or [computeDryBaseline] within an assert if the given [RenderBox] subclass does not support calculating a dry layout.
+当给定的 [RenderBox] 子类不支持计算 dry 布局时，从 [computeDryLayout] 或 [computeDryBaseline] 的断言内部调用。
 
-When asserts are enabled and [debugCheckingIntrinsics] is not true, this method will either throw the provided [FlutterError] or it will create and throw a [FlutterError] with the provided `reason`. Otherwise, it will return true.
+当断言已启用且 [debugCheckingIntrinsics] 不为 true 时，此方法要么抛出提供的 [FlutterError]，要么根据提供的 `reason` 创建并抛出一个 [FlutterError]。否则，它将返回 true。
 
-One of the arguments has to be provided.
+必须提供其中一个参数。
 
-See also:
+另请参阅：
 
-- [computeDryLayout], which lists some reasons why it may not be feasible to compute the dry layout.
+- [computeDryLayout]，其中列出了一些可能无法计算 dry 布局的原因。
 
 ### debugHandleEvent
 
@@ -515,9 +520,9 @@ See also:
 bool debugHandleEvent(PointerEvent event, HitTestEntry entry)
 ```
 
-Implements the [debugPaintPointersEnabled] debugging feature.
+实现 [debugPaintPointersEnabled] 调试功能。
 
-[RenderBox] subclasses that implement [handleEvent] should call [debugHandleEvent] from their [handleEvent] method, as follows:
+实现了 [handleEvent] 的 [RenderBox] 子类应在其 [handleEvent] 方法中调用 [debugHandleEvent]，如下所示：
 
 ```dart
 class RenderFoo extends RenderBox {
@@ -533,7 +538,7 @@ class RenderFoo extends RenderBox {
 }
 ```
 
-If you call this for a [PointerDownEvent], make sure you also call it for the corresponding [PointerUpEvent] or [PointerCancelEvent].
+如果对 [PointerDownEvent] 调用了此方法，请确保也对相应的 [PointerUpEvent] 或 [PointerCancelEvent] 调用了它。
 
 ### debugPaintBaselines
 
@@ -541,9 +546,9 @@ If you call this for a [PointerDownEvent], make sure you also call it for the co
 void debugPaintBaselines(PaintingContext context, Offset offset)
 ```
 
-In debug mode, paints a line for each baseline.
+在调试模式下，为每条基线绘制一条线。
 
-Called for every [RenderBox] when [debugPaintBaselinesEnabled] is true.
+当 [debugPaintBaselinesEnabled] 为 true 时，每个 [RenderBox] 都会调用此方法。
 
 ### debugPaintPointers
 
@@ -551,11 +556,11 @@ Called for every [RenderBox] when [debugPaintBaselinesEnabled] is true.
 void debugPaintPointers(PaintingContext context, Offset offset)
 ```
 
-In debug mode, paints a rectangle if this render box has counted more pointer downs than pointer up events.
+在调试模式下，如果此渲染盒记录的指针按下次数多于指针抬起事件的次数，则绘制一个矩形。
 
-Called for every [RenderBox] when [debugPaintPointersEnabled] is true.
+当 [debugPaintPointersEnabled] 为 true 时，每个 [RenderBox] 都会调用此方法。
 
-By default, events are not counted. For details on how to ensure that events are counted for your class, see [debugHandleEvent].
+默认情况下，事件不会被计数。有关如何为你的类确保事件被计数的详细信息，请参阅 [debugHandleEvent]。
 
 ### debugPaintSize
 
@@ -563,9 +568,9 @@ By default, events are not counted. For details on how to ensure that events are
 void debugPaintSize(PaintingContext context, Offset offset)
 ```
 
-In debug mode, paints a border around this render box.
+在调试模式下，围绕此渲染盒绘制一个边框。
 
-Called for every [RenderBox] when [debugPaintSizeEnabled] is true.
+当 [debugPaintSizeEnabled] 为 true 时，每个 [RenderBox] 都会调用此方法。
 
 ### getDistanceToActualBaseline
 
@@ -573,9 +578,9 @@ Called for every [RenderBox] when [debugPaintSizeEnabled] is true.
 double? getDistanceToActualBaseline(TextBaseline baseline)
 ```
 
-Calls [computeDistanceToActualBaseline] and caches the result.
+调用 [computeDistanceToActualBaseline] 并缓存结果。
 
-This function must only be called from [getDistanceToBaseline] and [computeDistanceToActualBaseline]. Do not call this function directly from outside those two methods.
+此函数只能从 [getDistanceToBaseline] 和 [computeDistanceToActualBaseline] 调用。不要在这两个方法之外直接调用此函数。
 
 ### getDistanceToBaseline
 
@@ -586,17 +591,17 @@ double? getDistanceToBaseline(
 })
 ```
 
-Returns the distance from the y-coordinate of the position of the box to the y-coordinate of the first given baseline in the box's contents.
+返回从盒位置的 y 坐标到盒内容中第一条给定基线的 y 坐标之间的距离。
 
-Used by certain layout models to align adjacent boxes on a common baseline, regardless of padding, font size differences, etc. If there is no baseline, this function returns the distance from the y-coordinate of the position of the box to the y-coordinate of the bottom of the box (i.e., the height of the box) unless the caller passes true for `onlyReal`, in which case the function returns null.
+某些布局模型用它来对齐相邻的盒，使其处于同一基线上，而不受内边距、字号差异等因素影响。如果没有基线，此函数会返回从盒位置的 y 坐标到盒底部（即盒的高度）y 坐标之间的距离，除非调用方为 `onlyReal` 传入了 true，此时函数会返回 null。
 
-Only call this function after calling [layout] on this box. You are only allowed to call this from the parent of this box during that parent's [performLayout] or [paint] functions.
+只能在对此盒调用了 [layout] 之后调用此函数。只允许在此盒的父级的 [performLayout] 或 [paint] 函数执行期间、由该父级调用此函数。
 
-When implementing a [RenderBox] subclass, to override the baseline computation, override [computeDistanceToActualBaseline].
+在实现 [RenderBox] 子类时，如果要重写基线计算，应重写 [computeDistanceToActualBaseline]。
 
-See also:
+另请参阅：
 
-- [getDryBaseline], which returns the baseline location of this [RenderBox] at a certain [BoxConstraints].
+- [getDryBaseline]，返回此 [RenderBox] 在某个 [BoxConstraints] 下的基线位置。
 
 ### getDryBaseline
 
@@ -607,15 +612,15 @@ double? getDryBaseline(
 )
 ```
 
-Returns the distance from the top of the box to the first baseline of the box's contents for the given `constraints`, or `null` if this [RenderBox] does not have any baselines.
+返回在给定 `constraints` 下，从盒顶部到盒内容第一条基线的距离；如果此 [RenderBox] 没有任何基线，则返回 `null`。
 
-This method calls [computeDryBaseline] under the hood and caches the result. [RenderBox] subclasses typically don't overridden [getDryBaseline]. Instead, consider overriding [computeDryBaseline] such that it returns a baseline location that is consistent with [getDistanceToActualBaseline]. See the documentation for the [computeDryBaseline] method for more details.
+此方法在底层调用 [computeDryBaseline] 并缓存结果。[RenderBox] 子类通常不重写 [getDryBaseline]。相反，应考虑重写 [computeDryBaseline]，使其返回的基线位置与 [getDistanceToActualBaseline] 保持一致。有关更多细节，请参阅 [computeDryBaseline] 方法的文档。
 
-This method is usually called by the [computeDryBaseline] or the [computeDryLayout] implementation of a parent [RenderBox] to get the baseline location of a [RenderBox] child. Unlike [getDistanceToBaseline], this method takes a [BoxConstraints] as an argument and computes the baseline location as if the [RenderBox] was laid out by the parent using that [BoxConstraints].
+此方法通常由父级 [RenderBox] 的 [computeDryBaseline] 或 [computeDryLayout] 实现调用，用于获取子级 [RenderBox] 的基线位置。与 [getDistanceToBaseline] 不同，此方法接受一个 [BoxConstraints] 作为参数，并计算该 [RenderBox] 若由父级使用该 [BoxConstraints] 进行布局时的基线位置。
 
-The "dry" in the method name means this method, like [getDryLayout], has no observable side effects when called, as opposed to "wet" layout methods such as [performLayout] (which changes this [RenderBox]'s [size], and the offsets of its children if any). Since this method does not depend on the current layout, unlike [getDistanceToBaseline], it's ok to call this method when this [RenderBox]'s layout is outdated.
+方法名中的 "dry" 与 [getDryLayout] 一样，意味着调用此方法时没有可观察的副作用，这与 [performLayout] 这类 "wet" 布局方法不同（后者会改变此 [RenderBox] 的 [size] 及其子级（若有）的绘制偏移量）。由于此方法不依赖于当前布局，因此与 [getDistanceToBaseline] 不同，即使此 [RenderBox] 的布局已过期，也可以调用此方法。
 
-Similar to the intrinsic width/height and [getDryLayout], calling this function in [performLayout] is expensive, as it can result in O(N^2) layout performance, where N is the number of render objects in the render subtree. Typically this method should be only called by the parent [RenderBox]'s [computeDryBaseline] or [computeDryLayout] implementation.
+与本征宽度/高度以及 [getDryLayout] 类似，在 [performLayout] 中调用此函数开销较大，可能导致 O(N^2) 的布局性能，其中 N 是渲染子树中渲染对象的数量。通常此方法应仅由父级 [RenderBox] 的 [computeDryBaseline] 或 [computeDryLayout] 实现调用。
 
 ### getDryLayout
 
@@ -623,17 +628,17 @@ Similar to the intrinsic width/height and [getDryLayout], calling this function 
 Size getDryLayout(covariant BoxConstraints constraints)
 ```
 
-Returns the [Size] that this [RenderBox] would like to be given the provided [BoxConstraints].
+返回此 [RenderBox] 在给定 [BoxConstraints] 下希望获得的 [Size]。
 
-The size returned by this method is guaranteed to be the same size that this [RenderBox] computes for itself during layout given the same constraints.
+此方法返回的尺寸保证与此 [RenderBox] 在相同约束下、在布局期间为自身计算出的尺寸相同。
 
-This function should only be called on one's children. Calling this function couples the child with the parent so that when the child's layout changes, the parent is notified (via [markNeedsLayout]).
+此函数只应对自己的子级调用。调用此函数会将子级与父级耦合起来，这样当子级的布局发生变化时，父级会收到通知（通过 [markNeedsLayout]）。
 
-This layout is called "dry" layout as opposed to the regular "wet" layout run performed by [performLayout] because it computes the desired size for the given constraints without changing any internal state.
+之所以称此布局为 "dry" 布局，是相对于由 [performLayout] 执行的常规 "wet" 布局而言的，因为它在给定约束下计算所需尺寸时不会改变任何内部状态。
 
-Calling this function is expensive as it can result in O(N^2) behavior.
+调用此函数开销较大，因为它可能导致 O(N^2) 的行为。
 
-Do not override this method. Instead, implement [computeDryLayout].
+不要重写此方法。而应实现 [computeDryLayout]。
 
 ### getMaxIntrinsicHeight
 
@@ -641,15 +646,15 @@ Do not override this method. Instead, implement [computeDryLayout].
 double getMaxIntrinsicHeight(double width)
 ```
 
-Returns the smallest height beyond which increasing the height never decreases the preferred width. The preferred width is the value that would be returned by [getMinIntrinsicWidth] for that height.
+返回超过该高度后再增加高度也不会减小首选宽度的最小高度。首选宽度是 [getMinIntrinsicWidth] 在该高度下会返回的值。
 
-The width argument may give a specific width to assume. The given width can be infinite, meaning that the intrinsic height in an unconstrained environment is being requested. The given width should never be negative or null.
+width 参数可用于假定一个特定的宽度。给定的宽度可以是无限的，表示请求的是在无约束环境下的本征高度。给定的宽度永远不应为负数或 null。
 
-This function should only be called on one's children. Calling this function couples the child with the parent so that when the child's layout changes, the parent is notified (via [markNeedsLayout]).
+此函数只应对自己的子级调用。调用此函数会将子级与父级耦合起来，这样当子级的布局发生变化时，父级会收到通知（通过 [markNeedsLayout]）。
 
-Calling this function is expensive as it can result in O(N^2) behavior.
+调用此函数开销较大，因为它可能导致 O(N^2) 的行为。
 
-Do not override this method. Instead, implement [computeMaxIntrinsicHeight].
+不要重写此方法。而应实现 [computeMaxIntrinsicHeight]。
 
 ### getMaxIntrinsicWidth
 
@@ -657,15 +662,15 @@ Do not override this method. Instead, implement [computeMaxIntrinsicHeight].
 double getMaxIntrinsicWidth(double height)
 ```
 
-Returns the smallest width beyond which increasing the width never decreases the preferred height. The preferred height is the value that would be returned by [getMinIntrinsicHeight] for that width.
+返回超过该宽度后再增加宽度也不会减小首选高度的最小宽度。首选高度是 [getMinIntrinsicHeight] 在该宽度下会返回的值。
 
-The height argument may give a specific height to assume. The given height can be infinite, meaning that the intrinsic width in an unconstrained environment is being requested. The given height should never be negative or null.
+height 参数可用于假定一个特定的高度。给定的高度可以是无限的，表示请求的是在无约束环境下的本征宽度。给定的高度永远不应为负数或 null。
 
-This function should only be called on one's children. Calling this function couples the child with the parent so that when the child's layout changes, the parent is notified (via [markNeedsLayout]).
+此函数只应对自己的子级调用。调用此函数会将子级与父级耦合起来，这样当子级的布局发生变化时，父级会收到通知（通过 [markNeedsLayout]）。
 
-Calling this function is expensive as it can result in O(N^2) behavior.
+调用此函数开销较大，因为它可能导致 O(N^2) 的行为。
 
-Do not override this method. Instead, implement [computeMaxIntrinsicWidth].
+不要重写此方法。而应实现 [computeMaxIntrinsicWidth]。
 
 ### getMinIntrinsicHeight
 
@@ -673,15 +678,15 @@ Do not override this method. Instead, implement [computeMaxIntrinsicWidth].
 double getMinIntrinsicHeight(double width)
 ```
 
-Returns the minimum height that this box could be without failing to correctly paint its contents within itself, without clipping.
+返回此盒在不裁剪的情况下、仍能正确绘制其内容所需的最小高度。
 
-The width argument may give a specific width to assume. The given width can be infinite, meaning that the intrinsic height in an unconstrained environment is being requested. The given width should never be negative or null.
+width 参数可用于假定一个特定的宽度。给定的宽度可以是无限的，表示请求的是在无约束环境下的本征高度。给定的宽度永远不应为负数或 null。
 
-This function should only be called on one's children. Calling this function couples the child with the parent so that when the child's layout changes, the parent is notified (via [markNeedsLayout]).
+此函数只应对自己的子级调用。调用此函数会将子级与父级耦合起来，这样当子级的布局发生变化时，父级会收到通知（通过 [markNeedsLayout]）。
 
-Calling this function is expensive as it can result in O(N^2) behavior.
+调用此函数开销较大，因为它可能导致 O(N^2) 的行为。
 
-Do not override this method. Instead, implement [computeMinIntrinsicHeight].
+不要重写此方法。而应实现 [computeMinIntrinsicHeight]。
 
 ### getMinIntrinsicWidth
 
@@ -689,15 +694,15 @@ Do not override this method. Instead, implement [computeMinIntrinsicHeight].
 double getMinIntrinsicWidth(double height)
 ```
 
-Returns the minimum width that this box could be without failing to correctly paint its contents within itself, without clipping.
+返回此盒在不裁剪的情况下、仍能正确绘制其内容所需的最小宽度。
 
-The height argument may give a specific height to assume. The given height can be infinite, meaning that the intrinsic width in an unconstrained environment is being requested. The given height should never be negative or null.
+height 参数可用于假定一个特定的高度。给定的高度可以是无限的，表示请求的是在无约束环境下的本征宽度。给定的高度永远不应为负数或 null。
 
-This function should only be called on one's children. Calling this function couples the child with the parent so that when the child's layout changes, the parent is notified (via [markNeedsLayout]).
+此函数只应对自己的子级调用。调用此函数会将子级与父级耦合起来，这样当子级的布局发生变化时，父级会收到通知（通过 [markNeedsLayout]）。
 
-Calling this function is expensive as it can result in O(N^2) behavior.
+调用此函数开销较大，因为它可能导致 O(N^2) 的行为。
 
-Do not override this method. Instead, implement [computeMinIntrinsicWidth].
+不要重写此方法。而应实现 [computeMinIntrinsicWidth]。
 
 ### globalToLocal
 
@@ -705,15 +710,15 @@ Do not override this method. Instead, implement [computeMinIntrinsicWidth].
 Offset globalToLocal(Offset point, {RenderObject? ancestor})
 ```
 
-Convert the given point from the global coordinate system in logical pixels to the local coordinate system for this box.
+将给定的点从以逻辑像素表示的全局坐标系转换到此盒的本地坐标系。
 
-This method will un-project the point from the screen onto the local render plane, which makes it different from [MatrixUtils.transformPoint]. That extra step matters when transforms include perspective: a single 2D screen point can correspond to many 3D points, and the framework needs the point that lies on this render box's local coordinate plane for hit testing and gestures.
+此方法会将点从屏幕反投影到本地渲染平面上，这使它有别于 [MatrixUtils.transformPoint]。当变换包含透视时，这一额外步骤就很重要：单个二维屏幕点可能对应多个三维点，框架需要的是位于此渲染盒本地坐标平面上的那个点，用于命中测试和手势处理。
 
-If the transform from global coordinates to local coordinates is degenerate, or if the local plane is parallel to the view direction, this function returns [Offset.zero]. A degenerate transform is one that collapses the coordinate space so it cannot be inverted, such as a zero scale.
+如果从全局坐标到本地坐标的变换是退化的，或者本地平面与视线方向平行，此函数返回 [Offset.zero]。退化变换是指会使坐标空间坍缩、从而无法求逆的变换，例如缩放为零。
 
-If `ancestor` is non-null, this function converts the given point from the coordinate system of `ancestor` (which must be an ancestor of this render object) instead of from the global coordinate system.
+如果 `ancestor` 非空，此函数会将给定的点从 `ancestor`（必须是此渲染对象的祖先）的坐标系转换，而不是从全局坐标系转换。
 
-This method is implemented in terms of [getTransformTo].
+此方法基于 [getTransformTo] 实现。
 
 ### handleEvent
 
@@ -722,11 +727,11 @@ void handleEvent(PointerEvent event, BoxHitTestEntry entry)
 ```
 
 override
-Override this method to handle pointer events that hit this render object.
+重写此方法以处理命中此渲染对象的指针事件。
 
-For [RenderBox] objects, the `entry` argument is a [BoxHitTestEntry]. From this object you can determine the [PointerDownEvent]'s position in local coordinates. (This is useful because [PointerEvent.position] is in global coordinates.)
+对于 [RenderBox] 对象，`entry` 参数是一个 [BoxHitTestEntry]。可以通过该对象确定 [PointerDownEvent] 在本地坐标系中的位置。（这很有用，因为 [PointerEvent.position] 使用的是全局坐标。）
 
-Implementations of this method should call [debugHandleEvent] as follows, so that they support [debugPaintPointersEnabled]:
+此方法的实现应按如下方式调用 [debugHandleEvent]，以便支持 [debugPaintPointersEnabled]：
 
 ```dart
 class RenderFoo extends RenderBox {
@@ -748,15 +753,15 @@ class RenderFoo extends RenderBox {
 bool hitTest(BoxHitTestResult result, {required Offset position})
 ```
 
-Determines the set of render objects located at the given position.
+确定位于给定位置的一组渲染对象。
 
-Returns true, and adds any render objects that contain the point to the given hit test result, if this render object or one of its descendants absorbs the hit (preventing objects below this one from being hit). Returns false if the hit can continue to other objects below this one.
+如果此渲染对象或其某个后代吸收了此次命中（从而阻止此对象下方的对象被命中），则返回 true，并将所有包含该点的渲染对象添加到给定的命中测试结果中。如果命中可以继续传递到该对象下方的其他对象，则返回 false。
 
-The caller is responsible for transforming [position] from global coordinates to its location relative to the origin of this [RenderBox]. This [RenderBox] is responsible for checking whether the given position is within its bounds.
+调用方负责将 [position] 从全局坐标转换为相对于此 [RenderBox] 原点的位置。此 [RenderBox] 负责检查给定的位置是否在其边界内。
 
-If transforming is necessary, [BoxHitTestResult.addWithPaintTransform], [BoxHitTestResult.addWithPaintOffset], or [BoxHitTestResult.addWithRawTransform] need to be invoked by the caller to record the required transform operations in the [HitTestResult]. These methods will also help with applying the transform to `position`.
+如果需要变换，调用方需要调用 [BoxHitTestResult.addWithPaintTransform]、[BoxHitTestResult.addWithPaintOffset] 或 [BoxHitTestResult.addWithRawTransform]，以在 [HitTestResult] 中记录所需的变换操作。这些方法也有助于将变换应用于 `position`。
 
-Hit testing requires layout to be up-to-date but does not require painting to be up-to-date. That means a render object can rely upon [performLayout] having been called in [hitTest] but cannot rely upon [paint] having been called. For example, a render object might be a child of a [RenderOpacity] object, which calls [hitTest] on its children when its opacity is zero even though it does not [paint] its children.
+命中测试要求布局是最新的，但不要求绘制是最新的。这意味着渲染对象在 [hitTest] 中可以依赖 [performLayout] 已被调用，但不能依赖 [paint] 已被调用。例如，某个渲染对象可能是 [RenderOpacity] 对象的子级，后者即使在其不透明度为零、且不会 [paint] 其子级的情况下，也会对其子级调用 [hitTest]。
 
 ### hitTestChildren
 
@@ -767,17 +772,17 @@ bool hitTestChildren(
 })
 ```
 
-Override this method to check whether any children are located at the given position.
+重写此方法以检查是否有子级位于给定位置。
 
-Subclasses should return true if at least one child reported a hit at the specified position.
+如果至少有一个子级报告在指定位置命中，子类应返回 true。
 
-Typically children should be hit-tested in reverse paint order so that hit tests at locations where children overlap hit the child that is visually "on top" (i.e., paints later).
+通常应按绘制顺序的逆序对子级进行命中测试，这样在子级重叠的位置进行命中测试时，命中的会是视觉上"位于最上层"（即最后绘制）的子级。
 
-The caller is responsible for transforming [position] from global coordinates to its location relative to the origin of this [RenderBox]. Likewise, this [RenderBox] is responsible for transforming the position that it passes to its children when it calls [hitTest] on each child.
+调用方负责将 [position] 从全局坐标转换为相对于此 [RenderBox] 原点的位置。同样，此 [RenderBox] 负责在对每个子级调用 [hitTest] 时转换传给该子级的位置。
 
-If transforming is necessary, [BoxHitTestResult.addWithPaintTransform], [BoxHitTestResult.addWithPaintOffset], or [BoxHitTestResult.addWithRawTransform] need to be invoked by subclasses to record the required transform operations in the [BoxHitTestResult]. These methods will also help with applying the transform to `position`.
+如果需要变换，子类需要调用 [BoxHitTestResult.addWithPaintTransform]、[BoxHitTestResult.addWithPaintOffset] 或 [BoxHitTestResult.addWithRawTransform]，以在 [BoxHitTestResult] 中记录所需的变换操作。这些方法也有助于将变换应用于 `position`。
 
-Used by [hitTest]. If you override [hitTest] and do not call this function, then you don't need to implement this function.
+由 [hitTest] 使用。如果重写了 [hitTest] 但不调用此函数，则不需要实现此函数。
 
 ### hitTestSelf
 
@@ -785,13 +790,13 @@ Used by [hitTest]. If you override [hitTest] and do not call this function, then
 bool hitTestSelf(Offset position)
 ```
 
-Override this method if this render object can be hit even if its children were not hit.
+如果此渲染对象即使在其子级未被命中的情况下也可能被命中，则重写此方法。
 
-Returns true if the specified `position` should be considered a hit on this render object.
+如果指定的 `position` 应被视为命中了此渲染对象，则返回 true。
 
-The caller is responsible for transforming [position] from global coordinates to its location relative to the origin of this [RenderBox]. This [RenderBox] is responsible for checking whether the given position is within its bounds.
+调用方负责将 [position] 从全局坐标转换为相对于此 [RenderBox] 原点的位置。此 [RenderBox] 负责检查给定的位置是否在其边界内。
 
-Used by [hitTest]. If you override [hitTest] and do not call this function, then you don't need to implement this function.
+由 [hitTest] 使用。如果重写了 [hitTest] 但不调用此函数，则不需要实现此函数。
 
 ### localToGlobal
 
@@ -799,11 +804,11 @@ Used by [hitTest]. If you override [hitTest] and do not call this function, then
 Offset localToGlobal(Offset point, {RenderObject? ancestor})
 ```
 
-Convert the given point from the local coordinate system for this box to the global coordinate system in logical pixels.
+将给定的点从此盒的本地坐标系转换到以逻辑像素表示的全局坐标系。
 
-If `ancestor` is non-null, this function converts the given point to the coordinate system of `ancestor` (which must be an ancestor of this render object) instead of to the global coordinate system.
+如果 `ancestor` 非空，此函数会将给定的点转换到 `ancestor`（必须是此渲染对象的祖先）的坐标系，而不是转换到全局坐标系。
 
-This method is implemented in terms of [getTransformTo]. If the transform matrix puts the given `point` on the line at infinity (for instance, when the transform matrix is the zero matrix), this method returns (NaN, NaN).
+此方法基于 [getTransformTo] 实现。如果变换矩阵将给定的 `point` 置于无穷远处的直线上（例如，当变换矩阵为零矩阵时），此方法返回 (NaN, NaN)。
 
 ### performResize
 
@@ -814,5 +819,5 @@ void performResize()
 override
 {@macro flutter.rendering.RenderObject.performResize}
 
-By default this method sets [size] to the result of [computeDryLayout] called with the current [constraints]. Instead of overriding this method, consider overriding [computeDryLayout].
-
+默认情况下，此方法会将 [size] 设为使用当前 [constraints] 调用 [computeDryLayout] 得到的结果。请考虑重写 [computeDryLayout]，而不是重写此方法。
+</content>

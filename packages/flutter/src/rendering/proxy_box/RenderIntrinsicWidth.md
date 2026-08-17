@@ -3,20 +3,20 @@ title: RenderIntrinsicWidth
 slug: RenderIntrinsicWidth-class
 ---
 
-Sizes its child to the child's maximum intrinsic width.
+将子组件的尺寸调整为其最大固有宽度。
 
-This class is useful, for example, when unlimited width is available and you would like a child that would otherwise attempt to expand infinitely to instead size itself to a more reasonable width.
+例如，当可用宽度不受限制、而你希望一个原本会试图无限扩展的子组件改为调整成更合理的宽度时，此类就很有用。
 
-The constraints that this object passes to its child will adhere to the parent's constraints, so if the constraints are not large enough to satisfy the child's maximum intrinsic width, then the child will get less width than it otherwise would. Likewise, if the minimum width constraint is larger than the child's maximum intrinsic width, the child will be given more width than it otherwise would.
+此对象传递给其子组件的约束会遵循父组件的约束，因此如果约束不足以满足子组件的最大固有宽度，子组件获得的宽度就会比原本应有的更小。同样，如果最小宽度约束大于子组件的最大固有宽度，子组件获得的宽度就会比原本应有的更大。
 
-If [stepWidth] is non-null, the child's width will be snapped to a multiple of the [stepWidth]. Similarly, if [stepHeight] is non-null, the child's height will be snapped to a multiple of the [stepHeight].
+如果 [stepWidth] 不为 null，子组件的宽度会被吸附为 [stepWidth] 的整数倍。类似地，如果 [stepHeight] 不为 null，子组件的高度会被吸附为 [stepHeight] 的整数倍。
 
-This class is relatively expensive, because it adds a speculative layout pass before the final layout phase. Avoid using it where possible. In the worst case, this render object can result in a layout that is O(N²) in the depth of the tree.
+此类的开销相对较大，因为它会在最终布局阶段之前额外添加一次试探性的布局过程。应尽量避免使用它。在最坏情况下，此渲染对象可能导致布局复杂度相对于树的深度达到 O(N²)。
 
-See also:
+另请参阅：
 
-- [Align], a widget that aligns its child within itself. This can be used to loosen the constraints passed to the [RenderIntrinsicWidth], allowing the [RenderIntrinsicWidth]'s child to be smaller than that of its parent.
-- [Row], which when used with [CrossAxisAlignment.stretch] can be used to loosen just the width constraints that are passed to the [RenderIntrinsicWidth], allowing the [RenderIntrinsicWidth]'s child's width to be smaller than that of its parent.
+- [Align]，一个在自身范围内对齐子组件的组件。可用它放宽传递给 [RenderIntrinsicWidth] 的约束，使 [RenderIntrinsicWidth] 的子组件可以小于其父组件。
+- [Row]，与 [CrossAxisAlignment.stretch] 搭配使用时，可以只放宽传递给 [RenderIntrinsicWidth] 的宽度约束，使 [RenderIntrinsicWidth] 的子组件宽度可以小于其父组件。
 
 ## 构造函数
 
@@ -30,21 +30,22 @@ RenderIntrinsicWidth({
 })
 ```
 
-Creates a render object that sizes itself to its child's intrinsic width.
+创建一个将自身尺寸调整为子组件固有宽度的渲染对象。
 
-If [stepWidth] is non-null it must be > 0.0. Similarly If [stepHeight] is non-null it must be > 0.0.
+如果 [stepWidth] 不为 null，则必须 > 0.0。类似地，如果 [stepHeight] 不为 null，则必须 > 0.0。
 
 ## 实例属性
 
 ### stepHeight
-no setter
-If non-null, force the child's height to be a multiple of this value.
 
-This value must be null or > 0.0.
+无设置器
+如果不为 null，则强制子组件的高度为此值的整数倍。
+
+此值必须为 null 或 > 0.0。
 
 ### stepWidth
-no setter
-If non-null, force the child's width to be a multiple of this value.
 
-This value must be null or > 0.0.
+无设置器
+如果不为 null，则强制子组件的宽度为此值的整数倍。
 
+此值必须为 null 或 > 0.0。

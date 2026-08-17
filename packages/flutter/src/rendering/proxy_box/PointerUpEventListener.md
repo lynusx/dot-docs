@@ -7,7 +7,6 @@ slug: PointerUpEventListener-typedef
 typedef PointerUpEventListener = void Function(PointerUpEvent event)
 ```
 
-Signature for listening to [PointerUpEvent] events.
+用于监听 [PointerUpEvent] 事件的函数签名。
 
-Used by [Listener] and [RenderPointerListener].
-
+由 [Listener] 和 [RenderPointerListener] 使用。

@@ -7,7 +7,6 @@ slug: RenderObjectVisitor-typedef
 typedef RenderObjectVisitor = void Function(RenderObject child)
 ```
 
-Signature for a function that is called for each [RenderObject].
+对每个 [RenderObject] 调用的函数签名。
 
-Used by [RenderObject.visitChildren] and [RenderObject.visitChildrenForSemantics].
-
+由 [RenderObject.visitChildren] 和 [RenderObject.visitChildrenForSemantics] 使用。

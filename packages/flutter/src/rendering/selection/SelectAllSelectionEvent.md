@@ -3,9 +3,9 @@ title: SelectAllSelectionEvent
 slug: SelectAllSelectionEvent-class
 ---
 
-Selects all selectable contents.
+选中所有可选内容。
 
-This event can be sent as the result of keyboard select-all, i.e. ctrl + A, or cmd + A in macOS.
+此事件可作为键盘全选操作的结果发送，即 Ctrl + A，或在 macOS 上的 Cmd + A。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ This event can be sent as the result of keyboard select-all, i.e. ctrl + A, or c
 const SelectAllSelectionEvent()
 ```
 
-Creates a select all selection event.
-
+创建一个全选事件。

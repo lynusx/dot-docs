@@ -7,7 +7,6 @@ slug: ShaderCallback-typedef
 typedef ShaderCallback = Shader Function(Rect bounds)
 ```
 
-Signature for a function that creates a [Shader] for a given [Rect].
+用于为给定的 [Rect] 创建 [Shader] 的函数签名。
 
-Used by [RenderShaderMask] and the [ShaderMask] widget.
-
+由 [RenderShaderMask] 和 [ShaderMask] 组件使用。

@@ -3,9 +3,9 @@ title: SliverLayoutDimensions
 slug: SliverLayoutDimensions-class
 ---
 
-Relates the dimensions of the [RenderSliver] during layout.
+关联 [RenderSliver] 在布局期间的各项维度。
 
-Used by [ListView.itemExtentBuilder] and [SliverVariedExtentList.itemExtentBuilder].
+由 [ListView.itemExtentBuilder] 和 [SliverVariedExtentList.itemExtentBuilder] 使用。
 
 ## 构造函数
 
@@ -20,23 +20,26 @@ const SliverLayoutDimensions({
 })
 ```
 
-Constructs a [SliverLayoutDimensions] with the specified parameters.
+用指定的参数构造一个 [SliverLayoutDimensions]。
 
 ## 实例属性
 
 ### crossAxisExtent
-The number of pixels in the cross-axis.
 
-For a vertical list, this is the width of the sliver.
+交叉轴方向上的像素数。
+
+对于垂直列表，这就是该 sliver 的宽度。
 
 ### precedingScrollExtent
+
 {@macro flutter.rendering.SliverConstraints.precedingScrollExtent}
 
 ### scrollOffset
+
 {@macro flutter.rendering.SliverConstraints.scrollOffset}
 
 ### viewportMainAxisExtent
-The number of pixels the viewport can display in the main axis.
 
-For a vertical list, this is the height of the viewport.
+视口在主轴方向上能够显示的像素数。
 
+对于垂直列表，这就是该视口的高度。

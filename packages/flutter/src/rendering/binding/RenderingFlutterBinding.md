@@ -3,22 +3,22 @@ title: RenderingFlutterBinding
 slug: RenderingFlutterBinding-class
 ---
 
-A concrete binding for applications that use the Rendering framework directly. This is the glue that binds the framework to the Flutter engine.
+供直接使用渲染框架的应用使用的一个具体绑定。它是将框架与 Flutter 引擎绑定在一起的桥梁。
 
-When using the rendering framework directly, this binding, or one that implements the same interfaces, must be used. The following mixins are used to implement this binding:
+直接使用渲染框架时，必须使用此绑定，或使用实现相同接口的其他绑定。以下 mixin 用于实现此绑定：
 
-- [GestureBinding], which implements the basics of hit testing.
-- [SchedulerBinding], which introduces the concepts of frames.
-- [ServicesBinding], which provides access to the plugin subsystem.
-- [SemanticsBinding], which supports accessibility.
-- [PaintingBinding], which enables decoding images.
-- [RendererBinding], which handles the render tree.
+- [GestureBinding]，实现命中测试的基本功能。
+- [SchedulerBinding]，引入帧的概念。
+- [ServicesBinding]，提供对插件子系统的访问。
+- [SemanticsBinding]，支持无障碍功能。
+- [PaintingBinding]，支持图片解码。
+- [RendererBinding]，处理渲染树。
 
-You would only use this binding if you are writing to the rendering layer directly. If you are writing to a higher-level library, such as the Flutter Widgets library, then you would use that layer's binding (see [WidgetsFlutterBinding]).
+只有在直接编写渲染层代码时，才需要使用此绑定。如果编写的是更高层库（例如 Flutter Widgets 库）的代码，则应使用该层对应的绑定（参见 [WidgetsFlutterBinding]）。
 
-The [RenderingFlutterBinding] can manage multiple render trees. Each render tree is rooted in a [RenderView] that must be added to the binding via [addRenderView] to be consider during frame production, hit testing, etc. Furthermore, the render tree must be managed by a [PipelineOwner] that is part of the pipeline owner tree rooted at [rootPipelineOwner].
+[RenderingFlutterBinding] 可以管理多个渲染树。每个渲染树都以一个 [RenderView] 为根，该 [RenderView] 必须通过 [addRenderView] 添加到此绑定中，才会在帧生成、命中测试等过程中被纳入考虑。此外，该渲染树还必须由一个 [PipelineOwner] 管理，该 [PipelineOwner] 是以 [rootPipelineOwner] 为根的管线所有者树的一部分。
 
-Adding [PipelineOwner]s and [RenderView]s to this binding in the way described above is left as a responsibility for a higher level abstraction. The binding does not own any [RenderView]s directly.
+按上述方式将 [PipelineOwner] 和 [RenderView] 添加到此绑定中，是更高层抽象的职责。此绑定本身并不直接拥有任何 [RenderView]。
 
 ## 静态方法
 
@@ -28,7 +28,6 @@ Adding [PipelineOwner]s and [RenderView]s to this binding in the way described a
 RendererBinding ensureInitialized()
 ```
 
-Returns an instance of the binding that implements [RendererBinding]. If no binding has yet been initialized, the [RenderingFlutterBinding] class is used to create and initialize one.
+返回一个实现了 [RendererBinding] 的绑定实例。如果尚未初始化任何绑定，则使用 [RenderingFlutterBinding] 类来创建并初始化一个。
 
-You need to call this method before using the rendering framework if you are using it directly. If you are using the widgets framework, see [WidgetsFlutterBinding.ensureInitialized].
-
+如果直接使用渲染框架，需要在使用之前调用此方法。如果使用的是 widgets 框架，请参见 [WidgetsFlutterBinding.ensureInitialized]。

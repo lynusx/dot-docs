@@ -3,20 +3,20 @@ title: SliverGridRegularTileLayout
 slug: SliverGridRegularTileLayout-class
 ---
 
-A [SliverGridLayout] that uses equally sized and spaced tiles.
+使用等尺寸、等间距瓦片的 [SliverGridLayout]。
 
-Rather that providing a grid with a [SliverGridLayout] directly, you instead provide the grid a [SliverGridDelegate], which can compute a [SliverGridLayout] given the current [SliverConstraints].
+网格不会被直接提供一个 [SliverGridLayout]，而是被提供一个 [SliverGridDelegate]，该委托可以根据当前的 [SliverConstraints] 计算出 [SliverGridLayout]。
 
-This layout is used by [SliverGridDelegateWithFixedCrossAxisCount] and [SliverGridDelegateWithMaxCrossAxisExtent].
+此布局被 [SliverGridDelegateWithFixedCrossAxisCount] 和 [SliverGridDelegateWithMaxCrossAxisExtent] 使用。
 
-See also:
+另请参阅：
 
-- [SliverGridDelegateWithFixedCrossAxisCount], which uses this layout.
-- [SliverGridDelegateWithMaxCrossAxisExtent], which uses this layout.
-- [SliverGridLayout], which represents an arbitrary tile layout.
-- [SliverGridGeometry], which represents the size and position of a single tile in a grid.
-- [SliverGridDelegate.getLayout], which returns this object to describe the delegate's layout.
-- [RenderSliverGrid], which uses this class during its [RenderSliverGrid.performLayout] method.
+- [SliverGridDelegateWithFixedCrossAxisCount]，使用此布局。
+- [SliverGridDelegateWithMaxCrossAxisExtent]，使用此布局。
+- [SliverGridLayout]，表示任意瓦片布局。
+- [SliverGridGeometry]，表示网格中单个瓦片的尺寸和位置。
+- [SliverGridDelegate.getLayout]，返回此对象以描述该委托的布局。
+- [RenderSliverGrid]，在其 [RenderSliverGrid.performLayout] 方法中使用此类。
 
 ## 构造函数
 
@@ -33,31 +33,36 @@ const SliverGridRegularTileLayout({
 })
 ```
 
-Creates a layout that uses equally sized and spaced tiles.
+创建一个使用等尺寸、等间距瓦片的布局。
 
-All of the arguments must not be negative. The `crossAxisCount` argument must be greater than zero.
+所有参数都不能为负数。`crossAxisCount` 参数必须大于零。
 
 ## 实例属性
 
 ### childCrossAxisExtent
-The number of pixels from the leading edge of one tile to the trailing edge of the same tile in the cross axis.
+
+在交叉轴方向上，从一个瓦片的前导边缘到同一瓦片尾随边缘之间的像素数。
 
 ### childMainAxisExtent
-The number of pixels from the leading edge of one tile to the trailing edge of the same tile in the main axis.
+
+在主轴方向上，从一个瓦片的前导边缘到同一瓦片尾随边缘之间的像素数。
 
 ### crossAxisCount
-The number of children in the cross axis.
+
+交叉轴方向上的子级数量。
 
 ### crossAxisStride
-The number of pixels from the leading edge of one tile to the leading edge of the next tile in the cross axis.
+
+在交叉轴方向上，从一个瓦片的前导边缘到下一个瓦片前导边缘之间的像素数。
 
 ### mainAxisStride
-The number of pixels from the leading edge of one tile to the leading edge of the next tile in the main axis.
+
+在主轴方向上，从一个瓦片的前导边缘到下一个瓦片前导边缘之间的像素数。
 
 ### reverseCrossAxis
-Whether the children should be placed in the opposite order of increasing coordinates in the cross axis.
 
-For example, if the cross axis is horizontal, the children are placed from left to right when [reverseCrossAxis] is false and from right to left when [reverseCrossAxis] is true.
+子级是否应按交叉轴坐标递增的相反顺序放置。
 
-Typically set to the return value of [axisDirectionIsReversed] applied to the [SliverConstraints.crossAxisDirection].
+例如，如果交叉轴是水平方向，当 [reverseCrossAxis] 为 false 时，子级从左到右放置；为 true 时，子级从右到左放置。
 
+通常设为将 [axisDirectionIsReversed] 应用于 [SliverConstraints.crossAxisDirection] 后的返回值。

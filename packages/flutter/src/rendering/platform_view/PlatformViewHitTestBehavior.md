@@ -3,16 +3,18 @@ title: PlatformViewHitTestBehavior
 slug: PlatformViewHitTestBehavior-enum
 ---
 
-How an embedded platform view behave during hit tests.
+嵌入的平台视图在命中测试（hit test）期间的行为方式。
 
 ## 枚举值
 
 ### opaque
-Opaque targets can be hit by hit tests, causing them to both receive events within their bounds and prevent targets visually behind them from also receiving events.
+
+不透明目标可以被命中测试命中，这使它们既能在自身边界内接收事件，又能阻止视觉上位于其后方的目标接收事件。
 
 ### translucent
-Translucent targets both receive events within their bounds and permit targets visually behind them to also receive events.
+
+半透明目标既能在自身边界内接收事件，也允许视觉上位于其后方的目标接收事件。
 
 ### transparent
-Transparent targets don't receive events within their bounds and permit targets visually behind them to receive events.
 
+透明目标不会在自身边界内接收事件，并允许视觉上位于其后方的目标接收事件。

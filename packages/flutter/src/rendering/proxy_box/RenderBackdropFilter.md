@@ -3,9 +3,9 @@ title: RenderBackdropFilter
 slug: RenderBackdropFilter-class
 ---
 
-Applies a filter to the existing painted content and then paints [child].
+对现有已绘制内容应用一个滤镜，然后绘制 [child]。
 
-This effect is relatively expensive, especially if the filter is non-local, such as a blur.
+这个效果开销相对较大，尤其是当滤镜是非局部性的（例如模糊）时。
 
 ## 构造函数
 
@@ -22,49 +22,53 @@ RenderBackdropFilter({
 })
 ```
 
-Creates a backdrop filter.
+创建一个背景滤镜。
 
-Exactly one of [filter] or [filterConfig] must be provided. Providing both or neither will result in an assertion error.
+必须提供 [filter] 或 [filterConfig] 二者之一，且仅能提供其中一个。两者都提供或都不提供都会导致断言错误。
 
-The [blendMode] argument defaults to [BlendMode.srcOver].
+[blendMode] 参数默认为 [BlendMode.srcOver]。
 
 ## 实例属性
 
 ### backdropKey
-no setter
-The backdrop key that identifies the [BackdropGroup] this filter will read from.
 
-The default value for the backdrop key is `null`.
+no setter
+标识此滤镜将从中读取内容的 [BackdropGroup] 的背景键。
+
+背景键的默认值为 `null`。
 
 ### blendMode
+
 no setter
-The blend mode to use to apply the filtered background content onto the background surface.
+将经过滤镜处理的背景内容应用到背景表面时使用的混合模式。
 
 {@macro flutter.widgets.BackdropFilter.blendMode}
 
 ### enabled
+
 no setter
-Whether or not the backdrop filter operation will be applied to the child.
+是否会对子级应用背景滤镜操作。
 
 ### filter
+
 no setter
-The image filter to apply to the existing painted content.
+应用于现有已绘制内容的图像滤镜。
 
-For example, consider using [ui.ImageFilter.blur] to create a backdrop blur effect.
+例如，可以考虑使用 [ui.ImageFilter.blur] 创建背景模糊效果。
 
-The [filter] property is equivalent to [filterConfig] (with the help of the [ImageFilterConfig.new] constructor), except for features only supported by [ImageFilterConfig] (such as the `bounds` parameter in [ImageFilterConfig.blur]).
+[filter] 属性（借助 [ImageFilterConfig.new] 构造函数）与 [filterConfig] 等价，区别仅在于仅 [ImageFilterConfig] 支持的功能（例如 [ImageFilterConfig.blur] 中的 `bounds` 参数）。
 
-Assigning a filter via this setter will overwrite any existing [filterConfig].
+通过此设置器赋值滤镜会覆盖任何已有的 [filterConfig]。
 
-This getter should only be called when the filter is assigned via the [filter] setter, otherwise it will throw an assertion error.
+只有当滤镜是通过 [filter] 设置器赋值时，才应调用此获取器，否则会抛出断言错误。
 
 ### filterConfig
+
 no setter
-The configuration for the image filter to apply to the existing painted content.
+应用于现有已绘制内容的图像滤镜配置。
 
-For example, consider using [ImageFilterConfig.blur] to create a backdrop blur effect.
+例如，可以考虑使用 [ImageFilterConfig.blur] 创建背景模糊效果。
 
-The [filterConfig] property is equivalent to [filter] (with the help of the [ImageFilterConfig.new] constructor), except for features only supported by [ImageFilterConfig] (such as the `bounds` parameter in [ImageFilterConfig.blur]).
+[filterConfig] 属性（借助 [ImageFilterConfig.new] 构造函数）与 [filter] 等价，区别仅在于仅 [ImageFilterConfig] 支持的功能（例如 [ImageFilterConfig.blur] 中的 `bounds` 参数）。
 
-Assigning a new [filterConfig] will overwrite any existing filter assigned via the [filter] setter.
-
+赋值一个新的 [filterConfig] 会覆盖任何通过 [filter] 设置器赋值的现有滤镜。

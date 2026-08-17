@@ -7,7 +7,6 @@ slug: PointerSignalEventListener-typedef
 typedef PointerSignalEventListener = void Function(PointerSignalEvent event)
 ```
 
-Signature for listening to [PointerSignalEvent] events.
+用于监听 [PointerSignalEvent] 事件的函数签名。
 
-Used by [Listener] and [RenderPointerListener].
-
+由 [Listener] 和 [RenderPointerListener] 使用。

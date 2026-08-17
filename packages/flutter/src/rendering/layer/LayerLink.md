@@ -3,24 +3,25 @@ title: LayerLink
 slug: LayerLink-class
 ---
 
-An object that a [LeaderLayer] can register with.
+一个可供 [LeaderLayer] 注册的对象。
 
-An instance of this class should be provided as the [LeaderLayer.link] and the [FollowerLayer.link] properties to cause the [FollowerLayer] to follow the [LeaderLayer].
+应该将此类的一个实例同时作为 [LeaderLayer.link] 和 [FollowerLayer.link] 属性提供，从而使 [FollowerLayer] 跟随该 [LeaderLayer]。
 
-See also:
+另请参阅：
 
-- [CompositedTransformTarget], the widget that creates a [LeaderLayer].
-- [CompositedTransformFollower], the widget that creates a [FollowerLayer].
-- [RenderLeaderLayer] and [RenderFollowerLayer], the corresponding render objects.
+- [CompositedTransformTarget]，创建 [LeaderLayer] 的组件。
+- [CompositedTransformFollower]，创建 [FollowerLayer] 的组件。
+- [RenderLeaderLayer] 和 [RenderFollowerLayer]，对应的渲染对象。
 
 ## 实例属性
 
 ### leader
+
 no setter
-The [LeaderLayer] connected to this link.
+连接到此链接的 [LeaderLayer]。
 
 ### leaderSize
-The total size of the content of the connected [LeaderLayer].
 
-Generally this should be set by the [RenderObject] that paints on the registered [LeaderLayer] (for instance a [RenderLeaderLayer] that shares this link with its followers). This size may be outdated before and during layout.
+所连接的 [LeaderLayer] 内容的总大小。
 
+通常应由绘制在被注册的 [LeaderLayer] 上的 [RenderObject]（例如与其跟随者共享此链接的 [RenderLeaderLayer]）来设置此值。在布局之前及布局过程中，此大小可能已经过时。

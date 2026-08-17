@@ -3,16 +3,16 @@ title: ViewportOffset
 slug: ViewportOffset-class
 ---
 
-Which part of the content inside the viewport should be visible.
+视口内应显示内容的哪一部分。
 
-The [pixels] value determines the scroll offset that the viewport uses to select which part of its content to display. As the user scrolls the viewport, this value changes, which changes the content that is displayed.
+[pixels] 值决定了视口用于选择要显示哪部分内容的滚动偏移量。当用户滚动视口时，此值会发生变化，从而改变所显示的内容。
 
-This object is a [Listenable] that notifies its listeners when [pixels] changes.
+此对象是一个 [Listenable]，当 [pixels] 变化时会通知其监听器。
 
-See also:
+另请参阅：
 
-- [ScrollPosition], which is a commonly used concrete subclass.
-- [RenderViewportBase], which is a render object that uses viewport offsets.
+- [ScrollPosition]，一个常用的具体子类。
+- [RenderViewportBase]，一个使用视口偏移量的渲染对象。
 
 ## 构造函数
 
@@ -22,9 +22,9 @@ See also:
 ViewportOffset()
 ```
 
-Default constructor.
+默认构造函数。
 
-Allows subclasses to construct this object directly.
+允许子类直接构造此对象。
 
 ### fixed
 
@@ -32,9 +32,9 @@ Allows subclasses to construct this object directly.
 ViewportOffset.fixed(double value)
 ```
 
-Creates a viewport offset with the given [pixels] value.
+使用给定的 [pixels] 值创建一个视口偏移量。
 
-The [pixels] value does not change unless the viewport issues a correction.
+除非视口发出修正，否则 [pixels] 值不会改变。
 
 ### zero
 
@@ -42,37 +42,41 @@ The [pixels] value does not change unless the viewport issues a correction.
 ViewportOffset.zero()
 ```
 
-Creates a viewport offset with a [pixels] value of 0.0.
+创建一个 [pixels] 值为 0.0 的视口偏移量。
 
-The [pixels] value does not change unless the viewport issues a correction.
+除非视口发出修正，否则 [pixels] 值不会改变。
 
 ## 实例属性
 
 ### allowImplicitScrolling
-no setter
-Whether a viewport is allowed to change [pixels] implicitly to respond to a call to [RenderObject.showOnScreen].
 
-[RenderObject.showOnScreen] is, for example, used to bring a text field fully on screen after it has received focus. This property controls whether the viewport associated with this offset is allowed to change the offset's [pixels] value to fulfill such a request.
+无设置器
+是否允许视口隐式地改变 [pixels]，以响应对 [RenderObject.showOnScreen] 的调用。
+
+举例来说，[RenderObject.showOnScreen] 用于在文本框获得焦点后将其完全带入屏幕内。此属性控制与此偏移量关联的视口是否允许改变该偏移量的 [pixels] 值来满足这类请求。
 
 ### hasPixels
-no setter
-Whether the [pixels] property is available.
+
+无设置器
+[pixels] 属性是否可用。
 
 ### pixels
-no setter
-The number of pixels to offset the children in the opposite of the axis direction.
 
-For example, if the axis direction is down, then the pixel value represents the number of logical pixels to move the children _up_ the screen. Similarly, if the axis direction is left, then the pixels value represents the number of logical pixels to move the children to _right_.
+无设置器
+沿轴方向相反方向偏移子组件的像素数。
 
-This object notifies its listeners when this value changes (except when the value changes due to [correctBy]).
+举例来说，如果轴方向为向下，则该像素值表示将子组件向屏幕*上方*移动的逻辑像素数。类似地，如果轴方向为向左，则该像素值表示将子组件向*右*移动的逻辑像素数。
+
+当此值变化时（因 [correctBy] 而变化的情况除外），此对象会通知其监听器。
 
 ### userScrollDirection
-no setter
-The direction in which the user is trying to change [pixels], relative to the viewport's [RenderViewportBase.axisDirection].
 
-If the _user_ is not scrolling, this will return [ScrollDirection.idle] even if there is (for example) a [ScrollActivity] currently animating the position.
+无设置器
+用户正试图改变 [pixels] 的方向，相对于视口的 [RenderViewportBase.axisDirection] 而言。
 
-This is exposed in [SliverConstraints.userScrollDirection], which is used by some slivers to determine how to react to a change in scroll offset. For example, [RenderSliverFloatingPersistentHeader] will only expand a floating app bar when the [userScrollDirection] is in the positive scroll offset direction.
+如果*用户*没有在滚动，即使（例如）当前有 [ScrollActivity] 正在为位置设置动画，此属性也会返回 [ScrollDirection.idle]。
+
+此属性通过 [SliverConstraints.userScrollDirection] 暴露出来，供某些 Sliver 用于确定应如何响应滚动偏移的变化。举例来说，[RenderSliverFloatingPersistentHeader] 只有当 [userScrollDirection] 处于滚动偏移的正方向时，才会展开浮动应用栏。
 
 {@macro flutter.rendering.ScrollDirection.sample}
 
@@ -88,11 +92,11 @@ Future<void> animateTo(
 })
 ```
 
-Animates [pixels] from its current value to the given value.
+将 [pixels] 从当前值以动画形式变化到给定值。
 
-The returned [Future] will complete when the animation ends, whether it completed successfully or whether it was interrupted prematurely.
+返回的 [Future] 会在动画结束时完成，无论动画是成功完成还是被提前中断。
 
-The duration must not be zero. To jump to a particular value without an animation, use [jumpTo].
+`duration` 不能为零。要在不使用动画的情况下直接跳转到某个值，请使用 [jumpTo]。
 
 ### applyContentDimensions
 
@@ -103,15 +107,15 @@ bool applyContentDimensions(
 )
 ```
 
-Called when the viewport's content extents are established.
+在视口内容范围确定时调用。
 
-The arguments are the minimum and maximum scroll extents respectively. The minimum will be equal to or less than the maximum. In the case of slivers, the minimum will be equal to or less than zero, the maximum will be equal to or greater than zero.
+参数分别是最小和最大滚动范围。最小值应小于或等于最大值。对于 Sliver 而言，最小值应小于或等于零，最大值应大于或等于零。
 
-The maximum scroll extent has the viewport dimension subtracted from it. For instance, if there is 100.0 pixels of scrollable content, and the viewport is 80.0 pixels high, then the minimum scroll extent will typically be 0.0 and the maximum scroll extent will typically be 20.0, because there's only 20.0 pixels of actual scroll slack.
+最大滚动范围是从中减去了视口尺寸的值。举例来说，如果有 100.0 像素的可滚动内容，而视口高 80.0 像素，那么最小滚动范围通常为 0.0，最大滚动范围通常为 20.0，因为实际的滚动余量只有 20.0 像素。
 
-If applying the content dimensions changes the scroll offset, return false. Otherwise, return true. If you return false, the [RenderViewport] will be laid out again with the new scroll offset. This is expensive. (The return value is answering the question "did you accept these content dimensions unconditionally?"; if the new dimensions change the [ViewportOffset]'s actual [pixels] value, then the viewport will need to be laid out again.)
+如果应用内容范围改变了滚动偏移量，则返回 false。否则返回 true。如果返回 false，[RenderViewport] 将使用新的滚动偏移量重新进行布局，这一操作开销较大。（返回值回答的问题是"是否无条件接受了这些内容范围？"；如果新的范围改变了 [ViewportOffset] 实际的 [pixels] 值，那么视口就需要重新布局。）
 
-This is called at least once each time the [RenderViewport] is laid out, even if the values have not changed. It may be called many times if the scroll offset is corrected (if this returns false). This is always called after [applyViewportDimension], if that method is called.
+每次 [RenderViewport] 进行布局时，此方法至少会被调用一次，即使各值均未改变。如果滚动偏移量被修正（即此方法返回 false），此方法可能会被多次调用。如果调用了 [applyViewportDimension]，此方法总是在其之后被调用。
 
 ### applyViewportDimension
 
@@ -119,15 +123,15 @@ This is called at least once each time the [RenderViewport] is laid out, even if
 bool applyViewportDimension(double viewportDimension)
 ```
 
-Called when the viewport's extents are established.
+在视口范围确定时调用。
 
-The argument is the dimension of the [RenderViewport] in the main axis (e.g. the height, for a vertical viewport).
+参数是 [RenderViewport] 在主轴方向上的尺寸（例如，对垂直视口而言是高度）。
 
-This may be called redundantly, with the same value, each frame. This is called during layout for the [RenderViewport]. If the viewport is configured to shrink-wrap its contents, it may be called several times, since the layout is repeated each time the scroll offset is corrected.
+每一帧此方法都可能以相同的值被冗余调用。此方法在 [RenderViewport] 布局期间被调用。如果视口被配置为收缩包裹其内容，由于每次修正滚动偏移量时都会重复布局，此方法可能会被调用多次。
 
-If this is called, it is called before [applyContentDimensions]. If this is called, [applyContentDimensions] will be called soon afterwards in the same layout phase. If the viewport is not configured to shrink-wrap its contents, then this will only be called when the viewport recomputes its size (i.e. when its parent lays out), and not during normal scrolling.
+如果调用了此方法，它会在 [applyContentDimensions] 之前被调用；如果调用了此方法，[applyContentDimensions] 会在同一布局阶段中很快随后被调用。如果视口未被配置为收缩包裹其内容，则此方法只会在视口重新计算其尺寸时（即其父组件进行布局时）被调用，而不会在正常滚动期间被调用。
 
-If applying the viewport dimensions changes the scroll offset, return false. Otherwise, return true. If you return false, the [RenderViewport] will be laid out again with the new scroll offset. This is expensive. (The return value is answering the question "did you accept these viewport dimensions unconditionally?"; if the new dimensions change the [ViewportOffset]'s actual [pixels] value, then the viewport will need to be laid out again.)
+如果应用视口尺寸改变了滚动偏移量，则返回 false。否则返回 true。如果返回 false，[RenderViewport] 将使用新的滚动偏移量重新进行布局，这一操作开销较大。（返回值回答的问题是"是否无条件接受了这些视口尺寸？"；如果新的尺寸改变了 [ViewportOffset] 实际的 [pixels] 值，那么视口就需要重新布局。）
 
 ### correctBy
 
@@ -135,13 +139,13 @@ If applying the viewport dimensions changes the scroll offset, return false. Oth
 void correctBy(double correction)
 ```
 
-Apply a layout-time correction to the scroll offset.
+对滚动偏移量应用一次布局期修正。
 
-This method should change the [pixels] value by `correction`, but without calling [notifyListeners]. It is called during layout by the [RenderViewport], before [applyContentDimensions]. After this method is called, the layout will be recomputed and that may result in this method being called again, though this should be very rare.
+此方法应将 [pixels] 值改变 `correction`，但不应调用 [notifyListeners]。此方法在布局期间由 [RenderViewport] 调用，且在 [applyContentDimensions] 之前调用。此方法调用后，布局将被重新计算，这可能导致此方法被再次调用，不过这种情况应该非常少见。
 
-See also:
+另请参阅：
 
-- [jumpTo], for also changing the scroll position when not in layout. [jumpTo] applies the change immediately and notifies its listeners.
+- [jumpTo]，用于在非布局期间改变滚动位置。[jumpTo] 会立即应用变化并通知其监听器。
 
 ### debugFillDescription
 
@@ -149,11 +153,11 @@ See also:
 void debugFillDescription(List<String> description)
 ```
 
-Add additional information to the given description for use by [toString].
+为供 [toString] 使用的给定描述添加额外信息。
 
-This method makes it easier for subclasses to coordinate to provide a high-quality [toString] implementation. The [toString] implementation on the [State] base class calls [debugFillDescription] to collect useful information from subclasses to incorporate into its return value.
+此方法使子类更容易协同提供高质量的 [toString] 实现。[State] 基类上的 [toString] 实现会调用 [debugFillDescription]，从子类收集有用信息并纳入其返回值。
 
-Implementations of this method should start with a call to the inherited method, as in `super.debugFillDescription(description)`.
+此方法的实现应以调用继承的方法开始，即 `super.debugFillDescription(description)`。
 
 ### jumpTo
 
@@ -161,11 +165,11 @@ Implementations of this method should start with a call to the inherited method,
 void jumpTo(double pixels)
 ```
 
-Jumps [pixels] from its current value to the given value, without animation, and without checking if the new value is in range.
+将 [pixels] 从当前值直接跳转到给定值，不使用动画，也不检查新值是否在有效范围内。
 
-See also:
+另请参阅：
 
-- [correctBy], for changing the current offset in the middle of layout and that defers the notification of its listeners until after layout.
+- [correctBy]，用于在布局过程中改变当前偏移量，并将监听器通知延迟到布局结束之后。
 
 ### moveTo
 
@@ -178,7 +182,6 @@ Future<void> moveTo(
 })
 ```
 
-Calls [jumpTo] if duration is null or [Duration.zero], otherwise [animateTo] is called.
+如果 `duration` 为 null 或 [Duration.zero]，则调用 [jumpTo]；否则调用 [animateTo]。
 
-If [animateTo] is called then [curve] defaults to [Curves.ease]. The [clamp] parameter is ignored by this stub implementation but subclasses like [ScrollPosition] handle it by adjusting [to] to prevent over or underscroll.
-
+如果调用了 [animateTo]，则 `curve` 默认为 [Curves.ease]。此存根实现会忽略 `clamp` 参数，但像 [ScrollPosition] 这样的子类会通过调整 `to` 来处理它，以防止过度滚动或滚动不足。

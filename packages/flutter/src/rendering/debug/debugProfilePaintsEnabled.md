@@ -3,19 +3,18 @@ title: debugProfilePaintsEnabled
 slug: debugProfilePaintsEnabled-variable
 ---
 
-Adds [Timeline] events for every [RenderObject] painted.
+为每个被绘制的 [RenderObject] 添加 [Timeline] 事件。
 
-The timing information this flag exposes is not representative of actual paints, because the overhead of adding timeline events is significant relative to the time each object takes to paint. However, it can expose unexpected painting in the timeline.
+此标志所暴露的时间信息并不能代表实际的绘制情况，因为添加时间线事件本身的开销相对于每个对象的绘制耗时而言是相当可观的。不过，它可以在时间线中揭示出意料之外的绘制行为。
 
-In debug builds, additional information is included in the trace (such as the properties of render objects being painted). Collecting this data is expensive and further makes these traces non-representative of actual performance. This data is omitted in profile builds.
+在调试构建（debug build）中，追踪信息里会包含额外的信息（例如正在被绘制的渲染对象的属性）。收集这些数据的开销较大，还会进一步使这些追踪结果无法代表实际性能。在性能分析构建（profile build）中会省略这些数据。
 
-For more information about performance debugging in Flutter, see <https://docs.flutter.dev/perf/ui-performance>.
+关于 Flutter 性能调试的更多信息，请参阅 <https://docs.flutter.dev/perf/ui-performance>。
 
-See also:
+另请参阅：
 
-- [debugProfileBuildsEnabled], which does something similar for widgets being rebuilt, and [debugPrintRebuildDirtyWidgets], its console equivalent.
-- [debugProfileLayoutsEnabled], which does something similar for layout, and [debugPrintLayouts], its console equivalent.
-- The discussion at [RendererBinding.drawFrame].
-- [RepaintBoundary], which can be used to contain repaints when unchanged areas are being excessively repainted.
-- [debugEnhancePaintTimelineArguments], which enhances the trace with debugging information related to [RenderObject] paints.
-
+- [debugProfileBuildsEnabled]，为正在重建的组件执行类似操作，其控制台版本为 [debugPrintRebuildDirtyWidgets]。
+- [debugProfileLayoutsEnabled]，为布局执行类似操作，其控制台版本为 [debugPrintLayouts]。
+- [RendererBinding.drawFrame] 处的相关讨论。
+- [RepaintBoundary]，可用于在未变化区域被过度重绘时约束重绘范围。
+- [debugEnhancePaintTimelineArguments]，用与 [RenderObject] 绘制相关的调试信息增强追踪结果。

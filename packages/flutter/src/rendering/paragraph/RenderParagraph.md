@@ -3,7 +3,7 @@ title: RenderParagraph
 slug: RenderParagraph-class
 ---
 
-A render object that displays a paragraph of text.
+显示一段文本的渲染对象。
 
 ## 构造函数
 
@@ -35,132 +35,155 @@ RenderParagraph(
 })
 ```
 
-Creates a paragraph render object.
+创建一个段落渲染对象。
 
-The [maxLines] property may be null (and indeed defaults to null), but if it is not null, it must be greater than zero.
+[maxLines] 属性可以为 null（实际上也默认为 null），但如果它不为 null，则必须大于零。
 
 ## 实例属性
 
 ### debugHasOverflowShader
-no setter
-Whether this paragraph currently has a [dart:ui.Shader] for its overflow effect.
 
-Used to test this object. Not for use in production.
+no setter
+此段落当前是否为其溢出效果使用了 [dart:ui.Shader]。
+
+用于测试此对象，不应在生产环境中使用。
 
 ### devicePixelRatio
-no setter
-The number of device pixels for each logical pixel.
 
-This is used by some renderers (like WebParagraph on the web) to regenerate the text bitmap when the scale changes.
+no setter
+每个逻辑像素对应的设备像素数。
+
+部分渲染器（例如 Web 上的 WebParagraph）会用它在缩放比例变化时重新生成文本位图。
 
 ### didExceedMaxLines
+
 no setter
-Whether the text was truncated or ellipsized as laid out.
+布局后文本是否被截断或省略。
 
-This returns the [TextPainter.didExceedMaxLines] of the underlying [TextPainter].
+此值返回底层 [TextPainter] 的 [TextPainter.didExceedMaxLines]。
 
-Valid only after [layout].
+只有在 [layout] 之后才有效。
 
 ### locale
-no setter
-Used by this paragraph's internal [TextPainter] to select a locale-specific font.
 
-In some cases, the same Unicode character may be rendered differently depending on the locale. For example, the '骨' character is rendered differently in the Chinese and Japanese locales. In these cases, the [locale] may be used to select a locale-specific font.
+no setter
+供此段落内部的 [TextPainter] 用来选择特定于区域设置的字体。
+
+在某些情况下，同一个 Unicode 字符在不同区域设置下的渲染效果可能不同。例如，"骨"字在中文和日文区域设置下的渲染方式就不同。在这类情况下，可以用 [locale] 来选择特定于区域设置的字体。
 
 ### locale
-The value may be null.
+
+该值可以为 null。
 
 ### maxLines
+
 no setter
-An optional maximum number of lines for the text to span, wrapping if necessary. If the text exceeds the given number of lines, it will be truncated according to [overflow] and [softWrap].
+文本可跨越的最大行数（可选），超出部分会在必要时换行。如果文本超出给定的行数，会根据 [overflow] 和 [softWrap] 进行截断。
 
 ### maxLines
-The value may be null. If it is not null, then it must be greater than zero.
+
+该值可以为 null。如果不为 null，则必须大于零。
 
 ### overflow
+
 no setter
-How visual overflow should be handled.
+应如何处理视觉溢出。
 
 ### preferredLineHeight
-no setter
-An estimate of the height of a line in the text. See [TextPainter.preferredLineHeight].
 
-This does not require the layout to be updated.
+no setter
+文本中一行高度的估计值。参见 [TextPainter.preferredLineHeight]。
+
+此值不要求布局是最新的。
 
 ### registrar
+
 no setter
-The [SelectionRegistrar] this paragraph will be, or is, registered to.
+此段落将要注册或已经注册到的 [SelectionRegistrar]。
 
 ### selectionColor
-no setter
-The color to use when painting the selection.
 
-Ignored if the text is not selectable (e.g. if [registrar] is null).
+no setter
+绘制选区时使用的颜色。
+
+如果文本不可选（例如 [registrar] 为 null），此值会被忽略。
 
 ### selections
-no setter
-The ongoing selections in this paragraph.
 
-The selection does not include selections in [PlaceholderSpan] if there are any.
+no setter
+此段落中正在进行的选区。
+
+如果存在 [PlaceholderSpan] 中的选区，该选区不包含在内。
 
 ### softWrap
+
 no setter
-Whether the text should break at soft line breaks.
+文本是否应在软换行处断行。
 
-If false, the glyphs in the text will be positioned as if there was unlimited horizontal space.
+如果为 false，文本中的字形会被定位得如同拥有无限的水平空间。
 
-If [softWrap] is false, [overflow] and [textAlign] may have unexpected effects.
+如果 [softWrap] 为 false，[overflow] 和 [textAlign] 可能会产生意料之外的效果。
 
 ### strutStyle
+
 no setter
 {@macro flutter.painting.textPainter.strutStyle}
 
 ### strutStyle
-The value may be null.
+
+该值可以为 null。
 
 ### text
+
 no setter
-The text to display.
+要显示的文本。
 
 ### textAlign
+
 no setter
-How the text should be aligned horizontally.
+文本应如何水平对齐。
 
 ### textDirection
+
 no setter
-The directionality of the text.
+文本的方向性。
 
-This decides how the [TextAlign.start], [TextAlign.end], and [TextAlign.justify] values of [textAlign] are interpreted.
+这决定了 [textAlign] 中 [TextAlign.start]、[TextAlign.end] 和 [TextAlign.justify] 取值的解释方式。
 
-This is also used to disambiguate how to render bidirectional text. For example, if the [text] is an English phrase followed by a Hebrew phrase, in a [TextDirection.ltr] context the English phrase will be on the left and the Hebrew phrase to its right, while in a [TextDirection.rtl] context, the English phrase will be on the right and the Hebrew phrase on its left.
+此值还用于消除双向文本渲染方式的歧义。例如，如果 [text] 是一段英文短语后跟一段希伯来文短语，在 [TextDirection.ltr] 语境下英文短语会在左侧、希伯来文短语在其右侧；而在 [TextDirection.rtl] 语境下，英文短语会在右侧、希伯来文短语在其左侧。
 
 ### textHeightBehavior
+
 no setter
 {@macro dart.ui.textHeightBehavior}
 
 ### textScaleFactor
+
 no setter
-Deprecated. Will be removed in a future version of Flutter. Use [textScaler] instead.
+已弃用。将在 Flutter 未来版本中移除。请改用 [textScaler]。
 
-The number of font pixels for each logical pixel.
+每个逻辑像素对应的字体像素数。
 
-For example, if the text scale factor is 1.5, text will be 50% larger than the specified font size.
+例如，如果文本缩放系数为 1.5，文本会比指定字号大 50%。
 
 ### textScaler
+
 no setter
 {@macro flutter.painting.textPainter.textScaler}
 
 ### textSize
+
 no setter
-Returns the size of the text as laid out.
+返回布局后文本的尺寸。
 
-This can differ from [size] if the text overflowed or if the [constraints] provided by the parent [RenderObject] forced the layout to be bigger than necessary for the given [text].
+如果文本发生溢出，或父级 [RenderObject] 提供的 [constraints] 强制布局尺寸超出给定 [text] 所需的尺寸，此值可能与 [size] 不同。
 
-This returns the [TextPainter.size] of the underlying [TextPainter].
+此值返回底层 [TextPainter] 的 [TextPainter.size]。
 
-Valid only after [layout].
+只有在 [layout] 之后才有效。
 
 ### textWidthBasis
+
 no setter
 {@macro flutter.painting.textPainter.textWidthBasis}
 
@@ -176,17 +199,17 @@ List<ui.TextBox> getBoxesForSelection(
 })
 ```
 
-Returns a list of rects that bound the given selection.
+返回一组包围给定选区的矩形。
 
-The [boxHeightStyle] and [boxWidthStyle] arguments may be used to select the shape of the [TextBox]es. These properties default to [ui.BoxHeightStyle.tight] and [ui.BoxWidthStyle.tight] respectively.
+[boxHeightStyle] 和 [boxWidthStyle] 参数可用于选择 [TextBox] 的形状。这两个属性分别默认为 [ui.BoxHeightStyle.tight] 和 [ui.BoxWidthStyle.tight]。
 
-A given selection might have more than one rect if the [RenderParagraph] contains multiple [InlineSpan]s or bidirectional text, because logically contiguous text might not be visually contiguous.
+如果 [RenderParagraph] 包含多个 [InlineSpan] 或双向文本，给定的选区可能对应多个矩形，因为逻辑上连续的文本在视觉上未必连续。
 
-Valid only after [layout].
+只有在 [layout] 之后才有效。
 
-See also:
+另请参阅：
 
-- [TextPainter.getBoxesForSelection], the method in TextPainter to get the equivalent boxes.
+- [TextPainter.getBoxesForSelection]，TextPainter 中获取等效矩形的方法。
 
 ### getFullHeightForCaret
 
@@ -196,7 +219,7 @@ double getFullHeightForCaret(TextPosition position)
 
 {@macro flutter.painting.textPainter.getFullHeightForCaret}
 
-Valid only after [layout].
+只有在 [layout] 之后才有效。
 
 ### getOffsetForCaret
 
@@ -204,9 +227,9 @@ Valid only after [layout].
 Offset getOffsetForCaret(TextPosition position, Rect caretPrototype)
 ```
 
-Returns the offset at which to paint the caret.
+返回绘制光标所使用的偏移量。
 
-Valid only after [layout].
+只有在 [layout] 之后才有效。
 
 ### getPositionForOffset
 
@@ -214,9 +237,9 @@ Valid only after [layout].
 TextPosition getPositionForOffset(Offset offset)
 ```
 
-Returns the position within the text for the given pixel offset.
+返回给定像素偏移量在文本中对应的位置。
 
-Valid only after [layout].
+只有在 [layout] 之后才有效。
 
 ### getWordBoundary
 
@@ -224,11 +247,11 @@ Valid only after [layout].
 TextRange getWordBoundary(TextPosition position)
 ```
 
-Returns the text range of the word at the given offset. Characters not part of a word, such as spaces, symbols, and punctuation, have word breaks on both sides. In such cases, this method will return a text range that contains the given text position.
+返回给定偏移量处单词的文本范围。不属于单词一部分的字符，例如空格、符号和标点，其两侧都存在单词边界。在这种情况下，此方法会返回一个包含给定文本位置的文本范围。
 
-Word boundaries are defined more precisely in Unicode Standard Annex #29 <http://www.unicode.org/reports/tr29/#Word_Boundaries>.
+单词边界的更精确定义参见 Unicode 标准附件 #29 <http://www.unicode.org/reports/tr29/#Word_Boundaries>。
 
-Valid only after [layout].
+只有在 [layout] 之后才有效。
 
 ### selectableBelongsToParagraph
 
@@ -236,7 +259,6 @@ Valid only after [layout].
 bool selectableBelongsToParagraph(Selectable selectable)
 ```
 
-Determines whether the given [Selectable] was created by this [RenderParagraph].
+判断给定的 [Selectable] 是否由此 [RenderParagraph] 创建。
 
-The [RenderParagraph] splits its text into multiple [Selectable]s, delimited by [PlaceholderSpan]s or [WidgetSpan]s.
-
+[RenderParagraph] 会将其文本拆分为多个由 [PlaceholderSpan] 或 [WidgetSpan] 分隔的 [Selectable]。

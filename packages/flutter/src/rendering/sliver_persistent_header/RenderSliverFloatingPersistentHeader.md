@@ -3,11 +3,11 @@ title: RenderSliverFloatingPersistentHeader
 slug: RenderSliverFloatingPersistentHeader-class
 ---
 
-A sliver with a [RenderBox] child which shrinks and scrolls like a [RenderSliverScrollingPersistentHeader], but immediately comes back when the user scrolls in the reverse direction.
+拥有一个 [RenderBox] 子组件的 sliver，其收缩和滚动方式与 [RenderSliverScrollingPersistentHeader] 相同，但当用户反向滚动时会立即恢复显示。
 
-See also:
+另请参阅：
 
-- [RenderSliverFloatingPinnedPersistentHeader], which is similar but sticks to the start of the viewport rather than scrolling off.
+- [RenderSliverFloatingPinnedPersistentHeader]，与此类似，但它会固定在视口起始位置而不是滚出视口。
 
 ## 构造函数
 
@@ -24,28 +24,31 @@ RenderSliverFloatingPersistentHeader({
 })
 ```
 
-Creates a sliver that shrinks when it hits the start of the viewport, then scrolls off, and comes back immediately when the user reverses the scroll direction.
+创建一个 sliver，当它到达视口起始位置时收缩，随后滚出视口，并在用户反向滚动时立即恢复显示。
 
 ## 实例属性
 
 ### showOnScreenConfiguration
+
 {@macro flutter.rendering.PersistentHeaderShowOnScreenConfiguration}
 
-If set to null, the persistent header will delegate the `showOnScreen` call to it's parent [RenderObject].
+如果设置为 null，持久页眉会将 `showOnScreen` 调用委托给其父 [RenderObject]。
 
 ### snapConfiguration
-Defines the parameters used to snap (animate) the floating header in and out of view.
 
-If [snapConfiguration] is null then the floating header does not snap.
+定义用于将浮动页眉吸附（以动画方式）进入或离开视图的参数。
 
-See also:
+如果 [snapConfiguration] 为 null，则浮动页眉不会吸附。
 
-- [RenderSliverFloatingPersistentHeader.maybeStartSnapAnimation] and [RenderSliverFloatingPersistentHeader.maybeStopSnapAnimation], which start or stop the floating header's animation.
-- [SliverAppBar], which creates a header that can be pinned, floating, and snapped into view via the corresponding parameters.
+另请参阅：
+
+- [RenderSliverFloatingPersistentHeader.maybeStartSnapAnimation] 和 [RenderSliverFloatingPersistentHeader.maybeStopSnapAnimation]，用于开始或停止浮动页眉的动画。
+- [SliverAppBar]，用于创建可通过相应参数实现固定、浮动及吸附进入视图的页眉。
 
 ### vsync
-no setter
-A [TickerProvider] to use when animating the scroll position.
+
+无 setter
+在为滚动位置添加动画时使用的 [TickerProvider]。
 
 ## 实例方法
 
@@ -55,7 +58,7 @@ A [TickerProvider] to use when animating the scroll position.
 void maybeStartSnapAnimation(ScrollDirection direction)
 ```
 
-If the header isn't already fully exposed, then scroll it into view.
+如果页眉尚未完全显示，则将其滚动进入视图。
 
 ### maybeStopSnapAnimation
 
@@ -63,7 +66,7 @@ If the header isn't already fully exposed, then scroll it into view.
 void maybeStopSnapAnimation(ScrollDirection direction)
 ```
 
-If a header snap animation or a [showOnScreen] expand animation is underway then stop it.
+如果页眉吸附动画或 [showOnScreen] 展开动画正在进行，则停止该动画。
 
 ### updateGeometry
 
@@ -71,9 +74,9 @@ If a header snap animation or a [showOnScreen] expand animation is underway then
 double updateGeometry()
 ```
 
-Updates [geometry], and returns the new value for [childMainAxisPosition].
+更新 [geometry]，并返回 [childMainAxisPosition] 的新值。
 
-This is used by [performLayout].
+此方法由 [performLayout] 使用。
 
 ### updateScrollStartDirection
 
@@ -81,5 +84,4 @@ This is used by [performLayout].
 void updateScrollStartDirection(ScrollDirection direction)
 ```
 
-Update the last known ScrollDirection when scrolling began.
-
+在滚动开始时更新最近一次已知的 ScrollDirection。

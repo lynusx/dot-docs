@@ -3,9 +3,9 @@ title: SelectParagraphSelectionEvent
 slug: SelectParagraphSelectionEvent-class
 ---
 
-Selects the entire paragraph at the location.
+选中该位置所在的整个段落。
 
-This event can be sent as the result of a triple click to select.
+此事件可作为三击选择操作的结果发送。
 
 ## 构造函数
 
@@ -18,13 +18,14 @@ const SelectParagraphSelectionEvent({
 })
 ```
 
-Creates a select paragraph event at the [globalPosition].
+在 [globalPosition] 处创建一个选择段落事件。
 
 ## 实例属性
 
 ### absorb
-Whether the selectable receiving the event should be absorbed into an encompassing paragraph.
+
+接收此事件的 selectable 是否应被并入外层段落。
 
 ### globalPosition
-The position in global coordinates to select paragraph at.
 
+选择段落所在位置的全局坐标。

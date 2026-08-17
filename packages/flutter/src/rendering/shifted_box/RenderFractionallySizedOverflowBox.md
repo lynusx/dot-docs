@@ -3,11 +3,11 @@ title: RenderFractionallySizedOverflowBox
 slug: RenderFractionallySizedOverflowBox-class
 ---
 
-Sizes its child to a fraction of the total available space.
+将其子组件的尺寸调整为可用总空间的一部分。
 
-For both its width and height, this render object imposes a tight constraint on its child that is a multiple (typically less than 1.0) of the maximum constraint it received from its parent on that axis. If the factor for a given axis is null, then the constraints from the parent are just passed through instead.
+对于宽度和高度这两个维度，此渲染对象都会对其子组件施加一个紧约束（tight constraint），该约束是它从父级在对应轴上获得的最大约束的一个倍数（通常小于 1.0）。如果给定轴的因子为 null，则改为直接传递来自父级的约束。
 
-It then tries to size itself to the size of its child. Where this is not possible (e.g. if the constraints from the parent are themselves tight), the child is aligned according to [alignment].
+然后，它会尝试将自身尺寸调整为其子组件的尺寸。在无法这样做时（例如，如果来自父级的约束本身就是紧约束），子组件会根据 [alignment] 进行对齐。
 
 ## 构造函数
 
@@ -23,23 +23,24 @@ RenderFractionallySizedOverflowBox({
 })
 ```
 
-Creates a render box that sizes its child to a fraction of the total available space.
+创建一个将其子组件的尺寸调整为可用总空间一部分的渲染盒（render box）。
 
-If non-null, the [widthFactor] and [heightFactor] arguments must be non-negative.
+如果非 null，[widthFactor] 和 [heightFactor] 参数必须为非负数。
 
-The [textDirection] must be non-null if the [alignment] is direction-sensitive.
+如果 [alignment] 与方向相关，则 [textDirection] 不能为 null。
 
 ## 实例属性
 
 ### heightFactor
-no setter
-If non-null, the factor of the incoming height to use.
 
-If non-null, the child is given a tight height constraint that is the max incoming width constraint multiplied by this factor. If null, the child is given the incoming width constraints.
+无设置器（setter）
+如果非 null，表示要使用的传入高度的因子。
+
+如果非 null，会给子组件一个紧高度约束，该约束等于传入的最大宽度约束乘以此因子。如果为 null，则给子组件传入的宽度约束。
 
 ### widthFactor
-no setter
-If non-null, the factor of the incoming width to use.
 
-If non-null, the child is given a tight width constraint that is the max incoming width constraint multiplied by this factor. If null, the child is given the incoming width constraints.
+无设置器（setter）
+如果非 null，表示要使用的传入宽度的因子。
 
+如果非 null，会给子组件一个紧宽度约束，该约束等于传入的最大宽度约束乘以此因子。如果为 null，则给子组件传入的宽度约束。

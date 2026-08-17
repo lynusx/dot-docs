@@ -3,24 +3,25 @@ title: FlexFit
 slug: FlexFit-enum
 ---
 
-How the child is inscribed into the available space.
+子组件如何嵌入可用空间中。
 
-See also:
+另请参阅：
 
-- [RenderFlex], the flex render object.
-- [Column], [Row], and [Flex], the flex widgets.
-- [Expanded], the widget equivalent of [tight].
-- [Flexible], the widget equivalent of [loose].
+- [RenderFlex]，弹性渲染对象。
+- [Column]、[Row] 和 [Flex]，弹性组件。
+- [Expanded]，与 [tight] 等效的组件。
+- [Flexible]，与 [loose] 等效的组件。
 
 ## 枚举值
 
 ### tight
-The child is forced to fill the available space.
 
-The [Expanded] widget assigns this kind of [FlexFit] to its child.
+子组件被强制填满可用空间。
+
+[Expanded] 组件会为其子组件指定这种 [FlexFit]。
 
 ### loose
-The child can be at most as large as the available space (but is allowed to be smaller).
 
-The [Flexible] widget assigns this kind of [FlexFit] to its child.
+子组件最大可以达到可用空间的大小（但也可以更小）。
 
+[Flexible] 组件会为其子组件指定这种 [FlexFit]。

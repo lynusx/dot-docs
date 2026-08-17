@@ -3,35 +3,40 @@ title: WrapAlignment
 slug: WrapAlignment-enum
 ---
 
-How [Wrap] should align objects.
+[Wrap] 应如何对齐对象。
 
-Used both to align children within a run in the main axis as well as to align the runs themselves in the cross axis.
+既用于在主轴方向上对齐一行内的子级，也用于在交叉轴方向上对齐各行本身。
 
 ## 枚举值
 
 ### start
-Place the objects as close to the start of the axis as possible.
 
-If this value is used in a horizontal direction, a [TextDirection] must be available to determine if the start is the left or the right.
+将对象尽可能靠近轴的起始端放置。
 
-If this value is used in a vertical direction, a [VerticalDirection] must be available to determine if the start is the top or the bottom.
+如果此值用于水平方向，则必须提供 [TextDirection] 以确定起始端是左边还是右边。
+
+如果此值用于垂直方向，则必须提供 [VerticalDirection] 以确定起始端是顶部还是底部。
 
 ### end
-Place the objects as close to the end of the axis as possible.
 
-If this value is used in a horizontal direction, a [TextDirection] must be available to determine if the end is the left or the right.
+将对象尽可能靠近轴的末端放置。
 
-If this value is used in a vertical direction, a [VerticalDirection] must be available to determine if the end is the top or the bottom.
+如果此值用于水平方向，则必须提供 [TextDirection] 以确定末端是左边还是右边。
+
+如果此值用于垂直方向，则必须提供 [VerticalDirection] 以确定末端是顶部还是底部。
 
 ### center
-Place the objects as close to the middle of the axis as possible.
+
+将对象尽可能靠近轴的中间放置。
 
 ### spaceBetween
-Place the free space evenly between the objects.
+
+将空余空间平均分布在各对象之间。
 
 ### spaceAround
-Place the free space evenly between the objects as well as half of that space before and after the first and last objects.
+
+将空余空间平均分布在各对象之间，并在第一个和最后一个对象前后各分配一半的这种空间。
 
 ### spaceEvenly
-Place the free space evenly between the objects as well as before and after the first and last objects.
 
+将空余空间平均分布在各对象之间，以及第一个和最后一个对象的前后。

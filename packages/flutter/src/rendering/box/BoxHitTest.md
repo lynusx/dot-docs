@@ -7,11 +7,11 @@ slug: BoxHitTest-typedef
 typedef BoxHitTest = bool Function(BoxHitTestResult result, Offset position)
 ```
 
-Method signature for hit testing a [RenderBox].
+对 [RenderBox] 进行命中测试的方法签名。
 
-Used by [BoxHitTestResult.addWithPaintTransform] to hit test children of a [RenderBox].
+由 [BoxHitTestResult.addWithPaintTransform] 用于对 [RenderBox] 的子级进行命中测试。
 
-See also:
+另请参阅：
 
-- [RenderBox.hitTest], which documents more details around hit testing [RenderBox]es.
-
+- [RenderBox.hitTest]，其中记录了有关 [RenderBox] 命中测试的更多细节。
+</content>

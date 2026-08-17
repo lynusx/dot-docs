@@ -3,19 +3,19 @@ title: RenderSliverFillRemainingWithScrollable
 slug: RenderSliverFillRemainingWithScrollable-class
 ---
 
-A sliver that contains a single box child that contains a scrollable and fills the viewport.
+一个 sliver，包含单个 box 子级，该子级内部含有一个可滚动内容，并填满视口。
 
-[RenderSliverFillRemainingWithScrollable] sizes its child to fill the viewport in the cross axis and to fill the remaining space in the viewport in the main axis.
+[RenderSliverFillRemainingWithScrollable] 让其子级在交叉轴方向上填满视口，在主轴方向上填满视口中的剩余空间。
 
-Typically this will be the last sliver in a viewport, since (by definition) there is never any room for anything beyond this sliver.
+通常这会是视口中的最后一个 sliver，因为（顾名思义）在此 sliver 之后永远不会有多余的空间。
 
-See also:
+另请参阅：
 
-- [NestedScrollView], which uses this sliver for the inner scrollable.
-- [RenderSliverFillRemaining], which lays out its non-scrollable child slightly different than this widget.
-- [RenderSliverFillRemainingAndOverscroll], which incorporates the overscroll into the remaining space to fill.
-- [RenderSliverFillViewport], which sizes its children based on the size of the viewport, regardless of what else is in the scroll view.
-- [RenderSliverList], which shows a list of variable-sized children in a viewport.
+- [NestedScrollView]，将此 sliver 用于其内层可滚动内容。
+- [RenderSliverFillRemaining]，其不可滚动子级的布局方式与此组件略有不同。
+- [RenderSliverFillRemainingAndOverscroll]，将过度滚动区域也纳入待填充的剩余空间。
+- [RenderSliverFillViewport]，根据视口自身的大小来确定其子级的尺寸，而不管滚动视图中还有什么其他内容。
+- [RenderSliverList]，在视口中显示一个由可变大小子级组成的列表。
 
 ## 构造函数
 
@@ -25,5 +25,4 @@ See also:
 RenderSliverFillRemainingWithScrollable({RenderBox? child})
 ```
 
-Creates a [RenderSliver] that wraps a scrollable [RenderBox] which is sized to fit the remaining space in the viewport.
-
+创建一个包裹可滚动 [RenderBox] 的 [RenderSliver]，该 box 的尺寸会调整为填满视口中的剩余空间。

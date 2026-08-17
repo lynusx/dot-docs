@@ -3,25 +3,25 @@ title: MultiChildLayoutDelegate
 slug: MultiChildLayoutDelegate-class
 ---
 
-A delegate that controls the layout of multiple children.
+控制多个子组件布局的委托。
 
-Used with [CustomMultiChildLayout] (in the widgets library) and [RenderCustomMultiChildLayoutBox] (in the rendering library).
+与 [CustomMultiChildLayout]（widgets 库中）和 [RenderCustomMultiChildLayoutBox]（rendering 库中）配合使用。
 
-Delegates must be idempotent. Specifically, if two delegates are equal, then they must produce the same layout. To change the layout, replace the delegate with a different instance whose [shouldRelayout] returns true when given the previous instance.
+委托必须是幂等的。具体来说，如果两个委托相等，则它们必须产生相同的布局。要更改布局，请用另一个实例替换该委托，并使新实例的 [shouldRelayout] 在传入旧实例时返回 true。
 
-Override [getSize] to control the overall size of the layout. The size of the layout cannot depend on layout properties of the children. This was a design decision to simplify the delegate implementations: This way, the delegate implementations do not have to also handle various intrinsic sizing functions if the parent's size depended on the children. If you want to build a custom layout where you define the size of that widget based on its children, then you will have to create a custom render object. See [MultiChildRenderObjectWidget] with [ContainerRenderObjectMixin] and [RenderBoxContainerDefaultsMixin] to get started or [RenderStack] for an example implementation.
+重写 [getSize] 以控制布局的整体大小。布局的大小不能依赖于子组件的布局属性。这是一项简化委托实现的设计决策：这样一来，如果父级的大小依赖于子组件，委托实现就不必再处理各种固有尺寸函数。如果你想构建一个自定义布局，其大小根据子组件来确定，则需要创建一个自定义渲染对象。可参见配合 [ContainerRenderObjectMixin] 和 [RenderBoxContainerDefaultsMixin] 使用的 [MultiChildRenderObjectWidget] 作为入门，或参见 [RenderStack] 作为实现示例。
 
-Override [performLayout] to size and position the children. An implementation of [performLayout] must call [layoutChild] exactly once for each child, but it may call [layoutChild] on children in an arbitrary order. Typically a delegate will use the size returned from [layoutChild] on one child to determine the constraints for [performLayout] on another child or to determine the offset for [positionChild] for that child or another child.
+重写 [performLayout] 以确定子组件的大小和位置。[performLayout] 的实现必须对每个子组件恰好调用一次 [layoutChild]，但可以按任意顺序对子组件调用 [layoutChild]。通常，委托会使用从一个子组件的 [layoutChild] 返回的大小，来确定另一个子组件在 [performLayout] 中的约束，或确定该子组件或另一个子组件在 [positionChild] 中的偏移量。
 
-Override [shouldRelayout] to determine when the layout of the children needs to be recomputed when the delegate changes.
+重写 [shouldRelayout] 以确定委托发生变化时何时需要重新计算子组件的布局。
 
-The most efficient way to trigger a relayout is to supply a `relayout` argument to the constructor of the [MultiChildLayoutDelegate]. The custom layout will listen to this value and relayout whenever the Listenable notifies its listeners, such as when an [Animation] ticks. This allows the custom layout to avoid the build phase of the pipeline.
+触发重新布局最高效的方式是为 [MultiChildLayoutDelegate] 的构造函数提供一个 `relayout` 参数。自定义布局会监听此值，每当该 Listenable 通知其监听器时（例如 [Animation] 每次 tick 时）就会重新布局。这使自定义布局得以避免流水线中的构建阶段。
 
-Each child must be wrapped in a [LayoutId] widget to assign the id that identifies it to the delegate. The [LayoutId.id] needs to be unique among the children that the [CustomMultiChildLayout] manages.
+每个子组件都必须包裹在一个 [LayoutId] 组件中，以指定用于向委托标识该子组件的 id。[LayoutId.id] 在 [CustomMultiChildLayout] 所管理的子组件中必须唯一。
 
 {@tool snippet}
 
-Below is an example implementation of [performLayout] that causes one widget (the follower) to be the same size as another (the leader):
+下面是 [performLayout] 的一个示例实现，它使一个组件（跟随者）与另一个组件（引导者）大小相同：
 
 ```dart
 // Define your own slot numbers, depending upon the id assigned by LayoutId.
@@ -53,18 +53,19 @@ class FollowTheLeader extends MultiChildLayoutDelegate {
   bool shouldRelayout(MultiChildLayoutDelegate oldDelegate) => false;
 }
 ```
+
 {@end-tool}
 
-The delegate gives the leader widget loose constraints, which means the child determines what size to be (subject to fitting within the given size). The delegate then remembers the size of that child and places it in the upper left corner.
+该委托给予引导者组件宽松的约束，这意味着子组件自行决定要采用的大小（须适应给定的大小）。委托随后记住该子组件的大小，并将其置于左上角。
 
-The delegate then gives the follower widget tight constraints, forcing it to match the size of the leader widget. The delegate then places the follower widget in the bottom right corner.
+委托随后给予跟随者组件严格的约束，强制其与引导者组件的大小一致。委托随后将跟随者组件置于右下角。
 
-The leader and follower widget will paint in the order they appear in the child list, regardless of the order in which [layoutChild] is called on them.
+无论对引导者组件和跟随者组件调用 [layoutChild] 的顺序如何，它们都会按其在子组件列表中出现的顺序进行绘制。
 
-See also:
+另请参阅：
 
-- [CustomMultiChildLayout], the widget that uses this delegate.
-- [RenderCustomMultiChildLayoutBox], render object that uses this delegate.
+- [CustomMultiChildLayout]，使用此委托的组件。
+- [RenderCustomMultiChildLayoutBox]，使用此委托的渲染对象。
 
 ## 构造函数
 
@@ -74,9 +75,9 @@ See also:
 MultiChildLayoutDelegate({Listenable? relayout})
 ```
 
-Creates a layout delegate.
+创建一个布局委托。
 
-The layout will update whenever [relayout] notifies its listeners.
+每当 [relayout] 通知其监听器时，布局就会更新。
 
 ## 实例方法
 
@@ -86,11 +87,11 @@ The layout will update whenever [relayout] notifies its listeners.
 Size getSize(BoxConstraints constraints)
 ```
 
-Override this method to return the size of this object given the incoming constraints.
+重写此方法，根据传入的约束返回该对象的大小。
 
-The size cannot reflect the sizes of the children. If this layout has a fixed width or height the returned size can reflect that; the size will be constrained to the given constraints.
+该大小不能反映子组件的大小。如果此布局具有固定的宽度或高度，返回的大小可以反映这一点；该大小将被限制在给定的约束范围内。
 
-By default, attempts to size the box to the biggest size possible given the constraints.
+默认情况下，会尝试在给定约束下将盒子的大小调整为尽可能大。
 
 ### hasChild
 
@@ -98,11 +99,11 @@ By default, attempts to size the box to the biggest size possible given the cons
 bool hasChild(Object childId)
 ```
 
-True if a non-null LayoutChild was provided for the specified id.
+如果为指定的 id 提供了非 null 的 LayoutChild，则为 true。
 
-Call this from the [performLayout] method to determine which children are available, if the child list might vary.
+如果子组件列表可能发生变化，可从 [performLayout] 方法中调用此方法，以确定有哪些子组件可用。
 
-This method cannot be called from [getSize] as the size is not allowed to depend on the children.
+由于大小不允许依赖于子组件，因此不能从 [getSize] 中调用此方法。
 
 ### layoutChild
 
@@ -110,9 +111,9 @@ This method cannot be called from [getSize] as the size is not allowed to depend
 Size layoutChild(Object childId, BoxConstraints constraints)
 ```
 
-Ask the child to update its layout within the limits specified by the constraints parameter. The child's size is returned.
+要求子组件在 constraints 参数指定的限制内更新其布局。返回子组件的大小。
 
-Call this from your [performLayout] function to lay out each child. Every child must be laid out using this function exactly once each time the [performLayout] function is called.
+从你的 [performLayout] 函数中调用此方法来布局每个子组件。每次调用 [performLayout] 函数时，必须使用此函数对每个子组件恰好布局一次。
 
 ### performLayout
 
@@ -120,9 +121,9 @@ Call this from your [performLayout] function to lay out each child. Every child 
 void performLayout(Size size)
 ```
 
-Override this method to lay out and position all children given this widget's size.
+重写此方法，根据此组件的大小对所有子组件进行布局和定位。
 
-This method must call [layoutChild] for each child. It should also specify the final position of each child with [positionChild].
+此方法必须为每个子组件调用 [layoutChild]，还应使用 [positionChild] 指定每个子组件的最终位置。
 
 ### positionChild
 
@@ -130,9 +131,9 @@ This method must call [layoutChild] for each child. It should also specify the f
 void positionChild(Object childId, Offset offset)
 ```
 
-Specify the child's origin relative to this origin.
+指定子组件的原点相对于此原点的位置。
 
-Call this from your [performLayout] function to position each child. If you do not call this for a child, its position will remain unchanged. Children initially have their position set to (0,0), i.e. the top left of the [RenderCustomMultiChildLayoutBox].
+从你的 [performLayout] 函数中调用此方法来定位每个子组件。如果没有为某个子组件调用此方法，其位置将保持不变。子组件的初始位置为 (0,0)，即 [RenderCustomMultiChildLayoutBox] 的左上角。
 
 ### shouldRelayout
 
@@ -140,9 +141,9 @@ Call this from your [performLayout] function to position each child. If you do n
 bool shouldRelayout(covariant MultiChildLayoutDelegate oldDelegate)
 ```
 
-Override this method to return true when the children need to be laid out.
+重写此方法，在子组件需要重新布局时返回 true。
 
-This should compare the fields of the current delegate and the given `oldDelegate` and return true if the fields are such that the layout would be different.
+应比较当前委托与给定的 `oldDelegate` 的字段，如果字段的差异会导致布局不同，则返回 true。
 
 ### toString
 
@@ -150,8 +151,7 @@ This should compare the fields of the current delegate and the given `oldDelegat
 String toString()
 ```
 
-override
-Override this method to include additional information in the debugging data printed by [debugDumpRenderTree] and friends.
+重写
+重写此方法，在 [debugDumpRenderTree] 等函数打印的调试数据中包含额外信息。
 
-By default, returns the [runtimeType] of the class.
-
+默认返回该类的 [runtimeType]。

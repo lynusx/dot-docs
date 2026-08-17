@@ -3,69 +3,76 @@ title: RendererBinding
 slug: RendererBinding-mixin
 ---
 
-The glue between the render trees and the Flutter engine.
+渲染树与 Flutter 引擎之间的桥梁。
 
-The [RendererBinding] manages multiple independent render trees. Each render tree is rooted in a [RenderView] that must be added to the binding via [addRenderView] to be considered during frame production, hit testing, etc. Furthermore, the render tree must be managed by a [PipelineOwner] that is part of the pipeline owner tree rooted at [rootPipelineOwner].
+[RendererBinding] 管理多个独立的渲染树。每个渲染树都以一个 [RenderView] 为根，该 [RenderView] 必须通过 [addRenderView] 添加到此绑定中，才会在帧生成、命中测试等过程中被纳入考虑。此外，该渲染树还必须由一个 [PipelineOwner] 管理，该 [PipelineOwner] 是以 [rootPipelineOwner] 为根的管线所有者树的一部分。
 
-Adding [PipelineOwner]s and [RenderView]s to this binding in the way described above is left as a responsibility for a higher level abstraction. The widgets library, for example, introduces the [View] widget, which registers its [RenderView] and [PipelineOwner] with this binding.
+按上述方式将 [PipelineOwner] 和 [RenderView] 添加到此绑定中，是更高层抽象的职责。例如，widgets 库引入了 [View] 组件，它会向此绑定注册自己的 [RenderView] 和 [PipelineOwner]。
 
 ## 静态属性
 
 ### instance
-no setter
-The current [RendererBinding], if one has been created.
 
-Provides access to the features exposed by this mixin. The binding must be initialized before using this getter; this is typically done by calling [runApp] or [WidgetsFlutterBinding.ensureInitialized].
+无设置器
+当前的 [RendererBinding]（如果已创建）。
+
+提供对此 mixin 所暴露特性的访问。使用此获取器前必须先初始化绑定，这通常通过调用 [runApp] 或 [WidgetsFlutterBinding.ensureInitialized] 完成。
 
 ## 实例属性
 
 ### mouseTracker
-no setter
-The object that manages state about currently connected mice, for hover notification.
+
+无设置器
+管理当前已连接鼠标状态的对象，用于悬停通知。
 
 ### pipelineOwner
-Deprecated. Will be removed in a future version of Flutter.
 
-This is typically the owner of the render tree bootstrapped by [runApp] and rooted in [renderView]. It maintains dirty state for layout, composite, paint, and accessibility semantics for that tree.
+已弃用。将在 Flutter 未来版本中移除。
 
-However, by default, the [pipelineOwner] does not participate in frame production because it is not automatically attached to the [rootPipelineOwner] or any of its descendants. It is also not automatically associated with the [renderView]. This is left as a responsibility for a higher level abstraction. The [WidgetsBinding], for example, wires this up in [WidgetsBinding.wrapWithDefaultView], which is called indirectly from [runApp].
+这通常是由 [runApp] 引导创建、以 [renderView] 为根的渲染树的所有者。它维护该渲染树的布局、合成、绘制以及无障碍语义的脏状态。
 
-Apps, that don't use the [WidgetsBinding] or don't call [runApp] (or [WidgetsBinding.wrapWithDefaultView]) must manually add this pipeline owner to the pipeline owner tree rooted at [rootPipelineOwner] and assign a [RenderView] to it if the they want to use this deprecated property.
+不过，默认情况下 [pipelineOwner] 不参与帧生成，因为它没有自动附加到 [rootPipelineOwner] 或其任何后代节点上，也没有自动与 [renderView] 关联。这些工作留给更高层的抽象来负责。例如，[WidgetsBinding] 会在 [WidgetsBinding.wrapWithDefaultView] 中完成这些连接工作，而该方法会被 [runApp] 间接调用。
 
-Instead of accessing this deprecated property, consider interacting with the root of the [PipelineOwner] tree (exposed in [rootPipelineOwner]) or instead of accessing the [SemanticsOwner] of any [PipelineOwner] consider interacting with the [SemanticsBinding] (exposed via [SemanticsBinding.instance]) directly.
+不使用 [WidgetsBinding]、或不调用 [runApp]（或 [WidgetsBinding.wrapWithDefaultView]）的应用，如果想使用这个已弃用的属性，必须手动将此管线所有者添加到以 [rootPipelineOwner] 为根的管线所有者树中，并为其分配一个 [RenderView]。
+
+与其访问这个已弃用的属性，不如考虑与 [PipelineOwner] 树的根节点（通过 [rootPipelineOwner] 暴露）交互；或者，与其访问某个 [PipelineOwner] 的 [SemanticsOwner]，不如直接与 [SemanticsBinding]（通过 [SemanticsBinding.instance] 暴露）交互。
 
 ### renderView
-Deprecated. Will be removed in a future version of Flutter.
 
-This is typically the root of the render tree bootstrapped by [runApp].
+已弃用。将在 Flutter 未来版本中移除。
 
-However, by default this render view is not associated with any [PipelineOwner] and therefore isn't considered during frame production. It is also not registered with this binding via [addRenderView]. Wiring this up is left as a responsibility for a higher level. The [WidgetsBinding], for example, sets this up in [WidgetsBinding.wrapWithDefaultView], which is called indirectly from [runApp].
+这通常是由 [runApp] 引导创建的渲染树的根节点。
 
-Apps that don't use the [WidgetsBinding] or don't call [runApp] (or [WidgetsBinding.wrapWithDefaultView]) must manually assign a [PipelineOwner] to this [RenderView], make sure the pipeline owner is part of the pipeline owner tree rooted at [rootPipelineOwner], and call [addRenderView] if they want to use this deprecated property.
+不过，默认情况下这个渲染视图并未与任何 [PipelineOwner] 关联，因此不会在帧生成过程中被纳入考虑，也没有通过 [addRenderView] 注册到此绑定中。这些连接工作留给更高层来负责。例如，[WidgetsBinding] 会在 [WidgetsBinding.wrapWithDefaultView] 中完成这些设置，而该方法会被 [runApp] 间接调用。
 
-Instead of interacting with this deprecated property, consider using [renderViews] instead, which contains all [RenderView]s managed by the binding.
+不使用 [WidgetsBinding]、或不调用 [runApp]（或 [WidgetsBinding.wrapWithDefaultView]）的应用，如果想使用这个已弃用的属性，必须手动为此 [RenderView] 分配一个 [PipelineOwner]，确保该管线所有者是以 [rootPipelineOwner] 为根的管线所有者树的一部分，并调用 [addRenderView]。
+
+与其与这个已弃用的属性交互，不如改用 [renderViews]，它包含此绑定管理的所有 [RenderView]。
 
 ### renderViews
-no setter
-The [RenderView]s managed by this binding.
 
-A [RenderView] is added by [addRenderView] and removed by [removeRenderView].
+无设置器
+此绑定管理的所有 [RenderView]。
+
+[RenderView] 通过 [addRenderView] 添加，通过 [removeRenderView] 移除。
 
 ### rootPipelineOwner
-no setter
-The [PipelineOwner] that is the root of the PipelineOwner tree.
+
+无设置器
+作为 PipelineOwner 树根节点的 [PipelineOwner]。
 
 {@macro flutter.rendering.createRootPipelineOwner}
 
 ### sendFramesToEngine
-no setter
-Whether frames produced by [drawFrame] are sent to the engine.
 
-If false the framework will do all the work to produce a frame, but the frame is never sent to the engine to actually appear on screen.
+无设置器
+[drawFrame] 生成的帧是否会被发送到引擎。
 
-See also:
+如果为 false，框架仍会完成生成一帧所需的全部工作，但该帧永远不会被发送到引擎、也就不会真正显示在屏幕上。
 
-- [deferFirstFrame], which defers when the first frame is sent to the engine.
+另请参阅：
+
+- [deferFirstFrame]，用于推迟首帧发送到引擎的时机。
 
 ## 实例方法
 
@@ -75,15 +82,15 @@ See also:
 void addRenderView(RenderView view)
 ```
 
-Adds a [RenderView] to this binding.
+向此绑定添加一个 [RenderView]。
 
-The binding will interact with the [RenderView] in the following ways:
+此绑定会通过以下方式与 [RenderView] 交互：
 
-- setting and updating [RenderView.configuration],
-- calling [RenderView.compositeFrame] when it is time to produce a new frame, and
-- forwarding relevant pointer events to the [RenderView] for hit testing.
+- 设置并更新 [RenderView.configuration]；
+- 在需要生成新帧时调用 [RenderView.compositeFrame]；
+- 将相关的指针事件转发给 [RenderView] 进行命中测试。
 
-To remove a [RenderView] from the binding, call [removeRenderView].
+要从此绑定中移除某个 [RenderView]，请调用 [removeRenderView]。
 
 ### allowFirstFrame
 
@@ -91,11 +98,11 @@ To remove a [RenderView] from the binding, call [removeRenderView].
 void allowFirstFrame()
 ```
 
-Called after [deferFirstFrame] to tell the framework that it is ok to send the first frame to the engine now.
+在 [deferFirstFrame] 之后调用，告知框架现在可以将首帧发送到引擎了。
 
-For best performance, this method should only be called while the [schedulerPhase] is [SchedulerPhase.idle].
+为获得最佳性能，此方法应只在 [schedulerPhase] 为 [SchedulerPhase.idle] 时调用。
 
-This method may only be called once for each corresponding call to [deferFirstFrame].
+对于每一次对应的 [deferFirstFrame] 调用，此方法只能调用一次。
 
 ### createCanvas
 
@@ -103,11 +110,11 @@ This method may only be called once for each corresponding call to [deferFirstFr
 Canvas createCanvas(ui.PictureRecorder recorder)
 ```
 
-Create a [Canvas] from a [PictureRecorder].
+根据 [PictureRecorder] 创建一个 [Canvas]。
 
-This hook enables test bindings to instrument the rendering layer.
+此钩子使测试绑定能够对渲染层进行插桩。
 
-This is used by the [PaintingContext] after creating a [PictureRecorder] using [createPictureRecorder].
+它在 [PaintingContext] 使用 [createPictureRecorder] 创建 [PictureRecorder] 之后被调用。
 
 ### createPictureRecorder
 
@@ -115,11 +122,11 @@ This is used by the [PaintingContext] after creating a [PictureRecorder] using [
 ui.PictureRecorder createPictureRecorder()
 ```
 
-Create a [PictureRecorder].
+创建一个 [PictureRecorder]。
 
-This hook enables test bindings to instrument the rendering layer.
+此钩子使测试绑定能够对渲染层进行插桩。
 
-This is used by the [PaintingContext] to create the [PictureRecorder]s used when painting [RenderObject]s into [Picture]s passed to [PictureLayer]s.
+[PaintingContext] 会使用它来创建 [PictureRecorder]，用于将 [RenderObject] 绘制成传递给 [PictureLayer] 的 [Picture]。
 
 ### createRootPipelineOwner
 
@@ -127,12 +134,12 @@ This is used by the [PaintingContext] to create the [PictureRecorder]s used when
 PipelineOwner createRootPipelineOwner()
 ```
 
-Creates the [PipelineOwner] that serves as the root of the pipeline owner tree ([rootPipelineOwner]).
+创建作为管线所有者树根节点（[rootPipelineOwner]）的 [PipelineOwner]。
 
 {@template flutter.rendering.createRootPipelineOwner}
-By default, the root pipeline owner is not setup to manage a render tree and its [PipelineOwner.rootNode] must not be assigned. If necessary, [createRootPipelineOwner] may be overridden to create a root pipeline owner configured to manage its own render tree.
+默认情况下，根管线所有者不会被设置为管理渲染树，因此不得为其 [PipelineOwner.rootNode] 赋值。如有需要，可重写 [createRootPipelineOwner] 来创建一个配置为管理自身渲染树的根管线所有者。
 
-In typical use, child pipeline owners are added to the root pipeline owner (via [PipelineOwner.adoptChild]). Those children typically do each manage their own [RenderView] and produce distinct render trees which render their content into the [FlutterView] associated with that [RenderView].
+在典型用法中，子管线所有者会被添加到根管线所有者中（通过 [PipelineOwner.adoptChild]）。这些子节点通常各自管理自己的 [RenderView]，并生成各自独立的渲染树，将其内容渲染到与该 [RenderView] 关联的 [FlutterView] 中。
 {@endtemplate}
 
 ### createSceneBuilder
@@ -141,11 +148,11 @@ In typical use, child pipeline owners are added to the root pipeline owner (via 
 ui.SceneBuilder createSceneBuilder()
 ```
 
-Create a [SceneBuilder].
+创建一个 [SceneBuilder]。
 
-This hook enables test bindings to instrument the rendering layer.
+此钩子使测试绑定能够对渲染层进行插桩。
 
-This is used by the [RenderView] to create the [SceneBuilder] that is passed to the [Layer] system to render the scene.
+[RenderView] 会使用它来创建传递给 [Layer] 系统以渲染场景的 [SceneBuilder]。
 
 ### createViewConfigurationFor
 
@@ -153,11 +160,11 @@ This is used by the [RenderView] to create the [SceneBuilder] that is passed to 
 ViewConfiguration createViewConfigurationFor(RenderView renderView)
 ```
 
-Returns a [ViewConfiguration] configured for the provided [RenderView] based on the current environment.
+根据当前环境，为给定的 [RenderView] 返回一个已配置好的 [ViewConfiguration]。
 
-This is called during [addRenderView] and also in response to changes to the system metrics to update all [renderViews] added to the binding.
+此方法会在 [addRenderView] 期间被调用，也会在系统指标发生变化时被调用，用以更新此绑定中添加的所有 [renderViews]。
 
-Bindings can override this method to change what size or device pixel ratio the [RenderView] will use. For example, the testing framework uses this to force the display into 800x600 when a test is run on the device using `flutter run`.
+绑定可以重写此方法，以更改 [RenderView] 使用的尺寸或设备像素比。例如，测试框架就用它来在通过 `flutter run` 在设备上运行测试时，强制将显示区域设为 800x600。
 
 ### deferFirstFrame
 
@@ -165,11 +172,11 @@ Bindings can override this method to change what size or device pixel ratio the 
 void deferFirstFrame()
 ```
 
-Tell the framework to not send the first frames to the engine until there is a corresponding call to [allowFirstFrame].
+告知框架，在收到对应的 [allowFirstFrame] 调用之前，不要将首帧发送到引擎。
 
-Call this to perform asynchronous initialization work before the first frame is rendered (which takes down the splash screen). The framework will still do all the work to produce frames, but those frames are never sent to the engine and will not appear on screen.
+在渲染首帧（渲染首帧会使启动画面消失）之前，如需执行异步初始化工作，可调用此方法。框架仍会完成生成帧所需的全部工作，但这些帧永远不会被发送到引擎，也不会显示在屏幕上。
 
-Calling this has no effect after the first frame has been sent to the engine.
+首帧已发送到引擎后，再调用此方法不会产生任何效果。
 
 ### drawFrame
 
@@ -177,33 +184,33 @@ Calling this has no effect after the first frame has been sent to the engine.
 void drawFrame()
 ```
 
-Pump the rendering pipeline to generate a frame.
+推动渲染管线生成一帧。
 
-This method is called by [handleDrawFrame], which itself is called automatically by the engine when it is time to lay out and paint a frame.
+此方法由 [handleDrawFrame] 调用，而 [handleDrawFrame] 本身会在引擎需要布局和绘制一帧时被自动调用。
 
-Each frame consists of the following phases:
+每一帧包含以下阶段：
 
-1. The animation phase: The [handleBeginFrame] method, which is registered with [PlatformDispatcher.onBeginFrame], invokes all the transient frame callbacks registered with [scheduleFrameCallback], in registration order. This includes all the [Ticker] instances that are driving [AnimationController] objects, which means all of the active [Animation] objects tick at this point.
+1. 动画阶段：通过 [PlatformDispatcher.onBeginFrame] 注册的 [handleBeginFrame] 方法，会按注册顺序依次调用通过 [scheduleFrameCallback] 注册的所有瞬态帧回调。这包括所有驱动 [AnimationController] 对象的 [Ticker] 实例，也就是说所有活跃的 [Animation] 对象都会在此时刻推进（tick）。
 
-2. Microtasks: After [handleBeginFrame] returns, any microtasks that got scheduled by transient frame callbacks get to run. This typically includes callbacks for futures from [Ticker]s and [AnimationController]s that completed this frame.
+2. 微任务：[handleBeginFrame] 返回后，由瞬态帧回调调度的所有微任务会得到执行。这通常包括本帧已完成的 [Ticker] 和 [AnimationController] 所对应的 Future 回调。
 
-After [handleBeginFrame], [handleDrawFrame], which is registered with [dart:ui.PlatformDispatcher.onDrawFrame], is called, which invokes all the persistent frame callbacks, of which the most notable is this method, [drawFrame], which proceeds as follows:
+在 [handleBeginFrame] 之后，通过 `dart:ui.PlatformDispatcher.onDrawFrame` 注册的 [handleDrawFrame] 会被调用，它会调用所有持久性帧回调，其中最值得注意的就是本方法 [drawFrame]，其流程如下：
 
-3. The layout phase: All the dirty [RenderObject]s in the system are laid out (see [RenderObject.performLayout]). See [RenderObject.markNeedsLayout] for further details on marking an object dirty for layout.
+3. 布局阶段：系统中所有脏（dirty）的 [RenderObject] 都会被布局（见 [RenderObject.performLayout]）。关于如何将一个对象标记为需要布局，详见 [RenderObject.markNeedsLayout]。
 
-4. The compositing bits phase: The compositing bits on any dirty [RenderObject] objects are updated. See [RenderObject.markNeedsCompositingBitsUpdate].
+4. 合成位阶段：所有脏 [RenderObject] 对象的合成位会被更新。见 [RenderObject.markNeedsCompositingBitsUpdate]。
 
-5. The paint phase: All the dirty [RenderObject]s in the system are repainted (see [RenderObject.paint]). This generates the [Layer] tree. See [RenderObject.markNeedsPaint] for further details on marking an object dirty for paint.
+5. 绘制阶段：系统中所有脏的 [RenderObject] 都会被重新绘制（见 [RenderObject.paint]）。此阶段会生成 [Layer] 树。关于如何将一个对象标记为需要绘制，详见 [RenderObject.markNeedsPaint]。
 
-6. The compositing phase: The layer tree is turned into a [Scene] and sent to the GPU.
+6. 合成阶段：图层树会被转换为一个 [Scene] 并发送到 GPU。
 
-7. The semantics phase: All the dirty [RenderObject]s in the system have their semantics updated. This generates the [SemanticsNode] tree. See [RenderObject.markNeedsSemanticsUpdate] for further details on marking an object dirty for semantics.
+7. 语义阶段：系统中所有脏的 [RenderObject] 都会更新其语义。此阶段会生成 [SemanticsNode] 树。关于如何将一个对象标记为需要更新语义，详见 [RenderObject.markNeedsSemanticsUpdate]。
 
-For more details on steps 3-7, see [PipelineOwner].
+关于第 3 至 7 步的更多细节，请参阅 [PipelineOwner]。
 
-8. The finalization phase: After [drawFrame] returns, [handleDrawFrame] then invokes post-frame callbacks (registered with [addPostFrameCallback]).
+8. 收尾阶段：[drawFrame] 返回后，[handleDrawFrame] 会接着调用通过 [addPostFrameCallback] 注册的帧后回调。
 
-Some bindings (for example, the [WidgetsBinding]) add extra steps to this list (for example, see [WidgetsBinding.drawFrame]).
+部分绑定（例如 [WidgetsBinding]）会在此列表基础上添加额外步骤（例如参见 [WidgetsBinding.drawFrame]）。
 
 ### handleMetricsChanged
 
@@ -211,9 +218,9 @@ Some bindings (for example, the [WidgetsBinding]) add extra steps to this list (
 void handleMetricsChanged()
 ```
 
-Called when the system metrics change.
+系统指标发生变化时调用。
 
-See [dart:ui.PlatformDispatcher.onMetricsChanged].
+参见 `dart:ui.PlatformDispatcher.onMetricsChanged`。
 
 ### handlePlatformBrightnessChanged
 
@@ -221,27 +228,29 @@ See [dart:ui.PlatformDispatcher.onMetricsChanged].
 void handlePlatformBrightnessChanged()
 ```
 
-Called when the platform brightness changes.
+平台亮度发生变化时调用。
 
-The current platform brightness can be queried from a Flutter binding or from a [MediaQuery] widget. The latter is preferred from widgets because it causes the widget to be automatically rebuilt when the brightness changes.
+当前的平台亮度可以从 Flutter 的某个绑定或 [MediaQuery] 组件中查询获得。在组件中优先使用后者，因为亮度变化时它会使该组件自动重建。
 
 {@tool snippet}
-Querying [MediaQuery.platformBrightnessOf] directly. Preferred.
+直接查询 [MediaQuery.platformBrightnessOf]。推荐做法。
 
 ```dart
 final Brightness brightness = MediaQuery.platformBrightnessOf(context);
 ```
+
 {@end-tool}
 
 {@tool snippet}
-Querying [PlatformDispatcher.platformBrightness].
+查询 [PlatformDispatcher.platformBrightness]。
 
 ```dart
 final Brightness brightness = WidgetsBinding.instance.platformDispatcher.platformBrightness;
 ```
+
 {@end-tool}
 
-See [dart:ui.PlatformDispatcher.onPlatformBrightnessChanged].
+参见 `dart:ui.PlatformDispatcher.onPlatformBrightnessChanged`。
 
 ### handleTextScaleFactorChanged
 
@@ -249,9 +258,9 @@ See [dart:ui.PlatformDispatcher.onPlatformBrightnessChanged].
 void handleTextScaleFactorChanged()
 ```
 
-Called when the platform text scale factor changes.
+平台文本缩放系数发生变化时调用。
 
-See [dart:ui.PlatformDispatcher.onTextScaleFactorChanged].
+参见 `dart:ui.PlatformDispatcher.onTextScaleFactorChanged`。
 
 ### initMouseTracker
 
@@ -259,9 +268,9 @@ See [dart:ui.PlatformDispatcher.onTextScaleFactorChanged].
 void initMouseTracker([MouseTracker? tracker])
 ```
 
-Creates a [MouseTracker] which manages state about currently connected mice, for hover notification.
+创建一个 [MouseTracker]，用于管理当前已连接鼠标的状态，以支持悬停通知。
 
-Used by testing framework to reinitialize the mouse tracker between tests.
+测试框架用它在测试之间重新初始化鼠标追踪器。
 
 ### removeRenderView
 
@@ -269,7 +278,7 @@ Used by testing framework to reinitialize the mouse tracker between tests.
 void removeRenderView(RenderView view)
 ```
 
-Removes a [RenderView] previously added with [addRenderView] from the binding.
+从此绑定中移除此前通过 [addRenderView] 添加的 [RenderView]。
 
 ### resetFirstFrameSent
 
@@ -277,7 +286,6 @@ Removes a [RenderView] previously added with [addRenderView] from the binding.
 void resetFirstFrameSent()
 ```
 
-Call this to pretend that no frames have been sent to the engine yet.
+调用此方法可假装尚未有任何帧被发送到引擎。
 
-This is useful for tests that want to call [deferFirstFrame] and [allowFirstFrame] since those methods only have an effect if no frames have been sent to the engine yet.
-
+这对希望调用 [deferFirstFrame] 和 [allowFirstFrame] 的测试很有用，因为这两个方法只有在尚未有帧被发送到引擎时才会生效。

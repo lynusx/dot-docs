@@ -9,11 +9,10 @@ void debugDumpSemanticsTree([
 ])
 ```
 
-Prints a textual representation of the semantics trees.
+打印语义树的文本表示形式。
 
 {@macro flutter.rendering.debugDumpRenderTree}
 
-Semantics trees are only constructed when semantics are enabled (see [SemanticsBinding.semanticsEnabled]). If a semantics tree is not available, a notice about the missing semantics tree is printed instead.
+语义树只有在启用了语义功能（参见 [SemanticsBinding.semanticsEnabled]）时才会被构建。如果没有可用的语义树，则会改为打印一条关于语义树缺失的提示信息。
 
-The order in which the children of a [SemanticsNode] will be printed is controlled by the [childOrder] parameter.
-
+[SemanticsNode] 的子节点打印顺序由 [childOrder] 参数控制。

@@ -3,35 +3,38 @@ title: ContainerRenderObjectMixin
 slug: ContainerRenderObjectMixin-mixin
 ---
 
-Generic mixin for render objects with a list of children.
+用于带有子组件列表的渲染对象的通用 mixin。
 
-Provides a child model for a render object subclass that has a doubly-linked list of children.
+为具有子组件双向链表的渲染对象子类提供子组件模型。
 
-The [ChildType] specifies the type of the children (extending [RenderObject]), e.g. [RenderBox].
+[ChildType] 指定了子组件的类型（继承自 [RenderObject]），例如 [RenderBox]。
 
-[ParentDataType] stores parent container data on its child render objects. It must extend [ContainerParentDataMixin], which provides the interface for visiting children. This data is populated by [RenderObject.setupParentData] implemented by the class using this mixin.
+[ParentDataType] 在其子渲染对象上存储父容器数据。它必须继承 [ContainerParentDataMixin]，后者提供了遍历子组件的接口。此数据由使用此 mixin 的类实现的 [RenderObject.setupParentData] 填充。
 
-When using [RenderBox] as the child type, you will usually want to make use of [RenderBoxContainerDefaultsMixin] and extend [ContainerBoxParentData] for the parent data.
+当使用 [RenderBox] 作为子组件类型时，通常需要用到 [RenderBoxContainerDefaultsMixin]，并让父数据继承 [ContainerBoxParentData]。
 
-Moreover, this is a required mixin for render objects returned to [MultiChildRenderObjectWidget].
+此外，对于要返回给 [MultiChildRenderObjectWidget] 的渲染对象，此 mixin 是必需的。
 
-See also:
+另请参阅：
 
-- [SlottedContainerRenderObjectMixin], which organizes its children in different named slots.
+- [SlottedContainerRenderObjectMixin]，它将子组件组织到不同的命名插槽中。
 
 ## 实例属性
 
 ### childCount
+
 no setter
-The number of children.
+子组件的数量。
 
 ### firstChild
+
 no setter
-The first child in the child list.
+子列表中的第一个子组件。
 
 ### lastChild
+
 no setter
-The last child in the child list.
+子列表中的最后一个子组件。
 
 ## 实例方法
 
@@ -41,7 +44,7 @@ The last child in the child list.
 void add(ChildType child)
 ```
 
-Append child to the end of this render object's child list.
+将子组件追加到此渲染对象子列表的末尾。
 
 ### addAll
 
@@ -49,7 +52,7 @@ Append child to the end of this render object's child list.
 void addAll(List<ChildType>? children)
 ```
 
-Add all the children to the end of this render object's child list.
+将所有子组件添加到此渲染对象子列表的末尾。
 
 ### childAfter
 
@@ -57,7 +60,7 @@ Add all the children to the end of this render object's child list.
 ChildType? childAfter(ChildType child)
 ```
 
-The next child after the given child in the child list.
+子列表中给定子组件之后的下一个子组件。
 
 ### childBefore
 
@@ -65,7 +68,7 @@ The next child after the given child in the child list.
 ChildType? childBefore(ChildType child)
 ```
 
-The previous child before the given child in the child list.
+子列表中给定子组件之前的上一个子组件。
 
 ### debugValidateChild
 
@@ -73,11 +76,11 @@ The previous child before the given child in the child list.
 bool debugValidateChild(RenderObject child)
 ```
 
-Checks whether the given render object has the correct [runtimeType] to be a child of this render object.
+检查给定的渲染对象是否具有正确的 [runtimeType]，从而可以作为此渲染对象的子组件。
 
-Does nothing if assertions are disabled.
+如果断言被禁用，则不执行任何操作。
 
-Always returns true.
+始终返回 true。
 
 ### insert
 
@@ -85,9 +88,9 @@ Always returns true.
 void insert(ChildType child, {ChildType? after})
 ```
 
-Insert child into this render object's child list after the given child.
+将子组件插入此渲染对象的子列表中，位于给定子组件之后。
 
-If `after` is null, then this inserts the child at the start of the list, and the child becomes the new [firstChild].
+如果 `after` 为 null，则将子组件插入列表开头，该子组件将成为新的 [firstChild]。
 
 ### move
 
@@ -95,9 +98,9 @@ If `after` is null, then this inserts the child at the start of the list, and th
 void move(ChildType child, {ChildType? after})
 ```
 
-Move the given `child` in the child list to be after another child.
+将子列表中给定的 `child` 移动到另一个子组件之后。
 
-More efficient than removing and re-adding the child. Requires the child to already be in the child list at some position. Pass null for `after` to move the child to the start of the child list.
+比先移除再重新添加子组件更高效。要求该子组件已存在于子列表的某个位置。将 `after` 传入 null 可将子组件移动到子列表的开头。
 
 ### remove
 
@@ -105,9 +108,9 @@ More efficient than removing and re-adding the child. Requires the child to alre
 void remove(ChildType child)
 ```
 
-Remove this child from the child list.
+从子列表中移除此子组件。
 
-Requires the child to be present in the child list.
+要求该子组件必须已存在于子列表中。
 
 ### removeAll
 
@@ -115,7 +118,6 @@ Requires the child to be present in the child list.
 void removeAll()
 ```
 
-Remove all their children from this render object's child list.
+从此渲染对象的子列表中移除所有子组件。
 
-More efficient than removing them individually.
-
+比逐个移除更高效。

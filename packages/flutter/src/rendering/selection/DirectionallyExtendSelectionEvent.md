@@ -3,11 +3,11 @@ title: DirectionallyExtendSelectionEvent
 slug: DirectionallyExtendSelectionEvent-class
 ---
 
-Extends the current selection with respect to a [direction].
+按照给定的 [direction] 扩展当前选区。
 
-To handle this event, move the associated selection edge, as dictated by [isEnd], according to the [direction].
+要处理此事件，需根据 [isEnd] 指定的选区边缘，按 [direction] 移动对应的选区边缘。
 
-The movements are always based on [dx]. The value is in global coordinates and is the horizontal offset the selection edge should move to when moving to across lines.
+移动始终基于 [dx]。该值使用全局坐标，表示跨行移动时选区边缘应移动到的水平偏移量。
 
 ## 构造函数
 
@@ -21,23 +21,27 @@ const DirectionallyExtendSelectionEvent({
 })
 ```
 
-Creates a [DirectionallyExtendSelectionEvent].
+创建一个 [DirectionallyExtendSelectionEvent]。
 
 ## 实例属性
 
 ### direction
-The directional movement of this event.
 
-See also:
-- [SelectionExtendDirection], which explains how to handle each enum.
+此事件的方向性移动。
+
+另请参阅：
+
+- [SelectionExtendDirection]，其中说明了如何处理各个枚举值。
 
 ### dx
-The horizontal offset the selection should move to.
 
-The offset is in global coordinates.
+选区应移动到的水平偏移量。
+
+该偏移量使用全局坐标。
 
 ### isEnd
-Whether this event is updating the end selection edge.
+
+此事件是否正在更新选区的结束边缘。
 
 ## 实例方法
 
@@ -51,5 +55,4 @@ DirectionallyExtendSelectionEvent copyWith({
 })
 ```
 
-Makes a copy of this object with its property replaced with the new values.
-
+复制此对象，并用新值替换其属性。

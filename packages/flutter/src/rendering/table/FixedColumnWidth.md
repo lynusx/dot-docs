@@ -3,9 +3,9 @@ title: FixedColumnWidth
 slug: FixedColumnWidth-class
 ---
 
-Sizes the column to a specific number of pixels.
+将列的尺寸设为特定的像素数。
 
-This is the cheapest way to size a column.
+这是为列设置尺寸最廉价的方式。
 
 ## 构造函数
 
@@ -15,10 +15,10 @@ This is the cheapest way to size a column.
 const FixedColumnWidth(double value)
 ```
 
-Creates a column width based on a fixed number of logical pixels.
+基于固定数量的逻辑像素创建一个列宽。
 
 ## 实例属性
 
 ### value
-The width the column should occupy in logical pixels.
 
+该列应占用的宽度，以逻辑像素为单位。

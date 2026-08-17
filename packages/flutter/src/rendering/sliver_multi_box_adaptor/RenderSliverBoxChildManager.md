@@ -3,29 +3,31 @@ title: RenderSliverBoxChildManager
 slug: RenderSliverBoxChildManager-class
 ---
 
-A delegate used by [RenderSliverMultiBoxAdaptor] to manage its children.
+[RenderSliverMultiBoxAdaptor] 用于管理其子组件的委托对象。
 
-[RenderSliverMultiBoxAdaptor] objects reify their children lazily to avoid spending resources on children that are not visible in the viewport. This delegate lets these objects create and remove children as well as estimate the total scroll offset extent occupied by the full child list.
+[RenderSliverMultiBoxAdaptor] 对象会惰性地具象化其子组件，以避免在视口外不可见的子组件上耗费资源。该委托让这些对象能够创建和移除子组件，并估算整个子组件列表所占的总滚动偏移范围。
 
 ## 实例属性
 
 ### childCount
-no setter
-Called to obtain a precise measure of the total number of children.
 
-Must return the number that is one greater than the greatest `index` for which `createChild` will actually create a child.
+无 setter
+调用以获取子组件总数的精确度量值。
 
-This is used when [createChild] cannot add a child for a positive `index`, to determine the precise dimensions of the sliver. It must return an accurate and precise non-null value. It will not be called if [createChild] is always able to create a child (e.g. for an infinite list).
+必须返回比 `createChild` 实际能够创建子组件的最大 `index` 大 1 的数值。
+
+当 [createChild] 无法为某个正的 `index` 添加子组件时，会使用该值来确定 sliver 的精确尺寸。它必须返回一个准确、精确的非空值。如果 [createChild] 始终都能创建子组件（例如对于无限列表），则不会调用该属性。
 
 ### estimatedChildCount
-no setter
-The best available estimate of [childCount], or null if no estimate is available.
 
-This differs from [childCount] in that [childCount] never returns null (and must not be accessed if the child count is not yet available, meaning the [createChild] method has not been provided an index that does not create a child).
+无 setter
+对 [childCount] 的最佳可用估计值；如果没有可用的估计值，则为 null。
 
-See also:
+它与 [childCount] 的区别在于：[childCount] 永远不会返回 null（并且在子组件数量尚不可知时，即 [createChild] 方法尚未收到一个不创建子组件的 index 时，不得访问它）。
 
-- [SliverChildDelegate.estimatedChildCount], to which this getter defers.
+另请参阅：
+
+- [SliverChildDelegate.estimatedChildCount]，该 getter 会将取值委托给它。
 
 ## 实例方法
 
@@ -35,15 +37,15 @@ See also:
 void createChild(int index, {required RenderBox? after})
 ```
 
-Called during layout when a new child is needed. The child should be inserted into the child list in the appropriate position, after the `after` child (at the start of the list if `after` is null). Its index and scroll offsets will automatically be set appropriately.
+在布局期间需要新的子组件时调用。该子组件应被插入到子组件列表中的合适位置，即 `after` 子组件之后（若 `after` 为 null，则插入到列表开头）。其 index 和滚动偏移会被自动设置为合适的值。
 
-The `index` argument gives the index of the child to show. It is possible for negative indices to be requested. For example: if the user scrolls from child 0 to child 10, and then those children get much smaller, and then the user scrolls back up again, this method will eventually be asked to produce a child for index -1.
+`index` 参数给出要显示的子组件的索引。该索引也可能被请求为负数。例如：如果用户从子组件 0 滚动到子组件 10，随后这些子组件变得小得多，接着用户又向上滚回去，此方法最终会被要求生成索引为 -1 的子组件。
 
-If no child corresponds to `index`, then do nothing.
+如果没有子组件对应 `index`，则什么都不做。
 
-Which child is indicated by index zero depends on the [GrowthDirection] specified in the `constraints` of the [RenderSliverMultiBoxAdaptor]. For example if the children are the alphabet, then if [SliverConstraints.growthDirection] is [GrowthDirection.forward] then index zero is A, and index 25 is Z. On the other hand if [SliverConstraints.growthDirection] is [GrowthDirection.reverse] then index zero is Z, and index 25 is A.
+索引零具体指代哪个子组件，取决于 [RenderSliverMultiBoxAdaptor] 的 `constraints` 中指定的 [GrowthDirection]。例如，如果子组件是字母表，那么当 [SliverConstraints.growthDirection] 为 [GrowthDirection.forward] 时，索引零是 A，索引 25 是 Z；反之，当 [SliverConstraints.growthDirection] 为 [GrowthDirection.reverse] 时，索引零是 Z，索引 25 是 A。
 
-During a call to [createChild] it is valid to remove other children from the [RenderSliverMultiBoxAdaptor] object if they were not created during this frame and have not yet been updated during this frame. It is not valid to add any other children to this render object.
+在调用 [createChild] 期间，如果其他子组件不是在本帧创建、且尚未在本帧内更新，则可以将其从 [RenderSliverMultiBoxAdaptor] 对象中移除。但不允许向此渲染对象添加任何其他子组件。
 
 ### debugAssertChildListLocked
 
@@ -51,11 +53,11 @@ During a call to [createChild] it is valid to remove other children from the [Re
 bool debugAssertChildListLocked()
 ```
 
-In debug mode, asserts that this manager is not expecting any modifications to the [RenderSliverMultiBoxAdaptor]'s child list.
+在调试模式下，断言此管理器当前并未期望对 [RenderSliverMultiBoxAdaptor] 的子组件列表进行任何修改。
 
-This function always returns true.
+此函数始终返回 true。
 
-The manager is not required to track whether it is expecting modifications to the [RenderSliverMultiBoxAdaptor]'s child list and can return true without making any assertions.
+管理器不需要跟踪自己是否期望对 [RenderSliverMultiBoxAdaptor] 的子组件列表进行修改，可以在不做任何断言的情况下直接返回 true。
 
 ### didAdoptChild
 
@@ -63,9 +65,9 @@ The manager is not required to track whether it is expecting modifications to th
 void didAdoptChild(RenderBox child)
 ```
 
-Called during [RenderSliverMultiBoxAdaptor.adoptChild] or [RenderSliverMultiBoxAdaptor.move].
+在 [RenderSliverMultiBoxAdaptor.adoptChild] 或 [RenderSliverMultiBoxAdaptor.move] 期间调用。
 
-Subclasses must ensure that the [SliverMultiBoxAdaptorParentData.index] field of the child's [RenderObject.parentData] accurately reflects the child's index in the child list after this function returns.
+子类必须确保此函数返回后，子组件的 [RenderObject.parentData] 中的 [SliverMultiBoxAdaptorParentData.index] 字段准确反映了该子组件在子组件列表中的索引。
 
 ### didFinishLayout
 
@@ -73,7 +75,7 @@ Subclasses must ensure that the [SliverMultiBoxAdaptorParentData.index] field of
 void didFinishLayout()
 ```
 
-Called at the end of layout to indicate that layout is now complete.
+在布局结束时调用，表示布局现已完成。
 
 ### didStartLayout
 
@@ -81,7 +83,7 @@ Called at the end of layout to indicate that layout is now complete.
 void didStartLayout()
 ```
 
-Called at the beginning of layout to indicate that layout is about to occur.
+在布局开始时调用，表示布局即将进行。
 
 ### estimateMaxScrollOffset
 
@@ -95,9 +97,9 @@ double estimateMaxScrollOffset(
 })
 ```
 
-Called to estimate the total scrollable extents of this object.
+调用以估算此对象的总可滚动范围。
 
-Must return the total distance from the start of the child with the earliest possible index to the end of the child with the last possible index.
+必须返回从索引最小的子组件起点到索引最大的子组件终点之间的总距离。
 
 ### removeChild
 
@@ -105,11 +107,11 @@ Must return the total distance from the start of the child with the earliest pos
 void removeChild(RenderBox child)
 ```
 
-Remove the given child from the child list.
+从子组件列表中移除给定的子组件。
 
-Called by [RenderSliverMultiBoxAdaptor.collectGarbage], which itself is called from [RenderSliverMultiBoxAdaptor]'s `performLayout`.
+由 [RenderSliverMultiBoxAdaptor.collectGarbage] 调用，而后者本身由 [RenderSliverMultiBoxAdaptor] 的 `performLayout` 调用。
 
-The index of the given child can be obtained using the [RenderSliverMultiBoxAdaptor.indexOf] method, which reads it from the [SliverMultiBoxAdaptorParentData.index] field of the child's [RenderObject.parentData].
+给定子组件的索引可以通过 [RenderSliverMultiBoxAdaptor.indexOf] 方法获取，该方法从子组件的 [RenderObject.parentData] 中的 [SliverMultiBoxAdaptorParentData.index] 字段读取索引值。
 
 ### setDidUnderflow
 
@@ -117,9 +119,8 @@ The index of the given child can be obtained using the [RenderSliverMultiBoxAdap
 void setDidUnderflow(bool value)
 ```
 
-Called during layout to indicate whether this object provided insufficient children for the [RenderSliverMultiBoxAdaptor] to fill the [SliverConstraints.remainingPaintExtent].
+在布局期间调用，表示此对象提供的子组件是否不足以让 [RenderSliverMultiBoxAdaptor] 填满 [SliverConstraints.remainingPaintExtent]。
 
-Typically called unconditionally at the start of layout with false and then later called with true when the [RenderSliverMultiBoxAdaptor] fails to create a child required to fill the [SliverConstraints.remainingPaintExtent].
+通常在布局开始时无条件地以 false 调用，随后当 [RenderSliverMultiBoxAdaptor] 无法创建填满 [SliverConstraints.remainingPaintExtent] 所需的子组件时，再以 true 调用。
 
-Useful for subclasses to determine whether newly added children could affect the visible contents of the [RenderSliverMultiBoxAdaptor].
-
+这对子类判断新添加的子组件是否会影响 [RenderSliverMultiBoxAdaptor] 的可见内容很有用。

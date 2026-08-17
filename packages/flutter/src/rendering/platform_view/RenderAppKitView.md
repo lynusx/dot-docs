@@ -3,7 +3,7 @@ title: RenderAppKitView
 slug: RenderAppKitView-class
 ---
 
-A render object for a macOS platform view.
+用于 macOS 平台视图的渲染对象。
 
 ## 构造函数
 
@@ -17,5 +17,4 @@ RenderAppKitView({
 })
 ```
 
-Creates a render object for a macOS AppKitView.
-
+为 macOS AppKitView 创建一个渲染对象。

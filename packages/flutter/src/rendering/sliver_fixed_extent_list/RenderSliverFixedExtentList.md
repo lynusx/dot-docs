@@ -3,17 +3,17 @@ title: RenderSliverFixedExtentList
 slug: RenderSliverFixedExtentList-class
 ---
 
-A sliver that places multiple box children with the same main axis extent in a linear array.
+一个 Sliver，以线性数组的形式排列多个在主轴方向上具有相同范围的盒子子组件。
 
-[RenderSliverFixedExtentList] places its children in a linear array along the main axis starting at offset zero and without gaps. Each child is forced to have the [itemExtent] in the main axis and the [SliverConstraints.crossAxisExtent] in the cross axis.
+[RenderSliverFixedExtentList] 沿主轴方向以线性数组的形式排列其子组件，从偏移量零开始，且不留间隙。每个子组件在主轴方向上都被强制设置为 [itemExtent]，在交叉轴方向上则被强制设置为 [SliverConstraints.crossAxisExtent]。
 
-[RenderSliverFixedExtentList] is more efficient than [RenderSliverList] because [RenderSliverFixedExtentList] does not need to perform layout on its children to obtain their extent in the main axis.
+[RenderSliverFixedExtentList] 比 [RenderSliverList] 更高效，因为 [RenderSliverFixedExtentList] 无需对其子组件执行布局即可获得它们在主轴方向上的范围。
 
-See also:
+另请参阅：
 
-- [RenderSliverList], which does not require its children to have the same extent in the main axis.
-- [RenderSliverFillViewport], which determines the [itemExtent] based on [SliverConstraints.viewportMainAxisExtent].
-- [RenderSliverFillRemaining], which determines the [itemExtent] based on [SliverConstraints.remainingPaintExtent].
+- [RenderSliverList]，不要求其子组件在主轴方向上具有相同的范围。
+- [RenderSliverFillViewport]，根据 [SliverConstraints.viewportMainAxisExtent] 确定 [itemExtent]。
+- [RenderSliverFillRemaining]，根据 [SliverConstraints.remainingPaintExtent] 确定 [itemExtent]。
 
 ## 构造函数
 
@@ -26,5 +26,4 @@ RenderSliverFixedExtentList({
 })
 ```
 
-Creates a sliver that contains multiple box children that have a given extent in the main axis.
-
+创建一个包含多个盒子子组件的 Sliver，这些子组件在主轴方向上具有给定的范围。

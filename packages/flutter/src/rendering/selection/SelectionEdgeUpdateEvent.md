@@ -3,15 +3,15 @@ title: SelectionEdgeUpdateEvent
 slug: SelectionEdgeUpdateEvent-class
 ---
 
-Updates a selection edge.
+更新一个选区边缘。
 
-An active selection contains two edges, start and end. Use the [type] to determine which edge this event applies to. If the [type] is [SelectionEventType.startEdgeUpdate], the event updates start edge. If the [type] is [SelectionEventType.endEdgeUpdate], the event updates end edge.
+一个活动的选区包含两个边缘：起始和结束。使用 [type] 判断此事件适用于哪个边缘。如果 [type] 为 [SelectionEventType.startEdgeUpdate]，则该事件更新起始边缘；如果 [type] 为 [SelectionEventType.endEdgeUpdate]，则该事件更新结束边缘。
 
-The [globalPosition] contains the new offset of the edge.
+[globalPosition] 包含该边缘的新偏移量。
 
-The [granularity] contains the granularity that the selection edge should move by. Only [TextGranularity.character] and [TextGranularity.word] are currently supported.
+[granularity] 包含选区边缘应移动的粒度。目前仅支持 [TextGranularity.character] 和 [TextGranularity.word]。
 
-This event is dispatched when the framework detects [TapDragStartDetails] in [SelectionArea]'s gesture recognizers for mouse devices, or the selection handles have been dragged to new locations.
+当框架在 [SelectionArea] 的手势识别器中检测到鼠标设备的 [TapDragStartDetails]，或选择控点被拖动到新位置时，会分发此事件。
 
 ## 构造函数
 
@@ -24,11 +24,11 @@ const SelectionEdgeUpdateEvent.forEnd({
 })
 ```
 
-Creates a selection end edge update event.
+创建一个选区结束边缘更新事件。
 
-The [globalPosition] contains the new location of the selection end edge.
+[globalPosition] 包含选区结束边缘的新位置。
 
-The [granularity] contains the granularity which the selection edge should move by. This value defaults to [TextGranularity.character].
+[granularity] 包含选区边缘应移动的粒度，默认值为 [TextGranularity.character]。
 
 ### forStart
 
@@ -39,21 +39,22 @@ const SelectionEdgeUpdateEvent.forStart({
 })
 ```
 
-Creates a selection start edge update event.
+创建一个选区起始边缘更新事件。
 
-The [globalPosition] contains the location of the selection start edge.
+[globalPosition] 包含选区起始边缘的位置。
 
-The [granularity] contains the granularity which the selection edge should move by. This value defaults to [TextGranularity.character].
+[granularity] 包含选区边缘应移动的粒度，默认值为 [TextGranularity.character]。
 
 ## 实例属性
 
 ### globalPosition
-The new location of the selection edge.
+
+选区边缘的新位置。
 
 ### granularity
-The granularity for which the selection moves.
 
-Only [TextGranularity.character] and [TextGranularity.word] are currently supported.
+选区移动所使用的粒度。
 
-Defaults to [TextGranularity.character].
+目前仅支持 [TextGranularity.character] 和 [TextGranularity.word]。
 
+默认值为 [TextGranularity.character]。

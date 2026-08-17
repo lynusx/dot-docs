@@ -3,23 +3,23 @@ title: CustomClipper
 slug: CustomClipper-class
 ---
 
-An interface for providing custom clips.
+用于提供自定义裁剪的接口。
 
-This class is used by a number of clip widgets (e.g., [ClipRect] and [ClipPath]).
+许多裁剪组件（例如 [ClipRect] 和 [ClipPath]）都使用此类。
 
-The [getClip] method is called whenever the custom clip needs to be updated.
+每当自定义裁剪需要更新时，都会调用 [getClip] 方法。
 
-The [shouldReclip] method is called when a new instance of the class is provided, to check if the new instance actually represents different information.
+每当提供该类的新实例时，都会调用 [shouldReclip] 方法，以检查新实例是否真的代表了不同的信息。
 
-The most efficient way to update the clip provided by this class is to supply a `reclip` argument to the constructor of the [CustomClipper]. The custom object will listen to this animation and update the clip whenever the animation ticks, avoiding both the build and layout phases of the pipeline.
+更新此类所提供裁剪最高效的方式，是为 [CustomClipper] 的构造函数提供一个 `reclip` 参数。该自定义对象会监听这个动画，并在动画每次 tick 时更新裁剪，从而避免流水线中的构建和布局阶段。
 
-See also:
+另请参阅：
 
-- [ClipRect], which can be customized with a [CustomClipper<Rect>].
-- [ClipRRect], which can be customized with a [CustomClipper<RRect>].
-- [ClipOval], which can be customized with a [CustomClipper<Rect>].
-- [ClipPath], which can be customized with a [CustomClipper<Path>].
-- [ShapeBorderClipper], for specifying a clip path using a [ShapeBorder].
+- [ClipRect]，可用 [CustomClipper<Rect>] 自定义。
+- [ClipRRect]，可用 [CustomClipper<RRect>] 自定义。
+- [ClipOval]，可用 [CustomClipper<Rect>] 自定义。
+- [ClipPath]，可用 [CustomClipper<Path>] 自定义。
+- [ShapeBorderClipper]，用于借助 [ShapeBorder] 指定裁剪路径。
 
 ## 构造函数
 
@@ -29,9 +29,9 @@ See also:
 const CustomClipper({Listenable? reclip})
 ```
 
-Creates a custom clipper.
+创建一个自定义裁剪器。
 
-The clipper will update its clip whenever [reclip] notifies its listeners.
+每当 [reclip] 通知其监听器时，该裁剪器就会更新其裁剪。
 
 ## 实例方法
 
@@ -42,9 +42,9 @@ void addListener(VoidCallback listener)
 ```
 
 override
-Register a closure to be notified when it is time to reclip.
+注册一个闭包，在需要重新裁剪时收到通知。
 
-The [CustomClipper] implementation merely forwards to the same method on the [Listenable] provided to the constructor in the `reclip` argument, if it was not null.
+如果构造函数的 `reclip` 参数不为 null，[CustomClipper] 的实现只是将调用转发给该 [Listenable] 上的同名方法。
 
 ### getApproximateClipRect
 
@@ -52,9 +52,9 @@ The [CustomClipper] implementation merely forwards to the same method on the [Li
 Rect getApproximateClipRect(Size size)
 ```
 
-Returns an approximation of the clip returned by [getClip], as an axis-aligned Rect. This is used by the semantics layer to determine whether widgets should be excluded.
+返回 [getClip] 所返回裁剪的近似值，以一个轴对齐的 Rect 表示。语义层用它来判断组件是否应被排除。
 
-By default, this returns a rectangle that is the same size as the RenderObject. If getClip returns a shape that is roughly the same size as the RenderObject (e.g. it's a rounded rectangle with very small arcs in the corners), then this may be adequate.
+默认情况下，此方法返回一个与 RenderObject 尺寸相同的矩形。如果 getClip 返回的形状与 RenderObject 大致相同（例如，一个圆角只是很小的弧度的圆角矩形），那么这个默认值可能就足够了。
 
 ### getClip
 
@@ -62,7 +62,7 @@ By default, this returns a rectangle that is the same size as the RenderObject. 
 T getClip(Size size)
 ```
 
-Returns a description of the clip given that the render object being clipped is of the given size.
+在被裁剪的渲染对象具有给定尺寸的前提下，返回该裁剪的描述。
 
 ### removeListener
 
@@ -71,9 +71,9 @@ void removeListener(VoidCallback listener)
 ```
 
 override
-Remove a previously registered closure from the list of closures that the object notifies when it is time to reclip.
+从需要重新裁剪时通知的闭包列表中移除先前注册的闭包。
 
-The [CustomClipper] implementation merely forwards to the same method on the [Listenable] provided to the constructor in the `reclip` argument, if it was not null.
+如果构造函数的 `reclip` 参数不为 null，[CustomClipper] 的实现只是将调用转发给该 [Listenable] 上的同名方法。
 
 ### shouldReclip
 
@@ -81,11 +81,10 @@ The [CustomClipper] implementation merely forwards to the same method on the [Li
 bool shouldReclip(covariant CustomClipper<T> oldClipper)
 ```
 
-Called whenever a new instance of the custom clipper delegate class is provided to the clip object, or any time that a new clip object is created with a new instance of the custom clipper delegate class (which amounts to the same thing, because the latter is implemented in terms of the former).
+每当向裁剪对象提供自定义裁剪委托类的新实例时，或每当使用自定义裁剪委托类的新实例创建新的裁剪对象时（这两者实际上是一回事，因为后者是基于前者实现的），都会调用此方法。
 
-If the new instance represents different information than the old instance, then the method should return true, otherwise it should return false.
+如果新实例所代表的信息与旧实例不同，则此方法应返回 true，否则应返回 false。
 
-If the method returns false, then the [getClip] call might be optimized away.
+如果该方法返回 false，则 [getClip] 调用可能会被优化掉。
 
-It's possible that the [getClip] method will get called even if [shouldReclip] returns false or if the [shouldReclip] method is never called at all (e.g. if the box changes size).
-
+即使 [shouldReclip] 返回 false，或者 [shouldReclip] 方法从未被调用过（例如盒子改变了大小），[getClip] 方法仍可能被调用。

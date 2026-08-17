@@ -3,10 +3,10 @@ title: TreeSliverNodeParentData
 slug: TreeSliverNodeParentData-class
 ---
 
-Used to pass information down to [RenderTreeSliver].
+用于将信息向下传递给 [RenderTreeSliver]。
 
 ## 实例属性
 
 ### depth
-The depth of the node, used by [RenderTreeSliver] to offset children by by the [TreeSliverIndentationType].
 
+该节点的深度，[RenderTreeSliver] 用它按 [TreeSliverIndentationType] 对子级进行偏移。

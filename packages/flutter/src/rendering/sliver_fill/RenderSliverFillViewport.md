@@ -3,15 +3,15 @@ title: RenderSliverFillViewport
 slug: RenderSliverFillViewport-class
 ---
 
-A sliver that contains multiple box children that each fill the viewport.
+一个 sliver，包含多个各自填满视口的 box 子级。
 
-[RenderSliverFillViewport] places its children in a linear array along the main axis. Each child is sized to fill the viewport, both in the main and cross axis. A [viewportFraction] factor can be provided to size the children to a multiple of the viewport's main axis dimension (typically a fraction less than 1.0).
+[RenderSliverFillViewport] 沿主轴方向将其子级排列成一个线性数组。每个子级的尺寸都会调整为在主轴和交叉轴方向上都填满视口。可以提供 [viewportFraction] 系数，将子级尺寸调整为视口主轴维度的某个倍数（通常是小于 1.0 的分数）。
 
-See also:
+另请参阅：
 
-- [RenderSliverFillRemaining], which sizes the children based on the remaining space rather than the viewport itself.
-- [RenderSliverFixedExtentList], which has a configurable [itemExtent].
-- [RenderSliverList], which does not require its children to have the same extent in the main axis.
+- [RenderSliverFillRemaining]，根据剩余空间而非视口本身来确定子级的尺寸。
+- [RenderSliverFixedExtentList]，拥有可配置的 [itemExtent]。
+- [RenderSliverList]，不要求其子级在主轴方向上拥有相同的尺寸。
 
 ## 构造函数
 
@@ -25,19 +25,20 @@ RenderSliverFillViewport({
 })
 ```
 
-Creates a sliver that contains multiple box children that each fill the viewport.
+创建一个 sliver，包含多个各自填满视口的 box 子级。
 
 ## 实例属性
 
 ### allowImplicitScrolling
+
 no setter
 {@macro flutter.widgets.PageView.allowImplicitScrolling}
 
-This is typically used by assistive technologies, such as screen readers.
+这通常由屏幕阅读器等辅助技术使用。
 
 ### viewportFraction
+
 no setter
-The fraction of the viewport that each child should fill in the main axis.
+每个子级在主轴方向上应填满的视口比例。
 
-If this fraction is less than 1.0, more than one child will be visible at once. If this fraction is greater than 1.0, each child will be larger than the viewport in the main axis.
-
+如果此比例小于 1.0，会同时显示多个子级。如果此比例大于 1.0，每个子级在主轴方向上都会大于视口本身。

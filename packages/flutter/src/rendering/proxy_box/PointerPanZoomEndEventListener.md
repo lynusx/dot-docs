@@ -8,7 +8,6 @@ typedef PointerPanZoomEndEventListener =
     void Function(PointerPanZoomEndEvent event)
 ```
 
-Signature for listening to [PointerPanZoomEndEvent] events.
+用于监听 [PointerPanZoomEndEvent] 事件的函数签名。
 
-Used by [Listener] and [RenderPointerListener].
-
+由 [Listener] 和 [RenderPointerListener] 使用。

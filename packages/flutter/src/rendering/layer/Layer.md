@@ -3,23 +3,23 @@ title: Layer
 slug: Layer-class
 ---
 
-A composited layer.
+一个组合图层（composited layer）。
 
-During painting, the render tree generates a tree of composited layers that are uploaded into the engine and displayed by the compositor. This class is the base class for all composited layers.
+在绘制过程中，渲染树会生成一棵组合图层树，这些图层会被上传到引擎并由合成器（compositor）显示。此类是所有组合图层的基类。
 
-Most layers can have their properties mutated, and layers can be moved to different parents. The scene must be explicitly recomposited after such changes are made; the layer tree does not maintain its own dirty state.
+大多数图层的属性都可以被修改，图层也可以被移动到不同的父节点下。做出此类更改后，必须显式地重新合成场景；图层树本身并不维护自己的脏状态（dirty state）。
 
-To composite the tree, create a [ui.SceneBuilder] object using [RendererBinding.createSceneBuilder], pass it to the root [Layer] object's [addToScene] method, and then call [ui.SceneBuilder.build] to obtain a [ui.Scene]. A [ui.Scene] can then be painted using [ui.FlutterView.render].
+要合成整棵图层树，请使用 [RendererBinding.createSceneBuilder] 创建一个 [ui.SceneBuilder] 对象，将其传给根 [Layer] 对象的 [addToScene] 方法，然后调用 [ui.SceneBuilder.build] 获取一个 [ui.Scene]。之后可以使用 [ui.FlutterView.render] 绘制该 [ui.Scene]。
 
-## Memory
+## 内存
 
-Layers retain resources between frames to speed up rendering. A layer will retain these resources until all [LayerHandle]s referring to the layer have nulled out their references.
+图层会在帧与帧之间保留资源以加快渲染速度。一个图层会一直保留这些资源，直到所有引用该图层的 [LayerHandle] 都将其引用置空。
 
-Layers must not be used after disposal. If a RenderObject needs to maintain a layer for later usage, it must create a handle to that layer. This is handled automatically for the [RenderObject.layer] property, but additional layers must use their own [LayerHandle].
+图层在被释放（dispose）后不得再被使用。如果某个 RenderObject 需要保留一个图层供后续使用，就必须为该图层创建一个句柄（handle）。对于 [RenderObject.layer] 属性，这一过程会自动处理，但额外的图层必须使用自己的 [LayerHandle]。
 
 {@tool snippet}
 
-This [RenderObject] is a repaint boundary that pushes an additional [ClipRectLayer].
+以下这个 [RenderObject] 是一个重绘边界（repaint boundary），它会推入一个额外的 [ClipRectLayer]。
 
 ```dart
 class ClippingRenderObject extends RenderBox {
@@ -46,10 +46,11 @@ class ClippingRenderObject extends RenderBox {
   }
 }
 ```
-{@end-tool}
-See also:
 
-- [RenderView.compositeFrame], which implements this recomposition protocol for painting [RenderObject] trees on the display.
+{@end-tool}
+另请参阅：
+
+- [RenderView.compositeFrame]，它实现了在显示器上绘制 [RenderObject] 树的这套重新合成协议。
 
 ## 构造函数
 
@@ -59,99 +60,113 @@ See also:
 Layer()
 ```
 
-Creates an instance of Layer.
+创建一个 Layer 实例。
 
 ## 实例属性
 
 ### alwaysNeedsAddToScene
+
 no setter
-Subclasses may override this to true to disable retained rendering.
+子类可以将此项重写为 true，以禁用保留渲染（retained rendering）。
 
 ### attached
+
 no setter
-Whether the layer tree containing this layer is attached to an owner.
+包含此图层的图层树是否已附加到某个所有者（owner）上。
 
-This becomes true during the call to [attach].
+在调用 [attach] 期间，此值变为 true。
 
-This becomes false during the call to [detach].
+在调用 [detach] 期间，此值变为 false。
 
 ### debugCreator
-The object responsible for creating this layer.
 
-Defaults to the value of [RenderObject.debugCreator] for the render object that created this layer. Used in debug messages.
+负责创建此图层的对象。
+
+默认值为创建此图层的渲染对象的 [RenderObject.debugCreator] 值。用于调试信息。
 
 ### debugDisposed
-no setter
-If asserts are enabled, returns whether [dispose] has been called since the last time any retained resources were created.
 
-Throws an exception if asserts are disabled.
+no setter
+如果启用了断言，返回自上次创建任何保留资源以来 [dispose] 是否已被调用。
+
+如果禁用了断言，则抛出异常。
 
 ### debugHandleCount
-no setter
-Returns the number of objects holding a [LayerHandle] to this layer.
 
-This method throws if asserts are disabled.
+no setter
+返回持有此图层的 [LayerHandle] 的对象数量。
+
+如果禁用了断言，此方法会抛出异常。
 
 ### debugSubtreeNeedsAddToScene
-no setter
-Whether this or any descendant layer in the subtree needs [addToScene].
 
-This is for debug and test purpose only. It only becomes valid after calling [updateSubtreeNeedsAddToScene].
+no setter
+此图层或其子树中的任何后代图层是否需要 [addToScene]。
+
+此属性仅用于调试和测试，只有在调用 [updateSubtreeNeedsAddToScene] 之后才有效。
 
 ### depth
+
 no setter
-The depth of this layer in the layer tree.
+此图层在图层树中的深度。
 
-The depth of nodes in a tree monotonically increases as you traverse down the tree.  There's no guarantee regarding depth between siblings.
+树中节点的深度会随着向下遍历而单调递增，但兄弟节点之间的深度没有任何保证。
 
-The depth is used to ensure that nodes are processed in depth order.
+深度用于确保节点按深度顺序被处理。
 
 ### engineLayer
+
 no setter
-Stores the engine layer created for this layer in order to reuse engine resources across frames for better app performance.
+存储为此图层创建的引擎图层，以便跨帧复用引擎资源，从而提升应用性能。
 
-This value may be passed to [ui.SceneBuilder.addRetained] to communicate to the engine that nothing in this layer or any of its descendants changed. The native engine could, for example, reuse the texture rendered in a previous frame. The web engine could, for example, reuse the HTML DOM nodes created for a previous frame.
+此值可以传给 [ui.SceneBuilder.addRetained]，以告知引擎此图层及其所有后代均未发生变化。原生引擎可能借此复用上一帧渲染的纹理；Web 引擎可能借此复用上一帧创建的 HTML DOM 节点。
 
-This value may be passed as `oldLayer` argument to a "push" method to communicate to the engine that a layer is updating a previously rendered layer. The web engine could, for example, update the properties of previously rendered HTML DOM nodes rather than creating new nodes.
+此值也可以作为 `oldLayer` 参数传给某个 "push" 方法，以告知引擎某图层正在更新一个先前渲染过的图层。Web 引擎可能借此更新先前渲染的 HTML DOM 节点的属性，而不是创建新节点。
 
 ### engineLayer
-Sets the engine layer used to render this layer.
 
-Typically this field is set to the value returned by [addToScene], which in turn returns the engine layer produced by one of [ui.SceneBuilder]'s "push" methods, such as [ui.SceneBuilder.pushOpacity].
+设置用于渲染此图层的引擎图层。
+
+通常此字段会被设为 [addToScene] 的返回值，而该返回值又来自 [ui.SceneBuilder] 某个 "push" 方法（例如 [ui.SceneBuilder.pushOpacity]）产生的引擎图层。
 
 ### nextSibling
+
 no setter
-This layer's next sibling in the parent layer's child list.
+此图层在父图层子节点列表中的下一个兄弟节点。
 
 ### owner
+
 no setter
-The owner for this layer (null if unattached).
+此图层的所有者（未附加时为空）。
 
-The entire layer tree that this layer belongs to will have the same owner.
+此图层所属的整棵图层树都共享同一个所有者。
 
-Typically the owner is a [RenderView].
+所有者通常是一个 [RenderView]。
 
 ### parent
+
 no setter
-This layer's parent in the layer tree.
+此图层在图层树中的父节点。
 
-The [parent] of the root node in the layer tree is null.
+图层树中根节点的 [parent] 为空。
 
-Only subclasses of [ContainerLayer] can have children in the layer tree. All other layer classes are used for leaves in the layer tree.
+只有 [ContainerLayer] 的子类才能在图层树中拥有子节点。其他所有图层类都只用作图层树中的叶子节点。
 
 ### previousSibling
+
 no setter
-This layer's previous sibling in the parent layer's child list.
+此图层在父图层子节点列表中的上一个兄弟节点。
 
 ### subtreeHasCompositionCallbacks
+
 no setter
-Whether the subtree rooted at this layer has any composition callback observers.
+以此图层为根的子树中是否有任何合成回调观察者（composition callback observers）。
 
-This only evaluates to true if the subtree rooted at this node has observers. For example, it may evaluate to true on a parent node but false on a child if the parent has observers but the child does not.
+只有当以此节点为根的子树中存在观察者时，此值才为 true。举例来说，如果父节点有观察者而子节点没有，那么此值在父节点上可能为 true，而在子节点上为 false。
 
-See also:
+另请参阅：
 
-- [Layer.addCompositionCallback].
+- [Layer.addCompositionCallback]。
 
 ## 实例方法
 
@@ -161,18 +176,18 @@ See also:
 VoidCallback addCompositionCallback(CompositionCallback callback)
 ```
 
-Adds a callback for when the layer tree that this layer is part of gets composited, or when it is detached and will not be rendered again.
+添加一个回调函数，在此图层所属的图层树被合成时，或者在该图层被分离（detach）且不会再被渲染时触发。
 
-This callback will fire even if an ancestor layer is added with retained rendering, meaning that it will fire even if this layer gets added to the scene via some call to [ui.SceneBuilder.addRetained] on one of its ancestor layers.
+即使某个祖先图层是以保留渲染方式添加的，此回调也会触发，也就是说，即使此图层是通过其某个祖先图层上对 [ui.SceneBuilder.addRetained] 的某次调用被添加到场景中的，此回调依然会触发。
 
-The callback receives a reference to this layer. The recipient must not mutate the layer during the scope of the callback, but may traverse the tree to find information about the current transform or clip. The layer may not be [attached] anymore in this state, but even if it is detached it may still have an also detached parent it can visit.
+该回调会收到此图层的引用。接收方在回调作用域内不得修改此图层，但可以遍历图层树以获取当前变换或裁剪的相关信息。此时该图层可能已不再处于 [attached] 状态，但即使已分离，它可能仍有一个同样已分离、可供访问的父节点。
 
-If new callbacks are added or removed within the [callback], the new callbacks will fire (or stop firing) on the _next_ compositing event.
+如果在 [callback] 内部添加或移除了新的回调，这些新回调会在 _下一次_ 合成事件时开始（或停止）触发。
 
 {@template flutter.rendering.Layer.compositionCallbacks}
-Composition callbacks are useful in place of pushing a layer that would otherwise try to observe the layer tree without actually affecting compositing. For example, a composition callback may be used to observe the total transform and clip of the current container layer to determine whether a render object drawn into it is visible or not.
+合成回调很有用，可以代替推入一个本来只是想观察图层树、而不实际影响合成过程的图层。举例来说，合成回调可用于观察当前容器图层的总变换和裁剪，以判断绘制在其中的渲染对象是否可见。
 
-Calling the returned callback will remove [callback] from the composition callbacks.
+调用返回的回调函数会将 [callback] 从合成回调列表中移除。
 {@endtemplate}
 
 ### addToScene
@@ -181,7 +196,7 @@ Calling the returned callback will remove [callback] from the composition callba
 void addToScene(ui.SceneBuilder builder)
 ```
 
-Override this method to upload this layer to the engine.
+重写此方法以将此图层上传到引擎。
 
 ### attach
 
@@ -189,11 +204,11 @@ Override this method to upload this layer to the engine.
 void attach(covariant Object owner)
 ```
 
-Mark this layer as attached to the given owner.
+将此图层标记为已附加到给定的所有者上。
 
-Typically called only from the [parent]'s [attach] method, and by the [owner] to mark the root of a tree as attached.
+通常只应由 [parent] 的 [attach] 方法调用，也可由 [owner] 用于将树的根节点标记为已附加。
 
-Subclasses with children should override this method to [attach] all their children to the same [owner] after calling the inherited method, as in `super.attach(owner)`.
+有子节点的子类应重写此方法，在调用继承方法（即 `super.attach(owner)`）之后，将其所有子节点 [attach] 到同一个 [owner] 上。
 
 ### debugMarkClean
 
@@ -201,9 +216,9 @@ Subclasses with children should override this method to [attach] all their child
 void debugMarkClean()
 ```
 
-Mark that this layer is in sync with engine.
+将此图层标记为已与引擎同步。
 
-This is for debugging and testing purposes only. In release builds this method has no effect.
+此方法仅用于调试和测试目的，在发布版本构建中此方法不起任何作用。
 
 ### describeClipBounds
 
@@ -211,7 +226,7 @@ This is for debugging and testing purposes only. In release builds this method h
 Rect? describeClipBounds()
 ```
 
-Describes the clip that would be applied to contents of this layer, if any.
+描述将应用于此图层内容的裁剪范围（如果有的话）。
 
 ### detach
 
@@ -219,11 +234,11 @@ Describes the clip that would be applied to contents of this layer, if any.
 void detach()
 ```
 
-Mark this layer as detached from its owner.
+将此图层标记为已从其所有者分离。
 
-Typically called only from the [parent]'s [detach], and by the [owner] to mark the root of a tree as detached.
+通常只应由 [parent] 的 [detach] 调用，也可由 [owner] 用于将树的根节点标记为已分离。
 
-Subclasses with children should override this method to [detach] all their children after calling the inherited method, as in `super.detach()`.
+有子节点的子类应重写此方法，在调用继承方法（即 `super.detach()`）之后，将其所有子节点都 [detach]。
 
 ### dispose
 
@@ -231,15 +246,15 @@ Subclasses with children should override this method to [detach] all their child
 void dispose()
 ```
 
-Clears any retained resources that this layer holds.
+清除此图层持有的所有保留资源。
 
-This method must dispose resources such as [ui.EngineLayer] and [ui.Picture] objects. The layer is still usable after this call, but any graphics related resources it holds will need to be recreated.
+此方法必须释放诸如 [ui.EngineLayer] 和 [ui.Picture] 之类的资源。调用此方法后，此图层仍然可用，但其持有的任何与图形相关的资源都需要重新创建。
 
-This method _only_ disposes resources for this layer. For example, if it is a [ContainerLayer], it does not dispose resources of any children. However, [ContainerLayer]s do remove any children they have when this method is called, and if this layer was the last holder of a removed child handle, the child may recursively clean up its resources.
+此方法 _仅_ 释放此图层自身的资源。举例来说，如果此图层是一个 [ContainerLayer]，它不会释放任何子节点的资源。不过，调用此方法时，[ContainerLayer] 确实会移除它拥有的所有子节点，如果此图层是某个被移除子节点句柄的最后一个持有者，那么该子节点可能会递归地清理自己的资源。
 
-This method automatically gets called when all outstanding [LayerHandle]s are disposed. [LayerHandle] objects are typically held by the [parent] layer of this layer and any [RenderObject]s that participated in creating it.
+当所有未处理的 [LayerHandle] 都被释放时，此方法会被自动调用。[LayerHandle] 对象通常由此图层的 [parent] 图层，以及参与创建它的任何 [RenderObject] 持有。
 
-After calling this method, the object is unusable.
+调用此方法后，该对象将不可再用。
 
 ### find
 
@@ -247,20 +262,20 @@ After calling this method, the object is unusable.
 S? find(Offset localPosition)
 ```
 
-Search this layer and its subtree for the first annotation of type `S` under the point described by `localPosition`.
+在此图层及其子树中搜索位于 `localPosition` 所描述的点下方、类型为 `S` 的第一个标注。
 
-Returns null if no matching annotations are found.
+如果未找到匹配的标注，则返回空。
 
-By default this method calls [findAnnotations] with `onlyFirst: true` and returns the annotation of the first result. Prefer overriding [findAnnotations] instead of this method, because during an annotation search, only [findAnnotations] is recursively called, while custom behavior in this method is ignored.
+默认情况下，此方法以 `onlyFirst: true` 调用 [findAnnotations]，并返回结果中的第一个标注。相比重写此方法，更推荐重写 [findAnnotations]，因为在标注搜索过程中，只有 [findAnnotations] 会被递归调用，此方法中的自定义行为会被忽略。
 
-## About layer annotations
+## 关于图层标注
 
 {@macro flutter.rendering.Layer.findAnnotations.aboutAnnotations}
 
-See also:
+另请参阅：
 
-- [findAllAnnotations], which is similar but returns all annotations found at the given position.
-- [AnnotatedRegionLayer], for placing values in the layer tree.
+- [findAllAnnotations]，与此方法类似，但会返回在给定位置找到的所有标注。
+- [AnnotatedRegionLayer]，用于在图层树中放置值。
 
 ### findAllAnnotations
 
@@ -268,20 +283,20 @@ See also:
 AnnotationResult<S> findAllAnnotations(Offset localPosition)
 ```
 
-Search this layer and its subtree for all annotations of type `S` under the point described by `localPosition`.
+在此图层及其子树中搜索位于 `localPosition` 所描述的点下方、类型为 `S` 的所有标注。
 
-Returns a result with empty entries if no matching annotations are found.
+如果未找到匹配的标注，则返回一个条目为空的结果。
 
-By default this method calls [findAnnotations] with `onlyFirst: false` and returns the annotations of its result. Prefer overriding [findAnnotations] instead of this method, because during an annotation search, only [findAnnotations] is recursively called, while custom behavior in this method is ignored.
+默认情况下，此方法以 `onlyFirst: false` 调用 [findAnnotations]，并返回其结果中的标注。相比重写此方法，更推荐重写 [findAnnotations]，因为在标注搜索过程中，只有 [findAnnotations] 会被递归调用，此方法中的自定义行为会被忽略。
 
-## About layer annotations
+## 关于图层标注
 
 {@macro flutter.rendering.Layer.findAnnotations.aboutAnnotations}
 
-See also:
+另请参阅：
 
-- [find], which is similar but returns the first annotation found at the given position.
-- [AnnotatedRegionLayer], for placing values in the layer tree.
+- [find]，与此方法类似，但返回在给定位置找到的第一个标注。
+- [AnnotatedRegionLayer]，用于在图层树中放置值。
 
 ### findAnnotations
 
@@ -293,31 +308,31 @@ bool findAnnotations(
 })
 ```
 
-Search this layer and its subtree for annotations of type `S` at the location described by `localPosition`.
+在此图层及其子树中搜索位于 `localPosition` 所描述位置的类型为 `S` 的标注。
 
-This method is called by the default implementation of [find] and [findAllAnnotations]. Override this method to customize how the layer should search for annotations, or if the layer has its own annotations to add.
+此方法由 [find] 和 [findAllAnnotations] 的默认实现调用。重写此方法可以自定义图层应如何搜索标注，或者在图层需要添加自己的标注时使用。
 
-The default implementation always returns `false`, which means neither the layer nor its children has annotations, and the annotation search is not absorbed either (see below for explanation).
+默认实现始终返回 `false`，这意味着此图层及其子节点都没有标注，并且此次标注搜索也不会被吸收（absorbed，说明见下文）。
 
-## About layer annotations
+## 关于图层标注
 
 {@template flutter.rendering.Layer.findAnnotations.aboutAnnotations}
-An annotation is an optional object of any type that can be carried with a layer. An annotation can be found at a location as long as the owner layer contains the location and is walked to.
+标注（annotation）是一个可选的任意类型对象，可以随图层一起携带。只要拥有该标注的图层包含目标位置且被遍历到，就可以在该位置找到该标注。
 
-The annotations are searched by first visiting each child recursively, then this layer, resulting in an order from visually front to back. Annotations must meet the given restrictions, such as type and position.
+搜索标注时，会先递归访问每个子节点，然后才访问此图层本身，因此搜索顺序是从视觉上的前面到后面。标注必须满足给定的限制条件，例如类型和位置。
 
-The common way for a value to be found here is by pushing an [AnnotatedRegionLayer] into the layer tree, or by adding the desired annotation by overriding [findAnnotations].
+在此处找到某个值的常见方式，是向图层树中推入一个 [AnnotatedRegionLayer]，或者通过重写 [findAnnotations] 添加所需的标注。
 {@endtemplate}
 
-## Parameters and return value
+## 参数与返回值
 
-The [result] parameter is where the method outputs the resulting annotations. New annotations found during the walk are added to the tail.
+[result] 参数是此方法输出结果标注的位置。在遍历过程中找到的新标注会被添加到末尾。
 
-The [onlyFirst] parameter indicates that, if true, the search will stop when it finds the first qualified annotation; otherwise, it will walk the entire subtree.
+[onlyFirst] 参数表示：如果为 true，搜索会在找到第一个符合条件的标注后停止；否则会遍历整个子树。
 
-The return value indicates the opacity of this layer and its subtree at this position. If it returns true, then this layer's parent should skip the children behind this layer. In other words, it is opaque to this type of annotation and has absorbed the search so that its siblings behind it are not aware of the search. If the return value is false, then the parent might continue with other siblings.
+返回值表示此图层及其子树在该位置的不透明度。如果返回 true，则此图层的父节点应跳过位于此图层后方的其他子节点。换句话说，此图层对该类型的标注是不透明的，并已吸收了此次搜索，使得位于其后方的兄弟节点不会感知到此次搜索。如果返回值为 false，则父节点可能会继续搜索其他兄弟节点。
 
-The return value does not affect whether the parent adds its own annotations; in other words, if a layer is supposed to add an annotation, it will always add it even if its children are opaque to this type of annotation. However, the opacity that the parents return might be affected by their children, hence making all of its ancestors opaque to this type of annotation.
+返回值不会影响父节点是否添加自己的标注；换句话说，如果某个图层本应添加一个标注，即使其子节点对该类型标注是不透明的，它仍然总会添加该标注。不过，父节点返回的不透明度可能会受其子节点影响，从而使其所有祖先节点对该类型的标注也变为不透明。
 
 ### markNeedsAddToScene
 
@@ -325,7 +340,7 @@ The return value does not affect whether the parent adds its own annotations; in
 void markNeedsAddToScene()
 ```
 
-Mark that this layer has changed and [addToScene] needs to be called.
+将此图层标记为已发生变化，需要调用 [addToScene]。
 
 ### redepthChildren
 
@@ -333,9 +348,9 @@ Mark that this layer has changed and [addToScene] needs to be called.
 void redepthChildren()
 ```
 
-Adjust the [depth] of this node's children, if any.
+调整此节点的子节点（如果有的话）的 [depth]。
 
-Override this method in subclasses with child nodes to call [ContainerLayer.redepthChild] for each child. Do not call this method directly.
+有子节点的子类应重写此方法，为每个子节点调用 [ContainerLayer.redepthChild]。不要直接调用此方法。
 
 ### remove
 
@@ -343,9 +358,9 @@ Override this method in subclasses with child nodes to call [ContainerLayer.rede
 void remove()
 ```
 
-Removes this layer from its parent layer's child list.
+将此图层从其父图层的子节点列表中移除。
 
-This has no effect if the layer's parent is already null.
+如果此图层的父节点已经为空，则此方法不起任何作用。
 
 ### supportsRasterization
 
@@ -353,11 +368,11 @@ This has no effect if the layer's parent is already null.
 bool supportsRasterization()
 ```
 
-Whether or not this layer, or any child layers, can be rasterized with [ui.Scene.toImage] or [ui.Scene.toImageSync].
+此图层或其任何子图层是否可以通过 [ui.Scene.toImage] 或 [ui.Scene.toImageSync] 进行栅格化（rasterize）。
 
-If `false`, calling the above methods may yield an image which is incomplete.
+如果为 `false`，调用上述方法可能会得到不完整的图像。
 
-This value may change throughout the lifetime of the object, as the child layers themselves are added or removed.
+在此对象的生命周期内，随着子图层本身被添加或移除，此值可能会发生变化。
 
 ### updateSubtreeNeedsAddToScene
 
@@ -365,13 +380,12 @@ This value may change throughout the lifetime of the object, as the child layers
 void updateSubtreeNeedsAddToScene()
 ```
 
-Traverses the layer subtree starting from this layer and determines whether it needs [addToScene].
+从此图层开始遍历图层子树，判断其是否需要 [addToScene]。
 
-A layer needs [addToScene] if any of the following is true:
+如果满足以下任一条件，则此图层需要 [addToScene]：
 
-- [alwaysNeedsAddToScene] is true.
-- [markNeedsAddToScene] has been called.
-- Any of its descendants need [addToScene].
+- [alwaysNeedsAddToScene] 为 true。
+- [markNeedsAddToScene] 已被调用。
+- 其任何后代节点需要 [addToScene]。
 
-[ContainerLayer] overrides this method to recursively call it on its children.
-
+[ContainerLayer] 重写了此方法，会对其子节点递归调用此方法。

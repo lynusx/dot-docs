@@ -3,11 +3,11 @@ title: DebugOverflowIndicatorMixin
 slug: DebugOverflowIndicatorMixin-mixin
 ---
 
-An mixin indicator that is drawn when a [RenderObject] overflows its container.
+当 [RenderObject] 溢出其容器时绘制的一种混入指示器。
 
-This is used by some RenderObjects that are containers to show where, and by how much, their children overflow their containers. These indicators are typically only shown in a debug build (where the call to [paintOverflowIndicator] is surrounded by an assert).
+某些作为容器的 RenderObject 会使用它来显示其子级在何处、以多大程度溢出了容器。这些指示器通常只在调试构建中显示（对 [paintOverflowIndicator] 的调用被包裹在断言中）。
 
-This class will also print a debug message to the console when the container overflows. It will print on the first occurrence, and once after each time that [reassemble] is called.
+当容器溢出时，此类还会向控制台打印一条调试消息。它会在首次发生溢出时打印，此后每次调用 [reassemble] 后也会打印一次。
 
 {@tool snippet}
 
@@ -42,11 +42,12 @@ class MyRenderObject extends RenderAligningShiftedBox with DebugOverflowIndicato
   }
 }
 ```
+
 {@end-tool}
 
-See also:
+另请参阅：
 
-- [RenderConstraintsTransformBox] and [RenderFlex] for examples of classes that use this indicator mixin.
+- [RenderConstraintsTransformBox] 和 [RenderFlex]，均为使用此指示器混入的类的示例。
 
 ## 实例方法
 
@@ -62,9 +63,9 @@ void paintOverflowIndicator(
 })
 ```
 
-To be called when the overflow indicators should be painted.
+应在需要绘制溢出指示器时调用。
 
-Typically only called if there is an overflow, and only from within a debug build.
+通常只在发生溢出时调用，且仅在调试构建中调用。
 
-See example code in [DebugOverflowIndicatorMixin] documentation.
-
+示例代码请参阅 [DebugOverflowIndicatorMixin] 文档。
+</content>

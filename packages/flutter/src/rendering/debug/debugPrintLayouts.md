@@ -3,16 +3,15 @@ title: debugPrintLayouts
 slug: debugPrintLayouts-variable
 ---
 
-Log the dirty render objects that are laid out each frame.
+记录每帧被布局的脏渲染对象。
 
-Combined with [debugPrintBeginFrameBanner], this allows you to distinguish layouts triggered by the initial mounting of a render tree (e.g. in a call to [runApp]) from the regular layouts triggered by the pipeline.
+与 [debugPrintBeginFrameBanner] 结合使用，可以将渲染树初始挂载（例如在 [runApp] 调用中）所触发的布局，与管线正常触发的布局区分开来。
 
-Combined with [debugPrintMarkNeedsLayoutStacks], this lets you watch a render object's dirty/clean lifecycle.
+与 [debugPrintMarkNeedsLayoutStacks] 结合使用，可以观察渲染对象的脏／净生命周期变化。
 
-See also:
+另请参阅：
 
-- [debugProfileLayoutsEnabled], which does something similar for layout but using the timeline view.
-- [debugProfilePaintsEnabled], which does something similar for painting but using the timeline view.
-- [debugPrintRebuildDirtyWidgets], which does something similar for widgets being rebuilt.
-- The discussion at [RendererBinding.drawFrame].
-
+- [debugProfileLayoutsEnabled]，为布局执行类似操作，但使用时间线视图呈现。
+- [debugProfilePaintsEnabled]，为绘制执行类似操作，但使用时间线视图呈现。
+- [debugPrintRebuildDirtyWidgets]，为正在重建的组件执行类似操作。
+- [RendererBinding.drawFrame] 处的相关讨论。

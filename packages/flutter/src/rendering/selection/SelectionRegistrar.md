@@ -3,16 +3,17 @@ title: SelectionRegistrar
 slug: SelectionRegistrar-class
 ---
 
-A registrar that keeps track of [Selectable]s in the subtree.
+一个注册器，用于跟踪子树中的 [Selectable]。
 
-A [Selectable] is only included in the [SelectableRegion] if they are registered with a [SelectionRegistrar]. Once a [Selectable] is registered, it will receive [SelectionEvent]s in [SelectionHandler.dispatchSelectionEvent].
+只有向 [SelectionRegistrar] 注册的 [Selectable] 才会被包含在 [SelectableRegion] 中。[Selectable] 一旦注册，就会在 [SelectionHandler.dispatchSelectionEvent] 中接收 [SelectionEvent]。
 
-Use [SelectionContainer.maybeOf] to get the immediate [SelectionRegistrar] in the ancestor chain above the build context.
+使用 [SelectionContainer.maybeOf] 可获取构建上下文之上祖先链中最近的 [SelectionRegistrar]。
 
-See also:
-- [SelectableRegion], which provides an overview of the selection system.
-- [SelectionRegistrarScope], which hosts the [SelectionRegistrar] for the subtree.
-- [SelectionRegistrant], which auto registers the object with the mixin to [SelectionRegistrar].
+另请参阅：
+
+- [SelectableRegion]，其中提供了选择系统的概述。
+- [SelectionRegistrarScope]，它为子树托管 [SelectionRegistrar]。
+- [SelectionRegistrant]，它通过混入将对象自动注册到 [SelectionRegistrar]。
 
 ## 实例方法
 
@@ -22,9 +23,9 @@ See also:
 void add(Selectable selectable)
 ```
 
-Adds the [selectable] into the registrar.
+将 [selectable] 添加到注册器中。
 
-A [Selectable] must register with the [SelectionRegistrar] in order to receive selection events.
+[Selectable] 必须向 [SelectionRegistrar] 注册才能接收选择事件。
 
 ### remove
 
@@ -32,7 +33,6 @@ A [Selectable] must register with the [SelectionRegistrar] in order to receive s
 void remove(Selectable selectable)
 ```
 
-Removes the [selectable] from the registrar.
+从注册器中移除 [selectable]。
 
-A [Selectable] must unregister itself if it is removed from the rendering tree.
-
+如果 [Selectable] 从渲染树中被移除，则必须自行取消注册。

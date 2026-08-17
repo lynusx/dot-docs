@@ -3,59 +3,59 @@ title: RenderObject
 slug: RenderObject-class
 ---
 
-An object in the render tree.
+渲染树中的一个对象。
 
-The [RenderObject] class hierarchy is the core of the rendering library's reason for being.
+[RenderObject] 类的层级结构是渲染库存在的核心意义所在。
 
 {@youtube 560 315 https://www.youtube.com/watch?v=zmbmrw07qBc}
 
-[RenderObject]s have a [parent], and have a slot called [parentData] in which the parent [RenderObject] can store child-specific data, for example, the child position. The [RenderObject] class also implements the basic layout and paint protocols.
+[RenderObject] 拥有一个 [parent]，还有一个名为 [parentData] 的槽位，父级 [RenderObject] 可以用它存储特定于子级的数据，例如子级的位置。[RenderObject] 类还实现了基本的布局和绘制协议。
 
-The [RenderObject] class, however, does not define a child model (e.g. whether a node has zero, one, or more children). It also doesn't define a coordinate system (e.g. whether children are positioned in Cartesian coordinates, in polar coordinates, etc) or a specific layout protocol (e.g. whether the layout is width-in-height-out, or constraint-in-size-out, or whether the parent sets the size and position of the child before or after the child lays out, etc; or indeed whether the children are allowed to read their parent's [parentData] slot).
+然而，[RenderObject] 类并未定义子级模型（例如某个节点是否有零个、一个或多个子级）。它也没有定义坐标系（例如子级是按笛卡尔坐标定位，还是按极坐标定位等），也没有定义具体的布局协议（例如布局是宽度输入高度输出，还是约束输入尺寸输出，抑或父级是在子级布局之前还是之后设置子级的尺寸和位置等；乃至子级是否被允许读取其父级的 [parentData] 槽位）。
 
-The [RenderBox] subclass introduces the opinion that the layout system uses Cartesian coordinates.
+[RenderBox] 子类引入了"布局系统使用笛卡尔坐标"这一具体设定。
 
-## Lifecycle
+## 生命周期
 
-A [RenderObject] must [dispose] when it is no longer needed. The creator of the object is responsible for disposing of it. Typically, the creator is a [RenderObjectElement], and that element will dispose the object it creates when it is unmounted.
+[RenderObject] 在不再需要时必须被 [dispose]。创建该对象的一方负责释放它。通常创建者是一个 [RenderObjectElement]，该元素会在被卸载时释放它所创建的对象。
 
-[RenderObject]s are responsible for cleaning up any expensive resources they hold when [dispose] is called, such as [Picture] or [Image] objects. This includes any [Layer]s that the render object has directly created. The base implementation of dispose will nullify the [layer] property. Subclasses must also nullify any other layer(s) it directly creates.
+调用 [dispose] 时，[RenderObject] 负责清理其持有的任何开销较大的资源，例如 [Picture] 或 [Image] 对象。这也包括该渲染对象直接创建的任何 [Layer]。dispose 的基类实现会将 [layer] 属性置空。子类还必须将其直接创建的任何其他图层置空。
 
-## Writing a RenderObject subclass
+## 编写 RenderObject 子类
 
-In most cases, subclassing [RenderObject] itself is overkill, and [RenderBox] would be a better starting point. However, if a render object doesn't want to use a Cartesian coordinate system, then it should indeed inherit from [RenderObject] directly. This allows it to define its own layout protocol by using a new subclass of [Constraints] rather than using [BoxConstraints], and by potentially using an entirely new set of objects and values to represent the result of the output rather than just a [Size]. This increased flexibility comes at the cost of not being able to rely on the features of [RenderBox]. For example, [RenderBox] implements an intrinsic sizing protocol that allows you to measure a child without fully laying it out, in such a way that if that child changes size, the parent will be laid out again (to take into account the new dimensions of the child). This is a subtle and bug-prone feature to get right.
+在大多数情况下，直接子类化 [RenderObject] 本身是杀鸡用牛刀，[RenderBox] 会是更好的起点。然而，如果某个渲染对象不想使用笛卡尔坐标系，那么它确实应该直接继承自 [RenderObject]。这使它能够通过使用 [Constraints] 的新子类（而不是 [BoxConstraints]）来定义自己的布局协议，并可能使用一整套全新的对象和值来表示输出结果，而不仅仅是 [Size]。这种更高的灵活性是有代价的：无法依赖 [RenderBox] 的各项特性。例如，[RenderBox] 实现了一套固有尺寸协议，允许你在不完全布局子级的情况下测量它，其方式是：如果该子级改变了尺寸，父级会重新进行布局（以将子级的新尺寸纳入考量）。要正确实现这个特性是相当微妙且容易出 bug 的。
 
-Most aspects of writing a [RenderBox] apply to writing a [RenderObject] as well, and therefore the discussion at [RenderBox] is recommended background reading. The main differences are around layout and hit testing, since those are the aspects that [RenderBox] primarily specializes.
+编写 [RenderBox] 的大部分内容同样适用于编写 [RenderObject]，因此建议先阅读 [RenderBox] 处的讨论作为背景知识。主要的差异在于布局和命中测试方面，因为这些正是 [RenderBox] 主要特化的部分。
 
-### Layout
+### 布局
 
-A layout protocol begins with a subclass of [Constraints]. See the discussion at [Constraints] for more information on how to write a [Constraints] subclass.
+布局协议始于 [Constraints] 的一个子类。关于如何编写 [Constraints] 子类的更多信息，参见 [Constraints] 处的讨论。
 
-The [performLayout] method should take the [constraints], and apply them. The output of the layout algorithm is fields set on the object that describe the geometry of the object for the purposes of the parent's layout. For example, with [RenderBox] the output is the [RenderBox.size] field. This output should only be read by the parent if the parent specified `parentUsesSize` as true when calling [layout] on the child.
+[performLayout] 方法应接收 [constraints] 并应用它们。布局算法的输出，是设置在该对象上、用于描述该对象几何信息（供父级布局使用）的各个字段。例如，对于 [RenderBox]，输出就是 [RenderBox.size] 字段。只有当父级在对子级调用 [layout] 时将 `parentUsesSize` 指定为 true，父级才应读取此输出。
 
-Anytime anything changes on a render object that would affect the layout of that object, it should call [markNeedsLayout].
+每当渲染对象上发生任何会影响该对象布局的变化时，都应调用 [markNeedsLayout]。
 
-### Hit Testing
+### 命中测试
 
-Hit testing is even more open-ended than layout. There is no method to override, you are expected to provide one.
+命中测试比布局更加开放。没有需要重写的方法，你需要自行提供一个。
 
-The general behavior of your hit-testing method should be similar to the behavior described for [RenderBox]. The main difference is that the input need not be an [Offset]. You are also allowed to use a different subclass of [HitTestEntry] when adding entries to the [HitTestResult]. When the [handleEvent] method is called, the same object that was added to the [HitTestResult] will be passed in, so it can be used to track information like the precise coordinate of the hit, in whatever coordinate system is used by the new layout protocol.
+命中测试方法的一般行为应与 [RenderBox] 所述的行为类似。主要区别在于输入不必是 [Offset]。你也可以在向 [HitTestResult] 添加条目时使用 [HitTestEntry] 的不同子类。调用 [handleEvent] 方法时，会传入之前添加到 [HitTestResult] 中的同一个对象，因此可以用它来追踪诸如命中的精确坐标之类的信息，具体使用哪种坐标系取决于新布局协议的定义。
 
-### Adapting from one protocol to another
+### 从一种协议适配到另一种协议
 
-In general, the root of a Flutter render object tree is a [RenderView]. This object has a single child, which must be a [RenderBox]. Thus, if you want to have a custom [RenderObject] subclass in the render tree, you have two choices: you either need to replace the [RenderView] itself, or you need to have a [RenderBox] that has your class as its child. (The latter is the much more common case.)
+一般来说，Flutter 渲染对象树的根是一个 [RenderView]。这个对象只有一个子级，且必须是 [RenderBox]。因此，如果你想在渲染树中使用自定义的 [RenderObject] 子类，你有两种选择：要么替换 [RenderView] 本身，要么让一个 [RenderBox] 将你的类作为其子级。（后者是更常见的情况。）
 
-This [RenderBox] subclass converts from the box protocol to the protocol of your class.
+这个 [RenderBox] 子类负责从盒子协议转换到你的类所使用的协议。
 
-In particular, this means that for hit testing it overrides [RenderBox.hitTest], and calls whatever method you have in your class for hit testing.
+具体来说，这意味着对于命中测试，它需要重写 [RenderBox.hitTest]，并调用你的类中用于命中测试的方法。
 
-Similarly, it overrides [performLayout] to create a [Constraints] object appropriate for your class and passes that to the child's [layout] method.
+类似地，它需要重写 [performLayout]，为你的类创建一个合适的 [Constraints] 对象，并将其传给子级的 [layout] 方法。
 
-### Layout interactions between render objects
+### 渲染对象之间的布局交互
 
-In general, the layout of a render object should only depend on the output of its child's layout, and then only if `parentUsesSize` is set to true in the [layout] call. Furthermore, if it is set to true, the parent must call the child's [layout] if the child is to be rendered, because otherwise the parent will not be notified when the child changes its layout outputs.
+一般来说，渲染对象的布局应该只依赖于其子级布局的输出，而且仅当在 [layout] 调用中将 `parentUsesSize` 设为 true 时才如此。此外，如果将其设为 true，那么只要子级要被渲染，父级就必须调用子级的 [layout]，否则当子级改变其布局输出时父级将不会收到通知。
 
-It is possible to set up render object protocols that transfer additional information. For example, in the [RenderBox] protocol you can query your children's intrinsic dimensions and baseline geometry. However, if this is done then it is imperative that the child call [markNeedsLayout] on the parent any time that additional information changes, if the parent used it in the last layout phase. For an example of how to implement this, see the [RenderBox.markNeedsLayout] method. It overrides [RenderObject.markNeedsLayout] so that if a parent has queried the intrinsic or baseline information, it gets marked dirty whenever the child's geometry changes.
+可以设置传递额外信息的渲染对象协议。例如，在 [RenderBox] 协议中，你可以查询子级的固有尺寸和基线几何信息。但如果这样做，那么每当这些额外信息发生变化时，只要父级在上一次布局阶段使用过这些信息，子级就必须在父级上调用 [markNeedsLayout]。关于如何实现这一点的示例，参见 [RenderBox.markNeedsLayout] 方法。它重写了 [RenderObject.markNeedsLayout]，这样一来，如果父级查询过固有尺寸或基线信息，那么每当子级的几何信息发生变化时，该信息就会被标记为脏。
 
 ## 构造函数
 
@@ -65,234 +65,264 @@ It is possible to set up render object protocols that transfer additional inform
 RenderObject()
 ```
 
-Initializes internal fields for subclasses.
+为子类初始化内部字段。
 
 ## 静态属性
 
 ### debugActiveLayout
-no setter
-The render object that is actively computing layout.
 
-Only valid when asserts are enabled. In release builds, always returns null.
+no setter
+正在主动计算布局的渲染对象。
+
+仅在启用断言时有效。在发布版构建中始终返回 null。
 
 ### debugActivePaint
-no setter
-The render object that is actively painting.
 
-Only valid when asserts are enabled. In release builds, always returns null.
+no setter
+正在主动绘制的渲染对象。
+
+仅在启用断言时有效。在发布版构建中始终返回 null。
 
 ### debugCheckingIntrinsics
-When true, a debug method ([debugAssertDoesMeetConstraints], for instance) is currently executing asserts for verifying the consistent behavior of intrinsic dimensions methods.
 
-This is typically set by framework debug methods. It is read by tests to selectively ignore custom layout callbacks. It should not be set outside of intrinsic-checking debug methods, and should not be checked in release mode (where it will always be false).
+为 true 时，表示某个调试方法（例如 [debugAssertDoesMeetConstraints]）正在执行断言，以验证固有尺寸相关方法行为的一致性。
+
+此值通常由框架的调试方法设置。测试会读取此值，以选择性地忽略自定义布局回调。除了在检查固有尺寸的调试方法中，不应在其他地方设置此值，也不应在发布模式（此时该值始终为 false）下检查此值。
 
 ## 实例属性
 
 ### alwaysNeedsCompositing
+
 no setter
-Whether this render object always needs compositing.
+此渲染对象是否始终需要合成。
 
-Override this in subclasses to indicate that your paint function always creates at least one composited layer. For example, videos should return true if they use hardware decoders.
+在子类中重写此项，以表明你的绘制函数总会创建至少一个组合图层。例如，如果视频使用了硬件解码器，就应返回 true。
 
-You must call [markNeedsCompositingBitsUpdate] if the value of this getter changes. (This is implied when [adoptChild] or [dropChild] are called.)
+如果此获取器的值发生变化，必须调用 [markNeedsCompositingBitsUpdate]。（调用 [adoptChild] 或 [dropChild] 时会隐含这一点。）
 
 ### attached
-no setter
-Whether the render tree this render object belongs to is attached to a [PipelineOwner].
 
-This becomes true during the call to [attach], and becomes false during the call to [detach].
+no setter
+此渲染对象所属的渲染树是否已附加到某个 [PipelineOwner]。
+
+在调用 [attach] 期间，此值变为 true；在调用 [detach] 期间，此值变为 false。
 
 ### constraints
-no setter
-The layout constraints most recently supplied by the parent.
 
-If layout has not yet happened, accessing this getter will throw a [StateError] exception.
+no setter
+父级最近一次提供的布局约束。
+
+如果布局尚未发生，访问此获取器会抛出 [StateError] 异常。
 
 ### debugCanParentUseSize
+
 no setter
-Whether the parent render object is permitted to use this render object's size.
+父级渲染对象是否被允许使用此渲染对象的尺寸。
 
-Determined by the `parentUsesSize` parameter to [layout].
+由传给 [layout] 的 `parentUsesSize` 参数决定。
 
-Only valid when asserts are enabled. In release builds, throws.
+仅在启用断言时有效。在发布版构建中会抛出异常。
 
 ### debugCreator
-The object responsible for creating this render object.
 
-Used in debug messages.
+负责创建此渲染对象的对象。
 
-See also:
+用于调试信息。
 
-- [DebugCreator], which the [widgets] library uses as values for this field.
+另请参阅：
+
+- [DebugCreator]，widgets 库将其用作此字段的值。
 
 ### debugDisposed
-no setter
-Whether this has been disposed.
 
-If asserts are disabled, this property is always null.
+no setter
+此对象是否已被释放。
+
+如果禁用了断言，此属性始终为 null。
 
 ### debugDoingThisLayout
-no setter
-Whether [performLayout] for this render object is currently running.
 
-Only valid when asserts are enabled. In release builds, always returns false.
+no setter
+此渲染对象的 [performLayout] 当前是否正在执行。
+
+仅在启用断言时有效。在发布版构建中始终返回 false。
 
 ### debugDoingThisLayoutWithCallback
+
 no setter
-Whether [invokeLayoutCallback] for this render object is currently running.
+此渲染对象的 [invokeLayoutCallback] 当前是否正在执行。
 
-Layout callbacks are a special part of this render object's layout phase: they are allowed to mutate child lists and dirty render subtrees while the callback is executing. This flag lets debug-only assertions distinguish that special callback phase from the regular [performLayout] body.
+布局回调是此渲染对象布局阶段中的一个特殊部分：在回调执行期间，允许修改子级列表并使渲染子树变脏。这个标志让仅用于调试的断言能够将这一特殊的回调阶段与常规的 [performLayout] 主体区分开来。
 
-This does not imply that a widget rebuild is currently in progress. A layout callback can trigger rebuild work by mutating the render or element tree, but this flag only describes the synchronous callback passed to [invokeLayoutCallback].
+这并不意味着当前正在进行组件重建。布局回调可以通过修改渲染树或元素树来触发重建工作，但此标志只描述传给 [invokeLayoutCallback] 的同步回调本身。
 
 ### debugDoingThisPaint
-no setter
-Whether [paint] for this render object is currently running.
 
-Only valid when asserts are enabled. In release builds, always returns false.
+no setter
+此渲染对象的 [paint] 当前是否正在执行。
+
+仅在启用断言时有效。在发布版构建中始终返回 false。
 
 ### debugDoingThisResize
-no setter
-Whether [performResize] for this render object is currently running.
 
-Only valid when asserts are enabled. In release builds, always returns false.
+no setter
+此渲染对象的 [performResize] 当前是否正在执行。
+
+仅在启用断言时有效。在发布版构建中始终返回 false。
 
 ### debugLayer
+
 no setter
-In debug mode, the compositing layer that this render object uses to repaint.
+在调试模式下，此渲染对象用于重绘的组合图层。
 
-This getter is intended for debugging purposes only. In release builds, it always returns null. In debug builds, it returns the layer even if the layer is dirty.
+此获取器仅用于调试目的。在发布版构建中，它始终返回 null。在调试版构建中，即使该图层是脏的，它也会返回该图层。
 
-For production code, consider [layer].
+在生产代码中，请改用 [layer]。
 
 ### debugLayoutParent
+
 no setter
-The [RenderObject] that's expected to call [layout] on this [RenderObject] in its [performLayout] implementation.
+预期会在其 [performLayout] 实现中对此 [RenderObject] 调用 [layout] 的那个 [RenderObject]。
 
-This method is used to implement an assert that ensures the render subtree actively performing layout can not get accidentally mutated. It's only implemented in debug mode and always returns null in release mode.
+此方法用于实现一个断言，确保正在主动执行布局的渲染子树不会被意外修改。它只在调试模式下实现，在发布模式下始终返回 null。
 
-The default implementation returns [parent] and overriding is rarely needed. A [RenderObject] subclass that expects its [RenderObject.performLayout] to be called from a different [RenderObject] that's not its [parent] should override this property to return the actual layout parent.
+默认实现返回 [parent]，很少需要重写。如果某个 [RenderObject] 子类期望其 [RenderObject.performLayout] 由并非其 [parent] 的另一个 [RenderObject] 调用，则应重写此属性以返回实际的布局父级。
 
 ### debugNeedsCompositedLayerUpdate
+
 no setter
-Whether this render object's layer information is dirty.
+此渲染对象的图层信息是否为脏。
 
-This is only set in debug mode. In general, render objects should not need to condition their runtime behavior on whether they are dirty or not, since they should only be marked dirty immediately prior to being laid out and painted. Always returns false in non-debug builds.
+此值仅在调试模式下设置。一般来说，渲染对象不应根据自己是否为脏来影响运行时行为，因为它们只应在即将被布局和绘制之前才被标记为脏。在非调试构建中始终返回 false。
 
-It is intended to be used by tests and asserts.
+此值供测试和断言使用。
 
 ### debugNeedsLayout
+
 no setter
-Whether this render object's layout information is dirty.
+此渲染对象的布局信息是否为脏。
 
-This is only set in debug mode. In general, render objects should not need to condition their runtime behavior on whether they are dirty or not, since they should only be marked dirty immediately prior to being laid out and painted. Always returns false in non-debug builds.
+此值仅在调试模式下设置。一般来说，渲染对象不应根据自己是否为脏来影响运行时行为，因为它们只应在即将被布局和绘制之前才被标记为脏。在非调试构建中始终返回 false。
 
-It is intended to be used by tests and asserts.
+此值供测试和断言使用。
 
 ### debugNeedsPaint
+
 no setter
-Whether this render object's paint information is dirty.
+此渲染对象的绘制信息是否为脏。
 
-This is only set in debug mode. In general, render objects should not need to condition their runtime behavior on whether they are dirty or not, since they should only be marked dirty immediately prior to being laid out and painted. Always returns false in non-debug builds.
+此值仅在调试模式下设置。一般来说，渲染对象不应根据自己是否为脏来影响运行时行为，因为它们只应在即将被布局和绘制之前才被标记为脏。在非调试构建中始终返回 false。
 
-It is intended to be used by tests and asserts.
+此值供测试和断言使用。
 
-It is possible (and indeed, quite common) for [debugNeedsPaint] to be false and [debugNeedsLayout] to be true. The render object will still be repainted in the next frame when this is the case, because the [markNeedsPaint] method is implicitly called by the framework after a render object is laid out, prior to the paint phase.
+[debugNeedsPaint] 为 false 而 [debugNeedsLayout] 为 true 的情况是可能出现的（实际上相当常见）。在这种情况下，该渲染对象在下一帧仍会被重绘，因为框架会在渲染对象完成布局之后、绘制阶段之前隐式地调用 [markNeedsPaint] 方法。
 
 ### debugNeedsSemanticsUpdate
-no setter
-Whether the semantics of this render object is dirty and await the update.
 
-Always returns false in release mode.
+no setter
+此渲染对象的语义信息是否为脏并等待更新。
+
+在发布模式下始终返回 false。
 
 ### debugSemantics
+
 no setter
-The semantics of this render object.
+此渲染对象的语义信息。
 
-Exposed only for testing and debugging. To learn about the semantics of render objects in production, obtain a [SemanticsHandle] from [PipelineOwner.ensureSemantics].
+仅供测试和调试使用。要在生产环境中了解渲染对象的语义信息，应从 [PipelineOwner.ensureSemantics] 获取一个 [SemanticsHandle]。
 
-Only valid in debug and profile mode. In release builds, always returns null.
+仅在调试模式和 profile 模式下有效。在发布版构建中始终返回 null。
 
 ### depth
+
 no setter
-The depth of this render object in the render tree.
+此渲染对象在渲染树中的深度。
 
-The depth of nodes in a tree monotonically increases as you traverse down the tree: a node always has a [depth] greater than its ancestors. There's no guarantee regarding depth between siblings.
+树中节点的深度会随着向下遍历而单调递增：一个节点的 [depth] 总是大于其祖先节点。但兄弟节点之间的深度没有任何保证。
 
-The [depth] of a child can be more than one greater than the [depth] of the parent, because the [depth] values are never decreased: all that matters is that it's greater than the parent. Consider a tree with a root node A, a child B, and a grandchild C. Initially, A will have [depth] 0, B [depth] 1, and C [depth] 2. If C is moved to be a child of A, sibling of B, then the numbers won't change. C's [depth] will still be 2.
+子级的 [depth] 可能比父级的 [depth] 大不止 1，因为 [depth] 值永远不会减小：唯一重要的是它比父级大。设想一棵树，根节点为 A，子节点为 B，孙节点为 C。最初，A 的 [depth] 为 0，B 为 1，C 为 2。如果将 C 移动为 A 的子节点（与 B 成为兄弟节点），这些数值不会改变，C 的 [depth] 仍然是 2。
 
-The depth of a node is used to ensure that nodes are processed in depth order.  The [depth] is automatically maintained by the [adoptChild] and [dropChild] methods.
+节点的深度用于确保节点按深度顺序被处理。[depth] 由 [adoptChild] 和 [dropChild] 方法自动维护。
 
 ### isRepaintBoundary
+
 no setter
-Whether this render object repaints separately from its parent.
+此渲染对象是否与其父级分开重绘。
 
-Override this in subclasses to indicate that instances of your class ought to repaint independently. For example, render objects that repaint frequently might want to repaint themselves without requiring their parent to repaint.
+在子类中重写此项，以表明你的类的实例应独立重绘。例如，频繁重绘的渲染对象可能希望自行重绘，而不要求其父级也重绘。
 
-If this getter returns true, the [paintBounds] are applied to this object and all descendants. The framework invokes [RenderObject.updateCompositedLayer] to create an [OffsetLayer] and assigns it to the [layer] field. Render objects that declare themselves as repaint boundaries must not replace the layer created by the framework.
+如果此获取器返回 true，[paintBounds] 会应用于此对象及其所有后代。框架会调用 [RenderObject.updateCompositedLayer] 创建一个 [OffsetLayer] 并将其赋值给 [layer] 字段。声明自己为重绘边界的渲染对象不得替换框架创建的图层。
 
-If the value of this getter changes, [markNeedsCompositingBitsUpdate] must be called.
+如果此获取器的值发生变化，必须调用 [markNeedsCompositingBitsUpdate]。
 
-See [RepaintBoundary] for more information about how repaint boundaries function.
+关于重绘边界如何工作的更多信息，参见 [RepaintBoundary]。
 
 ### layer
+
 no setter
-The compositing layer that this render object uses to repaint.
+此渲染对象用于重绘的组合图层。
 
-If this render object is not a repaint boundary, it is the responsibility of the [paint] method to populate this field. If [needsCompositing] is true, this field may be populated with the root-most layer used by the render object implementation. When repainting, instead of creating a new layer the render object may update the layer stored in this field for better performance. It is also OK to leave this field as null and create a new layer on every repaint, but without the performance benefit. If [needsCompositing] is false, this field must be set to null either by never populating this field, or by setting it to null when the value of [needsCompositing] changes from true to false.
+如果此渲染对象不是重绘边界，则填充此字段是 [paint] 方法的职责。如果 [needsCompositing] 为 true，此字段可能会被填充为该渲染对象实现所使用的最根部图层。重绘时，为获得更好的性能，渲染对象可以更新存储在此字段中的图层，而不是创建新图层。将此字段留空、每次重绘都创建新图层也是可以的，只是没有性能上的好处。如果 [needsCompositing] 为 false，此字段必须为 null——要么从不填充此字段，要么在 [needsCompositing] 的值从 true 变为 false 时将其设为 null。
 
-If a new layer is created and stored in some other field on the render object, the render object must use a [LayerHandle] to store it. A layer handle will prevent the layer from being disposed before the render object is finished with it, and it will also make sure that the layer gets appropriately disposed when the render object creates a replacement or nulls it out. The render object must null out the [LayerHandle.layer] in its [dispose] method.
+如果创建了一个新图层并存储在渲染对象的其他字段中，该渲染对象必须使用 [LayerHandle] 来存储它。图层句柄可以防止该图层在渲染对象使用完毕之前被释放，还能确保当渲染对象创建替代图层或将其置空时，该图层被恰当地释放。渲染对象必须在其 [dispose] 方法中将 [LayerHandle.layer] 置空。
 
-If this render object is a repaint boundary, the framework automatically creates an [OffsetLayer] and populates this field prior to calling the [paint] method. The [paint] method must not replace the value of this field.
+如果此渲染对象是重绘边界，框架会在调用 [paint] 方法之前自动创建一个 [OffsetLayer] 并填充此字段。[paint] 方法不得替换此字段的值。
 
 ### needsCompositing
+
 no setter
-Whether we or one of our descendants has a compositing layer.
+此对象或其某个后代是否拥有组合图层。
 
-If this node needs compositing as indicated by this bit, then all ancestor nodes will also need compositing.
+如果此位表明该节点需要合成，那么所有祖先节点也都需要合成。
 
-Only legal to call after [PipelineOwner.flushLayout] and [PipelineOwner.flushCompositingBits] have been called.
+只有在调用过 [PipelineOwner.flushLayout] 和 [PipelineOwner.flushCompositingBits] 之后调用才合法。
 
 ### owner
-no setter
-The owner for this render object (null if unattached).
 
-The entire render tree that this render object belongs to will have the same owner.
+no setter
+此渲染对象的所有者（未附加时为 null）。
+
+此渲染对象所属的整棵渲染树都拥有同一个所有者。
 
 ### paintBounds
-no setter
-An estimate of the bounds within which this render object will paint. Useful for debugging flags such as [debugPaintLayerBordersEnabled].
 
-These are also the bounds used by [showOnScreen] to make a [RenderObject] visible on screen.
+no setter
+此渲染对象将要绘制范围的估计值。可用于诸如 [debugPaintLayerBordersEnabled] 之类的调试标志。
+
+[showOnScreen] 也使用这些边界，将某个 [RenderObject] 显示到屏幕上。
 
 ### parent
-no setter
-The parent of this render object in the render tree.
 
-The [parent] of the root node in the render tree is null.
+no setter
+此渲染对象在渲染树中的父级。
+
+渲染树中根节点的 [parent] 为 null。
 
 ### parentData
-Data for use by the parent render object.
 
-The parent data is used by the render object that lays out this object (typically this object's parent in the render tree) to store information relevant to itself and to any other nodes who happen to know exactly what the data means. The parent data is opaque to the child.
+供父级渲染对象使用的数据。
 
-- The parent data field must not be directly set, except by calling [setupParentData] on the parent node.
-- The parent data can be set before the child is added to the parent, by calling [setupParentData] on the future parent node.
-- The conventions for using the parent data depend on the layout protocol used between the parent and child. For example, in box layout, the parent data is completely opaque but in sector layout the child is permitted to read some fields of the parent data.
+父数据由布局此对象的渲染对象（通常是此对象在渲染树中的父级）使用，用于存储与自身以及任何恰好知道该数据确切含义的其他节点相关的信息。父数据对子级来说是不透明的。
+
+- 除了在父节点上调用 [setupParentData] 之外，不得直接设置父数据字段。
+- 可以在子级被添加到父级之前，通过在未来的父节点上调用 [setupParentData] 来设置父数据。
+- 使用父数据的约定取决于父级与子级之间所使用的布局协议。例如，在盒子布局中，父数据是完全不透明的，但在扇形布局中，子级被允许读取父数据的部分字段。
 
 ### semanticBounds
+
 no setter
-The bounding box, in the local coordinate system, of this object, for accessibility purposes.
+此对象在本地坐标系中的边界框，用于无障碍功能。
 
 ### sizedByParent
+
 no setter
-Whether the constraints are the only input to the sizing algorithm (in particular, child nodes have no impact).
+约束是否是尺寸计算算法的唯一输入（具体来说，子节点没有影响）。
 
-Returning false is always correct, but returning true can be more efficient when computing the size of this render object because we don't need to recompute the size if the constraints don't change.
+返回 false 总是正确的，但返回 true 在计算此渲染对象的尺寸时可能更高效，因为如果约束不变，就不需要重新计算尺寸。
 
-Typically, subclasses will always return the same value. If the value can change, then, when it does change, the subclass should make sure to call [markNeedsLayoutForSizedByParentChange].
+通常，子类会始终返回相同的值。如果该值可能变化，那么在其变化时，子类应确保调用 [markNeedsLayoutForSizedByParentChange]。
 
-Subclasses that return true must not change the dimensions of this render object in [performLayout]. Instead, that work should be done by [performResize] or - for subclasses of [RenderBox] - in [RenderBox.computeDryLayout].
+返回 true 的子类不得在 [performLayout] 中改变此渲染对象的尺寸，而应改由 [performResize]（对于 [RenderBox] 的子类，则是 [RenderBox.computeDryLayout]）完成这项工作。
 
 ## 实例方法
 
@@ -302,9 +332,9 @@ Subclasses that return true must not change the dimensions of this render object
 void adoptChild(RenderObject child)
 ```
 
-Called by subclasses when they decide a render object is a child.
+当子类决定某个渲染对象是自己的子级时调用此方法。
 
-Only for use by subclasses when changing their child lists. Calling this in other cases will lead to an inconsistent tree and probably cause crashes.
+仅供子类在修改其子级列表时使用。在其他情况下调用它会导致树的状态不一致，并可能引发崩溃。
 
 ### applyPaintTransform
 
@@ -315,11 +345,11 @@ void applyPaintTransform(
 )
 ```
 
-Applies the transform that would be applied when painting the given child to the given matrix.
+将绘制给定子级时应应用的变换，应用到给定的矩阵上。
 
-Used by coordinate conversion functions ([getTransformTo], for example) to translate coordinates local to one render object into coordinates local to another render object.
+坐标转换函数（例如 [getTransformTo]）用它来将某个渲染对象本地的坐标转换为另一个渲染对象本地的坐标。
 
-Some RenderObjects will provide a zeroed out matrix in this method, indicating that the child should not paint anything or respond to hit tests currently. A parent may supply a non-zero matrix even though it does not paint its child currently, for example if the parent is a [RenderOffstage] with `offstage` set to true. In both of these cases, the parent must return `false` from [paintsChild].
+某些 RenderObject 会在此方法中提供一个清零的矩阵，表示该子级当前不应绘制任何内容，也不应响应命中测试。即使父级当前不绘制其子级，它也可能提供一个非零矩阵，例如当该父级是一个 `offstage` 设为 true 的 [RenderOffstage] 时。在这两种情况下，父级都必须让 [paintsChild] 返回 `false`。
 
 ### assembleSemanticsNode
 
@@ -331,13 +361,13 @@ void assembleSemanticsNode(
 )
 ```
 
-Assemble the [SemanticsNode] for this [RenderObject].
+为此 [RenderObject] 组装 [SemanticsNode]。
 
-If [describeSemanticsConfiguration] sets [SemanticsConfiguration.isSemanticBoundary] to true, this method is called with the `node` created for this [RenderObject], the `config` to be applied to that node and the `children` [SemanticsNode]s that descendants of this RenderObject have generated.
+如果 [describeSemanticsConfiguration] 将 [SemanticsConfiguration.isSemanticBoundary] 设为 true，就会调用此方法，并传入为此 [RenderObject] 创建的 `node`、要应用到该节点的 `config`，以及此 RenderObject 的后代生成的 `children` [SemanticsNode]。
 
-By default, the method will annotate `node` with `config` and add the `children` to it.
+默认情况下，此方法会用 `config` 标注 `node`，并将 `children` 添加到其中。
 
-Subclasses can override this method to add additional [SemanticsNode]s to the tree. If new [SemanticsNode]s are instantiated in this method they must be disposed in [clearSemantics].
+子类可以重写此方法，向树中添加额外的 [SemanticsNode]。如果在此方法中实例化了新的 [SemanticsNode]，必须在 [clearSemantics] 中释放它们。
 
 ### attach
 
@@ -345,11 +375,11 @@ Subclasses can override this method to add additional [SemanticsNode]s to the tr
 void attach(PipelineOwner owner)
 ```
 
-Mark this render object as attached to the given owner.
+将此渲染对象标记为已附加到给定的所有者。
 
-Typically called only from the [parent]'s [attach] method, and by the [owner] to mark the root of a tree as attached.
+通常只应由 [parent] 的 [attach] 方法调用，也可由 [owner] 用于将树的根节点标记为已附加。
 
-Subclasses with children should override this method to [attach] all their children to the same [owner] after calling the inherited method, as in `super.attach(owner)`.
+有子级的子类应重写此方法，在调用继承方法（即 `super.attach(owner)`）之后，将其所有子级 [attach] 到同一个 [owner] 上。
 
 ### clearSemantics
 
@@ -357,11 +387,11 @@ Subclasses with children should override this method to [attach] all their child
 void clearSemantics()
 ```
 
-Removes all semantics from this render object and its descendants.
+移除此渲染对象及其后代的所有语义信息。
 
-Should only be called on objects whose [parent] is not a [RenderObject].
+只应对 [parent] 不是 [RenderObject] 的对象调用。
 
-Override this method if you instantiate new [SemanticsNode]s in an overridden [assembleSemanticsNode] method, to dispose of those nodes.
+如果你在重写的 [assembleSemanticsNode] 方法中实例化了新的 [SemanticsNode]，应重写此方法以释放这些节点。
 
 ### debugAssertDoesMeetConstraints
 
@@ -369,7 +399,7 @@ Override this method if you instantiate new [SemanticsNode]s in an overridden [a
 void debugAssertDoesMeetConstraints()
 ```
 
-Verify that the object's constraints are being met. Override this function in a subclass to verify that your state matches the constraints object. This function is only called when asserts are enabled (i.e. in debug mode) and only when needsLayout is false. If the constraints are not met, it should assert or throw an exception.
+验证该对象是否满足其约束。在子类中重写此函数，以验证你的状态与约束对象是否一致。此函数仅在启用断言（即调试模式下）且 needsLayout 为 false 时才会被调用。如果不满足约束，此函数应触发断言或抛出异常。
 
 ### debugPaint
 
@@ -377,7 +407,7 @@ Verify that the object's constraints are being met. Override this function in a 
 void debugPaint(PaintingContext context, Offset offset)
 ```
 
-Override this method to paint debugging information.
+重写此方法以绘制调试信息。
 
 ### debugRegisterRepaintBoundaryPaint
 
@@ -388,9 +418,9 @@ void debugRegisterRepaintBoundaryPaint({
 })
 ```
 
-Called, in debug mode, if [isRepaintBoundary] is true, when either the this render object or its parent attempt to paint.
+在调试模式下，如果 [isRepaintBoundary] 为 true，当此渲染对象或其父级尝试绘制时会调用此方法。
 
-This can be used to record metrics about whether the node should actually be a repaint boundary.
+可用它来记录该节点是否真的应该是重绘边界的相关指标。
 
 ### debugResetSize
 
@@ -398,7 +428,7 @@ This can be used to record metrics about whether the node should actually be a r
 void debugResetSize()
 ```
 
-If a subclass has a "size" (the state controlled by `parentUsesSize`, whatever it is in the subclass, e.g. the actual `size` property of [RenderBox]), and the subclass verifies that in debug mode this "size" property isn't used when [debugCanParentUseSize] isn't set, then that subclass should override [debugResetSize] to reapply the current values of [debugCanParentUseSize] to that state.
+如果某个子类有一个"尺寸"（由 `parentUsesSize` 控制的状态，具体形式取决于该子类，例如 [RenderBox] 实际的 `size` 属性），并且该子类在调试模式下会验证：当 [debugCanParentUseSize] 未设置时，这个"尺寸"属性不会被使用——那么该子类应重写 [debugResetSize]，将 [debugCanParentUseSize] 的当前值重新应用到该状态上。
 
 ### describeApproximatePaintClip
 
@@ -406,13 +436,13 @@ If a subclass has a "size" (the state controlled by `parentUsesSize`, whatever i
 Rect? describeApproximatePaintClip(covariant RenderObject child)
 ```
 
-Returns a rect in this object's coordinate system that describes the approximate bounding box of the clip rect that would be applied to the given child during the paint phase, if any.
+返回一个以此对象坐标系表示的矩形，描述在绘制阶段将应用于给定子级的裁剪矩形的近似边界框（如果有的话）。
 
-Returns null if the child would not be clipped.
+如果该子级不会被裁剪，则返回 null。
 
-This is used in the semantics phase to avoid including children that are not physically visible.
+这在语义阶段用于避免包含那些物理上不可见的子级。
 
-RenderObjects that respect a [Clip] behavior when painting _must_ respect that same behavior when describing this value. For example, if passing [Clip.none] to [PaintingContext.pushClipRect] as the `clipBehavior`, then the implementation of this method must return null.
+在绘制时遵循某种 [Clip] 行为的 RenderObject，在描述此值时_必须_遵循相同的行为。例如，如果向 [PaintingContext.pushClipRect] 的 `clipBehavior` 传入 [Clip.none]，那么此方法的实现必须返回 null。
 
 ### describeForError
 
@@ -423,11 +453,11 @@ DiagnosticsNode describeForError(
 })
 ```
 
-Adds a debug representation of a [RenderObject] optimized for including in error messages.
+添加一个针对包含在错误消息中而优化的 [RenderObject] 调试表示。
 
-The default [style] of [DiagnosticsTreeStyle.shallow] ensures that all of the properties of the render object are included in the error output but none of the children of the object are.
+默认的 [style]（[DiagnosticsTreeStyle.shallow]）确保该渲染对象的所有属性都包含在错误输出中，但不包含该对象的任何子级。
 
-You should always include a RenderObject in an error message if it is the [RenderObject] causing the failure or contract violation of the error.
+如果某个 RenderObject 是导致该错误失败或违反约定的 [RenderObject]，应始终将其包含在错误消息中。
 
 ### describeSemanticsClip
 
@@ -435,15 +465,15 @@ You should always include a RenderObject in an error message if it is the [Rende
 Rect? describeSemanticsClip(covariant RenderObject? child)
 ```
 
-Returns a rect in this object's coordinate system that describes which [SemanticsNode]s produced by the `child` should be included in the semantics tree. [SemanticsNode]s from the `child` that are positioned outside of this rect will be dropped. Child [SemanticsNode]s that are positioned inside this rect, but outside of [describeApproximatePaintClip] will be included in the tree marked as hidden. Child [SemanticsNode]s that are inside of both rect will be included in the tree as regular nodes.
+返回一个以此对象坐标系表示的矩形，描述 `child` 生成的哪些 [SemanticsNode] 应包含在语义树中。位于此矩形之外的来自 `child` 的 [SemanticsNode] 会被丢弃。位于此矩形内、但位于 [describeApproximatePaintClip] 之外的子级 [SemanticsNode] 会被标记为隐藏并包含在树中。同时位于两个矩形内的子级 [SemanticsNode] 会作为常规节点包含在树中。
 
-This method only returns a non-null value if the semantics clip rect is different from the rect returned by [describeApproximatePaintClip]. If the semantics clip rect and the paint clip rect are the same, this method returns null.
+只有当语义裁剪矩形与 [describeApproximatePaintClip] 返回的矩形不同时，此方法才返回非 null 值。如果语义裁剪矩形与绘制裁剪矩形相同，此方法返回 null。
 
-A viewport would typically implement this method to include semantic nodes in the semantics tree that are currently hidden just before the leading or just after the trailing edge. These nodes have to be included in the semantics tree to implement implicit accessibility scrolling on iOS where the viewport scrolls implicitly when moving the accessibility focus from the last visible node in the viewport to the first hidden one.
+视口通常会实现此方法，以便将当前刚好隐藏在前导边缘之前或尾随边缘之后的语义节点包含在语义树中。在 iOS 上，当无障碍功能焦点从视口中最后一个可见节点移动到第一个隐藏节点时，视口会隐式滚动，为实现这种隐式无障碍滚动，这些节点必须被包含在语义树中。
 
-See also:
+另请参阅：
 
-- [RenderViewportBase.cacheExtent], used by viewports to extend their semantics clip beyond their approximate paint clip.
+- [RenderViewportBase.cacheExtent]，视口用它将其语义裁剪范围扩展到超出其近似绘制裁剪范围。
 
 ### describeSemanticsConfiguration
 
@@ -451,15 +481,15 @@ See also:
 void describeSemanticsConfiguration(SemanticsConfiguration config)
 ```
 
-Report the semantics of this node, for example for accessibility purposes.
+报告此节点的语义信息，例如用于无障碍功能。
 
-This method should be overridden by subclasses that have interesting semantic information.
+具有值得关注的语义信息的子类应重写此方法。
 
-The given [SemanticsConfiguration] object is mutable and should be annotated in a manner that describes the current state. No reference should be kept to that object; mutating it outside of the context of the [describeSemanticsConfiguration] call (for example as a result of asynchronous computation) will at best have no useful effect and at worse will cause crashes as the data will be in an inconsistent state.
+给定的 [SemanticsConfiguration] 对象是可变的，应以描述当前状态的方式对其进行标注。不应保留对该对象的引用；在 [describeSemanticsConfiguration] 调用的上下文之外修改它（例如作为异步计算的结果），最好的情况下不会有任何实际效果，最坏的情况下会因数据处于不一致状态而引发崩溃。
 
 {@tool snippet}
 
-The following snippet will describe the node as a button that responds to tap actions.
+以下代码片段会将该节点描述为一个响应点按操作的按钮。
 
 ```dart
 abstract class SemanticButtonRenderObject extends RenderObject {
@@ -477,6 +507,7 @@ abstract class SemanticButtonRenderObject extends RenderObject {
   }
 }
 ```
+
 {@end-tool}
 
 ### detach
@@ -485,11 +516,11 @@ abstract class SemanticButtonRenderObject extends RenderObject {
 void detach()
 ```
 
-Mark this render object as detached from its [PipelineOwner].
+将此渲染对象标记为已从其 [PipelineOwner] 分离。
 
-Typically called only from the [parent]'s [detach], and by the [owner] to mark the root of a tree as detached.
+通常只应由 [parent] 的 [detach] 调用，也可由 [owner] 用于将树的根节点标记为已分离。
 
-Subclasses with children should override this method to [detach] all their children after calling the inherited method, as in `super.detach()`.
+有子级的子类应重写此方法，在调用继承方法（即 `super.detach()`）之后，将其所有子级都 [detach]。
 
 ### dispose
 
@@ -497,13 +528,13 @@ Subclasses with children should override this method to [detach] all their child
 void dispose()
 ```
 
-Release any resources held by this render object.
+释放此渲染对象持有的所有资源。
 
-The object that creates a RenderObject is in charge of disposing it. If this render object has created any children directly, it must dispose of those children in this method as well. It must not dispose of any children that were created by some other object, such as a [RenderObjectElement]. Those children will be disposed when that element unmounts, which may be delayed if the element is moved to another part of the tree.
+创建某个 RenderObject 的一方负责释放它。如果此渲染对象直接创建了任何子级，也必须在此方法中释放这些子级。它不得释放由其他对象（例如 [RenderObjectElement]）创建的子级，那些子级会在该元素卸载时被释放，如果该元素被移动到树的其他部分，这个时机可能会延后。
 
-Implementations of this method must end with a call to the inherited method, as in `super.dispose()`.
+此方法的实现必须以调用继承方法（即 `super.dispose()`）结尾。
 
-The object is no longer usable after calling dispose.
+调用 dispose 后，该对象将不可再用。
 
 ### dropChild
 
@@ -511,9 +542,9 @@ The object is no longer usable after calling dispose.
 void dropChild(RenderObject child)
 ```
 
-Called by subclasses when they decide a render object is no longer a child.
+当子类决定某个渲染对象不再是自己的子级时调用此方法。
 
-Only for use by subclasses when changing their child lists. Calling this in other cases will lead to an inconsistent tree and probably cause crashes.
+仅供子类在修改其子级列表时使用。在其他情况下调用它会导致树的状态不一致，并可能引发崩溃。
 
 ### getTransformTo
 
@@ -522,18 +553,18 @@ Matrix4 getTransformTo(RenderObject? target)
 ```
 
 {@template flutter.rendering.RenderObject.getTransformTo}
-Applies the paint transform from this [RenderObject] to the `target` [RenderObject].
+将从此 [RenderObject] 到 `target` [RenderObject] 的绘制变换应用出来。
 
-Returns a matrix that maps the local paint coordinate system to the coordinate system of `target`, or a [Matrix4.zero] if the paint transform can not be computed.
+返回一个矩阵，将本地绘制坐标系映射到 `target` 的坐标系；如果无法计算出该绘制变换，则返回 [Matrix4.zero]。
 
-This method throws an exception when the `target` is not in the same render tree as this [RenderObject], as the behavior is undefined.
+当 `target` 与此 [RenderObject] 不在同一棵渲染树中时，此方法会抛出异常，因为此时的行为是未定义的。
 
-This method ignores [RenderObject.paintsChild]. This means it will still try to compute the paint transform even if this [RenderObject] or `target` is currently not visible.
+此方法会忽略 [RenderObject.paintsChild]。这意味着即使此 [RenderObject] 或 `target` 当前不可见，它仍会尝试计算绘制变换。
 
-If `target` is null, this method returns a matrix that maps from the local paint coordinate system to the coordinate system of the [PipelineOwner.rootNode].
+如果 `target` 为 null，此方法会返回一个将本地绘制坐标系映射到 [PipelineOwner.rootNode] 坐标系的矩阵。
 {@endtemplate}
 
-For the render tree owned by the [RendererBinding] (i.e. for the main render tree displayed on the device) this means that this method maps to the global coordinate system in logical pixels. To get physical pixels, use [applyPaintTransform] from the [RenderView] to further transform the coordinate.
+对于由 [RendererBinding] 拥有的渲染树（即设备上显示的主渲染树），这意味着此方法会映射到以逻辑像素表示的全局坐标系。要得到物理像素，可使用 [RenderView] 的 [applyPaintTransform] 对坐标做进一步变换。
 
 ### handleEvent
 
@@ -542,7 +573,7 @@ void handleEvent(PointerEvent event, covariant HitTestEntry entry)
 ```
 
 override
-Override this method to handle pointer events that hit this render object.
+重写此方法以处理命中此渲染对象的指针事件。
 
 ### invokeLayoutCallback
 
@@ -550,13 +581,13 @@ Override this method to handle pointer events that hit this render object.
 void invokeLayoutCallback(LayoutCallback<T> callback)
 ```
 
-Allows mutations to be made to this object's child list (and any descendants) as well as to any other dirty nodes in the render tree owned by the same [PipelineOwner] as this object. The `callback` argument is invoked synchronously, and the mutations are allowed only during that callback's execution.
+允许对此对象的子级列表（及任何后代）进行修改，也允许修改与此对象由同一个 [PipelineOwner] 拥有的渲染树中的任何其他脏节点。`callback` 参数会被同步调用，且只有在该回调执行期间才允许进行这些修改。
 
-This exists to allow child lists to be built on-demand during layout (e.g. based on the object's size), and to enable nodes to be moved around the tree as this happens (e.g. to handle [GlobalKey] reparenting), while still ensuring that any particular node is only laid out once per frame.
+这样做是为了允许在布局期间按需构建子级列表（例如基于该对象的尺寸），并允许在此过程中将节点移动到树的其他位置（例如处理 [GlobalKey] 重新挂载的情况），同时仍能确保任何特定节点每帧只被布局一次。
 
-Calling this function disables a number of assertions that are intended to catch likely bugs. As such, using this function is generally discouraged.
+调用此函数会禁用一些旨在捕获常见 bug 的断言。因此，通常不建议使用此函数。
 
-This function can only be called during layout.
+此函数只能在布局期间调用。
 
 ### layout
 
@@ -564,15 +595,15 @@ This function can only be called during layout.
 void layout(Constraints constraints, {bool parentUsesSize = false})
 ```
 
-Compute the layout for this render object.
+计算此渲染对象的布局。
 
-This method is the main entry point for parents to ask their children to update their layout information. The parent passes a constraints object, which informs the child as to which layouts are permissible. The child is required to obey the given constraints.
+此方法是父级要求其子级更新布局信息的主要入口点。父级传入一个约束对象，告知子级哪些布局是被允许的。子级必须遵守给定的约束。
 
-If the parent reads information computed during the child's layout, the parent must pass true for `parentUsesSize`. In that case, the parent will be marked as needing layout whenever the child is marked as needing layout because the parent's layout information depends on the child's layout information. If the parent uses the default value (false) for `parentUsesSize`, the child can change its layout information (subject to the given constraints) without informing the parent.
+如果父级要读取子级布局期间计算出的信息，父级必须为 `parentUsesSize` 传入 true。在这种情况下，每当子级被标记为需要布局时，父级也会被标记为需要布局，因为父级的布局信息依赖于子级的布局信息。如果父级对 `parentUsesSize` 使用默认值（false），子级可以（在给定约束范围内）改变其布局信息而无需通知父级。
 
-Subclasses should not override [layout] directly. Instead, they should override [performResize] and/or [performLayout]. The [layout] method delegates the actual work to [performResize] and [performLayout].
+子类不应直接重写 [layout]，而应重写 [performResize] 和/或 [performLayout]。[layout] 方法会将实际工作委托给 [performResize] 和 [performLayout]。
 
-The parent's [performLayout] method should call the [layout] of all its children unconditionally. It is the [layout] method's responsibility (as implemented here) to return early if the child does not need to do any work to update its layout information.
+父级的 [performLayout] 方法应无条件地对其所有子级调用 [layout]。如果子级不需要做任何工作来更新其布局信息，提前返回是 [layout] 方法自身（如这里实现的那样）的职责。
 
 ### markNeedsCompositedLayerUpdate
 
@@ -580,15 +611,15 @@ The parent's [performLayout] method should call the [layout] of all its children
 void markNeedsCompositedLayerUpdate()
 ```
 
-Mark this render object as having changed a property on its composited layer.
+将此渲染对象标记为其组合图层上的某个属性已发生变化。
 
-Render objects that have a composited layer have [isRepaintBoundary] equal to true may update the properties of that composited layer without repainting their children. If this render object is a repaint boundary but does not yet have a composited layer created for it, this method will instead mark the nearest repaint boundary parent as needing to be painted.
+拥有组合图层（即 [isRepaintBoundary] 为 true）的渲染对象，可以更新该组合图层的属性而无需重绘其子级。如果此渲染对象是重绘边界，但尚未为其创建组合图层，此方法则会转而将最近的重绘边界父级标记为需要绘制。
 
-If this method is called on a render object that is not a repaint boundary or is a repaint boundary but hasn't been composited yet, it is equivalent to calling [markNeedsPaint].
+如果对一个不是重绘边界、或是重绘边界但尚未合成的渲染对象调用此方法，效果等同于调用 [markNeedsPaint]。
 
-See also:
+另请参阅：
 
-- [RenderOpacity], which uses this method when its opacity is updated to update the layer opacity without repainting children.
+- [RenderOpacity]，在其不透明度更新时使用此方法，只更新图层不透明度而不重绘子级。
 
 ### markNeedsCompositingBitsUpdate
 
@@ -596,13 +627,13 @@ See also:
 void markNeedsCompositingBitsUpdate()
 ```
 
-Mark the compositing state for this render object as dirty.
+将此渲染对象的合成状态标记为脏。
 
-This is called to indicate that the value for [needsCompositing] needs to be recomputed during the next [PipelineOwner.flushCompositingBits] engine phase.
+调用此方法表示 [needsCompositing] 的值需要在下一次 [PipelineOwner.flushCompositingBits] 引擎阶段重新计算。
 
-When the subtree is mutated, we need to recompute our [needsCompositing] bit, and some of our ancestors need to do the same (in case ours changed in a way that will change theirs). To this end, [adoptChild] and [dropChild] call this method, and, as necessary, this method calls the parent's, etc, walking up the tree to mark all the nodes that need updating.
+当子树发生变化时，我们需要重新计算自己的 [needsCompositing] 位，部分祖先节点也需要这样做（以防我们的变化会导致它们的值发生变化）。为此，[adoptChild] 和 [dropChild] 会调用此方法，并在必要时由此方法调用父级的同名方法，如此逐级向上遍历，标记所有需要更新的节点。
 
-This method does not schedule a rendering frame, because since it cannot be the case that _only_ the compositing bits changed, something else will have scheduled a frame for us.
+此方法不会安排渲染帧，因为不可能只有合成位发生变化——总会有其他因素已经为我们安排了一帧。
 
 ### markNeedsLayout
 
@@ -610,23 +641,23 @@ This method does not schedule a rendering frame, because since it cannot be the 
 void markNeedsLayout()
 ```
 
-Mark this render object's layout information as dirty, and either register this object with its [PipelineOwner], or defer to the parent, depending on whether this object is a relayout boundary or not respectively.
+将此渲染对象的布局信息标记为脏，并根据该对象是否为重新布局边界，分别向其 [PipelineOwner] 注册该对象，或转交给父级处理。
 
-## Background
+## 背景
 
-Rather than eagerly updating layout information in response to writes into a render object, we instead mark the layout information as dirty, which schedules a visual update. As part of the visual update, the rendering pipeline updates the render object's layout information.
+我们不会在渲染对象被写入时立即更新其布局信息，而是将布局信息标记为脏，从而安排一次视觉更新。作为视觉更新的一部分，渲染流水线会更新该渲染对象的布局信息。
 
-This mechanism batches the layout work so that multiple sequential writes are coalesced, removing redundant computation.
+这种机制将布局工作批量处理，使得多次连续的写入被合并，从而消除冗余计算。
 
-If a render object's parent indicates that it uses the size of one of its render object children when computing its layout information, this function, when called for the child, will also mark the parent as needing layout. In that case, since both the parent and the child need to have their layout recomputed, the pipeline owner is only notified about the parent; when the parent is laid out, it will call the child's [layout] method and thus the child will be laid out as well.
+如果某个渲染对象的父级表示，它在计算自身布局信息时会用到某个渲染对象子级的尺寸，那么对该子级调用此函数时，也会将父级标记为需要布局。在这种情况下，由于父级和子级都需要重新计算布局，管线所有者只会收到关于父级的通知；当父级被布局时，它会调用子级的 [layout] 方法，因此子级也会随之被布局。
 
-Once [markNeedsLayout] has been called on a render object, [debugNeedsLayout] returns true for that render object until just after the pipeline owner has called [layout] on the render object.
+一旦对某个渲染对象调用了 [markNeedsLayout]，该渲染对象的 [debugNeedsLayout] 就会返回 true，直到管线所有者对该渲染对象调用 [layout] 之后才会变化。
 
-## Special cases
+## 特殊情况
 
-Some subclasses of [RenderObject], notably [RenderBox], have other situations in which the parent needs to be notified if the child is dirtied (e.g., if the child's intrinsic dimensions or baseline changes). Such subclasses override markNeedsLayout and either call `super.markNeedsLayout()`, in the normal case, or call [markParentNeedsLayout], in the case where the parent needs to be laid out as well as the child.
+[RenderObject] 的某些子类，尤其是 [RenderBox]，还存在其他需要在子级变脏时通知父级的情形（例如子级的固有尺寸或基线发生了变化）。这类子类会重写 markNeedsLayout：在正常情况下调用 `super.markNeedsLayout()`；在父级也需要与子级一起被布局的情况下，则调用 [markParentNeedsLayout]。
 
-If [sizedByParent] has changed, calls [markNeedsLayoutForSizedByParentChange] instead of [markNeedsLayout].
+如果 [sizedByParent] 发生了变化，应调用 [markNeedsLayoutForSizedByParentChange] 而不是 [markNeedsLayout]。
 
 ### markNeedsLayoutForSizedByParentChange
 
@@ -634,11 +665,11 @@ If [sizedByParent] has changed, calls [markNeedsLayoutForSizedByParentChange] in
 void markNeedsLayoutForSizedByParentChange()
 ```
 
-Mark this render object's layout information as dirty (like [markNeedsLayout]), and additionally also handle any necessary work to handle the case where [sizedByParent] has changed value.
+将此渲染对象的布局信息标记为脏（与 [markNeedsLayout] 类似），并额外处理 [sizedByParent] 值发生变化时所需的必要工作。
 
-This should be called whenever [sizedByParent] might have changed.
+只要 [sizedByParent] 可能发生了变化，就应调用此方法。
 
-Only call this if [parent] is not null.
+只有在 [parent] 不为 null 时才应调用此方法。
 
 ### markNeedsPaint
 
@@ -646,17 +677,17 @@ Only call this if [parent] is not null.
 void markNeedsPaint()
 ```
 
-Mark this render object as having changed its visual appearance.
+将此渲染对象标记为其视觉外观已发生变化。
 
-Rather than eagerly updating this render object's display list in response to writes, we instead mark the render object as needing to paint, which schedules a visual update. As part of the visual update, the rendering pipeline will give this render object an opportunity to update its display list.
+我们不会在写入时立即更新此渲染对象的显示列表，而是将该渲染对象标记为需要绘制，从而安排一次视觉更新。作为视觉更新的一部分，渲染流水线会给此渲染对象一个更新其显示列表的机会。
 
-This mechanism batches the painting work so that multiple sequential writes are coalesced, removing redundant computation.
+这种机制将绘制工作批量处理，使得多次连续的写入被合并，从而消除冗余计算。
 
-Once [markNeedsPaint] has been called on a render object, [debugNeedsPaint] returns true for that render object until just after the pipeline owner has called [paint] on the render object.
+一旦对某个渲染对象调用了 [markNeedsPaint]，该渲染对象的 [debugNeedsPaint] 就会返回 true，直到管线所有者对该渲染对象调用 [paint] 之后才会变化。
 
-See also:
+另请参阅：
 
-- [RepaintBoundary], to scope a subtree of render objects to their own layer, thus limiting the number of nodes that [markNeedsPaint] must mark dirty.
+- [RepaintBoundary]，用于将一段渲染对象子树限定到其自己的图层，从而限制 [markNeedsPaint] 必须标记为脏的节点数量。
 
 ### markNeedsSemanticsUpdate
 
@@ -664,9 +695,9 @@ See also:
 void markNeedsSemanticsUpdate()
 ```
 
-Mark this node as needing an update to its semantics description.
+将此节点标记为需要更新其语义描述。
 
-This must be called whenever the semantics configuration of this [RenderObject] as annotated by [describeSemanticsConfiguration] changes in any way to update the semantics tree.
+每当此 [RenderObject] 由 [describeSemanticsConfiguration] 标注的语义配置发生任何变化时，都必须调用此方法以更新语义树。
 
 ### markParentNeedsLayout
 
@@ -674,11 +705,11 @@ This must be called whenever the semantics configuration of this [RenderObject] 
 void markParentNeedsLayout()
 ```
 
-Mark this render object's layout information as dirty, and then defer to the parent.
+将此渲染对象的布局信息标记为脏，然后转交给父级处理。
 
-This function should only be called from [markNeedsLayout] or [markNeedsLayoutForSizedByParentChange] implementations of subclasses that introduce more reasons for deferring the handling of dirty layout to the parent. See [markNeedsLayout] for details.
+此函数只应在子类的 [markNeedsLayout] 或 [markNeedsLayoutForSizedByParentChange] 实现中调用，这些子类引入了需要将脏布局的处理转交给父级的更多情形。详情参见 [markNeedsLayout]。
 
-Only call this if [parent] is not null.
+只有在 [parent] 不为 null 时才应调用此方法。
 
 ### paint
 
@@ -686,13 +717,13 @@ Only call this if [parent] is not null.
 void paint(PaintingContext context, Offset offset)
 ```
 
-Paint this render object into the given context at the given offset.
+在给定的偏移量处，将此渲染对象绘制到给定的上下文中。
 
-Subclasses should override this method to provide a visual appearance for themselves. The render object's local coordinate system is axis-aligned with the coordinate system of the context's canvas and the render object's local origin (i.e, x=0 and y=0) is placed at the given offset in the context's canvas.
+子类应重写此方法，为自己提供视觉外观。该渲染对象的本地坐标系与上下文画布的坐标系轴对齐，该渲染对象本地原点（即 x=0、y=0）位于上下文画布中给定的偏移量处。
 
-Do not call this function directly. If you wish to paint yourself, call [markNeedsPaint] instead to schedule a call to this function. If you wish to paint one of your children, call [PaintingContext.paintChild] on the given `context`.
+不要直接调用此函数。如果你想绘制自己，应改为调用 [markNeedsPaint] 来安排对此函数的调用。如果你想绘制自己的某个子级，应在给定的 `context` 上调用 [PaintingContext.paintChild]。
 
-When painting one of your children (via a paint child function on the given context), the current canvas held by the context might change because draw operations before and after painting children might need to be recorded on separate compositing layers.
+在绘制你的某个子级时（通过在给定上下文上调用绘制子级的函数），该上下文所持有的当前画布可能会发生变化，因为绘制子级前后的绘制操作可能需要被记录在不同的组合图层上。
 
 ### paintsChild
 
@@ -700,11 +731,11 @@ When painting one of your children (via a paint child function on the given cont
 bool paintsChild(covariant RenderObject child)
 ```
 
-Whether the given child would be painted if [paint] were called.
+如果调用 [paint]，给定的子级是否会被绘制。
 
-Some RenderObjects skip painting their children if they are configured to not produce any visible effects. For example, a [RenderOffstage] with its `offstage` property set to true, or a [RenderOpacity] with its opacity value set to zero.
+某些 RenderObject 在被配置为不产生任何可见效果时，会跳过对其子级的绘制。例如，`offstage` 属性设为 true 的 [RenderOffstage]，或不透明度值设为零的 [RenderOpacity]。
 
-In these cases, the parent may still supply a non-zero matrix in [applyPaintTransform] to inform callers about where it would paint the child if the child were painted at all. Alternatively, the parent may supply a zeroed out matrix if it would not otherwise be able to determine a valid matrix for the child and thus cannot meaningfully determine where the child would paint.
+在这些情况下，父级仍可能在 [applyPaintTransform] 中提供一个非零矩阵，以告知调用方：如果该子级真的被绘制，它将被绘制在何处。或者，如果父级本来就无法为该子级确定一个有效的矩阵、因而无法有意义地确定子级将被绘制在何处，它也可以提供一个清零的矩阵。
 
 ### performLayout
 
@@ -712,15 +743,15 @@ In these cases, the parent may still supply a non-zero matrix in [applyPaintTran
 void performLayout()
 ```
 
-Do the work of computing the layout for this render object.
+执行为此渲染对象计算布局的工作。
 
-Do not call this function directly: call [layout] instead. This function is called by [layout] when there is actually work to be done by this render object during layout. The layout constraints provided by your parent are available via the [constraints] getter.
+不要直接调用此函数：请改为调用 [layout]。当此渲染对象在布局期间确实有工作要做时，[layout] 会调用此函数。父级提供的布局约束可通过 [constraints] 获取器获得。
 
-If [sizedByParent] is true, then this function should not actually change the dimensions of this render object. Instead, that work should be done by [performResize]. If [sizedByParent] is false, then this function should both change the dimensions of this render object and instruct its children to layout.
+如果 [sizedByParent] 为 true，那么此函数不应实际改变此渲染对象的尺寸，而应改由 [performResize] 完成这项工作。如果 [sizedByParent] 为 false，那么此函数应同时改变此渲染对象的尺寸，并指示其子级进行布局。
 
-In implementing this function, you must call [layout] on each of your children, passing true for parentUsesSize if your layout information is dependent on your child's layout information. Passing true for parentUsesSize ensures that this render object will undergo layout if the child undergoes layout. Otherwise, the child can change its layout information without informing this render object.
+在实现此函数时，你必须对每个子级调用 [layout]；如果你的布局信息依赖于子级的布局信息，则应为 parentUsesSize 传入 true。为 parentUsesSize 传入 true 可确保当子级经历布局时，此渲染对象也会经历布局。否则，子级可以改变其布局信息而无需通知此渲染对象。
 
-Some special [RenderObject] subclasses (such as the one used by [OverlayPortal.overlayChildLayoutBuilder]) call [applyPaintTransform] in their [performLayout] implementation. To ensure such [RenderObject]s get the up-to-date paint transform, [RenderObject] subclasses should typically update the paint transform (as reported by [applyPaintTransform]) in this method instead of [paint].
+一些特殊的 [RenderObject] 子类（例如 [OverlayPortal.overlayChildLayoutBuilder] 所使用的那个）会在其 [performLayout] 实现中调用 [applyPaintTransform]。为确保这类 [RenderObject] 获得最新的绘制变换，[RenderObject] 子类通常应在此方法中（而不是在 [paint] 中）更新绘制变换（即 [applyPaintTransform] 所报告的变换）。
 
 ### performResize
 
@@ -729,14 +760,14 @@ void performResize()
 ```
 
 {@template flutter.rendering.RenderObject.performResize}
-Updates the render objects size using only the constraints.
+仅使用约束来更新渲染对象的尺寸。
 
-Do not call this function directly: call [layout] instead. This function is called by [layout] when there is actually work to be done by this render object during layout. The layout constraints provided by your parent are available via the [constraints] getter.
+不要直接调用此函数：请改为调用 [layout]。当此渲染对象在布局期间确实有工作要做时，[layout] 会调用此函数。父级提供的布局约束可通过 [constraints] 获取器获得。
 
-This function is called only if [sizedByParent] is true.
+此函数只有在 [sizedByParent] 为 true 时才会被调用。
 {@endtemplate}
 
-Subclasses that set [sizedByParent] to true should override this method to compute their size. Subclasses of [RenderBox] should consider overriding [RenderBox.computeDryLayout] instead.
+将 [sizedByParent] 设为 true 的子类应重写此方法以计算自身的尺寸。[RenderBox] 的子类应考虑改为重写 [RenderBox.computeDryLayout]。
 
 ### reassemble
 
@@ -744,13 +775,13 @@ Subclasses that set [sizedByParent] to true should override this method to compu
 void reassemble()
 ```
 
-Cause the entire subtree rooted at the given [RenderObject] to be marked dirty for layout, paint, etc, so that the effects of a hot reload can be seen, or so that the effect of changing a global debug flag (such as [debugPaintSizeEnabled]) can be applied.
+使以给定 [RenderObject] 为根的整棵子树被标记为需要进行布局、绘制等操作，以便让热重载的效果得以呈现，或者让更改某个全局调试标志（例如 [debugPaintSizeEnabled]）的效果得以应用。
 
-This is called by the [RendererBinding] in response to the `ext.flutter.reassemble` hook, which is used by development tools when the application code has changed, to cause the widget tree to pick up any changed implementations.
+此方法由 [RendererBinding] 在响应 `ext.flutter.reassemble` 钩子时调用；当应用代码发生变化时，开发工具会使用该钩子，使组件树能够采纳任何已变化的实现。
 
-This is expensive and should not be called except during development.
+此操作开销较大，除开发期间外不应调用。
 
-See also:
+另请参阅：
 
 - [BindingBase.reassembleApplication]
 
@@ -760,9 +791,9 @@ See also:
 void redepthChild(RenderObject child)
 ```
 
-Adjust the [depth] of the given [child] to be greater than this node's own [depth].
+调整给定 [child] 的 [depth]，使其大于此节点自身的 [depth]。
 
-Only call this method from overrides of [redepthChildren].
+只应在 [redepthChildren] 的重写实现中调用此方法。
 
 ### redepthChildren
 
@@ -770,9 +801,9 @@ Only call this method from overrides of [redepthChildren].
 void redepthChildren()
 ```
 
-Adjust the [depth] of this node's children, if any.
+调整此节点子级（如果有的话）的 [depth]。
 
-Override this method in subclasses with child nodes to call [redepthChild] for each child. Do not call this method directly.
+有子节点的子类应重写此方法，为每个子级调用 [redepthChild]。不要直接调用此方法。
 
 ### replaceRootLayer
 
@@ -780,9 +811,9 @@ Override this method in subclasses with child nodes to call [redepthChild] for e
 void replaceRootLayer(OffsetLayer rootLayer)
 ```
 
-Replace the layer. This is only valid for the root of a render object subtree (whatever object [scheduleInitialPaint] was called on).
+替换该图层。这仅对渲染对象子树的根节点（即调用 [scheduleInitialPaint] 时所针对的那个对象）有效。
 
-This might be called if, e.g., the device pixel ratio changed.
+例如，当设备像素比发生变化时，可能会调用此方法。
 
 ### scheduleInitialLayout
 
@@ -790,11 +821,11 @@ This might be called if, e.g., the device pixel ratio changed.
 void scheduleInitialLayout()
 ```
 
-Bootstrap the rendering pipeline by scheduling the very first layout.
+通过安排第一次布局来引导渲染流水线。
 
-Requires this render object to be attached and that this render object is the root of the render tree.
+要求此渲染对象已附加，且此渲染对象是渲染树的根节点。
 
-See [RenderView] for an example of how this function is used.
+关于此函数的使用示例，参见 [RenderView]。
 
 ### scheduleInitialPaint
 
@@ -802,11 +833,11 @@ See [RenderView] for an example of how this function is used.
 void scheduleInitialPaint(ContainerLayer rootLayer)
 ```
 
-Bootstrap the rendering pipeline by scheduling the very first paint.
+通过安排第一次绘制来引导渲染流水线。
 
-Requires that this render object is attached, is the root of the render tree, and has a composited layer.
+要求此渲染对象已附加，是渲染树的根节点，且拥有一个组合图层。
 
-See [RenderView] for an example of how this function is used.
+关于此函数的使用示例，参见 [RenderView]。
 
 ### scheduleInitialSemantics
 
@@ -814,11 +845,11 @@ See [RenderView] for an example of how this function is used.
 void scheduleInitialSemantics()
 ```
 
-Bootstrap the semantics reporting mechanism by marking this node as needing a semantics update.
+通过将此节点标记为需要语义更新，来引导语义报告机制。
 
-Requires that this render object is attached, and is the root of the render tree.
+要求此渲染对象已附加，且是渲染树的根节点。
 
-See [RendererBinding] for an example of how this function is used.
+关于此函数的使用示例，参见 [RendererBinding]。
 
 ### sendSemanticsEvent
 
@@ -826,13 +857,13 @@ See [RendererBinding] for an example of how this function is used.
 void sendSemanticsEvent(SemanticsEvent semanticsEvent)
 ```
 
-Sends a [SemanticsEvent] associated with this render object's [SemanticsNode].
+发送一个与此渲染对象的 [SemanticsNode] 关联的 [SemanticsEvent]。
 
-If this render object has no semantics information, the first parent render object with a non-null semantic node is used.
+如果此渲染对象没有语义信息，则会使用第一个拥有非 null 语义节点的父级渲染对象。
 
-If semantics are disabled, no events are dispatched.
+如果语义功能被禁用，则不会分派任何事件。
 
-See [SemanticsNode.sendEvent] for a full description of the behavior.
+关于该行为的完整描述，参见 [SemanticsNode.sendEvent]。
 
 ### setupParentData
 
@@ -840,9 +871,9 @@ See [SemanticsNode.sendEvent] for a full description of the behavior.
 void setupParentData(covariant RenderObject child)
 ```
 
-Override to setup parent data correctly for your children.
+重写此方法，为你的子级正确设置父数据。
 
-You can call this function to set up the parent data for child before the child is added to the parent's child list.
+你可以在子级被添加到父级的子级列表之前调用此函数，为该子级设置父数据。
 
 ### showOnScreen
 
@@ -855,17 +886,17 @@ void showOnScreen({
 })
 ```
 
-Attempt to make (a portion of) this or a descendant [RenderObject] visible on screen.
+尝试使此对象或某个后代 [RenderObject]（的一部分）在屏幕上可见。
 
-If `descendant` is provided, that [RenderObject] is made visible. If `descendant` is omitted, this [RenderObject] is made visible.
+如果提供了 `descendant`，则会使该 [RenderObject] 可见。如果省略 `descendant`，则会使此 [RenderObject] 可见。
 
-The optional `rect` parameter describes which area of that [RenderObject] should be shown on screen. If `rect` is null, the entire [RenderObject] (as defined by its [paintBounds]) will be revealed. The `rect` parameter is interpreted relative to the coordinate system of `descendant` if that argument is provided and relative to this [RenderObject] otherwise.
+可选的 `rect` 参数描述该 [RenderObject] 的哪个区域应显示在屏幕上。如果 `rect` 为 null，则会显示整个 [RenderObject]（由其 [paintBounds] 定义）。如果提供了 `descendant` 参数，`rect` 参数会按其坐标系解释；否则按此 [RenderObject] 的坐标系解释。
 
-The `duration` parameter can be set to a non-zero value to bring the target object on screen in an animation defined by `curve`.
+可以将 `duration` 参数设为非零值，以按 `curve` 定义的动画方式将目标对象带入屏幕。
 
-See also:
+另请参阅：
 
-- [RenderViewportBase.showInViewport], which [RenderViewportBase] and [SingleChildScrollView] delegate this method to.
+- [RenderViewportBase.showInViewport]，[RenderViewportBase] 和 [SingleChildScrollView] 都将此方法委托给它。
 
 ### toStringDeep
 
@@ -879,7 +910,7 @@ String toStringDeep({
 ```
 
 override
-Returns a description of the tree rooted at this node. If the prefix argument is provided, then every line in the output will be prefixed by that string.
+返回以此节点为根的树的描述。如果提供了 prefix 参数，输出中的每一行都会带上该字符串作为前缀。
 
 ### toStringShallow
 
@@ -891,9 +922,9 @@ String toStringShallow({
 ```
 
 override
-Returns a one-line detailed description of the render object. This description is often somewhat long.
+返回该渲染对象的单行详细描述。这个描述通常会比较长。
 
-This includes the same information for this RenderObject as given by [toStringDeep], but does not recurse to any children.
+它包含的关于此 RenderObject 的信息与 [toStringDeep] 给出的相同，但不会递归到任何子级。
 
 ### toStringShort
 
@@ -902,7 +933,7 @@ String toStringShort()
 ```
 
 override
-Returns a human understandable name.
+返回一个人类可理解的名称。
 
 ### updateCompositedLayer
 
@@ -912,15 +943,15 @@ OffsetLayer updateCompositedLayer({
 })
 ```
 
-Update the composited layer owned by this render object.
+更新此渲染对象拥有的组合图层。
 
-This method is called by the framework when [isRepaintBoundary] is true.
+当 [isRepaintBoundary] 为 true 时，框架会调用此方法。
 
-If [oldLayer] is `null`, this method must return a new [OffsetLayer] (or subtype thereof). If [oldLayer] is not `null`, then this method must reuse the layer instance that is provided - it is an error to create a new layer in this instance. The layer will be disposed by the framework when either the render object is disposed or if it is no longer a repaint boundary.
+如果 [oldLayer] 为 `null`，此方法必须返回一个新的 [OffsetLayer]（或其子类型）。如果 [oldLayer] 不为 `null`，则此方法必须复用所提供的图层实例——在这种情况下创建新图层是错误的。当渲染对象被释放，或它不再是重绘边界时，框架会释放该图层。
 
-The [OffsetLayer.offset] property will be managed by the framework and must not be updated by this method.
+[OffsetLayer.offset] 属性由框架管理，此方法不得更新它。
 
-If a property of the composited layer needs to be updated, the render object must call [markNeedsCompositedLayerUpdate] which will schedule this method to be called without repainting children. If this widget was marked as needing to paint and needing a composited layer update, this method is only called once.
+如果需要更新组合图层的某个属性，渲染对象必须调用 [markNeedsCompositedLayerUpdate]，这会安排调用此方法而不重绘子级。如果此组件既被标记为需要绘制、又被标记为需要更新组合图层，此方法只会被调用一次。
 
 ### visitChildren
 
@@ -928,9 +959,9 @@ If a property of the composited layer needs to be updated, the render object mus
 void visitChildren(RenderObjectVisitor visitor)
 ```
 
-Calls visitor for each immediate child of this render object.
+对此渲染对象的每个直接子级调用 visitor。
 
-Override in subclasses with children and call the visitor for each child.
+在有子级的子类中重写此方法，为每个子级调用该 visitor。
 
 ### visitChildrenForSemantics
 
@@ -938,9 +969,8 @@ Override in subclasses with children and call the visitor for each child.
 void visitChildrenForSemantics(RenderObjectVisitor visitor)
 ```
 
-Called when collecting the semantics of this node.
+在收集此节点的语义信息时调用。
 
-The implementation has to return the children in paint order skipping all children that are not semantically relevant (e.g. because they are invisible).
+该实现必须按绘制顺序返回子级，同时跳过所有与语义无关的子级（例如因为它们不可见）。
 
-The default implementation mirrors the behavior of [visitChildren] (which is supposed to walk all the children).
-
+默认实现镜像了 [visitChildren] 的行为（该行为应遍历所有子级）。

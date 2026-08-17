@@ -3,9 +3,9 @@ title: DiagnosticsDebugCreator
 slug: DiagnosticsDebugCreator-class
 ---
 
-A class that creates [DiagnosticsNode] by wrapping [RenderObject.debugCreator].
+通过包装 [RenderObject.debugCreator] 来创建 [DiagnosticsNode] 的类。
 
-Attach a [DiagnosticsDebugCreator] into [FlutterErrorDetails.informationCollector] when a [RenderObject.debugCreator] is available. This will lead to improved error message.
+当 [RenderObject.debugCreator] 可用时，将 [DiagnosticsDebugCreator] 附加到 [FlutterErrorDetails.informationCollector] 中，这样可以改善错误消息。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ Attach a [DiagnosticsDebugCreator] into [FlutterErrorDetails.informationCollecto
 DiagnosticsDebugCreator(Object value)
 ```
 
-Create a [DiagnosticsProperty] with its [value] initialized to input [RenderObject.debugCreator].
-
+创建一个 [DiagnosticsProperty]，其 [value] 初始化为输入的 [RenderObject.debugCreator]。

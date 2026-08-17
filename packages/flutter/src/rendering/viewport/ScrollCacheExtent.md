@@ -3,15 +3,15 @@ title: ScrollCacheExtent
 slug: ScrollCacheExtent-class
 ---
 
-The amount of additional content to display and lay out around the viewport.
+在视口周围显示和布局的额外内容量。
 
-The cache area is used to lay out slivers before they are visible on screen. Items that fall in this cache area are laid out even though they are not visible on screen. This allows the viewport to render them ahead of time, enabling a smoother scrolling experience as items scroll into view.
+缓存区域用于在 Sliver 于屏幕上可见之前对其进行布局。落在此缓存区域内的项即使在屏幕上不可见，也会被布局。这使视口能够提前渲染这些内容，从而在项滚动进入视图时带来更流畅的滚动体验。
 
-This class encapsulates both the value and the style of the cache extent. It allows the cache extent to be defined either as a fixed number of logical pixels using [ScrollCacheExtent.pixels] or as a multiplier of the viewport's main axis extent using [ScrollCacheExtent.viewport].
+此类封装了缓存范围的值和样式。它允许将缓存范围定义为固定数量的逻辑像素（使用 [ScrollCacheExtent.pixels]），或定义为视口主轴范围的倍数（使用 [ScrollCacheExtent.viewport]）。
 
-See also:
+另请参阅：
 
-- [Viewport.scrollCacheExtent], which uses this class to define the cache area.
+- [Viewport.scrollCacheExtent]，使用此类来定义缓存区域。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ See also:
 const ScrollCacheExtent.pixels(double pixels)
 ```
 
-Creates a cache extent in logical pixels.
+以逻辑像素创建一个缓存范围。
 
 ### viewport
 
@@ -29,21 +29,22 @@ Creates a cache extent in logical pixels.
 const ScrollCacheExtent.viewport(double value)
 ```
 
-Creates a cache extent as a multiplier of the viewport's main axis extent.
+以视口主轴范围的倍数创建一个缓存范围。
 
-The main axis extent is the size of the viewport in its main axis. For example, for a vertically scrolling list, the main axis extent is the height of the viewport. If the viewport is 600 logical pixels tall, then `ScrollCacheExtent.viewport(2.0)` results in a cache extent of 1200 logical pixels.
+主轴范围是视口在其主轴上的尺寸。举例来说，对于纵向滚动的列表，主轴范围就是视口的高度。如果视口高 600 个逻辑像素，那么 `ScrollCacheExtent.viewport(2.0)` 会得到 1200 个逻辑像素的缓存范围。
 
 ## 实例属性
 
 ### style
-no setter
-Returns the style of the cache extent.
+
+无设置器
+返回缓存范围的样式。
 
 ### value
-no setter
-Returns the raw value of the cache extent.
 
-If [style] is [CacheExtentStyle.pixel], this is the number of pixels to cache.
+无设置器
+返回缓存范围的原始值。
 
-If [style] is [CacheExtentStyle.viewport], this is the multiplier of the viewport's main axis extent to cache.
+如果 [style] 为 [CacheExtentStyle.pixel]，则此值为要缓存的像素数。
 
+如果 [style] 为 [CacheExtentStyle.viewport]，则此值为要缓存的视口主轴范围的倍数。

@@ -3,15 +3,15 @@ title: RenderProxyBox
 slug: RenderProxyBox-class
 ---
 
-A base class for render boxes that resemble their children.
+与其子组件表现相似的渲染盒基类。
 
-A proxy box has a single child and mimics all the properties of that child by calling through to the child for each function in the render box protocol. For example, a proxy box determines its size by asking its child to layout with the same constraints and then matching the size.
+代理盒只有一个子组件，通过在渲染盒协议的每个函数中调用子组件来模拟该子组件的所有属性。例如，代理盒通过让子组件使用相同的约束进行布局、然后匹配其尺寸来确定自身的大小。
 
-A proxy box isn't useful on its own because you might as well just replace the proxy box with its child. However, RenderProxyBox is a useful base class for render objects that wish to mimic most, but not all, of the properties of their child.
+代理盒本身没有太大用处，因为完全可以直接用其子组件替代该代理盒。然而，RenderProxyBox 是一个有用的基类，适用于希望模拟其子组件大部分（但非全部）属性的渲染对象。
 
-See also:
+另请参阅：
 
-- [RenderProxySliver], a base class for render slivers that resemble their children.
+- [RenderProxySliver]，与其子组件表现相似的渲染 sliver 基类。
 
 ## 构造函数
 
@@ -21,7 +21,6 @@ See also:
 RenderProxyBox([RenderBox? child])
 ```
 
-Creates a proxy render box.
+创建一个代理渲染盒。
 
-Proxy render boxes are rarely created directly because they proxy the render box protocol to [child]. Instead, consider using one of the subclasses.
-
+代理渲染盒很少直接被创建，因为它们会将渲染盒协议代理给 [child]。请考虑改用其某个子类。

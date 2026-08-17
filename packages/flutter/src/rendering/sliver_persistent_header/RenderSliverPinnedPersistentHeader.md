@@ -3,9 +3,9 @@ title: RenderSliverPinnedPersistentHeader
 slug: RenderSliverPinnedPersistentHeader-class
 ---
 
-A sliver with a [RenderBox] child which never scrolls off the viewport in the positive scroll direction, and which first scrolls on at a full size but then shrinks as the viewport continues to scroll.
+拥有一个 [RenderBox] 子组件的 sliver，它在正向滚动方向上永远不会滚出视口，并且最初以完整尺寸滚入，随后随着视口继续滚动而收缩。
 
-This sliver avoids overlapping other earlier slivers where possible.
+此 sliver 会尽可能避免与其他更早出现的 sliver 重叠。
 
 ## 构造函数
 
@@ -20,12 +20,12 @@ RenderSliverPinnedPersistentHeader({
 })
 ```
 
-Creates a sliver that shrinks when it hits the start of the viewport, then stays pinned there.
+创建一个 sliver，当它到达视口起始位置时收缩，随后固定在那里。
 
 ## 实例属性
 
 ### showOnScreenConfiguration
-Specifies the persistent header's behavior when `showOnScreen` is called.
 
-If set to null, the persistent header will delegate the `showOnScreen` call to it's parent [RenderObject].
+指定持久页眉在调用 `showOnScreen` 时的行为。
 
+如果设置为 null，持久页眉会将 `showOnScreen` 调用委托给其父 [RenderObject]。

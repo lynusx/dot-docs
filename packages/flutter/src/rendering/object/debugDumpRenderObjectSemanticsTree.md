@@ -7,5 +7,4 @@ slug: debugDumpRenderObjectSemanticsTree-function
 void debugDumpRenderObjectSemanticsTree()
 ```
 
-Dumps the render object semantics tree.
-
+转储渲染对象的语义树。

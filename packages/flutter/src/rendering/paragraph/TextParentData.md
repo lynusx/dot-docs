@@ -3,18 +3,19 @@ title: TextParentData
 slug: TextParentData-class
 ---
 
-Parent data used by [RenderParagraph] and [RenderEditable] to annotate inline contents (such as [WidgetSpan]s) with.
+由 [RenderParagraph] 和 [RenderEditable] 使用，用于标注内联内容（例如 [WidgetSpan]）的父数据。
 
 ## 实例属性
 
 ### offset
-no setter
-The offset at which to paint the child in the parent's coordinate system.
 
-A `null` value indicates this inline widget is not laid out. For instance, when the inline widget has never been laid out, or the inline widget is ellipsized away.
+no setter
+在父级坐标系中绘制该子级所使用的偏移量。
+
+值为 `null` 表示该内联组件未被布局。例如，该内联组件从未被布局过，或该内联组件因省略而被移除时。
 
 ### span
-The [PlaceholderSpan] associated with this render child.
 
-This field is usually set by a [ParentDataWidget], and is typically not null when `performLayout` is called.
+与此渲染子级关联的 [PlaceholderSpan]。
 
+此字段通常由 [ParentDataWidget] 设置，在调用 `performLayout` 时通常不为 null。

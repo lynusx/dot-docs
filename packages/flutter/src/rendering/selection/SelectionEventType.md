@@ -3,45 +3,52 @@ title: SelectionEventType
 slug: SelectionEventType-enum
 ---
 
-The type of a [SelectionEvent].
+[SelectionEvent] 的类型。
 
-Used by [SelectionEvent.type] to distinguish different types of events.
+由 [SelectionEvent.type] 用于区分不同类型的事件。
 
 ## 枚举值
 
 ### startEdgeUpdate
-An event to update the selection start edge.
 
-Used by [SelectionEdgeUpdateEvent].
+用于更新选区起始边缘的事件。
+
+由 [SelectionEdgeUpdateEvent] 使用。
 
 ### endEdgeUpdate
-An event to update the selection end edge.
 
-Used by [SelectionEdgeUpdateEvent].
+用于更新选区结束边缘的事件。
+
+由 [SelectionEdgeUpdateEvent] 使用。
 
 ### clear
-An event to clear the current selection.
 
-Used by [ClearSelectionEvent].
+用于清除当前选区的事件。
+
+由 [ClearSelectionEvent] 使用。
 
 ### selectAll
-An event to select all the available content.
 
-Used by [SelectAllSelectionEvent].
+用于选中所有可用内容的事件。
+
+由 [SelectAllSelectionEvent] 使用。
 
 ### selectWord
-An event to select a word at the location [SelectWordSelectionEvent.globalPosition].
 
-Used by [SelectWordSelectionEvent].
+用于选中 [SelectWordSelectionEvent.globalPosition] 位置处单词的事件。
+
+由 [SelectWordSelectionEvent] 使用。
 
 ### selectParagraph
-An event to select a paragraph at the location [SelectParagraphSelectionEvent.globalPosition].
 
-Used by [SelectParagraphSelectionEvent].
+用于选中 [SelectParagraphSelectionEvent.globalPosition] 位置处段落的事件。
+
+由 [SelectParagraphSelectionEvent] 使用。
 
 ### granularlyExtendSelection
-An event that extends the selection by a specific [TextGranularity].
+
+按指定 [TextGranularity] 扩展选区的事件。
 
 ### directionallyExtendSelection
-An event that extends the selection in a specific direction.
 
+按指定方向扩展选区的事件。

@@ -3,9 +3,9 @@ title: RenderClipRRect
 slug: RenderClipRRect-class
 ---
 
-Clips its child using a rounded rectangle.
+使用圆角矩形裁剪其子组件。
 
-By default, [RenderClipRRect] uses its own bounds as the base rectangle for the clip, but the size and location of the clip can be customized using a custom [clipper].
+默认情况下，[RenderClipRRect] 使用自身边界作为裁剪的基础矩形，但可以通过自定义 [clipper] 来定制裁剪区域的大小和位置。
 
 ## 构造函数
 
@@ -21,25 +21,26 @@ RenderClipRRect({
 })
 ```
 
-Creates a rounded-rectangular clip.
+创建一个圆角矩形裁剪。
 
-The [borderRadius] defaults to [BorderRadius.zero], i.e. a rectangle with right-angled corners.
+[borderRadius] 默认为 [BorderRadius.zero]，即一个直角矩形。
 
-If [clipper] is non-null, then [borderRadius] is ignored.
+如果 [clipper] 不为 null，则 [borderRadius] 会被忽略。
 
-If [clipBehavior] is [Clip.none], no clipping will be applied.
+如果 [clipBehavior] 为 [Clip.none]，则不应用任何裁剪。
 
 ## 实例属性
 
 ### borderRadius
-no setter
-The border radius of the rounded corners.
 
-Values are clamped so that horizontal and vertical radii sums do not exceed width/height.
+无设置器
+圆角的边框半径。
 
-This value is ignored if [clipper] is non-null.
+该值会被限制，使水平和垂直方向的半径之和不超过宽度/高度。
+
+如果 [clipper] 不为 null，此值会被忽略。
 
 ### textDirection
-no setter
-The text direction with which to resolve [borderRadius].
 
+无设置器
+用于解析 [borderRadius] 的文本方向。

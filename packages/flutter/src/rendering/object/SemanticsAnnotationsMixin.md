@@ -3,51 +3,58 @@ title: SemanticsAnnotationsMixin
 slug: SemanticsAnnotationsMixin-mixin
 ---
 
-A mixin for [RenderObject]s that want to annotate the [SemanticsNode] for their subtree.
+供希望为其子树标注 [SemanticsNode] 的 [RenderObject] 使用的 mixin。
 
 ## 实例属性
 
 ### blockUserActions
-no setter
-Whether to block user interactions for the semantics subtree.
 
-Setting this true prevents user from activating pointer related [SemanticsAction]s, such as [SemanticsAction.tap] or [SemanticsAction.longPress].
+no setter
+是否阻止针对该语义子树的用户交互。
+
+将此项设为 true 会阻止用户触发与指针相关的 [SemanticsAction]，例如 [SemanticsAction.tap] 或 [SemanticsAction.longPress]。
 
 ### container
-no setter
-If 'container' is true, this [RenderObject] will introduce a new node in the semantics tree. Otherwise, the semantics will be merged with the semantics of any ancestors.
 
-Whether descendants of this [RenderObject] can add their semantic information to the [SemanticsNode] introduced by this configuration is controlled by [explicitChildNodes].
+no setter
+如果 “container” 为 true，则此 [RenderObject] 会在语义树中引入一个新节点。否则，其语义信息会与祖先的语义信息合并。
+
+此 [RenderObject] 的后代能否将其语义信息添加到此配置引入的 [SemanticsNode] 中，由 [explicitChildNodes] 控制。
 
 ### excludeSemantics
-no setter
-Whether descendants of this [RenderObject] should have their semantic information ignored.
 
-When this flag is set to true, all child semantics nodes are ignored. This can be used as a convenience for cases where a child is wrapped in an [ExcludeSemantics] widget and then another [Semantics] widget.
+no setter
+此 [RenderObject] 的后代的语义信息是否应被忽略。
+
+当此标志设为 true 时，所有子语义节点都会被忽略。在子组件先被包裹在 [ExcludeSemantics] 组件中、再被包裹在另一个 [Semantics] 组件中的情况下，这可以作为一种便捷方式使用。
 
 ### explicitChildNodes
+
 no setter
-Whether descendants of this [RenderObject] are allowed to add semantic information to the [SemanticsNode] annotated by this widget.
+此 [RenderObject] 的后代是否允许向此组件标注的 [SemanticsNode] 添加语义信息。
 
-When set to false descendants are allowed to annotate [SemanticsNode]s of their parent with the semantic information they want to contribute to the semantic tree. When set to true the only way for descendants to contribute semantic information to the semantic tree is to introduce new explicit [SemanticsNode]s to the tree.
+设为 false 时，后代可以将自己想贡献给语义树的语义信息标注到其父节点的 [SemanticsNode] 上。设为 true 时，后代唯一能向语义树贡献语义信息的方式，就是向树中引入新的显式 [SemanticsNode]。
 
-This setting is often used in combination with [SemanticsConfiguration.isSemanticBoundary] to create semantic boundaries that are either writable or not for children.
+此设置通常与 [SemanticsConfiguration.isSemanticBoundary] 结合使用，为子组件创建可写或不可写的语义边界。
 
 ### localeForSubtree
-no setter
-The [Locale] for the semantics subtree.
 
-Setting this to null will inherit locale from ancestor semantics node.
+no setter
+该语义子树的 [Locale]。
+
+将此项设为 null 会从祖先语义节点继承语言环境。
 
 ### properties
+
 no setter
-All of the [SemanticsProperties] for this [SemanticsAnnotationsMixin].
+此 [SemanticsAnnotationsMixin] 的全部 [SemanticsProperties]。
 
 ### textDirection
-no setter
-If non-null, sets the [SemanticsNode.textDirection] semantic to the given value.
 
-This must not be null if [SemanticsProperties.attributedLabel], [SemanticsProperties.attributedHint], [SemanticsProperties.attributedValue], [SemanticsProperties.attributedIncreasedValue], or [SemanticsProperties.attributedDecreasedValue] are not null.
+no setter
+如果非空，则将 [SemanticsNode.textDirection] 语义设置为给定值。
+
+如果 [SemanticsProperties.attributedLabel]、[SemanticsProperties.attributedHint]、[SemanticsProperties.attributedValue]、[SemanticsProperties.attributedIncreasedValue] 或 [SemanticsProperties.attributedDecreasedValue] 中有任意一项非空，则此项不得为空。
 
 ## 实例方法
 
@@ -65,5 +72,4 @@ void initSemanticsAnnotations({
 })
 ```
 
-Initializes the semantics annotations for this mixin.
-
+初始化此 mixin 的语义标注。

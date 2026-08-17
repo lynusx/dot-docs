@@ -12,7 +12,6 @@ typedef DebugPaintCallback =
     )
 ```
 
-A callback for painting a debug overlay on top of the provided [RenderView].
+用于在给定 [RenderView] 之上绘制调试叠加层的回调。
 
-Used by [RenderView.debugAddPaintCallback] and [RenderView.debugRemovePaintCallback].
-
+由 [RenderView.debugAddPaintCallback] 和 [RenderView.debugRemovePaintCallback] 使用。

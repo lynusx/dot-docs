@@ -3,9 +3,9 @@ title: RenderClipOval
 slug: RenderClipOval-class
 ---
 
-Clips its child using an oval.
+使用椭圆裁剪其子组件。
 
-By default, inscribes an axis-aligned oval into its layout dimensions and prevents its child from painting outside that oval, but the size and location of the clip oval can be customized using a custom [clipper].
+默认情况下，会在其布局尺寸内嵌入一个轴对齐的椭圆，并阻止子组件在该椭圆之外绘制内容，但可以通过自定义 [clipper] 来定制裁剪椭圆的大小和位置。
 
 ## 构造函数
 
@@ -19,9 +19,8 @@ RenderClipOval({
 })
 ```
 
-Creates an oval-shaped clip.
+创建一个椭圆形裁剪。
 
-If [clipper] is null, the oval will be inscribed into the layout size and position of the child.
+如果 [clipper] 为 null，椭圆将嵌入子组件的布局尺寸和位置中。
 
-If [clipBehavior] is [Clip.none], no clipping will be applied.
-
+如果 [clipBehavior] 为 [Clip.none]，则不应用任何裁剪。

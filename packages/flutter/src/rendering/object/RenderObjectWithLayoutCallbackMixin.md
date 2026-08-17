@@ -3,15 +3,15 @@ title: RenderObjectWithLayoutCallbackMixin
 slug: RenderObjectWithLayoutCallbackMixin-mixin
 ---
 
-A mixin for managing [RenderObject] with a [layoutCallback], which will be invoked during this [RenderObject]'s layout process if scheduled using [scheduleLayoutCallback].
+用于管理带有 [layoutCallback] 的 [RenderObject] 的 mixin：如果通过 [scheduleLayoutCallback] 进行了调度，[layoutCallback] 将在此 [RenderObject] 的布局过程中被调用。
 
-A layout callback is typically a callback that mutates the [RenderObject]'s render subtree during the [RenderObject]'s layout process. When an ancestor [RenderObject] chooses to skip laying out this [RenderObject] in its [performLayout] implementation (for example, for performance reasons, an [Overlay] may skip laying out an offstage [OverlayEntry] while keeping it in the tree), normally the [layoutCallback] will not be invoked because the [layout] method will not be called. This can be undesirable when the [layoutCallback] involves rebuilding dirty widgets (most notably, the [LayoutBuilder] widget). Unlike render subtrees, typically all dirty widgets (even off-screen ones) in a widget tree must be rebuilt. This mixin makes sure once scheduled, the [layoutCallback] method will be invoked even if it's skipped by an ancestor [RenderObject], unless this [RenderObject] has never been laid out.
+布局回调通常是一个在 [RenderObject] 布局过程中修改该 [RenderObject] 渲染子树的回调。当祖先 [RenderObject] 在其 [performLayout] 实现中选择跳过对此 [RenderObject] 的布局时（例如出于性能考虑，[Overlay] 可能会跳过对处于离屏状态的 [OverlayEntry] 的布局，同时仍将其保留在树中），由于不会调用 [layout] 方法，通常也就不会调用 [layoutCallback]。当 [layoutCallback] 涉及重建脏组件时（最典型的是 [LayoutBuilder] 组件），这种情况并不理想。与渲染子树不同，组件树中所有脏组件（即使是屏幕外的）通常都必须被重建。此 mixin 确保一旦完成调度，即使被祖先 [RenderObject] 跳过，[layoutCallback] 方法仍会被调用，除非此 [RenderObject] 从未进行过布局。
 
-Subclasses must not invoke the layout callback directly. Instead, call [runLayoutCallback] in the [performLayout] implementation.
+子类不得直接调用布局回调，而应在 [performLayout] 实现中调用 [runLayoutCallback]。
 
-See also:
+另请参阅：
 
-- [LayoutBuilder] and [SliverLayoutBuilder], which use the mixin.
+- 使用此 mixin 的 [LayoutBuilder] 和 [SliverLayoutBuilder]。
 
 ## 实例方法
 
@@ -21,9 +21,9 @@ See also:
 void layoutCallback()
 ```
 
-The layout callback to be invoked during [performLayout].
+在 [performLayout] 期间调用的布局回调。
 
-This method should not be invoked directly. Instead, call [runLayoutCallback] in the [performLayout] implementation. This callback will be invoked using [invokeLayoutCallback].
+不应直接调用此方法，而应在 [performLayout] 实现中调用 [runLayoutCallback]。此回调会通过 [invokeLayoutCallback] 被调用。
 
 ### runLayoutCallback
 
@@ -31,9 +31,9 @@ This method should not be invoked directly. Instead, call [runLayoutCallback] in
 void runLayoutCallback()
 ```
 
-Invokes [layoutCallback] with [invokeLayoutCallback].
+通过 [invokeLayoutCallback] 调用 [layoutCallback]。
 
-This method must be called in [performLayout], typically as early as possible before any layout work is done, to avoid re-dirtying any child [RenderObject]s.
+必须在 [performLayout] 中调用此方法，通常应尽早在执行任何布局工作之前调用，以避免重新弄脏任何子 [RenderObject]。
 
 ### scheduleLayoutCallback
 
@@ -41,5 +41,4 @@ This method must be called in [performLayout], typically as early as possible be
 void scheduleLayoutCallback()
 ```
 
-Informs the framework that the layout callback has been updated and must be invoked again when this [RenderObject] is ready for layout, even when an ancestor [RenderObject] chooses to skip laying out this render subtree.
-
+通知框架布局回调已更新，必须在此 [RenderObject] 准备好进行布局时再次调用，即使祖先 [RenderObject] 选择跳过对此渲染子树的布局也是如此。

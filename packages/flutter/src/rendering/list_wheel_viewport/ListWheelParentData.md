@@ -3,19 +3,20 @@ title: ListWheelParentData
 slug: ListWheelParentData-class
 ---
 
-[ParentData] for use with [RenderListWheelViewport].
+供 [RenderListWheelViewport] 使用的 [ParentData]。
 
 ## 实例属性
 
 ### index
-Index of this child in its parent's child list.
 
-This must be maintained by the [ListWheelChildManager].
+此子组件在其父组件子组件列表中的索引。
+
+必须由 [ListWheelChildManager] 维护此值。
 
 ### transform
-Transform applied to this child during painting.
 
-Can be used to find the local bounds of this child in the viewport, and then use it, for example, in hit testing.
+绘制此子组件时所应用的变换。
 
-May be null if child was laid out, but not painted by the parent, but normally this shouldn't happen, because [RenderListWheelViewport] paints all of the children it has laid out.
+可用于查找此子组件在视口中的局部边界，例如在命中测试中使用。
 
+如果子组件已被布局但未被父组件绘制，此值可能为 null；但正常情况下不应发生这种情况，因为 [RenderListWheelViewport] 会绘制它已布局的所有子组件。

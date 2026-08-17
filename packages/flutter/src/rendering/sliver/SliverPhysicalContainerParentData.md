@@ -3,5 +3,4 @@ title: SliverPhysicalContainerParentData
 slug: SliverPhysicalContainerParentData-class
 ---
 
-Parent data for slivers that have multiple children and that position their children using absolute coordinates.
-
+用于拥有多个子级、且使用绝对坐标来定位子级的 sliver 的父数据。

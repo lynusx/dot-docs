@@ -3,7 +3,7 @@ title: RenderDecoratedBox
 slug: RenderDecoratedBox-class
 ---
 
-Paints a [Decoration] either before or after its child paints.
+在其子组件绘制之前或之后绘制一个 [Decoration]。
 
 ## 构造函数
 
@@ -18,27 +18,29 @@ RenderDecoratedBox({
 })
 ```
 
-Creates a decorated box.
+创建一个装饰盒。
 
-The [decoration], [position], and [configuration] arguments must not be null. By default the decoration paints behind the child.
+[decoration]、[position] 和 [configuration] 参数不能为 null。默认情况下，装饰会绘制在子组件的后面。
 
-The [ImageConfiguration] will be passed to the decoration (with the size filled in) to let it resolve images.
+[ImageConfiguration] 会被传递给该装饰（并填入尺寸信息），以便其解析图片。
 
 ## 实例属性
 
 ### configuration
-no setter
-The settings to pass to the decoration when painting, so that it can resolve images appropriately. See [ImageProvider.resolve] and [BoxPainter.paint].
 
-The [ImageConfiguration.textDirection] field is also used by direction-sensitive [Decoration]s for painting and hit-testing.
+无设置器
+绘制时传递给该装饰的设置，使其能够正确解析图片。参见 [ImageProvider.resolve] 和 [BoxPainter.paint]。
+
+对于依赖方向的 [Decoration]，绘制和命中测试时也会用到 [ImageConfiguration.textDirection] 字段。
 
 ### decoration
-no setter
-What decoration to paint.
 
-Commonly a [BoxDecoration].
+无设置器
+要绘制的装饰。
+
+通常是 [BoxDecoration]。
 
 ### position
-no setter
-Whether to paint the box decoration behind or in front of the child.
 
+无设置器
+盒装饰应绘制在子组件的后面还是前面。

@@ -3,13 +3,14 @@ title: CacheExtentStyle
 slug: CacheExtentStyle-enum
 ---
 
-The unit of measurement for a [Viewport.cacheExtent].
+[Viewport.cacheExtent] 的度量单位。
 
 ## 枚举值
 
 ### pixel
-Treat the [Viewport.cacheExtent] as logical pixels.
+
+将 [Viewport.cacheExtent] 视为逻辑像素。
 
 ### viewport
-Treat the [Viewport.cacheExtent] as a multiplier of the main axis extent.
 
+将 [Viewport.cacheExtent] 视为主轴范围的倍数。

@@ -3,19 +3,20 @@ title: ListWheelChildManager
 slug: ListWheelChildManager-class
 ---
 
-A delegate used by [RenderListWheelViewport] to manage its children.
+[RenderListWheelViewport] 用于管理其子组件的委托（delegate）。
 
-[RenderListWheelViewport] during layout will ask the delegate to create children that are visible in the viewport and remove those that are not.
+在布局期间，[RenderListWheelViewport] 会要求此委托创建在视口中可见的子组件，并移除不再可见的子组件。
 
 ## 实例属性
 
 ### childCount
-no setter
-The maximum number of children that can be provided to [RenderListWheelViewport].
 
-If non-null, the children will have index in the range `[0, childCount - 1]`.
+无设置器
+可提供给 [RenderListWheelViewport] 的子组件的最大数量。
 
-If null, then there's no explicit limits to the range of the children except that it has to be contiguous. If [childExistsAt] for a certain index returns false, that index is already past the limit.
+如果非 null，子组件的索引范围将为 `[0, childCount - 1]`。
+
+如果为 null，则子组件的范围没有显式限制，但索引必须是连续的。如果对某个索引调用 [childExistsAt] 返回 false，则表示该索引已超出范围上限。
 
 ## 实例方法
 
@@ -25,9 +26,9 @@ If null, then there's no explicit limits to the range of the children except tha
 bool childExistsAt(int index)
 ```
 
-Checks whether the delegate is able to provide a child widget at the given index.
+检查此委托能否为给定索引提供一个子组件。
 
-This function is not about whether the child at the given index is attached to the [RenderListWheelViewport] or not.
+此函数与给定索引处的子组件是否已附加到 [RenderListWheelViewport] 无关。
 
 ### createChild
 
@@ -35,9 +36,9 @@ This function is not about whether the child at the given index is attached to t
 void createChild(int index, {required RenderBox? after})
 ```
 
-Creates a new child at the given index and updates it to the child list of [RenderListWheelViewport]. If no child corresponds to `index`, then do nothing.
+在给定索引处创建一个新的子组件，并将其更新到 [RenderListWheelViewport] 的子组件列表中。如果没有子组件对应 `index`，则不执行任何操作。
 
-It is possible to create children with negative indices.
+允许使用负数索引创建子组件。
 
 ### removeChild
 
@@ -45,5 +46,4 @@ It is possible to create children with negative indices.
 void removeChild(RenderBox child)
 ```
 
-Removes the child element corresponding with the given RenderBox.
-
+移除与给定 RenderBox 对应的子组件元素。

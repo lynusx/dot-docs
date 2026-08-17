@@ -3,15 +3,15 @@ title: RenderProxySliver
 slug: RenderProxySliver-class
 ---
 
-A base class for sliver render objects that resemble their children.
+Sliver 渲染对象的基类，用于表现与其子组件相似的行为。
 
-A proxy sliver has a single child and mimics all the properties of that child by calling through to the child for each function in the render sliver protocol. For example, a proxy sliver determines its geometry by asking its sliver child to layout with the same constraints and then matching the geometry.
+代理 Sliver（proxy sliver）只有一个子组件，它通过对渲染 Sliver 协议中的每个函数调用子组件的对应实现，来模拟该子组件的所有属性。例如，代理 Sliver 会让其 Sliver 子组件使用相同的约束进行布局，然后匹配该几何信息，以此确定自身的几何信息。
 
-A proxy sliver isn't useful on its own because you might as well just replace the proxy sliver with its child. However, RenderProxySliver is a useful base class for render objects that wish to mimic most, but not all, of the properties of their sliver child.
+代理 Sliver 单独使用没有意义，因为完全可以直接用其子组件替换掉代理 Sliver 本身。不过，RenderProxySliver 是一个有用的基类，适用于那些希望模拟其 Sliver 子组件大部分（但非全部）属性的渲染对象。
 
-See also:
+另请参阅：
 
-- [RenderProxyBox], a base class for render boxes that resemble their children.
+- [RenderProxyBox]，渲染盒（render box）的基类，用于表现与其子组件相似的行为。
 
 ## 构造函数
 
@@ -21,7 +21,6 @@ See also:
 RenderProxySliver([RenderSliver? child])
 ```
 
-Creates a proxy render sliver.
+创建一个代理渲染 Sliver。
 
-Proxy render slivers aren't created directly because they proxy the render sliver protocol to their sliver [child]. Instead, use one of the subclasses.
-
+代理渲染 Sliver 不会被直接创建，因为它们会将渲染 Sliver 协议代理给其 Sliver 子组件（[child]）。请改用其子类之一。

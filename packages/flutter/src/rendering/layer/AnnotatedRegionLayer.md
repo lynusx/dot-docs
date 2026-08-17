@@ -3,18 +3,19 @@ title: AnnotatedRegionLayer
 slug: AnnotatedRegionLayer-class
 ---
 
-A composited layer which annotates its children with a value. Pushing this layer to the tree is the common way of adding an annotation.
+一个组合图层（composited layer），用于为其子节点标注一个值。将此图层推入图层树是添加标注的常见方式。
 
-An annotation is an optional object of any type that, when attached with a layer, can be retrieved using [Layer.find] or [Layer.findAllAnnotations] with a position. The search process is done recursively, controlled by a concept of being opaque to a type of annotation, explained in the document of [Layer.findAnnotations].
+标注（annotation）是一个可选的任意类型对象，附加到图层后，可以通过 [Layer.find] 或 [Layer.findAllAnnotations] 传入一个位置来获取。搜索过程是递归进行的，由"对某类标注不透明"这一概念控制，具体说明见 [Layer.findAnnotations] 的文档。
 
-When an annotation search arrives, this layer defers the same search to each of this layer's children, respecting their opacity. Then it adds this layer's annotation if all of the following restrictions are met:
+当标注搜索到达时，此图层会将同样的搜索委托给自己的每个子节点，同时遵循它们的不透明度设置。然后，如果满足以下所有限制条件，就会添加此图层自身的标注：
 
 {@template flutter.rendering.AnnotatedRegionLayer.restrictions}
-- The target type must be identical to the annotated type `T`.
-- If [size] is provided, the target position must be contained within the rectangle formed by [size] and [offset].
-{@endtemplate}
 
-This layer is opaque to a type of annotation if any child is also opaque, or if [opaque] is true and the layer's annotation is added.
+- 目标类型必须与被标注的类型 `T` 一致。
+- 如果提供了 [size]，则目标位置必须落在由 [size] 和 [offset] 构成的矩形内。
+  {@endtemplate}
+
+如果任一子节点对某类标注不透明，或者 [opaque] 为 true 且此图层的标注已被添加，则此图层对该类标注也是不透明的。
 
 ## 构造函数
 
@@ -29,40 +30,44 @@ AnnotatedRegionLayer(
 })
 ```
 
-Creates a new layer that annotates its children with [value].
+创建一个新图层，用 [value] 标注其子节点。
 
 ## 实例属性
 
 ### offset
-The position of the annotated object.
 
-The [offset] defaults to [Offset.zero] if not provided, and is ignored if [size] is not set.
+被标注对象的位置。
 
-The [offset] only offsets the clipping rectangle, and does not affect how the painting or annotation search is propagated to its children.
+如果未提供，[offset] 默认为 [Offset.zero]；如果未设置 [size]，则会忽略此值。
+
+[offset] 只会偏移裁剪矩形，不会影响绘制或标注搜索向其子节点的传播方式。
 
 ### opaque
-Whether the annotation of this layer should be opaque during an annotation search of type `T`, preventing siblings visually behind it from being searched.
 
-If [opaque] is true, and this layer does add its annotation [value], then the layer will always be opaque during the search.
+在类型为 `T` 的标注搜索过程中，此图层的标注是否应该不透明，从而阻止对视觉上位于其后方的兄弟节点进行搜索。
 
-If [opaque] is false, or if this layer does not add its annotation, then the opacity of this layer will be the one returned by the children, meaning that it will be opaque if any child is opaque.
+如果 [opaque] 为 true，并且此图层确实添加了自己的标注 [value]，那么该图层在搜索过程中将始终保持不透明。
 
-The [opaque] defaults to false.
+如果 [opaque] 为 false，或者此图层没有添加自己的标注，那么此图层的不透明度将取决于其子节点返回的值，也就是说，只要有任一子节点不透明，此图层就是不透明的。
 
-The [opaque] is effectively useless during [Layer.find] (more specifically, [Layer.findAnnotations] with `onlyFirst: true`), since the search process then skips the remaining tree after finding the first annotation.
+[opaque] 默认为 false。
 
-See also:
+在 [Layer.find]（更具体地说，是 `onlyFirst: true` 的 [Layer.findAnnotations]）过程中，[opaque] 实际上没有意义，因为搜索过程会在找到第一个标注后跳过剩余的树。
 
-- [Layer.findAnnotations], which explains the concept of being opaque to a type of annotation as the return value.
-- [HitTestBehavior], which controls similar logic when hit-testing in the render tree.
+另请参阅：
+
+- [Layer.findAnnotations]，其中通过返回值解释了"对某类标注不透明"这一概念。
+- [HitTestBehavior]，在渲染树中进行命中测试时，它控制着类似的逻辑。
 
 ### size
-The size of the annotated object.
 
-If [size] is provided, then the annotation is found only if the target position is contained by the rectangle formed by [size] and [offset]. Otherwise no such restriction is applied, and clipping can only be done by the ancestor layers.
+被标注对象的大小。
+
+如果提供了 [size]，则只有当目标位置落在由 [size] 和 [offset] 构成的矩形内时，才能找到该标注。否则不应用此限制，裁剪只能由祖先图层完成。
 
 ### value
-The annotated object, which is added to the result if all restrictions are met.
+
+被标注的对象，如果满足所有限制条件，就会被添加到结果中。
 
 ## 实例方法
 
@@ -77,15 +82,14 @@ bool findAnnotations(
 ```
 
 override
-Searches the subtree for annotations of type `S` at the location `localPosition`, then adds the annotation [value] if applicable.
+在位置 `localPosition` 处搜索子树中类型为 `S` 的标注，如果符合条件，再添加标注 [value]。
 
-This method always searches its children, and if any child returns `true`, the remaining children are skipped. Regardless of what the children return, this method then adds this layer's annotation if all of the following restrictions are met:
+此方法总是会搜索其子节点，如果任一子节点返回 `true`，则跳过其余子节点。无论子节点返回什么，此方法之后都会检查是否满足以下所有限制条件，若满足则添加此图层自身的标注：
 
 {@macro flutter.rendering.AnnotatedRegionLayer.restrictions}
 
-This search process respects `onlyFirst`, meaning that when `onlyFirst` is true, the search will stop when it finds the first annotation from the children, and the layer's own annotation is checked only when none is given by the children.
+此搜索过程遵循 `onlyFirst` 参数：当 `onlyFirst` 为 true 时，搜索会在从子节点中找到第一个标注后立即停止，只有当子节点未给出任何标注时，才会检查此图层自身的标注。
 
-The return value is true if any child returns `true`, or if [opaque] is true and the layer's annotation is added.
+如果任一子节点返回 `true`，或者 [opaque] 为 true 且此图层的标注已被添加，则返回值为 true。
 
-For explanation of layer annotations, parameters and return value, refer to [Layer.findAnnotations].
-
+有关图层标注、参数及返回值的说明，请参阅 [Layer.findAnnotations]。

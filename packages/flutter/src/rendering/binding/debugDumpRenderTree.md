@@ -7,9 +7,8 @@ slug: debugDumpRenderTree-function
 void debugDumpRenderTree()
 ```
 
-Prints a textual representation of the render trees.
+打印渲染树的文本表示形式。
 
 {@template flutter.rendering.debugDumpRenderTree}
-It prints the trees associated with every [RenderView] in [RendererBinding.renderViews], separated by two blank lines.
+此方法会打印 [RendererBinding.renderViews] 中每个 [RenderView] 所关联的树，各树之间以两个空行分隔。
 {@endtemplate}
-

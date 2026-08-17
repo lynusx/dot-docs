@@ -3,7 +3,7 @@ title: SelectedContent
 slug: SelectedContent-class
 ---
 
-The selected content in a [Selectable] or [SelectionHandler].
+[Selectable] 或 [SelectionHandler] 中被选中的内容。
 
 ## 构造函数
 
@@ -13,12 +13,12 @@ The selected content in a [Selectable] or [SelectionHandler].
 const SelectedContent({required String plainText})
 ```
 
-Creates a selected content object.
+创建一个已选内容对象。
 
-Only supports plain text.
+仅支持纯文本。
 
 ## 实例属性
 
 ### plainText
-The selected content in plain text format.
 
+纯文本格式的已选内容。

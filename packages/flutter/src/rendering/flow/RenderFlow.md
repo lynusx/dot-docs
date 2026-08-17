@@ -3,17 +3,17 @@ title: RenderFlow
 slug: RenderFlow-class
 ---
 
-Implements the flow layout algorithm.
+实现流式布局（flow layout）算法。
 
-Flow layouts are optimized for repositioning children using transformation matrices.
+流式布局针对使用变换矩阵重新定位子组件的场景进行了优化。
 
-The flow container is sized independently from the children by the [FlowDelegate.getSize] function of the delegate. The children are then sized independently given the constraints from the [FlowDelegate.getConstraintsForChild] function.
+流式容器的尺寸由委托的 [FlowDelegate.getSize] 函数独立于子组件确定。随后，子组件根据 [FlowDelegate.getConstraintsForChild] 函数给出的约束，各自独立地确定尺寸。
 
-Rather than positioning the children during layout, the children are positioned using transformation matrices during the paint phase using the matrices from the [FlowDelegate.paintChildren] function. The children are thus repositioned efficiently by repainting the flow, skipping layout.
+子组件的定位不是在布局阶段完成的，而是在绘制阶段使用 [FlowDelegate.paintChildren] 函数提供的矩阵、通过变换矩阵完成的。因此，只需重新绘制该流式布局即可高效地重新定位子组件，而无需经过布局阶段。
 
-The most efficient way to trigger a repaint of the flow is to supply a repaint argument to the constructor of the [FlowDelegate]. The flow will listen to this animation and repaint whenever the animation ticks, avoiding both the build and layout phases of the pipeline.
+触发流式布局重绘最高效的方式，是在构造 [FlowDelegate] 时提供 repaint 参数。该流式布局会监听此动画，并在动画每次推进（tick）时重新绘制，从而同时避开管线的构建阶段和布局阶段。
 
-See also:
+另请参阅：
 
 - [FlowDelegate]
 - [RenderStack]
@@ -30,22 +30,24 @@ RenderFlow({
 })
 ```
 
-Creates a render object for a flow layout.
+为流式布局创建一个渲染对象。
 
-For optimal performance, consider using children that return true from [isRepaintBoundary].
+为获得最佳性能，可以考虑使用 [isRepaintBoundary] 返回 true 的子组件。
 
 ## 实例属性
 
 ### clipBehavior
-no setter
+
+无设置器
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### delegate
-no setter
-The delegate that controls the transformation matrices of the children.
+
+无设置器
+控制子组件变换矩阵的委托。
 
 ### delegate
-When the delegate is changed to a new delegate with the same runtimeType as the old delegate, this object will call the delegate's [FlowDelegate.shouldRelayout] and [FlowDelegate.shouldRepaint] functions to determine whether the new delegate requires this object to update its layout or painting.
 
+当委托被替换为一个与旧委托 runtimeType 相同的新委托时，此对象会调用新委托的 [FlowDelegate.shouldRelayout] 和 [FlowDelegate.shouldRepaint] 函数，以判断新委托是否需要此对象更新其布局或绘制。

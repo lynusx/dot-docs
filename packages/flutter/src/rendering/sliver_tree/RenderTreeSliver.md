@@ -3,13 +3,13 @@ title: RenderTreeSliver
 slug: RenderTreeSliver-class
 ---
 
-A sliver that places multiple [TreeSliverNode]s in a linear array along the main access, while staggering nodes that are animating into and out of view.
+沿主轴方向将多个 [TreeSliverNode] 排列成线性数组的 sliver，同时对正在动画进入或移出视图的节点进行错位处理。
 
-The extent of each child node is determined by the [itemExtentBuilder].
+每个子节点的范围由 [itemExtentBuilder] 决定。
 
-See also:
+另请参阅：
 
-- [TreeSliver], the widget that creates and manages this render object.
+- [TreeSliver]，创建并管理此渲染对象的组件。
 
 ## 构造函数
 
@@ -24,19 +24,20 @@ RenderTreeSliver({
 })
 ```
 
-Creates the render object that lays out the [TreeSliverNode]s of a [TreeSliver].
+创建为 [TreeSliver] 的 [TreeSliverNode] 布局的渲染对象。
 
 ## 实例属性
 
 ### activeAnimations
-no setter
-The currently active [TreeSliverNode] animations.
 
-Since the index of animating nodes can change at any time, the unique key is used to track an animation of nodes across frames.
+no setter
+当前活跃的 [TreeSliverNode] 动画。
+
+由于正在执行动画的节点索引可能随时变化，这里使用唯一键（unique key）来跨帧追踪节点的动画。
 
 ### indentation
+
 no setter
-The number of pixels by which child nodes will be offset in the cross axis based on their [TreeSliverNodeParentData.depth].
+子节点根据其 [TreeSliverNodeParentData.depth] 在交叉轴方向上偏移的像素数。
 
-If zero, can alternatively offset children in [TreeSliver.treeNodeBuilder] for more options to customize the indented space.
-
+如果为零，也可以改在 [TreeSliver.treeNodeBuilder] 中偏移子级，以获得更多自定义缩进空间的选项。

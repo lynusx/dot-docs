@@ -3,11 +3,11 @@ title: RenderExcludeSemantics
 slug: RenderExcludeSemantics-class
 ---
 
-Excludes this subtree from the semantic tree.
+将此子树从语义树中排除。
 
-When [excluding] is true, this render object (and its subtree) is excluded from the semantic tree.
+当 [excluding] 为 true 时，此渲染对象（及其子树）会从语义树中排除。
 
-Useful e.g. for hiding text that is redundant with other text next to it (e.g. text included only for the visual effect).
+适用于隐藏与旁边文本重复的文本等场景（例如仅为视觉效果而添加的文本）。
 
 ## 构造函数
 
@@ -17,11 +17,11 @@ Useful e.g. for hiding text that is redundant with other text next to it (e.g. t
 RenderExcludeSemantics({RenderBox? child, bool excluding = true})
 ```
 
-Creates a render object that ignores the semantics of its subtree.
+创建一个忽略其子树语义信息的渲染对象。
 
 ## 实例属性
 
 ### excluding
-no setter
-Whether this render object is excluded from the semantic tree.
 
+无设置器
+此渲染对象是否从语义树中排除。

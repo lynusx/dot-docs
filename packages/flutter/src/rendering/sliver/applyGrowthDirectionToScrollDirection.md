@@ -10,9 +10,8 @@ ScrollDirection applyGrowthDirectionToScrollDirection(
 )
 ```
 
-Flips the [ScrollDirection] if the [GrowthDirection] is [GrowthDirection.reverse].
+如果 [GrowthDirection] 是 [GrowthDirection.reverse]，则翻转 [ScrollDirection]。
 
-Specifically, returns `scrollDirection` if `scrollDirection` is [GrowthDirection.forward], otherwise returns [flipScrollDirection] applied to `scrollDirection`.
+具体来说，如果 `scrollDirection` 是 [GrowthDirection.forward]，则返回 `scrollDirection`；否则返回对 `scrollDirection` 应用 [flipScrollDirection] 后的结果。
 
-This function is useful in [RenderSliver] subclasses that are given both an [ScrollDirection] and a [GrowthDirection] and wish to compute the [ScrollDirection] in which growth will occur.
-
+此函数适用于同时接收 [ScrollDirection] 和 [GrowthDirection]、并希望计算出内容增长所沿 [ScrollDirection] 的 [RenderSliver] 子类。

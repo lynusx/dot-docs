@@ -3,13 +3,12 @@ title: debugOnProfilePaint
 slug: debugOnProfilePaint-variable
 ---
 
-Callback invoked for every [RenderObject] painted each frame.
+每帧每个被绘制的 [RenderObject] 都会调用此回调。
 
-This callback is only invoked in debug builds.
+此回调只在调试构建（debug build）中被调用。
 
-See also:
+另请参阅：
 
-- [debugProfilePaintsEnabled], which does something similar but adds [dart:developer.Timeline] events instead of invoking a callback.
-- [debugOnRebuildDirtyWidget], which does something similar for widgets being built.
-- [WidgetInspectorService], which uses the [debugOnProfilePaint] callback to generate aggregate profile statistics describing what paints occurred when the `ext.flutter.inspector.trackRepaintWidgets` service extension is enabled.
-
+- [debugProfilePaintsEnabled]，执行类似操作，但添加的是 `dart:developer.Timeline` 事件，而非调用回调。
+- [debugOnRebuildDirtyWidget]，对正在构建的组件执行类似操作。
+- [WidgetInspectorService]，在启用 `ext.flutter.inspector.trackRepaintWidgets` 服务扩展时，使用 [debugOnProfilePaint] 回调生成聚合性能统计信息，描述发生了哪些绘制及其发生时间。

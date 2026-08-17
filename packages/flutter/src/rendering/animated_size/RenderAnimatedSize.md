@@ -3,9 +3,9 @@ title: RenderAnimatedSize
 slug: RenderAnimatedSize-class
 ---
 
-A render object that animates its size to its child's size over a given [duration] and with a given [curve]. If the child's size itself animates (i.e. if it changes size two frames in a row, as opposed to abruptly changing size in one frame then remaining that size in subsequent frames), this render object sizes itself to fit the child instead of animating itself.
+一个渲染对象，在给定的 [duration]（时长）和给定的 [curve]（曲线）下，将自身尺寸动画过渡到其子级的尺寸。如果子级自身的尺寸也在动画变化（即连续两帧尺寸都在变化，而不是在某一帧内突然改变尺寸、随后各帧保持该尺寸），此渲染对象会直接调整自身尺寸以适应子级，而不再对自身进行动画处理。
 
-When the child overflows the current animated size of this render object, it is clipped.
+当子级溢出此渲染对象当前动画尺寸时，会被裁剪。
 
 ## 构造函数
 
@@ -25,71 +25,81 @@ RenderAnimatedSize({
 })
 ```
 
-Creates a render object that animates its size to match its child. The [duration] and [curve] arguments define the animation.
+创建一个渲染对象，将其尺寸动画调整为与子级一致。[duration] 和 [curve] 参数定义了该动画。
 
-The [alignment] argument is used to align the child when the parent is not (yet) the same size as the child.
+[alignment] 参数用于在父级尺寸与子级尺寸尚不一致时对齐子级。
 
-The [duration] is required.
+[duration] 是必需的。
 
-The [vsync] should specify a [TickerProvider] for the animation controller.
+[vsync] 应为动画控制器指定一个 [TickerProvider]。
 
-The arguments [duration], [curve], [alignment], and [vsync] must not be null.
+[duration]、[curve]、[alignment] 和 [vsync] 这几个参数不能为 null。
 
 ## 实例属性
 
 ### clipBehavior
-no setter
+
+无 setter
 {@macro flutter.material.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
 ### curve
-no setter
-The curve of the animation.
+
+无 setter
+动画的曲线。
 
 ### debugAnimation
-no setter
-When asserts are enabled, returns the animation that drives the resizing.
 
-Otherwise, returns null.
+无 setter
+当断言已启用时，返回驱动此次尺寸调整的动画。
 
-This getter is intended for use in framework unit tests. Applications must not depend on its value.
+否则，返回 null。
+
+此 getter 仅用于框架单元测试。应用程序不应依赖其值。
 
 ### debugController
-no setter
-When asserts are enabled, returns the animation controller that is used to drive the resizing.
 
-Otherwise, returns null.
+无 setter
+当断言已启用时，返回用于驱动此次尺寸调整的动画控制器。
 
-This getter is intended for use in framework unit tests. Applications must not depend on its value.
+否则，返回 null。
+
+此 getter 仅用于框架单元测试。应用程序不应依赖其值。
 
 ### duration
-no setter
-The duration of the animation.
+
+无 setter
+动画的时长。
 
 ### isAnimating
-no setter
-Whether the size is being currently animated towards the child's size.
 
-See [RenderAnimatedSizeState] for situations when we may not be animating the size.
+无 setter
+尺寸当前是否正在朝子级的尺寸进行动画调整。
+
+有关可能不进行尺寸动画的情况，请参阅 [RenderAnimatedSizeState]。
 
 ### onEnd
-no setter
-Called every time an animation completes.
 
-This can be useful to trigger additional actions (e.g. another animation) at the end of the current animation.
+无 setter
+每次动画完成时调用。
+
+这可用于在当前动画结束时触发其他操作（例如另一个动画）。
 
 ### reverseDuration
-no setter
-The duration of the animation when running in reverse.
+
+无 setter
+动画反向运行时的时长。
 
 ### state
-no setter
-The state this size animation is in.
 
-See [RenderAnimatedSizeState] for possible states.
+无 setter
+此尺寸动画所处的状态。
+
+有关可能的状态，请参阅 [RenderAnimatedSizeState]。
 
 ### vsync
-no setter
-The [TickerProvider] for the [AnimationController] that runs the animation.
 
+无 setter
+运行该动画的 [AnimationController] 所使用的 [TickerProvider]。
+</content>

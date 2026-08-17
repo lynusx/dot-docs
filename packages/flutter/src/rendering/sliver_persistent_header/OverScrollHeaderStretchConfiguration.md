@@ -3,11 +3,11 @@ title: OverScrollHeaderStretchConfiguration
 slug: OverScrollHeaderStretchConfiguration-class
 ---
 
-Specifies how a stretched header is to trigger an [AsyncCallback].
+指定拉伸页眉如何触发 [AsyncCallback]。
 
-See also:
+另请参阅：
 
-- [SliverAppBar], which creates a header that can be stretched into an overscroll area and trigger a callback function.
+- [SliverAppBar]，用于创建可拉伸进入过度滚动区域并触发回调函数的页眉。
 
 ## 构造函数
 
@@ -20,13 +20,14 @@ OverScrollHeaderStretchConfiguration({
 })
 ```
 
-Creates an object that specifies how a stretched header may activate an [AsyncCallback].
+创建一个对象，用于指定拉伸页眉如何激活 [AsyncCallback]。
 
 ## 实例属性
 
 ### onStretchTrigger
-The callback function to be executed when a user over-scrolls to the offset specified by [stretchTriggerOffset].
+
+当用户过度滚动到 [stretchTriggerOffset] 指定的偏移量时执行的回调函数。
 
 ### stretchTriggerOffset
-The offset of overscroll required to trigger the [onStretchTrigger].
 
+触发 [onStretchTrigger] 所需的过度滚动偏移量。

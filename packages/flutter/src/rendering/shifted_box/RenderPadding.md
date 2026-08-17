@@ -3,9 +3,9 @@ title: RenderPadding
 slug: RenderPadding-class
 ---
 
-Insets its child by the given padding.
+按给定的内边距（padding）向内收缩其子组件。
 
-When passing layout constraints to its child, padding shrinks the constraints by the given padding, causing the child to layout at a smaller size. Padding then sizes itself to its child's size, inflated by the padding, effectively creating empty space around the child.
+在向子组件传递布局约束时，内边距会按给定的内边距值缩小约束，从而使子组件以更小的尺寸进行布局。随后，内边距组件会将自身尺寸调整为其子组件的尺寸再加上内边距，从而在子组件周围有效地留出空白区域。
 
 ## 构造函数
 
@@ -19,21 +19,22 @@ RenderPadding({
 })
 ```
 
-Creates a render object that insets its child.
+创建一个向内收缩其子组件的渲染对象。
 
-The [padding] argument must have non-negative insets.
+[padding] 参数的内边距值必须为非负数。
 
 ## 实例属性
 
 ### padding
-no setter
-The amount to pad the child in each dimension.
 
-If this is set to an [EdgeInsetsDirectional] object, then [textDirection] must not be null.
+无设置器（setter）
+在每个维度上对子组件施加的内边距量。
+
+如果将其设置为 [EdgeInsetsDirectional] 对象，则 [textDirection] 不能为 null。
 
 ### textDirection
-no setter
-The text direction with which to resolve [padding].
 
-This may be changed to null, but only after the [padding] has been changed to a value that does not depend on the direction.
+无设置器（setter）
+用于解析 [padding] 的文本方向。
 
+此值可以被更改为 null，但前提是 [padding] 已被更改为不依赖方向的值。

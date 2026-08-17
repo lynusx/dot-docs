@@ -3,7 +3,7 @@ title: RenderSemanticsAnnotations
 slug: RenderSemanticsAnnotations-class
 ---
 
-Add annotations to the [SemanticsNode] for this subtree.
+为此子树的 [SemanticsNode] 添加注解。
 
 ## 构造函数
 
@@ -22,7 +22,6 @@ RenderSemanticsAnnotations({
 })
 ```
 
-Creates a render object that attaches a semantic annotation.
+创建一个附加语义注解的渲染对象。
 
-If the [SemanticsProperties.attributedLabel] is not null, the [textDirection] must also not be null.
-
+如果 [SemanticsProperties.attributedLabel] 不为 null，则 [textDirection] 也不能为 null。

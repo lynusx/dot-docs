@@ -3,9 +3,9 @@ title: SliverHitTestResult
 slug: SliverHitTestResult-class
 ---
 
-The result of performing a hit test on [RenderSliver]s.
+对 [RenderSliver] 执行命中测试的结果。
 
-An instance of this class is provided to [RenderSliver.hitTest] to record the result of the hit test.
+此类的实例会被传给 [RenderSliver.hitTest]，用来记录命中测试的结果。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ An instance of this class is provided to [RenderSliver.hitTest] to record the re
 SliverHitTestResult()
 ```
 
-Creates an empty hit test result for hit testing on [RenderSliver].
+创建一个用于对 [RenderSliver] 进行命中测试的空命中测试结果。
 
 ### wrap
 
@@ -23,16 +23,16 @@ Creates an empty hit test result for hit testing on [RenderSliver].
 SliverHitTestResult.wrap(HitTestResult result)
 ```
 
-Wraps `result` to create a [HitTestResult] that implements the [SliverHitTestResult] protocol for hit testing on [RenderSliver]s.
+包装 `result`，创建一个实现了 [SliverHitTestResult] 协议、用于对 [RenderSliver] 进行命中测试的 [HitTestResult]。
 
-This method is used by [RenderObject]s that adapt between the [RenderSliver]-world and the non-[RenderSliver]-world to convert a (subtype of) [HitTestResult] to a [SliverHitTestResult] for hit testing on [RenderSliver]s.
+此方法由在 [RenderSliver] 世界和非 [RenderSliver] 世界之间进行适配的 [RenderObject] 使用，用于将（[HitTestResult] 的某个子类型）转换为 [SliverHitTestResult]，以便对 [RenderSliver] 进行命中测试。
 
-The [HitTestEntry] instances added to the returned [SliverHitTestResult] are also added to the wrapped `result` (both share the same underlying data structure to store [HitTestEntry] instances).
+添加到返回的 [SliverHitTestResult] 中的 [HitTestEntry] 实例，也会被添加到被包装的 `result` 中（两者共享同一份用于存储 [HitTestEntry] 实例的底层数据结构）。
 
-See also:
+另请参阅：
 
-- [HitTestResult.wrap], which turns a [SliverHitTestResult] back into a generic [HitTestResult].
-- [BoxHitTestResult.wrap], which turns a [SliverHitTestResult] into a [BoxHitTestResult] for hit testing on [RenderBox] children.
+- [HitTestResult.wrap]，将 [SliverHitTestResult] 转换回通用的 [HitTestResult]。
+- [BoxHitTestResult.wrap]，将 [SliverHitTestResult] 转换为 [BoxHitTestResult]，以便对 [RenderBox] 子级进行命中测试。
 
 ## 实例方法
 
@@ -49,15 +49,14 @@ bool addWithAxisOffset({
 })
 ```
 
-Transforms `mainAxisPosition` and `crossAxisPosition` to the local coordinate system of a child for hit-testing the child.
+将 `mainAxisPosition` 和 `crossAxisPosition` 转换为某个子级的本地坐标系，以便对该子级进行命中测试。
 
-The actual hit testing of the child needs to be implemented in the provided `hitTest` callback, which is invoked with the transformed `position` as argument.
+对子级的实际命中测试需要在提供的 `hitTest` 回调中实现，调用该回调时会传入转换后的 `position` 作为参数。
 
-For the transform `mainAxisOffset` is subtracted from `mainAxisPosition` and `crossAxisOffset` is subtracted from `crossAxisPosition`.
+在转换过程中，`mainAxisOffset` 会从 `mainAxisPosition` 中减去，`crossAxisOffset` 会从 `crossAxisPosition` 中减去。
 
-The `paintOffset` describes how the paint position of a point painted at the provided `mainAxisPosition` and `crossAxisPosition` would change after `mainAxisOffset` and `crossAxisOffset` have been applied. This `paintOffset` is used to properly convert [PointerEvent]s to the local coordinate system of the event receiver.
+`paintOffset` 描述的是：在给定的 `mainAxisPosition` 和 `crossAxisPosition` 处绘制的一个点，在应用 `mainAxisOffset` 和 `crossAxisOffset` 之后，其绘制位置将如何变化。此 `paintOffset` 用于将 [PointerEvent] 正确转换到事件接收者的本地坐标系。
 
-The `paintOffset` may be null if `mainAxisOffset` and `crossAxisOffset` are both zero.
+如果 `mainAxisOffset` 和 `crossAxisOffset` 都为零，`paintOffset` 可以为空。
 
-The function returns the return value of `hitTest`.
-
+该函数返回 `hitTest` 的返回值。

@@ -3,13 +3,14 @@ title: DecorationPosition
 slug: DecorationPosition-enum
 ---
 
-Where to paint a box decoration.
+在何处绘制盒装饰。
 
 ## 枚举值
 
 ### background
-Paint the box decoration behind the children.
+
+在子组件后面绘制盒装饰。
 
 ### foreground
-Paint the box decoration in front of the children.
 
+在子组件前面绘制盒装饰。

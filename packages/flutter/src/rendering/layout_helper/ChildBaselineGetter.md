@@ -12,7 +12,6 @@ typedef ChildBaselineGetter =
     )
 ```
 
-Signature for a function that takes a [RenderBox] and returns the baseline offset this [RenderBox] would have if it were laid out with the given [BoxConstraints].
+一个函数的签名，该函数接受一个 [RenderBox]，并返回该 [RenderBox] 如果以给定 [BoxConstraints] 布局时会具有的基线偏移量。
 
-[ChildLayoutHelper.getDryBaseline] and [ChildLayoutHelper.getBaseline] adhere to this signature.
-
+[ChildLayoutHelper.getDryBaseline] 和 [ChildLayoutHelper.getBaseline] 均符合此签名。

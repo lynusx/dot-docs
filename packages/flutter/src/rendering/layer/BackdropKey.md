@@ -3,13 +3,13 @@ title: BackdropKey
 slug: BackdropKey-class
 ---
 
-A backdrop key uniquely identifies the backdrop that a [BackdropFilterLayer] samples from.
+背景键（backdrop key）唯一标识 [BackdropFilterLayer] 采样所依据的背景。
 
-When multiple backdrop filters share the same key, the Flutter engine can more efficiently perform the backdrop operations.
+当多个背景滤镜共享同一个键时，Flutter 引擎可以更高效地执行背景操作。
 
-Instead of using a backdrop key directly, consider using a [BackdropGroup] and the [BackdropFilter.grouped] constructor. The framework will automatically group child backdrop filters that use the `.grouped` constructor when they are placed as children of a [BackdropGroup].
+与其直接使用背景键，不如考虑使用 [BackdropGroup] 和 [BackdropFilter.grouped] 构造函数。当使用 `.grouped` 构造函数的子背景滤镜被置于 [BackdropGroup] 的子节点位置时，框架会自动将它们分组。
 
-For more information, see [BackdropFilter].
+有关更多信息，请参阅 [BackdropFilter]。
 
 ## 构造函数
 
@@ -19,5 +19,4 @@ For more information, see [BackdropFilter].
 BackdropKey()
 ```
 
-Create a new [BackdropKey].
-
+创建一个新的 [BackdropKey]。

@@ -3,14 +3,14 @@ title: RenderSliverGrid
 slug: RenderSliverGrid-class
 ---
 
-A sliver that places multiple box children in a two dimensional arrangement.
+将多个盒子子级以二维排列方式放置的 sliver。
 
-[RenderSliverGrid] places its children in arbitrary positions determined by [gridDelegate]. Each child is forced to have the size specified by the [gridDelegate].
+[RenderSliverGrid] 会将其子级放置在由 [gridDelegate] 决定的任意位置。每个子级都会被强制设为 [gridDelegate] 指定的尺寸。
 
-See also:
+另请参阅：
 
-- [RenderSliverList], which places its children in a linear array.
-- [RenderSliverFixedExtentList], which places its children in a linear array with a fixed extent in the main axis.
+- [RenderSliverList]，将其子级排列成线性数组。
+- [RenderSliverFixedExtentList]，将其子级排列成主轴方向具有固定范围的线性数组。
 
 ## 构造函数
 
@@ -23,11 +23,11 @@ RenderSliverGrid({
 })
 ```
 
-Creates a sliver that contains multiple box children that whose size and position are determined by a delegate.
+创建一个包含多个盒子子级、其尺寸和位置由委托决定的 sliver。
 
 ## 实例属性
 
 ### gridDelegate
-no setter
-The delegate that controls the size and position of the children.
 
+no setter
+控制子级尺寸和位置的委托。

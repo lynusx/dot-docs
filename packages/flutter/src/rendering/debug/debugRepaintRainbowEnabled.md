@@ -3,9 +3,8 @@ title: debugRepaintRainbowEnabled
 slug: debugRepaintRainbowEnabled-variable
 ---
 
-Overlay a rotating set of colors when repainting layers in debug mode.
+在调试模式下重新绘制图层时，叠加一组轮换的颜色。
 
-See also:
+另请参阅：
 
-- [RepaintBoundary], which can be used to contain repaints when unchanged areas are being excessively repainted.
-
+- [RepaintBoundary]，可用于在未变化区域被过度重绘时约束重绘范围。

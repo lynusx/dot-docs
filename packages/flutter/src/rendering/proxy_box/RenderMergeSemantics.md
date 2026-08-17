@@ -3,9 +3,9 @@ title: RenderMergeSemantics
 slug: RenderMergeSemantics-class
 ---
 
-Causes the semantics of all descendants to be merged into this node such that the entire subtree becomes a single leaf in the semantics tree.
+将所有后代的语义信息合并到此节点，使整个子树在语义树中成为单个叶子节点。
 
-Useful for combining the semantics of multiple render objects that form part of a single conceptual widget, e.g. a checkbox, a label, and the gesture detector that goes with them.
+适用于合并多个渲染对象的语义信息，这些渲染对象共同构成一个概念上单一的组件，例如复选框、标签以及与它们配套的手势检测器。
 
 ## 构造函数
 
@@ -15,5 +15,4 @@ Useful for combining the semantics of multiple render objects that form part of 
 RenderMergeSemantics({RenderBox? child})
 ```
 
-Creates a render object that merges the semantics from its descendants.
-
+创建一个渲染对象，合并其后代的语义信息。

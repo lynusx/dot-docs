@@ -4,7 +4,7 @@ slug: PersistentHeaderShowOnScreenConfiguration-class
 ---
 
 {@template flutter.rendering.PersistentHeaderShowOnScreenConfiguration}
-Specifies how a pinned header or a floating header should react to [RenderObject.showOnScreen] calls.
+指定固定页眉或浮动页眉应如何响应 [RenderObject.showOnScreen] 调用。
 {@endtemplate}
 
 ## 构造函数
@@ -18,25 +18,26 @@ const PersistentHeaderShowOnScreenConfiguration({
 })
 ```
 
-Creates an object that specifies how a pinned or floating persistent header should behave in response to [RenderObject.showOnScreen] calls.
+创建一个对象，用于指定固定或浮动的持久页眉在响应 [RenderObject.showOnScreen] 调用时应有的行为。
 
 ## 实例属性
 
 ### maxShowOnScreenExtent
-The biggest the floating header can expand to in the main axis direction, in response to a [RenderObject.showOnScreen] call, in addition to its [RenderSliverPersistentHeader.maxExtent].
 
-When a floating persistent header is told to show a [Rect] on screen, it may expand itself to accommodate the [Rect]. The maximum extent that is allowed for such expansion is either [RenderSliverPersistentHeader.maxExtent] or [maxShowOnScreenExtent], whichever is smaller. If the persistent header's current extent is already larger than that maximum extent, it will remain unchanged.
+在响应 [RenderObject.showOnScreen] 调用时，浮动页眉在其 [RenderSliverPersistentHeader.maxExtent] 之外，在主轴方向上能扩展到的最大尺寸。
 
-This parameter can be set to the persistent header's `minExtent` (or `double.negativeInfinity`) so the persistent header will never try to expand when [RenderObject.showOnScreen] is called on it.
+当浮动的持久页眉被要求在屏幕上显示某个 [Rect] 时，它可能会扩展自身以容纳该 [Rect]。允许这种扩展达到的最大范围是 [RenderSliverPersistentHeader.maxExtent] 与 [maxShowOnScreenExtent] 两者中较小的一个。如果持久页眉当前的尺寸已经大于该最大范围，则会保持不变。
 
-Defaults to [double.infinity], must be greater than or equal to [minShowOnScreenExtent]. Has no effect unless the persistent header is a floating header.
+可以将此参数设置为持久页眉的 `minExtent`（或 `double.negativeInfinity`），这样在其上调用 [RenderObject.showOnScreen] 时，持久页眉将永远不会尝试扩展。
+
+默认值为 [double.infinity]，必须大于或等于 [minShowOnScreenExtent]。仅当持久页眉是浮动页眉时才有效。
 
 ### minShowOnScreenExtent
-The smallest the floating header can expand to in the main axis direction, in response to a [RenderObject.showOnScreen] call, in addition to its [RenderSliverPersistentHeader.minExtent].
 
-When a floating persistent header is told to show a [Rect] on screen, it may expand itself to accommodate the [Rect]. The minimum extent that is allowed for such expansion is either [RenderSliverPersistentHeader.minExtent] or [minShowOnScreenExtent], whichever is larger. If the persistent header's current extent is already larger than that maximum extent, it will remain unchanged.
+在响应 [RenderObject.showOnScreen] 调用时，浮动页眉在其 [RenderSliverPersistentHeader.minExtent] 之外，在主轴方向上能扩展到的最小尺寸。
 
-This parameter can be set to the persistent header's `maxExtent` (or `double.infinity`) so the persistent header will always try to expand when [RenderObject.showOnScreen] is called on it.
+当浮动的持久页眉被要求在屏幕上显示某个 [Rect] 时，它可能会扩展自身以容纳该 [Rect]。允许这种扩展达到的最小范围是 [RenderSliverPersistentHeader.minExtent] 与 [minShowOnScreenExtent] 两者中较大的一个。如果持久页眉当前的尺寸已经大于该最大范围，则会保持不变。
 
-Defaults to [double.negativeInfinity], must be less than or equal to [maxShowOnScreenExtent]. Has no effect unless the persistent header is a floating header.
+可以将此参数设置为持久页眉的 `maxExtent`（或 `double.infinity`），这样在其上调用 [RenderObject.showOnScreen] 时，持久页眉将始终尝试扩展。
 
+默认值为 [double.negativeInfinity]，必须小于或等于 [maxShowOnScreenExtent]。仅当持久页眉是浮动页眉时才有效。

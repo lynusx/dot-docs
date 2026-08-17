@@ -3,20 +3,20 @@ title: RenderShrinkWrappingViewport
 slug: RenderShrinkWrappingViewport-class
 ---
 
-A render object that is bigger on the inside and shrink wraps its children in the main axis.
+一个内部尺寸大于外部尺寸、且在主轴方向上收缩包裹其子组件的渲染对象。
 
-[RenderShrinkWrappingViewport] displays a subset of its children according to its own dimensions and the given [offset]. As the offset varies, different children are visible through the viewport.
+[RenderShrinkWrappingViewport] 根据自身尺寸和给定的 [offset] 显示其子组件的一个子集。随着偏移量的变化，通过视口可见的子组件也会不同。
 
-[RenderShrinkWrappingViewport] differs from [RenderViewport] in that [RenderViewport] expands to fill the main axis whereas [RenderShrinkWrappingViewport] sizes itself to match its children in the main axis. This shrink wrapping behavior is expensive because the children, and hence the viewport, could potentially change size whenever the [offset] changes (e.g., because of a collapsing header).
+[RenderShrinkWrappingViewport] 与 [RenderViewport] 的区别在于：[RenderViewport] 会扩展以填满主轴，而 [RenderShrinkWrappingViewport] 会在主轴方向上调整自身尺寸以匹配其子组件。这种收缩包裹行为开销较大，因为每当 [offset] 变化时（例如由于头部折叠），子组件乃至视口本身都可能改变尺寸。
 
-[RenderShrinkWrappingViewport] cannot contain [RenderBox] children directly. Instead, use a [RenderSliverList], [RenderSliverFixedExtentList], [RenderSliverGrid], or a [RenderSliverToBoxAdapter], for example.
+[RenderShrinkWrappingViewport] 不能直接包含 [RenderBox] 类型的子组件。请改用例如 [RenderSliverList]、[RenderSliverFixedExtentList]、[RenderSliverGrid] 或 [RenderSliverToBoxAdapter]。
 
-See also:
+另请参阅：
 
-- [RenderViewport], a viewport that does not shrink-wrap its contents.
-- [RenderSliver], which explains more about the Sliver protocol.
-- [RenderBox], which explains more about the Box protocol.
-- [RenderSliverToBoxAdapter], which allows a [RenderBox] object to be placed inside a [RenderSliver] (the opposite of this class).
+- [RenderViewport]，一个不会收缩包裹其内容的视口。
+- [RenderSliver]，进一步说明了 Sliver 协议。
+- [RenderBox]，进一步说明了 Box 协议。
+- [RenderSliverToBoxAdapter]，允许将 [RenderBox] 对象放置在 [RenderSliver] 内部（与此类相反）。
 
 ## 构造函数
 
@@ -34,7 +34,6 @@ RenderShrinkWrappingViewport({
 })
 ```
 
-Creates a viewport (for [RenderSliver] objects) that shrink-wraps its contents.
+创建一个视口（用于 [RenderSliver] 对象），该视口会收缩包裹其内容。
 
-The [offset] must be specified. For testing purposes, consider passing a [ViewportOffset.zero] or [ViewportOffset.fixed].
-
+必须指定 [offset]。出于测试目的，可考虑传入 [ViewportOffset.zero] 或 [ViewportOffset.fixed]。

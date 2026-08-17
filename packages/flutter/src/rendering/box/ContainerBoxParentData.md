@@ -3,7 +3,7 @@ title: ContainerBoxParentData
 slug: ContainerBoxParentData-class
 ---
 
-Abstract [ParentData] subclass for [RenderBox] subclasses that want the [ContainerRenderObjectMixin].
+供希望使用 [ContainerRenderObjectMixin] 的 [RenderBox] 子类使用的抽象 [ParentData] 子类。
 
-This is a convenience class that mixes in the relevant classes with the relevant type arguments.
-
+这是一个便捷类，它以相应的类型参数混入了相关的类。
+</content>

@@ -3,7 +3,7 @@ title: SelectionPoint
 slug: SelectionPoint-class
 ---
 
-The geometry information of a selection point.
+一个选择点的几何信息。
 
 ## 构造函数
 
@@ -17,18 +17,20 @@ const SelectionPoint({
 })
 ```
 
-Creates a selection point object.
+创建一个选择点对象。
 
 ## 实例属性
 
 ### handleType
-The selection handle type that should be used at the selection point.
 
-This is used for building the mobile selection handle.
+在此选择点处应使用的选择控点类型。
+
+用于构建移动端选择控点。
 
 ### lineHeight
-The line height at the selection point.
+
+此选择点处的行高。
 
 ### localPosition
-The position of the selection point in the local coordinates of the containing [Selectable].
 
+此选择点在所在 [Selectable] 的本地坐标中的位置。

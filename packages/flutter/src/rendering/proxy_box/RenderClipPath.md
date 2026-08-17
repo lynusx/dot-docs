@@ -3,15 +3,15 @@ title: RenderClipPath
 slug: RenderClipPath-class
 ---
 
-Clips its child using a path.
+使用路径裁剪其子组件。
 
-Takes a delegate whose primary method returns a path that should be used to prevent the child from painting outside the path.
+接受一个委托对象，其主要方法返回一个路径，该路径用于阻止子组件在路径之外绘制内容。
 
-Clipping to a path is expensive. Certain shapes have more optimized render objects:
+按路径裁剪的开销较大。某些形状有经过优化的渲染对象可用：
 
-- To clip to a rectangle, consider [RenderClipRect].
-- To clip to an oval or circle, consider [RenderClipOval].
-- To clip to a rounded rectangle, consider [RenderClipRRect].
+- 若要裁剪成矩形，请考虑使用 [RenderClipRect]。
+- 若要裁剪成椭圆或圆形，请考虑使用 [RenderClipOval]。
+- 若要裁剪成圆角矩形，请考虑使用 [RenderClipRRect]。
 
 ## 构造函数
 
@@ -25,9 +25,8 @@ RenderClipPath({
 })
 ```
 
-Creates a path clip.
+创建一个路径裁剪。
 
-If [clipper] is null, the clip will be a rectangle that matches the layout size and location of the child. However, rather than use this default, consider using a [RenderClipRect], which can achieve the same effect more efficiently.
+如果 [clipper] 为 null，裁剪范围将是一个匹配子组件布局尺寸和位置的矩形。不过与其使用这种默认方式，不如考虑使用 [RenderClipRect]，它能以更高效的方式实现相同的效果。
 
-If [clipBehavior] is [Clip.none], no clipping will be applied.
-
+如果 [clipBehavior] 为 [Clip.none]，则不应用任何裁剪。
