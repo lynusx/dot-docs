@@ -15,4 +15,3 @@ typedef ChildSemanticsConfigurationsDelegate =
 返回值表示这些配置的排列方式，包括哪些配置继续向上合并，哪些配置组成兄弟合并组。
 
 使用 [ChildSemanticsConfigurationsResultBuilder] 生成返回值。
-

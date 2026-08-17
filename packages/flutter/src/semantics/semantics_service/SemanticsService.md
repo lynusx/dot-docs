@@ -35,9 +35,11 @@ Future<void> announce(
 并非所有平台都支持播报功能。调用此方法前，请使用 [MediaQuery.supportsAnnounceOf] 检查是否受支持。
 
 ### Android
+
 Android 已经[弃用播报事件][1]，因为它会强制 TalkBack 清空其语音队列并朗读提供的文本，这种行为具有干扰性。请改用 [Semantics] 等机制来隐式触发播报。
 
 [1]: https://developer.android.com/reference/android/view/View#announceForAccessibility(java.lang.CharSequence)
+
 {@endtemplate}
 
 ### sendAnnouncement
@@ -66,4 +68,3 @@ Future<void> tooltip(String message)
 发送一次工具提示的语义播报。
 
 目前仅在 Android 上生效。[message] 的内容会由 TalkBack 朗读。
-

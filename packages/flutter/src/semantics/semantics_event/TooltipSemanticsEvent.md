@@ -20,5 +20,5 @@ const TooltipSemanticsEvent(String message)
 ## 实例属性
 
 ### message
-工具提示的文本内容。
 
+工具提示的文本内容。

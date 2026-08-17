@@ -20,10 +20,12 @@ const SemanticsHintOverrides({String? onTapHint, String? onLongPressHint})
 ## 实例属性
 
 ### isNotEmpty
+
 no setter
 是否存在任何非空的提示值。
 
 ### onLongPressHint
+
 长按操作的提示文本。
 
 如果为 null，则改用标准提示。
@@ -33,6 +35,7 @@ no setter
 不推荐："Double tap and hold to show tooltip"。推荐："show tooltip"。
 
 ### onTapHint
+
 点击操作的提示文本。
 
 如果为 null，则改用标准提示。
@@ -40,4 +43,3 @@ no setter
 该提示应描述点击发生时会出现什么结果，而不是描述如何完成点击操作。
 
 不推荐："Double tap to show movies"。推荐："show movies"。
-

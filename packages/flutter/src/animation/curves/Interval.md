@@ -22,15 +22,17 @@ const Interval(double begin, double end, {Curve curve = Curves.linear})
 ## 实例属性
 
 ### begin
+
 此区间取值为 0.0 时的最大值。
 
 从 t=0.0 到 t=[begin]，该区间的取值均为 0.0。
 
 ### curve
+
 在 [begin] 和 [end] 之间应用的曲线。
 
 ### end
+
 此区间取值为 1.0 时的最小值。
 
 从 t=[end] 到 t=1.0，该区间的取值均为 1.0。
-

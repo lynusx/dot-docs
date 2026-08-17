@@ -45,4 +45,3 @@ T transformInternal(double t)
 返回曲线在 `t` 点处的取值。
 
 给定的参数值 `t` 会介于 0.0 和 1.0 之间（包含两端）。
-

@@ -10,10 +10,12 @@ slug: SemanticsConfiguration-class
 ## 实例属性
 
 ### accessibilityFocusBlockType
+
 no setter
 所属 [RenderObject] 及其子树是否在无障碍焦点中被阻止（不同于输入焦点）。
 
 ### attributedDecreasedValue
+
 no setter
 执行 [SemanticsAction.decrease] 操作后 [value] 将拥有的值，采用 [AttributedString] 格式。
 
@@ -26,6 +28,7 @@ no setter
 - [decreasedValue]，此属性的原始文本。
 
 ### attributedHint
+
 no setter
 对该节点执行操作后所产生结果的简要描述，采用 [AttributedString] 格式。
 
@@ -38,6 +41,7 @@ no setter
 - [hint]，此属性的原始文本。
 
 ### attributedIncreasedValue
+
 no setter
 执行 [SemanticsAction.increase] 操作后 [value] 将拥有的值，采用 [AttributedString] 格式。
 
@@ -50,6 +54,7 @@ no setter
 - [increasedValue]，此属性的原始文本。
 
 ### attributedLabel
+
 no setter
 所属 [RenderObject] 的文本描述，采用 [AttributedString] 格式。
 
@@ -62,6 +67,7 @@ no setter
 - [label]，此属性的原始文本。
 
 ### attributedValue
+
 no setter
 所属 [RenderObject] 当前值的文本描述，采用 [AttributedString] 格式。
 
@@ -76,6 +82,7 @@ no setter
 - [attributedDecreasedValue]，描述执行 [SemanticsAction.decrease] 后 [value] 将变成的值。
 
 ### childConfigurationsDelegate
+
 no setter
 决定如何处理组件子树中产生的 [SemanticsConfiguration] 的委托。
 
@@ -84,10 +91,12 @@ no setter
 如果此语义配置的渲染对象是叶子节点，或者子渲染对象对语义没有贡献，则 [SemanticsConfiguration] 的输入列表可以为空。
 
 ### controlsNodes
+
 no setter
 此节点所控制组件的 [SemanticsNode.identifier]。
 
 ### currentValueLength
+
 no setter
 当前已输入到可编辑文本字段中的字符数。
 
@@ -96,12 +105,14 @@ no setter
 仅应在 [isTextField] 为 true 时设置此项。当设置了 [maxValueLength] 时，必须设置此项。
 
 ### customSemanticsActions
+
 no setter
 每个支持的 [CustomSemanticsAction] 的处理器。
 
 每当向节点添加自定义无障碍操作时，都会自动添加 [SemanticsAction.customAction] 操作。系统会创建一个处理器，该处理器使用传入的参数从此映射中查找自定义操作处理器，如果存在则调用它。
 
 ### decreasedValue
+
 no setter
 执行 [SemanticsAction.decrease] 操作后 [value] 将拥有的值。
 
@@ -114,6 +125,7 @@ no setter
 - [attributedDecreasedValue]，此属性的 [AttributedString] 版本。
 
 ### explicitChildNodes
+
 此配置是否强制所属 [RenderObject] 中所有希望向语义树贡献语义信息的子节点，都以显式 [SemanticsNode] 的形式来贡献。
 
 设为 false 时，所属 [RenderObject] 的子节点可以将其希望贡献给语义树的语义信息标注到其父节点的 [SemanticsNode] 上。设为 true 时，所属 [RenderObject] 的子节点向语义树贡献语义信息的唯一方式，是向树中引入新的显式 [SemanticsNode]。
@@ -121,24 +133,28 @@ no setter
 此设置通常与 [isSemanticBoundary] 结合使用，以创建对子节点可写或不可写的语义边界。
 
 ### hasBeenAnnotated
+
 no setter
 此配置是否为空。
 
 空配置不包含任何希望贡献给语义树的语义信息。
 
 ### hasImplicitScrolling
+
 no setter
 当用户尝试将焦点移动到屏幕外的子项时，平台是否可以滚动该语义节点。
 
 例如，[ListView] 组件具有隐式滚动功能，以便用户可以轻松移动到下一组可见的子项；[TabBar] 组件不具有隐式滚动功能，以便用户在到达标签栏末尾时可以导航进入标签页主体。
 
 ### headingLevel
+
 no setter
 表示文档结构中的标题级别。
 
 此属性仅用于 Web 语义，在其他平台上会被忽略。
 
 ### hint
+
 no setter
 对该节点执行操作后所产生结果的简要描述。
 
@@ -151,18 +167,22 @@ no setter
 - [attributedHint]，此属性的 [AttributedString] 版本。
 
 ### hintOverrides
+
 no setter
 提供在受支持平台上覆盖默认提示的提示值。
 
 ### hitTestBehavior
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.hitTestBehavior}
 
 ### identifier
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.identifier}
 
 ### increasedValue
+
 no setter
 执行 [SemanticsAction.increase] 操作后 [value] 将拥有的值。
 
@@ -177,16 +197,19 @@ no setter
 - [attributedIncreasedValue]，此属性的 [AttributedString] 版本。
 
 ### indexInParent
+
 no setter
 此节点在其父节点的语义子节点列表中的索引。
 
 这包括所有语义节点，而不仅仅是当前在子节点列表中的节点。例如，如果某个可滚动组件有五个子项，但前两个不可见（因而未包含在子节点列表中），那么最后一个节点的索引仍然是 4。
 
 ### inputType
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.inputType}
 
 ### isBlockingSemanticsOfPreviouslyPaintedNodes
+
 所属 [RenderObject] 是否使同一语义边界内先前绘制的其他 [RenderObject] 在无障碍功能上变得不可达。
 
 如果设为 true，在深度优先先序遍历中排在此节点之前的所有兄弟节点和表亲节点的语义信息，都会从语义树中被丢弃，直到到达一个语义边界（由 [isSemanticBoundary] 定义）为止。
@@ -196,6 +219,7 @@ no setter
 由 [RenderObject.visitChildrenForSemantics] 确定的绘制顺序，用于判断某个节点是否排在此节点之前。
 
 ### isBlockingUserActions
+
 是否阻止渲染子树的指针相关用户操作。
 
 将此值设为 true，会阻止用户在辅助技术中通过指针相关的 [SemanticsAction] 与产生此语义配置的渲染对象及其子树进行交互。
@@ -205,10 +229,12 @@ no setter
 如果此语义配置被合并到某个父语义节点中，则只有来自此渲染对象及其子树中渲染对象的 [SemanticsAction] 会被阻止。
 
 ### isButton
+
 no setter
 所属 [RenderObject] 是否为按钮（true 表示是，false 表示否）。
 
 ### isCheckStateMixed
+
 no setter
 如果此节点具有用户可控制的三态状态，表示该状态是否处于混合状态。
 
@@ -217,6 +243,7 @@ no setter
 如果所属 [RenderObject] 不具有混合选中状态，则 getter 返回 null。
 
 ### isChecked
+
 no setter
 如果此节点具有用户可控制的布尔状态，表示该状态是选中还是未选中，分别对应 true 和 false。
 
@@ -225,6 +252,7 @@ no setter
 如果所属 [RenderObject] 不具有选中/未选中状态，则 getter 返回 null。
 
 ### isEnabled
+
 no setter
 所属 [RenderObject] 当前是否已启用。
 
@@ -237,6 +265,7 @@ no setter
 此属性不控制是否启用语义。如果希望为特定组件禁用语义，应使用 [ExcludeSemantics] 组件。
 
 ### isExpanded
+
 no setter
 如果此节点具有用户可控制的布尔状态，表示该状态是展开还是折叠，分别对应 true 和 false。
 
@@ -245,18 +274,22 @@ no setter
 如果所属 [RenderObject] 不具有展开/折叠状态，则 getter 返回 null。
 
 ### isFocusable
+
 no setter
 所属 [RenderObject] 是否能够持有输入焦点。
 
 ### isFocused
+
 no setter
 所属 [RenderObject] 当前是否持有输入焦点。
 
 ### isHeader
+
 no setter
 所属 [RenderObject] 是否为页眉（true 表示是，false 表示否）。
 
 ### isHidden
+
 no setter
 所属 [RenderObject] 是否被视为隐藏。
 
@@ -269,24 +302,29 @@ no setter
 通常应将元素完全排除在语义树之外，而不是将其标记为隐藏。将隐藏元素包含在语义树中，仅仅是为了绕过平台限制，主要用于在 iOS 上实现无障碍滚动。
 
 ### isImage
+
 no setter
 该语义节点是否代表一张图片。
 
 ### isInMutuallyExclusiveGroup
+
 no setter
 所属 RenderObject 是否对应于允许用户从多个互斥选项中选择一个的 UI。
 
 例如，[Radio] 按钮处于互斥分组中，因为该组中只能有一个单选按钮被标记为 [isChecked]。
 
 ### isKeyboardKey
+
 no setter
 所属 [RenderObject] 是否为键盘按键（true 表示是，false 表示否）。
 
 ### isLink
+
 no setter
 所属 [RenderObject] 是否为链接（true 表示是，false 表示否）。
 
 ### isMergingSemanticsOfDescendants
+
 no setter
 所属 [RenderObject] 及其所有后代所提供的语义信息，是否应被视为一个逻辑实体。
 
@@ -295,24 +333,28 @@ no setter
 将此值设为 true 要求 [isSemanticBoundary] 也必须为 true。
 
 ### isMultiline
+
 no setter
 该文本字段是否为多行。
 
 此选项通常与 [isTextField] 结合使用，用于表示该文本字段被配置为多行。
 
 ### isObscured
+
 no setter
 是否应遮蔽 [value]。
 
 此选项通常与 [isTextField] 结合使用，用于表示该文本字段包含密码（或其他敏感信息）。这样做会指示屏幕阅读器不要朗读 [value]。
 
 ### isReadOnly
+
 no setter
 所属 [RenderObject] 是否为只读。
 
 仅在 [isTextField] 为 true 时适用。
 
 ### isRequired
+
 no setter
 该语义节点是否具有必填状态。
 
@@ -325,12 +367,14 @@ no setter
 - [SemanticsFlag.isRequired]，其中有关于必填节点的完整描述。
 
 ### isSelected
+
 no setter
 所属 [RenderObject] 是否被选中（true 表示是，false 表示否）。
 
 这与拥有无障碍焦点不同。获得无障碍焦点的元素可能被选中，也可能未被选中；例如，[ListTile] 可以拥有无障碍焦点，但其 [ListTile.selected] 属性设为 false，此时它不会被标记为已选中。
 
 ### isSemanticBoundary
+
 no setter
 此配置的 [RenderObject] 所有者是否希望拥有自己的 [SemanticsNode]。
 
@@ -341,14 +385,17 @@ no setter
 如果 [isMergingSemanticsOfDescendants] 也为 true，则此值必须为 true。
 
 ### isSlider
+
 no setter
 所属 [RenderObject] 是否为滑块（true 表示是，false 表示否）。
 
 ### isTextField
+
 no setter
 所属 [RenderObject] 是否为文本字段。
 
 ### isToggled
+
 no setter
 如果此节点具有用户可控制的布尔状态，表示该状态是开启还是关闭，分别对应 true 和 false。
 
@@ -357,6 +404,7 @@ no setter
 如果所属 [RenderObject] 不具有开启/关闭状态，则 getter 返回 null。
 
 ### label
+
 no setter
 所属 [RenderObject] 的文本描述。
 
@@ -369,10 +417,12 @@ no setter
 - [attributedLabel]，此属性的 [AttributedString] 版本。
 
 ### linkUrl
+
 no setter
 所属 [RenderObject] 所链接到的 URL。
 
 ### liveRegion
+
 no setter
 该语义节点是否为实时区域。
 
@@ -385,6 +435,7 @@ no setter
 - [SemanticsFlag.isLiveRegion]，此设置所控制的语义标志。
 
 ### locale
+
 如果此配置形成了一个语义节点，则为该节点的语言区域。
 
 此属性在内部用于追踪从父渲染对象继承的语言区域，不应直接使用。
@@ -392,14 +443,17 @@ no setter
 如需为渲染对象设置语言区域，请改用 [localeForSubtree]。
 
 ### localeForSubtree
+
 no setter
 子树中组件的语言区域。
 
 ### maxValue
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.maxValue}
 
 ### maxValueLength
+
 no setter
 可以输入到可编辑文本字段中的最大字符数。
 
@@ -408,10 +462,12 @@ no setter
 仅应在 [isTextField] 为 true 时设置此项。默认为 null，表示不对该文本字段施加限制。
 
 ### minValue
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.minValue}
 
 ### namesRoute
+
 no setter
 该语义节点是否包含某个路由的标签。
 
@@ -420,12 +476,14 @@ no setter
 - [SemanticsFlag.namesRoute]，其中有关于路由命名的完整描述。
 
 ### onCollapse
+
 no setter
 [SemanticsAction.collapse] 的处理器。
 
 这是一个折叠当前获得焦点节点的请求。
 
 ### onCopy
+
 no setter
 [SemanticsAction.copy] 的处理器。
 
@@ -434,6 +492,7 @@ no setter
 例如，Android 上的 TalkBack 用户可以从文本字段的本地上下文菜单中触发此操作。
 
 ### onCut
+
 no setter
 [SemanticsAction.cut] 的处理器。
 
@@ -442,6 +501,7 @@ no setter
 例如，Android 上的 TalkBack 用户可以从文本字段的本地上下文菜单中触发此操作。
 
 ### onDecrease
+
 no setter
 [SemanticsAction.decrease] 的处理器。
 
@@ -452,6 +512,7 @@ no setter
 iOS 上的 VoiceOver 用户可以通过单指下滑来触发此操作；Android 上的 TalkBack 用户可以通过按下音量减小键来触发此操作。
 
 ### onDidGainAccessibilityFocus
+
 no setter
 [SemanticsAction.didGainAccessibilityFocus] 的处理器。
 
@@ -465,6 +526,7 @@ no setter
 - [FocusNode]、[FocusScope]、[FocusManager]，用于管理输入焦点。
 
 ### onDidLoseAccessibilityFocus
+
 no setter
 [SemanticsAction.didLoseAccessibilityFocus] 的处理器。
 
@@ -478,6 +540,7 @@ no setter
 - [FocusNode]、[FocusScope]、[FocusManager]，用于管理输入焦点。
 
 ### onDismiss
+
 no setter
 [SemanticsAction.dismiss] 的处理器。
 
@@ -486,16 +549,19 @@ no setter
 Android 上的 TalkBack 用户可以在本地上下文菜单中触发此操作，iOS 上的 VoiceOver 用户可以通过标准手势或菜单选项触发此操作。
 
 ### onExpand
+
 no setter
 [SemanticsAction.expand] 的处理器。
 
 这是一个展开当前获得焦点节点的请求。
 
 ### onFocus
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.onFocus}
 
 ### onIncrease
+
 no setter
 [SemanticsAction.increase] 的处理器。
 
@@ -506,6 +572,7 @@ no setter
 iOS 上的 VoiceOver 用户可以通过单指上滑来触发此操作；Android 上的 TalkBack 用户可以通过按下音量增大键来触发此操作。
 
 ### onLongPress
+
 no setter
 [SemanticsAction.longPress] 的处理器。
 
@@ -514,6 +581,7 @@ no setter
 iOS 上的 VoiceOver 用户和 Android 上的 TalkBack 用户可以通过双击屏幕、并在第二次点击后不抬起手指来触发此操作。
 
 ### onMoveCursorBackwardByCharacter
+
 no setter
 [SemanticsAction.moveCursorBackwardByCharacter] 的处理器。
 
@@ -522,6 +590,7 @@ no setter
 TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音量减小键来触发此操作。
 
 ### onMoveCursorBackwardByWord
+
 no setter
 [SemanticsAction.moveCursorBackwardByWord] 的处理器。
 
@@ -530,6 +599,7 @@ no setter
 TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音量减小键来触发此操作。
 
 ### onMoveCursorForwardByCharacter
+
 no setter
 [SemanticsAction.moveCursorForwardByCharacter] 的处理器。
 
@@ -538,6 +608,7 @@ no setter
 TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音量增大键来触发此操作。
 
 ### onMoveCursorForwardByWord
+
 no setter
 [SemanticsAction.moveCursorForwardByWord] 的处理器。
 
@@ -546,6 +617,7 @@ no setter
 TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音量减小键来触发此操作。
 
 ### onPaste
+
 no setter
 [SemanticsAction.paste] 的处理器。
 
@@ -554,6 +626,7 @@ no setter
 例如，Android 上的 TalkBack 用户可以从文本字段的本地上下文菜单中触发此操作。
 
 ### onScrollDown
+
 no setter
 [SemanticsAction.scrollDown] 的处理器。
 
@@ -562,6 +635,7 @@ no setter
 iOS 上的 VoiceOver 用户可以通过三指下滑来触发此操作；Android 上的 TalkBack 用户可以通过在一个连续动作中先向左滑再向右滑来触发此操作。在 Android 上，[onScrollDown] 和 [onScrollRight] 共用同一手势，因此只应提供其中之一。
 
 ### onScrollLeft
+
 no setter
 [SemanticsAction.scrollLeft] 的处理器。
 
@@ -570,6 +644,7 @@ no setter
 iOS 上的 VoiceOver 用户可以通过三指左滑来触发此操作；Android 上的 TalkBack 用户可以通过在一个连续动作中先向右滑再向左滑来触发此操作。在 Android 上，[onScrollUp] 和 [onScrollLeft] 共用同一手势，因此只应提供其中之一。
 
 ### onScrollRight
+
 no setter
 [SemanticsAction.scrollRight] 的处理器。
 
@@ -578,6 +653,7 @@ no setter
 iOS 上的 VoiceOver 用户可以通过三指右滑来触发此操作；Android 上的 TalkBack 用户可以通过在一个连续动作中先向左滑再向右滑来触发此操作。在 Android 上，[onScrollDown] 和 [onScrollRight] 共用同一手势，因此只应提供其中之一。
 
 ### onScrollToOffset
+
 no setter
 [SemanticsAction.scrollToOffset] 的处理器。
 
@@ -586,6 +662,7 @@ no setter
 如果该回调不为 `null`，通常应将相关可滚动容器的滚动偏移量设置为给定的 `targetOffset`，且不带动画，因为调用方已经在处理动画：iOS 焦点引擎会在滚动动画期间的每一帧都以带动画效果的滚动偏移值调用 [onScrollToOffset]。
 
 ### onScrollUp
+
 no setter
 [SemanticsAction.scrollUp] 的处理器。
 
@@ -594,6 +671,7 @@ no setter
 iOS 上的 VoiceOver 用户可以通过三指上滑来触发此操作；Android 上的 TalkBack 用户可以通过在一个连续动作中先向右滑再向左滑来触发此操作。在 Android 上，[onScrollUp] 和 [onScrollLeft] 共用同一手势，因此只应提供其中之一。
 
 ### onSetSelection
+
 no setter
 [SemanticsAction.setSelection] 的处理器。
 
@@ -602,6 +680,7 @@ no setter
 TalkBack 用户可以通过从本地上下文菜单中选择"移动光标到开头/结尾"或"全选"来触发此处理器。
 
 ### onSetText
+
 no setter
 [SemanticsAction.setText] 的处理器。
 
@@ -610,6 +689,7 @@ no setter
 语音访问（Voice Access）用户可以通过向其 Android 设备说出 `type <text>` 来触发此处理器。
 
 ### onShowOnScreen
+
 no setter
 [SemanticsAction.showOnScreen] 的处理器。
 
@@ -618,6 +698,7 @@ no setter
 对于可滚动列表中的元素，框架为此操作提供了默认实现，不建议通过此 setter 提供自定义实现。
 
 ### onTap
+
 no setter
 [SemanticsAction.tap] 的处理器。
 
@@ -628,14 +709,17 @@ iOS 上的 VoiceOver 用户和 Android 上的 TalkBack 用户可以在某个元�
 在 Android Oreo 之前的版本上，当具有 [onTap] 处理器的元素获得焦点时双击屏幕，并不会调用已注册的处理器。相反，Android 会在获焦元素的中心位置模拟一次指针按下和抬起事件。这些指针事件的分发方式，与禁用 TalkBack 时的常规点击完全相同：事件会由监听获焦元素中心手势的任何 [GestureDetector] 处理。因此，为确保 [onTap] 处理器在 Oreo 之前的 Android 版本上正常工作，带有 onTap 处理器的 [GestureDetector] 应始终包裹定义了语义 [onTap] 处理器的元素。默认情况下，[GestureDetector] 会按照此原则注册自己的语义 [onTap] 处理器。
 
 ### platformViewId
+
 no setter
 该平台视图的 id，其语义节点将作为此节点的子节点被添加进来。
 
 ### role
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.role}
 
 ### scopesRoute
+
 no setter
 该语义节点是否为应播报值的子树的根节点。
 
@@ -644,12 +728,14 @@ no setter
 - [SemanticsFlag.scopesRoute]，其中有关于路由作用域的完整描述。
 
 ### scrollChildCount
+
 no setter
 对语义有贡献的可滚动子项总数。
 
 如果子项数量未知或无界，则此值为 null。
 
 ### scrollExtentMax
+
 no setter
 如果该节点可滚动，表示 [scrollPosition] 的有效范围内的最大值。
 
@@ -660,6 +746,7 @@ no setter
 - [ScrollPosition.maxScrollExtent]，此值通常取自该处。
 
 ### scrollExtentMin
+
 no setter
 如果该节点可滚动，表示 [scrollPosition] 的有效范围内的最小值。
 
@@ -670,10 +757,12 @@ no setter
 - [ScrollPosition.minScrollExtent]，此值通常取自该处。
 
 ### scrollIndex
+
 no setter
 第一个对语义有贡献的可见可滚动子项的索引。
 
 ### scrollPosition
+
 no setter
 如果该节点可滚动，表示当前的滚动位置，单位为逻辑像素。
 
@@ -684,6 +773,7 @@ no setter
 - [ScrollPosition.pixels]，此值通常取自该处。
 
 ### sortKey
+
 no setter
 决定此节点在遍历排序顺序中，相对于其兄弟节点的位置。
 
@@ -692,6 +782,7 @@ no setter
 此排序键是否会影响 [SemanticsNode] 的排序顺序，取决于此配置的使用方式。例如，[absorb] 方法在合并多个 [SemanticsConfiguration] 对象时，可能会决定不使用此键。
 
 ### tagsForChildren
+
 no setter
 此配置希望添加到所有子 [SemanticsNode] 的标签集合。
 
@@ -700,32 +791,39 @@ no setter
 - [addTagForChildren]，用于添加标签，并了解更多关于其用法的信息。
 
 ### textDirection
+
 no setter
 [label]、[value]、[hint]、[increasedValue] 和 [decreasedValue] 中文本的朗读方向。
 
 ### textSelection
+
 no setter
 如果此节点表示一个文本字段，则为 [value] 中当前选中的文本（或光标位置）。
 
 ### tooltip
+
 no setter
 该组件工具提示的文本描述。
 
 朗读方向由 [textDirection] 指定。
 
 ### traversalChildIdentifier
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.traversalChildIdentifier}
 
 ### traversalParentIdentifier
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.traversalParentIdentifier}
 
 ### validationResult
+
 no setter
 {@macro flutter.semantics.SemanticsProperties.validationResult}
 
 ### value
+
 no setter
 所属 [RenderObject] 当前值的文本描述。
 
@@ -804,4 +902,3 @@ bool tagsChildrenWith(SemanticsTag tag)
 ```
 
 此配置是否会用给定的 [SemanticsTag] 标记子语义节点。
-

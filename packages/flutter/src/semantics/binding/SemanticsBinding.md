@@ -8,6 +8,7 @@ slug: SemanticsBinding-mixin
 ## 静态属性
 
 ### instance
+
 no setter
 当前的 [SemanticsBinding]（如果已创建）。
 
@@ -16,6 +17,7 @@ no setter
 ## 实例属性
 
 ### accessibilityFeatures
+
 no setter
 当前生效的 [ui.AccessibilityFeatures] 集合。
 
@@ -24,18 +26,21 @@ no setter
 如需监听无障碍特性的变化，请创建一个 [WidgetsBindingObserver] 并监听 [WidgetsBindingObserver.didChangeAccessibilityFeatures]。
 
 ### debugOutstandingSemanticsHandles
+
 no setter
 已注册以监听语义的客户端数量。
 
 每次调用 [ensureSemantics] 时该数值会增加，每次调用 [SemanticsHandle.dispose] 时该数值会减少。
 
 ### disableAnimations
+
 no setter
 平台请求禁用或简化动画。
 
 可通过设置 [debugSemanticsDisableAnimations] 在测试或调试时覆盖此设置。
 
 ### semanticsEnabled
+
 no setter
 是否必须收集语义信息。
 
@@ -156,4 +161,3 @@ void removeSemanticsEnabledListener(VoidCallback listener)
 另请参阅：
 
 - [ValueNotifier.removeListener]，其中记录了监听器的移除方式。
-

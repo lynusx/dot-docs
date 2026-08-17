@@ -74,6 +74,7 @@ bool validateControlPoints(
 ## 实例属性
 
 ### controlPoints
+
 用于创建此曲线的控制点。
 
 [controlPoints] 中每个 [Offset] 的 `dx` 值代表曲线应经过同一控制点 `dy` 值时所对应的动画取值。
@@ -90,7 +91,7 @@ bool validateControlPoints(
 使用 [transform] 对该曲线求值时，曲线值会从一个控制点平滑插值到下一个控制点，依次经过 (0.0, 0.0)、给定的控制点，最后到达 (1.0, 1.0)。
 
 ### tension
+
 曲线的"张力"（tension）。
 
 [tension] 属性控制曲线逼近给定 [controlPoints] 的紧密程度，取值范围为 0.0 到 1.0（闭区间）。此属性可选，默认值为 0.0，可提供最平滑的曲线；取值为 1.0 时，等价于在各控制点之间进行线性插值。
-

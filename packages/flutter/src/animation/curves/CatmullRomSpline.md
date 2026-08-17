@@ -12,6 +12,7 @@ slug: CatmullRomSpline-class
 {@endtemplate}
 
 另请参阅：
+
 - 维基百科上的 [Centripetal Catmull–Rom splines](https://en.wikipedia.org/wiki/Centripetal_Catmull%E2%80%93Rom_spline)（向心 Catmull-Rom 样条曲线）。
 - [Parameterization and Applications of Catmull-Rom Curves](http://faculty.cs.tamu.edu/schaefer/research/cr_cad.pdf)，一篇关于使用 Catmull-Rom 样条曲线的论文。
 - [CatmullRomCurve]，一种以 [CatmullRomSpline] 作为内部表示形式的动画曲线。
@@ -55,4 +56,3 @@ CatmullRomSpline.precompute(
 构造一条向心 Catmull-Rom 样条曲线。
 
 与 [CatmullRomSpline.new] 相同，区别在于内部数据结构是预先计算的，而不是惰性计算的。
-

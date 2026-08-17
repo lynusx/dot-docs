@@ -25,11 +25,13 @@ AttributedString(
 ## 实例属性
 
 ### attributes
+
 此字符串携带的属性。
 
 创建此字符串后，不得再修改该列表。
 
 ### string
+
 存储在该带属性字符串中的纯文本字符串。
 
 ## 操作符
@@ -52,4 +54,3 @@ bool operator ==(Object other)
 
 override
 当两个 [AttributedString] 的字符串和属性均相等时，二者相等。
-

@@ -28,6 +28,7 @@ const Curve2D()
 ## 实例属性
 
 ### samplingSeed
+
 无设置器
 返回一个种子值，[generateSamples] 使用它为随机数生成器提供种子，以避免采样出现锯齿。
 
@@ -68,4 +69,3 @@ Iterable<Curve2DSample> generateSamples({
 另请参阅：
 
 - Luiz Henrique de Figueire 关于 [该算法](http://ariel.chronotext.org/dd/defigueiredo93adaptive.pdf) 的 Graphics Gem 文章。
-

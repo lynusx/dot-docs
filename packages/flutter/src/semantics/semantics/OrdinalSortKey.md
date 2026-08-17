@@ -28,7 +28,7 @@ const OrdinalSortKey(double order, {String? name})
 ## 实例属性
 
 ### order
+
 决定该键在一系列键中的位置，这一序列定义了平台无障碍服务遍历该节点的顺序。
 
 值越小越先被遍历。拥有相同 [name] 的键会被分到一组，先按名称排序，再按 [order] 排序。
-

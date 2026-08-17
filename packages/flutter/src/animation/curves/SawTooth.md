@@ -22,5 +22,5 @@ const SawTooth(int count)
 ## 实例属性
 
 ### count
-锯齿模式在单位区间内的重复次数。
 
+锯齿模式在单位区间内的重复次数。

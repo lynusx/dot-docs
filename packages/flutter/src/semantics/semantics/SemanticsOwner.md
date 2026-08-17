@@ -20,11 +20,13 @@ SemanticsOwner({required SemanticsUpdateCallback onSemanticsUpdate})
 ## 实例属性
 
 ### onSemanticsUpdate
+
 [onSemanticsUpdate] 回调应向与此 [PipelineOwner] 和/或 [SemanticsOwner] 关联的 [FlutterView] 派发 [SemanticsUpdate]。
 
 [SemanticsOwner] 会在 [sendSemanticsUpdate] 期间、[SemanticsUpdate] 构建完成之后，但在通知 [SemanticsOwner] 的监听器之前，调用 [onSemanticsUpdate]。
 
 ### rootSemanticsNode
+
 no setter
 语义树的根节点（如果存在）。
 
@@ -75,4 +77,3 @@ void sendSemanticsUpdate()
 ```
 
 使用 [onSemanticsUpdate] 更新语义。
-

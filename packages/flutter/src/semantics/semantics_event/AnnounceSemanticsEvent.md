@@ -12,6 +12,7 @@ slug: AnnounceSemanticsEvent-class
 如有可能，应优先使用 [Semantics] 等机制隐式触发播报，而不是使用此事件。
 
 ### Android
+
 Android 已经[弃用播报事件][1]，因为它会强制 TalkBack 清空其语音队列并朗读提供的文本，这种行为具有干扰性。请改用 [Semantics] 等机制来隐式触发播报。
 
 [1]: https://developer.android.com/reference/android/view/View#announceForAccessibility(java.lang.CharSequence)
@@ -34,16 +35,19 @@ const AnnounceSemanticsEvent(
 ## 实例属性
 
 ### assertiveness
+
 决定该播报是应中断现有的播报，还是排在其后。
 
 在 Web 上，此选项使用 aria-live 级别来设置播报的强断言程度；在 iOS、Android、Windows、Linux、macOS 和 Fuchsia 上，此选项目前没有效果。
 
 ### message
+
 要播报的消息。
 
 ### textDirection
+
 [message] 的文本方向。
 
 ### viewId
-此播报所针对的视图。
 
+此播报所针对的视图。

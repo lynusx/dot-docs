@@ -8,6 +8,7 @@ slug: SemanticsLabelBuilder-class
 此构建器有助于解决拼接多个文本片段时的复杂性，同时处理特定语言的细微差异，例如从右到左（RTL）与从左到右（LTR）的文本方向，以及正确的间距。
 
 用法示例：
+
 ```dart
 SemanticsLabelBuilder builder = SemanticsLabelBuilder()
   ..addPart('Hello')
@@ -16,6 +17,7 @@ String label = builder.build(); // "Hello world"
 ```
 
 对于需要正确支持 RTL 的多语言文本：
+
 ```dart
 SemanticsLabelBuilder builder = SemanticsLabelBuilder(textDirection: TextDirection.ltr)
   ..addPart('Welcome', textDirection: TextDirection.ltr)
@@ -38,17 +40,21 @@ SemanticsLabelBuilder({String separator = ' ', TextDirection? textDirection})
 ## 实例属性
 
 ### isEmpty
+
 no setter
 如果尚未向此构建器添加任何片段，则返回 true。
 
 ### length
+
 no setter
 返回已添加到此构建器的片段数量。
 
 ### separator
+
 文本片段之间使用的分隔符。
 
 ### textDirection
+
 拼接后标签的整体文本方向。
 
 ## 实例方法
@@ -80,4 +86,3 @@ void clear()
 ```
 
 清除此构建器中的所有片段，使其可以被重复使用。
-

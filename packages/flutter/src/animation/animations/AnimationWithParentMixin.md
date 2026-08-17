@@ -12,12 +12,14 @@ slug: AnimationWithParentMixin-mixin
 ## 实例属性
 
 ### parent
+
 无设置器
 此动画将代理其值的动画。
 
 在此对象的生命周期内，该动画必须保持不变。如果希望在不同时刻代理不同的动画，请考虑使用 [ProxyAnimation]。
 
 ### status
+
 无设置器
 此动画的当前状态。
 

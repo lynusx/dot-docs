@@ -6,6 +6,7 @@ slug: AnimationStyle-class
 用于覆盖动画的默认参数。
 
 目前，以下组件使用此类：
+
 - [Expansible]
 - [ExpansionTile]
 - [MaterialApp]
@@ -36,6 +37,7 @@ const AnimationStyle({
 ## 静态属性
 
 ### noAnimation
+
 创建一个无动画的 Animation Style 类实例。
 
 ## 静态方法
@@ -51,15 +53,19 @@ AnimationStyle? lerp(AnimationStyle? a, AnimationStyle? b, double t)
 ## 实例属性
 
 ### curve
+
 如果指定，动画将使用此曲线。
 
 ### duration
+
 如果指定，动画将使用此时长。
 
 ### reverseCurve
+
 如果指定，反向动画将使用此曲线。
 
 ### reverseDuration
+
 如果指定，反向动画将使用此时长。
 
 ## 实例方法
@@ -88,4 +94,3 @@ AnimationStyle merge(AnimationStyle? other)
 如果 `other` 非空，则使用其非空属性覆盖此样式中对应的属性。
 
 如果 `other` 为空，则返回此动画样式。
-

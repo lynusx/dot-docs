@@ -24,5 +24,5 @@ const ElasticInOutCurve([double period = 0.4])
 ## 实例属性
 
 ### period
-振荡的持续时间。
 
+振荡的持续时间。

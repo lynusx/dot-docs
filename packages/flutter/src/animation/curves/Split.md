@@ -28,16 +28,19 @@ const Split(
 ## 实例属性
 
 ### beginCurve
+
 到达 [split] 之前使用的曲线。
 
 默认为 [Curves.linear]。
 
 ### endCurve
+
 到达 [split] 之后使用的曲线。
 
 默认为 [Curves.easeOutCubic]。
 
 ### split
+
 用于划分 [beginCurve] 和 [endCurve] 的进度值。
 
 在此值之前，曲线按 [beginCurve] 变化；在此值之后，曲线按 [endCurve] 变化。
@@ -45,4 +48,3 @@ const Split(
 当 t 恰好等于 `split` 时，曲线的值为 `split`。
 
 必须介于 0 和 1.0 之间（包含两端）。
-

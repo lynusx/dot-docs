@@ -46,4 +46,3 @@ void markAsSiblingMergeGroup(List<SemanticsConfiguration> configs)
 将一组 [SemanticsConfiguration] 标记为应合并在一起并组成兄弟 [SemanticsNode]。
 
 此 [SemanticsConfiguration] 分组会被添加到此构建器所构建的 [ChildSemanticsConfigurationsResult.siblingMergeGroups] 中。
-

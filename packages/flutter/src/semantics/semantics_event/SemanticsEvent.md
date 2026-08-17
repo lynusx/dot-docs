@@ -22,6 +22,7 @@ const SemanticsEvent(String type)
 ## 实例属性
 
 ### type
+
 此事件的类型。
 
 引擎使用该类型将此事件转换为相应的原生事件（在 iOS 上为 `UIAccessibility*Notification`，在 Android 上为 `AccessibilityEvent`）。
@@ -45,4 +46,3 @@ Map<String, dynamic> toMap({int? nodeId})
 将此事件转换为可用 [StandardMessageCodec] 编码的 Map。
 
 [nodeId] 是与该事件关联的语义节点的唯一标识符；如果该事件未关联任何语义节点，则为 null。
-

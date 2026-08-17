@@ -18,6 +18,7 @@ final Animation<double> animation = _controller.drive(
   CurveTween(curve: Curves.ease),
 );
 ```
+
 {@end-tool}
 
 另请参阅：
@@ -38,4 +39,5 @@ CurveTween({required Curve curve})
 ## 实例属性
 
 ### curve
+
 转换动画值时要使用的曲线。

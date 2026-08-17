@@ -12,10 +12,11 @@ slug: AnimationBehavior-enum
 ## 枚举值
 
 ### normal
+
 当 [AccessibilityFeatures.disableAnimations] 为 true 时，[AnimationController] 将缩短其时长。
 
 ### preserve
+
 [AnimationController] 将保持其原有行为。
 
 对于重复动画，这是默认行为，用于防止在组件未考虑 [AccessibilityFeatures.disableAnimations] 标志的情况下，动画在屏幕上快速闪烁。
-

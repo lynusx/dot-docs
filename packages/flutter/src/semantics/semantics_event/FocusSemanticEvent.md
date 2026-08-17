@@ -52,6 +52,7 @@ class _MyWidgetState extends State<MyWidget> {
   }
 }
 ```
+
 {@end-tool}
 
 目前仅支持 Android 和 iOS。
@@ -65,4 +66,3 @@ const FocusSemanticEvent()
 ```
 
 构造一个由平台触发焦点变化的事件。
-

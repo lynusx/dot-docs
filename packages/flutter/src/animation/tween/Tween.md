@@ -23,6 +23,7 @@ _animation = _controller.drive(
   ),
 );
 ```
+
 {@end-tool}
 {@tool snippet}
 
@@ -32,6 +33,7 @@ _animation = Tween<Offset>(
   end: const Offset(200.0, 300.0),
 ).animate(_controller);
 ```
+
 {@end-tool}
 
 在这两种情况下，`_animation` 变量都持有一个对象：在 `_controller` 动画的生命周期内，该对象返回的值（`_animation.value`）描绘出上面两个偏移量之间连线上的一个点。如果在上面的代码中使用 [MaterialPointArcTween] 而不是 [Tween<Offset>]，这些点将沿着一条优美的曲线移动，而不是直线，且无需做其他任何改动。
@@ -84,11 +86,13 @@ Tween({T? begin, T? end})
 ## 实例属性
 
 ### begin
+
 此变量在动画开始时的值。
 
 有关此属性是否可以为 null 的详细信息（因子类而异），请参阅构造函数。
 
 ### end
+
 此变量在动画结束时的值。
 
 有关此属性是否可以为 null 的详细信息（因子类而异），请参阅构造函数。

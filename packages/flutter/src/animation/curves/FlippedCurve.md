@@ -33,5 +33,5 @@ const FlippedCurve(Curve curve)
 ## 实例属性
 
 ### curve
-被翻转的曲线。
 
+被翻转的曲线。

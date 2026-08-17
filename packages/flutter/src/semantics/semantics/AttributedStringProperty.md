@@ -28,7 +28,7 @@ AttributedStringProperty(
 ## 实例属性
 
 ### showWhenEmpty
+
 当 [value] 是一个 [AttributedString.string] 为空字符串的 [AttributedString] 时，是否显示该属性。
 
 此设置会覆盖 [defaultValue]。
-

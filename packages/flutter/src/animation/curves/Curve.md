@@ -29,6 +29,7 @@ const Curve()
 ## 实例属性
 
 ### flipped
+
 无设置器
 返回一条新曲线，它是此曲线反转后的倒序版本。
 
@@ -55,8 +56,8 @@ double transform(double t)
 返回该曲线在点 `t` 处的值。
 
 此函数必须确保以下几点：
+
 - `t` 的值必须在 0.0 到 1.0 之间
 - `t`=0.0 和 `t`=1.0 的值必须分别映射到 0.0 和 1.0。
 
 建议子类重写 [transformInternal] 而不是此函数，因为上述情况已经在 [transform] 的默认实现中处理好了，该默认实现会将剩余逻辑委托给 [transformInternal]。
-

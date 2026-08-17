@@ -24,12 +24,15 @@ CompoundAnimation({required Animation<T> first, required Animation<T> next})
 ## 实例属性
 
 ### first
+
 第一个子动画。当两者都未处于动画状态时，以它的状态为准。
 
 ### next
+
 第二个子动画。
 
 ### status
+
 重写
 无设置器
 根据 [first] 和 [next] 的状态获取此动画的状态。

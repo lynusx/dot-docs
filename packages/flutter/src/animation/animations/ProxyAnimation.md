@@ -22,6 +22,7 @@ ProxyAnimation([Animation<double>? animation])
 ## 实例属性
 
 ### parent
+
 无设置器
 此动画将代理其值的动画。
 

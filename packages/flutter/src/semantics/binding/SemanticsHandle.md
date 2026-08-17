@@ -20,4 +20,3 @@ void dispose()
 关闭该语义句柄。
 
 当所有未关闭的 [SemanticsHandle] 对象都被关闭后，框架会停止生成语义信息。
-

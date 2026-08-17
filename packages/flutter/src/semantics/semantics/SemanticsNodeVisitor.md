@@ -12,4 +12,3 @@ typedef SemanticsNodeVisitor = bool Function(SemanticsNode node)
 返回 false 以停止访问节点。
 
 由 [SemanticsNode.visitChildren] 使用。
-

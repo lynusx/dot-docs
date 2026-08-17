@@ -76,6 +76,7 @@ class _FooState extends State<Foo> with SingleTickerProviderStateMixin {
   }
 }
 ```
+
 {@end-tool}
 {@tool snippet}
 
@@ -94,6 +95,7 @@ Future<void> fadeOutAndUpdateState() async {
   }
 }
 ```
+
 {@end-tool}
 
 上面代码的前提假设是，这些动画控制器会在 [State] 子类重写的 [State.dispose] 方法中被释放。由于释放控制器会取消动画（抛出 [TickerCanceled] 异常），因此这里的代码在每一步都无需验证 [State.mounted] 是否仍为 true。（同样，这里假设控制器是按照上一节所述，在 [State.initState] 中创建、在 [State.dispose] 中释放的。）
@@ -167,19 +169,23 @@ AnimationController.unbounded({
 ## 实例属性
 
 ### animationBehavior
+
 当 [AccessibilityFeatures.disableAnimations] 为 true 时，此控制器的行为方式。
 
 对于 [AnimationController.new] 构造函数，默认为 [AnimationBehavior.normal]；对于 [AnimationController.unbounded] 构造函数，默认为 [AnimationBehavior.preserve]。
 
 ### debugLabel
+
 用于 [toString] 输出中的标签。旨在帮助在调试输出中识别动画控制器实例。
 
 ### duration
+
 此动画应持续的时长。
 
 如果指定了 [reverseDuration]，那么 [duration] 只会在 [forward]（正向播放）时使用；否则，它会指定两个方向上的时长。
 
 ### isAnimating
+
 重写
 无设置器
 此动画当前是否正在正向或反向播放。
@@ -189,23 +195,28 @@ AnimationController.unbounded({
 如果动画已被停止（例如通过 [stop] 或设置一个新的 [value]），[isAnimating] 将返回 `false`，但 [status] 不会随之改变，因此 [AnimationStatus.isAnimating] 的值可能仍为 `true`。
 
 ### lastElapsedDuration
+
 无设置器
 自动画开始到最近一次动画打点之间经过的时间。
 
 如果控制器当前未在动画中，则最近经过时长为 null。
 
 ### lowerBound
+
 此动画被判定为已解除（dismissed）时的值。
 
 ### reverseDuration
+
 此动画在 [reverse]（反向播放）时应持续的时长。
 
 如果未指定 [reverseDuration] 或将其设置为 null，则使用 [duration] 的值。
 
 ### upperBound
+
 此动画被判定为已完成（completed）时的值。
 
 ### value
+
 重写
 无设置器
 此动画的当前值。
@@ -215,6 +226,7 @@ AnimationController.unbounded({
 如果控制器当前正在运行，设置此值还会停止控制器；如果发生这种情况，还会通知所有状态监听器。
 
 ### value
+
 停止动画控制器，并设置动画的当前值。
 
 新值会被限制（clamp）在 [lowerBound] 和 [upperBound] 所设定的范围内。
@@ -232,12 +244,14 @@ AnimationController.unbounded({
 - [forward]、[reverse]、[animateTo]、[animateWith]、[animateBackWith]、[fling] 和 [repeat]，用于启动动画控制器。
 
 ### velocity
+
 无设置器
 [value] 每秒的变化速率。
 
 如果 [isAnimating] 为 false，则 [value] 不会变化，变化速率为零。
 
 ### view
+
 无设置器
 为此动画控制器返回一个 [Animation<double>]，这样就可以传递指向该对象的指针，而不允许该指针的使用者修改 [AnimationController] 的状态。
 
@@ -466,4 +480,3 @@ TickerFuture toggle({double? from})
 如果 [from] 非空，会在运行动画之前将其设置为当前的 [value]。
 
 {@macro flutter.animation.AnimationController.ticker_canceled}
-

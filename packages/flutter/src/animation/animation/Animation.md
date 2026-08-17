@@ -93,33 +93,40 @@ Widget build2(BuildContext context) {
   );
 }
 ```
+
 {@end-tool}
 
 ## 实例属性
 
 ### isAnimating
+
 no setter
 该动画当前是否正在朝任一方向运行。
 
 默认情况下，此值等于 `status.isAnimating`，但 [AnimationController] 重写了这个方法，使其结果取决于该控制器当前是否正在活跃地计时（ticking）。
 
 ### isCompleted
+
 no setter
 该动画当前是否停止在终点。
 
 ### isDismissed
+
 no setter
 该动画当前是否停止在起点。
 
 ### isForwardOrCompleted
+
 no setter
 {@macro flutter.animation.AnimationStatus.isForwardOrCompleted}
 
 ### status
+
 no setter
 该动画的当前状态。
 
 ### value
+
 override
 no setter
 该动画的当前值。
@@ -171,6 +178,7 @@ Animation<Alignment> alignment1 = _controller.drive(
   ),
 );
 ```
+
 {@end-tool}
 {@tool snippet}
 
@@ -184,6 +192,7 @@ final Animatable<Alignment> tween = AlignmentTween(begin: Alignment.topLeft, end
 // ...
 final Animation<Alignment> alignment2 = _controller.drive(tween);
 ```
+
 {@end-tool}
 {@tool snippet}
 
@@ -197,6 +206,7 @@ Animation<Alignment> alignment3 = _controller
     end: Alignment.topRight,
   ));
 ```
+
 {@end-tool}
 {@tool snippet}
 

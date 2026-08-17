@@ -20,7 +20,7 @@ const Threshold(double threshold)
 ## 实例属性
 
 ### threshold
+
 曲线取值为 0.0 与 1.0 的分界值。
 
 当 t 恰好等于 [threshold] 时，曲线的值为 1.0。
-

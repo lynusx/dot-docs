@@ -16,4 +16,3 @@ const TapSemanticEvent()
 ```
 
 构造一个由平台触发长按语义反馈的事件。
-

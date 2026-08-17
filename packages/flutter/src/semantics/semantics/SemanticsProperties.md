@@ -99,11 +99,13 @@ const SemanticsProperties({
 ## 实例属性
 
 ### accessibilityFocusBlockType
+
 如果非 null，表示此子树或当前节点在无障碍焦点中是否被阻止。
 
 这是针对无障碍焦点而言的，即 TalkBack 和 VoiceOver 等屏幕阅读器所使用的焦点。它与输入焦点不同，输入焦点通常由当前响应键盘输入的元素持有。
 
 ### attributedDecreasedValue
+
 对此组件执行 [SemanticsAction.decrease] 操作后，[value] 或 [attributedValue] 将变成的 [AttributedString]。
 
 如果提供了 [attributedDecreasedValue]，则也必须设置 [onDecrease]，并且必须存在环境 [Directionality]，或者必须提供显式的 [textDirection]。
@@ -116,6 +118,7 @@ const SemanticsProperties({
 - [decreasedValue]，此属性的纯字符串版本。
 
 ### attributedHint
+
 提供该组件执行操作后所产生结果简要描述的 [AttributedString] 版本。
 
 如果提供了 [attributedHint]，则必须存在环境 [Directionality]，或者应提供显式的 [textDirection]。
@@ -128,6 +131,7 @@ const SemanticsProperties({
 - [hint]，此属性的纯字符串版本。
 
 ### attributedIncreasedValue
+
 对此组件执行 [SemanticsAction.increase] 操作后，[value] 或 [attributedValue] 将变成的 [AttributedString]。
 
 如果提供了 [attributedIncreasedValue]，则也必须设置 [onIncrease]，并且必须存在环境 [Directionality]，或者必须提供显式的 [textDirection]。
@@ -140,6 +144,7 @@ const SemanticsProperties({
 - [increasedValue]，此属性的纯字符串版本。
 
 ### attributedLabel
+
 提供该组件文本描述的 [AttributedString] 版本。
 
 如果提供了 [attributedLabel]，则必须存在环境 [Directionality]，或者应提供显式的 [textDirection]。
@@ -152,6 +157,7 @@ const SemanticsProperties({
 - [label]，此属性的纯字符串版本。
 
 ### attributedValue
+
 提供该组件值的文本描述的 [AttributedString] 版本。
 
 如果提供了 [attributedValue]，则必须存在环境 [Directionality]，或者应提供显式的 [textDirection]。
@@ -164,11 +170,13 @@ const SemanticsProperties({
 - [value]，此属性的纯字符串版本。
 
 ### button
+
 如果非 null，表示此子树代表一个按钮。
 
 当按钮获得焦点时，TalkBack/VoiceOver 会向用户提供"button"（按钮）提示。
 
 ### checked
+
 如果非 null，表示此子树代表一个复选框或具有"checked"（选中）状态的类似组件，并表示其当前状态。
 
 当三态复选框的 [Checkbox.value] 为 null（表示混合状态）时，此值应为 false，此时 [mixed] 将为 true。
@@ -176,6 +184,7 @@ const SemanticsProperties({
 此属性与 [toggled] 和 [mixed] 互斥。
 
 ### controlsNodes
+
 此子树所控制组件的 [SemanticsNode.identifier]。
 
 {@template flutter.semantics.SemanticsProperties.controlsNodes}
@@ -183,6 +192,7 @@ const SemanticsProperties({
 {@endtemplate}
 
 ### currentValueLength
+
 当前已输入到可编辑文本字段中的字符数。
 
 就此函数而言，字符定义为一个 Unicode 标量值。
@@ -190,6 +200,7 @@ const SemanticsProperties({
 仅应在 [textField] 为 true 时设置此项。当设置了 [maxValueLength] 时，必须设置此项。
 
 ### customSemanticsActions
+
 从每个支持的 [CustomSemanticsAction] 到所提供处理器的映射。
 
 每当收到类型为 [SemanticsAction.customAction] 的语义操作时，都会调用与每个自定义操作关联的处理器。所提供的参数是一个标识符，用于获取自定义操作的实例，进而从此映射中检索正确的处理器。
@@ -199,6 +210,7 @@ const SemanticsProperties({
 - [CustomSemanticsAction]，其中说明了自定义操作。
 
 ### decreasedValue
+
 对此组件执行 [SemanticsAction.decrease] 操作后，[value] 或 [attributedValue] 将变成的值。
 
 如果提供了值，则也必须设置 [onDecrease]，并且必须存在环境 [Directionality]，或者必须提供显式的 [textDirection]。
@@ -211,16 +223,19 @@ const SemanticsProperties({
 - [attributedDecreasedValue]，此属性的 [AttributedString] 版本。
 
 ### enabled
+
 如果非 null，表示此子树代表某个可以处于启用或禁用状态的事物。
 
 例如，用户当前可以与之交互的按钮会将此字段设为 true；当前不响应用户交互的按钮会将此字段设为 false。
 
 ### expanded
+
 如果非 null，表示此子树代表某个可以处于"展开"或"折叠"状态的事物。
 
 例如，如果 [SubmenuButton] 已打开，则此属性应设为 true；否则应设为 false。
 
 ### focusable
+
 如果非 null，表示该节点是否能够持有输入焦点。
 
 如果 [focusable] 设为 false，则 [focused] 不得为 true。
@@ -228,6 +243,7 @@ const SemanticsProperties({
 输入焦点表示该节点将接收键盘事件，不应与无障碍焦点混淆。无障碍焦点是 TalkBack/VoiceOver 在其正在朗读的元素周围绘制的绿色/黑色矩形高亮，与输入焦点是分开的。
 
 ### focused
+
 如果非 null，表示该节点当前是否持有输入焦点。
 
 如果为 null，则该节点不可聚焦。
@@ -237,11 +253,13 @@ const SemanticsProperties({
 输入焦点表示该节点将接收键盘事件，不应与无障碍焦点混淆。无障碍焦点是 TalkBack/VoiceOver 在其正在朗读的元素周围绘制的绿色/黑色矩形高亮，与输入焦点是分开的。
 
 ### header
+
 如果非 null，表示此子树代表一个页眉。
 
 页眉通常是页面或区块的顶部元素，例如页面标题或应用栏标题。
 
 ### headingLevel
+
 文档结构中的标题级别。
 
 标题用于将内容划分为多个区块。例如，通讯录应用可能会定义 A、B、C 等标题，将按字母顺序排列的联系人列表划分为多个区块。
@@ -251,6 +269,7 @@ const SemanticsProperties({
 在 Web 上，此设置会设置 `aria-level` 属性（例如 `aria-level="1"`）；在 Android 上，此设置会设置无障碍相关的 `isHeading` 属性。
 
 ### hidden
+
 如果非 null，表示该节点是否被视为隐藏。
 
 隐藏元素当前在屏幕上不可见，它们可能被其他元素遮挡，也可能位于视口可见区域之外。
@@ -262,6 +281,7 @@ const SemanticsProperties({
 通常应将元素完全排除在语义树之外，而不是将其标记为隐藏。将隐藏元素包含在语义树中，仅仅是为了绕过平台限制，主要用于在 iOS 上实现无障碍滚动。
 
 ### hint
+
 提供该组件执行操作后所产生结果的简要文本描述。
 
 如果提供了 hint，则必须存在环境 [Directionality]，或者应提供显式的 [textDirection]。
@@ -274,6 +294,7 @@ const SemanticsProperties({
 - [attributedHint]，此属性的 [AttributedString] 版本。
 
 ### hintOverrides
+
 覆盖平台提供的默认无障碍提示。
 
 此 [hintOverrides] 属性不会影响平台处理提示的方式，它只设置辅助技术将朗读的自定义文本。
@@ -283,6 +304,7 @@ const SemanticsProperties({
 在 iOS 上，此属性会被忽略，采用默认的平台行为。
 
 用法示例：
+
 ```dart
 const Semantics.fromProperties(
  properties: SemanticsProperties(
@@ -295,6 +317,7 @@ const Semantics.fromProperties(
 ```
 
 ### hitTestBehavior
+
 {@template flutter.semantics.SemanticsProperties.hitTestBehavior}
 描述该语义节点在命中测试期间应有的行为。
 
@@ -302,6 +325,7 @@ const Semantics.fromProperties(
 {@endtemplate}
 
 ### identifier
+
 {@template flutter.semantics.SemanticsProperties.identifier}
 在原生无障碍层次结构中为该语义节点提供一个标识符。
 
@@ -319,6 +343,7 @@ const Semantics.fromProperties(
 {@endtemplate}
 
 ### image
+
 如果非 null，表示该节点是否代表一张图片。
 
 另请参阅：
@@ -326,11 +351,13 @@ const Semantics.fromProperties(
 - [SemanticsFlag.isImage]，此设置所控制的标志。
 
 ### inMutuallyExclusiveGroup
+
 如果非 null，表示某个语义节点是否处于互斥分组中。
 
 例如，单选按钮处于互斥分组中，因为该组中只能有一个单选按钮被标记为 [checked]。
 
 ### increasedValue
+
 对此组件执行 [SemanticsAction.increase] 操作后，[value] 或 [attributedValue] 将变成的值。
 
 如果提供了值，则也必须设置 [onIncrease]，并且必须存在环境 [Directionality]，或者必须提供显式的 [textDirection]。
@@ -343,6 +370,7 @@ const Semantics.fromProperties(
 - [attributedIncreasedValue]，此属性的 [AttributedString] 版本。
 
 ### inputType
+
 {@template flutter.semantics.SemanticsProperties.inputType}
 可编辑组件的输入类型。
 
@@ -352,6 +380,7 @@ const Semantics.fromProperties(
 {@endtemplate}
 
 ### isRequired
+
 如果非 null，表示该节点是否应被视为必填项。
 
 如果为 true，则在提交表单之前，用户必须对该语义节点进行输入；如果为 false，则该节点在提交表单之前是可选的；如果为 null，则该节点不具有"必填"这一语义。
@@ -365,9 +394,11 @@ const Semantics.fromProperties(
 - [SemanticsFlag.isRequired]，此设置所控制的标志。
 
 ### keyboardKey
+
 如果非 null，表示此子树代表一个键盘按键。
 
 ### label
+
 提供该组件的文本描述。
 
 如果提供了 label，则必须存在环境 [Directionality]，或者应提供显式的 [textDirection]。
@@ -380,11 +411,13 @@ const Semantics.fromProperties(
 - [attributedLabel]，此属性的 [AttributedString] 版本。
 
 ### link
+
 如果非 null，表示此子树代表一个链接。
 
 当链接获得焦点时，iOS 的 VoiceOver 会向用户提供独特的提示；Android 的 TalkBack 会以与按钮相同的方式播报链接提示。
 
 ### linkUrl
+
 此节点所链接到的 URL。
 
 在 Web 上，此属性用于设置 DOM 元素的 `href` 属性。
@@ -394,6 +427,7 @@ const Semantics.fromProperties(
 - https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href
 
 ### liveRegion
+
 如果非 null，表示该节点是否应被视为一个实时区域（live region）。
 
 实时区域表示对该语义节点的更新很重要。平台可能会利用此信息，以温和的方式向用户播报该节点的更新。
@@ -406,6 +440,7 @@ const Semantics.fromProperties(
 - [SemanticsConfiguration.liveRegion]，其中有关于实时区域的完整描述。
 
 ### maxValue
+
 {@template flutter.semantics.SemanticsProperties.maxValue}
 该节点的最大值。
 
@@ -414,6 +449,7 @@ const Semantics.fromProperties(
 {@endtemplate}
 
 ### maxValueLength
+
 可以输入到可编辑文本字段中的最大字符数。
 
 就此函数而言，字符定义为一个 Unicode 标量值。
@@ -421,6 +457,7 @@ const Semantics.fromProperties(
 仅应在 [textField] 为 true 时设置此项。默认为 null，表示不对该文本字段施加限制。
 
 ### minValue
+
 {@template flutter.semantics.SemanticsProperties.minValue}
 该节点的最小值。
 
@@ -429,6 +466,7 @@ const Semantics.fromProperties(
 {@endtemplate}
 
 ### mixed
+
 如果非 null，表示此子树代表一个复选框或具有类似"半选中"状态的类似组件，并表示其当前是否处于该半选中状态。
 
 当 [Checkbox.tristate] 为 false，或该组件不是复选框时，此值必须为 null。当三态复选框完全未选中/选中时，此值应为 false。
@@ -436,6 +474,7 @@ const Semantics.fromProperties(
 此属性与 [checked] 和 [toggled] 互斥。
 
 ### multiline
+
 [value] 是否来自支持多行文本编辑的字段。
 
 此选项仅在 [textField] 为 true 时才有意义，用于表示这是单行还是多行文本字段。
@@ -443,6 +482,7 @@ const Semantics.fromProperties(
 当 [textField] 为 false 时，此选项为 null。
 
 ### namesRoute
+
 如果非 null，表示该节点是否包含某个路由的语义标签。
 
 另请参阅：
@@ -450,11 +490,13 @@ const Semantics.fromProperties(
 - [SemanticsFlag.namesRoute]，其中描述了该名称的使用方式。
 
 ### obscured
+
 如果非 null，表示是否应遮蔽 [value]。
 
 此选项通常与 [textField] 结合使用，用于表示该文本字段包含密码（或其他敏感信息）。这样做会指示屏幕阅读器不要朗读 [value]。
 
 ### onCollapse
+
 [SemanticsAction.collapse] 的处理器。
 
 这是一个折叠当前获得焦点节点的请求。例如，下拉菜单可能会识别此操作。
@@ -462,6 +504,7 @@ const Semantics.fromProperties(
 此处理器仅应在节点处于展开状态（即 [expanded] 为 true）时设置。
 
 ### onCopy
+
 [SemanticsAction.copy] 的处理器。
 
 这是一个将当前选区复制到剪贴板的请求。
@@ -469,6 +512,7 @@ const Semantics.fromProperties(
 例如，Android 上的 TalkBack 用户可以从文本字段的本地上下文菜单中触发此操作。
 
 ### onCut
+
 [SemanticsAction.cut] 的处理器。
 
 这是一个剪切当前选区并将其放入剪贴板的请求。
@@ -476,6 +520,7 @@ const Semantics.fromProperties(
 例如，Android 上的 TalkBack 用户可以从文本字段的本地上下文菜单中触发此操作。
 
 ### onDecrease
+
 [SemanticsAction.decrease] 的处理器。
 
 这是一个降低该组件所表示值的请求。例如，滑块控件可能会识别此操作。
@@ -485,6 +530,7 @@ const Semantics.fromProperties(
 iOS 上的 VoiceOver 用户可以通过单指下滑来触发此操作；Android 上的 TalkBack 用户可以通过按下音量减小键来触发此操作。
 
 ### onDidGainAccessibilityFocus
+
 [SemanticsAction.didGainAccessibilityFocus] 的处理器。
 
 当标注了此处理器的节点获得无障碍焦点时，会调用此处理器。无障碍焦点是屏幕上显示的绿色（在 Android 上使用 TalkBack 时）或黑色（在 iOS 上使用 VoiceOver 时）矩形，用于指示无障碍用户当前正在与哪个元素交互。
@@ -498,6 +544,7 @@ iOS 上的 VoiceOver 用户可以通过单指下滑来触发此操作；Android 
 - [FocusNode]、[FocusScope]、[FocusManager]，用于管理输入焦点。
 
 ### onDidLoseAccessibilityFocus
+
 [SemanticsAction.didLoseAccessibilityFocus] 的处理器。
 
 当标注了此处理器的节点失去无障碍焦点时，会调用此处理器。无障碍焦点是屏幕上显示的绿色（在 Android 上使用 TalkBack 时）或黑色（在 iOS 上使用 VoiceOver 时）矩形，用于指示无障碍用户当前正在与哪个元素交互。
@@ -510,6 +557,7 @@ iOS 上的 VoiceOver 用户可以通过单指下滑来触发此操作；Android 
 - [FocusNode]、[FocusScope]、[FocusManager]，用于管理输入焦点。
 
 ### onDismiss
+
 [SemanticsAction.dismiss] 的处理器。
 
 这是一个关闭当前获得焦点节点的请求。
@@ -517,6 +565,7 @@ iOS 上的 VoiceOver 用户可以通过单指下滑来触发此操作；Android 
 Android 上的 TalkBack 用户可以在本地上下文菜单中触发此操作，iOS 上的 VoiceOver 用户可以通过标准手势或菜单选项触发此操作。
 
 ### onExpand
+
 [SemanticsAction.expand] 的处理器。
 
 这是一个展开当前获得焦点节点的请求。例如，下拉菜单可能会识别此操作。
@@ -524,6 +573,7 @@ Android 上的 TalkBack 用户可以在本地上下文菜单中触发此操作�
 此处理器仅应在节点处于折叠状态（即 [expanded] 为 false）时设置。
 
 ### onFocus
+
 {@template flutter.semantics.SemanticsProperties.onFocus}
 [SemanticsAction.focus] 的处理器。
 
@@ -538,9 +588,10 @@ Android 上的 TalkBack 用户可以在本地上下文菜单中触发此操作�
 另请参阅：
 
 - [onDidGainAccessibilityFocus]，在节点获得无障碍焦点时调用。
-{@endtemplate}
+  {@endtemplate}
 
 ### onIncrease
+
 [SemanticsAction.increase] 的处理器。
 
 这是一个提高该组件所表示值的请求。例如，滑块控件可能会识别此操作。
@@ -550,6 +601,7 @@ Android 上的 TalkBack 用户可以在本地上下文菜单中触发此操作�
 iOS 上的 VoiceOver 用户可以通过单指上滑来触发此操作；Android 上的 TalkBack 用户可以通过按下音量增大键来触发此操作。
 
 ### onLongPress
+
 [SemanticsAction.longPress] 的处理器。
 
 这在语义上等同于用户用手指按住屏幕几秒钟而不移动。
@@ -559,6 +611,7 @@ iOS 上的 VoiceOver 用户和 Android 上的 TalkBack 用户*可能*会通过�
 注意：不同的操作系统或辅助技术可能会以不同方式解读用户输入。有些会模拟真实的长按，而有些会调用语义长按。正确处理长按的一种方式是，为手势长按和语义长按提供相同的处理器。
 
 ### onMoveCursorBackwardByCharacter
+
 [SemanticsAction.moveCursorBackwardByCharacter] 的处理器。
 
 当用户想要将文本字段中的光标向后移动一个字符时，会调用此处理器。
@@ -566,6 +619,7 @@ iOS 上的 VoiceOver 用户和 Android 上的 TalkBack 用户*可能*会通过�
 TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音量减小键来触发此操作。
 
 ### onMoveCursorBackwardByWord
+
 [SemanticsAction.moveCursorBackwardByWord] 的处理器。
 
 当用户想要将文本字段中的光标向后移动一个单词时，会调用此处理器。
@@ -573,6 +627,7 @@ TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音�
 TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音量减小键来触发此操作。
 
 ### onMoveCursorForwardByCharacter
+
 [SemanticsAction.moveCursorForwardByCharacter] 的处理器。
 
 当用户想要将文本字段中的光标向前移动一个字符时，会调用此处理器。
@@ -580,6 +635,7 @@ TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音�
 TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音量增大键来触发此操作。
 
 ### onMoveCursorForwardByWord
+
 [SemanticsAction.moveCursorForwardByWord] 的处理器。
 
 当用户想要将文本字段中的光标向后移动一个单词时，会调用此处理器。
@@ -587,6 +643,7 @@ TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音�
 TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音量减小键来触发此操作。
 
 ### onPaste
+
 [SemanticsAction.paste] 的处理器。
 
 这是一个粘贴剪贴板当前内容的请求。
@@ -594,6 +651,7 @@ TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音�
 例如，Android 上的 TalkBack 用户可以从文本字段的本地上下文菜单中触发此操作。
 
 ### onScrollDown
+
 [SemanticsAction.scrollDown] 的处理器。
 
 这在语义上等同于用户将手指从屏幕顶部滑动到底部。可垂直滚动的控件应识别此操作。
@@ -601,6 +659,7 @@ TalkBack 用户可以在输入焦点位于文本字段中时，通过按下音�
 iOS 上的 VoiceOver 用户可以通过三指下滑来触发此操作；Android 上的 TalkBack 用户可以通过在一个连续动作中先向左滑再向右滑来触发此操作。在 Android 上，[onScrollDown] 和 [onScrollRight] 共用同一手势，因此只应提供其中之一。
 
 ### onScrollLeft
+
 [SemanticsAction.scrollLeft] 的处理器。
 
 这在语义上等同于用户将手指从屏幕右侧滑动到左侧。可水平滚动的控件应识别此操作。
@@ -608,6 +667,7 @@ iOS 上的 VoiceOver 用户可以通过三指下滑来触发此操作；Android 
 iOS 上的 VoiceOver 用户可以通过三指左滑来触发此操作；Android 上的 TalkBack 用户可以通过在一个连续动作中先向右滑再向左滑来触发此操作。在 Android 上，[onScrollUp] 和 [onScrollLeft] 共用同一手势，因此只应提供其中之一。
 
 ### onScrollRight
+
 [SemanticsAction.scrollRight] 的处理器。
 
 这在语义上等同于用户将手指从屏幕左侧滑动到右侧。可水平滚动的控件应识别此操作。
@@ -615,6 +675,7 @@ iOS 上的 VoiceOver 用户可以通过三指左滑来触发此操作；Android 
 iOS 上的 VoiceOver 用户可以通过三指右滑来触发此操作；Android 上的 TalkBack 用户可以通过在一个连续动作中先向左滑再向右滑来触发此操作。在 Android 上，[onScrollDown] 和 [onScrollRight] 共用同一手势，因此只应提供其中之一。
 
 ### onScrollUp
+
 [SemanticsAction.scrollUp] 的处理器。
 
 这在语义上等同于用户将手指从屏幕底部滑动到顶部。可垂直滚动的控件应识别此操作。
@@ -622,6 +683,7 @@ iOS 上的 VoiceOver 用户可以通过三指右滑来触发此操作；Android 
 iOS 上的 VoiceOver 用户可以通过三指上滑来触发此操作；Android 上的 TalkBack 用户可以通过在一个连续动作中先向右滑再向左滑来触发此操作。在 Android 上，[onScrollUp] 和 [onScrollLeft] 共用同一手势，因此只应提供其中之一。
 
 ### onSetSelection
+
 [SemanticsAction.setSelection] 的处理器。
 
 当用户想要更改文本字段中当前选中的文本，或想要更改光标位置时，会调用此处理器。
@@ -629,6 +691,7 @@ iOS 上的 VoiceOver 用户可以通过三指上滑来触发此操作；Android 
 TalkBack 用户可以通过从本地上下文菜单中选择"移动光标到开头/结尾"或"全选"来触发此处理器。
 
 ### onSetText
+
 [SemanticsAction.setText] 的处理器。
 
 当用户想要用新文本替换文本字段中的当前文本时，会调用此处理器。
@@ -636,6 +699,7 @@ TalkBack 用户可以通过从本地上下文菜单中选择"移动光标到开�
 语音访问（Voice Access）用户可以通过向其 Android 设备说出 `type <text>` 来触发此处理器。
 
 ### onTap
+
 [SemanticsAction.tap] 的处理器。
 
 这在语义上等同于用户用手指短暂点击屏幕而不移动。例如，按钮应实现此操作。
@@ -645,6 +709,7 @@ iOS 上的 VoiceOver 用户和 Android 上的 TalkBack 用户*可能*会在某�
 注意：不同的操作系统或辅助技术可能会以不同方式解读用户输入。有些会模拟真实的屏幕点击，而有些会调用语义点击。正确处理点击的一种方式是，为手势点击和语义点击提供相同的处理器。
 
 ### readOnly
+
 如果非 null，表示此子树是只读的。
 
 仅在 [textField] 为 true 时适用。
@@ -652,6 +717,7 @@ iOS 上的 VoiceOver 用户和 Android 上的 TalkBack 用户*可能*会在某�
 TalkBack/VoiceOver 会将其视为不可编辑的文本字段。
 
 ### role
+
 {@template flutter.semantics.SemanticsProperties.role}
 用于描述该子树所代表角色的枚举。
 
@@ -663,6 +729,7 @@ TalkBack/VoiceOver 会将其视为不可编辑的文本字段。
 {@endtemplate}
 
 ### scopesRoute
+
 如果非 null，表示该节点是否对应于应播报路由名称的子树的根节点。
 
 通常，此设置会与 [SemanticsConfiguration.explicitChildNodes] 结合使用，因为具有此标志的节点不会被 Android 或 iOS 视为可聚焦。
@@ -672,21 +739,25 @@ TalkBack/VoiceOver 会将其视为不可编辑的文本字段。
 - [SemanticsFlag.scopesRoute]，其中描述了播报值的选择方式。
 
 ### selected
+
 如果非 null，表示此子树代表某个可以处于选中或未选中状态的事物，并表示其当前状态。
 
 例如，标签栏中处于活动状态的标签被视为"已选中"，而所有其他标签则为未选中。
 
 ### slider
+
 如果非 null，表示此子树代表一个滑块。
 
 当滑块获得焦点时，TalkBack/VoiceOver 会向用户提供"slider"（滑块）提示。
 
 ### sortKey
+
 决定此节点在遍历排序顺序中，相对于其兄弟节点的位置。
 
 用于描述平台无障碍服务（例如 iOS 上的 VoiceOver 和 Android 上的 TalkBack）遍历该语义节点的顺序。
 
 ### tagForChildren
+
 应用于此组件子 [SemanticsNode] 的标签。
 
 在寻找要附加的父 SemanticsNode 的过程中，凡经过此组件对应 [RenderObject] 的所有子 [SemanticsNode]，都会被添加此标签。
@@ -698,21 +769,25 @@ TalkBack/VoiceOver 会将其视为不可编辑的文本字段。
 - [SemanticsConfiguration.addTagForChildren]，此处提供的标签会被传递给它。
 
 ### textDirection
+
 [label]、[value]、[increasedValue]、[decreasedValue] 和 [hint] 的朗读方向。
 
 默认为环境 [Directionality]。
 
 ### textField
+
 如果非 null，表示此子树代表一个文本字段。
 
 TalkBack/VoiceOver 为向文本字段输入文本提供了特殊的辅助功能。
 
 ### toggled
+
 如果非 null，表示此子树代表一个开关或具有"开启"状态的类似组件，并表示其当前状态。
 
 此属性与 [checked] 和 [mixed] 互斥。
 
 ### tooltip
+
 提供该组件工具提示的文本描述。
 
 在 Android 上，此属性会设置 `AccessibilityNodeInfo.setTooltipText`；在 iOS 上，此属性会被追加到 `UIAccessibilityElement.accessibilityLabel` 的末尾。
@@ -720,6 +795,7 @@ TalkBack/VoiceOver 为向文本字段输入文本提供了特殊的辅助功能�
 如果提供了 [tooltip]，则必须存在环境 [Directionality]，或者应提供显式的 [textDirection]。
 
 ### traversalChildIdentifier
+
 {@template flutter.semantics.SemanticsProperties.traversalChildIdentifier}
 为在语义遍历树中建立父子关系提供一个标识符。
 
@@ -731,6 +807,7 @@ TalkBack/VoiceOver 为向文本字段输入文本提供了特殊的辅助功能�
 {@endtemplate}
 
 ### traversalParentIdentifier
+
 {@template flutter.semantics.SemanticsProperties.traversalParentIdentifier}
 为在语义遍历树中建立父子关系提供一个标识符。
 
@@ -742,6 +819,7 @@ TalkBack/VoiceOver 为向文本字段输入文本提供了特殊的辅助功能�
 {@endtemplate}
 
 ### validationResult
+
 {@template flutter.semantics.SemanticsProperties.validationResult}
 描述此组件所代表表单字段的校验结果。
 
@@ -753,6 +831,7 @@ TalkBack/VoiceOver 为向文本字段输入文本提供了特殊的辅助功能�
 {@endtemplate}
 
 ### value
+
 提供该组件值的文本描述。
 
 如果提供了 value，则必须存在环境 [Directionality]，或者应提供显式的 [textDirection]。
@@ -763,4 +842,3 @@ TalkBack/VoiceOver 为向文本字段输入文本提供了特殊的辅助功能�
 
 - [SemanticsConfiguration.value]，其中描述了该属性在 TalkBack 和 VoiceOver 中的呈现方式。
 - [attributedLabel]，此属性的 [AttributedString] 版本。
-

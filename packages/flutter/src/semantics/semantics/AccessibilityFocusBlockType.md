@@ -12,11 +12,13 @@ slug: AccessibilityFocusBlockType-enum
 ## 枚举值
 
 ### none
+
 无障碍焦点**不会被阻止**。
 
 ### blockSubtree
+
 阻止整个子树的无障碍焦点。
 
 ### blockNode
-仅阻止**当前节点**的无障碍焦点，其后代节点仍可能是可聚焦的。
 
+仅阻止**当前节点**的无障碍焦点，其后代节点仍可能是可聚焦的。

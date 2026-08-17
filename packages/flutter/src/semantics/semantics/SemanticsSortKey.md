@@ -28,6 +28,7 @@ const SemanticsSortKey({String? name})
 ## 实例属性
 
 ### name
+
 一个可选的名称，会将此排序键与具有相同 [name] 的其他排序键分为一组。
 
 比较时，排序键必须具有相同的 `runtimeType`。
@@ -47,4 +48,3 @@ int doCompare(covariant SemanticsSortKey other)
 该参数保证与此对象类型相同，且具有相同的 [name]。
 
 如果此对象在排序顺序中排在参数之前，该方法应返回一个负数；如果排在参数之后，则应返回一个正数。返回零会导致系统使用默认排序顺序。
-

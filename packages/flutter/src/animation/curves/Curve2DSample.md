@@ -23,8 +23,9 @@ const Curve2DSample(double t, Offset value)
 ## 实例属性
 
 ### t
+
 此采样点沿曲线的参数位置。
 
 ### value
-曲线在参数值 [t] 处的取值（即 X、Y 坐标）。
 
+曲线在参数值 [t] 处的取值（即 X、Y 坐标）。

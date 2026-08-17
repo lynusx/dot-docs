@@ -23,6 +23,7 @@ final Animation<double> animation = CurvedAnimation(
   curve: Curves.ease,
 );
 ```
+
 {@end-tool}
 {@tool snippet}
 
@@ -35,6 +36,7 @@ final Animation<double> animation = CurvedAnimation(
   reverseCurve: Curves.easeOut,
 );
 ```
+
 {@end-tool}
 
 默认情况下，[reverseCurve] 与正向的 [curve] 相同。
@@ -62,16 +64,20 @@ CurvedAnimation({
 ## 实例属性
 
 ### curve
+
 正向使用的曲线。
 
 ### isDisposed
+
 如果此 CurvedAnimation 已被释放，则为 true。
 
 ### parent
+
 重写
 此动画应用曲线的目标动画。
 
 ### reverseCurve
+
 反向使用的曲线。
 
 如果父动画在到达 [AnimationStatus.completed] 或 [AnimationStatus.dismissed] 状态之前就改变了方向，[CurvedAnimation] 会保持在同一条曲线上（只是方向相反），以避免视觉上的不连续。

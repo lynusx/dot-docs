@@ -10,6 +10,7 @@ slug: AnimationLazyListenerMixin-mixin
 ## 实例属性
 
 ### isListening
+
 无设置器
 是否存在任何监听器。
 
