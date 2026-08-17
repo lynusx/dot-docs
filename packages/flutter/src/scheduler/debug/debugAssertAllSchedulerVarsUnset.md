@@ -7,9 +7,8 @@ slug: debugAssertAllSchedulerVarsUnset-function
 bool debugAssertAllSchedulerVarsUnset(String reason)
 ```
 
-Returns true if none of the scheduler library debug variables have been changed.
+如果调度器（scheduler）库中的调试变量均未被修改，则返回 true。
 
-This function is used by the test framework to ensure that debug variables haven't been inadvertently changed.
+测试框架使用此函数来确保调试变量没有被意外修改。
 
-See [the scheduler library](scheduler/scheduler-library.html) for a complete list.
-
+完整列表参见 [scheduler 库](scheduler/scheduler-library.html)。

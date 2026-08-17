@@ -8,11 +8,10 @@ typedef SchedulingStrategy =
     bool Function({required int priority, required SchedulerBinding scheduler})
 ```
 
-Signature for the [SchedulerBinding.schedulingStrategy] callback. Called whenever the system needs to decide whether a task at a given priority needs to be run.
+[SchedulerBinding.schedulingStrategy] 回调的函数签名。每当系统需要判断给定优先级的任务是否需要运行时，就会调用此回调。
 
-Return true if a task with the given priority should be executed at this time, false otherwise.
+如果此时应执行给定优先级的任务，则返回 true，否则返回 false。
 
-See also:
+另请参阅：
 
-- [defaultSchedulingStrategy], the default [SchedulingStrategy] for [SchedulerBinding.schedulingStrategy].
-
+- [defaultSchedulingStrategy]，[SchedulerBinding.schedulingStrategy] 的默认 [SchedulingStrategy]。

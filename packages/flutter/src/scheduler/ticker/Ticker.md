@@ -3,20 +3,20 @@ title: Ticker
 slug: Ticker-class
 ---
 
-Calls its callback once per animation frame, when enabled.
+启用时，每个动画帧调用一次其回调。
 
-To obtain a ticker, consider [TickerProvider].
+要获取 ticker，可以考虑使用 [TickerProvider]。
 
-When created, a ticker is initially disabled. Call [start] to enable the ticker.
+ticker 创建时初始处于禁用状态。调用 [start] 可启用该 ticker。
 
-A [Ticker] can be silenced by setting [muted] to true. While silenced, time still elapses, and [start] and [stop] can still be called, but no callbacks are called.
+可以通过将 [muted] 设为 true 来静音一个 [Ticker]。静音期间，时间仍会流逝，[start] 和 [stop] 仍可调用，但不会调用回调。
 
-By convention, the [start] and [stop] methods are used by the ticker's consumer (for example, an [AnimationController]), and the [muted] property is controlled by the [TickerProvider] that created the ticker (for example, a [State] that uses [TickerProviderStateMixin] to silence the ticker when the state's subtree is disabled as defined by [TickerMode]).
+按照惯例，[start] 和 [stop] 方法由 ticker 的使用方（例如 [AnimationController]）调用，而 [muted] 属性则由创建该 ticker 的 [TickerProvider] 控制（例如某个使用 [TickerProviderStateMixin] 的 [State]，会在其子树按 [TickerMode] 的定义被禁用时对 ticker 静音）。
 
-See also:
+另请参阅：
 
-- [TickerProvider], for obtaining a ticker.
-- [SchedulerBinding.scheduleFrameCallback], which drives tickers.
+- [TickerProvider]，用于获取 ticker。
+- [SchedulerBinding.scheduleFrameCallback]，驱动 ticker 运行的方法。
 
 ## 构造函数
 
@@ -26,64 +26,72 @@ See also:
 Ticker(TickerCallback _onTick, {String? debugLabel})
 ```
 
-Creates a ticker that will call the provided callback once per frame while running.
+创建一个 ticker，运行期间会每帧调用一次提供的回调。
 
-An optional label can be provided for debugging purposes. That label will appear in the [toString] output in debug builds.
+可提供一个可选的标签用于调试。在调试构建中，该标签会出现在 [toString] 的输出内容中。
 
 ## 实例属性
 
 ### debugLabel
-An optional label can be provided for debugging purposes.
 
-This label will appear in the [toString] output in debug builds.
+可提供一个可选的标签用于调试。
+
+在调试构建中，此标签会出现在 [toString] 的输出内容中。
 
 ### forceFrames
-If true, this ticker will request frames using [SchedulerBinding.scheduleForcedFrame] instead of [SchedulerBinding.scheduleFrame].
 
-This allows granular control to advance frames even when frames are typically disabled (e.g. when the app is in the background). This should be used sparingly as it can increase battery usage.
+如果为 true，此 ticker 会使用 [SchedulerBinding.scheduleForcedFrame] 而不是 [SchedulerBinding.scheduleFrame] 来请求帧。
+
+这样即使在帧通常被禁用的情况下（例如应用处于后台时），也能进行精细控制来推进帧。此选项应谨慎使用，因为它会增加电量消耗。
 
 ### isActive
-no setter
-Whether time is elapsing for this [Ticker]. Becomes true when [start] is called and false when [stop] is called.
 
-A ticker can be active yet not be actually ticking (i.e. not be calling the callback). To determine if a ticker is actually ticking, use [isTicking].
+无 setter
+此 [Ticker] 是否正在计时。调用 [start] 后变为 true，调用 [stop] 后变为 false。
+
+一个 ticker 可以处于活动状态，却并未真正在 tick（即没有调用回调）。要判断 ticker 是否真正在 tick，请使用 [isTicking]。
 
 ### isTicking
-no setter
-Whether this [Ticker] has scheduled a call to call its callback on the next frame.
 
-A ticker that is [muted] can be active (see [isActive]) yet not be ticking. In that case, the ticker will not call its callback, and [isTicking] will be false, but time will still be progressing.
+无 setter
+此 [Ticker] 是否已调度在下一帧调用其回调。
 
-This will return false if the [SchedulerBinding.lifecycleState] is one that indicates the application is not currently visible (e.g. if the device's screen is turned off).
+被 [muted] 的 ticker 可以处于活动状态（见 [isActive]），却并不在 tick。在这种情况下，ticker 不会调用其回调，[isTicking] 会是 false，但时间仍会继续推进。
 
-### muted
-no setter
-Whether this ticker has been silenced.
-
-While silenced, a ticker's clock can still run, but the callback will not be called.
+如果 [SchedulerBinding.lifecycleState] 表明应用当前不可见（例如设备屏幕已关闭），此属性会返回 false。
 
 ### muted
-When set to true, silences the ticker, so that it is no longer ticking. If a tick is already scheduled, it will unschedule it. This will not unschedule the next frame, though.
 
-When set to false, unsilences the ticker, potentially scheduling a frame to handle the next tick.
+无 setter
+此 ticker 是否已被静音。
 
-By convention, the [muted] property is controlled by the object that created the [Ticker] (typically a [TickerProvider]), not the object that listens to the ticker's ticks.
+静音期间，ticker 的时钟仍可运行，但不会调用回调。
+
+### muted
+
+设为 true 时会静音该 ticker，使其不再 tick。如果已经调度了一次 tick，会将其取消调度，但这不会取消下一帧本身的调度。
+
+设为 false 时会取消该 ticker 的静音，可能会调度一帧来处理下一次 tick。
+
+按照惯例，[muted] 属性由创建该 [Ticker] 的对象（通常是 [TickerProvider]）控制，而不是由监听 ticker tick 事件的对象控制。
 
 ### scheduled
-no setter
-Whether this [Ticker] has already scheduled a frame callback.
+
+无 setter
+此 [Ticker] 是否已经调度了一次帧回调。
 
 ### shouldScheduleTick
-no setter
-Whether a tick should be scheduled.
 
-If this is true, then calling [scheduleTick] should succeed.
+无 setter
+是否应该调度一次 tick。
 
-Reasons why a tick should not be scheduled include:
+如果为 true，则调用 [scheduleTick] 应当会成功。
 
-- A tick has already been scheduled for the coming frame.
-- The ticker is not active ([start] has not been called).
-- The ticker is not ticking, e.g. because it is [muted] (see [isTicking]).
+不应调度 tick 的原因包括：
+
+- 已经为即将到来的帧调度过一次 tick。
+- ticker 未处于活动状态（尚未调用 [start]）。
+- ticker 未在 tick，例如因为它处于 [muted] 状态（见 [isTicking]）。
 
 ## 实例方法
 
@@ -93,11 +101,11 @@ Reasons why a tick should not be scheduled include:
 void absorbTicker(Ticker originalTicker)
 ```
 
-Makes this [Ticker] take the state of another ticker, and disposes the other ticker.
+使此 [Ticker] 承接另一个 ticker 的状态，并释放另一个 ticker。
 
-This is useful if an object with a [Ticker] is given a new [TickerProvider] but needs to maintain continuity. In particular, this maintains the identity of the [TickerFuture] returned by the [start] function of the original [Ticker] if the original ticker is active.
+如果一个持有 [Ticker] 的对象被赋予了一个新的 [TickerProvider]，但仍需要保持连续性，此方法会很有用。特别地，如果原 ticker 处于活动状态，此方法会保留原 [Ticker] 的 [start] 函数所返回的 [TickerFuture] 的标识（identity）。
 
-This ticker must not be active when this method is called.
+调用此方法时，此 ticker 必须不处于活动状态。
 
 ### describeForError
 
@@ -105,7 +113,7 @@ This ticker must not be active when this method is called.
 DiagnosticsNode describeForError(String name)
 ```
 
-Adds a debug representation of a [Ticker] optimized for including in error messages.
+添加一份针对 [Ticker] 的调试信息表示，专为纳入错误消息而优化。
 
 ### dispose
 
@@ -113,13 +121,13 @@ Adds a debug representation of a [Ticker] optimized for including in error messa
 void dispose()
 ```
 
-Release the resources used by this object. The object is no longer usable after this method is called.
+释放此对象所使用的资源。此方法调用后，该对象将不再可用。
 
-It is legal to call this method while [isActive] is true, in which case:
+在 [isActive] 为 true 时调用此方法是合法的，此时会发生以下情况：
 
-- The frame callback that was requested by [scheduleTick], if any, is canceled.
-- The future that was returned by [start] does not resolve.
-- The future obtained from [TickerFuture.orCancel], if any, resolves with a [TickerCanceled] error.
+- 若 [scheduleTick] 请求过帧回调，该回调会被取消。
+- [start] 返回的 future 不会完成（resolve）。
+- 若已从 [TickerFuture.orCancel] 获取过 future，该 future 会以 [TickerCanceled] 错误的形式完成。
 
 ### scheduleTick
 
@@ -127,9 +135,9 @@ It is legal to call this method while [isActive] is true, in which case:
 void scheduleTick({bool rescheduling = false})
 ```
 
-Schedules a tick for the next frame.
+为下一帧调度一次 tick。
 
-This should only be called if [shouldScheduleTick] is true.
+只应在 [shouldScheduleTick] 为 true 时调用此方法。
 
 ### start
 
@@ -137,15 +145,15 @@ This should only be called if [shouldScheduleTick] is true.
 TickerFuture start()
 ```
 
-Starts the clock for this [Ticker]. If the ticker is not [muted], then this also starts calling the ticker's callback once per animation frame.
+启动此 [Ticker] 的时钟。如果该 ticker 未被 [muted]，还会开始每个动画帧调用一次其回调。
 
-The returned future resolves once the ticker [stop]s ticking. If the ticker is disposed, the future does not resolve. A derivative future is available from the returned [TickerFuture] object that resolves with an error in that case, via [TickerFuture.orCancel].
+一旦 ticker [stop] 后，返回的 future 就会完成。如果 ticker 被释放，该 future 不会完成；此时可通过返回的 [TickerFuture] 对象获取一个派生 future（[TickerFuture.orCancel]），它会以错误的形式完成。
 
-Calling this sets [isActive] to true.
+调用此方法会将 [isActive] 设为 true。
 
-This method cannot be called while the ticker is active. To restart the ticker, first [stop] it.
+ticker 处于活动状态时不能调用此方法。要重新启动 ticker，需先调用 [stop]。
 
-By convention, this method is used by the object that receives the ticks (as opposed to the [TickerProvider] which created the ticker).
+按照惯例，此方法由接收 tick 事件的对象调用（而不是由创建该 ticker 的 [TickerProvider] 调用）。
 
 ### stop
 
@@ -153,15 +161,15 @@ By convention, this method is used by the object that receives the ticks (as opp
 void stop({bool canceled = false})
 ```
 
-Stops calling this [Ticker]'s callback.
+停止调用此 [Ticker] 的回调。
 
-If called with the `canceled` argument set to false (the default), causes the future returned by [start] to resolve. If called with the `canceled` argument set to true, the future does not resolve, and the future obtained from [TickerFuture.orCancel], if any, resolves with a [TickerCanceled] error.
+如果调用时 `canceled` 参数设为 false（默认值），会使 [start] 返回的 future 完成。如果调用时 `canceled` 参数设为 true，该 future 不会完成，且若已从 [TickerFuture.orCancel] 获取过 future，该 future 会以 [TickerCanceled] 错误的形式完成。
 
-Calling this sets [isActive] to false.
+调用此方法会将 [isActive] 设为 false。
 
-This method does nothing if called when the ticker is inactive.
+如果调用时 ticker 已处于非活动状态，此方法不会做任何事。
 
-By convention, this method is used by the object that receives the ticks (as opposed to the [TickerProvider] which created the ticker).
+按照惯例，此方法由接收 tick 事件的对象调用（而不是由创建该 ticker 的 [TickerProvider] 调用）。
 
 ### unscheduleTick
 
@@ -169,9 +177,8 @@ By convention, this method is used by the object that receives the ticks (as opp
 void unscheduleTick()
 ```
 
-Cancels the frame callback that was requested by [scheduleTick], if any.
+取消 [scheduleTick] 请求的帧回调（如果有的话）。
 
-Calling this method when no tick is [scheduled] is harmless.
+在没有已 [scheduled] 的 tick 时调用此方法是无害的。
 
-This method should not be called when [shouldScheduleTick] would return true if no tick was scheduled.
-
+如果没有已调度的 tick 时 [shouldScheduleTick] 会返回 true，则不应在这种情况下调用此方法。

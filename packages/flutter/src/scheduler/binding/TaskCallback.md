@@ -7,7 +7,6 @@ slug: TaskCallback-typedef
 typedef TaskCallback<T> = FutureOr<T> Function()
 ```
 
-Signature for [SchedulerBinding.scheduleTask] callbacks.
+[SchedulerBinding.scheduleTask] 回调的函数签名。
 
-The type argument `T` is the task's return value. Consider `void` if the task does not return a value.
-
+类型参数 `T` 是任务的返回值类型。如果任务不返回值，可考虑使用 `void`。

@@ -3,7 +3,6 @@ title: debugPrintEndFrameBanner
 slug: debugPrintEndFrameBanner-variable
 ---
 
-Print a banner at the end of each frame.
+在每帧结束时打印一条横幅信息。
 
-Combined with [debugPrintBeginFrameBanner], this can be helpful for determining if code is running during a frame or between frames.
-
+与 [debugPrintBeginFrameBanner] 配合使用，有助于判断代码是在帧内运行还是在帧间运行。

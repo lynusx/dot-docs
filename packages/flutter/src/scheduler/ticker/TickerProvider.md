@@ -3,13 +3,13 @@ title: TickerProvider
 slug: TickerProvider-class
 ---
 
-An interface implemented by classes that can vend [Ticker] objects.
+由可分发 [Ticker] 对象的类实现的接口。
 
-To obtain a [TickerProvider], consider mixing in either [TickerProviderStateMixin] (which always works) or [SingleTickerProviderStateMixin] (which is more efficient when it works) to make a [State] subclass implement [TickerProvider]. That [State] can then be passed to lower-level widgets or other related objects. This ensures the resulting [Ticker]s will only tick when that [State]'s subtree is enabled, as defined by [TickerMode].
+要获取 [TickerProvider]，可以考虑混入（mixin）[TickerProviderStateMixin]（总是可用）或 [SingleTickerProviderStateMixin]（可用时效率更高），使某个 [State] 子类实现 [TickerProvider]。之后可将该 [State] 传给更底层的组件或其他相关对象。这样可以确保生成的 [Ticker] 只在该 [State] 的子树处于启用状态（由 [TickerMode] 定义）时才会 tick。
 
-In widget tests, the [WidgetTester] object is also a [TickerProvider].
+在组件测试中，[WidgetTester] 对象同样是一个 [TickerProvider]。
 
-Tickers can be used by any object that wants to be notified whenever a frame triggers, but are most commonly used indirectly via an [AnimationController]. [AnimationController]s need a [TickerProvider] to obtain their [Ticker].
+任何希望在每次帧触发时收到通知的对象都可以使用 Ticker，但最常见的用法是通过 [AnimationController] 间接使用。[AnimationController] 需要 [TickerProvider] 来获取其 [Ticker]。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ Tickers can be used by any object that wants to be notified whenever a frame tri
 const TickerProvider()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可用于 const 表达式中。
 
 ## 实例方法
 
@@ -29,7 +29,6 @@ Abstract const constructor. This constructor enables subclasses to provide const
 Ticker createTicker(TickerCallback onTick)
 ```
 
-Creates a ticker with the given callback.
+使用给定的回调创建一个 ticker。
 
-The kind of ticker provided depends on the kind of ticker provider.
-
+所提供 ticker 的具体种类取决于 ticker provider 的种类。

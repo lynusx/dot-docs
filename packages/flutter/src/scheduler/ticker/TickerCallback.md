@@ -7,7 +7,6 @@ slug: TickerCallback-typedef
 typedef TickerCallback = void Function(Duration elapsed)
 ```
 
-Signature for the callback passed to the [Ticker] class's constructor.
+传给 [Ticker] 类构造函数的回调的函数签名。
 
-The argument is the time elapsed from the frame timestamp when the ticker was last started to the current frame timestamp.
-
+参数为从 Ticker 上次启动时的帧时间戳到当前帧时间戳之间经过的时间。

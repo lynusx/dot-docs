@@ -10,7 +10,6 @@ bool defaultSchedulingStrategy({
 })
 ```
 
-The default [SchedulingStrategy] for [SchedulerBinding.schedulingStrategy].
+[SchedulerBinding.schedulingStrategy] 的默认 [SchedulingStrategy]。
 
-If there are any frame callbacks registered, only runs tasks with a [Priority] of [Priority.animation] or higher. Otherwise, runs all tasks.
-
+如果已注册任何帧回调，则只运行 [Priority] 为 [Priority.animation] 或更高的任务；否则运行所有任务。

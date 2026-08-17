@@ -9,7 +9,7 @@ slug: timeDilation-function
 double timeDilation()
 ```
 
-Slows down animations by this factor to help in development.
+按此倍数放慢动画速度，以便于开发调试。
 
 ### set
 
@@ -17,6 +17,6 @@ Slows down animations by this factor to help in development.
 timeDilation(double value)
 ```
 
-If the [SchedulerBinding] has been initialized, setting the time dilation automatically calls [SchedulerBinding.resetEpoch] to ensure that time stamps seen by consumers of the scheduler binding are always increasing.
+如果 [SchedulerBinding] 已完成初始化，设置时间膨胀系数会自动调用 [SchedulerBinding.resetEpoch]，以确保调度器绑定的使用方看到的时间戳始终是递增的。
 
-It is safe to set this before initializing the binding.
+在绑定初始化之前设置此值是安全的。

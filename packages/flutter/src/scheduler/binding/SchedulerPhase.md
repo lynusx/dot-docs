@@ -3,42 +3,46 @@ title: SchedulerPhase
 slug: SchedulerPhase-enum
 ---
 
-The various phases that a [SchedulerBinding] goes through during [SchedulerBinding.handleBeginFrame].
+[SchedulerBinding] 在 [SchedulerBinding.handleBeginFrame] 过程中经历的各个阶段。
 
-This is exposed by [SchedulerBinding.schedulerPhase].
+此值由 [SchedulerBinding.schedulerPhase] 暴露出来。
 
-The values of this enum are ordered in the same order as the phases occur, so their relative index values can be compared to each other.
+此枚举的取值顺序与各阶段发生的先后顺序一致，因此可以比较它们相对的索引值。
 
-See also:
+另请参阅：
 
-- [WidgetsBinding.drawFrame], which pumps the build and rendering pipeline to generate a frame.
+- [WidgetsBinding.drawFrame]，驱动构建与渲染管线生成一帧的方法。
 
 ## 枚举值
 
 ### idle
-No frame is being processed. Tasks (scheduled by [SchedulerBinding.scheduleTask]), microtasks (scheduled by [scheduleMicrotask]), [Timer] callbacks, event handlers (e.g. from user input), and other callbacks (e.g. from [Future]s, [Stream]s, and the like) may be executing.
+
+当前没有帧正在处理。此时可能正在执行任务（由 [SchedulerBinding.scheduleTask] 调度）、微任务（由 [scheduleMicrotask] 调度）、[Timer] 回调、事件处理器（例如来自用户输入）以及其他回调（例如来自 [Future]、[Stream] 等）。
 
 ### transientCallbacks
-The transient callbacks (scheduled by [SchedulerBinding.scheduleFrameCallback]) are currently executing.
 
-Typically, these callbacks handle updating objects to new animation states.
+瞬态回调（由 [SchedulerBinding.scheduleFrameCallback] 调度）正在执行。
 
-See [SchedulerBinding.handleBeginFrame].
+通常，这些回调负责将对象更新到新的动画状态。
+
+参见 [SchedulerBinding.handleBeginFrame]。
 
 ### midFrameMicrotasks
-Microtasks scheduled during the processing of transient callbacks are current executing.
 
-This may include, for instance, callbacks from futures resolved during the [transientCallbacks] phase.
+瞬态回调处理期间调度的微任务正在执行。
+
+例如，这可能包括在 [transientCallbacks] 阶段被解析的 future 所触发的回调。
 
 ### persistentCallbacks
-The persistent callbacks (scheduled by [SchedulerBinding.addPersistentFrameCallback]) are currently executing.
 
-Typically, this is the build/layout/paint pipeline. See [WidgetsBinding.drawFrame] and [SchedulerBinding.handleDrawFrame].
+持久回调（由 [SchedulerBinding.addPersistentFrameCallback] 调度）正在执行。
+
+通常，这是构建/布局/绘制管线。参见 [WidgetsBinding.drawFrame] 和 [SchedulerBinding.handleDrawFrame]。
 
 ### postFrameCallbacks
-The post-frame callbacks (scheduled by [SchedulerBinding.addPostFrameCallback]) are currently executing.
 
-Typically, these callbacks handle cleanup and scheduling of work for the next frame.
+帧后回调（由 [SchedulerBinding.addPostFrameCallback] 调度）正在执行。
 
-See [SchedulerBinding.handleDrawFrame].
+通常，这些回调负责清理工作以及为下一帧调度任务。
 
+参见 [SchedulerBinding.handleDrawFrame]。

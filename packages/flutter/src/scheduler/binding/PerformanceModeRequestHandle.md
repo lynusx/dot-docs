@@ -3,9 +3,9 @@ title: PerformanceModeRequestHandle
 slug: PerformanceModeRequestHandle-class
 ---
 
-An opaque handle that keeps a request for [DartPerformanceMode] active until disposed.
+一个不透明句柄，用于让对 [DartPerformanceMode] 的请求保持有效，直到被释放为止。
 
-To create a [PerformanceModeRequestHandle], use [SchedulerBinding.requestPerformanceMode]. The component that makes the request is responsible for disposing the handle.
+创建 [PerformanceModeRequestHandle] 需使用 [SchedulerBinding.requestPerformanceMode]。发起请求的组件负责释放该句柄。
 
 ## 实例方法
 
@@ -15,7 +15,6 @@ To create a [PerformanceModeRequestHandle], use [SchedulerBinding.requestPerform
 void dispose()
 ```
 
-Call this method to signal to [SchedulerBinding] that a request for a [DartPerformanceMode] is no longer needed.
+调用此方法向 [SchedulerBinding] 表明不再需要对 [DartPerformanceMode] 的请求。
 
-This method must only be called once per object.
-
+每个对象只能调用此方法一次。

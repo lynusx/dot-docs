@@ -3,19 +3,19 @@ title: SchedulerServiceExtensions
 slug: SchedulerServiceExtensions-enum
 ---
 
-Service extension constants for the scheduler library.
+scheduler 库的服务扩展常量。
 
-These constants will be used when registering service extensions in the framework, and they will also be used by tools and services that call these service extensions.
+框架在注册服务扩展时会用到这些常量，调用这些服务扩展的工具和服务也会用到它们。
 
-The String value for each of these extension names should be accessed by calling the `.name` property on the enum value.
+要获取每个扩展名对应的 String 值，应通过调用枚举值上的 `.name` 属性来访问。
 
 ## 枚举值
 
 ### timeDilation
-Name of service extension that, when called, will change the value of [timeDilation], which determines the factor by which to slow down animations for help in development.
 
-See also:
+服务扩展的名称，调用它会更改 [timeDilation] 的值，该值决定了为便于开发调试而放慢动画速度的倍数。
 
-- [timeDilation], which is the field that this service extension exposes.
-- [SchedulerBinding.initServiceExtensions], where the service extension is registered.
+另请参阅：
 
+- [timeDilation]，此服务扩展所暴露的字段。
+- [SchedulerBinding.initServiceExtensions]，注册此服务扩展的位置。

@@ -3,7 +3,7 @@ title: TickerCanceled
 slug: TickerCanceled-class
 ---
 
-Exception thrown by [Ticker] objects on the [TickerFuture.orCancel] future when the ticker is canceled.
+ticker 被取消时，[Ticker] 对象在 [TickerFuture.orCancel] future 上抛出的异常。
 
 ## 构造函数
 
@@ -13,12 +13,12 @@ Exception thrown by [Ticker] objects on the [TickerFuture.orCancel] future when 
 const TickerCanceled([Ticker? ticker])
 ```
 
-Creates a canceled-ticker exception.
+创建一个 ticker 已取消异常。
 
 ## 实例属性
 
 ### ticker
-Reference to the [Ticker] object that was canceled.
 
-This may be null in the case that the [Future] created for [TickerFuture.orCancel] was created after the ticker was canceled.
+指向被取消的 [Ticker] 对象的引用。
 
+如果为 [TickerFuture.orCancel] 创建的 [Future] 是在 ticker 被取消之后才创建的，此值可能为 null。

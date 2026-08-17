@@ -3,11 +3,10 @@ title: scheduler
 slug: scheduler-library
 ---
 
-The Flutter Scheduler library.
+Flutter 调度器（Scheduler）库。
 
-To use, import `package:flutter/scheduler.dart`.
+使用时导入 `package:flutter/scheduler.dart`。
 
-This library is responsible for scheduler frame callbacks, and tasks at given priorities.
+此库负责调度帧回调，以及按给定优先级调度任务。
 
-The library makes sure that tasks are only run when appropriate. For example, an idle-task is only executed when no animation is running.
-
+此库确保任务只在合适的时机运行。例如，仅当没有动画运行时，才会执行空闲任务。
