@@ -59,4 +59,3 @@ typedef NativePrintfNoVarArgs = Int Function(Pointer<Char>, VarArgs<()>);
 [VarArgs] must be the last parameter.
 
 [VarArgs] is not constructible in the Dart code and serves purely as marker in type signatures.
-

@@ -10,9 +10,11 @@ Some [ProcessSignal]s can also be watched, as a way to intercept the default sig
 ## 实例属性
 
 ### name
+
 The POSIX-standardized name of the signal e.g. [ProcessSignal.name] will be "SIGHUP" for [ProcessSignal.sighup].
 
 ### signalNumber
+
 The numeric constant for the signal e.g. [ProcessSignal.signalNumber] will be 1 for [ProcessSignal.sighup] on most platforms.
 
 ## 实例方法
@@ -37,4 +39,3 @@ The following [ProcessSignal]s can be listened to:
 Other signals are disallowed, as they may be used by the VM.
 
 A signal can be watched multiple times, from multiple isolates, where all callbacks are invoked when signaled, in no specific order.
-

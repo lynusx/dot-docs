@@ -48,15 +48,19 @@ The provided object must be an instance of a class annotated with `@pragma('trac
 ## 实例属性
 
 ### column
+
 1-based column number.
 
 ### file
+
 File path of the location.
 
 ### line
+
 1-based line number.
 
 ### name
+
 Optional name of the parameter or function at this location.
 
 ## 实例方法
@@ -68,4 +72,3 @@ Map<String, Object?> toJsonMap()
 ```
 
 JSON representation of this location.
-

@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Union].
 ## 实例属性
 
 ### ref
+
 no setter
 A Dart view of the union referenced by this pointer.
 
@@ -93,4 +94,3 @@ void operator []=(int index, T value)
 Copies the [value] union into native memory, starting at `address * sizeOf<T>() * index`.
 
 This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
-

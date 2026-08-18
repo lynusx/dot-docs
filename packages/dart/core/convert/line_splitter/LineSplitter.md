@@ -6,6 +6,7 @@ slug: LineSplitter-class
 A [StreamTransformer] that splits a [String] into individual lines.
 
 A line is terminated by either:
+
 - a CR, carriage return: U+000D ('\r')
 - a LF, line feed (Unix line break): U+000A ('\n') or
 - a CR+LF sequence (DOS/Windows line break), and
@@ -14,6 +15,7 @@ A line is terminated by either:
 The resulting lines do not contain the line terminators.
 
 Example:
+
 ```dart
 const splitter = LineSplitter();
 const sampleText =
@@ -42,4 +44,3 @@ Iterable<String> split(String lines, [int start = 0, int? end])
 Split [lines] into individual lines.
 
 If [start] and [end] are provided, only split the contents of `lines.substring(start, end)`. The [start] and [end] values must specify a valid sub-range of [lines] (`0 <= start <= end <= lines.length`).
-

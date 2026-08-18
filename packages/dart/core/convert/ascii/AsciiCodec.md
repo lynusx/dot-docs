@@ -26,6 +26,7 @@ Encoders will not accept invalid (non-ASCII) characters.
 ## 实例属性
 
 ### name
+
 no setter
 The name of this codec is "us-ascii".
 
@@ -42,4 +43,3 @@ Decodes the ASCII [bytes] (a list of unsigned 7-bit integers) to the correspondi
 If [bytes] contains values that are not in the range 0 .. 127, the decoder will eventually throw a [FormatException].
 
 If [allowInvalid] is not provided, it defaults to the value used to create this [AsciiCodec].
-

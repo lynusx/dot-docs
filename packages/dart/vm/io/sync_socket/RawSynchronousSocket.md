@@ -22,18 +22,22 @@ The [host] can either be a [String] or an [InternetAddress]. If [host] is a [Str
 ## 实例属性
 
 ### address
+
 no setter
 The [InternetAddress] used to connect this socket.
 
 ### port
+
 no setter
 The port used by this socket.
 
 ### remoteAddress
+
 no setter
 The remote [InternetAddress] connected to by this socket.
 
 ### remotePort
+
 no setter
 The remote port connected to by this socket.
 
@@ -98,4 +102,3 @@ void writeFromSync(List<int> buffer, [int start = 0, int? end])
 Writes from a [buffer] to the socket.
 
 Will read the buffer from index [start] to index [end]. The [start] must be non-negative and no greater than [buffer].length. If [end] is omitted, it defaults to [buffer].length. Otherwise [end] must be no less than [start] and no greater than [buffer].length.
-

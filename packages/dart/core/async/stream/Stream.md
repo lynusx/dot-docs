@@ -5,9 +5,10 @@ slug: Stream-class
 
 A source of asynchronous data events.
 
-A Stream provides a way to receive a sequence of events. Each event is either a data event, also called an *element* of the stream, or an error event, which is a notification that something has failed. When a stream has emitted all its events, a single "done" event notifies the listener that the end has been reached.
+A Stream provides a way to receive a sequence of events. Each event is either a data event, also called an _element_ of the stream, or an error event, which is a notification that something has failed. When a stream has emitted all its events, a single "done" event notifies the listener that the end has been reached.
 
 You produce a stream by calling an `async*` function, which then returns a stream. Consuming that stream will lead the function to emit events until it ends, and the stream closes. You consume a stream either using an `await for` loop, which is available inside an `async` or `async*` function, or by forwarding its events directly using `yield*` inside an `async*` function. Example:
+
 ```dart
 Stream<T> optionalMap<T>(
     Stream<T> source , [T Function(T)? convert]) async* {
@@ -20,7 +21,8 @@ Stream<T> optionalMap<T>(
   }
 }
 ```
-When this function is called, it immediately returns a `Stream<T>` object. Then nothing further happens until someone tries to consume that stream. At that point, the body of the `async*` function starts running. If the `convert` function was omitted, the `yield*` will listen to the `source` stream and forward all events, date and errors, to the returned stream. When the `source` stream closes, the `yield*` is done, and the `optionalMap` function body ends too. This closes the returned stream. If a `convert` *is* supplied, the function instead listens on the source stream and enters an `await for` loop which repeatedly waits for the next data event. On a data event, it calls `convert` with the value and emits the result on the returned stream. If no error events are emitted by the `source` stream, the loop ends when the `source` stream does, then the `optionalMap` function body completes, which closes the returned stream. On an error event from the `source` stream, the `await for` re-throws that error, which breaks the loop. The error then reaches the end of the `optionalMap` function body, since it's not caught. That makes the error be emitted on the returned stream, which then closes.
+
+When this function is called, it immediately returns a `Stream<T>` object. Then nothing further happens until someone tries to consume that stream. At that point, the body of the `async*` function starts running. If the `convert` function was omitted, the `yield*` will listen to the `source` stream and forward all events, date and errors, to the returned stream. When the `source` stream closes, the `yield*` is done, and the `optionalMap` function body ends too. This closes the returned stream. If a `convert` _is_ supplied, the function instead listens on the source stream and enters an `await for` loop which repeatedly waits for the next data event. On a data event, it calls `convert` with the value and emits the result on the returned stream. If no error events are emitted by the `source` stream, the loop ends when the `source` stream does, then the `optionalMap` function body completes, which closes the returned stream. On an error event from the `source` stream, the `await for` re-throws that error, which breaks the loop. The error then reaches the end of the `optionalMap` function body, since it's not caught. That makes the error be emitted on the returned stream, which then closes.
 
 The `Stream` class also provides functionality which allows you to manually listen for events from a stream, or to convert a stream into another stream or into a future.
 
@@ -30,13 +32,13 @@ The more low-level [listen] method is what every other method is based on. You c
 
 There are two kinds of streams: "Single-subscription" streams and "broadcast" streams.
 
-*A single-subscription stream* allows only a single listener during the whole lifetime of the stream. It doesn't start generating events until it has a listener, and it stops sending events when the listener is unsubscribed, even if the source of events could still provide more. The stream created by an `async*` function is a single-subscription stream, but each call to the function creates a new such stream.
+_A single-subscription stream_ allows only a single listener during the whole lifetime of the stream. It doesn't start generating events until it has a listener, and it stops sending events when the listener is unsubscribed, even if the source of events could still provide more. The stream created by an `async*` function is a single-subscription stream, but each call to the function creates a new such stream.
 
 Listening twice on a single-subscription stream is not allowed, even after the first subscription has been canceled.
 
 Single-subscription streams are generally used for streaming chunks of larger contiguous data, like file I/O.
 
-*A broadcast stream* allows any number of listeners, and it fires its events when they are ready, whether there are listeners or not.
+_A broadcast stream_ allows any number of listeners, and it fires its events when they are ready, whether there are listeners or not.
 
 Broadcast streams are used for independent events/observers.
 
@@ -44,7 +46,7 @@ If several listeners want to listen to a single-subscription stream, use [asBroa
 
 On either kind of stream, stream transformations, such as [where] and [skip], return the same type of stream as the one the method was called on, unless otherwise noted.
 
-When an event is fired, the listener(s) at that time will receive the event. If a listener is added to a broadcast stream while an event is being fired, that listener will not receive the event currently being fired. If a listener is canceled, it immediately stops receiving events. Listening on a broadcast stream can be treated as listening on a new stream containing only the events that have not yet been emitted when the [listen] call occurs. For example the [first] getter listens to the stream, then returns the first event that listener receives. This is not necessarily the first even emitted by the stream, but the first of the *remaining* events of the broadcast stream.
+When an event is fired, the listener(s) at that time will receive the event. If a listener is added to a broadcast stream while an event is being fired, that listener will not receive the event currently being fired. If a listener is canceled, it immediately stops receiving events. Listening on a broadcast stream can be treated as listening on a new stream containing only the events that have not yet been emitted when the [listen] call occurs. For example the [first] getter listens to the stream, then returns the first event that listener receives. This is not necessarily the first even emitted by the stream, but the first of the _remaining_ events of the broadcast stream.
 
 When the "done" event is fired, subscribers are unsubscribed before receiving the event. After the event has been sent, the stream has no subscribers. Adding new subscribers to a broadcast stream after this point is allowed, but they will just receive a new "done" event as soon as possible.
 
@@ -65,6 +67,7 @@ Creates an empty broadcast stream.
 This is a stream which does nothing except sending a done event when it's listened to.
 
 Example:
+
 ```dart
 const stream = Stream.empty();
 stream.listen(
@@ -92,6 +95,7 @@ Creates a stream which emits a single error event before completing.
 This stream emits a single error event of [error] and [stackTrace] and then completes with a done event.
 
 Example:
+
 ```dart
 Future<void> tryThings(Stream<int> data) async {
   try {
@@ -104,6 +108,7 @@ Future<void> tryThings(Stream<int> data) async {
 }
 tryThings(Stream<int>.error('Error')); // prints "Error".
 ```
+
 The returned stream is effectively equivalent to one created by `Future<T>.error(error, stackTrace).asStream()`, by or `(() async* { throw error; } ())`, except that you can control the stack trace as well.
 
 ### eventTransformed
@@ -122,6 +127,7 @@ The given [mapSink] closure is invoked when the returned stream is listened to. 
 This constructor is frequently used to build transformers.
 
 Example use for a duplicating transformer:
+
 ```dart
 class DuplicationSink implements EventSink<String> {
   final EventSink<String> _outputSink;
@@ -145,6 +151,7 @@ class DuplicationTransformer extends StreamTransformerBase<String, String> {
 
 stringStream.transform(DuplicationTransformer());
 ```
+
 The resulting stream is a broadcast stream if [source] is.
 
 ### fromFuture
@@ -158,6 +165,7 @@ Creates a new single-subscription stream from the future.
 When the future completes, the stream will fire one event, either data or error, and then close with a done-event.
 
 Example:
+
 ```dart
 Future<String> futureTask() async {
   await Future.delayed(const Duration(seconds: 5));
@@ -190,6 +198,7 @@ When all futures have completed, the stream is closed.
 If [futures] is empty, the stream closes as soon as possible.
 
 Example:
+
 ```dart
 Future<int> waitTask() async {
   await Future.delayed(const Duration(seconds: 2));
@@ -225,6 +234,7 @@ If calling [Iterator.moveNext] on `elements.iterator` throws, the stream emits t
 Can be listened to more than once. Each listener iterates [elements] independently.
 
 Example:
+
 ```dart
 final numbers = [1, 2, 3, 5, 6, 7];
 final stream = Stream.fromIterable(numbers);
@@ -252,6 +262,7 @@ If [isBroadcast] is set to `true`, the returned stream's [Stream.isBroadcast] wi
 A multi-subscription stream can behave like any other stream. If the [onListen] callback throws on every call after the first, the stream behaves like a single-subscription stream. If the stream emits the same events to all current listeners, it behaves like a broadcast stream.
 
 It can also choose to emit different events to different listeners. For example, a stream which repeats the most recent non-`null` event to new listeners, could be implemented as this example:
+
 ```dart
 extension StreamRepeatLatestExtension<T extends Object> on Stream<T> {
   Stream<T> repeatLatest() {
@@ -302,6 +313,7 @@ If [computation] is omitted, the event values will all be `null`.
 The [computation] must not be omitted if the event type [T] does not allow `null` as a value.
 
 Example:
+
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(
@@ -321,6 +333,7 @@ Creates a stream which emits a single data event before closing.
 This stream emits a single data event of [value] and then closes with a done event.
 
 Example:
+
 ```dart
 Future<void> printThings(Stream<String> data) async {
   await for (var x in data) {
@@ -349,6 +362,7 @@ Data events created by the source stream must also be instances of [T].
 ## 实例属性
 
 ### first
+
 no setter
 The first element of this stream.
 
@@ -363,10 +377,12 @@ If this stream is empty (a done event occurs before the first data event), the r
 Except for the type of the error, this method is equivalent to `this.elementAt(0)`.
 
 ### isBroadcast
+
 no setter
 Whether this stream is a broadcast stream.
 
 ### isEmpty
+
 no setter
 Whether this stream contains any elements.
 
@@ -377,6 +393,7 @@ If the first event is an error, the returned future is completed with that error
 This operation listens to this stream, and a non-broadcast stream cannot be reused after checking whether it is empty.
 
 ### last
+
 no setter
 The last element of this stream.
 
@@ -385,6 +402,7 @@ If this stream emits an error event, the returned future is completed with that 
 If this stream is empty (the done event is the first event), the returned future completes with an error.
 
 ### length
+
 no setter
 The number of elements in this stream.
 
@@ -395,6 +413,7 @@ If this stream emits an error, the returned future is completed with that error,
 This operation listens to this stream, and a non-broadcast stream cannot be reused after finding its length.
 
 ### single
+
 no setter
 The single element of this stream.
 
@@ -419,6 +438,7 @@ If this stream ends without finding an element that [test] accepts, the returned
 If this stream emits an error, or if the call to [test] throws, the returned future is completed with that error, and processing stops.
 
 Example:
+
 ```dart
 final result =
     await Stream.periodic(const Duration(seconds: 1), (count) => count)
@@ -450,6 +470,7 @@ Use the callbacks, for example, for pausing the underlying subscription while ha
 Cancelling is intended to be used when there are no current subscribers. If the subscription passed to `onListen` or `onCancel` is cancelled, then no further events are ever emitted by current subscriptions on the returned broadcast stream, not even a done event.
 
 Example:
+
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(seconds: 1), (count) => count)
@@ -547,6 +568,7 @@ Compares each element of this stream to [needle] using [Object.==]. If an equal 
 If this stream emits an error, or the call to [Object.==] throws, the returned future is completed with that error, and processing stops.
 
 Example:
+
 ```dart
 final result = await Stream.fromIterable(['Year', 2021, 12, 24, 'Dart'])
     .contains('Dart');
@@ -570,6 +592,7 @@ If [equals] throws, the data event is replaced by an error event containing the 
 The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will individually perform the `equals` test.
 
 Example:
+
 ```dart
 final stream = Stream.fromIterable([2, 6, 6, 8, 12, 8, 8, 2]).distinct();
 stream.forEach(print); // Outputs events: 2,6,8,12,8,2.
@@ -592,6 +615,7 @@ In case of a `done` event the future completes with the given [futureValue].
 The [futureValue] must not be omitted if `null` is not assignable to [E].
 
 Example:
+
 ```dart
 final result = await Stream.fromIterable([1, 2, 3]).drain(100);
 print(result); // Outputs: 100.
@@ -628,6 +652,7 @@ If this stream ends without finding an element that [test] rejects, the returned
 If this stream emits an error, or if the call to [test] throws, the returned future is completed with that error, and processing stops.
 
 Example:
+
 ```dart
 final result =
     await Stream.periodic(const Duration(seconds: 1), (count) => count)
@@ -673,6 +698,7 @@ Internally the method cancels its subscription after the first element that matc
 If an error occurs, or if this stream ends without finding a match and with no [orElse] function provided, the returned future is completed with an error.
 
 Example:
+
 ```dart
 var result = await Stream.fromIterable([1, 3, 4, 9, 12])
     .firstWhere((element) => element % 6 == 0, orElse: () => -1);
@@ -698,6 +724,7 @@ When this stream is done, the returned future is completed with the value at tha
 If this stream emits an error, or the call to [combine] throws, the returned future is completed with that error, and processing is stopped.
 
 Example:
+
 ```dart
 final result = await Stream.fromIterable([2, 6, 10, 8, 2])
     .fold<int>(10, (previous, element) => previous + element);
@@ -737,6 +764,7 @@ If you need to transform an error into a data event, use the more generic [Strea
 The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will individually perform the `test` and handle the error.
 
 Example:
+
 ```dart
 Stream.periodic(const Duration(seconds: 1), (count) {
   if (count == 2) {
@@ -768,6 +796,7 @@ The returned future is completed with the combined string when this stream is do
 If this stream emits an error, or the call to [Object.toString] throws, the returned future is completed with that error, and processing stops.
 
 Example:
+
 ```dart
 final result = await Stream.fromIterable(['Mars', 'Venus', 'Earth'])
     .join('--');
@@ -793,6 +822,7 @@ A non-error result cannot be provided before this stream is done.
 Similar too [firstWhere], except that the last matching element is found instead of the first.
 
 Example:
+
 ```dart
 var result = await Stream.fromIterable([1, 3, 4, 7, 12, 24, 32])
     .lastWhere((element) => element % 6 == 0, orElse: () => -1);
@@ -851,6 +881,7 @@ The returned stream is a broadcast stream if this stream is. The [convert] funct
 Unlike [transform], this method does not treat the stream as chunks of a single value. Instead each event is converted independently of the previous and following events, which may not always be correct. For example, UTF-8 encoding, or decoding, will give wrong results if a surrogate pair, or a multibyte UTF-8 encoding, is split into separate events, and those events are attempted encoded or decoded independently.
 
 Example:
+
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(seconds: 1), (count) => count)
@@ -895,6 +926,7 @@ When this stream is done, the returned future is completed with the value at tha
 If this stream is empty, the returned future is completed with an error. If this stream emits an error, or the call to [combine] throws, the returned future is completed with that error, and processing is stopped.
 
 Example:
+
 ```dart
 final result = await Stream.fromIterable([2, 6, 10, 8, 2])
     .reduce((previous, element) => previous + element);
@@ -922,6 +954,7 @@ A non-error result cannot be provided before this stream is done.
 Similar to [lastWhere], except that it is an error if more than one matching element occurs in this stream.
 
 Example:
+
 ```dart
 var result = await Stream.fromIterable([1, 2, 3, 6, 9, 12])
     .singleWhere((element) => element % 4 == 0, orElse: () => -1);
@@ -951,6 +984,7 @@ If this stream emits fewer than [count] data events before being done, the retur
 The returned stream is a broadcast stream if this stream is. For a broadcast stream, the events are only counted from the time the returned stream is listened to.
 
 Example:
+
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(seconds: 1), (i) => i).skip(7);
@@ -972,6 +1006,7 @@ Error and done events are provided by the returned stream unmodified.
 The returned stream is a broadcast stream if this stream is. For a broadcast stream, the events are only tested from the time the returned stream is listened to.
 
 Example:
+
 ```dart
 final stream = Stream<int>.periodic(const Duration(seconds: 1), (i) => i)
     .take(10)
@@ -998,6 +1033,7 @@ This means that if this is a single-subscription (non-broadcast) streams it cann
 If this is a broadcast stream, the returned stream is a broadcast stream. In that case, the events are only counted from the time the returned stream is listened to.
 
 Example:
+
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(seconds: 1), (i) => i)
@@ -1024,6 +1060,7 @@ Internally the method cancels its subscription after these elements. This means 
 The returned stream is a broadcast stream if this stream is. For a broadcast stream, the events are only tested from the time the returned stream is listened to.
 
 Example:
+
 ```dart
 final stream = Stream<int>.periodic(const Duration(seconds: 1), (i) => i)
     .takeWhile((event) => event < 6);
@@ -1052,6 +1089,7 @@ If [onTimeout] is omitted, a timeout will emit a [TimeoutException] into the err
 The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will have its individually timer that starts counting on listen, and the subscriptions' timers can be paused individually.
 
 Example:
+
 ```dart
 Future<String> waitTask() async {
   return await Future.delayed(
@@ -1105,9 +1143,11 @@ Stream<S> transform(StreamTransformer<T, S> streamTransformer)
 Applies [streamTransformer] to this stream.
 
 Returns the transformed stream, that is, the result of `streamTransformer.bind(this)`. This method simply allows writing the call to `streamTransformer.bind` in a chained fashion, like
+
 ```dart
 stream.map(mapping).transform(transformation).toList()
 ```
+
 which can be more convenient than calling `bind` directly.
 
 The [streamTransformer] can return any stream. Whether the returned stream is a broadcast stream or not, and which elements it will contain, is entirely up to the transformation.
@@ -1129,6 +1169,7 @@ If the [test] function throws, the data event is dropped and the error is emitte
 The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will individually perform the `test`.
 
 Example:
+
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(seconds: 1), (count) => count)
@@ -1137,4 +1178,3 @@ final stream =
 final customStream = stream.where((event) => event > 3 && event <= 6);
 customStream.listen(print); // Outputs event values: 4,5,6.
 ```
-

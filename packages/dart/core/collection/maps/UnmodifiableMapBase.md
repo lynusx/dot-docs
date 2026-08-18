@@ -17,4 +17,3 @@ Modifying operations throw when used. The remaining non-modifying operations are
 The `keys` iterable should have efficient [Iterable.length] and [Iterable.contains] operations, and it should catch concurrent modifications of the keys while iterating.
 
 A more efficient implementation is usually possible by overriding some of the other members as well.
-

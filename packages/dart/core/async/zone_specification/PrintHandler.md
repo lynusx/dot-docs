@@ -19,4 +19,3 @@ The string [line] is the one which was passed to [Zone.print] of [zone], (possib
 The custom handler can intercept print operations and redirect them to other targets than the console.
 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
-

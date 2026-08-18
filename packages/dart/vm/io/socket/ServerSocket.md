@@ -40,10 +40,12 @@ The optional argument [shared] specifies whether additional ServerSocket objects
 ## 实例属性
 
 ### address
+
 no setter
 The address used by this socket.
 
 ### port
+
 no setter
 The port used by this socket.
 
@@ -58,4 +60,3 @@ Future<ServerSocket> close()
 Closes the socket.
 
 The returned future completes when the socket is fully closed and is no longer bound.
-

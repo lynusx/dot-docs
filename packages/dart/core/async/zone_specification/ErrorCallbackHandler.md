@@ -25,6 +25,7 @@ The function will be called when a synchronous error becomes an asynchronous err
 If the function does not want to replace the error or stack trace, it should just return `parent.errorCallback(zone, error, stackTrace)`, giving the parent zone the chance to intercept.
 
 If the function does want to replace the error and/or stack trace, say with `error2` and `stackTrace2`, it should still allow the parent zone to intercept those errors, for examples as:
+
 ```dart
   return parent.errorCallback(zone, error, stackTrace) ??
       AsyncError(error, stackTrace);
@@ -37,4 +38,3 @@ The [self] [Zone] is the zone the handler was registered on, the [parent] delega
 The error callback handler **must not** throw.
 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
-

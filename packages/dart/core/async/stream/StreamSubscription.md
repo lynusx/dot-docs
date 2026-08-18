@@ -10,25 +10,32 @@ When you listen on a [Stream] using [Stream.listen], a [StreamSubscription] obje
 The subscription provides events to the listener, and holds the callbacks used to handle the events. The subscription can also be used to unsubscribe from the events, or to temporarily pause the events from the stream.
 
 Example:
+
 ```dart
 final stream = Stream.periodic(const Duration(seconds: 1), (i) => i * i)
     .take(10);
 
 final subscription = stream.listen(print); // A StreamSubscription<int>.
 ```
+
 To pause the subscription, use [pause].
+
 ```dart continued
 // Do some work.
 subscription.pause();
 print(subscription.isPaused); // true
 ```
+
 To resume after the pause, use [resume].
+
 ```dart continued
 // Do some work.
 subscription.resume();
 print(subscription.isPaused); // false
 ```
+
 To cancel the subscription, use [cancel].
+
 ```dart continued
 // Do some work.
 subscription.cancel();
@@ -37,6 +44,7 @@ subscription.cancel();
 ## 实例属性
 
 ### isPaused
+
 no setter
 Whether the [StreamSubscription] is currently paused.
 
@@ -54,7 +62,7 @@ Future<E> asFuture([E? futureValue])
 
 Returns a future that handles the [onDone] and [onError] callbacks.
 
-This method *overwrites* the existing [onDone] and [onError] callbacks with new ones that complete the returned future.
+This method _overwrites_ the existing [onDone] and [onError] callbacks with new ones that complete the returned future.
 
 In case of an error the subscription will automatically cancel (even when it was listening with `cancelOnError` set to `false`).
 
@@ -114,7 +122,7 @@ Replaces the error event handler of this subscription.
 
 The [handleError] function must be able to be called with either one positional argument, or with two positional arguments where the seconds is always a [StackTrace].
 
-The [handleError] argument may be `null`, in which case further error events are considered *unhandled*, and will be reported to [Zone.handleUncaughtError].
+The [handleError] argument may be `null`, in which case further error events are considered _unhandled_, and will be reported to [Zone.handleUncaughtError].
 
 The provided function is called for all error events from the stream subscription.
 
@@ -151,4 +159,3 @@ Resumes after a pause.
 This undoes one previous call to [pause]. When all previously calls to [pause] have been matched by a calls to [resume], possibly through a `resumeSignal` passed to [pause], the stream subscription may emit events again.
 
 It is safe to [resume] even when the subscription is not paused, and the resume will have no effect.
-

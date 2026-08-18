@@ -43,11 +43,11 @@ Creates a view on the range of `data.buffer` which corresponds to the elements o
 
 If provided, [start] and [end] must satisfy
 
-0 &le; `start` &le; `end` &le; *elementCount*
+0 &le; `start` &le; `end` &le; _elementCount_
 
-where *elementCount* is the number of elements in [data], which is the same as the [List.length] of a typed data list.
+where _elementCount_ is the number of elements in [data], which is the same as the [List.length] of a typed data list.
 
-If omitted, [start] defaults to zero and [end] to *elementCount*.
+If omitted, [start] defaults to zero and [end] to _elementCount_.
 
 The start and end indices of the range of bytes being viewed must be multiples of sixteen.
 
@@ -66,13 +66,17 @@ The [offsetInBytes] and [length] must be non-negative, and [offsetInBytes] + ([l
 The [offsetInBytes] must be a multiple of [bytesPerElement].
 
 Note that when creating a view from a [TypedData] list or byte data, that list or byte data may itself be a view on a larger buffer with a [TypedData.offsetInBytes] greater than zero. Merely doing `Float64x2List.view(other.buffer, 0, count)` may not point to the bytes you intended. Instead you may need to do:
+
 ```dart
 Float64x2List.view(other.buffer, other.offsetInBytes, count)
 ```
+
 Alternatively, use [Float64x2List.sublistView] which includes this computation:
+
 ```dart
 Float64x2List.sublistView(other, 0, count);
 ```
+
 (The third argument is an end index rather than a length, so if you start from a position greater than zero, you need not reduce the count correspondingly).
 
 ## 实例方法
@@ -126,4 +130,3 @@ List<Float64x2> operator +(List<Float64x2> other)
 The concatenation of this list and [other].
 
 If [other] is also a [Float64x2List], the result is a new [Float64x2List], otherwise the result is a normal growable `List<Float64x2>`.
-

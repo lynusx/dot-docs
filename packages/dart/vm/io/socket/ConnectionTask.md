@@ -37,6 +37,7 @@ final response = await client.getUrl(serverUri);
 ## 实例属性
 
 ### socket
+
 A `Future` that completes with value that `S.connect()` would return unless [cancel] is called on this [ConnectionTask].
 
 If [cancel] is called, the future completes with a [SocketException] error whose message indicates that the connection attempt was cancelled.
@@ -52,4 +53,3 @@ void cancel()
 Cancels the connection attempt.
 
 This also causes the [socket] `Future` to complete with a [SocketException] error.
-

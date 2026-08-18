@@ -27,4 +27,3 @@ The custom handler can choose to replace the function [f] with one that does som
 The function should return a [Timer] object which can be used to inspect and control the scheduled timer callback.
 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
-

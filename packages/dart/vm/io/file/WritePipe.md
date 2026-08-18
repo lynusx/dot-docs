@@ -11,4 +11,3 @@ pipe.write.add("Hello World!".codeUnits);
 await pipe.write.flush();
 await pipe.write.close();
 ```
-

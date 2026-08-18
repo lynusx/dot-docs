@@ -27,6 +27,7 @@ void main() {
 ## 静态属性
 
 ### global
+
 The [IOOverrides] to use in the root [Zone].
 
 These are the [IOOverrides] that will be used in the root [Zone], and in [Zone]'s that do not set [IOOverrides] and whose ancestors up to the root [Zone] also do not set [IOOverrides].
@@ -99,18 +100,21 @@ See the documentation on the corresponding methods of [IOOverrides] for informat
 ## 实例属性
 
 ### stderr
+
 no setter
 The standard output stream of errors written by this program.
 
 When this override is installed, this getter overrides the behavior of the top-level `stderr` getter.
 
 ### stdin
+
 no setter
 The standard input stream of data read by this program.
 
 When this override is installed, this getter overrides the behavior of the top-level `stdin` getter.
 
 ### stdout
+
 no setter
 The standard output stream of data written by this program.
 
@@ -321,4 +325,3 @@ FileStat statSync(String path)
 Returns [FileStat] information for [path].
 
 When this override is installed, this function overrides the behavior of `FileStat.statSync()`.
-

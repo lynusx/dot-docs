@@ -22,4 +22,3 @@ Receives the [Zone] that the handler was registered on as [self], a delegate for
 The function [f] is the function which was passed to the which was passed to the [Zone.registerBinaryCallback] of [zone].
 
 The handler should return either the function [f] or another function replacing [f], typically by wrapping [f] in a function which does something extra before and after invoking [f]
-

@@ -10,6 +10,7 @@ A JSON input must be the JSON encoding of a single JSON value, which can be a li
 Throws [FormatException] if the input is not valid JSON text.
 
 Example:
+
 ```dart
 const JsonDecoder decoder = JsonDecoder();
 
@@ -69,4 +70,3 @@ StringConversionSink startChunkedConversion(Sink<Object?> sink)
 Starts a conversion from a chunked JSON string to its corresponding object.
 
 The output [sink] receives exactly one decoded element through `add`.
-

@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [AbiSpecificInteger].
 ## 实例属性
 
 ### value
+
 no setter
 The integer at [address].
 
@@ -64,4 +65,3 @@ void operator []=(int index, int value)
 ```
 
 The integer at `address + sizeOf<T>() * index`.
-

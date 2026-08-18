@@ -30,6 +30,7 @@ If [path] is an absolute path, it will be immune to changes to the current worki
 ## 实例属性
 
 ### absolute
+
 no setter
 A [Link] instance whose path is the absolute path to this [Link].
 
@@ -73,7 +74,7 @@ If the link path already exists, an exception will be thrown.
 
 If [recursive] is `false`, the default, the link is created only if all directories in its path exist. If [recursive] is `true`, all non-existing parent paths are created first. The directories in the path of [target] are not affected, unless they are also in [path].
 
-On the Windows platform, this call will create a true symbolic link instead of a junction. Windows treats links to files and links to directories as different and non-interchangable kinds of links. Each link is either a file-link or a directory-link, and the type is chosen when the link is created, and the link then counts as either a file or directory for most purposes. Different Win32 API calls are used to manipulate each.  For example, the `DeleteFile` function is used to delete links to files, and `RemoveDirectory` must be used to delete links to directories.
+On the Windows platform, this call will create a true symbolic link instead of a junction. Windows treats links to files and links to directories as different and non-interchangable kinds of links. Each link is either a file-link or a directory-link, and the type is chosen when the link is created, and the link then counts as either a file or directory for most purposes. Different Win32 API calls are used to manipulate each. For example, the `DeleteFile` function is used to delete links to files, and `RemoveDirectory` must be used to delete links to directories.
 
 The created Windows symbolic link will match the type of the [target], if [target] exists, otherwise a file-link is created. The type of the created link will not change if [target] is later replaced by something of a different type, but then the link will not be resolvable by [resolveSymbolicLinks].
 
@@ -190,4 +191,3 @@ void updateSync(String target)
 Synchronously updates an existing link.
 
 Deletes the existing link at [path] and uses [createSync] to create a new link to [target]. Throws [PathNotFoundException] if the original link does not exist or any [FileSystemException] that [deleteSync] or [createSync] can throw.
-

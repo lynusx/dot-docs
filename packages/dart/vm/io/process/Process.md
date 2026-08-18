@@ -10,6 +10,7 @@ Use the static [start] and [run] methods to start a new process. The run method 
 ## Start a process with the run method
 
 The following code sample uses the run method to create a process that runs the UNIX command `ls`, which lists the contents of a directory. The run method completes with a [ProcessResult] object when the process terminates. This provides access to the output and exit code from the process. The run method does not return a `Process` object; this prevents your code from interacting with the running process.
+
 ```dart
 import 'dart:io';
 
@@ -19,11 +20,13 @@ main() async {
   print(result.stdout);
 }
 ```
+
 ## Start a process with the start method
 
 The following example uses start to create the process. The start method returns a [Future] for a `Process` object. When the future completes the process is started and your code can interact with the process: writing to stdin, listening to stdout, and so on.
 
 The following sample starts the UNIX `cat` utility, which when given no command-line arguments, echos its input. The program writes to the process's standard input stream and prints data from its standard output stream.
+
 ```dart
 import 'dart:io';
 import 'dart:convert';
@@ -38,6 +41,7 @@ main() async {
   process.stdin.writeln('Hello, universe!');
 }
 ```
+
 ## Standard I/O streams
 
 As seen in the previous code sample, you can interact with the `Process`'s standard output stream through the getter [stdout], and you can interact with the `Process`'s standard input stream through the getter [stdin]. In addition, `Process` provides a getter [stderr] for using the `Process`'s standard error stream.
@@ -63,6 +67,7 @@ main() async {
 Call the [exitCode] method to get the exit code of the process. The exit code indicates whether the program terminated successfully (usually indicated with an exit code of 0) or with an error.
 
 If the start method is used, the [exitCode] is available through a future on the `Process` object (as shown in the example below). If the run method is used, the [exitCode] is available through a getter on the [ProcessResult] instance.
+
 ```dart
 import 'dart:io';
 
@@ -119,7 +124,7 @@ If [includeParentEnvironment] is `true`, the process's environment will include 
 
 If [runInShell] is true, the process will be spawned through a system shell. On Linux and OS X, `/bin/sh` is used, while `%WINDIR%\system32\cmd.exe` is used on Windows.
 
-**NOTE**: On Windows, if [executable] is a batch file ('*.bat' or '*.cmd'), it may be launched by the operating system in a system shell regardless of the value of [runInShell]. This could result in arguments being parsed according to shell rules. For example:
+**NOTE**: On Windows, if [executable] is a batch file ('_.bat' or '_.cmd'), it may be launched by the operating system in a system shell regardless of the value of [runInShell]. This could result in arguments being parsed according to shell rules. For example:
 
 ```
 void main() async {
@@ -133,6 +138,7 @@ The encoding used for decoding `stdout` and `stderr` into text is controlled thr
 Returns a `Future<ProcessResult>` that completes with the result of running the process, i.e., exit code, standard out and standard error.
 
 The following code uses `Process.run` to grep for `main` in the file `test.dart` on Linux.
+
 ```dart
 var result = await Process.run('grep', ['-i', 'main', 'test.dart']);
 stdout.write(result.stdout);
@@ -188,7 +194,7 @@ If [includeParentEnvironment] is `true`, the process's environment will include 
 
 If [runInShell] is `true`, the process will be spawned through a system shell. On Linux and OS X, `/bin/sh` is used, while `%WINDIR%\system32\cmd.exe` is used on Windows.
 
-**NOTE**: On Windows, if [executable] is a batch file ('*.bat' or '*.cmd'), it may be launched by the operating system in a system shell regardless of the value of [runInShell]. This could result in arguments being parsed according to shell rules. For example:
+**NOTE**: On Windows, if [executable] is a batch file ('_.bat' or '_.cmd'), it may be launched by the operating system in a system shell regardless of the value of [runInShell]. This could result in arguments being parsed according to shell rules. For example:
 
 ```
 void main() async {
@@ -200,11 +206,13 @@ void main() async {
 Users must read all data coming on the [stdout] and [stderr] streams of processes started with `Process.start`. If the user does not read all data on the streams the underlying system resources will not be released since there is still pending data.
 
 The following code uses `Process.start` to grep for `main` in the file `test.dart` on Linux.
+
 ```dart
 var process = await Process.start('grep', ['-i', 'main', 'test.dart']);
 stdout.addStream(process.stdout);
 stderr.addStream(process.stderr);
 ```
+
 If [mode] is [ProcessStartMode.normal] (the default) a child process will be started with `stdin`, `stdout` and `stderr` connected to its parent. The parent process will not exit so long as the child is running, unless [exit] is called by the parent. If [exit] is called by the parent then the parent will be terminated but the child will continue running.
 
 If `mode` is [ProcessStartMode.detached] a detached process will be created. A detached process has no connection to its parent, and can keep running on its own when the parent dies. The only information available from a detached process is its `pid`. There is no connection to its `stdin`, `stdout` or `stderr`, nor will the process' exit code become available when it terminates.
@@ -216,6 +224,7 @@ The default value for `mode` is `ProcessStartMode.normal`.
 ## 实例属性
 
 ### exitCode
+
 no setter
 A `Future` which completes with the exit code of the process when the process completes.
 
@@ -230,10 +239,12 @@ On Windows a process can report any 32-bit value as an exit code. When returning
 There is no guarantee that [stdout] and [stderr] have finished reporting the buffered output of the process when the returned future completes. To be sure that all output is captured, wait for the done event on the streams.
 
 ### pid
+
 no setter
 The process id of the process.
 
 ### stderr
+
 no setter
 The standard error stream of the process as a `Stream`.
 
@@ -252,10 +263,12 @@ main() async {
 ```
 
 ### stdin
+
 no setter
 The standard input stream of the process as an [IOSink].
 
 ### stdout
+
 no setter
 The standard output stream of the process as a `Stream`.
 
@@ -288,4 +301,3 @@ Where possible, sends the [signal] to the process. This includes Linux and OS X.
 On platforms without signal support, including Windows, the call just terminates the process in a platform specific way, and the [signal] parameter is ignored.
 
 Returns `true` if the signal is successfully delivered to the process. Otherwise the signal could not be sent, usually meaning that the process is already dead.
-

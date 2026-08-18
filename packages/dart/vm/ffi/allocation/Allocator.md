@@ -90,4 +90,3 @@ void free(Pointer pointer)
 Releases memory allocated on the native heap.
 
 Throws an [ArgumentError] if the memory pointed to by [pointer] cannot be freed.
-

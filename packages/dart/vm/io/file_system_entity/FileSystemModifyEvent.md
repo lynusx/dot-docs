@@ -18,5 +18,5 @@ Constructs a new [FileSystemModifyEvent].
 ## 实例属性
 
 ### contentChanged
-If the content was changed and not only the attributes, [contentChanged] is `true`.
 
+If the content was changed and not only the attributes, [contentChanged] is `true`.

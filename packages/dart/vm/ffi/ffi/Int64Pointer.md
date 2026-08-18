@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Int64].
 ## 实例属性
 
 ### value
+
 no setter
 The 64-bit two's complement integer at [address].
 
@@ -90,4 +91,3 @@ void operator []=(int index, int value)
 The 64-bit two's complement integer at `address + sizeOf<Int64>() * index`.
 
 The [address] must be 8-byte aligned.
-

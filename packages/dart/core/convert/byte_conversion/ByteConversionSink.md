@@ -22,4 +22,3 @@ Adds the bytes defined by [start] and [end]-exclusive to `this`.
 If [isLast] is `true` closes `this`.
 
 Contrary to `add` the given [chunk] must not be held onto. Once the method returns, it is safe to overwrite the data in it.
-

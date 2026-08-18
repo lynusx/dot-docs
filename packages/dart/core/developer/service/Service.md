@@ -57,4 +57,3 @@ String? getObjectId(Object object)
 Returns a [String] token representing the ID of [object].
 
 Returns null if the running Dart environment does not support the service protocol.
-

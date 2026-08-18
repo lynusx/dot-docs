@@ -8,4 +8,3 @@ typedef ControllerCancelCallback = FutureOr<void> Function()
 ```
 
 Type of stream controller `onCancel` callbacks.
-

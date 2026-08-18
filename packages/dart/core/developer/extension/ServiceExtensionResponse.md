@@ -32,26 +32,33 @@ Requires [result] to be a JSON object encoded as a string. When forming the JSON
 ## 静态属性
 
 ### extensionError
+
 Generic extension error code.
 
 ### extensionErrorMax
+
 Maximum extension provided error code.
 
 ### extensionErrorMin
+
 Minimum extension provided error code.
 
 ### invalidParams
+
 Invalid method parameter(s) error code.
 
 ## 实例属性
 
 ### errorCode
+
 The error code associated with a failed service protocol extension RPC.
 
 ### errorDetail
+
 The details of a failed service protocol extension RPC.
 
 ### result
+
 The result of a successful service protocol extension RPC.
 
 ## 实例方法
@@ -63,4 +70,3 @@ bool isError()
 ```
 
 Determines if this response represents an error.
-

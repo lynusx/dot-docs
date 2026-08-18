@@ -35,6 +35,7 @@ Handles errors on this future.
 Catches errors of type [E] that this future complete with. If [test] is supplied, only catches errors of type [E] where [test] returns `true`. If [E] is [Object], then all errors are potentially caught, depending only on a supplied [test].
 
 If the error is caught, the returned future completes with the result of calling [handleError] with the error and stack trace. This result must be a value of the same type that this future could otherwise complete with. For example, if this future cannot complete with `null`, then [handleError] also cannot return `null`. Example:
+
 ```dart
 Future<T> retryOperation<T>(Future<T> operation(), T onFailure()) =>
     operation().onError<RetryException>((e, s) {
@@ -45,7 +46,8 @@ Future<T> retryOperation<T>(Future<T> operation(), T onFailure()) =>
     });
 ```
 
-If [handleError] throws, the returned future completes with the thrown error and stack trace, except that if it throws the *same* error object again, then it is considered a "rethrow" and the original stack trace is retained. This can be used as an alternative to skipping the error in [test]. Example:
+If [handleError] throws, the returned future completes with the thrown error and stack trace, except that if it throws the _same_ error object again, then it is considered a "rethrow" and the original stack trace is retained. This can be used as an alternative to skipping the error in [test]. Example:
+
 ```dart
 // Unwraps an exceptions cause, if it has one.
 someFuture.onError<SomeException>((e, _) {
@@ -60,4 +62,3 @@ someFuture.onError<SomeException>((e, _) {
 If the error is not caught, the returned future completes with the same result, value or error, as this future.
 
 This method is effectively a more precisely typed version of [Future.catchError]. It makes it easy to catch specific error types, and requires a correctly typed error handler function, rather than just [Function]. Because of this, the error handlers must accept the stack trace argument.
-

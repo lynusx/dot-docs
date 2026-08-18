@@ -5,7 +5,7 @@ slug: RawSocket-class
 
 A TCP connection.
 
-A *socket connection* connects a *local* socket to a *remote* socket. Data, as [Uint8List]s, is received by the local socket and made available by the [read] method, and can be sent to the remote socket through the [write] method.
+A _socket connection_ connects a _local_ socket to a _remote_ socket. Data, as [Uint8List]s, is received by the local socket and made available by the [read] method, and can be sent to the remote socket through the [write] method.
 
 The [Stream] interface of this class provides event notification about when a certain change has happened, for example when data has become available ([RawSocketEvent.read]) or when the remote end has stopped listening ([RawSocketEvent.closed]).
 
@@ -51,35 +51,41 @@ Like [connect], but returns a [Future] that completes with a [ConnectionTask] th
 ## 实例属性
 
 ### address
+
 no setter
 The [InternetAddress] used to connect this socket.
 
 Throws a [SocketException] if the socket is closed.
 
 ### port
+
 no setter
 The port used by this socket.
 
 Throws a [SocketException] if the socket is closed.
 
 ### readEventsEnabled
+
 Set or get, if the [RawSocket] should listen for [RawSocketEvent.read] and [RawSocketEvent.readClosed] events. Default is `true`.
 
 Warning: setting [readEventsEnabled] to `false` might prevent socket from fully closing when [SocketDirection.receive] and [SocketDirection.send] directions are shutdown independently. See [shutdown] for more details.
 
 ### remoteAddress
+
 no setter
 The remote [InternetAddress] connected to by this socket.
 
 Throws a [SocketException] if the socket is closed.
 
 ### remotePort
+
 no setter
 The remote port connected to by this socket.
 
 Throws a [SocketException] if the socket is closed.
 
 ### writeEventsEnabled
+
 Set or get, if the [RawSocket] should listen for [RawSocketEvent.write] events. Default is `true`. This is a one-shot listener, and writeEventsEnabled must be set to true again to receive another write event.
 
 ## 实例方法
@@ -224,4 +230,3 @@ The number of successfully written bytes is returned. This function is non-block
 Transmission of the buffer may be delayed unless [SocketOption.tcpNoDelay] is set with [RawSocket.setOption].
 
 The default value for [offset] is 0, and the default value for [count] is `buffer.length - offset`.
-

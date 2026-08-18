@@ -80,6 +80,7 @@ The `mode` and `positions` parameters must not be null.
 ## 实例属性
 
 ### debugDisposed
+
 no setter
 Whether this reference to the underlying vertex data is [dispose]d.
 
@@ -94,4 +95,3 @@ void dispose()
 ```
 
 Release the resources used by this object. The object is no longer usable after this method is called.
-

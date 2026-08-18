@@ -18,6 +18,6 @@ If some futures complete with an error, the returned future completes with a [Pa
 ## 实例属性
 
 ### wait
+
 no setter
 {@macro record-parallel-wait}
-

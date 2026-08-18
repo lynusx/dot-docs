@@ -12,13 +12,15 @@ If an object isn't directly serializable, the serializer calls the `toJson` meth
 ## 实例属性
 
 ### cause
+
 The exception thrown when trying to convert the object.
 
 ### partialResult
+
 The partial result of the conversion, up until the error happened.
 
 May be null.
 
 ### unsupportedObject
-The object that could not be serialized.
 
+The object that could not be serialized.

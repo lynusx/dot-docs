@@ -39,19 +39,21 @@ Incoming client connections are promoted to secure connections, using the server
 
 [address] must be given as a numeric address, not a host name.
 
-To request or require that clients authenticate by providing an SSL (TLS) client certificate, set the optional parameters requestClientCertificate or requireClientCertificate to true.  Require implies request, so one doesn't need to specify both.  To check whether a client certificate was received, check SecureSocket.peerCertificate after connecting.  If no certificate was received, the result will be null.
+To request or require that clients authenticate by providing an SSL (TLS) client certificate, set the optional parameters requestClientCertificate or requireClientCertificate to true. Require implies request, so one doesn't need to specify both. To check whether a client certificate was received, check SecureSocket.peerCertificate after connecting. If no certificate was received, the result will be null.
 
-[supportedProtocols] is an optional list of protocols (in decreasing order of preference) to use during the ALPN protocol negotiation with clients.  Example values are "http/1.1" or "h2".  The selected protocol can be obtained via [RawSecureSocket.selectedProtocol].
+[supportedProtocols] is an optional list of protocols (in decreasing order of preference) to use during the ALPN protocol negotiation with clients. Example values are "http/1.1" or "h2". The selected protocol can be obtained via [RawSecureSocket.selectedProtocol].
 
-The optional argument [shared] specifies whether additional [RawSecureServerSocket] objects can bind to the same combination of [address], [port] and [v6Only].  If [shared] is `true` and more [RawSecureServerSocket]s from this isolate or other isolates are bound to the port, then the incoming connections will be distributed among all the bound [RawSecureServerSocket]s. Connections can be distributed over multiple isolates this way.
+The optional argument [shared] specifies whether additional [RawSecureServerSocket] objects can bind to the same combination of [address], [port] and [v6Only]. If [shared] is `true` and more [RawSecureServerSocket]s from this isolate or other isolates are bound to the port, then the incoming connections will be distributed among all the bound [RawSecureServerSocket]s. Connections can be distributed over multiple isolates this way.
 
 ## 实例属性
 
 ### address
+
 no setter
 The address used by this socket.
 
 ### port
+
 no setter
 The port used by this socket.
 
@@ -66,4 +68,3 @@ Future<RawSecureServerSocket> close()
 Closes this socket.
 
 The returned future completes when the socket is fully closed and is no longer bound.
-

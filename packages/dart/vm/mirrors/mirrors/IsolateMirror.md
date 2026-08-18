@@ -8,14 +8,17 @@ An [IsolateMirror] reflects an isolate.
 ## 实例属性
 
 ### debugName
+
 no setter
 A unique name used to refer to the isolate in debugging messages.
 
 ### isCurrent
+
 no setter
 Whether this mirror reflects the currently running isolate.
 
 ### rootLibrary
+
 no setter
 The root library for the reflected isolate.
 
@@ -48,4 +51,3 @@ Whether [other] is an [IsolateMirror] on the same isolate as this mirror.
 The equality holds if and only if
 
 1. [other] is a mirror of the same kind, and 2. the isolate being reflected by this mirror is the same isolate being reflected by [other].
-

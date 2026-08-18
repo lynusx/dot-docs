@@ -12,6 +12,7 @@ Sends messages to its [ReceivePort]s.
 ## 实例属性
 
 ### hashCode
+
 no setter
 A hash code for this send port that is consistent with the == operator.
 
@@ -66,4 +67,3 @@ bool operator ==(other)
 ```
 
 Tests whether [other] is a [SendPort] pointing to the same [ReceivePort] as this one.
-

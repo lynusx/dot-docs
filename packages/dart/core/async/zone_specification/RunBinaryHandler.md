@@ -26,4 +26,3 @@ The function [f] and values [arg1] and [arg2] are the function and arguments whi
 The default behavior of [Zone.runUnary] is to call [f] with arguments [arg1] and [arg2] in the current zone, [zone]. A custom handler can do things before, after or instead of calling [f].
 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
-

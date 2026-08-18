@@ -5,7 +5,7 @@ slug: SecurityContext-class
 
 The object containing the certificates to trust when making a secure client connection, and the certificate chain and private key to serve from a secure server.
 
-The [SecureSocket]  and [SecureServerSocket] classes take a SecurityContext as an argument to their connect and bind methods.
+The [SecureSocket] and [SecureServerSocket] classes take a SecurityContext as an argument to their connect and bind methods.
 
 Certificates and keys can be added to a SecurityContext from either PEM or PKCS12 containers.
 
@@ -28,10 +28,12 @@ If [withTrustedRoots] is passed as `true`, the [SecurityContext] will be seeded 
 ## 静态属性
 
 ### alpnSupported
+
 no setter
 Whether the platform supports ALPN. This always returns true and will be removed in a future release.
 
 ### defaultContext
+
 no setter
 The default security context used by most operation requiring one.
 
@@ -40,9 +42,11 @@ Secure networking classes with an optional `context` parameter use the [defaultC
 ## 实例属性
 
 ### allowLegacyUnsafeRenegotiation
+
 If `true`, the [SecurityContext] will allow TLS renegotiation. Renegotiation is only supported as a client and the HelloRequest must be received at a quiet point in the application protocol. This is sufficient to support the legacy use case of requesting a new client certificate between an HTTP request and response in (unpipelined) HTTP/1.1. NOTE: Renegotiation is an extremely problematic protocol feature and should only be used to communicate with legacy servers in environments where it is known to be safe.
 
 ### minimumTlsProtocolVersion
+
 The minimum TLS version to use when establishing a secure connection.
 
 If the peer does not support `minimumTlsProtocolVersion` or later then [SecureSocket.connect] will throw a [TlsException].
@@ -61,7 +65,7 @@ void setAlpnProtocols(List<String> protocols, bool isServer)
 
 Sets the list of application-level protocols supported by a client connection or server connection. The ALPN (application level protocol negotiation) extension to TLS allows a client to send a list of protocols in the TLS client hello message, and the server to pick one and send the selected one back in its server hello message.
 
-Separate lists of protocols can be sent for client connections and for server connections, using the same SecurityContext.  The [isServer] boolean argument specifies whether to set the list for server connections or client connections.
+Separate lists of protocols can be sent for client connections and for server connections, using the same SecurityContext. The [isServer] boolean argument specifies whether to set the list for server connections or client connections.
 
 ### setClientAuthorities
 
@@ -103,6 +107,7 @@ Add a certificate to the set of trusted X509 certificates used by [SecureSocket]
 NB: This function calls [File.readAsBytesSync], and will block on file IO. Prefer using [setTrustedCertificatesBytes].
 
 iOS note: On iOS, this call takes only the bytes for a single DER encoded X509 certificate. It may be called multiple times to add multiple trusted certificates to the context. A DER encoded certificate can be obtained from a PEM encoded certificate by using the openssl tool:
+
 ```bash
 $ openssl x509 -outform der -in cert.pem -out cert.der
 ```
@@ -170,4 +175,3 @@ void usePrivateKeyBytes(List<int> keyBytes, {String? password})
 Sets the private key for a server certificate or client certificate.
 
 Like [usePrivateKey], but takes the contents of the file as a list of bytes.
-

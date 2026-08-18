@@ -18,6 +18,7 @@ When [close] is called, it will return the [done] [Future].
 ## 实例属性
 
 ### done
+
 no setter
 Return a future which is completed when the [StreamSink] is finished.
 
@@ -47,4 +48,3 @@ Returns the same future as [done].
 The stream sink may close before the [close] method is called, either due to an error or because it is itself providing events to someone who has stopped listening. In that case, the [done] future is completed first, and the `close` method will return the `done` future when called.
 
 Unifies [StreamConsumer.close] and [EventSink.close] which both mark their object as not expecting any further events.
-

@@ -25,4 +25,3 @@ The [error] and [stackTrace] are the error and stack trace that was uncaught in 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
 
 If the uncaught error handler throws, the error will be passed to `parent.handleUncaughtError`. If the thrown object is [error], the throw is considered a re-throw and the original [stackTrace] is retained. This allows an asynchronous error to leave the error zone.
-

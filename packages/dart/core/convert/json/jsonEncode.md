@@ -19,6 +19,7 @@ If [toEncodable] is omitted, it defaults to a function that returns the result o
 Shorthand for `json.encode`. Useful if a local variable shadows the global [json] constant.
 
 Example:
+
 ```dart
 const data = {'text': 'foo', 'value': 2, 'status': false, 'extra': null};
 final String jsonString = jsonEncode(data);
@@ -49,4 +50,3 @@ void main() {
   print(jsonText); // {"cc":{"text":"Dart","value":123}}
 }
 ```
-

@@ -8,6 +8,7 @@ A [Queue] is a collection that can be manipulated at both ends. One can iterate 
 It is generally not allowed to modify the queue (add or remove entries) while an operation in the queue is being performed, for example during a call to [forEach]. Modifying the queue while it is being iterated will most likely break the iteration. This goes both for using the [iterator] directly, or for iterating an `Iterable` returned by a method like [map] or [where].
 
 Example:
+
 ```dart
 final queue = Queue<int>(); // ListQueue() by default
 print(queue.runtimeType); // ListQueue
@@ -45,6 +46,7 @@ Creates a queue containing all [elements].
 The element order in the queue is as if the elements were added using [addLast] in the order provided by [elements].iterator.
 
 All the [elements] should be instances of [E]. The `elements` iterable itself may have any element type, so this constructor can be used to down-cast a `Queue`, for example as:
+
 ```dart
 Queue<SuperType> superQueue = ...;
 Queue<SubType> subQueue =
@@ -184,4 +186,3 @@ void retainWhere(bool test(E element))
 Removes all elements not matched by [test] from the queue.
 
 The `test` function must not throw or modify the queue.
-

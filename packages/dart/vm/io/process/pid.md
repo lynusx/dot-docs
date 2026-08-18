@@ -8,4 +8,3 @@ int pid()
 ```
 
 Returns the PID of the current process.
-

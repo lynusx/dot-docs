@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Uint8].
 ## 实例属性
 
 ### value
+
 no setter
 The 8-bit unsigned integer at [address].
 
@@ -88,4 +89,3 @@ void operator []=(int index, int value)
 The 8-bit unsigned integer at `address + sizeOf<Uint8>() * index`.
 
 A Dart integer is truncated to 8 bits (as if by `.toUnsigned(8)`) before being stored, and the 8-bit value is zero-extended when it is loaded.
-

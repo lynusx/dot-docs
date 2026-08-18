@@ -42,19 +42,23 @@ The capabilities should be the subset of the capabilities that are available to 
 Can also be used to create an [Isolate] object from a control port, and any available capabilities, that have been sent through a [SendPort].
 
 Example:
+
 ```dart
 Isolate isolate = findSomeIsolate();
 Isolate restrictedIsolate = Isolate(isolate.controlPort);
 untrustedCode(restrictedIsolate);
 ```
+
 This example creates a new `Isolate` object that cannot be used to pause or terminate the isolate. All the untrusted code can do is to inspect the isolate and see uncaught errors or when it terminates.
 
 ## 静态属性
 
 ### beforeNextEvent
+
 Argument to `ping` and `kill`: Ask for action before the next event.
 
 ### current
+
 no setter
 An [Isolate] object representing the current isolate.
 
@@ -62,12 +66,14 @@ The current isolate for code using [current] is the isolate running the code.
 
 The isolate object provides the capabilities required to inspect, pause or kill the isolate, and allows granting these capabilities to others.
 
-It is possible to pause the current isolate, but doing so *without* first passing the ability to resume it again to another isolate, is a sure way to hang your program.
+It is possible to pause the current isolate, but doing so _without_ first passing the ability to resume it again to another isolate, is a sure way to hang your program.
 
 ### immediate
+
 Argument to `ping` and `kill`: Ask for immediate action.
 
 ### packageConfig
+
 no setter
 The location of the package configuration file of the current isolate.
 
@@ -78,6 +84,7 @@ Otherwise, the returned value is an absolute URI specifying the location of isol
 The package configuration file is usually named `package_config.json`, and you can use [`package:package_config`](https://pub.dev/documentation/package_config/latest/) to read and parse it.
 
 ### packageConfigSync
+
 no setter
 The location of the package configuration file of the current isolate.
 
@@ -114,7 +121,7 @@ Never exit([SendPort? finalMessagePort, Object? message])
 
 Terminates the current isolate synchronously.
 
-This operation is potentially dangerous and should be used judiciously. The isolate stops operating *immediately*. It throws if the optional [message] does not adhere to the limitations on what can be sent from one isolate to another (see [SendPort.send] for more details). It also throws if a [finalMessagePort] is associated with an isolate spawned outside of current isolate group, spawned via [spawnUri]. Please refer to [isolate group](https://dart.dev/language/concurrency#performance-and-isolate-groups) for more details about isolate groups.
+This operation is potentially dangerous and should be used judiciously. The isolate stops operating _immediately_. It throws if the optional [message] does not adhere to the limitations on what can be sent from one isolate to another (see [SendPort.send] for more details). It also throws if a [finalMessagePort] is associated with an isolate spawned outside of current isolate group, spawned via [spawnUri]. Please refer to [isolate group](https://dart.dev/language/concurrency#performance-and-isolate-groups) for more details about isolate groups.
 
 If successful, a call to this method does not return. Pending `finally` blocks are not executed, control flow will not go back to the event loop, scheduled asynchronous asks will never run, and even pending isolate control commands may be ignored. (The isolate will send messages to ports already registered using [Isolate.addOnExitListener], but no further Dart code will run in the isolate.)
 
@@ -220,6 +227,7 @@ try {
   print(LineSplitter.split("$s").first); // Contains "eventualError"
 }
 ```
+
 Any uncaught asynchronous errors will terminate the computation as well, but will be reported as a [RemoteError] because [addErrorListener] does not provide the original error object.
 
 The result is sent using [exit], which means it's sent to this isolate without copying.
@@ -288,7 +296,7 @@ Spawns an isolate that shares the same code as the current isolate.
 
 The argument [entryPoint] specifies the initial function to call in the spawned isolate. The entry-point function is invoked in the new isolate with [message] as the only argument.
 
-The [entryPoint] function must be able to be called with a single argument, that is, a function which accepts at least one positional parameter and has at most one required positional parameter. The function may accept any number of optional parameters, as long as it *can* be called with just a single argument. If [entryPoint] is a closure then it may implicitly send unexpected state to the isolate due to limitations in the Dart implementation. This can cause performance issues, increased memory usage (see http://dartbug.com/36983) or, if the state includes objects that can't be spent between isolates, a runtime failure. See [run] for an example.
+The [entryPoint] function must be able to be called with a single argument, that is, a function which accepts at least one positional parameter and has at most one required positional parameter. The function may accept any number of optional parameters, as long as it _can_ be called with just a single argument. If [entryPoint] is a closure then it may implicitly send unexpected state to the isolate due to limitations in the Dart implementation. This can cause performance issues, increased memory usage (see http://dartbug.com/36983) or, if the state includes objects that can't be spent between isolates, a runtime failure. See [run] for an example.
 
 [message] must be sendable between isolates. Objects that cannot be sent include open files and sockets (see [SendPort.send] for details). Usually the initial [message] contains a [SendPort] so that the spawner and spawnee can communicate with each other.
 
@@ -368,6 +376,7 @@ Returns a future that will complete with an [Isolate] instance if the spawning s
 ## 实例属性
 
 ### controlPort
+
 Control port used to send control messages to the isolate.
 
 The control port identifies the isolate.
@@ -377,6 +386,7 @@ An `Isolate` object allows sending control messages through the control port.
 Some control messages require a specific capability to be passed along with the message (see [pauseCapability] and [terminateCapability]), otherwise the message is ignored by the isolate.
 
 ### debugName
+
 no setter
 The name of the [Isolate] displayed for debug purposes.
 
@@ -387,6 +397,7 @@ This name does not uniquely identify an isolate. Multiple isolates in the same p
 For a given isolate, this value will be the same as the values returned by `Dart_DebugName` in the C embedding API and the `debugName` property in [IsolateMirror].
 
 ### errors
+
 no setter
 Returns a broadcast stream of uncaught errors from the isolate.
 
@@ -397,23 +408,26 @@ The actual error object and stackTraces will not necessarily be the same object 
 This stream is based on [addErrorListener] and [removeErrorListener].
 
 ### isPinnedToCurrentThread
+
 no setter
 Whether the isolate is pinned to the current OS thread.
 
 Equivalent to `Dart_GetCurrentThreadOwnsIsolate` Dart VM C API.
 
 ### onEvent
+
 Event notify callback for the isolate.
 
 Provided callback will be called once for every new event which isolate needs to react to. Pending events can be then later be drained by calling [Isolate.handleEvent].
 
 Provided [callback] must be deeply immutable and will be called on an arbitrary thread and not necessarily within any isolate. See [NativeCallable.isolateGroupBound].
 
-IMPORTANT: [Isolate.handleEvent] *MUST NOT* be called from the `callback` as this will cause a dead-locks of the Dart execution environment.
+IMPORTANT: [Isolate.handleEvent] _MUST NOT_ be called from the `callback` as this will cause a dead-locks of the Dart execution environment.
 
 Similar to `Dart_SetMessageNotifyCallback` Dart VM C API.
 
 ### pauseCapability
+
 Capability granting the ability to pause the isolate.
 
 This capability is required by [pause]. If the capability is `null`, or if it is not the correct pause capability of the isolate identified by [controlPort], then calls to [pause] will have no effect.
@@ -421,6 +435,7 @@ This capability is required by [pause]. If the capability is `null`, or if it is
 If the isolate is spawned in a paused state, use this capability as argument to the [resume] method in order to resume the paused isolate.
 
 ### terminateCapability
+
 Capability granting the ability to terminate the isolate.
 
 This capability is required by [kill] and [setErrorsFatal]. If the capability is `null`, or if it is not the correct termination capability of the isolate identified by [controlPort], then calls to those methods will have no effect.
@@ -640,4 +655,3 @@ Shut down target isolate.
 Shutting down the isolate stops its event loop without processing any pending messages and closes all open receive ports owned by the isolate.
 
 This function will block until it acquires exclusive access to the target isolate. Isolate can only be entered for synchronous execution between turns of its event loop, when no other thread is executing code in the target isolate.
-

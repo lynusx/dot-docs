@@ -8,10 +8,11 @@ Marker interface for objects which should not be finalized too soon.
 Any local variable with a static type that _includes `Finalizable`_ is guaranteed to be alive until execution exits the code block where the variable is in scope.
 
 A type _includes `Finalizable`_ if either
+
 - the type is a non-`Never` subtype of `Finalizable`, or
 - the type is `T?` or `FutureOr<T>` where `T` includes `Finalizable`.
 
-In other words, while an object is referenced by such a variable, it is guaranteed to *not* be considered unreachable, and the variable itself is considered alive for the entire duration of its scope, even after it is last referenced.
+In other words, while an object is referenced by such a variable, it is guaranteed to _not_ be considered unreachable, and the variable itself is considered alive for the entire duration of its scope, even after it is last referenced.
 
 _Without this marker interface on the variable's type, a variable's value might be garbage collected before the surrounding scope has been completely executed, as long as the variable is definitely not referenced again. That can, in turn, trigger a `NativeFinalizer` to perform a callback. When the variable's type includes [Finalizable], The `NativeFinalizer` callback is prevented from running until the current code using that variable is complete._
 
@@ -178,4 +179,3 @@ class MyFinalizable implements Finalizable {
   // ..
 }
 ```
-

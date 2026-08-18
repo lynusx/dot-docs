@@ -6,6 +6,7 @@ slug: Utf8Decoder-class
 This class converts UTF-8 code units (lists of unsigned 8-bit integers) to a string.
 
 Example:
+
 ```dart
 final utf8Decoder = utf8.decoder;
 const encodedBytes = [
@@ -16,11 +17,13 @@ const encodedBytes = [
 final decodedBytes = utf8Decoder.convert(encodedBytes);
 print(decodedBytes); // Îñţérñåţîöñåļîžåţîờñ
 ```
+
 Throws a [FormatException] if the encoded input contains invalid UTF-8 byte sequences and [allowMalformed] is `false` (the default).
 
 If [allowMalformed] is `true`, invalid byte sequences are converted into one or more Unicode replacement characters, U+FFFD ('�').
 
 Example with `allowMalformed` set to true:
+
 ```dart
 const utf8Decoder = Utf8Decoder(allowMalformed: true);
 const encodedBytes = [0xFF];
@@ -65,4 +68,3 @@ ByteConversionSink startChunkedConversion(Sink<String> sink)
 Starts a chunked conversion.
 
 The converter works more efficiently if the given [sink] is a [StringConversionSink].
-

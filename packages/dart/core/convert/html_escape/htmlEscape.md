@@ -12,4 +12,3 @@ The general converter escapes all characters that are meaningful in HTML attribu
 If the context where the text will be inserted is known in more detail, it's possible to omit escaping some characters (like quotes when not inside an attribute value).
 
 The escaped text should only be used inside quoted HTML attributes values or as text content of a normal element. Using the escaped text inside a tag, but not inside a quoted attribute value, is still dangerous.
-

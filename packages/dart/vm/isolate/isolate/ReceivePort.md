@@ -40,6 +40,7 @@ The handler of the given [rawPort] is overwritten during the construction of the
 ## 实例属性
 
 ### sendPort
+
 no setter
 A [SendPort] which sends messages to this receive port.
 
@@ -77,4 +78,3 @@ See [Stream.listen].
 Note that [onError] and [cancelOnError] are ignored since a [ReceivePort] will never receive an error.
 
 The [onDone] handler will be called when the stream closes. The stream closes when [close] is called.
-

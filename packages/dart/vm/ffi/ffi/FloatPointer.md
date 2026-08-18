@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Float].
 ## 实例属性
 
 ### value
+
 no setter
 The float at [address].
 
@@ -96,4 +97,3 @@ The float at `address + sizeOf<Float>() * index`.
 A Dart double loses precision before being stored, and the float value is converted to a double when it is loaded.
 
 The [address] must be 4-byte aligned.
-

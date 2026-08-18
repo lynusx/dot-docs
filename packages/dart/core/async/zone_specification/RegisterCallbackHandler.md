@@ -24,4 +24,3 @@ The function [f] is the function which was passed to the [Zone.registerCallback]
 The handler should return either the function [f] or another function replacing [f], typically by wrapping [f] in a function which does something extra before and after invoking [f]
 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
-

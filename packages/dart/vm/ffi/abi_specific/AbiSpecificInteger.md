@@ -42,4 +42,3 @@ final class UintPtr extends AbiSpecificInteger {
   const UintPtr();
 }
 ```
-

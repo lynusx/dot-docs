@@ -41,5 +41,5 @@ NOTE: This is an experimental feature and may change in the future.
 ## 实例属性
 
 ### id
-The default asset name for [Native] external functions in this library.
 
+The default asset name for [Native] external functions in this library.

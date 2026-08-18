@@ -20,4 +20,3 @@ Capability()
 ```
 
 Create a new unforgeable capability object.
-

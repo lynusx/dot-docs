@@ -8,9 +8,11 @@ A reference to a file on the file system.
 A `File` holds a [path] on which operations can be performed. You can get the parent directory of the file using [parent], a property inherited from [FileSystemEntity].
 
 Create a new `File` object with a pathname to access the specified file on the file system from your program.
+
 ```dart
 var myFile = File('file.txt');
 ```
+
 The `File` class contains methods for manipulating files and their contents. Using methods in this class, you can open and close files, read to and write from them, create and delete them, and check for their existence.
 
 When reading or writing a file, you can use streams (with [openRead]), random access operations (with [open]), or convenience methods such as [readAsString],
@@ -24,6 +26,7 @@ If [path] is a symbolic link, rather than a file, then the methods of `File` ope
 ## Read from a file
 
 The following code sample reads the entire contents from a file as a string using the asynchronous [readAsString] method:
+
 ```dart
 import 'dart:async';
 import 'dart:io';
@@ -34,9 +37,11 @@ void main() {
   });
 }
 ```
+
 A more flexible and useful way to read a file is with a [Stream]. Open the file with [openRead], which returns a stream that provides the data in the file as chunks of bytes. Read the stream to process the file contents when available. You can use various transformers in succession to manipulate the file content into the required format, or to prepare it for output.
 
 You might want to use a stream to read large files, to manipulate the data with transformers, or for compatibility with another API, such as [WebSocket]s.
+
 ```dart
 import 'dart:io';
 import 'dart:convert';
@@ -57,9 +62,11 @@ void main() async {
   }
 }
 ```
+
 ## Write to a file
 
 To write a string to a file, use the [writeAsString] method:
+
 ```dart
 import 'dart:io';
 
@@ -69,7 +76,9 @@ void main() async {
   // Do something with the file.
 }
 ```
+
 You can also write to a file using a [Stream]. Open the file with [openWrite], which returns an [IOSink] to which you can write data. Be sure to close the sink with the [IOSink.close] method.
+
 ```dart
 import 'dart:io';
 
@@ -83,9 +92,11 @@ void main() async {
   await sink.close();
 }
 ```
+
 ## The use of asynchronous methods
 
 To avoid unintentional blocking of the program, several methods are asynchronous and return a [Future]. For example, the [length] method, which gets the length of a file, returns a [Future]. Wait for the future to get the result when it's ready.
+
 ```dart
 import 'dart:io';
 
@@ -96,11 +107,12 @@ void main() async {
   print(length);
 }
 ```
+
 In addition to length, the [exists], [lastModified], [stat], and other methods, are asynchronous.
 
 ## Special 'nul' file
 
-On Linux and Mac '/dev/null' and on Windows '\\?\NUL' refer to a special file, such that all writes to it get consumed and disappear, and all reads produce empty output. Note that on Windows 'nul'(without '\\?\'-prefix) refers to a regular file named  'nul' in current directory.
+On Linux and Mac '/dev/null' and on Windows '\\?\NUL' refer to a special file, such that all writes to it get consumed and disappear, and all reads produce empty output. Note that on Windows 'nul'(without '\\?\'-prefix) refers to a regular file named 'nul' in current directory.
 
 ## Other resources
 
@@ -145,12 +157,14 @@ If [uri] cannot reference a file this throws [UnsupportedError].
 ## 实例属性
 
 ### absolute
+
 no setter
 A [File] with the absolute path of [path].
 
 The absolute path is computed by prefixing a relative path with the current working directory, or returning an absolute path unchanged.
 
 ### path
+
 no setter
 Get the path of the file.
 
@@ -508,6 +522,7 @@ Renames this file.
 Returns a `Future<File>` that completes with a [File] for the renamed file.
 
 If [newPath] is a relative path, it is resolved against the current working directory ([Directory.current]). This means that simply changing the name of a file, but keeping it the original directory, requires creating a new complete path with the new name at the end. Example:
+
 ```dart
 Future<File> changeFileNameOnly(File file, String newFileName) {
   var path = file.path;
@@ -516,6 +531,7 @@ Future<File> changeFileNameOnly(File file, String newFileName) {
   return file.rename(newPath);
 }
 ```
+
 On some platforms, a rename operation cannot move a file between different file systems. If that is the case, instead [copy] the file to the new location and then remove the original.
 
 If [newPath] identifies an existing file or link, that entity is removed first. If [newPath] identifies an existing directory, the operation fails and the future completes with a [FileSystemException].
@@ -531,6 +547,7 @@ Synchronously renames this file.
 Returns a [File] for the renamed file.
 
 If [newPath] is a relative path, it is resolved against the current working directory ([Directory.current]). This means that simply changing the name of a file, but keeping it the original directory, requires creating a new complete path with the new name at the end. Example:
+
 ```dart
 File changeFileNameOnlySync(File file, String newFileName) {
   var path = file.path;
@@ -539,6 +556,7 @@ File changeFileNameOnlySync(File file, String newFileName) {
   return file.renameSync(newPath);
 }
 ```
+
 On some platforms, a rename operation cannot move a file between different file systems. If that is the case, instead [copySync] the file to the new location and then [deleteSync] the original.
 
 If [newPath] identifies an existing file or link, that entity is removed first. If [newPath] identifies an existing directory the operation throws a [FileSystemException].
@@ -672,4 +690,3 @@ If the [flush] argument is set to `true`, data written will be flushed to the fi
 This method does not transform newline characters (`"\n"`) to the platform conventional line ending (e.g. `"\r\n"` on Windows). Use [Platform.lineTerminator] to separate lines in [contents] if platform conventional line endings are needed.
 
 Throws a [FileSystemException] if the operation fails.
-

@@ -28,4 +28,3 @@ This function was designed to map closely to the logging information collected b
 - [zone] (optional) the zone where the log was emitted
 - [error] (optional) an error object associated with this log event
 - [stackTrace] (optional) a stack trace associated with this log event
-

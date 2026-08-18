@@ -18,6 +18,7 @@ When used on a variable, [T] must be a compatible native type. For example, an [
 If the type argument [T] is omitted in the `@Native` annotation, it is inferred from the static type of the declaration, which must meet the following constraints:
 
 For function or method declarations:
+
 - The return type must be one of the following:
 - [Pointer]
 - `void`
@@ -25,6 +26,7 @@ For function or method declarations:
 - The parameter types must be subtypes of compound types or [Pointer]
 
 For variable declarations, the type can be any of the following:
+
 - [Pointer]
 - Subtype of compound types, such as [Struct] or [Union]
 
@@ -48,7 +50,7 @@ external final Pointer<Char> aGlobalString;
 
 Calling a `@Native` function, as well as reading or writing to a `@Native` variable, will try to resolve the [symbol] in (in the order): 1. the provided or default [assetId], 2. the native resolver set with `Dart_SetFfiNativeResolver` in `dart_api.h`, and 3. the current process.
 
-At least one of those three *must* provide a binding for the symbol, otherwise the method call or the variable access fails.
+At least one of those three _must_ provide a binding for the symbol, otherwise the method call or the variable access fails.
 
 NOTE: This is an experimental feature and may change in the future.
 
@@ -111,6 +113,7 @@ void main() {
 ## 实例属性
 
 ### assetId
+
 The ID of the asset in which [symbol] is resolved, if not using the default.
 
 If no asset name is specified, the default is to use an asset ID specified using an [DefaultAsset] annotation on the current library's `library` declaration, and if there is no [DefaultAsset] annotation on the current library, the library's URI (as a string) is used instead.
@@ -146,6 +149,7 @@ The above three examples are all equivalent.
 Prefer using the library URI as an asset name over specifying it. Prefer using an [DefaultAsset] on the `library` declaration over specifying the asset name in a [Native] annotation.
 
 ### isLeaf
+
 Whether the function is a leaf function.
 
 Leaf functions are small, short-running, non-blocking functions which are not allowed to call back into Dart or use any Dart VM APIs. Leaf functions are invoked bypassing some of the heavier parts of the standard Dart-to-Native calling sequence which reduces the invocation overhead, making leaf calls faster than non-leaf calls. However, this implies that a thread executing a leaf function can't cooperate with the Dart runtime. A long running or blocking leaf function will delay any operation which requires synchronization between all threads associated with an isolate group until after the leaf function returns. For example, if one isolate in a group is trying to perform a GC and a second isolate is blocked in a leaf call, then the first isolate will have to pause and wait until this leaf call returns.
@@ -153,6 +157,7 @@ Leaf functions are small, short-running, non-blocking functions which are not al
 This value has no meaning for native fields.
 
 ### symbol
+
 The native symbol to be resolved, if not using the default.
 
 If not specified, the default symbol used for native function lookup is the annotated function's name.
@@ -174,4 +179,3 @@ external int sum(int a, int b);
 The above two examples are equivalent.
 
 Prefer omitting the [symbol] when possible.
-

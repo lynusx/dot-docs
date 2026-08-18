@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Double].
 ## 实例属性
 
 ### value
+
 no setter
 The double at [address].
 
@@ -90,4 +91,3 @@ void operator []=(int index, double value)
 The double at `address + sizeOf<Double>() * index`.
 
 The [address] must be 8-byte aligned.
-

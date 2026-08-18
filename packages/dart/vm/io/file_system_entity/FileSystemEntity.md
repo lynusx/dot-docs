@@ -6,14 +6,17 @@ slug: FileSystemEntity-class
 The common superclass of [File], [Directory], and [Link].
 
 [FileSystemEntity] objects are returned from directory listing operations. To determine whether a [FileSystemEntity] is a [File], a [Directory], or a [Link] perform a type check:
+
 ```dart
 if (entity is File) (entity as File).readAsStringSync();
 ```
+
 You can also use the [type] or [typeSync] methods to determine the type of a file system object.
 
 Most methods in this class exist both in synchronous and asynchronous versions, for example, [exists] and [existsSync]. Unless you have a specific reason for using the synchronous version of a method, prefer the asynchronous version to avoid blocking your program.
 
 Here's the exists method in action:
+
 ```dart
 var isThere = await entity.exists();
 print(isThere ? 'exists' : 'nonexistent');
@@ -28,6 +31,7 @@ print(isThere ? 'exists' : 'nonexistent');
 ## 静态属性
 
 ### isWatchSupported
+
 no setter
 Test if [watch] is supported on the current system.
 
@@ -45,7 +49,7 @@ Checks whether two paths refer to the same object in the file system.
 
 Returns a `Future<bool>` that completes with the result.
 
-Comparing a link to its target returns `false`, as does comparing two links that point to the same target.  To check the target of a link, use Link.target explicitly to fetch it.  Directory links appearing inside a path are followed, though, to find the file system object.
+Comparing a link to its target returns `false`, as does comparing two links that point to the same target. To check the target of a link, use Link.target explicitly to fetch it. Directory links appearing inside a path are followed, though, to find the file system object.
 
 Completes the returned Future with an error if one of the paths points to an object that does not exist.
 
@@ -57,7 +61,7 @@ bool identicalSync(String path1, String path2)
 
 Synchronously checks whether two paths refer to the same object in the file system.
 
-Comparing a link to its target returns `false`, as does comparing two links that point to the same target.  To check the target of a link, use Link.target explicitly to fetch it.  Directory links appearing inside a path are followed, though, to find the file system object.
+Comparing a link to its target returns `false`, as does comparing two links that point to the same target. To check the target of a link, use Link.target explicitly to fetch it. Directory links appearing inside a path are followed, though, to find the file system object.
 
 Throws an error if one of the paths points to an object that does not exist.
 
@@ -164,14 +168,16 @@ If [path] points to a link and [followLinks] is `true` then the result will be f
 ## 实例属性
 
 ### absolute
+
 no setter
 A [FileSystemEntity] whose path is the absolute path of [path].
 
 The type of the returned instance is the same as the type of this entity.
 
-A file system entity with an already absolute path (as reported by [isAbsolute]) is returned directly. For a non-absolute path, the returned entity is absolute ([isAbsolute]) *if possible*, but still refers to the same file system object.
+A file system entity with an already absolute path (as reported by [isAbsolute]) is returned directly. For a non-absolute path, the returned entity is absolute ([isAbsolute]) _if possible_, but still refers to the same file system object.
 
 ### isAbsolute
+
 no setter
 Whether this object's path is absolute.
 
@@ -184,10 +190,12 @@ On non-Windows, a path is absolute if it starts with `/`.
 If the path is not absolute, use [absolute] to get an entity with an absolute path referencing the same object in the file system, if possible.
 
 ### parent
+
 no setter
 The parent directory of this entity.
 
 ### uri
+
 no setter
 A [Uri] representing the file system entity's location.
 
@@ -233,7 +241,7 @@ Checks whether the file system entity with this path exists.
 
 Returns a `Future<bool>` that completes with the result.
 
-Since [FileSystemEntity] is abstract, every [FileSystemEntity] object is actually an instance of one of the subclasses [File], [Directory], and [Link]. Calling [exists] on an instance of one of these subclasses checks whether the object exists in the file system object exists *and* is of the correct type (file, directory, or link). To check whether a path points to an object on the file system, regardless of the object's type, use the [type] static method.
+Since [FileSystemEntity] is abstract, every [FileSystemEntity] object is actually an instance of one of the subclasses [File], [Directory], and [Link]. Calling [exists] on an instance of one of these subclasses checks whether the object exists in the file system object exists _and_ is of the correct type (file, directory, or link). To check whether a path points to an object on the file system, regardless of the object's type, use the [type] static method.
 
 ### existsSync
 
@@ -243,7 +251,7 @@ bool existsSync()
 
 Synchronously checks whether the file system entity with this path exists.
 
-Since [FileSystemEntity] is abstract, every [FileSystemEntity] object is actually an instance of one of the subclasses [File], [Directory], and [Link].  Calling [existsSync] on an instance of one of these subclasses checks whether the object exists in the file system object exists and is of the correct type (file, directory, or link).  To check whether a path points to an object on the file system, regardless of the object's type, use the [typeSync] static method.
+Since [FileSystemEntity] is abstract, every [FileSystemEntity] object is actually an instance of one of the subclasses [File], [Directory], and [Link]. Calling [existsSync] on an instance of one of these subclasses checks whether the object exists in the file system object exists and is of the correct type (file, directory, or link). To check whether a path points to an object on the file system, regardless of the object's type, use the [typeSync] static method.
 
 ### rename
 
@@ -280,12 +288,14 @@ Resolves all symbolic links on the path and resolves all `..` and `.` path segme
 On Windows the `..` segments are resolved _before_ resolving the symbolic link, and on other platforms the symbolic links are _resolved to their target_ before applying a `..` that follows.
 
 To ensure the same behavior on all platforms resolve `..` segments before calling `resolveSymbolicLinks`. One way of doing this is with the [Uri] class:
+
 ```dart
 var path = Uri.parse('.').resolveUri(Uri.file(input)).toFilePath();
 if (path == '') path = '.';
 var resolved = await File(path).resolveSymbolicLinks();
 print(resolved);
 ```
+
 since `Uri.resolve` removes `..` segments. This will result in the Windows behavior.
 
 On Windows, attempting to resolve a symbolic link where the link type does not match the type of the resolved file system object will cause the Future to complete with a [PathAccessException] error.
@@ -305,12 +315,14 @@ Resolves all symbolic links on the path and resolves all `..` and `.` path segme
 On Windows the `..` segments are resolved _before_ resolving the symbolic link, and on other platforms the symbolic links are _resolved to their target_ before applying a `..` that follows.
 
 To ensure the same behavior on all platforms resolve `..` segments before calling `resolveSymbolicLinksSync`. One way of doing this is with the [Uri] class:
+
 ```dart
 var path = Uri.parse('.').resolveUri(Uri.file(input)).toFilePath();
 if (path == '') path = '.';
 var resolved = File(path).resolveSymbolicLinksSync();
 print(resolved);
 ```
+
 since `Uri.resolve` removes `..` segments. This will result in the Windows behavior.
 
 On Windows, a symbolic link is created as either a file link or a directory link. Attempting to resolve such a symbolic link requires the link type to match the type of the file system object that it points to, otherwise it throws a [PathAccessException].
@@ -364,7 +376,7 @@ The implementation uses platform-dependent event-based APIs for receiving file-s
 - `Linux`: Uses `inotify`. The implementation supports watching both files and directories. Recursive watching is not supported. Note: When watching files directly, delete events might not happen as expected.
 - `OS X`: Uses the [File System Events API](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/TechnologyOverview/TechnologyOverview.html). The implementation supports watching both files and directories. Recursive watching is supported. This API has several limitations:
 
-- Changes that occurred shortly *before* the [watch] method was called may still appear in the [Stream].
+- Changes that occurred shortly _before_ the [watch] method was called may still appear in the [Stream].
 - Changes that occur in a short period of time may arrive out-of-order.
 - Multiple changes made in a single directory may be coalesced into a single `FileSystemEvent`.
 
@@ -379,4 +391,3 @@ The returned value is an endless broadcast [Stream], that only stops when one of
 Use `events` to specify what events to listen for. The constants in [FileSystemEvent] can be or'ed together to mix events. Default is [FileSystemEvent.all].
 
 A move event may be reported as separate delete and create events.
-

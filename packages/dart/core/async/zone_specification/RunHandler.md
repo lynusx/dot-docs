@@ -19,4 +19,3 @@ The function [f] is the function which was passed to the [Zone.run] of [zone].
 The default behavior of [Zone.run] is to call [f] in the current zone, [zone]. A custom handler can do things before, after or instead of calling [f].
 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
-

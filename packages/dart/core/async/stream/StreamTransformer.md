@@ -33,7 +33,7 @@ If the transformed stream is a broadcast stream, so is the stream returned by th
 
 If the transformed stream is listened to multiple times, the [onListen] callback is called again for each new [Stream.listen] call. This happens whether the stream is a broadcast stream or not, but the call will usually fail for non-broadcast streams.
 
-The [onListen] callback does *not* receive the handlers that were passed to [Stream.listen]. These are automatically set after the call to the [onListen] callback (using [StreamSubscription.onData], [StreamSubscription.onError] and [StreamSubscription.onDone]).
+The [onListen] callback does _not_ receive the handlers that were passed to [Stream.listen]. These are automatically set after the call to the [onListen] callback (using [StreamSubscription.onData], [StreamSubscription.onError] and [StreamSubscription.onDone]).
 
 Most commonly, an [onListen] callback will first call [Stream.listen] on the provided stream (with the corresponding `cancelOnError` flag), and then return a new [StreamSubscription].
 
@@ -127,7 +127,7 @@ If any handler calls [EventSink.close] on the provided sink, the transformed sin
 
 The sink provided to the event handlers must only be used during the call to that handler. It must not be stored and used at a later time.
 
-Transformers created this way should be *stateless*. They should not retain state between invocations of handlers, because the same transformer, and therefore the same handlers, may be used on multiple streams, or on streams which can be listened to more than once. _To create per-stream handlers, [StreamTransformer.fromBind] could be used to create a new [StreamTransformer.fromHandlers] per stream to transform._
+Transformers created this way should be _stateless_. They should not retain state between invocations of handlers, because the same transformer, and therefore the same handlers, may be used on multiple streams, or on streams which can be listened to more than once. _To create per-stream handlers, [StreamTransformer.fromBind] could be used to create a new [StreamTransformer.fromHandlers] per stream to transform._
 
 ```dart
 var controller = StreamController<String>.broadcast();
@@ -205,4 +205,3 @@ StreamTransformer<RS, RT> cast()
 Provides a `StreamTransformer<RS, RT>` view of this stream transformer.
 
 The resulting transformer will check at run-time that all data events of the stream it transforms are actually instances of [S], and it will check that all data events produced by this transformer are actually instances of [RT].
-

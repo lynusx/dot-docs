@@ -6,10 +6,13 @@ slug: Completer-class
 A way to produce Future objects and to complete them later with a value or error.
 
 Most of the time, the simplest way to create a future is to just use one of the [Future] constructors to capture the result of a single asynchronous computation:
+
 ```dart
 Future(() { doSomething(); return result; });
 ```
+
 or, if the future represents the result of a sequence of asynchronous computations, they can be chained using [Future.then] or similar functions on [Future]:
+
 ```dart
 Future doStuff(){
   return someAsyncOperation().then((result) {
@@ -17,7 +20,9 @@ Future doStuff(){
   });
 }
 ```
+
 If you do need to create a Future from scratch — for example, when you're converting a callback-based API into a Future-based one — you can use a Completer as follows:
+
 ```dart
 class AsyncOperation {
   final Completer _completer = new Completer();
@@ -54,6 +59,7 @@ The general workflow for creating a new future is to 1) create a new completer, 
 The completer completes the future asynchronously. That means that callbacks registered on the future are not called immediately when [complete] or [completeError] is called. Instead the callbacks are delayed until a later microtask.
 
 Example:
+
 ```dart
 var completer = new Completer();
 handOut(completer.future);
@@ -81,6 +87,7 @@ Completing synchronously means that the completer's future will be completed imm
 Completing synchronously must not break the rule that when you add a callback on a future, that callback must not be called until the code that added the callback has completed. For that reason, a synchronous completion must only occur at the very end (in "tail position") of another synchronous event, because at that point, completing the future immediately is be equivalent to returning to the event loop and completing the future in the next microtask.
 
 Example:
+
 ```dart
 var completer = Completer.sync();
 // The completion is the result of the asynchronous onDone event.
@@ -88,7 +95,9 @@ var completer = Completer.sync();
 // to use the Completer.sync constructor.
 stream.listen(print, onDone: () { completer.complete("done"); });
 ```
+
 Bad example. Do not use this code. Only for illustrative purposes:
+
 ```dart
 var completer = Completer.sync();
 completer.future.then((_) { bar(); });
@@ -104,12 +113,14 @@ stream.listen(print, onDone: () {
 ## 实例属性
 
 ### future
+
 no setter
 The future that is completed by this completer.
 
 The future that is completed when [complete] or [completeError] is called.
 
 ### isCompleted
+
 no setter
 Whether the [future] has been completed.
 
@@ -148,10 +159,13 @@ Calling [complete] or [completeError] must be done at most once.
 Completing a future with an error indicates that an exception was thrown while trying to produce a value.
 
 If [error] is a [Future], the future itself is used as the error value. If you want to complete with the result of the future, you can use:
+
 ```dart
 thisCompleter.complete(theFuture)
 ```
+
 or if you only want to handle an error from the future:
+
 ```dart
 theFuture.catchError(thisCompleter.completeError);
 ```
@@ -179,4 +193,3 @@ void doStuff() {
 ```
 
 See the [Zones article](https://dart.dev/articles/archive/zones#handling-uncaught-errors) for details on uncaught errors.
-

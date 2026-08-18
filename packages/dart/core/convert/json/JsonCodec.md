@@ -6,6 +6,7 @@ slug: JsonCodec-class
 A [JsonCodec] encodes JSON objects to strings and decodes strings to JSON objects.
 
 Examples:
+
 ```dart
 var encoded = json.encode([1, 2, { "a": null }]);
 var decoded = json.decode('["foo", { "bar": 499 }]');
@@ -73,4 +74,3 @@ Converts [value] to a JSON string.
 If value contains objects that are not directly encodable to a JSON string (a value that is not a number, boolean, string, null, list or a map with string keys), the [toEncodable] function is used to convert it to an object that must be directly encodable.
 
 If [toEncodable] is omitted, it defaults to a function that returns the result of calling `.toJson()` on the unencodable object.
-

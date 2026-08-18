@@ -6,6 +6,7 @@ slug: Latin1Decoder-class
 This class converts Latin-1 bytes (lists of unsigned 8-bit integers) to a string.
 
 Example:
+
 ```dart
 final latin1Decoder = latin1.decoder;
 
@@ -18,11 +19,13 @@ const hexBytes = [0xe0, 0xe1, 0xe2, 0xe3, 0xe4, 0xe5];
 final decodedHexBytes = latin1Decoder.convert(hexBytes);
 print(decodedHexBytes); // àáâãäå
 ```
+
 Throws a [FormatException] if the encoded input contains values that are not in the range 0 .. 255 and [allowInvalid] is false ( the default ).
 
 If [allowInvalid] is true, invalid bytes are converted to Unicode Replacement character U+FFFD (�).
 
 Example with `allowInvalid` set to true:
+
 ```dart
 const latin1Decoder = Latin1Decoder(allowInvalid: true);
 const encodedBytes = [300];
@@ -55,4 +58,3 @@ ByteConversionSink startChunkedConversion(Sink<String> sink)
 Starts a chunked conversion.
 
 The converter works more efficiently if the given [sink] is a [StringConversionSink].
-

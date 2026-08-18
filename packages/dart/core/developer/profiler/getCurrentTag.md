@@ -8,4 +8,3 @@ UserTag getCurrentTag()
 ```
 
 Returns the current [UserTag] for the isolate.
-

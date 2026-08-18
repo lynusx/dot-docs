@@ -12,4 +12,3 @@ The [host] endian is the native endianness of the underlying platform, and the d
 Can be specified when accessing or updating a sequence of bytes using a [ByteData] view. The host endianness can be used if accessing larger numbers by their bytes, for example through a [Uint8List] view on a buffer written using an [Int64List] view of the same buffer..
 
 It is a compile-time error for a class to attempt to extend or implement `Endian`.
-

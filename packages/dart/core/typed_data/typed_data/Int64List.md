@@ -47,11 +47,11 @@ Creates a view on the range of `data.buffer` which corresponds to the elements o
 
 If provided, [start] and [end] must satisfy
 
-0 &le; `start` &le; `end` &le; *elementCount*
+0 &le; `start` &le; `end` &le; _elementCount_
 
-where *elementCount* is the number of elements in [data], which is the same as the [List.length] of a typed data list.
+where _elementCount_ is the number of elements in [data], which is the same as the [List.length] of a typed data list.
 
-If omitted, [start] defaults to zero and [end] to *elementCount*.
+If omitted, [start] defaults to zero and [end] to _elementCount_.
 
 The start and end indices of the range of bytes being viewed must be multiples of eight.
 
@@ -70,13 +70,17 @@ The [offsetInBytes] and [length] must be non-negative, and [offsetInBytes] + ([l
 The [offsetInBytes] must be a multiple of [bytesPerElement].
 
 Note that when creating a view from a [TypedData] list or byte data, that list or byte data may itself be a view on a larger buffer with a [TypedData.offsetInBytes] greater than zero. Merely doing `Int64List.view(other.buffer, 0, count)` may not point to the bytes you intended. Instead you may need to do:
+
 ```dart
 Int64List.view(other.buffer, other.offsetInBytes, count)
 ```
+
 Alternatively, use [Int64List.sublistView] which includes this computation:
+
 ```dart
 Int64List.sublistView(other, 0, count);
 ```
+
 (The third argument is an end index rather than a length, so if you start from a position greater than zero, you need not reduce the count correspondingly).
 
 ## 实例方法
@@ -112,4 +116,3 @@ print(numbers.sublist(1)); // [1, 2, 3, 4]
 ```
 
 The `start` and `end` positions must satisfy the relations 0 ≤ `start` ≤ `end` ≤ `this.length`. If `end` is equal to `start`, then the returned list is empty.
-

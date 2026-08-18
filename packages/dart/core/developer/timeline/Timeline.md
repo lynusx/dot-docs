@@ -24,6 +24,7 @@ Timeline.timeSync("Doing Something", () {
 ## 静态属性
 
 ### now
+
 no setter
 The current time stamp from the clock used by the timeline. Units are microseconds.
 
@@ -67,4 +68,3 @@ T timeSync(
 ```
 
 A utility method to time a synchronous [function]. Internally calls [function] bracketed by calls to [startSync] and [finishSync].
-

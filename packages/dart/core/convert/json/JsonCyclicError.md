@@ -16,4 +16,3 @@ JsonCyclicError(super.object)
 ```
 
 The first object that was detected as part of a cycle.
-

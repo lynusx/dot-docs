@@ -16,6 +16,7 @@ This class was intended for migration to the current [Iterator] interface, from 
 ## 实例属性
 
 ### hasNext
+
 no setter
 Whether the iterator has a next element.
 
@@ -32,4 +33,3 @@ E next()
 Provides the next element of the iterable, and moves past it.
 
 Must only be used when [hasNext] is `true`. The value of [hasNext] can change after calling this method.
-

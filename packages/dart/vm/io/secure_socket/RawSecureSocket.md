@@ -5,7 +5,7 @@ slug: RawSecureSocket-class
 
 `RawSecureSocket` provides a secure (SSL or TLS) network connection.
 
-Client connections to a server are provided by calling RawSecureSocket.connect.  A secure server, created with [RawSecureServerSocket], also returns `RawSecureSocket` objects representing the server end of a secure connection. The certificate provided by the server is checked using the trusted certificates set in the [SecurityContext] object. The default [SecurityContext] object contains a built-in set of trusted root certificates for well-known certificate authorities.
+Client connections to a server are provided by calling RawSecureSocket.connect. A secure server, created with [RawSecureServerSocket], also returns `RawSecureSocket` objects representing the server end of a secure connection. The certificate provided by the server is checked using the trusted certificates set in the [SecurityContext] object. The default [SecurityContext] object contains a built-in set of trusted root certificates for well-known certificate authorities.
 
 See [RawSocket] for more information.
 
@@ -31,18 +31,19 @@ The returned [Future] is completed with the [RawSecureSocket] when it is connect
 
 The certificate provided by the server is checked using the trusted certificates set in the SecurityContext object If a certificate and key are set on the client, using [SecurityContext.useCertificateChain] and [SecurityContext.usePrivateKey], and the server asks for a client certificate, then that client certificate is sent to the server.
 
-[onBadCertificate] is an optional handler for unverifiable certificates. The handler receives the [X509Certificate], and can inspect it and decide (or let the user decide) whether to accept the connection or not.  The handler should return true to continue the [RawSecureSocket] connection.
+[onBadCertificate] is an optional handler for unverifiable certificates. The handler receives the [X509Certificate], and can inspect it and decide (or let the user decide) whether to accept the connection or not. The handler should return true to continue the [RawSecureSocket] connection.
 
-[onBadCertificate] is an optional handler for unverifiable certificates. The handler receives the [X509Certificate], and can inspect it and decide (or let the user decide) whether to accept the connection or not.  The handler should return true to continue the [SecureSocket] connection.
+[onBadCertificate] is an optional handler for unverifiable certificates. The handler receives the [X509Certificate], and can inspect it and decide (or let the user decide) whether to accept the connection or not. The handler should return true to continue the [SecureSocket] connection.
 
 [keyLog] is an optional callback that will be called when new TLS keys are exchanged with the server. [keyLog] will receive one line of text in [NSS Key Log Format](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/Key_Log_Format) for each call. Writing these lines to a file will allow tools (such as [Wireshark](https://gitlab.com/wireshark/wireshark/-/wikis/TLS#tls-decryption)) to decrypt content sent through this socket. This is meant to allow network-level debugging of secure sockets and should not be used in production code. For example:
+
 ```dart
 final log = File('keylog.txt');
 final socket = await SecureSocket.connect('www.example.com', 443,
     keyLog: (line) => log.writeAsStringSync(line, mode: FileMode.append));
 ```
 
-[supportedProtocols] is an optional list of protocols (in decreasing order of preference) to use during the ALPN protocol negotiation with the server.  Example values are "http/1.1" or "h2".  The selected protocol can be obtained via [RawSecureSocket.selectedProtocol].
+[supportedProtocols] is an optional list of protocols (in decreasing order of preference) to use during the ALPN protocol negotiation with the server. Example values are "http/1.1" or "h2". The selected protocol can be obtained via [RawSecureSocket.selectedProtocol].
 
 ### secure
 
@@ -66,16 +67,17 @@ If the [socket] already has a subscription, pass the existing subscription in th
 
 If the [host] argument is passed it will be used as the host name for the TLS handshake. If [host] is not passed the host name from the [socket] will be used. The [host] can be either a [String] or an [InternetAddress].
 
-[onBadCertificate] is an optional handler for unverifiable certificates. The handler receives the [X509Certificate], and can inspect it and decide (or let the user decide) whether to accept the connection or not.  The handler should return true to continue the [SecureSocket] connection.
+[onBadCertificate] is an optional handler for unverifiable certificates. The handler receives the [X509Certificate], and can inspect it and decide (or let the user decide) whether to accept the connection or not. The handler should return true to continue the [SecureSocket] connection.
 
 [keyLog] is an optional callback that will be called when new TLS keys are exchanged with the server. [keyLog] will receive one line of text in [NSS Key Log Format](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/Key_Log_Format) for each call. Writing these lines to a file will allow tools (such as [Wireshark](https://gitlab.com/wireshark/wireshark/-/wikis/TLS#tls-decryption)) to decrypt content sent through this socket. This is meant to allow network-level debugging of secure sockets and should not be used in production code. For example:
+
 ```dart
 final log = File('keylog.txt');
 final socket = await SecureSocket.connect('www.example.com', 443,
     keyLog: (line) => log.writeAsStringSync(line, mode: FileMode.append));
 ```
 
-[supportedProtocols] is an optional list of protocols (in decreasing order of preference) to use during the ALPN protocol negotiation with the server.  Example values are "http/1.1" or "h2".  The selected protocol can be obtained via [SecureSocket.selectedProtocol].
+[supportedProtocols] is an optional list of protocols (in decreasing order of preference) to use during the ALPN protocol negotiation with the server. Example values are "http/1.1" or "h2". The selected protocol can be obtained via [SecureSocket.selectedProtocol].
 
 Calling this function will _not_ cause a DNS host lookup. If the [host] passed is a [String] the [InternetAddress] for the resulting [SecureSocket] will have this passed in [host] as its host value and the internet address of the already connected socket as its address value.
 
@@ -123,10 +125,12 @@ Like [connect], but returns a [Future] that completes with a [ConnectionTask] th
 ## 实例属性
 
 ### peerCertificate
+
 no setter
-Get the peer certificate for a connected RawSecureSocket.  If this RawSecureSocket is the server end of a secure socket connection, [peerCertificate] will return the client certificate, or null, if no client certificate was received.  If it is the client end, [peerCertificate] will return the server's certificate.
+Get the peer certificate for a connected RawSecureSocket. If this RawSecureSocket is the server end of a secure socket connection, [peerCertificate] will return the client certificate, or null, if no client certificate was received. If it is the client end, [peerCertificate] will return the server's certificate.
 
 ### selectedProtocol
+
 no setter
 The protocol which was selected during protocol negotiation.
 
@@ -147,4 +151,3 @@ void renegotiate({
 Does nothing.
 
 The original intent was to allow TLS renegotiation of existing secure connections.
-

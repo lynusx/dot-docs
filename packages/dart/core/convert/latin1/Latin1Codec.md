@@ -22,6 +22,7 @@ Encoders will not accept invalid (non Latin-1) characters.
 ## 实例属性
 
 ### name
+
 no setter
 The name of this codec, "iso-8859-1".
 
@@ -38,4 +39,3 @@ Decodes the Latin-1 [bytes] (a list of unsigned 8-bit integers) to the correspon
 If [bytes] contains values that are not in the range 0 .. 255, the decoder will eventually throw a [FormatException].
 
 If [allowInvalid] is not provided, it defaults to the value used to create this [Latin1Codec].
-

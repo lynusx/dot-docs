@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Bool].
 ## 实例属性
 
 ### value
+
 no setter
 The bool at [address].
 
@@ -64,4 +65,3 @@ void operator []=(int index, bool value)
 ```
 
 The bool at `address + sizeOf<Bool>() * index`.
-

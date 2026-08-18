@@ -136,7 +136,7 @@ When [value] is no longer accessible to the program, the finalizer will call its
 
 If a non-`null` [detach] value is provided, that object can be passed to [Finalizer.detach] to remove the attachment again.
 
-The [value] and [detach] arguments do not count towards those objects being accessible to the program. Both must be objects supported as an [Expando] key. They may be the *same* object.
+The [value] and [detach] arguments do not count towards those objects being accessible to the program. Both must be objects supported as an [Expando] key. They may be the _same_ object.
 
 Multiple objects may be using the same finalization token, and the finalizer can be attached multiple times to the same object with different, or the same, finalization token.
 
@@ -155,4 +155,3 @@ Detaches this finalizer from values attached with [detach].
 If this finalizer was attached multiple times to the same object with different detachment keys, only those attachments which used [detach] are removed.
 
 After detaching, an attachment won't cause any callbacks to happen if the object become inaccessible.
-

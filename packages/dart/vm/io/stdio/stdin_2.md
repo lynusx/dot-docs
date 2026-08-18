@@ -8,4 +8,3 @@ Stdin stdin()
 ```
 
 The standard input stream of data read by this program.
-

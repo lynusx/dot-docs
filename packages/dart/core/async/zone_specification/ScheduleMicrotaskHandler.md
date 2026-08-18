@@ -19,4 +19,3 @@ The function [f] is the function which was passed to [Zone.scheduleMicrotask] of
 The custom handler can choose to replace the function [f] with one that does something before, after or instead of calling [f], and then call `parent.scheduleMicrotask(zone, replacement)`. or it can implement its own microtask scheduling queue, which typically still depends on `parent.scheduleMicrotask` to as a way to get started.
 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
-

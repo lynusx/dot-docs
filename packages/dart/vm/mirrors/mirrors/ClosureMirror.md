@@ -10,6 +10,7 @@ A [ClosureMirror] provides the ability to execute its reflectee and introspect i
 ## 实例属性
 
 ### function
+
 no setter
 A mirror on the function associated with this closure.
 
@@ -32,13 +33,12 @@ InstanceMirror apply(
 
 Executes the closure and returns a mirror on the result.
 
-Let *f* be the closure reflected by this mirror, let *a1, ..., an* be the elements of [positionalArguments], let *k1, ..., km* be the identifiers denoted by the elements of [namedArguments].keys, and let *v1, ..., vm* be the elements of [namedArguments].values.
+Let _f_ be the closure reflected by this mirror, let _a1, ..., an_ be the elements of [positionalArguments], let _k1, ..., km_ be the identifiers denoted by the elements of [namedArguments].keys, and let _v1, ..., vm_ be the elements of [namedArguments].values.
 
-Then this method will perform the method invocation *f(a1, ..., an, k1: v1, ..., km: vm)*.
+Then this method will perform the method invocation _f(a1, ..., an, k1: v1, ..., km: vm)_.
 
-If the invocation returns a result *r*, this method returns the result of calling [reflect]\(*r*\).
+If the invocation returns a result _r_, this method returns the result of calling [reflect]\(_r_\).
 
 If the invocation causes a compilation error, the effect is the same as if a non-reflective compilation error had been encountered.
 
-If the invocation throws an exception *e* (that it does not catch), this method throws *e*.
-
+If the invocation throws an exception _e_ (that it does not catch), this method throws _e_.

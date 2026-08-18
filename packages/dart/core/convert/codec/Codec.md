@@ -14,18 +14,21 @@ The [Codec] class provides a default implementation of [encode], [decode], [fuse
 ## 实例属性
 
 ### decoder
+
 no setter
 Returns the decoder of `this`, converting from [T] to [S].
 
 It may be stateful and should not be reused.
 
 ### encoder
+
 no setter
 Returns the encoder from [S] to [T].
 
 It may be stateful and should not be reused.
 
 ### inverted
+
 no setter
 Inverts `this`.
 
@@ -68,6 +71,7 @@ When decoding, the resulting codec decodes with [other] before decoding with `th
 In some cases one needs to use the [inverted] codecs to be able to fuse them correctly. That is, the output type of `this` ([T]) must match the input type of the second codec [other].
 
 Examples:
+
 ```dart
 final jsonToBytes = json.fuse(utf8);
 List<int> bytes = jsonToBytes.encode(["json-object"]);
@@ -79,4 +83,3 @@ var jsonIdentity = json.fuse(inverted);
 var jsonObject = jsonIdentity.encode(["1", 2]);
 assert(jsonObject is List && jsonObject[0] == "1" && jsonObject[1] == 2);
 ```
-

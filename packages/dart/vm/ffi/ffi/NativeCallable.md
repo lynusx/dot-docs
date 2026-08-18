@@ -118,6 +118,7 @@ final nativeHttpGet =
 ## 实例属性
 
 ### keepIsolateAlive
+
 no setter
 Whether this [NativeCallable] keeps its [Isolate] alive.
 
@@ -126,6 +127,7 @@ By default, [NativeCallable]s keep the [Isolate] that created them alive until [
 Note: IsolateGroupBound-callbacks are not associated with an [Isolate], so won't keep an isolate alive. Attempts to set [keepIsolateAlive] to true, will throw.
 
 ### nativeFunction
+
 no setter
 The native function pointer which can be used to invoke the `callback` passed to the constructor.
 
@@ -146,4 +148,3 @@ Further calls to existing [nativeFunction]s will result in undefined behavior.
 Subsequent calls to [close] will be ignored.
 
 It is safe to call [close] inside the [callback].
-

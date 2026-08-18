@@ -12,6 +12,7 @@ Mixing synchronous and asynchronous reads is undefined.
 ## 实例属性
 
 ### echoMode
+
 no setter
 Whether echo mode is enabled on [stdin].
 
@@ -24,6 +25,7 @@ On POSIX systems this mode is the `echo` local terminal mode. Before Dart 2.18, 
 On Windows this mode can only be enabled if [lineMode] is enabled as well.
 
 ### echoNewlineMode
+
 no setter
 Whether echo newline mode is enabled on [stdin].
 
@@ -36,10 +38,12 @@ On POSIX systems this mode is the `echonl` local terminal mode.
 On Windows this mode cannot be set.
 
 ### hasTerminal
+
 no setter
 Whether there is a terminal attached to stdin.
 
 ### lineMode
+
 no setter
 Whether line mode is enabled on [stdin].
 
@@ -52,6 +56,7 @@ On POSIX systems this mode is the `icanon` local terminal mode.
 On Windows this mode can only be disabled if [echoMode] is disabled as well.
 
 ### supportsAnsiEscapes
+
 no setter
 Whether connected to a terminal that supports ANSI escape sequences.
 
@@ -97,4 +102,3 @@ Input bytes are converted to a string by [encoding]. If [encoding] is omitted, i
 If [retainNewlines] is `false`, the returned string will not include the final line terminator. If `true`, the returned string will include the line terminator. Default is `false`.
 
 If end-of-file is reached after any bytes have been read from stdin, that data is returned without a line terminator. Returns `null` if no bytes preceded the end of input.
-

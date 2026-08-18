@@ -12,6 +12,7 @@ This class can be used to create a simple stream that others can listen on, and 
 It's possible to check whether the stream is paused or not, and whether it has subscribers or not, as well as getting a callback when either of these change.
 
 Example:
+
 ```dart
 final streamController = StreamController(
   onPause: () => print('Paused'),
@@ -26,27 +27,37 @@ streamController.stream.listen(
   onError: (error) => print(error),
 );
 ```
+
 To check whether there is a subscriber on the stream, use [hasListener].
+
 ```dart continued
 var hasListener = streamController.hasListener; // true
 ```
+
 To send data events to the stream, use [add] or [addStream].
+
 ```dart continued
 streamController.add(999);
 final stream = Stream<int>.periodic(
     const Duration(milliseconds: 200), (count) => count * count).take(4);
 await streamController.addStream(stream);
 ```
+
 To send an error event to the stream, use [addError] or [addStream].
+
 ```dart continued
 streamController.addError(Exception('Issue 101'));
 await streamController.addStream(Stream.error(Exception('Issue 404')));
 ```
+
 To check whether the stream is closed, use [isClosed].
+
 ```dart continued
 var isClosed = streamController.isClosed; // false
 ```
+
 To close the stream, use [close].
+
 ```dart continued
 await streamController.close();
 isClosed = streamController.isClosed; // true
@@ -117,6 +128,7 @@ The [onListen] callback is called when the first listener is subscribed, and the
 ## 实例属性
 
 ### done
+
 no setter
 A future which is completed when the stream controller is done sending events.
 
@@ -127,10 +139,12 @@ A stream controller will not complete the returned future until all listeners pr
 If there is no listener on a non-broadcast stream, or the listener pauses and never resumes, the done event will not be sent and this future will never complete.
 
 ### hasListener
+
 no setter
 Whether there is a subscriber on the [Stream].
 
 ### isClosed
+
 no setter
 Whether the stream controller is closed for adding more events.
 
@@ -139,6 +153,7 @@ The controller becomes closed by calling the [close] method. New events cannot b
 If the controller is closed, the "done" event might not have been delivered yet, but it has been scheduled, and it is too late to add more events.
 
 ### isPaused
+
 no setter
 Whether the subscription would need to buffer events.
 
@@ -147,16 +162,19 @@ This is the case if the controller's stream has a listener and it is paused, or 
 A broadcast stream controller is never considered paused. It always forwards its events to all uncanceled subscriptions, if any, and let the subscriptions handle their own pausing and buffering.
 
 ### onCancel
+
 The callback which is called when the stream is canceled.
 
 May be set to `null`, in which case no callback will happen.
 
 ### onListen
+
 The callback which is called when the stream is listened to.
 
 May be set to `null`, in which case no callback will happen.
 
 ### onPause
+
 The callback which is called when the stream is paused.
 
 May be set to `null`, in which case no callback will happen.
@@ -164,6 +182,7 @@ May be set to `null`, in which case no callback will happen.
 Pause related callbacks are not supported on broadcast stream controllers.
 
 ### onResume
+
 The callback which is called when the stream is resumed.
 
 May be set to `null`, in which case no callback will happen.
@@ -171,10 +190,12 @@ May be set to `null`, in which case no callback will happen.
 Pause related callbacks are not supported on broadcast stream controllers.
 
 ### sink
+
 no setter
 Returns a view of this object that only exposes the [StreamSink] interface.
 
 ### stream
+
 no setter
 The stream that this controller is controlling.
 
@@ -190,7 +211,7 @@ Sends a data [event].
 
 Listeners receive this event in a later microtask.
 
-Note that a synchronous controller (created by passing true to the `sync` parameter of the `StreamController` constructor) delivers events immediately. Since this behavior violates the contract mentioned here, synchronous controllers should only be used as described in the documentation to ensure that the delivered events always *appear* as if they were delivered in a separate microtask.
+Note that a synchronous controller (created by passing true to the `sync` parameter of the `StreamController` constructor) delivers events immediately. Since this behavior violates the contract mentioned here, synchronous controllers should only be used as described in the documentation to ensure that the delivered events always _appear_ as if they were delivered in a separate microtask.
 
 ### addError
 
@@ -233,4 +254,3 @@ The returned future is the same future provided by [done]. It is completed when 
 A stream controller will not complete the returned future until all listeners present when the done event is sent have stopped listening. A listener will stop listening if it is cancelled, or if it has handled the done event. A paused listener will not process the done even until it is resumed, so completion of the returned Future will be delayed until all paused listeners have been resumed or cancelled.
 
 If no one listens to a non-broadcast stream, or the listener pauses and never resumes, the done event will not be sent and this future will never complete.
-

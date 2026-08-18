@@ -13,4 +13,3 @@ pipe.read.transform(utf8.decoder).listen((data) {
   print(data);
 }, onDone: () => print('Done'));
 ```
-

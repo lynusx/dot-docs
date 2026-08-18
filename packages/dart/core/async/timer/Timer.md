@@ -18,9 +18,11 @@ void handleTimeout() {  // callback function
   // Do some work.
 }
 ```
+
 **Note:** If Dart code using [Timer] is compiled to JavaScript, the finest granularity available in the browser is 4 milliseconds.
 
 See also:
+
 - [Stopwatch] for measuring elapsed time.
 
 ## 构造函数
@@ -36,6 +38,7 @@ Creates a new timer.
 The [callback] function is invoked after the given [duration].
 
 Example:
+
 ```dart
 final timer =
     Timer(const Duration(seconds: 5), () => print('Timer finished'));
@@ -59,6 +62,7 @@ In particular, an implementation may schedule the next callback, e.g., a `durati
 A negative [duration] is treated the same as [Duration.zero].
 
 Example:
+
 ```dart
 var counter = 3;
 Timer.periodic(const Duration(seconds: 2), (timer) {
@@ -89,6 +93,7 @@ Runs the given [callback] asynchronously as soon as possible.
 This function is equivalent to `new Timer(Duration.zero, callback)`.
 
 Example:
+
 ```dart
 Timer.run(() => print('timer run'));
 ```
@@ -96,6 +101,7 @@ Timer.run(() => print('timer run'));
 ## 实例属性
 
 ### isActive
+
 no setter
 Returns whether the timer is still active.
 
@@ -104,6 +110,7 @@ A non-periodic timer is active if the callback has not been executed, and the ti
 A periodic timer is active if it has not been canceled.
 
 ### tick
+
 no setter
 The number of durations preceding the most recent timer event.
 
@@ -112,6 +119,7 @@ The value starts at zero and is incremented each time a timer event occurs, so e
 If a periodic timer with a non-zero duration is delayed too much, so more than one tick should have happened, all but the last tick in the past are considered "missed", and no callback is invoked for them. The [tick] count reflects the number of durations that have passed and not the number of callback invocations that have happened.
 
 Example:
+
 ```dart
 final stopwatch = Stopwatch()..start();
 Timer.periodic(const Duration(seconds: 1), (timer) {
@@ -143,10 +151,10 @@ Cancels the timer.
 Once a [Timer] has been canceled, the callback function will not be called by the timer. Calling [cancel] more than once on a [Timer] is allowed, and will have no further effect.
 
 Example:
+
 ```dart
 final timer =
     Timer(const Duration(seconds: 5), () => print('Timer finished'));
 // Cancel timer, callback never called.
 timer.cancel();
 ```
-

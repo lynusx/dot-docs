@@ -41,14 +41,17 @@ void main() async {
 ## 静态属性
 
 ### closed
+
 An event indicates the socket is closed.
 
 ### read
+
 An event indicates the socket is ready to be read.
 
 ### readClosed
+
 An event indicates the reading from the socket is closed
 
 ### write
-An event indicates the socket is ready to write.
 
+An event indicates the socket is ready to write.

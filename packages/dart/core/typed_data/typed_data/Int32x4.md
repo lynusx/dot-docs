@@ -10,43 +10,53 @@ Int32x4 stores 4 32-bit bit-masks in "lanes". The lanes are "x", "y", "z", and "
 ## 静态属性
 
 ### xxxx
+
 Mask passed to [shuffle] or [shuffleMix].
 
 ## 实例属性
 
 ### flagW
+
 no setter
 Extracted w value. Returns false for 0, true for any other value.
 
 ### flagX
+
 no setter
 Extracted x value. Returns false for 0, true for any other value.
 
 ### flagY
+
 no setter
 Extracted y value. Returns false for 0, true for any other value.
 
 ### flagZ
+
 no setter
 Extracted z value. Returns false for 0, true for any other value.
 
 ### signMask
+
 no setter
 Extract the top bit from each lane return them in the first 4 bits. "x" lane is bit 0. "y" lane is bit 1. "z" lane is bit 2. "w" lane is bit 3.
 
 ### w
+
 no setter
 Extract 32-bit mask from w lane.
 
 ### x
+
 no setter
 Extract 32-bit mask from x lane.
 
 ### y
+
 no setter
 Extract 32-bit mask from y lane.
 
 ### z
+
 no setter
 Extract 32-bit mask from z lane.
 
@@ -181,4 +191,3 @@ Int32x4 operator |(Int32x4 other)
 ```
 
 The bit-wise or operator.
-

@@ -36,27 +36,33 @@ Returns a [FileStat] object containing the data returned by `stat()`. If the cal
 ## 实例属性
 
 ### accessed
+
 The time of the last access to the data of the file system object.
 
 On Windows platforms, this may have 1 day granularity, and be out of date by an hour.
 
 ### changed
+
 The time of the last change to the data or metadata of the file system object.
 
 On Windows platforms, this is instead the file creation time.
 
 ### mode
+
 The mode of the file system object.
 
 Permissions are encoded in the lower 16 bits of this number, and can be decoded using the [modeString] getter.
 
 ### modified
+
 The time of the last change to the data of the file system object.
 
 ### size
+
 The size of the file system object.
 
 ### type
+
 The type of the underlying file system object.
 
 [FileSystemEntityType.notFound] if [stat] or [statSync] failed.
@@ -72,4 +78,3 @@ String modeString()
 The mode value as a human-readable string.
 
 The string is in the format "rwxrwxrwx", reflecting the user, group, and world permissions to read, write, and execute the file system object, with "-" replacing the letter for missing permissions. Extra permission bits may be represented by prepending "(suid)", "(guid)", and/or "(sticky)" to the mode string.
-

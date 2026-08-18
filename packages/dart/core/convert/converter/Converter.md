@@ -60,4 +60,3 @@ Sink<S> startChunkedConversion(Sink<T> sink)
 Starts a chunked conversion.
 
 The returned sink serves as input for the long-running conversion. The given [sink] serves as output.
-

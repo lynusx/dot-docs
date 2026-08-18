@@ -5,7 +5,7 @@ slug: Socket-class
 
 A TCP connection between two sockets.
 
-A *socket connection* connects a *local* socket to a *remote* socket. Data, as [Uint8List]s, is received by the local socket, made available by the [Stream] interface of this class, and can be sent to the remote socket through the [IOSink] interface of this class.
+A _socket connection_ connects a _local_ socket to a _remote_ socket. Data, as [Uint8List]s, is received by the local socket, made available by the [Stream] interface of this class, and can be sent to the remote socket through the [IOSink] interface of this class.
 
 Transmission of the data sent through the [IOSink] interface may be delayed unless [SocketOption.tcpNoDelay] is set with [Socket.setOption].
 
@@ -49,24 +49,28 @@ Like [connect], but returns a [Future] that completes with a [ConnectionTask] th
 ## 实例属性
 
 ### address
+
 no setter
 The [InternetAddress] used to connect this socket.
 
 Throws a [SocketException] if the socket is closed.
 
 ### port
+
 no setter
 The port used by this socket.
 
 Throws a [SocketException] if the socket is closed. The port is 0 if the socket is a Unix domain socket.
 
 ### remoteAddress
+
 no setter
 The remote [InternetAddress] connected to by this socket.
 
 Throws a [SocketException] if the socket is closed.
 
 ### remotePort
+
 no setter
 The remote port connected to by this socket.
 
@@ -135,4 +139,3 @@ Customizes the [RawSocket].
 See [RawSocketOption] for available options.
 
 Throws an [OSError] on failure and a [SocketException] if the socket has been destroyed or upgraded to a secure socket.
-

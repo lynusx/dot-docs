@@ -60,12 +60,14 @@ Any symbol in a library currently loaded with global visibility (including the e
 ## 实例属性
 
 ### handle
+
 no setter
 The opaque handle to the dynamic library.
 
 Similar to the return value of [dlopen(3)](https://man7.org/linux/man-pages/man3/dlopen.3.html). Can be used as arguments to other functions in the `dlopen` API through FFI calls.
 
 ### hashCode
+
 no setter
 The hash code for a [DynamicLibrary] only depends on the loaded library.
 
@@ -112,4 +114,3 @@ bool operator ==(Object other)
 ```
 
 Dynamic libraries are equal if they load the same library.
-

@@ -22,6 +22,7 @@ If it is `true` (and not overridden at the method invocation) [decode] and the [
 ## 实例属性
 
 ### name
+
 no setter
 The name of this codec is "utf-8".
 
@@ -48,4 +49,3 @@ Uint8List encode(String string)
 ```
 
 Encodes the [string] as UTF-8.
-

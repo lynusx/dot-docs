@@ -18,4 +18,3 @@ const MapView(Map<K, V> map)
 ```
 
 Creates a view which forwards operations to [map].
-

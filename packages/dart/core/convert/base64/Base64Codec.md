@@ -34,10 +34,10 @@ Validates and normalizes the base64 encoded data in [source].
 Only acts on the substring from [start] to [end], with [end] defaulting to the end of the string.
 
 Normalization will:
+
 - Unescape any `%`-escapes.
 - Only allow valid characters (`A`-`Z`, `a`-`z`, `0`-`9`, `/` and `+`).
 - Normalize a `_` or `-` character to `/` or `+`.
 - Validate that existing padding (trailing `=` characters) is correct.
 - If no padding exists, add correct padding if necessary and possible.
 - Validate that the length is correct (a multiple of four).
-

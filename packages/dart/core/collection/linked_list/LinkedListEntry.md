@@ -14,18 +14,21 @@ When created, an entry is not in any linked list.
 ## 实例属性
 
 ### list
+
 no setter
 The linked list containing this element.
 
 The value is `null` if this entry is not currently in any list.
 
 ### next
+
 no setter
 The successor of this element in its linked list.
 
 The value is `null` if there is no successor in the linked list, or if this entry is not currently in any list.
 
 ### previous
+
 no setter
 The predecessor of this element in its linked list.
 
@@ -62,4 +65,3 @@ void unlink()
 Unlink the element from its linked list.
 
 The entry must currently be in a linked list when this method is called.
-

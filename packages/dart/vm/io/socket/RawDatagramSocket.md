@@ -76,10 +76,12 @@ The [ttl] sets `time to live` of a datagram sent on the socket.
 ## 实例属性
 
 ### address
+
 no setter
 The address used by this socket.
 
 ### broadcastEnabled
+
 Whether IPv4 broadcast is enabled.
 
 IPv4 broadcast needs to be enabled by the sender for sending IPv4 broadcast packages. By default IPv4 broadcast is disabled.
@@ -87,6 +89,7 @@ IPv4 broadcast needs to be enabled by the sender for sending IPv4 broadcast pack
 For IPv6 there is no general broadcast mechanism. Use multicast instead.
 
 ### multicastHops
+
 The maximum network hops for multicast packages originating from this socket.
 
 For IPv4 this is referred to as TTL (time to live).
@@ -94,6 +97,7 @@ For IPv4 this is referred to as TTL (time to live).
 By default this value is 1 causing multicast traffic to stay on the local network.
 
 ### multicastInterface
+
 The network interface used for outgoing multicast packages.
 
 A value of `null` indicate that the system chooses the network interface to use.
@@ -101,20 +105,24 @@ A value of `null` indicate that the system chooses the network interface to use.
 By default this value is `null`
 
 ### multicastLoopback
+
 Whether multicast traffic is looped back to the host.
 
 By default multicast loopback is enabled.
 
 ### port
+
 no setter
 The port used by this socket.
 
 ### readEventsEnabled
+
 Whether the [RawDatagramSocket] should listen for [RawSocketEvent.read] events.
 
 Default is `true`.
 
 ### writeEventsEnabled
+
 Whether the [RawDatagramSocket] should listen for [RawSocketEvent.write] events.
 
 Default is `true`. This is a one-shot listener, and [writeEventsEnabled] must be set to true again to receive another write event.
@@ -210,4 +218,3 @@ Customizes the [RawSocket].
 See [RawSocketOption] for available options.
 
 Throws an [OSError] on failure.
-

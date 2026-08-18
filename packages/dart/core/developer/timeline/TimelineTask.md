@@ -64,4 +64,3 @@ void start(String name, {Map? arguments})
 ```
 
 Start a synchronous operation within this task named [name]. Optionally takes a [Map] of [arguments].
-

@@ -20,6 +20,7 @@ Creates a double-linked queue containing all [elements].
 The element order in the queue is as if the elements were added using [addLast] in the order provided by [elements].iterator.
 
 All the [elements] should be instances of [E]. The [elements] iterable itself may have any element type, so this constructor can be used to down-cast a [Queue], for example as:
+
 ```dart
 Queue<SuperType> superQueue = ...;
 Queue<SubType> subQueue =
@@ -79,4 +80,3 @@ Each element of the queue has an associated [DoubleLinkedQueueEntry].
 Returns the entry object corresponding to the last element of the queue, or `null` if the queue is empty.
 
 The entry objects can also be accessed using [firstEntry], and they can be iterated using [DoubleLinkedQueueEntry.nextEntry] and [DoubleLinkedQueueEntry.previousEntry].
-

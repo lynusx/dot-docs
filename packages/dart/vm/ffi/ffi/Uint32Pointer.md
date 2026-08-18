@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Uint32].
 ## 实例属性
 
 ### value
+
 no setter
 The 32-bit unsigned integer at [address].
 
@@ -96,4 +97,3 @@ The 32-bit unsigned integer at `address + sizeOf<Uint32>() * index`.
 A Dart integer is truncated to 32 bits (as if by `.toUnsigned(32)`) before being stored, and the 32-bit value is zero-extended when it is loaded.
 
 The [address] must be 4-byte aligned.
-

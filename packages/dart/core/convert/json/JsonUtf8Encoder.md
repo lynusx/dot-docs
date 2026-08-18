@@ -54,4 +54,3 @@ Start a chunked conversion.
 Only one object can be passed into the returned sink.
 
 The argument [sink] will receive byte lists in sizes depending on the `bufferSize` passed to the constructor when creating this encoder.
-

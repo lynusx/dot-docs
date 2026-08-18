@@ -15,6 +15,7 @@ All modes require escaping of `&` (ampersand) characters, and may enable escapin
 Custom escape modes can be created using the [HtmlEscapeMode.new] constructor.
 
 Example:
+
 ```dart
 const htmlEscapeMode = HtmlEscapeMode(
   name: 'custom',
@@ -69,6 +70,7 @@ All modes escape `&`. The mode can further be set to escape `<` and `>` ([escape
 ## 静态属性
 
 ### attribute
+
 Escaping mode for text going into double-quoted HTML attribute values.
 
 The result should not be used as the content of an unquoted or single-quoted attribute value.
@@ -76,6 +78,7 @@ The result should not be used as the content of an unquoted or single-quoted att
 Escapes double quotes (`"`) but not single quotes (`'`), and escapes `<` and `>` characters because they are not allowed in strict XHTML attributes
 
 ### element
+
 Escaping mode for text going into HTML element content.
 
 The escaping only works for elements with normal HTML content, and not, for example, for script or style element content, which require escapes matching their particular content syntax.
@@ -83,6 +86,7 @@ The escaping only works for elements with normal HTML content, and not, for exam
 Escapes `<` and `>` characters.
 
 ### sqAttribute
+
 Escaping mode for text going into single-quoted HTML attribute values.
 
 The result should not be used as the content of an unquoted or double-quoted attribute value.
@@ -90,6 +94,7 @@ The result should not be used as the content of an unquoted or double-quoted att
 Escapes single quotes (`'`) but not double quotes (`"`), and escapes `<` and `>` characters because they are not allowed in strict XHTML attributes.
 
 ### unknown
+
 Default escaping mode, which escapes all characters.
 
 The result of such an escaping is usable both in element content and in any attribute value.
@@ -99,16 +104,19 @@ The escaping only works for elements with normal HTML content, and not, for exam
 ## 实例属性
 
 ### escapeApos
+
 Whether to escape "'" (apostrophe).
 
 ### escapeLtGt
+
 Whether to escape '<' and '>'.
 
 ### escapeQuot
+
 Whether to escape '"' (quote).
 
 ### escapeSlash
+
 Whether to escape "/" (forward slash, solidus).
 
-Escaping a slash is recommended to avoid cross-site scripting attacks by [the Open Web Application Security Project](https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet#RULE_.231_-_HTML_Escape_Before_Inserting_Untrusted_Data_into_HTML_Element_Content)
-
+Escaping a slash is recommended to avoid cross-site scripting attacks by [the Open Web Application Security Project](<https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet#RULE_.231_-_HTML_Escape_Before_Inserting_Untrusted_Data_into_HTML_Element_Content>)

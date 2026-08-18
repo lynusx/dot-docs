@@ -39,10 +39,12 @@ The pointer returned will remain alive for the duration of the current isolate's
 ## 实例属性
 
 ### address
+
 no setter
 Access to the raw pointer value. On 32-bit systems, the upper 32-bits of the result are 0.
 
 ### hashCode
+
 no setter
 The hash code for a Pointer only depends on its address.
 
@@ -67,4 +69,3 @@ bool operator ==(Object other)
 ```
 
 Equality for Pointers only depends on their address.
-

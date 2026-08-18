@@ -8,6 +8,7 @@ A [NetworkInterface] represents an active network interface on the current syste
 ## 静态属性
 
 ### listSupported
+
 no setter
 Whether the [list] method is supported.
 
@@ -36,14 +37,16 @@ If [type] is either [InternetAddressType.IPv4] or [InternetAddressType.IPv6] it 
 ## 实例属性
 
 ### addresses
+
 no setter
 The list of [InterfaceAddress]es currently bound to this [NetworkInterface].
 
 ### index
+
 no setter
 The index of the [NetworkInterface].
 
 ### name
+
 no setter
 The name of the [NetworkInterface].
-

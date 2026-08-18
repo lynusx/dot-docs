@@ -5,13 +5,14 @@ slug: Future-class
 
 The result of an asynchronous computation.
 
-An _asynchronous computation_ cannot provide a result immediately when it is started, unlike a synchronous computation which does compute a result immediately by either returning a value or by throwing. An asynchronous computation may need to wait for something external to the program (reading a file, querying a database, fetching a web page) which takes time. Instead of blocking all computation until the result is available, the asynchronous computation immediately returns a `Future` which will *eventually* "complete" with the result.
+An _asynchronous computation_ cannot provide a result immediately when it is started, unlike a synchronous computation which does compute a result immediately by either returning a value or by throwing. An asynchronous computation may need to wait for something external to the program (reading a file, querying a database, fetching a web page) which takes time. Instead of blocking all computation until the result is available, the asynchronous computation immediately returns a `Future` which will _eventually_ "complete" with the result.
 
 ### Asynchronous programming
 
 To perform an asynchronous computation, you use an `async` function which always produces a future. Inside such an asynchronous function, you can use the `await` operation to delay execution until another asynchronous computation has a result. While execution of the awaiting function is delayed, the program is not blocked, and can continue doing other things.
 
 Example:
+
 ```dart
 import "dart:io";
 Future<bool> fileContains(String path, String needle) async {
@@ -19,9 +20,11 @@ Future<bool> fileContains(String path, String needle) async {
    return haystack.contains(needle);
 }
 ```
+
 Here the `File.readAsString` method from `dart:io` is an asynchronous function returning a `Future<String>`. The `fileContains` function is marked with `async` right before its body, which means that you can use `await` inside it, and that it must return a future. The call to `File(path).readAsString()` initiates reading the file into a string and produces a `Future<String>` which will eventually contain the result. The `await` then waits for that future to complete with a string (or an error, if reading the file fails). While waiting, the program can do other things. When the future completes with a string, the `fileContains` function computes a boolean and returns it, which then completes the original future that it returned when first called.
 
-If a future completes with an *error*, awaiting that future will (re-)throw that error. In the example here, we can add error checking:
+If a future completes with an _error_, awaiting that future will (re-)throw that error. In the example here, we can add error checking:
+
 ```dart
 import "dart:io";
 Future<bool> fileContains(String path, String needle) async {
@@ -34,25 +37,29 @@ Future<bool> fileContains(String path, String needle) async {
   }
 }
 ```
+
 You use a normal `try`/`catch` to catch the failures of awaited asynchronous computations.
 
-In general, when writing asynchronous code, you should always await a future when it is produced, and not wait until after another asynchronous delay. That ensures that you are ready to receive any error that the future might produce, which is important because an asynchronous error that no-one is awaiting is an *uncaught* error and may terminate the running program.
+In general, when writing asynchronous code, you should always await a future when it is produced, and not wait until after another asynchronous delay. That ensures that you are ready to receive any error that the future might produce, which is important because an asynchronous error that no-one is awaiting is an _uncaught_ error and may terminate the running program.
 
 ### Programming with the `Future` API.
 
 The `Future` class also provides a more direct, low-level functionality for accessing the result that it completes with. The `async` and `await` language features are built on top of this functionality, and it sometimes makes sense to use it directly. There are things that you cannot do by just `await`ing one future at a time.
 
 With a [Future], you can manually register callbacks that handle the value, or error, once it is available. For example:
+
 ```dart
 Future<int> future = getFuture();
 future.then((value) => handleValue(value))
       .catchError((error) => handleError(error));
 ```
+
 Since a [Future] can be completed in two ways, either with a value (if the asynchronous computation succeeded) or with an error (if the computation failed), you can install callbacks for either or both cases.
 
-In some cases we say that a future is completed *with another future*. This is a short way of stating that the future is completed in the same way, with the same value or error, as the other future once that other future itself completes. Most functions in the platform libraries that complete a future (for example [Completer.complete] or [Future.value]), also accepts another future, and automatically handles forwarding the result to the future being completed.
+In some cases we say that a future is completed _with another future_. This is a short way of stating that the future is completed in the same way, with the same value or error, as the other future once that other future itself completes. Most functions in the platform libraries that complete a future (for example [Completer.complete] or [Future.value]), also accepts another future, and automatically handles forwarding the result to the future being completed.
 
 The result of registering callbacks is itself a `Future`, which in turn is completed with the result of invoking the corresponding callback with the original future's result. The new future is completed with an error if the invoked callback throws. For example:
+
 ```dart
 Future<int> successor = future.then((int value) {
     // Invoked when the future is completed with a value.
@@ -69,6 +76,7 @@ Future<int> successor = future.then((int value) {
 ```
 
 If a future does not have any registered handler when it completes with an error, it forwards the error to an "uncaught-error handler". This behavior ensures that no error is silently dropped. However, it also means that error handlers should be installed early, so that they are present as soon as a future is completed with an error. The following example demonstrates this potential bug:
+
 ```dart
 var future = getFuture();
 Timer(const Duration(milliseconds: 5), () {
@@ -82,6 +90,7 @@ Timer(const Duration(milliseconds: 5), () {
 ```
 
 When registering callbacks, it's often more readable to register the two callbacks separately, by first using [then] with one argument (the value handler) and using a second [catchError] for handling errors. Each of these will forward the result that they don't handle to their successors, and together they handle both value and error result. It has the additional benefit of the [catchError] handling errors in the [then] value callback too. Using sequential handlers instead of parallel ones often leads to code that is easier to reason about. It also makes asynchronous code very similar to synchronous code:
+
 ```dart
 // Synchronous code.
 try {
@@ -93,6 +102,7 @@ try {
 ```
 
 Equivalent asynchronous code, based on futures:
+
 ```dart
 Future<int> asyncValue = Future(foo);  // Result of foo() as a future.
 asyncValue.then((int value) {
@@ -145,6 +155,7 @@ If calling [computation] throws, the created future will complete with the error
 See also [Completer] for a way to create and complete a future at a later time that isn't necessarily after a known fixed duration.
 
 Example:
+
 ```dart
 var now = DateTime.now();
 var later = await Future.delayed(const Duration(seconds: 1), () {
@@ -166,6 +177,7 @@ The created future will be completed with an error in a future microtask. This a
 Use [Completer] to create a future and complete it later.
 
 Example:
+
 ```dart
 Future<int> getFuture() {
  return Future.error(Exception('Issue'));
@@ -205,6 +217,7 @@ If calling [computation] returns a `Future<T>`, that future is returned.
 If calling [computation] returns a non-`Future<T>` value, a future is created which has been completed with that value.
 
 Example:
+
 ```dart
 Future<int> asyncAdd(
   FutureOr<int> Function() a,
@@ -244,6 +257,7 @@ If [value] is omitted or `null`, it is converted to `FutureOr<T>` by `value as F
 Use [Completer] to create a future now and complete it later.
 
 Example:
+
 ```dart
 Future<int> getFuture() {
  return Future<int>.value(2021);
@@ -267,6 +281,7 @@ The returned future is completed with the result of the first future in [futures
 If [futures] is empty, or if none of its futures complete, the returned future never completes.
 
 Example:
+
 ```dart
 void main() async {
   final result =
@@ -309,6 +324,7 @@ If a call to [action] throws or a future returned by [action] completes with an 
 Calls to [action] may happen at any time, including immediately after calling `doWhile`. The only restriction is a new call to [action] won't happen before the previous call has returned, and if it returned a `Future<bool>`, not until that future has completed.
 
 Example:
+
 ```dart
 void main() async {
   var value = 0;
@@ -381,6 +397,7 @@ In the case of an error, [cleanUp] (if provided), is invoked on any non-null res
 The call to [cleanUp] should not throw. If it does, the error will be an uncaught asynchronous error.
 
 Example:
+
 ```dart
 void main() async {
   var value = await Future.wait([delayedNumber(), delayedString()]);
@@ -437,6 +454,7 @@ If `test` is omitted, it defaults to a function that always returns true. The `t
 Note that futures don't delay reporting of errors until listeners are added. If the first `catchError` (or `then`) call happens after this future has completed with an error then the error is reported as unhandled error. See the description on [Future].
 
 Example:
+
 ```dart
 Future.delayed(
   const Duration(seconds: 1),
@@ -464,7 +482,7 @@ If [onError] is provided, and this future completes with an error, the `onError`
 
 Returns a new [Future] which is completed with the result of the call to `onValue` (if this future completes with a value) or to `onError` (if this future completes with an error).
 
-If the invoked callback throws, the returned future is completed with the thrown error and a stack trace for the error. In the case of `onError`, if the exception thrown is `identical` to the error argument to `onError`, and it is thrown *synchronously* the throw is considered a rethrow, and the original stack trace is used instead. To rethrow with the same stack trace in an asynchronous callback, use [Error.throwWithStackTrace].
+If the invoked callback throws, the returned future is completed with the thrown error and a stack trace for the error. In the case of `onError`, if the exception thrown is `identical` to the error argument to `onError`, and it is thrown _synchronously_ the throw is considered a rethrow, and the original stack trace is used instead. To rethrow with the same stack trace in an asynchronous callback, use [Error.throwWithStackTrace].
 
 If the callback returns a [Future], the future returned by `then` will be completed with the same result as the future returned by the callback.
 
@@ -482,7 +500,7 @@ Future<T> timeout(Duration timeLimit, {FutureOr<T> onTimeout()?})
 
 Stop waiting for this future after [timeLimit] has passed.
 
-Creates a new _timeout future_ that completes with the same result as this future, the _source future_, *if* the source future completes in time.
+Creates a new _timeout future_ that completes with the same result as this future, the _source future_, _if_ the source future completes in time.
 
 If the source future does not complete before [timeLimit] has passed, the [onTimeout] action is executed, and its result (whether it returns or throws) is used as the result of the timeout future. The [onTimeout] function must return a [T] or a `Future<T>`. If [onTimeout] returns a future, the _alternative result future_, the eventual result of the alternative result future is used to complete the timeout future, even if the source future completes before the alternative result future. It only matters that the source future did not complete in time.
 
@@ -491,6 +509,7 @@ If `onTimeout` is omitted, a timeout will cause the returned future to complete 
 In either case, the source future can still complete normally at a later time. It just won't be used as the result of the timeout future unless it completes within the time bound. Even if the source future completes with an error, if that error happens after [timeLimit] has passed, the error is ignored, just like a value result would be.
 
 Examples:
+
 ```dart
 void main() async {
   var result =
@@ -562,6 +581,7 @@ If the call to [action] throws, then `f` is completed with the thrown error.
 If the call to [action] returns a [Future], `f2`, then completion of `f` is delayed until `f2` completes. If `f2` completes with an error, that will be the result of `f` too. The value of `f2` is always ignored.
 
 This method is equivalent to:
+
 ```dart
 Future<T> whenComplete(action()) {
   return this.then((v) {
@@ -575,7 +595,9 @@ Future<T> whenComplete(action()) {
   });
 }
 ```
+
 Example:
+
 ```dart
 void main() async {
   var value =
@@ -590,4 +612,3 @@ Future<String> waitTask() {
 }
 // Outputs: 'do some work here' after waitTask is completed.
 ```
-

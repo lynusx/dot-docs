@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Int16].
 ## 实例属性
 
 ### value
+
 no setter
 The 16-bit two's complement integer at [address].
 
@@ -96,4 +97,3 @@ The 16-bit two's complement integer at `address + sizeOf<Int16>() * index`.
 A Dart integer is truncated to 16 bits (as if by `.toSigned(16)`) before being stored, and the 16-bit value is sign-extended when it is loaded.
 
 The [address] must be 2-byte aligned.
-

@@ -24,4 +24,3 @@ void close()
 ```
 
 Closes `this` and flushes any outstanding data.
-

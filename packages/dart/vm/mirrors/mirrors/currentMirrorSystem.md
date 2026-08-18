@@ -8,4 +8,3 @@ MirrorSystem currentMirrorSystem()
 ```
 
 Returns a [MirrorSystem] for the current isolate.
-

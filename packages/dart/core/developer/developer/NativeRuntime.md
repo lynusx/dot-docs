@@ -8,6 +8,7 @@ Functionality available on the native runtime.
 ## 静态属性
 
 ### buildId
+
 no setter
 The build ID for the running application.
 
@@ -72,4 +73,3 @@ The [filepath] should be a native file path that can be opened for writing. Rela
 **WARNING**: Only works on a native runtime in certain configurations. An [UnsupportedError] error is thrown if this functionality is not available (e.g. in product mode, in non-standalone VM, ...)
 
 NOTE: This is an experimental function. We reserve the right to change or remove it in the future.
-

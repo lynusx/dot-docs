@@ -18,6 +18,7 @@ The characters that need escaping in HTML are:
 Escaping `>` (greater than) isn't necessary, but the result is often found to be easier to read if greater-than is also escaped whenever less-than is.
 
 Example:
+
 ```dart
 const HtmlEscape htmlEscape = HtmlEscape();
 String unescaped = 'Text & subject';
@@ -56,5 +57,5 @@ If [mode] is provided as either [HtmlEscapeMode.attribute] or [HtmlEscapeMode.el
 ## 实例属性
 
 ### mode
-The [HtmlEscapeMode] used by the converter.
 
+The [HtmlEscapeMode] used by the converter.

@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Int8].
 ## 实例属性
 
 ### value
+
 no setter
 The 8-bit two's complement integer at [address].
 
@@ -88,4 +89,3 @@ void operator []=(int index, int value)
 The 8-bit two's complement integer at `address + sizeOf<Int8>() * index`.
 
 A Dart integer is truncated to 8 bits (as if by `.toSigned(8)`) before being stored, and the 8-bit value is sign-extended when it is loaded.
-

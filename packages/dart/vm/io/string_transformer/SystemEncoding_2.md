@@ -16,4 +16,3 @@ const SystemEncoding()
 Creates a const SystemEncoding.
 
 Users should use the top-level constant, [systemEncoding].
-

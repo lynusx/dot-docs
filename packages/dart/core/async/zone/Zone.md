@@ -65,10 +65,12 @@ Like [Zone._withSpecification] where all override function arguments are `null`.
 ## 静态属性
 
 ### current
+
 no setter
 The zone that is currently active.
 
 ### root
+
 The root zone.
 
 All isolate entry functions (`main` or spawned functions) start running in the root zone (that is, [Zone.current] is identical to [Zone.root] when the entry function is called). If no custom zone is created, the rest of the program always runs in the root zone.
@@ -78,6 +80,7 @@ The root zone implements the default behavior of all zone operations. Many metho
 ## 实例属性
 
 ### errorZone
+
 no setter
 The error zone is responsible for dealing with uncaught errors.
 
@@ -86,6 +89,7 @@ This is the closest parent zone of this zone that provides a [handleUncaughtErro
 Asynchronous errors in futures never cross zone boundaries between zones with different error handlers.
 
 Example:
+
 ```dart
 import 'dart:async';
 
@@ -104,6 +108,7 @@ main() {
 ```
 
 Note that errors cannot enter a child zone with a different error handler either:
+
 ```dart
 import 'dart:async';
 
@@ -123,6 +128,7 @@ main() {
 ```
 
 ### parent
+
 no setter
 The parent zone of the this zone.
 
@@ -143,6 +149,7 @@ ZoneBinaryCallback<R, T1, T2> bindBinaryCallback(
 Registers the provided [callback] and returns a function that will execute in this zone.
 
 Equivalent to:
+
 ```dart
 ZoneCallback registered = registerBinaryCallback(callback);
 return (arg1, arg2) => this.runBinary(registered, arg1, arg2);
@@ -159,6 +166,7 @@ void Function(T1, T2) bindBinaryCallbackGuarded(
 Registers the provided [callback] and returns a function that will execute in this zone.
 
 Equivalent to:
+
 ```dart
  ZoneCallback registered = registerBinaryCallback(callback);
  return (arg1, arg2) => this.runBinaryGuarded(registered, arg1, arg2);
@@ -173,6 +181,7 @@ ZoneCallback<R> bindCallback(R Function() callback)
 Registers the provided [callback] and returns a function that will execute in this zone.
 
 Equivalent to:
+
 ```dart
 ZoneCallback registered = this.registerCallback(callback);
 return () => this.run(registered);
@@ -189,6 +198,7 @@ Registers the provided [callback] and returns a function that will execute in th
 When the function executes, errors are caught and treated as uncaught errors.
 
 Equivalent to:
+
 ```dart
 ZoneCallback registered = this.registerCallback(callback);
 return () => this.runGuarded(registered);
@@ -203,6 +213,7 @@ ZoneUnaryCallback<R, T> bindUnaryCallback(R Function(T) callback)
 Registers the provided [callback] and returns a function that will execute in this zone.
 
 Equivalent to:
+
 ```dart
 ZoneCallback registered = this.registerUnaryCallback(callback);
 return (arg) => this.runUnary(registered, arg);
@@ -219,6 +230,7 @@ Registers the provided [callback] and returns a function that will execute in th
 When the function executes, errors are caught and treated as uncaught errors.
 
 Equivalent to:
+
 ```dart
 ZoneCallback registered = this.registerUnaryCallback(callback);
 return (arg) => this.runUnaryGuarded(registered, arg);
@@ -313,6 +325,7 @@ Prints the given [line].
 The global `print` function delegates to the current zone's [print] function which makes it possible to intercept printing.
 
 Example:
+
 ```dart
 import 'dart:async';
 
@@ -416,6 +429,7 @@ void runGuarded(void Function() action)
 Executes the given [action] in this zone and catches synchronous errors.
 
 This function is equivalent to:
+
 ```dart
 try {
   this.run(action);
@@ -471,4 +485,3 @@ Retrieves the zone-value associated with [key].
 If this zone does not contain the value looks up the same key in the parent zone. If the [key] is not found returns `null`.
 
 Any object can be used as key, as long as it has compatible `operator ==` and `hashCode` implementations. By controlling access to the key, a zone can grant or deny access to the zone value.
-

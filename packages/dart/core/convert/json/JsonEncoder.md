@@ -69,6 +69,7 @@ If [toEncodable] is omitted, it defaults to calling `.toJson()` on the object.
 ## 实例属性
 
 ### indent
+
 The string used for indention.
 
 When generating multi-line output, this string is inserted once at the beginning of each indented line for each level of indentation.
@@ -110,4 +111,3 @@ Starts a chunked conversion.
 The converter works more efficiently if the given [sink] is a [StringConversionSink].
 
 Returns a chunked-conversion sink that accepts at most one object. It is an error to invoke `add` more than once on the returned sink.
-

@@ -6,6 +6,7 @@ slug: Utf8Encoder-class
 This class converts strings to their UTF-8 code units (a list of unsigned 8-bit integers).
 
 Example:
+
 ```dart
 final utf8Encoder = utf8.encoder;
 const sample = 'Îñţérñåţîöñåļîžåţîờñ';
@@ -36,4 +37,3 @@ StringConversionSink startChunkedConversion(Sink<List<int>> sink)
 Starts a chunked conversion.
 
 The converter works more efficiently if the given [sink] is a [ByteConversionSink].
-

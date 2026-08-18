@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Pointer].
 ## 实例属性
 
 ### value
+
 no setter
 The pointer at [address].
 
@@ -76,4 +77,3 @@ Store a Dart value into this location offset by [index].
 A [Pointer] is unboxed before being stored (as if by `.address`), and the pointer is boxed (as if by [Pointer.fromAddress]) when loaded.
 
 On 32-bit platforms the [address] must be 4-byte aligned, and on 64-bit platforms the [address] must be 8-byte aligned.
-

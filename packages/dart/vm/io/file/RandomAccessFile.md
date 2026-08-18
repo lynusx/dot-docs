@@ -16,6 +16,7 @@ If an asynchronous method is pending, it is also not possible to call any synchr
 ## 实例属性
 
 ### path
+
 no setter
 The path of the file underlying this random access file.
 
@@ -101,9 +102,9 @@ To obtain an exclusive lock on a file, it must be opened for writing.
 
 If [mode] is [FileLock.exclusive] or [FileLock.shared], an error is signaled if the lock cannot be obtained. If [mode] is [FileLock.blockingExclusive] or [FileLock.blockingShared], the returned [Future] is resolved only when the lock has been obtained.
 
-*NOTE* file locking does have slight differences in behavior across platforms:
+_NOTE_ file locking does have slight differences in behavior across platforms:
 
-On Linux and OS X this uses advisory locks, which have the surprising semantics that all locks associated with a given file are removed when *any* file descriptor for that file is closed by the process. Note that this does not actually lock the file for access. Also note that advisory locks are on a process level. This means that several isolates in the same process can obtain an exclusive lock on the same file.
+On Linux and OS X this uses advisory locks, which have the surprising semantics that all locks associated with a given file are removed when _any_ file descriptor for that file is closed by the process. Note that this does not actually lock the file for access. Also note that advisory locks are on a process level. This means that several isolates in the same process can obtain an exclusive lock on the same file.
 
 On Windows the regions used for lock and unlock needs to match. If that is not the case unlocking will result in the OS error "The segment is already unlocked".
 
@@ -129,9 +130,9 @@ To obtain an exclusive lock on a file it must be opened for writing.
 
 If [mode] is [FileLock.exclusive] or [FileLock.shared], an exception is thrown if the lock cannot be obtained. If [mode] is [FileLock.blockingExclusive] or [FileLock.blockingShared], the call returns only after the lock has been obtained.
 
-*NOTE* file locking does have slight differences in behavior across platforms:
+_NOTE_ file locking does have slight differences in behavior across platforms:
 
-On Linux and OS X this uses advisory locks, which have the surprising semantics that all locks associated with a given file are removed when *any* file descriptor for that file is closed by the process. Note that this does not actually lock the file for access. Also note that advisory locks are on a process level. This means that several isolates in the same process can obtain an exclusive lock on the same file.
+On Linux and OS X this uses advisory locks, which have the surprising semantics that all locks associated with a given file are removed when _any_ file descriptor for that file is closed by the process. Note that this does not actually lock the file for access. Also note that advisory locks are on a process level. This means that several isolates in the same process can obtain an exclusive lock on the same file.
 
 On Windows the regions used for lock and unlock needs to match. If that is not the case unlocking will result in the OS error "The segment is already unlocked".
 
@@ -289,7 +290,7 @@ Unlocks the file or part of the file.
 
 Unlocks the byte range from [start] to [end] of the file, with the byte at position `end` not included. If no arguments are specified, the full file is unlocked, If only `start` is specified the file is unlocked from byte position `start` to the end of the file.
 
-*NOTE* file locking does have slight differences in behavior across platforms:
+_NOTE_ file locking does have slight differences in behavior across platforms:
 
 See [lock] for more details.
 
@@ -303,7 +304,7 @@ Synchronously unlocks the file or part of the file.
 
 Unlocks the byte range from [start] to [end] of the file, with the byte at position `end` not included. If no arguments are specified, the full file is unlocked, If only `start` is specified the file is unlocked from byte position `start` to the end of the file.
 
-*NOTE* file locking does have slight differences in behavior across platforms:
+_NOTE_ file locking does have slight differences in behavior across platforms:
 
 See [lockSync] for more details.
 
@@ -379,4 +380,3 @@ void writeStringSync(String string, {Encoding encoding = utf8})
 Synchronously writes a single string to the file using the given [Encoding].
 
 Throws a [FileSystemException] if the operation fails.
-

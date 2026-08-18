@@ -10,14 +10,17 @@ A [Directory] is an object holding a [path] on which operations can be performed
 The [Directory] also provides static access to the system's temporary file directory, [systemTemp], and the ability to access and change the [current] directory.
 
 Create a new [Directory] to give access the directory with the specified path:
+
 ```dart
 var myDir = Directory('myDir');
 ```
+
 Most instance methods of [Directory] exist in both synchronous and asynchronous variants, for example, [create] and [createSync]. Unless you have a specific reason for using the synchronous version of a method, prefer the asynchronous version to avoid blocking your program.
 
 ## Create a directory
 
 The following code sample creates a directory using the [create] method. By setting the `recursive` parameter to true, you can create the named directory and all its necessary parent directories, if they do not already exist.
+
 ```dart
 import 'dart:io';
 
@@ -27,9 +30,11 @@ void main() async {
   print(directory.path);
 }
 ```
+
 ## List the entries of a directory
 
 Use the [list] or [listSync] methods to get the files and directories contained in a directory. Set `recursive` to true to recursively list all subdirectories. Set `followLinks` to true to follow symbolic links. The list method returns a [Stream] of [FileSystemEntity] objects. Listen on the stream to access each object as it is found:
+
 ```dart
 import 'dart:io';
 
@@ -45,11 +50,13 @@ void main() async {
   }
 }
 ```
+
 ## The use of asynchronous methods
 
 I/O operations can block a program for some period of time while it waits for the operation to complete. To avoid this, all methods involving I/O have an asynchronous variant which returns a [Future]. This future completes when the I/O operation finishes. While the I/O operation is in progress, the Dart program is not blocked, and can perform other operations.
 
 For example, the [exists] method, which determines whether the directory exists, returns a boolean value asynchronously using a [Future].
+
 ```dart
 import 'dart:io';
 
@@ -95,21 +102,24 @@ If [uri] cannot reference a directory this throws [UnsupportedError].
 ## 静态属性
 
 ### current
+
 no setter
 Creates a directory object pointing to the current working directory.
 
 ### current
+
 Sets the current working directory of the Dart process.
 
 This affects all running isolates. The new value set can be either a [Directory] or a [String].
 
 The new value is passed to the OS's system call unchanged, so a relative path passed as the new working directory will be resolved by the OS.
 
-Note that setting the current working directory is a synchronous operation and that it changes the working directory of *all* isolates.
+Note that setting the current working directory is a synchronous operation and that it changes the working directory of _all_ isolates.
 
 Use this with care — especially when working with asynchronous operations and multiple isolates. Changing the working directory, while asynchronous operations are pending or when other isolates are working with the file system, can lead to unexpected results.
 
 ### systemTemp
+
 no setter
 The system temp directory.
 
@@ -118,16 +128,19 @@ This is the directory provided by the operating system for creating temporary fi
 ## 实例属性
 
 ### absolute
+
 no setter
 A [Directory] whose path is the absolute path of this [Directory].
 
 The absolute path is computed by prefixing a relative path with the current working directory, or by returning an absolute path unchanged.
 
 ### path
+
 no setter
 Gets the path of this directory.
 
 ### uri
+
 no setter
 A [Uri] representing the directory's location.
 
@@ -298,4 +311,3 @@ String toString()
 ```
 
 Returns a human readable representation of this [Directory].
-

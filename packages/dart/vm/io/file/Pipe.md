@@ -8,6 +8,7 @@ An anonymous pipe that can be used to send data in a single direction i.e. data 
 On macOS and Linux (excluding Android), either the [read] or [write] portion of the pipe can be transmitted to another process and used for interprocess communication.
 
 For example:
+
 ```dart
 final pipe = await Pipe.create();
 final socket = await RawSocket.connect(address, 0);
@@ -33,10 +34,11 @@ Synchronously creates an anonymous pipe.
 ## 实例属性
 
 ### read
+
 no setter
 The read end of the [Pipe].
 
 ### write
+
 no setter
 The write end of the [Pipe].
-

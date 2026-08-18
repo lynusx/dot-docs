@@ -8,6 +8,7 @@ A fixed-length, random-access sequence of bytes that also provides random and un
 `ByteData` may be used to pack and unpack data from external sources (such as networks or files systems), and to process large quantities of numerical data more efficiently than would be possible with ordinary [List] implementations. `ByteData` can save space, by eliminating the need for object headers, and time, by eliminating the need for data copies.
 
 If data comes in as bytes, they can be converted to `ByteData` by sharing the same buffer.
+
 ```dart
 Uint8List bytes = ...;
 var blob = ByteData.sublistView(bytes);
@@ -17,6 +18,7 @@ if (blob.getUint32(0, Endian.little) == 0x04034b50) { // Zip file marker
 ```
 
 Finally, `ByteData` may be used to intentionally reinterpret the bytes representing one arithmetic type as another. For example this code fragment determine what 32-bit signed integer is represented by the bytes of a 32-bit floating point number (both stored as big endian):
+
 ```dart
 var bdata = ByteData(8);
 bdata.setFloat32(0, 3.04);
@@ -47,11 +49,11 @@ Creates a view on the range of `data.buffer` which corresponds to the elements o
 
 If provided, [start] and [end] must satisfy
 
-0 &le; `start` &le; `end` &le; *elementCount*
+0 &le; `start` &le; `end` &le; _elementCount_
 
-where *elementCount* is the number of elements in [data], which is the same as the [List.length] of a typed data list.
+where _elementCount_ is the number of elements in [data], which is the same as the [List.length] of a typed data list.
 
-If omitted, [start] defaults to zero and [end] to *elementCount*.
+If omitted, [start] defaults to zero and [end] to _elementCount_.
 
 ### view
 
@@ -66,13 +68,17 @@ Changes in the [ByteData] will be visible in the byte buffer and vice versa. If 
 The [offsetInBytes] and [length] must be non-negative, and [offsetInBytes] + [length] must be less than or equal to the length of [buffer].
 
 Note that when creating a view from a [TypedData] list or byte data, that list or byte data may itself be a view on a larger buffer with a [TypedData.offsetInBytes] greater than zero. Merely doing `ByteData.view(other.buffer, 0, count)` may not point to the bytes you intended. Instead you may need to do:
+
 ```dart
 ByteData.view(other.buffer, other.offsetInBytes, count)
 ```
+
 Alternatively, use [ByteData.sublistView] which includes this computation:
+
 ```dart
 ByteData.sublistView(other, 0, count);
 ```
+
 (The third argument is an end index rather than a length, so if you start from a position greater than zero, you need not reduce the count correspondingly).
 
 ## 实例方法
@@ -161,7 +167,7 @@ int getUint16(int byteOffset, [Endian endian = Endian.big])
 
 The positive integer represented by the two bytes starting at the specified [byteOffset] in this object, in unsigned binary form.
 
-The return value will be between 0 and  2<sup>16</sup> - 1, inclusive.
+The return value will be between 0 and 2<sup>16</sup> - 1, inclusive.
 
 The [byteOffset] must be non-negative, and `byteOffset + 2` must be less than or equal to the length of this object.
 
@@ -173,7 +179,7 @@ int getUint32(int byteOffset, [Endian endian = Endian.big])
 
 The positive integer represented by the four bytes starting at the specified [byteOffset] in this object, in unsigned binary form.
 
-The return value will be between 0 and  2<sup>32</sup> - 1, inclusive.
+The return value will be between 0 and 2<sup>32</sup> - 1, inclusive.
 
 The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or equal to the length of this object.
 
@@ -185,7 +191,7 @@ int getUint64(int byteOffset, [Endian endian = Endian.big])
 
 The positive integer represented by the eight bytes starting at the specified [byteOffset] in this object, in unsigned binary form.
 
-The return value will be between 0 and  2<sup>64</sup> - 1, inclusive.
+The return value will be between 0 and 2<sup>64</sup> - 1, inclusive.
 
 The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or equal to the length of this object.
 
@@ -213,7 +219,7 @@ void setFloat32(
 
 Sets the four bytes starting at the specified [byteOffset] in this object to the IEEE 754 single-precision binary floating-point (binary32) representation of the specified [value].
 
-**Note that this method can lose precision.** The input [value] is a 64-bit floating point value, which will be converted to 32-bit floating point value by IEEE 754 rounding rules before it is stored. If [value] cannot be represented exactly as a binary32, it will be converted to the nearest binary32 value.  If two binary32 values are equally close, the one whose least significant bit is zero will be used. Note that finite (but large) values can be converted to infinity, and small non-zero values can be converted to zero.
+**Note that this method can lose precision.** The input [value] is a 64-bit floating point value, which will be converted to 32-bit floating point value by IEEE 754 rounding rules before it is stored. If [value] cannot be represented exactly as a binary32, it will be converted to the nearest binary32 value. If two binary32 values are equally close, the one whose least significant bit is zero will be used. Note that finite (but large) values can be converted to infinity, and small non-zero values can be converted to zero.
 
 The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or equal to the length of this object.
 
@@ -350,4 +356,3 @@ Sets the byte at the specified [byteOffset] in this object to the unsigned binar
 In other words, [value] must be between 0 and 255, inclusive.
 
 The [byteOffset] must be non-negative, and less than the length of this object.
-

@@ -8,26 +8,31 @@ A [TypeMirror] reflects a Dart language class, typedef, function type or type va
 ## 实例属性
 
 ### hasReflectedType
+
 no setter
 Returns true if this mirror reflects dynamic, a non-generic class or typedef, or an instantiated generic class or typedef in the current isolate. Otherwise, returns false.
 
 ### isOriginalDeclaration
+
 no setter
 Is this the original declaration of this type?
 
-For most classes, they are their own original declaration.  For generic classes, however, there is a distinction between the original class declaration, which has unbound type variables, and the instantiations of generic classes, which have bound type variables.
+For most classes, they are their own original declaration. For generic classes, however, there is a distinction between the original class declaration, which has unbound type variables, and the instantiations of generic classes, which have bound type variables.
 
 ### originalDeclaration
+
 no setter
 A mirror on the original declaration of this type.
 
-For most classes, they are their own original declaration.  For generic classes, however, there is a distinction between the original class declaration, which has unbound type variables, and the instantiations of generic classes, which have bound type variables.
+For most classes, they are their own original declaration. For generic classes, however, there is a distinction between the original class declaration, which has unbound type variables, and the instantiations of generic classes, which have bound type variables.
 
 ### reflectedType
+
 no setter
 If [:hasReflectedType:] returns true, returns the corresponding [Type]. Otherwise, an [UnsupportedError] is thrown.
 
 ### typeArguments
+
 no setter
 An immutable list with mirrors for all type arguments for this type.
 
@@ -36,6 +41,7 @@ If the reflectee is an invocation of a generic class, the type arguments are the
 This list preserves the order of declaration of the type variables.
 
 ### typeVariables
+
 no setter
 An immutable list with mirrors for all type variables for this type.
 
@@ -64,4 +70,3 @@ bool isSubtypeOf(TypeMirror other)
 Checks the subtype relationship, denoted by `<:` in the language specification.
 
 This is the type relationship used in `is` test checks.
-

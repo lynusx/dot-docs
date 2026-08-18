@@ -12,6 +12,7 @@ It is a compile-time error for a class to attempt to extend or implement `ByteBu
 ## 实例属性
 
 ### lengthInBytes
+
 no setter
 The length of this byte buffer, in bytes.
 
@@ -300,4 +301,3 @@ The start index and length must describe a valid range of the buffer:
 - `offsetInBytes` must not be negative,
 - `length` must not be negative, and
 - `offsetInBytes + length` must not be greater than [lengthInBytes].
-

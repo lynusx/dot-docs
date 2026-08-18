@@ -8,6 +8,7 @@ Extension on [Pointer] specialized for the type argument [Int32].
 ## 实例属性
 
 ### value
+
 no setter
 The 32-bit two's complement integer at [address].
 
@@ -96,4 +97,3 @@ The 32-bit two's complement integer at `address + sizeOf<Int32>() * index`.
 A Dart integer is truncated to 32 bits (as if by `.toSigned(32)`) before being stored, and the 32-bit value is sign-extended when it is loaded.
 
 The [address] must be 4-byte aligned.
-

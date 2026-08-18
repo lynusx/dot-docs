@@ -5,17 +5,18 @@ slug: LinkedList-class
 
 A specialized double-linked list of elements that extends [LinkedListEntry].
 
-This is not a generic data structure. It only accepts elements that *extend* the [LinkedListEntry] class. See the [Queue] implementations for generic collections that allow constant time adding and removing at the ends.
+This is not a generic data structure. It only accepts elements that _extend_ the [LinkedListEntry] class. See the [Queue] implementations for generic collections that allow constant time adding and removing at the ends.
 
 This is not a [List] implementation. Despite its name, this class does not implement the [List] interface. It does not allow constant time lookup by index.
 
-Because the elements themselves contain the links of this linked list, each element can be in only one list at a time. To add an element to another list, it must first be removed from its current list (if any). For the same reason, the [remove] and [contains] methods are based on *identity*, even if the [LinkedListEntry] chooses to override [Object.==].
+Because the elements themselves contain the links of this linked list, each element can be in only one list at a time. To add an element to another list, it must first be removed from its current list (if any). For the same reason, the [remove] and [contains] methods are based on _identity_, even if the [LinkedListEntry] chooses to override [Object.==].
 
 In return, each element knows its own place in the linked list, as well as which list it is in. This allows constant time [LinkedListEntry.insertAfter], [LinkedListEntry.insertBefore] and [LinkedListEntry.unlink] operations when all you have is the element.
 
 A `LinkedList` also allows constant time adding and removing at either end, and a constant time length getter.
 
 Example:
+
 ```dart
 final class EntryItem extends LinkedListEntry<EntryItem> {
   final int id;
@@ -140,4 +141,3 @@ Removes [entry] from the linked list.
 Returns false and does nothing if [entry] is not in this linked list.
 
 This is equivalent to calling `entry.unlink()` if the entry is in this list.
-

@@ -36,17 +36,19 @@ For example, if `errorCode == 2` then a [PathNotFoundException] will be returned
 ## 实例属性
 
 ### message
+
 Message describing the error.
 
 The message does not include any detailed information from the underlying OS error. Check [osError] for that information.
 
 ### osError
+
 The underlying OS error.
 
 Can be `null` if the exception is not raised due to an OS error.
 
 ### path
+
 The file system path on which the error occurred.
 
 Can be `null` if the exception does not relate directly to a file system path.
-

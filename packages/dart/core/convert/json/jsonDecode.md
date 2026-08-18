@@ -19,6 +19,7 @@ The default [reviver] (when not provided) is the identity function.
 Shorthand for `json.decode`. Useful if a local variable shadows the global [json] constant.
 
 Example:
+
 ```dart
 const jsonString =
     '{"text": "foo", "value": 1, "status": false, "extra": null}';
@@ -43,4 +44,3 @@ print(item['text']); // foo
 print(item['value']); // 1
 print(item['status']); // false
 ```
-

@@ -24,4 +24,3 @@ On Windows the exit code can be set to any 32-bit value. However some of these v
 Besides this the Dart executable itself uses an exit code of `254` for reporting compile time errors and an exit code of `255` for reporting runtime error (unhandled exception).
 
 Due to these facts it is recommended to only use exit codes in the range \[0..127\] for communicating the result of running a Dart program to the surrounding environment. This will avoid any cross-platform issues.
-

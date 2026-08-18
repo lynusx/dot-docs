@@ -14,4 +14,3 @@ FileSystemCreateEvent(String path, bool isDirectory)
 ```
 
 Constructs a new [FileSystemCreateEvent].
-

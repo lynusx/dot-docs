@@ -27,4 +27,3 @@ The [specification] and [zoneValues] are the ones which were passed to [Zone.for
 The custom handler can change the specification or zone values before calling `parent.fork(zone, specification, zoneValues)`, but it has to call the [parent]'s [ZoneDelegate.fork] in order to create a valid [Zone] object.
 
 The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
-
