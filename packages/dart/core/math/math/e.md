@@ -3,7 +3,6 @@ title: e
 slug: e-variable
 ---
 
-Base of the natural logarithms.
+自然对数的底数。
 
-Typically written as "e".
-
+通常写作“e”。

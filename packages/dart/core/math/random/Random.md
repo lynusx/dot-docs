@@ -3,25 +3,30 @@ title: Random
 slug: Random-class
 ---
 
-A generator of random bool, int, or double values.
+一个用于生成随机 bool、int 或 double 值的生成器。
 
-The default implementation supplies a stream of pseudo-random bits that are not suitable for cryptographic purposes.
+默认实现提供一串伪随机比特流，不适用于加密用途。
 
-Use the [Random.secure] constructor for cryptographic purposes.
+出于加密用途，请使用 [Random.secure] 构造函数。
 
-To create a non-negative random integer uniformly distributed in the range from 0, inclusive, to max, exclusive, use [nextInt(int max)].
+要创建一个在 0（含）到 max（不含）范围内均匀分布的非负随机整数，使用 [nextInt(int max)]。
+
 ```dart
-var intValue = Random().nextInt(10); // Value is >= 0 and < 10.
-intValue = Random().nextInt(100) + 50; // Value is >= 50 and < 150.
+var intValue = Random().nextInt(10); // 值 >= 0 且 < 10。
+intValue = Random().nextInt(100) + 50; // 值 >= 50 且 < 150。
 ```
-To create a non-negative random floating point value uniformly distributed in the range from 0.0, inclusive, to 1.0, exclusive, use [nextDouble].
+
+要创建一个在 0.0（含）到 1.0（不含）范围内均匀分布的非负随机浮点值，使用 [nextDouble]。
+
 ```dart
-var doubleValue = Random().nextDouble(); // Value is >= 0.0 and < 1.0.
-doubleValue = Random().nextDouble() * 256; // Value is >= 0.0 and < 256.0.
+var doubleValue = Random().nextDouble(); // 值 >= 0.0 且 < 1.0。
+doubleValue = Random().nextDouble() * 256; // 值 >= 0.0 且 < 256.0。
 ```
-To create a random Boolean value, use [nextBool].
+
+要创建一个随机布尔值，使用 [nextBool]。
+
 ```dart
-var boolValue = Random().nextBool(); // true or false, with equal chance.
+var boolValue = Random().nextBool(); // true 或 false，概率相等。
 ```
 
 ## 构造函数
@@ -32,9 +37,9 @@ var boolValue = Random().nextBool(); // true or false, with equal chance.
 Random([int? seed])
 ```
 
-Creates a random number generator.
+创建一个随机数生成器。
 
-The optional parameter [seed] is used to initialize the internal state of the generator. The implementation of the random stream can change between releases of the library.
+可选参数 [seed] 用于初始化生成器的内部状态。该库随机流的具体实现可能在不同版本间发生变化。
 
 ### secure
 
@@ -42,9 +47,9 @@ The optional parameter [seed] is used to initialize the internal state of the ge
 Random.secure()
 ```
 
-Creates a cryptographically secure random number generator.
+创建一个加密安全的随机数生成器。
 
-If the program cannot provide a cryptographically secure source of random numbers, it throws an [UnsupportedError].
+如果程序无法提供加密安全的随机数来源，则抛出 [UnsupportedError]。
 
 ## 实例方法
 
@@ -54,11 +59,12 @@ If the program cannot provide a cryptographically secure source of random number
 bool nextBool()
 ```
 
-Generates a random boolean value.
+生成一个随机布尔值。
 
-Example:
+示例：
+
 ```dart
-var boolValue = Random().nextBool(); // true or false, with equal chance.
+var boolValue = Random().nextBool(); // true 或 false，概率相等。
 ```
 
 ### nextDouble
@@ -67,12 +73,13 @@ var boolValue = Random().nextBool(); // true or false, with equal chance.
 double nextDouble()
 ```
 
-Generates a non-negative random floating point value uniformly distributed in the range from 0.0, inclusive, to 1.0, exclusive.
+生成一个在 0.0（含）到 1.0（不含）范围内均匀分布的非负随机浮点值。
 
-Example:
+示例：
+
 ```dart
-var doubleValue = Random().nextDouble(); // Value is >= 0.0 and < 1.0.
-doubleValue = Random().nextDouble() * 256; // Value is >= 0.0 and < 256.0.
+var doubleValue = Random().nextDouble(); // 值 >= 0.0 且 < 1.0。
+doubleValue = Random().nextDouble() * 256; // 值 >= 0.0 且 < 256.0。
 ```
 
 ### nextInt
@@ -81,13 +88,13 @@ doubleValue = Random().nextDouble() * 256; // Value is >= 0.0 and < 256.0.
 int nextInt(int max)
 ```
 
-Generates a non-negative random integer uniformly distributed in the range from 0, inclusive, to [max], exclusive.
+生成一个在 0（含）到 [max]（不含）范围内均匀分布的非负随机整数。
 
-Implementation note: The default implementation supports [max] values between 1 and (1<<32) inclusive.
+实现说明：默认实现支持 [max] 取值范围为 1 到 (1<<32)（含）。
 
-Example:
+示例：
+
 ```dart
 var intValue = Random().nextInt(10); // Value is >= 0 and < 10.
 intValue = Random().nextInt(100) + 50; // Value is >= 50 and < 150.
 ```
-

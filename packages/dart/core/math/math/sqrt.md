@@ -7,9 +7,10 @@ slug: sqrt-function
 double sqrt(num x)
 ```
 
-Converts [x] to a [double] and returns the positive square root of the value.
+将 [x] 转换为 [double] 并返回该值的正平方根。
 
-Returns -0.0 if [x] is -0.0, and NaN if [x] is otherwise negative or NaN.
+如果 [x] 为 -0.0，则返回 -0.0；如果 [x] 为其他负数或 NaN，则返回 NaN。
+
 ```dart
 var result = sqrt(9.3);
 print(result); // 3.0495901363953815
@@ -20,4 +21,3 @@ print(result); // 0.0
 result = sqrt(-2.2);
 print(result); // NaN
 ```
-

@@ -7,7 +7,6 @@ slug: exp-function
 double exp(num x)
 ```
 
-Converts [x] to a [double] and returns the natural exponent, [e], to the power [x].
+将 [x] 转换为 [double] 并返回自然常数 [e] 的 [x] 次幂。
 
-Returns NaN if [x] is NaN.
-
+如果 [x] 为 NaN，则返回 NaN。

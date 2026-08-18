@@ -7,7 +7,6 @@ slug: asin-function
 double asin(num x)
 ```
 
-Converts [x] to a [double] and returns its arc sine in radians.
+将 [x] 转换为 [double] 并返回其反正弦值（弧度制）。
 
-Returns a value in the range -PI/2..PI/2, or NaN if [x] is outside the range -1..1.
-
+返回值范围为 -PI/2..PI/2；如果 [x] 超出 -1..1 的范围，则返回 NaN。

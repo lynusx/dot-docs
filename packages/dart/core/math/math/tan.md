@@ -7,7 +7,6 @@ slug: tan-function
 double tan(num radians)
 ```
 
-Converts [radians] to a [double] and returns the tangent of the value.
+将 [radians] 转换为 [double] 并返回该值的正切值。
 
-The tangent function is equivalent to `sin(radians)/cos(radians)` and may be infinite (positive or negative) when `cos(radians)` is equal to zero. If [radians] is not a finite number, the result is NaN.
-
+正切函数等价于 `sin(radians)/cos(radians)`，当 `cos(radians)` 等于零时可能为无穷大（正或负）。如果 [radians] 不是有限数，则结果为 NaN。

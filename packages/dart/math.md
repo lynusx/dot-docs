@@ -3,32 +3,39 @@ title: math
 slug: math-library
 ---
 
-Mathematical constants and functions, plus a random number generator.
+数学常量与函数，外加一个随机数生成器。
 
-To use this library in your code:
+要在代码中使用此库：
+
 ```dart
 import 'dart:math';
 ```
 
 ## Random
-[Random] is a generator of [bool], [int] or [double] values.
+
+[Random] 是一个用于生成 [bool]、[int] 或 [double] 值的生成器。
+
 ```dart
-var intValue = Random().nextInt(10); // Value is >= 0 and < 10.
-var doubleValue = Random().nextDouble(); // Value is >= 0.0 and < 1.0.
-var boolValue = Random().nextBool(); // true or false, with equal chance.
+var intValue = Random().nextInt(10); // 值 >= 0 且 < 10。
+var doubleValue = Random().nextDouble(); // 值 >= 0.0 且 < 1.0。
+var boolValue = Random().nextBool(); // true 或 false，概率相等。
 ```
 
 ## Point
-[Point] is a utility class for representing two-dimensional positions.
+
+[Point] 是一个用于表示二维坐标位置的工具类。
+
 ```dart
 var leftTop = const Point(0, 0);
 var rightBottom = const Point(200, 400);
 ```
 
 ## Rectangle
-[Rectangle] is a class for representing two-dimensional axis-aligned rectangles whose properties are immutable.
 
-Create a rectangle spanned by the points.
+[Rectangle] 是一个用于表示二维轴对齐矩形的类，其属性不可变。
+
+创建一个由两点确定范围的矩形。
+
 ```dart
 var leftTop = const Point(20, 50);
 var rightBottom = const Point(300, 600);
@@ -39,7 +46,8 @@ print(rectangle.right); // 300
 print(rectangle.bottom); // 600
 ```
 
-Create a rectangle spanned by `(left, top)` and `(left+width, top+height)`.
+创建一个由 `(left, top)` 和 `(left+width, top+height)` 确定范围的矩形。
+
 ```dart
 var rectangle = const Rectangle(20, 50, 300, 600);
 print(rectangle.left); // 20
@@ -49,9 +57,11 @@ print(rectangle.bottom); // 650
 ```
 
 ## MutableRectangle
-[MutableRectangle] is a class for representing two-dimensional axis-aligned rectangles with mutable properties.
 
-Create a mutable rectangle spanned by `(left, top)` and `(left+width, top+height)`.
+[MutableRectangle] 是一个用于表示二维轴对齐矩形的类，其属性可变。
+
+创建一个由 `(left, top)` 和 `(left+width, top+height)` 确定范围的可变矩形。
+
 ```dart
 var rectangle = MutableRectangle(20, 50, 300, 600);
 print(rectangle); // Rectangle (20, 50) 300 x 600
@@ -60,7 +70,7 @@ print(rectangle.top); // 50
 print(rectangle.right); // 320
 print(rectangle.bottom); // 650
 
-// Change rectangle width and height.
+// 修改矩形的宽度和高度。
 rectangle.width = 200;
 rectangle.height = 100;
 print(rectangle); // Rectangle (20, 50) 200 x 100
@@ -71,4 +81,3 @@ print(rectangle.bottom); // 150
 ```
 
 {@category Core}
-

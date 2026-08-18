@@ -3,5 +3,4 @@ title: pi
 slug: pi-variable
 ---
 
-The PI constant.
-
+PI 常量。

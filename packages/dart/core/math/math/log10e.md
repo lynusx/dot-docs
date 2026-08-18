@@ -3,5 +3,4 @@ title: log10e
 slug: log10e-variable
 ---
 
-Base-10 logarithm of [e].
-
+[e] 的以 10 为底的对数。

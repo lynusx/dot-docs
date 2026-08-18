@@ -7,7 +7,6 @@ slug: cos-function
 double cos(num radians)
 ```
 
-Converts [radians] to a [double] and returns the cosine of the value.
+将 [radians] 转换为 [double] 并返回该值的余弦值。
 
-If [radians] is not a finite number, the result is NaN.
-
+如果 [radians] 不是有限数，则结果为 NaN。

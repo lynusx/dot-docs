@@ -3,5 +3,4 @@ title: log2e
 slug: log2e-variable
 ---
 
-Base-2 logarithm of [e].
-
+[e] 的以 2 为底的对数。

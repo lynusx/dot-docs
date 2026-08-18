@@ -7,30 +7,29 @@ slug: pow-function
 num pow(num x, num exponent)
 ```
 
-Returns [x] to the power of [exponent].
+返回 [x] 的 [exponent] 次幂。
 
-If [x] is an [int] and [exponent] is a non-negative [int], the result is an [int], otherwise both arguments are converted to doubles first, and the result is a [double].
+如果 [x] 是 [int] 且 [exponent] 是非负 [int]，则结果为 [int]；否则先将两个参数都转换为 double，结果为 [double]。
 
-For integers, the power is always equal to the mathematical result of `x` to the power `exponent`, only limited by the available memory.
+对于整数，幂运算的结果始终等于 `x` 的 `exponent` 次幂的数学结果，仅受可用内存限制。
 
-For doubles, `pow(x, y)` handles edge cases as follows:
+对于 double，`pow(x, y)` 按以下方式处理边界情况：
 
-- if `y` is zero (0.0 or -0.0), the result is always 1.0.
-- if `x` is 1.0, the result is always 1.0.
-- otherwise, if either `x` or `y` is NaN, then the result is NaN.
-- if `x` is negative (but not -0.0) and `y` is a finite non-integer, the result is NaN.
-- if `x` is Infinity and `y` is negative, the result is 0.0.
-- if `x` is Infinity and `y` is positive, the result is Infinity.
-- if `x` is 0.0 and `y` is negative, the result is Infinity.
-- if `x` is 0.0 and `y` is positive, the result is 0.0.
-- if `x` is -Infinity or -0.0 and `y` is an odd integer, then the result is `-pow(-x ,y)`.
-- if `x` is -Infinity or -0.0 and `y` is not an odd integer, then the result is the same as `pow(-x , y)`.
-- if `y` is Infinity and the absolute value of `x` is less than 1, the result is 0.0.
-- if `y` is Infinity and `x` is -1, the result is 1.0.
-- if `y` is Infinity and the absolute value of `x` is greater than 1, the result is Infinity.
-- if `y` is -Infinity, the result is `1/pow(x, Infinity)`.
+- 如果 `y` 为零（0.0 或 -0.0），结果始终为 1.0。
+- 如果 `x` 为 1.0，结果始终为 1.0。
+- 除此之外，如果 `x` 或 `y` 为 NaN，则结果为 NaN。
+- 如果 `x` 为负数（但不是 -0.0）且 `y` 为有限非整数，结果为 NaN。
+- 如果 `x` 为 Infinity 且 `y` 为负数，结果为 0.0。
+- 如果 `x` 为 Infinity 且 `y` 为正数，结果为 Infinity。
+- 如果 `x` 为 0.0 且 `y` 为负数，结果为 Infinity。
+- 如果 `x` 为 0.0 且 `y` 为正数，结果为 0.0。
+- 如果 `x` 为 -Infinity 或 -0.0 且 `y` 为奇数整数，结果为 `-pow(-x ,y)`。
+- 如果 `x` 为 -Infinity 或 -0.0 且 `y` 不是奇数整数，结果与 `pow(-x , y)` 相同。
+- 如果 `y` 为 Infinity 且 `x` 的绝对值小于 1，结果为 0.0。
+- 如果 `y` 为 Infinity 且 `x` 为 -1，结果为 1.0。
+- 如果 `y` 为 Infinity 且 `x` 的绝对值大于 1，结果为 Infinity。
+- 如果 `y` 为 -Infinity，结果为 `1/pow(x, Infinity)`。
 
-This corresponds to the `pow` function defined in the IEEE Standard 754-2008.
+这与 IEEE 标准 754-2008 中定义的 `pow` 函数一致。
 
-Notice that the result may overflow. If integers are represented as 64-bit numbers, an integer result may be truncated, and a double result may overflow to positive or negative [double.infinity].
-
+请注意，结果可能会发生溢出。如果整数以 64 位数字表示，整数结果可能会被截断，而 double 结果可能会溢出为正或负的 [double.infinity]。

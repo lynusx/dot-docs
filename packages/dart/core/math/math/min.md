@@ -7,7 +7,6 @@ slug: min-function
 T min(T a, T b)
 ```
 
-Returns the lesser of two numbers.
+返回两个数字中较小的一个。
 
-Returns NaN if either argument is NaN. The lesser of `-0.0` and `0.0` is `-0.0`. If the arguments are otherwise equal (including int and doubles with the same mathematical value) then it is unspecified which of the two arguments is returned.
-
+如果任一参数为 NaN，则返回 NaN。`-0.0` 和 `0.0` 中较小的是 `-0.0`。如果两个参数在其他方面相等（包括数学值相同的 int 与 double），则返回哪个参数是未指定的。

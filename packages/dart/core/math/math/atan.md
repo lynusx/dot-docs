@@ -7,7 +7,6 @@ slug: atan-function
 double atan(num x)
 ```
 
-Converts [x] to a [double] and returns its arc tangent in radians.
+将 [x] 转换为 [double] 并返回其反正切值（弧度制）。
 
-Returns a value in the range -PI/2..PI/2, or NaN if [x] is NaN.
-
+返回值范围为 -PI/2..PI/2；如果 [x] 为 NaN，则返回 NaN。

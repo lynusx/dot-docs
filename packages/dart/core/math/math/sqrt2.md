@@ -3,5 +3,4 @@ title: sqrt2
 slug: sqrt2-variable
 ---
 
-Square root of 2.
-
+2 的平方根。

@@ -3,7 +3,6 @@ title: ln2
 slug: ln2-variable
 ---
 
-Natural logarithm of 2.
+2 的自然对数。
 
-The natural logarithm of 2 is the number such that `pow(E, LN2) == 2`. This value is not exact, but it is the closest representable double to the exact mathematical value.
-
+2 的自然对数是满足 `pow(E, LN2) == 2` 的数值。此值并非精确值，而是最接近精确数学值的可表示 double 值。

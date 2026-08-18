@@ -7,17 +7,16 @@ slug: atan2-function
 double atan2(num a, num b)
 ```
 
-A variant of [atan].
+[atan] 的一个变体。
 
-Converts both arguments to [double]s.
+将两个参数都转换为 [double]。
 
-Returns the angle in radians between the positive x-axis and the vector ([b],[a]). The result is in the range -PI..PI.
+返回正 x 轴与向量 ([b],[a]) 之间的夹角（弧度制），结果范围为 -PI..PI。
 
-If [b] is positive, this is the same as `atan(a/b)`.
+如果 [b] 为正数，此结果与 `atan(a/b)` 相同。
 
-The result is negative when [a] is negative (including when [a] is the double -0.0).
+当 [a] 为负数时（包括 [a] 为 double 类型的 -0.0 时），结果为负数。
 
-If [a] is equal to zero, the vector ([b],[a]) is considered parallel to the x-axis, even if [b] is also equal to zero. The sign of [b] determines the direction of the vector along the x-axis.
+如果 [a] 等于零，则认为向量 ([b],[a]) 与 x 轴平行，即使 [b] 也等于零。[b] 的符号决定该向量沿 x 轴的方向。
 
-Returns NaN if either argument is NaN.
-
+如果任一参数为 NaN，则返回 NaN。
