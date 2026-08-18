@@ -3,5 +3,4 @@ title: TypeError
 slug: TypeError-class
 ---
 
-Error thrown by the runtime system when a dynamic type error happens.
-
+当动态类型错误发生时，由运行时系统抛出的错误。

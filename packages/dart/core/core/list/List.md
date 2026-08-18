@@ -3,37 +3,41 @@ title: List
 slug: List-class
 ---
 
-An indexable collection of objects with a length.
+一个带长度的、可通过索引访问的对象集合。
 
-Subclasses of this class implement different kinds of lists. The most common kinds of lists are:
+此类的子类实现了不同种类的列表。最常见的列表种类有：
 
-- **Fixed-length list**
+- **定长列表**
 
-An error occurs when attempting to use operations that can change the length of the list.
+如果尝试使用会改变列表长度的操作，就会发生错误。
 
-- **Growable list**
+- **可增长列表**
 
-Full implementation of the API defined in this class.
+完整实现了此类定义的 API。
 
-The default growable list, as created by `[]`, keeps an internal buffer, and grows that buffer when necessary. This guarantees that a sequence of [add] operations will each execute in amortized constant time. Setting the length directly may take time proportional to the new length, and may change the internal capacity so that a following add operation will need to immediately increase the buffer capacity. Other list implementations may have different performance behavior.
+由 `[]` 创建的默认可增长列表，会维护一个内部缓冲区，并在需要时增大该缓冲区。这保证了一系列 [add] 操作的每次执行都是均摊常数时间。直接设置长度所需时间可能与新长度成正比，并可能改变内部容量，导致随后的一次 add 操作需要立即扩大缓冲区容量。其他列表实现可能有不同的性能表现。
 
-Example of fixed-length list:
+定长列表示例：
+
 ```dart
-final fixedLengthList = List<int>.filled(5, 0); // Creates fixed-length list.
+final fixedLengthList = List<int>.filled(5, 0); // 创建定长列表。
 print(fixedLengthList); // [0, 0, 0, 0, 0]
 fixedLengthList[0] = 87;
 fixedLengthList.setAll(1, [1, 2, 3]);
 print(fixedLengthList); // [87, 1, 2, 3, 0]
-// Fixed length list length can't be changed or increased
-fixedLengthList.length = 0;  // Throws
-fixedLengthList.add(499);    // Throws
+// 定长列表的长度不能改变或增大
+fixedLengthList.length = 0;  // 抛出异常
+fixedLengthList.add(499);    // 抛出异常
 ```
 
-Example of growable list:
+可增长列表示例：
+
 ```dart
-final growableList = <String>['A', 'B']; // Creates growable list.
+final growableList = <String>['A', 'B']; // 创建可增长列表。
 ```
-To add data to the growable list, use [operator[]=], [add] or [addAll].
+
+要向可增长列表添加数据，可使用 [operator[]=]、[add] 或 [addAll]。
+
 ```
 growableList[0] = 'G';
 print(growableList); // [G, B]
@@ -41,52 +45,67 @@ growableList.add('X');
 growableList.addAll({'C', 'B'});
 print(growableList); // [G, B, X, C, B]
 ```
-To check whether, and where, the element is in the list, use [indexOf] or [lastIndexOf].
+
+要检查某元素是否在列表中及其位置，可使用 [indexOf] 或 [lastIndexOf]。
+
 ```
 final indexA = growableList.indexOf('A'); // -1 (not in the list)
 final firstIndexB = growableList.indexOf('B'); // 1
 final lastIndexB = growableList.lastIndexOf('B'); // 4
 ```
-To remove an element from the growable list, use [remove], [removeAt], [removeLast], [removeRange] or [removeWhere].
+
+要从可增长列表中移除元素，可使用 [remove]、[removeAt]、[removeLast]、[removeRange] 或 [removeWhere]。
+
 ```
 growableList.remove('C');
 growableList.removeLast();
 print(growableList); // [G, B, X]
 ```
-To insert an element at position in the list, use [insert] or [insertAll].
+
+要在列表某个位置插入元素，可使用 [insert] 或 [insertAll]。
+
 ```
 growableList.insert(1, 'New');
 print(growableList); // [G, New, B, X]
 ```
-To replace a range of elements in the list, use [fillRange], [replaceRange] or [setRange].
+
+要替换列表中一段范围内的元素，可使用 [fillRange]、[replaceRange] 或 [setRange]。
+
 ```
 growableList.replaceRange(0, 2, ['AB', 'A']);
 print(growableList); // [AB, A, B, X]
 growableList.fillRange(2, 4, 'F');
 print(growableList); // [AB, A, F, F]
 ```
-To sort the elements of the list, use [sort].
+
+要对列表中的元素排序，可使用 [sort]。
+
 ```
 growableList.sort((a, b) => a.compareTo(b));
 print(growableList); // [A, AB, F, F]
 ```
-To shuffle the elements of this list randomly, use [shuffle].
+
+要将此列表中的元素随机打乱，可使用 [shuffle]。
+
 ```
 growableList.shuffle();
 print(growableList); // e.g. [AB, F, A, F]
 ```
-To find the first element satisfying some predicate, or give a default value if none do, use [firstWhere].
+
+要找到满足某个谓词的第一个元素，或在没有元素满足时给出一个默认值，可使用 [firstWhere]。
+
 ```
 bool isVowel(String char) => char.length == 1 && "AEIOU".contains(char);
 final firstVowel = growableList.firstWhere(isVowel, orElse: () => ''); // ''
 ```
-There are similar [lastWhere] and [singleWhere] methods.
 
-A list is an [Iterable] and supports all its methods, including [where], [map], [whereType] and [toList].
+还有类似的 [lastWhere] 和 [singleWhere] 方法。
 
-Lists are [Iterable]. Iteration occurs over values in index order. Changing the values does not affect iteration, but changing the valid indices&mdash;that is, changing the list's length&mdash;between iteration steps causes a [ConcurrentModificationError]. This means that only growable lists can throw ConcurrentModificationError. If the length changes temporarily and is restored before continuing the iteration, the iterator might not detect it.
+列表是一种 [Iterable]，支持它的所有方法，包括 [where]、[map]、[whereType] 和 [toList]。
 
-It is generally not allowed to modify the list's length (adding or removing elements) while an operation on the list is being performed, for example during a call to [forEach] or [sort]. Changing the list's length while it is being iterated, either by iterating it directly or through iterating an [Iterable] that is backed by the list, will break the iteration.
+列表是 [Iterable]。迭代按索引顺序遍历各个值。改变值本身不会影响迭代，但在迭代步骤之间改变有效索引范围——也就是改变列表的长度——会导致 [ConcurrentModificationError]。这意味着只有可增长列表才会抛出 ConcurrentModificationError。如果长度临时发生变化，并在继续迭代之前恢复，迭代器可能不会检测到这一变化。
+
+通常不允许在对列表执行某项操作（例如调用 [forEach] 或 [sort]）的过程中修改该列表的长度（添加或移除元素）。在迭代过程中改变列表的长度——无论是直接迭代该列表，还是迭代一个以该列表为后盾的 [Iterable]——都会破坏迭代。
 
 ## 构造函数
 
@@ -96,15 +115,16 @@ It is generally not allowed to modify the list's length (adding or removing elem
 List.empty({bool growable = false})
 ```
 
-Creates a new empty list.
+创建一个新的空列表。
 
-If [growable] is `false`, which is the default, the list is a fixed-length list of length zero. If [growable] is `true`, the list is growable and equivalent to `<E>[]`.
+如果 [growable] 为 `false`（默认值），该列表是一个长度为零的定长列表。如果 [growable] 为 `true`，该列表是可增长的，等价于 `<E>[]`。
+
 ```dart
 final growableList = List.empty(growable: true); // []
 growableList.add(1); // [1]
 
 final fixedLengthList = List.empty(growable: false);
-fixedLengthList.add(1); // error
+fixedLengthList.add(1); // 错误
 ```
 
 ### filled
@@ -113,24 +133,28 @@ fixedLengthList.add(1); // error
 List.filled(int length, E fill, {bool growable = false})
 ```
 
-Creates a list of the given length with [fill] at each position.
+创建一个具有给定长度的列表，每个位置都填充 [fill]。
 
-The [length] must be a non-negative integer.
+[length] 必须是非负整数。
 
-Example:
+示例：
+
 ```dart
 final zeroList = List<int>.filled(3, 0, growable: true); // [0, 0, 0]
 ```
 
-The created list is fixed-length if [growable] is false (the default) and growable if [growable] is true. If the list is growable, increasing its [length] will *not* initialize new entries with [fill]. After being created and filled, the list is no different from any other growable or fixed-length list created using `[]` or other [List] constructors.
+如果 [growable] 为 false（默认值），创建的列表是定长的；如果 [growable] 为 true，则是可增长的。如果该列表是可增长的，增大其 [length] 时 _不会_ 用 [fill] 初始化新的条目。列表创建并填充完成后，与使用 `[]` 或其他 [List] 构造函数创建的其他任何可增长或定长列表没有区别。
 
-All elements of the created list share the same [fill] value.
+创建的列表中，所有元素共享同一个 [fill] 值。
+
 ```dart
 final shared = List.filled(3, []);
 shared[0].add(499);
 print(shared);  // [[499], [499], [499]]
 ```
-You can use [List.generate] to create a list with a fixed length and a new object at each position.
+
+可以使用 [List.generate] 创建一个定长列表，且每个位置都是一个新对象。
+
 ```dart
 final unique = List.generate(3, (_) => []);
 unique[0].add(499);
@@ -143,19 +167,22 @@ print(unique); // [[499], [], []]
 List.from(Iterable<Object?> elements, {bool growable = true})
 ```
 
-Creates a list containing all [elements].
+创建一个包含所有 [elements] 的列表。
 
-The [Iterator] of [elements] provides the order of the elements.
+[elements] 的 [Iterator] 提供了元素的顺序。
 
-All the [elements] should be instances of [E].
+所有 [elements] 都应是 [E] 的实例。
 
-Example:
+示例：
+
 ```dart
 final numbers = <num>[1, 2, 3];
 final listFrom = List<int>.from(numbers);
 print(listFrom); // [1, 2, 3]
 ```
-The `elements` iterable itself may have any element type, so this constructor can be used to down-cast a `List`, for example as:
+
+`elements` 这个可迭代对象本身可以是任意元素类型，因此此构造函数可用于对 `List` 进行向下转型，例如：
+
 ```dart import:convert
 const jsonArray = '''
   [{"text": "foo", "value": 1, "status": true},
@@ -167,7 +194,7 @@ final List<Map<String, dynamic>> fooData =
 print(fooData); // [{text: foo, value: 1, status: true}]
 ```
 
-This constructor creates a growable list when [growable] is true; otherwise, it returns a fixed-length list.
+当 [growable] 为 true 时，此构造函数会创建可增长列表；否则返回定长列表。
 
 ### generate
 
@@ -175,9 +202,10 @@ This constructor creates a growable list when [growable] is true; otherwise, it 
 List.generate(int length, E generator(int index), {bool growable = true})
 ```
 
-Generates a list of values.
+生成一个由若干值组成的列表。
 
-Creates a list with [length] positions and fills it with values created by calling [generator] for each index in the range `0` .. `length - 1` in increasing order.
+创建一个具有 [length] 个位置的列表，并按递增顺序，对范围 `0` .. `length - 1` 内的每个索引调用 [generator]，用生成的值填充各位置。
+
 ```dart
 final growableList =
     List<int>.generate(3, (int index) => index * index, growable: true);
@@ -187,9 +215,10 @@ final fixedLengthList =
     List<int>.generate(3, (int index) => index * index, growable: false);
 print(fixedLengthList); // [0, 1, 4]
 ```
-The created list is fixed-length if [growable] is set to false.
 
-The [length] must be non-negative.
+如果 [growable] 被设置为 false，创建的列表是定长的。
+
+[length] 必须为非负数。
 
 ### of
 
@@ -197,11 +226,12 @@ The [length] must be non-negative.
 List.of(Iterable<E> elements, {bool growable = true})
 ```
 
-Creates a list from [elements].
+根据 [elements] 创建一个列表。
 
-The [Iterator] of [elements] provides the order of the elements.
+[elements] 的 [Iterator] 提供了元素的顺序。
 
-This constructor creates a growable list when [growable] is true; otherwise, it returns a fixed-length list.
+当 [growable] 为 true 时，此构造函数会创建可增长列表；否则返回定长列表。
+
 ```dart
 final numbers = <int>[1, 2, 3];
 final listOf = List<num>.of(numbers);
@@ -214,15 +244,16 @@ print(listOf); // [1, 2, 3]
 List.unmodifiable(Iterable elements)
 ```
 
-Creates an unmodifiable list containing all [elements].
+创建一个包含所有 [elements] 的不可修改列表。
 
-The [Iterator] of [elements] provides the order of the elements.
+[elements] 的 [Iterator] 提供了元素的顺序。
 
-An unmodifiable list cannot have its length or elements changed. If the elements are themselves immutable, then the resulting list is also immutable.
+不可修改列表不能改变其长度或元素。如果各元素本身是不可变的，那么得到的列表也是不可变的。
+
 ```dart
 final numbers = <int>[1, 2, 3];
 final unmodifiableList = List.unmodifiable(numbers); // [1, 2, 3]
-unmodifiableList[1] = 87; // Throws.
+unmodifiableList[1] = 87; // 抛出异常。
 ```
 
 ### unmodifiableOf
@@ -231,15 +262,16 @@ unmodifiableList[1] = 87; // Throws.
 List.unmodifiableOf(Iterable<E> elements)
 ```
 
-Creates an unmodifiable list containing all [elements].
+创建一个包含所有 [elements] 的不可修改列表。
 
-The [Iterator] of [elements] provides the order of the elements.
+[elements] 的 [Iterator] 提供了元素的顺序。
 
-An unmodifiable list cannot have its length or elements changed. If the elements are themselves immutable, then the resulting list is also immutable.
+不可修改列表不能改变其长度或元素。如果各元素本身是不可变的，那么得到的列表也是不可变的。
+
 ```dart
 final numbers = <int>[1, 2, 3];
 final unmodifiableList = List.unmodifiable(numbers); // [1, 2, 3]
-unmodifiableList[1] = 87; // Throws.
+unmodifiableList[1] = 87; // 抛出异常。
 ```
 
 ## 静态方法
@@ -250,15 +282,15 @@ unmodifiableList[1] = 87; // Throws.
 List<T> castFrom(List<S> source)
 ```
 
-Adapts [source] to be a `List<T>`.
+将 [source] 适配为一个 `List<T>`。
 
-Any time the list would produce an element that is not a [T], the element access will throw.
+任何时候，如果该列表要产出的元素不是 [T]，该元素访问就会抛出异常。
 
-Any time a [T] value is attempted stored into the adapted list, the store will throw unless the value is also an instance of [S].
+任何时候，如果尝试向适配后的列表中存入一个 [T] 值，除非该值同时也是 [S] 的实例，否则该存储操作就会抛出异常。
 
-If all accessed elements of [source] are actually instances of [T], and if all elements stored into the returned list are actually instance of [S], then the returned list can be used as a `List<T>`.
+如果 [source] 中所有被访问的元素实际上都是 [T] 的实例，并且存入返回列表的所有元素实际上都是 [S] 的实例，那么返回的列表就可以当作 `List<T>` 使用。
 
-Methods which accept `Object?` as argument, like [contains] and [remove], will pass the argument directly to the this list's method without any checks.
+接受 `Object?` 作为参数的方法（如 [contains] 和 [remove]），会将该参数不做任何检查地直接传给此列表的方法。
 
 ### copyRange
 
@@ -272,13 +304,13 @@ void copyRange(
 ])
 ```
 
-Copy a range of one list into another list.
+将一个列表中的一段范围复制到另一个列表中。
 
-This is a utility function that can be used to implement methods like [setRange].
+这是一个实用函数，可用于实现 [setRange] 之类的方法。
 
-The range from [start] to [end] must be a valid range of [source], and there must be room for `end - start` elements from position [at]. If [start] is omitted, it defaults to zero. If [end] is omitted, it defaults to [source].length.
+从 [start] 到 [end] 的范围必须是 [source] 的一个有效范围，并且从位置 [at] 开始必须有足够的空间容纳 `end - start` 个元素。如果省略 [start]，默认为零。如果省略 [end]，默认为 [source].length。
 
-If [source] and [target] are the same list, overlapping source and target ranges are respected so that the target range ends up containing the initial content of the source range. Otherwise the order of element copying is not guaranteed.
+如果 [source] 和 [target] 是同一个列表，且源范围与目标范围有重叠，会妥善处理这种重叠，使目标范围最终包含源范围原本的内容。否则，元素复制的顺序不作保证。
 
 ### writeIterable
 
@@ -286,22 +318,23 @@ If [source] and [target] are the same list, overlapping source and target ranges
 void writeIterable(List<T> target, int at, Iterable<T> source)
 ```
 
-Write the elements of an iterable into a list.
+将一个可迭代对象的元素写入列表。
 
-This is a utility function that can be used to implement methods like [setAll].
+这是一个实用函数，可用于实现 [setAll] 之类的方法。
 
-The elements of [source] are written into [target] from position [at]. The [source] must not contain more elements after writing the last position of [target].
+[source] 的元素从位置 [at] 开始写入 [target]。写完 [target] 的最后一个位置后，[source] 中不能再有更多元素。
 
-If the source is a list, the [copyRange] function is likely to be more efficient.
+如果 source 是一个列表，[copyRange] 函数可能会更高效。
 
 ## 实例属性
 
 ### first
-The first element of the list.
 
-The list must be non-empty when accessing its first element.
+列表的第一个元素。
 
-The first element of a list can be modified, unlike an [Iterable]. A `list.first` is equivalent to `list[0]`, both for getting and setting the value.
+访问列表的第一个元素时，该列表必须非空。
+
+与 [Iterable] 不同，列表的第一个元素是可以修改的。无论是获取还是设置该值，`list.first` 都等价于 `list[0]`。
 
 ```dart
 final numbers = <int>[1, 2, 3];
@@ -309,15 +342,16 @@ print(numbers.first); // 1
 numbers.first = 10;
 print(numbers.first); // 10
 numbers.clear();
-numbers.first; // Throws.
+numbers.first; // 抛出异常。
 ```
 
 ### last
-The last element of the list.
 
-The list must be non-empty when accessing its last element.
+列表的最后一个元素。
 
-The last element of a list can be modified, unlike an [Iterable]. A `list.last` is equivalent to `theList[theList.length - 1]`, both for getting and setting the value.
+访问列表的最后一个元素时，该列表必须非空。
+
+与 [Iterable] 不同，列表的最后一个元素是可以修改的。无论是获取还是设置该值，`list.last` 都等价于 `theList[theList.length - 1]`。
 
 ```dart
 final numbers = <int>[1, 2, 3];
@@ -325,23 +359,26 @@ print(numbers.last); // 3
 numbers.last = 10;
 print(numbers.last); // 10
 numbers.clear();
-numbers.last; // Throws.
+numbers.last; // 抛出异常。
 ```
 
 ### length
-no setter
-The number of objects in this list.
 
-The valid indices for a list are `0` through `length - 1`.
+no setter
+此列表中对象的个数。
+
+对列表而言，有效索引范围是 `0` 到 `length - 1`。
+
 ```dart
 final numbers = <int>[1, 2, 3];
 print(numbers.length); // 3
 ```
 
 ### length
-Setting the `length` changes the number of elements in the list.
 
-The list must be growable. If [newLength] is greater than current length, new entries are initialized to `null`, so [newLength] must not be greater than the current length if the element type [E] is non-nullable.
+设置 `length` 会改变列表中元素的个数。
+
+该列表必须是可增长的。如果 [newLength] 大于当前长度，新增的条目会被初始化为 `null`；因此如果元素类型 [E] 是非空的，[newLength] 就不能大于当前长度。
 
 ```dart
 final maybeNumbers = <int?>[1, null, 3];
@@ -353,12 +390,14 @@ print(maybeNumbers); // [1, null]
 final numbers = <int>[1, 2, 3];
 numbers.length = 1;
 print(numbers); // [1]
-numbers.length = 5; // Throws, cannot add `null`s.
+numbers.length = 5; // 抛出异常，不能添加 `null`。
 ```
 
 ### reversed
+
 no setter
-An [Iterable] of the objects in this list in reverse order.
+此列表中各对象按逆序排列组成的 [Iterable]。
+
 ```dart
 final numbers = <String>['two', 'three', 'four'];
 final reverseOrder = numbers.reversed;
@@ -373,9 +412,9 @@ print(reverseOrder.toList()); // [four, three, two]
 void add(E value)
 ```
 
-Adds [value] to the end of this list, extending the length by one.
+将 [value] 添加到此列表末尾，长度增加一。
 
-The list must be growable.
+该列表必须是可增长的。
 
 ```dart
 final numbers = <int>[1, 2, 3];
@@ -389,9 +428,9 @@ print(numbers); // [1, 2, 3, 4]
 void addAll(Iterable<E> iterable)
 ```
 
-Appends all objects of [iterable] to the end of this list.
+将 [iterable] 的所有对象追加到此列表末尾。
 
-Extends the length of the list by the number of objects in [iterable]. The list must be growable.
+将该列表的长度增加 [iterable] 中的对象个数。该列表必须是可增长的。
 
 ```dart
 final numbers = <int>[1, 2, 3];
@@ -405,9 +444,10 @@ print(numbers); // [1, 2, 3, 4, 5, 6]
 Map<int, E> asMap()
 ```
 
-An unmodifiable [Map] view of this list.
+此列表的一个不可修改的 [Map] 视图。
 
-The map uses the indices of this list as keys and the corresponding objects as values. The `Map.keys` [Iterable] iterates the indices of this list in numerical order.
+该映射以此列表的索引为键，以对应的对象为值。`Map.keys` 这个 [Iterable] 按数值顺序迭代此列表的索引。
+
 ```dart
 var words = <String>['fee', 'fi', 'fo', 'fum'];
 var map = words.asMap();  // {0: fee, 1: fi, 2: fo, 3: fum}
@@ -420,15 +460,15 @@ map.keys.toList(); // [0, 1, 2, 3]
 List<R> cast()
 ```
 
-Returns a view of this list as a list of [R] instances.
+返回此列表作为 [R] 实例列表的一个视图。
 
-If this list contains only instances of [R], all read operations will work correctly. If any operation tries to read an element that is not an instance of [R], the access will throw instead.
+如果此列表只包含 [R] 的实例，所有读取操作都能正确工作。如果任何操作尝试读取一个不是 [R] 实例的元素，该访问就会抛出异常。
 
-Elements added to the list (e.g., by using [add] or [addAll]) must be instances of [R] to be valid arguments to the adding function, and they must also be instances of [E] to be accepted by this list as well.
+添加到列表的元素（例如通过 [add] 或 [addAll]）必须是 [R] 的实例，才能作为添加函数的有效参数；同时它们也必须是 [E] 的实例，才能被此列表接受。
 
-Methods which accept `Object?` as argument, like [contains] and [remove], will pass the argument directly to the this list's method without any checks. That means that you can do `listOfStrings.cast<int>().remove("a")` successfully, even if it looks like it shouldn't have any effect.
+接受 `Object?` 作为参数的方法（如 [contains] 和 [remove]），会将该参数不做任何检查地直接传给此列表的方法。这意味着即使看起来不应该有任何效果，`listOfStrings.cast<int>().remove("a")` 也能成功执行。
 
-Typically implemented as `List.castFrom<E, R>(this)`.
+通常实现为 `List.castFrom<E, R>(this)`。
 
 ### clear
 
@@ -436,9 +476,9 @@ Typically implemented as `List.castFrom<E, R>(this)`.
 void clear()
 ```
 
-Removes all objects from this list; the length of the list becomes zero.
+移除此列表中的所有对象；该列表的长度变为零。
 
-The list must be growable.
+该列表必须是可增长的。
 
 ```dart
 final numbers = <int>[1, 2, 3];
@@ -453,15 +493,16 @@ print(numbers); // []
 void fillRange(int start, int end, [E? fillValue])
 ```
 
-Overwrites a range of elements with [fillValue].
+用 [fillValue] 覆盖一段范围内的元素。
 
-Sets the positions greater than or equal to [start] and less than [end], to [fillValue].
+将所有大于等于 [start] 且小于 [end] 的位置设置为 [fillValue]。
 
-The provided range, given by [start] and [end], must be valid. A range from [start] to [end] is valid if 0 ≤ `start` ≤ `end` ≤ [length]. An empty range (with `end == start`) is valid.
+由 [start] 和 [end] 给出的范围必须有效。如果 0 ≤ `start` ≤ `end` ≤ [length]，从 [start] 到 [end] 的范围就是有效的。空范围（`end == start`）也是有效的。
 
-If the element type is not nullable, the [fillValue] must be provided and must be non-`null`.
+如果元素类型不可为空，则必须提供 [fillValue]，且不能为 `null`。
 
-Example:
+示例：
+
 ```dart
 final words = List.filled(5, 'old');
 print(words); // [old, old, old, old, old]
@@ -475,13 +516,14 @@ print(words); // [old, new, new, old, old]
 Iterable<E> getRange(int start, int end)
 ```
 
-Creates an [Iterable] that iterates over a range of elements.
+创建一个遍历一段范围内元素的 [Iterable]。
 
-The returned iterable iterates over the elements of this list with positions greater than or equal to [start] and less than [end].
+返回的可迭代对象遍历此列表中位置大于等于 [start] 且小于 [end] 的元素。
 
-The provided range, [start] and [end], must be valid at the time of the call. A range from [start] to [end] is valid if 0 ≤ `start` ≤ `end` ≤ [length]. An empty range (with `end == start`) is valid.
+调用时给出的范围 [start] 和 [end] 必须有效。如果 0 ≤ `start` ≤ `end` ≤ [length]，从 [start] 到 [end] 的范围就是有效的。空范围（`end == start`）也是有效的。
 
-The returned [Iterable] behaves like `skip(start).take(end - start)`. That is, it does *not* break if this list changes size, it just ends early if it reaches the end of the list early (if `end`, or even `start`, becomes greater than [length]).
+返回的 [Iterable] 的行为类似 `skip(start).take(end - start)`。也就是说，如果此列表大小发生变化，它 _不会_ 出错，只是如果提前到达列表末尾（即 `end`，甚至 `start`，超过了 [length]），就会提前结束。
+
 ```dart
 final colors = <String>['red', 'green', 'blue', 'orange', 'pink'];
 final firstRange = colors.getRange(0, 3);
@@ -497,16 +539,19 @@ print(secondRange.join(', ')); // blue, orange, pink
 int indexOf(E element, [int start = 0])
 ```
 
-The first index of [element] in this list.
+[element] 在此列表中的第一个索引。
 
-Searches the list from index [start] to the end of the list. The first time an object `o` is encountered so that `o == element`, the index of `o` is returned.
+从索引 [start] 开始搜索到列表末尾。一旦遇到满足 `o == element` 的对象 `o`，就返回该 `o` 的索引。
+
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
 print(notes.indexOf('re')); // 1
 
 final indexWithStart = notes.indexOf('re', 2); // 3
 ```
-Returns -1 if [element] is not found.
+
+如果找不到 [element]，返回 -1。
+
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
 final index = notes.indexOf('fa'); // -1
@@ -518,9 +563,9 @@ final index = notes.indexOf('fa'); // -1
 int indexWhere(bool test(E element), [int start = 0])
 ```
 
-The first index in the list that satisfies the provided [test].
+列表中满足所提供的 [test] 的第一个索引。
 
-Searches the list from index [start] to the end of the list. The first time an object `o` is encountered so that `test(o)` is true, the index of `o` is returned.
+从索引 [start] 开始搜索到列表末尾。一旦遇到满足 `test(o)` 为 true 的对象 `o`，就返回该 `o` 的索引。
 
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
@@ -528,7 +573,8 @@ final first = notes.indexWhere((note) => note.startsWith('r')); // 1
 final second = notes.indexWhere((note) => note.startsWith('r'), 2); // 3
 ```
 
-Returns -1 if [element] is not found.
+如果找不到 [element]，返回 -1。
+
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
 final index = notes.indexWhere((note) => note.startsWith('k')); // -1
@@ -540,11 +586,11 @@ final index = notes.indexWhere((note) => note.startsWith('k')); // -1
 void insert(int index, E element)
 ```
 
-Inserts [element] at position [index] in this list.
+在此列表的位置 [index] 处插入 [element]。
 
-This increases the length of the list by one and shifts all objects at or after the index towards the end of the list.
+这会使列表长度增加一，并将该索引处及之后的所有对象向列表末尾方向移动。
 
-The list must be growable. The [index] value must be non-negative and no greater than [length].
+该列表必须是可增长的。[index] 值必须是非负数，且不能大于 [length]。
 
 ```dart
 final numbers = <int>[1, 2, 3, 4];
@@ -559,11 +605,12 @@ print(numbers); // [1, 2, 10, 3, 4]
 void insertAll(int index, Iterable<E> iterable)
 ```
 
-Inserts all objects of [iterable] at position [index] in this list.
+在此列表的位置 [index] 处插入 [iterable] 的所有对象。
 
-This increases the length of the list by the length of [iterable] and shifts all later objects towards the end of the list.
+这会使列表长度增加 [iterable] 的长度，并将该位置之后的所有对象向列表末尾方向移动。
 
-The list must be growable. The [index] value must be non-negative and no greater than [length].
+该列表必须是可增长的。[index] 值必须是非负数，且不能大于 [length]。
+
 ```dart
 final numbers = <int>[1, 2, 3, 4];
 final insertItems = [10, 11];
@@ -577,22 +624,27 @@ print(numbers); // [1, 2, 10, 11, 3, 4]
 int lastIndexOf(E element, [int? start])
 ```
 
-The last index of [element] in this list.
+[element] 在此列表中的最后一个索引。
 
-Searches the list backwards from index [start] to 0.
+从索引 [start] 开始向后搜索到 0。
 
-The first time an object `o` is encountered so that `o == element`, the index of `o` is returned.
+一旦遇到满足 `o == element` 的对象 `o`，就返回该 `o` 的索引。
+
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
 const startIndex = 2;
 final index = notes.lastIndexOf('re', startIndex); // 1
 ```
-If [start] is not provided, this method searches from the end of the list.
+
+如果未提供 [start]，此方法会从列表末尾开始搜索。
+
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
 final index = notes.lastIndexOf('re'); // 3
 ```
-Returns -1 if [element] is not found.
+
+如果找不到 [element]，返回 -1。
+
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
 final index = notes.lastIndexOf('fa'); // -1
@@ -604,9 +656,9 @@ final index = notes.lastIndexOf('fa'); // -1
 int lastIndexWhere(bool test(E element), [int? start])
 ```
 
-The last index in the list that satisfies the provided [test].
+列表中满足所提供的 [test] 的最后一个索引。
 
-Searches the list from index [start] to 0. The first time an object `o` is encountered so that `test(o)` is true, the index of `o` is returned. If [start] is omitted, it defaults to the [length] of the list.
+从索引 [start] 开始搜索到 0。一旦遇到满足 `test(o)` 为 true 的对象 `o`，就返回该 `o` 的索引。如果省略 [start]，默认为该列表的 [length]。
 
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
@@ -615,7 +667,8 @@ final second = notes.lastIndexWhere((note) => note.startsWith('r'),
     2); // 1
 ```
 
-Returns -1 if [element] is not found.
+如果找不到 [element]，返回 -1。
+
 ```dart
 final notes = <String>['do', 're', 'mi', 're'];
 final index = notes.lastIndexWhere((note) => note.startsWith('k'));
@@ -628,19 +681,21 @@ print(index); // -1
 bool remove(Object? value)
 ```
 
-Removes the first occurrence of [value] from this list.
+从此列表中移除第一次出现的 [value]。
 
-Returns true if [value] was in the list, false otherwise. The list must be growable.
+如果 [value] 曾在列表中，返回 true，否则返回 false。该列表必须是可增长的。
 
 ```dart
 final parts = <String>['head', 'shoulders', 'knees', 'toes'];
 final retVal = parts.remove('head'); // true
 print(parts); // [shoulders, knees, toes]
 ```
-The method has no effect if [value] was not in the list.
+
+如果 [value] 原本不在列表中，此方法不产生任何效果。
+
 ```dart
 final parts = <String>['shoulders', 'knees', 'toes'];
-// Note: 'head' has already been removed.
+// 注意："head" 已被移除过一次。
 final retVal = parts.remove('head'); // false
 print(parts); // [shoulders, knees, toes]
 ```
@@ -651,13 +706,14 @@ print(parts); // [shoulders, knees, toes]
 E removeAt(int index)
 ```
 
-Removes the object at position [index] from this list.
+从此列表中移除位置 [index] 处的对象。
 
-This method reduces the length of `this` by one and moves all later objects down by one position.
+此方法会使 `this` 的长度减一，并将之后的所有对象都向前移动一个位置。
 
-Returns the removed value.
+返回被移除的值。
 
-The [index] must be in the range `0 ≤ index < length`. The list must be growable.
+[index] 必须在 `0 ≤ index < length` 范围内。该列表必须是可增长的。
+
 ```dart
 final parts = <String>['head', 'shoulder', 'knees', 'toes'];
 final retVal = parts.removeAt(2); // knees
@@ -670,9 +726,10 @@ print(parts); // [head, shoulder, toes]
 E removeLast()
 ```
 
-Removes and returns the last object in this list.
+移除并返回此列表中最后一个对象。
 
-The list must be growable and non-empty.
+该列表必须是可增长的且非空。
+
 ```dart
 final parts = <String>['head', 'shoulder', 'knees', 'toes'];
 final retVal = parts.removeLast(); // toes
@@ -685,13 +742,14 @@ print(parts); // [head, shoulder, knees]
 void removeRange(int start, int end)
 ```
 
-Removes a range of elements from the list.
+从列表中移除一段范围内的元素。
 
-Removes the elements with positions greater than or equal to [start] and less than [end], from the list. This reduces the list's length by `end - start`.
+移除列表中位置大于等于 [start] 且小于 [end] 的元素。这会使列表长度减少 `end - start`。
 
-The provided range, given by [start] and [end], must be valid. A range from [start] to [end] is valid if 0 ≤ `start` ≤ `end` ≤ [length]. An empty range (with `end == start`) is valid.
+由 [start] 和 [end] 给出的范围必须有效。如果 0 ≤ `start` ≤ `end` ≤ [length]，从 [start] 到 [end] 的范围就是有效的。空范围（`end == start`）也是有效的。
 
-The list must be growable.
+该列表必须是可增长的。
+
 ```dart
 final numbers = <int>[1, 2, 3, 4, 5];
 numbers.removeRange(1, 4);
@@ -704,15 +762,17 @@ print(numbers); // [1, 5]
 void removeWhere(bool test(E element))
 ```
 
-Removes all objects from this list that satisfy [test].
+从此列表中移除所有满足 [test] 的对象。
 
-An object `o` satisfies [test] if `test(o)` is true.
+如果 `test(o)` 为 true，则对象 `o` 满足 [test]。
+
 ```dart
 final numbers = <String>['one', 'two', 'three', 'four'];
 numbers.removeWhere((item) => item.length == 3);
 print(numbers); // [three, four]
 ```
-The list must be growable.
+
+该列表必须是可增长的。
 
 ### replaceRange
 
@@ -720,18 +780,21 @@ The list must be growable.
 void replaceRange(int start, int end, Iterable<E> replacements)
 ```
 
-Replaces a range of elements with the elements of [replacements].
+用 [replacements] 的元素替换一段范围内的元素。
 
-Removes the objects in the range from [start] to [end], then inserts the elements of [replacements] at [start].
+先移除从 [start] 到 [end] 范围内的对象，然后在 [start] 处插入 [replacements] 的元素。
+
 ```dart
 final numbers = <int>[1, 2, 3, 4, 5];
 final replacements = [6, 7];
 numbers.replaceRange(1, 4, replacements);
 print(numbers); // [1, 6, 7, 5]
 ```
-The provided range, given by [start] and [end], must be valid. A range from [start] to [end] is valid if 0 ≤ `start` ≤ `end` ≤ [length]. An empty range (with `end == start`) is valid.
 
-The operation `list.replaceRange(start, end, replacements)` is roughly equivalent to:
+由 [start] 和 [end] 给出的范围必须有效。如果 0 ≤ `start` ≤ `end` ≤ [length]，从 [start] 到 [end] 的范围就是有效的。空范围（`end == start`）也是有效的。
+
+操作 `list.replaceRange(start, end, replacements)` 大致等价于：
+
 ```dart
 final numbers = <int>[1, 2, 3, 4, 5];
 numbers.removeRange(1, 4);
@@ -739,9 +802,10 @@ final replacements = [6, 7];
 numbers.insertAll(1, replacements);
 print(numbers); // [1, 6, 7, 5]
 ```
-but may be more efficient.
 
-The list must be growable. This method does not work on fixed-length lists, even when [replacements] has the same number of elements as the replaced range. In that case use [setRange] instead.
+但可能更高效。
+
+该列表必须是可增长的。此方法不适用于定长列表，即使 [replacements] 与被替换范围的元素个数相同也不行。在那种情况下应改用 [setRange]。
 
 ### retainWhere
 
@@ -749,15 +813,17 @@ The list must be growable. This method does not work on fixed-length lists, even
 void retainWhere(bool test(E element))
 ```
 
-Removes all objects from this list that fail to satisfy [test].
+从此列表中移除所有不满足 [test] 的对象。
 
-An object `o` satisfies [test] if `test(o)` is true.
+如果 `test(o)` 为 true，则对象 `o` 满足 [test]。
+
 ```dart
 final numbers = <String>['one', 'two', 'three', 'four'];
 numbers.retainWhere((item) => item.length == 3);
 print(numbers); // [one, two]
 ```
-The list must be growable.
+
+该列表必须是可增长的。
 
 ### setAll
 
@@ -765,15 +831,16 @@ The list must be growable.
 void setAll(int index, Iterable<E> iterable)
 ```
 
-Overwrites elements with the objects of [iterable].
+用 [iterable] 的对象覆盖元素。
 
-The elements of [iterable] are written into this list, starting at position [index]. This operation does not increase the length of the list.
+[iterable] 的元素从位置 [index] 开始写入此列表。此操作不会增大列表的长度。
 
-The [index] must be non-negative and no greater than [length].
+[index] 必须是非负数，且不能大于 [length]。
 
-The [iterable] must not have more elements than what can fit from [index] to [length].
+[iterable] 的元素个数不能超过从 [index] 到 [length] 所能容纳的数量。
 
-If `iterable` is based on this list, its values may change _during_ the `setAll` operation.
+如果 `iterable` 依赖于此列表，其值可能在 `setAll` 操作 _过程中_ 发生变化。
+
 ```dart
 final list = <String>['a', 'b', 'c', 'd'];
 list.setAll(1, ['bee', 'sea']);
@@ -791,25 +858,26 @@ void setRange(
 ])
 ```
 
-Writes some elements of [iterable] into a range of this list.
+将 [iterable] 的部分元素写入此列表的一段范围。
 
-Copies the objects of [iterable], skipping [skipCount] objects first, into the range from [start], inclusive, to [end], exclusive, of this list.
+先跳过 [iterable] 的前 [skipCount] 个对象，然后将其余对象复制到此列表从 [start]（含）到 [end]（不含）的范围中。
+
 ```dart
 final list1 = <int>[1, 2, 3, 4];
 final list2 = <int>[5, 6, 7, 8, 9];
-// Copies the 4th and 5th items in list2 as the 2nd and 3rd items
-// of list1.
+// 将 list2 的第 4 项和第 5 项复制为 list1 的第 2 项和第 3 项。
 const skipCount = 3;
 list1.setRange(1, 3, list2, skipCount);
 print(list1); // [1, 8, 9, 4]
 ```
-The provided range, given by [start] and [end], must be valid. A range from [start] to [end] is valid if 0 ≤ `start` ≤ `end` ≤ [length]. An empty range (with `end == start`) is valid.
 
-The [iterable] must have enough objects to fill the range from `start` to `end` after skipping [skipCount] objects.
+由 [start] 和 [end] 给出的范围必须有效。如果 0 ≤ `start` ≤ `end` ≤ [length]，从 [start] 到 [end] 的范围就是有效的。空范围（`end == start`）也是有效的。
 
-If `iterable` is this list, the operation correctly copies the elements originally in the range from `skipCount` to `skipCount + (end - start)` to the range `start` to `end`, even if the two ranges overlap.
+跳过 [skipCount] 个对象之后，[iterable] 必须还有足够的对象来填满从 `start` 到 `end` 的范围。
 
-If `iterable` depends on this list in some other way, no guarantees are made.
+如果 `iterable` 就是此列表本身，该操作会正确地将原本位于 `skipCount` 到 `skipCount + (end - start)` 范围内的元素复制到 `start` 到 `end` 的范围内，即使这两个范围有重叠也是如此。
+
+如果 `iterable` 以其他方式依赖于此列表，则不作任何保证。
 
 ### shuffle
 
@@ -817,11 +885,12 @@ If `iterable` depends on this list in some other way, no guarantees are made.
 void shuffle([Random? random])
 ```
 
-Shuffles the elements of this list randomly.
+随机打乱此列表中元素的顺序。
+
 ```dart
 final numbers = <int>[1, 2, 3, 4, 5];
 numbers.shuffle();
-print(numbers); // [1, 3, 4, 5, 2] OR some other random result.
+print(numbers); // [1, 3, 4, 5, 2] 或其他某种随机结果。
 ```
 
 ### sort
@@ -830,28 +899,33 @@ print(numbers); // [1, 3, 4, 5, 2] OR some other random result.
 void sort([int compare(E a, E b)?])
 ```
 
-Sorts this list according to the order specified by the [compare] function.
+按 [compare] 函数指定的顺序对此列表排序。
 
-The [compare] function must act as a [Comparator].
+[compare] 函数必须表现得像一个 [Comparator]。
+
 ```dart
 final numbers = <String>['two', 'three', 'four'];
-// Sort from shortest to longest.
+// 按从短到长排序。
 numbers.sort((a, b) => a.length.compareTo(b.length));
 print(numbers); // [two, four, three]
 ```
-The default [List] implementations use [Comparable.compare] if [compare] is omitted.
+
+如果省略 [compare]，默认的 [List] 实现会使用 [Comparable.compare]。
+
 ```dart
 final numbers = <int>[13, 2, -11, 0];
 numbers.sort();
 print(numbers); // [-11, 0, 2, 13]
 ```
-In that case, the elements of the list must be [Comparable] to each other.
 
-A [Comparator] may compare objects as equal (return zero), even if they are distinct objects. The sort function is not guaranteed to be stable, so distinct objects that compare as equal may occur in any order in the result:
+在这种情况下，列表中的元素彼此之间必须是 [Comparable] 的。
+
+[Comparator] 可能会把两个不同的对象比较为相等（返回零）。排序函数不保证是稳定的，因此比较为相等的不同对象，在结果中可能以任意顺序出现：
+
 ```dart
 final numbers = <String>['one', 'two', 'three', 'four'];
 numbers.sort((a, b) => a.length.compareTo(b.length));
-print(numbers); // [one, two, four, three] OR [two, one, four, three]
+print(numbers); // [one, two, four, three] 或 [two, one, four, three]
 ```
 
 ### sublist
@@ -860,23 +934,23 @@ print(numbers); // [one, two, four, three] OR [two, one, four, three]
 List<E> sublist(int start, [int? end])
 ```
 
-Returns a new list containing the elements between [start] and [end].
+返回一个包含 [start] 到 [end] 之间元素的新列表。
 
-The new list is a `List<E>` containing the elements of this list at positions greater than or equal to [start] and less than [end] in the same order as they occur in this list.
+新列表是一个 `List<E>`，包含此列表中位置大于等于 [start] 且小于 [end] 的元素，顺序与它们在此列表中出现的顺序相同。
 
 ```dart
 final colors = <String>['red', 'green', 'blue', 'orange', 'pink'];
 print(colors.sublist(1, 3)); // [green, blue]
 ```
 
-If [end] is omitted, it defaults to the [length] of this list.
+如果省略 [end]，默认为此列表的 [length]。
 
 ```dart
 final colors = <String>['red', 'green', 'blue', 'orange', 'pink'];
 print(colors.sublist(3)); // [orange, pink]
 ```
 
-The `start` and `end` positions must satisfy the relations 0 ≤ `start` ≤ `end` ≤ [length]. If `end` is equal to `start`, then the returned list is empty.
+`start` 和 `end` 位置必须满足 0 ≤ `start` ≤ `end` ≤ [length] 的关系。如果 `end` 等于 `start`，返回的列表就是空的。
 
 ## 操作符
 
@@ -886,11 +960,11 @@ The `start` and `end` positions must satisfy the relations 0 ≤ `start` ≤ `en
 List<E> operator +(List<E> other)
 ```
 
-Returns the concatenation of this list and [other].
+返回此列表与 [other] 的连接结果。
 
-Returns a new list containing the elements of this list followed by the elements of [other].
+返回一个新列表，其中先包含此列表的元素，然后是 [other] 的元素。
 
-The default behavior is to return a normal growable list. Some list types may choose to return a list of the same type as themselves (see [Uint8List.+]);
+默认行为是返回一个普通的可增长列表。某些列表类型可能会选择返回与自身相同类型的列表（参见 [Uint8List.+]）。
 
 ### ==
 
@@ -898,9 +972,9 @@ The default behavior is to return a normal growable list. Some list types may ch
 bool operator ==(Object other)
 ```
 
-Whether this list is equal to [other].
+此列表是否与 [other] 相等。
 
-Lists are, by default, only equal to themselves. Even if [other] is also a list, the equality comparison does not compare the elements of the two lists.
+默认情况下，列表只与其自身相等。即使 [other] 也是一个列表，相等性比较也不会比较这两个列表的元素。
 
 ### []
 
@@ -908,9 +982,9 @@ Lists are, by default, only equal to themselves. Even if [other] is also a list,
 E operator [](int index)
 ```
 
-The object at the given [index] in the list.
+列表中给定 [index] 处的对象。
 
-The [index] must be a valid index of this list, which means that `index` must be non-negative and less than [length].
+[index] 必须是此列表的一个有效索引，即 `index` 必须是非负数，且小于 [length]。
 
 ### []=
 
@@ -918,7 +992,6 @@ The [index] must be a valid index of this list, which means that `index` must be
 void operator []=(int index, E value)
 ```
 
-Sets the value at the given [index] in the list to [value].
+将列表中给定 [index] 处的值设置为 [value]。
 
-The [index] must be a valid index of this list, which means that `index` must be non-negative and less than [length].
-
+[index] 必须是此列表的一个有效索引，即 `index` 必须是非负数，且小于 [length]。

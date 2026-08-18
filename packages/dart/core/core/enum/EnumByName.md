@@ -3,15 +3,17 @@ title: EnumByName
 slug: EnumByName-extension
 ---
 
-Access enum values by name.
+按名称访问枚举值。
 
-Extensions on a collection of enum values, intended for use on the `values` list of an enum type, which allows looking up a value by its name.
+这是对一组枚举值的扩展，用于枚举类型的 `values` 列表，允许按名称查找值。
 
-Since enum classes are expected to be relatively small, lookup of [byName] is performed by linearly iterating through the values and comparing their name to the provided name. If a more efficient lookup is needed, perhaps because the lookup operation happens very often, consider building a map instead using [asNameMap]:
+由于枚举类通常规模较小，[byName] 的查找通过线性遍历所有值并比较其名称与给定名称来完成。如果需要更高效的查找（比如查找操作非常频繁），可以考虑改用 [asNameMap] 构建一个映射：
+
 ```dart
 static myEnumNameMap = MyEnum.values.asNameMap();
 ```
-and then use that for lookups.
+
+然后使用该映射进行查找。
 
 ## 实例方法
 
@@ -21,9 +23,9 @@ and then use that for lookups.
 Map<String, T> asNameMap()
 ```
 
-Creates a map from the names of enum values to the values.
+创建一个从枚举值名称到值本身的映射。
 
-The collection that this method is called on is expected to have enums with distinct names, like the `values` list of an enum class. Only one value for each name can occur in the created map, so if two or more enum values have the same name (either being the same value, or being values of different enum type), at most one of them will be represented in the returned map.
+调用此方法的集合应包含名称互不相同的枚举，就像枚举类的 `values` 列表那样。生成的映射中每个名称最多只能对应一个值，因此如果有两个或更多枚举值同名（无论是同一个值，还是不同枚举类型的值），返回的映射中最多只会保留其中一个。
 
 ### byName
 
@@ -31,7 +33,6 @@ The collection that this method is called on is expected to have enums with dist
 T byName(String name)
 ```
 
-Finds the enum value in this list with name [name].
+在此列表中查找名称为 [name] 的枚举值。
 
-Goes through this collection looking for an enum with name [name], as reported by [EnumName.name]. Returns the first value with the given name. Such a value must be found.
-
+遍历此集合，查找名称（由 [EnumName.name] 报告）为 [name] 的枚举。返回第一个匹配该名称的值。必须能找到这样一个值。

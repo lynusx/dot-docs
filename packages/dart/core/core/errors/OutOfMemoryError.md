@@ -3,5 +3,4 @@ title: OutOfMemoryError
 slug: OutOfMemoryError-class
 ---
 
-Error that the platform can use in case of memory shortage.
-
+平台在内存不足时可以使用的错误。

@@ -3,11 +3,10 @@ title: StateError
 slug: StateError-class
 ---
 
-The operation was not allowed by the current state of the object.
+该操作因对象当前的状态而不被允许。
 
-Should be used when this particular object is currently in a state which doesn't support the requested operation, but other similar objects might, or the object itself can later change its state to one which supports the operation.
+当某个特定对象当前处于不支持所请求操作的状态，但其他类似对象可能支持，或该对象本身之后可以切换到支持该操作的状态时，应使用此错误。
 
-Example: Asking for `list.first` on a currently empty list. If the operation is never supported by this object or class, consider using [UnsupportedError] instead.
+示例：对当前为空的列表调用 `list.first`。如果该操作从未被此对象或此类支持过，请考虑改用 [UnsupportedError]。
 
-This is a generic error used for a variety of different erroneous actions. The message should be descriptive.
-
+这是一种通用错误，用于表示各种不同的错误操作，其消息应具有描述性。

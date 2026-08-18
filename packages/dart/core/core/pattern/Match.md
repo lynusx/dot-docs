@@ -3,11 +3,12 @@ title: Match
 slug: Match-class
 ---
 
-A result from searching within a string.
+在字符串中搜索得到的结果。
 
-A `Match` or an [Iterable] of `Match` objects is returned from the [Pattern] matching methods ([Pattern.allMatches] and [Pattern.matchAsPrefix]).
+[Pattern] 的匹配方法（[Pattern.allMatches] 和 [Pattern.matchAsPrefix]）会返回一个 `Match` 或 `Match` 对象的 [Iterable]。
 
-The following example finds all matches of a [RegExp] in a [String] and iterates through the returned iterable of `Match` objects.
+以下示例在 [String] 中查找 [RegExp] 的所有匹配项，并迭代返回的 `Match` 对象可迭代集合。
+
 ```dart
 final regExp = RegExp(r'(\w+)');
 const string = 'Parse my string';
@@ -17,37 +18,45 @@ for (final m in matches) {
   print(match);
 }
 ```
-The output of the example is:
+
+该示例的输出为：
+
 ```
 Parse
 my
 string
 ```
-Some patterns, regular expressions in particular, may record substrings that were part of the matching. These are called _groups_ in the `Match` object. Some patterns may never have any groups, and their matches always have zero [groupCount].
+
+某些模式（尤其是正则表达式）可能会记录参与匹配的子字符串，这些子字符串在 `Match` 对象中被称为 _分组（groups）_。有些模式可能永远没有任何分组，此时它们的匹配结果的 [groupCount] 始终为零。
 
 ## 实例属性
 
 ### end
+
 no setter
-The index in the string after the last character of the match.
+匹配项最后一个字符之后在字符串中的索引位置。
 
 ### groupCount
-no setter
-Returns the number of captured groups in the match.
 
-Some patterns may capture parts of the input that was used to compute the full match. This is the number of captured groups, which is also the maximal allowed argument to the [group] method.
+no setter
+返回匹配中捕获分组的数量。
+
+某些模式可能会捕获用于计算完整匹配的输入部分，这就是捕获分组的数量，也是 [group] 方法允许传入的最大参数值。
 
 ### input
+
 no setter
-The string on which this match was computed.
+计算此匹配所依据的字符串。
 
 ### pattern
+
 no setter
-The pattern used to search in [input].
+用于在 [input] 中搜索的模式。
 
 ### start
+
 no setter
-The index in the string where the match starts.
+匹配项在字符串中开始的索引位置。
 
 ## 实例方法
 
@@ -57,11 +66,12 @@ The index in the string where the match starts.
 String? group(int group)
 ```
 
-The string matched by the given [group].
+给定 [group] 匹配到的字符串。
 
-If [group] is 0, returns the entire match of the pattern.
+如果 [group] 为 0，返回该模式的完整匹配结果。
 
-The result may be `null` if the pattern didn't assign a value to it as part of this match.
+如果模式在此次匹配中没有为该分组赋值，结果可能为 `null`。
+
 ```dart import:convert
 
 final string = '[00:13.37] This is a chat message.';
@@ -80,9 +90,10 @@ final text = jsonEncode(match.group(4)!); // 'This is a chat message.'
 List<String?> groups(List<int> groupIndices)
 ```
 
-A list of the groups with the given indices.
+给定索引列表所对应的分组列表。
 
-The list contains the strings returned by [group] for each index in [groupIndices].
+该列表包含对 [groupIndices] 中每个索引调用 [group] 所返回的字符串。
+
 ```dart import:convert
 
 final string = '[00:13.37] This is a chat message.';
@@ -100,9 +111,8 @@ final message = jsonEncode(match.groups([1, 2, 3, 4]));
 String? operator [](int group)
 ```
 
-The string matched by the given [group].
+给定 [group] 匹配到的字符串。
 
-If [group] is 0, returns the match of the pattern.
+如果 [group] 为 0，返回该模式的匹配结果。
 
-Short alias for [Match.group].
-
+[Match.group] 的简写别名。

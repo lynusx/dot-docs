@@ -3,21 +3,21 @@ title: Map
 slug: Map-class
 ---
 
-A collection of key/value pairs, from which you retrieve a value using its associated key.
+映射（Map）是一组键/值对的集合，可以通过关联的键检索对应的值。
 
-There is a finite number of keys in the map, and each key has exactly one value associated with it.
+映射中的键数量有限，每个键都恰好关联一个值。
 
-Maps, and their keys and values, can be iterated. The order of iteration is defined by the individual type of map. Examples:
+映射及其键和值都可以被迭代。迭代顺序由具体的映射类型决定。例如：
 
-- The plain [HashMap] is unordered (no order is guaranteed),
-- the [LinkedHashMap] iterates in key insertion order,
-- and a sorted map like [SplayTreeMap] iterates the keys in sorted order.
+- 普通的 [HashMap] 是无序的（不保证任何顺序）；
+- [LinkedHashMap] 按键的插入顺序迭代；
+- 而像 [SplayTreeMap] 这样的有序映射按排序后的顺序迭代键。
 
-It is generally not allowed to modify the map (add or remove keys) while an operation is being performed on the map, for example in functions called during a [forEach] call. Modifying the map while iterating the keys or values may also break the iteration.
+通常不允许在对映射执行操作期间修改映射（添加或删除键），例如在 [forEach] 调用期间被调用的函数中。在迭代键或值时修改映射，也可能破坏迭代过程。
 
-It is generally not allowed to modify the equality of keys (and thus not their hashcode) while they are in the map. Some specialized subtypes may be more permissive, in which case they should document this behavior.
+通常不允许在键位于映射中时修改其相等性（因此也不能修改其哈希码）。某些特化子类型可能允许这样做，此时应在文档中说明该行为。
 
-Key equality must be an equality relation. If the key stored in a map and the key used for lookup do not agree on whether the two are equal, so equality is not *symmetric*, then lookup behavior is unspecified.
+键的相等性必须是一种等价关系。如果映射中存储的键与用于查找的键在两者是否相等这一点上不一致（即相等性不具有 _对称性_），则查找行为是未定义的。
 
 ## 构造函数
 
@@ -27,11 +27,11 @@ Key equality must be an equality relation. If the key stored in a map and the ke
 Map()
 ```
 
-Creates an empty [LinkedHashMap].
+创建一个空的 [LinkedHashMap]。
 
-This constructor is equivalent to the non-const map literal `<K, V>{}`.
+此构造函数等价于非常量的映射字面量 `<K, V>{}`。
 
-A `LinkedHashMap` requires the keys to implement compatible `operator==` and `hashCode`. It iterates in key insertion order.
+`LinkedHashMap` 要求键实现兼容的 `operator==` 和 `hashCode`。它按键的插入顺序迭代。
 
 ### from
 
@@ -39,13 +39,14 @@ A `LinkedHashMap` requires the keys to implement compatible `operator==` and `ha
 Map.from(Map other)
 ```
 
-Creates a [LinkedHashMap] with the same keys and values as [other].
+创建一个与 [other] 具有相同键和值的 [LinkedHashMap]。
 
-The keys must all be instances of [K] and the values of [V]. The [other] map itself can have any type, unlike for [Map.of], and the key and value types are checked (and can fail) at run-time.
+所有键都必须是 [K] 的实例，所有值都必须是 [V] 的实例。与 [Map.of] 不同，[other] 映射本身可以是任意类型，键和值的类型检查在运行时进行（也可能失败）。
 
-Prefer using [Map.of] when possible, and only use `Map.from` to create a new map with more precise types than the original, and when it's known that all the keys and values have those more precise types.
+尽可能优先使用 [Map.of]；只有在需要创建一个类型比原映射更精确的新映射，且已知所有键和值都具有那些更精确的类型时，才使用 `Map.from`。
 
-A `LinkedHashMap` requires the keys to implement compatible `operator==` and `hashCode`. It iterates in key insertion order.
+`LinkedHashMap` 要求键实现兼容的 `operator==` 和 `hashCode`。它按键的插入顺序迭代。
+
 ```dart
 final planets = <num, String>{1: 'Mercury', 2: 'Venus', 3: 'Earth', 4: 'Mars'};
 final mapFrom = Map<int, String>.from(planets);
@@ -58,17 +59,20 @@ print(mapFrom); // {1: Mercury, 2: Venus, 3: Earth, 4: Mars}
 Map.fromEntries(Iterable<MapEntry<K, V>> entries)
 ```
 
-Creates a new map and adds all entries.
+创建一个新映射并添加所有条目。
 
-Returns a new `Map<K, V>` where all entries of [entries] have been added in iteration order.
+返回一个新的 `Map<K, V>`，其中 [entries] 的所有条目都按迭代顺序被添加。
 
-If multiple [entries] have the same key, later occurrences overwrite the value of the earlier ones.
+如果多个 [entries] 具有相同的键，后出现的会覆盖先出现的值。
 
-Equivalent to the map literal:
+等价于以下映射字面量：
+
 ```dart
 <K, V>{for (var e in entries) e.key: e.value}
 ```
-Example:
+
+示例：
+
 ```dart
 final moonCount = <String, int>{'Mercury': 0, 'Venus': 0, 'Earth': 1,
   'Mars': 2, 'Jupiter': 79, 'Saturn': 82, 'Uranus': 27, 'Neptune': 14};
@@ -85,17 +89,20 @@ Map.fromIterable(
 })
 ```
 
-Creates a Map instance in which the keys and values are computed from the [iterable].
+创建一个 Map 实例，其键和值根据 [iterable] 计算得出。
 
-For each element of the [iterable], a key/value pair is computed by applying [key] and [value] respectively to the element of the iterable.
+对于 [iterable] 中的每个元素，分别对该元素应用 [key] 和 [value] 来计算出一个键/值对。
 
-Equivalent to the map literal:
+等价于以下映射字面量：
+
 ```dart
 <K, V>{for (var v in iterable) key(v): value(v)}
 ```
-The literal is generally preferable because it allows for a more precise typing.
 
-The example below creates a new map from a list of integers. The keys of `map` are the `list` values converted to strings, and the values of the `map` are the squares of the `list` values:
+通常更推荐使用字面量形式，因为它能提供更精确的类型。
+
+下面的示例根据一个整数列表创建新映射。`map` 的键是转换为字符串的 `list` 值，`map` 的值是 `list` 值的平方：
+
 ```dart
 final numbers = <int>[1, 2, 3];
 final map = Map<String, int>.fromIterable(numbers,
@@ -103,17 +110,20 @@ final map = Map<String, int>.fromIterable(numbers,
     value: (item) => item * item);
 print(map); // {1: 1, 2: 4, 3: 9}
 ```
-If no values are specified for [key] and [value], the default is the identity function. In that case, the iterable element must be assignable to the key or value type of the created map.
 
-In the following example, the keys and corresponding values of `map` are the `list` values directly:
+如果没有为 [key] 和 [value] 指定值，默认使用恒等函数。此时，可迭代对象的元素必须可赋值给所创建映射的键或值类型。
+
+在下面的示例中，`map` 的键及其对应值直接就是 `list` 的值：
+
 ```dart
 final numbers = <int>[1, 2, 3];
 final map = Map.fromIterable(numbers);
 print(map); // {1: 1, 2: 2, 3: 3}
 ```
-The keys computed by the source [iterable] do not need to be unique. The last occurrence of a key will overwrite the value of any previous occurrence.
 
-The created map is a [LinkedHashMap]. A `LinkedHashMap` requires the keys to implement compatible `operator==` and `hashCode`. It iterates in key insertion order.
+源 [iterable] 计算出的键不需要唯一。键的最后一次出现会覆盖之前所有出现的值。
+
+所创建的映射是一个 [LinkedHashMap]。`LinkedHashMap` 要求键实现兼容的 `operator==` 和 `hashCode`。它按键的插入顺序迭代。
 
 ### fromIterables
 
@@ -121,20 +131,22 @@ The created map is a [LinkedHashMap]. A `LinkedHashMap` requires the keys to imp
 Map.fromIterables(Iterable<K> keys, Iterable<V> values)
 ```
 
-Creates a map associating the given [keys] to the given [values].
+创建一个映射，将给定的 [keys] 与给定的 [values] 一一对应。
 
-The map construction iterates over [keys] and [values] simultaneously, and adds an entry to the map for each pair of key and value.
+映射的构建过程同时迭代 [keys] 和 [values]，并为每一对键值添加一个条目。
+
 ```dart
 final rings = <bool>[false, false, true, true];
 final planets = <String>{'Earth', 'Mars', 'Jupiter', 'Saturn'};
 final map = Map<String, bool>.fromIterables(planets, rings);
 print(map); // {Earth: false, Mars: false, Jupiter: true, Saturn: true}
 ```
-If [keys] contains the same object multiple times, the value of the last occurrence overwrites any previous value.
 
-The two [Iterable]s must have the same length.
+如果 [keys] 中同一个对象出现多次，最后一次出现的值会覆盖之前的值。
 
-The created map is a [LinkedHashMap]. A `LinkedHashMap` requires the keys to implement compatible `operator==` and `hashCode`. It iterates in key insertion order.
+这两个 [Iterable] 的长度必须相同。
+
+所创建的映射是一个 [LinkedHashMap]。`LinkedHashMap` 要求键实现兼容的 `operator==` 和 `hashCode`。它按键的插入顺序迭代。
 
 ### identity
 
@@ -142,11 +154,11 @@ The created map is a [LinkedHashMap]. A `LinkedHashMap` requires the keys to imp
 Map.identity()
 ```
 
-Creates an identity map with the default implementation, [LinkedHashMap].
+创建一个恒等映射（identity map），默认实现为 [LinkedHashMap]。
 
-An identity map uses [identical] for equality and [identityHashCode] for hash codes of keys instead of the intrinsic [Object.==] and [Object.hashCode] of the keys.
+恒等映射使用 [identical] 判断相等性，使用 [identityHashCode] 计算键的哈希码，而不使用键固有的 [Object.==] 和 [Object.hashCode]。
 
-The map iterates in key insertion order.
+该映射按键的插入顺序迭代。
 
 ### of
 
@@ -154,9 +166,10 @@ The map iterates in key insertion order.
 Map.of(Map<K, V> other)
 ```
 
-Creates a [LinkedHashMap] with the same keys and values as [other].
+创建一个与 [other] 具有相同键和值的 [LinkedHashMap]。
 
-A `LinkedHashMap` requires the keys to implement compatible `operator==` and `hashCode`, and it allows `null` as a key. It iterates in key insertion order.
+`LinkedHashMap` 要求键实现兼容的 `operator==` 和 `hashCode`，并且允许 `null` 作为键。它按键的插入顺序迭代。
+
 ```dart
 final planets = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Earth'};
 final mapOf = Map<num, String>.of(planets);
@@ -169,13 +182,14 @@ print(mapOf); // {1: Mercury, 2: Venus, 3: Earth}
 Map.unmodifiable(Map<dynamic, dynamic> other)
 ```
 
-Creates an unmodifiable hash-based map containing the entries of [other].
+创建一个基于哈希的不可修改映射，包含 [other] 的所有条目。
 
-The keys must all be instances of [K] and the values of [V]. The [other] map itself can have any type.
+所有键都必须是 [K] 的实例，所有值都必须是 [V] 的实例。[other] 映射本身可以是任意类型。
 
-The map requires the keys to implement compatible `operator==` and `hashCode`. The created map iterates keys in a fixed order, preserving the order provided by [other].
+该映射要求键实现兼容的 `operator==` 和 `hashCode`。所创建的映射按固定顺序迭代键，并保留 [other] 提供的顺序。
 
-The resulting map behaves like the result of [Map.from], except that the map returned by this constructor is not modifiable.
+生成的映射行为类似于 [Map.from] 的结果，区别在于此构造函数返回的映射不可修改。
+
 ```dart
 final planets = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Earth'};
 final unmodifiableMap = Map.unmodifiable(planets);
@@ -188,11 +202,12 @@ unmodifiableMap[4] = 'Mars'; // Throws
 Map.unmodifiableOf(Map<K, V> other)
 ```
 
-Creates an unmodifiable hash-based map containing the entries of [other].
+创建一个基于哈希的不可修改映射，包含 [other] 的所有条目。
 
-The map requires the keys to implement compatible `operator==` and `hashCode`. The created map iterates keys in a fixed order, preserving the order provided by [other].
+该映射要求键实现兼容的 `operator==` 和 `hashCode`。所创建的映射按固定顺序迭代键，并保留 [other] 提供的顺序。
 
-The resulting map behaves like the result of [Map.of], except that the map returned by this constructor is not modifiable.
+生成的映射行为类似于 [Map.of] 的结果，区别在于此构造函数返回的映射不可修改。
+
 ```dart
 final planets = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Earth'};
 final unmodifiableMap = Map.unmodifiableOf(planets);
@@ -207,53 +222,59 @@ unmodifiableMap[4] = 'Mars'; // Throws
 Map<K2, V2> castFrom(Map<K, V> source)
 ```
 
-Adapts [source] to be a `Map<K2, V2>`.
+将 [source] 适配为一个 `Map<K2, V2>`。
 
-Any time the set would produce a key or value that is not a [K2] or [V2], the access will throw.
+任何时候，如果该映射会产生一个不是 [K2] 类型的键或不是 [V2] 类型的值，访问操作就会抛出异常。
 
-Any time [K2] key or [V2] value is attempted added into the adapted map, the store will throw unless the key is also an instance of [K] and the value is also an instance of [V].
+任何时候尝试向适配后的映射添加 [K2] 类型的键或 [V2] 类型的值，存储操作都会抛出异常，除非该键同时也是 [K] 的实例，且该值同时也是 [V] 的实例。
 
-If all accessed entries of [source] have [K2] keys and [V2] values, and if all entries added to the returned map have [K] keys and [V] values, then the returned map can be used as a `Map<K2, V2>`.
+如果 [source] 中所有被访问的条目都具有 [K2] 类型的键和 [V2] 类型的值，并且添加到返回映射中的所有条目都具有 [K] 类型的键和 [V] 类型的值，那么返回的映射就可以作为 `Map<K2, V2>` 使用。
 
-Methods which accept `Object?` as argument, like [containsKey], [remove] and [operator []], will pass the argument directly to the this map's method without any checks.
+接受 `Object?` 类型参数的方法，例如 [containsKey]、[remove] 和 [operator []]，会将参数直接传递给此映射对应的方法，不做任何检查。
 
 ## 实例属性
 
 ### entries
+
 no setter
-The map entries of this [Map].
+此 [Map] 的映射条目。
 
 ### isEmpty
+
 no setter
-Whether there is no key/value pair in the map.
+此映射中是否没有任何键/值对。
 
 ### isNotEmpty
+
 no setter
-Whether there is at least one key/value pair in the map.
+此映射中是否至少有一个键/值对。
 
 ### keys
+
 no setter
-The keys of this [Map].
+此 [Map] 的所有键。
 
-The returned iterable has efficient `length` and `contains` operations, based on [length] and [containsKey] of the map.
+返回的可迭代对象具有高效的 `length` 和 `contains` 操作，分别基于映射的 [length] 和 [containsKey] 实现。
 
-The order of iteration is defined by the individual `Map` implementation, but must be consistent between changes to the map.
+迭代顺序由具体的 `Map` 实现决定，但在映射发生变化之间必须保持一致。
 
-Modifying the map while iterating the keys may break the iteration.
+在迭代键的过程中修改映射，可能会破坏迭代。
 
 ### length
+
 no setter
-The number of key/value pairs in the map.
+映射中键/值对的数量。
 
 ### values
+
 no setter
-The values of this [Map].
+此 [Map] 的所有值。
 
-The values are iterated in the order of their corresponding keys. This means that iterating [keys] and [values] in parallel will provide matching pairs of keys and values.
+值按照其对应键的顺序进行迭代。这意味着并行迭代 [keys] 和 [values] 时，可以得到相互匹配的键值对。
 
-The returned iterable has an efficient `length` method based on the [length] of the map. Its [Iterable.contains] method is based on `==` comparison.
+返回的可迭代对象具有基于映射 [length] 的高效 `length` 方法。其 [Iterable.contains] 方法基于 `==` 比较实现。
 
-Modifying the map while iterating the values may break the iteration.
+在迭代值的过程中修改映射，可能会破坏迭代。
 
 ## 实例方法
 
@@ -263,11 +284,12 @@ Modifying the map while iterating the values may break the iteration.
 void addAll(Map<K, V> other)
 ```
 
-Adds all key/value pairs of [other] to this map.
+将 [other] 的所有键/值对添加到此映射中。
 
-If a key of [other] is already in this map, its value is overwritten.
+如果 [other] 中的某个键已存在于此映射中，其值会被覆盖。
 
-The operation is equivalent to doing `this[key] = value` for each key and associated value in other. It iterates over [other], which must therefore not change during the iteration.
+此操作等价于对 other 中的每个键及其关联值执行 `this[key] = value`。该操作会迭代 [other]，因此 [other] 在迭代期间不能发生变化。
+
 ```dart
 final planets = <int, String>{1: 'Mercury', 2: 'Earth'};
 planets.addAll({5: 'Jupiter', 6: 'Saturn'});
@@ -280,11 +302,12 @@ print(planets); // {1: Mercury, 2: Earth, 5: Jupiter, 6: Saturn}
 void addEntries(Iterable<MapEntry<K, V>> newEntries)
 ```
 
-Adds all key/value pairs of [newEntries] to this map.
+将 [newEntries] 的所有键/值对添加到此映射中。
 
-If a key of [newEntries] is already in this map, the corresponding value is overwritten.
+如果 [newEntries] 中的某个键已存在于此映射中，对应的值会被覆盖。
 
-The operation is equivalent to doing `this[entry.key] = entry.value` for each [MapEntry] of the iterable.
+此操作等价于对该可迭代对象中的每个 [MapEntry] 执行 `this[entry.key] = entry.value`。
+
 ```dart
 final planets = <int, String>{1: 'Mercury', 2: 'Venus',
   3: 'Earth', 4: 'Mars'};
@@ -303,15 +326,15 @@ print(planets);
 Map<RK, RV> cast()
 ```
 
-Provides a view of this map as having [RK] keys and [RV] instances, if necessary.
+在必要时，提供此映射的一个视图，将其键视为 [RK]、值视为 [RV] 的实例。
 
-If this map is already a `Map<RK, RV>`, it is returned unchanged.
+如果此映射本身已经是 `Map<RK, RV>`，则原样返回。
 
-If this set contains only keys of type [RK] and values of type [RV], all read operations will work correctly. If any operation exposes a non-[RK] key or non-[RV] value, the operation will throw instead.
+如果此映射仅包含 [RK] 类型的键和 [RV] 类型的值，所有读取操作都能正常工作。如果某个操作暴露出非 [RK] 类型的键或非 [RV] 类型的值，该操作会抛出异常。
 
-Entries added to the map must be valid for both a `Map<K, V>` and a `Map<RK, RV>`.
+添加到映射中的条目必须对 `Map<K, V>` 和 `Map<RK, RV>` 都有效。
 
-Methods which accept `Object?` as argument, like [containsKey], [remove] and [operator []], will pass the argument directly to the this map's method without any checks. That means that you can do `mapWithStringKeys.cast<int,int>().remove("a")` successfully, even if it looks like it shouldn't have any effect.
+接受 `Object?` 类型参数的方法，例如 [containsKey]、[remove] 和 [operator []]，会将参数直接传递给此映射对应的方法，不做任何检查。这意味着即使看起来不应该有任何效果，`mapWithStringKeys.cast<int,int>().remove("a")` 也能成功执行。
 
 ### clear
 
@@ -319,9 +342,10 @@ Methods which accept `Object?` as argument, like [containsKey], [remove] and [op
 void clear()
 ```
 
-Removes all entries from the map.
+移除映射中的所有条目。
 
-After this, the map is empty.
+执行后，该映射为空。
+
 ```dart
 final planets = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Earth'};
 planets.clear(); // {}
@@ -333,9 +357,10 @@ planets.clear(); // {}
 bool containsKey(Object? key)
 ```
 
-Whether this map contains the given [key].
+此映射是否包含给定的 [key]。
 
-Returns true if any of the keys in the map are equal to `key` according to the equality used by the map.
+如果映射中存在任意一个键，按映射所用的相等性判断与 `key` 相等，则返回 true。
+
 ```dart
 final moonCount = <String, int>{'Mercury': 0, 'Venus': 0, 'Earth': 1,
   'Mars': 2, 'Jupiter': 79, 'Saturn': 82, 'Uranus': 27, 'Neptune': 14};
@@ -349,9 +374,10 @@ final containsPluto = moonCount.containsKey('Pluto'); // false
 bool containsValue(Object? value)
 ```
 
-Whether this map contains the given [value].
+此映射是否包含给定的 [value]。
 
-Returns true if any of the values in the map are equal to `value` according to the `==` operator.
+如果映射中存在任意一个值，按 `==` 运算符判断与 `value` 相等，则返回 true。
+
 ```dart
 final moonCount = <String, int>{'Mercury': 0, 'Venus': 0, 'Earth': 1,
   'Mars': 2, 'Jupiter': 79, 'Saturn': 82, 'Uranus': 27, 'Neptune': 14};
@@ -365,9 +391,10 @@ final moons82 = moonCount.containsValue(82); // true
 void forEach(void action(K key, V value))
 ```
 
-Applies [action] to each key/value pair of the map.
+对映射中的每个键/值对应用 [action]。
 
-Calling `action` must not add or remove keys from the map.
+调用 `action` 时不得向映射添加或删除键。
+
 ```dart
 final planetsByMass = <num, String>{0.81: 'Venus', 1: 'Earth',
   0.11: 'Mars', 17.15: 'Neptune'};
@@ -387,7 +414,7 @@ planetsByMass.forEach((key, value) {
 Map<K2, V2> map(MapEntry<K2, V2> convert(K key, V value))
 ```
 
-Returns a new map where all entries of this map are transformed by the given [convert] function.
+返回一个新映射，此映射的所有条目都经过给定的 [convert] 函数转换。
 
 ### putIfAbsent
 
@@ -395,11 +422,11 @@ Returns a new map where all entries of this map are transformed by the given [co
 V putIfAbsent(K key, V ifAbsent())
 ```
 
-Look up the value of [key], or add a new entry if it isn't there.
+查找 [key] 对应的值；如果不存在，则添加一个新条目。
 
-Returns the value associated to [key], if there is one. Otherwise calls [ifAbsent] to get a new value, associates [key] to that value, and then returns the new value.
+如果存在与 [key] 关联的值，则返回该值；否则调用 [ifAbsent] 获取一个新值，将 [key] 与该值关联，然后返回这个新值。
 
-That is, if the key is currently in the map, `map.putIfAbsent(key, ifAbsent)` is equivalent to `map[key]`. If the key is not currently in the map, it's instead equivalent to `map[key] = ifAbsent()` (but without any guarantee that the `[]` and `[]=` operators are actually called to achieve that effect).
+也就是说，如果该键当前在映射中，`map.putIfAbsent(key, ifAbsent)` 等价于 `map[key]`；如果该键当前不在映射中，则等价于 `map[key] = ifAbsent()`（但不保证实现该效果时实际调用了 `[]` 和 `[]=` 运算符）。
 
 ```dart
 final diameters = <num, String>{1.0: 'Earth'};
@@ -415,7 +442,8 @@ final result = diameters.putIfAbsent(0.383, () => 'Random');
 print(result); // Mercury
 print(diameters); // {1.0: Earth, 0.383: Mercury, 0.949: Venus}
 ```
-The [ifAbsent] function is allowed to modify the map, and if so, it behaves the same as the equivalent `map[key] = ifAbsent()`.
+
+允许 [ifAbsent] 函数修改映射，此时其行为与等价的 `map[key] = ifAbsent()` 相同。
 
 ### remove
 
@@ -423,11 +451,12 @@ The [ifAbsent] function is allowed to modify the map, and if so, it behaves the 
 V? remove(Object? key)
 ```
 
-Removes [key] and its associated value, if present, from the map.
+从映射中移除 [key] 及其关联的值（如果存在）。
 
-Returns the value associated with `key` before it was removed. Returns `null` if `key` was not in the map.
+返回移除前与 `key` 关联的值；如果 `key` 不在映射中，则返回 `null`。
 
-Note that some maps allow `null` as a value, so a returned `null` value doesn't always mean that the key was absent.
+请注意，某些映射允许 `null` 作为值，因此返回 `null` 并不总是意味着该键不存在。
+
 ```dart
 final terrestrial = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Earth'};
 final removedValue = terrestrial.remove(2); // Venus
@@ -440,7 +469,8 @@ print(terrestrial); // {1: Mercury, 3: Earth}
 void removeWhere(bool test(K key, V value))
 ```
 
-Removes all entries of this map that satisfy the given [test].
+移除此映射中所有满足给定 [test] 的条目。
+
 ```dart
 final terrestrial = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Earth'};
 terrestrial.removeWhere((key, value) => value.startsWith('E'));
@@ -453,15 +483,16 @@ print(terrestrial); // {1: Mercury, 2: Venus}
 V update(K key, V update(V value), {V ifAbsent()?})
 ```
 
-Updates the value for the provided [key].
+更新给定 [key] 对应的值。
 
-Returns the new value associated with the key.
+返回与该键关联的新值。
 
-If the key is present, invokes [update] with the current value and stores the new value in the map.
+如果该键存在，使用当前值调用 [update]，并将新值存储到映射中。
 
-If the key is not present and [ifAbsent] is provided, calls [ifAbsent] and adds the key with the returned value to the map.
+如果该键不存在且提供了 [ifAbsent]，则调用 [ifAbsent]，并将该键及其返回值添加到映射中。
 
-If the key is not present, [ifAbsent] must be provided.
+如果该键不存在，则必须提供 [ifAbsent]。
+
 ```dart
 final planetsFromSun = <int, String>{1: 'Mercury', 2: 'unknown',
   3: 'Earth'};
@@ -482,9 +513,10 @@ print(largestPlanets); // {1: Jupiter, 2: Saturn, 3: Neptune, 8: Mercury}
 void updateAll(V update(K key, V value))
 ```
 
-Updates all values.
+更新所有值。
 
-Iterates over all entries in the map and updates them with the result of invoking [update].
+迭代映射中的所有条目，并用调用 [update] 的结果更新它们。
+
 ```dart
 final terrestrial = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Earth'};
 terrestrial.updateAll((key, value) => value.toUpperCase());
@@ -499,9 +531,9 @@ print(terrestrial); // {1: MERCURY, 2: VENUS, 3: EARTH}
 V? operator [](Object? key)
 ```
 
-The value for the given [key], or `null` if [key] is not in the map.
+给定 [key] 对应的值；如果 [key] 不在映射中，则为 `null`。
 
-Some maps allow `null` as a value. For those maps, a lookup using this operator cannot distinguish between a key not being in the map, and the key being there with a `null` value. Methods like [containsKey] or [putIfAbsent] can be used if the distinction is important.
+某些映射允许 `null` 作为值。对于这类映射，使用此运算符进行查找时，无法区分"键不在映射中"和"键存在但值为 `null`"这两种情况。如果需要区分，可以使用 [containsKey] 或 [putIfAbsent] 等方法。
 
 ### []=
 
@@ -509,7 +541,6 @@ Some maps allow `null` as a value. For those maps, a lookup using this operator 
 void operator []=(K key, V value)
 ```
 
-Associates the [key] with the given [value].
+将 [key] 与给定的 [value] 关联。
 
-If the key was already in the map, its associated value is changed. Otherwise the key/value pair is added to the map.
-
+如果该键已存在于映射中，则更改其关联的值；否则将该键/值对添加到映射中。

@@ -3,20 +3,22 @@ title: Type
 slug: Type-class
 ---
 
-Runtime representation of a type.
+类型的运行时表示。
 
-Type objects represent types. A type object can be created in several ways:
-- By a *type literal*, a type name occurring as an expression, like `Type type = int;`, or a type variable occurring as an expression, like `Type type = T;`.
-- By reading the run-time type of an object, like `Type type = o.runtimeType;`.
-- Through `dart:mirrors`.
+Type 对象用于表示类型，可以通过以下几种方式创建：
 
-A type object is intended as an entry point for using `dart:mirrors`. The only operations supported are comparing to other type objects for equality, and converting it to a string for debugging.
+- 通过*类型字面量*创建：作为表达式出现的类型名，如 `Type type = int;`；或作为表达式出现的类型变量，如 `Type type = T;`。
+- 通过读取对象的运行时类型创建，如 `Type type = o.runtimeType;`。
+- 通过 `dart:mirrors` 创建。
+
+Type 对象旨在作为使用 `dart:mirrors` 的入口点。它仅支持两种操作：与其他 Type 对象比较是否相等，以及转换为字符串用于调试。
 
 ## 实例属性
 
 ### hashCode
+
 no setter
-A hash code for the type which is compatible with [operator==].
+该类型的哈希码，与 [operator==] 保持一致。
 
 ## 实例方法
 
@@ -26,11 +28,11 @@ A hash code for the type which is compatible with [operator==].
 String toString()
 ```
 
-Returns a string which represents the underlying type.
+返回表示底层类型的字符串。
 
-The string is only intended for providing information to a reader while debugging. There is no guaranteed format, the string value returned for a [Type] instances is entirely implementation dependent.
+该字符串仅用于在调试时向读者提供信息，没有固定的格式保证，[Type] 实例返回的字符串值完全取决于具体实现。
 
-The string should be consistent, so a `Type` object for the *same* type returns the same string throughout a program execution. The string may or may not contain parts corresponding to the source name of declaration of the type, if the type has a source name at all (some types reachable through `dart:mirrors` may not).
+该字符串应保持一致，即同一类型的 `Type` 对象在整个程序运行期间返回相同的字符串。该字符串可能包含也可能不包含与类型声明的源码名称对应的部分，这取决于该类型是否具有源码名称（通过 `dart:mirrors` 可访问的某些类型可能没有）。
 
 ## 操作符
 
@@ -40,7 +42,6 @@ The string should be consistent, so a `Type` object for the *same* type returns 
 bool operator ==(Object other)
 ```
 
-Whether [other] is a [Type] instance representing an equivalent type.
+判断 [other] 是否为表示等价类型的 [Type] 实例。
 
-The language specification dictates which types are considered to be the equivalent. If two types are equivalent, it's guaranteed that they are subtypes of each other, but there are also types which are subtypes of each other, and which are not equivalent (for example `dynamic` and `void`, or `FutureOr<Object>` and `Object`).
-
+语言规范决定了哪些类型被视为等价类型。如果两个类型等价，则可以保证它们互为彼此的子类型；但也存在互为子类型却并不等价的情况（例如 `dynamic` 和 `void`，或 `FutureOr<Object>` 和 `Object`）。

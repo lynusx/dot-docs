@@ -3,31 +3,34 @@ title: Function
 slug: Function-class
 ---
 
-A function value.
+一个函数值。
 
-The `Function` class is a supertype of all *function types*, and contains no values itself. All objects that implement `Function` have a function type as their runtime type.
+`Function` 类是所有 _函数类型_ 的超类型，本身不包含任何值。所有实现 `Function` 的对象，其运行时类型都是某个函数类型。
 
-The `Function` type does not carry information about the parameter signatures or return type of a function. To express a more precise function type, use the function type syntax, which is the `Function` keyword followed by a parameter list, or a type argument list and a parameter list, and which can also have an optional return type.
+`Function` 类型不携带函数的参数签名或返回类型信息。要表达更精确的函数类型，可使用函数类型语法，即 `Function` 关键字后跟一个参数列表，或一个类型参数列表加一个参数列表，还可以带一个可选的返回类型。
 
-The function type syntax mirrors the definition of a function, with the function name replaced by the word "Function".
+函数类型语法与函数定义的写法类似，只是把函数名替换成了单词 "Function"。
 
-Example:
+示例：
+
 ```dart
 String numberToString(int n) => "$n";
 String Function(int n) fun = numberToString; // Type annotation
 assert(fun is String Function(int)); // Type check.
 List<String Function(int)> functions = [fun]; // Type argument.
 ```
-The type `String Function(int)` is the type of a function that takes one positional `int` argument and returns a `String`.
 
-Example with generic function type:
+类型 `String Function(int)` 表示的是一个接受一个位置参数（类型为 `int`）并返回 `String` 的函数。
+
+带泛型函数类型的示例：
+
 ```dart
 T id<T>(T value) => value;
 X Function<X>(X) anotherId = id; // Parameter name may be omitted.
 int Function(int) intId = id<int>;
 ```
 
-A function type can be used anywhere a type is allowed, and is often used for functions taking other functions, "callbacks", as arguments.
+函数类型可以用在任何允许出现类型的地方，常用于以函数（即"回调"）作为参数的函数。
 
 ```dart
 void doSomething(String Function(int) callback) {
@@ -35,9 +38,10 @@ void doSomething(String Function(int) callback) {
 }
 ```
 
-A function type has all the members declared by [Object], since function types are subtypes of [Object].
+函数类型拥有 [Object] 声明的所有成员，因为函数类型是 [Object] 的子类型。
 
-A function type also has a `call` method with a signature that has the same function type as the function type itself. Calling the `call` method behaves just as calling the function. This is mainly used to conditionally call a nullable function value.
+函数类型还有一个 `call` 方法，其签名与函数类型本身相同。调用 `call` 方法的效果与直接调用该函数完全一致。这主要用于对可空的函数值进行条件调用。
+
 ```dart
 String Function(int) fun = (n) => "$n";
 String Function(int) fun2 = fun.call; // Valid.
@@ -47,20 +51,23 @@ String Function(int)? maybeFun = Random().nextBool() ? fun : null;
 print(maybeFun?.call(1)); // Prints "1" or "null".
 ```
 
-The [Function] type has a number of special features which are not visible in this `class` declaration.
+[Function] 类型有若干在此 `class` 声明中不可见的特殊功能。
 
-The `Function` type itself allows any function to be assigned to it, since it is a supertype of any function type, but does not say how the function can be called.
+`Function` 类型本身允许任何函数赋值给它，因为它是任意函数类型的超类型，但它不规定该函数应如何被调用。
 
-However, a value with the static type `Function` *can* still be called like a function.
+不过，静态类型为 `Function` 的值 _仍然_ 可以像函数一样被调用。
+
 ```dart
 Function f = (int x) => "$x";
 print(f(1)); // Prints "1".
 
 f("not", "one", "int"); // Throws! No static warning.
 ```
-Such an invocation is a *dynamic* invocation, precisely as if the function value had been statically typed as [dynamic], and is precisely as unsafe as any other dynamic invocation. Checks will be performed at run-time to ensure that the argument list matches the function's parameters, and if not the call will fail with an [Error]. There is no static type checking for such a call, any argument list is accepted and checked at runtime.
 
-Like every function type has a `call` method with its own function type, the `Function` type has a special `call` member which acts as if it is a method with a function type of `Function` (which is not a method signature which can be expressed in normal Dart code).
+这种调用是一次 _动态_ 调用，其效果与该函数值被静态标注为 [dynamic] 时完全一致，其不安全程度也与其他任何动态调用相同。运行时会执行检查，以确保参数列表与该函数的形参匹配，若不匹配，调用将以 [Error] 失败。此类调用没有静态类型检查，任何参数列表都会被接受，并在运行时进行检查。
+
+正如每个函数类型都有一个类型与自身相同的 `call` 方法一样，`Function` 类型也有一个特殊的 `call` 成员，其行为如同一个函数类型为 `Function` 的方法（这在常规 Dart 代码中是无法表达的方法签名）。
+
 ```dart
 Function fun = (int x) => "$x";
 
@@ -84,13 +91,14 @@ apply(
 ])
 ```
 
-Dynamically call [function] with the specified arguments.
+用指定的参数动态调用 [function]。
 
-Acts the same as dynamically calling [function] with positional arguments corresponding to the elements of [positionalArguments] and named arguments corresponding to the elements of [namedArguments].
+其行为等同于用与 [positionalArguments] 元素对应的位置参数、以及与 [namedArguments] 元素对应的命名参数，动态调用 [function]。
 
-This includes giving the same errors if [function] expects different parameters.
+如果 [function] 期望不同的参数，也会给出同样的错误。
 
-Example:
+示例：
+
 ```dart
 void printWineDetails(int vintage, {String? country, String? name}) {
   print('Name: $name, Country: $country, Vintage: $vintage');
@@ -105,7 +113,7 @@ void main() {
 // Name: Dominus Estate, Country: USA, Vintage: 2018
 ```
 
-If [positionalArguments] is null, it's considered an empty list. If [namedArguments] is omitted or null, it is considered an empty map.
+如果 [positionalArguments] 为 null，则视为空列表。如果 [namedArguments] 被省略或为 null，则视为空映射。
 
 ```dart
 void helloWorld() {
@@ -122,8 +130,9 @@ void main() {
 ## 实例属性
 
 ### hashCode
+
 no setter
-A hash code value that is compatible with `operator==`.
+与 `operator==` 兼容的哈希码值。
 
 ## 操作符
 
@@ -133,13 +142,13 @@ A hash code value that is compatible with `operator==`.
 bool operator ==(Object other)
 ```
 
-Test whether another object is equal to this function.
+检测另一个对象是否与此函数相等。
 
-Function objects are only equal to other function objects (an object satisfying `object is Function`), and never to non-function objects.
+函数对象只与其他函数对象（满足 `object is Function` 的对象）相等，绝不会与非函数对象相等。
 
-Some function objects are considered equal by `==` because they are recognized as representing the "same function":
+某些函数对象会被 `==` 视为相等，因为它们被识别为代表"同一个函数"：
 
-- It is the same object. Static and top-level functions are compile time constants when used as values, so referring to the same function twice always yields the same object, as does referring to a local function declaration twice in the same scope where it was declared.
+- 它们是同一个对象。静态函数和顶层函数在作为值使用时是编译期常量，因此两次引用同一个函数总会得到同一个对象；在同一作用域内两次引用同一个局部函数声明也是如此。
 
   ```dart
   void main() {
@@ -149,23 +158,23 @@ Some function objects are considered equal by `==` because they are recognized a
   }
   ```
 
-- The functions are same member method extracted from the same object. Repeatedly extracting ("tearing off") the same instance method of the same object to a function value gives equal, but not necessarily identical, function values.
+- 它们是从同一个对象中提取出的同一个成员方法。反复将同一个对象的同一个实例方法提取（"撕下"，tearing off）为函数值，得到的函数值是相等的，但不一定是同一个（identical）。
 
   ```dart
   var o = Object();
   assert(o.toString == o.toString);
   ```
 
-- Instantiations of equal generic functions with the *same* types yields equal results.
+- 用 _相同_ 类型实例化相等的泛型函数会得到相等的结果。
 
   ```dart
   T id<T>(T value) => value;
   assert(id<int> == id<int>);
   ```
 
-(If the function is a constant and the type arguments are known at compile-time, the results may also be identical.)
+（如果该函数是常量，且类型参数在编译期已知，那么结果也可能是同一个对象。）
 
-Different evaluations of function literals are not guaranteed or required to give rise to identical or equal function objects. For example:
+不保证也不要求函数字面量的多次求值会产生相同或相等的函数对象。例如：
 
 ```dart
 var functions = <Function>[];
@@ -176,13 +185,13 @@ print(identical(functions[0], functions[1])); // 'true' or 'false'
 print(functions[0] == functions[1]); // 'true' or 'false'
 ```
 
-If the distinct values are identical, they are always equal.
+如果两个不同的值是同一个对象，它们必定相等。
 
-If the function values are equal, they are guaranteed to behave indistinguishably for all arguments.
+如果两个函数值相等，那么可以保证它们在所有参数下的行为都不可区分。
 
-If two functions values behave differently, they are never equal or identical.
+如果两个函数值行为不同，它们绝不会相等或是同一个对象。
 
-The reason to not require a specific equality or identity of the values of a function expression is to allow compiler optimizations. If a function expression does not depend on surrounding variables, an implementation can safely be shared between multiple evaluations. For example:
+不要求函数表达式的值具有特定的相等性或同一性，其原因是为了允许编译器优化。如果一个函数表达式不依赖于周围的变量，实现就可以在多次求值之间安全地共享。例如：
 
 ```dart
 List<int> ints = [6, 2, 5, 1, 4, 3];
@@ -190,5 +199,4 @@ ints.sort((x, y) => x - y);
 print(ints);
 ```
 
-A compiler can convert the closure `(x, y) => x - y` into a top-level function.
-
+编译器可以把闭包 `(x, y) => x - y` 转换成一个顶层函数。

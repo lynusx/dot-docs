@@ -3,7 +3,7 @@ title: RangeError
 slug: RangeError-class
 ---
 
-Error thrown due to an argument value being outside an accepted range.
+因参数值超出可接受范围而抛出的错误。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ Error thrown due to an argument value being outside an accepted range.
 RangeError(message)
 ```
 
-Create a new [RangeError] with the given [message].
+使用给定的 [message] 创建一个新的 [RangeError]。
 
 ### index
 
@@ -27,11 +27,11 @@ RangeError.index(
 ])
 ```
 
-Creates a new [RangeError] stating that [index] is not a valid index into [indexable].
+创建一个新的 [RangeError]，说明 [index] 不是 [indexable] 的有效索引。
 
-An optional [name] can specify the argument name that has the invalid value, and the [message] can override the default error description.
+可选的 [name] 可指定持有无效值的参数名，[message] 可覆盖默认的错误描述。
 
-The [length] is the length of [indexable] at the time of the error. If `length` is omitted, it defaults to `indexable.length`.
+[length] 是错误发生时 [indexable] 的长度。如果省略 `length`，默认为 `indexable.length`。
 
 ### range
 
@@ -45,13 +45,13 @@ RangeError.range(
 ])
 ```
 
-Create a new [RangeError] for a value being outside the valid range.
+为超出有效范围的值创建一个新的 [RangeError]。
 
-The allowed range is from [minValue] to [maxValue], inclusive. If `minValue` or `maxValue` are `null`, the range is infinite in that direction.
+允许的范围是从 [minValue] 到 [maxValue]（含两端）。如果 `minValue` 或 `maxValue` 为 `null`，则该方向的范围视为无穷。
 
-For a range from 0 to the length of something, end exclusive, use [RangeError.index].
+对于从 0 到某个长度、末尾排除在外的范围，请改用 [RangeError.index]。
 
-An optional [name] can specify the argument name that has the invalid value, and the [message] can override the default error description.
+可选的 [name] 可指定持有无效值的参数名，[message] 可覆盖默认的错误描述。
 
 ### value
 
@@ -59,9 +59,9 @@ An optional [name] can specify the argument name that has the invalid value, and
 RangeError.value(num value, [String? name, String? message])
 ```
 
-Create a new [RangeError] with a message for the given [value].
+为给定的 [value] 创建一个带有消息的新 [RangeError]。
 
-An optional [name] can specify the argument name that has the invalid value, and the [message] can override the default error description.
+可选的 [name] 可指定持有无效值的参数名，[message] 可覆盖默认的错误描述。
 
 ## 静态方法
 
@@ -71,13 +71,13 @@ An optional [name] can specify the argument name that has the invalid value, and
 int checkNotNegative(int value, [String? name, String? message])
 ```
 
-Check that an integer value is non-negative.
+检查整数值是否为非负数。
 
-Throws if the value is negative.
+如果值为负数则抛出异常。
 
-If [name] or [message] are provided, they are used as the parameter name and message text of the thrown error. If [name] is omitted, it defaults to `index`.
+如果提供了 [name] 或 [message]，会分别用作抛出错误的参数名和消息文本。如果省略 [name]，默认为 `index`。
 
-Returns [value] if it is not negative.
+如果 [value] 非负，则返回该值。
 
 ### checkValidIndex
 
@@ -91,17 +91,17 @@ int checkValidIndex(
 ])
 ```
 
-Check that [index] is a valid index into an indexable object.
+检查 [index] 是否为某个可索引对象的有效索引。
 
-Throws if [index] is not a valid index into [indexable].
+如果 [index] 不是 [indexable] 的有效索引则抛出异常。
 
-An indexable object is one that has a `length` and an index-operator `[]` that accepts an index if `0 <= index < length`.
+可索引对象是指拥有 `length` 属性，且其索引运算符 `[]` 在 `0 <= index < length` 时可接受该索引的对象。
 
-If [name] or [message] are provided, they are used as the parameter name and message text of the thrown error. If [name] is omitted, it defaults to `"index"`.
+如果提供了 [name] 或 [message]，会分别用作抛出错误的参数名和消息文本。如果省略 [name]，默认为 `"index"`。
 
-If [length] is provided, it is used as the length of the indexable object, otherwise the length is found as `indexable.length`.
+如果提供了 [length]，会将其用作该可索引对象的长度，否则长度通过 `indexable.length` 获取。
 
-Returns [index] if it is a valid index.
+如果 [index] 是有效索引，则返回 [index]。
 
 ### checkValidRange
 
@@ -116,15 +116,15 @@ int checkValidRange(
 ])
 ```
 
-Check that a range represents a slice of an indexable object.
+检查某个范围是否表示一个可索引对象的切片。
 
-Throws if the range is not valid for an indexable object with the given [length]. A range is valid for an indexable object with a given [length]
+如果该范围对于给定 [length] 的可索引对象无效则抛出异常。对于长度为 [length] 的可索引对象，
 
-if `0 <= [start] <= [end] <= [length]`. An `end` of `null` is considered equivalent to `length`.
+范围有效当且仅当 `0 <= [start] <= [end] <= [length]`。`end` 为 `null` 时视为等同于 `length`。
 
-The [startName] and [endName] defaults to `"start"` and `"end"`, respectively.
+[startName] 和 [endName] 默认分别为 `"start"` 和 `"end"`。
 
-Returns the actual `end` value, which is `length` if `end` is `null`, and `end` otherwise.
+返回实际的 `end` 值：如果 `end` 为 `null` 则返回 `length`，否则返回 `end`。
 
 ### checkValueInInterval
 
@@ -138,19 +138,20 @@ int checkValueInInterval(
 ])
 ```
 
-Check that an integer [value] lies in a specific interval.
+检查整数 [value] 是否位于指定区间内。
 
-Throws if [value] is not in the interval. The interval is from [minValue] to [maxValue], both inclusive.
+如果 [value] 不在该区间内则抛出异常。该区间为 [minValue] 到 [maxValue]（含两端）。
 
-If [name] or [message] are provided, they are used as the parameter name and message text of the thrown error.
+如果提供了 [name] 或 [message]，会分别用作抛出错误的参数名和消息文本。
 
-Returns [value] if it is in the interval.
+如果 [value] 在该区间内，则返回该值。
 
 ## 实例属性
 
 ### end
-The maximum value that [value] is allowed to assume.
+
+[value] 允许取的最大值。
 
 ### start
-The minimum value that [value] is allowed to assume.
 
+[value] 允许取的最小值。

@@ -3,9 +3,10 @@ title: MapEntry
 slug: MapEntry-class
 ---
 
-A key/value pair representing an entry in a [Map].
+一个键/值对，表示 [Map] 中的一个条目。
 
-The [Map] interface contains various methods that can inspect or modify the map based on entry objects.
+[Map] 接口包含多种可以根据条目对象来检查或修改映射的方法。
+
 ```dart
 final map = {'1': 'A', '2': 'B'};
 map.addEntries([
@@ -15,7 +16,7 @@ map.addEntries([
 print(map); // {1: A, 2: B, 3: C, 4: D}
 ```
 
-Do not extend or implement the `MapEntry` class. If the Dart language introduces value types, the `MapEntry` class will be changed to such a type, and will likely no longer be able to be implemented or extended by classes.
+不要扩展或实现 `MapEntry` 类。如果 Dart 语言引入值类型，`MapEntry` 类将被改为这样的类型，届时很可能无法再被类扩展或实现。
 
 ## 构造函数
 
@@ -25,12 +26,13 @@ Do not extend or implement the `MapEntry` class. If the Dart language introduces
 const MapEntry(K key, V value)
 ```
 
-Creates an entry with [key] and [value].
+创建一个包含 [key] 和 [value] 的条目。
 
 ## 实例属性
 
 ### key
-The key of the entry.
+
+条目的键。
 
 ```dart
 final map = {'theKey': 'theValue'}; // Map<String, String>
@@ -39,7 +41,8 @@ print(entry.key); // 'theKey'
 ```
 
 ### value
-The value associated to [key] in a map.
+
+映射中与 [key] 关联的值。
 
 ```dart
 final map = {'theKey': 'theValue'}; // Map<String, String>
@@ -55,7 +58,6 @@ print(entry.value); // 'theValue'
 String toString()
 ```
 
-String representation intended for debugging only.
+仅用于调试的字符串表示形式。
 
-Not guaranteed to be stable over time.
-
+不保证长期保持稳定。

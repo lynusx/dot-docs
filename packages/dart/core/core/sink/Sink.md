@@ -3,11 +3,11 @@ title: Sink
 slug: Sink-class
 ---
 
-A generic destination for data.
+数据的通用目的地。
 
-Multiple data values can be put into a sink, and when no more data is available, the sink should be closed.
+可以将多个数据值放入接收器（sink）中，当没有更多数据时，应关闭该接收器。
 
-This is a generic interface that other data receivers can implement.
+这是一个通用接口，其他数据接收方可以实现它。
 
 ## 实例方法
 
@@ -17,9 +17,9 @@ This is a generic interface that other data receivers can implement.
 void add(T data)
 ```
 
-Adds [data] to the sink.
+将 [data] 添加到接收器中。
 
-Must not be called after a call to [close].
+不得在调用 [close] 之后再调用此方法。
 
 ### close
 
@@ -27,9 +27,8 @@ Must not be called after a call to [close].
 void close()
 ```
 
-Closes the sink.
+关闭接收器。
 
-The [add] method must not be called after this method.
+在调用此方法之后，不得再调用 [add] 方法。
 
-Calling this method more than once is allowed, but does nothing.
-
+允许多次调用此方法，但不会产生任何效果。

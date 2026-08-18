@@ -3,11 +3,12 @@ title: RegExpMatch
 slug: RegExpMatch-class
 ---
 
-A regular expression match.
+一个正则表达式匹配结果。
 
-Regular expression matches are [Match]es. They also include the ability to retrieve the names for any named capture groups and to retrieve matches for named capture groups by name instead of by their index.
+正则表达式匹配是 [Match] 的一种。它们还提供了获取命名捕获分组名称的能力，以及按名称（而非索引）获取命名捕获分组匹配结果的能力。
 
-Example:
+示例：
+
 ```dart
 const pattern =
     r'^\[(?<Time>\s*((?<hour>\d+)):((?<minute>\d+))\.((?<second>\d+)))\]'
@@ -45,8 +46,9 @@ for (final m in matches) {
 ## 实例属性
 
 ### groupNames
+
 no setter
-The names of the named capture groups of [pattern].
+[pattern] 中命名捕获分组的名称。
 
 ## 实例方法
 
@@ -56,9 +58,8 @@ The names of the named capture groups of [pattern].
 String? namedGroup(String name)
 ```
 
-The string captured by the named capture group [name].
+由名为 [name] 的命名捕获分组捕获到的字符串。
 
-Returns the substring of the input that the labeled capture group, labeled [name], matched, or `null` if that capture group was not part of the match.
+返回标注为 [name] 的捕获分组所匹配到的输入子字符串；如果该捕获分组不属于此次匹配的一部分，则返回 `null`。
 
-The [name] must be the name of a named capture group in the regular expression [pattern] which created this match. That is, the name must be in [groupNames].
-
+[name] 必须是创建此匹配结果所用正则表达式 [pattern] 中某个命名捕获分组的名称，也就是说，该名称必须出现在 [groupNames] 中。

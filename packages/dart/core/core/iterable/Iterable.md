@@ -3,13 +3,14 @@ title: Iterable
 slug: Iterable-class
 ---
 
-A collection of values, or "elements", that can be accessed sequentially.
+一组可以顺序访问的值（即"元素"）的集合。
 
-The elements of the iterable are accessed by getting an [Iterator] using the [iterator] getter, and using it to step through the values. Stepping with the iterator is done by calling [Iterator.moveNext], and if the call returns `true`, the iterator has now moved to the next element, which is then available as [Iterator.current]. If the call returns `false`, there are no more elements. The [Iterator.current] value must only be used when the most recent call to [Iterator.moveNext] has returned `true`. If it is used before calling [Iterator.moveNext] the first time on an iterator, or after a call has returned false or has thrown an error, reading [Iterator.current] may throw or may return an arbitrary value.
+可迭代对象（Iterable）的元素通过 [iterator] 获取器取得的 [Iterator] 来访问，并使用它逐步遍历这些值。用迭代器逐步遍历的方式是调用 [Iterator.moveNext]，如果该调用返回 `true`，说明迭代器已移动到下一个元素，此时可通过 [Iterator.current] 获取该元素。如果该调用返回 `false`，说明没有更多元素了。只有在最近一次调用 [Iterator.moveNext] 返回 `true` 后，才能使用 [Iterator.current] 的值。如果在某个迭代器第一次调用 [Iterator.moveNext] 之前，或在某次调用返回 false 或抛出错误之后使用它，读取 [Iterator.current] 可能抛出异常，也可能返回任意值。
 
-You can create more than one iterator from the same `Iterable`. Each time `iterator` is read, it returns a new iterator, and different iterators can be stepped through independently, each giving access to all the elements of the iterable. The iterators of the same iterable *should* provide the same values in the same order (unless the underlying collection is modified between the iterations, which some collections allow).
+可以从同一个 `Iterable` 创建多个迭代器。每次读取 `iterator`，都会返回一个新的迭代器，不同的迭代器可以独立地逐步遍历，各自都能访问该可迭代对象的全部元素。同一个可迭代对象的多个迭代器 _应当_ 以相同的顺序提供相同的值（除非底层集合在多次迭代之间被修改，某些集合是允许这样做的）。
 
-You can also iterate over the elements of an `Iterable` using the for-in loop construct, which uses the `iterator` getter behind the scenes. For example, you can iterate over all of the keys of a [Map], because `Map` keys are iterable.
+也可以使用 for-in 循环结构遍历 `Iterable` 的元素，其底层正是使用了 `iterator` 获取器。例如，可以遍历 [Map] 的所有键，因为 `Map` 的键是可迭代的。
+
 ```dart
 var kidsBooks = {'Matilda': 'Roald Dahl',
                  'Green Eggs and Ham': 'Dr Seuss',
@@ -18,21 +19,22 @@ for (var book in kidsBooks.keys) {
   print('$book was written by ${kidsBooks[book]}');
 }
 ```
-The [List] and [Set] classes are both `Iterable`, as are most classes in the `dart:collection` library.
 
-Some [Iterable] collections can be modified. Adding an element to a `List` or `Set` will change which elements it contains, and adding a new key to a `Map` changes the elements of [Map.keys]. Iterators created after the change will provide the new elements, and may or may not preserve the order of existing elements (for example, a [HashSet] may completely change its order when a single element is added).
+[List] 和 [Set] 类都是 `Iterable`，`dart:collection` 库中的大多数类也是如此。
 
-Changing a collection *while* it is being iterated is generally *not* allowed. Doing so will break the iteration, which is typically signalled by throwing a [ConcurrentModificationError] the next time [Iterator.moveNext] is called. The current value of [Iterator.current] getter should not be affected by the change in the collection, the `current` value was set by the previous call to [Iterator.moveNext].
+某些 [Iterable] 集合是可以修改的。向 `List` 或 `Set` 添加元素会改变它所包含的元素，向 `Map` 添加新键也会改变 [Map.keys] 的元素。在改动之后创建的迭代器会提供新的元素，且可能保留、也可能不保留已有元素的顺序（例如，向 [HashSet] 添加单个元素后，其顺序可能会完全改变）。
 
-Some iterables compute their elements dynamically every time they are iterated, like the one returned by [Iterable.generate] or the iterable returned by a `sync*` generator function. If the computation doesn't depend on other objects that may change, then the generated sequence should be the same one every time it's iterated.
+在迭代 _过程中_ 修改集合，通常是 _不允许_ 的。这样做会破坏迭代，其表现通常是下一次调用 [Iterator.moveNext] 时抛出 [ConcurrentModificationError]。集合的改动不应影响 [Iterator.current] 获取器的当前值——`current` 值是由上一次调用 [Iterator.moveNext] 设置的。
 
-The members of `Iterable`, other than `iterator` itself, work by looking at the elements of the iterable. This can be implemented by running through the [iterator], but some classes may have more efficient ways of finding the result (like [last] or [length] on a [List], or [contains] on a [Set]).
+有些可迭代对象每次被迭代时都会动态计算其元素，例如由 [Iterable.generate] 返回的可迭代对象，或者由 `sync*` 生成器函数返回的可迭代对象。如果该计算不依赖于其他可能变化的对象，那么每次迭代生成的序列都应该相同。
 
-The methods that return another `Iterable` (like [map] and [where]) are all *lazy* - they will iterate the original (as necessary) every time the returned iterable is iterated, and not before.
+除 `iterator` 本身之外，`Iterable` 的其他成员都通过查看该可迭代对象的元素来工作。这可以通过遍历 [iterator] 来实现，但某些类可能有更高效的方式来找到结果（例如 [List] 上的 [last] 或 [length]，或者 [Set] 上的 [contains]）。
 
-Since an iterable may be iterated more than once, it's not recommended to have detectable side-effects in the iterator. For methods like [map] and [where], the returned iterable will execute the argument function on every iteration, so those functions should also not have side effects.
+返回另一个 `Iterable` 的方法（如 [map] 和 [where]）都是 _惰性（lazy）_ 的——它们只会在返回的可迭代对象被迭代时（且仅在必要时）迭代原始对象，而不会提前进行。
 
-The `Iterable` declaration provides a default implementation, which can be extended or mixed in to implement the `Iterable` interface. It implements every member other than the [iterator] getter, using the [Iterator] provided by [iterator]. An implementation of the `Iterable` interface should provide a more efficient implementation of the members of `Iterable` when it can do so.
+由于一个可迭代对象可能被迭代不止一次，不建议在迭代器中出现可被检测到的副作用。对于 [map]、[where] 这类方法，返回的可迭代对象会在每次迭代时执行传入的参数函数，因此这些函数同样不应带有副作用。
+
+`Iterable` 声明提供了一个默认实现，可以通过继承或混入来实现 `Iterable` 接口。它使用 [iterator] 提供的 [Iterator]，实现了除 [iterator] 获取器本身之外的所有成员。`Iterable` 接口的实现在能够做到时，应当为 `Iterable` 的成员提供更高效的实现。
 
 ## 构造函数
 
@@ -42,9 +44,9 @@ The `Iterable` declaration provides a default implementation, which can be exten
 const Iterable.empty()
 ```
 
-Creates an empty iterable.
+创建一个空的可迭代对象。
 
-The empty iterable has no elements, and iterating it always stops immediately.
+该空的可迭代对象没有元素，对它进行迭代总是会立即停止。
 
 ### generate
 
@@ -52,13 +54,13 @@ The empty iterable has no elements, and iterating it always stops immediately.
 Iterable.generate(int count, [E generator(int index)?])
 ```
 
-Creates an `Iterable` which generates its elements dynamically.
+创建一个动态生成其元素的 `Iterable`。
 
-The generated iterable has [count] elements, and the element at index `n` is computed by calling `generator(n)`. Values are not cached, so each iteration computes the values again.
+生成的可迭代对象有 [count] 个元素，索引 `n` 处的元素通过调用 `generator(n)` 计算得到。这些值不会被缓存，因此每次迭代都会重新计算。
 
-If [generator] is omitted, it defaults to an identity function on integers `(int x) => x`, so it may only be omitted if the type parameter allows integer values. That is, if [E] is a super-type of [int].
+如果省略 [generator]，则默认使用整数上的恒等函数 `(int x) => x`，因此只有当类型参数允许整数值时（即 [E] 是 [int] 的超类型），才可以省略它。
 
-As an `Iterable`, `Iterable.generate(n, generator))` is equivalent to `const [0, ..., n - 1].map(generator)`.
+作为一个 `Iterable`，`Iterable.generate(n, generator))` 等价于 `const [0, ..., n - 1].map(generator)`。
 
 ### withIterator
 
@@ -66,13 +68,14 @@ As an `Iterable`, `Iterable.generate(n, generator))` is equivalent to `const [0,
 Iterable.withIterator(Iterator<E> Function() iteratorFactory)
 ```
 
-Creates an [Iterable] from the [Iterator] factory.
+从 [Iterator] 工厂创建一个 [Iterable]。
 
-The returned iterable creates a new iterator each time [iterator] is read, by calling the provided [iteratorFactory] function. The [iteratorFactory] function must return a new instance of `Iterator<E>` on each call.
+返回的可迭代对象每次读取 [iterator] 时，都会调用所提供的 [iteratorFactory] 函数创建一个新的迭代器。[iteratorFactory] 函数每次调用都必须返回一个新的 `Iterator<E>` 实例。
 
-This factory is useful when you need to create an iterable from a custom iterator, or when you want to ensure a fresh iteration state on each use.
+当需要从自定义迭代器创建可迭代对象，或希望每次使用时都确保有全新的迭代状态时，此工厂很有用。
 
-Example:
+示例：
+
 ```dart
 final numbers = Iterable.withIterator(() => [1, 2, 3].iterator);
 print(numbers.toList()); // [1, 2, 3]
@@ -86,9 +89,9 @@ print(numbers.toList()); // [1, 2, 3]
 Iterable<T> castFrom(Iterable<S> source)
 ```
 
-Adapts [source] to be an `Iterable<T>`.
+将 [source] 适配为一个 `Iterable<T>`。
 
-Any time the iterable would produce an element that is not a [T], the element access will throw. If all elements of [source] are actually instances of [T], or if only elements that are actually instances of [T] are accessed, then the resulting iterable can be used as an `Iterable<T>`.
+任何时候，如果该可迭代对象要产出的元素不是 [T] 的实例，该元素访问就会抛出异常。如果 [source] 的所有元素实际上都是 [T] 的实例，或者只访问那些实际是 [T] 实例的元素，那么得到的可迭代对象就可以当作 `Iterable<T>` 使用。
 
 ### iterableToFullString
 
@@ -100,13 +103,13 @@ String iterableToFullString(
 ])
 ```
 
-Converts an `Iterable` to a string.
+将 `Iterable` 转换为字符串。
 
-Converts each elements to a string, and separates the results by ", ". Then wraps the result in [leftDelimiter] and [rightDelimiter].
+将每个元素转换为字符串，并用 ", " 分隔各结果，然后将结果用 [leftDelimiter] 和 [rightDelimiter] 包裹起来。
 
-Unlike [iterableToShortString], this conversion doesn't omit any elements or puts any limit on the size of the result.
+与 [iterableToShortString] 不同，此转换不会省略任何元素，也不会对结果大小设置任何限制。
 
-Handles circular references where converting one of the elements to a string ends up converting [iterable] to a string again.
+能够处理循环引用的情况，即某个元素转换为字符串的过程中又需要把 [iterable] 再次转换为字符串。
 
 ### iterableToShortString
 
@@ -118,27 +121,30 @@ String iterableToShortString(
 ])
 ```
 
-Convert an `Iterable` to a string like [Iterable.toString].
+像 [Iterable.toString] 一样，将 `Iterable` 转换为字符串。
 
-Allows using other delimiters than '(' and ')'.
+允许使用除 "(" 和 ")" 之外的其他分隔符。
 
-Handles circular references where converting one of the elements to a string ends up converting [iterable] to a string again.
+能够处理循环引用的情况，即某个元素转换为字符串的过程中又需要把 [iterable] 再次转换为字符串。
 
 ## 实例属性
 
 ### first
-no setter
-The first element.
 
-Throws a [StateError] if `this` is empty. Otherwise returns the first element in the iteration order, equivalent to `this.elementAt(0)`.
+no setter
+第一个元素。
+
+如果 `this` 为空，则抛出 [StateError]。否则按迭代顺序返回第一个元素，等价于 `this.elementAt(0)`。
 
 ### isEmpty
+
 no setter
-Whether this collection has no elements.
+此集合是否没有元素。
 
-May be computed by checking if `iterator.moveNext()` returns `false`.
+可以通过检查 `iterator.moveNext()` 是否返回 `false` 来计算。
 
-Example:
+示例：
+
 ```dart
 final emptyList = <int>[];
 print(emptyList.isEmpty); // true;
@@ -146,12 +152,14 @@ print(emptyList.iterator.moveNext()); // false
 ```
 
 ### isNotEmpty
+
 no setter
-Whether this collection has at least one element.
+此集合是否至少有一个元素。
 
-May be computed by checking if `iterator.moveNext()` returns `true`.
+可以通过检查 `iterator.moveNext()` 是否返回 `true` 来计算。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>{1, 2, 3};
 print(numbers.isNotEmpty); // true;
@@ -159,34 +167,38 @@ print(numbers.iterator.moveNext()); // true
 ```
 
 ### iterator
+
 no setter
-A new `Iterator` that allows iterating the elements of this `Iterable`.
+一个新的 `Iterator`，用于迭代此 `Iterable` 的元素。
 
-Iterable classes may specify the iteration order of their elements (for example [List] always iterate in index order), or they may leave it unspecified (for example a hash-based [Set] may iterate in any order).
+可迭代对象类可以指定其元素的迭代顺序（例如 [List] 总是按索引顺序迭代），也可以不指定顺序（例如基于哈希的 [Set] 可以按任意顺序迭代）。
 
-Each time `iterator` is read, it returns a new iterator, which can be used to iterate through all the elements again. The iterators of the same iterable can be stepped through independently, but should return the same elements in the same order, as long as the underlying collection isn't changed.
+每次读取 `iterator`，都会返回一个新的迭代器，可用来重新迭代所有元素。只要底层集合未发生变化，同一个可迭代对象的多个迭代器就可以独立地逐步遍历，但应以相同的顺序返回相同的元素。
 
-Modifying the collection may cause new iterators to produce different elements, and may change the order of existing elements. A [List] specifies its iteration order precisely, so modifying the list changes the iteration order predictably. A hash-based [Set] may change its iteration order completely when adding a new element to the set.
+修改集合可能导致新的迭代器产出不同的元素，也可能改变已有元素的顺序。[List] 精确指定了其迭代顺序，因此修改列表会以可预测的方式改变迭代顺序。基于哈希的 [Set] 在添加新元素时，其迭代顺序可能会完全改变。
 
-Modifying the underlying collection after creating the new iterator may cause an error the next time [Iterator.moveNext] is called on that iterator. Any *modifiable* iterable class should specify which operations will break iteration.
+在创建新迭代器之后修改底层集合，可能导致该迭代器下一次调用 [Iterator.moveNext] 时出错。任何 _可修改_ 的可迭代对象类都应说明哪些操作会破坏迭代。
 
 ### last
-no setter
-The last element.
 
-Throws a [StateError] if `this` is empty. Otherwise may iterate through the elements and returns the last one seen. Some iterables may have more efficient ways to find the last element (for example a list can directly access the last element, without iterating through the previous ones).
+no setter
+最后一个元素。
+
+如果 `this` 为空，则抛出 [StateError]。否则可能会遍历所有元素，并返回最后看到的那个元素。有些可迭代对象可能有更高效的方式来找到最后一个元素（例如列表可以直接访问最后一个元素，而无需遍历前面的元素）。
 
 ### length
-no setter
-The number of elements in this [Iterable].
 
-Counting all elements may involve iterating through all elements and can therefore be slow. Some iterables have a more efficient way to find the number of elements. These *must* override the default implementation of `length`.
+no setter
+此 [Iterable] 中的元素个数。
+
+统计所有元素可能需要遍历全部元素，因此可能较慢。某些可迭代对象有更高效的方式来找到元素个数，这些实现 _必须_ 重写 `length` 的默认实现。
 
 ### single
-no setter
-Checks that this iterable has only one element, and returns that element.
 
-Throws a [StateError] if `this` is empty or has more than one element. This operation will not iterate past the second element.
+no setter
+检查此可迭代对象是否只有一个元素，并返回该元素。
+
+如果 `this` 为空或有多于一个元素，则抛出 [StateError]。此操作不会遍历超过第二个元素。
 
 ## 实例方法
 
@@ -196,11 +208,12 @@ Throws a [StateError] if `this` is empty or has more than one element. This oper
 bool any(bool test(E element))
 ```
 
-Checks whether any element of this iterable satisfies [test].
+检查此可迭代对象是否有任意元素满足 [test]。
 
-Checks every element in iteration order, and returns `true` if any of them make [test] return `true`, otherwise returns false. Returns `false` if the iterable is empty.
+按迭代顺序检查每个元素，只要其中有元素使 [test] 返回 `true`，就返回 `true`，否则返回 false。如果该可迭代对象为空，返回 `false`。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 var result = numbers.any((element) => element >= 5); // true;
@@ -213,11 +226,11 @@ result = numbers.any((element) => element >= 10); // false;
 Iterable<R> cast()
 ```
 
-A view of this iterable as an iterable of [R] instances.
+将此可迭代对象作为一个 [R] 实例的可迭代对象的视图。
 
-If this iterable only contains instances of [R], all operations will work correctly. If any operation tries to access an element that is not an instance of [R], the access will throw instead.
+如果此可迭代对象只包含 [R] 的实例，所有操作都能正确工作。如果任何操作尝试访问一个不是 [R] 实例的元素，该访问就会抛出异常。
 
-When the returned iterable creates a new object that depends on the type [R], e.g., from [toList], it will have exactly the type [R].
+当返回的可迭代对象创建一个依赖于类型 [R] 的新对象时（例如通过 [toList]），该新对象的类型将恰好是 [R]。
 
 ### contains
 
@@ -225,15 +238,16 @@ When the returned iterable creates a new object that depends on the type [R], e.
 bool contains(Object? element)
 ```
 
-Whether the collection contains an element equal to [element].
+此集合是否包含一个与 [element] 相等的元素。
 
-This operation will check each element in order for being equal to [element], unless it has a more efficient way to find an element equal to [element]. Stops iterating on the first equal element.
+此操作会按顺序检查每个元素是否与 [element] 相等，除非有更高效的方式来查找与 [element] 相等的元素。一旦找到相等的元素就会停止迭代。
 
-The equality used to determine whether [element] is equal to an element of the iterable defaults to the [Object.==] of the element.
+用于判断 [element] 是否与可迭代对象中某个元素相等的相等性，默认使用该元素的 [Object.==]。
 
-Some types of iterable may have a different equality used for its elements. For example, a [Set] may have a custom equality (see [Set.identity]) that its `contains` uses. Likewise the `Iterable` returned by a [Map.keys] call should use the same equality that the `Map` uses for keys.
+某些类型的可迭代对象可能对其元素使用不同的相等性判断。例如，[Set] 的 `contains` 可能使用一种自定义的相等性（参见 [Set.identity]）。同样，[Map.keys] 调用返回的 `Iterable` 应使用与该 `Map` 判断键时相同的相等性。
 
-Example:
+示例：
+
 ```dart
 final gasPlanets = <int, String>{1: 'Jupiter', 2: 'Saturn'};
 final containsOne = gasPlanets.keys.contains(1); // true
@@ -248,13 +262,14 @@ final containsMercury = gasPlanets.values.contains('Mercury'); // false
 E elementAt(int index)
 ```
 
-Returns the [index]th element.
+返回第 [index] 个元素。
 
-The [index] must be non-negative and less than [length]. Index zero represents the first element (so `iterable.elementAt(0)` is equivalent to `iterable.first`).
+[index] 必须是非负数且小于 [length]。索引 0 表示第一个元素（因此 `iterable.elementAt(0)` 等价于 `iterable.first`）。
 
-May iterate through the elements in iteration order, ignoring the first [index] elements and then returning the next. Some iterables may have a more efficient way to find the element.
+可能会按迭代顺序遍历元素，跳过前 [index] 个元素后返回下一个。有些可迭代对象可能有更高效的方式来找到该元素。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 final elementAt = numbers.elementAt(4); // 6
@@ -266,15 +281,16 @@ final elementAt = numbers.elementAt(4); // 6
 bool every(bool test(E element))
 ```
 
-Checks whether every element of this iterable satisfies [test].
+检查此可迭代对象的每个元素是否都满足 [test]。
 
-Checks every element in iteration order, and returns `false` if any of them make [test] return `false`, otherwise returns `true`. Returns `true` if the iterable is empty.
+按迭代顺序检查每个元素，只要其中有元素使 [test] 返回 `false`，就返回 `false`，否则返回 `true`。如果该可迭代对象为空，返回 `true`。
 
-Example:
+示例：
+
 ```dart
 final planetsByMass = <double, String>{0.06: 'Mercury', 0.81: 'Venus',
   0.11: 'Mars'};
-// Checks whether all keys are smaller than 1.
+// 检查所有键是否都小于 1。
 final every = planetsByMass.keys.every((key) => key < 1.0); // true
 ```
 
@@ -284,13 +300,14 @@ final every = planetsByMass.keys.every((key) => key < 1.0); // true
 Iterable<T> expand(Iterable<T> toElements(E element))
 ```
 
-Expands each element of this [Iterable] into zero or more elements.
+将此 [Iterable] 的每个元素展开成零个或多个元素。
 
-The resulting Iterable runs through the elements returned by [toElements] for each element of this, in iteration order.
+对此可迭代对象的每个元素，按迭代顺序遍历 [toElements] 返回的元素，得到最终结果的 Iterable。
 
-The returned [Iterable] is lazy, and calls [toElements] for each element of this iterable every time the returned iterable is iterated.
+返回的 [Iterable] 是惰性的，每次迭代返回的可迭代对象时，都会对此可迭代对象的每个元素调用 [toElements]。
 
-Example:
+示例：
+
 ```dart
 Iterable<int> count(int n) sync* {
   for (var i = 1; i <= n; i++) {
@@ -302,7 +319,8 @@ var numbers = [1, 3, 0, 2];
 print(numbers.expand(count)); // (1, 1, 2, 3, 1, 2)
 ```
 
-Equivalent to:
+等价于：
+
 ```
 Iterable<T> expand<T>(Iterable<T> toElements(E e)) sync* {
   for (var value in this) {
@@ -317,11 +335,12 @@ Iterable<T> expand<T>(Iterable<T> toElements(E e)) sync* {
 E firstWhere(bool test(E element), {E orElse()?})
 ```
 
-The first element that satisfies the given predicate [test].
+满足给定谓词 [test] 的第一个元素。
 
-Iterates through elements and returns the first to satisfy [test].
+遍历各元素，返回第一个满足 [test] 的元素。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 var result = numbers.firstWhere((element) => element < 5); // 1
@@ -330,7 +349,7 @@ result =
     numbers.firstWhere((element) => element > 10, orElse: () => -1); // -1
 ```
 
-If no element satisfies [test], the result of invoking the [orElse] function is returned. If [orElse] is omitted, it defaults to throwing a [StateError]. Stops iterating on the first matching element.
+如果没有元素满足 [test]，则返回调用 [orElse] 函数的结果。如果省略 [orElse]，则默认抛出 [StateError]。一旦找到第一个匹配的元素就会停止迭代。
 
 ### fold
 
@@ -338,9 +357,10 @@ If no element satisfies [test], the result of invoking the [orElse] function is 
 T fold(T initialValue, T combine(T previousValue, E element))
 ```
 
-Reduces a collection to a single value by iteratively combining each element of the collection with an existing value
+通过反复将该集合的每个元素与一个已有的值组合，将该集合归约为单个值。
 
-Uses [initialValue] as the initial value, then iterates through the elements and updates the value with each element using the [combine] function, as if by:
+以 [initialValue] 作为初始值，然后遍历各元素，用 [combine] 函数根据每个元素更新该值，其效果等同于：
+
 ```
 var value = initialValue;
 for (E element in this) {
@@ -348,7 +368,9 @@ for (E element in this) {
 }
 return value;
 ```
-Example of calculating the sum of an iterable:
+
+计算可迭代对象元素总和的示例：
+
 ```dart
 final numbers = <double>[10, 2, 5, 0.5];
 const initialValue = 100.0;
@@ -363,11 +385,12 @@ print(result); // 117.5
 Iterable<E> followedBy(Iterable<E> other)
 ```
 
-Creates the lazy concatenation of this iterable and [other].
+创建此可迭代对象与 [other] 的惰性拼接结果。
 
-The returned iterable will provide the same elements as this iterable, and, after that, the elements of [other], in the same order as in the original iterables.
+返回的可迭代对象会先提供与此可迭代对象相同的元素，然后再提供 [other] 的元素，顺序与原始各可迭代对象中的顺序一致。
 
-Example:
+示例：
+
 ```dart
 var planets = <String>['Earth', 'Jupiter'];
 var updated = planets.followedBy(['Mars', 'Venus']);
@@ -380,9 +403,10 @@ print(updated); // (Earth, Jupiter, Mars, Venus)
 void forEach(void action(E element))
 ```
 
-Invokes [action] on each element of this iterable in iteration order.
+按迭代顺序对此可迭代对象的每个元素调用 [action]。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 6, 7];
 numbers.forEach(print);
@@ -398,11 +422,12 @@ numbers.forEach(print);
 String join([String separator = ""])
 ```
 
-Converts each element to a [String] and concatenates the strings.
+将每个元素转换为 [String]，并把这些字符串连接起来。
 
-Iterates through elements of this iterable, converts each one to a [String] by calling [Object.toString], and then concatenates the strings, with the [separator] string interleaved between the elements.
+遍历此可迭代对象的各元素，通过调用 [Object.toString] 将每个元素转换为 [String]，然后把这些字符串连接起来，元素之间用 [separator] 字符串隔开。
 
-Example:
+示例：
+
 ```dart
 final planetsByMass = <double, String>{0.06: 'Mercury', 0.81: 'Venus',
   0.11: 'Mars'};
@@ -415,11 +440,12 @@ final joinedNames = planetsByMass.values.join('-'); // Mercury-Venus-Mars
 E lastWhere(bool test(E element), {E orElse()?})
 ```
 
-The last element that satisfies the given predicate [test].
+满足给定谓词 [test] 的最后一个元素。
 
-An iterable that can access its elements directly may check its elements in any order (for example a list starts by checking the last element and then moves towards the start of the list). The default implementation iterates elements in iteration order, checks `test(element)` for each, and finally returns that last one that matched.
+可以直接访问其元素的可迭代对象，可能以任意顺序检查其元素（例如列表可能先检查最后一个元素，再向列表开头方向移动）。默认实现按迭代顺序遍历各元素，对每个元素检查 `test(element)`，最终返回最后一个匹配的元素。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 var result = numbers.lastWhere((element) => element < 5); // 3
@@ -428,7 +454,7 @@ result = numbers.lastWhere((element) => element > 10,
     orElse: () => -1); // -1
 ```
 
-If no element satisfies [test], the result of invoking the [orElse] function is returned. If [orElse] is omitted, it defaults to throwing a [StateError].
+如果没有元素满足 [test]，则返回调用 [orElse] 函数的结果。如果省略 [orElse]，则默认抛出 [StateError]。
 
 ### map
 
@@ -436,15 +462,16 @@ If no element satisfies [test], the result of invoking the [orElse] function is 
 Iterable<T> map(T toElement(E e))
 ```
 
-The current elements of this iterable modified by [toElement].
+对此可迭代对象的当前元素应用 [toElement] 后得到的元素。
 
-Returns a new lazy [Iterable] with elements that are created by calling `toElement` on each element of this `Iterable` in iteration order.
+返回一个新的惰性 [Iterable]，其元素是通过对此 `Iterable` 的每个元素按迭代顺序调用 `toElement` 创建的。
 
-The returned iterable is lazy, so it won't iterate the elements of this iterable until it is itself iterated, and then it will apply [toElement] to create one element at a time. The converted elements are not cached. Iterating multiple times over the returned [Iterable] will invoke the supplied [toElement] function once per element for on each iteration.
+返回的可迭代对象是惰性的，因此它不会在自身被迭代之前遍历此可迭代对象的元素，之后会应用 [toElement] 逐个创建元素。转换后的元素不会被缓存。多次迭代返回的 [Iterable]，会在每次迭代时对每个元素调用一次传入的 [toElement] 函数。
 
-Methods on the returned iterable are allowed to omit calling `toElement` on any element where the result isn't needed. For example, [elementAt] may call `toElement` only once.
+返回的可迭代对象上的方法，可以在不需要某个元素的结果时省略对该元素调用 `toElement`。例如，[elementAt] 可能只调用一次 `toElement`。
 
-Equivalent to:
+等价于：
+
 ```
 Iterable<T> map<T>(T toElement(E e)) sync* {
   for (var value in this) {
@@ -452,7 +479,9 @@ Iterable<T> map<T>(T toElement(E e)) sync* {
   }
 }
 ```
-Example:
+
+示例：
+
 ```dart import:convert
 var products = jsonDecode('''
 [
@@ -470,11 +499,12 @@ var totalPrice = values.fold(0.0, (a, b) => a + b); // 42.5.
 E reduce(E combine(E value, E element))
 ```
 
-Reduces a collection to a single value by iteratively combining elements of the collection using the provided function.
+通过反复使用所提供的函数组合该集合的各元素，将该集合归约为单个值。
 
-The iterable must have at least one element. If it has only one element, that element is returned.
+该可迭代对象必须至少有一个元素。如果只有一个元素，就返回该元素。
 
-Otherwise this method starts with the first element from the iterator, and then combines it with the remaining elements in iteration order, as if by:
+否则，此方法从迭代器给出的第一个元素开始，然后按迭代顺序将它与剩余元素依次组合，其效果等同于：
+
 ```
 E value = iterable.first;
 iterable.skip(1).forEach((element) {
@@ -482,13 +512,16 @@ iterable.skip(1).forEach((element) {
 });
 return value;
 ```
-Example of calculating the sum of an iterable:
+
+计算可迭代对象元素总和的示例：
+
 ```dart
 final numbers = <double>[10, 2, 5, 0.5];
 final result = numbers.reduce((value, element) => value + element);
 print(result); // 17.5
 ```
-Consider using [fold] if the iterable can be empty.
+
+如果该可迭代对象可能为空，请考虑使用 [fold]。
 
 ### singleWhere
 
@@ -496,23 +529,28 @@ Consider using [fold] if the iterable can be empty.
 E singleWhere(bool test(E element), {E orElse()?})
 ```
 
-The single element that satisfies [test].
+满足 [test] 的那个唯一元素。
 
-Checks elements to see if `test(element)` returns true. If exactly one element satisfies [test], that element is returned. If more than one matching element is found, throws [StateError]. If no matching element is found, returns the result of [orElse]. If [orElse] is omitted, it defaults to throwing a [StateError].
+检查各元素，看 `test(element)` 是否返回 true。如果恰好有一个元素满足 [test]，则返回该元素。如果找到多于一个匹配的元素，抛出 [StateError]。如果没有找到匹配的元素，返回 [orElse] 的结果。如果省略 [orElse]，则默认抛出 [StateError]。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[2, 2, 10];
 var result = numbers.singleWhere((element) => element > 5); // 10
 ```
-When no matching element is found, the result of calling [orElse] is returned instead.
+
+当没有找到匹配的元素时，会改为返回调用 [orElse] 的结果。
+
 ```dart continued
 result = numbers.singleWhere((element) => element == 1,
     orElse: () => -1); // -1
 ```
-There must not be more than one matching element.
+
+不能存在多于一个匹配的元素。
+
 ```dart continued
-result = numbers.singleWhere((element) => element == 2); // Throws Error.
+result = numbers.singleWhere((element) => element == 2); // 抛出 Error。
 ```
 
 ### skip
@@ -521,20 +559,21 @@ result = numbers.singleWhere((element) => element == 2); // Throws Error.
 Iterable<E> skip(int count)
 ```
 
-Creates an [Iterable] that provides all but the first [count] elements.
+创建一个提供除前 [count] 个元素之外所有元素的 [Iterable]。
 
-When the returned iterable is iterated, it starts iterating over `this`, first skipping past the initial [count] elements. If `this` has fewer than `count` elements, then the resulting Iterable is empty. After that, the remaining elements are iterated in the same order as in this iterable.
+当返回的可迭代对象被迭代时，它会开始迭代 `this`，先跳过最初的 [count] 个元素。如果 `this` 的元素少于 `count` 个，那么得到的 Iterable 为空。之后，剩余的元素会按此可迭代对象中相同的顺序被迭代。
 
-Some iterables may be able to find later elements without first iterating through earlier elements, for example when iterating a [List]. Such iterables are allowed to ignore the initial skipped elements.
+有些可迭代对象可能无需先遍历前面的元素，就能找到后面的元素，例如迭代 [List] 时。这类可迭代对象可以忽略最初跳过的那些元素。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 final result = numbers.skip(4); // (6, 7)
 final skipAll = numbers.skip(100); // () - no elements.
 ```
 
-The [count] must not be negative.
+[count] 不能为负数。
 
 ### skipWhile
 
@@ -542,13 +581,14 @@ The [count] must not be negative.
 Iterable<E> skipWhile(bool test(E value))
 ```
 
-Creates an `Iterable` that skips leading elements while [test] is satisfied.
+创建一个跳过前导元素（只要满足 [test]）的 `Iterable`。
 
-The filtering happens lazily. Every new [Iterator] of the returned iterable iterates over all elements of `this`.
+过滤是惰性发生的。返回的可迭代对象每个新的 [Iterator] 都会遍历 `this` 的全部元素。
 
-The returned iterable provides elements by iterating this iterable, but skipping over all initial elements where `test(element)` returns true. If all elements satisfy `test` the resulting iterable is empty, otherwise it iterates the remaining elements in their original order, starting with the first element for which `test(element)` returns `false`.
+返回的可迭代对象通过迭代此可迭代对象来提供元素，但会跳过所有 `test(element)` 返回 true 的前导元素。如果所有元素都满足 `test`，得到的可迭代对象为空；否则，它会从第一个使 `test(element)` 返回 `false` 的元素开始，按原始顺序迭代剩余元素。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 var result = numbers.skipWhile((x) => x < 5); // (5, 6, 7)
@@ -563,15 +603,16 @@ result = numbers.skipWhile((x) => x.isOdd); // (2, 3, 5, 6, 7)
 Iterable<E> take(int count)
 ```
 
-Creates a lazy iterable of the [count] first elements of this iterable.
+创建一个由此可迭代对象前 [count] 个元素组成的惰性可迭代对象。
 
-The returned `Iterable` may contain fewer than `count` elements, if `this` contains fewer than `count` elements.
+如果 `this` 包含的元素少于 `count` 个，返回的 `Iterable` 可能包含少于 `count` 个元素。
 
-The elements can be computed by stepping through [iterator] until [count] elements have been seen.
+这些元素可以通过逐步遍历 [iterator]，直到看到 [count] 个元素来计算得到。
 
-The `count` must not be negative.
+`count` 不能为负数。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 final result = numbers.take(4); // (1, 2, 3, 5)
@@ -584,13 +625,14 @@ final takeAll = numbers.take(100); // (1, 2, 3, 5, 6, 7)
 Iterable<E> takeWhile(bool test(E value))
 ```
 
-Creates a lazy iterable of the leading elements satisfying [test].
+创建一个由满足 [test] 的前导元素组成的惰性可迭代对象。
 
-The filtering happens lazily. Every new iterator of the returned iterable starts iterating over the elements of `this`.
+过滤是惰性发生的。返回的可迭代对象每个新的迭代器，都会开始迭代 `this` 的元素。
 
-The elements can be computed by stepping through [iterator] until an element is found where `test(element)` is false. At that point, the returned iterable stops (its `moveNext()` returns false).
+这些元素可以通过逐步遍历 [iterator]，直到找到某个使 `test(element)` 为 false 的元素来计算得到。到那时，返回的可迭代对象就会停止（其 `moveNext()` 返回 false）。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 var result = numbers.takeWhile((x) => x < 5); // (1, 2, 3)
@@ -605,11 +647,12 @@ result = numbers.takeWhile((x) => x.isOdd); // (1)
 List<E> toList({bool growable = true})
 ```
 
-Creates a [List] containing the elements of this [Iterable].
+创建一个包含此 [Iterable] 各元素的 [List]。
 
-The elements are in iteration order. The list is fixed-length if [growable] is false.
+元素按迭代顺序排列。如果 [growable] 为 false，该列表就是定长的。
 
-Example:
+示例：
+
 ```dart
 final planets = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Mars'};
 final keysList = planets.keys.toList(growable: false); // [1, 2, 3]
@@ -623,11 +666,12 @@ final valuesList =
 Set<E> toSet()
 ```
 
-Creates a [Set] containing the same elements as this iterable.
+创建一个与此可迭代对象包含相同元素的 [Set]。
 
-The set may contain fewer elements than the iterable, if the iterable contains an element more than once, or it contains one or more elements that are equal. The order of the elements in the set is not guaranteed to be the same as for the iterable.
+如果该可迭代对象中某个元素出现不止一次，或包含一个或多个相等的元素，得到的集合所含元素可能比该可迭代对象少。集合中元素的顺序不保证与该可迭代对象中的顺序相同。
 
-Example:
+示例：
+
 ```dart
 final planets = <int, String>{1: 'Mercury', 2: 'Venus', 3: 'Mars'};
 final valueSet = planets.values.toSet(); // {Mercury, Venus, Mars}
@@ -639,15 +683,15 @@ final valueSet = planets.values.toSet(); // {Mercury, Venus, Mars}
 String toString()
 ```
 
-Returns a string representation of (some of) the elements of `this`.
+返回 `this`（部分）元素的字符串表示形式。
 
-Elements are represented by their own `toString` results.
+元素由其自身的 `toString` 结果表示。
 
-The default representation always contains the first three elements. If there are less than a hundred elements in the iterable, it also contains the last two elements.
+默认表示形式总是包含前三个元素。如果该可迭代对象中的元素少于一百个，还会包含最后两个元素。
 
-If the resulting string isn't above 80 characters, more elements are included from the start of the iterable.
+如果得到的字符串不超过 80 个字符，则会从该可迭代对象的开头包含更多元素。
 
-The conversion may omit calling `toString` on some elements if they are known to not occur in the output, and it may stop iterating after a hundred elements.
+如果已知某些元素不会出现在输出中，转换过程可能会省略对它们调用 `toString`，并且可能在迭代一百个元素后停止。
 
 ### where
 
@@ -655,13 +699,14 @@ The conversion may omit calling `toString` on some elements if they are known to
 Iterable<E> where(bool test(E element))
 ```
 
-Creates a new lazy [Iterable] with all elements that satisfy the predicate [test].
+创建一个新的惰性 [Iterable]，包含所有满足谓词 [test] 的元素。
 
-The matching elements have the same order in the returned iterable as they have in [iterator].
+匹配的元素在返回的可迭代对象中的顺序，与它们在 [iterator] 中的顺序相同。
 
-This method returns a view of the mapped elements. As long as the returned [Iterable] is not iterated over, the supplied function [test] will not be invoked. Iterating will not cache results, and thus iterating multiple times over the returned [Iterable] may invoke the supplied function [test] multiple times on the same element.
+此方法返回映射后元素的一个视图。只要返回的 [Iterable] 尚未被迭代，所提供的函数 [test] 就不会被调用。迭代不会缓存结果，因此多次迭代返回的 [Iterable]，可能会对同一个元素多次调用所提供的函数 [test]。
 
-Example:
+示例：
+
 ```dart
 final numbers = <int>[1, 2, 3, 5, 6, 7];
 var result = numbers.where((x) => x < 5); // (1, 2, 3)
@@ -675,9 +720,8 @@ result = numbers.where((x) => x.isEven); // (2, 6)
 Iterable<T> whereType()
 ```
 
-Creates a new lazy [Iterable] with all elements that have type [T].
+创建一个新的惰性 [Iterable]，包含所有类型为 [T] 的元素。
 
-The matching elements have the same order in the returned iterable as they have in [iterator].
+匹配的元素在返回的可迭代对象中的顺序，与它们在 [iterator] 中的顺序相同。
 
-This method returns a view of the mapped elements. Iterating will not cache results, and thus iterating multiple times over the returned [Iterable] may yield different results, if the underlying elements change between iterations.
-
+此方法返回映射后元素的一个视图。迭代不会缓存结果，因此如果底层元素在多次迭代之间发生变化，多次迭代返回的 [Iterable] 可能会产生不同的结果。

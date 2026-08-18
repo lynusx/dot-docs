@@ -3,23 +3,23 @@ title: Set
 slug: Set-class
 ---
 
-A collection of objects in which each object can occur only once.
+集合（Set）是一组对象的集合，其中每个对象最多只能出现一次。
 
-That is, for each object of the element type, the object is either considered to be in the set, or to _not_ be in the set.
+也就是说，对于元素类型的每个对象，该对象要么被视为在集合中，要么被视为 _不_ 在集合中。
 
-Set implementations may consider some elements indistinguishable. These elements are treated as being the same for any operation on the set.
+集合的实现可能会将某些元素视为无法区分。对该集合执行任何操作时，这些元素都会被当作相同的元素处理。
 
-The default [Set] implementation, [LinkedHashSet], considers objects indistinguishable if they are equal with regard to [Object.==] and [Object.hashCode].
+默认的 [Set] 实现 [LinkedHashSet]，在对象根据 [Object.==] 和 [Object.hashCode] 判断相等时，将其视为无法区分。
 
-Iterating over elements of a set may be either unordered or ordered in some way. Examples:
+对集合元素的迭代可以是无序的，也可以按某种方式排序。例如：
 
-- A [HashSet] is unordered, which means that its iteration order is unspecified,
-- [LinkedHashSet] iterates in the insertion order of its elements, and
-- a sorted set like [SplayTreeSet] iterates the elements in sorted order.
+- [HashSet] 是无序的，这意味着其迭代顺序未作规定；
+- [LinkedHashSet] 按元素的插入顺序迭代；
+- 而像 [SplayTreeSet] 这样的有序集合按排序后的顺序迭代元素。
 
-It is generally not allowed to modify the set (add or remove elements) while an operation on the set is being performed, for example during a call to [forEach] or [containsAll]. Nor is it allowed to modify the set while iterating either the set itself or any [Iterable] that is backed by the set, such as the ones returned by methods like [where] and [map].
+通常不允许在对集合执行操作期间修改集合（添加或删除元素），例如在调用 [forEach] 或 [containsAll] 期间。同样也不允许在迭代集合本身，或迭代由该集合支撑的任意 [Iterable]（例如 [where] 和 [map] 等方法返回的对象）期间修改集合。
 
-It is generally not allowed to modify the equality of elements (and thus not their hashcode) while they are in the set. Some specialized subtypes may be more permissive, in which case they should document this behavior.
+通常不允许在元素位于集合中时修改其相等性（因此也不能修改其哈希码）。某些特化子类型可能允许这样做，此时应在文档中说明该行为。
 
 ## 构造函数
 
@@ -29,11 +29,11 @@ It is generally not allowed to modify the equality of elements (and thus not the
 Set()
 ```
 
-Creates an empty [Set].
+创建一个空的 [Set]。
 
-The created [Set] is a plain [LinkedHashSet]. As such, it considers elements that are equal (using [operator ==]) to be indistinguishable, and requires them to have a compatible [Object.hashCode] implementation.
+创建出的 [Set] 是一个普通的 [LinkedHashSet]。因此，它会将相等（使用 [operator ==] 判断）的元素视为无法区分，并要求这些元素具有兼容的 [Object.hashCode] 实现。
 
-The set is equivalent to one created by `LinkedHashSet<E>()`.
+该集合等价于通过 `LinkedHashSet<E>()` 创建的集合。
 
 ### from
 
@@ -41,17 +41,20 @@ The set is equivalent to one created by `LinkedHashSet<E>()`.
 Set.from(Iterable elements)
 ```
 
-Creates a [Set] that contains all [elements].
+创建一个包含所有 [elements] 的 [Set]。
 
-All the [elements] should be instances of [E]. The `elements` iterable itself can have any type, so this constructor can be used to down-cast a `Set`, for example as:
+所有 [elements] 都应是 [E] 的实例。`elements` 这个可迭代对象本身可以是任意类型，因此此构造函数可用于对 `Set` 进行向下类型转换，例如：
+
 ```
 Set<SuperType> superSet = ...;
 Set<SubType> subSet =
     Set<SubType>.from(superSet.where((e) => e is SubType));
 ```
-The created [Set] is a [LinkedHashSet]. As such, it considers elements that are equal (using [operator ==]) to be indistinguishable, and requires them to have a compatible [Object.hashCode] implementation.
 
-The set is equivalent to one created by `LinkedHashSet<E>.from(elements)`.
+创建出的 [Set] 是一个 [LinkedHashSet]。因此，它会将相等（使用 [operator ==] 判断）的元素视为无法区分，并要求这些元素具有兼容的 [Object.hashCode] 实现。
+
+该集合等价于通过 `LinkedHashSet<E>.from(elements)` 创建的集合。
+
 ```dart
 final numbers = <num>{10, 20, 30};
 final setFrom = Set<int>.from(numbers);
@@ -64,11 +67,11 @@ print(setFrom); // {10, 20, 30}
 Set.identity()
 ```
 
-Creates an empty identity [Set].
+创建一个空的恒等集合（identity set）。
 
-The created [Set] is a [LinkedHashSet] that uses identity as equality relation.
+创建出的 [Set] 是一个使用恒等作为相等关系的 [LinkedHashSet]。
 
-The set is equivalent to one created by `LinkedHashSet<E>.identity()`.
+该集合等价于通过 `LinkedHashSet<E>.identity()` 创建的集合。
 
 ### of
 
@@ -76,11 +79,12 @@ The set is equivalent to one created by `LinkedHashSet<E>.identity()`.
 Set.of(Iterable<E> elements)
 ```
 
-Creates a [Set] from [elements].
+根据 [elements] 创建一个 [Set]。
 
-The created [Set] is a [LinkedHashSet]. As such, it considers elements that are equal (using [operator ==]) to be indistinguishable, and requires them to have a compatible [Object.hashCode] implementation.
+创建出的 [Set] 是一个 [LinkedHashSet]。因此，它会将相等（使用 [operator ==] 判断）的元素视为无法区分，并要求这些元素具有兼容的 [Object.hashCode] 实现。
 
-The set is equivalent to one created by `LinkedHashSet<E>.of(elements)`.
+该集合等价于通过 `LinkedHashSet<E>.of(elements)` 创建的集合。
+
 ```dart
 final baseSet = <int>{1, 2, 3};
 final setOf = Set<num>.of(baseSet);
@@ -93,9 +97,10 @@ print(setOf); // {1, 2, 3}
 Set.unmodifiable(Iterable<E> elements)
 ```
 
-Creates an unmodifiable [Set] from [elements].
+根据 [elements] 创建一个不可修改的 [Set]。
 
-The new set behaves like the result of [Set.of], except that the set returned by this constructor is not modifiable.
+新集合的行为类似于 [Set.of] 的结果，区别在于此构造函数返回的集合不可修改。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 final unmodifiableSet = Set.unmodifiable(characters);
@@ -109,25 +114,26 @@ final unmodifiableSet = Set.unmodifiable(characters);
 Set<T> castFrom(Set<S> source, {Set<R> Function<R>()? newSet})
 ```
 
-Adapts [source] to be a `Set<T>`.
+将 [source] 适配为一个 `Set<T>`。
 
-If [newSet] is provided, it is used to create the new sets returned by [toSet], [union], and is also used for [intersection] and [difference]. If [newSet] is omitted, it defaults to creating a new set using the default [Set] constructor, and [intersection] and [difference] returns an adapted version of calling the same method on the source.
+如果提供了 [newSet]，它将用于创建 [toSet]、[union] 所返回的新集合，也用于 [intersection] 和 [difference]。如果省略 [newSet]，则默认使用 [Set] 默认构造函数创建新集合，此时 [intersection] 和 [difference] 会返回对源集合调用相同方法所得结果的适配版本。
 
-Any time the set would produce an element that is not a [T], the element access will throw.
+任何时候，如果该集合会产生一个不是 [T] 的元素，访问该元素就会抛出异常。
 
-Any time a [T] value is attempted added into the adapted set, the store will throw unless the value is also an instance of [S].
+任何时候尝试向适配后的集合添加 [T] 类型的值，存储操作都会抛出异常，除非该值同时也是 [S] 的实例。
 
-If all accessed elements of [source] are actually instances of [T], and if all elements added to the returned set are actually instances of [S], then the returned set can be used as a `Set<T>`.
+如果 [source] 中所有被访问的元素实际上都是 [T] 的实例，并且添加到返回集合中的所有元素实际上都是 [S] 的实例，那么返回的集合就可以作为 `Set<T>` 使用。
 
-Methods which accept one or more `Object?` as argument, like [contains], [remove] and [removeAll], will pass the argument directly to the this set's method without any checks.
+接受一个或多个 `Object?` 类型参数的方法，例如 [contains]、[remove] 和 [removeAll]，会将参数直接传递给此集合对应的方法，不做任何检查。
 
 ## 实例属性
 
 ### iterator
-no setter
-An iterator that iterates over the elements of this set.
 
-The order of iteration is defined by the individual `Set` implementation, but must be consistent between changes to the set.
+no setter
+用于迭代此集合各元素的迭代器。
+
+迭代顺序由具体的 `Set` 实现决定，但在集合发生变化之间必须保持一致。
 
 ## 实例方法
 
@@ -137,11 +143,12 @@ The order of iteration is defined by the individual `Set` implementation, but mu
 bool add(E value)
 ```
 
-Adds [value] to the set.
+将 [value] 添加到集合中。
 
-Returns `true` if [value] (or an equal value) was not yet in the set. Otherwise returns `false` and the set is not changed.
+如果 [value]（或与其相等的值）此前不在集合中，返回 `true`；否则返回 `false`，且集合不发生变化。
 
-Example:
+示例：
+
 ```dart
 final dateTimes = <DateTime>{};
 final time1 = DateTime.fromMillisecondsSinceEpoch(0);
@@ -168,9 +175,10 @@ print(dateTimes.length);
 void addAll(Iterable<E> elements)
 ```
 
-Adds all [elements] to this set.
+将所有 [elements] 添加到此集合中。
 
-Equivalent to adding each element in [elements] using [add], but some collections may be able to optimize it.
+等价于对 [elements] 中的每个元素调用 [add] 逐一添加，但某些集合类型可能会对此进行优化。
+
 ```dart
 final characters = <String>{'A', 'B'};
 characters.addAll({'A', 'B', 'C'});
@@ -183,13 +191,13 @@ print(characters); // {A, B, C}
 Set<R> cast()
 ```
 
-Provides a view of this set as a set of [R] instances.
+提供此集合作为 [R] 实例集合的一个视图。
 
-If this set contains only instances of [R], all read operations will work correctly. If any operation tries to access an element that is not an instance of [R], the access will throw instead.
+如果此集合仅包含 [R] 的实例，所有读取操作都能正常工作。如果某个操作试图访问一个不是 [R] 实例的元素，该访问将抛出异常。
 
-Elements added to the set (e.g., by using [add] or [addAll]) must be instances of [R] to be valid arguments to the adding function, and they must be instances of [E] as well to be accepted by this set as well.
+添加到该集合中的元素（例如通过 [add] 或 [addAll]）必须是 [R] 的实例，才是添加函数的有效参数，同时也必须是 [E] 的实例，才能被此集合接受。
 
-Methods which accept one or more `Object?` as argument, like [contains], [remove] and [removeAll], will pass the argument directly to the this set's method without any checks. That means that you can do `setOfStrings.cast<int>().remove("a")` successfully, even if it looks like it shouldn't have any effect.
+接受一个或多个 `Object?` 类型参数的方法，例如 [contains]、[remove] 和 [removeAll]，会将参数直接传递给此集合对应的方法，不做任何检查。这意味着即使看起来不应该有任何效果，`setOfStrings.cast<int>().remove("a")` 也能成功执行。
 
 ### clear
 
@@ -197,7 +205,8 @@ Methods which accept one or more `Object?` as argument, like [contains], [remove
 void clear()
 ```
 
-Removes all elements from the set.
+移除集合中的所有元素。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 characters.clear(); // {}
@@ -209,7 +218,8 @@ characters.clear(); // {}
 bool contains(Object? value)
 ```
 
-Whether [value] is in the set.
+[value] 是否在集合中。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 final containsB = characters.contains('B'); // true
@@ -222,7 +232,8 @@ final containsD = characters.contains('D'); // false
 bool containsAll(Iterable<Object?> other)
 ```
 
-Whether this set contains all the elements of [other].
+此集合是否包含 [other] 的所有元素。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 final containsAB = characters.containsAll({'A', 'B'});
@@ -237,9 +248,10 @@ print(containsAD); // false
 Set<E> difference(Set<Object?> other)
 ```
 
-Creates a new set with the elements of this that are not in [other].
+创建一个新集合，包含此集合中不属于 [other] 的元素。
 
-That is, the returned set contains all the elements of this [Set] that are not elements of [other] according to `other.contains`.
+也就是说，返回的集合包含此 [Set] 中所有根据 `other.contains` 判断不属于 [other] 元素的元素。
+
 ```dart
 final characters1 = <String>{'A', 'B', 'C'};
 final characters2 = <String>{'A', 'E', 'F'};
@@ -255,9 +267,10 @@ print(differenceSet2); // {E, F}
 Set<E> intersection(Set<Object?> other)
 ```
 
-Creates a new set which is the intersection between this set and [other].
+创建一个新集合，为此集合与 [other] 的交集。
 
-That is, the returned set contains all the elements of this [Set] that are also elements of [other] according to `other.contains`.
+也就是说，返回的集合包含此 [Set] 中所有根据 `other.contains` 判断同时也属于 [other] 元素的元素。
+
 ```dart
 final characters1 = <String>{'A', 'B', 'C'};
 final characters2 = <String>{'A', 'E', 'F'};
@@ -271,11 +284,12 @@ print(intersectionSet); // {A}
 E? lookup(Object? object)
 ```
 
-If an object equal to [object] is in the set, return it.
+如果集合中存在与 [object] 相等的对象，返回该对象。
 
-Checks whether [object] is in the set, like [contains], and if so, returns the object in the set, otherwise returns `null`.
+像 [contains] 一样检查 [object] 是否在集合中；如果在，返回集合中的该对象，否则返回 `null`。
 
-If the equality relation used by the set is not identity, then the returned object may not be *identical* to [object]. Some set implementations may not be able to implement this method. If the [contains] method is computed, rather than being based on an actual object instance, then there may not be a specific object instance representing the set element.
+如果该集合所用的相等关系不是恒等关系，返回的对象可能与 [object] 并不 _恒等（identical）_。某些集合实现可能无法实现此方法：如果 [contains] 方法是通过计算得出而非基于实际的对象实例，那么可能并不存在代表该集合元素的特定对象实例。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 final containsB = characters.lookup('B');
@@ -290,9 +304,10 @@ print(containsD); // null
 bool remove(Object? value)
 ```
 
-Removes [value] from the set.
+从集合中移除 [value]。
 
-Returns `true` if [value] was in the set, and `false` if not. The method has no effect if [value] was not in the set.
+如果 [value] 在集合中，返回 `true`；否则返回 `false`。如果 [value] 不在集合中，此方法不产生任何效果。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 final didRemoveB = characters.remove('B'); // true
@@ -306,7 +321,8 @@ print(characters); // {A, C}
 void removeAll(Iterable<Object?> elements)
 ```
 
-Removes each element of [elements] from this set.
+从此集合中移除 [elements] 的每个元素。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 characters.removeAll({'A', 'B', 'X'});
@@ -319,7 +335,8 @@ print(characters); // {C}
 void removeWhere(bool test(E element))
 ```
 
-Removes all elements of this set that satisfy [test].
+移除此集合中所有满足 [test] 的元素。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 characters.removeWhere((element) => element.startsWith('B'));
@@ -332,9 +349,10 @@ print(characters); // {A, C}
 void retainAll(Iterable<Object?> elements)
 ```
 
-Removes all elements of this set that are not elements in [elements].
+移除此集合中所有不属于 [elements] 元素的元素。
 
-Checks for each element of [elements] whether there is an element in this set that is equal to it (according to `this.contains`), and if so, the equal element in this set is retained, and elements that are not equal to any element in [elements] are removed.
+对 [elements] 中的每个元素，检查此集合中是否存在（根据 `this.contains`）与其相等的元素；如果存在，则保留集合中该相等的元素；不与 [elements] 中任何元素相等的元素则被移除。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 characters.retainAll({'A', 'B', 'X'});
@@ -347,7 +365,8 @@ print(characters); // {A, B}
 void retainWhere(bool test(E element))
 ```
 
-Removes all elements of this set that fail to satisfy [test].
+移除此集合中所有不满足 [test] 的元素。
+
 ```dart
 final characters = <String>{'A', 'B', 'C'};
 characters.retainWhere(
@@ -361,9 +380,9 @@ print(characters); // {B, C}
 Set<E> toSet()
 ```
 
-Creates a [Set] with the same elements and behavior as this `Set`.
+创建一个与此 `Set` 具有相同元素和行为的 [Set]。
 
-The returned set behaves the same as this set with regard to adding and removing elements. It initially contains the same elements. If this set specifies an ordering of the elements, the returned set will have the same order.
+返回的集合在添加和移除元素方面的行为与此集合相同，初始时包含相同的元素。如果此集合指定了元素的顺序，返回的集合也将具有相同的顺序。
 
 ### union
 
@@ -371,9 +390,10 @@ The returned set behaves the same as this set with regard to adding and removing
 Set<E> union(Set<E> other)
 ```
 
-Creates a new set which contains all the elements of this set and [other].
+创建一个新集合，包含此集合和 [other] 的所有元素。
 
-That is, the returned set contains all the elements of this [Set] and all the elements of [other].
+也就是说，返回的集合包含此 [Set] 的所有元素以及 [other] 的所有元素。
+
 ```dart
 final characters1 = <String>{'A', 'B', 'C'};
 final characters2 = <String>{'A', 'E', 'F'};
@@ -382,4 +402,3 @@ print(unionSet1); // {A, B, C, E, F}
 final unionSet2 = characters2.union(characters1);
 print(unionSet2); // {A, E, F, B, C}
 ```
-

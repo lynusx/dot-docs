@@ -3,7 +3,6 @@ title: UnsupportedError
 slug: UnsupportedError-class
 ---
 
-The operation was not allowed by the object.
+对象不允许执行该操作。
 
-This [Error] is thrown when an instance cannot implement one of the methods in its signature. For example, it's used by unmodifiable versions of collections, when someone calls a modifying method.
-
+当实例无法实现其签名中的某个方法时，会抛出此 [Error]。例如，当有人调用不可修改版本集合的修改方法时，就会用到它。

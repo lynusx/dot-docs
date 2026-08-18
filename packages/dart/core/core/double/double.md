@@ -3,18 +3,19 @@ title: double
 slug: double-class
 ---
 
-A double-precision floating point number.
+双精度浮点数。
 
-Representation of Dart doubles containing double specific constants and operations and specializations of operations inherited from [num]. Dart doubles are 64-bit floating-point numbers as specified in the IEEE 754 standard.
+Dart 中 double 的表示形式，包含 double 特有的常量和运算，以及从 [num] 继承而来、针对 double 特化的运算。Dart 的 double 是符合 IEEE 754 标准的 64 位浮点数。
 
-The [double] type is contagious. Operations on [double]s return [double] results.
+[double] 类型具有"传染性"：对 [double] 进行运算，结果依然是 [double]。
 
-It is a compile-time error for a class to attempt to extend or implement double.
+类如果试图继承或实现 double，将产生编译期错误。
 
-**See also:**
-- [num] the super class for [double].
-- [Built-in number types](https://dart.dev/language/built-in-types#numbers)
-- [Number representation](https://dart.dev/resources/language/number-representation)
+**另请参阅：**
+
+- [num]，[double] 的父类。
+- [内置数字类型](https://dart.dev/language/built-in-types#numbers)
+- [数字表示方式](https://dart.dev/resources/language/number-representation)
 
 ## 静态方法
 
@@ -24,17 +25,18 @@ It is a compile-time error for a class to attempt to extend or implement double.
 double parse(String source)
 ```
 
-Parse [source] as a double literal and return its value.
+将 [source] 解析为 double 字面量并返回其值。
 
-Accepts an optional sign (`+` or `-`) followed by either the characters "Infinity", the characters "NaN" or a floating-point representation. A floating-point representation is composed of a mantissa and an optional exponent part. The mantissa is either a decimal point (`.`) followed by a sequence of (decimal) digits, or a sequence of digits optionally followed by a decimal point and optionally more digits. The (optional) exponent part consists of the character "e" or "E", an optional sign, and one or more digits. The [source] must not be `null`.
+接受一个可选的符号（`+` 或 `-`），后接字符串 `"Infinity"`、字符串 `"NaN"`，或一个浮点数表示形式。浮点数表示形式由尾数和可选的指数部分组成。尾数可以是一个小数点（`.`）后接一串十进制数字，也可以是一串数字，后面可选地跟一个小数点以及可选的更多数字。（可选的）指数部分由字符 `e` 或 `E`、一个可选的符号以及一个或多个数字组成。[source] 不能为 `null`。
 
-Leading and trailing whitespace is ignored.
+开头和结尾的空白字符会被忽略。
 
-Throws a [FormatException] if the [source] string is not a valid double literal.
+如果 [source] 字符串不是有效的 double 字面量，抛出 [FormatException]。
 
-Rather than throwing and immediately catching the [FormatException], instead use [tryParse] to handle a potential parsing error.
+与其抛出 [FormatException] 后立即捕获，不如改用 [tryParse] 来处理可能的解析错误。
 
-Examples of accepted strings:
+可接受的字符串示例：
+
 ```
 "3.14"
 "  3.14 \xA0"
@@ -52,11 +54,12 @@ Examples of accepted strings:
 double? tryParse(String source)
 ```
 
-Parse [source] as a double literal and return its value.
+将 [source] 解析为 double 字面量并返回其值。
 
-Like [parse], except that this function returns `null` for invalid inputs instead of throwing.
+与 [parse] 类似，区别在于此函数对无效输入返回 `null`，而不是抛出异常。
 
-Example:
+示例：
+
 ```dart
 var value = double.tryParse('3.14'); // 3.14
 value = double.tryParse('  3.14 \xA0'); // 3.14
@@ -73,10 +76,11 @@ value = double.tryParse(double.infinity.toString()); // Infinity
 ## 实例属性
 
 ### sign
-no setter
-The sign of the double's numerical value.
 
-Returns -1.0 if the value is less than zero, +1.0 if the value is greater than zero, and the value itself if it is -0.0, 0.0 or NaN.
+no setter
+该 double 数值的正负号。
+
+如果值小于零，返回 -1.0；如果值大于零，返回 +1.0；如果值为 -0.0、0.0 或 NaN，则返回该值本身。
 
 ## 实例方法
 
@@ -86,11 +90,12 @@ Returns -1.0 if the value is less than zero, +1.0 if the value is greater than z
 int ceil()
 ```
 
-Returns the least integer that is not smaller than this number.
+返回不小于此数的最小整数。
 
-Rounds the number towards infinity.
+向正无穷方向舍入。
 
-Throws an [UnsupportedError] if this number is not finite (NaN or an infinity).
+如果此数不是有限值（NaN 或无穷大），抛出 [UnsupportedError]。
+
 ```dart
 print(1.99999.ceil()); // 2
 print(2.0.ceil()); // 2
@@ -106,11 +111,12 @@ print((-2.00001).ceil()); // -2
 double ceilToDouble()
 ```
 
-Returns the least integer double value no smaller than `this`.
+返回不小于 `this` 的最小整数值 double。
 
-If this is already an integer valued double, including `-0.0`, or it is not a finite value, the value is returned unmodified.
+如果 this 本身已经是整数值的 double（包括 `-0.0`），或者不是有限值，则原样返回该值。
 
-For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d` in the range `-1.0 < d < 0.0` will return `-0.0`.
+就舍入而言，`-0.0` 被视为小于 `0.0`。对于范围在 `-1.0 < d < 0.0` 内的数 `d`，结果为 `-0.0`。
+
 ```dart
 print(1.99999.ceilToDouble()); // 2.0
 print(2.0.ceilToDouble()); // 2.0
@@ -126,11 +132,12 @@ print((-2.00001).ceilToDouble()); // -2.0
 int floor()
 ```
 
-Returns the greatest integer no greater than this number.
+返回不大于此数的最大整数。
 
-Rounds the number towards negative infinity.
+向负无穷方向舍入。
 
-Throws an [UnsupportedError] if this number is not finite (NaN or infinity).
+如果此数不是有限值（NaN 或无穷大），抛出 [UnsupportedError]。
+
 ```dart
 print(1.99999.floor()); // 1
 print(2.0.floor()); // 2
@@ -146,11 +153,12 @@ print((-2.00001).floor()); // -3
 double floorToDouble()
 ```
 
-Returns the greatest integer double value no greater than `this`.
+返回不大于 `this` 的最大整数值 double。
 
-If this is already an integer valued double, including `-0.0`, or it is not a finite value, the value is returned unmodified.
+如果 this 本身已经是整数值的 double（包括 `-0.0`），或者不是有限值，则原样返回该值。
 
-For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d` in the range `0.0 < d < 1.0` will return `0.0`.
+就舍入而言，`-0.0` 被视为小于 `0.0`。对于范围在 `0.0 < d < 1.0` 内的数 `d`，结果为 `0.0`。
+
 ```dart
 print(1.99999.floorToDouble()); // 1.0
 print(2.0.floorToDouble()); // 2.0
@@ -166,11 +174,12 @@ print((-2.00001).floorToDouble()); // -3.0
 int round()
 ```
 
-Returns the integer closest to this number.
+返回最接近此数的整数。
 
-Rounds away from zero when there is no closest integer: `(3.5).round() == 4` and `(-3.5).round() == -4`.
+当不存在唯一最接近的整数时，向远离零的方向舍入：`(3.5).round() == 4`，`(-3.5).round() == -4`。
 
-Throws an [UnsupportedError] if this number is not finite (NaN or an infinity).
+如果此数不是有限值（NaN 或无穷大），抛出 [UnsupportedError]。
+
 ```dart
 print(3.0.round()); // 3
 print(3.25.round()); // 3
@@ -185,13 +194,14 @@ print((-3.5).round()); // -4
 double roundToDouble()
 ```
 
-Returns the integer double value closest to `this`.
+返回最接近 `this` 的整数值 double。
 
-Rounds away from zero when there is no closest integer: `(3.5).roundToDouble() == 4` and `(-3.5).roundToDouble() == -4`.
+当不存在唯一最接近的整数时，向远离零的方向舍入：`(3.5).roundToDouble() == 4`，`(-3.5).roundToDouble() == -4`。
 
-If this is already an integer valued double, including `-0.0`, or it is not a finite value, the value is returned unmodified.
+如果 this 本身已经是整数值的 double（包括 `-0.0`），或者不是有限值，则原样返回该值。
 
-For the purpose of rounding, `-0.0` is considered to be below `0.0`, and `-0.0` is therefore considered closer to negative numbers than `0.0`. This means that for a value `d` in the range `-0.5 < d < 0.0`, the result is `-0.0`.
+就舍入而言，`-0.0` 被视为小于 `0.0`，因此 `-0.0` 被认为比 `0.0` 更接近负数。这意味着对于范围在 `-0.5 < d < 0.0` 内的值 `d`，结果为 `-0.0`。
+
 ```dart
 print(3.0.roundToDouble()); // 3.0
 print(3.25.roundToDouble()); // 3.0
@@ -206,13 +216,13 @@ print((-3.5).roundToDouble()); // -4.0
 String toString()
 ```
 
-Provide a representation of this [double] value.
+提供此 [double] 值的字符串表示形式。
 
-The representation is a number literal such that the closest double value to the representation's mathematical value is this [double].
+该表示形式是一个数字字面量，其数学值最接近的 double 值正是此 [double]。
 
-Returns "NaN" for the Not-a-Number value. Returns "Infinity" and "-Infinity" for positive and negative Infinity. Returns "-0.0" for negative zero.
+对于非数值（Not-a-Number），返回 `"NaN"`；对于正无穷和负无穷，分别返回 `"Infinity"` 和 `"-Infinity"`；对于负零，返回 `"-0.0"`。
 
-For all doubles, `d`, converting to a string and parsing the string back gives the same value again: `d == double.parse(d.toString())` (except when `d` is NaN).
+对于所有 double 值 `d`，将其转换为字符串后再解析回来，会得到相同的值：`d == double.parse(d.toString())`（`d` 为 NaN 时除外）。
 
 ### truncate
 
@@ -220,11 +230,12 @@ For all doubles, `d`, converting to a string and parsing the string back gives t
 int truncate()
 ```
 
-Returns the integer obtained by discarding any fractional part of this number.
+返回舍弃此数小数部分后得到的整数。
 
-Rounds the number towards zero.
+向零方向舍入。
 
-Throws an [UnsupportedError] if this number is not finite (NaN or an infinity).
+如果此数不是有限值（NaN 或无穷大），抛出 [UnsupportedError]。
+
 ```dart
 print(2.00001.truncate()); // 2
 print(1.99999.truncate()); // 1
@@ -240,11 +251,12 @@ print((-2.5).truncate()); // -2
 double truncateToDouble()
 ```
 
-Returns the integer double value obtained by discarding any fractional digits from `this`.
+返回舍弃 `this` 的小数部分后得到的整数值 double。
 
-If this is already an integer valued double, including `-0.0`, or it is not a finite value, the value is returned unmodified.
+如果 this 本身已经是整数值的 double（包括 `-0.0`），或者不是有限值，则原样返回该值。
 
-For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d` in the range `-1.0 < d < 0.0` will return `-0.0`, and in the range `0.0 < d < 1.0` it will return 0.0.
+就舍入而言，`-0.0` 被视为小于 `0.0`。对于范围在 `-1.0 < d < 0.0` 内的数 `d`，结果为 `-0.0`；对于范围在 `0.0 < d < 1.0` 内的数，结果为 `0.0`。
+
 ```dart
 print(2.5.truncateToDouble()); // 2.0
 print(2.00001.truncateToDouble()); // 2.0
@@ -254,4 +266,3 @@ print((-0.5).truncateToDouble()); // -0.0
 print((-1.5).truncateToDouble()); // -1.0
 print((-2.5).truncateToDouble()); // -2.0
 ```
-

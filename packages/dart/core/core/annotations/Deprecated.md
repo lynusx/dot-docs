@@ -3,37 +3,37 @@ title: Deprecated
 slug: Deprecated-class
 ---
 
-The annotation `@Deprecated('migration')` marks a feature as deprecated.
+注解 `@Deprecated('migration')` 将某个特性标记为已弃用。
 
-The annotation [deprecated] is a shorthand for deprecating until an unspecified "next release" without migration instructions.
+注解 [deprecated] 是一种简写形式，用于将某个特性标记为弃用至一个未指定的"下一个版本"，且不提供迁移说明。
 
-A feature can be any part of an API, from a full library to a single parameter.
+特性可以是 API 的任意组成部分，从一整个库到单个参数皆可。
 
-The intent of the `@Deprecated` annotation is to inform authors who are currently using the feature, that they will soon need to stop using that feature in their code, even if the feature is currently still working correctly.
+`@Deprecated` 注解的目的是告知当前正在使用该特性的开发者：即使该特性目前仍能正常工作，他们也需要尽快停止在代码中使用它。
 
-Deprecation is an early warning that the deprecated feature is scheduled to be removed at a later time, a time possibly specified in [message]. A deprecated feature should no longer be used, code using it will break at some point in the future. If existing code is using the feature, that code should be rewritten to no longer use the deprecated feature.
+弃用是一种提前警告，表明该特性计划在未来某个时间点被移除，具体时间可能会在 [message] 中说明。已弃用的特性不应再被使用，使用它的代码将在未来某个时刻失效。如果现有代码正在使用该特性，应重写这些代码，不再依赖已弃用的特性。
 
-A deprecated feature should document how the same effect can be achieved in [message], so the programmer knows how to rewrite the code.
+已弃用的特性应在 [message] 中说明如何达到相同的效果，以便开发者知道该如何重写代码。
 
-The `@Deprecated` annotation applies to libraries, top-level declarations (variables, getters, setters, functions, classes, mixins, extension and typedefs), class-level declarations (variables, getters, setters, methods, operators or constructors, whether static or not), named optional parameters and trailing optional positional parameters.
+`@Deprecated` 注解适用于库、顶级声明（变量、获取器、设置器、函数、类、mixin、扩展和类型定义）、类级别声明（变量、获取器、设置器、方法、运算符或构造函数，无论是否为静态）、命名可选参数以及末尾的可选位置参数。
 
-Deprecation applies transitively to parts of a deprecated feature:
+弃用会传递性地作用于已弃用特性的各个组成部分：
 
-- If a library is deprecated, so is every member of it.
-- If a class is deprecated, so is every member of it.
-- If a variable is deprecated, so are its implicit getter and setter.
+- 如果一个库被弃用，其所有成员也随之被弃用。
+- 如果一个类被弃用，其所有成员也随之被弃用。
+- 如果一个变量被弃用，其隐式的获取器和设置器也随之被弃用。
 
-If a feature is deprecated in a superclass, it is *not* automatically deprecated in a subclass as well. It is reasonable to remove a member from a superclass and retain it in a subclass, so it needs to be possible to deprecate the member only in the superclass.
+如果某个特性在父类中被弃用，它在子类中*不会*自动被弃用。从父类中移除某个成员、同时在子类中保留它，是合理的做法，因此需要支持只在父类中弃用该成员。
 
-A tool that processes Dart source code may report when:
+处理 Dart 源代码的工具可能会在以下情况下发出报告：
 
-- the code imports a deprecated library.
-- the code exports a deprecated library, or any deprecated member of a non-deprecated library.
-- the code refers statically to a deprecated declaration.
-- the code uses a member of an object with a statically known type, where the member is deprecated on the interface of the static type.
-- the code calls a method with an argument where the corresponding optional parameter is deprecated on the object's static type.
+- 代码导入了一个已弃用的库。
+- 代码导出了一个已弃用的库，或未弃用库中某个已弃用的成员。
+- 代码静态引用了一个已弃用的声明。
+- 代码使用了某个静态类型已知的对象的成员，而该成员在该静态类型的接口上已被弃用。
+- 代码调用方法时传入了某个实参，而该实参对应的可选参数在对象的静态类型上已被弃用。
 
-If the deprecated use is inside a library, class or method which is itself deprecated, the tool should not bother the user about it. A deprecated feature is expected to use other deprecated features.
+如果这种已弃用的用法出现在本身也已被弃用的库、类或方法内部，工具不应就此打扰用户。已弃用的特性本就可能会使用其他已弃用的特性。
 
 ## 构造函数
 
@@ -43,9 +43,9 @@ If the deprecated use is inside a library, class or method which is itself depre
 const Deprecated(String? message)
 ```
 
-Creates a deprecation annotation which specifies the migration path and expiration of the annotated feature.
+创建一个弃用注解，用于指定被注解特性的迁移路径和失效时间。
 
-The [message] is displayed as part of the warning. The message should be aimed at the programmer using the annotated feature, and should recommend an alternative (if available), and say when this feature is expected to be removed if that is sooner or later than the next major version.
+[message] 会作为警告信息的一部分显示出来。该消息应面向正在使用被注解特性的开发者，建议替代方案（如有），并说明该特性预计的移除时间（如果早于或晚于下一个主要版本）。
 
 ### extend
 
@@ -53,15 +53,15 @@ The [message] is displayed as part of the warning. The message should be aimed a
 const Deprecated.extend([String? message])
 ```
 
-Creates an annotation which deprecates extending a class.
+创建一个注解，用于弃用对某个类的继承（extend）。
 
-The annotation can be used on `class` declarations which can currently be extended, so they are not marked `final`, `sealed`, or `interface`, but where the ability to extend will be removed in a later release.
+该注解可用于当前可被继承的 `class` 声明上，即未被标记为 `final`、`sealed` 或 `interface` 的类，表示继承能力将在后续版本中被移除。
 
-Any existing class declaration which `extends` the class will cause a warning that such use is deprecated. Does not affect classes which implement or mix in the annotated class (see [Deprecated.implement], [Deprecated.mixin], and [Deprecated.subclass]).
+任何现有的、`extends` 该类的类声明都会触发警告，提示这种用法已被弃用。此注解不会影响实现或混入（mixin）被注解类的类（参见 [Deprecated.implement]、[Deprecated.mixin] 和 [Deprecated.subclass]）。
 
-The annotation is not inherited by subclasses. If a public subclass will also become unextendable, which it will if the annotated declaration becomes `final` or `interface`, but not if it becomes `sealed`, then the subclass should deprecate extendability as well.
+该注解不会被子类继承。如果某个公开的子类也将变得不可继承——当被注解的声明变为 `final` 或 `interface` 时会如此，变为 `sealed` 时则不会——那么该子类也应弃用其可继承性。
 
-The [message], if given, is displayed as part of the warning. The message should be aimed at the programmer who owns the extending class, and should recommend an alternative (if available), and say when this functionality is expected to be removed if that is sooner or later than the next major version.
+如果提供了 [message]，会作为警告信息的一部分显示出来。该消息应面向拥有继承类的开发者，建议替代方案（如有），并说明该功能预计的移除时间（如果早于或晚于下一个主要版本）。
 
 ### implement
 
@@ -69,15 +69,15 @@ The [message], if given, is displayed as part of the warning. The message should
 const Deprecated.implement([String? message])
 ```
 
-Creates an annotation which deprecates implementing a class or mixin.
+创建一个注解，用于弃用对某个类或 mixin 的实现（implement）。
 
-The annotation can be used on `class` or `mixin` declarations whose interface can currently be implemented, so they are not marked `final`, `sealed`, or `base`, but where the ability to implement will be removed in a later release.
+该注解可用于其接口当前可被实现的 `class` 或 `mixin` 声明上，即未被标记为 `final`、`sealed` 或 `base`，表示实现能力将在后续版本中被移除。
 
-Any existing class, mixin or enum declaration which `implements` the interface will cause a warning that such use is deprecated. Does not affect classes which extend or mix in the annotated class or mixin (see [Deprecated.extend], [Deprecated.mixin], and [Deprecated.subclass]).
+任何现有的、`implements` 该接口的类、mixin 或枚举声明都会触发警告，提示这种用法已被弃用。此注解不会影响继承或混入被注解的类或 mixin 的类（参见 [Deprecated.extend]、[Deprecated.mixin] 和 [Deprecated.subclass]）。
 
-The annotation is not inherited by subclasses. If a public subclass will also become unimplementable, which it will if the annotated declaration becomes `final` or `base`, but not if it becomes `sealed`, then the subclass should deprecate implementation as well.
+该注解不会被子类继承。如果某个公开的子类也将变得不可实现——当被注解的声明变为 `final` 或 `base` 时会如此，变为 `sealed` 时则不会——那么该子类也应弃用其可实现性。
 
-The [message], if given, is displayed as part of the warning. The message should be aimed at the programmer who owns the implementing class, and should recommend an alternative (if available), and say when this functionality is expected to be removed if that is sooner or later than the next major version.
+如果提供了 [message]，会作为警告信息的一部分显示出来。该消息应面向拥有实现类的开发者，建议替代方案（如有），并说明该功能预计的移除时间（如果早于或晚于下一个主要版本）。
 
 ### instantiate
 
@@ -85,13 +85,13 @@ The [message], if given, is displayed as part of the warning. The message should
 const Deprecated.instantiate([String? message])
 ```
 
-Creates an annotation which deprecates instantiating a class.
+创建一个注解，用于弃用对某个类的实例化。
 
-The annotation can be used on `class` declarations which can currently be instantiated, so they are not marked `abstract` or `sealed`, but where the ability to instantiate will be removed in a later release.
+该注解可用于当前可被实例化的 `class` 声明上，即未被标记为 `abstract` 或 `sealed` 的类，表示实例化能力将在后续版本中被移除。
 
-Any existing code which instantiates the annotated class will cause a warning that such use is deprecated.
+任何实例化被注解类的现有代码都会触发警告，提示这种用法已被弃用。
 
-The [message], if given, is displayed as part of the warning. The message should be aimed at the programmer who owns the instantiating code, and should recommend an alternative (if available), and say when this functionality is expected to be removed if that is sooner or later than the next major version.
+如果提供了 [message]，会作为警告信息的一部分显示出来。该消息应面向拥有实例化代码的开发者，建议替代方案（如有），并说明该功能预计的移除时间（如果早于或晚于下一个主要版本）。
 
 ### mixin
 
@@ -99,13 +99,13 @@ The [message], if given, is displayed as part of the warning. The message should
 const Deprecated.mixin([String? message])
 ```
 
-Creates an annotation which deprecates mixing in a class.
+创建一个注解，用于弃用对某个类的混入（mixin）。
 
-The annotation can be used on `class` declarations which can currently be mixed in, so they are marked `mixin`, but where the ability to mix in will be removed in a later release.
+该注解可用于当前可被混入的 `class` 声明上，即已标记为 `mixin` 的类，表示混入能力将在后续版本中被移除。
 
-Any existing class declaration which mixes in the annotated class will cause a warning that such use is deprecated. Does not affect classes which extend or implement the annotated class (see [Deprecated.extend], [Deprecated.implement] and [Deprecated.subclass]).
+任何混入被注解类的现有类声明都会触发警告，提示这种用法已被弃用。此注解不会影响继承或实现被注解类的类（参见 [Deprecated.extend]、[Deprecated.implement] 和 [Deprecated.subclass]）。
 
-The [message], if given, is displayed as part of the warning. The message should be aimed at the programmer who owns the class which mixes in the annotated class, and should recommend an alternative (if available), and say when this functionality is expected to be removed if that is sooner or later than the next major version.
+如果提供了 [message]，会作为警告信息的一部分显示出来。该消息应面向拥有混入被注解类的那个类的开发者，建议替代方案（如有），并说明该功能预计的移除时间（如果早于或晚于下一个主要版本）。
 
 ### optional
 
@@ -113,15 +113,15 @@ The [message], if given, is displayed as part of the warning. The message should
 const Deprecated.optional([String? message])
 ```
 
-Creates an annotation which deprecates omitting an argument for the annotated parameter.
+创建一个注解，用于弃用省略被注解参数的实参这种用法。
 
-The annotation can be used on optional parameters of methods, constructors, or top-level functions, indicating the parameter will be required in a later release.
+该注解可用于方法、构造函数或顶级函数的可选参数上，表示该参数将在后续版本中变为必需参数。
 
-Any call to a function which does not pass a value for the annotated parameter will cause a warning that such omission is deprecated.
+任何调用函数时未为被注解参数传值的做法都会触发警告，提示这种省略方式已被弃用。
 
-The annotation is not inherited in method overrides.
+该注解不会在方法重写中被继承。
 
-The [message], if given, is displayed as part of the warning. The message should be aimed at the programmer who is calling the function with the annotated parameter, and should recommend an alternative (if available), and say when this functionality is expected to be removed if that is sooner or later than the next major version.
+如果提供了 [message]，会作为警告信息的一部分显示出来。该消息应面向调用带有该注解参数的函数的开发者，建议替代方案（如有），并说明该功能预计的移除时间（如果早于或晚于下一个主要版本）。
 
 ### subclass
 
@@ -129,20 +129,20 @@ The [message], if given, is displayed as part of the warning. The message should
 const Deprecated.subclass([String? message])
 ```
 
-Creates an annotation which deprecates subclassing (implementing or extending) a class.
+创建一个注解，用于弃用对某个类的子类化（实现或继承）。
 
-The annotation can be used on `class` and `mixin` declarations which can currently be subclassed, so they are not marked `final`, or `sealed`, but where the ability to subclass will be removed in a later release.
+该注解可用于当前可被子类化的 `class` 和 `mixin` 声明上，即未被标记为 `final` 或 `sealed`，表示子类化能力将在后续版本中被移除。
 
-Any existing class declaration which `extends` or `implements` the annotated class or mixin will cause a warning that such use is deprecated. Does not affect classes which mix in the annotated class (see [Deprecated.extend], [Deprecated.implement] and [Deprecated.mixin]).
+任何 `extends` 或 `implements` 被注解类或 mixin 的现有类声明都会触发警告，提示这种用法已被弃用。此注解不会影响混入被注解类的类（参见 [Deprecated.extend]、[Deprecated.implement] 和 [Deprecated.mixin]）。
 
-The annotation is not inherited by subclasses. If a public subclass will also become unsubclassable, which it will if the annotated declaration becomes `final`, but not if it becomes `sealed`, then the subclass should deprecate subclassability as well.
+该注解不会被子类继承。如果某个公开的子类也将变得不可子类化——当被注解的声明变为 `final` 时会如此，变为 `sealed` 时则不会——那么该子类也应弃用其可子类化性。
 
-The [message], if given, is displayed as part of the warning. The message should be aimed at the programmer who owns the subclassing class, and should recommend an alternative (if available), and say when this functionality is expected to be removed if that is sooner or later than the next major version.
+如果提供了 [message]，会作为警告信息的一部分显示出来。该消息应面向拥有子类化的那个类的开发者，建议替代方案（如有），并说明该功能预计的移除时间（如果早于或晚于下一个主要版本）。
 
 ## 实例属性
 
 ### message
-Message provided to the user when they use the deprecated feature.
 
-The message should explain how to migrate away from the feature if an alternative is available, and when the deprecated feature is expected to be removed.
+用户使用已弃用特性时展示给他们的消息。
 
+该消息应说明如果有替代方案，该如何迁移出该特性，以及该已弃用特性预计的移除时间。

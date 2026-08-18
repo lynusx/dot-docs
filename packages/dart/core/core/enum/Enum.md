@@ -3,11 +3,11 @@ title: Enum
 slug: Enum-class
 ---
 
-An enumerated value.
+枚举值。
 
-This class is implemented by all types and values introduced using an `enum` declaration. Non-platform classes cannot extend or mix in this class. Concrete classes cannot implement the interface.
+所有使用 `enum` 声明引入的类型和值都实现此类。非平台类不能扩展或混入此类，具体类也不能实现该接口。
 
-The identifier used to name an `enum` value is available as a [String], via the [EnumName.name] extension property on the `enum` value.
+用于命名 `enum` 值的标识符可通过该 `enum` 值上的 [EnumName.name] 扩展属性以 [String] 形式获取。
 
 ## 静态方法
 
@@ -17,11 +17,12 @@ The identifier used to name an `enum` value is available as a [String], via the 
 int compareByIndex(T value1, T value2)
 ```
 
-Compares two enum values by their [index].
+按 [index] 比较两个枚举值。
 
-A generic [Comparator] function for enum types which orders enum values by their [index] value, which corresponds to the source order of the enum element declarations in the `enum` declaration.
+这是一个用于枚举类型的通用 [Comparator] 函数，按枚举值的 [index] 排序，该值对应 `enum` 声明中枚举元素的源码声明顺序。
 
-Example:
+示例：
+
 ```dart
 enum Season { spring, summer, autumn, winter }
 
@@ -43,13 +44,14 @@ void main() {
 int compareByName(T value1, T value2)
 ```
 
-Compares enum values by name.
+按名称比较枚举值。
 
-The [EnumName.name] of an enum value is a string representing the source name used to declare that enum value.
+枚举值的 [EnumName.name] 是一个字符串，表示声明该枚举值时使用的源码名称。
 
-This [Comparator] compares two enum values by comparing their names, and can be used to sort enum values by their names. The comparison uses [String.compareTo], and is therefore case sensitive.
+此 [Comparator] 通过比较名称来比较两个枚举值，可用于按名称对枚举值排序。比较使用 [String.compareTo]，因此区分大小写。
 
-Example:
+示例：
+
 ```dart
 enum Season { spring, summer, autumn, winter }
 
@@ -63,8 +65,8 @@ void main() {
 ## 实例属性
 
 ### index
+
 no setter
-A numeric identifier for the enumerated value.
+枚举值的数字标识符。
 
-The values of a single enumeration are numbered consecutively from zero to one less than the number of values. This is also the index of the value in the enumerated type's static `values` list.
-
+单个枚举中的值从 0 开始连续编号，直到值的数量减一为止。这个值同时也是该枚举类型静态 `values` 列表中对应值的索引。

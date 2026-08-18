@@ -3,24 +3,26 @@ title: EnumName
 slug: EnumName-extension
 ---
 
-Access to the name of an enum value.
+访问枚举值的名称。
 
-This method is declared as an extension method instead of an instance method in order to allow enum values to have the name `name`.
+此方法被声明为扩展方法而非实例方法，是为了允许枚举值拥有名为 `name` 的值。
 
 ## 实例属性
 
 ### name
+
 no setter
-The name of the enum value.
+枚举值的名称。
 
-The name is a string containing the source identifier used to declare the enum value.
+该名称是一个字符串，包含声明该枚举值时使用的源码标识符。
 
-For example, given a declaration like:
+例如，给定如下声明：
+
 ```dart
 enum MyEnum {
   value1,
   value2
 }
 ```
-the result of `MyEnum.value1.name` is the string `"value1"`.
 
+`MyEnum.value1.name` 的结果是字符串 `"value1"`。

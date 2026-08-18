@@ -3,11 +3,12 @@ title: BigInt
 slug: BigInt-class
 ---
 
-An arbitrarily large integer value.
+任意大小的整数值。
 
-Big integers are signed and can have an arbitrary number of significant digits, only limited by memory.
+大整数是带符号的，可以拥有任意数量的有效数字，仅受内存限制。
 
-To create a big integer from the provided number, use [BigInt.from].
+要从给定的数字创建大整数，使用 [BigInt.from]。
+
 ```dart
 var bigInteger = BigInt.from(-1); // -1
 bigInteger = BigInt.from(0.9999); // 0
@@ -15,28 +16,36 @@ bigInteger = BigInt.from(-10.99); // -10
 bigInteger = BigInt.from(0x7FFFFFFFFFFFFFFF); // 9223372036854775807
 bigInteger = BigInt.from(1e+30); // 1000000000000000019884624838656
 ```
-To parse a large integer value from a string, use [parse] or [tryParse].
+
+要从字符串解析出一个大整数值，使用 [parse] 或 [tryParse]。
+
 ```dart
 var value = BigInt.parse('0x1ffffffffffffffff'); // 36893488147419103231
 value = BigInt.parse('12345678901234567890'); // 12345678901234567890
 ```
-To check whether a big integer can be represented as an [int] without losing precision, use [isValidInt].
+
+要检查某个大整数能否在不损失精度的情况下表示为 [int]，使用 [isValidInt]。
+
 ```dart continued
 print(bigNumber.isValidInt); // false
 ```
-To convert a big integer into an [int], use [toInt]. To convert a big integer into an [double], use [toDouble].
+
+要将大整数转换为 [int]，使用 [toInt]；要将大整数转换为 [double]，使用 [toDouble]。
+
 ```dart
 var bigValue = BigInt.from(10).pow(3);
 print(bigValue.isValidInt); // true
 print(bigValue.toInt()); // 1000
 print(bigValue.toDouble()); // 1000.0
 ```
-**See also:**
-- [int]: An integer number.
-- [double]: A double-precision floating point number.
-- [num]: The super class for [int] and [double].
-- [Built-in number types](https://dart.dev/language/built-in-types#numbers)
-- [Number representation](https://dart.dev/resources/language/number-representation)
+
+**另请参阅：**
+
+- [int]：整数。
+- [double]：双精度浮点数。
+- [num]：[int] 和 [double] 的父类。
+- [内置数字类型](https://dart.dev/language/built-in-types#numbers)
+- [数字表示方式](https://dart.dev/resources/language/number-representation)
 
 ## 构造函数
 
@@ -46,9 +55,10 @@ print(bigValue.toDouble()); // 1000.0
 BigInt.from(num value)
 ```
 
-Creates a big integer from the provided [value] number.
+根据给定的数字 [value] 创建大整数。
 
-Examples:
+示例：
+
 ```dart
 var bigInteger = BigInt.from(1); // 1
 bigInteger = BigInt.from(0.9999); // 0
@@ -58,16 +68,19 @@ bigInteger = BigInt.from(-10.99); // -10
 ## 静态属性
 
 ### one
+
 no setter
-A big integer with the numerical value 1.
+数值为 1 的大整数。
 
 ### two
+
 no setter
-A big integer with the numerical value 2.
+数值为 2 的大整数。
 
 ### zero
+
 no setter
-A big integer with the numerical value 0.
+数值为 0 的大整数。
 
 ## 静态方法
 
@@ -77,38 +90,39 @@ A big integer with the numerical value 0.
 BigInt parse(String source, {int? radix})
 ```
 
-Parses [source] as a, possibly signed, integer literal and returns its value.
+将 [source] 解析为一个可能带符号的整数字面量，并返回其值。
 
-The [source] must be a non-empty sequence of base-[radix] digits, optionally prefixed with a minus or plus sign ('-' or '+').
+[source] 必须是一个非空的、以 [radix] 为基数的数字序列，前面可以有一个可选的负号或正号（`-` 或 `+`）。
 
-The [radix] must be in the range 2..36. The digits used are first the decimal digits 0..9, and then the letters 'a'..'z' with values 10 through 35. Also accepts upper-case letters with the same values as the lower-case ones.
+[radix] 必须在 2 到 36 的范围内。所用的数字先是十进制数字 0 到 9，然后是字母 'a' 到 'z'，对应值为 10 到 35。也接受与小写字母对应值相同的大写字母。
 
-If no [radix] is given then it defaults to 10. In this case, the [source] digits may also start with `0x`, in which case the number is interpreted as a hexadecimal literal, which effectively means that the `0x` is ignored and the radix is instead set to 16.
+如果未提供 [radix]，默认为 10。此时，[source] 中的数字也可以以 `0x` 开头，此时该数字会被解释为十六进制字面量——实际效果相当于忽略 `0x` 前缀，同时把基数设为 16。
 
-For any int `n` and radix `r`, it is guaranteed that `n == int.parse(n.toRadixString(r), radix: r)`.
+对任意整数 `n` 和基数 `r`，都能保证 `n == int.parse(n.toRadixString(r), radix: r)`。
 
-Throws a [FormatException] if the [source] is not a valid integer literal, optionally prefixed by a sign. Examples:
+如果 [source] 不是有效的整数字面量（可选地带有符号），抛出 [FormatException]。示例：
+
 ```dart
 print(BigInt.parse('-12345678901234567890')); // -12345678901234567890
 print(BigInt.parse('0xFF')); // 255
 print(BigInt.parse('0xffffffffffffffff')); // 18446744073709551615
 
-// From binary (base 2) value.
+// 来自二进制（基数 2）的值。
 print(BigInt.parse('1100', radix: 2)); // 12
 print(BigInt.parse('00011111', radix: 2)); // 31
 print(BigInt.parse('011111100101', radix: 2)); // 2021
-// From octal (base 8) value.
+// 来自八进制（基数 8）的值。
 print(BigInt.parse('14', radix: 8)); // 12
 print(BigInt.parse('37', radix: 8)); // 31
 print(BigInt.parse('3745', radix: 8)); // 2021
-// From hexadecimal (base 16) value.
+// 来自十六进制（基数 16）的值。
 print(BigInt.parse('c', radix: 16)); // 12
 print(BigInt.parse('1f', radix: 16)); // 31
 print(BigInt.parse('7e5', radix: 16)); // 2021
-// From base 35 value.
+// 来自基数 35 的值。
 print(BigInt.parse('y1', radix: 35)); // 1191 == 34 * 35 + 1
-print(BigInt.parse('z1', radix: 35)); // Throws.
-// From base 36 value.
+print(BigInt.parse('z1', radix: 35)); // 抛出异常。
+// 来自基数 36 的值。
 print(BigInt.parse('y1', radix: 36)); // 1225 == 34 * 36 + 1
 print(BigInt.parse('z1', radix: 36)); // 1261 == 35 * 36 + 1
 ```
@@ -119,32 +133,33 @@ print(BigInt.parse('z1', radix: 36)); // 1261 == 35 * 36 + 1
 BigInt? tryParse(String source, {int? radix})
 ```
 
-Parses [source] as a, possibly signed, integer literal and returns its value.
+将 [source] 解析为一个可能带符号的整数字面量，并返回其值。
 
-As [parse] except that this method returns `null` if the input is not valid
+与 [parse] 类似，区别在于输入无效时此方法返回 `null`。
 
-Examples:
+示例：
+
 ```dart
 print(BigInt.tryParse('-12345678901234567890')); // -12345678901234567890
 print(BigInt.tryParse('0xFF')); // 255
 print(BigInt.tryParse('0xffffffffffffffff')); // 18446744073709551615
 
-// From binary (base 2) value.
+// 来自二进制（基数 2）的值。
 print(BigInt.tryParse('1100', radix: 2)); // 12
 print(BigInt.tryParse('00011111', radix: 2)); // 31
 print(BigInt.tryParse('011111100101', radix: 2)); // 2021
-// From octal (base 8) value.
+// 来自八进制（基数 8）的值。
 print(BigInt.tryParse('14', radix: 8)); // 12
 print(BigInt.tryParse('37', radix: 8)); // 31
 print(BigInt.tryParse('3745', radix: 8)); // 2021
-// From hexadecimal (base 16) value.
+// 来自十六进制（基数 16）的值。
 print(BigInt.tryParse('c', radix: 16)); // 12
 print(BigInt.tryParse('1f', radix: 16)); // 31
 print(BigInt.tryParse('7e5', radix: 16)); // 2021
-// From base 35 value.
+// 来自基数 35 的值。
 print(BigInt.tryParse('y1', radix: 35)); // 1191 == 34 * 35 + 1
 print(BigInt.tryParse('z1', radix: 35)); // null
-// From base 36 value.
+// 来自基数 36 的值。
 print(BigInt.tryParse('y1', radix: 36)); // 1225 == 34 * 36 + 1
 print(BigInt.tryParse('z1', radix: 36)); // 1261 == 35 * 36 + 1
 ```
@@ -152,12 +167,13 @@ print(BigInt.tryParse('z1', radix: 36)); // 1261 == 35 * 36 + 1
 ## 实例属性
 
 ### bitLength
+
 no setter
-Returns the minimum number of bits required to store this big integer.
+返回存储此大整数所需的最少位数。
 
-The number of bits excludes the sign bit, which gives the natural length for non-negative (unsigned) values. Negative values are complemented to return the bit position of the first bit that differs from the sign bit.
+该位数不包含符号位，这给出了非负（无符号）值的自然长度。对于负值，会通过补码运算返回第一个与符号位不同的比特位的位置。
 
-To find the number of bits needed to store the value as a signed value, add one, i.e. use `x.bitLength + 1`.
+要计算以有符号方式存储该值所需的位数，加一即可，即使用 `x.bitLength + 1`。
 
 ```dart
 x.bitLength == (-x-1).bitLength;
@@ -173,24 +189,29 @@ BigInt.from(-4).bitLength == 2;  // 11111100
 ```
 
 ### isEven
+
 no setter
-Whether this big integer is even.
+此大整数是否为偶数。
 
 ### isNegative
+
 no setter
-Whether this number is negative.
+此数是否为负。
 
 ### isOdd
+
 no setter
-Whether this big integer is odd.
+此大整数是否为奇数。
 
 ### isValidInt
+
 no setter
-Whether this big integer can be represented as an `int` without losing precision.
+此大整数能否在不损失精度的情况下表示为 `int`。
 
-**Warning:** this function may give a different result on dart2js, dev compiler, and the VM, due to the differences in integer precision.
+**警告：** 由于整数精度上的差异，此函数在 dart2js、dev compiler 和 VM 上可能给出不同的结果。
 
-Example:
+示例：
+
 ```dart
 var bigNumber = BigInt.parse('100000000000000000000000');
 print(bigNumber.isValidInt); // false
@@ -200,10 +221,11 @@ print(value.isValidInt); // true
 ```
 
 ### sign
-no setter
-Returns the sign of this big integer.
 
-Returns 0 for zero, -1 for values less than zero and +1 for values greater than zero.
+no setter
+返回此大整数的符号。
+
+零返回 0，小于零的值返回 -1，大于零的值返回 +1。
 
 ## 实例方法
 
@@ -213,9 +235,9 @@ Returns 0 for zero, -1 for values less than zero and +1 for values greater than 
 BigInt abs()
 ```
 
-Returns the absolute value of this integer.
+返回此整数的绝对值。
 
-For any integer `x`, the result is the same as `x < 0 ? -x : x`.
+对任意整数 `x`，结果与 `x < 0 ? -x : x` 相同。
 
 ### compareTo
 
@@ -223,11 +245,12 @@ For any integer `x`, the result is the same as `x < 0 ? -x : x`.
 int compareTo(BigInt other)
 ```
 
-Compares this to `other`.
+将此值与 `other` 比较。
 
-Returns a negative number if `this` is less than `other`, zero if they are equal, and a positive number if `this` is greater than `other`.
+如果 `this` 小于 `other`，返回负数；如果相等，返回零；如果 `this` 大于 `other`，返回正数。
 
-Example:
+示例：
+
 ```dart
 print(BigInt.from(1).compareTo(BigInt.from(2))); // => -1
 print(BigInt.from(2).compareTo(BigInt.from(1))); // => 1
@@ -240,17 +263,18 @@ print(BigInt.from(1).compareTo(BigInt.from(1))); // => 0
 BigInt gcd(BigInt other)
 ```
 
-Returns the greatest common divisor of this big integer and [other].
+返回此大整数与 [other] 的最大公约数。
 
-If either number is non-zero, the result is the numerically greatest integer dividing both `this` and `other`.
+如果两数中有非零值，结果就是能同时整除 `this` 和 `other` 的数值最大的整数。
 
-The greatest common divisor is independent of the order, so `x.gcd(y)` is always the same as `y.gcd(x)`.
+最大公约数与运算顺序无关，因此 `x.gcd(y)` 与 `y.gcd(x)` 总是相同的。
 
-For any integer `x`, `x.gcd(x)` is `x.abs()`.
+对任意整数 `x`，`x.gcd(x)` 等于 `x.abs()`。
 
-If both `this` and `other` is zero, the result is also zero.
+如果 `this` 和 `other` 都为零，结果也为零。
 
-Example:
+示例：
+
 ```dart
 print(BigInt.from(4).gcd(BigInt.from(2))); // 2
 print(BigInt.from(8).gcd(BigInt.from(4))); // 4
@@ -265,11 +289,11 @@ print(BigInt.from(-2).gcd(BigInt.from(-3))); // 1
 BigInt modInverse(BigInt modulus)
 ```
 
-Returns the modular multiplicative inverse of this big integer modulo [modulus].
+返回此大整数关于模数 [modulus] 的模逆元。
 
-The [modulus] must be positive.
+[modulus] 必须为正数。
 
-It is an error if no modular inverse exists.
+如果模逆元不存在，则视为错误。
 
 ### modPow
 
@@ -277,9 +301,9 @@ It is an error if no modular inverse exists.
 BigInt modPow(BigInt exponent, BigInt modulus)
 ```
 
-Returns this integer to the power of [exponent] modulo [modulus].
+返回此整数的 [exponent] 次幂对 [modulus] 取模的结果。
 
-The [exponent] must be non-negative and [modulus] must be positive.
+[exponent] 必须为非负数，[modulus] 必须为正数。
 
 ### pow
 
@@ -287,15 +311,16 @@ The [exponent] must be non-negative and [modulus] must be positive.
 BigInt pow(int exponent)
 ```
 
-Returns `this` to the power of [exponent].
+返回 `this` 的 [exponent] 次幂。
 
-Returns [one] if the [exponent] equals 0.
+如果 [exponent] 等于 0，返回 [one]。
 
-The [exponent] must otherwise be positive.
+否则 [exponent] 必须为正数。
 
-The result is always equal to the mathematical result of this to the power [exponent], only limited by the available memory.
+结果始终等于此数的 [exponent] 次幂的数学结果，仅受可用内存限制。
 
-Example:
+示例：
+
 ```dart
 var value = BigInt.from(1000);
 print(value.pow(0)); // 1
@@ -315,11 +340,12 @@ print(value.pow(8)); // 1000000000000000000000000
 BigInt remainder(BigInt other)
 ```
 
-Returns the remainder of the truncating division of `this` by [other].
+返回 `this` 除以 [other] 做截断除法的余数。
 
-The result `r` of this operation satisfies: `this == (this ~/ other) * other + r`. As a consequence the remainder `r` has the same sign as the divider `this`.
+该运算的结果 `r` 满足：`this == (this ~/ other) * other + r`。因此，余数 `r` 与被除数 `this` 的符号相同。
 
-Example:
+示例：
+
 ```dart
 print(BigInt.from(5).remainder(BigInt.from(3))); // 2
 print(BigInt.from(-5).remainder(BigInt.from(3))); // -2
@@ -333,11 +359,12 @@ print(BigInt.from(-5).remainder(BigInt.from(-3))); // -2
 double toDouble()
 ```
 
-Returns this [BigInt] as a [double].
+将此 [BigInt] 作为 [double] 返回。
 
-If the number is not representable as a [double], an approximation is returned. For numerically large integers, the approximation may be infinite.
+如果该数无法用 [double] 精确表示，则返回一个近似值。对于数值极大的整数，这个近似值可能是无穷大。
 
-Example:
+示例：
+
 ```dart
 var bigNumber = BigInt.parse('100000000000000000000000');
 print(bigNumber.toDouble()); // 1e+23
@@ -349,13 +376,14 @@ print(bigNumber.toDouble()); // 1e+23
 int toInt()
 ```
 
-Returns this [BigInt] as an [int].
+将此 [BigInt] 作为 [int] 返回。
 
-If the number does not fit, clamps to the max (or min) integer.
+如果该数超出范围，会被限制到 int 能表示的最大值（或最小值）。
 
-**Warning:** the clamping behaves differently between the web and native platforms due to the differences in integer precision.
+**警告：** 由于整数精度上的差异，这种截断行为在 Web 和原生平台上表现不同。
 
-Example:
+示例：
+
 ```dart
 var bigNumber = BigInt.parse('100000000000000000000000');
 print(bigNumber.isValidInt); // false
@@ -368,28 +396,29 @@ print(bigNumber.toInt()); // 9223372036854775807
 String toRadixString(int radix)
 ```
 
-Converts this [BigInt] to a string representation in the given [radix].
+将此 [BigInt] 转换为以给定 [radix] 为基数的字符串表示形式。
 
-In the string representation, lower-case letters are used for digits above '9', with 'a' being 10 an 'z' being 35.
+在字符串表示中，大于 '9' 的数字用小写字母表示，'a' 对应 10，'z' 对应 35。
 
-The [radix] argument must be an integer in the range 2 to 36.
+[radix] 实参必须是 2 到 36 范围内的整数。
 
-Example:
+示例：
+
 ```dart
-// Binary (base 2).
+// 二进制（基数 2）。
 print(BigInt.from(12).toRadixString(2)); // 1100
 print(BigInt.from(31).toRadixString(2)); // 11111
 print(BigInt.from(2021).toRadixString(2)); // 11111100101
 print(BigInt.from(-12).toRadixString(2)); // -1100
-// Octal (base 8).
+// 八进制（基数 8）。
 print(BigInt.from(12).toRadixString(8)); // 14
 print(BigInt.from(31).toRadixString(8)); // 37
 print(BigInt.from(2021).toRadixString(8)); // 3745
-// Hexadecimal (base 16).
+// 十六进制（基数 16）。
 print(BigInt.from(12).toRadixString(16)); // c
 print(BigInt.from(31).toRadixString(16)); // 1f
 print(BigInt.from(2021).toRadixString(16)); // 7e5
-// Base 36.
+// 基数 36。
 print(BigInt.from(35 * 36 + 1).toRadixString(36)); // z1
 ```
 
@@ -399,27 +428,27 @@ print(BigInt.from(35 * 36 + 1).toRadixString(36)); // z1
 BigInt toSigned(int width)
 ```
 
-Returns the least significant [width] bits of this integer, extending the highest retained bit to the sign. This is the same as truncating the value to fit in [width] bits using an signed 2-s complement representation. The returned value has the same bit value in all positions higher than [width].
+返回此整数最低有效的 [width] 位，并将保留的最高位扩展为符号位。这等价于使用有符号二进制补码表示，把该值截断为 [width] 位。返回值在高于 [width] 的所有位上，取值都相同。
 
 ```dart
 var big15 = BigInt.from(15);
 var big16 = BigInt.from(16);
 var big239 = BigInt.from(239);
-                               //     V--sign bit-V
+                               //     V--符号位--V
 big16.toSigned(5) == -big16;   //  00010000 -> 11110000
 big239.toSigned(5) == big15;   //  11101111 -> 00001111
                                //     ^           ^
 ```
 
-This operation can be used to simulate arithmetic from low level languages. For example, to increment an 8 bit signed quantity:
+此操作可用于模拟低级语言中的算术运算。例如，对一个 8 位有符号量执行自增：
 
 ```dart
 q = (q + 1).toSigned(8);
 ```
 
-`q` will count from `0` up to `127`, wrap to `-128` and count back up to `127`.
+`q` 会从 `0` 计数到 `127`，然后回绕到 `-128`，再计数回到 `127`。
 
-If the input value fits in [width] bits without truncation, the result is the same as the input. The minimum width needed to avoid truncation of `x` is `x.bitLength + 1`, i.e.
+如果输入值在 [width] 位内可以不经截断地表示，结果与输入相同。避免截断 `x` 所需的最小位数为 `x.bitLength + 1`，即：
 
 ```dart
 x == x.toSigned(x.bitLength + 1);
@@ -431,11 +460,12 @@ x == x.toSigned(x.bitLength + 1);
 String toString()
 ```
 
-Returns a String-representation of this integer.
+返回此整数的字符串表示形式。
 
-The returned string is parsable by [parse]. For any `BigInt` `i`, it is guaranteed that `i == BigInt.parse(i.toString())`.
+返回的字符串可以被 [parse] 解析。对任意 `BigInt` 值 `i`，都能保证 `i == BigInt.parse(i.toString())`。
 
-Example:
+示例：
+
 ```dart
 var bigNumber = BigInt.parse('100000000000000000000000');
 print(bigNumber.toString()); // "100000000000000000000000"
@@ -447,21 +477,21 @@ print(bigNumber.toString()); // "100000000000000000000000"
 BigInt toUnsigned(int width)
 ```
 
-Returns the least significant [width] bits of this big integer as a non-negative number (i.e. unsigned representation). The returned value has zeros in all bit positions higher than [width].
+将此大整数最低有效的 [width] 位作为一个非负数（即无符号表示形式）返回。返回值在高于 [width] 的所有位上均为零。
 
 ```dart
 BigInt.from(-1).toUnsigned(5) == 31   // 11111111  ->  00011111
 ```
 
-This operation can be used to simulate arithmetic from low level languages. For example, to increment an 8 bit quantity:
+此操作可用于模拟低级语言中的算术运算。例如，对一个 8 位量执行自增：
 
 ```dart
 q = (q + 1).toUnsigned(8);
 ```
 
-`q` will count from `0` up to `255` and then wrap around to `0`.
+`q` 会从 `0` 计数到 `255`，然后回绕到 `0`。
 
-If the input fits in [width] bits without truncation, the result is the same as the input. The minimum width needed to avoid truncation of `x` is given by `x.bitLength`, i.e.
+如果输入值在 [width] 位内可以不经截断地表示，结果与输入相同。避免截断 `x` 所需的最小位数由 `x.bitLength` 给出，即：
 
 ```dart
 x == x.toUnsigned(x.bitLength);
@@ -475,15 +505,16 @@ x == x.toUnsigned(x.bitLength);
 BigInt operator %(BigInt other)
 ```
 
-Euclidean modulo operator.
+欧几里得取模运算符。
 
-Returns the remainder of the Euclidean division. The Euclidean division of two integers `a` and `b` yields two integers `q` and `r` such that `a == b * q + r` and `0 <= r < b.abs()`.
+返回欧几里得除法的余数。两个整数 `a` 和 `b` 的欧几里得除法会得到两个整数 `q` 和 `r`，满足 `a == b * q + r` 且 `0 <= r < b.abs()`。
 
-The sign of the returned value `r` is always positive.
+返回值 `r` 的符号始终为正。
 
-See [remainder] for the remainder of the truncating division.
+有关截断除法的余数，参见 [remainder]。
 
-Example:
+示例：
+
 ```dart
 print(BigInt.from(5) % BigInt.from(3)); // 2
 print(BigInt.from(-5) % BigInt.from(3)); // 1
@@ -497,11 +528,11 @@ print(BigInt.from(-5) % BigInt.from(-3)); // 1
 BigInt operator &(BigInt other)
 ```
 
-Bit-wise and operator.
+按位与运算符。
 
-Treating both `this` and [other] as sufficiently large two's component integers, the result is a number with only the bits set that are set in both `this` and [other]
+将 `this` 和 [other] 都视为足够大的二进制补码整数，结果中某一位为 1，当且仅当该位在 `this` 和 [other] 中都为 1。
 
-Of both operands are negative, the result is negative, otherwise the result is non-negative.
+如果两个操作数都为负，结果为负；否则结果为非负。
 
 ### *
 
@@ -509,9 +540,9 @@ Of both operands are negative, the result is negative, otherwise the result is n
 BigInt operator *(BigInt other)
 ```
 
-Multiplies [other] by this big integer.
+将此大整数与 [other] 相乘。
 
-The result is again a big integer.
+结果同样是一个大整数。
 
 ### +
 
@@ -519,9 +550,9 @@ The result is again a big integer.
 BigInt operator +(BigInt other)
 ```
 
-Adds [other] to this big integer.
+将 [other] 加到此大整数上。
 
-The result is again a big integer.
+结果同样是一个大整数。
 
 ### -
 
@@ -529,9 +560,9 @@ The result is again a big integer.
 BigInt operator -()
 ```
 
-Return the negative value of this integer.
+返回此整数的相反数。
 
-The result of negating an integer always has the opposite sign, except for zero, which is its own negation.
+对整数取反的结果符号总是相反，零除外——零取反后仍是零。
 
 ### -
 
@@ -539,9 +570,9 @@ The result of negating an integer always has the opposite sign, except for zero,
 BigInt operator -(BigInt other)
 ```
 
-Subtracts [other] from this big integer.
+从此大整数中减去 [other]。
 
-The result is again a big integer.
+结果同样是一个大整数。
 
 ### /
 
@@ -549,13 +580,14 @@ The result is again a big integer.
 double operator /(BigInt other)
 ```
 
-Double division operator.
+浮点除法运算符。
 
-Matching the similar operator on [int], this operation first performs [toDouble] on both this big integer and [other], then does [double.operator/] on those values and returns the result.
+与 [int] 上的同名运算符类似，此运算会先分别对此大整数和 [other] 执行 [toDouble]，再对得到的两个值执行 [double.operator/]，并返回结果。
 
-**Note:** The initial [toDouble] conversion may lose precision.
+**注意：** 最初的 [toDouble] 转换可能会损失精度。
 
-Example:
+示例：
+
 ```dart
 print(BigInt.from(1) / BigInt.from(2)); // 0.5
 print(BigInt.from(1.99999) / BigInt.from(2)); // 0.5
@@ -567,7 +599,7 @@ print(BigInt.from(1.99999) / BigInt.from(2)); // 0.5
 bool operator <(BigInt other)
 ```
 
-Whether this big integer is numerically smaller than [other].
+此大整数在数值上是否小于 [other]。
 
 ### <<
 
@@ -575,13 +607,13 @@ Whether this big integer is numerically smaller than [other].
 BigInt operator <<(int shiftAmount)
 ```
 
-Shift the bits of this integer to the left by [shiftAmount].
+将此整数的比特位左移 [shiftAmount] 位。
 
-Shifting to the left makes the number larger, effectively multiplying the number by `pow(2, shiftIndex)`.
+左移会使数值变大，效果相当于把该数乘以 `pow(2, shiftIndex)`。
 
-There is no limit on the size of the result. It may be relevant to limit intermediate values by using the "and" operator with a suitable mask.
+结果的大小没有限制，如有需要可以配合 "and" 运算符使用合适的掩码来限制中间值。
 
-It is an error if [shiftAmount] is negative.
+如果 [shiftAmount] 为负，则视为错误。
 
 ### <=
 
@@ -589,7 +621,7 @@ It is an error if [shiftAmount] is negative.
 bool operator <=(BigInt other)
 ```
 
-Whether [other] is numerically greater than this big integer.
+[other] 在数值上是否大于此大整数。
 
 ### >
 
@@ -597,7 +629,7 @@ Whether [other] is numerically greater than this big integer.
 bool operator >(BigInt other)
 ```
 
-Whether this big integer is numerically greater than [other].
+此大整数在数值上是否大于 [other]。
 
 ### >=
 
@@ -605,7 +637,7 @@ Whether this big integer is numerically greater than [other].
 bool operator >=(BigInt other)
 ```
 
-Whether [other] is numerically smaller than this big integer.
+[other] 在数值上是否小于此大整数。
 
 ### >>
 
@@ -613,11 +645,11 @@ Whether [other] is numerically smaller than this big integer.
 BigInt operator >>(int shiftAmount)
 ```
 
-Shift the bits of this integer to the right by [shiftAmount].
+将此整数的比特位右移 [shiftAmount] 位。
 
-Shifting to the right makes the number smaller and drops the least significant bits, effectively doing an integer division by `pow(2, shiftIndex)`.
+右移会使数值变小并丢弃最低有效位，效果相当于对该数做除以 `pow(2, shiftIndex)` 的整数除法。
 
-It is an error if [shiftAmount] is negative.
+如果 [shiftAmount] 为负，则视为错误。
 
 ### ^
 
@@ -625,11 +657,11 @@ It is an error if [shiftAmount] is negative.
 BigInt operator ^(BigInt other)
 ```
 
-Bit-wise exclusive-or operator.
+按位异或运算符。
 
-Treating both `this` and [other] as sufficiently large two's component integers, the result is a number with the bits set that are set in one, but not both, of `this` and [other]
+将 `this` 和 [other] 都视为足够大的二进制补码整数，结果中某一位为 1，当且仅当该位在 `this` 和 [other] 中恰好一个为 1。
 
-If the operands have the same sign, the result is non-negative, otherwise the result is negative.
+如果两个操作数符号相同，结果为非负；否则结果为负。
 
 ### |
 
@@ -637,11 +669,11 @@ If the operands have the same sign, the result is non-negative, otherwise the re
 BigInt operator |(BigInt other)
 ```
 
-Bit-wise or operator.
+按位或运算符。
 
-Treating both `this` and [other] as sufficiently large two's component integers, the result is a number with the bits set that are set in either of `this` and [other]
+将 `this` 和 [other] 都视为足够大的二进制补码整数，结果中某一位为 1，当且仅当该位在 `this` 或 [other] 中至少有一个为 1。
 
-If both operands are non-negative, the result is non-negative, otherwise the result is negative.
+如果两个操作数都为非负，结果为非负；否则结果为负。
 
 ### ~
 
@@ -649,11 +681,11 @@ If both operands are non-negative, the result is non-negative, otherwise the res
 BigInt operator ~()
 ```
 
-The bit-wise negate operator.
+按位取反运算符。
 
-Treating `this` as a sufficiently large two's component integer, the result is a number with the opposite bits set.
+将 `this` 视为足够大的二进制补码整数，结果中每一位都与原来相反。
 
-This maps any integer `x` to `-x - 1`.
+此运算会把任意整数 `x` 映射到 `-x - 1`。
 
 ### ~/
 
@@ -661,13 +693,14 @@ This maps any integer `x` to `-x - 1`.
 BigInt operator ~/(BigInt other)
 ```
 
-Truncating integer division operator.
+截断整数除法运算符。
 
-Performs a truncating integer division, where the remainder is discarded.
+执行截断整数除法，余数会被丢弃。
 
-The remainder can be computed using the [remainder] method.
+可以使用 [remainder] 方法计算余数。
 
-Examples:
+示例：
+
 ```dart
 var seven = BigInt.from(7);
 var three = BigInt.from(3);
@@ -678,4 +711,3 @@ seven.remainder(three);    // => 1
 (-seven).remainder(three); // => -1
 seven.remainder(-three);   // => 1
 ```
-

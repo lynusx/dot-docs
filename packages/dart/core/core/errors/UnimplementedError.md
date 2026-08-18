@@ -3,9 +3,8 @@ title: UnimplementedError
 slug: UnimplementedError-class
 ---
 
-Thrown by operations that have not been implemented yet.
+由尚未实现的操作抛出。
 
-This [Error] is thrown by unfinished code that hasn't yet implemented all the features it needs.
+未完成的代码在尚未实现所需的全部功能时，会抛出此 [Error]。
 
-If the class does not intend to implement the feature, it should throw an [UnsupportedError] instead. This error is only intended for use during development.
-
+如果该类不打算实现该功能，则应改为抛出 [UnsupportedError]。此错误仅用于开发阶段。

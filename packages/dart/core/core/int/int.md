@@ -3,18 +3,19 @@ title: int
 slug: int-class
 ---
 
-An integer number.
+整数。
 
-The default implementation of `int` is 64-bit two's complement integers with operations that wrap to that range on overflow.
+`int` 的默认实现是 64 位二进制补码整数，运算结果在溢出时会回绕到该范围内。
 
-**Note:** When compiling to JavaScript, integers are restricted to values that can be represented exactly by double-precision floating point values. The available integer values include all integers between -2^53 and 2^53, and some integers with larger magnitude. That includes some integers larger than 2^63. The behavior of the operators and methods in the [int] class therefore sometimes differs between the Dart VM and Dart code compiled to JavaScript. For example, the bitwise operators truncate their operands to 32-bit integers when compiled to JavaScript.
+**注意：** 编译成 JavaScript 时，整数被限制在能被双精度浮点数精确表示的值范围内。可用的整数值包括 -2^53 到 2^53 之间的所有整数，以及一些量级更大的整数，其中包括一些大于 2^63 的整数。因此，[int] 类中运算符和方法的行为在 Dart VM 与编译成 JavaScript 的 Dart 代码之间有时会不同。例如，位运算符在编译成 JavaScript 时会把操作数截断为 32 位整数。
 
-Classes cannot extend, implement, or mix in `int`.
+类不能继承（extend）、实现（implement）或混入（mix in）`int`。
 
-**See also:**
-- [num] the super class for [int].
-- [Built-in number types](https://dart.dev/language/built-in-types#numbers)
-- [Number representation](https://dart.dev/resources/language/number-representation)
+**另请参阅：**
+
+- [num]，[int] 的超类。
+- [内置数字类型](https://dart.dev/language/built-in-types#numbers)
+- [数字表示](https://dart.dev/resources/language/number-representation)
 
 ## 构造函数
 
@@ -24,33 +25,38 @@ Classes cannot extend, implement, or mix in `int`.
 const int.fromEnvironment(String name, {int defaultValue = 0})
 ```
 
-Integer value for [name] in the compilation configuration environment.
+编译配置环境中 [name] 对应的整数值。
 
-The compilation configuration environment is provided by the surrounding tools which are compiling or running the Dart program. The environment is a mapping from a set of string keys to their associated string value. The string value, or lack of a value, associated with a [name] must be consistent across all calls to [String.fromEnvironment], `int.fromEnvironment`, [bool.fromEnvironment] and [bool.hasEnvironment] in a single program. The string values can be directly accessed using [String.fromEnvironment].
+编译配置环境由编译或运行 Dart 程序的外部工具提供。该环境是一组字符串键到其关联字符串值的映射。在同一个程序中，与某个 [name] 关联的字符串值（或该值缺失这一事实）必须在所有对 [String.fromEnvironment]、`int.fromEnvironment`、[bool.fromEnvironment] 和 [bool.hasEnvironment] 的调用中保持一致。可以用 [String.fromEnvironment] 直接访问这些字符串值。
 
-This constructor looks up the string value for [name], then attempts to parse it as an integer, using the same syntax rules as [int.parse]/[int.tryParse]. That is, it accepts decimal numerals and hexadecimal numerals with a `0x` prefix, and it accepts a leading minus sign. If there is no value associated with [name] in the compilation configuration environment, or if the associated string value cannot be parsed as an integer, the value of the constructor invocation is the [defaultValue] integer, which defaults to the integer zero.
+此构造函数查找 [name] 对应的字符串值，然后尝试按照与 [int.parse]/[int.tryParse] 相同的语法规则将其解析为整数。也就是说，它接受十进制数字，也接受带 `0x` 前缀的十六进制数字，并且接受前导负号。如果编译配置环境中没有与 [name] 关联的值，或者关联的字符串值无法解析为整数，则该构造函数调用的值就是 [defaultValue] 整数，其默认值为整数 0。
 
-The result is effectively the same as that of:
+结果实际上等价于：
+
 ```dart template:expression
 int.tryParse(const String.fromEnvironment(name, defaultValue: ""))
     ?? defaultValue
 ```
-except that the constructor invocation can be a constant value.
 
-Example:
+只是该构造函数调用可以是一个常量值。
+
+示例：
+
 ```dart
 const defaultPort = int.fromEnvironment("defaultPort", defaultValue: 80);
 ```
-In order to check whether a value is there at all, use [bool.hasEnvironment]. Example:
+
+要检查某个值是否存在，可使用 [bool.hasEnvironment]。示例：
+
 ```dart
 const int? maybeDeclared = bool.hasEnvironment("defaultPort")
     ? int.fromEnvironment("defaultPort")
     : null;
 ```
 
-The string value, or lack of a value, associated with a [name] must be consistent across all calls to [String.fromEnvironment], `int.fromEnvironment`, [bool.fromEnvironment] and [bool.hasEnvironment] in a single program.
+在同一个程序中，与某个 [name] 关联的字符串值（或该值缺失这一事实）必须在所有对 [String.fromEnvironment]、`int.fromEnvironment`、[bool.fromEnvironment] 和 [bool.hasEnvironment] 的调用中保持一致。
 
-This constructor is only guaranteed to work when invoked as `const`. It may work as a non-constant invocation on some platforms which have access to compiler options at run-time, but most ahead-of-time compiled platforms will not have this information.
+只有以 `const` 方式调用时，才保证此构造函数能正常工作。在某些运行时可以访问编译器选项的平台上，非常量调用也可能有效，但大多数提前编译（ahead-of-time）的平台不具备这一信息。
 
 ## 静态方法
 
@@ -60,25 +66,26 @@ This constructor is only guaranteed to work when invoked as `const`. It may work
 int parse(String source, {int? radix})
 ```
 
-Parse [source] as a, possibly signed, integer literal and return its value.
+将 [source] 解析为一个（可能带符号的）整数字面量，并返回其值。
 
-The [source] must be a non-empty sequence of base-[radix] digits, optionally prefixed with a minus or plus sign ('-' or '+').
+[source] 必须是由 [radix] 进制数字组成的非空序列，可选带一个负号或正号（"-" 或 "+"）前缀。
 
-The [radix] must be in the range 2..36. The digits used are first the decimal digits 0..9, and then the letters 'a'..'z' with values 10 through 35. Also accepts upper-case letters with the same values as the lower-case ones.
+[radix] 必须在 2 到 36 之间。所用的数字先是十进制数字 0~~9，然后是字母 "a"~~"z"，对应值为 10 到 35。也接受与小写字母取值相同的大写字母。
 
-If no [radix] is given then it defaults to 10. In this case, the [source] digits may also start with `0x`, in which case the number is interpreted as a hexadecimal integer literal, When `int` is implemented by 64-bit signed integers, hexadecimal integer literals may represent values larger than 2<sup>63</sup>, in which case the value is parsed as if it is an *unsigned* number, and the resulting value is the corresponding signed integer value.
+如果未给出 [radix]，则默认为 10。在这种情况下，[source] 中的数字也可以以 `0x` 开头，此时该数字会被解释为十六进制整数字面量。当 `int` 由 64 位有符号整数实现时，十六进制整数字面量可以表示大于 2<sup>63</sup> 的值，此时该值会按 _无符号_ 数解析，得到的结果是对应的有符号整数值。
 
-For any int `n` and valid radix `r`, it is guaranteed that `n == int.parse(n.toRadixString(r), radix: r)`.
+对于任意整数 `n` 和有效进制 `r`，可以保证 `n == int.parse(n.toRadixString(r), radix: r)`。
 
-If the [source] string does not contain a valid integer literal, optionally prefixed by a sign, a [FormatException] is thrown.
+如果 [source] 字符串不包含有效的整数字面量（可选带符号前缀），则会抛出 [FormatException]。
 
-Rather than throwing and immediately catching the [FormatException], instead use [tryParse] to handle a potential parsing error.
+与其抛出并立即捕获 [FormatException]，不如改用 [tryParse] 来处理可能出现的解析错误。
 
-Example:
+示例：
+
 ```dart
 var value = int.tryParse(text);
 if (value == null) {
-  // handle the problem
+  // 处理该问题
   // ...
 }
 ```
@@ -89,11 +96,12 @@ if (value == null) {
 int? tryParse(String source, {int? radix})
 ```
 
-Parse [source] as a, possibly signed, integer literal.
+将 [source] 解析为一个（可能带符号的）整数字面量。
 
-Like [parse] except that this function returns `null` where a similar call to [parse] would throw a [FormatException].
+与 [parse] 类似，但在类似的调用 [parse] 会抛出 [FormatException] 的情况下，此函数会返回 `null`。
 
-Example:
+示例：
+
 ```dart
 print(int.tryParse('2021')); // 2021
 print(int.tryParse('1f')); // null
@@ -120,12 +128,14 @@ print(int.tryParse('z1', radix: 36)); // 1261 == 35 * 36 + 1
 ## 实例属性
 
 ### bitLength
+
 no setter
-Returns the minimum number of bits required to store this integer.
+返回存储此整数所需的最小位数。
 
-The number of bits excludes the sign bit, which gives the natural length for non-negative (unsigned) values.  Negative values are complemented to return the bit position of the first bit that differs from the sign bit.
+该位数不包括符号位，因此对非负（无符号）值给出的是其自然长度。对负值取补码后，返回的是第一个与符号位不同的位所在的位置。
 
-To find the number of bits needed to store the value as a signed value, add one, i.e. use `x.bitLength + 1`.
+要计算把该值作为有符号数存储所需的位数，需加 1，即使用 `x.bitLength + 1`。
+
 ```dart
 x.bitLength == (-x-1).bitLength;
 
@@ -140,20 +150,24 @@ x.bitLength == (-x-1).bitLength;
 ```
 
 ### isEven
+
 no setter
-Returns true if and only if this integer is even.
+当且仅当此整数为偶数时返回 true。
 
 ### isOdd
+
 no setter
-Returns true if and only if this integer is odd.
+当且仅当此整数为奇数时返回 true。
 
 ### oneBitCount
+
 no setter
-The number of `1` bits in the binary representation of this integer.
+此整数的二进制表示中 `1` 位的个数。
 
-On JavaScript platforms, only the least significant 32 bits are used. On native platforms, the 64-bit signed integer is used directly.
+在 JavaScript 平台上，只使用最低有效的 32 位。在原生平台上，直接使用 64 位有符号整数。
 
-The one-bit count is the number of `1` digits in the binary representation of that integer. A negative integer has one-digits up to the size of integer that the platform uses for bit operations (64-bit on native, 32-bit on the web). The value of `n.oneBitCount + (~n).oneBitCount` is always the size the platform uses for bit operations (on the web, at least if the value starts out as a 32-bit integer).
+"1 位计数"是指该整数的二进制表示中数字 `1` 的个数。负整数的 1 位数量，取决于该平台用于位运算的整数大小（原生平台为 64 位，web 平台为 32 位）。`n.oneBitCount + (~n).oneBitCount` 的值始终等于该平台用于位运算的整数大小（在 web 平台上，至少当该值最初是一个 32 位整数时如此）。
+
 ```dart
 0.oneBitCount;    // 0
 1.oneBitCount;    // 1
@@ -162,18 +176,21 @@ The one-bit count is the number of `1` digits in the binary representation of th
 ```
 
 ### sign
-no setter
-Returns the sign of this integer.
 
-Returns 0 for zero, -1 for values less than zero and +1 for values greater than zero.
+no setter
+返回此整数的符号。
+
+零返回 0，小于零的值返回 -1，大于零的值返回 +1。
 
 ### trailingZeroBitCount
+
 no setter
-The number of trailing (least significant) zero bits in the binary representation of this integer.
+此整数的二进制表示中末尾（最低有效位方向）连续 0 位的个数。
 
-On JavaScript platforms, only the least significant 32 bits are used. On native platforms, the 64-bit signed integer is used directly.
+在 JavaScript 平台上，只使用最低有效的 32 位。在原生平台上，直接使用 64 位有符号整数。
 
-The trailing zero-bit count is the position of the least significant 1-bit in the binary representation of the integer. If the integer is zero, the value is the size of integer that the platform uses for bit operations (64-bit on native, 32-bit on the web).
+"末尾零位计数"是该整数的二进制表示中最低有效的 1 位所在的位置。如果该整数为零，则该值为该平台用于位运算的整数大小（原生平台为 64 位，web 平台为 32 位）。
+
 ```dart
 1.trailingZeroBitCount;  // 0
 2.trailingZeroBitCount;  // 1
@@ -189,11 +206,11 @@ The trailing zero-bit count is the position of the least significant 1-bit in th
 int abs()
 ```
 
-Returns the absolute value of this integer.
+返回此整数的绝对值。
 
-For any integer `value`, the result is the same as `value < 0 ? -value : value`.
+对于任意整数 `value`，结果与 `value < 0 ? -value : value` 相同。
 
-Integer overflow may cause the result of `-value` to stay negative.
+整数溢出可能导致 `-value` 的结果仍为负数。
 
 ### ceil
 
@@ -201,7 +218,7 @@ Integer overflow may cause the result of `-value` to stay negative.
 int ceil()
 ```
 
-Returns `this`.
+返回 `this`。
 
 ### ceilToDouble
 
@@ -209,7 +226,7 @@ Returns `this`.
 double ceilToDouble()
 ```
 
-Returns `this.toDouble()`.
+返回 `this.toDouble()`。
 
 ### floor
 
@@ -217,7 +234,7 @@ Returns `this.toDouble()`.
 int floor()
 ```
 
-Returns `this`.
+返回 `this`。
 
 ### floorToDouble
 
@@ -225,7 +242,7 @@ Returns `this`.
 double floorToDouble()
 ```
 
-Returns `this.toDouble()`.
+返回 `this.toDouble()`。
 
 ### gcd
 
@@ -233,17 +250,18 @@ Returns `this.toDouble()`.
 int gcd(int other)
 ```
 
-Returns the greatest common divisor of this integer and [other].
+返回此整数与 [other] 的最大公约数。
 
-If either number is non-zero, the result is the numerically greatest integer dividing both `this` and `other`.
+如果两数中有非零的，结果是能同时整除 `this` 和 `other` 的数值上最大的整数。
 
-The greatest common divisor is independent of the order, so `x.gcd(y)` is  always the same as `y.gcd(x)`.
+最大公约数与顺序无关，因此 `x.gcd(y)` 总是与 `y.gcd(x)` 相同。
 
-For any integer `x`, `x.gcd(x)` is `x.abs()`.
+对于任意整数 `x`，`x.gcd(x)` 就是 `x.abs()`。
 
-If both `this` and `other` is zero, the result is also zero.
+如果 `this` 和 `other` 都是零，结果也是零。
 
-Example:
+示例：
+
 ```dart
 print(4.gcd(2)); // 2
 print(8.gcd(4)); // 4
@@ -258,11 +276,11 @@ print((-2).gcd(-3)); // 1
 int modInverse(int modulus)
 ```
 
-Returns the modular multiplicative inverse of this integer modulo [modulus].
+返回此整数模 [modulus] 的模乘法逆元。
 
-The [modulus] must be positive.
+[modulus] 必须为正数。
 
-It is an error if no modular inverse exists.
+如果不存在模逆元，则视为错误。
 
 ### modPow
 
@@ -270,9 +288,9 @@ It is an error if no modular inverse exists.
 int modPow(int exponent, int modulus)
 ```
 
-Returns this integer to the power of [exponent] modulo [modulus].
+返回此整数的 [exponent] 次幂对 [modulus] 取模的结果。
 
-The [exponent] must be non-negative and [modulus] must be positive.
+[exponent] 必须为非负数，[modulus] 必须为正数。
 
 ### round
 
@@ -280,7 +298,7 @@ The [exponent] must be non-negative and [modulus] must be positive.
 int round()
 ```
 
-Returns `this`.
+返回 `this`。
 
 ### roundToDouble
 
@@ -288,7 +306,7 @@ Returns `this`.
 double roundToDouble()
 ```
 
-Returns `this.toDouble()`.
+返回 `this.toDouble()`。
 
 ### toRadixString
 
@@ -296,13 +314,14 @@ Returns `this.toDouble()`.
 String toRadixString(int radix)
 ```
 
-Converts this [int] to a string representation in the given [radix].
+将此 [int] 转换为以给定 [radix] 进制表示的字符串。
 
-In the string representation, lower-case letters are used for digits above '9', with 'a' being 10 and 'z' being 35.
+在该字符串表示中，大于 "9" 的数字用小写字母表示，"a" 表示 10，"z" 表示 35。
 
-The [radix] argument must be an integer in the range 2 to 36.
+[radix] 参数必须是 2 到 36 之间的整数。
 
-Example:
+示例：
+
 ```dart
 // Binary (base 2).
 print(12.toRadixString(2)); // 1100
@@ -327,7 +346,7 @@ print((35 * 36 + 1).toRadixString(36)); // z1
 int toSigned(int width)
 ```
 
-Returns the least significant [width] bits of this integer, extending the highest retained bit to the sign. This is the same as truncating the value to fit in [width] bits using an signed 2-s complement representation. The returned value has the same bit value in all positions higher than [width].
+返回此整数最低有效的 [width] 位，并将保留的最高位扩展为符号位。这等同于用有符号二进制补码表示，将该值截断为 [width] 位。返回值在所有高于 [width] 的位上都具有相同的位值。
 
 ```dart
                          //     V--sign bit-V
@@ -335,13 +354,17 @@ Returns the least significant [width] bits of this integer, extending the highes
 239.toSigned(5) == 15;   //  11101111 -> 00001111
                          //     ^           ^
 ```
-This operation can be used to simulate arithmetic from low level languages. For example, to increment an 8 bit signed quantity:
+
+此操作可用于模拟低级语言中的算术运算。例如，要递增一个 8 位有符号数：
+
 ```dart
 q = (q + 1).toSigned(8);
 ```
-`q` will count from `0` up to `127`, wrap to `-128` and count back up to `127`.
 
-If the input value fits in [width] bits without truncation, the result is the same as the input.  The minimum width needed to avoid truncation of `x` is `x.bitLength + 1`, i.e.
+`q` 会从 `0` 计数到 `127`，然后回绕到 `-128`，再重新计数回到 `127`。
+
+如果输入值在不截断的情况下即可容纳于 [width] 位内，结果与输入相同。避免截断 `x` 所需的最小位宽为 `x.bitLength + 1`，即：
+
 ```dart
 x == x.toSigned(x.bitLength + 1);
 ```
@@ -352,9 +375,9 @@ x == x.toSigned(x.bitLength + 1);
 String toString()
 ```
 
-Returns a string representation of this integer.
+返回此整数的字符串表示形式。
 
-The returned string is parsable by [parse]. For any `int` `i`, it is guaranteed that `i == int.parse(i.toString())`.
+返回的字符串可以被 [parse] 解析。对于任意 `int` 类型的 `i`，可以保证 `i == int.parse(i.toString())`。
 
 ### toUnsigned
 
@@ -362,17 +385,22 @@ The returned string is parsable by [parse]. For any `int` `i`, it is guaranteed 
 int toUnsigned(int width)
 ```
 
-Returns the least significant [width] bits of this integer as a non-negative number (i.e. unsigned representation).  The returned value has zeros in all bit positions higher than [width].
+以非负数（即无符号表示）的形式，返回此整数最低有效的 [width] 位。返回值在所有高于 [width] 的位上都为零。
+
 ```dart
 (-1).toUnsigned(5) == 31   // 11111111  ->  00011111
 ```
-This operation can be used to simulate arithmetic from low level languages. For example, to increment an 8 bit quantity:
+
+此操作可用于模拟低级语言中的算术运算。例如，要递增一个 8 位数：
+
 ```dart
 q = (q + 1).toUnsigned(8);
 ```
-`q` will count from `0` up to `255` and then wrap around to `0`.
 
-If the input fits in [width] bits without truncation, the result is the same as the input.  The minimum width needed to avoid truncation of `x` is given by `x.bitLength`, i.e.
+`q` 会从 `0` 计数到 `255`，然后回绕到 `0`。
+
+如果输入在不截断的情况下即可容纳于 [width] 位内，结果与输入相同。避免截断 `x` 所需的最小位宽由 `x.bitLength` 给出，即：
+
 ```dart
 x == x.toUnsigned(x.bitLength);
 ```
@@ -383,7 +411,7 @@ x == x.toUnsigned(x.bitLength);
 int truncate()
 ```
 
-Returns `this`.
+返回 `this`。
 
 ### truncateToDouble
 
@@ -391,7 +419,7 @@ Returns `this`.
 double truncateToDouble()
 ```
 
-Returns `this.toDouble()`.
+返回 `this.toDouble()`。
 
 ## 操作符
 
@@ -401,11 +429,12 @@ Returns `this.toDouble()`.
 int operator &(int other)
 ```
 
-Bit-wise and operator.
+按位与运算符。
 
-Treating both `this` and [other] as sufficiently large two's component integers, the result is a number with only the bits set that are set in both `this` and [other]
+将 `this` 和 [other] 都视为足够大的二进制补码整数，结果中只有在 `this` 和 [other] 中都被置位的位才会被置位。
 
-If both operands are negative, the result is negative, otherwise the result is non-negative.
+如果两个操作数都是负数，结果为负；否则结果为非负。
+
 ```dart
 print((2 & 1).toRadixString(2)); // 0010 & 0001 -> 0000
 print((3 & 1).toRadixString(2)); // 0011 & 0001 -> 0001
@@ -418,9 +447,9 @@ print((10 & 2).toRadixString(2)); // 1010 & 0010 -> 0010
 int operator -()
 ```
 
-Return the negative value of this integer.
+返回此整数的负值。
 
-The result of negating an integer always has the opposite sign, except for zero, which is its own negation.
+对整数取负的结果总是符号相反，零除外——零取负仍是其自身。
 
 ### <<
 
@@ -428,15 +457,16 @@ The result of negating an integer always has the opposite sign, except for zero,
 int operator <<(int shiftAmount)
 ```
 
-Shift the bits of this integer to the left by [shiftAmount].
+将此整数的位向左移动 [shiftAmount] 位。
 
-Shifting to the left makes the number larger, effectively multiplying the number by `pow(2, shiftAmount)`.
+左移会使数值变大，效果相当于将该数乘以 `pow(2, shiftAmount)`。
 
-There is no limit on the size of the result. It may be relevant to limit intermediate values by using the "and" operator with a suitable mask.
+结果的大小没有限制。可能有必要用一个合适的掩码，配合 "and" 运算符来限制中间值的大小。
 
-It is an error if [shiftAmount] is negative.
+如果 [shiftAmount] 为负数，则视为错误。
 
-Example:
+示例：
+
 ```dart
 print((3 << 1).toRadixString(2)); // 0011 -> 0110
 print((9 << 2).toRadixString(2)); // 1001 -> 100100
@@ -449,13 +479,14 @@ print((10 << 3).toRadixString(2)); // 1010 -> 1010000
 int operator >>(int shiftAmount)
 ```
 
-Shift the bits of this integer to the right by [shiftAmount].
+将此整数的位向右移动 [shiftAmount] 位。
 
-Shifting to the right makes the number smaller and drops the least significant bits, effectively doing an integer division by `pow(2, shiftAmount)`.
+右移会使数值变小，并丢弃最低有效位，效果相当于除以 `pow(2, shiftAmount)` 的整数除法。
 
-It is an error if [shiftAmount] is negative.
+如果 [shiftAmount] 为负数，则视为错误。
 
-Example:
+示例：
+
 ```dart
 print((3 >> 1).toRadixString(2)); // 0011 -> 0001
 print((9 >> 2).toRadixString(2)); // 1001 -> 0010
@@ -470,13 +501,14 @@ print((-85 >> 3).toRadixString); // 111...10101011 -> 111...11110101 == -11
 int operator >>>(int shiftAmount)
 ```
 
-Bitwise unsigned right shift by [shiftAmount] bits.
+按位无符号右移 [shiftAmount] 位。
 
-The least significant [shiftAmount] bits are dropped, the remaining bits (if any) are shifted down, and zero-bits are shifted in as the new most significant bits.
+最低有效的 [shiftAmount] 位会被丢弃，剩余的位（如果有）向下移动，新的最高有效位以 0 填充。
 
-The [shiftAmount] must be non-negative.
+[shiftAmount] 必须为非负数。
 
-Example:
+示例：
+
 ```dart
 print((3 >>> 1).toRadixString(2)); // 0011 -> 0001
 print((9 >>> 2).toRadixString(2)); // 1001 -> 0010
@@ -489,13 +521,14 @@ print(((-9) >>> 2).toRadixString(2)); // 111...1011 -> 001...1110 (> 0)
 int operator ^(int other)
 ```
 
-Bit-wise exclusive-or operator.
+按位异或运算符。
 
-Treating both `this` and [other] as sufficiently large two's component integers, the result is a number with the bits set that are set in one, but not both, of `this` and [other]
+将 `this` 和 [other] 都视为足够大的二进制补码整数，结果中被置位的位，是那些在 `this` 和 [other] 中只有一个被置位（而非两者都被置位）的位。
 
-If the operands have the same sign, the result is non-negative, otherwise the result is negative.
+如果两个操作数符号相同，结果为非负；否则结果为负。
 
-Example:
+示例：
+
 ```dart
 print((2 ^ 1).toRadixString(2)); //  0010 ^ 0001 -> 0011
 print((3 ^ 1).toRadixString(2)); //  0011 ^ 0001 -> 0010
@@ -508,13 +541,14 @@ print((10 ^ 2).toRadixString(2)); //  1010 ^ 0010 -> 1000
 int operator |(int other)
 ```
 
-Bit-wise or operator.
+按位或运算符。
 
-Treating both `this` and [other] as sufficiently large two's component integers, the result is a number with the bits set that are set in either of `this` and [other]
+将 `this` 和 [other] 都视为足够大的二进制补码整数，结果中被置位的位，是那些在 `this` 或 [other] 中任一被置位的位。
 
-If both operands are non-negative, the result is non-negative, otherwise the result is negative.
+如果两个操作数都是非负数，结果为非负；否则结果为负。
 
-Example:
+示例：
+
 ```dart
 print((2 | 1).toRadixString(2)); // 0010 | 0001 -> 0011
 print((3 | 1).toRadixString(2)); // 0011 | 0001 -> 0011
@@ -527,9 +561,8 @@ print((10 | 2).toRadixString(2)); // 1010 | 0010 -> 1010
 int operator ~()
 ```
 
-The bit-wise negate operator.
+按位取反运算符。
 
-Treating `this` as a sufficiently large two's component integer, the result is a number with the opposite bits set.
+将 `this` 视为足够大的二进制补码整数，结果中被置位的位与其相反。
 
-This maps any integer `x` to `-x - 1`.
-
+此运算会将任意整数 `x` 映射为 `-x - 1`。

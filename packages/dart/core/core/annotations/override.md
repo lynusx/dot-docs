@@ -3,13 +3,12 @@ title: override
 slug: override-variable
 ---
 
-Annotation on instance members which override an interface member.
+用于标注重写了接口成员的实例成员的注解。
 
-Annotations have no effect on the meaning of a Dart program. This annotation is recognized by the Dart analyzer, and it allows the analyzer to provide hints or warnings for some potential problems of an otherwise valid program. As such, the meaning of this annotation is defined by the Dart analyzer.
+注解不会影响 Dart 程序的语义。该注解会被 Dart 分析器识别，分析器借此为原本有效的程序中一些潜在问题提供提示或警告。因此，该注解的具体含义由 Dart 分析器定义。
 
-The `@override` annotation expresses the intent that a declaration *should* override an interface method, something which is not visible from the declaration itself. This extra information allows the analyzer to provide a warning when that intent is not satisfied, where a member is intended to override a superclass member or implement an interface member, but fails to do so. Such a situation can arise if a member name is mistyped, or if the superclass renames the member.
+`@override` 注解表达了这样一种意图：某个声明*应该*重写接口方法，而这一点从声明本身是看不出来的。有了这条额外信息，当该意图未能实现时——即某个成员本应重写父类成员或实现接口成员，实际却没有做到——分析器就可以给出警告。成员名拼写错误，或父类重命名了该成员，都可能导致这种情况发生。
 
-The `@override` annotation applies to instance methods, instance getters, instance setters and instance variables (fields). When applied to an instance variable, it means that the variable's implicit getter and setter (if any) are marked as overriding. It has no effect on the variable itself.
+`@override` 注解适用于实例方法、实例获取器、实例设置器和实例变量（字段）。应用于实例变量时，表示该变量隐式的获取器和设置器（如果有）被标记为重写，对变量本身没有影响。
 
-Further [lints](https://dart.dev/lints) can be used to enable more warnings based on `@override` annotations.
-
+还可以使用更多 [lints](https://dart.dev/lints)（代码检查规则），基于 `@override` 注解启用更多警告。

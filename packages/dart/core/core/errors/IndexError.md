@@ -3,9 +3,9 @@ title: IndexError
 slug: IndexError-class
 ---
 
-A specialized [RangeError] used when an index is not in the range `0..indexable.length-1`.
+一种专用的 [RangeError]，用于索引不在 `0..indexable.length-1` 范围内的情况。
 
-Also contains the indexable object, its length at the time of the error, and the invalid index itself.
+同时包含可索引对象本身、错误发生时该对象的长度，以及无效索引值。
 
 ## 构造函数
 
@@ -21,11 +21,11 @@ IndexError(
 ])
 ```
 
-Creates a new [IndexError] stating that [invalidValue] is not a valid index into [indexable].
+创建一个新的 [IndexError]，说明 [invalidValue] 不是 [indexable] 的有效索引。
 
-The [length] is the length of [indexable] at the time of the error. If `length` is omitted, it defaults to `indexable.length`.
+[length] 是错误发生时 [indexable] 的长度。如果省略 `length`，默认为 `indexable.length`。
 
-The message is used as part of the string representation of the error.
+该消息会作为错误字符串表示的一部分。
 
 ### withLength
 
@@ -39,11 +39,11 @@ IndexError.withLength(
 })
 ```
 
-Creates a new [IndexError] stating that [invalidValue] is not a valid index into [indexable].
+创建一个新的 [IndexError]，说明 [invalidValue] 不是 [indexable] 的有效索引。
 
-The [length] is the length of [indexable] at the time of the error.
+[length] 是错误发生时 [indexable] 的长度。
 
-The message is used as part of the string representation of the error.
+该消息会作为错误字符串表示的一部分。
 
 ## 静态方法
 
@@ -59,29 +59,30 @@ int check(
 })
 ```
 
-Check that [index] is a valid index into an indexable object.
+检查 [index] 是否为某个可索引对象的有效索引。
 
-Throws if [index] is not a valid index.
+如果 [index] 不是有效索引则抛出异常。
 
-An indexable object is one that has a `length` and an index-operator `[]` that accepts an index if `0 <= index < length`.
+可索引对象是指拥有 `length` 属性，且其索引运算符 `[]` 在 `0 <= index < length` 时可接受该索引的对象。
 
-The [length] is the length of the indexable object.
+[length] 是该可索引对象的长度。
 
-The [indexable], if provided, is the indexable object.
+如果提供了 [indexable]，它就是该可索引对象。
 
-The [name] is the parameter name of the index value. Defaults to "index", and can be set to null to omit a name from the error string, if the invalid index was not a parameter.
+[name] 是索引值对应的参数名，默认为 "index"，如果无效索引并非来自某个参数，可以设为 null 以在错误字符串中省略名称。
 
-The [message], if provided, is included in the error string.
+如果提供了 [message]，它会包含在错误字符串中。
 
-Returns [index] if it is a valid index.
+如果 [index] 是有效索引，则返回 [index]。
 
 ## 实例属性
 
 ### indexable
-The indexable object that [invalidValue] was not a valid index into.
 
-Can be, for example, a [List] or [String], which both have index based operations.
+[invalidValue] 并非其有效索引的那个可索引对象。
+
+例如可以是 [List] 或 [String]，二者都支持基于索引的操作。
 
 ### length
-The length of [indexable] at the time of the error.
 
+错误发生时 [indexable] 的长度。

@@ -3,5 +3,4 @@ title: StackOverflowError
 slug: StackOverflowError-class
 ---
 
-Error that the platform can use in case of stack overflow.
-
+平台在栈溢出时可以使用的错误。

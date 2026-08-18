@@ -3,7 +3,7 @@ title: Pattern
 slug: Pattern-class
 ---
 
-An interface for basic searches within strings.
+用于在字符串内进行基本搜索的接口。
 
 ## 实例方法
 
@@ -13,13 +13,14 @@ An interface for basic searches within strings.
 Iterable<Match> allMatches(String string, [int start = 0])
 ```
 
-Matches this pattern against the string repeatedly.
+反复对字符串匹配此模式。
 
-If [start] is provided, matching will start at that index.
+如果提供了 [start]，匹配将从该索引处开始。
 
-The returned iterable lazily finds non-overlapping matches of the pattern in the [string]. If a user only requests the first match, this function should not compute all possible matches.
+返回的可迭代对象会惰性地在 [string] 中查找此模式的所有不重叠匹配。如果用户只请求第一个匹配项，此函数不应计算所有可能的匹配。
 
-The matches are found by repeatedly finding the first match of the pattern in the string, initially starting from [start], and then from the end of the previous match (but always at least one position later than the *start* of the previous match, in case the pattern matches an empty substring).
+匹配的查找方式是：反复查找模式在字符串中的第一个匹配位置，最初从 [start] 开始，之后从上一次匹配的结束位置开始（但总是至少比上一次匹配的 _起始_ 位置晚一个位置，以防模式匹配到空子字符串）。
+
 ```dart
 RegExp exp = RegExp(r'(\w+)');
 var str = 'Dash is a bird';
@@ -29,7 +30,9 @@ for (final Match m in matches) {
   print(match);
 }
 ```
-The output of the example is:
+
+该示例的输出为：
+
 ```
 a
 bird
@@ -41,11 +44,12 @@ bird
 Match? matchAsPrefix(String string, [int start = 0])
 ```
 
-Matches this pattern against the start of `string`.
+将此模式与 `string` 的开头进行匹配。
 
-Returns a match if the pattern matches a substring of [string] starting at [start], and `null` if the pattern doesn't match at that point.
+如果模式匹配 [string] 中从 [start] 开始的子字符串，返回一个匹配结果；如果模式在该位置不匹配，返回 `null`。
 
-The [start] must be non-negative and no greater than `string.length`.
+[start] 必须是非负数，且不大于 `string.length`。
+
 ```dart
 final string = 'Dash is a bird';
 
@@ -55,4 +59,3 @@ var match = regExp.matchAsPrefix(string, 10); // Match found.
 regExp = RegExp(r'bird');
 match = regExp.matchAsPrefix(string); // null
 ```
-

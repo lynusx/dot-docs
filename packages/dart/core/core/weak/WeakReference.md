@@ -3,34 +3,32 @@ title: WeakReference
 slug: WeakReference-class
 ---
 
-A weak reference to a Dart object.
+对 Dart 对象的弱引用。
 
-A _weak_ reference to the [target] object which may be cleared (set to reference `null` instead) at any time when there is no other way for the program to access the target object.
+对 [target] 对象的一个*弱*引用，当程序不再有其他方式访问该目标对象时，该引用可能随时被清除（改为引用 `null`）。
 
-_Being the target of a weak reference does not keep an object from being garbage collected._
+_作为弱引用的目标不会使对象免于被垃圾回收。_
 
-There are no guarantees that a weak reference will ever be cleared even if all references to its target are weak references.
+即使某个对象的所有引用都是弱引用，也无法保证该弱引用一定会被清除。
 
-Not all objects are supported as targets for weak references. The [WeakReference] constructor will reject any object that is not supported as an [Expando] key.
+并非所有对象都支持作为弱引用的目标：[WeakReference] 构造函数会拒绝任何不支持作为 [Expando] 键的对象。
 
-Use-cases like caching can benefit from using weak references. Example:
+诸如缓存之类的用例可以从使用弱引用中获益。示例：
 
-```dart
-/// [CachedComputation] caches the computation result, weakly holding
-/// on to the cache.
+````dart
+/// [CachedComputation] 缓存计算结果，并以弱引用方式持有该缓存。
 ///
-/// If nothing else in the program is holding on the result, and the
-/// garbage collector runs, the cache is purged, freeing the memory.
+/// 如果程序中没有其他地方持有该结果，且垃圾回收器运行，
+/// 缓存就会被清除，从而释放内存。
 ///
-/// Until the cache is purged, the computation will not run again on
-/// a subsequent request.
+/// 在缓存被清除之前，后续请求不会重新执行该计算。
 ///
-/// Example use:
+/// 使用示例：
 /// ```
 /// final cached = CachedComputation(
 ///     () => jsonDecode(someJsonSource) as Object);
-/// print(cached.result); // Executes computation.
-/// print(cached.result); // Most likely uses cache.
+/// print(cached.result); // 执行计算。
+/// print(cached.result); // 很可能使用缓存。
 /// ```
 class CachedComputation<R extends Object> {
   final R Function() computation;
@@ -47,7 +45,7 @@ class CachedComputation<R extends Object> {
 
     final result = computation();
 
-    // WeakReferences do not support nulls, bools, numbers, and strings.
+    // WeakReference 不支持 null、布尔值、数字和字符串。
     if (result is! bool && result is! num && result is! String) {
       _cache = WeakReference(result);
     }
@@ -55,7 +53,7 @@ class CachedComputation<R extends Object> {
     return result;
   }
 }
-```
+````
 
 ## 构造函数
 
@@ -65,15 +63,15 @@ class CachedComputation<R extends Object> {
 WeakReference(T target)
 ```
 
-Creates a [WeakReference] pointing to the given [target].
+创建一个指向给定 [target] 的 [WeakReference]。
 
-The [target] must be an object supported as an [Expando] key, which means [target] cannot be a number, a string, a boolean, a record, the `null` value, or certain other types of special objects.
+[target] 必须是支持作为 [Expando] 键的对象，也就是说，[target] 不能是数字、字符串、布尔值、记录、`null` 值，或某些其他特殊类型的对象。
 
 ## 实例属性
 
 ### target
+
 no setter
-The current object weakly referenced by this [WeakReference], if any.
+此 [WeakReference] 当前弱引用的对象（如果存在）。
 
-The value is either the object supplied in the constructor, or `null` if the weak reference has been cleared.
-
+该值要么是构造函数中传入的对象，要么在弱引用已被清除时为 `null`。

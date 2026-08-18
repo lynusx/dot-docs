@@ -3,7 +3,7 @@ title: FormatException
 slug: FormatException-class
 ---
 
-Exception thrown when a string or some other data does not have an expected format and cannot be parsed or processed.
+当字符串或其他数据不符合预期格式，无法被解析或处理时抛出的异常。
 
 ## 构造函数
 
@@ -13,30 +13,33 @@ Exception thrown when a string or some other data does not have an expected form
 const FormatException([String message = "", dynamic source, int? offset])
 ```
 
-Creates a new `FormatException` with an optional error [message].
+创建一个新的 `FormatException`，可选带有错误信息 [message]。
 
-Optionally also supply the actual [source] with the incorrect format, and the [offset] in the format where a problem was detected.
+也可以选择提供格式有误的实际来源 [source]，以及检测到问题所在的偏移量 [offset]。
 
 ## 实例属性
 
 ### message
-A message describing the format error.
+
+描述格式错误的信息。
 
 ### offset
-The offset in [source] where the error was detected.
 
-A zero-based offset into the source that marks the format error causing this exception to be created. If `source` is a string, this should be a string index in the range `0 <= offset <= source.length`.
+在 [source] 中检测到错误的偏移量。
 
-If input is a string, the [toString] method may represent this offset as a line and character position. The offset should be inside the string, or at the end of the string.
+指向源数据中导致此异常创建的格式错误位置的从零开始的偏移量。如果 `source` 是字符串，该值应为字符串索引，取值范围为 `0 <= offset <= source.length`。
 
-May be omitted. If present, [source] should also be present if possible.
+如果输入是字符串，[toString] 方法可能会将该偏移量表示为行号与字符位置。偏移量应位于字符串内部，或字符串末尾。
+
+可以省略。如果提供了该值，[source] 也应尽可能一并提供。
 
 ### source
-The actual source input which caused the error.
 
-This is usually a [String], but can be other types too. If it is a string, parts of it may be included in the [toString] message.
+导致该错误的实际输入源。
 
-The source is `null` if omitted or unknown.
+通常是 [String]，但也可以是其他类型。如果它是字符串，部分内容可能会包含在 [toString] 的消息中。
+
+如果省略或未知，source 为 `null`。
 
 ## 实例方法
 
@@ -46,11 +49,10 @@ The source is `null` if omitted or unknown.
 String toString()
 ```
 
-Returns a description of the format exception.
+返回格式异常的描述信息。
 
-The description always contains the [message].
+该描述始终包含 [message]。
 
-If [source] is present and is a string, the description will contain (at least a part of) the source. If [offset] is also provided, the part of the source included will contain that offset, and the offset will be marked.
+如果提供了 [source] 且它是字符串，描述中会包含源数据（至少一部分）。如果同时提供了 [offset]，则包含的部分会涵盖该偏移量，并会标出偏移位置。
 
-If the source is a string and it contains a line break before offset, only the line containing offset will be included, and its line number will also be part of the description. Line and character offsets are 1-based.
-
+如果源数据是字符串，且在偏移量之前包含换行符，则只会包含偏移量所在的那一行，其行号也会作为描述的一部分。行号和字符偏移量均从 1 开始计数。

@@ -3,11 +3,11 @@ title: NoSuchMethodError
 slug: NoSuchMethodError-class
 ---
 
-Error thrown on an invalid function or method invocation.
+无效的函数或方法调用引发的错误。
 
-Thrown when a dynamic function or method call provides an invalid type argument or argument list to the function being called. For non-dynamic invocations, static type checking prevents such invalid arguments.
+当动态函数或方法调用向被调用的函数提供了无效的类型参数或参数列表时抛出。对于非动态调用，静态类型检查会阻止此类无效参数的出现。
 
-Also thrown by the default implementation of [Object.noSuchMethod].
+也会由 [Object.noSuchMethod] 的默认实现抛出。
 
 ## 构造函数
 
@@ -17,9 +17,8 @@ Also thrown by the default implementation of [Object.noSuchMethod].
 NoSuchMethodError.withInvocation(Object? receiver, Invocation invocation)
 ```
 
-Creates a [NoSuchMethodError] corresponding to a failed method call.
+创建一个对应失败方法调用的 [NoSuchMethodError]。
 
-The [receiver] is the receiver of the method call. That is, the object on which the method was attempted called.
+[receiver] 是该方法调用的接收者，即尝试调用该方法所针对的对象。
 
-The [invocation] represents the method call that failed. It should not be `null`.
-
+[invocation] 表示失败的方法调用，不应为 `null`。

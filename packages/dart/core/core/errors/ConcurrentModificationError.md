@@ -3,12 +3,12 @@ title: ConcurrentModificationError
 slug: ConcurrentModificationError-class
 ---
 
-Error occurring when a collection is modified during iteration.
+在迭代过程中修改集合时发生的错误。
 
-Some modifications may be allowed for some collections, so each collection ([Iterable] or similar collection of values) should declare which operations are allowed during an iteration.
+某些集合可能允许在迭代期间进行部分修改，因此每个集合（[Iterable] 或类似的值集合）应声明在迭代期间允许哪些操作。
 
 ## 实例属性
 
 ### modifiedObject
-The object that was modified in an incompatible way.
 
+以不兼容方式被修改的对象。

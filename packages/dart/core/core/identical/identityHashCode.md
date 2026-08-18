@@ -7,13 +7,13 @@ slug: identityHashCode-function
 int identityHashCode(Object? object)
 ```
 
-The identity hash code of [object].
+[object] 的身份哈希码。
 
-Returns the value that the original [Object.hashCode] would return on this object, even if `hashCode` has been overridden.
+返回该对象原本的 [Object.hashCode] 所会返回的值，即使 `hashCode` 已被重写。
 
-This hash code is compatible with [identical], which means that it's guaranteed to give the same result every time it's passed the same argument, throughout a single program execution, for any *non-record* object.
+此哈希码与 [identical] 兼容，这意味着对于任何 _非记录（non-record）_ 对象，在单次程序运行期间，每次传入相同的参数，都保证得到相同的结果。
 
-The identity hash code of a [Record] is undefined, because a record doesn't have a guranteed persistent identity. A record values identity and identity hash code can change at any time.
+[Record]（记录）的身份哈希码是未定义的，因为记录没有保证持久的标识。记录值的标识及其身份哈希码可能随时发生变化。
 
 ```dart import:dart:collection
 var identitySet = HashSet(equals: identical, hashCode: identityHashCode);
@@ -24,4 +24,3 @@ identitySet.add(dt1);
 print(identitySet.contains(dt1)); // true
 print(identitySet.contains(dt2)); // false
 ```
-

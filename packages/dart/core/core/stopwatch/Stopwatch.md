@@ -3,17 +3,18 @@ title: Stopwatch
 slug: Stopwatch-class
 ---
 
-A stopwatch which measures time while it's running.
+运行期间用于计时的秒表。
 
-A stopwatch is either running or stopped. It measures the elapsed time that passes while the stopwatch is running.
+秒表处于运行或停止两种状态之一，用于测量秒表运行期间经过的时间。
 
-When a stopwatch is initially created, it is stopped and has measured no elapsed time.
+秒表刚创建时处于停止状态，且未测量任何经过的时间。
 
-The elapsed time can be accessed in various formats using [elapsed], [elapsedMilliseconds], [elapsedMicroseconds] or [elapsedTicks].
+可以使用 [elapsed]、[elapsedMilliseconds]、[elapsedMicroseconds] 或 [elapsedTicks] 以不同格式获取经过的时间。
 
-The stopwatch is started by calling [start].
+调用 [start] 即可启动秒表。
 
-Example:
+示例：
+
 ```dart
 final stopwatch = Stopwatch();
 print(stopwatch.elapsedMilliseconds); // 0
@@ -21,20 +22,24 @@ print(stopwatch.isRunning); // false
 stopwatch.start();
 print(stopwatch.isRunning); // true
 ```
-To stop or pause the stopwatch, use [stop]. Use [start] to continue again when only pausing temporarily.
+
+使用 [stop] 停止或暂停秒表。若只是临时暂停，之后可用 [start] 继续计时。
+
 ```
 stopwatch.stop();
 print(stopwatch.isRunning); // false
 Duration elapsed = stopwatch.elapsed;
 await Future.delayed(const Duration(seconds: 1));
-assert(stopwatch.elapsed == elapsed); // No measured time elapsed.
-stopwatch.start(); // Continue measuring.
+assert(stopwatch.elapsed == elapsed); // 没有测量到经过的时间。
+stopwatch.start(); // 继续计时。
 ```
-The [reset] method sets the elapsed time back to zero. It can be called whether the stopwatch is running or not, and doesn't change whether it's running.
+
+[reset] 方法会将经过的时间重置为零，无论秒表处于运行还是停止状态都可以调用，且不会改变其运行状态。
+
 ```
-// Do some work.
+// 做一些工作。
 stopwatch.stop();
-print(stopwatch.elapsedMilliseconds); // Likely > 0.
+print(stopwatch.elapsedMilliseconds); // 很可能 > 0。
 stopwatch.reset();
 print(stopwatch.elapsedMilliseconds); // 0
 ```
@@ -47,9 +52,10 @@ print(stopwatch.elapsedMilliseconds); // 0
 Stopwatch()
 ```
 
-Creates a [Stopwatch] in stopped state with a zero elapsed count.
+创建一个处于停止状态、经过计数为零的 [Stopwatch]。
 
-The following example shows how to start a [Stopwatch] immediately after allocation.
+以下示例展示了如何在分配后立即启动 [Stopwatch]。
+
 ```dart
 final stopwatch = Stopwatch()..start();
 ```
@@ -57,34 +63,40 @@ final stopwatch = Stopwatch()..start();
 ## 实例属性
 
 ### elapsed
+
 no setter
-The [elapsedTicks] counter converted to a [Duration].
+将 [elapsedTicks] 计数转换为 [Duration]。
 
 ### elapsedMicroseconds
+
 no setter
-The [elapsedTicks] counter converted to microseconds.
+将 [elapsedTicks] 计数转换为微秒。
 
 ### elapsedMilliseconds
+
 no setter
-The [elapsedTicks] counter converted to milliseconds.
+将 [elapsedTicks] 计数转换为毫秒。
 
 ### elapsedTicks
+
 no setter
-The elapsed number of clock ticks since calling [start] while the [Stopwatch] is running.
+[Stopwatch] 运行期间，自调用 [start] 起经过的时钟滴答（tick）数。
 
-This is the elapsed number of clock ticks between calling [start] and calling [stop].
+即调用 [start] 与调用 [stop] 之间经过的时钟滴答数。
 
-Is 0 if the [Stopwatch] has never been started.
+如果 [Stopwatch] 从未启动过，则为 0。
 
-The elapsed number of clock ticks increases by [frequency] every second.
+经过的时钟滴答数每秒按 [frequency] 递增。
 
 ### frequency
+
 no setter
-Frequency of the elapsed counter in Hz.
+经过计数器的频率，单位为 Hz。
 
 ### isRunning
+
 no setter
-Whether the [Stopwatch] is currently running.
+[Stopwatch] 当前是否正在运行。
 
 ## 实例方法
 
@@ -94,9 +106,9 @@ Whether the [Stopwatch] is currently running.
 void reset()
 ```
 
-Resets the [elapsed] count to zero.
+将 [elapsed] 计数重置为零。
 
-This method does not stop or start the [Stopwatch].
+此方法不会停止或启动 [Stopwatch]。
 
 ### start
 
@@ -104,11 +116,11 @@ This method does not stop or start the [Stopwatch].
 void start()
 ```
 
-Starts the [Stopwatch].
+启动 [Stopwatch]。
 
-The [elapsed] count increases monotonically. If the [Stopwatch] has been stopped, then calling start again restarts it without resetting the [elapsed] count.
+[elapsed] 计数单调递增。如果 [Stopwatch] 已停止，再次调用 start 会重新启动它，但不会重置 [elapsed] 计数。
 
-If the [Stopwatch] is currently running, then calling start does nothing.
+如果 [Stopwatch] 当前正在运行，调用 start 不会产生任何效果。
 
 ### stop
 
@@ -116,7 +128,6 @@ If the [Stopwatch] is currently running, then calling start does nothing.
 void stop()
 ```
 
-Stops the [Stopwatch].
+停止 [Stopwatch]。
 
-The [elapsedTicks] count stops increasing after this call. If the [Stopwatch] is currently not running, then calling this method has no effect.
-
+调用此方法后，[elapsedTicks] 计数将停止增长。如果 [Stopwatch] 当前未在运行，调用此方法不会产生任何效果。

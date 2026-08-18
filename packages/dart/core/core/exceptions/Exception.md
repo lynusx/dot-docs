@@ -3,11 +3,10 @@ title: Exception
 slug: Exception-class
 ---
 
-A marker interface implemented by all core library exceptions.
+由所有核心库异常实现的标记接口。
 
-An [Exception] is intended to convey information to the user about a failure, so that the error can be addressed programmatically. It is intended to be caught, and it should contain useful data fields.
+[Exception] 用于向用户传达失败信息，以便通过编程方式处理该错误。它应当被捕获，并应包含有用的数据字段。
 
-Creating instances of [Exception] directly with `Exception("message")` is discouraged in library code since it doesn't give users a precise type they can catch. It may be reasonable to use instances of this class in tests or during development.
+不建议在库代码中直接用 `Exception("message")` 创建 [Exception] 实例，因为这样无法为用户提供可精确捕获的类型。在测试或开发阶段使用此类的实例则是合理的。
 
-For failures that are not intended to be caught, use [Error] and its subclasses.
-
+对于不打算被捕获的失败情况，请使用 [Error] 及其子类。

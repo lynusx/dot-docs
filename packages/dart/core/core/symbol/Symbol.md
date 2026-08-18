@@ -3,7 +3,7 @@ title: Symbol
 slug: Symbol-class
 ---
 
-Opaque name used by mirrors, invocations and [Function.apply].
+供镜像（mirror）、调用（invocation）和 [Function.apply] 使用的不透明名称。
 
 ## 构造函数
 
@@ -13,17 +13,17 @@ Opaque name used by mirrors, invocations and [Function.apply].
 const Symbol(String name)
 ```
 
-Constructs a new [Symbol] representing the provided name.
+构造一个表示指定名称的新 [Symbol]。
 
-Symbols created from equal [name] strings are themselves equal. If the symbols are created using `const`, symbols with the same [name] strings are canonicalized and identical.
+由相等的 [name] 字符串创建的符号本身也相等。如果符号使用 `const` 创建，则具有相同 [name] 字符串的符号会被规范化，成为同一个对象。
 
-Some [name] strings create symbols which can also be created using a symbol literal, or be implicitly created while running Dart programs, for example through [Object.noSuchMethod].
+有些 [name] 字符串创建的符号，也可以通过符号字面量创建，或者在 Dart 程序运行期间隐式创建，例如通过 [Object.noSuchMethod] 创建。
 
-If [name] is a single Dart identifier that does not start with an underscore, or it is a qualified identifier (multiple identifiers separated by `.`s), or it is the name of a user definable operator different from `unary-` (one of "`+`", "`-`", "`*`", "`/`", "`%`", "`~/`", "`&`", "`|`", "`^`", "`~`", "`<<`", "`>>`", "`>>>`", "`<`", "`<=`", "`>`", "`>=`", "`==`", "`[]`", or "`[]=`"), then the result of `Symbol(name)` is equal to the symbol literal created by prefixing `#` to the contents of [name], and `const Symbol(name)` is identical to that symbol literal. That is `#foo == Symbol("foo")` and `identical(#foo, const Symbol("foo"))`.
+如果 [name] 是不以下划线开头的单个 Dart 标识符，或者是一个限定标识符（多个标识符用 `.` 分隔），或者是一个不同于 `unary-` 的用户可定义运算符名称（即 "`+`"、"`-`"、"`*`"、"`/`"、"`%`"、"`~/`"、"`&`"、"`|`"、"`^`"、"`~`"、"`<<`"、"`>>`"、"`>>>`"、"`<`"、"`<=`"、"`>`"、"`>=`"、"`==`"、"`[]`" 或 "`[]=`" 之一），那么 `Symbol(name)` 的结果将等于在 [name] 内容前加上 `#` 所创建的符号字面量，并且 `const Symbol(name)` 与该符号字面量是同一个对象。也就是说，`#foo == Symbol("foo")`，且 `identical(#foo, const Symbol("foo"))`。
 
-If [name] is a single identifier that does not start with an underscore followed by a `=`, then the symbol is a setter name, and can be equal to the [Invocation.memberName] in an [Object.noSuchMethod] invocation.
+如果 [name] 是一个不以下划线开头、后跟 `=` 的单个标识符，那么该符号是一个设置器名称，可以等于 [Object.noSuchMethod] 调用中的 [Invocation.memberName]。
 
-Private symbol literals, like `#_foo`, cannot be created using the symbol constructor. A symbol like `const Symbol("_foo")` is not equal to any symbol literal, or to any source name symbol introduced by `noSuchMethod`.
+私有符号字面量（如 `#_foo`）无法通过符号构造函数创建。类似 `const Symbol("_foo")` 这样的符号不等于任何符号字面量，也不等于任何由 `noSuchMethod` 引入的源码名称符号。
 
 ```dart
 assert(Symbol("foo") == Symbol("foo"));
@@ -36,25 +36,28 @@ assert(Symbol("foo.bar") == #foo.bar);
 assert(identical(const Symbol("foo.bar"), #foo.bar));
 ```
 
-The created instance overrides [Object.==].
+创建的实例重写了 [Object.==]。
 
 ## 静态属性
 
 ### empty
-The empty symbol.
 
-The empty symbol is the name of libraries with no library declaration, and the base-name of the unnamed constructor.
+空符号。
+
+空符号是没有库声明的库的名称，也是无名构造函数的基础名称。
 
 ### unaryMinus
-The symbol corresponding to the name of the unary minus operator.
+
+对应一元负号运算符名称的符号。
 
 ## 实例属性
 
 ### hashCode
-no setter
-Returns a hash code compatible with [operator==].
 
-Equal symbols have the same hash code.
+no setter
+返回与 [operator==] 兼容的哈希码。
+
+相等的符号具有相同的哈希码。
 
 ## 操作符
 
@@ -64,7 +67,6 @@ Equal symbols have the same hash code.
 bool operator ==(Object other)
 ```
 
-Symbols are equal to other symbols with an equal (`==`) name string.
+名称字符串相等（`==`）的符号彼此相等。
 
-Symbols representing library private names also need to represent names from the same library.
-
+表示库私有名称的符号，还需要表示来自同一个库的名称，才视为相等。

@@ -3,28 +3,31 @@ title: RegExp
 slug: RegExp-class
 ---
 
-A regular expression pattern.
+一个正则表达式模式。
 
-Regular expressions (abbreviated as regex or regexp) consist of a sequence of characters that specify a match-checking algorithm for text _inputs_. Applying a regexp to an input text results either in the regexp matching, or accepting, the text, or the text being rejected. When the regexp matches the text, it further provides some information about *how* it matched the text.
+正则表达式（简称 regex 或 regexp）由一串字符组成，指定了针对文本 _输入_ 的匹配检查算法。将 regexp 应用于输入文本，结果要么是 regexp 匹配（接受）该文本，要么是该文本被拒绝。当 regexp 匹配文本时，它还会进一步提供 _匹配方式_ 的相关信息。
 
-Dart regular expressions have the same syntax and semantics as JavaScript regular expressions. To learn more about JavaScript regular expressions, see <https://ecma-international.org/ecma-262/9.0/#sec-regexp-regular-expression-objects>.
+Dart 正则表达式与 JavaScript 正则表达式具有相同的语法和语义。要进一步了解 JavaScript 正则表达式，请参见 <https://ecma-international.org/ecma-262/9.0/#sec-regexp-regular-expression-objects>。
 
-Dart provides the basic regexp matching algorithm as [matchAsPrefix], which checks if the regexp matches a part of the input starting at a specific position. If the regexp matches, Dart returns the details of the match as a [RegExpMatch].
+Dart 通过 [matchAsPrefix] 提供基础的 regexp 匹配算法，用于检查 regexp 是否从指定位置开始匹配输入的一部分。如果 regexp 匹配成功，Dart 会以 [RegExpMatch] 的形式返回匹配的详细信息。
 
-You can build all the other methods of [RegExp] from that basic match check.
+[RegExp] 的所有其他方法都可以基于这个基础的匹配检查构建出来。
 
-The most common use of a regexp is to *search* for a match in the input. The [firstMatch] method provides this functionality. This method searches a string for the first position where the regexp matches. Again, if a match is found, Dart returns its details as a [RegExpMatch].
+regexp 最常见的用途是在输入中 _搜索_ 匹配项。[firstMatch] 方法提供了这一功能，它会在字符串中搜索 regexp 首次匹配的位置。同样，如果找到匹配项，Dart 会以 [RegExpMatch] 的形式返回其详细信息。
 
-The following example finds the first match of a regular expression in a string.
+以下示例在字符串中查找正则表达式的第一个匹配项。
+
 ```dart
 RegExp exp = RegExp(r'(\w+)');
 String str = 'Parse my string';
 RegExpMatch? match = exp.firstMatch(str);
 print(match![0]); // "Parse"
 ```
-Use [allMatches] to look for all matches of a regular expression in a string.
 
-The following example finds all matches of a regular expression in a string.
+使用 [allMatches] 查找字符串中正则表达式的所有匹配项。
+
+以下示例查找字符串中正则表达式的所有匹配项。
+
 ```dart
 RegExp exp = RegExp(r'(\w+)');
 String str = 'Parse my string';
@@ -33,37 +36,39 @@ for (final m in matches) {
   print(m[0]);
 }
 ```
-The output of the example is:
+
+该示例的输出为：
+
 ```
 Parse
 my
 string
 ```
 
-The preceding examples use a _raw string_, a specific string type that prefixes the string literal with `r`. Use a raw string to treat each character, including `\` and `$`, in a string as a literal character. Each character then gets passed to the [RegExp] parser. You should use a raw string as the argument to the [RegExp] constructor.
+前面的示例使用了 _原始字符串（raw string）_，这是一种在字符串字面量前加上 `r` 前缀的特殊字符串类型。使用原始字符串可以将字符串中的每个字符（包括 `\` 和 `$`）都视为字面字符处理。每个字符随后都会被传递给 [RegExp] 解析器。应将原始字符串作为 [RegExp] 构造函数的参数。
 
-**Performance Notice**: Regular expressions do not resolve issues magically. Anyone can write a regexp that performs inefficiently when applied to some string inputs. Often, such a regexp will perform well enough on small or common inputs, but have pathological performance on large and uncommon inputs. This inconsistent behavior makes performance issues harder to detect in testing.
+**性能提示**：正则表达式不会神奇地解决所有问题。任何人都可能写出一个在应用于某些字符串输入时效率低下的 regexp。这种 regexp 在小型或常见输入上往往表现良好，但在大型或不常见的输入上却可能出现病态性能问题。这种不一致的行为使得性能问题在测试中更难被发现。
 
-A regexp might not find text any faster than using `String` operations to inspect a string. The strength of regexp comes from the ability to specify *somewhat* complicated patterns in very few characters. These regexps provide reasonable efficiency in most common cases. This conciseness comes at a cost of readability. Due to their syntactic complexity, regexes cannot be considered self documenting.
+regexp 在查找文本时，速度不一定比使用 `String` 操作检查字符串更快。regexp 的优势在于能够用极少的字符指定 _相对_ 复杂的模式，这些 regexp 在大多数常见场景中提供了合理的效率。但这种简洁性是以可读性为代价的：由于语法复杂，regexp 无法做到自解释。
 
-Dart regexps implement the ECMAScript RegExp specification. This specification provides a both common and well-known regexp behavior. When compiling Dart for the web, the compiled code can use the browser’s regexp implementation.
+Dart 的 regexp 实现了 ECMAScript RegExp 规范。该规范提供了一种既通用又广为人知的 regexp 行为。当将 Dart 编译为 Web 平台时，编译后的代码可以使用浏览器自身的 regexp 实现。
 
-The specification defines ECMAScript regexp behavior using *backtracking*. When a regexp can choose between different ways to match, it tries each way in the order given in the pattern. For example: `RegExp(r"(foo|bar)baz")` wants to check for `foo` or `bar`, so it checks for `foo` first. If continuing along that path doesn't match the input, the regexp implementation *backtracks*. The implementation resets to the original state from before checking for `foo`, forgetting all the work it has done after that, and then tries the next choice; `bar` in this example.
+该规范使用 _回溯（backtracking）_ 来定义 ECMAScript 的 regexp 行为。当 regexp 在不同的匹配方式之间可以选择时，它会按照模式中给出的顺序依次尝试每一种方式。例如：`RegExp(r"(foo|bar)baz")` 想要检查 `foo` 或 `bar`，因此它会先检查 `foo`。如果沿这条路径继续匹配却无法匹配输入，regexp 实现就会 _回溯_：它会重置为检查 `foo` 之前的原始状态，忘记之后做过的所有工作，然后尝试下一个选择——在此例中即为 `bar`。
 
-The specification defines these choices and the order in which they must be attempted. If a regexp could match an input in more than one way, the order of the choices decides which match the regexp returns. Commonly used regexps order their matching choices to ensure a specific result. The ECMAScript regexp specification limits how Dart can implement regular expressions. It must be a backtracking implementation which checks choices in a specific order. Dart cannot choose a different regexp implementation, because then regexp matching would behave differently.
+该规范定义了这些选择以及必须尝试它们的顺序。如果一个 regexp 可能以多种方式匹配某个输入，选择的顺序决定了 regexp 返回哪一个匹配结果。常用的 regexp 会安排其匹配选择的顺序，以确保得到特定的结果。ECMAScript regexp 规范限制了 Dart 实现正则表达式的方式：它必须是一种以特定顺序检查各选择的回溯实现。Dart 不能选择其他的 regexp 实现方式，否则 regexp 匹配的行为就会不同。
 
-The backtracking approach works, but at a cost. For some regexps and some inputs, finding a *correct* match can take a *lot* of tries. It can take even more tries to reject an input that the regexp *almost* matches.
+回溯方法确实有效，但要付出代价。对于某些 regexp 和某些输入，找到一个 _正确_ 的匹配可能需要 _大量_ 尝试。而拒绝一个 regexp _几乎_ 能匹配的输入，可能需要更多的尝试次数。
 
-A well-known dangerous regexp pattern comes from nesting quantifiers like `*`:
+一种广为人知的危险 regexp 模式，来自像 `*` 这样的量词嵌套：
 
 ```dart
 var re = RegExp(r"^(a*|b)*c");
 print(re.hasMatch("aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"));
 ```
 
-The regexp pattern doesn't match the input string of only `a`s as the input doesn’t contain the required `c`. There exists an _exponential_ number of different ways for `(a*|b)*` to match all the `a`s. The backtracking regexp implementation tries *all* of them before deciding that none of those can lead to a complete match. Each extra `a` added to the input doubles the time the regexp takes to return `false`. (When backtracking has this exponential potential, it is called [“catastrophic backtracking”](https://www.google.com/search?q=regexp+catastrophic+backtracking)).
+由于输入不包含所需的 `c`，该 regexp 模式无法匹配全部由 `a` 组成的输入字符串。`(a*|b)*` 匹配所有 `a` 的方式存在 _指数级_ 数量。回溯式的 regexp 实现会在断定这些方式都无法达成完整匹配之前，尝试 _所有_ 这些方式。输入中每增加一个 `a`，regexp 返回 `false` 所需的时间就会翻倍。（当回溯具有这种指数级潜力时，被称为 [“灾难性回溯”](https://www.google.com/search?q=regexp+catastrophic+backtracking)。）
 
-Sequential quantifiers provide another dangerous pattern, but they provide “only” polynomial complexity.
+顺序排列的量词提供了另一种危险模式，但它们"只"带来多项式级别的复杂度。
 
 ```dart
 // Like `\w*-\d`, but check for `b` and `c` in that order.
@@ -71,22 +76,22 @@ var re = RegExp(r"^\w*(b)?\w*(c)?\w*-\d");
 print(re.hasMatch("a" * 512));
 ```
 
-Again the input doesn’t match, but `RegExp` must try *n*<sup>3</sup> ways to match the *n* `a`s _before_ deciding that. Doubling the input’s length increases the time to return `false` _eightfold_. This exponent increases with the number of sequential quantifiers.
+同样，该输入不匹配，但 `RegExp` 在得出这一结论之前，必须尝试 _n_<sup>3</sup> 种方式来匹配这 _n_ 个 `a`。将输入长度加倍，会使返回 `false` 所需的时间增加到 _八倍_。随着顺序量词数量的增加，这个指数还会继续增大。
 
-Both of these patterns look trivial when reduced to such simple regexps. However, these "trivial" patterns often arise as parts of more complicated regular expressions, where your ability to find the problem gets more difficult.
+当简化为这样简单的 regexp 时，这两种模式看起来都微不足道。但这些"平凡"的模式常常作为更复杂正则表达式的一部分出现，此时想要发现问题就困难得多。
 
-In general, if a regexp has potential for *super-linear complexity*, you can craft an input that takes an inordinate amount of time to search. These patterns can then be used for [denial of service attacks](https://en.wikipedia.org/wiki/ReDoS) if you apply vulnerable regexp patterns to user-provided inputs.
+一般而言，如果某个 regexp 存在 _超线性复杂度_ 的可能性，就可以构造出需要耗费大量时间来搜索的输入。如果将存在此类风险的 regexp 模式应用于用户提供的输入，这些模式就可能被用于 [拒绝服务攻击](https://en.wikipedia.org/wiki/ReDoS)。
 
-No guaranteed solution exists for this problem. Be careful to not use regexps with super-linear behavior where the program may match that regexp against inputs with no guaranteed match.
+对于这个问题，目前没有能保证解决的方案。在程序可能将某个 regexp 与不保证匹配的输入进行比对的场景中，应注意避免使用具有超线性行为的 regexp。
 
-Rules of thumb to avoid regexps with super-linear execution time include:
+避免使用具有超线性执行时间的 regexp 的一些经验法则包括：
 
-- Whenever the regexp has a choice, try to make sure that the choice can be made based on the next character (or very limited look-ahead). This limits the need to perform a lot of computation along both choices.
-- When using quantifiers, ensure that the same string cannot match both one and more-than-one iteration of the quantifier's regular expression. (For `(a*|b)*`, the string `"aa"` can match both `(a*|b){1}` and `(a*|b){2}`.)
-- Most uses of Dart regular expressions *search* for a match, for example using [firstMatch]. If you do not *anchor* the pattern to the start of a line or input using `^`, this search acts as if the regexp began with an implicit `[^]*`. Starting your actual regular expression with `.*` then results in potential quadratic behavior for the search. Use anchors or [matchAsPrefix] where appropriate, or avoid starting the regexp with a quantified pattern.
-- *For experts only:* Neither Dart nor ECMAScript have general [“atomic grouping”](https://github.com/tc39/proposal-regexp-atomic-operators). Other regular expression dialects use this to limit backtracking. If an atomic capture group succeeds once, the regexp cannot backtrack into the same match later. As lookarounds also serve as atomic groups, something similar can be achieved using a *lookahead*: `var re = RegExp(r"^(?=((a*|b)*))\1d");` The preceding example does the same inefficient matching of `(a*|b)*`. Once the regexp has matched as far as possible, it completes the positive lookahead. Then it skips what the lookahead matched using a back-reference. After that, it can no longer backtrack and try other combinations of `a`s.
+- 每当 regexp 存在选择时，尽量确保可以根据下一个字符（或非常有限的前瞻）来做出选择，这样可以限制沿两种选择都进行大量计算的必要性。
+- 在使用量词时，确保同一个字符串不能同时匹配该量词所对应正则表达式的一次迭代和多次迭代。（对于 `(a*|b)*`，字符串 `"aa"` 既能匹配 `(a*|b){1}`，也能匹配 `(a*|b){2}`。）
+- Dart 正则表达式的大多数用法都是 _搜索_ 匹配项，例如使用 [firstMatch]。如果没有使用 `^` 将模式 _锚定_ 到某一行或输入的开头，此次搜索的行为就如同 regexp 以隐式的 `[^]*` 开头一样。此时如果让实际的正则表达式以 `.*` 开头，就可能导致搜索出现潜在的二次方行为。应在适当情况下使用锚点或 [matchAsPrefix]，或者避免以带量词的模式开头。
+- _仅供专家参考：_ Dart 和 ECMAScript 都没有通用的 [“原子分组”](https://github.com/tc39/proposal-regexp-atomic-operators)。其他正则表达式方言使用原子分组来限制回溯：一旦某个原子捕获分组匹配成功一次，regexp 之后就不能再回溯进入同一个匹配。由于前后查找（lookaround）也可以充当原子分组，因此可以借助 _前瞻（lookahead）_ 实现类似效果：`var re = RegExp(r"^(?=((a*|b)*))\1d");`。上面的示例对 `(a*|b)*` 进行了同样低效的匹配。一旦 regexp 尽可能地完成了匹配，它就会完成这个正向前瞻，然后使用反向引用跳过前瞻所匹配的内容。此后，它就无法再回溯并尝试 `a` 的其他组合方式。
 
-Try to reduce how many ways the regexp can match the same string. That reduces the number of possible backtracks performed when the regexp does not find a match. Several guides to [improving the performance of regular expressions](https://www.google.com/search?q=performance+of+regular+expressions) exist on the internet. Use these as inspirations, too.
+尽量减少 regexp 匹配同一字符串的方式数量，这样可以减少 regexp 在找不到匹配项时执行的可能回溯次数。互联网上有若干篇[提升正则表达式性能](https://www.google.com/search?q=performance+of+regular+expressions)的指南，也可以作为参考。
 
 ## 构造函数
 
@@ -102,38 +107,43 @@ RegExp(
 })
 ```
 
-Constructs a regular expression.
+构造一个正则表达式。
 
-Throws a [FormatException] if [source] does not follow valid regular expression syntax.
+如果 [source] 不符合有效的正则表达式语法，则抛出 [FormatException]。
 
-If your code enables `multiLine`, then `^` and `$` will match the beginning and end of a _line_, as well as matching beginning and end of the input, respectively.
+如果代码启用了 `multiLine`，那么 `^` 和 `$` 除了分别匹配输入的开头和结尾外，还会匹配 _每一行_ 的开头和结尾。
 
-If your code disables `caseSensitive`, then Dart ignores the case of letters when matching. For example, with `caseSensitive` disable, the regexp pattern `a` matches both `a` and `A`.
+如果代码禁用了 `caseSensitive`，那么 Dart 在匹配时会忽略字母的大小写。例如，禁用 `caseSensitive` 后，regexp 模式 `a` 既能匹配 `a`，也能匹配 `A`。
 
-If your code enables `unicode`, then Dart treats the pattern as a Unicode pattern per the ECMAScript standard.
+如果代码启用了 `unicode`，那么 Dart 会按照 ECMAScript 标准将该模式视为 Unicode 模式处理。
 
-If your code enables `dotAll`, then the `.` pattern will match _all_ characters, including line terminators.
+如果代码启用了 `dotAll`，那么 `.` 模式将匹配 _所有_ 字符，包括行终止符。
 
-Example:
+示例：
 
 ```dart
 final wordPattern = RegExp(r'(\w+)');
 final digitPattern = RegExp(r'(\d+)');
 ```
 
-These examples use a _raw string_ as the argument. You should prefer to use a raw string as argument to the [RegExp] constructor, because it makes it easy to write the `\` and `$` characters as regexp reserved characters.
+这些示例使用 _原始字符串_ 作为参数。应优先使用原始字符串作为 [RegExp] 构造函数的参数，因为这样可以更方便地将 `\` 和 `$` 写作 regexp 保留字符。
 
-The same examples written using non-raw strings would be:
+使用非原始字符串编写相同示例，效果如下：
+
 ```dart
 final wordPattern = RegExp('(\\w+)'); // Should be raw string.
 final digitPattern = RegExp('(\\d+)'); // Should be raw string.
 ```
-Use a non-raw string only when you need to use string interpolation. For example:
+
+只有在需要使用字符串插值时，才使用非原始字符串。例如：
+
 ```dart
 Pattern keyValuePattern(String keyIdentifier) =>
     RegExp('$keyIdentifier=(\\w+)');
 ```
-When including a string verbatim into the regexp pattern like this, be careful that the string does not contain regular expression reserved characters. If that risk exists, use the [escape] function to convert those characters to safe versions of the reserved characters and match only the string itself:
+
+像这样将字符串原样包含到 regexp 模式中时，要注意该字符串不能包含正则表达式的保留字符。如果存在这种风险，可使用 [escape] 函数将这些字符转换为对应保留字符的安全版本，从而只匹配该字符串本身：
+
 ```dart
 Pattern keyValuePattern(String anyStringKey) =>
     RegExp('${RegExp.escape(anyStringKey)}=(\\w+)');
@@ -147,13 +157,14 @@ Pattern keyValuePattern(String anyStringKey) =>
 String escape(String text)
 ```
 
-Creates regular expression syntax that matches the input [text].
+创建一个能匹配输入 [text] 的正则表达式语法。
 
-If [text] contains regular expression reserved characters, the resulting regular expression matches those characters literally. If [text] contains no regular expression reserved characters, Dart returns the expression unmodified.
+如果 [text] 包含正则表达式的保留字符，生成的正则表达式会按字面意义匹配这些字符。如果 [text] 不包含任何正则表达式保留字符，Dart 会原样返回该表达式。
 
-The reserved characters in regular expressions are: `(`, `)`, `[`, `]`, `{`, `}`, `*`, `+`, `?`, `.`, `^`, `$`, `|` and `\`.
+正则表达式中的保留字符包括：`(`、`)`、`[`、`]`、`{`、`}`、`*`、`+`、`?`、`.`、`^`、`$`、`|` 和 `\`。
 
-Use this method to create a pattern to be included in a larger regular expression. Since a [String] is itself a [Pattern] which matches itself, converting the string to a regular expression isn't needed to search for that exact string.
+使用此方法可以创建一个用于包含在更大正则表达式中的模式。由于 [String] 本身就是一个能匹配自身的 [Pattern]，因此在搜索这个精确字符串时，并不需要将其转换为正则表达式。
+
 ```dart
 print(RegExp.escape('dash@example.com')); // dash@example\.com
 print(RegExp.escape('a+b')); // a\+b
@@ -165,10 +176,12 @@ print(RegExp.escape('a?')); // a\?
 ## 实例属性
 
 ### isCaseSensitive
-no setter
-Whether this regular expression is case sensitive.
 
-If the regular expression is not case sensitive, it will match an input letter with a pattern letter even if the two letters are different case versions of the same letter.
+no setter
+此正则表达式是否区分大小写。
+
+如果该正则表达式不区分大小写，即使输入字母与模式字母是同一字母的不同大小写形式，它也会将两者匹配。
+
 ```dart
 final text = 'Parse my string';
 var regExp = RegExp(r'STRING', caseSensitive: false);
@@ -181,26 +194,30 @@ print(regExp.hasMatch(text)); // false, no match.
 ```
 
 ### isDotAll
+
 no setter
-Whether "." in this regular expression matches line terminators.
+此正则表达式中的 "." 是否匹配行终止符。
 
-When false, the "." character matches a single character, unless that character terminates a line. When true, then the "." character will match any single character including line terminators.
+为 false 时，"." 字符匹配单个字符，但终止一行的字符除外。为 true 时，"." 字符将匹配包括行终止符在内的任意单个字符。
 
-This feature is distinct from [isMultiLine]. They affect the behavior of different pattern characters, so they can be used together or separately.
+此特性与 [isMultiLine] 是相互独立的，两者影响不同模式字符的行为，因此可以一起使用，也可以分开单独使用。
 
 ### isMultiLine
-no setter
-Whether this regular expression matches multiple lines.
 
-If the regexp does match multiple lines, the "^" and "$" characters match the beginning and end of lines. If not, the characters match the beginning and end of the input.
+no setter
+此正则表达式是否匹配多行。
+
+如果该 regexp 确实匹配多行，"^" 和 "$" 字符会匹配每一行的开头和结尾；否则，这些字符匹配的是整个输入的开头和结尾。
 
 ### isUnicode
+
 no setter
-Whether this regular expression uses Unicode mode.
+此正则表达式是否使用 Unicode 模式。
 
-In Unicode mode, Dart treats UTF-16 surrogate pairs in the original string as a single code point and will not match each code unit in the pair separately. Otherwise, Dart treats the target string as a sequence of individual code units and does not treat surrogates as special.
+在 Unicode 模式下，Dart 会将原字符串中的 UTF-16 代理对（surrogate pair）视为单个码点处理，不会将该代理对中的每个码元分别匹配。否则，Dart 会将目标字符串视为一系列独立的码元，不对代理对做特殊处理。
 
-In Unicode mode, Dart restricts the syntax of the RegExp pattern, for example disallowing some unescaped uses of restricted regexp characters, and disallowing unnecessary `\`-escapes ("identity escapes"), which have both historically been allowed in non-Unicode mode. Dart also allows some pattern features, like Unicode property escapes, only in this mode.
+在 Unicode 模式下，Dart 会限制 RegExp 模式的语法，例如禁止某些未转义使用受限 regexp 字符的写法，并禁止不必要的 `\` 转义（"恒等转义"），而这两种写法在非 Unicode 模式下历来都是允许的。Dart 也仅在此模式下允许某些模式特性，例如 Unicode 属性转义。
+
 ```dart
 var regExp = RegExp(r'^\p{L}$', unicode: true);
 print(regExp.hasMatch('a')); // true
@@ -229,8 +246,9 @@ print(regExp.hasMatch(smiley)); // true
 ```
 
 ### pattern
+
 no setter
-The regular expression pattern source of this `RegExp`.
+此 `RegExp` 的正则表达式模式源码。
 
 ```dart
 final regExp = RegExp(r'\p{L}');
@@ -245,9 +263,10 @@ print(regExp.pattern); // \p{L}
 RegExpMatch? firstMatch(String input)
 ```
 
-Finds the first match of the regular expression in the string [input].
+在字符串 [input] 中查找此正则表达式的第一个匹配项。
 
-Returns `null` if there is no match.
+如果没有匹配项，返回 `null`。
+
 ```dart
 final string = '[00:13.37] This is a chat message.';
 final regExp = RegExp(r'c\w*');
@@ -261,7 +280,7 @@ print(match[0]); // chat
 bool hasMatch(String input)
 ```
 
-Checks whether this regular expression has a match in the [input].
+检查此正则表达式在 [input] 中是否有匹配项。
 
 ```dart
 var string = 'Dash is a bird';
@@ -278,9 +297,9 @@ match = regExp.hasMatch(string); // false
 String? stringMatch(String input)
 ```
 
-Finds the string of the first match of this regular expression in [input].
+在 [input] 中查找此正则表达式第一个匹配项对应的字符串。
 
-Searches for a match for this regular expression in [input], just like [firstMatch], but returns only the matched substring if a match is found, not a [RegExpMatch].
+在 [input] 中搜索此正则表达式的匹配项，方式与 [firstMatch] 相同，但如果找到匹配项，只返回匹配到的子字符串，而不是 [RegExpMatch]。
 
 ```dart
 var string = 'Dash is a bird';
@@ -290,4 +309,3 @@ var match = regExp.stringMatch(string); // Match
 regExp = RegExp(r'dog');
 match = regExp.stringMatch(string); // No match
 ```
-

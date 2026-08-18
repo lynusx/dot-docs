@@ -3,27 +3,29 @@ title: Duration
 slug: Duration-class
 ---
 
-A difference between points in time.
+两个时间点之间的差值。
 
-A `Duration` is a signed number of microseconds, which represents an offset from a point in time to another. You can add a `Duration` to a [DateTime], which gives the point in time that is offset by that duration from the original.
+`Duration` 是一个带符号的微秒数，表示从一个时间点到另一个时间点的偏移量。可以将 `Duration` 加到 [DateTime] 上，得到相对原时间点偏移了该时长的新时间点。
 
-Most durations are _positive_ and represent an offset to a later time. A positive duration is useful for representing a delay, a point in the future relative to now (as used by [Future.delayed]), or as a measure of time that has passed from an earlier time until now (as reported by [Stopwatch.elapsed]).
+大多数 duration 是*正值*，表示朝向更晚时间的偏移量。正的 duration 可用于表示延迟、相对当前时刻的未来某一点（如 [Future.delayed] 所用），或表示从过去某个时刻到现在所经过的时间量（如 [Stopwatch.elapsed] 所报告的）。
 
-A negative duration is the difference from a later time to an earlier, and adding it to a time gives an earlier time. You cannot wait for a negative amount of time using [Future.delayed].
+负的 duration 表示从较晚时间到较早时间的差值，将其加到某个时间上会得到更早的时间。无法使用 [Future.delayed] 等待一段负的时间。
 
-Durations are independent of calendars. For example, a duration of 2 days is always 48 hours, even when it is added to a `DateTime` just when the time zone is about to make a daylight-savings switch. (See [DateTime.add]).
+Duration 与日历无关。例如，2 天的 duration 永远等于 48 小时，即使把它加到某个恰好处于夏令时切换时刻的 `DateTime` 上也是如此（参见 [DateTime.add]）。
 
-A duration is a (positive or negative) number of microseconds. Durations are ordered by this number of microseconds when compared using [operator <] or [compareTo].
+duration 是一个（正或负的）微秒数。使用 [operator <] 或 [compareTo] 比较时，Duration 就是按这个微秒数来排序的。
 
-Despite the same name, a `Duration` object does not implement "Durations" as specified by ISO 8601. In particular, a duration object does not keep track of the individually provided members (such as "days" or "hours"), but only uses these arguments to compute the length of the corresponding time interval.
+尽管名称相同，`Duration` 对象并未实现 ISO 8601 所定义的 "Durations"。具体来说，duration 对象不会分别记录各个传入的分量（例如"天数"或"小时数"），而只是用这些实参来计算相应时间间隔的总长度。
 
-To create a new `Duration` object, use this class's single constructor giving the appropriate arguments:
+要创建新的 `Duration` 对象，使用此类唯一的构造函数并传入相应实参：
+
 ```dart
 const fastestMarathon = Duration(hours: 2, minutes: 3, seconds: 2);
 ```
-The created [Duration] is defined by the number of microseconds that is the sum of all the individual arguments to the constructor.
 
-Properties can access that single number in different ways. The [inMicroseconds] is the entire value, and, for example, [inMinutes] gives the number of whole minutes in the total duration, which includes any minutes that were provided as "hours" to the constructor or provided as "seconds" with a value of 60 or above.
+创建出的 [Duration] 由构造函数所有单个实参之和对应的微秒数决定。
+
+各个属性可以用不同方式访问这同一个数值。[inMicroseconds] 是完整的值；而例如 [inMinutes] 给出的是总 duration 中的整分钟数，其中也包含了以"hours"形式传入、或以值大于等于 60 的"seconds"形式传入而折算出的分钟数。
 
 ```dart
 const fastestMarathon = Duration(hours: 2, minutes: 0, seconds: 35);
@@ -33,7 +35,9 @@ print(fastestMarathon.inMinutes); // 120
 print(fastestMarathon.inSeconds); // 7235
 print(fastestMarathon.inMilliseconds); // 7235000
 ```
-If a duration is negative, all the properties derived from the duration are non-positive (negative unless they are zero).
+
+如果某个 duration 是负值，由它派生出的所有属性都是非正的（除非为零，否则为负）。
+
 ```dart
 const overDayAgo = Duration(days: -1, hours: -10);
 print(overDayAgo.inDays); // -1
@@ -41,7 +45,8 @@ print(overDayAgo.inHours); // -34
 print(overDayAgo.inMinutes); // -2040
 ```
 
-Use one of the properties, such as [inDays], to retrieve the integer value of the `Duration` in the specified time unit. Note that the returned value is rounded towards zero. For example,
+使用某个属性（例如 [inDays]）可以获取以指定时间单位表示的 `Duration` 整数值。注意，返回值是向零方向舍入的。例如：
+
 ```dart
 const aLongWeekend = Duration(hours: 88);
 print(aLongWeekend.inDays); // 3
@@ -49,7 +54,8 @@ const aLongWeekendAgo = Duration(hours: -88);
 print(aLongWeekendAgo.inDays); // -3
 ```
 
-A duration also provides arithmetic and comparison operators, all based on the microsecond offset of the duration. and the class provides a set of constants useful for converting between time units.
+duration 还提供了算术和比较运算符，全部基于 duration 的微秒偏移量；该类还提供了一组用于在各时间单位间转换的常量。
+
 ```dart
 const firstHalf = Duration(minutes: 45); // 00:45:00.000000
 const secondHalf = Duration(minutes: 45); // 00:45:00.000000
@@ -57,22 +63,23 @@ const overTime = Duration(minutes: 30); // 00:30:00.000000
 final maxGameTime = firstHalf + secondHalf + overTime;
 print(maxGameTime.inMinutes); // 120
 
-// The duration of the firstHalf and secondHalf is the same, returns 0.
+// firstHalf 和 secondHalf 的 duration 相同，返回 0。
 var result = firstHalf.compareTo(secondHalf);
 print(result); // 0
 
-// Duration of overTime is shorter than firstHalf, returns < 0.
+// overTime 的 duration 比 firstHalf 短，返回 < 0。
 result = overTime.compareTo(firstHalf);
 print(result); // < 0
 
-// Duration of secondHalf is longer than overTime, returns > 0.
+// secondHalf 的 duration 比 overTime 长，返回 > 0。
 result = secondHalf.compareTo(overTime);
 print(result); // > 0
 ```
 
-**See also:**
-- [DateTime] to represent a point in time.
-- [Stopwatch] to measure time-spans.
+**另请参阅：**
+
+- [DateTime]，用于表示一个时间点。
+- [Stopwatch]，用于测量时间跨度。
 
 ## 构造函数
 
@@ -89,13 +96,14 @@ const Duration({
 })
 ```
 
-Creates a new [Duration] object whose value is the sum of all individual parts.
+创建一个新的 [Duration] 对象，其值为所有各分量之和。
 
-Individual parts can be larger than the number of those parts in the next larger unit. For example, [hours] can be greater than 23. If this happens, the value overflows into the next larger unit, so 26 [hours] is the same as 2 [hours] and one more [days]. Likewise, values can be negative, in which case they underflow and subtract from the next larger unit.
+单个分量的值可以大于其对应的下一级更大单位所包含的数量。例如，[hours] 可以大于 23。这种情况下，值会向下一级更大单位溢出，因此 26 [hours] 等同于 2 [hours] 加 1 [days]。同样，各分量的值也可以为负，此时会向下一级更大单位借位。
 
-If the total number of microseconds cannot be represented as an integer value, the number of microseconds might overflow and be truncated to a smaller number of bits, or it might lose precision.
+如果总微秒数无法用整数值表示，微秒数可能会溢出并被截断为更小的位数，或者损失精度。
 
-All arguments are 0 by default.
+所有实参默认值均为 0。
+
 ```dart
 const duration = Duration(days: 1, hours: 8, minutes: 56, seconds: 59,
   milliseconds: 30, microseconds: 10);
@@ -105,89 +113,114 @@ print(duration); // 32:56:59.030010
 ## 静态属性
 
 ### hoursPerDay
-The number of hours per day.
 
-Notice that some calendar days may differ in length because of time zone changes due to daylight saving. The [Duration] class is calendar and time zone agnostic and considers all days to have 24 hours.
+每天的小时数。
+
+注意，由于夏令时导致的时区变化，某些日历日的长度可能有所不同。[Duration] 类与日历和时区无关，始终把每天视为 24 小时。
 
 ### microsecondsPerDay
-The number of microseconds per day.
+
+每天的微秒数。
 
 ### microsecondsPerHour
-The number of microseconds per hour.
+
+每小时的微秒数。
 
 ### microsecondsPerMillisecond
-The number of microseconds per millisecond.
+
+每毫秒的微秒数。
 
 ### microsecondsPerMinute
-The number of microseconds per minute.
+
+每分钟的微秒数。
 
 ### microsecondsPerSecond
-The number of microseconds per second.
+
+每秒的微秒数。
 
 ### millisecondsPerDay
-The number of milliseconds per day.
+
+每天的毫秒数。
 
 ### millisecondsPerHour
-The number of milliseconds per hour.
+
+每小时的毫秒数。
 
 ### millisecondsPerMinute
-The number of milliseconds per minute.
+
+每分钟的毫秒数。
 
 ### millisecondsPerSecond
-The number of milliseconds per second.
+
+每秒的毫秒数。
 
 ### minutesPerDay
-The number of minutes per day.
+
+每天的分钟数。
 
 ### minutesPerHour
-The number of minutes per hour.
+
+每小时的分钟数。
 
 ### secondsPerDay
-The number of seconds per day.
+
+每天的秒数。
 
 ### secondsPerHour
-The number of seconds per hour.
+
+每小时的秒数。
 
 ### secondsPerMinute
-The number of seconds per minute.
 
-Notice that some minutes of official clock time might differ in length because of leap seconds. The [Duration] and [DateTime] classes ignore leap seconds and consider all minutes to have 60 seconds.
+每分钟的秒数。
+
+注意，由于闰秒的存在，官方时钟时间中某些分钟的长度可能有所不同。[Duration] 和 [DateTime] 类会忽略闰秒，始终把每分钟视为 60 秒。
 
 ### zero
-An empty duration, representing zero time.
+
+一个空的 duration，表示零时长。
 
 ## 实例属性
 
 ### hashCode
+
 no setter
-The hash code of a duration is the hash code of its [inMicroseconds].
+duration 的哈希码就是其 [inMicroseconds] 的哈希码。
 
 ### inDays
-no setter
-The number of entire days spanned by this [Duration].
 
-For example, a duration of four days and three hours has four entire days.
+no setter
+此 [Duration] 所跨越的整天数。
+
+例如，4 天 3 小时的 duration 有 4 个整天。
+
 ```dart
 const duration = Duration(days: 4, hours: 3);
 print(duration.inDays); // 4
 ```
-A negative duration has a negative number of whole days, so that `(-duration).inDays` = `-(duration.inDays)`.
+
+负的 duration 具有负的整天数，因此 `(-duration).inDays` = `-(duration.inDays)`。
 
 ### inHours
-no setter
-The number of entire hours spanned by this [Duration].
 
-The returned value can be greater than 23. For example, a duration of four days and three hours has 99 entire hours.
+no setter
+此 [Duration] 所跨越的整小时数。
+
+返回值可以大于 23。例如，4 天 3 小时的 duration 有 99 个整小时。
+
 ```dart
 const duration = Duration(days: 4, hours: 3);
 print(duration.inHours); // 99 = 4 * 24 + 3
 ```
-A negative duration has a negative number of whole hours, so that `(-duration).inHours` = `-(duration.inHours)`.
+
+负的 duration 具有负的整小时数，因此 `(-duration).inHours` = `-(duration.inHours)`。
 
 ### inMicroseconds
-The time offset of this duration in microseconds.
 
-The value can be greater than 999999. For example, a duration of nine seconds, 123 milliseconds and 678 microseconds has 9123678 microseconds.
+此 duration 以微秒表示的时间偏移量。
+
+该值可以大于 999999。例如，9 秒 123 毫秒 678 微秒的 duration 有 9123678 微秒。
+
 ```dart
 const duration = Duration(seconds: 9, milliseconds: 123,
     microseconds: 567);
@@ -195,42 +228,51 @@ print(duration.inMicroseconds); // 9123678
 ```
 
 ### inMilliseconds
-no setter
-The number of whole milliseconds spanned by this [Duration].
 
-The returned value can be greater than 999. For example, a duration of nine seconds and 123 milliseconds has 9125 milliseconds.
+no setter
+此 [Duration] 所跨越的整毫秒数。
+
+返回值可以大于 999。例如，9 秒 123 毫秒的 duration 有 9125 毫秒。
+
 ```dart
 const duration = Duration(seconds: 9, milliseconds: 123);
 print(duration.inMilliseconds); // 9123 = 9 * 1000 + 123
 ```
 
 ### inMinutes
-no setter
-The number of whole minutes spanned by this [Duration].
 
-The returned value can be greater than 59. For example, a duration of three hours and 12 minutes has 192 minutes.
+no setter
+此 [Duration] 所跨越的整分钟数。
+
+返回值可以大于 59。例如，3 小时 12 分钟的 duration 有 192 分钟。
+
 ```dart
 const duration = Duration(hours: 3, minutes: 12);
 print(duration.inMinutes); // 192 = 3 * 60 + 12
 ```
-A negative duration has a negative number of whole minutes, so that `(-duration).inMinutes` = `-(duration.inMinutes)`.
+
+负的 duration 具有负的整分钟数，因此 `(-duration).inMinutes` = `-(duration.inMinutes)`。
 
 ### inSeconds
-no setter
-The number of whole seconds spanned by this [Duration].
 
-The returned value can be greater than 59. For example, a duration of three minutes and 12 seconds has 192 seconds.
+no setter
+此 [Duration] 所跨越的整秒数。
+
+返回值可以大于 59。例如，3 分钟 12 秒的 duration 有 192 秒。
+
 ```dart
 const duration = Duration(minutes: 3, seconds: 12);
 print(duration.inSeconds); // 192 = 3 * 60 + 12
 ```
-A negative duration has a negative number of whole seconds, so that `(-duration).inSeconds` = `-(duration.inSeconds)`.
+
+负的 duration 具有负的整秒数，因此 `(-duration).inSeconds` = `-(duration.inSeconds)`。
 
 ### isNegative
-no setter
-Whether this [Duration] is negative.
 
-A negative [Duration] represents the difference from a later time to an earlier time.
+no setter
+此 [Duration] 是否为负。
+
+负的 [Duration] 表示从较晚时间到较早时间的差值。
 
 ## 实例方法
 
@@ -240,9 +282,9 @@ A negative [Duration] represents the difference from a later time to an earlier 
 Duration abs()
 ```
 
-A positive [Duration] with the same absolute length as this [Duration].
+一个正的 [Duration]，其绝对长度与此 [Duration] 相同。
 
-The returned [Duration] has the same length as this one, but is always positive where possible.
+返回的 [Duration] 与此 duration 长度相同，但只要有可能就始终为正。
 
 ### compareTo
 
@@ -250,13 +292,13 @@ The returned [Duration] has the same length as this one, but is always positive 
 int compareTo(Duration other)
 ```
 
-Compares this [Duration] to [other].
+比较此 [Duration] 与 [other]。
 
-Returns a negative integer if this [Duration]'s offset is smaller than that of [other], a positive integer if this duration's offset is greater than that of [other], and 0 if they are equivalent.
+如果此 [Duration] 的偏移量小于 [other] 的偏移量，返回负整数；如果大于，返回正整数；如果相等，返回 0。
 
-A longer positive duration ends after a shorter positive duration, a positive duration ends after a negative duration, and a shorter negative duration ends after a longer negative duration. Equivalent to comparing the [inMicroseconds] of the duration).
+较长的正 duration 排在较短的正 duration 之后，正 duration 排在负 duration 之后，较短的负 duration 排在较长的负 duration 之后。这等价于比较两个 duration 的 [inMicroseconds]。
 
-It is always the case that `duration1.compareTo(duration2) < 0` if and only if `(someDate + duration1).compareTo(someDate + duration2) < 0`.
+`duration1.compareTo(duration2) < 0` 成立，当且仅当 `(someDate + duration1).compareTo(someDate + duration2) < 0` 成立。
 
 ### toString
 
@@ -264,9 +306,10 @@ It is always the case that `duration1.compareTo(duration2) < 0` if and only if `
 String toString()
 ```
 
-A string representation of this [Duration].
+此 [Duration] 的字符串表示形式。
 
-A string with hours, minutes, seconds, and microseconds, in the following format: `H:MM:SS.mmmmmm`. For example,
+一个包含小时、分钟、秒和微秒的字符串，格式为：`H:MM:SS.mmmmmm`。例如：
+
 ```dart
 var d = const Duration(days: 1, hours: 1, minutes: 33, microseconds: 500);
 print(d.toString()); // 25:33:00.000500
@@ -283,9 +326,9 @@ print(d.toString()); // 1:10:00.000500
 Duration operator *(num factor)
 ```
 
-This [Duration] scaled by [factor].
+此 [Duration] 按 [factor] 缩放后的结果。
 
-Note that when [factor] is a double, and the duration is greater than 53 bits, precision is lost because of double-precision arithmetic.
+注意，当 [factor] 是 double 且 duration 超过 53 位时，会因双精度浮点运算而损失精度。
 
 ### +
 
@@ -293,7 +336,7 @@ Note that when [factor] is a double, and the duration is greater than 53 bits, p
 Duration operator +(Duration other)
 ```
 
-Adds this `Duration` and [other] and returns the sum as a new `Duration` object.
+将此 `Duration` 与 [other] 相加，返回一个新的 `Duration` 对象作为和。
 
 ### -
 
@@ -301,7 +344,7 @@ Adds this `Duration` and [other] and returns the sum as a new `Duration` object.
 Duration operator -(Duration other)
 ```
 
-The offset of this duration minus the offset of [other].
+此 duration 的偏移量减去 [other] 的偏移量。
 
 ### -
 
@@ -309,9 +352,9 @@ The offset of this duration minus the offset of [other].
 Duration operator -()
 ```
 
-Creates a new [Duration] with the opposite  sign of this [Duration].
+创建一个新的 [Duration]，其符号与此 [Duration] 相反。
 
-The returned [Duration] has the absolute length as this one, but has the opposite sign (as reported by [isNegative]) where possible.
+返回的 [Duration] 与此 duration 绝对长度相同，但只要有可能，符号（如 [isNegative] 所报告的）就会相反。
 
 ### <
 
@@ -319,9 +362,9 @@ The returned [Duration] has the absolute length as this one, but has the opposit
 bool operator <(Duration other)
 ```
 
-Whether this duration's offset is smaller than that of [other].
+此 duration 的偏移量是否小于 [other] 的偏移量。
 
-A negative duration's offset is always smaller than a positive one's. Equivalent to comparing [inMicroseconds]
+负 duration 的偏移量总是小于正 duration 的偏移量。等价于比较 [inMicroseconds]。
 
 ### <=
 
@@ -329,9 +372,9 @@ A negative duration's offset is always smaller than a positive one's. Equivalent
 bool operator <=(Duration other)
 ```
 
-Whether this duration's offset is not greater than that of [other].
+此 duration 的偏移量是否不大于 [other] 的偏移量。
 
-A negative duration's offset is always smaller than a positive one's. Equivalent to comparing [inMicroseconds]
+负 duration 的偏移量总是小于正 duration 的偏移量。等价于比较 [inMicroseconds]。
 
 ### ==
 
@@ -339,9 +382,9 @@ A negative duration's offset is always smaller than a positive one's. Equivalent
 bool operator ==(Object other)
 ```
 
-Whether this [Duration] is equivalent to [other].
+此 [Duration] 是否与 [other] 相等。
 
-Durations are equivalent if they have the same number of microseconds, as reported by [inMicroseconds].
+如果两个 duration 的微秒数相同（如 [inMicroseconds] 所报告的），则它们相等。
 
 ### >
 
@@ -349,9 +392,9 @@ Durations are equivalent if they have the same number of microseconds, as report
 bool operator >(Duration other)
 ```
 
-Whether this duration's offset is greater than that of [other].
+此 duration 的偏移量是否大于 [other] 的偏移量。
 
-A negative duration's offset is always smaller than a positive one's. Equivalent to comparing [inMicroseconds]
+负 duration 的偏移量总是小于正 duration 的偏移量。等价于比较 [inMicroseconds]。
 
 ### >=
 
@@ -359,9 +402,9 @@ A negative duration's offset is always smaller than a positive one's. Equivalent
 bool operator >=(Duration other)
 ```
 
-Whether this duration's offset is not smaller than that of [other].
+此 duration 的偏移量是否不小于 [other] 的偏移量。
 
-A negative duration's offset is always smaller than a positive one's. Equivalent to comparing [inMicroseconds]
+负 duration 的偏移量总是小于正 duration 的偏移量。等价于比较 [inMicroseconds]。
 
 ### ~/
 
@@ -369,9 +412,8 @@ A negative duration's offset is always smaller than a positive one's. Equivalent
 Duration operator ~/(int quotient)
 ```
 
-One-[quotient]th of this duration.
+此 duration 的 1/[quotient]。
 
-Divides the offset in microseconds of this duration by [quotient] rounding towards zero, and provides a new `Duration` with that as its [inMicroseconds].
+将此 duration 以微秒为单位的偏移量除以 [quotient]，向零方向舍入，并以此结果作为新 `Duration` 的 [inMicroseconds]。
 
-The [quotient] must not be `0`. If it is negative, the result is equivalent to dividing by the absolute value and then negating.
-
+[quotient] 不能为 `0`。如果为负数，结果等价于先除以其绝对值，再取相反数。

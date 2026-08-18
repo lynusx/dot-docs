@@ -3,15 +3,16 @@ title: num
 slug: num-class
 ---
 
-An integer or floating-point number.
+整数或浮点数。
 
-It is a compile-time error for any type other than [int] or [double] to attempt to extend or implement `num`.
+除 [int] 或 [double] 之外的任何类型试图扩展或实现 `num`，都是编译时错误。
 
-**See also:**
-- [int]: An integer number.
-- [double]: A double-precision floating point number.
-- [Built-in number types](https://dart.dev/language/built-in-types#numbers)
-- [Number representation](https://dart.dev/resources/language/number-representation)
+**参见：**
+
+- [int]：整数。
+- [double]：双精度浮点数。
+- [内置数值类型](https://dart.dev/language/built-in-types#numbers)
+- [数值表示](https://dart.dev/resources/language/number-representation)
 
 ## 静态方法
 
@@ -21,17 +22,18 @@ It is a compile-time error for any type other than [int] or [double] to attempt 
 num parse(String input, [@deprecated num onError(String input)?])
 ```
 
-Parses a string containing a number literal into a number.
+将包含数字字面量的字符串解析为数字。
 
-The method first tries to read the [input] as integer (similar to [int.parse] without a radix). If that fails, it tries to parse the [input] as a double (similar to [double.parse]). If that fails, too, it throws a [FormatException].
+此方法首先尝试将 [input] 按整数读取（类似于不带进制的 [int.parse]）。如果失败，会尝试将 [input] 按双精度浮点数解析（类似于 [double.parse]）。如果仍然失败，则抛出 [FormatException]。
 
-Rather than throwing and immediately catching the [FormatException], instead use [tryParse] to handle a potential parsing error.
+与其抛出并立即捕获 [FormatException]，不如改用 [tryParse] 来处理可能的解析错误。
 
-For any number `n`, this function satisfies `identical(n, num.parse(n.toString()))` (except when `n` is a NaN `double` with a payload).
+对于任意数字 `n`，此函数满足 `identical(n, num.parse(n.toString()))`（当 `n` 是带 payload 的 NaN `double` 时除外）。
 
-The [onError] parameter is deprecated and will be removed. Instead of `num.parse(string, (string) { ... })`, you should use `num.tryParse(string) ?? (...)`.
+[onError] 参数已弃用，将来会被移除。应使用 `num.tryParse(string) ?? (...)`，而不是 `num.parse(string, (string) { ... })`。
 
-Examples:
+示例：
+
 ```dart
 var value = num.parse('2021'); // 2021
 value = num.parse('3.14'); // 3.14
@@ -53,11 +55,12 @@ value = num.parse('1f'); // Throws.
 num? tryParse(String input)
 ```
 
-Parses a string containing a number literal into a number.
+将包含数字字面量的字符串解析为数字。
 
-Like [parse], except that this function returns `null` for invalid inputs instead of throwing.
+与 [parse] 类似，区别在于此函数对无效输入返回 `null`，而不是抛出异常。
 
-Examples:
+示例：
+
 ```dart
 var value = num.tryParse('2021'); // 2021
 value = num.tryParse('3.14'); // 3.14
@@ -76,58 +79,66 @@ value = num.tryParse('1f'); // null
 ## 实例属性
 
 ### hashCode
+
 no setter
-Returns a hash code for a numerical value.
+返回数值的哈希码。
 
-The hash code is compatible with equality. It returns the same value for an [int] and a [double] with the same numerical value, and therefore the same value for the doubles zero and minus zero.
+哈希码与相等性兼容。对于数值相同的 [int] 和 [double]，返回相同的值；因此双精度浮点数的正零和负零也返回相同的值。
 
-No guarantees are made about the hash code of NaN values.
+NaN 值的哈希码不做任何保证。
 
 ### isFinite
+
 no setter
-Whether this number is finite.
+此数字是否有限。
 
-The only non-finite numbers are NaN values, positive infinity, and negative infinity. All integers are finite.
+唯一的非有限数字是 NaN 值、正无穷大和负无穷大。所有整数都是有限的。
 
-All numbers satisfy exactly one of [isInfinite], `isFinite` and [isNaN].
+所有数字都恰好满足 [isInfinite]、`isFinite` 和 [isNaN] 三者之一。
 
 ### isInfinite
+
 no setter
-Whether this number is positive infinity or negative infinity.
+此数字是否为正无穷大或负无穷大。
 
-Only satisfied by [double.infinity] and [double.negativeInfinity].
+只有 [double.infinity] 和 [double.negativeInfinity] 满足此条件。
 
-All numbers satisfy exactly one of `isInfinite`, [isFinite] and [isNaN].
+所有数字都恰好满足 `isInfinite`、[isFinite] 和 [isNaN] 三者之一。
 
 ### isNaN
+
 no setter
-Whether this number is a Not-a-Number value.
+此数字是否为 Not-a-Number（非数字）值。
 
-Is `true` if this number is the [double.nan] value or any other of the possible [double] NaN values. Is `false` if this number is an integer, a finite double or an infinite double ([double.infinity] or [double.negativeInfinity]).
+如果此数字是 [double.nan] 值或任何其他可能的 [double] NaN 值，则为 `true`。如果此数字是整数、有限双精度浮点数或无限双精度浮点数（[double.infinity] 或 [double.negativeInfinity]），则为 `false`。
 
-All numbers satisfy exactly one of [isInfinite], [isFinite] and `isNaN`.
+所有数字都恰好满足 [isInfinite]、[isFinite] 和 `isNaN` 三者之一。
 
 ### isNegative
-no setter
-Whether this number is negative.
 
-A number is negative if it's smaller than zero, or if it is the double `-0.0`. This precludes a NaN value like [double.nan] from being negative.
+no setter
+此数字是否为负数。
+
+如果一个数字小于零，或者它是双精度浮点数 `-0.0`，则该数字为负数。这排除了像 [double.nan] 这样的 NaN 值被视为负数的情况。
 
 ### sign
+
 no setter
-Negative one, zero or positive one depending on the sign and numerical value of this number.
+根据此数字的符号和数值，返回负一、零或正一。
 
-The value minus one if this number is less than zero, plus one if this number is greater than zero, and zero if this number is equal to zero.
+如果此数字小于零，则值为负一；如果此数字大于零，则值为正一；如果此数字等于零，则值为零。
 
-Returns NaN if this number is a [double] NaN value.
+如果此数字是 [double] 的 NaN 值，则返回 NaN。
 
-Returns a number of the same type as this number. For doubles, `(-0.0).sign` is `-0.0`.
+返回值的类型与此数字相同。对于双精度浮点数，`(-0.0).sign` 为 `-0.0`。
 
-The result satisfies:
+结果满足：
+
 ```dart
 n == n.sign * n.abs()
 ```
-for all numbers `n` (except NaN, because NaN isn't `==` to itself).
+
+对所有数字 `n` 成立（NaN 除外，因为 NaN 不 `==` 于自身）。
 
 ## 实例方法
 
@@ -137,11 +148,11 @@ for all numbers `n` (except NaN, because NaN isn't `==` to itself).
 num abs()
 ```
 
-The absolute value of this number.
+此数字的绝对值。
 
-The absolute value is the value itself, if the value is non-negative, and `-value` if the value is negative.
+如果值为非负数，绝对值就是该值本身；如果值为负数，绝对值则是 `-value`。
 
-Integer overflow may cause the result of `-value` to stay negative.
+整数溢出可能导致 `-value` 的结果仍为负数。
 
 ```dart
 print((2).abs()); // 2
@@ -154,13 +165,13 @@ print((-2.5).abs()); // 2.5
 int ceil()
 ```
 
-The least integer no smaller than `this`.
+不小于 `this` 的最小整数。
 
-Rounds fractional values towards positive infinity.
+将小数部分向正无穷方向舍入。
 
-The number must be finite (see [isFinite]).
+数字必须是有限的（参见 [isFinite]）。
 
-If the value is greater than the highest representable positive integer, the result is that highest positive integer. If the value is smaller than the highest representable negative integer, the result is that highest negative integer.
+如果值大于可表示的最大正整数，结果为该最大正整数。如果值小于可表示的最大负整数，结果为该最大负整数。
 
 ### ceilToDouble
 
@@ -168,11 +179,11 @@ If the value is greater than the highest representable positive integer, the res
 double ceilToDouble()
 ```
 
-Returns the least double integer value no smaller than `this`.
+返回不小于 `this` 的最小整数值双精度浮点数。
 
-If this is already an integer valued double, including `-0.0`, or it is a non-finite double value, the value is returned unmodified.
+如果 `this` 已经是整数值的双精度浮点数（包括 `-0.0`），或者是非有限的双精度浮点数值，则原样返回。
 
-For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d` in the range `-1.0 < d < 0.0` will return `-0.0`.
+出于舍入的目的，`-0.0` 被视为小于 `0.0`。范围 `-1.0 < d < 0.0` 中的数字 `d` 会返回 `-0.0`。
 
 ### clamp
 
@@ -180,13 +191,14 @@ For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d
 num clamp(num lowerLimit, num upperLimit)
 ```
 
-Returns this [num] clamped to be in the range [lowerLimit]-[upperLimit].
+返回被限制在 [lowerLimit]-[upperLimit] 范围内的此 [num]。
 
-The comparison is done using [compareTo] and therefore takes `-0.0` into account. This also implies that [double.nan] is treated as the maximal double value.
+比较使用 [compareTo] 进行，因此会考虑 `-0.0`。这也意味着 [double.nan] 被视为最大的双精度浮点数值。
 
-The arguments [lowerLimit] and [upperLimit] must form a valid range where `lowerLimit.compareTo(upperLimit) <= 0`.
+参数 [lowerLimit] 和 [upperLimit] 必须构成一个有效范围，满足 `lowerLimit.compareTo(upperLimit) <= 0`。
 
-Example:
+示例：
+
 ```dart
 var result = 10.5.clamp(5, 10.0); // 10.0
 result = 0.75.clamp(5, 10.0); // 5
@@ -200,22 +212,23 @@ result = (-0.0).clamp(-5, 5.0); // -0.0
 int compareTo(num other)
 ```
 
-Compares this to `other`.
+将此数字与 `other` 比较。
 
-Returns a negative number if `this` is less than `other`, zero if they are equal, and a positive number if `this` is greater than `other`.
+如果 `this` 小于 `other`，返回负数；如果两者相等，返回零；如果 `this` 大于 `other`，返回正数。
 
-The ordering represented by this method is a total ordering of [num] values. All distinct doubles are non-equal, as are all distinct integers, but integers are equal to doubles if they have the same numerical value.
+此方法表示的顺序是 [num] 值的全序关系。所有不同的双精度浮点数互不相等，所有不同的整数也互不相等，但如果整数与双精度浮点数具有相同的数值，则两者相等。
 
-For doubles, the `compareTo` operation is different from the partial ordering given by [operator==], [operator<] and [operator>]. For example, IEEE doubles impose that `0.0 == -0.0` and all comparison operations on NaN return false.
+对于双精度浮点数，`compareTo` 操作与 [operator==]、[operator<] 和 [operator>] 给出的偏序关系不同。例如，IEEE 双精度浮点数规定 `0.0 == -0.0`，并且所有针对 NaN 的比较操作都返回 false。
 
-This function imposes a complete ordering for doubles. When using `compareTo`, the following properties hold:
+此函数为双精度浮点数强加了一个完整的顺序。使用 `compareTo` 时，以下性质成立：
 
-- All NaN values are considered equal, and greater than any numeric value.
-- -0.0 is less than 0.0 (and the integer 0), but greater than any non-zero negative value.
-- Negative infinity is less than all other values and positive infinity is greater than all non-NaN values.
-- All other values are compared using their numeric value.
+- 所有 NaN 值都被视为相等，且大于任何数值。
+- -0.0 小于 0.0（以及整数 0），但大于任何非零的负值。
+- 负无穷大小于所有其他值，正无穷大大于所有非 NaN 值。
+- 所有其他值按其数值进行比较。
 
-Examples:
+示例：
+
 ```dart
 print(1.compareTo(2)); // => -1
 print(2.compareTo(1)); // => 1
@@ -242,13 +255,13 @@ print(double.nan == double.infinity);  // => false
 int floor()
 ```
 
-The greatest integer no greater than this number.
+不大于此数字的最大整数。
 
-Rounds fractional values towards negative infinity.
+将小数部分向负无穷方向舍入。
 
-The number must be finite (see [isFinite]).
+数字必须是有限的（参见 [isFinite]）。
 
-If the value is greater than the highest representable positive integer, the result is that highest positive integer. If the value is smaller than the highest representable negative integer, the result is that highest negative integer.
+如果值大于可表示的最大正整数，结果为该最大正整数。如果值小于可表示的最大负整数，结果为该最大负整数。
 
 ### floorToDouble
 
@@ -256,11 +269,11 @@ If the value is greater than the highest representable positive integer, the res
 double floorToDouble()
 ```
 
-Returns the greatest double integer value no greater than `this`.
+返回不大于 `this` 的最大整数值双精度浮点数。
 
-If this is already an integer valued double, including `-0.0`, or it is a non-finite double value, the value is returned unmodified.
+如果 `this` 已经是整数值的双精度浮点数（包括 `-0.0`），或者是非有限的双精度浮点数值，则原样返回。
 
-For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d` in the range `0.0 < d < 1.0` will return `0.0`.
+出于舍入的目的，`-0.0` 被视为小于 `0.0`。范围 `0.0 < d < 1.0` 中的数字 `d` 会返回 `0.0`。
 
 ### remainder
 
@@ -268,13 +281,14 @@ For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d
 num remainder(num other)
 ```
 
-The remainder of the truncating division of `this` by [other].
+`this` 除以 [other] 的截断除法余数。
 
-The result `r` of this operation satisfies: `this == (this ~/ other) * other + r`. As a consequence, the remainder `r` has the same sign as the dividend `this`.
+此操作的结果 `r` 满足：`this == (this ~/ other) * other + r`。因此，余数 `r` 与被除数 `this` 具有相同的符号。
 
-The result is an [int], as described by [int.remainder], if both this number and [other] are integers, otherwise the result is a [double].
+如果此数字和 [other] 都是整数，结果为 [int]，行为如 [int.remainder] 所述；否则结果为 [double]。
 
-Example:
+示例：
+
 ```dart
 print(5.remainder(3)); // 2
 print(-5.remainder(3)); // -2
@@ -288,13 +302,13 @@ print(-5.remainder(-3)); // -2
 int round()
 ```
 
-The integer closest to this number.
+最接近此数字的整数。
 
-Rounds away from zero when there is no closest integer: `(3.5).round() == 4` and `(-3.5).round() == -4`.
+如果不存在最接近的整数（即处于两个整数正中间），则向远离零的方向舍入：`(3.5).round() == 4`，`(-3.5).round() == -4`。
 
-The number must be finite (see [isFinite]).
+数字必须是有限的（参见 [isFinite]）。
 
-If the value is greater than the highest representable positive integer, the result is that highest positive integer. If the value is smaller than the highest representable negative integer, the result is that highest negative integer.
+如果值大于可表示的最大正整数，结果为该最大正整数。如果值小于可表示的最大负整数，结果为该最大负整数。
 
 ### roundToDouble
 
@@ -302,13 +316,13 @@ If the value is greater than the highest representable positive integer, the res
 double roundToDouble()
 ```
 
-The double integer value closest to this value.
+最接近此值的整数值双精度浮点数。
 
-Rounds away from zero when there is no closest integer: `(3.5).roundToDouble() == 4` and `(-3.5).roundToDouble() == -4`.
+如果不存在最接近的整数，则向远离零的方向舍入：`(3.5).roundToDouble() == 4`，`(-3.5).roundToDouble() == -4`。
 
-If this is already an integer valued double, including `-0.0`, or it is a non-finite double value, the value is returned unmodified.
+如果 `this` 已经是整数值的双精度浮点数（包括 `-0.0`），或者是非有限的双精度浮点数值，则原样返回。
 
-For the purpose of rounding, `-0.0` is considered to be below `0.0`, and `-0.0` is therefore considered closer to negative numbers than `0.0`. This means that for a value `d` in the range `-0.5 < d < 0.0`, the result is `-0.0`.
+出于舍入的目的，`-0.0` 被视为小于 `0.0`，因此 `-0.0` 被视为比 `0.0` 更接近负数。这意味着对于范围 `-0.5 < d < 0.0` 中的值 `d`，结果为 `-0.0`。
 
 ### toDouble
 
@@ -316,9 +330,9 @@ For the purpose of rounding, `-0.0` is considered to be below `0.0`, and `-0.0` 
 double toDouble()
 ```
 
-This number as a [double].
+将此数字表示为 [double]。
 
-If an integer number is not precisely representable as a [double], an approximation is returned.
+如果整数无法被精确表示为 [double]，则返回近似值。
 
 ### toInt
 
@@ -326,9 +340,9 @@ If an integer number is not precisely representable as a [double], an approximat
 int toInt()
 ```
 
-Truncates this [num] to an integer and returns the result as an [int].
+将此 [num] 截断为整数，并将结果作为 [int] 返回。
 
-Equivalent to [truncate].
+等价于 [truncate]。
 
 ### toString
 
@@ -336,15 +350,16 @@ Equivalent to [truncate].
 String toString()
 ```
 
-The shortest string that correctly represents this number.
+能正确表示此数字的最短字符串。
 
-All [double]s in the range `10^-6` (inclusive) to `10^21` (exclusive) are converted to their decimal representation with at least one digit after the decimal point. For all other doubles, except for special values like `NaN` or `Infinity`, this method returns an exponential representation (see [toStringAsExponential]).
+范围在 `10^-6`（含）到 `10^21`（不含）之间的所有 [double] 都会被转换为小数点后至少有一位数字的十进制表示。对于其他所有双精度浮点数（`NaN` 或 `Infinity` 等特殊值除外），此方法返回指数表示形式（参见 [toStringAsExponential]）。
 
-Returns `"NaN"` for [double.nan], `"Infinity"` for [double.infinity], and `"-Infinity"` for [double.negativeInfinity].
+对于 [double.nan] 返回 `"NaN"`，对于 [double.infinity] 返回 `"Infinity"`，对于 [double.negativeInfinity] 返回 `"-Infinity"`。
 
-An [int] is converted to a decimal representation with no decimal point.
+[int] 会被转换为不带小数点的十进制表示。
 
-Examples:
+示例：
+
 ```dart
 (0.000001).toString();  // "0.000001"
 (0.0000001).toString(); // "1e-7"
@@ -361,7 +376,8 @@ Examples:
 1234.5e6.toString();  // 1234500000
 12.345e67.toString(); // 1.2345e+68
 ```
-Note: the conversion may round the output if the returned string is accurate enough to uniquely identify the input-number. For example the most precise representation of the [double] `9e59` equals `"899999999999999918767229449717619953810131273674690656206848"`, but this method returns the shorter (but still uniquely identifying) `"9e59"`.
+
+注意：如果返回的字符串已足够精确地唯一标识输入数字，则转换过程可能对输出进行舍入。例如，[double] 值 `9e59` 最精确的表示等于 `"899999999999999918767229449717619953810131273674690656206848"`，但此方法返回更短（但仍能唯一标识）的 `"9e59"`。
 
 ### toStringAsExponential
 
@@ -369,13 +385,14 @@ Note: the conversion may round the output if the returned string is accurate eno
 String toStringAsExponential([int? fractionDigits])
 ```
 
-An exponential string-representation of this number.
+此数字的指数字符串表示形式。
 
-Converts this number to a [double] before computing the string representation.
+在计算字符串表示之前，会先将此数字转换为 [double]。
 
-If [fractionDigits] is given, then it must be an integer satisfying: `0 <= fractionDigits <= 20`. In this case the string contains exactly [fractionDigits] after the decimal point. Otherwise, without the parameter, the returned string uses the shortest number of digits that accurately represent this number.
+如果给定了 [fractionDigits]，它必须是满足 `0 <= fractionDigits <= 20` 的整数。此时字符串在小数点后恰好包含 [fractionDigits] 位数字。否则，如果未给定该参数，返回的字符串使用能准确表示此数字的最少位数。
 
-If [fractionDigits] equals 0, then the decimal point is omitted. Examples:
+如果 [fractionDigits] 等于 0，则省略小数点。示例：
+
 ```dart
 1.toStringAsExponential();       // 1e+0
 1.toStringAsExponential(3);      // 1.000e+0
@@ -390,15 +407,16 @@ If [fractionDigits] equals 0, then the decimal point is omitted. Examples:
 String toStringAsFixed(int fractionDigits)
 ```
 
-A decimal-point string-representation of this number.
+此数字的定点小数字符串表示形式。
 
-Converts this number to a [double] before computing the string representation, as by [toDouble].
+在计算字符串表示之前，会先按 [toDouble] 将此数字转换为 [double]。
 
-If the absolute value of `this` is greater than or equal to `10^21`, then this methods returns an exponential representation computed by `this.toStringAsExponential()`. Otherwise the result is the closest string representation with exactly [fractionDigits] digits after the decimal point. If [fractionDigits] equals 0, then the decimal point is omitted.
+如果 `this` 的绝对值大于或等于 `10^21`，此方法将返回由 `this.toStringAsExponential()` 计算出的指数表示形式。否则，结果是小数点后恰好有 [fractionDigits] 位数字的最接近字符串表示。如果 [fractionDigits] 等于 0，则省略小数点。
 
-The parameter [fractionDigits] must be an integer satisfying: `0 <= fractionDigits <= 20`.
+参数 [fractionDigits] 必须是满足 `0 <= fractionDigits <= 20` 的整数。
 
-Examples:
+示例：
+
 ```dart
 1.toStringAsFixed(3);  // 1.000
 (4321.12345678).toStringAsFixed(3);  // 4321.123
@@ -414,13 +432,14 @@ Examples:
 String toStringAsPrecision(int precision)
 ```
 
-A string representation with [precision] significant digits.
+具有 [precision] 位有效数字的字符串表示形式。
 
-Converts this number to a [double] and returns a string representation of that value with exactly [precision] significant digits.
+将此数字转换为 [double]，并返回该值具有恰好 [precision] 位有效数字的字符串表示。
 
-The parameter [precision] must be an integer satisfying: `1 <= precision <= 21`.
+参数 [precision] 必须是满足 `1 <= precision <= 21` 的整数。
 
-Examples:
+示例：
+
 ```dart
 1.toStringAsPrecision(2);       // 1.0
 1e15.toStringAsPrecision(3);    // 1.00e+15
@@ -438,13 +457,13 @@ Examples:
 int truncate()
 ```
 
-The integer obtained by discarding any fractional digits from `this`.
+丢弃 `this` 的所有小数位后得到的整数。
 
-Rounds fractional values towards zero.
+将小数部分向零方向舍入。
 
-The number must be finite (see [isFinite]).
+数字必须是有限的（参见 [isFinite]）。
 
-If the value is greater than the highest representable positive integer, the result is that highest positive integer. If the value is smaller than the highest representable negative integer, the result is that highest negative integer.
+如果值大于可表示的最大正整数，结果为该最大正整数。如果值小于可表示的最大负整数，结果为该最大负整数。
 
 ### truncateToDouble
 
@@ -452,11 +471,11 @@ If the value is greater than the highest representable positive integer, the res
 double truncateToDouble()
 ```
 
-Returns the double integer value obtained by discarding any fractional digits from the double value of `this`.
+返回丢弃 `this` 的双精度浮点数值中所有小数位后得到的整数值双精度浮点数。
 
-If this is already an integer valued double, including `-0.0`, or it is a non-finite double value, the value is returned unmodified.
+如果 `this` 已经是整数值的双精度浮点数（包括 `-0.0`），或者是非有限的双精度浮点数值，则原样返回。
 
-For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d` in the range `-1.0 < d < 0.0` will return `-0.0`, and in the range `0.0 < d < 1.0` it will return 0.0.
+出于舍入的目的，`-0.0` 被视为小于 `0.0`。范围 `-1.0 < d < 0.0` 中的数字 `d` 会返回 `-0.0`，范围 `0.0 < d < 1.0` 中的数字会返回 `0.0`。
 
 ## 操作符
 
@@ -466,19 +485,20 @@ For the purpose of rounding, `-0.0` is considered to be below `0.0`. A number `d
 num operator %(num other)
 ```
 
-Euclidean modulo of this number by [other].
+此数字对 [other] 的欧几里得取模运算。
 
-Returns the remainder of the Euclidean division. The Euclidean division of two integers `a` and `b` yields two integers `q` and `r` such that `a == b * q + r` and `0 <= r < b.abs()`.
+返回欧几里得除法的余数。两个整数 `a` 和 `b` 的欧几里得除法产生两个整数 `q` 和 `r`，满足 `a == b * q + r` 且 `0 <= r < b.abs()`。
 
-The Euclidean division is only defined for integers, but can be easily extended to work with doubles. In that case, `q` is still an integer, but `r` may have a non-integer value that still satisfies `0 <= r < |b|`.
+欧几里得除法仅对整数定义，但可以很容易地扩展到双精度浮点数。在这种情况下，`q` 仍为整数，但 `r` 可能是仍满足 `0 <= r < |b|` 的非整数值。
 
-The sign of the returned value `r` is always positive.
+返回值 `r` 的符号始终为正。
 
-See [remainder] for the remainder of the truncating division.
+有关截断除法的余数，参见 [remainder]。
 
-The result is an [int], as described by [int.%], if both this number and [other] are integers, otherwise the result is a [double].
+如果此数字和 [other] 都是整数，结果为 [int]，行为如 [int.%] 所述；否则结果为 [double]。
 
-Example:
+示例：
+
 ```dart
 print(5 % 3); // 2
 print(-5 % 3); // 1
@@ -492,9 +512,9 @@ print(-5 % -3); // 1
 num operator *(num other)
 ```
 
-Multiplies this number by [other].
+将此数字与 [other] 相乘。
 
-The result is an [int], as described by [int.*], if both this number and [other] are integers, otherwise the result is a [double].
+如果此数字和 [other] 都是整数，结果为 [int]，行为如 [int.*] 所述；否则结果为 [double]。
 
 ### +
 
@@ -502,9 +522,9 @@ The result is an [int], as described by [int.*], if both this number and [other]
 num operator +(num other)
 ```
 
-Adds [other] to this number.
+将 [other] 加到此数字上。
 
-The result is an [int], as described by [int.+], if both this number and [other] is an integer, otherwise the result is a [double].
+如果此数字和 [other] 都是整数，结果为 [int]，行为如 [int.+] 所述；否则结果为 [double]。
 
 ### -
 
@@ -512,9 +532,9 @@ The result is an [int], as described by [int.+], if both this number and [other]
 num operator -(num other)
 ```
 
-Subtracts [other] from this number.
+从此数字中减去 [other]。
 
-The result is an [int], as described by [int.-], if both this number and [other] is an integer, otherwise the result is a [double].
+如果此数字和 [other] 都是整数，结果为 [int]，行为如 [int.-] 所述；否则结果为 [double]。
 
 ### -
 
@@ -522,15 +542,15 @@ The result is an [int], as described by [int.-], if both this number and [other]
 num operator -()
 ```
 
-The negation of this value.
+此值的负值。
 
-The negation of a number is a number of the same kind (`int` or `double`) representing the negation of the numbers numerical value (the result of subtracting the number from zero), if that value *exists*.
+一个数字的负值，是与该数字（`int` 或 `double`）同类型的数字，表示该数字数值的负数（即用零减去该数字所得的结果），前提是该值 _存在_。
 
-Negating a double gives a number with the same magnitude as the original value (`number.abs() == (-number).abs()`), and the opposite sign (`-(number.sign) == (-number).sign`).
+对双精度浮点数取负，会得到一个与原始值大小相同（`number.abs() == (-number).abs()`）但符号相反（`-(number.sign) == (-number).sign`）的数字。
 
-Negating an integer, `-number`, is equivalent to subtracting it from zero, `0 - number`.
+对整数取负，即 `-number`，等价于用零减去它，即 `0 - number`。
 
-(Both properties generally also hold for the other type, but with a few edge case exceptions).
+（这两条性质通常对另一种类型也成立，但存在少数边界情况例外。）
 
 ### /
 
@@ -538,7 +558,7 @@ Negating an integer, `-number`, is equivalent to subtracting it from zero, `0 - 
 double operator /(num other)
 ```
 
-Divides this number by [other].
+用此数字除以 [other]。
 
 ### <
 
@@ -546,9 +566,9 @@ Divides this number by [other].
 bool operator <(num other)
 ```
 
-Whether this number is numerically smaller than [other].
+此数字在数值上是否小于 [other]。
 
-Returns `true` if this number is smaller than [other]. Returns `false` if this number is greater than or equal to [other] or if either value is a NaN value like [double.nan].
+如果此数字小于 [other]，返回 `true`。如果此数字大于或等于 [other]，或者任一值是像 [double.nan] 这样的 NaN 值，返回 `false`。
 
 ### <=
 
@@ -556,9 +576,9 @@ Returns `true` if this number is smaller than [other]. Returns `false` if this n
 bool operator <=(num other)
 ```
 
-Whether this number is numerically smaller than or equal to [other].
+此数字在数值上是否小于或等于 [other]。
 
-Returns `true` if this number is smaller than or equal to [other]. Returns `false` if this number is greater than [other] or if either value is a NaN value like [double.nan].
+如果此数字小于或等于 [other]，返回 `true`。如果此数字大于 [other]，或者任一值是像 [double.nan] 这样的 NaN 值，返回 `false`。
 
 ### ==
 
@@ -566,24 +586,24 @@ Returns `true` if this number is smaller than or equal to [other]. Returns `fals
 bool operator ==(Object other)
 ```
 
-Test whether this value is numerically equal to `other`.
+检测此值在数值上是否等于 `other`。
 
-If both operands are [double]s, they are equal if they have the same representation, except that:
+如果两个操作数都是 [double]，则当它们具有相同表示时相等，但以下情况除外：
 
-- zero and minus zero (0.0 and -0.0) are considered equal. They both have the numerical value zero.
-- NaN is not equal to anything, including NaN. If either operand is NaN, the result is always false.
+- 正零和负零（0.0 和 -0.0）被视为相等，它们的数值都为零。
+- NaN 不等于任何值，包括 NaN 自身。如果任一操作数是 NaN，结果始终为 false。
 
-If one operand is a [double] and the other is an [int], they are equal if the double has an integer value (finite with no fractional part) and the numbers have the same numerical value.
+如果一个操作数是 [double]、另一个是 [int]，则当该双精度浮点数具有整数值（有限且没有小数部分）且两者数值相同时，两者相等。
 
-If both operands are integers, they are equal if they have the same value.
+如果两个操作数都是整数，则当它们值相同时相等。
 
-Returns false if [other] is not a [num].
+如果 [other] 不是 [num]，返回 false。
 
-Notice that the behavior for NaN is non-reflexive. This means that equality of double values is not a proper equality relation, as is otherwise required of `operator==`. Using NaN in, e.g., a [HashSet] will fail to work. The behavior is the standard IEEE-754 equality of doubles.
+请注意，NaN 的行为是非自反的。这意味着双精度浮点数的相等性不是一种严格的等价关系，而 `operator==` 通常要求满足这一点。在 [HashSet] 等场景中使用 NaN 将无法正常工作。此行为遵循标准的 IEEE-754 双精度浮点数相等性规则。
 
-If you can avoid NaN values, the remaining doubles do have a proper equality relation, and can be used safely.
+如果可以避免 NaN 值，其余的双精度浮点数确实具有严格的等价关系，可以安全使用。
 
-Use [compareTo] for a comparison that distinguishes zero and minus zero, and that considers NaN values as equal.
+使用 [compareTo] 进行比较可以区分零和负零，并将 NaN 值视为相等。
 
 ### >
 
@@ -591,9 +611,9 @@ Use [compareTo] for a comparison that distinguishes zero and minus zero, and tha
 bool operator >(num other)
 ```
 
-Whether this number is numerically greater than [other].
+此数字在数值上是否大于 [other]。
 
-Returns `true` if this number is greater than [other]. Returns `false` if this number is smaller than or equal to [other] or if either value is a NaN value like [double.nan].
+如果此数字大于 [other]，返回 `true`。如果此数字小于或等于 [other]，或者任一值是像 [double.nan] 这样的 NaN 值，返回 `false`。
 
 ### >=
 
@@ -601,9 +621,9 @@ Returns `true` if this number is greater than [other]. Returns `false` if this n
 bool operator >=(num other)
 ```
 
-Whether this number is numerically greater than or equal to [other].
+此数字在数值上是否大于或等于 [other]。
 
-Returns `true` if this number is greater than or equal to [other]. Returns `false` if this number is smaller than [other] or if either value is a NaN value like [double.nan].
+如果此数字大于或等于 [other]，返回 `true`。如果此数字小于 [other]，或者任一值是像 [double.nan] 这样的 NaN 值，返回 `false`。
 
 ### ~/
 
@@ -611,11 +631,10 @@ Returns `true` if this number is greater than or equal to [other]. Returns `fals
 int operator ~/(num other)
 ```
 
-Truncating division operator.
+截断除法运算符。
 
-Performs truncating division of this number by [other]. Truncating division is division where a fractional result is converted to an integer by rounding towards zero.
+对此数字执行除以 [other] 的截断除法。截断除法是指将带小数的结果向零方向舍入为整数的除法。
 
-If both operands are [int]s, then [other] must not be zero. Then `a ~/ b` corresponds to `a.remainder(b)` such that `a == (a ~/ b) * b + a.remainder(b)`.
+如果两个操作数都是 [int]，则 [other] 不得为零。此时 `a ~/ b` 与 `a.remainder(b)` 相对应，满足 `a == (a ~/ b) * b + a.remainder(b)`。
 
-If either operand is a [double], then the other operand is converted to a double before performing the division and truncation of the result. Then `a ~/ b` is equivalent to `(a / b).truncate()`. This means that the intermediate result of the double division must be a finite integer (not an infinity or [double.nan]).
-
+如果任一操作数是 [double]，则另一操作数会先被转换为双精度浮点数，再进行除法和结果截断。此时 `a ~/ b` 等价于 `(a / b).truncate()`。这意味着双精度浮点数除法的中间结果必须是有限整数（不能是无穷大或 [double.nan]）。

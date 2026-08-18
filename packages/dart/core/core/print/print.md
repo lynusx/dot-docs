@@ -7,11 +7,10 @@ slug: print-function
 void print(Object? object)
 ```
 
-Prints an object to the console.
+将一个对象输出到控制台。
 
-On the web, `object` is converted to a string and that string is output to the web console using `console.log`.
+在 Web 平台上，`object` 会被转换为字符串，并通过 `console.log` 将该字符串输出到 Web 控制台。
 
-On native (non-Web) platforms, `object` is converted to a string and that string is terminated by a line feed (`'\n'`, U+000A) and written to `stdout`. On Windows, the terminating line feed, and any line feeds in the string representation of `object`, are output using the Windows line terminator sequence of (`'\r\n'`, U+000D + U+000A).
+在原生（非 Web）平台上，`object` 会被转换为字符串，该字符串以换行符（`'\n'`，U+000A）结尾并写入 `stdout`。在 Windows 上，结尾的换行符以及 `object` 字符串表示中出现的所有换行符，都会使用 Windows 的行终止符序列（`'\r\n'`，U+000D + U+000A）输出。
 
-Calls to `print` can be intercepted by [Zone.print].
-
+对 `print` 的调用可以被 [Zone.print] 拦截。

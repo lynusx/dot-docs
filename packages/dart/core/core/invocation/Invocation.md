@@ -3,9 +3,9 @@ title: Invocation
 slug: Invocation-class
 ---
 
-Representation of the invocation of a member on an object.
+对对象上某次成员调用的表示。
 
-This is the type of objects passed to [Object.noSuchMethod] when an object doesn't support the member invocation that was attempted on it.
+当一个对象不支持对它尝试进行的成员调用时，此类型的对象会被传给 [Object.noSuchMethod]。
 
 ## 构造函数
 
@@ -20,11 +20,11 @@ Invocation.genericMethod(
 ])
 ```
 
-Creates an invocation corresponding to a generic method invocation.
+创建一个对应泛型方法调用的 invocation。
 
-If [typeArguments] is `null` or empty, the constructor is equivalent to calling [Invocation.method] with the remaining arguments. All the individual type arguments must be non-null.
+如果 [typeArguments] 为 `null` 或为空，此构造函数等效于用其余参数调用 [Invocation.method]。所有单个类型参数都必须非空。
 
-If the named arguments are omitted, they default to no named arguments.
+如果省略命名参数，则默认没有命名参数。
 
 ### getter
 
@@ -32,7 +32,7 @@ If the named arguments are omitted, they default to no named arguments.
 Invocation.getter(Symbol name)
 ```
 
-Creates an invocation corresponding to a getter invocation.
+创建一个对应获取器调用的 invocation。
 
 ### method
 
@@ -44,9 +44,9 @@ Invocation.method(
 ])
 ```
 
-Creates an invocation corresponding to a method invocation.
+创建一个对应方法调用的 invocation。
 
-The method invocation has no type arguments. If the named arguments are omitted, they default to no named arguments.
+该方法调用没有类型参数。如果省略命名参数，则默认没有命名参数。
 
 ### setter
 
@@ -54,9 +54,10 @@ The method invocation has no type arguments. If the named arguments are omitted,
 Invocation.setter(Symbol memberName, Object? argument)
 ```
 
-Creates an invocation corresponding to a setter invocation.
+创建一个对应设置器调用的 invocation。
 
-This constructor accepts any [Symbol] as [memberName], but remember that *actual setter names* end in `=`, so the invocation corresponding to `object.member = value` is
+此构造函数接受任意 [Symbol] 作为 [memberName]，但请记住，_实际的设置器名称_ 以 `=` 结尾，因此对应 `object.member = value` 的 invocation 是：
+
 ```dart
 Invocation.setter(const Symbol("member="), value)
 ```
@@ -64,42 +65,49 @@ Invocation.setter(const Symbol("member="), value)
 ## 实例属性
 
 ### isAccessor
+
 no setter
-Whether the invocation was a getter or a setter call.
+此调用是否为获取器调用或设置器调用。
 
 ### isGetter
+
 no setter
-Whether the invocation was a getter call. If so, all three types of arguments lists are empty.
+此调用是否为获取器调用。如果是，三种类型的参数列表都为空。
 
 ### isMethod
+
 no setter
-Whether the invocation was a method call.
+此调用是否为方法调用。
 
 ### isSetter
-no setter
-Whether the invocation was a setter call.
 
-If so, [positionalArguments] has exactly one positional argument, [namedArguments] is empty, and typeArguments is empty.
+no setter
+此调用是否为设置器调用。
+
+如果是，[positionalArguments] 恰好包含一个位置参数，[namedArguments] 为空，typeArguments 也为空。
 
 ### memberName
+
 no setter
-The name of the invoked member.
+被调用成员的名称。
 
 ### namedArguments
-no setter
-An unmodifiable view of the named arguments of the call.
 
-If the member is a getter, setter or operator, the named arguments map is always empty.
+no setter
+此调用命名参数的一个不可修改视图。
+
+如果该成员是获取器、设置器或运算符，命名参数映射始终为空。
 
 ### positionalArguments
-no setter
-An unmodifiable view of the positional arguments of the call.
 
-If the member is a getter, the positional arguments list is always empty.
+no setter
+此调用位置参数的一个不可修改视图。
+
+如果该成员是获取器，位置参数列表始终为空。
 
 ### typeArguments
+
 no setter
-An unmodifiable view of the type arguments of the call.
+此调用类型参数的一个不可修改视图。
 
-If the member is a getter, setter or operator, the type argument list is always empty.
-
+如果该成员是获取器、设置器或运算符，类型参数列表始终为空。

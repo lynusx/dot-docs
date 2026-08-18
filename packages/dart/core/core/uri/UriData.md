@@ -3,11 +3,11 @@ title: UriData
 slug: UriData-class
 ---
 
-A way to access the structure of a `data:` URI.
+用于访问 `data:` URI 结构的一种方式。
 
-Data URIs are non-hierarchical URIs that can contain any binary data. They are defined by [RFC 2397](https://tools.ietf.org/html/rfc2397).
+数据 URI（data URI）是可包含任意二进制数据的非层次化 URI，由 [RFC 2397](https://tools.ietf.org/html/rfc2397) 定义。
 
-This class allows parsing the URI text, extracting individual parts of the URI, as well as building the URI text from structured parts.
+此类支持解析 URI 文本、提取 URI 的各个组成部分，以及从结构化的各部分构建 URI 文本。
 
 ## 构造函数
 
@@ -22,9 +22,9 @@ UriData.fromBytes(
 })
 ```
 
-Creates a `data:` URI containing an encoding of [bytes].
+创建一个包含 [bytes] 编码的 `data:` URI。
 
-Equivalent to `Uri.dataFromBytes(...).data`, but may be more efficient if the [uri] itself isn't used.
+等价于 `Uri.dataFromBytes(...).data`，但如果不需要用到 [uri] 本身，可能会更高效。
 
 ### fromString
 
@@ -38,9 +38,9 @@ UriData.fromString(
 })
 ```
 
-Creates a `data:` URI containing the [content] string.
+创建一个包含 [content] 字符串的 `data:` URI。
 
-Equivalent to `Uri.dataFromString(...).data`, but may be more efficient if the [uri] itself isn't used.
+等价于 `Uri.dataFromString(...).data`，但如果不需要用到 [uri] 本身，可能会更高效。
 
 ### fromUri
 
@@ -48,9 +48,9 @@ Equivalent to `Uri.dataFromString(...).data`, but may be more efficient if the [
 UriData.fromUri(Uri uri)
 ```
 
-Creates a `DataUri` from a [Uri] which must have `data` as [Uri.scheme].
+从 [Uri] 创建一个 `DataUri`，该 [Uri] 的 [Uri.scheme] 必须为 `data`。
 
-The [uri] must have scheme `data` and no authority or fragment, and the path (concatenated with the query, if there is one) must be valid as data URI content with the same rules as [parse].
+[uri] 必须以 `data` 为方案（scheme），不含权限（authority）或片段（fragment），且其路径（如果存在查询部分，则为路径与查询拼接后的结果）必须是符合 [parse] 同一套规则的有效数据 URI 内容。
 
 ## 静态方法
 
@@ -60,71 +60,79 @@ The [uri] must have scheme `data` and no authority or fragment, and the path (co
 UriData parse(String uri)
 ```
 
-Parses a string as a `data` URI.
+将字符串解析为 `data` URI。
 
-The string must have the format:
+该字符串必须符合以下格式：
 
 ```plaintext
 'data:' (type '/' subtype)? (';' attribute '=' value)* (';base64')? ',' data
-````
+```
 
-where `type`, `subtype`, `attribute` and `value` are specified in RFC-2045, and `data` is a sequence of URI-characters (RFC-2396 `uric`).
+其中 `type`、`subtype`、`attribute` 和 `value` 由 RFC-2045 规定，`data` 是一串 URI 字符（RFC-2396 中的 `uric`）。
 
-This means that all the characters must be ASCII, but the URI may contain percent-escapes for non-ASCII byte values that need an interpretation to be converted to the corresponding string.
+这意味着所有字符都必须是 ASCII 字符，但 URI 中可以包含百分号转义（percent-escape），用于表示需要经过解释才能转换为对应字符串的非 ASCII 字节值。
 
-Parsing checks that Base64 encoded data is valid, and it normalizes it to use the default Base64 alphabet and to use padding. Non-Base64 data is escaped using percent-escapes as necessary to make it valid, and existing escapes are case normalized.
+解析过程会检查 Base64 编码的数据是否有效，并将其规范化为使用默认的 Base64 字母表并带填充；非 Base64 数据会在必要时使用百分号转义进行转义以使其有效，已有的转义序列也会被规范化为统一大小写。
 
-Accessing the individual parts may fail later if they turn out to have content that cannot be decoded successfully as a string, for example if existing percent escapes represent bytes that cannot be decoded by the chosen [Encoding] (see [contentAsString]).
+如果访问各个部分时发现其内容无法成功解码为字符串，后续访问可能失败，例如现有的百分号转义所表示的字节无法用所选的 [Encoding] 解码（参见 [contentAsString]）。
 
-A [FormatException] is thrown if [uri] is not a valid data URI.
+如果 [uri] 不是有效的数据 URI，将抛出 [FormatException]。
 
 ## 实例属性
 
 ### charset
+
 no setter
-The charset parameter of the media type.
+媒体类型（media type）的 charset 参数。
 
-If the parameters of the media type contains a `charset` parameter then this returns its value, otherwise it returns `US-ASCII`, which is the default charset for data URIs. If the values contain non-ASCII percent escapes, they are decoded as UTF-8.
+如果媒体类型的参数中包含 `charset` 参数，则返回其值；否则返回 `US-ASCII`，这是数据 URI 的默认字符集。如果值中包含非 ASCII 的百分号转义，会按 UTF-8 解码。
 
-If the MIME type representation in the URI text contains URI escapes, they are unescaped in the returned string.
+如果 URI 文本中的 MIME 类型表示包含 URI 转义，会在返回的字符串中被反转义。
 
 ### contentText
-no setter
-The content part of the data URI, as its actual representation.
 
-This string may contain percent escapes.
+no setter
+数据 URI 的内容部分，以其实际表示形式给出。
+
+该字符串可能包含百分号转义。
 
 ### isBase64
+
 no setter
-Whether the data is Base64 encoded or not.
+该数据是否为 Base64 编码。
 
 ### mimeType
+
 no setter
-The MIME type of the data URI.
+数据 URI 的 MIME 类型。
 
-A data URI consists of a "media type" followed by data. The media type starts with a MIME type and can be followed by extra parameters. If the MIME type representation in the URI text contains URI escapes, they are unescaped in the returned string. If the value contain non-ASCII percent escapes, they are decoded as UTF-8.
+数据 URI 由一个"媒体类型"后跟数据组成。媒体类型以 MIME 类型开头，之后可以跟额外的参数。如果 URI 文本中的 MIME 类型表示包含 URI 转义，会在返回的字符串中被反转义；如果值中包含非 ASCII 的百分号转义，会按 UTF-8 解码。
 
-Example:
+示例：
+
 ```
 data:text/plain;charset=utf-8,Hello%20World!
 ```
-This data URI has the media type `text/plain;charset=utf-8`, which is the MIME type `text/plain` with the parameter `charset` with value `utf-8`. See [RFC 2045](https://tools.ietf.org/html/rfc2045) for more detail.
 
-If the first part of the data URI is empty, it defaults to `text/plain`.
+此数据 URI 的媒体类型为 `text/plain;charset=utf-8`，即 MIME 类型 `text/plain` 附带值为 `utf-8` 的 `charset` 参数。更多细节参见 [RFC 2045](https://tools.ietf.org/html/rfc2045)。
+
+如果数据 URI 的第一部分为空，默认使用 `text/plain`。
 
 ### parameters
+
 no setter
-A map representing the parameters of the media type.
+表示媒体类型参数的映射。
 
-A data URI may contain parameters between the MIME type and the data. This converts these parameters to a map from parameter name to parameter value. The map only contains parameters that actually occur in the URI. The `charset` parameter has a default value even if it doesn't occur in the URI, which is reflected by the [charset] getter. This means that [charset] may return a value even if `parameters["charset"]` is `null`.
+数据 URI 可以在 MIME 类型与数据之间包含参数，该属性将这些参数转换为从参数名到参数值的映射。此映射只包含 URI 中实际出现的参数。即使 URI 中未出现 `charset` 参数，它也有一个默认值，该默认值反映在 [charset] 获取器中。这意味着即使 `parameters["charset"]` 为 `null`，[charset] 仍可能返回一个值。
 
-If the values contain non-ASCII values or percent escapes, they are decoded as UTF-8.
+如果值中包含非 ASCII 值或百分号转义，会按 UTF-8 解码。
 
 ### uri
-no setter
-The [Uri] that this `UriData` is giving access to.
 
-Returns a `Uri` with scheme `data` and the remainder of the data URI as path.
+no setter
+此 `UriData` 所提供访问的 [Uri]。
+
+返回一个方案为 `data`、路径为数据 URI 剩余部分的 `Uri`。
 
 ## 实例方法
 
@@ -134,11 +142,11 @@ Returns a `Uri` with scheme `data` and the remainder of the data URI as path.
 Uint8List contentAsBytes()
 ```
 
-The content part of the data URI as bytes.
+以字节形式返回数据 URI 的内容部分。
 
-If the data is Base64 encoded, it will be decoded to bytes.
+如果数据为 Base64 编码，将被解码为字节。
 
-If the data is not Base64 encoded, it will be decoded by unescaping percent-escaped characters and returning byte values of each unescaped character. The bytes will not be, e.g., UTF-8 decoded.
+如果数据不是 Base64 编码，将通过反转义百分号转义字符并返回每个反转义字符的字节值来解码。这些字节不会再经过例如 UTF-8 之类的解码。
 
 ### contentAsString
 
@@ -146,11 +154,11 @@ If the data is not Base64 encoded, it will be decoded by unescaping percent-esca
 String contentAsString({Encoding? encoding})
 ```
 
-Creates a string from the content of the data URI.
+根据数据 URI 的内容创建一个字符串。
 
-If the content is Base64 encoded, it will be decoded to bytes and then decoded to a string using [encoding]. If encoding is omitted, the value of a `charset` parameter is used if it is recognized by [Encoding.getByName]; otherwise it defaults to the [ascii] encoding, which is the default encoding for data URIs that do not specify an encoding.
+如果内容为 Base64 编码，会先解码为字节，再使用 [encoding] 解码为字符串。如果省略 encoding，则在 `charset` 参数能被 [Encoding.getByName] 识别时使用该参数的值；否则默认使用 [ascii] 编码，这是未指定编码的数据 URI 的默认编码。
 
-If the content is not Base64 encoded, it will first have percent-escapes converted to bytes and then the character codes and byte values are decoded using [encoding].
+如果内容不是 Base64 编码，会先将百分号转义转换为字节，再使用 [encoding] 解码这些字符编码和字节值。
 
 ### isCharset
 
@@ -158,11 +166,11 @@ If the content is not Base64 encoded, it will first have percent-escapes convert
 bool isCharset(String charset)
 ```
 
-Checks whether the charset parameter of the mime type is [charset].
+检查该 MIME 类型的 charset 参数是否为 [charset]。
 
-If this URI has no "charset" parameter, it is assumed to have a default of `charset=US-ASCII`. If [charset] is empty, it's treated like `"US-ASCII"`.
+如果此 URI 没有 "charset" 参数，则视为默认具有 `charset=US-ASCII`。如果 [charset] 为空，则按 `"US-ASCII"` 处理。
 
-Returns true if [charset] and the "charset" parameter value are equal strings, ignoring the case of ASCII letters, or both correspond to the same [Encoding], as given by [Encoding.getByName].
+如果 [charset] 与 "charset" 参数值在忽略 ASCII 字母大小写的情况下是相等的字符串，或者二者按 [Encoding.getByName] 对应同一个 [Encoding]，则返回 true。
 
 ### isEncoding
 
@@ -170,9 +178,9 @@ Returns true if [charset] and the "charset" parameter value are equal strings, i
 bool isEncoding(Encoding encoding)
 ```
 
-Whether the charset parameter represents [encoding].
+charset 参数是否表示 [encoding]。
 
-If the "charset" parameter is not present in the URI, it defaults to "US-ASCII", which is the [ascii] encoding. If present, it's converted to an [Encoding] using [Encoding.getByName], and compared to [encoding].
+如果 URI 中不存在 "charset" 参数，默认值为 "US-ASCII"，即 [ascii] 编码。如果存在，会通过 [Encoding.getByName] 转换为 [Encoding]，再与 [encoding] 比较。
 
 ### isMimeType
 
@@ -180,9 +188,8 @@ If the "charset" parameter is not present in the URI, it defaults to "US-ASCII",
 bool isMimeType(String mimeType)
 ```
 
-Whether the [UriData.mimeType] is equal to [mimeType].
+[UriData.mimeType] 是否等于 [mimeType]。
 
-Compares the `data:` URI's MIME type to [mimeType] with a case- insensitive comparison which ignores the case of ASCII letters.
+将 `data:` URI 的 MIME 类型与 [mimeType] 进行比较，比较时忽略 ASCII 字母的大小写。
 
-An empty [mimeType] is considered equivalent to `text/plain`, both in the [mimeType] argument and in the `data:` URI itself.
-
+空的 [mimeType]（无论是作为 [mimeType] 参数还是在 `data:` URI 本身中）视为等价于 `text/plain`。
