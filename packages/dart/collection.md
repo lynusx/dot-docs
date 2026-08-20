@@ -3,9 +3,9 @@ title: collection
 slug: collection-library
 ---
 
-Classes and utilities that supplement the collection support in dart:core.
+对 dart:core 中集合支持的补充类和工具。
 
-To use this library in your code:
+要在代码中使用此库：
 
 ```dart
 import 'dart:collection';
@@ -13,37 +13,37 @@ import 'dart:collection';
 
 ## Map
 
-A finite mapping from unique keys to their associated values. Allows efficient lookup of the value associated with a key, if any, and iterating through the individual keys and values of the map. The [Map] interface has a number of implementations, including the following:
+一种从唯一的键到其关联值的有限映射。它支持高效查找某个键（若存在）关联的值，也支持遍历映射中各个键和值。[Map] 接口有多种实现，包括：
 
-- [HashMap] is unordered, the order of iteration is not guaranteed.
-- [LinkedHashMap] iterates in key insertion order.
-- [SplayTreeMap] iterates the keys in sorted order.
-- [UnmodifiableMapView] is a wrapper, an unmodifiable [Map] view of another `Map`.
+- [HashMap] 是无序的，不保证遍历顺序。
+- [LinkedHashMap] 按键的插入顺序遍历。
+- [SplayTreeMap] 按排序后的顺序遍历键。
+- [UnmodifiableMapView] 是一个包装器，是另一个 `Map` 的不可修改 [Map] 视图。
 
 ## Set
 
-A collection of objects in which each object can occur only once. The [Set] interface has a number of implementations, including the following:
+一种对象集合，其中每个对象只能出现一次。[Set] 接口有多种实现，包括：
 
-- [HashSet] does not guarantee the order of the objects in the iterations.
-- [LinkedHashSet] iterates the objects in insertion order.
-- [SplayTreeSet] iterates the objects in sorted order.
-- [UnmodifiableSetView] is a wrapper, an unmodifiable [Set] view of another `Set`.
+- [HashSet] 不保证遍历时对象的顺序。
+- [LinkedHashSet] 按对象的插入顺序遍历。
+- [SplayTreeSet] 按排序后的顺序遍历对象。
+- [UnmodifiableSetView] 是一个包装器，是另一个 `Set` 的不可修改 [Set] 视图。
 
 ## Queue
 
-A queue is a sequence of elements that is intended to be modified, by adding or removing elements, only at its ends. Dart queues are _double ended_ queues, which means that they can be accessed equally from either end, and can therefore be used to implement both stack and queue behavior.
+队列是一个元素序列，只能在两端进行添加或删除元素的操作。Dart 的队列是 _双端_ 队列，这意味着两端都可以被同等地访问，因此既可以实现栈行为，也可以实现队列行为。
 
-- [Queue] is the general interface for queues.
-- [ListQueue] is a list-based queue. Default implementation for [Queue].
-- [DoubleLinkedQueue] is a queue implementation based on a double-linked list.
+- [Queue] 是队列的通用接口。
+- [ListQueue] 是基于列表实现的队列，是 [Queue] 的默认实现。
+- [DoubleLinkedQueue] 是基于双向链表实现的队列。
 
 ## List
 
-An indexable sequence of objects. Objects can be accessed using their position, index, in the sequence. [List] is also called an "array" in other programming languages.
+一个可索引的对象序列。对象可以通过其在序列中的位置（索引）来访问。[List] 在其他编程语言中也称为"数组"。
 
-- [UnmodifiableListView] is a wrapper, an unmodifiable [List] view of another `List`.
+- [UnmodifiableListView] 是一个包装器，是另一个 `List` 的不可修改 [List] 视图。
 
 ## LinkedList
 
-[LinkedList] is a specialized double-linked list of elements that extends [LinkedListEntry]. Each element knows its own place in the linked list, as well as which list it is in.
+[LinkedList] 是一种特殊的双向链表，其元素扩展自 [LinkedListEntry]。每个元素都知道自己在链表中的位置，以及自己所属的链表。
 {@category Core}

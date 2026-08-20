@@ -3,22 +3,22 @@ title: IOOverrides
 slug: IOOverrides-class
 ---
 
-Facilities for overriding various APIs of `dart:io` with mock implementations.
+用于以模拟实现覆盖 `dart:io` 各类 API 的工具。
 
-This abstract base class should be extended with overrides for the operations needed to construct mocks. The implementations in this base class default to the actual `dart:io` implementation. For example:
+应通过继承此抽象基类，并覆盖构造 mock 所需的各项操作来使用它。此基类中的实现默认使用真实的 `dart:io` 实现。例如：
 
 ```dart
 class MyDirectory implements Directory {
   ...
-  // An implementation of the Directory interface
+  // Directory 接口的一个实现
   ...
 }
 
 void main() {
   IOOverrides.runZoned(() {
     ...
-    // Operations will use MyDirectory instead of dart:io's Directory
-    // implementation whenever Directory is used.
+    // 只要使用了 Directory，相关操作就会使用 MyDirectory
+    // 而不是 dart:io 的 Directory 实现。
     ...
   }, createDirectory: (String path) => new MyDirectory(path));
 }
@@ -28,9 +28,9 @@ void main() {
 
 ### global
 
-The [IOOverrides] to use in the root [Zone].
+要在根 [Zone] 中使用的 [IOOverrides]。
 
-These are the [IOOverrides] that will be used in the root [Zone], and in [Zone]'s that do not set [IOOverrides] and whose ancestors up to the root [Zone] also do not set [IOOverrides].
+这些是将在根 [Zone] 中使用的 [IOOverrides]，也会在未设置 [IOOverrides]、且其一直到根 [Zone] 的所有祖先也都未设置 [IOOverrides] 的 [Zone] 中使用。
 
 ## 静态方法
 
@@ -40,9 +40,9 @@ These are the [IOOverrides] that will be used in the root [Zone], and in [Zone]'
 R runWithIOOverrides(R body(), IOOverrides overrides)
 ```
 
-Runs [body] in a fresh [Zone] using the overrides found in [overrides].
+在一个使用 [overrides] 中给定覆盖项的全新 [Zone] 中运行 [body]。
 
-Note that [overrides] should be an instance of a class that extends [IOOverrides].
+请注意，[overrides] 应是一个继承自 [IOOverrides] 的类的实例。
 
 ### runZoned
 
@@ -93,32 +93,32 @@ R runZoned(
 })
 ```
 
-Runs [body] in a fresh [Zone] using the provided overrides.
+在一个使用所提供覆盖项的全新 [Zone] 中运行 [body]。
 
-See the documentation on the corresponding methods of [IOOverrides] for information about what the optional arguments do.
+有关各可选参数的作用，请参阅 [IOOverrides] 中对应方法的文档说明。
 
 ## 实例属性
 
 ### stderr
 
 no setter
-The standard output stream of errors written by this program.
+此程序写入的标准错误输出流。
 
-When this override is installed, this getter overrides the behavior of the top-level `stderr` getter.
+安装此覆盖项后，此获取器会覆盖顶层 `stderr` 获取器的行为。
 
 ### stdin
 
 no setter
-The standard input stream of data read by this program.
+此程序读取的标准输入数据流。
 
-When this override is installed, this getter overrides the behavior of the top-level `stdin` getter.
+安装此覆盖项后，此获取器会覆盖顶层 `stdin` 获取器的行为。
 
 ### stdout
 
 no setter
-The standard output stream of data written by this program.
+此程序写入的标准输出数据流。
 
-When this override is installed, this getter overrides the behavior of the top-level `stdout` getter.
+安装此覆盖项后，此获取器会覆盖顶层 `stdout` 获取器的行为。
 
 ## 实例方法
 
@@ -128,9 +128,9 @@ When this override is installed, this getter overrides the behavior of the top-l
 Directory createDirectory(String path)
 ```
 
-Creates a new [Directory] object for the given [path].
+为给定的 [path] 创建一个新的 [Directory] 对象。
 
-When this override is installed, this function overrides the behavior of `new Directory()` and `new Directory.fromUri()`.
+安装此覆盖项后，此函数会覆盖 `new Directory()` 和 `new Directory.fromUri()` 的行为。
 
 ### createFile
 
@@ -138,9 +138,9 @@ When this override is installed, this function overrides the behavior of `new Di
 File createFile(String path)
 ```
 
-Creates a new [File] object for the given [path].
+为给定的 [path] 创建一个新的 [File] 对象。
 
-When this override is installed, this function overrides the behavior of `new File()` and `new File.fromUri()`.
+安装此覆盖项后，此函数会覆盖 `new File()` 和 `new File.fromUri()` 的行为。
 
 ### createLink
 
@@ -148,9 +148,9 @@ When this override is installed, this function overrides the behavior of `new Fi
 Link createLink(String path)
 ```
 
-Returns a new [Link] object for the given [path].
+为给定的 [path] 返回一个新的 [Link] 对象。
 
-When this override is installed, this function overrides the behavior of `new Link()` and `new Link.fromUri()`.
+安装此覆盖项后，此函数会覆盖 `new Link()` 和 `new Link.fromUri()` 的行为。
 
 ### exit
 
@@ -158,9 +158,9 @@ When this override is installed, this function overrides the behavior of `new Li
 Never exit(int code)
 ```
 
-Exit the Dart VM process immediately with the given exit code.
+立即以给定的退出码退出 Dart VM 进程。
 
-When this override is installed, this function overrides the behavior of `exit(...)`.
+安装此覆盖项后，此函数会覆盖 `exit(...)` 的行为。
 
 ### fsWatch
 
@@ -172,9 +172,9 @@ Stream<FileSystemEvent> fsWatch(
 )
 ```
 
-Returns a [Stream] of [FileSystemEvent]s.
+返回一个 [FileSystemEvent] 的 [Stream]。
 
-When this override is installed, this function overrides the behavior of `FileSystemEntity.watch()`.
+安装此覆盖项后，此函数会覆盖 `FileSystemEntity.watch()` 的行为。
 
 ### fsWatchIsSupported
 
@@ -182,9 +182,9 @@ When this override is installed, this function overrides the behavior of `FileSy
 bool fsWatchIsSupported()
 ```
 
-Returns `true` when [FileSystemEntity.watch] is supported.
+当支持 [FileSystemEntity.watch] 时返回 `true`。
 
-When this override is installed, this function overrides the behavior of `FileSystemEntity.isWatchSupported`.
+安装此覆盖项后，此函数会覆盖 `FileSystemEntity.isWatchSupported` 的行为。
 
 ### fseGetType
 
@@ -195,9 +195,9 @@ Future<FileSystemEntityType> fseGetType(
 )
 ```
 
-Asynchronously returns the [FileSystemEntityType] for [path].
+异步返回 [path] 对应的 [FileSystemEntityType]。
 
-When this override is installed, this function overrides the behavior of `FileSystemEntity.type`.
+安装此覆盖项后，此函数会覆盖 `FileSystemEntity.type` 的行为。
 
 ### fseGetTypeSync
 
@@ -205,9 +205,9 @@ When this override is installed, this function overrides the behavior of `FileSy
 FileSystemEntityType fseGetTypeSync(String path, bool followLinks)
 ```
 
-Returns the [FileSystemEntityType] for [path].
+返回 [path] 对应的 [FileSystemEntityType]。
 
-When this override is installed, this function overrides the behavior of `FileSystemEntity.typeSync`.
+安装此覆盖项后，此函数会覆盖 `FileSystemEntity.typeSync` 的行为。
 
 ### fseIdentical
 
@@ -215,9 +215,9 @@ When this override is installed, this function overrides the behavior of `FileSy
 Future<bool> fseIdentical(String path1, String path2)
 ```
 
-Asynchronously returns `true` if [path1] and [path2] are paths to the same file system object.
+异步返回一个布尔值，指示 [path1] 和 [path2] 是否指向同一个文件系统对象，若是则返回 `true`。
 
-When this override is installed, this function overrides the behavior of `FileSystemEntity.identical`.
+安装此覆盖项后，此函数会覆盖 `FileSystemEntity.identical` 的行为。
 
 ### fseIdenticalSync
 
@@ -225,9 +225,9 @@ When this override is installed, this function overrides the behavior of `FileSy
 bool fseIdenticalSync(String path1, String path2)
 ```
 
-Returns `true` if [path1] and [path2] are paths to the same file system object.
+若 [path1] 和 [path2] 是指向同一个文件系统对象的路径，则返回 `true`。
 
-When this override is installed, this function overrides the behavior of `FileSystemEntity.identicalSync`.
+安装此覆盖项后，此函数会覆盖 `FileSystemEntity.identicalSync` 的行为。
 
 ### getCurrentDirectory
 
@@ -235,9 +235,9 @@ When this override is installed, this function overrides the behavior of `FileSy
 Directory getCurrentDirectory()
 ```
 
-Returns the current working directory.
+返回当前工作目录。
 
-When this override is installed, this function overrides the behavior of the static getter `Directory.current`
+安装此覆盖项后，此函数会覆盖静态获取器 `Directory.current` 的行为。
 
 ### getSystemTempDirectory
 
@@ -245,9 +245,9 @@ When this override is installed, this function overrides the behavior of the sta
 Directory getSystemTempDirectory()
 ```
 
-Returns the system temporary directory.
+返回系统临时目录。
 
-When this override is installed, this function overrides the behavior of `Directory.systemTemp`.
+安装此覆盖项后，此函数会覆盖 `Directory.systemTemp` 的行为。
 
 ### serverSocketBind
 
@@ -261,9 +261,9 @@ Future<ServerSocket> serverSocketBind(
 })
 ```
 
-Asynchronously returns a [ServerSocket] that connects to the given address and port when successful.
+异步返回一个 [ServerSocket]；成功时，该 socket 会连接到给定的地址和端口。
 
-When this override is installed, this function overrides the behavior of `ServerSocket.bind(...)`.
+安装此覆盖项后，此函数会覆盖 `ServerSocket.bind(...)` 的行为。
 
 ### setCurrentDirectory
 
@@ -271,9 +271,9 @@ When this override is installed, this function overrides the behavior of `Server
 void setCurrentDirectory(String path)
 ```
 
-Sets the current working directory to be [path].
+将当前工作目录设置为 [path]。
 
-When this override is installed, this function overrides the behavior of the setter `Directory.current`.
+安装此覆盖项后，此函数会覆盖设置器 `Directory.current` 的行为。
 
 ### socketConnect
 
@@ -287,9 +287,9 @@ Future<Socket> socketConnect(
 })
 ```
 
-Asynchronously returns a [Socket] connected to the given host and port.
+异步返回一个连接到给定主机和端口的 [Socket]。
 
-When this override is installed, this function overrides the behavior of `Socket.connect(...)`.
+安装此覆盖项后，此函数会覆盖 `Socket.connect(...)` 的行为。
 
 ### socketStartConnect
 
@@ -302,9 +302,9 @@ Future<ConnectionTask<Socket>> socketStartConnect(
 })
 ```
 
-Asynchronously returns a [ConnectionTask] that connects to the given host and port when successful.
+异步返回一个 [ConnectionTask]；成功时，它会连接到给定的主机和端口。
 
-When this override is installed, this function overrides the behavior of `Socket.startConnect(...)`.
+安装此覆盖项后，此函数会覆盖 `Socket.startConnect(...)` 的行为。
 
 ### stat
 
@@ -312,9 +312,9 @@ When this override is installed, this function overrides the behavior of `Socket
 Future<FileStat> stat(String path)
 ```
 
-Asynchronously returns [FileStat] information for [path].
+异步返回 [path] 对应的 [FileStat] 信息。
 
-When this override is installed, this function overrides the behavior of `FileStat.stat()`.
+安装此覆盖项后，此函数会覆盖 `FileStat.stat()` 的行为。
 
 ### statSync
 
@@ -322,6 +322,6 @@ When this override is installed, this function overrides the behavior of `FileSt
 FileStat statSync(String path)
 ```
 
-Returns [FileStat] information for [path].
+返回 [path] 对应的 [FileStat] 信息。
 
-When this override is installed, this function overrides the behavior of `FileStat.statSync()`.
+安装此覆盖项后，此函数会覆盖 `FileStat.statSync()` 的行为。

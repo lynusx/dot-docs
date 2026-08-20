@@ -3,28 +3,28 @@ title: IterableExtensions
 slug: IterableExtensions-extension
 ---
 
-Operations on iterables.
+针对可迭代对象的操作。
 
 ## 实例属性
 
 ### firstOrNull
 
-no setter
-The first element of this iterator, or `null` if the iterable is empty.
+无 setter
+此迭代器的第一个元素；若可迭代对象为空，则为 `null`。
 
 ### indexed
 
-no setter
-Pairs of elements of the indices and elements of this iterable.
+无 setter
+此可迭代对象的索引与元素组成的元素对。
 
-The elements are `(0, this.first)` through `(this.length - 1, this.last)`, in index/iteration order.
+这些元素依次为 `(0, this.first)` 到 `(this.length - 1, this.last)`，按索引/迭代顺序排列。
 
 ### lastOrNull
 
-no setter
-The last element of this iterable, or `null` if the iterable is empty.
+无 setter
+此可迭代对象的最后一个元素；若可迭代对象为空，则为 `null`。
 
-This computation may not be efficient. The last value is potentially found by iterating the entire iterable and temporarily storing every value. The process only iterates the iterable once. If iterating more than once is not a problem, it may be more efficient for some iterables to do:
+此计算可能效率不高。最后一个值可能是通过迭代整个可迭代对象并临时存储每个值来找到的。该过程只迭代该可迭代对象一次。如果多次迭代不是问题，对某些可迭代对象来说，采用以下方式可能更高效：
 
 ```dart
 var lastOrNull = iterable.isEmpty ? null : iterable.last;
@@ -32,10 +32,10 @@ var lastOrNull = iterable.isEmpty ? null : iterable.last;
 
 ### singleOrNull
 
-no setter
-The single element of this iterator, or `null`.
+无 setter
+此迭代器的单个元素，或 `null`。
 
-If the iterator has precisely one element, this is that element. Otherwise, if the iterator has zero elements, or it has two or more, the value is `null`.
+如果该迭代器恰好只有一个元素，则该值为该元素。否则，如果迭代器的元素个数为零个或两个及以上，则该值为 `null`。
 
 ## 实例方法
 
@@ -45,8 +45,8 @@ If the iterator has precisely one element, this is that element. Otherwise, if t
 T? elementAtOrNull(int index)
 ```
 
-The element at position [index] of this iterable, or `null`.
+此可迭代对象中位置为 [index] 的元素，或 `null`。
 
-The [index] is zero based, and must be non-negative.
+[index] 从零开始计数，且必须为非负数。
 
-Returns the result of `elementAt(index)` if the iterable has at least `index + 1` elements, and `null` otherwise.
+如果该可迭代对象至少有 `index + 1` 个元素，则返回 `elementAt(index)` 的结果，否则返回 `null`。

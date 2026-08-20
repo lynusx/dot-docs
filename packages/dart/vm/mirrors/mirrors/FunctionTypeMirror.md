@@ -3,21 +3,21 @@ title: FunctionTypeMirror
 slug: FunctionTypeMirror-class
 ---
 
-A [FunctionTypeMirror] represents the type of a function in the Dart language.
+[FunctionTypeMirror] 表示 Dart 语言中某个函数的类型。
 
 ## 实例属性
 
 ### callMethod
 
 no setter
-A mirror on the [:call:] method for the reflectee.
+反映此镜像所对应对象的 [:call:] 方法的镜像。
 
 ### parameters
 
 no setter
-Returns a list of the parameter types of the reflectee.
+返回此镜像所对应对象的参数类型列表。
 
 ### returnType
 
 no setter
-Returns the return type of the reflectee.
+返回此镜像所对应对象的返回类型。

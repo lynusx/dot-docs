@@ -3,9 +3,9 @@ title: ReadPipe
 slug: ReadPipe-class
 ---
 
-The "read" end of an [Pipe] created by [Pipe.create].
+由 [Pipe.create] 创建的 [Pipe] 的“读”端。
 
-The read stream will continue to listen until the "write" end of the pipe (i.e. [Pipe.write]) is closed.
+该读取流会持续监听，直到该管道的“写”端（即 [Pipe.write]）关闭为止。
 
 ```dart
 final pipe = await Pipe.create();

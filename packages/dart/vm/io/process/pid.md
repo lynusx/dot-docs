@@ -7,4 +7,4 @@ slug: pid-function
 int pid()
 ```
 
-Returns the PID of the current process.
+返回当前进程的 PID。

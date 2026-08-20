@@ -3,7 +3,7 @@ title: Utf8Codec
 slug: Utf8Codec-class
 ---
 
-A [Utf8Codec] encodes strings to utf-8 code units (bytes) and decodes UTF-8 code units to strings.
+[Utf8Codec] 用于将字符串编码为 UTF-8 码元（字节），并将 UTF-8 码元解码为字符串。
 
 ## 构造函数
 
@@ -13,18 +13,18 @@ A [Utf8Codec] encodes strings to utf-8 code units (bytes) and decodes UTF-8 code
 const Utf8Codec({bool _allowMalformed = false})
 ```
 
-Instantiates a new [Utf8Codec].
+实例化一个新的 [Utf8Codec]。
 
-The optional [_allowMalformed] argument defines how [decoder] (and [decode]) deal with invalid or unterminated character sequences.
+可选参数 [_allowMalformed] 定义了 [decoder]（以及 [decode]）处理无效或未终止字符序列的方式。
 
-If it is `true` (and not overridden at the method invocation) [decode] and the [decoder] replace invalid (or unterminated) octet sequences with the Unicode Replacement character `U+FFFD` (�). Otherwise they throw a [FormatException].
+如果为 `true`（且在方法调用时未被覆盖），[decode] 和 [decoder] 会将无效（或未终止）的字节序列替换为 Unicode 替换字符 `U+FFFD`（�）；否则会抛出 [FormatException]。
 
 ## 实例属性
 
 ### name
 
-no setter
-The name of this codec is "utf-8".
+无 setter
+此编解码器的名称为 "utf-8"。
 
 ## 实例方法
 
@@ -34,13 +34,13 @@ The name of this codec is "utf-8".
 String decode(List<int> codeUnits, {bool? allowMalformed})
 ```
 
-Decodes the UTF-8 [codeUnits] (a list of unsigned 8-bit integers) to the corresponding string.
+将 UTF-8 码元（[codeUnits]，一个由无符号 8 位整数组成的列表）解码为对应的字符串。
 
-If the [codeUnits] start with the encoding of a [unicodeBomCharacterRune], that character is discarded.
+如果 [codeUnits] 以 [unicodeBomCharacterRune] 的编码开头，则该字符会被丢弃。
 
-If [allowMalformed] is `true`, the decoder replaces invalid (or unterminated) character sequences with the Unicode Replacement character `U+FFFD` (�). Otherwise it throws a [FormatException].
+如果 [allowMalformed] 为 `true`，解码器会将无效（或未终止）的字符序列替换为 Unicode 替换字符 `U+FFFD`（�）；否则会抛出 [FormatException]。
 
-If [allowMalformed] is not given, it defaults to the `allowMalformed` that was used to instantiate `this`.
+如果未提供 [allowMalformed]，则默认使用实例化 `this` 时所用的 `allowMalformed` 值。
 
 ### encode
 
@@ -48,4 +48,4 @@ If [allowMalformed] is not given, it defaults to the `allowMalformed` that was u
 Uint8List encode(String string)
 ```
 
-Encodes the [string] as UTF-8.
+将 [string] 编码为 UTF-8。

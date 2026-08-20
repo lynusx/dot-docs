@@ -3,4 +3,4 @@ title: StdioType
 slug: StdioType-class
 ---
 
-The type of object a standard IO stream can be attached to.
+标准 IO 流可以连接到的对象类型。

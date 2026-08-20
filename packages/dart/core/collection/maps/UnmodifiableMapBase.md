@@ -8,12 +8,12 @@ abstract class UnmodifiableMapBase<K, V> = MapBase<K, V>
     with _UnmodifiableMapMixin<K, V>
 ```
 
-Basic implementation of an unmodifiable [Map].
+不可修改的 [Map] 的基本实现。
 
-This class has a basic implementation of all but two of the members of an unmodifiable [Map]. A simple unmodifiable `Map` class can be implemented by extending this class and implementing `keys` and `operator[]`.
+此类为不可修改 [Map] 除两个成员之外的其余所有成员提供了基本实现。可以通过继承此类，并实现 `keys` 和 `operator[]` 来实现一个简单的不可修改 `Map` 类。
 
-Modifying operations throw when used. The remaining non-modifying operations are implemented in terms of `keys` and `operator[]`.
+修改类操作在被调用时会抛出异常。其余非修改类操作均基于 `keys` 和 `operator[]` 实现。
 
-The `keys` iterable should have efficient [Iterable.length] and [Iterable.contains] operations, and it should catch concurrent modifications of the keys while iterating.
+`keys` 这个可迭代对象应具有高效的 [Iterable.length] 和 [Iterable.contains] 操作，并且应能在迭代过程中捕获对 keys 的并发修改。
 
-A more efficient implementation is usually possible by overriding some of the other members as well.
+通常还可以通过重写其他一些成员来实现更高效的版本。

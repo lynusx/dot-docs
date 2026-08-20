@@ -3,6 +3,6 @@ title: Bool
 slug: Bool-class
 ---
 
-Represents a native bool in C.
+表示 C 语言中的原生 bool 类型。
 
-[Bool] is not constructible in the Dart code and serves purely as marker in type signatures.
+[Bool] 在 Dart 代码中不可构造，仅作为类型签名中的标记使用。

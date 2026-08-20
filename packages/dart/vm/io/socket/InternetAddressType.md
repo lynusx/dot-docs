@@ -3,13 +3,13 @@ title: InternetAddressType
 slug: InternetAddressType-class
 ---
 
-The type, or address family, of an [InternetAddress].
+[InternetAddress] 的类型，即地址族。
 
-Currently, IP version 4 (IPv4), IP version 6 (IPv6) and Unix domain address are supported. Unix domain sockets are available only on Linux, MacOS and Android.
+目前支持 IP 版本 4（IPv4）、IP 版本 6（IPv6）以及 Unix 域地址。Unix 域套接字仅在 Linux、MacOS 和 Android 上可用。
 
 ## 实例属性
 
 ### name
 
-no setter
-Get the name of the type, e.g. "IPv4" or "IPv6".
+无设置器（setter）
+获取该类型的名称，例如 "IPv4" 或 "IPv6"。

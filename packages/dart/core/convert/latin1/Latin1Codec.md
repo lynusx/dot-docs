@@ -3,7 +3,7 @@ title: Latin1Codec
 slug: Latin1Codec-class
 ---
 
-A [Latin1Codec] encodes strings to ISO Latin-1 (aka ISO-8859-1) bytes and decodes Latin-1 bytes to strings.
+[Latin1Codec] 用于将字符串编码为 ISO Latin-1（即 ISO-8859-1）字节，并将 Latin-1 字节解码为字符串。
 
 ## 构造函数
 
@@ -13,18 +13,18 @@ A [Latin1Codec] encodes strings to ISO Latin-1 (aka ISO-8859-1) bytes and decode
 const Latin1Codec({bool _allowInvalid = false})
 ```
 
-Instantiates a new [Latin1Codec].
+实例化一个新的 [Latin1Codec]。
 
-If [_allowInvalid] is true, the [decode] method and the converter returned by [decoder] will default to allowing invalid values. Invalid values are decoded into the Unicode Replacement character (U+FFFD). Calls to the [decode] method can override this default.
+如果 [_allowInvalid] 为 true，[decode] 方法以及 [decoder] 返回的转换器将默认允许无效值。无效值会被解码为 Unicode 替换字符（U+FFFD）。调用 [decode] 方法时可以覆盖此默认行为。
 
-Encoders will not accept invalid (non Latin-1) characters.
+编码器不会接受无效（非 Latin-1）字符。
 
 ## 实例属性
 
 ### name
 
-no setter
-The name of this codec, "iso-8859-1".
+无 setter
+此编解码器的名称为 "iso-8859-1"。
 
 ## 实例方法
 
@@ -34,8 +34,8 @@ The name of this codec, "iso-8859-1".
 String decode(List<int> bytes, {bool? allowInvalid})
 ```
 
-Decodes the Latin-1 [bytes] (a list of unsigned 8-bit integers) to the corresponding string.
+将 Latin-1 字节（[bytes]，一个由无符号 8 位整数组成的列表）解码为对应的字符串。
 
-If [bytes] contains values that are not in the range 0 .. 255, the decoder will eventually throw a [FormatException].
+如果 [bytes] 包含不在 0 到 255 范围内的值，解码器最终会抛出 [FormatException]。
 
-If [allowInvalid] is not provided, it defaults to the value used to create this [Latin1Codec].
+如果未提供 [allowInvalid]，则默认使用创建此 [Latin1Codec] 时所用的值。

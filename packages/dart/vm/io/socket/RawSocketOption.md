@@ -3,9 +3,9 @@ title: RawSocketOption
 slug: RawSocketOption-class
 ---
 
-The [RawSocketOption] is used as a parameter to [Socket.setRawOption] and [RawSocket.setRawOption] to customize the behaviour of the underlying socket.
+[RawSocketOption] 作为参数传给 [Socket.setRawOption] 和 [RawSocket.setRawOption]，用于自定义底层套接字的行为。
 
-It allows for fine grained control of the socket options, and its values will be passed to the underlying platform's implementation of setsockopt and getsockopt.
+它允许对套接字选项进行细粒度控制，其值会传递给底层平台的 setsockopt 和 getsockopt 实现。
 
 ## 构造函数
 
@@ -15,15 +15,15 @@ It allows for fine grained control of the socket options, and its values will be
 const RawSocketOption(int level, int option, Uint8List value)
 ```
 
-Creates a [RawSocketOption] for [RawSocket.getRawOption] and [RawSocket.setRawOption].
+为 [RawSocket.getRawOption] 和 [RawSocket.setRawOption] 创建一个 [RawSocketOption]。
 
-The [level] and [option] arguments correspond to `level` and `optname` arguments on the `getsockopt()` and `setsockopt()` native calls.
+[level] 和 [option] 参数分别对应 `getsockopt()` 和 `setsockopt()` 原生调用中的 `level` 和 `optname` 参数。
 
-The value argument and its length correspond to the optval and length arguments on the native call.
+value 参数及其长度对应原生调用中的 optval 和 length 参数。
 
-For a [RawSocket.getRawOption] call, the value parameter will be updated after a successful call (although its length will not be changed).
+对于 [RawSocket.getRawOption] 调用，调用成功后 value 参数会被更新（但其长度不会改变）。
 
-For a [RawSocket.setRawOption] call, the value parameter will be used set the option.
+对于 [RawSocket.setRawOption] 调用，value 参数会被用来设置该选项。
 
 ### fromBool
 
@@ -31,7 +31,7 @@ For a [RawSocket.setRawOption] call, the value parameter will be used set the op
 RawSocketOption.fromBool(int level, int option, bool value)
 ```
 
-Convenience constructor for creating a boolean based [RawSocketOption].
+便捷构造函数，用于创建基于布尔值的 [RawSocketOption]。
 
 ### fromInt
 
@@ -39,52 +39,52 @@ Convenience constructor for creating a boolean based [RawSocketOption].
 RawSocketOption.fromInt(int level, int option, int value)
 ```
 
-Convenience constructor for creating an integer based [RawSocketOption].
+便捷构造函数，用于创建基于整数的 [RawSocketOption]。
 
 ## 静态属性
 
 ### IPv4MulticastInterface
 
 no setter
-Socket option for `IP_MULTICAST_IF`.
+`IP_MULTICAST_IF` 的套接字选项。
 
 ### IPv6MulticastInterface
 
 no setter
-Socket option for `IPV6_MULTICAST_IF`.
+`IPV6_MULTICAST_IF` 的套接字选项。
 
 ### levelIPv4
 
 no setter
-Socket level option for `IPPROTO_IP`.
+`IPPROTO_IP` 的套接字层级选项。
 
 ### levelIPv6
 
 no setter
-Socket level option for `IPPROTO_IPV6`.
+`IPPROTO_IPV6` 的套接字层级选项。
 
 ### levelSocket
 
 no setter
-Socket level option for `SOL_SOCKET`.
+`SOL_SOCKET` 的套接字层级选项。
 
 ### levelTcp
 
 no setter
-Socket level option for `IPPROTO_TCP`.
+`IPPROTO_TCP` 的套接字层级选项。
 
 ### levelUdp
 
 no setter
-Socket level option for `IPPROTO_UDP`.
+`IPPROTO_UDP` 的套接字层级选项。
 
 ## 实例属性
 
 ### level
 
-The level for the option to set or get.
+要设置或获取的选项所在的层级。
 
-See also:
+另请参阅：
 
 - [RawSocketOption.levelSocket]
 - [RawSocketOption.levelIPv4]
@@ -94,10 +94,10 @@ See also:
 
 ### option
 
-The numeric ID of the option to set or get.
+要设置或获取的选项的数值 ID。
 
 ### value
 
-The raw data to set, or the array to write the current option value into.
+要设置的原始数据，或用于写入当前选项值的数组。
 
-This list must be the correct length for the expected option. For most options that take [int] or [bool] values, the length should be 4. For options that expect a struct (such as an in_addr_t), the length should be the correct length for that struct.
+此列表的长度必须与预期选项相符。对于大多数接受 [int] 或 [bool] 值的选项，长度应为 4。对于期望结构体（如 in_addr_t）的选项，长度应为该结构体的正确长度。

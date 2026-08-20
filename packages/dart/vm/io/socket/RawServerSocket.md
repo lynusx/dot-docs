@@ -3,11 +3,11 @@ title: RawServerSocket
 slug: RawServerSocket-class
 ---
 
-A listening socket.
+一个监听套接字。
 
-A `RawServerSocket` and provides a stream of low-level [RawSocket] objects, one for each connection made to the listening socket.
+`RawServerSocket` 提供一个由底层 [RawSocket] 对象组成的流，每建立一个到该监听套接字的连接就对应一个对象。
 
-See [RawSocket] for more information.
+更多信息请参阅 [RawSocket]。
 
 ## 静态方法
 
@@ -23,31 +23,31 @@ Future<RawServerSocket> bind(
 })
 ```
 
-Listens on a given address and port.
+在给定的地址和端口上进行监听。
 
-When the returned future completes the server socket is bound to the given [address] and [port] and has started listening on it.
+当返回的 future 完成时，服务器套接字已绑定到给定的 [address] 和 [port]，并已开始监听。
 
-The [address] can either be a [String] or an [InternetAddress]. If [address] is a [String], [bind] will perform a [InternetAddress.lookup] and use the first value in the list. To listen on the loopback adapter, which will allow only incoming connections from the local host, use the value [InternetAddress.loopbackIPv4] or [InternetAddress.loopbackIPv6]. To allow for incoming connection from the network use either one of the values [InternetAddress.anyIPv4] or [InternetAddress.anyIPv6] to bind to all interfaces or the IP address of a specific interface.
+[address] 可以是 [String] 或 [InternetAddress]。如果 [address] 是 [String]，[bind] 将执行一次 [InternetAddress.lookup] 并使用列表中的第一个值。若要监听环回适配器（只允许来自本机的连接），请使用 [InternetAddress.loopbackIPv4] 或 [InternetAddress.loopbackIPv6]。若要允许来自网络的连接，可以使用 [InternetAddress.anyIPv4] 或 [InternetAddress.anyIPv6] 绑定到所有接口，也可以使用特定接口的 IP 地址。
 
-If an IP version 6 (IPv6) address is used, both IP version 6 (IPv6) and version 4 (IPv4) connections will be accepted. To restrict this to version 6 (IPv6) only, use [v6Only] to set version 6 only.
+如果使用 IP 版本 6（IPv6）地址，将同时接受 IPv6 和 IPv4 连接。若要仅限制为 IPv6，可通过 [v6Only] 设置仅使用版本 6。
 
-If [port] has the value `0` an ephemeral port will be chosen by the system. The actual port used can be retrieved using the `port` getter.
+如果 [port] 的值为 `0`，系统将选择一个临时端口。实际使用的端口可以通过 `port` 获取器获取。
 
-The optional argument [backlog] can be used to specify the listen backlog for the underlying OS listen setup. If [backlog] has the value of `0` (the default) a reasonable value will be chosen by the system.
+可选参数 [backlog] 用于为底层操作系统的监听设置指定监听队列长度。如果 [backlog] 的值为 `0`（默认值），系统将选择一个合理的值。
 
-The optional argument [shared] specifies whether additional RawServerSocket objects can bind to the same combination of [address], [port] and [v6Only]. If [shared] is `true` and more [RawServerSocket]s from this isolate or other isolates are bound to the port, then the incoming connections will be distributed among all the bound [RawServerSocket]s. Connections can be distributed over multiple isolates this way.
+可选参数 [shared] 指定是否允许其他 RawServerSocket 对象绑定到相同的 [address]、[port] 和 [v6Only] 组合。如果 [shared] 为 `true`，且来自本 isolate 或其他 isolate 的更多 [RawServerSocket] 绑定到该端口，则传入的连接将分配给所有已绑定的 [RawServerSocket]。通过这种方式，连接可以分散到多个 isolate 上处理。
 
 ## 实例属性
 
 ### address
 
-no setter
-The address used by this socket.
+无设置器（setter）
+此套接字使用的地址。
 
 ### port
 
-no setter
-The port used by this socket.
+无设置器（setter）
+此套接字使用的端口。
 
 ## 实例方法
 
@@ -57,6 +57,6 @@ The port used by this socket.
 Future<RawServerSocket> close()
 ```
 
-Closes the socket.
+关闭套接字。
 
-The returned future completes when the socket is fully closed and is no longer bound.
+返回的 future 会在套接字完全关闭且不再绑定时完成。

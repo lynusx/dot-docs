@@ -3,19 +3,19 @@ title: LinkedList
 slug: LinkedList-class
 ---
 
-A specialized double-linked list of elements that extends [LinkedListEntry].
+元素继承自 [LinkedListEntry] 的一种专用双向链表。
 
-This is not a generic data structure. It only accepts elements that _extend_ the [LinkedListEntry] class. See the [Queue] implementations for generic collections that allow constant time adding and removing at the ends.
+这不是一个通用数据结构。它只接受_继承_了 [LinkedListEntry] 类的元素。若需要支持在两端以常数时间添加和移除元素的通用集合，请参阅 [Queue] 的相关实现。
 
-This is not a [List] implementation. Despite its name, this class does not implement the [List] interface. It does not allow constant time lookup by index.
+这不是一个 [List] 实现。尽管名称如此，此类并未实现 [List] 接口，不支持以常数时间按索引查找元素。
 
-Because the elements themselves contain the links of this linked list, each element can be in only one list at a time. To add an element to another list, it must first be removed from its current list (if any). For the same reason, the [remove] and [contains] methods are based on _identity_, even if the [LinkedListEntry] chooses to override [Object.==].
+由于元素本身包含了此链表的链接信息，因此每个元素同一时间只能属于一个链表。要将某个元素添加到另一个链表，必须先将其从当前所属链表（如果有）中移除。出于同样的原因，即使 [LinkedListEntry] 选择重写了 [Object.==]，[remove] 和 [contains] 方法依然基于_身份_进行判断。
 
-In return, each element knows its own place in the linked list, as well as which list it is in. This allows constant time [LinkedListEntry.insertAfter], [LinkedListEntry.insertBefore] and [LinkedListEntry.unlink] operations when all you have is the element.
+作为回报，每个元素都知道自己在链表中的位置，以及自己所属的链表。这使得只要持有该元素，就能以常数时间完成 [LinkedListEntry.insertAfter]、[LinkedListEntry.insertBefore] 和 [LinkedListEntry.unlink] 操作。
 
-A `LinkedList` also allows constant time adding and removing at either end, and a constant time length getter.
+`LinkedList` 还支持在任意一端以常数时间添加和移除元素，并提供常数时间的 length 获取器。
 
-Example:
+示例：
 
 ```dart
 final class EntryItem extends LinkedListEntry<EntryItem> {
@@ -74,7 +74,7 @@ void main() {
 LinkedList()
 ```
 
-Constructs a new empty linked list.
+构造一个新的空链表。
 
 ## 实例方法
 
@@ -84,7 +84,7 @@ Constructs a new empty linked list.
 void add(E entry)
 ```
 
-Adds [entry] to the end of the linked list.
+将 [entry] 添加到链表末尾。
 
 ### addAll
 
@@ -92,7 +92,7 @@ Adds [entry] to the end of the linked list.
 void addAll(Iterable<E> entries)
 ```
 
-Adds [entries] to the end of the linked list.
+将 [entries] 添加到链表末尾。
 
 ### addFirst
 
@@ -100,7 +100,7 @@ Adds [entries] to the end of the linked list.
 void addFirst(E entry)
 ```
 
-Adds [entry] to the beginning of the linked list.
+将 [entry] 添加到链表开头。
 
 ### clear
 
@@ -108,7 +108,7 @@ Adds [entry] to the beginning of the linked list.
 void clear()
 ```
 
-Remove all elements from this linked list.
+从此链表中移除所有元素。
 
 ### contains
 
@@ -116,9 +116,9 @@ Remove all elements from this linked list.
 bool contains(Object? entry)
 ```
 
-Whether [entry] is a [LinkedListEntry] belonging to this list.
+[entry] 是否为属于此链表的一个 [LinkedListEntry]。
 
-The [entry] is considered as belonging to this list if its [LinkedListEntry.list] is this list.
+如果 [entry] 的 [LinkedListEntry.list] 就是此链表，则认为该 [entry] 属于此链表。
 
 ### forEach
 
@@ -126,9 +126,9 @@ The [entry] is considered as belonging to this list if its [LinkedListEntry.list
 void forEach(void action(E entry))
 ```
 
-Call [action] with each entry in this linked list.
+对此链表中的每个条目调用 [action]。
 
-It's an error if [action] modifies the linked list.
+如果 [action] 修改了该链表，则会发生错误。
 
 ### remove
 
@@ -136,8 +136,8 @@ It's an error if [action] modifies the linked list.
 bool remove(E entry)
 ```
 
-Removes [entry] from the linked list.
+从链表中移除 [entry]。
 
-Returns false and does nothing if [entry] is not in this linked list.
+如果 [entry] 不在此链表中，返回 false 且不执行任何操作。
 
-This is equivalent to calling `entry.unlink()` if the entry is in this list.
+如果该条目在此链表中，这等价于调用 `entry.unlink()`。

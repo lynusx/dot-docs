@@ -7,4 +7,4 @@ slug: ByteConversionSinkBase-typedef
 typedef ByteConversionSinkBase = ByteConversionSink
 ```
 
-This class provides a base-class for converters that need to accept byte inputs.
+此类为需要接受字节输入的转换器提供了一个基类。

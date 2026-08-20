@@ -3,14 +3,14 @@ title: StdinException
 slug: StdinException-class
 ---
 
-Exception thrown by some operations of [Stdin]
+由 [Stdin] 的部分操作抛出的异常。
 
 ## 实例属性
 
 ### message
 
-Message describing cause of the exception.
+描述异常原因的消息。
 
 ### osError
 
-The underlying OS error, if available.
+底层操作系统错误（如果可用）。

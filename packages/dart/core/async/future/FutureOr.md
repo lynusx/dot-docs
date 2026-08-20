@@ -3,25 +3,25 @@ title: FutureOr
 slug: FutureOr-class
 ---
 
-A type representing values that are either `Future<T>` or `T`.
+一种表示值可能是 `Future<T>` 或 `T` 的类型。
 
-This class declaration is a public stand-in for an internal future-or-value generic type, which is not a class type. References to this class are resolved to the internal type.
+此类声明是内部"future-or-value"泛型类型的公开替身，该内部类型本身并非类类型。对此类的引用都会被解析为该内部类型。
 
-It is a compile-time error for any class to extend, mix in or implement `FutureOr`.
+任何类扩展（extend）、混入（mix in）或实现（implement）`FutureOr` 都会导致编译期错误。
 
-### Examples
+### 示例
 
 ```dart
-// The `Future<T>.then` function takes a callback [f] that returns either
-// an `S` or a `Future<S>`.
+// `Future<T>.then` 函数接受一个回调 [f]，该回调返回
+// `S` 或 `Future<S>`。
 Future<S> then<S>(FutureOr<S> f(T x), ...);
 
-// `Completer<T>.complete` takes either a `T` or `Future<T>`.
+// `Completer<T>.complete` 接受 `T` 或 `Future<T>`。
 void complete(FutureOr<T> value);
 ```
 
-### Advanced
+### 进阶说明
 
-The `FutureOr<int>` type is actually the "type union" of the types `int` and `Future<int>`. This type union is defined in such a way that `FutureOr<Object>` is both a super- and sub-type of `Object` (sub-type because `Object` is one of the types of the union, super-type because `Object` is a super-type of both of the types of the union). Together it means that `FutureOr<Object>` is equivalent to `Object`.
+`FutureOr<int>` 实际上是类型 `int` 与 `Future<int>` 的"类型联合"（type union）。这种类型联合的定义方式使得 `FutureOr<Object>` 既是 `Object` 的超类型也是其子类型（是子类型，因为 `Object` 是该联合类型之一；是超类型，因为 `Object` 是该联合中两个类型的超类型）。综合来看，这意味着 `FutureOr<Object>` 等价于 `Object`。
 
-As a corollary, `FutureOr<Object>` is equivalent to `FutureOr<FutureOr<Object>>`, `FutureOr<Future<Object>>` is equivalent to `Future<Object>`.
+由此可推出，`FutureOr<Object>` 等价于 `FutureOr<FutureOr<Object>>`，`FutureOr<Future<Object>>` 等价于 `Future<Object>`。

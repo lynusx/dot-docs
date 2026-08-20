@@ -3,18 +3,18 @@ title: HtmlEscapeMode
 slug: HtmlEscapeMode-class
 ---
 
-HTML escape modes.
+HTML 转义模式。
 
-Allows specifying a mode for HTML escaping that depends on the context where the escaped result is going to be used. The relevant contexts are:
+允许根据转义结果的使用上下文来指定 HTML 转义模式。相关的上下文包括：
 
-- as text content of an HTML element.
-- as value of a (single- or double-) quoted attribute value.
+- 作为 HTML 元素的文本内容。
+- 作为（单引号或双引号）属性值。
 
-All modes require escaping of `&` (ampersand) characters, and may enable escaping of more characters.
+所有模式都要求转义 `&`（and 符号）字符，并可以启用对更多字符的转义。
 
-Custom escape modes can be created using the [HtmlEscapeMode.new] constructor.
+可以使用 [HtmlEscapeMode.new] 构造函数创建自定义转义模式。
 
-Example:
+示例：
 
 ```dart
 const htmlEscapeMode = HtmlEscapeMode(
@@ -61,62 +61,62 @@ const HtmlEscapeMode({
 })
 ```
 
-Create a custom escaping mode.
+创建一个自定义转义模式。
 
-The [_name] is only used as the result of [toString], and defaults to `'custom'` if not provided.
+[_name] 仅用作 [toString] 的结果，如果未提供，默认为 `'custom'`。
 
-All modes escape `&`. The mode can further be set to escape `<` and `>` ([escapeLtGt]), `"` ([escapeQuot]), `'` ([escapeApos]), and/or `/` ([escapeSlash]).
+所有模式都会转义 `&`。该模式还可以进一步设置为转义 `<` 和 `>`（[escapeLtGt]）、`"`（[escapeQuot]）、`'`（[escapeApos]），以及/或 `/`（[escapeSlash]）。
 
 ## 静态属性
 
 ### attribute
 
-Escaping mode for text going into double-quoted HTML attribute values.
+用于双引号 HTML 属性值文本的转义模式。
 
-The result should not be used as the content of an unquoted or single-quoted attribute value.
+该结果不应用作无引号或单引号属性值的内容。
 
-Escapes double quotes (`"`) but not single quotes (`'`), and escapes `<` and `>` characters because they are not allowed in strict XHTML attributes
+会转义双引号（`"`），但不转义单引号（`'`），同时会转义 `<` 和 `>` 字符，因为严格 XHTML 属性中不允许出现这些字符
 
 ### element
 
-Escaping mode for text going into HTML element content.
+用于 HTML 元素内容文本的转义模式。
 
-The escaping only works for elements with normal HTML content, and not, for example, for script or style element content, which require escapes matching their particular content syntax.
+此转义仅适用于具有普通 HTML 内容的元素，不适用于例如 script 或 style 元素的内容——它们需要与其特定内容语法相匹配的转义方式。
 
-Escapes `<` and `>` characters.
+转义 `<` 和 `>` 字符。
 
 ### sqAttribute
 
-Escaping mode for text going into single-quoted HTML attribute values.
+用于单引号 HTML 属性值文本的转义模式。
 
-The result should not be used as the content of an unquoted or double-quoted attribute value.
+该结果不应用作无引号或双引号属性值的内容。
 
-Escapes single quotes (`'`) but not double quotes (`"`), and escapes `<` and `>` characters because they are not allowed in strict XHTML attributes.
+会转义单引号（`'`），但不转义双引号（`"`），同时会转义 `<` 和 `>` 字符，因为严格 XHTML 属性中不允许出现这些字符。
 
 ### unknown
 
-Default escaping mode, which escapes all characters.
+默认转义模式，会转义所有字符。
 
-The result of such an escaping is usable both in element content and in any attribute value.
+此转义结果既可用于元素内容，也可用于任何属性值。
 
-The escaping only works for elements with normal HTML content, and not, for example, for script or style element content, which require escapes matching their particular content syntax.
+此转义仅适用于具有普通 HTML 内容的元素，不适用于例如 script 或 style 元素的内容——它们需要与其特定内容语法相匹配的转义方式。
 
 ## 实例属性
 
 ### escapeApos
 
-Whether to escape "'" (apostrophe).
+是否转义 "'"（撇号）。
 
 ### escapeLtGt
 
-Whether to escape '<' and '>'.
+是否转义 '<' 和 '>'。
 
 ### escapeQuot
 
-Whether to escape '"' (quote).
+是否转义 '"'（引号）。
 
 ### escapeSlash
 
-Whether to escape "/" (forward slash, solidus).
+是否转义 "/"（正斜杠）。
 
-Escaping a slash is recommended to avoid cross-site scripting attacks by [the Open Web Application Security Project](<https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet#RULE_.231_-_HTML_Escape_Before_Inserting_Untrusted_Data_into_HTML_Element_Content>)
+根据 [开放式网络应用程序安全项目（OWASP）](<https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet#RULE_.231_-_HTML_Escape_Before_Inserting_Untrusted_Data_into_HTML_Element_Content>) 的建议，转义斜杠有助于避免跨站脚本攻击。

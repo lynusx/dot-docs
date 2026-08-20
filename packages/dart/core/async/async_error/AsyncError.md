@@ -3,9 +3,9 @@ title: AsyncError
 slug: AsyncError-class
 ---
 
-An error and a stack trace.
+一个错误及其堆栈跟踪。
 
-Used when an error and stack trace need to be handled as a single value, for example when returned by [Zone.errorCallback].
+当错误和堆栈跟踪需要作为单个值处理时使用，例如由 [Zone.errorCallback] 返回时。
 
 ## 静态方法
 
@@ -15,6 +15,6 @@ Used when an error and stack trace need to be handled as a single value, for exa
 StackTrace defaultStackTrace(Object error)
 ```
 
-A default stack trace for an error.
+某个错误的默认堆栈跟踪。
 
-If [error] is an [Error] and it has an [Error.stackTrace], that stack trace is returned. If not, the [StackTrace.empty] default stack trace is returned.
+如果 [error] 是一个 [Error] 且它具有 [Error.stackTrace]，则返回该堆栈跟踪。否则，返回默认堆栈跟踪 [StackTrace.empty]。

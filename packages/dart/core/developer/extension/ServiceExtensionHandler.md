@@ -10,8 +10,8 @@ typedef Future<ServiceExtensionResponse> ServiceExtensionHandler(
 )
 ```
 
-A service protocol extension handler. Registered with [registerExtension].
+服务协议扩展处理器。通过 [registerExtension] 注册。
 
-Must complete to a [ServiceExtensionResponse]. [method] is the method name of the service protocol request, and [parameters] is a map holding the parameters to the service protocol request.
+必须以一个 [ServiceExtensionResponse] 完成。[method] 是服务协议请求的方法名，[parameters] 是保存该服务协议请求参数的映射。
 
-_NOTE_: all parameter names and values are encoded as strings.
+**注意**：所有参数名和参数值都以字符串形式编码。

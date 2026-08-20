@@ -3,7 +3,7 @@ title: FileSystemCreateEvent
 slug: FileSystemCreateEvent-class
 ---
 
-File system event for newly created file system objects.
+针对新创建的文件系统对象的文件系统事件。
 
 ## 构造函数
 
@@ -13,4 +13,4 @@ File system event for newly created file system objects.
 FileSystemCreateEvent(String path, bool isDirectory)
 ```
 
-Constructs a new [FileSystemCreateEvent].
+构造一个新的 [FileSystemCreateEvent]。

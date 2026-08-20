@@ -3,7 +3,7 @@ title: ResourceHandle
 slug: ResourceHandle-class
 ---
 
-A wrapper around OS resource handle so it can be passed via Socket as part of [SocketMessage].
+对操作系统资源句柄的一层包装，使其可以作为 [SocketMessage] 的一部分通过 Socket 传递。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ A wrapper around OS resource handle so it can be passed via Socket as part of [S
 ResourceHandle.fromFile(RandomAccessFile file)
 ```
 
-Creates wrapper around opened file.
+围绕一个已打开的文件创建包装。
 
 ### fromRawDatagramSocket
 
@@ -21,7 +21,7 @@ Creates wrapper around opened file.
 ResourceHandle.fromRawDatagramSocket(RawDatagramSocket socket)
 ```
 
-Creates wrapper around opened raw datagram socket.
+围绕一个已打开的原始数据报套接字创建包装。
 
 ### fromRawSocket
 
@@ -29,7 +29,7 @@ Creates wrapper around opened raw datagram socket.
 ResourceHandle.fromRawSocket(RawSocket socket)
 ```
 
-Creates wrapper around opened raw socket.
+围绕一个已打开的原始套接字创建包装。
 
 ### fromSocket
 
@@ -37,7 +37,7 @@ Creates wrapper around opened raw socket.
 ResourceHandle.fromSocket(Socket socket)
 ```
 
-Creates wrapper around opened socket.
+围绕一个已打开的套接字创建包装。
 
 ### fromStdin
 
@@ -45,7 +45,7 @@ Creates wrapper around opened socket.
 ResourceHandle.fromStdin(Stdin stdin)
 ```
 
-Creates wrapper around current stdin.
+围绕当前 stdin 创建包装。
 
 ### fromStdout
 
@@ -53,7 +53,7 @@ Creates wrapper around current stdin.
 ResourceHandle.fromStdout(Stdout stdout)
 ```
 
-Creates wrapper around current stdout.
+围绕当前 stdout 创建包装。
 
 ## 实例方法
 
@@ -63,13 +63,13 @@ Creates wrapper around current stdout.
 RandomAccessFile toFile()
 ```
 
-Extracts opened file from resource handle.
+从资源句柄中提取已打开的文件。
 
-This can also be used when receiving stdin and stdout handles and read and write pipes.
+在接收 stdin、stdout 句柄以及读写管道时，也可以使用此方法。
 
-Since the [ResourceHandle] represents a single OS resource, none of [toFile], [toSocket], [toRawSocket], or [toRawDatagramSocket], [toReadPipe], [toWritePipe], can be called after a call to this method.
+由于 [ResourceHandle] 表示单个操作系统资源，调用此方法后不能再调用 [toFile]、[toSocket]、[toRawSocket]、[toRawDatagramSocket]、[toReadPipe]、[toWritePipe] 中的任何一个。
 
-If this resource handle is not a file or stdio handle, the behavior of the returned [RandomAccessFile] is completely unspecified. Be very careful to avoid using a handle incorrectly.
+如果此资源句柄不是文件或标准输入输出句柄，返回的 [RandomAccessFile] 的行为完全未定义。请务必小心，避免错误地使用句柄。
 
 ### toRawDatagramSocket
 
@@ -77,11 +77,11 @@ If this resource handle is not a file or stdio handle, the behavior of the retur
 RawDatagramSocket toRawDatagramSocket()
 ```
 
-Extracts opened raw datagram socket from resource handle.
+从资源句柄中提取已打开的原始数据报套接字。
 
-Since the [ResourceHandle] represents a single OS resource, none of [toFile], [toSocket], [toRawSocket], or [toRawDatagramSocket], [toReadPipe], [toWritePipe], can be called after a call to this method.
+由于 [ResourceHandle] 表示单个操作系统资源，调用此方法后不能再调用 [toFile]、[toSocket]、[toRawSocket]、[toRawDatagramSocket]、[toReadPipe]、[toWritePipe] 中的任何一个。
 
-If this resource handle is not a datagram socket handle, the behavior of the returned [RawDatagramSocket] is completely unspecified. Be very careful to avoid using a handle incorrectly.
+如果此资源句柄不是数据报套接字句柄，返回的 [RawDatagramSocket] 的行为完全未定义。请务必小心，避免错误地使用句柄。
 
 ### toRawSocket
 
@@ -89,11 +89,11 @@ If this resource handle is not a datagram socket handle, the behavior of the ret
 RawSocket toRawSocket()
 ```
 
-Extracts opened raw socket from resource handle.
+从资源句柄中提取已打开的原始套接字。
 
-Since the [ResourceHandle] represents a single OS resource, none of [toFile], [toSocket], [toRawSocket], or [toRawDatagramSocket], [toReadPipe], [toWritePipe], can be called after a call to this method.
+由于 [ResourceHandle] 表示单个操作系统资源，调用此方法后不能再调用 [toFile]、[toSocket]、[toRawSocket]、[toRawDatagramSocket]、[toReadPipe]、[toWritePipe] 中的任何一个。
 
-If this resource handle is not a socket handle, the behavior of the returned [RawSocket] is completely unspecified. Be very careful to avoid using a handle incorrectly.
+如果此资源句柄不是套接字句柄，返回的 [RawSocket] 的行为完全未定义。请务必小心，避免错误地使用句柄。
 
 ### toReadPipe
 
@@ -101,11 +101,11 @@ If this resource handle is not a socket handle, the behavior of the returned [Ra
 ReadPipe toReadPipe()
 ```
 
-Extracts a read pipe from resource handle.
+从资源句柄中提取读管道。
 
-Since the [ResourceHandle] represents a single OS resource, none of [toFile], [toSocket], [toRawSocket], or [toRawDatagramSocket], [toReadPipe], [toWritePipe], can be called after a call to this method.
+由于 [ResourceHandle] 表示单个操作系统资源，调用此方法后不能再调用 [toFile]、[toSocket]、[toRawSocket]、[toRawDatagramSocket]、[toReadPipe]、[toWritePipe] 中的任何一个。
 
-If this resource handle is not a readable pipe, the behavior of the returned [ReadPipe] is completely unspecified. Be very careful to avoid using a handle incorrectly.
+如果此资源句柄不是可读管道，返回的 [ReadPipe] 的行为完全未定义。请务必小心，避免错误地使用句柄。
 
 ### toSocket
 
@@ -113,9 +113,9 @@ If this resource handle is not a readable pipe, the behavior of the returned [Re
 Socket toSocket()
 ```
 
-Extracts opened socket from resource handle.
+从资源句柄中提取已打开的套接字。
 
-Since the [ResourceHandle] represents a single OS resource, none of [toFile], [toSocket], [toRawSocket], or [toRawDatagramSocket], [toReadPipe], [toWritePipe], can be called after a call to this method. If this resource handle is not a socket handle, the behavior of the returned [Socket] is completely unspecified. Be very careful to avoid using a handle incorrectly.
+由于 [ResourceHandle] 表示单个操作系统资源，调用此方法后不能再调用 [toFile]、[toSocket]、[toRawSocket]、[toRawDatagramSocket]、[toReadPipe]、[toWritePipe] 中的任何一个。如果此资源句柄不是套接字句柄，返回的 [Socket] 的行为完全未定义。请务必小心，避免错误地使用句柄。
 
 ### toWritePipe
 
@@ -123,8 +123,8 @@ Since the [ResourceHandle] represents a single OS resource, none of [toFile], [t
 WritePipe toWritePipe()
 ```
 
-Extracts a write pipe from resource handle.
+从资源句柄中提取写管道。
 
-Since the [ResourceHandle] represents a single OS resource, none of [toFile], [toSocket], [toRawSocket], or [toRawDatagramSocket], [toReadPipe], [toWritePipe], can be called after a call to this method.
+由于 [ResourceHandle] 表示单个操作系统资源，调用此方法后不能再调用 [toFile]、[toSocket]、[toRawSocket]、[toRawDatagramSocket]、[toReadPipe]、[toWritePipe] 中的任何一个。
 
-If this resource handle is not a writeable pipe, the behavior of the returned [ReadPipe] is completely unspecified. Be very careful to avoid using a handle incorrectly.
+如果此资源句柄不是可写管道，返回的 [ReadPipe] 的行为完全未定义。请务必小心，避免错误地使用句柄。

@@ -3,36 +3,36 @@ title: Codec
 slug: Codec-class
 ---
 
-A [Codec] encodes and (if supported) decodes data.
+[Codec] 用于编码数据，并在支持的情况下解码数据。
 
-Codecs can be fused. For example fusing [json] and [utf8] produces an encoder that can convert Json objects directly to bytes, or can decode bytes directly to json objects.
+编解码器（Codec）可以进行融合。例如，融合 [json] 和 [utf8] 会产生一个编码器，它既可以将 JSON 对象直接转换为字节，也可以将字节直接解码为 JSON 对象。
 
-Fused codecs generally attempt to optimize the operations and can be faster than executing each step of an encoding separately.
+融合后的编解码器通常会尝试优化操作，其速度可能比分步单独执行每个编码步骤更快。
 
-The [Codec] class provides a default implementation of [encode], [decode], [fuse] and [inverted]. Subclasses can choose to provide more efficient implementations of these.
+[Codec] 类为 [encode]、[decode]、[fuse] 和 [inverted] 提供了默认实现。子类可以选择为它们提供更高效的实现。
 
 ## 实例属性
 
 ### decoder
 
-no setter
-Returns the decoder of `this`, converting from [T] to [S].
+无 setter
+返回 `this` 的解码器，用于将 [T] 转换为 [S]。
 
-It may be stateful and should not be reused.
+它可能是有状态的，不应重复使用。
 
 ### encoder
 
-no setter
-Returns the encoder from [S] to [T].
+无 setter
+返回从 [S] 到 [T] 的编码器。
 
-It may be stateful and should not be reused.
+它可能是有状态的，不应重复使用。
 
 ### inverted
 
-no setter
-Inverts `this`.
+无 setter
+对 `this` 进行反转。
 
-The [encoder] and [decoder] of the resulting codec are swapped.
+生成的编解码器中 [encoder] 与 [decoder] 互换。
 
 ## 实例方法
 
@@ -42,9 +42,9 @@ The [encoder] and [decoder] of the resulting codec are swapped.
 S decode(T encoded)
 ```
 
-Decodes [encoded] data.
+解码 [encoded] 数据。
 
-The input is decoded as if by `decoder.convert`.
+输入会按照 `decoder.convert` 的方式进行解码。
 
 ### encode
 
@@ -52,9 +52,9 @@ The input is decoded as if by `decoder.convert`.
 T encode(S input)
 ```
 
-Encodes [input].
+编码 [input]。
 
-The input is encoded as if by `encoder.convert`.
+输入会按照 `encoder.convert` 的方式进行编码。
 
 ### fuse
 
@@ -62,15 +62,15 @@ The input is encoded as if by `encoder.convert`.
 Codec<S, R> fuse(Codec<T, R> other)
 ```
 
-Fuses `this` with `other`.
+将 `this` 与 `other` 融合。
 
-When encoding, the resulting codec encodes with `this` before encoding with [other].
+编码时，融合后的编解码器会先用 `this` 编码，再用 [other] 编码。
 
-When decoding, the resulting codec decodes with [other] before decoding with `this`.
+解码时，融合后的编解码器会先用 [other] 解码，再用 `this` 解码。
 
-In some cases one needs to use the [inverted] codecs to be able to fuse them correctly. That is, the output type of `this` ([T]) must match the input type of the second codec [other].
+在某些情况下，需要使用 [inverted] 编解码器才能正确地进行融合。也就是说，`this` 的输出类型（[T]）必须与第二个编解码器 [other] 的输入类型相匹配。
 
-Examples:
+示例：
 
 ```dart
 final jsonToBytes = json.fuse(utf8);

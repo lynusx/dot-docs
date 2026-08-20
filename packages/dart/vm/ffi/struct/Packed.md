@@ -3,6 +3,6 @@ title: Packed
 slug: Packed-class
 ---
 
-Annotation to specify on `Struct` subtypes to indicate that its members need to be packed.
+用于标注在 `Struct` 子类型上的注解，表示其成员需要紧凑排列（packed）。
 
-Valid values for [memberAlignment] are 1, 2, 4, 8, and 16.
+[memberAlignment] 的有效值为 1、2、4、8 和 16。

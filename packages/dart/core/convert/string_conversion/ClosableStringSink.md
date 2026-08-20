@@ -3,7 +3,7 @@ title: ClosableStringSink
 slug: ClosableStringSink-class
 ---
 
-A [ClosableStringSink] extends the [StringSink] interface by adding a `close` method.
+[ClosableStringSink] 通过添加 `close` 方法扩展了 [StringSink] 接口。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ A [ClosableStringSink] extends the [StringSink] interface by adding a `close` me
 ClosableStringSink.fromStringSink(StringSink sink, void Function() onClose)
 ```
 
-Creates a new instance combining a [StringSink] [sink] and a callback [onClose] which is invoked when the returned instance is closed.
+创建一个组合了 [StringSink]（[sink]）和回调函数 [onClose] 的新实例；当返回的实例关闭时，会调用该回调函数。
 
 ## 实例方法
 
@@ -23,4 +23,4 @@ Creates a new instance combining a [StringSink] [sink] and a callback [onClose] 
 void close()
 ```
 
-Closes `this` and flushes any outstanding data.
+关闭 `this` 并刷新所有未处理的数据。

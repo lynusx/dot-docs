@@ -3,4 +3,4 @@ title: StreamView
 slug: StreamView-class
 ---
 
-[Stream] wrapper that only exposes the [Stream] interface.
+仅暴露 [Stream] 接口的 [Stream] 包装器。

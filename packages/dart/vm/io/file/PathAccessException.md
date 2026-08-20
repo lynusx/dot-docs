@@ -3,4 +3,4 @@ title: PathAccessException
 slug: PathAccessException-class
 ---
 
-Exception thrown when a file operation fails because the necessary access rights are not available.
+当文件操作因缺少必要的访问权限而失败时抛出的异常。

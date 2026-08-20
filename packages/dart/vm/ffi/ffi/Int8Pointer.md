@@ -3,16 +3,16 @@ title: Int8Pointer
 slug: Int8Pointer-extension
 ---
 
-Extension on [Pointer] specialized for the type argument [Int8].
+在 [Pointer] 上针对类型实参 [Int8] 特化的扩展。
 
 ## 实例属性
 
 ### value
 
-no setter
-The 8-bit two's complement integer at [address].
+无 setter
+位于 [address] 处的 8 位二进制补码整数。
 
-A Dart integer is truncated to 8 bits (as if by `.toSigned(8)`) before being stored, and the 8-bit value is sign-extended when it is loaded.
+存储前，Dart 整数会被截断为 8 位（如同调用 `.toSigned(8)`）；加载时，该 8 位值会被符号扩展。
 
 ## 实例方法
 
@@ -26,13 +26,13 @@ Int8List asTypedList(
 })
 ```
 
-Creates a typed list view backed by memory in the address space.
+创建一个由该地址空间内存支持的类型化列表视图。
 
-The returned view will allow access to the memory range from [address] to `address + sizeOf<Int8>() * length`.
+返回的视图允许访问从 [address] 到 `address + sizeOf<Int8>() * length` 的内存范围。
 
-The user has to ensure the memory range is accessible while using the returned list.
+调用方必须确保在使用返回的列表期间该内存范围可访问。
 
-If provided, [finalizer] will be run on the pointer once the typed list is GCed. If provided, [token] will be passed to [finalizer], otherwise the this pointer itself will be passed.
+如果提供了 [finalizer]，它会在该类型化列表被垃圾回收后针对该指针运行。如果提供了 [token]，它会被传递给 [finalizer]；否则会传递该指针本身。
 
 ### elementAt
 
@@ -40,7 +40,7 @@ If provided, [finalizer] will be run on the pointer once the typed list is GCed.
 Pointer<Int8> elementAt(int index)
 ```
 
-Pointer arithmetic (takes element size into account).
+指针运算（会考虑元素大小）。
 
 ## 操作符
 
@@ -50,11 +50,11 @@ Pointer arithmetic (takes element size into account).
 Pointer<Int8> operator +(int offset)
 ```
 
-A pointer to the [offset]th [Int8] after this one.
+指向此指针之后第 [offset] 个 [Int8] 的指针。
 
-Returns a pointer to the [Int8] whose address is [offset] times the size of `Int8` after the address of this pointer. That is `(this + offset).address == this.address + offset * sizeOf<Int8>()`.
+返回一个指针，其地址是此指针地址加上 `offset` 乘以 `Int8` 的大小。即 `(this + offset).address == this.address + offset * sizeOf<Int8>()`。
 
-Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for setting.
+同样，`(this + offset).value` 等价于 `this[offset]`，赋值同理。
 
 ### -
 
@@ -62,13 +62,13 @@ Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for 
 Pointer<Int8> operator -(int offset)
 ```
 
-A pointer to the [offset]th [Int8] before this one.
+指向此指针之前第 [offset] 个 [Int8] 的指针。
 
-Equivalent to `this + (-offset)`.
+等价于 `this + (-offset)`。
 
-Returns a pointer to the [Int8] whose address is [offset] times the size of `Int8` before the address of this pointer. That is, `(this - offset).address == this.address - offset * sizeOf<Int8>()`.
+返回一个指针，其地址是此指针地址减去 `offset` 乘以 `Int8` 的大小。即 `(this - offset).address == this.address - offset * sizeOf<Int8>()`。
 
-Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly for setting,
+同样，`(this - offset).value` 等价于 `this[-offset]`，赋值同理。
 
 ### []
 
@@ -76,9 +76,9 @@ Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly fo
 int operator [](int index)
 ```
 
-The 8-bit two's complement integer at `address + sizeOf<Int8>() * index`.
+位于 `address + sizeOf<Int8>() * index` 处的 8 位二进制补码整数。
 
-A Dart integer is truncated to 8 bits (as if by `.toSigned(8)`) before being stored, and the 8-bit value is sign-extended when it is loaded.
+存储前，Dart 整数会被截断为 8 位（如同调用 `.toSigned(8)`）；加载时，该 8 位值会被符号扩展。
 
 ### []=
 
@@ -86,6 +86,6 @@ A Dart integer is truncated to 8 bits (as if by `.toSigned(8)`) before being sto
 void operator []=(int index, int value)
 ```
 
-The 8-bit two's complement integer at `address + sizeOf<Int8>() * index`.
+位于 `address + sizeOf<Int8>() * index` 处的 8 位二进制补码整数。
 
-A Dart integer is truncated to 8 bits (as if by `.toSigned(8)`) before being stored, and the 8-bit value is sign-extended when it is loaded.
+存储前，Dart 整数会被截断为 8 位（如同调用 `.toSigned(8)`）；加载时，该 8 位值会被符号扩展。

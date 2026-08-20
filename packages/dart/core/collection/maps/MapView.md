@@ -3,11 +3,11 @@ title: MapView
 slug: MapView-class
 ---
 
-Wrapper around a class that implements [Map] that only exposes `Map` members.
+对某个实现了 [Map] 的类的包装，只暴露 `Map` 的成员。
 
-A simple wrapper that delegates all `Map` members to the map provided in the constructor.
+一个简单的包装类，将所有 `Map` 成员委托给构造函数中提供的 map。
 
-Base for delegating map implementations like [UnmodifiableMapView].
+是 [UnmodifiableMapView] 等委托式 map 实现的基类。
 
 ## 构造函数
 
@@ -17,4 +17,4 @@ Base for delegating map implementations like [UnmodifiableMapView].
 const MapView(Map<K, V> map)
 ```
 
-Creates a view which forwards operations to [map].
+创建一个将操作转发给 [map] 的视图。

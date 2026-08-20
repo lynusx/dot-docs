@@ -3,39 +3,39 @@ title: FileSystemEntity
 slug: FileSystemEntity-class
 ---
 
-The common superclass of [File], [Directory], and [Link].
+[File]、[Directory] 和 [Link] 的公共父类。
 
-[FileSystemEntity] objects are returned from directory listing operations. To determine whether a [FileSystemEntity] is a [File], a [Directory], or a [Link] perform a type check:
+[FileSystemEntity] 对象由目录列表操作返回。要判断某个 [FileSystemEntity] 是 [File]、[Directory] 还是 [Link]，可执行类型检查：
 
 ```dart
 if (entity is File) (entity as File).readAsStringSync();
 ```
 
-You can also use the [type] or [typeSync] methods to determine the type of a file system object.
+也可以使用 [type] 或 [typeSync] 方法来判断文件系统对象的类型。
 
-Most methods in this class exist both in synchronous and asynchronous versions, for example, [exists] and [existsSync]. Unless you have a specific reason for using the synchronous version of a method, prefer the asynchronous version to avoid blocking your program.
+此类中的大多数方法都同时提供同步和异步两种版本，例如 [exists] 和 [existsSync]。除非有特定原因需要使用某个方法的同步版本，否则应优先使用异步版本，以避免阻塞程序。
 
-Here's the exists method in action:
+下面演示了 exists 方法的用法：
 
 ```dart
 var isThere = await entity.exists();
 print(isThere ? 'exists' : 'nonexistent');
 ```
 
-## Other resources
+## 其他资源
 
-- The [Files and directories](https://dart.dev/guides/libraries/library-tour#files-and-directories) section of the library tour.
+- 库导览中的[文件与目录](https://dart.dev/guides/libraries/library-tour#files-and-directories)一节。
 
-- [Write Command-Line Apps](https://dart.dev/tutorials/server/cmdline), a tutorial about writing command-line apps, includes information about files and directories.
+- [编写命令行应用](https://dart.dev/tutorials/server/cmdline)，一篇关于编写命令行应用的教程，其中包含文件和目录相关的内容。
 
 ## 静态属性
 
 ### isWatchSupported
 
 no setter
-Test if [watch] is supported on the current system.
+测试当前系统是否支持 [watch]。
 
-OS X 10.6 and below is not supported.
+OS X 10.6 及以下版本不受支持。
 
 ## 静态方法
 
@@ -45,13 +45,13 @@ OS X 10.6 and below is not supported.
 Future<bool> identical(String path1, String path2)
 ```
 
-Checks whether two paths refer to the same object in the file system.
+检查两个路径是否指向文件系统中的同一个对象。
 
-Returns a `Future<bool>` that completes with the result.
+返回一个 `Future<bool>`，以检查结果完成。
 
-Comparing a link to its target returns `false`, as does comparing two links that point to the same target. To check the target of a link, use Link.target explicitly to fetch it. Directory links appearing inside a path are followed, though, to find the file system object.
+将链接与其目标进行比较会返回 `false`，比较两个指向同一目标的链接同样返回 `false`。要检查链接的目标，请显式使用 Link.target 来获取。不过，路径中出现的目录链接在查找文件系统对象时会被跟随解析。
 
-Completes the returned Future with an error if one of the paths points to an object that does not exist.
+如果其中一个路径指向的对象不存在，返回的 Future 将以错误完成。
 
 ### identicalSync
 
@@ -59,11 +59,11 @@ Completes the returned Future with an error if one of the paths points to an obj
 bool identicalSync(String path1, String path2)
 ```
 
-Synchronously checks whether two paths refer to the same object in the file system.
+同步检查两个路径是否指向文件系统中的同一个对象。
 
-Comparing a link to its target returns `false`, as does comparing two links that point to the same target. To check the target of a link, use Link.target explicitly to fetch it. Directory links appearing inside a path are followed, though, to find the file system object.
+将链接与其目标进行比较会返回 `false`，比较两个指向同一目标的链接同样返回 `false`。要检查链接的目标，请显式使用 Link.target 来获取。不过，路径中出现的目录链接在查找文件系统对象时会被跟随解析。
 
-Throws an error if one of the paths points to an object that does not exist.
+如果其中一个路径指向的对象不存在，将抛出错误。
 
 ### isDirectory
 
@@ -71,9 +71,9 @@ Throws an error if one of the paths points to an object that does not exist.
 Future<bool> isDirectory(String path)
 ```
 
-Whether [path] refers to a directory.
+[path] 是否指向一个目录。
 
-Checks whether `type(path)` returns [FileSystemEntityType.directory].
+检查 `type(path)` 是否返回 [FileSystemEntityType.directory]。
 
 ### isDirectorySync
 
@@ -81,9 +81,9 @@ Checks whether `type(path)` returns [FileSystemEntityType.directory].
 bool isDirectorySync(String path)
 ```
 
-Synchronously checks whether [path] refers to a directory.
+同步检查 [path] 是否指向一个目录。
 
-Checks whether `typeSync(path)` returns [FileSystemEntityType.directory].
+检查 `typeSync(path)` 是否返回 [FileSystemEntityType.directory]。
 
 ### isFile
 
@@ -91,9 +91,9 @@ Checks whether `typeSync(path)` returns [FileSystemEntityType.directory].
 Future<bool> isFile(String path)
 ```
 
-Whether [path] refers to a file.
+[path] 是否指向一个文件。
 
-Checks whether `type(path)` returns [FileSystemEntityType.file].
+检查 `type(path)` 是否返回 [FileSystemEntityType.file]。
 
 ### isFileSync
 
@@ -101,9 +101,9 @@ Checks whether `type(path)` returns [FileSystemEntityType.file].
 bool isFileSync(String path)
 ```
 
-Synchronously checks whether [path] refers to a file.
+同步检查 [path] 是否指向一个文件。
 
-Checks whether `typeSync(path)` returns [FileSystemEntityType.file].
+检查 `typeSync(path)` 是否返回 [FileSystemEntityType.file]。
 
 ### isLink
 
@@ -111,9 +111,9 @@ Checks whether `typeSync(path)` returns [FileSystemEntityType.file].
 Future<bool> isLink(String path)
 ```
 
-Whether [path] refers to a link.
+[path] 是否指向一个链接。
 
-Checks whether `type(path, followLinks: false)` returns [FileSystemEntityType.link].
+检查 `type(path, followLinks: false)` 是否返回 [FileSystemEntityType.link]。
 
 ### isLinkSync
 
@@ -121,9 +121,9 @@ Checks whether `type(path, followLinks: false)` returns [FileSystemEntityType.li
 bool isLinkSync(String path)
 ```
 
-Synchronously checks whether [path] refers to a link.
+同步检查 [path] 是否指向一个链接。
 
-Checks whether `typeSync(path, followLinks: false)` returns [FileSystemEntityType.link].
+检查 `typeSync(path, followLinks: false)` 是否返回 [FileSystemEntityType.link]。
 
 ### parentOf
 
@@ -131,11 +131,11 @@ Checks whether `typeSync(path, followLinks: false)` returns [FileSystemEntityTyp
 String parentOf(String path)
 ```
 
-The parent path of a path.
+某个路径的父路径。
 
-Finds the final path component of a path, using the platform's path separator to split the path, and returns the prefix up to that part.
+使用平台的路径分隔符拆分路径，找到路径的最后一个组成部分，并返回该部分之前的前缀。
 
-Will not remove the root component of a Windows path, like "C:\\" or "\\\\server_name\\". Includes a trailing path separator in the last part of [path], and leaves no trailing path separator.
+不会移除 Windows 路径的根组成部分，例如 “C:\\” 或 “\\\\server_name\\”。返回结果中 [path] 的最后一部分会包含一个尾部路径分隔符，但整体不会带有尾部路径分隔符。
 
 ### type
 
@@ -146,9 +146,9 @@ Future<FileSystemEntityType> type(
 })
 ```
 
-Finds the type of file system object that a path points to.
+查找路径所指向的文件系统对象的类型。
 
-Returns a `Future<FileSystemEntityType>` that completes with the same results as [typeSync].
+返回一个 `Future<FileSystemEntityType>`，其完成结果与 [typeSync] 相同。
 
 ### typeSync
 
@@ -159,47 +159,47 @@ FileSystemEntityType typeSync(
 })
 ```
 
-Synchronously finds the type of file system object that a path points to.
+同步查找路径所指向的文件系统对象的类型。
 
-Returns [FileSystemEntityType.notFound] if [path] does not point to a file system object or if any other error occurs in looking up the path.
+如果 [path] 未指向任何文件系统对象，或在查找该路径过程中发生了其他错误，则返回 [FileSystemEntityType.notFound]。
 
-If [path] points to a link and [followLinks] is `true` then the result will be for the file system object that the link points to. If that object does not exist then the result will be [FileSystemEntityType.notFound]. If [path] points to a link and [followLinks] is `false` then the result will be [FileSystemEntityType.link].
+如果 [path] 指向一个链接且 [followLinks] 为 `true`，则结果会针对该链接所指向的文件系统对象；若该对象不存在，则结果为 [FileSystemEntityType.notFound]。如果 [path] 指向一个链接且 [followLinks] 为 `false`，则结果为 [FileSystemEntityType.link]。
 
 ## 实例属性
 
 ### absolute
 
 no setter
-A [FileSystemEntity] whose path is the absolute path of [path].
+一个 [FileSystemEntity]，其路径为 [path] 的绝对路径。
 
-The type of the returned instance is the same as the type of this entity.
+返回实例的类型与此实体的类型相同。
 
-A file system entity with an already absolute path (as reported by [isAbsolute]) is returned directly. For a non-absolute path, the returned entity is absolute ([isAbsolute]) _if possible_, but still refers to the same file system object.
+如果某文件系统实体的路径本身已是绝对路径（由 [isAbsolute] 判定），则直接返回该实体。对于非绝对路径，_在可能的情况下_，返回的实体会是绝对路径（[isAbsolute]），但仍指向同一个文件系统对象。
 
 ### isAbsolute
 
 no setter
-Whether this object's path is absolute.
+此对象的路径是否为绝对路径。
 
-An absolute path is independent of the current working directory ([Directory.current]). A non-absolute path must be interpreted relative to the current working directory.
+绝对路径不依赖于当前工作目录（[Directory.current]）。非绝对路径必须相对于当前工作目录进行解释。
 
-On Windows, a path is absolute if it starts with `\\` (two backslashes or representing a UNC path) or with a drive letter between `a` and `z` (upper or lower case) followed by `:\` or `:/`. This makes, for example, `\file.ext` a non-absolute path because it depends on the current drive letter.
+在 Windows 上，如果路径以 `\\`（两个反斜杠，表示 UNC 路径）开头，或以 `a` 到 `z` 之间的驱动器字母（大写或小写均可）后跟 `:\` 或 `:/` 开头，则该路径为绝对路径。因此，例如 `\file.ext` 就不是绝对路径，因为它依赖于当前驱动器字母。
 
-On non-Windows, a path is absolute if it starts with `/`.
+在非 Windows 平台上，以 `/` 开头的路径为绝对路径。
 
-If the path is not absolute, use [absolute] to get an entity with an absolute path referencing the same object in the file system, if possible.
+如果路径不是绝对路径，可使用 [absolute] 获取一个绝对路径的实体，该实体在可能的情况下引用文件系统中的同一个对象。
 
 ### parent
 
 no setter
-The parent directory of this entity.
+此实体的父目录。
 
 ### uri
 
 no setter
-A [Uri] representing the file system entity's location.
+一个表示该文件系统实体位置的 [Uri]。
 
-The returned URI's scheme is always "file" if the entity's [path] is absolute, otherwise the scheme will be empty and the URI relative.
+如果该实体的 [path] 是绝对路径，返回的 URI 的 scheme 始终为 “file”；否则 scheme 为空，URI 为相对路径。
 
 ## 实例方法
 
@@ -209,9 +209,9 @@ The returned URI's scheme is always "file" if the entity's [path] is absolute, o
 Future<FileSystemEntity> delete({bool recursive = false})
 ```
 
-Deletes this [FileSystemEntity].
+删除此 [FileSystemEntity]。
 
-The exact details vary according to the [FileSystemEntity]:
+具体细节因 [FileSystemEntity] 的类型而异：
 
 - [Directory.delete]
 - [File.delete]
@@ -223,9 +223,9 @@ The exact details vary according to the [FileSystemEntity]:
 void deleteSync({bool recursive = false})
 ```
 
-Synchronously deletes this [FileSystemEntity].
+同步删除此 [FileSystemEntity]。
 
-The exact details vary according to the [FileSystemEntity]:
+具体细节因 [FileSystemEntity] 的类型而异：
 
 - [Directory.deleteSync]
 - [File.deleteSync]
@@ -237,11 +237,11 @@ The exact details vary according to the [FileSystemEntity]:
 Future<bool> exists()
 ```
 
-Checks whether the file system entity with this path exists.
+检查此路径对应的文件系统实体是否存在。
 
-Returns a `Future<bool>` that completes with the result.
+返回一个 `Future<bool>`，以检查结果完成。
 
-Since [FileSystemEntity] is abstract, every [FileSystemEntity] object is actually an instance of one of the subclasses [File], [Directory], and [Link]. Calling [exists] on an instance of one of these subclasses checks whether the object exists in the file system object exists _and_ is of the correct type (file, directory, or link). To check whether a path points to an object on the file system, regardless of the object's type, use the [type] static method.
+由于 [FileSystemEntity] 是抽象类，每个 [FileSystemEntity] 对象实际上都是其子类 [File]、[Directory] 或 [Link] 之一的实例。在这些子类的实例上调用 [exists]，会检查该对象在文件系统中是否存在_并且_类型是否正确（文件、目录或链接）。若要检查某路径是否指向文件系统中的某个对象、而不关心其具体类型，请使用静态方法 [type]。
 
 ### existsSync
 
@@ -249,9 +249,9 @@ Since [FileSystemEntity] is abstract, every [FileSystemEntity] object is actuall
 bool existsSync()
 ```
 
-Synchronously checks whether the file system entity with this path exists.
+同步检查此路径对应的文件系统实体是否存在。
 
-Since [FileSystemEntity] is abstract, every [FileSystemEntity] object is actually an instance of one of the subclasses [File], [Directory], and [Link]. Calling [existsSync] on an instance of one of these subclasses checks whether the object exists in the file system object exists and is of the correct type (file, directory, or link). To check whether a path points to an object on the file system, regardless of the object's type, use the [typeSync] static method.
+由于 [FileSystemEntity] 是抽象类，每个 [FileSystemEntity] 对象实际上都是其子类 [File]、[Directory] 或 [Link] 之一的实例。在这些子类的实例上调用 [existsSync]，会检查该对象在文件系统中是否存在并且类型是否正确（文件、目录或链接）。若要检查某路径是否指向文件系统中的某个对象、而不关心其具体类型，请使用静态方法 [typeSync]。
 
 ### rename
 
@@ -259,9 +259,9 @@ Since [FileSystemEntity] is abstract, every [FileSystemEntity] object is actuall
 Future<FileSystemEntity> rename(String newPath)
 ```
 
-Renames this file system entity.
+重命名此文件系统实体。
 
-Returns a `Future<FileSystemEntity>` that completes with a [FileSystemEntity] instance for the renamed file system entity.
+返回一个 `Future<FileSystemEntity>`，以重命名后实体对应的 [FileSystemEntity] 实例完成。
 
 ### renameSync
 
@@ -269,9 +269,9 @@ Returns a `Future<FileSystemEntity>` that completes with a [FileSystemEntity] in
 FileSystemEntity renameSync(String newPath)
 ```
 
-Synchronously renames this file system entity.
+同步重命名此文件系统实体。
 
-Returns a [FileSystemEntity] instance for the renamed entity.
+返回重命名后实体对应的 [FileSystemEntity] 实例。
 
 ### resolveSymbolicLinks
 
@@ -279,15 +279,15 @@ Returns a [FileSystemEntity] instance for the renamed entity.
 Future<String> resolveSymbolicLinks()
 ```
 
-Resolves the path of a file system object relative to the current working directory.
+解析某个文件系统对象相对于当前工作目录的路径。
 
-Resolves all symbolic links on the path and resolves all `..` and `.` path segments.
+解析路径上的所有符号链接，并解析所有 `..` 和 `.` 路径段。
 
-[resolveSymbolicLinks] uses the operating system's native file system API to resolve the path, using the `realpath` function on Linux and OS X, and the `GetFinalPathNameByHandle` function on Windows. If the path does not point to an existing file system object, `resolveSymbolicLinks` throws a `FileSystemException`.
+[resolveSymbolicLinks] 使用操作系统原生的文件系统 API 来解析路径：在 Linux 和 OS X 上使用 `realpath` 函数，在 Windows 上使用 `GetFinalPathNameByHandle` 函数。如果该路径未指向任何已存在的文件系统对象，`resolveSymbolicLinks` 将抛出 `FileSystemException`。
 
-On Windows the `..` segments are resolved _before_ resolving the symbolic link, and on other platforms the symbolic links are _resolved to their target_ before applying a `..` that follows.
+在 Windows 上，`..` 路径段会在解析符号链接_之前_被解析；而在其他平台上，符号链接会先_解析为其目标_，之后再处理后面的 `..`。
 
-To ensure the same behavior on all platforms resolve `..` segments before calling `resolveSymbolicLinks`. One way of doing this is with the [Uri] class:
+为确保在所有平台上行为一致，应在调用 `resolveSymbolicLinks` 之前先解析 `..` 路径段。一种实现方式是使用 [Uri] 类：
 
 ```dart
 var path = Uri.parse('.').resolveUri(Uri.file(input)).toFilePath();
@@ -296,9 +296,9 @@ var resolved = await File(path).resolveSymbolicLinks();
 print(resolved);
 ```
 
-since `Uri.resolve` removes `..` segments. This will result in the Windows behavior.
+因为 `Uri.resolve` 会移除 `..` 路径段，这样做即可得到与 Windows 一致的行为。
 
-On Windows, attempting to resolve a symbolic link where the link type does not match the type of the resolved file system object will cause the Future to complete with a [PathAccessException] error.
+在 Windows 上，如果尝试解析的符号链接的类型与其解析后所指向的文件系统对象的类型不匹配，返回的 Future 将以 [PathAccessException] 错误完成。
 
 ### resolveSymbolicLinksSync
 
@@ -306,15 +306,15 @@ On Windows, attempting to resolve a symbolic link where the link type does not m
 String resolveSymbolicLinksSync()
 ```
 
-Resolves the path of a file system object relative to the current working directory.
+解析某个文件系统对象相对于当前工作目录的路径。
 
-Resolves all symbolic links on the path and resolves all `..` and `.` path segments.
+解析路径上的所有符号链接，并解析所有 `..` 和 `.` 路径段。
 
-[resolveSymbolicLinksSync] uses the operating system's native file system API to resolve the path, using the `realpath` function on linux and OS X, and the `GetFinalPathNameByHandle` function on Windows. If the path does not point to an existing file system object, `resolveSymbolicLinksSync` throws a `FileSystemException`.
+[resolveSymbolicLinksSync] 使用操作系统原生的文件系统 API 来解析路径：在 Linux 和 OS X 上使用 `realpath` 函数，在 Windows 上使用 `GetFinalPathNameByHandle` 函数。如果该路径未指向任何已存在的文件系统对象，`resolveSymbolicLinksSync` 将抛出 `FileSystemException`。
 
-On Windows the `..` segments are resolved _before_ resolving the symbolic link, and on other platforms the symbolic links are _resolved to their target_ before applying a `..` that follows.
+在 Windows 上，`..` 路径段会在解析符号链接_之前_被解析；而在其他平台上，符号链接会先_解析为其目标_，之后再处理后面的 `..`。
 
-To ensure the same behavior on all platforms resolve `..` segments before calling `resolveSymbolicLinksSync`. One way of doing this is with the [Uri] class:
+为确保在所有平台上行为一致，应在调用 `resolveSymbolicLinksSync` 之前先解析 `..` 路径段。一种实现方式是使用 [Uri] 类：
 
 ```dart
 var path = Uri.parse('.').resolveUri(Uri.file(input)).toFilePath();
@@ -323,9 +323,9 @@ var resolved = File(path).resolveSymbolicLinksSync();
 print(resolved);
 ```
 
-since `Uri.resolve` removes `..` segments. This will result in the Windows behavior.
+因为 `Uri.resolve` 会移除 `..` 路径段，这样做即可得到与 Windows 一致的行为。
 
-On Windows, a symbolic link is created as either a file link or a directory link. Attempting to resolve such a symbolic link requires the link type to match the type of the file system object that it points to, otherwise it throws a [PathAccessException].
+在 Windows 上，符号链接被创建为文件链接或目录链接两者之一。尝试解析此类符号链接时，要求链接的类型与其所指向的文件系统对象的类型一致，否则将抛出 [PathAccessException]。
 
 ### stat
 
@@ -333,15 +333,15 @@ On Windows, a symbolic link is created as either a file link or a directory link
 Future<FileStat> stat()
 ```
 
-Calls the operating system's `stat()` function on [path].
+对 [path] 调用操作系统的 `stat()` 函数。
 
-Identical to `FileStat.stat(this.path)`.
+与 `FileStat.stat(this.path)` 等效。
 
-Returns a `Future<FileStat>` object containing the data returned by `stat()`.
+返回一个 `Future<FileStat>` 对象，其中包含 `stat()` 返回的数据。
 
-If [path] is a symbolic link then it is resolved and results for the resulting file are returned.
+如果 [path] 是一个符号链接，则会先对其进行解析，并返回解析结果所指向文件的数据。
 
-If the call fails, completes the future with a [FileStat] object with `.type` set to [FileSystemEntityType.notFound] and the other fields invalid.
+若调用失败，将以一个 [FileStat] 对象完成该 future，其 `.type` 被设为 [FileSystemEntityType.notFound]，其余字段无效。
 
 ### statSync
 
@@ -349,15 +349,15 @@ If the call fails, completes the future with a [FileStat] object with `.type` se
 FileStat statSync()
 ```
 
-Synchronously calls the operating system's `stat()` function on [path].
+同步对 [path] 调用操作系统的 `stat()` 函数。
 
-Identical to `FileStat.statSync(this.path)`.
+与 `FileStat.statSync(this.path)` 等效。
 
-Returns a [FileStat] object containing the data returned by `stat()`.
+返回一个 [FileStat] 对象，其中包含 `stat()` 返回的数据。
 
-If [path] is a symbolic link then it is resolved and results for the resulting file are returned.
+如果 [path] 是一个符号链接，则会先对其进行解析，并返回解析结果所指向文件的数据。
 
-If the call fails, returns a [FileStat] object with `.type` set to [FileSystemEntityType.notFound] and the other fields invalid.
+若调用失败，返回一个 [FileStat] 对象，其 `.type` 被设为 [FileSystemEntityType.notFound]，其余字段无效。
 
 ### watch
 
@@ -368,26 +368,26 @@ Stream<FileSystemEvent> watch({
 })
 ```
 
-Start watching the [FileSystemEntity] for changes.
+开始监听此 [FileSystemEntity] 的变化。
 
-The implementation uses platform-dependent event-based APIs for receiving file-system notifications, thus behavior depends on the platform.
+其实现使用了各平台专属的、基于事件的 API 来接收文件系统通知，因此具体行为因平台而异。
 
-- `Windows`: Uses `ReadDirectoryChangesW`. The implementation only supports watching directories. Recursive watching is supported.
-- `Linux`: Uses `inotify`. The implementation supports watching both files and directories. Recursive watching is not supported. Note: When watching files directly, delete events might not happen as expected.
-- `OS X`: Uses the [File System Events API](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/TechnologyOverview/TechnologyOverview.html). The implementation supports watching both files and directories. Recursive watching is supported. This API has several limitations:
+- `Windows`：使用 `ReadDirectoryChangesW`。此实现仅支持监听目录，支持递归监听。
+- `Linux`：使用 `inotify`。此实现同时支持监听文件和目录，不支持递归监听。注意：直接监听文件时，删除事件可能不会按预期触发。
+- `OS X`：使用 [File System Events API](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/TechnologyOverview/TechnologyOverview.html)。此实现同时支持监听文件和目录，支持递归监听。此 API 存在以下几个限制：
 
-- Changes that occurred shortly _before_ the [watch] method was called may still appear in the [Stream].
-- Changes that occur in a short period of time may arrive out-of-order.
-- Multiple changes made in a single directory may be coalesced into a single `FileSystemEvent`.
+- 在调用 [watch] 方法_之前_不久发生的变化，仍可能出现在返回的 [Stream] 中。
+- 在短时间内发生的多个变化，到达顺序可能是乱序的。
+- 在同一目录中进行的多次变更，可能会被合并为单个 `FileSystemEvent`。
 
-The system will start listening for events once the returned [Stream] is being listened to, not when the call to [watch] is issued.
+只有当返回的 [Stream] 被监听时，系统才会开始监听事件，而不是在调用 [watch] 时就开始。
 
-The returned value is an endless broadcast [Stream], that only stops when one of the following happens:
+返回值是一个永不结束的广播 [Stream]，只有在以下情况之一发生时才会停止：
 
-- The [Stream] is canceled, e.g. by calling `cancel` on the [StreamSubscription].
-- The [FileSystemEntity] being watched is deleted.
-- System Watcher exits unexpectedly. e.g. On `Windows` this happens when buffer that receive events from `ReadDirectoryChangesW` overflows.
+- 该 [Stream] 被取消，例如通过在 [StreamSubscription] 上调用 `cancel`。
+- 被监听的 [FileSystemEntity] 被删除。
+- 系统监视器（System Watcher）意外退出。例如，在 `Windows` 上，当接收 `ReadDirectoryChangesW` 事件的缓冲区溢出时会发生这种情况。
 
-Use `events` to specify what events to listen for. The constants in [FileSystemEvent] can be or'ed together to mix events. Default is [FileSystemEvent.all].
+使用 `events` 指定要监听的事件类型。可以将 [FileSystemEvent] 中的常量进行“或”运算来组合多种事件，默认值为 [FileSystemEvent.all]。
 
-A move event may be reported as separate delete and create events.
+一次移动（move）事件可能会被报告为一对独立的删除事件和创建事件。

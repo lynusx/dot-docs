@@ -3,21 +3,21 @@ title: ByteData
 slug: ByteData-class
 ---
 
-A fixed-length, random-access sequence of bytes that also provides random and unaligned access to the fixed-width integers and floating point numbers represented by those bytes.
+一个定长的、可随机访问的字节序列，同时也支持随机、非对齐地访问这些字节所表示的定宽整数和浮点数。
 
-`ByteData` may be used to pack and unpack data from external sources (such as networks or files systems), and to process large quantities of numerical data more efficiently than would be possible with ordinary [List] implementations. `ByteData` can save space, by eliminating the need for object headers, and time, by eliminating the need for data copies.
+`ByteData` 可用于从外部数据源（如网络或文件系统）打包与解包数据，并能比普通的 [List] 实现更高效地处理大量数值数据。`ByteData` 无需对象头，因而可以节省空间；也无需复制数据，因而可以节省时间。
 
-If data comes in as bytes, they can be converted to `ByteData` by sharing the same buffer.
+如果数据以字节形式传入，可以通过共享同一缓冲区将其转换为 `ByteData`。
 
 ```dart
 Uint8List bytes = ...;
 var blob = ByteData.sublistView(bytes);
-if (blob.getUint32(0, Endian.little) == 0x04034b50) { // Zip file marker
+if (blob.getUint32(0, Endian.little) == 0x04034b50) { // Zip 文件标记
   ...
 }
 ```
 
-Finally, `ByteData` may be used to intentionally reinterpret the bytes representing one arithmetic type as another. For example this code fragment determine what 32-bit signed integer is represented by the bytes of a 32-bit floating point number (both stored as big endian):
+此外，`ByteData` 还可用于有意地将某种算术类型的字节重新解释为另一种类型。例如，下面的代码片段确定了一个 32 位浮点数（大端存储）的字节所表示的 32 位有符号整数是什么：
 
 ```dart
 var bdata = ByteData(8);
@@ -25,7 +25,7 @@ bdata.setFloat32(0, 3.04);
 int huh = bdata.getInt32(0); // 0x40428f5c
 ```
 
-It is a compile-time error for a class to attempt to extend or implement `ByteData`.
+如果某个类尝试继承或实现 `ByteData`，则会产生编译时错误。
 
 ## 构造函数
 
@@ -35,7 +35,7 @@ It is a compile-time error for a class to attempt to extend or implement `ByteDa
 ByteData(int length)
 ```
 
-Creates a [ByteData] of the specified length (in elements), all of whose bytes are initially zero.
+创建一个指定长度（以元素为单位）的 [ByteData]，其所有字节初始值均为 0。
 
 ### sublistView
 
@@ -43,17 +43,17 @@ Creates a [ByteData] of the specified length (in elements), all of whose bytes a
 ByteData.sublistView(TypedData data, [int start = 0, int? end])
 ```
 
-Creates a [ByteData] view on a range of elements of [data].
+为 [data] 的某个元素范围创建一个 [ByteData] 视图。
 
-Creates a view on the range of `data.buffer` which corresponds to the elements of [data] from [start] until [end]. If [data] is a typed data list, like [Uint16List], then the view is on the bytes of the elements with indices from [start] until [end]. If [data] is a [ByteData], it's treated like a list of bytes.
+为 `data.buffer` 中对应 [data] 从 [start] 到 [end] 之间元素的范围创建一个视图。如果 [data] 是类型化数据列表（如 [Uint16List]），则该视图作用于索引从 [start] 到 [end] 的这些元素所占的字节；如果 [data] 是 [ByteData]，则将其视为字节列表处理。
 
-If provided, [start] and [end] must satisfy
+如果提供了 [start] 和 [end]，则二者必须满足
 
 0 &le; `start` &le; `end` &le; _elementCount_
 
-where _elementCount_ is the number of elements in [data], which is the same as the [List.length] of a typed data list.
+其中 _elementCount_ 是 [data] 中的元素个数，对于类型化数据列表，该值与 [List.length] 相同。
 
-If omitted, [start] defaults to zero and [end] to _elementCount_.
+如果省略，[start] 默认值为 0，[end] 默认值为 _elementCount_。
 
 ### view
 
@@ -61,25 +61,25 @@ If omitted, [start] defaults to zero and [end] to _elementCount_.
 ByteData.view(ByteBuffer buffer, [int offsetInBytes = 0, int? length])
 ```
 
-Creates an [ByteData] _view_ of the specified region in [buffer].
+创建 [buffer] 中指定区域的 [ByteData] _视图_。
 
-Changes in the [ByteData] will be visible in the byte buffer and vice versa. If the [offsetInBytes] index of the region is not specified, it defaults to zero (the first byte in the byte buffer). If the length is not provided, the view extends to the end of the byte buffer.
+对 [ByteData] 所做的更改会反映到字节缓冲区中，反之亦然。如果未指定该区域的 [offsetInBytes] 索引，则默认值为 0（即字节缓冲区中的第一个字节）；如果未提供长度，则该视图将延伸到字节缓冲区的末尾。
 
-The [offsetInBytes] and [length] must be non-negative, and [offsetInBytes] + [length] must be less than or equal to the length of [buffer].
+[offsetInBytes] 和 [length] 都不能为负数，并且 [offsetInBytes] + [length] 必须小于或等于 [buffer] 的长度。
 
-Note that when creating a view from a [TypedData] list or byte data, that list or byte data may itself be a view on a larger buffer with a [TypedData.offsetInBytes] greater than zero. Merely doing `ByteData.view(other.buffer, 0, count)` may not point to the bytes you intended. Instead you may need to do:
+请注意，从 [TypedData] 列表或字节数据创建视图时，该列表或字节数据本身可能就是某个更大缓冲区上的一个视图，且其 [TypedData.offsetInBytes] 大于 0。仅仅执行 `ByteData.view(other.buffer, 0, count)` 可能无法指向你想要的字节。此时你可能需要改为：
 
 ```dart
 ByteData.view(other.buffer, other.offsetInBytes, count)
 ```
 
-Alternatively, use [ByteData.sublistView] which includes this computation:
+或者，也可以使用 [ByteData.sublistView]，它已经包含了这一计算：
 
 ```dart
 ByteData.sublistView(other, 0, count);
 ```
 
-(The third argument is an end index rather than a length, so if you start from a position greater than zero, you need not reduce the count correspondingly).
+（第三个参数是结束索引而不是长度，所以如果起始位置大于 0，也不需要相应地减少 count）。
 
 ## 实例方法
 
@@ -89,7 +89,7 @@ ByteData.sublistView(other, 0, count);
 ByteData asUnmodifiableView()
 ```
 
-A read-only view of this [ByteData].
+此 [ByteData] 的只读视图。
 
 ### getFloat32
 
@@ -97,9 +97,9 @@ A read-only view of this [ByteData].
 double getFloat32(int byteOffset, [Endian endian = Endian.big])
 ```
 
-The floating point number represented by the four bytes at the specified [byteOffset] in this object, in IEEE 754 single-precision binary floating-point format (binary32).
+此对象中从指定 [byteOffset] 开始的 4 个字节所表示的浮点数，采用 IEEE 754 单精度二进制浮点数格式（binary32）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 4` 必须小于或等于此对象的长度。
 
 ### getFloat64
 
@@ -107,9 +107,9 @@ The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or
 double getFloat64(int byteOffset, [Endian endian = Endian.big])
 ```
 
-The floating point number represented by the eight bytes at the specified [byteOffset] in this object, in IEEE 754 double-precision binary floating-point format (binary64).
+此对象中从指定 [byteOffset] 开始的 8 个字节所表示的浮点数，采用 IEEE 754 双精度二进制浮点数格式（binary64）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 8` 必须小于或等于此对象的长度。
 
 ### getInt16
 
@@ -117,11 +117,11 @@ The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or
 int getInt16(int byteOffset, [Endian endian = Endian.big])
 ```
 
-The (possibly negative) integer represented by the two bytes at the specified [byteOffset] in this object, in two's complement binary form.
+此对象中从指定 [byteOffset] 开始的 2 个字节以二进制补码形式所表示的（可能为负的）整数。
 
-The return value will be between -2<sup>15</sup> and 2<sup>15</sup> - 1, inclusive.
+返回值的范围为 -2<sup>15</sup> 至 2<sup>15</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 2` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 2` 必须小于或等于此对象的长度。
 
 ### getInt32
 
@@ -129,11 +129,11 @@ The [byteOffset] must be non-negative, and `byteOffset + 2` must be less than or
 int getInt32(int byteOffset, [Endian endian = Endian.big])
 ```
 
-The (possibly negative) integer represented by the four bytes at the specified [byteOffset] in this object, in two's complement binary form.
+此对象中从指定 [byteOffset] 开始的 4 个字节以二进制补码形式所表示的（可能为负的）整数。
 
-The return value will be between -2<sup>31</sup> and 2<sup>31</sup> - 1, inclusive.
+返回值的范围为 -2<sup>31</sup> 至 2<sup>31</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 4` 必须小于或等于此对象的长度。
 
 ### getInt64
 
@@ -141,11 +141,11 @@ The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or
 int getInt64(int byteOffset, [Endian endian = Endian.big])
 ```
 
-The (possibly negative) integer represented by the eight bytes at the specified [byteOffset] in this object, in two's complement binary form.
+此对象中从指定 [byteOffset] 开始的 8 个字节以二进制补码形式所表示的（可能为负的）整数。
 
-The return value will be between -2<sup>63</sup> and 2<sup>63</sup> - 1, inclusive.
+返回值的范围为 -2<sup>63</sup> 至 2<sup>63</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 8` 必须小于或等于此对象的长度。
 
 ### getInt8
 
@@ -153,11 +153,11 @@ The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or
 int getInt8(int byteOffset)
 ```
 
-The (possibly negative) integer represented by the byte at the specified [byteOffset] in this object, in two's complement binary representation.
+此对象中指定 [byteOffset] 处的字节以二进制补码形式所表示的（可能为负的）整数。
 
-The return value will be between -128 and 127, inclusive.
+返回值的范围为 -128 至 127（含两端）。
 
-The [byteOffset] must be non-negative, and less than the length of this object.
+[byteOffset] 不能为负数，且必须小于此对象的长度。
 
 ### getUint16
 
@@ -165,11 +165,11 @@ The [byteOffset] must be non-negative, and less than the length of this object.
 int getUint16(int byteOffset, [Endian endian = Endian.big])
 ```
 
-The positive integer represented by the two bytes starting at the specified [byteOffset] in this object, in unsigned binary form.
+此对象中从指定 [byteOffset] 开始的 2 个字节以无符号二进制形式所表示的正整数。
 
-The return value will be between 0 and 2<sup>16</sup> - 1, inclusive.
+返回值的范围为 0 至 2<sup>16</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 2` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 2` 必须小于或等于此对象的长度。
 
 ### getUint32
 
@@ -177,11 +177,11 @@ The [byteOffset] must be non-negative, and `byteOffset + 2` must be less than or
 int getUint32(int byteOffset, [Endian endian = Endian.big])
 ```
 
-The positive integer represented by the four bytes starting at the specified [byteOffset] in this object, in unsigned binary form.
+此对象中从指定 [byteOffset] 开始的 4 个字节以无符号二进制形式所表示的正整数。
 
-The return value will be between 0 and 2<sup>32</sup> - 1, inclusive.
+返回值的范围为 0 至 2<sup>32</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 4` 必须小于或等于此对象的长度。
 
 ### getUint64
 
@@ -189,11 +189,11 @@ The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or
 int getUint64(int byteOffset, [Endian endian = Endian.big])
 ```
 
-The positive integer represented by the eight bytes starting at the specified [byteOffset] in this object, in unsigned binary form.
+此对象中从指定 [byteOffset] 开始的 8 个字节以无符号二进制形式所表示的正整数。
 
-The return value will be between 0 and 2<sup>64</sup> - 1, inclusive.
+返回值的范围为 0 至 2<sup>64</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 8` 必须小于或等于此对象的长度。
 
 ### getUint8
 
@@ -201,11 +201,11 @@ The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or
 int getUint8(int byteOffset)
 ```
 
-The positive integer represented by the byte at the specified [byteOffset] in this object, in unsigned binary form.
+此对象中指定 [byteOffset] 处的字节以无符号二进制形式所表示的正整数。
 
-The return value will be between 0 and 255, inclusive.
+返回值的范围为 0 至 255（含两端）。
 
-The [byteOffset] must be non-negative, and less than the length of this object.
+[byteOffset] 不能为负数，且必须小于此对象的长度。
 
 ### setFloat32
 
@@ -217,11 +217,11 @@ void setFloat32(
 ])
 ```
 
-Sets the four bytes starting at the specified [byteOffset] in this object to the IEEE 754 single-precision binary floating-point (binary32) representation of the specified [value].
+将此对象中从指定 [byteOffset] 开始的 4 个字节设置为指定 [value] 的 IEEE 754 单精度二进制浮点数（binary32）表示形式。
 
-**Note that this method can lose precision.** The input [value] is a 64-bit floating point value, which will be converted to 32-bit floating point value by IEEE 754 rounding rules before it is stored. If [value] cannot be represented exactly as a binary32, it will be converted to the nearest binary32 value. If two binary32 values are equally close, the one whose least significant bit is zero will be used. Note that finite (but large) values can be converted to infinity, and small non-zero values can be converted to zero.
+**请注意，此方法可能会损失精度。** 输入的 [value] 是一个 64 位浮点值，在存储之前会按照 IEEE 754 舍入规则转换为 32 位浮点值。如果 [value] 无法精确表示为 binary32，则会转换为最接近的 binary32 值；如果有两个 binary32 值同样接近，则使用最低有效位为 0 的那个。需要注意的是，有限（但很大）的值可能会转换为无穷大，而很小的非零值可能会转换为 0。
 
-The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 4` 必须小于或等于此对象的长度。
 
 ### setFloat64
 
@@ -233,9 +233,9 @@ void setFloat64(
 ])
 ```
 
-Sets the eight bytes starting at the specified [byteOffset] in this object to the IEEE 754 double-precision binary floating-point (binary64) representation of the specified [value].
+将此对象中从指定 [byteOffset] 开始的 8 个字节设置为指定 [value] 的 IEEE 754 双精度二进制浮点数（binary64）表示形式。
 
-The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 8` 必须小于或等于此对象的长度。
 
 ### setInt16
 
@@ -247,11 +247,11 @@ void setInt16(
 ])
 ```
 
-Sets the two bytes starting at the specified [byteOffset] in this object to the two's complement binary representation of the specified [value], which must fit in two bytes.
+将此对象中从指定 [byteOffset] 开始的 2 个字节设置为指定 [value] 的二进制补码表示形式，[value] 必须能放入 2 个字节。
 
-In other words, [value] must lie between -2<sup>15</sup> and 2<sup>15</sup> - 1, inclusive.
+换句话说，[value] 的取值范围必须为 -2<sup>15</sup> 至 2<sup>15</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 2` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 2` 必须小于或等于此对象的长度。
 
 ### setInt32
 
@@ -263,11 +263,11 @@ void setInt32(
 ])
 ```
 
-Sets the four bytes starting at the specified [byteOffset] in this object to the two's complement binary representation of the specified [value], which must fit in four bytes.
+将此对象中从指定 [byteOffset] 开始的 4 个字节设置为指定 [value] 的二进制补码表示形式，[value] 必须能放入 4 个字节。
 
-In other words, [value] must lie between -2<sup>31</sup> and 2<sup>31</sup> - 1, inclusive.
+换句话说，[value] 的取值范围必须为 -2<sup>31</sup> 至 2<sup>31</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 4` 必须小于或等于此对象的长度。
 
 ### setInt64
 
@@ -279,11 +279,11 @@ void setInt64(
 ])
 ```
 
-Sets the eight bytes starting at the specified [byteOffset] in this object to the two's complement binary representation of the specified [value], which must fit in eight bytes.
+将此对象中从指定 [byteOffset] 开始的 8 个字节设置为指定 [value] 的二进制补码表示形式，[value] 必须能放入 8 个字节。
 
-In other words, [value] must lie between -2<sup>63</sup> and 2<sup>63</sup> - 1, inclusive.
+换句话说，[value] 的取值范围必须为 -2<sup>63</sup> 至 2<sup>63</sup> - 1（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 8` 必须小于或等于此对象的长度。
 
 ### setInt8
 
@@ -291,11 +291,11 @@ The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or
 void setInt8(int byteOffset, int value)
 ```
 
-Sets the byte at the specified [byteOffset] in this object to the two's complement binary representation of the specified [value], which must fit in a single byte.
+将此对象中指定 [byteOffset] 处的字节设置为指定 [value] 的二进制补码表示形式，[value] 必须能放入单个字节。
 
-In other words, [value] must be between -128 and 127, inclusive.
+换句话说，[value] 必须在 -128 至 127 之间（含两端）。
 
-The [byteOffset] must be non-negative, and less than the length of this object.
+[byteOffset] 不能为负数，且必须小于此对象的长度。
 
 ### setUint16
 
@@ -307,11 +307,11 @@ void setUint16(
 ])
 ```
 
-Sets the two bytes starting at the specified [byteOffset] in this object to the unsigned binary representation of the specified [value], which must fit in two bytes.
+将此对象中从指定 [byteOffset] 开始的 2 个字节设置为指定 [value] 的无符号二进制表示形式，[value] 必须能放入 2 个字节。
 
-In other words, [value] must be between 0 and 2<sup>16</sup> - 1, inclusive.
+换句话说，[value] 必须在 0 至 2<sup>16</sup> - 1 之间（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 2` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 2` 必须小于或等于此对象的长度。
 
 ### setUint32
 
@@ -323,11 +323,11 @@ void setUint32(
 ])
 ```
 
-Sets the four bytes starting at the specified [byteOffset] in this object to the unsigned binary representation of the specified [value], which must fit in four bytes.
+将此对象中从指定 [byteOffset] 开始的 4 个字节设置为指定 [value] 的无符号二进制表示形式，[value] 必须能放入 4 个字节。
 
-In other words, [value] must be between 0 and 2<sup>32</sup> - 1, inclusive.
+换句话说，[value] 必须在 0 至 2<sup>32</sup> - 1 之间（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 4` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 4` 必须小于或等于此对象的长度。
 
 ### setUint64
 
@@ -339,11 +339,11 @@ void setUint64(
 ])
 ```
 
-Sets the eight bytes starting at the specified [byteOffset] in this object to the unsigned binary representation of the specified [value], which must fit in eight bytes.
+将此对象中从指定 [byteOffset] 开始的 8 个字节设置为指定 [value] 的无符号二进制表示形式，[value] 必须能放入 8 个字节。
 
-In other words, [value] must be between 0 and 2<sup>64</sup> - 1, inclusive.
+换句话说，[value] 必须在 0 至 2<sup>64</sup> - 1 之间（含两端）。
 
-The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or equal to the length of this object.
+[byteOffset] 不能为负数，并且 `byteOffset + 8` 必须小于或等于此对象的长度。
 
 ### setUint8
 
@@ -351,8 +351,9 @@ The [byteOffset] must be non-negative, and `byteOffset + 8` must be less than or
 void setUint8(int byteOffset, int value)
 ```
 
-Sets the byte at the specified [byteOffset] in this object to the unsigned binary representation of the specified [value], which must fit in a single byte.
+将此对象中指定 [byteOffset] 处的字节设置为指定 [value] 的无符号二进制表示形式，[value] 必须能放入单个字节。
 
-In other words, [value] must be between 0 and 255, inclusive.
+换句话说，[value] 必须在 0 至 255 之间（含两端）。
 
-The [byteOffset] must be non-negative, and less than the length of this object.
+[byteOffset] 不能为负数，且必须小于此对象的长度。
+</content>

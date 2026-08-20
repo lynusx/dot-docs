@@ -7,4 +7,4 @@ slug: TimelineSyncFunction-typedef
 typedef TimelineSyncFunction<T> = T Function()
 ```
 
-A typedef for the function argument to [Timeline.timeSync].
+[Timeline.timeSync] 函数参数的类型定义。

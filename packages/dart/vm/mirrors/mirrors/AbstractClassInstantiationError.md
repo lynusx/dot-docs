@@ -3,4 +3,4 @@ title: AbstractClassInstantiationError
 slug: AbstractClassInstantiationError-class
 ---
 
-Error thrown when trying to instantiate an abstract class.
+尝试实例化抽象类时抛出的错误。

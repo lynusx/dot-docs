@@ -3,9 +3,9 @@ title: JsonCyclicError
 slug: JsonCyclicError-class
 ---
 
-Reports that an object could not be stringified due to cyclic references.
+报告由于存在循环引用而无法将对象字符串化。
 
-An object that references itself cannot be serialized by [JsonCodec.encode]/[JsonEncoder.convert]. When the cycle is detected, a [JsonCyclicError] is thrown.
+自我引用的对象无法通过 [JsonCodec.encode]/[JsonEncoder.convert] 进行序列化。检测到循环引用时，会抛出 [JsonCyclicError]。
 
 ## 构造函数
 
@@ -15,4 +15,4 @@ An object that references itself cannot be serialized by [JsonCodec.encode]/[Jso
 JsonCyclicError(super.object)
 ```
 
-The first object that was detected as part of a cycle.
+检测到的循环中第一个对象。

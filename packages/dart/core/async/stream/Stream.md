@@ -3,11 +3,11 @@ title: Stream
 slug: Stream-class
 ---
 
-A source of asynchronous data events.
+异步数据事件的来源。
 
-A Stream provides a way to receive a sequence of events. Each event is either a data event, also called an _element_ of the stream, or an error event, which is a notification that something has failed. When a stream has emitted all its events, a single "done" event notifies the listener that the end has been reached.
+Stream 提供了一种接收事件序列的方式。每个事件要么是数据事件（也称为流的 _元素_），要么是错误事件（用于通知发生了某种失败）。当流发出了所有事件后，一个单独的 "done" 事件会通知监听器：流已经结束。
 
-You produce a stream by calling an `async*` function, which then returns a stream. Consuming that stream will lead the function to emit events until it ends, and the stream closes. You consume a stream either using an `await for` loop, which is available inside an `async` or `async*` function, or by forwarding its events directly using `yield*` inside an `async*` function. Example:
+调用一个 `async*` 函数即可产生一个流，该函数会返回一个流。消费该流会促使函数不断发出事件，直到函数结束、流随之关闭。你可以使用 `await for` 循环来消费流（该循环只能用在 `async` 或 `async*` 函数内部），也可以在 `async*` 函数内部使用 `yield*` 直接转发其事件。示例：
 
 ```dart
 Stream<T> optionalMap<T>(
@@ -22,37 +22,37 @@ Stream<T> optionalMap<T>(
 }
 ```
 
-When this function is called, it immediately returns a `Stream<T>` object. Then nothing further happens until someone tries to consume that stream. At that point, the body of the `async*` function starts running. If the `convert` function was omitted, the `yield*` will listen to the `source` stream and forward all events, date and errors, to the returned stream. When the `source` stream closes, the `yield*` is done, and the `optionalMap` function body ends too. This closes the returned stream. If a `convert` _is_ supplied, the function instead listens on the source stream and enters an `await for` loop which repeatedly waits for the next data event. On a data event, it calls `convert` with the value and emits the result on the returned stream. If no error events are emitted by the `source` stream, the loop ends when the `source` stream does, then the `optionalMap` function body completes, which closes the returned stream. On an error event from the `source` stream, the `await for` re-throws that error, which breaks the loop. The error then reaches the end of the `optionalMap` function body, since it's not caught. That makes the error be emitted on the returned stream, which then closes.
+调用该函数会立即返回一个 `Stream<T>` 对象。此后不会发生任何其他动作，直到有人尝试消费这个流。届时，`async*` 函数体才会开始运行。如果省略了 `convert` 函数，`yield*` 会监听 `source` 流，并将其所有事件（包括数据和错误）转发到返回的流上。当 `source` 流关闭时，`yield*` 结束，`optionalMap` 函数体也随之结束，这会关闭返回的流。如果 _确实_ 提供了 `convert`，函数则会改为监听源流，并进入一个 `await for` 循环，反复等待下一个数据事件。每当出现数据事件，函数就会用该值调用 `convert`，并将结果发送到返回的流上。如果 `source` 流没有发出任何错误事件，循环会在 `source` 流结束时一并结束，随后 `optionalMap` 函数体完成，返回的流也随之关闭。如果 `source` 流发出了错误事件，`await for` 会重新抛出该错误，从而跳出循环。由于该错误未被捕获，它会一直传播到 `optionalMap` 函数体的末尾，导致该错误被发送到返回的流上，随后流关闭。
 
-The `Stream` class also provides functionality which allows you to manually listen for events from a stream, or to convert a stream into another stream or into a future.
+`Stream` 类还提供了一些功能，让你可以手动监听流中的事件，或者将一个流转换为另一个流，或转换为一个 Future。
 
-The [forEach] function corresponds to the `await for` loop, just as [Iterable.forEach] corresponds to a normal `for`/`in` loop. Like the loop, it will call a function for each data event and break on an error.
+[forEach] 函数对应于 `await for` 循环，正如 [Iterable.forEach] 对应于普通的 `for`/`in` 循环一样。与循环类似，它会为每个数据事件调用一个函数，并在出现错误时中断。
 
-The more low-level [listen] method is what every other method is based on. You call `listen` on a stream to tell it that you want to receive events, and to register the callbacks which will receive those events. When you call `listen`, you receive a [StreamSubscription] object which is the active object providing the events, and which can be used to stop listening again, or to temporarily pause events from the subscription.
+更底层的 [listen] 方法是其他所有方法的基础。在流上调用 `listen`，就是告诉它你想要接收事件，并注册用来接收这些事件的回调函数。调用 `listen` 后，你会得到一个 [StreamSubscription] 对象，它是提供事件的活动对象，既可用于停止监听，也可用于临时暂停该订阅的事件。
 
-There are two kinds of streams: "Single-subscription" streams and "broadcast" streams.
+流分为两种："单订阅"流和"广播"流。
 
-_A single-subscription stream_ allows only a single listener during the whole lifetime of the stream. It doesn't start generating events until it has a listener, and it stops sending events when the listener is unsubscribed, even if the source of events could still provide more. The stream created by an `async*` function is a single-subscription stream, but each call to the function creates a new such stream.
+_单订阅流_ 在整个生命周期中只允许有一个监听器。它在拥有监听器之前不会开始产生事件，并且在监听器取消订阅后就会停止发送事件，即便事件源仍然可以继续提供更多事件。`async*` 函数创建的流就是单订阅流，但每次调用该函数都会创建一个新的此类流。
 
-Listening twice on a single-subscription stream is not allowed, even after the first subscription has been canceled.
+不允许对单订阅流监听两次，即使第一个订阅已经被取消也不行。
 
-Single-subscription streams are generally used for streaming chunks of larger contiguous data, like file I/O.
+单订阅流通常用于流式传输较大连续数据的分块，例如文件 I/O。
 
-_A broadcast stream_ allows any number of listeners, and it fires its events when they are ready, whether there are listeners or not.
+_广播流_ 允许任意数量的监听器，并且无论是否存在监听器，只要事件准备就绪就会触发。
 
-Broadcast streams are used for independent events/observers.
+广播流用于独立的事件/观察者场景。
 
-If several listeners want to listen to a single-subscription stream, use [asBroadcastStream] to create a broadcast stream on top of the non-broadcast stream.
+如果多个监听器想要监听同一个单订阅流，可以使用 [asBroadcastStream] 在这个非广播流之上创建一个广播流。
 
-On either kind of stream, stream transformations, such as [where] and [skip], return the same type of stream as the one the method was called on, unless otherwise noted.
+无论哪种流，诸如 [where] 和 [skip] 这类流转换方法，除非另有说明，都会返回与调用该方法的流相同类型的流。
 
-When an event is fired, the listener(s) at that time will receive the event. If a listener is added to a broadcast stream while an event is being fired, that listener will not receive the event currently being fired. If a listener is canceled, it immediately stops receiving events. Listening on a broadcast stream can be treated as listening on a new stream containing only the events that have not yet been emitted when the [listen] call occurs. For example the [first] getter listens to the stream, then returns the first event that listener receives. This is not necessarily the first even emitted by the stream, but the first of the _remaining_ events of the broadcast stream.
+当一个事件被触发时，此时存在的监听器都会收到该事件。如果在事件触发过程中向广播流添加了一个监听器，该监听器不会收到当前正在触发的这个事件。如果某个监听器被取消，它会立即停止接收事件。监听广播流可以看作是监听一个新的流，这个新流只包含调用 [listen] 时尚未发出的那些事件。例如，[first] 获取器会监听该流，然后返回该监听器收到的第一个事件——这不一定是流发出的第一个事件，而是广播流 _剩余_ 事件中的第一个。
 
-When the "done" event is fired, subscribers are unsubscribed before receiving the event. After the event has been sent, the stream has no subscribers. Adding new subscribers to a broadcast stream after this point is allowed, but they will just receive a new "done" event as soon as possible.
+当 "done" 事件被触发时，订阅者会先被取消订阅，然后才收到该事件。事件发送完毕后，流将不再拥有任何订阅者。此时仍然允许向广播流添加新的订阅者，但它们只会尽快收到一个新的 "done" 事件。
 
-Stream subscriptions always respect "pause" requests. If necessary they need to buffer their input, but often, and preferably they can simply request their input to pause too.
+流的订阅始终会遵从"暂停"请求。如有必要，它们需要缓冲自己的输入；但通常情况下，更理想的做法是让它们直接请求把自己的输入也一并暂停。
 
-The default implementation of [isBroadcast] returns false. A broadcast stream inheriting from [Stream] must override [isBroadcast] to return `true` if it wants to signal that it behaves like a broadcast stream.
+[isBroadcast] 的默认实现返回 `false`。继承自 [Stream] 的广播流如果想表明自己具有广播流的行为，必须重写 [isBroadcast]，使其返回 `true`。
 
 ## 构造函数
 
@@ -62,11 +62,11 @@ The default implementation of [isBroadcast] returns false. A broadcast stream in
 const Stream.empty({@Since("3.2") bool broadcast})
 ```
 
-Creates an empty broadcast stream.
+创建一个空的广播流。
 
-This is a stream which does nothing except sending a done event when it's listened to.
+这个流除了在被监听时发送一个 done 事件之外，不做任何其他事情。
 
-Example:
+示例：
 
 ```dart
 const stream = Stream.empty();
@@ -80,9 +80,9 @@ stream.listen(
 );
 ```
 
-The stream defaults to being a broadcast stream, as reported by [isBroadcast]. This value can be changed by passing `false` as the [broadcast] parameter, which defaults to `true`.
+该流默认是广播流，这一点可以通过 [isBroadcast] 反映出来。可以通过给 [broadcast] 参数传入 `false` 来更改这一行为，该参数默认为 `true`。
 
-The stream can be listened to more than once, whether it reports itself as broadcast or not.
+无论该流是否报告自己为广播流，都可以被多次监听。
 
 ### error
 
@@ -90,11 +90,11 @@ The stream can be listened to more than once, whether it reports itself as broad
 Stream.error(Object error, [StackTrace? stackTrace])
 ```
 
-Creates a stream which emits a single error event before completing.
+创建一个流，它会先发出一个错误事件，然后完成。
 
-This stream emits a single error event of [error] and [stackTrace] and then completes with a done event.
+该流会发出一个包含 [error] 和 [stackTrace] 的单个错误事件，然后以一个 done 事件结束。
 
-Example:
+示例：
 
 ```dart
 Future<void> tryThings(Stream<int> data) async {
@@ -106,10 +106,10 @@ Future<void> tryThings(Stream<int> data) async {
     print(e);
   }
 }
-tryThings(Stream<int>.error('Error')); // prints "Error".
+tryThings(Stream<int>.error('Error')); // 打印 "Error"。
 ```
 
-The returned stream is effectively equivalent to one created by `Future<T>.error(error, stackTrace).asStream()`, by or `(() async* { throw error; } ())`, except that you can control the stack trace as well.
+返回的流实际上等价于用 `Future<T>.error(error, stackTrace).asStream()`，或者用 `(() async* { throw error; } ())` 创建的流，区别在于你还可以控制堆栈跟踪信息。
 
 ### eventTransformed
 
@@ -120,13 +120,13 @@ Stream.eventTransformed(
 )
 ```
 
-Creates a stream where all events of an existing stream are piped through a sink-transformation.
+创建一个流，其中已有流的所有事件都会通过一次 sink 转换进行传递。
 
-The given [mapSink] closure is invoked when the returned stream is listened to. All events from the [source] are added into the event sink that is returned from the invocation. The transformation puts all transformed events into the sink the [mapSink] closure received during its invocation. Conceptually the [mapSink] creates a transformation pipe with the input sink being the returned [EventSink] and the output sink being the sink it received.
+当返回的流被监听时，会调用给定的 [mapSink] 闭包。来自 [source] 的所有事件都会被添加到该闭包调用后返回的事件 sink 中。转换过程会把所有转换后的事件放入 [mapSink] 闭包在调用时收到的那个 sink 中。从概念上讲，[mapSink] 创建了一条转换管道：输入端是返回的 [EventSink]，输出端则是它接收到的那个 sink。
 
-This constructor is frequently used to build transformers.
+这个构造函数常用于构建转换器（transformer）。
 
-Example use for a duplicating transformer:
+用于构建"复制"转换器的示例：
 
 ```dart
 class DuplicationSink implements EventSink<String> {
@@ -143,7 +143,7 @@ class DuplicationSink implements EventSink<String> {
 }
 
 class DuplicationTransformer extends StreamTransformerBase<String, String> {
-  // Some generic types omitted for brevity.
+  // 为简洁起见，省略了部分泛型类型。
   Stream bind(Stream stream) => Stream<String>.eventTransformed(
       stream,
       (EventSink sink) => DuplicationSink(sink));
@@ -152,7 +152,7 @@ class DuplicationTransformer extends StreamTransformerBase<String, String> {
 stringStream.transform(DuplicationTransformer());
 ```
 
-The resulting stream is a broadcast stream if [source] is.
+如果 [source] 是广播流，那么结果流也会是广播流。
 
 ### fromFuture
 
@@ -160,11 +160,11 @@ The resulting stream is a broadcast stream if [source] is.
 Stream.fromFuture(Future<T> future)
 ```
 
-Creates a new single-subscription stream from the future.
+根据给定的 future 创建一个新的单订阅流。
 
-When the future completes, the stream will fire one event, either data or error, and then close with a done-event.
+当该 future 完成时，流会触发一个事件（数据事件或错误事件），然后以一个 done 事件关闭。
 
-Example:
+示例：
 
 ```dart
 Future<String> futureTask() async {
@@ -176,9 +176,9 @@ final stream = Stream<String>.fromFuture(futureTask());
 stream.listen(print,
     onDone: () => print('Done'), onError: print);
 
-// Outputs:
-// "Future complete" after 'futureTask' finished.
-// "Done" when stream completed.
+// 输出：
+// 'futureTask' 完成后输出 "Future complete"。
+// 流完成时输出 "Done"。
 ```
 
 ### fromFutures
@@ -187,17 +187,17 @@ stream.listen(print,
 Stream.fromFutures(Iterable<Future<T>> futures)
 ```
 
-Create a single-subscription stream from a group of futures.
+根据一组 future 创建一个单订阅流。
 
-The stream reports the results of the futures on the stream in the order in which the futures complete. Each future provides either a data event or an error event, depending on how the future completes.
+该流会按照各个 future 完成的顺序，在流上报告它们的结果。每个 future 会根据自身的完成方式，提供一个数据事件或一个错误事件。
 
-If some futures have already completed when `Stream.fromFutures` is called, their results will be emitted in some unspecified order.
+如果调用 `Stream.fromFutures` 时部分 future 已经完成，它们的结果会以不确定的顺序发出。
 
-When all futures have completed, the stream is closed.
+当所有 future 都完成后，流就会关闭。
 
-If [futures] is empty, the stream closes as soon as possible.
+如果 [futures] 为空，流会尽快关闭。
 
-Example:
+示例：
 
 ```dart
 Future<int> waitTask() async {
@@ -213,10 +213,10 @@ Future<String> doneTask() async {
 final stream = Stream<Object>.fromFutures([doneTask(), waitTask()]);
 stream.listen(print, onDone: () => print('Done'), onError: print);
 
-// Outputs:
-// 10 after 'waitTask' finished.
-// "Future complete" after 'doneTask' finished.
-// "Done" when stream completed.
+// 输出：
+// 'waitTask' 完成后输出 10。
+// 'doneTask' 完成后输出 "Future complete"。
+// 流完成时输出 "Done"。
 ```
 
 ### fromIterable
@@ -225,15 +225,15 @@ stream.listen(print, onDone: () => print('Done'), onError: print);
 Stream.fromIterable(Iterable<T> elements)
 ```
 
-Creates a stream that gets its data from [elements].
+创建一个流，其数据来自 [elements]。
 
-The iterable is iterated when the stream receives a listener, and stops iterating if the listener cancels the subscription, or if the [Iterator.moveNext] method returns `false` or throws. Iteration is suspended while the stream subscription is paused.
+当流拥有监听器时，会开始遍历这个可迭代对象；如果监听器取消了订阅，或者 [Iterator.moveNext] 方法返回 `false` 或抛出异常，遍历就会停止。当流的订阅被暂停时，遍历也会随之暂停。
 
-If calling [Iterator.moveNext] on `elements.iterator` throws, the stream emits that error and then it closes. If reading [Iterator.current] on `elements.iterator` throws, the stream emits that error, but keeps iterating.
+如果在 `elements.iterator` 上调用 [Iterator.moveNext] 抛出异常，流会发出该错误，然后关闭。如果在 `elements.iterator` 上读取 [Iterator.current] 抛出异常，流会发出该错误，但会继续遍历。
 
-Can be listened to more than once. Each listener iterates [elements] independently.
+可以被多次监听，每个监听器都会独立地遍历 [elements]。
 
-Example:
+示例：
 
 ```dart
 final numbers = [1, 2, 3, 5, 6, 7];
@@ -249,19 +249,19 @@ Stream.multi(
 })
 ```
 
-Creates a multi-subscription stream.
+创建一个多订阅流。
 
-Each time the created stream is listened to, the [onListen] callback is invoked with a new [MultiStreamController], which forwards events to the [StreamSubscription] returned by that [listen] call.
+每当创建出的流被监听时，都会用一个新的 [MultiStreamController] 调用 [onListen] 回调，该控制器会将事件转发给那次 [listen] 调用所返回的 [StreamSubscription]。
 
-This allows each listener to be treated as an individual stream.
+这样就可以把每个监听器都当作一个独立的流来处理。
 
-The [MultiStreamController] does not support reading its [StreamController.stream]. Setting its [StreamController.onListen] has no effect since the [onListen] callback is called instead, and the [StreamController.onListen] won't be called later. The controller acts like an asynchronous controller, but provides extra methods for delivering events synchronously.
+[MultiStreamController] 不支持读取其 [StreamController.stream]。设置它的 [StreamController.onListen] 不会产生任何效果，因为实际调用的是 [onListen] 回调，[StreamController.onListen] 之后也不会被调用。该控制器的行为类似于异步控制器，但额外提供了一些用于同步发送事件的方法。
 
-If [isBroadcast] is set to `true`, the returned stream's [Stream.isBroadcast] will be `true`. This has no effect on the stream behavior, it is up to the [onListen] function to act like a broadcast stream if it claims to be one.
+如果将 [isBroadcast] 设为 `true`，返回流的 [Stream.isBroadcast] 就会是 `true`。这不会影响流的实际行为，如果它声称自己是广播流，那么表现得像广播流就要由 [onListen] 函数自己来实现。
 
-A multi-subscription stream can behave like any other stream. If the [onListen] callback throws on every call after the first, the stream behaves like a single-subscription stream. If the stream emits the same events to all current listeners, it behaves like a broadcast stream.
+多订阅流可以表现得像任何其他类型的流。如果 [onListen] 回调在第一次调用之后的每次调用都会抛出异常，该流就表现得像单订阅流。如果流向所有当前监听器发出相同的事件，它就表现得像广播流。
 
-It can also choose to emit different events to different listeners. For example, a stream which repeats the most recent non-`null` event to new listeners, could be implemented as this example:
+它也可以选择向不同的监听器发出不同的事件。例如，一个会向新监听器重复发送最近一次非 `null` 事件的流，可以像下面这样实现：
 
 ```dart
 extension StreamRepeatLatestExtension<T extends Object> on Stream<T> {
@@ -302,24 +302,24 @@ extension StreamRepeatLatestExtension<T extends Object> on Stream<T> {
 Stream.periodic(Duration period, [T computation(int computationCount)?])
 ```
 
-Creates a stream that repeatedly emits events at [period] intervals.
+创建一个流，它会以 [period] 为间隔反复发出事件。
 
-The event values are computed by invoking [computation]. The argument to this callback is an integer that starts with 0 and is incremented for every event.
+事件的值通过调用 [computation] 计算得出。该回调的参数是一个整数，从 0 开始，每发出一个事件就递增一次。
 
-The [period] must be a non-negative [Duration].
+[period] 必须是一个非负的 [Duration]。
 
-If [computation] is omitted, the event values will all be `null`.
+如果省略 [computation]，事件的值都会是 `null`。
 
-The [computation] must not be omitted if the event type [T] does not allow `null` as a value.
+如果事件类型 [T] 不允许取值为 `null`，则不能省略 [computation]。
 
-Example:
+示例：
 
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(
         seconds: 1), (count) => count * count).take(5);
 
-stream.forEach(print); // Outputs event values 0,1,4,9,16.
+stream.forEach(print); // 输出事件值 0、1、4、9、16。
 ```
 
 ### value
@@ -328,11 +328,11 @@ stream.forEach(print); // Outputs event values 0,1,4,9,16.
 Stream.value(T value)
 ```
 
-Creates a stream which emits a single data event before closing.
+创建一个流，它会先发出一个数据事件，然后关闭。
 
-This stream emits a single data event of [value] and then closes with a done event.
+该流会发出一个值为 [value] 的数据事件，然后以一个 done 事件关闭。
 
-Example:
+示例：
 
 ```dart
 Future<void> printThings(Stream<String> data) async {
@@ -340,10 +340,10 @@ Future<void> printThings(Stream<String> data) async {
     print(x);
   }
 }
-printThings(Stream<String>.value('ok')); // prints "ok".
+printThings(Stream<String>.value('ok')); // 打印 "ok"。
 ```
 
-The returned stream is effectively equivalent to one created by `(() async* { yield value; } ())` or `Future<T>.value(value).asStream()`.
+返回的流实际上等价于用 `(() async* { yield value; } ())` 或 `Future<T>.value(value).asStream()` 创建的流。
 
 ## 静态方法
 
@@ -353,73 +353,73 @@ The returned stream is effectively equivalent to one created by `(() async* { yi
 Stream<T> castFrom(Stream<S> source)
 ```
 
-Adapts [source] to be a `Stream<T>`.
+将 [source] 适配为一个 `Stream<T>`。
 
-This allows [source] to be used at the new type, but at run-time it must satisfy the requirements of both the new type and its original type.
+这使得 [source] 可以按新类型使用，但在运行时它必须同时满足新类型和原始类型的要求。
 
-Data events created by the source stream must also be instances of [T].
+源流产生的数据事件也必须是 [T] 的实例。
 
 ## 实例属性
 
 ### first
 
 no setter
-The first element of this stream.
+此流的第一个元素。
 
-Stops listening to this stream after the first element has been received.
+在收到第一个元素后，停止监听此流。
 
-Internally the method cancels its subscription after the first element. This means that single-subscription (non-broadcast) streams are closed and cannot be reused after a call to this getter.
+该方法内部会在收到第一个元素后取消其订阅。这意味着，单订阅（非广播）流在调用此获取器后就会关闭，无法再被复用。
 
-If an error event occurs before the first data event, the returned future is completed with that error.
+如果在第一个数据事件之前发生了错误事件，返回的 future 会以该错误完成。
 
-If this stream is empty (a done event occurs before the first data event), the returned future completes with an error.
+如果此流为空（done 事件先于第一个数据事件发生），返回的 future 会以一个错误完成。
 
-Except for the type of the error, this method is equivalent to `this.elementAt(0)`.
+除了错误的类型不同之外，此方法等价于 `this.elementAt(0)`。
 
 ### isBroadcast
 
 no setter
-Whether this stream is a broadcast stream.
+此流是否为广播流。
 
 ### isEmpty
 
 no setter
-Whether this stream contains any elements.
+此流是否包含任何元素。
 
-Waits for the first element of this stream, then completes the returned future with `false`. If this stream ends without emitting any elements, the returned future is completed with `true`.
+等待此流的第一个元素，然后以 `false` 完成返回的 future。如果此流结束时未发出任何元素，返回的 future 会以 `true` 完成。
 
-If the first event is an error, the returned future is completed with that error.
+如果第一个事件是错误，返回的 future 会以该错误完成。
 
-This operation listens to this stream, and a non-broadcast stream cannot be reused after checking whether it is empty.
+此操作会监听此流；非广播流在检查是否为空之后就无法再被复用。
 
 ### last
 
 no setter
-The last element of this stream.
+此流的最后一个元素。
 
-If this stream emits an error event, the returned future is completed with that error and processing stops.
+如果此流发出错误事件，返回的 future 会以该错误完成，处理随之停止。
 
-If this stream is empty (the done event is the first event), the returned future completes with an error.
+如果此流为空（done 事件是第一个事件），返回的 future 会以一个错误完成。
 
 ### length
 
 no setter
-The number of elements in this stream.
+此流中的元素数量。
 
-Waits for all elements of this stream. When this stream ends, the returned future is completed with the number of elements.
+等待此流的所有元素。当此流结束时，返回的 future 会以元素数量完成。
 
-If this stream emits an error, the returned future is completed with that error, and processing stops.
+如果此流发出错误，返回的 future 会以该错误完成，处理随之停止。
 
-This operation listens to this stream, and a non-broadcast stream cannot be reused after finding its length.
+此操作会监听此流；非广播流在求出其长度之后就无法再被复用。
 
 ### single
 
 no setter
-The single element of this stream.
+此流中唯一的元素。
 
-If this stream emits an error event, the returned future is completed with that error and processing stops.
+如果此流发出错误事件，返回的 future 会以该错误完成，处理随之停止。
 
-If this [Stream] is empty or has more than one element, the returned future completes with an error.
+如果此 [Stream] 为空或包含多个元素，返回的 future 会以一个错误完成。
 
 ## 实例方法
 
@@ -429,15 +429,15 @@ If this [Stream] is empty or has more than one element, the returned future comp
 Future<bool> any(bool test(T element))
 ```
 
-Checks whether [test] accepts any element provided by this stream.
+检查 [test] 是否接受此流提供的任意一个元素。
 
-Calls [test] on each element of this stream. If the call returns `true`, the returned future is completed with `true` and processing stops.
+对此流的每个元素调用 [test]。如果调用返回 `true`，返回的 future 就会以 `true` 完成，处理随之停止。
 
-If this stream ends without finding an element that [test] accepts, the returned future is completed with `false`.
+如果此流结束时仍未找到 [test] 接受的元素，返回的 future 会以 `false` 完成。
 
-If this stream emits an error, or if the call to [test] throws, the returned future is completed with that error, and processing stops.
+如果此流发出错误，或者调用 [test] 抛出异常，返回的 future 会以该错误完成，处理随之停止。
 
-Example:
+示例：
 
 ```dart
 final result =
@@ -457,19 +457,19 @@ Stream<T> asBroadcastStream({
 })
 ```
 
-Returns a multi-subscription stream that produces the same events as this.
+返回一个多订阅流，它产生与此流相同的事件。
 
-The returned stream will subscribe to this stream when its first subscriber is added, and will stay subscribed until this stream ends, or a callback cancels the subscription.
+当返回流的第一个订阅者被添加时，它就会订阅此流，并一直保持订阅状态，直到此流结束，或某个回调取消了该订阅。
 
-If [onListen] is provided, it is called with a subscription-like object that represents the underlying subscription to this stream. It is possible to pause, resume or cancel the subscription during the call to [onListen]. It is not possible to change the event handlers, including using [StreamSubscription.asFuture].
+如果提供了 [onListen]，调用它时会传入一个类似订阅的对象，代表对此流的底层订阅。在调用 [onListen] 期间，可以暂停、恢复或取消该订阅，但无法更改事件处理程序，包括使用 [StreamSubscription.asFuture]。
 
-If [onCancel] is provided, it is called in a similar way to [onListen] when the returned stream stops having listeners. If it later gets a new listener, the [onListen] function is called again.
+如果提供了 [onCancel]，当返回流不再拥有监听器时，它会以与 [onListen] 类似的方式被调用。如果之后又有了新的监听器，[onListen] 函数会再次被调用。
 
-Use the callbacks, for example, for pausing the underlying subscription while having no subscribers to prevent losing events, or canceling the subscription when there are no listeners.
+例如，可以利用这些回调，在没有订阅者时暂停底层订阅以避免丢失事件，或者在没有监听器时取消该订阅。
 
-Cancelling is intended to be used when there are no current subscribers. If the subscription passed to `onListen` or `onCancel` is cancelled, then no further events are ever emitted by current subscriptions on the returned broadcast stream, not even a done event.
+取消操作应当在没有当前订阅者时使用。如果传递给 `onListen` 或 `onCancel` 的订阅被取消，那么返回的广播流上现有的订阅将不会再收到任何后续事件，连 done 事件也不会收到。
 
-Example:
+示例：
 
 ```dart
 final stream =
@@ -502,16 +502,16 @@ final evenNumberListener = evenNumberStream.listen((event) {
   print('Even: $event');
 }, onDone: () => print('Done'));
 
-await Future.delayed(const Duration(milliseconds: 3500)); // 3.5 second
-// Outputs:
+await Future.delayed(const Duration(milliseconds: 3500)); // 3.5 秒
+// 输出：
 // Even: 0
 // Odd: 1
 // Even: 2
-oddNumberListener.cancel(); // Nothing printed.
+oddNumberListener.cancel(); // 不会打印任何内容。
 evenNumberListener.cancel(); // "Stream paused"
 await Future.delayed(const Duration(seconds: 2));
 print(await broadcastStream.first); // "Stream resumed"
-// Outputs:
+// 输出：
 // 3
 ```
 
@@ -521,17 +521,17 @@ print(await broadcastStream.first); // "Stream resumed"
 Stream<E> asyncExpand(Stream<E>? convert(T event))
 ```
 
-Transforms each element into a sequence of asynchronous events.
+将每个元素转换为一系列异步事件。
 
-Returns a new stream and for each event of this stream, do the following:
+返回一个新的流，并针对此流的每个事件执行以下操作：
 
-- If the event is an error event or a done event, it is emitted directly by the returned stream.
-- Otherwise it is an element. Then the [convert] function is called with the element as argument to produce a convert-stream for the element.
-- If that call throws, the error is emitted on the returned stream.
-- If the call returns `null`, no further action is taken for the elements.
-- Otherwise, this stream is paused and convert-stream is listened to. Every data and error event of the convert-stream is emitted on the returned stream in the order it is produced. When the convert-stream ends, this stream is resumed.
+- 如果该事件是错误事件或 done 事件，返回的流会直接发出该事件。
+- 否则该事件就是一个元素。此时会以该元素为参数调用 [convert] 函数，为该元素生成一个转换流（convert-stream）。
+- 如果该调用抛出异常，错误会在返回的流上发出。
+- 如果调用返回 `null`，则不再对该元素进行任何进一步操作。
+- 否则，此流会被暂停，并开始监听转换流。转换流产生的每个数据事件和错误事件都会按产生的顺序在返回的流上发出。当转换流结束时，此流会恢复。
 
-The returned stream is a broadcast stream if this stream is.
+如果此流是广播流，返回的流也会是广播流。
 
 ### asyncMap
 
@@ -539,11 +539,11 @@ The returned stream is a broadcast stream if this stream is.
 Stream<E> asyncMap(FutureOr<E> convert(T event))
 ```
 
-Creates a new stream with each data event of this stream asynchronously mapped to a new event.
+创建一个新的流，此流的每个数据事件都会被异步映射为一个新的事件。
 
-This acts like [map], in that [convert] function is called once per data event, but here [convert] may be asynchronous and return a [Future]. If that happens, this stream waits for that future to complete before continuing with further events.
+此方法的行为类似于 [map]：[convert] 函数会针对每个数据事件调用一次，不同之处在于这里的 [convert] 可以是异步的，并返回一个 [Future]。如果发生这种情况，此流会等待该 future 完成后才继续处理后续事件。
 
-The returned stream is a broadcast stream if this stream is.
+如果此流是广播流，返回的流也会是广播流。
 
 ### cast
 
@@ -551,9 +551,9 @@ The returned stream is a broadcast stream if this stream is.
 Stream<R> cast()
 ```
 
-Adapt this stream to be a `Stream<R>`.
+将此流适配为一个 `Stream<R>`。
 
-This stream is wrapped as a `Stream<R>` which checks at run-time that each data event emitted by this stream is also an instance of [R].
+此流会被包装成一个 `Stream<R>`，它会在运行时检查此流发出的每个数据事件是否也是 [R] 的实例。
 
 ### contains
 
@@ -561,13 +561,13 @@ This stream is wrapped as a `Stream<R>` which checks at run-time that each data 
 Future<bool> contains(Object? needle)
 ```
 
-Returns whether [needle] occurs in the elements provided by this stream.
+返回 [needle] 是否出现在此流提供的元素中。
 
-Compares each element of this stream to [needle] using [Object.==]. If an equal element is found, the returned future is completed with `true`. If this stream ends without finding a match, the future is completed with `false`.
+使用 [Object.==] 将此流的每个元素与 [needle] 进行比较。如果找到相等的元素，返回的 future 会以 `true` 完成。如果此流结束时仍未找到匹配项，该 future 会以 `false` 完成。
 
-If this stream emits an error, or the call to [Object.==] throws, the returned future is completed with that error, and processing stops.
+如果此流发出错误，或者调用 [Object.==] 抛出异常，返回的 future 会以该错误完成，处理随之停止。
 
-Example:
+示例：
 
 ```dart
 final result = await Stream.fromIterable(['Year', 2021, 12, 24, 'Dart'])
@@ -581,21 +581,21 @@ print(result); // true
 Stream<T> distinct([bool equals(T previous, T next)?])
 ```
 
-Skips data events if they are equal to the previous data event.
+如果数据事件与前一个数据事件相等，则跳过该事件。
 
-The returned stream provides the same events as this stream, except that it never provides two consecutive data events that are equal. That is, errors are passed through to the returned stream, and data events are passed through if they are distinct from the most recently emitted data event.
+返回的流提供与此流相同的事件，只是它绝不会连续提供两个相等的数据事件。也就是说，错误会被原样传递到返回的流上，而数据事件只有在与最近发出的数据事件不同时才会被传递。
 
-Equality is determined by the provided [equals] method. If that is omitted, the '==' operator on the last provided data element is used.
+相等性由提供的 [equals] 方法决定；如果省略该方法，则使用上一个提供的数据元素的 "==" 运算符来判断。
 
-If [equals] throws, the data event is replaced by an error event containing the thrown error. The behavior is equivalent to the original stream emitting the error event, and it doesn't change what the most recently emitted data event is.
+如果 [equals] 抛出异常，该数据事件会被替换为一个包含所抛出错误的错误事件。这种行为等价于原始流发出了该错误事件，并且不会改变"最近发出的数据事件"这一记录。
 
-The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will individually perform the `equals` test.
+如果此流是广播流，返回的流也会是广播流。如果一个广播流被多次监听，每个订阅都会独立执行一次 `equals` 测试。
 
-Example:
+示例：
 
 ```dart
 final stream = Stream.fromIterable([2, 6, 6, 8, 12, 8, 8, 2]).distinct();
-stream.forEach(print); // Outputs events: 2,6,8,12,8,2.
+stream.forEach(print); // 输出事件：2、6、8、12、8、2。
 ```
 
 ### drain
@@ -604,21 +604,21 @@ stream.forEach(print); // Outputs events: 2,6,8,12,8,2.
 Future<E> drain([E? futureValue])
 ```
 
-Discards all data on this stream, but signals when it is done or an error occurred.
+丢弃此流上的所有数据，但会在流结束或发生错误时发出信号。
 
-When subscribing using [drain], cancelOnError will be true. This means that the future will complete with the first error on this stream and then cancel the subscription.
+使用 [drain] 订阅时，`cancelOnError` 会为 `true`。这意味着 future 会以此流上的第一个错误完成，然后取消该订阅。
 
-If this stream emits an error, the returned future is completed with that error, and processing is stopped.
+如果此流发出错误，返回的 future 会以该错误完成，处理随之停止。
 
-In case of a `done` event the future completes with the given [futureValue].
+如果发生 `done` 事件，future 会以给定的 [futureValue] 完成。
 
-The [futureValue] must not be omitted if `null` is not assignable to [E].
+如果 `null` 不能赋值给 [E]，则不能省略 [futureValue]。
 
-Example:
+示例：
 
 ```dart
 final result = await Stream.fromIterable([1, 2, 3]).drain(100);
-print(result); // Outputs: 100.
+print(result); // 输出：100。
 ```
 
 ### elementAt
@@ -627,15 +627,15 @@ print(result); // Outputs: 100.
 Future<T> elementAt(int index)
 ```
 
-Returns the value of the [index]th data event of this stream.
+返回此流第 [index] 个数据事件的值。
 
-Stops listening to this stream after the [index]th data event has been received.
+在收到第 [index] 个数据事件后，停止监听此流。
 
-Internally the method cancels its subscription after these elements. This means that single-subscription (non-broadcast) streams are closed and cannot be reused after a call to this method.
+该方法内部会在收到这些元素之后取消其订阅。这意味着，单订阅（非广播）流在调用此方法后就会关闭，无法再被复用。
 
-If an error event occurs before the value is found, the future completes with this error.
+如果在找到该值之前发生了错误事件，future 会以该错误完成。
 
-If a done event occurs before the value is found, the future completes with a [RangeError].
+如果在找到该值之前发生了 done 事件，future 会以一个 [RangeError] 完成。
 
 ### every
 
@@ -643,15 +643,15 @@ If a done event occurs before the value is found, the future completes with a [R
 Future<bool> every(bool test(T element))
 ```
 
-Checks whether [test] accepts all elements provided by this stream.
+检查 [test] 是否接受此流提供的所有元素。
 
-Calls [test] on each element of this stream. If the call returns `false`, the returned future is completed with `false` and processing stops.
+对此流的每个元素调用 [test]。如果调用返回 `false`，返回的 future 就会以 `false` 完成，处理随之停止。
 
-If this stream ends without finding an element that [test] rejects, the returned future is completed with `true`.
+如果此流结束时仍未找到 [test] 拒绝的元素，返回的 future 会以 `true` 完成。
 
-If this stream emits an error, or if the call to [test] throws, the returned future is completed with that error, and processing stops.
+如果此流发出错误，或者调用 [test] 抛出异常，返回的 future 会以该错误完成，处理随之停止。
 
-Example:
+示例：
 
 ```dart
 final result =
@@ -667,13 +667,13 @@ print(result); // false
 Stream<S> expand(Iterable<S> convert(T element))
 ```
 
-Transforms each element of this stream into a sequence of elements.
+将此流的每个元素转换为一系列元素。
 
-Returns a new stream where each element of this stream is replaced by zero or more data events. The event values are provided as an [Iterable] by a call to [convert] with the element as argument, and the elements of that iterable is emitted in iteration order. If calling [convert] throws, or if the iteration of the returned values throws, the error is emitted on the returned stream and iteration ends for that element of this stream.
+返回一个新的流，此流的每个元素都会被替换为零个或多个数据事件。事件的值以 [Iterable]（可迭代对象）的形式提供，具体做法是以该元素为参数调用 [convert]，并按迭代顺序发出该可迭代对象中的元素。如果调用 [convert] 抛出异常，或者对返回值进行迭代时抛出异常，错误会在返回的流上发出，并且此流中该元素的迭代随之结束。
 
-Error events and the done event of this stream are forwarded directly to the returned stream.
+此流的错误事件和 done 事件会被直接转发到返回的流上。
 
-The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will individually call `convert` and expand the events.
+如果此流是广播流，返回的流也会是广播流。如果一个广播流被多次监听，每个订阅都会各自调用 `convert` 并展开事件。
 
 ### firstWhere
 
@@ -681,23 +681,23 @@ The returned stream is a broadcast stream if this stream is. If a broadcast stre
 Future<T> firstWhere(bool test(T element), {T orElse()?})
 ```
 
-Finds the first element of this stream matching [test].
+查找此流中第一个匹配 [test] 的元素。
 
-Returns a future that is completed with the first element of this stream for which [test] returns `true`.
+返回一个 future，它会以此流中第一个使 [test] 返回 `true` 的元素完成。
 
 {@template stream_where_or_else}
-If no such element is found before this stream is done, and an [orElse] function is provided, the result of calling [orElse] becomes the value of the future. If [orElse] throws, the returned future is completed with that error.
+如果在此流结束之前没有找到这样的元素，并且提供了 [orElse] 函数，那么调用 [orElse] 的结果就会成为该 future 的值。如果 [orElse] 抛出异常，返回的 future 会以该错误完成。
 {@endtemplate}
 
-If this stream emits an error before the first matching element, the returned future is completed with that error, and processing stops.
+如果此流在第一个匹配元素之前发出错误，返回的 future 会以该错误完成，处理随之停止。
 
-Stops listening to this stream after the first matching element or error has been received.
+在收到第一个匹配元素或错误后，停止监听此流。
 
-Internally the method cancels its subscription after the first element that matches the predicate. This means that single-subscription (non-broadcast) streams are closed and cannot be reused after a call to this method.
+该方法内部会在收到第一个匹配谓词的元素后取消其订阅。这意味着，单订阅（非广播）流在调用此方法后就会关闭，无法再被复用。
 
-If an error occurs, or if this stream ends without finding a match and with no [orElse] function provided, the returned future is completed with an error.
+如果发生错误，或者此流结束时仍未找到匹配项且未提供 [orElse] 函数，返回的 future 会以一个错误完成。
 
-Example:
+示例：
 
 ```dart
 var result = await Stream.fromIterable([1, 3, 4, 9, 12])
@@ -715,15 +715,15 @@ print(result); // -1
 Future<S> fold(S initialValue, S combine(S previous, T element))
 ```
 
-Combines a sequence of values by repeatedly applying [combine].
+通过反复应用 [combine] 来合并一系列值。
 
-Similar to [Iterable.fold], this function maintains a value, starting with [initialValue] and updated for each element of this stream. For each element, the value is updated to the result of calling [combine] with the previous value and the element.
+与 [Iterable.fold] 类似，此函数会维护一个值：初始值为 [initialValue]，并针对此流的每个元素进行更新。对于每个元素，该值都会更新为用之前的值和该元素调用 [combine] 的结果。
 
-When this stream is done, the returned future is completed with the value at that time. For an empty stream, the future is completed with [initialValue].
+当此流结束时，返回的 future 会以那时的值完成。对于空流，该 future 会以 [initialValue] 完成。
 
-If this stream emits an error, or the call to [combine] throws, the returned future is completed with that error, and processing is stopped.
+如果此流发出错误，或者调用 [combine] 抛出异常，返回的 future 会以该错误完成，处理随之停止。
 
-Example:
+示例：
 
 ```dart
 final result = await Stream.fromIterable([2, 6, 10, 8, 2])
@@ -737,11 +737,11 @@ print(result); // 38
 Future<void> forEach(void action(T element))
 ```
 
-Executes [action] on each element of this stream.
+对此流的每个元素执行 [action]。
 
-Completes the returned [Future] when all elements of this stream have been processed.
+当此流的所有元素都处理完毕后，完成返回的 [Future]。
 
-If this stream emits an error, or if the call to [action] throws, the returned future completes with that error, and processing stops.
+如果此流发出错误，或者调用 [action] 抛出异常，返回的 future 会以该错误完成，处理随之停止。
 
 ### handleError
 
@@ -749,21 +749,21 @@ If this stream emits an error, or if the call to [action] throws, the returned f
 Stream<T> handleError(Function onError, {bool test(error)?})
 ```
 
-Creates a wrapper Stream that intercepts some errors from this stream.
+创建一个包装流，用于拦截此流产生的部分错误。
 
-If this stream sends an error that matches [test], then it is intercepted by the [onError] function.
+如果此流发送的错误与 [test] 匹配，就会被 [onError] 函数拦截。
 
-The [onError] callback must be of type `void Function(Object error)` or `void Function(Object error, StackTrace)`. The function type determines whether [onError] is invoked with a stack trace argument. The stack trace argument may be [StackTrace.empty] if this stream received an error without a stack trace.
+[onError] 回调的类型必须是 `void Function(Object error)` 或 `void Function(Object error, StackTrace)`，函数类型决定了调用 [onError] 时是否传入堆栈跟踪参数。如果此流收到的错误没有堆栈跟踪信息，堆栈跟踪参数可能是 [StackTrace.empty]。
 
-An asynchronous error `error` is matched by a test function if `test(error)` returns true. If [test] is omitted, every error is considered matching.
+如果 `test(error)` 返回 `true`，就说明测试函数匹配到了异步错误 `error`。如果省略 [test]，则认为所有错误都匹配。
 
-If the error is intercepted, the [onError] function can decide what to do with it. It can throw if it wants to raise a new (or the same) error, or simply return to make this stream forget the error. If the received `error` value is thrown again by the [onError] function, it acts like a `rethrow` and it is emitted along with its original stack trace, not the stack trace of the `throw` inside [onError].
+错误被拦截后，[onError] 函数可以决定如何处理它：如果想要抛出一个新的（或相同的）错误，可以直接抛出；如果想让此流"忘记"这个错误，直接返回即可。如果 [onError] 函数把收到的 `error` 值重新抛出，其效果就像 `rethrow` 一样——它会连同其原始堆栈跟踪一起被发出，而不是 [onError] 内部 `throw` 语句所在处的堆栈跟踪。
 
-If you need to transform an error into a data event, use the more generic [Stream.transform] to handle the event by writing a data event to the output sink.
+如果你需要把一个错误转换成数据事件，可以使用更通用的 [Stream.transform]，通过向输出 sink 写入一个数据事件来处理该事件。
 
-The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will individually perform the `test` and handle the error.
+如果此流是广播流，返回的流也会是广播流。如果一个广播流被多次监听，每个订阅都会独立执行 `test` 并处理错误。
 
-Example:
+示例：
 
 ```dart
 Stream.periodic(const Duration(seconds: 1), (count) {
@@ -773,7 +773,7 @@ Stream.periodic(const Duration(seconds: 1), (count) {
   return count;
 }).take(4).handleError(print).forEach(print);
 
-// Outputs:
+// 输出：
 // 0
 // 1
 // Exception: Exceptional event
@@ -787,15 +787,15 @@ Stream.periodic(const Duration(seconds: 1), (count) {
 Future<String> join([String separator = ""])
 ```
 
-Combines the string representation of elements into a single string.
+将各元素的字符串表示合并为一个字符串。
 
-Each element is converted to a string using its [Object.toString] method. If [separator] is provided, it is inserted between element string representations.
+每个元素都会通过其 [Object.toString] 方法转换为字符串。如果提供了 [separator]，它会被插入到各元素字符串表示之间。
 
-The returned future is completed with the combined string when this stream is done.
+当此流结束时，返回的 future 会以合并后的字符串完成。
 
-If this stream emits an error, or the call to [Object.toString] throws, the returned future is completed with that error, and processing stops.
+如果此流发出错误，或者调用 [Object.toString] 抛出异常，返回的 future 会以该错误完成，处理随之停止。
 
-Example:
+示例：
 
 ```dart
 final result = await Stream.fromIterable(['Mars', 'Venus', 'Earth'])
@@ -809,19 +809,19 @@ print(result); // 'Mars--Venus--Earth'
 Future<T> lastWhere(bool test(T element), {T orElse()?})
 ```
 
-Finds the last element in this stream matching [test].
+查找此流中最后一个匹配 [test] 的元素。
 
-Returns a future that is completed with the last element of this stream for which [test] returns `true`.
+返回一个 future，它会以此流中最后一个使 [test] 返回 `true` 的元素完成。
 
 {@macro stream_where_or_else}
 
-If this stream emits an error at any point, the returned future is completed with that error, and the subscription is canceled.
+如果此流在任意时刻发出错误，返回的 future 会以该错误完成，该订阅也会被取消。
 
-A non-error result cannot be provided before this stream is done.
+在此流结束之前，无法提供非错误结果。
 
-Similar too [firstWhere], except that the last matching element is found instead of the first.
+与 [firstWhere] 类似，区别在于这里查找的是最后一个匹配元素，而不是第一个。
 
-Example:
+示例：
 
 ```dart
 var result = await Stream.fromIterable([1, 3, 4, 7, 12, 24, 32])
@@ -844,23 +844,23 @@ StreamSubscription<T> listen(
 })
 ```
 
-Adds a subscription to this stream.
+为此流添加一个订阅。
 
-Returns a [StreamSubscription] which handles events from this stream using the provided [onData], [onError] and [onDone] handlers. The handlers can be changed on the subscription, but they start out as the provided functions.
+返回一个 [StreamSubscription]，它使用提供的 [onData]、[onError] 和 [onDone] 处理程序来处理此流的事件。这些处理程序可以在订阅上更改，但初始时就是所提供的函数。
 
-On each data event from this stream, the subscriber's [onData] handler is called. If [onData] is `null`, nothing happens.
+此流每发出一个数据事件，就会调用订阅者的 [onData] 处理程序。如果 [onData] 为 `null`，则不会发生任何事情。
 
-On errors from this stream, the [onError] handler is called with the error object and possibly a stack trace.
+此流发生错误时，会用错误对象（可能还有堆栈跟踪）调用 [onError] 处理程序。
 
-The [onError] callback must be of type `void Function(Object error)` or `void Function(Object error, StackTrace)`. The function type determines whether [onError] is invoked with a stack trace argument. The stack trace argument may be [StackTrace.empty] if this stream received an error without a stack trace.
+[onError] 回调的类型必须是 `void Function(Object error)` 或 `void Function(Object error, StackTrace)`，函数类型决定了调用 [onError] 时是否传入堆栈跟踪参数。如果此流收到的错误没有堆栈跟踪信息，堆栈跟踪参数可能是 [StackTrace.empty]。
 
-Otherwise it is called with just the error object. If [onError] is omitted, any errors on this stream are considered unhandled, and will be passed to the current [Zone]'s error handler. By default unhandled async errors are treated as if they were uncaught top-level errors.
+否则，调用时只会传入错误对象。如果省略 [onError]，此流上的任何错误都会被视为未处理，并会传递给当前 [Zone] 的错误处理程序。默认情况下，未处理的异步错误会被当作未捕获的顶层错误处理。
 
-If this stream closes and sends a done event, the [onDone] handler is called. If [onDone] is `null`, nothing happens.
+如果此流关闭并发送了 done 事件，就会调用 [onDone] 处理程序。如果 [onDone] 为 `null`，则不会发生任何事情。
 
-If [cancelOnError] is `true`, the subscription is automatically canceled when the first error event is delivered. The default is `false`.
+如果 [cancelOnError] 为 `true`，在第一个错误事件被传递时，该订阅会被自动取消。默认值为 `false`。
 
-While a subscription is paused, or when it has been canceled, the subscription doesn't receive events and none of the event handler functions are called.
+当订阅处于暂停状态，或已被取消时，该订阅不会收到任何事件，各个事件处理函数也都不会被调用。
 
 ### map
 
@@ -868,19 +868,19 @@ While a subscription is paused, or when it has been canceled, the subscription d
 Stream<S> map(S convert(T event))
 ```
 
-Transforms each element of this stream into a new stream event.
+将此流的每个元素转换为一个新的流事件。
 
-Creates a new stream that converts each element of this stream to a new value using the [convert] function, and emits the result.
+创建一个新的流，它使用 [convert] 函数将此流的每个元素转换为新值，并发出转换结果。
 
-For each data event, `o`, in this stream, the returned stream provides a data event with the value `convert(o)`. If [convert] throws, the returned stream reports it as an error event instead.
+对于此流中的每个数据事件 `o`，返回的流都会提供一个值为 `convert(o)` 的数据事件。如果 [convert] 抛出异常，返回的流会改为将其报告为一个错误事件。
 
-Error and done events are passed through unchanged to the returned stream.
+错误事件和 done 事件会原样传递到返回的流上。
 
-The returned stream is a broadcast stream if this stream is. The [convert] function is called once per data event per listener. If a broadcast stream is listened to more than once, each subscription will individually call [convert] on each data event.
+如果此流是广播流，返回的流也会是广播流。[convert] 函数会针对每个监听器的每个数据事件调用一次。如果一个广播流被多次监听，每个订阅都会针对每个数据事件各自调用 [convert]。
 
-Unlike [transform], this method does not treat the stream as chunks of a single value. Instead each event is converted independently of the previous and following events, which may not always be correct. For example, UTF-8 encoding, or decoding, will give wrong results if a surrogate pair, or a multibyte UTF-8 encoding, is split into separate events, and those events are attempted encoded or decoded independently.
+与 [transform] 不同，此方法不会把流当作单个值的分块来处理，而是独立地转换每个事件，与前后事件无关，这种做法并不总是正确的。例如，如果代理对（surrogate pair）或多字节 UTF-8 编码被拆分到不同的事件中，并且这些事件被独立地尝试编码或解码，UTF-8 编码或解码就会得到错误的结果。
 
-Example:
+示例：
 
 ```dart
 final stream =
@@ -903,13 +903,13 @@ calculationStream.forEach(print);
 Future pipe(StreamConsumer<T> streamConsumer)
 ```
 
-Pipes the events of this stream into [streamConsumer].
+将此流的事件传输（pipe）到 [streamConsumer] 中。
 
-All events of this stream are added to `streamConsumer` using [StreamConsumer.addStream]. The `streamConsumer` is closed when this stream has been successfully added to it - when the future returned by `addStream` completes without an error.
+此流的所有事件都会通过 [StreamConsumer.addStream] 添加到 `streamConsumer` 中。当此流成功添加到 `streamConsumer`——即 `addStream` 返回的 future 无错误完成时——`streamConsumer` 就会被关闭。
 
-Returns a future which completes when this stream has been consumed and the consumer has been closed.
+返回一个 future，它会在此流被消费完毕且该消费者已关闭时完成。
 
-The returned future completes with the same result as the future returned by [StreamConsumer.close]. If the call to [StreamConsumer.addStream] fails in some way, this method fails in the same way.
+返回的 future 会以与 [StreamConsumer.close] 返回的 future 相同的结果完成。如果调用 [StreamConsumer.addStream] 以某种方式失败，此方法也会以同样的方式失败。
 
 ### reduce
 
@@ -917,15 +917,15 @@ The returned future completes with the same result as the future returned by [St
 Future<T> reduce(T combine(T previous, T element))
 ```
 
-Combines a sequence of values by repeatedly applying [combine].
+通过反复应用 [combine] 来合并一系列值。
 
-Similar to [Iterable.reduce], this function maintains a value, starting with the first element of this stream and updated for each further element of this stream. For each element after the first, the value is updated to the result of calling [combine] with the previous value and the element.
+与 [Iterable.reduce] 类似，此函数会维护一个值：初始值为此流的第一个元素，并针对此流后续的每个元素进行更新。对于第一个元素之后的每个元素，该值都会更新为用之前的值和该元素调用 [combine] 的结果。
 
-When this stream is done, the returned future is completed with the value at that time.
+当此流结束时，返回的 future 会以那时的值完成。
 
-If this stream is empty, the returned future is completed with an error. If this stream emits an error, or the call to [combine] throws, the returned future is completed with that error, and processing is stopped.
+如果此流为空，返回的 future 会以一个错误完成。如果此流发出错误，或者调用 [combine] 抛出异常，返回的 future 会以该错误完成，处理随之停止。
 
-Example:
+示例：
 
 ```dart
 final result = await Stream.fromIterable([2, 6, 10, 8, 2])
@@ -939,21 +939,21 @@ print(result); // 28
 Future<T> singleWhere(bool test(T element), {T orElse()?})
 ```
 
-Finds the single element in this stream matching [test].
+查找此流中唯一一个匹配 [test] 的元素。
 
-Returns a future that is completed with the single element of this stream for which [test] returns `true`.
+返回一个 future，它会以此流中唯一一个使 [test] 返回 `true` 的元素完成。
 
 {@macro stream_where_or_else}
 
-Only one element may match. If more than one matching element is found an error is thrown, regardless of whether [orElse] was passed.
+只能有一个元素匹配。如果找到多个匹配的元素，无论是否传入了 [orElse]，都会抛出错误。
 
-If this stream emits an error at any point, the returned future is completed with that error, and the subscription is canceled.
+如果此流在任意时刻发出错误，返回的 future 会以该错误完成，该订阅也会被取消。
 
-A non-error result cannot be provided before this stream is done.
+在此流结束之前，无法提供非错误结果。
 
-Similar to [lastWhere], except that it is an error if more than one matching element occurs in this stream.
+与 [lastWhere] 类似，区别在于如果此流中出现多个匹配元素，则视为错误。
 
-Example:
+示例：
 
 ```dart
 var result = await Stream.fromIterable([1, 2, 3, 6, 9, 12])
@@ -966,7 +966,7 @@ print(result); // -1
 
 result = await Stream.fromIterable([2, 6, 8, 12, 24, 32])
     .singleWhere((element) => element % 6 == 0, orElse: () => -1);
-// Throws.
+// 抛出异常。
 ```
 
 ### skip
@@ -975,20 +975,20 @@ result = await Stream.fromIterable([2, 6, 8, 12, 24, 32])
 Stream<T> skip(int count)
 ```
 
-Skips the first [count] data events from this stream.
+跳过此流的前 [count] 个数据事件。
 
-Returns a stream that emits the same events as this stream would if listened to at the same time, except that the first [count] data events are not emitted. The returned stream is done when this stream is.
+返回一个流，它发出的事件与在同一时间监听此流所发出的事件相同，只是不会发出前 [count] 个数据事件。当此流结束时，返回的流也随之结束。
 
-If this stream emits fewer than [count] data events before being done, the returned stream emits no data events.
+如果此流在结束之前发出的数据事件少于 [count] 个，返回的流就不会发出任何数据事件。
 
-The returned stream is a broadcast stream if this stream is. For a broadcast stream, the events are only counted from the time the returned stream is listened to.
+如果此流是广播流，返回的流也会是广播流。对于广播流而言，只会从返回流被监听的那一刻起才开始计数事件。
 
-Example:
+示例：
 
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(seconds: 1), (i) => i).skip(7);
-stream.forEach(print); // Skips events 0, ..., 6. Outputs events: 7, ...
+stream.forEach(print); // 跳过事件 0, ..., 6。输出事件：7, ...
 ```
 
 ### skipWhile
@@ -997,21 +997,21 @@ stream.forEach(print); // Skips events 0, ..., 6. Outputs events: 7, ...
 Stream<T> skipWhile(bool test(T element))
 ```
 
-Skip data events from this stream while they are matched by [test].
+跳过此流中匹配 [test] 的数据事件。
 
-Returns a stream that emits the same events as this stream, except that data events are not emitted until a data event fails `test`. The test fails when called with a data event if it returns a non-`true` value or if the call to `test` throws. If the call throws, the error is emitted as an error event on the returned stream instead of the data event, otherwise the event that made `test` return non-true is emitted as the first data event.
+返回一个流，它发出的事件与此流相同，只是在某个数据事件未通过 `test` 之前，不会发出任何数据事件。当用某个数据事件调用 `test` 时，如果返回非 `true` 的值，或者调用 `test` 抛出异常，就视为未通过测试。如果调用抛出异常，错误会作为一个错误事件在返回的流上发出，取代原本的数据事件；否则，使 `test` 返回非 `true` 的那个事件会作为第一个数据事件被发出。
 
-Error and done events are provided by the returned stream unmodified.
+错误事件和 done 事件会由返回的流原样提供。
 
-The returned stream is a broadcast stream if this stream is. For a broadcast stream, the events are only tested from the time the returned stream is listened to.
+如果此流是广播流，返回的流也会是广播流。对于广播流而言，只会从返回流被监听的那一刻起才开始测试事件。
 
-Example:
+示例：
 
 ```dart
 final stream = Stream<int>.periodic(const Duration(seconds: 1), (i) => i)
     .take(10)
     .skipWhile((x) => x < 5);
-stream.forEach(print); // Outputs events: 5, ..., 9.
+stream.forEach(print); // 输出事件：5, ..., 9。
 ```
 
 ### take
@@ -1020,25 +1020,25 @@ stream.forEach(print); // Outputs events: 5, ..., 9.
 Stream<T> take(int count)
 ```
 
-Provides at most the first [count] data events of this stream.
+最多提供此流的前 [count] 个数据事件。
 
-Returns a stream that emits the same events that this stream would if listened to at the same time, until either this stream ends or it has emitted [count] data events, at which point the returned stream is done.
+返回一个流，它发出的事件与在同一时间监听此流所发出的事件相同，直到此流结束，或者已经发出了 [count] 个数据事件为止——届时返回的流就会结束。
 
-If this stream produces fewer than [count] data events before it's done, so will the returned stream.
+如果此流在结束之前产生的数据事件少于 [count] 个，返回的流同样也会如此。
 
-Starts listening to this stream when the returned stream is listened to and stops listening when the first [count] data events have been received.
+当返回的流被监听时，就会开始监听此流；当收到前 [count] 个数据事件后，就会停止监听。
 
-This means that if this is a single-subscription (non-broadcast) streams it cannot be reused after the returned stream has been listened to.
+这意味着，如果此流是单订阅（非广播）流，那么在返回的流被监听之后，它就无法再被复用。
 
-If this is a broadcast stream, the returned stream is a broadcast stream. In that case, the events are only counted from the time the returned stream is listened to.
+如果此流是广播流，返回的流也是广播流。在这种情况下，只会从返回流被监听的那一刻起才开始计数事件。
 
-Example:
+示例：
 
 ```dart
 final stream =
     Stream<int>.periodic(const Duration(seconds: 1), (i) => i)
         .take(60);
-stream.forEach(print); // Outputs events: 0, ... 59.
+stream.forEach(print); // 输出事件：0, ... 59。
 ```
 
 ### takeWhile
@@ -1047,24 +1047,24 @@ stream.forEach(print); // Outputs events: 0, ... 59.
 Stream<T> takeWhile(bool test(T element))
 ```
 
-Forwards data events while [test] is successful.
+在 [test] 通过期间转发数据事件。
 
-Returns a stream that provides the same events as this stream until [test] fails for a data event. The returned stream is done when either this stream is done, or when this stream first emits a data event that fails [test].
+返回一个流，它提供与此流相同的事件，直到某个数据事件未通过 [test] 为止。当此流结束，或者此流首次发出一个未通过 [test] 的数据事件时，返回的流就会结束。
 
-The `test` call is considered failing if it returns a non-`true` value or if it throws. If the `test` call throws, the error is emitted as the last event on the returned streams.
+如果 `test` 调用返回非 `true` 的值，或者抛出异常，就视为未通过。如果 `test` 调用抛出异常，该错误会作为返回流上的最后一个事件被发出。
 
-Stops listening to this stream after the accepted elements.
+在处理完被接受的元素后，停止监听此流。
 
-Internally the method cancels its subscription after these elements. This means that single-subscription (non-broadcast) streams are closed and cannot be reused after a call to this method.
+该方法内部会在处理完这些元素之后取消其订阅。这意味着，单订阅（非广播）流在调用此方法后就会关闭，无法再被复用。
 
-The returned stream is a broadcast stream if this stream is. For a broadcast stream, the events are only tested from the time the returned stream is listened to.
+如果此流是广播流，返回的流也会是广播流。对于广播流而言，只会从返回流被监听的那一刻起才开始测试事件。
 
-Example:
+示例：
 
 ```dart
 final stream = Stream<int>.periodic(const Duration(seconds: 1), (i) => i)
     .takeWhile((event) => event < 6);
-stream.forEach(print); // Outputs events: 0, ..., 5.
+stream.forEach(print); // 输出事件：0, ..., 5。
 ```
 
 ### timeout
@@ -1076,19 +1076,19 @@ Stream<T> timeout(
 })
 ```
 
-Creates a new stream with the same events as this stream.
+创建一个新的流，其事件与此流相同。
 
-When someone is listening on the returned stream and more than [timeLimit] passes without any event being emitted by this stream, the [onTimeout] function is called, which can then emit further events on the returned stream.
+当有人正在监听返回的流，并且此流超过 [timeLimit] 都没有发出任何事件时，就会调用 [onTimeout] 函数，该函数随后可以在返回的流上继续发出更多事件。
 
-The countdown starts when the returned stream is listened to, and is restarted when an event from this stream is emitted, or when listening on the returned stream is paused and resumed. The countdown is stopped when listening on the returned stream is paused or cancelled. No new countdown is started when a countdown completes and the [onTimeout] function is called, even if events are emitted. If the delay between events of this stream is multiple times [timeLimit], at most one timeout will happen between events.
+倒计时从返回的流被监听时开始，每当此流发出一个事件，或者返回流的监听被暂停后又恢复时，倒计时都会重新开始。当返回流的监听被暂停或取消时，倒计时会停止。当一次倒计时结束并调用了 [onTimeout] 函数后，即使又发出了事件，也不会开始新的倒计时。如果此流两次事件之间的间隔是 [timeLimit] 的数倍，两个事件之间最多也只会发生一次超时。
 
-The [onTimeout] function is called with one argument: an [EventSink] that allows putting events into the returned stream. This `EventSink` is only valid during the call to [onTimeout]. Calling [EventSink.close] on the sink passed to [onTimeout] closes the returned stream, and no further events are processed.
+调用 [onTimeout] 函数时会传入一个参数：一个 [EventSink]，用于向返回的流中放入事件。这个 `EventSink` 仅在 [onTimeout] 调用期间有效。对传给 [onTimeout] 的这个 sink 调用 [EventSink.close] 会关闭返回的流，此后不会再处理任何事件。
 
-If [onTimeout] is omitted, a timeout will emit a [TimeoutException] into the error channel of the returned stream. If the call to [onTimeout] throws, the error is emitted as an error on the returned stream.
+如果省略 [onTimeout]，发生超时就会向返回流的错误通道发出一个 [TimeoutException]。如果调用 [onTimeout] 抛出异常，该错误会作为一个错误事件在返回的流上发出。
 
-The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will have its individually timer that starts counting on listen, and the subscriptions' timers can be paused individually.
+如果此流是广播流，返回的流也会是广播流。如果一个广播流被多次监听，每个订阅都会拥有各自独立的计时器，在监听时开始计时，并且各订阅的计时器可以分别暂停。
 
-Example:
+示例：
 
 ```dart
 Future<String> waitTask() async {
@@ -1103,7 +1103,7 @@ final stream = Stream<String>.fromFuture(waitTask())
 
 stream.listen(print, onDone: () => print('Done'));
 
-// Outputs:
+// 输出：
 // TimeOut occurred
 // Done
 ```
@@ -1114,11 +1114,11 @@ stream.listen(print, onDone: () => print('Done'));
 Future<List<T>> toList()
 ```
 
-Collects all elements of this stream in a [List].
+将此流的所有元素收集到一个 [List] 中。
 
-Creates a `List<T>` and adds all elements of this stream to the list in the order they arrive. When this stream ends, the returned future is completed with that list.
+创建一个 `List<T>`，并按元素到达的顺序将此流的所有元素添加到该列表中。当此流结束时，返回的 future 会以这个列表完成。
 
-If this stream emits an error, the returned future is completed with that error, and processing stops.
+如果此流发出错误，返回的 future 会以该错误完成，处理随之停止。
 
 ### toSet
 
@@ -1126,13 +1126,13 @@ If this stream emits an error, the returned future is completed with that error,
 Future<Set<T>> toSet()
 ```
 
-Collects the data of this stream in a [Set].
+将此流的数据收集到一个 [Set] 中。
 
-Creates a `Set<T>` and adds all elements of this stream to the set. in the order they arrive. When this stream ends, the returned future is completed with that set.
+创建一个 `Set<T>`，并按元素到达的顺序将此流的所有元素添加到该集合中。当此流结束时，返回的 future 会以这个集合完成。
 
-The returned set is the same type as created by `<T>{}`. If another type of set is needed, either use [forEach] to add each element to the set, or use `toList().then((list) => new SomeOtherSet.from(list))` to create the set.
+返回的集合与 `<T>{}` 创建出的类型相同。如果需要其他类型的集合，可以使用 [forEach] 将每个元素添加到该集合中，或者使用 `toList().then((list) => new SomeOtherSet.from(list))` 来创建该集合。
 
-If this stream emits an error, the returned future is completed with that error, and processing stops.
+如果此流发出错误，返回的 future 会以该错误完成，处理随之停止。
 
 ### transform
 
@@ -1140,19 +1140,19 @@ If this stream emits an error, the returned future is completed with that error,
 Stream<S> transform(StreamTransformer<T, S> streamTransformer)
 ```
 
-Applies [streamTransformer] to this stream.
+将 [streamTransformer] 应用于此流。
 
-Returns the transformed stream, that is, the result of `streamTransformer.bind(this)`. This method simply allows writing the call to `streamTransformer.bind` in a chained fashion, like
+返回转换后的流，即 `streamTransformer.bind(this)` 的结果。此方法只是让你能够以链式调用的方式来编写对 `streamTransformer.bind` 的调用，例如
 
 ```dart
 stream.map(mapping).transform(transformation).toList()
 ```
 
-which can be more convenient than calling `bind` directly.
+这比直接调用 `bind` 更加方便。
 
-The [streamTransformer] can return any stream. Whether the returned stream is a broadcast stream or not, and which elements it will contain, is entirely up to the transformation.
+[streamTransformer] 可以返回任意类型的流。返回的流是否为广播流，以及它将包含哪些元素，完全取决于该转换本身。
 
-This method should always be used for transformations which treat the entire stream as representing a single value which has perhaps been split into several parts for transport, like a file being read from disk or being fetched over a network. The transformation will then produce a new stream which transforms the stream's value incrementally (perhaps using [Converter.startChunkedConversion]). The resulting stream may again be chunks of the result, but does not have to correspond to specific events from the source string.
+此方法应当始终用于以下这类转换：将整个流视为代表单个值，该值可能为了传输而被拆分成了若干部分，例如从磁盘读取或通过网络获取的文件。这种转换会生成一个新的流，以增量方式转换该流的值（可能会用到 [Converter.startChunkedConversion]）。生成的流同样可能是结果的分块，但不必与源字符串中的特定事件一一对应。
 
 ### where
 
@@ -1160,15 +1160,15 @@ This method should always be used for transformations which treat the entire str
 Stream<T> where(bool test(T event))
 ```
 
-Creates a new stream from this stream that discards some elements.
+根据此流创建一个新的流，该流会丢弃部分元素。
 
-The new stream sends the same error and done events as this stream, but it only sends the data events that satisfy the [test].
+新流发送与此流相同的错误事件和 done 事件，但只发送满足 [test] 的数据事件。
 
-If the [test] function throws, the data event is dropped and the error is emitted on the returned stream instead.
+如果 [test] 函数抛出异常，该数据事件会被丢弃，转而在返回的流上发出该错误。
 
-The returned stream is a broadcast stream if this stream is. If a broadcast stream is listened to more than once, each subscription will individually perform the `test`.
+如果此流是广播流，返回的流也会是广播流。如果一个广播流被多次监听，每个订阅都会独立执行 `test`。
 
-Example:
+示例：
 
 ```dart
 final stream =
@@ -1176,5 +1176,5 @@ final stream =
         .take(10);
 
 final customStream = stream.where((event) => event > 3 && event <= 6);
-customStream.listen(print); // Outputs event values: 4,5,6.
+customStream.listen(print); // 输出事件值：4、5、6。
 ```

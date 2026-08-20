@@ -3,23 +3,23 @@ title: SplayTreeMap
 slug: SplayTreeMap-class
 ---
 
-A [Map] of objects that can be ordered relative to each other.
+元素之间可相互排序的对象组成的 [Map]。
 
-The map is based on a self-balancing binary tree. It allows most single-entry operations in amortized logarithmic time.
+该 map 基于自平衡二叉树实现，大多数单条目操作都能在摊销意义上的对数时间内完成。
 
-Keys of the map are compared using the `compare` function passed in the constructor, both for ordering and for equality. If the map contains only the key `a`, then `map.containsKey(b)` will return `true` if and only if `compare(a, b) == 0`, and the value of `a == b` is not even checked. If the compare function is omitted, the objects are assumed to be [Comparable], and are compared using their [Comparable.compareTo] method. Non-comparable objects (including `null`) will not work as keys in that case.
+该 map 的键使用构造函数中传入的 `compare` 函数进行比较，无论是用于排序还是用于判断相等。如果该 map 只包含键 `a`，那么 `map.containsKey(b)` 当且仅当 `compare(a, b) == 0` 时才返回 `true`，甚至不会检查 `a == b` 的值。如果省略了 compare 函数，则假定这些对象都是 [Comparable]，并使用它们的 [Comparable.compareTo] 方法进行比较。在这种情况下，不可比较的对象（包括 `null`）无法作为键使用。
 
-To allow calling [operator []], [remove] or [containsKey] with objects that are not supported by the `compare` function, an extra `isValidKey` predicate function can be supplied. This function is tested before using the `compare` function on an argument value that may not be a [K] value. If omitted, the `isValidKey` function defaults to testing if the value is a [K].
+为了允许对 `compare` 函数不支持的对象调用 [operator []]、[remove] 或 [containsKey]，可以额外提供一个 `isValidKey` 判定函数。在对某个可能不是 [K] 值的参数值使用 `compare` 函数之前，会先用这个函数进行检测。如果省略，`isValidKey` 函数默认检测该值是否为 [K] 类型。
 
-**Notice:** Do not modify a map (add or remove keys) while an operation is being performed on that map, for example in functions called during a [forEach] or [putIfAbsent] call, or while iterating the map ([keys], [values] or [entries]).
+**注意：** 在对某个 map 执行操作期间（例如在 [forEach] 或 [putIfAbsent] 调用期间执行的函数中），或在迭代该 map（[keys]、[values] 或 [entries]）期间，不要修改这个 map（添加或删除键）。
 
-Example:
+示例：
 
 ```dart
 final planetsByMass = SplayTreeMap<double, String>((a, b) => a.compareTo(b));
 ```
 
-To add data to a map, use [operator[]=], [addAll] or [addEntries].
+要向 map 添加数据，可使用 [operator[]=]、[addAll] 或 [addEntries]。
 
 ```
 planetsByMass[0.06] = 'Mercury';
@@ -27,14 +27,14 @@ planetsByMass
     .addAll({0.81: 'Venus', 1.0: 'Earth', 0.11: 'Mars', 317.83: 'Jupiter'});
 ```
 
-To check if the map is empty, use [isEmpty] or [isNotEmpty]. To find the number of map entries, use [length].
+要检查 map 是否为空，可使用 [isEmpty] 或 [isNotEmpty]。要获取 map 中条目的数量，可使用 [length]。
 
 ```
 print(planetsByMass.isEmpty); // false
 print(planetsByMass.length); // 5
 ```
 
-The [forEach] method calls a function for each key/value entry of the map.
+[forEach] 方法会对 map 的每个键值条目调用一个函数。
 
 ```
 planetsByMass.forEach((key, value) {
@@ -47,35 +47,35 @@ planetsByMass.forEach((key, value) {
 });
 ```
 
-To check whether the map has an entry with a specific key, use [containsKey].
+要检查 map 中是否有具有特定键的条目，可使用 [containsKey]。
 
 ```
 final keyOneExists = planetsByMass.containsKey(1.0); // true
 final keyFiveExists = planetsByMass.containsKey(5); // false
 ```
 
-To check whether the map has an entry with a specific value, use [containsValue].
+要检查 map 中是否有具有特定值的条目，可使用 [containsValue]。
 
 ```
 final earthExists = planetsByMass.containsValue('Earth'); // true
 final plutoExists = planetsByMass.containsValue('Pluto'); // false
 ```
 
-To remove an entry with a specific key, use [remove].
+要移除具有特定键的条目，可使用 [remove]。
 
 ```
 final removedValue = planetsByMass.remove(1.0);
 print(removedValue); // Earth
 ```
 
-To remove multiple entries at the same time, based on their keys and values, use [removeWhere].
+要根据键和值同时移除多个条目，可使用 [removeWhere]。
 
 ```
 planetsByMass.removeWhere((key, value) => key <= 1);
 print(planetsByMass); // {317.83: Jupiter}
 ```
 
-To conditionally add or modify a value for a specific key, depending on whether there already is an entry with that key, use [putIfAbsent] or [update].
+要根据某个键是否已存在对应条目，有条件地添加或修改该键的值，可使用 [putIfAbsent] 或 [update]。
 
 ```
 planetsByMass.update(1, (v) => '', ifAbsent: () => 'Earth');
@@ -83,14 +83,14 @@ planetsByMass.putIfAbsent(317.83, () => 'Another Jupiter');
 print(planetsByMass); // {1.0: Earth, 317.83: Jupiter}
 ```
 
-To update the values of all keys, based on the existing key and value, use [updateAll].
+要根据现有的键和值更新所有键对应的值，可使用 [updateAll]。
 
 ```
 planetsByMass.updateAll((key, value) => 'X');
 print(planetsByMass); // {1.0: X, 317.83: X}
 ```
 
-To remove all entries and empty the map, use [clear].
+要移除所有条目并清空 map，可使用 [clear]。
 
 ```
 planetsByMass.clear();
@@ -98,11 +98,11 @@ print(planetsByMass.isEmpty); // false
 print(planetsByMass); // {}
 ```
 
-**See also:**
+**另请参阅：**
 
-- [Map], the general interface of key/value pair collections.
-- [HashMap] is unordered (the order of iteration is not guaranteed).
-- [LinkedHashMap] iterates in key insertion order.
+- [Map]，键值对集合的通用接口。
+- [HashMap] 是无序的（不保证迭代顺序）。
+- [LinkedHashMap] 按键的插入顺序进行迭代。
 
 ## 构造函数
 
@@ -116,9 +116,9 @@ SplayTreeMap.from(
 ])
 ```
 
-Creates a [SplayTreeMap] that contains all key/value pairs of [other].
+创建一个包含 [other] 所有键值对的 [SplayTreeMap]。
 
-The keys must all be instances of [K] and the values of [V]. The [other] map itself can have any type. Example:
+所有键都必须是 [K] 的实例，所有值都必须是 [V] 的实例。[other] 这个 map 本身可以是任意类型。示例：
 
 ```dart
 final baseMap = <int, Object>{3: 'C', 1: 'A', 2: 'B'};
@@ -138,13 +138,13 @@ SplayTreeMap.fromIterable(
 })
 ```
 
-Creates a [SplayTreeMap] where the keys and values are computed from the [iterable].
+创建一个 [SplayTreeMap]，其键和值均由 [iterable] 计算得出。
 
-For each element of the [iterable] this constructor computes a key/value pair, by applying [key] and [value] respectively.
+对于 [iterable] 的每个元素，此构造函数会分别应用 [key] 和 [value] 来计算出一个键值对。
 
-The keys of the key/value pairs do not need to be unique. The last occurrence of a key will simply overwrite any previous value.
+这些键值对的键不要求唯一。同一个键后出现的值会直接覆盖之前的值。
 
-If no functions are specified for [key] and [value], the default is to use the iterable value itself. Example:
+如果没有为 [key] 和 [value] 指定函数，默认直接使用该可迭代对象的值本身。示例：
 
 ```dart
 final numbers = [12, 11, 14, 13];
@@ -165,13 +165,13 @@ SplayTreeMap.fromIterables(
 ])
 ```
 
-Creates a [SplayTreeMap] associating the given [keys] to [values].
+创建一个 [SplayTreeMap]，将给定的 [keys] 与 [values] 一一关联。
 
-This constructor iterates over [keys] and [values] and maps each element of [keys] to the corresponding element of [values].
+此构造函数会遍历 [keys] 和 [values]，将 [keys] 的每个元素映射到 [values] 中对应的元素。
 
-If [keys] contains the same object multiple times, the last occurrence overwrites the previous value.
+如果 [keys] 中同一个对象多次出现，后出现的值会覆盖之前的值。
 
-It is an error if the two [Iterable]s don't have the same length. Example:
+如果两个 [Iterable] 的长度不同，则会发生错误。示例：
 
 ```dart
 final keys = ['1', '2', '3', '4'];
@@ -190,7 +190,7 @@ SplayTreeMap.of(
 ])
 ```
 
-Creates a [SplayTreeMap] that contains all key/value pairs of [other]. Example:
+创建一个包含 [other] 所有键值对的 [SplayTreeMap]。示例：
 
 ```dart
 final baseMap = <int, String>{3: 'A', 2: 'B', 1: 'C', 4: 'D'};
@@ -206,9 +206,9 @@ print(mapOf); // {1: C, 2: B, 3: A, 4: D}
 K? firstKey()
 ```
 
-The first key in the map.
+该 map 中的第一个键。
 
-Returns `null` if the map is empty.
+如果该 map 为空，则返回 `null`。
 
 ### firstKeyAfter
 
@@ -216,7 +216,7 @@ Returns `null` if the map is empty.
 K? firstKeyAfter(K key)
 ```
 
-Get the first key in the map that is strictly larger than [key]. Returns `null` if such a key was not found.
+获取该 map 中严格大于 [key] 的第一个键。如果没有找到这样的键，返回 `null`。
 
 ### lastKey
 
@@ -224,9 +224,9 @@ Get the first key in the map that is strictly larger than [key]. Returns `null` 
 K? lastKey()
 ```
 
-The last key in the map.
+该 map 中的最后一个键。
 
-Returns `null` if the map is empty.
+如果该 map 为空，则返回 `null`。
 
 ### lastKeyBefore
 
@@ -234,6 +234,6 @@ Returns `null` if the map is empty.
 K? lastKeyBefore(K key)
 ```
 
-The last key in the map that is strictly smaller than [key].
+该 map 中严格小于 [key] 的最后一个键。
 
-Returns `null` if such a key was not found.
+如果没有找到这样的键，返回 `null`。

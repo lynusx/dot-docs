@@ -3,20 +3,20 @@ title: Finalizable
 slug: Finalizable-class
 ---
 
-Marker interface for objects which should not be finalized too soon.
+标记接口（marker interface），用于标注不应过早被终结（finalize）的对象。
 
-Any local variable with a static type that _includes `Finalizable`_ is guaranteed to be alive until execution exits the code block where the variable is in scope.
+任何静态类型 _包含 `Finalizable`_ 的局部变量，都保证在执行流程离开该变量所在的代码块作用域之前一直存活。
 
-A type _includes `Finalizable`_ if either
+如果满足以下任一条件，则称某类型 _包含 `Finalizable`_：
 
-- the type is a non-`Never` subtype of `Finalizable`, or
-- the type is `T?` or `FutureOr<T>` where `T` includes `Finalizable`.
+- 该类型是 `Finalizable` 的非 `Never` 子类型；或
+- 该类型是 `T?` 或 `FutureOr<T>`，其中 `T` 包含 `Finalizable`。
 
-In other words, while an object is referenced by such a variable, it is guaranteed to _not_ be considered unreachable, and the variable itself is considered alive for the entire duration of its scope, even after it is last referenced.
+换句话说，只要某个对象被这样的变量引用，就保证该对象**不会**被视为不可达，并且该变量本身在其整个作用域期间都被视为存活，即使它已经不再被引用也是如此。
 
-_Without this marker interface on the variable's type, a variable's value might be garbage collected before the surrounding scope has been completely executed, as long as the variable is definitely not referenced again. That can, in turn, trigger a `NativeFinalizer` to perform a callback. When the variable's type includes [Finalizable], The `NativeFinalizer` callback is prevented from running until the current code using that variable is complete._
+_如果变量的类型上没有这个标记接口，只要该变量确定不会再被引用，其值就有可能在所在作用域完全执行结束之前被垃圾回收。这反过来可能触发 `NativeFinalizer` 执行回调。而当变量的类型包含 [Finalizable] 时，在当前使用该变量的代码执行完毕之前，会阻止 `NativeFinalizer` 的回调运行。_
 
-For example, `finalizable` is kept alive during the execution of `someNativeCall`:
+例如，下面代码中 `finalizable` 会在 `someNativeCall` 执行期间保持存活：
 
 ```dart
 void myFunction() {
@@ -35,9 +35,9 @@ class MyFinalizable implements Finalizable {
 }
 ```
 
-Methods on a class implementing `Finalizable` keep the `this` object alive for the duration of the method execution. _The `this` value is treated like a local variable._
+实现了 `Finalizable` 的类，其方法会在方法执行期间令 `this` 对象保持存活。_`this` 值被当作局部变量处理。_
 
-For example, `this` is kept alive during the execution of `someNativeCall` in `myFunction`:
+例如，下面代码中 `myFunction` 里的 `this` 会在 `someNativeCall` 执行期间保持存活：
 
 ```dart
 class MyFinalizable implements Finalizable {
@@ -55,16 +55,16 @@ void someNativeCall(Pointer nativeResource) {
 }
 ```
 
-It is good practise to implement logic involving finalizables as methods on the class that implements [Finalizable].
+好的做法是把涉及可终结对象（finalizable）的逻辑实现为该类（实现了 [Finalizable]）的方法。
 
-If a closure is created inside the block scope declaring the variable, and that closure contains any reference to the variable, the variable stays alive as long as the closure object does, or as long as the body of such a closure is executing.
+如果在声明该变量的代码块作用域内部创建了一个闭包，且该闭包中包含对该变量的任何引用，那么只要该闭包对象仍然存在，或者该闭包的函数体仍在执行，该变量就会保持存活。
 
-For example, `finalizable` is kept alive by the closure object and until the end of the closure body:
+例如，下面代码中 `finalizable` 会由闭包对象保持存活，直到闭包函数体结束：
 
 ```dart
 void doSomething() {
   final resourceAction = myFunction();
-  resourceAction(); // `finalizable` is alive until this call returns.
+  resourceAction(); // 在此调用返回之前，`finalizable` 都保持存活。
 }
 
 void Function() myFunction() {
@@ -85,9 +85,9 @@ class MyFinalizable implements Finalizable {
 }
 ```
 
-Only captured variables are kept alive by closures, not all variables.
+只有被捕获（captured）的变量才会被闭包保持存活，并非所有变量都会如此。
 
-For example, `finalizable` is not kept alive by the returned closure object:
+例如，下面代码中返回的闭包对象**不会**让 `finalizable` 保持存活：
 
 ```dart
 void Function() myFunction() {
@@ -109,11 +109,11 @@ class MyFinalizable implements Finalizable {
 }
 ```
 
-It's likely an error if a resource extracted from a finalizable object escapes the scope of the finalizable variable it's taken from.
+如果从某个可终结（finalizable）对象中提取出的资源，其生命周期超出了该可终结变量所在的作用域，这很可能是一个错误。
 
-The behavior of `Finalizable` variables applies to asynchronous functions too. Such variables are kept alive as long as any code may still execute inside the scope that declared the variable, or in a closure capturing the variable, even if there are asynchronous delays during that execution.
+`Finalizable` 变量的这一行为同样适用于异步函数。只要在声明该变量的作用域内，或在捕获该变量的闭包中，仍有可能执行代码，此类变量就会保持存活，即使执行过程中存在异步延迟也是如此。
 
-For example, `finalizable` is kept alive during the `await someAsyncCall()`:
+例如，下面代码中 `finalizable` 会在 `await someAsyncCall()` 期间保持存活：
 
 ```dart
 Future<void> myFunction() async {
@@ -130,9 +130,9 @@ class MyFinalizable implements Finalizable {
 }
 ```
 
-Also in asynchronous code it's likely an error if a resource extracted from a finalizable object escapes the scope of the finalizable variable it's taken from. If you have to extract a resource from a `Finalizable`, you should ensure the scope in which Finalizable is defined outlives the resource by `await`ing any asynchronous code that uses the resource.
+同样，在异步代码中，如果从某个可终结对象提取出的资源，其生命周期超出了该可终结变量所在的作用域，这很可能是一个错误。如果必须从 `Finalizable` 中提取资源，应确保定义该 Finalizable 的作用域比该资源存活得更久，具体做法是对所有使用该资源的异步代码都 `await`。
 
-For example, `this` is kept alive until `resource` is not used anymore in `useAsync1`, but not in `useAsync2` and `useAsync3`:
+例如，下面代码中，`this` 会一直保持存活，直到 `useAsync1` 中不再使用 `resource` 为止；而在 `useAsync2` 和 `useAsync3` 中则不是这样：
 
 ```dart
 class MyFinalizable {
@@ -153,17 +153,17 @@ class MyFinalizable {
   }
 }
 
-/// Does not use [resource] after the returned future completes.
+/// 返回的 future 完成后不再使用 [resource]。
 Future<int> useResource(Pointer<Int8> resource) async {
   return resource.value;
 }
 ```
 
-_It is possible for an asynchronous function to *stall* at an `await`, such that the runtime system can see that there is no possible way for that `await` to complete. In that case, no code after the `await` will ever execute, including `finally` blocks, and the variable may be considered dead along with everything else._
+_异步函数有可能在某个 `await` 处发生*停滞*（stall），使得运行时系统能够判定这个 `await` 绝无可能完成。在这种情况下，该 `await` 之后的任何代码都不会再执行，包括 `finally` 代码块，此时该变量可能会与其他一切一同被视为已死亡。_
 
-If you're not going to keep a variable alive yourself, make sure to pass the finalizable object to other functions instead of just its resource.
+如果你不打算自行保持某个变量存活，请确保将可终结对象本身传递给其他函数，而不是只传递它的资源。
 
-For example, `finalizable` is not kept alive by `myFunction` after it has run to the end of its scope, while `someAsyncCall` could still continue execution. However, `finalizable` is kept alive by `someAsyncCall` itself:
+例如，下面代码中，一旦 `myFunction` 运行到其作用域末尾，`finalizable` 就不会再被 `myFunction` 保持存活，尽管此时 `someAsyncCall` 可能仍在继续执行。不过，`finalizable` 会被 `someAsyncCall` 自身保持存活：
 
 ```dart
 void myFunction() {

@@ -3,6 +3,6 @@ title: StreamTransformerBase
 slug: StreamTransformerBase-class
 ---
 
-Base class for implementing [StreamTransformer].
+用于实现 [StreamTransformer] 的基类。
 
-Contains default implementations of every method except [bind].
+包含除 [bind] 之外所有方法的默认实现。

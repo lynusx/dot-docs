@@ -16,15 +16,15 @@ void log(
 })
 ```
 
-Emit a log event, which can can viewed using the DevTools [Logging view](https://docs.flutter.dev/tools/devtools/logging).
+发出一条日志事件，可通过 DevTools 的[日志视图](https://docs.flutter.dev/tools/devtools/logging)查看。
 
-This function was designed to map closely to the logging information collected by `package:logging`.
+此函数的设计目标是尽量贴近 `package:logging` 所收集的日志信息。
 
-- [message] is the log message
-- [time] (optional) is the timestamp
-- [sequenceNumber] (optional) is a monotonically increasing sequence number
-- [level] (optional) is the severity level (a value between 0 and 2000); see the `package:logging` `Level` class for an overview of the possible values
-- [name] (optional) is the name of the source of the log message
-- [zone] (optional) the zone where the log was emitted
-- [error] (optional) an error object associated with this log event
-- [stackTrace] (optional) a stack trace associated with this log event
+- [message] 为日志消息
+- [time]（可选）为时间戳
+- [sequenceNumber]（可选）为单调递增的序列号
+- [level]（可选）为严重级别（取值范围为 0 到 2000）；具体取值范围可参阅 `package:logging` 中 `Level` 类的说明
+- [name]（可选）为日志消息来源的名称
+- [zone]（可选）为发出该日志时所在的 zone
+- [error]（可选）为与该日志事件关联的错误对象
+- [stackTrace]（可选）为与该日志事件关联的堆栈跟踪

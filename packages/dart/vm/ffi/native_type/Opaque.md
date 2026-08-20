@@ -3,6 +3,6 @@ title: Opaque
 slug: Opaque-class
 ---
 
-[Opaque]'s subtypes represent opaque types in C.
+[Opaque] 的子类型表示 C 语言中的不透明类型。
 
-[Opaque]'s subtypes are not constructible in the Dart code and serve purely as markers in type signatures.
+[Opaque] 的子类型在 Dart 代码中不可构造，仅作为类型签名中的标记使用。

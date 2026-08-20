@@ -3,4 +3,4 @@ title: unicodeBomCharacterRune
 slug: unicodeBomCharacterRune-variable
 ---
 
-The Unicode Byte Order Marker (BOM) character `U+FEFF`.
+Unicode 字节顺序标记（BOM）字符 `U+FEFF`。

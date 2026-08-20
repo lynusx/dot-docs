@@ -3,9 +3,9 @@ title: RawSynchronousSocket
 slug: RawSynchronousSocket-class
 ---
 
-A low-level class for communicating synchronously over a TCP socket.
+一个用于通过 TCP 套接字进行同步通信的低级类。
 
-Warning: [RawSynchronousSocket] should probably only be used to connect to 'localhost'. The operations below will block the calling thread to wait for a response from the network. The thread can process no other events while waiting for these operations to complete. [RawSynchronousSocket] is not suitable for applications that require high performance or asynchronous I/O such as a server. Instead such applications should use the non-blocking sockets and asynchronous operations in the [Socket] or [RawSocket] classes.
+警告：[RawSynchronousSocket] 大概应该只用于连接到 "localhost"。下面这些操作会阻塞调用线程以等待网络响应。在这些操作完成之前，该线程无法处理任何其他事件。[RawSynchronousSocket] 不适用于对性能要求较高或需要异步 I/O 的应用（如服务器）。这类应用应改用 [Socket] 或 [RawSocket] 类中提供的非阻塞套接字和异步操作。
 
 ## 静态方法
 
@@ -15,31 +15,31 @@ Warning: [RawSynchronousSocket] should probably only be used to connect to 'loca
 RawSynchronousSocket connectSync(host, int port)
 ```
 
-Creates a new socket connection and returns a [RawSynchronousSocket].
+创建一个新的套接字连接并返回一个 [RawSynchronousSocket]。
 
-The [host] can either be a [String] or an [InternetAddress]. If [host] is a [String], [connectSync] will perform a [InternetAddress.lookup] and try all returned [InternetAddress]es, until connected. Unless a connection was established, the error from the first failing connection is returned.
+[host] 可以是 [String] 或 [InternetAddress]。如果 [host] 是 [String]，[connectSync] 会执行一次 [InternetAddress.lookup]，并依次尝试返回的所有 [InternetAddress]，直到连接成功为止。如果始终未能建立连接，则返回第一次连接失败时的错误。
 
 ## 实例属性
 
 ### address
 
 no setter
-The [InternetAddress] used to connect this socket.
+用于连接此套接字的 [InternetAddress]。
 
 ### port
 
 no setter
-The port used by this socket.
+此套接字使用的端口。
 
 ### remoteAddress
 
 no setter
-The remote [InternetAddress] connected to by this socket.
+此套接字所连接的远程 [InternetAddress]。
 
 ### remotePort
 
 no setter
-The remote port connected to by this socket.
+此套接字所连接的远程端口。
 
 ## 实例方法
 
@@ -49,7 +49,7 @@ The remote port connected to by this socket.
 int available()
 ```
 
-The number of received and unread bytes in the socket that can be read.
+套接字中已接收但尚未读取、可供读取的字节数。
 
 ### closeSync
 
@@ -57,9 +57,9 @@ The number of received and unread bytes in the socket that can be read.
 void closeSync()
 ```
 
-Closes the [RawSynchronousSocket].
+关闭 [RawSynchronousSocket]。
 
-Once [closeSync] has been called, attempting to call [readSync], [readIntoSync], [writeFromSync], [remoteAddress], and [remotePort] will cause a [SocketException] to be thrown.
+调用 [closeSync] 之后，再尝试调用 [readSync]、[readIntoSync]、[writeFromSync]、[remoteAddress] 和 [remotePort] 将导致抛出 [SocketException]。
 
 ### readIntoSync
 
@@ -67,11 +67,11 @@ Once [closeSync] has been called, attempting to call [readSync], [readIntoSync],
 int readIntoSync(List<int> buffer, [int start = 0, int? end])
 ```
 
-Reads bytes into an existing [buffer].
+将字节读入一个已有的 [buffer] 中。
 
-Reads bytes and writes then into the range of [buffer] from [start] to [end]. The [start] must be non-negative and no greater than [buffer].length. If [end] is omitted, it defaults to [buffer].length. Otherwise [end] must be no less than [start] and no greater than [buffer].length.
+读取字节并将其写入 [buffer] 中从 [start] 到 [end] 的范围内。[start] 必须非负且不大于 [buffer].length。如果省略 [end]，则默认为 [buffer].length；否则 [end] 必须不小于 [start] 且不大于 [buffer].length。
 
-Returns the number of bytes read. This maybe be less than `end - start` if the file doesn't have that many bytes to read.
+返回实际读取的字节数。如果文件中没有足够的字节可读，该数量可能小于 `end - start`。
 
 ### readSync
 
@@ -79,9 +79,9 @@ Returns the number of bytes read. This maybe be less than `end - start` if the f
 List<int>? readSync(int bytes)
 ```
 
-Reads up to [bytes] bytes from the socket.
+从套接字中最多读取 [bytes] 个字节。
 
-Blocks and waits for a response of up to a specified number of bytes sent by the socket. [bytes] specifies the maximum number of bytes to be read. Returns the list of bytes read, which could be less than the value specified by [bytes].
+阻塞并等待套接字发送的、最多指定字节数的响应。[bytes] 指定要读取的最大字节数。返回读取到的字节列表，其长度可能小于 [bytes] 指定的值。
 
 ### shutdown
 
@@ -89,9 +89,9 @@ Blocks and waits for a response of up to a specified number of bytes sent by the
 void shutdown(SocketDirection direction)
 ```
 
-Shuts down a socket in the provided direction.
+在指定方向上关闭套接字。
 
-Calling shutdown will never throw an exception and calling it several times is supported. If both [SocketDirection.receive] and [SocketDirection.send] directions are closed, the socket is closed completely, the same as if [closeSync] has been called.
+调用 shutdown 不会抛出异常，且支持多次调用。如果 [SocketDirection.receive] 和 [SocketDirection.send] 两个方向都已关闭，套接字就会被完全关闭，效果等同于调用了 [closeSync]。
 
 ### writeFromSync
 
@@ -99,6 +99,6 @@ Calling shutdown will never throw an exception and calling it several times is s
 void writeFromSync(List<int> buffer, [int start = 0, int? end])
 ```
 
-Writes from a [buffer] to the socket.
+将 [buffer] 中的内容写入套接字。
 
-Will read the buffer from index [start] to index [end]. The [start] must be non-negative and no greater than [buffer].length. If [end] is omitted, it defaults to [buffer].length. Otherwise [end] must be no less than [start] and no greater than [buffer].length.
+会读取从索引 [start] 到索引 [end] 的缓冲区内容。[start] 必须非负且不大于 [buffer].length。如果省略 [end]，则默认为 [buffer].length；否则 [end] 必须不小于 [start] 且不大于 [buffer].length。

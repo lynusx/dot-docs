@@ -3,13 +3,13 @@ title: JsonDecoder
 slug: JsonDecoder-class
 ---
 
-This class parses JSON strings and builds the corresponding objects.
+此类用于解析 JSON 字符串并构建相应的对象。
 
-A JSON input must be the JSON encoding of a single JSON value, which can be a list or map containing other values.
+JSON 输入必须是单个 JSON 值的 JSON 编码，该值可以是包含其他值的列表或映射。
 
-Throws [FormatException] if the input is not valid JSON text.
+如果输入不是有效的 JSON 文本，则抛出 [FormatException]。
 
-Example:
+示例：
 
 ```dart
 const JsonDecoder decoder = JsonDecoder();
@@ -31,7 +31,7 @@ print(item['value']); // 1
 print(object['text']); // Dart
 ```
 
-When used as a [StreamTransformer], the input stream may emit multiple strings. The concatenation of all of these strings must be a valid JSON encoding of a single JSON value.
+当作为 [StreamTransformer] 使用时，输入流可能会发出多个字符串，这些字符串拼接后必须构成单个 JSON 值的有效 JSON 编码。
 
 ## 构造函数
 
@@ -41,9 +41,9 @@ When used as a [StreamTransformer], the input stream may emit multiple strings. 
 const JsonDecoder([Object? Function(Object? key, Object? value)? reviver])
 ```
 
-Constructs a new JsonDecoder.
+构造一个新的 JsonDecoder。
 
-The [reviver] may be `null`.
+[reviver] 可以为 `null`。
 
 ## 实例方法
 
@@ -53,13 +53,13 @@ The [reviver] may be `null`.
 dynamic convert(String input)
 ```
 
-Converts the given JSON-string [input] to its corresponding object.
+将给定的 JSON 字符串 [input] 转换为对应的对象。
 
-Parsed JSON values are of the types [num], [String], [bool], [Null], [List]s of parsed JSON values or [Map]s from [String] to parsed JSON values.
+解析后的 JSON 值类型为 [num]、[String]、[bool]、[Null]、由已解析 JSON 值组成的 [List]，或者从 [String] 到已解析 JSON 值的 [Map]。
 
-If `this` was initialized with a reviver, then the parsing operation invokes the reviver on every object or list property that has been parsed. The arguments are the property name ([String]) or list index ([int]), and the value is the parsed value. The return value of the reviver is used as the value of that property instead the parsed value.
+如果 `this` 是使用 reviver 初始化的，那么解析操作会对每个已解析的对象或列表属性调用该 reviver。参数为属性名（[String]）或列表索引（[int]）以及已解析的值。reviver 的返回值将用作该属性的值，而不是原本解析出的值。
 
-Throws [FormatException] if the input is not valid JSON text.
+如果输入不是有效的 JSON 文本，则抛出 [FormatException]。
 
 ### startChunkedConversion
 
@@ -67,6 +67,6 @@ Throws [FormatException] if the input is not valid JSON text.
 StringConversionSink startChunkedConversion(Sink<Object?> sink)
 ```
 
-Starts a conversion from a chunked JSON string to its corresponding object.
+开始将分块的 JSON 字符串转换为对应的对象。
 
-The output [sink] receives exactly one decoded element through `add`.
+输出 [sink] 会通过 `add` 恰好接收一个已解码元素。

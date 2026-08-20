@@ -3,9 +3,9 @@ title: UnmodifiableSetView
 slug: UnmodifiableSetView-class
 ---
 
-An unmodifiable [Set] view of another [Set].
+另一个 [Set] 的不可修改的 [Set] 视图。
 
-Methods that could change the set, such as [add] and [remove], must not be called.
+不得调用可能改变该集合的方法，例如 [add] 和 [remove]。
 
 ```dart
 final baseSet = <String>{'Mars', 'Mercury', 'Earth', 'Venus'};
@@ -26,4 +26,4 @@ unmodifiableSetView.remove('Earth'); // Throws.
 UnmodifiableSetView(Set<E> source)
 ```
 
-Creates an [UnmodifiableSetView] of [source].
+创建 [source] 的一个 [UnmodifiableSetView]。

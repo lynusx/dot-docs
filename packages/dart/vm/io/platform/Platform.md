@@ -3,28 +3,28 @@ title: Platform
 slug: Platform-class
 ---
 
-Information about the environment in which the current program is running.
+有关当前程序运行环境的信息。
 
-Platform provides information such as the operating system, the hostname of the computer, the value of environment variables, the path to the running program, and other global properties of the program being run.
+Platform 提供诸如操作系统、计算机主机名、环境变量的值、正在运行的程序的路径，以及该程序其他全局属性等信息。
 
-## Get the URI of the current Dart script
+## 获取当前 Dart 脚本的 URI
 
-Use the [script] getter to get the URI to the currently running Dart script.
+使用 [script] 获取器可以得到当前正在运行的 Dart 脚本的 URI。
 
 ```dart
 import 'dart:io' show Platform;
 
 void main() {
-  // Get the URI of the script being run.
+  // 获取正在运行的脚本的 URI。
   var uri = Platform.script;
-  // Convert the URI to a path.
+  // 将该 URI 转换为路径。
   var path = uri.toFilePath();
 }
 ```
 
-## Get the value of an environment variable
+## 获取环境变量的值
 
-The [environment] getter returns a the names and values of environment variables in a [Map] that contains key-value pairs of strings. The Map is unmodifiable. This sample shows how to get the value of the `PATH` environment variable.
+[environment] 获取器返回一个 [Map]，其中包含字符串形式的环境变量名和值的键值对。此 Map 是不可修改的。下面的示例展示了如何获取 `PATH` 环境变量的值。
 
 ```dart
 import 'dart:io' show Platform;
@@ -35,17 +35,17 @@ void main() {
 }
 ```
 
-## Determine the OS
+## 确定操作系统
 
-You can get the name of the operating system as a string with the [operatingSystem] getter. You can also use one of the static boolean getters: [isMacOS], [isLinux], [isWindows], etc.
+可以通过 [operatingSystem] 获取器以字符串形式获取操作系统名称，也可以使用 [isMacOS]、[isLinux]、[isWindows] 等静态布尔获取器之一。
 
 ```dart
 import 'dart:io' show Platform;
 
 void main() {
-  // Get the operating system as a string.
+  // 以字符串形式获取操作系统。
   String os = Platform.operatingSystem;
-  // Or, use a predicate getter.
+  // 或者，使用判断型获取器。
   if (Platform.isMacOS) {
     print('is a Mac');
   } else {
@@ -59,103 +59,103 @@ void main() {
 ### environment
 
 no setter
-The environment for this process as a map from string key to string value.
+此进程的环境变量，以字符串键到字符串值的映射表示。
 
-The map is unmodifiable, and its content is retrieved from the operating system on its first use.
+此 Map 是不可修改的，其内容在首次使用时从操作系统读取。
 
-Environment variables on Windows are case-insensitive, so on Windows the map is case-insensitive and will convert all keys to upper case. On other platforms, keys can be distinguished by case.
+Windows 上的环境变量名不区分大小写，因此在 Windows 上该 Map 也不区分大小写，并会将所有键转换为大写。在其他平台上，键会区分大小写。
 
 ### executable
 
 no setter
-The path of the executable used to run the script in this isolate. Usually `dart` when running on the Dart VM or the compiled script name (`script_name.exe`).
+用于在此 isolate 中运行脚本的可执行文件的路径。在 Dart VM 上运行时通常为 `dart`，或者是编译后的脚本名（`script_name.exe`）。
 
-The literal path used to identify the executable. This path might be relative or just be a name from which the executable was found by searching the system path.
+这是用于标识可执行文件的字面路径，可能是相对路径，也可能只是一个名字，通过在系统路径中查找找到该可执行文件。
 
-Use [resolvedExecutable] to get an absolute path to the executable.
+要获取可执行文件的绝对路径，请使用 [resolvedExecutable]。
 
 ### executableArguments
 
 no setter
-The flags passed to the executable used to run the script in this isolate.
+传给用于在此 isolate 中运行脚本的可执行文件的标志。
 
-These are the command-line flags to the executable that precedes the script name. Provides a new list every time the value is read.
+这些是位于脚本名之前、传给可执行文件的命令行标志。每次读取该值时都会返回一个新的列表。
 
 ### isAndroid
 
-Whether the operating system is a version of [Android](https://en.wikipedia.org/wiki/Android_%28operating_system%29).
+操作系统是否为某个版本的 [Android](https://en.wikipedia.org/wiki/Android_%28operating_system%29)。
 
 ### isFuchsia
 
-Whether the operating system is a version of [Fuchsia](https://en.wikipedia.org/wiki/Google_Fuchsia).
+操作系统是否为某个版本的 [Fuchsia](https://en.wikipedia.org/wiki/Google_Fuchsia)。
 
 ### isIOS
 
-Whether the operating system is a version of [iOS](https://en.wikipedia.org/wiki/IOS).
+操作系统是否为某个版本的 [iOS](https://en.wikipedia.org/wiki/IOS)。
 
 ### isLinux
 
-Whether the operating system is a version of [Linux](https://en.wikipedia.org/wiki/Linux).
+操作系统是否为某个版本的 [Linux](https://en.wikipedia.org/wiki/Linux)。
 
-This value is `false` if the operating system is a specialized version of Linux that identifies itself by a different name, for example Android (see [isAndroid]).
+如果操作系统是以其他名称标识自己的特定 Linux 版本（例如 Android，参见 [isAndroid]），则此值为 `false`。
 
 ### isMacOS
 
-Whether the operating system is a version of [macOS](https://en.wikipedia.org/wiki/MacOS).
+操作系统是否为某个版本的 [macOS](https://en.wikipedia.org/wiki/MacOS)。
 
 ### isWindows
 
-Whether the operating system is a version of [Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows).
+操作系统是否为某个版本的 [Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows)。
 
 ### lineTerminator
 
 no setter
-The current operating system's default line terminator.
+当前操作系统默认使用的行终止符。
 
-The default character sequence that the operating system uses to separate or terminate text lines.
+操作系统用于分隔或终止文本行的默认字符序列。
 
-The line terminator is currently the single line-feed character, U+000A or `"\n"`, on all supported operating systems except Windows, which uses the carriage-return + line-feed sequence, U+000D U+000A or `"\r\n"`
+在所有受支持的操作系统上，行终止符目前都是单个换行符 U+000A（即 `"\n"`），Windows 除外，它使用回车加换行的序列 U+000D U+000A（即 `"\r\n"`）。
 
 ### localHostname
 
-The local hostname for the system.
+系统的本地主机名。
 
-For example: "mycomputer.corp.example.com" "mycomputer"
+例如："mycomputer.corp.example.com"、"mycomputer"
 
-Uses the platform [`gethostname`](https://pubs.opengroup.org/onlinepubs/9699919799/functions/gethostname.html) implementation.
+使用平台的 [`gethostname`](https://pubs.opengroup.org/onlinepubs/9699919799/functions/gethostname.html) 实现。
 
 ### localeName
 
 no setter
-Get the name of the current locale.
+获取当前语言区域的名称。
 
-The result usually consists of
+结果通常由以下几种形式之一构成：
 
-- a language (e.g., "en"), or
-- a language and country code (e.g. "en_US", "de_AT"), or
-- a language, country code and character set (e.g. "en_US.UTF-8").
+- 一种语言（如 "en"）；或
+- 语言和国家代码（如 "en_US"、"de_AT"）；或
+- 语言、国家代码和字符集（如 "en_US.UTF-8"）。
 
-On macOS and iOS, the locale is taken from CFLocaleGetIdentifier.
+在 macOS 和 iOS 上，语言区域取自 CFLocaleGetIdentifier。
 
-On Linux and Fuchsia, the locale is taken from the "LANG" environment variable, which may be set to any value. For example:
+在 Linux 和 Fuchsia 上，语言区域取自 "LANG" 环境变量，该变量可以被设置为任意值。例如：
 
 ```shell
 LANG=kitten dart myfile.dart  # localeName is "kitten"
 ```
 
-On Android, the value will not change while the application is running, even if the user adjusts their language settings.
+在 Android 上，即使用户调整了语言设置，该值在应用运行期间也不会改变。
 
-See https://en.wikipedia.org/wiki/Locale_(computer_software)
+参见 https://en.wikipedia.org/wiki/Locale_(computer_software)
 
 ### numberOfProcessors
 
-The number of individual execution units of the machine.
+此机器上独立执行单元的数量。
 
 ### operatingSystem
 
-A string representing the operating system or platform.
+表示操作系统或平台的字符串。
 
-Possible values include:
+可能的取值包括：
 
 - "android"
 - "fuchsia"
@@ -164,53 +164,53 @@ Possible values include:
 - "macos"
 - "windows"
 
-Note that this list may change over time so platform-specific logic should be guarded by the appropriate Boolean getter e.g. [isMacOS].
+请注意，此列表可能会随时间变化，因此与特定平台相关的逻辑应通过对应的布尔获取器（如 [isMacOS]）来判断。
 
 ### operatingSystemVersion
 
-A string representing the version of the operating system or platform.
+表示操作系统或平台版本的字符串。
 
-The format of this string will vary by operating system, platform and version and is not suitable for parsing. For example: "Linux 5.11.0-1018-gcp #20~20.04.2-Ubuntu SMP Fri Sep 3 01:01:37 UTC 2021" "Version 14.5 (Build 18E182)" '"Windows 10 Pro" 10.0 (Build 19043)'
+此字符串的格式因操作系统、平台和版本而异，不适合用于解析。例如："Linux 5.11.0-1018-gcp #20~20.04.2-Ubuntu SMP Fri Sep 3 01:01:37 UTC 2021"、"Version 14.5 (Build 18E182)"、'"Windows 10 Pro" 10.0 (Build 19043)'。
 
 ### packageConfig
 
 no setter
-The `--packages` flag passed to the executable used to run the script in this isolate.
+传给用于在此 isolate 中运行脚本的可执行文件的 `--packages` 标志。
 
-If present, it specifies a file describing how Dart packages are looked up.
+如果存在，它指定了一个描述如何查找 Dart 包的文件。
 
-Is `null` if there is no `--packages` flag.
+如果没有 `--packages` 标志，则为 `null`。
 
 ### pathSeparator
 
-The path separator used by the operating system to separate components in file paths.
+操作系统用于分隔文件路径各组成部分的路径分隔符。
 
 ### resolvedExecutable
 
 no setter
-The path of the executable used to run the script in this isolate after it has been resolved by the OS.
+用于在此 isolate 中运行脚本的可执行文件、经操作系统解析后的路径。
 
-This is the absolute path, with all symlinks resolved, to the executable used to run the script.
+这是用于运行脚本的可执行文件的绝对路径，其中所有符号链接均已解析。
 
-See [executable] for the unresolved version.
+未解析的版本参见 [executable]。
 
 ### script
 
 no setter
-The absolute URI of the script being run in this isolate.
+在此 isolate 中运行的脚本的绝对 URI。
 
-If the script argument on the command line is relative, it is resolved to an absolute URI before fetching the script, and that absolute URI is returned.
+如果命令行上的脚本参数是相对路径，会在获取脚本之前将其解析为绝对 URI，并返回该绝对 URI。
 
-URI resolution only does string manipulation on the script path, and this may be different from the file system's path resolution behavior. For example, a symbolic link immediately followed by '..' will not be looked up.
+URI 解析只对脚本路径做字符串层面的操作，这可能与文件系统的路径解析行为不同。例如，紧跟在符号链接之后的 ".." 不会被正确解析查找。
 
-If a compiled Dart script is being executed the URI to the compiled script is returned, for example, `file:///full/path/to/script_name.exe`.
+如果正在执行的是编译后的 Dart 脚本，则返回该编译脚本的 URI，例如 `file:///full/path/to/script_name.exe`。
 
-If running on the Dart VM the URI to the running Dart script is returned, for example, `file:///full/path/to/script_name.dart`.
+如果在 Dart VM 上运行，则返回正在运行的 Dart 脚本的 URI，例如 `file:///full/path/to/script_name.dart`。
 
-If the executable environment does not support [script], the URI is empty.
+如果可执行环境不支持 [script]，则 URI 为空。
 
 ### version
 
-The version of the current Dart runtime.
+当前 Dart 运行时的版本。
 
-The value is a [semantic versioning](http://semver.org) string representing the version of the current Dart runtime, possibly followed by whitespace and other version and build details.
+该值是一个 [语义化版本](http://semver.org) 字符串，表示当前 Dart 运行时的版本，其后可能跟有空格及其他版本和构建细节。

@@ -3,13 +3,13 @@ title: Base64Encoder
 slug: Base64Encoder-class
 ---
 
-Base64 and base64url encoding converter.
+Base64 与 base64url 编码转换器。
 
-Encodes lists of bytes using base64 or base64url encoding.
+使用 base64 或 base64url 编码对字节列表进行编码。
 
-The results are ASCII strings using a restricted alphabet.
+编码结果是使用受限字母表的 ASCII 字符串。
 
-Example:
+示例：
 
 ```dart
 final base64Encoder = base64.encoder;

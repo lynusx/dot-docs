@@ -3,51 +3,51 @@ title: TypeMirror
 slug: TypeMirror-class
 ---
 
-A [TypeMirror] reflects a Dart language class, typedef, function type or type variable.
+[TypeMirror] 反映一个 Dart 语言的类、类型定义（typedef）、函数类型或类型变量。
 
 ## 实例属性
 
 ### hasReflectedType
 
 no setter
-Returns true if this mirror reflects dynamic, a non-generic class or typedef, or an instantiated generic class or typedef in the current isolate. Otherwise, returns false.
+如果此镜像反映的是 dynamic、非泛型的类或类型定义，或是当前 Isolate 中已实例化的泛型类或类型定义，返回 true，否则返回 false。
 
 ### isOriginalDeclaration
 
 no setter
-Is this the original declaration of this type?
+这是否是该类型的原始声明？
 
-For most classes, they are their own original declaration. For generic classes, however, there is a distinction between the original class declaration, which has unbound type variables, and the instantiations of generic classes, which have bound type variables.
+对大多数类而言，它们本身就是自己的原始声明。但对于泛型类，原始类声明（具有未绑定的类型变量）与泛型类的实例化（具有已绑定的类型变量）之间是有区别的。
 
 ### originalDeclaration
 
 no setter
-A mirror on the original declaration of this type.
+反映此类型原始声明的镜像。
 
-For most classes, they are their own original declaration. For generic classes, however, there is a distinction between the original class declaration, which has unbound type variables, and the instantiations of generic classes, which have bound type variables.
+对大多数类而言，它们本身就是自己的原始声明。但对于泛型类，原始类声明（具有未绑定的类型变量）与泛型类的实例化（具有已绑定的类型变量）之间是有区别的。
 
 ### reflectedType
 
 no setter
-If [:hasReflectedType:] returns true, returns the corresponding [Type]. Otherwise, an [UnsupportedError] is thrown.
+如果 [:hasReflectedType:] 返回 true，则返回对应的 [Type]，否则抛出 [UnsupportedError]。
 
 ### typeArguments
 
 no setter
-An immutable list with mirrors for all type arguments for this type.
+一个不可变列表，包含此类型所有类型参数的镜像。
 
-If the reflectee is an invocation of a generic class, the type arguments are the bindings of its type parameters. If the reflectee is the original declaration of a generic, it has no type arguments and this method returns an empty list. If the reflectee is not generic, then it has no type arguments and this method returns an empty list.
+如果此对象是某个泛型类的一次调用，类型参数就是其类型形参的绑定值。如果此对象是某个泛型的原始声明，则它没有类型参数，此方法返回空列表。如果此对象不是泛型，同样没有类型参数，此方法返回空列表。
 
-This list preserves the order of declaration of the type variables.
+此列表保留类型变量的声明顺序。
 
 ### typeVariables
 
 no setter
-An immutable list with mirrors for all type variables for this type.
+一个不可变列表，包含此类型所有类型变量的镜像。
 
-If this type is a generic declaration or an invocation of a generic declaration, the returned list contains mirrors on the type variables declared in the original declaration. Otherwise, the returned list is empty.
+如果此类型是泛型声明，或是泛型声明的一次调用，返回的列表将包含原始声明中所声明的各类型变量的镜像，否则返回的列表为空。
 
-This list preserves the order of declaration of the type variables.
+此列表保留类型变量的声明顺序。
 
 ## 实例方法
 
@@ -57,9 +57,9 @@ This list preserves the order of declaration of the type variables.
 bool isAssignableTo(TypeMirror other)
 ```
 
-Checks the assignability relationship, denoted by `<=>` in the language specification.
+检查可赋值关系，在语言规范中记为 `<=>`。
 
-This is the type relationship tested on assignment in checked mode.
+这是在检查模式（checked mode）下用于赋值判断的类型关系。
 
 ### isSubtypeOf
 
@@ -67,6 +67,6 @@ This is the type relationship tested on assignment in checked mode.
 bool isSubtypeOf(TypeMirror other)
 ```
 
-Checks the subtype relationship, denoted by `<:` in the language specification.
+检查子类型关系，在语言规范中记为 `<:`。
 
-This is the type relationship used in `is` test checks.
+这是 `is` 类型判断所使用的类型关系。

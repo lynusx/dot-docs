@@ -3,43 +3,43 @@ title: io
 slug: io-library
 ---
 
-File, socket, HTTP, and other I/O support for non-web applications.
+为非 Web 应用提供文件、套接字、HTTP 及其他 I/O 支持。
 
-**Important:** Browser-based apps can't use this library. Only the following can import and use the dart:io library:
+**重要提示：** 基于浏览器的应用无法使用此库。只有以下类型的应用可以导入并使用 `dart:io` 库：
 
-- Servers
-- Command-line scripts
-- Flutter mobile apps
-- Flutter desktop apps
+- 服务器
+- 命令行脚本
+- Flutter 移动应用
+- Flutter 桌面应用
 
-This library allows you to work with files, directories, sockets, processes, HTTP servers and clients, and more. Many operations related to input and output are asynchronous and are handled using [Future]s or [Stream]s, both of which are defined in the [dart:async library](../dart-async/dart-async-library.html).
+借助此库，你可以操作文件、目录、套接字、进程、HTTP 服务器和客户端等。许多与输入输出相关的操作都是异步的，通过 [Future] 或 [Stream] 来处理，二者均在 [dart:async 库](../dart-async/dart-async-library.html)中定义。
 
-To use the dart:io library in your code:
+要在代码中使用 `dart:io` 库：
 
 ```dart
 import 'dart:io';
 ```
 
-For an introduction to I/O in Dart, see the [dart:io library tour](https://dart.dev/guides/libraries/library-tour#dartio).
+有关 Dart 中 I/O 的介绍，请参阅 [dart:io 库导览](https://dart.dev/guides/libraries/library-tour#dartio)。
 
-## File, Directory, and Link
+## File、Directory 和 Link
 
-An instance of [File], [Directory], or [Link] represents a file, directory, or link, respectively, in the native file system.
+[File]、[Directory] 或 [Link] 的实例分别表示原生文件系统中的一个文件、目录或链接。
 
-You can manipulate the file system through objects of these types. For example, you can rename a file or directory:
+你可以通过这些类型的对象操作文件系统。例如，你可以重命名文件或目录：
 
 ```dart
 File myFile = File('myFile.txt');
 myFile.rename('yourFile.txt').then((_) => print('file renamed'));
 ```
 
-Many methods provided by the [File], [Directory], and [Link] classes run asynchronously and return a [Future].
+[File]、[Directory] 和 [Link] 类提供的许多方法都是异步运行的，并返回一个 [Future]。
 
 ## FileSystemEntity
 
-[File], [Directory], and [Link] all extend [FileSystemEntity]. In addition to being the superclass for these classes, FileSystemEntity has a number of static methods for working with paths.
+[File]、[Directory] 和 [Link] 都继承自 [FileSystemEntity]。除了作为这些类的父类之外，FileSystemEntity 还提供了一些用于处理路径的静态方法。
 
-To get information about a path, you can use the [FileSystemEntity] static methods such as [FileSystemEntity.isDirectory], [FileSystemEntity.isFile], and [FileSystemEntity.exists]. Because file system access involves I/O, these methods are asynchronous and return a [Future].
+要获取某个路径的信息，可以使用 [FileSystemEntity] 的静态方法，例如 [FileSystemEntity.isDirectory]、[FileSystemEntity.isFile] 和 [FileSystemEntity.exists]。由于文件系统访问涉及 I/O，这些方法都是异步的，会返回一个 [Future]。
 
 ```dart
 FileSystemEntity.isDirectory(myPath).then((isDir) {
@@ -51,19 +51,19 @@ FileSystemEntity.isDirectory(myPath).then((isDir) {
 });
 ```
 
-## HttpServer and HttpClient
+## HttpServer 和 HttpClient
 
-The classes [HttpClient] and [HttpServer] provide low-level HTTP functionality.
+[HttpClient] 和 [HttpServer] 类提供了底层的 HTTP 功能。
 
-Instead of using these classes directly, consider using more developer-friendly and composable APIs found in packages.
+与其直接使用这些类，不如考虑使用各类 package 中提供的、对开发者更友好且更易组合的 API。
 
-For HTTP clients, look at [`package:http`](https://pub.dev/packages/http).
+对于 HTTP 客户端，可以看看 [`package:http`](https://pub.dev/packages/http)。
 
-For HTTP servers, look at [Write HTTP servers](https://dart.dev/tutorials/server/httpserver) on [dart.dev](https://dart.dev/).
+对于 HTTP 服务器，可以查阅 [dart.dev](https://dart.dev/) 上的[编写 HTTP 服务器](https://dart.dev/tutorials/server/httpserver)。
 
 ## Process
 
-The [Process] class provides a way to run a process on the native machine. For example, the following code spawns a process that recursively lists the files under `web`.
+[Process] 类提供了一种在本机上运行进程的方式。例如，以下代码生成一个进程，递归列出 `web` 目录下的所有文件。
 
 ```dart
 Process.start('ls', ['-R', 'web']).then((process) {
@@ -73,15 +73,15 @@ Process.start('ls', ['-R', 'web']).then((process) {
 });
 ```
 
-Using [Process.start] returns a [Future], which completes with a [Process] object when the process has started. This [Process] object allows you to interact with the process while it is running. Using [Process.run] returns a [Future], which completes with a [ProcessResult] object when the spawned process has terminated. This [ProcessResult] object collects the output and exit code from the process.
+使用 [Process.start] 会返回一个 [Future]，当进程启动后，该 Future 会以一个 [Process] 对象完成。借助这个 [Process] 对象，你可以在进程运行期间与其交互。使用 [Process.run] 也会返回一个 [Future]，当生成的进程终止后，该 Future 会以一个 [ProcessResult] 对象完成。这个 [ProcessResult] 对象收集了该进程的输出和退出码。
 
-When using [Process.start], you need to read all data coming on the [Process.stdout] and [Process.stderr] streams, otherwise the system resources will not be freed.
+使用 [Process.start] 时，你需要读取 [Process.stdout] 和 [Process.stderr] 流上的所有数据，否则系统资源不会被释放。
 
 ## WebSocket
 
-The [WebSocket] class provides support for the web socket protocol. This allows full-duplex communications between client and server applications.
+[WebSocket] 类提供了对 WebSocket 协议的支持，允许客户端和服务器应用之间进行全双工通信。
 
-A web socket server uses a normal HTTP server for accepting web socket connections. The initial handshake is a HTTP request which is then upgraded to a web socket connection. The server upgrades the request using [WebSocketTransformer] and listens for the data on the returned web socket. For example, here's a mini server that listens for 'ws' data on a WebSocket:
+WebSocket 服务器使用普通的 HTTP 服务器来接受 WebSocket 连接。初始握手是一个 HTTP 请求，随后会升级为 WebSocket 连接。服务器使用 [WebSocketTransformer] 升级该请求，并在返回的 WebSocket 上监听数据。例如，下面是一个监听 WebSocket 上 "ws" 数据的迷你服务器：
 
 ```dart import:async
 runZoned(() async {
@@ -95,18 +95,18 @@ runZoned(() async {
 }, onError: (e) => print("An error occurred."));
 ```
 
-The client connects to the [WebSocket] using the [WebSocket.connect] method and a URI that uses the Web Socket protocol. The client can write to the [WebSocket] with the [WebSocket.add] method. For example,
+客户端使用 [WebSocket.connect] 方法和一个采用 WebSocket 协议的 URI 连接到 [WebSocket]。客户端可以使用 [WebSocket.add] 方法向 [WebSocket] 写入数据。例如：
 
 ```dart
 var socket = await WebSocket.connect('ws://127.0.0.1:4040/ws');
 socket.add('Hello, World!');
 ```
 
-Check out the [websocket_sample](https://github.com/dart-lang/dart-samples/tree/master/html5/web/websockets/basics) app, which uses [WebSocket]s to communicate with a server.
+可以看看 [websocket_sample](https://github.com/dart-lang/dart-samples/tree/master/html5/web/websockets/basics) 这个应用，它使用 [WebSocket] 与服务器通信。
 
-## Socket and ServerSocket
+## Socket 和 ServerSocket
 
-Clients and servers use [Socket]s to communicate using the TCP protocol. Use [ServerSocket] on the server side and [Socket] on the client. The server creates a listening socket using the `bind()` method and then listens for incoming connections on the socket. For example:
+客户端和服务器使用 [Socket] 通过 TCP 协议进行通信。服务器端使用 [ServerSocket]，客户端使用 [Socket]。服务器使用 `bind()` 方法创建一个监听套接字，然后在该套接字上监听传入的连接。例如：
 
 ```dart import:convert
 ServerSocket.bind('127.0.0.1', 4041)
@@ -117,7 +117,7 @@ ServerSocket.bind('127.0.0.1', 4041)
   });
 ```
 
-A client connects a [Socket] using the `connect()` method, which returns a [Future]. Using `write()`, `writeln()`, or `writeAll()` are the easiest ways to send data over the socket. For example:
+客户端使用 `connect()` 方法连接 [Socket]，该方法返回一个 [Future]。使用 `write()`、`writeln()` 或 `writeAll()` 是通过套接字发送数据最简单的方式。例如：
 
 ```dart
 Socket.connect('127.0.0.1', 4041).then((socket) {
@@ -125,29 +125,29 @@ Socket.connect('127.0.0.1', 4041).then((socket) {
 });
 ```
 
-Besides [Socket] and [ServerSocket], the [RawSocket] and [RawServerSocket] classes are available for lower-level access to async socket IO.
+除 [Socket] 和 [ServerSocket] 外，还可以使用 [RawSocket] 和 [RawServerSocket] 类来更底层地访问异步套接字 IO。
 
-## Standard output, error, and input streams
+## 标准输出、错误和输入流
 
-This library provides the standard output, error, and input streams, named [stdout], [stderr], and [stdin], respectively.
+此库提供了标准输出流、错误流和输入流，分别名为 [stdout]、[stderr] 和 [stdin]。
 
-The [stdout] and [stderr] streams are both [IOSink]s and have the same set of methods and properties.
+[stdout] 和 [stderr] 流都是 [IOSink]，拥有相同的方法和属性。
 
-To write a string to [stdout]:
+要向 [stdout] 写入一个字符串：
 
 ```dart
 stdout.writeln('Hello, World!');
 ```
 
-To write a list of objects to [stderr]:
+要向 [stderr] 写入一个对象列表：
 
 ```dart
 stderr.writeAll([ 'That ', 'is ', 'an ', 'error.', '\n']);
 ```
 
-The standard input stream is a true [Stream], so it inherits properties and methods from the [Stream] class.
+标准输入流是一个真正的 [Stream]，因此它继承了 [Stream] 类的属性和方法。
 
-To read text synchronously from the command line (the program blocks waiting for user to type information):
+要从命令行同步读取文本（程序会阻塞，等待用户输入信息）：
 
 ```dart
 String? inputText = stdin.readLineSync();

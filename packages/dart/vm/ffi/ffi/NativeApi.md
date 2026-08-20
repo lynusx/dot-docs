@@ -3,38 +3,38 @@ title: NativeApi
 slug: NativeApi-class
 ---
 
-Utilities for accessing the Dart VM API from Dart code or from C code via `dart_api_dl.h`.
+用于从 Dart 代码或通过 `dart_api_dl.h` 从 C 代码访问 Dart VM API 的工具集。
 
 ## 静态属性
 
 ### closeNativePort
 
-no setter
-A function pointer to `bool Dart_CloseNativePort(Dart_Port native_port_id)` in `dart_native_api.h`.
+无设置器
+指向 `dart_native_api.h` 中 `bool Dart_CloseNativePort(Dart_Port native_port_id)` 的函数指针。
 
 ### initializeApiDLData
 
-no setter
-Pass this to `Dart_InitializeApiDL` in your native code to enable using the symbols in `dart_api_dl.h`.
+无设置器
+在原生代码中将此值传给 `Dart_InitializeApiDL`，以启用 `dart_api_dl.h` 中的符号。
 
 ### majorVersion
 
-no setter
-On breaking changes the major version is increased.
+无设置器
+出现破坏性变更时，主版本号会递增。
 
-The versioning covers the API surface in `dart_api_dl.h`.
+版本号涵盖 `dart_api_dl.h` 中的 API 接口。
 
 ### minorVersion
 
-no setter
-On backwards compatible changes the minor version is increased.
+无设置器
+出现向后兼容的变更时，次版本号会递增。
 
-The versioning covers the API surface in `dart_api_dl.h`.
+版本号涵盖 `dart_api_dl.h` 中的 API 接口。
 
 ### newNativePort
 
-no setter
-A function pointer to
+无设置器
+指向以下函数的函数指针：
 
 ```c
 Dart_Port Dart_NewNativePort(const char* name,
@@ -42,9 +42,9 @@ Dart_Port Dart_NewNativePort(const char* name,
                              bool handle_concurrently)
 ```
 
-in `dart_native_api.h`.
+位于 `dart_native_api.h` 中。
 
 ### postCObject
 
-no setter
-A function pointer to `bool Dart_PostCObject(Dart_Port port_id, Dart_CObject* message)` in `dart_native_api.h`.
+无设置器
+指向 `dart_native_api.h` 中 `bool Dart_PostCObject(Dart_Port port_id, Dart_CObject* message)` 的函数指针。

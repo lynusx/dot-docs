@@ -3,9 +3,9 @@ title: InternetAddress
 slug: InternetAddress-class
 ---
 
-An internet address or a Unix domain address.
+互联网地址或 Unix 域地址。
 
-This object holds an internet address. If this internet address is the result of a DNS lookup, the address also holds the hostname used to make the lookup. An Internet address combined with a port number represents an endpoint to which a socket can connect or a listening socket can bind.
+此对象保存一个互联网地址。如果此互联网地址是 DNS 查询的结果，该地址还会保存进行查询所用的主机名。互联网地址与端口号结合，表示一个套接字可以连接或监听套接字可以绑定的端点。
 
 ## 构造函数
 
@@ -15,9 +15,9 @@ This object holds an internet address. If this internet address is the result of
 InternetAddress(String address, {InternetAddressType? type})
 ```
 
-Creates a new [InternetAddress] from a numeric address or a file path.
+根据数字地址或文件路径创建一个新的 [InternetAddress]。
 
-If [type] is [InternetAddressType.IPv4], [address] must be a numeric IPv4 address (dotted-decimal notation). If [type] is [InternetAddressType.IPv6], [address] must be a numeric IPv6 address (hexadecimal notation). If [type] is [InternetAddressType.unix], [address] must be a valid file path. If [type] is omitted, [address] must be either a numeric IPv4 or IPv6 address and the type is inferred from the format.
+如果 [type] 为 [InternetAddressType.IPv4]，[address] 必须是数字形式的 IPv4 地址（点分十进制表示法）。如果 [type] 为 [InternetAddressType.IPv6]，[address] 必须是数字形式的 IPv6 地址（十六进制表示法）。如果 [type] 为 [InternetAddressType.unix]，[address] 必须是有效的文件路径。如果省略 [type]，[address] 必须是数字形式的 IPv4 或 IPv6 地址，类型会根据格式自动推断。
 
 ### fromRawAddress
 
@@ -28,41 +28,41 @@ InternetAddress.fromRawAddress(
 })
 ```
 
-Creates a new [InternetAddress] from the provided raw address bytes.
+根据提供的原始地址字节创建一个新的 [InternetAddress]。
 
-If the [type] is [InternetAddressType.IPv4], the [rawAddress] must have length 4. If the [type] is [InternetAddressType.IPv6], the [rawAddress] must have length 16. If the [type] is [InternetAddressType.unix], the [rawAddress] must be a valid UTF-8 encoded file path.
+如果 [type] 为 [InternetAddressType.IPv4]，[rawAddress] 的长度必须为 4。如果 [type] 为 [InternetAddressType.IPv6]，[rawAddress] 的长度必须为 16。如果 [type] 为 [InternetAddressType.unix]，[rawAddress] 必须是有效的 UTF-8 编码文件路径。
 
-If [type] is omitted, the [rawAddress] must have a length of either 4 or 16, in which case the type defaults to [InternetAddressType.IPv4] or [InternetAddressType.IPv6] respectively.
+如果省略 [type]，[rawAddress] 的长度必须为 4 或 16，此时类型会分别默认为 [InternetAddressType.IPv4] 或 [InternetAddressType.IPv6]。
 
 ## 静态属性
 
 ### anyIPv4
 
 no setter
-IP version 4 any address.
+IP 版本 4 的任意地址。
 
-Use this address when listening on the addresses of all adapters using IP version 4 (IPv4).
+在使用 IP 版本 4（IPv4）监听所有网卡地址时，使用此地址。
 
 ### anyIPv6
 
 no setter
-IP version 6 any address.
+IP 版本 6 的任意地址。
 
-Use this address when listening on the addresses of all adapters using IP version 6 (IPv6).
+在使用 IP 版本 6（IPv6）监听所有网卡地址时，使用此地址。
 
 ### loopbackIPv4
 
 no setter
-IP version 4 loopback address.
+IP 版本 4 的回环地址。
 
-Use this address when listening on or connecting to the loopback adapter using IP version 4 (IPv4).
+在使用 IP 版本 4（IPv4）监听或连接回环网卡时，使用此地址。
 
 ### loopbackIPv6
 
 no setter
-IP version 6 loopback address.
+IP 版本 6 的回环地址。
 
-Use this address when listening on or connecting to the loopback adapter using IP version 6 (IPv6).
+在使用 IP 版本 6（IPv6）监听或连接回环网卡时，使用此地址。
 
 ## 静态方法
 
@@ -75,9 +75,9 @@ Future<List<InternetAddress>> lookup(
 })
 ```
 
-Looks up the addresses of a host.
+查询一个主机的地址。
 
-If [type] is [InternetAddressType.any], it will lookup both IP version 4 (IPv4) and IP version 6 (IPv6) addresses. If [type] is either [InternetAddressType.IPv4] or [InternetAddressType.IPv6] it will only lookup addresses of the specified type. The order of the list can, and most likely will, change over time.
+如果 [type] 为 [InternetAddressType.any]，会同时查询 IP 版本 4（IPv4）和 IP 版本 6（IPv6）地址。如果 [type] 为 [InternetAddressType.IPv4] 或 [InternetAddressType.IPv6]，则只会查询指定类型的地址。返回列表的顺序可能会随时间变化，且很可能会变化。
 
 ### tryParse
 
@@ -85,54 +85,54 @@ If [type] is [InternetAddressType.any], it will lookup both IP version 4 (IPv4) 
 InternetAddress? tryParse(String address)
 ```
 
-Attempts to parse [address] as a numeric address.
+尝试将 [address] 解析为数字地址。
 
-Returns `null` If [address] is not a numeric IPv4 (dotted-decimal notation) or IPv6 (hexadecimal representation) address.
+如果 [address] 不是数字形式的 IPv4（点分十进制表示法）或 IPv6（十六进制表示法）地址，则返回 `null`。
 
 ## 实例属性
 
 ### address
 
 no setter
-The numeric address of the host.
+主机的数字地址。
 
-For IPv4 addresses this is using the dotted-decimal notation. For IPv6 it is using the hexadecimal representation. For Unix domain addresses, this is a file path.
+对于 IPv4 地址，使用点分十进制表示法；对于 IPv6 地址，使用十六进制表示法；对于 Unix 域地址，则是一个文件路径。
 
 ### host
 
 no setter
-The host used to lookup the address.
+用于查询该地址所使用的主机名。
 
-If there is no host associated with the address this returns the [address].
+如果该地址没有关联的主机名，则返回 [address]。
 
 ### isLinkLocal
 
 no setter
-Whether the scope of the [InternetAddress] is a link-local.
+[InternetAddress] 的作用域是否为链路本地。
 
 ### isLoopback
 
 no setter
-Whether the [InternetAddress] is a loopback address.
+[InternetAddress] 是否为回环地址。
 
 ### isMulticast
 
 no setter
-Whether the scope of the [InternetAddress] is multicast.
+[InternetAddress] 的作用域是否为组播。
 
 ### rawAddress
 
 no setter
-The raw address of this [InternetAddress].
+此 [InternetAddress] 的原始地址。
 
-For an IP address, the result is either a 4 or 16 byte long list. For a Unix domain address, UTF-8 encoded byte sequences that represents [address] is returned.
+对于 IP 地址，结果是长度为 4 或 16 字节的列表。对于 Unix 域地址，返回表示 [address] 的 UTF-8 编码字节序列。
 
-The returned list is a fresh copy, making it possible to change the list without modifying the [InternetAddress].
+返回的列表是一份新的副本，因此可以修改该列表而不影响 [InternetAddress] 本身。
 
 ### type
 
 no setter
-The address family of the [InternetAddress].
+此 [InternetAddress] 的地址族。
 
 ## 实例方法
 
@@ -142,8 +142,8 @@ The address family of the [InternetAddress].
 Future<InternetAddress> reverse()
 ```
 
-Performs a reverse DNS lookup on this [address]
+对此 [address] 执行反向 DNS 查询。
 
-Returns a new [InternetAddress] with the same address, but where the [host] field set to the result of the lookup.
+返回一个新的 [InternetAddress]，其地址相同，但 [host] 字段会被设置为查询结果。
 
-If this address is Unix domain addresses, no lookup is performed and this address is returned directly.
+如果此地址是 Unix 域地址，则不执行查询，直接返回此地址本身。

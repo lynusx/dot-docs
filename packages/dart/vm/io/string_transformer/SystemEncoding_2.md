@@ -3,7 +3,7 @@ title: SystemEncoding
 slug: SystemEncoding-class
 ---
 
-The system encoding is the current code page on Windows and UTF-8 on Linux and Mac.
+系统编码在 Windows 上是当前代码页，在 Linux 和 Mac 上是 UTF-8。
 
 ## 构造函数
 
@@ -13,6 +13,6 @@ The system encoding is the current code page on Windows and UTF-8 on Linux and M
 const SystemEncoding()
 ```
 
-Creates a const SystemEncoding.
+创建一个 const SystemEncoding。
 
-Users should use the top-level constant, [systemEncoding].
+用户应使用顶层常量 [systemEncoding]。

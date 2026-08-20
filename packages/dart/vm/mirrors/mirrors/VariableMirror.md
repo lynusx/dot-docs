@@ -3,41 +3,41 @@ title: VariableMirror
 slug: VariableMirror-class
 ---
 
-A [VariableMirror] reflects a Dart language variable declaration.
+[VariableMirror] 反映一个 Dart 语言变量声明。
 
 ## 实例属性
 
 ### isConst
 
 no setter
-Returns [:true:] if the reflectee is declared [:const:]. Otherwise returns [:false:].
+如果此镜像所对应对象声明为 [:const:]，返回 [:true:]，否则返回 [:false:]。
 
 ### isExtensionMember
 
 no setter
-Is the reflectee an extension member?
+此镜像所对应对象是否为扩展成员？
 
 ### isExtensionTypeMember
 
 no setter
-Is the reflectee an extension type member?
+此镜像所对应对象是否为扩展类型成员？
 
 ### isFinal
 
 no setter
-Returns [:true:] if the reflectee is a final variable. Otherwise returns [:false:].
+如果此镜像所对应对象是 final 变量，返回 [:true:]，否则返回 [:false:]。
 
 ### isStatic
 
 no setter
-Returns [:true:] if the reflectee is a static variable. Otherwise returns [:false:].
+如果此镜像所对应对象是静态变量，返回 [:true:]，否则返回 [:false:]。
 
-For the purposes of the mirror library, top-level variables are implicitly declared static.
+就镜像库而言，顶层变量隐式地声明为静态。
 
 ### type
 
 no setter
-Returns a mirror on the type of the reflectee.
+返回反映此对象类型的镜像。
 
 ## 操作符
 
@@ -47,8 +47,8 @@ Returns a mirror on the type of the reflectee.
 bool operator ==(Object other)
 ```
 
-Whether this mirror is equal to [other].
+判断此镜像是否等于 [other]。
 
-The equality holds if and only if
+当且仅当满足以下条件时相等：
 
-1. [other] is a mirror of the same kind, and 2. [:simpleName == other.simpleName:] and [:owner == other.owner:].
+1. [other] 是同一种类的镜像，且 2. [:simpleName == other.simpleName:] 并且 [:owner == other.owner:]。

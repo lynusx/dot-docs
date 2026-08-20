@@ -3,18 +3,18 @@ title: Datagram
 slug: Datagram-class
 ---
 
-A data packet received by a [RawDatagramSocket].
+由 [RawDatagramSocket] 接收到的数据包。
 
 ## 实例属性
 
 ### address
 
-The address of the socket which sends the data.
+发送该数据的 socket 的地址。
 
 ### data
 
-The actual bytes of the message.
+消息的实际字节数据。
 
 ### port
 
-The port of the socket which sends the data.
+发送该数据的 socket 的端口。

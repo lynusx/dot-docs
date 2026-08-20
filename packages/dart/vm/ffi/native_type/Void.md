@@ -3,6 +3,6 @@ title: Void
 slug: Void-class
 ---
 
-Represents a void type in C.
+表示 C 语言中的 void 类型。
 
-[Void] is not constructible in the Dart code and serves purely as marker in type signatures.
+[Void] 在 Dart 代码中不可构造，仅作为类型签名中的标记使用。

@@ -3,9 +3,9 @@ title: SecureServerSocket
 slug: SecureServerSocket-class
 ---
 
-A server socket, providing a stream of high-level [Socket]s.
+一个服务器 socket，提供由高层 [Socket] 组成的流。
 
-See [SecureSocket] for more info.
+更多信息参见 [SecureSocket]。
 
 ## 静态方法
 
@@ -25,37 +25,37 @@ Future<SecureServerSocket> bind(
 })
 ```
 
-Listens on a given address and port.
+在给定的地址和端口上监听。
 
-When the returned future completes, the server socket is bound to the given [address] and [port] and has started listening on it.
+返回的 Future 完成时，该服务器 socket 就已绑定到给定的 [address] 和 [port]，并开始在其上监听。
 
-The [address] can either be a [String] or an [InternetAddress]. If [address] is a [String], [bind] will perform a [InternetAddress.lookup] and use the first value in the list. To listen on the loopback adapter, which will allow only incoming connections from the local host, use the value [InternetAddress.loopbackIPv4] or [InternetAddress.loopbackIPv6]. To allow for incoming connection from the network use either one of the values [InternetAddress.anyIPv4] or [InternetAddress.anyIPv6] to bind to all interfaces or the IP address of a specific interface.
+[address] 可以是 [String] 或 [InternetAddress]。如果 [address] 是 [String]，[bind] 会执行一次 [InternetAddress.lookup] 并使用结果列表中的第一个值。要仅监听本地回环适配器（只允许来自本机的连接），请使用 [InternetAddress.loopbackIPv4] 或 [InternetAddress.loopbackIPv6]；要允许来自网络的连接，可使用 [InternetAddress.anyIPv4] 或 [InternetAddress.anyIPv6] 绑定所有接口，或使用具体接口的 IP 地址。
 
-If [port] has the value `0`, an ephemeral port will be chosen by the system. The actual port used can be retrieved using the [port] getter.
+如果 [port] 的值为 `0`，系统会选择一个临时端口。可以通过 [port] 获取实际使用的端口。
 
-The optional argument [backlog] can be used to specify the listen backlog for the underlying OS listen setup. If [backlog] has the value of `0` (the default) a reasonable value will be chosen by the system.
+可选参数 [backlog] 用于指定底层操作系统监听设置的等待队列长度。如果 [backlog] 的值为 `0`（默认值），系统会选择一个合理的值。
 
-Incoming client connections are promoted to secure connections, using the server certificate and key set in [context].
+传入的客户端连接会使用 [context] 中设置的服务器证书和密钥升级为安全连接。
 
-The [address] must be given as a numeric address, not a host name.
+[address] 必须以数字地址形式给出，不能是主机名。
 
-To request or require that clients authenticate by providing an SSL (TLS) client certificate, set the optional parameter [requestClientCertificate] or [requireClientCertificate] to true. Requiring a certificate implies requesting a certificate, so setting both is redundant. To check whether a client certificate was received, check [SecureSocket.peerCertificate] after connecting. If no certificate was received, the result will be null.
+要请求或要求客户端通过提供 SSL（TLS）客户端证书来进行身份验证，请将可选参数 [requestClientCertificate] 或 [requireClientCertificate] 设为 true。要求证书已隐含请求证书，因此同时设置两者是多余的。要检查是否收到了客户端证书，可在连接后检查 [SecureSocket.peerCertificate]；如果未收到证书，结果将为 null。
 
-[supportedProtocols] is an optional list of protocols (in decreasing order of preference) to use during the ALPN protocol negotiation with clients. Example values are "http/1.1" or "h2". The selected protocol can be obtained via [SecureSocket.selectedProtocol].
+[supportedProtocols] 是一个可选的协议列表（按优先级从高到低排列），用于与客户端进行 ALPN 协议协商，例如 "http/1.1" 或 "h2"。协商选定的协议可通过 [SecureSocket.selectedProtocol] 获取。
 
-The optional argument [shared] specifies whether additional [SecureServerSocket] objects can bind to the same combination of [address], [port] and [v6Only]. If [shared] is `true` and more [SecureServerSocket]s from this isolate or other isolates are bound to the same port, then the incoming connections will be distributed among all the bound `SecureServerSocket`s. Connections can be distributed over multiple isolates this way.
+可选参数 [shared] 用于指定是否允许其他 [SecureServerSocket] 对象绑定到相同的 [address]、[port] 和 [v6Only] 组合。如果 [shared] 为 `true`，且来自本 isolate 或其他 isolate 的更多 [SecureServerSocket] 也绑定到了同一端口，则传入的连接会被分配到所有已绑定的 `SecureServerSocket` 上。以这种方式可以将连接分散到多个 isolate 中处理。
 
 ## 实例属性
 
 ### address
 
-no setter
-The address used by this socket.
+无设置方法
+此 socket 使用的地址。
 
 ### port
 
-no setter
-The port used by this socket.
+无设置方法
+此 socket 使用的端口。
 
 ## 实例方法
 
@@ -65,6 +65,6 @@ The port used by this socket.
 Future<SecureServerSocket> close()
 ```
 
-Closes this socket.
+关闭此 socket。
 
-The returned future completes when the socket is fully closed and is no longer bound.
+返回的 Future 会在该 socket 完全关闭且不再绑定时完成。

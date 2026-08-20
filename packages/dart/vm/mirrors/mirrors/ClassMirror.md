@@ -3,65 +3,65 @@ title: ClassMirror
 slug: ClassMirror-class
 ---
 
-A [ClassMirror] reflects a Dart language class.
+[ClassMirror] 反映一个 Dart 语言的类。
 
 ## 实例属性
 
 ### declarations
 
 no setter
-Returns an immutable map of the declarations actually given in the class declaration.
+返回该类声明中实际给出的声明的不可变映射。
 
-This map includes all regular methods, getters, setters, fields, constructors and type variables actually declared in the class. Both static and instance members are included, but no inherited members are included. The map is keyed by the simple names of the declarations.
+此映射包括该类中实际声明的所有常规方法、获取器、设置器、字段、构造函数和类型变量。静态成员和实例成员均包含在内，但不包含继承的成员。映射以声明的简单名称作为键。
 
-This does not include inherited members.
+此映射不包含继承的成员。
 
 ### instanceMembers
 
 no setter
-Returns a map of the methods, getters and setters of an instance of the class.
+返回该类实例的方法、获取器和设置器的映射。
 
-The intent is to capture those members that constitute the API of an instance. Hence fields are not included, but the getters and setters implicitly introduced by fields are included. The map includes methods, getters and setters that are inherited as well as those introduced by the class itself.
+其目的是捕获构成实例 API 的那些成员。因此字段不包含在内，但由字段隐式引入的获取器和设置器包含在内。此映射既包括继承而来的方法、获取器和设置器，也包括该类自身引入的方法、获取器和设置器。
 
-The map is keyed by the simple names of the members.
+映射以成员的简单名称作为键。
 
 ### isAbstract
 
 no setter
-Is the reflectee abstract?
+此对象是否为抽象的？
 
 ### isEnum
 
 no setter
-Is the reflectee an enum?
+此对象是否为枚举？
 
 ### mixin
 
 no setter
-The mixin of this class.
+此类的混入。
 
-If this class is the result of a mixin application of the form S with M, returns a class mirror on M. Otherwise returns a class mirror on the reflectee.
+如果此类是形如 S with M 的混入应用的结果，返回反映 M 的类镜像；否则返回反映此对象自身的类镜像。
 
 ### staticMembers
 
 no setter
-Returns a map of the static methods, getters and setters of the class.
+返回该类的静态方法、获取器和设置器的映射。
 
-The intent is to capture those members that constitute the API of a class. Hence fields are not included, but the getters and setters implicitly introduced by fields are included.
+其目的是捕获构成类 API 的那些成员。因此字段不包含在内，但由字段隐式引入的获取器和设置器包含在内。
 
-The map is keyed by the simple names of the members.
+映射以成员的简单名称作为键。
 
 ### superclass
 
 no setter
-A mirror on the superclass on the reflectee.
+反映此对象超类的镜像。
 
-If this type is [:Object:], the superclass will be null.
+如果此类型是 [:Object:]，超类将为 null。
 
 ### superinterfaces
 
 no setter
-A list of mirrors on the superinterfaces of the reflectee.
+反映此对象各超接口的镜像列表。
 
 ## 实例方法
 
@@ -71,9 +71,9 @@ A list of mirrors on the superinterfaces of the reflectee.
 bool isSubclassOf(ClassMirror other)
 ```
 
-Returns whether the class denoted by the receiver is a subclass of the class denoted by the argument.
+返回接收者所表示的类是否为参数所表示的类的子类。
 
-Note that the subclass relationship is reflexive.
+请注意，子类关系是自反的。
 
 ### newInstance
 
@@ -85,19 +85,19 @@ InstanceMirror newInstance(
 ])
 ```
 
-Invokes the named constructor and returns a mirror on the result.
+调用指定名称的构造函数并返回其结果的镜像。
 
-Let _c_ be the class reflected by this mirror, let _a1, ..., an_ be the elements of [positionalArguments], let _k1, ..., km_ be the identifiers denoted by the elements of [namedArguments].keys, and let _v1, ..., vm_ be the elements of [namedArguments].values.
+设 _c_ 为此镜像所反映的类，设 _a1, ..., an_ 为 [positionalArguments] 的元素，设 _k1, ..., km_ 为 [namedArguments].keys 各元素所表示的标识符，设 _v1, ..., vm_ 为 [namedArguments].values 的元素。
 
-If [constructorName] was created from the empty string, then this method will execute the instance creation expression _new c(a1, ..., an, k1: v1, ..., km: vm)_ in a scope that has access to the private members of _c_.
+如果 [constructorName] 是由空字符串创建的，那么此方法会在一个能访问 _c_ 私有成员的作用域内，执行实例创建表达式 _new c(a1, ..., an, k1: v1, ..., km: vm)_。
 
-Otherwise, let _f_ be the simple name of the constructor denoted by [constructorName]. Then this method will execute the instance creation expression _new c.f(a1, ..., an, k1: v1, ..., km: vm)_ in a scope that has access to the private members of _c_.
+否则，设 _f_ 为 [constructorName] 所表示构造函数的简单名称，那么此方法会在一个能访问 _c_ 私有成员的作用域内，执行实例创建表达式 _new c.f(a1, ..., an, k1: v1, ..., km: vm)_。
 
-In either case:
+无论哪种情况：
 
-- If the expression evaluates to a result _r_, this method returns the result of calling [reflect]\(_r_\).
-- If evaluating the expression causes a compilation error, the effect is the same as if a non-reflective compilation error had been encountered.
-- If evaluating the expression throws an exception _e_ (that it does not catch), this method throws _e_.
+- 如果该表达式求值得到结果 _r_，此方法返回调用 [reflect]\(_r_\) 的结果。
+- 如果对该表达式求值导致编译错误，效果与遇到非反射式编译错误相同。
+- 如果对该表达式求值抛出了未被捕获的异常 _e_，此方法会抛出 _e_。
 
 ## 操作符
 
@@ -107,10 +107,10 @@ In either case:
 bool operator ==(Object other)
 ```
 
-Whether this mirror is equal to [other].
+判断此镜像是否等于 [other]。
 
-The equality holds if and only if
+当且仅当满足以下条件时相等：
 
-1. [other] is a mirror of the same kind, and 2. This mirror and [other] reflect the same class.
+1. [other] 是同一种类的镜像，且 2. 此镜像与 [other] 反映的是同一个类。
 
-Note that if the reflected class is an invocation of a generic class, 2. implies that the reflected class and [other] have equal type arguments.
+请注意，如果被反映的类是某个泛型类的一次调用，条件 2 意味着被反映的类与 [other] 具有相同的类型参数。

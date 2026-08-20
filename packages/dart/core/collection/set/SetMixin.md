@@ -7,10 +7,10 @@ slug: SetMixin-typedef
 typedef SetMixin<E> = SetBase<E>
 ```
 
-Mixin implementation of [Set].
+[Set] 的混入实现。
 
-This class provides a base implementation of a `Set` that depends only on the abstract members: [add], [contains], [lookup], [remove], [iterator], [length] and [toSet].
+此类提供了 `Set` 的基础实现，只依赖以下抽象成员：[add]、[contains]、[lookup]、[remove]、[iterator]、[length] 和 [toSet]。
 
-Some of the methods assume that `toSet` creates a modifiable set. If using this mixin for an unmodifiable set, where `toSet` should return an unmodifiable set, it's necessary to reimplement [retainAll], [union], [intersection] and [difference].
+其中一些方法假定 `toSet` 会创建一个可修改的集合。如果将此混入用于一个不可修改的集合（此时 `toSet` 应返回一个不可修改的集合），则需要重新实现 [retainAll]、[union]、[intersection] 和 [difference]。
 
-Implementations of `Set` using this mixin should consider also implementing `clear` in constant time. The default implementation works by removing every element.
+使用此混入的 `Set` 实现应考虑同时以常数时间实现 `clear`。默认实现的方式是逐个移除所有元素。

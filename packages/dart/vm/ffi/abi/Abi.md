@@ -3,11 +3,11 @@ title: Abi
 slug: Abi-class
 ---
 
-An application binary interface (ABI).
+应用二进制接口（ABI）。
 
-An ABI defines the memory layout of data and the function call protocol for native code. It is usually defined by the an operating system for each architecture that operating system runs on.
+ABI 定义了数据的内存布局以及原生代码的函数调用协议，通常由操作系统针对其所支持的每种架构分别定义。
 
-The Dart VM can run on a variety of operating systems and architectures. Supported ABIs are represented by `Abi` objects. See [values] for all the supported ABIs.
+Dart VM 可以在多种操作系统和架构上运行，受支持的 ABI 用 `Abi` 对象表示。所有受支持的 ABI 参见 [values]。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ The Dart VM can run on a variety of operating systems and architectures. Support
 const Abi._(_Architecture _architecture, _OS _os)
 ```
 
-The constructor is private so that we can use [Abi.values] as opaque tokens.
+该构造函数是私有的，这样才能将 [Abi.values] 用作不透明的标记。
 
 ### current
 
@@ -25,105 +25,105 @@ The constructor is private so that we can use [Abi.values] as opaque tokens.
 Abi.current()
 ```
 
-The ABI the Dart VM is currently running on.
+Dart VM 当前运行所在的 ABI。
 
 ## 静态属性
 
 ### androidArm
 
-The application binary interface for Android on the Arm architecture.
+Android 平台上 Arm 架构的应用二进制接口。
 
 ### androidArm64
 
-The application binary interface for Android on the Arm64 architecture.
+Android 平台上 Arm64 架构的应用二进制接口。
 
 ### androidIA32
 
-The application binary interface for Android on the IA32 architecture.
+Android 平台上 IA32 架构的应用二进制接口。
 
 ### androidRiscv64
 
-The application binary interface for Android on 64-bit RISC-V.
+Android 平台上 64 位 RISC-V 的应用二进制接口。
 
 ### androidX64
 
-The application binary interface for Android on the X64 architecture.
+Android 平台上 X64 架构的应用二进制接口。
 
 ### fuchsiaArm64
 
-The application binary interface for Fuchsia on the Arm64 architecture.
+Fuchsia 平台上 Arm64 架构的应用二进制接口。
 
 ### fuchsiaRiscv64
 
-The application binary interface for Fuchsia on the Riscv64 architecture.
+Fuchsia 平台上 Riscv64 架构的应用二进制接口。
 
 ### fuchsiaX64
 
-The application binary interface for Fuchsia on the X64 architecture.
+Fuchsia 平台上 X64 架构的应用二进制接口。
 
 ### iosArm
 
-The application binary interface for iOS on the Arm architecture.
+iOS 平台上 Arm 架构的应用二进制接口。
 
 ### iosArm64
 
-The application binary interface for iOS on the Arm64 architecture.
+iOS 平台上 Arm64 架构的应用二进制接口。
 
 ### iosX64
 
-The application binary interface for iOS on the X64 architecture.
+iOS 平台上 X64 架构的应用二进制接口。
 
 ### linuxArm
 
-The application binary interface for Linux on the Arm architecture.
+Linux 平台上 Arm 架构的应用二进制接口。
 
-Does not distinguish between hard and soft fp. Currently, no uses of Abi require this distinction.
+不区分硬浮点（hard fp）和软浮点（soft fp）。目前没有需要区分两者的 Abi 使用场景。
 
 ### linuxArm64
 
-The application binary interface for linux on the Arm64 architecture.
+Linux 平台上 Arm64 架构的应用二进制接口。
 
 ### linuxIA32
 
-The application binary interface for linux on the IA32 architecture.
+Linux 平台上 IA32 架构的应用二进制接口。
 
 ### linuxRiscv32
 
-The application binary interface for linux on 32-bit RISC-V.
+Linux 平台上 32 位 RISC-V 的应用二进制接口。
 
 ### linuxRiscv64
 
-The application binary interface for linux on 64-bit RISC-V.
+Linux 平台上 64 位 RISC-V 的应用二进制接口。
 
 ### linuxX64
 
-The application binary interface for linux on the X64 architecture.
+Linux 平台上 X64 架构的应用二进制接口。
 
 ### macosArm64
 
-The application binary interface for MacOS on the Arm64 architecture.
+MacOS 平台上 Arm64 架构的应用二进制接口。
 
 ### macosX64
 
-The application binary interface for MacOS on the X64 architecture.
+MacOS 平台上 X64 架构的应用二进制接口。
 
 ### values
 
-The ABIs that the DartVM can run on.
+DartVM 可以运行的所有 ABI。
 
-Does not contain a `macosIA32`. We have stopped supporting 32-bit MacOS.
+不包含 `macosIA32`，因为已经不再支持 32 位 MacOS。
 
 ### windowsArm64
 
-The application binary interface for Windows on the Arm64 architecture.
+Windows 平台上 Arm64 架构的应用二进制接口。
 
 ### windowsIA32
 
-The application binary interface for Windows on the IA32 architecture.
+Windows 平台上 IA32 架构的应用二进制接口。
 
 ### windowsX64
 
-The application binary interface for Windows on the X64 architecture.
+Windows 平台上 X64 架构的应用二进制接口。
 
 ## 实例方法
 
@@ -133,7 +133,7 @@ The application binary interface for Windows on the X64 architecture.
 String toString()
 ```
 
-override
-A string representation of this ABI.
+重写
+此 ABI 的字符串表示形式。
 
-The string is equal to the 'on' part from `Platform.version` and `dart --version`.
+该字符串与 `Platform.version` 和 `dart --version` 中 “on” 部分的内容相同。

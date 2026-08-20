@@ -3,13 +3,13 @@ title: Float32x4
 slug: Float32x4-class
 ---
 
-Four 32-bit floating point values.
+4 个 32 位浮点值。
 
-Float32x4 stores four 32-bit floating point values in "lanes". The lanes are named [x], [y], [z], and [w] respectively.
+Float32x4 在“通道（lane）”中存储 4 个 32 位浮点值，这些通道分别命名为 [x]、[y]、[z] 和 [w]。
 
-Single operations can be performed on the multiple values of one or more `Float32x4`s, which will perform the corresponding operation for each lane of the operands, and provide a new `Float32x4` (or similar multi-value) result with the results from each lane.
+可以对一个或多个 `Float32x4` 的多个值执行单一操作，该操作会对操作数的每个通道分别执行对应运算，并生成一个新的 `Float32x4`（或类似的多值类型）作为结果，其中包含每个通道的运算结果。
 
-The `Float32x4` class cannot be extended or implemented.
+`Float32x4` 类不能被继承或实现。
 
 ## 构造函数
 
@@ -19,11 +19,11 @@ The `Float32x4` class cannot be extended or implemented.
 Float32x4(double x, double y, double z, double w)
 ```
 
-Creates a `Float32x4` containing the 32-bit float values of the arguments.
+创建一个 `Float32x4`，其值为各参数的 32 位浮点值。
 
-The created value has [Float32x4.x], [Float32x4.y], [Float32x4.z] and [Float32x4.w] values that are the 32-bit floating point values created from the [x], [y], [z] and [w] arguments by conversion from 64-bit floating point to 32-bit floating point values.
+创建的值的 [Float32x4.x]、[Float32x4.y]、[Float32x4.z] 和 [Float32x4.w] 分别是通过将 [x]、[y]、[z] 和 [w] 参数从 64 位浮点数转换为 32 位浮点数得到的值。
 
-The conversion from 64-bit float to 32-bit float loses significant precision, and may become zero or infinite even if the original 64-bit floating point value was non-zero and finite.
+从 64 位浮点数转换为 32 位浮点数会损失明显的精度，即使原始的 64 位浮点值非零且有限，转换结果也可能变为零或无穷大。
 
 ### fromFloat64x2
 
@@ -31,9 +31,9 @@ The conversion from 64-bit float to 32-bit float loses significant precision, an
 Float32x4.fromFloat64x2(Float64x2 xy)
 ```
 
-Creates a `Float32x4` with its [x] and [y] lanes set to values from [xy].
+创建一个 `Float32x4`，其 [x] 和 [y] 通道被设置为来自 [xy] 的值。
 
-The created value has [Float32x4.x] and [Float32x4.y] values which are the conversions of the [Float64x2.x] and [Float64x2.y] lanes of [xy] to 32-bit floating point values. The [Float32x4.z] and [Float32x4.w] lanes are set to the zero value.
+创建的值的 [Float32x4.x] 和 [Float32x4.y] 是将 [xy] 的 [Float64x2.x] 和 [Float64x2.y] 通道转换为 32 位浮点值的结果，[Float32x4.z] 和 [Float32x4.w] 通道被设置为零值。
 
 ### fromInt32x4Bits
 
@@ -41,11 +41,11 @@ The created value has [Float32x4.x] and [Float32x4.y] values which are the conve
 Float32x4.fromInt32x4Bits(Int32x4 bits)
 ```
 
-Creates a `Float32x4` with 32-bit float values from the provided bits.
+创建一个 `Float32x4`，其 32 位浮点值来自提供的位数据。
 
-The created value has [Float32x4.x], [Float32x4.y], [Float32x4.z] and [Float32x4.w] values, which are the 32-bit floating point values of the bit-representations of the corresponding lanes of [bits].
+创建的值的 [Float32x4.x]、[Float32x4.y]、[Float32x4.z] 和 [Float32x4.w] 分别是 [bits] 中对应通道的位表示所对应的 32 位浮点值。
 
-The conversion is performed using the _platform endianness_ for both 32-bit integers and 32-bit floating point numbers.
+转换过程对 32 位整数和 32 位浮点数均使用 _平台字节序_。
 
 ### splat
 
@@ -53,11 +53,11 @@ The conversion is performed using the _platform endianness_ for both 32-bit inte
 Float32x4.splat(double value)
 ```
 
-Creates a `Float32x4` with the same 32-bit float value four times.
+创建一个 `Float32x4`，其四个通道均使用同一个 32 位浮点值。
 
-The created value has the same [Float32x4.x], [Float32x4.y], [Float32x4.z] and [Float32x4.w] value, which is the 32-bit floating point value created by converting the 64-bit floating point [value] to a 32-bit floating point value.
+创建的值的 [Float32x4.x]、[Float32x4.y]、[Float32x4.z] 和 [Float32x4.w] 均相同，都是将 64 位浮点数 [value] 转换为 32 位浮点数得到的值。
 
-The conversion from 64-bit float to 32-bit float loses significant precision, and may become zero or infinite even if the original 64-bit floating point value was non-zero and finite.
+从 64 位浮点数转换为 32 位浮点数会损失明显的精度，即使原始的 64 位浮点值非零且有限，转换结果也可能变为零或无穷大。
 
 ### zero
 
@@ -65,1581 +65,1581 @@ The conversion from 64-bit float to 32-bit float loses significant precision, an
 Float32x4.zero()
 ```
 
-Creates a `Float32x4` with all values being zero.
+创建一个所有值均为零的 `Float32x4`。
 
-The created value has the same [Float32x4.x], [Float32x4.y], [Float32x4.z] and [Float32x4.w] value, which is the 32-bit floating point zero value.
+创建的值的 [Float32x4.x]、[Float32x4.y]、[Float32x4.z] 和 [Float32x4.w] 均相同，都是 32 位浮点数的零值。
 
 ## 静态属性
 
 ### wwww
 
-Shuffle mask "wwww".
+Shuffle 掩码“wwww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwwx
 
-Shuffle mask "wwwx".
+Shuffle 掩码“wwwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwwy
 
-Shuffle mask "wwwy".
+Shuffle 掩码“wwwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwwz
 
-Shuffle mask "wwwz".
+Shuffle 掩码“wwwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwxw
 
-Shuffle mask "wwxw".
+Shuffle 掩码“wwxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwxx
 
-Shuffle mask "wwxx".
+Shuffle 掩码“wwxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwxy
 
-Shuffle mask "wwxy".
+Shuffle 掩码“wwxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwxz
 
-Shuffle mask "wwxz".
+Shuffle 掩码“wwxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwyw
 
-Shuffle mask "wwyw".
+Shuffle 掩码“wwyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwyx
 
-Shuffle mask "wwyx".
+Shuffle 掩码“wwyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwyy
 
-Shuffle mask "wwyy".
+Shuffle 掩码“wwyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwyz
 
-Shuffle mask "wwyz".
+Shuffle 掩码“wwyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwzw
 
-Shuffle mask "wwzw".
+Shuffle 掩码“wwzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwzx
 
-Shuffle mask "wwzx".
+Shuffle 掩码“wwzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwzy
 
-Shuffle mask "wwzy".
+Shuffle 掩码“wwzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wwzz
 
-Shuffle mask "wwzz".
+Shuffle 掩码“wwzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxww
 
-Shuffle mask "wxww".
+Shuffle 掩码“wxww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxwx
 
-Shuffle mask "wxwx".
+Shuffle 掩码“wxwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxwy
 
-Shuffle mask "wxwy".
+Shuffle 掩码“wxwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxwz
 
-Shuffle mask "wxwz".
+Shuffle 掩码“wxwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxxw
 
-Shuffle mask "wxxw".
+Shuffle 掩码“wxxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxxx
 
-Shuffle mask "wxxx".
+Shuffle 掩码“wxxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxxy
 
-Shuffle mask "wxxy".
+Shuffle 掩码“wxxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxxz
 
-Shuffle mask "wxxz".
+Shuffle 掩码“wxxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxyw
 
-Shuffle mask "wxyw".
+Shuffle 掩码“wxyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxyx
 
-Shuffle mask "wxyx".
+Shuffle 掩码“wxyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxyy
 
-Shuffle mask "wxyy".
+Shuffle 掩码“wxyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxyz
 
-Shuffle mask "wxyz".
+Shuffle 掩码“wxyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxzw
 
-Shuffle mask "wxzw".
+Shuffle 掩码“wxzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxzx
 
-Shuffle mask "wxzx".
+Shuffle 掩码“wxzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxzy
 
-Shuffle mask "wxzy".
+Shuffle 掩码“wxzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wxzz
 
-Shuffle mask "wxzz".
+Shuffle 掩码“wxzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyww
 
-Shuffle mask "wyww".
+Shuffle 掩码“wyww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wywx
 
-Shuffle mask "wywx".
+Shuffle 掩码“wywx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wywy
 
-Shuffle mask "wywy".
+Shuffle 掩码“wywy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wywz
 
-Shuffle mask "wywz".
+Shuffle 掩码“wywz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyxw
 
-Shuffle mask "wyxw".
+Shuffle 掩码“wyxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyxx
 
-Shuffle mask "wyxx".
+Shuffle 掩码“wyxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyxy
 
-Shuffle mask "wyxy".
+Shuffle 掩码“wyxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyxz
 
-Shuffle mask "wyxz".
+Shuffle 掩码“wyxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyyw
 
-Shuffle mask "wyyw".
+Shuffle 掩码“wyyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyyx
 
-Shuffle mask "wyyx".
+Shuffle 掩码“wyyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyyy
 
-Shuffle mask "wyyy".
+Shuffle 掩码“wyyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyyz
 
-Shuffle mask "wyyz".
+Shuffle 掩码“wyyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyzw
 
-Shuffle mask "wyzw".
+Shuffle 掩码“wyzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyzx
 
-Shuffle mask "wyzx".
+Shuffle 掩码“wyzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyzy
 
-Shuffle mask "wyzy".
+Shuffle 掩码“wyzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wyzz
 
-Shuffle mask "wyzz".
+Shuffle 掩码“wyzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzww
 
-Shuffle mask "wzww".
+Shuffle 掩码“wzww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzwx
 
-Shuffle mask "wzwx".
+Shuffle 掩码“wzwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzwy
 
-Shuffle mask "wzwy".
+Shuffle 掩码“wzwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzwz
 
-Shuffle mask "wzwz".
+Shuffle 掩码“wzwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzxw
 
-Shuffle mask "wzxw".
+Shuffle 掩码“wzxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzxx
 
-Shuffle mask "wzxx".
+Shuffle 掩码“wzxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzxy
 
-Shuffle mask "wzxy".
+Shuffle 掩码“wzxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzxz
 
-Shuffle mask "wzxz".
+Shuffle 掩码“wzxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzyw
 
-Shuffle mask "wzyw".
+Shuffle 掩码“wzyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzyx
 
-Shuffle mask "wzyx".
+Shuffle 掩码“wzyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzyy
 
-Shuffle mask "wzyy".
+Shuffle 掩码“wzyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzyz
 
-Shuffle mask "wzyz".
+Shuffle 掩码“wzyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzzw
 
-Shuffle mask "wzzw".
+Shuffle 掩码“wzzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzzx
 
-Shuffle mask "wzzx".
+Shuffle 掩码“wzzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzzy
 
-Shuffle mask "wzzy".
+Shuffle 掩码“wzzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### wzzz
 
-Shuffle mask "wzzz".
+Shuffle 掩码“wzzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwww
 
-Shuffle mask "xwww".
+Shuffle 掩码“xwww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwwx
 
-Shuffle mask "xwwx".
+Shuffle 掩码“xwwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwwy
 
-Shuffle mask "xwwy".
+Shuffle 掩码“xwwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwwz
 
-Shuffle mask "xwwz".
+Shuffle 掩码“xwwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwxw
 
-Shuffle mask "xwxw".
+Shuffle 掩码“xwxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwxx
 
-Shuffle mask "xwxx".
+Shuffle 掩码“xwxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwxy
 
-Shuffle mask "xwxy".
+Shuffle 掩码“xwxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwxz
 
-Shuffle mask "xwxz".
+Shuffle 掩码“xwxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwyw
 
-Shuffle mask "xwyw".
+Shuffle 掩码“xwyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwyx
 
-Shuffle mask "xwyx".
+Shuffle 掩码“xwyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwyy
 
-Shuffle mask "xwyy".
+Shuffle 掩码“xwyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwyz
 
-Shuffle mask "xwyz".
+Shuffle 掩码“xwyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwzw
 
-Shuffle mask "xwzw".
+Shuffle 掩码“xwzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwzx
 
-Shuffle mask "xwzx".
+Shuffle 掩码“xwzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwzy
 
-Shuffle mask "xwzy".
+Shuffle 掩码“xwzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xwzz
 
-Shuffle mask "xwzz".
+Shuffle 掩码“xwzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxww
 
-Shuffle mask "xxww".
+Shuffle 掩码“xxww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxwx
 
-Shuffle mask "xxwx".
+Shuffle 掩码“xxwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxwy
 
-Shuffle mask "xxwy".
+Shuffle 掩码“xxwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxwz
 
-Shuffle mask "xxwz".
+Shuffle 掩码“xxwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxxw
 
-Shuffle mask "xxxw".
+Shuffle 掩码“xxxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxxx
 
-Shuffle mask "xxxx".
+Shuffle 掩码“xxxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxxy
 
-Shuffle mask "xxxy".
+Shuffle 掩码“xxxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxxz
 
-Shuffle mask "xxxz".
+Shuffle 掩码“xxxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxyw
 
-Shuffle mask "xxyw".
+Shuffle 掩码“xxyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxyx
 
-Shuffle mask "xxyx".
+Shuffle 掩码“xxyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxyy
 
-Shuffle mask "xxyy".
+Shuffle 掩码“xxyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxyz
 
-Shuffle mask "xxyz".
+Shuffle 掩码“xxyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxzw
 
-Shuffle mask "xxzw".
+Shuffle 掩码“xxzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxzx
 
-Shuffle mask "xxzx".
+Shuffle 掩码“xxzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxzy
 
-Shuffle mask "xxzy".
+Shuffle 掩码“xxzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xxzz
 
-Shuffle mask "xxzz".
+Shuffle 掩码“xxzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyww
 
-Shuffle mask "xyww".
+Shuffle 掩码“xyww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xywx
 
-Shuffle mask "xywx".
+Shuffle 掩码“xywx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xywy
 
-Shuffle mask "xywy".
+Shuffle 掩码“xywy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xywz
 
-Shuffle mask "xywz".
+Shuffle 掩码“xywz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyxw
 
-Shuffle mask "xyxw".
+Shuffle 掩码“xyxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyxx
 
-Shuffle mask "xyxx".
+Shuffle 掩码“xyxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyxy
 
-Shuffle mask "xyxy".
+Shuffle 掩码“xyxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyxz
 
-Shuffle mask "xyxz".
+Shuffle 掩码“xyxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyyw
 
-Shuffle mask "xyyw".
+Shuffle 掩码“xyyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyyx
 
-Shuffle mask "xyyx".
+Shuffle 掩码“xyyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyyy
 
-Shuffle mask "xyyy".
+Shuffle 掩码“xyyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyyz
 
-Shuffle mask "xyyz".
+Shuffle 掩码“xyyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyzw
 
-Shuffle mask "xyzw".
+Shuffle 掩码“xyzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyzx
 
-Shuffle mask "xyzx".
+Shuffle 掩码“xyzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyzy
 
-Shuffle mask "xyzy".
+Shuffle 掩码“xyzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xyzz
 
-Shuffle mask "xyzz".
+Shuffle 掩码“xyzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzww
 
-Shuffle mask "xzww".
+Shuffle 掩码“xzww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzwx
 
-Shuffle mask "xzwx".
+Shuffle 掩码“xzwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzwy
 
-Shuffle mask "xzwy".
+Shuffle 掩码“xzwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzwz
 
-Shuffle mask "xzwz".
+Shuffle 掩码“xzwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzxw
 
-Shuffle mask "xzxw".
+Shuffle 掩码“xzxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzxx
 
-Shuffle mask "xzxx".
+Shuffle 掩码“xzxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzxy
 
-Shuffle mask "xzxy".
+Shuffle 掩码“xzxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzxz
 
-Shuffle mask "xzxz".
+Shuffle 掩码“xzxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzyw
 
-Shuffle mask "xzyw".
+Shuffle 掩码“xzyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzyx
 
-Shuffle mask "xzyx".
+Shuffle 掩码“xzyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzyy
 
-Shuffle mask "xzyy".
+Shuffle 掩码“xzyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzyz
 
-Shuffle mask "xzyz".
+Shuffle 掩码“xzyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzzw
 
-Shuffle mask "xzzw".
+Shuffle 掩码“xzzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzzx
 
-Shuffle mask "xzzx".
+Shuffle 掩码“xzzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzzy
 
-Shuffle mask "xzzy".
+Shuffle 掩码“xzzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### xzzz
 
-Shuffle mask "xzzz".
+Shuffle 掩码“xzzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywww
 
-Shuffle mask "ywww".
+Shuffle 掩码“ywww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywwx
 
-Shuffle mask "ywwx".
+Shuffle 掩码“ywwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywwy
 
-Shuffle mask "ywwy".
+Shuffle 掩码“ywwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywwz
 
-Shuffle mask "ywwz".
+Shuffle 掩码“ywwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywxw
 
-Shuffle mask "ywxw".
+Shuffle 掩码“ywxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywxx
 
-Shuffle mask "ywxx".
+Shuffle 掩码“ywxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywxy
 
-Shuffle mask "ywxy".
+Shuffle 掩码“ywxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywxz
 
-Shuffle mask "ywxz".
+Shuffle 掩码“ywxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywyw
 
-Shuffle mask "ywyw".
+Shuffle 掩码“ywyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywyx
 
-Shuffle mask "ywyx".
+Shuffle 掩码“ywyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywyy
 
-Shuffle mask "ywyy".
+Shuffle 掩码“ywyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywyz
 
-Shuffle mask "ywyz".
+Shuffle 掩码“ywyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywzw
 
-Shuffle mask "ywzw".
+Shuffle 掩码“ywzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywzx
 
-Shuffle mask "ywzx".
+Shuffle 掩码“ywzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywzy
 
-Shuffle mask "ywzy".
+Shuffle 掩码“ywzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### ywzz
 
-Shuffle mask "ywzz".
+Shuffle 掩码“ywzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxww
 
-Shuffle mask "yxww".
+Shuffle 掩码“yxww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxwx
 
-Shuffle mask "yxwx".
+Shuffle 掩码“yxwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxwy
 
-Shuffle mask "yxwy".
+Shuffle 掩码“yxwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxwz
 
-Shuffle mask "yxwz".
+Shuffle 掩码“yxwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxxw
 
-Shuffle mask "yxxw".
+Shuffle 掩码“yxxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxxx
 
-Shuffle mask "yxxx".
+Shuffle 掩码“yxxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxxy
 
-Shuffle mask "yxxy".
+Shuffle 掩码“yxxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxxz
 
-Shuffle mask "yxxz".
+Shuffle 掩码“yxxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxyw
 
-Shuffle mask "yxyw".
+Shuffle 掩码“yxyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxyx
 
-Shuffle mask "yxyx".
+Shuffle 掩码“yxyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxyy
 
-Shuffle mask "yxyy".
+Shuffle 掩码“yxyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxyz
 
-Shuffle mask "yxyz".
+Shuffle 掩码“yxyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxzw
 
-Shuffle mask "yxzw".
+Shuffle 掩码“yxzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxzx
 
-Shuffle mask "yxzx".
+Shuffle 掩码“yxzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxzy
 
-Shuffle mask "yxzy".
+Shuffle 掩码“yxzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yxzz
 
-Shuffle mask "yxzz".
+Shuffle 掩码“yxzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyww
 
-Shuffle mask "yyww".
+Shuffle 掩码“yyww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yywx
 
-Shuffle mask "yywx".
+Shuffle 掩码“yywx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yywy
 
-Shuffle mask "yywy".
+Shuffle 掩码“yywy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yywz
 
-Shuffle mask "yywz".
+Shuffle 掩码“yywz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyxw
 
-Shuffle mask "yyxw".
+Shuffle 掩码“yyxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyxx
 
-Shuffle mask "yyxx".
+Shuffle 掩码“yyxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyxy
 
-Shuffle mask "yyxy".
+Shuffle 掩码“yyxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyxz
 
-Shuffle mask "yyxz".
+Shuffle 掩码“yyxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyyw
 
-Shuffle mask "yyyw".
+Shuffle 掩码“yyyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyyx
 
-Shuffle mask "yyyx".
+Shuffle 掩码“yyyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyyy
 
-Shuffle mask "yyyy".
+Shuffle 掩码“yyyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyyz
 
-Shuffle mask "yyyz".
+Shuffle 掩码“yyyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyzw
 
-Shuffle mask "yyzw".
+Shuffle 掩码“yyzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyzx
 
-Shuffle mask "yyzx".
+Shuffle 掩码“yyzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyzy
 
-Shuffle mask "yyzy".
+Shuffle 掩码“yyzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yyzz
 
-Shuffle mask "yyzz".
+Shuffle 掩码“yyzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzww
 
-Shuffle mask "yzww".
+Shuffle 掩码“yzww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzwx
 
-Shuffle mask "yzwx".
+Shuffle 掩码“yzwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzwy
 
-Shuffle mask "yzwy".
+Shuffle 掩码“yzwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzwz
 
-Shuffle mask "yzwz".
+Shuffle 掩码“yzwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzxw
 
-Shuffle mask "yzxw".
+Shuffle 掩码“yzxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzxx
 
-Shuffle mask "yzxx".
+Shuffle 掩码“yzxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzxy
 
-Shuffle mask "yzxy".
+Shuffle 掩码“yzxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzxz
 
-Shuffle mask "yzxz".
+Shuffle 掩码“yzxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzyw
 
-Shuffle mask "yzyw".
+Shuffle 掩码“yzyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzyx
 
-Shuffle mask "yzyx".
+Shuffle 掩码“yzyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzyy
 
-Shuffle mask "yzyy".
+Shuffle 掩码“yzyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzyz
 
-Shuffle mask "yzyz".
+Shuffle 掩码“yzyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzzw
 
-Shuffle mask "yzzw".
+Shuffle 掩码“yzzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzzx
 
-Shuffle mask "yzzx".
+Shuffle 掩码“yzzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzzy
 
-Shuffle mask "yzzy".
+Shuffle 掩码“yzzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### yzzz
 
-Shuffle mask "yzzz".
+Shuffle 掩码“yzzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwww
 
-Shuffle mask "zwww".
+Shuffle 掩码“zwww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwwx
 
-Shuffle mask "zwwx".
+Shuffle 掩码“zwwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwwy
 
-Shuffle mask "zwwy".
+Shuffle 掩码“zwwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwwz
 
-Shuffle mask "zwwz".
+Shuffle 掩码“zwwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwxw
 
-Shuffle mask "zwxw".
+Shuffle 掩码“zwxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwxx
 
-Shuffle mask "zwxx".
+Shuffle 掩码“zwxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwxy
 
-Shuffle mask "zwxy".
+Shuffle 掩码“zwxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwxz
 
-Shuffle mask "zwxz".
+Shuffle 掩码“zwxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwyw
 
-Shuffle mask "zwyw".
+Shuffle 掩码“zwyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwyx
 
-Shuffle mask "zwyx".
+Shuffle 掩码“zwyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwyy
 
-Shuffle mask "zwyy".
+Shuffle 掩码“zwyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwyz
 
-Shuffle mask "zwyz".
+Shuffle 掩码“zwyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwzw
 
-Shuffle mask "zwzw".
+Shuffle 掩码“zwzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwzx
 
-Shuffle mask "zwzx".
+Shuffle 掩码“zwzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwzy
 
-Shuffle mask "zwzy".
+Shuffle 掩码“zwzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zwzz
 
-Shuffle mask "zwzz".
+Shuffle 掩码“zwzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxww
 
-Shuffle mask "zxww".
+Shuffle 掩码“zxww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxwx
 
-Shuffle mask "zxwx".
+Shuffle 掩码“zxwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxwy
 
-Shuffle mask "zxwy".
+Shuffle 掩码“zxwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxwz
 
-Shuffle mask "zxwz".
+Shuffle 掩码“zxwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxxw
 
-Shuffle mask "zxxw".
+Shuffle 掩码“zxxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxxx
 
-Shuffle mask "zxxx".
+Shuffle 掩码“zxxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxxy
 
-Shuffle mask "zxxy".
+Shuffle 掩码“zxxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxxz
 
-Shuffle mask "zxxz".
+Shuffle 掩码“zxxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxyw
 
-Shuffle mask "zxyw".
+Shuffle 掩码“zxyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxyx
 
-Shuffle mask "zxyx".
+Shuffle 掩码“zxyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxyy
 
-Shuffle mask "zxyy".
+Shuffle 掩码“zxyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxyz
 
-Shuffle mask "zxyz".
+Shuffle 掩码“zxyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxzw
 
-Shuffle mask "zxzw".
+Shuffle 掩码“zxzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxzx
 
-Shuffle mask "zxzx".
+Shuffle 掩码“zxzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxzy
 
-Shuffle mask "zxzy".
+Shuffle 掩码“zxzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zxzz
 
-Shuffle mask "zxzz".
+Shuffle 掩码“zxzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyww
 
-Shuffle mask "zyww".
+Shuffle 掩码“zyww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zywx
 
-Shuffle mask "zywx".
+Shuffle 掩码“zywx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zywy
 
-Shuffle mask "zywy".
+Shuffle 掩码“zywy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zywz
 
-Shuffle mask "zywz".
+Shuffle 掩码“zywz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyxw
 
-Shuffle mask "zyxw".
+Shuffle 掩码“zyxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyxx
 
-Shuffle mask "zyxx".
+Shuffle 掩码“zyxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyxy
 
-Shuffle mask "zyxy".
+Shuffle 掩码“zyxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyxz
 
-Shuffle mask "zyxz".
+Shuffle 掩码“zyxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyyw
 
-Shuffle mask "zyyw".
+Shuffle 掩码“zyyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyyx
 
-Shuffle mask "zyyx".
+Shuffle 掩码“zyyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyyy
 
-Shuffle mask "zyyy".
+Shuffle 掩码“zyyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyyz
 
-Shuffle mask "zyyz".
+Shuffle 掩码“zyyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyzw
 
-Shuffle mask "zyzw".
+Shuffle 掩码“zyzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyzx
 
-Shuffle mask "zyzx".
+Shuffle 掩码“zyzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyzy
 
-Shuffle mask "zyzy".
+Shuffle 掩码“zyzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zyzz
 
-Shuffle mask "zyzz".
+Shuffle 掩码“zyzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzww
 
-Shuffle mask "zzww".
+Shuffle 掩码“zzww”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzwx
 
-Shuffle mask "zzwx".
+Shuffle 掩码“zzwx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzwy
 
-Shuffle mask "zzwy".
+Shuffle 掩码“zzwy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzwz
 
-Shuffle mask "zzwz".
+Shuffle 掩码“zzwz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzxw
 
-Shuffle mask "zzxw".
+Shuffle 掩码“zzxw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzxx
 
-Shuffle mask "zzxx".
+Shuffle 掩码“zzxx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzxy
 
-Shuffle mask "zzxy".
+Shuffle 掩码“zzxy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzxz
 
-Shuffle mask "zzxz".
+Shuffle 掩码“zzxz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzyw
 
-Shuffle mask "zzyw".
+Shuffle 掩码“zzyw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzyx
 
-Shuffle mask "zzyx".
+Shuffle 掩码“zzyx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzyy
 
-Shuffle mask "zzyy".
+Shuffle 掩码“zzyy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzyz
 
-Shuffle mask "zzyz".
+Shuffle 掩码“zzyz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzzw
 
-Shuffle mask "zzzw".
+Shuffle 掩码“zzzw”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzzx
 
-Shuffle mask "zzzx".
+Shuffle 掩码“zzzx”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzzy
 
-Shuffle mask "zzzy".
+Shuffle 掩码“zzzy”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ### zzzz
 
-Shuffle mask "zzzz".
+Shuffle 掩码“zzzz”。
 
-Used by [shuffle] and [shuffleMix].
+用于 [shuffle] 和 [shuffleMix]。
 
 ## 实例属性
 
 ### signMask
 
-no setter
-The sign bits of each lane as single bits.
+无 setter
+每个通道的符号位（以单个位表示）。
 
-The sign bits of each lane's 32-bit floating point value are stored in the low four bits of this value:
+每个通道的 32 位浮点值的符号位存储在此值的低 4 位中：
 
-- The [x] lane in bit 0.
-- The [y] lane in bit 1.
-- The [z] lane in bit 2.
-- The [w] lane in bit 3.
+- [x] 通道对应第 0 位。
+- [y] 通道对应第 1 位。
+- [z] 通道对应第 2 位。
+- [w] 通道对应第 3 位。
 
 ### w
 
-no setter
-The value of the "w" lane.
+无 setter
+“w” 通道的值。
 
 ### x
 
-no setter
-The value of the "x" lane.
+无 setter
+“x” 通道的值。
 
 ### y
 
-no setter
-The value of the "y" lane.
+无 setter
+“y” 通道的值。
 
 ### z
 
-no setter
-The value of the "z" lane.
+无 setter
+“z” 通道的值。
 
 ## 实例方法
 
@@ -1649,11 +1649,11 @@ The value of the "z" lane.
 Float32x4 abs()
 ```
 
-Lane-wise conversion to absolute value.
+按通道转换为绝对值。
 
-Converts each lane's value to a non-negative value by negating the value if it is negative, and keeping the original value if it is not negative.
+将每个通道的值转换为非负值：如果该值为负，则取其相反数；如果该值非负，则保持原值。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### clamp
 
@@ -1661,11 +1661,11 @@ Returns the result for each lane.
 Float32x4 clamp(Float32x4 lowerLimit, Float32x4 upperLimit)
 ```
 
-Lane-wise clamp to a range.
+按通道钳制到一个范围内。
 
-Clamps the value of each lane to a minimum value of the corresponding lane of [lowerLimit] and a maximum value of the corresponding lane of [upperLimit]. If the original value is lower than the minimum value, the result is the minimum value, and if original value is greater than the maximum value, the result is the maximum value. The result is unspecified if the maximum value is lower than the minimum value, or if any of the three values is a NaN value, other than that the result will be one of those three values, or possibly a different NaN value if any value is a NaN value.
+将每个通道的值钳制到最小值（[lowerLimit] 对应通道的值）与最大值（[upperLimit] 对应通道的值）之间。如果原始值小于最小值，则结果为最小值；如果原始值大于最大值，则结果为最大值。如果最大值小于最小值，或者这三个值中有任意一个是 NaN 值，则结果未作规定，但结果仍会是这三个值之一，若涉及 NaN 值，结果也可能是另一个不同的 NaN 值。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### equal
 
@@ -1673,11 +1673,11 @@ Returns the result for each lane.
 Int32x4 equal(Float32x4 other)
 ```
 
-Lane-wise equals comparison.
+按通道进行相等比较。
 
-Compares the 32-bit floating point value of each lane of this to the value of the corresponding lane of [other], using 32-bit floating point comparison. _For floating point comparisons, a comparison with a NaN value is always false, and -0.0 (negative zero) is considered equal to 0.0 (positive zero), and not less strictly than it._ The result for a lane is a 32-bit signed integer which is -1 (all bits set) if the value from this object is _equal to_ the value from [other], and the result is 0 (all bits cleared) if not, including if either value is a NaN value.
+使用 32 位浮点数比较方式，将此值每个通道的 32 位浮点值与 [other] 对应通道的值进行比较。_对于浮点数比较，与 NaN 值的比较结果始终为 false，并且 -0.0（负零）被视为等于 0.0（正零），而不是严格小于它。_ 每个通道的结果是一个 32 位有符号整数：如果此对象的值与 [other] 的值 _相等_，结果为 -1（所有位均置 1）；否则（包括任一值为 NaN 值的情况）结果为 0（所有位均清零）。
 
-Returns four values that are always either 0 or -1.
+返回四个值，且这四个值始终为 0 或 -1。
 
 ### greaterThan
 
@@ -1685,11 +1685,11 @@ Returns four values that are always either 0 or -1.
 Int32x4 greaterThan(Float32x4 other)
 ```
 
-Lane-wise greater-than comparison.
+按通道进行大于比较。
 
-Compares the 32-bit floating point value of each lane of this to the value of the corresponding lane of [other], using 32-bit floating point comparison. _For floating point comparisons, a comparison with a NaN value is always false, and -0.0 (negative zero) is considered equal to 0.0 (positive zero), and not less strictly than it._ The result for a lane is a 32-bit signed integer which is -1 (all bits set) if the value from this object is _greater than_ the value from [other], and the result is 0 (all bits cleared) if not, including if either value is a NaN value.
+使用 32 位浮点数比较方式，将此值每个通道的 32 位浮点值与 [other] 对应通道的值进行比较。_对于浮点数比较，与 NaN 值的比较结果始终为 false，并且 -0.0（负零）被视为等于 0.0（正零），而不是严格小于它。_ 每个通道的结果是一个 32 位有符号整数：如果此对象的值 _大于_ [other] 的值，结果为 -1（所有位均置 1）；否则（包括任一值为 NaN 值的情况）结果为 0（所有位均清零）。
 
-Returns four values that are always either 0 or -1.
+返回四个值，且这四个值始终为 0 或 -1。
 
 ### greaterThanOrEqual
 
@@ -1697,11 +1697,11 @@ Returns four values that are always either 0 or -1.
 Int32x4 greaterThanOrEqual(Float32x4 other)
 ```
 
-Lane-wise greater-than-or-equal comparison.
+按通道进行大于等于比较。
 
-Compares the 32-bit floating point value of each lane of this to the value of the corresponding lane of [other], using 32-bit floating point comparison. _For floating point comparisons, a comparison with a NaN value is always false, and -0.0 (negative zero) is considered equal to 0.0 (positive zero), and not less strictly than it._ The result for a lane is a 32-bit signed integer which is -1 (all bits set) if the value from this object is _greater than or equal to_ the value from [other], and the result is 0 (all bits cleared) if not, including if either value is a NaN value.
+使用 32 位浮点数比较方式，将此值每个通道的 32 位浮点值与 [other] 对应通道的值进行比较。_对于浮点数比较，与 NaN 值的比较结果始终为 false，并且 -0.0（负零）被视为等于 0.0（正零），而不是严格小于它。_ 每个通道的结果是一个 32 位有符号整数：如果此对象的值 _大于或等于_ [other] 的值，结果为 -1（所有位均置 1）；否则（包括任一值为 NaN 值的情况）结果为 0（所有位均清零）。
 
-Returns four values that are always either 0 or -1.
+返回四个值，且这四个值始终为 0 或 -1。
 
 ### lessThan
 
@@ -1709,11 +1709,11 @@ Returns four values that are always either 0 or -1.
 Int32x4 lessThan(Float32x4 other)
 ```
 
-Lane-wise less-than comparison.
+按通道进行小于比较。
 
-Compares the 32-bit floating point value of each lane of this to the value of the corresponding lane of [other], using 32-bit floating point comparison. _For floating point comparisons, a comparison with a NaN value is always false, and -0.0 (negative zero) is considered equal to 0.0 (positive zero), and not less strictly than it._ The result for a lane is a 32-bit signed integer which is -1 (all bits set) if the value from this object is _less than_ the value from [other], and the result is 0 (all bits cleared) if not, including if either value is a NaN value.
+使用 32 位浮点数比较方式，将此值每个通道的 32 位浮点值与 [other] 对应通道的值进行比较。_对于浮点数比较，与 NaN 值的比较结果始终为 false，并且 -0.0（负零）被视为等于 0.0（正零），而不是严格小于它。_ 每个通道的结果是一个 32 位有符号整数：如果此对象的值 _小于_ [other] 的值，结果为 -1（所有位均置 1）；否则（包括任一值为 NaN 值的情况）结果为 0（所有位均清零）。
 
-Returns four values that are always either 0 or -1.
+返回四个值，且这四个值始终为 0 或 -1。
 
 ### lessThanOrEqual
 
@@ -1721,11 +1721,11 @@ Returns four values that are always either 0 or -1.
 Int32x4 lessThanOrEqual(Float32x4 other)
 ```
 
-Lane-wise less-than-or-equal comparison.
+按通道进行小于等于比较。
 
-Compares the 32-bit floating point value of each lane of this to the value of the corresponding lane of [other], using 32-bit floating point comparison. _For floating point comparisons, a comparison with a NaN value is always false, and -0.0 (negative zero) is considered equal to 0.0 (positive zero), and not less strictly than it._ The result for a lane is a 32-bit signed integer which is -1 (all bits set) if the value from this object is _less than or equal to_ the value from [other], and the result is 0 (all bits cleared) if not, including if either value is a NaN value.
+使用 32 位浮点数比较方式，将此值每个通道的 32 位浮点值与 [other] 对应通道的值进行比较。_对于浮点数比较，与 NaN 值的比较结果始终为 false，并且 -0.0（负零）被视为等于 0.0（正零），而不是严格小于它。_ 每个通道的结果是一个 32 位有符号整数：如果此对象的值 _小于或等于_ [other] 的值，结果为 -1（所有位均置 1）；否则（包括任一值为 NaN 值的情况）结果为 0（所有位均清零）。
 
-Returns four values that are always either 0 or -1.
+返回四个值，且这四个值始终为 0 或 -1。
 
 ### max
 
@@ -1733,13 +1733,13 @@ Returns four values that are always either 0 or -1.
 Float32x4 max(Float32x4 other)
 ```
 
-Lane-wise maximum.
+按通道取最大值。
 
-For each lane select the greater of the lane value of this and [other].
+对每个通道，选取此值与 [other] 中较大的那个通道值。
 
-The result is the greater of the two lane values if either is greater. The result is unspecified if either lane contains a NaN value or if the values are -0.0 and 0.0, so that neither value is smaller or greater than the other. Different platforms may give different results in those cases, but always one of the lane values.
+如果两个通道值中有一个更大，则结果为较大的那个值。如果任一通道包含 NaN 值，或者两个值分别为 -0.0 和 0.0（此时两者互不大于也不小于对方），则结果未作规定。不同平台在这些情况下可能给出不同的结果，但结果始终是其中一个通道值。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### min
 
@@ -1747,13 +1747,13 @@ Returns the result for each lane.
 Float32x4 min(Float32x4 other)
 ```
 
-Lane-wise minimum.
+按通道取最小值。
 
-For each lane select the lesser of the lane value of this and [other].
+对每个通道，选取此值与 [other] 中较小的那个通道值。
 
-The result is the lesser of the two lane values if either is lesser. The result is unspecified if either lane contains a NaN value or if the values are -0.0 and 0.0, so that neither value is smaller or greater than the other. Different platforms may give different results in those cases, but always one of the lane values.
+如果两个通道值中有一个更小，则结果为较小的那个值。如果任一通道包含 NaN 值，或者两个值分别为 -0.0 和 0.0（此时两者互不大于也不小于对方），则结果未作规定。不同平台在这些情况下可能给出不同的结果，但结果始终是其中一个通道值。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### notEqual
 
@@ -1761,11 +1761,11 @@ Returns the result for each lane.
 Int32x4 notEqual(Float32x4 other)
 ```
 
-Lane-wise not-equals comparison.
+按通道进行不等比较。
 
-Compares the 32-bit floating point value of each lane of this to the value of the corresponding lane of [other], using 32-bit floating point comparison. _For floating point comparisons, a comparison with a NaN value is always false, and -0.0 (negative zero) is considered equal to 0.0 (positive zero), and not less strictly than it._ The result for a lane is a 32-bit signed integer which is -1 (all bits set) if the value from this object is _not equal to_ the value from [other], and the result is 0 (all bits cleared) if not, including if either value is a NaN value.
+使用 32 位浮点数比较方式，将此值每个通道的 32 位浮点值与 [other] 对应通道的值进行比较。_对于浮点数比较，与 NaN 值的比较结果始终为 false，并且 -0.0（负零）被视为等于 0.0（正零），而不是严格小于它。_ 每个通道的结果是一个 32 位有符号整数：如果此对象的值与 [other] 的值 _不相等_，结果为 -1（所有位均置 1）；否则（包括任一值为 NaN 值的情况）结果为 0（所有位均清零）。
 
-Returns four values that are always either 0 or -1.
+返回四个值，且这四个值始终为 0 或 -1。
 
 ### reciprocal
 
@@ -1773,13 +1773,13 @@ Returns four values that are always either 0 or -1.
 Float32x4 reciprocal()
 ```
 
-Lane-wise reciprocal.
+按通道取倒数。
 
-For each lane compute the result of dividing 1.0 by the lane's value.
+对每个通道，计算用 1.0 除以该通道值的结果。
 
-If the value is a NaN value, so is the result. If the value is infinite, the result is a zero value with the same sign. If the value is zero, the result is infinite with the same sign. Otherwise the result is an approximation of the mathematical result of dividing 1 by the (finite, non-zero) value of the lane.
+如果该值是 NaN 值，则结果也是 NaN 值。如果该值为无穷大，则结果为符号相同的零值。如果该值为零，则结果为符号相同的无穷大。否则，结果是用 1 除以该通道（有限且非零）的值所得数学结果的近似值。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### reciprocalSqrt
 
@@ -1787,11 +1787,11 @@ Returns the result for each lane.
 Float32x4 reciprocalSqrt()
 ```
 
-Lane-wise approximation of reciprocal square root.
+按通道计算平方根倒数的近似值。
 
-Approximates the same result as [reciprocal] followed by [sqrt], or [sqrt] followed by [reciprocal], but may be more precise and/or efficient due to computing the result directly, rather than not creating a an intermediate result, and possibly by working entirely at a reduced precision.
+其结果近似于先执行 [reciprocal] 再执行 [sqrt]，或先执行 [sqrt] 再执行 [reciprocal] 所得到的结果，但由于是直接计算结果、不产生中间结果，并且可能整体以较低精度运算，因此可能更精确和/或更高效。
 
-The result can differ between platforms due to differences in approximation and precision, and for values where the order of [sqrt] and [reciprocal] makes a difference. The latter applies specifically to `-0.0` where `sqrt(-0.0)` is defined to be -0.0, and `reciprocal` of that is -Infinity. In the opposite order it computes `sqrt` of -Infinity which is NaN.
+由于近似和精度上的差异，不同平台的结果可能有所不同，对于 [sqrt] 与 [reciprocal] 顺序会产生影响的值也是如此。后一种情况具体适用于 `-0.0`：`sqrt(-0.0)` 被定义为 -0.0，对其取 `reciprocal` 得到 -Infinity；而按相反顺序计算，则会先对 -Infinity 求 `sqrt`，结果为 NaN。
 
 ### scale
 
@@ -1799,11 +1799,11 @@ The result can differ between platforms due to differences in approximation and 
 Float32x4 scale(double scale)
 ```
 
-Lane-wise multiplication by [scale].
+按通道乘以 [scale]。
 
-Returns a result where each lane is the result of multiplying the corresponding lane of this value with [scale]. This can happen either by converting the lane value to a 64-bit floating point value, multiplying it with [scale] and converting the result back to a 32-bit floating point value, or by converting [scale] to a 32-bit floating point value and performing a 32-bit floating point multiplication.
+返回一个结果，其中每个通道都是此值对应通道与 [scale] 相乘的结果。这一计算既可以通过将通道值转换为 64 位浮点数、与 [scale] 相乘后再转换回 32 位浮点数完成，也可以通过将 [scale] 转换为 32 位浮点数并执行 32 位浮点数乘法完成。
 
-In the latter case it is equivalent to `thisValue * Float32x4.splat(s)`.
+在后一种情况下，等价于 `thisValue * Float32x4.splat(s)`。
 
 ### shuffle
 
@@ -1811,19 +1811,19 @@ In the latter case it is equivalent to `thisValue * Float32x4.splat(s)`.
 Float32x4 shuffle(int mask)
 ```
 
-Shuffle the lane values based on the [mask].
+根据 [mask] 重新排列各通道的值。
 
-The [mask] must be one of the 256 shuffle masks from [xxxx] to [wwww].
+[mask] 必须是从 [xxxx] 到 [wwww] 之间 256 个重排掩码之一。
 
-Creates a new [Float32x4] whose lane values are taken from the lanes of this value based on the lanes of the shuffle mask, with the result's [x] lane being taken from the lane of the first letter of the shuffle mask's name, the [y] lane from the second letter, [z] lane from the third letter and [w] lane from the fourth letter.
+创建一个新的 [Float32x4]，其各通道的值根据重排掩码的各个字母从此值的对应通道中取得：结果的 [x] 通道取自重排掩码名称中第一个字母对应的通道，[y] 通道取自第二个字母，[z] 通道取自第三个字母，[w] 通道取自第四个字母。
 
-For example, the shuffle mask [wxyz] creates a new `Float32x4` whose [x] lane is the [w] lane of this value, because the first letter of the shuffle mask's name, `wxyz` is "w". Then the `y`, `z` and `w` lanes of the result are the values of the `x`, `y` and `z` lanes of this value.
+例如，重排掩码 [wxyz] 创建的新 `Float32x4` 的 [x] 通道是此值的 [w] 通道，因为重排掩码名称 `wxyz` 的第一个字母是 “w”；结果的 `y`、`z`、`w` 通道则依次是此值的 `x`、`y`、`z` 通道的值。
 
-The [xyzw] "identity shuffle" mask gives a result with the same lanes as the original.
+[xyzw] 这个“恒等重排”掩码得到的结果与原值的各通道相同。
 
-Some masks preserve the values of all lanes, but may permute them. Other masks duplicates some lanes and discards the values of others.
+有些掩码会保留所有通道的值，只是重新排列顺序；另一些掩码则会复制部分通道的值，同时丢弃其他通道的值。
 
-For example, doing `v1.shuffle(yyyy)` is equivalent to `Float32x4.splat(v1.y)`.
+例如，执行 `v1.shuffle(yyyy)` 等价于 `Float32x4.splat(v1.y)`。
 
 ### shuffleMix
 
@@ -1831,13 +1831,13 @@ For example, doing `v1.shuffle(yyyy)` is equivalent to `Float32x4.splat(v1.y)`.
 Float32x4 shuffleMix(Float32x4 other, int mask)
 ```
 
-Mixes lanes chosen from two [Float32x4] values using a [mask].
+使用 [mask] 从两个 [Float32x4] 值中选取通道进行混合。
 
-Creates a new [Float32x4] where the [x] and [y] lanes are chosen from the lanes of this value selected by the first two letters of the [mask]'s name, and the [z] and [w] lanes are the lanes of [other] selected by the last two letters of the `mask`'s name.
+创建一个新的 [Float32x4]：其 [x] 和 [y] 通道从此值中选取，选取依据是 [mask] 名称的前两个字母；其 [z] 和 [w] 通道从 [other] 中选取，选取依据是 `mask` 名称的后两个字母。
 
-For example, `v1.shuffleMix(v2, Float32x4.xyzw)` is equivalent to `Float32x4(v1.x, v1.y, v2.z, v2.w)`.
+例如，`v1.shuffleMix(v2, Float32x4.xyzw)` 等价于 `Float32x4(v1.x, v1.y, v2.z, v2.w)`。
 
-If [other] is the same value as this `Float32x4`, this function is the same as [shuffle]. That is, doing `v1.shuffleMix(v1, mask)` is equivalent to `v1.shuffle(mask)`.
+如果 [other] 与此 `Float32x4` 是同一个值，则此函数等同于 [shuffle]。也就是说，执行 `v1.shuffleMix(v1, mask)` 等价于 `v1.shuffle(mask)`。
 
 ### sqrt
 
@@ -1845,13 +1845,13 @@ If [other] is the same value as this `Float32x4`, this function is the same as [
 Float32x4 sqrt()
 ```
 
-Lane-wise square root.
+按通道计算平方根。
 
-For each lane compute the 32-bit floating point square root of the lane's value.
+对每个通道，计算该通道值的 32 位浮点平方根。
 
-The result for a lane is a NaN value if the original value is less than zero or if it is a NaN value. The result for a negative zero, -0.0, is the same value again. The result for positive infinity is positive infinity. Otherwise the result is a positive value which approximates the mathematical square root of the original value.
+如果原始值小于零或本身就是 NaN 值，则该通道的结果为 NaN 值。如果原始值为负零 -0.0，结果仍为该值本身。如果原始值为正无穷大，结果为正无穷大。否则，结果为原始值数学平方根的近似正值。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### withW
 
@@ -1859,9 +1859,9 @@ Returns the result for each lane.
 Float32x4 withW(double w)
 ```
 
-This value, but with the value of the [Float32x4.w] lane set to [w].
+此值的一个副本，但 [Float32x4.w] 通道的值被设置为 [w]。
 
-Returns a new [Float32x4] with the same values for the [x], [y] and [z] lanes as this value, and with a [Float32x4.w] lane having the value [w] converted to a 32-bit floating point number.
+返回一个新的 [Float32x4]，其 [x]、[y]、[z] 通道的值与此值相同，[Float32x4.w] 通道的值为 [w] 转换成的 32 位浮点数。
 
 ### withX
 
@@ -1869,9 +1869,9 @@ Returns a new [Float32x4] with the same values for the [x], [y] and [z] lanes as
 Float32x4 withX(double x)
 ```
 
-This value, but with the value of the [Float32x4.x] lane set to [x].
+此值的一个副本，但 [Float32x4.x] 通道的值被设置为 [x]。
 
-Returns a new [Float32x4] with the same values for the [y], [z] and [w] lanes as this value, and with a [Float32x4.x] lane having the value [x] converted to a 32-bit floating point number.
+返回一个新的 [Float32x4]，其 [y]、[z]、[w] 通道的值与此值相同，[Float32x4.x] 通道的值为 [x] 转换成的 32 位浮点数。
 
 ### withY
 
@@ -1879,9 +1879,9 @@ Returns a new [Float32x4] with the same values for the [y], [z] and [w] lanes as
 Float32x4 withY(double y)
 ```
 
-This value, but with the value of the [Float32x4.y] lane set to [y].
+此值的一个副本，但 [Float32x4.y] 通道的值被设置为 [y]。
 
-Returns a new [Float32x4] with the same values for the [x], [z] and [w] lanes as this value, and with a [Float32x4.y] lane having the value [y] converted to a 32-bit floating point number.
+返回一个新的 [Float32x4]，其 [x]、[z]、[w] 通道的值与此值相同，[Float32x4.y] 通道的值为 [y] 转换成的 32 位浮点数。
 
 ### withZ
 
@@ -1889,9 +1889,9 @@ Returns a new [Float32x4] with the same values for the [x], [z] and [w] lanes as
 Float32x4 withZ(double z)
 ```
 
-This value, but with the value of the [Float32x4.z] lane set to [z].
+此值的一个副本，但 [Float32x4.z] 通道的值被设置为 [z]。
 
-Returns a new [Float32x4] with the same values for the [x], [y] and [w] lanes as this value, and with a [Float32x4.z] lane having the value [z] converted to a 32-bit floating point number.
+返回一个新的 [Float32x4]，其 [x]、[y]、[w] 通道的值与此值相同，[Float32x4.z] 通道的值为 [z] 转换成的 32 位浮点数。
 
 ## 操作符
 
@@ -1901,11 +1901,11 @@ Returns a new [Float32x4] with the same values for the [x], [y] and [w] lanes as
 Float32x4 operator *(Float32x4 other)
 ```
 
-Lane-wise multiplication.
+按通道相乘。
 
-Multiplies the value of each lane of this value with the value of the corresponding lane of [other].
+将此值每个通道的值与 [other] 对应通道的值相乘。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### +
 
@@ -1913,11 +1913,11 @@ Returns the result for each lane.
 Float32x4 operator +(Float32x4 other)
 ```
 
-Lane-wise addition.
+按通道相加。
 
-Adds the value of each lane of this value to the value of the corresponding lane of [other].
+将此值每个通道的值与 [other] 对应通道的值相加。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### -
 
@@ -1925,9 +1925,9 @@ Returns the result for each lane.
 Float32x4 operator -()
 ```
 
-Lane-wise negation.
+按通道取负。
 
-Returns a result where each lane is the negation of the corresponding lane of this value.
+返回一个结果，其中每个通道都是此值对应通道的相反数。
 
 ### -
 
@@ -1935,11 +1935,11 @@ Returns a result where each lane is the negation of the corresponding lane of th
 Float32x4 operator -(Float32x4 other)
 ```
 
-Lane-wise subtraction.
+按通道相减。
 
-Subtracts the value of each lane of [other] from the value of the corresponding lane of this value.
+用此值每个通道的值减去 [other] 对应通道的值。
 
-Returns the result for each lane.
+返回每个通道的运算结果。
 
 ### /
 
@@ -1947,8 +1947,8 @@ Returns the result for each lane.
 Float32x4 operator /(Float32x4 other)
 ```
 
-Lane-wise division.
+按通道相除。
 
-Divides the value of each lane of this value with the value of the corresponding lane of [other].
+用此值每个通道的值除以 [other] 对应通道的值。
 
-Returns the result for each lane.
+返回每个通道的运算结果。

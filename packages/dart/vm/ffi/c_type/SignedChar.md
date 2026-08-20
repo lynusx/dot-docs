@@ -3,8 +3,8 @@ title: SignedChar
 slug: SignedChar-class
 ---
 
-The C `signed char` type.
+C 语言的 `signed char` 类型。
 
-Typically a signed 8-bit integer. For a guaranteed 8-bit integer, use [Int8] with the C `int8_t` type. For an `unsigned char`, use [UnsignedChar].
+通常是有符号的 8 位整数。若要确保是 8 位整数，请使用对应 C `int8_t` 类型的 [Int8]。若要表示 `unsigned char`，请使用 [UnsignedChar]。
 
-The [SignedChar] type is a native type, and should not be constructed in Dart code. It occurs only in native type signatures and as annotation on [Struct] and [Union] fields.
+[SignedChar] 类型是原生类型，不应在 Dart 代码中构造，只能出现在原生类型签名中，以及作为 [Struct] 和 [Union] 字段上的注解。

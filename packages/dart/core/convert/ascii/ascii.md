@@ -3,11 +3,11 @@ title: ascii
 slug: ascii-variable
 ---
 
-An instance of the default implementation of the [AsciiCodec].
+[AsciiCodec] 默认实现的一个实例。
 
-This instance provides a convenient access to the most common ASCII use cases.
+此实例便于访问最常见的 ASCII 使用场景。
 
-Examples:
+示例：
 
 ```dart
 var encoded = ascii.encode("This is ASCII!");

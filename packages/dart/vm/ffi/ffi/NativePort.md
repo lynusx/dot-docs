@@ -3,15 +3,15 @@ title: NativePort
 slug: NativePort-extension
 ---
 
-Extension to retrieve the native `Dart_Port` from a [SendPort].
+用于从 [SendPort] 获取原生 `Dart_Port` 的扩展。
 
 ## 实例属性
 
 ### nativePort
 
-no setter
-The native port of this [SendPort].
+无设置器
+此 [SendPort] 对应的原生端口。
 
-The returned native port can for example be used by C code to post messages to the connected [ReceivePort] via `Dart_PostCObject()` - see `dart_native_api.h`.
+返回的原生端口可供例如 C 代码通过 `Dart_PostCObject()` 向所连接的 [ReceivePort] 发送消息——参见 `dart_native_api.h`。
 
-Only the send ports from the platform classes [ReceivePort] and [RawReceivePort] are supported. User-defined implementations of [SendPort] are not supported.
+仅支持来自平台类 [ReceivePort] 和 [RawReceivePort] 的发送端口，不支持用户自定义的 [SendPort] 实现。

@@ -3,13 +3,13 @@ title: ReceivePort
 slug: ReceivePort-class
 ---
 
-Together with [SendPort], the only means of communication between isolates.
+与 [SendPort] 一起，是 `Isolate` 之间通信的唯一方式。
 
-[ReceivePort]s have a `sendPort` getter which returns a [SendPort]. Any message that is sent through this [SendPort] is delivered to the [ReceivePort] it has been created from. There, the message is dispatched to the `ReceivePort`'s listener.
+[ReceivePort] 有一个 `sendPort` 获取器，返回一个 [SendPort]。任何通过该 [SendPort] 发送的消息都会被投递给创建它的那个 [ReceivePort]。到达后，消息会被分发给该 `ReceivePort` 的监听器。
 
-A [ReceivePort] is a non-broadcast stream. This means that it buffers incoming messages until a listener is registered. Only one listener can receive messages. See [Stream.asBroadcastStream] for transforming the port to a broadcast stream.
+[ReceivePort] 是一个非广播流（non-broadcast stream）。这意味着它会缓冲收到的消息，直到有监听器注册。只有一个监听器能接收消息。如需将该端口转换为广播流，请参阅 [Stream.asBroadcastStream]。
 
-A [ReceivePort] may have many [SendPort]s.
+一个 [ReceivePort] 可以对应多个 [SendPort]。
 
 ## 构造函数
 
@@ -19,13 +19,13 @@ A [ReceivePort] may have many [SendPort]s.
 ReceivePort([String debugName = ''])
 ```
 
-Opens a long-lived port for receiving messages.
+打开一个长期存在的端口以接收消息。
 
-A [ReceivePort] is a non-broadcast stream. This means that it buffers incoming messages until a listener is registered. Only one listener can receive messages. See [Stream.asBroadcastStream] for transforming the port to a broadcast stream.
+[ReceivePort] 是一个非广播流。这意味着它会缓冲收到的消息，直到有监听器注册。只有一个监听器能接收消息。如需将该端口转换为广播流，请参阅 [Stream.asBroadcastStream]。
 
-The optional `debugName` parameter can be set to associate a name with this port that can be displayed in tooling.
+可选的 `debugName` 参数可用于为此端口关联一个名称，以便在工具中显示。
 
-A receive port is closed by canceling its subscription.
+取消订阅即可关闭一个接收端口。
 
 ### fromRawReceivePort
 
@@ -33,16 +33,16 @@ A receive port is closed by canceling its subscription.
 ReceivePort.fromRawReceivePort(RawReceivePort rawPort)
 ```
 
-Creates a [ReceivePort] from a [RawReceivePort].
+基于一个 [RawReceivePort] 创建一个 [ReceivePort]。
 
-The handler of the given [rawPort] is overwritten during the construction of the result.
+构造结果的过程中，给定 [rawPort] 的处理器会被覆盖。
 
 ## 实例属性
 
 ### sendPort
 
-no setter
-A [SendPort] which sends messages to this receive port.
+无设置器（setter）
+一个 [SendPort]，用于向此接收端口发送消息。
 
 ## 实例方法
 
@@ -52,13 +52,13 @@ A [SendPort] which sends messages to this receive port.
 void close()
 ```
 
-Closes the receive port.
+关闭该接收端口。
 
-No further events will be received by the receive port, or emitted as stream events.
+之后该接收端口将不再接收任何事件，也不再发出任何流事件。
 
-If [listen] has been called and the [StreamSubscription] has not been canceled yet, the subscription will be closed with a "done" event.
+如果已经调用过 [listen] 且 [StreamSubscription] 尚未被取消，该订阅会以一个 "done" 事件的形式关闭。
 
-If the stream has already been canceled this method has no effect.
+如果该流已经被取消，此方法不会产生任何效果。
 
 ### listen
 
@@ -71,10 +71,10 @@ StreamSubscription<dynamic> listen(
 })
 ```
 
-Listen for events from [Stream].
+监听来自 [Stream] 的事件。
 
-See [Stream.listen].
+参见 [Stream.listen]。
 
-Note that [onError] and [cancelOnError] are ignored since a [ReceivePort] will never receive an error.
+注意，由于 [ReceivePort] 永远不会收到错误，因此 [onError] 和 [cancelOnError] 会被忽略。
 
-The [onDone] handler will be called when the stream closes. The stream closes when [close] is called.
+流关闭时（即调用 [close] 时）会调用 [onDone] 处理器。

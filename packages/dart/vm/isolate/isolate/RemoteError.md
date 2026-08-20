@@ -3,6 +3,6 @@ title: RemoteError
 slug: RemoteError-class
 ---
 
-Description of an error from another isolate.
+来自另一个 `Isolate` 的错误描述。
 
-This error has the same `toString()` and `stackTrace.toString()` behavior as the original error, but has no other features of the original error.
+此错误的 `toString()` 和 `stackTrace.toString()` 行为与原始错误相同，但不具备原始错误的其他特性。

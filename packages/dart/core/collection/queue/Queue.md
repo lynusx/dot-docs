@@ -3,11 +3,11 @@ title: Queue
 slug: Queue-class
 ---
 
-A [Queue] is a collection that can be manipulated at both ends. One can iterate over the elements of a queue through [forEach] or with an [Iterator].
+[Queue] 是一种可以在两端进行操作的集合。可以通过 [forEach] 或使用 [Iterator] 来遍历队列的元素。
 
-It is generally not allowed to modify the queue (add or remove entries) while an operation in the queue is being performed, for example during a call to [forEach]. Modifying the queue while it is being iterated will most likely break the iteration. This goes both for using the [iterator] directly, or for iterating an `Iterable` returned by a method like [map] or [where].
+通常不允许在队列执行某项操作期间（例如调用 [forEach] 期间）修改该队列（添加或删除条目）。在迭代队列的同时修改它，很可能会破坏迭代过程。无论是直接使用 [iterator]，还是迭代由 [map] 或 [where] 等方法返回的 `Iterable`，都是如此。
 
-Example:
+示例：
 
 ```dart
 final queue = Queue<int>(); // ListQueue() by default
@@ -33,7 +33,7 @@ print(queue); // {1, 2, 3}
 Queue()
 ```
 
-Creates a queue.
+创建一个队列。
 
 ### from
 
@@ -41,11 +41,11 @@ Creates a queue.
 Queue.from(Iterable elements)
 ```
 
-Creates a queue containing all [elements].
+创建一个包含所有 [elements] 的队列。
 
-The element order in the queue is as if the elements were added using [addLast] in the order provided by [elements].iterator.
+队列中的元素顺序与按 [elements].iterator 提供的顺序、使用 [addLast] 添加这些元素时得到的顺序一致。
 
-All the [elements] should be instances of [E]. The `elements` iterable itself may have any element type, so this constructor can be used to down-cast a `Queue`, for example as:
+所有 [elements] 都应是 [E] 的实例。`elements` 这个可迭代对象本身可以是任意元素类型，因此该构造函数可用于对 `Queue` 进行向下转型，例如：
 
 ```dart
 Queue<SuperType> superQueue = ...;
@@ -59,9 +59,9 @@ Queue<SubType> subQueue =
 Queue.of(Iterable<E> elements)
 ```
 
-Creates a queue from [elements].
+根据 [elements] 创建一个队列。
 
-The element order in the queue is as if the elements were added using [addLast] in the order provided by [elements].iterator.
+队列中的元素顺序与按 [elements].iterator 提供的顺序、使用 [addLast] 添加这些元素时得到的顺序一致。
 
 ## 静态方法
 
@@ -71,15 +71,15 @@ The element order in the queue is as if the elements were added using [addLast] 
 Queue<T> castFrom(Queue<S> source)
 ```
 
-Adapts [source] to be a `Queue<T>`.
+将 [source] 适配为一个 `Queue<T>`。
 
-Any time the queue would produce an element that is not a [T], the element access will throw.
+每当该队列试图产出一个不是 [T] 的元素时，此次元素访问都会抛出异常。
 
-When a [T] value is stored into the adapted queue, the operation will throw unless the value is also an instance of [S].
+当一个 [T] 类型的值被存入这个适配后的队列时，除非该值同时也是 [S] 的实例，否则此次操作会抛出异常。
 
-If all accessed elements of [source] are actually instances of [T], and if all elements stored into the returned queue are actually instances of [S], then the returned queue can be used as a `Queue<T>`.
+如果 [source] 中被访问到的所有元素实际上都是 [T] 的实例，并且存入返回队列的所有元素实际上都是 [S] 的实例，那么返回的队列就可以当作 `Queue<T>` 使用。
 
-Methods which accept `Object?` as argument, like [contains] and [remove], will pass the argument directly to this queue's method without any checks.
+接受 `Object?` 类型参数的方法（如 [contains] 和 [remove]）会将参数直接传给此队列对应的方法，不做任何检查。
 
 ## 实例方法
 
@@ -89,7 +89,7 @@ Methods which accept `Object?` as argument, like [contains] and [remove], will p
 void add(E value)
 ```
 
-Adds [value] at the end of the queue.
+将 [value] 添加到队列末尾。
 
 ### addAll
 
@@ -97,7 +97,7 @@ Adds [value] at the end of the queue.
 void addAll(Iterable<E> iterable)
 ```
 
-Adds all elements of [iterable] at the end of the queue. The length of the queue is extended by the length of [iterable].
+将 [iterable] 的所有元素添加到队列末尾。队列的长度会增加 [iterable] 的长度。
 
 ### addFirst
 
@@ -105,7 +105,7 @@ Adds all elements of [iterable] at the end of the queue. The length of the queue
 void addFirst(E value)
 ```
 
-Adds [value] at the beginning of the queue.
+将 [value] 添加到队列开头。
 
 ### addLast
 
@@ -113,7 +113,7 @@ Adds [value] at the beginning of the queue.
 void addLast(E value)
 ```
 
-Adds [value] at the end of the queue.
+将 [value] 添加到队列末尾。
 
 ### cast
 
@@ -121,13 +121,13 @@ Adds [value] at the end of the queue.
 Queue<R> cast()
 ```
 
-Provides a view of this queue as a queue of [R] instances, if necessary.
+如有需要，将此队列作为一个 [R] 实例的队列提供视图。
 
-If this queue contains only instances of [R], all read operations will work correctly. If any operation tries to access an element that is not an instance of [R], the access will throw instead.
+如果此队列只包含 [R] 的实例，所有读取操作都能正常工作。如果任何操作试图访问一个不是 [R] 实例的元素，该次访问会抛出异常。
 
-Elements added to the queue (e.g., by using [addFirst] or [addAll]) must be instances of [R] to be valid arguments to the adding function, and they must also be instances of [E] to be accepted by this queue as well.
+添加到该队列的元素（例如通过 [addFirst] 或 [addAll]）必须是 [R] 的实例才是添加函数的有效参数，同时它们也必须是 [E] 的实例才能被此队列接受。
 
-Methods which accept `Object?` as argument, like [contains] and [remove], will pass the argument directly to the this queue's method without any checks. That means that you can do `queueOfStrings.cast<int>().remove("a")` successfully, even if it looks like it shouldn't have any effect.
+接受 `Object?` 类型参数的方法（如 [contains] 和 [remove]）会将参数直接传给此队列对应的方法，不做任何检查。这意味着即使看起来不应该产生任何效果，`queueOfStrings.cast<int>().remove("a")` 也能成功执行。
 
 ### clear
 
@@ -135,7 +135,7 @@ Methods which accept `Object?` as argument, like [contains] and [remove], will p
 void clear()
 ```
 
-Removes all elements in the queue. The size of the queue becomes zero.
+移除队列中的所有元素。队列的大小变为零。
 
 ### remove
 
@@ -143,9 +143,9 @@ Removes all elements in the queue. The size of the queue becomes zero.
 bool remove(Object? value)
 ```
 
-Removes a single instance of [value] from the queue.
+从队列中移除单个 [value] 实例。
 
-Returns `true` if a value was removed, or `false` if the queue contained no element equal to [value].
+如果移除了某个值，返回 `true`；如果队列中没有与 [value] 相等的元素，返回 `false`。
 
 ### removeFirst
 
@@ -153,9 +153,9 @@ Returns `true` if a value was removed, or `false` if the queue contained no elem
 E removeFirst()
 ```
 
-Removes and returns the first element of this queue.
+移除并返回此队列的第一个元素。
 
-The queue must not be empty when this method is called.
+调用此方法时，队列不能为空。
 
 ### removeLast
 
@@ -163,9 +163,9 @@ The queue must not be empty when this method is called.
 E removeLast()
 ```
 
-Removes and returns the last element of the queue.
+移除并返回队列的最后一个元素。
 
-The queue must not be empty when this method is called.
+调用此方法时，队列不能为空。
 
 ### removeWhere
 
@@ -173,9 +173,9 @@ The queue must not be empty when this method is called.
 void removeWhere(bool test(E element))
 ```
 
-Removes all elements matched by [test] from the queue.
+从队列中移除所有与 [test] 匹配的元素。
 
-The `test` function must not throw or modify the queue.
+`test` 函数不得抛出异常，也不得修改该队列。
 
 ### retainWhere
 
@@ -183,6 +183,6 @@ The `test` function must not throw or modify the queue.
 void retainWhere(bool test(E element))
 ```
 
-Removes all elements not matched by [test] from the queue.
+从队列中移除所有与 [test] 不匹配的元素。
 
-The `test` function must not throw or modify the queue.
+`test` 函数不得抛出异常，也不得修改该队列。

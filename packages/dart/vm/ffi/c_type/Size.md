@@ -3,6 +3,6 @@ title: Size
 slug: Size-class
 ---
 
-The C `size_t` type.
+C 语言的 `size_t` 类型。
 
-The [Size] type is a native type, and should not be constructed in Dart code. It occurs only in native type signatures and as annotation on [Struct] and [Union] fields.
+[Size] 类型是原生类型，不应在 Dart 代码中构造，只能出现在原生类型签名中，以及作为 [Struct] 和 [Union] 字段上的注解。

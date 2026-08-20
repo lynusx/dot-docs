@@ -3,14 +3,14 @@ title: AbiSpecificIntegerPointer
 slug: AbiSpecificIntegerPointer-extension
 ---
 
-Extension on [Pointer] specialized for the type argument [AbiSpecificInteger].
+针对类型参数 [AbiSpecificInteger] 特化的 [Pointer] 扩展。
 
 ## 实例属性
 
 ### value
 
-no setter
-The integer at [address].
+无 setter
+[address] 处的整数。
 
 ## 实例方法
 
@@ -20,7 +20,7 @@ The integer at [address].
 Pointer<T> elementAt(int index)
 ```
 
-Pointer arithmetic (takes element size into account).
+指针运算（会考虑元素大小）。
 
 ## 操作符
 
@@ -30,11 +30,11 @@ Pointer arithmetic (takes element size into account).
 Pointer<T> operator +(int offset)
 ```
 
-A pointer to the [offset]th [T] after this one.
+指向此指针之后第 [offset] 个 [T] 的指针。
 
-Returns a pointer to the [T] whose address is [offset] times the size of `T` after the address of this pointer. That is `(this + offset).address == this.address + offset * sizeOf<T>()`.
+返回一个指针，其地址是此指针的地址加上 `offset` 乘以 `T` 的大小，即 `(this + offset).address == this.address + offset * sizeOf<T>()`。
 
-Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for setting.
+同时，`(this + offset).value` 等价于 `this[offset]`，赋值时也是如此。
 
 ### -
 
@@ -42,13 +42,13 @@ Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for 
 Pointer<T> operator -(int offset)
 ```
 
-A pointer to the [offset]th [T] before this one.
+指向此指针之前第 [offset] 个 [T] 的指针。
 
-Equivalent to `this + (-offset)`.
+等价于 `this + (-offset)`。
 
-Returns a pointer to the [T] whose address is [offset] times the size of `T` before the address of this pointer. That is, `(this - offset).address == this.address - offset * sizeOf<T>()`.
+返回一个指针，其地址是此指针的地址减去 `offset` 乘以 `T` 的大小，即 `(this - offset).address == this.address - offset * sizeOf<T>()`。
 
-Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly for setting,
+同时，`(this - offset).value` 等价于 `this[-offset]`，赋值时也是如此。
 
 ### []
 
@@ -56,7 +56,7 @@ Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly fo
 int operator [](int index)
 ```
 
-The integer at `address + sizeOf<T>() * index`.
+位于 `address + sizeOf<T>() * index` 处的整数。
 
 ### []=
 
@@ -64,4 +64,4 @@ The integer at `address + sizeOf<T>() * index`.
 void operator []=(int index, int value)
 ```
 
-The integer at `address + sizeOf<T>() * index`.
+位于 `address + sizeOf<T>() * index` 处的整数。

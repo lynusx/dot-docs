@@ -3,9 +3,9 @@ title: DynamicLibrary
 slug: DynamicLibrary-class
 ---
 
-A dynamically loaded native library.
+一个动态加载的原生库。
 
-A dynamically loaded library is a mapping from symbols to memory addresses. These memory addresses can be accessed through [lookup].
+动态加载的库是从符号到内存地址的映射，这些内存地址可以通过 [lookup] 访问。
 
 ## 构造函数
 
@@ -15,15 +15,15 @@ A dynamically loaded library is a mapping from symbols to memory addresses. Thes
 DynamicLibrary.codeAsset(String assetId)
 ```
 
-Loads a code asset registered with [assetId] in a build hook.
+加载在构建钩子（build hook）中以 [assetId] 注册的代码资源（code asset）。
 
-EXPERIMENAL: Not available yet in Flutter under Dart 3.13.
+实验性功能：在 Dart 3.13 下的 Flutter 中尚不可用。
 
-See [Build hooks](https://dart.dev/tools/hooks) for information about registering code assets.
+有关注册代码资源的信息，参见 [Build hooks](https://dart.dev/tools/hooks)。
 
-If the asset is statically linked into the current process or executable, this call can still succeed, but [lookup] only succeeds for symbols available for dynamic lookup, and [close] is not supported.
+如果该资源已静态链接到当前进程或可执行文件中，此调用仍可能成功，但此时 [lookup] 只对可动态查找的符号有效，且不支持 [close]。
 
-Calling this function multiple times with the same [assetId] only loads the library once.
+用相同的 [assetId] 多次调用此函数只会加载该库一次。
 
 ### executable
 
@@ -31,9 +31,9 @@ Calling this function multiple times with the same [assetId] only loads the libr
 DynamicLibrary.executable()
 ```
 
-Creates a [DynamicLibrary] containing all the symbols of the running executable.
+创建一个包含当前运行的可执行文件所有符号的 [DynamicLibrary]。
 
-This is useful for using dart:ffi with static libraries.
+这在需要对静态库使用 dart:ffi 时很有用。
 
 ### open
 
@@ -41,11 +41,11 @@ This is useful for using dart:ffi with static libraries.
 DynamicLibrary.open(String path)
 ```
 
-Loads a library file and provides access to its symbols.
+加载一个库文件并提供对其符号的访问。
 
-The [path] must refer to a native library file which can be successfully loaded.
+[path] 必须指向一个可以成功加载的原生库文件。
 
-Calling this function multiple times with the same [path], even across different isolates, only loads the library into the DartVM process once. Multiple loads of the same library file produces [DynamicLibrary] objects which are equal (`==`), but not [identical].
+用相同的 [path] 多次调用此函数（即使跨越不同的 isolate）也只会将该库加载到 DartVM 进程中一次。多次加载同一个库文件会得到相等（`==`）但不[identical]（不相同）的 [DynamicLibrary] 对象。
 
 ### process
 
@@ -53,23 +53,23 @@ Calling this function multiple times with the same [path], even across different
 DynamicLibrary.process()
 ```
 
-Creates a [DynamicLibrary] holding all global symbols.
+创建一个持有所有全局符号的 [DynamicLibrary]。
 
-Any symbol in a library currently loaded with global visibility (including the executable itself) may be resolved through this library.
+任何当前以全局可见性加载的库（包括可执行文件本身）中的符号，都可以通过此库解析。
 
 ## 实例属性
 
 ### handle
 
-no setter
-The opaque handle to the dynamic library.
+无 setter
+指向该动态库的不透明句柄。
 
-Similar to the return value of [dlopen(3)](https://man7.org/linux/man-pages/man3/dlopen.3.html). Can be used as arguments to other functions in the `dlopen` API through FFI calls.
+类似于 [dlopen(3)](https://man7.org/linux/man-pages/man3/dlopen.3.html) 的返回值，可通过 FFI 调用作为 `dlopen` API 中其他函数的参数使用。
 
 ### hashCode
 
-no setter
-The hash code for a [DynamicLibrary] only depends on the loaded library.
+无 setter
+[DynamicLibrary] 的哈希码仅取决于所加载的库。
 
 ## 实例方法
 
@@ -79,11 +79,11 @@ The hash code for a [DynamicLibrary] only depends on the loaded library.
 void close()
 ```
 
-Closes this dynamic library.
+关闭此动态库。
 
-After calling [close], this library object can no longer be used for lookups. Further, this information is forwarded to the operating system, which may unload the library if there are no remaining references to it in the current process.
+调用 [close] 之后，此库对象将无法再用于查找。此外，这一信息会转发给操作系统，如果当前进程中不再有对该库的引用，操作系统可能会将其卸载。
 
-Depending on whether another reference to this library has been opened, pointers and functions previously returned by [lookup] and [DynamicLibraryExtension.lookupFunction] may become invalid as well.
+根据是否已打开了对该库的另一个引用，之前由 [lookup] 和 [DynamicLibraryExtension.lookupFunction] 返回的指针和函数可能会随之失效。
 
 ### lookup
 
@@ -91,11 +91,11 @@ Depending on whether another reference to this library has been opened, pointers
 Pointer<T> lookup(String symbolName)
 ```
 
-Looks up a symbol in the [DynamicLibrary] and returns its address in memory.
+在 [DynamicLibrary] 中查找一个符号，并返回其在内存中的地址。
 
-Similar to the functionality of the [dlsym(3)](https://man7.org/linux/man-pages/man3/dlsym.3.html) system call.
+功能类似于 [dlsym(3)](https://man7.org/linux/man-pages/man3/dlsym.3.html) 系统调用。
 
-The symbol must be provided by the dynamic library. To check whether the library provides such symbol, use [providesSymbol].
+该符号必须由动态库提供。要检查该库是否提供此符号，请使用 [providesSymbol]。
 
 ### providesSymbol
 
@@ -103,7 +103,7 @@ The symbol must be provided by the dynamic library. To check whether the library
 bool providesSymbol(String symbolName)
 ```
 
-Checks whether this dynamic library provides a symbol with the given name.
+检查此动态库是否提供具有给定名称的符号。
 
 ## 操作符
 
@@ -113,4 +113,4 @@ Checks whether this dynamic library provides a symbol with the given name.
 bool operator ==(Object other)
 ```
 
-Dynamic libraries are equal if they load the same library.
+如果两个动态库加载的是同一个库，则它们相等。

@@ -3,8 +3,8 @@ title: UnsignedInt
 slug: UnsignedInt-class
 ---
 
-The C `unsigned int` type.
+C 语言的 `unsigned int` 类型。
 
-Typically an unsigned 32-bit integer. For a guaranteed 32-bit integer, use [Uint32] with the C `uint32_t` type. For a signed `int`, use [Int].
+通常是无符号的 32 位整数。若要确保是 32 位整数，请使用对应 C `uint32_t` 类型的 [Uint32]。若要表示有符号的 `int`，请使用 [Int]。
 
-The [UnsignedInt] type is a native type, and should not be constructed in Dart code. It occurs only in native type signatures and as annotation on [Struct] and [Union] fields.
+[UnsignedInt] 类型是原生类型，不应在 Dart 代码中构造，只能出现在原生类型签名中，以及作为 [Struct] 和 [Union] 字段上的注解。

@@ -3,8 +3,8 @@ title: UnsignedLongLong
 slug: UnsignedLongLong-class
 ---
 
-The C `unsigned long long` type.
+C 语言的 `unsigned long long` 类型。
 
-Typically an unsigned 64-bit integer. For a guaranteed 64-bit integer, use [Uint64] with the C `uint64_t` type. For a signed `long long`, use [LongLong].
+通常是无符号的 64 位整数。若要确保是 64 位整数，请使用对应 C `uint64_t` 类型的 [Uint64]。若要表示有符号的 `long long`，请使用 [LongLong]。
 
-The [UnsignedLongLong] type is a native type, and should not be constructed in Dart code. It occurs only in native type signatures and as annotation on [Struct] and [Union] fields.
+[UnsignedLongLong] 类型是原生类型，不应在 Dart 代码中构造，只能出现在原生类型签名中，以及作为 [Struct] 和 [Union] 字段上的注解。

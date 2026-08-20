@@ -3,8 +3,8 @@ title: UnsignedShort
 slug: UnsignedShort-class
 ---
 
-The C `unsigned short` type.
+C 语言的 `unsigned short` 类型。
 
-Typically an unsigned 16-bit integer. For a guaranteed 16-bit integer, use [Uint16] with the C `uint16_t` type. For a signed `short`, use [Short].
+通常是无符号的 16 位整数。若要确保是 16 位整数，请使用对应 C `uint16_t` 类型的 [Uint16]。若要表示有符号的 `short`，请使用 [Short]。
 
-The [UnsignedShort] type is a native type, and should not be constructed in Dart code. It occurs only in native type signatures and as annotation on [Struct] and [Union] fields.
+[UnsignedShort] 类型是原生类型，不应在 Dart 代码中构造，只能出现在原生类型签名中，以及作为 [Struct] 和 [Union] 字段上的注解。

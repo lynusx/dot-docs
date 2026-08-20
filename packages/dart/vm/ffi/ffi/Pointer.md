@@ -3,7 +3,7 @@ title: Pointer
 slug: Pointer-class
 ---
 
-Represents a pointer into the native C memory. Cannot be extended.
+表示指向原生 C 内存的指针，不能被继承。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ Represents a pointer into the native C memory. Cannot be extended.
 Pointer.fromAddress(int ptr)
 ```
 
-Construction from raw integer.
+由原始整数构造。
 
 ## 静态方法
 
@@ -26,27 +26,27 @@ Pointer<NativeFunction<T>> fromFunction(
 ])
 ```
 
-Convert Dart function to a C function pointer, automatically marshalling the arguments and return value
+将 Dart 函数转换为 C 函数指针，自动封送（marshal）参数和返回值。
 
-If an exception is thrown while calling `f()`, the native function will return `exceptionalReturn`, which must be assignable to return type of `f`.
+如果调用 `f()` 时抛出异常，该原生函数会返回 `exceptionalReturn`，其类型必须可赋值给 `f` 的返回类型。
 
-The returned function address can only be invoked on the mutator (main) thread of the current isolate. It will abort the process if invoked on any other thread. Use [NativeCallable.listener] to create callbacks that can be invoked from any thread.
+返回的函数地址只能在当前 Isolate 的 mutator（主）线程上调用，如果在其他任何线程上调用，将导致进程中止。要创建可从任意线程调用的回调，请使用 [NativeCallable.listener]。
 
-The pointer returned will remain alive for the duration of the current isolate's lifetime. After the isolate it was created in is terminated, invoking it from native code will cause undefined behavior.
+返回的指针会在当前 Isolate 的生命周期内一直保持有效。该指针所属的 Isolate 终止之后，从原生代码调用它将导致未定义行为。
 
-[Pointer.fromFunction] only accepts static or top level functions. Use [NativeCallable.isolateLocal] to create callbacks from any Dart function or closure.
+[Pointer.fromFunction] 只接受静态函数或顶层函数。要从任意 Dart 函数或闭包创建回调，请使用 [NativeCallable.isolateLocal]。
 
 ## 实例属性
 
 ### address
 
-no setter
-Access to the raw pointer value. On 32-bit systems, the upper 32-bits of the result are 0.
+无设置器
+访问原始指针值。在 32 位系统上，结果的高 32 位为 0。
 
 ### hashCode
 
-no setter
-The hash code for a Pointer only depends on its address.
+无设置器
+Pointer 的哈希码仅取决于其地址。
 
 ## 实例方法
 
@@ -56,9 +56,9 @@ The hash code for a Pointer only depends on its address.
 Pointer<U> cast()
 ```
 
-Reinterprets the address of this pointer as the address of a [U].
+将此指针的地址重新解释为 [U] 类型的地址。
 
-This function is completely unchecked, no attempts are made to validate that the bytes at the address are actually a valid native value of type [U].
+此函数完全不做检查，不会尝试验证该地址处的字节是否确实是 [U] 类型的合法原生值。
 
 ## 操作符
 
@@ -68,4 +68,4 @@ This function is completely unchecked, no attempts are made to validate that the
 bool operator ==(Object other)
 ```
 
-Equality for Pointers only depends on their address.
+Pointer 的相等性仅取决于其地址。

@@ -7,4 +7,4 @@ slug: getCurrentTag-function
 UserTag getCurrentTag()
 ```
 
-Returns the current [UserTag] for the isolate.
+返回该 isolate 当前的 [UserTag]。

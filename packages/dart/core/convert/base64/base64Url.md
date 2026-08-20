@@ -3,11 +3,11 @@ title: base64Url
 slug: base64Url-variable
 ---
 
-A [base64url](https://tools.ietf.org/html/rfc4648) encoder and decoder.
+一个 [base64url](https://tools.ietf.org/html/rfc4648) 编码器与解码器。
 
-It encodes and decodes using the base64url alphabet, decodes using both the base64 and base64url alphabets, does not allow invalid characters and requires padding.
+它使用 base64url 字母表进行编码和解码，同时支持使用 base64 和 base64url 字母表进行解码，不允许出现无效字符，且要求填充。
 
-Examples:
+示例：
 
 ```dart
 var encoded = base64Url.encode([0x62, 0x6c, 0xc3, 0xa5, 0x62, 0xc3, 0xa6,

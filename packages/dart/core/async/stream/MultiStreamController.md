@@ -3,9 +3,9 @@ title: MultiStreamController
 slug: MultiStreamController-class
 ---
 
-An enhanced stream controller provided by [Stream.multi].
+由 [Stream.multi] 提供的一种增强型流控制器。
 
-Acts like a normal asynchronous controller, but also allows adding events synchronously. As with any synchronous event delivery, the sender should be very careful to not deliver events at times when a new listener might not be ready to receive them. That usually means only delivering events synchronously in response to other asynchronous events, because that is a time when an asynchronous event could happen.
+其行为与普通的异步控制器相同，但也允许同步地添加事件。与任何同步事件投递一样，发送方应格外小心，避免在新监听者可能尚未准备好接收事件时投递事件。这通常意味着只在响应其他异步事件时才同步投递事件，因为那正是可能发生异步事件的时机。
 
 ## 实例方法
 
@@ -15,9 +15,9 @@ Acts like a normal asynchronous controller, but also allows adding events synchr
 void addErrorSync(Object error, [StackTrace? stackTrace])
 ```
 
-Adds and delivers an error event.
+添加并投递一个错误事件。
 
-Adds an error like [addError] and attempts to deliver it immediately. Delivery can be delayed if other previously added events are still pending delivery, if the subscription is paused, or if the subscription isn't listening yet.
+像 [addError] 一样添加一个错误，并尝试立即投递。如果之前添加的其他事件仍在等待投递、订阅已暂停，或订阅尚未开始监听，投递可能会被延迟。
 
 ### addSync
 
@@ -25,9 +25,9 @@ Adds an error like [addError] and attempts to deliver it immediately. Delivery c
 void addSync(T value)
 ```
 
-Adds and delivers an event.
+添加并投递一个事件。
 
-Adds an event like [add] and attempts to deliver it immediately. Delivery can be delayed if other previously added events are still pending delivery, if the subscription is paused, or if the subscription isn't listening yet.
+像 [add] 一样添加一个事件，并尝试立即投递。如果之前添加的其他事件仍在等待投递、订阅已暂停，或订阅尚未开始监听，投递可能会被延迟。
 
 ### closeSync
 
@@ -35,6 +35,6 @@ Adds an event like [add] and attempts to deliver it immediately. Delivery can be
 void closeSync()
 ```
 
-Closes the controller and delivers a done event.
+关闭控制器并投递一个完成（done）事件。
 
-Closes the controller like [close] and attempts to deliver a "done" event immediately. Delivery can be delayed if other previously added events are still pending delivery, if the subscription is paused, or if the subscription isn't listening yet. If it's necessary to know whether the "done" event has been delivered, [done] future will complete when that has happened.
+像 [close] 一样关闭控制器，并尝试立即投递一个“完成”事件。如果之前添加的其他事件仍在等待投递、订阅已暂停，或订阅尚未开始监听，投递可能会被延迟。如果需要知道“完成”事件是否已被投递，可使用 [done] future，它会在事件投递完成时完成。

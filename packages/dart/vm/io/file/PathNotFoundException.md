@@ -3,4 +3,4 @@ title: PathNotFoundException
 slug: PathNotFoundException-class
 ---
 
-Exception thrown when a file operation fails because a file or directory does not exist.
+当文件操作因文件或目录不存在而失败时抛出的异常。

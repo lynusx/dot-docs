@@ -3,4 +3,4 @@ title: unicodeReplacementCharacterRune
 slug: unicodeReplacementCharacterRune-variable
 ---
 
-The Unicode Replacement character `U+FFFD` (�).
+Unicode 替换字符 `U+FFFD`（�）。

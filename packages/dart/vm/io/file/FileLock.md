@@ -3,22 +3,22 @@ title: FileLock
 slug: FileLock-class
 ---
 
-Type of lock when requesting a lock on a file.
+请求文件锁时使用的锁类型。
 
 ## 静态属性
 
 ### blockingExclusive
 
-Blocking exclusive file lock.
+阻塞式独占文件锁。
 
 ### blockingShared
 
-Blocking shared file lock.
+阻塞式共享文件锁。
 
 ### exclusive
 
-Exclusive file lock.
+独占文件锁。
 
 ### shared
 
-Shared file lock.
+共享文件锁。

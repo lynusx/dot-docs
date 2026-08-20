@@ -3,28 +3,29 @@ title: TypedData
 slug: TypedData-class
 ---
 
-A typed view of a sequence of bytes.
+一个字节序列的类型化视图。
 
-It is a compile-time error for a class to attempt to extend or implement `TypedData`.
+如果某个类尝试继承或实现 `TypedData`，则会产生编译时错误。
 
 ## 实例属性
 
 ### buffer
 
-no setter
-The byte buffer associated with this object.
+无 setter
+与此对象关联的字节缓冲区。
 
 ### elementSizeInBytes
 
-no setter
-The number of bytes in the representation of each element in this list.
+无 setter
+此列表中每个元素表示所占的字节数。
 
 ### lengthInBytes
 
-no setter
-The length of this view, in bytes.
+无 setter
+此视图的长度，以字节为单位。
 
 ### offsetInBytes
 
-no setter
-The offset of this view into the underlying byte buffer, in bytes.
+无 setter
+此视图在底层字节缓冲区中的偏移量，以字节为单位。
+</content>

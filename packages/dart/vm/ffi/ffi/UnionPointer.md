@@ -3,20 +3,20 @@ title: UnionPointer
 slug: UnionPointer-extension
 ---
 
-Extension on [Pointer] specialized for the type argument [Union].
+[Pointer] 上针对类型实参 [Union] 的扩展。
 
 ## 实例属性
 
 ### ref
 
-no setter
-A Dart view of the union referenced by this pointer.
+无设置器（no setter）
+此指针所引用联合体的 Dart 视图。
 
-Reading [ref] creates a reference accessing the fields of this union backed by native memory at [address]. The [address] must be aligned according to the union alignment rules of the platform.
+读取 [ref] 会创建一个引用，用于访问由 [address] 处原生内存支持的该联合体字段。[address] 必须按照平台的联合体对齐规则对齐。
 
-Assigning to [ref] copies contents of the union into the native memory starting at [address].
+对 [ref] 赋值会将该联合体的内容复制到从 [address] 开始的原生内存中。
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>`（其中 `T` 为编译期常量类型）的接收者上调用。
 
 ## 实例方法
 
@@ -26,7 +26,7 @@ This extension method must be invoked on a receiver of type `Pointer<T>` where `
 Pointer<T> elementAt(int index)
 ```
 
-Pointer arithmetic (takes element size into account).
+指针运算（会将元素大小纳入考虑）。
 
 ### refWithFinalizer
 
@@ -37,13 +37,13 @@ T refWithFinalizer(
 })
 ```
 
-A Dart view of the union referenced by this pointer.
+此指针所引用联合体的 Dart 视图。
 
-Creates a reference accessing the fields of this union backed by native memory at [address]. The [address] must be aligned according to the union alignment rules of the platform.
+创建一个引用，用于访问由 [address] 处原生内存支持的该联合体字段。[address] 必须按照平台的联合体对齐规则对齐。
 
-Attaches [finalizer] to the backing store of the union. If provided, [token] will be passed to [finalizer], otherwise the pointer (`this`) itself will be passed. The pointer (`this`) must _not_ be used anymore if the union is _not_ guaranteed to be kept alive. Prefer doing any native calls with the pointer _before_ calling [refWithFinalizer].
+将 [finalizer] 附加到该联合体的底层存储上。如果提供了 [token]，会将其传递给 [finalizer]；否则会传递该指针（`this`）本身。如果无法保证该联合体一定会保持存活，则**不得**再使用该指针（`this`）。建议在调用 [refWithFinalizer] **之前**先完成所有需要用到该指针的原生调用。
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>`（其中 `T` 为编译期常量类型）的接收者上调用。
 
 ## 操作符
 
@@ -53,11 +53,11 @@ This extension method must be invoked on a receiver of type `Pointer<T>` where `
 Pointer<T> operator +(int offset)
 ```
 
-A pointer to the [offset]th [T] after this one.
+指向此指针之后第 [offset] 个 [T] 的指针。
 
-Returns a pointer to the [T] whose address is [offset] times the size of `T` after the address of this pointer. That is `(this + offset).address == this.address + offset * sizeOf<T>()`.
+返回一个指针，其地址是此指针地址之后偏移 `T` 大小的 [offset] 倍。即 `(this + offset).address == this.address + offset * sizeOf<T>()`。
 
-Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for setting.
+同样，`(this + offset).value` 等价于 `this[offset]`，赋值操作同理。
 
 ### -
 
@@ -65,13 +65,13 @@ Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for 
 Pointer<T> operator -(int offset)
 ```
 
-A pointer to the [offset]th [T] before this one.
+指向此指针之前第 [offset] 个 [T] 的指针。
 
-Equivalent to `this + (-offset)`.
+等价于 `this + (-offset)`。
 
-Returns a pointer to the [T] whose address is [offset] times the size of `T` before the address of this pointer. That is, `(this - offset).address == this.address - offset * sizeOf<T>()`.
+返回一个指针，其地址是此指针地址之前偏移 `T` 大小的 [offset] 倍。即 `(this - offset).address == this.address - offset * sizeOf<T>()`。
 
-Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly for setting,
+同样，`(this - offset).value` 等价于 `this[-offset]`，赋值操作同理。
 
 ### []
 
@@ -79,11 +79,11 @@ Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly fo
 T operator [](int index)
 ```
 
-Creates a reference to access the fields of this union backed by native memory at `address + sizeOf<T>() * index`.
+创建一个引用，用于访问由 `address + sizeOf<T>() * index` 处原生内存支持的该联合体字段。
 
-The [address] must be aligned according to the union alignment rules of the platform.
+[address] 必须按照平台的联合体对齐规则对齐。
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>`（其中 `T` 为编译期常量类型）的接收者上调用。
 
 ### []=
 
@@ -91,6 +91,6 @@ This extension method must be invoked on a receiver of type `Pointer<T>` where `
 void operator []=(int index, T value)
 ```
 
-Copies the [value] union into native memory, starting at `address * sizeOf<T>() * index`.
+将 [value] 联合体复制到从 `address * sizeOf<T>() * index` 开始的原生内存中。
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>`（其中 `T` 为编译期常量类型）的接收者上调用。

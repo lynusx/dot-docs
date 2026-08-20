@@ -3,7 +3,7 @@ title: AllocatorAlloc
 slug: AllocatorAlloc-extension
 ---
 
-Extension on [Allocator] to provide allocation with [NativeType].
+[Allocator] 上的扩展，用于结合 [NativeType] 进行分配。
 
 ## 实例方法
 
@@ -13,13 +13,13 @@ Extension on [Allocator] to provide allocation with [NativeType].
 Pointer<T> call([int count = 1])
 ```
 
-Allocates `sizeOf<T>() * count` bytes of memory using [allocate].
+使用 [allocate] 分配 `sizeOf<T>() * count` 字节的内存。
 
 ```dart
 // This allocates eight bytes, which is enough space for two Int32's.
 allocator<Int32>(2);
 ```
 
-This extension method must be invoked with a compile-time constant [T].
+调用此扩展方法时，[T] 必须是编译期常量类型。
 
-To allocate a specific number of bytes, not just a multiple of `sizeOf<T>()`, use [allocate]. To allocate with a non constant [T], use [allocate]. Prefer [call] for normal use, and use [allocate] for implementing an [Allocator] in terms of other allocators.
+如果要分配指定字节数，而不仅仅是 `sizeOf<T>()` 的整数倍，请使用 [allocate]；如果 [T] 不是常量类型，也请使用 [allocate]。正常使用时优先选用 [call]，只有在基于其他分配器实现 [Allocator] 时才使用 [allocate]。

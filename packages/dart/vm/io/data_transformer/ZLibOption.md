@@ -3,64 +3,64 @@ title: ZLibOption
 slug: ZLibOption-class
 ---
 
-Exposes ZLib options for input parameters.
+公开用于输入参数的 ZLib 选项。
 
-See http://www.zlib.net/manual.html for more documentation.
+更多文档请参阅 http://www.zlib.net/manual.html。
 
 ## 静态属性
 
 ### defaultLevel
 
-Default value for [ZLibCodec.level] and [ZLibEncoder.level].
+[ZLibCodec.level] 和 [ZLibEncoder.level] 的默认值。
 
 ### defaultMemLevel
 
-Default value for [ZLibCodec.memLevel] and [ZLibEncoder.memLevel].
+[ZLibCodec.memLevel] 和 [ZLibEncoder.memLevel] 的默认值。
 
 ### defaultWindowBits
 
-Default value for [ZLibCodec.windowBits], [ZLibEncoder.windowBits] and [ZLibDecoder.windowBits].
+[ZLibCodec.windowBits]、[ZLibEncoder.windowBits] 和 [ZLibDecoder.windowBits] 的默认值。
 
 ### maxLevel
 
-Maximal value for [ZLibCodec.level] and [ZLibEncoder.level]
+[ZLibCodec.level] 和 [ZLibEncoder.level] 的最大值。
 
 ### maxMemLevel
 
-Maximal value for [ZLibCodec.memLevel] and [ZLibEncoder.memLevel].
+[ZLibCodec.memLevel] 和 [ZLibEncoder.memLevel] 的最大值。
 
 ### maxWindowBits
 
-Maximal value for [ZLibCodec.windowBits], [ZLibEncoder.windowBits] and [ZLibDecoder.windowBits].
+[ZLibCodec.windowBits]、[ZLibEncoder.windowBits] 和 [ZLibDecoder.windowBits] 的最大值。
 
 ### minLevel
 
-Minimal value for [ZLibCodec.level] and [ZLibEncoder.level].
+[ZLibCodec.level] 和 [ZLibEncoder.level] 的最小值。
 
 ### minMemLevel
 
-Minimal value for [ZLibCodec.memLevel] and [ZLibEncoder.memLevel].
+[ZLibCodec.memLevel] 和 [ZLibEncoder.memLevel] 的最小值。
 
 ### minWindowBits
 
-Minimal value for [ZLibCodec.windowBits], [ZLibEncoder.windowBits] and [ZLibDecoder.windowBits].
+[ZLibCodec.windowBits]、[ZLibEncoder.windowBits] 和 [ZLibDecoder.windowBits] 的最小值。
 
 ### strategyDefault
 
-Recommended strategy for normal data
+适用于普通数据的推荐策略。
 
 ### strategyFiltered
 
-Recommended strategy for data produced by a filter (or predictor)
+适用于经过滤波器（或预测器）处理产生的数据的推荐策略。
 
 ### strategyFixed
 
-This strategy prevents the use of dynamic Huffman codes, allowing for a simpler decoder
+此策略会禁止使用动态霍夫曼编码，从而简化解码器实现。
 
 ### strategyHuffmanOnly
 
-Use this strategy to force Huffman encoding only (no string match)
+使用此策略可强制仅使用霍夫曼编码（不进行字符串匹配）。
 
 ### strategyRle
 
-Use this strategy to limit match distances to one (run-length encoding)
+使用此策略可将匹配距离限制为 1（游程编码）。

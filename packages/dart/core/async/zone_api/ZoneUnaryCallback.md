@@ -7,4 +7,4 @@ slug: ZoneUnaryCallback-typedef
 typedef ZoneUnaryCallback<R, T> = R Function(T)
 ```
 
-A one-argument function, like the argument to `Zone.runUnary`.
+一个接受一个参数的函数，类似于 `Zone.runUnary` 的参数。

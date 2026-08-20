@@ -3,109 +3,109 @@ title: MethodMirror
 slug: MethodMirror-class
 ---
 
-A [MethodMirror] reflects a Dart language function, method, constructor, getter, or setter.
+[MethodMirror] 反映一个 Dart 语言函数、方法、构造函数、获取器或设置器。
 
 ## 实例属性
 
 ### constructorName
 
 no setter
-The constructor name for named constructors and factory methods.
+命名构造函数和工厂方法的构造函数名。
 
-For unnamed constructors, this is the empty string. For non-constructors, this is the empty string.
+对于无名构造函数，此值为空字符串。对于非构造函数，此值同样为空字符串。
 
-For example, [:'bar':] is the constructor name for constructor [:Foo.bar:] of type [:Foo:].
+例如，[:'bar':] 是类型 [:Foo:] 的构造函数 [:Foo.bar:] 的构造函数名。
 
 ### isAbstract
 
 no setter
-Is the reflectee abstract?
+此对象是否为抽象的？
 
 ### isConstConstructor
 
 no setter
-Is the reflectee a const constructor?
+此对象是否为 const 构造函数？
 
 ### isConstructor
 
 no setter
-Is the reflectee a constructor?
+此对象是否为构造函数？
 
 ### isExtensionMember
 
 no setter
-Is the reflectee an extension method?
+此对象是否为扩展方法？
 
 ### isExtensionTypeMember
 
 no setter
-Is the reflectee an extension type method?
+此对象是否为扩展类型方法？
 
 ### isFactoryConstructor
 
 no setter
-Is the reflectee a factory constructor?
+此对象是否为工厂构造函数？
 
 ### isGenerativeConstructor
 
 no setter
-Is the reflectee a generative constructor?
+此对象是否为生成式构造函数？
 
 ### isGetter
 
 no setter
-Is the reflectee a getter?
+此对象是否为获取器？
 
 ### isOperator
 
 no setter
-Is the reflectee an operator?
+此对象是否为运算符？
 
 ### isRedirectingConstructor
 
 no setter
-Is the reflectee a redirecting constructor?
+此对象是否为重定向构造函数？
 
 ### isRegularMethod
 
 no setter
-Is the reflectee a regular function or method?
+此对象是否为常规函数或方法？
 
-A function or method is regular if it is not a getter, setter, or constructor. Note that operators, by this definition, are regular methods.
+如果一个函数或方法既不是获取器、设置器，也不是构造函数，则它是常规的。请注意，按此定义，运算符属于常规方法。
 
 ### isSetter
 
 no setter
-Is the reflectee a setter?
+此对象是否为设置器？
 
 ### isStatic
 
 no setter
-A function is considered non-static iff it is permitted to refer to 'this'.
+当且仅当某函数允许引用 'this' 时，该函数被视为非静态的。
 
-Note that generative constructors are considered non-static, whereas factory constructors are considered static.
+请注意，生成式构造函数被视为非静态，而工厂构造函数被视为静态。
 
 ### isSynthetic
 
 no setter
-Returns true if the reflectee is synthetic, and returns false otherwise.
+如果此对象是合成的，返回 true，否则返回 false。
 
-A reflectee is synthetic if it is a getter or setter implicitly introduced for a field or Type, or if it is a constructor that was implicitly introduced as a default constructor or as part of a mixin application.
+如果一个对象是为某个字段或 Type 隐式引入的获取器或设置器，或者是作为默认构造函数或混入应用的一部分隐式引入的构造函数，则该对象是合成的。
 
 ### parameters
 
 no setter
-A list of mirrors on the parameters for the reflectee.
+此对象各参数的镜像列表。
 
 ### returnType
 
 no setter
-A mirror on the return type for the reflectee.
+反映此对象返回类型的镜像。
 
 ### source
 
 no setter
-The source code for the reflectee, if available. Otherwise null.
+此对象的源代码（如果可用），否则为 null。
 
 ## 操作符
 
@@ -115,8 +115,8 @@ The source code for the reflectee, if available. Otherwise null.
 bool operator ==(Object other)
 ```
 
-Whether this mirror is equal to [other].
+判断此镜像是否等于 [other]。
 
-The equality holds if and only if
+当且仅当满足以下条件时相等：
 
-1. [other] is a mirror of the same kind, and 2. [:simpleName == other.simpleName:] and [:owner == other.owner:].
+1. [other] 是同一种类的镜像，且 2. [:simpleName == other.simpleName:] 并且 [:owner == other.owner:]。

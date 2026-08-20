@@ -3,12 +3,13 @@ title: Endian
 slug: Endian-class
 ---
 
-Endianness of number representation.
+数值表示的字节序。
 
-The order of bytes in memory of a number representation, with [little] endian having the least significant byte first, and [big] endian (aka. network byte order) having the most significant byte first.
+数值表示在内存中的字节顺序：[little]（小端）字节序最低有效字节在前，[big]（大端，即网络字节序）字节序最高有效字节在前。
 
-The [host] endian is the native endianness of the underlying platform, and the default endianness used by typed-data lists, like [Uint16List], on this platform. Always one of [little] or [big] endian.
+[host]（主机）字节序是底层平台的原生字节序，也是该平台上类型化数据列表（如 [Uint16List]）在此平台上默认使用的字节序，其值始终是 [little] 或 [big] 之一。
 
-Can be specified when accessing or updating a sequence of bytes using a [ByteData] view. The host endianness can be used if accessing larger numbers by their bytes, for example through a [Uint8List] view on a buffer written using an [Int64List] view of the same buffer..
+在使用 [ByteData] 视图访问或更新一段字节序列时可以指定字节序。如果要通过字节来访问更大的数值，例如通过 [Uint8List] 视图读取用 [Int64List] 视图写入同一缓冲区的数据，可以使用主机字节序。
 
-It is a compile-time error for a class to attempt to extend or implement `Endian`.
+如果某个类尝试继承或实现 `Endian`，则会产生编译时错误。
+</content>

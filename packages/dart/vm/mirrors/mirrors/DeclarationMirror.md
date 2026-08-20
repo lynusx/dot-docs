@@ -3,82 +3,82 @@ title: DeclarationMirror
 slug: DeclarationMirror-class
 ---
 
-A [DeclarationMirror] reflects some entity declared in a Dart program.
+[DeclarationMirror] 反映 Dart 程序中声明的某个实体。
 
 ## 实例属性
 
 ### isPrivate
 
 no setter
-Whether this declaration is library private.
+此声明是否为库私有的。
 
-Always returns `false` for a library declaration, otherwise returns `true` if the declaration's name starts with an underscore character (`_`), and `false` if it doesn't.
+对于库声明始终返回 `false`；否则，如果声明名称以下划线字符（`_`）开头，返回 `true`，否则返回 `false`。
 
 ### isTopLevel
 
 no setter
-Whether this declaration is top-level.
+此声明是否为顶层声明。
 
-A declaration is considered top-level if its [owner] is a [LibraryMirror].
+如果某个声明的 [owner] 是 [LibraryMirror]，则该声明被视为顶层声明。
 
 ### location
 
 no setter
-The source location of this Dart language entity, or [:null:] if the entity is synthetic.
+此 Dart 语言实体的源代码位置；如果该实体是合成的，则为 [:null:]。
 
-If the reflectee is a variable, the returned location gives the position of the variable name at its point of declaration.
+如果此对象是一个变量，返回的位置指向变量名在其声明处的位置。
 
-If the reflectee is a library, class, typedef, function or type variable with associated metadata, the returned location gives the position of the first metadata declaration associated with the reflectee.
+如果此对象是带有关联元数据的库、类、类型定义、函数或类型变量，返回的位置指向与该对象关联的第一个元数据声明的位置。
 
-Otherwise:
+否则：
 
-If the reflectee is a library, the returned location gives the position of the keyword 'library' at the reflectee's point of declaration, if the reflectee is a named library, or the first character of the first line in the compilation unit defining the reflectee if the reflectee is anonymous.
+如果此对象是一个库，则当该库是具名库时，返回的位置指向 'library' 关键字在该库声明处的位置；如果该库是匿名的，则指向定义该库的编译单元第一行的第一个字符。
 
-If the reflectee is an abstract class, the returned location gives the position of the keyword 'abstract' at the reflectee's point of declaration. Otherwise, if the reflectee is a class, the returned location gives the position of the keyword 'class' at the reflectee's point of declaration.
+如果此对象是一个抽象类，返回的位置指向 'abstract' 关键字在该类声明处的位置；否则，如果此对象是一个类，返回的位置指向 'class' 关键字在该类声明处的位置。
 
-If the reflectee is a typedef the returned location gives the position of the of the keyword 'typedef' at the reflectee's point of declaration.
+如果此对象是一个类型定义，返回的位置指向 'typedef' 关键字在该声明处的位置。
 
-If the reflectee is a function with a declared return type, the returned location gives the position of the function's return type at the reflectee's point of declaration. Otherwise. the returned location gives the position of the function's name at the reflectee's point of declaration.
+如果此对象是一个声明了返回类型的函数，返回的位置指向该函数返回类型在其声明处的位置；否则返回的位置指向该函数名在其声明处的位置。
 
-This operation is optional and may throw an [UnsupportedError].
+此操作是可选的，可能抛出 [UnsupportedError]。
 
 ### metadata
 
 no setter
-A list of the metadata associated with this declaration.
+与此声明关联的元数据列表。
 
-Let _D_ be the declaration this mirror reflects. If _D_ is decorated with annotations _A1, ..., An_ where _n > 0_, then for each annotation _Ai_ associated with _D, 1 <= i <= n_, let _ci_ be the constant object specified by _Ai_. Then this method returns a list whose members are instance mirrors on _c1, ..., cn_. If no annotations are associated with _D_, then an empty list is returned.
+设 _D_ 为此镜像所反映的声明。如果 _D_ 被注解 _A1, ..., An_（_n > 0_）修饰，则对每个与 _D_ 关联的注解 _Ai_（_1 <= i <= n_），设 _ci_ 为该注解 _Ai_ 所指定的常量对象。那么此方法返回一个列表，其成员是 _c1, ..., cn_ 各自的实例镜像。如果 _D_ 没有关联任何注解，则返回空列表。
 
-If evaluating any of _c1, ..., cn_ would cause a compilation error the effect is the same as if a non-reflective compilation error had been encountered.
+如果计算 _c1, ..., cn_ 中的任意一个会导致编译错误，其效果与遇到非反射式编译错误相同。
 
 ### owner
 
 no setter
-A mirror on the owner of this Dart language entity.
+反映此 Dart 语言实体所有者的镜像。
 
-The owner is the declaration immediately surrounding the reflectee:
+所有者是紧邻包围此对象的声明：
 
-- For a library, the owner is [:null:].
-- For a class declaration, typedef or top level function or variable, the owner is the enclosing library.
-- For a mixin application `S with M`, the owner is the owner of `M`.
-- For a constructor, the owner is the immediately enclosing class.
-- For a method, instance variable or a static variable, the owner is the immediately enclosing class, unless the class is a mixin application `S with M`, in which case the owner is `M`. Note that `M` may be an invocation of a generic.
-- For a parameter, local variable or local function the owner is the immediately enclosing function.
+- 对于库，所有者为 [:null:]。
+- 对于类声明、类型定义或顶层函数、变量，所有者是其所在的库。
+- 对于混入应用 `S with M`，所有者是 `M` 的所有者。
+- 对于构造函数，所有者是紧邻包围它的类。
+- 对于方法、实例变量或静态变量，所有者是紧邻包围它的类，除非该类是混入应用 `S with M`，此时所有者是 `M`。请注意 `M` 可能是某个泛型的一次调用。
+- 对于参数、局部变量或局部函数，所有者是紧邻包围它的函数。
 
 ### qualifiedName
 
 no setter
-The fully-qualified name for this Dart language entity.
+此 Dart 语言实体的完全限定名。
 
-This name is qualified by the name of the owner. For instance, the qualified name of a method 'method' in class 'Class' in library 'library' is 'library.Class.method'.
+此名称由所有者的名称限定。例如，库 'library' 中类 'Class' 里方法 'method' 的限定名是 'library.Class.method'。
 
-Returns a [Symbol] constructed from a string representing the fully qualified name of the reflectee. Let _o_ be the [owner] of this mirror, let _r_ be the reflectee of this mirror, let _p_ be the fully qualified name of the reflectee of _o_, and let _s_ be the simple name of _r_ computed by [simpleName]. The fully qualified name of _r_ is the concatenation of _p_, '.', and _s_.
+返回一个由此对象完全限定名字符串构造的 [Symbol]。设 _o_ 为此镜像的 [owner]，设 _r_ 为此镜像所对应的对象，设 _p_ 为 _o_ 所对应对象的完全限定名，设 _s_ 为通过 [simpleName] 计算出的 _r_ 的简单名称。_r_ 的完全限定名即为 _p_、'.'、_s_ 三者的拼接。
 
-Because an isolate can contain more than one library with the same name (at different URIs), a fully-qualified name does not uniquely identify any language entity.
+由于一个 Isolate 中可以包含多个同名（但位于不同 URI）的库，完全限定名并不能唯一标识某个语言实体。
 
 ### simpleName
 
 no setter
-The simple name for this Dart language entity.
+此 Dart 语言实体的简单名称。
 
-The simple name is in most cases the identifier name of the entity, such as 'myMethod' for a method, [:void myMethod() {...}:] or 'mylibrary' for a [:library 'mylibrary';:] declaration.
+简单名称在大多数情况下就是该实体的标识符名称，例如方法 [:void myMethod() {...}:] 的简单名称是 'myMethod'，声明 [:library 'mylibrary';:] 的简单名称是 'mylibrary'。

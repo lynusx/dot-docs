@@ -3,6 +3,6 @@ title: Uint32
 slug: Uint32-class
 ---
 
-Represents a native unsigned 32 bit integer in C.
+表示 C 语言中的原生无符号 32 位整数。
 
-[Uint32] is not constructible in the Dart code and serves purely as marker in type signatures.
+[Uint32] 在 Dart 代码中不可构造，仅作为类型签名中的标记使用。

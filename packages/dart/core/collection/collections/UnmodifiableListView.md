@@ -3,9 +3,9 @@ title: UnmodifiableListView
 slug: UnmodifiableListView-class
 ---
 
-An unmodifiable [List] view of another List.
+另一个 List 的不可修改的 [List] 视图。
 
-The source of the elements may be a [List] or any [Iterable] with efficient [Iterable.length] and [Iterable.elementAt].
+元素的来源可以是 [List]，也可以是任何具有高效 [Iterable.length] 和 [Iterable.elementAt] 实现的 [Iterable]。
 
 ```dart
 final numbers = <int>[10, 20, 30];
@@ -26,6 +26,6 @@ unmodifiableListView.remove(20); // Throws.
 UnmodifiableListView(Iterable<E> source)
 ```
 
-Creates an unmodifiable list backed by [source].
+创建一个以 [source] 为后备存储的不可修改列表。
 
-The [source] of the elements may be a [List] or any [Iterable] with efficient [Iterable.length] and [Iterable.elementAt].
+元素的 [source] 可以是 [List]，也可以是任何具有高效 [Iterable.length] 和 [Iterable.elementAt] 实现的 [Iterable]。

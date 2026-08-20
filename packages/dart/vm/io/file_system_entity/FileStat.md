@@ -3,9 +3,9 @@ title: FileStat
 slug: FileStat-class
 ---
 
-The result of calling the POSIX `stat()` function on a file system object.
+对文件系统对象调用 POSIX `stat()` 函数所得到的结果。
 
-This is an immutable object, representing the snapshotted values returned by the `stat()` call.
+这是一个不可变对象，表示 `stat()` 调用返回值的快照。
 
 ## 静态方法
 
@@ -15,11 +15,11 @@ This is an immutable object, representing the snapshotted values returned by the
 Future<FileStat> stat(String path)
 ```
 
-Asynchronously calls the operating system's `stat()` function (or equivalent) on [path].
+对 [path] 异步调用操作系统的 `stat()` 函数（或等效函数）。
 
-If [path] is a symbolic link then it is resolved and results for the resulting file are returned.
+如果 [path] 是一个符号链接，则会先对其进行解析，并返回解析结果所指向文件的数据。
 
-Returns a [Future] which completes with the same results as [statSync].
+返回一个 [Future]，其完成结果与 [statSync] 相同。
 
 ### statSync
 
@@ -27,45 +27,45 @@ Returns a [Future] which completes with the same results as [statSync].
 FileStat statSync(String path)
 ```
 
-Calls the operating system's `stat()` function (or equivalent) on [path].
+对 [path] 调用操作系统的 `stat()` 函数（或等效函数）。
 
-If [path] is a symbolic link then it is resolved and results for the resulting file are returned.
+如果 [path] 是一个符号链接，则会先对其进行解析，并返回解析结果所指向文件的数据。
 
-Returns a [FileStat] object containing the data returned by `stat()`. If the call fails, returns a [FileStat] object with [FileStat.type] set to [FileSystemEntityType.notFound] and the other fields invalid.
+返回一个 [FileStat] 对象，其中包含 `stat()` 返回的数据。若调用失败，则返回一个 [FileStat] 对象，其 [FileStat.type] 被设为 [FileSystemEntityType.notFound]，其余字段无效。
 
 ## 实例属性
 
 ### accessed
 
-The time of the last access to the data of the file system object.
+文件系统对象数据最后一次被访问的时间。
 
-On Windows platforms, this may have 1 day granularity, and be out of date by an hour.
+在 Windows 平台上，此时间的精度可能只有 1 天，且可能有长达一小时的误差。
 
 ### changed
 
-The time of the last change to the data or metadata of the file system object.
+文件系统对象数据或元数据最后一次发生更改的时间。
 
-On Windows platforms, this is instead the file creation time.
+在 Windows 平台上，此值实际为文件的创建时间。
 
 ### mode
 
-The mode of the file system object.
+文件系统对象的模式（mode）。
 
-Permissions are encoded in the lower 16 bits of this number, and can be decoded using the [modeString] getter.
+权限信息编码在该数值的低 16 位中，可通过 [modeString] 获取器解码得到。
 
 ### modified
 
-The time of the last change to the data of the file system object.
+文件系统对象数据最后一次发生更改的时间。
 
 ### size
 
-The size of the file system object.
+文件系统对象的大小。
 
 ### type
 
-The type of the underlying file system object.
+底层文件系统对象的类型。
 
-[FileSystemEntityType.notFound] if [stat] or [statSync] failed.
+若 [stat] 或 [statSync] 调用失败，则为 [FileSystemEntityType.notFound]。
 
 ## 实例方法
 
@@ -75,6 +75,6 @@ The type of the underlying file system object.
 String modeString()
 ```
 
-The mode value as a human-readable string.
+以人类可读的字符串形式表示模式值。
 
-The string is in the format "rwxrwxrwx", reflecting the user, group, and world permissions to read, write, and execute the file system object, with "-" replacing the letter for missing permissions. Extra permission bits may be represented by prepending "(suid)", "(guid)", and/or "(sticky)" to the mode string.
+该字符串格式为 “rwxrwxrwx”，反映了用户、群组以及其他用户对该文件系统对象的读、写、执行权限，缺失的权限用 “-” 代替对应字母。额外的权限位可能会以在模式字符串前添加 “(suid)”、“(guid)” 和/或 “(sticky)” 的形式表示。

@@ -3,11 +3,11 @@ title: AbiSpecificInteger
 slug: AbiSpecificInteger-class
 ---
 
-The supertype of all [Abi]-specific integer types.
+所有 [Abi] 特定整数类型的超类型。
 
-[Abi]-specific integers should extend this class and annotate it with [AbiSpecificIntegerMapping] to declare the integer size and signedness for [Abi.values].
+特定于 [Abi] 的整数应继承此类，并使用 [AbiSpecificIntegerMapping] 注解来声明该整数在各 [Abi.values] 上的大小和符号性。
 
-For example:
+例如：
 
 ```
 /// The C `uintptr_t` type.

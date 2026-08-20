@@ -3,27 +3,27 @@ title: Timer
 slug: Timer-class
 ---
 
-A countdown timer that can be configured to fire once or repeatedly.
+一个倒计时定时器，可配置为只触发一次或重复触发。
 
-The timer counts down from the specified duration to 0. When the timer reaches 0, the timer invokes the specified callback function. Use a periodic timer to repeatedly count down the same interval.
+该定时器从指定的时长倒数到 0。当定时器到达 0 时，会调用指定的回调函数。使用周期性定时器可按相同的时间间隔重复倒计时。
 
-A negative duration is treated the same as [Duration.zero]. If the duration is statically known to be 0, consider using [run].
+负数时长会按 [Duration.zero] 处理。如果时长在静态上已知为 0，请考虑使用 [run]。
 
 ```dart
 void main() {
   Timer(const Duration(seconds: 5), handleTimeout);
 }
 
-void handleTimeout() {  // callback function
-  // Do some work.
+void handleTimeout() {  // 回调函数
+  // 执行一些工作。
 }
 ```
 
-**Note:** If Dart code using [Timer] is compiled to JavaScript, the finest granularity available in the browser is 4 milliseconds.
+**注意：** 如果使用 [Timer] 的 Dart 代码被编译为 JavaScript，浏览器中可用的最小粒度为 4 毫秒。
 
-See also:
+另请参阅：
 
-- [Stopwatch] for measuring elapsed time.
+- [Stopwatch]，用于测量经过的时间。
 
 ## 构造函数
 
@@ -33,16 +33,16 @@ See also:
 Timer(Duration duration, void Function() callback)
 ```
 
-Creates a new timer.
+创建一个新的定时器。
 
-The [callback] function is invoked after the given [duration].
+[callback] 函数会在给定的 [duration] 之后被调用。
 
-Example:
+示例：
 
 ```dart
 final timer =
     Timer(const Duration(seconds: 5), () => print('Timer finished'));
-// Outputs after 5 seconds: "Timer finished".
+// 5 秒后输出：“Timer finished”。
 ```
 
 ### periodic
@@ -51,17 +51,17 @@ final timer =
 Timer.periodic(Duration duration, void callback(Timer timer))
 ```
 
-Creates a new repeating timer.
+创建一个新的重复定时器。
 
-The [callback] is invoked repeatedly with [duration] intervals until canceled with the [cancel] function.
+[callback] 会按 [duration] 间隔重复调用，直到通过 [cancel] 函数取消为止。
 
-The exact timing depends on the underlying timer implementation. No more than `n` callbacks will be made in `duration * n` time, but the time between two consecutive callbacks can be shorter and longer than `duration`.
+具体的计时精度取决于底层定时器的实现。在 `duration * n` 的时间内，回调最多调用 `n` 次，但两次连续回调之间的间隔可能比 `duration` 更短，也可能更长。
 
-In particular, an implementation may schedule the next callback, e.g., a `duration` after either when the previous callback ended, when the previous callback started, or when the previous callback was scheduled for - even if the actual callback was delayed.
+具体来说，某个实现可能会在上一次回调结束时、上一次回调开始时、或上一次回调被安排执行的时间点之后再加上一个 `duration` 来安排下一次回调——即使实际回调被延迟了也是如此。
 
-A negative [duration] is treated the same as [Duration.zero].
+负数的 [duration] 会按 [Duration.zero] 处理。
 
-Example:
+示例：
 
 ```dart
 var counter = 3;
@@ -73,7 +73,7 @@ Timer.periodic(const Duration(seconds: 2), (timer) {
     timer.cancel();
   }
 });
-// Outputs:
+// 输出：
 // 1
 // 2
 // 3
@@ -88,11 +88,11 @@ Timer.periodic(const Duration(seconds: 2), (timer) {
 void run(void Function() callback)
 ```
 
-Runs the given [callback] asynchronously as soon as possible.
+尽快异步运行给定的 [callback]。
 
-This function is equivalent to `new Timer(Duration.zero, callback)`.
+此函数等价于 `new Timer(Duration.zero, callback)`。
 
-Example:
+示例：
 
 ```dart
 Timer.run(() => print('timer run'));
@@ -102,23 +102,23 @@ Timer.run(() => print('timer run'));
 
 ### isActive
 
-no setter
-Returns whether the timer is still active.
+无设置器（setter）
+返回该定时器是否仍处于活跃状态。
 
-A non-periodic timer is active if the callback has not been executed, and the timer has not been canceled.
+对于非周期性定时器，如果回调尚未执行且定时器尚未被取消，则视为活跃。
 
-A periodic timer is active if it has not been canceled.
+对于周期性定时器，只要尚未被取消，就视为活跃。
 
 ### tick
 
-no setter
-The number of durations preceding the most recent timer event.
+无设置器（setter）
+最近一次定时器事件之前经过的时长数。
 
-The value starts at zero and is incremented each time a timer event occurs, so each callback will see a larger value than the previous one.
+该值从零开始，每次发生定时器事件时递增，因此每次回调看到的值都会比上一次更大。
 
-If a periodic timer with a non-zero duration is delayed too much, so more than one tick should have happened, all but the last tick in the past are considered "missed", and no callback is invoked for them. The [tick] count reflects the number of durations that have passed and not the number of callback invocations that have happened.
+如果一个时长非零的周期性定时器被延迟得太久，导致本应发生不止一次触发，那么除最后一次之外的所有过去触发都会被视为“错过”，不会为其调用回调。[tick] 计数反映的是已经过去的时长数，而不是实际发生的回调调用次数。
 
-Example:
+示例：
 
 ```dart
 final stopwatch = Stopwatch()..start();
@@ -126,14 +126,14 @@ Timer.periodic(const Duration(seconds: 1), (timer) {
   print(timer.tick);
   if (timer.tick == 1) {
     while (stopwatch.elapsedMilliseconds < 4500) {
-      // Run uninterrupted for another 3.5 seconds!
-      // The latest due tick after that is the 4-second tick.
+      // 不间断地再运行 3.5 秒！
+      // 之后最近一次应触发的时刻是第 4 秒的触发点。
     }
   } else {
     timer.cancel();
   }
 });
-// Outputs:
+// 输出：
 // 1
 // 4
 ```
@@ -146,15 +146,15 @@ Timer.periodic(const Duration(seconds: 1), (timer) {
 void cancel()
 ```
 
-Cancels the timer.
+取消该定时器。
 
-Once a [Timer] has been canceled, the callback function will not be called by the timer. Calling [cancel] more than once on a [Timer] is allowed, and will have no further effect.
+一旦 [Timer] 被取消，定时器就不会再调用其回调函数。允许对同一个 [Timer] 多次调用 [cancel]，多余的调用不会产生进一步的效果。
 
-Example:
+示例：
 
 ```dart
 final timer =
     Timer(const Duration(seconds: 5), () => print('Timer finished'));
-// Cancel timer, callback never called.
+// 取消定时器，回调永远不会被调用。
 timer.cancel();
 ```

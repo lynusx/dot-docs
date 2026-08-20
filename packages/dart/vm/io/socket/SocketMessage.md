@@ -3,18 +3,18 @@ title: SocketMessage
 slug: SocketMessage-class
 ---
 
-A socket message received by a [RawDatagramSocket].
+由 [RawDatagramSocket] 接收到的套接字消息。
 
-A socket message consists of [data] bytes and [controlMessages].
+套接字消息由 [data] 字节和 [controlMessages] 组成。
 
 ## 实例属性
 
 ### controlMessages
 
-The control messages sent as part of this socket message.
+作为此套接字消息一部分发送的控制消息。
 
-This list can be empty.
+此列表可以为空。
 
 ### data
 
-The actual bytes of the message.
+消息的实际字节内容。

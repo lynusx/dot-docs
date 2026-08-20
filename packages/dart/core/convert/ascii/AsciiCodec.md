@@ -3,11 +3,11 @@ title: AsciiCodec
 slug: AsciiCodec-class
 ---
 
-Encoding and decoding of ASCII characters.
+ASCII 字符的编码与解码。
 
-An [Encoding] (conversion between strings and bytes) that converts ASCII characters (U+0000..U+007F) to and from their corresponding byte values.
+一个 [Encoding]（字符串与字节之间的转换）的实现，用于在 ASCII 字符（U+0000 至 U+007F）与其对应的字节值之间进行转换。
 
-Treats any non-ASCII character (U+0080..U+10FFFF) as an invalid input to endcoding, and any byte &ge; 128 as an invalid input to decoding.
+编码时会将任何非 ASCII 字符（U+0080 至 U+10FFFF）视为无效输入，解码时会将任何 &ge; 128 的字节视为无效输入。
 
 ## 构造函数
 
@@ -17,18 +17,18 @@ Treats any non-ASCII character (U+0080..U+10FFFF) as an invalid input to endcodi
 const AsciiCodec({bool _allowInvalid = false})
 ```
 
-Instantiates a new [AsciiCodec].
+实例化一个新的 [AsciiCodec]。
 
-If [_allowInvalid] is `true`, the [decode] method and the converter returned by [decoder] will default to allowing invalid values, which are byte values greater than 127. If allowing invalid values, invalid values will be decoded to the Unicode Replacement character (U+FFFD). If not, a [FormatException] is be thrown. Calls to the [decode] method can choose to override this default.
+如果 [_allowInvalid] 为 `true`，[decode] 方法以及 [decoder] 返回的转换器将默认允许无效值（即大于 127 的字节值）。如果允许无效值，这些无效值会被解码为 Unicode 替换字符（U+FFFD）；否则会抛出 [FormatException]。调用 [decode] 方法时可以选择覆盖此默认行为。
 
-Encoders will not accept invalid (non-ASCII) characters.
+编码器不会接受无效（非 ASCII）字符。
 
 ## 实例属性
 
 ### name
 
-no setter
-The name of this codec is "us-ascii".
+无 setter
+此编解码器的名称为 "us-ascii"。
 
 ## 实例方法
 
@@ -38,8 +38,8 @@ The name of this codec is "us-ascii".
 String decode(List<int> bytes, {bool? allowInvalid})
 ```
 
-Decodes the ASCII [bytes] (a list of unsigned 7-bit integers) to the corresponding string.
+将 ASCII 字节（[bytes]，一个由无符号 7 位整数组成的列表）解码为对应的字符串。
 
-If [bytes] contains values that are not in the range 0 .. 127, the decoder will eventually throw a [FormatException].
+如果 [bytes] 包含不在 0 到 127 范围内的值，解码器最终会抛出 [FormatException]。
 
-If [allowInvalid] is not provided, it defaults to the value used to create this [AsciiCodec].
+如果未提供 [allowInvalid]，则默认使用创建此 [AsciiCodec] 时所用的值。

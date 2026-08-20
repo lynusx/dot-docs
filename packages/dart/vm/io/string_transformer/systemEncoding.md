@@ -3,8 +3,8 @@ title: systemEncoding
 slug: systemEncoding-variable
 ---
 
-The current system encoding.
+当前系统编码。
 
-This is used for converting from bytes to and from Strings when communicating on stdin, stdout and stderr.
+在 stdin、stdout 和 stderr 上通信时，用于在字节与字符串之间进行转换。
 
-On Windows this will use the currently active code page for the conversion. On all other systems it will always use UTF-8.
+在 Windows 上，转换将使用当前活动的代码页；在所有其他系统上，则始终使用 UTF-8。

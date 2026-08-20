@@ -3,9 +3,9 @@ title: Utf8Encoder
 slug: Utf8Encoder-class
 ---
 
-This class converts strings to their UTF-8 code units (a list of unsigned 8-bit integers).
+此类用于将字符串转换为其 UTF-8 码元（一个由无符号 8 位整数组成的列表）。
 
-Example:
+示例：
 
 ```dart
 final utf8Encoder = utf8.encoder;
@@ -22,11 +22,11 @@ print(encodedSample);
 Uint8List convert(String string, [int start = 0, int? end])
 ```
 
-Converts [string] to its UTF-8 code units (a list of unsigned 8-bit integers).
+将 [string] 转换为其 UTF-8 码元（一个由无符号 8 位整数组成的列表）。
 
-If [start] and [end] are provided, only the substring `string.substring(start, end)` is converted.
+如果提供了 [start] 和 [end]，则只转换子字符串 `string.substring(start, end)`。
 
-Any unpaired surrogate character (`U+D800`-`U+DFFF`) in the input string is encoded as a Unicode Replacement character `U+FFFD` (�).
+输入字符串中任何未配对的代理字符（`U+D800` 至 `U+DFFF`）都会被编码为 Unicode 替换字符 `U+FFFD`（�）。
 
 ### startChunkedConversion
 
@@ -34,6 +34,6 @@ Any unpaired surrogate character (`U+D800`-`U+DFFF`) in the input string is enco
 StringConversionSink startChunkedConversion(Sink<List<int>> sink)
 ```
 
-Starts a chunked conversion.
+开始一次分块转换。
 
-The converter works more efficiently if the given [sink] is a [ByteConversionSink].
+如果给定的 [sink] 是 [ByteConversionSink]，转换器的工作效率会更高。

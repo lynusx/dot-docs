@@ -3,4 +3,4 @@ title: CertificateException
 slug: CertificateException-class
 ---
 
-An exception that happens in the handshake phase of establishing a secure network connection, when looking up or verifying a certificate.
+在建立安全网络连接的握手阶段，查找或验证证书时发生的异常。

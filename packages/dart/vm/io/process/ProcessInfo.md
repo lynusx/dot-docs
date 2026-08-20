@@ -3,20 +3,20 @@ title: ProcessInfo
 slug: ProcessInfo-class
 ---
 
-Methods for retrieving information about the current process.
+用于获取当前进程信息的方法集合。
 
 ## 静态属性
 
 ### currentRss
 
-no setter
-The current resident set size of memory for the process, in bytes.
+无设置方法
+当前进程的常驻内存集大小（以字节为单位）。
 
-Note that the meaning of this field is platform dependent. For example, some memory accounted for here may be shared with other processes, or if the same page is mapped into a process's address space, it may be counted twice.
+请注意，此字段的含义因平台而异。例如，这里统计的部分内存可能与其他进程共享，或者如果同一页面被映射到某个进程的地址空间中多次，可能会被重复计算。
 
 ### maxRss
 
-no setter
-The high-watermark in bytes for the resident set size of memory for the process.
+无设置方法
+进程常驻内存集大小的历史最高水位值（以字节为单位）。
 
-Note that the meaning of this field is platform dependent. For example, some memory accounted for here may be shared with other processes, or if the same page is mapped into a process's address space, it may be counted twice.
+请注意，此字段的含义因平台而异。例如，这里统计的部分内存可能与其他进程共享，或者如果同一页面被映射到某个进程的地址空间中多次，可能会被重复计算。

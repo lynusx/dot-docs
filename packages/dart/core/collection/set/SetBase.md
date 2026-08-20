@@ -3,13 +3,13 @@ title: SetBase
 slug: SetBase-class
 ---
 
-Base implementation of [Set].
+[Set] 的基础实现。
 
-This class provides a base implementation of a `Set` that depends only on the abstract members: [add], [contains], [lookup], [remove], [iterator], [length] and [toSet].
+此类提供了 `Set` 的基础实现，只依赖以下抽象成员：[add]、[contains]、[lookup]、[remove]、[iterator]、[length] 和 [toSet]。
 
-Some of the methods assume that `toSet` creates a modifiable set. If using this base class for an unmodifiable set, where `toSet` should return an unmodifiable set, it's necessary to reimplement [retainAll], [union], [intersection] and [difference].
+其中一些方法假定 `toSet` 会创建一个可修改的集合。如果将此基类用于一个不可修改的集合（此时 `toSet` 应返回一个不可修改的集合），则需要重新实现 [retainAll]、[union]、[intersection] 和 [difference]。
 
-Implementations of `Set` using this base should consider also implementing `clear` in constant time. The default implementation works by removing every element.
+使用此基类的 `Set` 实现应考虑同时以常数时间实现 `clear`。默认实现的方式是逐个移除所有元素。
 
 ## 静态方法
 
@@ -19,8 +19,8 @@ Implementations of `Set` using this base should consider also implementing `clea
 String setToString(Set set)
 ```
 
-Converts a [Set] to a [String].
+将 [Set] 转换为 [String]。
 
-Converts [set] to a string by converting each element to a string (by calling [Object.toString]), joining them with ", ", and wrapping the result in "{" and "}".
+通过将每个元素转换为字符串（调用 [Object.toString]），并用 ", " 连接这些字符串，再将结果包裹在 "{" 和 "}" 中，把 [set] 转换为字符串。
 
-Handles circular references where converting one of the elements to a string ends up converting [set] to a string again.
+能处理循环引用的情况，即其中一个元素转换为字符串时又会再次触发 [set] 转换为字符串。

@@ -3,29 +3,29 @@ title: File
 slug: File-class
 ---
 
-A reference to a file on the file system.
+对文件系统中一个文件的引用。
 
-A `File` holds a [path] on which operations can be performed. You can get the parent directory of the file using [parent], a property inherited from [FileSystemEntity].
+`File` 持有一个 [path]，可以对该路径执行各种操作。你可以使用继承自 [FileSystemEntity] 的属性 [parent] 获取该文件的父目录。
 
-Create a new `File` object with a pathname to access the specified file on the file system from your program.
+创建一个带有路径名的新 `File` 对象，即可从程序中访问文件系统上指定的文件。
 
 ```dart
 var myFile = File('file.txt');
 ```
 
-The `File` class contains methods for manipulating files and their contents. Using methods in this class, you can open and close files, read to and write from them, create and delete them, and check for their existence.
+`File` 类包含用于操作文件及其内容的方法。使用此类中的方法，你可以打开和关闭文件、对文件进行读写、创建和删除文件，以及检查文件是否存在。
 
-When reading or writing a file, you can use streams (with [openRead]), random access operations (with [open]), or convenience methods such as [readAsString],
+在读写文件时，你可以使用流（通过 [openRead]）、随机访问操作（通过 [open]），或诸如 [readAsString] 之类的便捷方法。
 
-Most methods in this class occur in synchronous and asynchronous pairs, for example, [readAsString] and [readAsStringSync]. Unless you have a specific reason for using the synchronous version of a method, prefer the asynchronous version to avoid blocking your program.
+此类中的大多数方法都以同步和异步成对出现，例如 [readAsString] 和 [readAsStringSync]。除非有特定原因需要使用某个方法的同步版本，否则应优先使用异步版本，以避免阻塞程序。
 
-## If path is a link
+## 若 path 是一个链接
 
-If [path] is a symbolic link, rather than a file, then the methods of `File` operate on the ultimate target of the link, except for [delete] and [deleteSync], which operate on the link.
+如果 [path] 是一个符号链接而非文件，则 `File` 的各方法会作用于该链接最终指向的目标，但 [delete] 和 [deleteSync] 除外——它们作用于链接本身。
 
-## Read from a file
+## 从文件中读取
 
-The following code sample reads the entire contents from a file as a string using the asynchronous [readAsString] method:
+以下示例代码使用异步方法 [readAsString]，将文件的全部内容以字符串形式读取出来：
 
 ```dart
 import 'dart:async';
@@ -38,9 +38,9 @@ void main() {
 }
 ```
 
-A more flexible and useful way to read a file is with a [Stream]. Open the file with [openRead], which returns a stream that provides the data in the file as chunks of bytes. Read the stream to process the file contents when available. You can use various transformers in succession to manipulate the file content into the required format, or to prepare it for output.
+一种更灵活、更实用的读取文件的方式是使用 [Stream]。使用 [openRead] 打开文件，它会返回一个流，以字节块的形式提供文件中的数据。读取该流即可在数据可用时处理文件内容。你可以依次使用多个转换器，将文件内容转换为所需格式，或将其准备好用于输出。
 
-You might want to use a stream to read large files, to manipulate the data with transformers, or for compatibility with another API, such as [WebSocket]s.
+在读取大文件、需要用转换器处理数据，或需要与其他 API（例如 [WebSocket]）兼容时，可能会用到流。
 
 ```dart
 import 'dart:io';
@@ -50,8 +50,8 @@ import 'dart:async';
 void main() async {
   final file = File('file.txt');
   Stream<String> lines = file.openRead()
-    .transform(utf8.decoder)       // Decode bytes to UTF-8.
-    .transform(LineSplitter());    // Convert stream to individual lines.
+    .transform(utf8.decoder)       // 将字节解码为 UTF-8。
+    .transform(LineSplitter());    // 将流转换为一行行文本。
   try {
     await for (var line in lines) {
       print('$line: ${line.length} characters');
@@ -63,9 +63,9 @@ void main() async {
 }
 ```
 
-## Write to a file
+## 写入文件
 
-To write a string to a file, use the [writeAsString] method:
+要将字符串写入文件，使用 [writeAsString] 方法：
 
 ```dart
 import 'dart:io';
@@ -73,11 +73,11 @@ import 'dart:io';
 void main() async {
   final filename = 'file.txt';
   var file = await File(filename).writeAsString('some content');
-  // Do something with the file.
+  // 对该文件做进一步处理。
 }
 ```
 
-You can also write to a file using a [Stream]. Open the file with [openWrite], which returns an [IOSink] to which you can write data. Be sure to close the sink with the [IOSink.close] method.
+你也可以使用 [Stream] 写入文件。使用 [openWrite] 打开文件，它会返回一个可用于写入数据的 [IOSink]。写入完成后务必使用 [IOSink.close] 方法关闭该 sink。
 
 ```dart
 import 'dart:io';
@@ -88,14 +88,14 @@ void main() async {
   sink.write('FILE ACCESSED ${DateTime.now()}\n');
   await sink.flush();
 
-  // Close the IOSink to free system resources.
+  // 关闭 IOSink 以释放系统资源。
   await sink.close();
 }
 ```
 
-## The use of asynchronous methods
+## 异步方法的使用
 
-To avoid unintentional blocking of the program, several methods are asynchronous and return a [Future]. For example, the [length] method, which gets the length of a file, returns a [Future]. Wait for the future to get the result when it's ready.
+为避免无意间阻塞程序，多个方法都是异步的，返回一个 [Future]。例如，用于获取文件长度的 [length] 方法就返回一个 [Future]。等待该 future 完成，即可在结果就绪时获取它。
 
 ```dart
 import 'dart:io';
@@ -108,17 +108,17 @@ void main() async {
 }
 ```
 
-In addition to length, the [exists], [lastModified], [stat], and other methods, are asynchronous.
+除 length 外，[exists]、[lastModified]、[stat] 等方法也都是异步的。
 
-## Special 'nul' file
+## 特殊的 “nul” 文件
 
-On Linux and Mac '/dev/null' and on Windows '\\?\NUL' refer to a special file, such that all writes to it get consumed and disappear, and all reads produce empty output. Note that on Windows 'nul'(without '\\?\'-prefix) refers to a regular file named 'nul' in current directory.
+在 Linux 和 Mac 上，'/dev/null' 指向一个特殊文件；在 Windows 上，'\\?\NUL' 指向该特殊文件——对它的所有写入都会被消耗并消失，对它的所有读取都会产生空输出。请注意，在 Windows 上，'nul'（不带 '\\?\' 前缀）指的是当前目录下一个名为 'nul' 的普通文件。
 
-## Other resources
+## 其他资源
 
-- The [Files and directories](https://dart.dev/guides/libraries/library-tour#files-and-directories) section of the library tour.
+- 库导览中的[文件与目录](https://dart.dev/guides/libraries/library-tour#files-and-directories)一节。
 
-- [Write Command-Line Apps](https://dart.dev/tutorials/server/cmdline), a tutorial about writing command-line apps, includes information about files and directories.
+- [编写命令行应用](https://dart.dev/tutorials/server/cmdline)，一篇关于编写命令行应用的教程，其中包含文件和目录相关的内容。
 
 ## 构造函数
 
@@ -128,11 +128,11 @@ On Linux and Mac '/dev/null' and on Windows '\\?\NUL' refer to a special file, s
 File(String path)
 ```
 
-Creates a [File] object.
+创建一个 [File] 对象。
 
-If [path] is a relative path, it will be interpreted relative to the current working directory (see [Directory.current]), when used.
+如果 [path] 是相对路径，使用时会将其解释为相对于当前工作目录（参见 [Directory.current]）的路径。
 
-If [path] is an absolute path, it will be immune to changes to the current working directory.
+如果 [path] 是绝对路径，则不受当前工作目录变化的影响。
 
 ### fromRawPath
 
@@ -140,9 +140,9 @@ If [path] is an absolute path, it will be immune to changes to the current worki
 File.fromRawPath(Uint8List rawPath)
 ```
 
-Creates a [File] object from a raw path.
+根据原始路径创建一个 [File] 对象。
 
-A raw path is a sequence of bytes, as paths are represented by the OS.
+原始路径是一个字节序列，即操作系统表示路径所用的形式。
 
 ### fromUri
 
@@ -150,23 +150,23 @@ A raw path is a sequence of bytes, as paths are represented by the OS.
 File.fromUri(Uri uri)
 ```
 
-Create a [File] object from a URI.
+根据 URI 创建一个 [File] 对象。
 
-If [uri] cannot reference a file this throws [UnsupportedError].
+如果 [uri] 无法引用文件，则会抛出 [UnsupportedError]。
 
 ## 实例属性
 
 ### absolute
 
 no setter
-A [File] with the absolute path of [path].
+一个 [File]，其路径为 [path] 的绝对路径。
 
-The absolute path is computed by prefixing a relative path with the current working directory, or returning an absolute path unchanged.
+绝对路径的计算方式为：在相对路径前加上当前工作目录；若本身已是绝对路径，则原样返回。
 
 ### path
 
 no setter
-Get the path of the file.
+获取该文件的路径。
 
 ## 实例方法
 
@@ -176,13 +176,13 @@ Get the path of the file.
 Future<File> copy(String newPath)
 ```
 
-Copies this file.
+复制此文件。
 
-If [newPath] is a relative path, it is resolved against the current working directory ([Directory.current]).
+如果 [newPath] 是相对路径，会相对于当前工作目录（[Directory.current]）进行解析。
 
-Returns a `Future<File>` that completes with a [File] for the copied file.
+返回一个 `Future<File>`，以复制得到的文件对应的 [File] 完成。
 
-If [newPath] identifies an existing file, that file is removed first. If [newPath] identifies an existing directory, the operation fails and the future completes with an exception.
+如果 [newPath] 指向一个已存在的文件，会先移除该文件。如果 [newPath] 指向一个已存在的目录，此操作将失败，此 future 将以异常完成。
 
 ### copySync
 
@@ -190,13 +190,13 @@ If [newPath] identifies an existing file, that file is removed first. If [newPat
 File copySync(String newPath)
 ```
 
-Synchronously copies this file.
+同步复制此文件。
 
-If [newPath] is a relative path, it is resolved against the current working directory ([Directory.current]).
+如果 [newPath] 是相对路径，会相对于当前工作目录（[Directory.current]）进行解析。
 
-Returns a [File] for the copied file.
+返回复制得到的文件对应的 [File]。
 
-If [newPath] identifies an existing file, that file is removed first. If [newPath] identifies an existing directory the operation fails and an exception is thrown.
+如果 [newPath] 指向一个已存在的文件，会先移除该文件。如果 [newPath] 指向一个已存在的目录，此操作将失败，并抛出异常。
 
 ### create
 
@@ -207,17 +207,17 @@ Future<File> create({
 })
 ```
 
-Creates the file.
+创建该文件。
 
-Returns a `Future<File>` that completes with the file when it has been created.
+返回一个 `Future<File>`，在文件创建完成后以此文件完成。
 
-If [recursive] is `false`, the default, the file is created only if all directories in its path already exist. If [recursive] is `true`, any non-existing parent paths are created first.
+若 [recursive] 为 `false`（默认值），只有当其路径中的所有目录都已存在时才会创建该文件。若 [recursive] 为 `true`，则会先创建所有不存在的父路径。
 
-If [exclusive] is `true` and to-be-created file already exists, this operation completes the future with a [PathExistsException].
+若 [exclusive] 为 `true`，且待创建的文件已经存在，此操作会以 [PathExistsException] 完成该 future。
 
-If [exclusive] is `false`, existing files are left untouched by [create]. Calling [create] on an existing file still might fail if there are restrictive permissions on the file.
+若 [exclusive] 为 `false`，[create] 不会改动已存在的文件。即便如此，如果文件上设置了限制性权限，对已存在文件调用 [create] 仍可能失败。
 
-Completes the future with a [FileSystemException] if the operation fails.
+如果操作失败，将以 [FileSystemException] 完成该 future。
 
 ### createSync
 
@@ -225,15 +225,15 @@ Completes the future with a [FileSystemException] if the operation fails.
 void createSync({bool recursive = false, bool exclusive = false})
 ```
 
-Synchronously creates the file.
+同步创建该文件。
 
-If [recursive] is `false`, the default, the file is created only if all directories in its path already exist. If [recursive] is `true`, all non-existing parent paths are created first.
+若 [recursive] 为 `false`（默认值），只有当其路径中的所有目录都已存在时才会创建该文件。若 [recursive] 为 `true`，则会先创建所有不存在的父路径。
 
-If [exclusive] is `true` and to-be-created file already exists, then a [FileSystemException] is thrown.
+若 [exclusive] 为 `true`，且待创建的文件已经存在，则会抛出 [FileSystemException]。
 
-If [exclusive] is `false`, existing files are left untouched by [createSync]. Calling [createSync] on an existing file still might fail if there are restrictive permissions on the file.
+若 [exclusive] 为 `false`，[createSync] 不会改动已存在的文件。即便如此，如果文件上设置了限制性权限，对已存在文件调用 [createSync] 仍可能失败。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### delete
 
@@ -241,17 +241,17 @@ Throws a [FileSystemException] if the operation fails.
 Future<FileSystemEntity> delete({bool recursive = false})
 ```
 
-Deletes this [File].
+删除此 [File]。
 
-If [recursive] is `false`:
+若 [recursive] 为 `false`：
 
-- If [path] corresponds to a regular file, named pipe or socket, then that path is deleted. If [path] corresponds to a link, and that link resolves to a file, then the link at [path] will be deleted. In all other cases, [delete] completes with a [FileSystemException].
+- 如果 [path] 对应一个普通文件、命名管道或套接字，则删除该路径。如果 [path] 对应一个链接，且该链接解析后指向一个文件，则会删除 [path] 处的该链接。在所有其他情况下，[delete] 都将以 [FileSystemException] 完成。
 
-If [recursive] is `true`:
+若 [recursive] 为 `true`：
 
-- The [FileSystemEntity] at [path] is deleted regardless of type. If [path] corresponds to a file or link, then that file or link is deleted. If [path] corresponds to a directory, then it and all sub-directories and files in those directories are deleted. Links are not followed when deleting recursively. Only the link is deleted, not its target. This behavior allows [delete] to be used to unconditionally delete any file system object.
+- 无论类型如何，都会删除 [path] 处的 [FileSystemEntity]。如果 [path] 对应一个文件或链接，则删除该文件或链接。如果 [path] 对应一个目录，则该目录及其所有子目录和文件都会被删除。递归删除时不会跟随链接，只会删除链接本身，而不会删除其目标。这一行为使得 [delete] 可用于无条件删除任意文件系统对象。
 
-If this [File] cannot be deleted, then [delete] completes with a [FileSystemException].
+如果此 [File] 无法被删除，[delete] 将以 [FileSystemException] 完成。
 
 ### deleteSync
 
@@ -259,17 +259,17 @@ If this [File] cannot be deleted, then [delete] completes with a [FileSystemExce
 void deleteSync({bool recursive = false})
 ```
 
-Synchronously deletes this [File].
+同步删除此 [File]。
 
-If [recursive] is `false`:
+若 [recursive] 为 `false`：
 
-- If [path] corresponds to a regular file, named pipe or socket, then that path is deleted. If [path] corresponds to a link, and that link resolves to a file, then the link at [path] will be deleted. In all other cases, [delete] throws a [FileSystemException].
+- 如果 [path] 对应一个普通文件、命名管道或套接字，则删除该路径。如果 [path] 对应一个链接，且该链接解析后指向一个文件，则会删除 [path] 处的该链接。在所有其他情况下，[delete] 都将抛出 [FileSystemException]。
 
-If [recursive] is `true`:
+若 [recursive] 为 `true`：
 
-- The [FileSystemEntity] at [path] is deleted regardless of type. If [path] corresponds to a file or link, then that file or link is deleted. If [path] corresponds to a directory, then it and all sub-directories and files in those directories are deleted. Links are not followed when deleting recursively. Only the link is deleted, not its target. This behavior allows [delete] to be used to unconditionally delete any file system object.
+- 无论类型如何，都会删除 [path] 处的 [FileSystemEntity]。如果 [path] 对应一个文件或链接，则删除该文件或链接。如果 [path] 对应一个目录，则该目录及其所有子目录和文件都会被删除。递归删除时不会跟随链接，只会删除链接本身，而不会删除其目标。这一行为使得 [delete] 可用于无条件删除任意文件系统对象。
 
-If this [File] cannot be deleted, then [delete] throws a [FileSystemException].
+如果此 [File] 无法被删除，[delete] 将抛出 [FileSystemException]。
 
 ### lastAccessed
 
@@ -277,11 +277,11 @@ If this [File] cannot be deleted, then [delete] throws a [FileSystemException].
 Future<DateTime> lastAccessed()
 ```
 
-The last-accessed time of the file.
+该文件的最后访问时间。
 
-Returns a `Future<DateTime>` that completes with the date and time when the file was last accessed, if the information is available.
+返回一个 `Future<DateTime>`；如果该信息可用，将以文件最后一次被访问的日期和时间完成。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### lastAccessedSync
 
@@ -289,11 +289,11 @@ Throws a [FileSystemException] if the operation fails.
 DateTime lastAccessedSync()
 ```
 
-The last-accessed time of the file.
+该文件的最后访问时间。
 
-Returns the date and time when the file was last accessed, if the information is available. Blocks until the information can be returned or it is determined that the information is not available.
+如果该信息可用，返回文件最后一次被访问的日期和时间。此调用会阻塞，直至该信息可以返回，或确定该信息不可用为止。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### lastModified
 
@@ -301,11 +301,11 @@ Throws a [FileSystemException] if the operation fails.
 Future<DateTime> lastModified()
 ```
 
-Get the last-modified time of the file.
+获取该文件的最后修改时间。
 
-Returns a `Future<DateTime>` that completes with the date and time when the file was last modified, if the information is available.
+返回一个 `Future<DateTime>`；如果该信息可用，将以文件最后一次被修改的日期和时间完成。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### lastModifiedSync
 
@@ -313,11 +313,11 @@ Throws a [FileSystemException] if the operation fails.
 DateTime lastModifiedSync()
 ```
 
-Get the last-modified time of the file.
+获取该文件的最后修改时间。
 
-Returns the date and time when the file was last modified, if the information is available. Blocks until the information can be returned or it is determined that the information is not available.
+如果该信息可用，返回文件最后一次被修改的日期和时间。此调用会阻塞，直至该信息可以返回，或确定该信息不可用为止。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### length
 
@@ -325,9 +325,9 @@ Throws a [FileSystemException] if the operation fails.
 Future<int> length()
 ```
 
-The length of the file.
+该文件的长度。
 
-Returns a `Future<int>` that completes with the length in bytes.
+返回一个 `Future<int>`，以文件的字节长度完成。
 
 ### lengthSync
 
@@ -335,9 +335,9 @@ Returns a `Future<int>` that completes with the length in bytes.
 int lengthSync()
 ```
 
-The length of the file provided synchronously.
+以同步方式提供该文件的长度。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### open
 
@@ -345,19 +345,19 @@ Throws a [FileSystemException] if the operation fails.
 Future<RandomAccessFile> open({FileMode mode = FileMode.read})
 ```
 
-Opens the file for random access operations.
+打开该文件以进行随机访问操作。
 
-Returns a `Future<RandomAccessFile>` that completes with the opened random access file. [RandomAccessFile]s must be closed using the [RandomAccessFile.close] method.
+返回一个 `Future<RandomAccessFile>`，以打开后的随机访问文件完成。[RandomAccessFile] 必须使用 [RandomAccessFile.close] 方法关闭。
 
-Files can be opened in three modes:
+文件可以以三种模式打开：
 
-- [FileMode.read]: open the file for reading.
+- [FileMode.read]：以只读方式打开文件。
 
-- [FileMode.write]: open the file for both reading and writing and truncate the file to length zero. If the file does not exist the file is created.
+- [FileMode.write]：以可读写方式打开文件，并将文件长度截断为零。如果文件不存在，则会创建该文件。
 
-- [FileMode.append]: same as [FileMode.write] except that the file is not truncated.
+- [FileMode.append]：与 [FileMode.write] 相同，但不截断文件。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### openRead
 
@@ -365,22 +365,21 @@ Throws a [FileSystemException] if the operation fails.
 Stream<List<int>> openRead([int? start, int? end])
 ```
 
-Creates a new independent [Stream] for the contents of this file.
+为此文件的内容创建一个新的独立 [Stream]。
 
-If [start] is present, the file will be read from byte-offset [start]. Otherwise from the beginning (index 0).
+如果指定了 [start]，将从字节偏移量 [start] 处开始读取文件；否则从起始位置（索引 0）开始读取。
 
-If [end] is present, only bytes up to byte-index [end] will be read. Otherwise, until end of file.
+如果指定了 [end]，则只读取到字节索引 [end] 为止；否则读取到文件末尾。
 
-In order to make sure that system resources are freed, the stream must be read to completion or the subscription on the stream must be cancelled.
+为确保系统资源得到释放，必须将该流读取至完成，或取消该流上的订阅。
 
-If [File] is a [named pipe](https://en.wikipedia.org/wiki/Named_pipe) then the returned [Stream] will wait until the write side of the pipe is closed before signaling "done". If there are no writers attached to the pipe when it is opened, then [Stream.listen] will wait until a writer opens the pipe.
+如果 [File] 是一个[命名管道](https://en.wikipedia.org/wiki/Named_pipe)，则返回的 [Stream] 会等待该管道的写入端关闭后才发出“完成”信号。如果打开该管道时没有任何写入方接入，[Stream.listen] 将等待直到有写入方打开该管道。
 
-An error opening or reading the file will appear as a [FileSystemException] error event on the returned [Stream], after which the [Stream] is closed. For example:
+打开或读取文件时发生的错误，会在返回的 [Stream] 上以 [FileSystemException] 错误事件的形式出现，之后该 [Stream] 会被关闭。例如：
 
 ```dart
-// This example will print the "Error reading file" message and the
-// `await for` loop will complete normally, without seeing any data
-// events.
+// 此示例将打印 "Error reading file" 消息，
+// `await for` 循环会正常结束，且不会看到任何数据事件。
 final stream = File('does-not-exist')
     .openRead()
     .handleError((e) => print('Error reading file: $e'));
@@ -395,13 +394,13 @@ await for (final data in stream) {
 RandomAccessFile openSync({FileMode mode = FileMode.read})
 ```
 
-Synchronously opens the file for random access operations.
+同步打开该文件以进行随机访问操作。
 
-The result is a [RandomAccessFile] on which random access operations can be performed. Opened [RandomAccessFile]s must be closed using the [RandomAccessFile.close] method.
+结果是一个 [RandomAccessFile]，可以在其上执行随机访问操作。打开后的 [RandomAccessFile] 必须使用 [RandomAccessFile.close] 方法关闭。
 
-See [open] for information on the [mode] argument.
+有关 [mode] 参数的说明，请参阅 [open]。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### openWrite
 
@@ -412,29 +411,29 @@ IOSink openWrite({
 })
 ```
 
-Creates a new independent [IOSink] for the file.
+为该文件创建一个新的独立 [IOSink]。
 
-The [IOSink] must be closed when no longer used, to free system resources.
+不再使用该 [IOSink] 时必须将其关闭，以释放系统资源。
 
-An [IOSink] for a file can be opened in two modes:
+文件对应的 [IOSink] 可以以两种模式打开：
 
-- [FileMode.write]: truncates the file to length zero.
-- [FileMode.append]: sets the initial write position to the end of the file.
+- [FileMode.write]：将文件长度截断为零。
+- [FileMode.append]：将初始写入位置设置为文件末尾。
 
-When writing strings through the returned [IOSink] the encoding specified using [encoding] will be used. The returned [IOSink] has an `encoding` property which can be changed after the [IOSink] has been created.
+通过返回的 [IOSink] 写入字符串时，会使用 [encoding] 指定的编码。返回的 [IOSink] 有一个 `encoding` 属性，可在 [IOSink] 创建后修改。
 
-The returned [IOSink] does not transform newline characters (`"\n"`) to the platform's conventional line ending (e.g. `"\r\n"` on Windows). Write a [Platform.lineTerminator] if a platform-specific line ending is needed.
+返回的 [IOSink] 不会将换行符（`"\n"`）转换为平台惯用的行结束符（例如 Windows 上的 `"\r\n"`）。如需使用平台特定的行结束符，请写入 [Platform.lineTerminator]。
 
-If an error occurs while opening or writing to the file, the [IOSink.done] [IOSink.flush], and [IOSink.close] futures will all complete with a [FileSystemException]. You must handle errors from the [IOSink.done] future or the error will be uncaught.
+如果在打开或写入文件时发生错误，[IOSink.done]、[IOSink.flush] 和 [IOSink.close] 对应的 future 都会以 [FileSystemException] 完成。你必须处理来自 [IOSink.done] future 的错误，否则该错误将不会被捕获。
 
-For example, [FutureExtensions.ignore] the [IOSink.done] error and remember to `await` the [IOSink.flush] and [IOSink.close] calls within a `try`/`catch`:
+例如，可以 [FutureExtensions.ignore] 掉 [IOSink.done] 的错误，并记得在 `try`/`catch` 中 `await` [IOSink.flush] 和 [IOSink.close] 调用：
 
 ```dart
-final sink = File('/tmp').openWrite(); // Can't write to /tmp
+final sink = File('/tmp').openWrite(); // 无法写入 /tmp
 sink.done.ignore();
 sink.write("This is a test");
 try {
-  // If one of these isn't awaited, then errors will pass silently!
+  // 如果其中一个调用没有被 await，相应的错误就会被静默忽略！
   await sink.flush();
   await sink.close();
 } on FileSystemException catch (e) {
@@ -442,12 +441,12 @@ try {
 }
 ```
 
-To handle errors asynchronously outside of the context of [IOSink.flush] and [IOSink.close], you can [Future.catchError] the [IOSink.done].
+要在 [IOSink.flush] 和 [IOSink.close] 的上下文之外异步处理错误，可以对 [IOSink.done] 使用 [Future.catchError]。
 
 ```dart
-final sink = File('/tmp').openWrite(); // Can't write to /tmp
+final sink = File('/tmp').openWrite(); // 无法写入 /tmp
 sink.done.catchError((e) {
- // Handle the error.
+ // 处理该错误。
 });
 ```
 
@@ -457,9 +456,9 @@ sink.done.catchError((e) {
 Future<Uint8List> readAsBytes()
 ```
 
-Reads the entire file contents as a list of bytes.
+将文件的全部内容读取为一组字节。
 
-Returns a `Future<Uint8List>` that completes with the list of bytes that is the contents of the file.
+返回一个 `Future<Uint8List>`，以构成文件内容的字节列表完成。
 
 ### readAsBytesSync
 
@@ -467,9 +466,9 @@ Returns a `Future<Uint8List>` that completes with the list of bytes that is the 
 Uint8List readAsBytesSync()
 ```
 
-Synchronously reads the entire file contents as a list of bytes.
+同步将文件的全部内容读取为一组字节。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### readAsLines
 
@@ -477,9 +476,9 @@ Throws a [FileSystemException] if the operation fails.
 Future<List<String>> readAsLines({Encoding encoding = utf8})
 ```
 
-Reads the entire file contents as lines of text using the given [Encoding].
+使用给定的 [Encoding]，将文件的全部内容按行读取为文本。
 
-Returns a `Future<List<String>>` that completes with the lines once the file contents has been read.
+返回一个 `Future<List<String>>`，在文件内容读取完成后以各行文本完成。
 
 ### readAsLinesSync
 
@@ -487,9 +486,9 @@ Returns a `Future<List<String>>` that completes with the lines once the file con
 List<String> readAsLinesSync({Encoding encoding = utf8})
 ```
 
-Synchronously reads the entire file contents as lines of text using the given [Encoding].
+使用给定的 [Encoding]，同步将文件的全部内容按行读取为文本。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### readAsString
 
@@ -497,9 +496,9 @@ Throws a [FileSystemException] if the operation fails.
 Future<String> readAsString({Encoding encoding = utf8})
 ```
 
-Reads the entire file contents as a string using the given [Encoding].
+使用给定的 [Encoding]，将文件的全部内容读取为字符串。
 
-Returns a `Future<String>` that completes with the string once the file contents has been read.
+返回一个 `Future<String>`，在文件内容读取完成后以该字符串完成。
 
 ### readAsStringSync
 
@@ -507,9 +506,9 @@ Returns a `Future<String>` that completes with the string once the file contents
 String readAsStringSync({Encoding encoding = utf8})
 ```
 
-Synchronously reads the entire file contents as a string using the given [Encoding].
+使用给定的 [Encoding]，同步将文件的全部内容读取为字符串。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### rename
 
@@ -517,11 +516,11 @@ Throws a [FileSystemException] if the operation fails.
 Future<File> rename(String newPath)
 ```
 
-Renames this file.
+重命名此文件。
 
-Returns a `Future<File>` that completes with a [File] for the renamed file.
+返回一个 `Future<File>`，以重命名后文件对应的 [File] 完成。
 
-If [newPath] is a relative path, it is resolved against the current working directory ([Directory.current]). This means that simply changing the name of a file, but keeping it the original directory, requires creating a new complete path with the new name at the end. Example:
+如果 [newPath] 是相对路径，会相对于当前工作目录（[Directory.current]）进行解析。这意味着，若只想修改文件名而将其保留在原目录中，需要构造一个以新文件名结尾的完整新路径。示例：
 
 ```dart
 Future<File> changeFileNameOnly(File file, String newFileName) {
@@ -532,9 +531,9 @@ Future<File> changeFileNameOnly(File file, String newFileName) {
 }
 ```
 
-On some platforms, a rename operation cannot move a file between different file systems. If that is the case, instead [copy] the file to the new location and then remove the original.
+在某些平台上，重命名操作无法在不同文件系统之间移动文件。若是这种情况，请改为使用 [copy] 将文件复制到新位置，再删除原文件。
 
-If [newPath] identifies an existing file or link, that entity is removed first. If [newPath] identifies an existing directory, the operation fails and the future completes with a [FileSystemException].
+如果 [newPath] 指向一个已存在的文件或链接，会先移除该对象。如果 [newPath] 指向一个已存在的目录，此操作将失败，此 future 将以 [FileSystemException] 完成。
 
 ### renameSync
 
@@ -542,11 +541,11 @@ If [newPath] identifies an existing file or link, that entity is removed first. 
 File renameSync(String newPath)
 ```
 
-Synchronously renames this file.
+同步重命名此文件。
 
-Returns a [File] for the renamed file.
+返回重命名后文件对应的 [File]。
 
-If [newPath] is a relative path, it is resolved against the current working directory ([Directory.current]). This means that simply changing the name of a file, but keeping it the original directory, requires creating a new complete path with the new name at the end. Example:
+如果 [newPath] 是相对路径，会相对于当前工作目录（[Directory.current]）进行解析。这意味着，若只想修改文件名而将其保留在原目录中，需要构造一个以新文件名结尾的完整新路径。示例：
 
 ```dart
 File changeFileNameOnlySync(File file, String newFileName) {
@@ -557,9 +556,9 @@ File changeFileNameOnlySync(File file, String newFileName) {
 }
 ```
 
-On some platforms, a rename operation cannot move a file between different file systems. If that is the case, instead [copySync] the file to the new location and then [deleteSync] the original.
+在某些平台上，重命名操作无法在不同文件系统之间移动文件。若是这种情况，请改为使用 [copySync] 将文件复制到新位置，再用 [deleteSync] 删除原文件。
 
-If [newPath] identifies an existing file or link, that entity is removed first. If [newPath] identifies an existing directory the operation throws a [FileSystemException].
+如果 [newPath] 指向一个已存在的文件或链接，会先移除该对象。如果 [newPath] 指向一个已存在的目录，此操作将抛出 [FileSystemException]。
 
 ### setLastAccessed
 
@@ -567,11 +566,11 @@ If [newPath] identifies an existing file or link, that entity is removed first. 
 Future setLastAccessed(DateTime time)
 ```
 
-Modifies the time the file was last accessed.
+修改该文件的最后访问时间。
 
-Returns a [Future] that completes once the operation has completed.
+返回一个 [Future]，在操作完成后完成。
 
-Throws a [FileSystemException] if the time cannot be set.
+如果无法设置该时间，将抛出 [FileSystemException]。
 
 ### setLastAccessedSync
 
@@ -579,9 +578,9 @@ Throws a [FileSystemException] if the time cannot be set.
 void setLastAccessedSync(DateTime time)
 ```
 
-Synchronously modifies the time the file was last accessed.
+同步修改该文件的最后访问时间。
 
-Throws a [FileSystemException] if the time cannot be set.
+如果无法设置该时间，将抛出 [FileSystemException]。
 
 ### setLastModified
 
@@ -589,11 +588,11 @@ Throws a [FileSystemException] if the time cannot be set.
 Future setLastModified(DateTime time)
 ```
 
-Modifies the time the file was last modified.
+修改该文件的最后修改时间。
 
-Returns a [Future] that completes once the operation has completed.
+返回一个 [Future]，在操作完成后完成。
 
-Throws a [FileSystemException] if the time cannot be set.
+如果无法设置该时间，将抛出 [FileSystemException]。
 
 ### setLastModifiedSync
 
@@ -601,9 +600,9 @@ Throws a [FileSystemException] if the time cannot be set.
 void setLastModifiedSync(DateTime time)
 ```
 
-Synchronously modifies the time the file was last modified.
+同步修改该文件的最后修改时间。
 
-If the attributes cannot be set, throws a [FileSystemException].
+如果无法设置这些属性，将抛出 [FileSystemException]。
 
 ### writeAsBytes
 
@@ -615,15 +614,15 @@ Future<File> writeAsBytes(
 })
 ```
 
-Writes a list of bytes to a file.
+将一组字节写入文件。
 
-Opens the file, writes the list of bytes to it, and closes the file. Returns a `Future<File>` that completes with this [File] object once the entire operation has completed.
+打开文件，将这组字节写入其中，然后关闭文件。返回一个 `Future<File>`，在整个操作完成后以此 [File] 对象完成。
 
-By default [writeAsBytes] creates the file for writing and truncates the file if it already exists. In order to append the bytes to an existing file, pass [FileMode.append] as the optional mode parameter.
+默认情况下，[writeAsBytes] 会以写入方式创建文件，如果文件已存在则将其截断。若要将字节追加到已有文件末尾，请传入可选参数 [FileMode.append] 作为 mode。
 
-The elements of [bytes] should be integers in the range 0 to 255. Any integer, which is not in that range, is converted to a byte before being written. The conversion is equivalent to doing `value.toUnsigned(8)`.
+[bytes] 中的元素应为 0 到 255 范围内的整数。不在该范围内的整数在写入前会被转换为字节，转换方式等同于执行 `value.toUnsigned(8)`。
 
-If the argument [flush] is set to `true`, the data written will be flushed to the file system before the returned future completes.
+如果参数 [flush] 设为 `true`，写入的数据会在返回的 future 完成之前刷新到文件系统。
 
 ### writeAsBytesSync
 
@@ -635,17 +634,17 @@ void writeAsBytesSync(
 })
 ```
 
-Synchronously writes a list of bytes to a file.
+同步将一组字节写入文件。
 
-Opens the file, writes the list of bytes to it and closes the file.
+打开文件，将这组字节写入其中，然后关闭文件。
 
-By default [writeAsBytesSync] creates the file for writing and truncates the file if it already exists. In order to append the bytes to an existing file, pass [FileMode.append] as the optional mode parameter.
+默认情况下，[writeAsBytesSync] 会以写入方式创建文件，如果文件已存在则将其截断。若要将字节追加到已有文件末尾，请传入可选参数 [FileMode.append] 作为 mode。
 
-The elements of [bytes] should be integers in the range 0 to 255. Any integer, which is not in that range, is converted to a byte before being written. The conversion is equivalent to doing `value.toUnsigned(8)`.
+[bytes] 中的元素应为 0 到 255 范围内的整数。不在该范围内的整数在写入前会被转换为字节，转换方式等同于执行 `value.toUnsigned(8)`。
 
-If the [flush] argument is set to `true` data written will be flushed to the file system before returning.
+如果参数 [flush] 设为 `true`，写入的数据会在此方法返回之前刷新到文件系统。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### writeAsString
 
@@ -658,15 +657,15 @@ Future<File> writeAsString(
 })
 ```
 
-Writes a string to a file.
+将字符串写入文件。
 
-Opens the file, writes the string in the given encoding, and closes the file. Returns a `Future<File>` that completes with this [File] object once the entire operation has completed.
+打开文件，以给定编码写入该字符串，然后关闭文件。返回一个 `Future<File>`，在整个操作完成后以此 [File] 对象完成。
 
-By default [writeAsString] creates the file for writing and truncates the file if it already exists. In order to append the bytes to an existing file, pass [FileMode.append] as the optional mode parameter.
+默认情况下，[writeAsString] 会以写入方式创建文件，如果文件已存在则将其截断。若要将字节追加到已有文件末尾，请传入可选参数 [FileMode.append] 作为 mode。
 
-If the argument [flush] is set to `true`, the data written will be flushed to the file system before the returned future completes.
+如果参数 [flush] 设为 `true`，写入的数据会在返回的 future 完成之前刷新到文件系统。
 
-This method does not transform newline characters (`"\n"`) to the platform conventional line ending (e.g. `"\r\n"` on Windows). Use [Platform.lineTerminator] to separate lines in [contents] if platform conventional line endings are needed.
+此方法不会将换行符（`"\n"`）转换为平台惯用的行结束符（例如 Windows 上的 `"\r\n"`）。如果需要使用平台惯用的行结束符来分隔 [contents] 中的各行，请使用 [Platform.lineTerminator]。
 
 ### writeAsStringSync
 
@@ -679,14 +678,14 @@ void writeAsStringSync(
 })
 ```
 
-Synchronously writes a string to a file.
+同步将字符串写入文件。
 
-Opens the file, writes the string in the given encoding, and closes the file.
+打开文件，以给定编码写入该字符串，然后关闭文件。
 
-By default [writeAsStringSync] creates the file for writing and truncates the file if it already exists. In order to append the bytes to an existing file, pass [FileMode.append] as the optional mode parameter.
+默认情况下，[writeAsStringSync] 会以写入方式创建文件，如果文件已存在则将其截断。若要将字节追加到已有文件末尾，请传入可选参数 [FileMode.append] 作为 mode。
 
-If the [flush] argument is set to `true`, data written will be flushed to the file system before returning.
+如果参数 [flush] 设为 `true`，写入的数据会在此方法返回之前刷新到文件系统。
 
-This method does not transform newline characters (`"\n"`) to the platform conventional line ending (e.g. `"\r\n"` on Windows). Use [Platform.lineTerminator] to separate lines in [contents] if platform conventional line endings are needed.
+此方法不会将换行符（`"\n"`）转换为平台惯用的行结束符（例如 Windows 上的 `"\r\n"`）。如果需要使用平台惯用的行结束符来分隔 [contents] 中的各行，请使用 [Platform.lineTerminator]。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。

@@ -3,16 +3,16 @@ title: UnionArray
 slug: UnionArray-extension
 ---
 
-Bounds checking indexing methods on [Array]s of [Union].
+对 [Union] 的 [Array] 提供带边界检查的索引方法。
 
 ## 实例属性
 
 ### elements
 
-no setter
-A list view of the bytes of this array.
+无设置器（no setter）
+此数组字节的列表视图。
 
-Has the same length and elements (as accessed using the index operator) as this array.
+其长度和元素（通过索引操作符访问）与该数组本身相同。
 
 ## 操作符
 
@@ -22,4 +22,4 @@ Has the same length and elements (as accessed using the index operator) as this 
 T operator [](int index)
 ```
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>`（其中 `T` 为编译期常量类型）的接收者上调用。

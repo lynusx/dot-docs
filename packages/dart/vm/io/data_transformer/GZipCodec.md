@@ -3,54 +3,54 @@ title: GZipCodec
 slug: GZipCodec-class
 ---
 
-The [GZipCodec] encodes raw bytes to GZip compressed bytes and decodes GZip compressed bytes to raw bytes.
+[GZipCodec] 将原始字节编码为 GZip 压缩字节，并将 GZip 压缩字节解码为原始字节。
 
 ## 实例属性
 
 ### decoder
 
 no setter
-Get a [ZLibDecoder] for decoding `GZip` compressed data.
+获取用于解码 `GZip` 压缩数据的 [ZLibDecoder]。
 
 ### dictionary
 
-Initial compression dictionary.
+初始压缩字典。
 
-It should consist of strings (byte sequences) that are likely to be encountered later in the data to be compressed, with the most commonly used strings preferably put towards the end of the dictionary. Using a dictionary is most useful when the data to be compressed is short and can be predicted with good accuracy; the data can then be compressed better than with the default empty dictionary.
+它应由一系列字符串（字节序列）组成，这些字符串很可能会在后续待压缩的数据中出现，最常用的字符串最好放在字典末尾。当待压缩数据较短且能被较为准确地预测时，使用字典最为有效；此时压缩效果会优于使用默认的空字典。
 
 ### encoder
 
 no setter
-Get a [ZLibEncoder] for encoding to `GZip` compressed data.
+获取用于编码为 `GZip` 压缩数据的 [ZLibEncoder]。
 
 ### gzip
 
-When true, `GZip` frames will be added to the compressed data.
+为 true 时，会在压缩数据中添加 `GZip` 帧。
 
 ### level
 
-The compression-[level] can be set in the range of `-1..9`, with `6` being the default compression level. Levels above `6` will have higher compression rates at the cost of more CPU and memory usage. Levels below `6` will use less CPU and memory at the cost of lower compression rates.
+压缩[级别](level)可设置在 `-1..9` 范围内，默认压缩级别为 `6`。高于 `6` 的级别会提高压缩率，但会消耗更多 CPU 和内存。低于 `6` 的级别会降低 CPU 和内存占用，但压缩率也会随之下降。
 
 ### memLevel
 
-Specifies how much memory should be allocated for the internal compression state. `1` uses minimum memory but is slow and reduces compression ratio; `9` uses maximum memory for optimal speed. The default value is `8`.
+指定应为内部压缩状态分配多少内存。`1` 使用最少内存，但速度较慢且会降低压缩率；`9` 使用最多内存以获得最佳速度。默认值为 `8`。
 
-The memory requirements for deflate are (in bytes):
+deflate 的内存需求（以字节为单位）为：
 
 ```dart
 (1 << (windowBits + 2)) +  (1 << (memLevel + 9))
 ```
 
-that is: 128K for windowBits = 15 + 128K for memLevel = 8 (default values)
+即：windowBits = 15 时为 128K，memLevel = 8（默认值）时为 128K。
 
 ### raw
 
-When true, deflate generates raw data with no zlib header or trailer, and will not compute an adler32 check value
+为 true 时，deflate 会生成不带 zlib 头部或尾部的原始数据，且不会计算 adler32 校验值。
 
 ### strategy
 
-Tunes the compression algorithm. Use the value [ZLibOption.strategyDefault] for normal data, [ZLibOption.strategyFiltered] for data produced by a filter (or predictor), [ZLibOption.strategyHuffmanOnly] to force Huffman encoding only (no string match), or [ZLibOption.strategyRle] to limit match distances to one (run-length encoding).
+用于调整压缩算法。对普通数据使用 [ZLibOption.strategyDefault]，对经过滤波器（或预测器）处理产生的数据使用 [ZLibOption.strategyFiltered]，若要强制仅使用霍夫曼编码（不进行字符串匹配）则使用 [ZLibOption.strategyHuffmanOnly]，若要将匹配距离限制为 1（游程编码）则使用 [ZLibOption.strategyRle]。
 
 ### windowBits
 
-Base two logarithm of the window size (the size of the history buffer). It should be in the range `8..15`. Larger values result in better compression at the expense of memory usage. The default value is `15`
+窗口大小（历史缓冲区大小）以 2 为底的对数，应在 `8..15` 范围内。值越大，压缩效果越好，但会消耗更多内存。默认值为 `15`。

@@ -3,15 +3,15 @@ title: ListBase
 slug: ListBase-class
 ---
 
-Abstract implementation of a list.
+列表的抽象实现。
 
-`ListBase` can be used as a base class for implementing the `List` interface.
+`ListBase` 可作为实现 `List` 接口的基类。
 
-This class implements all read operations using only the `length` and `operator[]` and members. It implements write operations using those and `add`, `length=` and `operator[]=` Classes using this base class should implement those five operations.
+此类仅使用 `length` 和 `operator[]` 成员实现所有读取操作，并使用这些成员及 `add`、`length=`、`operator[]=` 实现写入操作。使用此基类的类应实现这五个操作。
 
-**NOTICE**: For backwards compatibility reasons, there is a default implementation of `add` which only works for lists with a nullable element type. For list with a non-nullable element type, the `add` method must be implemented.
+**注意**：出于向后兼容的原因，`add` 提供了一个默认实现，但该实现只对元素类型可为空的列表有效。对于元素类型不可为空的列表，必须实现 `add` 方法。
 
-**NOTICE**: Forwarding just the four `length` and `[]` read/write operations to a normal growable [List] (as created by a `[]` literal) will give very bad performance for `add` and `addAll` operations of `ListBase`. These operations are implemented by increasing the length of the list by one for each `add` operation, and repeatedly increasing the length of a growable list is not efficient. To avoid this, override 'add' and 'addAll' to also forward directly to the growable list, or, if possible, use `DelegatingList` from "package:collection/collection.dart" instead of a `ListMixin`.
+**注意**：如果只是将 `length` 和 `[]` 这四个读写操作转发给一个普通的可增长 [List]（如通过 `[]` 字面量创建的列表），`ListBase` 的 `add` 和 `addAll` 操作的性能会非常差。这些操作的实现方式是每次 `add` 都把列表长度增加一，而反复增加可增长列表的长度并不高效。要避免这种情况，可以重写 `add` 和 `addAll`，让它们也直接转发给该可增长列表；或者如果可行的话，改用 `package:collection/collection.dart` 中的 `DelegatingList`，而不是 `ListMixin`。
 
 ## 静态方法
 
@@ -21,8 +21,8 @@ This class implements all read operations using only the `length` and `operator[
 String listToString(List<Object?> list)
 ```
 
-Converts a [List] to a [String].
+将 [List] 转换为 [String]。
 
-Converts [list] to a string by converting each element to a string (by calling [Object.toString]), joining them with ", ", and wrapping the result in `[` and `]`.
+通过将每个元素转换为字符串（调用 [Object.toString]），并用 ", " 连接这些字符串，再将结果包裹在 `[` 和 `]` 中，把 [list] 转换为字符串。
 
-Handles circular references where converting one of the elements to a string ends up converting [list] to a string again.
+能处理循环引用的情况，即其中一个元素转换为字符串时又会再次触发 [list] 转换为字符串。

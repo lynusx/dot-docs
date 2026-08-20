@@ -3,21 +3,21 @@ title: Zone
 slug: Zone-class
 ---
 
-A zone represents an environment that remains stable across asynchronous calls.
+Zone 表示一个在异步调用过程中保持稳定的环境。
 
-All code is executed in the context of a zone, available to the code as [Zone.current]. The initial `main` function runs in the context of the default zone ([Zone.root]). Code can be run in a different zone using either [runZoned] or [runZonedGuarded] to create a new zone and run code in it, or [Zone.run] to run code in the context of an existing zone which may have been created earlier using [Zone.fork].
+所有代码都在某个 Zone 的上下文中执行，代码可以通过 [Zone.current] 获取当前所在的 Zone。最初的 `main` 函数运行在默认 Zone（[Zone.root]）的上下文中。可以使用 [runZoned] 或 [runZonedGuarded] 创建一个新 Zone 并在其中运行代码，从而让代码运行在另一个 Zone 中；也可以使用 [Zone.run]，在某个已存在的 Zone（该 Zone 可能是之前通过 [Zone.fork] 创建的）的上下文中运行代码。
 
-Developers can create a new zone that overrides some of the functionality of an existing zone. For example, custom zones can replace or modify the behavior of `print`, timers, microtasks or how uncaught errors are handled.
+开发者可以创建一个新 Zone，用它覆盖某个已有 Zone 的部分功能。例如，自定义 Zone 可以替换或修改 `print`、计时器、微任务的行为，或者修改未捕获错误的处理方式。
 
-The [Zone] class is not subclassable, but users can provide custom zones by forking an existing zone (usually [Zone.current]) with a [ZoneSpecification]. This is similar to creating a new class that extends the base `Zone` class and that overrides some methods, except without actually creating a new class. Instead the overriding methods are provided as functions that explicitly take the equivalent of their own class, the "super" class and the `this` object as parameters.
+[Zone] 类不可被子类化，但用户可以通过 [ZoneSpecification] 派生（fork）一个已有的 Zone（通常是 [Zone.current]）来提供自定义 Zone。这类似于创建一个继承自基类 `Zone` 并重写部分方法的新类，只不过实际上并没有创建新类；取而代之的是，被重写的方法以函数的形式提供，这些函数显式地接收相当于自身类、"super" 类以及 `this` 对象的参数。
 
-Asynchronous callbacks always run in the context of the zone where they were scheduled. This is implemented using two steps: 1. the callback is first registered using one of [registerCallback], [registerUnaryCallback], or [registerBinaryCallback]. This allows the zone to record that a callback exists and potentially modify it (by returning a different callback). The code doing the registration (e.g., `Future.then`) also remembers the current zone so that it can later run the callback in that zone. 2. At a later point the registered callback is run in the remembered zone, using one of [run], [runUnary] or [runBinary].
+异步回调总是在被调度时所在的 Zone 上下文中运行。这一机制通过两个步骤实现：1. 首先使用 [registerCallback]、[registerUnaryCallback] 或 [registerBinaryCallback] 之一注册回调。这样 Zone 就能记录该回调的存在，并可能对其进行修改（通过返回一个不同的回调）。执行注册的代码（例如 `Future.then`）也会记住当前 Zone，以便之后能在该 Zone 中运行回调。2. 在稍后的某个时刻，已注册的回调会使用 [run]、[runUnary] 或 [runBinary] 之一，在之前记住的那个 Zone 中运行。
 
-This is all handled internally by the platform code and most users don't need to worry about it. However, developers of new asynchronous operations, provided by the underlying system, must follow the protocol to be zone compatible.
+这些细节都由平台代码在内部处理，大多数用户不需要关心。但是，底层系统所提供的新异步操作的开发者，必须遵循这一协议才能与 Zone 兼容。
 
-For convenience, zones provide [bindCallback] (and the corresponding [bindUnaryCallback] and [bindBinaryCallback]) to make it easier to respect the zone contract: these functions first invoke the corresponding `register` functions and then wrap the returned function so that it runs in the current zone when it is later asynchronously invoked.
+为方便起见，Zone 提供了 [bindCallback]（以及对应的 [bindUnaryCallback] 和 [bindBinaryCallback]），让代码更容易遵守 Zone 约定：这些函数会先调用对应的 `register` 函数，然后对返回的函数进行包装，使其在之后被异步调用时运行在当前 Zone 中。
 
-Similarly, zones provide [bindCallbackGuarded] (and the corresponding [bindUnaryCallbackGuarded] and [bindBinaryCallbackGuarded]), when the callback should be invoked through [Zone.runGuarded].
+类似地，当回调需要通过 [Zone.runGuarded] 调用时，Zone 也提供了 [bindCallbackGuarded]（以及对应的 [bindUnaryCallbackGuarded] 和 [bindBinaryCallbackGuarded]）。
 
 ## 构造函数
 
@@ -44,11 +44,11 @@ Zone._withSpecification(
 )
 ```
 
-Creates non-root zone.
+创建非根 Zone。
 
-Is called by `fork` with a `ZoneSpecification`. The [Zone._withoutSpecification] works the same as this function where all the zone function arguments are `null`.
+由 `fork` 方法结合 `ZoneSpecification` 调用。[Zone._withoutSpecification] 的作用与此函数相同，只是所有 Zone 函数参数均为 `null`。
 
-The `*Override` zone functions are new zone values introduced by this zone. They will be updated to have their `.zone` be this zone when the constructor gets access to `this`. If an override is `null`, the zone value is set to the parent's value.
+`*Override` 这些 Zone 函数是此 Zone 引入的新 Zone 值。当构造函数获得对 `this` 的访问权限后，它们的 `.zone` 会被更新为此 Zone。如果某个 override 为 `null`，则该 Zone 值会被设置为父 Zone 的值。
 
 ### _withoutSpecification
 
@@ -60,35 +60,35 @@ Zone._withoutSpecification(
 )
 ```
 
-Like [Zone._withSpecification] where all override function arguments are `null`.
+与 [Zone._withSpecification] 类似，只是所有 override 函数参数均为 `null`。
 
 ## 静态属性
 
 ### current
 
 no setter
-The zone that is currently active.
+当前处于活动状态的 Zone。
 
 ### root
 
-The root zone.
+根 Zone。
 
-All isolate entry functions (`main` or spawned functions) start running in the root zone (that is, [Zone.current] is identical to [Zone.root] when the entry function is called). If no custom zone is created, the rest of the program always runs in the root zone.
+所有 Isolate 入口函数（`main` 或被派生出的函数）都从根 Zone 开始运行（也就是说，在入口函数被调用时，[Zone.current] 与 [Zone.root] 是同一个 Zone）。如果没有创建自定义 Zone，程序的其余部分将始终运行在根 Zone 中。
 
-The root zone implements the default behavior of all zone operations. Many methods, like [registerCallback] do the bare minimum required of the function, and are only provided as a hook for custom zones. Others, like [scheduleMicrotask], interact with the underlying system to implement the desired behavior.
+根 Zone 实现了所有 Zone 操作的默认行为。许多方法（例如 [registerCallback]）只做该函数所需的最基本工作，仅作为供自定义 Zone 使用的钩子而存在；而另一些方法（例如 [scheduleMicrotask]）则会与底层系统交互，以实现所需的行为。
 
 ## 实例属性
 
 ### errorZone
 
 no setter
-The error zone is responsible for dealing with uncaught errors.
+错误 Zone 负责处理未捕获的错误。
 
-This is the closest parent zone of this zone that provides a [handleUncaughtError] method.
+它是此 Zone 最近的、提供了 [handleUncaughtError] 方法的父 Zone。
 
-Asynchronous errors in futures never cross zone boundaries between zones with different error handlers.
+Future 中的异步错误永远不会跨越拥有不同错误处理器的 Zone 边界。
 
-Example:
+示例：
 
 ```dart
 import 'dart:async';
@@ -96,29 +96,28 @@ import 'dart:async';
 main() {
   var future;
   runZonedGuarded(() {
-    // The asynchronous error is caught by the custom zone which prints
-    // 'asynchronous error'.
+    // 该异步错误会被自定义 Zone 捕获，
+    // 并打印出 'asynchronous error'。
     future = Future.error("asynchronous error");
-  }, (error) { print(error); });  // Creates a zone with an error handler.
-  // The following `catchError` handler is never invoked, because the
-  // custom zone created by the call to `runZonedGuarded` provides an
-  // error handler.
+  }, (error) { print(error); });  // 创建一个带有错误处理器的 Zone。
+  // 以下的 `catchError` 处理器永远不会被调用，因为
+  // 由 `runZonedGuarded` 调用创建的自定义 Zone
+  // 已经提供了错误处理器。
   future.catchError((error) { throw "is never reached"; });
 }
 ```
 
-Note that errors cannot enter a child zone with a different error handler either:
+另请注意，错误同样也无法进入拥有不同错误处理器的子 Zone：
 
 ```dart
 import 'dart:async';
 
 main() {
   runZonedGuarded(() {
-    // The following asynchronous error is *not* caught by the `catchError`
-    // in the nested zone, since errors are not to cross zone boundaries
-    // with different error handlers.
-    // Instead the error is handled by the current error handler,
-    // printing "Caught by outer zone: asynchronous error".
+    // 下面的异步错误*不会*被嵌套 Zone 中的 `catchError` 捕获，
+    // 因为错误不会跨越拥有不同错误处理器的 Zone 边界。
+    // 该错误会由当前的错误处理器处理，
+    // 并打印 "Caught by outer zone: asynchronous error"。
     var future = Future.error("asynchronous error");
     runZonedGuarded(() {
       future.catchError((e) { throw "is never reached"; });
@@ -130,11 +129,11 @@ main() {
 ### parent
 
 no setter
-The parent zone of the this zone.
+此 Zone 的父 Zone。
 
-Is `null` if `this` is the [root] zone.
+如果 `this` 是 [root] Zone，则该值为 `null`。
 
-Zones are created by [fork] on an existing zone, or by [runZoned] which forks the [current] zone. The new zone's parent zone is the zone it was forked from.
+Zone 由某个已有 Zone 上调用 [fork] 创建，或者由 [runZoned] 派生（fork）[current] Zone 创建。新 Zone 的父 Zone 就是它被派生自的那个 Zone。
 
 ## 实例方法
 
@@ -146,9 +145,9 @@ ZoneBinaryCallback<R, T1, T2> bindBinaryCallback(
 )
 ```
 
-Registers the provided [callback] and returns a function that will execute in this zone.
+注册所提供的 [callback]，并返回一个将在此 Zone 中执行的函数。
 
-Equivalent to:
+等价于：
 
 ```dart
 ZoneCallback registered = registerBinaryCallback(callback);
@@ -163,9 +162,9 @@ void Function(T1, T2) bindBinaryCallbackGuarded(
 )
 ```
 
-Registers the provided [callback] and returns a function that will execute in this zone.
+注册所提供的 [callback]，并返回一个将在此 Zone 中执行的函数。
 
-Equivalent to:
+等价于：
 
 ```dart
  ZoneCallback registered = registerBinaryCallback(callback);
@@ -178,9 +177,9 @@ Equivalent to:
 ZoneCallback<R> bindCallback(R Function() callback)
 ```
 
-Registers the provided [callback] and returns a function that will execute in this zone.
+注册所提供的 [callback]，并返回一个将在此 Zone 中执行的函数。
 
-Equivalent to:
+等价于：
 
 ```dart
 ZoneCallback registered = this.registerCallback(callback);
@@ -193,11 +192,11 @@ return () => this.run(registered);
 void Function() bindCallbackGuarded(void Function() callback)
 ```
 
-Registers the provided [callback] and returns a function that will execute in this zone.
+注册所提供的 [callback]，并返回一个将在此 Zone 中执行的函数。
 
-When the function executes, errors are caught and treated as uncaught errors.
+当该函数执行时，错误会被捕获并当作未捕获错误处理。
 
-Equivalent to:
+等价于：
 
 ```dart
 ZoneCallback registered = this.registerCallback(callback);
@@ -210,9 +209,9 @@ return () => this.runGuarded(registered);
 ZoneUnaryCallback<R, T> bindUnaryCallback(R Function(T) callback)
 ```
 
-Registers the provided [callback] and returns a function that will execute in this zone.
+注册所提供的 [callback]，并返回一个将在此 Zone 中执行的函数。
 
-Equivalent to:
+等价于：
 
 ```dart
 ZoneCallback registered = this.registerUnaryCallback(callback);
@@ -225,11 +224,11 @@ return (arg) => this.runUnary(registered, arg);
 void Function(T) bindUnaryCallbackGuarded(void Function(T) callback)
 ```
 
-Registers the provided [callback] and returns a function that will execute in this zone.
+注册所提供的 [callback]，并返回一个将在此 Zone 中执行的函数。
 
-When the function executes, errors are caught and treated as uncaught errors.
+当该函数执行时，错误会被捕获并当作未捕获错误处理。
 
-Equivalent to:
+等价于：
 
 ```dart
 ZoneCallback registered = this.registerUnaryCallback(callback);
@@ -245,7 +244,7 @@ Timer createPeriodicTimer(
 )
 ```
 
-Creates a periodic [Timer] where the callback is executed in this zone.
+创建一个周期性 [Timer]，其回调会在此 Zone 中执行。
 
 ### createTimer
 
@@ -253,7 +252,7 @@ Creates a periodic [Timer] where the callback is executed in this zone.
 Timer createTimer(Duration duration, void Function() callback)
 ```
 
-Creates a [Timer] where the callback is executed in this zone.
+创建一个 [Timer]，其回调会在此 Zone 中执行。
 
 ### errorCallback
 
@@ -261,19 +260,19 @@ Creates a [Timer] where the callback is executed in this zone.
 AsyncError? errorCallback(Object error, StackTrace? stackTrace)
 ```
 
-Intercepts errors when added programmatically to a [Future] or [Stream].
+在错误以编程方式被添加到 [Future] 或 [Stream] 时对其进行拦截。
 
-When calling [Completer.completeError], [StreamController.addError], or some [Future] constructors, the current zone is allowed to intercept and replace the error.
+在调用 [Completer.completeError]、[StreamController.addError]，或某些 [Future] 构造函数时，当前 Zone 可以拦截并替换该错误。
 
-Future constructors invoke this function when the error is received directly, for example with [Future.error], or when the error is caught synchronously, for example with [Future.sync].
+当错误被直接接收时（例如通过 [Future.error]），或者当错误被同步捕获时（例如通过 [Future.sync]），Future 构造函数会调用此函数。
 
-There is no guarantee that an error is only sent through [errorCallback] once. Libraries that use intermediate controllers or completers might end up invoking [errorCallback] multiple times.
+无法保证一个错误只会通过 [errorCallback] 发送一次。使用中间控制器或 completer 的库，最终可能会多次调用 [errorCallback]。
 
-Returns `null` if no replacement is desired. Otherwise returns an instance of [AsyncError] holding the new pair of error and stack trace.
+如果不需要替换，则返回 `null`；否则返回一个 [AsyncError] 实例，其中包含新的错误与堆栈跟踪对。
 
-Custom zones may intercept this operation.
+自定义 Zone 可以拦截此操作。
 
-Implementations of a new asynchronous primitive that converts synchronous errors to asynchronous errors rarely need to invoke [errorCallback], since errors are usually reported through future completers or stream controllers.
+将同步错误转换为异步错误的新异步原语的实现，很少需要调用 [errorCallback]，因为错误通常是通过 Future 的 completer 或 Stream 的 controller 报告的。
 
 ### fork
 
@@ -284,13 +283,13 @@ Zone fork({
 })
 ```
 
-Creates a new zone as a child zone of this zone.
+创建一个新 Zone，作为此 Zone 的子 Zone。
 
-The new zone uses the closures in the given [specification] to override the parent zone's behavior. All specification entries that are `null` inherit the behavior from the parent zone (`this`).
+新 Zone 使用给定 [specification] 中的闭包来覆盖父 Zone 的行为。[specification] 中所有为 `null` 的条目都会继承父 Zone（`this`）的行为。
 
-The new zone inherits the stored values (accessed through [operator []]) of this zone and updates them with values from [zoneValues], which either adds new values or overrides existing ones.
+新 Zone 会继承此 Zone 已存储的值（通过 [operator []] 访问），并用 [zoneValues] 中的值对其进行更新，这既可以添加新值，也可以覆盖已有的值。
 
-Note that the fork operation is interceptable. A zone can thus change the zone specification (or zone values), giving the parent zone full control over the child zone.
+请注意，fork 操作是可以被拦截的。因此，一个 Zone 可以更改 Zone 规范（或 Zone 值），从而让父 Zone 完全掌控子 Zone。
 
 ### handleUncaughtError
 
@@ -298,11 +297,11 @@ Note that the fork operation is interceptable. A zone can thus change the zone s
 void handleUncaughtError(Object error, StackTrace stackTrace)
 ```
 
-Handles uncaught asynchronous errors.
+处理未捕获的异步错误。
 
-There are two kind of asynchronous errors that are handled by this function: 1. Uncaught errors that were thrown in asynchronous callbacks, for example, a `throw` in the function passed to [Timer.run]. 2. Asynchronous errors that are pushed through [Future] and [Stream] chains, but for which nobody registered an error handler. Most asynchronous classes, like [Future] or [Stream] push errors to their listeners. Errors are propagated this way until either a listener handles the error (for example with [Future.catchError]), or no listener is available anymore. In the latter case, futures and streams invoke the zone's [handleUncaughtError].
+此函数处理两类异步错误：1. 在异步回调中抛出但未被捕获的错误，例如传给 [Timer.run] 的函数中的一处 `throw`。2. 通过 [Future] 和 [Stream] 链传递、但没有注册任何错误处理器的异步错误。大多数异步类（例如 [Future] 或 [Stream]）会将错误推送给它们的监听者。错误会按这种方式持续传播，直到某个监听者处理了该错误（例如通过 [Future.catchError]），或者不再有可用的监听者为止。在后一种情况下，Future 和 Stream 会调用该 Zone 的 [handleUncaughtError]。
 
-By default, when handled by the root zone, uncaught asynchronous errors are treated like uncaught synchronous exceptions.
+默认情况下，当由根 Zone 处理时，未捕获的异步错误会被当作未捕获的同步异常来处理。
 
 ### inSameErrorZone
 
@@ -310,9 +309,9 @@ By default, when handled by the root zone, uncaught asynchronous errors are trea
 bool inSameErrorZone(Zone otherZone)
 ```
 
-Whether this zone and [otherZone] are in the same error zone.
+此 Zone 与 [otherZone] 是否处于同一个错误 Zone 中。
 
-Two zones are in the same error zone if they have the same [errorZone].
+如果两个 Zone 的 [errorZone] 相同，则它们处于同一个错误 Zone 中。
 
 ### print
 
@@ -320,18 +319,18 @@ Two zones are in the same error zone if they have the same [errorZone].
 void print(String line)
 ```
 
-Prints the given [line].
+打印给定的 [line]。
 
-The global `print` function delegates to the current zone's [print] function which makes it possible to intercept printing.
+全局的 `print` 函数会委托给当前 Zone 的 [print] 函数，这使得拦截打印操作成为可能。
 
-Example:
+示例：
 
 ```dart
 import 'dart:async';
 
 main() {
   runZoned(() {
-    // Ends up printing: "Intercepted: in zone".
+    // 最终会打印："Intercepted: in zone"。
     print("in zone");
   }, zoneSpecification: new ZoneSpecification(
       print: (Zone self, ZoneDelegate parent, Zone zone, String line) {
@@ -348,9 +347,9 @@ ZoneBinaryCallback<R, T1, T2> registerBinaryCallback(
 )
 ```
 
-Registers the given callback in this zone.
+在此 Zone 中注册给定的回调。
 
-Similar to [registerCallback] but with a binary callback.
+与 [registerCallback] 类似，但用于二元回调。
 
 ### registerCallback
 
@@ -358,13 +357,13 @@ Similar to [registerCallback] but with a binary callback.
 ZoneCallback<R> registerCallback(R Function() callback)
 ```
 
-Registers the given callback in this zone.
+在此 Zone 中注册给定的回调。
 
-When implementing an asynchronous primitive that uses callbacks, the callback must be registered using [registerCallback] at the point where the user provides the callback. This allows zones to record other information that they need at the same time, perhaps even wrapping the callback, so that the callback is prepared when it is later run in the same zones (using [run]). For example, a zone may decide to store the stack trace (at the time of the registration) with the callback.
+在实现使用回调的异步原语时，必须在用户提供回调的地方，使用 [registerCallback] 对该回调进行注册。这样 Zone 就可以同时记录它所需要的其他信息，甚至可以对回调进行包装，以便该回调之后在同一个 Zone 中运行时（使用 [run]）已经准备就绪。例如，某个 Zone 可能会选择在注册时保存当时的堆栈跟踪，并将其与回调一并存储。
 
-Returns the callback that should be used in place of the provided [callback]. Frequently zones simply return the original callback.
+返回应当用来替代所提供 [callback] 的回调。通常 Zone 会直接返回原始回调。
 
-Custom zones may intercept this operation. The default implementation in [Zone.root] returns the original callback unchanged.
+自定义 Zone 可以拦截此操作。[Zone.root] 中的默认实现会原样返回原始回调。
 
 ### registerUnaryCallback
 
@@ -374,9 +373,9 @@ ZoneUnaryCallback<R, T> registerUnaryCallback(
 )
 ```
 
-Registers the given callback in this zone.
+在此 Zone 中注册给定的回调。
 
-Similar to [registerCallback] but with a unary callback.
+与 [registerCallback] 类似，但用于一元回调。
 
 ### run
 
@@ -384,13 +383,13 @@ Similar to [registerCallback] but with a unary callback.
 R run(R action())
 ```
 
-Executes [action] in this zone.
+在此 Zone 中执行 [action]。
 
-By default (as implemented in the [root] zone), runs [action] with [current] set to this zone.
+默认情况下（如 [root] Zone 中的实现），运行 [action] 时会将 [current] 设置为此 Zone。
 
-If [action] throws, the synchronous exception is not caught by the zone's error handler. Use [runGuarded] to achieve that.
+如果 [action] 抛出异常，该同步异常不会被 Zone 的错误处理器捕获。如需实现这一点，请使用 [runGuarded]。
 
-Since the root zone is the only zone that can modify the value of [current], custom zones intercepting run should always delegate to their parent zone. They may take actions before and after the call.
+由于只有根 Zone 才能修改 [current] 的值，因此拦截 run 操作的自定义 Zone 应始终委托给它们的父 Zone，可以在调用前后执行自己的操作。
 
 ### runBinary
 
@@ -402,9 +401,9 @@ R runBinary(
 )
 ```
 
-Executes the given [action] with [argument1] and [argument2] in this zone.
+在此 Zone 中，使用 [argument1] 和 [argument2] 执行给定的 [action]。
 
-As [run] except that [action] is called with two arguments instead of none.
+与 [run] 类似，区别在于 [action] 被调用时接收两个参数，而不是零个参数。
 
 ### runBinaryGuarded
 
@@ -416,9 +415,9 @@ void runBinaryGuarded(
 )
 ```
 
-Executes the given [action] with [argument1] and [argument2] in this zone and catches synchronous errors.
+在此 Zone 中，使用 [argument1] 和 [argument2] 执行给定的 [action]，并捕获同步错误。
 
-See [runGuarded].
+参见 [runGuarded]。
 
 ### runGuarded
 
@@ -426,9 +425,9 @@ See [runGuarded].
 void runGuarded(void Function() action)
 ```
 
-Executes the given [action] in this zone and catches synchronous errors.
+在此 Zone 中执行给定的 [action]，并捕获同步错误。
 
-This function is equivalent to:
+此函数等价于：
 
 ```dart
 try {
@@ -438,7 +437,7 @@ try {
 }
 ```
 
-See [run].
+参见 [run]。
 
 ### runUnary
 
@@ -446,9 +445,9 @@ See [run].
 R runUnary(R action(T argument), T argument)
 ```
 
-Executes the given [action] with [argument] in this zone.
+在此 Zone 中，使用 [argument] 执行给定的 [action]。
 
-As [run] except that [action] is called with one [argument] instead of none.
+与 [run] 类似，区别在于 [action] 被调用时接收一个 [argument]，而不是零个参数。
 
 ### runUnaryGuarded
 
@@ -456,9 +455,9 @@ As [run] except that [action] is called with one [argument] instead of none.
 void runUnaryGuarded(void Function(T) action, T argument)
 ```
 
-Executes the given [action] with [argument] in this zone and catches synchronous errors.
+在此 Zone 中，使用 [argument] 执行给定的 [action]，并捕获同步错误。
 
-See [runGuarded].
+参见 [runGuarded]。
 
 ### scheduleMicrotask
 
@@ -466,11 +465,11 @@ See [runGuarded].
 void scheduleMicrotask(void Function() callback)
 ```
 
-Runs [callback] asynchronously in this zone.
+在此 Zone 中异步运行 [callback]。
 
-The global `scheduleMicrotask` delegates to the [current] zone's [scheduleMicrotask]. The root zone's implementation interacts with the underlying system to schedule the given callback as a microtask.
+全局的 `scheduleMicrotask` 会委托给 [current] Zone 的 [scheduleMicrotask]。根 Zone 的实现会与底层系统交互，将给定的回调调度为一个微任务。
 
-Custom zones may intercept this operation (for example to wrap the given [callback]), or to implement their own microtask scheduler. In the latter case, they will usually still use the parent zone's [ZoneDelegate.scheduleMicrotask] to attach themselves to the existing event loop.
+自定义 Zone 可以拦截此操作（例如对给定的 [callback] 进行包装），或者实现自己的微任务调度器。在后一种情况下，它们通常仍会使用父 Zone 的 [ZoneDelegate.scheduleMicrotask]，以便挂接到现有的事件循环上。
 
 ## 操作符
 
@@ -480,8 +479,8 @@ Custom zones may intercept this operation (for example to wrap the given [callba
 dynamic operator [](Object? key)
 ```
 
-Retrieves the zone-value associated with [key].
+获取与 [key] 关联的 Zone 值。
 
-If this zone does not contain the value looks up the same key in the parent zone. If the [key] is not found returns `null`.
+如果此 Zone 不包含该值，则会在父 Zone 中查找相同的 key。如果找不到 [key]，则返回 `null`。
 
-Any object can be used as key, as long as it has compatible `operator ==` and `hashCode` implementations. By controlling access to the key, a zone can grant or deny access to the zone value.
+任何对象都可以用作 key，只要它具有兼容的 `operator ==` 和 `hashCode` 实现即可。通过控制对 key 的访问，Zone 可以授予或拒绝对该 Zone 值的访问权限。

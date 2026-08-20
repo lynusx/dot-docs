@@ -3,15 +3,15 @@ title: json
 slug: json-variable
 ---
 
-An instance of the default implementation of the [JsonCodec].
+[JsonCodec] 默认实现的一个实例。
 
-This instance provides a convenient access to the most common JSON use cases.
+此实例便于访问最常见的 JSON 使用场景。
 
-Examples:
+示例：
 
 ```dart
 var encoded = json.encode([1, 2, { "a": null }]);
 var decoded = json.decode('["foo", { "bar": 499 }]');
 ```
 
-The top-level [jsonEncode] and [jsonDecode] functions may be used instead if a local variable shadows the [json] constant.
+如果局部变量遮蔽了 [json] 常量，可以改用顶层函数 [jsonEncode] 和 [jsonDecode]。

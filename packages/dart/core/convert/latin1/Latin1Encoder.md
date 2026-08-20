@@ -3,9 +3,9 @@ title: Latin1Encoder
 slug: Latin1Encoder-class
 ---
 
-This class converts strings of only ISO Latin-1 characters to bytes.
+此类用于将仅包含 ISO Latin-1 字符的字符串转换为字节。
 
-Example:
+示例：
 
 ```dart
 final latin1Encoder = latin1.encoder;

@@ -3,4 +3,4 @@ title: TlsException
 slug: TlsException-class
 ---
 
-A secure networking exception caused by a failure in the TLS/SSL protocol.
+由 TLS/SSL 协议出错引发的安全网络异常。

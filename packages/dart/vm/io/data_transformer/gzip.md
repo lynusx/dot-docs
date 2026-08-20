@@ -3,4 +3,4 @@ title: gzip
 slug: gzip-variable
 ---
 
-An instance of the default implementation of the [GZipCodec].
+[GZipCodec] 默认实现的一个实例。

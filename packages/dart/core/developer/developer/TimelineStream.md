@@ -3,46 +3,46 @@ title: TimelineStream
 slug: TimelineStream-enum
 ---
 
-Specific sets of events whose recording can be enabled separately.
+可单独启用记录的特定事件集合。
 
 ## 枚举值
 
 ### api
 
-Calls to `Dart_*` VM C API functions.
+对 `Dart_*` VM C API 函数的调用。
 
 ### compiler
 
-Events related to compilation to machine code.
+与编译为机器码相关的事件。
 
 ### compilerVerbose
 
-Detailed timing information about compiler phases.
+关于编译器各阶段的详细计时信息。
 
 ### dart
 
-Events created via [Timeline] APIs.
+通过 [Timeline] API 创建的事件。
 
 ### debugger
 
-Events related to debugger.
+与调试器相关的事件。
 
 ### embedder
 
-Events created by `Dart_RecordTimelineEvent`.
+由 `Dart_RecordTimelineEvent` 创建的事件。
 
 ### gc
 
-Events related to garbage collection and/or heap iteration.
+与垃圾回收和/或堆遍历相关的事件。
 
 ### isolate
 
-Isolate and isolate group lifecycle events such as startup and shutdown.
+isolate 及 isolate 分组的生命周期事件，例如启动和关闭。
 
 ### microtask
 
-Events representing `dart:async` microtasks. VM will only populate this stream with events if it is started with `--profile-microtasks`.
+表示 `dart:async` 微任务的事件。仅当 VM 以 `--profile-microtasks` 启动时才会向此流填充事件。
 
 ### vm
 
-VM lifecycle events such as startup and shutdown.
+VM 生命周期事件，例如启动和关闭。

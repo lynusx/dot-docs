@@ -3,9 +3,9 @@ title: AsciiDecoder
 slug: AsciiDecoder-class
 ---
 
-Converts ASCII bytes to string.
+将 ASCII 字节转换为字符串。
 
-Example:
+示例：
 
 ```dart
 const asciiDecoder = AsciiDecoder();
@@ -14,11 +14,11 @@ final result = asciiDecoder.convert(asciiValues);
 print(result); // Dart
 ```
 
-Throws a [FormatException] if [bytes] contains values that are not in the range 0 .. 127, and [allowInvalid] is `false` (the default).
+如果 [bytes] 包含不在 0 到 127 范围内的值，且 [allowInvalid] 为 `false`（默认值），则抛出 [FormatException]。
 
-If [allowInvalid] is `true`, any byte outside the range 0..127 is replaced by the Unicode replacement character, U+FFFD ('�').
+如果 [allowInvalid] 为 `true`，则任何超出 0 到 127 范围的字节都会被替换为 Unicode 替换字符 U+FFFD（'�'）。
 
-Example with `allowInvalid` set to true:
+将 `allowInvalid` 设置为 true 的示例：
 
 ```dart
 const asciiDecoder = AsciiDecoder(allowInvalid: true);
@@ -36,6 +36,6 @@ print(result.codeUnits.last.toRadixString(16)); // fffd
 ByteConversionSink startChunkedConversion(Sink<String> sink)
 ```
 
-Starts a chunked conversion.
+开始一次分块转换。
 
-The converter works more efficiently if the given [sink] is a [StringConversionSink].
+如果给定的 [sink] 是 [StringConversionSink]，转换器的工作效率会更高。

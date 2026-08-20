@@ -3,9 +3,9 @@ title: JsonUtf8Encoder
 slug: JsonUtf8Encoder-class
 ---
 
-Encoder that encodes a single object as a UTF-8 encoded JSON string.
+将单个对象编码为 UTF-8 编码 JSON 字符串的编码器。
 
-This encoder works equivalently to first converting the object to a JSON string, and then UTF-8 encoding the string, but without creating an intermediate string.
+此编码器的效果等价于先将对象转换为 JSON 字符串，再对该字符串进行 UTF-8 编码，但不会创建中间字符串。
 
 ## 构造函数
 
@@ -19,17 +19,17 @@ JsonUtf8Encoder([
 ])
 ```
 
-Create converter.
+创建转换器。
 
-If [indent] is non-`null`, the converter attempts to "pretty-print" the JSON, and uses `indent` as the indentation. Otherwise the result has no whitespace outside of string literals. If `indent` contains characters that are not valid JSON whitespace characters, the result will not be valid JSON. JSON whitespace characters are space (U+0020), tab (U+0009), line feed (U+000a) and carriage return (U+000d) ([ECMA 404](http://www.ecma-international.org/publications/standards/Ecma-404.htm)).
+如果 [indent] 不为 `null`，转换器会尝试对 JSON 进行"美化打印"，并使用 `indent` 作为缩进。否则，结果中除字符串字面量外不会包含空白字符。如果 `indent` 中包含非有效 JSON 空白字符的字符，结果将不是有效的 JSON。JSON 空白字符包括空格（U+0020）、制表符（U+0009）、换行符（U+000a）和回车符（U+000d）（参见 [ECMA 404](http://www.ecma-international.org/publications/standards/Ecma-404.htm)）。
 
-The [bufferSize] is the size of the internal buffers used to collect UTF-8 code units. If using [startChunkedConversion], it will be the size of the chunks.
+[bufferSize] 是用于收集 UTF-8 码元的内部缓冲区大小。如果使用 [startChunkedConversion]，它也将是分块的大小。
 
-The JSON encoder handles numbers, strings, booleans, null, lists and maps directly.
+JSON 编码器可以直接处理数字、字符串、布尔值、null、列表和映射。
 
-Any other object is attempted converted by [toEncodable] to an object that is of one of the convertible types.
+对于任何其他对象，都会尝试通过 [toEncodable] 将其转换为上述可转换类型之一。
 
-If [toEncodable] is omitted, it defaults to calling `.toJson()` on the object.
+如果省略 [toEncodable]，则默认对该对象调用 `.toJson()`。
 
 ## 实例方法
 
@@ -39,7 +39,7 @@ If [toEncodable] is omitted, it defaults to calling `.toJson()` on the object.
 List<int> convert(Object? object)
 ```
 
-Convert [object] into UTF-8 encoded JSON.
+将 [object] 转换为 UTF-8 编码的 JSON。
 
 ### startChunkedConversion
 
@@ -49,8 +49,8 @@ ChunkedConversionSink<Object?> startChunkedConversion(
 )
 ```
 
-Start a chunked conversion.
+开始一次分块转换。
 
-Only one object can be passed into the returned sink.
+只能向返回的 sink 传入一个对象。
 
-The argument [sink] will receive byte lists in sizes depending on the `bufferSize` passed to the constructor when creating this encoder.
+参数 [sink] 接收到的字节列表大小，取决于创建此编码器时传给构造函数的 `bufferSize`。

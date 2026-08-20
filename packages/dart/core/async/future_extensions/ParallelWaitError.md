@@ -3,13 +3,13 @@ title: ParallelWaitError
 slug: ParallelWaitError-class
 ---
 
-Error thrown when waiting for multiple futures, when some have errors.
+在等待多个 Future 时，如果其中一部分出错，则抛出此错误。
 
-The [V] and [E] types will have the same basic shape as the original collection of futures that was waited on.
+[V] 和 [E] 类型与最初被等待的 Future 集合具有相同的基本形状。
 
-For example, if the original awaited futures were a record `(Future<T1>, ..., Future<Tn>)`, the type `V` will be `(T1?, ..., Tn?)` which allows keeping the values of futures that completed with a value, and `E` will be `(AsyncError?, ..., AsyncError?)`, also with _n_ fields, which can contain the errors for the futures which completed with an error.
+例如，如果最初被等待的 Future 是一个记录 `(Future<T1>, ..., Future<Tn>)`，那么类型 `V` 将是 `(T1?, ..., Tn?)`，用于保留以某个值完成的 Future 的值；类型 `E` 将是 `(AsyncError?, ..., AsyncError?)`，同样有 _n_ 个字段，用于保存以错误完成的 Future 的错误。
 
-Waiting for a list or iterable of futures should provide a list of nullable values and errors of the same length.
+等待一个列表或可迭代对象形式的 Future 集合时，应提供长度相同的可空值列表和错误列表。
 
 ## 构造函数
 
@@ -24,22 +24,22 @@ ParallelWaitError(
 })
 ```
 
-Creates error with the provided [values] and [errors].
+使用提供的 [values] 和 [errors] 创建错误。
 
-If [_defaultError] is provided, its [AsyncError.error] is used in the [toString] of this parallel error, and its [AsyncError.stackTrace] is returned by [stackTrace].
+如果提供了 [_defaultError]，则其 [AsyncError.error] 会用于此并行错误的 [toString]，其 [AsyncError.stackTrace] 会由 [stackTrace] 返回。
 
-If [_errorCount] is provided, and it's greater than one, the number is reported in the [toString].
+如果提供了 [_errorCount] 且其值大于 1，则该数字会体现在 [toString] 中。
 
 ## 实例属性
 
 ### errors
 
-Errors of failing futures.
+失败 Future 的错误。
 
-Has the same shape as the original collection of futures, with errors, typically [AsyncError], for each failing future and `null` values for each successful future.
+其形状与原始 Future 集合相同：每个失败的 Future 对应一个错误（通常为 [AsyncError]），每个成功的 Future 对应 `null` 值。
 
 ### values
 
-Values of successful futures.
+成功 Future 的值。
 
-Has the same shape as the original collection of futures, with values for each successful future and `null` values for each failing future.
+其形状与原始 Future 集合相同：每个成功的 Future 对应一个值，每个失败的 Future 对应 `null` 值。

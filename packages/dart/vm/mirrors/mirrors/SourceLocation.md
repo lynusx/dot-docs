@@ -3,25 +3,25 @@ title: SourceLocation
 slug: SourceLocation-class
 ---
 
-A [SourceLocation] describes the span of an entity in Dart source code.
+[SourceLocation] 描述 Dart 源代码中某个实体的跨度范围。
 
 ## 实例属性
 
 ### column
 
 no setter
-The 1-based column number for this source location.
+此源代码位置的列号（从 1 开始计数）。
 
-A value of 0 means that the column number is unknown.
+值为 0 表示列号未知。
 
 ### line
 
 no setter
-The 1-based line number for this source location.
+此源代码位置的行号（从 1 开始计数）。
 
-A value of 0 means that the line number is unknown.
+值为 0 表示行号未知。
 
 ### sourceUri
 
 no setter
-Returns the URI where the source originated.
+返回源代码所在的 URI。

@@ -3,6 +3,6 @@ title: Double
 slug: Double-class
 ---
 
-Represents a native 64 bit double in C.
+表示 C 语言中的原生 64 位 double 类型。
 
-[Double] is not constructible in the Dart code and serves purely as marker in type signatures.
+[Double] 在 Dart 代码中不可构造，仅作为类型签名中的标记使用。

@@ -7,6 +7,6 @@ slug: IterableMixin-typedef
 typedef IterableMixin<E> = Iterable<E>
 ```
 
-This [Iterable] mixin implements all [Iterable] members except `iterator`.
+此 [Iterable] 混入实现了除 `iterator` 之外的所有 [Iterable] 成员。
 
-All other methods are implemented in terms of `iterator`.
+其余所有方法均基于 `iterator` 实现。

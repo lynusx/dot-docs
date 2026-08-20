@@ -3,70 +3,70 @@ title: Stdin
 slug: Stdin-class
 ---
 
-The standard input stream of the process.
+进程的标准输入流。
 
-Allows both synchronous and asynchronous reads from the standard input stream.
+允许对标准输入流进行同步和异步两种方式的读取。
 
-Mixing synchronous and asynchronous reads is undefined.
+混用同步和异步读取的行为是未定义的。
 
 ## 实例属性
 
 ### echoMode
 
 no setter
-Whether echo mode is enabled on [stdin].
+[stdin] 上是否启用了回显模式。
 
-If disabled, input from the console will not be echoed.
+如果禁用，控制台输入将不会被回显。
 
-Default depends on the parent process, but is usually enabled.
+默认值取决于父进程，但通常是启用的。
 
-On POSIX systems this mode is the `echo` local terminal mode. Before Dart 2.18, it also controlled the `echonl` mode, which is now controlled by [echoNewlineMode].
+在 POSIX 系统上，此模式对应终端的本地 `echo` 模式。在 Dart 2.18 之前，它还控制 `echonl` 模式，该模式现在由 [echoNewlineMode] 控制。
 
-On Windows this mode can only be enabled if [lineMode] is enabled as well.
+在 Windows 上，只有当 [lineMode] 也被启用时，此模式才能被启用。
 
 ### echoNewlineMode
 
 no setter
-Whether echo newline mode is enabled on [stdin].
+[stdin] 上是否启用了换行回显模式。
 
-If enabled, newlines from the terminal will be echoed even if the regular [echoMode] is disabled. This mode may require `lineMode` to be turned on to have an effect.
+如果启用，即使常规的 [echoMode] 被禁用，来自终端的换行符仍会被回显。此模式可能需要开启 `lineMode` 才能生效。
 
-Default depends on the parent process, but is usually disabled.
+默认值取决于父进程，但通常是禁用的。
 
-On POSIX systems this mode is the `echonl` local terminal mode.
+在 POSIX 系统上，此模式对应终端的本地 `echonl` 模式。
 
-On Windows this mode cannot be set.
+在 Windows 上无法设置此模式。
 
 ### hasTerminal
 
 no setter
-Whether there is a terminal attached to stdin.
+是否有终端连接到 stdin。
 
 ### lineMode
 
 no setter
-Whether line mode is enabled on [stdin].
+[stdin] 上是否启用了行模式。
 
-If enabled, characters are delayed until a newline character is entered. If disabled, characters will be available as typed.
+如果启用，字符会延迟到输入换行符后才可用。如果禁用，字符在输入时即可读取。
 
-Default depends on the parent process, but is usually enabled.
+默认值取决于父进程，但通常是启用的。
 
-On POSIX systems this mode is the `icanon` local terminal mode.
+在 POSIX 系统上，此模式对应终端的本地 `icanon` 模式。
 
-On Windows this mode can only be disabled if [echoMode] is disabled as well.
+在 Windows 上，只有当 [echoMode] 也被禁用时，此模式才能被禁用。
 
 ### supportsAnsiEscapes
 
 no setter
-Whether connected to a terminal that supports ANSI escape sequences.
+是否连接到支持 ANSI 转义序列的终端。
 
-Not all terminals are recognized, and not all recognized terminals can report whether they support ANSI escape sequences, so this value is a best-effort attempt at detecting the support.
+并非所有终端都能被识别，也并非所有能被识别的终端都能报告自己是否支持 ANSI 转义序列，因此该值只是对支持情况的一种尽力而为的检测。
 
-The actual escape sequence support may differ between terminals, with some terminals supporting more escape sequences than others, and some terminals even differing in behavior for the same escape sequence.
+实际的转义序列支持情况可能因终端而异，有些终端支持的转义序列比其他终端多，甚至有些终端对同一转义序列的行为也不同。
 
-The ANSI color selection is generally supported.
+ANSI 颜色选择通常都受支持。
 
-Currently, a `TERM` environment variable containing the string `xterm`, `screen`, `rxvt`, or `tmux` will be taken as evidence that ANSI escape sequences are supported. On Windows, only versions of Windows 10 after v.1511 ("TH2", OS build 10586) will be detected as supporting the output of ANSI escape sequences, and only versions after v.1607 ("Anniversary Update", OS build 14393) will be detected as supporting the input of ANSI escape sequences.
+目前，如果 `TERM` 环境变量包含字符串 `xterm`、`screen`、`rxvt` 或 `tmux`，则会被视为支持 ANSI 转义序列的依据。在 Windows 上，只有 v.1511（"TH2"，操作系统内部版本 10586）之后的 Windows 10 版本才会被检测为支持 ANSI 转义序列的输出，只有 v.1607（"周年更新"，操作系统内部版本 14393）之后的版本才会被检测为支持 ANSI 转义序列的输入。
 
 ## 实例方法
 
@@ -76,11 +76,11 @@ Currently, a `TERM` environment variable containing the string `xterm`, `screen`
 int readByteSync()
 ```
 
-Synchronously reads a byte from stdin.
+从 stdin 同步读取一个字节。
 
-This call will block until a byte is available.
+此调用会阻塞，直到有字节可用为止。
 
-If at end of file, -1 is returned.
+如果已到达文件末尾，则返回 -1。
 
 ### readLineSync
 
@@ -91,14 +91,14 @@ String? readLineSync({
 })
 ```
 
-Reads a line from stdin.
+从 stdin 读取一行。
 
-Blocks until a full line is available.
+阻塞，直到有完整的一行可用。
 
-Lines may be terminated by either `<CR><LF>` or `<LF>`. On Windows, in cases where the [stdioType] of stdin is [StdioType.terminal], the terminator may also be a single `<CR>`.
+行可以由 `<CR><LF>` 或 `<LF>` 结束。在 Windows 上，如果 stdin 的 [stdioType] 为 [StdioType.terminal]，终止符也可能是单独的 `<CR>`。
 
-Input bytes are converted to a string by [encoding]. If [encoding] is omitted, it defaults to [systemEncoding].
+输入的字节会通过 [encoding] 转换为字符串。如果省略 [encoding]，则默认为 [systemEncoding]。
 
-If [retainNewlines] is `false`, the returned string will not include the final line terminator. If `true`, the returned string will include the line terminator. Default is `false`.
+如果 [retainNewlines] 为 `false`，返回的字符串将不包含末尾的行终止符；如果为 `true`，返回的字符串将包含行终止符。默认值为 `false`。
 
-If end-of-file is reached after any bytes have been read from stdin, that data is returned without a line terminator. Returns `null` if no bytes preceded the end of input.
+如果在从 stdin 读取了部分字节后到达文件末尾，则返回这些数据但不带行终止符。如果在到达输入末尾之前没有读取到任何字节，则返回 `null`。

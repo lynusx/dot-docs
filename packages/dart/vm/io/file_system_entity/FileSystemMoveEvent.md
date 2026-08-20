@@ -3,7 +3,7 @@ title: FileSystemMoveEvent
 slug: FileSystemMoveEvent-class
 ---
 
-File system event for moving of file system objects.
+文件系统对象被移动时触发的文件系统事件。
 
 ## 构造函数
 
@@ -13,14 +13,14 @@ File system event for moving of file system objects.
 FileSystemMoveEvent(String path, bool isDirectory, String? destination)
 ```
 
-Constructs a new [FileSystemMoveEvent].
+构造一个新的 [FileSystemMoveEvent]。
 
 ## 实例属性
 
 ### destination
 
-The destination path of the file being moved.
+被移动文件的目标路径。
 
-The destination is `null` if the underlying implementation is unable to identify the destination of the moved file.
+如果底层实现无法识别被移动文件的目标位置，则该值为 `null`。
 
-The source path is available as [path].
+源路径可通过 [path] 获取。

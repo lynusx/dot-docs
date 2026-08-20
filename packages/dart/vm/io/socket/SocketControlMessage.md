@@ -3,9 +3,9 @@ title: SocketControlMessage
 slug: SocketControlMessage-class
 ---
 
-Control message part of the [SocketMessage] received by a call to [RawSocket.readMessage].
+通过调用 [RawSocket.readMessage] 接收到的 [SocketMessage] 中的控制消息部分。
 
-Control messages could carry different information including [ResourceHandle]. If [ResourceHandle]s are available as part of this message, they can be extracted via [extractHandles].
+控制消息可以携带不同的信息，包括 [ResourceHandle]。如果此消息中包含可用的 [ResourceHandle]，可以通过 [extractHandles] 提取出来。
 
 ## 构造函数
 
@@ -15,32 +15,32 @@ Control messages could carry different information including [ResourceHandle]. I
 SocketControlMessage.fromHandles(List<ResourceHandle> handles)
 ```
 
-Creates a control message containing the provided [handles].
+创建一个包含所提供的 [handles] 的控制消息。
 
-This is used by the sender when it sends handles across the socket. Receiver can extract the handles from the message using [extractHandles].
+发送方在跨套接字发送句柄（handle）时使用此构造函数。接收方可以使用 [extractHandles] 从消息中提取句柄。
 
 ## 实例属性
 
 ### data
 
-no setter
-Actual bytes that were passed as part of the control message by the underlying platform.
+无设置器（setter）
+由底层平台作为控制消息一部分传递的实际字节。
 
-The bytes are interpreted differently depending on the [level] and [type]. These actual bytes can be used to inspect and interpret non-handle-carrying messages.
+这些字节的解释方式取决于 [level] 和 [type]。这些实际字节可用于检查和解释不携带句柄的消息。
 
 ### level
 
-no setter
-A platform specific value used to determine the kind of control message.
+无设置器（setter）
+用于确定控制消息种类的平台特定值。
 
-Together with [type], these two integers identify the kind of control message in a platform specific way. For example, on Linux certain combinations of these values indicate that this is a control message that carries [ResourceHandle]s.
+此值与 [type] 一起，以平台特定的方式共同标识控制消息的种类。例如，在 Linux 上，这两个值的某些组合表示该消息是携带 [ResourceHandle] 的控制消息。
 
 ### type
 
-no setter
-A platform specific value used to determine the kind of control message.
+无设置器（setter）
+用于确定控制消息种类的平台特定值。
 
-Together with [level], these two integers identify the kind of control message in a platform specific way. For example, on Linux certain combinations of these values indicate that this is a control message that carries [ResourceHandle]s.
+此值与 [level] 一起，以平台特定的方式共同标识控制消息的种类。例如，在 Linux 上，这两个值的某些组合表示该消息是携带 [ResourceHandle] 的控制消息。
 
 ## 实例方法
 
@@ -50,8 +50,8 @@ Together with [level], these two integers identify the kind of control message i
 List<ResourceHandle> extractHandles()
 ```
 
-Extracts the list of handles embedded in this message.
+提取嵌入在此消息中的句柄列表。
 
-This method must only be used to extract handles from messages received on a socket. It must not be used on a socket control message that is created locally, and has not been sent using [RawSocket.sendMessage].
+此方法只能用于从套接字接收到的消息中提取句柄，不得用于本地创建、且尚未通过 [RawSocket.sendMessage] 发送的套接字控制消息。
 
-This method must only be called once. Calling it multiple times may cause duplicated handles with unspecified behavior.
+此方法只能调用一次。多次调用可能导致句柄重复，行为未作规定。

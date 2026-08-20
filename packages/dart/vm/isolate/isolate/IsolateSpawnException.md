@@ -3,10 +3,10 @@ title: IsolateSpawnException
 slug: IsolateSpawnException-class
 ---
 
-Thrown when an isolate cannot be created.
+当 `Isolate` 无法创建时抛出。
 
 ## 实例属性
 
 ### message
 
-Error message reported by the spawn operation.
+创建操作报告的错误消息。

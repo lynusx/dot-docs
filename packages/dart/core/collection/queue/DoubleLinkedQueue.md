@@ -3,9 +3,9 @@ title: DoubleLinkedQueue
 slug: DoubleLinkedQueue-class
 ---
 
-A [Queue] implementation based on a double-linked list.
+基于双向链表实现的 [Queue]。
 
-Allows constant time add, remove-at-ends and peek operations.
+支持以常数时间进行添加、两端移除和查看（peek）操作。
 
 ## 构造函数
 
@@ -15,11 +15,11 @@ Allows constant time add, remove-at-ends and peek operations.
 DoubleLinkedQueue.from(Iterable<dynamic> elements)
 ```
 
-Creates a double-linked queue containing all [elements].
+创建一个包含所有 [elements] 的双向链式队列。
 
-The element order in the queue is as if the elements were added using [addLast] in the order provided by [elements].iterator.
+队列中的元素顺序与按 [elements].iterator 提供的顺序、使用 [addLast] 添加这些元素时得到的顺序一致。
 
-All the [elements] should be instances of [E]. The [elements] iterable itself may have any element type, so this constructor can be used to down-cast a [Queue], for example as:
+所有 [elements] 都应是 [E] 的实例。[elements] 这个可迭代对象本身可以是任意元素类型，因此该构造函数可用于对 [Queue] 进行向下转型，例如：
 
 ```dart
 Queue<SuperType> superQueue = ...;
@@ -33,9 +33,9 @@ Queue<SubType> subQueue =
 DoubleLinkedQueue.of(Iterable<E> elements)
 ```
 
-Creates a double-linked queue from [elements].
+根据 [elements] 创建一个双向链式队列。
 
-The element order in the queue is as if the elements were added using [addLast] in the order provided by [elements].iterator.
+队列中的元素顺序与按 [elements].iterator 提供的顺序、使用 [addLast] 添加这些元素时得到的顺序一致。
 
 ## 实例方法
 
@@ -45,13 +45,13 @@ The element order in the queue is as if the elements were added using [addLast] 
 DoubleLinkedQueueEntry<E>? firstEntry()
 ```
 
-The entry object of the first element in the queue.
+队列中第一个元素的条目对象。
 
-Each element of the queue has an associated [DoubleLinkedQueueEntry].
+队列的每个元素都关联一个 [DoubleLinkedQueueEntry]。
 
-Returns the entry object corresponding to the first element of the queue, or `null` if the queue is empty.
+返回对应队列第一个元素的条目对象；如果队列为空，则返回 `null`。
 
-The entry objects can also be accessed using [lastEntry], and they can be iterated using [DoubleLinkedQueueEntry.nextEntry] and [DoubleLinkedQueueEntry.previousEntry].
+也可以使用 [lastEntry] 访问这些条目对象，并可通过 [DoubleLinkedQueueEntry.nextEntry] 和 [DoubleLinkedQueueEntry.previousEntry] 对其进行迭代。
 
 ### forEachEntry
 
@@ -59,13 +59,13 @@ The entry objects can also be accessed using [lastEntry], and they can be iterat
 void forEachEntry(void action(DoubleLinkedQueueEntry<E> element))
 ```
 
-Calls [action] for each entry object of this double-linked queue.
+对此双向链式队列的每个条目对象调用 [action]。
 
-Each element of the queue has an associated [DoubleLinkedQueueEntry]. This method iterates the entry objects from first to last and calls [action] with each object in turn.
+队列的每个元素都关联一个 [DoubleLinkedQueueEntry]。此方法从头到尾迭代这些条目对象，并依次对每个对象调用 [action]。
 
-The entry objects can also be accessed using [firstEntry] and [lastEntry], and iterated using [DoubleLinkedQueueEntry.nextEntry()] and [DoubleLinkedQueueEntry.previousEntry()].
+也可以使用 [firstEntry] 和 [lastEntry] 访问这些条目对象，并可通过 [DoubleLinkedQueueEntry.nextEntry()] 和 [DoubleLinkedQueueEntry.previousEntry()] 对其进行迭代。
 
-The [action] function can use methods on [DoubleLinkedQueueEntry] to remove the entry or it can insert elements before or after the entry. If the current entry is removed, iteration continues with the entry that was following the current entry when [action] was called. Any elements inserted after the current element before it is removed will not be visited by the iteration.
+[action] 函数可以使用 [DoubleLinkedQueueEntry] 上的方法移除该条目，也可以在该条目前后插入元素。如果当前条目被移除，迭代会继续处理调用 [action] 时紧跟在当前条目之后的那个条目。在当前元素被移除之前插入到其后的任何元素都不会被此次迭代访问到。
 
 ### lastEntry
 
@@ -73,10 +73,10 @@ The [action] function can use methods on [DoubleLinkedQueueEntry] to remove the 
 DoubleLinkedQueueEntry<E>? lastEntry()
 ```
 
-The entry object of the last element in the queue.
+队列中最后一个元素的条目对象。
 
-Each element of the queue has an associated [DoubleLinkedQueueEntry].
+队列的每个元素都关联一个 [DoubleLinkedQueueEntry]。
 
-Returns the entry object corresponding to the last element of the queue, or `null` if the queue is empty.
+返回对应队列最后一个元素的条目对象；如果队列为空，则返回 `null`。
 
-The entry objects can also be accessed using [firstEntry], and they can be iterated using [DoubleLinkedQueueEntry.nextEntry] and [DoubleLinkedQueueEntry.previousEntry].
+也可以使用 [firstEntry] 访问这些条目对象，并可通过 [DoubleLinkedQueueEntry.nextEntry] 和 [DoubleLinkedQueueEntry.previousEntry] 对其进行迭代。

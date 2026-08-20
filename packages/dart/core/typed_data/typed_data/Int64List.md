@@ -3,13 +3,13 @@ title: Int64List
 slug: Int64List-class
 ---
 
-A fixed-length list of 64-bit signed integers that is viewable as a [TypedData].
+64 位有符号整数的定长列表，可作为 [TypedData] 查看。
 
-For long lists, this implementation can be considerably more space- and time-efficient than the default [List] implementation.
+对于长列表，此实现的空间和时间效率通常比默认的 [List] 实现高得多。
 
-Integers stored in the list are truncated to their low 64 bits, interpreted as a signed 64-bit two's complement integer with values in the range -9223372036854775808 to +9223372036854775807.
+列表中存储的整数会被截断为其低 64 位，并解释为取值范围在 -9223372036854775808 至 +9223372036854775807 之间的有符号 64 位二进制补码整数。
 
-It is a compile-time error for a class to attempt to extend or implement `Int64List`.
+如果某个类尝试继承或实现 `Int64List`，则会产生编译时错误。
 
 ## 构造函数
 
@@ -19,9 +19,9 @@ It is a compile-time error for a class to attempt to extend or implement `Int64L
 Int64List(int length)
 ```
 
-Creates an [Int64List] of the specified length (in elements), all of whose elements are initially zero.
+创建一个指定长度（以元素为单位）的 [Int64List]，其所有元素初始值均为 0。
 
-The list is backed by a [ByteBuffer] containing precisely [length] times 8 bytes.
+该列表基于一个恰好包含 [length] 乘以 8 个字节的 [ByteBuffer]。
 
 ### fromList
 
@@ -29,11 +29,11 @@ The list is backed by a [ByteBuffer] containing precisely [length] times 8 bytes
 Int64List.fromList(List<int> elements)
 ```
 
-Creates a [Int64List] with the same length as the [elements] list and copies over the elements.
+创建一个与 [elements] 列表长度相同的 [Int64List]，并复制其中的元素。
 
-Values are truncated to fit in the list when they are copied, the same way storing values truncates them.
+复制时会对值进行截断以适配列表，方式与存储值时的截断方式相同。
 
-The list is backed by a [ByteBuffer] containing precisely `elements.length` times 8 bytes.
+该列表基于一个恰好包含 `elements.length` 乘以 8 个字节的 [ByteBuffer]。
 
 ### sublistView
 
@@ -41,19 +41,19 @@ The list is backed by a [ByteBuffer] containing precisely `elements.length` time
 Int64List.sublistView(TypedData data, [int start = 0, int? end])
 ```
 
-Creates an [Int64List] view on a range of elements of [data].
+为 [data] 的某个元素范围创建一个 [Int64List] 视图。
 
-Creates a view on the range of `data.buffer` which corresponds to the elements of [data] from [start] until [end]. If [data] is a typed data list, like [Uint16List], then the view is on the bytes of the elements with indices from [start] until [end]. If [data] is a [ByteData], it's treated like a list of bytes.
+为 `data.buffer` 中对应 [data] 从 [start] 到 [end] 之间元素的范围创建一个视图。如果 [data] 是类型化数据列表（如 [Uint16List]），则该视图作用于索引从 [start] 到 [end] 的这些元素所占的字节；如果 [data] 是 [ByteData]，则将其视为字节列表处理。
 
-If provided, [start] and [end] must satisfy
+如果提供了 [start] 和 [end]，则二者必须满足
 
 0 &le; `start` &le; `end` &le; _elementCount_
 
-where _elementCount_ is the number of elements in [data], which is the same as the [List.length] of a typed data list.
+其中 _elementCount_ 是 [data] 中的元素个数，对于类型化数据列表，该值与 [List.length] 相同。
 
-If omitted, [start] defaults to zero and [end] to _elementCount_.
+如果省略，[start] 默认值为 0，[end] 默认值为 _elementCount_。
 
-The start and end indices of the range of bytes being viewed must be multiples of eight.
+所查看字节范围的起始和结束索引必须是 8 的倍数。
 
 ### view
 
@@ -61,27 +61,27 @@ The start and end indices of the range of bytes being viewed must be multiples o
 Int64List.view(ByteBuffer buffer, [int offsetInBytes = 0, int? length])
 ```
 
-Creates an [Int64List] _view_ of the specified region in [buffer].
+创建 [buffer] 中指定区域的 [Int64List] _视图_。
 
-Changes in the [Int64List] will be visible in the byte buffer and vice versa. If the [offsetInBytes] index of the region is not specified, it defaults to zero (the first byte in the byte buffer). If the length is not provided, the view extends to the end of the byte buffer.
+对 [Int64List] 所做的更改会反映到字节缓冲区中，反之亦然。如果未指定该区域的 [offsetInBytes] 索引，则默认值为 0（即字节缓冲区中的第一个字节）；如果未提供长度，则该视图将延伸到字节缓冲区的末尾。
 
-The [offsetInBytes] and [length] must be non-negative, and [offsetInBytes] + ([length] * [bytesPerElement]) must be less than or equal to the length of [buffer].
+[offsetInBytes] 和 [length] 都不能为负数，并且 [offsetInBytes] + ([length] * [bytesPerElement]) 必须小于或等于 [buffer] 的长度。
 
-The [offsetInBytes] must be a multiple of [bytesPerElement].
+[offsetInBytes] 必须是 [bytesPerElement] 的倍数。
 
-Note that when creating a view from a [TypedData] list or byte data, that list or byte data may itself be a view on a larger buffer with a [TypedData.offsetInBytes] greater than zero. Merely doing `Int64List.view(other.buffer, 0, count)` may not point to the bytes you intended. Instead you may need to do:
+请注意，从 [TypedData] 列表或字节数据创建视图时，该列表或字节数据本身可能就是某个更大缓冲区上的一个视图，且其 [TypedData.offsetInBytes] 大于 0。仅仅执行 `Int64List.view(other.buffer, 0, count)` 可能无法指向你想要的字节。此时你可能需要改为：
 
 ```dart
 Int64List.view(other.buffer, other.offsetInBytes, count)
 ```
 
-Alternatively, use [Int64List.sublistView] which includes this computation:
+或者，也可以使用 [Int64List.sublistView]，它已经包含了这一计算：
 
 ```dart
 Int64List.sublistView(other, 0, count);
 ```
 
-(The third argument is an end index rather than a length, so if you start from a position greater than zero, you need not reduce the count correspondingly).
+（第三个参数是结束索引而不是长度，所以如果起始位置大于 0，也不需要相应地减少 count）。
 
 ## 实例方法
 
@@ -91,7 +91,7 @@ Int64List.sublistView(other, 0, count);
 Int64List asUnmodifiableView()
 ```
 
-A read-only view of this [Int64List].
+此 [Int64List] 的只读视图。
 
 ### sublist
 
@@ -99,9 +99,9 @@ A read-only view of this [Int64List].
 Int64List sublist(int start, [int? end])
 ```
 
-Creates a new list containing the elements between [start] and [end].
+创建一个新列表，包含 [start] 和 [end] 之间的元素。
 
-The new list is an `Int64List` containing the elements of this list at positions greater than or equal to [start] and less than [end] in the same order as they occur in this list.
+新列表是一个 `Int64List`，包含此列表中位置大于或等于 [start] 且小于 [end] 的元素，顺序与其在此列表中出现的顺序相同。
 
 ```dart
 var numbers = Int64List.fromList([0, 1, 2, 3, 4]);
@@ -109,10 +109,11 @@ print(numbers.sublist(1, 3)); // [1, 2]
 print(numbers.sublist(1, 3).runtimeType); // Int64List
 ```
 
-If [end] is omitted, it defaults to the [length] of this list.
+如果省略 [end]，则默认值为此列表的 [length]。
 
 ```dart
 print(numbers.sublist(1)); // [1, 2, 3, 4]
 ```
 
-The `start` and `end` positions must satisfy the relations 0 ≤ `start` ≤ `end` ≤ `this.length`. If `end` is equal to `start`, then the returned list is empty.
+`start` 和 `end` 的位置必须满足关系式 0 ≤ `start` ≤ `end` ≤ `this.length`。如果 `end` 等于 `start`，则返回的列表为空。
+</content>

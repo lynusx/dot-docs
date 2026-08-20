@@ -3,7 +3,7 @@ title: SocketException
 slug: SocketException-class
 ---
 
-Exception thrown when a socket operation fails.
+当套接字操作失败时抛出的异常。
 
 ## 构造函数
 
@@ -18,7 +18,7 @@ const SocketException(
 })
 ```
 
-Creates a [SocketException] with the provided values.
+使用提供的值创建一个 [SocketException]。
 
 ### closed
 
@@ -26,28 +26,28 @@ Creates a [SocketException] with the provided values.
 const SocketException.closed()
 ```
 
-Creates an exception reporting that a socket was used after it was closed.
+创建一个异常，报告套接字在关闭后仍被使用。
 
 ## 实例属性
 
 ### address
 
-The address of the socket giving rise to the exception.
+导致此异常的套接字地址。
 
-This is either the source or destination address of a socket, or it can be `null` if no socket end-point was involved in the cause of the exception.
+这是套接字的源地址或目标地址；如果异常的起因未涉及任何套接字端点，则可以为 `null`。
 
 ### message
 
-Description of the error.
+错误描述。
 
 ### osError
 
-The underlying OS error.
+底层操作系统错误。
 
-If this exception is not thrown due to an OS error, the value is `null`.
+如果此异常不是由操作系统错误引发的，则该值为 `null`。
 
 ### port
 
-The port of the socket giving rise to the exception.
+导致此异常的套接字端口。
 
-This is either the source or destination address of a socket, or it can be `null` if no socket end-point was involved in the cause of the exception.
+这是套接字的源地址或目标地址；如果异常的起因未涉及任何套接字端点，则可以为 `null`。

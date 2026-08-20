@@ -3,36 +3,36 @@ title: Native
 slug: Native-class
 ---
 
-Annotation binding an external declaration to its native implementation.
+将 `external` 声明绑定到其原生实现的注解。
 
-Can only be applied to `external` declarations of static and top-level functions and variables.
+只能应用于静态和顶层函数、变量的 `external` 声明。
 
-A [Native]-annotated `external` function is implemented by native code. The implementation is found in the native library denoted by [assetId]. Similarly, a [Native]-annotated `external` variable is implemented by reading from or writing to native memory.
+带有 [Native] 注解的 `external` 函数由原生代码实现，其实现位于 [assetId] 所指定的原生库中。类似地，带有 [Native] 注解的 `external` 变量通过读写原生内存来实现。
 
-The compiler and/or runtime provides a binding from [assetId] to native library, which depends on the target platform. The compiler/runtime can then resolve/lookup symbols (identifiers) against the native library, to find a native function or a native global variable, and bind an `external` Dart function or variable declaration to that native declaration. By default, the runtime expects a native symbol with the same name as the annotated function or variable in Dart. This can be overridden with the [symbol] parameter on the annotation.
+编译器和/或运行时提供从 [assetId] 到原生库的绑定，具体取决于目标平台。随后编译器/运行时可以在该原生库中解析/查找符号（标识符），找到对应的原生函数或原生全局变量，并将 `external` 的 Dart 函数或变量声明绑定到该原生声明。默认情况下，运行时期望原生符号与 Dart 中被注解的函数或变量同名，可以通过注解上的 [symbol] 参数覆盖这一默认行为。
 
-When used on a function, [T] must be a function type that represents the native function's parameter and return types. The parameter and return types must be subtypes of [NativeType].
+用于函数时，[T] 必须是表示该原生函数参数和返回值类型的函数类型，其参数和返回值类型必须是 [NativeType] 的子类型。
 
-When used on a variable, [T] must be a compatible native type. For example, an [int] field can be annotated with [Int32].
+用于变量时，[T] 必须是兼容的原生类型。例如，[int] 字段可以用 [Int32] 注解。
 
-If the type argument [T] is omitted in the `@Native` annotation, it is inferred from the static type of the declaration, which must meet the following constraints:
+如果在 `@Native` 注解中省略了类型参数 [T]，则会根据该声明的静态类型进行推断，且必须满足以下约束：
 
-For function or method declarations:
+对于函数或方法声明：
 
-- The return type must be one of the following:
+- 返回值类型必须是以下之一：
 - [Pointer]
 - `void`
-- Subtype of compound types, such as [Struct] or [Union]
-- The parameter types must be subtypes of compound types or [Pointer]
+- 复合类型的子类型，例如 [Struct] 或 [Union]
+- 参数类型必须是复合类型或 [Pointer] 的子类型
 
-For variable declarations, the type can be any of the following:
+对于变量声明，类型可以是以下任意一种：
 
 - [Pointer]
-- Subtype of compound types, such as [Struct] or [Union]
+- 复合类型的子类型，例如 [Struct] 或 [Union]
 
-For native global variables that cannot be reassigned, a `final` variable in Dart or a getter can be used to prevent modifications to the native field.
+对于不可重新赋值的原生全局变量，可以在 Dart 中使用 `final` 变量或获取器，以防止对该原生字段进行修改。
 
-Example:
+示例：
 
 ```dart template:top
 @Native<Int64 Function(Int64, Int64)>()
@@ -48,11 +48,11 @@ external int aGlobalInt;
 external final Pointer<Char> aGlobalString;
 ```
 
-Calling a `@Native` function, as well as reading or writing to a `@Native` variable, will try to resolve the [symbol] in (in the order): 1. the provided or default [assetId], 2. the native resolver set with `Dart_SetFfiNativeResolver` in `dart_api.h`, and 3. the current process.
+调用 `@Native` 函数，以及读写 `@Native` 变量时，会按以下顺序尝试解析 [symbol]：1. 指定的或默认的 [assetId]；2. 通过 `dart_api.h` 中的 `Dart_SetFfiNativeResolver` 设置的原生解析器；3. 当前进程。
 
-At least one of those three _must_ provide a binding for the symbol, otherwise the method call or the variable access fails.
+这三者中**必须**至少有一个能为该符号提供绑定，否则方法调用或变量访问会失败。
 
-NOTE: This is an experimental feature and may change in the future.
+注意：这是一项实验性功能，未来可能发生变化。
 
 ## 静态方法
 
@@ -62,18 +62,18 @@ NOTE: This is an experimental feature and may change in the future.
 Pointer<T> addressOf(@DartRepresentationOf('T') Object native)
 ```
 
-The native address of the implementation of [native].
+[native] 实现的原生地址。
 
-When calling this function, the argument for [native] must be an expression denoting a variable or function declaration which is annotated with [Native]. For a variable declaration, the type [T] must be the same native type as the type argument to that `@Native` annotation. For a function declaration, the type [T] must be `NativeFunction<F>` where `F` was the type argument to that `@Native` annotation.
+调用此函数时，[native] 参数必须是表示带有 [Native] 注解的变量或函数声明的表达式。对于变量声明，类型 [T] 必须与该 `@Native` 注解的类型参数使用相同的原生类型。对于函数声明，类型 [T] 必须是 `NativeFunction<F>`，其中 `F` 是该 `@Native` 注解的类型参数。
 
-For example, for a native C library exposing a function:
+例如，对于暴露某函数的原生 C 库：
 
 ```C
 #include <stdint.h>
 int64_t sum(int64_t a, int64_t b) { return a + b; }
 ```
 
-The following code binds `sum` to a Dart function declaration, and extracts the address of the native `sum` implementation:
+以下代码将 `sum` 绑定到一个 Dart 函数声明，并提取原生 `sum` 实现的地址：
 
 ```dart
 import 'dart:ffi';
@@ -88,13 +88,13 @@ void main() {
 }
 ```
 
-Similarly, for a native C library exposing a global variable:
+类似地，对于暴露某全局变量的原生 C 库：
 
 ```C
 const char* myString;
 ```
 
-The following code binds `myString` to a top-level variable in Dart, and extracts the address of the underlying native field:
+以下代码将 `myString` 绑定到 Dart 中的一个顶层变量，并提取底层原生字段的地址：
 
 ```dart
 import 'dart:ffi';
@@ -103,9 +103,8 @@ import 'dart:ffi';
 external Pointer<Char> myString;
 
 void main() {
-  // This pointer points to the memory location where the loader has
-  // placed the `myString` global itself. To get the string value, read
-  // the myString field directly.
+  // 该指针指向加载器放置 `myString` 全局变量本身的内存位置。
+  // 要获取字符串值，需直接读取 myString 字段。
   Pointer<Pointer<Char>> addressMyString = Native.addressOf(myString);
 }
 ```
@@ -114,18 +113,18 @@ void main() {
 
 ### assetId
 
-The ID of the asset in which [symbol] is resolved, if not using the default.
+若未使用默认值，则表示解析 [symbol] 所在资源（asset）的 ID。
 
-If no asset name is specified, the default is to use an asset ID specified using an [DefaultAsset] annotation on the current library's `library` declaration, and if there is no [DefaultAsset] annotation on the current library, the library's URI (as a string) is used instead.
+如果未指定资源名称，则默认使用当前库的 `library` 声明上通过 [DefaultAsset] 注解指定的资源 ID；如果当前库上没有 [DefaultAsset] 注解，则改用该库的 URI（作为字符串）。
 
-Example (file `package:a/a.dart`):
+示例（文件 `package:a/a.dart`）：
 
 ```dart template:top
 @Native<Int64 Function(Int64, Int64)>()
 external int sum(int a, int b);
 ```
 
-Example 2 (file `package:a/a.dart`):
+示例 2（文件 `package:a/a.dart`）：
 
 ```dart template:none
 @DefaultAsset('package:a/a.dart')
@@ -137,45 +136,45 @@ import 'dart:ffi';
 external int sum(int a, int b);
 ```
 
-Example 3 (file `package:a/a.dart`):
+示例 3（文件 `package:a/a.dart`）：
 
 ```dart template:top
 @Native<Int64 Function(Int64, Int64)>(assetId: 'package:a/a.dart')
 external int sum(int a, int b);
 ```
 
-The above three examples are all equivalent.
+以上三个示例完全等价。
 
-Prefer using the library URI as an asset name over specifying it. Prefer using an [DefaultAsset] on the `library` declaration over specifying the asset name in a [Native] annotation.
+相比显式指定资源名称，优先使用库的 URI 作为资源名称；相比在 [Native] 注解中指定资源名称，优先在 `library` 声明上使用 [DefaultAsset]。
 
 ### isLeaf
 
-Whether the function is a leaf function.
+该函数是否为叶子函数（leaf function）。
 
-Leaf functions are small, short-running, non-blocking functions which are not allowed to call back into Dart or use any Dart VM APIs. Leaf functions are invoked bypassing some of the heavier parts of the standard Dart-to-Native calling sequence which reduces the invocation overhead, making leaf calls faster than non-leaf calls. However, this implies that a thread executing a leaf function can't cooperate with the Dart runtime. A long running or blocking leaf function will delay any operation which requires synchronization between all threads associated with an isolate group until after the leaf function returns. For example, if one isolate in a group is trying to perform a GC and a second isolate is blocked in a leaf call, then the first isolate will have to pause and wait until this leaf call returns.
+叶子函数是体量小、运行时间短、非阻塞的函数，不允许回调进 Dart 或使用任何 Dart VM API。调用叶子函数时会绕过标准 Dart 到原生调用流程中较重的部分，从而降低调用开销，使叶子调用比非叶子调用更快。但这也意味着执行叶子函数的线程无法与 Dart 运行时协作。一个运行时间长或阻塞的叶子函数，会延迟所有需要在某个 Isolate 组内全部线程间同步的操作，直到该叶子函数返回为止。例如，如果一个组内的某个 Isolate 正在尝试执行 GC，而另一个 Isolate 阻塞在某个叶子调用中，则前者必须暂停并等待，直到该叶子调用返回。
 
-This value has no meaning for native fields.
+该值对原生字段没有意义。
 
 ### symbol
 
-The native symbol to be resolved, if not using the default.
+若未使用默认值，则表示待解析的原生符号。
 
-If not specified, the default symbol used for native function lookup is the annotated function's name.
+如果未指定，用于原生函数查找的默认符号即为被注解函数的名称。
 
-Example:
+示例：
 
 ```dart template:top
 @Native<Int64 Function(Int64, Int64)>()
 external int sum(int a, int b);
 ```
 
-Example 2:
+示例 2：
 
 ```dart template:top
 @Native<Int64 Function(Int64, Int64)>(symbol: 'sum')
 external int sum(int a, int b);
 ```
 
-The above two examples are equivalent.
+以上两个示例完全等价。
 
-Prefer omitting the [symbol] when possible.
+尽可能省略 [symbol]。

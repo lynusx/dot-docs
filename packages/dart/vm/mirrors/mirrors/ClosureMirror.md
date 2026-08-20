@@ -3,22 +3,22 @@ title: ClosureMirror
 slug: ClosureMirror-class
 ---
 
-A [ClosureMirror] reflects a closure.
+[ClosureMirror] 反映一个闭包。
 
-A [ClosureMirror] provides the ability to execute its reflectee and introspect its function.
+[ClosureMirror] 提供了执行其所对应对象以及内省其函数的能力。
 
 ## 实例属性
 
 ### function
 
 no setter
-A mirror on the function associated with this closure.
+与此闭包关联的函数的镜像。
 
-The function associated with an implicit closure of a function is that function.
+函数的隐式闭包所关联的函数就是该函数本身。
 
-The function associated with an instance of a class that has a [:call:] method is that [:call:] method.
+具有 [:call:] 方法的类的实例所关联的函数就是该 [:call:] 方法。
 
-A Dart implementation might choose to create a class for each closure expression, in which case [:function:] would be the same as [:type.declarations[#call]:]. But the Dart language model does not require this. A more typical implementation involves a single closure class for each type signature, where the call method dispatches to a function held in the closure rather the call method directly implementing the closure body. So one cannot rely on closures from distinct closure expressions having distinct classes ([:type:]), but one can rely on them having distinct functions ([:function:]).
+Dart 实现可以选择为每个闭包表达式创建一个类，在这种情况下 [:function:] 将与 [:type.declarations[#call]:] 相同。但 Dart 语言模型并不要求如此。更典型的实现是为每种类型签名使用单一的闭包类，其调用方法会分派到闭包中持有的函数，而不是由调用方法直接实现闭包体。因此不能依赖来自不同闭包表达式的闭包拥有不同的类（[:type:]），但可以依赖它们拥有不同的函数（[:function:]）。
 
 ## 实例方法
 
@@ -31,14 +31,14 @@ InstanceMirror apply(
 ])
 ```
 
-Executes the closure and returns a mirror on the result.
+执行该闭包并返回其结果的镜像。
 
-Let _f_ be the closure reflected by this mirror, let _a1, ..., an_ be the elements of [positionalArguments], let _k1, ..., km_ be the identifiers denoted by the elements of [namedArguments].keys, and let _v1, ..., vm_ be the elements of [namedArguments].values.
+设 _f_ 为此镜像所反映的闭包，设 _a1, ..., an_ 为 [positionalArguments] 的元素，设 _k1, ..., km_ 为 [namedArguments].keys 各元素所表示的标识符，设 _v1, ..., vm_ 为 [namedArguments].values 的元素。
 
-Then this method will perform the method invocation _f(a1, ..., an, k1: v1, ..., km: vm)_.
+那么此方法将执行方法调用 _f(a1, ..., an, k1: v1, ..., km: vm)_。
 
-If the invocation returns a result _r_, this method returns the result of calling [reflect]\(_r_\).
+如果调用返回结果 _r_，此方法返回调用 [reflect]\(_r_\) 的结果。
 
-If the invocation causes a compilation error, the effect is the same as if a non-reflective compilation error had been encountered.
+如果调用导致编译错误，效果与遇到非反射式编译错误相同。
 
-If the invocation throws an exception _e_ (that it does not catch), this method throws _e_.
+如果调用抛出了未被捕获的异常 _e_，此方法会抛出 _e_。

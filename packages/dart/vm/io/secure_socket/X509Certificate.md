@@ -3,21 +3,21 @@ title: X509Certificate
 slug: X509Certificate-class
 ---
 
-X509Certificate represents an SSL certificate, with accessors to get the fields of the certificate.
+X509Certificate 表示一个 SSL 证书，提供访问器以获取证书的各个字段。
 
 ## 实例属性
 
 ### der
 
-no setter
-The DER encoded bytes of the certificate.
+无设置方法
+证书经 DER 编码后的字节数据。
 
 ### pem
 
-no setter
-The PEM encoded String of the certificate.
+无设置方法
+证书经 PEM 编码后的字符串。
 
 ### sha1
 
-no setter
-The SHA1 hash of the certificate.
+无设置方法
+证书的 SHA1 哈希值。

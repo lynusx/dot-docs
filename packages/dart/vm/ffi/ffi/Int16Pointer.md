@@ -3,18 +3,18 @@ title: Int16Pointer
 slug: Int16Pointer-extension
 ---
 
-Extension on [Pointer] specialized for the type argument [Int16].
+在 [Pointer] 上针对类型实参 [Int16] 特化的扩展。
 
 ## 实例属性
 
 ### value
 
-no setter
-The 16-bit two's complement integer at [address].
+无 setter
+位于 [address] 处的 16 位二进制补码整数。
 
-A Dart integer is truncated to 16 bits (as if by `.toSigned(16)`) before being stored, and the 16-bit value is sign-extended when it is loaded.
+存储前，Dart 整数会被截断为 16 位（如同调用 `.toSigned(16)`）；加载时，该 16 位值会被符号扩展。
 
-The [address] must be 2-byte aligned.
+[address] 必须按 2 字节对齐。
 
 ## 实例方法
 
@@ -28,15 +28,15 @@ Int16List asTypedList(
 })
 ```
 
-Creates a typed list view backed by memory in the address space.
+创建一个由该地址空间内存支持的类型化列表视图。
 
-The returned view will allow access to the memory range from [address] to `address + sizeOf<Int16>() * length`.
+返回的视图允许访问从 [address] 到 `address + sizeOf<Int16>() * length` 的内存范围。
 
-The user has to ensure the memory range is accessible while using the returned list.
+调用方必须确保在使用返回的列表期间该内存范围可访问。
 
-If provided, [finalizer] will be run on the pointer once the typed list is GCed. If provided, [token] will be passed to [finalizer], otherwise the this pointer itself will be passed.
+如果提供了 [finalizer]，它会在该类型化列表被垃圾回收后针对该指针运行。如果提供了 [token]，它会被传递给 [finalizer]；否则会传递该指针本身。
 
-The [address] must be 2-byte aligned.
+[address] 必须按 2 字节对齐。
 
 ### elementAt
 
@@ -44,7 +44,7 @@ The [address] must be 2-byte aligned.
 Pointer<Int16> elementAt(int index)
 ```
 
-Pointer arithmetic (takes element size into account).
+指针运算（会考虑元素大小）。
 
 ## 操作符
 
@@ -54,11 +54,11 @@ Pointer arithmetic (takes element size into account).
 Pointer<Int16> operator +(int offset)
 ```
 
-A pointer to the [offset]th [Int16] after this one.
+指向此指针之后第 [offset] 个 [Int16] 的指针。
 
-Returns a pointer to the [Int16] whose address is [offset] times the size of `Int16` after the address of this pointer. That is `(this + offset).address == this.address + offset * sizeOf<Int16>()`.
+返回一个指针，其地址是此指针地址加上 `offset` 乘以 `Int16` 的大小。即 `(this + offset).address == this.address + offset * sizeOf<Int16>()`。
 
-Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for setting.
+同样，`(this + offset).value` 等价于 `this[offset]`，赋值同理。
 
 ### -
 
@@ -66,13 +66,13 @@ Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for 
 Pointer<Int16> operator -(int offset)
 ```
 
-A pointer to the [offset]th [Int16] before this one.
+指向此指针之前第 [offset] 个 [Int16] 的指针。
 
-Equivalent to `this + (-offset)`.
+等价于 `this + (-offset)`。
 
-Returns a pointer to the [Int16] whose address is [offset] times the size of `Int16` before the address of this pointer. That is, `(this - offset).address == this.address - offset * sizeOf<Int16>()`.
+返回一个指针，其地址是此指针地址减去 `offset` 乘以 `Int16` 的大小。即 `(this - offset).address == this.address - offset * sizeOf<Int16>()`。
 
-Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly for setting,
+同样，`(this - offset).value` 等价于 `this[-offset]`，赋值同理。
 
 ### []
 
@@ -80,11 +80,11 @@ Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly fo
 int operator [](int index)
 ```
 
-The 16-bit two's complement integer at `address + sizeOf<Int16>() * index`.
+位于 `address + sizeOf<Int16>() * index` 处的 16 位二进制补码整数。
 
-A Dart integer is truncated to 16 bits (as if by `.toSigned(16)`) before being stored, and the 16-bit value is sign-extended when it is loaded.
+存储前，Dart 整数会被截断为 16 位（如同调用 `.toSigned(16)`）；加载时，该 16 位值会被符号扩展。
 
-The [address] must be 2-byte aligned.
+[address] 必须按 2 字节对齐。
 
 ### []=
 
@@ -92,8 +92,8 @@ The [address] must be 2-byte aligned.
 void operator []=(int index, int value)
 ```
 
-The 16-bit two's complement integer at `address + sizeOf<Int16>() * index`.
+位于 `address + sizeOf<Int16>() * index` 处的 16 位二进制补码整数。
 
-A Dart integer is truncated to 16 bits (as if by `.toSigned(16)`) before being stored, and the 16-bit value is sign-extended when it is loaded.
+存储前，Dart 整数会被截断为 16 位（如同调用 `.toSigned(16)`）；加载时，该 16 位值会被符号扩展。
 
-The [address] must be 2-byte aligned.
+[address] 必须按 2 字节对齐。

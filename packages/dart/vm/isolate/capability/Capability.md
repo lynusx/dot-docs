@@ -3,13 +3,13 @@ title: Capability
 slug: Capability-class
 ---
 
-An unforgeable object that comes back as equal when passed through other isolates.
+一个不可伪造的对象，经其他 `Isolate` 传递后返回时仍与原对象相等。
 
-Sending a capability object to another isolate, and getting it back, will produce an object that is equal to the original. There is no other way to create objects equal to a capability object.
+将一个 capability 对象发送到另一个 `Isolate`，再取回时，得到的对象会与原始对象相等。除此之外没有其他方式能创建与某个 capability 对象相等的对象。
 
-Capabilities can be used as access guards. An isolate can receive requests for operations from other isolates, but only allow them if the request contains the correct capability object. This allows exposing the same interface to multiple clients, but restricting some operations to only those clients that have also been given the corresponding capability.
+capability 可用作访问守卫。一个 `Isolate` 可以接收来自其他 `Isolate` 的操作请求，但只有当请求携带正确的 capability 对象时才允许执行。这样便可以向多个客户端暴露同一接口，同时将部分操作限制为仅供已获得对应 capability 的客户端使用。
 
-Capabilities can be used inside a single isolate, but they have no advantage over just using `Object()` to create a unique object, and it offers no real security against other code running in the same isolate.
+capability 也可以在单个 `Isolate` 内部使用，但相比直接用 `Object()` 创建一个唯一对象并无优势，而且对同一 `Isolate` 内运行的其他代码也起不到真正的安全防护作用。
 
 ## 构造函数
 
@@ -19,4 +19,4 @@ Capabilities can be used inside a single isolate, but they have no advantage ove
 Capability()
 ```
 
-Create a new unforgeable capability object.
+创建一个新的不可伪造的 capability 对象。

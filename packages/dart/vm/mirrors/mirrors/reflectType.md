@@ -7,10 +7,10 @@ slug: reflectType-function
 TypeMirror reflectType(Type key, [List<Type>? typeArguments])
 ```
 
-Reflects the type represented by [key].
+反映 [key] 所表示的类型。
 
-If [key] is not an instance of [Type], then this function throws an [ArgumentError].
+如果 [key] 不是 [Type] 的实例，则此函数抛出 [ArgumentError]。
 
-Optionally takes a list of [typeArguments] for generic classes. If the list is provided, then the [key] must be a generic class type, and the number of the provided type arguments must be equal to the number of type variables declared by the class.
+可选择为泛型类传入 [typeArguments] 列表。如果提供了该列表，则 [key] 必须是泛型类类型，且提供的类型参数数量必须等于该类所声明的类型变量数量。
 
-Note that since one cannot obtain a [Type] object from another isolate, this function can only be used to obtain type mirrors on types of the current isolate.
+请注意，由于无法从另一个 Isolate 获取 [Type] 对象，此函数只能用于获取当前 Isolate 中类型的类型镜像。

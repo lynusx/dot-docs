@@ -3,6 +3,6 @@ title: SizedNativeType
 slug: SizedNativeType-class
 ---
 
-A [NativeType] with a known size.
+一种大小已知的 [NativeType]。
 
-Sized native types can be used in [sizeOf] and [AllocatorAlloc.call].
+大小已知的原生类型可用于 [sizeOf] 和 [AllocatorAlloc.call]。

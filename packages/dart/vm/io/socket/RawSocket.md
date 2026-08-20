@@ -3,11 +3,11 @@ title: RawSocket
 slug: RawSocket-class
 ---
 
-A TCP connection.
+一个 TCP 连接。
 
-A _socket connection_ connects a _local_ socket to a _remote_ socket. Data, as [Uint8List]s, is received by the local socket and made available by the [read] method, and can be sent to the remote socket through the [write] method.
+一个 _套接字连接_ 将一个 _本地_ 套接字连接到一个 _远程_ 套接字。本地套接字接收到的数据以 [Uint8List] 形式呈现，通过 [read] 方法获取，并可通过 [write] 方法发送给远程套接字。
 
-The [Stream] interface of this class provides event notification about when a certain change has happened, for example when data has become available ([RawSocketEvent.read]) or when the remote end has stopped listening ([RawSocketEvent.closed]).
+此类的 [Stream] 接口提供有关某种变化何时发生的事件通知，例如数据已可用（[RawSocketEvent.read]）或远端已停止监听（[RawSocketEvent.closed]）。
 
 ## 静态方法
 
@@ -23,17 +23,17 @@ Future<RawSocket> connect(
 })
 ```
 
-Creates a new socket connection to the host and port.
+创建一个到指定主机和端口的新套接字连接。
 
-Returns a [Future] that will complete with either a [RawSocket] once connected, or an error if the host-lookup or connection failed.
+返回一个 [Future]：连接成功后以 [RawSocket] 完成，如果主机查询或连接失败则以错误完成。
 
-The [host] can either be a [String] or an [InternetAddress]. If [host] is a [String], [connect] will perform a [InternetAddress.lookup] and try all returned [InternetAddress]es, until connected. If IPv4 and IPv6 addresses are both available then connections over IPv4 are preferred. If no connection can be established then the error from the first failing connection is returned.
+[host] 可以是 [String] 或 [InternetAddress]。如果 [host] 是 [String]，[connect] 会执行一次 [InternetAddress.lookup]，并依次尝试返回的所有 [InternetAddress]，直到连接成功为止。如果 IPv4 和 IPv6 地址都可用，则优先通过 IPv4 建立连接。如果始终无法建立连接，则返回第一次连接失败时的错误。
 
-The argument [sourceAddress] can be used to specify the local address to bind when making the connection. The [sourceAddress] can either be a [String] or an [InternetAddress]. If a [String] is passed it must hold a numeric IP address.
+参数 [sourceAddress] 可用于指定建立连接时要绑定的本地地址。[sourceAddress] 可以是 [String] 或 [InternetAddress]。如果传入的是 [String]，它必须是一个数字形式的 IP 地址。
 
-The [sourcePort] defines the local port to bind to. If [sourcePort] is not specified or zero, a port will be chosen.
+[sourcePort] 定义要绑定的本地端口。如果未指定 [sourcePort] 或其值为 0，则会自动选择一个端口。
 
-The argument [timeout] is used to specify the maximum allowed time to wait for a connection to be established. If [timeout] is longer than the system level timeout duration, a timeout may occur sooner than specified in [timeout]. On timeout, a [SocketException] is thrown and all ongoing connection attempts to [host] are cancelled.
+参数 [timeout] 用于指定等待建立连接的最长允许时间。如果 [timeout] 超过系统级别的超时时长，超时可能会比 [timeout] 指定的时间更早发生。超时后会抛出 [SocketException]，并取消所有正在进行的、针对 [host] 的连接尝试。
 
 ### startConnect
 
@@ -46,47 +46,47 @@ Future<ConnectionTask<RawSocket>> startConnect(
 })
 ```
 
-Like [connect], but returns a [Future] that completes with a [ConnectionTask] that can be cancelled if the [RawSocket] is no longer needed.
+类似 [connect]，但返回一个以 [ConnectionTask] 完成的 [Future]；如果不再需要该 [RawSocket]，可以取消该任务。
 
 ## 实例属性
 
 ### address
 
 no setter
-The [InternetAddress] used to connect this socket.
+用于连接此套接字的 [InternetAddress]。
 
-Throws a [SocketException] if the socket is closed.
+如果套接字已关闭，则抛出 [SocketException]。
 
 ### port
 
 no setter
-The port used by this socket.
+此套接字使用的端口。
 
-Throws a [SocketException] if the socket is closed.
+如果套接字已关闭，则抛出 [SocketException]。
 
 ### readEventsEnabled
 
-Set or get, if the [RawSocket] should listen for [RawSocketEvent.read] and [RawSocketEvent.readClosed] events. Default is `true`.
+设置或获取 [RawSocket] 是否应监听 [RawSocketEvent.read] 和 [RawSocketEvent.readClosed] 事件。默认值为 `true`。
 
-Warning: setting [readEventsEnabled] to `false` might prevent socket from fully closing when [SocketDirection.receive] and [SocketDirection.send] directions are shutdown independently. See [shutdown] for more details.
+警告：如果 [SocketDirection.receive] 和 [SocketDirection.send] 方向被分别独立关闭，将 [readEventsEnabled] 设为 `false` 可能会导致套接字无法完全关闭。详见 [shutdown]。
 
 ### remoteAddress
 
 no setter
-The remote [InternetAddress] connected to by this socket.
+此套接字所连接的远程 [InternetAddress]。
 
-Throws a [SocketException] if the socket is closed.
+如果套接字已关闭，则抛出 [SocketException]。
 
 ### remotePort
 
 no setter
-The remote port connected to by this socket.
+此套接字所连接的远程端口。
 
-Throws a [SocketException] if the socket is closed.
+如果套接字已关闭，则抛出 [SocketException]。
 
 ### writeEventsEnabled
 
-Set or get, if the [RawSocket] should listen for [RawSocketEvent.write] events. Default is `true`. This is a one-shot listener, and writeEventsEnabled must be set to true again to receive another write event.
+设置或获取 [RawSocket] 是否应监听 [RawSocketEvent.write] 事件。默认值为 `true`。这是一个一次性监听器，必须再次将 writeEventsEnabled 设为 true 才能接收下一次写事件。
 
 ## 实例方法
 
@@ -96,7 +96,7 @@ Set or get, if the [RawSocket] should listen for [RawSocketEvent.write] events. 
 int available()
 ```
 
-The number of received and non-read bytes in the socket that can be read.
+套接字中已接收但尚未读取、可供读取的字节数。
 
 ### close
 
@@ -104,11 +104,11 @@ The number of received and non-read bytes in the socket that can be read.
 Future<RawSocket> close()
 ```
 
-Closes the socket.
+关闭套接字。
 
-Returns a future that completes with this socket when the underlying connection is completely destroyed.
+返回一个 future，在底层连接被完全销毁后以此套接字完成。
 
-Calling [close] will never throw an exception and calling it several times is supported. Calling [close] can result in a [RawSocketEvent.readClosed] event.
+调用 [close] 永远不会抛出异常，且支持多次调用。调用 [close] 可能会触发一个 [RawSocketEvent.readClosed] 事件。
 
 ### getRawOption
 
@@ -116,13 +116,13 @@ Calling [close] will never throw an exception and calling it several times is su
 Uint8List getRawOption(RawSocketOption option)
 ```
 
-Reads low level information about the [RawSocket].
+读取有关 [RawSocket] 的底层信息。
 
-See [RawSocketOption] for available options.
+可用选项参见 [RawSocketOption]。
 
-Returns the [RawSocketOption.value] on success.
+成功时返回 [RawSocketOption.value]。
 
-Throws an [OSError] on failure.
+失败时抛出 [OSError]。
 
 ### read
 
@@ -130,9 +130,9 @@ Throws an [OSError] on failure.
 Uint8List? read([int? len])
 ```
 
-Read up to [len] bytes from the socket.
+从套接字中最多读取 [len] 个字节。
 
-This function is non-blocking and will only return data if data is available. The number of bytes read can be less than [len] if fewer bytes are available for immediate reading. If no data is available `null` is returned.
+此函数是非阻塞的，只有在有数据可用时才会返回数据。如果可立即读取的字节数少于 [len]，则实际读取的字节数会更少。如果没有可用数据，则返回 `null`。
 
 ### readMessage
 
@@ -140,17 +140,17 @@ This function is non-blocking and will only return data if data is available. Th
 SocketMessage? readMessage([int? count])
 ```
 
-Reads a message containing up to [count] bytes from the socket.
+从套接字中读取一条最多包含 [count] 个字节的消息。
 
-This function differs from [read] in that it will also return any [SocketControlMessage] that have been sent.
+此函数与 [read] 的区别在于，它还会返回已发送的任何 [SocketControlMessage]。
 
-This function is non-blocking and will only return data if data is available. The number of bytes read can be less than [count] if fewer bytes are available for immediate reading. Length of data buffer in [SocketMessage] indicates number of bytes read.
+此函数是非阻塞的，只有在有数据可用时才会返回数据。如果可立即读取的字节数少于 [count]，则实际读取的字节数会更少。[SocketMessage] 中数据缓冲区的长度即表示实际读取的字节数。
 
-Returns `null` if no data is available.
+如果没有可用数据，则返回 `null`。
 
-Unsupported by [RawSecureSocket].
+[RawSecureSocket] 不支持此方法。
 
-Unsupported on Android, Fuchsia, Windows.
+在 Android、Fuchsia、Windows 上不受支持。
 
 ### sendMessage
 
@@ -163,23 +163,23 @@ int sendMessage(
 ])
 ```
 
-Writes socket control messages and data bytes to the socket.
+向套接字写入套接字控制消息和数据字节。
 
-Writes [controlMessages] and up to [count] bytes of [data], starting at [offset], to the socket. If [count] is not provided, as many bytes as possible are written. Use [write] instead if no control messages are required to be sent.
+将 [controlMessages] 以及从 [offset] 开始、最多 [count] 个字节的 [data] 写入套接字。如果未提供 [count]，则会尽可能多地写入字节。如果不需要发送控制消息，请改用 [write]。
 
-When sent control messages are received, they are retained until the next call to [readMessage], where all currently available control messages are provided as part of the returned [SocketMessage]. Calling [read] will read only data bytes, and will not affect control messages.
+发送的控制消息被接收后会一直保留，直到下一次调用 [readMessage]，届时所有当前可用的控制消息都会作为返回的 [SocketMessage] 的一部分提供。调用 [read] 只会读取数据字节，不会影响控制消息。
 
-The [count] must be positive (greater than zero).
+[count] 必须为正数（大于零）。
 
-Returns the number of bytes written, which cannot be greater than [count], nor greater than `data.length - offset`. Return value of zero indicates that control messages were not sent.
+返回实际写入的字节数，该值不会大于 [count]，也不会大于 `data.length - offset`。返回值为零表示控制消息未被发送。
 
-This function is non-blocking and will only write data if buffer space is available in the socket.
+此函数是非阻塞的，只有在套接字中有可用缓冲区空间时才会写入数据。
 
-Throws an [OSError] if message could not be sent out.
+如果消息发送失败，则抛出 [OSError]。
 
-Unsupported by [RawSecureSocket].
+[RawSecureSocket] 不支持此方法。
 
-Unsupported on Android, Fuchsia, Windows.
+在 Android、Fuchsia、Windows 上不受支持。
 
 ### setOption
 
@@ -187,11 +187,11 @@ Unsupported on Android, Fuchsia, Windows.
 bool setOption(SocketOption option, bool enabled)
 ```
 
-Customize the [RawSocket].
+自定义 [RawSocket] 的行为。
 
-See [SocketOption] for available options.
+可用选项参见 [SocketOption]。
 
-Returns `true` if the option was set successfully, `false` otherwise.
+如果选项设置成功则返回 `true`，否则返回 `false`。
 
 ### setRawOption
 
@@ -199,11 +199,11 @@ Returns `true` if the option was set successfully, `false` otherwise.
 void setRawOption(RawSocketOption option)
 ```
 
-Customizes the [RawSocket].
+自定义 [RawSocket] 的行为。
 
-See [RawSocketOption] for available options.
+可用选项参见 [RawSocketOption]。
 
-Throws an [OSError] on failure.
+失败时抛出 [OSError]。
 
 ### shutdown
 
@@ -211,11 +211,11 @@ Throws an [OSError] on failure.
 void shutdown(SocketDirection direction)
 ```
 
-Shuts down the socket in the [direction].
+在 [direction] 方向上关闭套接字。
 
-Calling [shutdown] will never throw an exception and calling it several times is supported. Calling shutdown with either [SocketDirection.both] or [SocketDirection.receive] can result in a [RawSocketEvent.readClosed] event.
+调用 [shutdown] 永远不会抛出异常，且支持多次调用。使用 [SocketDirection.both] 或 [SocketDirection.receive] 调用 shutdown 可能会触发一个 [RawSocketEvent.readClosed] 事件。
 
-Warning: [SocketDirection.receive] direction is only considered to be to be fully shutdown once all available data is drained and [RawSocketEvent.readClosed] is dispatched. Shutting down [SocketDirection.receive] and [SocketDirection.send] directions separately without draining the data will lead to socket staying around until the data is drained. This can happen if [readEventsEnabled] is set to `false` or if received data is not [read] in response to these events. This does not apply to shutting down both directions simultaneously using [SocketDirection.both] which will discard all received data instead.
+警告：只有在所有可用数据都被排空且已派发 [RawSocketEvent.readClosed] 之后，[SocketDirection.receive] 方向才被视为已完全关闭。如果在不排空数据的情况下分别关闭 [SocketDirection.receive] 和 [SocketDirection.send] 方向，套接字会一直保留，直到数据被排空为止。当 [readEventsEnabled] 被设为 `false`，或接收到的数据没有在响应这些事件时被 [read] 时，就可能出现这种情况。同时使用 [SocketDirection.both] 关闭两个方向则不受此限制，此时会直接丢弃所有已接收的数据。
 
 ### write
 
@@ -223,10 +223,10 @@ Warning: [SocketDirection.receive] direction is only considered to be to be full
 int write(List<int> buffer, [int offset = 0, int? count])
 ```
 
-Writes up to [count] bytes of the buffer from [offset] buffer offset to the socket.
+将缓冲区从 [offset] 偏移量开始的最多 [count] 个字节写入套接字。
 
-The number of successfully written bytes is returned. This function is non-blocking and will only write data if buffer space is available in the socket. This means that the number of successfully written bytes may be less than `count` or even 0.
+返回成功写入的字节数。此函数是非阻塞的，只有在套接字中有可用缓冲区空间时才会写入数据，这意味着实际成功写入的字节数可能小于 `count`，甚至可能为 0。
 
-Transmission of the buffer may be delayed unless [SocketOption.tcpNoDelay] is set with [RawSocket.setOption].
+除非通过 [RawSocket.setOption] 设置了 [SocketOption.tcpNoDelay]，否则缓冲区的传输可能会被延迟。
 
-The default value for [offset] is 0, and the default value for [count] is `buffer.length - offset`.
+[offset] 的默认值为 0，[count] 的默认值为 `buffer.length - offset`。

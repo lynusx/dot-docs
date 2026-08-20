@@ -3,7 +3,7 @@ title: WritePipe
 slug: WritePipe-class
 ---
 
-The "write" end of an [Pipe] created by [Pipe.create].
+由 [Pipe.create] 创建的 [Pipe] 的“写”端。
 
 ```dart
 final pipe = await Pipe.create();

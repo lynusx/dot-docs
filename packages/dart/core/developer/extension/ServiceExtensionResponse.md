@@ -3,9 +3,9 @@ title: ServiceExtensionResponse
 slug: ServiceExtensionResponse-class
 ---
 
-A response to a service protocol extension RPC.
+对服务协议扩展 RPC 的响应。
 
-If the RPC was successful, use [ServiceExtensionResponse.result], otherwise use [ServiceExtensionResponse.error].
+如果该 RPC 调用成功，使用 [ServiceExtensionResponse.result]；否则使用 [ServiceExtensionResponse.error]。
 
 ## 构造函数
 
@@ -15,9 +15,9 @@ If the RPC was successful, use [ServiceExtensionResponse.result], otherwise use 
 ServiceExtensionResponse.error(int errorCode, String errorDetail)
 ```
 
-Creates an error response to a service protocol extension RPC.
+为服务协议扩展 RPC 创建一个错误响应。
 
-Requires [errorCode] to be [invalidParams] or between [extensionErrorMin] and [extensionErrorMax]. Requires [errorDetail] to be a JSON object encoded as a string. When forming the JSON-RPC message [errorDetail] will be inlined directly.
+要求 [errorCode] 为 [invalidParams]，或介于 [extensionErrorMin] 和 [extensionErrorMax] 之间。要求 [errorDetail] 是一个编码为字符串的 JSON 对象。在构造 JSON-RPC 消息时，[errorDetail] 将被直接内联。
 
 ### result
 
@@ -25,41 +25,41 @@ Requires [errorCode] to be [invalidParams] or between [extensionErrorMin] and [e
 ServiceExtensionResponse.result(String result)
 ```
 
-Creates a successful response to a service protocol extension RPC.
+为服务协议扩展 RPC 创建一个成功响应。
 
-Requires [result] to be a JSON object encoded as a string. When forming the JSON-RPC message [result] will be inlined directly.
+要求 [result] 是一个编码为字符串的 JSON 对象。在构造 JSON-RPC 消息时，[result] 将被直接内联。
 
 ## 静态属性
 
 ### extensionError
 
-Generic extension error code.
+通用扩展错误代码。
 
 ### extensionErrorMax
 
-Maximum extension provided error code.
+扩展所能提供的最大错误代码。
 
 ### extensionErrorMin
 
-Minimum extension provided error code.
+扩展所能提供的最小错误代码。
 
 ### invalidParams
 
-Invalid method parameter(s) error code.
+无效的方法参数错误代码。
 
 ## 实例属性
 
 ### errorCode
 
-The error code associated with a failed service protocol extension RPC.
+与失败的服务协议扩展 RPC 关联的错误代码。
 
 ### errorDetail
 
-The details of a failed service protocol extension RPC.
+失败的服务协议扩展 RPC 的详细信息。
 
 ### result
 
-The result of a successful service protocol extension RPC.
+成功的服务协议扩展 RPC 的结果。
 
 ## 实例方法
 
@@ -69,4 +69,4 @@ The result of a successful service protocol extension RPC.
 bool isError()
 ```
 
-Determines if this response represents an error.
+判断此响应是否表示一个错误。

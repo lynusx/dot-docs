@@ -3,9 +3,9 @@ title: AsciiEncoder
 slug: AsciiEncoder-class
 ---
 
-Converts strings of only ASCII characters to bytes.
+将仅包含 ASCII 字符的字符串转换为字节。
 
-Example:
+示例：
 
 ```dart import:typed_data
 const asciiEncoder = AsciiEncoder();

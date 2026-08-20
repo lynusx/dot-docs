@@ -3,7 +3,7 @@ title: Link
 slug: Link-class
 ---
 
-References to filesystem links.
+对文件系统链接的引用。
 
 ## 构造函数
 
@@ -13,7 +13,7 @@ References to filesystem links.
 Link(String path)
 ```
 
-Creates a Link object.
+创建一个 Link 对象。
 
 ### fromUri
 
@@ -21,20 +21,20 @@ Creates a Link object.
 Link.fromUri(Uri uri)
 ```
 
-Creates a [Link] object.
+创建一个 [Link] 对象。
 
-If [path] is a relative path, it will be interpreted relative to the current working directory (see [Directory.current]), when used.
+如果 [path] 是相对路径，使用时会将其解释为相对于当前工作目录（参见 [Directory.current]）的路径。
 
-If [path] is an absolute path, it will be immune to changes to the current working directory.
+如果 [path] 是绝对路径，则不受当前工作目录变化的影响。
 
 ## 实例属性
 
 ### absolute
 
 no setter
-A [Link] instance whose path is the absolute path to this [Link].
+一个 [Link] 实例，其路径是此 [Link] 的绝对路径。
 
-The absolute path is computed by prefixing a relative path with the current working directory, or returning an absolute path unchanged.
+绝对路径的计算方式为：在相对路径前加上当前工作目录；若本身已是绝对路径，则原样返回。
 
 ## 实例方法
 
@@ -44,21 +44,21 @@ The absolute path is computed by prefixing a relative path with the current work
 Future<Link> create(String target, {bool recursive = false})
 ```
 
-Creates a symbolic link in the file system.
+在文件系统中创建一个符号链接。
 
-The created link will point to the path at [target], whether that path exists or not.
+创建的链接会指向 [target] 所在的路径，无论该路径是否存在。
 
-Returns a `Future<Link>` that completes with the link when it has been created. If the link path already exists, the future will complete with an error.
+返回一个 `Future<Link>`，在链接创建完成后以该链接完成。如果链接路径已经存在，此 future 将以错误完成。
 
-If [recursive] is `false`, the default, the link is created only if all directories in its path exist. If [recursive] is `true`, all non-existing parent paths are created first. The directories in the path of [target] are not affected, unless they are also in [path].
+若 [recursive] 为 `false`（默认值），只有当其路径中的所有目录都已存在时才会创建链接。若 [recursive] 为 `true`，则会先创建所有不存在的父路径。[target] 路径中的目录不受影响，除非它们同时也位于 [path] 中。
 
-On the Windows platform, this call will create a true symbolic link instead of a junction. Windows treats links to files and links to directories as different and non-interchangable kinds of links. Each link is either a file-link or a directory-link, and the type is chosen when the link is created, and the link then counts as either a file or directory for most purposes. Different Win32 API calls are used to manipulate each. For example, the `DeleteFile` function is used to delete links to files, and `RemoveDirectory` must be used to delete links to directories.
+在 Windows 平台上，此调用会创建一个真正的符号链接，而非联接（junction）。Windows 将指向文件的链接和指向目录的链接视为两种不同且不可互换的链接类型。每个链接要么是文件链接，要么是目录链接，其类型在链接创建时确定，此后在大多数情况下该链接会被当作文件或目录对待。操作这两种链接需要使用不同的 Win32 API 调用，例如删除文件链接要使用 `DeleteFile` 函数，而删除目录链接则必须使用 `RemoveDirectory`。
 
-The created Windows symbolic link will match the type of the [target], if [target] exists, otherwise a file-link is created. The type of the created link will not change if [target] is later replaced by something of a different type, but then the link will not be resolvable by [resolveSymbolicLinks].
+如果 [target] 存在，创建的 Windows 符号链接类型会与 [target] 的类型一致，否则会创建文件链接。此后即使 [target] 被替换为不同类型的对象，已创建链接的类型也不会随之改变，但此时该链接将无法被 [resolveSymbolicLinks] 解析。
 
-In order to create a symbolic link on Windows, Dart must be run in Administrator mode or the system must have Developer Mode enabled, otherwise a [FileSystemException] will be raised with `ERROR_PRIVILEGE_NOT_HELD` set as the errno when this call is made.
+要在 Windows 上创建符号链接，必须以管理员模式运行 Dart，或者系统已启用开发者模式，否则进行此调用时会抛出 [FileSystemException]，其错误码（errno）为 `ERROR_PRIVILEGE_NOT_HELD`。
 
-On other platforms, the POSIX `symlink()` call is used to make a symbolic link containing the string [target]. If [target] is a relative path, it will be interpreted relative to the directory containing the link.
+在其他平台上，会使用 POSIX 的 `symlink()` 调用创建一个内容为字符串 [target] 的符号链接。如果 [target] 是相对路径，则会将其解释为相对于该链接所在目录的路径。
 
 ### createSync
 
@@ -66,21 +66,21 @@ On other platforms, the POSIX `symlink()` call is used to make a symbolic link c
 void createSync(String target, {bool recursive = false})
 ```
 
-Creates a symbolic link in the file system.
+在文件系统中创建一个符号链接。
 
-The created link will point to the path at [target], whether that path exists or not.
+创建的链接会指向 [target] 所在的路径，无论该路径是否存在。
 
-If the link path already exists, an exception will be thrown.
+如果链接路径已经存在，将抛出异常。
 
-If [recursive] is `false`, the default, the link is created only if all directories in its path exist. If [recursive] is `true`, all non-existing parent paths are created first. The directories in the path of [target] are not affected, unless they are also in [path].
+若 [recursive] 为 `false`（默认值），只有当其路径中的所有目录都已存在时才会创建链接。若 [recursive] 为 `true`，则会先创建所有不存在的父路径。[target] 路径中的目录不受影响，除非它们同时也位于 [path] 中。
 
-On the Windows platform, this call will create a true symbolic link instead of a junction. Windows treats links to files and links to directories as different and non-interchangable kinds of links. Each link is either a file-link or a directory-link, and the type is chosen when the link is created, and the link then counts as either a file or directory for most purposes. Different Win32 API calls are used to manipulate each. For example, the `DeleteFile` function is used to delete links to files, and `RemoveDirectory` must be used to delete links to directories.
+在 Windows 平台上，此调用会创建一个真正的符号链接，而非联接（junction）。Windows 将指向文件的链接和指向目录的链接视为两种不同且不可互换的链接类型。每个链接要么是文件链接，要么是目录链接，其类型在链接创建时确定，此后在大多数情况下该链接会被当作文件或目录对待。操作这两种链接需要使用不同的 Win32 API 调用，例如删除文件链接要使用 `DeleteFile` 函数，而删除目录链接则必须使用 `RemoveDirectory`。
 
-The created Windows symbolic link will match the type of the [target], if [target] exists, otherwise a file-link is created. The type of the created link will not change if [target] is later replaced by something of a different type, but then the link will not be resolvable by [resolveSymbolicLinks].
+如果 [target] 存在，创建的 Windows 符号链接类型会与 [target] 的类型一致，否则会创建文件链接。此后即使 [target] 被替换为不同类型的对象，已创建链接的类型也不会随之改变，但此时该链接将无法被 [resolveSymbolicLinks] 解析。
 
-In order to create a symbolic link on Windows, Dart must be run in Administrator mode or the system must have Developer Mode enabled, otherwise a [FileSystemException] will be raised with `ERROR_PRIVILEGE_NOT_HELD` set as the errno when this call is made.
+要在 Windows 上创建符号链接，必须以管理员模式运行 Dart，或者系统已启用开发者模式，否则进行此调用时会抛出 [FileSystemException]，其错误码（errno）为 `ERROR_PRIVILEGE_NOT_HELD`。
 
-On other platforms, the POSIX `symlink()` call is used to make a symbolic link containing the string [target]. If [target] is a relative path, it will be interpreted relative to the directory containing the link.
+在其他平台上，会使用 POSIX 的 `symlink()` 调用创建一个内容为字符串 [target] 的符号链接。如果 [target] 是相对路径，则会将其解释为相对于该链接所在目录的路径。
 
 ### delete
 
@@ -88,17 +88,17 @@ On other platforms, the POSIX `symlink()` call is used to make a symbolic link c
 Future<FileSystemEntity> delete({bool recursive = false})
 ```
 
-Deletes this [Link].
+删除此 [Link]。
 
-If [recursive] is `false`:
+若 [recursive] 为 `false`：
 
-- If [path] corresponds to a link then that path is deleted. Otherwise, [delete] completes with a [FileSystemException].
+- 如果 [path] 对应一个链接，则删除该路径。否则，[delete] 将以 [FileSystemException] 完成。
 
-If [recursive] is `true`:
+若 [recursive] 为 `true`：
 
-- The [FileSystemEntity] at [path] is deleted regardless of type. If [path] corresponds to a file or link, then that file or link is deleted. If [path] corresponds to a directory, then it and all sub-directories and files in those directories are deleted. Links are not followed when deleting recursively. Only the link is deleted, not its target. This behavior allows [delete] to be used to unconditionally delete any file system object.
+- 无论类型如何，都会删除 [path] 处的 [FileSystemEntity]。如果 [path] 对应一个文件或链接，则删除该文件或链接。如果 [path] 对应一个目录，则该目录及其所有子目录和文件都会被删除。递归删除时不会跟随链接，只会删除链接本身，而不会删除其目标。这一行为使得 [delete] 可用于无条件删除任意文件系统对象。
 
-If this [Link] cannot be deleted, then [delete] completes with a [FileSystemException].
+如果此 [Link] 无法被删除，[delete] 将以 [FileSystemException] 完成。
 
 ### deleteSync
 
@@ -106,17 +106,17 @@ If this [Link] cannot be deleted, then [delete] completes with a [FileSystemExce
 void deleteSync({bool recursive = false})
 ```
 
-Synchronously deletes this [Link].
+同步删除此 [Link]。
 
-If [recursive] is `false`:
+若 [recursive] 为 `false`：
 
-- If [path] corresponds to a link then that path is deleted. Otherwise, [delete] throws a [FileSystemException].
+- 如果 [path] 对应一个链接，则删除该路径。否则，[delete] 将抛出 [FileSystemException]。
 
-If [recursive] is `true`:
+若 [recursive] 为 `true`：
 
-- The [FileSystemEntity] at [path] is deleted regardless of type. If [path] corresponds to a file or link, then that file or link is deleted. If [path] corresponds to a directory, then it and all sub-directories and files in those directories are deleted. Links are not followed when deleting recursively. Only the link is deleted, not its target. This behavior allows [delete] to be used to unconditionally delete any file system object.
+- 无论类型如何，都会删除 [path] 处的 [FileSystemEntity]。如果 [path] 对应一个文件或链接，则删除该文件或链接。如果 [path] 对应一个目录，则该目录及其所有子目录和文件都会被删除。递归删除时不会跟随链接，只会删除链接本身，而不会删除其目标。这一行为使得 [delete] 可用于无条件删除任意文件系统对象。
 
-If this [Link] cannot be deleted, then [delete] throws a [FileSystemException].
+如果此 [Link] 无法被删除，[delete] 将抛出 [FileSystemException]。
 
 ### rename
 
@@ -124,11 +124,11 @@ If this [Link] cannot be deleted, then [delete] throws a [FileSystemException].
 Future<Link> rename(String newPath)
 ```
 
-Renames this link.
+重命名此链接。
 
-Returns a `Future<Link>` that completes with a [Link] for the renamed link.
+返回一个 `Future<Link>`，以重命名后链接对应的 [Link] 完成。
 
-If [newPath] identifies an existing file or link, that entity is removed first. If [newPath] identifies an existing directory then the future completes with a [FileSystemException].
+如果 [newPath] 指向一个已存在的文件或链接，会先移除该对象。如果 [newPath] 指向一个已存在的目录，此 future 将以 [FileSystemException] 完成。
 
 ### renameSync
 
@@ -136,11 +136,11 @@ If [newPath] identifies an existing file or link, that entity is removed first. 
 Link renameSync(String newPath)
 ```
 
-Synchronously renames this link.
+同步重命名此链接。
 
-Returns a [Link] instance for the renamed link.
+返回重命名后链接对应的 [Link] 实例。
 
-If [newPath] identifies an existing file or link, that entity is removed first. If [newPath] identifies an existing directory then [FileSystemException] is thrown.
+如果 [newPath] 指向一个已存在的文件或链接，会先移除该对象。如果 [newPath] 指向一个已存在的目录，则会抛出 [FileSystemException]。
 
 ### target
 
@@ -148,13 +148,13 @@ If [newPath] identifies an existing file or link, that entity is removed first. 
 Future<String> target()
 ```
 
-Gets the target of the link.
+获取该链接的目标。
 
-Returns a future that completes with the path to the target.
+返回一个 future，以指向目标的路径完成。
 
-If the returned target is a relative path, it is relative to the directory containing the link.
+如果返回的目标是相对路径，则该路径相对于该链接所在的目录。
 
-If the link does not exist, or is not a link, the future completes with a [FileSystemException].
+如果该链接不存在，或该对象并非链接，此 future 将以 [FileSystemException] 完成。
 
 ### targetSync
 
@@ -162,13 +162,13 @@ If the link does not exist, or is not a link, the future completes with a [FileS
 String targetSync()
 ```
 
-Synchronously gets the target of the link.
+同步获取该链接的目标。
 
-Returns the path to the target.
+返回指向目标的路径。
 
-If the returned target is a relative path, it is relative to the directory containing the link.
+如果返回的目标是相对路径，则该路径相对于该链接所在的目录。
 
-If the link does not exist, or is not a link, throws a [FileSystemException].
+如果该链接不存在，或该对象并非链接，将抛出 [FileSystemException]。
 
 ### update
 
@@ -176,11 +176,11 @@ If the link does not exist, or is not a link, throws a [FileSystemException].
 Future<Link> update(String target)
 ```
 
-Updates an existing link.
+更新一个已存在的链接。
 
-Deletes the existing link at [path] and creates a new link to [target], using [create].
+删除 [path] 处已存在的链接，并使用 [create] 创建一个指向 [target] 的新链接。
 
-Returns a future which completes with this `Link` if successful, and with a [PathNotFoundException] if there is no existing link at [path], or with any [FileSystemException] that [delete] or [create] can throw.
+返回一个 future：若成功，则以此 `Link` 完成；若 [path] 处不存在链接，则以 [PathNotFoundException] 完成；也可能以 [delete] 或 [create] 可能抛出的任何 [FileSystemException] 完成。
 
 ### updateSync
 
@@ -188,6 +188,6 @@ Returns a future which completes with this `Link` if successful, and with a [Pat
 void updateSync(String target)
 ```
 
-Synchronously updates an existing link.
+同步更新一个已存在的链接。
 
-Deletes the existing link at [path] and uses [createSync] to create a new link to [target]. Throws [PathNotFoundException] if the original link does not exist or any [FileSystemException] that [deleteSync] or [createSync] can throw.
+删除 [path] 处已存在的链接，并使用 [createSync] 创建一个指向 [target] 的新链接。如果原链接不存在，将抛出 [PathNotFoundException]；也可能抛出 [deleteSync] 或 [createSync] 可能抛出的任何 [FileSystemException]。

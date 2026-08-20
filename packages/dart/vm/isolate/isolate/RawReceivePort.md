@@ -3,13 +3,13 @@ title: RawReceivePort
 slug: RawReceivePort-class
 ---
 
-A low-level asynchronous message receiver.
+一个低级别的异步消息接收器。
 
-A [RawReceivePort] is low level feature, and is not [Zone] aware. The [handler] will always be invoked in the [Zone.root] zone.
+[RawReceivePort] 是一个低级别特性，不感知 [Zone]。[handler] 始终在 [Zone.root] 区域内被调用。
 
-The port cannot be paused. The data-handler must be set before the first message is received, otherwise the message is lost.
+该端口无法暂停。数据处理器（data-handler）必须在收到第一条消息之前设置好，否则消息会丢失。
 
-Messages can be sent to this port using [sendPort].
+可以使用 [sendPort] 向此端口发送消息。
 
 ## 构造函数
 
@@ -19,38 +19,38 @@ Messages can be sent to this port using [sendPort].
 RawReceivePort([Function? handler, String debugName = ''])
 ```
 
-Opens a long-lived port for receiving messages.
+打开一个长期存在的端口以接收消息。
 
-A [RawReceivePort] is low level and does not work with [Zone]s. It cannot be paused. The data-handler must be set before the first message is received, otherwise the message is lost.
+[RawReceivePort] 是低级别的，不能与 [Zone] 配合使用。它无法暂停。数据处理器必须在收到第一条消息之前设置好，否则消息会丢失。
 
-If [handler] is provided, it's set as the [RawReceivePort.handler].
+如果提供了 [handler]，它会被设为 [RawReceivePort.handler]。
 
-The optional `debugName` parameter can be set to associate a name with this port that can be displayed in tooling.
+可选的 `debugName` 参数可用于为此端口关联一个名称，以便在工具中显示。
 
 ## 实例属性
 
 ### handler
 
-Sets the handler that is invoked for every incoming message.
+设置每次收到消息时调用的处理器。
 
-The handler is invoked in the [Zone.root] zone. If the handler should be invoked in the current zone, do:
+处理器在 [Zone.root] 区域内被调用。如果需要在当前区域内调用该处理器，可以这样做：
 
 ```dart import:async
 rawPort.handler = Zone.current.bindCallback(actualHandler);
 ```
 
-The handler must be a function which can accept one argument of the type of the messages sent to this port. This means that if it is known that messages will all be [String]s, a handler of type `void Function(String)` can be used. The function is invoked dynamically with the actual messages, and if this invocation fails, the error becomes a top-level uncaught error in the [Zone.root] zone.
+该处理器必须是一个函数，能接受一个参数，其类型为发送到此端口的消息类型。这意味着，如果已知所有消息都是 [String] 类型，则可以使用 `void Function(String)` 类型的处理器。该函数会以实际消息动态调用；如果调用失败，该错误会成为 [Zone.root] 区域内的一个顶层未捕获错误。
 
 ### keepIsolateAlive
 
-Whether this [RawReceivePort] keeps its [Isolate] alive.
+此 [RawReceivePort] 是否使其所属的 [Isolate] 保持存活。
 
-By default, receive ports keep the [Isolate] that created them alive until [close] is called. If [keepIsolateAlive] is set to `false`, the isolate may close while the port is still open. The port is closed when the isolate closes, and further messages sent by the [sendPort] are ignored.
+默认情况下，接收端口会使创建它们的 [Isolate] 保持存活，直到调用 [close] 为止。如果将 [keepIsolateAlive] 设为 `false`，即使端口仍处于打开状态，`Isolate` 也可能关闭。`Isolate` 关闭后端口会随之关闭，此后通过 [sendPort] 发送的消息都会被忽略。
 
 ### sendPort
 
-no setter
-Returns a [SendPort] that sends messages to this raw receive port.
+无设置器（setter）
+返回一个 [SendPort]，用于向此原始接收端口发送消息。
 
 ## 实例方法
 
@@ -60,6 +60,6 @@ Returns a [SendPort] that sends messages to this raw receive port.
 void close()
 ```
 
-Closes the port.
+关闭该端口。
 
-After a call to this method, any incoming message is silently dropped. The [handler] will never be called again.
+调用此方法后，任何后续收到的消息都会被静默丢弃。[handler] 也不会再被调用。

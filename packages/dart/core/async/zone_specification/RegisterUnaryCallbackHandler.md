@@ -13,14 +13,14 @@ typedef RegisterUnaryCallbackHandler =
     )
 ```
 
-The type of a custom [Zone.registerUnaryCallback] implementation function.
+自定义 [Zone.registerUnaryCallback] 实现函数的类型。
 
-A function used as [ZoneSpecification.registerUnaryCallback] to specialize the behavior of a new zone.
+用作 [ZoneSpecification.registerUnaryCallback]，以定制新 zone 的行为。
 
-Receives the [Zone] that the handler was registered on as [self], a delegate forwarding to the handlers of [self]'s parent zone as [parent], and the current zone where the error was uncaught as [zone], which will have [self] as a parent zone.
+接收注册该处理函数所在的 [Zone] 作为 [self]，一个转发给 [self] 父 zone 处理函数的委托作为 [parent]，以及当前 zone（即发生未捕获错误的 zone）作为 [zone]，该 zone 会以 [self] 作为其父 zone。
 
-The function [f] is the function which was passed to the which was passed to the [Zone.registerUnaryCallback] of [zone].
+函数 [f] 是传递给 [zone] 的 [Zone.registerUnaryCallback] 的那个函数。
 
-The handler should return either the function [f] or another function replacing [f], typically by wrapping [f] in a function which does something extra before and after invoking [f]
+该处理函数应返回函数 [f] 本身，或返回另一个替代 [f] 的函数——通常做法是把 [f] 包装进一个函数中，在调用 [f] 前后再额外做一些操作
 
-The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
+该函数只能通过 [self]、[parent] 或 [zone] 访问与 zone 相关的功能，不应依赖当前 zone（[Zone.current]）。

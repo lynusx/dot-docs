@@ -3,11 +3,11 @@ title: ObjectMirror
 slug: ObjectMirror-class
 ---
 
-An [ObjectMirror] is a common superinterface of [InstanceMirror], [ClassMirror], and [LibraryMirror] that represents their shared functionality.
+[ObjectMirror] 是 [InstanceMirror]、[ClassMirror] 和 [LibraryMirror] 的公共父接口，表示它们的共有功能。
 
-For the purposes of the mirrors library, these types are all object-like, in that they support method invocation and field access. Real Dart objects are represented by the [InstanceMirror] type.
+就镜像库而言，这些类型都是"类对象式"的，因为它们都支持方法调用和字段访问。真正的 Dart 对象由 [InstanceMirror] 类型表示。
 
-See [InstanceMirror], [ClassMirror], and [LibraryMirror].
+另请参阅 [InstanceMirror]、[ClassMirror] 和 [LibraryMirror]。
 
 ## 实例方法
 
@@ -17,9 +17,9 @@ See [InstanceMirror], [ClassMirror], and [LibraryMirror].
 delegate(Invocation invocation)
 ```
 
-Performs [invocation] on the reflectee of this [ObjectMirror].
+对此 [ObjectMirror] 所对应的对象执行 [invocation]。
 
-Equivalent to
+等价于：
 
 if (invocation.isGetter) { return this.getField(invocation.memberName).reflectee; } else if (invocation.isSetter) { return this.setField(invocation.memberName, invocation.positionalArguments[0]).reflectee; } else { return this.invoke(invocation.memberName, invocation.positionalArguments, invocation.namedArguments).reflectee; }
 
@@ -29,25 +29,25 @@ if (invocation.isGetter) { return this.getField(invocation.memberName).reflectee
 InstanceMirror getField(Symbol fieldName)
 ```
 
-Invokes a getter and returns a mirror on the result.
+调用一个获取器（getter）并返回其结果的镜像。
 
-The getter can be the implicit getter for a field or a user-defined getter method.
+该获取器可以是字段的隐式获取器，也可以是用户自定义的获取器方法。
 
-Let _o_ be the object reflected by this mirror, let _f_ be the simple name of the getter denoted by [fieldName].
+设 _o_ 为此镜像所反映的对象，设 _f_ 为 [fieldName] 所表示获取器的简单名称。
 
-Then this method will perform the getter invocation _o.f_ in a scope that has access to the private members of _o_ (if _o_ is a class or library) or the private members of the class of _o_ (otherwise).
+那么此方法会在一个能访问 _o_ 私有成员（如果 _o_ 是类或库）或 _o_ 所属类私有成员（其他情况）的作用域内，执行获取器调用 _o.f_。
 
-If this mirror is an [InstanceMirror], and [fieldName] denotes an instance method on its reflectee, the result of the invocation is an instance mirror on a closure corresponding to that method.
+如果此镜像是 [InstanceMirror]，且 [fieldName] 表示此对象上的某个实例方法，调用结果将是与该方法对应的闭包的实例镜像。
 
-If this mirror is a [LibraryMirror], and [fieldName] denotes a top-level method in the corresponding library, the result of the invocation is an instance mirror on a closure corresponding to that method.
+如果此镜像是 [LibraryMirror]，且 [fieldName] 表示相应库中的某个顶层方法，调用结果将是与该方法对应的闭包的实例镜像。
 
-If this mirror is a [ClassMirror], and [fieldName] denotes a static method in the corresponding class, the result of the invocation is an instance mirror on a closure corresponding to that method.
+如果此镜像是 [ClassMirror]，且 [fieldName] 表示相应类中的某个静态方法，调用结果将是与该方法对应的闭包的实例镜像。
 
-If the invocation returns a result _r_, this method returns the result of calling [reflect]\(_r_\).
+如果调用返回结果 _r_，此方法返回调用 [reflect]\(_r_\) 的结果。
 
-If the invocation causes a compilation error, the effect is the same as if a non-reflective compilation error had been encountered.
+如果调用导致编译错误，效果与遇到非反射式编译错误相同。
 
-If the invocation throws an exception _e_ (that it does not catch), this method throws _e_.
+如果调用抛出了未被捕获的异常 _e_，此方法会抛出 _e_。
 
 ### invoke
 
@@ -59,15 +59,15 @@ InstanceMirror invoke(
 ])
 ```
 
-Invokes the named function and returns a mirror on the result.
+调用指定名称的函数并返回其结果的镜像。
 
-Let _o_ be the object reflected by this mirror, let _f_ be the simple name of the member denoted by [memberName], let _a1, ..., an_ be the elements of [positionalArguments], let _k1, ..., km_ be the identifiers denoted by the elements of [namedArguments].keys, and let _v1, ..., vm_ be the elements of [namedArguments].values. Then this method will perform the method invocation _o.f(a1, ..., an, k1: v1, ..., km: vm)_ in a scope that has access to the private members of _o_ (if _o_ is a class or library) or the private members of the class of _o_ (otherwise).
+设 _o_ 为此镜像所反映的对象，设 _f_ 为 [memberName] 所表示成员的简单名称，设 _a1, ..., an_ 为 [positionalArguments] 的元素，设 _k1, ..., km_ 为 [namedArguments].keys 各元素所表示的标识符，设 _v1, ..., vm_ 为 [namedArguments].values 的元素。那么此方法会在一个能访问 _o_ 私有成员（如果 _o_ 是类或库）或 _o_ 所属类私有成员（其他情况）的作用域内，执行方法调用 _o.f(a1, ..., an, k1: v1, ..., km: vm)_。
 
-If the invocation returns a result _r_, this method returns the result of calling [reflect]\(_r_\).
+如果调用返回结果 _r_，此方法返回调用 [reflect]\(_r_\) 的结果。
 
-If the invocation causes a compilation error the effect is the same as if a non-reflective compilation error had been encountered.
+如果调用导致编译错误，效果与遇到非反射式编译错误相同。
 
-If the invocation throws an exception _e_ (that it does not catch), this method throws _e_.
+如果调用抛出了未被捕获的异常 _e_，此方法会抛出 _e_。
 
 ### setField
 
@@ -75,16 +75,16 @@ If the invocation throws an exception _e_ (that it does not catch), this method 
 InstanceMirror setField(Symbol fieldName, dynamic value)
 ```
 
-Invokes a setter and returns a mirror on the result.
+调用一个设置器（setter）并返回其结果的镜像。
 
-The setter may be either the implicit setter for a non-final field or a user-defined setter method.
+该设置器可以是非 final 字段的隐式设置器，也可以是用户自定义的设置器方法。
 
-Let _o_ be the object reflected by this mirror, let _f_ be the simple name of the getter denoted by [fieldName], and let _a_ be the object bound to [value].
+设 _o_ 为此镜像所反映的对象，设 _f_ 为 [fieldName] 所表示获取器的简单名称，设 _a_ 为绑定到 [value] 的对象。
 
-Then this method will perform the setter invocation _o.f = a_ in a scope that has access to the private members of _o_ (if _o_ is a class or library) or the private members of the class of _o_ (otherwise).
+那么此方法会在一个能访问 _o_ 私有成员（如果 _o_ 是类或库）或 _o_ 所属类私有成员（其他情况）的作用域内，执行设置器调用 _o.f = a_。
 
-If the invocation returns a result _r_, this method returns the result of calling [reflect]\([value]\).
+如果调用返回结果 _r_，此方法返回调用 [reflect]\([value]\) 的结果。
 
-If the invocation causes a compilation error, the effect is the same as if a non-reflective compilation error had been encountered.
+如果调用导致编译错误，效果与遇到非反射式编译错误相同。
 
-If the invocation throws an exception _e_ (that it does not catch) this method throws _e_.
+如果调用抛出了未被捕获的异常 _e_，此方法会抛出 _e_。

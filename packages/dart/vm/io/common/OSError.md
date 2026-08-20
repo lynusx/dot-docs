@@ -3,7 +3,7 @@ title: OSError
 slug: OSError-class
 ---
 
-An [Exception] holding information about an error from the operating system.
+一个 [Exception]，其中保存着来自操作系统的错误信息。
 
 ## 构造函数
 
@@ -13,25 +13,25 @@ An [Exception] holding information about an error from the operating system.
 const OSError([String message = "", int errorCode = noErrorCode])
 ```
 
-Creates an OSError object from a message and an errorCode.
+根据消息和错误代码创建一个 OSError 对象。
 
 ## 静态属性
 
 ### noErrorCode
 
-Constant used to indicate that no OS error code is available.
+用于表示没有可用的操作系统错误代码的常量。
 
 ## 实例属性
 
 ### errorCode
 
-Error code supplied by the operating system.
+操作系统提供的错误代码。
 
-Will have the value [OSError.noErrorCode] if there is no error code associated with the error.
+如果该错误没有关联的错误代码，则该值为 [OSError.noErrorCode]。
 
 ### message
 
-Error message supplied by the operating system. This will be empty if no message is associated with the error.
+操作系统提供的错误消息。如果该错误没有关联的消息，则该值为空。
 
 ## 实例方法
 
@@ -41,4 +41,4 @@ Error message supplied by the operating system. This will be empty if no message
 String toString()
 ```
 
-Converts an OSError object to a string representation.
+将 OSError 对象转换为字符串表示形式。

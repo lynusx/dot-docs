@@ -3,4 +3,4 @@ title: nullptr
 slug: nullptr-variable
 ---
 
-Represents a pointer into the native C memory corresponding to 'NULL', e.g. a pointer with address 0.
+表示指向原生 C 内存中对应 “NULL” 的指针，即地址为 0 的指针。

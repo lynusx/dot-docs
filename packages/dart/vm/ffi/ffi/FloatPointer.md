@@ -3,18 +3,18 @@ title: FloatPointer
 slug: FloatPointer-extension
 ---
 
-Extension on [Pointer] specialized for the type argument [Float].
+在 [Pointer] 上针对类型实参 [Float] 特化的扩展。
 
 ## 实例属性
 
 ### value
 
-no setter
-The float at [address].
+无 setter
+位于 [address] 处的 float 值。
 
-A Dart double loses precision before being stored, and the float value is converted to a double when it is loaded.
+Dart 的 double 值在存储前会丢失精度，加载时该 float 值会被转换为 double。
 
-The [address] must be 4-byte aligned.
+[address] 必须按 4 字节对齐。
 
 ## 实例方法
 
@@ -28,15 +28,15 @@ Float32List asTypedList(
 })
 ```
 
-Creates a typed list view backed by memory in the address space.
+创建一个由该地址空间内存支持的类型化列表视图。
 
-The returned view will allow access to the memory range from [address] to `address + sizeOf<Float>() * length`.
+返回的视图允许访问从 [address] 到 `address + sizeOf<Float>() * length` 的内存范围。
 
-The user has to ensure the memory range is accessible while using the returned list.
+调用方必须确保在使用返回的列表期间该内存范围可访问。
 
-If provided, [finalizer] will be run on the pointer once the typed list is GCed. If provided, [token] will be passed to [finalizer], otherwise the this pointer itself will be passed.
+如果提供了 [finalizer]，它会在该类型化列表被垃圾回收后针对该指针运行。如果提供了 [token]，它会被传递给 [finalizer]；否则会传递该指针本身。
 
-The [address] must be 4-byte aligned.
+[address] 必须按 4 字节对齐。
 
 ### elementAt
 
@@ -44,7 +44,7 @@ The [address] must be 4-byte aligned.
 Pointer<Float> elementAt(int index)
 ```
 
-Pointer arithmetic (takes element size into account).
+指针运算（会考虑元素大小）。
 
 ## 操作符
 
@@ -54,11 +54,11 @@ Pointer arithmetic (takes element size into account).
 Pointer<Float> operator +(int offset)
 ```
 
-A pointer to the [offset]th [Float] after this one.
+指向此指针之后第 [offset] 个 [Float] 的指针。
 
-Returns a pointer to the [Float] whose address is [offset] times the size of `Float` after the address of this pointer. That is `(this + offset).address == this.address + offset * sizeOf<Float>()`.
+返回一个指针，其地址是此指针地址加上 `offset` 乘以 `Float` 的大小。即 `(this + offset).address == this.address + offset * sizeOf<Float>()`。
 
-Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for setting.
+同样，`(this + offset).value` 等价于 `this[offset]`，赋值同理。
 
 ### -
 
@@ -66,13 +66,13 @@ Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for 
 Pointer<Float> operator -(int offset)
 ```
 
-A pointer to the [offset]th [Float] before this one.
+指向此指针之前第 [offset] 个 [Float] 的指针。
 
-Equivalent to `this + (-offset)`.
+等价于 `this + (-offset)`。
 
-Returns a pointer to the [Float] whose address is [offset] times the size of `Float` before the address of this pointer. That is, `(this - offset).address == this.address - offset * sizeOf<Float>()`.
+返回一个指针，其地址是此指针地址减去 `offset` 乘以 `Float` 的大小。即 `(this - offset).address == this.address - offset * sizeOf<Float>()`。
 
-Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly for setting,
+同样，`(this - offset).value` 等价于 `this[-offset]`，赋值同理。
 
 ### []
 
@@ -80,11 +80,11 @@ Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly fo
 double operator [](int index)
 ```
 
-The float at `address + sizeOf<Float>() * index`.
+位于 `address + sizeOf<Float>() * index` 处的 float 值。
 
-A Dart double loses precision before being stored, and the float value is converted to a double when it is loaded.
+Dart 的 double 值在存储前会丢失精度，加载时该 float 值会被转换为 double。
 
-The [address] must be 4-byte aligned.
+[address] 必须按 4 字节对齐。
 
 ### []=
 
@@ -92,8 +92,8 @@ The [address] must be 4-byte aligned.
 void operator []=(int index, double value)
 ```
 
-The float at `address + sizeOf<Float>() * index`.
+位于 `address + sizeOf<Float>() * index` 处的 float 值。
 
-A Dart double loses precision before being stored, and the float value is converted to a double when it is loaded.
+Dart 的 double 值在存储前会丢失精度，加载时该 float 值会被转换为 double。
 
-The [address] must be 4-byte aligned.
+[address] 必须按 4 字节对齐。

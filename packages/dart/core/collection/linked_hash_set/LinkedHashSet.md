@@ -3,29 +3,29 @@ title: LinkedHashSet
 slug: LinkedHashSet-class
 ---
 
-A [LinkedHashSet] is a hash-table based [Set] implementation.
+[LinkedHashSet] 是基于哈希表实现的 [Set]。
 
-The default implementation of [Set] is [LinkedHashSet].
+[Set] 的默认实现就是 [LinkedHashSet]。
 
-The `LinkedHashSet` also keeps track of the order that elements were inserted in, and iteration happens in first-to-last insertion order.
+`LinkedHashSet` 还会记录元素的插入顺序，迭代按从先到后的插入顺序进行。
 
-The elements of a `LinkedHashSet` must have consistent [Object.==] and [Object.hashCode] implementations. This means that the `==` operator must define a stable equivalence relation on the elements (reflexive, symmetric, transitive, and consistent over time), and that `hashCode` must be the same for objects that are considered equal by `==`.
+`LinkedHashSet` 的元素必须具有一致的 [Object.==] 和 [Object.hashCode] 实现。这意味着 `==` 运算符必须在元素上定义一个稳定的等价关系（自反、对称、传递，且随时间保持一致），并且对于被 `==` 判定为相等的对象，`hashCode` 必须相同。
 
-Iteration of elements is done in element insertion order. An element that was added after another will occur later in the iteration. Adding an element that is already in the set does not change its position in the iteration order, but removing an element and adding it again will make it the last element of an iteration.
+元素的迭代按元素插入顺序进行。后添加的元素会在迭代中排在先添加元素的后面。添加一个已存在于集合中的元素不会改变其在迭代顺序中的位置，但移除某个元素后再重新添加，会使其成为迭代中的最后一个元素。
 
-Most simple operations on `HashSet` are done in (potentially amortized) constant time: [add], [contains], [remove], and [length], provided the hash codes of objects are well distributed.
+只要对象的哈希码分布良好，`HashSet` 上大多数简单操作都能以（可能是摊销意义上的）常数时间完成：[add]、[contains]、[remove] 和 [length]。
 
-**Note:** Do not modify a set (add or remove elements) while an operation is being performed on that set, for example in functions called during a [forEach] or [containsAll] call, or while iterating the set.
+**注意：** 在对某个集合执行操作期间（例如在 [forEach] 或 [containsAll] 调用期间执行的函数中），或在迭代该集合期间，不要修改这个集合（添加或删除元素）。
 
-Do not modify elements in a way which changes their equality (and thus their hash code) while they are in the set. Some specialized kinds of sets may be more permissive with regards to equality, in which case they should document their different behavior and restrictions.
+当元素位于集合中时，不要以任何会改变其相等性（从而改变其哈希码）的方式修改这些元素。某些特殊类型的集合在相等性方面可能更宽松，此时应在文档中说明其不同的行为和限制。
 
-Example:
+示例：
 
 ```dart
 final planets = <String>{}; // LinkedHashSet
 ```
 
-To add data to a set, use [add] or [addAll].
+要向集合添加数据，可使用 [add] 或 [addAll]。
 
 ```dart continued
 final uranusAdded = planets.add('Uranus'); // true
@@ -33,20 +33,20 @@ planets.addAll({'Venus', 'Mars', 'Earth', 'Jupiter'});
 print(planets); // {Uranus, Venus, Mars, Earth, Jupiter}
 ```
 
-To check if the set is empty, use [isEmpty] or [isNotEmpty]. To find the number of elements in the set, use [length].
+要检查集合是否为空，可使用 [isEmpty] 或 [isNotEmpty]。要获取集合中元素的数量，可使用 [length]。
 
 ```dart continued
 print(planets.isEmpty); // false
 print(planets.length); // 5
 ```
 
-To check whether the set has an element with a specific value, use [contains].
+要检查集合中是否有具有特定值的元素，可使用 [contains]。
 
 ```dart continued
 final marsExists = planets.contains('Mars'); // true
 ```
 
-The [forEach] method calls a function with each element of the set.
+[forEach] 方法会对集合的每个元素调用一个函数。
 
 ```dart continued
 planets.forEach(print);
@@ -57,45 +57,45 @@ planets.forEach(print);
 // Jupiter
 ```
 
-To make a copy of the set, use [toSet].
+要复制该集合，可使用 [toSet]。
 
 ```dart continued
 final copySet = planets.toSet();
 print(copySet); // {Uranus, Venus, Mars, Earth, Jupiter}
 ```
 
-To remove an element, use [remove].
+要移除一个元素，可使用 [remove]。
 
 ```dart continued
 final removedValue = planets.remove('Mars'); // Mars
 print(planets); // {Uranus, Venus, Earth, Jupiter}
 ```
 
-To remove multiple elements at the same time, use [removeWhere] or [removeAll].
+要同时移除多个元素，可使用 [removeWhere] 或 [removeAll]。
 
 ```dart continued
 planets.removeWhere((element) => element.startsWith('E'));
 print(planets); // {Uranus, Venus, Jupiter}
 ```
 
-To removes all elements in this set that do not meet a condition, use [retainWhere].
+要移除此集合中所有不满足某条件的元素，可使用 [retainWhere]。
 
 ````dart continued
 planets.retainWhere((element) => element.contains('Jupiter'));
 print(planets); // {Jupiter}
 ```dart continued
-To remove all elements and empty the set, use [clear].
+要移除所有元素并清空集合，可使用 [clear]。
 ```dart continued
 planets.clear();
 print(planets.isEmpty); // true
 print(planets); // {}
 ````
 
-**See also:**
+**另请参阅：**
 
-- [Set] is the general interface of collection where each object can occur only once.
-- [HashSet] the order of the objects in the iteration is not guaranteed.
-- [SplayTreeSet] iterates the objects in sorted order.
+- [Set] 是每个对象只能出现一次的集合的通用接口。
+- [HashSet] 不保证对象的迭代顺序。
+- [SplayTreeSet] 按排序顺序迭代对象。
 
 ## 构造函数
 
@@ -109,24 +109,24 @@ LinkedHashSet({
 })
 ```
 
-Create an insertion-ordered hash set using the provided [equals] and [hashCode].
+使用提供的 [equals] 和 [hashCode] 创建一个按插入顺序排列的哈希集合。
 
-The provided [equals] must define a stable equivalence relation, and [hashCode] must be consistent with [equals].
+提供的 [equals] 必须定义一个稳定的等价关系，且 [hashCode] 必须与 [equals] 保持一致。
 
-If you supply one of [equals] and [hashCode], you should generally also supply the other.
+如果提供了 [equals] 和 [hashCode] 中的一个，通常也应同时提供另一个。
 
-Some [equals] or [hashCode] functions might not work for all objects. If [isValidKey] is supplied, it's used to check a potential element which is not necessarily an instance of [E], like the argument to [contains] which is typed as `Object?`. If [isValidKey] returns `false`, for an object, the [equals] and [hashCode] functions are not called, and no key equal to that object is assumed to be in the map. The [isValidKey] function defaults to just testing if the object is an instance of [E], which means that:
+有些 [equals] 或 [hashCode] 函数可能并不适用于所有对象。如果提供了 [isValidKey]，会用它来检查一个可能不是 [E] 实例的潜在元素，例如 [contains] 的参数，其类型为 `Object?`。如果 [isValidKey] 对某个对象返回 `false`，则不会调用 [equals] 和 [hashCode] 函数，并且会认为 map 中不存在与该对象相等的键。[isValidKey] 函数默认只检测该对象是否是 [E] 的实例，这意味着：
 
 ```dart template:expression
 LinkedHashSet<int>(equals: (int e1, int e2) => (e1 - e2) % 5 == 0,
                    hashCode: (int e) => e % 5);
 ```
 
-does not need an `isValidKey` argument, because it defaults to only accepting `int` values which are accepted by both `equals` and `hashCode`.
+不需要传入 `isValidKey` 参数，因为它默认只接受 `int` 值，而这些值同时被 `equals` 和 `hashCode` 接受。
 
-If neither `equals`, `hashCode`, nor `isValidKey` are provided, the default `isValidKey` instead accepts all values. The default equality and hashcode operations are assumed to work on all objects.
+如果 `equals`、`hashCode`、`isValidKey` 均未提供，则默认的 `isValidKey` 会改为接受所有值。默认的相等性判断和 hashcode 运算被假定对所有对象都适用。
 
-Likewise, if `equals` is [identical], `hashCode` is [identityHashCode] and `isValidKey` is omitted, the resulting set is identity based, and the `isValidKey` defaults to accepting all keys. Such a map can be created directly using [LinkedHashSet.identity].
+同样，如果 `equals` 为 [identical]、`hashCode` 为 [identityHashCode]，且省略了 `isValidKey`，则得到的集合是基于身份的，此时 `isValidKey` 默认接受所有键。这样的 map 也可以直接使用 [LinkedHashSet.identity] 创建。
 
 ### from
 
@@ -134,11 +134,11 @@ Likewise, if `equals` is [identical], `hashCode` is [identityHashCode] and `isVa
 LinkedHashSet.from(Iterable<dynamic> elements)
 ```
 
-Create a linked hash set containing all [elements].
+创建一个包含所有 [elements] 的链式哈希集合。
 
-Creates a linked hash set as by `LinkedHashSet<E>()` and adds each element of `elements` to this set in the order they are iterated.
+按照 `LinkedHashSet<E>()` 的方式创建一个链式哈希集合，并按 `elements` 的迭代顺序将其每个元素添加到此集合中。
 
-All the [elements] should be instances of [E]. The `elements` iterable itself may have any element type, so this constructor can be used to down-cast a `Set`, for example as:
+所有 [elements] 都应是 [E] 的实例。`elements` 这个可迭代对象本身可以是任意元素类型，因此该构造函数可用于对 `Set` 进行向下转型，例如：
 
 ```dart
 Set<SuperType> superSet = ...;
@@ -146,7 +146,7 @@ Iterable<SuperType> tmp = superSet.where((e) => e is SubType);
 Set<SubType> subSet = LinkedHashSet<SubType>.from(tmp);
 ```
 
-Example:
+示例：
 
 ```dart
 final numbers = <num>[10, 20, 30];
@@ -160,9 +160,9 @@ print(setFrom); // {10, 20, 30}
 LinkedHashSet.identity()
 ```
 
-Creates an insertion-ordered identity-based set.
+创建一个基于身份的、按插入顺序排列的集合。
 
-Effectively shorthand for:
+实际上等价于以下简写形式：
 
 ```dart
 LinkedHashSet<E>(equals: identical, hashCode: identityHashCode)
@@ -174,9 +174,9 @@ LinkedHashSet<E>(equals: identical, hashCode: identityHashCode)
 LinkedHashSet.of(Iterable<E> elements)
 ```
 
-Create a linked hash set from [elements].
+根据 [elements] 创建一个链式哈希集合。
 
-Creates a linked hash set as by `LinkedHashSet<E>()` and adds each element of `elements` to this set in the order they are iterated. Example:
+按照 `LinkedHashSet<E>()` 的方式创建一个链式哈希集合，并按 `elements` 的迭代顺序将其每个元素添加到此集合中。示例：
 
 ```dart
 final baseSet = <int>{1, 2, 3};
@@ -188,8 +188,8 @@ print(setOf); // {1, 2, 3}
 
 ### iterator
 
-no setter
-Provides an iterator that iterates over the elements in insertion order.
+无 setter
+提供一个按插入顺序迭代集合元素的迭代器。
 
 ## 实例方法
 
@@ -199,6 +199,6 @@ Provides an iterator that iterates over the elements in insertion order.
 void forEach(void action(E element))
 ```
 
-Executes a function on each element of the set.
+对集合的每个元素执行一个函数。
 
-The elements are iterated in insertion order.
+元素按插入顺序进行迭代。

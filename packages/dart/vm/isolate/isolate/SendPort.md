@@ -3,18 +3,18 @@ title: SendPort
 slug: SendPort-class
 ---
 
-Sends messages to its [ReceivePort]s.
+向其对应的 [ReceivePort] 发送消息。
 
-[SendPort]s are created from [ReceivePort]s. Any message sent through a [SendPort] is delivered to its corresponding [ReceivePort]. There might be many [SendPort]s for the same [ReceivePort].
+[SendPort] 由 [ReceivePort] 创建。任何通过 [SendPort] 发送的消息都会被投递给其对应的 [ReceivePort]。同一个 [ReceivePort] 可以对应多个 [SendPort]。
 
-[SendPort]s can be transmitted to other isolates, and they preserve equality when sent.
+[SendPort] 可以被传递给其他 `Isolate`，并且在传递过程中保持相等性。
 
 ## 实例属性
 
 ### hashCode
 
-no setter
-A hash code for this send port that is consistent with the == operator.
+无设置器（setter）
+此发送端口的哈希码，与 == 运算符保持一致。
 
 ## 实例方法
 
@@ -24,24 +24,24 @@ A hash code for this send port that is consistent with the == operator.
 void send(Object? message)
 ```
 
-Sends an asynchronous [message] through this send port, to its corresponding [ReceivePort].
+通过此发送端口异步发送 [message]，发送给其对应的 [ReceivePort]。
 
-If the sending and receiving isolates do not share the same code (an isolate created using [Isolate.spawnUri] does not share the code of the isolate that spawned it), the transitive object graph of [message] can **only** contain the following kinds of objects:
+如果发送方和接收方 `Isolate` 不共享同一份代码（例如使用 [Isolate.spawnUri] 创建的 `Isolate` 不会与创建它的 `Isolate` 共享代码），那么 [message] 的传递性对象图（transitive object graph）**只能**包含以下几类对象：
 
 - `null`
-- `true` and `false`
-- Instances of [int], [double], [String]
-- Instances created through list, map and set literals
-- Instances created by constructors of:
-- [List], [Map], [LinkedHashMap], [Set] and [LinkedHashSet]
+- `true` 和 `false`
+- [int]、[double]、[String] 的实例
+- 通过 list、map 和 set 字面量创建的实例
+- 由以下构造函数创建的实例：
+- [List]、[Map]、[LinkedHashMap]、[Set] 和 [LinkedHashSet]
 - [TransferableTypedData]
 - [Capability]
-- [SendPort] instances from [ReceivePort.sendPort] or [RawReceivePort.sendPort] where the receive ports are created using those classes' constructors.
-- Instances of [Type] representing one of the types mentioned above, `Object`, `dynamic`, `void` and `Never` as well as nullable variants of all these types. For generic types type arguments must be sendable types for the whole type to be sendable.
+- 来自 [ReceivePort.sendPort] 或 [RawReceivePort.sendPort] 的 [SendPort] 实例，且对应的接收端口是通过这些类的构造函数创建的。
+- 表示以上提及类型之一的 [Type] 实例，以及 `Object`、`dynamic`、`void` 和 `Never`，还包括所有这些类型的可空变体。对于泛型类型，其类型参数也必须是可发送类型，整个类型才可发送。
 
-If the sender and receiver isolate share the same code (e.g. isolates created via [Isolate.spawn]), the transitive object graph of [message] can contain any object, with the following exceptions:
+如果发送方和接收方 `Isolate` 共享同一份代码（例如通过 [Isolate.spawn] 创建的 `Isolate`），那么 [message] 的传递性对象图可以包含任意对象，但以下情况除外：
 
-- Objects with native resources (subclasses of e.g. `NativeFieldWrapperClass1`). A [Socket] object for example refers internally to objects that have native resources attached and can therefore not be sent.
+- 带有原生资源的对象（例如 `NativeFieldWrapperClass1` 的子类）。例如，[Socket] 对象内部引用了带有原生资源的对象，因此无法发送。
 - [ReceivePort]
 - [DynamicLibrary]
 - [Finalizable]
@@ -50,13 +50,13 @@ If the sender and receiver isolate share the same code (e.g. isolates created vi
 - [UserTag]
 - `MirrorReference`
 
-Instances of classes that either themselves are marked with `@pragma('vm:isolate-unsendable')`, extend or implement such classes cannot be sent through the ports.
+自身被标记为 `@pragma('vm:isolate-unsendable')`，或继承、实现了这类被标记类的类，其实例都无法通过端口发送。
 
-Apart from those exceptions any object can be sent. Objects that are identified as immutable (e.g. strings) will be shared whereas all other objects will be copied.
+除上述例外情况外，任何对象都可以发送。被识别为不可变的对象（例如字符串）会被共享，而其他所有对象都会被复制。
 
-The send happens immediately and may have a linear time cost to copy the transitive object graph. The send itself doesn't block (i.e. doesn't wait until the receiver has received the message). The corresponding receive port can receive the message as soon as its isolate's event loop is ready to deliver it, independently of what the sending isolate is doing.
+发送操作会立即发生，复制传递性对象图可能耗费与图大小成线性关系的时间。发送本身不会阻塞（即不会等待接收方收到消息）。只要接收方 `Isolate` 的事件循环准备好投递消息，对应的接收端口就能收到该消息，与发送方 `Isolate` 当前在做什么无关。
 
-Note: Due to an implementation choice the Dart VM made for how closures represent captured state, closures can currently capture more state than they need, which can cause the transitive closure to be larger than needed. Open bug to address this: http://dartbug.com/36983
+注意：由于 Dart VM 在闭包如何表示所捕获状态方面的实现选择，闭包目前可能捕获比实际所需更多的状态，这会导致传递闭包比所需的更大。相关未解决的 bug 参见：http://dartbug.com/36983
 
 ## 操作符
 
@@ -66,4 +66,4 @@ Note: Due to an implementation choice the Dart VM made for how closures represen
 bool operator ==(other)
 ```
 
-Tests whether [other] is a [SendPort] pointing to the same [ReceivePort] as this one.
+测试 [other] 是否是指向与此 [SendPort] 相同 [ReceivePort] 的另一个 [SendPort]。

@@ -7,20 +7,20 @@ slug: exit-function
 Never exit(int code)
 ```
 
-Exit the Dart VM process immediately with the given exit code.
+立即以给定的退出码退出 Dart VM 进程。
 
-This does not wait for any asynchronous operations to terminate nor execute `finally` blocks. Using [exit] is therefore very likely to lose data.
+此方法不会等待任何异步操作结束，也不会执行 `finally` 代码块。因此使用 [exit] 很可能导致数据丢失。
 
-Child processes are not explicitly terminated (but they may terminate themselves when they detect that their parent has exited).
+子进程不会被显式终止（但当子进程检测到其父进程已退出时，可能会自行终止）。
 
-While debugging, the VM will not respect the `--pause-isolates-on-exit` flag if [exit] is called as invoking this method causes the Dart VM process to shutdown immediately. To properly break on exit, consider calling [debugger] from `dart:developer` or [Isolate.pause] from `dart:isolate` on [Isolate.current] to pause the isolate before invoking [exit].
+在调试时，如果调用了 [exit]，VM 不会遵守 `--pause-isolates-on-exit` 标志，因为调用此方法会导致 Dart VM 进程立即关闭。若要在退出时正确中断，可以考虑在调用 [exit] 之前，先对 [Isolate.current] 调用 `dart:developer` 中的 [debugger]，或调用 `dart:isolate` 中的 [Isolate.pause] 来暂停该 isolate。
 
-The handling of exit codes is platform specific.
+退出码的处理方式因平台而异。
 
-On Linux and OS X an exit code for normal termination will always be in the range `[0..255]`. If an exit code outside this range is set the actual exit code will be the lower 8 bits masked off and treated as an unsigned value. E.g. using an exit code of -1 will result in an actual exit code of 255 being reported.
+在 Linux 和 OS X 上，正常终止的退出码始终在 `[0..255]` 范围内。如果设置的退出码超出此范围，实际退出码会取其低 8 位并作为无符号值处理。例如，使用退出码 -1 实际报告的退出码将为 255。
 
-On Windows the exit code can be set to any 32-bit value. However some of these values are reserved for reporting system errors like crashes.
+在 Windows 上，退出码可以设置为任意 32 位值，但其中部分值被保留用于报告系统错误（如崩溃）。
 
-Besides this the Dart executable itself uses an exit code of `254` for reporting compile time errors and an exit code of `255` for reporting runtime error (unhandled exception).
+此外，Dart 可执行文件本身在报告编译期错误时使用退出码 `254`，在报告运行时错误（未处理的异常）时使用退出码 `255`。
 
-Due to these facts it is recommended to only use exit codes in the range \[0..127\] for communicating the result of running a Dart program to the surrounding environment. This will avoid any cross-platform issues.
+基于以上原因，建议仅使用 \[0..127\] 范围内的退出码来向外部环境传达 Dart 程序的运行结果，以避免任何跨平台问题。

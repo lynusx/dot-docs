@@ -3,15 +3,15 @@ title: Completer
 slug: Completer-class
 ---
 
-A way to produce Future objects and to complete them later with a value or error.
+一种用于生成 Future 对象，并在稍后用某个值或错误将其完成（complete）的方式。
 
-Most of the time, the simplest way to create a future is to just use one of the [Future] constructors to capture the result of a single asynchronous computation:
+大多数情况下，创建 Future 最简单的方式就是使用某个 [Future] 构造函数来捕获单次异步计算的结果：
 
 ```dart
 Future(() { doSomething(); return result; });
 ```
 
-or, if the future represents the result of a sequence of asynchronous computations, they can be chained using [Future.then] or similar functions on [Future]:
+或者，如果该 Future 表示一系列异步计算的结果，则可以使用 [Future.then] 或 [Future] 上的类似函数将它们串联起来：
 
 ```dart
 Future doStuff(){
@@ -21,7 +21,7 @@ Future doStuff(){
 }
 ```
 
-If you do need to create a Future from scratch — for example, when you're converting a callback-based API into a Future-based one — you can use a Completer as follows:
+如果你确实需要从零开始创建一个 Future——例如，将基于回调的 API 转换为基于 Future 的 API 时——可以按如下方式使用 Completer：
 
 ```dart
 class AsyncOperation {
@@ -29,15 +29,15 @@ class AsyncOperation {
 
   Future<T> doOperation() {
     _startOperation();
-    return _completer.future; // Send future object back to client.
+    return _completer.future; // 将 Future 对象返回给客户端。
   }
 
-  // Something calls this when the value is ready.
+  // 值就绪时，会有代码调用此方法。
   void _finishOperation(T result) {
     _completer.complete(result);
   }
 
-  // If something goes wrong, call this.
+  // 如果出现问题，调用此方法。
   void _errorHappened(error) {
     _completer.completeError(error);
   }
@@ -52,13 +52,13 @@ class AsyncOperation {
 Completer()
 ```
 
-Creates a new completer.
+创建一个新的 completer。
 
-The general workflow for creating a new future is to 1) create a new completer, 2) hand out its future, and, at a later point, 3) invoke either [complete] or [completeError].
+创建一个新 Future 的通用流程是：1）创建一个新的 completer；2）将它的 future 交出去；3）在稍后某个时刻调用 [complete] 或 [completeError]。
 
-The completer completes the future asynchronously. That means that callbacks registered on the future are not called immediately when [complete] or [completeError] is called. Instead the callbacks are delayed until a later microtask.
+此 completer 会异步完成该 future。也就是说，调用 [complete] 或 [completeError] 时，注册在该 future 上的回调不会立即被调用，而是会延迟到之后的某个微任务中执行。
 
-Example:
+示例：
 
 ```dart
 var completer = new Completer();
@@ -74,39 +74,39 @@ later: {
 Completer.sync()
 ```
 
-Completes the future synchronously.
+同步完成该 future。
 
-This constructor should be avoided unless the completion of the future is known to be the final result of another asynchronous operation. If in doubt use the default [Completer] constructor.
+除非已知该 future 的完成结果就是另一个异步操作的最终结果，否则应避免使用此构造函数。如果拿不准，请使用默认的 [Completer] 构造函数。
 
-Using an normal, asynchronous, completer will never give the wrong behavior, but using a synchronous completer incorrectly can cause otherwise correct programs to break.
+使用普通的异步 completer 永远不会产生错误的行为，但错误地使用同步 completer 可能会导致原本正确的程序出问题。
 
-A synchronous completer is only intended for optimizing event propagation when one asynchronous event immediately triggers another. It should not be used unless the calls to [complete] and [completeError] are guaranteed to occur in places where it won't break `Future` invariants.
+同步 completer 仅用于优化事件传播——当一个异步事件会立即触发另一个异步事件时使用。除非能保证对 [complete] 和 [completeError] 的调用发生在不会破坏 `Future` 不变式（invariants）的位置，否则不应使用它。
 
-Completing synchronously means that the completer's future will be completed immediately when calling the [complete] or [completeError] method on a synchronous completer, which also calls any callbacks registered on that future.
+同步完成意味着：在同步 completer 上调用 [complete] 或 [completeError] 方法时，该 completer 的 future 会立即被完成，同时也会立即调用注册在该 future 上的所有回调。
 
-Completing synchronously must not break the rule that when you add a callback on a future, that callback must not be called until the code that added the callback has completed. For that reason, a synchronous completion must only occur at the very end (in "tail position") of another synchronous event, because at that point, completing the future immediately is be equivalent to returning to the event loop and completing the future in the next microtask.
+同步完成绝不能违反这样一条规则：在某个 future 上添加回调后，该回调必须等到添加它的代码执行完毕之后才能被调用。因此，同步完成只能发生在另一个同步事件的最末尾（即"尾部位置"），因为只有在那个位置，立即完成该 future 才等效于返回事件循环、并在下一个微任务中完成该 future。
 
-Example:
+示例：
 
 ```dart
 var completer = Completer.sync();
-// The completion is the result of the asynchronous onDone event.
-// No other operation is performed after the completion. It is safe
-// to use the Completer.sync constructor.
+// 此处的完成是异步 onDone 事件的结果。
+// 完成之后没有再执行其他操作，因此可以安全地
+// 使用 Completer.sync 构造函数。
 stream.listen(print, onDone: () { completer.complete("done"); });
 ```
 
-Bad example. Do not use this code. Only for illustrative purposes:
+反面示例。请勿使用这段代码，仅用于说明：
 
 ```dart
 var completer = Completer.sync();
 completer.future.then((_) { bar(); });
-// The completion is the result of the asynchronous onDone event.
-// However, there is still code executed after the completion. This
-// operation is *not* safe.
+// 此处的完成是异步 onDone 事件的结果。
+// 但完成之后仍然执行了其他代码，因此这种
+// 操作*不*安全。
 stream.listen(print, onDone: () {
   completer.complete("done");
-  foo();  // In this case, foo() runs after bar().
+  foo();  // 这种情况下，foo() 会在 bar() 之后运行。
 });
 ```
 
@@ -115,18 +115,18 @@ stream.listen(print, onDone: () {
 ### future
 
 no setter
-The future that is completed by this completer.
+此 completer 所完成的 future。
 
-The future that is completed when [complete] or [completeError] is called.
+当调用 [complete] 或 [completeError] 时，该 future 就会被完成。
 
 ### isCompleted
 
 no setter
-Whether the [future] has been completed.
+[future] 是否已被完成。
 
-Reflects whether [complete] or [completeError] has been called. A `true` value doesn't necessarily mean that listeners of this future have been invoked yet, either because the completer usually waits until a later microtask to propagate the result, or because [complete] was called with a future that hasn't completed yet.
+反映的是 [complete] 或 [completeError] 是否已被调用。值为 `true` 并不一定意味着此 future 的监听者已经被调用，这可能是因为该 completer 通常要等到之后的某个微任务才会传播结果，也可能是因为调用 [complete] 时传入的 future 本身尚未完成。
 
-When this value is `true`, [complete] and [completeError] must not be called again.
+当此值为 `true` 时，不得再次调用 [complete] 或 [completeError]。
 
 ## 实例方法
 
@@ -136,15 +136,15 @@ When this value is `true`, [complete] and [completeError] must not be called aga
 void complete([FutureOr<T>? value])
 ```
 
-Completes [future] with the supplied values.
+用提供的值完成 [future]。
 
-The value must be either a value of type [T] or a future of type `Future<T>`. If the value is omitted or `null`, and `T` is not nullable, the call to `complete` throws.
+该值必须是类型 [T] 的值，或者是类型为 `Future<T>` 的 future。如果省略该值或传入 `null`，且 `T` 不可为空，则调用 `complete` 会抛出异常。
 
-If the value is itself a future, the completer will wait for that future to complete, and complete with the same result, whether it is a success or an error.
+如果该值本身是一个 future，则此 completer 会等待该 future 完成，并以相同的结果（无论是成功还是错误）完成自身。
 
-Calling [complete] or [completeError] must be done at most once.
+[complete] 或 [completeError] 至多只能被调用一次。
 
-All listeners on the future are informed about the value.
+此 future 的所有监听者都会收到该值的通知。
 
 ### completeError
 
@@ -152,44 +152,44 @@ All listeners on the future are informed about the value.
 void completeError(Object error, [StackTrace? stackTrace])
 ```
 
-Complete [future] with an error.
+用一个错误完成 [future]。
 
-Calling [complete] or [completeError] must be done at most once.
+[complete] 或 [completeError] 至多只能被调用一次。
 
-Completing a future with an error indicates that an exception was thrown while trying to produce a value.
+以错误完成一个 future，表示在尝试生成某个值的过程中抛出了异常。
 
-If [error] is a [Future], the future itself is used as the error value. If you want to complete with the result of the future, you can use:
+如果 [error] 是一个 [Future]，则该 future 本身会被用作错误值。如果你想以该 future 的结果来完成，可以使用：
 
 ```dart
 thisCompleter.complete(theFuture)
 ```
 
-or if you only want to handle an error from the future:
+或者，如果你只想处理来自该 future 的错误，可以使用：
 
 ```dart
 theFuture.catchError(thisCompleter.completeError);
 ```
 
-The [future] must have an error handler installed before the call to [completeError]) or [error] will be considered an uncaught error.
+在调用 [completeError] 之前，[future] 必须已经安装了错误处理程序，否则 [error] 会被视为未捕获的错误。
 
 ```dart
 void doStuff() {
-  // Outputs a message like:
+  // 输出类似如下的消息：
   // Uncaught Error: Assertion failed: "future not consumed"
   Completer().completeError(AssertionError('future not consumed'));
 }
 ```
 
-You can install an error handler through [Future.catchError], [Future.then] or the `await` operation.
+你可以通过 [Future.catchError]、[Future.then] 或 `await` 操作来安装错误处理程序。
 
 ```dart
 void doStuff() {
   final c = Completer();
   c.future.catchError((e) {
-    // Handle the error.
+    // 处理该错误。
   });
   c.completeError(AssertionError('future not consumed'));
 }
 ```
 
-See the [Zones article](https://dart.dev/articles/archive/zones#handling-uncaught-errors) for details on uncaught errors.
+关于未捕获错误的详细信息，请参阅 [Zones article](https://dart.dev/articles/archive/zones#handling-uncaught-errors)（Zone 文章）。

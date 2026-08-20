@@ -7,8 +7,8 @@ slug: reflect-function
 InstanceMirror reflect(dynamic reflectee)
 ```
 
-Reflects an instance.
+反映一个实例。
 
-Returns an [InstanceMirror] reflecting [reflectee]. If [reflectee] is a function or an instance of a class that has a [:call:] method, the returned instance mirror will be a [ClosureMirror].
+返回反映 [reflectee] 的 [InstanceMirror]。如果 [reflectee] 是一个函数，或是一个具有 [:call:] 方法的类的实例，则返回的实例镜像将是 [ClosureMirror]。
 
-Note that since one cannot obtain an object from another isolate, this function can only be used to obtain mirrors on objects of the current isolate.
+请注意，由于无法从另一个 Isolate 获取对象，此函数只能用于获取当前 Isolate 中对象的镜像。

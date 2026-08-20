@@ -3,6 +3,6 @@ title: AbiSpecificIntegerMapping
 slug: AbiSpecificIntegerMapping-class
 ---
 
-Mapping for a subtype of [AbiSpecificInteger].
+[AbiSpecificInteger] 子类型的映射。
 
-See documentation on [AbiSpecificInteger].
+参见 [AbiSpecificInteger] 上的文档说明。

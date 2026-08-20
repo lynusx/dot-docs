@@ -3,7 +3,7 @@ title: TimelineTask
 slug: TimelineTask-class
 ---
 
-An asynchronous task on the timeline. An asynchronous task can have many (nested) synchronous operations. Synchronous operations can live longer than the current isolate event. To pass a [TimelineTask] to another isolate, you must first call [pass] to get the task id and then construct a new [TimelineTask] in the other isolate.
+时间线上的一个异步任务。一个异步任务可以拥有多个（嵌套的）同步操作。同步操作的存活时间可以长于当前的 isolate 事件。要将一个 [TimelineTask] 传递给另一个 isolate，必须先调用 [pass] 获取任务 ID，然后在另一个 isolate 中构造一个新的 [TimelineTask]。
 
 ## 构造函数
 
@@ -13,11 +13,11 @@ An asynchronous task on the timeline. An asynchronous task can have many (nested
 TimelineTask({TimelineTask? parent, String? filterKey})
 ```
 
-Create a task. The task ID will be set by the system.
+创建一个任务。任务 ID 将由系统设置。
 
-If [parent] is provided, the parent's task ID is provided as argument 'parentId' when [start] is called. In DevTools, this argument will result in this [TimelineTask] being linked to the [parent] [TimelineTask].
+如果提供了 [parent]，则调用 [start] 时会将父任务的任务 ID 作为参数 "parentId" 传入。在 DevTools 中，此参数会使该 [TimelineTask] 与其 [parent] [TimelineTask] 关联起来。
 
-If [filterKey] is provided, a property named `filterKey` will be inserted into the arguments of each event associated with this task. The `filterKey` will be set to the value of [filterKey].
+如果提供了 [filterKey]，则与此任务关联的每个事件的参数中都会插入一个名为 `filterKey` 的属性。`filterKey` 的值将被设为 [filterKey] 的值。
 
 ### withTaskId
 
@@ -25,11 +25,11 @@ If [filterKey] is provided, a property named `filterKey` will be inserted into t
 TimelineTask.withTaskId(int taskId, {String? filterKey})
 ```
 
-Create a task with an explicit [taskId]. This is useful if you are passing a task from one isolate to another.
+使用显式指定的 [taskId] 创建一个任务。当需要将某个任务从一个 isolate 传递到另一个 isolate 时，这很有用。
 
-Important note: only provide task IDs which have been obtained as a result of invoking [TimelineTask.pass]. Specifying a custom ID can lead to ID collisions, resulting in incorrect rendering of timeline events.
+重要提示：只应提供通过调用 [TimelineTask.pass] 获得的任务 ID。指定自定义 ID 可能导致 ID 冲突，从而使时间线事件的渲染出现错误。
 
-If [filterKey] is provided, a property named `filterKey` will be inserted into the arguments of each event associated with this task. The `filterKey` will be set to the value of [filterKey].
+如果提供了 [filterKey]，则与此任务关联的每个事件的参数中都会插入一个名为 `filterKey` 的属性。`filterKey` 的值将被设为 [filterKey] 的值。
 
 ## 实例方法
 
@@ -39,7 +39,7 @@ If [filterKey] is provided, a property named `filterKey` will be inserted into t
 void finish({Map? arguments})
 ```
 
-Finish the last synchronous operation that was started. Optionally takes a [Map] of [arguments].
+结束最近一次启动的同步操作。可选地接受一个 [arguments] [Map]。
 
 ### instant
 
@@ -47,7 +47,7 @@ Finish the last synchronous operation that was started. Optionally takes a [Map]
 void instant(String name, {Map? arguments})
 ```
 
-Emit an instant event for this task. Optionally takes a [Map] of [arguments].
+为此任务发出一个瞬时事件。可选地接受一个 [arguments] [Map]。
 
 ### pass
 
@@ -55,7 +55,7 @@ Emit an instant event for this task. Optionally takes a [Map] of [arguments].
 int pass()
 ```
 
-Retrieve the [TimelineTask]'s task id. Will throw an exception if the stack is not empty.
+获取此 [TimelineTask] 的任务 ID。如果堆栈不为空，将抛出异常。
 
 ### start
 
@@ -63,4 +63,4 @@ Retrieve the [TimelineTask]'s task id. Will throw an exception if the stack is n
 void start(String name, {Map? arguments})
 ```
 
-Start a synchronous operation within this task named [name]. Optionally takes a [Map] of [arguments].
+在此任务中启动一个名为 [name] 的同步操作。可选地接受一个 [arguments] [Map]。

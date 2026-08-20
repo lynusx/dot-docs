@@ -3,18 +3,18 @@ title: PointerPointer
 slug: PointerPointer-extension
 ---
 
-Extension on [Pointer] specialized for the type argument [Pointer].
+针对类型参数为 [Pointer] 的 [Pointer] 特化的扩展。
 
 ## 实例属性
 
 ### value
 
-no setter
-The pointer at [address].
+无设置器
+位于 [address] 处的指针。
 
-A [Pointer] is unboxed before being stored (as if by `.address`), and the pointer is boxed (as if by `Pointer.fromAddress`) when loaded.
+[Pointer] 在存储前会被拆箱（unbox，如同通过 `.address`），加载时会被装箱（box，如同通过 `Pointer.fromAddress`）。
 
-On 32-bit platforms the [address] must be 4-byte aligned, and on 64-bit platforms the [address] must be 8-byte aligned.
+在 32 位平台上，[address] 必须按 4 字节对齐；在 64 位平台上，[address] 必须按 8 字节对齐。
 
 ## 实例方法
 
@@ -24,7 +24,7 @@ On 32-bit platforms the [address] must be 4-byte aligned, and on 64-bit platform
 Pointer<Pointer<T>> elementAt(int index)
 ```
 
-Pointer arithmetic (takes element size into account).
+指针算术运算（会将元素大小纳入考虑）。
 
 ## 操作符
 
@@ -34,11 +34,11 @@ Pointer arithmetic (takes element size into account).
 Pointer<Pointer<T>> operator +(int offset)
 ```
 
-A pointer to the [offset]th [Pointer<T>] after this one.
+指向此指针之后第 [offset] 个 [Pointer<T>] 的指针。
 
-Returns a pointer to the [Pointer<T>] whose address is [offset] times the size of `Pointer<T>` after the address of this pointer. That is `(this + offset).address == this.address + offset * sizeOf<Pointer<T>>()`.
+返回一个指针，其地址为此指针地址加上 `Pointer<T>` 大小的 [offset] 倍，即 `(this + offset).address == this.address + offset * sizeOf<Pointer<T>>()`。
 
-Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for setting.
+另外，`(this + offset).value` 等价于 `this[offset]`，赋值时同理。
 
 ### -
 
@@ -46,13 +46,13 @@ Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for 
 Pointer<Pointer<T>> operator -(int offset)
 ```
 
-A pointer to the [offset]th [Pointer<T>] before this one.
+指向此指针之前第 [offset] 个 [Pointer<T>] 的指针。
 
-Equivalent to `this + (-offset)`.
+等价于 `this + (-offset)`。
 
-Returns a pointer to the [Pointer<T>] whose address is [offset] times the size of `Pointer<T>` before the address of this pointer. That is, `(this - offset).address == this.address - offset * sizeOf<Pointer<T>>()`.
+返回一个指针，其地址为此指针地址减去 `Pointer<T>` 大小的 [offset] 倍，即 `(this - offset).address == this.address - offset * sizeOf<Pointer<T>>()`。
 
-Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly for setting,
+另外，`(this - offset).value` 等价于 `this[-offset]`，赋值时同理。
 
 ### []
 
@@ -60,11 +60,11 @@ Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly fo
 Pointer<T> operator [](int index)
 ```
 
-Load a Dart value from this location offset by [index].
+从偏移 [index] 处的位置加载一个 Dart 值。
 
-A [Pointer] is unboxed before being stored (as if by `.address`), and the pointer is boxed (as if by `Pointer.fromAddress`) when loaded.
+[Pointer] 在存储前会被拆箱（unbox，如同通过 `.address`），加载时会被装箱（box，如同通过 `Pointer.fromAddress`）。
 
-On 32-bit platforms the [address] must be 4-byte aligned, and on 64-bit platforms the [address] must be 8-byte aligned.
+在 32 位平台上，[address] 必须按 4 字节对齐；在 64 位平台上，[address] 必须按 8 字节对齐。
 
 ### []=
 
@@ -72,8 +72,8 @@ On 32-bit platforms the [address] must be 4-byte aligned, and on 64-bit platform
 void operator []=(int index, Pointer<T> value)
 ```
 
-Store a Dart value into this location offset by [index].
+将一个 Dart 值存储到偏移 [index] 处的位置。
 
-A [Pointer] is unboxed before being stored (as if by `.address`), and the pointer is boxed (as if by [Pointer.fromAddress]) when loaded.
+[Pointer] 在存储前会被拆箱（unbox，如同通过 `.address`），加载时会被装箱（box，如同通过 [Pointer.fromAddress]）。
 
-On 32-bit platforms the [address] must be 4-byte aligned, and on 64-bit platforms the [address] must be 8-byte aligned.
+在 32 位平台上，[address] 必须按 4 字节对齐；在 64 位平台上，[address] 必须按 8 字节对齐。

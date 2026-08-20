@@ -3,24 +3,24 @@ title: JsonUnsupportedObjectError
 slug: JsonUnsupportedObjectError-class
 ---
 
-Error thrown by JSON serialization if an object cannot be serialized.
+当对象无法被序列化时，JSON 序列化过程会抛出的错误。
 
-The [unsupportedObject] field holds that object that failed to be serialized.
+[unsupportedObject] 字段保存了序列化失败的那个对象。
 
-If an object isn't directly serializable, the serializer calls the `toJson` method on the object. If that call fails, the error will be stored in the [cause] field. If the call returns an object that isn't directly serializable, the [cause] is null.
+如果对象不可直接序列化，序列化器会调用该对象的 `toJson` 方法。如果该调用失败，错误会被存储在 [cause] 字段中；如果该调用返回的对象仍不可直接序列化，则 [cause] 为 null。
 
 ## 实例属性
 
 ### cause
 
-The exception thrown when trying to convert the object.
+尝试转换该对象时抛出的异常。
 
 ### partialResult
 
-The partial result of the conversion, up until the error happened.
+转换过程中，直到发生错误之前得到的部分结果。
 
-May be null.
+可能为 null。
 
 ### unsupportedObject
 
-The object that could not be serialized.
+无法被序列化的对象。

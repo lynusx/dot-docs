@@ -3,20 +3,20 @@ title: StructPointer
 slug: StructPointer-extension
 ---
 
-Extension on [Pointer] specialized for the type argument [Struct].
+针对类型参数为 [Struct] 的 [Pointer] 特化的扩展。
 
 ## 实例属性
 
 ### ref
 
-no setter
-A Dart view of the struct referenced by this pointer.
+无设置器
+此指针所引用结构体的 Dart 视图。
 
-Reading [ref] creates a reference accessing the fields of this struct backed by native memory at [address]. The [address] must be aligned according to the struct alignment rules of the platform.
+读取 [ref] 会创建一个引用，用于访问此结构体的字段，其数据由 [address] 处的原生内存支撑。[address] 必须按照平台的结构体对齐规则对齐。
 
-Assigning to [ref] copies contents of the struct into the native memory starting at [address].
+对 [ref] 赋值会将结构体的内容复制到从 [address] 开始的原生内存中。
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>` 的接收者上调用，其中 `T` 是编译期常量类型。
 
 ## 实例方法
 
@@ -26,7 +26,7 @@ This extension method must be invoked on a receiver of type `Pointer<T>` where `
 Pointer<T> elementAt(int index)
 ```
 
-Pointer arithmetic (takes element size into account)
+指针算术运算（会将元素大小纳入考虑）。
 
 ### refWithFinalizer
 
@@ -37,13 +37,13 @@ T refWithFinalizer(
 })
 ```
 
-A Dart view of the struct referenced by this pointer.
+此指针所引用结构体的 Dart 视图。
 
-Creates a reference accessing the fields of this struct backed by native memory at [address]. The [address] must be aligned according to the struct alignment rules of the platform.
+创建一个引用，用于访问此结构体的字段，其数据由 [address] 处的原生内存支撑。[address] 必须按照平台的结构体对齐规则对齐。
 
-Attaches [finalizer] to the backing store of the struct. If provided, [token] will be passed to [finalizer], otherwise the pointer (`this`) itself will be passed. The pointer (`this`) must _not_ be used anymore if the struct is _not_ guaranteed to be kept alive. Prefer doing any native calls with the pointer _before_ calling [refWithFinalizer].
+将 [finalizer] 附加到该结构体的后备存储上。如果提供了 [token]，则会将其传给 [finalizer]；否则会传入指针（`this`）本身。如果不能保证该结构体一直保持存活，则**不得**再使用该指针（`this`）。建议在调用 [refWithFinalizer] **之前**用该指针完成所有原生调用。
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>` 的接收者上调用，其中 `T` 是编译期常量类型。
 
 ## 操作符
 
@@ -53,11 +53,11 @@ This extension method must be invoked on a receiver of type `Pointer<T>` where `
 Pointer<T> operator +(int offset)
 ```
 
-A pointer to the [offset]th [T] after this one.
+指向此指针之后第 [offset] 个 [T] 的指针。
 
-Returns a pointer to the [T] whose address is [offset] times the size of `T` after the address of this pointer. That is `(this + offset).address == this.address + offset * sizeOf<T>()`.
+返回一个指针，其地址为此指针地址加上 `T` 大小的 [offset] 倍，即 `(this + offset).address == this.address + offset * sizeOf<T>()`。
 
-Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for setting.
+另外，`(this + offset).value` 等价于 `this[offset]`，赋值时同理。
 
 ### -
 
@@ -65,13 +65,13 @@ Also `(this + offset).value` is equivalent to `this[offset]`, and similarly for 
 Pointer<T> operator -(int offset)
 ```
 
-A pointer to the [offset]th [T] before this one.
+指向此指针之前第 [offset] 个 [T] 的指针。
 
-Equivalent to `this + (-offset)`.
+等价于 `this + (-offset)`。
 
-Returns a pointer to the [T] whose address is [offset] times the size of `T` before the address of this pointer. That is, `(this - offset).address == this.address - offset * sizeOf<T>()`.
+返回一个指针，其地址为此指针地址减去 `T` 大小的 [offset] 倍，即 `(this - offset).address == this.address - offset * sizeOf<T>()`。
 
-Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly for setting,
+另外，`(this - offset).value` 等价于 `this[-offset]`，赋值时同理。
 
 ### []
 
@@ -79,11 +79,11 @@ Also, `(this - offset).value` is equivalent to `this[-offset]`, and similarly fo
 T operator [](int index)
 ```
 
-Creates a reference to access the fields of this struct backed by native memory at `address + sizeOf<T>() * index`.
+创建一个引用，用于访问此结构体的字段，其数据由地址 `address + sizeOf<T>() * index` 处的原生内存支撑。
 
-The [address] must be aligned according to the struct alignment rules of the platform.
+[address] 必须按照平台的结构体对齐规则对齐。
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>` 的接收者上调用，其中 `T` 是编译期常量类型。
 
 ### []=
 
@@ -91,6 +91,6 @@ This extension method must be invoked on a receiver of type `Pointer<T>` where `
 void operator []=(int index, T value)
 ```
 
-Copies the [value] struct into native memory, starting at `address * sizeOf<T>() * index`.
+将 [value] 结构体复制到原生内存中，起始位置为 `address * sizeOf<T>() * index`。
 
-This extension method must be invoked on a receiver of type `Pointer<T>` where `T` is a compile-time constant type.
+此扩展方法必须在类型为 `Pointer<T>` 的接收者上调用，其中 `T` 是编译期常量类型。

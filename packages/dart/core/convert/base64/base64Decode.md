@@ -7,6 +7,6 @@ slug: base64Decode-function
 Uint8List base64Decode(String source)
 ```
 
-Decodes [base64](https://tools.ietf.org/html/rfc4648) or [base64url](https://tools.ietf.org/html/rfc4648) encoded bytes.
+解码经过 [base64](https://tools.ietf.org/html/rfc4648) 或 [base64url](https://tools.ietf.org/html/rfc4648) 编码的字节。
 
-Shorthand for `base64.decode(bytes)`. Useful if a local variable shadows the global [base64] constant.
+是 `base64.decode(bytes)` 的简写形式。当局部变量遮蔽了全局 [base64] 常量时很有用。

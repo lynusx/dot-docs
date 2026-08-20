@@ -3,9 +3,9 @@ title: NativeCallable
 slug: NativeCallable-class
 ---
 
-A native callable which listens for calls to a native function.
+用于监听原生函数调用的可原生调用对象（native callable）。
 
-Creates a native function linked to a Dart function, so that calling the native function will call the Dart function in some way, with the arguments converted to Dart values.
+创建一个链接到 Dart 函数的原生函数，使得调用该原生函数时，会以某种方式调用该 Dart 函数，并将参数转换为 Dart 值。
 
 ## 构造函数
 
@@ -18,19 +18,19 @@ NativeCallable.isolateGroupBound(
 })
 ```
 
-Constructs a [NativeCallable] that can be invoked from any thread.
+构造一个可从任意线程调用的 [NativeCallable]。
 
-When the native code invokes the function [nativeFunction], the [callback] will be executed within the isolate group of the [Isolate] which originally constructed the callable. Specifically, this means that an attempt to access any static or global field which is not shared between isolates in a group will result in a [Error].
+当原生代码调用函数 [nativeFunction] 时，[callback] 会在最初构造该 callable 的 [Isolate] 所属的 Isolate 组内执行。具体而言，这意味着如果尝试访问某个未在组内 Isolate 间共享的静态或全局字段，将导致 [Error]。
 
-If an exception is thrown by the [callback], the native function will return the `exceptionalReturn`, which must be assignable to the return type of the [callback].
+如果 [callback] 抛出异常，该原生函数会返回 `exceptionalReturn`，其类型必须可赋值给 [callback] 的返回类型。
 
-[callback] and [exceptionalReturn] must be _trivially shareable_.
+[callback] 和 `exceptionalReturn` 必须是**可平凡共享的**（trivially shareable）。
 
-This callback must be [close]d when it is no longer needed.
+不再需要此回调时，必须调用 [close] 将其关闭。
 
-After [NativeCallable.close] is called, invoking the [nativeFunction] from native code will cause undefined behavior.
+调用 [NativeCallable.close] 之后，从原生代码调用 [nativeFunction] 将导致未定义行为。
 
-NOTE: This is an experimental feature and may change in the future.
+注意：这是一项实验性功能，未来可能发生变化。
 
 ### isolateLocal
 
@@ -41,15 +41,15 @@ NativeCallable.isolateLocal(
 })
 ```
 
-Constructs a [NativeCallable] that must be invoked from the same thread that created it.
+构造一个必须在创建它的同一线程上调用的 [NativeCallable]。
 
-If an exception is thrown by the [callback], the native function will return the `exceptionalReturn`, which must be assignable to the return type of the [callback].
+如果 [callback] 抛出异常，该原生函数会返回 `exceptionalReturn`，其类型必须可赋值给 [callback] 的返回类型。
 
-The returned function address can only be invoked on the mutator (main) thread of the current isolate. It will abort the process if invoked on any other thread. Use [NativeCallable.listener] to create callbacks that can be invoked from any thread.
+返回的函数地址只能在当前 Isolate 的 mutator（主）线程上调用，如果在其他任何线程上调用，将导致进程中止。要创建可从任意线程调用的回调，请使用 [NativeCallable.listener]。
 
-Unlike [Pointer.fromFunction], [NativeCallable]s can be constructed from any Dart function or closure, not just static or top level functions.
+与 [Pointer.fromFunction] 不同，[NativeCallable] 可以由任意 Dart 函数或闭包构造，不局限于静态函数或顶层函数。
 
-This callback must be [close]d when it is no longer needed. The [Isolate] that created the callback will be kept alive until [close] is called. After [NativeCallable.close] is called, invoking the [nativeFunction] from native code will cause undefined behavior.
+不再需要此回调时，必须调用 [close] 将其关闭。创建该回调的 [Isolate] 会一直保持存活，直到调用 [close] 为止。调用 [NativeCallable.close] 之后，从原生代码调用 [nativeFunction] 将导致未定义行为。
 
 ### listener
 
@@ -57,29 +57,28 @@ This callback must be [close]d when it is no longer needed. The [Isolate] that c
 NativeCallable.listener(@DartRepresentationOf("T") Function callback)
 ```
 
-Constructs a [NativeCallable] that can be invoked from any thread.
+构造一个可从任意线程调用的 [NativeCallable]。
 
-When the native code invokes the function [nativeFunction], the arguments will be sent over a [SendPort] to the [Isolate] that created the [NativeCallable], and the callback will be invoked.
+当原生代码调用函数 [nativeFunction] 时，参数会通过 [SendPort] 发送给创建该 [NativeCallable] 的 [Isolate]，随后调用该回调。
 
-The native code does not wait for a response from the callback, so only functions returning void are supported.
+原生代码不会等待回调的响应，因此仅支持返回值为 void 的函数。
 
-The callback will be invoked at some time in the future. The native caller cannot assume the callback will be run immediately. Resources passed to the callback (such as pointers to malloc'd memory, or output parameters) must be valid until the call completes.
+该回调会在未来某个时刻被调用，原生调用方不能假定回调会立即执行。传给回调的资源（例如指向 malloc 分配内存的指针，或输出参数）在调用完成之前必须保持有效。
 
-This callback must be [close]d when it is no longer needed. The [Isolate] that created the callback will be kept alive until [close] is called. After [NativeCallable.close] is called, invoking the [nativeFunction] from native code will cause undefined behavior.
+不再需要此回调时，必须调用 [close] 将其关闭。创建该回调的 [Isolate] 会一直保持存活，直到调用 [close] 为止。调用 [NativeCallable.close] 之后，从原生代码调用 [nativeFunction] 将导致未定义行为。
 
-For example:
+例如：
 
 ```dart
 import 'dart:async';
 import 'dart:ffi';
 import 'package:ffi/ffi.dart';
 
-// Processes a simple HTTP GET request using a native HTTP library that
-// processes the request on a background thread.
+// 使用一个在后台线程处理请求的原生 HTTP 库，来处理一次简单的 HTTP GET 请求。
 Future<String> httpGet(String uri) async {
   final uriPointer = uri.toNativeUtf8();
 
-  // Create the NativeCallable.listener.
+  // 创建 NativeCallable.listener。
   final completer = Completer<String>();
   late final NativeCallable<NativeHttpCallback> callback;
   void onResponse(Pointer<Utf8> responsePointer) {
@@ -87,22 +86,20 @@ Future<String> httpGet(String uri) async {
     calloc.free(responsePointer);
     calloc.free(uriPointer);
 
-    // Remember to close the NativeCallable once the native API is
-    // finished with it, otherwise this isolate will stay alive
-    // indefinitely.
+    // 记得在原生 API 使用完 NativeCallable 后将其关闭，
+    // 否则该 isolate 将无限期保持存活。
     callback.close();
   }
   callback = NativeCallable<NativeHttpCallback>.listener(onResponse);
 
-  // Invoke the native HTTP API. Our example HTTP library processes our
-  // request on a background thread, and calls the callback on that same
-  // thread when it receives the response.
+  // 调用原生 HTTP API。本示例中的 HTTP 库会在后台线程处理我们的请求，
+  // 并在收到响应时在同一线程上调用该回调。
   nativeHttpGet(uriPointer, callback.nativeFunction);
 
   return completer.future;
 }
 
-// Load the native functions from a DynamicLibrary.
+// 从 DynamicLibrary 加载原生函数。
 final DynamicLibrary dylib = DynamicLibrary.process();
 typedef NativeHttpCallback = Void Function(Pointer<Utf8>);
 
@@ -119,19 +116,19 @@ final nativeHttpGet =
 
 ### keepIsolateAlive
 
-no setter
-Whether this [NativeCallable] keeps its [Isolate] alive.
+无设置器
+此 [NativeCallable] 是否让其 [Isolate] 保持存活。
 
-By default, [NativeCallable]s keep the [Isolate] that created them alive until [close] is called. If [keepIsolateAlive] is set to `false`, the isolate may exit even if the [NativeCallable] isn't closed.
+默认情况下，[NativeCallable] 会让创建它的 [Isolate] 一直保持存活，直到调用 [close] 为止。如果将 [keepIsolateAlive] 设为 `false`，即使 [NativeCallable] 未被关闭，该 isolate 也可能退出。
 
-Note: IsolateGroupBound-callbacks are not associated with an [Isolate], so won't keep an isolate alive. Attempts to set [keepIsolateAlive] to true, will throw.
+注意：IsolateGroupBound 类型的回调不与任何 [Isolate] 关联，因此不会让某个 isolate 保持存活。尝试将 [keepIsolateAlive] 设为 true 会抛出异常。
 
 ### nativeFunction
 
-no setter
-The native function pointer which can be used to invoke the `callback` passed to the constructor.
+无设置器
+用于调用传给构造函数的 `callback` 的原生函数指针。
 
-This pointer must not be read after the callable has been [close]d.
+该 callable 被 [close] 之后，不得再读取此指针。
 
 ## 实例方法
 
@@ -141,10 +138,10 @@ This pointer must not be read after the callable has been [close]d.
 void close()
 ```
 
-Closes this callback and releases its resources.
+关闭此回调并释放其资源。
 
-Further calls to existing [nativeFunction]s will result in undefined behavior.
+之后再调用已有的 [nativeFunction] 将导致未定义行为。
 
-Subsequent calls to [close] will be ignored.
+后续对 [close] 的调用会被忽略。
 
-It is safe to call [close] inside the [callback].
+在 [callback] 内部调用 [close] 是安全的。

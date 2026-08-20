@@ -3,49 +3,49 @@ title: LibraryDependencyMirror
 slug: LibraryDependencyMirror-class
 ---
 
-A mirror on an import or export declaration.
+反映一个 import 或 export 声明的镜像。
 
 ## 实例属性
 
 ### combinators
 
 no setter
-Returns the list of show/hide combinators on the import/export declaration.
+返回该 import/export 声明上的 show/hide 组合器列表。
 
 ### isDeferred
 
 no setter
-Returns true iff this dependency is a deferred import. Otherwise returns false.
+如果此依赖是延迟加载（deferred）的 import，返回 true，否则返回 false。
 
 ### isExport
 
 no setter
-Is `true` if this dependency is an export.
+如果此依赖是一个 export，则为 `true`。
 
 ### isImport
 
 no setter
-Is `true` if this dependency is an import.
+如果此依赖是一个 import，则为 `true`。
 
 ### location
 
 no setter
-Returns the source location for this import/export declaration.
+返回此 import/export 声明的源代码位置。
 
 ### prefix
 
 no setter
-Returns the prefix if this is a prefixed import and `null` otherwise.
+如果这是一个带前缀的 import，则返回该前缀，否则返回 `null`。
 
 ### sourceLibrary
 
 no setter
-Returns the library mirror of the library that imports or exports the [targetLibrary].
+返回导入或导出 [targetLibrary] 的那个库的库镜像。
 
 ### targetLibrary
 
 no setter
-Returns the library mirror of the library that is imported or exported, or null if the library is not loaded.
+返回被导入或导出的库的库镜像；如果该库尚未加载，则返回 null。
 
 ## 实例方法
 
@@ -55,4 +55,4 @@ Returns the library mirror of the library that is imported or exported, or null 
 Future<LibraryMirror> loadLibrary()
 ```
 
-Returns a future that completes with a library mirror on the library being imported or exported when it is loaded, and initiates a load of that library if it is not loaded.
+返回一个 future，当被导入或导出的库加载完成后，该 future 会以该库的库镜像完成；如果该库尚未加载，则会触发对该库的加载。

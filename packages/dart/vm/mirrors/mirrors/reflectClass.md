@@ -7,10 +7,10 @@ slug: reflectClass-function
 ClassMirror reflectClass(Type key)
 ```
 
-Reflects a class declaration.
+反映一个类声明。
 
-Let _C_ be the original class declaration of the class represented by [key]. This function returns a [ClassMirror] reflecting _C_.
+设 _C_ 为 [key] 所表示的类的原始类声明。此函数返回反映 _C_ 的 [ClassMirror]。
 
-If [key] is not an instance of [Type], then this function throws an [ArgumentError]. If [key] is the Type for dynamic or a function typedef, throws an [ArgumentError].
+如果 [key] 不是 [Type] 的实例，则此函数抛出 [ArgumentError]。如果 [key] 是 dynamic 或函数类型定义（typedef）的 Type，同样抛出 [ArgumentError]。
 
-Note that since one cannot obtain a [Type] object from another isolate, this function can only be used to obtain class mirrors on classes of the current isolate.
+请注意，由于无法从另一个 Isolate 获取 [Type] 对象，此函数只能用于获取当前 Isolate 中类的类镜像。

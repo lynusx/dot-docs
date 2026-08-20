@@ -3,11 +3,11 @@ title: Pipe
 slug: Pipe-class
 ---
 
-An anonymous pipe that can be used to send data in a single direction i.e. data written to [write] can be read using [read].
+一个匿名管道，可用于单向发送数据，即写入 [write] 的数据可以通过 [read] 读取。
 
-On macOS and Linux (excluding Android), either the [read] or [write] portion of the pipe can be transmitted to another process and used for interprocess communication.
+在 macOS 和 Linux（不含 Android）上，该管道的 [read] 或 [write] 部分都可以被传输给另一个进程，用于进程间通信。
 
-For example:
+例如：
 
 ```dart
 final pipe = await Pipe.create();
@@ -29,16 +29,16 @@ await pipe.write.close();
 Pipe.createSync()
 ```
 
-Synchronously creates an anonymous pipe.
+同步创建一个匿名管道。
 
 ## 实例属性
 
 ### read
 
-no setter
-The read end of the [Pipe].
+无 setter
+该 [Pipe] 的读取端。
 
 ### write
 
-no setter
-The write end of the [Pipe].
+无 setter
+该 [Pipe] 的写入端。

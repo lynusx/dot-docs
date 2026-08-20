@@ -7,4 +7,4 @@ slug: ControllerCallback-typedef
 typedef ControllerCallback = void Function()
 ```
 
-Type of a stream controller's `onListen`, `onPause` and `onResume` callbacks.
+流控制器（stream controller）的 `onListen`、`onPause` 和 `onResume` 回调的类型。

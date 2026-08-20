@@ -9,13 +9,13 @@ slug: exitCode-function
 void exitCode(int code)
 ```
 
-Set the global exit code for the Dart VM.
+设置 Dart VM 的全局退出码。
 
-The exit code is global for the Dart VM and the last assignment to exitCode from any isolate determines the exit code of the Dart VM on normal termination.
+该退出码在 Dart VM 中是全局的，任意 isolate 对 exitCode 的最后一次赋值都会决定 Dart VM 正常终止时的退出码。
 
-Default value is `0`.
+默认值为 `0`。
 
-See [exit] for more information on how to chose a value for the exit code.
+有关如何选择退出码取值的更多信息，请参阅 [exit]。
 
 ### get
 
@@ -23,8 +23,8 @@ See [exit] for more information on how to chose a value for the exit code.
 int exitCode()
 ```
 
-Get the global exit code for the Dart VM.
+获取 Dart VM 的全局退出码。
 
-The exit code is global for the Dart VM and the last assignment to exitCode from any isolate determines the exit code of the Dart VM on normal termination.
+该退出码在 Dart VM 中是全局的，任意 isolate 对 exitCode 的最后一次赋值都会决定 Dart VM 正常终止时的退出码。
 
-See [exit] for more information on how to chose a value for the exit code.
+有关如何选择退出码取值的更多信息，请参阅 [exit]。

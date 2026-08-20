@@ -7,6 +7,6 @@ slug: getHttpClientProfilingData-function
 List<Map<String, dynamic>> getHttpClientProfilingData()
 ```
 
-Returns the data added through [addHttpClientProfilingData].
+返回通过 [addHttpClientProfilingData] 添加的数据。
 
-This function is only meant for use by networking profilers and the format of the returned data may change over time.
+此函数仅供网络性能分析工具使用，返回数据的格式可能会随时间变化。

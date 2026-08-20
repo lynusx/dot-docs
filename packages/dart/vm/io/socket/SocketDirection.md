@@ -3,4 +3,4 @@ title: SocketDirection
 slug: SocketDirection-class
 ---
 
-The [SocketDirection] is used as a parameter to [Socket.close] and [RawSocket.close] to close a socket in the specified direction(s).
+[SocketDirection] 用作 [Socket.close] 和 [RawSocket.close] 的参数，用于按指定方向关闭套接字。

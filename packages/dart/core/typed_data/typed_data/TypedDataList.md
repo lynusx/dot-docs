@@ -3,4 +3,5 @@ title: TypedDataList
 slug: TypedDataList-class
 ---
 
-A [TypedData] fixed-length [List]-view on the bytes of [buffer].
+[TypedData] 的定长 [List] 视图，作用于 [buffer] 的字节数据。
+</content>

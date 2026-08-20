@@ -3,24 +3,24 @@ title: HasNextIterator
 slug: HasNextIterator-class
 ---
 
-Wrapper for [Iterator] providing the pre-Dart 1.0 iterator interface.
+[Iterator] 的包装类，提供 Dart 1.0 之前的迭代器接口。
 
-This class should not be used in new code.
+不应在新代码中使用此类。
 
-The [HasNextIterator] class wraps an [Iterator] and provides methods to iterate over an object using [hasNext] and [next].
+[HasNextIterator] 类包装一个 [Iterator]，并提供使用 [hasNext] 和 [next] 遍历对象的方法。
 
-The [HasNextIterator] does not implement the [Iterator] interface.
+[HasNextIterator] 未实现 [Iterator] 接口。
 
-This class was intended for migration to the current [Iterator] interface, from an earlier interface using [hasNext] and [next]. The API change happened in the Dart 1.0 release. Any other use of this class should be migrated to using the current API directly, e.g., using a separate variable to cache the [Iterator.moveNext] result, so that [hasNext] can be checked multiple times.
+此类旨在帮助从早期使用 [hasNext] 和 [next] 的接口迁移到当前的 [Iterator] 接口。该 API 变更发生在 Dart 1.0 版本中。此类的其他用法都应迁移为直接使用当前的 API，例如使用一个单独的变量缓存 [Iterator.moveNext] 的结果，以便可以多次检查 [hasNext]。
 
 ## 实例属性
 
 ### hasNext
 
-no setter
-Whether the iterator has a next element.
+无 setter
+该迭代器是否还有下一个元素。
 
-Should be checked to be `true` before calling [next].
+在调用 [next] 之前应先检查此值是否为 `true`。
 
 ## 实例方法
 
@@ -30,6 +30,6 @@ Should be checked to be `true` before calling [next].
 E next()
 ```
 
-Provides the next element of the iterable, and moves past it.
+提供该可迭代对象的下一个元素，并越过该元素。
 
-Must only be used when [hasNext] is `true`. The value of [hasNext] can change after calling this method.
+只能在 [hasNext] 为 `true` 时使用。调用此方法后，[hasNext] 的值可能会发生变化。

@@ -3,8 +3,8 @@ title: ffi
 slug: ffi-library
 ---
 
-Foreign Function Interface for interoperability with the C programming language.
+外部函数接口，用于与 C 语言实现互操作。
 
-For further details, please see: https://dart.dev/server/c-interop.
+如需了解更多详情，请参阅：https://dart.dev/server/c-interop。
 
 {@category VM}

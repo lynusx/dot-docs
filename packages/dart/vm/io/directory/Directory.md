@@ -3,47 +3,47 @@ title: Directory
 slug: Directory-class
 ---
 
-A reference to a directory (or _folder_) on the file system.
+对文件系统中一个目录（或称_文件夹_）的引用。
 
-A [Directory] is an object holding a [path] on which operations can be performed. The path to the directory can be [absolute] or relative. It allows access to the [parent] directory, since it is a [FileSystemEntity].
+[Directory] 是一个持有 [path] 的对象，可以对该路径执行各种操作。目录的路径可以是[绝对路径](absolute)，也可以是相对路径。由于它是一个 [FileSystemEntity]，因此可以访问其[父目录](parent)。
 
-The [Directory] also provides static access to the system's temporary file directory, [systemTemp], and the ability to access and change the [current] directory.
+[Directory] 还提供了对系统临时文件目录 [systemTemp] 的静态访问，以及访问和更改[当前目录](current)的能力。
 
-Create a new [Directory] to give access the directory with the specified path:
+创建一个新的 [Directory]，以访问具有指定路径的目录：
 
 ```dart
 var myDir = Directory('myDir');
 ```
 
-Most instance methods of [Directory] exist in both synchronous and asynchronous variants, for example, [create] and [createSync]. Unless you have a specific reason for using the synchronous version of a method, prefer the asynchronous version to avoid blocking your program.
+[Directory] 的大多数实例方法都同时提供同步和异步两种版本，例如 [create] 和 [createSync]。除非有特定原因需要使用某个方法的同步版本，否则应优先使用异步版本，以避免阻塞程序。
 
-## Create a directory
+## 创建目录
 
-The following code sample creates a directory using the [create] method. By setting the `recursive` parameter to true, you can create the named directory and all its necessary parent directories, if they do not already exist.
+以下示例代码使用 [create] 方法创建一个目录。将 `recursive` 参数设为 true 后，即可创建指定名称的目录及其所有必要的父目录（如果它们尚不存在）。
 
 ```dart
 import 'dart:io';
 
 void main() async {
-  // Creates dir/ and dir/subdir/.
+  // 创建 dir/ 和 dir/subdir/。
   var directory = await Directory('dir/subdir').create(recursive: true);
   print(directory.path);
 }
 ```
 
-## List the entries of a directory
+## 列出目录中的条目
 
-Use the [list] or [listSync] methods to get the files and directories contained in a directory. Set `recursive` to true to recursively list all subdirectories. Set `followLinks` to true to follow symbolic links. The list method returns a [Stream] of [FileSystemEntity] objects. Listen on the stream to access each object as it is found:
+使用 [list] 或 [listSync] 方法可获取某个目录中包含的文件和子目录。将 `recursive` 设为 true 可递归列出所有子目录。将 `followLinks` 设为 true 可跟随符号链接。list 方法返回一个 [FileSystemEntity] 对象的 [Stream]。监听该流即可在找到每个对象时访问它：
 
 ```dart
 import 'dart:io';
 
 void main() async {
-  // Get the system temp directory.
+  // 获取系统临时目录。
   var systemTempDir = Directory.systemTemp;
 
-  // List directory contents, recursing into sub-directories,
-  // but not following symbolic links.
+  // 列出目录内容，递归进入子目录，
+  // 但不跟随符号链接。
   await for (var entity in
       systemTempDir.list(recursive: true, followLinks: false)) {
     print(entity.path);
@@ -51,11 +51,11 @@ void main() async {
 }
 ```
 
-## The use of asynchronous methods
+## 异步方法的使用
 
-I/O operations can block a program for some period of time while it waits for the operation to complete. To avoid this, all methods involving I/O have an asynchronous variant which returns a [Future]. This future completes when the I/O operation finishes. While the I/O operation is in progress, the Dart program is not blocked, and can perform other operations.
+I/O 操作在等待完成期间可能会阻塞程序一段时间。为避免这种情况，所有涉及 I/O 的方法都提供了返回 [Future] 的异步版本。该 future 会在 I/O 操作完成时完成。在 I/O 操作进行期间，Dart 程序不会被阻塞，可以继续执行其他操作。
 
-For example, the [exists] method, which determines whether the directory exists, returns a boolean value asynchronously using a [Future].
+例如，用于判断目录是否存在的 [exists] 方法，会通过 [Future] 异步返回一个布尔值。
 
 ```dart
 import 'dart:io';
@@ -67,13 +67,13 @@ void main() async {
 }
 ```
 
-In addition to [exists], the [stat], [rename], and other methods are also asynchronous.
+除 [exists] 外，[stat]、[rename] 等方法也都是异步的。
 
-## Other resources
+## 其他资源
 
-- The [Files and directories](https://dart.dev/guides/libraries/library-tour#files-and-directories) section of the library tour.
+- 库导览中的[文件与目录](https://dart.dev/guides/libraries/library-tour#files-and-directories)一节。
 
-- [Write Command-Line Apps](https://dart.dev/tutorials/server/cmdline), a tutorial about writing command-line apps, includes information about files and directories.
+- [编写命令行应用](https://dart.dev/tutorials/server/cmdline)，一篇关于编写命令行应用的教程，其中包含文件和目录相关的内容。
 
 ## 构造函数
 
@@ -83,11 +83,11 @@ In addition to [exists], the [stat], [rename], and other methods are also asynch
 Directory(String path)
 ```
 
-Creates a [Directory] object.
+创建一个 [Directory] 对象。
 
-If [path] is a relative path, it will be interpreted relative to the current working directory (see [Directory.current]), when used.
+如果 [path] 是相对路径，使用时会将其解释为相对于当前工作目录（参见 [Directory.current]）的路径。
 
-If [path] is an absolute path, it will be immune to changes to the current working directory.
+如果 [path] 是绝对路径，则不受当前工作目录变化的影响。
 
 ### fromUri
 
@@ -95,56 +95,56 @@ If [path] is an absolute path, it will be immune to changes to the current worki
 Directory.fromUri(Uri uri)
 ```
 
-Create a [Directory] from a URI.
+根据 URI 创建一个 [Directory]。
 
-If [uri] cannot reference a directory this throws [UnsupportedError].
+如果 [uri] 无法引用目录，则会抛出 [UnsupportedError]。
 
 ## 静态属性
 
 ### current
 
 no setter
-Creates a directory object pointing to the current working directory.
+创建一个指向当前工作目录的目录对象。
 
 ### current
 
-Sets the current working directory of the Dart process.
+设置 Dart 进程的当前工作目录。
 
-This affects all running isolates. The new value set can be either a [Directory] or a [String].
+这会影响所有正在运行的 isolate。新设置的值可以是 [Directory] 或 [String]。
 
-The new value is passed to the OS's system call unchanged, so a relative path passed as the new working directory will be resolved by the OS.
+新值会原样传递给操作系统的系统调用，因此若以相对路径作为新的工作目录传入，将由操作系统对其进行解析。
 
-Note that setting the current working directory is a synchronous operation and that it changes the working directory of _all_ isolates.
+请注意，设置当前工作目录是一个同步操作，且会更改_所有_ isolate 的工作目录。
 
-Use this with care — especially when working with asynchronous operations and multiple isolates. Changing the working directory, while asynchronous operations are pending or when other isolates are working with the file system, can lead to unexpected results.
+使用此功能时需格外小心——尤其是在涉及异步操作和多个 isolate 的场景下。如果在异步操作尚未完成、或其他 isolate 正在操作文件系统时更改工作目录，可能导致意外结果。
 
 ### systemTemp
 
 no setter
-The system temp directory.
+系统临时目录。
 
-This is the directory provided by the operating system for creating temporary files and directories in. The location of the system temporary directory is platform-dependent, and may be controlled by an environment variable on some platforms.
+这是操作系统提供的、用于创建临时文件和目录的目录。系统临时目录的位置因平台而异，在某些平台上可通过环境变量进行控制。
 
 ## 实例属性
 
 ### absolute
 
 no setter
-A [Directory] whose path is the absolute path of this [Directory].
+一个 [Directory]，其路径是此 [Directory] 的绝对路径。
 
-The absolute path is computed by prefixing a relative path with the current working directory, or by returning an absolute path unchanged.
+绝对路径的计算方式为：在相对路径前加上当前工作目录；若本身已是绝对路径，则原样返回。
 
 ### path
 
 no setter
-Gets the path of this directory.
+获取此目录的路径。
 
 ### uri
 
 no setter
-A [Uri] representing the directory's location.
+一个表示该目录位置的 [Uri]。
 
-The URI's scheme is always "file" if the entity's [path] is absolute, otherwise the scheme will be empty and the URI relative. The URI's path always ends in a slash ('/').
+如果该实体的 [path] 是绝对路径，则该 URI 的 scheme 始终为 “file”；否则 scheme 为空，URI 为相对路径。该 URI 的路径始终以斜杠（'/'）结尾。
 
 ## 实例方法
 
@@ -154,11 +154,11 @@ The URI's scheme is always "file" if the entity's [path] is absolute, otherwise 
 Future<Directory> create({bool recursive = false})
 ```
 
-Creates the directory if it doesn't exist.
+如果该目录不存在，则创建它。
 
-If [recursive] is false, only the last directory in the path is created. If [recursive] is true, all non-existing path components are created. If the directory already exists nothing is done.
+若 [recursive] 为 false，只会创建路径中的最后一级目录。若 [recursive] 为 true，则会创建所有不存在的路径组成部分。如果目录已存在，则不执行任何操作。
 
-Returns a `Future<Directory>` that completes with this directory once it has been created. If the directory cannot be created the future completes with an exception.
+返回一个 `Future<Directory>`，在目录创建完成后以此目录完成。如果无法创建该目录，此 future 将以异常完成。
 
 ### createSync
 
@@ -166,11 +166,11 @@ Returns a `Future<Directory>` that completes with this directory once it has bee
 void createSync({bool recursive = false})
 ```
 
-Synchronously creates the directory if it doesn't exist.
+如果该目录不存在，则同步创建它。
 
-If [recursive] is false, only the last directory in the path is created. If [recursive] is true, all non-existing path components are created. If the directory already exists nothing is done.
+若 [recursive] 为 false，只会创建路径中的最后一级目录。若 [recursive] 为 true，则会创建所有不存在的路径组成部分。如果目录已存在，则不执行任何操作。
 
-If the directory cannot be created an exception is thrown.
+如果无法创建该目录，将抛出异常。
 
 ### createTemp
 
@@ -178,11 +178,11 @@ If the directory cannot be created an exception is thrown.
 Future<Directory> createTemp([String? prefix])
 ```
 
-Creates a temporary directory in this directory.
+在此目录中创建一个临时目录。
 
-Additional random characters are appended to [prefix] to produce a unique directory name. If [prefix] is missing or null, the empty string is used as [prefix].
+系统会在 [prefix] 后追加额外的随机字符，以生成唯一的目录名。如果 [prefix] 缺省或为 null，则使用空字符串作为 [prefix]。
 
-Returns a `Future<Directory>` that completes with the newly created temporary directory.
+返回一个 `Future<Directory>`，以新创建的临时目录完成。
 
 ### createTempSync
 
@@ -190,11 +190,11 @@ Returns a `Future<Directory>` that completes with the newly created temporary di
 Directory createTempSync([String? prefix])
 ```
 
-Synchronously creates a temporary directory in this directory.
+在此目录中同步创建一个临时目录。
 
-Additional random characters are appended to [prefix] to produce a unique directory name. If [prefix] is missing or null, the empty string is used as [prefix].
+系统会在 [prefix] 后追加额外的随机字符，以生成唯一的目录名。如果 [prefix] 缺省或为 null，则使用空字符串作为 [prefix]。
 
-Returns the newly created temporary directory.
+返回新创建的临时目录。
 
 ### delete
 
@@ -202,17 +202,17 @@ Returns the newly created temporary directory.
 Future<FileSystemEntity> delete({bool recursive = false})
 ```
 
-Deletes this [Directory].
+删除此 [Directory]。
 
-If [recursive] is `false`:
+若 [recursive] 为 `false`：
 
-- If [path] corresponds to an empty directory, then that directory is deleted. If [path] corresponds to a link, and that link resolves to a directory, then the link at [path] will be deleted. In all other cases, [delete] completes with a [FileSystemException].
+- 如果 [path] 对应一个空目录，则删除该目录。如果 [path] 对应一个链接，且该链接解析后指向一个目录，则会删除 [path] 处的该链接。在所有其他情况下，[delete] 都将以 [FileSystemException] 完成。
 
-If [recursive] is `true`:
+若 [recursive] 为 `true`：
 
-- The [FileSystemEntity] at [path] is deleted regardless of type. If [path] corresponds to a file or link, then that file or link is deleted. If [path] corresponds to a directory, then it and all sub-directories and files in those directories are deleted. Links are not followed when deleting recursively. Only the link is deleted, not its target. This behavior allows [delete] to be used to unconditionally delete any file system object.
+- 无论类型如何，都会删除 [path] 处的 [FileSystemEntity]。如果 [path] 对应一个文件或链接，则删除该文件或链接。如果 [path] 对应一个目录，则该目录及其所有子目录和文件都会被删除。递归删除时不会跟随链接，只会删除链接本身，而不会删除其目标。这一行为使得 [delete] 可用于无条件删除任意文件系统对象。
 
-If this [Directory] cannot be deleted, then [delete] completes with a [FileSystemException].
+如果此 [Directory] 无法被删除，[delete] 将以 [FileSystemException] 完成。
 
 ### deleteSync
 
@@ -220,17 +220,17 @@ If this [Directory] cannot be deleted, then [delete] completes with a [FileSyste
 void deleteSync({bool recursive = false})
 ```
 
-Synchronously deletes this [Directory].
+同步删除此 [Directory]。
 
-If [recursive] is `false`:
+若 [recursive] 为 `false`：
 
-- If [path] corresponds to an empty directory, then that directory is deleted. If [path] corresponds to a link, and that link resolves to a directory, then the link at [path] will be deleted. In all other cases, [delete] throws a [FileSystemException].
+- 如果 [path] 对应一个空目录，则删除该目录。如果 [path] 对应一个链接，且该链接解析后指向一个目录，则会删除 [path] 处的该链接。在所有其他情况下，[delete] 都将抛出 [FileSystemException]。
 
-If [recursive] is `true`:
+若 [recursive] 为 `true`：
 
-- The [FileSystemEntity] at [path] is deleted regardless of type. If [path] corresponds to a file or link, then that file or link is deleted. If [path] corresponds to a directory, then it and all sub-directories and files in those directories are deleted. Links are not followed when deleting recursively. Only the link is deleted, not its target. This behavior allows [delete] to be used to unconditionally delete any file system object.
+- 无论类型如何，都会删除 [path] 处的 [FileSystemEntity]。如果 [path] 对应一个文件或链接，则删除该文件或链接。如果 [path] 对应一个目录，则该目录及其所有子目录和文件都会被删除。递归删除时不会跟随链接，只会删除链接本身，而不会删除其目标。这一行为使得 [delete] 可用于无条件删除任意文件系统对象。
 
-If this [Directory] cannot be deleted, then [delete] throws a [FileSystemException].
+如果此 [Directory] 无法被删除，[delete] 将抛出 [FileSystemException]。
 
 ### list
 
@@ -241,19 +241,19 @@ Stream<FileSystemEntity> list({
 })
 ```
 
-Lists the sub-directories and files of this [Directory].
+列出此 [Directory] 的子目录和文件。
 
-Optionally recurses into sub-directories.
+可选择递归进入子目录。
 
-If [followLinks] is `false`, then any symbolic links found are reported as [Link] objects, rather than as directories or files, and are not recursed into.
+如果 [followLinks] 为 `false`，则发现的任何符号链接都会以 [Link] 对象的形式报告，而不是作为目录或文件报告，且不会递归进入。
 
-If [followLinks] is `true`, then working links are reported as directories or files, depending on what they point to, and links to directories are recursed into if [recursive] is `true`.
+如果 [followLinks] 为 `true`，则有效链接会根据其指向的对象被报告为目录或文件；若 [recursive] 为 `true`，还会递归进入指向目录的链接。
 
-Broken links are reported as [Link] objects.
+失效链接会以 [Link] 对象的形式报告。
 
-If a symbolic link makes a loop in the file system, then a recursive listing will not follow a link twice in the same recursive descent, but will report it as a [Link] the second time it is seen.
+如果符号链接在文件系统中形成了循环，递归列出时不会在同一次递归下降过程中对同一链接跟随两次，而是在第二次遇到该链接时将其报告为 [Link]。
 
-The result is a [Stream] of [FileSystemEntity] objects for the directories, files, and links. The [Stream] will be in an arbitrary order and does not include the special entries `'.'` and `'..'`.
+返回结果是一个 [Stream]，其中包含目录、文件和链接对应的 [FileSystemEntity] 对象。该 [Stream] 中条目的顺序是任意的，且不包含特殊条目 `'.'` 和 `'..'`。
 
 ### listSync
 
@@ -264,17 +264,17 @@ List<FileSystemEntity> listSync({
 })
 ```
 
-Lists the sub-directories and files of this [Directory]. Optionally recurses into sub-directories.
+列出此 [Directory] 的子目录和文件，可选择递归进入子目录。
 
-If [followLinks] is `false`, then any symbolic links found are reported as [Link] objects, rather than as directories or files, and are not recursed into.
+如果 [followLinks] 为 `false`，则发现的任何符号链接都会以 [Link] 对象的形式报告，而不是作为目录或文件报告，且不会递归进入。
 
-If [followLinks] is `true`, then working links are reported as directories or files, depending on what they point to, and links to directories are recursed into if [recursive] is `true`.
+如果 [followLinks] 为 `true`，则有效链接会根据其指向的对象被报告为目录或文件；若 [recursive] 为 `true`，还会递归进入指向目录的链接。
 
-Broken links are reported as [Link] objects.
+失效链接会以 [Link] 对象的形式报告。
 
-If a link makes a loop in the file system, then a recursive listing will not follow a link twice in the same recursive descent, but will report it as a [Link] the second time it is seen.
+如果链接在文件系统中形成了循环，递归列出时不会在同一次递归下降过程中对同一链接跟随两次，而是在第二次遇到该链接时将其报告为 [Link]。
 
-Returns a [List] containing [FileSystemEntity] objects for the directories, files, and links. The [List] will be in an arbitrary order and does not include the special entries `'.'` and `'..'`.
+返回一个 [List]，其中包含目录、文件和链接对应的 [FileSystemEntity] 对象。该 [List] 中条目的顺序是任意的，且不包含特殊条目 `'.'` 和 `'..'`。
 
 ### rename
 
@@ -282,13 +282,13 @@ Returns a [List] containing [FileSystemEntity] objects for the directories, file
 Future<Directory> rename(String newPath)
 ```
 
-Renames this directory.
+重命名此目录。
 
-Returns a `Future<Directory>` that completes with a [Directory] for the renamed directory.
+返回一个 `Future<Directory>`，以重命名后目录对应的 [Directory] 完成。
 
-If [newPath] identifies an existing directory, then the behavior is platform-specific. On all platforms, the future completes with a [FileSystemException] if the existing directory is not empty. On POSIX systems, if [newPath] identifies an existing empty directory then that directory is deleted before this directory is renamed.
+如果 [newPath] 指向一个已存在的目录，其行为因平台而异。在所有平台上，如果该已存在的目录非空，此 future 都会以 [FileSystemException] 完成。在 POSIX 系统上，如果 [newPath] 指向一个已存在的空目录，则会先删除该目录，再重命名此目录。
 
-If [newPath] identifies an existing file or link, the operation fails and the future completes with a [FileSystemException].
+如果 [newPath] 指向一个已存在的文件或链接，此操作将失败，此 future 将以 [FileSystemException] 完成。
 
 ### renameSync
 
@@ -296,13 +296,13 @@ If [newPath] identifies an existing file or link, the operation fails and the fu
 Directory renameSync(String newPath)
 ```
 
-Synchronously renames this directory.
+同步重命名此目录。
 
-Returns a [Directory] for the renamed directory.
+返回重命名后目录对应的 [Directory]。
 
-If [newPath] identifies an existing directory, then the behavior is platform-specific. On all platforms, a [FileSystemException] is thrown if the existing directory is not empty. On POSIX systems, if [newPath] identifies an existing empty directory then that directory is deleted before this directory is renamed.
+如果 [newPath] 指向一个已存在的目录，其行为因平台而异。在所有平台上，如果该已存在的目录非空，都会抛出 [FileSystemException]。在 POSIX 系统上，如果 [newPath] 指向一个已存在的空目录，则会先删除该目录，再重命名此目录。
 
-If [newPath] identifies an existing file or link the operation fails and a [FileSystemException] is thrown.
+如果 [newPath] 指向一个已存在的文件或链接，此操作将失败，并抛出 [FileSystemException]。
 
 ### toString
 
@@ -310,4 +310,4 @@ If [newPath] identifies an existing file or link the operation fails and a [File
 String toString()
 ```
 
-Returns a human readable representation of this [Directory].
+返回此 [Directory] 的一个人类可读的表示形式。

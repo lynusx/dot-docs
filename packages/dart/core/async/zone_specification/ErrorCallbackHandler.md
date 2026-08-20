@@ -14,27 +14,27 @@ typedef ErrorCallbackHandler =
     )
 ```
 
-The type of a custom [Zone.errorCallback] implementation function.
+自定义 [Zone.errorCallback] 实现函数的类型。
 
-A function used as [ZoneSpecification.errorCallback] to specialize the behavior of a new zone.
+用作 [ZoneSpecification.errorCallback]，以定制新 zone 的行为。
 
-The [error] and [stackTrace] are the error and stack trace passed to [Zone.errorCallback] of [zone].
+[error] 和 [stackTrace] 是传递给 [zone] 的 [Zone.errorCallback] 的错误和堆栈跟踪。
 
-The function will be called when a synchronous error becomes an asynchronous error, either by being caught, for example by a `Future.then` callback throwing, or when used to create an asynchronous error programmatically, for example using `Future.error` or `Completer.complete`.
+当一个同步错误变为异步错误时，该函数会被调用——比如错误被捕获（例如 `Future.then` 回调抛出错误），或者以编程方式创建异步错误时（例如使用 `Future.error` 或 `Completer.complete`）。
 
-If the function does not want to replace the error or stack trace, it should just return `parent.errorCallback(zone, error, stackTrace)`, giving the parent zone the chance to intercept.
+如果该函数不想替换错误或堆栈跟踪，只需返回 `parent.errorCallback(zone, error, stackTrace)`，把拦截的机会留给父 zone。
 
-If the function does want to replace the error and/or stack trace, say with `error2` and `stackTrace2`, it should still allow the parent zone to intercept those errors, for examples as:
+如果该函数确实想用 `error2` 和 `stackTrace2` 之类的值替换错误和/或堆栈跟踪，仍应允许父 zone 拦截这些错误，例如：
 
 ```dart
   return parent.errorCallback(zone, error, stackTrace) ??
       AsyncError(error, stackTrace);
 ```
 
-The function returns either `null` if the original error and stack trace is unchanged, avoiding any allocation in the most common case, or an [AsyncError] containing a replacement error and stack trace which will be used in place of the originals as the asynchronous error.
+如果原始错误和堆栈跟踪保持不变，该函数返回 `null`（这样可以避免在最常见的情况下产生任何分配）；否则返回一个包含替换错误和堆栈跟踪的 [AsyncError]，该替换值将取代原始值作为异步错误使用。
 
-The [self] [Zone] is the zone the handler was registered on, the [parent] delegate forwards to the handlers of [self]'s parent zone, and [zone] is the current zone where the error was uncaught, which will have [self] as an ancestor zone.
+[self] 是注册该处理函数所在的 [Zone]，[parent] 委托转发给 [self] 父 zone 的处理函数，[zone] 是发生未捕获错误的当前 zone，该 zone 会以 [self] 作为其祖先 zone。
 
-The error callback handler **must not** throw.
+错误回调处理函数**不得**抛出异常。
 
-The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
+该函数只能通过 [self]、[parent] 或 [zone] 访问与 zone 相关的功能，不应依赖当前 zone（[Zone.current]）。

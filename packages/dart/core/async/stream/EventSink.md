@@ -3,11 +3,11 @@ title: EventSink
 slug: EventSink-class
 ---
 
-A [Sink] that supports adding errors.
+支持添加错误的 [Sink]。
 
-This makes it suitable for capturing the results of asynchronous computations, which can complete with a value or an error.
+这使得它适合用于捕获异步计算的结果，这类结果既可能以一个值完成，也可能以一个错误完成。
 
-The [EventSink] has been designed to handle asynchronous events from [Stream]s. See, for example, [Stream.eventTransformed] which uses `EventSink`s to transform events.
+[EventSink] 专为处理来自 [Stream] 的异步事件而设计。例如，参见 [Stream.eventTransformed]，它使用 `EventSink` 来转换事件。
 
 ## 实例方法
 
@@ -17,9 +17,9 @@ The [EventSink] has been designed to handle asynchronous events from [Stream]s. 
 void add(T event)
 ```
 
-Adds a data [event] to the sink.
+向该 sink 添加一个数据事件 [event]。
 
-Must not be called on a closed sink.
+不得在已关闭的 sink 上调用。
 
 ### addError
 
@@ -27,9 +27,9 @@ Must not be called on a closed sink.
 void addError(Object error, [StackTrace? stackTrace])
 ```
 
-Adds an [error] to the sink.
+向该 sink 添加一个错误 [error]。
 
-Must not be called on a closed sink.
+不得在已关闭的 sink 上调用。
 
 ### close
 
@@ -37,8 +37,8 @@ Must not be called on a closed sink.
 void close()
 ```
 
-Closes the sink.
+关闭该 sink。
 
-Calling this method more than once is allowed, but does nothing.
+允许多次调用此方法，但多余的调用不会产生任何效果。
 
-Neither [add] nor [addError] must be called after this method.
+在调用此方法之后，不得再调用 [add] 或 [addError]。

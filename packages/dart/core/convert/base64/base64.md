@@ -3,11 +3,11 @@ title: base64
 slug: base64-variable
 ---
 
-A [base64](https://tools.ietf.org/html/rfc4648) encoder and decoder.
+一个 [base64](https://tools.ietf.org/html/rfc4648) 编码器与解码器。
 
-It encodes using the default base64 alphabet, decodes using both the base64 and base64url alphabets, does not allow invalid characters and requires padding.
+它使用默认的 base64 字母表进行编码，同时支持使用 base64 和 base64url 字母表进行解码，不允许出现无效字符，且要求填充（padding）。
 
-Examples:
+示例：
 
 ```dart
 var encoded = base64.encode([0x62, 0x6c, 0xc3, 0xa5, 0x62, 0xc3, 0xa6,
@@ -15,4 +15,4 @@ var encoded = base64.encode([0x62, 0x6c, 0xc3, 0xa5, 0x62, 0xc3, 0xa6,
 var decoded = base64.decode("YmzDpWLDpnJncsO4ZAo=");
 ```
 
-The top-level [base64Encode] and [base64Decode] functions may be used instead if a local variable shadows the [base64] constant.
+如果局部变量遮蔽了 [base64] 常量，可以改用顶层函数 [base64Encode] 和 [base64Decode]。

@@ -7,4 +7,4 @@ slug: stdin-function
 Stdin stdin()
 ```
 
-The standard input stream of data read by this program.
+本程序读取数据的标准输入流。

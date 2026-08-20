@@ -3,9 +3,9 @@ title: JsonEncoder
 slug: JsonEncoder-class
 ---
 
-This class converts JSON objects to strings.
+此类用于将 JSON 对象转换为字符串。
 
-Example:
+示例：
 
 ```dart
 const JsonEncoder encoder = JsonEncoder();
@@ -15,7 +15,7 @@ final String jsonString = encoder.convert(data);
 print(jsonString); // {"text":"foo","value":"2"}
 ```
 
-Example of pretty-printed output:
+美化输出（pretty-printed）的示例：
 
 ```dart
 const JsonEncoder encoder = JsonEncoder.withIndent('  ');
@@ -37,13 +37,13 @@ print(jsonString);
 const JsonEncoder([Object? Function(dynamic object)? toEncodable])
 ```
 
-Creates a JSON encoder.
+创建一个 JSON 编码器。
 
-The JSON encoder handles numbers, strings, booleans, null, lists and maps with string keys directly.
+JSON 编码器可以直接处理数字、字符串、布尔值、null、列表，以及以字符串为键的映射。
 
-Any other object is attempted converted by [toEncodable] to an object that is of one of the convertible types.
+对于任何其他对象，都会尝试通过 [toEncodable] 将其转换为上述可转换类型之一。
 
-If [toEncodable] is omitted, it defaults to calling `.toJson()` on the object.
+如果省略 [toEncodable]，则默认对该对象调用 `.toJson()`。
 
 ### withIndent
 
@@ -54,27 +54,27 @@ const JsonEncoder.withIndent(
 ])
 ```
 
-Creates a JSON encoder that creates multi-line JSON.
+创建一个能生成多行 JSON 的编码器。
 
-The encoding of elements of lists and maps are indented and put on separate lines. The [indent] string is prepended to these elements, once for each level of indentation.
+列表和映射元素的编码会被缩进并置于单独的行中。[indent] 字符串会被添加到这些元素前面，每一级缩进添加一次。
 
-If [indent] is `null`, the output is encoded as a single line.
+如果 [indent] 为 `null`，则输出会被编码为单行。
 
-The JSON encoder handles numbers, strings, booleans, null, lists and maps with string keys directly.
+JSON 编码器可以直接处理数字、字符串、布尔值、null、列表，以及以字符串为键的映射。
 
-Any other object is attempted converted by [toEncodable] to an object that is of one of the convertible types.
+对于任何其他对象，都会尝试通过 [toEncodable] 将其转换为上述可转换类型之一。
 
-If [toEncodable] is omitted, it defaults to calling `.toJson()` on the object.
+如果省略 [toEncodable]，则默认对该对象调用 `.toJson()`。
 
 ## 实例属性
 
 ### indent
 
-The string used for indention.
+用于缩进的字符串。
 
-When generating multi-line output, this string is inserted once at the beginning of each indented line for each level of indentation.
+在生成多行输出时，此字符串会在每个缩进级别的每一行开头插入一次。
 
-If `null`, the output is encoded as a single line.
+如果为 `null`，输出会被编码为单行。
 
 ## 实例方法
 
@@ -84,19 +84,19 @@ If `null`, the output is encoded as a single line.
 String convert(Object? object)
 ```
 
-Converts [object] to a JSON [String].
+将 [object] 转换为 JSON [String]。
 
-Directly serializable values are [num], [String], [bool], and [Null], as well as some [List] and [Map] values. For [List], the elements must all be serializable. For [Map], the keys must be [String] and the values must be serializable.
+可直接序列化的值包括 [num]、[String]、[bool] 和 [Null]，以及部分 [List] 和 [Map] 值。对于 [List]，其元素必须全部可序列化；对于 [Map]，键必须是 [String]，且值必须可序列化。
 
-If a value of any other type is attempted to be serialized, the `toEncodable` function provided in the constructor is called with the value as argument. The result, which must be a directly serializable value, is serialized instead of the original value.
+如果尝试序列化任何其他类型的值，会以该值为参数调用构造函数中提供的 `toEncodable` 函数。其返回结果必须是可直接序列化的值，该结果将替代原始值被序列化。
 
-If the conversion throws, or returns a value that is not directly serializable, a [JsonUnsupportedObjectError] exception is thrown. If the call throws, the error is caught and stored in the [JsonUnsupportedObjectError]'s `cause` field.
+如果转换过程抛出异常，或返回的值不可直接序列化，则会抛出 [JsonUnsupportedObjectError] 异常。如果调用过程抛出异常，该异常会被捕获并存储在 [JsonUnsupportedObjectError] 的 `cause` 字段中。
 
-If a [List] or [Map] contains a reference to itself, directly or through other lists or maps, it cannot be serialized and a [JsonCyclicError] is thrown.
+如果 [List] 或 [Map] 直接或通过其他列表、映射间接引用了自身，则无法对其进行序列化，此时会抛出 [JsonCyclicError]。
 
-[object] should not change during serialization.
+在序列化过程中，[object] 不应发生变化。
 
-If an object is serialized more than once, [convert] may cache the text for it. In other words, if the content of an object changes after it is first serialized, the new values may not be reflected in the result.
+如果一个对象被序列化多次，[convert] 可能会缓存其对应的文本。换句话说，如果对象在首次序列化之后发生了变化，新的值可能不会反映在结果中。
 
 ### startChunkedConversion
 
@@ -106,8 +106,8 @@ ChunkedConversionSink<Object?> startChunkedConversion(
 )
 ```
 
-Starts a chunked conversion.
+开始一次分块转换。
 
-The converter works more efficiently if the given [sink] is a [StringConversionSink].
+如果给定的 [sink] 是 [StringConversionSink]，转换器的工作效率会更高。
 
-Returns a chunked-conversion sink that accepts at most one object. It is an error to invoke `add` more than once on the returned sink.
+返回一个分块转换 sink，该 sink 最多只能接收一个对象。在返回的 sink 上多次调用 `add` 属于错误用法。

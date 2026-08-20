@@ -3,6 +3,6 @@ title: FileSystemEntityType
 slug: FileSystemEntityType-class
 ---
 
-The type of an entity on the file system, such as a file, directory, or link.
+文件系统上实体的类型，例如文件、目录或链接。
 
-These constants are used by the [FileSystemEntity] class to indicate the object's type.
+[FileSystemEntity] 类使用这些常量来表示对象的类型。

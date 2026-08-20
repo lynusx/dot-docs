@@ -3,13 +3,13 @@ title: Allocator
 slug: Allocator-class
 ---
 
-Manages memory on the native heap.
+管理原生堆上的内存。
 
-When allocating memory, prefer calling this allocator directly as a function (see [AllocatorAlloc.call] for details).
+分配内存时，建议直接将此分配器作为函数调用（详见 [AllocatorAlloc.call]）。
 
-This interface provides only the [allocate] method to allocate a block of bytes, and the [free] method to release such a block again. Implementations only need to provide those two methods. The [AllocatorAlloc.call] extension method is defined in terms of those lower-level operations.
+此接口只提供 [allocate] 方法用于分配一块字节，以及 [free] 方法用于再次释放该块。具体实现只需提供这两个方法即可，[AllocatorAlloc.call] 扩展方法就是基于这两个底层操作定义的。
 
-An example of an allocator wrapping another to count the number of allocations:
+下面这个例子展示了一个包装其他分配器、用于统计分配次数的分配器：
 
 ```dart
 class CountingAllocator implements Allocator {
@@ -49,7 +49,7 @@ class CountingAllocator implements Allocator {
 Allocator._()
 ```
 
-This interface is meant to be implemented, not extended or mixed in.
+此接口设计用于被实现（implement），而不是被继承（extend）或混入（mixin）。
 
 ## 实例方法
 
@@ -59,11 +59,11 @@ This interface is meant to be implemented, not extended or mixed in.
 Pointer<T> allocate(int byteCount, {int? alignment})
 ```
 
-Allocates [byteCount] bytes of memory on the native heap.
+在原生堆上分配 [byteCount] 字节的内存。
 
-If [alignment] is provided, the allocated memory will be at least aligned to [alignment] bytes.
+如果提供了 [alignment]，分配的内存至少会按 [alignment] 字节对齐。
 
-To allocate a multiple of `sizeOf<T>()` bytes, call the allocator directly as a function: `allocator<T>(count)` (see [AllocatorAlloc.call] for details).
+要分配 `sizeOf<T>()` 的整数倍字节，请直接将分配器作为函数调用：`allocator<T>(count)`（详见 [AllocatorAlloc.call]）。
 
 ```dart
 // This allocates two bytes. If you intended two Int32's, this is an
@@ -79,7 +79,7 @@ allocator.allocate<Int32>(sizeOf<Int32>() * 2);
 allocator<Int32>(2);
 ```
 
-Throws an [ArgumentError] if the number of bytes or alignment cannot be satisfied.
+如果字节数或对齐要求无法满足，会抛出 [ArgumentError]。
 
 ### free
 
@@ -87,6 +87,6 @@ Throws an [ArgumentError] if the number of bytes or alignment cannot be satisfie
 void free(Pointer pointer)
 ```
 
-Releases memory allocated on the native heap.
+释放在原生堆上分配的内存。
 
-Throws an [ArgumentError] if the memory pointed to by [pointer] cannot be freed.
+如果 [pointer] 所指向的内存无法释放，会抛出 [ArgumentError]。

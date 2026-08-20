@@ -3,7 +3,7 @@ title: Array
 slug: Array-class
 ---
 
-A fixed-sized array of [T]s.
+固定大小的 [T] 数组。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const Array(
 ])
 ```
 
-Annotation to specify [Array] dimensions in [Struct]s.
+用于在 [Struct] 中指定 [Array] 维度的注解。
 
 ```dart
 final class MyStruct extends Struct {
@@ -31,7 +31,7 @@ final class MyStruct extends Struct {
 }
 ```
 
-Do not invoke in normal code.
+不要在常规代码中调用。
 
 ### multi
 
@@ -39,7 +39,7 @@ Do not invoke in normal code.
 const Array.multi(List<int> dimensions)
 ```
 
-Annotation to specify [Array] dimensions in [Struct]s.
+用于在 [Struct] 中指定 [Array] 维度的注解。
 
 ```dart
 final class MyStruct extends Struct {
@@ -51,7 +51,7 @@ final class MyStruct extends Struct {
 }
 ```
 
-Do not invoke in normal code.
+不要在常规代码中调用。
 
 ### variable
 
@@ -64,9 +64,9 @@ const Array.variable([
 ])
 ```
 
-Annotation to specify a variable length [Array] in [Struct]s.
+用于在 [Struct] 中指定可变长度 [Array] 的注解。
 
-Can only be used on the last field of a struct. The last field of the struct is _not_ taken into account in [sizeOf]. Using an [AllocatorAlloc.call] will _not_ allocate any backing storage for the variable length array. Instead use [Allocator.allocate] and calculate the required number of bytes manually.
+只能用于结构体的最后一个字段。计算 [sizeOf] 时**不会**将该结构体的最后一个字段纳入考虑。使用 [AllocatorAlloc.call] **不会**为可变长度数组分配任何后备存储，而应改用 [Allocator.allocate] 并手动计算所需的字节数。
 
 ```dart
 import 'dart:ffi';
@@ -92,7 +92,7 @@ void main() {
 }
 ```
 
-The variable length is always the outermost dimension of the array.
+可变长度始终是数组的最外层维度。
 
 ```dart
 import 'dart:ffi';
@@ -114,11 +114,11 @@ final class MyStruct extends Struct {
 }
 ```
 
-Accessing variable length inline arrays of structs passed by value in FFI calls and callbacks is undefined behavior. Accessing variable length inline arrays in structs passed by value is undefined behavior in C.
+在 FFI 调用和回调中，按值传递的结构体若访问其可变长度内联数组，属于未定义行为。在 C 语言中，按值传递的结构体访问可变长度内联数组同样属于未定义行为。
 
-For more information about variable length inline arrays in C, please refer to: https://gcc.gnu.org/onlinedocs/gcc/Zero-Length.html.
+有关 C 语言中可变长度内联数组的更多信息，请参阅：https://gcc.gnu.org/onlinedocs/gcc/Zero-Length.html。
 
-Do not invoke in normal code.
+不要在常规代码中调用。
 
 ### variableMulti
 
@@ -129,7 +129,7 @@ const Array.variableMulti(
 })
 ```
 
-Annotation to a variable length [Array] in [Struct]s.
+用于在 [Struct] 中指定可变长度 [Array] 的注解。
 
 ```dart
 final class MyStruct extends Struct {
@@ -148,11 +148,11 @@ final class MyStruct3 extends Struct {
 }
 ```
 
-The variable length is always the outermost dimension of the array.
+可变长度始终是数组的最外层维度。
 
-[variableDimension] is the outermost dimension of the variable length array (defaults to zero (`0`)). When [variableDimension] is set to a value greater than zero (`0`), the last field of the struct is taken into account in [sizeOf] and [AllocatorAlloc.call].
+[variableDimension] 是可变长度数组的最外层维度（默认为零（`0`））。当 [variableDimension] 被设置为大于零（`0`）的值时，计算 [sizeOf] 和 [AllocatorAlloc.call] 时会将该结构体的最后一个字段纳入考虑。
 
-Do not invoke in normal code.
+不要在常规代码中调用。
 
 ### variableWithVariableDimension
 
@@ -166,9 +166,9 @@ const Array.variableWithVariableDimension([
 ])
 ```
 
-Annotation to specify a variable length [Array] with a configurable variable dimension ([dimension1]) in [Struct]s.
+用于在 [Struct] 中指定带有可配置可变维度（[dimension1]）的可变长度 [Array] 的注解。
 
-Can only be used on the last field of a struct. When [dimension1] is set to a value greater than zero (`0`), the last field of the struct is taken into account in [sizeOf] and [AllocatorAlloc.call]. This is particularly useful when working with Windows APIs, where most structs with variable length arrays are defined to have an initial dimension of one (`1`).
+只能用于结构体的最后一个字段。当 [dimension1] 被设置为大于零（`0`）的值时，计算 [sizeOf] 和 [AllocatorAlloc.call] 时会将该结构体的最后一个字段纳入考虑。这在处理 Windows API 时尤其有用，因为大多数带有可变长度数组的结构体都将初始维度定义为一（`1`）。
 
 ```dart
 import 'dart:ffi';
@@ -194,6 +194,6 @@ void main() {
 }
 ```
 
-The variable length is always the outermost dimension of the array.
+可变长度始终是数组的最外层维度。
 
-Do not invoke in normal code.
+不要在常规代码中调用。

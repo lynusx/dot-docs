@@ -3,22 +3,22 @@ title: mirrors
 slug: mirrors-library
 ---
 
-Basic reflection in Dart, with support for introspection and dynamic invocation.
+Dart 中的基础反射机制，支持内省和动态调用。
 
-_Introspection_ is that subset of reflection by which a running program can examine its own structure. For example, a function that prints out the names of all the members of an arbitrary object.
+_内省（Introspection）_ 是反射的一个子集，指运行中的程序检查自身结构的能力。例如，一个能打印出任意对象所有成员名称的函数。
 
-_Dynamic invocation_ refers the ability to evaluate code that has not been literally specified at compile time, such as calling a method whose name is provided as an argument (because it is looked up in a database, or provided interactively by the user).
+_动态调用（Dynamic invocation）_ 指的是执行编译期未明确指定的代码的能力，比如调用一个方法，而该方法的名称是作为参数提供的（因为它是从数据库中查出来的，或是由用户交互式提供的）。
 
-## How to interpret this library's documentation
+## 如何解读本库的文档
 
-As a rule, the names of Dart declarations are represented using instances of class [Symbol]. Whenever the doc speaks of an object _s_ of class [Symbol] denoting a name, it means the string that was used to construct _s_.
+通常，Dart 声明的名称用 [Symbol] 类的实例表示。文档中提到"表示某个名称的 [Symbol] 类对象 _s_"时，指的就是用于构造 _s_ 的字符串。
 
-The documentation frequently abuses notation with Dart pseudo-code such as [:o.x(a):], where o and a are defined to be objects; what is actually meant in these cases is [:o'.x(a'):] where _o'_ and _a'_ are Dart variables bound to _o_ and _a_ respectively. Furthermore, _o'_ and _a'_ are assumed to be fresh variables (meaning that they are distinct from any other variables in the program).
+本文档经常使用 Dart 伪代码来简化表述，例如 [:o.x(a):]，其中 o 和 a 被定义为对象；这些写法实际表示的是 [:o'.x(a'):]，其中 _o'_ 和 _a'_ 分别是绑定到 _o_ 和 _a_ 的 Dart 变量。此外，_o'_ 和 _a'_ 假定为全新变量（即与程序中其他变量都不同）。
 
-Sometimes the documentation refers to _serializable_ objects. An object is serializable across isolates if and only if it is an instance of num, bool, String, a list of objects that are serializable across isolates, or a map with keys and values that are all serializable across isolates.
+文档中有时会提到 _可序列化（serializable）_ 对象。当且仅当一个对象是 num、bool、String 的实例，或是一个所有元素都可跨 Isolate 序列化的列表，或是一个键和值都可跨 Isolate 序列化的映射时，该对象才可跨 Isolate 序列化。
 
-## Status: Unstable
+## 状态：不稳定
 
-The dart:mirrors library is unstable and its API might change slightly as a result of user feedback. This library is only supported by the Dart VM and only available on some platforms.
+`dart:mirrors` 库目前尚不稳定，其 API 可能会根据用户反馈略作调整。此库仅受 Dart VM 支持，且仅在部分平台上可用。
 
 {@category VM}

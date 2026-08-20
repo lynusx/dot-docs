@@ -3,24 +3,24 @@ title: IsolateMirror
 slug: IsolateMirror-class
 ---
 
-An [IsolateMirror] reflects an isolate.
+[IsolateMirror] 反映一个 Isolate。
 
 ## 实例属性
 
 ### debugName
 
 no setter
-A unique name used to refer to the isolate in debugging messages.
+在调试消息中用于指代该 Isolate 的唯一名称。
 
 ### isCurrent
 
 no setter
-Whether this mirror reflects the currently running isolate.
+此镜像是否反映当前正在运行的 Isolate。
 
 ### rootLibrary
 
 no setter
-The root library for the reflected isolate.
+所反映 Isolate 的根库。
 
 ## 实例方法
 
@@ -30,13 +30,13 @@ The root library for the reflected isolate.
 Future<LibraryMirror> loadUri(Uri uri)
 ```
 
-Loads the library at the given uri into this isolate.
+将给定 URI 处的库加载到此 Isolate 中。
 
-WARNING: You are strongly encouraged to use Isolate.spawnUri instead when possible. IsolateMirror.loadUri should only be used when synchronous communication or shared state with dynamically loaded code is needed.
+警告：强烈建议尽可能改用 Isolate.spawnUri。IsolateMirror.loadUri 只应在需要与动态加载的代码进行同步通信或共享状态时使用。
 
-If a library with the same canonicalized uri has already been loaded, the existing library will be returned. (The isolate will not load a new copy of the library.)
+如果具有相同规范化 URI 的库已经加载过，将返回已有的库（该 Isolate 不会重新加载该库的新副本）。
 
-This behavior is similar to the behavior of an import statement that appears in the root library, except that the import scope of the root library is not changed.
+此行为类似于根库中出现的 import 语句的行为，区别在于根库的导入作用域不会因此改变。
 
 ## 操作符
 
@@ -46,8 +46,8 @@ This behavior is similar to the behavior of an import statement that appears in 
 bool operator ==(Object other)
 ```
 
-Whether [other] is an [IsolateMirror] on the same isolate as this mirror.
+判断 [other] 是否与此镜像反映的是同一个 Isolate 的 [IsolateMirror]。
 
-The equality holds if and only if
+当且仅当满足以下条件时相等：
 
-1. [other] is a mirror of the same kind, and 2. the isolate being reflected by this mirror is the same isolate being reflected by [other].
+1. [other] 是同一种类的镜像，且 2. 此镜像所反映的 Isolate 与 [other] 所反映的 Isolate 是同一个 Isolate。

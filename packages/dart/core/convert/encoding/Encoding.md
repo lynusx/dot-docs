@@ -3,11 +3,11 @@ title: Encoding
 slug: Encoding-class
 ---
 
-Open-ended set of encodings.
+一个开放式的编码集合。
 
-An encoding is a [Codec] encoding strings to lists of byte.
+编码（encoding）是一种 [Codec]，用于将字符串编码为字节列表。
 
-This class provides a default implementation of [decodeStream], which is not incremental. It collects the entire input before decoding. Subclasses can choose to use that implementation, or implement a more efficient stream decoding.
+此类为 [decodeStream] 提供了默认实现，该实现不是增量式的：它会先收集全部输入，再进行解码。子类可以选择使用此默认实现，也可以实现效率更高的流式解码。
 
 ## 静态方法
 
@@ -17,33 +17,33 @@ This class provides a default implementation of [decodeStream], which is not inc
 Encoding? getByName(String? name)
 ```
 
-Returns an [Encoding] for a named character set.
+返回指定名称字符集对应的 [Encoding]。
 
-The names used are the IANA official names for the character set (see [IANA character sets][]). The names are case insensitive.
+所使用的名称是该字符集的 IANA 官方名称（参见 [IANA character sets][]），名称不区分大小写。
 
 [IANA character sets]: http://www.iana.org/assignments/character-sets/character-sets.xml
 
-If character set is not supported `null` is returned.
+如果不支持该字符集，则返回 `null`。
 
 ## 实例属性
 
 ### decoder
 
-no setter
-Returns the decoder of `this`, converting from `List<int>` to `String`.
+无 setter
+返回 `this` 的解码器，用于将 `List<int>` 转换为 `String`。
 
-It may be stateful and should not be reused.
+它可能是有状态的，不应重复使用。
 
 ### encoder
 
-no setter
-Returns the encoder from `String` to `List<int>`.
+无 setter
+返回从 `String` 到 `List<int>` 的编码器。
 
-It may be stateful and should not be reused.
+它可能是有状态的，不应重复使用。
 
 ### name
 
-no setter
-Name of the encoding.
+无 setter
+该编码的名称。
 
-If the encoding is standardized, this is the lower-case version of one of the IANA official names for the character set (see http://www.iana.org/assignments/character-sets/character-sets.xml)
+如果该编码是标准化编码，则此名称是该字符集某个 IANA 官方名称的小写形式（参见 http://www.iana.org/assignments/character-sets/character-sets.xml）

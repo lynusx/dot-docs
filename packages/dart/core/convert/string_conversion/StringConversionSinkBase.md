@@ -7,4 +7,4 @@ slug: StringConversionSinkBase-typedef
 typedef StringConversionSinkBase = StringConversionSink
 ```
 
-This class provides a base-class for converters that need to accept String inputs.
+此类为需要接受字符串输入的转换器提供了一个基类。

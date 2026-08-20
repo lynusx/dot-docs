@@ -3,17 +3,17 @@ title: StreamTransformer
 slug: StreamTransformer-class
 ---
 
-Transforms a Stream.
+转换一个流。
 
-When a stream's [Stream.transform] method is invoked with a [StreamTransformer], the stream calls the [bind] method on the provided transformer. The resulting stream is then returned from the [Stream.transform] method.
+当在某个流上调用 [Stream.transform] 方法并传入一个 [StreamTransformer] 时，该流会调用所提供转换器的 [bind] 方法。得到的结果流随后由 [Stream.transform] 方法返回。
 
-Conceptually, a transformer is simply a function from [Stream] to [Stream] that is encapsulated into a class.
+从概念上讲，转换器就是一个从 [Stream] 到 [Stream] 的函数，只是被封装到了一个类中。
 
-It is good practice to write transformers that can be used multiple times.
+编写可以多次使用的转换器是一种良好实践。
 
-All other transforming methods on [Stream], such as [Stream.map], [Stream.where] or [Stream.expand] can be implemented using [Stream.transform]. A [StreamTransformer] is thus very powerful but often also a bit more complicated to use.
+[Stream] 上其他所有转换方法，例如 [Stream.map]、[Stream.where] 或 [Stream.expand]，都可以基于 [Stream.transform] 实现。因此 [StreamTransformer] 非常强大，但使用起来往往也更复杂一些。
 
-The [StreamTransformer.fromHandlers] constructor allows passing separate callbacks to react to events, errors, and the end of the stream. The [StreamTransformer.fromBind] constructor creates a `StreamTransformer` whose [bind] method is implemented by calling the function passed to the constructor.
+[StreamTransformer.fromHandlers] 构造函数允许分别传入回调，以响应事件、错误以及流的结束。[StreamTransformer.fromBind] 构造函数创建一个 `StreamTransformer`，其 [bind] 方法通过调用传给该构造函数的函数来实现。
 
 ## 构造函数
 
@@ -25,54 +25,53 @@ const StreamTransformer(
 )
 ```
 
-Creates a [StreamTransformer] based on the given [onListen] callback.
+基于给定的 [onListen] 回调创建一个 [StreamTransformer]。
 
-The returned stream transformer uses the provided [onListen] callback when a transformed stream is listened to. At that time, the callback receives the input stream (the one passed to [bind]) and a boolean flag `cancelOnError` to create a [StreamSubscription].
+返回的流转换器会在转换后的流被监听时使用提供的 [onListen] 回调。此时，该回调会接收到输入流（即传给 [bind] 的那个流），以及一个布尔标志 `cancelOnError`，用于创建一个 [StreamSubscription]。
 
-If the transformed stream is a broadcast stream, so is the stream returned by the [StreamTransformer.bind] method by this transformer.
+如果转换后的流是广播流，此转换器的 [StreamTransformer.bind] 方法返回的流也会是广播流。
 
-If the transformed stream is listened to multiple times, the [onListen] callback is called again for each new [Stream.listen] call. This happens whether the stream is a broadcast stream or not, but the call will usually fail for non-broadcast streams.
+如果转换后的流被多次监听，每次新的 [Stream.listen] 调用都会再次调用 [onListen] 回调。无论该流是否为广播流，都会发生这种情况，但对于非广播流，该调用通常会失败。
 
-The [onListen] callback does _not_ receive the handlers that were passed to [Stream.listen]. These are automatically set after the call to the [onListen] callback (using [StreamSubscription.onData], [StreamSubscription.onError] and [StreamSubscription.onDone]).
+[onListen] 回调*不会*接收到传给 [Stream.listen] 的处理器。这些处理器会在 [onListen] 回调调用之后自动设置（通过 [StreamSubscription.onData]、[StreamSubscription.onError] 和 [StreamSubscription.onDone]）。
 
-Most commonly, an [onListen] callback will first call [Stream.listen] on the provided stream (with the corresponding `cancelOnError` flag), and then return a new [StreamSubscription].
+最常见的做法是，[onListen] 回调首先在提供的流上调用 [Stream.listen]（带上相应的 `cancelOnError` 标志），然后返回一个新的 [StreamSubscription]。
 
-There are two common ways to create a StreamSubscription:
+创建 StreamSubscription 有两种常见方式：
 
-1. by allocating a [StreamController] and to return the result of listening to its stream. It's important to forward pause, resume and cancel events (unless the transformer intentionally wants to change this behavior). 2. by creating a new class that implements [StreamSubscription]. Note that the subscription should run callbacks in the [Zone] the stream was listened to (see [Zone] and [Zone.bindCallback]).
+1. 分配一个 [StreamController]，并返回监听其流所得到的结果。重要的是要转发暂停、恢复和取消事件（除非转换器有意要改变这一行为）。2. 创建一个实现 [StreamSubscription] 的新类。请注意，该订阅应在流被监听时所处的 [Zone] 中运行回调（参见 [Zone] 和 [Zone.bindCallback]）。
 
-Example:
+示例：
 
 ```dart
-/// Starts listening to [input] and duplicates all non-error events.
+/// 开始监听 [input]，并将所有非错误事件复制一份。
 StreamSubscription<int> _onListen(Stream<int> input, bool cancelOnError) {
-  // Create the result controller.
-  // Using `sync` is correct here, since only async events are forwarded.
+  // 创建结果控制器。
+  // 此处使用 `sync` 是正确的，因为只转发异步事件。
   var controller = StreamController<int>(sync: true);
   controller.onListen = () {
     var subscription = input.listen((data) {
-      // Duplicate the data.
+      // 复制该数据。
       controller.add(data);
       controller.add(data);
     },
         onError: controller.addError,
         onDone: controller.close,
         cancelOnError: cancelOnError);
-    // Controller forwards pause, resume and cancel events.
+    // 控制器转发暂停、恢复和取消事件。
     controller
       ..onPause = subscription.pause
       ..onResume = subscription.resume
       ..onCancel = subscription.cancel;
   };
-  // Return a new [StreamSubscription] by listening to the controller's
-  // stream.
+  // 通过监听控制器的流，返回一个新的 [StreamSubscription]。
   return controller.stream.listen(null);
 }
 
-// Instantiate a transformer:
+// 实例化一个转换器：
 var duplicator = const StreamTransformer<int, int>(_onListen);
 
-// Use as follows:
+// 使用方式如下：
 intStream.transform(duplicator);
 ```
 
@@ -82,9 +81,9 @@ intStream.transform(duplicator);
 StreamTransformer.fromBind(Stream<T> Function(Stream<S>) bind)
 ```
 
-Creates a [StreamTransformer] based on a [bind] callback.
+基于一个 [bind] 回调创建一个 [StreamTransformer]。
 
-The returned stream transformer uses the [bind] argument to implement the [StreamTransformer.bind] API and can be used when the transformation is available as a stream-to-stream function.
+返回的流转换器使用 [bind] 参数来实现 [StreamTransformer.bind] API，适用于转换逻辑可以表达为一个“流到流”函数的场景。
 
 ```dart import:convert
 final splitDecoded = StreamTransformer<List<int>, String>.fromBind(
@@ -101,33 +100,33 @@ StreamTransformer.fromHandlers({
 })
 ```
 
-Creates a [StreamTransformer] that delegates events to the given functions.
+创建一个把事件委托给给定函数的 [StreamTransformer]。
 
-Example use of a duplicating transformer:
+一个复制型转换器的使用示例：
 
 ```dart
 stringStream.transform(StreamTransformer<String, String>.fromHandlers(
     handleData: (String value, EventSink<String> sink) {
       sink.add(value);
-      sink.add(value);  // Duplicate the incoming events.
+      sink.add(value);  // 复制传入的事件。
     }));
 ```
 
-When a transformed stream returned from a call to [bind] is listened to, the source stream is listened to, and a handler function is called for each event of the source stream.
+当监听调用 [bind] 所返回的转换后的流时，会监听源流，并针对源流的每个事件调用一个处理器函数。
 
-The handlers are invoked with the event data and with a sink that can be used to emit events on the transformed stream.
+调用处理器时会传入事件数据，以及一个可用于在转换后的流上发出事件的 sink。
 
-The [handleData] handler is invoked for data events on the source stream. If [handleData] was omitted, data events are added directly to the created stream, as if calling [EventSink.add] on the sink with the event value. If [handleData] is omitted the source stream event type, [S], must be a subtype of the transformed stream event type [T].
+[handleData] 处理器会针对源流上的数据事件被调用。如果省略了 [handleData]，数据事件会被直接添加到创建出的流中，效果就像用该事件的值调用了 sink 上的 [EventSink.add] 一样。如果省略了 [handleData]，源流的事件类型 [S] 必须是转换后流的事件类型 [T] 的子类型。
 
-The [handleError] handler is invoked for each error of the source stream. If [handleError] is omitted, errors are forwarded directly to the transformed stream, as if calling [EventSink.addError] with the error and stack trace.
+[handleError] 处理器会针对源流上的每个错误被调用。如果省略了 [handleError]，错误会被直接转发到转换后的流中，效果就像用该错误和堆栈跟踪调用了 [EventSink.addError] 一样。
 
-The [handleDone] handler is invoked when the source stream closes, as signaled by sending a done event. The done handler takes no event value, but can still send other events before calling [EventSink.close]. If [handleDone] is omitted, a done event on the source stream closes the transformed stream.
+[handleDone] 处理器会在源流关闭（通过发送完成事件表示）时被调用。该完成处理器不接收事件值，但在调用 [EventSink.close] 之前仍可以发送其他事件。如果省略了 [handleDone]，源流上的完成事件会直接关闭转换后的流。
 
-If any handler calls [EventSink.close] on the provided sink, the transformed sink closes and the source stream subscription is cancelled. No further events can be added to the sink by that handler, and no further source stream events will occur.
+如果任一处理器在提供的 sink 上调用了 [EventSink.close]，转换后的 sink 会随之关闭，源流的订阅也会被取消。此后该处理器无法再向该 sink 添加任何事件，源流也不会再产生任何事件。
 
-The sink provided to the event handlers must only be used during the call to that handler. It must not be stored and used at a later time.
+提供给事件处理器的 sink 只能在该处理器被调用期间使用，不得保存下来供之后使用。
 
-Transformers created this way should be _stateless_. They should not retain state between invocations of handlers, because the same transformer, and therefore the same handlers, may be used on multiple streams, or on streams which can be listened to more than once. _To create per-stream handlers, [StreamTransformer.fromBind] could be used to create a new [StreamTransformer.fromHandlers] per stream to transform._
+以这种方式创建的转换器应当是*无状态*的。它们不应在多次处理器调用之间保留状态，因为同一个转换器（因而也是同一组处理器）可能被用于多个流，或者用于可被多次监听的流。_如果需要为每个流创建独立的处理器，可以使用 [StreamTransformer.fromBind]，为每个要转换的流创建一个新的 [StreamTransformer.fromHandlers]。_
 
 ```dart
 var controller = StreamController<String>.broadcast();
@@ -142,16 +141,15 @@ var sharedState = 0;
 var transformedStream = controller.stream.transform(
     StreamTransformer<String>.fromHandlers(
         handleError: (error, stackTrace, sink) {
-  sharedState++; // Increment shared error-counter.
+  sharedState++; // 递增共享的错误计数器。
   sink.add("Error $sharedState: $error");
 }));
 
 transformedStream.listen(print);
-transformedStream.listen(print); // Listen twice.
-// Listening twice to the same stream makes the transformer share the same
-// state. Instead of having "Error 1: Bad", "Error 2: Worse",
-// "Error 3: Worst" as output (each twice for the separate subscriptions),
-// this program emits:
+transformedStream.listen(print); // 监听两次。
+// 对同一个流监听两次，会使转换器共享同一份状态。这个程序不会输出
+// "Error 1: Bad"、"Error 2: Worse"、"Error 3: Worst"（每条各输出两次，
+// 分别对应两个独立的订阅），而是会输出：
 // Error 1: Bad
 // Error 2: Bad
 // Error 3: Worse
@@ -168,11 +166,11 @@ transformedStream.listen(print); // Listen twice.
 StreamTransformer<TS, TT> castFrom(StreamTransformer<SS, ST> source)
 ```
 
-Adapts [source] to be a `StreamTransformer<TS, TT>`.
+将 [source] 适配为一个 `StreamTransformer<TS, TT>`。
 
-This allows [source] to be used at the new type, but at run-time it must satisfy the requirements of both the new type and its original type.
+这使得 [source] 可以在新的类型下使用，但在运行时，它必须同时满足新类型和其原始类型的要求。
 
-Data events passed into the returned transformer must also be instances of [SS], and data events produced by [source] for those events must also be instances of [TT].
+传入返回转换器的数据事件也必须是 [SS] 的实例，[source] 针对这些事件产生的数据事件也必须是 [TT] 的实例。
 
 ## 实例方法
 
@@ -182,19 +180,19 @@ Data events passed into the returned transformer must also be instances of [SS],
 Stream<T> bind(Stream<S> stream)
 ```
 
-Transforms the provided [stream].
+转换提供的 [stream]。
 
-Returns a new stream with events that are computed from events of the provided [stream].
+返回一个新流，其事件是根据提供的 [stream] 的事件计算得出的。
 
-The [StreamTransformer] interface is completely generic, so it cannot say what subclasses do. Each [StreamTransformer] should document clearly how it transforms the stream (on the class or variable used to access the transformer), as well as any differences from the following typical behavior:
+[StreamTransformer] 接口是完全泛化的，因此无法说明子类具体会做什么。每个 [StreamTransformer] 都应（在用于访问该转换器的类或变量上）清楚地说明它是如何转换流的，以及与下述典型行为的任何差异：
 
-- When the returned stream is listened to, it starts listening to the input [stream].
-- Subscriptions of the returned stream forward (in a reasonable time) a [StreamSubscription.pause] call to the subscription of the input [stream].
-- Similarly, canceling a subscription of the returned stream eventually (in reasonable time) cancels the subscription of the input [stream].
+- 当返回的流被监听时，它开始监听输入流 [stream]。
+- 返回的流的订阅会（在合理的时间内）把对 [StreamSubscription.pause] 的调用转发给输入流 [stream] 的订阅。
+- 类似地，取消返回的流的订阅最终（在合理的时间内）会取消输入流 [stream] 的订阅。
 
-"Reasonable time" depends on the transformer and stream. Some transformers, like a "timeout" transformer, might make these operations depend on a duration. Others might not delay them at all, or just by a microtask.
+“合理的时间”取决于具体的转换器和流。有些转换器，例如“超时”转换器，可能会让这些操作依赖于某个持续时间；另一些转换器可能完全不延迟，或只延迟一个微任务的时间。
 
-Transformers are free to handle errors in any way. A transformer implementation may choose to propagate errors, or convert them to other events, or ignore them completely, but if errors are ignored, it should be documented explicitly.
+转换器可以自由选择如何处理错误。转换器的实现可以选择传播错误，将其转换为其他事件，或者完全忽略错误，但如果选择忽略错误，应当明确地在文档中说明。
 
 ### cast
 
@@ -202,6 +200,6 @@ Transformers are free to handle errors in any way. A transformer implementation 
 StreamTransformer<RS, RT> cast()
 ```
 
-Provides a `StreamTransformer<RS, RT>` view of this stream transformer.
+提供此流转换器的一个 `StreamTransformer<RS, RT>` 视图。
 
-The resulting transformer will check at run-time that all data events of the stream it transforms are actually instances of [S], and it will check that all data events produced by this transformer are actually instances of [RT].
+得到的转换器会在运行时检查它所转换的流的所有数据事件是否确实是 [S] 的实例，并检查此转换器产生的所有数据事件是否确实是 [RT] 的实例。

@@ -3,7 +3,7 @@ title: Service
 slug: Service-class
 ---
 
-Access information about the service protocol and control the web server that provides access to the services provided by the Dart VM for debugging and inspecting Dart programs.
+访问关于服务协议的信息，并控制用于提供 Dart VM 调试和检查 Dart 程序相关服务的 Web 服务器。
 
 ## 静态方法
 
@@ -16,7 +16,7 @@ Future<ServiceProtocolInfo> controlWebServer({
 })
 ```
 
-Control the web server that the service protocol is accessed through. [enable] is used as a toggle to enable or disable the web server servicing requests. If [silenceOutput] is provided and is true, the server will not output information to the console.
+控制访问服务协议所使用的 Web 服务器。[enable] 用作开关，用于启用或禁用该 Web 服务器对请求的处理。如果提供了 [silenceOutput] 且其值为 `true`，服务器将不会向控制台输出信息。
 
 ### getInfo
 
@@ -24,7 +24,7 @@ Control the web server that the service protocol is accessed through. [enable] i
 Future<ServiceProtocolInfo> getInfo()
 ```
 
-Get information about the service protocol (version number and Uri to access the service).
+获取关于服务协议的信息（版本号以及用于访问该服务的 Uri）。
 
 ### getIsolateID
 
@@ -32,9 +32,9 @@ Get information about the service protocol (version number and Uri to access the
 String? getIsolateID(Isolate isolate)
 ```
 
-Returns a [String] token representing the ID of [isolate].
+返回一个表示 [isolate] ID 的 [String] 令牌。
 
-Returns null if the running Dart environment does not support the service protocol.
+如果当前运行的 Dart 环境不支持服务协议，则返回 `null`。
 
 ### getIsolateId
 
@@ -42,11 +42,11 @@ Returns null if the running Dart environment does not support the service protoc
 String? getIsolateId(Isolate isolate)
 ```
 
-Returns a [String] token representing the ID of [isolate].
+返回一个表示 [isolate] ID 的 [String] 令牌。
 
-Returns null if the running Dart environment does not support the service protocol.
+如果当前运行的 Dart 环境不支持服务协议，则返回 `null`。
 
-To get the isolate id of the current isolate, pass [Isolate.current] as the [isolate] parameter.
+要获取当前 isolate 的 isolate ID，将 [Isolate.current] 作为 [isolate] 参数传入即可。
 
 ### getObjectId
 
@@ -54,6 +54,6 @@ To get the isolate id of the current isolate, pass [Isolate.current] as the [iso
 String? getObjectId(Object object)
 ```
 
-Returns a [String] token representing the ID of [object].
+返回一个表示 [object] ID 的 [String] 令牌。
 
-Returns null if the running Dart environment does not support the service protocol.
+如果当前运行的 Dart 环境不支持服务协议，则返回 `null`。

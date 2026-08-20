@@ -3,15 +3,15 @@ title: Base64Decoder
 slug: Base64Decoder-class
 ---
 
-Decoder for base64 encoded data.
+用于解码 base64 编码数据的解码器。
 
-This decoder accepts both base64 and base64url ("url-safe") encodings.
+此解码器同时接受 base64 和 base64url（“URL 安全”）两种编码。
 
-The encoding is required to be properly padded.
+编码必须正确填充。
 
-Throws a [FormatException] if the input is not valid base64 data.
+如果输入不是有效的 base64 数据，则抛出 [FormatException]。
 
-Example:
+示例：
 
 ```dart
 final base64Decoder = base64.decoder;
@@ -20,7 +20,7 @@ final decodedBytes = base64Decoder.convert(base64Bytes);
 // decodedBytes: [68, 97, 114, 116, 32, 105, 115, 32, 111, 112, 101, 110,
 // 32, 115, 111, 117, 114, 99, 101]
 
-// Print as string using UTF-8 decoder
+// 使用 UTF-8 解码器打印为字符串
 print(utf8.decode(decodedBytes)); // Dart is open source
 ```
 
@@ -32,8 +32,8 @@ print(utf8.decode(decodedBytes)); // Dart is open source
 Uint8List convert(String input, [int start = 0, int? end])
 ```
 
-Decodes the characters of [input] from [start] to [end] as base64.
+将 [input] 中从 [start] 到 [end] 的字符按 base64 解码。
 
-If [start] is omitted, it defaults to the start of [input]. If [end] is omitted, it defaults to the end of [input].
+如果省略 [start]，默认为 [input] 的起始位置；如果省略 [end]，默认为 [input] 的末尾。
 
-The returned [Uint8List] contains exactly the decoded bytes, so the [Uint8List.length] is precisely the number of decoded bytes. The [Uint8List.buffer] may be larger than the decoded bytes.
+返回的 [Uint8List] 精确包含解码后的字节，因此 [Uint8List.length] 正是解码字节的数量；而 [Uint8List.buffer] 可能会比解码字节更大。

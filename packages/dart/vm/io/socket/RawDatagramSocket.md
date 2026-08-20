@@ -3,20 +3,20 @@ title: RawDatagramSocket
 slug: RawDatagramSocket-class
 ---
 
-An unbuffered interface to a UDP socket.
+UDP 套接字的无缓冲接口。
 
-The raw datagram socket delivers a [Stream] of [RawSocketEvent]s in the same chunks as the underlying operating system receives them.
+原始数据报套接字以底层操作系统接收数据的相同分块方式，交付一个 [RawSocketEvent] 的 [Stream]。
 
-Note that the event [RawSocketEvent.readClosed] will never be received as an UDP socket cannot be closed by a remote peer.
+请注意，由于远程对端无法关闭 UDP 套接字，因此永远不会收到 [RawSocketEvent.readClosed] 事件。
 
-It is not the same as a [POSIX raw socket](http://man7.org/linux/man-pages/man7/raw.7.html).
+它与 [POSIX 原始套接字](http://man7.org/linux/man-pages/man7/raw.7.html) 并不相同。
 
 ```dart
 import 'dart:io';
 import 'dart:typed_data';
 
 void main() async {
-  // Read the current time from an NTP server.
+  // 从 NTP 服务器读取当前时间。
   final serverAddress = (await InternetAddress.lookup('pool.ntp.org')).first;
   final clientSocket = await RawDatagramSocket.bind(
       serverAddress.type == InternetAddressType.IPv6
@@ -24,13 +24,13 @@ void main() async {
           : InternetAddress.anyIPv4,
       0);
   final ntpQuery = Uint8List(48);
-  ntpQuery[0] = 0x23; // See RFC 5905 7.3
+  ntpQuery[0] = 0x23; // 参见 RFC 5905 7.3
 
   clientSocket.listen((event) {
     switch (event) {
       case RawSocketEvent.read:
         final datagram = clientSocket.receive();
-        // Parse `datagram.data`
+        // 解析 `datagram.data`
         clientSocket.close();
         break;
       case RawSocketEvent.write:
@@ -61,71 +61,71 @@ Future<RawDatagramSocket> bind(
 })
 ```
 
-Binds a socket to the given [host] and [port].
+将套接字绑定到给定的 [host] 和 [port]。
 
-When the socket is bound and has started listening on [port], the returned future completes with the [RawDatagramSocket] of the bound socket.
+当套接字绑定完成并开始监听 [port] 后，返回的 future 会以绑定好的套接字的 [RawDatagramSocket] 完成。
 
-The [host] can either be a [String] or an [InternetAddress]. If [host] is a [String], [bind] will perform a [InternetAddress.lookup] and use the first value in the list. To listen on the loopback interface, which will allow only incoming connections from the local host, use the value [InternetAddress.loopbackIPv4] or [InternetAddress.loopbackIPv6]. To allow for incoming connection from any network use either one of the values [InternetAddress.anyIPv4] or [InternetAddress.anyIPv6] to bind to all interfaces, or use the IP address of a specific interface.
+[host] 可以是 [String] 或 [InternetAddress]。如果 [host] 是 [String]，[bind] 会执行一次 [InternetAddress.lookup] 并使用返回列表中的第一个值。要监听回环接口（只允许来自本机的连接），请使用 [InternetAddress.loopbackIPv4] 或 [InternetAddress.loopbackIPv6]。要允许来自任意网络的连接，可使用 [InternetAddress.anyIPv4] 或 [InternetAddress.anyIPv6] 绑定到所有接口，或者使用某个特定接口的 IP 地址。
 
-The [reuseAddress] should be set for all listeners that bind to the same address. Otherwise, it will fail with a [SocketException].
+绑定到同一地址的所有监听器都应设置 [reuseAddress]，否则会因 [SocketException] 而失败。
 
-The [reusePort] specifies whether the port can be reused.
+[reusePort] 指定该端口是否可以被复用。
 
-The [ttl] sets `time to live` of a datagram sent on the socket.
+[ttl] 设置通过此套接字发送的数据报的“生存时间”（time to live）。
 
 ## 实例属性
 
 ### address
 
 no setter
-The address used by this socket.
+此套接字使用的地址。
 
 ### broadcastEnabled
 
-Whether IPv4 broadcast is enabled.
+是否启用了 IPv4 广播。
 
-IPv4 broadcast needs to be enabled by the sender for sending IPv4 broadcast packages. By default IPv4 broadcast is disabled.
+发送方需要启用 IPv4 广播才能发送 IPv4 广播包。IPv4 广播默认是禁用的。
 
-For IPv6 there is no general broadcast mechanism. Use multicast instead.
+对于 IPv6，没有通用的广播机制，请改用组播。
 
 ### multicastHops
 
-The maximum network hops for multicast packages originating from this socket.
+从此套接字发出的组播包所允许的最大网络跳数。
 
-For IPv4 this is referred to as TTL (time to live).
+对于 IPv4，这被称为 TTL（生存时间）。
 
-By default this value is 1 causing multicast traffic to stay on the local network.
+此值默认为 1，这会使组播流量停留在本地网络内。
 
 ### multicastInterface
 
-The network interface used for outgoing multicast packages.
+用于发出组播包的网络接口。
 
-A value of `null` indicate that the system chooses the network interface to use.
+值为 `null` 表示由系统选择要使用的网络接口。
 
-By default this value is `null`
+默认值为 `null`。
 
 ### multicastLoopback
 
-Whether multicast traffic is looped back to the host.
+组播流量是否会回环到本机。
 
-By default multicast loopback is enabled.
+组播回环默认是启用的。
 
 ### port
 
 no setter
-The port used by this socket.
+此套接字使用的端口。
 
 ### readEventsEnabled
 
-Whether the [RawDatagramSocket] should listen for [RawSocketEvent.read] events.
+[RawDatagramSocket] 是否应监听 [RawSocketEvent.read] 事件。
 
-Default is `true`.
+默认值为 `true`。
 
 ### writeEventsEnabled
 
-Whether the [RawDatagramSocket] should listen for [RawSocketEvent.write] events.
+[RawDatagramSocket] 是否应监听 [RawSocketEvent.write] 事件。
 
-Default is `true`. This is a one-shot listener, and [writeEventsEnabled] must be set to true again to receive another write event.
+默认值为 `true`。这是一个一次性监听器，必须再次将 [writeEventsEnabled] 设为 true 才能接收下一次写事件。
 
 ## 实例方法
 
@@ -135,7 +135,7 @@ Default is `true`. This is a one-shot listener, and [writeEventsEnabled] must be
 void close()
 ```
 
-Closes the datagram socket.
+关闭数据报套接字。
 
 ### getRawOption
 
@@ -143,13 +143,13 @@ Closes the datagram socket.
 Uint8List getRawOption(RawSocketOption option)
 ```
 
-Reads low level information about the [RawSocket].
+读取有关 [RawSocket] 的底层信息。
 
-See [RawSocketOption] for available options.
+可用选项参见 [RawSocketOption]。
 
-Returns [RawSocketOption.value] on success.
+成功时返回 [RawSocketOption.value]。
 
-Throws an [OSError] on failure.
+失败时抛出 [OSError]。
 
 ### joinMulticast
 
@@ -160,9 +160,9 @@ void joinMulticast(
 ])
 ```
 
-Joins a multicast group.
+加入一个组播组。
 
-If an error occur when trying to join the multicast group, an exception is thrown.
+如果加入组播组时发生错误，会抛出异常。
 
 ### leaveMulticast
 
@@ -173,9 +173,9 @@ void leaveMulticast(
 ])
 ```
 
-Leaves a multicast group.
+离开一个组播组。
 
-If an error occur when trying to join the multicast group, an exception is thrown.
+如果加入组播组时发生错误，会抛出异常。
 
 ### receive
 
@@ -183,9 +183,9 @@ If an error occur when trying to join the multicast group, an exception is throw
 Datagram? receive()
 ```
 
-Receives a datagram.
+接收一个数据报。
 
-Returns `null` if there are no datagrams available.
+如果没有可用的数据报，则返回 `null`。
 
 ### send
 
@@ -193,19 +193,19 @@ Returns `null` if there are no datagrams available.
 int send(List<int> buffer, InternetAddress address, int port)
 ```
 
-Asynchronously sends a datagram.
+异步发送一个数据报。
 
-Returns the number of bytes written. This will always be either the size of [buffer] or `0`.
+返回写入的字节数，其值始终是 [buffer] 的大小或 `0`。
 
-A return value of `0` indicates that sending the datagram would block and that the [send] call can be tried again.
+返回值为 `0` 表示发送该数据报会造成阻塞，此时可以重新尝试调用 [send]。
 
-A return value of the size of [buffer] indicates that a request to transmit the datagram was made to the operating system. It does not indicate that the operating system successfully sent the datagram. If a local failure to send the datagram occurs then an error event will be added to the [Stream]. If a networking or remote failure occurs then it will not be reported.
+返回值为 [buffer] 的大小，表示已经向操作系统提出了发送该数据报的请求，但并不代表操作系统已成功发送该数据报。如果本地发送数据报失败，会向 [Stream] 添加一个错误事件；如果是网络或远端发生的失败，则不会被报告。
 
-The maximum size of a IPv4 UDP datagram is 65535 bytes (including both data and headers) but the practical maximum size is likely to be much lower due to operating system limits and the network's maximum transmission unit (MTU).
+IPv4 UDP 数据报的最大大小为 65535 字节（含数据和头部），但由于操作系统限制和网络最大传输单元（MTU）的影响，实际可用的最大大小通常要小得多。
 
-Some IPv6 implementations may support payloads up to 4GB (see RFC-2675) but that support is limited (see RFC-6434) and has been removed in later standards (see RFC-8504).
+部分 IPv6 实现可能支持高达 4 GB 的负载（参见 RFC-2675），但这种支持是有限的（参见 RFC-6434），并且已在后续标准中被移除（参见 RFC-8504）。
 
-[Emperical testing by the Chromium team](https://groups.google.com/a/chromium.org/g/proto-quic/c/uKWLRh9JPCo) suggests that payloads later than 1350 cannot be reliably received.
+[Chromium 团队的实验测试](https://groups.google.com/a/chromium.org/g/proto-quic/c/uKWLRh9JPCo) 表明，超过 1350 字节的负载无法被可靠接收。
 
 ### setRawOption
 
@@ -213,8 +213,8 @@ Some IPv6 implementations may support payloads up to 4GB (see RFC-2675) but that
 void setRawOption(RawSocketOption option)
 ```
 
-Customizes the [RawSocket].
+自定义 [RawSocket] 的行为。
 
-See [RawSocketOption] for available options.
+可用选项参见 [RawSocketOption]。
 
-Throws an [OSError] on failure.
+失败时抛出 [OSError]。

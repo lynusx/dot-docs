@@ -7,4 +7,4 @@ slug: stdioType-function
 StdioType stdioType(object)
 ```
 
-Whether a stream is attached to a file, pipe, terminal, or something else.
+判断流是连接到文件、管道、终端还是其他对象。

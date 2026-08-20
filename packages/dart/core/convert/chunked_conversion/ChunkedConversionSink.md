@@ -3,9 +3,9 @@ title: ChunkedConversionSink
 slug: ChunkedConversionSink-class
 ---
 
-A [ChunkedConversionSink] is used to transmit data more efficiently between two converters during chunked conversions.
+[ChunkedConversionSink] 用于在分块转换过程中，更高效地在两个转换器之间传输数据。
 
-The basic `ChunkedConversionSink` is just a [Sink], and converters should work with a plain `Sink`, but may work more efficiently with certain specialized types of `ChunkedConversionSink`.
+基础的 `ChunkedConversionSink` 本质上就是一个 [Sink]，转换器可以直接使用普通的 `Sink`，但配合某些特化类型的 `ChunkedConversionSink` 时可能会更高效。
 
 ## 实例方法
 
@@ -15,9 +15,9 @@ The basic `ChunkedConversionSink` is just a [Sink], and converters should work w
 void add(T chunk)
 ```
 
-Adds chunked data to this sink.
+向此 sink 添加分块数据。
 
-This method is also used when converters are used as [StreamTransformer]s.
+当转换器作为 [StreamTransformer] 使用时，也会调用此方法。
 
 ### close
 
@@ -25,6 +25,6 @@ This method is also used when converters are used as [StreamTransformer]s.
 void close()
 ```
 
-Closes the sink.
+关闭此 sink。
 
-This signals the end of the chunked conversion. This method is called when converters are used as [StreamTransformer]'s.
+这表示分块转换结束。当转换器作为 [StreamTransformer] 使用时，会调用此方法。

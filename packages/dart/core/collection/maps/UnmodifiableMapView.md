@@ -3,9 +3,9 @@ title: UnmodifiableMapView
 slug: UnmodifiableMapView-class
 ---
 
-View of a [Map] that disallow modifying the map.
+不允许修改的 [Map] 视图。
 
-A wrapper around a `Map` that forwards all members to the map provided in the constructor, except for operations that modify the map. Modifying operations throw instead.
+一个对 `Map` 的包装，将所有成员转发给构造函数中提供的 map，但会修改该 map 的操作除外——这些操作会改为抛出异常。
 
 ```dart
 final baseMap = <int, String>{1: 'Mars', 2: 'Mercury', 3: 'Venus'};

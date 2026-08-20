@@ -7,10 +7,10 @@ slug: reachabilityBarrier-function
 int reachabilityBarrier()
 ```
 
-Current reachability barrier state.
+当前的可达性屏障状态。
 
-A reachability barrier state that provides a way to synchronize on reachability. At value 'x', any object that became unreachable during 'value' < 'x' has been collected and any associated finalizers have been scheduled for execution, i.e. the non-execution of a finalizer reliably indicates the object is still reachable in the previous barrier state.
+可达性屏障状态提供了一种针对可达性进行同步的方式。在数值为 "x" 时，任何在 "value" < "x" 期间变为不可达的对象都已被回收，且与之关联的终结器都已被安排执行，也就是说，某个终结器尚未执行可靠地表明该对象在前一个屏障状态下仍然可达。
 
-Objects that became unreachable in the current barrier state may have not yet been collected or finalized.
+在当前屏障状态下变为不可达的对象，可能尚未被回收或终结。
 
-NOTE: There are no guarantees of forward progress. An implementation may return the same value forever for this barrier state.
+注意：不保证一定会有前向进展。某个实现可能会为该屏障状态永远返回相同的值。

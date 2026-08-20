@@ -3,11 +3,11 @@ title: Base64Codec
 slug: Base64Codec-class
 ---
 
-A [base64](https://tools.ietf.org/html/rfc4648) encoder and decoder.
+一个 [base64](https://tools.ietf.org/html/rfc4648) 编码器与解码器。
 
-A [Base64Codec] allows base64 encoding bytes into ASCII strings and decoding valid encodings back to bytes.
+[Base64Codec] 支持将字节进行 base64 编码为 ASCII 字符串，也支持将有效的编码解码回字节。
 
-This implementation only handles the simplest RFC 4648 base64 and base64url encodings. It does not allow invalid characters when decoding and it requires, and generates, padding so that the input is always a multiple of four characters.
+此实现仅处理最简单的 RFC 4648 base64 和 base64url 编码。解码时不允许出现无效字符，且要求（并会生成）填充，以确保输入长度始终是 4 的倍数。
 
 ## 实例方法
 
@@ -17,11 +17,11 @@ This implementation only handles the simplest RFC 4648 base64 and base64url enco
 Uint8List decode(String encoded)
 ```
 
-Decodes [encoded].
+解码 [encoded]。
 
-The input is decoded as if by `decoder.convert`.
+输入会按照 `decoder.convert` 的方式进行解码。
 
-The returned [Uint8List] contains exactly the decoded bytes, so the [Uint8List.length] is precisely the number of decoded bytes. The [Uint8List.buffer] may be larger than the decoded bytes.
+返回的 [Uint8List] 精确包含解码后的字节，因此 [Uint8List.length] 正是解码字节的数量；而 [Uint8List.buffer] 可能会比解码字节更大。
 
 ### normalize
 
@@ -29,15 +29,15 @@ The returned [Uint8List] contains exactly the decoded bytes, so the [Uint8List.l
 String normalize(String source, [int start = 0, int? end])
 ```
 
-Validates and normalizes the base64 encoded data in [source].
+校验并规范化 [source] 中的 base64 编码数据。
 
-Only acts on the substring from [start] to [end], with [end] defaulting to the end of the string.
+只处理从 [start] 到 [end] 的子字符串，[end] 默认为字符串末尾。
 
-Normalization will:
+规范化会执行以下操作：
 
-- Unescape any `%`-escapes.
-- Only allow valid characters (`A`-`Z`, `a`-`z`, `0`-`9`, `/` and `+`).
-- Normalize a `_` or `-` character to `/` or `+`.
-- Validate that existing padding (trailing `=` characters) is correct.
-- If no padding exists, add correct padding if necessary and possible.
-- Validate that the length is correct (a multiple of four).
+- 对所有 `%` 转义序列进行反转义。
+- 仅允许有效字符（`A`-`Z`、`a`-`z`、`0`-`9`、`/` 和 `+`）。
+- 将 `_` 或 `-` 字符规范化为 `/` 或 `+`。
+- 校验已有的填充（末尾的 `=` 字符）是否正确。
+- 如果不存在填充，则在必要且可行的情况下添加正确的填充。
+- 校验长度是否正确（必须是 4 的倍数）。

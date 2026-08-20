@@ -3,37 +3,37 @@ title: InstanceMirror
 slug: InstanceMirror-class
 ---
 
-An [InstanceMirror] reflects an instance of a Dart language object.
+[InstanceMirror] 反映一个 Dart 语言对象的实例。
 
 ## 实例属性
 
 ### hasReflectee
 
 no setter
-Whether [reflectee] will return the instance reflected by this mirror.
+[reflectee] 是否会返回此镜像所反映的实例。
 
-This will always be true in the local case (reflecting instances in the same isolate), but only true in the remote case if this mirror reflects a simple value.
+在本地情形（反映同一 Isolate 中的实例）下始终为 true；而在远程情形下，只有当此镜像反映的是一个简单值时才为 true。
 
-A value is simple if one of the following holds:
+满足以下条件之一的值即为简单值：
 
-- the value is [:null:]
-- the value is of type [num]
-- the value is of type [bool]
-- the value is of type [String]
+- 该值为 [:null:]
+- 该值的类型为 [num]
+- 该值的类型为 [bool]
+- 该值的类型为 [String]
 
 ### reflectee
 
 no setter
-If the [InstanceMirror] reflects an instance it is meaningful to have a local reference to, we provide access to the actual instance here.
+如果 [InstanceMirror] 所反映的实例具有可用的本地引用，可通过此属性访问该实际实例。
 
-If you access [reflectee] when [hasReflectee] is false, an exception is thrown.
+如果在 [hasReflectee] 为 false 时访问 [reflectee]，将抛出异常。
 
 ### type
 
 no setter
-A mirror on the type of the reflectee.
+反映此对象类型的镜像。
 
-Returns a mirror on the actual class of the reflectee. The class of the reflectee may differ from the object returned by invoking [runtimeType] on the reflectee.
+返回反映此对象实际类的镜像。此对象的类可能与对该对象调用 [runtimeType] 所返回的对象不同。
 
 ## 操作符
 
@@ -43,12 +43,12 @@ Returns a mirror on the actual class of the reflectee. The class of the reflecte
 bool operator ==(Object other)
 ```
 
-Whether this mirror is equal to [other].
+判断此镜像是否等于 [other]。
 
-The equality holds if and only if
+当且仅当满足以下条件时相等：
 
-1. [other] is a mirror of the same kind, and 2. either
+1. [other] 是同一种类的镜像，且 2. 满足以下任一条件：
 
-a. [hasReflectee] is true and so is [:identical(reflectee, other.reflectee):], or
+a. [hasReflectee] 为 true，且 [:identical(reflectee, other.reflectee):] 也为 true；或
 
-b. the remote objects reflected by this mirror and by [other] are identical.
+b. 此镜像与 [other] 所反映的远程对象是同一个对象。

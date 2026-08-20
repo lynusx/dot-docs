@@ -3,21 +3,21 @@ title: HtmlEscape
 slug: HtmlEscape-class
 ---
 
-Converter which escapes characters with special meaning in HTML.
+用于转义 HTML 中具有特殊含义字符的转换器。
 
-The converter finds characters that are significant in the HTML source and replaces them with corresponding HTML entities.
+此转换器会查找 HTML 源码中具有特殊意义的字符，并将其替换为对应的 HTML 实体。
 
-The characters that need escaping in HTML are:
+HTML 中需要转义的字符如下：
 
-- `&` (ampersand) always needs to be escaped.
-- `<` (less than) and `>` (greater than) when inside an element.
-- `"` (quote) when inside a double-quoted attribute value.
-- `'` (apostrophe) when inside a single-quoted attribute value. Apostrophe is escaped as `&#39;` instead of `&apos;` since not all browsers understand `&apos;`.
-- `/` (slash) is recommended to be escaped because it may be used to terminate an element in some HTML dialects.
+- `&`（and 符号）始终需要转义。
+- `<`（小于号）和 `>`（大于号）在元素内部时需要转义。
+- `"`（引号）在双引号属性值内部时需要转义。
+- `'`（撇号）在单引号属性值内部时需要转义。撇号会被转义为 `&#39;` 而非 `&apos;`，因为并非所有浏览器都能识别 `&apos;`。
+- 建议对 `/`（斜杠）进行转义，因为在某些 HTML 方言中它可能被用于结束一个元素。
 
-Escaping `>` (greater than) isn't necessary, but the result is often found to be easier to read if greater-than is also escaped whenever less-than is.
+转义 `>`（大于号）并非必需，但如果在转义小于号的同时也转义大于号，结果通常会更易读。
 
-Example:
+示例：
 
 ```dart
 const HtmlEscape htmlEscape = HtmlEscape();
@@ -50,12 +50,12 @@ print(escaped); // Path: &#47;system&#47;
 const HtmlEscape([HtmlEscapeMode mode = HtmlEscapeMode.unknown])
 ```
 
-Create converter that escapes HTML characters.
+创建一个用于转义 HTML 字符的转换器。
 
-If [mode] is provided as either [HtmlEscapeMode.attribute] or [HtmlEscapeMode.element], only the corresponding subset of HTML characters is escaped. The default is to escape all HTML characters.
+如果 [mode] 被指定为 [HtmlEscapeMode.attribute] 或 [HtmlEscapeMode.element]，则只会转义对应子集的 HTML 字符。默认情况下会转义所有 HTML 字符。
 
 ## 实例属性
 
 ### mode
 
-The [HtmlEscapeMode] used by the converter.
+此转换器所使用的 [HtmlEscapeMode]。

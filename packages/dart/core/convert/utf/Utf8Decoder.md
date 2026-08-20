@@ -3,9 +3,9 @@ title: Utf8Decoder
 slug: Utf8Decoder-class
 ---
 
-This class converts UTF-8 code units (lists of unsigned 8-bit integers) to a string.
+此类用于将 UTF-8 码元（由无符号 8 位整数组成的列表）转换为字符串。
 
-Example:
+示例：
 
 ```dart
 final utf8Decoder = utf8.decoder;
@@ -18,11 +18,11 @@ final decodedBytes = utf8Decoder.convert(encodedBytes);
 print(decodedBytes); // Îñţérñåţîöñåļîžåţîờñ
 ```
 
-Throws a [FormatException] if the encoded input contains invalid UTF-8 byte sequences and [allowMalformed] is `false` (the default).
+如果已编码的输入包含无效的 UTF-8 字节序列，且 [allowMalformed] 为 `false`（默认值），则抛出 [FormatException]。
 
-If [allowMalformed] is `true`, invalid byte sequences are converted into one or more Unicode replacement characters, U+FFFD ('�').
+如果 [allowMalformed] 为 `true`，无效字节序列会被转换为一个或多个 Unicode 替换字符 U+FFFD（'�'）。
 
-Example with `allowMalformed` set to true:
+将 `allowMalformed` 设置为 true 的示例：
 
 ```dart
 const utf8Decoder = Utf8Decoder(allowMalformed: true);
@@ -39,11 +39,11 @@ print(decodedBytes); // �
 const Utf8Decoder({bool _allowMalformed = false})
 ```
 
-Instantiates a new [Utf8Decoder].
+实例化一个新的 [Utf8Decoder]。
 
-The optional [_allowMalformed] argument defines how [convert] deals with invalid or unterminated character sequences.
+可选参数 [_allowMalformed] 定义了 [convert] 处理无效或未终止字符序列的方式。
 
-If it is `true`, [convert] replaces invalid (or unterminated) character sequences with the Unicode Replacement character `U+FFFD` (�). Otherwise it throws a [FormatException].
+如果为 `true`，[convert] 会将无效（或未终止）的字符序列替换为 Unicode 替换字符 `U+FFFD`（�）；否则会抛出 [FormatException]。
 
 ## 实例方法
 
@@ -53,11 +53,11 @@ If it is `true`, [convert] replaces invalid (or unterminated) character sequence
 String convert(List<int> codeUnits, [int start = 0, int? end])
 ```
 
-Converts the UTF-8 [codeUnits] (a list of unsigned 8-bit integers) to the corresponding string.
+将 UTF-8 码元（[codeUnits]，一个由无符号 8 位整数组成的列表）转换为对应的字符串。
 
-Uses the code units from [start] to, but not including, [end]. If [end] is omitted, it defaults to `codeUnits.length`.
+使用从 [start] 到 [end]（不含 end）的码元。如果省略 [end]，默认为 `codeUnits.length`。
 
-If the [codeUnits] start with the encoding of a [unicodeBomCharacterRune], that character is discarded.
+如果 [codeUnits] 以 [unicodeBomCharacterRune] 的编码开头，则该字符会被丢弃。
 
 ### startChunkedConversion
 
@@ -65,6 +65,6 @@ If the [codeUnits] start with the encoding of a [unicodeBomCharacterRune], that 
 ByteConversionSink startChunkedConversion(Sink<String> sink)
 ```
 
-Starts a chunked conversion.
+开始一次分块转换。
 
-The converter works more efficiently if the given [sink] is a [StringConversionSink].
+如果给定的 [sink] 是 [StringConversionSink]，转换器的工作效率会更高。

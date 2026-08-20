@@ -3,9 +3,9 @@ title: ConnectionTask
 slug: ConnectionTask-class
 ---
 
-A cancelable connection attempt.
+一次可取消的连接尝试。
 
-Returned by the `startConnect` methods on client-side socket types `S`, `ConnectionTask<S>` allows canceling an attempt to connect to a host.
+由客户端 socket 类型 `S` 上的 `startConnect` 方法返回，`ConnectionTask<S>` 允许取消一次连接主机的尝试。
 
 ## 静态方法
 
@@ -18,11 +18,11 @@ ConnectionTask<T> fromSocket(
 )
 ```
 
-Create a `ConnectionTask` from an existing `Future<Socket>`.
+根据已有的 `Future<Socket>` 创建一个 `ConnectionTask`。
 
-You can use this method to return existing socket connections in [HttpClient.connectionFactory].
+可以使用此方法在 [HttpClient.connectionFactory] 中返回已有的 socket 连接。
 
-For example:
+例如：
 
 ```dart
 final clientSocketFuture = Socket.connect(
@@ -38,9 +38,9 @@ final response = await client.getUrl(serverUri);
 
 ### socket
 
-A `Future` that completes with value that `S.connect()` would return unless [cancel] is called on this [ConnectionTask].
+一个 `Future`，除非在此 [ConnectionTask] 上调用了 [cancel]，否则它会以 `S.connect()` 本应返回的值完成。
 
-If [cancel] is called, the future completes with a [SocketException] error whose message indicates that the connection attempt was cancelled.
+如果调用了 [cancel]，该 Future 会以一个 [SocketException] 错误完成，其错误消息会说明连接尝试已被取消。
 
 ## 实例方法
 
@@ -50,6 +50,6 @@ If [cancel] is called, the future completes with a [SocketException] error whose
 void cancel()
 ```
 
-Cancels the connection attempt.
+取消该连接尝试。
 
-This also causes the [socket] `Future` to complete with a [SocketException] error.
+这同时也会导致 [socket] 这个 `Future` 以一个 [SocketException] 错误完成。

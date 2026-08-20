@@ -3,22 +3,22 @@ title: RandomAccessFile
 slug: RandomAccessFile-class
 ---
 
-Random access to the data in a file.
+对文件中数据的随机访问。
 
-`RandomAccessFile` objects are obtained by calling the `open` method on a [File] object.
+`RandomAccessFile` 对象通过在 [File] 对象上调用 `open` 方法获得。
 
-A `RandomAccessFile` has both asynchronous and synchronous methods. The asynchronous methods all return a [Future] whereas the synchronous methods will return the result directly, and block the current isolate until the result is ready.
+`RandomAccessFile` 同时提供异步方法和同步方法。所有异步方法都返回一个 [Future]，而同步方法会直接返回结果，并阻塞当前 isolate 直至结果就绪。
 
-At most one asynchronous method can be pending on a given `RandomAccessFile` instance at the time. If another asynchronous method is called when one is already in progress, a [FileSystemException] is thrown.
+在任意时刻，同一个 `RandomAccessFile` 实例上最多只能有一个异步方法处于待完成状态。如果在已有一个异步方法进行中时又调用了另一个异步方法，将抛出 [FileSystemException]。
 
-If an asynchronous method is pending, it is also not possible to call any synchronous methods. This will also throw a [FileSystemException].
+如果有异步方法正在等待完成，此时也无法调用任何同步方法，同样会抛出 [FileSystemException]。
 
 ## 实例属性
 
 ### path
 
 no setter
-The path of the file underlying this random access file.
+此随机访问文件所对应底层文件的路径。
 
 ## 实例方法
 
@@ -28,9 +28,9 @@ The path of the file underlying this random access file.
 Future<void> close()
 ```
 
-Closes the file.
+关闭该文件。
 
-Returns a [Future] that completes when it has been closed.
+返回一个 [Future]，在文件关闭后完成。
 
 ### closeSync
 
@@ -38,9 +38,9 @@ Returns a [Future] that completes when it has been closed.
 void closeSync()
 ```
 
-Synchronously closes the file.
+同步关闭该文件。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### flush
 
@@ -48,9 +48,9 @@ Throws a [FileSystemException] if the operation fails.
 Future<RandomAccessFile> flush()
 ```
 
-Flushes the contents of the file to disk.
+将文件内容刷新到磁盘。
 
-Returns a `Future<RandomAccessFile>` that completes with this random access file when the flush operation completes.
+返回一个 `Future<RandomAccessFile>`，在刷新操作完成后以此随机访问文件完成。
 
 ### flushSync
 
@@ -58,9 +58,9 @@ Returns a `Future<RandomAccessFile>` that completes with this random access file
 void flushSync()
 ```
 
-Synchronously flushes the contents of the file to disk.
+同步将文件内容刷新到磁盘。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### length
 
@@ -68,9 +68,9 @@ Throws a [FileSystemException] if the operation fails.
 Future<int> length()
 ```
 
-Gets the length of the file.
+获取该文件的长度。
 
-Returns a `Future<int>` that completes with the length in bytes.
+返回一个 `Future<int>`，以文件的字节长度完成。
 
 ### lengthSync
 
@@ -78,9 +78,9 @@ Returns a `Future<int>` that completes with the length in bytes.
 int lengthSync()
 ```
 
-Synchronously gets the length of the file.
+同步获取该文件的长度。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### lock
 
@@ -92,23 +92,23 @@ Future<RandomAccessFile> lock([
 ])
 ```
 
-Locks the file or part of the file.
+锁定该文件或文件的一部分。
 
-By default an exclusive lock will be obtained, but that can be overridden by the [mode] argument.
+默认会获取独占锁，但可通过 [mode] 参数覆盖此默认行为。
 
-Locks the byte range from [start] to [end] of the file, with the byte at position `end` not included. If no arguments are specified, the full file is locked, If only `start` is specified the file is locked from byte position `start` to the end of the file, no matter how large it grows. It is possible to specify an explicit value of `end` which is past the current length of the file.
+锁定该文件从 [start] 到 [end] 的字节范围，其中位置 `end` 处的字节不包含在内。如果未指定任何参数，则锁定整个文件；如果只指定了 `start`，则从字节位置 `start` 开始锁定至文件末尾，无论文件后续增长到多大。也可以显式指定一个超出文件当前长度的 `end` 值。
 
-To obtain an exclusive lock on a file, it must be opened for writing.
+要获取文件的独占锁，该文件必须以可写方式打开。
 
-If [mode] is [FileLock.exclusive] or [FileLock.shared], an error is signaled if the lock cannot be obtained. If [mode] is [FileLock.blockingExclusive] or [FileLock.blockingShared], the returned [Future] is resolved only when the lock has been obtained.
+如果 [mode] 为 [FileLock.exclusive] 或 [FileLock.shared]，当无法获取锁时会报错。如果 [mode] 为 [FileLock.blockingExclusive] 或 [FileLock.blockingShared]，则只有在成功获取锁后，返回的 [Future] 才会完成。
 
-_NOTE_ file locking does have slight differences in behavior across platforms:
+_注意_，文件锁定在不同平台上的行为略有差异：
 
-On Linux and OS X this uses advisory locks, which have the surprising semantics that all locks associated with a given file are removed when _any_ file descriptor for that file is closed by the process. Note that this does not actually lock the file for access. Also note that advisory locks are on a process level. This means that several isolates in the same process can obtain an exclusive lock on the same file.
+在 Linux 和 OS X 上，此功能使用建议性锁（advisory lock），其语义比较特殊：当进程关闭该文件的_任意_一个文件描述符时，与该文件关联的所有锁都会被移除。请注意，这实际上并不能真正锁定对文件的访问；另外，建议性锁是进程级别的，这意味着同一进程中的多个 isolate 可以同时获取同一文件的独占锁。
 
-On Windows the regions used for lock and unlock needs to match. If that is not the case unlocking will result in the OS error "The segment is already unlocked".
+在 Windows 上，用于加锁和解锁的区域必须一致。否则，解锁时将导致操作系统报错 “The segment is already unlocked”。
 
-On Windows, locking a file associates the lock with the specific file handle used to acquire the lock. If the same file is opened again with a different handle (even within the same process), attempts to write to the locked region using the new handle will fail. To ensure successful writes after locking, use the same [RandomAccessFile] object that acquired the lock for subsequent write operations.
+在 Windows 上，锁定文件会将该锁与获取锁时所使用的特定文件句柄相关联。如果同一文件（即使在同一进程内）以不同的句柄再次打开，使用新句柄向被锁定区域写入数据的尝试将会失败。为确保加锁后写入操作能够成功，请使用获取该锁的同一个 [RandomAccessFile] 对象来执行后续的写入操作。
 
 ### lockSync
 
@@ -120,23 +120,23 @@ void lockSync([
 ])
 ```
 
-Synchronously locks the file or part of the file.
+同步锁定该文件或文件的一部分。
 
-By default an exclusive lock will be obtained, but that can be overridden by the [mode] argument.
+默认会获取独占锁，但可通过 [mode] 参数覆盖此默认行为。
 
-Locks the byte range from [start] to [end] of the file ,with the byte at position `end` not included. If no arguments are specified, the full file is locked, If only `start` is specified the file is locked from byte position `start` to the end of the file, no matter how large it grows. It is possible to specify an explicit value of `end` which is past the current length of the file.
+锁定该文件从 [start] 到 [end] 的字节范围，其中位置 `end` 处的字节不包含在内。如果未指定任何参数，则锁定整个文件；如果只指定了 `start`，则从字节位置 `start` 开始锁定至文件末尾，无论文件后续增长到多大。也可以显式指定一个超出文件当前长度的 `end` 值。
 
-To obtain an exclusive lock on a file it must be opened for writing.
+要获取文件的独占锁，该文件必须以可写方式打开。
 
-If [mode] is [FileLock.exclusive] or [FileLock.shared], an exception is thrown if the lock cannot be obtained. If [mode] is [FileLock.blockingExclusive] or [FileLock.blockingShared], the call returns only after the lock has been obtained.
+如果 [mode] 为 [FileLock.exclusive] 或 [FileLock.shared]，当无法获取锁时会抛出异常。如果 [mode] 为 [FileLock.blockingExclusive] 或 [FileLock.blockingShared]，则调用只有在成功获取锁后才会返回。
 
-_NOTE_ file locking does have slight differences in behavior across platforms:
+_注意_，文件锁定在不同平台上的行为略有差异：
 
-On Linux and OS X this uses advisory locks, which have the surprising semantics that all locks associated with a given file are removed when _any_ file descriptor for that file is closed by the process. Note that this does not actually lock the file for access. Also note that advisory locks are on a process level. This means that several isolates in the same process can obtain an exclusive lock on the same file.
+在 Linux 和 OS X 上，此功能使用建议性锁（advisory lock），其语义比较特殊：当进程关闭该文件的_任意_一个文件描述符时，与该文件关联的所有锁都会被移除。请注意，这实际上并不能真正锁定对文件的访问；另外，建议性锁是进程级别的，这意味着同一进程中的多个 isolate 可以同时获取同一文件的独占锁。
 
-On Windows the regions used for lock and unlock needs to match. If that is not the case unlocking will result in the OS error "The segment is already unlocked".
+在 Windows 上，用于加锁和解锁的区域必须一致。否则，解锁时将导致操作系统报错 “The segment is already unlocked”。
 
-On Windows, locking a file associates the lock with the specific file handle used to acquire the lock. If the same file is opened again with a different handle (even within the same process), attempts to write to the locked region using the new handle will fail. To ensure successful writes after locking, use the same [RandomAccessFile] object that acquired the lock for subsequent write operations.
+在 Windows 上，锁定文件会将该锁与获取锁时所使用的特定文件句柄相关联。如果同一文件（即使在同一进程内）以不同的句柄再次打开，使用新句柄向被锁定区域写入数据的尝试将会失败。为确保加锁后写入操作能够成功，请使用获取该锁的同一个 [RandomAccessFile] 对象来执行后续的写入操作。
 
 ### position
 
@@ -144,9 +144,9 @@ On Windows, locking a file associates the lock with the specific file handle use
 Future<int> position()
 ```
 
-Gets the current byte position in the file.
+获取该文件当前的字节位置。
 
-Returns a `Future<int>` that completes with the position.
+返回一个 `Future<int>`，以该位置完成。
 
 ### positionSync
 
@@ -154,9 +154,9 @@ Returns a `Future<int>` that completes with the position.
 int positionSync()
 ```
 
-Synchronously gets the current byte position in the file.
+同步获取该文件当前的字节位置。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### read
 
@@ -164,11 +164,11 @@ Throws a [FileSystemException] if the operation fails.
 Future<Uint8List> read(int count)
 ```
 
-Reads up to [count] bytes from a file.
+从文件中最多读取 [count] 个字节。
 
-May return fewer than [count] bytes. This can happen, for example, when reading past the end of a file or when reading from a pipe that does not currently contain additional data.
+返回的字节数可能少于 [count]。例如，当读取超出文件末尾，或从当前没有更多数据的管道读取时，就会出现这种情况。
 
-An empty [Uint8List] will only be returned when reading past the end of the file or when [count] is `0`.
+只有在读取超出文件末尾，或 [count] 为 `0` 时，才会返回空的 [Uint8List]。
 
 ### readByte
 
@@ -176,9 +176,9 @@ An empty [Uint8List] will only be returned when reading past the end of the file
 Future<int> readByte()
 ```
 
-Reads a byte from the file.
+从文件中读取一个字节。
 
-Returns a `Future<int>` that completes with the byte, or with -1 if end-of-file has been reached.
+返回一个 `Future<int>`，以读取到的字节完成；若已到达文件末尾，则以 -1 完成。
 
 ### readByteSync
 
@@ -186,11 +186,11 @@ Returns a `Future<int>` that completes with the byte, or with -1 if end-of-file 
 int readByteSync()
 ```
 
-Synchronously reads a single byte from the file.
+同步从文件中读取单个字节。
 
-If end-of-file has been reached -1 is returned.
+如果已到达文件末尾，则返回 -1。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### readInto
 
@@ -198,11 +198,11 @@ Throws a [FileSystemException] if the operation fails.
 Future<int> readInto(List<int> buffer, [int start = 0, int? end])
 ```
 
-Reads bytes into an existing [buffer].
+将读取到的字节写入一个已有的 [buffer]。
 
-Reads bytes and writes them into the range of [buffer] from [start] to [end]. The [start] must be non-negative and no greater than [buffer].length. If [end] is omitted, it defaults to [buffer].length. Otherwise [end] must be no less than [start] and no greater than [buffer].length.
+读取字节，并将其写入 [buffer] 中从 [start] 到 [end] 的范围内。[start] 必须为非负数，且不超过 [buffer].length。若省略 [end]，则默认为 [buffer].length；否则 [end] 必须不小于 [start]，且不超过 [buffer].length。
 
-Returns the number of bytes read. This maybe be less than `end - start` if the file doesn't have that many bytes to read.
+返回读取到的字节数。如果文件中可读取的字节数不足，此值可能小于 `end - start`。
 
 ### readIntoSync
 
@@ -210,13 +210,13 @@ Returns the number of bytes read. This maybe be less than `end - start` if the f
 int readIntoSync(List<int> buffer, [int start = 0, int? end])
 ```
 
-Synchronously reads into an existing [buffer].
+同步读取字节并写入一个已有的 [buffer]。
 
-Reads bytes and writes them into the range of [buffer] from [start] to [end]. The [start] must be non-negative and no greater than [buffer].length. If [end] is omitted, it defaults to [buffer].length. Otherwise [end] must be no less than [start] and no greater than [buffer].length.
+读取字节，并将其写入 [buffer] 中从 [start] 到 [end] 的范围内。[start] 必须为非负数，且不超过 [buffer].length。若省略 [end]，则默认为 [buffer].length；否则 [end] 必须不小于 [start]，且不超过 [buffer].length。
 
-Returns the number of bytes read. This maybe be less than `end - start` if the file doesn't have that many bytes to read.
+返回读取到的字节数。如果文件中可读取的字节数不足，此值可能小于 `end - start`。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### readSync
 
@@ -224,13 +224,13 @@ Throws a [FileSystemException] if the operation fails.
 Uint8List readSync(int count)
 ```
 
-Synchronously reads up to [count] bytes from a file
+同步从文件中最多读取 [count] 个字节。
 
-May return fewer than [count] bytes. This can happen, for example, when reading past the end of a file or when reading from a pipe that does not currently contain additional data.
+返回的字节数可能少于 [count]。例如，当读取超出文件末尾，或从当前没有更多数据的管道读取时，就会出现这种情况。
 
-An empty [Uint8List] will only be returned when reading past the end of the file or when [count] is `0`.
+只有在读取超出文件末尾，或 [count] 为 `0` 时，才会返回空的 [Uint8List]。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### setPosition
 
@@ -238,9 +238,9 @@ Throws a [FileSystemException] if the operation fails.
 Future<RandomAccessFile> setPosition(int position)
 ```
 
-Sets the byte position in the file.
+设置该文件的字节位置。
 
-Returns a `Future<RandomAccessFile>` that completes with this random access file when the position has been set.
+返回一个 `Future<RandomAccessFile>`，在位置设置完成后以此随机访问文件完成。
 
 ### setPositionSync
 
@@ -248,9 +248,9 @@ Returns a `Future<RandomAccessFile>` that completes with this random access file
 void setPositionSync(int position)
 ```
 
-Synchronously sets the byte position in the file.
+同步设置该文件的字节位置。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### toString
 
@@ -258,7 +258,7 @@ Throws a [FileSystemException] if the operation fails.
 String toString()
 ```
 
-Returns a human-readable string for this random access file.
+返回此随机访问文件的一个人类可读的字符串表示形式。
 
 ### truncate
 
@@ -266,9 +266,9 @@ Returns a human-readable string for this random access file.
 Future<RandomAccessFile> truncate(int length)
 ```
 
-Truncates (or extends) the file to [length] bytes.
+将该文件截断（或扩展）为 [length] 字节。
 
-Returns a `Future<RandomAccessFile>` that completes with this random access file when the truncation has been performed.
+返回一个 `Future<RandomAccessFile>`，在截断操作执行完成后以此随机访问文件完成。
 
 ### truncateSync
 
@@ -276,9 +276,9 @@ Returns a `Future<RandomAccessFile>` that completes with this random access file
 void truncateSync(int length)
 ```
 
-Synchronously truncates (or extends) the file to [length] bytes.
+同步将该文件截断（或扩展）为 [length] 字节。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### unlock
 
@@ -286,13 +286,13 @@ Throws a [FileSystemException] if the operation fails.
 Future<RandomAccessFile> unlock([int start = 0, int end = -1])
 ```
 
-Unlocks the file or part of the file.
+解锁该文件或文件的一部分。
 
-Unlocks the byte range from [start] to [end] of the file, with the byte at position `end` not included. If no arguments are specified, the full file is unlocked, If only `start` is specified the file is unlocked from byte position `start` to the end of the file.
+解锁该文件从 [start] 到 [end] 的字节范围，其中位置 `end` 处的字节不包含在内。如果未指定任何参数，则解锁整个文件；如果只指定了 `start`，则从字节位置 `start` 开始解锁至文件末尾。
 
-_NOTE_ file locking does have slight differences in behavior across platforms:
+_注意_，文件锁定在不同平台上的行为略有差异：
 
-See [lock] for more details.
+更多详情请参阅 [lock]。
 
 ### unlockSync
 
@@ -300,13 +300,13 @@ See [lock] for more details.
 void unlockSync([int start = 0, int end = -1])
 ```
 
-Synchronously unlocks the file or part of the file.
+同步解锁该文件或文件的一部分。
 
-Unlocks the byte range from [start] to [end] of the file, with the byte at position `end` not included. If no arguments are specified, the full file is unlocked, If only `start` is specified the file is unlocked from byte position `start` to the end of the file.
+解锁该文件从 [start] 到 [end] 的字节范围，其中位置 `end` 处的字节不包含在内。如果未指定任何参数，则解锁整个文件；如果只指定了 `start`，则从字节位置 `start` 开始解锁至文件末尾。
 
-_NOTE_ file locking does have slight differences in behavior across platforms:
+_注意_，文件锁定在不同平台上的行为略有差异：
 
-See [lockSync] for more details.
+更多详情请参阅 [lockSync]。
 
 ### writeByte
 
@@ -314,9 +314,9 @@ See [lockSync] for more details.
 Future<RandomAccessFile> writeByte(int value)
 ```
 
-Writes a single byte to the file.
+向文件写入单个字节。
 
-Returns a `Future<RandomAccessFile>` that completes with this random access file when the write completes.
+返回一个 `Future<RandomAccessFile>`，在写入完成后以此随机访问文件完成。
 
 ### writeByteSync
 
@@ -324,11 +324,11 @@ Returns a `Future<RandomAccessFile>` that completes with this random access file
 int writeByteSync(int value)
 ```
 
-Synchronously writes a single byte to the file.
+同步向文件写入单个字节。
 
-Returns 1 on success.
+成功时返回 1。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### writeFrom
 
@@ -340,11 +340,11 @@ Future<RandomAccessFile> writeFrom(
 ])
 ```
 
-Writes from a [buffer] to the file.
+将 [buffer] 中的数据写入文件。
 
-Will read the buffer from index [start] to index [end]. The [start] must be non-negative and no greater than [buffer].length. If [end] is omitted, it defaults to [buffer].length. Otherwise [end] must be no less than [start] and no greater than [buffer].length.
+会读取 [buffer] 中从索引 [start] 到索引 [end] 的部分。[start] 必须为非负数，且不超过 [buffer].length。若省略 [end]，则默认为 [buffer].length；否则 [end] 必须不小于 [start]，且不超过 [buffer].length。
 
-Returns a `Future<RandomAccessFile>` that completes with this [RandomAccessFile] when the write completes.
+返回一个 `Future<RandomAccessFile>`，在写入完成后以此 [RandomAccessFile] 完成。
 
 ### writeFromSync
 
@@ -352,11 +352,11 @@ Returns a `Future<RandomAccessFile>` that completes with this [RandomAccessFile]
 void writeFromSync(List<int> buffer, [int start = 0, int? end])
 ```
 
-Synchronously writes from a [buffer] to the file.
+同步将 [buffer] 中的数据写入文件。
 
-Will read the buffer from index [start] to index [end]. The [start] must be non-negative and no greater than [buffer].length. If [end] is omitted, it defaults to [buffer].length. Otherwise [end] must be no less than [start] and no greater than [buffer].length.
+会读取 [buffer] 中从索引 [start] 到索引 [end] 的部分。[start] 必须为非负数，且不超过 [buffer].length。若省略 [end]，则默认为 [buffer].length；否则 [end] 必须不小于 [start]，且不超过 [buffer].length。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。
 
 ### writeString
 
@@ -367,9 +367,9 @@ Future<RandomAccessFile> writeString(
 })
 ```
 
-Writes a string to the file using the given [Encoding].
+使用给定的 [Encoding] 将字符串写入文件。
 
-Returns a `Future<RandomAccessFile>` that completes with this random access file when the write completes.
+返回一个 `Future<RandomAccessFile>`，在写入完成后以此随机访问文件完成。
 
 ### writeStringSync
 
@@ -377,6 +377,6 @@ Returns a `Future<RandomAccessFile>` that completes with this random access file
 void writeStringSync(String string, {Encoding encoding = utf8})
 ```
 
-Synchronously writes a single string to the file using the given [Encoding].
+使用给定的 [Encoding] 同步将单个字符串写入文件。
 
-Throws a [FileSystemException] if the operation fails.
+如果操作失败，将抛出 [FileSystemException]。

@@ -3,8 +3,8 @@ title: NativeFunction
 slug: NativeFunction-class
 ---
 
-Represents a function type in C.
+表示 C 语言中的函数类型。
 
-The return type and argument types in [T] must be a subtype of [NativeType].
+[T] 中的返回类型和参数类型必须是 [NativeType] 的子类型。
 
-[NativeFunction] is not constructible in the Dart code and serves purely as marker in type signatures.
+[NativeFunction] 在 Dart 代码中不可构造，仅作为类型签名中的标记使用。

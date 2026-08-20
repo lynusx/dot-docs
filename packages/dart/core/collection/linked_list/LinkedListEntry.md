@@ -3,36 +3,36 @@ title: LinkedListEntry
 slug: LinkedListEntry-class
 ---
 
-An object that can be an element in a [LinkedList].
+一个可以作为 [LinkedList] 中元素的对象。
 
-All elements of a `LinkedList` must extend this class. The class provides the internal links that link elements together in the `LinkedList`, and a reference to the linked list itself that an element is currently part of.
+`LinkedList` 的所有元素都必须继承此类。此类提供了在 `LinkedList` 中将各元素相互链接起来的内部链接，以及指向该元素当前所属链表本身的引用。
 
-An entry can be in at most one linked list at a time. While an entry is in a linked list, the [list] property points to that linked list, and otherwise the `list` property is `null`.
+一个条目同一时间最多只能属于一个链表。当一个条目位于某个链表中时，[list] 属性会指向该链表，否则 `list` 属性为 `null`。
 
-When created, an entry is not in any linked list.
+条目在创建时不属于任何链表。
 
 ## 实例属性
 
 ### list
 
-no setter
-The linked list containing this element.
+无 setter
+包含此元素的链表。
 
-The value is `null` if this entry is not currently in any list.
+如果此条目当前不在任何链表中，则该值为 `null`。
 
 ### next
 
-no setter
-The successor of this element in its linked list.
+无 setter
+此元素在其所属链表中的后继元素。
 
-The value is `null` if there is no successor in the linked list, or if this entry is not currently in any list.
+如果该链表中没有后继元素，或此条目当前不在任何链表中，则该值为 `null`。
 
 ### previous
 
-no setter
-The predecessor of this element in its linked list.
+无 setter
+此元素在其所属链表中的前驱元素。
 
-The value is `null` if there is no predecessor in the linked list, or if this entry is not currently in any list.
+如果该链表中没有前驱元素，或此条目当前不在任何链表中，则该值为 `null`。
 
 ## 实例方法
 
@@ -42,9 +42,9 @@ The value is `null` if there is no predecessor in the linked list, or if this en
 void insertAfter(E entry)
 ```
 
-Insert an element after this element in this element's linked list.
+在此元素所属链表中，将一个元素插入到此元素之后。
 
-This entry must be in a linked list when this method is called. The [entry] must not be in a linked list.
+调用此方法时，此条目必须已在某个链表中。[entry] 不得已在某个链表中。
 
 ### insertBefore
 
@@ -52,9 +52,9 @@ This entry must be in a linked list when this method is called. The [entry] must
 void insertBefore(E entry)
 ```
 
-Insert an element before this element in this element's linked list.
+在此元素所属链表中，将一个元素插入到此元素之前。
 
-This entry must be in a linked list when this method is called. The [entry] must not be in a linked list.
+调用此方法时，此条目必须已在某个链表中。[entry] 不得已在某个链表中。
 
 ### unlink
 
@@ -62,6 +62,6 @@ This entry must be in a linked list when this method is called. The [entry] must
 void unlink()
 ```
 
-Unlink the element from its linked list.
+将该元素从其所属链表中移除链接。
 
-The entry must currently be in a linked list when this method is called.
+调用此方法时，该条目当前必须处于某个链表中。

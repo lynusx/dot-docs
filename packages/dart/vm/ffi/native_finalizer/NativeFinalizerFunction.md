@@ -8,6 +8,6 @@ typedef NativeFinalizerFunction =
     NativeFunction<Void Function(Pointer<Void> token)>
 ```
 
-The native function type for [NativeFinalizer]s.
+[NativeFinalizer] 所使用的原生函数类型。
 
-A [NativeFinalizer]'s `callback` should have the C `void nativeFinalizer(void* token)` type.
+[NativeFinalizer] 的 `callback` 应具有 C 语言中 `void nativeFinalizer(void* token)` 的类型。

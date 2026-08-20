@@ -3,7 +3,7 @@ title: FileSystemDeleteEvent
 slug: FileSystemDeleteEvent-class
 ---
 
-File system event for deletion of file system objects.
+针对文件系统对象删除操作的文件系统事件。
 
 ## 构造函数
 
@@ -13,13 +13,13 @@ File system event for deletion of file system objects.
 FileSystemDeleteEvent(String path, bool isDirectory)
 ```
 
-Constructs a new [FileSystemDeleteEvent].
+构造一个新的 [FileSystemDeleteEvent]。
 
 ## 实例属性
 
 ### isDirectory
 
-no setter
-Whether the file system object was a directory.
+无 setter
+该文件系统对象是否为目录。
 
-The value will always be `false` for [FileSystemDeleteEvent].
+对于 [FileSystemDeleteEvent]，该值始终为 `false`。

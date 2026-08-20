@@ -12,14 +12,14 @@ R runZoned(
 })
 ```
 
-Runs [body] in its own zone.
+在其自身的 zone 中运行 [body]。
 
-Creates a new zone using [Zone.fork] based on [zoneSpecification] and [zoneValues], then runs [body] in that zone and returns the result.
+基于 [zoneSpecification] 和 [zoneValues]，使用 [Zone.fork] 创建一个新的 zone，然后在该 zone 中运行 [body] 并返回结果。
 
-Example use:
+使用示例：
 
 ```dart
-var secret = "arglebargle"; // Or a random generated string.
+var secret = "arglebargle"; // 或一个随机生成的字符串。
 var result = runZoned(
     () async {
       await Future.delayed(Duration(seconds: 5), () {
@@ -34,12 +34,12 @@ var result = runZoned(
       }
       parent.print(zone, value);
     }));
-secret = ""; // Erase the evidence.
-await result; // Wait for asynchronous computation to complete.
+secret = ""; // 抹去证据。
+await result; // 等待异步计算完成。
 ```
 
-The new zone intercepts `print` and stores a value under the private symbol `#_secret`. The secret is available from the new [Zone] object, which is the [Zone.current] for the body, and is also the first, `self`, parameter to the `print` handler function.
+新的 zone 拦截了 `print`，并把一个值存储在私有符号 `#_secret` 下。该密钥可从新的 [Zone] 对象中获取——它既是 body 的 [Zone.current]，也是 `print` 处理函数的第一个参数 `self`。
 
-If the [ZoneSpecification.handleUncaughtError] is set, or the deprecated [onError] callback is passed, the created zone will be an _error zone_. Asynchronous errors in futures never cross zone boundaries between zones with a different [Zone.errorZone]. A consequence of that behavior can be that a [Future] which completes as an error in the created zone will seem to never complete when used from a zone that belongs to a different error zone. Multiple attempts to use the future in a zone where the error is inaccessible will cause the error to be reported _again_ in it's original error zone.
+如果设置了 [ZoneSpecification.handleUncaughtError]，或者传入了已废弃的 [onError] 回调，那么创建的 zone 将成为一个 _错误 zone_。Future 中的异步错误永远不会跨越 [Zone.errorZone] 不同的 zone 之间的边界。这种行为的一个后果是：在创建的 zone 中以错误方式完成的 [Future]，如果在属于不同错误 zone 的 zone 中使用，看起来就会永远不会完成。在无法访问该错误的 zone 中多次尝试使用该 future，会导致该错误在其原始错误 zone 中被 _再次_ 报告。
 
-See [runZonedGuarded] in place of using the deprected [onError] argument. If [onError] is provided this function also tries to catch and handle synchronous errors from [body], but may throw an error anyway returning `null` if the generic argument [R] is not nullable.
+请改用 [runZonedGuarded] 来代替已废弃的 [onError] 参数。如果提供了 [onError]，此函数也会尝试捕获并处理 [body] 抛出的同步错误，但如果泛型参数 [R] 不可为空，仍可能在返回 `null` 的同时抛出错误。

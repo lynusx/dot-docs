@@ -3,23 +3,23 @@ title: SplayTreeSet
 slug: SplayTreeSet-class
 ---
 
-A [Set] of objects that can be ordered relative to each other.
+元素之间可相互排序的对象组成的 [Set]。
 
-The set is based on a self-balancing binary tree. It allows most operations in amortized logarithmic time.
+该集合基于自平衡二叉树实现，大多数操作都能在摊销意义上的对数时间内完成。
 
-Elements of the set are compared using the `compare` function passed in the constructor, both for ordering and for equality. If the set contains only an object `a`, then `set.contains(b)` will return `true` if and only if `compare(a, b) == 0`, and the value of `a == b` is not even checked. If the compare function is omitted, the objects are assumed to be [Comparable], and are compared using their [Comparable.compareTo] method. Non-comparable objects (including `null`) will not work as an element in that case.
+该集合的元素使用构造函数中传入的 `compare` 函数进行比较，无论是用于排序还是用于判断相等。如果该集合只包含对象 `a`，那么 `set.contains(b)` 当且仅当 `compare(a, b) == 0` 时才返回 `true`，甚至不会检查 `a == b` 的值。如果省略了 compare 函数，则假定这些对象都是 [Comparable]，并使用它们的 [Comparable.compareTo] 方法进行比较。在这种情况下，不可比较的对象（包括 `null`）无法作为元素使用。
 
-**Note:** Do not modify a set (add or remove elements) while an operation is being performed on that set, for example in functions called during a [forEach] or [containsAll] call, or while iterating the set.
+**注意：** 在对某个集合执行操作期间（例如在 [forEach] 或 [containsAll] 调用期间执行的函数中），或在迭代该集合期间，不要修改这个集合（添加或删除元素）。
 
-Do not modify elements in a way which changes their equality (and thus their hash code) while they are in the set. Some specialized kinds of sets may be more permissive with regards to equality, in which case they should document their different behavior and restrictions.
+当元素位于集合中时，不要以任何会改变其相等性（从而改变其哈希码）的方式修改这些元素。某些特殊类型的集合在相等性方面可能更宽松，此时应在文档中说明其不同的行为和限制。
 
-Example:
+示例：
 
 ```dart
 final planets = SplayTreeSet<String>((a, b) => a.compareTo(b));
 ```
 
-To add data to a set, use [add] or [addAll].
+要向集合添加数据，可使用 [add] 或 [addAll]。
 
 ```
 planets.add('Neptune');
@@ -27,55 +27,55 @@ planets.addAll({'Venus', 'Mars', 'Earth', 'Jupiter'});
 print(planets); // {Earth, Jupiter, Mars, Neptune, Venus}
 ```
 
-To check if the set is empty, use [isEmpty] or [isNotEmpty]. To find the number of elements in the set, use [length].
+要检查集合是否为空，可使用 [isEmpty] 或 [isNotEmpty]。要获取集合中元素的数量，可使用 [length]。
 
 ```
 final isEmpty = planets.isEmpty; // false
 final length = planets.length; // 5
 ```
 
-To check whether the set contains a specific element, use [contains].
+要检查集合中是否包含特定元素，可使用 [contains]。
 
 ```
 final marsExists = planets.contains('Mars'); // true
 ```
 
-To get element value using index, use [elementAt].
+要通过索引获取元素的值，可使用 [elementAt]。
 
 ```
 final elementAt = planets.elementAt(1);
 print(elementAt); // Jupiter
 ```
 
-To make a copy of set, use [toSet].
+要复制该集合，可使用 [toSet]。
 
 ```
 final copySet = planets.toSet(); // a `SplayTreeSet` with the same ordering.
 print(copySet); // {Earth, Jupiter, Mars, Neptune, Venus}
 ```
 
-To remove an element, use [remove].
+要移除一个元素，可使用 [remove]。
 
 ```
 final removedValue = planets.remove('Mars'); // true
 print(planets); // {Earth, Jupiter, Neptune, Venus}
 ```
 
-To remove multiple elements at the same time, use [removeWhere].
+要同时移除多个元素，可使用 [removeWhere]。
 
 ```
 planets.removeWhere((element) => element.startsWith('J'));
 print(planets); // {Earth, Neptune, Venus}
 ```
 
-To removes all elements in this set that do not meet a condition, use [retainWhere].
+要移除此集合中所有不满足某条件的元素，可使用 [retainWhere]。
 
 ```
 planets.retainWhere((element) => element.contains('Earth'));
 print(planets); // {Earth}
 ```
 
-To remove all elements and empty the set, use [clear].
+要移除所有元素并清空集合，可使用 [clear]。
 
 ```
 planets.clear();
@@ -83,11 +83,11 @@ print(planets.isEmpty); // true
 print(planets); // {}
 ```
 
-**See also:**
+**另请参阅：**
 
-- [Set] is a base-class for collection of objects.
-- [HashSet] the order of the objects in the iterations is not guaranteed.
-- [LinkedHashSet] objects stored based on insertion order.
+- [Set] 是对象集合的基类。
+- [HashSet] 不保证对象的迭代顺序。
+- [LinkedHashSet] 按插入顺序存储对象。
 
 ## 构造函数
 
@@ -100,19 +100,19 @@ SplayTreeSet([
 ])
 ```
 
-Create a new [SplayTreeSet] with the given compare function.
+使用给定的 compare 函数创建一个新的 [SplayTreeSet]。
 
-If the [compare] function is omitted, it defaults to [Comparable.compare], and the elements must be comparable.
+如果省略了 [compare] 函数，默认使用 [Comparable.compare]，此时元素必须是可比较的。
 
-A provided `compare` function may not work on all objects. It may not even work on all `E` instances.
+提供的 `compare` 函数可能并不适用于所有对象，甚至可能并不适用于所有 `E` 实例。
 
-For operations that add elements to the set, the user is supposed to not pass in objects that don't work with the compare function.
+对于向集合添加元素的操作，用户不应传入不适用于该 compare 函数的对象。
 
-The methods [contains], [remove], [lookup], [removeAll] or [retainAll] are typed to accept any object(s), and the [isValidKey] test can used to filter those objects before handing them to the `compare` function.
+[contains]、[remove]、[lookup]、[removeAll] 和 [retainAll] 等方法的类型声明允许接受任意对象，可以使用 [isValidKey] 检测在把这些对象交给 `compare` 函数之前先过滤一遍。
 
-If [isValidKey] is provided, only values satisfying `isValidKey(other)` are compared using the `compare` method in the methods mentioned above. If the `isValidKey` function returns false for an object, it is assumed to not be in the set.
+如果提供了 [isValidKey]，上述方法中只有满足 `isValidKey(other)` 的值才会用 `compare` 方法进行比较。如果 `isValidKey` 函数对某个对象返回 false，则会认为该对象不在集合中。
 
-If omitted, the `isValidKey` function defaults to checking against the type parameter: `other is E`.
+如果省略，`isValidKey` 函数默认根据类型参数进行检测：`other is E`。
 
 ### from
 
@@ -124,11 +124,11 @@ SplayTreeSet.from(
 ])
 ```
 
-Creates a [SplayTreeSet] that contains all [elements].
+创建一个包含所有 [elements] 的 [SplayTreeSet]。
 
-The set works as if created by `SplayTreeSet<E>(compare, isValidKey)`.
+该集合的行为等同于通过 `SplayTreeSet<E>(compare, isValidKey)` 创建。
 
-All the [elements] should be instances of [E] and valid arguments to [compare]. The `elements` iterable itself may have any element type, so this constructor can be used to down-cast a `Set`, for example as:
+所有 [elements] 都应是 [E] 的实例，且都是 [compare] 的有效参数。`elements` 这个可迭代对象本身可以是任意元素类型，因此该构造函数可用于对 `Set` 进行向下转型，例如：
 
 ```dart
 Set<SuperType> superSet = ...;
@@ -136,7 +136,7 @@ Set<SubType> subSet =
     SplayTreeSet<SubType>.from(superSet.whereType<SubType>());
 ```
 
-Example:
+示例：
 
 ```dart
 final numbers = <num>[20, 30, 10];
@@ -154,11 +154,11 @@ SplayTreeSet.of(
 ])
 ```
 
-Creates a [SplayTreeSet] from [elements].
+根据 [elements] 创建一个 [SplayTreeSet]。
 
-The set works as if created by `new SplayTreeSet<E>(compare, isValidKey)`.
+该集合的行为等同于通过 `new SplayTreeSet<E>(compare, isValidKey)` 创建。
 
-All the [elements] should be valid as arguments to the [compare] function. Example:
+所有 [elements] 都应是 [compare] 函数的有效参数。示例：
 
 ```dart
 final baseSet = <int>{1, 2, 3};

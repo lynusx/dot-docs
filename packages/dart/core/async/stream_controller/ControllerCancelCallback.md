@@ -7,4 +7,4 @@ slug: ControllerCancelCallback-typedef
 typedef ControllerCancelCallback = FutureOr<void> Function()
 ```
 
-Type of stream controller `onCancel` callbacks.
+流控制器（stream controller）`onCancel` 回调的类型。

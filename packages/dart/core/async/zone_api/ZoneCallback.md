@@ -7,4 +7,4 @@ slug: ZoneCallback-typedef
 typedef ZoneCallback<R> = R Function()
 ```
 
-A no-argument function, like the argument to `Zone.run`.
+一个不接受参数的函数，类似于 `Zone.run` 的参数。

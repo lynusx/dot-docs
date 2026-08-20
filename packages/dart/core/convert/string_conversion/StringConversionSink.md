@@ -3,11 +3,11 @@ title: StringConversionSink
 slug: StringConversionSink-class
 ---
 
-A sink for converters to efficiently transmit String data.
+一个供转换器高效传输字符串数据的 sink。
 
-Instead of limiting the interface to one non-chunked [String] it accepts partial strings or can be transformed into a byte sink that accepts UTF-8 code units.
+该接口并不局限于接收单个非分块的 [String]，而是可以接受部分字符串，也可以转换为接受 UTF-8 码元的字节 sink。
 
-The [StringConversionSink] class provides a default implementation of [add], [asUtf8Sink] and [asStringSink].
+[StringConversionSink] 类为 [add]、[asUtf8Sink] 和 [asStringSink] 提供了默认实现。
 
 ## 构造函数
 
@@ -17,9 +17,9 @@ The [StringConversionSink] class provides a default implementation of [add], [as
 StringConversionSink.fromStringSink(StringSink sink)
 ```
 
-Creates a new instance wrapping the given [sink].
+创建一个包装给定 [sink] 的新实例。
 
-Every string that is added to the returned instance is forwarded to the [sink]. The instance is allowed to buffer and is not required to forward immediately.
+添加到返回实例的每个字符串都会被转发到 [sink]。该实例允许进行缓冲，不要求立即转发。
 
 ## 实例方法
 
@@ -29,11 +29,11 @@ Every string that is added to the returned instance is forwarded to the [sink]. 
 void addSlice(String chunk, int start, int end, bool isLast)
 ```
 
-Adds the next [chunk] to `this`.
+将下一个 [chunk] 添加到 `this`。
 
-Adds the substring defined by [start] and [end]-exclusive to `this`.
+将由 [start] 到 [end]（不含 end）定义的子字符串添加到 `this`。
 
-If [isLast] is `true` closes `this`.
+如果 [isLast] 为 `true`，则关闭 `this`。
 
 ### asStringSink
 
@@ -41,9 +41,9 @@ If [isLast] is `true` closes `this`.
 ClosableStringSink asStringSink()
 ```
 
-Returns `this` as a [ClosableStringSink].
+将 `this` 作为 [ClosableStringSink] 返回。
 
-If used, this method must be the first and only call to `this`. It invalidates `this`. All further operations must be performed on the result.
+如果使用此方法，它必须是对 `this` 的第一次也是唯一一次调用。它会使 `this` 失效，此后所有操作都必须在返回结果上执行。
 
 ### asUtf8Sink
 
@@ -51,6 +51,6 @@ If used, this method must be the first and only call to `this`. It invalidates `
 ByteConversionSink asUtf8Sink(bool allowMalformed)
 ```
 
-Returns `this` as a sink that accepts UTF-8 input.
+将 `this` 作为一个接受 UTF-8 输入的 sink 返回。
 
-If used, this method must be the first and only call to `this`. It invalidates `this`. All further operations must be performed on the result.
+如果使用此方法，它必须是对 `this` 的第一次也是唯一一次调用。它会使 `this` 失效，此后所有操作都必须在返回结果上执行。

@@ -3,4 +3,4 @@ title: IOException
 slug: IOException-class
 ---
 
-Base class for all IO related exceptions.
+所有 IO 相关异常的基类。

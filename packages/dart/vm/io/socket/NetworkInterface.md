@@ -3,16 +3,16 @@ title: NetworkInterface
 slug: NetworkInterface-class
 ---
 
-A [NetworkInterface] represents an active network interface on the current system. It contains a list of [InterfaceAddress]es that are bound to the interface.
+[NetworkInterface] 表示当前系统上一个活动的网络接口。它包含绑定到该接口的一系列 [InterfaceAddress]。
 
 ## 静态属性
 
 ### listSupported
 
-no setter
-Whether the [list] method is supported.
+无设置器（setter）
+是否支持 [list] 方法。
 
-The [list] method is supported on all platforms supported by Dart so this property is always true.
+[list] 方法在 Dart 支持的所有平台上都可用，因此此属性始终为 true。
 
 ## 静态方法
 
@@ -26,27 +26,27 @@ Future<List<NetworkInterface>> list({
 })
 ```
 
-Query the system for [NetworkInterface]s.
+查询系统中的 [NetworkInterface]。
 
-If [includeLoopback] is `true`, the returned list will include the loopback device. Default is `false`.
+如果 [includeLoopback] 为 `true`，返回的列表将包含环回设备（loopback device）。默认值为 `false`。
 
-If [includeLinkLocal] is `true`, the list of addresses of the returned [NetworkInterface]s, may include link local addresses. Default is `false`.
+如果 [includeLinkLocal] 为 `true`，返回的 [NetworkInterface] 的地址列表可能包含链路本地地址（link local address）。默认值为 `false`。
 
-If [type] is either [InternetAddressType.IPv4] or [InternetAddressType.IPv6] it will only lookup addresses of the specified type. Default is [InternetAddressType.any].
+如果 [type] 为 [InternetAddressType.IPv4] 或 [InternetAddressType.IPv6]，则只会查找指定类型的地址。默认值为 [InternetAddressType.any]。
 
 ## 实例属性
 
 ### addresses
 
-no setter
-The list of [InterfaceAddress]es currently bound to this [NetworkInterface].
+无设置器（setter）
+当前绑定到此 [NetworkInterface] 的 [InterfaceAddress] 列表。
 
 ### index
 
-no setter
-The index of the [NetworkInterface].
+无设置器（setter）
+此 [NetworkInterface] 的索引。
 
 ### name
 
-no setter
-The name of the [NetworkInterface].
+无设置器（setter）
+此 [NetworkInterface] 的名称。

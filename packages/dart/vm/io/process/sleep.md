@@ -7,9 +7,9 @@ slug: sleep-function
 void sleep(Duration duration)
 ```
 
-Sleep for the duration specified in [duration].
+按 [duration] 指定的时长休眠。
 
-Use this with care, as no asynchronous operations can be processed in a isolate while it is blocked in a [sleep] call.
+请谨慎使用此方法，因为在 isolate 因调用 [sleep] 而阻塞期间，无法处理任何异步操作。
 
 ```dart
 var duration = const Duration(seconds: 5);

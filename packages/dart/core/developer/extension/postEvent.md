@@ -11,6 +11,6 @@ void postEvent(
 })
 ```
 
-Post an event of [eventKind] with payload of [eventData] to the "Extension" event stream.
+向 "Extension" 事件流发布一个类型为 [eventKind]、载荷为 [eventData] 的事件。
 
-If [extensionStreamHasListener] is false, this method is a no-op. Override [stream] to set the destination stream that the event should be posted to. The [stream] may not start with an underscore or be a core VM Service stream.
+如果 [extensionStreamHasListener] 为 `false`，此方法为空操作。可通过覆盖 [stream] 来设置事件应发布到的目标流。[stream] 不能以下划线开头，也不能是核心 VM Service 流。

@@ -3,62 +3,62 @@ title: Int32x4
 slug: Int32x4-class
 ---
 
-Int32x4 and operations.
+Int32x4 及其相关运算。
 
-Int32x4 stores 4 32-bit bit-masks in "lanes". The lanes are "x", "y", "z", and "w" respectively.
+Int32x4 在“通道（lane）”中存储 4 个 32 位位掩码，这些通道分别为 “x”“y”“z” 和 “w”。
 
 ## 静态属性
 
 ### xxxx
 
-Mask passed to [shuffle] or [shuffleMix].
+传给 [shuffle] 或 [shuffleMix] 的掩码。
 
 ## 实例属性
 
 ### flagW
 
-no setter
-Extracted w value. Returns false for 0, true for any other value.
+无 setter
+提取出的 w 值。0 返回 false，其他任何值返回 true。
 
 ### flagX
 
-no setter
-Extracted x value. Returns false for 0, true for any other value.
+无 setter
+提取出的 x 值。0 返回 false，其他任何值返回 true。
 
 ### flagY
 
-no setter
-Extracted y value. Returns false for 0, true for any other value.
+无 setter
+提取出的 y 值。0 返回 false，其他任何值返回 true。
 
 ### flagZ
 
-no setter
-Extracted z value. Returns false for 0, true for any other value.
+无 setter
+提取出的 z 值。0 返回 false，其他任何值返回 true。
 
 ### signMask
 
-no setter
-Extract the top bit from each lane return them in the first 4 bits. "x" lane is bit 0. "y" lane is bit 1. "z" lane is bit 2. "w" lane is bit 3.
+无 setter
+提取每个通道的最高位，并将其放入结果的低 4 位中。“x” 通道对应第 0 位，“y” 通道对应第 1 位，“z” 通道对应第 2 位，“w” 通道对应第 3 位。
 
 ### w
 
-no setter
-Extract 32-bit mask from w lane.
+无 setter
+从 w 通道提取 32 位掩码。
 
 ### x
 
-no setter
-Extract 32-bit mask from x lane.
+无 setter
+从 x 通道提取 32 位掩码。
 
 ### y
 
-no setter
-Extract 32-bit mask from y lane.
+无 setter
+从 y 通道提取 32 位掩码。
 
 ### z
 
-no setter
-Extract 32-bit mask from z lane.
+无 setter
+从 z 通道提取 32 位掩码。
 
 ## 实例方法
 
@@ -68,7 +68,7 @@ Extract 32-bit mask from z lane.
 Float32x4 select(Float32x4 trueValue, Float32x4 falseValue)
 ```
 
-Merge [trueValue] and [falseValue] based on this [Int32x4] bit mask: Select bit from [trueValue] when bit in this [Int32x4] is on. Select bit from [falseValue] when bit in this [Int32x4] is off.
+根据此 [Int32x4] 位掩码合并 [trueValue] 和 [falseValue]：当此 [Int32x4] 中的位为 1 时，选取 [trueValue] 中的位；当此 [Int32x4] 中的位为 0 时，选取 [falseValue] 中的位。
 
 ### shuffle
 
@@ -76,7 +76,7 @@ Merge [trueValue] and [falseValue] based on this [Int32x4] bit mask: Select bit 
 Int32x4 shuffle(int mask)
 ```
 
-Shuffle the lane values. [mask] must be one of the 256 shuffle constants.
+重新排列各通道的值。[mask] 必须是 256 个 shuffle 常量之一。
 
 ### shuffleMix
 
@@ -84,7 +84,7 @@ Shuffle the lane values. [mask] must be one of the 256 shuffle constants.
 Int32x4 shuffleMix(Int32x4 other, int mask)
 ```
 
-Shuffle the lane values in this [Int32x4] and [other]. The returned Int32x4 will have XY lanes from this [Int32x4] and ZW lanes from [other]. Uses the same [mask] as [shuffle].
+重新排列此 [Int32x4] 与 [other] 中各通道的值。返回的 Int32x4 的 XY 通道来自此 [Int32x4]，ZW 通道来自 [other]，使用与 [shuffle] 相同的 [mask]。
 
 ### withFlagW
 
@@ -92,7 +92,7 @@ Shuffle the lane values in this [Int32x4] and [other]. The returned Int32x4 will
 Int32x4 withFlagW(bool w)
 ```
 
-Returns a new [Int32x4] copied from this [Int32x4] with a new w value.
+返回一个从此 [Int32x4] 复制而来的新 [Int32x4]，并带有新的 w 值。
 
 ### withFlagX
 
@@ -100,7 +100,7 @@ Returns a new [Int32x4] copied from this [Int32x4] with a new w value.
 Int32x4 withFlagX(bool x)
 ```
 
-Returns a new [Int32x4] copied from this [Int32x4] with a new x value.
+返回一个从此 [Int32x4] 复制而来的新 [Int32x4]，并带有新的 x 值。
 
 ### withFlagY
 
@@ -108,7 +108,7 @@ Returns a new [Int32x4] copied from this [Int32x4] with a new x value.
 Int32x4 withFlagY(bool y)
 ```
 
-Returns a new [Int32x4] copied from this [Int32x4] with a new y value.
+返回一个从此 [Int32x4] 复制而来的新 [Int32x4]，并带有新的 y 值。
 
 ### withFlagZ
 
@@ -116,7 +116,7 @@ Returns a new [Int32x4] copied from this [Int32x4] with a new y value.
 Int32x4 withFlagZ(bool z)
 ```
 
-Returns a new [Int32x4] copied from this [Int32x4] with a new z value.
+返回一个从此 [Int32x4] 复制而来的新 [Int32x4]，并带有新的 z 值。
 
 ### withW
 
@@ -124,7 +124,7 @@ Returns a new [Int32x4] copied from this [Int32x4] with a new z value.
 Int32x4 withW(int w)
 ```
 
-Returns a new [Int32x4] copied from this [Int32x4] with a new w value.
+返回一个从此 [Int32x4] 复制而来的新 [Int32x4]，并带有新的 w 值。
 
 ### withX
 
@@ -132,7 +132,7 @@ Returns a new [Int32x4] copied from this [Int32x4] with a new w value.
 Int32x4 withX(int x)
 ```
 
-Returns a new [Int32x4] copied from this [Int32x4] with a new x value.
+返回一个从此 [Int32x4] 复制而来的新 [Int32x4]，并带有新的 x 值。
 
 ### withY
 
@@ -140,7 +140,7 @@ Returns a new [Int32x4] copied from this [Int32x4] with a new x value.
 Int32x4 withY(int y)
 ```
 
-Returns a new [Int32x4] copied from this [Int32x4] with a new y value.
+返回一个从此 [Int32x4] 复制而来的新 [Int32x4]，并带有新的 y 值。
 
 ### withZ
 
@@ -148,7 +148,7 @@ Returns a new [Int32x4] copied from this [Int32x4] with a new y value.
 Int32x4 withZ(int z)
 ```
 
-Returns a new [Int32x4] copied from this [Int32x4] with a new z value.
+返回一个从此 [Int32x4] 复制而来的新 [Int32x4]，并带有新的 z 值。
 
 ## 操作符
 
@@ -158,7 +158,7 @@ Returns a new [Int32x4] copied from this [Int32x4] with a new z value.
 Int32x4 operator &(Int32x4 other)
 ```
 
-The bit-wise and operator.
+按位与运算符。
 
 ### +
 
@@ -166,7 +166,7 @@ The bit-wise and operator.
 Int32x4 operator +(Int32x4 other)
 ```
 
-Addition operator.
+加法运算符。
 
 ### -
 
@@ -174,7 +174,7 @@ Addition operator.
 Int32x4 operator -(Int32x4 other)
 ```
 
-Subtraction operator.
+减法运算符。
 
 ### ^
 
@@ -182,7 +182,7 @@ Subtraction operator.
 Int32x4 operator ^(Int32x4 other)
 ```
 
-The bit-wise xor operator.
+按位异或运算符。
 
 ### |
 
@@ -190,4 +190,5 @@ The bit-wise xor operator.
 Int32x4 operator |(Int32x4 other)
 ```
 
-The bit-wise or operator.
+按位或运算符。
+</content>

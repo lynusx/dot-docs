@@ -3,9 +3,9 @@ title: RawSocketEvent
 slug: RawSocketEvent-class
 ---
 
-Events for the [RawDatagramSocket], [RawSecureSocket], and [RawSocket].
+[RawDatagramSocket]、[RawSecureSocket] 和 [RawSocket] 的事件。
 
-These event objects are used by the [Stream] behavior of the sockets (for example [RawSocket.listen], [RawSocket.forEach]) when the socket's state change.
+当套接字状态发生变化时，这些事件对象会被套接字的 [Stream] 行为（例如 [RawSocket.listen]、[RawSocket.forEach]）使用。
 
 ```dart
 import 'dart:convert';
@@ -42,16 +42,16 @@ void main() async {
 
 ### closed
 
-An event indicates the socket is closed.
+表示套接字已关闭的事件。
 
 ### read
 
-An event indicates the socket is ready to be read.
+表示套接字已就绪、可供读取的事件。
 
 ### readClosed
 
-An event indicates the reading from the socket is closed
+表示套接字的读取端已关闭的事件。
 
 ### write
 
-An event indicates the socket is ready to write.
+表示套接字已就绪、可供写入的事件。

@@ -3,13 +3,13 @@ title: NullableIterableExtensions
 slug: NullableIterableExtensions-extension
 ---
 
-Operations on iterables with nullable elements.
+针对元素可为空的可迭代对象的操作。
 
 ## 实例属性
 
 ### nonNulls
 
-no setter
-The non-`null` elements of this iterable.
+无 setter
+此可迭代对象中的非 `null` 元素。
 
-The same elements as this iterable, except that `null` values are omitted.
+与此可迭代对象中的元素相同，只是省略了 `null` 值。

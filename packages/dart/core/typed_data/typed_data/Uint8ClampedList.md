@@ -3,13 +3,13 @@ title: Uint8ClampedList
 slug: Uint8ClampedList-class
 ---
 
-A fixed-length list of 8-bit unsigned integers.
+8 位无符号整数的定长列表。
 
-For long lists, this implementation can be considerably more space- and time-efficient than the default [List] implementation.
+对于长列表，此实现的空间和时间效率通常比默认的 [List] 实现高得多。
 
-Integers stored in the list are clamped to an unsigned eight bit value. That is, all values below zero are stored as zero and all values above 255 are stored as 255.
+列表中存储的整数会被钳制为无符号 8 位值。也就是说，所有小于 0 的值都会被存储为 0，所有大于 255 的值都会被存储为 255。
 
-It is a compile-time error for a class to attempt to extend or implement `Uint8ClampedList`.
+如果某个类尝试继承或实现 `Uint8ClampedList`，则会产生编译时错误。
 
 ## 构造函数
 
@@ -19,9 +19,9 @@ It is a compile-time error for a class to attempt to extend or implement `Uint8C
 Uint8ClampedList(int length)
 ```
 
-Creates a [Uint8ClampedList] of the specified length (in elements), all of whose elements are initially zero.
+创建一个指定长度（以元素为单位）的 [Uint8ClampedList]，其所有元素初始值均为 0。
 
-The list is backed by a [ByteBuffer] containing precisely [length] bytes.
+该列表基于一个恰好包含 [length] 个字节的 [ByteBuffer]。
 
 ### fromList
 
@@ -29,11 +29,11 @@ The list is backed by a [ByteBuffer] containing precisely [length] bytes.
 Uint8ClampedList.fromList(List<int> elements)
 ```
 
-Creates a [Uint8ClampedList] of the same size as the [elements] list and copies over the values clamping when needed.
+创建一个与 [elements] 列表大小相同的 [Uint8ClampedList]，并在需要时对复制的值进行钳制。
 
-Values are clamped to fit in the list when they are copied, the same way storing values clamps them.
+复制时会对值进行钳制以适配列表，方式与存储值时的钳制方式相同。
 
-The list is backed by a [ByteBuffer] containing precisely `elements.length` bytes.
+该列表基于一个恰好包含 `elements.length` 个字节的 [ByteBuffer]。
 
 ### sublistView
 
@@ -41,17 +41,17 @@ The list is backed by a [ByteBuffer] containing precisely `elements.length` byte
 Uint8ClampedList.sublistView(TypedData data, [int start = 0, int? end])
 ```
 
-Creates a [Uint8ClampedList] view on a range of elements of [data].
+为 [data] 的某个元素范围创建一个 [Uint8ClampedList] 视图。
 
-Creates a view on the range of `data.buffer` which corresponds to the elements of [data] from [start] until [end]. If [data] is a typed data list, like [Uint16List], then the view is on the bytes of the elements with indices from [start] until [end]. If [data] is a [ByteData], it's treated like a list of bytes.
+为 `data.buffer` 中对应 [data] 从 [start] 到 [end] 之间元素的范围创建一个视图。如果 [data] 是类型化数据列表（如 [Uint16List]），则该视图作用于索引从 [start] 到 [end] 的这些元素所占的字节；如果 [data] 是 [ByteData]，则将其视为字节列表处理。
 
-If provided, [start] and [end] must satisfy
+如果提供了 [start] 和 [end]，则二者必须满足
 
 0 &le; `start` &le; `end` &le; _elementCount_
 
-where _elementCount_ is the number of elements in [data], which is the same as the [List.length] of a typed data list.
+其中 _elementCount_ 是 [data] 中的元素个数，对于类型化数据列表，该值与 [List.length] 相同。
 
-If omitted, [start] defaults to zero and [end] to _elementCount_.
+如果省略，[start] 默认值为 0，[end] 默认值为 _elementCount_。
 
 ### view
 
@@ -63,25 +63,25 @@ Uint8ClampedList.view(
 ])
 ```
 
-Creates a [Uint8ClampedList] _view_ of the specified region in the specified byte [buffer].
+创建指定字节 [buffer] 中指定区域的 [Uint8ClampedList] _视图_。
 
-Changes in the [Uint8List] will be visible in the byte buffer and vice versa. If the [offsetInBytes] index of the region is not specified, it defaults to zero (the first byte in the byte buffer). If the length is not provided, the view extends to the end of the byte buffer.
+对 [Uint8List] 所做的更改会反映到字节缓冲区中，反之亦然。如果未指定该区域的 [offsetInBytes] 索引，则默认值为 0（即字节缓冲区中的第一个字节）；如果未提供长度，则该视图将延伸到字节缓冲区的末尾。
 
-The [offsetInBytes] and [length] must be non-negative, and [offsetInBytes] + ([length] * [bytesPerElement]) must be less than or equal to the length of [buffer].
+[offsetInBytes] 和 [length] 都不能为负数，并且 [offsetInBytes] + ([length] * [bytesPerElement]) 必须小于或等于 [buffer] 的长度。
 
-Note that when creating a view from a [TypedData] list or byte data, that list or byte data may itself be a view on a larger buffer with a [TypedData.offsetInBytes] greater than zero. Merely doing `Uint8ClampedList.view(other.buffer, 0, count)` may not point to the bytes you intended. Instead you may need to do:
+请注意，从 [TypedData] 列表或字节数据创建视图时，该列表或字节数据本身可能就是某个更大缓冲区上的一个视图，且其 [TypedData.offsetInBytes] 大于 0。仅仅执行 `Uint8ClampedList.view(other.buffer, 0, count)` 可能无法指向你想要的字节。此时你可能需要改为：
 
 ```dart
 Uint8ClampedList.view(other.buffer, other.offsetInBytes, count)
 ```
 
-Alternatively, use [Uint8ClampedList.sublistView] which includes this computation:
+或者，也可以使用 [Uint8ClampedList.sublistView]，它已经包含了这一计算：
 
 ```dart
 Uint8ClampedList.sublistView(other, 0, count);
 ```
 
-(The third argument is an end index rather than a length, so if you start from a position greater than zero, you need not reduce the count correspondingly).
+（第三个参数是结束索引而不是长度，所以如果起始位置大于 0，也不需要相应地减少 count）。
 
 ## 实例方法
 
@@ -91,7 +91,7 @@ Uint8ClampedList.sublistView(other, 0, count);
 Uint8ClampedList asUnmodifiableView()
 ```
 
-A read-only view of this [Uint8ClampedList].
+此 [Uint8ClampedList] 的只读视图。
 
 ### sublist
 
@@ -99,9 +99,9 @@ A read-only view of this [Uint8ClampedList].
 Uint8ClampedList sublist(int start, [int? end])
 ```
 
-Creates a new list containing the elements between [start] and [end].
+创建一个新列表，包含 [start] 和 [end] 之间的元素。
 
-The new list is a `Uint8ClampedList` containing the elements of this list at positions greater than or equal to [start] and less than [end] in the same order as they occur in this list.
+新列表是一个 `Uint8ClampedList`，包含此列表中位置大于或等于 [start] 且小于 [end] 的元素，顺序与其在此列表中出现的顺序相同。
 
 ```dart
 var numbers = Uint8ClampedList.fromList([0, 1, 2, 3, 4]);
@@ -109,10 +109,11 @@ print(numbers.sublist(1, 3)); // [1, 2]
 print(numbers.sublist(1, 3).runtimeType); // Uint8ClampedList
 ```
 
-If [end] is omitted, it defaults to the [length] of this list.
+如果省略 [end]，则默认值为此列表的 [length]。
 
 ```dart
 print(numbers.sublist(1)); // [1, 2, 3, 4]
 ```
 
-The `start` and `end` positions must satisfy the relations 0 ≤ `start` ≤ `end` ≤ `this.length`. If `end` is equal to `start`, then the returned list is empty.
+`start` 和 `end` 的位置必须满足关系式 0 ≤ `start` ≤ `end` ≤ `this.length`。如果 `end` 等于 `start`，则返回的列表为空。
+</content>

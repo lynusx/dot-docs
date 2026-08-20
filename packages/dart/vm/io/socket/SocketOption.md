@@ -3,14 +3,14 @@ title: SocketOption
 slug: SocketOption-class
 ---
 
-An option for a socket which is configured using [Socket.setOption].
+使用 [Socket.setOption] 配置的套接字选项。
 
-The [SocketOption] is used as a parameter to [Socket.setOption] and [RawSocket.setOption] to customize the behaviour of the underlying socket.
+[SocketOption] 用作 [Socket.setOption] 和 [RawSocket.setOption] 的参数，用于自定义底层套接字的行为。
 
 ## 静态属性
 
 ### tcpNoDelay
 
-Enable or disable no-delay on the socket. If tcpNoDelay is enabled, the socket will not buffer data internally, but instead write each data chunk as an individual TCP packet.
+启用或禁用套接字上的 no-delay。如果启用了 tcpNoDelay，套接字将不会在内部缓冲数据，而是将每个数据块作为单独的 TCP 数据包写入。
 
-tcpNoDelay is disabled by default.
+tcpNoDelay 默认处于禁用状态。

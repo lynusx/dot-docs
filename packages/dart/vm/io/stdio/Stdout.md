@@ -3,55 +3,55 @@ title: Stdout
 slug: Stdout-class
 ---
 
-An [IOSink] connected to either the standard out or error of the process.
+连接到进程标准输出或标准错误的 [IOSink]。
 
-Provides a _blocking_ `IOSink`, so using it to write will block until the output is written.
+提供的是一个**阻塞式**的 `IOSink`，因此用它写入数据时会阻塞，直到输出完成。
 
-In some situations this blocking behavior is undesirable as it does not provide the same non-blocking behavior that `dart:io` in general exposes. Use the property [nonBlocking] to get an [IOSink] which has the non-blocking behavior.
+在某些场景下，这种阻塞行为并不理想，因为它不具备 `dart:io` 通常所提供的非阻塞行为。可使用 [nonBlocking] 属性获取具有非阻塞行为的 [IOSink]。
 
-This class can also be used to check whether `stdout` or `stderr` is connected to a terminal and query some terminal properties.
+此类还可用于检查 `stdout` 或 `stderr` 是否连接到终端，并查询一些终端属性。
 
-The [addError] API is inherited from [StreamSink] and calling it will result in an unhandled asynchronous error unless there is an error handler on [done].
+[addError] API 继承自 [StreamSink]，调用它将产生一个未处理的异步错误，除非在 [done] 上设置了错误处理器。
 
-The [lineTerminator] field is used by the [write], [writeln], [writeAll] and [writeCharCode] methods to translate `"\n"`. By default, `"\n"` is output literally.
+[lineTerminator] 字段被 [write]、[writeln]、[writeAll] 和 [writeCharCode] 方法用于转换 `"\n"`。默认情况下，`"\n"` 会按字面值原样输出。
 
 ## 实例属性
 
 ### hasTerminal
 
-no setter
-Whether there is a terminal attached to stdout.
+无设置器（setter）
+是否有终端连接到 stdout。
 
 ### nonBlocking
 
-no setter
-A non-blocking `IOSink` for the same output.
+无设置器（setter）
+指向同一输出的非阻塞 `IOSink`。
 
-The returned `IOSink` will be initialized with an [encoding] of UTF-8 and will not do line ending conversion.
+返回的 `IOSink` 将以 UTF-8 [encoding] 初始化，且不会进行换行符转换。
 
 ### supportsAnsiEscapes
 
-no setter
-Whether connected to a terminal that supports ANSI escape sequences.
+无设置器（setter）
+是否连接到支持 ANSI 转义序列的终端。
 
-Not all terminals are recognized, and not all recognized terminals can report whether they support ANSI escape sequences, so this value is a best-effort attempt at detecting the support.
+并非所有终端都能被识别，也并非所有能被识别的终端都能报告自己是否支持 ANSI 转义序列，因此该值只是尽力而为的检测结果。
 
-The actual escape sequence support may differ between terminals, with some terminals supporting more escape sequences than others, and some terminals even differing in behavior for the same escape sequence.
+不同终端的实际转义序列支持情况可能有所不同，有些终端支持的转义序列比其他终端更多，甚至有些终端对同一转义序列的处理行为也不尽相同。
 
-The ANSI color selection is generally supported.
+ANSI 颜色选择通常是受支持的。
 
-Currently, a `TERM` environment variable containing the string `xterm` will be taken as evidence that ANSI escape sequences are supported. On Windows, only versions of Windows 10 after v.1511 ("TH2", OS build 10586) will be detected as supporting the output of ANSI escape sequences, and only versions after v.1607 ("Anniversary Update", OS build 14393) will be detected as supporting the input of ANSI escape sequences.
+目前，如果 `TERM` 环境变量包含字符串 `xterm`，则视为支持 ANSI 转义序列的依据。在 Windows 上，只有 v.1511（"TH2"，操作系统内部版本 10586）之后的 Windows 10 版本才会被检测为支持 ANSI 转义序列的输出，只有 v.1607（"周年更新"，操作系统内部版本 14393）之后的版本才会被检测为支持 ANSI 转义序列的输入。
 
 ### terminalColumns
 
-no setter
-The number of columns of the terminal.
+无设置器（setter）
+终端的列数。
 
-If no terminal is attached to stdout, a [StdoutException] is thrown. See [hasTerminal] for more info.
+如果 stdout 没有连接终端，则会抛出 [StdoutException]。更多信息请参阅 [hasTerminal]。
 
 ### terminalLines
 
-no setter
-The number of lines of the terminal.
+无设置器（setter）
+终端的行数。
 
-If no terminal is attached to stdout, a [StdoutException] is thrown. See [hasTerminal] for more info.
+如果 stdout 没有连接终端，则会抛出 [StdoutException]。更多信息请参阅 [hasTerminal]。

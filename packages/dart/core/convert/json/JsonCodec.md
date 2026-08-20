@@ -3,9 +3,9 @@ title: JsonCodec
 slug: JsonCodec-class
 ---
 
-A [JsonCodec] encodes JSON objects to strings and decodes strings to JSON objects.
+[JsonCodec] 用于将 JSON 对象编码为字符串，并将字符串解码为 JSON 对象。
 
-Examples:
+示例：
 
 ```dart
 var encoded = json.encode([1, 2, { "a": null }]);
@@ -23,15 +23,15 @@ const JsonCodec({
 })
 ```
 
-Creates a `JsonCodec` with the given reviver and encoding function.
+使用给定的 reviver 函数和编码函数创建一个 `JsonCodec`。
 
-The [_reviver] function is called during decoding. It is invoked once for each object or list property that has been parsed. The `key` argument is either the integer list index for a list property, the string map key for object properties, or `null` for the final result.
+[_reviver] 函数会在解码过程中被调用：每解析完一个对象或列表属性，就会调用一次。`key` 参数可以是列表属性的整数索引、对象属性的字符串映射键，或者在处理最终结果时为 `null`。
 
-If [_reviver] is omitted, it defaults to returning the value argument.
+如果省略 [_reviver]，则默认返回 value 参数本身。
 
-The [_toEncodable] function is used during encoding. It is invoked for values that are not directly encodable to a string (a value that is not a number, boolean, string, null, list or a map with string keys). The function must return an object that is directly encodable. The elements of a returned list and values of a returned map do not need to be directly encodable, and if they aren't, `_toEncodable` will be used on them as well. Please notice that it is possible to cause an infinite recursive regress in this way, by effectively creating an infinite data structure through repeated call to `_toEncodable`.
+[_toEncodable] 函数用于编码过程：当某个值无法直接编码为字符串时（即不是数字、布尔值、字符串、null、列表，也不是以字符串为键的映射），就会调用此函数。该函数必须返回一个可直接编码的对象。返回列表的元素和返回映射的值不需要是可直接编码的，如果不是，`_toEncodable` 也会被应用于它们。请注意，这样做有可能导致无限递归——通过反复调用 `_toEncodable` 实际上构造出一个无限的数据结构。
 
-If [_toEncodable] is omitted, it defaults to a function that returns the result of calling `.toJson()` on the unencodable object.
+如果省略 [_toEncodable]，则默认使用一个函数，该函数会对不可编码的对象调用 `.toJson()` 并返回其结果。
 
 ### withReviver
 
@@ -39,9 +39,9 @@ If [_toEncodable] is omitted, it defaults to a function that returns the result 
 JsonCodec.withReviver(dynamic Function(Object? key, Object? value) reviver)
 ```
 
-Creates a `JsonCodec` with the given reviver.
+使用给定的 reviver 函数创建一个 `JsonCodec`。
 
-The [reviver] function is called once for each object or list property that has been parsed during decoding. The `key` argument is either the integer list index for a list property, the string map key for object properties, or `null` for the final result.
+在解码过程中，每解析完一个对象或列表属性，就会调用一次 [reviver] 函数。`key` 参数可以是列表属性的整数索引、对象属性的字符串映射键，或者在处理最终结果时为 `null`。
 
 ## 实例方法
 
@@ -54,11 +54,11 @@ dynamic decode(
 })
 ```
 
-Parses the string and returns the resulting Json object.
+解析字符串并返回结果 JSON 对象。
 
-The optional [reviver] function is called once for each object or list property that has been parsed during decoding. The `key` argument is either the integer list index for a list property, the string map key for object properties, or `null` for the final result.
+可选的 [reviver] 函数会在解码过程中，每解析完一个对象或列表属性时调用一次。`key` 参数可以是列表属性的整数索引、对象属性的字符串映射键，或者在处理最终结果时为 `null`。
 
-The default [reviver] (when not provided) is the identity function.
+如果未提供 [reviver]，默认使用恒等函数。
 
 ### encode
 
@@ -69,8 +69,8 @@ String encode(
 })
 ```
 
-Converts [value] to a JSON string.
+将 [value] 转换为 JSON 字符串。
 
-If value contains objects that are not directly encodable to a JSON string (a value that is not a number, boolean, string, null, list or a map with string keys), the [toEncodable] function is used to convert it to an object that must be directly encodable.
+如果 value 中包含无法直接编码为 JSON 字符串的对象（即不是数字、布尔值、字符串、null、列表，也不是以字符串为键的映射），则会使用 [toEncodable] 函数将其转换为一个必须可直接编码的对象。
 
-If [toEncodable] is omitted, it defaults to a function that returns the result of calling `.toJson()` on the unencodable object.
+如果省略 [toEncodable]，则默认使用一个函数，该函数会对不可编码的对象调用 `.toJson()` 并返回其结果。

@@ -3,4 +3,4 @@ title: DeferredLoadException
 slug: DeferredLoadException-class
 ---
 
-Thrown when a deferred library fails to load.
+在延迟加载库加载失败时抛出。

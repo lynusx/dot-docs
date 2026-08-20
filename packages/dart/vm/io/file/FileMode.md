@@ -3,26 +3,26 @@ title: FileMode
 slug: FileMode-class
 ---
 
-The modes in which a [File] can be opened.
+[File] 可被打开的模式。
 
 ## 静态属性
 
 ### append
 
-Mode for opening a file for reading and writing to the end of it. The file is created if it does not already exist.
+用于打开文件进行读写，写入位置在文件末尾。如果文件不存在，则会创建该文件。
 
 ### read
 
-The mode for opening a file only for reading.
+仅用于以只读方式打开文件的模式。
 
 ### write
 
-Mode for opening a file for reading and writing. The file is overwritten if it already exists. The file is created if it does not already exist.
+用于打开文件进行读写。如果文件已存在，则会覆盖该文件；如果文件不存在，则会创建该文件。
 
 ### writeOnly
 
-Mode for opening a file for writing _only_. The file is overwritten if it already exists. The file is created if it does not already exist.
+用于以 _仅写_ 方式打开文件的模式。如果文件已存在，则会覆盖该文件；如果文件不存在，则会创建该文件。
 
 ### writeOnlyAppend
 
-Mode for opening a file for writing _only_ to the end of it. The file is created if it does not already exist.
+用于以 _仅写_ 方式打开文件，写入位置在文件末尾。如果文件不存在，则会创建该文件。

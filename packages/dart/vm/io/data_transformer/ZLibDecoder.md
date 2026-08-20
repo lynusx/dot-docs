@@ -3,27 +3,27 @@ title: ZLibDecoder
 slug: ZLibDecoder-class
 ---
 
-The [ZLibDecoder] is used by [ZLibCodec] and [GZipCodec] to decompress data.
+[ZLibCodec] 和 [GZipCodec] 使用 [ZLibDecoder] 来解压数据。
 
 ## 实例属性
 
 ### dictionary
 
-Initial compression dictionary.
+初始压缩字典。
 
-It should consist of strings (byte sequences) that are likely to be encountered later in the data to be compressed, with the most commonly used strings preferably put towards the end of the dictionary. Using a dictionary is most useful when the data to be compressed is short and can be predicted with good accuracy; the data can then be compressed better than with the default empty dictionary.
+它应由后续待压缩数据中可能出现的字符串（字节序列）组成，最好把最常用的字符串放在字典末尾附近。当待压缩数据较短且能被较为准确地预测时，使用字典最为有用；此时压缩效果会优于使用默认空字典。
 
 ### gzip
 
-When true, all concatenated compressed data sets in the input are decompressed and concatenated in the output.
+为 `true` 时，输入中所有拼接在一起的压缩数据集都会被解压，并在输出中拼接起来。
 
 ### raw
 
-When true, deflate generates raw data with no zlib header or trailer, and will not compute an adler32 check value
+为 `true` 时，deflate 会生成不带 zlib 头部或尾部的原始数据，并且不会计算 adler32 校验值
 
 ### windowBits
 
-Base two logarithm of the window size (the size of the history buffer). It should be in the range `8..15`. Larger values result in better compression at the expense of memory usage. The default value is `15`.
+窗口大小（历史缓冲区大小）以 2 为底的对数。取值范围应为 `8..15`。较大的值可获得更好的压缩效果，但会消耗更多内存。默认值为 `15`。
 
 ## 实例方法
 
@@ -33,7 +33,7 @@ Base two logarithm of the window size (the size of the history buffer). It shoul
 List<int> convert(List<int> bytes)
 ```
 
-Convert a list of bytes using the options given to the [ZLibDecoder] constructor.
+使用传递给 [ZLibDecoder] 构造函数的选项转换字节列表。
 
 ### startChunkedConversion
 
@@ -41,6 +41,6 @@ Convert a list of bytes using the options given to the [ZLibDecoder] constructor
 ByteConversionSink startChunkedConversion(Sink<List<int>> sink)
 ```
 
-Start a chunked conversion.
+开始一次分块转换。
 
-Accepts any `Sink<List<int>>`, but prefers a [ByteConversionSink], and converts any other sink to a [ByteConversionSink] before using it.
+接受任何 `Sink<List<int>>`，但更倾向于使用 [ByteConversionSink]；如果传入的是其他类型的 sink，会先将其转换为 [ByteConversionSink] 再使用。

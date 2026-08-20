@@ -7,6 +7,6 @@ slug: addHttpClientProfilingData-function
 void addHttpClientProfilingData(Map<String, dynamic> requestProfile)
 ```
 
-Records the data associated with an HTTP request for profiling purposes.
+出于性能分析目的，记录与某个 HTTP 请求关联的数据。
 
-This function should never be called directly. Instead, use [package:http_profile](https://pub.dev/packages/http_profile).
+此函数不应被直接调用，而应使用 [package:http_profile](https://pub.dev/packages/http_profile)。

@@ -14,16 +14,16 @@ typedef CreatePeriodicTimerHandler =
     )
 ```
 
-The type of a custom [Zone.createPeriodicTimer] implementation function.
+自定义 [Zone.createPeriodicTimer] 实现函数的类型。
 
-A function used as [ZoneSpecification.createPeriodicTimer] to specialize the behavior of a new zone.
+用作 [ZoneSpecification.createPeriodicTimer]，以定制新 zone 的行为。
 
-Receives the [Zone] that the handler was registered on as [self], a delegate forwarding to the handlers of [self]'s parent zone as [parent], and the current zone where the error was uncaught as [zone], which will have [self] as a parent zone.
+接收注册该处理函数所在的 [Zone] 作为 [self]，一个转发给 [self] 父 zone 处理函数的委托作为 [parent]，以及当前 zone（即发生未捕获错误的 zone）作为 [zone]，该 zone 会以 [self] 作为其父 zone。
 
-The callback function [f] and [period] are the ones which were passed to [Zone.createPeriodicTimer] of [zone] (possibly through the [Timer.periodic] constructor).
+回调函数 [f] 和 [period] 是传递给 [zone] 的 [Zone.createPeriodicTimer]（可能是通过 [Timer.periodic] 构造函数）的那些参数。
 
-The custom handler can choose to replace the function [f] with one that does something before, after or instead of calling [f], and then call `parent.createTimer(zone, replacement)`. or it can implement its own timer queue, which typically still depends on `parent.createTimer` to as a way to get started.
+自定义处理函数可以选择用一个新函数替换 [f]，该新函数在调用 [f] 之前、之后或代替 [f] 执行某些操作，然后调用 `parent.createTimer(zone, replacement)`；也可以实现自己的定时器队列，但这种实现通常仍然依赖 `parent.createTimer` 作为启动方式。
 
-The function should return a [Timer] object which can be used to inspect and control the scheduled timer callbacks.
+该函数应返回一个 [Timer] 对象，用于查看和控制已安排的定时器回调。
 
-The function must only access zone-related functionality through [self], [parent] or [zone]. It should not depend on the current zone ([Zone.current]).
+该函数只能通过 [self]、[parent] 或 [zone] 访问与 zone 相关的功能，不应依赖当前 zone（[Zone.current]）。

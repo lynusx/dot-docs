@@ -3,4 +3,4 @@ title: zlib
 slug: zlib-variable
 ---
 
-An instance of the default implementation of the [ZLibCodec].
+[ZLibCodec] 默认实现的一个实例。

@@ -3,21 +3,21 @@ title: TypeVariableMirror
 slug: TypeVariableMirror-class
 ---
 
-A [TypeVariableMirror] represents a type parameter of a generic type.
+[TypeVariableMirror] 表示泛型类型的一个类型参数。
 
 ## 实例属性
 
 ### isStatic
 
 no setter
-Is the reflectee static?
+此镜像所对应对象是否为静态？
 
-For the purposes of the mirrors library, type variables are considered non-static.
+就镜像库而言，类型变量被视为非静态。
 
 ### upperBound
 
 no setter
-A mirror on the type that is the upper bound of this type variable.
+反映此类型变量上界类型的镜像。
 
 ## 操作符
 
@@ -27,8 +27,8 @@ A mirror on the type that is the upper bound of this type variable.
 bool operator ==(Object other)
 ```
 
-Whether [other] is a [TypeVariableMirror] on the same type variable as this mirror.
+判断 [other] 是否与此镜像反映的是同一个类型变量的 [TypeVariableMirror]。
 
-The equality holds if and only if
+当且仅当满足以下条件时相等：
 
-1. [other] is a mirror of the same kind, and 2. [:simpleName == other.simpleName:] and [:owner == other.owner:].
+1. [other] 是同一种类的镜像，且 2. [:simpleName == other.simpleName:] 并且 [:owner == other.owner:]。

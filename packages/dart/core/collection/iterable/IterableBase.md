@@ -7,6 +7,6 @@ slug: IterableBase-typedef
 typedef IterableBase<E> = Iterable<E>
 ```
 
-Base class for implementing [Iterable].
+用于实现 [Iterable] 的基类。
 
-This class implements all methods of [Iterable], except [Iterable.iterator], in terms of `iterator`.
+此类基于 `iterator` 实现了 [Iterable] 的所有方法，[Iterable.iterator] 除外。

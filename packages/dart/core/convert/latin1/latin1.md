@@ -3,11 +3,11 @@ title: latin1
 slug: latin1-variable
 ---
 
-An instance of the default implementation of the [Latin1Codec].
+[Latin1Codec] 默认实现的一个实例。
 
-This instance provides a convenient access to the most common ISO Latin 1 use cases.
+此实例便于访问最常见的 ISO Latin 1 使用场景。
 
-Examples:
+示例：
 
 ```dart
 var encoded = latin1.encode("blåbærgrød");

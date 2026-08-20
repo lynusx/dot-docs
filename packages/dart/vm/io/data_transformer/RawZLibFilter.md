@@ -3,7 +3,7 @@ title: RawZLibFilter
 slug: RawZLibFilter-class
 ---
 
-The [RawZLibFilter] class provides a low-level interface to zlib.
+[RawZLibFilter] 类为 zlib 提供了一个底层接口。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ RawZLibFilter.deflateFilter({
 })
 ```
 
-Returns a [RawZLibFilter] whose [process] and [processed] methods compress data.
+返回一个 [RawZLibFilter]，其 [process] 和 [processed] 方法用于压缩数据。
 
 ### inflateFilter
 
@@ -34,7 +34,7 @@ RawZLibFilter.inflateFilter({
 })
 ```
 
-Returns a [RawZLibFilter] whose [process] and [processed] methods decompress data.
+返回一个 [RawZLibFilter]，其 [process] 和 [processed] 方法用于解压数据。
 
 ## 实例方法
 
@@ -44,9 +44,9 @@ Returns a [RawZLibFilter] whose [process] and [processed] methods decompress dat
 void process(List<int> data, int start, int end)
 ```
 
-Process a chunk of data.
+处理一块数据。
 
-This method must only be called when [processed] returns `null`.
+只有在 [processed] 返回 `null` 时才能调用此方法。
 
 ### processed
 
@@ -54,8 +54,8 @@ This method must only be called when [processed] returns `null`.
 List<int>? processed({bool flush = true, bool end = false})
 ```
 
-Get a chunk of processed data.
+获取一块已处理的数据。
 
-When there are no more data available, [processed] will return `null`. Set [flush] to `false` for non-final calls to improve performance of some filters.
+当没有更多可用数据时，[processed] 将返回 `null`。对于非最后一次调用，将 [flush] 设为 `false` 可提升部分过滤器的性能。
 
-The last call to [processed] should have [end] set to `true`. This will make sure an 'end' packet is written on the stream.
+最后一次调用 [processed] 时应将 [end] 设为 `true`，这样可确保在流上写入一个“结束”数据包。

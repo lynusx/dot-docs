@@ -3,9 +3,9 @@ title: Timeline
 slug: Timeline-class
 ---
 
-Add to the timeline.
+向时间线添加内容。
 
-[Timeline]'s methods add synchronous events to the timeline. When generating a timeline in Chrome's tracing format, using [Timeline] generates "Complete" events. [Timeline]'s [startSync] and [finishSync] can be used explicitly, or implicitly by wrapping a closure in [timeSync]. For example:
+[Timeline] 的方法用于向时间线添加同步事件。以 Chrome 追踪格式生成时间线时，使用 [Timeline] 会生成 "Complete" 事件。可以显式使用 [Timeline] 的 [startSync] 和 [finishSync]，也可以通过将闭包包装进 [timeSync] 来隐式使用。例如：
 
 ```dart
 Timeline.startSync("Doing Something");
@@ -13,7 +13,7 @@ doSomething();
 Timeline.finishSync();
 ```
 
-Or:
+或者：
 
 ```dart
 Timeline.timeSync("Doing Something", () {
@@ -25,10 +25,10 @@ Timeline.timeSync("Doing Something", () {
 
 ### now
 
-no setter
-The current time stamp from the clock used by the timeline. Units are microseconds.
+无设置器
+时间线所使用时钟的当前时间戳。单位为微秒。
 
-When run on the Dart VM, uses the same monotonic clock as the embedding API's `Dart_TimelineGetMicros`.
+在 Dart VM 上运行时，使用与嵌入 API 的 `Dart_TimelineGetMicros` 相同的单调时钟。
 
 ## 静态方法
 
@@ -38,7 +38,7 @@ When run on the Dart VM, uses the same monotonic clock as the embedding API's `D
 void finishSync()
 ```
 
-Finish the last synchronous operation that was started.
+结束最近一次启动的同步操作。
 
 ### instantSync
 
@@ -46,7 +46,7 @@ Finish the last synchronous operation that was started.
 void instantSync(String name, {Map? arguments})
 ```
 
-Emit an instant event.
+发出一个瞬时事件。
 
 ### startSync
 
@@ -54,7 +54,7 @@ Emit an instant event.
 void startSync(String name, {Map? arguments, Flow? flow})
 ```
 
-Start a synchronous operation labeled [name]. Optionally takes a [Map] of [arguments]. This slice may also optionally be associated with a [Flow] event. This operation must be finished before returning to the event queue.
+启动一个标记为 [name] 的同步操作。可选地接受一个 [arguments] [Map]。此切片也可以选择与一个 [Flow] 事件关联。此操作必须在返回事件队列之前结束。
 
 ### timeSync
 
@@ -67,4 +67,4 @@ T timeSync(
 })
 ```
 
-A utility method to time a synchronous [function]. Internally calls [function] bracketed by calls to [startSync] and [finishSync].
+用于为同步函数 [function] 计时的实用方法。内部会通过 [startSync] 和 [finishSync] 包裹调用 [function]。

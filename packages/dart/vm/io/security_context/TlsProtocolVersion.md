@@ -3,20 +3,20 @@ title: TlsProtocolVersion
 slug: TlsProtocolVersion-class
 ---
 
-A Transport Layer Security (TLS) version.
+传输层安全协议（Transport Layer Security，TLS）的版本。
 
-Only TLS versions supported by `dart:io` are included.
+仅包含 `dart:io` 支持的 TLS 版本。
 
 ## 静态属性
 
 ### tls1_2
 
-Transport Layer Security (TLS) Protocol Version 1.2.
+传输层安全协议（TLS）1.2 版本。
 
-See RFC-5246.
+参见 RFC-5246。
 
 ### tls1_3
 
-Transport Layer Security (TLS) Protocol Version 1.3.
+传输层安全协议（TLS）1.3 版本。
 
-See RFC-8446.
+参见 RFC-8446。

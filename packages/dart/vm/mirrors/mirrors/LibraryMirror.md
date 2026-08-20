@@ -3,26 +3,26 @@ title: LibraryMirror
 slug: LibraryMirror-class
 ---
 
-A [LibraryMirror] reflects a Dart language library, providing access to the variables, functions, and classes of the library.
+[LibraryMirror] 反映一个 Dart 语言库，提供对该库的变量、函数和类的访问。
 
 ## 实例属性
 
 ### declarations
 
 no setter
-Returns an immutable map of the declarations actually given in the library.
+返回该库中实际给出的声明的不可变映射。
 
-This map includes all regular methods, getters, setters, fields, classes and typedefs actually declared in the library. The map is keyed by the simple names of the declarations.
+此映射包括该库中实际声明的所有常规方法、获取器、设置器、字段、类和类型定义。映射以声明的简单名称作为键。
 
 ### libraryDependencies
 
 no setter
-Returns a list of the imports and exports in this library;
+返回此库中导入（import）和导出（export）的列表。
 
 ### uri
 
 no setter
-The absolute uri of the library.
+该库的绝对 URI。
 
 ## 操作符
 
@@ -32,8 +32,8 @@ The absolute uri of the library.
 bool operator ==(Object other)
 ```
 
-Whether this mirror is equal to [other].
+判断此镜像是否等于 [other]。
 
-The equality holds if and only if
+当且仅当满足以下条件时相等：
 
-1. [other] is a mirror of the same kind, and 2. The library being reflected by this mirror and the library being reflected by [other] are the same library in the same isolate.
+1. [other] 是同一种类的镜像，且 2. 此镜像所反映的库与 [other] 所反映的库是同一 Isolate 中的同一个库。

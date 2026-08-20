@@ -3,16 +3,16 @@ title: AbiSpecificIntegerArray
 slug: AbiSpecificIntegerArray-extension
 ---
 
-Bounds checking indexing methods on [Array]s of [AbiSpecificInteger].
+针对 [AbiSpecificInteger] 类型的 [Array] 提供的带边界检查的索引方法。
 
 ## 实例属性
 
 ### elements
 
-no setter
-A list view of the bytes of this array.
+无 setter
+此数组字节的列表视图。
 
-Has the same length and elements (as accessed using the index operator) as this array, and writes to either the list or this arrary are visible in both.
+其长度和元素（通过索引运算符访问）与此数组相同，对列表或此数组任一方的写入都会在另一方中可见。
 
 ## 操作符
 
@@ -22,9 +22,9 @@ Has the same length and elements (as accessed using the index operator) as this 
 int operator [](int index)
 ```
 
-Loads a Dart value from this array at [index].
+从此数组的 [index] 处加载一个 Dart 值。
 
-This extension method must be invoked on a receiver of type `Array<T>` where `T` is a compile-time constant type.
+调用此扩展方法时，接收者的类型必须是 `Array<T>`，且 `T` 是编译期常量类型。
 
 ### []=
 
@@ -32,6 +32,6 @@ This extension method must be invoked on a receiver of type `Array<T>` where `T`
 void operator []=(int index, int value)
 ```
 
-Stores a Dart value in this array at [index].
+将一个 Dart 值存入此数组的 [index] 处。
 
-This extension method must be invoked on a receiver of type `Array<T>` where `T` is a compile-time constant type.
+调用此扩展方法时，接收者的类型必须是 `Array<T>`，且 `T` 是编译期常量类型。

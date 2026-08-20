@@ -3,29 +3,29 @@ title: SynchronousStreamController
 slug: SynchronousStreamController-class
 ---
 
-A stream controller that delivers its events synchronously.
+一个同步投递事件的流控制器。
 
-A synchronous stream controller is intended for cases where an already asynchronous event triggers an event on a stream.
+同步流控制器适用于以下场景：一个已经处于异步状态的事件会触发流上的另一个事件。
 
-Instead of adding the event to the stream in a later microtask, causing extra latency, the event is instead fired immediately by the synchronous stream controller, as if the stream event was the current event or microtask.
+同步流控制器不会把事件添加到稍后的微任务（microtask）中投递（那样会带来额外延迟），而是立即触发该事件，就像该流事件本身就是当前事件或当前微任务一样。
 
-The synchronous stream controller can be used to break the contract on [Stream], and it must be used carefully to avoid doing so.
+同步流控制器可能破坏 [Stream] 的约定，因此必须谨慎使用以避免这种情况发生。
 
-The only advantage to using a [SynchronousStreamController] over a normal [StreamController] is the improved latency. Only use the synchronous version if the improvement is significant, and if its use is safe. Otherwise just use a normal stream controller, which will always have the correct behavior for a [Stream], and won't accidentally break other code.
+相比普通的 [StreamController]，使用 [SynchronousStreamController] 唯一的优势是延迟更低。只有在这种延迟改进确实显著、且使用是安全的情况下，才应使用同步版本。否则应直接使用普通的流控制器，它始终能保证符合 [Stream] 的正确行为，也不会意外破坏其他代码。
 
-Adding events to a synchronous controller should only happen as the very last part of the handling of the original event. At that point, adding an event to the stream is equivalent to returning to the event loop and adding the event in the next microtask.
+只应在原始事件处理的最后一步，才向同步控制器添加事件。此时，向流中添加事件等价于返回事件循环，并在下一个微任务中添加该事件。
 
-Each listener callback will be run as if it was a top-level event or microtask. This means that if it throws, the error will be reported as uncaught as soon as possible. This is one reason to add the event as the last thing in the original event handler – any action done after adding the event will delay the report of errors in the event listener callbacks.
+每个监听者回调都会像顶层事件或微任务那样运行。这意味着如果回调抛出异常，该错误会被尽快作为未捕获错误报告。这也是应该把添加事件放在原始事件处理器最后一步执行的原因之一——在添加事件之后再执行任何操作，都会延迟事件监听回调中错误的报告。
 
-If an event is added in a setting that isn't known to be another event, it may cause the stream's listener to get that event before the listener is ready to handle it. We promise that after calling [Stream.listen], you won't get any events until the code doing the listen has completed. Calling [add] in response to a function call of unknown origin may break that promise.
+如果在某个不确定是否处于另一事件当中的场景下添加事件，可能导致该流的监听者在尚未准备好处理时就收到该事件。我们承诺，调用 [Stream.listen] 之后，在发起监听的代码执行完毕之前，你不会收到任何事件。如果响应一个来源不明的函数调用而调用 [add]，可能会打破这一承诺。
 
-An [onListen] callback from the controller is _not_ an asynchronous event, and adding events to the controller in the `onListen` callback is always wrong. The events will be delivered before the listener has even received the subscription yet.
+来自控制器的 [onListen] 回调*不是*一个异步事件，在 `onListen` 回调中向控制器添加事件永远是错误的做法。这样做会导致事件在监听者甚至还未收到订阅之前就被投递。
 
-The synchronous broadcast stream controller also has a restrictions that a normal stream controller does not: The [add], [addError], [close] and [addStream] methods _must not_ be called while an event is being delivered. That is, if a callback on a subscription on the controller's stream causes a call to any of the functions above, the call will fail. A broadcast stream may have more than one listener, and if an event is added synchronously while another is being also in the process of being added, the latter event might reach some listeners before the former. To prevent that, an event cannot be added while a previous event is being fired. This guarantees that an event is fully delivered when the first [add], [addError] or [close] returns, and further events will be delivered in the correct order.
+同步广播流控制器还有一条普通流控制器所没有的限制：在某个事件正在被投递期间，*不得*调用 [add]、[addError]、[close] 和 [addStream] 方法。也就是说，如果控制器流上某个订阅的回调导致调用了上述任一函数，该调用将会失败。一个广播流可能有多个监听者，如果在某个事件仍在添加过程中时又同步添加了另一个事件，后一个事件可能会先于前一个事件到达部分监听者。为防止这种情况，在前一个事件正在触发时不能添加新事件。这保证了当第一次调用 [add]、[addError] 或 [close] 返回时，该事件已被完整投递，后续事件也会按正确顺序投递。
 
-This still only guarantees that the event is delivered to the subscription. If the subscription is paused, the actual callback may still happen later, and the event will instead be buffered by the subscription. Barring pausing, and the following buffered events that haven't been delivered yet, callbacks will be called synchronously when an event is added.
+不过这也仅仅保证了事件已投递给该订阅。如果订阅处于暂停状态，实际的回调可能仍会延后执行，此时事件会被该订阅缓冲起来。除去暂停状态以及随之产生的尚未投递的缓冲事件，添加事件时回调都会被同步调用。
 
-Adding an event to a synchronous non-broadcast stream controller while another event is in progress may cause the second event to be delayed and not be delivered synchronously, and until that event is delivered, the controller will not act synchronously.
+在另一个事件仍在处理过程中时向同步的非广播流控制器添加事件，可能导致第二个事件被延迟、无法同步投递；在该事件被投递完成之前，该控制器都不会以同步方式运作。
 
 ## 实例方法
 
@@ -35,9 +35,9 @@ Adding an event to a synchronous non-broadcast stream controller while another e
 void add(T data)
 ```
 
-Adds event to the controller's stream.
+向控制器的流添加事件。
 
-As [StreamController.add], but must not be called while an event is being added by [add], [addError] or [close].
+与 [StreamController.add] 类似，但不得在 [add]、[addError] 或 [close] 正在添加事件的过程中调用。
 
 ### addError
 
@@ -45,9 +45,9 @@ As [StreamController.add], but must not be called while an event is being added 
 void addError(Object error, [StackTrace? stackTrace])
 ```
 
-Adds error to the controller's stream.
+向控制器的流添加错误。
 
-As [StreamController.addError], but must not be called while an event is being added by [add], [addError] or [close].
+与 [StreamController.addError] 类似，但不得在 [add]、[addError] 或 [close] 正在添加事件的过程中调用。
 
 ### close
 
@@ -55,6 +55,6 @@ As [StreamController.addError], but must not be called while an event is being a
 Future close()
 ```
 
-Closes the controller's stream.
+关闭控制器的流。
 
-As [StreamController.close], but must not be called while an event is being added by [add], [addError] or [close].
+与 [StreamController.close] 类似，但不得在 [add]、[addError] 或 [close] 正在添加事件的过程中调用。

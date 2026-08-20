@@ -3,22 +3,22 @@ title: InterfaceAddress
 slug: InterfaceAddress-class
 ---
 
-An [InternetAddress] bound to a [NetworkInterface], extended with network configuration details.
+一个绑定到 [NetworkInterface] 的 [InternetAddress]，并附带了网络配置详情。
 
-In addition to the address itself, provides the prefix length (also known as subnet mask length) and, for IPv4 addresses, the broadcast address of the network.
+除地址本身外，还提供前缀长度（也称子网掩码长度），以及对 IPv4 地址而言的该网络的广播地址。
 
 ## 实例属性
 
 ### broadcast
 
-no setter
-The broadcast address of this network.
+无设置方法
+此网络的广播地址。
 
-Only IPv4 networks have broadcast addresses. Returns `null` for IPv6 addresses.
+只有 IPv4 网络才有广播地址，对于 IPv6 地址，返回 `null`。
 
 ### prefixLength
 
-no setter
-The prefix length of the network, also known as the subnet mask length.
+无设置方法
+该网络的前缀长度，也称子网掩码长度。
 
-For example, a prefix length of `24` corresponds to a subnet mask of `255.255.255.0` in IPv4. For IPv6, a prefix length of `64` means the first 64 bits of the address are the network prefix.
+例如，在 IPv4 中前缀长度 `24` 对应子网掩码 `255.255.255.0`；在 IPv6 中，前缀长度 `64` 表示地址的前 64 位是网络前缀。

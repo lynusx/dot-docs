@@ -3,13 +3,13 @@ title: StreamIterator
 slug: StreamIterator-class
 ---
 
-An [Iterator]-like interface for the values of a [Stream].
+一个类似 [Iterator] 的接口，用于访问 [Stream] 的值。
 
-This wraps a [Stream] and a subscription on the stream. It listens on the stream, and completes the future returned by [moveNext] when the next value becomes available.
+它包装了一个 [Stream] 及该流上的一个订阅。它监听该流，并在下一个值可用时，完成 [moveNext] 返回的 future。
 
-The stream may be paused between calls to [moveNext].
+在两次 [moveNext] 调用之间，流可能会被暂停。
 
-The [current] value must only be used after a future returned by [moveNext] has completed with `true`, and only until [moveNext] is called again.
+[current] 的值只能在 [moveNext] 返回的 future 以 `true` 完成之后使用，且只能使用到下一次调用 [moveNext] 之前。
 
 ## 构造函数
 
@@ -19,18 +19,18 @@ The [current] value must only be used after a future returned by [moveNext] has 
 StreamIterator(Stream<T> stream)
 ```
 
-Create a [StreamIterator] on [stream].
+在 [stream] 上创建一个 [StreamIterator]。
 
 ## 实例属性
 
 ### current
 
 no setter
-The current value of the stream.
+该流的当前值。
 
-When a [moveNext] call completes with `true`, the [current] field holds the most recent event of the stream, and it stays like that until the next call to [moveNext]. This value must only be read after a call to [moveNext] has completed with `true`, and only until the [moveNext] is called again.
+当一次 [moveNext] 调用以 `true` 完成时，[current] 字段保存该流最近一次的事件，并一直保持该值，直到下一次调用 [moveNext]。此值只能在 [moveNext] 调用以 `true` 完成之后读取，且只能读取到下一次调用 [moveNext] 之前。
 
-If the StreamIterator has not yet been moved to the first element ([moveNext] has not been called and completed yet), or if the StreamIterator has been moved past the last element ([moveNext] has returned `false`), then [current] is unspecified. A [StreamIterator] may either throw or return an iterator-specific default value in that case.
+如果 StreamIterator 尚未移动到第一个元素（即 [moveNext] 还未被调用并完成），或者 StreamIterator 已经移过最后一个元素（即 [moveNext] 已返回 `false`），此时 [current] 的取值是未指定的。在这种情况下，[StreamIterator] 既可能抛出异常，也可能返回一个由具体迭代器指定的默认值。
 
 ## 实例方法
 
@@ -40,15 +40,15 @@ If the StreamIterator has not yet been moved to the first element ([moveNext] ha
 Future cancel()
 ```
 
-Cancels the stream iterator (and the underlying stream subscription) early.
+提前取消该流迭代器（及其底层的流订阅）。
 
-The stream iterator is automatically canceled if the [moveNext] future completes with either `false` or an error.
+如果 [moveNext] 返回的 future 以 `false` 或错误完成，流迭代器会自动取消。
 
-If you need to stop listening for values before the stream iterator is automatically closed, you must call [cancel] to ensure that the stream is properly closed.
+如果你需要在流迭代器自动关闭之前停止监听值，必须调用 [cancel] 以确保该流被正确关闭。
 
-If [moveNext] has been called when the iterator is canceled, its returned future will complete with `false` as value, as will all further calls to [moveNext].
+如果在迭代器被取消时 [moveNext] 已被调用，其返回的 future 会以 `false` 完成，此后所有对 [moveNext] 的调用也都会如此。
 
-Returns a future which completes when the cancellation is complete. This can be an already completed future if the cancellation happens synchronously.
+返回一个 future，它会在取消操作完成时完成。如果取消操作是同步发生的，该 future 也可能是一个已经完成的 future。
 
 ### moveNext
 
@@ -56,8 +56,8 @@ Returns a future which completes when the cancellation is complete. This can be 
 Future<bool> moveNext()
 ```
 
-Wait for the next stream value to be available.
+等待流的下一个值变为可用。
 
-Returns a future which will complete with either `true` or `false`. Completing with `true` means that another event has been received and can be read as [current]. Completing with `false` means that the stream iteration is done and no further events will ever be available. The future may complete with an error, if the stream produces an error, which also ends iteration.
+返回一个 future，它最终会以 `true` 或 `false` 完成。以 `true` 完成表示又接收到了一个事件，可通过 [current] 读取；以 `false` 完成表示流迭代已经结束，之后不会再有任何事件可用。如果流产生了错误，该 future 也可能以错误完成，此时迭代同样会结束。
 
-The function must not be called again until the future returned by a previous call is completed.
+在前一次调用返回的 future 完成之前，不得再次调用此函数。

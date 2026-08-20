@@ -7,4 +7,4 @@ slug: StringConversionSinkMixin-typedef
 typedef StringConversionSinkMixin = StringConversionSink
 ```
 
-This class provides a mixin for converters that need to accept String inputs.
+此类为需要接受字符串输入的转换器提供了一个混入（mixin）。

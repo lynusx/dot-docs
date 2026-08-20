@@ -3,7 +3,7 @@ title: FileSystemException
 slug: FileSystemException-class
 ---
 
-Exception thrown when a file operation fails.
+文件操作失败时抛出的异常。
 
 ## 构造函数
 
@@ -17,11 +17,11 @@ const FileSystemException([
 ])
 ```
 
-Creates a new file system exception with optional parts.
+创建一个新的文件系统异常，各部分均为可选参数。
 
-Creates an exception with [FileSystemException.message], [FileSystemException.path] and [FileSystemException.osError] values take from the optional parameters of the same name.
+创建异常时，[FileSystemException.message]、[FileSystemException.path] 和 [FileSystemException.osError] 的值分别取自同名的可选参数。
 
-The [message] and [path] path defaults to empty strings if omitted, and [osError] defaults to `null`.
+若省略，[message] 和 [path] 默认为空字符串，[osError] 默认为 `null`。
 
 ### _fromOSError
 
@@ -29,26 +29,26 @@ The [message] and [path] path defaults to empty strings if omitted, and [osError
 FileSystemException._fromOSError(OSError err, String message, String path)
 ```
 
-Create a new file system exception based on an [OSError.errorCode].
+基于 [OSError.errorCode] 创建一个新的文件系统异常。
 
-For example, if `errorCode == 2` then a [PathNotFoundException] will be returned.
+例如，若 `errorCode == 2`，则会返回一个 [PathNotFoundException]。
 
 ## 实例属性
 
 ### message
 
-Message describing the error.
+描述该错误的消息。
 
-The message does not include any detailed information from the underlying OS error. Check [osError] for that information.
+此消息不包含来自底层操作系统错误的任何详细信息，如需获取这些信息请查看 [osError]。
 
 ### osError
 
-The underlying OS error.
+底层的操作系统错误。
 
-Can be `null` if the exception is not raised due to an OS error.
+如果异常并非由操作系统错误引发，则可能为 `null`。
 
 ### path
 
-The file system path on which the error occurred.
+发生错误的文件系统路径。
 
-Can be `null` if the exception does not relate directly to a file system path.
+如果异常与某个文件系统路径没有直接关联，则可能为 `null`。

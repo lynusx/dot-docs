@@ -7,6 +7,6 @@ slug: base64Encode-function
 String base64Encode(List<int> bytes)
 ```
 
-Encodes [bytes] using [base64](https://tools.ietf.org/html/rfc4648) encoding.
+使用 [base64](https://tools.ietf.org/html/rfc4648) 编码对 [bytes] 进行编码。
 
-Shorthand for `base64.encode(bytes)`. Useful if a local variable shadows the global [base64] constant.
+是 `base64.encode(bytes)` 的简写形式。当局部变量遮蔽了全局 [base64] 常量时很有用。

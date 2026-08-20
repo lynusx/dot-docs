@@ -3,14 +3,14 @@ title: TimeoutException
 slug: TimeoutException-class
 ---
 
-Thrown when a scheduled timeout happens while waiting for an async result.
+在等待异步结果时发生预定的超时时抛出。
 
 ## 实例属性
 
 ### duration
 
-The duration that was exceeded.
+被超出的时长。
 
 ### message
 
-Description of the cause of the timeout.
+对超时原因的描述。

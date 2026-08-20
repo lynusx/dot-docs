@@ -10,15 +10,15 @@ dynamic jsonDecode(
 })
 ```
 
-Parses the string and returns the resulting Json object.
+解析字符串并返回结果 JSON 对象。
 
-The optional [reviver] function is called once for each object or list property that has been parsed during decoding. The `key` argument is either the integer list index for a list property, the string map key for object properties, or `null` for the final result.
+可选的 [reviver] 函数会在解码过程中，每解析完一个对象或列表属性时调用一次。`key` 参数可以是列表属性的整数索引、对象属性的字符串映射键，或者在处理最终结果时为 `null`。
 
-The default [reviver] (when not provided) is the identity function.
+如果未提供 [reviver]，默认使用恒等函数。
 
-Shorthand for `json.decode`. Useful if a local variable shadows the global [json] constant.
+是 `json.decode` 的简写形式。当局部变量遮蔽了全局 [json] 常量时很有用。
 
-Example:
+示例：
 
 ```dart
 const jsonString =

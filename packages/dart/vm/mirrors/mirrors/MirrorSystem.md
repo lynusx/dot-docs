@@ -3,11 +3,11 @@ title: MirrorSystem
 slug: MirrorSystem-class
 ---
 
-A [MirrorSystem] is the main interface used to reflect on a set of associated libraries.
+[MirrorSystem] 是用于反映一组相关联的库的主要接口。
 
-At runtime each running isolate has a distinct [MirrorSystem].
+在运行时，每个正在运行的 Isolate 都有一个独立的 [MirrorSystem]。
 
-It is also possible to have a [MirrorSystem] which represents a set of libraries which are not running -- perhaps at compile-time. In this case, all available reflective functionality would be supported, but runtime functionality (such as invoking a function or inspecting the contents of a variable) would fail dynamically.
+也可以让 [MirrorSystem] 表示一组尚未运行的库，比如在编译期。在这种情况下，所有可用的反射功能都会得到支持，但运行时相关的功能（例如调用某个函数或检查某个变量的内容）会在运行时动态失败。
 
 ## 静态方法
 
@@ -17,7 +17,7 @@ It is also possible to have a [MirrorSystem] which represents a set of libraries
 String getName(Symbol symbol)
 ```
 
-Returns the name of [symbol].
+返回 [symbol] 的名称。
 
 ### getSymbol
 
@@ -25,46 +25,46 @@ Returns the name of [symbol].
 Symbol getSymbol(String name, [LibraryMirror? library])
 ```
 
-Returns a symbol for [name].
+返回 [name] 对应的符号（symbol）。
 
-If [library] is not a [LibraryMirror] or if [name] is a private identifier and [library] is `null`, throws an [ArgumentError]. If [name] is a private identifier, the symbol returned is with respect to [library].
+如果 [library] 不是 [LibraryMirror]，或者 [name] 是私有标识符而 [library] 为 `null`，则抛出 [ArgumentError]。如果 [name] 是私有标识符，返回的符号将相对于 [library]。
 
-The following text is non-normative:
+以下内容为非规范性说明：
 
-Using this method may result in larger output. If possible, use the const constructor of [Symbol] or symbol literals.
+使用此方法可能会导致输出体积增大。如果可能，请优先使用 [Symbol] 的 const 构造函数或符号字面量。
 
 ## 实例属性
 
 ### dynamicType
 
 no setter
-A mirror on the [:dynamic:] type.
+反映 [:dynamic:] 类型的镜像。
 
 ### isolate
 
 no setter
-A mirror on the isolate associated with this [MirrorSystem].
+反映与此 [MirrorSystem] 关联的 Isolate 的镜像。
 
-This may be null if this mirror system is not running.
+如果此镜像系统未在运行，此值可能为 null。
 
 ### libraries
 
 no setter
-All libraries known to the mirror system, indexed by their URI.
+镜像系统已知的所有库，按 URI 索引。
 
-Returns an unmodifiable map of the libraries with [LibraryMirror.uri] as keys.
+返回一个以 [LibraryMirror.uri] 为键的不可修改的库映射。
 
-For a runtime mirror system, only libraries which are currently loaded are included, and repeated calls of this method may return different maps as libraries are loaded.
+对于运行时镜像系统，只包含当前已加载的库；随着库的不断加载，重复调用此方法可能返回不同的映射。
 
 ### neverType
 
 no setter
-A mirror on the [:Never:] type.
+反映 [:Never:] 类型的镜像。
 
 ### voidType
 
 no setter
-A mirror on the [:void:] type.
+反映 [:void:] 类型的镜像。
 
 ## 实例方法
 
@@ -74,6 +74,6 @@ A mirror on the [:void:] type.
 LibraryMirror findLibrary(Symbol libraryName)
 ```
 
-Returns the unique library named [libraryName] if it exists.
+如果存在名为 [libraryName] 的唯一库，返回该库。
 
-If no unique library exists, an error is thrown.
+如果不存在唯一的库，则抛出错误。

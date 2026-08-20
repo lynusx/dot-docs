@@ -7,6 +7,6 @@ slug: base64UrlEncode-function
 String base64UrlEncode(List<int> bytes)
 ```
 
-Encodes [bytes] using [base64url](https://tools.ietf.org/html/rfc4648) encoding.
+使用 [base64url](https://tools.ietf.org/html/rfc4648) 编码对 [bytes] 进行编码。
 
-Shorthand for `base64url.encode(bytes)`.
+是 `base64url.encode(bytes)` 的简写形式。

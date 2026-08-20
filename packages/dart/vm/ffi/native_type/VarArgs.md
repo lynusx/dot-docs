@@ -3,11 +3,11 @@ title: VarArgs
 slug: VarArgs-class
 ---
 
-The types of variadic arguments passed in C.
+C 语言中传递的可变参数（variadic argument）的类型。
 
-The signatures in [NativeFunction] need to specify the exact types of each actual argument used in FFI calls.
+[NativeFunction] 中的签名需要指定 FFI 调用中每个实际参数所使用的确切类型。
 
-For example take calling `printf` in C.
+以在 C 语言中调用 `printf` 为例。
 
 ```c
 int printf(const char *format, ...);
@@ -20,25 +20,25 @@ void call_printf() {
 }
 ```
 
-To call `printf` directly from Dart with those two argument types, define the native type as follows:
+要从 Dart 直接调用带有这两种参数类型的 `printf`，可按如下方式定义原生类型：
 
 ```dart
-/// `int printf(const char *format, ...)` with `int` and `double` as
-/// varargs.
+/// `int printf(const char *format, ...)`，以 `int` 和 `double` 作为
+/// 可变参数。
 typedef NativePrintfIntDouble =
     Int Function(Pointer<Char>, VarArgs<(Int, Double)>);
 ```
 
-Note the record type inside the `VarArgs` type argument.
+注意 `VarArgs` 类型实参内部的记录（record）类型。
 
-If only a single variadic argument is passed, the record type must contain a trailing comma:
+如果只传入单个可变参数，该记录类型必须带有一个尾随逗号：
 
 ```dart continued
-/// `int printf(const char *format, ...)` with only `int` as varargs.
+/// `int printf(const char *format, ...)`，仅以 `int` 作为可变参数。
 typedef NativePrintfInt = Int Function(Pointer<Char>, VarArgs<(Int,)>);
 ```
 
-When a variadic function is called with different variadic argument types, multiple bindings need to be created. To avoid doing multiple [DynamicLibrary.lookup]s for the same symbol, the pointer to the symbol can be cast:
+当以不同的可变参数类型调用同一个可变参数函数时，需要创建多个绑定。为避免对同一个符号执行多次 [DynamicLibrary.lookup]，可以对该符号的指针做类型转换：
 
 ```dart continued
 final dylib = DynamicLibrary.executable();
@@ -49,13 +49,13 @@ final void Function(Pointer<Char>, int) printfInt =
     printfPointer.cast<NativeFunction<NativePrintfInt>>().asFunction();
 ```
 
-If no variadic argument is passed, the `VarArgs` must be passed with an empty record type:
+如果不传入任何可变参数，则必须为 `VarArgs` 传入一个空记录类型：
 
 ```dart
-/// `int printf(const char *format, ...)` with no varargs.
+/// `int printf(const char *format, ...)`，不带任何可变参数。
 typedef NativePrintfNoVarArgs = Int Function(Pointer<Char>, VarArgs<()>);
 ```
 
-[VarArgs] must be the last parameter.
+[VarArgs] 必须是最后一个参数。
 
-[VarArgs] is not constructible in the Dart code and serves purely as marker in type signatures.
+[VarArgs] 在 Dart 代码中不可构造，仅作为类型签名中的标记使用。

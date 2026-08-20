@@ -7,4 +7,4 @@ slug: currentMirrorSystem-function
 MirrorSystem currentMirrorSystem()
 ```
 
-Returns a [MirrorSystem] for the current isolate.
+返回当前 Isolate 的 [MirrorSystem]。

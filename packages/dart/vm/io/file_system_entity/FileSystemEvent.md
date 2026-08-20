@@ -3,46 +3,46 @@ title: FileSystemEvent
 slug: FileSystemEvent-class
 ---
 
-Base event class emitted by [FileSystemEntity.watch].
+由 [FileSystemEntity.watch] 发出的基础事件类。
 
 ## 静态属性
 
 ### all
 
-Bitfield for [FileSystemEntity.watch], for enabling all of [create], [modify], [delete] and [move].
+用于 [FileSystemEntity.watch] 的位域，用来启用 [create]、[modify]、[delete] 和 [move] 的全部事件。
 
 ### create
 
-Bitfield for [FileSystemEntity.watch], to enable [FileSystemCreateEvent]s.
+用于 [FileSystemEntity.watch] 的位域，用来启用 [FileSystemCreateEvent] 事件。
 
 ### delete
 
-Bitfield for [FileSystemEntity.watch], to enable [FileSystemDeleteEvent]s.
+用于 [FileSystemEntity.watch] 的位域，用来启用 [FileSystemDeleteEvent] 事件。
 
 ### modify
 
-Bitfield for [FileSystemEntity.watch], to enable [FileSystemModifyEvent]s.
+用于 [FileSystemEntity.watch] 的位域，用来启用 [FileSystemModifyEvent] 事件。
 
 ### move
 
-Bitfield for [FileSystemEntity.watch], to enable [FileSystemMoveEvent]s.
+用于 [FileSystemEntity.watch] 的位域，用来启用 [FileSystemMoveEvent] 事件。
 
 ## 实例属性
 
 ### isDirectory
 
-Whether the event target is a directory.
+该事件目标是否为目录。
 
-The value will always be `false` for [FileSystemDeleteEvent].
+对于 [FileSystemDeleteEvent]，该值始终为 `false`。
 
-On Windows `isDirectory` is computed by checking the file system entity type after the event, which means it can be incorrect. It can be incorrectly `false` for a directory create, modify or move event if that directory was deleted soon after the event occurred. And, it can be incorrectly `true` for a newly created link to a directory.
+在 Windows 上，`isDirectory` 是通过检查事件发生后的文件系统实体类型来计算的，因此该值可能不准确。如果某个目录在创建、修改或移动事件发生后不久就被删除，该值可能会被错误地判定为 `false`；而对于新创建的指向目录的链接，该值也可能被错误地判定为 `true`。
 
 ### path
 
-The path that triggered the event.
+触发该事件的路径。
 
-Depending on the platform and the [FileSystemEntity], the path may be relative.
+根据平台和 [FileSystemEntity] 的不同，该路径可能是相对路径。
 
 ### type
 
-The type of event. See [FileSystemEvent] for a list of events.
+事件的类型。参阅 [FileSystemEvent] 以查看事件列表。

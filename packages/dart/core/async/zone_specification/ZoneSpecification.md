@@ -3,15 +3,15 @@ title: ZoneSpecification
 slug: ZoneSpecification-class
 ---
 
-A parameter object with custom zone function handlers for [Zone.fork].
+一个参数对象，携带用于 [Zone.fork] 的自定义 zone 函数处理程序。
 
-A zone specification is a parameter object passed to [Zone.fork] and any underlying [ForkHandler] custom implementations. The individual handlers, if set to a non-null value, will be the implementation of the corresponding [Zone] methods for a forked zone created using this zone specification.
+zone specification（zone 规范）是传递给 [Zone.fork] 及其底层 [ForkHandler] 自定义实现的参数对象。各个处理函数如果被设置为非空值，就会作为使用此 zone specification 创建的分支 zone 中对应 [Zone] 方法的实现。
 
-Handlers have the same signature as the same-named methods on [Zone], but receive three additional arguments:
+这些处理函数与 [Zone] 上同名方法的签名相同，但会额外接收三个参数：
 
-1. The zone the handlers are attached to (the "self" zone). This is the zone created by [Zone.fork] where the handler is passed as part of the zone delegation. 2. A [ZoneDelegate] to the parent zone. 3. The "current" zone at the time the request was made. The self zone is always a parent zone of the current zone.
+1. 处理函数所附加到的 zone（即 “self” zone）。这是由 [Zone.fork] 创建的 zone，该处理函数作为 zone 委托的一部分被传入。2. 一个指向父 zone 的 [ZoneDelegate]。3. 发起请求时的 “当前” zone。self zone 始终是当前 zone 的一个父 zone。
 
-Handlers can either stop propagating the request (by simply not calling the parent handler), or forward to the parent zone, potentially modifying the arguments on the way.
+处理函数既可以停止继续传播该请求（即不调用父级处理函数），也可以转发给父 zone，并可以在转发过程中修改参数。
 
 ## 构造函数
 
@@ -35,9 +35,9 @@ const ZoneSpecification({
 })
 ```
 
-Creates a specification with the provided handlers.
+用提供的处理函数创建一个 specification。
 
-If the [handleUncaughtError] is provided, the new zone will be a new "error zone" which will prevent errors from flowing into other error zones (see [Zone.errorZone], [Zone.inSameErrorZone]).
+如果提供了 [handleUncaughtError]，新 zone 将成为一个新的 “错误 zone”，从而阻止错误流入其他错误 zone（参见 [Zone.errorZone]、[Zone.inSameErrorZone]）。
 
 ### from
 
@@ -60,60 +60,60 @@ ZoneSpecification.from(
 })
 ```
 
-Creates a specification from [other] and provided handlers.
+基于 [other] 和提供的处理函数创建一个 specification。
 
-The created zone specification has the handlers of [other] and any individually provided handlers. If a handler is provided both through [other] and individually, the individually provided handler overrides the one from [other].
+创建出的 zone specification 包含 [other] 的处理函数以及任何单独提供的处理函数。如果某个处理函数既通过 [other] 提供，又被单独提供，则单独提供的处理函数会覆盖 [other] 中的那一个。
 
 ## 实例属性
 
 ### createPeriodicTimer
 
-A custom [Zone.createPeriodicTimer] implementation for a new zone.
+新 zone 的自定义 [Zone.createPeriodicTimer] 实现。
 
 ### createTimer
 
-A custom [Zone.createTimer] implementation for a new zone.
+新 zone 的自定义 [Zone.createTimer] 实现。
 
 ### errorCallback
 
-A custom [Zone.errorCallback] implementation for a new zone.
+新 zone 的自定义 [Zone.errorCallback] 实现。
 
 ### fork
 
-A custom [Zone.handleUncaughtError] implementation for a new zone.
+新 zone 的自定义 [Zone.handleUncaughtError] 实现。
 
 ### handleUncaughtError
 
-A custom [Zone.handleUncaughtError] implementation for a new zone.
+新 zone 的自定义 [Zone.handleUncaughtError] 实现。
 
 ### print
 
-A custom [Zone.print] implementation for a new zone.
+新 zone 的自定义 [Zone.print] 实现。
 
 ### registerBinaryCallback
 
-A custom [Zone.registerBinaryCallback] implementation for a new zone.
+新 zone 的自定义 [Zone.registerBinaryCallback] 实现。
 
 ### registerCallback
 
-A custom [Zone.registerCallback] implementation for a new zone.
+新 zone 的自定义 [Zone.registerCallback] 实现。
 
 ### registerUnaryCallback
 
-A custom [Zone.registerUnaryCallback] implementation for a new zone.
+新 zone 的自定义 [Zone.registerUnaryCallback] 实现。
 
 ### run
 
-A custom [Zone.run] implementation for a new zone.
+新 zone 的自定义 [Zone.run] 实现。
 
 ### runBinary
 
-A custom [Zone.runBinary] implementation for a new zone.
+新 zone 的自定义 [Zone.runBinary] 实现。
 
 ### runUnary
 
-A custom [Zone.runUnary] implementation for a new zone.
+新 zone 的自定义 [Zone.runUnary] 实现。
 
 ### scheduleMicrotask
 
-A custom [Zone.scheduleMicrotask] implementation for a new zone.
+新 zone 的自定义 [Zone.scheduleMicrotask] 实现。

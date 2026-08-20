@@ -3,12 +3,12 @@ title: htmlEscape
 slug: htmlEscape-variable
 ---
 
-A `String` converter that converts characters to HTML entities.
+一个将字符转换为 HTML 实体的 `String` 转换器。
 
-This is intended to sanitize text before inserting the text into an HTML document. Characters that are meaningful in HTML are converted to HTML entities (like `&amp;` for `&`).
+此转换器用于在将文本插入 HTML 文档之前对其进行净化处理。在 HTML 中具有特殊含义的字符会被转换为对应的 HTML 实体（例如 `&` 会转换为 `&amp;`）。
 
-The general converter escapes all characters that are meaningful in HTML attributes or normal element context. Elements with special content types (like CSS or JavaScript) may need a more specialized escaping that understands that content type.
+通用转换器会转义所有在 HTML 属性或普通元素上下文中具有特殊含义的字符。具有特殊内容类型（如 CSS 或 JavaScript）的元素可能需要更专门的转义方式，以理解该内容类型的语法。
 
-If the context where the text will be inserted is known in more detail, it's possible to omit escaping some characters (like quotes when not inside an attribute value).
+如果已经明确知道文本将被插入的具体上下文，就可以省略对某些字符的转义（例如在不处于属性值内部时可省略引号的转义）。
 
-The escaped text should only be used inside quoted HTML attributes values or as text content of a normal element. Using the escaped text inside a tag, but not inside a quoted attribute value, is still dangerous.
+转义后的文本只应用于带引号的 HTML 属性值内部，或作为普通元素的文本内容。如果在标签内部使用转义文本，但并未处于带引号的属性值中，仍然是危险的。

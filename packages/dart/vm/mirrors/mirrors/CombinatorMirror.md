@@ -3,21 +3,21 @@ title: CombinatorMirror
 slug: CombinatorMirror-class
 ---
 
-A mirror on a show/hide combinator declared on a library dependency.
+反映库依赖中声明的 show/hide 组合器的镜像。
 
 ## 实例属性
 
 ### identifiers
 
 no setter
-The list of identifiers on the combinator.
+该组合器上的标识符列表。
 
 ### isHide
 
 no setter
-Is `true` if this is a 'hide' combinator.
+如果这是一个 'hide' 组合器，则为 `true`。
 
 ### isShow
 
 no setter
-Is `true` if this is a 'show' combinator.
+如果这是一个 'show' 组合器，则为 `true`。

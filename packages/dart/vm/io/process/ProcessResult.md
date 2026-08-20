@@ -3,28 +3,28 @@ title: ProcessResult
 slug: ProcessResult-class
 ---
 
-The result of running a non-interactive process started with [Process.run] or [Process.runSync].
+通过 [Process.run] 或 [Process.runSync] 启动的非交互式进程的运行结果。
 
 ## 实例属性
 
 ### exitCode
 
-Exit code for the process.
+进程的退出码。
 
-See [Process.exitCode] for more information in the exit code value.
+有关退出码取值的更多信息，请参阅 [Process.exitCode]。
 
 ### pid
 
-Process id of the process.
+进程的进程 ID。
 
 ### stderr
 
-Standard error from the process.
+进程的标准错误输出。
 
-The value used for the `stderrEncoding` argument to [Process.run] determines the type. If `null` was used, this value is of type [Uint8List] otherwise it is of type [String].
+该值的类型取决于传给 [Process.run] 的 `stderrEncoding` 参数：如果使用了 `null`，则该值为 [Uint8List] 类型，否则为 [String] 类型。
 
 ### stdout
 
-Standard output from the process.
+进程的标准输出。
 
-The value used for the `stdoutEncoding` argument to [Process.run] determines the type. If `null` was used, this value is of type [Uint8List] otherwise it is of type `String`.
+该值的类型取决于传给 [Process.run] 的 `stdoutEncoding` 参数：如果使用了 `null`，则该值为 [Uint8List] 类型，否则为 `String` 类型。
