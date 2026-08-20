@@ -1,0 +1,29 @@
+---
+title: MaterialLocalizationBs
+slug: MaterialLocalizationBs-class
+---
+
+The translations for Bosnian (`bs`).
+
+## 构造函数
+
+### new
+
+```dart
+const MaterialLocalizationBs({
+  super.localeName = 'bs',
+  required super.fullYearFormat,
+  required super.compactDateFormat,
+  required super.shortDateFormat,
+  required super.mediumDateFormat,
+  required super.longDateFormat,
+  required super.yearMonthFormat,
+  required super.shortMonthDayFormat,
+  required super.decimalFormat,
+  required super.twoDigitZeroPaddedFormat,
+})
+```
+
+Create an instance of the translation bundle for Bosnian.
+
+For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
