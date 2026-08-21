@@ -3,7 +3,7 @@ title: MaterialLocalizationUk
 slug: MaterialLocalizationUk-class
 ---
 
-The translations for Ukrainian (`uk`).
+乌克兰语（`uk`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationUk({
 })
 ```
 
-Create an instance of the translation bundle for Ukrainian.
+创建乌克兰语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

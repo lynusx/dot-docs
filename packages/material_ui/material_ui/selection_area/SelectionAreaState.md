@@ -3,11 +3,11 @@ title: SelectionAreaState
 slug: SelectionAreaState-class
 ---
 
-State for a [SelectionArea].
+[SelectionArea] 的 state。
 
 ## 实例属性
 
 ### selectableRegion
 
-no setter
-The [State] of the [SelectableRegion] for which this [SelectionArea] wraps.
+无设置器
+此 [SelectionArea] 所包裹的 [SelectableRegion] 的 [State]。

@@ -3,15 +3,15 @@ title: ZoomPageTransitionsBuilder
 slug: ZoomPageTransitionsBuilder-class
 ---
 
-Used by [PageTransitionsTheme] to define a zooming [MaterialPageRoute] page transition animation that looks like the default page transition used on Android Q.
+[PageTransitionsTheme] 用它定义一种缩放式的 [MaterialPageRoute] 页面过渡动画，效果类似 Android Q 上使用的默认页面过渡。
 
-See also:
+另请参阅：
 
-- [FadeUpwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android O.
-- [OpenUpwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android P.
-- [CupertinoPageTransitionsBuilder], which defines a horizontal page transition that matches native iOS page transitions.
-- [PredictiveBackPageTransitionsBuilder], which defines a page transition that allows peeking behind the current route on Android.
-- [FadeForwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android U.
+- [FadeUpwardsPageTransitionsBuilder]，定义了一种类似 Android O 提供的页面过渡效果。
+- [OpenUpwardsPageTransitionsBuilder]，定义了一种类似 Android P 提供的页面过渡效果。
+- [CupertinoPageTransitionsBuilder]，定义了一种与原生 iOS 页面过渡效果一致的水平页面过渡。
+- [PredictiveBackPageTransitionsBuilder]，定义了一种页面过渡效果，允许在 Android 上预览当前路由背后的内容。
+- [FadeForwardsPageTransitionsBuilder]，定义了一种类似 Android U 提供的页面过渡效果。
 
 ## 构造函数
 
@@ -25,29 +25,29 @@ const ZoomPageTransitionsBuilder({
 })
 ```
 
-Constructs a page transition animation that matches the transition used on Android Q.
+构造一个与 Android Q 上使用的过渡效果相匹配的页面过渡动画。
 
 ## 实例属性
 
 ### allowEnterRouteSnapshotting
 
-Whether to enable snapshotting on the entering route during the transition animation.
+在过渡动画期间，是否对进入的路由启用快照功能。
 
-If not specified, defaults to true. If false, the route snapshotting will not be applied to the route being animating into, e.g. when transitioning from route A to route B, B will not be snapshotted.
+如果未指定，默认为 true。如果为 false，则不会对正在过渡进入的路由应用路由快照，例如从路由 A 过渡到路由 B 时，B 不会被生成快照。
 
 ### allowSnapshotting
 
-Whether zoom page transitions will prefer to animate a snapshot of the entering and exiting routes.
+缩放式页面过渡是否倾向于对进入和退出的路由的快照进行动画处理。
 
-If not specified, defaults to true.
+如果未指定，默认为 true。
 
-When this value is true, zoom page transitions will snapshot the entering and exiting routes. These snapshots are then animated in place of the underlying widgets to improve performance of the transition.
+当此值为 true 时，缩放式页面过渡会对进入和退出的路由生成快照，然后对这些快照（而不是底层组件本身）进行动画处理，以提升过渡效果的性能。
 
-Generally this means that animations that occur on the entering/exiting route while the route animation plays may appear frozen - unless they are a hero animation or something that is drawn in a separate overlay.
+这通常意味着，在路由过渡动画播放期间，进入/退出路由上发生的动画可能会显得静止不动——除非它们是 Hero 动画，或是绘制在单独叠加层中的内容。
 
 <callout-box>
 
-This example shows a [MaterialApp] that disables snapshotting for the zoom transitions on Android.
+此示例展示了一个在 Android 上禁用缩放过渡快照功能的 [MaterialApp]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -55,12 +55,12 @@ This example shows a [MaterialApp] that disables snapshotting for the zoom trans
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [PageRoute.allowSnapshotting], which enables or disables snapshotting on a per route basis.
+- [PageRoute.allowSnapshotting]，可按路由单独启用或禁用快照功能。
 
 ### backgroundColor
 
-The color of the scrim (background) that fades in and out during the transition.
+过渡期间淡入淡出的幕布（背景）颜色。
 
-If not provided, defaults to current theme's [ColorScheme.surface] color.
+如果未提供，则默认为当前主题的 [ColorScheme.surface] 颜色。

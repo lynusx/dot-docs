@@ -3,23 +3,23 @@ title: StandardFabLocation
 slug: StandardFabLocation-class
 ---
 
-A base class that simplifies building [FloatingActionButtonLocation]s when used with mixins [FabTopOffsetY], [FabFloatOffsetY], [FabDockedOffsetY], [FabStartOffsetX], [FabCenterOffsetX], [FabEndOffsetX], and [FabMiniOffsetAdjustment].
+一个基类，用于简化配合 [FabTopOffsetY]、[FabFloatOffsetY]、[FabDockedOffsetY]、[FabStartOffsetX]、[FabCenterOffsetX]、[FabEndOffsetX] 和 [FabMiniOffsetAdjustment] 等 Mixin 构建 [FloatingActionButtonLocation] 的过程。
 
-A subclass of [FloatingActionButtonLocation] which implements its [getOffset] method using three other methods: [getOffsetX], [getOffsetY], and [isMini].
+[FloatingActionButtonLocation] 的一个子类，它通过另外三个方法实现自身的 [getOffset] 方法：[getOffsetX]、[getOffsetY] 和 [isMini]。
 
-Different mixins on this class override different methods, so that combining a set of mixins creates a floating action button location.
+该类上不同的 Mixin 会重写不同的方法，因此组合一组 Mixin 即可创建出一个浮动操作按钮位置。
 
-For example: the location [FloatingActionButtonLocation.miniEndTop] is based on a class that extends [StandardFabLocation] with mixins [FabMiniOffsetAdjustment], [FabEndOffsetX], and [FabTopOffsetY].
+例如：位置 [FloatingActionButtonLocation.miniEndTop] 基于一个继承自 [StandardFabLocation] 的类，该类混入了 [FabMiniOffsetAdjustment]、[FabEndOffsetX] 和 [FabTopOffsetY]。
 
-You can create your own subclass of [StandardFabLocation] to implement a custom [FloatingActionButtonLocation].
+你可以创建自己的 [StandardFabLocation] 子类来实现自定义的 [FloatingActionButtonLocation]。
 
 <callout-box>
 
-This is an example of a user-defined [FloatingActionButtonLocation].
+这是一个用户自定义 [FloatingActionButtonLocation] 的示例。
 
-The example shows a [Scaffold] with an [AppBar], a [BottomAppBar], and a [FloatingActionButton] using a custom [FloatingActionButtonLocation].
+该示例展示了一个带有 [AppBar]、[BottomAppBar] 的 [Scaffold]，以及一个使用自定义 [FloatingActionButtonLocation] 的 [FloatingActionButton]。
 
-The new [FloatingActionButtonLocation] is defined by extending [StandardFabLocation] with two mixins, [FabEndOffsetX] and [FabFloatOffsetY], and overriding the [getOffsetX] method to adjust the FAB's x-coordinate, creating a [FloatingActionButtonLocation] slightly different from [FloatingActionButtonLocation.endFloat].
+这个新的 [FloatingActionButtonLocation] 通过继承 [StandardFabLocation] 并混入 [FabEndOffsetX] 和 [FabFloatOffsetY] 两个 Mixin 来定义，并重写了 [getOffsetX] 方法以调整 FAB 的 x 坐标，从而创建出一个与 [FloatingActionButtonLocation.endFloat] 略有不同的 [FloatingActionButtonLocation]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -35,7 +35,7 @@ The new [FloatingActionButtonLocation] is defined by extending [StandardFabLocat
 const StandardFabLocation()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可用于 const 表达式。
 
 ## 实例方法
 
@@ -48,9 +48,9 @@ double getOffsetX(
 )
 ```
 
-Obtains the x-offset to place the [FloatingActionButton] based on the [Scaffold]'s layout.
+根据 [Scaffold] 的布局，获取放置 [FloatingActionButton] 所需的 x 轴偏移量。
 
-Used by [getOffset] to compute its x-coordinate.
+由 [getOffset] 用于计算其 x 坐标。
 
 ### getOffsetY
 
@@ -61,9 +61,9 @@ double getOffsetY(
 )
 ```
 
-Obtains the y-offset to place the [FloatingActionButton] based on the [Scaffold]'s layout.
+根据 [Scaffold] 的布局，获取放置 [FloatingActionButton] 所需的 y 轴偏移量。
 
-Used by [getOffset] to compute its y-coordinate.
+由 [getOffset] 用于计算其 y 坐标。
 
 ### isMini
 
@@ -71,4 +71,4 @@ Used by [getOffset] to compute its y-coordinate.
 bool isMini()
 ```
 
-A function returning whether this [StandardFabLocation] is optimized for mini [FloatingActionButton]s.
+一个函数，返回此 [StandardFabLocation] 是否针对迷你 [FloatingActionButton] 做了优化。

@@ -3,15 +3,15 @@ title: RadioTheme
 slug: RadioTheme-class
 ---
 
-Applies a radio theme to descendant [Radio] widgets.
+将一个单选按钮主题应用于后代 [Radio] 组件。
 
-Descendant widgets obtain the current theme's [RadioTheme] object using [RadioTheme.of]. When a widget uses [RadioTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [RadioTheme.of] 获取当前主题的 [RadioTheme] 对象。当某个组件使用 [RadioTheme.of] 时，若主题后续发生变化，该组件会自动重建。
 
-A radio theme can be specified as part of the overall Material theme using [ThemeData.radioTheme].
+可以通过 [ThemeData.radioTheme] 将单选按钮主题指定为整体 Material 主题的一部分。
 
-See also:
+另请参阅：
 
-- [RadioThemeData], which describes the actual configuration of a radio theme.
+- [RadioThemeData]，描述单选按钮主题的实际配置。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ const RadioTheme({
 })
 ```
 
-Constructs a radio theme that configures all descendant [Radio] widgets.
+构造一个单选按钮主题，用于配置所有后代 [Radio] 组件。
 
 ## 静态方法
 
@@ -35,9 +35,9 @@ Constructs a radio theme that configures all descendant [Radio] widgets.
 RadioThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [RadioTheme] ancestor. If there is no ancestor, it returns [ThemeData.radioTheme].
+返回最近的 [RadioTheme] 祖先节点的配置 [data]。如果没有祖先节点，则返回 [ThemeData.radioTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 RadioThemeData theme = RadioTheme.of(context);
@@ -47,4 +47,4 @@ RadioThemeData theme = RadioTheme.of(context);
 
 ### data
 
-The properties used for all descendant [Radio] widgets.
+所有后代 [Radio] 组件所使用的属性。

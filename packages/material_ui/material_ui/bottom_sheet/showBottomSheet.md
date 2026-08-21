@@ -19,25 +19,25 @@ PersistentBottomSheetController showBottomSheet({
 })
 ```
 
-Shows a Material Design bottom sheet in the nearest [Scaffold] ancestor. To show a persistent bottom sheet, use the [Scaffold.bottomSheet].
+在最近的 [Scaffold] 祖先中显示一个 Material Design 底部工作表（bottom sheet）。要显示持久性底部工作表，请使用 [Scaffold.bottomSheet]。
 
-Returns a controller that can be used to close and otherwise manipulate the bottom sheet.
+返回一个控制器，可用于关闭或以其他方式操纵该底部工作表。
 
-The optional [backgroundColor], [elevation], [shape], [clipBehavior], [constraints] and [transitionAnimationController] parameters can be passed in to customize the appearance and behavior of persistent bottom sheets (see the documentation for these on [BottomSheet] for more details).
+可选参数 [backgroundColor]、[elevation]、[shape]、[clipBehavior]、[constraints] 和 [transitionAnimationController] 可用于自定义持久性底部工作表的外观和行为（详情请参阅 [BottomSheet] 上对应属性的文档）。
 
-The [enableDrag] parameter specifies whether the bottom sheet can be dragged up and down and dismissed by swiping downwards.
+[enableDrag] 参数用于指定是否可以上下拖动底部工作表，并通过向下滑动将其关闭。
 
-The [sheetAnimationStyle] parameter is used to override the bottom sheet animation duration and reverse animation duration.
+[sheetAnimationStyle] 参数用于覆盖底部工作表的动画时长和反向动画时长。
 
-If [AnimationStyle.duration] is provided, it will be used to override the bottom sheet animation duration in the underlying [BottomSheet.createAnimationController].
+如果提供了 [AnimationStyle.duration]，将用它覆盖底层 [BottomSheet.createAnimationController] 中的底部工作表动画时长。
 
-If [AnimationStyle.reverseDuration] is provided, it will be used to override the bottom sheet reverse animation duration in the underlying [BottomSheet.createAnimationController].
+如果提供了 [AnimationStyle.reverseDuration]，将用它覆盖底层 [BottomSheet.createAnimationController] 中的底部工作表反向动画时长。
 
-To disable the bottom sheet animation, use [AnimationStyle.noAnimation].
+要禁用底部工作表的动画，请使用 [AnimationStyle.noAnimation]。
 
 <callout-box>
 
-This sample showcases how to override the [showBottomSheet] animation duration and reverse animation duration using [AnimationStyle].
+此示例展示了如何使用 [AnimationStyle] 覆盖 [showBottomSheet] 的动画时长和反向动画时长。
 
 {@macro material_ui.dartpad_guide}
 
@@ -45,21 +45,21 @@ This sample showcases how to override the [showBottomSheet] animation duration a
 
 </callout-box>
 
-To rebuild the bottom sheet (e.g. if it is stateful), call [PersistentBottomSheetController.setState] on the controller returned by this method.
+要重新构建底部工作表（例如它是有状态的），请在此方法返回的控制器上调用 [PersistentBottomSheetController.setState]。
 
-The new bottom sheet becomes a [LocalHistoryEntry] for the enclosing [ModalRoute] and a back button is added to the app bar of the [Scaffold] that closes the bottom sheet.
+新的底部工作表会成为外层 [ModalRoute] 的一条 [LocalHistoryEntry]，并且会在 [Scaffold] 的应用栏上添加一个用于关闭该底部工作表的返回按钮。
 
-To create a persistent bottom sheet that is not a [LocalHistoryEntry] and does not add a back button to the enclosing Scaffold's app bar, use the [Scaffold.bottomSheet] constructor parameter.
+要创建一个不作为 [LocalHistoryEntry]、也不在外层 Scaffold 应用栏上添加返回按钮的持久性底部工作表，请使用 [Scaffold.bottomSheet] 构造函数参数。
 
-A closely related widget is a modal bottom sheet, which is an alternative to a menu or a dialog and prevents the user from interacting with the rest of the app. Modal bottom sheets can be created and displayed with the [showModalBottomSheet] function.
+与其密切相关的是模态底部工作表，它是菜单或对话框的替代方案，会阻止用户与应用的其余部分交互。可以使用 [showModalBottomSheet] 函数创建并显示模态底部工作表。
 
-The `context` argument is used to look up the [Scaffold] for the bottom sheet. It is only used when the method is called. Its corresponding widget can be safely removed from the tree before the bottom sheet is closed.
+`context` 参数用于查找该底部工作表所属的 [Scaffold]。它仅在调用此方法时使用。在底部工作表关闭之前，可以安全地将其对应的组件从组件树中移除。
 
-See also:
+另请参阅：
 
-- [BottomSheet], which becomes the parent of the widget returned by the `builder`.
-- [showModalBottomSheet], which can be used to display a modal bottom sheet.
-- [Scaffold.of], for information about how to obtain the [BuildContext].
-- The Material 2 spec at <https://m2.material.io/components/sheets-bottom>.
-- The Material 3 spec at <https://m3.material.io/components/bottom-sheets/overview>.
-- [AnimationStyle], which is used to override the bottom sheet animation duration and reverse animation duration.
+- [BottomSheet]，会成为 `builder` 返回组件的父组件。
+- [showModalBottomSheet]，可用于显示模态底部工作表。
+- [Scaffold.of]，了解如何获取 [BuildContext]。
+- Material 2 规范：<https://m2.material.io/components/sheets-bottom>。
+- Material 3 规范：<https://m3.material.io/components/bottom-sheets/overview>。
+- [AnimationStyle]，用于覆盖底部工作表的动画时长和反向动画时长。

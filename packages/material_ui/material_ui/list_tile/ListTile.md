@@ -3,21 +3,21 @@ title: ListTile
 slug: ListTile-class
 ---
 
-A single fixed-height row that typically contains some text as well as a leading or trailing icon.
+一个高度固定的单行条目，通常包含一些文本以及前导或尾随图标。
 
-Learn more about [ListTile] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=l8dj0yPBvgQ).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=l8dj0yPBvgQ) 上了解更多关于 [ListTile] 的信息。
 
-A list tile contains one to three lines of text optionally flanked by icons or other widgets, such as check boxes. The icons (or other widgets) for the tile are defined with the [leading] and [trailing] parameters. The first line of text is not optional and is specified with [title]. The value of [subtitle], which _is_ optional, will occupy the space allocated for an additional line of text, or two lines if [isThreeLine] is true. If [dense] is true then the overall height of this tile and the size of the [DefaultTextStyle]s that wrap the [title] and [subtitle] widget are reduced.
+列表条目包含一到三行文本，两侧可以选择性地搭配图标或其他组件（例如复选框）。条目的图标（或其他组件）通过 [leading] 和 [trailing] 参数定义。第一行文本不是可选的，通过 [title] 指定。[subtitle] 的值是_可选的_，会占用为额外一行文本预留的空间，如果 [isThreeLine] 为 true，则占用两行。如果 [dense] 为 true，此条目的整体高度以及包裹 [title] 和 [subtitle] 组件的 [DefaultTextStyle] 大小都会缩小。
 
-It is the responsibility of the caller to ensure that [title] does not wrap, and to ensure that [subtitle] doesn't wrap (if [isThreeLine] is false) or wraps to two lines (if it is true).
+调用方有责任确保 [title] 不换行，并确保 [subtitle] 不换行（当 [isThreeLine] 为 false 时）或换行为两行（当其为 true 时）。
 
-The heights of the [leading] and [trailing] widgets are constrained according to the [Material spec](https://material.io/design/components/lists.html). An exception is made for one-line ListTiles for accessibility. Please see the example below to see how to adhere to both Material spec and accessibility requirements.
+[leading] 和 [trailing] 组件的高度根据 [Material 规范](https://material.io/design/components/lists.html) 进行约束。出于无障碍访问的考虑，单行 ListTile 是一个例外。请参见下方示例，了解如何同时遵循 Material 规范和无障碍访问要求。
 
-The [leading] and [trailing] widgets can expand as far as they wish horizontally, so ensure that they are properly constrained.
+[leading] 和 [trailing] 组件可以在水平方向上任意扩展，因此请确保对它们施加合适的约束。
 
-List tiles are typically used in [ListView]s, or arranged in [Column]s in [Drawer]s and [Card]s.
+列表条目通常用于 [ListView]，或在 [Drawer] 和 [Card] 中以 [Column] 的形式排列。
 
-This widget requires a [Material] widget ancestor in the tree to paint itself on, which is typically provided by the app's [Scaffold]. The [tileColor], [selectedTileColor], [focusColor], and [hoverColor] are not painted by the [ListTile] itself but by the [Material] widget ancestor. In this case, one can wrap a [Material] widget around the [ListTile], e.g.:
+此组件需要组件树中存在一个 [Material] 祖先组件才能完成自身的绘制，该祖先通常由应用的 [Scaffold] 提供。[tileColor]、[selectedTileColor]、[focusColor] 和 [hoverColor] 并非由 [ListTile] 自身绘制，而是由祖先 [Material] 组件绘制。这种情况下，可以在 [ListTile] 外面包裹一个 [Material] 组件，例如：
 
 <callout-box>
 
@@ -35,15 +35,15 @@ const ColoredBox(
 
 </callout-box>
 
-## Performance considerations when wrapping [ListTile] with [Material]
+## 用 [Material] 包裹 [ListTile] 时的性能考量
 
-Wrapping a large number of [ListTile]s individually with [Material]s is expensive. Consider only wrapping the [ListTile]s that require it or include a common [Material] ancestor where possible.
+单独用 [Material] 包裹大量 [ListTile] 的开销很大。应尽量只包裹确实需要的 [ListTile]，或尽可能引入一个公共的 [Material] 祖先。
 
-[ListTile] must be wrapped in a [Material] widget to animate [tileColor], [selectedTileColor], [focusColor], and [hoverColor] as these colors are not drawn by the list tile itself but by the material widget ancestor.
+要为 [tileColor]、[selectedTileColor]、[focusColor] 和 [hoverColor] 添加动画效果，[ListTile] 必须被包裹在 [Material] 组件中，因为这些颜色并非由列表条目自身绘制，而是由祖先 material 组件绘制。
 
 <callout-box>
 
-This example showcases how [ListTile] needs to be wrapped in a [Material] widget to animate colors.
+此示例展示了如何将 [ListTile] 包裹在 [Material] 组件中以实现颜色动画效果。
 
 {@macro material_ui.dartpad_guide}
 
@@ -53,9 +53,9 @@ This example showcases how [ListTile] needs to be wrapped in a [Material] widget
 
 <callout-box>
 
-This example uses a [ListView] to demonstrate different configurations of [ListTile]s in [Card]s.
+此示例使用 [ListView] 演示了 [Card] 中 [ListTile] 的不同配置方式。
 
-![Different variations of ListTile](https://flutter.github.io/assets-for-api-docs/assets/material/list_tile.png)
+![ListTile 的不同变体](https://flutter.github.io/assets-for-api-docs/assets/material/list_tile.png)
 
 {@macro material_ui.dartpad_guide}
 
@@ -65,7 +65,7 @@ This example uses a [ListView] to demonstrate different configurations of [ListT
 
 <callout-box>
 
-This sample shows the creation of a [ListTile] using [ThemeData.useMaterial3] flag, as described in: https://m3.material.io/components/lists/overview.
+此示例展示了如何使用 [ThemeData.useMaterial3] 标志创建 [ListTile]，具体说明见：https://m3.material.io/components/lists/overview 。
 
 {@macro material_ui.dartpad_guide}
 
@@ -75,7 +75,7 @@ This sample shows the creation of a [ListTile] using [ThemeData.useMaterial3] fl
 
 <callout-box>
 
-This sample shows [ListTile]'s [textColor] and [iconColor] can use [WidgetStateColor] color to change the color of the text and icon when the [ListTile] is enabled, selected, or disabled.
+此示例展示了 [ListTile] 的 [textColor] 和 [iconColor] 如何使用 [WidgetStateColor] 颜色，在 [ListTile] 启用、选中或禁用时改变文本和图标的颜色。
 
 {@macro material_ui.dartpad_guide}
 
@@ -85,7 +85,7 @@ This sample shows [ListTile]'s [textColor] and [iconColor] can use [WidgetStateC
 
 <callout-box>
 
-This sample shows [ListTile.titleAlignment] can be used to configure the [leading] and [trailing] widgets alignment relative to the [title] and [subtitle] widgets.
+此示例展示了如何使用 [ListTile.titleAlignment] 配置 [leading] 和 [trailing] 组件相对于 [title] 和 [subtitle] 组件的对齐方式。
 
 {@macro material_ui.dartpad_guide}
 
@@ -95,7 +95,7 @@ This sample shows [ListTile.titleAlignment] can be used to configure the [leadin
 
 <callout-box>
 
-To use a [ListTile] within a [Row], it needs to be wrapped in an [Expanded] widget. [ListTile] requires fixed width constraints, whereas a [Row] does not constrain its children.
+要在 [Row] 中使用 [ListTile]，需要将其包裹在 [Expanded] 组件中。[ListTile] 要求固定的宽度约束，而 [Row] 不会对其子组件施加约束。
 
 ```dart
 const Row(
@@ -120,7 +120,7 @@ const Row(
 
 <callout-box>
 
-Tiles can be much more elaborate. Here is a tile which can be tapped, but which is disabled when the `_act` variable is not 2. When the tile is tapped, the whole row has an ink splash effect (see [InkWell]).
+条目可以设计得更加复杂。下面是一个可以点击的条目，但当 `_act` 变量不等于 2 时它会被禁用。当条目被点击时，整行会出现水波纹效果（参见 [InkWell]）。
 
 ```dart
 ListTile(
@@ -134,13 +134,13 @@ ListTile(
 
 </callout-box>
 
-To be accessible, tappable [leading] and [trailing] widgets have to be at least 48x48 in size. However, to adhere to the Material spec, [trailing] and [leading] widgets in one-line ListTiles should visually be at most 32 ([dense]: true) or 40 ([dense]: false) in height, which may conflict with the accessibility requirement.
+为满足无障碍访问要求，可点击的 [leading] 和 [trailing] 组件尺寸至少要达到 48×48。但按照 Material 规范，单行 ListTile 中 [trailing] 和 [leading] 组件在视觉上的高度最多应为 32（[dense]: true）或 40（[dense]: false），这可能与无障碍访问要求产生冲突。
 
-For this reason, a one-line ListTile allows the height of [leading] and [trailing] widgets to be constrained by the height of the ListTile. This allows for the creation of tappable [leading] and [trailing] widgets that are large enough, but it is up to the developer to ensure that their widgets follow the Material spec.
+因此，单行 ListTile 允许 [leading] 和 [trailing] 组件的高度受 ListTile 高度的约束。这样便可以创建足够大、可点击的 [leading] 和 [trailing] 组件，但需要开发者自行确保其组件符合 Material 规范。
 
 <callout-box>
 
-Here is an example of a one-line, non-[dense] ListTile with a tappable leading widget that adheres to accessibility requirements and the Material spec. To adjust the use case below for a one-line, [dense] ListTile, adjust the vertical padding to 8.0.
+下面是一个单行、非 [dense] 的 ListTile 示例，其中包含一个可点击的前导组件，该组件同时满足无障碍访问要求和 Material 规范。若要将下面的用例调整为单行 [dense] 的 ListTile，请将垂直内边距调整为 8.0。
 
 ```dart
 ListTile(
@@ -162,13 +162,13 @@ ListTile(
 
 </callout-box>
 
-## The ListTile layout isn't exactly what I want
+## ListTile 的布局不完全符合我的需求
 
-If the way ListTile pads and positions its elements isn't quite what you're looking for, it's easy to create custom list items with a combination of other widgets, such as [Row]s and [Column]s.
+如果 ListTile 对其元素的内边距和定位方式不完全符合你的需求，可以很容易地结合其他组件（例如 [Row] 和 [Column]）创建自定义的列表条目。
 
 <callout-box>
 
-Here is an example of a custom list item that resembles a YouTube-related video list item created with [Expanded] and [Container] widgets.
+下面是一个自定义列表条目的示例，它使用 [Expanded] 和 [Container] 组件模拟了类似 YouTube 相关视频的列表条目。
 
 {@macro material_ui.dartpad_guide}
 
@@ -178,7 +178,7 @@ Here is an example of a custom list item that resembles a YouTube-related video 
 
 <callout-box>
 
-Here is an example of an article list item with multiline titles and subtitles. It utilizes [Row]s and [Column]s, as well as [Expanded] and [AspectRatio] widgets to organize its layout.
+下面是一个具有多行标题和副标题的文章列表条目示例。它利用 [Row] 和 [Column]，以及 [Expanded] 和 [AspectRatio] 组件来组织布局。
 
 {@macro material_ui.dartpad_guide}
 
@@ -186,18 +186,18 @@ Here is an example of an article list item with multiline titles and subtitles. 
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ListTileTheme], which defines visual properties for [ListTile]s.
-- [ListView], which can display an arbitrary number of [ListTile]s in a scrolling list.
-- [CircleAvatar], which shows an icon representing a person and is often used as the [leading] element of a ListTile.
-- [Card], which can be used with [Column] to show a few [ListTile]s.
-- [Divider], which can be used to separate [ListTile]s.
-- [ListTile.divideTiles], a utility for inserting [Divider]s in between [ListTile]s.
-- [CheckboxListTile], [RadioListTile], and [SwitchListTile], widgets that combine [ListTile] with other controls.
-- Material 3 [ListTile] specifications are referenced from <https://m3.material.io/components/lists/specs> and Material 2 [ListTile] specifications are referenced from <https://material.io/design/components/lists.html>
-- Cookbook: [Use lists](https://docs.flutter.dev/cookbook/lists/basic-list)
-- Cookbook: [Implement swipe to dismiss](https://docs.flutter.dev/cookbook/gestures/dismissible)
+- [ListTileTheme]，定义 [ListTile] 的视觉属性。
+- [ListView]，可以在一个可滚动列表中显示任意数量的 [ListTile]。
+- [CircleAvatar]，显示表示人物的图标，常用作 ListTile 的 [leading] 元素。
+- [Card]，可与 [Column] 搭配使用以显示若干个 [ListTile]。
+- [Divider]，可用于分隔 [ListTile]。
+- [ListTile.divideTiles]，一个用于在 [ListTile] 之间插入 [Divider] 的实用工具。
+- [CheckboxListTile]、[RadioListTile] 和 [SwitchListTile]，将 [ListTile] 与其他控件结合的组件。
+- Material 3 的 [ListTile] 规范参见 <https://m3.material.io/components/lists/specs>，Material 2 的 [ListTile] 规范参见 <https://material.io/design/components/lists.html>
+- 实用指南：[使用列表](https://docs.flutter.dev/cookbook/lists/basic-list)
+- 实用指南：[实现滑动删除](https://docs.flutter.dev/cookbook/gestures/dismissible)
 
 ## 构造函数
 
@@ -246,11 +246,11 @@ const ListTile({
 })
 ```
 
-Creates a list tile.
+创建一个列表条目。
 
-If [isThreeLine] is true, then [subtitle] must not be null.
+如果 [isThreeLine] 为 true，则 [subtitle] 不能为空。
 
-Requires one of its ancestors to be a [Material] widget.
+要求其祖先组件之一为 [Material] 组件。
 
 ## 静态方法
 
@@ -264,11 +264,11 @@ Iterable<Widget> divideTiles({
 })
 ```
 
-Add a one pixel border in between each tile. If color isn't specified the [ThemeData.dividerColor] of the context's [Theme] is used.
+在每个条目之间添加一像素宽的边框。如果未指定颜色，则使用上下文所在 [Theme] 的 [ThemeData.dividerColor]。
 
-See also:
+另请参阅：
 
-- [Divider], which you can use to obtain this effect manually.
+- [Divider]，可用于手动实现这种效果。
 
 ## 实例属性
 
@@ -278,47 +278,47 @@ See also:
 
 ### contentPadding
 
-The tile's internal padding.
+条目的内部内边距。
 
-Insets a [ListTile]'s contents: its [leading], [title], [subtitle], and [trailing] widgets.
+用于设置 [ListTile] 内容（即 [leading]、[title]、[subtitle] 和 [trailing] 组件）的内缩距离。
 
-If this property is null, then [ListTileThemeData.contentPadding] is used. If that is also null and [ThemeData.useMaterial3] is true, then a default value of `EdgeInsetsDirectional.only(start: 16.0, end: 24.0)` will be used. Otherwise, a default value of `EdgeInsets.symmetric(horizontal: 16.0)` will be used.
+如果此属性为空，则使用 [ListTileThemeData.contentPadding]。如果该值也为空，且 [ThemeData.useMaterial3] 为 true，则使用默认值 `EdgeInsetsDirectional.only(start: 16.0, end: 24.0)`。否则使用默认值 `EdgeInsets.symmetric(horizontal: 16.0)`。
 
 ### dense
 
 {@template material_ui.ListTile.dense}
-Whether this list tile is part of a vertically dense list.
+此列表条目是否属于垂直密集列表的一部分。
 
-If this property is null then its value is based on [ListTileTheme.dense].
+如果此属性为空，则其值基于 [ListTileTheme.dense]。
 
-Dense list tiles default to a smaller height.
+密集列表条目默认高度较小。
 
-It is not recommended to set [dense] to true when [ThemeData.useMaterial3] is true.
+当 [ThemeData.useMaterial3] 为 true 时，不建议将 [dense] 设置为 true。
 {@endtemplate}
 
 ### enableFeedback
 
 {@template material_ui.ListTile.enableFeedback}
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到手势时是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如，在 Android 上，当启用反馈时，点击会产生咔嗒声，长按会产生短暂振动。
 
-When null, the default value is true.
+如果为空，默认值为 true。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台特定的反馈。
 
 ### enabled
 
-Whether this list tile is interactive.
+此列表条目是否可交互。
 
-If false, this list tile is styled with the disabled color from the current [Theme] and the [onTap] and [onLongPress] callbacks are inoperative.
+如果为 false，此列表条目会使用当前 [Theme] 中的禁用颜色进行样式设置，且 [onTap] 和 [onLongPress] 回调不会生效。
 
 ### focusColor
 
-The color for the tile's [Material] when it has the input focus.
+条目 [Material] 获得输入焦点时的颜色。
 
 ### focusNode
 
@@ -327,95 +327,95 @@ The color for the tile's [Material] when it has the input focus.
 ### horizontalTitleGap
 
 {@template material_ui.ListTile.horizontalTitleGap}
-The horizontal gap between the titles and the leading/trailing widgets.
+标题与前导/尾随组件之间的水平间距。
 
-If null, then the value of [ListTileTheme.horizontalTitleGap] is used. If that is also null, then a default value of 16 is used.
+如果为空，则使用 [ListTileTheme.horizontalTitleGap] 的值。如果该值也为空，则使用默认值 16。
 {@endtemplate}
 
 ### hoverColor
 
-The color for the tile's [Material] when a pointer is hovering over it.
+有指针悬停在条目 [Material] 上时的颜色。
 
 ### iconColor
 
-Defines the default color for [leading] and [trailing] icons.
+定义 [leading] 和 [trailing] 图标的默认颜色。
 
-If this property is null and [selected] is false then [ListTileThemeData.iconColor] is used. If that is also null and [ThemeData.useMaterial3] is true, [ColorScheme.onSurfaceVariant] is used, otherwise if [ThemeData.brightness] is [Brightness.light], [Colors.black54] is used, and if [ThemeData.brightness] is [Brightness.dark], the value is null.
+如果此属性为空且 [selected] 为 false，则使用 [ListTileThemeData.iconColor]。如果该值也为空，且 [ThemeData.useMaterial3] 为 true，则使用 [ColorScheme.onSurfaceVariant]；否则如果 [ThemeData.brightness] 为 [Brightness.light]，则使用 [Colors.black54]；如果 [ThemeData.brightness] 为 [Brightness.dark]，则该值为空。
 
-If this property is null and [selected] is true then [ListTileThemeData.selectedColor] is used. If that is also null then [ColorScheme.primary] is used.
+如果此属性为空且 [selected] 为 true，则使用 [ListTileThemeData.selectedColor]。如果该值也为空，则使用 [ColorScheme.primary]。
 
-If this color is a [WidgetStateColor] it will be resolved against [WidgetState.selected] and [WidgetState.disabled] states.
+如果此颜色是 [WidgetStateColor]，将根据 [WidgetState.selected] 和 [WidgetState.disabled] 状态进行解析。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### internalAddSemanticForOnTap
 
-Whether to add button:true to the semantics if onTap is provided. This is a temporary flag to help changing the behavior of ListTile onTap semantics.
+如果提供了 onTap，是否在语义信息中添加 button:true。这是一个临时标志，用于协助改变 ListTile onTap 语义的行为。
 
 ### isThreeLine
 
-Whether this list tile is intended to display three lines of text.
+此列表条目是否用于显示三行文本。
 
-If true, then [subtitle] must be non-null (since it is expected to give the second and third lines of text).
+如果为 true，则 [subtitle] 不能为空（因为它预期提供第二行和第三行文本）。
 
-If false, the list tile is treated as having one line if the subtitle is null and treated as having two lines if the subtitle is non-null.
+如果为 false，当 subtitle 为空时该条目视为单行，当 subtitle 非空时视为两行。
 
-When using a [Text] widget for [title] and [subtitle], you can enforce line limits using [Text.maxLines].
+对 [title] 和 [subtitle] 使用 [Text] 组件时，可以使用 [Text.maxLines] 强制限定行数。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### leading
 
-A widget to display before the title.
+在标题之前显示的组件。
 
-Typically an [Icon] or a [CircleAvatar] widget.
+通常是一个 [Icon] 或 [CircleAvatar] 组件。
 
 ### leadingAndTrailingTextStyle
 
-The text style for ListTile's [leading] and [trailing].
+ListTile 中 [leading] 和 [trailing] 的文本样式。
 
-If this property is null, then [ListTileThemeData.leadingAndTrailingTextStyle] is used. If that is also null and [ThemeData.useMaterial3] is true, [TextTheme.labelSmall] with [ColorScheme.onSurfaceVariant] will be used, otherwise [TextTheme.bodyMedium] will be used.
+如果此属性为空，则使用 [ListTileThemeData.leadingAndTrailingTextStyle]。如果该值也为空，且 [ThemeData.useMaterial3] 为 true，则使用颜色为 [ColorScheme.onSurfaceVariant] 的 [TextTheme.labelSmall]；否则使用 [TextTheme.bodyMedium]。
 
 ### minLeadingWidth
 
 {@template material_ui.ListTile.minLeadingWidth}
-The minimum width allocated for the [ListTile.leading] widget.
+为 [ListTile.leading] 组件分配的最小宽度。
 
-If null, then the value of [ListTileTheme.minLeadingWidth] is used. If that is also null, then a default value of 40 is used.
+如果为空，则使用 [ListTileTheme.minLeadingWidth] 的值。如果该值也为空，则使用默认值 40。
 {@endtemplate}
 
 ### minTileHeight
 
 {@template material_ui.ListTile.minTileHeight}
-The minimum height allocated for the [ListTile] widget.
+为 [ListTile] 组件分配的最小高度。
 
-If this is null, default tile heights are 56.0, 72.0, and 88.0 for one, two, and three lines of text respectively. If `isDense` is true, these defaults are changed to 48.0, 64.0, and 76.0. A visual density value or a large title will also adjust the default tile heights.
+如果此值为空，一行、两行、三行文本的默认条目高度分别为 56.0、72.0 和 88.0。如果 `isDense` 为 true，这些默认值会变为 48.0、64.0 和 76.0。视觉密度值或较大的标题也会调整默认条目高度。
 {@endtemplate}
 
 ### minVerticalPadding
 
 {@template material_ui.ListTile.minVerticalPadding}
-The minimum padding on the top and bottom of the title and subtitle widgets.
+标题和副标题组件上下方向的最小内边距。
 
-If null, then the value of [ListTileTheme.minVerticalPadding] is used. If that is also null, then a default value of 4 is used.
+如果为空，则使用 [ListTileTheme.minVerticalPadding] 的值。如果该值也为空，则使用默认值 4。
 {@endtemplate}
 
 ### mouseCursor
 
 {@template material_ui.ListTile.mouseCursor}
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在该组件上时的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.selected].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.disabled]。
   {@endtemplate}
 
-If null, then the value of [ListTileThemeData.mouseCursor] is used. If that is also null, then [WidgetStateMouseCursor.clickable] is used.
+如果为空，则使用 [ListTileThemeData.mouseCursor] 的值。如果该值也为空，则使用 [WidgetStateMouseCursor.clickable]。
 
 ### onFocusChange
 
@@ -423,25 +423,25 @@ If null, then the value of [ListTileThemeData.mouseCursor] is used. If that is a
 
 ### onLongPress
 
-Called when the user long-presses on this list tile.
+当用户长按此列表条目时调用。
 
-Inoperative if [enabled] is false.
+如果 [enabled] 为 false，则不生效。
 
 ### onTap
 
-Called when the user taps this list tile.
+当用户点击此列表条目时调用。
 
-Inoperative if [enabled] is false.
+如果 [enabled] 为 false，则不生效。
 
 ### selected
 
-If this tile is also [enabled] then icons and text are rendered with the same color.
+如果此条目同时处于 [enabled] 状态，图标和文本将以相同颜色渲染。
 
-By default the selected color is the theme's primary color. The selected color can be overridden with a [ListTileTheme].
+默认情况下，选中颜色为主题的主色。可以通过 [ListTileTheme] 覆盖选中颜色。
 
 <callout-box>
 
-Here is an example of using a [StatefulWidget] to keep track of the selected index, and using that to set the [selected] property on the corresponding [ListTile].
+下面是一个使用 [StatefulWidget] 跟踪选中索引，并据此设置相应 [ListTile] 的 [selected] 属性的示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -451,35 +451,35 @@ Here is an example of using a [StatefulWidget] to keep track of the selected ind
 
 ### selectedColor
 
-Defines the color used for icons and text when the list tile is selected.
+定义列表条目被选中时，图标和文本使用的颜色。
 
-If this property is null then [ListTileThemeData.selectedColor] is used. If that is also null then [ColorScheme.primary] is used.
+如果此属性为空，则使用 [ListTileThemeData.selectedColor]。如果该值也为空，则使用 [ColorScheme.primary]。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### selectedTileColor
 
-Defines the background color of `ListTile` when [selected] is true.
+定义当 [selected] 为 true 时 `ListTile` 的背景色。
 
-When the value if null, the [selectedTileColor] is set to [ListTileTheme.selectedTileColor] if it's not null and to [Colors.transparent] if it's null.
+如果该值为空，[selectedTileColor] 会被设置为 [ListTileTheme.selectedTileColor]（如果非空），如果为空则设置为 [Colors.transparent]。
 
 ### shape
 
 {@template material_ui.ListTile.shape}
-Defines the tile's [InkWell.customBorder] and [Ink.decoration] shape.
+定义条目的 [InkWell.customBorder] 和 [Ink.decoration] 形状。
 {@endtemplate}
 
-If this property is null then [ListTileThemeData.shape] is used. If that is also null then a rectangular [Border] will be used.
+如果此属性为空，则使用 [ListTileThemeData.shape]。如果该值也为空，则使用矩形 [Border]。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### splashColor
 
-The color of splash for the tile's [Material].
+条目 [Material] 的水波纹颜色。
 
 ### statesController
 
@@ -487,97 +487,97 @@ The color of splash for the tile's [Material].
 
 ### style
 
-Defines the font used for the [title].
+定义 [title] 使用的字体。
 
-If this property is null then [ListTileThemeData.style] is used. If that is also null then [ListTileStyle.list] is used.
+如果此属性为空，则使用 [ListTileThemeData.style]。如果该值也为空，则使用 [ListTileStyle.list]。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### subtitle
 
-Additional content displayed below the title.
+显示在标题下方的附加内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
-If [isThreeLine] is false, this should not wrap.
+如果 [isThreeLine] 为 false，此内容不应换行。
 
-If [isThreeLine] is true, this should be configured to take a maximum of two lines. For example, you can use [Text.maxLines] to enforce the number of lines.
+如果 [isThreeLine] 为 true，应配置为最多占用两行。例如，可以使用 [Text.maxLines] 强制限定行数。
 
-The subtitle's default [TextStyle] depends on [TextTheme.bodyMedium] except [TextStyle.color]. The [TextStyle.color] depends on the value of [enabled] and [selected].
+副标题的默认 [TextStyle] 依据 [TextTheme.bodyMedium]，但 [TextStyle.color] 除外。[TextStyle.color] 取决于 [enabled] 和 [selected] 的值。
 
-When [enabled] is false, the text color is set to [ThemeData.disabledColor].
+当 [enabled] 为 false 时，文本颜色设置为 [ThemeData.disabledColor]。
 
-When [selected] is false, the text color is set to [ListTileTheme.textColor] if it's not null and to [TextTheme.bodySmall]'s color if [ListTileTheme.textColor] is null.
+当 [selected] 为 false 时，如果 [ListTileTheme.textColor] 非空，文本颜色设置为该值；如果 [ListTileTheme.textColor] 为空，则设置为 [TextTheme.bodySmall] 的颜色。
 
 ### subtitleTextStyle
 
-The text style for ListTile's [subtitle].
+ListTile 中 [subtitle] 的文本样式。
 
-If this property is null, then [ListTileThemeData.subtitleTextStyle] is used. If that is also null and [ThemeData.useMaterial3] is true, [TextTheme.bodyMedium] with [ColorScheme.onSurfaceVariant] will be used, otherwise [TextTheme.bodyMedium] with [TextTheme.bodySmall] color will be used.
+如果此属性为空，则使用 [ListTileThemeData.subtitleTextStyle]。如果该值也为空，且 [ThemeData.useMaterial3] 为 true，则使用颜色为 [ColorScheme.onSurfaceVariant] 的 [TextTheme.bodyMedium]；否则使用颜色为 [TextTheme.bodySmall] 的 [TextTheme.bodyMedium]。
 
 ### textColor
 
-Defines the text color for the [title], [subtitle], [leading], and [trailing].
+定义 [title]、[subtitle]、[leading] 和 [trailing] 的文本颜色。
 
-If this property is null and [selected] is false then [ListTileThemeData.textColor] is used. If that is also null then default text color is used for the [title], [subtitle] [leading], and [trailing]. Except for [subtitle], if [ThemeData.useMaterial3] is false, [TextTheme.bodySmall] is used.
+如果此属性为空且 [selected] 为 false，则使用 [ListTileThemeData.textColor]。如果该值也为空，则 [title]、[subtitle]、[leading] 和 [trailing] 使用默认文本颜色。但对于 [subtitle]，如果 [ThemeData.useMaterial3] 为 false，则使用 [TextTheme.bodySmall]。
 
-If this property is null and [selected] is true then [ListTileThemeData.selectedColor] is used. If that is also null then [ColorScheme.primary] is used.
+如果此属性为空且 [selected] 为 true，则使用 [ListTileThemeData.selectedColor]。如果该值也为空，则使用 [ColorScheme.primary]。
 
-If this color is a [WidgetStateColor] it will be resolved against [WidgetState.selected] and [WidgetState.disabled] states.
+如果此颜色是 [WidgetStateColor]，将根据 [WidgetState.selected] 和 [WidgetState.disabled] 状态进行解析。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### tileColor
 
 {@template material_ui.ListTile.tileColor}
-Defines the background color of `ListTile` when [selected] is false.
+定义当 [selected] 为 false 时 `ListTile` 的背景色。
 
-If this property is null and [selected] is false then [ListTileThemeData.tileColor] is used. If that is also null and [selected] is true, [selectedTileColor] is used. When that is also null, the [ListTileTheme.selectedTileColor] is used, otherwise [Colors.transparent] is used.
+如果此属性为空且 [selected] 为 false，则使用 [ListTileThemeData.tileColor]。如果该值也为空且 [selected] 为 true，则使用 [selectedTileColor]。如果该值也为空，则使用 [ListTileTheme.selectedTileColor]，否则使用 [Colors.transparent]。
 
 {@endtemplate}
 
 ### title
 
-The primary content of the list tile.
+列表条目的主要内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
-This should not wrap. To enforce the single line limit, use [Text.maxLines].
+不应换行。要强制限定为单行，请使用 [Text.maxLines]。
 
 ### titleAlignment
 
-Defines how [ListTile.leading] and [ListTile.trailing] are vertically aligned relative to the [ListTile]'s titles ([ListTile.title] and [ListTile.subtitle]).
+定义 [ListTile.leading] 和 [ListTile.trailing] 相对于 [ListTile] 标题（[ListTile.title] 和 [ListTile.subtitle]）的垂直对齐方式。
 
-If this property is null then [ListTileThemeData.titleAlignment] is used. If that is also null then [ListTileTitleAlignment.threeLine] is used.
+如果此属性为空，则使用 [ListTileThemeData.titleAlignment]。如果该值也为空，则使用 [ListTileTitleAlignment.threeLine]。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### titleTextStyle
 
-The text style for ListTile's [title].
+ListTile 中 [title] 的文本样式。
 
-If this property is null, then [ListTileThemeData.titleTextStyle] is used. If that is also null and [ThemeData.useMaterial3] is true, [TextTheme.bodyLarge] with [ColorScheme.onSurface] will be used. Otherwise, If ListTile style is [ListTileStyle.list], [TextTheme.titleMedium] will be used and if ListTile style is [ListTileStyle.drawer], [TextTheme.bodyLarge] will be used.
+如果此属性为空，则使用 [ListTileThemeData.titleTextStyle]。如果该值也为空，且 [ThemeData.useMaterial3] 为 true，则使用颜色为 [ColorScheme.onSurface] 的 [TextTheme.bodyLarge]。否则，如果 ListTile 的样式为 [ListTileStyle.list]，则使用 [TextTheme.titleMedium]；如果 ListTile 的样式为 [ListTileStyle.drawer]，则使用 [TextTheme.bodyLarge]。
 
 ### trailing
 
-A widget to display after the title.
+在标题之后显示的组件。
 
-Typically an [Icon] widget.
+通常是一个 [Icon] 组件。
 
-To show right-aligned metadata (assuming left-to-right reading order; left-aligned for right-to-left reading order), consider using a [Row] with [CrossAxisAlignment.baseline] alignment whose first item is [Expanded] and whose second child is the metadata text, instead of using the [trailing] property.
+要显示右对齐的元数据（假设阅读顺序为从左到右；从右到左阅读顺序则为左对齐），可以考虑使用一个采用 [CrossAxisAlignment.baseline] 对齐方式的 [Row]，其第一项为 [Expanded]，第二个子组件为元数据文本，而不是使用 [trailing] 属性。
 
 ### visualDensity
 
-Defines how compact the list tile's layout will be.
+定义列表条目布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
+- [ThemeData.visualDensity]，用于为 [Theme] 内的所有组件指定 [visualDensity]。

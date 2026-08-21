@@ -3,14 +3,14 @@ title: PaddleRangeSliderValueIndicatorShape
 slug: PaddleRangeSliderValueIndicatorShape-class
 ---
 
-A variant shape of a [RangeSlider]'s value indicators. The value indicator is in the shape of an upside-down pear.
+[RangeSlider] 值指示器的一种变体形状，该值指示器呈倒梨形。
 
-![A slider widget, consisting of 5 divisions and showing the paddle range slider value indicator shape.](https://flutter.github.io/assets-for-api-docs/assets/material/paddle_range_slider_value_indicator_shape.png)
+![一个滑块组件，包含 5 个分段，展示了 paddle range slider 值指示器形状。](https://flutter.github.io/assets-for-api-docs/assets/material/paddle_range_slider_value_indicator_shape.png)
 
-See also:
+另请参阅：
 
-- [RangeSlider], which includes value indicators defined by this shape.
-- [SliderTheme], which can be used to configure the range slider value indicator of all sliders in a widget subtree.
+- [RangeSlider]，其中包含此形状所定义的值指示器。
+- [SliderTheme]，可用于配置组件子树中所有滑块的 range slider 值指示器。
 
 ## 构造函数
 
@@ -20,4 +20,4 @@ See also:
 const PaddleRangeSliderValueIndicatorShape()
 ```
 
-Create a slider value indicator in the shape of an upside-down pear.
+创建一个呈倒梨形的滑块值指示器。

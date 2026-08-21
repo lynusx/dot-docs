@@ -3,9 +3,9 @@ title: DropdownMenuItem
 slug: DropdownMenuItem-class
 ---
 
-An item in a menu created by a [DropdownButton].
+由 [DropdownButton] 创建的菜单中的一个条目。
 
-The type `T` is the type of the value the entry represents. All the entries in a given menu must represent values with consistent types.
+类型 `T` 是该条目所代表的值的类型。给定菜单中的所有条目所代表的值类型必须一致。
 
 ## 构造函数
 
@@ -22,24 +22,24 @@ const DropdownMenuItem({
 })
 ```
 
-Creates an item for a dropdown menu.
+为下拉菜单创建一个条目。
 
-The [child] argument is required.
+[child] 参数是必需的。
 
 ## 实例属性
 
 ### enabled
 
-Whether or not a user can select this menu item.
+用户是否可以选择此菜单项。
 
-Defaults to `true`.
+默认为 `true`。
 
 ### onTap
 
-Called when the dropdown menu item is tapped.
+点按此下拉菜单项时调用。
 
 ### value
 
-The value to return if the user selects this menu item.
+用户选择此菜单项时要返回的值。
 
-Eventually returned in a call to [DropdownButton.onChanged].
+最终会在调用 [DropdownButton.onChanged] 时返回。

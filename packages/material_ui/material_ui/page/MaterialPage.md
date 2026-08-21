@@ -3,19 +3,19 @@ title: MaterialPage
 slug: MaterialPage-class
 ---
 
-A page that creates a material style [PageRoute].
+一个创建 Material 风格 [PageRoute] 的页面。
 
 {@macro material_ui.materialRouteTransitionMixin}
 
-By default, when the created route is replaced by another, the previous route remains in memory. To free all the resources when this is not necessary, set [maintainState] to false.
+默认情况下，当所创建的路由被另一个路由替换时，先前的路由仍会保留在内存中。如果不需要保留，可以将 [maintainState] 设置为 false 以释放所有资源。
 
-The `fullscreenDialog` property specifies whether the created route is a fullscreen modal dialog. On iOS, those routes animate from the bottom to the top rather than horizontally.
+`fullscreenDialog` 属性指定所创建的路由是否为全屏模态对话框。在 iOS 上，这类路由会从下往上进行动画过渡，而不是水平方向。
 
-The type `T` specifies the return type of the route which can be supplied as the route is popped from the stack via [Navigator.transitionDelegate] by providing the optional `result` argument to the [RouteTransitionRecord.markForPop] in the [TransitionDelegate.resolve].
+类型 `T` 指定路由的返回类型；当路由通过 [Navigator.transitionDelegate]，在 [TransitionDelegate.resolve] 中向 [RouteTransitionRecord.markForPop] 提供可选的 `result` 参数弹出时，可以提供该返回值。
 
-See also:
+另请参阅：
 
-- [MaterialPageRoute], which is the [PageRoute] version of this class
+- [MaterialPageRoute]，此类对应的 [PageRoute] 版本
 
 ## 构造函数
 
@@ -36,7 +36,7 @@ const MaterialPage({
 })
 ```
 
-Creates a material page.
+创建一个 Material 页面。
 
 ## 实例属性
 
@@ -46,7 +46,7 @@ Creates a material page.
 
 ### child
 
-The content to be shown in the [Route] created by this page.
+由此页面创建的 [Route] 中要显示的内容。
 
 ### fullscreenDialog
 

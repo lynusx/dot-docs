@@ -3,13 +3,13 @@ title: GridTileBar
 slug: GridTileBar-class
 ---
 
-A header used in a Material Design [GridTile].
+用于 Material Design [GridTile] 的标题栏。
 
-Typically used to add a one or two line header or footer on a [GridTile].
+通常用于在 [GridTile] 上添加一行或两行的标题栏或页脚。
 
-For a one-line header, include a [title] widget. To add a second line, also include a [subtitle] widget. Use [leading] or [trailing] to add an icon.
+如需单行标题栏，包含一个 [title] 组件即可。如需添加第二行，还需包含一个 [subtitle] 组件。使用 [leading] 或 [trailing] 可添加图标。
 
-See also:
+另请参阅：
 
 - [GridTile]
 - <https://material.io/design/components/image-lists.html#anatomy>
@@ -29,38 +29,38 @@ const GridTileBar({
 })
 ```
 
-Creates a grid tile bar.
+创建一个网格图块标题栏（grid tile bar）。
 
-Typically used to with [GridTile].
+通常与 [GridTile] 配合使用。
 
 ## 实例属性
 
 ### backgroundColor
 
-The color to paint behind the child widgets.
+绘制在子组件后面的颜色。
 
-Defaults to transparent.
+默认值为透明。
 
 ### leading
 
-A widget to display before the title.
+显示在标题前面的组件。
 
-Typically an [Icon] or an [IconButton] widget.
+通常是 [Icon] 或 [IconButton] 组件。
 
 ### subtitle
 
-Additional content displayed below the title.
+显示在标题下方的附加内容。
 
-Typically a [Text] widget.
+通常是 [Text] 组件。
 
 ### title
 
-The primary content of the list item.
+列表项的主要内容。
 
-Typically a [Text] widget.
+通常是 [Text] 组件。
 
 ### trailing
 
-A widget to display after the title.
+显示在标题后面的组件。
 
-Typically an [Icon] or an [IconButton] widget.
+通常是 [Icon] 或 [IconButton] 组件。

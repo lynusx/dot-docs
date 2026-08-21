@@ -3,13 +3,13 @@ title: UserAccountsDrawerHeader
 slug: UserAccountsDrawerHeader-class
 ---
 
-A Material Design [Drawer] header that identifies the app's user.
+一个用于标识应用用户的 Material Design [Drawer] 页眉。
 
-Requires one of its ancestors to be a [Material] widget.
+祖先节点中必须有一个 [Material] 组件。
 
-See also:
+另请参阅：
 
-- [DrawerHeader], for a drawer header that doesn't show user accounts.
+- [DrawerHeader]，用于不显示用户账户的抽屉页眉。
 - <https://material.io/design/components/navigation-drawer.html#anatomy>
 
 ## 构造函数
@@ -32,48 +32,48 @@ const UserAccountsDrawerHeader({
 })
 ```
 
-Creates a Material Design drawer header.
+创建一个 Material Design 抽屉页眉。
 
-Requires one of its ancestors to be a [Material] widget.
+祖先节点中必须有一个 [Material] 组件。
 
 ## 实例属性
 
 ### accountEmail
 
-A widget that represents the email address of the user's current account. It is displayed on the left, below the [accountName].
+一个表示用户当前账户邮箱地址的组件。显示在左侧，位于 [accountName] 下方。
 
 ### accountName
 
-A widget that represents the user's current account name. It is displayed on the left, below the [currentAccountPicture].
+一个表示用户当前账户名称的组件。显示在左侧，位于 [currentAccountPicture] 下方。
 
 ### arrowColor
 
-The [Color] of the arrow icon.
+箭头图标的 [Color]。
 
 ### currentAccountPicture
 
-A widget placed in the upper-left corner that represents the current user's account. Normally a [CircleAvatar].
+放置在左上角、表示当前用户账户的组件。通常是一个 [CircleAvatar]。
 
 ### currentAccountPictureSize
 
-The size of the [currentAccountPicture].
+[currentAccountPicture] 的大小。
 
 ### decoration
 
-The header's background. If decoration is null then a [BoxDecoration] with its background color set to the current theme's primaryColor is used.
+页眉的背景。如果 decoration 为 null，则使用一个背景颜色设为当前主题 primaryColor 的 [BoxDecoration]。
 
 ### margin
 
-The margin around the drawer header.
+抽屉页眉周围的外边距。
 
 ### onDetailsPressed
 
-A callback that is called when the horizontal area which contains the [accountName] and [accountEmail] is tapped.
+包含 [accountName] 和 [accountEmail] 的水平区域被点击时调用的回调。
 
 ### otherAccountsPictures
 
-A list of widgets that represent the current user's other accounts. Up to three of these widgets will be arranged in a row in the header's upper-right corner. Normally a list of [CircleAvatar] widgets.
+一组表示当前用户其他账户的组件。最多三个此类组件会以一行的形式排列在页眉的右上角。通常是一组 [CircleAvatar] 组件。
 
 ### otherAccountsPicturesSize
 
-The size of each widget in [otherAccountsPicturesSize].
+[otherAccountsPicturesSize] 中每个组件的大小。

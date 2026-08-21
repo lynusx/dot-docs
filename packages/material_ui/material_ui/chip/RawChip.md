@@ -3,26 +3,26 @@ title: RawChip
 slug: RawChip-class
 ---
 
-A raw Material Design chip.
+一个原始的 Material Design 纸片。
 
-This serves as the basis for all of the chip widget types to aggregate. It is typically not created directly, one of the other chip types that are appropriate for the use case are used instead:
+它是所有纸片组件类型的聚合基础。通常不会直接创建它，而是使用适合具体场景的其他纸片类型：
 
-- [Chip] a simple chip that can only display information and be deleted.
-- [InputChip] represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip] allows a single selection from a set of options.
-- [FilterChip] a chip that uses tags or descriptive words as a way to filter content.
-- [ActionChip]s display a set of actions related to primary content.
+- [Chip] 是一种只能显示信息并可以删除的简单纸片。
+- [InputChip] 以紧凑形式表示复杂信息，例如实体（人物、地点或事物）或会话文本。
+- [ChoiceChip] 允许从一组选项中进行单选。
+- [FilterChip] 是一种使用标签或描述性词语来过滤内容的纸片。
+- [ActionChip] 显示一组与主要内容相关的操作。
 
-Raw chips are typically only used if you want to create your own custom chip type.
+通常只有在需要创建自定义纸片类型时才会使用原始纸片。
 
-Raw chips can be selected by setting [onSelected], deleted by setting [onDeleted], and pushed like a button with [onPressed]. They have a [label], and they can have a leading icon (see [avatar]) and a trailing icon ([deleteIcon]). Colors and padding can be customized.
+原始纸片可以通过设置 [onSelected] 来选中，通过设置 [onDeleted] 来删除，也可以通过 [onPressed] 像按钮一样被按下。它们有一个 [label]，还可以有一个前置图标（参见 [avatar]）和一个后置图标（[deleteIcon]）。颜色和内边距均可自定义。
 
-Requires one of its ancestors to be a [Material] widget.
+要求其祖先组件之一为 [Material] 组件。
 
-See also:
+另请参阅：
 
-- [CircleAvatar], which shows images or initials of people.
-- [Wrap], A widget that displays its children in multiple horizontal or vertical runs.
+- [CircleAvatar]，用于显示人物的图像或姓名缩写。
+- [Wrap]，一个以多行水平或垂直方式排列子组件的组件。
 - <https://material.io/design/components/chips.html>
 
 ## 构造函数
@@ -75,24 +75,24 @@ const RawChip({
 })
 ```
 
-Creates a RawChip.
+创建一个 RawChip。
 
-The [onPressed] and [onSelected] callbacks must not both be specified at the same time.
+不能同时指定 [onPressed] 和 [onSelected] 回调。
 
-The [pressElevation] and [elevation] must be null or non-negative. Typically, [pressElevation] is greater than [elevation].
+[pressElevation] 和 [elevation] 必须为空或非负数。通常 [pressElevation] 大于 [elevation]。
 
 ## 实例属性
 
 ### defaultProperties
 
-Defines the defaults for the chip properties if they are not specified elsewhere.
+在其他地方未指定纸片属性时，定义这些属性的默认值。
 
-If null then [ChipThemeData.fromDefaults] will be used for the default properties.
+如果为空，将使用 [ChipThemeData.fromDefaults] 作为默认属性。
 
 ### tapEnabled
 
-If set, this indicates that the chip should be disabled if all of the tap callbacks ([onSelected], [onPressed]) are null.
+如果设置了此项，表示当所有点击回调（[onSelected]、[onPressed]）都为空时，纸片应处于禁用状态。
 
-For example, the [Chip] class sets this to false because it can't be disabled, even if no callbacks are set on it, since it is used for displaying information only.
+例如，[Chip] 类将此设置为 false，因为它仅用于显示信息，即使未设置任何回调，也不能被禁用。
 
-Defaults to true.
+默认为 true。

@@ -3,15 +3,15 @@ title: YearPicker
 slug: YearPicker-class
 ---
 
-A scrollable grid of years to allow picking a year.
+一个可滚动的年份网格，供用户选择年份。
 
-The year picker widget is rarely used directly. Instead, consider using [CalendarDatePicker], or [showDatePicker] which create full date pickers.
+年份选择器组件很少直接使用。通常建议使用可创建完整日期选择器的 [CalendarDatePicker] 或 [showDatePicker]。
 
-See also:
+另请参阅：
 
-- [CalendarDatePicker], which provides a Material Design date picker interface.
+- [CalendarDatePicker]：提供 Material Design 日期选择器界面。
 
-- [showDatePicker], which shows a dialog containing a Material Design date picker.
+- [showDatePicker]：显示一个包含 Material Design 日期选择器的对话框。
 
 ## 构造函数
 
@@ -38,9 +38,9 @@ YearPicker({
 })
 ```
 
-Creates a year picker.
+创建一个年份选择器。
 
-The [lastDate] must be after the [firstDate].
+[lastDate] 必须晚于 [firstDate]。
 
 ## 实例属性
 
@@ -50,9 +50,9 @@ The [lastDate] must be after the [firstDate].
 
 ### currentDate
 
-The current date.
+当前日期。
 
-This date is subtly highlighted in the picker.
+此日期在选择器中会有细微的高亮显示。
 
 ### dragStartBehavior
 
@@ -60,18 +60,19 @@ This date is subtly highlighted in the picker.
 
 ### firstDate
 
-The earliest date the user is permitted to pick.
+用户可以选择的最早日期。
 
 ### lastDate
 
-The latest date the user is permitted to pick.
+用户可以选择的最晚日期。
 
 ### onChanged
 
-Called when the user picks a year.
+用户选择年份时调用。
 
 ### selectedDate
 
-The currently selected date.
+当前选中的日期。
 
-This date is highlighted in the picker.
+此日期会在选择器中高亮显示。
+</content>

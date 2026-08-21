@@ -3,9 +3,9 @@ title: TooltipState
 slug: TooltipState-class
 ---
 
-Contains the state for a [Tooltip].
+包含 [Tooltip] 的状态。
 
-This class can be used to programmatically show the Tooltip, see the [ensureTooltipVisible] method.
+此类可用于以编程方式显示 Tooltip，参见 [ensureTooltipVisible] 方法。
 
 ## 实例方法
 

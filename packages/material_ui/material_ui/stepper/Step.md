@@ -3,9 +3,9 @@ title: Step
 slug: Step-class
 ---
 
-A material step used in [Stepper]. The step can have a title and subtitle, an icon within its circle, some content and a state that governs its styling.
+在 [Stepper] 中使用的 Material 风格步骤。该步骤可以有标题和副标题、圆圈内的图标、一些内容，以及一个决定其样式的状态。
 
-See also:
+另请参阅：
 
 - [Stepper]
 - <https://material.io/archive/guidelines/components/steppers.html>
@@ -26,38 +26,38 @@ const Step({
 })
 ```
 
-Creates a step for a [Stepper].
+为 [Stepper] 创建一个步骤。
 
 ## 实例属性
 
 ### content
 
-The content of the step that appears below the [title] and [subtitle].
+显示在 [title] 和 [subtitle] 下方的步骤内容。
 
-Below the content, every step has a 'continue' and 'cancel' button.
+内容下方，每个步骤都有一个“继续”按钮和一个“取消”按钮。
 
 ### isActive
 
-Whether or not the step is active. The flag only influences styling.
+该步骤是否处于激活状态。这个标志只影响样式。
 
 ### label
 
-Only [StepperType.horizontal], Optional widget that appears under the [title]. By default, uses the `bodyLarge` theme.
+仅在 [StepperType.horizontal] 下使用，显示在 [title] 下方的可选组件。默认使用 `bodyLarge` 主题样式。
 
 ### state
 
-The state of the step which determines the styling of its components and whether steps are interactive.
+该步骤的状态，决定其各组成部分的样式，以及步骤是否可交互。
 
 ### stepStyle
 
-Optional overrides for the step's default visual configuration.
+对该步骤默认视觉配置的可选覆盖项。
 
 ### subtitle
 
-The subtitle of the step that appears below the title and has a smaller font size. It typically gives more details that complement the title.
+显示在标题下方、字号较小的步骤副标题，通常用来补充说明标题。
 
-If null, the subtitle is not shown.
+如果为 null，则不显示副标题。
 
 ### title
 
-The title of the step that typically describes it.
+步骤的标题，通常用于描述该步骤。

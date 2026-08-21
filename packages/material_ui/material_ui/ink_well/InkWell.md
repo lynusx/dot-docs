@@ -3,47 +3,47 @@ title: InkWell
 slug: InkWell-class
 ---
 
-A rectangular area of a [Material] that responds to touch.
+[Material] 中响应触摸的一块矩形区域。
 
-For a variant of this widget that does not clip splashes, see [InkResponse].
+如果需要一个不裁剪水波纹的变体组件，请参阅 [InkResponse]。
 
-The following diagram shows how an [InkWell] looks when tapped, when using default values.
+下图展示了使用默认值时点击 [InkWell] 的效果。
 
-![The highlight is a rectangle the size of the box.](https://flutter.github.io/assets-for-api-docs/assets/material/ink_well.png)
+![高亮是一个与方框大小相同的矩形。](https://flutter.github.io/assets-for-api-docs/assets/material/ink_well.png)
 
-The [InkWell] widget must have a [Material] widget as an ancestor. The [Material] widget is where the ink reactions are actually painted. This matches the Material Design premise wherein the [Material] is what is actually reacting to touches by spreading ink.
+[InkWell] 组件的祖先节点中必须有一个 [Material] 组件。墨水反馈实际上就绘制在这个 [Material] 组件上。这与 Material Design 的设计理念相符：正是 [Material] 本身通过扩散墨水来响应触摸。
 
-If a Widget uses this class directly, it should include the following line at the top of its build function to call [debugCheckHasMaterial]:
+如果某个组件直接使用此类，应在其 build 函数的开头加入以下这行代码，以调用 [debugCheckHasMaterial]：
 
 ```dart
 assert(debugCheckHasMaterial(context));
 ```
 
-## Troubleshooting
+## 疑难排解
 
-### The ink splashes aren't visible!
+### 水波纹不可见！
 
-If there is an opaque graphic, e.g. painted using a [Container], [Image], or [DecoratedBox], between the [Material] widget and the [InkWell] widget, then the splash won't be visible because it will be under the opaque graphic. This is because ink splashes draw on the underlying [Material] itself, as if the ink was spreading inside the material.
+如果在 [Material] 组件和 [InkWell] 组件之间存在不透明的图形（例如使用 [Container]、[Image] 或 [DecoratedBox] 绘制），那么水波纹将不可见，因为它会被这个不透明图形遮挡。这是因为水波纹是绘制在底层的 [Material] 本身上的，就像墨水在材质内部扩散一样。
 
-The [Ink] widget can be used as a replacement for [Image], [Container], or [DecoratedBox] to ensure that the image or decoration also paints in the [Material] itself, below the ink.
+可以用 [Ink] 组件替代 [Image]、[Container] 或 [DecoratedBox]，以确保图像或装饰同样绘制在 [Material] 本身上，位于墨水层的下方。
 
-If this is not possible for some reason, e.g. because you are using an opaque [CustomPaint] widget, alternatively consider using a second [Material] above the opaque widget but below the [InkWell] (as an ancestor to the ink well). The [MaterialType.transparency] material kind can be used for this purpose.
+如果由于某些原因无法这样做，例如正在使用不透明的 [CustomPaint] 组件，可以考虑改用第二个 [Material]，将其置于不透明组件之上、[InkWell] 之下（作为水波纹响应区的祖先节点）。可以使用 [MaterialType.transparency] 这种材质类型来实现这一点。
 
-### InkWell isn't clipping properly
+### InkWell 裁剪不正常
 
-If you want to clip an InkWell or any [Ink] widgets you need to keep in mind that the [Material] that the Ink will be printed on is responsible for clipping. This means you can't wrap the [Ink] widget in a clipping widget directly, since this will leave the [Material] not clipped (and by extension the printed [Ink] widgets as well).
+如果想要裁剪一个 InkWell 或任何 [Ink] 组件，需要注意实际负责裁剪的是墨水将被绘制到的那个 [Material]。这意味着不能直接用一个裁剪组件包裹 [Ink] 组件，因为这样会导致 [Material]（以及随之绘制的 [Ink] 组件）未被裁剪。
 
-An easy solution is to deliberately wrap the [Ink] widgets you want to clip in a [Material], and wrap that in a clipping widget instead. See [Ink] for an example.
+一个简单的解决办法是有意用 [Material] 包裹想要裁剪的 [Ink] 组件，再用裁剪组件包裹这个 [Material]。示例参见 [Ink]。
 
-### The ink splashes don't track the size of an animated container
+### 水波纹没有跟随动画容器的尺寸变化
 
-If the size of an InkWell's [Material] ancestor changes while the InkWell's splashes are expanding, you may notice that the splashes aren't clipped correctly. This can't be avoided.
+如果 InkWell 的 [Material] 祖先节点在水波纹扩大过程中改变了尺寸，可能会发现水波纹的裁剪不正确。这一点是无法避免的。
 
-An example of this situation is as follows:
+以下是这种情况的一个示例：
 
 <callout-box>
 
-Tap the container to cause it to grow. Then, tap it again and hold before the widget reaches its maximum size to observe the clipped ink splash.
+点击容器使其变大。然后，在组件达到最大尺寸之前再次点击并按住，观察水波纹被裁剪的效果。
 
 {@macro material_ui.dartpad_guide}
 
@@ -51,13 +51,13 @@ Tap the container to cause it to grow. Then, tap it again and hold before the wi
 
 </callout-box>
 
-An InkWell's splashes will not properly update to conform to changes if the size of its underlying [Material], where the splashes are rendered, changes during animation. You should avoid using InkWells within [Material] widgets that are changing size.
+如果 InkWell 的底层 [Material]（水波纹在其上渲染）在动画过程中改变了尺寸，InkWell 的水波纹将无法正确更新以适配这种变化。应当避免在尺寸会发生变化的 [Material] 组件内使用 InkWell。
 
-See also:
+另请参阅：
 
-- [GestureDetector], for listening for gestures without ink splashes.
-- [ElevatedButton] and [TextButton], two kinds of buttons in Material Design.
-- [InkResponse], a variant of [InkWell] that doesn't force a rectangular shape on the ink reaction.
+- [GestureDetector]（手势检测器），用于在不需要水波纹的情况下监听手势。
+- [ElevatedButton] 和 [TextButton]，Material Design 中的两种按钮。
+- [InkResponse]，[InkWell] 的一种变体，不会强制墨水反馈采用矩形形状。
 
 ## 构造函数
 
@@ -101,6 +101,6 @@ const InkWell({
 })
 ```
 
-Creates an ink well.
+创建一个水波纹响应区。
 
-Must have an ancestor [Material] widget in which to cause ink reactions.
+祖先节点中必须有一个 [Material] 组件，才能触发墨水反馈效果。

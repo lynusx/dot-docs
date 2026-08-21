@@ -3,7 +3,7 @@ title: FabEndOffsetX
 slug: FabEndOffsetX-mixin
 ---
 
-Mixin for an "end" floating action button location, such as [FloatingActionButtonLocation.endDocked].
+用于"末端"浮动操作按钮位置的 Mixin，例如 [FloatingActionButtonLocation.endDocked]。
 
 ## 实例方法
 
@@ -17,4 +17,4 @@ double getOffsetX(
 ```
 
 override
-Calculates x-offset for end-aligned [FloatingActionButtonLocation]s.
+计算末端对齐的 [FloatingActionButtonLocation] 的 x 轴偏移量。

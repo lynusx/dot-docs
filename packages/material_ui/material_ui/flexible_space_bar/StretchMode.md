@@ -3,18 +3,18 @@ title: StretchMode
 slug: StretchMode-enum
 ---
 
-The stretching effect while the space bar stretches beyond its full size.
+空间栏拉伸超出其完整尺寸时的拉伸效果。
 
 ## 枚举值
 
 ### zoomBackground
 
-The background widget will expand to fill the extra space.
+背景组件将扩展以填充多余的空间。
 
 ### blurBackground
 
-The background will blur using a [ui.ImageFilter.blur] effect.
+背景将使用 [ui.ImageFilter.blur] 效果进行模糊处理。
 
 ### fadeTitle
 
-The title will fade away as the user over-scrolls.
+当用户过度滚动时，标题将逐渐淡出。

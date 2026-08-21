@@ -3,9 +3,9 @@ title: RangeLabels
 slug: RangeLabels-class
 ---
 
-Object for setting range slider label values that appear in the value indicator for each thumb.
+用于设置在每个滑块的值指示器中显示的范围滑块标签值的对象。
 
-Used in combination with [SliderThemeData.showValueIndicator] to display labels above the thumbs.
+与 [SliderThemeData.showValueIndicator] 配合使用,在滑块上方显示标签。
 
 ## 构造函数
 
@@ -15,18 +15,18 @@ Used in combination with [SliderThemeData.showValueIndicator] to display labels 
 const RangeLabels(String start, String end)
 ```
 
-Creates pair of start and end labels.
+创建一对起始和结束标签。
 
 ## 实例属性
 
 ### end
 
-The label of the end thumb.
+结束滑块的标签。
 
-For LTR text direction, the end is the right thumb, and for RTL text direction, the end is the left thumb.
+在从左到右(LTR)文本方向下,结束滑块是右侧的滑块;在从右到左(RTL)文本方向下,结束滑块是左侧的滑块。
 
 ### start
 
-The label of the start thumb.
+起始滑块的标签。
 
-For LTR text direction, the start is the left thumb, and for RTL text direction, the start is the right thumb.
+在从左到右(LTR)文本方向下,起始滑块是左侧的滑块;在从右到左(RTL)文本方向下,起始滑块是右侧的滑块。

@@ -11,6 +11,6 @@ typedef SuggestionsBuilder =
     )
 ```
 
-Signature for a function that creates a [Widget] to build the suggestion list based on the input in the search bar.
+创建一个 [Widget]、根据搜索栏中的输入内容构建建议列表的函数签名。
 
-The `controller` callback provided to [SearchAnchor.suggestionsBuilder] can be used to close the search view and control the editable field on the view.
+传给 [SearchAnchor.suggestionsBuilder] 的 `controller` 回调可用于关闭搜索视图，并控制视图中的可编辑字段。

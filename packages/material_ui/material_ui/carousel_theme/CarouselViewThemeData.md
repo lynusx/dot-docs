@@ -3,18 +3,18 @@ title: CarouselViewThemeData
 slug: CarouselViewThemeData-class
 ---
 
-Defines default property values for descendant [CarouselView] widgets.
+定义后代 [CarouselView] 组件的默认属性值。
 
-Descendant widgets obtain the current [CarouselViewThemeData] object using [CarouselViewTheme.of]. Instances of [CarouselViewThemeData] can be customized with [CarouselViewThemeData.copyWith].
+后代组件通过 [CarouselViewTheme.of] 获取当前的 [CarouselViewThemeData] 对象。可以使用 [CarouselViewThemeData.copyWith] 自定义 [CarouselViewThemeData] 实例。
 
-Typically a [CarouselViewThemeData] is specified as part of the overall [Theme] with [ThemeData.carouselViewTheme].
+通常，[CarouselViewThemeData] 是通过 [ThemeData.carouselViewTheme] 作为整体 [Theme] 的一部分来指定的。
 
-All [CarouselViewThemeData] properties are `null` by default. When null, the [CarouselView] will provide its own defaults.
+[CarouselViewThemeData] 的所有属性默认均为 `null`。为 null 时，[CarouselView] 会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [CarouselViewTheme], an [InheritedWidget] that propagates the theme to its descendants.
-- [ThemeData], which describes the overall theme information for the application.
+- [CarouselViewTheme]，一个将主题传播给其后代的 [InheritedWidget]。
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -31,7 +31,7 @@ const CarouselViewThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.carouselViewTheme].
+创建一个可用于 [ThemeData.carouselViewTheme] 的主题。
 
 ## 静态方法
 
@@ -45,7 +45,7 @@ CarouselViewThemeData lerp(
 )
 ```
 
-Linearly interpolate between two carousel themes.
+在两个轮播图主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -53,43 +53,43 @@ Linearly interpolate between two carousel themes.
 
 ### backgroundColor
 
-The background color for each carousel item.
+每个轮播图项的背景色。
 
-Overrides the default value for [CarouselView.backgroundColor].
+覆盖 [CarouselView.backgroundColor] 的默认值。
 
 ### elevation
 
-The z-coordinate of each carousel item.
+每个轮播图项的 z 坐标。
 
-This controls the size of the shadow below the carousel.
+它控制轮播图下方阴影的大小。
 
-Overrides the default value for [CarouselView.elevation].
+覆盖 [CarouselView.elevation] 的默认值。
 
 ### itemClipBehavior
 
-The clip behavior for each carousel item.
+每个轮播图项的裁剪行为。
 
-The item content will be clipped (or not) according to this option. Refer to the [Clip] enum for more details on the different clip options.
+项目内容会根据此选项被裁剪（或不裁剪）。有关不同裁剪选项的更多详情，请参阅 [Clip] 枚举。
 
-Overrides the default value for [CarouselView.itemClipBehavior].
+覆盖 [CarouselView.itemClipBehavior] 的默认值。
 
 ### overlayColor
 
-The highlight color to indicate the carousel items are in pressed, hovered or focused states.
+用于表示轮播图项处于按下、悬停或聚焦状态的高亮颜色。
 
-Overrides the default value for [CarouselView.overlayColor].
+覆盖 [CarouselView.overlayColor] 的默认值。
 
 ### padding
 
-The amount of space to surround each carousel item with.
+围绕每个轮播图项的空白间距量。
 
-Overrides the default value for [CarouselView.padding].
+覆盖 [CarouselView.padding] 的默认值。
 
 ### shape
 
-The shape of the carousel item's [Material].
+轮播图项的 [Material] 的形状。
 
-Overrides the default value for [CarouselView.shape].
+覆盖 [CarouselView.shape] 的默认值。
 
 ## 实例方法
 
@@ -106,4 +106,5 @@ CarouselViewThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。
+</content>

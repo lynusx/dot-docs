@@ -3,33 +3,33 @@ title: PopupMenuButton
 slug: PopupMenuButton-class
 ---
 
-Displays a menu when pressed and calls [onSelected] when the menu is dismissed because an item was selected. The value passed to [onSelected] is the value of the selected menu item.
+按下时显示一个菜单，当因选中某个菜单项而使菜单被关闭时调用 [onSelected]。传给 [onSelected] 的值是所选菜单项的值。
 
-One of [child] or [icon] may be provided, but not both. If [icon] is provided, then [PopupMenuButton] behaves like an [IconButton].
+可以提供 [child] 或 [icon] 中的一个，但不能同时提供两者。如果提供了 [icon]，则 [PopupMenuButton] 的行为类似于 [IconButton]。
 
-If both are null, then a standard overflow icon is created (depending on the platform).
+如果两者都为 null，则会创建一个标准的溢出图标（具体取决于平台）。
 
-## Updating to [MenuAnchor]
+## 迁移到 [MenuAnchor]
 
-There is a Material 3 component, [MenuAnchor] that is preferred for applications that are configured for Material 3 (see [ThemeData.useMaterial3]). The [MenuAnchor] widget's visuals are a little bit different, see the Material 3 spec at <https://m3.material.io/components/menus/guidelines> for more details.
+对于配置为 Material 3 的应用程序（参见 [ThemeData.useMaterial3]），推荐使用 Material 3 组件 [MenuAnchor]。[MenuAnchor] 组件的视觉效果略有不同，详情请参阅 Material 3 规范：<https://m3.material.io/components/menus/guidelines>。
 
-The [MenuAnchor] widget's API is also slightly different. [MenuAnchor]'s were built to be lower level interface for creating menus that are displayed from an anchor.
+[MenuAnchor] 组件的 API 也略有不同。[MenuAnchor] 的设计目标是提供一个更底层的接口，用于创建从某个锚点显示的菜单。
 
-There are a few steps you would take to migrate from [PopupMenuButton] to [MenuAnchor]:
+从 [PopupMenuButton] 迁移到 [MenuAnchor] 需要经过以下几个步骤：
 
-1. Instead of using the [PopupMenuButton.itemBuilder] to build a list of [PopupMenuEntry]s, you would use the [MenuAnchor.menuChildren] which takes a list of [Widget]s. Usually, you would use a list of [MenuItemButton]s as shown in the example below.
+1. 不再使用 [PopupMenuButton.itemBuilder] 构建 [PopupMenuEntry] 列表，而是使用接受 [Widget] 列表的 [MenuAnchor.menuChildren]。通常会使用一组 [MenuItemButton]，如下面的示例所示。
 
-2. Instead of using the [PopupMenuButton.onSelected] callback, you would set individual callbacks for each of the [MenuItemButton]s using the [MenuItemButton.onPressed] property.
+2. 不再使用 [PopupMenuButton.onSelected] 回调，而是通过 [MenuItemButton.onPressed] 属性为每个 [MenuItemButton] 分别设置回调。
 
-3. To anchor the [MenuAnchor] to a widget, you would use the [MenuAnchor.builder] to return the widget of choice - usually a [TextButton] or an [IconButton].
+3. 要将 [MenuAnchor] 锚定到某个组件上，需要使用 [MenuAnchor.builder] 返回所选的组件——通常是 [TextButton] 或 [IconButton]。
 
-4. You may want to style the [MenuItemButton]s, see the [MenuItemButton] documentation for details.
+4. 可能需要为 [MenuItemButton] 设置样式，详情请参阅 [MenuItemButton] 文档。
 
-Use the sample below for an example of migrating from [PopupMenuButton] to [MenuAnchor].
+以下示例展示了如何从 [PopupMenuButton] 迁移到 [MenuAnchor]。
 
 <callout-box>
 
-This example shows a menu with three items, selecting between an enum's values and setting a `selectedMenu` field based on the selection.
+此示例展示了一个包含三个菜单项的菜单，可以在一个枚举的取值之间进行选择，并根据所选内容设置 `selectedMenu` 字段。
 
 {@macro material_ui.dartpad_guide}
 
@@ -39,7 +39,7 @@ This example shows a menu with three items, selecting between an enum's values a
 
 <callout-box>
 
-This example shows how to migrate the above to a [MenuAnchor].
+此示例展示了如何将上述示例迁移为 [MenuAnchor]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -49,7 +49,7 @@ This example shows how to migrate the above to a [MenuAnchor].
 
 <callout-box>
 
-This sample shows the creation of a popup menu, as described in: https://m3.material.io/components/menus/overview
+此示例展示了弹出菜单的创建方式，具体描述参见：https://m3.material.io/components/menus/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -59,7 +59,7 @@ This sample shows the creation of a popup menu, as described in: https://m3.mate
 
 <callout-box>
 
-This sample showcases how to override the [PopupMenuButton] animation curves and duration using [AnimationStyle].
+此示例展示了如何使用 [AnimationStyle] 覆盖 [PopupMenuButton] 的动画曲线和持续时间。
 
 {@macro material_ui.dartpad_guide}
 
@@ -67,12 +67,12 @@ This sample showcases how to override the [PopupMenuButton] animation curves and
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [PopupMenuItem], a popup menu entry for a single value.
-- [PopupMenuDivider], a popup menu entry that is just a horizontal line.
-- [CheckedPopupMenuItem], a popup menu item with a checkmark.
-- [showMenu], a method to dynamically show a popup menu at a given location.
+- [PopupMenuItem]，表示单个值的弹出菜单项。
+- [PopupMenuDivider]，仅显示为一条水平线的弹出菜单项。
+- [CheckedPopupMenuItem]，带有选中标记的弹出菜单项。
+- [showMenu]，一个用于在指定位置动态显示弹出菜单的方法。
 
 ## 构造函数
 
@@ -114,39 +114,39 @@ const PopupMenuButton({
 })
 ```
 
-Creates a button that shows a popup menu.
+创建一个显示弹出菜单的按钮。
 
 ## 实例属性
 
 ### borderRadius
 
-The border radius for the [InkWell] that wraps the [child].
+包裹 [child] 的 [InkWell] 的圆角半径。
 
-Defaults to null, which indicates no border radius should be applied.
+默认值为 null，表示不应用圆角。
 
 ### child
 
-If provided, [child] is the widget used for this button and the button will utilize an [InkWell] for taps.
+如果提供，[child] 是此按钮所使用的组件，按钮将利用 [InkWell] 实现点击效果。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-The [clipBehavior] argument is used the clip shape of the menu.
+[clipBehavior] 参数用于确定菜单的裁剪形状。
 
-Defaults to [Clip.none].
+默认值为 [Clip.none]。
 
 ### color
 
-If provided, the background color used for the menu.
+如果提供，用作菜单的背景颜色。
 
-If this property is null, then [PopupMenuThemeData.color] is used. If [PopupMenuThemeData.color] is also null, then [ThemeData.cardColor] is used in Material 2. In Material3, defaults to [ColorScheme.surfaceContainer].
+如果此属性为 null，则使用 [PopupMenuThemeData.color]。如果 [PopupMenuThemeData.color] 也为 null，则在 Material 2 中使用 [ThemeData.cardColor]，在 Material 3 中默认使用 [ColorScheme.surfaceContainer]。
 
 ### constraints
 
-Optional size constraints for the menu.
+菜单的可选尺寸约束。
 
-When unspecified, defaults to:
+如果未指定，默认值为：
 
 ```dart
 const BoxConstraints(
@@ -155,170 +155,170 @@ const BoxConstraints(
 )
 ```
 
-The default constraints ensure that the menu width matches maximum width recommended by the Material Design guidelines. Specifying this parameter enables creation of menu wider than the default maximum width.
+此默认约束确保菜单宽度符合 Material Design 规范建议的最大宽度。指定此参数可以创建比默认最大宽度更宽的菜单。
 
 ### elevation
 
-The z-coordinate at which to place the menu when open. This controls the size of the shadow below the menu.
+菜单打开时所处的 z 轴坐标，用于控制菜单下方阴影的大小，即阴影高度（elevation）。
 
-Defaults to 8, the appropriate elevation for popup menus.
+默认值为 8，是弹出菜单的适当阴影高度。
 
 ### enableFeedback
 
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到的手势是否应提供声音和（或）触感反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如在 Android 上，启用反馈后点击会产生咔哒声，长按会产生短促振动。
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台专属的反馈。
 
 ### enabled
 
-Whether this popup menu button is interactive.
+此弹出菜单按钮是否可交互。
 
-Defaults to true.
+默认值为 true。
 
-If true, the button will respond to presses by displaying the menu.
+如果为 true，按下按钮会响应并显示菜单。
 
-If false, the button is styled with the disabled color from the current [Theme] and will not respond to presses or show the popup menu and [onSelected], [onCanceled] and [itemBuilder] will not be called.
+如果为 false，按钮会使用当前 [Theme] 的禁用颜色进行样式设置，不会响应按下操作，也不会显示弹出菜单，[onSelected]、[onCanceled] 和 [itemBuilder] 也不会被调用。
 
-This can be useful in situations where the app needs to show the button, but doesn't currently have anything to show in the menu.
+这在应用需要显示该按钮、但当前菜单中没有任何内容可显示的情况下很有用。
 
 ### icon
 
-If provided, the [icon] is used for this button and the button will behave like an [IconButton].
+如果提供，[icon] 会用于此按钮，按钮的行为会类似于 [IconButton]。
 
 ### iconColor
 
-If provided, this color is used for the button icon.
+如果提供，此颜色会用于按钮图标。
 
-If this property is null, then [PopupMenuThemeData.iconColor] is used. If [PopupMenuThemeData.iconColor] is also null then defaults to [IconThemeData.color].
+如果此属性为 null，则使用 [PopupMenuThemeData.iconColor]。如果 [PopupMenuThemeData.iconColor] 也为 null，则默认使用 [IconThemeData.color]。
 
 ### iconSize
 
-If provided, the size of the [Icon].
+如果提供，指定 [Icon] 的大小。
 
-If this property is null, then [IconThemeData.size] is used. If [IconThemeData.size] is also null, then default size is 24.0 pixels.
+如果此属性为 null，则使用 [IconThemeData.size]。如果 [IconThemeData.size] 也为 null，则默认大小为 24.0 像素。
 
 ### initialValue
 
-The value of the menu item, if any, that should be highlighted when the menu opens.
+菜单打开时应高亮显示的菜单项的值（如果有）。
 
 ### itemBuilder
 
-Called when the button is pressed to create the items to show in the menu.
+按下按钮时调用，用于创建菜单中要显示的菜单项。
 
 ### menuPadding
 
-If provided, menu padding is used for empty space around the outside of the popup menu.
+如果提供，menuPadding 用于弹出菜单外部的空白间距。
 
-If this property is null, then [PopupMenuThemeData.menuPadding] is used. If [PopupMenuThemeData.menuPadding] is also null, then vertical padding of 8 pixels is used.
+如果此属性为 null，则使用 [PopupMenuThemeData.menuPadding]。如果 [PopupMenuThemeData.menuPadding] 也为 null，则使用 8 像素的垂直内边距。
 
 ### offset
 
-The offset is applied relative to the initial position set by the [position].
+此偏移量是相对于 [position] 所设置的初始位置施加的。
 
-When not set, the offset defaults to [Offset.zero].
+如果未设置，偏移量默认使用 [Offset.zero]。
 
 ### onCanceled
 
-Called when the user dismisses the popup menu without selecting an item.
+用户在未选择任何菜单项的情况下关闭弹出菜单时调用。
 
-If the user selects a value, [onSelected] is called instead.
+如果用户选择了某个值，则改为调用 [onSelected]。
 
 ### onOpened
 
-Called when the popup menu is shown.
+弹出菜单显示时调用。
 
 ### onSelected
 
-Called when the user selects a value from the popup menu created by this button.
+用户从此按钮创建的弹出菜单中选择某个值时调用。
 
-If the popup menu is dismissed without selecting a value, [onCanceled] is called instead.
+如果弹出菜单在未选择任何值的情况下被关闭，则改为调用 [onCanceled]。
 
 ### padding
 
-Matches IconButton's 8 dps padding by default. In some cases, notably where this button appears as the trailing element of a list item, it's useful to be able to set the padding to zero.
+默认与 IconButton 的 8 dp 内边距一致。在某些情况下，特别是此按钮作为列表项尾部元素出现时，能够将内边距设为 0 会很有用。
 
 ### popUpAnimationStyle
 
-Used to override the default animation curves and durations of the popup menu's open and close transitions.
+用于覆盖弹出菜单打开和关闭过渡的默认动画曲线和持续时间。
 
-If [AnimationStyle.curve] is provided, it will be used to override the default popup animation curve. Otherwise, defaults to [Curves.linear].
+如果提供了 [AnimationStyle.curve]，会用它覆盖默认的弹出动画曲线；否则默认使用 [Curves.linear]。
 
-If [AnimationStyle.reverseCurve] is provided, it will be used to override the default popup animation reverse curve. Otherwise, defaults to `Interval(0.0, 2.0 / 3.0)`.
+如果提供了 [AnimationStyle.reverseCurve]，会用它覆盖默认的弹出动画反向曲线；否则默认使用 `Interval(0.0, 2.0 / 3.0)`。
 
-If [AnimationStyle.duration] is provided, it will be used to override the default popup animation duration. Otherwise, defaults to 300ms.
+如果提供了 [AnimationStyle.duration]，会用它覆盖默认的弹出动画持续时间；否则默认为 300 毫秒。
 
-To disable the theme animation, use [AnimationStyle.noAnimation].
+要禁用主题动画，请使用 [AnimationStyle.noAnimation]。
 
-If this is null, then the default animation will be used.
+如果此属性为 null，则使用默认动画。
 
 ### position
 
-Whether the popup menu is positioned over or under the popup menu button.
+弹出菜单是位于弹出菜单按钮的上方还是下方。
 
-[offset] is used to change the position of the popup menu relative to the position set by this parameter.
+[offset] 用于相对此参数设置的位置来改变弹出菜单的位置。
 
-If this property is `null`, then [PopupMenuThemeData.position] is used. If [PopupMenuThemeData.position] is also `null`, then the position defaults to [PopupMenuPosition.over] which makes the popup menu appear directly over the button that was used to create it.
+如果此属性为 `null`，则使用 [PopupMenuThemeData.position]。如果 [PopupMenuThemeData.position] 也为 `null`，则位置默认使用 [PopupMenuPosition.over]，使弹出菜单直接显示在用于创建它的按钮上方。
 
 ### requestFocus
 
-Whether to request focus when the menu appears.
+菜单出现时是否请求焦点。
 
-If null, [Navigator.requestFocus] will be used instead.
+如果为 null，则改用 [Navigator.requestFocus]。
 
 ### routeSettings
 
-Optional route settings for the menu.
+菜单的可选路由设置。
 
-See [RouteSettings] for details.
+详情请参阅 [RouteSettings]。
 
 ### shadowColor
 
-The color used to paint the shadow below the menu.
+用于绘制菜单下方阴影的颜色。
 
-If null then the ambient [PopupMenuThemeData.shadowColor] is used. If that is null too, then the overall theme's [ThemeData.shadowColor] (default black) is used.
+如果为 null，则使用所处环境中的 [PopupMenuThemeData.shadowColor]。如果该值也为 null，则使用整体主题的 [ThemeData.shadowColor]（默认黑色）。
 
 ### shape
 
-If provided, the shape used for the menu.
+如果提供，用作菜单的形状。
 
-If this property is null, then [PopupMenuThemeData.shape] is used. If [PopupMenuThemeData.shape] is also null, then the default shape for [MaterialType.card] is used. This default shape is a rectangle with rounded edges of BorderRadius.circular(2.0).
+如果此属性为 null，则使用 [PopupMenuThemeData.shape]。如果 [PopupMenuThemeData.shape] 也为 null，则使用 [MaterialType.card] 的默认形状。此默认形状是一个圆角矩形，圆角为 BorderRadius.circular(2.0)。
 
 ### splashRadius
 
-The splash radius.
+水波纹的半径。
 
-If null, default splash radius of [InkWell] or [IconButton] is used.
+如果为 null，则使用 [InkWell] 或 [IconButton] 的默认水波纹半径。
 
 ### style
 
-Customizes this icon button's appearance.
+自定义此图标按钮的外观。
 
-The [style] is only used for Material 3 [IconButton]s. If [ThemeData.useMaterial3] is set to true, [style] is preferred for icon button customization, and any parameters defined in [style] will override the same parameters in [IconButton].
+[style] 仅用于 Material 3 的 [IconButton]。如果 [ThemeData.useMaterial3] 设为 true，则优先使用 [style] 自定义图标按钮外观，[style] 中定义的任何参数都会覆盖 [IconButton] 中的同名参数。
 
-Null by default.
+默认值为 null。
 
 ### surfaceTintColor
 
-The color used as an overlay on [color] to indicate elevation.
+用作 [color] 之上叠加层的颜色，用于表示阴影高度。
 
-This is not recommended for use. [Material 3 spec](https://m3.material.io/styles/color/the-color-system/color-roles) introduced a set of tone-based surfaces and surface containers in its [ColorScheme], which provide more flexibility. The intention is to eventually remove surface tint color from the framework.
+不建议使用此属性。[Material 3 规范](https://m3.material.io/styles/color/the-color-system/color-roles) 在其 [ColorScheme] 中引入了一套基于色调的表面和表面容器，提供了更强的灵活性。框架的目标是最终从中移除表面色调（surface tint color）。
 
-If null, [PopupMenuThemeData.surfaceTintColor] is used. If that is also null, the default value is [Colors.transparent].
+如果为 null，则使用 [PopupMenuThemeData.surfaceTintColor]。如果该值也为 null，则默认值为 [Colors.transparent]。
 
-See [Material.surfaceTintColor] for more details on how this overlay is applied.
+有关此叠加层如何应用的更多详情，请参阅 [Material.surfaceTintColor]。
 
 ### tooltip
 
-Text that describes the action that will occur when the button is pressed.
+描述按下按钮后将发生的操作的文本。
 
-This text is displayed when the user long-presses on the button and is used for accessibility.
+此文本会在用户长按按钮时显示，并用于无障碍访问。
 
 ### useRootNavigator
 
-Used to determine whether to push the menu to the [Navigator] furthest from or nearest to the given `context`.
+用于确定是将菜单推入距离给定 `context` 最远还是最近的 [Navigator]。
 
-Defaults to false.
+默认值为 false。

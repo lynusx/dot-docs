@@ -3,39 +3,39 @@ title: DropdownButton
 slug: DropdownButton-class
 ---
 
-A Material Design button for selecting from a list of items.
+一个用于从列表中选择项目的 Material Design 按钮。
 
-A dropdown button lets the user select from a number of items. The button shows the currently selected item as well as an arrow that opens a menu for selecting another item.
+下拉按钮让用户从多个项目中进行选择。该按钮显示当前选中的项目，以及一个用于打开菜单以选择其他项目的箭头。
 
-## Updating to [DropdownMenu]
+## 迁移到 [DropdownMenu]
 
-There is a Material 3 version of this component, [DropdownMenu] that is preferred for applications that are configured for Material 3 (see [ThemeData.useMaterial3]). The [DropdownMenu] widget's visuals are a little bit different, see the Material 3 spec at <https://m3.material.io/components/menus/guidelines> for more details.
+此组件有一个 Material 3 版本 [DropdownMenu]，对于配置为使用 Material 3（参见 [ThemeData.useMaterial3]）的应用，更推荐使用它。[DropdownMenu] 组件的视觉效果略有不同，更多详情参见 Material 3 规范：<https://m3.material.io/components/menus/guidelines>。
 
-The [DropdownMenu] widget's API is also slightly different. To update from [DropdownButton] to [DropdownMenu], you will need to make the following changes:
+[DropdownMenu] 组件的 API 也略有不同。要从 [DropdownButton] 迁移到 [DropdownMenu]，需要做以下改动：
 
-1. Instead of using [DropdownButton.items], which takes a list of [DropdownMenuItem]s, use [DropdownMenu.dropdownMenuEntries], which takes a list of [DropdownMenuEntry]'s.
+1. 不再使用接受 [DropdownMenuItem] 列表的 [DropdownButton.items]，而是使用接受 [DropdownMenuEntry] 列表的 [DropdownMenu.dropdownMenuEntries]。
 
-2. Instead of using [DropdownButton.onChanged], use [DropdownMenu.onSelected], which is also a callback that is called when the user selects an entry.
+2. 不再使用 [DropdownButton.onChanged]，而是使用 [DropdownMenu.onSelected]，这同样是一个在用户选择某一项时被调用的回调。
 
-3. In [DropdownMenu] it is not required to track the current selection in your app's state. So, instead of tracking the current selection in the [DropdownButton.value] property, you can set the [DropdownMenu.initialSelection] property to the item that should be selected before there is any user action.
+3. 在 [DropdownMenu] 中，不需要在应用状态中追踪当前选中项。因此，不必在 [DropdownButton.value] 属性中追踪当前选中项，而是可以将 [DropdownMenu.initialSelection] 属性设置为用户执行任何操作之前应被选中的项目。
 
-4. You may also need to make changes to the styling of the [DropdownMenu], see the properties in the [DropdownMenu] constructor for more details.
+4. 可能还需要调整 [DropdownMenu] 的样式，详情参见 [DropdownMenu] 构造函数中的属性。
 
-See the sample below for an example of migrating from [DropdownButton] to [DropdownMenu].
+有关从 [DropdownButton] 迁移到 [DropdownMenu] 的示例，参见下面的示例代码。
 
-## Using [DropdownButton]
+## 使用 [DropdownButton]
 
-Learn more about [DropdownButton] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=ZzQ_PWrFihg).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=ZzQ_PWrFihg) 上了解更多有关 [DropdownButton] 的信息。
 
-One ancestor must be a [Material] widget and typically this is provided by the app's [Scaffold].
+其中一个祖先必须是 [Material] 组件，通常由应用的 [Scaffold] 提供。
 
-The type `T` is the type of the [value] that each dropdown item represents. All the entries in a given menu must represent values with consistent types. Typically, an enum is used. Each [DropdownMenuItem] in [items] must be specialized with that same type argument.
+类型 `T` 是每个下拉项所代表 [value] 的类型。给定菜单中的所有条目必须表示类型一致的值。通常使用枚举。[items] 中的每个 [DropdownMenuItem] 都必须使用相同的类型参数进行特化。
 
-The [onChanged] callback should update a state variable that defines the dropdown's value. It should also call [State.setState] to rebuild the dropdown with the new value.
+[onChanged] 回调应更新定义下拉框值的状态变量，还应调用 [State.setState]，以使用新值重建下拉框。
 
 <callout-box>
 
-This sample shows a [DropdownButton] with a large arrow icon, purple text style, and bold purple underline, whose value is one of "One", "Two", "Three", or "Four".
+此示例展示了一个带有大箭头图标、紫色文本样式和粗体紫色下划线的 [DropdownButton]，其值为“One”“Two”“Three”或“Four”之一。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/dropdown_button.png)
 
@@ -45,11 +45,11 @@ This sample shows a [DropdownButton] with a large arrow icon, purple text style,
 
 </callout-box>
 
-If the [onChanged] callback is null or the list of [items] is null then the dropdown button will be disabled, i.e. its arrow will be displayed in grey and it will not respond to input. A disabled button will display the [disabledHint] widget if it is non-null. However, if [disabledHint] is null and [hint] is non-null, the [hint] widget will instead be displayed.
+如果 [onChanged] 回调为 null，或者 [items] 列表为 null，则下拉按钮将被禁用，即其箭头会以灰色显示，且不响应输入。禁用的按钮如果 [disabledHint] 非空，则会显示该组件。但如果 [disabledHint] 为 null 且 [hint] 非空，则会改为显示 [hint] 组件。
 
 <callout-box>
 
-This sample shows how you would rewrite the above [DropdownButton] to use the [DropdownMenu].
+此示例展示了如何将上面的 [DropdownButton] 改写为使用 [DropdownMenu]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -57,12 +57,12 @@ This sample shows how you would rewrite the above [DropdownButton] to use the [D
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [DropdownButtonFormField], which integrates with the [Form] widget.
-- [DropdownMenuItem], the class used to represent the [items].
-- [DropdownButtonHideUnderline], which prevents its descendant dropdown buttons from displaying their underlines.
-- [ElevatedButton], [TextButton], ordinary buttons that trigger a single action.
+- [DropdownButtonFormField]，与 [Form] 组件集成。
+- [DropdownMenuItem]，用于表示 [items] 的类。
+- [DropdownButtonHideUnderline]，阻止其后代下拉按钮显示下划线。
+- [ElevatedButton]、[TextButton]，触发单个操作的普通按钮。
 - <https://material.io/design/components/menus.html#dropdown-menu>
 
 ## 构造函数
@@ -105,28 +105,28 @@ DropdownButton({
 })
 ```
 
-Creates a dropdown button.
+创建一个下拉按钮。
 
-The [items] must have distinct values. If [value] isn't null then it must be equal to one of the [DropdownMenuItem] values. If [items] or [onChanged] is null, the button will be disabled, the down arrow will be greyed out.
+[items] 中的值必须各不相同。如果 [value] 非 null，则它必须等于某一个 [DropdownMenuItem] 的值。如果 [items] 或 [onChanged] 为 null，按钮将被禁用，向下箭头会显示为灰色。
 
-If [value] is null and the button is enabled, [hint] will be displayed if it is non-null.
+如果 [value] 为 null 且按钮已启用，则会在 [hint] 非空时显示它。
 
-If [value] is null and the button is disabled, [disabledHint] will be displayed if it is non-null. If [disabledHint] is null, then [hint] will be displayed if it is non-null.
+如果 [value] 为 null 且按钮已禁用，则会在 [disabledHint] 非空时显示它。如果 [disabledHint] 为 null，则会在 [hint] 非空时显示它。
 
-The [dropdownColor] argument specifies the background color of the dropdown when it is open. If it is null, the current theme's [ThemeData.canvasColor] will be used instead.
+[dropdownColor] 参数指定下拉框打开时的背景颜色。如果为 null，将改为使用当前主题的 [ThemeData.canvasColor]。
 
 ## 实例属性
 
 ### alignment
 
-Defines how the hint or the selected item is positioned within the button.
+定义提示文本或已选中项在按钮内的定位方式。
 
-Defaults to [AlignmentDirectional.centerStart].
+默认值为 [AlignmentDirectional.centerStart]。
 
-See also:
+另请参阅：
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+- [Alignment]，一个包含便捷常量的类，通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional]，与 [Alignment] 类似，用于指定相对文本方向的对齐方式。
 
 ### autofocus
 
@@ -134,57 +134,57 @@ See also:
 
 ### barrierDismissible
 
-Determines whether tapping outside the dropdown will close it.
+决定点击下拉框外部是否会关闭它。
 
-Defaults to `true`.
+默认值为 `true`。
 
 ### borderRadius
 
-Defines the corner radii of the menu's rounded rectangle shape.
+定义菜单圆角矩形形状的圆角半径。
 
 ### disabledHint
 
-A preferred placeholder widget that is displayed when the dropdown is disabled.
+下拉框禁用时显示的首选占位组件。
 
-If [value] is null, the dropdown is disabled ([items] or [onChanged] is null), this widget is displayed as a placeholder for the dropdown button's value.
+如果 [value] 为 null，且下拉框已禁用（[items] 或 [onChanged] 为 null），则此组件会作为下拉按钮值的占位符显示。
 
 ### dropdownColor
 
-The background color of the dropdown.
+下拉框的背景颜色。
 
-If it is not provided, the theme's [ThemeData.canvasColor] will be used instead.
+如果未提供，将改为使用主题的 [ThemeData.canvasColor]。
 
 ### dropdownMenuItemMouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the this button's [items].
+鼠标指针进入或悬停在此按钮的 [items] 上时使用的光标。
 
 {@macro material_ui.InkWell.mouseCursor}
 
-If this property is null, [WidgetStateMouseCursor.adaptiveClickable] will be used.
+如果此属性为 null，将使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### elevation
 
-The z-coordinate at which to place the menu when open.
+菜单打开时所处的 z 坐标。
 
-The following elevations have defined shadows: 1, 2, 3, 4, 6, 8, 9, 12, 16, and 24. See [kElevationToShadow].
+以下高度值有对应的预设阴影：1、2、3、4、6、8、9、12、16 和 24。参见 [kElevationToShadow]。
 
-Defaults to 8, the appropriate elevation for dropdown buttons.
+默认值为 8，是下拉按钮适用的高度值。
 
 ### enableFeedback
 
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到的手势是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如在 Android 上，启用反馈后，点击会产生咔嗒声，长按会产生短促振动。
 
-By default, platform-specific feedback is enabled.
+默认启用平台特定的反馈。
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台特定的反馈。
 
 ### focusColor
 
-The color for the button's [Material] when it has the input focus.
+按钮获得输入焦点时，其 [Material] 使用的颜色。
 
 ### focusNode
 
@@ -192,117 +192,117 @@ The color for the button's [Material] when it has the input focus.
 
 ### hint
 
-A placeholder widget that is displayed by the dropdown button.
+下拉按钮显示的占位组件。
 
-If [value] is null and the dropdown is enabled ([items] and [onChanged] are non-null), this widget is displayed as a placeholder for the dropdown button's value.
+如果 [value] 为 null 且下拉框已启用（[items] 和 [onChanged] 均非空），则此组件会作为下拉按钮值的占位符显示。
 
-If [value] is null and the dropdown is disabled and [disabledHint] is null, this widget is used as the placeholder.
+如果 [value] 为 null，下拉框已禁用，且 [disabledHint] 为 null，则此组件会被用作占位符。
 
 ### icon
 
-The widget to use for the drop-down button's icon.
+用于下拉按钮图标的组件。
 
-Defaults to an [Icon] with the [Icons.arrow_drop_down] glyph.
+默认值为使用 [Icons.arrow_drop_down] 字形的 [Icon]。
 
 ### iconDisabledColor
 
-The color of any [Icon] descendant of [icon] if this button is disabled, i.e. if [onChanged] is null.
+当此按钮禁用时（即 [onChanged] 为 null 时），[icon] 后代中任何 [Icon] 的颜色。
 
-Defaults to [MaterialColor.shade400] of [Colors.grey] when the theme's [ThemeData.brightness] is [Brightness.light] and to [Colors.white10] when it is [Brightness.dark]
+当主题的 [ThemeData.brightness] 为 [Brightness.light] 时，默认值为 [Colors.grey] 的 [MaterialColor.shade400]；为 [Brightness.dark] 时，默认值为 [Colors.white10]。
 
 ### iconEnabledColor
 
-The color of any [Icon] descendant of [icon] if this button is enabled, i.e. if [onChanged] is defined.
+当此按钮启用时（即已定义 [onChanged] 时），[icon] 后代中任何 [Icon] 的颜色。
 
-Defaults to [MaterialColor.shade700] of [Colors.grey] when the theme's [ThemeData.brightness] is [Brightness.light] and to [Colors.white70] when it is [Brightness.dark]
+当主题的 [ThemeData.brightness] 为 [Brightness.light] 时，默认值为 [Colors.grey] 的 [MaterialColor.shade700]；为 [Brightness.dark] 时，默认值为 [Colors.white70]。
 
 ### iconSize
 
-The size to use for the drop-down button's down arrow icon button.
+下拉按钮向下箭头图标按钮所使用的大小。
 
-Defaults to 24.0.
+默认值为 24.0。
 
 ### isDense
 
-Reduce the button's height.
+减小按钮的高度。
 
-By default this button's height is the same as its menu items' heights. If isDense is true, the button's height is reduced by about half. This can be useful when the button is embedded in a container that adds its own decorations, like [InputDecorator].
+默认情况下，此按钮的高度与其菜单项的高度相同。如果 isDense 为 true，按钮的高度会减小约一半。当按钮嵌入在带有自身装饰的容器（如 [InputDecorator]）中时，此属性会很有用。
 
 ### isExpanded
 
-Set the dropdown's inner contents to horizontally fill its parent.
+设置下拉框内部内容在水平方向上填满其父级。
 
-By default this button's inner width is the minimum size of its contents. If [isExpanded] is true, the inner width is expanded to fill its surrounding container.
+默认情况下，此按钮的内部宽度是其内容的最小尺寸。如果 [isExpanded] 为 true，内部宽度会扩展以填满其外层容器。
 
 ### itemHeight
 
-If null, then the menu item heights will vary according to each menu item's intrinsic height.
+如果为 null，则菜单项的高度将根据每个菜单项的固有高度而变化。
 
-The default value is [kMinInteractiveDimension], which is also the minimum height for menu items.
+默认值为 [kMinInteractiveDimension]，这也是菜单项的最小高度。
 
-If this value is null and there isn't enough vertical room for the menu, then the menu's initial scroll offset may not align the selected item with the dropdown button. That's because, in this case, the initial scroll offset is computed as if all of the menu item heights were [kMinInteractiveDimension].
+如果此值为 null，且菜单没有足够的垂直空间，则菜单的初始滚动偏移量可能无法使选中项与下拉按钮对齐。这是因为在这种情况下，初始滚动偏移量是按所有菜单项高度均为 [kMinInteractiveDimension] 计算的。
 
 ### items
 
-The list of items the user can select.
+用户可选择的项目列表。
 
-If the [onChanged] callback is null or the list of items is null then the dropdown button will be disabled, i.e. its arrow will be displayed in grey and it will not respond to input.
+如果 [onChanged] 回调为 null，或者项目列表为 null，则下拉按钮将被禁用，即其箭头会以灰色显示，且不响应输入。
 
 ### menuMaxHeight
 
-The maximum height of the menu.
+菜单的最大高度。
 
-The maximum height of the menu must be at least one row shorter than the height of the app's view. This ensures that a tappable area outside of the simple menu is present so the user can dismiss the menu.
+菜单的最大高度必须比应用视图的高度至少少一行的高度。这样可以确保在简单菜单之外存在可点击区域，供用户关闭菜单。
 
-If this property is set above the maximum allowable height threshold mentioned above, then the menu defaults to being padded at the top and bottom of the menu by at one menu item's height.
+如果此属性设置的值超过上述最大允许高度阈值，则菜单默认在顶部和底部各填充一个菜单项高度的内边距。
 
 ### menuWidth
 
-The width of the menu.
+菜单的宽度。
 
-If it is not provided, the width of the menu is the width of the dropdown button.
+如果未提供，菜单的宽度即为下拉按钮的宽度。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over this button.
+鼠标指针进入或悬停在此按钮上时使用的光标。
 
 {@macro material_ui.InkWell.mouseCursor}
 
-If this property is null, [WidgetStateMouseCursor.adaptiveClickable] will be used.
+如果此属性为 null，将使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### onChanged
 
 {@template material_ui.dropdownButton.onChanged}
-Called when the user selects an item.
+用户选择某一项时调用。
 
-If the [onChanged] callback is null or the list of [DropdownButton.items] is null then the dropdown button will be disabled, i.e. its arrow will be displayed in grey and it will not respond to input. A disabled button will display the [DropdownButton.disabledHint] widget if it is non-null. If [DropdownButton.disabledHint] is also null but [DropdownButton.hint] is non-null, [DropdownButton.hint] will instead be displayed.
+如果 [onChanged] 回调为 null，或者 [DropdownButton.items] 列表为 null，则下拉按钮将被禁用，即其箭头会以灰色显示，且不响应输入。禁用的按钮如果 [DropdownButton.disabledHint] 非空，则会显示该组件。如果 [DropdownButton.disabledHint] 也为 null，但 [DropdownButton.hint] 非空，则会改为显示 [DropdownButton.hint]。
 {@endtemplate}
 
 ### onTap
 
-Called when the dropdown button is tapped.
+下拉按钮被点击时调用。
 
-This is distinct from [onChanged], which is called when the user selects an item from the dropdown.
+这与 [onChanged] 不同，后者在用户从下拉框中选择某一项时调用。
 
-The callback will not be invoked if the dropdown button is disabled.
+如果下拉按钮已禁用，则不会调用此回调。
 
 ### padding
 
-Padding around the visible portion of the dropdown widget.
+下拉框组件可见部分周围的内边距。
 
-As the padding increases, the size of the [DropdownButton] will also increase. The padding is included in the clickable area of the dropdown widget, so this can make the widget easier to click.
+随着内边距增大，[DropdownButton] 的尺寸也会随之增大。内边距被包含在下拉框组件的可点击区域内，因此这可以使组件更容易被点击。
 
-Padding can be useful when used with a custom border. The clickable area will stay flush with the border, as opposed to an external [Padding] widget which will leave a non-clickable gap.
+与自定义边框搭配使用时，内边距会很有用。可点击区域会与边框保持齐平，而外部的 [Padding] 组件则会留下一个不可点击的间隙。
 
 ### selectedItemBuilder
 
-A builder to customize the dropdown buttons corresponding to the [DropdownMenuItem]s in [items].
+用于自定义与 [items] 中的 [DropdownMenuItem] 相对应的下拉按钮的构建器。
 
-When a [DropdownMenuItem] is selected, the widget that will be displayed from the list corresponds to the [DropdownMenuItem] of the same index in [items].
+当选中某个 [DropdownMenuItem] 时，从此列表中显示的组件对应于 [items] 中相同索引处的 [DropdownMenuItem]。
 
 <callout-box>
 
-This sample shows a `DropdownButton` with a button with [Text] that corresponds to but is unique from [DropdownMenuItem].
+此示例展示了一个 `DropdownButton`，其按钮上使用了与 [DropdownMenuItem] 对应但内容不同的 [Text]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -310,19 +310,19 @@ This sample shows a `DropdownButton` with a button with [Text] that corresponds 
 
 </callout-box>
 
-If this callback is null, the [DropdownMenuItem] from [items] that matches [value] will be displayed.
+如果此回调为 null，将显示 [items] 中与 [value] 匹配的 [DropdownMenuItem]。
 
-The list of widgets returned by this builder must be exactly the same length as the [items] list.
+此构建器返回的组件列表长度必须与 [items] 列表完全一致。
 
 ### style
 
-The text style to use for text in the dropdown button and the dropdown menu that appears when you tap the button.
+下拉按钮及点击按钮后出现的下拉菜单中，文本所使用的文本样式。
 
-To use a separate text style for selected item when it's displayed within the dropdown button, consider using [selectedItemBuilder].
+要为下拉按钮内显示的选中项使用单独的文本样式，考虑使用 [selectedItemBuilder]。
 
 <callout-box>
 
-This sample shows a `DropdownButton` with a dropdown button text style that is different than its menu items.
+此示例展示了一个 `DropdownButton`，其下拉按钮的文本样式与其菜单项不同。
 
 {@macro material_ui.dartpad_guide}
 
@@ -330,18 +330,18 @@ This sample shows a `DropdownButton` with a dropdown button text style that is d
 
 </callout-box>
 
-Defaults to the [TextTheme.titleMedium] value of the current [ThemeData.textTheme] of the current [Theme].
+默认值为当前 [Theme] 的当前 [ThemeData.textTheme] 中的 [TextTheme.titleMedium] 值。
 
 ### underline
 
-The widget to use for drawing the drop-down button's underline.
+用于绘制下拉按钮下划线的组件。
 
-Defaults to a 0.0 width bottom border with color 0xFFBDBDBD.
+默认值为宽度 0.0、颜色 0xFFBDBDBD 的底部边框。
 
 ### value
 
-The value of the currently selected [DropdownMenuItem].
+当前选中 [DropdownMenuItem] 的值。
 
-If [value] is null and the button is enabled, [hint] will be displayed if it is non-null.
+如果 [value] 为 null 且按钮已启用，则会在 [hint] 非空时显示它。
 
-If [value] is null and the button is disabled, [disabledHint] will be displayed if it is non-null. If [disabledHint] is null, then [hint] will be displayed if it is non-null.
+如果 [value] 为 null 且按钮已禁用，则会在 [disabledHint] 非空时显示它。如果 [disabledHint] 为 null，则会在 [hint] 非空时显示它。

@@ -3,15 +3,15 @@ title: CheckboxTheme
 slug: CheckboxTheme-class
 ---
 
-Applies a checkbox theme to descendant [Checkbox] widgets.
+将复选框主题应用于后代 [Checkbox] 组件。
 
-Descendant widgets obtain the current theme's [CheckboxTheme] object using [CheckboxTheme.of]. When a widget uses [CheckboxTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [CheckboxTheme.of] 获取当前主题的 [CheckboxTheme] 对象。当组件使用 [CheckboxTheme.of] 时，如果之后主题发生变化，该组件会自动重建。
 
-A checkbox theme can be specified as part of the overall Material theme using [ThemeData.checkboxTheme].
+可以使用 [ThemeData.checkboxTheme] 将复选框主题指定为整体 Material 主题的一部分。
 
-See also:
+另请参阅：
 
-- [CheckboxThemeData], which describes the actual configuration of a checkbox theme.
+- [CheckboxThemeData]：描述复选框主题的具体配置。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ const CheckboxTheme({
 })
 ```
 
-Constructs a checkbox theme that configures all descendant [Checkbox] widgets.
+构造一个复选框主题，用于配置所有后代 [Checkbox] 组件。
 
 ## 静态方法
 
@@ -35,9 +35,9 @@ Constructs a checkbox theme that configures all descendant [Checkbox] widgets.
 CheckboxThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [CheckboxTheme] ancestor. If there is no ancestor, it returns [ThemeData.checkboxTheme].
+从最近的 [CheckboxTheme] 祖先返回配置 [data]。如果没有祖先，则返回 [ThemeData.checkboxTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 CheckboxThemeData theme = CheckboxTheme.of(context);
@@ -47,4 +47,5 @@ CheckboxThemeData theme = CheckboxTheme.of(context);
 
 ### data
 
-The properties used for all descendant [Checkbox] widgets.
+用于所有后代 [Checkbox] 组件的属性集合。
+</content>

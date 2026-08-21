@@ -3,12 +3,12 @@ title: ExpansionTileTheme
 slug: ExpansionTileTheme-class
 ---
 
-Overrides the default [ExpansionTileTheme] of its [ExpansionTile] descendants.
+覆盖其 [ExpansionTile] 后代组件的默认 [ExpansionTileTheme]。
 
-See also:
+另请参阅：
 
-- [ExpansionTileThemeData], which is used to configure this theme.
-- [ThemeData.expansionTileTheme], which can be used to override the default [ExpansionTileTheme] for [ExpansionTile]s below the overall [Theme].
+- [ExpansionTileThemeData]，用于配置此主题。
+- [ThemeData.expansionTileTheme]，可用于覆盖整体 [Theme] 下 [ExpansionTile] 的默认 [ExpansionTileTheme]。
 
 ## 构造函数
 
@@ -22,7 +22,7 @@ const ExpansionTileTheme({
 })
 ```
 
-Applies the given theme [data] to [child].
+将给定的主题 [data] 应用于 [child]。
 
 ## 静态方法
 
@@ -32,11 +32,11 @@ Applies the given theme [data] to [child].
 ExpansionTileThemeData of(BuildContext context)
 ```
 
-Retrieves the [ExpansionTileThemeData] from the closest ancestor [ExpansionTileTheme].
+从距离最近的祖先 [ExpansionTileTheme] 中获取 [ExpansionTileThemeData]。
 
-If there is no enclosing [ExpansionTileTheme] widget, then [ThemeData.expansionTileTheme] is used.
+如果没有外围的 [ExpansionTileTheme] 组件，则使用 [ThemeData.expansionTileTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ExpansionTileThemeData theme = ExpansionTileTheme.of(context);
@@ -46,4 +46,4 @@ ExpansionTileThemeData theme = ExpansionTileTheme.of(context);
 
 ### data
 
-Specifies color, alignment, and text style values for descendant [ExpansionTile] widgets.
+为后代 [ExpansionTile] 组件指定颜色、对齐方式和文本样式值。

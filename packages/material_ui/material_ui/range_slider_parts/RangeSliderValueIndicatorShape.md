@@ -3,15 +3,15 @@ title: RangeSliderValueIndicatorShape
 slug: RangeSliderValueIndicatorShape-class
 ---
 
-Base class for [RangeSlider] value indicator shapes.
+[RangeSlider] 值指示器形状的基类。
 
-See also:
+另请参阅:
 
-- [PaddleRangeSliderValueIndicatorShape] for the default [RangeSlider]'s value indicator shape that paints a custom path with text in it.
-- [RangeSliderTickMarkShape], which can be used to create custom shapes for the [RangeSlider]'s tick marks.
-- [RangeSliderThumbShape], which can be used to create custom shapes for the [RangeSlider]'s thumb.
-- [RangeSliderTrackShape], which can be used to create custom shapes for the [RangeSlider]'s track.
-- [SliderComponentShape], which can be used to create custom shapes for the [Slider]'s thumb, overlay, and value indicator and the [RangeSlider]'s overlay.
+- [PaddleRangeSliderValueIndicatorShape],[RangeSlider] 默认的值指示器形状,绘制一个带文字的自定义路径。
+- [RangeSliderTickMarkShape],可用于为 [RangeSlider] 的刻度线创建自定义形状。
+- [RangeSliderThumbShape],可用于为 [RangeSlider] 的滑块创建自定义形状。
+- [RangeSliderTrackShape],可用于为 [RangeSlider] 的轨道创建自定义形状。
+- [SliderComponentShape],可用于为 [Slider] 的滑块、悬浮层和值指示器,以及 [RangeSlider] 的悬浮层创建自定义形状。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ See also:
 const RangeSliderValueIndicatorShape()
 ```
 
-This abstract const constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+此抽象的 const 构造函数使子类能够提供 const 构造函数,以便在 const 表达式中使用。
 
 ## 实例方法
 
@@ -38,9 +38,9 @@ double getHorizontalShift({
 })
 ```
 
-Determines the best offset to keep this shape on the screen.
+确定使该形状保持在屏幕内的最佳偏移量。
 
-Override this method when the center of the value indicator should be shifted from the vertical center of the thumb.
+当值指示器的中心需要相对于滑块的垂直中心发生偏移时,应重写此方法。
 
 ### getPreferredSize
 
@@ -53,13 +53,13 @@ Size getPreferredSize(
 })
 ```
 
-Returns the preferred size of the shape, based on the given conditions.
+根据给定的条件,返回该形状的首选尺寸。
 
 {@macro material_ui.RangeSliderThumbShape.getPreferredSize.isEnabled}
 
 {@macro material_ui.RangeSliderThumbShape.getPreferredSize.isDiscrete}
 
-The `labelPainter` argument helps determine the width of the shape. It is variable width because it is derived from a formatted string.
+`labelPainter` 参数用于帮助确定该形状的宽度。由于它派生自一个格式化字符串,因此宽度是可变的。
 
 {@macro material_ui.SliderComponentShape.paint.textScaleFactor}
 
@@ -84,7 +84,7 @@ void paint(
 })
 ```
 
-Paints the value indicator shape based on the state passed to it.
+根据传入的状态绘制值指示器形状。
 
 {@macro material_ui.RangeSliderThumbShape.paint.context}
 
@@ -96,20 +96,20 @@ Paints the value indicator shape based on the state passed to it.
 
 {@macro material_ui.RangeSliderThumbShape.getPreferredSize.isDiscrete}
 
-The `isOnTop` argument is the top-most value indicator between the two value indicators, which is always the indicator for the most recently selected thumb. In the default case, this is used to paint a stroke around the top indicator for better visibility between the two indicators.
+`isOnTop` 参数表示两个值指示器中位于最上层的那个,始终对应最近被选中的滑块的指示器。在默认情况下,该参数用于为最上层的指示器绘制描边,以提升两个指示器之间的可辨识度。
 
 {@macro material_ui.SliderComponentShape.paint.textScaleFactor}
 
 {@macro material_ui.SliderComponentShape.paint.sizeWithOverflow}
 
 {@template material_ui.RangeSliderValueIndicatorShape.paint.parentBox}
-The `parentBox` argument is the [RenderBox] of the [RangeSlider]. Its attributes, such as size, can be used to assist in painting this shape.
+`parentBox` 参数是 [RangeSlider] 的 [RenderBox]。其属性(例如尺寸)可用于辅助绘制此形状。
 {@endtemplate}
 
 {@macro material_ui.RangeSliderThumbShape.paint.sliderTheme}
 
-The `textDirection` argument can be used to determine how any extra text or graphics, besides the text painted by the [labelPainter] should be positioned. The `labelPainter` argument already has the `textDirection` set.
+`textDirection` 参数可用于确定除 `labelPainter` 绘制的文本之外的其他文字或图形应如何定位。`labelPainter` 参数已经设置了 `textDirection`。
 
-The `value` argument is the current parametric value (from 0.0 to 1.0) of the slider.
+`value` 参数是滑块当前的参数化值(范围从 0.0 到 1.0)。
 
 {@macro material_ui.RangeSliderThumbShape.paint.thumb}

@@ -12,21 +12,21 @@ slug: MaterialStateColor-typedef
 typedef MaterialStateColor = WidgetStateColor
 ```
 
-Defines a [Color] that is also a [MaterialStateProperty].
+定义一个同时也是 [MaterialStateProperty] 的 [Color]。
 
-This class exists to enable widgets with [Color] valued properties to also accept [MaterialStateProperty<Color>] values. A material state color property represents a color which depends on a widget's "interactive state". This state is represented as a [Set] of [MaterialState]s, like [MaterialState.pressed], [MaterialState.focused] and [MaterialState.hovered].
+此类的存在是为了让具有 [Color] 类型属性的组件也能接受 [MaterialStateProperty<Color>] 类型的值。material 状态颜色属性表示一种取决于组件"交互状态"的颜色。此状态用一个 [MaterialState] 的 [Set] 表示，例如 [MaterialState.pressed]、[MaterialState.focused] 和 [MaterialState.hovered]。
 
-[MaterialStateColor] should only be used with widgets that document their support, like [TimePickerThemeData.dayPeriodColor].
+[MaterialStateColor] 只能用于文档中明确说明支持它的组件，例如 [TimePickerThemeData.dayPeriodColor]。
 
-To use a [MaterialStateColor], you can either: 1. Create a subclass of [MaterialStateColor] and implement the abstract `resolve` method. 2. Use [MaterialStateColor.resolveWith] and pass in a callback that will be used to resolve the color in the given states.
+要使用 [MaterialStateColor]，可以选择以下两种方式之一：1. 创建 [MaterialStateColor] 的子类，并实现抽象方法 `resolve`。2. 使用 [MaterialStateColor.resolveWith]，并传入一个用于在给定状态下解析颜色的回调函数。
 
-If a [MaterialStateColor] is used for a property or a parameter that doesn't support resolving [MaterialStateProperty<Color>]s, then its default color value will be used for all states.
+如果将 [MaterialStateColor] 用于不支持解析 [MaterialStateProperty<Color>] 的属性或参数，则其默认颜色值会用于所有状态。
 
-To define a `const` [MaterialStateColor], you'll need to extend [MaterialStateColor] and override its [resolve] method. You'll also need to provide a `defaultValue` to the super constructor, so that we can know at compile-time what its default color is.
+要定义一个 `const` 的 [MaterialStateColor]，需要继承 [MaterialStateColor] 并重写其 [resolve] 方法。还需要向父类构造函数提供一个 `defaultValue`，以便在编译期就能确定其默认颜色。
 
 <callout-box>
 
-This example defines a [MaterialStateColor] with a const constructor.
+此示例定义了一个带有 const 构造函数的 [MaterialStateColor]。
 
 ```dart
 // ignore: deprecated_member_use
@@ -50,6 +50,6 @@ class MyColor extends MaterialStateColor {
 
 </callout-box>
 
-See also
+另请参阅
 
-- [WidgetStateColor], the non-Material version that can be used interchangeably with `MaterialStateColor`.
+- [WidgetStateColor]，非 Material 版本，可与 `MaterialStateColor` 互换使用。

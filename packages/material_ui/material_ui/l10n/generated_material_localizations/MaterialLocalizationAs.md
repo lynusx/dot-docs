@@ -3,7 +3,7 @@ title: MaterialLocalizationAs
 slug: MaterialLocalizationAs-class
 ---
 
-The translations for Assamese (`as`).
+阿萨姆语（`as`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationAs({
 })
 ```
 
-Create an instance of the translation bundle for Assamese.
+创建阿萨姆语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

@@ -3,18 +3,18 @@ title: HourFormat
 slug: HourFormat-enum
 ---
 
-Describes how hours are formatted.
+描述小时的格式化方式。
 
 ## 枚举值
 
 ### HH
 
-Zero-padded two-digit 24-hour format ranging from "00" to "23".
+补零两位数的 24 小时制格式，范围从 "00" 到 "23"。
 
 ### H
 
-Non-padded variable-length 24-hour format ranging from "0" to "23".
+不补零的可变长度 24 小时制格式，范围从 "0" 到 "23"。
 
 ### h
 
-Non-padded variable-length hour in day period format ranging from "1" to "12".
+不补零的可变长度小时格式（配合上午/下午时段使用），范围从 "1" 到 "12"。

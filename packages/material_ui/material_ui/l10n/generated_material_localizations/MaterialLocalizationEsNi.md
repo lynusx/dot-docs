@@ -3,7 +3,7 @@ title: MaterialLocalizationEsNi
 slug: MaterialLocalizationEsNi-class
 ---
 
-The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
+西班牙语（卡斯蒂利亚语，尼加拉瓜使用）（`es_NI`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEsNi({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian, as used in Nicaragua.
+创建西班牙语（卡斯蒂利亚语，尼加拉瓜使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

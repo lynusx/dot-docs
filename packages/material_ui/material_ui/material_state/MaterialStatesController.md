@@ -12,16 +12,16 @@ slug: MaterialStatesController-typedef
 typedef MaterialStatesController = WidgetStatesController
 ```
 
-Manages a set of [MaterialState]s and notifies listeners of changes.
+管理一组 [MaterialState]，并在发生变化时通知监听器。
 
-Used by widgets that expose their internal state for the sake of extensions that add support for additional states. See [TextButton] for an example.
+供那些为了让扩展能够支持额外状态而暴露其内部状态的组件使用。示例请参阅 [TextButton]。
 
-The controller's [value] is its current set of states. Listeners are notified whenever the [value] changes. The [value] should only be changed with [update]; it should not be modified directly.
+控制器的 [value] 是其当前的状态集合。每当 [value] 发生变化时，都会通知监听器。应始终通过 [update] 来更改 [value]，不应直接修改它。
 
-The controller's [value] represents the set of states that a widget's visual properties, typically [MaterialStateProperty] values, are resolved against. It is _not_ the intrinsic state of the widget. The widget is responsible for ensuring that the controller's [value] tracks its intrinsic state. For example one cannot request the keyboard focus for a widget by adding [WidgetState.focused] to its controller. When the widget gains the or loses the focus it will [update] its controller's [value] and notify listeners of the change.
+控制器的 [value] 表示组件的可视属性（通常是 [MaterialStateProperty] 值）据以解析的状态集合。它并 _不是_ 组件的固有状态。组件自身负责确保控制器的 [value] 能够跟踪其固有状态。例如，不能通过向控制器添加 [WidgetState.focused] 来为组件请求键盘焦点。当组件获得或失去焦点时，它会 [update] 其控制器的 [value] 并通知监听器发生了变化。
 
-When calling `setState` in a [MaterialStatesController] listener, use the [SchedulerBinding.addPostFrameCallback] to delay the call to `setState` after the frame has been rendered. It's generally prudent to use the [SchedulerBinding.addPostFrameCallback] because some of the widgets that depend on [MaterialStatesController] may call [update] in their build method. In such cases, listener's that call `setState` - during the build phase - will cause an error.
+在 [MaterialStatesController] 的监听器中调用 `setState` 时，应使用 [SchedulerBinding.addPostFrameCallback] 将该调用延迟到当前帧渲染完成之后。通常建议使用 [SchedulerBinding.addPostFrameCallback]，因为某些依赖 [MaterialStatesController] 的组件可能会在其 build 方法中调用 [update]。在这种情况下，如果监听器在构建阶段调用 `setState`，就会引发错误。
 
-See also:
+另请参阅：
 
-- [WidgetStatesController], the non-Material version that can be used interchangeably with `MaterialStatesController`.
+- [WidgetStatesController]，非 Material 版本，可与 `MaterialStatesController` 互换使用。

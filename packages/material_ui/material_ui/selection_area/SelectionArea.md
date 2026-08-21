@@ -3,17 +3,17 @@ title: SelectionArea
 slug: SelectionArea-class
 ---
 
-A widget that introduces an area for user selections with adaptive selection controls.
+一个引入用户选区、并带有自适应选择控件的组件。
 
-This widget creates a [SelectableRegion] with platform-adaptive selection controls.
+此组件创建了一个带有平台自适应选择控件的 [SelectableRegion]。
 
-Flutter widgets are not selectable by default. To enable selection for a specific screen, consider wrapping the body of the [Route] with a [SelectionArea].
+Flutter 组件默认不可选中。要为特定屏幕启用选择功能，可以考虑用 [SelectionArea] 包裹 [Route] 的 body。
 
-The [SelectionArea] widget must have a [Localizations] ancestor that contains a [MaterialLocalizations] delegate; using the [MaterialApp] widget ensures that such an ancestor is present.
+[SelectionArea] 组件必须拥有一个包含 [MaterialLocalizations] delegate 的 [Localizations] 祖先；使用 [MaterialApp] 组件可以确保存在这样一个祖先。
 
 <callout-box>
 
-This example shows how to make a screen selectable.
+此示例展示了如何让一个屏幕变得可选中。
 
 {@macro material_ui.dartpad_guide}
 
@@ -21,11 +21,11 @@ This example shows how to make a screen selectable.
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [SelectableRegion], which provides an overview of the selection system.
-- [SelectableText], which enables selection on a single run of text.
-- [SelectionListener], which enables accessing the [SelectionDetails] of the selectable subtree it wraps.
+- [SelectableRegion]，提供了选择系统的概览。
+- [SelectableText]，为单段文本启用选择功能。
+- [SelectionListener]，用于访问其所包裹的可选中子树的 [SelectionDetails]。
 
 ## 构造函数
 
@@ -44,15 +44,15 @@ const SelectionArea({
 })
 ```
 
-Creates a [SelectionArea].
+创建一个 [SelectionArea]。
 
-If [selectionControls] is null, a platform specific one is used.
+如果 [selectionControls] 为 null，将使用平台特定的选择控件。
 
 ## 实例属性
 
 ### child
 
-The child widget this selection area applies to.
+此选区所应用到的子组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
@@ -60,11 +60,11 @@ The child widget this selection area applies to.
 
 {@macro flutter.widgets.EditableText.contextMenuBuilder}
 
-If not provided, will build a default menu based on the ambient [ThemeData.platform].
+如果未提供，将基于环境 [ThemeData.platform] 构建默认菜单。
 
 <callout-box>
 
-This example shows how to build a custom context menu for any selected content in a SelectionArea.
+此示例展示了如何为 SelectionArea 中任意已选中的内容构建自定义上下文菜单。
 
 {@macro material_ui.dartpad_guide}
 
@@ -72,9 +72,9 @@ This example shows how to build a custom context menu for any selected content i
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [AdaptiveTextSelectionToolbar], which is built by default.
+- [AdaptiveTextSelectionToolbar]，默认构建的组件。
 
 ### focusNode
 
@@ -82,18 +82,18 @@ See also:
 
 ### magnifierConfiguration
 
-The configuration for the magnifier in the selection region.
+选区中放大镜的配置。
 
-By default, builds a [CupertinoTextMagnifier] on iOS and [TextMagnifier] on Android, and builds nothing on all other platforms. To suppress the magnifier, consider passing [TextMagnifierConfiguration.disabled].
+默认情况下，在 iOS 上构建 [CupertinoTextMagnifier]，在 Android 上构建 [TextMagnifier]，在其他所有平台上不构建任何内容。要禁用放大镜，可以考虑传入 [TextMagnifierConfiguration.disabled]。
 
 {@macro flutter.widgets.magnifier.intro}
 
 ### onSelectionChanged
 
-Called when the selected content changes.
+当已选中的内容发生变化时调用。
 
 ### selectionControls
 
-The delegate to build the selection handles and toolbar.
+用于构建选择手柄和工具栏的 delegate。
 
-If it is null, the platform specific selection control is used.
+如果为 null，将使用平台特定的选择控件。

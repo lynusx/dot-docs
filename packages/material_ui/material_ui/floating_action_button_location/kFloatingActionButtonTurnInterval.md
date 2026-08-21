@@ -3,6 +3,6 @@ title: kFloatingActionButtonTurnInterval
 slug: kFloatingActionButtonTurnInterval-variable
 ---
 
-The fraction of a circle the [FloatingActionButton] should turn when it enters.
+[FloatingActionButton] 进入时应旋转的圆周比例。
 
-Its value corresponds to 0.125 of a full circle, equivalent to 45 degrees or pi/4 radians.
+其值对应完整圆周的 0.125，相当于 45 度或 π/4 弧度。

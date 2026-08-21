@@ -3,21 +3,21 @@ title: kElevationToShadow
 slug: kElevationToShadow-variable
 ---
 
-Map of elevation offsets used by Material Design to [BoxShadow] definitions.
+Material Design 中阴影高度（elevation）到 [BoxShadow] 定义的映射表。
 
-The following elevations have defined shadows: 1, 2, 3, 4, 6, 8, 9, 12, 16, 24.
+以下阴影高度已定义阴影：1、2、3、4、6、8、9、12、16、24。
 
-Each entry has three shadows which must be combined to obtain the defined effect for that elevation.
+每一项都包含三层阴影，需要将它们叠加组合才能得到该阴影高度对应的效果。
 
-This is useful when simulating a shadow with a [BoxDecoration] or other class that uses a list of [BoxShadow] objects.
+在使用 [BoxDecoration] 或其他依赖 [BoxShadow] 对象列表的类来模拟阴影时，这张表非常有用。
 
-Shadows defined by [kElevationToShadow] use [BlurStyle.normal]. To convert a shadow from [kElevationToShadow] to use a different [BlurStyle] (e.g. to use it in a [MagnifierDecoration]), consider an expression such as the following:
+[kElevationToShadow] 定义的阴影使用 [BlurStyle.normal]。如果要把 [kElevationToShadow] 中的阴影转换为使用其他 [BlurStyle]（例如用于 [MagnifierDecoration]），可以考虑如下表达式：
 
 ```dart
 kElevationToShadow[12]!.map((BoxShadow shadow) => shadow.copyWith(blurStyle: BlurStyle.outer)).toList(),
 ```
 
-See also:
+另请参阅：
 
-- [Material], which takes an arbitrary double for its elevation and generates a shadow dynamically.
+- [Material]，它的阴影高度接受任意 double 值，并动态生成阴影。
 - <https://material.io/design/environment/elevation.html>

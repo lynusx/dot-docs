@@ -3,17 +3,17 @@ title: RangeSlider
 slug: RangeSlider-class
 ---
 
-A Material Design range slider.
+一个 Material Design 范围滑块（range slider）。
 
-Used to select a range from a range of values.
+用于从一系列取值范围中选择一个区间。
 
-Learn more about [RangeSlider] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=ufb4gIPDmEs).
+要了解更多关于 [RangeSlider] 的信息，请参阅 [Flutter YouTube 频道](https://www.youtube.com/watch?v=ufb4gIPDmEs)。
 
 <callout-box>
 
-![A range slider widget, consisting of 5 divisions and showing the default value indicator.](https://flutter.github.io/assets-for-api-docs/assets/material/range_slider.png)
+![一个范围滑块组件，包含 5 个分段，并显示默认的值指示器。](https://flutter.github.io/assets-for-api-docs/assets/material/range_slider.png)
 
-This range values are in intervals of 20 because the Range Slider has 5 divisions, from 0 to 100. This means are values are split between 0, 20, 40, 60, 80, and 100. The range values are initialized with 40 and 80 in this demo.
+此范围的取值间隔为 20，因为该范围滑块共有 5 个分段，取值范围为 0 到 100。这意味着取值会被分割为 0、20、40、60、80 和 100。在此示例中，范围初始值为 40 和 80。
 
 {@macro material_ui.dartpad_guide}
 
@@ -21,38 +21,38 @@ This range values are in intervals of 20 because the Range Slider has 5 division
 
 </callout-box>
 
-A range slider can be used to select from either a continuous or a discrete set of values. The default is to use a continuous range of values from [min] to [max]. To use discrete values, use a non-null value for [divisions], which indicates the number of discrete intervals. For example, if [min] is 0.0 and [max] is 50.0 and [divisions] is 5, then the slider can take on the discrete values 0.0, 10.0, 20.0, 30.0, 40.0, and 50.0.
+范围滑块既可以在连续取值中选择，也可以在离散取值中选择。默认使用从 [min] 到 [max] 的连续取值范围。要使用离散取值，可为 [divisions] 设置一个非空值，用以表示离散区间的数量。例如，如果 [min] 为 0.0，[max] 为 50.0，[divisions] 为 5，那么该滑块的取值只能是 0.0、10.0、20.0、30.0、40.0 和 50.0 这些离散值。
 
-The terms for the parts of a slider are:
+滑块各部分的术语如下：
 
-- The "thumbs", which are the shapes that slide horizontally when the user drags them to change the selected range.
-- The "track", which is the horizontal line that the thumbs can be dragged along.
-- The "tick marks", which mark the discrete values of a discrete slider.
-- The "overlay", which is a highlight that's drawn over a thumb in response to a user tap-down gesture.
-- The "value indicators", which are the shapes that pop up when the user is dragging a thumb to show the value being selected.
-- The "active" segment of the slider is the segment between the two thumbs.
-- The "inactive" slider segments are the two track intervals outside of the slider's thumbs.
+- "滑钮"（thumb），即用户拖动以改变选定范围时水平滑动的形状。
+- "轨道"（track），即滑钮可沿其拖动的水平线。
+- "刻度"（tick mark），用于标记离散滑块的离散取值。
+- "overlay"，即响应用户按下手势时，绘制在滑钮上方的高亮效果。
+- "值指示器"（value indicator），即用户拖动滑钮时弹出、用于显示当前所选取值的形状。
+- 滑块的"激活"（active）段，是指两个滑钮之间的区段。
+- 滑块的"非激活"（inactive）段，是指滑钮外侧的两段轨道区间。
 
-The range slider will be disabled if [onChanged] is null or if the range given by [min]..[max] is empty (i.e. if [min] is equal to [max]).
+如果 [onChanged] 为 null，或者 [min]..[max] 所给出的范围为空（即 [min] 等于 [max]），该范围滑块将被禁用。
 
-The range slider widget itself does not maintain any state. Instead, when the state of the slider changes, the widget calls the [onChanged] callback. Most widgets that use a range slider will listen for the [onChanged] callback and rebuild the slider with new [values] to update the visual appearance of the slider. To know when the value starts to change, or when it is done changing, set the optional callbacks [onChangeStart] and/or [onChangeEnd].
+该范围滑块组件自身不维护任何状态。当滑块的状态发生变化时，组件会调用 [onChanged] 回调。使用范围滑块的大多数组件会监听 [onChanged] 回调，并使用新的 [values] 重建滑块以更新其外观。要获知取值何时开始变化或何时变化完成，可设置可选回调 [onChangeStart] 和/或 [onChangeEnd]。
 
-By default, a slider will be as wide as possible, centered vertically. When given unbounded constraints, it will attempt to make the track 144 pixels wide (including margins on each side) and will shrink-wrap vertically.
+默认情况下，滑块会尽可能宽，并在垂直方向上居中。当约束无边界时，它会尝试将轨道宽度设为 144 像素（包含两侧的外边距），并在垂直方向上收缩包裹。
 
-Requires one of its ancestors to be a [Material] widget. This is typically provided by a [Scaffold] widget.
+要求其祖先组件之一是 [Material] 组件。这通常由 [Scaffold] 组件提供。
 
-Requires one of its ancestors to be a [MediaQuery] widget. Typically, a [MediaQuery] widget is introduced by the [MaterialApp] or [WidgetsApp] widget at the top of your application widget tree.
+要求其祖先组件之一是 [MediaQuery] 组件。通常，[MediaQuery] 组件由位于应用组件树顶部的 [MaterialApp] 或 [WidgetsApp] 组件引入。
 
-To determine how it should be displayed (e.g. colors, thumb shape, etc.), a slider uses the [SliderThemeData] available from either a [SliderTheme] widget, or the [ThemeData.sliderTheme] inside a [Theme] widget above it in the widget tree. You can also override some of the colors with the [activeColor] and [inactiveColor] properties, although more fine-grained control of the colors, and other visual properties is achieved using a [SliderThemeData].
+为了确定其显示方式（例如颜色、滑钮形状等），滑块会使用从 [SliderTheme] 组件获取的 [SliderThemeData]，或者组件树中其上方 [Theme] 组件内的 [ThemeData.sliderTheme]。你也可以使用 [activeColor] 和 [inactiveColor] 属性覆盖部分颜色，不过要对颜色及其他可视属性进行更细粒度的控制，需要使用 [SliderThemeData]。
 
-See also:
+另请参阅：
 
-- [SliderTheme] and [SliderThemeData] for information about controlling the visual appearance of the slider.
-- [Slider], for a single-valued slider.
-- [Radio], for selecting among a set of explicit values.
-- [Checkbox] and [Switch], for toggling a particular value on or off.
+- [SliderTheme] 和 [SliderThemeData]，了解如何控制滑块的可视外观。
+- [Slider]，单值滑块。
+- [Radio]，用于在一组明确的值中进行选择。
+- [Checkbox] 和 [Switch]，用于开关某个特定值。
 - <https://material.io/design/components/sliders.html>
-- [MediaQuery], from which the text scale factor is obtained.
+- [MediaQuery]，用于获取文本缩放系数。
 
 ## 构造函数
 
@@ -79,96 +79,96 @@ RangeSlider({
 })
 ```
 
-Creates a Material Design range slider.
+创建一个 Material Design 范围滑块。
 
-The range slider widget itself does not maintain any state. Instead, when the state of the slider changes, the widget calls the [onChanged] callback. Most widgets that use a range slider will listen for the [onChanged] callback and rebuild the slider with new [values] to update the visual appearance of the slider. To know when the value starts to change, or when it is done changing, set the optional callbacks [onChangeStart] and/or [onChangeEnd].
+该范围滑块组件自身不维护任何状态。当滑块的状态发生变化时，组件会调用 [onChanged] 回调。使用范围滑块的大多数组件会监听 [onChanged] 回调，并使用新的 [values] 重建滑块以更新其外观。要获知取值何时开始变化或何时变化完成，可设置可选回调 [onChangeStart] 和/或 [onChangeEnd]。
 
-- [values], which determines currently selected values for this range slider.
-- [onChanged], which is called while the user is selecting a new value for the range slider.
-- [onChangeStart], which is called when the user starts to select a new value for the range slider.
-- [onChangeEnd], which is called when the user is done selecting a new value for the range slider.
+- [values]，决定该范围滑块当前选中的取值。
+- [onChanged]，在用户为该范围滑块选择新值的过程中调用。
+- [onChangeStart]，在用户开始为该范围滑块选择新值时调用。
+- [onChangeEnd]，在用户完成为该范围滑块选择新值时调用。
 
-You can override some of the colors with the [activeColor] and [inactiveColor] properties, although more fine-grained control of the appearance is achieved using a [SliderThemeData].
+你可以使用 [activeColor] 和 [inactiveColor] 属性覆盖部分颜色，不过要对外观进行更细粒度的控制，需要使用 [SliderThemeData]。
 
-The [min] must be less than or equal to the [max].
+[min] 必须小于或等于 [max]。
 
-The [RangeValues.start] attribute of the [values] parameter must be less than or equal to its [RangeValues.end] attribute. The [RangeValues.start] and [RangeValues.end] attributes of the [values] parameter must be greater than or equal to the [min] parameter and less than or equal to the [max] parameter.
+[values] 参数的 [RangeValues.start] 属性必须小于或等于其 [RangeValues.end] 属性。[values] 参数的 [RangeValues.start] 和 [RangeValues.end] 属性都必须大于或等于 [min] 参数，且小于或等于 [max] 参数。
 
-The [divisions] parameter must be null or greater than zero.
+[divisions] 参数必须为 null 或大于 0。
 
 ## 实例属性
 
 ### activeColor
 
-The color of the track's active segment, i.e. the span of track between the thumbs.
+轨道激活段的颜色，即滑钮之间的轨道区段。
 
-Defaults to [ColorScheme.primary].
+默认值为 [ColorScheme.primary]。
 
-Using a [SliderTheme] gives more fine-grained control over the appearance of various components of the slider.
+使用 [SliderTheme] 可以对滑块各个组成部分的外观进行更细粒度的控制。
 
 ### divisions
 
-The number of discrete divisions.
+离散分段的数量。
 
-Typically used with [labels] to show the current discrete values.
+通常与 [labels] 搭配使用，以显示当前的离散取值。
 
-If null, the slider is continuous.
+如果为 null，则该滑块为连续型。
 
 ### inactiveColor
 
-The color of the track's inactive segments, i.e. the span of tracks between the min and the start thumb, and the end thumb and the max.
+轨道非激活段的颜色，即最小值与起始滑钮之间，以及结束滑钮与最大值之间的轨道区段。
 
-If null, [SliderThemeData.inactiveTrackColor] of the ambient [SliderTheme] is used. If [RangeSlider.year2023] is false and [ThemeData.useMaterial3] is true, then [ColorScheme.secondaryContainer] is used. Otherwise, [ColorScheme.primary] with an opacity of 0.24 is used.
+如果为 null，则使用外围 [SliderTheme] 的 [SliderThemeData.inactiveTrackColor]。如果 [RangeSlider.year2023] 为 false 且 [ThemeData.useMaterial3] 为 true，则使用 [ColorScheme.secondaryContainer]。否则使用不透明度为 0.24 的 [ColorScheme.primary]。
 
-Using a [SliderTheme] gives more fine-grained control over the appearance of various components of the slider.
+使用 [SliderTheme] 可以对滑块各个组成部分的外观进行更细粒度的控制。
 
 ### labels
 
-Labels to show as text in the [SliderThemeData.rangeValueIndicatorShape] when the slider is active and [SliderThemeData.showValueIndicator] is satisfied.
+当滑块处于激活状态且满足 [SliderThemeData.showValueIndicator] 条件时，在 [SliderThemeData.rangeValueIndicatorShape] 中以文本形式显示的标签。
 
-There are two labels: one for the start thumb and one for the end thumb.
+共有两个标签：一个用于起始滑钮，一个用于结束滑钮。
 
-Each label is rendered using the active [ThemeData]'s [TextTheme.bodyLarge] text style, with the theme data's [ColorScheme.onPrimary] color. The label's text style can be overridden with [SliderThemeData.valueIndicatorTextStyle].
+每个标签都使用当前 [ThemeData] 的 [TextTheme.bodyLarge] 文本样式渲染，颜色为该主题数据的 [ColorScheme.onPrimary]。可以使用 [SliderThemeData.valueIndicatorTextStyle] 覆盖标签的文本样式。
 
-If null, then the value indicator will not be displayed.
+如果为 null，则不会显示值指示器。
 
-See also:
+另请参阅：
 
-- [RangeSliderValueIndicatorShape] for how to create a custom value indicator shape.
+- [RangeSliderValueIndicatorShape]，了解如何创建自定义的值指示器形状。
 
 ### max
 
-The maximum value the user can select.
+用户可选择的最大值。
 
-Defaults to 1.0. Must be greater than or equal to [min].
+默认值为 1.0，必须大于或等于 [min]。
 
-If the [max] is equal to the [min], then the slider is disabled.
+如果 [max] 等于 [min]，则该滑块将被禁用。
 
 ### min
 
-The minimum value the user can select.
+用户可选择的最小值。
 
-Defaults to 0.0. Must be less than or equal to [max].
+默认值为 0.0，必须小于或等于 [max]。
 
-If the [max] is equal to the [min], then the slider is disabled.
+如果 [max] 等于 [min]，则该滑块将被禁用。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在该组件上时所显示的光标。
 
-If null, then the value of [SliderThemeData.mouseCursor] is used. If that is also null, then [WidgetStateMouseCursor.clickable] is used.
+如果为 null，则使用 [SliderThemeData.mouseCursor] 的值。如果该值也为 null，则使用 [WidgetStateMouseCursor.clickable]。
 
-See also:
+另请参阅：
 
-- [WidgetStateMouseCursor], which can be used to create a [MouseCursor].
+- [WidgetStateMouseCursor]，可用于创建 [MouseCursor]。
 
 ### onChangeEnd
 
-Called when the user is done selecting new values for the slider.
+当用户完成为该滑块选择新的取值时调用。
 
-This differs from [onChanged] because it is only called once at the end of the interaction, while [onChanged] is called as the value is getting updated within the interaction.
+这与 [onChanged] 不同：此回调只在交互结束时调用一次，而 [onChanged] 会在交互过程中随取值更新而持续调用。
 
-This callback shouldn't be used to update the slider [values] (use [onChanged] for that). Rather, it should be used to know when the user has completed selecting a new [values] by ending a drag or a click.
+不应使用此回调来更新滑块的 [values]（这应通过 [onChanged] 实现），而应该用它来获知用户是否已通过结束拖动或点击完成了新 [values] 的选择。
 
 <callout-box>
 
@@ -190,17 +190,17 @@ RangeSlider(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [onChangeStart] for a callback that is called when a value change begins.
+- [onChangeStart]，一个在取值变化开始时调用的回调。
 
 ### onChangeStart
 
-Called when the user starts selecting new values for the slider.
+当用户开始为该滑块选择新的取值时调用。
 
-This callback shouldn't be used to update the slider [values] (use [onChanged] for that). Rather, it should be used to be notified when the user has started selecting a new value by starting a drag or with a tap.
+不应使用此回调来更新滑块的 [values]（这应通过 [onChanged] 实现），而应该用它来获知用户是否已通过开始拖动或点击开始选择新的取值。
 
-The values passed will be the last [values] that the slider had before the change began.
+传入的取值是该滑块在变化开始之前的最后一次 [values]。
 
 <callout-box>
 
@@ -222,19 +222,19 @@ RangeSlider(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [onChangeEnd] for a callback that is called when the value change is complete.
+- [onChangeEnd]，一个在取值变化完成时调用的回调。
 
 ### onChanged
 
-Called when the user is selecting a new value for the slider by dragging.
+当用户通过拖动为该滑块选择新的取值时调用。
 
-The slider passes the new values to the callback but does not actually change state until the parent widget rebuilds the slider with the new values.
+该滑块会将新的取值传递给回调，但在父组件用新取值重建该滑块之前，其状态不会真正发生变化。
 
-If null, the slider will be displayed as disabled.
+如果为 null，该滑块将以禁用状态显示。
 
-The callback provided to [onChanged] should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt; for example:
+提供给 [onChanged] 的回调应使用 [State.setState] 方法更新父级 [StatefulWidget] 的状态，从而使父组件得以重建，例如：
 
 <callout-box>
 
@@ -253,34 +253,34 @@ RangeSlider(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [onChangeStart], which is called when the user starts changing the values.
-- [onChangeEnd], which is called when the user stops changing the values.
+- [onChangeStart]，在用户开始更改取值时调用。
+- [onChangeEnd]，在用户停止更改取值时调用。
 
 ### overlayColor
 
-The highlight color that's typically used to indicate that the range slider thumb is hovered or dragged.
+通常用于表示范围滑块滑钮处于悬停或拖动状态的高亮颜色。
 
-If this property is null, [RangeSlider] will use [activeColor] with an opacity of 0.12. If null, [SliderThemeData.overlayColor] will be used, otherwise defaults to [ColorScheme.primary] with an opacity of 0.12.
+如果此属性为 null，[RangeSlider] 会使用不透明度为 0.12 的 [activeColor]。如果该值也为 null，则会使用 [SliderThemeData.overlayColor]；否则默认使用不透明度为 0.12 的 [ColorScheme.primary]。
 
 ### padding
 
-Determines the padding around the [RangeSlider].
+确定 [RangeSlider] 周围的内边距。
 
-If specified, this padding overrides the vertical padding and the horizontal padding of the [RangeSlider]. By default, the vertical padding is the height of the overlay shape, and the horizontal padding is the larger size between the width of the thumb shape and overlay shape.
+如果指定，此内边距会覆盖 [RangeSlider] 的垂直内边距和水平内边距。默认情况下，垂直内边距为 overlay 形状的高度，水平内边距为滑钮形状宽度和 overlay 形状宽度中较大的一个。
 
 ### semanticFormatterCallback
 
-The callback used to create a semantic value from the slider's values.
+用于根据滑块的取值创建语义值的回调。
 
-Defaults to formatting values as a percentage.
+默认将取值格式化为百分比。
 
-This is used by accessibility frameworks like TalkBack on Android to inform users what the currently selected value is with more context.
+Android 上的 TalkBack 等无障碍框架会使用此回调，以更丰富的上下文告知用户当前选中的取值。
 
 <callout-box>
 
-In the example below, a slider for currency values is configured to announce a value with a currency label.
+在下面的示例中，一个用于货币取值的滑块被配置为在朗读取值时附带货币标签。
 
 ```dart
 RangeSlider(
@@ -302,14 +302,14 @@ RangeSlider(
 
 ### values
 
-The currently selected values for this range slider.
+该范围滑块当前选中的取值。
 
-The slider's thumbs are drawn at horizontal positions that corresponds to these values.
+该滑块的滑钮会绘制在与这些取值相对应的水平位置上。
 
 ### year2023
 
-When true, the [RangeSlider] will use the 2023 Material Design 3 appearance. Defaults to true.
+为 true 时，[RangeSlider] 将使用 2023 版 Material Design 3 外观。默认值为 true。
 
-If this is set to false, the [RangeSlider] will use the latest Material Design 3 appearance, which was introduced in December 2023.
+如果设置为 false，[RangeSlider] 将使用 2023 年 12 月推出的最新 Material Design 3 外观。
 
-If [ThemeData.useMaterial3] is false, then this property is ignored.
+如果 [ThemeData.useMaterial3] 为 false，则此属性会被忽略。

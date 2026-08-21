@@ -3,35 +3,35 @@ title: MaterialColor
 slug: MaterialColor-class
 ---
 
-Defines a single color as well a color swatch with ten shades of the color.
+定义单一颜色，以及该颜色的十种深浅色调组成的色板。
 
-The color's shades are referred to by index. The greater the index, the darker the color. There are 10 valid indices: 50, 100, 200, ..., 900. The value of this color should the same the value of index 500 and [shade500].
+颜色的深浅色调通过索引来标识，索引越大颜色越深。共有 10 个有效索引：50、100、200、……、900。此颜色的值应与索引 500 的值以及 [shade500] 相同。
 
-## Updating to [ColorScheme]
+## 迁移到 [ColorScheme]
 
-The [ColorScheme] is preferred for representing colors in applications that are configured for Material 3 (see [ThemeData.useMaterial3]). For more information on colors in Material 3 see the spec at <https://m3.material.io/styles/color/the-color-system>.
+对于已配置为 Material 3 的应用（参见 [ThemeData.useMaterial3]），推荐使用 [ColorScheme] 来表示颜色。有关 Material 3 中颜色的更多信息，请参阅 <https://m3.material.io/styles/color/the-color-system> 上的规范。
 
 {@template material_ui.colors.colorRoles}
-In Material 3, colors are represented using color roles and corresponding tokens. Each property in the [ColorScheme] class represents one color role as defined in the spec above.
+在 Material 3 中，颜色通过颜色角色（color role）及对应的令牌来表示。[ColorScheme] 类中的每个属性都对应上述规范中定义的一种颜色角色。
 {@endtemplate}
 
-### Material 3 Colors in Flutter
+### Flutter 中的 Material 3 颜色
 
 {@template material_ui.colors.settingColors}
-Flutter's Material widgets can be assigned colors at the widget level using widget properties, or at the app level using theme classes.
+Flutter 的 Material 组件可以在组件层级通过组件属性设置颜色，也可以在应用层级通过主题类设置颜色。
 
-For example, you can set the background of the [AppBar] by setting the [AppBar.backgroundColor] to a specific [Color] value.
+例如，可以通过将 [AppBar.backgroundColor] 设为具体的 [Color] 值来设置 [AppBar] 的背景色。
 
-To globally set the AppBar background color for your app, you can set the [ThemeData.appBarTheme] property for your [MaterialApp] using the [ThemeData] class. You can also override the default appearance of all the [AppBar]s in a widget subtree by placing the [AppBarTheme] at the root of the subtree.
+要为整个应用全局设置 AppBar 的背景色，可以使用 [ThemeData] 类为 [MaterialApp] 设置 [ThemeData.appBarTheme] 属性。也可以在某个组件子树的根节点放置 [AppBarTheme]，以覆盖该子树内所有 [AppBar] 的默认外观。
 
-Alternatively, you can set the [ThemeData.colorScheme] property to a custom [ColorScheme]. This creates a unified [ColorScheme] to be used across the app. The [AppBar.backgroundColor] uses the [ColorScheme.surface] by default.
+此外，还可以将 [ThemeData.colorScheme] 属性设为自定义的 [ColorScheme]。这样会创建一个统一的 [ColorScheme]，供整个应用使用。[AppBar.backgroundColor] 默认使用 [ColorScheme.surface]。
 {@endtemplate}
 
-### Migrating from [MaterialColor] to [ColorScheme]
+### 从 [MaterialColor] 迁移到 [ColorScheme]
 
-In most cases, there are new properties in Flutter widgets that accept a [ColorScheme] instead of a [MaterialColor].
+在大多数情况下，Flutter 组件中新增的属性接受的是 [ColorScheme]，而不是 [MaterialColor]。
 
-For example, you may have previously constructed a [ThemeData] using a primarySwatch:
+例如，此前你可能通过 primarySwatch 构造 [ThemeData]：
 
 ```dart
 ThemeData(
@@ -39,7 +39,7 @@ ThemeData(
 )
 ```
 
-In Material 3, you can use the [ColorScheme] class to construct a [ThemeData] with the same color palette by using the [ColorScheme.fromSeed] constructor:
+在 Material 3 中，可以使用 [ColorScheme] 类的 [ColorScheme.fromSeed] 构造函数，用相同的调色板构造 [ThemeData]：
 
 ```dart
 ThemeData(
@@ -47,9 +47,9 @@ ThemeData(
 )
 ```
 
-The [ColorScheme.fromSeed] constructor will generate a set of tonal palettes, which are used to create the color scheme.
+[ColorScheme.fromSeed] 构造函数会生成一组色调调色板（tonal palette），用于创建配色方案。
 
-Alternatively you can use the [ColorScheme.fromSwatch] constructor:
+此外，也可以使用 [ColorScheme.fromSwatch] 构造函数：
 
 ```dart
 ThemeData(
@@ -57,11 +57,11 @@ ThemeData(
 )
 ```
 
-The [ColorScheme.fromSwatch] constructor will create the color scheme directly from the specific color values used in the [MaterialColor].
+[ColorScheme.fromSwatch] 构造函数会直接使用 [MaterialColor] 中的具体颜色值来创建配色方案。
 
-See also:
+另请参阅：
 
-- [Colors], which defines all of the standard material colors.
+- [Colors]，定义了所有标准的 material 颜色。
 
 ## 构造函数
 
@@ -71,58 +71,58 @@ See also:
 const MaterialColor(super.primary, super.swatch)
 ```
 
-Creates a color swatch with a variety of shades.
+创建一个包含多种深浅色调的色板。
 
-The `primary` argument should be the 32 bit ARGB value of one of the values in the swatch, as would be passed to the [Color.new] constructor for that same color, and as is exposed by [value]. (This is distinct from the specific index of the color in the swatch.)
+`primary` 参数应为色板中某个值的 32 位 ARGB 值，与传给该颜色对应的 [Color.new] 构造函数的值相同，也就是 [value] 所暴露的值（这与该颜色在色板中的具体索引不同）。
 
 ## 实例属性
 
 ### shade100
 
 no setter
-The second lightest shade.
+第二浅的色调。
 
 ### shade200
 
 no setter
-The third lightest shade.
+第三浅的色调。
 
 ### shade300
 
 no setter
-The fourth lightest shade.
+第四浅的色调。
 
 ### shade400
 
 no setter
-The fifth lightest shade.
+第五浅的色调。
 
 ### shade50
 
 no setter
-The lightest shade.
+最浅的色调。
 
 ### shade500
 
 no setter
-The default shade.
+默认色调。
 
 ### shade600
 
 no setter
-The fourth darkest shade.
+第四深的色调。
 
 ### shade700
 
 no setter
-The third darkest shade.
+第三深的色调。
 
 ### shade800
 
 no setter
-The second darkest shade.
+第二深的色调。
 
 ### shade900
 
 no setter
-The darkest shade.
+最深的色调。

@@ -3,9 +3,9 @@ title: PopupMenuButtonState
 slug: PopupMenuButtonState-class
 ---
 
-The [State] for a [PopupMenuButton].
+[PopupMenuButton] 的 [State]。
 
-See [showButtonMenu] for a way to programmatically open the popup menu of your button state.
+参见 [showButtonMenu]，了解如何以编程方式打开按钮状态对应的弹出菜单。
 
 ## 实例方法
 
@@ -15,8 +15,8 @@ See [showButtonMenu] for a way to programmatically open the popup menu of your b
 void showButtonMenu()
 ```
 
-A method to show a popup menu with the items supplied to [PopupMenuButton.itemBuilder] at the position of your [PopupMenuButton].
+一个方法，在 [PopupMenuButton] 所在位置显示一个弹出菜单，其菜单项来自 [PopupMenuButton.itemBuilder]。
 
-By default, it is called when the user taps the button and [PopupMenuButton.enabled] is set to `true`. Moreover, you can open the button by calling the method manually.
+默认情况下，当用户点击按钮且 [PopupMenuButton.enabled] 设置为 `true` 时会调用此方法。此外，也可以手动调用此方法来打开按钮。
 
-You would access your [PopupMenuButtonState] using a [GlobalKey] and show the menu of the button with `globalKey.currentState.showButtonMenu`.
+可以使用 [GlobalKey] 访问 [PopupMenuButtonState]，并通过 `globalKey.currentState.showButtonMenu` 显示该按钮的菜单。

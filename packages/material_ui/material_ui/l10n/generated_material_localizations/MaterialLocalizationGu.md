@@ -3,7 +3,7 @@ title: MaterialLocalizationGu
 slug: MaterialLocalizationGu-class
 ---
 
-The translations for Gujarati (`gu`).
+古吉拉特语（`gu`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationGu({
 })
 ```
 
-Create an instance of the translation bundle for Gujarati.
+创建古吉拉特语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

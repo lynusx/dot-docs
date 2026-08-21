@@ -3,11 +3,11 @@ title: StepStyle
 slug: StepStyle-class
 ---
 
-This class is used to override the default visual properties of [Step] widgets within a [Stepper].
+这个类用于覆盖 [Stepper] 中 [Step] 组件的默认视觉属性。
 
-To customize the appearance of a [Step] create an instance of this class with non-null parameters for the step properties whose default value you want to override.
+要自定义 [Step] 的外观，创建该类的实例，并为想要覆盖默认值的步骤属性传入非 null 参数。
 
-Example usage:
+用法示例：
 
 ```dart
 Step(
@@ -26,7 +26,7 @@ Step(
 
 <callout-box>
 
-An example that uses [StepStyle] to customize the appearance of each [Step] in a [Stepper].
+一个使用 [StepStyle] 自定义 [Stepper] 中每个 [Step] 外观的示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -51,49 +51,49 @@ const StepStyle({
 })
 ```
 
-Constructs a [StepStyle].
+构造一个 [StepStyle]。
 
 ## 实例属性
 
 ### border
 
-Add a border around the step.
+为步骤添加边框。
 
-Will be applied to the circle in the step.
+会应用到步骤中的圆圈上。
 
 ### boxShadow
 
-Add a shadow around the step.
+为步骤添加阴影。
 
 ### color
 
-Overrides the default color of the circle in the step.
+覆盖步骤中圆圈的默认颜色。
 
 ### connectorColor
 
-Overrides the default color of the connector line between two steps.
+覆盖两个步骤之间连接线的默认颜色。
 
-This property only applies when [Stepper.type] is [StepperType.horizontal].
+该属性仅在 [Stepper.type] 为 [StepperType.horizontal] 时生效。
 
 ### connectorThickness
 
-Overrides the default thickness of the connector line between two steps.
+覆盖两个步骤之间连接线的默认粗细。
 
-This property only applies when [Stepper.type] is [StepperType.horizontal].
+该属性仅在 [Stepper.type] 为 [StepperType.horizontal] 时生效。
 
 ### errorColor
 
-Overrides the default color of the error indicator in the step.
+覆盖步骤中错误指示器的默认颜色。
 
 ### gradient
 
-Add a gradient around the step.
+为步骤添加渐变。
 
-If [gradient] is specified, [color] will be ignored.
+如果指定了 [gradient]，[color] 将被忽略。
 
 ### indexStyle
 
-Overrides the default style of the index in the step.
+覆盖步骤中索引的默认样式。
 
 ## 实例方法
 
@@ -112,7 +112,7 @@ StepStyle copyWith({
 })
 ```
 
-Returns a copy of this ButtonStyle with the given fields replaced with the new values.
+返回一份该 ButtonStyle 的副本，其中指定字段被替换为新值。
 
 ### merge
 
@@ -120,6 +120,6 @@ Returns a copy of this ButtonStyle with the given fields replaced with the new v
 StepStyle merge(StepStyle? stepStyle)
 ```
 
-Returns a copy of this StepStyle where the non-null fields in [stepStyle] have replaced the corresponding null fields in this StepStyle.
+返回一份该 StepStyle 的副本，其中 [stepStyle] 里的非 null 字段会替换该 StepStyle 中对应的 null 字段。
 
-In other words, [stepStyle] is used to fill in unspecified (null) fields this StepStyle.
+换句话说，[stepStyle] 用于填充该 StepStyle 中未指定（null）的字段。

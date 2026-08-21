@@ -3,7 +3,7 @@ title: FabFloatOffsetY
 slug: FabFloatOffsetY-mixin
 ---
 
-Mixin for a "float" floating action button location, such as [FloatingActionButtonLocation.centerFloat].
+用于"悬浮"浮动操作按钮位置的 Mixin，例如 [FloatingActionButtonLocation.centerFloat]。
 
 ## 实例方法
 
@@ -17,4 +17,4 @@ double getOffsetY(
 ```
 
 override
-Calculates y-offset for [FloatingActionButtonLocation]s floating at the bottom of the screen.
+计算悬浮在屏幕底部的 [FloatingActionButtonLocation] 的 y 轴偏移量。

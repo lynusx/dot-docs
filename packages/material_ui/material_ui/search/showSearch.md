@@ -13,26 +13,26 @@ Future<T?> showSearch({
 })
 ```
 
-Shows a full screen search page and returns the search result selected by the user when the page is closed.
+显示一个全屏搜索页面，并在页面关闭时返回用户选中的搜索结果。
 
-The search page consists of an app bar with a search field and a body which can either show suggested search queries or the search results.
+搜索页面由一个带搜索框的应用栏和一个正文区域组成，正文区域可以显示建议的搜索查询词，也可以显示搜索结果。
 
-The appearance of the search page is determined by the provided `delegate`. The initial query string is given by `query`, which defaults to the empty string. When `query` is set to null, `delegate.query` will be used as the initial query.
+搜索页面的外观由传入的 `delegate` 决定。初始查询字符串由 `query` 给出，默认为空字符串。当 `query` 设置为 null 时，会使用 `delegate.query` 作为初始查询词。
 
-This method returns the selected search result, which can be set in the [SearchDelegate.close] call. If the search page is closed with the system back button, it returns null.
+此方法返回选中的搜索结果，该结果可以在 [SearchDelegate.close] 调用中设置。如果搜索页面通过系统返回按钮关闭，则返回 null。
 
-A given [SearchDelegate] can only be associated with one active [showSearch] call. Call [SearchDelegate.close] before re-using the same delegate instance for another [showSearch] call.
+同一个 [SearchDelegate] 只能关联一次处于活动状态的 [showSearch] 调用。若要将同一个委托实例复用于另一次 [showSearch] 调用，需先调用 [SearchDelegate.close]。
 
-The `useRootNavigator` argument is used to determine whether to push the search page to the [Navigator] furthest from or nearest to the given `context`. By default, `useRootNavigator` is `false` and the search page route created by this method is pushed to the nearest navigator to the given `context`. It can not be `null`.
+`useRootNavigator` 参数用于决定将搜索页面推入距离给定 `context` 最远还是最近的 [Navigator]。默认情况下 `useRootNavigator` 为 `false`，此方法创建的搜索页面路由会被推入距离给定 `context` 最近的导航器。此参数不能为 `null`。
 
-The `maintainState` argument is used to determine if the route should remain in memory when it is inactive (see [ModalRoute.maintainState] for more details]. By default, `maintainState` is `false`.
+`maintainState` 参数用于决定该路由在处于非活动状态时是否仍保留在内存中（更多细节参见 [ModalRoute.maintainState]）。`maintainState` 默认为 `false`。
 
-The transition to the search page triggered by this method looks best if the screen triggering the transition contains an [AppBar] at the top and the transition is called from an [IconButton] that's part of [AppBar.actions]. The animation provided by [SearchDelegate.transitionAnimation] can be used to trigger additional animations in the underlying page while the search page fades in or out. This is commonly used to animate an [AnimatedIcon] in the [AppBar.leading] position e.g. from the hamburger menu to the back arrow used to exit the search page.
+如果触发此过渡效果的页面顶部包含一个 [AppBar]，并且过渡是从属于 [AppBar.actions] 的 [IconButton] 触发的，那么此方法触发的搜索页面过渡效果看起来会最佳。可以利用 [SearchDelegate.transitionAnimation] 提供的动画，在搜索页面淡入或淡出的同时，为底层页面触发额外的动画。这常用于在 [AppBar.leading] 位置为 [AnimatedIcon] 添加动画，例如从汉堡菜单图标变为用于退出搜索页面的返回箭头图标。
 
-## Handling emojis and other complex characters
+## 处理表情符号及其他复杂字符
 
 {@macro flutter.widgets.EditableText.onChanged}
 
-See also:
+另请参阅：
 
-- [SearchDelegate] to define the content of the search page.
+- [SearchDelegate]，用于定义搜索页面的内容。

@@ -3,18 +3,18 @@ title: RadioThemeData
 slug: RadioThemeData-class
 ---
 
-Defines default property values for descendant [Radio] widgets.
+定义后代 [Radio] 组件的默认属性值。
 
-Descendant widgets obtain the current [RadioThemeData] object using [RadioTheme.of]. Instances of [RadioThemeData] can be customized with [RadioThemeData.copyWith].
+后代组件通过 [RadioTheme.of] 获取当前的 [RadioThemeData] 对象。[RadioThemeData] 的实例可以通过 [RadioThemeData.copyWith] 进行自定义。
 
-Typically a [RadioThemeData] is specified as part of the overall [Theme] with [ThemeData.radioTheme].
+通常，[RadioThemeData] 会通过 [ThemeData.radioTheme] 作为整体 [Theme] 的一部分指定。
 
-All [RadioThemeData] properties are `null` by default. When null, the [Radio] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults based on the overall [Theme]'s colorScheme. See the individual [Radio] properties for details.
+[RadioThemeData] 的所有属性默认均为 `null`。当为 null 时，如果 [ThemeData] 中存在对应的值，[Radio] 会使用这些值，否则会基于整体 [Theme] 的 colorScheme 提供自己的默认值。详情请参阅 [Radio] 各个属性的说明。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
-- [RadioTheme], which is used by descendants to obtain the [RadioThemeData].
+- [ThemeData]，描述应用程序的整体主题信息。
+- [RadioTheme]，后代组件借此获取 [RadioThemeData]。
 
 ## 构造函数
 
@@ -34,7 +34,7 @@ const RadioThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.radioTheme].
+创建一个可用于 [ThemeData.radioTheme] 的主题。
 
 ## 静态方法
 
@@ -44,7 +44,7 @@ Creates a theme that can be used for [ThemeData.radioTheme].
 RadioThemeData lerp(RadioThemeData? a, RadioThemeData? b, double t)
 ```
 
-Linearly interpolate between two [RadioThemeData]s.
+在两个 [RadioThemeData] 之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -54,55 +54,55 @@ Linearly interpolate between two [RadioThemeData]s.
 
 {@macro material_ui.Radio.backgroundColor}
 
-If specified, overrides the default value of [Radio.backgroundColor]. The default value is transparent in all states.
+如果指定，会覆盖 [Radio.backgroundColor] 的默认值。默认值在所有状态下均为透明。
 
 ### fillColor
 
 {@macro material_ui.radio.fillColor}
 
-If specified, overrides the default value of [Radio.fillColor].
+如果指定，会覆盖 [Radio.fillColor] 的默认值。
 
 ### innerRadius
 
 {@macro material_ui.Radio.innerRadius}
 
-If specified, overrides the default value of [Radio.innerRadius]. The default value is `4.5` in all states.
+如果指定，会覆盖 [Radio.innerRadius] 的默认值。默认值在所有状态下均为 `4.5`。
 
 ### materialTapTargetSize
 
 {@macro material_ui.radio.materialTapTargetSize}
 
-If specified, overrides the default value of [Radio.materialTapTargetSize]. The default value is the value of [ThemeData.materialTapTargetSize].
+如果指定，会覆盖 [Radio.materialTapTargetSize] 的默认值。默认值为 [ThemeData.materialTapTargetSize] 的取值。
 
 ### mouseCursor
 
 {@macro flutter.widget.RawRadio.mouseCursor}
 
-If specified, overrides the default value of [Radio.mouseCursor]. The default value is [WidgetStateMouseCursor.clickable].
+如果指定，会覆盖 [Radio.mouseCursor] 的默认值。默认值为 [WidgetStateMouseCursor.clickable]。
 
 ### overlayColor
 
 {@macro material_ui.radio.overlayColor}
 
-If specified, overrides the default value of [Radio.overlayColor].
+如果指定，会覆盖 [Radio.overlayColor] 的默认值。
 
 ### side
 
 {@macro material_ui.Radio.side}
 
-If specified, overrides the default value of [Radio.side]. The default value is a border using the fill color.
+如果指定，会覆盖 [Radio.side] 的默认值。默认值是一条使用填充颜色的边框。
 
 ### splashRadius
 
 {@macro material_ui.radio.splashRadius}
 
-If specified, overrides the default value of [Radio.splashRadius]. The default value is [kRadialReactionRadius].
+如果指定，会覆盖 [Radio.splashRadius] 的默认值。默认值为 [kRadialReactionRadius]。
 
 ### visualDensity
 
 {@macro material_ui.radio.visualDensity}
 
-If specified, overrides the default value of [Radio.visualDensity]. The default value is the value of [ThemeData.visualDensity].
+如果指定，会覆盖 [Radio.visualDensity] 的默认值。默认值为 [ThemeData.visualDensity] 的取值。
 
 ## 实例方法
 
@@ -122,4 +122,4 @@ RadioThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并用给定的新值替换指定字段。

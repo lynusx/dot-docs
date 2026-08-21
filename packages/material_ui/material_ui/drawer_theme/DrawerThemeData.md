@@ -3,18 +3,18 @@ title: DrawerThemeData
 slug: DrawerThemeData-class
 ---
 
-Defines default property values for descendant [Drawer] widgets.
+为后代 [Drawer] 组件定义默认属性值。
 
-Descendant widgets obtain the current [DrawerThemeData] object using [DrawerTheme.of]. Instances of [DrawerThemeData] can be customized with [DrawerThemeData.copyWith].
+后代组件使用 [DrawerTheme.of] 获取当前的 [DrawerThemeData] 对象。可以通过 [DrawerThemeData.copyWith] 自定义 [DrawerThemeData] 实例。
 
-Typically a [DrawerThemeData] is specified as part of the overall [Theme] with [ThemeData.drawerTheme].
+通常，[DrawerThemeData] 会通过 [ThemeData.drawerTheme] 作为整体 [Theme] 的一部分来指定。
 
-All [DrawerThemeData] properties are `null` by default.
+[DrawerThemeData] 的所有属性默认均为 `null`。
 
-See also:
+另请参阅：
 
-- [DrawerTheme], an [InheritedWidget] that propagates the theme down its subtree.
-- [ThemeData], which describes the overall theme information for the application and can customize a drawer using [ThemeData.drawerTheme].
+- [DrawerTheme]，一个 [InheritedWidget]，将主题沿其子树向下传播。
+- [ThemeData]，描述应用程序的整体主题信息，可以通过 [ThemeData.drawerTheme] 自定义抽屉。
 
 ## 构造函数
 
@@ -34,7 +34,7 @@ const DrawerThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.drawerTheme] and [DrawerTheme].
+创建一个可用于 [ThemeData.drawerTheme] 和 [DrawerTheme] 的主题。
 
 ## 静态方法
 
@@ -48,9 +48,9 @@ DrawerThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two drawer themes.
+在两个抽屉主题之间进行线性插值。
 
-If both arguments are null then null is returned.
+如果两个参数均为 null，则返回 null。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -58,39 +58,39 @@ If both arguments are null then null is returned.
 
 ### backgroundColor
 
-Overrides the default value of [Drawer.backgroundColor].
+覆盖 [Drawer.backgroundColor] 的默认值。
 
 ### clipBehavior
 
-Overrides the default value of [Drawer.clipBehavior].
+覆盖 [Drawer.clipBehavior] 的默认值。
 
 ### elevation
 
-Overrides the default value of [Drawer.elevation].
+覆盖 [Drawer.elevation] 的默认值。
 
 ### endShape
 
-Overrides the default value of [Drawer.shape] for an end drawer.
+覆盖末端抽屉的 [Drawer.shape] 默认值。
 
 ### scrimColor
 
-Overrides the default value of [DrawerController.scrimColor].
+覆盖 [DrawerController.scrimColor] 的默认值。
 
 ### shadowColor
 
-Overrides the default value for [Drawer.shadowColor].
+覆盖 [Drawer.shadowColor] 的默认值。
 
 ### shape
 
-Overrides the default value of [Drawer.shape].
+覆盖 [Drawer.shape] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value for [Drawer.surfaceTintColor].
+覆盖 [Drawer.surfaceTintColor] 的默认值。
 
 ### width
 
-Overrides the default value of [Drawer.width].
+覆盖 [Drawer.width] 的默认值。
 
 ## 实例方法
 
@@ -110,4 +110,4 @@ DrawerThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。

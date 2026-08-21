@@ -3,7 +3,7 @@ title: MaterialLocalizationMl
 slug: MaterialLocalizationMl-class
 ---
 
-The translations for Malayalam (`ml`).
+马拉雅拉姆语（`ml`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationMl({
 })
 ```
 
-Create an instance of the translation bundle for Malayalam.
+创建马拉雅拉姆语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

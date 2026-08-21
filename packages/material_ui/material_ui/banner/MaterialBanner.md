@@ -3,15 +3,15 @@ title: MaterialBanner
 slug: MaterialBanner-class
 ---
 
-A Material Design banner.
+一个 Material Design 横幅（banner）。
 
-A banner displays an important, succinct message, and provides actions for users to address (or dismiss the banner). A user action is required for it to be dismissed.
+横幅用于显示重要且简明的消息，并提供操作供用户处理（或关闭该横幅）。横幅必须通过用户操作才能关闭。
 
-Banners should be displayed at the top of the screen, below a top app bar. They are persistent and non-modal, allowing the user to either ignore them or interact with them at any time.
+横幅应显示在屏幕顶部、顶部应用栏下方。它是持久且非模态的，用户可以随时忽略它，也可以随时与它交互。
 
 <callout-box>
 
-Banners placed directly into the widget tree are static.
+直接放入组件树中的横幅是静态的。
 
 {@macro material_ui.dartpad_guide}
 
@@ -21,7 +21,7 @@ Banners placed directly into the widget tree are static.
 
 <callout-box>
 
-MaterialBanner's can also be presented through a [ScaffoldMessenger]. Here is an example where ScaffoldMessengerState.showMaterialBanner() is used to show the MaterialBanner.
+MaterialBanner 也可以通过 [ScaffoldMessenger] 来呈现。下面这个示例使用 ScaffoldMessengerState.showMaterialBanner() 来显示 MaterialBanner。
 
 {@macro material_ui.dartpad_guide}
 
@@ -29,13 +29,13 @@ MaterialBanner's can also be presented through a [ScaffoldMessenger]. Here is an
 
 </callout-box>
 
-The [actions] will be placed beside the [content] if there is only one. Otherwise, the [actions] will be placed below the [content]. Use [forceActionsBelow] to override this behavior.
+如果 [actions] 只有一项，会显示在 [content] 旁边；否则，[actions] 会显示在 [content] 下方。可以使用 [forceActionsBelow] 覆盖此行为。
 
-If the [actions] placed below the [content], they will be laid out in a row. If there isn't sufficient room to display everything, they are laid out in a column instead.
+如果 [actions] 显示在 [content] 下方，它们会以一行的形式排列；如果空间不足以显示全部内容，则会改为按列排列。
 
-The [actions] and [content] must be provided. An optional leading widget (typically an [Image]) can also be provided. The [contentTextStyle] and [backgroundColor] can be provided to customize the banner.
+[actions] 和 [content] 是必需参数。还可以提供一个可选的前置组件（通常是 [Image]）。可以提供 [contentTextStyle] 和 [backgroundColor] 来自定义横幅样式。
 
-This widget is unrelated to the widgets library [Banner] widget.
+此组件与 widgets 库中的 [Banner] 组件没有关联。
 
 ## 构造函数
 
@@ -64,9 +64,9 @@ const MaterialBanner({
 })
 ```
 
-Creates a [MaterialBanner].
+创建一个 [MaterialBanner]。
 
-The length of the [actions] list must not be empty. The [elevation] must be null or non-negative.
+[actions] 列表的长度不能为空。[elevation] 必须为 null 或非负数。
 
 ## 静态方法
 
@@ -78,117 +78,117 @@ AnimationController createAnimationController({
 })
 ```
 
-Creates an animation controller useful for driving a [MaterialBanner]'s entrance and exit animation.
+创建一个动画控制器，用于驱动 [MaterialBanner] 的进入和退出动画。
 
 ## 实例属性
 
 ### actions
 
-The set of actions that are displayed at the bottom or trailing side of the [MaterialBanner].
+显示在 [MaterialBanner] 底部或尾部一侧的操作集合。
 
-Typically this is a list of [TextButton] widgets.
+通常是一组 [TextButton] 组件。
 
 ### animation
 
-The animation driving the entrance and exit of the material banner when presented by the [ScaffoldMessenger].
+当 [ScaffoldMessenger] 呈现该 Material 横幅时，驱动其进入和退出动画的动画对象。
 
 ### backgroundColor
 
-The color of the surface of this [MaterialBanner].
+此 [MaterialBanner] 表面的颜色。
 
-If `null`, [MaterialBannerThemeData.backgroundColor] is used. If that is also `null`, [ColorScheme.surfaceContainerLow] of [ThemeData.colorScheme] is used.
+如果为 `null`，则使用 [MaterialBannerThemeData.backgroundColor]；如果该值也为 `null`，则使用 [ThemeData.colorScheme] 的 [ColorScheme.surfaceContainerLow]。
 
 ### content
 
-The content of the [MaterialBanner].
+[MaterialBanner] 的内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### contentTextStyle
 
-Style for the text in the [content] of the [MaterialBanner].
+[MaterialBanner] 的 [content] 中文本的样式。
 
-If `null`, [MaterialBannerThemeData.contentTextStyle] is used. If that is also `null`, [TextTheme.bodyMedium] of [ThemeData.textTheme] is used.
+如果为 `null`，则使用 [MaterialBannerThemeData.contentTextStyle]；如果该值也为 `null`，则使用 [ThemeData.textTheme] 的 [TextTheme.bodyMedium]。
 
 ### dividerColor
 
-The color of the divider.
+分隔线的颜色。
 
-If this property is null, then the ambient [MaterialBannerThemeData.dividerColor] is used. If that is also null, the default value is [ColorScheme.surfaceVariant].
+如果此属性为 null，则使用环境中的 [MaterialBannerThemeData.dividerColor]；如果该值也为 null，则默认值为 [ColorScheme.surfaceVariant]。
 
 ### elevation
 
-The z-coordinate at which to place the material banner.
+放置该 Material 横幅所在的 z 坐标。
 
-This controls the size of the shadow below the material banner.
+它控制该 Material 横幅下方阴影的大小。
 
-Defines the banner's [Material.elevation].
+定义横幅的 [Material.elevation]。
 
-If this property is null, then the ambient [MaterialBannerThemeData.elevation] is used, if that is also null, the default value is 0. If the elevation is 0, the [Scaffold]'s body will be pushed down by the MaterialBanner when used with [ScaffoldMessenger].
+如果此属性为 null，则使用环境中的 [MaterialBannerThemeData.elevation]；如果该值也为 null，则默认值为 0。如果 elevation 为 0，且通过 [ScaffoldMessenger] 使用时，[Scaffold] 的 body 会被 MaterialBanner 向下推移。
 
 ### forceActionsBelow
 
-An override to force the [actions] to be below the [content] regardless of how many there are.
+用于强制将 [actions] 放置在 [content] 下方的覆盖开关，无论 [actions] 有多少项都会生效。
 
-If this is true, the [actions] will be placed below the [content]. If this is false, the [actions] will be placed on the trailing side of the [content] if [actions]'s length is 1 and below the [content] if greater than 1.
+如果为 true，则 [actions] 会放置在 [content] 下方；如果为 false，则当 [actions] 的长度为 1 时放置在 [content] 尾部一侧，大于 1 时放置在 [content] 下方。
 
-Defaults to false.
+默认值为 false。
 
 ### leading
 
-The (optional) leading widget of the [MaterialBanner].
+[MaterialBanner] 的（可选）前置组件。
 
-Typically an [Icon] widget.
+通常是一个 [Icon] 组件。
 
 ### leadingPadding
 
-The amount of space by which to inset the [leading] widget.
+[leading] 组件的内边距量。
 
-This defaults to `EdgeInsetsDirectional.only(end: 16.0)`.
+默认值为 `EdgeInsetsDirectional.only(end: 16.0)`。
 
 ### margin
 
-Empty space to surround the [MaterialBanner].
+围绕 [MaterialBanner] 的空白区域。
 
-If the [margin] is null then this defaults to 0 if the banner's [elevation] is 0, 10 otherwise.
+如果 [margin] 为 null，则在该横幅的 [elevation] 为 0 时默认值为 0，否则默认值为 10。
 
 ### minActionBarHeight
 
-The optional minimum action bar height.
+可选的操作栏最小高度。
 
-Default to 52.0.
+默认值为 52.0。
 
 ### onVisible
 
-Called the first time that the material banner is visible within a [Scaffold] when presented by the [ScaffoldMessenger].
+当 [ScaffoldMessenger] 呈现该 Material 横幅、且横幅首次在 [Scaffold] 内可见时调用。
 
 ### overflowAlignment
 
-The horizontal alignment of the [actions] when the [actions] laid out in a column.
+当 [actions] 按列排列时的水平对齐方式。
 
-Defaults to [OverflowBarAlignment.end].
+默认值为 [OverflowBarAlignment.end]。
 
 ### padding
 
-The amount of space by which to inset the [content].
+[content] 的内边距量。
 
-If the [actions] are below the [content], this defaults to `EdgeInsetsDirectional.only(start: 16.0, top: 24.0, end: 16.0, bottom: 4.0)`.
+如果 [actions] 位于 [content] 下方，默认值为 `EdgeInsetsDirectional.only(start: 16.0, top: 24.0, end: 16.0, bottom: 4.0)`。
 
-If the [actions] are trailing the [content], this defaults to `EdgeInsetsDirectional.only(start: 16.0, top: 2.0)`.
+如果 [actions] 位于 [content] 尾部，默认值为 `EdgeInsetsDirectional.only(start: 16.0, top: 2.0)`。
 
 ### shadowColor
 
-The color of the shadow below the [MaterialBanner].
+[MaterialBanner] 下方阴影的颜色。
 
-If this property is null, then the ambient [MaterialBannerThemeData.shadowColor] is used. If that is also null, the default value is null.
+如果此属性为 null，则使用环境中的 [MaterialBannerThemeData.shadowColor]；如果该值也为 null，则默认值为 null。
 
 ### surfaceTintColor
 
-The color used as an overlay on [backgroundColor] to indicate elevation.
+作为叠加层用于 [backgroundColor] 之上、以表示高度（elevation）的颜色。
 
-If null, [MaterialBannerThemeData.surfaceTintColor] is used. If that is also null, the default value is [Colors.transparent].
+如果为 null，则使用 [MaterialBannerThemeData.surfaceTintColor]；如果该值也为 null，则默认值为 [Colors.transparent]。
 
-This is not recommended for use. [Material 3 spec](https://m3.material.io/styles/color/the-color-system/color-roles) introduced a set of tone-based surfaces and surface containers in its [ColorScheme], which provide more flexibility. The intention is to eventually remove surface tint color from the framework.
+不建议使用此属性。[Material 3 规范](https://m3.material.io/styles/color/the-color-system/color-roles)在其 [ColorScheme] 中引入了一套基于色调（tone）的表面和表面容器，提供了更高的灵活性。框架的意图是最终从中移除表面色调（surface tint color）。
 
 ## 实例方法
 
@@ -201,6 +201,7 @@ MaterialBanner withAnimation(
 })
 ```
 
-Creates a copy of this material banner but with the animation replaced with the given animation.
+创建此 Material 横幅的一个副本，并将动画替换为给定的动画。
 
-If the original material banner lacks a key, the newly created material banner will use the given fallback key.
+如果原始 Material 横幅没有 key，新创建的 Material 横幅将使用给定的后备 key。
+</content>

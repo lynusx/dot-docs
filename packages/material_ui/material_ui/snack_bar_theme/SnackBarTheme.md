@@ -3,9 +3,9 @@ title: SnackBarTheme
 slug: SnackBarTheme-class
 ---
 
-An inherited widget that defines the configuration for [SnackBar]s in this widget's subtree.
+一个继承组件，为该组件子树中的 [SnackBar] 定义配置。
 
-Values specified here are used for [SnackBar] properties that are not given an explicit non-null value.
+此处指定的值会用于 [SnackBar] 那些没有被显式赋予非空值的属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const SnackBarTheme({
 })
 ```
 
-Creates a snackbar theme that controls the configurations for [SnackBar]s in its widget subtree.
+创建一个 snackbar 主题，用于控制其组件子树中 [SnackBar] 的配置。
 
 ## 静态方法
 
@@ -29,11 +29,11 @@ Creates a snackbar theme that controls the configurations for [SnackBar]s in its
 SnackBarThemeData of(BuildContext context)
 ```
 
-The closest instance of this class's [data] value that encloses the given context.
+包含给定 context 的、此类 [data] 值最近的实例。
 
-If there is no ancestor, it returns [ThemeData.snackBarTheme]. Applications can assume that the returned value will not be null.
+如果没有祖先节点，则返回 [ThemeData.snackBarTheme]。应用可以认为返回值不会是 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 SnackBarThemeData theme = SnackBarTheme.of(context);
@@ -43,4 +43,4 @@ SnackBarThemeData theme = SnackBarTheme.of(context);
 
 ### data
 
-The properties for descendant [SnackBar] widgets.
+后代 [SnackBar] 组件的属性。

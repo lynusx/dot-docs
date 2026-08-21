@@ -3,15 +3,15 @@ title: ChoiceChip
 slug: ChoiceChip-class
 ---
 
-A Material Design choice chip.
+一个 Material Design 选择纸片（choice chip）。
 
-[ChoiceChip]s represent a single choice from a set. Choice chips contain related descriptive text or categories.
+[ChoiceChip] 表示从一组选项中做出的单一选择。选择纸片包含相关的描述性文字或分类。
 
-Requires one of its ancestors to be a [Material] widget.
+要求其祖先之一必须是 [Material] 组件。
 
 <callout-box>
 
-This example shows how to create [ChoiceChip]s with [onSelected]. When the user taps, the chip will be selected.
+此示例展示了如何创建带有 [onSelected] 的 [ChoiceChip]。当用户点击时，该纸片会被选中。
 
 {@macro material_ui.dartpad_guide}
 
@@ -21,16 +21,16 @@ This example shows how to create [ChoiceChip]s with [onSelected]. When the user 
 
 ## Material Design 3
 
-[ChoiceChip] can be used for single select Filter chips from Material Design 3. If [ThemeData.useMaterial3] is true, then [ChoiceChip] will be styled to match the Material Design 3 specification for Filter chips. Use [FilterChip] for multiple select Filter chips.
+[ChoiceChip] 可用作 Material Design 3 中的单选筛选纸片（Filter chip）。如果 [ThemeData.useMaterial3] 为 true，则 [ChoiceChip] 的样式会匹配 Material Design 3 对筛选纸片的规范。多选筛选纸片请使用 [FilterChip]。
 
-See also:
+另请参阅：
 
-- [Chip], a chip that displays information and can be deleted.
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
-- [ActionChip], represents an action related to primary content.
-- [CircleAvatar], which shows images or initials of people.
-- [Wrap], A widget that displays its children in multiple horizontal or vertical runs.
+- [Chip]，一种显示信息且可删除的纸片。
+- [InputChip]，一种以紧凑形式表示复杂信息（例如实体——人物、地点或事物，或对话文本）的纸片。
+- [FilterChip]，使用标签或描述性词语来筛选内容。
+- [ActionChip]，表示与主要内容相关的一个操作。
+- [CircleAvatar]，用于显示人物的图片或姓名首字母。
+- [Wrap]，一个以多行水平或垂直排列方式显示子组件的组件。
 - <https://material.io/design/components/chips.html>
 
 ## 构造函数
@@ -74,9 +74,9 @@ const ChoiceChip({
 })
 ```
 
-Create a chip that acts like a radio button.
+创建一个行为类似单选按钮的纸片。
 
-The [label], [selected], [autofocus], and [clipBehavior] arguments must not be null. When [onSelected] is null, the [ChoiceChip] will be disabled. The [pressElevation] and [elevation] must be null or non-negative. Typically, [pressElevation] is greater than [elevation].
+[label]、[selected]、[autofocus] 和 [clipBehavior] 参数不能为 null。当 [onSelected] 为 null 时，[ChoiceChip] 将被禁用。[pressElevation] 和 [elevation] 必须为 null 或非负数。通常 [pressElevation] 大于 [elevation]。
 
 ### elevated
 
@@ -117,6 +117,6 @@ const ChoiceChip.elevated({
 })
 ```
 
-Create an elevated chip that acts like a radio button.
+创建一个带有阴影高度、行为类似单选按钮的纸片。
 
-The [label], [selected], [autofocus], and [clipBehavior] arguments must not be null. When [onSelected] is null, the [ChoiceChip] will be disabled. The [pressElevation] and [elevation] must be null or non-negative. Typically, [pressElevation] is greater than [elevation].
+[label]、[selected]、[autofocus] 和 [clipBehavior] 参数不能为 null。当 [onSelected] 为 null 时，[ChoiceChip] 将被禁用。[pressElevation] 和 [elevation] 必须为 null 或非负数。通常 [pressElevation] 大于 [elevation]。

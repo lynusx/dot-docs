@@ -7,6 +7,6 @@ slug: ViewBuilder-typedef
 typedef ViewBuilder = Widget Function(Iterable<Widget> suggestions)
 ```
 
-Signature for a function that creates a [Widget] to layout the suggestion list.
+创建一个用于布局建议列表的 [Widget] 的函数签名。
 
-Parameter `suggestions` is the content list that this function wants to lay out.
+参数 `suggestions` 是此函数需要布局的内容列表。

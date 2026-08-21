@@ -3,17 +3,17 @@ title: DataTableThemeData
 slug: DataTableThemeData-class
 ---
 
-Defines default property values for descendant [DataTable] widgets.
+为后代 [DataTable] 组件定义默认属性值。
 
-Descendant widgets obtain the current [DataTableThemeData] object using [DataTableTheme.of]. Instances of [DataTableThemeData] can be customized with [DataTableThemeData.copyWith].
+后代组件通过 [DataTableTheme.of] 获取当前的 [DataTableThemeData] 对象。可以使用 [DataTableThemeData.copyWith] 自定义 [DataTableThemeData] 实例。
 
-Typically a [DataTableThemeData] is specified as part of the overall [Theme] with [ThemeData.dataTableTheme].
+通常通过 [ThemeData.dataTableTheme] 将 [DataTableThemeData] 指定为整体 [Theme] 的一部分。
 
-All [DataTableThemeData] properties are `null` by default. When null, the [DataTable] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults based on the overall [Theme]'s textTheme and colorScheme. See the individual [DataTable] properties for details.
+[DataTableThemeData] 的所有属性默认均为 `null`。当属性为空时，[DataTable] 会使用 [ThemeData] 中的值（如果存在）；否则会基于整体 [Theme] 的 textTheme 和 colorScheme 提供自己的默认值。详情请参阅 [DataTable] 各个属性的说明。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -44,7 +44,7 @@ const DataTableThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.dataTableTheme].
+创建一个可用于 [ThemeData.dataTableTheme] 的主题。
 
 ## 静态方法
 
@@ -58,7 +58,7 @@ DataTableThemeData lerp(
 )
 ```
 
-Linearly interpolate between two [DataTableThemeData]s.
+在两个 [DataTableThemeData] 对象之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -79,11 +79,11 @@ Linearly interpolate between two [DataTableThemeData]s.
 
 ### dataRowCursor
 
-If specified, overrides the default value of [DataRow.mouseCursor].
+如果指定，则覆盖 [DataRow.mouseCursor] 的默认值。
 
 ### dataRowHeight
 
-no setter
+无设置器
 {@macro material_ui.dataTable.dataRowHeight}
 
 ### dataRowMaxHeight
@@ -108,11 +108,11 @@ no setter
 
 ### headingCellCursor
 
-If specified, overrides the default value of [DataColumn.mouseCursor].
+如果指定，则覆盖 [DataColumn.mouseCursor] 的默认值。
 
 ### headingRowAlignment
 
-If specified, overrides the default value of [DataColumn.headingRowAlignment].
+如果指定，则覆盖 [DataColumn.headingRowAlignment] 的默认值。
 
 ### headingRowColor
 
@@ -160,4 +160,4 @@ DataTableThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。

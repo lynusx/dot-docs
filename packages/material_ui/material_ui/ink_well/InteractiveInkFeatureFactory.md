@@ -3,11 +3,11 @@ title: InteractiveInkFeatureFactory
 slug: InteractiveInkFeatureFactory-class
 ---
 
-An encapsulation of an [InteractiveInkFeature] constructor used by [InkWell], [InkResponse], and [ThemeData].
+对 [InkWell]、[InkResponse] 和 [ThemeData] 所使用的 [InteractiveInkFeature] 构造函数的封装。
 
-Interactive ink feature implementations should provide a static const `splashFactory` value that's an instance of this class. The `splashFactory` can be used to configure an [InkWell], [InkResponse] or [ThemeData].
+交互式墨水特效的实现应提供一个静态常量 `splashFactory`，其值为此类的实例。`splashFactory` 可用于配置 [InkWell]、[InkResponse] 或 [ThemeData]。
 
-See also:
+另请参阅：
 
 - [InkSplash.splashFactory]
 - [InkRipple.splashFactory]
@@ -20,9 +20,9 @@ See also:
 const InteractiveInkFeatureFactory()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的常量构造函数。此构造函数使子类能够提供常量构造函数，从而可以在常量表达式中使用。
 
-Subclasses should provide a const constructor.
+子类应提供一个常量构造函数。
 
 ## 实例方法
 
@@ -44,6 +44,6 @@ InteractiveInkFeature create({
 })
 ```
 
-The factory method.
+工厂方法。
 
-Subclasses should override this method to return a new instance of an [InteractiveInkFeature].
+子类应重写此方法，以返回一个新的 [InteractiveInkFeature] 实例。

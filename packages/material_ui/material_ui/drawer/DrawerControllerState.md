@@ -3,9 +3,9 @@ title: DrawerControllerState
 slug: DrawerControllerState-class
 ---
 
-State for a [DrawerController].
+[DrawerController] 的 State。
 
-Typically used by a [Scaffold] to [open] and [close] the drawer.
+通常由 [Scaffold] 用于打开（[open]）和关闭（[close]）抽屉。
 
 ## 实例方法
 
@@ -15,7 +15,7 @@ Typically used by a [Scaffold] to [open] and [close] the drawer.
 void close()
 ```
 
-Starts an animation to close the drawer.
+启动一个关闭抽屉的动画。
 
 ### open
 
@@ -23,6 +23,6 @@ Starts an animation to close the drawer.
 void open()
 ```
 
-Starts an animation to open the drawer.
+启动一个打开抽屉的动画。
 
-Typically called by [ScaffoldState.openDrawer].
+通常由 [ScaffoldState.openDrawer] 调用。

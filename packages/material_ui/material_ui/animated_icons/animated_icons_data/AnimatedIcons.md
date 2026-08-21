@@ -3,13 +3,13 @@ title: AnimatedIcons
 slug: AnimatedIcons-class
 ---
 
-Identifier for the supported Material Design animated icons.
+支持的 Material Design 动画图标的标识符。
 
-Use with [AnimatedIcon] class to show specific animated icons.
+与 [AnimatedIcon] 类配合使用以显示特定的动画图标。
 
 <callout-box>
 
-This example shows how to create an animated icon. The icon is animated forward and reverse in a loop.
+此示例展示了如何创建一个动画图标。该图标会在循环中正向和反向播放动画。
 
 {@macro material_ui.dartpad_guide}
 
@@ -17,92 +17,93 @@ This example shows how to create an animated icon. The icon is animated forward 
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Icons], for the list of available static Material Icons.
+- [Icons]，包含可用的静态 Material 图标列表。
 
 ## 静态属性
 
 ### add_event
 
-The Material Design add to event icon animation.
+Material Design 中"添加到事件"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/add_event.mp4}
 
 ### arrow_menu
 
-The Material Design arrow to menu icon animation.
+Material Design 中"箭头转菜单"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/arrow_menu.mp4}
 
 ### close_menu
 
-The Material Design close to menu icon animation.
+Material Design 中"关闭转菜单"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/close_menu.mp4}
 
 ### ellipsis_search
 
-The Material Design ellipsis to search icon animation.
+Material Design 中"省略号转搜索"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/ellipsis_search.mp4}
 
 ### event_add
 
-The Material Design event to add icon animation.
+Material Design 中"事件转添加"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/event_add.mp4}
 
 ### home_menu
 
-The Material Design home to menu icon animation.
+Material Design 中"主页转菜单"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/home_menu.mp4}
 
 ### list_view
 
-The Material Design list to view icon animation.
+Material Design 中"列表转视图"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/list_view.mp4}
 
 ### menu_arrow
 
-The Material Design menu to arrow icon animation.
+Material Design 中"菜单转箭头"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/menu_arrow.mp4}
 
 ### menu_close
 
-The Material Design menu to close icon animation.
+Material Design 中"菜单转关闭"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/menu_close.mp4}
 
 ### menu_home
 
-The Material Design menu to home icon animation.
+Material Design 中"菜单转主页"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/menu_home.mp4}
 
 ### pause_play
 
-The Material Design pause to play icon animation.
+Material Design 中"暂停转播放"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/pause_play.mp4}
 
 ### play_pause
 
-The Material Design play to pause icon animation.
+Material Design 中"播放转暂停"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/play_pause.mp4}
 
 ### search_ellipsis
 
-The Material Design search to ellipsis icon animation.
+Material Design 中"搜索转省略号"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/search_ellipsis.mp4}
 
 ### view_list
 
-The Material Design view to list icon animation.
+Material Design 中"视图转列表"图标的动画。
 
 {@animation 72 72 https://flutter.github.io/assets-for-api-docs/assets/widgets/view_list.mp4}
+</content>

@@ -3,15 +3,15 @@ title: ButtonStyle
 slug: ButtonStyle-class
 ---
 
-The visual properties that most buttons have in common.
+大多数按钮共有的视觉属性。
 
-Buttons and their themes have a ButtonStyle property which defines the visual properties whose default values are to be overridden. The default values are defined by the individual button widgets and are typically based on overall theme's [ThemeData.colorScheme] and [ThemeData.textTheme].
+按钮及其主题都有一个 ButtonStyle 属性，用于定义可覆盖默认值的视觉属性。默认值由各个按钮组件自行定义，通常基于整体主题的 [ThemeData.colorScheme] 和 [ThemeData.textTheme]。
 
-All of the ButtonStyle properties are null by default.
+ButtonStyle 的所有属性默认均为 null。
 
-Many of the ButtonStyle properties are [WidgetStateProperty] objects which resolve to different values depending on the button's state. For example the [Color] properties are defined with `WidgetStateProperty<Color>` and can resolve to different colors depending on if the button is pressed, hovered, focused, disabled, etc.
+ButtonStyle 的许多属性都是 [WidgetStateProperty] 对象，会根据按钮的状态解析为不同的值。例如，[Color] 属性用 `WidgetStateProperty<Color>` 定义，可以根据按钮是否被按下、悬停、聚焦、禁用等状态解析为不同的颜色。
 
-These properties can override the default value for just one state or all of them. For example to create a [ElevatedButton] whose background color is the color scheme’s primary color with 50% opacity, but only when the button is pressed, one could write:
+这些属性既可以只覆盖某一种状态的默认值，也可以覆盖所有状态的默认值。例如，要创建一个背景色为主题色方案主色、透明度为 50% 的 [ElevatedButton]，但仅在按钮被按下时生效，可以这样写：
 
 ```dart
 ElevatedButton(
@@ -21,7 +21,7 @@ ElevatedButton(
         if (states.contains(WidgetState.pressed)) {
           return Theme.of(context).colorScheme.primary.withValues(alpha: 0.5);
         }
-        return null; // Use the component's default.
+        return null; // 使用组件的默认值。
       },
     ),
   ),
@@ -32,7 +32,7 @@ ElevatedButton(
 ),
 ```
 
-In this case the background color for all other button states would fallback to the ElevatedButton’s default values. To unconditionally set the button's [backgroundColor] for all states one could write:
+在这种情况下，其他所有按钮状态的背景色都会回退到 ElevatedButton 的默认值。要无条件地为所有状态设置按钮的 [backgroundColor]，可以这样写：
 
 ```dart
 ElevatedButton(
@@ -46,9 +46,9 @@ ElevatedButton(
 ),
 ```
 
-Configuring a ButtonStyle directly makes it possible to very precisely control the button’s visual attributes for all states. This level of control is typically required when a custom “branded” look and feel is desirable. However, in many cases it’s useful to make relatively sweeping changes based on a few initial parameters with simple values. The button styleFrom() methods enable such sweeping changes. See for example: [ElevatedButton.styleFrom], [FilledButton.styleFrom], [OutlinedButton.styleFrom], [TextButton.styleFrom].
+直接配置 ButtonStyle 可以非常精确地控制按钮在所有状态下的视觉属性。当需要自定义的"品牌化"外观时，通常就需要这种程度的控制。不过在许多情况下，基于少量简单参数进行相对全面的调整会更实用。按钮的 styleFrom() 方法就能实现这种整体性的调整。例如可参阅：[ElevatedButton.styleFrom]、[FilledButton.styleFrom]、[OutlinedButton.styleFrom]、[TextButton.styleFrom]。
 
-For example, to override the default text and icon colors for a [TextButton], as well as its overlay color, with all of the standard opacity adjustments for the pressed, focused, and hovered states, one could write:
+例如，要覆盖 [TextButton] 默认的文本和图标颜色以及叠加层颜色，并对按下、聚焦、悬停状态应用所有标准的透明度调整，可以这样写：
 
 ```dart
 TextButton(
@@ -60,7 +60,7 @@ TextButton(
 ),
 ```
 
-To configure all of the application's text buttons in the same way, specify the overall theme's `textButtonTheme`:
+要以相同方式配置应用程序中的所有文本按钮，可以在整体主题中指定 `textButtonTheme`：
 
 ```dart
 MaterialApp(
@@ -73,15 +73,15 @@ MaterialApp(
 ),
 ```
 
-## Material 3 button types
+## Material 3 按钮类型
 
-Material Design 3 specifies five types of common buttons. Flutter provides support for these using the following button classes: <style>table,td,th { border-collapse: collapse; padding: 0.45em; } td { border: 1px solid }</style>
+Material Design 3 规定了 5 种常见按钮类型。Flutter 通过以下按钮类提供对它们的支持：<style>table,td,th { border-collapse: collapse; padding: 0.45em; } td { border: 1px solid }</style>
 
-| Type | Flutter implementation | | :----------- | :---------------------- | | Elevated | [ElevatedButton] | | Filled | [FilledButton] | | Filled Tonal | [FilledButton.tonal] | | Outlined | [OutlinedButton] | | Text | [TextButton] |
+| 类型 | Flutter 实现 | | :----------- | :---------------------- | | Elevated（提升） | [ElevatedButton] | | Filled（填充） | [FilledButton] | | Filled Tonal（色调填充） | [FilledButton.tonal] | | Outlined（轮廓） | [OutlinedButton] | | Text（文本） | [TextButton] |
 
 <callout-box>
 
-This sample shows how to create each of the Material 3 button types with Flutter.
+此示例展示了如何使用 Flutter 创建 Material 3 的每一种按钮类型。
 
 {@macro material_ui.dartpad_guide}
 
@@ -89,12 +89,12 @@ This sample shows how to create each of the Material 3 button types with Flutter
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ElevatedButtonTheme], the theme for [ElevatedButton]s.
-- [FilledButtonTheme], the theme for [FilledButton]s.
-- [OutlinedButtonTheme], the theme for [OutlinedButton]s.
-- [TextButtonTheme], the theme for [TextButton]s.
+- [ElevatedButtonTheme]，[ElevatedButton] 的主题。
+- [FilledButtonTheme]，[FilledButton] 的主题。
+- [OutlinedButtonTheme]，[OutlinedButton] 的主题。
+- [TextButtonTheme]，[TextButton] 的主题。
 
 ## 构造函数
 
@@ -130,7 +130,7 @@ const ButtonStyle({
 })
 ```
 
-Create a [ButtonStyle].
+创建一个 [ButtonStyle]。
 
 ## 静态方法
 
@@ -140,177 +140,177 @@ Create a [ButtonStyle].
 ButtonStyle? lerp(ButtonStyle? a, ButtonStyle? b, double t)
 ```
 
-Linearly interpolate between two [ButtonStyle]s.
+在两个 [ButtonStyle] 之间进行线性插值。
 
 ## 实例属性
 
 ### alignment
 
-The alignment of the button's child.
+按钮子组件的对齐方式。
 
-Typically buttons are sized to be just big enough to contain the child and its padding. If the button's size is constrained to a fixed size, for example by enclosing it with a [SizedBox], this property defines how the child is aligned within the available space.
+通常按钮的尺寸恰好足以容纳其子组件及内边距。如果按钮的尺寸被约束为固定大小（例如用 [SizedBox] 将其包裹），此属性定义子组件在可用空间内的对齐方式。
 
-Always defaults to [Alignment.center].
+始终默认为 [Alignment.center]。
 
 ### animationDuration
 
-Defines the duration of animated changes for [shape] and [elevation].
+定义 [shape] 和 [elevation] 变化动画的持续时间。
 
-Typically the component default value is [kThemeChangeDuration].
+组件默认值通常为 [kThemeChangeDuration]。
 
 ### backgroundBuilder
 
-Creates a widget that becomes the child of the button's [Material] and whose child is the rest of the button, including the button's `child` parameter.
+创建一个组件，作为该按钮 [Material] 的子组件，其自身的子组件则是按钮的其余部分，包括按钮的 `child` 参数。
 
-The widget created by [backgroundBuilder] is constrained to be the same size as the overall button and will appear behind the button's child. The widget created by [foregroundBuilder] is constrained to be the same size as the button's child, i.e. it's inset by [ButtonStyle.padding] and aligned by the button's [ButtonStyle.alignment].
+由 [backgroundBuilder] 创建的组件被约束为与整个按钮相同的大小，并显示在按钮子组件的后面。由 [foregroundBuilder] 创建的组件被约束为与按钮子组件相同的大小，即按照 [ButtonStyle.padding] 内缩，并按照按钮的 [ButtonStyle.alignment] 对齐。
 
-By default the returned widget is clipped to the Material's [ButtonStyle.shape].
+默认情况下，返回的组件会按照 Material 的 [ButtonStyle.shape] 进行裁剪。
 
-See also:
+另请参阅：
 
-- [foregroundBuilder], to create a widget that's as big as the button's child and is layered behind the child.
-- [ButtonStyleButton.clipBehavior], for more information about configuring clipping.
+- [foregroundBuilder]，用于创建一个与按钮子组件大小相同、且分层显示在子组件后面的组件。
+- [ButtonStyleButton.clipBehavior]，了解更多关于配置裁剪的信息。
 
 ### backgroundColor
 
-The button's background fill color.
+按钮的背景填充色。
 
 ### elevation
 
-The elevation of the button's [Material].
+按钮 [Material] 的高度（elevation）。
 
 ### enableFeedback
 
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到的手势是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如，在 Android 上，启用反馈时，点击会产生咔嗒声，长按会产生短暂振动。
 
-Typically the component default value is true.
+组件默认值通常为 true。
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台专属的反馈。
 
 ### fixedSize
 
-The button's size.
+按钮的尺寸。
 
-This size is still constrained by the style's [minimumSize] and [maximumSize]. Fixed size dimensions whose value is [double.infinity] are ignored.
+此尺寸仍受该样式的 [minimumSize] 和 [maximumSize] 约束。值为 [double.infinity] 的固定尺寸维度会被忽略。
 
-The size of the rectangle the button lies within may be larger per [tapTargetSize].
+按钮所处矩形区域的大小可能会因 [tapTargetSize] 而更大。
 
-To specify buttons with a fixed width and the default height use `fixedSize: Size.fromWidth(320)`. Similarly, to specify a fixed height and the default width use `fixedSize: Size.fromHeight(100)`.
+要指定固定宽度、默认高度的按钮，使用 `fixedSize: Size.fromWidth(320)`；同理，要指定固定高度、默认宽度，使用 `fixedSize: Size.fromHeight(100)`。
 
 ### foregroundBuilder
 
-Creates a Widget that contains the button's child parameter which is used instead of the button's child.
+创建一个包含按钮 child 参数的组件，用于取代按钮原本的子组件。
 
-The returned widget is clipped by the button's [ButtonStyle.shape], inset by the button's [ButtonStyle.padding] and aligned by the button's [ButtonStyle.alignment].
+返回的组件会按照按钮的 [ButtonStyle.shape] 裁剪，按照按钮的 [ButtonStyle.padding] 内缩，并按照按钮的 [ButtonStyle.alignment] 对齐。
 
-See also:
+另请参阅：
 
-- [backgroundBuilder], to create a widget that's as big as the button and is layered behind the button's child.
-- [ButtonStyleButton.clipBehavior], for more information about configuring clipping.
+- [backgroundBuilder]，用于创建一个与按钮大小相同、且分层显示在按钮子组件后面的组件。
+- [ButtonStyleButton.clipBehavior]，了解更多关于配置裁剪的信息。
 
 ### foregroundColor
 
-The color for the button's [Text] widget descendants.
+按钮的 [Text] 后代组件所使用的颜色。
 
-This color is typically used instead of the color of the [textStyle]. All of the components that compute defaults from [ButtonStyle] values compute a default [foregroundColor] and use that instead of the [textStyle]'s color.
+此颜色通常会取代 [textStyle] 的颜色使用。所有根据 [ButtonStyle] 值计算默认样式的组件都会计算一个默认的 [foregroundColor]，并使用它而非 [textStyle] 的颜色。
 
 ### iconAlignment
 
-The alignment of the button's icon.
+按钮图标的对齐方式。
 
-This property is supported for the following button types:
+此属性支持以下按钮类型：
 
-- [ElevatedButton.icon].
-- [FilledButton.icon].
-- [FilledButton.tonalIcon].
-- [OutlinedButton.icon].
-- [TextButton.icon].
+- [ElevatedButton.icon]。
+- [FilledButton.icon]。
+- [FilledButton.tonalIcon]。
+- [OutlinedButton.icon]。
+- [TextButton.icon]。
 
-See also:
+另请参阅：
 
-- [IconAlignment], for more information about the different icon alignments.
+- [IconAlignment]，了解更多关于不同图标对齐方式的信息。
 
 ### iconColor
 
-The icon's color inside of the button.
+按钮内图标的颜色。
 
 ### iconSize
 
-The icon's size inside of the button.
+按钮内图标的大小。
 
 ### maximumSize
 
-The maximum size of the button itself.
+按钮自身的最大尺寸。
 
-A [Size.infinite] or null value for this property means that the button's maximum size is not constrained.
+此属性值为 [Size.infinite] 或 null 表示按钮的最大尺寸不受约束。
 
-This value must be greater than or equal to [minimumSize].
+此值必须大于或等于 [minimumSize]。
 
 ### minimumSize
 
-The minimum size of the button itself before applying [visualDensity].
+应用 [visualDensity] 之前，按钮自身的最小尺寸。
 
-The size of the rectangle the button lies within may be larger per [tapTargetSize].
+按钮所处矩形区域的大小可能会因 [tapTargetSize] 而更大。
 
-This value must be less than or equal to [maximumSize].
+此值必须小于或等于 [maximumSize]。
 
-The minimum size is adjusted automatically based on [visualDensity].
+最小尺寸会根据 [visualDensity] 自动调整。
 
-When visual density is [VisualDensity.compact], the minimum size is reduced by 8 pixels on both dimensions.
+当视觉密度为 [VisualDensity.compact] 时，最小尺寸在两个维度上都会缩小 8 像素。
 
-When visual density is [VisualDensity.comfortable], the minimum size is [minimumSize] reduced by 4 pixels on both dimensions.
+当视觉密度为 [VisualDensity.comfortable] 时，最小尺寸是 [minimumSize] 在两个维度上缩小 4 像素后的值。
 
-When visual density is [VisualDensity.standard], the minimum size is [minimumSize].
+当视觉密度为 [VisualDensity.standard] 时，最小尺寸即为 [minimumSize]。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over this button's [InkWell].
+鼠标指针进入或悬停在此按钮的 [InkWell] 上时使用的光标样式。
 
 ### overlayColor
 
-The highlight color that's typically used to indicate that the button is focused, hovered, or pressed.
+通常用于表示按钮处于聚焦、悬停或按下状态的高亮颜色。
 
 ### padding
 
-The padding between the button's boundary and its child.
+按钮边界与其子组件之间的内边距。
 
-The vertical aspect of the default or user-specified padding is adjusted automatically based on [visualDensity].
+默认或用户指定的内边距的垂直部分会根据 [visualDensity] 自动调整。
 
-When the visual density is [VisualDensity.compact], the top and bottom insets are reduced by 8 pixels or set to 0 pixels if the result of the reduced padding is negative. For example: the visual density defaults to [VisualDensity.compact] on desktop and web, so if the provided padding is 16 pixels on the top and bottom, it will be reduced to 8 pixels on the top and bottom. If the provided padding is 4 pixels, the result will be no padding on the top and bottom.
+当视觉密度为 [VisualDensity.compact] 时，顶部和底部内缩会减少 8 像素；如果缩减后结果为负数，则设为 0 像素。例如：视觉密度在桌面端和 Web 端默认是 [VisualDensity.compact]，所以如果提供的内边距顶部和底部各为 16 像素，会缩减为 8 像素；如果提供的内边距为 4 像素，结果将是顶部和底部都没有内边距。
 
-When the visual density is [VisualDensity.comfortable], the top and bottom insets are reduced by 4 pixels or set to 0 pixels if the result of the reduced padding is negative.
+当视觉密度为 [VisualDensity.comfortable] 时，顶部和底部内缩会减少 4 像素；如果缩减后结果为负数，则设为 0 像素。
 
-When the visual density is [VisualDensity.standard] the top and bottom insets are not changed. The visual density defaults to [VisualDensity.standard] on mobile.
+当视觉密度为 [VisualDensity.standard] 时，顶部和底部内缩不做改变。视觉密度在移动端默认是 [VisualDensity.standard]。
 
-See [ThemeData.visualDensity] for more details.
+更多详情请参阅 [ThemeData.visualDensity]。
 
 ### shadowColor
 
-The shadow color of the button's [Material].
+按钮 [Material] 的阴影颜色。
 
-The material's elevation shadow can be difficult to see for dark themes, so by default the button classes add a semi-transparent overlay to indicate elevation. See [ThemeData.applyElevationOverlayColor].
+Material 的高度阴影在深色主题下可能难以看清，因此按钮类默认会添加一层半透明叠加层来表示高度。参阅 [ThemeData.applyElevationOverlayColor]。
 
 ### shape
 
-The shape of the button's underlying [Material].
+按钮底层 [Material] 的形状。
 
-This shape is combined with [side] to create a shape decorated with an outline.
+此形状与 [side] 结合，用于创建带有轮廓装饰的形状。
 
 ### side
 
-The color and weight of the button's outline.
+按钮轮廓的颜色和粗细。
 
-This value is combined with [shape] to create a shape decorated with an outline.
+此值与 [shape] 结合，用于创建带有轮廓装饰的形状。
 
 ### splashFactory
 
-Creates the [InkWell] splash factory, which defines the appearance of "ink" splashes that occur in response to taps.
+创建 [InkWell] 的水波纹（splash）工厂，用于定义响应点击时出现的"墨水"波纹效果的外观。
 
-Use [NoSplash.splashFactory] to defeat ink splash rendering. For example:
+使用 [NoSplash.splashFactory] 可以禁用水波纹渲染。例如：
 
 ```dart
 ElevatedButton(
@@ -324,33 +324,33 @@ ElevatedButton(
 
 ### surfaceTintColor
 
-The surface tint color of the button's [Material].
+按钮 [Material] 的表面色调（surface tint）颜色。
 
-See [Material.surfaceTintColor] for more details.
+更多详情请参阅 [Material.surfaceTintColor]。
 
 ### tapTargetSize
 
-Configures the minimum size of the area within which the button may be pressed.
+配置按钮可被按下区域的最小尺寸。
 
-If the [tapTargetSize] is larger than [minimumSize], the button will include a transparent margin that responds to taps.
+如果 [tapTargetSize] 大于 [minimumSize]，按钮会包含一层可响应点击的透明边距。
 
-Always defaults to [ThemeData.materialTapTargetSize].
+始终默认为 [ThemeData.materialTapTargetSize]。
 
 ### textStyle
 
-The style for a button's [Text] widget descendants.
+按钮的 [Text] 后代组件所使用的样式。
 
-The color of the [textStyle] is typically not used directly, the [foregroundColor] is used instead.
+[textStyle] 的颜色通常不会被直接使用，而是使用 [foregroundColor]。
 
 ### visualDensity
 
-Defines how compact the button's layout will be.
+定义按钮布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
+- [ThemeData.visualDensity]，用于为 [Theme] 内的所有组件指定 [visualDensity]。
 
 ## 实例方法
 
@@ -386,7 +386,7 @@ ButtonStyle copyWith({
 })
 ```
 
-Returns a copy of this ButtonStyle with the given fields replaced with the new values.
+返回此 ButtonStyle 的一个副本，并将给定字段替换为新值。
 
 ### merge
 
@@ -394,6 +394,7 @@ Returns a copy of this ButtonStyle with the given fields replaced with the new v
 ButtonStyle merge(ButtonStyle? style)
 ```
 
-Returns a copy of this ButtonStyle where the non-null fields in [style] have replaced the corresponding null fields in this ButtonStyle.
+返回此 ButtonStyle 的一个副本，其中 [style] 里非空的字段会替换此 ButtonStyle 中对应的空字段。
 
-In other words, [style] is used to fill in unspecified (null) fields this ButtonStyle.
+换句话说，[style] 用于填充此 ButtonStyle 中未指定（为 null）的字段。
+</content>

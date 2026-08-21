@@ -3,14 +3,14 @@ title: GridTile
 slug: GridTile-class
 ---
 
-A tile in a Material Design grid list.
+Material Design 网格列表中的一个方块。
 
-A grid list is a [GridView] of tiles in a vertical and horizontal array. Each tile typically contains some visually rich content (e.g., an image) together with a [GridTileBar] in either a [header] or a [footer].
+网格列表是由多个方块以纵横排列构成的 [GridView]。每个方块通常包含一些视觉效果丰富的内容（例如图片），并在 [header] 或 [footer] 中搭配一个 [GridTileBar]。
 
-See also:
+另请参阅：
 
-- [GridView], which is a scrollable grid of tiles.
-- [GridTileBar], which is typically used in either the [header] or [footer].
+- [GridView]，一个可滚动的方块网格。
+- [GridTileBar]，通常用于 [header] 或 [footer] 中。
 - <https://material.io/design/components/image-lists.html>
 
 ## 构造函数
@@ -26,26 +26,26 @@ const GridTile({
 })
 ```
 
-Creates a grid tile.
+创建一个网格方块。
 
-Must have a child. Does not typically have both a header and a footer.
+必须有一个子组件。通常不会同时具有 header 和 footer。
 
 ## 实例属性
 
 ### child
 
-The widget that fills the tile.
+填充该方块的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### footer
 
-The widget to show over the bottom of this grid tile.
+在此网格方块底部显示的组件。
 
-Typically a [GridTileBar].
+通常是一个 [GridTileBar]。
 
 ### header
 
-The widget to show over the top of this grid tile.
+在此网格方块顶部显示的组件。
 
-Typically a [GridTileBar].
+通常是一个 [GridTileBar]。

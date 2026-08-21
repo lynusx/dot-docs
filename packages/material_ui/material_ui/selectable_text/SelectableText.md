@@ -3,15 +3,15 @@ title: SelectableText
 slug: SelectableText-class
 ---
 
-A run of selectable text with a single style.
+一段可选中的文本，具有单一样式。
 
-Consider using [SelectionArea] or [SelectableRegion] instead, which enable selection on a widget subtree, including but not limited to [Text] widgets.
+请考虑改用 [SelectionArea] 或 [SelectableRegion]，它们可在整个组件子树（不仅限于 [Text] 组件）上启用文本选择。
 
-The [SelectableText] widget displays a string of text with a single style. The string might break across multiple lines or might all be displayed on the same line depending on the layout constraints.
+[SelectableText] 组件以单一样式显示一串文本。根据布局约束的不同，该字符串可能会跨多行显示，也可能全部显示在同一行上。
 
-Learn more about [SelectableText] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=ZSU3ZXOs6hc).
+可在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=ZSU3ZXOs6hc)了解 [SelectableText] 的更多信息。
 
-The [style] argument is optional. When omitted, the text will use the style from the closest enclosing [DefaultTextStyle]. If the given style's [TextStyle.inherit] property is true (the default), the given style will be merged with the closest enclosing [DefaultTextStyle]. This merging behavior is useful, for example, to make the text bold while using the default font family and size.
+[style] 参数是可选的。如果省略该参数，文本会使用最近的外层 [DefaultTextStyle] 的样式。如果给定样式的 [TextStyle.inherit] 属性为 true（默认值），则给定样式会与最近的外层 [DefaultTextStyle] 合并。这种合并行为很有用，例如可以在使用默认字体系列和大小的同时使文本加粗。
 
 {@macro cupertino_ui.textfield.wantKeepAlive}
 
@@ -27,7 +27,7 @@ const SelectableText(
 
 </callout-box>
 
-Using the [SelectableText.rich] constructor, the [SelectableText] widget can display a paragraph with differently styled [TextSpan]s. The sample that follows displays "Hello beautiful world" with different styles for each word.
+使用 [SelectableText.rich] 构造函数，[SelectableText] 组件可以显示一段带有不同样式 [TextSpan] 的文字。以下示例以不同样式显示"Hello beautiful world"中的每个单词。
 
 <callout-box>
 
@@ -45,19 +45,19 @@ const SelectableText.rich(
 
 </callout-box>
 
-## Interactivity
+## 交互性
 
-To make [SelectableText] react to touch events, use callback [onTap] to achieve the desired behavior.
+要让 [SelectableText] 响应触摸事件，可使用 [onTap] 回调来实现所需的行为。
 
-## Scrolling Considerations
+## 滚动注意事项
 
-If this [SelectableText] is not a descendant of [Scaffold] and is being used within a [Scrollable] or nested [Scrollable]s, consider placing a [ScrollNotificationObserver] above the root [Scrollable] that contains this [SelectableText] to ensure proper scroll coordination for [SelectableText] and its components like [TextSelectionOverlay].
+如果此 [SelectableText] 不是 [Scaffold] 的后代，且在一个 [Scrollable] 或嵌套的 [Scrollable] 中使用，请考虑在包含此 [SelectableText] 的根 [Scrollable] 之上放置一个 [ScrollNotificationObserver]，以确保 [SelectableText] 及其 [TextSelectionOverlay] 等组件之间正确协调滚动。
 
-See also:
+另请参阅：
 
-- [Text], which is the non selectable version of this widget.
-- [TextField], which is the editable version of this widget.
-- [SelectionArea], which enables the selection of multiple [Text] widgets and of other widgets.
+- [Text]，此组件的不可选中版本。
+- [TextField]，此组件的可编辑版本。
+- [SelectionArea]，可为多个 [Text] 组件及其他组件启用选择功能。
 
 ## 构造函数
 
@@ -102,11 +102,11 @@ const SelectableText(
 })
 ```
 
-Creates a selectable text widget.
+创建一个可选中文本组件。
 
-If the [style] argument is null, the text will use the style from the closest enclosing [DefaultTextStyle].
+如果 [style] 参数为空，文本会使用最近的外层 [DefaultTextStyle] 的样式。
 
-If the [showCursor], [autofocus], [dragStartBehavior], [selectionHeightStyle], [selectionWidthStyle] and [data] arguments are specified, the [maxLines] argument must be greater than zero.
+如果指定了 [showCursor]、[autofocus]、[dragStartBehavior]、[selectionHeightStyle]、[selectionWidthStyle] 和 [data] 参数，则 [maxLines] 参数必须大于 0。
 
 ### rich
 
@@ -149,9 +149,9 @@ const SelectableText.rich(
 })
 ```
 
-Creates a selectable text widget with a [TextSpan].
+使用 [TextSpan] 创建一个可选中文本组件。
 
-The [TextSpan.children] attribute of the [textSpan] parameter must only contain [TextSpan]s. Other types of [InlineSpan] are not allowed.
+[textSpan] 参数的 [TextSpan.children] 属性只能包含 [TextSpan]，不允许使用其他类型的 [InlineSpan]。
 
 ## 实例属性
 
@@ -165,11 +165,11 @@ The [TextSpan.children] attribute of the [textSpan] parameter must only contain 
 
 ### cursorColor
 
-The color of the cursor.
+光标的颜色。
 
-The cursor indicates the current text insertion point.
+光标表示当前文本的插入点。
 
-If null then [DefaultSelectionStyle.cursorColor] is used. If that is also null and [ThemeData.platform] is [TargetPlatform.iOS] or [TargetPlatform.macOS], then [CupertinoThemeData.primaryColor] is used. Otherwise [ColorScheme.primary] of [ThemeData.colorScheme] is used.
+如果为空，则使用 [DefaultSelectionStyle.cursorColor]。如果该值也为空，且 [ThemeData.platform] 为 [TargetPlatform.iOS] 或 [TargetPlatform.macOS]，则使用 [CupertinoThemeData.primaryColor]。否则使用 [ThemeData.colorScheme] 的 [ColorScheme.primary]。
 
 ### cursorHeight
 
@@ -185,9 +185,9 @@ If null then [DefaultSelectionStyle.cursorColor] is used. If that is also null a
 
 ### data
 
-The text to display.
+要显示的文本。
 
-This will be null if a [textSpan] is provided instead.
+如果改为提供了 [textSpan]，则此属性为空。
 
 ### dragStartBehavior
 
@@ -199,33 +199,33 @@ This will be null if a [textSpan] is provided instead.
 
 ### focusNode
 
-Defines the focus for this widget.
+定义此组件的焦点。
 
-Text is only selectable when widget is focused.
+只有在组件获得焦点时，文本才可被选中。
 
-The [focusNode] is a long-lived object that's typically managed by a [StatefulWidget] parent. See [FocusNode] for more information.
+[focusNode] 是一个长期存在的对象，通常由 [StatefulWidget] 父组件管理。更多信息请参阅 [FocusNode]。
 
-To give the focus to this widget, provide a [focusNode] and then use the current [FocusScope] to request the focus:
+要将焦点赋予此组件，请提供一个 [focusNode]，然后使用当前的 [FocusScope] 请求焦点：
 
 ```dart
 FocusScope.of(context).requestFocus(myFocusNode);
 ```
 
-This happens automatically when the widget is tapped.
+当组件被点击时，会自动发生此过程。
 
-To be notified when the widget gains or loses the focus, add a listener to the [focusNode]:
+要在组件获得或失去焦点时收到通知，请向 [focusNode] 添加一个监听器：
 
 ```dart
 myFocusNode.addListener(() { print(myFocusNode.hasFocus); });
 ```
 
-If null, this widget will create its own [FocusNode] with [FocusNode.skipTraversal] parameter set to `true`, which causes the widget to be skipped over during focus traversal.
+如果为空，此组件会创建自己的 [FocusNode]，并将 [FocusNode.skipTraversal] 参数设置为 `true`，这会使该组件在焦点遍历时被跳过。
 
 ### magnifierConfiguration
 
-The configuration for the magnifier used when the text is selected.
+文本被选中时使用的放大镜配置。
 
-By default, builds a [CupertinoTextMagnifier] on iOS and [TextMagnifier] on Android, and builds nothing on all other platforms. To suppress the magnifier, consider passing [TextMagnifierConfiguration.disabled].
+默认情况下，会在 iOS 上构建一个 [CupertinoTextMagnifier]，在 Android 上构建一个 [TextMagnifier]，在所有其他平台上则不构建任何内容。要禁止显示放大镜，可考虑传入 [TextMagnifierConfiguration.disabled]。
 
 {@macro flutter.widgets.magnifier.intro}
 
@@ -243,15 +243,15 @@ By default, builds a [CupertinoTextMagnifier] on iOS and [TextMagnifier] on Andr
 
 ### onTap
 
-Called when the user taps on this selectable text.
+用户点击此可选中文本时调用。
 
-The selectable text builds a [GestureDetector] to handle input events like tap, to trigger focus requests, to move the caret, adjust the selection, etc. Handling some of those events by wrapping the selectable text with a competing GestureDetector is problematic.
+可选中文本会构建一个 [GestureDetector]，用于处理点击等输入事件，以触发焦点请求、移动插入符号、调整选区等。用另一个 GestureDetector 包裹可选中文本来处理其中某些事件，会与内部手势检测器产生冲突，因此存在问题。
 
-To unconditionally handle taps, without interfering with the selectable text's internal gesture detector, provide this callback.
+要无条件地处理点击事件，同时不干扰可选中文本内部的手势检测器，请提供此回调。
 
-To be notified when the text field gains or loses the focus, provide a [focusNode] and add a listener to that.
+要在文本框获得或失去焦点时收到通知，请提供一个 [focusNode] 并为其添加监听器。
 
-To listen to arbitrary pointer events without competing with the selectable text's internal gesture detector, use a [Listener].
+要在不与可选中文本内部手势检测器竞争的情况下监听任意指针事件，请使用 [Listener]。
 
 ### scrollBehavior
 
@@ -263,9 +263,9 @@ To listen to arbitrary pointer events without competing with the selectable text
 
 ### selectionColor
 
-The color to use when painting the selection.
+绘制选区时使用的颜色。
 
-If this property is null, this widget gets the selection color from the inherited [DefaultSelectionStyle] (if any); if none, the selection color is derived from the [CupertinoThemeData.primaryColor] on Apple platforms and [ColorScheme.primary] of [ThemeData.colorScheme] on other platforms.
+如果此属性为空，该组件会从继承的 [DefaultSelectionStyle]（如果存在）中获取选区颜色；如果不存在，则选区颜色在 Apple 平台上派生自 [CupertinoThemeData.primaryColor]，在其他平台上派生自 [ThemeData.colorScheme] 的 [ColorScheme.primary]。
 
 ### selectionControls
 
@@ -278,15 +278,15 @@ no setter
 
 ### selectionHeightStyle
 
-Controls how tall the selection highlight boxes are computed to be.
+控制选区高亮框的计算高度。
 
-See [ui.BoxHeightStyle] for details on available styles.
+有关可用样式的详情，请参阅 [ui.BoxHeightStyle]。
 
 ### selectionWidthStyle
 
-Controls how wide the selection highlight boxes are computed to be.
+控制选区高亮框的计算宽度。
 
-See [ui.BoxWidthStyle] for details on available styles.
+有关可用样式的详情，请参阅 [ui.BoxWidthStyle]。
 
 ### semanticsLabel
 
@@ -302,9 +302,9 @@ See [ui.BoxWidthStyle] for details on available styles.
 
 ### style
 
-The style to use for the text.
+用于文本的样式。
 
-If null, defaults [DefaultTextStyle] of context.
+如果为空，则默认为上下文的 [DefaultTextStyle]。
 
 ### textAlign
 
@@ -328,9 +328,9 @@ If null, defaults [DefaultTextStyle] of context.
 
 ### textSpan
 
-The text to display as a [TextSpan].
+要以 [TextSpan] 形式显示的文本。
 
-This will be null if [data] is provided instead.
+如果改为提供了 [data]，则此属性为空。
 
 ### textWidthBasis
 
@@ -338,8 +338,8 @@ This will be null if [data] is provided instead.
 
 ### toolbarOptions
 
-Configuration of toolbar options.
+工具栏选项的配置。
 
-Paste and cut will be disabled regardless.
+无论如何，粘贴和剪切都会被禁用。
 
-If not set, select all and copy will be enabled by default.
+如果未设置，则默认启用全选和复制。

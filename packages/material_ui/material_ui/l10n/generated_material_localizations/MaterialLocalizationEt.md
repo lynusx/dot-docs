@@ -3,7 +3,7 @@ title: MaterialLocalizationEt
 slug: MaterialLocalizationEt-class
 ---
 
-The translations for Estonian (`et`).
+爱沙尼亚语（`et`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEt({
 })
 ```
 
-Create an instance of the translation bundle for Estonian.
+创建爱沙尼亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

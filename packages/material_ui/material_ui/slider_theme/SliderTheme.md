@@ -3,24 +3,24 @@ title: SliderTheme
 slug: SliderTheme-class
 ---
 
-Applies a slider theme to descendant [Slider] widgets.
+将滑块主题应用到后代 [Slider] 组件。
 
-A slider theme describes the colors and shape choices of the slider components.
+滑块主题描述了滑块各组成部分的颜色和形状选择。
 
-Descendant widgets obtain the current theme's [SliderThemeData] object using [SliderTheme.of]. When a widget uses [SliderTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [SliderTheme.of] 获取当前主题的 [SliderThemeData] 对象。当某个组件使用 [SliderTheme.of] 时，一旦主题后续发生变化，该组件会自动重建。
 
-The slider is as big as the largest of the [SliderComponentShape.getPreferredSize] of the thumb shape, the [SliderComponentShape.getPreferredSize] of the overlay shape, and the [SliderTickMarkShape.getPreferredSize] of the tick mark shape.
+滑块的大小取以下三者中的最大值：拇指形状的 [SliderComponentShape.getPreferredSize]、遮罩层形状的 [SliderComponentShape.getPreferredSize]，以及刻度形状的 [SliderTickMarkShape.getPreferredSize]。
 
-See also:
+另请参阅：
 
-- [SliderThemeData], which describes the actual configuration of a slider theme.
-- [SliderComponentShape], which can be used to create custom shapes for the [Slider]'s thumb, overlay, and value indicator and the [RangeSlider]'s overlay.
-- [SliderTrackShape], which can be used to create custom shapes for the [Slider]'s track.
-- [SliderTickMarkShape], which can be used to create custom shapes for the [Slider]'s tick marks.
-- [RangeSliderThumbShape], which can be used to create custom shapes for the [RangeSlider]'s thumb.
-- [RangeSliderValueIndicatorShape], which can be used to create custom shapes for the [RangeSlider]'s value indicator.
-- [RangeSliderTrackShape], which can be used to create custom shapes for the [RangeSlider]'s track.
-- [RangeSliderTickMarkShape], which can be used to create custom shapes for the [RangeSlider]'s tick marks.
+- [SliderThemeData]，用于描述滑块主题的实际配置。
+- [SliderComponentShape]，可用于为 [Slider] 的拇指、遮罩层和数值指示器以及 [RangeSlider] 的遮罩层创建自定义形状。
+- [SliderTrackShape]，可用于为 [Slider] 的轨道创建自定义形状。
+- [SliderTickMarkShape]，可用于为 [Slider] 的刻度创建自定义形状。
+- [RangeSliderThumbShape]，可用于为 [RangeSlider] 的拇指创建自定义形状。
+- [RangeSliderValueIndicatorShape]，可用于为 [RangeSlider] 的数值指示器创建自定义形状。
+- [RangeSliderTrackShape]，可用于为 [RangeSlider] 的轨道创建自定义形状。
+- [RangeSliderTickMarkShape]，可用于为 [RangeSlider] 的刻度创建自定义形状。
 
 ## 构造函数
 
@@ -34,7 +34,7 @@ const SliderTheme({
 })
 ```
 
-Applies the given theme [data] to [child].
+将给定的主题 [data] 应用到 [child]。
 
 ## 静态方法
 
@@ -44,9 +44,9 @@ Applies the given theme [data] to [child].
 SliderThemeData of(BuildContext context)
 ```
 
-Returns the data from the closest [SliderTheme] instance that encloses the given context.
+返回包裹给定上下文的最近一个 [SliderTheme] 实例中的数据。
 
-Defaults to the ambient [ThemeData.sliderTheme] if there is no [SliderTheme] in the given build context.
+如果给定的构建上下文中没有 [SliderTheme]，则默认使用环境中的 [ThemeData.sliderTheme]。
 
 <callout-box>
 
@@ -76,12 +76,12 @@ class LaunchState extends State<Launch> {
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [SliderThemeData], which describes the actual configuration of a slider theme.
+- [SliderThemeData]，用于描述滑块主题的实际配置。
 
 ## 实例属性
 
 ### data
 
-Specifies the color and shape values for descendant slider widgets.
+为后代滑块组件指定颜色和形状值。

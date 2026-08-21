@@ -3,17 +3,17 @@ title: DropdownButtonFormField
 slug: DropdownButtonFormField-class
 ---
 
-A [FormField] that contains a [DropdownButton].
+一个包含 [DropdownButton] 的 [FormField]。
 
-This is a convenience widget that wraps a [DropdownButton] widget in a [FormField].
+这是一个便捷组件，将 [DropdownButton] 组件包装在 [FormField] 中。
 
-A [Form] ancestor is not required. The [Form] allows one to save, reset, or validate multiple fields at once. To use without a [Form], pass a [GlobalKey] to the constructor and use [GlobalKey.currentState] to save or reset the form field.
+不要求存在 [Form] 祖先。[Form] 允许一次性保存、重置或验证多个字段。如果不搭配 [Form] 使用，可以向构造函数传入一个 [GlobalKey]，并使用 [GlobalKey.currentState] 保存或重置表单字段。
 
-The `value` parameter maps to [FormField.initialValue].
+`value` 参数对应 [FormField.initialValue]。
 
-See also:
+另请参阅：
 
-- [DropdownButton], which is the underlying text field without the [Form] integration.
+- [DropdownButton]，不带 [Form] 集成的底层文本字段。
 
 ## 构造函数
 
@@ -65,44 +65,44 @@ DropdownButtonFormField({
 })
 ```
 
-Creates a [DropdownButton] widget that is a [FormField], wrapped in an [InputDecorator].
+创建一个 [DropdownButton] 组件，它是一个包装在 [InputDecorator] 中的 [FormField]。
 
-For a description of the `onSaved`, `validator`, or `autovalidateMode` parameters, see [FormField]. For the rest (other than [decoration]), see [DropdownButton].
+有关 `onSaved`、`validator` 或 `autovalidateMode` 参数的说明，参见 [FormField]。其余参数（[decoration] 除外）参见 [DropdownButton]。
 
 ## 实例属性
 
 ### barrierDismissible
 
-Determines whether tapping outside the dropdown will close it.
+决定点击下拉框外部是否会关闭它。
 
-Defaults to `true`.
+默认值为 `true`。
 
 ### decoration
 
-The decoration to show around the dropdown button form field.
+围绕下拉按钮表单字段显示的装饰。
 
-By default, draws a horizontal line under the dropdown button field but can be configured to show an icon, label, hint text, and error text.
+默认情况下，会在下拉按钮字段下方绘制一条水平线，但也可配置为显示图标、标签、提示文本和错误文本。
 
-If not specified, an [InputDecorator] with the `focusColor` set to the supplied `focusColor` (if any) will be used.
+如果未指定，将使用一个 [InputDecorator]，其 `focusColor` 会被设置为传入的 `focusColor`（如果有的话）。
 
 ### dropdownMenuItemMouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the this button's [DropdownMenuItem]s.
+鼠标指针进入或悬停在此按钮的 [DropdownMenuItem] 上时使用的光标。
 
 {@macro material_ui.InkWell.mouseCursor}
 
-If this property is null, [WidgetStateMouseCursor.adaptiveClickable] will be used.
+如果此属性为 null，将使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the dropdown button and its [DropdownMenuItem]s.
+鼠标指针进入或悬停在下拉按钮及其 [DropdownMenuItem] 上时使用的光标。
 
 {@macro material_ui.InkWell.mouseCursor}
 
-If this property is null, [WidgetStateMouseCursor.adaptiveClickable] will be used.
+如果此属性为 null，将使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### onChanged
 
 {@macro material_ui.dropdownButton.onChanged}
 
-This callback is invoked after the parent [Form]'s [Form.onChanged] callback. The field's updated value is available in the [Form.onChanged] callback via [FormFieldState.value].
+此回调在父级 [Form] 的 [Form.onChanged] 回调之后被调用。字段更新后的值可在 [Form.onChanged] 回调中通过 [FormFieldState.value] 获取。

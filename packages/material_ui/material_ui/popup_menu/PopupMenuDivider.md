@@ -3,15 +3,15 @@ title: PopupMenuDivider
 slug: PopupMenuDivider-class
 ---
 
-A horizontal divider in a Material Design popup menu.
+Material Design 弹出菜单中的一条水平分隔线。
 
-This widget adapts the [Divider] for use in popup menus.
+此组件对 [Divider] 进行了改造，以便在弹出菜单中使用。
 
-See also:
+另请参阅：
 
-- [PopupMenuItem], for the kinds of items that this widget divides.
-- [showMenu], a method to dynamically show a popup menu at a given location.
-- [PopupMenuButton], an [IconButton] that automatically shows a menu when it is tapped.
+- [PopupMenuItem]，此组件用于分隔的菜单项种类。
+- [showMenu]，在给定位置动态显示弹出菜单的方法。
+- [PopupMenuButton]，点击后会自动显示菜单的 [IconButton]。
 
 ## 构造函数
 
@@ -29,9 +29,9 @@ const PopupMenuDivider({
 })
 ```
 
-Creates a horizontal divider for a popup menu.
+为弹出菜单创建一条水平分隔线。
 
-By default, the divider has a height of 16 logical pixels.
+默认情况下，分隔线的高度为 16 个逻辑像素。
 
 ## 实例属性
 
@@ -51,31 +51,31 @@ const PopupMenuDivider(
 
 ### endIndent
 
-The amount of empty space to the trailing edge of the [PopupMenuDivider].
+[PopupMenuDivider] 结束端预留的空白量。
 
 {@macro material_ui.Divider.endIndent}
 
 ### height
 
 override
-The height of the divider entry.
+分隔线条目的高度。
 
-Defaults to 16 pixels.
+默认为 16 像素。
 
 ### indent
 
-The amount of empty space to the leading edge of the [PopupMenuDivider].
+[PopupMenuDivider] 起始端预留的空白量。
 
 {@macro material_ui.Divider.indent}
 
 ### radius
 
-The amount of radius for the border of the [PopupMenuDivider].
+[PopupMenuDivider] 边框的圆角半径。
 
 {@macro material_ui.Divider.radius}
 
 ### thickness
 
-The thickness of the line drawn within the [PopupMenuDivider].
+[PopupMenuDivider] 中所绘制线条的粗细。
 
 {@macro material_ui.Divider.thickness}

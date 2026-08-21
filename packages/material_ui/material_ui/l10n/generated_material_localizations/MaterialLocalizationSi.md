@@ -3,7 +3,7 @@ title: MaterialLocalizationSi
 slug: MaterialLocalizationSi-class
 ---
 
-The translations for Sinhala Sinhalese (`si`).
+僧伽罗语（`si`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSi({
 })
 ```
 
-Create an instance of the translation bundle for Sinhala Sinhalese.
+创建僧伽罗语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

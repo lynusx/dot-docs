@@ -3,7 +3,7 @@ title: MaterialLocalizationEnGb
 slug: MaterialLocalizationEnGb-class
 ---
 
-The translations for English, as used in the United Kingdom (`en_GB`).
+英语（英国使用）（`en_GB`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEnGb({
 })
 ```
 
-Create an instance of the translation bundle for English, as used in the United Kingdom.
+创建英语（英国使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

@@ -3,15 +3,15 @@ title: ThemeExtension
 slug: ThemeExtension-class
 ---
 
-An interface that defines custom additions to a [ThemeData] object.
+一个接口，用于为 [ThemeData] 对象定义自定义扩展内容。
 
-Learn more about [ThemeExtension] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=8-szcYzFVao).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=8-szcYzFVao) 上了解更多关于 [ThemeExtension] 的信息。
 
-Typically used for custom colors. To use, subclass [ThemeExtension], define a number of fields (e.g. [Color]s), and implement the [copyWith] and [lerp] methods. The latter will ensure smooth transitions of properties when switching themes.
+通常用于自定义颜色。使用时，请继承 [ThemeExtension]，定义若干字段（例如若干 [Color]），并实现 [copyWith] 和 [lerp] 方法。后者会确保在切换主题时属性能够平滑过渡。
 
 <callout-box>
 
-This sample shows how to create and use a subclass of [ThemeExtension] that defines two colors.
+此示例展示了如何创建并使用一个定义了两种颜色的 [ThemeExtension] 子类。
 
 {@macro material_ui.dartpad_guide}
 
@@ -27,14 +27,14 @@ This sample shows how to create and use a subclass of [ThemeExtension] that defi
 const ThemeExtension()
 ```
 
-Enable const constructor for subclasses.
+为子类启用 const 构造函数。
 
 ## 实例属性
 
 ### type
 
-no setter
-The extension's type.
+无设置器
+此扩展的类型。
 
 ## 实例方法
 
@@ -44,7 +44,7 @@ The extension's type.
 ThemeExtension<T> copyWith()
 ```
 
-Creates a copy of this theme extension with the given fields replaced by the non-null parameter values.
+创建此主题扩展的一份副本，并用给定的非空参数值替换相应字段。
 
 ### lerp
 
@@ -52,6 +52,6 @@ Creates a copy of this theme extension with the given fields replaced by the non
 ThemeExtension<T> lerp(covariant ThemeExtension<T>? other, double t)
 ```
 
-Linearly interpolate with another [ThemeExtension] object.
+与另一个 [ThemeExtension] 对象做线性插值。
 
 {@macro dart.ui.shadow.lerp}

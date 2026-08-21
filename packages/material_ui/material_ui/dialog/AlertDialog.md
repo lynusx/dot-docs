@@ -3,27 +3,27 @@ title: AlertDialog
 slug: AlertDialog-class
 ---
 
-A Material Design alert dialog.
+一个 Material Design 警示对话框。
 
-An alert dialog (also known as a basic dialog) informs the user about situations that require acknowledgment. An alert dialog has an optional title and an optional list of actions. The title is displayed above the content and the actions are displayed below the content.
+警示对话框（也称为基础对话框）用于告知用户需要其确认的情况。警示对话框可以有一个可选的标题和一个可选的操作列表，标题显示在内容上方，操作显示在内容下方。
 
-Learn more about [AlertDialog] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=75CsnyRXf5I).
+关于 [AlertDialog] 的更多信息，可在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=75CsnyRXf5I)上了解。
 
-For dialogs that offer the user a choice between several options, consider using a [SimpleDialog].
+对于需要让用户在多个选项之间做出选择的对话框，可以考虑使用 [SimpleDialog]。
 
-Typically passed as the child widget to [showDialog], which displays the dialog.
+通常作为子组件传给 [showDialog] 以显示该对话框。
 
 {@animation 350 622 https://flutter.github.io/assets-for-api-docs/assets/material/alert_dialog.mp4}
 
 <callout-box>
 
-This snippet shows a method in a [State] which, when called, displays a dialog box and returns a [Future] that completes when the dialog is dismissed.
+以下代码片段展示了 [State] 中的一个方法，调用时会显示一个对话框，并返回一个在对话框关闭时完成的 [Future]。
 
 ```dart
 Future<void> _showMyDialog() async {
   return showDialog<void>(
     context: context,
-    barrierDismissible: false, // user must tap button!
+    barrierDismissible: false, // 用户必须点击按钮！
     builder: (BuildContext context) {
       return AlertDialog(
         title: const Text('AlertDialog Title'),
@@ -53,7 +53,7 @@ Future<void> _showMyDialog() async {
 
 <callout-box>
 
-This demo shows a [TextButton] which when pressed, calls [showDialog]. When called, this method displays a Material dialog above the current contents of the app and returns a [Future] that completes when the dialog is dismissed.
+以下示例展示了一个 [TextButton]，按下时会调用 [showDialog]。调用后，该方法会在应用当前内容之上显示一个 Material 对话框，并返回一个在对话框关闭时完成的 [Future]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -63,7 +63,7 @@ This demo shows a [TextButton] which when pressed, calls [showDialog]. When call
 
 <callout-box>
 
-This sample shows the creation of [AlertDialog], as described in: https://m3.material.io/components/dialogs/overview
+以下示例展示了如何创建 [AlertDialog]，具体描述见：https://m3.material.io/components/dialogs/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -71,22 +71,22 @@ This sample shows the creation of [AlertDialog], as described in: https://m3.mat
 
 </callout-box>
 
-## Alert dialogs and scrolling
+## 警示对话框与滚动
 
-By default, alert dialogs size themselves to contain their children.
+警示对话框默认会将自身调整为恰好容纳其子组件的尺寸。
 
-If the content is too large to fit on the screen vertically, the dialog will display the title and actions, and let the _[content]_ overflow. This is rarely desired. Consider using a scrolling widget for [content], such as [SingleChildScrollView], to avoid overflow.
+如果内容在垂直方向上过大而无法容纳在屏幕内，对话框会显示标题和操作，并让 _[content]_ 溢出。这种情况通常不是期望的效果，建议为 [content] 使用可滚动组件（例如 [SingleChildScrollView]）来避免溢出。
 
-Because the dialog attempts to size itself to the contents, the [content] must support reporting its intrinsic dimensions. In particular, this means that lazily-rendered widgets such as [ListView], [GridView], and [CustomScrollView], will not work in an [AlertDialog] unless they are wrapped in a widget that forces a particular size (e.g. a [SizedBox]).
+由于对话框会尝试根据内容调整自身尺寸，[content] 必须支持报告其固有尺寸。具体来说，这意味着诸如 [ListView]、[GridView] 和 [CustomScrollView] 这类惰性渲染的组件，除非被包裹在一个强制指定尺寸的组件中（例如 [SizedBox]），否则无法在 [AlertDialog] 中正常使用。
 
-For finer-grained control over the sizing of a dialog, consider using [Dialog] directly.
+若需要对对话框的尺寸进行更精细的控制，可以考虑直接使用 [Dialog]。
 
-See also:
+另请参阅：
 
-- [SimpleDialog], which handles the scrolling of the contents but has no [actions].
-- [Dialog], on which [AlertDialog] and [SimpleDialog] are based.
-- [CupertinoAlertDialog], an iOS-styled alert dialog.
-- [showDialog], which actually displays the dialog and returns its result.
+- [SimpleDialog]，会处理内容的滚动，但没有 [actions]。
+- [Dialog]，[AlertDialog] 和 [SimpleDialog] 都基于此类构建。
+- [CupertinoAlertDialog]，一个 iOS 风格的警示对话框。
+- [showDialog]，用于实际显示对话框并返回其结果。
 - <https://material.io/design/components/dialogs.html#alert-dialog>
 - <https://m3.material.io/components/dialogs>
 

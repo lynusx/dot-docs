@@ -3,25 +3,25 @@ title: AppBar
 slug: AppBar-class
 ---
 
-A Material Design app bar.
+Material Design 应用栏（app bar）。
 
-An app bar consists of a toolbar and potentially other widgets, such as a [TabBar] and a [FlexibleSpaceBar]. App bars typically expose one or more common [actions] with [IconButton]s which are optionally followed by a [PopupMenuButton] for less common operations (sometimes called the "overflow menu").
+应用栏由一个工具栏（toolbar）和其他一些可能存在的组件构成，比如 [TabBar] 和 [FlexibleSpaceBar]。应用栏通常会通过 [IconButton] 展示一个或多个常用[操作](actions)，这些操作后面可以选择性地跟一个 [PopupMenuButton]，用于放置不常用的操作（有时称为"溢出菜单"）。
 
-App bars are typically used in the [Scaffold.appBar] property, which places the app bar as a fixed-height widget at the top of the screen. For a scrollable app bar, see [SliverAppBar], which embeds an [AppBar] in a sliver for use in a [CustomScrollView].
+应用栏通常用在 [Scaffold.appBar] 属性中，将其作为一个固定高度的组件放置在屏幕顶部。如果需要可滚动的应用栏，请参阅 [SliverAppBar]，它把一个 [AppBar] 嵌入到 sliver 中，供 [CustomScrollView] 使用。
 
-The AppBar displays the toolbar widgets, [leading], [title], and [actions], above the [bottom] (if any). The [bottom] is usually used for a [TabBar]. If a [flexibleSpace] widget is specified then it is stacked behind the toolbar and the bottom widget. The following diagram shows where each of these slots appears in the toolbar when the writing language is left-to-right (e.g. English):
+AppBar 会在 [bottom]（如果有的话）上方显示工具栏中的 [leading]、[title] 和 [actions]。[bottom] 通常用于放置 [TabBar]。如果指定了 [flexibleSpace] 组件，它会被叠放在工具栏和 bottom 组件的后面。下图展示了在从左到右书写的语言（例如英语）环境下，这些插槽在工具栏中所处的位置：
 
-![The leading widget is in the top left, the actions are in the top right, the title is between them. The bottom is, naturally, at the bottom, and the flexibleSpace is behind all of them.](https://flutter.github.io/assets-for-api-docs/assets/material/app_bar.png)
+![leading 组件位于左上角，actions 位于右上角，title 位于两者之间。bottom 自然位于底部，flexibleSpace 则位于所有组件的后面。](https://flutter.github.io/assets-for-api-docs/assets/material/app_bar.png)
 
-If the [leading] widget is omitted, but the [AppBar] is in a [Scaffold] with a [Drawer], then a button will be inserted to open the drawer. Otherwise, if the nearest [Navigator] has any previous routes, a [BackButton] is inserted instead. This behavior can be turned off by setting the [automaticallyImplyLeading] to false. In that case a null leading widget will result in the middle/title widget stretching to start.
+如果省略了 [leading] 组件，但 [AppBar] 位于带有 [Drawer] 的 [Scaffold] 中，则会自动插入一个用于打开抽屉的按钮。否则，如果最近的 [Navigator] 有可返回的历史路由，则会插入一个 [BackButton]。可以将 [automaticallyImplyLeading] 设为 false 来关闭这一行为，此时 leading 组件为 null 会导致中间/标题组件拉伸到起始位置。
 
-If the [actions] widget list is omitted or empty, but the [AppBar] is in a [Scaffold] with an end [Drawer], then a button will be inserted to open the end drawer. This behavior can be turned off by setting the [automaticallyImplyActions] to false.
+如果省略或清空了 [actions] 组件列表，但 [AppBar] 位于带有末端 [Drawer] 的 [Scaffold] 中，则会自动插入一个用于打开末端抽屉的按钮。可以将 [automaticallyImplyActions] 设为 false 来关闭这一行为。
 
-The [AppBar] insets its content based on the ambient [MediaQuery]'s padding, to avoid system UI intrusions. It's taken care of by [Scaffold] when used in the [Scaffold.appBar] property. When animating an [AppBar], unexpected [MediaQuery] changes (as is common in [Hero] animations) may cause the content to suddenly jump. Wrap the [AppBar] in a [MediaQuery] widget, and adjust its padding such that the animation is smooth.
+[AppBar] 会根据环境中 [MediaQuery] 的 padding 对内容做内边距处理，以避免系统 UI 侵入。当在 [Scaffold.appBar] 属性中使用时，这一处理由 [Scaffold] 自动完成。在对 [AppBar] 做动画处理时，意外的 [MediaQuery] 变化（在 [Hero] 动画中很常见）可能导致内容突然跳动。此时可以把 [AppBar] 包裹在一个 [MediaQuery] 组件中，并调整其 padding，使动画更加平滑。
 
 <callout-box>
 
-This sample shows an [AppBar] with two simple actions. The first action opens a [SnackBar], while the second action navigates to a new page.
+此示例展示了带有两个简单操作的 [AppBar]。第一个操作会打开一个 [SnackBar]，第二个操作会导航到新页面。
 
 {@macro material_ui.dartpad_guide}
 
@@ -29,11 +29,11 @@ This sample shows an [AppBar] with two simple actions. The first action opens a 
 
 </callout-box>
 
-Material Design 3 introduced new types of app bar.
+Material Design 3 引入了新类型的应用栏。
 
 <callout-box>
 
-This sample shows the creation of an [AppBar] widget with the [shadowColor] and [scrolledUnderElevation] properties set, as described in: https://m3.material.io/components/top-app-bar/overview
+此示例展示了如何创建一个设置了 [shadowColor] 和 [scrolledUnderElevation] 属性的 [AppBar] 组件，具体说明见：https://m3.material.io/components/top-app-bar/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -41,17 +41,17 @@ This sample shows the creation of an [AppBar] widget with the [shadowColor] and 
 
 </callout-box>
 
-## Troubleshooting
+## 疑难解答
 
-### Why don't my TextButton actions appear?
+### 为什么我的 TextButton 操作没有显示出来？
 
-If the app bar's [actions] contains [TextButton]s, they will not be visible if their foreground (text) color is the same as the app bar's background color.
+如果应用栏的 [actions] 中包含 [TextButton]，当它们的前景（文字）颜色与应用栏的背景色相同时，就会看不见。
 
-In Material v2 (i.e., when [ThemeData.useMaterial3] is false), the default app bar [backgroundColor] is the overall theme's [ColorScheme.primary] if the overall theme's brightness is [Brightness.light]. Unfortunately this is the same as the default [ButtonStyle.foregroundColor] for [TextButton] for light themes. In this case a preferable text button foreground color is [ColorScheme.onPrimary], a color that contrasts nicely with [ColorScheme.primary]. To remedy the problem, override [TextButton.style]:
+在 Material v2 中（即 [ThemeData.useMaterial3] 为 false 时），如果整体主题的亮度是 [Brightness.light]，应用栏默认的 [backgroundColor] 就是整体主题的 [ColorScheme.primary]。不巧的是，这恰好与浅色主题下 [TextButton] 的默认 [ButtonStyle.foregroundColor] 相同。此时更合适的文本按钮前景色是 [ColorScheme.onPrimary]，它与 [ColorScheme.primary] 有良好的对比度。要解决这个问题，可以重写 [TextButton.style]：
 
 <callout-box>
 
-This sample shows an [AppBar] with two action buttons with their primary color set to [ColorScheme.onPrimary].
+此示例展示了一个带有两个操作按钮的 [AppBar]，这些按钮的主色被设置为 [ColorScheme.onPrimary]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -61,7 +61,7 @@ This sample shows an [AppBar] with two action buttons with their primary color s
 
 <callout-box>
 
-This example shows how to listen to a nested Scrollable's scroll notification in a nested scroll view using the [notificationPredicate] property and use it to make [scrolledUnderElevation] take effect.
+此示例展示了如何在嵌套滚动视图中，通过 [notificationPredicate] 属性监听嵌套 Scrollable 的滚动通知，并借此让 [scrolledUnderElevation] 生效。
 
 {@macro material_ui.dartpad_guide}
 
@@ -69,17 +69,17 @@ This example shows how to listen to a nested Scrollable's scroll notification in
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Scaffold], which displays the [AppBar] in its [Scaffold.appBar] slot.
-- [SliverAppBar], which uses [AppBar] to provide a flexible app bar that can be used in a [CustomScrollView].
-- [TabBar], which is typically placed in the [bottom] slot of the [AppBar] if the screen has multiple pages arranged in tabs.
-- [IconButton], which is used with [actions] to show buttons on the app bar.
-- [PopupMenuButton], to show a popup menu on the app bar, via [actions].
-- [FlexibleSpaceBar], which is used with [flexibleSpace] when the app bar can expand and collapse.
+- [Scaffold]：在其 [Scaffold.appBar] 插槽中显示 [AppBar]。
+- [SliverAppBar]：使用 [AppBar] 提供可用于 [CustomScrollView] 的灵活应用栏。
+- [TabBar]：如果屏幕包含以标签页排列的多个页面，通常会放在 [AppBar] 的 [bottom] 插槽中。
+- [IconButton]：与 [actions] 搭配使用，在应用栏上显示按钮。
+- [PopupMenuButton]：通过 [actions] 在应用栏上显示弹出菜单。
+- [FlexibleSpaceBar]：当应用栏可以展开和折叠时，与 [flexibleSpace] 搭配使用。
 - <https://material.io/design/components/app-bars-top.html>
 - <https://m3.material.io/components/top-app-bar>
-- Cookbook: [Place a floating app bar above a list](https://docs.flutter.dev/cookbook/lists/floating-app-bar)
+- Cookbook：[在列表上方放置浮动应用栏](https://docs.flutter.dev/cookbook/lists/floating-app-bar)
 
 ## 构造函数
 
@@ -125,11 +125,11 @@ AppBar({
 })
 ```
 
-Creates a Material Design app bar.
+创建一个 Material Design 应用栏。
 
-If [elevation] is specified, it must be non-negative.
+如果指定了 [elevation]，其值必须为非负数。
 
-Typically used in the [Scaffold.appBar] property.
+通常用在 [Scaffold.appBar] 属性中。
 
 ## 静态方法
 
@@ -139,22 +139,22 @@ Typically used in the [Scaffold.appBar] property.
 double preferredHeightFor(BuildContext context, Size preferredSize)
 ```
 
-Used by [Scaffold] to compute its [AppBar]'s overall height. The returned value is the same `preferredSize.height` unless [AppBar.toolbarHeight] was null and `AppBarTheme.of(context).toolbarHeight` is non-null. In that case the return value is the sum of the theme's toolbar height and the height of the app bar's [AppBar.bottom] widget.
+[Scaffold] 用它来计算其 [AppBar] 的整体高度。返回值通常就是 `preferredSize.height`，除非 [AppBar.toolbarHeight] 为 null 且 `AppBarTheme.of(context).toolbarHeight` 不为 null。在这种情况下，返回值是主题工具栏高度与应用栏 [AppBar.bottom] 组件高度之和。
 
 ## 实例属性
 
 ### actions
 
 {@template material_ui.appbar.actions}
-A list of Widgets to display in a row after the [title] widget.
+在 [title] 组件之后，以一行形式显示的组件列表。
 
-Typically these widgets are [IconButton]s representing common operations. For less common operations, consider using a [PopupMenuButton] as the last action.
+这些组件通常是表示常用操作的 [IconButton]。对于不常用的操作，可以考虑将 [PopupMenuButton] 用作最后一个操作。
 
-The [actions] become the trailing component of the [NavigationToolbar] built by this widget. The height of each action is constrained to be no bigger than the [toolbarHeight].
+[actions] 成为该组件所构建的 [NavigationToolbar] 的尾部（trailing）部分。每个操作的高度被约束为不超过 [toolbarHeight]。
 
-To avoid having the last action covered by the debug banner, you may want to set the [MaterialApp.debugShowCheckedModeBanner] to false.
+为避免最后一个操作被调试横幅遮挡，可以将 [MaterialApp.debugShowCheckedModeBanner] 设为 false。
 
-If this is null or empty and [automaticallyImplyActions] is set to true, the [AppBar] will imply an appropriate widget. For example, if the [AppBar] is in a [Scaffold] that also has an end [Drawer], the [Scaffold] will fill this widget with an [IconButton] that opens the end drawer (using [Icons.menu]).
+如果该值为 null 或为空，且 [automaticallyImplyActions] 设为 true，[AppBar] 会推断出一个合适的组件。例如，如果 [AppBar] 位于同时带有末端 [Drawer] 的 [Scaffold] 中，[Scaffold] 会用一个打开末端抽屉的 [IconButton]（使用 [Icons.menu]）来填充该组件。
 {@endtemplate}
 
 <callout-box>
@@ -187,90 +187,90 @@ Scaffold(
 ### actionsIconTheme
 
 {@template material_ui.appbar.actionsIconTheme}
-The color, opacity, and size to use for the icons that appear in the app bar's [actions].
+应用栏 [actions] 中图标使用的颜色、不透明度和大小。
 
-This property should only be used when the [actions] should be themed differently than the icon that appears in the app bar's [leading] widget.
+只有当 [actions] 需要与应用栏 [leading] 组件中的图标使用不同主题时，才应设置此属性。
 
-If this property is null, then the ambient [AppBarThemeData.actionsIconTheme] is used. If that is also null, then the value of [iconTheme] is used.
+如果此属性为 null，则使用环境中的 [AppBarThemeData.actionsIconTheme]；如果该值也为 null，则使用 [iconTheme] 的值。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [iconTheme], which defines the appearance of all of the toolbar icons.
+- [iconTheme]：定义所有工具栏图标的外观。
 
 ### actionsPadding
 
 {@template material_ui.appbar.actionsPadding}
-The padding between the [actions] and the end of the AppBar.
+[actions] 与应用栏末端之间的内边距。
 
-Defaults to zero.
+默认为零。
 {@endtemplate}
 
 ### animateColor
 
-Whether the color should be animated.
+颜色是否应做动画处理。
 
 ### automaticallyImplyActions
 
 {@template material_ui.appbar.automaticallyImplyActions}
-Controls whether we should try to imply the actions widget if null.
+控制是否应在 actions 组件为 null 时尝试推断该组件。
 
-If true and [AppBar.actions] is null or empty, automatically try to deduce what the actions widget should be. If false and [AppBar.actions] is null or empty, the actions widget list is kept empty. If [AppBar.actions] is not null, this parameter has no effect.
+如果为 true，且 [AppBar.actions] 为 null 或为空，会自动尝试推断出 actions 组件应是什么。如果为 false，且 [AppBar.actions] 为 null 或为空，actions 组件列表将保持为空。如果 [AppBar.actions] 不为 null，此参数不产生任何效果。
 {@endtemplate}
 
 ### automaticallyImplyLeading
 
 {@template material_ui.appbar.automaticallyImplyLeading}
-Controls whether we should try to imply the leading widget if null.
+控制是否应在 leading 组件为 null 时尝试推断该组件。
 
-If true and [AppBar.leading] is null, automatically try to deduce what the leading widget should be. If false and [AppBar.leading] is null, leading space is given to [AppBar.title]. If leading widget is not null, this parameter has no effect.
+如果为 true，且 [AppBar.leading] 为 null，会自动尝试推断出 leading 组件应是什么。如果为 false，且 [AppBar.leading] 为 null，则起始位置的空间会让给 [AppBar.title]。如果 leading 组件不为 null，此参数不产生任何效果。
 {@endtemplate}
 
 ### backgroundColor
 
 {@template material_ui.appbar.backgroundColor}
-The fill color to use for an app bar's [Material].
+应用栏 [Material] 使用的填充颜色。
 
-If null, then the [AppBarTheme.backgroundColor] is used. If that value is also null: In Material v2 (i.e., when [ThemeData.useMaterial3] is false), then [AppBar] uses the overall theme's [ColorScheme.primary] if the overall theme's brightness is [Brightness.light], and [ColorScheme.surface] if the overall theme's brightness is [Brightness.dark]. In Material v3 (i.e., when [ThemeData.useMaterial3] is true), then [AppBar] uses the overall theme's [ColorScheme.surface]
+如果为 null，则使用 [AppBarTheme.backgroundColor]；如果该值也为 null：在 Material v2 中（即 [ThemeData.useMaterial3] 为 false 时），如果整体主题的亮度是 [Brightness.light]，[AppBar] 使用整体主题的 [ColorScheme.primary]；如果亮度是 [Brightness.dark]，则使用 [ColorScheme.surface]。在 Material v3 中（即 [ThemeData.useMaterial3] 为 true 时），[AppBar] 使用整体主题的 [ColorScheme.surface]。
 
-If this color is a [WidgetStateColor] it will be resolved against [WidgetState.scrolledUnder] when the content of the app's primary scrollable overlaps the app bar.
+如果该颜色是 [WidgetStateColor]，当应用主滚动组件的内容与应用栏发生重叠时，会依据 [WidgetState.scrolledUnder] 来解析该颜色。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [foregroundColor], which specifies the color for icons and text within the app bar.
-- [Theme.of], which returns the current overall Material theme as a [ThemeData].
-- [ThemeData.colorScheme], the thirteen colors that most Material widget default colors are based on.
-- [ColorScheme.brightness], which indicates if the overall [Theme] is light or dark.
+- [foregroundColor]：指定应用栏内图标与文字的颜色。
+- [Theme.of]：返回当前整体 Material 主题（[ThemeData]）。
+- [ThemeData.colorScheme]：大多数 Material 组件默认颜色所依据的十三种颜色。
+- [ColorScheme.brightness]：指示整体 [Theme] 是浅色还是深色。
 
 ### bottom
 
 {@template material_ui.appbar.bottom}
-This widget appears across the bottom of the app bar.
+显示在应用栏底部横贯整个宽度的组件。
 
-Typically a [TabBar]. Only widgets that implement [PreferredSizeWidget] can be used at the bottom of an app bar.
+通常是 [TabBar]。只有实现了 [PreferredSizeWidget] 的组件才能用在应用栏底部。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [PreferredSize], which can be used to give an arbitrary widget a preferred size.
+- [PreferredSize]：可用于为任意组件指定首选大小。
 
 ### bottomOpacity
 
 {@template material_ui.appbar.bottomOpacity}
-How opaque the bottom part of the app bar is.
+应用栏底部部分的不透明程度。
 
-A value of 1.0 is fully opaque, and a value of 0.0 is fully transparent.
+值为 1.0 表示完全不透明，值为 0.0 表示完全透明。
 
-Typically, this value is not changed from its default value (1.0). It is used by [SliverAppBar] to animate the opacity of the toolbar when the app bar is scrolled.
+通常这个值不会改变其默认值（1.0）。[SliverAppBar] 用它在应用栏滚动时为工具栏的不透明度做动画。
 {@endtemplate}
 
 ### centerTitle
 
 {@template material_ui.appbar.centerTitle}
-Whether the title should be centered.
+标题是否应居中显示。
 
-If this property is null, then [AppBarTheme.centerTitle] of [ThemeData.appBarTheme] is used. If that is also null, then value is adapted to the current [TargetPlatform].
+如果此属性为 null，则使用 [ThemeData.appBarTheme] 的 [AppBarTheme.centerTitle]；如果该值也为 null，则根据当前 [TargetPlatform] 自适应取值。
 {@endtemplate}
 
 ### clipBehavior
@@ -280,102 +280,102 @@ If this property is null, then [AppBarTheme.centerTitle] of [ThemeData.appBarThe
 ### elevation
 
 {@template material_ui.appbar.elevation}
-The z-coordinate at which to place this app bar relative to its parent.
+应用栏相对于其父级的 z 轴坐标位置。
 
-This property controls the size of the shadow below the app bar if [shadowColor] is not null.
+如果 [shadowColor] 不为 null，此属性会控制应用栏下方阴影的大小。
 
-If [surfaceTintColor] is not null then it will apply a surface tint overlay to the background color (see [Material.surfaceTintColor] for more detail).
+如果 [surfaceTintColor] 不为 null，则会在背景色上应用表面色调叠加（详见 [Material.surfaceTintColor]）。
 
-The value must be non-negative.
+该值必须为非负数。
 
-If this property is null, then the ambient [AppBarThemeData.elevation] is used. If that is also null, the default value is 4.
+如果此属性为 null，则使用环境中的 [AppBarThemeData.elevation]；如果该值也为 null，默认值为 4。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [scrolledUnderElevation], which will be used when the app bar has something scrolled underneath it.
-- [shadowColor], which is the color of the shadow below the app bar.
-- [surfaceTintColor], which determines the elevation overlay that will be applied to the background of the app bar.
-- [shape], which defines the shape of the app bar's [Material] and its shadow.
+- [scrolledUnderElevation]：应用栏下方有内容滚动时使用的高度值。
+- [shadowColor]：应用栏下方阴影的颜色。
+- [surfaceTintColor]：决定应用于应用栏背景色的高度叠加层。
+- [shape]：定义应用栏 [Material] 及其阴影的形状。
 
 ### excludeHeaderSemantics
 
 {@template material_ui.appbar.excludeHeaderSemantics}
-Whether the title should be wrapped with header [Semantics].
+标题是否应被包裹在 header [Semantics] 中。
 
-If false, the title will be used as [SemanticsProperties.namesRoute] for Android, Fuchsia, Linux, and Windows platform. This means the title is announced by screen reader when transition to this route.
+如果为 false，在 Android、Fuchsia、Linux 和 Windows 平台上，标题会被用作 [SemanticsProperties.namesRoute]。这意味着导航到该路由时，屏幕阅读器会朗读该标题。
 
-The accessibility behavior is platform adaptive, based on the device's actual platform rather than the theme's platform setting. This ensures that assistive technologies like VoiceOver on iOS and macOS receive the correct `namesRoute` semantic information, even when the app's theme is configured to mimic a different platform's appearance.
+这一无障碍行为是根据设备实际所在平台自适应的，而非依据主题所设置的平台。这确保了即使应用主题被配置为模拟其他平台的外观，iOS 和 macOS 上的 VoiceOver 等辅助技术仍能获得正确的 `namesRoute` 语义信息。
 
-Defaults to false.
+默认为 false。
 {@endtemplate}
 
 ### flexibleSpace
 
 {@template material_ui.appbar.flexibleSpace}
-This widget is stacked behind the toolbar and the tab bar. Its height will be the same as the app bar's overall height.
+此组件被叠放在工具栏和标签栏后面。其高度与应用栏的整体高度一致。
 
-A flexible space isn't actually flexible unless the [AppBar]'s container changes the [AppBar]'s size. A [SliverAppBar] in a [CustomScrollView] changes the [AppBar]'s height when scrolled.
+只有当 [AppBar] 所在的容器能改变 [AppBar] 的大小时，flexible space 才真正具有"灵活性"。[CustomScrollView] 中的 [SliverAppBar] 会在滚动时改变 [AppBar] 的高度。
 
-Typically a [FlexibleSpaceBar]. See [FlexibleSpaceBar] for details.
+通常是 [FlexibleSpaceBar]。详见 [FlexibleSpaceBar]。
 {@endtemplate}
 
 ### forceMaterialTransparency
 
 {@template material_ui.appbar.forceMaterialTransparency}
-Forces the AppBar's Material widget type to be [MaterialType.transparency] (instead of Material's default type).
+强制将 AppBar 的 Material 组件类型设为 [MaterialType.transparency]（而非 Material 的默认类型）。
 
-This will remove the visual display of [backgroundColor] and [elevation], and affect other characteristics of the AppBar's Material widget.
+这会移除 [backgroundColor] 和 [elevation] 的视觉呈现，并影响 AppBar 的 Material 组件的其他特性。
 
-Provided for cases where the app bar is to be transparent, and gestures must pass through the app bar to widgets beneath the app bar (i.e. with [Scaffold.extendBodyBehindAppBar] set to true).
+适用于应用栏需要透明、且手势需要穿透应用栏传递到其下方组件的场景（即配合将 [Scaffold.extendBodyBehindAppBar] 设为 true 使用）。
 
-Defaults to false.
+默认为 false。
 {@endtemplate}
 
 ### foregroundColor
 
 {@template material_ui.appbar.foregroundColor}
-The default color for [Text] and [Icon]s within the app bar.
+应用栏内 [Text] 和 [Icon] 的默认颜色。
 
-If null, then [AppBarTheme.foregroundColor] is used. If that value is also null: In Material v2 (i.e., when [ThemeData.useMaterial3] is false), then [AppBar] uses the overall theme's [ColorScheme.onPrimary] if the overall theme's brightness is [Brightness.light], and [ColorScheme.onSurface] if the overall theme's brightness is [Brightness.dark]. In Material v3 (i.e., when [ThemeData.useMaterial3] is true), then [AppBar] uses the overall theme's [ColorScheme.onSurface].
+如果为 null，则使用 [AppBarTheme.foregroundColor]；如果该值也为 null：在 Material v2 中（即 [ThemeData.useMaterial3] 为 false 时），如果整体主题的亮度是 [Brightness.light]，[AppBar] 使用整体主题的 [ColorScheme.onPrimary]；如果亮度是 [Brightness.dark]，则使用 [ColorScheme.onSurface]。在 Material v3 中（即 [ThemeData.useMaterial3] 为 true 时），[AppBar] 使用整体主题的 [ColorScheme.onSurface]。
 
-This color is used to configure [DefaultTextStyle] that contains the toolbar's children, and the default [IconTheme] widgets that are created if [iconTheme] and [actionsIconTheme] are null.
+此颜色用于配置包含工具栏子组件的 [DefaultTextStyle]，以及在 [iconTheme] 和 [actionsIconTheme] 均为 null 时创建的默认 [IconTheme] 组件。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [backgroundColor], which specifies the app bar's background color.
-- [Theme.of], which returns the current overall Material theme as a [ThemeData].
-- [ThemeData.colorScheme], the thirteen colors that most Material widget default colors are based on.
-- [ColorScheme.brightness], which indicates if the overall [Theme] is light or dark.
+- [backgroundColor]：指定应用栏的背景色。
+- [Theme.of]：返回当前整体 Material 主题（[ThemeData]）。
+- [ThemeData.colorScheme]：大多数 Material 组件默认颜色所依据的十三种颜色。
+- [ColorScheme.brightness]：指示整体 [Theme] 是浅色还是深色。
 
 ### iconTheme
 
 {@template material_ui.appbar.iconTheme}
-The color, opacity, and size to use for toolbar icons.
+工具栏图标使用的颜色、不透明度和大小。
 
-If this property is null, then a copy of [ThemeData.iconTheme] is used, with the [IconThemeData.color] set to the app bar's [foregroundColor].
+如果此属性为 null，则使用 [ThemeData.iconTheme] 的一份副本，并将 [IconThemeData.color] 设为应用栏的 [foregroundColor]。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [actionsIconTheme], which defines the appearance of icons in the [actions] list.
+- [actionsIconTheme]：定义 [actions] 列表中图标的外观。
 
 ### leading
 
 {@template material_ui.appbar.leading}
-A widget to display before the toolbar's [title].
+显示在工具栏 [title] 之前的组件。
 
-Typically the [leading] widget is an [Icon] or an [IconButton].
+[leading] 组件通常是一个 [Icon] 或 [IconButton]。
 
-Becomes the leading component of the [NavigationToolbar] built by this widget. The [leading] widget's width and height are constrained to be no bigger than [leadingWidth] and [toolbarHeight] respectively.
+成为该组件所构建的 [NavigationToolbar] 的起始（leading）部分。[leading] 组件的宽度和高度分别被约束为不超过 [leadingWidth] 和 [toolbarHeight]。
 
-If this is null and [automaticallyImplyLeading] is set to true, the [AppBar] will imply an appropriate widget. For example, if the [AppBar] is in a [Scaffold] that also has a [Drawer], the [Scaffold] will fill this widget with an [IconButton] that opens the drawer (using [Icons.menu]). If there's no [Drawer] and the parent [Navigator] can go back, the [AppBar] will use a [BackButton] that calls [Navigator.maybePop].
+如果该值为 null，且 [automaticallyImplyLeading] 设为 true，[AppBar] 会推断出一个合适的组件。例如，如果 [AppBar] 位于同时带有 [Drawer] 的 [Scaffold] 中，[Scaffold] 会用一个打开抽屉的 [IconButton]（使用 [Icons.menu]）来填充该组件。如果没有 [Drawer]，且上层的 [Navigator] 可以返回，[AppBar] 会使用一个调用 [Navigator.maybePop] 的 [BackButton]。
 {@endtemplate}
 
 <callout-box>
 
-The following code shows how the drawer button could be manually specified instead of relying on [automaticallyImplyLeading]:
+以下代码展示了如何手动指定抽屉按钮，而不是依赖 [automaticallyImplyLeading]：
 
 ```dart
 AppBar(
@@ -393,88 +393,88 @@ AppBar(
 
 </callout-box>
 
-The [Builder] is used in this example to ensure that the `context` refers to that part of the subtree. That way this code snippet can be used even inside the very code that is creating the [Scaffold] (in which case, without the [Builder], the `context` wouldn't be able to see the [Scaffold], since it would refer to an ancestor of that widget).
+此示例中使用 [Builder] 是为了确保 `context` 指向子树中的对应部分。这样，即使是在创建 [Scaffold] 的代码内部，也可以使用这段代码片段（如果没有 [Builder]，`context` 就无法访问到 [Scaffold]，因为它指向的会是该组件的祖先节点）。
 
-See also:
+另请参阅：
 
-- [Scaffold.appBar], in which an [AppBar] is usually placed.
-- [Scaffold.drawer], in which the [Drawer] is usually placed.
+- [Scaffold.appBar]：通常放置 [AppBar] 的位置。
+- [Scaffold.drawer]：通常放置 [Drawer] 的位置。
 
 ### leadingWidth
 
 {@template material_ui.appbar.leadingWidth}
-Defines the width of [AppBar.leading] widget.
+定义 [AppBar.leading] 组件的宽度。
 
-By default, the value of [AppBar.leadingWidth] is 56.0.
+默认情况下，[AppBar.leadingWidth] 的值为 56.0。
 {@endtemplate}
 
 ### notificationPredicate
 
-A check that specifies which child's [ScrollNotification]s should be listened to.
+指定应监听哪个子组件 [ScrollNotification] 的检查函数。
 
-By default, checks whether `notification.depth == 0`. Set it to something else for more complicated layouts.
+默认检查 `notification.depth == 0`。对于更复杂的布局，可以将其设为其他值。
 
 ### preferredSize
 
 override
 {@template material_ui.appbar.preferredSize}
-A size whose height is the sum of [toolbarHeight] and the [bottom] widget's preferred height.
+高度为 [toolbarHeight] 与 [bottom] 组件首选高度之和的一个 Size。
 
-[Scaffold] uses this size to set its app bar's height.
+[Scaffold] 用它来设置应用栏的高度。
 {@endtemplate}
 
 ### primary
 
 {@template material_ui.appbar.primary}
-Whether this app bar is being displayed at the top of the screen.
+该应用栏是否显示在屏幕顶部。
 
-If true, the app bar's toolbar elements and [bottom] widget will be padded on top by the height of the system status bar. The layout of the [flexibleSpace] is not affected by the [primary] property.
+如果为 true，应用栏的工具栏组件和 [bottom] 组件会在顶部添加与系统状态栏高度相等的内边距。[flexibleSpace] 的布局不受 [primary] 属性影响。
 {@endtemplate}
 
 ### scrolledUnderElevation
 
 {@template material_ui.appbar.scrolledUnderElevation}
-The elevation that will be used if this app bar has something scrolled underneath it.
+当应用栏下方有内容被滚动到其下面时所使用的高度值。
 
-If this property is null, then the ambient [AppBarThemeData.scrolledUnderElevation] is used. If that is also null then [elevation] is used.
+如果此属性为 null，则使用环境中的 [AppBarThemeData.scrolledUnderElevation]；如果该值也为 null，则使用 [elevation]。
 
-The value must be non-negative.
+该值必须为非负数。
 
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [elevation], which will be used if there is no content scrolled under the app bar.
-- [shadowColor], which is the color of the shadow below the app bar.
-- [surfaceTintColor], which determines the elevation overlay that will be applied to the background of the app bar.
-- [shape], which defines the shape of the app bar's [Material] and its shadow.
+- [elevation]：当应用栏下方没有内容被滚动到下方时使用。
+- [shadowColor]：应用栏下方阴影的颜色。
+- [surfaceTintColor]：决定应用于应用栏背景色的高度叠加层。
+- [shape]：定义应用栏 [Material] 及其阴影的形状。
 
 ### shadowColor
 
 {@template material_ui.appbar.shadowColor}
-The color of the shadow below the app bar.
+应用栏下方阴影的颜色。
 
-If this property is null, then the ambient [AppBarThemeData.shadowColor] is used. If that is also null, the default value is fully opaque black.
+如果此属性为 null，则使用环境中的 [AppBarThemeData.shadowColor]；如果该值也为 null，默认值为完全不透明的黑色。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [elevation], which defines the size of the shadow below the app bar.
-- [shape], which defines the shape of the app bar and its shadow.
+- [elevation]：定义应用栏下方阴影的大小。
+- [shape]：定义应用栏及其阴影的形状。
 
 ### shape
 
 {@template material_ui.appbar.shape}
-The shape of the app bar's [Material] as well as its shadow.
+应用栏 [Material] 及其阴影的形状。
 
-If this property is null, then the ambient [AppBarThemeData.shape] is used. Both properties default to null. If both properties are null then the shape of the app bar's [Material] is just a simple rectangle.
+如果此属性为 null，则使用环境中的 [AppBarThemeData.shape]。这两个属性默认都为 null。如果两者都为 null，应用栏 [Material] 的形状就是一个简单的矩形。
 
-A shadow is only displayed if the [elevation] is greater than zero.
+只有当 [elevation] 大于零时才会显示阴影。
 {@endtemplate}
 
 <callout-box>
 
-This sample demonstrates how to implement a custom app bar shape for the [shape] property.
+此示例演示了如何为 [shape] 属性实现自定义的应用栏形状。
 
 {@macro material_ui.dartpad_guide}
 
@@ -482,48 +482,48 @@ This sample demonstrates how to implement a custom app bar shape for the [shape]
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [elevation], which defines the size of the shadow below the app bar.
-- [shadowColor], which is the color of the shadow below the app bar.
+- [elevation]：定义应用栏下方阴影的大小。
+- [shadowColor]：应用栏下方阴影的颜色。
 
 ### surfaceTintColor
 
 {@template material_ui.appbar.surfaceTintColor}
-The color of the surface tint overlay applied to the app bar's background color to indicate elevation.
+应用于应用栏背景色、用来表示高度的表面色调叠加层的颜色。
 
-If null no overlay will be applied.
+如果为 null，则不应用任何叠加层。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [Material.surfaceTintColor], which described this feature in more detail.
+- [Material.surfaceTintColor]：对此特性有更详细的说明。
 
 ### systemOverlayStyle
 
 {@template material_ui.appbar.systemOverlayStyle}
-Specifies the style to use for the system overlays (e.g. the status bar on Android or iOS, the system navigation bar on Android).
+指定系统覆盖层（例如 Android 或 iOS 上的状态栏、Android 上的系统导航栏）使用的样式。
 
-If this property is null, then [AppBarTheme.systemOverlayStyle] of [ThemeData.appBarTheme] is used. If that is also null, an appropriate [SystemUiOverlayStyle] is calculated based on the [backgroundColor].
+如果此属性为 null，则使用 [ThemeData.appBarTheme] 的 [AppBarTheme.systemOverlayStyle]；如果该值也为 null，则会根据 [backgroundColor] 计算出合适的 [SystemUiOverlayStyle]。
 
-The AppBar's descendants are built within a `AnnotatedRegion<SystemUiOverlayStyle>` widget, which causes [SystemChrome.setSystemUIOverlayStyle] to be called automatically. Apps should not enclose an AppBar with their own [AnnotatedRegion].
+AppBar 的后代组件是在一个 `AnnotatedRegion<SystemUiOverlayStyle>` 组件内构建的，这会导致 [SystemChrome.setSystemUIOverlayStyle] 被自动调用。应用不应再用自己的 [AnnotatedRegion] 包裹 AppBar。
 {@endtemplate}
-See also:
+另请参阅：
 
-- [AnnotatedRegion], for placing [SystemUiOverlayStyle] in the layer tree.
-- [SystemChrome.setSystemUIOverlayStyle], the imperative API for setting system overlays style.
+- [AnnotatedRegion]：用于在层级树中放置 [SystemUiOverlayStyle]。
+- [SystemChrome.setSystemUIOverlayStyle]：设置系统覆盖层样式的命令式 API。
 
 ### title
 
 {@template material_ui.appbar.title}
-The primary widget displayed in the app bar.
+应用栏中显示的主要组件。
 
-Becomes the middle component of the [NavigationToolbar] built by this widget.
+成为该组件所构建的 [NavigationToolbar] 的中间部分。
 
-Typically a [Text] widget that contains a description of the current contents of the app.
+通常是一个包含应用当前内容描述的 [Text] 组件。
 {@endtemplate}
 
-The [title]'s width is constrained to fit within the remaining space between the toolbar's [leading] and [actions] widgets. Its height is _not_ constrained. The [title] is vertically centered and clipped to fit within the toolbar, whose height is [toolbarHeight]. Typically this isn't noticeable because a simple [Text] [title] will fit within the toolbar by default. On the other hand, it is noticeable when a widget with an intrinsic height that is greater than [toolbarHeight] is used as the [title]. For example, when the height of an Image used as the [title] exceeds [toolbarHeight], it will be centered and clipped (top and bottom), which may be undesirable. In cases like this the height of the [title] widget can be constrained. For example:
+[title] 的宽度被约束为不超过工具栏 [leading] 和 [actions] 组件之间的剩余空间。其高度*不*受约束。[title] 会在工具栏（其高度为 [toolbarHeight]）内垂直居中并裁剪。通常这不会引起注意，因为一个简单的 [Text] [title] 默认就能放入工具栏。但如果 [title] 使用的组件其固有高度大于 [toolbarHeight]，就会比较明显。例如，当用作 [title] 的 Image 高度超过 [toolbarHeight] 时，它会被居中并（上下）裁剪，这可能不太理想。在这种情况下，可以约束 [title] 组件的高度。例如：
 
 ```dart
 MaterialApp(
@@ -542,67 +542,68 @@ MaterialApp(
 ### titleSpacing
 
 {@template material_ui.appbar.titleSpacing}
-The spacing around [title] content on the horizontal axis. This spacing is applied even if there is no [leading] content or [actions]. If you want [title] to take all the space available, set this value to 0.0.
+[title] 内容在水平轴方向上的间距。即使没有 [leading] 内容或 [actions]，这个间距也会生效。如果希望 [title] 占据所有可用空间，请将此值设为 0.0。
 
-If this property is null, then [AppBarTheme.titleSpacing] of [ThemeData.appBarTheme] is used. If that is also null, then the default value is [NavigationToolbar.kMiddleSpacing].
+如果此属性为 null，则使用 [ThemeData.appBarTheme] 的 [AppBarTheme.titleSpacing]；如果该值也为 null，默认值为 [NavigationToolbar.kMiddleSpacing]。
 {@endtemplate}
 
 ### titleTextStyle
 
 {@template material_ui.appbar.titleTextStyle}
-The default text style for the AppBar's [title] widget.
+AppBar 的 [title] 组件使用的默认文本样式。
 
-If this property is null, then [AppBarTheme.titleTextStyle] of [ThemeData.appBarTheme] is used. If that is also null, the default value is a copy of the overall theme's [TextTheme.titleLarge] [TextStyle], with color set to the app bar's [foregroundColor].
+如果此属性为 null，则使用 [ThemeData.appBarTheme] 的 [AppBarTheme.titleTextStyle]；如果该值也为 null，默认值是整体主题 [TextTheme.titleLarge] [TextStyle] 的一份副本，并将颜色设为应用栏的 [foregroundColor]。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [toolbarTextStyle], which is the default text style for the AppBar's [title], [leading], and [actions] widgets, also known as the AppBar's "toolbar".
-- [DefaultTextStyle], which overrides the default text style for all of the widgets in a subtree.
+- [toolbarTextStyle]：AppBar 的 [title]、[leading] 和 [actions] 组件（也就是 AppBar 的"工具栏"）使用的默认文本样式。
+- [DefaultTextStyle]：为子树中所有组件重写默认文本样式。
 
 ### toolbarHeight
 
 {@template material_ui.appbar.toolbarHeight}
-Defines the height of the toolbar component of an [AppBar].
+定义 [AppBar] 工具栏部分的高度。
 
-By default, the value of [toolbarHeight] is [kToolbarHeight].
+默认情况下，[toolbarHeight] 的值为 [kToolbarHeight]。
 {@endtemplate}
 
 ### toolbarOpacity
 
 {@template material_ui.appbar.toolbarOpacity}
-How opaque the toolbar part of the app bar is.
+应用栏工具栏部分的不透明程度。
 
-A value of 1.0 is fully opaque, and a value of 0.0 is fully transparent.
+值为 1.0 表示完全不透明，值为 0.0 表示完全透明。
 
-Typically, this value is not changed from its default value (1.0). It is used by [SliverAppBar] to animate the opacity of the toolbar when the app bar is scrolled.
+通常这个值不会改变其默认值（1.0）。[SliverAppBar] 用它在应用栏滚动时为工具栏的不透明度做动画。
 {@endtemplate}
 
 ### toolbarTextStyle
 
 {@template material_ui.appbar.toolbarTextStyle}
-The default text style for the AppBar's [leading], and [actions] widgets, but not its [title].
+AppBar 的 [leading] 和 [actions] 组件（但不包括 [title]）使用的默认文本样式。
 
-If this property is null, then [AppBarTheme.toolbarTextStyle] of [ThemeData.appBarTheme] is used. If that is also null, the default value is a copy of the overall theme's [TextTheme.bodyMedium] [TextStyle], with color set to the app bar's [foregroundColor].
+如果此属性为 null，则使用 [ThemeData.appBarTheme] 的 [AppBarTheme.toolbarTextStyle]；如果该值也为 null，默认值是整体主题 [TextTheme.bodyMedium] [TextStyle] 的一份副本，并将颜色设为应用栏的 [foregroundColor]。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [titleTextStyle], which overrides the default text style for the [title].
-- [DefaultTextStyle], which overrides the default text style for all of the widgets in a subtree.
+- [titleTextStyle]：重写 [title] 的默认文本样式。
+- [DefaultTextStyle]：为子树中所有组件重写默认文本样式。
 
 ### useDefaultSemanticsOrder
 
 {@template material_ui.appbar.useDefaultSemanticsOrder}
-Whether to use the default semantic ordering for the app bar's children for accessibility traversal order.
+无障碍遍历顺序中，是否对应用栏子组件使用默认的语义排序。
 
-If this is set to true, the app bar will use the default semantic ordering, which places the flexible space after the main content in the semantics tree. This affects how screen readers and other assistive technologies navigate the app bar's content.
+如果设为 true，应用栏会使用默认的语义排序，将 flexible space 排在语义树中主要内容之后。这会影响屏幕阅读器等辅助技术遍历应用栏内容的方式。
 
-Set this to false if you want to customize semantics traversal order in the app bar. You can then assign [SemanticsSortKey]s to app bar's children to control the order.
+如果需要自定义应用栏中的语义遍历顺序，请将此值设为 false，然后可以为应用栏的子组件指定 [SemanticsSortKey] 来控制顺序。
 
-Defaults to true.
+默认为 true。
 
-See also:
+另请参阅：
 
-- [SemanticsSortKey], which are keys used to define the accessibility traversal order.
+- [SemanticsSortKey]：用于定义无障碍遍历顺序的键。
   {@endtemplate}
+</content>

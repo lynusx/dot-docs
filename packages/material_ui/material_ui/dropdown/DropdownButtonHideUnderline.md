@@ -3,9 +3,9 @@ title: DropdownButtonHideUnderline
 slug: DropdownButtonHideUnderline-class
 ---
 
-An inherited widget that causes any descendant [DropdownButton] widgets to not include their regular underline.
+一个 InheritedWidget，会使其所有后代 [DropdownButton] 组件不再包含它们通常带有的下划线。
 
-This is used by [DataTable] to remove the underline from any [DropdownButton] widgets placed within material data tables, as required by the Material Design specification.
+按照 Material Design 规范的要求，[DataTable] 使用此组件移除放置在 Material 数据表格中的所有 [DropdownButton] 组件的下划线。
 
 ## 构造函数
 
@@ -15,7 +15,7 @@ This is used by [DataTable] to remove the underline from any [DropdownButton] wi
 const DropdownButtonHideUnderline({super.key, required super.child})
 ```
 
-Creates a [DropdownButtonHideUnderline]. A non-null [child] must be given.
+创建一个 [DropdownButtonHideUnderline]。必须提供一个非空的 [child]。
 
 ## 静态方法
 
@@ -25,4 +25,4 @@ Creates a [DropdownButtonHideUnderline]. A non-null [child] must be given.
 bool at(BuildContext context)
 ```
 
-Returns whether the underline of [DropdownButton] widgets should be hidden.
+返回 [DropdownButton] 组件的下划线是否应该被隐藏。

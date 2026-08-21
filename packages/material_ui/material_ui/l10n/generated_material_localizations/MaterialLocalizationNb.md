@@ -3,7 +3,7 @@ title: MaterialLocalizationNb
 slug: MaterialLocalizationNb-class
 ---
 
-The translations for Norwegian Bokmål (`nb`).
+书面挪威语（Bokmål）（`nb`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationNb({
 })
 ```
 
-Create an instance of the translation bundle for Norwegian Bokmål.
+创建书面挪威语（Bokmål）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

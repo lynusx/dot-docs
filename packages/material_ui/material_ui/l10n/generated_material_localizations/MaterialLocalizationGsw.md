@@ -3,7 +3,7 @@ title: MaterialLocalizationGsw
 slug: MaterialLocalizationGsw-class
 ---
 
-The translations for Swiss German Alemannic Alsatian (`gsw`).
+瑞士德语（阿勒曼尼语、阿尔萨斯语）（`gsw`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationGsw({
 })
 ```
 
-Create an instance of the translation bundle for Swiss German Alemannic Alsatian.
+创建瑞士德语（阿勒曼尼语、阿尔萨斯语）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

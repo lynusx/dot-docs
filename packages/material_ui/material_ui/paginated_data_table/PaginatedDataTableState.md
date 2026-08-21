@@ -3,9 +3,9 @@ title: PaginatedDataTableState
 slug: PaginatedDataTableState-class
 ---
 
-Holds the state of a [PaginatedDataTable].
+保存 [PaginatedDataTable] 的状态。
 
-The table can be programmatically paged using the [pageTo] method.
+可以使用 [pageTo] 方法以编程方式对表格进行分页。
 
 ## 实例方法
 
@@ -15,4 +15,4 @@ The table can be programmatically paged using the [pageTo] method.
 void pageTo(int rowIndex)
 ```
 
-Ensures that the given row is visible.
+确保指定的行可见。

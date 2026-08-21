@@ -3,13 +3,13 @@ title: MaterialTapTargetSize
 slug: MaterialTapTargetSize-enum
 ---
 
-Configures the tap target and layout size of certain Material widgets.
+配置部分 Material 组件的点击目标区域和布局尺寸。
 
-Changing the value in [ThemeData.materialTapTargetSize] will affect the accessibility experience.
+更改 [ThemeData.materialTapTargetSize] 中的值会影响无障碍访问体验。
 
-Some of the impacted widgets include:
+受影响的组件包括：
 
-- [FloatingActionButton], only the mini tap target size is increased.
+- [FloatingActionButton]，仅增大 mini 尺寸的点击目标区域。
 - [MaterialButton]
 - [OutlinedButton]
 - [TextButton]
@@ -31,10 +31,10 @@ Some of the impacted widgets include:
 
 ### padded
 
-Expands the minimum tap target size to 48px by 48px.
+将最小点击目标区域扩大到 48px × 48px。
 
-This is the default value of [ThemeData.materialTapTargetSize] and the recommended size to conform to Android accessibility scanner recommendations.
+这是 [ThemeData.materialTapTargetSize] 的默认值，也是符合 Android 无障碍扫描工具建议的推荐尺寸。
 
 ### shrinkWrap
 
-Shrinks the tap target size to the minimum provided by the Material specification.
+将点击目标区域缩小到 Material 规范所规定的最小尺寸。

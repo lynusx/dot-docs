@@ -3,7 +3,7 @@ title: MaterialLocalizationAm
 slug: MaterialLocalizationAm-class
 ---
 
-The translations for Amharic (`am`).
+阿姆哈拉语（`am`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationAm({
 })
 ```
 
-Create an instance of the translation bundle for Amharic.
+创建阿姆哈拉语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

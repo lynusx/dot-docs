@@ -4,14 +4,14 @@ slug: material_ui-library
 version: 1.0.0
 ---
 
-The Flutter Material Design library.
+Flutter Material Design 库。
 
-To use, import `package:material_ui/material_ui.dart`.
+要使用此库，请导入 `package:material_ui/material_ui.dart`。
 
-Learn more about Material Design widgets on the [Flutter YouTube channel](https://www.youtube.com/watch?v=DL0Ix1lnC4w).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=DL0Ix1lnC4w)上了解更多 Material Design 组件的相关内容。
 
-See also:
+另请参阅：
 
-- [docs.flutter.dev/ui/widgets/material](https://docs.flutter.dev/ui/widgets/material) for a catalog of commonly-used Material component widgets.
-- [m3.material.io](https://m3.material.io/) for the Material 3 specification
-- [m2.material.io](https://m2.material.io/) for the Material 2 specification
+- [docs.flutter.dev/ui/widgets/material](https://docs.flutter.dev/ui/widgets/material)：常用 Material 组件目录。
+- [m3.material.io](https://m3.material.io/)：Material 3 规范。
+- [m2.material.io](https://m2.material.io/)：Material 2 规范。

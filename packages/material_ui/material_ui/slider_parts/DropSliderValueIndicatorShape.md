@@ -3,12 +3,12 @@ title: DropSliderValueIndicatorShape
 slug: DropSliderValueIndicatorShape-class
 ---
 
-The default shape of a Material 3 [Slider]'s value indicator.
+Material 3 风格 [Slider] 数值指示器的默认形状。
 
-See also:
+另请参阅：
 
-- [Slider], which includes a value indicator defined by this shape.
-- [SliderTheme], which can be used to configure the slider value indicator of all sliders in a widget subtree.
+- [Slider]，包含由此形状定义的数值指示器。
+- [SliderTheme]，可用于配置组件子树中所有滑块的数值指示器。
 
 ## 构造函数
 
@@ -18,4 +18,4 @@ See also:
 const DropSliderValueIndicatorShape()
 ```
 
-Create a slider value indicator that resembles a drop shape.
+创建一个形似水滴的滑块数值指示器。

@@ -3,7 +3,7 @@ title: MaterialLocalizationCa
 slug: MaterialLocalizationCa-class
 ---
 
-The translations for Catalan Valencian (`ca`).
+加泰罗尼亚语（瓦伦西亚语）（`ca`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationCa({
 })
 ```
 
-Create an instance of the translation bundle for Catalan Valencian.
+创建加泰罗尼亚语（瓦伦西亚语）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

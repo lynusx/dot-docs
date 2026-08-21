@@ -3,20 +3,20 @@ title: kMiniButtonOffsetAdjustment
 slug: kMiniButtonOffsetAdjustment-variable
 ---
 
-If a [FloatingActionButton] is used on a [Scaffold] in certain positions, it is moved [kMiniButtonOffsetAdjustment] pixels closer to the edge of the screen.
+如果 [FloatingActionButton] 在 [Scaffold] 中被用于特定位置，它会向屏幕边缘靠近移动 [kMiniButtonOffsetAdjustment] 像素。
 
-This is intended to be used with [FloatingActionButton.mini] set to true, so that the floating action button appears to align with [CircleAvatar]s in the [ListTile.leading] slot of a [ListTile] in a [ListView] in the [Scaffold.body].
+此设计旨在配合将 [FloatingActionButton.mini] 设为 true 使用，以便让浮动操作按钮看起来与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.leading] 插槽中的 [CircleAvatar] 对齐。
 
-More specifically:
+具体来说：
 
-- In the following positions, the [FloatingActionButton] is moved _horizontally_ closer to the edge of the screen:
+- 在以下位置中，[FloatingActionButton] 会在*水平*方向上更靠近屏幕边缘：
 - [FloatingActionButtonLocation.miniStartTop]
 - [FloatingActionButtonLocation.miniStartFloat]
 - [FloatingActionButtonLocation.miniStartDocked]
 - [FloatingActionButtonLocation.miniEndTop]
 - [FloatingActionButtonLocation.miniEndFloat]
 - [FloatingActionButtonLocation.miniEndDocked]
-- In the following positions, the [FloatingActionButton] is moved _vertically_ closer to the bottom of the screen:
+- 在以下位置中，[FloatingActionButton] 会在*垂直*方向上更靠近屏幕底部：
 - [FloatingActionButtonLocation.miniStartFloat]
 - [FloatingActionButtonLocation.miniCenterFloat]
 - [FloatingActionButtonLocation.miniEndFloat]

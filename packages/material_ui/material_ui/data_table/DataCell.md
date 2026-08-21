@@ -3,9 +3,9 @@ title: DataCell
 slug: DataCell-class
 ---
 
-The data for a cell of a [DataTable].
+[DataTable] 中某个单元格的数据。
 
-One list of [DataCell] objects must be provided for each [DataRow] in the [DataTable], in the new [DataRow] constructor's `cells` argument.
+[DataTable] 中的每个 [DataRow] 都必须提供一份 [DataCell] 对象列表,该列表在新建 [DataRow] 构造函数的 `cells` 参数中传入。
 
 ## 构造函数
 
@@ -24,70 +24,70 @@ const DataCell(
 })
 ```
 
-Creates an object to hold the data for a cell in a [DataTable].
+创建一个对象,用于保存 [DataTable] 中某个单元格的数据。
 
-The first argument is the widget to show for the cell, typically a [Text] or [DropdownButton] widget.
+第一个参数是该单元格要显示的组件,通常是 [Text] 或 [DropdownButton] 组件。
 
-If the cell has no data, then a [Text] widget with placeholder text should be provided instead, and then the [placeholder] argument should be set to true.
+如果该单元格没有数据,则应改为提供一个带占位文本的 [Text] 组件,并将 [placeholder] 参数设为 true。
 
 ## 静态属性
 
 ### empty
 
-A cell that has no content and has zero width and height.
+一个没有内容、宽高均为零的单元格。
 
 ## 实例属性
 
 ### child
 
-The data for the row.
+该行的数据。
 
-Typically a [Text] widget or a [DropdownButton] widget.
+通常是一个 [Text] 组件或 [DropdownButton] 组件。
 
-If the cell has no data, then a [Text] widget with placeholder text should be provided instead, and [placeholder] should be set to true.
+如果该单元格没有数据,则应改为提供一个带占位文本的 [Text] 组件,并将 [placeholder] 设为 true。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### onDoubleTap
 
-Called when the cell is double tapped.
+在单元格被双击时调用。
 
-If non-null, tapping the cell will call this callback. If null (including [onTap], [onLongPress], [onTapCancel] and [onTapDown]), tapping the cell will attempt to select the row (if [DataRow.onSelectChanged] is provided).
+如果非 null,点击该单元格将调用此回调。如果为 null(包括 [onTap]、[onLongPress]、[onTapCancel] 和 [onTapDown] 均为 null 的情况),点击该单元格将尝试选中该行(前提是提供了 [DataRow.onSelectChanged])。
 
 ### onLongPress
 
-Called if the cell is long-pressed.
+在单元格被长按时调用。
 
-If non-null, tapping the cell will invoke this callback. If null (including [onDoubleTap], [onTap], [onTapCancel] and [onTapDown]), tapping the cell will attempt to select the row (if [DataRow.onSelectChanged] is provided).
+如果非 null,点击该单元格将触发此回调。如果为 null(包括 [onDoubleTap]、[onTap]、[onTapCancel] 和 [onTapDown] 均为 null 的情况),点击该单元格将尝试选中该行(前提是提供了 [DataRow.onSelectChanged])。
 
 ### onTap
 
-Called if the cell is tapped.
+在单元格被点击时调用。
 
-If non-null, tapping the cell will call this callback. If null (including [onDoubleTap], [onLongPress], [onTapCancel] and [onTapDown]), tapping the cell will attempt to select the row (if [DataRow.onSelectChanged] is provided).
+如果非 null,点击该单元格将调用此回调。如果为 null(包括 [onDoubleTap]、[onLongPress]、[onTapCancel] 和 [onTapDown] 均为 null 的情况),点击该单元格将尝试选中该行(前提是提供了 [DataRow.onSelectChanged])。
 
 ### onTapCancel
 
-Called if the user cancels a tap was started on cell.
+在用户取消对该单元格已开始的点击手势时调用。
 
-If non-null, canceling the tap gesture will invoke this callback. If null (including [onTap], [onDoubleTap] and [onLongPress]), tapping the cell will attempt to select the row (if [DataRow.onSelectChanged] is provided).
+如果非 null,取消点击手势将触发此回调。如果为 null(包括 [onTap]、[onDoubleTap] 和 [onLongPress] 均为 null 的情况),点击该单元格将尝试选中该行(前提是提供了 [DataRow.onSelectChanged])。
 
 ### onTapDown
 
-Called if the cell is tapped down.
+在单元格被按下时调用。
 
-If non-null, tapping the cell will call this callback. If null (including [onTap] [onDoubleTap], [onLongPress] and [onTapCancel]), tapping the cell will attempt to select the row (if [DataRow.onSelectChanged] is provided).
+如果非 null,点击该单元格将调用此回调。如果为 null(包括 [onTap]、[onDoubleTap]、[onLongPress] 和 [onTapCancel] 均为 null 的情况),点击该单元格将尝试选中该行(前提是提供了 [DataRow.onSelectChanged])。
 
 ### placeholder
 
-Whether the [child] is actually a placeholder.
+[child] 是否实际上是一个占位符。
 
-If this is true, the default text style for the cell is changed to be appropriate for placeholder text.
+如果为 true,该单元格的默认文本样式会切换为适用于占位文本的样式。
 
 ### showEditIcon
 
-Whether to show an edit icon at the end of the cell.
+是否在单元格末尾显示一个编辑图标。
 
-This does not make the cell actually editable; the caller must implement editing behavior if desired (initiated from the [onTap] callback).
+这并不会使单元格真正变为可编辑;如果需要编辑行为,调用方必须自行实现(通常从 [onTap] 回调中发起)。
 
-If this is set, [onTap] should also be set, otherwise tapping the icon will have no effect.
+如果设置了此项,通常也应设置 [onTap],否则点击该图标将不会产生任何效果。

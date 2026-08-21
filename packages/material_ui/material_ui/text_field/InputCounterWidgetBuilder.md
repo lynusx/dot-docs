@@ -13,4 +13,4 @@ typedef InputCounterWidgetBuilder =
     })
 ```
 
-Signature for the [TextField.buildCounter] callback.
+[TextField.buildCounter] 回调的函数签名。

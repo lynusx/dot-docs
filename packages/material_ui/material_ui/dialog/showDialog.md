@@ -21,39 +21,39 @@ Future<T?> showDialog({
 })
 ```
 
-Displays a Material dialog above the current contents of the app, with Material entrance and exit animations, modal barrier color, and modal barrier behavior (dialog is dismissible with a tap on the barrier).
+在应用当前内容之上显示一个 Material 对话框，带有 Material 进入和退出动画、模态遮罩颜色以及模态遮罩行为（点击遮罩可关闭对话框）。
 
 {@macro flutter.widgets.showRawDialog.windowing}
 
-This function takes a `builder` which typically builds a [Dialog] widget. Content below the dialog is dimmed with a [ModalBarrier]. The widget returned by the `builder` does not share a context with the location that [showDialog] is originally called from. Use a [StatefulBuilder] or a custom [StatefulWidget] if the dialog needs to update dynamically.
+此函数接受一个 `builder`，通常用它来构建 [Dialog] 组件。对话框下方的内容会通过 [ModalBarrier] 进行遮罩变暗。`builder` 返回的组件与最初调用 [showDialog] 的位置不共享同一个 context。如果对话框需要动态更新，请使用 [StatefulBuilder] 或自定义的 [StatefulWidget]。
 
 {@macro flutter.widgets.showRawDialog.context}
 
-The `barrierDismissible` argument is used to indicate whether tapping on the barrier will dismiss the dialog. It is `true` by default and can not be `null`. If windowing is enabled via `flutter config --enable-windowing`,then this argument is ignored as dialogs are displayed in their own windows which do not have a modal barrier.
+`barrierDismissible` 参数用于指示点击遮罩是否会关闭对话框。默认值为 `true`，且不能为 `null`。如果通过 `flutter config --enable-windowing` 启用了窗口化，则此参数会被忽略，因为此时对话框会在各自独立的窗口中显示，没有模态遮罩。
 
-The `barrierColor` argument is used to specify the color of the modal barrier that darkens everything below the dialog. If `null` the `barrierColor` field from `DialogThemeData` is used. If that is `null` the default color `Colors.black54` is used. If windowing is enabled via `flutter config --enable-windowing`, then this argument is ignored as dialogs are displayed in their own windows which do not have a modal barrier.
+`barrierColor` 参数用于指定使对话框下方内容变暗的模态遮罩颜色。如果为 `null`，则使用 `DialogThemeData` 中的 `barrierColor` 字段。如果该值也为 `null`，则使用默认颜色 `Colors.black54`。如果通过 `flutter config --enable-windowing` 启用了窗口化，则此参数会被忽略，因为此时对话框会在各自独立的窗口中显示，没有模态遮罩。
 
-The `useSafeArea` argument is used to indicate if the dialog should only display in 'safe' areas of the screen not used by the operating system (see [SafeArea] for more details). It is `true` by default, which means the dialog will not overlap operating system areas. If it is set to `false` the dialog will only be constrained by the screen size. It can not be `null`.
+`useSafeArea` 参数用于指示对话框是否只在屏幕上未被操作系统占用的“安全”区域内显示（详见 [SafeArea]）。默认值为 `true`，表示对话框不会与操作系统占用的区域重叠。如果设置为 `false`，对话框将只受屏幕尺寸约束。此参数不能为 `null`。
 
 {@macro flutter.widgets.showRawDialog.navigator}
 
 {@macro flutter.widgets.showRawDialog.routeSettings}
 
-If not null, the `traversalEdgeBehavior` argument specifies the transfer of focus beyond the first and the last items of the dialog route. By default, [TraversalEdgeBehavior.closedLoop] is used, because it's typical for dialogs to allow users to cycle through dialog widgets without leaving the dialog. If windowing is enabled via `flutter config --enable-windowing`, then this argument is ignored as dialogs are displayed in their own windows which manage focus traversal independently.
+如果非 null，`traversalEdgeBehavior` 参数指定焦点越过对话框路由的第一个和最后一个项目时如何转移。默认使用 [TraversalEdgeBehavior.closedLoop]，因为对话框通常允许用户在不离开对话框的情况下循环切换其中的各个组件。如果通过 `flutter config --enable-windowing` 启用了窗口化，则此参数会被忽略，因为此时对话框会在各自独立的窗口中显示，由窗口自行管理焦点转移。
 
 {@macro cupertino_ui.dialog.requestFocus}
 {@macro flutter.widgets.navigator.Route.requestFocus}
-If windowing is enabled via `flutter config --enable-windowing`, then this argument is ignored as dialogs are displayed in their own windows which are focused by the windowing system.
+如果通过 `flutter config --enable-windowing` 启用了窗口化，则此参数会被忽略，因为此时对话框会在各自独立的窗口中显示，并由窗口系统负责聚焦。
 
 {@macro flutter.widgets.RawDialogRoute}
 
-If the application has multiple [Navigator] objects, it may be necessary to call `Navigator.of(context, rootNavigator: true).pop(result)` to close the dialog rather than just `Navigator.pop(context, result)`.
+如果应用存在多个 [Navigator] 对象，可能需要调用 `Navigator.of(context, rootNavigator: true).pop(result)` 来关闭对话框，而不是直接调用 `Navigator.pop(context, result)`。
 
-Returns a [Future] that resolves to the value (if any) that was passed to [Navigator.pop] when the dialog was closed.
+返回一个 [Future]，当对话框关闭时，其结果为传给 [Navigator.pop] 的值（如果有的话）。
 
 <callout-box>
 
-This sample demonstrates how to use [showDialog] to display a dialog box.
+此示例演示了如何使用 [showDialog] 显示一个对话框。
 
 {@macro material_ui.dartpad_guide}
 
@@ -63,7 +63,7 @@ This sample demonstrates how to use [showDialog] to display a dialog box.
 
 <callout-box>
 
-This sample shows the creation of [showDialog], as described in: https://m3.material.io/components/dialogs/overview
+此示例展示了如何创建 [showDialog]，具体说明参见：https://m3.material.io/components/dialogs/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -71,15 +71,15 @@ This sample shows the creation of [showDialog], as described in: https://m3.mate
 
 </callout-box>
 
-### State Restoration in Dialogs
+### 对话框中的状态恢复
 
-Using this method will not enable state restoration for the dialog. In order to enable state restoration for a dialog, use [Navigator.restorablePush] or [Navigator.restorablePushNamed] with [DialogRoute].
+使用此方法不会为对话框启用状态恢复。要为对话框启用状态恢复，请将 [Navigator.restorablePush] 或 [Navigator.restorablePushNamed] 与 [DialogRoute] 搭配使用。
 
-For more information about state restoration, see [RestorationManager].
+有关状态恢复的更多信息，参见 [RestorationManager]。
 
 <callout-box>
 
-This sample demonstrates how to create a restorable Material dialog. This is accomplished by enabling state restoration by specifying [MaterialApp.restorationScopeId] and using [Navigator.restorablePush] to push [DialogRoute] when the button is tapped.
+此示例演示了如何创建一个可恢复的 Material 对话框。具体做法是：通过指定 [MaterialApp.restorationScopeId] 启用状态恢复，并在按钮被点击时使用 [Navigator.restorablePush] 推入 [DialogRoute]。
 
 {@macro flutter.widgets.RestorationManager}
 
@@ -89,13 +89,13 @@ This sample demonstrates how to create a restorable Material dialog. This is acc
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [AlertDialog], for dialogs that have a row of buttons below a body.
-- [SimpleDialog], which handles the scrolling of the contents and does not show buttons below its body.
-- [Dialog], on which [SimpleDialog] and [AlertDialog] are based.
-- [showCupertinoDialog], which displays an iOS-style dialog.
-- [showGeneralDialog], which allows for customization of the dialog popup.
-- [DisplayFeatureSubScreen], which documents the specifics of how [DisplayFeature]s can split the screen into sub-screens.
+- [AlertDialog]，用于主体下方带有一排按钮的对话框。
+- [SimpleDialog]，处理内容的滚动，且不在主体下方显示按钮。
+- [Dialog]，[SimpleDialog] 和 [AlertDialog] 均基于此类。
+- [showCupertinoDialog]，显示 iOS 风格的对话框。
+- [showGeneralDialog]，允许自定义对话框弹出方式。
+- [DisplayFeatureSubScreen]，记录了 [DisplayFeature] 如何将屏幕拆分为多个子屏幕的具体细节。
 - <https://material.io/design/components/dialogs.html>
 - <https://m3.material.io/components/dialogs>

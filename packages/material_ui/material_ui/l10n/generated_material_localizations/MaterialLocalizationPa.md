@@ -3,7 +3,7 @@ title: MaterialLocalizationPa
 slug: MaterialLocalizationPa-class
 ---
 
-The translations for Panjabi Punjabi (`pa`).
+旁遮普语（`pa`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationPa({
 })
 ```
 
-Create an instance of the translation bundle for Panjabi Punjabi.
+创建旁遮普语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

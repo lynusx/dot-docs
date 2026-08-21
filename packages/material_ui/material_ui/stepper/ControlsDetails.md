@@ -3,9 +3,9 @@ title: ControlsDetails
 slug: ControlsDetails-class
 ---
 
-Container for all the information necessary to build a Stepper widget's forward and backward controls for any given step.
+用于容纳构建 Stepper 组件中某一步骤的“继续”和“取消”控制按钮所需全部信息的容器。
 
-Used by [Stepper.controlsBuilder].
+由 [Stepper.controlsBuilder] 使用。
 
 ## 构造函数
 
@@ -20,31 +20,31 @@ const ControlsDetails({
 })
 ```
 
-Creates a set of details describing the Stepper.
+创建一组描述 Stepper 状态的详情信息。
 
 ## 实例属性
 
 ### currentStep
 
-Index that is active for the surrounding [Stepper] widget. This may be different from [stepIndex] if the user has just changed steps and we are currently animating toward that step.
+外层 [Stepper] 组件当前激活的索引。如果用户刚切换了步骤，动画正过渡到该步骤，这个值可能与 [stepIndex] 不同。
 
 ### isActive
 
-no setter
-True if the indicated step is also the current active step. If the user has just activated the transition to a new step, some [Stepper.type] values will lead to both steps being rendered for the duration of the animation shifting between steps.
+无 setter。
+表示所指步骤是否也是当前激活的步骤。如果用户刚触发了切换到新步骤的过渡动画，某些 [Stepper.type] 取值会导致新旧两个步骤在动画过渡期间同时被渲染。
 
 ### onStepCancel
 
-The callback called when the 'cancel' button is tapped.
+点击“取消”按钮时调用的回调。
 
-If null, the 'cancel' button will be disabled.
+如果为 null，“取消”按钮将被禁用。
 
 ### onStepContinue
 
-The callback called when the 'continue' button is tapped.
+点击“继续”按钮时调用的回调。
 
-If null, the 'continue' button will be disabled.
+如果为 null，“继续”按钮将被禁用。
 
 ### stepIndex
 
-Index of the step for which these controls are being built. This is not necessarily the active index, if the user has just changed steps and this step is animating away. To determine whether a given builder is building the active step or the step being navigated away from, see [isActive].
+正在为其构建控制按钮的步骤索引。如果用户刚切换了步骤，而该步骤正在向外过渡，这个值不一定是当前激活的索引。要判断某个构建器是在为当前激活的步骤构建，还是在为正被移出的步骤构建，请参见 [isActive]。

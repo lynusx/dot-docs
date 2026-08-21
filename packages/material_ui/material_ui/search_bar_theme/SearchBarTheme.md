@@ -3,15 +3,15 @@ title: SearchBarTheme
 slug: SearchBarTheme-class
 ---
 
-Applies a search bar theme to descendant [SearchBar] widgets.
+将搜索栏主题应用于后代 [SearchBar] 组件。
 
-Descendant widgets obtain the current theme's [SearchBarTheme] object using [SearchBarTheme.of]. When a widget uses [SearchBarTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [SearchBarTheme.of] 获取当前主题的 [SearchBarTheme] 对象。当某个组件使用 [SearchBarTheme.of] 时，若主题后续发生变化，该组件会自动重建。
 
-A search bar theme can be specified as part of the overall Material theme using [ThemeData.searchBarTheme].
+可以通过 [ThemeData.searchBarTheme] 将搜索栏主题指定为整体 Material 主题的一部分。
 
-See also:
+另请参阅：
 
-- [SearchBarThemeData], which describes the actual configuration of a search bar theme.
+- [SearchBarThemeData]，用于描述搜索栏主题的实际配置。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ const SearchBarTheme({
 })
 ```
 
-Constructs a search bar theme that configures all descendant [SearchBar] widgets.
+构造一个搜索栏主题，用于配置所有后代 [SearchBar] 组件。
 
 ## 静态方法
 
@@ -35,9 +35,9 @@ Constructs a search bar theme that configures all descendant [SearchBar] widgets
 SearchBarThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [SearchBarTheme] ancestor. If there is no ancestor, it returns [ThemeData.searchBarTheme].
+返回最近的 [SearchBarTheme] 祖先中的配置数据 [data]。如果不存在这样的祖先，则返回 [ThemeData.searchBarTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 SearchBarThemeData theme = SearchBarTheme.of(context);
@@ -47,4 +47,4 @@ SearchBarThemeData theme = SearchBarTheme.of(context);
 
 ### data
 
-The properties used for all descendant [SearchBar] widgets.
+用于所有后代 [SearchBar] 组件的属性。

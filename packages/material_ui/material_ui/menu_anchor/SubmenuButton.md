@@ -3,24 +3,24 @@ title: SubmenuButton
 slug: SubmenuButton-class
 ---
 
-A menu button that displays a cascading menu.
+一个显示级联菜单的菜单按钮。
 
-It can be used as part of a [MenuBar], or as a standalone widget.
+它可以作为 [MenuBar] 的一部分使用，也可以作为独立的组件使用。
 
-This widget represents a menu item that has a submenu. Like the leaf [MenuItemButton], it shows a label with an optional leading or trailing icon, but additionally shows an arrow icon showing that it has a submenu.
+此组件表示一个带有子菜单的菜单项。与叶子节点 [MenuItemButton] 类似，它会显示一个标签以及可选的前导或尾随图标，但还会额外显示一个箭头图标，表明它拥有子菜单。
 
-By default the submenu will appear to the side of the controlling button. The alignment and offset of the submenu can be controlled by setting [MenuStyle.alignment] on the [style] and the [alignmentOffset] argument, respectively.
+默认情况下，子菜单会出现在控制按钮的旁边。可以分别通过设置 [style] 上的 [MenuStyle.alignment] 和 [alignmentOffset] 参数来控制子菜单的对齐方式和偏移量。
 
-When activated (by being clicked, through keyboard navigation, or via hovering with a mouse), it will open a submenu containing the [menuChildren].
+激活（通过点击、键盘导航或鼠标悬停）时，会打开一个包含 [menuChildren] 的子菜单。
 
-If [menuChildren] is empty, then this menu item will appear disabled.
+如果 [menuChildren] 为空，则此菜单项会显示为禁用状态。
 
-See also:
+另请参阅：
 
-- [MenuItemButton], a widget that represents a leaf menu item that does not host a submenu.
-- [MenuBar], a widget that renders menu items in a row in a Material Design style.
-- [MenuAnchor], a widget that creates a region with a submenu and shows it when requested.
-- [PlatformMenuBar], a widget that renders similar menu bar items from a [PlatformMenuItem] using platform-native APIs instead of Flutter.
+- [MenuItemButton]，表示不承载子菜单的叶子菜单项的组件。
+- [MenuBar]，以 Material Design 风格在一行中渲染菜单项的组件。
+- [MenuAnchor]，一个组件，用于创建带有子菜单的区域，并在需要时显示该子菜单。
+- [PlatformMenuBar]，使用平台原生 API（而非 Flutter）根据 [PlatformMenuItem] 渲染类似菜单栏项的组件。
 
 ## 构造函数
 
@@ -52,9 +52,9 @@ const SubmenuButton({
 })
 ```
 
-Creates a const [SubmenuButton].
+创建一个 const 的 [SubmenuButton]。
 
-The [child] and [menuChildren] attributes are required.
+[child] 和 [menuChildren] 属性是必需的。
 
 ## 静态方法
 
@@ -91,19 +91,19 @@ ButtonStyle styleFrom({
 })
 ```
 
-A static convenience method that constructs a [SubmenuButton]'s [ButtonStyle] given simple values.
+一个静态便捷方法，通过简单的值构造 [SubmenuButton] 的 [ButtonStyle]。
 
-The [foregroundColor] color is used to create a [WidgetStateProperty] [ButtonStyle.foregroundColor] value. Specify a value for [foregroundColor] to specify the color of the button's icons. Use [backgroundColor] for the button's background fill color. Use [disabledForegroundColor] and [disabledBackgroundColor] to specify the button's disabled icon and fill color.
+[foregroundColor] 颜色用于创建一个 [WidgetStateProperty] 类型的 [ButtonStyle.foregroundColor] 值。指定 [foregroundColor] 的值可以设置按钮图标的颜色。用 [backgroundColor] 设置按钮的背景填充色。用 [disabledForegroundColor] 和 [disabledBackgroundColor] 分别设置按钮禁用时的图标颜色和填充色。
 
-Similarly, the [enabledMouseCursor] and [disabledMouseCursor] parameters are used to construct [ButtonStyle.mouseCursor].
+类似地，[enabledMouseCursor] 和 [disabledMouseCursor] 参数用于构造 [ButtonStyle.mouseCursor]。
 
-The [iconColor], [disabledIconColor] are used to construct [ButtonStyle.iconColor] and [iconSize] is used to construct [ButtonStyle.iconSize].
+[iconColor]、[disabledIconColor] 用于构造 [ButtonStyle.iconColor]，[iconSize] 用于构造 [ButtonStyle.iconSize]。
 
-All of the other parameters are either used directly or used to create a [WidgetStateProperty] with a single value for all states.
+其余参数要么直接使用，要么用于创建一个所有状态下取值相同的 [WidgetStateProperty]。
 
-All parameters default to null, by default this method returns a [ButtonStyle] that doesn't override anything.
+所有参数默认值均为 null，因此默认情况下此方法返回一个不覆盖任何内容的 [ButtonStyle]。
 
-For example, to override the default foreground color for a [SubmenuButton], as well as its overlay color, with all of the standard opacity adjustments for the pressed, focused, and hovered states, one could write:
+例如，要覆盖 [SubmenuButton] 的默认前景色及其叠加颜色（overlay color），并对按下、聚焦和悬停状态应用标准的不透明度调整，可以这样写：
 
 ```dart
 SubmenuButton(
@@ -118,23 +118,23 @@ SubmenuButton(
 
 ### alignmentOffset
 
-The offset of the menu relative to the alignment origin determined by [MenuStyle.alignment] on the [style] attribute.
+菜单相对于对齐原点的偏移量，该原点由 [style] 属性上的 [MenuStyle.alignment] 决定。
 
-Use this for fine adjustments of the menu placement.
+用此属性来精细调整菜单的位置。
 
-Defaults to an offset that takes into account the padding of the menu so that the top starting corner of the first menu item is aligned with the top of the [MenuAnchor] region.
+默认值会将菜单的内边距纳入考量，因此第一个菜单项的顶部起始角会与 [MenuAnchor] 区域的顶部对齐。
 
 ### animated
 
-Whether the menu should open and close with an animation.
+菜单打开和关闭时是否使用动画。
 
-Defaults to false.
+默认值为 false。
 
 ### child
 
-The widget displayed in the middle portion of this button.
+显示在此按钮中间部分的组件。
 
-Typically this is the button's label, using a [Text] widget.
+通常是使用 [Text] 组件表示的按钮标签。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
@@ -142,11 +142,11 @@ Typically this is the button's label, using a [Text] widget.
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
 ### controller
 
-An optional [MenuController] for this submenu.
+此子菜单的一个可选 [MenuController]。
 
 ### focusNode
 
@@ -154,59 +154,59 @@ An optional [MenuController] for this submenu.
 
 ### hoverOpenDelay
 
-The duration to wait before opening the menu when the button is hovered.
+悬停在按钮上后、打开菜单前等待的时长。
 
-Because [MenuBar] children can only be opened by hover if a sibling [SubmenuButton] is already open, providing a [hoverOpenDelay] to direct children of a [MenuBar] will throw an assertion error. This is to avoid the case where the [hoverOpenDelay] for a [SubmenuButton] is longer than the duration of a sibling's closing animation, which leads to that menu never opening.
+由于 [MenuBar] 的子项只有在同级的 [SubmenuButton] 已经打开的情况下才能通过悬停打开，因此给 [MenuBar] 的直接子项设置 [hoverOpenDelay] 会抛出断言错误。这是为了避免出现以下情况：某个 [SubmenuButton] 的 [hoverOpenDelay] 比其同级菜单关闭动画的时长还要长，从而导致该菜单永远无法打开。
 
-Defaults to [Duration.zero].
+默认值为 [Duration.zero]。
 
 ### leadingIcon
 
-An optional icon to display before the [child].
+一个可选图标，显示在 [child] 之前。
 
 ### menuChildren
 
-The list of widgets that appear in the menu when it is opened.
+菜单打开时出现在其中的组件列表。
 
-These can be any widget, but are typically either [MenuItemButton] or [SubmenuButton] widgets.
+这些可以是任意组件，但通常是 [MenuItemButton] 或 [SubmenuButton] 组件。
 
-If [menuChildren] is empty, then the button for this menu item will be disabled.
+如果 [menuChildren] 为空，则此菜单项对应的按钮会被禁用。
 
 ### menuStyle
 
-The [MenuStyle] of the menu specified by [menuChildren].
+由 [menuChildren] 指定的菜单的 [MenuStyle]。
 
-Defaults to the value of [MenuThemeData.style] of the ambient [MenuTheme].
+默认值为当前环境中 [MenuTheme] 的 [MenuThemeData.style]。
 
 ### onAnimationStatusChanged
 
-An optional callback that is invoked when the [AnimationStatus] of the menu changes during open and close animations.
+一个可选回调，在菜单打开和关闭动画期间 [AnimationStatus] 发生变化时调用。
 
-If [animated] is false, this callback will only be invoked with [AnimationStatus.completed] when the menu is opened, and [AnimationStatus.dismissed] when the menu is closed.
+如果 [animated] 为 false，则此回调只会在菜单打开时以 [AnimationStatus.completed] 调用，在菜单关闭时以 [AnimationStatus.dismissed] 调用。
 
-Because the [MenuController.isOpen] property is true while the menu is opening, opened, and closing, it cannot be used to determine whether the menu is in the process of closing or opening. As such, this callback provides a way to determine when the menu is opening or closing.
+由于 [MenuController.isOpen] 属性在菜单打开中、已打开和关闭中这几个阶段都为 true，因此无法用它判断菜单是正在打开还是正在关闭。因此，此回调提供了一种判断菜单正在打开还是正在关闭的方式。
 
-Defaults to null.
+默认值为 null。
 
 ### onClose
 
-A callback that is invoked when the menu is closed.
+菜单关闭时调用的回调。
 
 ### onFocusChange
 
-Handler called when the focus changes.
+焦点变化时调用的处理函数。
 
-Called with true if this widget's [focusNode] gains focus, and false if it loses focus.
+当此组件的 [focusNode] 获得焦点时以 true 调用，失去焦点时以 false 调用。
 
 ### onHover
 
-Called when a pointer enters or exits the button response area.
+当指针进入或离开按钮的响应区域时调用。
 
-The value passed to the callback is true if a pointer has entered this part of the button and false if a pointer has exited.
+如果指针已进入按钮的这一部分，传给回调的值为 true；如果指针已离开，则为 false。
 
 ### onOpen
 
-A callback that is invoked when the menu is opened.
+菜单打开时调用的回调。
 
 ### statesController
 
@@ -214,33 +214,33 @@ A callback that is invoked when the menu is opened.
 
 ### style
 
-Customizes this button's appearance.
+自定义此按钮的外观。
 
-Non-null properties of this style override the corresponding properties in [themeStyleOf] and [defaultStyleOf]. [WidgetStateProperty]s that resolve to non-null values will similarly override the corresponding [WidgetStateProperty]s in [themeStyleOf] and [defaultStyleOf].
+此样式中的非空属性会覆盖 [themeStyleOf] 和 [defaultStyleOf] 中对应的属性。解析为非空值的 [WidgetStateProperty] 同样会覆盖 [themeStyleOf] 和 [defaultStyleOf] 中对应的 [WidgetStateProperty]。
 
-Null by default.
+默认值为 null。
 
 ### submenuIcon
 
-If provided, the widget replaces the default [SubmenuButton] arrow icon.
+如果提供此参数，则该组件会替换默认的 [SubmenuButton] 箭头图标。
 
-Resolves in the following states:
+会在以下状态下解析：
 
-- [WidgetState.disabled].
-- [WidgetState.hovered].
-- [WidgetState.focused].
+- [WidgetState.disabled]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
 
-If this is null, then the value of [MenuThemeData.submenuIcon] is used. If that is also null, then defaults to a right arrow icon with the size of 24 pixels.
+如果为 null，则使用 [MenuThemeData.submenuIcon] 的值。如果该值也为 null，则默认使用尺寸为 24 像素的右箭头图标。
 
 ### trailingIcon
 
-An optional icon to display after the [child].
+一个可选图标，显示在 [child] 之后。
 
 ### useRootOverlay
 
 {@macro flutter.widgets.RawMenuAnchor.useRootOverlay}
 
-Defaults to false.
+默认值为 false。
 
 ## 实例方法
 
@@ -250,7 +250,7 @@ Defaults to false.
 ButtonStyle defaultStyleOf(BuildContext context)
 ```
 
-Defines the button's default appearance.
+定义按钮的默认外观。
 
 {@macro material_ui.text_button.default_style_of}
 
@@ -262,4 +262,4 @@ Defines the button's default appearance.
 ButtonStyle? themeStyleOf(BuildContext context)
 ```
 
-Returns the [MenuButtonThemeData.style] of the closest [MenuButtonTheme] ancestor.
+返回最近的 [MenuButtonTheme] 祖先的 [MenuButtonThemeData.style]。

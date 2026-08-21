@@ -3,61 +3,61 @@ title: ScaffoldState
 slug: ScaffoldState-class
 ---
 
-State for a [Scaffold].
+[Scaffold] 的 state。
 
-Can display [BottomSheet]s. Retrieve a [ScaffoldState] from the current [BuildContext] using [Scaffold.of].
+可以显示 [BottomSheet]。使用 [Scaffold.of] 从当前 [BuildContext] 获取 [ScaffoldState]。
 
 ## 实例属性
 
 ### appBarMaxHeight
 
-no setter
-The max height the [Scaffold.appBar] uses.
+无设置器
+[Scaffold.appBar] 使用的最大高度。
 
-This is based on the appBar preferred height plus the top padding.
+此值基于 appBar 的首选高度加上顶部内边距。
 
 ### hasAppBar
 
-no setter
-Whether this scaffold has a non-null [Scaffold.appBar].
+无设置器
+此 Scaffold 是否拥有非空的 [Scaffold.appBar]。
 
 ### hasDrawer
 
-no setter
-Whether this scaffold has a non-null [Scaffold.drawer].
+无设置器
+此 Scaffold 是否拥有非空的 [Scaffold.drawer]。
 
 ### hasEndDrawer
 
-no setter
-Whether this scaffold has a non-null [Scaffold.endDrawer].
+无设置器
+此 Scaffold 是否拥有非空的 [Scaffold.endDrawer]。
 
 ### hasFloatingActionButton
 
-no setter
-Whether this scaffold has a non-null [Scaffold.floatingActionButton].
+无设置器
+此 Scaffold 是否拥有非空的 [Scaffold.floatingActionButton]。
 
 ### isDrawerBarrierDismissible
 
-no setter
-Whether the [Scaffold.drawerBarrierDismissible] flag is set.
+无设置器
+是否设置了 [Scaffold.drawerBarrierDismissible] 标志。
 
 ### isDrawerOpen
 
-no setter
-Whether the [Scaffold.drawer] is opened.
+无设置器
+[Scaffold.drawer] 是否处于打开状态。
 
-See also:
+另请参阅：
 
-- [ScaffoldState.openDrawer], which opens the [Scaffold.drawer] of a [Scaffold].
+- [ScaffoldState.openDrawer]，打开 [Scaffold] 的 [Scaffold.drawer]。
 
 ### isEndDrawerOpen
 
-no setter
-Whether the [Scaffold.endDrawer] is opened.
+无设置器
+[Scaffold.endDrawer] 是否处于打开状态。
 
-See also:
+另请参阅：
 
-- [ScaffoldState.openEndDrawer], which opens the [Scaffold.endDrawer] of a [Scaffold].
+- [ScaffoldState.openEndDrawer]，打开 [Scaffold] 的 [Scaffold.endDrawer]。
 
 ## 实例方法
 
@@ -67,9 +67,9 @@ See also:
 void closeDrawer()
 ```
 
-Closes [Scaffold.drawer] if it is currently opened.
+如果 [Scaffold.drawer] 当前处于打开状态，将其关闭。
 
-See [Scaffold.of] for information about how to obtain the [ScaffoldState].
+有关如何获取 [ScaffoldState] 的信息，请参阅 [Scaffold.of]。
 
 ### closeEndDrawer
 
@@ -77,9 +77,9 @@ See [Scaffold.of] for information about how to obtain the [ScaffoldState].
 void closeEndDrawer()
 ```
 
-Closes [Scaffold.endDrawer] if it is currently opened.
+如果 [Scaffold.endDrawer] 当前处于打开状态，将其关闭。
 
-See [Scaffold.of] for information about how to obtain the [ScaffoldState].
+有关如何获取 [ScaffoldState] 的信息，请参阅 [Scaffold.of]。
 
 ### openDrawer
 
@@ -87,15 +87,15 @@ See [Scaffold.of] for information about how to obtain the [ScaffoldState].
 void openDrawer()
 ```
 
-Opens the [Drawer] (if any).
+打开 [Drawer]（如果有的话）。
 
-If the scaffold has a non-null [Scaffold.drawer], this function will cause the drawer to begin its entrance animation.
+如果该 Scaffold 拥有非空的 [Scaffold.drawer]，此函数会使抽屉开始其入场动画。
 
-Normally this is not needed since the [Scaffold] automatically shows an appropriate [IconButton], and handles the edge-swipe gesture, to show the drawer.
+通常不需要调用此方法，因为 [Scaffold] 会自动显示相应的 [IconButton]，并处理边缘滑动手势来显示抽屉。
 
-To close the drawer, use either [ScaffoldState.closeDrawer] or [Navigator.pop].
+要关闭抽屉，可以使用 [ScaffoldState.closeDrawer] 或 [Navigator.pop]。
 
-See [Scaffold.of] for information about how to obtain the [ScaffoldState].
+有关如何获取 [ScaffoldState] 的信息，请参阅 [Scaffold.of]。
 
 ### openEndDrawer
 
@@ -103,15 +103,15 @@ See [Scaffold.of] for information about how to obtain the [ScaffoldState].
 void openEndDrawer()
 ```
 
-Opens the end side [Drawer] (if any).
+打开末端侧的 [Drawer]（如果有的话）。
 
-If the scaffold has a non-null [Scaffold.endDrawer], this function will cause the end side drawer to begin its entrance animation.
+如果该 Scaffold 拥有非空的 [Scaffold.endDrawer]，此函数会使末端侧的抽屉开始其入场动画。
 
-Normally this is not needed since the [Scaffold] automatically shows an appropriate [IconButton], and handles the edge-swipe gesture, to show the drawer.
+通常不需要调用此方法，因为 [Scaffold] 会自动显示相应的 [IconButton]，并处理边缘滑动手势来显示抽屉。
 
-To close the drawer, use either [ScaffoldState.closeEndDrawer] or [Navigator.pop].
+要关闭抽屉，可以使用 [ScaffoldState.closeEndDrawer] 或 [Navigator.pop]。
 
-See [Scaffold.of] for information about how to obtain the [ScaffoldState].
+有关如何获取 [ScaffoldState] 的信息，请参阅 [Scaffold.of]。
 
 ### showBodyScrim
 
@@ -119,9 +119,9 @@ See [Scaffold.of] for information about how to obtain the [ScaffoldState].
 void showBodyScrim(bool value, double animationValue)
 ```
 
-Updates the state of the body scrim.
+更新 body 遮罩层的状态。
 
-This method is used to show or hide the body scrim and to set the animation value.
+此方法用于显示或隐藏 body 遮罩层，并设置动画取值。
 
 ### showBottomSheet
 
@@ -140,25 +140,25 @@ PersistentBottomSheetController showBottomSheet(
 })
 ```
 
-Shows a Material Design bottom sheet in the nearest [Scaffold]. To show a persistent bottom sheet, use the [Scaffold.bottomSheet].
+在最近的 [Scaffold] 中显示一个 Material Design 底部工作表。要显示持久性底部工作表，请使用 [Scaffold.bottomSheet]。
 
-Returns a controller that can be used to close and otherwise manipulate the bottom sheet.
+返回一个控制器，可用于关闭或以其他方式操作该底部工作表。
 
-To rebuild the bottom sheet (e.g. if it is stateful), call [PersistentBottomSheetController.setState] on the controller returned by this method.
+要重建底部工作表（例如它是有状态的），请对此方法返回的控制器调用 [PersistentBottomSheetController.setState]。
 
-The new bottom sheet becomes a [LocalHistoryEntry] for the enclosing [ModalRoute] and a back button is added to the app bar of the [Scaffold] that closes the bottom sheet.
+新的底部工作表会成为外层 [ModalRoute] 的一个 [LocalHistoryEntry]，并会在 [Scaffold] 的应用栏中添加一个用于关闭该底部工作表的返回按钮。
 
-The [transitionAnimationController] controls the bottom sheet's entrance and exit animations. It's up to the owner of the controller to call [AnimationController.dispose] when the controller is no longer needed.
+[transitionAnimationController] 控制底部工作表的入场和退场动画。当不再需要该控制器时，由其所有者负责调用 [AnimationController.dispose]。
 
-To create a persistent bottom sheet that is not a [LocalHistoryEntry] and does not add a back button to the enclosing Scaffold's app bar, use the [Scaffold.bottomSheet] constructor parameter.
+要创建一个不是 [LocalHistoryEntry]、也不会在外层 Scaffold 应用栏中添加返回按钮的持久性底部工作表，请使用 [Scaffold.bottomSheet] 构造函数参数。
 
-A persistent bottom sheet shows information that supplements the primary content of the app. A persistent bottom sheet remains visible even when the user interacts with other parts of the app.
+持久性底部工作表用于展示补充应用主要内容的信息。即使用户与应用的其他部分交互，持久性底部工作表也会保持可见。
 
-A closely related widget is a modal bottom sheet, which is an alternative to a menu or a dialog and prevents the user from interacting with the rest of the app. Modal bottom sheets can be created and displayed with the [showModalBottomSheet] function.
+与之密切相关的组件是模态底部工作表，它是菜单或对话框的替代方案，会阻止用户与应用的其余部分交互。可以使用 [showModalBottomSheet] 函数创建并显示模态底部工作表。
 
 <callout-box>
 
-This example demonstrates how to use [showBottomSheet] to display a bottom sheet when a user taps a button. It also demonstrates how to close a bottom sheet using the Navigator.
+此示例演示了如何在用户点击按钮时使用 [showBottomSheet] 显示底部工作表，还演示了如何使用 Navigator 关闭底部工作表。
 
 {@macro material_ui.dartpad_guide}
 
@@ -166,17 +166,17 @@ This example demonstrates how to use [showBottomSheet] to display a bottom sheet
 
 </callout-box>
 
-The [sheetAnimationStyle] parameter is used to override the bottom sheet animation duration and reverse animation duration.
+[sheetAnimationStyle] 参数用于覆盖底部工作表的动画时长和反向动画时长。
 
-If [AnimationStyle.duration] is provided, it will be used to override the bottom sheet animation duration in the underlying [BottomSheet.createAnimationController].
+如果提供了 [AnimationStyle.duration]，将用它覆盖底层 [BottomSheet.createAnimationController] 中的底部工作表动画时长。
 
-If [AnimationStyle.reverseDuration] is provided, it will be used to override the bottom sheet reverse animation duration in the underlying [BottomSheet.createAnimationController].
+如果提供了 [AnimationStyle.reverseDuration]，将用它覆盖底层 [BottomSheet.createAnimationController] 中的底部工作表反向动画时长。
 
-To disable the bottom sheet animation, use [AnimationStyle.noAnimation].
+要禁用底部工作表动画，请使用 [AnimationStyle.noAnimation]。
 
 <callout-box>
 
-This sample showcases how to override the [showBottomSheet] animation duration and reverse animation duration using [AnimationStyle].
+此示例展示了如何使用 [AnimationStyle] 覆盖 [showBottomSheet] 的动画时长和反向动画时长。
 
 {@macro material_ui.dartpad_guide}
 
@@ -184,12 +184,12 @@ This sample showcases how to override the [showBottomSheet] animation duration a
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [BottomSheet], which becomes the parent of the widget returned by the `builder`.
-- [showBottomSheet], which calls this method given a [BuildContext].
-- [showModalBottomSheet], which can be used to display a modal bottom sheet.
-- [Scaffold.of], for information about how to obtain the [ScaffoldState].
-- The Material 2 spec at <https://m2.material.io/components/sheets-bottom>.
-- The Material 3 spec at <https://m3.material.io/components/bottom-sheets/overview>.
-- [AnimationStyle], which is used to override the modal bottom sheet animation duration and reverse animation duration.
+- [BottomSheet]，会成为 `builder` 返回组件的父组件。
+- [showBottomSheet]，在给定 [BuildContext] 的情况下调用此方法。
+- [showModalBottomSheet]，可用于显示模态底部工作表。
+- [Scaffold.of]，了解如何获取 [ScaffoldState]。
+- Material 2 规范：<https://m2.material.io/components/sheets-bottom>。
+- Material 3 规范：<https://m3.material.io/components/bottom-sheets/overview>。
+- [AnimationStyle]，用于覆盖模态底部工作表的动画时长和反向动画时长。

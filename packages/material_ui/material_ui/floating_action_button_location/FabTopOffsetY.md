@@ -3,9 +3,9 @@ title: FabTopOffsetY
 slug: FabTopOffsetY-mixin
 ---
 
-Mixin for a "top" floating action button location, such as [FloatingActionButtonLocation.startTop].
+用于"顶部"浮动操作按钮位置的 Mixin，例如 [FloatingActionButtonLocation.startTop]。
 
-The `adjustment`, typically [kMiniButtonOffsetAdjustment], is ignored in the Y axis of "top" positions. For "top" positions, the X offset is adjusted to move closer to the edge of the screen. This is so that a minified floating action button appears to align with [CircleAvatar]s in the [ListTile.leading] slot of a [ListTile] in a [ListView] in the [Scaffold.body].
+在"顶部"位置中，Y 轴上会忽略 `adjustment`（通常为 [kMiniButtonOffsetAdjustment]）。对于"顶部"位置，X 轴偏移量会被调整以更靠近屏幕边缘。这样做是为了让迷你浮动操作按钮看起来与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.leading] 插槽中的 [CircleAvatar] 对齐。
 
 ## 实例方法
 
@@ -19,4 +19,4 @@ double getOffsetY(
 ```
 
 override
-Calculates y-offset for [FloatingActionButtonLocation]s floating over the transition between the [Scaffold.appBar] and the [Scaffold.body].
+计算悬浮在 [Scaffold.appBar] 与 [Scaffold.body] 过渡区域上方的 [FloatingActionButtonLocation] 的 y 轴偏移量。

@@ -3,17 +3,17 @@ title: SwitchThemeData
 slug: SwitchThemeData-class
 ---
 
-Defines default property values for descendant [Switch] widgets.
+定义后代 [Switch] 组件的默认属性值。
 
-Descendant widgets obtain the current [SwitchThemeData] object using [SwitchTheme.of]. Instances of [SwitchThemeData] can be customized with [SwitchThemeData.copyWith].
+后代组件通过 [SwitchTheme.of] 获取当前的 [SwitchThemeData] 对象。[SwitchThemeData] 的实例可以通过 [SwitchThemeData.copyWith] 进行自定义。
 
-Typically a [SwitchThemeData] is specified as part of the overall [Theme] with [ThemeData.switchTheme].
+通常，[SwitchThemeData] 会通过 [ThemeData.switchTheme] 作为整体 [Theme] 的一部分指定。
 
-All [SwitchThemeData] properties are `null` by default. When null, the [Switch] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults based on the overall [Theme]'s colorScheme. See the individual [Switch] properties for details.
+[SwitchThemeData] 的所有属性默认均为 `null`。当为 null 时，如果 [ThemeData] 中存在对应的值，[Switch] 会使用这些值，否则会基于整体 [Theme] 的 colorScheme 提供自己的默认值。详情请参阅 [Switch] 各个属性的说明。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -34,7 +34,7 @@ const SwitchThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.switchTheme].
+创建一个可用于 [ThemeData.switchTheme] 的主题。
 
 ## 静态方法
 
@@ -48,7 +48,7 @@ SwitchThemeData lerp(
 )
 ```
 
-Linearly interpolate between two [SwitchThemeData]s.
+在两个 [SwitchThemeData] 之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -58,59 +58,59 @@ Linearly interpolate between two [SwitchThemeData]s.
 
 {@macro material_ui.switch.materialTapTargetSize}
 
-If specified, overrides the default value of [Switch.materialTapTargetSize].
+如果指定，会覆盖 [Switch.materialTapTargetSize] 的默认值。
 
 ### mouseCursor
 
 {@macro material_ui.switch.mouseCursor}
 
-If specified, overrides the default value of [Switch.mouseCursor].
+如果指定，会覆盖 [Switch.mouseCursor] 的默认值。
 
 ### overlayColor
 
 {@macro material_ui.switch.overlayColor}
 
-If specified, overrides the default value of [Switch.overlayColor].
+如果指定，会覆盖 [Switch.overlayColor] 的默认值。
 
 ### padding
 
-If specified, overrides the default value of [Switch.padding].
+如果指定，会覆盖 [Switch.padding] 的默认值。
 
 ### splashRadius
 
 {@macro material_ui.switch.splashRadius}
 
-If specified, overrides the default value of [Switch.splashRadius].
+如果指定，会覆盖 [Switch.splashRadius] 的默认值。
 
 ### thumbColor
 
 {@macro material_ui.switch.thumbColor}
 
-If specified, overrides the default value of [Switch.thumbColor].
+如果指定，会覆盖 [Switch.thumbColor] 的默认值。
 
 ### thumbIcon
 
 {@macro material_ui.switch.thumbIcon}
 
-It is overridden by [Switch.thumbIcon].
+它会被 [Switch.thumbIcon] 覆盖。
 
 ### trackColor
 
 {@macro material_ui.switch.trackColor}
 
-If specified, overrides the default value of [Switch.trackColor].
+如果指定，会覆盖 [Switch.trackColor] 的默认值。
 
 ### trackOutlineColor
 
 {@macro material_ui.switch.trackOutlineColor}
 
-If specified, overrides the default value of [Switch.trackOutlineColor].
+如果指定，会覆盖 [Switch.trackOutlineColor] 的默认值。
 
 ### trackOutlineWidth
 
 {@macro material_ui.switch.trackOutlineWidth}
 
-If specified, overrides the default value of [Switch.trackOutlineWidth].
+如果指定，会覆盖 [Switch.trackOutlineWidth] 的默认值。
 
 ## 实例方法
 
@@ -131,4 +131,4 @@ SwitchThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并用给定的新值替换指定字段。

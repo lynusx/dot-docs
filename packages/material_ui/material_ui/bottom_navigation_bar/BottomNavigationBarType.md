@@ -3,9 +3,9 @@ title: BottomNavigationBarType
 slug: BottomNavigationBarType-enum
 ---
 
-Defines the layout and behavior of a [BottomNavigationBar].
+定义 [BottomNavigationBar] 的布局和行为。
 
-For a sample on how to use these, please see [BottomNavigationBar]. See also:
+有关使用方法的示例，请参阅 [BottomNavigationBar]。另请参阅：
 
 - [BottomNavigationBar]
 - [BottomNavigationBarItem]
@@ -15,8 +15,8 @@ For a sample on how to use these, please see [BottomNavigationBar]. See also:
 
 ### fixed
 
-The [BottomNavigationBar]'s [BottomNavigationBarItem]s have fixed width.
+[BottomNavigationBar] 的 [BottomNavigationBarItem] 具有固定宽度。
 
 ### shifting
 
-The location and size of the [BottomNavigationBar] [BottomNavigationBarItem]s animate and labels fade in when they are tapped.
+[BottomNavigationBar] 的 [BottomNavigationBarItem] 在被点击时，其位置和大小会产生动画，标签会淡入显示。

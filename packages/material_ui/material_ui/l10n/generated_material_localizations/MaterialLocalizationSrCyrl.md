@@ -3,7 +3,7 @@ title: MaterialLocalizationSrCyrl
 slug: MaterialLocalizationSrCyrl-class
 ---
 
-The translations for Serbian, using the Cyrillic script (`sr_Cyrl`).
+塞尔维亚语（西里尔文字）（`sr_Cyrl`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSrCyrl({
 })
 ```
 
-Create an instance of the translation bundle for Serbian, using the Cyrillic script.
+创建塞尔维亚语（西里尔文字）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

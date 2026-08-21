@@ -3,19 +3,19 @@ title: ListTileThemeData
 slug: ListTileThemeData-class
 ---
 
-Used with [ListTileTheme] to define default property values for descendant [ListTile] widgets, as well as classes that build [ListTile]s, like [CheckboxListTile], [RadioListTile], and [SwitchListTile].
+与 [ListTileTheme] 配合使用，用于为后代 [ListTile] 组件、以及构建 [ListTile] 的类（如 [CheckboxListTile]、[RadioListTile] 和 [SwitchListTile]）定义默认属性值。
 
-Descendant widgets obtain the current [ListTileThemeData] object using [ListTileTheme.of]. Instances of [ListTileThemeData] can be customized with [ListTileThemeData.copyWith].
+后代组件通过 [ListTileTheme.of] 获取当前的 [ListTileThemeData] 对象。可以使用 [ListTileThemeData.copyWith] 自定义 [ListTileThemeData] 实例。
 
-A [ListTileThemeData] is often specified as part of the overall [Theme] with [ThemeData.listTileTheme].
+[ListTileThemeData] 通常会作为整体 [Theme] 的一部分，通过 [ThemeData.listTileTheme] 指定。
 
-All [ListTileThemeData] properties are `null` by default. When a theme property is null, the [ListTile] will provide its own default based on the overall [Theme]'s textTheme and colorScheme. See the individual [ListTile] properties for details.
+[ListTileThemeData] 的所有属性默认均为 `null`。当某个主题属性为 null 时，[ListTile] 会根据整体 [Theme] 的 textTheme 和 colorScheme 提供自己的默认值。详情请参阅各个 [ListTile] 属性。
 
-The [Drawer] widget specifies a list tile theme for its children that defines [style] to be [ListTileStyle.drawer].
+[Drawer] 组件为其子组件指定了一个 list tile 主题，将 [style] 定义为 [ListTileStyle.drawer]。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -48,7 +48,7 @@ const ListTileThemeData({
 })
 ```
 
-Creates a [ListTileThemeData].
+创建一个 [ListTileThemeData]。
 
 ## 静态方法
 
@@ -62,97 +62,97 @@ ListTileThemeData? lerp(
 )
 ```
 
-Linearly interpolate between ListTileThemeData objects.
+在两个 ListTileThemeData 对象之间进行线性插值。
 
 ## 实例属性
 
 ### contentPadding
 
-Overrides the default value of [ListTile.contentPadding].
+覆盖 [ListTile.contentPadding] 的默认值。
 
 ### controlAffinity
 
-If specified, overrides the default value of [CheckboxListTile.controlAffinity] or [ExpansionTile.controlAffinity] or [SwitchListTile.controlAffinity] or [RadioListTile.controlAffinity].
+如果指定，则覆盖 [CheckboxListTile.controlAffinity]、[ExpansionTile.controlAffinity]、[SwitchListTile.controlAffinity] 或 [RadioListTile.controlAffinity] 的默认值。
 
 ### dense
 
-Overrides the default value of [ListTile.dense].
+覆盖 [ListTile.dense] 的默认值。
 
 ### enableFeedback
 
-Overrides the default value of [ListTile.enableFeedback].
+覆盖 [ListTile.enableFeedback] 的默认值。
 
 ### horizontalTitleGap
 
-Overrides the default value of [ListTile.horizontalTitleGap].
+覆盖 [ListTile.horizontalTitleGap] 的默认值。
 
 ### iconColor
 
-Overrides the default value of [ListTile.iconColor].
+覆盖 [ListTile.iconColor] 的默认值。
 
 ### isThreeLine
 
-If specified, overrides the default value of [ListTile.isThreeLine] or [CheckboxListTile.isThreeLine] or [RadioListTile.isThreeLine] or [SwitchListTile.isThreeLine].
+如果指定，则覆盖 [ListTile.isThreeLine]、[CheckboxListTile.isThreeLine]、[RadioListTile.isThreeLine] 或 [SwitchListTile.isThreeLine] 的默认值。
 
 ### leadingAndTrailingTextStyle
 
-Overrides the default value of [ListTile.leadingAndTrailingTextStyle].
+覆盖 [ListTile.leadingAndTrailingTextStyle] 的默认值。
 
 ### minLeadingWidth
 
-Overrides the default value of [ListTile.minLeadingWidth].
+覆盖 [ListTile.minLeadingWidth] 的默认值。
 
 ### minTileHeight
 
-Overrides the default value of [ListTile.minTileHeight].
+覆盖 [ListTile.minTileHeight] 的默认值。
 
 ### minVerticalPadding
 
-Overrides the default value of [ListTile.minVerticalPadding].
+覆盖 [ListTile.minVerticalPadding] 的默认值。
 
 ### mouseCursor
 
-If specified, overrides the default value of [ListTile.mouseCursor].
+如果指定，则覆盖 [ListTile.mouseCursor] 的默认值。
 
 ### selectedColor
 
-Overrides the default value of [ListTile.selectedColor].
+覆盖 [ListTile.selectedColor] 的默认值。
 
 ### selectedTileColor
 
-Overrides the default value of [ListTile.selectedTileColor].
+覆盖 [ListTile.selectedTileColor] 的默认值。
 
 ### shape
 
-Overrides the default value of [ListTile.shape].
+覆盖 [ListTile.shape] 的默认值。
 
 ### style
 
-Overrides the default value of [ListTile.style].
+覆盖 [ListTile.style] 的默认值。
 
 ### subtitleTextStyle
 
-Overrides the default value of [ListTile.subtitleTextStyle].
+覆盖 [ListTile.subtitleTextStyle] 的默认值。
 
 ### textColor
 
-Overrides the default value of [ListTile.textColor].
+覆盖 [ListTile.textColor] 的默认值。
 
 ### tileColor
 
-Overrides the default value of [ListTile.tileColor].
+覆盖 [ListTile.tileColor] 的默认值。
 
 ### titleAlignment
 
-If specified, overrides the default value of [ListTile.titleAlignment].
+如果指定，则覆盖 [ListTile.titleAlignment] 的默认值。
 
 ### titleTextStyle
 
-Overrides the default value of [ListTile.titleTextStyle].
+覆盖 [ListTile.titleTextStyle] 的默认值。
 
 ### visualDensity
 
-If specified, overrides the default value of [ListTile.visualDensity].
+如果指定，则覆盖 [ListTile.visualDensity] 的默认值。
 
 ## 实例方法
 
@@ -185,4 +185,4 @@ ListTileThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。

@@ -7,4 +7,4 @@ slug: DrawerCallback-typedef
 typedef DrawerCallback = void Function(bool isOpened)
 ```
 
-Signature for the callback that's called when a [DrawerController] is opened or closed.
+[DrawerController] 被打开或关闭时调用的回调签名。

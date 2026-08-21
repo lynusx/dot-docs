@@ -3,9 +3,9 @@ title: DesktopTextSelectionControls
 slug: DesktopTextSelectionControls-class
 ---
 
-Desktop Material styled text selection controls.
+桌面端 Material 风格的文本选择控件。
 
-The [desktopTextSelectionControls] global variable has a suitable instance of this class.
+[desktopTextSelectionControls] 全局变量持有该类的一个合适实例。
 
 ## 实例方法
 
@@ -21,7 +21,7 @@ Widget buildHandle(
 ```
 
 override
-Builds the text selection handles, but desktop has none.
+构建文本选择手柄，但桌面端没有手柄。
 
 ### buildToolbar
 
@@ -39,7 +39,7 @@ Widget buildToolbar(
 ```
 
 override
-Builder for the Material-style desktop copy/paste text selection toolbar.
+Material 风格桌面端复制/粘贴文本选择工具栏的构建器。
 
 ### getHandleAnchor
 
@@ -51,7 +51,7 @@ Offset getHandleAnchor(
 ```
 
 override
-Gets the position for the text selection handles, but desktop has none.
+获取文本选择手柄的位置，但桌面端没有手柄。
 
 ### getHandleSize
 
@@ -60,4 +60,4 @@ Size getHandleSize(double textLineHeight)
 ```
 
 override
-Desktop has no text selection handles.
+桌面端没有文本选择手柄。

@@ -3,14 +3,14 @@ title: PopupMenuPosition
 slug: PopupMenuPosition-enum
 ---
 
-Used to configure how the [PopupMenuButton] positions its popup menu.
+用于配置 [PopupMenuButton] 如何定位其弹出菜单。
 
 ## 枚举值
 
 ### over
 
-Menu is positioned over the anchor.
+菜单定位在锚点上方。
 
 ### under
 
-Menu is positioned under the anchor.
+菜单定位在锚点下方。

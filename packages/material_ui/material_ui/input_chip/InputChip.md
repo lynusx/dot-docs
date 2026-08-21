@@ -3,22 +3,22 @@ title: InputChip
 slug: InputChip-class
 ---
 
-A Material Design input chip.
+一个 Material Design 风格的输入纸片（input chip）。
 
-Input chips represent a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
+输入纸片以紧凑的形式表示一条复杂的信息，例如某个实体（人、地点或事物）或会话文本。
 
-Input chips can be made selectable by setting [onSelected], deletable by setting [onDeleted], and pressable like a button with [onPressed]. They have a [label], and they can have a leading icon (see [avatar]) and a trailing icon ([deleteIcon]). Colors and padding can be customized.
+通过设置 [onSelected] 可以让输入纸片变为可选中，通过设置 [onDeleted] 可以让其变为可删除，还可以通过 [onPressed] 让其像按钮一样可被按下。输入纸片有一个 [label]，还可以拥有前置图标（参见 [avatar]）和后置图标（[deleteIcon]）。颜色和内边距均可自定义。
 
-Requires one of its ancestors to be a [Material] widget.
+其祖先组件中必须有一个是 [Material] 组件。
 
-Input chips work together with other UI elements. They can appear:
+输入纸片可以与其他 UI 元素配合使用，可以出现在：
 
-- In a [Wrap] widget.
-- In a horizontally scrollable list, for example configured such as a [ListView] with [ListView.scrollDirection] set to [Axis.horizontal].
+- 一个 [Wrap] 组件中。
+- 一个可水平滚动的列表中，例如配置了 [ListView.scrollDirection] 为 [Axis.horizontal] 的 [ListView]。
 
 <callout-box>
 
-This example shows how to create [InputChip]s with [onSelected] and [onDeleted] callbacks. When the user taps the chip, the chip will be selected. When the user taps the delete icon, the chip will be deleted.
+此示例演示了如何创建带有 [onSelected] 和 [onDeleted] 回调的 [InputChip]。当用户点击该纸片时，纸片会被选中；当用户点击删除图标时，纸片会被删除。
 
 {@macro material_ui.dartpad_guide}
 
@@ -28,7 +28,7 @@ This example shows how to create [InputChip]s with [onSelected] and [onDeleted] 
 
 <callout-box>
 
-The following example shows how to generate [InputChip]s from user text input. When the user enters a pizza topping in the text field, the user is presented with a list of suggestions. When selecting one of the suggestions, an [InputChip] is generated in the text field.
+以下示例演示了如何根据用户的文本输入生成 [InputChip]。当用户在文本框中输入一种披萨配料时，会向用户展示一个建议列表；选择其中一项建议后，文本框中会生成一个 [InputChip]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -38,16 +38,16 @@ The following example shows how to generate [InputChip]s from user text input. W
 
 ## Material Design 3
 
-[InputChip] can be used for Input chips from Material Design 3. If [ThemeData.useMaterial3] is true, then [InputChip] will be styled to match the Material Design 3 specification for Input chips.
+[InputChip] 可用于实现 Material Design 3 中的输入纸片。如果 [ThemeData.useMaterial3] 为 true，[InputChip] 的样式将匹配 Material Design 3 中输入纸片的规范。
 
-See also:
+另请参阅：
 
-- [Chip], a chip that displays information and can be deleted.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
-- [ActionChip], represents an action related to primary content.
-- [CircleAvatar], which shows images or initials of people.
-- [Wrap], A widget that displays its children in multiple horizontal or vertical runs.
+- [Chip]，一种可显示信息且可删除的纸片。
+- [ChoiceChip]，允许从一组选项中进行单选。选择纸片包含相关的描述文本或类别。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
+- [ActionChip]，表示与主要内容相关的一个操作。
+- [CircleAvatar]，显示人物的图片或姓名首字母。
+- [Wrap]，一个以多行水平或多列垂直方式排列其子组件的组件。
 - <https://material.io/design/components/chips.html>
 
 ## 构造函数
@@ -98,8 +98,8 @@ const InputChip({
 })
 ```
 
-Creates an [InputChip].
+创建一个 [InputChip]。
 
-The [onPressed] and [onSelected] callbacks must not both be specified at the same time. When both [onPressed] and [onSelected] are null, the chip will be disabled.
+不能同时指定 [onPressed] 和 [onSelected] 回调。当 [onPressed] 和 [onSelected] 均为 null 时，该纸片将被禁用。
 
-The [pressElevation] and [elevation] must be null or non-negative. Typically, [pressElevation] is greater than [elevation].
+[pressElevation] 和 [elevation] 必须为 null 或非负数。通常 [pressElevation] 大于 [elevation]。

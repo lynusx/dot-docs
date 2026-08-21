@@ -3,40 +3,40 @@ title: BottomNavigationBar
 slug: BottomNavigationBar-class
 ---
 
-A material widget that's displayed at the bottom of an app for selecting among a small number of views, typically between three and five.
+一个 Material 组件，显示在应用底部，用于在少量视图（通常为 3 到 5 个）之间进行选择。
 
-There is an updated version of this component, [NavigationBar], that's preferred for new applications and applications that are configured for Material 3 (see [ThemeData.useMaterial3]).
+此组件有一个更新的版本 [NavigationBar]，对于新应用以及配置为 Material 3 的应用（参见 [ThemeData.useMaterial3]），推荐优先使用该版本。
 
-The bottom navigation bar consists of multiple items in the form of text labels, icons, or both, laid out on top of a piece of material. It provides quick navigation between the top-level views of an app. For larger screens, side navigation may be a better fit.
+底部导航栏由多个条目组成，条目形式可以是文本标签、图标，或两者兼有，排布在一块 Material 之上。它为应用的顶层视图之间提供快速导航。对于较大的屏幕，侧边导航可能是更好的选择。
 
-A bottom navigation bar is usually used in conjunction with a [Scaffold], where it is provided as the [Scaffold.bottomNavigationBar] argument.
+底部导航栏通常与 [Scaffold] 搭配使用，作为 [Scaffold.bottomNavigationBar] 参数传入。
 
-The bottom navigation bar's [type] changes how its [items] are displayed. If not specified, then it's automatically set to [BottomNavigationBarType.fixed] when there are less than four items, and [BottomNavigationBarType.shifting] otherwise.
+底部导航栏的 [type] 决定了其 [items] 的显示方式。如果未指定，当条目数少于 4 个时会自动设置为 [BottomNavigationBarType.fixed]，否则设置为 [BottomNavigationBarType.shifting]。
 
-The length of [items] must be at least two and each item's icon and label must not be null.
+[items] 的长度必须至少为 2，且每个条目的图标和标签都不能为空。
 
-- [BottomNavigationBarType.fixed], the default when there are less than four [items]. The selected item is rendered with the [selectedItemColor] if it's non-null, otherwise the theme's [ColorScheme.primary] color is used for [Brightness.light] themes and [ColorScheme.secondary] for [Brightness.dark] themes. If [backgroundColor] is null, The navigation bar's background color defaults to the [Material] background color, [ThemeData.canvasColor] (essentially opaque white).
-- [BottomNavigationBarType.shifting], the default when there are four or more [items]. If [selectedItemColor] is null, all items are rendered in white. The navigation bar's background color is the same as the [BottomNavigationBarItem.backgroundColor] of the selected item. In this case it's assumed that each item will have a different background color and that background color will contrast well with white.
+- [BottomNavigationBarType.fixed]，即条目数少于 4 个时的默认值。如果 [selectedItemColor] 非空，则选中的条目会以该颜色渲染；否则在 [Brightness.light] 主题下使用主题的 [ColorScheme.primary] 颜色，在 [Brightness.dark] 主题下使用 [ColorScheme.secondary] 颜色。如果 [backgroundColor] 为空，导航栏的背景色默认使用 [Material] 的背景色 [ThemeData.canvasColor]（本质上是不透明的白色）。
+- [BottomNavigationBarType.shifting]，即条目数为 4 个或更多时的默认值。如果 [selectedItemColor] 为空，所有条目都以白色渲染。导航栏的背景色与选中条目的 [BottomNavigationBarItem.backgroundColor] 相同。这种情况下，假定每个条目都有不同的背景色，并且该背景色能与白色形成良好的对比。
 
-## Updating to [NavigationBar]
+## 迁移到 [NavigationBar]
 
-The [NavigationBar] widget's visuals are a little bit different, see the Material 3 spec at <https://m3.material.io/components/navigation-bar/overview> for more details.
+[NavigationBar] 组件的视觉效果略有不同，详见 Material 3 规范：<https://m3.material.io/components/navigation-bar/overview>。
 
-The [NavigationBar] widget's API is also slightly different. To update from [BottomNavigationBar] to [NavigationBar], you will need to make the following changes.
+[NavigationBar] 组件的 API 也略有差异。要从 [BottomNavigationBar] 迁移到 [NavigationBar]，需要进行以下改动。
 
-1. Instead of using [BottomNavigationBar.items], which takes a list of [BottomNavigationBarItem]s, use [NavigationBar.destinations], which takes a list of widgets. Usually, you use a list of [NavigationDestination] widgets. Just like [BottomNavigationBarItem]s, [NavigationDestination]s have a label and icon field.
+1. 不再使用接收 [BottomNavigationBarItem] 列表的 [BottomNavigationBar.items]，而是使用接收组件列表的 [NavigationBar.destinations]。通常会使用 [NavigationDestination] 组件列表。与 [BottomNavigationBarItem] 一样，[NavigationDestination] 也有 label 和 icon 字段。
 
-2. Instead of using [BottomNavigationBar.onTap], use [NavigationBar.onDestinationSelected], which is also a callback that is called when the user taps on a navigation bar item.
+2. 不再使用 [BottomNavigationBar.onTap]，而是使用 [NavigationBar.onDestinationSelected]，它同样是一个在用户点击导航栏条目时调用的回调。
 
-3. Instead of using [BottomNavigationBar.currentIndex], use [NavigationBar.selectedIndex], which is also an integer that represents the index of the selected destination.
+3. 不再使用 [BottomNavigationBar.currentIndex]，而是使用 [NavigationBar.selectedIndex]，它同样是一个表示选中目标索引的整数。
 
-4. You may also need to make changes to the styling of the [NavigationBar], see the properties in the [NavigationBar] constructor for more details.
+4. 你可能还需要调整 [NavigationBar] 的样式，详情请参阅 [NavigationBar] 构造函数中的相关属性。
 
-## Using [BottomNavigationBar]
+## 使用 [BottomNavigationBar]
 
 <callout-box>
 
-This example shows a [BottomNavigationBar] as it is used within a [Scaffold] widget. The [BottomNavigationBar] has three [BottomNavigationBarItem] widgets, which means it defaults to [BottomNavigationBarType.fixed], and the [currentIndex] is set to index 0. The selected item is amber. The `_onItemTapped` function changes the selected item's index and displays a corresponding message in the center of the [Scaffold].
+此示例展示了在 [Scaffold] 组件中使用 [BottomNavigationBar] 的方式。该 [BottomNavigationBar] 包含 3 个 [BottomNavigationBarItem] 组件，因此默认使用 [BottomNavigationBarType.fixed]，且 [currentIndex] 设置为索引 0。选中项为琥珀色。`_onItemTapped` 函数会更改选中项的索引，并在 [Scaffold] 中央显示相应的消息。
 
 {@macro material_ui.dartpad_guide}
 
@@ -46,7 +46,7 @@ This example shows a [BottomNavigationBar] as it is used within a [Scaffold] wid
 
 <callout-box>
 
-This example shows how you would migrate the above [BottomNavigationBar] to the new [NavigationBar].
+此示例展示了如何将上述 [BottomNavigationBar] 迁移到新的 [NavigationBar]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -56,7 +56,7 @@ This example shows how you would migrate the above [BottomNavigationBar] to the 
 
 <callout-box>
 
-This example shows a [BottomNavigationBar] as it is used within a [Scaffold] widget. The [BottomNavigationBar] has four [BottomNavigationBarItem] widgets, which means it defaults to [BottomNavigationBarType.shifting], and the [currentIndex] is set to index 0. The selected item is amber in color. With each [BottomNavigationBarItem] widget, backgroundColor property is also defined, which changes the background color of [BottomNavigationBar], when that item is selected. The `_onItemTapped` function changes the selected item's index and displays a corresponding message in the center of the [Scaffold].
+此示例展示了在 [Scaffold] 组件中使用 [BottomNavigationBar] 的方式。该 [BottomNavigationBar] 包含 4 个 [BottomNavigationBarItem] 组件，因此默认使用 [BottomNavigationBarType.shifting]，且 [currentIndex] 设置为索引 0。选中项为琥珀色。每个 [BottomNavigationBarItem] 组件还定义了 backgroundColor 属性，该属性会在对应条目被选中时改变 [BottomNavigationBar] 的背景色。`_onItemTapped` 函数会更改选中项的索引，并在 [Scaffold] 中央显示相应的消息。
 
 {@macro material_ui.dartpad_guide}
 
@@ -66,7 +66,7 @@ This example shows a [BottomNavigationBar] as it is used within a [Scaffold] wid
 
 <callout-box>
 
-This example shows [BottomNavigationBar] used in a [Scaffold] Widget with different interaction patterns. Tapping twice on the first [BottomNavigationBarItem] uses the [ScrollController] to animate the [ListView] to the top. The second [BottomNavigationBarItem] shows a Modal Dialog.
+此示例展示了在 [Scaffold] 组件中使用具有不同交互模式的 [BottomNavigationBar]。连续点击第一个 [BottomNavigationBarItem] 两次会使用 [ScrollController] 将 [ListView] 动画滚动到顶部。第二个 [BottomNavigationBarItem] 会显示一个模态对话框。
 
 {@macro material_ui.dartpad_guide}
 
@@ -74,12 +74,12 @@ This example shows [BottomNavigationBar] used in a [Scaffold] Widget with differ
 
 </callout-box>
 
-See also:
+另请参阅：
 
 - [BottomNavigationBarItem]
 - [Scaffold]
 - <https://material.io/design/components/bottom-navigation.html>
-- [NavigationBar], this widget's replacement in Material Design 3.
+- [NavigationBar]，此组件在 Material Design 3 中的替代方案。
 
 ## 构造函数
 
@@ -113,175 +113,175 @@ BottomNavigationBar({
 })
 ```
 
-Creates a bottom navigation bar which is typically used as a [Scaffold]'s [Scaffold.bottomNavigationBar] argument.
+创建一个底部导航栏，通常用作 [Scaffold] 的 [Scaffold.bottomNavigationBar] 参数。
 
-The length of [items] must be at least two and each item's icon and label must not be null.
+[items] 的长度必须至少为 2，且每个条目的图标和标签都不能为空。
 
-If [type] is null then [BottomNavigationBarType.fixed] is used when there are two or three [items], [BottomNavigationBarType.shifting] otherwise.
+如果 [type] 为空，则当 [items] 为 2 或 3 个时使用 [BottomNavigationBarType.fixed]，否则使用 [BottomNavigationBarType.shifting]。
 
-The [iconSize], [selectedFontSize], [unselectedFontSize], and [elevation] arguments must be non-negative.
+[iconSize]、[selectedFontSize]、[unselectedFontSize] 和 [elevation] 参数必须为非负数。
 
-If [selectedLabelStyle].color and [unselectedLabelStyle].color values are non-null, they will be used instead of [selectedItemColor] and [unselectedItemColor].
+如果 [selectedLabelStyle] 和 [unselectedLabelStyle] 的 color 值非空，将优先使用它们，而不是 [selectedItemColor] 和 [unselectedItemColor]。
 
-If custom [IconThemeData]s are used, you must provide both [selectedIconTheme] and [unselectedIconTheme], and both [IconThemeData.color] and [IconThemeData.size] must be set.
+如果使用自定义的 [IconThemeData]，必须同时提供 [selectedIconTheme] 和 [unselectedIconTheme]，且必须设置 [IconThemeData.color] 和 [IconThemeData.size]。
 
-If [useLegacyColorScheme] is set to `false` [selectedIconTheme] values will be used instead of [iconSize] and [selectedItemColor] for selected icons. [unselectedIconTheme] values will be used instead of [iconSize] and [unselectedItemColor] for unselected icons.
+如果 [useLegacyColorScheme] 设置为 `false`，选中图标将使用 [selectedIconTheme] 的值，而不是 [iconSize] 和 [selectedItemColor]。未选中图标将使用 [unselectedIconTheme] 的值，而不是 [iconSize] 和 [unselectedItemColor]。
 
-If both [selectedLabelStyle].fontSize and [selectedFontSize] are set, [selectedLabelStyle].fontSize will be used.
+如果同时设置了 [selectedLabelStyle].fontSize 和 [selectedFontSize]，将使用 [selectedLabelStyle].fontSize。
 
-Only one of [selectedItemColor] and [fixedColor] can be specified. The former is preferred, [fixedColor] only exists for the sake of backwards compatibility.
+[selectedItemColor] 和 [fixedColor] 只能指定其中一个。优先使用前者，[fixedColor] 仅为向后兼容而保留。
 
-If [showSelectedLabels] is `null`, [BottomNavigationBarThemeData.showSelectedLabels] is used. If [BottomNavigationBarThemeData.showSelectedLabels] is null, then [showSelectedLabels] defaults to `true`.
+如果 [showSelectedLabels] 为 `null`，则使用 [BottomNavigationBarThemeData.showSelectedLabels]。如果 [BottomNavigationBarThemeData.showSelectedLabels] 也为空，则 [showSelectedLabels] 默认为 `true`。
 
-If [showUnselectedLabels] is `null`, [BottomNavigationBarThemeData.showUnselectedLabels] is used. If [BottomNavigationBarThemeData.showSelectedLabels] is null, then [showUnselectedLabels] defaults to `true` when [type] is [BottomNavigationBarType.fixed] and `false` when [type] is [BottomNavigationBarType.shifting].
+如果 [showUnselectedLabels] 为 `null`，则使用 [BottomNavigationBarThemeData.showUnselectedLabels]。如果 [BottomNavigationBarThemeData.showSelectedLabels] 也为空，则当 [type] 为 [BottomNavigationBarType.fixed] 时 [showUnselectedLabels] 默认为 `true`，为 [BottomNavigationBarType.shifting] 时默认为 `false`。
 
 ## 实例属性
 
 ### backgroundColor
 
-The color of the [BottomNavigationBar] itself.
+[BottomNavigationBar] 本身的颜色。
 
-If [type] is [BottomNavigationBarType.shifting] and the [items] have [BottomNavigationBarItem.backgroundColor] set, the [items]' backgroundColor will splash and overwrite this color.
+如果 [type] 为 [BottomNavigationBarType.shifting] 且 [items] 设置了 [BottomNavigationBarItem.backgroundColor]，条目的 backgroundColor 会以水波纹形式覆盖此颜色。
 
 ### currentIndex
 
-The index into [items] for the current active [BottomNavigationBarItem].
+当前激活的 [BottomNavigationBarItem] 在 [items] 中的索引。
 
 ### elevation
 
-The z-coordinate of this [BottomNavigationBar].
+此 [BottomNavigationBar] 的 z 轴坐标。
 
-If null, defaults to `8.0`.
+如果为空，默认为 `8.0`。
 
 {@macro material_ui.material.elevation}
 
 ### enableFeedback
 
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到手势时是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如，在 Android 上，当启用反馈时，点击会产生咔嗒声，长按会产生短暂振动。
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台特定的反馈。
 
 ### fixedColor
 
-no setter
-The value of [selectedItemColor].
+无设置器
+[selectedItemColor] 的值。
 
-This getter only exists for backwards compatibility, the [selectedItemColor] property is preferred.
+此获取器仅为向后兼容而存在，推荐使用 [selectedItemColor] 属性。
 
 ### iconSize
 
-The size of all of the [BottomNavigationBarItem] icons.
+所有 [BottomNavigationBarItem] 图标的大小。
 
-See [BottomNavigationBarItem.icon] for more information.
+更多信息请参阅 [BottomNavigationBarItem.icon]。
 
 ### items
 
-Defines the appearance of the button items that are arrayed within the bottom navigation bar.
+定义排列在底部导航栏中的按钮条目的外观。
 
 ### landscapeLayout
 
-The arrangement of the bar's [items] when the enclosing [MediaQueryData.orientation] is [Orientation.landscape].
+当外层的 [MediaQueryData.orientation] 为 [Orientation.landscape] 时，栏中 [items] 的排布方式。
 
-The following alternatives are supported:
+支持以下几种取值：
 
-- [BottomNavigationBarLandscapeLayout.spread] - the items are evenly spaced and spread out across the available width. Each item's label and icon are arranged in a column.
-- [BottomNavigationBarLandscapeLayout.centered] - the items are evenly spaced in a row but only consume as much width as they would in portrait orientation. The row of items is centered within the available width. Each item's label and icon are arranged in a column.
-- [BottomNavigationBarLandscapeLayout.linear] - the items are evenly spaced and each item's icon and label are lined up in a row instead of a column.
+- [BottomNavigationBarLandscapeLayout.spread] —— 条目均匀分布并铺满可用宽度。每个条目的标签和图标以列的形式排列。
+- [BottomNavigationBarLandscapeLayout.centered] —— 条目在一行内均匀分布，但只占用与纵向方向下相同的宽度。这一行条目在可用宽度内居中显示。每个条目的标签和图标以列的形式排列。
+- [BottomNavigationBarLandscapeLayout.linear] —— 条目均匀分布，且每个条目的图标和标签以行而非列的形式对齐。
 
-If this property is null, then the value of the enclosing [BottomNavigationBarThemeData.landscapeLayout is used. If that property is also null, then [BottomNavigationBarLandscapeLayout.spread] is used.
+如果此属性为空，则使用外层 [BottomNavigationBarThemeData.landscapeLayout] 的值。如果该属性也为空，则使用 [BottomNavigationBarLandscapeLayout.spread]。
 
-This property is null by default.
+此属性默认为空。
 
-See also:
+另请参阅：
 
-- [ThemeData.bottomNavigationBarTheme] - which can be used to specify bottom navigation bar defaults for an entire application.
-- [BottomNavigationBarTheme] - which can be used to specify bottom navigation bar defaults for a widget subtree.
-- [MediaQuery.orientationOf] - which can be used to determine the current orientation.
+- [ThemeData.bottomNavigationBarTheme] —— 可用于为整个应用指定底部导航栏的默认值。
+- [BottomNavigationBarTheme] —— 可用于为某个组件子树指定底部导航栏的默认值。
+- [MediaQuery.orientationOf] —— 可用于确定当前方向。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the items.
+鼠标指针进入或悬停在条目上时的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], its `resolve` method can define the appearance of the cursor depending on whether [WidgetState.selected] is active.
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，其 `resolve` 方法可以根据 [WidgetState.selected] 是否处于激活状态来定义光标的外观。
 
-If null, then the value of [BottomNavigationBarThemeData.mouseCursor] is used. If that is also null, then [WidgetStateMouseCursor.clickable] is used.
+如果为空，则使用 [BottomNavigationBarThemeData.mouseCursor] 的值。如果该值也为空，则使用 [WidgetStateMouseCursor.clickable]。
 
 ### onTap
 
-Called when one of the [items] is tapped.
+当 [items] 中的某一项被点击时调用。
 
-The stateful widget that creates the bottom navigation bar needs to keep track of the index of the selected [BottomNavigationBarItem] and call `setState` to rebuild the bottom navigation bar with the new [currentIndex].
+创建此底部导航栏的有状态组件需要跟踪选中的 [BottomNavigationBarItem] 的索引，并调用 `setState` 以新的 [currentIndex] 重建底部导航栏。
 
 ### selectedFontSize
 
-The font size of the [BottomNavigationBarItem] labels when they are selected.
+[BottomNavigationBarItem] 标签被选中时的字体大小。
 
-If [TextStyle.fontSize] of [selectedLabelStyle] is non-null, it will be used instead of this.
+如果 [selectedLabelStyle] 的 [TextStyle.fontSize] 非空，将优先使用它。
 
-Defaults to `14.0`.
+默认为 `14.0`。
 
 ### selectedIconTheme
 
-The size, opacity, and color of the icon in the currently selected [BottomNavigationBarItem.icon].
+当前选中的 [BottomNavigationBarItem.icon] 的图标大小、透明度和颜色。
 
-If this is not provided, the size will default to [iconSize], the color will default to [selectedItemColor].
+如果未提供此属性，大小默认为 [iconSize]，颜色默认为 [selectedItemColor]。
 
-It this field is provided, it must contain non-null [IconThemeData.size] and [IconThemeData.color] properties. Also, if this field is supplied, [unselectedIconTheme] must be provided.
+如果提供了此字段，必须包含非空的 [IconThemeData.size] 和 [IconThemeData.color] 属性。此外，如果提供了此字段，也必须提供 [unselectedIconTheme]。
 
 ### selectedItemColor
 
-The color of the selected [BottomNavigationBarItem.icon] and [BottomNavigationBarItem.label].
+选中的 [BottomNavigationBarItem.icon] 和 [BottomNavigationBarItem.label] 的颜色。
 
-If null then the ambient [BottomNavigationBarThemeData.selectedItemColor] is used. If that is also null, [ColorScheme.primary] is used when [ThemeData.brightness] is [Brightness.light], and [ColorScheme.secondary] is used when [ThemeData.brightness] is [Brightness.dark].
+如果为空，则使用环境中的 [BottomNavigationBarThemeData.selectedItemColor]。如果该值也为空，当 [ThemeData.brightness] 为 [Brightness.light] 时使用 [ColorScheme.primary]，为 [Brightness.dark] 时使用 [ColorScheme.secondary]。
 
 ### selectedLabelStyle
 
-The [TextStyle] of the [BottomNavigationBarItem] labels when they are selected.
+[BottomNavigationBarItem] 标签被选中时的 [TextStyle]。
 
 ### showSelectedLabels
 
-Whether the labels are shown for the selected [BottomNavigationBarItem].
+是否为选中的 [BottomNavigationBarItem] 显示标签。
 
 ### showUnselectedLabels
 
-Whether the labels are shown for the unselected [BottomNavigationBarItem]s.
+是否为未选中的 [BottomNavigationBarItem] 显示标签。
 
 ### type
 
-Defines the layout and behavior of a [BottomNavigationBar].
+定义 [BottomNavigationBar] 的布局和行为。
 
-See documentation for [BottomNavigationBarType] for information on the meaning of different types.
+有关不同类型含义的说明，请参阅 [BottomNavigationBarType] 的文档。
 
 ### unselectedFontSize
 
-The font size of the [BottomNavigationBarItem] labels when they are not selected.
+[BottomNavigationBarItem] 标签未选中时的字体大小。
 
-If [TextStyle.fontSize] of [unselectedLabelStyle] is non-null, it will be used instead of this.
+如果 [unselectedLabelStyle] 的 [TextStyle.fontSize] 非空，将优先使用它。
 
-Defaults to `12.0`.
+默认为 `12.0`。
 
 ### unselectedIconTheme
 
-The size, opacity, and color of the icon in the currently unselected [BottomNavigationBarItem.icon]s.
+当前未选中的 [BottomNavigationBarItem.icon] 的图标大小、透明度和颜色。
 
-If this is not provided, the size will default to [iconSize], the color will default to [unselectedItemColor].
+如果未提供此属性，大小默认为 [iconSize]，颜色默认为 [unselectedItemColor]。
 
-It this field is provided, it must contain non-null [IconThemeData.size] and [IconThemeData.color] properties. Also, if this field is supplied, [selectedIconTheme] must be provided.
+如果提供了此字段，必须包含非空的 [IconThemeData.size] 和 [IconThemeData.color] 属性。此外，如果提供了此字段，也必须提供 [selectedIconTheme]。
 
 ### unselectedItemColor
 
-The color of the unselected [BottomNavigationBarItem.icon] and [BottomNavigationBarItem.label]s.
+未选中的 [BottomNavigationBarItem.icon] 和 [BottomNavigationBarItem.label] 的颜色。
 
-If null then the ambient [BottomNavigationBarThemeData.unselectedItemColor] is used. If that is also null, [ThemeData.unselectedWidgetColor] is used.
+如果为空，则使用环境中的 [BottomNavigationBarThemeData.unselectedItemColor]。如果该值也为空，则使用 [ThemeData.unselectedWidgetColor]。
 
 ### unselectedLabelStyle
 
-The [TextStyle] of the [BottomNavigationBarItem] labels when they are not selected.
+[BottomNavigationBarItem] 标签未选中时的 [TextStyle]。
 
 ### useLegacyColorScheme
 
-This flag is controlling how [BottomNavigationBar] is going to use the colors provided by the [selectedIconTheme], [unselectedIconTheme], [selectedItemColor], [unselectedItemColor]. The default value is `true` as the new theming logic is a breaking change. To opt-in the new theming logic set the flag to `false`
+此标志控制 [BottomNavigationBar] 如何使用 [selectedIconTheme]、[unselectedIconTheme]、[selectedItemColor]、[unselectedItemColor] 提供的颜色。默认值为 `true`，因为新的主题逻辑属于破坏性变更。要启用新的主题逻辑，请将此标志设置为 `false`。

@@ -3,18 +3,18 @@ title: BottomAppBarThemeData
 slug: BottomAppBarThemeData-class
 ---
 
-Defines default property values for descendant [BottomAppBar] widgets.
+为后代 [BottomAppBar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [BottomAppBarThemeData] object using [BottomAppBarTheme.of]. Instances of [BottomAppBarThemeData] can be customized with [BottomAppBarThemeData.copyWith].
+后代组件通过 [BottomAppBarTheme.of] 获取当前的 [BottomAppBarThemeData] 对象。可以使用 [BottomAppBarThemeData.copyWith] 自定义 [BottomAppBarThemeData] 实例。
 
-Typically a [BottomAppBarThemeData] is specified as part of the overall [Theme] with [ThemeData.bottomAppBarTheme].
+通常通过 [ThemeData.bottomAppBarTheme] 将 [BottomAppBarThemeData] 指定为整体 [Theme] 的一部分。
 
-All [BottomAppBarThemeData] properties are `null` by default. When null, the [BottomAppBar] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults. See the individual [BottomAppBar] properties for details.
+[BottomAppBarThemeData] 的所有属性默认都是 `null`。为 null 时，如果 [ThemeData] 中存在相应的值，[BottomAppBar] 会使用这些值，否则会提供自己的默认值。详见各个 [BottomAppBar] 属性的说明。
 
-See also:
+另请参阅：
 
-- [BottomAppBar], which is the widget that this theme configures.
-- [ThemeData], which describes the overall theme information for the application.
+- [BottomAppBar]：此主题所配置的组件。
+- [ThemeData]：描述应用整体主题信息。
 
 ## 构造函数
 
@@ -32,7 +32,7 @@ const BottomAppBarThemeData({
 })
 ```
 
-Creates a bottom app bar theme that can be used with [ThemeData.bottomAppBarTheme].
+创建一个可用于 [ThemeData.bottomAppBarTheme] 的底部应用栏主题。
 
 ## 静态方法
 
@@ -46,7 +46,7 @@ BottomAppBarThemeData lerp(
 )
 ```
 
-Linearly interpolate between two bottom app bar themes.
+在两个底部应用栏主题之间做线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -54,35 +54,35 @@ Linearly interpolate between two bottom app bar themes.
 
 ### color
 
-Overrides the default value for [BottomAppBar.color].
+重写 [BottomAppBar.color] 的默认值。
 
 ### elevation
 
-Overrides the default value for [BottomAppBar.elevation].
+重写 [BottomAppBar.elevation] 的默认值。
 
 ### height
 
-Overrides the default value for [BottomAppBar.height].
+重写 [BottomAppBar.height] 的默认值。
 
 ### padding
 
-Overrides the default value for [BottomAppBar.padding].
+重写 [BottomAppBar.padding] 的默认值。
 
 ### shadowColor
 
-Overrides the default value for [BottomAppBar.shadowColor].
+重写 [BottomAppBar.shadowColor] 的默认值。
 
 ### shape
 
-Overrides the default value for [BottomAppBar.shape].
+重写 [BottomAppBar.shape] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value for [BottomAppBar.surfaceTintColor].
+重写 [BottomAppBar.surfaceTintColor] 的默认值。
 
-If null, [BottomAppBar] will not display an overlay color.
+如果为 null，[BottomAppBar] 不会显示叠加颜色。
 
-See [Material.surfaceTintColor] for more details.
+详见 [Material.surfaceTintColor]。
 
 ## 实例方法
 
@@ -100,4 +100,5 @@ BottomAppBarThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一份副本，并用给定字段的新值替换原值。
+</content>

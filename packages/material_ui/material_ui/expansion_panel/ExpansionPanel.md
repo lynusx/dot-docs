@@ -3,15 +3,15 @@ title: ExpansionPanel
 slug: ExpansionPanel-class
 ---
 
-A material expansion panel. It has a header and a body and can be either expanded or collapsed. The body of the panel is only visible when it is expanded.
+一个 Material 可展开面板。它由一个标题和一个主体组成，可以处于展开或折叠状态。面板的主体仅在展开时可见。
 
-Learn more about [ExpansionPanel] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=2aJZzRMziJc).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=2aJZzRMziJc) 上了解更多有关 [ExpansionPanel] 的信息。
 
-Expansion panels are only intended to be used as children for [ExpansionPanelList].
+可展开面板仅用于作为 [ExpansionPanelList] 的子组件。
 
-See [ExpansionPanelList] for a sample implementation.
+有关示例实现，参见 [ExpansionPanelList]。
 
-See also:
+另请参阅：
 
 - [ExpansionPanelList]
 - <https://material.io/design/components/lists.html#types>
@@ -32,48 +32,48 @@ ExpansionPanel({
 })
 ```
 
-Creates an expansion panel to be used as a child for [ExpansionPanelList]. See [ExpansionPanelList] for an example on how to use this widget.
+创建一个可展开面板，用作 [ExpansionPanelList] 的子组件。有关如何使用此组件的示例，参见 [ExpansionPanelList]。
 
 ## 实例属性
 
 ### backgroundColor
 
-Defines the background color of the panel.
+定义面板的背景颜色。
 
-Defaults to [ThemeData.cardColor].
+默认值为 [ThemeData.cardColor]。
 
 ### body
 
-The body of the expansion panel that's displayed below the header.
+显示在标题下方的可展开面板主体。
 
-This widget is visible only when the panel is expanded.
+此组件仅在面板展开时可见。
 
 ### canTapOnHeader
 
-Whether tapping on the panel's header will expand/collapse it.
+点击面板标题是否会展开/折叠面板。
 
-Defaults to false.
+默认值为 false。
 
 ### headerBuilder
 
-The widget builder that builds the expansion panels' header.
+用于构建可展开面板标题的组件构建器。
 
 ### highlightColor
 
-Defines the highlight color of the panel if [canTapOnHeader] is true, or the highlight color of the expand/collapse IconButton if [canTapOnHeader] is false.
+如果 [canTapOnHeader] 为 true，定义面板的高亮颜色；如果 [canTapOnHeader] 为 false，则定义展开/折叠 IconButton 的高亮颜色。
 
-If this is null, then the icon button will use its default highlight color [ThemeData.highlightColor], and the panel will use its default highlight color [ThemeData.highlightColor] (if [canTapOnHeader] is true).
+如果此值为 null，图标按钮将使用其默认高亮颜色 [ThemeData.highlightColor]；面板（如果 [canTapOnHeader] 为 true）也会使用其默认高亮颜色 [ThemeData.highlightColor]。
 
 ### isExpanded
 
-Whether the panel is expanded.
+此面板是否处于展开状态。
 
-Defaults to false.
+默认值为 false。
 
 ### splashColor
 
-Defines the splash color of the panel if [canTapOnHeader] is true, or the splash color of the expand/collapse IconButton if [canTapOnHeader] is false.
+如果 [canTapOnHeader] 为 true，定义面板的水波纹颜色；如果 [canTapOnHeader] 为 false，则定义展开/折叠 IconButton 的水波纹颜色。
 
-If [canTapOnHeader] is false, and [ThemeData.useMaterial3] is true, this field will be ignored, as [IconButton.splashColor] will be ignored, and you should use [highlightColor] instead.
+如果 [canTapOnHeader] 为 false，且 [ThemeData.useMaterial3] 为 true，此字段将被忽略，因为 [IconButton.splashColor] 会被忽略，此时应改用 [highlightColor]。
 
-If this is null, then the icon button will use its default splash color [ThemeData.splashColor], and the panel will use its default splash color [ThemeData.splashColor] (if [canTapOnHeader] is true).
+如果此值为 null，图标按钮将使用其默认水波纹颜色 [ThemeData.splashColor]；面板（如果 [canTapOnHeader] 为 true）也会使用其默认水波纹颜色 [ThemeData.splashColor]。

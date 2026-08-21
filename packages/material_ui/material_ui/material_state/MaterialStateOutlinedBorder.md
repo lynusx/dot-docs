@@ -12,13 +12,13 @@ slug: MaterialStateOutlinedBorder-typedef
 typedef MaterialStateOutlinedBorder = WidgetStateOutlinedBorder
 ```
 
-Defines an [OutlinedBorder] whose value depends on a set of [MaterialState]s which represent the interactive state of a component.
+定义一个 [OutlinedBorder]，其值取决于一组表示组件交互状态的 [MaterialState]。
 
-To use a [MaterialStateOutlinedBorder], you should create a subclass of an [OutlinedBorder] and implement [MaterialStateOutlinedBorder]'s abstract `resolve` method.
+要使用 [MaterialStateOutlinedBorder]，应创建一个 [OutlinedBorder] 的子类，并实现 [MaterialStateOutlinedBorder] 的抽象方法 `resolve`。
 
 <callout-box>
 
-This example defines a subclass of [RoundedRectangleBorder] and an implementation of [MaterialStateOutlinedBorder], that resolves to [RoundedRectangleBorder] when its widget is selected.
+此示例定义了一个 [RoundedRectangleBorder] 的子类，并实现了 [MaterialStateOutlinedBorder]，当其组件被选中时会解析为 [RoundedRectangleBorder]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -26,9 +26,9 @@ This example defines a subclass of [RoundedRectangleBorder] and an implementatio
 
 </callout-box>
 
-This class should only be used for parameters which are documented to take [MaterialStateOutlinedBorder], otherwise only the default state will be used.
+此类只应用于文档中明确支持接收 [MaterialStateOutlinedBorder] 的参数，否则将只使用默认状态。
 
-See also:
+另请参阅：
 
-- [WidgetStateOutlinedBorder], the non-Material version that can be used interchangeably with `MaterialStateOutlinedBorder`.
-- [ShapeBorder] the base class for shape outlines.
+- [WidgetStateOutlinedBorder]，非 Material 版本，可与 `MaterialStateOutlinedBorder` 互换使用。
+- [ShapeBorder]，形状轮廓的基类。

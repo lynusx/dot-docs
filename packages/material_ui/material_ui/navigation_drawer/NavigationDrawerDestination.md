@@ -3,9 +3,9 @@ title: NavigationDrawerDestination
 slug: NavigationDrawerDestination-class
 ---
 
-A Material Design [NavigationDrawer] destination.
+一个 Material Design 的 [NavigationDrawer] 目的地。
 
-Displays an icon with a label, for use in [NavigationDrawer.children].
+显示一个带标签的图标，用于 [NavigationDrawer.children]。
 
 ## 构造函数
 
@@ -22,40 +22,40 @@ const NavigationDrawerDestination({
 })
 ```
 
-Creates a navigation drawer destination.
+创建一个导航抽屉目的地。
 
 ## 实例属性
 
 ### backgroundColor
 
-The background color of the destination.
+此目的地的背景颜色。
 
-If this is null, no background is set and [NavigationDrawer.backgroundColor] will be visible.
+如果为 null，则不设置背景，[NavigationDrawer.backgroundColor] 会显现出来。
 
-This is the background color of the whole rectangular area behind the drawer destination. To customize only the indicator color consider using [NavigationDrawer.indicatorColor].
+这是此抽屉目的地背后整个矩形区域的背景颜色。如果只想自定义指示器颜色，可考虑使用 [NavigationDrawer.indicatorColor]。
 
 ### enabled
 
-Indicates that this destination is selectable.
+表示此目的地是否可选中。
 
-Defaults to true.
+默认值为 true。
 
 ### icon
 
-The [Widget] (usually an [Icon]) that's displayed for this [NavigationDestination].
+为此 [NavigationDestination] 显示的 [Widget]（通常是一个 [Icon]）。
 
-The icon will use [NavigationDrawerThemeData.iconTheme]. If this is null, the default [IconThemeData] would use a size of 24.0 and [ColorScheme.onSurfaceVariant].
+此图标会使用 [NavigationDrawerThemeData.iconTheme]。如果为 null，默认的 [IconThemeData] 会使用 24.0 的尺寸和 [ColorScheme.onSurfaceVariant]。
 
 ### label
 
-The text label that appears on the right of the icon
+出现在图标右侧的文本标签。
 
-The accompanying [Text] widget will use [NavigationDrawerThemeData.labelTextStyle]. If this are null, the default text style would use [TextTheme.labelLarge] with [ColorScheme.onSurfaceVariant].
+配套的 [Text] 组件会使用 [NavigationDrawerThemeData.labelTextStyle]。如果为 null，默认的文本样式会使用 [TextTheme.labelLarge] 搭配 [ColorScheme.onSurfaceVariant]。
 
 ### selectedIcon
 
-The optional [Widget] (usually an [Icon]) that's displayed when this [NavigationDestination] is selected.
+此 [NavigationDestination] 被选中时显示的可选 [Widget]（通常是一个 [Icon]）。
 
-If [selectedIcon] is non-null, the destination will fade from [icon] to [selectedIcon] when this destination goes from unselected to selected.
+如果 [selectedIcon] 非空，则此目的地从未选中变为选中时，会从 [icon] 渐变为 [selectedIcon]。
 
-The icon will use [NavigationDrawerThemeData.iconTheme] with [WidgetState.selected]. If this is null, the default [IconThemeData] would use a size of 24.0 and [ColorScheme.onSecondaryContainer].
+此图标会使用带有 [WidgetState.selected] 的 [NavigationDrawerThemeData.iconTheme]。如果为 null，默认的 [IconThemeData] 会使用 24.0 的尺寸和 [ColorScheme.onSecondaryContainer]。

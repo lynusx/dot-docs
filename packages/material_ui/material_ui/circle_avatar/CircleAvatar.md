@@ -3,17 +3,17 @@ title: CircleAvatar
 slug: CircleAvatar-class
 ---
 
-A circle that represents a user.
+一个代表用户的圆形组件。
 
-Typically used with a user's profile image, or, in the absence of such an image, the user's initials. A given user's initials should always be paired with the same background color, for consistency.
+通常用于显示用户的头像图片，如果没有此类图片，则显示用户的姓名首字母。为保持一致性，同一用户的姓名首字母应始终搭配相同的背景色。
 
-If [foregroundImage] fails then [backgroundImage] is used. If [backgroundImage] fails too, [backgroundColor] is used.
+如果 [foregroundImage] 加载失败，则使用 [backgroundImage]；如果 [backgroundImage] 也加载失败，则使用 [backgroundColor]。
 
-The [onBackgroundImageError] parameter must be null if the [backgroundImage] is null. The [onForegroundImageError] parameter must be null if the [foregroundImage] is null.
+如果 [backgroundImage] 为 null，则 [onBackgroundImageError] 参数也必须为 null；如果 [foregroundImage] 为 null，则 [onForegroundImageError] 参数也必须为 null。
 
 <callout-box>
 
-If the avatar is to have an image, the image should be specified in the [backgroundImage] property:
+如果该头像需要显示图片，应通过 [backgroundImage] 属性来指定图片：
 
 ```dart
 CircleAvatar(
@@ -23,11 +23,11 @@ CircleAvatar(
 
 </callout-box>
 
-The image will be cropped to have a circle shape.
+该图片会被裁剪为圆形。
 
 <callout-box>
 
-If the avatar is to just have the user's initials, they are typically provided using a [Text] widget as the [child] and a [backgroundColor]:
+如果该头像只需要显示用户的姓名首字母，通常使用一个 [Text] 组件作为 [child]，并配合 [backgroundColor] 来提供：
 
 ```dart
 CircleAvatar(
@@ -38,10 +38,10 @@ CircleAvatar(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Chip], for representing users or concepts in long form.
-- [ListTile], which can combine an icon (such as a [CircleAvatar]) with some text for a fixed height list entry.
+- [Chip]，用于以较长形式表示用户或概念。
+- [ListTile]，可以将一个图标（例如 [CircleAvatar]）与一些文本组合成固定高度的列表项。
 - <https://material.io/design/components/chips.html#input-chips>
 
 ## 构造函数
@@ -64,78 +64,79 @@ const CircleAvatar({
 })
 ```
 
-Creates a circle that represents a user.
+创建一个代表用户的圆形组件。
 
 ## 实例属性
 
 ### backgroundColor
 
-The color with which to fill the circle. Changing the background color will cause the avatar to animate to the new color.
+用于填充圆形的颜色。更改背景色会使该头像动画过渡到新的颜色。
 
-If a [backgroundColor] is not specified and [ThemeData.useMaterial3] is true, [ColorScheme.primaryContainer] will be used, otherwise the theme's [ThemeData.primaryColorLight] is used with dark foreground colors, and [ThemeData.primaryColorDark] with light foreground colors.
+如果未指定 [backgroundColor] 且 [ThemeData.useMaterial3] 为 true，则使用 [ColorScheme.primaryContainer]；否则，深色前景色搭配主题的 [ThemeData.primaryColorLight]，浅色前景色搭配 [ThemeData.primaryColorDark]。
 
 ### backgroundImage
 
-The background image of the circle. Changing the background image will cause the avatar to animate to the new image.
+圆形的背景图片。更改背景图片会使该头像动画过渡到新的图片。
 
-Typically used as a fallback image for [foregroundImage].
+通常用作 [foregroundImage] 的后备图片。
 
-If the [CircleAvatar] is to have the user's initials, use [child] instead.
+如果该 [CircleAvatar] 需要显示用户的姓名首字母，请改用 [child]。
 
 ### child
 
-The widget below this widget in the tree.
+此组件在组件树中下方的子组件。
 
-Typically a [Text] widget. If the [CircleAvatar] is to have an image, use [backgroundImage] instead.
+通常是一个 [Text] 组件。如果该 [CircleAvatar] 需要显示图片，请改用 [backgroundImage]。
 
 ### foregroundColor
 
-The default text color for text in the circle.
+圆形内文本的默认颜色。
 
-Defaults to the primary text theme color if no [backgroundColor] is specified.
+如果未指定 [backgroundColor]，默认使用主文本主题颜色。
 
-If a [foregroundColor] is not specified and [ThemeData.useMaterial3] is true, [ColorScheme.onPrimaryContainer] will be used, otherwise the theme's [ThemeData.primaryColorLight] for dark background colors, and [ThemeData.primaryColorDark] for light background colors.
+如果未指定 [foregroundColor] 且 [ThemeData.useMaterial3] 为 true，则使用 [ColorScheme.onPrimaryContainer]；否则，深色背景搭配主题的 [ThemeData.primaryColorLight]，浅色背景搭配 [ThemeData.primaryColorDark]。
 
 ### foregroundImage
 
-The foreground image of the circle.
+圆形的前景图片。
 
-Typically used as profile image. For fallback use [backgroundImage].
+通常用作用户头像图片。如需后备图片，请使用 [backgroundImage]。
 
 ### maxRadius
 
-The maximum size of the avatar, expressed as the radius (half the diameter).
+该头像的最大尺寸，以半径（直径的一半）表示。
 
-If [maxRadius] is specified, then [radius] must not also be specified.
+如果指定了 [maxRadius]，则不能同时指定 [radius]。
 
-Defaults to [double.infinity].
+默认值为 [double.infinity]。
 
-Constraint changes are animated, but size changes due to the environment itself changing are not. For example, changing the [maxRadius] from 10 to 20 when the [CircleAvatar] is in an unconstrained environment will cause the avatar to animate from a 20 pixel diameter to a 40 pixel diameter. However, if the [maxRadius] is 40 and the [CircleAvatar] has a parent [SizedBox] whose size changes instantaneously from 20 pixels to 40 pixels, the size will snap to 40 pixels instantly.
+约束变化会有动画效果，但由环境本身变化引起的尺寸变化不会有动画效果。例如，当 [CircleAvatar] 处于无约束环境中时，将 [maxRadius] 从 10 改为 20，会使该头像以动画形式从直径 20 像素过渡到直径 40 像素。但如果 [maxRadius] 为 40，且该 [CircleAvatar] 的父级 [SizedBox] 的尺寸瞬间从 20 像素变为 40 像素，则该尺寸会立即跳变为 40 像素。
 
 ### minRadius
 
-The minimum size of the avatar, expressed as the radius (half the diameter).
+该头像的最小尺寸，以半径（直径的一半）表示。
 
-If [minRadius] is specified, then [radius] must not also be specified.
+如果指定了 [minRadius]，则不能同时指定 [radius]。
 
-Defaults to zero.
+默认值为零。
 
-Constraint changes are animated, but size changes due to the environment itself changing are not. For example, changing the [minRadius] from 10 to 20 when the [CircleAvatar] is in an unconstrained environment will cause the avatar to animate from a 20 pixel diameter to a 40 pixel diameter. However, if the [minRadius] is 40 and the [CircleAvatar] has a parent [SizedBox] whose size changes instantaneously from 20 pixels to 40 pixels, the size will snap to 40 pixels instantly.
+约束变化会有动画效果，但由环境本身变化引起的尺寸变化不会有动画效果。例如，当 [CircleAvatar] 处于无约束环境中时，将 [minRadius] 从 10 改为 20，会使该头像以动画形式从直径 20 像素过渡到直径 40 像素。但如果 [minRadius] 为 40，且该 [CircleAvatar] 的父级 [SizedBox] 的尺寸瞬间从 20 像素变为 40 像素，则该尺寸会立即跳变为 40 像素。
 
 ### onBackgroundImageError
 
-An optional error callback for errors emitted when loading [backgroundImage].
+加载 [backgroundImage] 时发生错误的可选错误回调。
 
 ### onForegroundImageError
 
-An optional error callback for errors emitted when loading [foregroundImage].
+加载 [foregroundImage] 时发生错误的可选错误回调。
 
 ### radius
 
-The size of the avatar, expressed as the radius (half the diameter).
+该头像的尺寸，以半径（直径的一半）表示。
 
-If [radius] is specified, then neither [minRadius] nor [maxRadius] may be specified. Specifying [radius] is equivalent to specifying a [minRadius] and [maxRadius], both with the value of [radius].
+如果指定了 [radius]，则不能同时指定 [minRadius] 或 [maxRadius]。指定 [radius] 等同于将 [minRadius] 和 [maxRadius] 都指定为 [radius] 的值。
 
-If neither [minRadius] nor [maxRadius] are specified, defaults to 20 logical pixels. This is the appropriate size for use with [ListTile.leading].
+如果 [minRadius] 和 [maxRadius] 均未指定，默认值为 20 逻辑像素。这是搭配 [ListTile.leading] 使用的合适尺寸。
 
-Changes to the [radius] are animated (including changing from an explicit [radius] to a [minRadius]/[maxRadius] pair or vice versa).
+[radius] 的变化会有动画效果（包括从显式的 [radius] 切换到 [minRadius]/[maxRadius] 组合，或反之）。
+</content>

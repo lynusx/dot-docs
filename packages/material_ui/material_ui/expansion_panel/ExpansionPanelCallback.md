@@ -7,6 +7,6 @@ slug: ExpansionPanelCallback-typedef
 typedef ExpansionPanelCallback = void Function(int panelIndex, bool isExpanded)
 ```
 
-Signature for the callback that's called when an [ExpansionPanel] is expanded or collapsed.
+[ExpansionPanel] 展开或折叠时调用的回调签名。
 
-The position of the panel within an [ExpansionPanelList] is given by [panelIndex].
+面板在 [ExpansionPanelList] 中的位置由 [panelIndex] 给出。

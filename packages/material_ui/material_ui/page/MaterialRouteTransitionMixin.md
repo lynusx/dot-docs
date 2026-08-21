@@ -3,19 +3,19 @@ title: MaterialRouteTransitionMixin
 slug: MaterialRouteTransitionMixin-mixin
 ---
 
-A mixin that provides platform-adaptive transitions for a [PageRoute].
+一个混入（mixin），为 [PageRoute] 提供与平台相适应的过渡效果。
 
 {@template material_ui.materialRouteTransitionMixin}
-For Android, the entrance transition for the page zooms in and fades in while the exiting page zooms out and fades out. The exit transition is similar, but in reverse.
+在 Android 上，页面的进场过渡效果为放大并淡入，而退场页面则缩小并淡出。退场过渡效果类似，但方向相反。
 
-For iOS, the page slides in from the right and exits in reverse. The page also shifts to the left in parallax when another page enters to cover it. (These directions are flipped in environments with a right-to-left reading direction.)
+在 iOS 上，页面从右侧滑入，退场时则反向滑出。当另一个页面进入并覆盖当前页面时，当前页面还会以视差效果向左偏移。（在从右到左阅读方向的环境中，这些方向会相反。）
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [PageTransitionsTheme], which defines the default page transitions used by the [MaterialRouteTransitionMixin.buildTransitions].
-- [ZoomPageTransitionsBuilder], which is the default page transition used by the [PageTransitionsTheme].
-- [CupertinoPageTransitionsBuilder], which is the default page transition for iOS and macOS.
+- [PageTransitionsTheme]，定义 [MaterialRouteTransitionMixin.buildTransitions] 所使用的默认页面过渡效果。
+- [ZoomPageTransitionsBuilder]，[PageTransitionsTheme] 所使用的默认页面过渡效果。
+- [CupertinoPageTransitionsBuilder]，iOS 和 macOS 上的默认页面过渡效果。
 
 ## 实例方法
 
@@ -25,4 +25,4 @@ See also:
 Widget buildContent(BuildContext context)
 ```
 
-Builds the primary contents of the route.
+构建路由的主要内容。

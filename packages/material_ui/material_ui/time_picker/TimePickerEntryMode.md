@@ -3,36 +3,36 @@ title: TimePickerEntryMode
 slug: TimePickerEntryMode-enum
 ---
 
-Interactive input mode of the time picker dialog.
+时间选择器对话框的交互输入模式。
 
-In [TimePickerEntryMode.dial] mode, a clock dial is displayed and the user taps or drags the time they wish to select. In TimePickerEntryMode.input] mode, [TextField]s are displayed and the user types in the time they wish to select.
+在 [TimePickerEntryMode.dial] 模式下，会显示一个时钟表盘，用户通过点击或拖动选择所需时间。在 TimePickerEntryMode.input] 模式下，会显示 [TextField]，用户通过输入来选择所需时间。
 
-See also:
+另请参阅：
 
-- [showTimePicker], a function that shows a [TimePickerDialog] and returns the selected time as a [Future].
+- [showTimePicker]，一个显示 [TimePickerDialog] 并将选中的时间以 [Future] 形式返回的函数。
 
 ## 枚举值
 
 ### dial
 
-User picks time from a clock dial.
+用户从时钟表盘上选择时间。
 
-Can switch to [input] by activating a mode button in the dialog.
+可以通过激活对话框中的模式切换按钮切换到 [input]。
 
 ### input
 
-User can input the time by typing it into text fields.
+用户可以通过在文本框中输入来选择时间。
 
-Can switch to [dial] by activating a mode button in the dialog.
+可以通过激活对话框中的模式切换按钮切换到 [dial]。
 
 ### dialOnly
 
-User can only pick time from a clock dial.
+用户只能从时钟表盘上选择时间。
 
-There is no user interface to switch to another mode.
+没有用于切换到其他模式的界面。
 
 ### inputOnly
 
-User can only input the time by typing it into text fields.
+用户只能通过在文本框中输入来选择时间。
 
-There is no user interface to switch to another mode.
+没有用于切换到其他模式的界面。

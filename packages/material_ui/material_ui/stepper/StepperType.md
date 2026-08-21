@@ -3,14 +3,14 @@ title: StepperType
 slug: StepperType-enum
 ---
 
-Defines the [Stepper]'s main axis.
+定义 [Stepper] 的主轴方向。
 
 ## 枚举值
 
 ### vertical
 
-A vertical layout of the steps with their content in-between the titles.
+垂直布局的步骤，内容显示在各个标题之间。
 
 ### horizontal
 
-A horizontal layout of the steps with their content below the titles.
+水平布局的步骤，内容显示在标题下方。

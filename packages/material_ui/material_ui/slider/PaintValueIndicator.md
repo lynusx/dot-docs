@@ -8,6 +8,6 @@ typedef PaintValueIndicator =
     void Function(PaintingContext context, Offset offset)
 ```
 
-[Slider] uses this callback to paint the value indicator on the overlay.
+[Slider] 使用此回调在覆盖层上绘制数值指示器。
 
-Since the value indicator is painted on the Overlay; this method paints the value indicator in a [RenderBox] that appears in the [Overlay].
+由于数值指示器是绘制在 Overlay 上的，此方法会在出现于 [Overlay] 中的 [RenderBox] 里绘制数值指示器。

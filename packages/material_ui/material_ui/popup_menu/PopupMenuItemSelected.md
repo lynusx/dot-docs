@@ -7,6 +7,6 @@ slug: PopupMenuItemSelected-typedef
 typedef PopupMenuItemSelected<T> = void Function(T value)
 ```
 
-Signature for the callback invoked when a menu item is selected. The argument is the value of the [PopupMenuItem] that caused its menu to be dismissed.
+选中某个菜单项时调用该回调的函数签名。参数为导致菜单关闭的 [PopupMenuItem] 的值。
 
-Used by [PopupMenuButton.onSelected].
+由 [PopupMenuButton.onSelected] 使用。

@@ -3,22 +3,22 @@ title: ButtonTheme
 slug: ButtonTheme-class
 ---
 
-Used with [ButtonThemeData] to configure the color and geometry of buttons.
+与 [ButtonThemeData] 一起使用，配置按钮的颜色和几何形状。
 
-This class is planned to be deprecated in a future release. Please use one or more of these buttons and associated themes instead:
+此类计划在未来版本中弃用。请改用以下一种或多种按钮及其关联主题：
 
-- [ElevatedButton], [ElevatedButtonTheme], [ElevatedButtonThemeData],
-- [FilledButton], [FilledButtonTheme], [FilledButtonThemeData],
-- [OutlinedButton], [OutlinedButtonTheme], [OutlinedButtonThemeData]
-- [TextButton], [TextButtonTheme], [TextButtonThemeData],
+- [ElevatedButton]、[ElevatedButtonTheme]、[ElevatedButtonThemeData]，
+- [FilledButton]、[FilledButtonTheme]、[FilledButtonThemeData]，
+- [OutlinedButton]、[OutlinedButtonTheme]、[OutlinedButtonThemeData]
+- [TextButton]、[TextButtonTheme]、[TextButtonThemeData]，
 
-A button theme can be specified as part of the overall Material theme using [ThemeData.buttonTheme]. The Material theme's button theme data can be overridden with [ButtonTheme].
+可以通过 [ThemeData.buttonTheme] 将按钮主题指定为整体 Material 主题的一部分。可以用 [ButtonTheme] 覆盖 Material 主题的按钮主题数据。
 
-The actual appearance of buttons depends on the button theme, the button's enabled state, its elevation (if any), and the overall [Theme].
+按钮的实际外观取决于按钮主题、按钮的启用状态、其高度（如有）以及整体 [Theme]。
 
-See also:
+另请参阅：
 
-- [RawMaterialButton], which can be used to configure a button that doesn't depend on any inherited themes.
+- [RawMaterialButton]，可用于配置不依赖任何继承主题的按钮。
 
 ## 构造函数
 
@@ -46,7 +46,7 @@ ButtonTheme({
 })
 ```
 
-Creates a button theme.
+创建一个按钮主题。
 
 ### fromButtonThemeData
 
@@ -58,7 +58,7 @@ const ButtonTheme.fromButtonThemeData({
 })
 ```
 
-Creates a button theme from [data].
+根据 [data] 创建一个按钮主题。
 
 ## 静态方法
 
@@ -68,9 +68,9 @@ Creates a button theme from [data].
 ButtonThemeData of(BuildContext context)
 ```
 
-Retrieves the [ButtonThemeData] from the closest ancestor [ButtonTheme] widget.
+从最近的祖先 [ButtonTheme] 组件中获取 [ButtonThemeData]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ButtonThemeData theme = ButtonTheme.of(context);
@@ -80,4 +80,4 @@ ButtonThemeData theme = ButtonTheme.of(context);
 
 ### data
 
-Specifies the color and geometry of buttons.
+指定按钮的颜色和几何形状。

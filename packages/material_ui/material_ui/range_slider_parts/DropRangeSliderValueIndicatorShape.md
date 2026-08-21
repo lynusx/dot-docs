@@ -3,18 +3,18 @@ title: DropRangeSliderValueIndicatorShape
 slug: DropRangeSliderValueIndicatorShape-class
 ---
 
-The shape of a Material 3 [RangeSlider]'s value indicators.
+Material 3 风格 [RangeSlider] 值指示器的形状。
 
-If the [SliderThemeData.valueIndicatorColor] is null, then the shape uses the [ColorScheme.primary] color to draw the value indicator.
+如果 [SliderThemeData.valueIndicatorColor] 为 null,该形状将使用 [ColorScheme.primary] 颜色绘制值指示器。
 
-If the [SliderThemeData.valueIndicatorTextStyle] is null, then the indicator label text style defaults to [TextTheme.labelMedium] with the color set to [ColorScheme.onPrimary]. If the [ThemeData.useMaterial3] is set to false, then the indicator label text style defaults to [TextTheme.bodyLarge] with the color set to [ColorScheme.onInverseSurface].
+如果 [SliderThemeData.valueIndicatorTextStyle] 为 null,指示器标签的文本样式默认为 [TextTheme.labelMedium],颜色设为 [ColorScheme.onPrimary]。如果 [ThemeData.useMaterial3] 设为 false,指示器标签的文本样式默认为 [TextTheme.bodyLarge],颜色设为 [ColorScheme.onInverseSurface]。
 
-If the [SliderThemeData.valueIndicatorStrokeColor] is provided, then the value indicator is drawn with a stroke border with the color provided.
+如果提供了 [SliderThemeData.valueIndicatorStrokeColor],值指示器将使用该颜色绘制描边边框。
 
-See also:
+另请参阅:
 
-- [RangeSlider], which includes value indicators defined by this shape.
-- [SliderTheme], which can be used to configure the range slider value indicators of all range sliders in a widget subtree.
+- [RangeSlider],其值指示器由此形状定义。
+- [SliderTheme],可用于配置组件子树中所有范围滑块的值指示器。
 
 ## 构造函数
 
@@ -24,4 +24,4 @@ See also:
 const DropRangeSliderValueIndicatorShape()
 ```
 
-Create a range slider value indicator that resembles a drop shape.
+创建一个类似水滴形状的范围滑块值指示器。

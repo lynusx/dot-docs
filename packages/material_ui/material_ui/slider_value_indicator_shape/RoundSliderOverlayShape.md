@@ -3,16 +3,16 @@ title: RoundSliderOverlayShape
 slug: RoundSliderOverlayShape-class
 ---
 
-The default shape of a [Slider]'s thumb overlay.
+[Slider] 滑钮 overlay 的默认形状。
 
-The shape of the overlay is a circle with the same center as the thumb, but with a larger radius. It animates to full size when the thumb is pressed, and animates back down to size 0 when it is released. It is painted behind the thumb, and is expected to extend beyond the bounds of the thumb so that it is visible.
+该 overlay 的形状是一个与滑钮同心、但半径更大的圆形。当滑钮被按下时，它会通过动画放大到完整尺寸；释放时则会通过动画缩小回尺寸 0。它绘制在滑钮的下方，并预期会超出滑钮的边界，以便能够被看见。
 
-The overlay color is defined by [SliderThemeData.overlayColor].
+该 overlay 的颜色由 [SliderThemeData.overlayColor] 定义。
 
-See also:
+另请参阅：
 
-- [Slider], which includes an overlay defined by this shape.
-- [SliderTheme], which can be used to configure the overlay shape of all sliders in a widget subtree.
+- [Slider]，其中包含此形状所定义的 overlay。
+- [SliderTheme]，可用于配置组件子树中所有滑块的 overlay 形状。
 
 ## 构造函数
 
@@ -22,12 +22,12 @@ See also:
 const RoundSliderOverlayShape({double overlayRadius = 24.0})
 ```
 
-Create a slider thumb overlay that draws a circle.
+创建一个绘制圆形的滑块滑钮 overlay。
 
 ## 实例属性
 
 ### overlayRadius
 
-The preferred radius of the round thumb shape when enabled.
+启用时圆形滑钮形状的首选半径。
 
-If it is not provided, then half of the [SliderThemeData.trackHeight] is used.
+如果未提供，则使用 [SliderThemeData.trackHeight] 的一半。

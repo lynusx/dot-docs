@@ -3,7 +3,7 @@ title: MaterialLocalizationBs
 slug: MaterialLocalizationBs-class
 ---
 
-The translations for Bosnian (`bs`).
+波斯尼亚语（`bs`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationBs({
 })
 ```
 
-Create an instance of the translation bundle for Bosnian.
+创建波斯尼亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

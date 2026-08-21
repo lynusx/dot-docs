@@ -3,91 +3,91 @@ title: FloatingActionButtonLocation
 slug: FloatingActionButtonLocation-class
 ---
 
-An object that defines a position for the [FloatingActionButton] based on the [Scaffold]'s [ScaffoldPrelayoutGeometry].
+一个基于 [Scaffold] 的 [ScaffoldPrelayoutGeometry] 为 [FloatingActionButton] 定义位置的对象。
 
-Flutter provides [FloatingActionButtonLocation]s for the common [FloatingActionButton] placements in Material Design applications. These locations are available as static members of this class.
+Flutter 为 Material Design 应用中常见的 [FloatingActionButton] 摆放位置提供了 [FloatingActionButtonLocation]。这些位置作为此类的静态成员提供。
 
-## Floating Action Button placements
+## 浮动操作按钮的摆放位置
 
-The following diagrams show the available placement locations for the FloatingActionButton.
+下列示意图展示了 FloatingActionButton 可用的摆放位置。
 
-- [FloatingActionButtonLocation.centerDocked]:
+- [FloatingActionButtonLocation.centerDocked]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_center_docked.png)
 
-- [FloatingActionButtonLocation.centerFloat]:
+- [FloatingActionButtonLocation.centerFloat]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_center_float.png)
 
-- [FloatingActionButtonLocation.centerTop]:
+- [FloatingActionButtonLocation.centerTop]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_center_top.png)
 
-- [FloatingActionButtonLocation.endDocked]:
+- [FloatingActionButtonLocation.endDocked]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_end_docked.png)
 
-- [FloatingActionButtonLocation.endFloat]:
+- [FloatingActionButtonLocation.endFloat]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_end_float.png)
 
-- [FloatingActionButtonLocation.endTop]:
+- [FloatingActionButtonLocation.endTop]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_end_top.png)
 
-- [FloatingActionButtonLocation.startDocked]:
+- [FloatingActionButtonLocation.startDocked]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_start_docked.png)
 
-- [FloatingActionButtonLocation.startFloat]:
+- [FloatingActionButtonLocation.startFloat]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_start_float.png)
 
-- [FloatingActionButtonLocation.startTop]:
+- [FloatingActionButtonLocation.startTop]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_start_top.png)
 
-- [FloatingActionButtonLocation.miniCenterDocked]:
+- [FloatingActionButtonLocation.miniCenterDocked]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_center_docked.png)
 
-- [FloatingActionButtonLocation.miniCenterFloat]:
+- [FloatingActionButtonLocation.miniCenterFloat]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_center_float.png)
 
-- [FloatingActionButtonLocation.miniCenterTop]:
+- [FloatingActionButtonLocation.miniCenterTop]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_center_top.png)
 
-- [FloatingActionButtonLocation.miniEndDocked]:
+- [FloatingActionButtonLocation.miniEndDocked]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_end_docked.png)
 
-- [FloatingActionButtonLocation.miniEndFloat]:
+- [FloatingActionButtonLocation.miniEndFloat]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_end_float.png)
 
-- [FloatingActionButtonLocation.miniEndTop]:
+- [FloatingActionButtonLocation.miniEndTop]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_end_top.png)
 
-- [FloatingActionButtonLocation.miniStartDocked]:
+- [FloatingActionButtonLocation.miniStartDocked]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_start_docked.png)
 
-- [FloatingActionButtonLocation.miniStartFloat]:
+- [FloatingActionButtonLocation.miniStartFloat]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_start_float.png)
 
-- [FloatingActionButtonLocation.miniStartTop]:
+- [FloatingActionButtonLocation.miniStartTop]：
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_start_top.png)
 
-See also:
+另请参阅：
 
-- [FloatingActionButton], which is a circular button typically shown in the bottom right corner of the app.
-- [FloatingActionButtonAnimator], which is used to animate the [Scaffold.floatingActionButton] from one [FloatingActionButtonLocation] to another.
-- [ScaffoldPrelayoutGeometry], the geometry that [FloatingActionButtonLocation]s use to position the [FloatingActionButton].
+- [FloatingActionButton]，通常显示在应用右下角的圆形按钮。
+- [FloatingActionButtonAnimator]，用于让 [Scaffold.floatingActionButton] 从一个 [FloatingActionButtonLocation] 动画过渡到另一个。
+- [ScaffoldPrelayoutGeometry]，[FloatingActionButtonLocation] 用它来确定 [FloatingActionButton] 的位置。
 
 ## 构造函数
 
@@ -97,195 +97,195 @@ See also:
 const FloatingActionButtonLocation()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可用于 const 表达式。
 
 ## 静态属性
 
 ### centerDocked
 
-Centered [FloatingActionButton], floating over the [Scaffold.bottomNavigationBar] so that the center of the floating action button lines up with the top of the bottom navigation bar.
+居中的 [FloatingActionButton]，悬浮在 [Scaffold.bottomNavigationBar] 上方，使浮动操作按钮的中心与底部导航栏的顶部对齐。
 
-If the value of [Scaffold.bottomNavigationBar] is a [BottomAppBar], the bottom app bar can include a "notch" in its shape that accommodates the overlapping floating action button.
+如果 [Scaffold.bottomNavigationBar] 的值是 [BottomAppBar]，该底部应用栏的形状可以包含一个"缺口"以容纳与之重叠的浮动操作按钮。
 
-This is unlikely to be a useful location for apps that lack a bottom navigation bar.
+对于没有底部导航栏的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_center_docked.png)
 
 ### centerFloat
 
-Centered [FloatingActionButton], floating at the bottom of the screen.
+居中的 [FloatingActionButton]，悬浮在屏幕底部。
 
-To position a mini floating action button, use [miniCenterFloat] and set [FloatingActionButton.mini] to true.
+要放置迷你浮动操作按钮，请使用 [miniCenterFloat] 并将 [FloatingActionButton.mini] 设为 true。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_center_float.png)
 
 ### centerTop
 
-Centered [FloatingActionButton], floating over the transition between the [Scaffold.appBar] and the [Scaffold.body].
+居中的 [FloatingActionButton]，悬浮在 [Scaffold.appBar] 与 [Scaffold.body] 的过渡区域上方。
 
-This is unlikely to be a useful location for apps that lack a top [AppBar] or that use a [SliverAppBar] in the scaffold body itself.
+对于没有顶部 [AppBar]、或在脚手架主体中自行使用 [SliverAppBar] 的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_center_top.png)
 
 ### endContained
 
-End-aligned [FloatingActionButton], floating over the [Scaffold.bottomNavigationBar] so that the floating action button lines up with the center of the bottom navigation bar.
+末端对齐的 [FloatingActionButton]，悬浮在 [Scaffold.bottomNavigationBar] 上方，使浮动操作按钮与底部导航栏的中心对齐。
 
-This is unlikely to be a useful location for apps which has a [BottomNavigationBar] or a non material 3 [BottomAppBar].
+对于拥有 [BottomNavigationBar] 或非 Material 3 [BottomAppBar] 的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_end_contained.png)
 
 ### endDocked
 
-End-aligned [FloatingActionButton], floating over the [Scaffold.bottomNavigationBar] so that the center of the floating action button lines up with the top of the bottom navigation bar.
+末端对齐的 [FloatingActionButton]，悬浮在 [Scaffold.bottomNavigationBar] 上方，使浮动操作按钮的中心与底部导航栏的顶部对齐。
 
-If the value of [Scaffold.bottomNavigationBar] is a [BottomAppBar], the bottom app bar can include a "notch" in its shape that accommodates the overlapping floating action button.
+如果 [Scaffold.bottomNavigationBar] 的值是 [BottomAppBar]，该底部应用栏的形状可以包含一个"缺口"以容纳与之重叠的浮动操作按钮。
 
-This is unlikely to be a useful location for apps that lack a bottom navigation bar.
+对于没有底部导航栏的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_end_docked.png)
 
 ### endFloat
 
-End-aligned [FloatingActionButton], floating at the bottom of the screen.
+末端对齐的 [FloatingActionButton]，悬浮在屏幕底部。
 
-This is the default alignment of [FloatingActionButton]s in Material applications.
+这是 Material 应用中 [FloatingActionButton] 的默认对齐方式。
 
-To align a floating action button with [CircleAvatar]s in the [ListTile.trailing] slots of [ListTile]s in a [ListView] in the [Scaffold.body], use [miniEndFloat] and set [FloatingActionButton.mini] to true.
+要将浮动操作按钮与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.trailing] 插槽中的 [CircleAvatar] 对齐，请使用 [miniEndFloat] 并将 [FloatingActionButton.mini] 设为 true。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_end_float.png)
 
 ### endTop
 
-End-aligned [FloatingActionButton], floating over the transition between the [Scaffold.appBar] and the [Scaffold.body].
+末端对齐的 [FloatingActionButton]，悬浮在 [Scaffold.appBar] 与 [Scaffold.body] 的过渡区域上方。
 
-To align a floating action button with [CircleAvatar]s in the [ListTile.trailing] slots of [ListTile]s in a [ListView] in the [Scaffold.body], use [miniEndTop] and set [FloatingActionButton.mini] to true.
+要将浮动操作按钮与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.trailing] 插槽中的 [CircleAvatar] 对齐，请使用 [miniEndTop] 并将 [FloatingActionButton.mini] 设为 true。
 
-This is unlikely to be a useful location for apps that lack a top [AppBar] or that use a [SliverAppBar] in the scaffold body itself.
+对于没有顶部 [AppBar]、或在脚手架主体中自行使用 [SliverAppBar] 的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_end_top.png)
 
 ### miniCenterDocked
 
-Centered [FloatingActionButton], floating over the [Scaffold.bottomNavigationBar] so that the center of the floating action button lines up with the top of the bottom navigation bar; intended to be used with [FloatingActionButton.mini] set to true.
+居中的 [FloatingActionButton]，悬浮在 [Scaffold.bottomNavigationBar] 上方，使浮动操作按钮的中心与底部导航栏的顶部对齐；旨在配合将 [FloatingActionButton.mini] 设为 true 使用。
 
-If the value of [Scaffold.bottomNavigationBar] is a [BottomAppBar], the bottom app bar can include a "notch" in its shape that accommodates the overlapping floating action button.
+如果 [Scaffold.bottomNavigationBar] 的值是 [BottomAppBar]，该底部应用栏的形状可以包含一个"缺口"以容纳与之重叠的浮动操作按钮。
 
-This is unlikely to be a useful location for apps that lack a bottom navigation bar.
+对于没有底部导航栏的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_center_docked.png)
 
 ### miniCenterFloat
 
-Centered [FloatingActionButton], floating at the bottom of the screen, optimized for mini floating action buttons.
+居中的 [FloatingActionButton]，悬浮在屏幕底部，针对迷你浮动操作按钮做了优化。
 
-This is intended to be used with [FloatingActionButton.mini] set to true, so that the floating action button appears to align horizontally with the locations [FloatingActionButtonLocation.miniStartFloat] and [FloatingActionButtonLocation.miniEndFloat].
+此设计旨在配合将 [FloatingActionButton.mini] 设为 true 使用，以便让浮动操作按钮看起来与 [FloatingActionButtonLocation.miniStartFloat] 和 [FloatingActionButtonLocation.miniEndFloat] 这两个位置水平对齐。
 
-Compared to [FloatingActionButtonLocation.centerFloat], floating action buttons using this location will move vertically down by [kMiniButtonOffsetAdjustment].
+相较于 [FloatingActionButtonLocation.centerFloat]，使用此位置的浮动操作按钮会向下垂直移动 [kMiniButtonOffsetAdjustment]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_center_float.png)
 
 ### miniCenterTop
 
-Centered [FloatingActionButton], floating over the transition between the [Scaffold.appBar] and the [Scaffold.body], intended to be used with [FloatingActionButton.mini] set to true.
+居中的 [FloatingActionButton]，悬浮在 [Scaffold.appBar] 与 [Scaffold.body] 的过渡区域上方，旨在配合将 [FloatingActionButton.mini] 设为 true 使用。
 
-This is unlikely to be a useful location for apps that lack a top [AppBar] or that use a [SliverAppBar] in the scaffold body itself.
+对于没有顶部 [AppBar]、或在脚手架主体中自行使用 [SliverAppBar] 的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_center_top.png)
 
 ### miniEndDocked
 
-End-aligned [FloatingActionButton], floating over the [Scaffold.bottomNavigationBar] so that the center of the floating action button lines up with the top of the bottom navigation bar, optimized for mini floating action buttons.
+末端对齐的 [FloatingActionButton]，悬浮在 [Scaffold.bottomNavigationBar] 上方，使浮动操作按钮的中心与底部导航栏的顶部对齐，针对迷你浮动操作按钮做了优化。
 
-To align a floating action button with [CircleAvatar]s in the [ListTile.trailing] slots of [ListTile]s in a [ListView] in the [Scaffold.body], use [miniEndDocked] and set [FloatingActionButton.mini] to true.
+要将浮动操作按钮与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.trailing] 插槽中的 [CircleAvatar] 对齐，请使用 [miniEndDocked] 并将 [FloatingActionButton.mini] 设为 true。
 
-If the value of [Scaffold.bottomNavigationBar] is a [BottomAppBar], the bottom app bar can include a "notch" in its shape that accommodates the overlapping floating action button.
+如果 [Scaffold.bottomNavigationBar] 的值是 [BottomAppBar]，该底部应用栏的形状可以包含一个"缺口"以容纳与之重叠的浮动操作按钮。
 
-This is intended to be used with [FloatingActionButton.mini] set to true, so that the floating action button appears to align with [CircleAvatar]s in the [ListTile.trailing] slot of a [ListTile] in a [ListView] in the [Scaffold.body].
+此设计旨在配合将 [FloatingActionButton.mini] 设为 true 使用，以便让浮动操作按钮看起来与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.trailing] 插槽中的 [CircleAvatar] 对齐。
 
-This is unlikely to be a useful location for apps that lack a bottom navigation bar.
+对于没有底部导航栏的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_end_docked.png)
 
 ### miniEndFloat
 
-End-aligned [FloatingActionButton], floating at the bottom of the screen, optimized for mini floating action buttons.
+末端对齐的 [FloatingActionButton]，悬浮在屏幕底部，针对迷你浮动操作按钮做了优化。
 
-This is intended to be used with [FloatingActionButton.mini] set to true, so that the floating action button appears to align with [CircleAvatar]s in the [ListTile.trailing] slot of a [ListTile] in a [ListView] in the [Scaffold.body].
+此设计旨在配合将 [FloatingActionButton.mini] 设为 true 使用，以便让浮动操作按钮看起来与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.trailing] 插槽中的 [CircleAvatar] 对齐。
 
-Compared to [FloatingActionButtonLocation.endFloat], floating action buttons using this location will move horizontally _and_ vertically closer to the edges, by [kMiniButtonOffsetAdjustment] each.
+相较于 [FloatingActionButtonLocation.endFloat]，使用此位置的浮动操作按钮会在水平*和*垂直方向上各向边缘靠近 [kMiniButtonOffsetAdjustment]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_end_float.png)
 
 ### miniEndTop
 
-End-aligned [FloatingActionButton], floating over the transition between the [Scaffold.appBar] and the [Scaffold.body], optimized for mini floating action buttons.
+末端对齐的 [FloatingActionButton]，悬浮在 [Scaffold.appBar] 与 [Scaffold.body] 的过渡区域上方，针对迷你浮动操作按钮做了优化。
 
-This is intended to be used with [FloatingActionButton.mini] set to true, so that the floating action button appears to align with [CircleAvatar]s in the [ListTile.trailing] slot of a [ListTile] in a [ListView] in the [Scaffold.body].
+此设计旨在配合将 [FloatingActionButton.mini] 设为 true 使用，以便让浮动操作按钮看起来与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.trailing] 插槽中的 [CircleAvatar] 对齐。
 
-This is unlikely to be a useful location for apps that lack a top [AppBar] or that use a [SliverAppBar] in the scaffold body itself.
+对于没有顶部 [AppBar]、或在脚手架主体中自行使用 [SliverAppBar] 的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_end_top.png)
 
 ### miniStartDocked
 
-Start-aligned [FloatingActionButton], floating over the [Scaffold.bottomNavigationBar] so that the center of the floating action button lines up with the top of the bottom navigation bar, optimized for mini floating action buttons.
+起始对齐的 [FloatingActionButton]，悬浮在 [Scaffold.bottomNavigationBar] 上方，使浮动操作按钮的中心与底部导航栏的顶部对齐，针对迷你浮动操作按钮做了优化。
 
-If the value of [Scaffold.bottomNavigationBar] is a [BottomAppBar], the bottom app bar can include a "notch" in its shape that accommodates the overlapping floating action button.
+如果 [Scaffold.bottomNavigationBar] 的值是 [BottomAppBar]，该底部应用栏的形状可以包含一个"缺口"以容纳与之重叠的浮动操作按钮。
 
-This is intended to be used with [FloatingActionButton.mini] set to true, so that the floating action button appears to align with [CircleAvatar]s in the [ListTile.leading] slot of a [ListTile] in a [ListView] in the [Scaffold.body].
+此设计旨在配合将 [FloatingActionButton.mini] 设为 true 使用，以便让浮动操作按钮看起来与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.leading] 插槽中的 [CircleAvatar] 对齐。
 
-This is unlikely to be a useful location for apps that lack a bottom navigation bar.
+对于没有底部导航栏的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_start_docked.png)
 
 ### miniStartFloat
 
-Start-aligned [FloatingActionButton], floating at the bottom of the screen, optimized for mini floating action buttons.
+起始对齐的 [FloatingActionButton]，悬浮在屏幕底部，针对迷你浮动操作按钮做了优化。
 
-This is intended to be used with [FloatingActionButton.mini] set to true, so that the floating action button appears to align with [CircleAvatar]s in the [ListTile.leading] slot of a [ListTile] in a [ListView] in the [Scaffold.body].
+此设计旨在配合将 [FloatingActionButton.mini] 设为 true 使用，以便让浮动操作按钮看起来与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.leading] 插槽中的 [CircleAvatar] 对齐。
 
-Compared to [FloatingActionButtonLocation.startFloat], floating action buttons using this location will move horizontally _and_ vertically closer to the edges, by [kMiniButtonOffsetAdjustment] each.
+相较于 [FloatingActionButtonLocation.startFloat]，使用此位置的浮动操作按钮会在水平*和*垂直方向上各向边缘靠近 [kMiniButtonOffsetAdjustment]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_start_float.png)
 
 ### miniStartTop
 
-Start-aligned [FloatingActionButton], floating over the transition between the [Scaffold.appBar] and the [Scaffold.body], optimized for mini floating action buttons.
+起始对齐的 [FloatingActionButton]，悬浮在 [Scaffold.appBar] 与 [Scaffold.body] 的过渡区域上方，针对迷你浮动操作按钮做了优化。
 
-This is intended to be used with [FloatingActionButton.mini] set to true, so that the floating action button appears to align with [CircleAvatar]s in the [ListTile.leading] slot of a [ListTile] in a [ListView] in the [Scaffold.body].
+此设计旨在配合将 [FloatingActionButton.mini] 设为 true 使用，以便让浮动操作按钮看起来与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.leading] 插槽中的 [CircleAvatar] 对齐。
 
-This is unlikely to be a useful location for apps that lack a top [AppBar] or that use a [SliverAppBar] in the scaffold body itself.
+对于没有顶部 [AppBar]、或在脚手架主体中自行使用 [SliverAppBar] 的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_mini_start_top.png)
 
 ### startDocked
 
-Start-aligned [FloatingActionButton], floating over the [Scaffold.bottomNavigationBar] so that the center of the floating action button lines up with the top of the bottom navigation bar.
+起始对齐的 [FloatingActionButton]，悬浮在 [Scaffold.bottomNavigationBar] 上方，使浮动操作按钮的中心与底部导航栏的顶部对齐。
 
-To align a floating action button with [CircleAvatar]s in the [ListTile.leading] slots of [ListTile]s in a [ListView] in the [Scaffold.body], use [miniStartDocked] and set [FloatingActionButton.mini] to true.
+要将浮动操作按钮与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.leading] 插槽中的 [CircleAvatar] 对齐，请使用 [miniStartDocked] 并将 [FloatingActionButton.mini] 设为 true。
 
-If the value of [Scaffold.bottomNavigationBar] is a [BottomAppBar], the bottom app bar can include a "notch" in its shape that accommodates the overlapping floating action button.
+如果 [Scaffold.bottomNavigationBar] 的值是 [BottomAppBar]，该底部应用栏的形状可以包含一个"缺口"以容纳与之重叠的浮动操作按钮。
 
-This is unlikely to be a useful location for apps that lack a bottom navigation bar.
+对于没有底部导航栏的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_start_docked.png)
 
 ### startFloat
 
-Start-aligned [FloatingActionButton], floating at the bottom of the screen.
+起始对齐的 [FloatingActionButton]，悬浮在屏幕底部。
 
-To align a floating action button with [CircleAvatar]s in the [ListTile.leading] slots of [ListTile]s in a [ListView] in the [Scaffold.body], use [miniStartFloat] and set [FloatingActionButton.mini] to true.
+要将浮动操作按钮与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.leading] 插槽中的 [CircleAvatar] 对齐，请使用 [miniStartFloat] 并将 [FloatingActionButton.mini] 设为 true。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_start_float.png)
 
 ### startTop
 
-Start-aligned [FloatingActionButton], floating over the transition between the [Scaffold.appBar] and the [Scaffold.body].
+起始对齐的 [FloatingActionButton]，悬浮在 [Scaffold.appBar] 与 [Scaffold.body] 的过渡区域上方。
 
-To align a floating action button with [CircleAvatar]s in the [ListTile.leading] slots of [ListTile]s in a [ListView] in the [Scaffold.body], use [miniStartTop] and set [FloatingActionButton.mini] to true.
+要将浮动操作按钮与 [Scaffold.body] 中 [ListView] 里 [ListTile] 的 [ListTile.leading] 插槽中的 [CircleAvatar] 对齐，请使用 [miniStartTop] 并将 [FloatingActionButton.mini] 设为 true。
 
-This is unlikely to be a useful location for apps that lack a top [AppBar] or that use a [SliverAppBar] in the scaffold body itself.
+对于没有顶部 [AppBar]、或在脚手架主体中自行使用 [SliverAppBar] 的应用，此位置不太可能有用。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/floating_action_button_location_start_top.png)
 
@@ -297,6 +297,6 @@ This is unlikely to be a useful location for apps that lack a top [AppBar] or th
 Offset getOffset(ScaffoldPrelayoutGeometry scaffoldGeometry)
 ```
 
-Places the [FloatingActionButton] based on the [Scaffold]'s layout.
+根据 [Scaffold] 的布局确定 [FloatingActionButton] 的位置。
 
-This uses a [ScaffoldPrelayoutGeometry], which the [Scaffold] constructs during its layout phase after it has laid out every widget it can lay out except the [FloatingActionButton]. The [Scaffold] uses the [Offset] returned from this method to position the [FloatingActionButton] and complete its layout.
+此方法使用 [ScaffoldPrelayoutGeometry]，该对象是 [Scaffold] 在完成除 [FloatingActionButton] 之外所有可布局组件的布局后，在其布局阶段构造出来的。[Scaffold] 使用此方法返回的 [Offset] 来定位 [FloatingActionButton] 并完成自身布局。

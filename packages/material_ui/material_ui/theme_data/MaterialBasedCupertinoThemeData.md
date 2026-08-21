@@ -3,20 +3,20 @@ title: MaterialBasedCupertinoThemeData
 slug: MaterialBasedCupertinoThemeData-class
 ---
 
-A [CupertinoThemeData] that defers unspecified theme attributes to an upstream Material [ThemeData].
+一个 [CupertinoThemeData]，会将未指定的主题属性交由上游的 Material [ThemeData] 决定。
 
-This type of [CupertinoThemeData] is used by the Material [Theme] to harmonize the [CupertinoTheme] with the material theme's colors and text styles.
+Material [Theme] 使用这种类型的 [CupertinoThemeData]，让 [CupertinoTheme] 与 Material 主题的颜色和文本样式保持协调一致。
 
-In the most basic case, [ThemeData]'s `cupertinoOverrideTheme` is null and descendant Cupertino widgets' styling is derived from the Material theme.
+在最基本的情况下，[ThemeData] 的 `cupertinoOverrideTheme` 为 null，此时后代 Cupertino 组件的样式均派生自 Material 主题。
 
-To override individual parts of the Material-derived Cupertino styling, `cupertinoOverrideTheme`'s construction parameters can be used.
+若要覆盖由 Material 派生的 Cupertino 样式中的某些部分，可以使用 `cupertinoOverrideTheme` 的构造参数。
 
-To completely decouple the Cupertino styling from Material theme derivation, another [CupertinoTheme] widget can be inserted as a descendant of the Material [Theme]. On a [MaterialApp], this can be done using the `builder` parameter on the constructor.
+若要让 Cupertino 样式完全脱离 Material 主题的派生关系，可以在 Material [Theme] 的后代中插入另一个 [CupertinoTheme] 组件。对于 [MaterialApp]，可以通过其构造函数的 `builder` 参数来实现。
 
-See also:
+另请参阅：
 
-- [CupertinoThemeData], whose null constructor parameters default to reasonable iOS styling defaults rather than harmonizing with a Material theme.
-- [Theme], widget which inserts a [CupertinoTheme] with this [MaterialBasedCupertinoThemeData].
+- [CupertinoThemeData]，其构造参数为 null 时，默认使用合理的 iOS 样式默认值，而不是与 Material 主题保持协调。
+- [Theme]，插入带有此 [MaterialBasedCupertinoThemeData] 的 [CupertinoTheme] 的组件。
 
 ## 构造函数
 
@@ -26,7 +26,7 @@ See also:
 MaterialBasedCupertinoThemeData({required ThemeData materialTheme})
 ```
 
-Create a [MaterialBasedCupertinoThemeData] based on a Material [ThemeData] and its `cupertinoOverrideTheme`.
+基于一个 Material [ThemeData] 及其 `cupertinoOverrideTheme` 创建一个 [MaterialBasedCupertinoThemeData]。
 
 ## 实例方法
 
@@ -46,8 +46,8 @@ MaterialBasedCupertinoThemeData copyWith({
 ```
 
 override
-Copies the [ThemeData]'s `cupertinoOverrideTheme`.
+复制 [ThemeData] 的 `cupertinoOverrideTheme`。
 
-Only the specified override attributes of the [ThemeData]'s `cupertinoOverrideTheme` and the newly specified parameters are in the returned [CupertinoThemeData]. No derived attributes from iOS defaults or from cascaded Material theme attributes are copied.
+返回的 [CupertinoThemeData] 中只包含 [ThemeData] 的 `cupertinoOverrideTheme` 中已指定的覆盖属性，以及新指定的参数。不会复制任何来自 iOS 默认值或来自级联 Material 主题属性的派生属性。
 
-This [copyWith] cannot change the base Material [ThemeData]. To change the base Material [ThemeData], create a new Material [Theme] and use [ThemeData.copyWith] on the Material [ThemeData] instead.
+此 [copyWith] 无法更改底层的 Material [ThemeData]。要更改底层的 Material [ThemeData]，请创建一个新的 Material [Theme]，并在该 Material [ThemeData] 上使用 [ThemeData.copyWith]。

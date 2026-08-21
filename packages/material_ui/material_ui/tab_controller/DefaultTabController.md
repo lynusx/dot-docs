@@ -3,11 +3,11 @@ title: DefaultTabController
 slug: DefaultTabController-class
 ---
 
-The [TabController] for descendant widgets that don't specify one explicitly.
+为未显式指定 [TabController] 的后代组件提供 [TabController]。
 
-Learn more about [DefaultTabController] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=POtoEH-5l40).
+可在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=POtoEH-5l40)了解 [DefaultTabController] 的更多信息。
 
-[DefaultTabController] is an inherited widget that is used to share a [TabController] with a [TabBar] or a [TabBarView]. It's used when sharing an explicitly created [TabController] isn't convenient because the tab bar widgets are created by a stateless parent widget or by different parent widgets.
+[DefaultTabController] 是一个继承型组件，用于在 [TabBar] 或 [TabBarView] 之间共享 [TabController]。当标签栏组件由无状态的父组件创建，或由不同的父组件创建，导致共享显式创建的 [TabController] 不便时，可以使用此组件。
 
 {@animation 700 540 https://flutter.github.io/assets-for-api-docs/assets/material/tabs.mp4}
 
@@ -61,9 +61,9 @@ const DefaultTabController({
 })
 ```
 
-Creates a default tab controller for the given [child] widget.
+为给定的 [child] 组件创建一个默认标签控制器。
 
-The [length] argument is typically greater than one. The [length] must match [TabBar.tabs]'s and [TabBarView.children]'s length.
+[length] 参数通常大于 1。[length] 必须与 [TabBar.tabs] 和 [TabBarView.children] 的长度一致。
 
 ## 静态方法
 
@@ -73,11 +73,11 @@ The [length] argument is typically greater than one. The [length] must match [Ta
 TabController? maybeOf(BuildContext context)
 ```
 
-The closest instance of [DefaultTabController] that encloses the given context, or null if none is found.
+包含给定上下文的最近 [DefaultTabController] 实例；如果找不到，则返回空。
 
 <callout-box>
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TabController? controller = DefaultTabController.maybeOf(context);
@@ -85,11 +85,11 @@ TabController? controller = DefaultTabController.maybeOf(context);
 
 </callout-box>
 
-Calling this method will create a dependency on the closest [DefaultTabController] in the [context], if there is one.
+调用此方法会在 [context] 中最近的 [DefaultTabController]（如果存在）上创建一个依赖。
 
-See also:
+另请参阅：
 
-- [DefaultTabController.of], which is similar to this method, but asserts if no [DefaultTabController] ancestor is found.
+- [DefaultTabController.of]，与此方法类似，但如果找不到 [DefaultTabController] 祖先则会触发断言。
 
 ### of
 
@@ -97,15 +97,15 @@ See also:
 TabController of(BuildContext context)
 ```
 
-The closest instance of [DefaultTabController] that encloses the given context.
+包含给定上下文的最近 [DefaultTabController] 实例。
 
-If no instance is found, this method will assert in debug mode and throw an exception in release mode.
+如果找不到该实例，此方法会在调试模式下触发断言，并在发布模式下抛出异常。
 
-Calling this method will create a dependency on the closest [DefaultTabController] in the [context].
+调用此方法会在 [context] 中最近的 [DefaultTabController] 上创建一个依赖。
 
 <callout-box>
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TabController controller = DefaultTabController.of(context);
@@ -113,34 +113,34 @@ TabController controller = DefaultTabController.of(context);
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [DefaultTabController.maybeOf], which is similar to this method, but returns null if no [DefaultTabController] ancestor is found.
+- [DefaultTabController.maybeOf]，与此方法类似，但如果找不到 [DefaultTabController] 祖先则返回空。
 
 ## 实例属性
 
 ### animationDuration
 
-Controls the duration of DefaultTabController and TabBarView animations.
+控制 DefaultTabController 和 TabBarView 动画的持续时间。
 
-Defaults to kTabScrollDuration.
+默认为 kTabScrollDuration。
 
 ### child
 
-The widget below this widget in the tree.
+树中位于此组件下方的组件。
 
-Typically a [Scaffold] whose [AppBar] includes a [TabBar].
+通常是一个 [Scaffold]，其 [AppBar] 包含一个 [TabBar]。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### initialIndex
 
-The initial index of the selected tab.
+选中标签的初始索引。
 
-Defaults to zero.
+默认为 0。
 
 ### length
 
-The total number of tabs.
+标签的总数。
 
-Typically greater than one. Must match [TabBar.tabs]'s and [TabBarView.children]'s length.
+通常大于 1。必须与 [TabBar.tabs] 和 [TabBarView.children] 的长度一致。

@@ -3,11 +3,11 @@ title: TimeOfDay
 slug: TimeOfDay-class
 ---
 
-A value representing a time during the day, independent of the date that day might fall on or the time zone.
+表示一天中某个时刻的值，与该时刻所在的具体日期及时区无关。
 
-The time is represented by [hour] and [minute] pair. Once created, both values cannot be changed.
+该时刻由一对 [hour] 与 [minute] 表示。一旦创建，这两个值都不能再更改。
 
-You can create TimeOfDay using the constructor which requires both hour and minute or using [DateTime] object. Hours are specified between 0 and 23, as in a 24-hour clock.
+你可以使用同时需要 hour 和 minute 的构造函数来创建 TimeOfDay，也可以基于 [DateTime] 对象创建。小时的取值范围是 0 到 23，与 24 小时制时钟一致。
 
 <callout-box>
 
@@ -19,11 +19,11 @@ TimeOfDay roomBooked = TimeOfDay.fromDateTime(DateTime.parse('2018-10-20 16:30:0
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [showTimePicker], which returns this type.
-- [MaterialLocalizations], which provides methods for formatting values of this type according to the chosen [Locale].
-- [DateTime], which represents date and time, and is subject to eras and time zones.
+- [showTimePicker]，其返回值即为此类型。
+- [MaterialLocalizations]，它提供了根据所选 [Locale] 格式化此类型值的方法。
+- [DateTime]，表示日期与时间，会受历法纪元和时区的影响。
 
 ## 构造函数
 
@@ -33,9 +33,9 @@ See also:
 const TimeOfDay({required int hour, required int minute})
 ```
 
-Creates a time of day.
+创建一个表示一天中某个时刻的 TimeOfDay。
 
-The [hour] argument must be between 0 and 23, inclusive. The [minute] argument must be between 0 and 59, inclusive.
+[hour] 参数必须在 0 到 23 之间（含边界）。[minute] 参数必须在 0 到 59 之间（含边界）。
 
 ### fromDateTime
 
@@ -43,9 +43,9 @@ The [hour] argument must be between 0 and 23, inclusive. The [minute] argument m
 TimeOfDay.fromDateTime(DateTime time)
 ```
 
-Creates a time of day based on the given time.
+根据给定的时间创建一个 TimeOfDay。
 
-The [hour] is set to the time's hour and the [minute] is set to the time's minute in the timezone of the given [DateTime].
+[hour] 会被设为该时间的小时数，[minute] 会被设为该时间的分钟数，均取自给定 [DateTime] 所在的时区。
 
 ### now
 
@@ -53,50 +53,50 @@ The [hour] is set to the time's hour and the [minute] is set to the time's minut
 TimeOfDay.now()
 ```
 
-Creates a time of day based on the current time.
+根据当前时间创建一个 TimeOfDay。
 
-The [hour] is set to the current hour and the [minute] is set to the current minute in the local time zone.
+[hour] 会被设为本地时区下的当前小时数，[minute] 会被设为当前分钟数。
 
 ## 静态属性
 
 ### hoursPerDay
 
-The number of hours in one day, i.e. 24.
+一天中的小时数，即 24。
 
 ### hoursPerPeriod
 
-The number of hours in one day period (see also [DayPeriod]), i.e. 12.
+一个上午/下午时段中的小时数（另见 [DayPeriod]），即 12。
 
 ### minutesPerHour
 
-The number of minutes in one hour, i.e. 60.
+一小时中的分钟数，即 60。
 
 ## 实例属性
 
 ### hour
 
-The selected hour, in 24 hour time from 0..23.
+所选的小时数，24 小时制，取值范围为 0 到 23。
 
 ### hourOfPeriod
 
-no setter
-Which hour of the current period (e.g., am or pm) this time is.
+无 setter
+表示该时刻在当前时段（上午或下午）中是第几个小时。
 
-For 12AM (midnight) and 12PM (noon) this returns 12.
+对于凌晨 12 点（午夜）和中午 12 点（正午），该值返回 12。
 
 ### minute
 
-The selected minute.
+所选的分钟数。
 
 ### period
 
-no setter
-Whether this time of day is before or after noon.
+无 setter
+表示该时刻是在正午之前还是之后。
 
 ### periodOffset
 
-no setter
-The hour at which the current period starts.
+无 setter
+当前时段起始的小时数。
 
 ## 实例方法
 
@@ -107,15 +107,15 @@ int compareTo(TimeOfDay other)
 ```
 
 override
-Compares this [TimeOfDay] object to [other] independent of date.
+将此 [TimeOfDay] 对象与 [other] 进行比较，不考虑具体日期。
 
-Does not account for day or sub-minute differences. This means that "00:00" of the next day is still before "23:00" of this day.
+不会考虑跨天或不足一分钟的差异，因此次日的 "00:00" 仍视为早于当日的 "23:00"。
 
-A [compareTo] function returns:
+[compareTo] 函数的返回值：
 
-- a negative value if this TimeOfDay [isBefore] [other].
-- `0` if this DateTime [isAtSameTimeAs] [other], and
-- a positive value otherwise (when this TimeOfDay [isAfter] [other]).
+- 若此 TimeOfDay [isBefore] [other]，返回负值。
+- 若此 DateTime [isAtSameTimeAs] [other]，返回 `0`。
+- 否则（即此 TimeOfDay [isAfter] [other] 时）返回正值。
 
 ### format
 
@@ -123,9 +123,9 @@ A [compareTo] function returns:
 String format(BuildContext context)
 ```
 
-Returns the localized string representation of this time of day.
+返回该时刻本地化后的字符串表示。
 
-This is a shortcut for [MaterialLocalizations.formatTimeOfDay].
+这是 [MaterialLocalizations.formatTimeOfDay] 的快捷方法。
 
 ### isAfter
 
@@ -133,9 +133,9 @@ This is a shortcut for [MaterialLocalizations.formatTimeOfDay].
 bool isAfter(TimeOfDay other)
 ```
 
-Whether this [TimeOfDay] occurs later than [other].
+表示此 [TimeOfDay] 是否晚于 [other]。
 
-Does not account for day or sub-minute differences. This means that "00:00" of the next day is still before "23:00" of this day.
+不会考虑跨天或不足一分钟的差异，因此次日的 "00:00" 仍视为早于当日的 "23:00"。
 
 ### isAtSameTimeAs
 
@@ -143,9 +143,9 @@ Does not account for day or sub-minute differences. This means that "00:00" of t
 bool isAtSameTimeAs(TimeOfDay other)
 ```
 
-Whether this [TimeOfDay] occurs at the same time as [other].
+表示此 [TimeOfDay] 是否与 [other] 是同一时刻。
 
-Does not account for day or sub-minute differences. This means that "00:00" of the next day is still before "23:00" of this day.
+不会考虑跨天或不足一分钟的差异，因此次日的 "00:00" 仍视为早于当日的 "23:00"。
 
 ### isBefore
 
@@ -153,9 +153,9 @@ Does not account for day or sub-minute differences. This means that "00:00" of t
 bool isBefore(TimeOfDay other)
 ```
 
-Whether this [TimeOfDay] occurs earlier than [other].
+表示此 [TimeOfDay] 是否早于 [other]。
 
-Does not account for day or sub-minute differences. This means that "00:00" of the next day is still before "23:00" of this day.
+不会考虑跨天或不足一分钟的差异，因此次日的 "00:00" 仍视为早于当日的 "23:00"。
 
 ### replacing
 
@@ -163,4 +163,4 @@ Does not account for day or sub-minute differences. This means that "00:00" of t
 TimeOfDay replacing({int? hour, int? minute})
 ```
 
-Returns a new TimeOfDay with the hour and/or minute replaced.
+返回一个替换了 hour 和/或 minute 后的新 TimeOfDay。

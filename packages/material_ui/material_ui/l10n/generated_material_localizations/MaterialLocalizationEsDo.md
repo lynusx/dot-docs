@@ -3,7 +3,7 @@ title: MaterialLocalizationEsDo
 slug: MaterialLocalizationEsDo-class
 ---
 
-The translations for Spanish Castilian, as used in the Dominican Republic (`es_DO`).
+西班牙语（卡斯蒂利亚语，多米尼加共和国使用）（`es_DO`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEsDo({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian, as used in the Dominican Republic.
+创建西班牙语（卡斯蒂利亚语，多米尼加共和国使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

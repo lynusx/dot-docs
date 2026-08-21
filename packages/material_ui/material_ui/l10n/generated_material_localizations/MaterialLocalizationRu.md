@@ -3,7 +3,7 @@ title: MaterialLocalizationRu
 slug: MaterialLocalizationRu-class
 ---
 
-The translations for Russian (`ru`).
+俄语（`ru`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationRu({
 })
 ```
 
-Create an instance of the translation bundle for Russian.
+创建俄语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

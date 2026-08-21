@@ -8,6 +8,6 @@ typedef PopupMenuItemBuilder<T> =
     List<PopupMenuEntry<T>> Function(BuildContext context)
 ```
 
-Signature used by [PopupMenuButton] to lazily construct the items shown when the button is pressed.
+[PopupMenuButton] 用于在按钮被按下时惰性构建所显示菜单项的函数签名。
 
-Used by [PopupMenuButton.itemBuilder].
+由 [PopupMenuButton.itemBuilder] 使用。

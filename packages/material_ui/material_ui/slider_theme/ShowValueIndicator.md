@@ -3,35 +3,35 @@ title: ShowValueIndicator
 slug: ShowValueIndicator-enum
 ---
 
-Describes the conditions under which the value indicator on a [Slider] will be shown. Used in [Slider.showValueIndicator] and [SliderThemeData.showValueIndicator].
+描述 [Slider] 上的数值指示器在何种条件下显示。用于 [Slider.showValueIndicator] 和 [SliderThemeData.showValueIndicator]。
 
-See also:
+另请参阅：
 
-- [Slider], a Material Design slider widget.
-- [SliderThemeData], which describes the actual configuration of a slider theme.
+- [Slider]，一个 Material Design 滑块组件。
+- [SliderThemeData]，用于描述滑块主题的实际配置。
 
 ## 枚举值
 
 ### onlyForDiscrete
 
-The value indicator will only be shown while dragging for discrete sliders (sliders where [Slider.divisions] is non-null).
+仅在拖动离散型滑块（即 [Slider.divisions] 非空的滑块）时显示数值指示器。
 
 ### onlyForContinuous
 
-The value indicator will only be shown while dragging for continuous sliders (sliders where [Slider.divisions] is null).
+仅在拖动连续型滑块（即 [Slider.divisions] 为空的滑块）时显示数值指示器。
 
 ### always
 
-The value indicator is shown while dragging.
+拖动时显示数值指示器。
 
 ### onDrag
 
-The value indicator is shown while dragging.
+拖动时显示数值指示器。
 
 ### alwaysVisible
 
-The value indicator is always displayed as long as the slider has a [Slider.onChanged] callback.
+只要滑块具有 [Slider.onChanged] 回调，就始终显示数值指示器。
 
 ### never
 
-The value indicator will never be shown.
+永不显示数值指示器。

@@ -3,7 +3,7 @@ title: MaterialLocalizationEnIn
 slug: MaterialLocalizationEnIn-class
 ---
 
-The translations for English, as used in India (`en_IN`).
+英语（印度使用）（`en_IN`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEnIn({
 })
 ```
 
-Create an instance of the translation bundle for English, as used in India.
+创建英语（印度使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

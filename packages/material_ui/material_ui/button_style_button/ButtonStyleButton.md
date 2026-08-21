@@ -3,18 +3,18 @@ title: ButtonStyleButton
 slug: ButtonStyleButton-class
 ---
 
-The base [StatefulWidget] class for buttons whose style is defined by a [ButtonStyle] object.
+样式由 [ButtonStyle] 对象定义的按钮所使用的基础 [StatefulWidget] 类。
 
-Concrete subclasses must override [defaultStyleOf] and [themeStyleOf].
+具体的子类必须重写 [defaultStyleOf] 和 [themeStyleOf]。
 
-See also:
+另请参阅：
 
-- [ElevatedButton], a filled button whose material elevates when pressed.
-- [FilledButton], a filled button that doesn't elevate when pressed.
-- [FilledButton.tonal], a filled button variant that uses a secondary fill color.
-- [OutlinedButton], a button with an outlined border and no fill color.
-- [TextButton], a button with no outline or fill color.
-- <https://m3.material.io/components/buttons/overview>, an overview of each of the Material Design button types and how they should be used in designs.
+- [ElevatedButton]，一个填充按钮，其 Material 在被按下时会产生高度提升效果。
+- [FilledButton]，一个填充按钮，按下时不会产生高度提升效果。
+- [FilledButton.tonal]，一种使用次要填充颜色的填充按钮变体。
+- [OutlinedButton]，一个带有描边边框、没有填充颜色的按钮。
+- [TextButton]，一个没有边框和填充颜色的按钮。
+- <https://m3.material.io/components/buttons/overview>，概述了各类 Material Design 按钮类型及其在设计中的使用方式。
 
 ## 构造函数
 
@@ -39,7 +39,7 @@ const ButtonStyleButton({
 })
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 静态方法
 
@@ -49,9 +49,9 @@ Abstract const constructor. This constructor enables subclasses to provide const
 WidgetStateProperty<T>? allOrNull(T? value)
 ```
 
-Returns null if [value] is null, otherwise `WidgetStatePropertyAll<T>(value)`.
+如果 [value] 为空则返回 null，否则返回 `WidgetStatePropertyAll<T>(value)`。
 
-A convenience method for subclasses.
+这是一个供子类使用的便捷方法。
 
 ### defaultColor
 
@@ -62,9 +62,9 @@ WidgetStateProperty<Color?>? defaultColor(
 )
 ```
 
-Returns null if [enabled] and [disabled] are null. Otherwise, returns a [WidgetStateProperty] that resolves to [disabled] when [WidgetState.disabled] is active, and [enabled] otherwise.
+如果 [enabled] 和 [disabled] 均为空则返回 null。否则返回一个 [WidgetStateProperty]，当 [WidgetState.disabled] 处于激活状态时解析为 [disabled]，其他情况下解析为 [enabled]。
 
-A convenience method for subclasses.
+这是一个供子类使用的便捷方法。
 
 ### scaledPadding
 
@@ -77,16 +77,16 @@ EdgeInsetsGeometry scaledPadding(
 )
 ```
 
-A convenience method used by subclasses in the framework, that returns an interpolated value based on the [fontSizeMultiplier] parameter:
+框架内子类使用的一个便捷方法，根据 [fontSizeMultiplier] 参数返回一个插值：
 
-- 0 - 1 [geometry1x]
-- 1 - 2 lerp([geometry1x], [geometry2x], [fontSizeMultiplier] - 1)
-- 2 - 3 lerp([geometry2x], [geometry3x], [fontSizeMultiplier] - 2)
-- otherwise [geometry3x]
+- 0 - 1：[geometry1x]
+- 1 - 2：lerp([geometry1x]、[geometry2x]、[fontSizeMultiplier] - 1)
+- 2 - 3：lerp([geometry2x]、[geometry3x]、[fontSizeMultiplier] - 2)
+- 其他情况：[geometry3x]
 
-This method is used by the framework for estimating the default paddings to use on a button with a text label, when the system text scaling setting changes. It's usually supplied with empirical [geometry1x], [geometry2x], [geometry3x] values adjusted for different system text scaling values, when the unscaled font size is set to 14.0 (the default [TextTheme.labelLarge] value).
+当系统文字缩放设置发生变化时，框架使用此方法估算带有文本标签的按钮应使用的默认内边距。通常会为此方法提供针对不同系统文字缩放值、经过实测调整后的 [geometry1x]、[geometry2x]、[geometry3x] 值，此时未缩放的字号设为 14.0（即 [TextTheme.labelLarge] 的默认值）。
 
-The `fontSizeMultiplier` argument, for historical reasons, is the default font size specified in the [ButtonStyle], scaled by the ambient font scaler, then divided by 14.0 (the default font size used in buttons).
+由于历史原因，`fontSizeMultiplier` 参数是 [ButtonStyle] 中指定的默认字号，经环境字号缩放器缩放后，再除以 14.0（按钮中使用的默认字号）所得的值。
 
 ## 实例属性
 
@@ -96,7 +96,7 @@ The `fontSizeMultiplier` argument, for historical reasons, is the default font s
 
 ### child
 
-Typically the button's label.
+通常是按钮的标签。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
@@ -104,14 +104,14 @@ Typically the button's label.
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none] unless [ButtonStyle.backgroundBuilder] or [ButtonStyle.foregroundBuilder] is specified. In those cases the default is [Clip.antiAlias].
+默认为 [Clip.none]，除非指定了 [ButtonStyle.backgroundBuilder] 或 [ButtonStyle.foregroundBuilder]。在这些情况下，默认值为 [Clip.antiAlias]。
 
 ### enabled
 
 no setter
-Whether the button is enabled or disabled.
+按钮是启用还是禁用。
 
-Buttons are disabled by default. To enable a button, set its [onPressed] or [onLongPress] properties to a non-null value.
+按钮默认是禁用的。要启用按钮，需将其 [onPressed] 或 [onLongPress] 属性设置为非空值。
 
 ### focusNode
 
@@ -123,43 +123,43 @@ Buttons are disabled by default. To enable a button, set its [onPressed] or [onL
 
 ### isSemanticButton
 
-Determine whether this subtree represents a button.
+确定此子树是否表示一个按钮。
 
-If this is null, the screen reader will not announce "button" when this is focused. This is useful for [MenuItemButton] and [SubmenuButton] when we traverse the menu system.
+如果为空，屏幕阅读器在此组件获得焦点时不会读出"button"。这在遍历菜单系统时，对 [MenuItemButton] 和 [SubmenuButton] 很有用。
 
-Defaults to true.
+默认为 true。
 
 ### onFocusChange
 
-Handler called when the focus changes.
+焦点发生变化时调用的处理程序。
 
-Called with true if this widget's node gains focus, and false if it loses focus.
+当此组件的节点获得焦点时，以 true 调用；失去焦点时，以 false 调用。
 
 ### onHover
 
-Called when a pointer enters or exits the button response area.
+指针进入或离开按钮响应区域时调用。
 
-The value passed to the callback is true if a pointer has entered this part of the material and false if a pointer has exited this part of the material.
+如果指针进入了此部分 material，传给回调的值为 true；如果指针离开了此部分 material，则为 false。
 
 ### onLongPress
 
-Called when the button is long-pressed.
+按钮被长按时调用。
 
-If this callback and [onPressed] are null, then the button will be disabled.
+如果此回调和 [onPressed] 均为空，按钮将被禁用。
 
-See also:
+另请参阅：
 
-- [enabled], which is true if the button is enabled.
+- [enabled]，按钮启用时为 true。
 
 ### onPressed
 
-Called when the button is tapped or otherwise activated.
+按钮被点击或以其他方式激活时调用。
 
-If this callback and [onLongPress] are null, then the button will be disabled.
+如果此回调和 [onLongPress] 均为空，按钮将被禁用。
 
-See also:
+另请参阅：
 
-- [enabled], which is true if the button is enabled.
+- [enabled]，按钮启用时为 true。
 
 ### statesController
 
@@ -167,19 +167,19 @@ See also:
 
 ### style
 
-Customizes this button's appearance.
+自定义此按钮的外观。
 
-Non-null properties of this style override the corresponding properties in [themeStyleOf] and [defaultStyleOf]. [WidgetStateProperty]s that resolve to non-null values will similarly override the corresponding [WidgetStateProperty]s in [themeStyleOf] and [defaultStyleOf].
+此样式中非空的属性会覆盖 [themeStyleOf] 和 [defaultStyleOf] 中对应的属性。解析为非空值的 [WidgetStateProperty] 同样会覆盖 [themeStyleOf] 和 [defaultStyleOf] 中对应的 [WidgetStateProperty]。
 
-Null by default.
+默认为空。
 
 ### tooltip
 
-Text that describes the action that will occur when the button is pressed or hovered over.
+描述按下或悬停在按钮上时将发生的操作的文本。
 
-This text is displayed when the user long-presses or hovers over the button in a tooltip. This string is also used for accessibility.
+当用户长按或悬停在按钮上时，此文本会以工具提示（tooltip）的形式显示。此字符串也用于无障碍访问。
 
-If null, the button will not display a tooltip.
+如果为空，按钮将不显示工具提示。
 
 ## 实例方法
 
@@ -189,23 +189,23 @@ If null, the button will not display a tooltip.
 ButtonStyle defaultStyleOf(BuildContext context)
 ```
 
-Returns a [ButtonStyle] that's based primarily on the [Theme]'s [ThemeData.textTheme] and [ThemeData.colorScheme], but has most values filled out (non-null).
+返回一个 [ButtonStyle]，它主要基于 [Theme] 的 [ThemeData.textTheme] 和 [ThemeData.colorScheme]，但大多数值都已填充（非空）。
 
-The returned style can be overridden by the [style] parameter and by the style returned by [themeStyleOf] that some button-specific themes like [TextButtonTheme] or [ElevatedButtonTheme] override. For example the default style of the [TextButton] subclass can be overridden with its [TextButton.style] constructor parameter, or with a [TextButtonTheme].
+返回的样式可以被 [style] 参数覆盖，也可以被 [themeStyleOf] 返回的样式覆盖——某些按钮特定的主题（如 [TextButtonTheme] 或 [ElevatedButtonTheme]）会重写 [themeStyleOf]。例如，[TextButton] 子类的默认样式可以通过其 [TextButton.style] 构造函数参数覆盖，也可以通过 [TextButtonTheme] 覆盖。
 
-Concrete button subclasses should return a [ButtonStyle] with as many non-null properties as possible, where all of the non-null [WidgetStateProperty] properties resolve to non-null values.
+具体的按钮子类应返回一个非空属性尽可能多的 [ButtonStyle]，且其中所有非空的 [WidgetStateProperty] 属性都应解析为非空值。
 
-## Properties that can be null
+## 可以为空的属性
 
-Some properties, like [ButtonStyle.fixedSize] would override other values in the same [ButtonStyle] if set, so they are allowed to be null. Here is a summary of properties that are allowed to be null when returned in the [ButtonStyle] returned by this function, an why:
+有些属性（如 [ButtonStyle.fixedSize]）如果被设置，会覆盖同一个 [ButtonStyle] 中的其他值，因此允许为空。以下是此函数返回的 [ButtonStyle] 中允许为空的属性汇总，以及原因：
 
-- [ButtonStyle.fixedSize] because it would override other values in the same [ButtonStyle], like [ButtonStyle.maximumSize].
-- [ButtonStyle.side] because null is a valid value for a button that has no side. [OutlinedButton] returns a non-null default for this, however.
-- [ButtonStyle.backgroundBuilder] and [ButtonStyle.foregroundBuilder] because they would override the [ButtonStyle.foregroundColor] and [ButtonStyle.backgroundColor] of the same [ButtonStyle].
+- [ButtonStyle.fixedSize]，因为它会覆盖同一个 [ButtonStyle] 中的其他值，例如 [ButtonStyle.maximumSize]。
+- [ButtonStyle.side]，因为对于没有边框的按钮，null 是一个有效值。不过 [OutlinedButton] 会为此返回一个非空的默认值。
+- [ButtonStyle.backgroundBuilder] 和 [ButtonStyle.foregroundBuilder]，因为它们会覆盖同一个 [ButtonStyle] 中的 [ButtonStyle.foregroundColor] 和 [ButtonStyle.backgroundColor]。
 
-See also:
+另请参阅：
 
-- [themeStyleOf], returns the ButtonStyle of this button's component theme.
+- [themeStyleOf]，返回此按钮所属组件主题的 ButtonStyle。
 
 ### themeStyleOf
 
@@ -213,12 +213,13 @@ See also:
 ButtonStyle? themeStyleOf(BuildContext context)
 ```
 
-Returns the ButtonStyle that belongs to the button's component theme.
+返回属于按钮所属组件主题的 ButtonStyle。
 
-The returned style can be overridden by the [style] parameter.
+返回的样式可以被 [style] 参数覆盖。
 
-Concrete button subclasses should return the ButtonStyle for the nearest subclass-specific inherited theme, and if no such theme exists, then the same value from the overall [Theme].
+具体的按钮子类应返回最近的、特定于该子类的继承主题所对应的 ButtonStyle；如果不存在这样的主题，则返回整体 [Theme] 中的相应值。
 
-See also:
+另请参阅：
 
-- [defaultStyleOf], Returns the default [ButtonStyle] for this button.
+- [defaultStyleOf]，返回此按钮的默认 [ButtonStyle]。
+</content>

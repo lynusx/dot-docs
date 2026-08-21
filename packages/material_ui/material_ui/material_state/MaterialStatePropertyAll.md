@@ -12,8 +12,8 @@ slug: MaterialStatePropertyAll-typedef
 typedef MaterialStatePropertyAll<T> = WidgetStatePropertyAll<T>
 ```
 
-Convenience class for creating a [MaterialStateProperty] that resolves to the given value for all states.
+一个便捷类，用于创建在所有状态下都解析为给定值的 [MaterialStateProperty]。
 
-See also:
+另请参阅：
 
-- [WidgetStatePropertyAll], the non-Material version that can be used interchangeably with `MaterialStatePropertyAll`.
+- [WidgetStatePropertyAll]，非 Material 版本，可与 `MaterialStatePropertyAll` 互换使用。

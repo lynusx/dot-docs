@@ -3,15 +3,15 @@ title: AnimatedIcon
 slug: AnimatedIcon-class
 ---
 
-Shows an animated icon at a given animation [progress].
+在给定的动画进度 [progress] 处显示一个动画图标。
 
-The available icons are specified in [AnimatedIcons].
+可用的图标在 [AnimatedIcons] 中指定。
 
-Learn more about [AnimatedIcon] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=pJcbh8pbvJs).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=pJcbh8pbvJs)上了解更多关于 [AnimatedIcon] 的信息。
 
 <callout-box>
 
-This example shows how to create an animated icon. The icon is animated forward and reverse in a loop.
+此示例展示了如何创建一个动画图标。该图标会在循环中正向和反向播放动画。
 
 {@macro material_ui.dartpad_guide}
 
@@ -19,9 +19,9 @@ This example shows how to create an animated icon. The icon is animated forward 
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Icons], for the list of available static Material Icons.
+- [Icons]，包含可用的静态 Material 图标列表。
 
 ## 构造函数
 
@@ -39,60 +39,61 @@ const AnimatedIcon({
 })
 ```
 
-Creates an AnimatedIcon.
+创建一个 AnimatedIcon。
 
-The [size] and [color] default to the value given by the current [IconTheme].
+[size] 和 [color] 默认使用当前 [IconTheme] 给定的值。
 
 ## 实例属性
 
 ### color
 
-The color to use when drawing the icon.
+绘制图标时使用的颜色。
 
-Defaults to the current [IconTheme] color, if any.
+默认使用当前 [IconTheme] 的颜色（如果有的话）。
 
-The given color will be adjusted by the opacity of the current [IconTheme], if any.
+如果当前 [IconTheme] 存在，给定的颜色会按其不透明度进行调整。
 
-In material apps, if there is a [Theme] without any [IconTheme]s specified, icon colors default to white if the theme is dark and black if the theme is light.
+在 Material 应用中，如果存在一个未指定任何 [IconTheme] 的 [Theme]，那么图标颜色在深色主题下默认为白色，在浅色主题下默认为黑色。
 
-If no [IconTheme] and no [Theme] is specified, icons will default to black.
+如果既没有指定 [IconTheme] 也没有指定 [Theme]，图标将默认为黑色。
 
-See [Theme] to set the current theme and [ThemeData.brightness] for setting the current theme's brightness.
+参阅 [Theme] 以设置当前主题，参阅 [ThemeData.brightness] 以设置当前主题的亮度。
 
 ### icon
 
-The icon to display. Available icons are listed in [AnimatedIcons].
+要显示的图标。可用的图标列在 [AnimatedIcons] 中。
 
 ### progress
 
-The animation progress for the animated icon.
+动画图标的动画进度。
 
-The value is clamped to be between 0 and 1.
+该值会被限制在 0 到 1 之间。
 
-This determines the actual frame that is displayed.
+它决定了实际显示的帧。
 
 ### semanticLabel
 
-Semantic label for the icon.
+图标的语义标签。
 
-Announced by assistive technologies (e.g TalkBack/VoiceOver). This label does not show in the UI.
+会被辅助技术（例如 TalkBack/VoiceOver）读出。此标签不会在界面上显示。
 
-See also:
+另请参阅：
 
-- [SemanticsProperties.label], which is set to [semanticLabel] in the underlying [Semantics] widget.
+- [SemanticsProperties.label]，在底层的 [Semantics] 组件中会被设置为 [semanticLabel]。
 
 ### size
 
-The size of the icon in logical pixels.
+图标的大小，单位为逻辑像素。
 
-Icons occupy a square with width and height equal to size.
+图标占据一个宽高均等于 size 的正方形区域。
 
-Defaults to the current [IconTheme] size.
+默认使用当前 [IconTheme] 的大小。
 
 ### textDirection
 
-The text direction to use for rendering the icon.
+用于渲染图标的文本方向。
 
-If this is null, the ambient [Directionality] is used instead.
+如果为 null，则改用环境中的 [Directionality]。
 
-If the text direction is [TextDirection.rtl], the icon will be mirrored horizontally (e.g back arrow will point right).
+如果文本方向为 [TextDirection.rtl]，图标将被水平镜像（例如返回箭头会指向右侧）。
+</content>

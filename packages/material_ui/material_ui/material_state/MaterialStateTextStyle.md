@@ -12,18 +12,18 @@ slug: MaterialStateTextStyle-typedef
 typedef MaterialStateTextStyle = WidgetStateTextStyle
 ```
 
-Defines a [TextStyle] that is also a [MaterialStateProperty].
+定义一个同时也是 [MaterialStateProperty] 的 [TextStyle]。
 
-This class exists to enable widgets with [TextStyle] valued properties to also accept [MaterialStateProperty<TextStyle>] values. A material state text style property represents a text style which depends on a widget's "interactive state". This state is represented as a [Set] of [MaterialState]s, like [MaterialState.pressed], [MaterialState.focused] and [MaterialState.hovered].
+此类的存在是为了让具有 [TextStyle] 类型属性的组件也能接受 [MaterialStateProperty<TextStyle>] 类型的值。Material 状态文本样式属性表示一种取决于组件"交互状态"的文本样式。该状态用一组 [MaterialState]（[Set]）表示，例如 [MaterialState.pressed]、[MaterialState.focused] 和 [MaterialState.hovered]。
 
-[MaterialStateTextStyle] should only be used with widgets that document their support, like [InputDecoration.labelStyle].
+[MaterialStateTextStyle] 只应用于文档中明确支持它的组件，例如 [InputDecoration.labelStyle]。
 
-To use a [MaterialStateTextStyle], you can either: 1. Create a subclass of [MaterialStateTextStyle] and implement the abstract `resolve` method. 2. Use [MaterialStateTextStyle.resolveWith] and pass in a callback that will be used to resolve the color in the given states.
+要使用 [MaterialStateTextStyle]，可以选择：1. 创建 [MaterialStateTextStyle] 的子类并实现抽象方法 `resolve`。2. 使用 [MaterialStateTextStyle.resolveWith]，并传入一个用于在给定状态下解析颜色的回调函数。
 
-If a [MaterialStateTextStyle] is used for a property or a parameter that doesn't support resolving [MaterialStateProperty<TextStyle>]s, then its default color value will be used for all states.
+如果将 [MaterialStateTextStyle] 用于不支持解析 [MaterialStateProperty<TextStyle>] 的属性或参数，那么在所有状态下都会使用其默认颜色值。
 
-To define a `const` [MaterialStateTextStyle], you'll need to extend [MaterialStateTextStyle] and override its [resolve] method. You'll also need to provide a `defaultValue` to the super constructor, so that we can know at compile-time what its default color is.
+要定义一个 `const` 的 [MaterialStateTextStyle]，需要继承 [MaterialStateTextStyle] 并重写其 [resolve] 方法，同时还需要向父类构造函数提供一个 `defaultValue`，以便在编译期就能确定其默认颜色。
 
-See also:
+另请参阅：
 
-- [WidgetStateTextStyle], the non-Material version that can be used interchangeably with `MaterialStateTextStyle`.
+- [WidgetStateTextStyle]，非 Material 版本，可与 `MaterialStateTextStyle` 互换使用。

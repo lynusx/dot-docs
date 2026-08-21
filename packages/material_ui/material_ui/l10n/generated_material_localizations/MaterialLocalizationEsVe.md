@@ -3,7 +3,7 @@ title: MaterialLocalizationEsVe
 slug: MaterialLocalizationEsVe-class
 ---
 
-The translations for Spanish Castilian, as used in Venezuela (`es_VE`).
+西班牙语（卡斯蒂利亚语，委内瑞拉使用）（`es_VE`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEsVe({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian, as used in Venezuela.
+创建西班牙语（卡斯蒂利亚语，委内瑞拉使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

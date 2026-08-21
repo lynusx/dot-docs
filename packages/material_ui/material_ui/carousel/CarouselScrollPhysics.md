@@ -3,14 +3,14 @@ title: CarouselScrollPhysics
 slug: CarouselScrollPhysics-class
 ---
 
-Scroll physics used by a [CarouselView].
+[CarouselView] 使用的滚动物理效果。
 
-These physics cause the carousel item to snap to item boundaries.
+这种物理效果会使轮播项目吸附到项目边界。
 
-See also:
+另请参阅：
 
-- [ScrollPhysics], the base class which defines the API for scrolling physics.
-- [PageScrollPhysics], scroll physics used by a [PageView].
+- [ScrollPhysics]，定义滚动物理效果 API 的基类。
+- [PageScrollPhysics]，[PageView] 使用的滚动物理效果。
 
 ## 构造函数
 
@@ -20,4 +20,4 @@ See also:
 const CarouselScrollPhysics({super.parent})
 ```
 
-Creates physics for a [CarouselView].
+为 [CarouselView] 创建物理效果。

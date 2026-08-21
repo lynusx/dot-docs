@@ -3,17 +3,17 @@ title: SnackBarThemeData
 slug: SnackBarThemeData-class
 ---
 
-Customizes default property values for [SnackBar] widgets.
+自定义 [SnackBar] 组件的默认属性值。
 
-Descendant widgets obtain the current [SnackBarThemeData] object using [SnackBarTheme.of]. Instances of [SnackBarThemeData] can be customized with [SnackBarThemeData.copyWith].
+后代组件通过 [SnackBarTheme.of] 获取当前的 [SnackBarThemeData] 对象。可以使用 [SnackBarThemeData.copyWith] 自定义 [SnackBarThemeData] 实例。
 
-Typically a [SnackBarThemeData] is specified as part of the overall [Theme] with [ThemeData.snackBarTheme]. The default for [ThemeData.snackBarTheme] provides all `null` properties.
+通常，[SnackBarThemeData] 会通过 [ThemeData.snackBarTheme] 作为整体 [Theme] 的一部分来指定。[ThemeData.snackBarTheme] 的默认值将所有属性都设为 `null`。
 
-All [SnackBarThemeData] properties are `null` by default. When null, the [SnackBar] will provide its own defaults.
+所有 [SnackBarThemeData] 属性默认均为 `null`。当为 null 时，[SnackBar] 会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，描述应用整体主题信息的类。
 
 ## 构造函数
 
@@ -39,9 +39,9 @@ const SnackBarThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.snackBarTheme].
+创建一个可用于 [ThemeData.snackBarTheme] 的主题。
 
-The [elevation] must be null or non-negative.
+[elevation] 必须为 null 或非负值。
 
 ## 静态方法
 
@@ -55,7 +55,7 @@ SnackBarThemeData lerp(
 )
 ```
 
-Linearly interpolate between two SnackBar Themes.
+在两个 SnackBar 主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -63,93 +63,93 @@ Linearly interpolate between two SnackBar Themes.
 
 ### actionBackgroundColor
 
-Overrides default value for [SnackBarAction.backgroundColor].
+覆盖 [SnackBarAction.backgroundColor] 的默认值。
 
-If null, [SnackBarAction] falls back to [Colors.transparent].
+如果为 null，[SnackBarAction] 会回退使用 [Colors.transparent]。
 
 ### actionOverflowThreshold
 
-Overrides the default value for [SnackBar.actionOverflowThreshold].
+覆盖 [SnackBar.actionOverflowThreshold] 的默认值。
 
-Must be a value between 0 and 1, if present.
+如果提供，必须是 0 到 1 之间的值。
 
 ### actionTextColor
 
-Overrides the default value for [SnackBarAction.textColor].
+覆盖 [SnackBarAction.textColor] 的默认值。
 
-If null, [SnackBarAction] defaults to [ColorScheme.secondary] of [ThemeData.colorScheme].
+如果为 null，[SnackBarAction] 默认使用 [ThemeData.colorScheme] 的 [ColorScheme.secondary]。
 
 ### backgroundColor
 
-Overrides the default value for [SnackBar.backgroundColor].
+覆盖 [SnackBar.backgroundColor] 的默认值。
 
-If null, [SnackBar] defaults to dark grey: `Color(0xFF323232)`.
+如果为 null，[SnackBar] 默认使用深灰色：`Color(0xFF323232)`。
 
 ### behavior
 
-Overrides the default value for [SnackBar.behavior].
+覆盖 [SnackBar.behavior] 的默认值。
 
-If null, [SnackBar] will default to [SnackBarBehavior.fixed].
+如果为 null，[SnackBar] 默认使用 [SnackBarBehavior.fixed]。
 
 ### closeIconColor
 
-Overrides the default value for [SnackBar.closeIconColor].
+覆盖 [SnackBar.closeIconColor] 的默认值。
 
-This value is only used if [showCloseIcon] is true.
+此值仅在 [showCloseIcon] 为 true 时使用。
 
 ### contentTextStyle
 
-Used to configure the [DefaultTextStyle] for the [SnackBar.content] widget.
+用于配置 [SnackBar.content] 组件的 [DefaultTextStyle]。
 
-If null, [SnackBar] defines its default.
+如果为 null，[SnackBar] 会定义自己的默认值。
 
 ### disabledActionBackgroundColor
 
-Overrides default value for [SnackBarAction.disabledBackgroundColor].
+覆盖 [SnackBarAction.disabledBackgroundColor] 的默认值。
 
-If null, [SnackBarAction] falls back to [Colors.transparent].
+如果为 null，[SnackBarAction] 会回退使用 [Colors.transparent]。
 
 ### disabledActionTextColor
 
-Overrides the default value for [SnackBarAction.disabledTextColor].
+覆盖 [SnackBarAction.disabledTextColor] 的默认值。
 
-If null, [SnackBarAction] defaults to [ColorScheme.onSurface] with its opacity set to 0.30 if the [Theme]'s brightness is [Brightness.dark], 0.38 otherwise.
+如果为 null，[SnackBarAction] 默认使用 [ColorScheme.onSurface]，当 [Theme] 的明暗模式为 [Brightness.dark] 时不透明度设为 0.30，否则设为 0.38。
 
 ### dismissDirection
 
-Overrides the default value for [SnackBar.dismissDirection].
+覆盖 [SnackBar.dismissDirection] 的默认值。
 
-If null, [SnackBar] will default to [DismissDirection.down].
+如果为 null，[SnackBar] 默认使用 [DismissDirection.down]。
 
 ### elevation
 
-Overrides the default value for [SnackBar.elevation].
+覆盖 [SnackBar.elevation] 的默认值。
 
-If null, [SnackBar] uses a default of 6.0.
+如果为 null，[SnackBar] 使用默认值 6.0。
 
 ### insetPadding
 
-Overrides the default value for [SnackBar.margin].
+覆盖 [SnackBar.margin] 的默认值。
 
-This value is only used when [behavior] is [SnackBarBehavior.floating].
+此值仅在 [behavior] 为 [SnackBarBehavior.floating] 时使用。
 
 ### shape
 
-Overrides the default value for [SnackBar.shape].
+覆盖 [SnackBar.shape] 的默认值。
 
-If null, [SnackBar] provides different defaults depending on the [SnackBarBehavior]. For [SnackBarBehavior.fixed], no overriding shape is specified, so the [SnackBar] is rectangular. For [SnackBarBehavior.floating], it uses a [RoundedRectangleBorder] with a circular corner radius of 4.0.
+如果为 null，[SnackBar] 会根据 [SnackBarBehavior] 提供不同的默认值。对于 [SnackBarBehavior.fixed]，不指定覆盖形状，因此 [SnackBar] 为矩形；对于 [SnackBarBehavior.floating]，则使用圆角半径为 4.0 的 [RoundedRectangleBorder]。
 
 ### showCloseIcon
 
-Overrides the default value for [SnackBar.showCloseIcon].
+覆盖 [SnackBar.showCloseIcon] 的默认值。
 
-Whether to show an optional "Close" icon.
+是否显示一个可选的"关闭"图标。
 
 ### width
 
-Overrides the default value for [SnackBar.width].
+覆盖 [SnackBar.width] 的默认值。
 
-If this property is null, then the snack bar will take up the full device width less the margin. This value is only used when [behavior] is [SnackBarBehavior.floating].
+如果此属性为 null，则 snack bar 会占用设备的全部宽度减去外边距。此值仅在 [behavior] 为 [SnackBarBehavior.floating] 时使用。
 
 ## 实例方法
 
@@ -175,4 +175,4 @@ SnackBarThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。

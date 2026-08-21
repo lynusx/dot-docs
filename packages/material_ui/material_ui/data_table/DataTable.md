@@ -3,23 +3,23 @@ title: DataTable
 slug: DataTable-class
 ---
 
-A data table that follows the [Material 2](https://material.io/go/design-data-tables) design specification.
+一个遵循 [Material 2](https://material.io/go/design-data-tables) 设计规范的数据表格。
 
-Learn more about [DataTable] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=ktTajqbhIcY).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=ktTajqbhIcY)上了解更多关于 [DataTable] 的信息。
 
-## Performance considerations
+## 性能考量
 
-Columns are sized automatically based on the table's contents. It's expensive to display large amounts of data with this widget, since it must be measured twice: once to negotiate each column's dimensions, and again when the table is laid out.
+列宽会根据表格内容自动确定。使用此组件展示大量数据的开销较大,因为其内容必须测量两次:一次用于协商各列的尺寸,另一次是在表格布局时。
 
-A [SingleChildScrollView] mounts and paints the entire child, even when only some of it is visible. For a table that effectively handles large amounts of data, here are some other options to consider:
+[SingleChildScrollView] 会挂载并绘制其整个子组件,即使只有一部分可见。对于需要高效处理大量数据的表格,可考虑以下其他方案:
 
-- `TableView`, a widget from the [two_dimensional_scrollables](https://pub.dev/packages/two_dimensional_scrollables) package.
-- [PaginatedDataTable], which automatically splits the data into multiple pages.
-- [CustomScrollView], for greater control over scrolling effects.
+- `TableView`,来自 [two_dimensional_scrollables](https://pub.dev/packages/two_dimensional_scrollables) 包的一个组件。
+- [PaginatedDataTable],可自动将数据拆分为多页。
+- [CustomScrollView],可对滚动效果进行更精细的控制。
 
 <callout-box>
 
-This sample shows how to display a [DataTable] with three columns: name, age, and role. The columns are defined by three [DataColumn] objects. The table contains three rows of data for three example users, the data for which is defined by three [DataRow] objects.
+此示例展示了如何显示一个包含姓名、年龄和角色三列的 [DataTable]。这三列由三个 [DataColumn] 对象定义。该表格包含三行数据,分别对应三个示例用户,数据由三个 [DataRow] 对象定义。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/data_table.png)
 
@@ -31,7 +31,7 @@ This sample shows how to display a [DataTable] with three columns: name, age, an
 
 <callout-box>
 
-This sample shows how to display a [DataTable] with alternate colors per row, and a custom color for when the row is selected.
+此示例展示了如何为 [DataTable] 的各行设置交替颜色,并为选中行设置自定义颜色。
 
 {@macro material_ui.dartpad_guide}
 
@@ -39,15 +39,15 @@ This sample shows how to display a [DataTable] with alternate colors per row, an
 
 </callout-box>
 
-[DataTable] can be sorted on the basis of any column in [columns] in ascending or descending order. If [sortColumnIndex] is non-null, then the table will be sorted by the values in the specified column. The boolean [sortAscending] flag controls the sort order.
+[DataTable] 可以基于 [columns] 中的任意一列按升序或降序排序。如果 [sortColumnIndex] 非 null,表格将按指定列的值排序。布尔值 [sortAscending] 用于控制排序方向。
 
-See also:
+另请参阅:
 
-- [DataColumn], which describes a column in the data table.
-- [DataRow], which contains the data for a row in the data table.
-- [DataCell], which contains the data for a single cell in the data table.
-- [PaginatedDataTable], which shows part of the data in a data table and provides controls for paging through the remainder of the data.
-- `TableView` from the [two_dimensional_scrollables](https://pub.dev/packages/two_dimensional_scrollables) package, for displaying large amounts of data without pagination.
+- [DataColumn],描述数据表格中的一列。
+- [DataRow],包含数据表格中一行的数据。
+- [DataCell],包含数据表格中单个单元格的数据。
+- [PaginatedDataTable],在数据表格中显示部分数据,并提供分页浏览剩余数据的控件。
+- 来自 [two_dimensional_scrollables](https://pub.dev/packages/two_dimensional_scrollables) 包的 `TableView`,用于无需分页即可显示大量数据。
 - <https://material.io/go/design-data-tables>
 
 ## 构造函数
@@ -86,63 +86,63 @@ DataTable({
 })
 ```
 
-Creates a widget describing a data table.
+创建一个描述数据表格的组件。
 
-The [columns] argument must be a list of as many [DataColumn] objects as the table is to have columns, ignoring the leading checkbox column if any. The [columns] argument must have a length greater than zero.
+[columns] 参数必须是一个 [DataColumn] 对象列表,数量与表格要拥有的列数相同(不含前置的复选框列)。[columns] 参数的长度必须大于零。
 
-The [rows] argument must be a list of as many [DataRow] objects as the table is to have rows, ignoring the leading heading row that contains the column headings (derived from the [columns] argument). There may be zero rows, but the rows argument must not be null.
+[rows] 参数必须是一个 [DataRow] 对象列表,数量与表格要拥有的行数相同(不含包含列标题的标题行,该标题行由 [columns] 参数推导得出)。行数可以为零,但 rows 参数本身不能为 null。
 
-Each [DataRow] object in [rows] must have as many [DataCell] objects in the [DataRow.cells] list as the table has columns.
+[rows] 中的每个 [DataRow] 对象,其 [DataRow.cells] 列表中的 [DataCell] 对象数量必须与表格的列数一致。
 
-If the table is sorted, the column that provides the current primary key should be specified by index in [sortColumnIndex], 0 meaning the first column in [columns], 1 being the next one, and so forth.
+如果表格已排序,应通过索引在 [sortColumnIndex] 中指定提供当前主排序键的列,0 表示 [columns] 中的第一列,1 表示下一列,依此类推。
 
-The actual sort order can be specified using [sortAscending]; if the sort order is ascending, this should be true (the default), otherwise it should be false.
+实际的排序方向可通过 [sortAscending] 指定;如果排序方向为升序,该值应为 true(默认值),否则应为 false。
 
 ## 实例属性
 
 ### border
 
-The style to use when painting the boundary and interior divisions of the table.
+绘制表格边界及内部分隔线时使用的样式。
 
 ### checkboxHorizontalMargin
 
 {@template material_ui.dataTable.checkboxHorizontalMargin}
-Horizontal margin around the checkbox, if it is displayed.
+复选框(如果显示)周围的水平外边距。
 {@endtemplate}
 
-If null, [DataTableThemeData.checkboxHorizontalMargin] is used. If that is also null, then [horizontalMargin] is used as the margin between the edge of the table and the checkbox, as well as the margin between the checkbox and the content in the first data column. This value defaults to 24.0.
+如果为 null,则使用 [DataTableThemeData.checkboxHorizontalMargin]。如果该值也为 null,则使用 [horizontalMargin] 作为表格边缘与复选框之间的外边距,以及复选框与第一个数据列内容之间的外边距。该值默认为 24.0。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-This can be used to clip the content within the border of the [DataTable].
+可用于在 [DataTable] 的边界内裁剪内容。
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### columnSpacing
 
 {@template material_ui.dataTable.columnSpacing}
-The horizontal margin between the contents of each data column.
+各数据列内容之间的水平外边距。
 {@endtemplate}
 
-If null, [DataTableThemeData.columnSpacing] is used. This value defaults to 56.0 to adhere to the Material Design specifications.
+如果为 null,则使用 [DataTableThemeData.columnSpacing]。该值默认为 56.0,以符合 Material Design 规范。
 
 ### columns
 
-The configuration and labels for the columns in the table.
+表格中各列的配置与标签。
 
 ### dataRowColor
 
 {@template material_ui.dataTable.dataRowColor}
-The background color for the data rows.
+数据行的背景颜色。
 
-The effective background color can be made to depend on the [WidgetState] state, i.e. if the row is selected, pressed, hovered, focused, disabled or enabled. The color is painted as an overlay to the row. To make sure that the row's [InkWell] is visible (when pressed, hovered and focused), it is recommended to use a translucent background color.
+实际生效的背景颜色可以依赖 [WidgetState] 状态,即该行是否处于选中、按下、悬停、聚焦、禁用或启用状态。该颜色会以叠加层的形式绘制在行上。为确保行的 [InkWell](在按下、悬停和聚焦时)可见,建议使用半透明的背景颜色。
 
-If [DataRow.onSelectChanged] or [DataRow.onLongPress] is null, the row's [InkWell] will be disabled.
+如果 [DataRow.onSelectChanged] 或 [DataRow.onLongPress] 为 null,该行的 [InkWell] 将被禁用。
 {@endtemplate}
 
-If null, [DataTableThemeData.dataRowColor] is used. By default, the background color is transparent unless selected. Selected rows have a grey translucent color. To set a different color for individual rows, see [DataRow.color].
+如果为 null,则使用 [DataTableThemeData.dataRowColor]。默认情况下,除非被选中,否则背景颜色为透明。选中的行会呈现半透明灰色。如需为单独的行设置不同颜色,请参见 [DataRow.color]。
 
 {@template material_ui.DataTable.dataRowColor}
 
@@ -152,78 +152,78 @@ DataTable(
     if (states.contains(WidgetState.selected)) {
       return Theme.of(context).colorScheme.primary.withValues(alpha: 0.08);
     }
-    return null;  // Use the default value.
+    return null;  // 使用默认值。
   }),
   columns: _columns,
   rows: _rows,
 )
 ```
 
-See also:
+另请参阅:
 
-- The Material Design specification for overlay colors and how they match a component's state: <https://material.io/design/interaction/states.html#anatomy>.
+- 关于叠加层颜色以及它们如何与组件状态对应的 Material Design 规范: <https://material.io/design/interaction/states.html#anatomy>。
   {@endtemplate}
 
 ### dataRowHeight
 
-no setter
+无 setter
 {@template material_ui.dataTable.dataRowHeight}
-The height of each row (excluding the row that contains column headings).
+每一行(不含包含列标题的行)的高度。
 {@endtemplate}
 
-If null, [DataTableThemeData.dataRowHeight] is used. This value defaults to [kMinInteractiveDimension] to adhere to the Material Design specifications.
+如果为 null,则使用 [DataTableThemeData.dataRowHeight]。该值默认为 [kMinInteractiveDimension],以符合 Material Design 规范。
 
 ### dataRowMaxHeight
 
 {@template material_ui.dataTable.dataRowMaxHeight}
-The maximum height of each row (excluding the row that contains column headings).
+每一行(不含包含列标题的行)的最大高度。
 {@endtemplate}
 
-If null, [DataTableThemeData.dataRowMaxHeight] is used. This value defaults to [kMinInteractiveDimension] to adhere to the Material Design specifications.
+如果为 null,则使用 [DataTableThemeData.dataRowMaxHeight]。该值默认为 [kMinInteractiveDimension],以符合 Material Design 规范。
 
 ### dataRowMinHeight
 
 {@template material_ui.dataTable.dataRowMinHeight}
-The minimum height of each row (excluding the row that contains column headings).
+每一行(不含包含列标题的行)的最小高度。
 {@endtemplate}
 
-If null, [DataTableThemeData.dataRowMinHeight] is used. This value defaults to [kMinInteractiveDimension] to adhere to the Material Design specifications.
+如果为 null,则使用 [DataTableThemeData.dataRowMinHeight]。该值默认为 [kMinInteractiveDimension],以符合 Material Design 规范。
 
 ### dataTextStyle
 
 {@template material_ui.dataTable.dataTextStyle}
-The text style for data rows.
+数据行的文本样式。
 {@endtemplate}
 
-If null, [DataTableThemeData.dataTextStyle] is used. By default, the text style is [TextTheme.bodyMedium].
+如果为 null,则使用 [DataTableThemeData.dataTextStyle]。默认情况下,文本样式为 [TextTheme.bodyMedium]。
 
 ### decoration
 
 {@template material_ui.dataTable.decoration}
-The background and border decoration for the table.
+表格的背景与边框装饰。
 {@endtemplate}
 
-If null, [DataTableThemeData.decoration] is used. By default there is no decoration.
+如果为 null,则使用 [DataTableThemeData.decoration]。默认情况下没有任何装饰。
 
 ### dividerThickness
 
 {@template material_ui.dataTable.dividerThickness}
-The width of the divider that appears between [TableRow]s.
+[TableRow] 之间出现的分隔线宽度。
 
-Must be greater than or equal to zero.
+必须大于或等于零。
 {@endtemplate}
 
-If null, [DataTableThemeData.dividerThickness] is used. This value defaults to 1.0.
+如果为 null,则使用 [DataTableThemeData.dividerThickness]。该值默认为 1.0。
 
 ### headingRowColor
 
 {@template material_ui.dataTable.headingRowColor}
-The background color for the heading row.
+标题行的背景颜色。
 
-The effective background color can be made to depend on the [WidgetState] state, i.e. if the row is pressed, hovered, focused when sorted. The color is painted as an overlay to the row. To make sure that the row's [InkWell] is visible (when pressed, hovered and focused), it is recommended to use a translucent color.
+实际生效的背景颜色可以依赖 [WidgetState] 状态,即在排序时该行是否处于按下、悬停或聚焦状态。该颜色会以叠加层的形式绘制在行上。为确保行的 [InkWell](在按下、悬停和聚焦时)可见,建议使用半透明颜色。
 {@endtemplate}
 
-If null, [DataTableThemeData.headingRowColor] is used.
+如果为 null,则使用 [DataTableThemeData.headingRowColor]。
 
 {@template material_ui.DataTable.headingRowColor}
 
@@ -235,92 +235,92 @@ DataTable(
     if (states.contains(WidgetState.hovered)) {
       return Theme.of(context).colorScheme.primary.withValues(alpha: 0.08);
     }
-    return null;  // Use the default value.
+    return null;  // 使用默认值。
   }),
 )
 ```
 
-See also:
+另请参阅:
 
-- The Material Design specification for overlay colors and how they match a component's state: <https://material.io/design/interaction/states.html#anatomy>.
+- 关于叠加层颜色以及它们如何与组件状态对应的 Material Design 规范: <https://material.io/design/interaction/states.html#anatomy>。
   {@endtemplate}
 
 ### headingRowHeight
 
 {@template material_ui.dataTable.headingRowHeight}
-The height of the heading row.
+标题行的高度。
 {@endtemplate}
 
-If null, [DataTableThemeData.headingRowHeight] is used. This value defaults to 56.0 to adhere to the Material Design specifications.
+如果为 null,则使用 [DataTableThemeData.headingRowHeight]。该值默认为 56.0,以符合 Material Design 规范。
 
 ### headingTextStyle
 
 {@template material_ui.dataTable.headingTextStyle}
-The text style for the heading row.
+标题行的文本样式。
 {@endtemplate}
 
-If null, [DataTableThemeData.headingTextStyle] is used. By default, the text style is [TextTheme.titleSmall].
+如果为 null,则使用 [DataTableThemeData.headingTextStyle]。默认情况下,文本样式为 [TextTheme.titleSmall]。
 
 ### horizontalMargin
 
 {@template material_ui.dataTable.horizontalMargin}
-The horizontal margin between the edges of the table and the content in the first and last cells of each row.
+表格边缘与每行第一个及最后一个单元格内容之间的水平外边距。
 
-When a checkbox is displayed, it is also the margin between the checkbox the content in the first data column.
+在显示复选框时,这也是复选框与第一个数据列内容之间的外边距。
 {@endtemplate}
 
-If null, [DataTableThemeData.horizontalMargin] is used. This value defaults to 24.0 to adhere to the Material Design specifications.
+如果为 null,则使用 [DataTableThemeData.horizontalMargin]。该值默认为 24.0,以符合 Material Design 规范。
 
-If [checkboxHorizontalMargin] is null, then [horizontalMargin] is also the margin between the edge of the table and the checkbox, as well as the margin between the checkbox and the content in the first data column.
+如果 [checkboxHorizontalMargin] 为 null,则 [horizontalMargin] 同时也是表格边缘与复选框之间的外边距,以及复选框与第一个数据列内容之间的外边距。
 
 ### onSelectAll
 
-Invoked when the user selects or unselects every row, using the checkbox in the heading row.
+当用户通过标题行中的复选框选中或取消选中所有行时调用。
 
-If this is null, then the [DataRow.onSelectChanged] callback of every row in the table is invoked appropriately instead.
+如果此项为 null,则改为适当地调用表格中每一行的 [DataRow.onSelectChanged] 回调。
 
-To control whether a particular row is selectable or not, see [DataRow.onSelectChanged]. This callback is only relevant if any row is selectable.
+如需控制某一行是否可选,请参见 [DataRow.onSelectChanged]。此回调仅在存在可选行时才有意义。
 
 ### rows
 
-The data to show in each row (excluding the row that contains the column headings).
+表格中每一行要显示的数据(不含包含列标题的行)。
 
-The list may be empty.
+该列表可以为空。
 
 ### showBottomBorder
 
-Whether a border at the bottom of the table is displayed.
+是否在表格底部显示边框。
 
-By default, a border is not shown at the bottom to allow for a border around the table defined by [decoration].
+默认情况下,底部不显示边框,以便通过 [decoration] 定义表格周围的边框。
 
 ### showCheckboxColumn
 
 {@template material_ui.dataTable.showCheckboxColumn}
-Whether the widget should display checkboxes for selectable rows.
+该组件是否应为可选行显示复选框。
 
-If true, a [Checkbox] will be placed at the beginning of each row that is selectable. However, if [DataRow.onSelectChanged] is not set for any row, checkboxes will not be placed, even if this value is true.
+如果为 true,每个可选行的开头都会放置一个 [Checkbox]。但是,如果任何行都未设置 [DataRow.onSelectChanged],即使该值为 true,也不会放置复选框。
 
-If false, all rows will not display a [Checkbox].
+如果为 false,所有行都不会显示 [Checkbox]。
 {@endtemplate}
 
 ### sortAscending
 
-Whether the column mentioned in [sortColumnIndex], if any, is sorted in ascending order.
+[sortColumnIndex] 所指的列(如果存在)是否按升序排序。
 
-If true, the order is ascending (meaning the rows with the smallest values for the current sort column are first in the table).
+如果为 true,排序方向为升序(即当前排序列中值最小的行排在表格最前面)。
 
-If false, the order is descending (meaning the rows with the smallest values for the current sort column are last in the table).
+如果为 false,排序方向为降序(即当前排序列中值最小的行排在表格最后面)。
 
-Ascending order is represented by an upwards-facing arrow.
+升序用一个向上的箭头表示。
 
 ### sortColumnIndex
 
-The current primary sort key's column.
+当前主排序键所在的列。
 
-If non-null, indicates that the indicated column is the column by which the data is sorted. The number must correspond to the index of the relevant column in [columns].
+如果非 null,表示数据按指定的列排序。该数值必须对应 [columns] 中相关列的索引。
 
-Setting this will cause the relevant column to have a sort indicator displayed.
+设置此项会使相应的列显示排序指示器。
 
-When this is null, it implies that the table's sort order does not correspond to any of the columns.
+如果此项为 null,则表示表格的排序顺序不对应任何一列。
 
-The direction of the sort is specified using [sortAscending].
+排序方向由 [sortAscending] 指定。

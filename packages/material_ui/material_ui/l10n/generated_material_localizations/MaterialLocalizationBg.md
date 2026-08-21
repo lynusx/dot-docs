@@ -3,7 +3,7 @@ title: MaterialLocalizationBg
 slug: MaterialLocalizationBg-class
 ---
 
-The translations for Bulgarian (`bg`).
+保加利亚语（`bg`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationBg({
 })
 ```
 
-Create an instance of the translation bundle for Bulgarian.
+创建保加利亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

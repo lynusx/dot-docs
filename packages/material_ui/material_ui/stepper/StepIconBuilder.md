@@ -7,4 +7,4 @@ slug: StepIconBuilder-typedef
 typedef StepIconBuilder = Widget? Function(int stepIndex, StepState stepState)
 ```
 
-A builder that creates the icon widget for the [Step] at [stepIndex], given [stepState].
+根据 [stepState]，为位于 [stepIndex] 处的 [Step] 创建图标组件的构建器。

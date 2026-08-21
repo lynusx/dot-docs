@@ -3,9 +3,9 @@ title: MaterialSlice
 slug: MaterialSlice-class
 ---
 
-A class that can be used as a child to [MergeableMaterial]. It is a slice of [Material] that animates merging with other slices.
+一个可用作 [MergeableMaterial] 子组件的类。它是 [Material] 的一个切片，可以与其他切片进行合并动画。
 
-All [MaterialSlice] objects need a [LocalKey].
+所有 [MaterialSlice] 对象都需要一个 [LocalKey]。
 
 ## 构造函数
 
@@ -19,18 +19,18 @@ const MaterialSlice({
 })
 ```
 
-Creates a slice of [Material] that's mergeable within a [MergeableMaterial].
+创建一个可在 [MergeableMaterial] 中合并的 [Material] 切片。
 
 ## 实例属性
 
 ### child
 
-The contents of this slice.
+此切片的内容。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### color
 
-Defines the color for the slice.
+定义此切片的颜色。
 
-By default, the value of [color] is [ThemeData.cardColor].
+默认情况下，[color] 的值为 [ThemeData.cardColor]。

@@ -3,16 +3,16 @@ title: TextSelectionToolbar
 slug: TextSelectionToolbar-class
 ---
 
-A fully-functional Material-style text selection toolbar.
+功能完备的 Material 风格文本选择工具栏。
 
-Tries to position itself above [anchorAbove], but if it doesn't fit, then it positions itself below [anchorBelow].
+会尝试将自身定位在 [anchorAbove] 上方，如果放不下，则定位在 [anchorBelow] 下方。
 
-If any children don't fit in the menu, an overflow menu will automatically be created.
+如果有子项在菜单中放不下，会自动创建一个溢出菜单。
 
-See also:
+另请参阅：
 
-- [AdaptiveTextSelectionToolbar], which builds the toolbar for the current platform.
-- [CupertinoTextSelectionToolbar], which is similar, but builds an iOS- style toolbar.
+- [AdaptiveTextSelectionToolbar]，它会根据当前平台构建工具栏。
+- [CupertinoTextSelectionToolbar]，与此类似，但构建的是 iOS 风格的工具栏。
 
 ## 构造函数
 
@@ -28,21 +28,21 @@ const TextSelectionToolbar({
 })
 ```
 
-Creates an instance of TextSelectionToolbar.
+创建一个 TextSelectionToolbar 实例。
 
 ## 静态属性
 
 ### kHandleSize
 
-The size of the text selection handles.
+文本选择手柄的大小。
 
-See also:
+另请参阅：
 
-- [SpellCheckSuggestionsToolbar], which references this value to calculate the padding between the toolbar and anchor.
+- [SpellCheckSuggestionsToolbar]，它会引用此值来计算工具栏与锚点之间的内边距。
 
 ### kToolbarContentDistanceBelow
 
-Padding between the toolbar and the anchor.
+工具栏与锚点之间的内边距。
 
 ## 实例属性
 
@@ -58,9 +58,9 @@ Padding between the toolbar and the anchor.
 
 {@macro cupertino_ui.TextSelectionToolbar.children}
 
-See also:
+另请参阅：
 
-- [TextSelectionToolbarTextButton], which builds a default Material- style text selection toolbar text button.
+- [TextSelectionToolbarTextButton]，它会构建默认的 Material 风格文本选择工具栏文本按钮。
 
 ### toolbarBuilder
 

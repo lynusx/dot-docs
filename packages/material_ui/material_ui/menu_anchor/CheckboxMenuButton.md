@@ -3,13 +3,13 @@ title: CheckboxMenuButton
 slug: CheckboxMenuButton-class
 ---
 
-A menu item that combines a [Checkbox] widget with a [MenuItemButton].
+一个菜单项，将 [Checkbox] 组件与 [MenuItemButton] 结合在一起。
 
-To style the checkbox separately from the button, add a [CheckboxTheme] ancestor.
+要将复选框的样式与按钮分开设置，可添加一个 [CheckboxTheme] 祖先组件。
 
 <callout-box>
 
-This example shows a menu with a checkbox that shows a message in the body of the app if checked.
+此示例展示了一个带复选框的菜单，勾选后会在应用主体中显示一条消息。
 
 {@macro material_ui.dartpad_guide}
 
@@ -17,10 +17,10 @@ This example shows a menu with a checkbox that shows a message in the body of th
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [MenuBar], a widget that creates a menu bar of cascading menu items.
-- [MenuAnchor], a widget that defines a region which can host a cascading menu.
+- [MenuBar]，用于创建级联菜单项菜单栏的组件。
+- [MenuAnchor]，用于定义可承载级联菜单的区域的组件。
 
 ## 构造函数
 
@@ -46,17 +46,17 @@ const CheckboxMenuButton({
 })
 ```
 
-Creates a const [CheckboxMenuButton].
+创建一个 const 的 [CheckboxMenuButton]。
 
-The [child], [value], and [onChanged] attributes are required.
+[child]、[value] 和 [onChanged] 属性是必需的。
 
 ## 实例属性
 
 ### child
 
-The widget displayed in the center of this button.
+显示在此按钮中央的组件。
 
-Typically this is the button's label, using a [Text] widget.
+通常是使用 [Text] 组件显示的按钮标签。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
@@ -64,7 +64,7 @@ Typically this is the button's label, using a [Text] widget.
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认值为 [Clip.none]。
 
 ### closeOnActivate
 
@@ -72,10 +72,10 @@ Defaults to [Clip.none].
 
 ### enabled
 
-no setter
-Whether the button is enabled or disabled.
+无设置器
+按钮是否启用。
 
-To enable a button, set its [onChanged] property to a non-null value.
+要启用按钮，将其 [onChanged] 属性设置为非空值即可。
 
 ### focusNode
 
@@ -83,23 +83,23 @@ To enable a button, set its [onChanged] property to a non-null value.
 
 ### isError
 
-True if this checkbox wants to show an error state.
+如果为 true，表示此复选框需要显示错误状态。
 
-The checkbox will have different default container color and check color when this is true. This is only used when [ThemeData.useMaterial3] is set to true.
+为 true 时，复选框会使用不同的默认容器颜色和勾选标记颜色。此属性仅在 [ThemeData.useMaterial3] 设置为 true 时生效。
 
-Defaults to false.
+默认值为 false。
 
 ### onChanged
 
-Called when the value of the checkbox should change.
+当复选框的值应发生变化时调用。
 
-The checkbox passes the new value to the callback but does not actually change state until the parent widget rebuilds the checkbox with the new value.
+复选框会将新值传递给该回调，但并不会立即改变状态，需等父组件用新值重建该复选框后状态才会真正改变。
 
-If this callback is null, the menu item will be displayed as disabled and will not respond to input gestures.
+如果此回调为 null，则该菜单项会显示为禁用状态，不响应输入手势。
 
-When the checkbox is tapped, if [tristate] is false (the default) then the [onChanged] callback will be applied to `!value`. If [tristate] is true this callback cycle from false to true to null and then back to false again.
+点击复选框时，如果 [tristate] 为 false（默认值），则 [onChanged] 回调会被赋以 `!value`。如果 [tristate] 为 true，该回调会在 false、true、null 之间循环切换，然后再回到 false。
 
-The callback provided to [onChanged] should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt; for example:
+传入 [onChanged] 的回调应使用 [State.setState] 方法更新父级 [StatefulWidget] 的状态，以便父组件重建，例如：
 
 ```dart
 CheckboxMenuButton(
@@ -115,19 +115,19 @@ CheckboxMenuButton(
 
 ### onFocusChange
 
-Handler called when the focus changes.
+焦点发生变化时调用的处理函数。
 
-Called with true if this widget's node gains focus, and false if it loses focus.
+此组件的节点获得焦点时调用并传入 true，失去焦点时传入 false。
 
 ### onHover
 
-Called when a pointer enters or exits the button response area.
+当指针进入或离开按钮响应区域时调用。
 
-The value passed to the callback is true if a pointer has entered button area and false if a pointer has exited.
+指针进入按钮区域时传给回调的值为 true，指针离开时为 false。
 
 ### shortcut
 
-The optional shortcut that selects this [MenuItemButton].
+用于选中此 [MenuItemButton] 的可选快捷键。
 
 {@macro material_ui.MenuBar.shortcuts_note}
 
@@ -137,28 +137,28 @@ The optional shortcut that selects this [MenuItemButton].
 
 ### style
 
-Customizes this button's appearance.
+自定义此按钮的外观。
 
-Non-null properties of this style override the corresponding properties in [MenuItemButton.themeStyleOf] and [MenuItemButton.defaultStyleOf]. [WidgetStateProperty]s that resolve to non-null values will similarly override the corresponding [WidgetStateProperty]s in [MenuItemButton.themeStyleOf] and [MenuItemButton.defaultStyleOf].
+此样式中非空的属性会覆盖 [MenuItemButton.themeStyleOf] 和 [MenuItemButton.defaultStyleOf] 中对应的属性。解析为非空值的 [WidgetStateProperty] 同样会覆盖 [MenuItemButton.themeStyleOf] 和 [MenuItemButton.defaultStyleOf] 中对应的 [WidgetStateProperty]。
 
-Null by default.
+默认值为 null。
 
 ### trailingIcon
 
-An optional icon to display after the [child] label.
+在 [child] 标签之后显示的可选图标。
 
 ### tristate
 
-If true, then the checkbox's [value] can be true, false, or null.
+如果为 true，则复选框的 [value] 可以是 true、false 或 null。
 
-[CheckboxMenuButton] displays a dash when its value is null.
+当值为 null 时，[CheckboxMenuButton] 会显示一个短横线。
 
-When a tri-state checkbox ([tristate] is true) is tapped, its [onChanged] callback will be applied to true if the current value is false, to null if value is true, and to false if value is null (i.e. it cycles through false => true => null => false when tapped).
+当三态复选框（[tristate] 为 true）被点击时，如果当前值为 false，其 [onChanged] 回调会被赋以 true；如果当前值为 true，则赋以 null；如果当前值为 null，则赋以 false（即点击时按 false => true => null => false 循环切换）。
 
-If tristate is false (the default), [value] must not be null.
+如果 tristate 为 false（默认值），[value] 不能为 null。
 
 ### value
 
-Whether this checkbox is checked.
+此复选框是否已勾选。
 
-When [tristate] is true, a value of null corresponds to the mixed state. When [tristate] is false, this value must not be null.
+当 [tristate] 为 true 时，值为 null 对应中间状态。当 [tristate] 为 false 时，此值不能为 null。

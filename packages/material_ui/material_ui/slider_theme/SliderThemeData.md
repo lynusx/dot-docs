@@ -3,41 +3,41 @@ title: SliderThemeData
 slug: SliderThemeData-class
 ---
 
-Overrides the default values of visual properties for descendant [Slider] widgets.
+覆盖后代 [Slider] 组件视觉属性的默认值。
 
-Descendant widgets obtain the current [SliderThemeData] object with [SliderTheme.of]. Instances of [SliderThemeData] can be customized with [SliderThemeData.copyWith].
+后代组件通过 [SliderTheme.of] 获取当前的 [SliderThemeData] 对象。可以通过 [SliderThemeData.copyWith] 自定义 [SliderThemeData] 实例。
 
-Typically a [SliderThemeData] is specified as part of the overall [Theme] with [ThemeData.sliderTheme].
+通常会通过 [ThemeData.sliderTheme] 将 [SliderThemeData] 指定为整体 [Theme] 的一部分。
 
-This theme is for both the [Slider] and the [RangeSlider]. The properties that are only for the [Slider] are: [tickMarkShape], [thumbShape], [trackShape], and [valueIndicatorShape]. The properties that are only for the [RangeSlider] are [rangeTickMarkShape], [rangeThumbShape], [rangeTrackShape], [rangeValueIndicatorShape], [overlappingShapeStrokeColor], [minThumbSeparation], and [thumbSelector]. All other properties are used by both the [Slider] and the [RangeSlider].
+该主题同时适用于 [Slider] 和 [RangeSlider]。仅用于 [Slider] 的属性有：[tickMarkShape]、[thumbShape]、[trackShape] 和 [valueIndicatorShape]。仅用于 [RangeSlider] 的属性有 [rangeTickMarkShape]、[rangeThumbShape]、[rangeTrackShape]、[rangeValueIndicatorShape]、[overlappingShapeStrokeColor]、[minThumbSeparation] 和 [thumbSelector]。其余所有属性均由 [Slider] 和 [RangeSlider] 共同使用。
 
-The parts of a slider are:
+滑块由以下几部分组成：
 
-- The "thumb", which is a shape that slides horizontally when the user drags it.
-- The "track", which is the line that the slider thumb slides along.
-- The "tick marks", which are regularly spaced marks that are drawn when using discrete divisions.
-- The "value indicator", which appears when the user is dragging the thumb to indicate the value being selected.
-- The "overlay", which appears around the thumb, and is shown when the thumb is pressed, focused, or hovered. It is painted underneath the thumb, so it must extend beyond the bounds of the thumb itself to actually be visible.
-- The "active" side of the slider is the side between the thumb and the minimum value.
-- The "inactive" side of the slider is the side between the thumb and the maximum value.
-- The [Slider] is disabled when it is not accepting user input. See [Slider] for details on when this happens.
+- "拇指"（thumb），即用户拖动时水平滑动的形状。
+- "轨道"（track），即滑块拇指沿其滑动的线条。
+- "刻度"（tick marks），即使用离散分段时绘制的、按固定间隔排列的标记。
+- "数值指示器"（value indicator），在用户拖动拇指时出现，用于指示当前选中的数值。
+- "遮罩层"（overlay），出现在拇指周围，在拇指被按下、获得焦点或悬停时显示。它绘制在拇指下方，因此必须超出拇指本身的边界才能实际可见。
+- 滑块的 "已激活"（active）一侧是指拇指与最小值之间的一侧。
+- 滑块的 "未激活"（inactive）一侧是指拇指与最大值之间的一侧。
+- 当 [Slider] 不接受用户输入时即处于禁用状态。具体在何种情况下发生禁用，参见 [Slider]。
 
-The thumb, track, tick marks, value indicator, and overlay can be customized by creating subclasses of [SliderTrackShape], [SliderComponentShape], and/or [SliderTickMarkShape]. See [RoundSliderThumbShape], [RectangularSliderTrackShape], [RoundSliderTickMarkShape], [RectangularSliderValueIndicatorShape], and [RoundSliderOverlayShape] for examples.
+可以通过创建 [SliderTrackShape]、[SliderComponentShape] 和（或）[SliderTickMarkShape] 的子类来自定义拇指、轨道、刻度、数值指示器和遮罩层。示例参见 [RoundSliderThumbShape]、[RectangularSliderTrackShape]、[RoundSliderTickMarkShape]、[RectangularSliderValueIndicatorShape] 和 [RoundSliderOverlayShape]。
 
-The track painting can be skipped by specifying 0 for [trackHeight]. The thumb painting can be skipped by specifying [SliderComponentShape.noThumb] for [SliderThemeData.thumbShape]. The overlay painting can be skipped by specifying [SliderComponentShape.noOverlay] for [SliderThemeData.overlayShape]. The tick mark painting can be skipped by specifying [SliderTickMarkShape.noTickMark] for [SliderThemeData.tickMarkShape]. The value indicator painting can be skipped by specifying the appropriate [ShowValueIndicator] for [SliderThemeData.showValueIndicator].
+可以通过将 [trackHeight] 指定为 0 来跳过轨道的绘制。可以通过将 [SliderThemeData.thumbShape] 指定为 [SliderComponentShape.noThumb] 来跳过拇指的绘制。可以通过将 [SliderThemeData.overlayShape] 指定为 [SliderComponentShape.noOverlay] 来跳过遮罩层的绘制。可以通过将 [SliderThemeData.tickMarkShape] 指定为 [SliderTickMarkShape.noTickMark] 来跳过刻度的绘制。可以通过为 [SliderThemeData.showValueIndicator] 指定相应的 [ShowValueIndicator] 来跳过数值指示器的绘制。
 
-See also:
+另请参阅：
 
-- [SliderTheme] widget, which can override the slider theme of its children.
-- [Theme] widget, which performs a similar function to [SliderTheme], but for overall themes.
-- [ThemeData], which has a default [SliderThemeData].
-- [SliderComponentShape], which can be used to create custom shapes for the [Slider]'s thumb, overlay, and value indicator and the [RangeSlider]'s overlay.
-- [SliderTrackShape], which can be used to create custom shapes for the [Slider]'s track.
-- [SliderTickMarkShape], which can be used to create custom shapes for the [Slider]'s tick marks.
-- [RangeSliderThumbShape], which can be used to create custom shapes for the [RangeSlider]'s thumb.
-- [RangeSliderValueIndicatorShape], which can be used to create custom shapes for the [RangeSlider]'s value indicator.
-- [RangeSliderTrackShape], which can be used to create custom shapes for the [RangeSlider]'s track.
-- [RangeSliderTickMarkShape], which can be used to create custom shapes for the [RangeSlider]'s tick marks.
+- [SliderTheme] 组件，可覆盖其子级的滑块主题。
+- [Theme] 组件，其作用与 [SliderTheme] 类似，但针对的是整体主题。
+- [ThemeData]，其中包含一个默认的 [SliderThemeData]。
+- [SliderComponentShape]，可用于为 [Slider] 的拇指、遮罩层和数值指示器以及 [RangeSlider] 的遮罩层创建自定义形状。
+- [SliderTrackShape]，可用于为 [Slider] 的轨道创建自定义形状。
+- [SliderTickMarkShape]，可用于为 [Slider] 的刻度创建自定义形状。
+- [RangeSliderThumbShape]，可用于为 [RangeSlider] 的拇指创建自定义形状。
+- [RangeSliderValueIndicatorShape]，可用于为 [RangeSlider] 的数值指示器创建自定义形状。
+- [RangeSliderTrackShape]，可用于为 [RangeSlider] 的轨道创建自定义形状。
+- [RangeSliderTickMarkShape]，可用于为 [RangeSlider] 的刻度创建自定义形状。
 
 ## 构造函数
 
@@ -84,11 +84,11 @@ const SliderThemeData({
 })
 ```
 
-Create a [SliderThemeData] given a set of exact values.
+根据一组确切的值创建 [SliderThemeData]。
 
-This will rarely be used directly. It is used by [lerp] to create intermediate themes based on two themes.
+这种方式很少直接使用，主要由 [lerp] 用于基于两个主题创建中间过渡主题。
 
-The simplest way to create a SliderThemeData is to use [copyWith] on the one you get from [SliderTheme.of], or create an entirely new one with [SliderThemeData.fromPrimaryColors].
+创建 SliderThemeData 最简单的方式是在从 [SliderTheme.of] 获取的对象上调用 [copyWith]，或者使用 [SliderThemeData.fromPrimaryColors] 创建一个全新的对象。
 
 <callout-box>
 
@@ -129,13 +129,13 @@ SliderThemeData.fromPrimaryColors({
 })
 ```
 
-Generates a SliderThemeData from three main colors.
+根据三种主色生成一个 SliderThemeData。
 
-Usually these are the primary, dark and light colors from a [ThemeData].
+这些颜色通常是 [ThemeData] 中的主色、深色和浅色。
 
-The opacities of these colors will be overridden with the Material Design defaults when assigning them to the slider theme component colors.
+在将这些颜色赋值给滑块主题的各组成部分颜色时，其不透明度会被 Material Design 的默认值覆盖。
 
-This is used to generate the default slider theme for a [ThemeData].
+该构造函数用于为 [ThemeData] 生成默认的滑块主题。
 
 ## 静态方法
 
@@ -145,7 +145,7 @@ This is used to generate the default slider theme for a [ThemeData].
 SliderThemeData lerp(SliderThemeData a, SliderThemeData b, double t)
 ```
 
-Linearly interpolate between two slider themes.
+在两个滑块主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -153,243 +153,243 @@ Linearly interpolate between two slider themes.
 
 ### activeTickMarkColor
 
-The color of the track's tick marks that are drawn between the [Slider.min] position and the current thumb position.
+轨道上绘制在 [Slider.min] 位置与当前拇指位置之间的刻度颜色。
 
 ### activeTrackColor
 
-The color of the [Slider] track between the [Slider.min] position and the current thumb position.
+[Slider] 轨道上位于 [Slider.min] 位置与当前拇指位置之间部分的颜色。
 
 ### allowedInteraction
 
-Allowed way for the user to interact with the [Slider].
+用户与 [Slider] 交互的允许方式。
 
-If specified, overrides the default value of [Slider.allowedInteraction].
+如果指定，将覆盖 [Slider.allowedInteraction] 的默认值。
 
 ### disabledActiveTickMarkColor
 
-The color of the track's tick marks that are drawn between the [Slider.min] position and the current thumb position when the [Slider] is disabled.
+当 [Slider] 被禁用时，轨道上绘制在 [Slider.min] 位置与当前拇指位置之间的刻度颜色。
 
 ### disabledActiveTrackColor
 
-The color of the [Slider] track between the [Slider.min] position and the current thumb position when the [Slider] is disabled.
+当 [Slider] 被禁用时，[Slider] 轨道上位于 [Slider.min] 位置与当前拇指位置之间部分的颜色。
 
 ### disabledInactiveTickMarkColor
 
-The color of the track's tick marks that are drawn between the current thumb position and the [Slider.max] position when the [Slider] is disabled.
+当 [Slider] 被禁用时，轨道上绘制在当前拇指位置与 [Slider.max] 位置之间的刻度颜色。
 
 ### disabledInactiveTrackColor
 
-The color of the [Slider] track between the current thumb position and the [Slider.max] position when the [Slider] is disabled.
+当 [Slider] 被禁用时，[Slider] 轨道上位于当前拇指位置与 [Slider.max] 位置之间部分的颜色。
 
 ### disabledSecondaryActiveTrackColor
 
-The color of the [Slider] track between the current thumb position and the [Slider.secondaryTrackValue] position when the [Slider] is disabled.
+当 [Slider] 被禁用时，[Slider] 轨道上位于当前拇指位置与 [Slider.secondaryTrackValue] 位置之间部分的颜色。
 
 ### disabledThumbColor
 
-The color given to the [thumbShape] to draw itself with when the [Slider] is disabled.
+当 [Slider] 被禁用时，赋给 [thumbShape] 用于绘制自身的颜色。
 
 ### inactiveTickMarkColor
 
-The color of the track's tick marks that are drawn between the current thumb position and the [Slider.max] position.
+轨道上绘制在当前拇指位置与 [Slider.max] 位置之间的刻度颜色。
 
 ### inactiveTrackColor
 
-The color of the [Slider] track between the current thumb position and the [Slider.max] position.
+[Slider] 轨道上位于当前拇指位置与 [Slider.max] 位置之间部分的颜色。
 
 ### minThumbSeparation
 
-Limits the thumb's separation distance.
+限制拇指之间的分隔距离。
 
-Use this only if you want to control the visual appearance of the thumbs in terms of a logical pixel value. This can be done when you want a specific look for thumbs when they are close together. To limit with the real values, rather than logical pixels, the values can be restricted by the parent.
+仅当你想以逻辑像素值来控制拇指靠近时的视觉外观时才使用此属性，例如需要为靠得很近的拇指打造特定外观时。如果想按真实值（而非逻辑像素）来限制，可以由父级来约束这些值。
 
 ### mouseCursor
 
 {@macro material_ui.slider.mouseCursor}
 
-If specified, overrides the default value of [Slider.mouseCursor].
+如果指定，将覆盖 [Slider.mouseCursor] 的默认值。
 
 ### overlappingShapeStrokeColor
 
-The color given to the perimeter of the top [rangeThumbShape] when the thumbs are overlapping and the top [rangeValueIndicatorShape] when the value indicators are overlapping.
+当拇指重叠时，赋给顶部 [rangeThumbShape] 边缘的颜色；当数值指示器重叠时，赋给顶部 [rangeValueIndicatorShape] 边缘的颜色。
 
 ### overlayColor
 
-The color of the overlay drawn around the slider thumb when it is pressed, focused, or hovered.
+滑块拇指被按下、获得焦点或悬停时，在其周围绘制的遮罩层颜色。
 
-This is typically a semi-transparent color.
+该颜色通常为半透明色。
 
 ### overlayShape
 
-The shape that will be used to draw the [Slider]'s overlay.
+用于绘制 [Slider] 遮罩层的形状。
 
-Both the [overlayColor] and a non default [overlayShape] may be specified. The default [overlayShape] refers to the [overlayColor].
+可以同时指定 [overlayColor] 和非默认的 [overlayShape]。默认的 [overlayShape] 会引用 [overlayColor]。
 
-The default value is [RoundSliderOverlayShape].
+默认值为 [RoundSliderOverlayShape]。
 
 ### padding
 
-Determines the padding around the [Slider].
+确定 [Slider] 周围的内边距。
 
-If specified, this padding overrides the default vertical padding of the [Slider], defaults to the height of the overlay shape, and the horizontal padding, defaults to the width of the thumb shape or overlay shape, whichever is larger.
+如果指定，此内边距会覆盖 [Slider] 的默认垂直内边距（默认值为遮罩层形状的高度），以及默认水平内边距（默认值为拇指形状与遮罩层形状二者宽度中的较大值）。
 
 ### rangeThumbShape
 
-The shape that will be used for the [RangeSlider]'s thumbs.
+用于 [RangeSlider] 拇指的形状。
 
-By default the same shape is used for both thumbs, but strokes the top thumb when it overlaps the bottom thumb. The top thumb is always the last selected thumb.
+默认情况下两个拇指使用相同的形状，但当顶部拇指与底部拇指重叠时会为其描边。顶部拇指始终是最后被选中的拇指。
 
-The default value is [RoundRangeSliderThumbShape].
+默认值为 [RoundRangeSliderThumbShape]。
 
-See also:
+另请参阅：
 
-- [RoundSliderThumbShape], which is the default thumb shape for the [Slider].
+- [RoundSliderThumbShape]，[Slider] 的默认拇指形状。
 
 ### rangeTickMarkShape
 
-The shape that will be used to draw the [RangeSlider]'s tick marks.
+用于绘制 [RangeSlider] 刻度的形状。
 
-The [RangeSliderTickMarkShape.getPreferredSize] is used to help determine the location of each tick mark on the track. The slider's minimum size will be at least this big.
+[RangeSliderTickMarkShape.getPreferredSize] 用于帮助确定每个刻度在轨道上的位置。滑块的最小尺寸至少会达到这么大。
 
-The default value is [RoundRangeSliderTickMarkShape].
+默认值为 [RoundRangeSliderTickMarkShape]。
 
-See also:
+另请参阅：
 
-- [RoundSliderTickMarkShape], which is the default tick mark shape for the [Slider].
+- [RoundSliderTickMarkShape]，[Slider] 的默认刻度形状。
 
 ### rangeTrackShape
 
-The shape that will be used to draw the [RangeSlider]'s track.
+用于绘制 [RangeSlider] 轨道的形状。
 
-The [SliderTrackShape.getPreferredRect] method is used to map slider-relative gesture coordinates to the correct thumb position on the track. It is also used to horizontally position the tick marks, when the slider is discrete.
+[SliderTrackShape.getPreferredRect] 方法用于将滑块相对手势坐标映射到轨道上正确的拇指位置。在滑块为离散型时，该方法也用于对刻度进行水平定位。
 
-The default value is [RoundedRectRangeSliderTrackShape].
+默认值为 [RoundedRectRangeSliderTrackShape]。
 
-See also:
+另请参阅：
 
-- [RoundedRectSliderTrackShape], which is the default track shape for the [Slider].
+- [RoundedRectSliderTrackShape]，[Slider] 的默认轨道形状。
 
 ### rangeValueIndicatorShape
 
-The shape that will be used for the [RangeSlider]'s value indicators.
+用于 [RangeSlider] 数值指示器的形状。
 
-The default shape uses the same value indicator for each thumb, but strokes the top value indicator when it overlaps the bottom value indicator. The top indicator corresponds to the top thumb, which is always the most recently selected thumb.
+默认形状为每个拇指使用相同的数值指示器，但当顶部数值指示器与底部数值指示器重叠时会为顶部指示器描边。顶部指示器对应顶部拇指，即始终是最近被选中的拇指。
 
-The default value is [PaddleRangeSliderValueIndicatorShape].
+默认值为 [PaddleRangeSliderValueIndicatorShape]。
 
-See also:
+另请参阅：
 
-- [PaddleSliderValueIndicatorShape], which is the default value indicator shape for the [Slider].
+- [PaddleSliderValueIndicatorShape]，[Slider] 的默认数值指示器形状。
 
 ### secondaryActiveTrackColor
 
-The color of the [Slider] track between the current thumb position and the [Slider.secondaryTrackValue] position.
+[Slider] 轨道上位于当前拇指位置与 [Slider.secondaryTrackValue] 位置之间部分的颜色。
 
 ### showValueIndicator
 
-Whether the value indicator should be shown for different types of sliders.
+对于不同类型的滑块，是否应显示数值指示器。
 
-By default, [showValueIndicator] is set to [ShowValueIndicator.onlyForDiscrete]. The value indicator is only shown when the thumb is being touched.
+默认情况下，[showValueIndicator] 被设为 [ShowValueIndicator.onlyForDiscrete]，即仅在触碰拇指时才显示数值指示器。
 
 ### thumbColor
 
-The color given to the [thumbShape] to draw itself with.
+赋给 [thumbShape] 用于绘制自身的颜色。
 
 ### thumbSelector
 
-Determines which thumb should be selected when the slider is interacted with.
+确定在与滑块交互时应选中哪个拇指。
 
-If null, the default thumb selector finds the closest thumb, excluding taps that are between the thumbs and not within any one touch target. When the selection is within the touch target bounds of both thumbs, no thumb is selected until the selection is moved.
+如果为空，默认的拇指选择器会查找最近的拇指，但排除位于两个拇指之间且不在任一触控目标范围内的点击。当选择位置同时处于两个拇指的触控目标边界内时，在选择位置移动之前不会选中任何拇指。
 
-Override this for custom thumb selection.
+可重写此属性以实现自定义的拇指选择逻辑。
 
 ### thumbShape
 
-The shape that will be used to draw the [Slider]'s thumb.
+用于绘制 [Slider] 拇指的形状。
 
-The default value is [RoundSliderThumbShape].
+默认值为 [RoundSliderThumbShape]。
 
-See also:
+另请参阅：
 
-- [RoundRangeSliderThumbShape], which is the default thumb shape for the [RangeSlider].
+- [RoundRangeSliderThumbShape]，[RangeSlider] 的默认拇指形状。
 
 ### thumbSize
 
-The size of the [HandleThumbShape] thumb.
+[HandleThumbShape] 拇指的大小。
 
-If [SliderThemeData.thumbShape] is [HandleThumbShape], this property is used to set the size of the thumb. Otherwise, the default thumb size is 4 pixels for the width and 44 pixels for the height.
+如果 [SliderThemeData.thumbShape] 为 [HandleThumbShape]，此属性用于设置拇指的大小。否则，默认拇指大小为宽度 4 像素、高度 44 像素。
 
 ### tickMarkShape
 
-The shape that will be used to draw the [Slider]'s tick marks.
+用于绘制 [Slider] 刻度的形状。
 
-The [SliderTickMarkShape.getPreferredSize] is used to help determine the location of each tick mark on the track. The slider's minimum size will be at least this big.
+[SliderTickMarkShape.getPreferredSize] 用于帮助确定每个刻度在轨道上的位置。滑块的最小尺寸至少会达到这么大。
 
-The default value is [RoundSliderTickMarkShape].
+默认值为 [RoundSliderTickMarkShape]。
 
-See also:
+另请参阅：
 
-- [RoundRangeSliderTickMarkShape], which is the default tick mark shape for the range slider.
+- [RoundRangeSliderTickMarkShape]，区间滑块的默认刻度形状。
 
 ### trackGap
 
-The size of the gap between the active and inactive tracks of the [GappedSliderTrackShape].
+[GappedSliderTrackShape] 中已激活轨道与未激活轨道之间的间隙大小。
 
-If [SliderThemeData.trackShape] is [GappedSliderTrackShape], this property is used to set the gap between the active and inactive tracks. Otherwise, the default gap size is 6.0 pixels.
+如果 [SliderThemeData.trackShape] 为 [GappedSliderTrackShape]，此属性用于设置已激活轨道与未激活轨道之间的间隙。否则，默认间隙大小为 6.0 像素。
 
-The Slider defaults to [GappedSliderTrackShape] when the track shape is not specified, and the [trackGap] can be used to adjust the gap size.
+当未指定轨道形状时，Slider 默认使用 [GappedSliderTrackShape]，此时可使用 [trackGap] 调整间隙大小。
 
-If [Slider.year2023] is true or [ThemeData.useMaterial3] is false, then the Slider track shape defaults to [RoundedRectSliderTrackShape] and the [trackGap] is ignored. In this case, set the track shape to [GappedSliderTrackShape] to use the [trackGap].
+如果 [Slider.year2023] 为 true，或 [ThemeData.useMaterial3] 为 false，那么 Slider 的轨道形状默认使用 [RoundedRectSliderTrackShape]，此时 [trackGap] 会被忽略。在这种情况下，需将轨道形状设为 [GappedSliderTrackShape] 才能使 [trackGap] 生效。
 
-Defaults to 6.0 pixels of gap between the active and inactive tracks.
+默认情况下，已激活轨道与未激活轨道之间的间隙为 6.0 像素。
 
 ### trackHeight
 
-The height of the [Slider] track.
+[Slider] 轨道的高度。
 
 ### trackShape
 
-The shape that will be used to draw the [Slider]'s track.
+用于绘制 [Slider] 轨道的形状。
 
-The [SliderTrackShape.getPreferredRect] method is used to map slider-relative gesture coordinates to the correct thumb position on the track. It is also used to horizontally position tick marks, when the slider is discrete.
+[SliderTrackShape.getPreferredRect] 方法用于将滑块相对手势坐标映射到轨道上正确的拇指位置。在滑块为离散型时，该方法也用于对刻度进行水平定位。
 
-The default value is [RoundedRectSliderTrackShape].
+默认值为 [RoundedRectSliderTrackShape]。
 
-See also:
+另请参阅：
 
-- [RoundedRectRangeSliderTrackShape], which is the default track shape for the [RangeSlider].
+- [RoundedRectRangeSliderTrackShape]，[RangeSlider] 的默认轨道形状。
 
 ### valueIndicatorColor
 
-The color given to the [valueIndicatorShape] to draw itself with.
+赋给 [valueIndicatorShape] 用于绘制自身的颜色。
 
 ### valueIndicatorShape
 
-The shape that will be used to draw the [Slider]'s value indicator.
+用于绘制 [Slider] 数值指示器的形状。
 
-The default value is [PaddleSliderValueIndicatorShape].
+默认值为 [PaddleSliderValueIndicatorShape]。
 
-See also:
+另请参阅：
 
-- [PaddleRangeSliderValueIndicatorShape], which is the default value indicator shape for the [RangeSlider].
+- [PaddleRangeSliderValueIndicatorShape]，[RangeSlider] 的默认数值指示器形状。
 
 ### valueIndicatorStrokeColor
 
-The color given to the [valueIndicatorShape] stroke.
+赋给 [valueIndicatorShape] 描边的颜色。
 
 ### valueIndicatorTextStyle
 
-The text style for the text on the value indicator.
+数值指示器上文本的文字样式。
 
 ### year2023
 
-Overrides the default value of [Slider.year2023] and [RangeSlider.year2023].
+覆盖 [Slider.year2023] 和 [RangeSlider.year2023] 的默认值。
 
-When true, the [Slider] and [RangeSlider] will use the 2023 Material Design 3 appearance. Defaults to true.
+当为 true 时，[Slider] 和 [RangeSlider] 将使用 2023 年版的 Material Design 3 外观，默认值为 true。
 
-If this is set to false, the [Slider] and [RangeSlider] will use the latest Material Design 3 appearance, which was introduced in December 2023.
+如果设为 false，[Slider] 和 [RangeSlider] 将使用 2023 年 12 月推出的最新 Material Design 3 外观。
 
-If [ThemeData.useMaterial3] is false, then this property is ignored.
+如果 [ThemeData.useMaterial3] 为 false，则此属性会被忽略。
 
 ## 实例方法
 
@@ -436,4 +436,4 @@ SliderThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，但将给定字段替换为新的值。

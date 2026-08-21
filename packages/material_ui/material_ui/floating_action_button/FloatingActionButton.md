@@ -3,19 +3,19 @@ title: FloatingActionButton
 slug: FloatingActionButton-class
 ---
 
-A Material Design floating action button.
+Material Design 风格的浮动操作按钮。
 
-A floating action button is a circular icon button that hovers over content to promote a primary action in the application. Floating action buttons are most commonly used in the [Scaffold.floatingActionButton] field.
+浮动操作按钮是一个悬浮于内容之上的圆形图标按钮，用于突出应用程序中的主要操作。浮动操作按钮最常用于 [Scaffold.floatingActionButton] 字段。
 
-Learn more about [FloatingActionButton] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=2uaoEDOgk_I).
+可在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=2uaoEDOgk_I)了解 [FloatingActionButton] 的更多信息。
 
-Use at most a single floating action button per screen. Floating action buttons should be used for positive actions such as "create", "share", or "navigate". (If more than one floating action button is used within a [Route], then make sure that each button has a unique [heroTag], otherwise an exception will be thrown.)
+每个屏幕最多使用一个浮动操作按钮。浮动操作按钮应用于"创建""分享"或"导航"等积极操作。（如果在一个 [Route] 内使用了多个浮动操作按钮，请确保每个按钮都有唯一的 [heroTag]，否则会抛出异常。）
 
-If the [onPressed] callback is null, then the button will be disabled and will not react to touch. It is highly discouraged to disable a floating action button as there is no indication to the user that the button is disabled. Consider changing the [backgroundColor] if disabling the floating action button.
+如果 [onPressed] 回调为空，则按钮会被禁用，不再响应触摸。强烈不建议禁用浮动操作按钮，因为没有任何提示能告知用户该按钮已被禁用。如果确实需要禁用浮动操作按钮，可考虑更改其 [backgroundColor]。
 
 <callout-box>
 
-This example shows a [FloatingActionButton] in its usual position within a [Scaffold]. Pressing the button cycles it through a few variations in its [foregroundColor], [backgroundColor], and [shape]. The button automatically animates its segue from one set of visual parameters to another.
+此示例展示了 [FloatingActionButton] 在 [Scaffold] 中的常见位置。按下该按钮会使其在 [foregroundColor]、[backgroundColor] 和 [shape] 上循环切换几种变化。按钮会自动为这些视觉参数之间的切换添加过渡动画。
 
 {@macro material_ui.dartpad_guide}
 
@@ -25,7 +25,7 @@ This example shows a [FloatingActionButton] in its usual position within a [Scaf
 
 <callout-box>
 
-This sample shows all the variants of [FloatingActionButton] widget as described in: https://m3.material.io/components/floating-action-button/overview.
+此示例展示了 [FloatingActionButton] 组件的所有变体，具体说明参见：https://m3.material.io/components/floating-action-button/overview。
 
 {@macro material_ui.dartpad_guide}
 
@@ -35,7 +35,7 @@ This sample shows all the variants of [FloatingActionButton] widget as described
 
 <callout-box>
 
-This sample shows [FloatingActionButton] with additional color mappings as described in: https://m3.material.io/components/floating-action-button/overview.
+此示例展示了带有额外颜色映射的 [FloatingActionButton]，具体说明参见：https://m3.material.io/components/floating-action-button/overview。
 
 {@macro material_ui.dartpad_guide}
 
@@ -43,10 +43,10 @@ This sample shows [FloatingActionButton] with additional color mappings as descr
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Scaffold], in which floating action buttons typically live.
-- [ElevatedButton], a filled button whose material elevates when pressed.
+- [Scaffold]，浮动操作按钮通常存在于其中。
+- [ElevatedButton]，一种按下时其 Material 会升起阴影高度（elevation）的填充按钮。
 - <https://material.io/design/components/buttons-floating-action-button.html>
 - <https://m3.material.io/components/floating-action-button>
 
@@ -83,9 +83,9 @@ const FloatingActionButton({
 })
 ```
 
-Creates a circular floating action button.
+创建一个圆形浮动操作按钮。
 
-The [elevation], [highlightElevation], and [disabledElevation] parameters, if specified, must be non-negative.
+[elevation]、[highlightElevation] 和 [disabledElevation] 参数如果指定，则必须为非负数。
 
 ### extended
 
@@ -121,11 +121,11 @@ const FloatingActionButton.extended({
 })
 ```
 
-Creates a wider [StadiumBorder]-shaped floating action button with an optional [icon] and a [label].
+创建一个更宽的、[StadiumBorder] 形状的浮动操作按钮，可选带有 [icon] 和 [label]。
 
-The [elevation], [highlightElevation], and [disabledElevation] parameters, if specified, must be non-negative.
+[elevation]、[highlightElevation] 和 [disabledElevation] 参数如果指定，则必须为非负数。
 
-See also:
+另请参阅：
 
 - <https://m3.material.io/components/extended-fab>
 
@@ -158,11 +158,11 @@ const FloatingActionButton.large({
 })
 ```
 
-Creates a large circular floating action button.
+创建一个大号的圆形浮动操作按钮。
 
-This constructor overrides the default size constraints of the floating action button.
+此构造函数会覆盖浮动操作按钮的默认尺寸约束。
 
-The [elevation], [focusElevation], [hoverElevation], [highlightElevation], and [disabledElevation] parameters, if specified, must be non-negative.
+[elevation]、[focusElevation]、[hoverElevation]、[highlightElevation] 和 [disabledElevation] 参数如果指定，则必须为非负数。
 
 ### small
 
@@ -193,11 +193,11 @@ const FloatingActionButton.small({
 })
 ```
 
-Creates a small circular floating action button.
+创建一个小号的圆形浮动操作按钮。
 
-This constructor overrides the default size constraints of the floating action button.
+此构造函数会覆盖浮动操作按钮的默认尺寸约束。
 
-The [elevation], [focusElevation], [hoverElevation], [highlightElevation], and [disabledElevation] parameters, if specified, must be non-negative.
+[elevation]、[focusElevation]、[hoverElevation]、[highlightElevation] 和 [disabledElevation] 参数如果指定，则必须为非负数。
 
 ## 实例属性
 
@@ -207,97 +207,97 @@ The [elevation], [focusElevation], [hoverElevation], [highlightElevation], and [
 
 ### backgroundColor
 
-The button's background color.
+按钮的背景颜色。
 
-If this property is null, then the ambient [FloatingActionButtonThemeData.backgroundColor] is used. If that property is also null, then the [ColorScheme.primaryContainer] color of [ThemeData.colorScheme] is used. If [ThemeData.useMaterial3] is set to false, then the [ColorScheme.secondary] color of [ThemeData.colorScheme] is used.
+如果此属性为空，则使用环境中的 [FloatingActionButtonThemeData.backgroundColor]。如果该属性也为空，则使用 [ThemeData.colorScheme] 的 [ColorScheme.primaryContainer] 颜色。如果 [ThemeData.useMaterial3] 设置为 false，则使用 [ThemeData.colorScheme] 的 [ColorScheme.secondary] 颜色。
 
 ### child
 
-The widget below this widget in the tree.
+树中位于此组件下方的组件。
 
-Typically an [Icon].
+通常是一个 [Icon]。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### disabledElevation
 
-The z-coordinate at which to place this button when the button is disabled ([onPressed] is null).
+按钮被禁用（[onPressed] 为空）时，此按钮相对于父组件放置的 z 坐标，即阴影高度（elevation）。
 
-This controls the size of the shadow below the floating action button.
+它控制浮动操作按钮下方阴影的大小。
 
-Defaults to the same value as [elevation]. Setting this to zero makes the floating action button work similar to an [ElevatedButton] but the titular "floating" effect is lost. The value is always non-negative.
+默认值与 [elevation] 相同。将其设置为 0 会使浮动操作按钮的表现类似于 [ElevatedButton]，但会失去标志性的"悬浮"效果。该值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [highlightElevation], the elevation when the button is pressed.
+- [elevation]，默认的阴影高度。
+- [highlightElevation]，按钮被按下时的阴影高度。
 
 ### elevation
 
-The z-coordinate at which to place this button relative to its parent.
+此按钮相对于其父组件放置的 z 坐标，即阴影高度。
 
-This controls the size of the shadow below the floating action button.
+它控制浮动操作按钮下方阴影的大小。
 
-Defaults to 6, the appropriate elevation for floating action buttons. The value is always non-negative.
+默认值为 6，是浮动操作按钮的适当阴影高度。该值始终为非负数。
 
-See also:
+另请参阅：
 
-- [highlightElevation], the elevation when the button is pressed.
-- [disabledElevation], the elevation when the button is disabled.
+- [highlightElevation]，按钮被按下时的阴影高度。
+- [disabledElevation]，按钮被禁用时的阴影高度。
 
 ### enableFeedback
 
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到手势时是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如，在启用反馈的情况下，Android 上的点击会产生咔嗒声，长按会产生短暂震动。
 
-If null, [FloatingActionButtonThemeData.enableFeedback] is used. If both are null, then default value is true.
+如果为空，则使用 [FloatingActionButtonThemeData.enableFeedback]。如果两者都为空，则默认值为 true。
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台特定的反馈。
 
 ### extendedIconLabelSpacing
 
-The spacing between the icon and the label for an extended [FloatingActionButton].
+扩展型 [FloatingActionButton] 的图标与标签之间的间距。
 
-If null, [FloatingActionButtonThemeData.extendedIconLabelSpacing] is used. If that is also null, the default is 8.0.
+如果为空，则使用 [FloatingActionButtonThemeData.extendedIconLabelSpacing]。如果该值也为空，则默认为 8.0。
 
 ### extendedPadding
 
-The padding for an extended [FloatingActionButton]'s content.
+扩展型 [FloatingActionButton] 内容的内边距。
 
-If null, [FloatingActionButtonThemeData.extendedPadding] is used. If that is also null, the default is `EdgeInsetsDirectional.only(start: 16.0, end: 20.0)` if an icon is provided, and `EdgeInsetsDirectional.only(start: 20.0, end: 20.0)` if not.
+如果为空，则使用 [FloatingActionButtonThemeData.extendedPadding]。如果该值也为空，则在提供图标时默认为 `EdgeInsetsDirectional.only(start: 16.0, end: 20.0)`，未提供图标时默认为 `EdgeInsetsDirectional.only(start: 20.0, end: 20.0)`。
 
 ### extendedTextStyle
 
-The text style for an extended [FloatingActionButton]'s label.
+扩展型 [FloatingActionButton] 标签的文本样式。
 
-If null, [FloatingActionButtonThemeData.extendedTextStyle] is used. If that is also null, then [TextTheme.labelLarge] with a letter spacing of 1.2 is used.
+如果为空，则使用 [FloatingActionButtonThemeData.extendedTextStyle]。如果该值也为空，则使用字母间距为 1.2 的 [TextTheme.labelLarge]。
 
 ### focusColor
 
-The color to use for filling the button when the button has input focus.
+按钮获得输入焦点时用于填充按钮的颜色。
 
-In Material3, defaults to [ColorScheme.onPrimaryContainer] with opacity 0.1. In Material 2, it defaults to [ThemeData.focusColor] for the current theme.
+在 Material 3 中，默认为不透明度 0.1 的 [ColorScheme.onPrimaryContainer]。在 Material 2 中，默认为当前主题的 [ThemeData.focusColor]。
 
 ### focusElevation
 
-The z-coordinate at which to place this button relative to its parent when the button has the input focus.
+按钮获得输入焦点时，此按钮相对于其父组件放置的 z 坐标，即阴影高度。
 
-This controls the size of the shadow below the floating action button.
+它控制浮动操作按钮下方阴影的大小。
 
-Defaults to 8, the appropriate elevation for floating action buttons while they have focus. The value is always non-negative.
+默认值为 8，是浮动操作按钮获得焦点时的适当阴影高度。该值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [highlightElevation], the elevation when the button is pressed.
-- [disabledElevation], the elevation when the button is disabled.
+- [elevation]，默认的阴影高度。
+- [highlightElevation]，按钮被按下时的阴影高度。
+- [disabledElevation]，按钮被禁用时的阴影高度。
 
 ### focusNode
 
@@ -305,102 +305,102 @@ See also:
 
 ### foregroundColor
 
-The default foreground color for icons and text within the button.
+按钮内图标和文本的默认前景色。
 
-If this property is null, then the ambient [FloatingActionButtonThemeData.foregroundColor] is used. If that property is also null, then the [ColorScheme.onPrimaryContainer] color of [ThemeData.colorScheme] is used. If [ThemeData.useMaterial3] is set to false, then the [ColorScheme.onSecondary] color of [ThemeData.colorScheme] is used.
+如果此属性为空，则使用环境中的 [FloatingActionButtonThemeData.foregroundColor]。如果该属性也为空，则使用 [ThemeData.colorScheme] 的 [ColorScheme.onPrimaryContainer] 颜色。如果 [ThemeData.useMaterial3] 设置为 false，则使用 [ThemeData.colorScheme] 的 [ColorScheme.onSecondary] 颜色。
 
 ### heroTag
 
-The tag to apply to the button's [Hero] widget.
+应用于按钮的 [Hero] 组件的标签。
 
-Defaults to a tag that matches other floating action buttons.
+默认为一个与其他浮动操作按钮相匹配的标签。
 
-Set this to null explicitly if you don't want the floating action button to have a hero tag.
+如果不希望浮动操作按钮拥有 Hero 标签，可将此项显式设置为空。
 
-If this is not explicitly set, then there can only be one [FloatingActionButton] per route (that is, per screen), since otherwise there would be a tag conflict (multiple heroes on one route can't have the same tag). The Material Design specification recommends only using one floating action button per screen.
+如果未显式设置此项，则每个路由（即每个屏幕）只能有一个 [FloatingActionButton]，否则会产生标签冲突（同一路由上的多个 Hero 不能使用相同的标签）。Material Design 规范建议每个屏幕仅使用一个浮动操作按钮。
 
 ### highlightElevation
 
-The z-coordinate at which to place this button relative to its parent when the user is touching the button.
+用户正在触摸按钮时，此按钮相对于其父组件放置的 z 坐标，即阴影高度。
 
-This controls the size of the shadow below the floating action button.
+它控制浮动操作按钮下方阴影的大小。
 
-Defaults to 12, the appropriate elevation for floating action buttons while they are being touched. The value is always non-negative.
+默认值为 12，是浮动操作按钮被触摸时的适当阴影高度。该值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
+- [elevation]，默认的阴影高度。
 
 ### hoverColor
 
-The color to use for filling the button when the button has a pointer hovering over it.
+指针悬停在按钮上时用于填充按钮的颜色。
 
-Defaults to [ThemeData.hoverColor] for the current theme in Material 2. In Material 3, defaults to [ColorScheme.onPrimaryContainer] with opacity 0.08.
+在 Material 2 中，默认为当前主题的 [ThemeData.hoverColor]。在 Material 3 中，默认为不透明度 0.08 的 [ColorScheme.onPrimaryContainer]。
 
 ### hoverElevation
 
-The z-coordinate at which to place this button relative to its parent when the button is enabled and has a pointer hovering over it.
+按钮处于启用状态且有指针悬停在其上时，此按钮相对于其父组件放置的 z 坐标，即阴影高度。
 
-This controls the size of the shadow below the floating action button.
+它控制浮动操作按钮下方阴影的大小。
 
-Defaults to 8, the appropriate elevation for floating action buttons while they have a pointer hovering over them. The value is always non-negative.
+默认值为 8，是浮动操作按钮有指针悬停其上时的适当阴影高度。该值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [highlightElevation], the elevation when the button is pressed.
-- [disabledElevation], the elevation when the button is disabled.
+- [elevation]，默认的阴影高度。
+- [highlightElevation]，按钮被按下时的阴影高度。
+- [disabledElevation]，按钮被禁用时的阴影高度。
 
 ### isExtended
 
-True if this is an "extended" floating action button.
+如果这是一个"扩展型"浮动操作按钮，则为 true。
 
-Typically "extended" buttons have a [StadiumBorder] [shape] and have been created with the [FloatingActionButton.extended] constructor.
+通常，"扩展型"按钮拥有 [StadiumBorder] 形状的 [shape]，并且是通过 [FloatingActionButton.extended] 构造函数创建的。
 
-The [Scaffold] animates the appearance of ordinary floating action buttons with scale and rotation transitions. Extended floating action buttons are scaled and faded in.
+[Scaffold] 会以缩放和旋转过渡的方式为普通浮动操作按钮的出现添加动画。扩展型浮动操作按钮则以缩放和淡入的方式出现。
 
 ### materialTapTargetSize
 
-Configures the minimum size of the tap target.
+配置点击目标的最小尺寸。
 
-Defaults to [ThemeData.materialTapTargetSize].
+默认为 [ThemeData.materialTapTargetSize]。
 
-See also:
+另请参阅：
 
-- [MaterialTapTargetSize], for a description of how this affects tap targets.
+- [MaterialTapTargetSize]，描述了此项如何影响点击目标。
 
 ### mini
 
-Controls the size of this button.
+控制此按钮的尺寸。
 
-By default, floating action buttons are non-mini and have a height and width of 56.0 logical pixels. Mini floating action buttons have a height and width of 40.0 logical pixels with a layout width and height of 48.0 logical pixels. (The extra 4 pixels of padding on each side are added as a result of the floating action button having [MaterialTapTargetSize.padded] set on the underlying [RawMaterialButton.materialTapTargetSize].)
+默认情况下，浮动操作按钮为非迷你尺寸，高度和宽度均为 56.0 逻辑像素。迷你浮动操作按钮的高度和宽度为 40.0 逻辑像素，布局宽度和高度为 48.0 逻辑像素。（由于浮动操作按钮在其底层 [RawMaterialButton.materialTapTargetSize] 上设置了 [MaterialTapTargetSize.padded]，因此每侧会额外增加 4 像素的内边距。）
 
 ### mouseCursor
 
 {@macro material_ui.RawMaterialButton.mouseCursor}
 
-If this property is null, [FloatingActionButtonThemeData.mouseCursor] is used. If that is null, [WidgetStateMouseCursor.adaptiveClickable] will be used.
+如果此属性为空，则使用 [FloatingActionButtonThemeData.mouseCursor]。如果该值也为空，则使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### onPressed
 
-The callback that is called when the button is tapped or otherwise activated.
+按钮被点击或以其他方式激活时调用的回调。
 
-If this is set to null, the button will be disabled.
+如果将此项设置为空，则按钮会被禁用。
 
 ### shape
 
-The shape of the button's [Material].
+按钮的 [Material] 的形状。
 
-The button's highlight and splash are clipped to this shape. If the button has an elevation, then its drop shadow is defined by this shape as well.
+按钮的高亮效果和水波纹会被裁剪为此形状。如果按钮具有阴影高度，则其投影也由此形状定义。
 
 ### splashColor
 
-The splash color for this [FloatingActionButton]'s [InkWell].
+此 [FloatingActionButton] 的 [InkWell] 的水波纹颜色。
 
-If null, [FloatingActionButtonThemeData.splashColor] is used, if that is null, [ThemeData.splashColor] is used in Material 2; [ColorScheme.onPrimaryContainer] with opacity 0.1 is used in Material 3.
+如果为空，则使用 [FloatingActionButtonThemeData.splashColor]；如果该值也为空，则在 Material 2 中使用 [ThemeData.splashColor]，在 Material 3 中使用不透明度 0.1 的 [ColorScheme.onPrimaryContainer]。
 
 ### tooltip
 
-Text that describes the action that will occur when the button is pressed.
+描述按下该按钮后将发生的操作的文本。
 
-This text is displayed when the user long-presses on the button and is used for accessibility.
+用户长按按钮时会显示此文本，该文本同时也用于无障碍功能。

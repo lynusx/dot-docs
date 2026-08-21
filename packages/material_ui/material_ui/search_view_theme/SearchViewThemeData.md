@@ -3,19 +3,19 @@ title: SearchViewThemeData
 slug: SearchViewThemeData-class
 ---
 
-Defines the configuration of the search views created by the [SearchAnchor] widget.
+定义由 [SearchAnchor] 组件创建的搜索视图的配置。
 
-Descendant widgets obtain the current [SearchViewThemeData] object using [SearchViewTheme.of].
+后代组件通过 [SearchViewTheme.of] 获取当前的 [SearchViewThemeData] 对象。
 
-Typically, a [SearchViewThemeData] is specified as part of the overall [Theme] with [ThemeData.searchViewTheme]. Otherwise, [SearchViewTheme] can be used to configure its own widget subtree.
+通常会通过 [ThemeData.searchViewTheme] 将 [SearchViewThemeData] 指定为整体 [Theme] 的一部分。此外，也可以使用 [SearchViewTheme] 为其自身的组件子树配置样式。
 
-All [SearchViewThemeData] properties are `null` by default. If any of these properties are null, the search view will provide its own defaults.
+[SearchViewThemeData] 的所有属性默认均为 `null`。如果这些属性为 null，搜索视图会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme for the application.
-- [SearchBarThemeData], which describes the theme for the search bar itself in a [SearchBar] widget.
-- [SearchAnchor], which is used to open a search view route.
+- [ThemeData]，描述应用的整体主题。
+- [SearchBarThemeData]，描述 [SearchBar] 组件中搜索栏本身的主题。
+- [SearchAnchor]，用于打开搜索视图路由。
 
 ## 构造函数
 
@@ -39,7 +39,7 @@ const SearchViewThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.searchViewTheme].
+创建一个可用于 [ThemeData.searchViewTheme] 的主题。
 
 ## 静态方法
 
@@ -53,61 +53,61 @@ SearchViewThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two [SearchViewThemeData]s.
+在两个 [SearchViewThemeData] 之间进行线性插值。
 
 ## 实例属性
 
 ### backgroundColor
 
-Overrides the default value of the [SearchAnchor.viewBackgroundColor].
+覆盖 [SearchAnchor.viewBackgroundColor] 的默认值。
 
 ### barPadding
 
-Overrides the value of the padding for [SearchAnchor.viewBarPadding]
+覆盖 [SearchAnchor.viewBarPadding] 的内边距值。
 
 ### constraints
 
-Overrides the value of size constraints for [SearchAnchor.viewConstraints].
+覆盖 [SearchAnchor.viewConstraints] 的尺寸约束值。
 
 ### dividerColor
 
-Overrides the value of the divider color for [SearchAnchor.dividerColor].
+覆盖 [SearchAnchor.dividerColor] 的分割线颜色值。
 
 ### elevation
 
-Overrides the default value of the [SearchAnchor.viewElevation].
+覆盖 [SearchAnchor.viewElevation]（阴影高度）的默认值。
 
 ### headerHeight
 
-Overrides the default value of the [SearchAnchor.headerHeight].
+覆盖 [SearchAnchor.headerHeight] 的默认值。
 
 ### headerHintStyle
 
-Overrides the default value for [SearchAnchor.headerHintStyle].
+覆盖 [SearchAnchor.headerHintStyle] 的默认值。
 
 ### headerTextStyle
 
-Overrides the default value for [SearchAnchor.headerTextStyle].
+覆盖 [SearchAnchor.headerTextStyle] 的默认值。
 
 ### padding
 
-Overrides the value of the padding for [SearchAnchor.viewPadding].
+覆盖 [SearchAnchor.viewPadding] 的内边距值。
 
 ### shape
 
-Overrides the default value of the [SearchAnchor.viewShape].
+覆盖 [SearchAnchor.viewShape] 的默认值。
 
 ### shrinkWrap
 
-Overrides the value of the shrink wrap for [SearchAnchor.shrinkWrap].
+覆盖 [SearchAnchor.shrinkWrap] 的收缩包裹值。
 
 ### side
 
-Overrides the default value of the [SearchAnchor.viewSide].
+覆盖 [SearchAnchor.viewSide] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value of the [SearchAnchor.viewSurfaceTintColor].
+覆盖 [SearchAnchor.viewSurfaceTintColor] 的默认值。
 
 ## 实例方法
 
@@ -131,4 +131,4 @@ SearchViewThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，但给定字段已替换为新值。

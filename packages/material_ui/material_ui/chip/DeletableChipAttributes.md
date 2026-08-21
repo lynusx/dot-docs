@@ -3,52 +3,52 @@ title: DeletableChipAttributes
 slug: DeletableChipAttributes-class
 ---
 
-An interface for Material Design chips that can be deleted.
+一个接口，用于可以被删除的 Material Design 纸片。
 
-The defaults mentioned in the documentation for each attribute are what the implementing classes typically use for defaults (but this class doesn't provide or enforce them).
+各属性文档中提到的默认值是实现类通常采用的默认值（但此类本身不提供也不强制这些默认值）。
 
-See also:
+另请参阅：
 
-- [Chip], a chip that displays information and can be deleted.
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
+- [Chip]，一种可显示信息并可删除的纸片。
+- [InputChip]，一种以紧凑形式表示复杂信息的纸片，例如实体（人物、地点或事物）或会话文本。
 - <https://material.io/design/components/chips.html>
 
 ## 实例属性
 
 ### deleteButtonTooltipMessage
 
-no setter
-The message to be used for the chip's delete button tooltip.
+无设置器
+纸片删除按钮的工具提示文字。
 
-If provided with an empty string, the tooltip of the delete button will be disabled.
+如果提供空字符串，删除按钮的工具提示将被禁用。
 
-If null, the default [MaterialLocalizations.deleteButtonTooltip] will be used.
+如果为空，将使用默认的 [MaterialLocalizations.deleteButtonTooltip]。
 
-If the chip is disabled, the delete button tooltip will not be shown.
+如果纸片被禁用，则不会显示删除按钮的工具提示。
 
 ### deleteIcon
 
-no setter
-The icon displayed when [onDeleted] is set.
+无设置器
+设置 [onDeleted] 后显示的图标。
 
-If [deleteIconColor] is provided, it will be used as the color of the delete icon. If [deleteIconColor] is null, then the icon will use the color specified in the chip [IconTheme]. If the [IconTheme] is null, then the icon will use the color specified in the [ThemeData.iconTheme].
+如果提供了 [deleteIconColor]，将用它作为删除图标的颜色。如果 [deleteIconColor] 为空，则图标使用纸片 [IconTheme] 中指定的颜色。如果 [IconTheme] 为空，则图标使用 [ThemeData.iconTheme] 中指定的颜色。
 
-If a size is specified in the chip [IconTheme], then the delete icon will use that size. Otherwise, defaults to 18 pixels.
+如果在纸片 [IconTheme] 中指定了大小，则删除图标将使用该大小。否则默认为 18 像素。
 
-Defaults to an [Icon] widget set to use [Icons.clear]. If [ThemeData.useMaterial3] is false, then defaults to an [Icon] widget set to use [Icons.cancel].
+默认为使用 [Icons.clear] 的 [Icon] 组件。如果 [ThemeData.useMaterial3] 为 false，则默认为使用 [Icons.cancel] 的 [Icon] 组件。
 
 ### deleteIconBoxConstraints
 
-no setter
-Optional size constraints for the delete icon.
+无设置器
+删除图标的可选尺寸约束。
 
-When unspecified, defaults to a minimum size of chip height or label height (whichever is greater) and a padding of 8.0 pixels on all sides.
+如果未指定，默认最小尺寸为纸片高度或标签高度中的较大值，且四周内边距为 8.0 像素。
 
-The default constraints ensure that the delete icon is accessible. Specifying this parameter enables creation of delete icon smaller than the minimum size, but it is not recommended.
+默认约束能确保删除图标的可访问性。指定此参数可以创建小于最小尺寸的删除图标，但不推荐这样做。
 
 <callout-box>
 
-This sample shows how to use [deleteIconBoxConstraints] to adjust delete icon size constraints.
+此示例展示了如何使用 [deleteIconBoxConstraints] 调整删除图标的尺寸约束。
 
 {@macro material_ui.dartpad_guide}
 
@@ -58,25 +58,25 @@ This sample shows how to use [deleteIconBoxConstraints] to adjust delete icon si
 
 ### deleteIconColor
 
-no setter
-Used to define the delete icon's color with an [IconTheme] that contains the icon.
+无设置器
+用于通过包含该图标的 [IconTheme] 定义删除图标的颜色。
 
-The default is `Color(0xde000000)` (slightly transparent black) for light themes, and `Color(0xdeffffff)` (slightly transparent white) for dark themes.
+浅色主题下默认值为 `Color(0xde000000)`（略带透明的黑色），深色主题下默认值为 `Color(0xdeffffff)`（略带透明的白色）。
 
-The delete icon appears if [DeletableChipAttributes.onDeleted] is non-null.
+当 [DeletableChipAttributes.onDeleted] 非空时，会显示删除图标。
 
 ### onDeleted
 
-no setter
-Called when the user taps the [deleteIcon] to delete the chip.
+无设置器
+当用户点击 [deleteIcon] 以删除纸片时调用。
 
-If null, the delete button will not appear on the chip.
+如果为空，纸片上将不会显示删除按钮。
 
-The chip will not automatically remove itself: this just tells the app that the user tapped the delete button. In order to delete the chip, you have to do something similar to the following sample:
+纸片不会自动删除自身：这只是告知应用用户点击了删除按钮。要真正删除纸片，需要执行类似以下示例的操作：
 
 <callout-box>
 
-This sample shows how to use [onDeleted] to remove an entry when the delete button is tapped.
+此示例展示了如何使用 [onDeleted] 在点击删除按钮时移除一个条目。
 
 {@macro material_ui.dartpad_guide}
 

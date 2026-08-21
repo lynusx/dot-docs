@@ -7,9 +7,9 @@ slug: SemanticFormatterCallback-typedef
 typedef SemanticFormatterCallback = String Function(double value)
 ```
 
-A callback that formats a numeric value from a [Slider] or [RangeSlider] widget.
+用于格式化来自 [Slider] 或 [RangeSlider] 组件的数值的回调。
 
-See also:
+另请参阅：
 
-- [Slider.semanticFormatterCallback], which shows an example use case.
-- [RangeSlider.semanticFormatterCallback], which shows an example use case.
+- [Slider.semanticFormatterCallback]，其中展示了一个示例用法。
+- [RangeSlider.semanticFormatterCallback]，其中展示了一个示例用法。

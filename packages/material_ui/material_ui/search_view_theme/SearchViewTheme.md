@@ -3,13 +3,13 @@ title: SearchViewTheme
 slug: SearchViewTheme-class
 ---
 
-An inherited widget that defines the configuration in this widget's descendants for search view created by the [SearchAnchor] widget.
+一个 InheritedWidget，用于为此组件后代中由 [SearchAnchor] 组件创建的搜索视图定义配置。
 
-A search view theme can be specified as part of the overall Material theme using [ThemeData.searchViewTheme].
+可以使用 [ThemeData.searchViewTheme] 将搜索视图主题指定为整体 Material 主题的一部分。
 
-See also:
+另请参阅：
 
-- [SearchViewThemeData], which describes the actual configuration of a search view theme.
+- [SearchViewThemeData]，描述搜索视图主题的具体配置。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ const SearchViewTheme({
 })
 ```
 
-Creates a const theme that controls the configurations for the search view created by the [SearchAnchor] widget.
+创建一个常量主题，用于控制由 [SearchAnchor] 组件创建的搜索视图的配置。
 
 ## 静态方法
 
@@ -33,9 +33,9 @@ Creates a const theme that controls the configurations for the search view creat
 SearchViewThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [SearchViewTheme] ancestor. If there is no ancestor, it returns [ThemeData.searchViewTheme].
+返回最近的祖先 [SearchViewTheme] 中的配置数据 [data]。如果没有祖先组件，则返回 [ThemeData.searchViewTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 SearchViewThemeData theme = SearchViewTheme.of(context);
@@ -45,4 +45,4 @@ SearchViewThemeData theme = SearchViewTheme.of(context);
 
 ### data
 
-The properties used for all descendant [SearchAnchor] widgets.
+用于所有后代 [SearchAnchor] 组件的属性。

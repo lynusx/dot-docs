@@ -3,35 +3,35 @@ title: MaterialApp
 slug: MaterialApp-class
 ---
 
-An application that uses Material Design.
+一个使用 Material Design 的应用。
 
-A convenience widget that wraps a number of widgets that are commonly required for Material Design applications. It builds upon a [WidgetsApp] by adding material-design specific functionality, such as [AnimatedTheme] and [GridPaper].
+一个便捷的组件，封装了 Material Design 应用通常需要的多个组件。它在 [WidgetsApp] 的基础上添加了 Material Design 特有的功能，例如 [AnimatedTheme] 和 [GridPaper]。
 
-[MaterialApp] configures its [WidgetsApp.textStyle] with an ugly red/yellow text style that's intended to warn the developer that their app hasn't defined a default text style. Typically the app's [Scaffold] builds a [Material] widget whose default [Material.textStyle] defines the text style for the entire scaffold.
+[MaterialApp] 会将其 [WidgetsApp.textStyle] 配置为一种刺眼的红/黄文本样式，用于提醒开发者尚未定义默认文本样式。通常应用的 [Scaffold] 会构建一个 [Material] 组件，该组件的默认 [Material.textStyle] 会为整个脚手架定义文本样式。
 
-The [MaterialApp] configures the top-level [Navigator] to search for routes in the following order:
+[MaterialApp] 会按以下顺序配置顶层 [Navigator] 以查找路由：
 
-1. For the `/` route, the [home] property, if non-null, is used.
+1. 对于 `/` 路由，如果 [home] 属性非空，则使用它。
 
-2. Otherwise, the [routes] table is used, if it has an entry for the route.
+2. 否则，如果 [routes] 表中有对应该路由的条目，则使用该表。
 
-3. Otherwise, [onGenerateRoute] is called, if provided. It should return a non-null value for any _valid_ route not handled by [home] and [routes].
+3. 否则，如果提供了 [onGenerateRoute]，则调用它。对于任何未被 [home] 和 [routes] 处理的 _有效_ 路由，它都应返回一个非空值。
 
-4. Finally if all else fails [onUnknownRoute] is called.
+4. 最后，如果以上都失败，则调用 [onUnknownRoute]。
 
-If a [Navigator] is created, at least one of these options must handle the `/` route, since it is used when an invalid [initialRoute] is specified on startup (e.g. by another application launching this one with an intent on Android; see [dart:ui.PlatformDispatcher.defaultRouteName]).
+如果创建了 [Navigator]，则上述选项中至少要有一个能处理 `/` 路由，因为当启动时指定了无效的 [initialRoute] 时会用到它（例如，Android 上其他应用通过 intent 启动本应用时；参见 [dart:ui.PlatformDispatcher.defaultRouteName]）。
 
-This widget also configures the observer of the top-level [Navigator] (if any) to perform [Hero] animations.
+此组件还会配置顶层 [Navigator]（如果存在）的观察者，以执行 [Hero] 动画。
 
 {@template material_ui.MaterialApp.defaultSelectionStyle}
-The [MaterialApp] automatically creates a [DefaultSelectionStyle]. It uses the colors in the [ThemeData.textSelectionTheme] if they are not null; otherwise, the [MaterialApp] sets [DefaultSelectionStyle.selectionColor] to [ColorScheme.primary] with 0.4 opacity and [DefaultSelectionStyle.cursorColor] to [ColorScheme.primary].
+[MaterialApp] 会自动创建一个 [DefaultSelectionStyle]。如果 [ThemeData.textSelectionTheme] 中的颜色非空，则使用这些颜色；否则，[MaterialApp] 会将 [DefaultSelectionStyle.selectionColor] 设置为不透明度为 0.4 的 [ColorScheme.primary]，并将 [DefaultSelectionStyle.cursorColor] 设置为 [ColorScheme.primary]。
 {@endtemplate}
 
-If [home], [routes], [onGenerateRoute], and [onUnknownRoute] are all null, and [builder] is not null, then no [Navigator] is created.
+如果 [home]、[routes]、[onGenerateRoute] 和 [onUnknownRoute] 均为空，且 [builder] 非空，则不会创建 [Navigator]。
 
 <callout-box>
 
-This example shows how to create a [MaterialApp] that disables the "debug" banner with a [home] route that will be displayed when the app is launched.
+此示例展示了如何创建一个禁用了"调试"横幅的 [MaterialApp]，其 [home] 路由会在应用启动时显示。
 
 ![The MaterialApp displays a Scaffold ](https://flutter.github.io/assets-for-api-docs/assets/material/basic_material_app.png)
 
@@ -50,7 +50,7 @@ MaterialApp(
 
 <callout-box>
 
-This example shows how to create a [MaterialApp] that uses the [routes] `Map` to define the "home" route and an "about" route.
+此示例展示了如何创建一个 [MaterialApp]，使用 [routes] 这个 `Map` 来定义"home"路由和一个"about"路由。
 
 ```dart
 MaterialApp(
@@ -77,7 +77,7 @@ MaterialApp(
 
 <callout-box>
 
-This example shows how to create a [MaterialApp] that defines a [theme] that will be used for material widgets in the app.
+此示例展示了如何创建一个 [MaterialApp]，为其定义 [theme]，供应用中的 Material 组件使用。
 
 ![The MaterialApp displays a Scaffold with a dark background and a blue / grey AppBar at the top](https://flutter.github.io/assets-for-api-docs/assets/material/theme_material_app.png)
 
@@ -97,15 +97,15 @@ MaterialApp(
 
 </callout-box>
 
-## Troubleshooting
+## 故障排查
 
-### Why is my app's text red with yellow underlines?
+### 为什么我的应用文本是带黄色下划线的红色？
 
-[Text] widgets that lack a [Material] ancestor will be rendered with an ugly red/yellow text style.
+缺少 [Material] 祖先的 [Text] 组件会以刺眼的红/黄文本样式渲染。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/material_app_unspecified_textstyle.png)
 
-The typical fix is to give the widget a [Scaffold] ancestor. The [Scaffold] creates a [Material] widget that defines its default text style.
+典型的解决方法是为该组件添加一个 [Scaffold] 祖先。[Scaffold] 会创建一个 [Material] 组件，用于定义其默认文本样式。
 
 ```dart
 const MaterialApp(
@@ -118,13 +118,13 @@ const MaterialApp(
 )
 ```
 
-See also:
+另请参阅：
 
-- [Scaffold], which provides standard app elements like an [AppBar] and a [Drawer].
-- [Navigator], which is used to manage the app's stack of pages.
-- [MaterialPageRoute], which defines an app page that transitions in a material-specific way.
-- [WidgetsApp], which defines the basic app elements but does not depend on the material library.
-- The Flutter Internationalization Tutorial, <https://flutter.dev/to/internationalization/>.
+- [Scaffold]，提供标准的应用元素，如 [AppBar] 和 [Drawer]。
+- [Navigator]，用于管理应用的页面栈。
+- [MaterialPageRoute]，以 Material 风格定义应用页面之间的转场方式。
+- [WidgetsApp]，定义了基本的应用元素，但不依赖 Material 库。
+- Flutter 国际化教程，<https://flutter.dev/to/internationalization/>。
 
 ## 构造函数
 
@@ -175,11 +175,11 @@ const MaterialApp({
 })
 ```
 
-Creates a MaterialApp.
+创建一个 MaterialApp。
 
-At least one of [home], [routes], [onGenerateRoute], or [builder] must be non-null. If only [routes] is given, it must include an entry for the [Navigator.defaultRouteName] (`/`), since that is the route used when the application is launched with an intent that specifies an otherwise unsupported route.
+[home]、[routes]、[onGenerateRoute]、[builder] 中至少要有一个非空。如果只提供了 [routes]，则它必须包含 [Navigator.defaultRouteName]（`/`）对应的条目，因为当应用以指定了不受支持路由的 intent 启动时，会使用该路由。
 
-This class creates an instance of [WidgetsApp].
+此类会创建一个 [WidgetsApp] 实例。
 
 ### router
 
@@ -225,7 +225,7 @@ const MaterialApp.router({
 })
 ```
 
-Creates a [MaterialApp] that uses the [Router] instead of a [Navigator].
+创建一个使用 [Router]（而非 [Navigator]）的 [MaterialApp]。
 
 {@macro flutter.widgets.WidgetsApp.router}
 
@@ -237,9 +237,9 @@ Creates a [MaterialApp] that uses the [Router] instead of a [Navigator].
 HeroController createMaterialHeroController()
 ```
 
-The [HeroController] used for Material page transitions.
+用于 Material 页面转场的 [HeroController]。
 
-Used by the [MaterialApp].
+由 [MaterialApp] 使用。
 
 ## 实例属性
 
@@ -248,9 +248,9 @@ Used by the [MaterialApp].
 {@macro flutter.widgets.widgetsApp.actions}
 <callout-box>
 
-This example shows how to add a single action handling an [ActivateAction] to the default actions without needing to add your own [Actions] widget.
+此示例展示了如何为默认动作添加一个处理 [ActivateAction] 的动作，而无需自行添加 [Actions] 组件。
 
-Alternatively, you could insert a [Actions] widget with just the mapping you want to add between the [WidgetsApp] and its child and get the same effect.
+或者，你也可以在 [WidgetsApp] 及其子组件之间插入一个只包含你想添加的映射的 [Actions] 组件，效果相同。
 
 ```dart
 Widget build(BuildContext context) {
@@ -259,7 +259,7 @@ Widget build(BuildContext context) {
       ... WidgetsApp.defaultActions,
       ActivateAction: CallbackAction<Intent>(
         onInvoke: (Intent intent) {
-          // Do something here...
+          // 在此处执行某些操作……
           return null;
         },
       ),
@@ -283,15 +283,15 @@ Widget build(BuildContext context) {
 
 {@macro flutter.widgets.widgetsApp.builder}
 
-Material specific features such as [showDialog] and [showMenu], and widgets such as [Tooltip], [PopupMenuButton], also require a [Navigator] to properly function.
+Material 特有的功能（例如 [showDialog] 和 [showMenu]）以及组件（例如 [Tooltip]、[PopupMenuButton]）同样需要 [Navigator] 才能正常工作。
 
 ### checkerboardOffscreenLayers
 
-Turns on checkerboarding of layers rendered to offscreen bitmaps.
+开启渲染到离屏位图的图层的棋盘格标记。
 
 ### checkerboardRasterCacheImages
 
-Turns on checkerboarding of raster cache images.
+开启光栅缓存图像的棋盘格标记。
 
 ### color
 
@@ -299,19 +299,19 @@ Turns on checkerboarding of raster cache images.
 
 ### darkTheme
 
-The [ThemeData] to use when a 'dark mode' is requested by the system.
+系统请求"深色模式"时使用的 [ThemeData]。
 
-Some host platforms allow the users to select a system-wide 'dark mode', or the application may want to offer the user the ability to choose a dark theme just for this application. This is theme that will be used for such cases. [themeMode] will control which theme will be used.
+部分宿主平台允许用户选择系统级的"深色模式"，或者应用可能希望仅为本应用提供选择深色主题的能力。在这些情况下会使用这个主题。[themeMode] 将控制使用哪个主题。
 
-This theme should have a [ThemeData.brightness] set to [Brightness.dark].
+此主题应将 [ThemeData.brightness] 设置为 [Brightness.dark]。
 
-Uses [theme] instead when null. Defaults to the value of [ThemeData.light()] when both [darkTheme] and [theme] are null.
+如果该值为空，则改用 [theme]。如果 [darkTheme] 和 [theme] 均为空，则默认使用 [ThemeData.light()] 的值。
 
-See also:
+另请参阅：
 
-- [themeMode], which controls which theme to use.
-- [MediaQueryData.platformBrightness], which indicates the platform's desired brightness and is used to automatically toggle between [theme] and [darkTheme] in [MaterialApp].
-- [ThemeData.brightness], which is typically set to the value of [MediaQueryData.platformBrightness].
+- [themeMode]，控制使用哪个主题。
+- [MediaQueryData.platformBrightness]，表示平台期望的亮度，用于在 [MaterialApp] 中自动切换 [theme] 和 [darkTheme]。
+- [ThemeData.brightness]，通常设置为 [MediaQueryData.platformBrightness] 的值。
 
 ### debugShowCheckedModeBanner
 
@@ -319,39 +319,39 @@ See also:
 
 ### debugShowMaterialGrid
 
-Turns on a [GridPaper] overlay that paints a baseline grid Material apps.
+开启一个 [GridPaper] 叠加层，为 Material 应用绘制基线网格。
 
-Only available in debug mode.
+仅在调试模式下可用。
 
-See also:
+另请参阅：
 
 - <https://material.io/design/layout/spacing-methods.html>
 
 ### highContrastDarkTheme
 
-The [ThemeData] to use when a 'dark mode' and 'high contrast' is requested by the system.
+系统同时请求"深色模式"和"高对比度"时使用的 [ThemeData]。
 
-Some host platforms (for example, iOS) allow the users to increase contrast through an accessibility setting.
+部分宿主平台（例如 iOS）允许用户通过辅助功能设置提高对比度。
 
-This theme should have a [ThemeData.brightness] set to [Brightness.dark].
+此主题应将 [ThemeData.brightness] 设置为 [Brightness.dark]。
 
-Uses [darkTheme] instead when null.
+如果该值为空，则改用 [darkTheme]。
 
-See also:
+另请参阅：
 
-- [MediaQueryData.highContrast], which indicates the platform's desire to increase contrast.
+- [MediaQueryData.highContrast]，表示平台是否期望提高对比度。
 
 ### highContrastTheme
 
-The [ThemeData] to use when 'high contrast' is requested by the system.
+系统请求"高对比度"时使用的 [ThemeData]。
 
-Some host platforms (for example, iOS) allow the users to increase contrast through an accessibility setting.
+部分宿主平台（例如 iOS）允许用户通过辅助功能设置提高对比度。
 
-Uses [theme] instead when null.
+如果该值为空，则改用 [theme]。
 
-See also:
+另请参阅：
 
-- [MediaQueryData.highContrast], which indicates the platform's desire to increase contrast.
+- [MediaQueryData.highContrast]，表示平台是否期望提高对比度。
 
 ### home
 
@@ -369,19 +369,19 @@ See also:
 
 {@macro flutter.widgets.widgetsApp.localeListResolutionCallback}
 
-This callback is passed along to the [WidgetsApp] built by this widget.
+此回调会被传递给此组件所构建的 [WidgetsApp]。
 
 ### localeResolutionCallback
 
 {@macro flutter.widgets.LocaleResolutionCallback}
 
-This callback is passed along to the [WidgetsApp] built by this widget.
+此回调会被传递给此组件所构建的 [WidgetsApp]。
 
 ### localizationsDelegates
 
 {@macro flutter.widgets.widgetsApp.localizationsDelegates}
 
-Internationalized apps that require translations for one of the locales listed in [GlobalMaterialLocalizations] should specify this parameter and list the [supportedLocales] that the application can handle.
+需要为 [GlobalMaterialLocalizations] 所列语言区域之一提供翻译的国际化应用应指定此参数，并列出应用能够处理的 [supportedLocales]。
 
 ```dart
 // The GlobalWidgetsLocalizations class requires the following import:
@@ -402,13 +402,13 @@ const MaterialApp(
 )
 ```
 
-## Adding localizations for a new locale
+## 为新语言区域添加本地化
 
-The information that follows applies to the unusual case of an app adding translations for a language not already supported by [GlobalMaterialLocalizations].
+以下内容适用于应用要为 [GlobalMaterialLocalizations] 尚不支持的语言添加翻译这一少见场景。
 
-Delegates that produce [WidgetsLocalizations] and [MaterialLocalizations] are included automatically. Apps can provide their own versions of these localizations by creating implementations of [LocalizationsDelegate<WidgetsLocalizations>] or [LocalizationsDelegate<MaterialLocalizations>] whose load methods return custom versions of [WidgetsLocalizations] or [MaterialLocalizations].
+生成 [WidgetsLocalizations] 和 [MaterialLocalizations] 的代理会被自动包含。应用可以通过创建 [LocalizationsDelegate<WidgetsLocalizations>] 或 [LocalizationsDelegate<MaterialLocalizations>] 的实现（其 load 方法返回自定义版本的 [WidgetsLocalizations] 或 [MaterialLocalizations]）来提供自己的本地化版本。
 
-For example: to add support to [MaterialLocalizations] for a locale it doesn't already support, say `const Locale('foo', 'BR')`, one first creates a subclass of [MaterialLocalizations] that provides the translations:
+例如：要为 [MaterialLocalizations] 添加对某个尚不支持的语言区域（比如 `const Locale('foo', 'BR')`）的支持，首先要创建一个提供翻译的 [MaterialLocalizations] 子类：
 
 ```dart
 class FooLocalizations extends MaterialLocalizations {
@@ -420,7 +420,7 @@ class FooLocalizations extends MaterialLocalizations {
 }
 ```
 
-One must then create a [LocalizationsDelegate] subclass that can provide an instance of the [MaterialLocalizations] subclass. In this case, this is essentially just a method that constructs a `FooLocalizations` object. A [SynchronousFuture] is used here because no asynchronous work takes place upon "loading" the localizations object.
+接着，必须创建一个 [LocalizationsDelegate] 子类，用于提供 [MaterialLocalizations] 子类的实例。在本例中，这本质上只是一个构造 `FooLocalizations` 对象的方法。这里使用 [SynchronousFuture]，是因为"加载"本地化对象时不涉及任何异步工作。
 
 ```dart
 // continuing from previous example...
@@ -440,7 +440,7 @@ class FooLocalizationsDelegate extends LocalizationsDelegate<MaterialLocalizatio
 }
 ```
 
-Constructing a [MaterialApp] with a `FooLocalizationsDelegate` overrides the automatically included delegate for [MaterialLocalizations] because only the first delegate of each [LocalizationsDelegate.type] is used and the automatically included delegates are added to the end of the app's [localizationsDelegates] list.
+用 `FooLocalizationsDelegate` 构造 [MaterialApp] 会覆盖自动包含的 [MaterialLocalizations] 代理，因为每种 [LocalizationsDelegate.type] 只会使用第一个代理，而自动包含的代理会被添加到应用 [localizationsDelegates] 列表的末尾。
 
 ```dart
 // continuing from previous example...
@@ -452,11 +452,11 @@ const MaterialApp(
 )
 ```
 
-See also:
+另请参阅：
 
-- [supportedLocales], which must be specified along with [localizationsDelegates].
-- [GlobalMaterialLocalizations], a [localizationsDelegates] value which provides material localizations for many languages.
-- The Flutter Internationalization Tutorial, <https://flutter.dev/to/internationalization/>.
+- [supportedLocales]，必须与 [localizationsDelegates] 一同指定。
+- [GlobalMaterialLocalizations]，一个为多种语言提供 Material 本地化的 [localizationsDelegates] 值。
+- Flutter 国际化教程，<https://flutter.dev/to/internationalization/>。
 
 ### navigatorKey
 
@@ -478,7 +478,7 @@ See also:
 
 {@macro flutter.widgets.widgetsApp.onGenerateTitle}
 
-This value is passed unmodified to [WidgetsApp.onGenerateTitle].
+此值会原样传递给 [WidgetsApp.onGenerateTitle]。
 
 ### onNavigationNotification
 
@@ -510,36 +510,36 @@ This value is passed unmodified to [WidgetsApp.onGenerateTitle].
 
 ### routes
 
-The application's top-level routing table.
+应用的顶层路由表。
 
-When a named route is pushed with [Navigator.pushNamed], the route name is looked up in this map. If the name is present, the associated [WidgetBuilder] is used to construct a [MaterialPageRoute] that performs an appropriate transition, including [Hero] animations, to the new route.
+当使用 [Navigator.pushNamed] 推送一个具名路由时，会在此映射中查找路由名。如果该名称存在，则使用关联的 [WidgetBuilder] 构造一个 [MaterialPageRoute]，以合适的转场方式（包括 [Hero] 动画）切换到新路由。
 
 {@macro flutter.widgets.widgetsApp.routes}
 
 ### scaffoldMessengerKey
 
-A key to use when building the [ScaffoldMessenger].
+构建 [ScaffoldMessenger] 时使用的键。
 
-If a [scaffoldMessengerKey] is specified, the [ScaffoldMessenger] can be directly manipulated without first obtaining it from a [BuildContext] via [ScaffoldMessenger.of]: from the [scaffoldMessengerKey], use the [GlobalKey.currentState] getter.
+如果指定了 [scaffoldMessengerKey]，则无需先通过 [ScaffoldMessenger.of] 从 [BuildContext] 获取，即可直接操作 [ScaffoldMessenger]：使用 [scaffoldMessengerKey] 的 [GlobalKey.currentState] 获取器即可。
 
 ### scrollBehavior
 
 {@macro cupertino_ui.materialApp.scrollBehavior}
 
-When null, defaults to [MaterialScrollBehavior].
+如果为空，则默认使用 [MaterialScrollBehavior]。
 
-See also:
+另请参阅：
 
-- [ScrollConfiguration], which controls how [Scrollable] widgets behave in a subtree.
+- [ScrollConfiguration]，控制子树中 [Scrollable] 组件的行为。
 
 ### shortcuts
 
 {@macro flutter.widgets.widgetsApp.shortcuts}
 <callout-box>
 
-This example shows how to add a single shortcut for [LogicalKeyboardKey.select] to the default shortcuts without needing to add your own [Shortcuts] widget.
+此示例展示了如何为默认快捷键添加一个针对 [LogicalKeyboardKey.select] 的快捷键，而无需自行添加 [Shortcuts] 组件。
 
-Alternatively, you could insert a [Shortcuts] widget with just the mapping you want to add between the [WidgetsApp] and its child and get the same effect.
+或者，你也可以在 [WidgetsApp] 及其子组件之间插入一个只包含你想添加的映射的 [Shortcuts] 组件，效果相同。
 
 ```dart
 Widget build(BuildContext context) {
@@ -561,82 +561,82 @@ Widget build(BuildContext context) {
 
 ### showPerformanceOverlay
 
-Turns on a performance overlay.
+开启性能叠加层。
 
-See also:
+另请参阅：
 
 - <https://flutter.dev/to/performance-overlay>
 
 ### showSemanticsDebugger
 
-Turns on an overlay that shows the accessibility information reported by the framework.
+开启一个叠加层，用于显示框架报告的辅助功能信息。
 
 ### supportedLocales
 
 {@macro flutter.widgets.widgetsApp.supportedLocales}
 
-It is passed along unmodified to the [WidgetsApp] built by this widget.
+它会原样传递给此组件所构建的 [WidgetsApp]。
 
-See also:
+另请参阅：
 
-- [localizationsDelegates], which must be specified for localized applications.
-- [GlobalMaterialLocalizations], a [localizationsDelegates] value which provides material localizations for many languages.
-- The Flutter Internationalization Tutorial, <https://flutter.dev/to/internationalization/>.
+- [localizationsDelegates]，本地化应用必须指定该属性。
+- [GlobalMaterialLocalizations]，一个为多种语言提供 Material 本地化的 [localizationsDelegates] 值。
+- Flutter 国际化教程，<https://flutter.dev/to/internationalization/>。
 
 ### theme
 
-Default visual properties, like colors fonts and shapes, for this app's material widgets.
+此应用 Material 组件的默认视觉属性，例如颜色、字体和形状。
 
-A second [darkTheme] [ThemeData] value, which is used to provide a dark version of the user interface can also be specified. [themeMode] will control which theme will be used if a [darkTheme] is provided.
+也可以指定第二个 [darkTheme]（[ThemeData] 值），用于提供深色版本的用户界面。如果提供了 [darkTheme]，[themeMode] 将控制使用哪个主题。
 
-The default value of this property is the value of [ThemeData.light()].
+此属性的默认值为 [ThemeData.light()] 的值。
 
-See also:
+另请参阅：
 
-- [themeMode], which controls which theme to use.
-- [MediaQueryData.platformBrightness], which indicates the platform's desired brightness and is used to automatically toggle between [theme] and [darkTheme] in [MaterialApp].
-- [ThemeData.brightness], which indicates the [Brightness] of a theme's colors.
+- [themeMode]，控制使用哪个主题。
+- [MediaQueryData.platformBrightness]，表示平台期望的亮度，用于在 [MaterialApp] 中自动切换 [theme] 和 [darkTheme]。
+- [ThemeData.brightness]，表示主题颜色的 [Brightness]。
 
 ### themeAnimationCurve
 
-The curve to apply when animating theme changes.
+主题变化动画所使用的曲线。
 
-The default is [Curves.linear].
+默认值为 [Curves.linear]。
 
-This is ignored if [themeAnimationDuration] is [Duration.zero].
+如果 [themeAnimationDuration] 为 [Duration.zero]，则忽略此项。
 
-See also: [themeAnimationDuration], which defines how long the animation is.
+另请参阅：[themeAnimationDuration]，定义动画持续时间。
 
 ### themeAnimationDuration
 
-The duration of animated theme changes.
+主题变化动画的持续时间。
 
-When the theme changes (either by the [theme], [darkTheme] or [themeMode] parameters changing) it is animated to the new theme over time. The [themeAnimationDuration] determines how long this animation takes.
+当主题发生变化时（无论是 [theme]、[darkTheme] 还是 [themeMode] 参数发生变化），都会随时间推移动画过渡到新主题。[themeAnimationDuration] 决定此动画持续的时长。
 
-To have the theme change immediately, you can set this to [Duration.zero].
+要让主题立即变化，可以将此值设为 [Duration.zero]。
 
-The default is [kThemeAnimationDuration].
+默认值为 [kThemeAnimationDuration]。
 
-See also: [themeAnimationCurve], which defines the curve used for the animation.
+另请参阅：[themeAnimationCurve]，定义动画所使用的曲线。
 
 ### themeAnimationStyle
 
-Used to override the theme animation curve and duration.
+用于覆盖主题动画的曲线和持续时间。
 
-If [AnimationStyle.duration] is provided, it will be used to override the theme animation duration in the underlying [AnimatedTheme] widget. If it is null, then [themeAnimationDuration] will be used. Otherwise, defaults to 200ms.
+如果提供了 [AnimationStyle.duration]，则会用它覆盖底层 [AnimatedTheme] 组件的主题动画持续时间。如果为空，则使用 [themeAnimationDuration]。否则默认值为 200ms。
 
-If [AnimationStyle.curve] is provided, it will be used to override the theme animation curve in the underlying [AnimatedTheme] widget. If it is null, then [themeAnimationCurve] will be used. Otherwise, defaults to [Curves.linear].
+如果提供了 [AnimationStyle.curve]，则会用它覆盖底层 [AnimatedTheme] 组件的主题动画曲线。如果为空，则使用 [themeAnimationCurve]。否则默认值为 [Curves.linear]。
 
-To disable the theme animation, use [AnimationStyle.noAnimation].
+要禁用主题动画，可使用 [AnimationStyle.noAnimation]。
 
 <callout-box>
 
-This sample showcases how to override the theme animation curve and duration in the [MaterialApp] widget using [AnimationStyle].
+此示例展示了如何使用 [AnimationStyle] 覆盖 [MaterialApp] 组件中的主题动画曲线和持续时间。
 
 {@template material_ui.dartpad_guide}
 <small>
 
-To see it in action, copy and run this code snippet on [DartPad](https://dartpad.dev/).
+要查看实际效果，请在 [DartPad](https://dartpad.dev/) 上复制并运行此代码片段。
 
 </small>
 {@endtemplate}
@@ -647,27 +647,27 @@ To see it in action, copy and run this code snippet on [DartPad](https://dartpad
 
 ### themeMode
 
-Determines which theme will be used by the application if both [theme] and [darkTheme] are provided.
+当同时提供了 [theme] 和 [darkTheme] 时，决定应用使用哪个主题。
 
-If set to [ThemeMode.system], the choice of which theme to use will be based on the user's system preferences. If the [MediaQuery.platformBrightnessOf] is [Brightness.light], [theme] will be used. If it is [Brightness.dark], [darkTheme] will be used (unless it is null, in which case [theme] will be used.
+如果设置为 [ThemeMode.system]，则会根据用户的系统偏好选择使用哪个主题。如果 [MediaQuery.platformBrightnessOf] 为 [Brightness.light]，则使用 [theme]。如果为 [Brightness.dark]，则使用 [darkTheme]（如果它为空，则改用 [theme]）。
 
-If set to [ThemeMode.light] the [theme] will always be used, regardless of the user's system preference.
+如果设置为 [ThemeMode.light]，则始终使用 [theme]，无论用户的系统偏好如何。
 
-If set to [ThemeMode.dark] the [darkTheme] will be used regardless of the user's system preference. If [darkTheme] is null then it will fallback to using [theme].
+如果设置为 [ThemeMode.dark]，则始终使用 [darkTheme]，无论用户的系统偏好如何。如果 [darkTheme] 为空，则回退使用 [theme]。
 
-The default value is [ThemeMode.system].
+默认值为 [ThemeMode.system]。
 
-See also:
+另请参阅：
 
-- [theme], which is used when a light mode is selected.
-- [darkTheme], which is used when a dark mode is selected.
-- [ThemeData.brightness], which indicates to various parts of the system what kind of theme is being used.
+- [theme]，选择浅色模式时使用。
+- [darkTheme]，选择深色模式时使用。
+- [ThemeData.brightness]，向系统的各个部分表明正在使用哪种主题。
 
 ### title
 
 {@macro flutter.widgets.widgetsApp.title}
 
-This value is passed unmodified to [WidgetsApp.title].
+此值会原样传递给 [WidgetsApp.title]。
 
 ### useInheritedMediaQuery
 

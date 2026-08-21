@@ -3,7 +3,7 @@ title: MaterialLocalizationZhHans
 slug: MaterialLocalizationZhHans-class
 ---
 
-The translations for Chinese, using the Han script (`zh_Hans`).
+中文（使用汉字书写系统）（`zh_Hans`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationZhHans({
 })
 ```
 
-Create an instance of the translation bundle for Chinese, using the Han script.
+创建中文（使用汉字书写系统）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

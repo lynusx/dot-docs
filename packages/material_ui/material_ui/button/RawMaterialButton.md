@@ -3,19 +3,19 @@ title: RawMaterialButton
 slug: RawMaterialButton-class
 ---
 
-Creates a button based on [Semantics], [Material], and [InkWell] widgets.
+基于 [Semantics]、[Material] 和 [InkWell] 组件创建一个按钮。
 
-This class does not use the current [Theme] or [ButtonTheme] to compute default values for unspecified parameters. It's intended to be used for custom Material buttons that optionally incorporate defaults from the themes or from app-specific sources.
+此类不使用当前的 [Theme] 或 [ButtonTheme] 来计算未指定参数的默认值。它旨在用于自定义 Material 按钮，这些按钮可以选择性地整合来自主题或应用程序特定来源的默认值。
 
-This class is planned to be deprecated in a future release, see [ButtonStyleButton], the base class of [ElevatedButton], [FilledButton], [OutlinedButton] and [TextButton].
+此类计划在未来版本中被弃用，请参阅 [ButtonStyleButton]——它是 [ElevatedButton]、[FilledButton]、[OutlinedButton] 和 [TextButton] 的基类。
 
-See also:
+另请参阅：
 
-- [ElevatedButton], a filled button whose material elevates when pressed.
-- [FilledButton], a filled button that doesn't elevate when pressed.
-- [FilledButton.tonal], a filled button variant that uses a secondary fill color.
-- [OutlinedButton], a button with an outlined border and no fill color.
-- [TextButton], a button with no outline or fill color.
+- [ElevatedButton]，一个填充按钮，其 Material 在被按下时会产生高度提升效果。
+- [FilledButton]，一个填充按钮，按下时不会产生高度提升效果。
+- [FilledButton.tonal]，一种使用次要填充颜色的填充按钮变体。
+- [OutlinedButton]，一个带有描边边框、没有填充颜色的按钮。
+- [TextButton]，一个没有边框和填充颜色的按钮。
 
 ## 构造函数
 
@@ -56,17 +56,17 @@ const RawMaterialButton({
 })
 ```
 
-Create a button based on [Semantics], [Material], and [InkWell] widgets.
+基于 [Semantics]、[Material] 和 [InkWell] 组件创建一个按钮。
 
-The [elevation], [focusElevation], [hoverElevation], [highlightElevation], and [disabledElevation] parameters must be non-negative.
+[elevation]、[focusElevation]、[hoverElevation]、[highlightElevation] 和 [disabledElevation] 参数必须为非负数。
 
 ## 实例属性
 
 ### animationDuration
 
-Defines the duration of animated changes for [shape] and [elevation].
+定义 [shape] 和 [elevation] 动画变化的持续时间。
 
-The default value is [kThemeChangeDuration].
+默认值为 [kThemeChangeDuration]。
 
 ### autofocus
 
@@ -74,85 +74,85 @@ The default value is [kThemeChangeDuration].
 
 ### child
 
-Typically the button's label.
+通常是按钮的标签。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### constraints
 
-Defines the button's size.
+定义按钮的大小。
 
-Typically used to constrain the button's minimum size.
+通常用于约束按钮的最小尺寸。
 
 ### disabledElevation
 
-The elevation for the button's [Material] when the button is not [enabled].
+按钮未处于 [enabled] 状态时，其 [Material] 的高度提升值。
 
-Defaults to 0.0. The value is always non-negative.
+默认为 0.0。该值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [hoverElevation], the elevation when a pointer is hovering over the button.
-- [focusElevation], the elevation when the button is focused.
-- [highlightElevation], the elevation when the button is pressed.
+- [elevation]，默认的高度提升值。
+- [hoverElevation]，指针悬停在按钮上时的高度提升值。
+- [focusElevation]，按钮获得焦点时的高度提升值。
+- [highlightElevation]，按钮被按下时的高度提升值。
 
 ### elevation
 
-The elevation for the button's [Material] when the button is [enabled] but not pressed.
+按钮处于 [enabled] 状态但未被按下时，其 [Material] 的高度提升值。
 
-Defaults to 2.0. The value is always non-negative.
+默认为 2.0。该值始终为非负数。
 
-See also:
+另请参阅：
 
-- [highlightElevation], the default elevation.
-- [hoverElevation], the elevation when a pointer is hovering over the button.
-- [focusElevation], the elevation when the button is focused.
-- [disabledElevation], the elevation when the button is disabled.
+- [highlightElevation]，默认的高度提升值。
+- [hoverElevation]，指针悬停在按钮上时的高度提升值。
+- [focusElevation]，按钮获得焦点时的高度提升值。
+- [disabledElevation]，按钮被禁用时的高度提升值。
 
 ### enableFeedback
 
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到的手势是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如在 Android 上，启用反馈后，点击会发出咔嗒声，长按会产生一次短暂的振动。
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台特定的反馈。
 
 ### enabled
 
 no setter
-Whether the button is enabled or disabled.
+按钮是启用还是禁用。
 
-Buttons are disabled by default. To enable a button, set its [onPressed] or [onLongPress] properties to a non-null value.
+按钮默认是禁用的。要启用按钮，需将其 [onPressed] 或 [onLongPress] 属性设置为非空值。
 
 ### fillColor
 
-The color of the button's [Material].
+按钮 [Material] 的颜色。
 
 ### focusColor
 
-The color for the button's [Material] when it has the input focus.
+按钮获得输入焦点时，其 [Material] 的颜色。
 
 ### focusElevation
 
-The elevation for the button's [Material] when the button is [enabled] and has the input focus.
+按钮处于 [enabled] 状态并获得输入焦点时，其 [Material] 的高度提升值。
 
-Defaults to 4.0. The value is always non-negative.
+默认为 4.0。该值始终为非负数。
 
-If the button is [enabled], and being pressed (in the highlighted state), or a mouse cursor is hovering over the button, then the [hoverElevation] and [highlightElevation] take precedence over the [focusElevation].
+如果按钮处于 [enabled] 状态并且正被按下（处于高亮状态），或有鼠标指针悬停在按钮上，那么 [hoverElevation] 和 [highlightElevation] 的优先级高于 [focusElevation]。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [hoverElevation], the elevation when a pointer is hovering over the button.
-- [disabledElevation], the elevation when the button is disabled.
-- [highlightElevation], the elevation when the button is pressed.
+- [elevation]，默认的高度提升值。
+- [hoverElevation]，指针悬停在按钮上时的高度提升值。
+- [disabledElevation]，按钮被禁用时的高度提升值。
+- [highlightElevation]，按钮被按下时的高度提升值。
 
 ### focusNode
 
@@ -160,129 +160,130 @@ See also:
 
 ### highlightColor
 
-The highlight color for the button's [InkWell].
+按钮 [InkWell] 的高亮颜色。
 
 ### highlightElevation
 
-The elevation for the button's [Material] when the button is [enabled] and pressed.
+按钮处于 [enabled] 状态并被按下时，其 [Material] 的高度提升值。
 
-Defaults to 8.0. The value is always non-negative.
+默认为 8.0。该值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [hoverElevation], the elevation when a pointer is hovering over the button.
-- [focusElevation], the elevation when the button is focused.
-- [disabledElevation], the elevation when the button is disabled.
+- [elevation]，默认的高度提升值。
+- [hoverElevation]，指针悬停在按钮上时的高度提升值。
+- [focusElevation]，按钮获得焦点时的高度提升值。
+- [disabledElevation]，按钮被禁用时的高度提升值。
 
 ### hoverColor
 
-The color for the button's [Material] when a pointer is hovering over it.
+有指针悬停在按钮上时，其 [Material] 的颜色。
 
 ### hoverElevation
 
-The elevation for the button's [Material] when the button is [enabled] and a pointer is hovering over it.
+按钮处于 [enabled] 状态并有指针悬停在其上时，其 [Material] 的高度提升值。
 
-Defaults to 4.0. The value is always non-negative.
+默认为 4.0。该值始终为非负数。
 
-If the button is [enabled], and being pressed (in the highlighted state), then the [highlightElevation] take precedence over the [hoverElevation].
+如果按钮处于 [enabled] 状态并且正被按下（处于高亮状态），那么 [highlightElevation] 的优先级高于 [hoverElevation]。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [focusElevation], the elevation when the button is focused.
-- [disabledElevation], the elevation when the button is disabled.
-- [highlightElevation], the elevation when the button is pressed.
+- [elevation]，默认的高度提升值。
+- [focusElevation]，按钮获得焦点时的高度提升值。
+- [disabledElevation]，按钮被禁用时的高度提升值。
+- [highlightElevation]，按钮被按下时的高度提升值。
 
 ### materialTapTargetSize
 
-Configures the minimum size of the tap target.
+配置点击目标区域的最小尺寸。
 
-Defaults to [MaterialTapTargetSize.padded].
+默认为 [MaterialTapTargetSize.padded]。
 
-See also:
+另请参阅：
 
-- [MaterialTapTargetSize], for a description of how this affects tap targets.
+- [MaterialTapTargetSize]，描述这一设置如何影响点击目标区域。
 
 ### mouseCursor
 
 {@template material_ui.RawMaterialButton.mouseCursor}
-The cursor for a mouse pointer when it enters or is hovering over the button.
+鼠标指针进入或悬停在按钮上时使用的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是一个 [WidgetStateMouseCursor]，则会使用 [WidgetStateProperty.resolve] 针对以下 [WidgetState] 进行解析：
 
-- [WidgetState.pressed].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.pressed]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
   {@endtemplate}
 
-If this property is null, [WidgetStateMouseCursor.adaptiveClickable] will be used.
+如果此属性为空，则使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### onHighlightChanged
 
-Called by the underlying [InkWell] widget's [InkWell.onHighlightChanged] callback.
+由底层 [InkWell] 组件的 [InkWell.onHighlightChanged] 回调调用。
 
-If [onPressed] changes from null to non-null while a gesture is ongoing, this can fire during the build phase (in which case calling [State.setState] is not allowed).
+如果在手势进行过程中 [onPressed] 从 null 变为非空，此回调可能会在构建阶段触发（此时不允许调用 [State.setState]）。
 
 ### onLongPress
 
-Called when the button is long-pressed.
+按钮被长按时调用。
 
-If this callback and [onPressed] are null, then the button will be disabled.
+如果此回调和 [onPressed] 均为空，按钮将被禁用。
 
-See also:
+另请参阅：
 
-- [enabled], which is true if the button is enabled.
+- [enabled]，按钮启用时为 true。
 
 ### onPressed
 
-Called when the button is tapped or otherwise activated.
+按钮被点击或以其他方式激活时调用。
 
-If this callback and [onLongPress] are null, then the button will be disabled.
+如果此回调和 [onLongPress] 均为空，按钮将被禁用。
 
-See also:
+另请参阅：
 
-- [enabled], which is true if the button is enabled.
+- [enabled]，按钮启用时为 true。
 
 ### padding
 
-The internal padding for the button's [child].
+按钮 [child] 的内边距。
 
 ### shape
 
-The shape of the button's [Material].
+按钮 [Material] 的形状。
 
-The button's highlight and splash are clipped to this shape. If the button has an elevation, then its drop shadow is defined by this shape.
+按钮的高亮效果和水波纹效果会被裁剪成此形状。如果按钮具有高度提升值，那么其投影也由此形状决定。
 
-If [shape] is a [WidgetStateProperty<ShapeBorder>], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [shape] 是一个 [WidgetStateProperty<ShapeBorder>]，则会使用 [WidgetStateProperty.resolve] 针对以下 [WidgetState] 进行解析：
 
-- [WidgetState.pressed].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.pressed]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
 
 ### splashColor
 
-The splash color for the button's [InkWell].
+按钮 [InkWell] 的水波纹颜色。
 
 ### textStyle
 
-Defines the default text style, with [Material.textStyle], for the button's [child].
+通过 [Material.textStyle] 为按钮的 [child] 定义默认文本样式。
 
-If [TextStyle.color] is a [WidgetStateProperty<Color>], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [TextStyle.color] 是一个 [WidgetStateProperty<Color>]，则会使用 [WidgetStateProperty.resolve] 针对以下 [WidgetState] 进行解析：
 
-- [WidgetState.pressed].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.pressed]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
 
 ### visualDensity
 
-Defines how compact the button's layout will be.
+定义按钮布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
+- [ThemeData.visualDensity]，为 [Theme] 内的所有组件指定 [visualDensity]。
+</content>

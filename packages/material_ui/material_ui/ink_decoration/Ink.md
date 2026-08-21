@@ -3,23 +3,23 @@ title: Ink
 slug: Ink-class
 ---
 
-A convenience widget for drawing images and other decorations on [Material] widgets, so that [InkWell] and [InkResponse] splashes will render over them.
+一个便捷的组件，用于在 [Material] 组件上绘制图像和其他装饰，使 [InkWell] 和 [InkResponse] 的水波纹能渲染在其上方。
 
-Ink splashes and highlights, as rendered by [InkWell] and [InkResponse], draw on the actual underlying [Material], under whatever widgets are drawn over the material (such as [Text] and [Icon]s). If an opaque image is drawn over the [Material] (maybe using a [Container] or [DecoratedBox]), these ink effects will not be visible, as they will be entirely obscured by the opaque graphics drawn above the [Material].
+由 [InkWell] 和 [InkResponse] 绘制的墨迹波纹（ink splash）和高亮效果，实际上绘制在底层的 [Material] 上，位于绘制在 material 之上的其他组件（例如 [Text] 和 [Icon]）之下。如果在 [Material] 上绘制了一张不透明图像（可能使用 [Container] 或 [DecoratedBox]），这些墨迹效果将不可见，因为它们会被绘制在上方的不透明图形完全遮挡。
 
-This widget draws the given [Decoration] directly on the [Material], in the same way that [InkWell] and [InkResponse] draw there. This allows the splashes to be drawn above the otherwise opaque graphics.
+此组件会直接在 [Material] 上绘制给定的 [Decoration]，方式与 [InkWell] 和 [InkResponse] 在其上绘制内容的方式相同。这使得水波纹可以绘制在原本不透明的图形之上。
 
-An alternative solution is to use a [MaterialType.transparency] material above the opaque graphics, so that the ink responses from [InkWell]s and [InkResponse]s will be drawn on the transparent material on top of the opaque graphics, rather than under the opaque graphics on the underlying [Material].
+另一种替代方案是在不透明图形上方使用一个 [MaterialType.transparency] material，这样来自 [InkWell] 和 [InkResponse] 的墨迹反馈就会绘制在不透明图形之上的透明 material 上，而不是绘制在底层 [Material] 上、位于不透明图形之下。
 
-## Limitations
+## 局限性
 
-This widget is subject to the same limitations as other ink effects, as described in the documentation for [Material]. Most notably, the position of an [Ink] widget must not change during the lifetime of the [Material] object unless a [LayoutChangedNotification] is dispatched each frame that the position changes. This is done automatically for [ListView] and other scrolling widgets, but is not done for animated transitions such as [SlideTransition].
+此组件受到与 [Material] 文档中所述其他墨迹效果相同的限制。最值得注意的是，[Ink] 组件的位置在 [Material] 对象的生命周期内不得发生变化，除非在位置发生变化的每一帧都派发一次 [LayoutChangedNotification]。这对 [ListView] 等滚动组件是自动完成的，但对于像 [SlideTransition] 这样的动画过渡则不会自动完成。
 
-Additionally, if multiple [Ink] widgets paint on the same [Material] in the same location, their relative order is not guaranteed. The decorations will be painted in the order that they were added to the material, which generally speaking will match the order they are given in the widget tree, but this order may appear to be somewhat random in more dynamic situations.
+此外，如果多个 [Ink] 组件在同一 [Material] 的同一位置进行绘制，它们的相对顺序无法保证。这些装饰会按照它们被添加到 material 的顺序进行绘制，通常这与它们在组件树中给出的顺序一致，但在更动态的场景下，这个顺序可能显得有些随机。
 
 <callout-box>
 
-This example shows how a [Material] widget can have a yellow rectangle drawn on it using [Ink], while still having ink effects over the yellow rectangle:
+此示例展示了如何让一个 [Material] 组件通过 [Ink] 绘制一个黄色矩形，同时仍能在黄色矩形之上呈现墨迹效果：
 
 ```dart
 Material(
@@ -44,7 +44,7 @@ Material(
 
 <callout-box>
 
-The following example shows how an image can be printed on a [Material] widget with an [InkWell] above it:
+以下示例展示了如何在一个上方带有 [InkWell] 的 [Material] 组件上绘制图像：
 
 ```dart
 Material(
@@ -78,13 +78,13 @@ Material(
 
 </callout-box>
 
-What to do if you want to clip this [Ink.image]?
+如果想裁剪这个 [Ink.image]，该怎么做？
 
 <callout-box>
 
-Wrapping the [Ink] in a clipping widget directly will not work since the [Material] it will be printed on is responsible for clipping.
+直接用裁剪组件包裹 [Ink] 是行不通的，因为负责裁剪的是它将被绘制到的 [Material]。
 
-In this example the image is not being clipped as expected. This is because it is being rendered onto the Scaffold body Material, which isn't wrapped in the [ClipRRect].
+在这个示例中，图像没有按预期被裁剪。这是因为它被渲染到了 Scaffold body 的 Material 上，而该 Material 并没有被包裹在 [ClipRRect] 中。
 
 {@macro material_ui.dartpad_guide}
 
@@ -94,7 +94,7 @@ In this example the image is not being clipped as expected. This is because it i
 
 <callout-box>
 
-One solution would be to deliberately wrap the [Ink.image] in a [Material]. This makes sure the Material that the image is painted on is also responsible for clipping said content.
+一种解决方案是有意用一个 [Material] 包裹 [Ink.image]。这样可以确保图像所绘制的 Material 同时也负责对该内容进行裁剪。
 
 {@macro material_ui.dartpad_guide}
 
@@ -102,11 +102,11 @@ One solution would be to deliberately wrap the [Ink.image] in a [Material]. This
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Container], a more generic form of this widget which paints itself, rather that deferring to the nearest [Material] widget.
-- [InkDecoration], the [InkFeature] subclass used by this widget to paint on [Material] widgets.
-- [InkWell] and [InkResponse], which also draw on [Material] widgets.
+- [Container]，此组件更通用的形式，它自行绘制内容，而不是委托给最近的 [Material] 组件。
+- [InkDecoration]，此组件用于在 [Material] 组件上绘制内容所使用的 [InkFeature] 子类。
+- [InkWell] 和 [InkResponse]，它们同样绘制在 [Material] 组件上。
 
 ## 构造函数
 
@@ -124,13 +124,13 @@ Ink({
 })
 ```
 
-Paints a decoration (which can be a simple color) on a [Material].
+在 [Material] 上绘制一个装饰（可以只是一种简单的颜色）。
 
-The [height] and [width] values include the [padding].
+[height] 和 [width] 的值包含 [padding]。
 
-The `color` argument is a shorthand for `decoration: BoxDecoration(color: color)`, which means you cannot supply both a `color` and a `decoration` argument. If you want to have both a `color` and a `decoration`, you can pass the color as the `color` argument to the `BoxDecoration`.
+`color` 参数是 `decoration: BoxDecoration(color: color)` 的简写形式，这意味着不能同时提供 `color` 和 `decoration` 参数。如果既想要 `color` 又想要 `decoration`，可以将颜色作为 `color` 参数传给 `BoxDecoration`。
 
-If there is no intention to render anything on this decoration, consider using a [Container] with a [BoxDecoration] instead.
+如果不打算在此装饰上渲染任何内容，可以考虑改用带有 [BoxDecoration] 的 [Container]。
 
 ### image
 
@@ -152,42 +152,42 @@ Ink.image({
 })
 ```
 
-Creates a widget that shows an image (obtained from an [ImageProvider]) on a [Material].
+创建一个在 [Material] 上显示图像（从 [ImageProvider] 获取）的组件。
 
-This argument is a shorthand for passing a [BoxDecoration] that has only its [BoxDecoration.image] property set to the [Ink] constructor. The properties of the [DecorationImage] of that [BoxDecoration] are set according to the arguments passed to this method.
+此参数是向 [Ink] 构造函数传入一个仅设置了 [BoxDecoration.image] 属性的 [BoxDecoration] 的简写形式。该 [BoxDecoration] 中 [DecorationImage] 的各属性会根据传给此方法的参数进行设置。
 
-If there is no intention to render anything on this image, consider using a [Container] with a [BoxDecoration.image] instead. The `onImageError` argument may be provided to listen for errors when resolving the image.
+如果不打算在此图像上渲染任何内容，可以考虑改用带有 [BoxDecoration.image] 的 [Container]。可以提供 `onImageError` 参数来监听图像解析过程中出现的错误。
 
-The `alignment`, `repeat`, and `matchTextDirection` arguments must not be null either, but they have default values.
+`alignment`、`repeat` 和 `matchTextDirection` 参数同样不能为 null，不过它们都有默认值。
 
-See [paintImage] for a description of the meaning of these arguments.
+有关这些参数含义的说明，请参阅 [paintImage]。
 
 ## 实例属性
 
 ### child
 
-The [child] contained by the container.
+容器所包含的 [child]。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### decoration
 
-The decoration to paint on the nearest ancestor [Material] widget.
+绘制在最近的祖先 [Material] 组件上的装饰。
 
-A shorthand for specifying just a solid color is available in the constructor: set the `color` argument instead of the [decoration] argument.
+构造函数中提供了一种仅指定纯色的简写方式：设置 `color` 参数而不是 [decoration] 参数。
 
-A shorthand for specifying just an image is also available using the [Ink.image] constructor.
+也可以使用 [Ink.image] 构造函数来提供仅指定图像的简写方式。
 
 ### height
 
-A height to apply to the [decoration] and the [child]. The height includes any [padding].
+应用于 [decoration] 和 [child] 的高度。该高度包含任何 [padding]。
 
 ### padding
 
-Empty space to inscribe inside the [decoration]. The [child], if any, is placed inside this padding.
+用于在 [decoration] 内部预留的空白区域。[child]（如果存在）会被放置在这块内边距之内。
 
-This padding is in addition to any padding inherent in the [decoration]; see [Decoration.padding].
+此内边距是在 [decoration] 自身固有内边距的基础上额外附加的，参见 [Decoration.padding]。
 
 ### width
 
-A width to apply to the [decoration] and the [child]. The width includes any [padding].
+应用于 [decoration] 和 [child] 的宽度。该宽度包含任何 [padding]。

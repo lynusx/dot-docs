@@ -8,6 +8,6 @@ typedef BottomSheetDragEndHandler =
     void Function(DragEndDetails details, {required bool isClosing})
 ```
 
-A callback for when the user stops dragging the bottom sheet.
+用户停止拖动底部工作表时触发的回调。
 
-Used by [BottomSheet.onDragEnd].
+由 [BottomSheet.onDragEnd] 使用。

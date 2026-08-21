@@ -3,17 +3,17 @@ title: MaterialBannerThemeData
 slug: MaterialBannerThemeData-class
 ---
 
-Defines the visual properties of [MaterialBanner] widgets.
+定义 [MaterialBanner] 组件的视觉属性。
 
-Descendant widgets obtain the current [MaterialBannerThemeData] object using [MaterialBannerTheme.of]. Instances of [MaterialBannerThemeData] can be customized with [MaterialBannerThemeData.copyWith].
+后代组件通过 [MaterialBannerTheme.of] 获取当前的 [MaterialBannerThemeData] 对象。可以使用 [MaterialBannerThemeData.copyWith] 自定义 [MaterialBannerThemeData] 的实例。
 
-Typically a [MaterialBannerThemeData] is specified as part of the overall [Theme] with [ThemeData.bannerTheme].
+通常，[MaterialBannerThemeData] 会作为整体 [Theme] 的一部分，通过 [ThemeData.bannerTheme] 指定。
 
-All [MaterialBannerThemeData] properties are `null` by default. When null, the [MaterialBanner] will provide its own defaults.
+所有 [MaterialBannerThemeData] 属性默认均为 `null`。当为 null 时，[MaterialBanner] 将提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -32,7 +32,7 @@ const MaterialBannerThemeData({
 })
 ```
 
-Creates a theme that can be used for [MaterialBannerTheme] or [ThemeData.bannerTheme].
+创建一个可用于 [MaterialBannerTheme] 或 [ThemeData.bannerTheme] 的主题。
 
 ## 静态方法
 
@@ -46,7 +46,7 @@ MaterialBannerThemeData lerp(
 )
 ```
 
-Linearly interpolate between two Banner themes.
+在两个 Banner 主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -54,35 +54,35 @@ Linearly interpolate between two Banner themes.
 
 ### backgroundColor
 
-The background color of a [MaterialBanner].
+[MaterialBanner] 的背景颜色。
 
 ### contentTextStyle
 
-Used to configure the [DefaultTextStyle] for the [MaterialBanner.content] widget.
+用于配置 [MaterialBanner.content] 组件的 [DefaultTextStyle]。
 
 ### dividerColor
 
-Overrides the default value of [MaterialBanner.dividerColor].
+覆盖 [MaterialBanner.dividerColor] 的默认值。
 
 ### elevation
 
-Default value for [MaterialBanner.elevation].
+[MaterialBanner.elevation] 的默认值。
 
 ### leadingPadding
 
-The amount of space by which to inset [MaterialBanner.leading].
+用于内缩 [MaterialBanner.leading] 的间距量。
 
 ### padding
 
-The amount of space by which to inset [MaterialBanner.content].
+用于内缩 [MaterialBanner.content] 的间距量。
 
 ### shadowColor
 
-Overrides the default value of [MaterialBanner.shadowColor].
+覆盖 [MaterialBanner.shadowColor] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value of [MaterialBanner.surfaceTintColor].
+覆盖 [MaterialBanner.surfaceTintColor] 的默认值。
 
 ## 实例方法
 
@@ -101,4 +101,5 @@ MaterialBannerThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。
+</content>

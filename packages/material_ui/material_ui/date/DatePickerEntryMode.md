@@ -3,36 +3,36 @@ title: DatePickerEntryMode
 slug: DatePickerEntryMode-enum
 ---
 
-Mode of date entry method for the date picker dialog.
+日期选择器对话框的日期输入方式。
 
-In [calendar] mode, a calendar grid is displayed and the user taps the day they wish to select. In [input] mode, a [TextField] is displayed and the user types in the date they wish to select.
+在 [calendar] 模式下，会显示日历网格，用户点击想要选择的日期即可。在 [input] 模式下，会显示一个 [TextField]，用户可以输入想要选择的日期。
 
-[calendarOnly] and [inputOnly] are variants of the above that don't allow the user to change to the mode.
+[calendarOnly] 和 [inputOnly] 是上述模式的变体，不允许用户切换到另一种模式。
 
-See also:
+另请参阅：
 
-- [showDatePicker] and [showDateRangePicker], which use this to control the initial entry mode of their dialogs.
+- [showDatePicker] 和 [showDateRangePicker]，它们使用此枚举来控制对话框的初始输入方式。
 
 ## 枚举值
 
 ### calendar
 
-User picks a date from calendar grid. Can switch to [input] by activating a mode button in the dialog.
+用户从日历网格中选择日期。可以通过在对话框中激活模式切换按钮切换到 [input]。
 
 ### input
 
-User can input the date by typing it into a text field.
+用户可以通过在文本框中输入来指定日期。
 
-Can switch to [calendar] by activating a mode button in the dialog.
+可以通过在对话框中激活模式切换按钮切换到 [calendar]。
 
 ### calendarOnly
 
-User can only pick a date from calendar grid.
+用户只能从日历网格中选择日期。
 
-There is no user interface to switch to another mode.
+没有用于切换到其他模式的界面。
 
 ### inputOnly
 
-User can only input the date by typing it into a text field.
+用户只能通过在文本框中输入来指定日期。
 
-There is no user interface to switch to another mode.
+没有用于切换到其他模式的界面。

@@ -3,7 +3,7 @@ title: ButtonSegment
 slug: ButtonSegment-class
 ---
 
-Data describing a segment of a [SegmentedButton].
+描述 [SegmentedButton] 中一个分段的数据。
 
 ## 构造函数
 
@@ -19,30 +19,30 @@ const ButtonSegment({
 })
 ```
 
-Construct a [ButtonSegment].
+构造一个 [ButtonSegment]。
 
-One of [icon] or [label] must be non-null.
+[icon] 和 [label] 必须有一个非空。
 
 ## 实例属性
 
 ### enabled
 
-Determines if the segment is available for selection.
+决定此分段是否可供选择。
 
 ### icon
 
-Optional icon displayed in the segment.
+在此分段中显示的可选图标。
 
 ### label
 
-Optional label displayed in the segment.
+在此分段中显示的可选标签。
 
 ### tooltip
 
-Optional tooltip for the segment
+此分段的可选工具提示。
 
 ### value
 
-Value used to identify the segment.
+用于标识此分段的值。
 
-This value must be unique across all segments in a [SegmentedButton].
+此值在 [SegmentedButton] 的所有分段中必须唯一。

@@ -3,17 +3,17 @@ title: PaginatedDataTable
 slug: PaginatedDataTable-class
 ---
 
-A table that follows the [Material 2](https://material.io/go/design-data-tables) design specification, using multiple pages to display data.
+一种遵循 [Material 2](https://material.io/go/design-data-tables) 设计规范的表格，使用多页来显示数据。
 
-A paginated data table shows [rowsPerPage] rows of data per page and provides controls for showing other pages.
+分页数据表在每页显示 [rowsPerPage] 行数据，并提供切换到其他页面的控件。
 
-Data is read lazily from a [DataTableSource]. The widget is presented as a [Card].
+数据从 [DataTableSource] 中惰性读取。此组件以 [Card] 的形式呈现。
 
-If the [key] is a [PageStorageKey], the [initialFirstRowIndex] is persisted to [PageStorage].
+如果 [key] 是 [PageStorageKey]，则 [initialFirstRowIndex] 会被持久化到 [PageStorage]。
 
 <callout-box>
 
-This sample shows how to display a [DataTable] with three columns: name, age, and role. The columns are defined by three [DataColumn] objects. The table contains three rows of data for three example users, the data for which is defined by three [DataRow] objects.
+此示例展示了如何显示一个包含三列（姓名、年龄和角色）的 [DataTable]。这些列由三个 [DataColumn] 对象定义。该表格包含三行数据，对应三个示例用户，这些数据由三个 [DataRow] 对象定义。
 
 {@macro material_ui.dartpad_guide}
 
@@ -23,7 +23,7 @@ This sample shows how to display a [DataTable] with three columns: name, age, an
 
 <callout-box>
 
-This example shows how paginated data tables can supported sorted data.
+此示例展示了分页数据表如何支持排序数据。
 
 {@macro material_ui.dartpad_guide}
 
@@ -31,10 +31,10 @@ This example shows how paginated data tables can supported sorted data.
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [DataTable], which is not paginated.
-- `TableView` from the [two_dimensional_scrollables](https://pub.dev/packages/two_dimensional_scrollables) package, for displaying large amounts of data without pagination.
+- [DataTable]，不支持分页的表格。
+- [two_dimensional_scrollables](https://pub.dev/packages/two_dimensional_scrollables) 包中的 `TableView`，用于在不分页的情况下显示大量数据。
 - <https://material.io/go/design-data-tables>
 
 ## 构造函数
@@ -84,65 +84,65 @@ PaginatedDataTable({
 })
 ```
 
-Creates a widget describing a paginated [DataTable] on a [Card].
+创建一个组件，用于在 [Card] 上描述一个分页的 [DataTable]。
 
-The [header] should give the card's header, typically a [Text] widget.
+[header] 应给出卡片的页眉，通常是一个 [Text] 组件。
 
-The [columns] argument must be a list of as many [DataColumn] objects as the table is to have columns, ignoring the leading checkbox column if any. The [columns] argument must have a length greater than zero and cannot be null.
+[columns] 参数必须是一个 [DataColumn] 对象列表，其数量与表格应有的列数相同（不含前导的复选框列，如果有的话）。[columns] 参数的长度必须大于零，且不能为 null。
 
-If the table is sorted, the column that provides the current primary key should be specified by index in [sortColumnIndex], 0 meaning the first column in [columns], 1 being the next one, and so forth.
+如果表格已排序，应通过 [sortColumnIndex] 以索引形式指定提供当前主键的列，0 表示 [columns] 中的第一列，1 表示下一列，依此类推。
 
-The actual sort order can be specified using [sortAscending]; if the sort order is ascending, this should be true (the default), otherwise it should be false.
+实际的排序方向可通过 [sortAscending] 指定；如果是升序排列，此值应为 true（默认值），否则应为 false。
 
-The [source] should be a long-lived [DataTableSource]. The same source should be provided each time a particular [PaginatedDataTable] widget is created; avoid creating a new [DataTableSource] with each new instance of the [PaginatedDataTable] widget unless the data table really is to now show entirely different data from a new source.
+[source] 应是一个生命周期较长的 [DataTableSource]。每次创建特定的 [PaginatedDataTable] 组件时，都应提供同一个数据源；除非数据表确实要显示来自新数据源的完全不同的数据，否则应避免在 [PaginatedDataTable] 组件每次创建新实例时都创建一个新的 [DataTableSource]。
 
-Themed by [DataTableTheme]. [DataTableThemeData.decoration] is ignored. To modify the border or background color of the [PaginatedDataTable], use [CardTheme], since a [Card] wraps the inner [DataTable].
+主题由 [DataTableTheme] 控制。[DataTableThemeData.decoration] 会被忽略。要修改 [PaginatedDataTable] 的边框或背景颜色，请使用 [CardTheme]，因为 [Card] 包裹着内部的 [DataTable]。
 
 ## 静态属性
 
 ### defaultRowsPerPage
 
-The default value for [rowsPerPage].
+[rowsPerPage] 的默认值。
 
-Useful when initializing the field that will hold the current [rowsPerPage], when implemented [onRowsPerPageChanged].
+在初始化用于保存当前 [rowsPerPage] 的字段、以及实现 [onRowsPerPageChanged] 时很有用。
 
 ## 实例属性
 
 ### actions
 
-Icon buttons to show at the top end side of the table. The [header] must not be null to show the actions.
+显示在表格顶端一侧的图标按钮。要显示这些操作按钮，[header] 不能为 null。
 
-Typically, the exact actions included in this list will vary based on whether any rows are selected or not.
+通常，此列表中包含的具体操作会根据是否有行被选中而变化。
 
-These should be size 24.0 with default padding (8.0).
+这些图标的尺寸应为 24.0，并使用默认内边距（8.0）。
 
 ### arrowHeadColor
 
-Defines the color of the arrow heads in the footer.
+定义页脚中箭头的颜色。
 
 ### availableRowsPerPage
 
-The options to offer for the rowsPerPage.
+可供选择的 rowsPerPage 选项。
 
-The current [rowsPerPage] must be a value in this list.
+当前的 [rowsPerPage] 必须是此列表中的一个值。
 
-The values in this list should be sorted in ascending order.
+此列表中的值应按升序排列。
 
 ### checkboxHorizontalMargin
 
-Horizontal margin around the checkbox, if it is displayed.
+复选框周围的水平外边距（如果显示了复选框）。
 
-If null, then [horizontalMargin] is used as the margin between the edge of the table and the checkbox, as well as the margin between the checkbox and the content in the first data column. This value defaults to 24.0.
+如果为 null，则使用 [horizontalMargin] 作为表格边缘与复选框之间的外边距，以及复选框与第一个数据列内容之间的外边距。此值默认为 24.0。
 
 ### columnSpacing
 
-The horizontal margin between the contents of each data column.
+每个数据列内容之间的水平间距。
 
-This value defaults to 56.0 to adhere to the Material Design specifications.
+此值默认为 56.0，以符合 Material Design 规范。
 
 ### columns
 
-The configuration and labels for the columns in the table.
+表格中各列的配置和标签。
 
 ### controller
 
@@ -150,28 +150,28 @@ The configuration and labels for the columns in the table.
 
 ### dataRowHeight
 
-no setter
-The height of each row (excluding the row that contains column headings).
+无 setter
+每行的高度（不含包含列标题的那一行）。
 
-This value is optional and defaults to kMinInteractiveDimension if not specified.
+此值是可选的，如果未指定，默认为 kMinInteractiveDimension。
 
 ### dataRowMaxHeight
 
-The maximum height of each row (excluding the row that contains column headings).
+每行的最大高度（不含包含列标题的那一行）。
 
-This value is optional and defaults to [kMinInteractiveDimension] if not specified.
+此值是可选的，如果未指定，默认为 [kMinInteractiveDimension]。
 
 ### dataRowMinHeight
 
-The minimum height of each row (excluding the row that contains column headings).
+每行的最小高度（不含包含列标题的那一行）。
 
-This value is optional and defaults to [kMinInteractiveDimension] if not specified.
+此值是可选的，如果未指定，默认为 [kMinInteractiveDimension]。
 
 ### dividerThickness
 
 {@macro material_ui.dataTable.dividerThickness}
 
-If null, [DataTableThemeData.dividerThickness] is used. This value defaults to 1.0.
+如果为 null，则使用 [DataTableThemeData.dividerThickness]。此值默认为 1.0。
 
 ### dragStartBehavior
 
@@ -179,11 +179,11 @@ If null, [DataTableThemeData.dividerThickness] is used. This value defaults to 1
 
 ### header
 
-The table card's optional header.
+数据表卡片的可选页眉。
 
-This is typically a [Text] widget, but can also be a [Row] of [TextButton]s. To show icon buttons at the top end side of the table with a header, set the [actions] property.
+通常是一个 [Text] 组件，但也可以是由多个 [TextButton] 组成的 [Row]。要在表格顶端一侧显示带页眉的图标按钮，需设置 [actions] 属性。
 
-If items in the table are selectable, then, when the selection is not empty, the header is replaced by a count of the selected items. The [actions] are still visible when items are selected.
+如果表格中的项可选中，那么在有选中项时，页眉会被替换为已选项的计数。选中项时，[actions] 仍然可见。
 
 ### headingRowColor
 
@@ -191,67 +191,67 @@ If items in the table are selectable, then, when the selection is not empty, the
 
 ### headingRowHeight
 
-The height of the heading row.
+标题行的高度。
 
-This value is optional and defaults to 56.0 if not specified.
+此值是可选的，如果未指定，默认为 56.0。
 
 ### horizontalMargin
 
-The horizontal margin between the edges of the table and the content in the first and last cells of each row.
+表格边缘与每行第一个和最后一个单元格内容之间的水平外边距。
 
-When a checkbox is displayed, it is also the margin between the checkbox the content in the first data column.
+显示复选框时，这也是复选框与第一个数据列内容之间的外边距。
 
-This value defaults to 24.0 to adhere to the Material Design specifications.
+此值默认为 24.0，以符合 Material Design 规范。
 
-If [checkboxHorizontalMargin] is null, then [horizontalMargin] is also the margin between the edge of the table and the checkbox, as well as the margin between the checkbox and the content in the first data column.
+如果 [checkboxHorizontalMargin] 为 null，则 [horizontalMargin] 同时也是表格边缘与复选框之间的外边距，以及复选框与第一个数据列内容之间的外边距。
 
 ### initialFirstRowIndex
 
-The index of the first row to display when the widget is first created.
+此组件首次创建时要显示的第一行的索引。
 
 ### onPageChanged
 
-Invoked when the user switches to another page.
+用户切换到另一页时调用。
 
-The value is the index of the first row on the currently displayed page.
+该值为当前显示页面上第一行的索引。
 
 ### onRowsPerPageChanged
 
-Invoked when the user selects a different number of rows per page.
+用户选择不同的每页行数时调用。
 
-If this is null, then the value given by [rowsPerPage] will be used and no affordance will be provided to change the value.
+如果为 null，则使用 [rowsPerPage] 给定的值，且不提供更改该值的入口。
 
 ### onSelectAll
 
-Invoked when the user selects or unselects every row, using the checkbox in the heading row.
+用户使用标题行中的复选框选中或取消选中所有行时调用。
 
-See [DataTable.onSelectAll].
+参见 [DataTable.onSelectAll]。
 
 ### primary
 
 {@template material_ui.paginated_data_table.primary}
-Whether this is the primary scroll view associated with the parent [PrimaryScrollController].
+是否为与父级 [PrimaryScrollController] 关联的主滚动视图。
 
-When this is true, the scroll view is scrollable even if it does not have sufficient content to actually scroll. Otherwise, by default the user can only scroll the view if it has sufficient content. See [physics].
+当此值为 true 时，即使内容不足以实际滚动，滚动视图也是可滚动的。否则，默认情况下用户只有在内容足够多时才能滚动该视图。参见 [physics]。
 
-Also when true, the scroll view is used for default [ScrollAction]s. If a ScrollAction is not handled by an otherwise focused part of the application, the ScrollAction will be evaluated using this scroll view, for example, when executing [Shortcuts] key events like page up and down.
+同样，当此值为 true 时，此滚动视图会用于默认的 [ScrollAction]。如果某个 ScrollAction 未被应用中其他获得焦点的部分处理，则会使用此滚动视图来求值该 ScrollAction，例如在处理 [Shortcuts] 中 Page Up 和 Page Down 之类的按键事件时。
 
-On iOS, this also identifies the scroll view that will scroll to top in response to a tap in the status bar.
+在 iOS 上，这还会标识出响应状态栏点击而滚动到顶部的滚动视图。
 
-Cannot be true while a [ScrollController] is provided to `controller`, only one ScrollController can be associated with a ScrollView.
+在向 `controller` 提供了 [ScrollController] 时不能为 true，因为一个 ScrollView 只能关联一个 ScrollController。
 
-Setting to false will explicitly prevent inheriting any [PrimaryScrollController].
+设置为 false 会显式阻止继承任何 [PrimaryScrollController]。
 
-Defaults to null. When null, and a controller is not provided, [PrimaryScrollController.shouldInherit] is used to decide automatic inheritance.
+默认值为 null。当此值为 null 且未提供 controller 时，会使用 [PrimaryScrollController.shouldInherit] 决定是否自动继承。
 
-By default, the [PrimaryScrollController] that is injected by each [ModalRoute] is configured to automatically be inherited on mobile platforms for ScrollViews in the [Axis.vertical] scroll direction. Adding another to your app will override the PrimaryScrollController above it.
+默认情况下，每个 [ModalRoute] 注入的 [PrimaryScrollController] 都配置为在移动平台上自动被滚动方向为 [Axis.vertical] 的 ScrollView 继承。在应用中再添加一个会覆盖其上层的 PrimaryScrollController。
 {@endtemplate}
 
 ### rowsPerPage
 
-The number of rows to show on each page.
+每页显示的行数。
 
-See also:
+另请参阅：
 
 - [onRowsPerPageChanged]
 - [defaultRowsPerPage]
@@ -262,30 +262,30 @@ See also:
 
 ### showEmptyRows
 
-Controls the visibility of empty rows on the last page of a [PaginatedDataTable].
+控制 [PaginatedDataTable] 最后一页空行的可见性。
 
-Defaults to `true`, which means empty rows will be populated on the last page of the table if there is not enough content. When set to `false`, empty rows will not be created.
+默认为 `true`，表示如果内容不足，表格最后一页会填充空行。设置为 `false` 时，不会创建空行。
 
 ### showFirstLastButtons
 
-Flag to display the pagination buttons to go to the first and last pages.
+用于显示跳转到第一页和最后一页的分页按钮的标志。
 
 ### sortAscending
 
-Whether the column mentioned in [sortColumnIndex], if any, is sorted in ascending order.
+[sortColumnIndex] 中提及的列（如果有）是否按升序排序。
 
-See [DataTable.sortAscending] for details.
+详情参见 [DataTable.sortAscending]。
 
 ### sortColumnIndex
 
-The current primary sort key's column.
+当前主排序键所在的列。
 
-See [DataTable.sortColumnIndex] for details.
+详情参见 [DataTable.sortColumnIndex]。
 
-The direction of the sort is specified using [sortAscending].
+排序方向由 [sortAscending] 指定。
 
 ### source
 
-The data source which provides data to show in each row.
+为每行提供要显示数据的数据源。
 
-This object should generally have a lifetime longer than the [PaginatedDataTable] widget itself; it should be reused each time the [PaginatedDataTable] constructor is called.
+此对象的生命周期通常应比 [PaginatedDataTable] 组件本身更长；每次调用 [PaginatedDataTable] 构造函数时都应复用它。

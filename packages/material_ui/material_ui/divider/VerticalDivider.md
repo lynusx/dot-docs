@@ -3,15 +3,15 @@ title: VerticalDivider
 slug: VerticalDivider-class
 ---
 
-A thin vertical line, with padding on either side.
+一条细细的垂直线，两侧带有内边距。
 
-In the Material Design language, this represents a divider. Vertical dividers can be used in horizontally scrolling lists, such as a [ListView] with [ListView.scrollDirection] set to [Axis.horizontal].
+在 Material Design 语言中，这表示一条分隔线。垂直分隔线可用于水平滚动的列表，例如将 [ListView.scrollDirection] 设为 [Axis.horizontal] 的 [ListView]。
 
-The box's total width is controlled by [width]. The appropriate padding is automatically computed from the width.
+该盒子的总宽度由 [width] 控制，合适的内边距会根据宽度自动计算。
 
 <callout-box>
 
-This sample shows how to display a [VerticalDivider] between a purple and orange box inside a [Row]. The [VerticalDivider] is 20 logical pixels in width and contains a horizontally centered black line that is 1 logical pixels thick. The grey line is indented by 20 logical pixels.
+此示例展示了如何在一个 [Row] 中的紫色和橙色盒子之间显示一条 [VerticalDivider]。该 [VerticalDivider] 宽 20 逻辑像素，包含一条水平居中、粗 1 逻辑像素的黑线。灰线缩进 20 逻辑像素。
 
 {@macro material_ui.dartpad_guide}
 
@@ -21,7 +21,7 @@ This sample shows how to display a [VerticalDivider] between a purple and orange
 
 <callout-box>
 
-This sample shows the creation of [VerticalDivider] widget, as described in: https://m3.material.io/components/divider/overview
+此示例展示了如何创建 [VerticalDivider] 组件，具体描述见：https://m3.material.io/components/divider/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -29,10 +29,10 @@ This sample shows the creation of [VerticalDivider] widget, as described in: htt
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ListView.separated], which can be used to generate vertical dividers.
-- [Divider], which is the horizontal analog of this widget.
+- [ListView.separated]，可用于生成垂直分隔线。
+- [Divider]，此组件的横向对应版本。
 - <https://material.io/design/components/dividers.html>
 
 ## 构造函数
@@ -51,17 +51,17 @@ const VerticalDivider({
 })
 ```
 
-Creates a Material Design vertical divider.
+创建一个 Material Design 垂直分隔线。
 
-The [width], [thickness], [indent], and [endIndent] must be null or non-negative.
+[width]、[thickness]、[indent] 和 [endIndent] 必须为 null 或非负值。
 
 ## 实例属性
 
 ### color
 
-The color to use when painting the line.
+绘制线条时使用的颜色。
 
-If this is null, then the [DividerThemeData.color] is used. If that is also null, then [ThemeData.dividerColor] is used.
+如果为 null，则使用 [DividerThemeData.color]。如果该值也为 null，则使用 [ThemeData.dividerColor]。
 
 <callout-box>
 
@@ -75,34 +75,34 @@ const Divider(
 
 ### endIndent
 
-The amount of empty space under the divider.
+分隔线下方的空白量。
 
-If this is null, then the [DividerThemeData.endIndent] is used. If that is also null, then this defaults to 0.0.
+如果为 null，则使用 [DividerThemeData.endIndent]。如果该值也为 null，则默认值为 0.0。
 
 ### indent
 
-The amount of empty space on top of the divider.
+分隔线上方的空白量。
 
-If this is null, then the [DividerThemeData.indent] is used. If that is also null, then this defaults to 0.0.
+如果为 null，则使用 [DividerThemeData.indent]。如果该值也为 null，则默认值为 0.0。
 
 ### radius
 
-The amount of radius for the border of the divider.
+分隔线边框的圆角半径。
 
-If this is null, then the default radius of [BoxDecoration] will be used.
+如果为 null，则使用 [BoxDecoration] 的默认圆角半径。
 
 ### thickness
 
-The thickness of the line drawn within the divider.
+分隔线内绘制线条的粗细。
 
-A divider with a [thickness] of 0.0 is always drawn as a line with a width of exactly one device pixel.
+[thickness] 为 0.0 的分隔线始终绘制为一条宽度恰好为一个设备像素的线。
 
-If this is null, then the [DividerThemeData.thickness] is used which defaults to 0.0.
+如果为 null，则使用 [DividerThemeData.thickness]，其默认值为 0.0。
 
 ### width
 
-The divider's width.
+分隔线的宽度。
 
-The divider itself is always drawn as a vertical line that is centered within the width specified by this value.
+分隔线本身始终绘制为一条垂直线，并在该值指定的宽度范围内水平居中。
 
-If this is null, then the [DividerThemeData.space] is used. If that is also null, then this defaults to 16.0.
+如果为 null，则使用 [DividerThemeData.space]。如果该值也为 null，则默认值为 16.0。

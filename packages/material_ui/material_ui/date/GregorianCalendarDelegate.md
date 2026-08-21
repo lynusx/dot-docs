@@ -3,16 +3,16 @@ title: GregorianCalendarDelegate
 slug: GregorianCalendarDelegate-class
 ---
 
-A [CalendarDelegate] implementation for the Gregorian calendar system.
+针对公历系统的 [CalendarDelegate] 实现。
 
-The Gregorian calendar is the most widely used civil calendar worldwide. This delegate provides standard date interpretation, formatting, and navigation based on the Gregorian system.
+公历是全球使用最广泛的民用历法。此委托基于公历系统提供标准的日期解析、格式化和导航功能。
 
-This delegate is the default calendar system for [CalendarDatePicker].
+此委托是 [CalendarDatePicker] 的默认日历系统。
 
-See also:
+另请参阅：
 
-- [CalendarDelegate], the base class for defining custom calendars.
-- [CalendarDatePicker], which uses this delegate for date selection.
+- [CalendarDelegate]，用于定义自定义日历的基类。
+- [CalendarDatePicker]，使用此委托进行日期选择。
 
 ## 构造函数
 
@@ -22,7 +22,7 @@ See also:
 const GregorianCalendarDelegate()
 ```
 
-Creates a calendar delegate that uses the Gregorian calendar and the conventions of the current [MaterialLocalizations].
+创建一个使用公历、并遵循当前 [MaterialLocalizations] 约定的日历委托。
 
 ## 实例方法
 

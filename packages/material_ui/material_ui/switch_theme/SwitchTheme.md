@@ -3,15 +3,15 @@ title: SwitchTheme
 slug: SwitchTheme-class
 ---
 
-Applies a switch theme to descendant [Switch] widgets.
+将一个开关主题应用于后代 [Switch] 组件。
 
-Descendant widgets obtain the current theme's [SwitchTheme] object using [SwitchTheme.of]. When a widget uses [SwitchTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [SwitchTheme.of] 获取当前主题的 [SwitchTheme] 对象。当某个组件使用 [SwitchTheme.of] 时，若主题后续发生变化，该组件会自动重建。
 
-A switch theme can be specified as part of the overall Material theme using [ThemeData.switchTheme].
+可以通过 [ThemeData.switchTheme] 将开关主题指定为整体 Material 主题的一部分。
 
-See also:
+另请参阅：
 
-- [SwitchThemeData], which describes the actual configuration of a switch theme.
+- [SwitchThemeData]，描述开关主题的实际配置。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ const SwitchTheme({
 })
 ```
 
-Constructs a switch theme that configures all descendant [Switch] widgets.
+构造一个开关主题，用于配置所有后代 [Switch] 组件。
 
 ## 静态方法
 
@@ -35,9 +35,9 @@ Constructs a switch theme that configures all descendant [Switch] widgets.
 SwitchThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [SwitchTheme] ancestor. If there is no ancestor, it returns [ThemeData.switchTheme].
+返回最近的 [SwitchTheme] 祖先节点的配置 [data]。如果没有祖先节点，则返回 [ThemeData.switchTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 SwitchThemeData theme = SwitchTheme.of(context);
@@ -47,4 +47,4 @@ SwitchThemeData theme = SwitchTheme.of(context);
 
 ### data
 
-The properties used for all descendant [Switch] widgets.
+所有后代 [Switch] 组件所使用的属性。

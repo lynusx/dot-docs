@@ -3,4 +3,4 @@ title: kTabLabelPadding
 slug: kTabLabelPadding-variable
 ---
 
-The horizontal padding included by [Tab]s.
+[Tab] 所包含的水平内边距。

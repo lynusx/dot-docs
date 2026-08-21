@@ -3,18 +3,18 @@ title: EndDrawerButton
 slug: EndDrawerButton-class
 ---
 
-A Material Design end drawer icon button.
+一个 Material Design 尾部抽屉图标按钮。
 
-A [EndDrawerButton] is an [IconButton] with a "drawer" icon. When pressed, the end drawer button calls [ScaffoldState.openEndDrawer] to open the [Scaffold.endDrawer].
+[EndDrawerButton] 是一个带有“抽屉”图标的 [IconButton]。按下时，该按钮会调用 [ScaffoldState.openEndDrawer] 打开 [Scaffold.endDrawer]。
 
-The default behaviour on press can be overridden with [onPressed].
+按下时的默认行为可以通过 [onPressed] 覆盖。
 
-See also:
+另请参阅：
 
-- [DrawerButton], an [IconButton] with a [DrawerButtonIcon] that calls [ScaffoldState.openDrawer] to open a drawer.
-- [IconButton], which is a more general widget for creating buttons with icons.
-- [Icon], a Material Design icon.
-- [ThemeData.platform], which specifies the current platform.
+- [DrawerButton]，一个包含 [DrawerButtonIcon] 的 [IconButton]，会调用 [ScaffoldState.openDrawer] 打开抽屉。
+- [IconButton]，用于创建带图标按钮的更通用组件。
+- [Icon]，一个 Material Design 图标。
+- [ThemeData.platform]，用于指定当前平台。
 
 ## 构造函数
 
@@ -29,4 +29,4 @@ const EndDrawerButton({
 })
 ```
 
-Creates a Material Design end drawer icon button.
+创建一个 Material Design 尾部抽屉图标按钮。

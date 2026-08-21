@@ -3,4 +3,4 @@ title: kBottomNavigationBarHeight
 slug: kBottomNavigationBarHeight-variable
 ---
 
-The height of the bottom navigation bar.
+底部导航栏的高度。

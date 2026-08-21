@@ -3,15 +3,15 @@ title: MenuButtonTheme
 slug: MenuButtonTheme-class
 ---
 
-Overrides the default [ButtonStyle] of its [MenuItemButton] and [SubmenuButton] descendants.
+覆盖其 [MenuItemButton] 和 [SubmenuButton] 后代的默认 [ButtonStyle]。
 
-See also:
+另请参阅：
 
-- [MenuButtonThemeData], which is used to configure this theme.
-- [MenuTheme], the theme used to configure the look of the menus themselves.
-- [MenuItemButton.defaultStyleOf] and [SubmenuButton.defaultStyleOf] which return the default [ButtonStyle]s for menu buttons.
-- [MenuItemButton.styleFrom] and [SubmenuButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with their respective defaults.
-- [ThemeData.menuButtonTheme], which can be used to override the default [ButtonStyle] for [MenuItemButton]s and [SubmenuButton]s below the overall [Theme].
+- [MenuButtonThemeData]，用于配置此主题。
+- [MenuTheme]，用于配置菜单本身外观的主题。
+- [MenuItemButton.defaultStyleOf] 和 [SubmenuButton.defaultStyleOf]，返回菜单按钮的默认 [ButtonStyle]。
+- [MenuItemButton.styleFrom] 和 [SubmenuButton.styleFrom]，将简单的值转换为与各自默认样式一致的 [ButtonStyle]。
+- [ThemeData.menuButtonTheme]，可用于覆盖整体 [Theme] 下 [MenuItemButton] 和 [SubmenuButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ const MenuButtonTheme({
 })
 ```
 
-Create a [MenuButtonTheme].
+创建一个 [MenuButtonTheme]。
 
 ## 静态方法
 
@@ -35,11 +35,11 @@ Create a [MenuButtonTheme].
 MenuButtonThemeData of(BuildContext context)
 ```
 
-The closest instance of this class that encloses the given context.
+包含给定 context 的、此类最近的实例。
 
-If there is no enclosing [MenuButtonTheme] widget, then [ThemeData.menuButtonTheme] is used.
+如果没有外层的 [MenuButtonTheme] 组件，则使用 [ThemeData.menuButtonTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 MenuButtonThemeData theme = MenuButtonTheme.of(context);
@@ -49,4 +49,4 @@ MenuButtonThemeData theme = MenuButtonTheme.of(context);
 
 ### data
 
-The configuration of this theme.
+此主题的配置。

@@ -3,9 +3,9 @@ title: InkFeature
 slug: InkFeature-class
 ---
 
-A visual reaction on a piece of [Material].
+[Material] 上的一种视觉反应。
 
-To add an ink feature to a piece of [Material], obtain the [MaterialInkController] via [Material.of] and call [MaterialInkController.addInkFeature].
+要为 [Material] 添加水波纹效果，请通过 [Material.of] 获取 [MaterialInkController]，然后调用 [MaterialInkController.addInkFeature]。
 
 ## 构造函数
 
@@ -19,24 +19,24 @@ InkFeature({
 })
 ```
 
-Initializes fields for subclasses.
+为子类初始化字段。
 
 ## 实例属性
 
 ### controller
 
 no setter
-The [MaterialInkController] associated with this [InkFeature].
+与此 [InkFeature] 关联的 [MaterialInkController]。
 
-Typically used by subclasses to call [MaterialInkController.markNeedsPaint] when they need to repaint.
+子类通常在需要重绘时用它调用 [MaterialInkController.markNeedsPaint]。
 
 ### onRemoved
 
-Called when the ink feature is no longer visible on the material.
+当此水波纹效果在 Material 上不再可见时调用。
 
 ### referenceBox
 
-The render box whose visual position defines the frame of reference for this ink feature.
+该渲染框的可视位置定义了此水波纹效果的参照系。
 
 ## 实例方法
 
@@ -46,7 +46,7 @@ The render box whose visual position defines the frame of reference for this ink
 void dispose()
 ```
 
-Free up the resources associated with this ink feature.
+释放与此水波纹效果关联的资源。
 
 ### paintFeature
 
@@ -54,6 +54,6 @@ Free up the resources associated with this ink feature.
 void paintFeature(Canvas canvas, Matrix4 transform)
 ```
 
-Override this method to paint the ink feature.
+重写此方法以绘制水波纹效果。
 
-The transform argument gives the coordinate conversion from the coordinate system of the canvas to the coordinate system of the [referenceBox].
+transform 参数给出从画布坐标系到 [referenceBox] 坐标系的坐标转换。

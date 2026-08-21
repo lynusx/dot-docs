@@ -3,13 +3,13 @@ title: RadioMenuButton
 slug: RadioMenuButton-class
 ---
 
-A menu item that combines a [Radio] widget with a [MenuItemButton].
+一种菜单项，将 [Radio] 组件与 [MenuItemButton] 组合在一起。
 
-To style the radio button separately from the overall button, add a [RadioTheme] ancestor.
+要让单选按钮的样式与整体按钮样式分开设置，可添加一个 [RadioTheme] 祖先。
 
 <callout-box>
 
-This example shows a menu with three radio buttons with shortcuts that changes the background color of the body when the buttons are selected.
+此示例展示了一个带三个单选按钮的菜单，这些按钮带有快捷键，选中时会改变页面主体的背景颜色。
 
 {@macro material_ui.dartpad_guide}
 
@@ -17,10 +17,10 @@ This example shows a menu with three radio buttons with shortcuts that changes t
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [MenuBar], a widget that creates a menu bar of cascading menu items.
-- [MenuAnchor], a widget that defines a region which can host a cascading menu.
+- [MenuBar]，一个创建级联菜单项菜单栏的组件。
+- [MenuAnchor]，一个定义可承载级联菜单区域的组件。
 
 ## 构造函数
 
@@ -46,17 +46,17 @@ const RadioMenuButton({
 })
 ```
 
-Creates a const [RadioMenuButton].
+创建一个 const 的 [RadioMenuButton]。
 
-The [child] attribute is required.
+[child] 属性是必需的。
 
 ## 实例属性
 
 ### child
 
-The widget displayed in the center of this button.
+显示在此按钮中央的组件。
 
-Typically this is the button's label, using a [Text] widget.
+通常是使用 [Text] 组件表示的按钮标签。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
@@ -64,7 +64,7 @@ Typically this is the button's label, using a [Text] widget.
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认值为 [Clip.none]。
 
 ### closeOnActivate
 
@@ -72,10 +72,10 @@ Defaults to [Clip.none].
 
 ### enabled
 
-no setter
-Whether the button is enabled or disabled.
+无 setter
+按钮是启用还是禁用。
 
-To enable a button, set its [onChanged] property to a non-null value.
+要启用按钮，需将其 [onChanged] 属性设置为非空值。
 
 ### focusNode
 
@@ -83,21 +83,21 @@ To enable a button, set its [onChanged] property to a non-null value.
 
 ### groupValue
 
-The currently selected value for a group of radio buttons.
+一组单选按钮当前选中的值。
 
-This radio button is considered selected if its [value] matches the [groupValue].
+如果此单选按钮的 [value] 与 [groupValue] 匹配，则视为已选中。
 
 ### onChanged
 
-Called when the user selects this radio button.
+用户选中此单选按钮时调用。
 
-The radio button passes [value] as a parameter to this callback. The radio button does not actually change state until the parent widget rebuilds the radio button with the new [groupValue].
+单选按钮会把 [value] 作为参数传给此回调。在父组件用新的 [groupValue] 重建该单选按钮之前，单选按钮实际上不会改变状态。
 
-If null, the radio button will be displayed as disabled.
+如果为 null，则单选按钮会显示为禁用状态。
 
-The provided callback will not be invoked if this radio button is already selected.
+如果此单选按钮已经处于选中状态，则不会触发所提供的回调。
 
-The callback provided to [onChanged] should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt; for example:
+传给 [onChanged] 的回调应使用 [State.setState] 方法更新父级 [StatefulWidget] 的状态，以便父组件重建；例如：
 
 ```dart
 RadioMenuButton<SingingCharacter>(
@@ -114,19 +114,19 @@ RadioMenuButton<SingingCharacter>(
 
 ### onFocusChange
 
-Handler called when the focus changes.
+焦点变化时调用的处理函数。
 
-Called with true if this widget's node gains focus, and false if it loses focus.
+当此组件的节点获得焦点时以 true 调用，失去焦点时以 false 调用。
 
 ### onHover
 
-Called when a pointer enters or exits the button response area.
+当指针进入或离开按钮的响应区域时调用。
 
-The value passed to the callback is true if a pointer has entered button area and false if a pointer has exited.
+如果指针已进入按钮区域，传给回调的值为 true；如果指针已离开，则为 false。
 
 ### shortcut
 
-The optional shortcut that selects this [MenuItemButton].
+选中此 [MenuItemButton] 的可选快捷键。
 
 {@macro material_ui.MenuBar.shortcuts_note}
 
@@ -136,30 +136,30 @@ The optional shortcut that selects this [MenuItemButton].
 
 ### style
 
-Customizes this button's appearance.
+自定义此按钮的外观。
 
-Non-null properties of this style override the corresponding properties in [MenuItemButton.themeStyleOf] and [MenuItemButton.defaultStyleOf]. [WidgetStateProperty]s that resolve to non-null values will similarly override the corresponding [WidgetStateProperty]s in [MenuItemButton.themeStyleOf] and [MenuItemButton.defaultStyleOf].
+此样式中的非空属性会覆盖 [MenuItemButton.themeStyleOf] 和 [MenuItemButton.defaultStyleOf] 中对应的属性。解析为非空值的 [WidgetStateProperty] 同样会覆盖 [MenuItemButton.themeStyleOf] 和 [MenuItemButton.defaultStyleOf] 中对应的 [WidgetStateProperty]。
 
-Null by default.
+默认值为 null。
 
 ### toggleable
 
-Set to true if this radio button is allowed to be returned to an indeterminate state by selecting it again when selected.
+如果允许在此单选按钮已选中的情况下再次选中它以回到未确定状态，则设为 true。
 
-To indicate returning to an indeterminate state, [onChanged] will be called with null.
+要表示回到未确定状态，[onChanged] 会以 null 调用。
 
-If true, [onChanged] is called with [value] when selected while [groupValue] != [value], and with null when selected again while [groupValue] == [value].
+如果为 true，则在 [groupValue] != [value] 时选中会以 [value] 调用 [onChanged]，在 [groupValue] == [value] 时再次选中会以 null 调用。
 
-If false, [onChanged] will be called with [value] when it is selected while [groupValue] != [value], and only by selecting another radio button in the group (i.e. changing the value of [groupValue]) can this radio button be unselected.
+如果为 false，则在 [groupValue] != [value] 时选中会以 [value] 调用 [onChanged]；此后只能通过选中该组中的另一个单选按钮（即更改 [groupValue] 的值）才能取消选中此单选按钮。
 
-The default is false.
+默认值为 false。
 
 ### trailingIcon
 
-An optional icon to display after the [child] label.
+一个可选图标，显示在 [child] 标签之后。
 
 ### value
 
-The value represented by this radio button.
+此单选按钮所代表的值。
 
-This radio button is considered selected if its [value] matches the [groupValue].
+如果此单选按钮的 [value] 与 [groupValue] 匹配，则视为已选中。

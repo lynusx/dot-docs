@@ -3,11 +3,11 @@ title: ScaffoldMessengerState
 slug: ScaffoldMessengerState-class
 ---
 
-State for a [ScaffoldMessenger].
+[ScaffoldMessenger] 的 state。
 
-A [ScaffoldMessengerState] object can be used to [showSnackBar] or [showMaterialBanner] for every registered [Scaffold] that is a descendant of the associated [ScaffoldMessenger]. Scaffolds will register to receive [SnackBar]s and [MaterialBanner]s from their closest ScaffoldMessenger ancestor.
+[ScaffoldMessengerState] 对象可用于为与关联的 [ScaffoldMessenger] 相关联的每个已注册后代 [Scaffold] 调用 [showSnackBar] 或 [showMaterialBanner]。Scaffold 会向其最近的 ScaffoldMessenger 祖先注册，以接收 [SnackBar] 和 [MaterialBanner]。
 
-Typically obtained via [ScaffoldMessenger.of].
+通常通过 [ScaffoldMessenger.of] 获取。
 
 ## 实例方法
 
@@ -17,7 +17,7 @@ Typically obtained via [ScaffoldMessenger.of].
 void clearMaterialBanners()
 ```
 
-Removes all the [MaterialBanner]s currently in queue by clearing the queue and running normal exit animation on the current [MaterialBanner].
+清空队列并对当前 [MaterialBanner] 运行正常的退场动画，从而移除队列中所有的 [MaterialBanner]。
 
 ### clearSnackBars
 
@@ -25,7 +25,7 @@ Removes all the [MaterialBanner]s currently in queue by clearing the queue and r
 void clearSnackBars()
 ```
 
-Removes all the snackBars currently in queue by clearing the queue and running normal exit animation on the current snackBar.
+清空队列并对当前 snackBar 运行正常的退场动画，从而移除队列中所有的 snackBar。
 
 ### hideCurrentMaterialBanner
 
@@ -35,9 +35,9 @@ void hideCurrentMaterialBanner({
 })
 ```
 
-Removes the current [MaterialBanner] by running its normal exit animation.
+通过运行正常的退场动画移除当前的 [MaterialBanner]。
 
-The closed completer is called after the animation is complete.
+动画完成后会调用关闭完成回调（closed completer）。
 
 ### hideCurrentSnackBar
 
@@ -47,9 +47,9 @@ void hideCurrentSnackBar({
 })
 ```
 
-Removes the current [SnackBar] by running its normal exit animation.
+通过运行正常的退场动画移除当前的 [SnackBar]。
 
-The closed completer is called after the animation is complete.
+动画完成后会调用关闭完成回调（closed completer）。
 
 ### removeCurrentMaterialBanner
 
@@ -59,9 +59,9 @@ void removeCurrentMaterialBanner({
 })
 ```
 
-Removes the current [MaterialBanner] (if any) immediately from registered [Scaffold]s.
+立即从已注册的 [Scaffold] 中移除当前的 [MaterialBanner]（如果有的话）。
 
-The removed material banner does not run its normal exit animation. If there are any queued material banners, they begin their entrance animation immediately.
+被移除的 Material 横幅不会运行其正常的退场动画。如果队列中还有排队的 Material 横幅，它们会立即开始入场动画。
 
 ### removeCurrentSnackBar
 
@@ -71,9 +71,9 @@ void removeCurrentSnackBar({
 })
 ```
 
-Removes the current [SnackBar] (if any) immediately from registered [Scaffold]s.
+立即从已注册的 [Scaffold] 中移除当前的 [SnackBar]（如果有的话）。
 
-The removed snack bar does not run its normal exit animation. If there are any queued snack bars, they begin their entrance animation immediately.
+被移除的 snack bar 不会运行其正常的退场动画。如果队列中还有排队的 snack bar，它们会立即开始入场动画。
 
 ### showMaterialBanner
 
@@ -82,17 +82,17 @@ ScaffoldFeatureController<MaterialBanner, MaterialBannerClosedReason>
 showMaterialBanner(MaterialBanner materialBanner)
 ```
 
-Shows a [MaterialBanner] across all registered [Scaffold]s. Scaffolds register to receive material banners from their closest [ScaffoldMessenger] ancestor. If there are several registered scaffolds the material banner is shown simultaneously on all of them.
+在所有已注册的 [Scaffold] 上显示一个 [MaterialBanner]。Scaffold 会向其最近的 [ScaffoldMessenger] 祖先注册，以接收 Material 横幅。如果有多个已注册的 Scaffold，Material 横幅会同时显示在所有 Scaffold 上。
 
-A scaffold can show at most one material banner at a time. If this function is called while another material banner is already visible, the given material banner will be added to a queue and displayed after the earlier material banners have closed.
+一个 Scaffold 一次最多只能显示一个 Material 横幅。如果在另一个 Material 横幅已经可见时调用此函数，给定的 Material 横幅将被加入队列，并在先前的 Material 横幅关闭后显示。
 
-To remove the [MaterialBanner] with an exit animation, use [hideCurrentMaterialBanner] or call [ScaffoldFeatureController.close] on the returned [ScaffoldFeatureController]. To remove a [MaterialBanner] suddenly (without an animation), use [removeCurrentMaterialBanner].
+要通过退场动画移除 [MaterialBanner]，请使用 [hideCurrentMaterialBanner]，或对返回的 [ScaffoldFeatureController] 调用 [ScaffoldFeatureController.close]。要立即移除 [MaterialBanner]（不带动画），请使用 [removeCurrentMaterialBanner]。
 
-See [ScaffoldMessenger.of] for information about how to obtain the [ScaffoldMessengerState].
+有关如何获取 [ScaffoldMessengerState] 的信息，请参阅 [ScaffoldMessenger.of]。
 
 <callout-box>
 
-Here is an example of showing a [MaterialBanner] when the user presses a button.
+以下是用户按下按钮时显示 [MaterialBanner] 的示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -107,19 +107,19 @@ ScaffoldFeatureController<SnackBar, SnackBarClosedReason>
 showSnackBar(SnackBar snackBar, {AnimationStyle? snackBarAnimationStyle})
 ```
 
-Shows a [SnackBar] across all registered [Scaffold]s. Scaffolds register to receive snack bars from their closest [ScaffoldMessenger] ancestor. If there are several registered scaffolds the snack bar is shown simultaneously on all of them.
+在所有已注册的 [Scaffold] 上显示一个 [SnackBar]。Scaffold 会向其最近的 [ScaffoldMessenger] 祖先注册，以接收 snack bar。如果有多个已注册的 Scaffold，snack bar 会同时显示在所有 Scaffold 上。
 
-A scaffold can show at most one snack bar at a time. If this function is called while another snack bar is already visible, the given snack bar will be added to a queue and displayed after the earlier snack bars have closed.
+一个 Scaffold 一次最多只能显示一个 snack bar。如果在另一个 snack bar 已经可见时调用此函数，给定的 snack bar 将被加入队列，并在先前的 snack bar 关闭后显示。
 
-To control how long a [SnackBar] remains visible, use [SnackBar.duration].
+要控制 [SnackBar] 保持可见的时长，请使用 [SnackBar.duration]。
 
-To remove the [SnackBar] with an exit animation, use [hideCurrentSnackBar] or call [ScaffoldFeatureController.close] on the returned [ScaffoldFeatureController]. To remove a [SnackBar] suddenly (without an animation), use [removeCurrentSnackBar].
+要通过退场动画移除 [SnackBar]，请使用 [hideCurrentSnackBar]，或对返回的 [ScaffoldFeatureController] 调用 [ScaffoldFeatureController.close]。要立即移除 [SnackBar]（不带动画），请使用 [removeCurrentSnackBar]。
 
-See [ScaffoldMessenger.of] for information about how to obtain the [ScaffoldMessengerState].
+有关如何获取 [ScaffoldMessengerState] 的信息，请参阅 [ScaffoldMessenger.of]。
 
 <callout-box>
 
-Here is an example of showing a [SnackBar] when the user presses a button.
+以下是用户按下按钮时显示 [SnackBar] 的示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -127,13 +127,13 @@ Here is an example of showing a [SnackBar] when the user presses a button.
 
 </callout-box>
 
-## Relative positioning of floating SnackBars
+## 悬浮 SnackBar 的相对定位
 
-A [SnackBar] with [SnackBar.behavior] set to [SnackBarBehavior.floating] is positioned above the widgets provided to [Scaffold.floatingActionButton], [Scaffold.persistentFooterButtons], and [Scaffold.bottomNavigationBar]. If some or all of these widgets take up enough space such that the SnackBar would not be visible when positioned above them, an error will be thrown. In this case, consider constraining the size of these widgets to allow room for the SnackBar to be visible.
+将 [SnackBar.behavior] 设置为 [SnackBarBehavior.floating] 的 [SnackBar] 会定位在提供给 [Scaffold.floatingActionButton]、[Scaffold.persistentFooterButtons] 和 [Scaffold.bottomNavigationBar] 的组件上方。如果这些组件中的部分或全部占用了足够多的空间，导致 SnackBar 定位在其上方时不可见，将抛出错误。在这种情况下，可以考虑限制这些组件的尺寸，为 SnackBar 留出可见的空间。
 
 <callout-box>
 
-Here is an example showing how to display a [SnackBar] with [showSnackBar]
+以下示例展示了如何使用 [showSnackBar] 显示 [SnackBar]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -143,7 +143,7 @@ Here is an example showing how to display a [SnackBar] with [showSnackBar]
 
 <callout-box>
 
-Here is an example showing that a floating [SnackBar] appears above [Scaffold.floatingActionButton].
+以下示例展示了悬浮的 [SnackBar] 出现在 [Scaffold.floatingActionButton] 上方。
 
 {@macro material_ui.dartpad_guide}
 
@@ -151,15 +151,15 @@ Here is an example showing that a floating [SnackBar] appears above [Scaffold.fl
 
 </callout-box>
 
-If [AnimationStyle.duration] is provided in the [snackBarAnimationStyle] parameter, it will be used to override the snackbar show animation duration. Otherwise, defaults to 250ms.
+如果在 [snackBarAnimationStyle] 参数中提供了 [AnimationStyle.duration]，将用它覆盖 snack bar 显示动画的时长。否则默认使用 250 毫秒。
 
-If [AnimationStyle.reverseDuration] is provided in the [snackBarAnimationStyle] parameter, it will be used to override the snackbar hide animation duration. Otherwise, defaults to 250ms.
+如果在 [snackBarAnimationStyle] 参数中提供了 [AnimationStyle.reverseDuration]，将用它覆盖 snack bar 隐藏动画的时长。否则默认使用 250 毫秒。
 
-To disable the snackbar animation, use [AnimationStyle.noAnimation].
+要禁用 snack bar 动画，请使用 [AnimationStyle.noAnimation]。
 
 <callout-box>
 
-This sample showcases how to override [SnackBar] show and hide animation duration using [AnimationStyle] in [ScaffoldMessengerState.showSnackBar].
+此示例展示了如何在 [ScaffoldMessengerState.showSnackBar] 中使用 [AnimationStyle] 覆盖 [SnackBar] 显示和隐藏动画的时长。
 
 {@macro material_ui.dartpad_guide}
 

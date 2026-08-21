@@ -3,17 +3,17 @@ title: ButtonBarTheme
 slug: ButtonBarTheme-class
 ---
 
-Applies a button bar theme to descendant [ButtonBar] widgets.
+将按钮栏主题应用于后代 [ButtonBar] 组件。
 
-A button bar theme describes the layout and properties for the buttons contained in a [ButtonBar].
+按钮栏主题描述了 [ButtonBar] 中所包含按钮的布局和属性。
 
-Descendant widgets obtain the current theme's [ButtonBarTheme] object using [ButtonBarTheme.of]. When a widget uses [ButtonBarTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [ButtonBarTheme.of] 获取当前主题的 [ButtonBarTheme] 对象。当组件使用 [ButtonBarTheme.of] 时，如果主题后续发生变化，该组件会自动重建。
 
-A button bar theme can be specified as part of the overall Material theme using [ThemeData.buttonBarTheme].
+可以使用 [ThemeData.buttonBarTheme] 将按钮栏主题指定为整体 Material 主题的一部分。
 
-See also:
+另请参阅：
 
-- [ButtonBarThemeData], which describes the actual configuration of a button bar theme.
+- [ButtonBarThemeData]，用于描述按钮栏主题的实际配置。
 
 ## 构造函数
 
@@ -27,7 +27,7 @@ const ButtonBarTheme({
 })
 ```
 
-Constructs a button bar theme that configures all descendant [ButtonBar] widgets.
+构造一个按钮栏主题，用于配置所有后代 [ButtonBar] 组件。
 
 ## 静态方法
 
@@ -37,9 +37,9 @@ Constructs a button bar theme that configures all descendant [ButtonBar] widgets
 ButtonBarThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [ButtonBarTheme] ancestor. If there is no ancestor, it returns [ThemeData.buttonBarTheme]. Applications can assume that the returned value will not be null.
+返回距离最近的 [ButtonBarTheme] 祖先的配置 [data]。如果没有祖先，则返回 [ThemeData.buttonBarTheme]。应用程序可以假定返回值不会为 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 // ignore: deprecated_member_use
@@ -50,4 +50,4 @@ ButtonBarThemeData theme = ButtonBarTheme.of(context);
 
 ### data
 
-The properties used for all descendant [ButtonBar] widgets.
+用于所有后代 [ButtonBar] 组件的属性。

@@ -3,11 +3,11 @@ title: FlexibleSpaceBarSettings
 slug: FlexibleSpaceBarSettings-class
 ---
 
-Provides sizing and opacity information to a [FlexibleSpaceBar].
+向 [FlexibleSpaceBar] 提供尺寸和不透明度信息。
 
-See also:
+另请参阅：
 
-- [FlexibleSpaceBar] which creates a flexible space bar.
+- [FlexibleSpaceBar]，创建一个灵活空间栏。
 
 ## 构造函数
 
@@ -26,40 +26,40 @@ const FlexibleSpaceBarSettings({
 })
 ```
 
-Creates a Flexible Space Bar Settings widget.
+创建一个 Flexible Space Bar Settings 组件。
 
-Used by [Scaffold] and [SliverAppBar]. [child] must have a [FlexibleSpaceBar] widget in its tree for the settings to take affect.
+由 [Scaffold] 和 [SliverAppBar] 使用。[child] 的组件树中必须包含一个 [FlexibleSpaceBar] 组件，这些设置才会生效。
 
 ## 实例属性
 
 ### currentExtent
 
-If the [FlexibleSpaceBar.title] or the [FlexibleSpaceBar.background] is not null, then this value is used to calculate the relative scale of these elements upon initialization.
+如果 [FlexibleSpaceBar.title] 或 [FlexibleSpaceBar.background] 非空，此值会在初始化时用于计算这些元素的相对缩放比例。
 
 ### hasLeading
 
-True if the FlexibleSpaceBar has a leading widget.
+如果 FlexibleSpaceBar 有一个前导组件，则为 true。
 
-This value is used by the [FlexibleSpaceBar] to determine if there should be a gap between the leading widget and the title.
+[FlexibleSpaceBar] 使用此值来确定前导组件和标题之间是否应留有间隙。
 
-Null if the caller hasn't determined if the FlexibleSpaceBar has a leading widget.
+如果调用方尚未确定 FlexibleSpaceBar 是否有前导组件，则为 null。
 
 ### isScrolledUnder
 
-True if the FlexibleSpaceBar overlaps the primary scrollable's contents.
+如果 FlexibleSpaceBar 与主可滚动区域的内容重叠，则为 true。
 
-This value is used by the [AppBar] to resolve [AppBar.backgroundColor] against [WidgetState.scrolledUnder], i.e. to enable apps to specify different colors when content has been scrolled up and behind the app bar.
+[AppBar] 使用此值，根据 [WidgetState.scrolledUnder] 解析 [AppBar.backgroundColor]，即让应用在内容向上滚动到应用栏后方时能够指定不同的颜色。
 
-Null if the caller hasn't determined if the FlexibleSpaceBar overlaps the primary scrollable's contents.
+如果调用方尚未确定 FlexibleSpaceBar 是否与主可滚动区域的内容重叠，则为 null。
 
 ### maxExtent
 
-Maximum height of the resulting [FlexibleSpaceBar] when fully expanded.
+结果 [FlexibleSpaceBar] 完全展开时的最大高度。
 
 ### minExtent
 
-Minimum height of the resulting [FlexibleSpaceBar] when fully collapsed.
+结果 [FlexibleSpaceBar] 完全折叠时的最小高度。
 
 ### toolbarOpacity
 
-Affects how transparent the text within the toolbar appears.
+影响工具栏内文本的透明程度。

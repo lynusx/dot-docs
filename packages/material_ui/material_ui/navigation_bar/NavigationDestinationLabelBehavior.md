@@ -3,24 +3,24 @@ title: NavigationDestinationLabelBehavior
 slug: NavigationDestinationLabelBehavior-enum
 ---
 
-Specifies when each [NavigationDestination]'s label should appear.
+指定每个 [NavigationDestination] 的标签在何时显示。
 
-This is used to determine the behavior of [NavigationBar]'s destinations.
+用于决定 [NavigationBar] 中各目的地的行为。
 
 ## 枚举值
 
 ### alwaysShow
 
-Always shows all of the labels under each navigation bar destination, selected and unselected.
+始终显示导航栏中每个目的地下的所有标签，无论是否被选中。
 
 ### alwaysHide
 
-Never shows any of the labels under the navigation bar destinations, regardless of selected vs unselected.
+始终不显示导航栏目的地下的任何标签，无论是否被选中。
 
 ### onlyShowSelected
 
-Only shows the labels of the selected navigation bar destination.
+仅显示被选中的导航栏目的地的标签。
 
-When a destination is unselected, the label will be faded out, and the icon will be centered.
+目的地取消选中时，标签会淡出，图标会居中显示。
 
-When a destination is selected, the label will fade in and the label and icon will slide up so that they are both centered.
+目的地被选中时，标签会淡入，标签和图标会一同上滑，使二者都居中显示。

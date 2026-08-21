@@ -3,4 +3,4 @@ title: kToolbarHeight
 slug: kToolbarHeight-variable
 ---
 
-The height of the toolbar component of the [AppBar].
+[AppBar] 中工具栏部分的高度。

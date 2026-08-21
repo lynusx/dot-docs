@@ -15,8 +15,8 @@ typedef RangeThumbSelector =
     )
 ```
 
-Decides which thumbs (if any) should be selected.
+决定应该选中哪个滑块(如果有的话)。
 
-The default finds the closest thumb, but if the thumbs are close to each other, it waits for movement defined by [dx] to determine the selected thumb.
+默认实现会找到最近的滑块,但如果两个滑块彼此靠得很近,会等待由 [dx] 定义的移动量,以此来确定被选中的滑块。
 
-Override [SliderThemeData.thumbSelector] for custom thumb selection.
+重写 [SliderThemeData.thumbSelector] 可实现自定义滑块选择逻辑。

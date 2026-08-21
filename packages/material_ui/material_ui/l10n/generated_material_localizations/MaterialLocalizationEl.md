@@ -3,7 +3,7 @@ title: MaterialLocalizationEl
 slug: MaterialLocalizationEl-class
 ---
 
-The translations for Modern Greek (`el`).
+现代希腊语（`el`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEl({
 })
 ```
 
-Create an instance of the translation bundle for Modern Greek.
+创建现代希腊语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

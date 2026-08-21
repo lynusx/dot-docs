@@ -3,9 +3,9 @@ title: NavigationRailDestination
 slug: NavigationRailDestination-class
 ---
 
-Defines a [NavigationRail] button that represents one "destination" view.
+定义一个 [NavigationRail] 按钮，代表一个"目的地"视图。
 
-See also:
+另请参阅：
 
 - [NavigationRail]
 
@@ -25,50 +25,50 @@ const NavigationRailDestination({
 })
 ```
 
-Creates a destination that is used with [NavigationRail.destinations].
+创建一个与 [NavigationRail.destinations] 搭配使用的 destination。
 
-When the [NavigationRail.labelType] is [NavigationRailLabelType.none], the label is still used for semantics, and may still be used if [NavigationRail.extended] is true.
+当 [NavigationRail.labelType] 为 [NavigationRailLabelType.none] 时，标签仍会用于语义化，如果 [NavigationRail.extended] 为 true，标签也可能仍会显示。
 
 ## 实例属性
 
 ### disabled
 
-Indicates that this destination is inaccessible.
+表示此 destination 不可访问。
 
 ### icon
 
-The icon of the destination.
+该 destination 的图标。
 
-Typically the icon is an [Icon] or an [ImageIcon] widget. If another type of widget is provided then it should configure itself to match the current [IconTheme] size and color.
+图标通常是 [Icon] 或 [ImageIcon] 组件。如果提供的是其他类型的组件，则应自行配置以匹配当前 [IconTheme] 的尺寸和颜色。
 
-If [selectedIcon] is provided, this will only be displayed when the destination is not selected.
+如果提供了 [selectedIcon]，则此图标只会在 destination 未被选中时显示。
 
-To make the [NavigationRail] more accessible, consider choosing an icon with a stroked and filled version, such as [Icons.cloud] and [Icons.cloud_queue]. The [icon] should be set to the stroked version and [selectedIcon] to the filled version.
+为了让 [NavigationRail] 更易于访问，建议选择同时具有描边版和填充版的图标，例如 [Icons.cloud] 和 [Icons.cloud_queue]。应将 [icon] 设置为描边版，[selectedIcon] 设置为填充版。
 
 ### indicatorColor
 
-The color of the [indicatorShape] when this destination is selected.
+此 destination 被选中时 [indicatorShape] 的颜色。
 
 ### indicatorShape
 
-The shape of the selection indicator.
+选中指示器的形状。
 
 ### label
 
-The label for the destination.
+该 destination 的标签。
 
-The label must be provided when used with the [NavigationRail]. When the [NavigationRail.labelType] is [NavigationRailLabelType.none], the label is still used for semantics, and may still be used if [NavigationRail.extended] is true.
+与 [NavigationRail] 搭配使用时必须提供标签。当 [NavigationRail.labelType] 为 [NavigationRailLabelType.none] 时，标签仍会用于语义化，如果 [NavigationRail.extended] 为 true，标签也可能仍会显示。
 
 ### padding
 
-The amount of space to inset the destination item.
+该 destination 条目的内缩边距。
 
 ### selectedIcon
 
-An alternative icon displayed when this destination is selected.
+此 destination 被选中时显示的替代图标。
 
-If this icon is not provided, the [NavigationRail] will display [icon] in either state. The size, color, and opacity of the [NavigationRail.selectedIconTheme] will still apply.
+如果未提供此图标，[NavigationRail] 在两种状态下都会显示 [icon]，但仍会应用 [NavigationRail.selectedIconTheme] 的尺寸、颜色和不透明度。
 
-See also:
+另请参阅：
 
-- [NavigationRailDestination.icon], for a description of how to pair icons.
+- [NavigationRailDestination.icon]，了解如何搭配图标。

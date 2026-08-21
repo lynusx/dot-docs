@@ -3,13 +3,13 @@ title: AnimatedIconData
 slug: AnimatedIconData-class
 ---
 
-Vector graphics data for icons used by [AnimatedIcon].
+[AnimatedIcon] 所使用图标的矢量图形数据。
 
-Instances of this class are currently opaque because we have not committed to a specific animated vector graphics format.
+此类的实例目前是不透明的，因为我们尚未确定具体的动画矢量图形格式。
 
-See also:
+另请参阅：
 
-- [AnimatedIcons], a class that contains constants that implement this interface.
+- [AnimatedIcons]，一个包含实现此接口的常量的类。
 
 ## 构造函数
 
@@ -19,16 +19,17 @@ See also:
 const AnimatedIconData()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 实例属性
 
 ### matchTextDirection
 
 no setter
-Whether this icon should be mirrored horizontally when text direction is right-to-left.
+当文本方向为从右到左时，此图标是否应水平镜像。
 
-See also:
+另请参阅：
 
-- [TextDirection], which discusses concerns regarding reading direction in Flutter.
-- [Directionality], a widget which determines the ambient directionality.
+- [TextDirection]，讨论了 Flutter 中与阅读方向相关的注意事项。
+- [Directionality]，一个用于确定环境方向性的组件。
+</content>

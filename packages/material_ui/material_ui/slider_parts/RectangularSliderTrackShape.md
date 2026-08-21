@@ -3,20 +3,20 @@ title: RectangularSliderTrackShape
 slug: RectangularSliderTrackShape-class
 ---
 
-A [Slider] track that's a simple rectangle.
+一种简单矩形形状的 [Slider] 轨道。
 
-It paints a solid colored rectangle, vertically centered in the `parentBox`. The track rectangle extends to the bounds of the `parentBox`, but is padded by the [RoundSliderOverlayShape] radius. The height is defined by the [SliderThemeData.trackHeight]. The color is determined by the [Slider]'s enabled state and the track segment's active state which are defined by: [SliderThemeData.activeTrackColor], [SliderThemeData.inactiveTrackColor], [SliderThemeData.disabledActiveTrackColor], [SliderThemeData.disabledInactiveTrackColor].
+它会在 `parentBox` 中垂直居中绘制一个实心彩色矩形。轨道矩形会延伸至 `parentBox` 的边界，但会以 [RoundSliderOverlayShape] 的半径作为内边距。高度由 [SliderThemeData.trackHeight] 定义。颜色由 [Slider] 的启用状态和轨道段的活动状态决定，具体定义于：[SliderThemeData.activeTrackColor]、[SliderThemeData.inactiveTrackColor]、[SliderThemeData.disabledActiveTrackColor]、[SliderThemeData.disabledInactiveTrackColor]。
 
 {@macro material_ui.SliderTrackShape.paint.trackSegment}
 
-![A slider widget, consisting of 5 divisions and showing the rectangular slider track shape.](https://flutter.github.io/assets-for-api-docs/assets/material/rectangular_slider_track_shape.png)
+![一个包含 5 个分段的滑块组件，展示了矩形滑块轨道形状。](https://flutter.github.io/assets-for-api-docs/assets/material/rectangular_slider_track_shape.png)
 
-See also:
+另请参阅：
 
-- [Slider], for the component that is meant to display this shape.
-- [SliderThemeData], where an instance of this class is set to inform the slider of the visual details of the its track.
-- [SliderTrackShape], which can be used to create custom shapes for the [Slider]'s track.
-- [RoundedRectSliderTrackShape], for a similar track with rounded edges.
+- [Slider]，用于显示此形状的组件。
+- [SliderThemeData]，设置此类的实例以告知滑块其轨道的视觉细节。
+- [SliderTrackShape]，可用于为 [Slider] 的轨道创建自定义形状。
+- [RoundedRectSliderTrackShape]，一种边缘为圆角的类似轨道。
 
 ## 构造函数
 
@@ -26,4 +26,4 @@ See also:
 const RectangularSliderTrackShape()
 ```
 
-Creates a slider track that draws 2 rectangles.
+创建一个绘制两个矩形的滑块轨道。

@@ -3,20 +3,20 @@ title: GappedRangeSliderTrackShape
 slug: GappedRangeSliderTrackShape-class
 ---
 
-The [GappedRangeSliderTrackShape] consists of active and inactive tracks. The active track uses the [SliderThemeData.activeTrackColor] and the inactive tracks uses the [SliderThemeData.inactiveTrackColor].
+[GappedRangeSliderTrackShape] 由激活轨道和未激活轨道组成。激活轨道使用 [SliderThemeData.activeTrackColor],未激活轨道使用 [SliderThemeData.inactiveTrackColor]。
 
-The track shape uses circular corner radius for the edge corners and a corner radius of 2 pixels for the inside corners.
+该轨道形状的外侧边角使用圆角,内侧边角使用 2 像素的圆角半径。
 
-Between the active and inactive tracks there are gaps of size [SliderThemeData.trackGap]. If the [SliderThemeData.thumbShape] is [HandleRangeSliderThumbShape] and the thumb is pressed, the thumb's width is reduced; as a result, the track gaps size in [GappedRangeSliderTrackShape] is also reduced.
+激活轨道与未激活轨道之间存在大小为 [SliderThemeData.trackGap] 的间隙。如果 [SliderThemeData.thumbShape] 为 [HandleRangeSliderThumbShape] 且滑块被按下,滑块的宽度会缩小;因此 [GappedRangeSliderTrackShape] 中的轨道间隙大小也会随之缩小。
 
-If [SliderThemeData.trackGap] is null, then the track gaps size defaults to 6 pixels.
+如果 [SliderThemeData.trackGap] 为 null,轨道间隙大小默认为 6 像素。
 
-If [ThemeData.useMaterial3] is true and [RangeSlider.year2023] is false, then the [RangeSlider] will use [GappedRangeSliderTrackShape] as the default track shape.
+如果 [ThemeData.useMaterial3] 为 true 且 [RangeSlider.year2023] 为 false,[RangeSlider] 将使用 [GappedRangeSliderTrackShape] 作为默认轨道形状。
 
-See also:
+另请参阅:
 
-- [RangeSlider], which includes a track defined by this shape.
-- [SliderTheme], which can be used to configure the track shape of all range sliders in a widget subtree.
+- [RangeSlider],其轨道由此形状定义。
+- [SliderTheme],可用于配置组件子树中所有范围滑块的轨道形状。
 
 ## 构造函数
 
@@ -26,4 +26,4 @@ See also:
 const GappedRangeSliderTrackShape()
 ```
 
-Create a range slider track that draws 3 rounded rectangles with rounded outer edges.
+创建一个绘制 3 个带圆角外边缘矩形的范围滑块轨道。

@@ -3,25 +3,25 @@ title: SegmentedButton
 slug: SegmentedButton-class
 ---
 
-A Material button that allows the user to select from limited set of options.
+一种 Material 按钮，允许用户从有限的一组选项中进行选择。
 
-Segmented buttons are used to help people select options, switch views, or sort elements. They are typically used in cases where there are only 2-5 options.
+分段按钮用于帮助用户选择选项、切换视图或对元素排序。通常用于只有 2 至 5 个选项的场景。
 
-The options are represented by segments described with [ButtonSegment] entries in the [segments] field. Each segment has a [ButtonSegment.value] that is used to indicate which segments are selected.
+这些选项由 [segments] 字段中用 [ButtonSegment] 条目描述的分段来表示。每个分段都有一个 [ButtonSegment.value]，用于指示哪些分段被选中。
 
-The [selected] field is a set of selected [ButtonSegment.value]s. This should be updated by the app in response to [onSelectionChanged] updates.
+[selected] 字段是一组已选中的 [ButtonSegment.value]。应用应根据 [onSelectionChanged] 的更新来更新此字段。
 
-By default, only a single segment can be selected (for mutually exclusive choices). This can be relaxed with the [multiSelectionEnabled] field.
+默认情况下，一次只能选中一个分段（用于互斥选择）。可以通过 [multiSelectionEnabled] 字段放宽此限制。
 
-Like [ButtonStyleButton]s, the [SegmentedButton]'s visuals can be configured with a [ButtonStyle] [style] field. However, unlike other buttons, some of the style parameters are applied to the entire segmented button, and others are used for each of the segments.
+与 [ButtonStyleButton] 一样，[SegmentedButton] 的外观可以通过 [ButtonStyle] 类型的 [style] 字段配置。不过，与其他按钮不同的是，部分样式参数应用于整个分段按钮，而其他参数则用于每个分段。
 
-By default, a checkmark icon is used to show selected items. To configure this behavior, you can use the [showSelectedIcon] and [selectedIcon] fields.
+默认情况下，会用一个对勾图标来表示已选中的项。要配置此行为，可以使用 [showSelectedIcon] 和 [selectedIcon] 字段。
 
-Individual segments can be enabled or disabled with their [ButtonSegment.enabled] flag. If the [onSelectionChanged] field is null, then the entire segmented button will be disabled, regardless of the individual segment settings.
+各个分段可以通过其 [ButtonSegment.enabled] 标志启用或禁用。如果 [onSelectionChanged] 字段为 null，则整个分段按钮都会被禁用，与各分段的设置无关。
 
 <callout-box>
 
-This sample shows how to display a [SegmentedButton] with either a single or multiple selection.
+此示例展示了如何显示单选或多选的 [SegmentedButton]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -31,7 +31,7 @@ This sample shows how to display a [SegmentedButton] with either a single or mul
 
 <callout-box>
 
-This sample showcases how to customize [SegmentedButton] using [SegmentedButton.styleFrom].
+此示例展示了如何使用 [SegmentedButton.styleFrom] 自定义 [SegmentedButton]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -39,13 +39,13 @@ This sample showcases how to customize [SegmentedButton] using [SegmentedButton.
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- Material Design spec: <https://m3.material.io/components/segmented-buttons/overview>
-- [ButtonStyle], which can be used in the [style] field to configure the appearance of the button and its segments.
-- [ToggleButtons], a similar widget that was built for Material 2. [SegmentedButton] should be considered as a replacement for [ToggleButtons].
-- [Radio], an alternative way to present the user with a mutually exclusive set of options.
-- [FilterChip], [ChoiceChip], which can be used when you need to show more than five options.
+- Material Design 规范：<https://m3.material.io/components/segmented-buttons/overview>
+- [ButtonStyle]，可用于 [style] 字段，配置按钮及其分段的外观。
+- [ToggleButtons]，一个为 Material 2 构建的类似组件。[SegmentedButton] 应被视为 [ToggleButtons] 的替代方案。
+- [Radio]，一种向用户呈现互斥选项集合的替代方式。
+- [FilterChip]、[ChoiceChip]，当需要展示五个以上选项时可以使用它们。
 
 ## 构造函数
 
@@ -67,13 +67,13 @@ const SegmentedButton({
 })
 ```
 
-Creates a const [SegmentedButton].
+创建一个 const 的 [SegmentedButton]。
 
-[segments] must contain at least one segment, but it is recommended to have two to five segments. If you need only single segment, consider using a [Checkbox] or [Radio] widget instead. If you need more than five options, consider using [FilterChip] or [ChoiceChip] widgets.
+[segments] 必须至少包含一个分段，但建议包含两到五个分段。如果只需要单个分段，可考虑改用 [Checkbox] 或 [Radio] 组件。如果需要五个以上的选项，可考虑使用 [FilterChip] 或 [ChoiceChip] 组件。
 
-If [onSelectionChanged] is null, then the entire segmented button will be disabled.
+如果 [onSelectionChanged] 为 null，则整个分段按钮都会被禁用。
 
-By default [selected] must only contain one entry. However, if [multiSelectionEnabled] is true, then [selected] can contain multiple entries. If [emptySelectionAllowed] is true, then [selected] can be empty.
+默认情况下，[selected] 只能包含一个条目。但是，如果 [multiSelectionEnabled] 为 true，则 [selected] 可以包含多个条目。如果 [emptySelectionAllowed] 为 true，则 [selected] 可以为空。
 
 ## 静态方法
 
@@ -112,25 +112,25 @@ ButtonStyle styleFrom({
 })
 ```
 
-A static convenience method that constructs a segmented button [ButtonStyle] given simple values.
+一个静态便捷方法，通过简单的值构造分段按钮的 [ButtonStyle]。
 
-The [foregroundColor], [selectedForegroundColor], and [disabledForegroundColor] colors are used to create a [WidgetStateProperty] [ButtonStyle.foregroundColor], and a derived [ButtonStyle.overlayColor] if [overlayColor] isn't specified.
+[foregroundColor]、[selectedForegroundColor] 和 [disabledForegroundColor] 颜色用于创建一个 [WidgetStateProperty] 类型的 [ButtonStyle.foregroundColor]；如果未指定 [overlayColor]，还会据此派生出一个 [ButtonStyle.overlayColor]。
 
-If [overlayColor] is specified and its value is [Colors.transparent] then the pressed/focused/hovered highlights are effectively defeated. Otherwise a [WidgetStateProperty] with the same opacities as the default is created.
+如果指定了 [overlayColor] 且其值为 [Colors.transparent]，则按下/聚焦/悬停高亮效果实际上会被消除。否则会创建一个不透明度与默认值相同的 [WidgetStateProperty]。
 
-The [backgroundColor], [selectedBackgroundColor] and [disabledBackgroundColor] colors are used to create a [WidgetStateProperty] [ButtonStyle.backgroundColor].
+[backgroundColor]、[selectedBackgroundColor] 和 [disabledBackgroundColor] 颜色用于创建一个 [WidgetStateProperty] 类型的 [ButtonStyle.backgroundColor]。
 
-Similarly, the [enabledMouseCursor] and [disabledMouseCursor] parameters are used to construct [ButtonStyle.mouseCursor].
+类似地，[enabledMouseCursor] 和 [disabledMouseCursor] 参数用于构造 [ButtonStyle.mouseCursor]。
 
-The [iconColor], [disabledIconColor] are used to construct [ButtonStyle.iconColor] and [iconSize] is used to construct [ButtonStyle.iconSize].
+[iconColor]、[disabledIconColor] 用于构造 [ButtonStyle.iconColor]，[iconSize] 用于构造 [ButtonStyle.iconSize]。
 
-All of the other parameters are either used directly or used to create a [WidgetStateProperty] with a single value for all states.
+其余参数要么直接使用，要么用于创建一个所有状态下取值相同的 [WidgetStateProperty]。
 
-All parameters default to null. By default this method returns a [ButtonStyle] that doesn't override anything.
+所有参数默认值均为 null。因此默认情况下此方法返回一个不覆盖任何内容的 [ButtonStyle]。
 
 <callout-box>
 
-For example, to override the default text and icon colors for a [SegmentedButton], as well as its overlay color, with all of the standard opacity adjustments for the pressed, focused, and hovered states, one could write:
+例如，要覆盖 [SegmentedButton] 的默认文字和图标颜色，以及其叠加颜色（overlay color），并对按下、聚焦和悬停状态应用标准的不透明度调整，可以这样写：
 
 {@example /example/lib/segmented_button/segmented_button.1.dart#body}
 
@@ -165,90 +165,90 @@ SegmentedButton<int>(
 
 ### direction
 
-The orientation of the button's [segments].
+按钮 [segments] 的排列方向。
 
-If this is [Axis.vertical], the segments will be aligned vertically and the first item in [segments] will be on the top.
+如果为 [Axis.vertical]，各分段会纵向排列，[segments] 中的第一项会位于顶部。
 
-Defaults to [Axis.horizontal].
+默认值为 [Axis.horizontal]。
 
 ### emptySelectionAllowed
 
-Determines if having no selected segments is allowed.
+决定是否允许没有分段被选中。
 
-If true, then it is acceptable for none of the segments to be selected. This means that [selected] can be empty. If the user taps on a selected segment, it will be removed from the selection set passed into [onSelectionChanged].
+如果为 true，则允许没有任何分段被选中，即 [selected] 可以为空。如果用户点击一个已选中的分段，它会从传给 [onSelectionChanged] 的选中集合中移除。
 
-If false (the default), there must be at least one segment selected. If the user taps on the only selected segment it will not be deselected, and [onSelectionChanged] will not be called.
+如果为 false（默认值），则必须至少有一个分段被选中。如果用户点击唯一被选中的分段，它不会被取消选中，[onSelectionChanged] 也不会被调用。
 
 ### expandedInsets
 
-Determines the segmented button's size and padding based on [expandedInsets].
+根据 [expandedInsets] 决定分段按钮的尺寸和内边距。
 
-If null (default), the button adopts its intrinsic content size. When specified, the button expands to fill its parent's space, with the [EdgeInsets] defining the padding.
+如果为 null（默认值），按钮会采用其固有内容尺寸。如果指定了该值，按钮会扩展以填满其父组件的空间，[EdgeInsets] 定义了内边距。
 
 ### multiSelectionEnabled
 
-Determines if multiple segments can be selected at one time.
+决定是否可以同时选中多个分段。
 
-If true, more than one segment can be selected. When selecting a segment, the other selected segments will stay selected. Selecting an already selected segment will unselect it.
+如果为 true，则可以选中多个分段。选中一个分段时，其他已选中的分段会保持选中状态。再次选中一个已选中的分段会取消选中它。
 
-If false, only one segment may be selected at a time. When a segment is selected, any previously selected segment will be unselected.
+如果为 false，则同一时间只能选中一个分段。选中某个分段时，之前选中的分段会被取消选中。
 
-The default is false, so only a single segment may be selected at one time.
+默认值为 false，即同一时间只能选中一个分段。
 
 ### onSelectionChanged
 
-The function that is called when the selection changes.
+选择发生变化时调用的函数。
 
-The callback's parameter indicates which of the segments are selected.
+回调的参数表示哪些分段被选中。
 
-When the callback is null, the entire [SegmentedButton] is disabled, and will not respond to input.
+回调为 null 时，整个 [SegmentedButton] 会被禁用，不再响应输入。
 
-The default is null.
+默认值为 null。
 
 ### segments
 
-Descriptions of the segments in the button.
+按钮中各分段的描述。
 
-This a required parameter and must contain at least one segment, but it is recommended to contain two to five segments. If you need only a single segment, consider using a [Checkbox] or [Radio] widget instead. If you need more than five options, consider using [FilterChip] or [ChoiceChip] widgets.
+这是一个必需参数，且必须至少包含一个分段，但建议包含两到五个分段。如果只需要单个分段，可考虑改用 [Checkbox] 或 [Radio] 组件。如果需要五个以上的选项，可考虑使用 [FilterChip] 或 [ChoiceChip] 组件。
 
 ### selected
 
-The set of [ButtonSegment.value]s that indicate which [segments] are selected.
+一组 [ButtonSegment.value]，表示哪些 [segments] 被选中。
 
-As the [SegmentedButton] does not maintain the state of the selection, you will need to update this in response to [onSelectionChanged] calls.
+由于 [SegmentedButton] 不会维护选择状态，因此需要在响应 [onSelectionChanged] 调用时更新此值。
 
-This is a required parameter.
+这是一个必需参数。
 
 ### selectedIcon
 
-An icon that is used to indicate a segment is selected.
+用于表示某个分段已被选中的图标。
 
-If [showSelectedIcon] is true then for selected segments this icon will be shown before the [ButtonSegment.label], replacing the [ButtonSegment.icon] if it is specified.
+如果 [showSelectedIcon] 为 true，则对于已选中的分段，此图标会显示在 [ButtonSegment.label] 之前，并替换 [ButtonSegment.icon]（如果指定了的话）。
 
-Defaults to an [Icon] with [Icons.check].
+默认为使用 [Icons.check] 的 [Icon]。
 
 ### showSelectedIcon
 
-Determines if the [selectedIcon] (usually an icon using [Icons.check]) is displayed on the selected segments.
+决定已选中的分段上是否显示 [selectedIcon]（通常是使用 [Icons.check] 的图标）。
 
-If true, the [selectedIcon] will be displayed at the start of the segment. If both the [ButtonSegment.label] and [ButtonSegment.icon] are provided, then the icon will be replaced with the [selectedIcon]. If only the icon or the label is present then the [selectedIcon] will be shown at the start of the segment.
+如果为 true，[selectedIcon] 会显示在分段的起始位置。如果同时提供了 [ButtonSegment.label] 和 [ButtonSegment.icon]，则图标会被替换为 [selectedIcon]。如果只提供了图标或标签，则 [selectedIcon] 会显示在分段的起始位置。
 
-If false, then the [selectedIcon] is not used and will not be displayed on selected segments.
+如果为 false，则不使用 [selectedIcon]，已选中的分段上不会显示它。
 
-The default is true, meaning the [selectedIcon] will be shown on selected segments.
+默认值为 true，即已选中的分段上会显示 [selectedIcon]。
 
 ### style
 
-Customizes this button's appearance.
+自定义此按钮的外观。
 
-The following style properties apply to the entire segmented button:
+以下样式属性应用于整个分段按钮：
 
 - [ButtonStyle.shadowColor]
 - [ButtonStyle.elevation]
-- [ButtonStyle.side] - which is used for both the outer shape and dividers between segments.
+- [ButtonStyle.side]——用于外部形状以及分段之间的分隔线。
 - [ButtonStyle.shape]
 
-The following style properties are applied to each of the individual button segments. For properties that are a [WidgetStateProperty], they will be resolved with the current state of the segment:
+以下样式属性应用于每个单独的按钮分段。对于类型为 [WidgetStateProperty] 的属性，会根据分段当前的状态进行解析：
 
 - [ButtonStyle.textStyle]
 - [ButtonStyle.backgroundColor]
@@ -267,9 +267,9 @@ The following style properties are applied to each of the individual button segm
 - [ButtonStyle.alignment]
 - [ButtonStyle.splashFactory]
 
-If [ButtonStyle.side] is provided, [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果提供了 [ButtonStyle.side]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.focused].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
-- [WidgetState.selected].
+- [WidgetState.focused]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
+- [WidgetState.selected]。

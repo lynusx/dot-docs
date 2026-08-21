@@ -3,7 +3,7 @@ title: MaterialLocalizationMk
 slug: MaterialLocalizationMk-class
 ---
 
-The translations for Macedonian (`mk`).
+马其顿语（`mk`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationMk({
 })
 ```
 
-Create an instance of the translation bundle for Macedonian.
+创建马其顿语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

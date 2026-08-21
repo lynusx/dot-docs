@@ -3,9 +3,9 @@ title: DataColumn
 slug: DataColumn-class
 ---
 
-Column configuration for a [DataTable].
+[DataTable] 的列配置。
 
-One column configuration must be provided for each column to display in the table. The list of [DataColumn] objects is passed as the `columns` argument to the [DataTable.new] constructor.
+表格中要显示的每一列都必须提供一份列配置。[DataColumn] 对象列表作为 `columns` 参数传给 [DataTable.new] 构造函数。
 
 ## 构造函数
 
@@ -23,75 +23,75 @@ const DataColumn({
 })
 ```
 
-Creates the configuration for a column of a [DataTable].
+为 [DataTable] 的某一列创建配置。
 
 ## 实例属性
 
 ### columnWidth
 
-How the horizontal extents of this column of the table should be determined.
+如何确定该表格列的水平范围。
 
-The [FixedColumnWidth] class can be used to specify a specific width in pixels. This is the cheapest way to size a table's columns.
+可以使用 [FixedColumnWidth] 类以像素为单位指定具体宽度。这是设置表格列尺寸中开销最小的方式。
 
-The layout performance of the table depends critically on which column sizing algorithms are used here. In particular, [IntrinsicColumnWidth] is quite expensive because it needs to measure each cell in the column to determine the intrinsic size of the column.
+表格的布局性能在很大程度上取决于此处使用的列尺寸算法。特别是 [IntrinsicColumnWidth] 的开销较大,因为它需要测量该列中的每个单元格,才能确定该列的固有尺寸。
 
-If this property is `null`, the table applies a default behavior:
+如果此属性为 `null`,表格会应用以下默认行为:
 
-- If the table has exactly one column identified as the only text column (i.e., all the rest are numeric), that column uses `IntrinsicColumnWidth(flex: 1.0)`.
-- All other columns use `IntrinsicColumnWidth()`.
+- 如果表格中恰好有一列被识别为唯一的文本列(即其余列均为数值列),该列使用 `IntrinsicColumnWidth(flex: 1.0)`。
+- 其他所有列使用 `IntrinsicColumnWidth()`。
 
 ### headingRowAlignment
 
-Defines the horizontal layout of the [label] and sort indicator in the heading row.
+定义标题行中 [label] 与排序指示器的水平布局方式。
 
-If [headingRowAlignment] value is [MainAxisAlignment.center] and [onSort] is not null, then a [SizedBox] with a width of sort arrow icon size and sort arrow padding will be placed before the [label] to ensure the label is centered in the column.
+如果 [headingRowAlignment] 的值为 [MainAxisAlignment.center] 且 [onSort] 非 null,则会在 [label] 前放置一个宽度等于排序箭头图标尺寸加排序箭头内边距的 [SizedBox],以确保该标签在列中居中显示。
 
-If null, then defaults to [MainAxisAlignment.start].
+如果为 null,则默认为 [MainAxisAlignment.start]。
 
 ### label
 
-The column heading.
+该列的标题。
 
-Typically, this will be a [Text] widget. It could also be an [Icon] (typically using size 18), or a [Row] with an icon and some text.
+通常是一个 [Text] 组件,也可以是一个 [Icon](通常使用尺寸 18),或是一个包含图标与文字的 [Row]。
 
-The [label] is placed within a [Row] along with the sort indicator (if applicable). By default, [label] only occupy minimal space. It is recommended to place the label content in an [Expanded] or [Flexible] as [label] to control how the content flexes. Otherwise, an exception will occur when the available space is insufficient.
+[label] 会与排序指示器(如适用)一起放置在一个 [Row] 中。默认情况下,[label] 只占用最小所需空间。建议将标签内容放入 [Expanded] 或 [Flexible] 中作为 [label],以控制其内容的伸缩方式。否则,当可用空间不足时会发生异常。
 
-By default, [DefaultTextStyle.softWrap] of this subtree will be set to false. Use [DefaultTextStyle.merge] to override it if needed.
+默认情况下,此子树的 [DefaultTextStyle.softWrap] 会被设为 false。如需覆盖此设置,可使用 [DefaultTextStyle.merge]。
 
-The label should not include the sort indicator.
+标签内容不应包含排序指示器。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the heading row.
+鼠标指针进入或悬停在标题行上时使用的光标。
 
-[WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+以下 [WidgetState] 会通过 [WidgetStateProperty.resolve] 解析:
 
-- [WidgetState.disabled].
+- [WidgetState.disabled]。
 
-If this is null, then the value of [DataTableThemeData.headingCellCursor] is used. If that's null, then [WidgetStateMouseCursor.clickable] is used.
+如果为 null,则使用 [DataTableThemeData.headingCellCursor] 的值。如果该值也为 null,则使用 [WidgetStateMouseCursor.clickable]。
 
-See also:
+另请参阅:
 
-- [WidgetStateMouseCursor], which can be used to create a [MouseCursor].
+- [WidgetStateMouseCursor],可用于创建 [MouseCursor]。
 
 ### numeric
 
-Whether this column represents numeric data or not.
+该列是否表示数值数据。
 
-The contents of cells of columns containing numeric data are right-aligned.
+包含数值数据的列,其单元格内容会右对齐。
 
 ### onSort
 
-Called when the user asks to sort the table using this column.
+当用户请求按此列对表格排序时调用。
 
-If non-null, space is reserved in the column header for the sort indicator (the arrow icon), even when this column is not currently the active sort column and no arrow is painted. This can affect the layout and width of the column.
+如果非 null,即使当前该列不是活动的排序列、也未绘制箭头,标题中仍会为排序指示器(箭头图标)预留空间。这可能会影响该列的布局和宽度。
 
-If null, the column will not be considered sortable.
+如果为 null,则该列不可排序。
 
-See [DataTable.sortColumnIndex] and [DataTable.sortAscending].
+参见 [DataTable.sortColumnIndex] 和 [DataTable.sortAscending]。
 
 ### tooltip
 
-The column heading's tooltip.
+该列标题的工具提示。
 
-This is a longer description of the column heading, for cases where the heading might have been abbreviated to keep the column width to a reasonable size.
+这是对列标题的更详细说明,用于标题因需将列宽控制在合理范围而被缩写的情况。

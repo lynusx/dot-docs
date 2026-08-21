@@ -3,7 +3,7 @@ title: MaterialLocalizationEsPa
 slug: MaterialLocalizationEsPa-class
 ---
 
-The translations for Spanish Castilian, as used in Panama (`es_PA`).
+西班牙语（卡斯蒂利亚语，巴拿马使用）（`es_PA`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEsPa({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian, as used in Panama.
+创建西班牙语（卡斯蒂利亚语，巴拿马使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

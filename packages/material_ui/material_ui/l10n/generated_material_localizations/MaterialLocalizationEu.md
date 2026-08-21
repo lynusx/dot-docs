@@ -3,7 +3,7 @@ title: MaterialLocalizationEu
 slug: MaterialLocalizationEu-class
 ---
 
-The translations for Basque (`eu`).
+巴斯克语（`eu`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEu({
 })
 ```
 
-Create an instance of the translation bundle for Basque.
+创建巴斯克语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

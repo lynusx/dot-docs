@@ -3,17 +3,17 @@ title: MaterialStateUnderlineInputBorder
 slug: MaterialStateUnderlineInputBorder-class
 ---
 
-Defines a [UnderlineInputBorder] that is also a [MaterialStateProperty].
+定义一个同时也是 [MaterialStateProperty] 的 [UnderlineInputBorder]。
 
-This class exists to enable widgets with [UnderlineInputBorder] valued properties to also accept [MaterialStateProperty<UnderlineInputBorder>] values. A material state input border property represents an input border which depends on a widget's "interactive state". This state is represented as a [Set] of [MaterialState]s, like [MaterialState.pressed], [MaterialState.focused] and [MaterialState.hovered].
+此类的存在是为了让具有 [UnderlineInputBorder] 类型属性的组件也能接受 [MaterialStateProperty<UnderlineInputBorder>] 类型的值。Material 状态输入边框属性表示一种取决于组件"交互状态"的输入边框。该状态用一组 [MaterialState]（[Set]）表示，例如 [MaterialState.pressed]、[MaterialState.focused] 和 [MaterialState.hovered]。
 
-[MaterialStateUnderlineInputBorder] should only be used with widgets that document their support, like [InputDecoration.border].
+[MaterialStateUnderlineInputBorder] 只应用于文档中明确支持它的组件，例如 [InputDecoration.border]。
 
-To use a [MaterialStateUnderlineInputBorder], you can either: 1. Create a subclass of [MaterialStateUnderlineInputBorder] and implement the abstract `resolve` method. 2. Use [MaterialStateUnderlineInputBorder.resolveWith] and pass in a callback that will be used to resolve the color in the given states.
+要使用 [MaterialStateUnderlineInputBorder]，可以选择：1. 创建 [MaterialStateUnderlineInputBorder] 的子类并实现抽象方法 `resolve`。2. 使用 [MaterialStateUnderlineInputBorder.resolveWith]，并传入一个用于在给定状态下解析颜色的回调函数。
 
-If a [MaterialStateUnderlineInputBorder] is used for a property or a parameter that doesn't support resolving [MaterialStateProperty<UnderlineInputBorder>]s, then its default color value will be used for all states.
+如果将 [MaterialStateUnderlineInputBorder] 用于不支持解析 [MaterialStateProperty<UnderlineInputBorder>] 的属性或参数，那么在所有状态下都会使用其默认颜色值。
 
-To define a `const` [MaterialStateUnderlineInputBorder], you'll need to extend [MaterialStateUnderlineInputBorder] and override its [resolve] method. You'll also need to provide a `defaultValue` to the super constructor, so that we can know at compile-time what its default color is.
+要定义一个 `const` 的 [MaterialStateUnderlineInputBorder]，需要继承 [MaterialStateUnderlineInputBorder] 并重写其 [resolve] 方法，同时还需要向父类构造函数提供一个 `defaultValue`，以便在编译期就能确定其默认颜色。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ To define a `const` [MaterialStateUnderlineInputBorder], you'll need to extend [
 const MaterialStateUnderlineInputBorder()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ### resolveWith
 
@@ -33,11 +33,11 @@ const MaterialStateUnderlineInputBorder.resolveWith(
 )
 ```
 
-Creates a [MaterialStateUnderlineInputBorder] from a [MaterialPropertyResolver<InputBorder>] callback function.
+根据 [MaterialPropertyResolver<InputBorder>] 回调函数创建一个 [MaterialStateUnderlineInputBorder]。
 
-If used as a regular input border, the border resolved in the default state (the empty set of states) will be used.
+如果作为普通输入边框使用，则会使用在默认状态（空状态集合）下解析出的边框。
 
-The given callback parameter must return a non-null text style in the default state.
+给定的回调参数必须在默认状态下返回一个非空的文本样式。
 
 ## 实例方法
 
@@ -48,4 +48,4 @@ InputBorder resolve(Set<MaterialState> states)
 ```
 
 override
-Returns a [InputBorder] that's to be used when a Material component is in the specified state.
+返回一个 [InputBorder]，供 Material 组件处于指定状态时使用。

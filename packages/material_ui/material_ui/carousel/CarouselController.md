@@ -3,9 +3,9 @@ title: CarouselController
 slug: CarouselController-class
 ---
 
-A controller for [CarouselView].
+[CarouselView] 的控制器。
 
-Using a carousel controller helps to show the first visible item on the carousel list.
+使用轮播控制器有助于显示轮播列表中第一个可见的项目。
 
 ## 构造函数
 
@@ -15,18 +15,18 @@ Using a carousel controller helps to show the first visible item on the carousel
 CarouselController({int initialItem = 0})
 ```
 
-Creates a carousel controller.
+创建一个轮播控制器。
 
 ## 实例属性
 
 ### initialItem
 
-The item that expands to the maximum size when first creating the [CarouselView].
+首次创建 [CarouselView] 时展开到最大尺寸的项目。
 
 ### leadingItem
 
-no setter
-The current leading item index in the [CarouselView].
+无设置器
+[CarouselView] 中当前首个项目的索引。
 
 {@macro material_ui.CarouselView.onIndexChanged}
 
@@ -42,18 +42,18 @@ Future<void> animateToItem(
 })
 ```
 
-Animates the controlled carousel to the given item index.
+将被控制的轮播动画滚动到指定的项目索引。
 
-For [CarouselView], this will scroll the carousel so the item at [index] becomes the leading item.
+对于 [CarouselView]，此方法会滚动轮播，使 [index] 处的项目成为首个项目。
 
-If the [index] is less than 0, the carousel will scroll to the first item. If the [index] is greater than the number of items, the carousel will scroll to the last item.
+如果 [index] 小于 0，轮播会滚动到第一个项目。如果 [index] 大于项目数量，轮播会滚动到最后一个项目。
 
-For [CarouselView.weighted], animates to make the item at [index] occupy the primary, most prominent position determined by the largest weight in `flexWeights`.
+对于 [CarouselView.weighted]，此方法会通过动画使 [index] 处的项目占据由 `flexWeights` 中最大权重决定的主要、最突出的位置。
 
-The animation uses the provided [Duration] and [Curve]. The returned [Future] completes when the animation finishes.
+该动画使用提供的 [Duration] 和 [Curve]。动画完成后，返回的 [Future] 会完成。
 
-The [Duration] defaults to 300 milliseconds and [Curve] defaults to [Curves.ease].
+[Duration] 默认为 300 毫秒，[Curve] 默认为 [Curves.ease]。
 
-When [CarouselView.infinite] is true, the animation always scrolls forward to reach the target item, even if the item is closer in the backward direction.
+当 [CarouselView.infinite] 为 true 时，即使目标项目在反方向上更近，动画也总是向前滚动以到达目标项目。
 
-Does nothing if the carousel is not attached to this controller.
+如果轮播未与此控制器关联，则此方法不执行任何操作。

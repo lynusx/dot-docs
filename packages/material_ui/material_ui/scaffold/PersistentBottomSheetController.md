@@ -3,8 +3,8 @@ title: PersistentBottomSheetController
 slug: PersistentBottomSheetController-class
 ---
 
-A [ScaffoldFeatureController] for standard bottom sheets.
+标准底部工作表（bottom sheet）的 [ScaffoldFeatureController]。
 
-This is the type of objects returned by [ScaffoldState.showBottomSheet].
+这是 [ScaffoldState.showBottomSheet] 返回对象的类型。
 
-This controller is used to display both standard and persistent bottom sheets. A bottom sheet is only persistent if it is set as the [Scaffold.bottomSheet].
+此控制器用于显示标准底部工作表和持久性底部工作表。只有当底部工作表被设置为 [Scaffold.bottomSheet] 时，它才是持久性的。

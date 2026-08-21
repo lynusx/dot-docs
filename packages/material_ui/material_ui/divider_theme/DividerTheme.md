@@ -3,7 +3,7 @@ title: DividerTheme
 slug: DividerTheme-class
 ---
 
-An inherited widget that defines the configuration for [Divider]s, [VerticalDivider]s, dividers between [ListTile]s, and dividers between rows in [DataTable]s in this widget's subtree.
+一个继承组件（inherited widget），用于为其组件子树中的 [Divider]、[VerticalDivider]、[ListTile] 之间的分隔线以及 [DataTable] 行之间的分隔线定义配置。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ const DividerTheme({
 })
 ```
 
-Creates a divider theme that controls the configurations for [Divider]s, [VerticalDivider]s, dividers between [ListTile]s, and dividers between rows in [DataTable]s in its widget subtree.
+创建一个分隔线主题，用于控制其组件子树中 [Divider]、[VerticalDivider]、[ListTile] 之间的分隔线以及 [DataTable] 行之间分隔线的配置。
 
 ## 静态方法
 
@@ -27,11 +27,11 @@ Creates a divider theme that controls the configurations for [Divider]s, [Vertic
 DividerThemeData of(BuildContext context)
 ```
 
-The closest instance of this class's [data] value that encloses the given context.
+包含给定 context 的最近实例的 [data] 值。
 
-If there is no ancestor, it returns [ThemeData.dividerTheme]. Applications can assume that the returned value will not be null.
+如果没有祖先节点，则返回 [ThemeData.dividerTheme]。应用程序可以假定返回值不会为 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DividerThemeData theme = DividerTheme.of(context);
@@ -41,4 +41,4 @@ DividerThemeData theme = DividerTheme.of(context);
 
 ### data
 
-The properties for descendant [Divider]s, [VerticalDivider]s, dividers between [ListTile]s, and dividers between rows in [DataTable]s.
+后代 [Divider]、[VerticalDivider]、[ListTile] 之间的分隔线以及 [DataTable] 行之间分隔线的属性。

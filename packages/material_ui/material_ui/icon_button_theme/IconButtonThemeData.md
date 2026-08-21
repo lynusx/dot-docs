@@ -3,18 +3,18 @@ title: IconButtonThemeData
 slug: IconButtonThemeData-class
 ---
 
-A [ButtonStyle] that overrides the default appearance of [IconButton]s when it's used with the [IconButton], the [IconButtonTheme] or the overall [Theme]'s [ThemeData.iconButtonTheme].
+一个 [ButtonStyle],在与 [IconButton]、[IconButtonTheme] 或整体 [Theme] 的 [ThemeData.iconButtonTheme] 配合使用时,覆盖 [IconButton] 的默认外观。
 
-The [IconButton] will be affected by [IconButtonTheme] and [IconButtonThemeData] only if [ThemeData.useMaterial3] is set to true; otherwise, [IconTheme] will be used.
+只有当 [ThemeData.useMaterial3] 设为 true 时,[IconButton] 才会受 [IconButtonTheme] 和 [IconButtonThemeData] 影响;否则将使用 [IconTheme]。
 
-The [style]'s properties override [IconButton]'s default style. Only the style's non-null property values or resolved non-null [WidgetStateProperty] values are used.
+[style] 的属性会覆盖 [IconButton] 的默认样式。只有该样式中非 null 的属性值,或解析后为非 null 的 [WidgetStateProperty] 值,才会被使用。
 
-See also:
+另请参阅:
 
-- [IconButtonTheme], the theme which is configured with this class.
-- [IconButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with [IconButton]'s defaults.
-- [WidgetStateProperty.resolve], "resolve" a material state property to a simple value based on a set of [WidgetState]s.
-- [ThemeData.iconButtonTheme], which can be used to override the default [ButtonStyle] for [IconButton]s below the overall [Theme].
+- [IconButtonTheme],使用此类进行配置的主题。
+- [IconButton.styleFrom],将简单的值转换为与 [IconButton] 默认值一致的 [ButtonStyle]。
+- [WidgetStateProperty.resolve],根据一组 [WidgetState] 将 Material 状态属性"解析"为一个简单的值。
+- [ThemeData.iconButtonTheme],可用于覆盖整体 [Theme] 下 [IconButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -24,9 +24,9 @@ See also:
 const IconButtonThemeData({ButtonStyle? style})
 ```
 
-Creates a [IconButtonThemeData].
+创建一个 [IconButtonThemeData]。
 
-The [style] may be null.
+[style] 可以为 null。
 
 ## 静态方法
 
@@ -40,14 +40,14 @@ IconButtonThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two icon button themes.
+在两个图标按钮主题之间进行线性插值。
 
 ## 实例属性
 
 ### style
 
-Overrides for [IconButton]'s default style if [ThemeData.useMaterial3] is set to true.
+当 [ThemeData.useMaterial3] 设为 true 时,覆盖 [IconButton] 的默认样式。
 
-Non-null properties or non-null resolved [WidgetStateProperty] values override the default [ButtonStyle] in [IconButton].
+非 null 的属性,或解析后为非 null 的 [WidgetStateProperty] 值,会覆盖 [IconButton] 中的默认 [ButtonStyle]。
 
-If [style] is null, then this theme doesn't override anything.
+如果 [style] 为 null,则此主题不会覆盖任何内容。

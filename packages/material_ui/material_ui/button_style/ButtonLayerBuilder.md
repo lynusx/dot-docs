@@ -12,6 +12,7 @@ typedef ButtonLayerBuilder =
     )
 ```
 
-The type for [ButtonStyle.backgroundBuilder] and [ButtonStyle.foregroundBuilder].
+[ButtonStyle.backgroundBuilder] 和 [ButtonStyle.foregroundBuilder] 的类型。
 
-The [states] parameter is the button's current pressed/hovered/etc state. The [child] is typically a descendant of the returned widget.
+[states] 参数是按钮当前的按下/悬停等状态。[child] 通常是返回组件的后代组件。
+</content>

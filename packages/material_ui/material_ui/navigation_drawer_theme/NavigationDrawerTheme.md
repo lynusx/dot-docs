@@ -3,13 +3,13 @@ title: NavigationDrawerTheme
 slug: NavigationDrawerTheme-class
 ---
 
-An inherited widget that defines visual properties for [NavigationDrawer]s and [NavigationDestination]s in this widget's subtree.
+一个继承组件,用于为其组件子树中的 [NavigationDrawer] 和 [NavigationDestination] 定义视觉属性。
 
-Values specified here are used for [NavigationDrawer] properties that are not given an explicit non-null value.
+此处指定的值将用于未被显式赋予非 null 值的 [NavigationDrawer] 属性。
 
-See also:
+另请参阅:
 
-- [ThemeData.navigationDrawerTheme], which describes the [NavigationDrawerThemeData] in the overall theme for the application.
+- [ThemeData.navigationDrawerTheme],描述应用整体主题中的 [NavigationDrawerThemeData]。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ const NavigationDrawerTheme({
 })
 ```
 
-Creates a navigation rail theme that controls the [NavigationDrawerThemeData] properties for a [NavigationDrawer].
+创建一个导航栏主题,用于控制 [NavigationDrawer] 的 [NavigationDrawerThemeData] 属性。
 
 ## 静态方法
 
@@ -33,11 +33,11 @@ Creates a navigation rail theme that controls the [NavigationDrawerThemeData] pr
 NavigationDrawerThemeData of(BuildContext context)
 ```
 
-Retrieves the [NavigationDrawerThemeData] from the closest ancestor [NavigationDrawerTheme].
+从最近的祖先 [NavigationDrawerTheme] 获取 [NavigationDrawerThemeData]。
 
-If there is no enclosing [NavigationDrawerTheme] widget, then [ThemeData.navigationDrawerTheme] is used.
+如果没有外层的 [NavigationDrawerTheme] 组件,则使用 [ThemeData.navigationDrawerTheme]。
 
-Typical usage is as follows:
+典型用法如下:
 
 ```dart
 NavigationDrawerThemeData theme = NavigationDrawerTheme.of(context);
@@ -47,4 +47,4 @@ NavigationDrawerThemeData theme = NavigationDrawerTheme.of(context);
 
 ### data
 
-Specifies the background color, label text style, icon theme, and label type values for descendant [NavigationDrawer] widgets.
+为后代 [NavigationDrawer] 组件指定背景颜色、标签文本样式、图标主题和标签类型值。

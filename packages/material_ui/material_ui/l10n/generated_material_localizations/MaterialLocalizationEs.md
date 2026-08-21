@@ -3,7 +3,7 @@ title: MaterialLocalizationEs
 slug: MaterialLocalizationEs-class
 ---
 
-The translations for Spanish Castilian (`es`).
+西班牙语（卡斯蒂利亚语）（`es`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEs({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian.
+创建西班牙语（卡斯蒂利亚语）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

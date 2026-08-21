@@ -3,7 +3,7 @@ title: MaterialLocalizationTr
 slug: MaterialLocalizationTr-class
 ---
 
-The translations for Turkish (`tr`).
+土耳其语（`tr`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationTr({
 })
 ```
 
-Create an instance of the translation bundle for Turkish.
+创建土耳其语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

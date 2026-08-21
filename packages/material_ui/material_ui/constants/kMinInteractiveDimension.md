@@ -3,11 +3,11 @@ title: kMinInteractiveDimension
 slug: kMinInteractiveDimension-variable
 ---
 
-The minimum dimension of any interactive region according to Material guidelines.
+根据 Material 规范，任何可交互区域的最小尺寸。
 
-This is used to avoid small regions that are hard for the user to interact with. It applies to both dimensions of a region, so a square of size kMinInteractiveDimension x kMinInteractiveDimension is the smallest acceptable region that should respond to gestures.
+这用于避免出现用户难以交互的过小区域。它同时适用于区域的两个维度，因此边长为 kMinInteractiveDimension × kMinInteractiveDimension 的正方形是应响应手势的最小可接受区域。
 
-See also:
+另请参阅：
 
 - [kMinInteractiveDimensionCupertino]
-- The Material spec on touch targets at <https://material.io/design/usability/accessibility.html#layout-typography>.
+- Material 关于触摸目标的规范：<https://material.io/design/usability/accessibility.html#layout-typography>。

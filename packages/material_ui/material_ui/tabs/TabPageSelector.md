@@ -3,13 +3,13 @@ title: TabPageSelector
 slug: TabPageSelector-class
 ---
 
-Uses [TabPageSelectorIndicator] to display a row of small circular indicators, one per tab.
+使用 [TabPageSelectorIndicator] 显示一行小圆形指示器，每个标签对应一个。
 
-Learn more about [TabPageSelector] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=Q628ue9Cq7U).
+可以在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=Q628ue9Cq7U)上进一步了解 [TabPageSelector]。
 
-The selected tab's indicator is highlighted. Often used in conjunction with a [TabBarView].
+被选中标签的指示器会高亮显示。通常与 [TabBarView] 搭配使用。
 
-If a [TabController] is not provided, then there must be a [DefaultTabController] ancestor.
+如果未提供 [TabController]，则祖先节点中必须有一个 [DefaultTabController]。
 
 ## 构造函数
 
@@ -26,34 +26,34 @@ const TabPageSelector({
 })
 ```
 
-Creates a compact widget that indicates which tab has been selected.
+创建一个用于指示当前选中标签的紧凑型组件。
 
 ## 实例属性
 
 ### borderStyle
 
-The indicator circle's border style.
+指示器圆形的边框样式。
 
-Defaults to [BorderStyle.solid] if value is not specified.
+如果未指定值，默认使用 [BorderStyle.solid]。
 
 ### color
 
-The indicator circle's fill color for unselected pages.
+未选中页面对应指示器圆形的填充颜色。
 
-If this parameter is null, then the indicator is filled with [Colors.transparent].
+如果此参数为 null，则指示器使用 [Colors.transparent] 填充。
 
 ### controller
 
-This widget's selection and animation state.
+此组件的选中状态和动画状态。
 
-If [TabController] is not provided, then the value of [DefaultTabController.of] will be used.
+如果未提供 [TabController]，则使用 [DefaultTabController.of] 的值。
 
 ### indicatorSize
 
-The indicator circle's diameter (the default value is 12.0).
+指示器圆形的直径（默认值为 12.0）。
 
 ### selectedColor
 
-The indicator circle's fill color for selected pages and border color for all indicator circles.
+选中页面对应指示器圆形的填充颜色，以及所有指示器圆形的边框颜色。
 
-If this parameter is null, then the indicator is filled with the theme's [ColorScheme.secondary].
+如果此参数为 null，则指示器使用主题的 [ColorScheme.secondary] 填充。

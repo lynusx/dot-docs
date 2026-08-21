@@ -3,9 +3,9 @@ title: Adaptation
 slug: Adaptation-class
 ---
 
-Defines a customized theme for components with an `adaptive` factory constructor.
+为带有 `adaptive` 工厂构造函数的组件定义一个自定义主题。
 
-Currently, only [Switch.adaptive] supports this class.
+目前只有 [Switch.adaptive] 支持此类。
 
 ## 构造函数
 
@@ -15,14 +15,14 @@ Currently, only [Switch.adaptive] supports this class.
 const Adaptation()
 ```
 
-Creates an [Adaptation].
+创建一个 [Adaptation]。
 
 ## 实例属性
 
 ### type
 
-no setter
-The adaptation's type.
+无 setter
+此适配（adaptation）的类型。
 
 ## 实例方法
 
@@ -32,13 +32,13 @@ The adaptation's type.
 T adapt(ThemeData theme, T defaultValue)
 ```
 
-Typically, this is overridden to return an instance of a custom component ThemeData class, like [SwitchThemeData], instead of the defaultValue.
+通常会重写此方法，使其返回一个自定义组件 ThemeData 类的实例（例如 [SwitchThemeData]），而不是返回 defaultValue。
 
-Factory constructors that support adaptations - currently only [Switch.adaptive] - look for a type-specific adaptation in [ThemeData.adaptationMap] when computing their effective default component theme. If a matching adaptation is not found, the component may choose to use a default adaptation. For example, the [Switch.adaptive] component uses an empty [SwitchThemeData] if a matching adaptation is not found, for the sake of backwards compatibility.
+支持适配（adaptation）的工厂构造函数——目前只有 [Switch.adaptive]——在计算其有效的默认组件主题时，会在 [ThemeData.adaptationMap] 中查找特定类型的适配。如果没有找到匹配的适配，组件可以选择使用默认适配。例如，出于向后兼容的考虑，[Switch.adaptive] 组件在找不到匹配适配时会使用一个空的 [SwitchThemeData]。
 
 <callout-box>
 
-This sample shows how to create and use subclasses of [Adaptation] that define adaptive [SwitchThemeData]s. The [adapt] method in this example is overridden to only customize cupertino-style switches, but it can also be used to customize any other platforms.
+此示例展示了如何创建并使用定义了自适应 [SwitchThemeData] 的 [Adaptation] 子类。示例中重写的 [adapt] 方法只会自定义 Cupertino 风格的开关，但它同样可以用于自定义其他任何平台。
 
 {@macro material_ui.dartpad_guide}
 

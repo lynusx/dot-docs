@@ -3,45 +3,45 @@ title: DataTableSource
 slug: DataTableSource-class
 ---
 
-A data source for obtaining row data for [PaginatedDataTable] objects.
+用于为 [PaginatedDataTable] 对象获取行数据的数据源。
 
-A data table source provides two main pieces of information:
+数据表数据源提供两项主要信息：
 
-- The number of rows in the data table ([rowCount]).
-- The data for each row (indexed from `0` to `rowCount - 1`).
+- 数据表中的行数（[rowCount]）。
+- 每一行的数据（索引从 `0` 到 `rowCount - 1`）。
 
-It also provides a listener API ([addListener]/[removeListener]) so that consumers of the data can be notified when it changes. When the data changes, call [notifyListeners] to send the notifications.
+它还提供了一个监听器 API（[addListener]/[removeListener]），以便数据的使用方在数据发生变化时收到通知。当数据发生变化时，调用 [notifyListeners] 发送通知。
 
-DataTableSource objects are expected to be long-lived, not recreated with each build.
+DataTableSource 对象应当是长期存在的，而不是随每次构建重新创建。
 
-If a [DataTableSource] is used with a [PaginatedDataTable] that supports sortable columns (see [DataColumn.onSort] and [PaginatedDataTable.sortColumnIndex]), the rows reported by the data source must be reported in the sorted order.
+如果 [DataTableSource] 与支持可排序列的 [PaginatedDataTable] 一起使用（参阅 [DataColumn.onSort] 和 [PaginatedDataTable.sortColumnIndex]），则数据源报告的行必须按排序后的顺序报告。
 
 ## 实例属性
 
 ### isRowCountApproximate
 
 no setter
-Called to establish if [rowCount] is a precise number or might be an over-estimate. If this returns true (i.e. the count is approximate), and then later the exact number becomes available, then call [notifyListeners].
+用于确定 [rowCount] 是精确数字还是可能偏高的估计值。如果返回 true（即行数是近似值），且之后确切数字变得可用，则调用 [notifyListeners]。
 
 ### rowCount
 
 no setter
-Called to obtain the number of rows to tell the user are available.
+用于获取要告知用户的可用行数。
 
-If [isRowCountApproximate] is false, then this must be an accurate number, and [getRow] must return a non-null value for all indices in the range 0 to one less than the row count.
+如果 [isRowCountApproximate] 为 false，则此值必须是准确数字，并且 [getRow] 必须为 0 到行数减 1 范围内的所有索引返回非空值。
 
-If [isRowCountApproximate] is true, then the user will be allowed to attempt to display rows up to this [rowCount], and the display will indicate that the count is approximate. The row count should therefore be greater than the actual number of rows if at all possible.
+如果 [isRowCountApproximate] 为 true，则允许用户尝试显示的行数最多可达此 [rowCount]，且界面会指示该数字为近似值。因此，如果可能的话，行数应大于实际的行数。
 
-If the row count changes, call [notifyListeners].
+如果行数发生变化，调用 [notifyListeners]。
 
 ### selectedRowCount
 
 no setter
-Called to obtain the number of rows that are currently selected.
+用于获取当前已选中的行数。
 
-If the selected row count changes, call [notifyListeners].
+如果选中的行数发生变化，调用 [notifyListeners]。
 
-Selected rows are those whose [DataRow.selected] property is set to true.
+已选中的行是指 [DataRow.selected] 属性被设为 true 的行。
 
 ## 实例方法
 
@@ -51,12 +51,13 @@ Selected rows are those whose [DataRow.selected] property is set to true.
 DataRow? getRow(int index)
 ```
 
-Called to obtain the data about a particular row.
+用于获取某一特定行的数据。
 
-Rows should be keyed so that state can be maintained when the data source is sorted (e.g. in response to [DataColumn.onSort]). Keys should be consistent for a given [DataRow] regardless of the sort order (i.e. the key represents the data's identity, not the row position).
+行应当带有键，以便在数据源被排序时（例如响应 [DataColumn.onSort]）能保持状态。对于给定的 [DataRow]，无论排序顺序如何，键都应保持一致（即键代表数据的身份，而非行的位置）。
 
-The [DataRow.byIndex] constructor provides a convenient way to construct [DataRow] objects for this method's purposes without having to worry about independently keying each row. The index passed to that constructor is the index of the underlying data, which is different than the `index` parameter for [getRow], which represents the _sorted_ position.
+[DataRow.byIndex] 构造函数提供了一种便捷方式，可为此方法的用途构造 [DataRow] 对象，而无需单独为每一行设置键。传给该构造函数的索引是底层数据的索引，这与传给 [getRow] 的 `index` 参数不同——后者代表的是*排序后*的位置。
 
-If the given index does not correspond to a row, or if no data is yet available for a row, then return null. The row will be left blank and a loading indicator will be displayed over the table. Once data is available or once it is firmly established that the row index in question is beyond the end of the table, call [notifyListeners]. (See [rowCount].)
+如果给定的索引没有对应的行，或者某一行尚无可用数据，则返回 null。该行会留空，并在表格上方显示加载指示器。一旦数据可用，或一旦确定该行索引已超出表格末尾，则调用 [notifyListeners]（参阅 [rowCount]）。
 
-If the underlying data changes, call [notifyListeners].
+如果底层数据发生变化，调用 [notifyListeners]。
+</content>

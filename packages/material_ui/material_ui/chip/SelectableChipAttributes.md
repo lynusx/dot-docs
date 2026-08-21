@@ -3,44 +3,44 @@ title: SelectableChipAttributes
 slug: SelectableChipAttributes-class
 ---
 
-An interface for Material Design chips that can be selected.
+一个接口，用于可以被选中的 Material Design 纸片。
 
-The defaults mentioned in the documentation for each attribute are what the implementing classes typically use for defaults (but this class doesn't provide or enforce them).
+各属性文档中提到的默认值是实现类通常采用的默认值（但此类本身不提供也不强制这些默认值）。
 
-See also:
+另请参阅：
 
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
+- [InputChip]，一种以紧凑形式表示复杂信息的纸片，例如实体（人物、地点或事物）或会话文本。
+- [ChoiceChip]，允许从一组选项中进行单选。选择型纸片包含相关的描述文字或分类。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
 - <https://material.io/design/components/chips.html>
 
 ## 实例属性
 
 ### avatarBorder
 
-no setter
-The shape of the translucent highlight painted over the avatar when the [selected] property is true.
+无设置器
+当 [selected] 属性为 true 时，绘制在头像上方的半透明高亮区域的形状。
 
-Only the outer path of the shape is used.
+仅使用该形状的外部路径。
 
-Defaults to [CircleBorder].
+默认为 [CircleBorder]。
 
 ### onSelected
 
-no setter
-Called when the chip should change between selected and de-selected states.
+无设置器
+当纸片需要在选中和取消选中状态之间切换时调用。
 
-When the chip is tapped, then the [onSelected] callback, if set, will be applied to `!selected` (see [selected]).
+当用户点击纸片时，如果设置了 [onSelected] 回调，会以 `!selected` 作为参数调用它（参见 [selected]）。
 
-The chip passes the new value to the callback but does not actually change state until the parent widget rebuilds the chip with the new value.
+纸片会把新值传给该回调，但不会立即改变状态，直到父组件用新值重建该纸片。
 
-The callback provided to [onSelected] should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt.
+传给 [onSelected] 的回调应通过 [State.setState] 方法更新父级 [StatefulWidget] 的状态，从而使父组件得以重建。
 
-The [onSelected] and [TappableChipAttributes.onPressed] callbacks must not both be specified at the same time.
+不能同时指定 [onSelected] 和 [TappableChipAttributes.onPressed] 回调。
 
 <callout-box>
 
-A [StatefulWidget] that illustrates use of onSelected in an [InputChip].
+以下 [StatefulWidget] 展示了在 [InputChip] 中使用 onSelected 的方式。
 
 ```dart
 class Wood extends StatefulWidget {
@@ -72,37 +72,37 @@ class WoodState extends State<Wood> {
 
 ### pressElevation
 
-no setter
-Elevation to be applied on the chip relative to its parent during the press motion.
+无设置器
+按下过程中，相对于父组件应用在纸片上的高度。
 
-This controls the size of the shadow below the chip.
+用于控制纸片下方阴影的大小。
 
-Defaults to 8. The value is always non-negative.
+默认为 8。该值始终为非负数。
 
 ### selected
 
-no setter
-Whether or not this chip is selected.
+无设置器
+此纸片是否被选中。
 
-If [onSelected] is not null, this value will be used to determine if the select check mark will be shown or not.
+如果 [onSelected] 非空，此值将用于决定是否显示选中对勾标记。
 
-Defaults to false.
+默认为 false。
 
 ### selectedColor
 
-no setter
-Color to be used for the chip's background, indicating that it is selected.
+无设置器
+用于纸片背景的颜色，表示其已被选中。
 
-The chip is selected when [selected] is true.
+当 [selected] 为 true 时，该纸片处于选中状态。
 
 ### selectedShadowColor
 
-no setter
-Color of the chip's shadow when the elevation is greater than 0 and the chip is selected.
+无设置器
+当高度大于 0 且纸片被选中时，纸片阴影的颜色。
 
-The default is [Colors.black].
+默认值为 [Colors.black]。
 
 ### tooltip
 
-no setter
-Tooltip string to be used for the body area (where the label and avatar are) of the chip.
+无设置器
+用于纸片主体区域（标签和头像所在的区域）的工具提示字符串。

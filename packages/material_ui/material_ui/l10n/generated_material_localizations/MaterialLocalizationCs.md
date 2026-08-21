@@ -3,7 +3,7 @@ title: MaterialLocalizationCs
 slug: MaterialLocalizationCs-class
 ---
 
-The translations for Czech (`cs`).
+捷克语（`cs`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationCs({
 })
 ```
 
-Create an instance of the translation bundle for Czech.
+创建捷克语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

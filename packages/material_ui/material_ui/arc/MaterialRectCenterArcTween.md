@@ -3,17 +3,17 @@ title: MaterialRectCenterArcTween
 slug: MaterialRectCenterArcTween-class
 ---
 
-A [Tween] that interpolates a [Rect] by moving it along a circular arc from [begin]'s [Rect.center] to [end]'s [Rect.center] while interpolating the rectangle's width and height.
+一个 [Tween]，通过让 [Rect] 沿圆弧从 [begin] 的 [Rect.center] 移动到 [end] 的 [Rect.center]，同时对矩形的宽度和高度进行插值。
 
-The arc that defines that center of the interpolated rectangle as it morphs from [begin] to [end] is a [MaterialPointArcTween].
+在矩形从 [begin] 变形到 [end] 的过程中，定义其插值中心所沿路径的是一个 [MaterialPointArcTween]。
 
-See also:
+另请参阅：
 
-- [MaterialRectArcTween], A [Tween] that interpolates a [Rect] by having its opposite corners follow circular arcs.
-- [Tween], for a discussion on how to use interpolation objects.
-- [MaterialPointArcTween], the analog for [Offset] interpolation.
-- [RectTween], which does a linear rectangle interpolation.
-- [Hero.createRectTween], which can be used to specify the tween that defines a hero's path.
+- [MaterialRectArcTween]，一个 [Tween]，通过让 [Rect] 的对角沿圆弧移动来对其进行插值。
+- [Tween]，了解如何使用插值对象。
+- [MaterialPointArcTween]，对 [Offset] 进行插值的对应类。
+- [RectTween]，执行线性矩形插值。
+- [Hero.createRectTween]，可用于指定定义 Hero 动画路径的 tween。
 
 ## 构造函数
 
@@ -23,13 +23,13 @@ See also:
 MaterialRectCenterArcTween({super.begin, super.end})
 ```
 
-Creates a [Tween] for animating [Rect]s along a circular arc.
+创建一个用于沿圆弧对 [Rect] 进行动画处理的 [Tween]。
 
-The [begin] and [end] properties must be non-null before the tween is first used, but the arguments can be null if the values are going to be filled in later.
+在此 tween 首次使用之前，[begin] 和 [end] 属性必须为非空；如果这些值将在之后填入，构造函数的参数可以为 null。
 
 ## 实例属性
 
 ### centerArc
 
 no setter
-If [begin] and [end] are non-null, returns a tween that interpolates along a circular arc between [begin]'s [Rect.center] and [end]'s [Rect.center].
+如果 [begin] 和 [end] 均为非空，则返回一个 tween，沿 [begin] 的 [Rect.center] 与 [end] 的 [Rect.center] 之间的圆弧进行插值。

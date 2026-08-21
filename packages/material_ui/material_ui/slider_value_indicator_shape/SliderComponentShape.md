@@ -3,21 +3,21 @@ title: SliderComponentShape
 slug: SliderComponentShape-class
 ---
 
-Base class for slider thumb, thumb overlay, and value indicator shapes.
+滑块滑钮、滑钮 overlay 及值指示器形状的基类。
 
-Create a subclass of this if you would like a custom shape.
+如果需要自定义形状，可创建此类的子类。
 
-All shapes are painted to the same canvas and ordering is important. The overlay is painted first, then the value indicator, then the thumb.
+所有形状都绘制在同一个画布上，绘制顺序很重要：先绘制 overlay，再绘制值指示器，最后绘制滑钮。
 
-The thumb painting can be skipped by specifying [noThumb] for [SliderThemeData.thumbShape].
+可以通过为 [SliderThemeData.thumbShape] 指定 [noThumb] 来跳过滑钮的绘制。
 
-The overlay painting can be skipped by specifying [noOverlay] for [SliderThemeData.overlayShape].
+可以通过为 [SliderThemeData.overlayShape] 指定 [noOverlay] 来跳过 overlay 的绘制。
 
-See also:
+另请参阅：
 
-- [RoundSliderThumbShape], which is the default [Slider]'s thumb shape that paints a solid circle.
-- [RoundSliderOverlayShape], which is the default [Slider] and [RangeSlider]'s overlay shape that paints a transparent circle.
-- [PaddleSliderValueIndicatorShape], which is the default [Slider]'s value indicator shape that paints a custom path with text in it.
+- [RoundSliderThumbShape]，[Slider] 默认的滑钮形状，绘制一个实心圆。
+- [RoundSliderOverlayShape]，[Slider] 和 [RangeSlider] 默认的 overlay 形状，绘制一个透明圆。
+- [PaddleSliderValueIndicatorShape]，[Slider] 默认的值指示器形状，绘制一个内含文本的自定义路径。
 
 ## 构造函数
 
@@ -27,25 +27,25 @@ See also:
 const SliderComponentShape()
 ```
 
-This abstract const constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+此抽象 const 构造函数使子类能够提供 const 构造函数，从而可在 const 表达式中使用。
 
 ## 静态属性
 
 ### noOverlay
 
-Special instance of [SliderComponentShape] to skip the overlay drawing.
+[SliderComponentShape] 的一个特殊实例，用于跳过 overlay 的绘制。
 
-See also:
+另请参阅：
 
-- [SliderThemeData.overlayShape], which is the shape that the [Slider] uses when painting the overlay.
+- [SliderThemeData.overlayShape]，[Slider] 绘制 overlay 时所使用的形状。
 
 ### noThumb
 
-Special instance of [SliderComponentShape] to skip the thumb drawing.
+[SliderComponentShape] 的一个特殊实例，用于跳过滑钮的绘制。
 
-See also:
+另请参阅：
 
-- [SliderThemeData.thumbShape], which is the shape that the [Slider] uses when painting the thumb.
+- [SliderThemeData.thumbShape]，[Slider] 绘制滑钮时所使用的形状。
 
 ## 实例方法
 
@@ -55,7 +55,7 @@ See also:
 Size getPreferredSize(bool isEnabled, bool isDiscrete)
 ```
 
-Returns the preferred size of the shape, based on the given conditions.
+根据给定条件返回该形状的首选尺寸。
 
 ### paint
 
@@ -76,44 +76,44 @@ void paint(
 })
 ```
 
-Paints the shape, taking into account the state passed to it.
+绘制该形状，同时考虑传入的状态。
 
 {@template material_ui.SliderComponentShape.paint.context}
-The `context` argument is the same as the one that includes the [Slider]'s render box.
+`context` 参数与包含 [Slider] render box 的那个参数相同。
 {@endtemplate}
 
 {@template material_ui.SliderComponentShape.paint.center}
-The `center` argument is the offset for where this shape's center should be painted. This offset is relative to the origin of the [context] canvas.
+`center` 参数是该形状中心应绘制的位置偏移量，该偏移量相对于 [context] 画布的原点。
 {@endtemplate}
 
-The `activationAnimation` argument is an animation triggered when the user begins to interact with the slider. It reverses when the user stops interacting with the slider.
+`activationAnimation` 参数是一个在用户开始与滑块交互时触发的动画，当用户停止与滑块交互时会反向播放。
 
 {@template material_ui.SliderComponentShape.paint.enableAnimation}
-The `enableAnimation` argument is an animation triggered when the [Slider] is enabled, and it reverses when the slider is disabled. The [Slider] is enabled when [Slider.onChanged] is not null. Use this to paint intermediate frames for this shape when the slider changes enabled state.
+`enableAnimation` 参数是一个在 [Slider] 启用时触发的动画，当滑块被禁用时会反向播放。当 [Slider.onChanged] 不为 null 时，[Slider] 处于启用状态。可用它在滑块启用状态发生变化时，为该形状绘制过渡帧。
 {@endtemplate}
 
 {@template material_ui.SliderComponentShape.paint.isDiscrete}
-The `isDiscrete` argument is true if [Slider.divisions] is non-null. When true, the slider will render tick marks on top of the track.
+如果 [Slider.divisions] 非空，则 `isDiscrete` 参数为 true。为 true 时，滑块会在轨道上方渲染刻度。
 {@endtemplate}
 
-If the `labelPainter` argument is non-null, then [TextPainter.paint] should be called on the `labelPainter` with the location that the label should appear. If the `labelPainter` argument is null, then no label was supplied to the [Slider].
+如果 `labelPainter` 参数非空，则应在 `labelPainter` 上调用 [TextPainter.paint]，并传入标签应出现的位置。如果 `labelPainter` 参数为 null，则表示未向 [Slider] 提供标签。
 
 {@template material_ui.SliderComponentShape.paint.parentBox}
-The `parentBox` argument is the [RenderBox] of the [Slider]. Its attributes, such as size, can be used to assist in painting this shape.
+`parentBox` 参数是 [Slider] 的 [RenderBox]，其尺寸等属性可用于辅助绘制该形状。
 {@endtemplate}
 
 {@template material_ui.SliderComponentShape.paint.sliderTheme}
-the `sliderTheme` argument is the theme assigned to the [Slider] that this shape belongs to.
+`sliderTheme` 参数是分配给该形状所属 [Slider] 的主题。
 {@endtemplate}
 
-The `textDirection` argument can be used to determine how any extra text or graphics (besides the text painted by the `labelPainter`) should be positioned. The `labelPainter` already has the [textDirection] set.
+`textDirection` 参数可用于确定除 `labelPainter` 绘制的文本之外，其他任何额外文本或图形应如何定位。`labelPainter` 已经设置了 [textDirection]。
 
-The `value` argument is the current parametric value (from 0.0 to 1.0) of the slider.
+`value` 参数是滑块当前的参数化取值（0.0 到 1.0 之间）。
 
 {@template material_ui.SliderComponentShape.paint.textScaleFactor}
-The `textScaleFactor` argument can be used to determine whether the component should paint larger or smaller, depending on whether [textScaleFactor] is greater than 1 for larger, and between 0 and 1 for smaller. It's usually computed from [MediaQueryData.textScaler].
+`textScaleFactor` 参数可用于确定该组件应绘制得更大还是更小：大于 1 时绘制得更大，介于 0 和 1 之间时绘制得更小。它通常根据 [MediaQueryData.textScaler] 计算得出。
 {@endtemplate}
 
 {@template material_ui.SliderComponentShape.paint.sizeWithOverflow}
-The `sizeWithOverflow` argument can be used to determine the bounds the drawing of the components that are outside of the regular slider bounds. It's the size of the box, whose center is aligned with the slider's bounds, that the value indicators must be drawn within. Typically, it is bigger than the slider.
+`sizeWithOverflow` 参数可用于确定超出常规滑块边界的组件绘制边界。它是一个盒子的尺寸，该盒子的中心与滑块边界对齐，值指示器必须绘制在这个盒子范围内。通常它会比滑块本身更大。
 {@endtemplate}

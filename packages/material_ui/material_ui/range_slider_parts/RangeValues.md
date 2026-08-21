@@ -3,9 +3,9 @@ title: RangeValues
 slug: RangeValues-class
 ---
 
-Object for representing range slider thumb values.
+用于表示范围滑块滑块值的对象。
 
-This object is passed into [RangeSlider.values] to set its values, and it is emitted in [RangeSlider.onChanged], [RangeSlider.onChangeStart], and [RangeSlider.onChangeEnd] when the values change.
+此对象传入 [RangeSlider.values] 以设置其值,并在值发生变化时通过 [RangeSlider.onChanged]、[RangeSlider.onChangeStart] 和 [RangeSlider.onChangeEnd] 发出。
 
 ## 构造函数
 
@@ -15,18 +15,18 @@ This object is passed into [RangeSlider.values] to set its values, and it is emi
 const RangeValues(double start, double end)
 ```
 
-Creates pair of start and end values.
+创建一对起始值和结束值。
 
 ## 实例属性
 
 ### end
 
-The value of the end thumb.
+结束滑块的值。
 
-For LTR text direction, the end is the right thumb, and for RTL text direction, the end is the left thumb.
+在从左到右(LTR)文本方向下,结束滑块是右侧的滑块;在从右到左(RTL)文本方向下,结束滑块是左侧的滑块。
 
 ### start
 
-The value of the start thumb.
+起始滑块的值。
 
-For LTR text direction, the start is the left thumb, and for RTL text direction, the start is the right thumb.
+在从左到右(LTR)文本方向下,起始滑块是左侧的滑块;在从右到左(RTL)文本方向下,起始滑块是右侧的滑块。

@@ -3,14 +3,14 @@ title: RectangularSliderValueIndicatorShape
 slug: RectangularSliderValueIndicatorShape-class
 ---
 
-The default shape of a [Slider]'s value indicator.
+[Slider] 值指示器的默认形状。
 
-![A slider widget, consisting of 5 divisions and showing the rectangular slider value indicator shape.](https://flutter.github.io/assets-for-api-docs/assets/material/rectangular_slider_value_indicator_shape.png)
+![一个滑块组件，包含 5 个分段，展示了矩形滑块值指示器形状。](https://flutter.github.io/assets-for-api-docs/assets/material/rectangular_slider_value_indicator_shape.png)
 
-See also:
+另请参阅：
 
-- [Slider], which includes a value indicator defined by this shape.
-- [SliderTheme], which can be used to configure the slider value indicator of all sliders in a widget subtree.
+- [Slider]，其中包含此形状所定义的值指示器。
+- [SliderTheme]，可用于配置组件子树中所有滑块的值指示器。
 
 ## 构造函数
 
@@ -20,4 +20,4 @@ See also:
 const RectangularSliderValueIndicatorShape()
 ```
 
-Create a slider value indicator that resembles a rectangular tooltip.
+创建一个外观类似矩形提示框的滑块值指示器。

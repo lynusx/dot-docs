@@ -3,9 +3,9 @@ title: kMaterialEdges
 slug: kMaterialEdges-variable
 ---
 
-The border radii used by the various kinds of material in Material Design.
+Material Design 中各种 Material 所使用的边框半径。
 
-See also:
+另请参阅：
 
 - [MaterialType]
 - [Material]

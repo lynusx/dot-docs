@@ -3,7 +3,7 @@ title: MaterialLocalizationMs
 slug: MaterialLocalizationMs-class
 ---
 
-The translations for Malay (`ms`).
+马来语（`ms`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationMs({
 })
 ```
 
-Create an instance of the translation bundle for Malay.
+创建马来语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

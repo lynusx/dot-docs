@@ -3,7 +3,7 @@ title: MaterialLocalizationDeCh
 slug: MaterialLocalizationDeCh-class
 ---
 
-The translations for German, as used in Switzerland (`de_CH`).
+德语（瑞士使用）（`de_CH`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationDeCh({
 })
 ```
 
-Create an instance of the translation bundle for German, as used in Switzerland.
+创建德语（瑞士使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

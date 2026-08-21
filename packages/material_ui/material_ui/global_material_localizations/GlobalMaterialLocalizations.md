@@ -3,42 +3,42 @@ title: GlobalMaterialLocalizations
 slug: GlobalMaterialLocalizations-class
 ---
 
-Implementation of localized strings for the material widgets using the `intl` package for date and time formatting.
+使用 `intl` 包为 material 组件实现本地化字符串，用于日期和时间格式化。
 
-## Supported languages
+## 支持的语言
 
-This class supports locales with the following [Locale.languageCode]s:
+此类支持具有以下 [Locale.languageCode] 的语言区域：
 
 {@macro flutter.localizations.material.languages}
 
-This list is available programmatically via [kMaterialSupportedLanguages].
+该列表可通过 [kMaterialSupportedLanguages] 以编程方式获取。
 
-## Sample code
+## 示例代码
 
-To include the localizations provided by this class in a [MaterialApp], add [GlobalMaterialLocalizations.delegates] to [MaterialApp.localizationsDelegates], and specify the locales your app supports with [MaterialApp.supportedLocales]:
+要在 [MaterialApp] 中包含此类提供的本地化，需将 [GlobalMaterialLocalizations.delegates] 添加到 [MaterialApp.localizationsDelegates]，并使用 [MaterialApp.supportedLocales] 指定应用支持的语言区域：
 
 ```dart
 const MaterialApp(
   localizationsDelegates: GlobalMaterialLocalizations.delegates,
   supportedLocales: <Locale>[
-    Locale('en', 'US'), // American English
-    Locale('he', 'IL'), // Israeli Hebrew
+    Locale('en', 'US'), // 美式英语
+    Locale('he', 'IL'), // 以色列希伯来语
     // ...
   ],
   // ...
 )
 ```
 
-## Overriding translations
+## 重写翻译
 
-To create a translation that's similar to an existing language's translation but has slightly different strings, subclass the relevant translation directly and then create a [LocalizationsDelegate<MaterialLocalizations>] subclass to define how to load it.
+要创建一个与现有语言的翻译相似、但字符串略有不同的翻译，请直接子类化相应的翻译类，然后创建一个 [LocalizationsDelegate<MaterialLocalizations>] 子类来定义如何加载它。
 
-Avoid subclassing an unrelated language (for example, subclassing [MaterialLocalizationEn] and then passing a non-English `localeName` to the constructor). Doing so will cause confusion for locale-specific behaviors; in particular, translations that use the `localeName` for determining how to pluralize will end up doing invalid things. Subclassing an existing language's translations is only suitable for making small changes to the existing strings. For providing a new language entirely, implement [MaterialLocalizations] directly.
+避免子类化不相关的语言（例如，子类化 [MaterialLocalizationEn] 后向构造函数传入一个非英语的 `localeName`）。这样做会导致特定语言区域行为的混乱，尤其是那些依据 `localeName` 决定复数形式的翻译会出现无效结果。子类化现有语言的翻译只适合对现有字符串做小幅修改。若要完全提供一种全新的语言，请直接实现 [MaterialLocalizations]。
 
-See also:
+另请参阅：
 
-- The Flutter Internationalization Tutorial, <https://flutter.dev/to/internationalization/>.
-- [DefaultMaterialLocalizations], which only provides US English translations.
+- Flutter 国际化教程，<https://flutter.dev/to/internationalization/>。
+- [DefaultMaterialLocalizations]，仅提供美式英语翻译。
 
 ## 构造函数
 
@@ -59,36 +59,36 @@ const GlobalMaterialLocalizations({
 })
 ```
 
-Initializes an object that defines the material widgets' localized strings for the given `locale`.
+初始化一个对象，为给定的 `locale` 定义 material 组件的本地化字符串。
 
-The arguments are used for further runtime localization of data, specifically for selecting plurals, date and time formatting, and number formatting. They correspond to the following values:
+这些参数用于数据的进一步运行时本地化，特别是用于选择复数形式、日期和时间格式化，以及数字格式化。它们分别对应以下值：
 
-1. The string that would be returned by [Intl.canonicalizedLocale] for the locale. 2. The [DateFormat] for [formatYear]. 3. The [DateFormat] for [formatShortDate]. 4. The [DateFormat] for [formatMediumDate]. 5. The [DateFormat] for [formatFullDate]. 6. The [DateFormat] for [formatMonthYear]. 7. The [DateFormat] for [formatShortMonthDay]. 8. The [NumberFormat] for [formatDecimal] (also used by [formatHour] and [formatTimeOfDay] when [timeOfDayFormat] doesn't use [HourFormat.HH]). 9. The [NumberFormat] for [formatHour] and the hour part of [formatTimeOfDay] when [timeOfDayFormat] uses [HourFormat.HH], and for [formatMinute] and the minute part of [formatTimeOfDay].
+1. 该语言区域通过 [Intl.canonicalizedLocale] 返回的字符串。2. 用于 [formatYear] 的 [DateFormat]。3. 用于 [formatShortDate] 的 [DateFormat]。4. 用于 [formatMediumDate] 的 [DateFormat]。5. 用于 [formatFullDate] 的 [DateFormat]。6. 用于 [formatMonthYear] 的 [DateFormat]。7. 用于 [formatShortMonthDay] 的 [DateFormat]。8. 用于 [formatDecimal] 的 [NumberFormat]（当 [timeOfDayFormat] 不使用 [HourFormat.HH] 时，也用于 [formatHour] 和 [formatTimeOfDay]）。9. 当 [timeOfDayFormat] 使用 [HourFormat.HH] 时，用于 [formatHour] 及 [formatTimeOfDay] 中小时部分的 [NumberFormat]，也用于 [formatMinute] 及 [formatTimeOfDay] 中分钟部分。
 
-The [narrowWeekdays] and [firstDayOfWeekIndex] properties use the values from the [intl.DateFormat] used by [formatFullDate].
+[narrowWeekdays] 和 [firstDayOfWeekIndex] 属性使用 [formatFullDate] 所用 [intl.DateFormat] 中的值。
 
 ## 静态属性
 
 ### delegate
 
-A [LocalizationsDelegate] for [MaterialLocalizations].
+[MaterialLocalizations] 的 [LocalizationsDelegate]。
 
-Most internationalized apps will use [GlobalMaterialLocalizations.delegates] as the value of [MaterialApp.localizationsDelegates] to include the localizations for both the material and widget libraries.
+大多数国际化应用会将 [GlobalMaterialLocalizations.delegates] 用作 [MaterialApp.localizationsDelegates] 的值，以同时包含 material 库和 widgets 库的本地化。
 
 ### delegates
 
-A value for [MaterialApp.localizationsDelegates] that's typically used by internationalized apps.
+供国际化应用通常使用的 [MaterialApp.localizationsDelegates] 值。
 
-## Sample code
+## 示例代码
 
-To include the localizations provided by this class and by [GlobalWidgetsLocalizations] in a [MaterialApp], use [GlobalMaterialLocalizations.delegates] as the value of [MaterialApp.localizationsDelegates], and specify the locales your app supports with [MaterialApp.supportedLocales]:
+要在 [MaterialApp] 中同时包含此类和 [GlobalWidgetsLocalizations] 提供的本地化，请将 [GlobalMaterialLocalizations.delegates] 用作 [MaterialApp.localizationsDelegates] 的值，并使用 [MaterialApp.supportedLocales] 指定应用支持的语言区域：
 
 ```dart
 const MaterialApp(
   localizationsDelegates: GlobalMaterialLocalizations.delegates,
   supportedLocales: <Locale>[
-    Locale('en', 'US'), // English
-    Locale('he', 'IL'), // Hebrew
+    Locale('en', 'US'), // 英语
+    Locale('he', 'IL'), // 希伯来语
   ],
   // ...
 )
@@ -98,325 +98,325 @@ const MaterialApp(
 
 ### aboutListTileTitleRaw
 
-no setter
-The raw version of [aboutListTileTitle], with `$applicationName` verbatim in the string.
+无设置器（no setter）
+[aboutListTileTitle] 的原始版本，字符串中逐字保留 `$applicationName`。
 
 ### dateRangeEndDateSemanticLabelRaw
 
-no setter
-The raw version of [dateRangeEndDateSemanticLabel], with `$fullDate` verbatim in the string.
+无设置器（no setter）
+[dateRangeEndDateSemanticLabel] 的原始版本，字符串中逐字保留 `$fullDate`。
 
 ### dateRangeStartDateSemanticLabelRaw
 
-no setter
-The raw version of [dateRangeStartDateSemanticLabel], with `$formattedDate` verbatim in the string.
+无设置器（no setter）
+[dateRangeStartDateSemanticLabel] 的原始版本，字符串中逐字保留 `$formattedDate`。
 
 ### licensesPackageDetailTextFew
 
-no setter
-The "few" form of [licensesPackageDetailText].
+无设置器（no setter）
+[licensesPackageDetailText] 的"few"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [licensesPackageDetailTextZero], the "zero" form
-- [licensesPackageDetailTextOne], the "one" form
-- [licensesPackageDetailTextTwo], the "two" form
-- [licensesPackageDetailTextFew], the "few" form
-- [licensesPackageDetailTextMany], the "many" form
-- [licensesPackageDetailTextOther], the "other" form
+- [licensesPackageDetailTextZero]，"zero"形式
+- [licensesPackageDetailTextOne]，"one"形式
+- [licensesPackageDetailTextTwo]，"two"形式
+- [licensesPackageDetailTextFew]，"few"形式
+- [licensesPackageDetailTextMany]，"many"形式
+- [licensesPackageDetailTextOther]，"other"形式
 
 ### licensesPackageDetailTextMany
 
-no setter
-The "many" form of [licensesPackageDetailText].
+无设置器（no setter）
+[licensesPackageDetailText] 的"many"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [licensesPackageDetailTextZero], the "zero" form
-- [licensesPackageDetailTextOne], the "one" form
-- [licensesPackageDetailTextTwo], the "two" form
-- [licensesPackageDetailTextFew], the "few" form
-- [licensesPackageDetailTextMany], the "many" form
-- [licensesPackageDetailTextOther], the "other" form
+- [licensesPackageDetailTextZero]，"zero"形式
+- [licensesPackageDetailTextOne]，"one"形式
+- [licensesPackageDetailTextTwo]，"two"形式
+- [licensesPackageDetailTextFew]，"few"形式
+- [licensesPackageDetailTextMany]，"many"形式
+- [licensesPackageDetailTextOther]，"other"形式
 
 ### licensesPackageDetailTextOne
 
-no setter
-The "one" form of [licensesPackageDetailText].
+无设置器（no setter）
+[licensesPackageDetailText] 的"one"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [licensesPackageDetailTextZero], the "zero" form
-- [licensesPackageDetailTextOne], the "one" form
-- [licensesPackageDetailTextTwo], the "two" form
-- [licensesPackageDetailTextFew], the "few" form
-- [licensesPackageDetailTextMany], the "many" form
-- [licensesPackageDetailTextOther], the "other" form
+- [licensesPackageDetailTextZero]，"zero"形式
+- [licensesPackageDetailTextOne]，"one"形式
+- [licensesPackageDetailTextTwo]，"two"形式
+- [licensesPackageDetailTextFew]，"few"形式
+- [licensesPackageDetailTextMany]，"many"形式
+- [licensesPackageDetailTextOther]，"other"形式
 
 ### licensesPackageDetailTextOther
 
-no setter
-The "other" form of [licensesPackageDetailText].
+无设置器（no setter）
+[licensesPackageDetailText] 的"other"形式。
 
-This form is required.
+此形式为必需。
 
-See also:
+另请参阅：
 
-- [licensesPackageDetailTextZero], the "zero" form
-- [licensesPackageDetailTextOne], the "one" form
-- [licensesPackageDetailTextTwo], the "two" form
-- [licensesPackageDetailTextFew], the "few" form
-- [licensesPackageDetailTextMany], the "many" form
-- [licensesPackageDetailTextOther], the "other" form
+- [licensesPackageDetailTextZero]，"zero"形式
+- [licensesPackageDetailTextOne]，"one"形式
+- [licensesPackageDetailTextTwo]，"two"形式
+- [licensesPackageDetailTextFew]，"few"形式
+- [licensesPackageDetailTextMany]，"many"形式
+- [licensesPackageDetailTextOther]，"other"形式
 
 ### licensesPackageDetailTextTwo
 
-no setter
-The "two" form of [licensesPackageDetailText].
+无设置器（no setter）
+[licensesPackageDetailText] 的"two"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [licensesPackageDetailTextZero], the "zero" form
-- [licensesPackageDetailTextOne], the "one" form
-- [licensesPackageDetailTextTwo], the "two" form
-- [licensesPackageDetailTextFew], the "few" form
-- [licensesPackageDetailTextMany], the "many" form
-- [licensesPackageDetailTextOther], the "other" form
+- [licensesPackageDetailTextZero]，"zero"形式
+- [licensesPackageDetailTextOne]，"one"形式
+- [licensesPackageDetailTextTwo]，"two"形式
+- [licensesPackageDetailTextFew]，"few"形式
+- [licensesPackageDetailTextMany]，"many"形式
+- [licensesPackageDetailTextOther]，"other"形式
 
 ### licensesPackageDetailTextZero
 
-no setter
-The "zero" form of [licensesPackageDetailText].
+无设置器（no setter）
+[licensesPackageDetailText] 的"zero"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [licensesPackageDetailTextZero], the "zero" form
-- [licensesPackageDetailTextOne], the "one" form
-- [licensesPackageDetailTextTwo], the "two" form
-- [licensesPackageDetailTextFew], the "few" form
-- [licensesPackageDetailTextMany], the "many" form
-- [licensesPackageDetailTextOther], the "other" form
+- [licensesPackageDetailTextZero]，"zero"形式
+- [licensesPackageDetailTextOne]，"one"形式
+- [licensesPackageDetailTextTwo]，"two"形式
+- [licensesPackageDetailTextFew]，"few"形式
+- [licensesPackageDetailTextMany]，"many"形式
+- [licensesPackageDetailTextOther]，"other"形式
 
 ### pageRowsInfoTitleApproximateRaw
 
-no setter
-The raw version of [pageRowsInfoTitle], with `$firstRow`, `$lastRow`' and `$rowCount` verbatim in the string, for the case where the value is approximate.
+无设置器（no setter）
+[pageRowsInfoTitle] 的原始版本，字符串中逐字保留 `$firstRow`、`$lastRow` 和 `$rowCount`，用于值为近似值的情况。
 
 ### pageRowsInfoTitleRaw
 
-no setter
-The raw version of [pageRowsInfoTitle], with `$firstRow`, `$lastRow`' and `$rowCount` verbatim in the string, for the case where the value is precise.
+无设置器（no setter）
+[pageRowsInfoTitle] 的原始版本，字符串中逐字保留 `$firstRow`、`$lastRow` 和 `$rowCount`，用于值为精确值的情况。
 
 ### remainingTextFieldCharacterCountFew
 
-no setter
-The "few" form of [remainingTextFieldCharacterCount].
+无设置器（no setter）
+[remainingTextFieldCharacterCount] 的"few"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [remainingTextFieldCharacterCountZero], the "zero" form
-- [remainingTextFieldCharacterCountOne], the "one" form
-- [remainingTextFieldCharacterCountTwo], the "two" form
-- [remainingTextFieldCharacterCountFew], the "few" form
-- [remainingTextFieldCharacterCountMany], the "many" form
-- [remainingTextFieldCharacterCountOther], the "other" form
+- [remainingTextFieldCharacterCountZero]，"zero"形式
+- [remainingTextFieldCharacterCountOne]，"one"形式
+- [remainingTextFieldCharacterCountTwo]，"two"形式
+- [remainingTextFieldCharacterCountFew]，"few"形式
+- [remainingTextFieldCharacterCountMany]，"many"形式
+- [remainingTextFieldCharacterCountOther]，"other"形式
 
 ### remainingTextFieldCharacterCountMany
 
-no setter
-The "many" form of [remainingTextFieldCharacterCount].
+无设置器（no setter）
+[remainingTextFieldCharacterCount] 的"many"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [remainingTextFieldCharacterCountZero], the "zero" form
-- [remainingTextFieldCharacterCountOne], the "one" form
-- [remainingTextFieldCharacterCountTwo], the "two" form
-- [remainingTextFieldCharacterCountFew], the "few" form
-- [remainingTextFieldCharacterCountMany], the "many" form
-- [remainingTextFieldCharacterCountOther], the "other" form
+- [remainingTextFieldCharacterCountZero]，"zero"形式
+- [remainingTextFieldCharacterCountOne]，"one"形式
+- [remainingTextFieldCharacterCountTwo]，"two"形式
+- [remainingTextFieldCharacterCountFew]，"few"形式
+- [remainingTextFieldCharacterCountMany]，"many"形式
+- [remainingTextFieldCharacterCountOther]，"other"形式
 
 ### remainingTextFieldCharacterCountOne
 
-no setter
-The "one" form of [remainingTextFieldCharacterCount].
+无设置器（no setter）
+[remainingTextFieldCharacterCount] 的"one"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [remainingTextFieldCharacterCountZero], the "zero" form
-- [remainingTextFieldCharacterCountOne], the "one" form
-- [remainingTextFieldCharacterCountTwo], the "two" form
-- [remainingTextFieldCharacterCountFew], the "few" form
-- [remainingTextFieldCharacterCountMany], the "many" form
-- [remainingTextFieldCharacterCountOther], the "other" form
+- [remainingTextFieldCharacterCountZero]，"zero"形式
+- [remainingTextFieldCharacterCountOne]，"one"形式
+- [remainingTextFieldCharacterCountTwo]，"two"形式
+- [remainingTextFieldCharacterCountFew]，"few"形式
+- [remainingTextFieldCharacterCountMany]，"many"形式
+- [remainingTextFieldCharacterCountOther]，"other"形式
 
 ### remainingTextFieldCharacterCountOther
 
-no setter
-The "other" form of [remainingTextFieldCharacterCount].
+无设置器（no setter）
+[remainingTextFieldCharacterCount] 的"other"形式。
 
-This form is required.
+此形式为必需。
 
-See also:
+另请参阅：
 
-- [remainingTextFieldCharacterCountZero], the "zero" form
-- [remainingTextFieldCharacterCountOne], the "one" form
-- [remainingTextFieldCharacterCountTwo], the "two" form
-- [remainingTextFieldCharacterCountFew], the "few" form
-- [remainingTextFieldCharacterCountMany], the "many" form
-- [remainingTextFieldCharacterCountOther], the "other" form
+- [remainingTextFieldCharacterCountZero]，"zero"形式
+- [remainingTextFieldCharacterCountOne]，"one"形式
+- [remainingTextFieldCharacterCountTwo]，"two"形式
+- [remainingTextFieldCharacterCountFew]，"few"形式
+- [remainingTextFieldCharacterCountMany]，"many"形式
+- [remainingTextFieldCharacterCountOther]，"other"形式
 
 ### remainingTextFieldCharacterCountTwo
 
-no setter
-The "two" form of [remainingTextFieldCharacterCount].
+无设置器（no setter）
+[remainingTextFieldCharacterCount] 的"two"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [remainingTextFieldCharacterCountZero], the "zero" form
-- [remainingTextFieldCharacterCountOne], the "one" form
-- [remainingTextFieldCharacterCountTwo], the "two" form
-- [remainingTextFieldCharacterCountFew], the "few" form
-- [remainingTextFieldCharacterCountMany], the "many" form
-- [remainingTextFieldCharacterCountOther], the "other" form
+- [remainingTextFieldCharacterCountZero]，"zero"形式
+- [remainingTextFieldCharacterCountOne]，"one"形式
+- [remainingTextFieldCharacterCountTwo]，"two"形式
+- [remainingTextFieldCharacterCountFew]，"few"形式
+- [remainingTextFieldCharacterCountMany]，"many"形式
+- [remainingTextFieldCharacterCountOther]，"other"形式
 
 ### remainingTextFieldCharacterCountZero
 
-no setter
-The "zero" form of [remainingTextFieldCharacterCount].
+无设置器（no setter）
+[remainingTextFieldCharacterCount] 的"zero"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [remainingTextFieldCharacterCountZero], the "zero" form
-- [remainingTextFieldCharacterCountOne], the "one" form
-- [remainingTextFieldCharacterCountTwo], the "two" form
-- [remainingTextFieldCharacterCountFew], the "few" form
-- [remainingTextFieldCharacterCountMany], the "many" form
-- [remainingTextFieldCharacterCountOther], the "other" form
+- [remainingTextFieldCharacterCountZero]，"zero"形式
+- [remainingTextFieldCharacterCountOne]，"one"形式
+- [remainingTextFieldCharacterCountTwo]，"two"形式
+- [remainingTextFieldCharacterCountFew]，"few"形式
+- [remainingTextFieldCharacterCountMany]，"many"形式
+- [remainingTextFieldCharacterCountOther]，"other"形式
 
 ### scrimOnTapHintRaw
 
-no setter
-The raw version of [scrimOnTapHint], with `$modalRouteContentName` verbatim in the string.
+无设置器（no setter）
+[scrimOnTapHint] 的原始版本，字符串中逐字保留 `$modalRouteContentName`。
 
 ### selectedRowCountTitleFew
 
-no setter
-The "few" form of [selectedRowCountTitle].
+无设置器（no setter）
+[selectedRowCountTitle] 的"few"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [selectedRowCountTitleZero], the "zero" form
-- [selectedRowCountTitleOne], the "one" form
-- [selectedRowCountTitleTwo], the "two" form
-- [selectedRowCountTitleMany], the "many" form
-- [selectedRowCountTitleOther], the "other" form
+- [selectedRowCountTitleZero]，"zero"形式
+- [selectedRowCountTitleOne]，"one"形式
+- [selectedRowCountTitleTwo]，"two"形式
+- [selectedRowCountTitleMany]，"many"形式
+- [selectedRowCountTitleOther]，"other"形式
 
 ### selectedRowCountTitleMany
 
-no setter
-The "many" form of [selectedRowCountTitle].
+无设置器（no setter）
+[selectedRowCountTitle] 的"many"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [selectedRowCountTitleZero], the "zero" form
-- [selectedRowCountTitleOne], the "one" form
-- [selectedRowCountTitleTwo], the "two" form
-- [selectedRowCountTitleFew], the "few" form
-- [selectedRowCountTitleOther], the "other" form
+- [selectedRowCountTitleZero]，"zero"形式
+- [selectedRowCountTitleOne]，"one"形式
+- [selectedRowCountTitleTwo]，"two"形式
+- [selectedRowCountTitleFew]，"few"形式
+- [selectedRowCountTitleOther]，"other"形式
 
 ### selectedRowCountTitleOne
 
-no setter
-The "one" form of [selectedRowCountTitle].
+无设置器（no setter）
+[selectedRowCountTitle] 的"one"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [selectedRowCountTitleZero], the "zero" form
-- [selectedRowCountTitleTwo], the "two" form
-- [selectedRowCountTitleFew], the "few" form
-- [selectedRowCountTitleMany], the "many" form
-- [selectedRowCountTitleOther], the "other" form
+- [selectedRowCountTitleZero]，"zero"形式
+- [selectedRowCountTitleTwo]，"two"形式
+- [selectedRowCountTitleFew]，"few"形式
+- [selectedRowCountTitleMany]，"many"形式
+- [selectedRowCountTitleOther]，"other"形式
 
 ### selectedRowCountTitleOther
 
-no setter
-The "other" form of [selectedRowCountTitle].
+无设置器（no setter）
+[selectedRowCountTitle] 的"other"形式。
 
-This form is required.
+此形式为必需。
 
-See also:
+另请参阅：
 
-- [selectedRowCountTitleZero], the "zero" form
-- [selectedRowCountTitleOne], the "one" form
-- [selectedRowCountTitleTwo], the "two" form
-- [selectedRowCountTitleFew], the "few" form
-- [selectedRowCountTitleMany], the "many" form
+- [selectedRowCountTitleZero]，"zero"形式
+- [selectedRowCountTitleOne]，"one"形式
+- [selectedRowCountTitleTwo]，"two"形式
+- [selectedRowCountTitleFew]，"few"形式
+- [selectedRowCountTitleMany]，"many"形式
 
 ### selectedRowCountTitleTwo
 
-no setter
-The "two" form of [selectedRowCountTitle].
+无设置器（no setter）
+[selectedRowCountTitle] 的"two"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [selectedRowCountTitleZero], the "zero" form
-- [selectedRowCountTitleOne], the "one" form
-- [selectedRowCountTitleFew], the "few" form
-- [selectedRowCountTitleMany], the "many" form
-- [selectedRowCountTitleOther], the "other" form
+- [selectedRowCountTitleZero]，"zero"形式
+- [selectedRowCountTitleOne]，"one"形式
+- [selectedRowCountTitleFew]，"few"形式
+- [selectedRowCountTitleMany]，"many"形式
+- [selectedRowCountTitleOther]，"other"形式
 
 ### selectedRowCountTitleZero
 
-no setter
-The "zero" form of [selectedRowCountTitle].
+无设置器（no setter）
+[selectedRowCountTitle] 的"zero"形式。
 
-This form is optional.
+此形式为可选。
 
-See also:
+另请参阅：
 
-- [selectedRowCountTitleOne], the "one" form
-- [selectedRowCountTitleTwo], the "two" form
-- [selectedRowCountTitleFew], the "few" form
-- [selectedRowCountTitleMany], the "many" form
-- [selectedRowCountTitleOther], the "other" form
+- [selectedRowCountTitleOne]，"one"形式
+- [selectedRowCountTitleTwo]，"two"形式
+- [selectedRowCountTitleFew]，"few"形式
+- [selectedRowCountTitleMany]，"many"形式
+- [selectedRowCountTitleOther]，"other"形式
 
 ### tabLabelRaw
 
-no setter
-The raw version of [tabLabel], with `$tabIndex` and `$tabCount` verbatim in the string.
+无设置器（no setter）
+[tabLabel] 的原始版本，字符串中逐字保留 `$tabIndex` 和 `$tabCount`。
 
 ### timeOfDayFormatRaw
 
-no setter
-The format to use for [timeOfDayFormat].
+无设置器（no setter）
+[timeOfDayFormat] 所使用的格式。
 
 ## 实例方法
 
@@ -429,7 +429,7 @@ TimeOfDayFormat timeOfDayFormat({
 ```
 
 override
-The [TimeOfDayFormat] corresponding to one of the following supported patterns:
+对应以下受支持模式之一的 [TimeOfDayFormat]：
 
 - `HH:mm`
 - `HH.mm`
@@ -440,6 +440,6 @@ The [TimeOfDayFormat] corresponding to one of the following supported patterns:
 - `a h:mm`
 - `ah:mm`
 
-See also:
+另请参阅：
 
-- <http://demo.icu-project.org/icu-bin/locexp?d_=en&_=en_US>, which shows the short time pattern used in the `en_US` locale.
+- <http://demo.icu-project.org/icu-bin/locexp?d_=en&_=en_US>，展示了 `en_US` 语言区域所用的短时间格式模式。

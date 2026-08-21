@@ -3,7 +3,7 @@ title: ChipAnimationStyle
 slug: ChipAnimationStyle-class
 ---
 
-A helper class that overrides the default chip animation parameters.
+一个辅助类，用于覆盖纸片的默认动画参数。
 
 ## 构造函数
 
@@ -18,22 +18,22 @@ ChipAnimationStyle({
 })
 ```
 
-Creates an instance of Chip Animation Style class.
+创建一个 Chip Animation Style 类的实例。
 
 ## 实例属性
 
 ### avatarDrawerAnimation
 
-If [avatarDrawerAnimation] with duration or reverse duration is provided, it will be used to override the chip checkmark animation duration. If it is null, then default duration will be 150ms.
+如果提供了带有持续时间或反向持续时间的 [avatarDrawerAnimation]，将用它覆盖纸片对勾标记的动画持续时间。如果为空，默认持续时间为 150 毫秒。
 
 ### deleteDrawerAnimation
 
-If [deleteDrawerAnimation] with duration or reverse duration is provided, it will be used to override the chip delete icon animation duration. If it is null, then default duration will be 150ms.
+如果提供了带有持续时间或反向持续时间的 [deleteDrawerAnimation]，将用它覆盖纸片删除图标的动画持续时间。如果为空，默认持续时间为 150 毫秒。
 
 ### enableAnimation
 
-If [enableAnimation] with duration or reverse duration is provided, it will be used to override the chip enable and disable animation durations. If it is null, then default duration will be 75ms.
+如果提供了带有持续时间或反向持续时间的 [enableAnimation]，将用它覆盖纸片启用和禁用动画的持续时间。如果为空，默认持续时间为 75 毫秒。
 
 ### selectAnimation
 
-If [selectAnimation] with duration or reverse duration is provided, it will be used to override the chip select and unselect animation durations. If it is null, then default duration will be 195ms.
+如果提供了带有持续时间或反向持续时间的 [selectAnimation]，将用它覆盖纸片选中和取消选中动画的持续时间。如果为空，默认持续时间为 195 毫秒。

@@ -3,10 +3,10 @@ title: kMaterialSupportedLanguages
 slug: kMaterialSupportedLanguages-variable
 ---
 
-The set of supported languages, as language code strings.
+支持的语言集合，以语言代码字符串表示。
 
-The [GlobalMaterialLocalizations.delegate] can generate localizations for any [Locale] with a language code from this set, regardless of the region. Some regions have specific support (e.g. `de` covers all forms of German, but there is support for `de-CH` specifically to override some of the translations for Switzerland).
+[GlobalMaterialLocalizations.delegate] 可以为任何语言代码在此集合中的 [Locale] 生成本地化内容，不论其地区如何。部分地区有专门的支持（例如 `de` 涵盖所有形式的德语，但也专门支持 `de-CH`，用来覆盖针对瑞士的部分翻译）。
 
-See also:
+另请参阅：
 
-- [getMaterialTranslation], whose documentation describes these values.
+- [getMaterialTranslation]，其文档描述了这些取值。

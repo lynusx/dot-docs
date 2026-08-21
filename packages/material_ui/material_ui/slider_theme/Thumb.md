@@ -3,18 +3,18 @@ title: Thumb
 slug: Thumb-enum
 ---
 
-Identifier for a thumb.
+拇指的标识符。
 
-There are 2 thumbs in a [RangeSlider], [start] and [end].
+[RangeSlider] 中有两个拇指：[start] 和 [end]。
 
-For [TextDirection.ltr], the [start] thumb is the left-most thumb and the [end] thumb is the right-most thumb. For [TextDirection.rtl] the [start] thumb is the right-most thumb, and the [end] thumb is the left-most thumb.
+对于 [TextDirection.ltr]，[start] 拇指是最左侧的拇指，[end] 拇指是最右侧的拇指。对于 [TextDirection.rtl]，[start] 拇指是最右侧的拇指，[end] 拇指是最左侧的拇指。
 
 ## 枚举值
 
 ### start
 
-Left-most thumb for [TextDirection.ltr], otherwise, right-most thumb.
+在 [TextDirection.ltr] 下为最左侧的拇指，否则为最右侧的拇指。
 
 ### end
 
-Right-most thumb for [TextDirection.ltr], otherwise, left-most thumb.
+在 [TextDirection.ltr] 下为最右侧的拇指，否则为最左侧的拇指。

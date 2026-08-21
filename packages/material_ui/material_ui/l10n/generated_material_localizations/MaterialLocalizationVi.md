@@ -3,7 +3,7 @@ title: MaterialLocalizationVi
 slug: MaterialLocalizationVi-class
 ---
 
-The translations for Vietnamese (`vi`).
+越南语（`vi`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationVi({
 })
 ```
 
-Create an instance of the translation bundle for Vietnamese.
+创建越南语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

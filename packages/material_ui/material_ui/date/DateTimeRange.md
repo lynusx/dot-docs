@@ -3,13 +3,13 @@ title: DateTimeRange
 slug: DateTimeRange-class
 ---
 
-Encapsulates a start and end [DateTime] that represent the range of dates.
+封装一对起止 [DateTime]，表示日期范围。
 
-The range includes the [start] and [end] dates. The [start] and [end] dates may be equal to indicate a date range of a single day. The [start] date must not be after the [end] date.
+该范围包含 [start] 和 [end] 日期。[start] 和 [end] 日期可以相等，表示单日的日期范围。[start] 日期不能晚于 [end] 日期。
 
-See also:
+另请参阅：
 
-- [showDateRangePicker], which displays a dialog that allows the user to select a date range.
+- [showDateRangePicker]，显示一个允许用户选择日期范围的对话框。
 
 ## 构造函数
 
@@ -19,21 +19,21 @@ See also:
 DateTimeRange({required T start, required T end})
 ```
 
-Creates a date range for the given start and end [DateTime].
+根据给定的起止 [DateTime] 创建日期范围。
 
 ## 实例属性
 
 ### duration
 
-no setter
-Returns a [Duration] of the time between [start] and [end].
+无设置器
+返回 [start] 和 [end] 之间的时间间隔 [Duration]。
 
-See [DateTime.difference] for more details.
+更多细节请参阅 [DateTime.difference]。
 
 ### end
 
-The end of the range of dates.
+日期范围的结束日期。
 
 ### start
 
-The start of the range of dates.
+日期范围的起始日期。

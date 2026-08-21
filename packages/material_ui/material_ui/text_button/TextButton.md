@@ -3,21 +3,21 @@ title: TextButton
 slug: TextButton-class
 ---
 
-A Material Design "Text Button".
+一个 Material Design 风格的"文本按钮（Text Button）"。
 
-Use text buttons on toolbars, in dialogs, or inline with other content but offset from that content with padding so that the button's presence is obvious. Text buttons do not have visible borders and must therefore rely on their position relative to other content for context. In dialogs and cards, they should be grouped together in one of the bottom corners. Avoid using text buttons where they would blend in with other content, for example in the middle of lists.
+请在工具栏、对话框中，或与其他内容内联但通过内边距与之保持间隔（以使按钮的存在显而易见）的场景中使用文本按钮。文本按钮没有可见的边框，因此必须依靠其相对于其他内容的位置来传达语境。在对话框和卡片中，文本按钮应当群组显示在其中一个底角。应避免在文本按钮会与其他内容混淆的地方使用它，例如在列表中间。
 
-A text button is a label [child] displayed on a (zero elevation) [Material] widget. The label's [Text] and [Icon] widgets are displayed in the [style]'s [ButtonStyle.foregroundColor]. The button reacts to touches by filling with the [style]'s [ButtonStyle.backgroundColor].
+文本按钮是显示在（阴影高度为零的）[Material] 组件上的一个标签（[child]）。标签中的 [Text] 和 [Icon] 组件使用 [style] 的 [ButtonStyle.foregroundColor] 显示。按钮通过使用 [style] 的 [ButtonStyle.backgroundColor] 填充来响应触摸操作。
 
-The text button's default style is defined by [defaultStyleOf]. The style of this text button can be overridden with its [style] parameter. The style of all text buttons in a subtree can be overridden with the [TextButtonTheme] and the style of all of the text buttons in an app can be overridden with the [Theme]'s [ThemeData.textButtonTheme] property.
+文本按钮的默认样式由 [defaultStyleOf] 定义。此文本按钮的样式可以通过其 [style] 参数覆盖。子树中所有文本按钮的样式可以通过 [TextButtonTheme] 覆盖，应用中所有文本按钮的样式可以通过 [Theme] 的 [ThemeData.textButtonTheme] 属性覆盖。
 
-The static [styleFrom] method is a convenient way to create a text button [ButtonStyle] from simple values.
+静态方法 [styleFrom] 提供了一种便捷方式，可以基于简单的取值创建文本按钮的 [ButtonStyle]。
 
-If the [onPressed] and [onLongPress] callbacks are null, then this button will be disabled, it will not react to touch.
+如果 [onPressed] 和 [onLongPress] 回调均为 null，此按钮将被禁用，不会响应触摸操作。
 
 <callout-box>
 
-This sample shows various ways to configure TextButtons, from the simplest default appearance to versions that don't resemble Material Design at all.
+此示例展示了配置 TextButton 的多种方式，从最简单的默认外观到完全不像 Material Design 风格的版本。
 
 {@macro material_ui.dartpad_guide}
 
@@ -27,7 +27,7 @@ This sample shows various ways to configure TextButtons, from the simplest defau
 
 <callout-box>
 
-This sample demonstrates using the [statesController] parameter to create a button that adds support for [WidgetState.selected].
+此示例演示了如何使用 [statesController] 参数创建一个支持 [WidgetState.selected] 的按钮。
 
 {@macro material_ui.dartpad_guide}
 
@@ -35,12 +35,12 @@ This sample demonstrates using the [statesController] parameter to create a butt
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ElevatedButton], a filled button whose material elevates when pressed.
-- [FilledButton], a filled button that doesn't elevate when pressed.
-- [FilledButton.tonal], a filled button variant that uses a secondary fill color.
-- [OutlinedButton], a button with an outlined border and no fill color.
+- [ElevatedButton]，一种按下时其 Material 会升起阴影高度的填充按钮。
+- [FilledButton]，一种按下时不会升起阴影高度的填充按钮。
+- [FilledButton.tonal]，一种使用次要填充颜色的填充按钮变体。
+- [OutlinedButton]，一种带有描边边框、没有填充颜色的按钮。
 - <https://material.io/design/components/buttons.html>
 - <https://m3.material.io/components/buttons>
 
@@ -65,7 +65,7 @@ const TextButton({
 })
 ```
 
-Create a [TextButton].
+创建一个 [TextButton]。
 
 ### icon
 
@@ -87,11 +87,11 @@ TextButton.icon({
 })
 ```
 
-Create a text button from a pair of widgets that serve as the button's [icon] and [label].
+根据一对分别作为按钮 [icon] 和 [label] 的组件创建一个文本按钮。
 
-The icon and label are arranged in a row and padded by 8 logical pixels at the ends, with an 8 pixel gap in between.
+图标和标签排列在一行中，两端内边距各为 8 个逻辑像素，两者之间间隔 8 个像素。
 
-If [icon] is null, this constructor will create a [TextButton] that doesn't display an icon.
+如果 [icon] 为 null，此构造函数将创建一个不显示图标的 [TextButton]。
 
 {@macro material_ui.ButtonStyle.iconAlignment}
 
@@ -133,25 +133,25 @@ ButtonStyle styleFrom({
 })
 ```
 
-A static convenience method that constructs a text button [ButtonStyle] given simple values.
+一个静态便捷方法，用于根据简单的取值构造文本按钮的 [ButtonStyle]。
 
-The [foregroundColor] and [disabledForegroundColor] colors are used to create a [WidgetStateProperty] [ButtonStyle.foregroundColor], and a derived [ButtonStyle.overlayColor] if [overlayColor] isn't specified.
+[foregroundColor] 和 [disabledForegroundColor] 颜色用于创建 [WidgetStateProperty] 类型的 [ButtonStyle.foregroundColor]；如果未指定 [overlayColor]，还会据此派生出 [ButtonStyle.overlayColor]。
 
-The [backgroundColor] and [disabledBackgroundColor] colors are used to create a [WidgetStateProperty] [ButtonStyle.backgroundColor].
+[backgroundColor] 和 [disabledBackgroundColor] 颜色用于创建 [WidgetStateProperty] 类型的 [ButtonStyle.backgroundColor]。
 
-Similarly, the [enabledMouseCursor] and [disabledMouseCursor] parameters are used to construct [ButtonStyle.mouseCursor].
+类似地，[enabledMouseCursor] 和 [disabledMouseCursor] 参数用于构造 [ButtonStyle.mouseCursor]。
 
-The [iconColor], [disabledIconColor] are used to construct [ButtonStyle.iconColor] and [iconSize] is used to construct [ButtonStyle.iconSize].
+[iconColor]、[disabledIconColor] 用于构造 [ButtonStyle.iconColor]，[iconSize] 用于构造 [ButtonStyle.iconSize]。
 
-If [iconColor] is null, the button icon will use [foregroundColor]. If [foregroundColor] is also null, the button icon will use the default icon color.
+如果 [iconColor] 为 null，按钮图标将使用 [foregroundColor]。如果 [foregroundColor] 也为 null，按钮图标将使用默认图标颜色。
 
-If [overlayColor] is specified and its value is [Colors.transparent] then the pressed/focused/hovered highlights are effectively defeated. Otherwise a [WidgetStateProperty] with the same opacities as the default is created.
+如果指定了 [overlayColor] 且其值为 [Colors.transparent]，那么按下/聚焦/悬停时的高亮效果实际上会被禁用。否则将创建一个不透明度与默认值相同的 [WidgetStateProperty]。
 
-All of the other parameters are either used directly or used to create a [WidgetStateProperty] with a single value for all states.
+其他所有参数要么直接使用，要么用于创建一个在所有状态下取值相同的 [WidgetStateProperty]。
 
-All parameters default to null. By default this method returns a [ButtonStyle] that doesn't override anything.
+所有参数默认均为 null。因此该方法默认返回一个不覆盖任何内容的 [ButtonStyle]。
 
-For example, to override the default text and icon colors for a [TextButton], as well as its overlay color, with all of the standard opacity adjustments for the pressed, focused, and hovered states, one could write:
+例如，若要覆盖 [TextButton] 的默认文本和图标颜色，以及其叠加层颜色（并对按下、聚焦、悬停状态应用所有标准的不透明度调整），可以这样写：
 
 ```dart
 TextButton(
@@ -172,21 +172,21 @@ ButtonStyle defaultStyleOf(BuildContext context)
 ```
 
 override
-Defines the button's default appearance.
+定义按钮的默认外观。
 
 {@template material_ui.text_button.default_style_of}
-The button [child]'s [Text] and [Icon] widgets are rendered with the [ButtonStyle]'s foreground color. The button's [InkWell] adds the style's overlay color when the button is focused, hovered or pressed. The button's background color becomes its [Material] color and is transparent by default.
+按钮 [child] 中的 [Text] 和 [Icon] 组件使用 [ButtonStyle] 的前景色渲染。当按钮获得焦点、被悬停或按下时，按钮的 [InkWell] 会叠加样式的叠加层颜色。按钮的背景色即为其 [Material] 颜色，默认是透明的。
 
-All of the [ButtonStyle]'s defaults appear below.
+下面列出了 [ButtonStyle] 的所有默认值。
 
-In this list "Theme.foo" is shorthand for `Theme.of(context).foo`. Color scheme values like "onSurface(0.38)" are shorthand for `onSurface.withOpacity(0.38)`. [WidgetStateProperty] valued properties that are not followed by a sublist have the same value for all states, otherwise the values are as specified for each state and "others" means all other states.
+在此列表中，"Theme.foo" 是 `Theme.of(context).foo` 的简写。像 "onSurface(0.38)" 这样的配色方案取值是 `onSurface.withOpacity(0.38)` 的简写。取值类型为 [WidgetStateProperty] 且后面没有跟子列表的属性，在所有状态下取值相同；否则各状态的取值会分别列出，"others" 表示其余所有状态。
 
-The "default font size" below refers to the font size specified in the [defaultStyleOf] method (or 14.0 if unspecified), scaled by the `MediaQuery.textScalerOf(context).scale` method. And the names of the EdgeInsets constructors and `EdgeInsetsGeometry.lerp` have been abbreviated for readability.
+下文的"默认字体大小"指的是 [defaultStyleOf] 方法中指定的字体大小（若未指定则为 14.0），并经过 `MediaQuery.textScalerOf(context).scale` 方法缩放。为便于阅读，EdgeInsets 构造函数和 `EdgeInsetsGeometry.lerp` 的名称已被缩写。
 
-The color of the [ButtonStyle.textStyle] is not used, the [ButtonStyle.foregroundColor] color is used instead.
+[ButtonStyle.textStyle] 的颜色不会被使用，而是使用 [ButtonStyle.foregroundColor] 的颜色。
 {@endtemplate}
 
-## Material 2 defaults
+## Material 2 默认值
 
 - `textStyle` - Theme.textTheme.button
 - `backgroundColor` - transparent
@@ -216,18 +216,18 @@ The color of the [ButtonStyle.textStyle] is not used, the [ButtonStyle.foregroun
 - `alignment` - Alignment.center
 - `splashFactory` - InkRipple.splashFactory
 
-The default padding values for the [TextButton.icon] factory are slightly different:
+[TextButton.icon] 工厂构造函数的默认内边距取值略有不同：
 
 - `padding`
 - `default font size <= 14` - all(8)
 - `14 < default font size <= 28 `- lerp(all(8), horizontal(4))
 - `28 < default font size` - horizontal(4)
 
-The default value for `side`, which defines the appearance of the button's outline, is null. That means that the outline is defined by the button shape's [OutlinedBorder.side]. Typically the default value of an [OutlinedBorder]'s side is [BorderSide.none], so an outline is not drawn.
+定义按钮描边外观的 `side` 默认值为 null。这意味着描边由按钮形状的 [OutlinedBorder.side] 定义。通常 [OutlinedBorder] 的 side 默认值为 [BorderSide.none]，因此不会绘制描边。
 
-## Material 3 defaults
+## Material 3 默认值
 
-If [ThemeData.useMaterial3] is set to true the following defaults will be used:
+如果 [ThemeData.useMaterial3] 设置为 true，将使用以下默认值：
 
 {@template material_ui.text_button.material3_defaults}
 
@@ -261,7 +261,7 @@ If [ThemeData.useMaterial3] is set to true the following defaults will be used:
 - `alignment` - Alignment.center
 - `splashFactory` - Theme.splashFactory
 
-For the [TextButton.icon] factory, the end (generally the right) value of `padding` is increased from 12 to 16.
+对于 [TextButton.icon] 工厂构造函数，`padding` 末端（通常是右侧）的取值从 12 增加为 16。
 {@endtemplate}
 
 ### themeStyleOf
@@ -271,4 +271,4 @@ ButtonStyle? themeStyleOf(BuildContext context)
 ```
 
 override
-Returns the [TextButtonThemeData.style] of the closest [TextButtonTheme] ancestor.
+返回最近的 [TextButtonTheme] 祖先的 [TextButtonThemeData.style]。

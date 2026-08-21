@@ -3,7 +3,7 @@ title: FabContainedOffsetY
 slug: FabContainedOffsetY-mixin
 ---
 
-Mixin for a "contained" floating action button location, such as [FloatingActionButtonLocation.endContained].
+用于"包含"浮动操作按钮位置的 Mixin，例如 [FloatingActionButtonLocation.endContained]。
 
 ## 实例方法
 
@@ -17,4 +17,4 @@ double getOffsetY(
 ```
 
 override
-Calculates y-offset for [FloatingActionButtonLocation]s floating over the [Scaffold.bottomNavigationBar] so that the center of the floating action button lines up with the center of the bottom navigation bar.
+计算悬浮在 [Scaffold.bottomNavigationBar] 上方的 [FloatingActionButtonLocation] 的 y 轴偏移量，使浮动操作按钮的中心与底部导航栏的中心对齐。

@@ -7,18 +7,18 @@ slug: debugCheckHasMaterial-function
 bool debugCheckHasMaterial(BuildContext context)
 ```
 
-Asserts that the given context has a [Material] ancestor within the closest [LookupBoundary].
+断言给定的 context 在最近的 [LookupBoundary] 内拥有一个 [Material] 祖先节点。
 
-Used by many Material Design widgets to make sure that they are only used in contexts where they can print ink onto some material.
+许多 Material Design 组件用它来确保自己只在能够将墨迹绘制到某个 material 上的上下文中使用。
 
-To call this function, use the following pattern, typically in the relevant Widget's build method:
+要调用此函数，请使用以下模式，通常在相关 Widget 的 build 方法中：
 
 ```dart
 assert(debugCheckHasMaterial(context));
 ```
 
-Always place this before any early returns, so that the invariant is checked in all cases. This prevents bugs from hiding until a particular codepath is hit.
+请始终将其放在任何提前返回之前，以确保在所有情况下都会检查该不变量。这样可以防止某些错误被隐藏，直到触发特定代码路径才会暴露。
 
-This method can be expensive (it walks the element tree).
+此方法可能开销较大（它会遍历 element 树）。
 
-Does nothing if asserts are disabled. Always returns true.
+如果断言被禁用，则此函数不执行任何操作，并始终返回 true。

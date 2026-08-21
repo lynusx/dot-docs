@@ -3,14 +3,14 @@ title: RefreshIndicatorTriggerMode
 slug: RefreshIndicatorTriggerMode-enum
 ---
 
-Used to configure how [RefreshIndicator] can be triggered.
+用于配置 [RefreshIndicator] 的触发方式。
 
 ## 枚举值
 
 ### anywhere
 
-The indicator can be triggered regardless of the scroll position of the [Scrollable] when the drag starts.
+无论拖动开始时 [Scrollable] 的滚动位置如何，都可以触发该指示器。
 
 ### onEdge
 
-The indicator can only be triggered if the [Scrollable] is at the edge when the drag starts.
+只有当拖动开始时 [Scrollable] 位于边缘，才能触发该指示器。

@@ -3,26 +3,26 @@ title: MaterialButton
 slug: MaterialButton-class
 ---
 
-A utility class for building Material buttons that depend on the ambient [ButtonTheme] and [Theme].
+一个用于构建 Material 按钮的工具类，此类按钮依赖于所处环境中的 [ButtonTheme] 和 [Theme]。
 
-This class is planned to be deprecated in a future release. Please use one or more of these buttons and associated themes instead:
+此类计划在未来版本中弃用。请改用以下一种或多种按钮及其关联主题：
 
-- [TextButton], [TextButtonTheme], [TextButtonThemeData],
-- [ElevatedButton], [ElevatedButtonTheme], [ElevatedButtonThemeData],
-- [OutlinedButton], [OutlinedButtonTheme], [OutlinedButtonThemeData],
-- [FilledButton], [FilledButtonTheme], [FilledButtonThemeData]
+- [TextButton]、[TextButtonTheme]、[TextButtonThemeData]，
+- [ElevatedButton]、[ElevatedButtonTheme]、[ElevatedButtonThemeData]，
+- [OutlinedButton]、[OutlinedButtonTheme]、[OutlinedButtonThemeData]，
+- [FilledButton]、[FilledButtonTheme]、[FilledButtonThemeData]
 
-The button's size will expand to fit the child widget, if necessary.
+如有需要，按钮的大小会扩展以适配子组件。
 
-MaterialButtons whose [onPressed] and [onLongPress] callbacks are null will be disabled. To have an enabled button, make sure to pass a non-null value for [onPressed] or [onLongPress].
+如果 MaterialButton 的 [onPressed] 和 [onLongPress] 回调均为 null，该按钮将被禁用。要让按钮处于可用状态，请确保为 [onPressed] 或 [onLongPress] 传入非空值。
 
-To create a button directly, without inheriting theme defaults, use [RawMaterialButton].
+如果想直接创建按钮而不继承主题默认值，请使用 [RawMaterialButton]。
 
-If you want an ink-splash effect for taps, but don't want to use a button, consider using [InkWell] directly.
+如果只想要点击时的水波纹效果而不想使用按钮，可以考虑直接使用 [InkWell]。
 
-See also:
+另请参阅：
 
-- [IconButton], to create buttons that contain icons rather than text.
+- [IconButton]，用于创建包含图标而非文本的按钮。
 
 ## 构造函数
 
@@ -65,19 +65,19 @@ const MaterialButton({
 })
 ```
 
-Creates a Material Design button.
+创建一个 Material Design 按钮。
 
-To create a custom Material button consider using [TextButton], [ElevatedButton], or [OutlinedButton].
+要创建自定义的 Material 按钮，可以考虑使用 [TextButton]、[ElevatedButton] 或 [OutlinedButton]。
 
-The [elevation], [hoverElevation], [focusElevation], [highlightElevation], and [disabledElevation] arguments must be non-negative, if specified.
+如果指定了 [elevation]、[hoverElevation]、[focusElevation]、[highlightElevation] 和 [disabledElevation] 参数，它们的值必须是非负数。
 
 ## 实例属性
 
 ### animationDuration
 
-Defines the duration of animated changes for [shape] and [elevation].
+定义 [shape] 和 [elevation] 变化动画的持续时间。
 
-The default value is [kThemeChangeDuration].
+默认值为 [kThemeChangeDuration]。
 
 ### autofocus
 
@@ -85,120 +85,120 @@ The default value is [kThemeChangeDuration].
 
 ### child
 
-The button's label.
+按钮的标签。
 
-Often a [Text] widget in all caps.
+通常是一个全部大写文字的 [Text] 组件。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认值为 [Clip.none]。
 
 ### color
 
-The button's fill color, displayed by its [Material], while it is in its default (unpressed, [enabled]) state.
+按钮处于默认（未按下、[enabled]）状态时，由其 [Material] 显示的填充颜色。
 
-See also:
+另请参阅：
 
-- [disabledColor] - the fill color of the button when the button is disabled.
+- [disabledColor]——按钮被禁用时的填充颜色。
 
 ### colorBrightness
 
-The theme brightness to use for this button.
+此按钮所使用的主题明暗模式。
 
-Defaults to the theme's brightness in [ThemeData.brightness]. Setting this value determines the button text's colors based on [ButtonThemeData.getTextColor].
+默认使用主题的明暗模式 [ThemeData.brightness]。设置此值会根据 [ButtonThemeData.getTextColor] 决定按钮文本的颜色。
 
-See also:
+另请参阅：
 
-- [ButtonTextTheme], uses [Brightness] to determine text color.
+- [ButtonTextTheme]，使用 [Brightness] 决定文本颜色。
 
 ### disabledColor
 
-The fill color of the button when the button is disabled.
+按钮被禁用时的填充颜色。
 
-The default value of this color is the theme's disabled color, [ThemeData.disabledColor].
+此颜色的默认值为主题的禁用颜色 [ThemeData.disabledColor]。
 
-See also:
+另请参阅：
 
-- [color] - the fill color of the button when the button is [enabled].
+- [color]——按钮处于 [enabled] 状态时的填充颜色。
 
 ### disabledElevation
 
-The elevation for the button's [Material] relative to its parent when the button is not [enabled].
+按钮未处于 [enabled] 状态时，其 [Material] 相对于父组件的阴影高度（elevation）。
 
-Defaults to 0.0. The value is always non-negative.
+默认值为 0.0。此值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [highlightElevation], the elevation when the button is pressed.
+- [elevation]，默认的阴影高度。
+- [highlightElevation]，按钮被按下时的阴影高度。
 
 ### disabledTextColor
 
-The color to use for this button's text when the button is disabled.
+按钮被禁用时其文本所使用的颜色。
 
-The button's [Material.textStyle] will be the current theme's button text style, [TextTheme.labelLarge] of [ThemeData.textTheme], configured with this color.
+按钮的 [Material.textStyle] 会采用当前主题的按钮文本样式（[ThemeData.textTheme] 中的 [TextTheme.labelLarge]），并配置为此颜色。
 
-The default value is the theme's disabled color, [ThemeData.disabledColor].
+默认值为主题的禁用颜色 [ThemeData.disabledColor]。
 
-If [textColor] is a [WidgetStateProperty<Color>], [disabledTextColor] will be ignored.
+如果 [textColor] 是一个 [WidgetStateProperty<Color>]，则 [disabledTextColor] 将被忽略。
 
-See also:
+另请参阅：
 
-- [textColor] - The color to use for this button's text when the button is [enabled].
+- [textColor]——按钮处于 [enabled] 状态时其文本所使用的颜色。
 
 ### elevation
 
-The z-coordinate at which to place this button relative to its parent.
+此按钮相对于其父组件所处的 z 轴坐标。
 
-This controls the size of the shadow below the raised button.
+用于控制凸起按钮下方阴影的大小。
 
-Defaults to 2, the appropriate elevation for raised buttons. The value is always non-negative.
+默认值为 2，是凸起按钮的适当阴影高度。此值始终为非负数。
 
-See also:
+另请参阅：
 
-- [TextButton], a button with no elevation or fill color.
-- [focusElevation], the elevation when the button is focused.
-- [hoverElevation], the elevation when a pointer is hovering over the button.
-- [disabledElevation], the elevation when the button is disabled.
-- [highlightElevation], the elevation when the button is pressed.
+- [TextButton]，一种没有阴影高度和填充颜色的按钮。
+- [focusElevation]，按钮获得焦点时的阴影高度。
+- [hoverElevation]，指针悬停在按钮上方时的阴影高度。
+- [disabledElevation]，按钮被禁用时的阴影高度。
+- [highlightElevation]，按钮被按下时的阴影高度。
 
 ### enableFeedback
 
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到的手势是否应提供声音和（或）触感反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如在 Android 上，启用反馈后点击会产生咔哒声，长按会产生短促振动。
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台专属的反馈。
 
 ### enabled
 
-no setter
-Whether the button is enabled or disabled.
+无 setter
+此按钮是启用还是禁用状态。
 
-Buttons are disabled by default. To enable a button, set its [onPressed] or [onLongPress] properties to a non-null value.
+按钮默认是禁用的。要启用一个按钮，请将其 [onPressed] 或 [onLongPress] 属性设为非空值。
 
 ### focusColor
 
-The fill color of the button's [Material] when it has the input focus.
+按钮获得输入焦点时，其 [Material] 的填充颜色。
 
-The button changed focus color when the button has the input focus. It appears behind the button's child.
+按钮获得输入焦点时会改变焦点颜色，该颜色显示在按钮子组件的下方。
 
 ### focusElevation
 
-The elevation for the button's [Material] when the button is [enabled] and has the input focus.
+按钮处于 [enabled] 状态且获得输入焦点时，其 [Material] 的阴影高度。
 
-Defaults to 4.0. The value is always non-negative.
+默认值为 4.0。此值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [hoverElevation], the elevation when a pointer is hovering over the button.
-- [disabledElevation], the elevation when the button is disabled.
-- [highlightElevation], the elevation when the button is pressed.
+- [elevation]，默认的阴影高度。
+- [hoverElevation]，指针悬停在按钮上方时的阴影高度。
+- [disabledElevation]，按钮被禁用时的阴影高度。
+- [highlightElevation]，按钮被按下时的阴影高度。
 
 ### focusNode
 
@@ -206,150 +206,150 @@ See also:
 
 ### height
 
-The vertical extent of the button.
+按钮的垂直方向尺寸。
 
-Defaults to the value from the current [ButtonTheme].
+默认使用当前 [ButtonTheme] 中的值。
 
 ### highlightColor
 
-The highlight color of the button's [InkWell].
+按钮 [InkWell] 的高亮颜色。
 
-The highlight indicates that the button is actively being pressed. It appears on top of the button's child and quickly spreads to fill the button, and then fades out.
+高亮表示按钮正被按下。它显示在按钮子组件的上方，迅速扩散填满整个按钮，然后逐渐消失。
 
-If [textTheme] is [ButtonTextTheme.primary], the default highlight color is transparent (in other words the highlight doesn't appear). Otherwise it's the current theme's highlight color, [ThemeData.highlightColor].
+如果 [textTheme] 为 [ButtonTextTheme.primary]，默认的高亮颜色为透明（也就是说不会显示高亮效果）。否则，使用当前主题的高亮颜色 [ThemeData.highlightColor]。
 
 ### highlightElevation
 
-The elevation for the button's [Material] relative to its parent when the button is [enabled] and pressed.
+按钮处于 [enabled] 状态且被按下时，其 [Material] 相对于父组件的阴影高度。
 
-This controls the size of the shadow below the button. When a tap down gesture occurs within the button, its [InkWell] displays a [highlightColor] "highlight".
+用于控制按钮下方阴影的大小。当按钮内发生按下手势时，其 [InkWell] 会显示一个 [highlightColor] "高亮"效果。
 
-Defaults to 8.0. The value is always non-negative.
+默认值为 8.0。此值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [focusElevation], the elevation when the button is focused.
-- [hoverElevation], the elevation when a pointer is hovering over the button.
-- [disabledElevation], the elevation when the button is disabled.
+- [elevation]，默认的阴影高度。
+- [focusElevation]，按钮获得焦点时的阴影高度。
+- [hoverElevation]，指针悬停在按钮上方时的阴影高度。
+- [disabledElevation]，按钮被禁用时的阴影高度。
 
 ### hoverColor
 
-The fill color of the button's [Material] when a pointer is hovering over it.
+指针悬停在按钮上方时，其 [Material] 的填充颜色。
 
-The button changes fill color when a pointer is hovering over the button. It appears behind the button's child.
+指针悬停在按钮上方时按钮会改变填充颜色，该颜色显示在按钮子组件的下方。
 
 ### hoverElevation
 
-The elevation for the button's [Material] when the button is [enabled] and a pointer is hovering over it.
+按钮处于 [enabled] 状态且指针悬停在其上方时，其 [Material] 的阴影高度。
 
-Defaults to 4.0. The value is always non-negative.
+默认值为 4.0。此值始终为非负数。
 
-See also:
+另请参阅：
 
-- [elevation], the default elevation.
-- [focusElevation], the elevation when the button is focused.
-- [disabledElevation], the elevation when the button is disabled.
-- [highlightElevation], the elevation when the button is pressed.
+- [elevation]，默认的阴影高度。
+- [focusElevation]，按钮获得焦点时的阴影高度。
+- [disabledElevation]，按钮被禁用时的阴影高度。
+- [highlightElevation]，按钮被按下时的阴影高度。
 
 ### materialTapTargetSize
 
-Configures the minimum size of the tap target.
+配置点击目标的最小尺寸。
 
-Defaults to [ThemeData.materialTapTargetSize].
+默认使用 [ThemeData.materialTapTargetSize]。
 
-See also:
+另请参阅：
 
-- [MaterialTapTargetSize], for a description of how this affects tap targets.
+- [MaterialTapTargetSize]，了解此属性如何影响点击目标。
 
 ### minWidth
 
-The smallest horizontal extent that the button will occupy.
+按钮占据的最小水平方向尺寸。
 
-Defaults to the value from the current [ButtonTheme].
+默认使用当前 [ButtonTheme] 中的值。
 
 ### mouseCursor
 
 {@macro material_ui.RawMaterialButton.mouseCursor}
 
-If this property is null, [WidgetStateMouseCursor.adaptiveClickable] will be used.
+如果此属性为 null，则使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### onHighlightChanged
 
-Called by the underlying [InkWell] widget's [InkWell.onHighlightChanged] callback.
+由底层 [InkWell] 组件的 [InkWell.onHighlightChanged] 回调调用。
 
-If [onPressed] changes from null to non-null while a gesture is ongoing, this can fire during the build phase (in which case calling [State.setState] is not allowed).
+如果 [onPressed] 在手势进行过程中从 null 变为非空，此回调可能会在构建阶段被触发（此时不允许调用 [State.setState]）。
 
 ### onLongPress
 
-The callback that is called when the button is long-pressed.
+按钮被长按时调用的回调。
 
-If this callback and [onPressed] are null, then the button will be disabled.
+如果此回调和 [onPressed] 均为 null，按钮将被禁用。
 
-See also:
+另请参阅：
 
-- [enabled], which is true if the button is enabled.
+- [enabled]，按钮启用时为 true。
 
 ### onPressed
 
-The callback that is called when the button is tapped or otherwise activated.
+按钮被点击或以其他方式激活时调用的回调。
 
-If this callback and [onLongPress] are null, then the button will be disabled.
+如果此回调和 [onLongPress] 均为 null，按钮将被禁用。
 
-See also:
+另请参阅：
 
-- [enabled], which is true if the button is enabled.
+- [enabled]，按钮启用时为 true。
 
 ### padding
 
-The internal padding for the button's [child].
+按钮 [child] 的内边距。
 
-Defaults to the value from the current [ButtonTheme], [ButtonThemeData.padding].
+默认使用当前 [ButtonTheme] 中的值，即 [ButtonThemeData.padding]。
 
 ### shape
 
-The shape of the button's [Material].
+按钮 [Material] 的形状。
 
-The button's highlight and splash are clipped to this shape. If the button has an elevation, then its drop shadow is defined by this shape as well.
+按钮的高亮和水波纹会按此形状裁剪。如果按钮具有阴影高度，其投影也由此形状决定。
 
-Defaults to the value from the current [ButtonTheme], [ButtonThemeData.shape].
+默认使用当前 [ButtonTheme] 中的值，即 [ButtonThemeData.shape]。
 
 ### splashColor
 
-The splash color of the button's [InkWell].
+按钮 [InkWell] 的水波纹颜色。
 
-The ink splash indicates that the button has been touched. It appears on top of the button's child and spreads in an expanding circle beginning where the touch occurred.
+墨水水波纹表示按钮已被触摸。它显示在按钮子组件的上方，从触摸发生的位置开始以扩大的圆形扩散。
 
-The default splash color is the current theme's splash color, [ThemeData.splashColor].
+默认的水波纹颜色为当前主题的水波纹颜色 [ThemeData.splashColor]。
 
-The appearance of the splash can be configured with the theme's splash factory, [ThemeData.splashFactory].
+水波纹的外观可以通过主题的水波纹工厂 [ThemeData.splashFactory] 进行配置。
 
 ### textColor
 
-The color to use for this button's text.
+此按钮文本所使用的颜色。
 
-The button's [Material.textStyle] will be the current theme's button text style, [TextTheme.labelLarge] of [ThemeData.textTheme], configured with this color.
+按钮的 [Material.textStyle] 会采用当前主题的按钮文本样式（[ThemeData.textTheme] 中的 [TextTheme.labelLarge]），并配置为此颜色。
 
-The default text color depends on the button theme's text theme, [ButtonThemeData.textTheme].
+默认文本颜色取决于按钮主题的文本主题 [ButtonThemeData.textTheme]。
 
-If [textColor] is a [WidgetStateProperty<Color>], [disabledTextColor] will be ignored.
+如果 [textColor] 是一个 [WidgetStateProperty<Color>]，则 [disabledTextColor] 将被忽略。
 
-See also:
+另请参阅：
 
-- [disabledTextColor], the text color to use when the button has been disabled.
+- [disabledTextColor]，按钮被禁用时其文本所使用的颜色。
 
 ### textTheme
 
-Defines the button's base colors, and the defaults for the button's minimum size, internal padding, and shape.
+定义按钮的基础颜色，以及按钮最小尺寸、内边距和形状的默认值。
 
-Defaults to `ButtonTheme.of(context).textTheme`.
+默认使用 `ButtonTheme.of(context).textTheme`。
 
 ### visualDensity
 
-Defines how compact the button's layout will be.
+定义按钮布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
+- [ThemeData.visualDensity]，用于为 [Theme] 内的所有组件指定 [visualDensity]。

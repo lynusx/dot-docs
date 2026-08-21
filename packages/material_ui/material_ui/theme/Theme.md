@@ -3,23 +3,23 @@ title: Theme
 slug: Theme-class
 ---
 
-Applies a theme to descendant widgets.
+为后代组件应用主题。
 
-A theme describes the colors and typographic choices of an application.
+主题描述了应用的颜色和排版选择。
 
-Learn more about [Theme] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=oTvQDJOBXmM).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=oTvQDJOBXmM) 上了解更多关于 [Theme] 的信息。
 
-Descendant widgets obtain the current theme's [ThemeData] object using [Theme.of]. When a widget uses [Theme.of], it is automatically rebuilt if the theme later changes, so that the changes can be applied.
+后代组件使用 [Theme.of] 获取当前主题的 [ThemeData] 对象。当组件使用 [Theme.of] 时，如果之后主题发生变化，该组件会自动重建，以应用这些变化。
 
-The [Theme] widget implies an [IconTheme] widget, set to the value of the [ThemeData.iconTheme] of the [data] for the [Theme].
+[Theme] 组件隐含了一个 [IconTheme] 组件，其取值为该 [Theme] 的 [data] 中的 [ThemeData.iconTheme]。
 
-To interact seamlessly with descendant Cupertino widgets, the [Theme] widget provides a [CupertinoTheme] for its descendants with a [CupertinoThemeData] inherited from the nearest ancestor [CupertinoTheme] or if none exists, derived from the Material [data] for the [Theme]. The values in the Material derived [CupertinoThemeData] are overridable through [ThemeData.cupertinoOverrideTheme]. The values from an inherited [CupertinoThemeData] can be overridden by wrapping the desired subtree with a [CupertinoTheme].
+为了与后代 Cupertino 组件无缝交互，[Theme] 组件会为其后代提供一个 [CupertinoTheme]，其 [CupertinoThemeData] 继承自最近的祖先 [CupertinoTheme]；如果不存在这样的祖先，则从该 [Theme] 的 Material [data] 派生而来。由 Material 派生的 [CupertinoThemeData] 中的取值可以通过 [ThemeData.cupertinoOverrideTheme] 覆盖。继承而来的 [CupertinoThemeData] 中的取值，可以通过用 [CupertinoTheme] 包裹目标子树来覆盖。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the actual configuration of a theme.
-- [AnimatedTheme], which animates the [ThemeData] when it changes rather than changing the theme all at once.
-- [MaterialApp], which includes an [AnimatedTheme] widget configured via the [MaterialApp.theme] argument.
+- [ThemeData]，描述了主题的实际配置。
+- [AnimatedTheme]，在 [ThemeData] 变化时对其进行动画过渡，而不是一次性切换主题。
+- [MaterialApp]，包含一个通过 [MaterialApp.theme] 参数配置的 [AnimatedTheme] 组件。
 
 ## 构造函数
 
@@ -29,7 +29,7 @@ See also:
 const Theme({super.key, required ThemeData data, required Widget child})
 ```
 
-Applies the given theme [data] to [child].
+将给定的主题 [data] 应用到 [child]。
 
 ## 静态方法
 
@@ -39,14 +39,14 @@ Applies the given theme [data] to [child].
 Brightness brightnessOf(BuildContext context)
 ```
 
-Retrieves the [Brightness] to use for descendant Material widgets, based on the value of [ThemeData.brightness] in the given [context].
+根据给定 [context] 中 [ThemeData.brightness] 的取值，获取应用于后代 Material 组件的 [Brightness]。
 
-If no [InheritedTheme] can be found in the given [context], or its `brightness` is null, it will fall back to [MediaQueryData.platformBrightness].
+如果在给定 [context] 中找不到 [InheritedTheme]，或者其 `brightness` 为 null，将回退使用 [MediaQueryData.platformBrightness]。
 
-See also:
+另请参阅：
 
-- [maybeBrightnessOf], which returns null if no valid [InheritedTheme] or [MediaQuery] exists.
-- [ThemeData.brightness], the property that takes precedence over [MediaQueryData.platformBrightness] for descendant Material widgets.
+- [maybeBrightnessOf]，如果不存在有效的 [InheritedTheme] 或 [MediaQuery]，会返回 null。
+- [ThemeData.brightness]，对于后代 Material 组件，此属性的优先级高于 [MediaQueryData.platformBrightness]。
 
 ### maybeBrightnessOf
 
@@ -54,14 +54,14 @@ See also:
 Brightness? maybeBrightnessOf(BuildContext context)
 ```
 
-Retrieves the [Brightness] to use for descendant Material widgets, based on the value of [ThemeData.brightness] in the given [context].
+根据给定 [context] 中 [ThemeData.brightness] 的取值，获取应用于后代 Material 组件的 [Brightness]。
 
-If no [InheritedTheme] or [MediaQuery] can be found in the given [context], it will return null.
+如果在给定 [context] 中找不到 [InheritedTheme] 或 [MediaQuery]，将返回 null。
 
-See also:
+另请参阅：
 
-- [ThemeData.brightness], the property that takes precedence over [MediaQueryData.platformBrightness] for descendant Material widgets.
-- [brightnessOf], which return a default value if no valid [InheritedTheme] or [MediaQuery] exists, instead of returning null.
+- [ThemeData.brightness]，对于后代 Material 组件，此属性的优先级高于 [MediaQueryData.platformBrightness]。
+- [brightnessOf]，如果不存在有效的 [InheritedTheme] 或 [MediaQuery]，会返回一个默认值，而不是返回 null。
 
 ### of
 
@@ -69,13 +69,13 @@ See also:
 ThemeData of(BuildContext context)
 ```
 
-The data from the closest [Theme] instance that encloses the given context.
+包裹给定上下文的最近一个 [Theme] 实例的数据。
 
-If the given context is enclosed in a [Localizations] widget providing [MaterialLocalizations], the returned data is localized according to the nearest available [MaterialLocalizations].
+如果给定上下文被提供 [MaterialLocalizations] 的 [Localizations] 组件包裹，返回的数据会根据最近可用的 [MaterialLocalizations] 进行本地化。
 
-Defaults to [ThemeData.fallback] if there is no [Theme] in the given build context.
+如果给定构建上下文中没有 [Theme]，默认使用 [ThemeData.fallback]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 @override
@@ -87,7 +87,7 @@ Widget build(BuildContext context) {
 }
 ```
 
-When the [Theme] is actually created in the same `build` function (possibly indirectly, e.g. as part of a [MaterialApp]), the `context` argument to the `build` function can't be used to find the [Theme] (since it's "above" the widget being returned). In such cases, the following technique with a [Builder] can be used to provide a new scope with a [BuildContext] that is "under" the [Theme]:
+当 [Theme] 实际上是在同一个 `build` 函数中创建的（可能是间接创建的，例如作为 [MaterialApp] 的一部分），`build` 函数的 `context` 参数无法用于查找该 [Theme]（因为它位于被返回组件的"上方"）。在这种情况下，可以使用下面借助 [Builder] 的技巧，提供一个位于 [Theme]"下方"的新 [BuildContext] 作用域：
 
 ```dart
 @override
@@ -95,8 +95,8 @@ Widget build(BuildContext context) {
   return MaterialApp(
     theme: ThemeData.light(),
     home: Builder(
-      // Create an inner BuildContext so that we can refer to
-      // the Theme with Theme.of().
+      // 创建一个内层 BuildContext，以便我们能够
+      // 通过 Theme.of() 引用该 Theme。
       builder: (BuildContext context) {
         return Center(
           child: Text(
@@ -110,20 +110,20 @@ Widget build(BuildContext context) {
 }
 ```
 
-See also:
+另请参阅：
 
-- [ColorScheme.of], a convenience method that returns [ThemeData.colorScheme] from the closest [Theme] ancestor. (equivalent to `Theme.of(context).colorScheme`).
-- [TextTheme.of], a convenience method that returns [ThemeData.textTheme] from the closest [Theme] ancestor. (equivalent to `Theme.of(context).textTheme`).
-- [IconTheme.of], that returns [ThemeData.iconTheme] from the closest [Theme] or [IconThemeData.fallback] if there is no [IconTheme] ancestor.
+- [ColorScheme.of]，一个便捷方法，返回最近的 [Theme] 祖先的 [ThemeData.colorScheme]（等价于 `Theme.of(context).colorScheme`）。
+- [TextTheme.of]，一个便捷方法，返回最近的 [Theme] 祖先的 [ThemeData.textTheme]（等价于 `Theme.of(context).textTheme`）。
+- [IconTheme.of]，返回最近 [Theme] 的 [ThemeData.iconTheme]；如果没有 [IconTheme] 祖先，则返回 [IconThemeData.fallback]。
 
 ## 实例属性
 
 ### child
 
-The widget below this widget in the tree.
+组件树中位于此组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### data
 
-Specifies the color and typography values for descendant widgets.
+为后代组件指定颜色和排版取值。

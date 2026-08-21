@@ -3,11 +3,11 @@ title: DrawerTheme
 slug: DrawerTheme-class
 ---
 
-An inherited widget that defines visual properties for [Drawer]s in this widget's subtree.
+一个继承组件（`InheritedWidget`），为其子树中的 [Drawer] 定义外观属性。
 
-Values specified here are used for [Drawer] properties that are not given an explicit non-null value.
+此处指定的值将用于未显式赋予非空值的 [Drawer] 属性。
 
-Using this would allow you to override the [ThemeData.drawerTheme].
+使用此组件可以覆盖 [ThemeData.drawerTheme]。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ const DrawerTheme({
 })
 ```
 
-Creates a theme that defines the [DrawerThemeData] properties for a [Drawer].
+创建一个主题，为 [Drawer] 定义 [DrawerThemeData] 属性。
 
 ## 静态方法
 
@@ -31,11 +31,11 @@ Creates a theme that defines the [DrawerThemeData] properties for a [Drawer].
 DrawerThemeData of(BuildContext context)
 ```
 
-Retrieves the [DrawerThemeData] from the closest ancestor [DrawerTheme].
+从最近的祖先 [DrawerTheme] 中获取 [DrawerThemeData]。
 
-If there is no enclosing [DrawerTheme] widget, then [ThemeData.drawerTheme] is used.
+如果没有包裹的 [DrawerTheme] 组件，则使用 [ThemeData.drawerTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DrawerThemeData theme = DrawerTheme.of(context);
@@ -45,4 +45,4 @@ DrawerThemeData theme = DrawerTheme.of(context);
 
 ### data
 
-Specifies the background color, scrim color, elevation, and shape for descendant [Drawer] widgets.
+指定后代 [Drawer] 组件的背景颜色、遮罩颜色、高度和形状。

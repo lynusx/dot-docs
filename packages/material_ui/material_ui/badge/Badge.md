@@ -3,15 +3,15 @@ title: Badge
 slug: Badge-class
 ---
 
-A Material Design "badge".
+Material Design "徽标"（badge）。
 
-A badge's [label] conveys a small amount of information about its [child], like a count or status. If the label is null then this is a "small" badge that's displayed as a [smallSize] diameter filled circle. Otherwise this is a [StadiumBorder] shaped "large" badge with height [largeSize].
+徽标的 [label] 用于传达关于其 [child] 的少量信息，比如计数或状态。如果 label 为 null，这就是一个"小号"徽标，显示为直径为 [smallSize] 的填充圆形。否则，这就是一个高度为 [largeSize] 的 [StadiumBorder] 形状"大号"徽标。
 
-Badges are typically used to decorate the icon within a [BottomNavigationBarItem] or a [NavigationRailDestination] or a button's icon, as in [TextButton.icon]. The badge's default configuration is intended to work well with a default sized (24) [Icon].
+徽标通常用于装饰 [BottomNavigationBarItem]、[NavigationRailDestination] 中的图标，或按钮的图标（如 [TextButton.icon]）。徽标的默认配置适合与默认大小（24）的 [Icon] 搭配使用。
 
 <callout-box>
 
-This example shows how to create a [Badge] with label and count wrapped on an icon in an [IconButton].
+此示例展示了如何创建一个带有 label 和计数、包裹在 [IconButton] 图标上的 [Badge]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -40,9 +40,9 @@ const Badge({
 })
 ```
 
-Create a Badge that stacks [label] on top of [child].
+创建一个将 [label] 叠放在 [child] 之上的 Badge。
 
-If [label] is null then just a filled circle is displayed. Otherwise the [label] is displayed within a [StadiumBorder] shaped area.
+如果 [label] 为 null，则只显示一个填充圆形。否则，[label] 会显示在一个 [StadiumBorder] 形状的区域内。
 
 ### count
 
@@ -64,93 +64,94 @@ Badge.count({
 })
 ```
 
-Convenience constructor for creating a badge with a numeric label based on [count].
+创建带有基于 [count] 数字标签的徽标的便捷构造函数。
 
-Initializes [label] with a [Text] widget that shows:
+用一个显示以下内容的 [Text] 组件初始化 [label]：
 
-- the [count] value if it is less than or equal to [maxCount],
-- otherwise, shows '[maxCount]+'.
+- 如果 [count] 的值小于或等于 [maxCount]，显示该值；
+- 否则显示"[maxCount]+"。
 
-For example, if [count] is 1000 and [maxCount] is 99, the label will display '99+'.
+例如，如果 [count] 为 1000，[maxCount] 为 99，则标签将显示"99+"。
 
 ## 实例属性
 
 ### alignment
 
-Combined with [offset] to determine the location of the [label] relative to the [child].
+与 [offset] 结合使用，用于确定 [label] 相对于 [child] 的位置。
 
-The alignment positions the label in the same way a child of an [Align] widget is positioned, except that, the alignment is resolved as if the label was a [largeSize] square and [offset] is added to the result.
+alignment 用与 [Align] 组件子组件相同的方式来定位 label，不同的是，alignment 是按照 label 为一个 [largeSize] 大小的正方形来解析的，随后再加上 [offset]。
 
-This value is only used if [label] is non-null.
+此值仅在 [label] 不为 null 时使用。
 
-Defaults to the [BadgeTheme]'s alignment, or [AlignmentDirectional.topEnd] if the theme's value is null.
+默认为 [BadgeTheme] 的 alignment，如果主题值为 null，则默认为 [AlignmentDirectional.topEnd]。
 
 ### backgroundColor
 
-The badge's fill color.
+徽标的填充颜色。
 
-Defaults to the [BadgeTheme]'s background color, or [ColorScheme.error] if the theme value is null.
+默认为 [BadgeTheme] 的背景色，如果主题值为 null，则默认为 [ColorScheme.error]。
 
 ### child
 
-The widget that the badge is stacked on top of.
+徽标叠放于其上的组件。
 
-Typically this is an default sized [Icon] that's part of a [BottomNavigationBarItem] or a [NavigationRailDestination].
+通常是属于 [BottomNavigationBarItem] 或 [NavigationRailDestination] 的默认大小 [Icon]。
 
 ### isLabelVisible
 
-If false, the badge's [label] is not included.
+如果为 false，则不包含徽标的 [label]。
 
-This flag is true by default. It's intended to make it convenient to create a badge that's only shown under certain conditions.
+此标志默认为 true。它便于创建只在特定条件下才显示的徽标。
 
 ### label
 
-The badge's content, typically a [Text] widget that contains 1 to 4 characters.
+徽标的内容，通常是一个包含 1 到 4 个字符的 [Text] 组件。
 
-If the label is null then this is a "small" badge that's displayed as a [smallSize] diameter filled circle. Otherwise this is a [StadiumBorder] shaped "large" badge with height [largeSize].
+如果 label 为 null，这就是一个"小号"徽标，显示为直径为 [smallSize] 的填充圆形。否则，这就是一个高度为 [largeSize] 的 [StadiumBorder] 形状"大号"徽标。
 
 ### largeSize
 
-The badge's height if [label] is non-null.
+当 [label] 不为 null 时，徽标的高度。
 
-Defaults to the [BadgeTheme]'s large size, or 16 if the theme value is null. If the default value is overridden then it may be useful to also override [padding] and [alignment].
+默认为 [BadgeTheme] 的 large size，如果主题值为 null，则默认为 16。如果重写了默认值，最好同时也重写 [padding] 和 [alignment]。
 
 ### offset
 
-Combined with [alignment] to determine the location of the [label] relative to the [child].
+与 [alignment] 结合使用，用于确定 [label] 相对于 [child] 的位置。
 
-This value is only used if [label] is non-null.
+此值仅在 [label] 不为 null 时使用。
 
-Defaults to the [BadgeTheme]'s offset, or if the theme's value is null then `Offset(4, -4)` for [TextDirection.ltr] or `Offset(-4, -4)` for [TextDirection.rtl].
+默认为 [BadgeTheme] 的 offset；如果主题值为 null，则对于 [TextDirection.ltr] 默认为 `Offset(4, -4)`，对于 [TextDirection.rtl] 默认为 `Offset(-4, -4)`。
 
 ### padding
 
-The padding added to the badge's label.
+添加到徽标 label 上的内边距。
 
-This value is only used if [label] is non-null.
+此值仅在 [label] 不为 null 时使用。
 
-Defaults to the [BadgeTheme]'s padding, or 4 pixels on the left and right if the theme's value is null.
+默认为 [BadgeTheme] 的 padding；如果主题值为 null，则默认为左右各 4 像素。
 
 ### smallSize
 
-The diameter of the badge if [label] is null.
+当 [label] 为 null 时，徽标的直径。
 
-Defaults to the [BadgeTheme]'s small size, or 6 if the theme value is null.
+默认为 [BadgeTheme] 的 small size，如果主题值为 null，则默认为 6。
 
 ### textColor
 
-The color of the badge's [label] text.
+徽标 [label] 文字的颜色。
 
-This color overrides the color of the label's [textStyle].
+此颜色会覆盖 label 的 [textStyle] 颜色。
 
-Defaults to the [BadgeTheme]'s foreground color, or [ColorScheme.onError] if the theme value is null.
+默认为 [BadgeTheme] 的前景色，如果主题值为 null，则默认为 [ColorScheme.onError]。
 
 ### textStyle
 
-The [DefaultTextStyle] for the badge's label.
+徽标 label 使用的 [DefaultTextStyle]。
 
-The text style's color is overwritten by the [textColor].
+该文本样式的颜色会被 [textColor] 覆盖。
 
-This value is only used if [label] is non-null.
+此值仅在 [label] 不为 null 时使用。
 
-Defaults to the [BadgeTheme]'s text style, or the overall theme's [TextTheme.labelSmall] if the badge theme's value is null. If the default text style is overridden then it may be useful to also override [largeSize], [padding], and [alignment].
+默认为 [BadgeTheme] 的文本样式，如果 badge 主题的值为 null，则默认为整体主题的 [TextTheme.labelSmall]。如果重写了默认文本样式，最好同时也重写 [largeSize]、[padding] 和 [alignment]。
+</content>

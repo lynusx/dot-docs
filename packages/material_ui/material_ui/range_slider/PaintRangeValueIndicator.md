@@ -8,4 +8,4 @@ typedef PaintRangeValueIndicator =
     void Function(PaintingContext context, Offset offset)
 ```
 
-[RangeSlider] uses this callback to paint the value indicator on the overlay. Since the value indicator is painted on the Overlay; this method paints the value indicator in a [RenderBox] that appears in the [Overlay].
+[RangeSlider] 使用此回调在 overlay 上绘制值指示器。由于值指示器绘制在 Overlay 上，此方法会在出现在 [Overlay] 中的 [RenderBox] 内绘制值指示器。

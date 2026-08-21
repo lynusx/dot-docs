@@ -3,18 +3,18 @@ title: DropdownMenuCloseBehavior
 slug: DropdownMenuCloseBehavior-enum
 ---
 
-Defines the behavior for closing the dropdown menu when an item is selected.
+定义选中某一项时下拉菜单的关闭行为。
 
 ## 枚举值
 
 ### all
 
-Closes all open menus in the widget tree.
+关闭组件树中所有已打开的菜单。
 
 ### self
 
-Closes only the current dropdown menu.
+仅关闭当前的下拉菜单。
 
 ### none
 
-Does not close any menus.
+不关闭任何菜单。

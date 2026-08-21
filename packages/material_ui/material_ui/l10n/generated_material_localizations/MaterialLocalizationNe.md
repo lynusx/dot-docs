@@ -3,7 +3,7 @@ title: MaterialLocalizationNe
 slug: MaterialLocalizationNe-class
 ---
 
-The translations for Nepali (`ne`).
+尼泊尔语（`ne`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationNe({
 })
 ```
 
-Create an instance of the translation bundle for Nepali.
+创建尼泊尔语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

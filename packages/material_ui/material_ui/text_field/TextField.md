@@ -3,31 +3,31 @@ title: TextField
 slug: TextField-class
 ---
 
-A Material Design text field.
+一个 Material Design 风格的文本框。
 
-A text field lets the user enter text, either with hardware keyboard or with an onscreen keyboard.
+文本框让用户可以通过硬件键盘或屏幕键盘输入文本。
 
-The text field calls the [onChanged] callback whenever the user changes the text in the field. If the user indicates that they are done typing in the field (e.g., by pressing a button on the soft keyboard), the text field calls the [onSubmitted] callback.
+每当用户更改文本框中的文本时，文本框都会调用 [onChanged] 回调。如果用户表示已完成在该字段中的输入（例如，通过按下软键盘上的某个按钮），文本框会调用 [onSubmitted] 回调。
 
-To control the text that is displayed in the text field, use the [controller]. For example, to set the initial value of the text field, use a [controller] that already contains some text. The [controller] can also control the selection and composing region (and to observe changes to the text, selection, and composing region).
+要控制文本框中显示的文本，请使用 [controller]。例如，要设置文本框的初始值，可以使用一个已包含部分文本的 [controller]。[controller] 还可以控制选区与组字区域（并观察文本、选区和组字区域的变化）。
 
-By default, a text field has a [decoration] that draws a divider below the text field. You can use the [decoration] property to control the decoration, for example by adding a label or an icon. If you set the [decoration] property to null, the decoration will be removed entirely, including the extra padding introduced by the decoration to save space for the labels.
+默认情况下，文本框带有一个 [decoration]，会在文本框下方绘制一条分隔线。你可以使用 [decoration] 属性来控制装饰效果，例如添加标签或图标。如果将 [decoration] 属性设为 null，装饰会被完全移除，包括装饰为给标签预留空间而引入的额外内边距。
 
-If [decoration] is non-null (which is the default), the text field requires one of its ancestors to be a [Material] widget.
+如果 [decoration] 不为 null（这是默认情况），文本框要求其祖先节点中必须有一个 [Material] 组件。
 
-To integrate the [TextField] into a [Form] with other [FormField] widgets, consider using [TextFormField].
+要将 [TextField] 与其他 [FormField] 组件一起集成到 [Form] 中，可以考虑使用 [TextFormField]。
 
 {@macro cupertino_ui.textfield.wantKeepAlive}
 
-Remember to call [TextEditingController.dispose] on the [TextEditingController] when it is no longer needed. This will ensure we discard any resources used by the object.
+请记得在不再需要 [TextEditingController] 时调用其 [TextEditingController.dispose] 方法，这能确保释放该对象所占用的所有资源。
 
-If this field is part of a scrolling container that lazily constructs its children, like a [ListView] or a [CustomScrollView], then a [controller] should be specified. The controller's lifetime should be managed by a stateful widget ancestor of the scrolling container.
+如果该字段位于一个懒加载构建子项的滚动容器中（例如 [ListView] 或 [CustomScrollView]），则应指定一个 [controller]。该控制器的生命周期应由滚动容器的某个有状态组件祖先节点来管理。
 
-## Obscured Input
+## 隐藏输入内容
 
 <callout-box>
 
-This example shows how to create a [TextField] that will obscure input. The [InputDecoration] surrounds the field in a border using [OutlineInputBorder] and adds a label.
+此示例展示了如何创建一个会隐藏输入内容的 [TextField]。[InputDecoration] 使用 [OutlineInputBorder] 为该字段加上边框并添加了标签。
 
 {@macro material_ui.dartpad_guide}
 
@@ -35,13 +35,13 @@ This example shows how to create a [TextField] that will obscure input. The [Inp
 
 </callout-box>
 
-## Reading values
+## 读取值
 
-A common way to read a value from a TextField is to use the [onSubmitted] callback. This callback is applied to the text field's current value when the user finishes editing.
+从 TextField 读取值的常见方式是使用 [onSubmitted] 回调。用户完成编辑时，该回调会作用于文本框的当前值。
 
 <callout-box>
 
-This sample shows how to get a value from a TextField via the [onSubmitted] callback.
+此示例展示了如何通过 [onSubmitted] 回调从 TextField 获取值。
 
 {@macro material_ui.dartpad_guide}
 
@@ -51,17 +51,17 @@ This sample shows how to get a value from a TextField via the [onSubmitted] call
 
 {@macro flutter.widgets.EditableText.lifeCycle}
 
-For most applications the [onSubmitted] callback will be sufficient for reacting to user input.
+对于大多数应用而言，[onSubmitted] 回调已足以应对用户输入。
 
-The [onEditingComplete] callback also runs when the user finishes editing. It's different from [onSubmitted] because it has a default value which updates the text controller and yields the keyboard focus. Applications that require different behavior can override the default [onEditingComplete] callback.
+用户完成编辑时 [onEditingComplete] 回调也会运行。它与 [onSubmitted] 的区别在于，它有一个默认行为：更新文本控制器并让出键盘焦点。需要不同行为的应用可以重写默认的 [onEditingComplete] 回调。
 
-Keep in mind you can also always read the current string from a TextField's [TextEditingController] using [TextEditingController.text].
+请记住，你也始终可以使用 [TextEditingController.text] 从 TextField 的 [TextEditingController] 中读取当前字符串。
 
-## Handling emojis and other complex characters
+## 处理 emoji 及其他复杂字符
 
 {@macro flutter.widgets.EditableText.onChanged}
 
-In the live Dartpad example above, try typing the emoji 👨‍👩‍👦 into the field and submitting. Because the example code measures the length with `value.characters.length`, the emoji is correctly counted as a single character.
+在上面的实时 Dartpad 示例中，尝试在字段中输入 emoji 表情 👨‍👩‍👦 并提交。由于示例代码使用 `value.characters.length` 来测量长度，该 emoji 会被正确地计为单个字符。
 
 {@macro flutter.widgets.editableText.showCaretOnScreen}
 
@@ -69,7 +69,7 @@ In the live Dartpad example above, try typing the emoji 👨‍👩‍👦 into 
 
 <callout-box>
 
-This sample shows how to style a text field to match a filled or outlined Material Design 3 text field.
+此示例展示了如何设置文本框的样式，以匹配填充式或轮廓式的 Material Design 3 文本框。
 
 {@macro material_ui.dartpad_guide}
 
@@ -77,13 +77,13 @@ This sample shows how to style a text field to match a filled or outlined Materi
 
 </callout-box>
 
-## Scrolling Considerations
+## 滚动相关注意事项
 
-If this [TextField] is not a descendant of [Scaffold] and is being used within a [Scrollable] or nested [Scrollable]s, consider placing a [ScrollNotificationObserver] above the root [Scrollable] that contains this [TextField] to ensure proper scroll coordination for [TextField] and its components like [TextSelectionOverlay].
+如果此 [TextField] 不是 [Scaffold] 的后代节点，且被用在某个 [Scrollable] 或嵌套的多个 [Scrollable] 中，建议在包含此 [TextField] 的最外层根 [Scrollable] 之上放置一个 [ScrollNotificationObserver]，以确保 [TextField] 及其 [TextSelectionOverlay] 等组件的滚动协调正常工作。
 
 <callout-box>
 
-This sample demonstrates how to use the [Shortcuts] and [Actions] widgets to create a custom `Shift+Enter` keyboard shortcut for inserting a new line in a [TextField].
+此示例演示了如何使用 [Shortcuts] 和 [Actions] 组件，为 [TextField] 创建一个自定义的 `Shift+Enter` 键盘快捷键，用于插入换行符。
 
 {@macro material_ui.dartpad_guide}
 
@@ -91,16 +91,16 @@ This sample demonstrates how to use the [Shortcuts] and [Actions] widgets to cre
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [TextFormField], which integrates with the [Form] widget.
-- [InputDecorator], which shows the labels and other visual elements that surround the actual text editing widget.
-- [EditableText], which is the raw text editing control at the heart of a [TextField]. The [EditableText] widget is rarely used directly unless you are implementing an entirely different design language, such as Cupertino.
+- [TextFormField]，它可以与 [Form] 组件集成。
+- [InputDecorator]，它会显示围绕实际文本编辑组件的标签及其他可视元素。
+- [EditableText]，它是 [TextField] 核心的原始文本编辑控件。除非你要实现一套完全不同的设计语言（例如 Cupertino），否则很少会直接使用 [EditableText] 组件。
 - <https://material.io/design/components/text-fields.html>
-- Cookbook: [Create and style a text field](https://docs.flutter.dev/cookbook/forms/text-input)
-- Cookbook: [Handle changes to a text field](https://docs.flutter.dev/cookbook/forms/text-field-changes)
-- Cookbook: [Retrieve the value of a text field](https://docs.flutter.dev/cookbook/forms/retrieve-input)
-- Cookbook: [Focus and text fields](https://docs.flutter.dev/cookbook/forms/focus)
+- Cookbook（教程集）：[创建并设置文本框样式](https://docs.flutter.dev/cookbook/forms/text-input)
+- Cookbook（教程集）：[处理文本框的更改](https://docs.flutter.dev/cookbook/forms/text-field-changes)
+- Cookbook（教程集）：[获取文本框的值](https://docs.flutter.dev/cookbook/forms/retrieve-input)
+- Cookbook（教程集）：[焦点与文本框](https://docs.flutter.dev/cookbook/forms/focus)
 
 ## 构造函数
 
@@ -185,42 +185,42 @@ const TextField({
 })
 ```
 
-Creates a Material Design text field.
+创建一个 Material Design 文本框。
 
-If [decoration] is non-null (which is the default), the text field requires one of its ancestors to be a [Material] widget.
+如果 [decoration] 不为 null（这是默认情况），文本框要求其祖先节点中必须有一个 [Material] 组件。
 
-To remove the decoration entirely (including the extra padding introduced by the decoration to save space for the labels), set the [decoration] to null.
+若要完全移除装饰（包括装饰为给标签预留空间而引入的额外内边距），请将 [decoration] 设为 null。
 
-The [maxLines] property can be set to null to remove the restriction on the number of lines. By default, it is one, meaning this is a single-line text field. [maxLines] must not be zero.
+[maxLines] 属性可设为 null 以取消对行数的限制。默认值为 1，表示这是单行文本框。[maxLines] 不能为 0。
 
-The [maxLength] property is set to null by default, which means the number of characters allowed in the text field is not restricted. If [maxLength] is set a character counter will be displayed below the field showing how many characters have been entered. If the value is set to a positive integer it will also display the maximum allowed number of characters to be entered. If the value is set to [TextField.noMaxLength] then only the current length is displayed.
+[maxLength] 属性默认为 null，表示对文本框中允许输入的字符数不做限制。如果设置了 [maxLength]，字段下方会显示一个字符计数器，展示已输入的字符数。如果该值设为正整数，还会显示允许输入的最大字符数。如果该值设为 [TextField.noMaxLength]，则只显示当前长度。
 
-After [maxLength] characters have been input, additional input is ignored, unless [maxLengthEnforcement] is set to [MaxLengthEnforcement.none]. The text field enforces the length with a [LengthLimitingTextInputFormatter], which is evaluated after the supplied [inputFormatters], if any. The [maxLength] value must be either null or greater than zero.
+输入达到 [maxLength] 个字符后，除非将 [maxLengthEnforcement] 设为 [MaxLengthEnforcement.none]，否则后续输入会被忽略。文本框通过 [LengthLimitingTextInputFormatter] 强制执行该长度限制，该限制器会在提供的 [inputFormatters]（如果有）之后被求值。[maxLength] 的值必须为 null 或大于零。
 
-If [maxLengthEnforcement] is set to [MaxLengthEnforcement.none], then more than [maxLength] characters may be entered, and the error counter and divider will switch to the [decoration].errorStyle when the limit is exceeded.
+如果将 [maxLengthEnforcement] 设为 [MaxLengthEnforcement.none]，则允许输入超过 [maxLength] 的字符数，并且当超出限制时，错误计数器和分隔线会切换为 [decoration].errorStyle 的样式。
 
-The text cursor is not shown if [showCursor] is false or if [showCursor] is null (the default) and [readOnly] is true.
+如果 [showCursor] 为 false，或者 [showCursor] 为 null（默认值）且 [readOnly] 为 true，则不会显示文本光标。
 
-The [selectionHeightStyle] and [selectionWidthStyle] properties allow changing the shape of the selection highlighting. These properties default to [EditableText.defaultSelectionHeightStyle] and [EditableText.defaultSelectionHeightStyle], respectively.
+[selectionHeightStyle] 和 [selectionWidthStyle] 属性可用于更改选区高亮的形状。这两个属性分别默认为 [EditableText.defaultSelectionHeightStyle] 和 [EditableText.defaultSelectionHeightStyle]。
 
-See also:
+另请参阅：
 
-- [maxLength], which discusses the precise meaning of "number of characters" and how it may differ from the intuitive meaning.
+- [maxLength]，其中讨论了"字符数"的精确含义，以及它可能与直觉理解有何不同。
 
 ## 静态属性
 
 ### materialMisspelledTextStyle
 
-The [TextStyle] used to indicate misspelled words in the Material style.
+用于以 Material 风格标示拼写错误单词的 [TextStyle]。
 
-See also:
+另请参阅：
 
-- [SpellCheckConfiguration.misspelledTextStyle], the style configured to mark misspelled words with.
-- [CupertinoTextField.cupertinoMisspelledTextStyle], the style configured to mark misspelled words with in the Cupertino style.
+- [SpellCheckConfiguration.misspelledTextStyle]，用于标记拼写错误单词的配置样式。
+- [CupertinoTextField.cupertinoMisspelledTextStyle]，用于以 Cupertino 风格标记拼写错误单词的配置样式。
 
 ### noMaxLength
 
-If [maxLength] is set to this value, only the "current input length" part of the character counter is shown.
+如果 [maxLength] 被设为此值，则字符计数器只显示"当前已输入长度"部分。
 
 ## 静态方法
 
@@ -233,15 +233,15 @@ Widget defaultSpellCheckSuggestionsToolbarBuilder(
 )
 ```
 
-Default builder for [TextField]'s spell check suggestions toolbar.
+[TextField] 拼写检查建议工具栏的默认构建器。
 
-On Apple platforms, builds an iOS-style toolbar. Everywhere else, builds an Android-style toolbar.
+在 Apple 平台上会构建 iOS 风格的工具栏，在其他所有平台上则构建 Android 风格的工具栏。
 
-See also:
+另请参阅：
 
-- [spellCheckConfiguration], where this is typically specified for [TextField].
-- [SpellCheckConfiguration.spellCheckSuggestionsToolbarBuilder], the parameter for which this is the default value for [TextField].
-- [CupertinoTextField.defaultSpellCheckSuggestionsToolbarBuilder], which is like this but specifies the default for [CupertinoTextField].
+- [spellCheckConfiguration]，通常在 [TextField] 中通过它来指定此构建器。
+- [SpellCheckConfiguration.spellCheckSuggestionsToolbarBuilder]，此构建器是该参数在 [TextField] 中的默认值。
+- [CupertinoTextField.defaultSpellCheckSuggestionsToolbarBuilder]，与此类似，但指定的是 [CupertinoTextField] 的默认值。
 
 ### inferAndroidSpellCheckConfiguration
 
@@ -251,7 +251,7 @@ SpellCheckConfiguration inferAndroidSpellCheckConfiguration(
 )
 ```
 
-Returns a new [SpellCheckConfiguration] where the given configuration has had any missing values replaced with their defaults for the Android platform.
+返回一个新的 [SpellCheckConfiguration]，其中给定配置里所有缺失的值都已替换为 Android 平台的默认值。
 
 ## 实例属性
 
@@ -270,11 +270,11 @@ Returns a new [SpellCheckConfiguration] where the given configuration has had an
 
 ### buildCounter
 
-Callback that generates a custom [InputDecoration.counter] widget.
+用于生成自定义 [InputDecoration.counter] 组件的回调。
 
-See [InputCounterWidgetBuilder] for an explanation of the passed in arguments. The returned widget will be placed below the line in place of the default widget built when [InputDecoration.counterText] is specified.
+有关传入参数的说明，请参阅 [InputCounterWidgetBuilder]。返回的组件会被放置在分隔线下方，取代指定 [InputDecoration.counterText] 时构建的默认组件。
 
-The returned widget will be wrapped in a [Semantics] widget for accessibility, but it also needs to be accessible itself. For example, if returning a Text widget, set the [Text.semanticsLabel] property.
+返回的组件会被包裹在一个 [Semantics] 组件中以支持无障碍访问，但它本身也需要具备可访问性。例如，如果返回的是 Text 组件，请设置其 [Text.semanticsLabel] 属性。
 
 <callout-box>
 
@@ -296,56 +296,56 @@ Widget counter(
 
 </callout-box>
 
-If buildCounter returns null, then no counter and no Semantics widget will be created at all.
+如果 buildCounter 返回 null，则不会创建计数器，也不会创建 Semantics 组件。
 
 ### canRequestFocus
 
-Determine whether this text field can request the primary focus.
+决定此文本框是否可以请求主焦点。
 
-Defaults to true. If false, the text field will not request focus when tapped, or when its context menu is displayed. If false it will not be possible to move the focus to the text field with tab key.
+默认为 true。如果为 false，文本框在被点击或其上下文菜单显示时都不会请求焦点。如果为 false，则无法通过 Tab 键将焦点移到该文本框上。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### contentInsertionConfiguration
 
-Configuration of handler for media content inserted via the system input method.
+通过系统输入法插入的媒体内容的处理器配置。
 
-For more information, see [EditableText.contentInsertionConfiguration].
+更多信息请参阅 [EditableText.contentInsertionConfiguration]。
 
 ### contextMenuBuilder
 
 {@macro flutter.widgets.EditableText.contextMenuBuilder}
 
-If not provided, will build a default menu based on the platform.
+如果未提供，将根据平台构建一个默认菜单。
 
-See also:
+另请参阅：
 
-- [AdaptiveTextSelectionToolbar], which is built by default.
-- [BrowserContextMenu], which allows the browser's context menu on web to be disabled and Flutter-rendered context menus to appear.
+- [AdaptiveTextSelectionToolbar]，默认情况下即由它构建。
+- [BrowserContextMenu]，它可以禁用 Web 端浏览器自带的上下文菜单，转而显示由 Flutter 渲染的上下文菜单。
 
 ### controller
 
-Controls the text being edited.
+控制正在编辑的文本。
 
-If null, this widget will create its own [TextEditingController].
+如果为 null，该组件会自行创建一个 [TextEditingController]。
 
 ### cursorColor
 
-The color of the cursor.
+光标的颜色。
 
-The cursor indicates the current location of text insertion point in the field.
+光标标示了字段中当前的文本插入位置。
 
-If this is null it will default to the ambient [DefaultSelectionStyle.cursorColor]. If that is null, and the [ThemeData.platform] is [TargetPlatform.iOS] or [TargetPlatform.macOS] it will use [CupertinoThemeData.primaryColor]. Otherwise it will use the value of [ColorScheme.primary] of [ThemeData.colorScheme].
+如果此值为 null，则默认使用环境中的 [DefaultSelectionStyle.cursorColor]。如果该值也为 null，且 [ThemeData.platform] 为 [TargetPlatform.iOS] 或 [TargetPlatform.macOS]，则会使用 [CupertinoThemeData.primaryColor]；否则会使用 [ThemeData.colorScheme] 的 [ColorScheme.primary] 值。
 
 ### cursorErrorColor
 
-The color of the cursor when the [InputDecorator] is showing an error.
+[InputDecorator] 显示错误状态时光标的颜色。
 
-If this is null it will default to [TextStyle.color] of [InputDecoration.errorStyle]. If that is null, it will use [ColorScheme.error] of [ThemeData.colorScheme].
+如果此值为 null，则默认使用 [InputDecoration.errorStyle] 的 [TextStyle.color]。如果该值也为 null，则会使用 [ThemeData.colorScheme] 的 [ColorScheme.error]。
 
 ### cursorHeight
 
@@ -365,11 +365,11 @@ If this is null it will default to [TextStyle.color] of [InputDecoration.errorSt
 
 ### decoration
 
-The decoration to show around the text field.
+在文本框周围显示的装饰。
 
-By default, draws a horizontal line under the text field but can be configured to show an icon, label, hint text, and error text.
+默认情况下会在文本框下方绘制一条水平线，但也可以配置为显示图标、标签、提示文本和错误文本。
 
-Specify null to remove the decoration entirely (including the extra padding introduced by the decoration to save space for the labels).
+指定为 null 可完全移除装饰（包括装饰为给标签预留空间而引入的额外内边距）。
 
 ### dragStartBehavior
 
@@ -393,11 +393,11 @@ Specify null to remove the decoration entirely (including the extra padding intr
 
 ### enabled
 
-If false the text field is "disabled": it ignores taps and its [decoration] is rendered in grey.
+如果为 false，文本框将处于"禁用"状态：忽略点击操作，且其 [decoration] 会以灰色渲染。
 
-If non-null this property overrides the [decoration]'s [InputDecoration.enabled] property.
+如果此属性非 null，会覆盖 [decoration] 的 [InputDecoration.enabled] 属性。
 
-When a text field is disabled, all of its children widgets are also disabled, including the [InputDecoration.suffixIcon]. If you need to keep the suffix icon interactive while disabling the text field, consider using [readOnly] and [enableInteractiveSelection] instead:
+文本框禁用时，它的所有子组件也会一并被禁用，包括 [InputDecoration.suffixIcon]。如果需要在禁用文本框的同时保持后缀图标可交互，可以考虑改用 [readOnly] 和 [enableInteractiveSelection]：
 
 ```dart
 TextField(
@@ -407,7 +407,7 @@ TextField(
   decoration: InputDecoration(
     suffixIcon: IconButton(
       onPressed: () {
-        // This will work because the TextField is enabled
+        // 这里可以正常触发，因为 TextField 是启用状态
       },
       icon: const Icon(Icons.edit_outlined),
     ),
@@ -421,33 +421,33 @@ TextField(
 
 ### focusNode
 
-Defines the keyboard focus for this widget.
+定义该组件的键盘焦点。
 
-The [focusNode] is a long-lived object that's typically managed by a [StatefulWidget] parent. See [FocusNode] for more information.
+[focusNode] 是一个长期存在的对象，通常由某个 [StatefulWidget] 父组件管理。更多信息请参阅 [FocusNode]。
 
-To give the keyboard focus to this widget, provide a [focusNode] and then use the current [FocusScope] to request the focus:
+要将键盘焦点交给该组件，请提供一个 [focusNode]，然后使用当前的 [FocusScope] 来请求焦点：
 
 ```dart
 FocusScope.of(context).requestFocus(myFocusNode);
 ```
 
-This happens automatically when the widget is tapped.
+当该组件被点击时，这一过程会自动发生。
 
-To be notified when the widget gains or loses the focus, add a listener to the [focusNode]:
+要在该组件获得或失去焦点时收到通知，请为 [focusNode] 添加一个监听器：
 
 ```dart
 myFocusNode.addListener(() { print(myFocusNode.hasFocus); });
 ```
 
-If null, this widget will create its own [FocusNode].
+如果为 null，该组件会自行创建一个 [FocusNode]。
 
-## Keyboard
+## 键盘
 
-Requesting the focus will typically cause the keyboard to be shown if it's not showing already.
+请求焦点通常会使键盘弹出（如果尚未显示的话）。
 
-On Android, the user can hide the keyboard - without changing the focus - with the system back button. They can restore the keyboard's visibility by tapping on a text field. The user might hide the keyboard and switch to a physical keyboard, or they might just need to get it out of the way for a moment, to expose something it's obscuring. In this case requesting the focus again will not cause the focus to change, and will not make the keyboard visible.
+在 Android 上，用户可以在不改变焦点的情况下，通过系统返回键隐藏键盘；点击文本框即可恢复键盘的显示。用户可能是要隐藏键盘并切换到实体键盘，也可能只是暂时需要把键盘挪开，以便看清被它遮住的内容。在这种情况下，再次请求焦点不会改变焦点状态，也不会让键盘重新显示。
 
-This widget builds an [EditableText] and will ensure that the keyboard is showing when it is tapped by calling [EditableTextState.requestKeyboard()].
+该组件会构建一个 [EditableText]，并通过调用 [EditableTextState.requestKeyboard()] 来确保被点击时键盘会显示出来。
 
 ### groupId
 
@@ -459,9 +459,9 @@ This widget builds an [EditableText] and will ensure that the keyboard is showin
 
 ### ignorePointers
 
-Determines whether this widget ignores pointer events.
+决定该组件是否忽略指针事件。
 
-Defaults to null, and when null, does nothing.
+默认为 null；为 null 时不做任何处理。
 
 ### inputFormatters
 
@@ -469,11 +469,11 @@ Defaults to null, and when null, does nothing.
 
 ### keyboardAppearance
 
-The appearance of the keyboard.
+键盘的外观样式。
 
-This setting is only honored on iOS devices.
+此设置仅在 iOS 设备上生效。
 
-If unset, defaults to [ThemeData.brightness].
+如果未设置，默认使用 [ThemeData.brightness]。
 
 ### keyboardType
 
@@ -481,15 +481,15 @@ If unset, defaults to [ThemeData.brightness].
 
 ### magnifierConfiguration
 
-The configuration for the magnifier of this text field.
+该文本框放大镜的配置。
 
-By default, builds a [CupertinoTextMagnifier] on iOS and [TextMagnifier] on Android, and builds nothing on all other platforms. To suppress the magnifier, consider passing [TextMagnifierConfiguration.disabled].
+默认情况下，会在 iOS 上构建 [CupertinoTextMagnifier]，在 Android 上构建 [TextMagnifier]，在其他所有平台上不构建任何内容。要禁用放大镜，可以考虑传入 [TextMagnifierConfiguration.disabled]。
 
 {@macro flutter.widgets.magnifier.intro}
 
 <callout-box>
 
-This sample demonstrates how to customize the magnifier that this text field uses.
+此示例演示了如何自定义此文本框所使用的放大镜。
 
 {@macro material_ui.dartpad_guide}
 
@@ -499,25 +499,25 @@ This sample demonstrates how to customize the magnifier that this text field use
 
 ### maxLength
 
-The maximum number of characters (Unicode grapheme clusters) to allow in the text field.
+文本框中允许的最大字符数（Unicode 字位簇）。
 
-If set, a character counter will be displayed below the field showing how many characters have been entered. If set to a number greater than 0, it will also display the maximum number allowed. If set to [TextField.noMaxLength] then only the current character count is displayed. To remove the counter, set [InputDecoration.counterText] to an empty string or return null from [TextField.buildCounter] callback.
+如果设置了此值，字段下方会显示一个字符计数器，展示已输入的字符数。如果设为大于 0 的数字，还会显示允许输入的最大字符数。如果设为 [TextField.noMaxLength]，则只显示当前字符数。要移除计数器，可以将 [InputDecoration.counterText] 设为空字符串，或让 [TextField.buildCounter] 回调返回 null。
 
-After [maxLength] characters have been input, additional input is ignored, unless [maxLengthEnforcement] is set to [MaxLengthEnforcement.none].
+输入达到 [maxLength] 个字符后，除非将 [maxLengthEnforcement] 设为 [MaxLengthEnforcement.none]，否则后续输入会被忽略。
 
-The text field enforces the length with a [LengthLimitingTextInputFormatter], which is evaluated after the supplied [inputFormatters], if any.
+文本框通过 [LengthLimitingTextInputFormatter] 强制执行该长度限制，该限制器会在提供的 [inputFormatters]（如果有）之后被求值。
 
-This value must be either null, [TextField.noMaxLength], or greater than 0. If null (the default) then there is no limit to the number of characters that can be entered. If set to [TextField.noMaxLength], then no limit will be enforced, but the number of characters entered will still be displayed.
+此值必须为 null、[TextField.noMaxLength]，或大于 0。如果为 null（默认值），则对可输入的字符数没有限制。如果设为 [TextField.noMaxLength]，则不会强制执行任何限制，但仍会显示已输入的字符数。
 
-Whitespace characters (e.g. newline, space, tab) are included in the character count.
+空白字符（例如换行符、空格、制表符）也会计入字符数。
 
-If [maxLengthEnforcement] is [MaxLengthEnforcement.none], then more than [maxLength] characters may be entered, but the error counter and divider will switch to the [decoration]'s [InputDecoration.errorStyle] when the limit is exceeded.
+如果 [maxLengthEnforcement] 为 [MaxLengthEnforcement.none]，则允许输入超过 [maxLength] 的字符数，但当超出限制时，错误计数器和分隔线会切换为 [decoration] 的 [InputDecoration.errorStyle] 样式。
 
 {@macro flutter.services.lengthLimitingTextInputFormatter.maxLength}
 
 ### maxLengthEnforcement
 
-Determines how the [maxLength] limit should be enforced.
+决定 [maxLength] 限制的强制执行方式。
 
 {@macro flutter.services.textFormatter.effectiveMaxLengthEnforcement}
 
@@ -527,28 +527,28 @@ Determines how the [maxLength] limit should be enforced.
 
 {@macro flutter.widgets.editableText.maxLines}
 
-- [expands], which determines whether the field should fill the height of its parent.
+- [expands]，决定该字段是否应填满其父容器的高度。
 
 ### minLines
 
 {@macro flutter.widgets.editableText.minLines}
 
-- [expands], which determines whether the field should fill the height of its parent.
+- [expands]，决定该字段是否应填满其父容器的高度。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+当鼠标指针进入或悬停在该组件上时使用的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是一个 [WidgetStateMouseCursor]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.error].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.error]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
 
-If this property is null, [WidgetStateMouseCursor.textable] will be used.
+如果此属性为 null，将使用 [WidgetStateMouseCursor.textable]。
 
-The [mouseCursor] is the only property of [TextField] that controls the appearance of the mouse pointer. All other properties related to "cursor" stand for the text cursor, which is usually a blinking vertical line at the editing position.
+[mouseCursor] 是 [TextField] 中唯一控制鼠标指针外观的属性。所有其他与"光标"（cursor）相关的属性指的都是文本光标，即编辑位置处通常闪烁的竖线。
 
 ### obscureText
 
@@ -564,14 +564,14 @@ The [mouseCursor] is the only property of [TextField] that controls the appearan
 
 ### onChanged
 
-Called when the user initiates a change to the TextField's value: when they have inserted or deleted text.
+当用户对 TextField 的值发起更改（插入或删除了文本）时调用。
 
-For more information, see [EditableText.onChanged].
+更多信息请参阅 [EditableText.onChanged]。
 
-See also:
+另请参阅：
 
-- [inputFormatters], which are called before [onChanged] runs and can validate and change ("format") the input value.
-- [onEditingComplete], [onSubmitted]: which are more specialized input change notifications.
+- [inputFormatters]，它们会在 [onChanged] 运行之前被调用，可以对输入值进行校验和更改（即"格式化"）。
+- [onEditingComplete]、[onSubmitted]：它们是更具针对性的输入更改通知。
 
 ### onEditingComplete
 
@@ -581,21 +581,21 @@ See also:
 
 {@macro flutter.widgets.editableText.onSubmitted}
 
-See also:
+另请参阅：
 
-- [TextInputAction.next] and [TextInputAction.previous], which automatically shift the focus to the next/previous focusable item when the user is done editing.
+- [TextInputAction.next] 和 [TextInputAction.previous]，它们会在用户完成编辑后自动将焦点转移到下一个/上一个可获取焦点的项目。
 
 ### onTap
 
 {@macro cupertino_ui.textfield.onTap}
 
-If [onTapAlwaysCalled] is enabled, this will also be called for consecutive taps.
+如果启用了 [onTapAlwaysCalled]，此回调也会在连续点击时被调用。
 
 ### onTapAlwaysCalled
 
-Whether [onTap] should be called for every tap.
+决定是否应在每次点击时都调用 [onTap]。
 
-Defaults to false, so [onTap] is only called for each distinct tap. When enabled, [onTap] is called for every tap including consecutive taps.
+默认为 false，此时 [onTap] 仅在每次独立的点击时被调用。启用后，[onTap] 会在每次点击（包括连续点击）时都被调用。
 
 ### onTapOutside
 
@@ -603,9 +603,9 @@ Defaults to false, so [onTap] is only called for each distinct tap. When enabled
 
 <callout-box>
 
-This example shows how to use a `TextFieldTapRegion` to wrap a set of "spinner" buttons that increment and decrement a value in the [TextField] without causing the text field to lose keyboard focus.
+此示例展示了如何使用 `TextFieldTapRegion` 来包裹一组用于对 [TextField] 中的值进行增减的"旋钮"按钮，同时不会导致文本框失去键盘焦点。
 
-This example includes a generic `SpinnerField<T>` class that you can copy into your own project and customize.
+此示例包含一个通用的 `SpinnerField<T>` 类，你可以将其复制到自己的项目中并进行自定义。
 
 {@macro material_ui.dartpad_guide}
 
@@ -613,9 +613,9 @@ This example includes a generic `SpinnerField<T>` class that you can copy into y
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [TapRegion] for how the region group is determined.
+- 关于区域组是如何确定的，请参阅 [TapRegion]。
 
 ### onTapUpOutside
 
@@ -655,20 +655,20 @@ See also:
 
 ### selectionEnabled
 
-no setter
+无 setter
 {@macro flutter.widgets.editableText.selectionEnabled}
 
 ### selectionHeightStyle
 
-Controls how tall the selection highlight boxes are computed to be.
+控制选区高亮框的计算高度。
 
-See [ui.BoxHeightStyle] for details on available styles.
+有关可用样式的详细信息，请参阅 [ui.BoxHeightStyle]。
 
 ### selectionWidthStyle
 
-Controls how wide the selection highlight boxes are computed to be.
+控制选区高亮框的计算宽度。
 
-See [ui.BoxWidthStyle] for details on available styles.
+有关可用样式的详细信息，请参阅 [ui.BoxWidthStyle]。
 
 ### showCursor
 
@@ -686,15 +686,15 @@ See [ui.BoxWidthStyle] for details on available styles.
 
 {@macro flutter.widgets.EditableText.spellCheckConfiguration}
 
-If [SpellCheckConfiguration.misspelledTextStyle] is not specified in this configuration, then [materialMisspelledTextStyle] is used by default.
+如果此配置中未指定 [SpellCheckConfiguration.misspelledTextStyle]，则默认使用 [materialMisspelledTextStyle]。
 
 ### statesController
 
-Represents the interactive "state" of this widget in terms of a set of [WidgetState]s, including [WidgetState.disabled], [WidgetState.hovered], [WidgetState.error], and [WidgetState.focused].
+以一组 [WidgetState] 来表示该组件的交互"状态"，包括 [WidgetState.disabled]、[WidgetState.hovered]、[WidgetState.error] 和 [WidgetState.focused]。
 
-Classes based on this one can provide their own [WidgetStatesController] to which they've added listeners. They can also update the controller's [WidgetStatesController.value] however, this may only be done when it's safe to call [State.setState], like in an event handler.
+基于此类构建的类可以提供各自的 [WidgetStatesController]，并为其添加监听器。它们也可以更新控制器的 [WidgetStatesController.value]，但这只能在可以安全调用 [State.setState] 的时机进行（例如在事件处理函数中）。
 
-The controller's [WidgetStatesController.value] represents the set of states that a widget's visual properties, typically [WidgetStateProperty] values, are resolved against. It is _not_ the intrinsic state of the widget. The widget is responsible for ensuring that the controller's [WidgetStatesController.value] tracks its intrinsic state. For example one cannot request the keyboard focus for a widget by adding [WidgetState.focused] to its controller. When the widget gains the or loses the focus it will [WidgetStatesController.update] its controller's [WidgetStatesController.value] and notify listeners of the change.
+控制器的 [WidgetStatesController.value] 表示组件的可视属性（通常是 [WidgetStateProperty] 值）据以解析的一组状态。它 _并非_ 组件的固有状态。组件自身需要负责确保控制器的 [WidgetStatesController.value] 与其固有状态保持同步。例如，不能通过向控制器添加 [WidgetState.focused] 来为组件请求键盘焦点。当组件获得或失去焦点时，它会 [WidgetStatesController.update] 其控制器的 [WidgetStatesController.value] 并通知监听器发生了变化。
 
 ### strutStyle
 
@@ -702,13 +702,13 @@ The controller's [WidgetStatesController.value] represents the set of states tha
 
 ### style
 
-The style to use for the text being edited.
+用于正在编辑的文本的样式。
 
-This text style is also used as the base style for the [decoration].
+该文本样式也会作为 [decoration] 的基础样式。
 
-If null, [TextTheme.bodyLarge] will be used. When the text field is disabled, [TextTheme.bodyLarge] with an opacity of 0.38 will be used instead.
+如果为 null，将使用 [TextTheme.bodyLarge]。文本框禁用时，则会改用不透明度为 0.38 的 [TextTheme.bodyLarge]。
 
-If null and [ThemeData.useMaterial3] is false, [TextTheme.titleMedium] will be used. When the text field is disabled, [TextTheme.titleMedium] with [ThemeData.disabledColor] will be used instead.
+如果为 null 且 [ThemeData.useMaterial3] 为 false，将使用 [TextTheme.titleMedium]。文本框禁用时，则会改用带有 [ThemeData.disabledColor] 的 [TextTheme.titleMedium]。
 
 ### stylusHandwritingEnabled
 
@@ -733,16 +733,16 @@ If null and [ThemeData.useMaterial3] is false, [TextTheme.titleMedium] will be u
 ### textInputAction
 
 {@template material_ui.TextField.textInputAction}
-The type of action button to use for the keyboard.
+键盘所使用的动作按钮类型。
 
-Defaults to [TextInputAction.newline] if [keyboardType] is [TextInputType.multiline] and [TextInputAction.done] otherwise.
+如果 [keyboardType] 为 [TextInputType.multiline]，默认为 [TextInputAction.newline]；否则默认为 [TextInputAction.done]。
 {@endtemplate}
 
 ### toolbarOptions
 
-Configuration of toolbar options.
+工具栏选项的配置。
 
-If not set, select all and paste will default to be enabled. Copy and cut will be disabled if [obscureText] is true. If [readOnly] is true, paste and cut will be disabled regardless.
+如果未设置，全选和粘贴默认会被启用。如果 [obscureText] 为 true，复制和剪切会被禁用。如果 [readOnly] 为 true，则无论如何粘贴和剪切都会被禁用。
 
 ### undoController
 

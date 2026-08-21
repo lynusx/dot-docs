@@ -3,7 +3,7 @@ title: MaterialLocalizationSv
 slug: MaterialLocalizationSv-class
 ---
 
-The translations for Swedish (`sv`).
+瑞典语（`sv`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSv({
 })
 ```
 
-Create an instance of the translation bundle for Swedish.
+创建瑞典语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

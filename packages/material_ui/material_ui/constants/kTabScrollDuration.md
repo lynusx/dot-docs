@@ -3,4 +3,4 @@ title: kTabScrollDuration
 slug: kTabScrollDuration-variable
 ---
 
-The duration of the horizontal scroll animation that occurs when a tab is tapped.
+点击某个标签页时发生的水平滚动动画的时长。

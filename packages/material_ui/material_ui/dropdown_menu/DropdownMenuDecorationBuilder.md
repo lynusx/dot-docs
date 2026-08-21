@@ -8,8 +8,8 @@ typedef DropdownMenuDecorationBuilder =
     InputDecoration Function(BuildContext context, MenuController controller)
 ```
 
-The type of builder function used by [DropdownMenu.decorationBuilder] to build the [InputDecoration] passed to the inner text field.
+[DropdownMenu.decorationBuilder] 所使用的构建函数类型，用于构建传递给内部文本框的 [InputDecoration]。
 
-The `context` is the context that the decoration is being built in.
+`context` 是构建该装饰所处的上下文。
 
-The `controller` is the [MenuController] that can be used to open and close the menu with and query the current state.
+`controller` 是可用于打开、关闭菜单以及查询当前状态的 [MenuController]。

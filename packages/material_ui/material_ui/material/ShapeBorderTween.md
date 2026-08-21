@@ -3,9 +3,9 @@ title: ShapeBorderTween
 slug: ShapeBorderTween-class
 ---
 
-An interpolation between two [ShapeBorder]s.
+两个 [ShapeBorder] 之间的插值。
 
-This class specializes the interpolation of [Tween] to use [ShapeBorder.lerp].
+此类将 [Tween] 的插值方式特化为使用 [ShapeBorder.lerp]。
 
 ## 构造函数
 
@@ -15,9 +15,9 @@ This class specializes the interpolation of [Tween] to use [ShapeBorder.lerp].
 ShapeBorderTween({super.begin, super.end})
 ```
 
-Creates a [ShapeBorder] tween.
+创建一个 [ShapeBorder] 补间动画（tween）。
 
-the [begin] and [end] properties may be null; see [ShapeBorder.lerp] for the null handling semantics.
+[begin] 和 [end] 属性可以为 null；有关 null 处理的语义，请参阅 [ShapeBorder.lerp]。
 
 ## 实例方法
 
@@ -28,4 +28,4 @@ ShapeBorder? lerp(double t)
 ```
 
 override
-Returns the value this tween has at the given animation clock value.
+返回此补间动画在给定动画时钟值处的取值。

@@ -30,23 +30,23 @@ Future<T?> showModalBottomSheet({
 })
 ```
 
-Shows a modal Material Design bottom sheet.
+显示一个模态 Material Design 底部工作表（bottom sheet）。
 
 {@macro material_ui.ModalBottomSheetRoute}
 
 {@macro flutter.widgets.RawDialogRoute}
 
-The `context` argument is used to look up the [Navigator] and [Theme] for the bottom sheet. It is only used when the method is called. Its corresponding widget can be safely removed from the tree before the bottom sheet is closed.
+`context` 参数用于查找该底部工作表所属的 [Navigator] 和 [Theme]。它仅在调用此方法时使用。在底部工作表关闭之前，可以安全地将其对应的组件从组件树中移除。
 
-The `useRootNavigator` parameter ensures that the root navigator is used to display the [BottomSheet] when set to `true`. This is useful in the case that a modal [BottomSheet] needs to be displayed above all other content but the caller is inside another [Navigator].
+当 `useRootNavigator` 设为 `true` 时，可确保使用根导航器显示 [BottomSheet]。当调用方位于另一个 [Navigator] 内部、但模态 [BottomSheet] 需要显示在所有其他内容之上时，此参数非常有用。
 
-Returns a `Future` that resolves to the value (if any) that was passed to [Navigator.pop] when the modal bottom sheet was closed.
+返回一个 `Future`，当模态底部工作表关闭时，该 Future 会解析为传给 [Navigator.pop] 的值（如果有）。
 
-The 'barrierLabel' parameter can be used to set a custom barrier label. Will default to [MaterialLocalizations.modalBarrierDismissLabel] of context if not set.
+`barrierLabel` 参数可用于设置自定义遮罩层标签。如果未设置，默认使用 context 的 [MaterialLocalizations.modalBarrierDismissLabel]。
 
 <callout-box>
 
-This example demonstrates how to use [showModalBottomSheet] to display a bottom sheet that obscures the content behind it when a user taps a button. It also demonstrates how to close the bottom sheet using the [Navigator] when a user taps on a button inside the bottom sheet.
+此示例演示了如何使用 [showModalBottomSheet] 显示一个底部工作表，当用户点击按钮时会遮盖其后方的内容。它还演示了当用户点击底部工作表内部的按钮时，如何使用 [Navigator] 关闭该底部工作表。
 
 {@macro material_ui.dartpad_guide}
 
@@ -56,7 +56,7 @@ This example demonstrates how to use [showModalBottomSheet] to display a bottom 
 
 <callout-box>
 
-This sample shows the creation of [showModalBottomSheet], as described in: https://m3.material.io/components/bottom-sheets/overview
+此示例展示了 [showModalBottomSheet] 的创建方式，具体说明请参阅：https://m3.material.io/components/bottom-sheets/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -64,20 +64,20 @@ This sample shows the creation of [showModalBottomSheet], as described in: https
 
 </callout-box>
 
-The [sheetAnimationStyle] parameter is used to override the modal bottom sheet animation duration and reverse animation duration.
+[sheetAnimationStyle] 参数用于覆盖模态底部工作表的动画时长和反向动画时长。
 
-The [requestFocus] parameter is used to specify whether the bottom sheet should request focus when shown.
+[requestFocus] 参数用于指定底部工作表在显示时是否应请求焦点。
 {@macro flutter.widgets.navigator.Route.requestFocus}
 
-If [AnimationStyle.duration] is provided, it will be used to override the modal bottom sheet animation duration in the underlying [BottomSheet.createAnimationController].
+如果提供了 [AnimationStyle.duration]，将用它覆盖底层 [BottomSheet.createAnimationController] 中的模态底部工作表动画时长。
 
-If [AnimationStyle.reverseDuration] is provided, it will be used to override the modal bottom sheet reverse animation duration in the underlying [BottomSheet.createAnimationController].
+如果提供了 [AnimationStyle.reverseDuration]，将用它覆盖底层 [BottomSheet.createAnimationController] 中的模态底部工作表反向动画时长。
 
-To disable the bottom sheet animation, use [AnimationStyle.noAnimation].
+要禁用底部工作表的动画，请使用 [AnimationStyle.noAnimation]。
 
 <callout-box>
 
-This sample showcases how to override the [showModalBottomSheet] animation duration and reverse animation duration using [AnimationStyle].
+此示例展示了如何使用 [AnimationStyle] 覆盖 [showModalBottomSheet] 的动画时长和反向动画时长。
 
 {@macro material_ui.dartpad_guide}
 
@@ -85,12 +85,12 @@ This sample showcases how to override the [showModalBottomSheet] animation durat
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [BottomSheet], which becomes the parent of the widget returned by the function passed as the `builder` argument to [showModalBottomSheet].
-- [showBottomSheet] and [ScaffoldState.showBottomSheet], for showing non-modal bottom sheets.
-- [DraggableScrollableSheet], creates a bottom sheet that grows and then becomes scrollable once it reaches its maximum size.
-- [DisplayFeatureSubScreen], which documents the specifics of how [DisplayFeature]s can split the screen into sub-screens.
-- The Material 2 spec at <https://m2.material.io/components/sheets-bottom>.
-- The Material 3 spec at <https://m3.material.io/components/bottom-sheets/overview>.
-- [AnimationStyle], which is used to override the modal bottom sheet animation duration and reverse animation duration.
+- [BottomSheet]，会成为传入 [showModalBottomSheet] 的 `builder` 参数所返回组件的父组件。
+- [showBottomSheet] 和 [ScaffoldState.showBottomSheet]，用于显示非模态底部工作表。
+- [DraggableScrollableSheet]，创建一个先增长、达到最大尺寸后再变为可滚动的底部工作表。
+- [DisplayFeatureSubScreen]，详细说明了 [DisplayFeature] 如何将屏幕拆分为多个子屏幕。
+- Material 2 规范：<https://m2.material.io/components/sheets-bottom>。
+- Material 3 规范：<https://m3.material.io/components/bottom-sheets/overview>。
+- [AnimationStyle]，用于覆盖模态底部工作表的动画时长和反向动画时长。

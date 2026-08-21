@@ -3,7 +3,7 @@ title: MaterialLocalizationMr
 slug: MaterialLocalizationMr-class
 ---
 
-The translations for Marathi (`mr`).
+马拉地语（`mr`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationMr({
 })
 ```
 
-Create an instance of the translation bundle for Marathi.
+创建马拉地语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

@@ -3,44 +3,44 @@ title: TimeOfDayFormat
 slug: TimeOfDayFormat-enum
 ---
 
-Determines how the time picker invoked using [showTimePicker] formats and lays out the time controls.
+决定通过 [showTimePicker] 调起的时间选择器如何格式化并布局时间控件。
 
-The time picker provides layout configurations optimized for each of the enum values.
+时间选择器为每个枚举值都提供了经过优化的布局配置。
 
 ## 枚举值
 
 ### HH_colon_mm
 
-Corresponds to the ICU 'HH:mm' pattern.
+对应 ICU 的 'HH:mm' 格式。
 
-This format uses 24-hour two-digit zero-padded hours. Controls are always laid out horizontally. Hours are separated from minutes by one colon character.
+该格式使用补零两位数的 24 小时制小时。控件始终水平排列。小时与分钟之间用一个冒号字符分隔。
 
 ### HH_dot_mm
 
-Corresponds to the ICU 'HH.mm' pattern.
+对应 ICU 的 'HH.mm' 格式。
 
-This format uses 24-hour two-digit zero-padded hours. Controls are always laid out horizontally. Hours are separated from minutes by one dot character.
+该格式使用补零两位数的 24 小时制小时。控件始终水平排列。小时与分钟之间用一个点号字符分隔。
 
 ### frenchCanadian
 
-Corresponds to the ICU "HH 'h' mm" pattern used in Canadian French.
+对应加拿大法语中使用的 ICU "HH 'h' mm" 格式。
 
-This format uses 24-hour two-digit zero-padded hours. Controls are always laid out horizontally. Hours are separated from minutes by letter 'h'.
+该格式使用补零两位数的 24 小时制小时。控件始终水平排列。小时与分钟之间用字母 'h' 分隔。
 
 ### H_colon_mm
 
-Corresponds to the ICU 'H:mm' pattern.
+对应 ICU 的 'H:mm' 格式。
 
-This format uses 24-hour non-padded variable-length hours. Controls are always laid out horizontally. Hours are separated from minutes by one colon character.
+该格式使用不补零的可变长度 24 小时制小时。控件始终水平排列。小时与分钟之间用一个冒号字符分隔。
 
 ### h_colon_mm_space_a
 
-Corresponds to the ICU 'h:mm a' pattern.
+对应 ICU 的 'h:mm a' 格式。
 
-This format uses 12-hour non-padded variable-length hours with a day period. Controls are laid out horizontally in portrait mode. In landscape mode, the day period appears vertically after (consistent with the ambient [TextDirection]) hour-minute indicator. Hours are separated from minutes by one colon character.
+该格式使用不补零的可变长度 12 小时制小时，并带有上午/下午时段。在纵向模式下控件水平排列；在横向模式下，时段会出现在小时-分钟指示器之后的垂直方向上（与当前环境的 [TextDirection] 一致）。小时与分钟之间用一个冒号字符分隔。
 
 ### a_space_h_colon_mm
 
-Corresponds to the ICU 'a h:mm' pattern.
+对应 ICU 的 'a h:mm' 格式。
 
-This format uses 12-hour non-padded variable-length hours with a day period. Controls are laid out horizontally in portrait mode. In landscape mode, the day period appears vertically before (consistent with the ambient [TextDirection]) hour-minute indicator. Hours are separated from minutes by one colon character.
+该格式使用不补零的可变长度 12 小时制小时，并带有上午/下午时段。在纵向模式下控件水平排列；在横向模式下，时段会出现在小时-分钟指示器之前的垂直方向上（与当前环境的 [TextDirection] 一致）。小时与分钟之间用一个冒号字符分隔。

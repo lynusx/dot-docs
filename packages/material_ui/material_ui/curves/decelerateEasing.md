@@ -3,10 +3,10 @@ title: decelerateEasing
 slug: decelerateEasing-variable
 ---
 
-The decelerate easing curve in the Material 2 specification.
+Material 2 规范中的减速缓动曲线。
 
-Incoming elements are animated using deceleration easing, which starts a transition at peak velocity (the fastest point of an element’s movement) and ends at rest.
+进入的元素使用减速缓动进行动画处理，即过渡从峰值速度（元素移动最快的时刻）开始，到静止时结束。
 
-See also:
+另请参阅：
 
 - <https://material.io/design/motion/speed.html#easing>

@@ -3,13 +3,13 @@ title: DatePickerDialog
 slug: DatePickerDialog-class
 ---
 
-A Material-style date picker dialog.
+一个 Material 风格的日期选择器对话框。
 
-It is used internally by [showDatePicker] or can be directly pushed onto the [Navigator] stack to enable state restoration. See [showDatePicker] for a state restoration app example.
+它由 [showDatePicker] 在内部使用,也可以直接推入 [Navigator] 栈以启用状态恢复。有关状态恢复的应用示例,请参见 [showDatePicker]。
 
-See also:
+另请参阅:
 
-- [showDatePicker], which is a way to display the date picker.
+- [showDatePicker],一种显示日期选择器的方式。
 
 ## 构造函数
 
@@ -46,7 +46,7 @@ DatePickerDialog({
 })
 ```
 
-A Material-style date picker dialog.
+一个 Material 风格的日期选择器对话框。
 
 ## 实例属性
 
@@ -56,103 +56,103 @@ A Material-style date picker dialog.
 
 ### cancelText
 
-The text that is displayed on the cancel button.
+取消按钮上显示的文本。
 
 ### confirmText
 
-The text that is displayed on the confirm button.
+确认按钮上显示的文本。
 
 ### currentDate
 
-The [DateTime] representing today. It will be highlighted in the day grid.
+表示今天的 [DateTime]。它会在日期网格中高亮显示。
 
 ### errorFormatText
 
-The error text displayed if the entered date is not in the correct format.
+当输入的日期格式不正确时显示的错误文本。
 
 ### errorInvalidText
 
-The error text displayed if the date is not valid.
+当日期无效时显示的错误文本。
 
-A date is not valid if it is earlier than [firstDate], later than [lastDate], or doesn't pass the [selectableDayPredicate].
+如果日期早于 [firstDate]、晚于 [lastDate],或未通过 [selectableDayPredicate] 校验,则该日期无效。
 
 ### fieldHintText
 
-The hint text displayed in the [TextField].
+在 [TextField] 中显示的提示文本。
 
-If this is null, it will default to the date format string. For example, 'mm/dd/yyyy' for en_US.
+如果为 null,则默认使用日期格式字符串。例如,en_US 语言环境下为 "mm/dd/yyyy"。
 
 ### fieldLabelText
 
-The label text displayed in the [TextField].
+在 [TextField] 中显示的标签文本。
 
-If this is null, it will default to the words representing the date format string. For example, 'Month, Day, Year' for en_US.
+如果为 null,则默认使用表示日期格式字符串的词语。例如,en_US 语言环境下为 "Month, Day, Year"。
 
 ### firstDate
 
-The earliest allowable [DateTime] that the user can select.
+用户可选择的最早 [DateTime]。
 
 ### helpText
 
-The text that is displayed at the top of the header.
+显示在标题顶部的文本。
 
-This is used to indicate to the user what they are selecting a date for.
+用于向用户说明他们正在为什么选择日期。
 
 ### initialCalendarMode
 
-The initial display of the calendar picker.
+日历选择器的初始显示方式。
 
 ### initialDate
 
-The initially selected [DateTime] that the picker should display.
+选择器应显示的初始选中 [DateTime]。
 
-If this is null, there is no selected date. A date must be selected to submit the dialog.
+如果为 null,则没有选中的日期。必须选择一个日期才能提交对话框。
 
 ### initialEntryMode
 
-The initial mode of date entry method for the date picker dialog.
+日期选择器对话框的初始输入方式。
 
-See [DatePickerEntryMode] for more details on the different data entry modes available.
+关于可用的不同输入方式详情,请参见 [DatePickerEntryMode]。
 
 ### insetPadding
 
-The amount of padding added to [MediaQueryData.viewInsets] on the outside of the dialog. This defines the minimum space between the screen's edges and the dialog.
+在对话框外部、[MediaQueryData.viewInsets] 之上添加的内边距量。它定义了屏幕边缘与对话框之间的最小间距。
 
-Defaults to `EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0)`.
+默认值为 `EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0)`。
 
 ### keyboardType
 
 {@template material_ui.datePickerDialog}
-The keyboard type of the [TextField].
+[TextField] 的键盘类型。
 
-If this is null, it will default to [TextInputType.datetime]
+如果为 null,默认使用 [TextInputType.datetime]
 {@endtemplate}
 
 ### lastDate
 
-The latest allowable [DateTime] that the user can select.
+用户可选择的最晚 [DateTime]。
 
 ### onDatePickerModeChange
 
-Called when the [DatePickerDialog] is toggled between [DatePickerEntryMode.calendar],[DatePickerEntryMode.input].
+当 [DatePickerDialog] 在 [DatePickerEntryMode.calendar] 与 [DatePickerEntryMode.input] 之间切换时调用。
 
-An example of how this callback might be used is an app that saves the user's preferred entry mode and uses it to initialize the `initialEntryMode` parameter the next time the date picker is shown.
+此回调的一个使用示例:应用可以保存用户偏好的输入方式,并在下次显示日期选择器时用它来初始化 `initialEntryMode` 参数。
 
 ### restorationId
 
-Restoration ID to save and restore the state of the [DatePickerDialog].
+用于保存和恢复 [DatePickerDialog] 状态的恢复 ID。
 
-If it is non-null, the date picker will persist and restore the date selected on the dialog.
+如果非 null,日期选择器将持久化并恢复对话框中已选中的日期。
 
-The state of this widget is persisted in a [RestorationBucket] claimed from the surrounding [RestorationScope] using the provided restoration ID.
+此组件的状态会使用提供的恢复 ID,持久化保存到从周围的 [RestorationScope] 获取的 [RestorationBucket] 中。
 
-See also:
+另请参阅:
 
-- [RestorationManager], which explains how state restoration works in Flutter.
+- [RestorationManager],解释 Flutter 中状态恢复的工作原理。
 
 ### selectableDayPredicate
 
-Function to provide full control over which [DateTime] can be selected.
+用于完全控制哪些 [DateTime] 可被选中的函数。
 
 ### switchToCalendarEntryModeIcon
 

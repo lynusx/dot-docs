@@ -3,14 +3,14 @@ title: PaddleSliderValueIndicatorShape
 slug: PaddleSliderValueIndicatorShape-class
 ---
 
-A variant shape of a [Slider]'s value indicator . The value indicator is in the shape of an upside-down pear.
+[Slider] 值指示器的一种变体形状，该值指示器呈倒梨形。
 
-![A slider widget, consisting of 5 divisions and showing the paddle slider value indicator shape.](https://flutter.github.io/assets-for-api-docs/assets/material/paddle_slider_value_indicator_shape.png)
+![一个滑块组件，包含 5 个分段，展示了 paddle slider 值指示器形状。](https://flutter.github.io/assets-for-api-docs/assets/material/paddle_slider_value_indicator_shape.png)
 
-See also:
+另请参阅：
 
-- [Slider], which includes a value indicator defined by this shape.
-- [SliderTheme], which can be used to configure the slider value indicator of all sliders in a widget subtree.
+- [Slider]，其中包含此形状所定义的值指示器。
+- [SliderTheme]，可用于配置组件子树中所有滑块的值指示器。
 
 ## 构造函数
 
@@ -20,4 +20,4 @@ See also:
 const PaddleSliderValueIndicatorShape()
 ```
 
-Create a slider value indicator in the shape of an upside-down pear.
+创建一个呈倒梨形的滑块值指示器。

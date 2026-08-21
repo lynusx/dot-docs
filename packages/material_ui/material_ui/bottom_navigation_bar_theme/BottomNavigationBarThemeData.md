@@ -3,17 +3,17 @@ title: BottomNavigationBarThemeData
 slug: BottomNavigationBarThemeData-class
 ---
 
-Defines default property values for descendant [BottomNavigationBar] widgets.
+为后代 [BottomNavigationBar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [BottomNavigationBarThemeData] object using [BottomNavigationBarTheme.of]. Instances of [BottomNavigationBarThemeData] can be customized with [BottomNavigationBarThemeData.copyWith].
+后代组件使用 [BottomNavigationBarTheme.of] 获取当前的 [BottomNavigationBarThemeData] 对象。可以使用 [BottomNavigationBarThemeData.copyWith] 自定义 [BottomNavigationBarThemeData] 实例。
 
-Typically a [BottomNavigationBarThemeData] is specified as part of the overall [Theme] with [ThemeData.bottomNavigationBarTheme].
+通常通过 [ThemeData.bottomNavigationBarTheme] 将 [BottomNavigationBarThemeData] 指定为整体 [Theme] 的一部分。
 
-All [BottomNavigationBarThemeData] properties are `null` by default. When null, the [BottomNavigationBar]'s build method provides defaults.
+[BottomNavigationBarThemeData] 的所有属性默认均为 `null`。为空时，[BottomNavigationBar] 的 build 方法会提供默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，描述应用的整体主题信息。
 
 ## 构造函数
 
@@ -38,7 +38,7 @@ const BottomNavigationBarThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.bottomNavigationBarTheme].
+创建一个可用于 [ThemeData.bottomNavigationBarTheme] 的主题。
 
 ## 静态方法
 
@@ -52,7 +52,7 @@ BottomNavigationBarThemeData lerp(
 )
 ```
 
-Linearly interpolate between two [BottomNavigationBarThemeData].
+在两个 [BottomNavigationBarThemeData] 之间线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -60,87 +60,87 @@ Linearly interpolate between two [BottomNavigationBarThemeData].
 
 ### backgroundColor
 
-The color of the [BottomNavigationBar] itself.
+[BottomNavigationBar] 自身的颜色。
 
-See [BottomNavigationBar.backgroundColor].
+参见 [BottomNavigationBar.backgroundColor]。
 
 ### elevation
 
-The z-coordinate of the [BottomNavigationBar].
+[BottomNavigationBar] 的 z 坐标。
 
-See [BottomNavigationBar.elevation].
+参见 [BottomNavigationBar.elevation]。
 
 ### enableFeedback
 
-If specified, defines the feedback property for [BottomNavigationBar].
+如果指定，定义 [BottomNavigationBar] 的 feedback 属性。
 
-If [BottomNavigationBar.enableFeedback] is provided, [enableFeedback] is ignored.
+如果提供了 [BottomNavigationBar.enableFeedback]，则忽略 [enableFeedback]。
 
 ### landscapeLayout
 
-If non-null, overrides the [BottomNavigationBar.landscapeLayout] property.
+如果非空，则覆盖 [BottomNavigationBar.landscapeLayout] 属性。
 
 ### mouseCursor
 
-If specified, overrides the default value of [BottomNavigationBar.mouseCursor].
+如果指定，则覆盖 [BottomNavigationBar.mouseCursor] 的默认值。
 
 ### selectedIconTheme
 
-The size, opacity, and color of the icon in the currently selected [BottomNavigationBarItem.icon].
+当前选中的 [BottomNavigationBarItem.icon] 中图标的大小、不透明度和颜色。
 
-If [BottomNavigationBar.selectedIconTheme] is non-null on the widget, the whole [IconThemeData] from the widget will be used over this [selectedIconTheme].
+如果组件上的 [BottomNavigationBar.selectedIconTheme] 非空，则会使用组件上完整的 [IconThemeData]，而不是此 [selectedIconTheme]。
 
-See [BottomNavigationBar.selectedIconTheme].
+参见 [BottomNavigationBar.selectedIconTheme]。
 
 ### selectedItemColor
 
-The color of the selected [BottomNavigationBarItem.icon] and [BottomNavigationBarItem.label].
+选中的 [BottomNavigationBarItem.icon] 和 [BottomNavigationBarItem.label] 的颜色。
 
-See [BottomNavigationBar.selectedItemColor].
+参见 [BottomNavigationBar.selectedItemColor]。
 
 ### selectedLabelStyle
 
-The [TextStyle] of the [BottomNavigationBarItem] labels when they are selected.
+[BottomNavigationBarItem] 标签被选中时的 [TextStyle]。
 
-See [BottomNavigationBar.selectedLabelStyle].
+参见 [BottomNavigationBar.selectedLabelStyle]。
 
 ### showSelectedLabels
 
-Whether the labels are shown for the selected [BottomNavigationBarItem].
+是否为选中的 [BottomNavigationBarItem] 显示标签。
 
-See [BottomNavigationBar.showSelectedLabels].
+参见 [BottomNavigationBar.showSelectedLabels]。
 
 ### showUnselectedLabels
 
-Whether the labels are shown for the unselected [BottomNavigationBarItem]s.
+是否为未选中的 [BottomNavigationBarItem] 显示标签。
 
-See [BottomNavigationBar.showUnselectedLabels].
+参见 [BottomNavigationBar.showUnselectedLabels]。
 
 ### type
 
-Defines the layout and behavior of a [BottomNavigationBar].
+定义 [BottomNavigationBar] 的布局和行为。
 
-See [BottomNavigationBar.type].
+参见 [BottomNavigationBar.type]。
 
 ### unselectedIconTheme
 
-The size, opacity, and color of the icon in the currently unselected [BottomNavigationBarItem.icon]s.
+当前未选中的 [BottomNavigationBarItem.icon] 中图标的大小、不透明度和颜色。
 
-If [BottomNavigationBar.unselectedIconTheme] is non-null on the widget, the whole [IconThemeData] from the widget will be used over this [unselectedIconTheme].
+如果组件上的 [BottomNavigationBar.unselectedIconTheme] 非空，则会使用组件上完整的 [IconThemeData]，而不是此 [unselectedIconTheme]。
 
-See [BottomNavigationBar.unselectedIconTheme].
+参见 [BottomNavigationBar.unselectedIconTheme]。
 
 ### unselectedItemColor
 
-The color of the unselected [BottomNavigationBarItem.icon] and [BottomNavigationBarItem.label]s.
+未选中的 [BottomNavigationBarItem.icon] 和 [BottomNavigationBarItem.label] 的颜色。
 
-See [BottomNavigationBar.unselectedItemColor].
+参见 [BottomNavigationBar.unselectedItemColor]。
 
 ### unselectedLabelStyle
 
-The [TextStyle] of the [BottomNavigationBarItem] labels when they are not selected.
+[BottomNavigationBarItem] 标签未被选中时的 [TextStyle]。
 
-See [BottomNavigationBar.unselectedLabelStyle].
+参见 [BottomNavigationBar.unselectedLabelStyle]。
 
 ## 实例方法
 
@@ -165,4 +165,4 @@ BottomNavigationBarThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并用给定字段的新值替换原有值。

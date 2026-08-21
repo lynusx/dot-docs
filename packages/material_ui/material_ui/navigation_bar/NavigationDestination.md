@@ -3,13 +3,13 @@ title: NavigationDestination
 slug: NavigationDestination-class
 ---
 
-A Material 3 [NavigationBar] destination.
+一个 Material 3 [NavigationBar] 目的地。
 
-Displays a label below an icon. Use with [NavigationBar.destinations].
+在图标下方显示一个标签。与 [NavigationBar.destinations] 搭配使用。
 
-See also:
+另请参阅：
 
-- [NavigationBar], for an interactive code sample.
+- [NavigationBar]，包含一个可交互的代码示例。
 
 ## 构造函数
 
@@ -26,40 +26,40 @@ const NavigationDestination({
 })
 ```
 
-Creates a navigation bar destination with an icon and a label, to be used in the [NavigationBar.destinations].
+创建一个带有图标和标签的导航栏目的地，用于 [NavigationBar.destinations] 中。
 
 ## 实例属性
 
 ### enabled
 
-Indicates that this destination is selectable.
+表示此目的地是否可被选择。
 
-Defaults to true.
+默认值为 true。
 
 ### icon
 
-The [Widget] (usually an [Icon]) that's displayed for this [NavigationDestination].
+为此 [NavigationDestination] 显示的 [Widget]（通常是一个 [Icon]）。
 
-The icon will use [NavigationBarThemeData.iconTheme]. If this is null, the default [IconThemeData] would use a size of 24.0 and [ColorScheme.onSurface].
+该图标会使用 [NavigationBarThemeData.iconTheme]。如果此值为 null，默认的 [IconThemeData] 将使用大小 24.0 和 [ColorScheme.onSurface]。
 
 ### label
 
-The text label that appears below the icon of this [NavigationDestination].
+显示在此 [NavigationDestination] 图标下方的文本标签。
 
-The accompanying [Text] widget will use [NavigationBarThemeData.labelTextStyle]. If this is null, the default text style will use [TextTheme.labelMedium] with [ColorScheme.onSurface] when the destination is selected and [ColorScheme.onSurfaceVariant] when the destination is unselected. If [ThemeData.useMaterial3] is false, then the default text style will use [TextTheme.labelSmall] with [ColorScheme.onSurface].
+与之配套的 [Text] 组件会使用 [NavigationBarThemeData.labelTextStyle]。如果此值为 null，默认文本样式在目的地被选中时使用带 [ColorScheme.onSurface] 的 [TextTheme.labelMedium]，未选中时使用 [ColorScheme.onSurfaceVariant]。如果 [ThemeData.useMaterial3] 为 false，默认文本样式将使用带 [ColorScheme.onSurface] 的 [TextTheme.labelSmall]。
 
 ### selectedIcon
 
-The optional [Widget] (usually an [Icon]) that's displayed when this [NavigationDestination] is selected.
+用户长按此目的地时，此 [NavigationDestination] 被选中时显示的可选 [Widget]（通常是一个 [Icon]）。
 
-If [selectedIcon] is non-null, the destination will fade from [icon] to [selectedIcon] when this destination goes from unselected to selected.
+如果 [selectedIcon] 非 null，则当此目的地从未选中变为已选中时，会从 [icon] 淡入淡出到 [selectedIcon]。
 
-The icon will use [NavigationBarThemeData.iconTheme] with [WidgetState.selected]. If this is null, the default [IconThemeData] would use a size of 24.0 and [ColorScheme.onSurface].
+该图标会使用带有 [WidgetState.selected] 的 [NavigationBarThemeData.iconTheme]。如果此值为 null，默认的 [IconThemeData] 将使用大小 24.0 和 [ColorScheme.onSurface]。
 
 ### tooltip
 
-The text to display in the tooltip for this [NavigationDestination], when the user long presses the destination.
+用户长按此目的地时，在其提示框中显示的文本。
 
-If [tooltip] is an empty string, no tooltip will be used.
+如果 [tooltip] 是一个空字符串，则不会显示提示框。
 
-Defaults to null, in which case the [label] text will be used.
+默认值为 null，此时会使用 [label] 文本。

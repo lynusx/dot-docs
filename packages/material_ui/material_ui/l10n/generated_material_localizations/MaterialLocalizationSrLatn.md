@@ -3,7 +3,7 @@ title: MaterialLocalizationSrLatn
 slug: MaterialLocalizationSrLatn-class
 ---
 
-The translations for Serbian, using the Latin script (`sr_Latn`).
+塞尔维亚语（拉丁文字）（`sr_Latn`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSrLatn({
 })
 ```
 
-Create an instance of the translation bundle for Serbian, using the Latin script.
+创建塞尔维亚语（拉丁文字）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

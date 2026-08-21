@@ -3,19 +3,19 @@ title: ScaffoldMessenger
 slug: ScaffoldMessenger-class
 ---
 
-Manages [SnackBar]s and [MaterialBanner]s for descendant [Scaffold]s.
+为后代 [Scaffold] 管理 [SnackBar] 和 [MaterialBanner]。
 
-Learn more about [ScaffoldMessenger] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=lytQi-slT5Y).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=lytQi-slT5Y) 上了解更多关于 [ScaffoldMessenger] 的信息。
 
-This class provides APIs for showing snack bars and material banners at the bottom and top of the screen, respectively.
+此类提供了用于分别在屏幕底部和顶部显示 snack bar 和 Material 横幅的 API。
 
-To display one of these notifications, obtain the [ScaffoldMessengerState] for the current [BuildContext] via [ScaffoldMessenger.of] and use the [ScaffoldMessengerState.showSnackBar] or the [ScaffoldMessengerState.showMaterialBanner] functions.
+要显示这些通知之一，请通过 [ScaffoldMessenger.of] 获取当前 [BuildContext] 对应的 [ScaffoldMessengerState]，并使用 [ScaffoldMessengerState.showSnackBar] 或 [ScaffoldMessengerState.showMaterialBanner] 函数。
 
-When the [ScaffoldMessenger] has nested [Scaffold] descendants, the ScaffoldMessenger will only present the notification to the root Scaffold of the subtree of Scaffolds. In order to show notifications for the inner, nested Scaffolds, set a new scope by instantiating a new ScaffoldMessenger in between the levels of nesting.
+当 [ScaffoldMessenger] 拥有嵌套的 [Scaffold] 后代时，ScaffoldMessenger 只会将通知呈现给这组 Scaffold 子树的根 Scaffold。若要为内层嵌套的 Scaffold 显示通知，请在嵌套层级之间实例化一个新的 ScaffoldMessenger，从而设置一个新的作用域。
 
 <callout-box>
 
-Here is an example of showing a [SnackBar] when the user presses a button.
+以下是用户按下按钮时显示 [SnackBar] 的示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -23,12 +23,12 @@ Here is an example of showing a [SnackBar] when the user presses a button.
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [SnackBar], which is a temporary notification typically shown near the bottom of the app using the [ScaffoldMessengerState.showSnackBar] method.
-- [MaterialBanner], which is a temporary notification typically shown at the top of the app using the [ScaffoldMessengerState.showMaterialBanner] method.
-- [debugCheckHasScaffoldMessenger], which asserts that the given context has a [ScaffoldMessenger] ancestor.
-- Cookbook: [Display a SnackBar](https://docs.flutter.dev/cookbook/design/snackbars)
+- [SnackBar]，一种临时通知，通常使用 [ScaffoldMessengerState.showSnackBar] 方法显示在应用底部附近。
+- [MaterialBanner]，一种临时通知，通常使用 [ScaffoldMessengerState.showMaterialBanner] 方法显示在应用顶部。
+- [debugCheckHasScaffoldMessenger]，用于断言给定上下文拥有 [ScaffoldMessenger] 祖先。
+- Cookbook：[显示 SnackBar](https://docs.flutter.dev/cookbook/design/snackbars)
 
 ## 构造函数
 
@@ -38,7 +38,7 @@ See also:
 const ScaffoldMessenger({super.key, required Widget child})
 ```
 
-Creates a widget that manages [SnackBar]s for [Scaffold] descendants.
+创建一个为 [Scaffold] 后代管理 [SnackBar] 的组件。
 
 ## 静态方法
 
@@ -48,13 +48,13 @@ Creates a widget that manages [SnackBar]s for [Scaffold] descendants.
 ScaffoldMessengerState? maybeOf(BuildContext context)
 ```
 
-The state from the closest instance of this class that encloses the given context, if any.
+包裹给定上下文的最近一个此类实例的 state（如果存在）。
 
-Will return null if a [ScaffoldMessenger] is not found in the given context.
+如果在给定上下文中找不到 [ScaffoldMessenger]，将返回 null。
 
-See also:
+另请参阅：
 
-- [of], which is a similar function, except that it will throw an exception if a [ScaffoldMessenger] is not found in the given context.
+- [of]，与此函数类似，但如果在给定上下文中找不到 [ScaffoldMessenger]，会抛出异常。
 
 ### of
 
@@ -62,11 +62,11 @@ See also:
 ScaffoldMessengerState of(BuildContext context)
 ```
 
-The state from the closest instance of this class that encloses the given context.
+包裹给定上下文的最近一个此类实例的 state。
 
 <callout-box>
 
-Typical usage of the [ScaffoldMessenger.of] function is to call it in response to a user gesture or an application state change.
+[ScaffoldMessenger.of] 函数的典型用法是在响应用户手势或应用状态变化时调用它。
 
 {@macro material_ui.dartpad_guide}
 
@@ -74,11 +74,11 @@ Typical usage of the [ScaffoldMessenger.of] function is to call it in response t
 
 </callout-box>
 
-A less elegant but more expedient solution is to assign a [GlobalKey] to the [ScaffoldMessenger], then use the `key.currentState` property to obtain the [ScaffoldMessengerState] rather than using the [ScaffoldMessenger.of] function. The [MaterialApp.scaffoldMessengerKey] refers to the root ScaffoldMessenger that is provided by default.
+一个不那么优雅但更省事的解决方案是为 [ScaffoldMessenger] 指定一个 [GlobalKey]，然后使用 `key.currentState` 属性获取 [ScaffoldMessengerState]，而不是使用 [ScaffoldMessenger.of] 函数。[MaterialApp.scaffoldMessengerKey] 指向默认提供的根 ScaffoldMessenger。
 
 <callout-box>
 
-Sometimes [SnackBar]s are produced by code that doesn't have ready access to a valid [BuildContext]. One such example of this is when you show a SnackBar from a method outside of the `build` function. In these cases, you can assign a [GlobalKey] to the [ScaffoldMessenger]. This example shows a key being used to obtain the [ScaffoldMessengerState] provided by the [MaterialApp].
+有时 [SnackBar] 是由无法方便获取有效 [BuildContext] 的代码产生的。例如，从 `build` 函数之外的方法显示 SnackBar 就是这种情况。在这些情况下，可以为 [ScaffoldMessenger] 指定一个 [GlobalKey]。此示例展示了如何使用 key 获取 [MaterialApp] 提供的 [ScaffoldMessengerState]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -86,17 +86,17 @@ Sometimes [SnackBar]s are produced by code that doesn't have ready access to a v
 
 </callout-box>
 
-If there is no [ScaffoldMessenger] in scope, then this will assert in debug mode, and throw an exception in release mode.
+如果作用域内没有 [ScaffoldMessenger]，此函数在调试模式下会触发断言，在发布模式下会抛出异常。
 
-See also:
+另请参阅：
 
-- [maybeOf], which is a similar function but will return null instead of throwing if there is no [ScaffoldMessenger] ancestor.
-- [debugCheckHasScaffoldMessenger], which asserts that the given context has a [ScaffoldMessenger] ancestor.
+- [maybeOf]，与此函数类似，但如果没有 [ScaffoldMessenger] 祖先，会返回 null 而不是抛出异常。
+- [debugCheckHasScaffoldMessenger]，用于断言给定上下文拥有 [ScaffoldMessenger] 祖先。
 
 ## 实例属性
 
 ### child
 
-The widget below this widget in the tree.
+组件树中位于此组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}

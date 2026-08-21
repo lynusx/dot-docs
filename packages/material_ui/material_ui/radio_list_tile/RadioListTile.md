@@ -3,21 +3,21 @@ title: RadioListTile
 slug: RadioListTile-class
 ---
 
-A [ListTile] with a [Radio]. In other words, a radio button with a label.
+一个带有 [Radio] 的 [ListTile]，换言之，一个带标签的单选按钮。
 
-The entire list tile is interactive: tapping anywhere in the tile selects the radio button.
+整个列表项都是可交互的：点击图块内任意位置都会选中该单选按钮。
 
-This widget typically has a [RadioGroup] ancestor, which takes in a [RadioGroup.groupValue], and the [RadioListTile] under it with matching [value] will be selected.
+此组件通常有一个 [RadioGroup] 祖先节点，该祖先节点接收一个 [RadioGroup.groupValue]，其下 [value] 与之匹配的 [RadioListTile] 会被选中。
 
-The [title], [subtitle], [isThreeLine], and [dense] properties are like those of the same name on [ListTile].
+[title]、[subtitle]、[isThreeLine] 和 [dense] 属性与 [ListTile] 上的同名属性作用相同。
 
-The [selected] property on this widget is similar to the [ListTile.selected] property. The [fillColor] in the selected state is used for the selected item's text color. If it is null, the [activeColor] is used.
+此组件的 [selected] 属性与 [ListTile.selected] 属性类似。选中状态下的 [fillColor] 会用作选中项的文本颜色。如果为 null，则使用 [activeColor]。
 
-This widget does not coordinate the [selected] state and the [checked] state; to have the list tile appear selected when the radio button is the selected radio button, set [selected] to true when [value] matches [RadioGroup.groupValue].
+此组件不会协调 [selected] 状态与 [checked] 状态；要让列表项在其单选按钮被选中时看起来处于选中状态，需要在 [value] 与 [RadioGroup.groupValue] 匹配时手动将 [selected] 设为 true。
 
-The radio button is shown on the left by default in left-to-right languages (i.e. the leading edge). This can be changed using [controlAffinity]. The [secondary] widget is placed on the opposite side. This maps to the [ListTile.leading] and [ListTile.trailing] properties of [ListTile].
+在从左到右的语言中，单选按钮默认显示在左侧（即前缘）。可以通过 [controlAffinity] 更改此设置。[secondary] 组件会放置在相反的一侧，分别对应 [ListTile] 的 [ListTile.leading] 和 [ListTile.trailing] 属性。
 
-This widget requires a [Material] widget ancestor in the tree to paint itself on, which is typically provided by the app's [Scaffold]. The [tileColor], and [selectedTileColor] are not painted by the [RadioListTile] itself but by the [Material] widget ancestor. In this case, one can wrap a [Material] widget around the [RadioListTile], e.g.:
+此组件要求组件树中存在一个 [Material] 祖先节点用于绘制自身，通常由应用的 [Scaffold] 提供。[tileColor] 和 [selectedTileColor] 并非由 [RadioListTile] 自身绘制，而是由祖先 [Material] 组件绘制。在这种情况下，可以用一个 [Material] 组件包裹 [RadioListTile]，例如：
 
 <callout-box>
 
@@ -36,15 +36,15 @@ const ColoredBox(
 
 </callout-box>
 
-## Performance considerations when wrapping [RadioListTile] with [Material]
+## 用 [Material] 包裹 [RadioListTile] 时的性能考量
 
-Wrapping a large number of [RadioListTile]s individually with [Material]s is expensive. Consider only wrapping the [RadioListTile]s that require it or include a common [Material] ancestor where possible.
+单独用 [Material] 包裹大量 [RadioListTile] 的开销很大。请考虑仅包裹确实需要的那些 [RadioListTile]，或尽可能使用一个共同的 [Material] 祖先节点。
 
 <callout-box>
 
 ![RadioListTile sample](https://flutter.github.io/assets-for-api-docs/assets/material/radio_list_tile.png)
 
-This widget shows a pair of radio buttons that control the `_character` field. The field is of the type `SingingCharacter`, an enum.
+此组件展示了一对控制 `_character` 字段的单选按钮。该字段的类型为 `SingingCharacter`，是一个枚举。
 
 {@macro material_ui.dartpad_guide}
 
@@ -54,7 +54,7 @@ This widget shows a pair of radio buttons that control the `_character` field. T
 
 <callout-box>
 
-This sample demonstrates how [RadioListTile] positions the radio widget relative to the text in different configurations.
+此示例展示了 [RadioListTile] 在不同配置下如何相对文本定位单选组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -62,19 +62,19 @@ This sample demonstrates how [RadioListTile] positions the radio widget relative
 
 </callout-box>
 
-## Semantics in RadioListTile
+## RadioListTile 中的语义
 
-Since the entirety of the RadioListTile is interactive, it should represent itself as a single interactive entity.
+由于整个 RadioListTile 都是可交互的，它应当将自身表示为单一的可交互实体。
 
-To do so, a RadioListTile widget wraps its children with a [MergeSemantics] widget. [MergeSemantics] will attempt to merge its descendant [Semantics] nodes into one node in the semantics tree. Therefore, RadioListTile will throw an error if any of its children requires its own [Semantics] node.
+为此，RadioListTile 组件用一个 [MergeSemantics] 组件包裹其子组件。[MergeSemantics] 会尝试将其后代 [Semantics] 节点合并为语义树中的单个节点。因此，如果 RadioListTile 的任何子组件需要自己独立的 [Semantics] 节点，RadioListTile 就会抛出错误。
 
-For example, you cannot nest a [RichText] widget as a descendant of RadioListTile. [RichText] has an embedded gesture recognizer that requires its own [Semantics] node, which directly conflicts with RadioListTile's desire to merge all its descendants' semantic nodes into one. Therefore, it may be necessary to create a custom radio tile widget to accommodate similar use cases.
+例如，不能将 [RichText] 组件作为 RadioListTile 的后代嵌套使用。[RichText] 内嵌了一个需要独立 [Semantics] 节点的手势识别器，这与 RadioListTile 希望将所有后代语义节点合并为一个节点的意图直接冲突。因此，在类似场景下可能需要创建一个自定义的单选图块组件。
 
 <callout-box>
 
 ![Radio list tile semantics sample](https://flutter.github.io/assets-for-api-docs/assets/material/radio_list_tile_semantics.png)
 
-Here is an example of a custom labeled radio widget, called LinkedLabelRadio, that includes an interactive [RichText] widget that handles tap gestures.
+下面是一个名为 LinkedLabelRadio 的自定义带标签单选组件示例，其中包含一个处理点击手势的可交互 [RichText] 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -82,15 +82,15 @@ Here is an example of a custom labeled radio widget, called LinkedLabelRadio, th
 
 </callout-box>
 
-## RadioListTile isn't exactly what I want
+## RadioListTile 并不完全符合我的需求
 
-If the way RadioListTile pads and positions its elements isn't quite what you're looking for, you can create custom labeled radio widgets by combining [Radio] with other widgets, such as [Text], [Padding] and [InkWell].
+如果 RadioListTile 对其元素的内边距和定位方式不完全符合你的需求，可以将 [Radio] 与 [Text]、[Padding]、[InkWell] 等其他组件组合，创建自定义的带标签单选组件。
 
 <callout-box>
 
 ![Custom radio list tile sample](https://flutter.github.io/assets-for-api-docs/assets/material/radio_list_tile_custom.png)
 
-Here is an example of a custom LabeledRadio widget, but you can easily make your own configurable widget.
+下面是一个自定义 LabeledRadio 组件的示例，你也可以很轻松地创建自己的可配置组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -98,12 +98,12 @@ Here is an example of a custom LabeledRadio widget, but you can easily make your
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ListTileTheme], which can be used to affect the style of list tiles, including radio list tiles.
-- [CheckboxListTile], a similar widget for checkboxes.
-- [SwitchListTile], a similar widget for switches.
-- [ListTile] and [Radio], the widgets from which this widget is made.
+- [ListTileTheme]，可用于影响列表项（包括单选列表项）的样式。
+- [CheckboxListTile]，用于复选框的类似组件。
+- [SwitchListTile]，用于开关的类似组件。
+- [ListTile] 和 [Radio]，构成此组件的基础组件。
 
 ## 构造函数
 
@@ -154,11 +154,11 @@ const RadioListTile({
 })
 ```
 
-Creates a combination of a list tile and a radio button.
+创建一个列表项与单选按钮的组合。
 
-This widget typically has a [RadioGroup] ancestor, which takes in a [RadioGroup.groupValue], and the [RadioListTile] under it with matching [value] will be selected.
+此组件通常有一个 [RadioGroup] 祖先节点，该祖先节点接收一个 [RadioGroup.groupValue]，其下 [value] 与之匹配的 [RadioListTile] 会被选中。
 
-[value] must be provided
+必须提供 [value]
 
 ### adaptive
 
@@ -208,19 +208,19 @@ const RadioListTile.adaptive({
 })
 ```
 
-Creates a combination of a list tile and a platform adaptive radio.
+创建一个列表项与平台自适应单选按钮的组合。
 
-The checkbox uses [Radio.adaptive] to show a [CupertinoRadio] for iOS platforms, or [Radio] for all others.
+该复选框使用 [Radio.adaptive]，在 iOS 平台上显示 [CupertinoRadio]，在其他平台上显示 [Radio]。
 
-All other properties are the same as [RadioListTile].
+其余所有属性均与 [RadioListTile] 相同。
 
 ## 实例属性
 
 ### activeColor
 
-The color to use when this radio button is selected.
+此单选按钮被选中时使用的颜色。
 
-Defaults to [ColorScheme.secondary] of the current [Theme].
+默认为当前 [Theme] 的 [ColorScheme.secondary]。
 
 ### autofocus
 
@@ -228,59 +228,59 @@ Defaults to [ColorScheme.secondary] of the current [Theme].
 
 ### checked
 
-no setter
-Whether this radio button is checked.
+无设置器
+此单选按钮是否已勾选。
 
-To control this value, set [value] and [groupValue] appropriately.
+要控制此值，请相应设置 [value] 和 [groupValue]。
 
 ### contentPadding
 
-Defines the insets surrounding the contents of the tile.
+定义环绕图块内容周围的内边距。
 
-Insets the [Radio], [title], [subtitle], and [secondary] widgets in [RadioListTile].
+用于给 [RadioListTile] 中的 [Radio]、[title]、[subtitle] 和 [secondary] 组件设置内边距。
 
-When null, `EdgeInsets.symmetric(horizontal: 16.0)` is used.
+如果为 null，则使用 `EdgeInsets.symmetric(horizontal: 16.0)`。
 
 ### controlAffinity
 
-Where to place the control relative to the text.
+控件相对于文本放置的位置。
 
 ### dense
 
-Whether this list tile is part of a vertically dense list.
+此列表项是否属于垂直紧凑型列表的一部分。
 
-If this property is null then its value is based on [ListTileThemeData.dense].
+如果此属性为 null，则其值基于 [ListTileThemeData.dense]。
 
 ### enableFeedback
 
 {@macro material_ui.ListTile.enableFeedback}
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台特定的反馈。
 
 ### enabled
 
-Whether this widget is interactable.
+此组件是否可交互。
 
-If not provided, this widget will be interactable if one of the following is true:
+如果未提供，此组件在以下任一条件成立时都可交互：
 
-- A [onChanged] is provided.
-- Having a [RadioGroup] with the same type T above this widget.
+- 提供了 [onChanged]。
+- 在此组件之上存在一个类型相同（类型 T）的 [RadioGroup]。
 
-If this is set to true, one of the above condition must also be true. Otherwise, an assertion error is thrown.
+如果将其设为 true，则上述条件中至少有一个也必须成立，否则会抛出断言错误。
 
 ### fillColor
 
-The color that fills the radio button.
+填充单选按钮的颜色。
 
-Resolves in the following states:
+在以下状态下解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then the value of [activeColor] is used in the selected state. If that is also null, then the value of [RadioThemeData.fillColor] is used. If that is also null, then the default value is used.
+如果为 null，则在选中状态下使用 [activeColor] 的值。如果该值也为 null，则使用 [RadioThemeData.fillColor] 的值。如果该值仍为 null，则使用默认值。
 
 ### focusNode
 
@@ -288,11 +288,11 @@ If null, then the value of [activeColor] is used in the selected state. If that 
 
 ### groupValue
 
-The currently selected value for this group of radio buttons.
+这组单选按钮当前选中的值。
 
-This radio button is considered selected if its [value] matches the [groupValue].
+如果此单选按钮的 [value] 与 [groupValue] 匹配，则视为已选中。
 
-leave this unassigned or null if building this widget under [RadioGroup].
+如果在 [RadioGroup] 下构建此组件，请将此值保持未赋值或为 null。
 
 ### horizontalTitleGap
 
@@ -304,19 +304,19 @@ leave this unassigned or null if building this widget under [RadioGroup].
 
 ### internalAddSemanticForOnTap
 
-Whether to add button:true to the semantics if onTap is provided. This is a temporary flag to help changing the behavior of ListTile onTap semantics.
+如果提供了 onTap，是否在语义中添加 button:true。这是一个临时标志，用于帮助改变 ListTile onTap 语义的行为。
 
 ### isThreeLine
 
-Whether this list tile is intended to display three lines of text.
+此列表项是否用于显示三行文本。
 
-If null, the value from [ListTileThemeData.isThreeLine] is used. If that is also null, the value from [ThemeData.listTileTheme] is used. If still null, the default value is `false`.
+如果为 null，则使用 [ListTileThemeData.isThreeLine] 的值。如果该值也为 null，则使用 [ThemeData.listTileTheme] 的值。如果仍为 null，则默认值为 `false`。
 
 ### materialTapTargetSize
 
 {@macro material_ui.radio.materialTapTargetSize}
 
-Defaults to [MaterialTapTargetSize.shrinkWrap].
+默认为 [MaterialTapTargetSize.shrinkWrap]。
 
 ### minLeadingWidth
 
@@ -332,27 +332,27 @@ Defaults to [MaterialTapTargetSize.shrinkWrap].
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在此组件上时使用的光标。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，则会使用 [WidgetStateProperty.resolve] 处理以下 [WidgetState]：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then the value of [RadioThemeData.mouseCursor] is used. If that is also null, then [WidgetStateMouseCursor.clickable] is used.
+如果为 null，则使用 [RadioThemeData.mouseCursor] 的值。如果该值也为 null，则使用 [WidgetStateMouseCursor.clickable]。
 
 ### onChanged
 
-Called when the user selects this radio button.
+当用户选中此单选按钮时调用。
 
-The radio button passes [value] as a parameter to this callback. The radio button does not actually change state until the parent widget rebuilds the radio tile with the new [groupValue].
+单选按钮会将 [value] 作为参数传给此回调。单选按钮在父组件用新的 [groupValue] 重建单选图块之前实际上不会改变状态。
 
-If null, the radio button will be displayed as disabled.
+如果为 null，单选按钮会显示为禁用状态。
 
-The provided callback will not be invoked if this radio button is already selected.
+如果此单选按钮已被选中，则不会调用所提供的回调。
 
-The callback provided to [onChanged] should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt; for example:
+传给 [onChanged] 的回调应使用 [State.setState] 方法更新父级 [StatefulWidget] 的状态，以便重建父组件；例如：
 
 ```dart
 RadioListTile<SingingCharacter>(
@@ -375,132 +375,132 @@ RadioListTile<SingingCharacter>(
 
 ### overlayColor
 
-The color for the radio's [Material].
+单选按钮 [Material] 的颜色。
 
-Resolves in the following states:
+在以下状态下解析：
 
-- [WidgetState.pressed].
-- [WidgetState.selected].
-- [WidgetState.hovered].
+- [WidgetState.pressed]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
 
-If null, then the value of [activeColor] with alpha [kRadialReactionAlpha] and [hoverColor] is used in the pressed and hovered state. If that is also null, the value of [SwitchThemeData.overlayColor] is used. If that is also null, then the default value is used in the pressed and hovered state.
+如果为 null，则在按下和悬停状态下使用带 [kRadialReactionAlpha] 透明度的 [activeColor] 与 [hoverColor]。如果该值也为 null，则使用 [SwitchThemeData.overlayColor] 的值。如果该值仍为 null，则在按下和悬停状态下使用默认值。
 
 ### radioBackgroundColor
 
-The color of the background of the radio button, in all [WidgetState]s.
+单选按钮背景在所有 [WidgetState] 下的颜色。
 
-Resolves in the following states:
+在以下状态下解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then it is transparent in all states.
+如果为 null，则在所有状态下均为透明。
 
 ### radioInnerRadius
 
-The radius of the inner circle of the radio button, in all [WidgetState]s.
+单选按钮内圆在所有 [WidgetState] 下的半径。
 
-Resolves in the following states:
+在以下状态下解析：
 
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then it defaults to `4.5` in all states.
+如果为 null，则在所有状态下默认值为 `4.5`。
 
 ### radioScaleFactor
 
-Controls the scaling factor applied to the [Radio] within the [RadioListTile].
+控制应用于 [RadioListTile] 内 [Radio] 的缩放系数。
 
-Defaults to 1.0.
+默认值为 1.0。
 
 ### radioSide
 
-The side for the circular border of the radio button, in all [WidgetState]s.
+单选按钮圆形边框在所有 [WidgetState] 下的边线。
 
-This property can be a [BorderSide] or a [WidgetStateBorderSide] to leverage widget state resolution.
+此属性可以是 [BorderSide]，也可以是 [WidgetStateBorderSide] 以利用组件状态解析机制。
 
-Resolves in the following states:
+在以下状态下解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then it defaults to a border using the fill color.
+如果为 null，则默认使用基于填充颜色的边框。
 
 ### secondary
 
-A widget to display on the opposite side of the tile from the radio button.
+显示在图块中与单选按钮相反一侧的组件。
 
-Typically an [Icon] widget.
+通常是一个 [Icon] 组件。
 
 ### selected
 
-Whether to render icons and text in the [activeColor].
+是否以 [activeColor] 渲染图标和文本。
 
-No effort is made to automatically coordinate the [selected] state and the [checked] state. To have the list tile appear selected when the radio button is the selected radio button, set [selected] to true when [value] matches [RadioGroup.groupValue].
+系统不会自动协调 [selected] 状态与 [checked] 状态。要让列表项在其单选按钮被选中时看起来处于选中状态，需要在 [value] 与 [RadioGroup.groupValue] 匹配时手动将 [selected] 设为 true。
 
-Normally, this property is left to its default value, false.
+通常此属性保持默认值 false。
 
 ### selectedTileColor
 
-If non-null, defines the background color when [RadioListTile.selected] is true.
+如果非 null，则定义当 [RadioListTile.selected] 为 true 时的背景颜色。
 
 ### shape
 
-If specified, [shape] defines the shape of the [RadioListTile]'s [InkWell] border.
+如果指定，[shape] 定义 [RadioListTile] 的 [InkWell] 边框的形状。
 
 ### splashRadius
 
 {@macro material_ui.radio.splashRadius}
 
-If null, then the value of [RadioThemeData.splashRadius] is used. If that is also null, then [kRadialReactionRadius] is used.
+如果为 null，则使用 [RadioThemeData.splashRadius] 的值。如果该值也为 null，则使用 [kRadialReactionRadius]。
 
 ### statesController
 
-Controls the interactive states of the backing [ListTile].
+控制底层 [ListTile] 的交互状态。
 
 ### subtitle
 
-Additional content displayed below the title.
+显示在标题下方的附加内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### tileColor
 
-If specified, defines the background color for `RadioListTile` when [RadioListTile.selected] is false.
+如果指定，则定义当 [RadioListTile.selected] 为 false 时 `RadioListTile` 的背景颜色。
 
 ### title
 
-The primary content of the list tile.
+列表项的主要内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### titleAlignment
 
-Defines how [ListTile.leading] and [ListTile.trailing] are vertically aligned relative to the [ListTile]'s titles ([ListTile.title] and [ListTile.subtitle]).
+定义 [ListTile.leading] 和 [ListTile.trailing] 相对于 [ListTile] 标题（[ListTile.title] 和 [ListTile.subtitle]）的垂直对齐方式。
 
-If this property is null then [ListTileThemeData.titleAlignment] is used. If that is also null then [ListTileTitleAlignment.threeLine] is used.
+如果此属性为 null，则使用 [ListTileThemeData.titleAlignment]。如果该值也为 null，则使用 [ListTileTitleAlignment.threeLine]。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近的 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### toggleable
 
-Set to true if this radio list tile is allowed to be returned to an indeterminate state by selecting it again when selected.
+如果设为 true，则允许在此单选列表项被选中后再次选中它时，将其恢复为不确定状态。
 
-To indicate returning to an indeterminate state, [onChanged] will be called with null.
+要表示恢复为不确定状态，[onChanged] 会以 null 作为参数被调用。
 
-If true, [RadioGroup.onChanged] is called with [value] when selected while [RadioGroup.groupValue] != [value], and with null when selected again while [RadioGroup.groupValue] == [value].
+如果为 true，则在 [RadioGroup.groupValue] 不等于 [value] 时选中会调用 [RadioGroup.onChanged] 并传入 [value]；在 [RadioGroup.groupValue] 等于 [value] 时再次选中，则会传入 null。
 
-If false, [RadioGroup.onChanged] will be called with [value] when it is selected while [groupValue] != [value], and only by selecting another radio button in the group (i.e. changing the value of [RadioGroup.groupValue]) can this radio list tile be unselected.
+如果为 false，则仅在 [groupValue] 不等于 [value] 时选中会调用 [RadioGroup.onChanged] 并传入 [value]，此单选列表项只能通过选中组内的另一个单选按钮（即改变 [RadioGroup.groupValue] 的值）来取消选中。
 
-The default is false.
+默认值为 false。
 
 <callout-box>
 
-This example shows how to enable deselecting a radio button by setting the [toggleable] attribute.
+此示例展示了如何通过设置 [toggleable] 属性来启用取消选中单选按钮的功能。
 
 {@macro material_ui.dartpad_guide}
 
@@ -510,18 +510,18 @@ This example shows how to enable deselecting a radio button by setting the [togg
 
 ### useCupertinoCheckmarkStyle
 
-Whether to use the checkbox style for the [CupertinoRadio] control.
+是否为 [CupertinoRadio] 控件使用复选框样式。
 
-Only usable under the [RadioListTile.adaptive] constructor. If set to true, on Apple platforms the radio button will appear as an iOS styled checkmark. Controls the [CupertinoRadio] through [CupertinoRadio.useCheckmarkStyle].
+仅可在 [RadioListTile.adaptive] 构造函数下使用。如果设为 true，在 Apple 平台上单选按钮会显示为 iOS 风格的对勾。通过 [CupertinoRadio.useCheckmarkStyle] 控制 [CupertinoRadio]。
 
-Defaults to false.
+默认值为 false。
 
 ### value
 
-The value represented by this radio button.
+此单选按钮所代表的值。
 
 ### visualDensity
 
-Defines how compact the list tile's layout will be.
+定义列表项布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}

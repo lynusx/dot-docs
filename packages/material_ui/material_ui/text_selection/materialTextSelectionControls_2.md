@@ -3,4 +3,4 @@ title: materialTextSelectionControls
 slug: materialTextSelectionControls-variable
 ---
 
-Text selection controls that follow the Material Design specification.
+遵循 Material Design 规范的文本选择控件。

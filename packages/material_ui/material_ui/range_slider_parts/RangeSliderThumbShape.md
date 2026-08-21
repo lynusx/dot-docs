@@ -3,15 +3,15 @@ title: RangeSliderThumbShape
 slug: RangeSliderThumbShape-class
 ---
 
-Base class for [RangeSlider] thumb shapes.
+[RangeSlider] 滑块形状的基类。
 
-See also:
+另请参阅:
 
-- [RoundRangeSliderThumbShape] for the default [RangeSlider]'s thumb shape that paints a solid circle.
-- [RangeSliderTickMarkShape], which can be used to create custom shapes for the [RangeSlider]'s tick marks.
-- [RangeSliderTrackShape], which can be used to create custom shapes for the [RangeSlider]'s track.
-- [RangeSliderValueIndicatorShape], which can be used to create custom shapes for the [RangeSlider]'s value indicator.
-- [SliderComponentShape], which can be used to create custom shapes for the [Slider]'s thumb, overlay, and value indicator and the [RangeSlider]'s overlay.
+- [RoundRangeSliderThumbShape],[RangeSlider] 默认的滑块形状,绘制一个实心圆。
+- [RangeSliderTickMarkShape],可用于为 [RangeSlider] 的刻度线创建自定义形状。
+- [RangeSliderTrackShape],可用于为 [RangeSlider] 的轨道创建自定义形状。
+- [RangeSliderValueIndicatorShape],可用于为 [RangeSlider] 的值指示器创建自定义形状。
+- [SliderComponentShape],可用于为 [Slider] 的滑块、悬浮层和值指示器,以及 [RangeSlider] 的悬浮层创建自定义形状。
 
 ## 构造函数
 
@@ -21,7 +21,7 @@ See also:
 const RangeSliderThumbShape()
 ```
 
-This abstract const constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+此抽象的 const 构造函数使子类能够提供 const 构造函数,以便在 const 表达式中使用。
 
 ## 实例方法
 
@@ -31,14 +31,14 @@ This abstract const constructor enables subclasses to provide const constructors
 Size getPreferredSize(bool isEnabled, bool isDiscrete)
 ```
 
-Returns the preferred size of the shape, based on the given conditions.
+根据给定的条件,返回该形状的首选尺寸。
 
 {@template material_ui.RangeSliderThumbShape.getPreferredSize.isDiscrete}
-The `isDiscrete` argument is true if [RangeSlider.divisions] is non-null. When true, the slider will render tick marks on top of the track.
+当 [RangeSlider.divisions] 非 null 时,`isDiscrete` 参数为 true。为 true 时,滑块会在轨道上方渲染刻度线。
 {@endtemplate}
 
 {@template material_ui.RangeSliderThumbShape.getPreferredSize.isEnabled}
-The `isEnabled` argument is false when [RangeSlider.onChanged] is null and true otherwise. When true, the slider will respond to input.
+当 [RangeSlider.onChanged] 为 null 时,`isEnabled` 参数为 false,否则为 true。为 true 时,滑块会响应输入。
 {@endtemplate}
 
 ### paint
@@ -59,36 +59,36 @@ void paint(
 })
 ```
 
-Paints the thumb shape based on the state passed to it.
+根据传入的状态绘制滑块形状。
 
 {@template material_ui.RangeSliderThumbShape.paint.context}
-The `context` argument represents the [RangeSlider]'s render box.
+`context` 参数表示 [RangeSlider] 的渲染盒。
 {@endtemplate}
 
 {@macro material_ui.SliderComponentShape.paint.center}
 
 {@template material_ui.RangeSliderThumbShape.paint.activationAnimation}
-The `activationAnimation` argument is an animation triggered when the user begins to interact with the [RangeSlider]. It reverses when the user stops interacting with the slider.
+`activationAnimation` 参数是一个在用户开始与 [RangeSlider] 交互时触发的动画。当用户停止与滑块交互时,该动画会反向播放。
 {@endtemplate}
 
 {@template material_ui.RangeSliderThumbShape.paint.enableAnimation}
-The `enableAnimation` argument is an animation triggered when the [RangeSlider] is enabled, and it reverses when the slider is disabled. The [RangeSlider] is enabled when [RangeSlider.onChanged] is not null. Use this to paint intermediate frames for this shape when the slider changes enabled state.
+`enableAnimation` 参数是一个在 [RangeSlider] 启用时触发的动画,在滑块禁用时反向播放。当 [RangeSlider.onChanged] 非 null 时,[RangeSlider] 处于启用状态。可用此动画在滑块启用状态发生变化时为该形状绘制中间帧。
 {@endtemplate}
 
 {@macro material_ui.RangeSliderThumbShape.getPreferredSize.isDiscrete}
 
 {@macro material_ui.RangeSliderThumbShape.getPreferredSize.isEnabled}
 
-If the `isOnTop` argument is true, this thumb is painted on top of the other slider thumb because this thumb is the one that was most recently selected.
+如果 `isOnTop` 参数为 true,表示该滑块是最近被选中的滑块,因此会绘制在另一个滑块之上。
 
 {@template material_ui.RangeSliderThumbShape.paint.sliderTheme}
-The `sliderTheme` argument is the theme assigned to the [RangeSlider] that this shape belongs to.
+`sliderTheme` 参数是分配给此形状所属 [RangeSlider] 的主题。
 {@endtemplate}
 
-The `textDirection` argument can be used to determine how the orientation of either slider thumb should be changed, such as drawing different shapes for the left and right thumb.
+`textDirection` 参数可用于确定应如何改变两个滑块的朝向,例如为左右滑块绘制不同的形状。
 
 {@template material_ui.RangeSliderThumbShape.paint.thumb}
-The `thumb` argument is the specifier for which of the two thumbs this method should paint (start or end).
+`thumb` 参数用于指定此方法应绘制两个滑块中的哪一个(起始或结束)。
 {@endtemplate}
 
-The `isPressed` argument can be used to give the selected thumb additional selected or pressed state visual feedback, such as a larger shadow.
+`isPressed` 参数可用于为选中的滑块提供额外的选中或按下状态视觉反馈,例如更大的阴影。

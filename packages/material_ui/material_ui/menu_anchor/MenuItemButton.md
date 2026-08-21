@@ -3,21 +3,21 @@ title: MenuItemButton
 slug: MenuItemButton-class
 ---
 
-A button for use in a [MenuBar], in a menu created with [MenuAnchor], or on its own, that can be activated by click or keyboard navigation.
+一个用于 [MenuBar]、用 [MenuAnchor] 创建的菜单中的按钮，也可单独使用，可通过点击或键盘导航激活。
 
-This widget represents a leaf entry in a menu hierarchy that is typically part of a [MenuBar], but may be used independently, or as part of a menu created with a [MenuAnchor].
+此组件表示菜单层级结构中的一个叶子节点，通常是 [MenuBar] 的一部分，但也可以独立使用，或作为 [MenuAnchor] 创建的菜单的一部分使用。
 
 {@macro material_ui.MenuBar.shortcuts_note}
 
-See also:
+另请参阅：
 
-- [MenuBar], a class that creates a top level menu bar in a Material Design style.
-- [MenuAnchor], a widget that creates a region with a submenu and shows it when requested.
-- [SubmenuButton], a menu item similar to this one which manages a submenu.
-- [PlatformMenuBar], which creates a menu bar that is rendered by the host platform instead of by Flutter (on macOS, for example).
-- [ShortcutRegistry], a registry of shortcuts that apply for the entire application.
-- [VoidCallbackIntent], to define intents that will call a [VoidCallback] and work with the [Actions] and [Shortcuts] system.
-- [CallbackShortcuts] to define shortcuts that call a callback without involving [Actions].
+- [MenuBar]，一个以 Material Design 风格创建顶层菜单栏的类。
+- [MenuAnchor]，一个组件，用于创建带有子菜单的区域，并在需要时显示该子菜单。
+- [SubmenuButton]，与此组件类似的一种菜单项，用于管理子菜单。
+- [PlatformMenuBar]，创建由宿主平台（而非 Flutter）渲染的菜单栏（例如在 macOS 上）。
+- [ShortcutRegistry]，适用于整个应用的快捷键注册表。
+- [VoidCallbackIntent]，用于定义会调用 [VoidCallback] 的意图（intent），并与 [Actions] 和 [Shortcuts] 系统配合使用。
+- [CallbackShortcuts]，用于定义不涉及 [Actions] 即可调用回调的快捷键。
 
 ## 构造函数
 
@@ -45,9 +45,9 @@ const MenuItemButton({
 })
 ```
 
-Creates a const [MenuItemButton].
+创建一个 const 的 [MenuItemButton]。
 
-The [child] attribute is required.
+[child] 属性是必需的。
 
 ## 静态方法
 
@@ -84,19 +84,19 @@ ButtonStyle styleFrom({
 })
 ```
 
-A static convenience method that constructs a [MenuItemButton]'s [ButtonStyle] given simple values.
+一个静态便捷方法，通过简单的值构造 [MenuItemButton] 的 [ButtonStyle]。
 
-The [foregroundColor] color is used to create a [WidgetStateProperty] [ButtonStyle.foregroundColor] value. Specify a value for [foregroundColor] to specify the color of the button's icons. Use [backgroundColor] for the button's background fill color. Use [disabledForegroundColor] and [disabledBackgroundColor] to specify the button's disabled icon and fill color.
+[foregroundColor] 颜色用于创建一个 [WidgetStateProperty] 类型的 [ButtonStyle.foregroundColor] 值。指定 [foregroundColor] 的值可以设置按钮图标的颜色。用 [backgroundColor] 设置按钮的背景填充色。用 [disabledForegroundColor] 和 [disabledBackgroundColor] 分别设置按钮禁用时的图标颜色和填充色。
 
-Similarly, the [enabledMouseCursor] and [disabledMouseCursor] parameters are used to construct [ButtonStyle.mouseCursor].
+类似地，[enabledMouseCursor] 和 [disabledMouseCursor] 参数用于构造 [ButtonStyle.mouseCursor]。
 
-The [iconColor], [disabledIconColor] are used to construct [ButtonStyle.iconColor] and [iconSize] is used to construct [ButtonStyle.iconSize].
+[iconColor]、[disabledIconColor] 用于构造 [ButtonStyle.iconColor]，[iconSize] 用于构造 [ButtonStyle.iconSize]。
 
-All of the other parameters are either used directly or used to create a [WidgetStateProperty] with a single value for all states.
+其余参数要么直接使用，要么用于创建一个所有状态下取值相同的 [WidgetStateProperty]。
 
-All parameters default to null, by default this method returns a [ButtonStyle] that doesn't override anything.
+所有参数默认值均为 null，因此默认情况下此方法返回一个不覆盖任何内容的 [ButtonStyle]。
 
-For example, to override the default foreground color for a [MenuItemButton], as well as its overlay color, with all of the standard opacity adjustments for the pressed, focused, and hovered states, one could write:
+例如，要覆盖 [MenuItemButton] 的默认前景色及其叠加颜色（overlay color），并对按下、聚焦和悬停状态应用标准的不透明度调整，可以这样写：
 
 ```dart
 MenuItemButton(
@@ -117,9 +117,9 @@ MenuItemButton(
 
 ### child
 
-The widget displayed in the center of this button.
+显示在此按钮中央的组件。
 
-Typically this is the button's label, using a [Text] widget.
+通常是使用 [Text] 组件表示的按钮标签。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
@@ -127,22 +127,22 @@ Typically this is the button's label, using a [Text] widget.
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认值为 [Clip.none]。
 
 ### closeOnActivate
 
 {@template material_ui.menu_anchor.closeOnActivate}
-Determines if the menu will be closed when a [MenuItemButton] is pressed.
+决定按下 [MenuItemButton] 时是否关闭菜单。
 
-Defaults to true.
+默认值为 true。
 {@endtemplate}
 
 ### enabled
 
-no setter
-Whether the button is enabled or disabled.
+无 setter
+按钮是启用还是禁用。
 
-To enable a button, set its [onPressed] property to a non-null value.
+要启用按钮，需将其 [onPressed] 属性设置为非空值。
 
 ### focusNode
 
@@ -150,59 +150,59 @@ To enable a button, set its [onPressed] property to a non-null value.
 
 ### leadingIcon
 
-An optional icon to display before the [child] label.
+一个可选图标，显示在 [child] 标签之前。
 
 ### onFocusChange
 
-Handler called when the focus changes.
+焦点变化时调用的处理函数。
 
-Called with true if this widget's node gains focus, and false if it loses focus.
+当此组件的节点获得焦点时以 true 调用，失去焦点时以 false 调用。
 
 ### onHover
 
-Called when a pointer enters or exits the button response area.
+当指针进入或离开按钮的响应区域时调用。
 
-The value passed to the callback is true if a pointer has entered button area and false if a pointer has exited.
+如果指针已进入按钮区域，传给回调的值为 true；如果指针已离开，则为 false。
 
 ### onPressed
 
-Called when the button is tapped or otherwise activated.
+按钮被点击或以其他方式激活时调用。
 
-If this callback is null, then the button will be disabled.
+如果此回调为 null，则按钮会被禁用。
 
-See also:
+另请参阅：
 
-- [enabled], which is true if the button is enabled.
+- [enabled]，按钮启用时为 true。
 
 ### overflowAxis
 
-The direction in which the menu item expands.
+菜单项展开的方向。
 
-If the menu item button is a descendant of [MenuAnchor] or [MenuBar], then this property is ignored.
+如果此菜单项按钮是 [MenuAnchor] 或 [MenuBar] 的后代，则此属性会被忽略。
 
-If [overflowAxis] is [Axis.vertical], the menu will be expanded vertically. If [overflowAxis] is [Axis.horizontal], then the menu will be expanded horizontally.
+如果 [overflowAxis] 为 [Axis.vertical]，菜单会纵向展开。如果 [overflowAxis] 为 [Axis.horizontal]，则菜单会横向展开。
 
-Defaults to [Axis.horizontal].
+默认值为 [Axis.horizontal]。
 
 ### requestFocusOnHover
 
-Determine if hovering can request focus.
+决定悬停时是否可以请求焦点。
 
-Defaults to true.
+默认值为 true。
 
 ### semanticsLabel
 
-An optional Semantics label, applied to the entire [MenuItemButton].
+一个可选的语义（Semantics）标签，应用于整个 [MenuItemButton]。
 
-A screen reader will default to reading the derived text on the [MenuItemButton] itself, which is not guaranteed to be readable. (For some shortcuts, such as comma, semicolon, and other punctuation, screen readers read silence).
+屏幕阅读器默认会读出 [MenuItemButton] 本身推导出的文本，但该文本不一定可读（对于逗号、分号等某些快捷键，屏幕阅读器会读出静音）。
 
-Setting this label overwrites the semantics properties of the entire Widget, including its children. Consider wrapping this widget in [Semantics] if you want to customize other properties besides just the label.
+设置此标签会覆盖整个 Widget（包括其子组件）的语义属性。如果除了标签之外还想自定义其他属性，可考虑用 [Semantics] 包裹此组件。
 
-Null by default.
+默认值为 null。
 
 ### shortcut
 
-The optional shortcut that selects this [MenuItemButton].
+选中此 [MenuItemButton] 的可选快捷键。
 
 {@macro material_ui.MenuBar.shortcuts_note}
 
@@ -212,15 +212,15 @@ The optional shortcut that selects this [MenuItemButton].
 
 ### style
 
-Customizes this button's appearance.
+自定义此按钮的外观。
 
-Non-null properties of this style override the corresponding properties in [themeStyleOf] and [defaultStyleOf]. [WidgetStateProperty]s that resolve to non-null values will similarly override the corresponding [WidgetStateProperty]s in [themeStyleOf] and [defaultStyleOf].
+此样式中的非空属性会覆盖 [themeStyleOf] 和 [defaultStyleOf] 中对应的属性。解析为非空值的 [WidgetStateProperty] 同样会覆盖 [themeStyleOf] 和 [defaultStyleOf] 中对应的 [WidgetStateProperty]。
 
-Null by default.
+默认值为 null。
 
 ### trailingIcon
 
-An optional icon to display after the [child] label.
+一个可选图标，显示在 [child] 标签之后。
 
 ## 实例方法
 
@@ -230,7 +230,7 @@ An optional icon to display after the [child] label.
 ButtonStyle defaultStyleOf(BuildContext context)
 ```
 
-Defines the button's default appearance.
+定义按钮的默认外观。
 
 {@macro material_ui.text_button.default_style_of}
 
@@ -242,4 +242,4 @@ Defines the button's default appearance.
 ButtonStyle? themeStyleOf(BuildContext context)
 ```
 
-Returns the [MenuButtonThemeData.style] of the closest [MenuButtonTheme] ancestor.
+返回最近的 [MenuButtonTheme] 祖先的 [MenuButtonThemeData.style]。

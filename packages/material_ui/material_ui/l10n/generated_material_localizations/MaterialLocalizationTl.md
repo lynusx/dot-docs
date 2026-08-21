@@ -3,7 +3,7 @@ title: MaterialLocalizationTl
 slug: MaterialLocalizationTl-class
 ---
 
-The translations for Tagalog (`tl`).
+他加禄语（`tl`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationTl({
 })
 ```
 
-Create an instance of the translation bundle for Tagalog.
+创建他加禄语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

@@ -3,7 +3,7 @@ title: MaterialLocalizationKm
 slug: MaterialLocalizationKm-class
 ---
 
-The translations for Khmer Central Khmer (`km`).
+高棉语（`km`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationKm({
 })
 ```
 
-Create an instance of the translation bundle for Khmer Central Khmer.
+创建高棉语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

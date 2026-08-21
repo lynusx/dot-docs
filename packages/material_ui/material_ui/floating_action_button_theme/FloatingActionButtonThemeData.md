@@ -3,17 +3,17 @@ title: FloatingActionButtonThemeData
 slug: FloatingActionButtonThemeData-class
 ---
 
-Defines default property values for descendant [FloatingActionButton] widgets.
+为后代 [FloatingActionButton] 组件定义默认属性值。
 
-Descendant widgets obtain the current [FloatingActionButtonThemeData] object using [FloatingActionButtonTheme.of]. Instances of [FloatingActionButtonThemeData] can be customized with [FloatingActionButtonThemeData.copyWith].
+后代组件通过 [FloatingActionButtonTheme.of] 获取当前的 [FloatingActionButtonThemeData] 对象。可以使用 [FloatingActionButtonThemeData.copyWith] 自定义 [FloatingActionButtonThemeData] 实例。
 
-Typically a [FloatingActionButtonThemeData] is specified as part of the overall [Theme] with [ThemeData.floatingActionButtonTheme].
+通常，[FloatingActionButtonThemeData] 会通过 [ThemeData.floatingActionButtonTheme] 作为整体 [Theme] 的一部分来指定。
 
-All [FloatingActionButtonThemeData] properties are `null` by default. When null, the [FloatingActionButton] provides its own defaults.
+[FloatingActionButtonThemeData] 的所有属性默认均为 `null`。为 null 时，[FloatingActionButton] 会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -45,7 +45,7 @@ const FloatingActionButtonThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.floatingActionButtonTheme] and [FloatingActionButtonTheme].
+创建一个主题，可用于 [ThemeData.floatingActionButtonTheme] 和 [FloatingActionButtonTheme]。
 
 ## 静态方法
 
@@ -59,9 +59,9 @@ FloatingActionButtonThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two floating action button themes.
+在两个悬浮操作按钮主题之间进行线性插值。
 
-If both arguments are null then null is returned.
+如果两个参数都为 null，则返回 null。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -69,95 +69,95 @@ If both arguments are null then null is returned.
 
 ### backgroundColor
 
-Color to be used for the unselected, enabled [FloatingActionButton]'s background.
+未选中且启用状态下 [FloatingActionButton] 背景所使用的颜色。
 
 ### disabledElevation
 
-The z-coordinate to be used for the disabled [FloatingActionButton]'s elevation foreground.
+禁用状态下 [FloatingActionButton] 高度前景所使用的 z 坐标。
 
 ### elevation
 
-The z-coordinate to be used for the unselected, enabled [FloatingActionButton]'s elevation foreground.
+未选中且启用状态下 [FloatingActionButton] 高度前景所使用的 z 坐标。
 
 ### enableFeedback
 
-If specified, defines the feedback property for [FloatingActionButton].
+如果指定，则定义 [FloatingActionButton] 的反馈属性。
 
-If [FloatingActionButton.enableFeedback] is provided, [enableFeedback] is ignored.
+如果提供了 [FloatingActionButton.enableFeedback]，则忽略 [enableFeedback]。
 
 ### extendedIconLabelSpacing
 
-The spacing between the icon and the label for an extended [FloatingActionButton].
+扩展型 [FloatingActionButton] 中图标与标签之间的间距。
 
 ### extendedPadding
 
-The padding for an extended [FloatingActionButton]'s content.
+扩展型 [FloatingActionButton] 内容的内边距。
 
 ### extendedSizeConstraints
 
-Overrides the default size constraints for [FloatingActionButton.extended].
+覆盖 [FloatingActionButton.extended] 的默认尺寸约束。
 
 ### extendedTextStyle
 
-The text style for an extended [FloatingActionButton]'s label.
+扩展型 [FloatingActionButton] 标签的文本样式。
 
 ### focusColor
 
-The color to use for filling the button when the button has input focus.
+按钮获得输入焦点时，用于填充按钮的颜色。
 
 ### focusElevation
 
-The z-coordinate at which to place this button relative to its parent when the button has the input focus.
+按钮获得输入焦点时，此按钮相对于其父组件所处的 z 坐标位置。
 
-This controls the size of the shadow below the floating action button.
+此属性控制悬浮操作按钮下方阴影的大小。
 
 ### foregroundColor
 
-Color to be used for the unselected, enabled [FloatingActionButton]'s foreground.
+未选中且启用状态下 [FloatingActionButton] 前景所使用的颜色。
 
 ### highlightElevation
 
-The z-coordinate to be used for the selected, enabled [FloatingActionButton]'s elevation foreground.
+选中且启用状态下 [FloatingActionButton] 高度前景所使用的 z 坐标。
 
 ### hoverColor
 
-The color to use for filling the button when the button has a pointer hovering over it.
+指针悬停在按钮上方时，用于填充按钮的颜色。
 
 ### hoverElevation
 
-The z-coordinate at which to place this button relative to its parent when the button is enabled and has a pointer hovering over it.
+按钮处于启用状态且有指针悬停在其上方时，此按钮相对于其父组件所处的 z 坐标位置。
 
-This controls the size of the shadow below the floating action button.
+此属性控制悬浮操作按钮下方阴影的大小。
 
 ### iconSize
 
-Overrides the default icon size for the [FloatingActionButton];
+覆盖 [FloatingActionButton] 的默认图标大小。
 
 ### largeSizeConstraints
 
-Overrides the default size constraints for [FloatingActionButton.large].
+覆盖 [FloatingActionButton.large] 的默认尺寸约束。
 
 ### mouseCursor
 
 {@macro material_ui.RawMaterialButton.mouseCursor}
 
-If specified, overrides the default value of [FloatingActionButton.mouseCursor].
+如果指定，则覆盖 [FloatingActionButton.mouseCursor] 的默认值。
 
 ### shape
 
-The shape to be used for the floating action button's [Material].
+悬浮操作按钮的 [Material] 所使用的形状。
 
 ### sizeConstraints
 
-Overrides the default size constraints for the [FloatingActionButton].
+覆盖 [FloatingActionButton] 的默认尺寸约束。
 
 ### smallSizeConstraints
 
-Overrides the default size constraints for [FloatingActionButton.small].
+覆盖 [FloatingActionButton.small] 的默认尺寸约束。
 
 ### splashColor
 
-The splash color for this [FloatingActionButton]'s [InkWell].
+此 [FloatingActionButton] 的 [InkWell] 所使用的水波纹颜色。
 
 ## 实例方法
 
@@ -189,4 +189,4 @@ FloatingActionButtonThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。

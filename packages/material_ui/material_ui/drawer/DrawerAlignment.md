@@ -3,18 +3,18 @@ title: DrawerAlignment
 slug: DrawerAlignment-enum
 ---
 
-The possible alignments of a [Drawer].
+[Drawer] 可能的对齐方式。
 
 ## 枚举值
 
 ### start
 
-Denotes that the [Drawer] is at the start side of the [Scaffold].
+表示 [Drawer] 位于 [Scaffold] 的起始一侧。
 
-This corresponds to the left side when the text direction is left-to-right and the right side when the text direction is right-to-left.
+当文本方向为从左到右时，对应左侧；当文本方向为从右到左时，对应右侧。
 
 ### end
 
-Denotes that the [Drawer] is at the end side of the [Scaffold].
+表示 [Drawer] 位于 [Scaffold] 的末尾一侧。
 
-This corresponds to the right side when the text direction is left-to-right and the left side when the text direction is right-to-left.
+当文本方向为从左到右时，对应右侧；当文本方向为从右到左时，对应左侧。

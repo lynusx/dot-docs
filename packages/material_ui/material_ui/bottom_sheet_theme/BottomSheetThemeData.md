@@ -3,17 +3,17 @@ title: BottomSheetThemeData
 slug: BottomSheetThemeData-class
 ---
 
-Defines default property values for [BottomSheet]'s [Material].
+定义 [BottomSheet] 的 [Material] 的默认属性值。
 
-Descendant widgets obtain the current [BottomSheetThemeData] object using `Theme.of(context).bottomSheetTheme`. Instances of [BottomSheetThemeData] can be customized with [BottomSheetThemeData.copyWith].
+后代组件通过 `Theme.of(context).bottomSheetTheme` 获取当前的 [BottomSheetThemeData] 对象。可以使用 [BottomSheetThemeData.copyWith] 自定义 [BottomSheetThemeData] 实例。
 
-Typically a [BottomSheetThemeData] is specified as part of the overall [Theme] with [ThemeData.bottomSheetTheme].
+通常，[BottomSheetThemeData] 是通过 [ThemeData.bottomSheetTheme] 作为整体 [Theme] 的一部分来指定的。
 
-All [BottomSheetThemeData] properties are `null` by default. When null, the [BottomSheet] will provide its own defaults.
+[BottomSheetThemeData] 的所有属性默认均为 `null`。为 null 时，[BottomSheet] 会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -37,7 +37,7 @@ const BottomSheetThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.bottomSheetTheme].
+创建一个可用于 [ThemeData.bottomSheetTheme] 的主题。
 
 ## 静态方法
 
@@ -51,9 +51,9 @@ BottomSheetThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two bottom sheet themes.
+在两个底部工作表（bottom sheet）主题之间进行线性插值。
 
-If both arguments are null then null is returned.
+如果两个参数均为 null，则返回 null。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -61,71 +61,71 @@ If both arguments are null then null is returned.
 
 ### backgroundColor
 
-Overrides the default value for [BottomSheet.backgroundColor].
+覆盖 [BottomSheet.backgroundColor] 的默认值。
 
-If null, [BottomSheet] defaults to [Material]'s default.
+如果为 null，[BottomSheet] 默认使用 [Material] 的默认值。
 
 ### clipBehavior
 
-Overrides the default value for [BottomSheet.clipBehavior].
+覆盖 [BottomSheet.clipBehavior] 的默认值。
 
-If null, [BottomSheet] uses [Clip.none].
+如果为 null，[BottomSheet] 使用 [Clip.none]。
 
 ### constraints
 
-Constrains the size of the [BottomSheet].
+约束 [BottomSheet] 的尺寸。
 
-If null, the bottom sheet's size will be unconstrained.
+如果为 null，该底部工作表的尺寸将不受约束。
 
 ### dragHandleColor
 
-Overrides the default value for [BottomSheet.dragHandleColor].
+覆盖 [BottomSheet.dragHandleColor] 的默认值。
 
 ### dragHandleSize
 
-Overrides the default value for [BottomSheet.dragHandleSize].
+覆盖 [BottomSheet.dragHandleSize] 的默认值。
 
 ### elevation
 
-Overrides the default value for [BottomSheet.elevation].
+覆盖 [BottomSheet.elevation] 的默认值。
 
 {@macro material_ui.material.elevation}
 
-If null, [BottomSheet] defaults to 0.0.
+如果为 null，[BottomSheet] 默认使用 0.0。
 
 ### modalBackgroundColor
 
-Value for [BottomSheet.backgroundColor] when the Bottom sheet is presented as a modal bottom sheet.
+当该底部工作表以模态底部工作表形式呈现时，[BottomSheet.backgroundColor] 使用的值。
 
 ### modalBarrierColor
 
-Overrides the default value for barrier color when the Bottom sheet is presented as a modal bottom sheet.
+当该底部工作表以模态底部工作表形式呈现时，覆盖遮罩层颜色的默认值。
 
 ### modalElevation
 
-Value for [BottomSheet.elevation] when the Bottom sheet is presented as a modal bottom sheet.
+当该底部工作表以模态底部工作表形式呈现时，[BottomSheet.elevation] 使用的值。
 
 ### shadowColor
 
-Overrides the default value for [BottomSheet.shadowColor].
+覆盖 [BottomSheet.shadowColor] 的默认值。
 
 ### shape
 
-Overrides the default value for [BottomSheet.shape].
+覆盖 [BottomSheet.shape] 的默认值。
 
-If null, no overriding shape is specified for [BottomSheet], so the [BottomSheet] is rectangular.
+如果为 null，则不为 [BottomSheet] 指定覆盖形状，因此该 [BottomSheet] 为矩形。
 
 ### showDragHandle
 
-Overrides the default value for [BottomSheet.showDragHandle].
+覆盖 [BottomSheet.showDragHandle] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value for surfaceTintColor.
+覆盖 surfaceTintColor 的默认值。
 
-If null, [BottomSheet] will not display an overlay color.
+如果为 null，[BottomSheet] 不会显示叠加颜色。
 
-See [Material.surfaceTintColor] for more details.
+更多详情请参阅 [Material.surfaceTintColor]。
 
 ## 实例方法
 
@@ -149,4 +149,5 @@ BottomSheetThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。
+</content>

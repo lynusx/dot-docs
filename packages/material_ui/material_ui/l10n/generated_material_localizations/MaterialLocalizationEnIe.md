@@ -3,7 +3,7 @@ title: MaterialLocalizationEnIe
 slug: MaterialLocalizationEnIe-class
 ---
 
-The translations for English, as used in Ireland (`en_IE`).
+英语（爱尔兰使用）（`en_IE`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEnIe({
 })
 ```
 
-Create an instance of the translation bundle for English, as used in Ireland.
+创建英语（爱尔兰使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

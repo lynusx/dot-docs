@@ -3,4 +3,4 @@ title: kRadialReactionDuration
 slug: kRadialReactionDuration-variable
 ---
 
-The amount of time a circular material ink response should take to expand to its full size.
+圆形 material 墨水响应扩展到完整大小所需的时长。

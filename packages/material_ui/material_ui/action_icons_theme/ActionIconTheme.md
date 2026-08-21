@@ -3,11 +3,11 @@ title: ActionIconTheme
 slug: ActionIconTheme-class
 ---
 
-An inherited widget that overrides the default icon of [BackButtonIcon], [CloseButtonIcon], [DrawerButtonIcon], and [EndDrawerButtonIcon] in this widget's subtree.
+一个继承组件（inherited widget），用于覆盖其组件子树中 [BackButtonIcon]、[CloseButtonIcon]、[DrawerButtonIcon] 和 [EndDrawerButtonIcon] 的默认图标。
 
 <callout-box>
 
-This example shows how to define custom builders for drawer and back buttons.
+此示例展示了如何为抽屉按钮和返回按钮定义自定义构建器。
 
 {@macro material_ui.dartpad_guide}
 
@@ -27,7 +27,7 @@ const ActionIconTheme({
 })
 ```
 
-Creates a theme that overrides the default icon of [BackButtonIcon], [CloseButtonIcon], [DrawerButtonIcon], and [EndDrawerButtonIcon] in this widget's subtree.
+创建一个主题，用于覆盖其组件子树中 [BackButtonIcon]、[CloseButtonIcon]、[DrawerButtonIcon] 和 [EndDrawerButtonIcon] 的默认图标。
 
 ## 静态方法
 
@@ -37,11 +37,11 @@ Creates a theme that overrides the default icon of [BackButtonIcon], [CloseButto
 ActionIconThemeData? of(BuildContext context)
 ```
 
-Retrieves the [ActionIconThemeData] from the closest ancestor [ActionIconTheme] widget.
+从最近的祖先 [ActionIconTheme] 组件中获取 [ActionIconThemeData]。
 
-If there is no enclosing [ActionIconTheme] widget, then [ThemeData.actionIconTheme] is used.
+如果没有外层的 [ActionIconTheme] 组件，则使用 [ThemeData.actionIconTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ActionIconThemeData? theme = ActionIconTheme.of(context);
@@ -51,4 +51,5 @@ ActionIconThemeData? theme = ActionIconTheme.of(context);
 
 ### data
 
-Specifies the default icon overrides for descendant [BackButtonIcon], [CloseButtonIcon], [DrawerButtonIcon], and [EndDrawerButtonIcon] widgets.
+指定后代 [BackButtonIcon]、[CloseButtonIcon]、[DrawerButtonIcon] 和 [EndDrawerButtonIcon] 组件的默认图标覆盖项。
+</content>

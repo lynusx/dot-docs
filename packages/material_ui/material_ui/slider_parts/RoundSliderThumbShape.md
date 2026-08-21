@@ -3,16 +3,16 @@ title: RoundSliderThumbShape
 slug: RoundSliderThumbShape-class
 ---
 
-The default shape of a [Slider]'s thumb.
+[Slider] 滑块的默认形状。
 
-There is a shadow for the resting, pressed, hovered, and focused state.
+在静止、按下、悬停和获得焦点这几种状态下都会显示阴影。
 
-![A slider widget, consisting of 5 divisions and showing the round slider thumb shape.](https://flutter.github.io/assets-for-api-docs/assets/material/round_slider_thumb_shape.png)
+![一个包含 5 个分段的滑块组件，展示了圆形滑块形状。](https://flutter.github.io/assets-for-api-docs/assets/material/round_slider_thumb_shape.png)
 
-See also:
+另请参阅：
 
-- [Slider], which includes a thumb defined by this shape.
-- [SliderTheme], which can be used to configure the thumb shape of all sliders in a widget subtree.
+- [Slider]，包含由此形状定义的滑块。
+- [SliderTheme]，可用于配置组件子树中所有滑块的滑块形状。
 
 ## 构造函数
 
@@ -27,34 +27,34 @@ const RoundSliderThumbShape({
 })
 ```
 
-Create a slider thumb that draws a circle.
+创建一个绘制为圆形的滑块。
 
 ## 实例属性
 
 ### disabledThumbRadius
 
-The preferred radius of the round thumb shape when the slider is disabled.
+滑块处于禁用状态时，圆形滑块形状的首选半径。
 
-If no disabledRadius is provided, then it is equal to the [enabledThumbRadius]
+如果未提供 disabledRadius，则其值等于 [enabledThumbRadius]。
 
 ### elevation
 
-The resting elevation adds shadow to the unpressed thumb.
+静止阴影高度（elevation）会为未按下的滑块添加阴影。
 
-The default is 1.
+默认值为 1。
 
-Use 0 for no shadow. The higher the value, the larger the shadow. For example, a value of 12 will create a very large shadow.
+设为 0 表示无阴影。值越大，阴影越大。例如，值为 12 会产生非常大的阴影。
 
 ### enabledThumbRadius
 
-The preferred radius of the round thumb shape when the slider is enabled.
+滑块处于启用状态时，圆形滑块形状的首选半径。
 
-If it is not provided, then the Material Design default of 10 is used.
+如果未提供，则使用 Material Design 的默认值 10。
 
 ### pressedElevation
 
-The pressed elevation adds shadow to the pressed thumb.
+按下阴影高度会为被按下的滑块添加阴影。
 
-The default is 6.
+默认值为 6。
 
-Use 0 for no shadow. The higher the value, the larger the shadow. For example, a value of 12 will create a very large shadow.
+设为 0 表示无阴影。值越大，阴影越大。例如，值为 12 会产生非常大的阴影。

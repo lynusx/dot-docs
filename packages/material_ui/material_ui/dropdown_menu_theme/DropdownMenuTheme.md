@@ -3,9 +3,9 @@ title: DropdownMenuTheme
 slug: DropdownMenuTheme-class
 ---
 
-An inherited widget that defines the visual properties for [DropdownMenu]s in this widget's subtree.
+一个继承组件（InheritedWidget），用于为该组件子树中的 [DropdownMenu] 定义视觉属性。
 
-Values specified here are used for [DropdownMenu] properties that are not given an explicit non-null value.
+此处指定的值将用于 [DropdownMenu] 中未被显式赋予非空值的属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const DropdownMenuTheme({
 })
 ```
 
-Creates a [DropdownMenuTheme] that controls visual parameters for descendant [DropdownMenu]s.
+创建一个 [DropdownMenuTheme]，用于控制后代 [DropdownMenu] 的视觉参数。
 
 ## 静态方法
 
@@ -29,24 +29,24 @@ Creates a [DropdownMenuTheme] that controls visual parameters for descendant [Dr
 DropdownMenuThemeData? maybeOf(BuildContext context)
 ```
 
-The data from the closest instance of this class that encloses the given context, if any.
+返回距离给定 context 最近的此类实例中的数据（如果存在）。
 
-Use this function if you want to allow situations where no [DropdownMenuTheme] is in scope. Prefer using [DropdownMenuTheme.of] in situations where a [DropdownMenuThemeData] is expected to be non-null.
+如果希望允许作用域内不存在 [DropdownMenuTheme] 的情况，请使用此函数。在期望 [DropdownMenuThemeData] 非空的场景下，应优先使用 [DropdownMenuTheme.of]。
 
-If there is no [DropdownMenuTheme] in scope, then this function will return null.
+如果作用域内没有 [DropdownMenuTheme]，此函数将返回 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DropdownMenuThemeData? theme = DropdownMenuTheme.maybeOf(context);
 if (theme == null) {
-  // Do something else instead.
+  // 改为执行其他操作。
 }
 ```
 
-See also:
+另请参阅：
 
-- [of], which will return [ThemeData.dropdownMenuTheme] if it doesn't find a [DropdownMenuTheme] ancestor, instead of returning null.
+- [of]，如果找不到 [DropdownMenuTheme] 祖先节点，它会返回 [ThemeData.dropdownMenuTheme]，而不是返回 null。
 
 ### of
 
@@ -54,22 +54,22 @@ See also:
 DropdownMenuThemeData of(BuildContext context)
 ```
 
-Retrieves the [DropdownMenuThemeData] from the closest ancestor [DropdownMenuTheme].
+从距离最近的祖先 [DropdownMenuTheme] 中获取 [DropdownMenuThemeData]。
 
-If there is no enclosing [DropdownMenuTheme] widget, then [ThemeData.dropdownMenuTheme] is used.
+如果没有外围的 [DropdownMenuTheme] 组件，则使用 [ThemeData.dropdownMenuTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DropdownMenuThemeData theme = DropdownMenuTheme.of(context);
 ```
 
-See also:
+另请参阅：
 
-- [maybeOf], which returns null if it doesn't find a [DropdownMenuTheme] ancestor.
+- [maybeOf]，如果找不到 [DropdownMenuTheme] 祖先节点，它会返回 null。
 
 ## 实例属性
 
 ### data
 
-Specifies the visual properties used by descendant [DropdownMenu] widgets.
+指定后代 [DropdownMenu] 组件所使用的视觉属性。

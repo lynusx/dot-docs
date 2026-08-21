@@ -3,14 +3,14 @@ title: UnderlineInputBorder
 slug: UnderlineInputBorder-class
 ---
 
-Draws a horizontal line at the bottom of an [InputDecorator]'s container and defines the container's shape.
+在 [InputDecorator]（输入装饰器）容器的底部绘制一条水平线，并定义容器的形状。
 
-The input decorator's "container" is the optionally filled area above the decorator's helper, error, and counter.
+输入装饰器的"容器"是装饰器的帮助文本、错误文本和计数器上方可选的填充区域。
 
-See also:
+另请参阅：
 
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputDecoration], which is used to configure an [InputDecorator].
+- [OutlineInputBorder]：一种 [InputDecorator] 边框，在输入装饰器容器周围绘制一个圆角矩形。
+- [InputDecoration]：用于配置 [InputDecorator]。
 
 ## 构造函数
 
@@ -26,21 +26,21 @@ const UnderlineInputBorder({
 })
 ```
 
-Creates an underline border for an [InputDecorator].
+为 [InputDecorator] 创建一个下划线边框。
 
-The [borderSide] parameter defaults to [BorderSide.none] (it must not be null). Applications typically do not specify a [borderSide] parameter because the input decorator substitutes its own, using [copyWith], based on the current theme and [InputDecorator.isFocused].
+[borderSide] 参数默认为 [BorderSide.none]（不能为 null）。应用通常不会指定 [borderSide] 参数，因为输入装饰器会根据当前主题和 [InputDecorator.isFocused] 状态，使用 [copyWith] 替换为自己的边框。
 
-The [borderRadius] parameter defaults to a value where the top left and right corners have a circular radius of 4.0.
+[borderRadius] 参数默认值是左上角和右上角均为 4.0 圆形半径。
 
 ## 实例属性
 
 ### borderRadius
 
-The radii of the border's rounded rectangle corners.
+边框圆角矩形各角的半径。
 
-When this border is used with a filled input decorator, see [InputDecoration.filled], the border radius defines the shape of the background fill as well as the bottom left and right edges of the underline itself.
+当此边框与填充型输入装饰器搭配使用时（参见 [InputDecoration.filled]），边框半径既定义背景填充的形状，也定义下划线本身左下角和右下角的边缘。
 
-By default the top right and top left corners have a circular radius of 4.0.
+默认情况下，左上角和右上角均为 4.0 圆形半径。
 
 ## 实例方法
 
@@ -58,6 +58,6 @@ void paint(
 ```
 
 override
-Draw a horizontal line at the bottom of [rect].
+在 [rect] 的底部绘制一条水平线。
 
-The [borderSide] defines the line's color and weight. The `textDirection` `gap` and `textDirection` parameters are ignored.
+[borderSide] 定义线条的颜色和粗细。`textDirection`、`gap` 和 `textDirection` 参数会被忽略。

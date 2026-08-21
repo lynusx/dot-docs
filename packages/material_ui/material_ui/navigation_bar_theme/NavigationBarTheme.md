@@ -3,13 +3,13 @@ title: NavigationBarTheme
 slug: NavigationBarTheme-class
 ---
 
-An inherited widget that defines visual properties for [NavigationBar]s and [NavigationDestination]s in this widget's subtree.
+一个 InheritedWidget，为该组件子树中的 [NavigationBar] 和 [NavigationDestination] 定义可视属性。
 
-Values specified here are used for [NavigationBar] properties that are not given an explicit non-null value.
+此处指定的值会用于未显式赋予非空值的 [NavigationBar] 属性。
 
-See also:
+另请参阅：
 
-- [ThemeData.navigationBarTheme], which describes the [NavigationBarThemeData] in the overall theme for the application.
+- [ThemeData.navigationBarTheme]，描述应用整体主题中的 [NavigationBarThemeData]。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ const NavigationBarTheme({
 })
 ```
 
-Creates a navigation rail theme that controls the [NavigationBarThemeData] properties for a [NavigationBar].
+创建一个导航栏（navigation rail）主题，用于控制 [NavigationBar] 的 [NavigationBarThemeData] 属性。
 
 ## 静态方法
 
@@ -33,11 +33,11 @@ Creates a navigation rail theme that controls the [NavigationBarThemeData] prope
 NavigationBarThemeData of(BuildContext context)
 ```
 
-Retrieves the [NavigationBarThemeData] from the closest ancestor [NavigationBarTheme].
+从最近的祖先 [NavigationBarTheme] 获取 [NavigationBarThemeData]。
 
-If there is no enclosing [NavigationBarTheme] widget, then [ThemeData.navigationBarTheme] is used.
+如果没有包裹它的 [NavigationBarTheme] 组件，则使用 [ThemeData.navigationBarTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 NavigationBarThemeData theme = NavigationBarTheme.of(context);
@@ -47,4 +47,4 @@ NavigationBarThemeData theme = NavigationBarTheme.of(context);
 
 ### data
 
-Specifies the background color, label text style, icon theme, and label type values for descendant [NavigationBar] widgets.
+为后代 [NavigationBar] 组件指定背景色、标签文本样式、图标主题和标签类型等值。

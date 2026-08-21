@@ -3,20 +3,20 @@ title: RoundedRectSliderValueIndicatorShape
 slug: RoundedRectSliderValueIndicatorShape-class
 ---
 
-The rounded rectangle shape of a [Slider]'s value indicator.
+[Slider] 数值指示器的圆角矩形形状。
 
-If the [SliderThemeData.valueIndicatorColor] is null, then the shape uses the [ColorScheme.inverseSurface] color to draw the value indicator.
+如果 [SliderThemeData.valueIndicatorColor] 为空，则该形状使用 [ColorScheme.inverseSurface] 颜色绘制数值指示器。
 
-If the [SliderThemeData.valueIndicatorTextStyle] is null, then the indicator label text style defaults to [TextTheme.labelMedium] with the color set to [ColorScheme.onInverseSurface]. If the [ThemeData.useMaterial3] is set to false, then the indicator label text style defaults to [TextTheme.bodyLarge] with the color set to [ColorScheme.onInverseSurface].
+如果 [SliderThemeData.valueIndicatorTextStyle] 为空，则指示器标签文本样式默认为 [TextTheme.labelMedium]，颜色设置为 [ColorScheme.onInverseSurface]。如果 [ThemeData.useMaterial3] 设置为 false，则指示器标签文本样式默认为 [TextTheme.bodyLarge]，颜色设置为 [ColorScheme.onInverseSurface]。
 
-If the [SliderThemeData.valueIndicatorStrokeColor] is provided, then the value indicator is drawn with a stroke border with the color provided.
+如果提供了 [SliderThemeData.valueIndicatorStrokeColor]，则数值指示器会以提供的颜色绘制描边边框。
 
-This is the default value indicator shape for [Slider]. If [ThemeData.useMaterial3] is false, then the default value indicator shape is [RectangularSliderValueIndicatorShape].
+这是 [Slider] 的默认数值指示器形状。如果 [ThemeData.useMaterial3] 为 false，则默认数值指示器形状为 [RectangularSliderValueIndicatorShape]。
 
-See also:
+另请参阅：
 
-- [Slider], which includes a value indicator defined by this shape.
-- [SliderTheme], which can be used to configure the slider value indicator of all sliders in a widget subtree.
+- [Slider]，包含由此形状定义的数值指示器。
+- [SliderTheme]，可用于配置组件子树中所有滑块的数值指示器。
 
 ## 构造函数
 
@@ -26,4 +26,4 @@ See also:
 const RoundedRectSliderValueIndicatorShape()
 ```
 
-Create a slider value indicator that resembles a rounded rectangle.
+创建一个形似圆角矩形的滑块数值指示器。

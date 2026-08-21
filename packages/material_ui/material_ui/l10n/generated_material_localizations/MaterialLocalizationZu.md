@@ -3,7 +3,7 @@ title: MaterialLocalizationZu
 slug: MaterialLocalizationZu-class
 ---
 
-The translations for Zulu (`zu`).
+祖鲁语（`zu`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationZu({
 })
 ```
 
-Create an instance of the translation bundle for Zulu.
+创建祖鲁语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

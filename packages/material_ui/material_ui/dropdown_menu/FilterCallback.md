@@ -11,6 +11,6 @@ typedef FilterCallback<T> =
     )
 ```
 
-A callback function that returns the list of the items that matches the current applied filter.
+一个回调函数，返回与当前所应用过滤条件匹配的项目列表。
 
-Used by [DropdownMenu.filterCallback].
+由 [DropdownMenu.filterCallback] 使用。

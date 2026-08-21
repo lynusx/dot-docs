@@ -3,13 +3,13 @@ title: MaterialStateMixin
 slug: MaterialStateMixin-mixin
 ---
 
-Mixin for [State] classes that require knowledge of changing [WidgetState] values for their child widgets.
+用于 [State] 类的 mixin,适用于需要感知其子组件 [WidgetState] 值变化的场景。
 
-This mixin does nothing by mere application to a [State] class, but is helpful when writing `build` methods that include child [InkWell], [GestureDetector], [MouseRegion], or [Focus] widgets. Instead of manually creating handlers for each type of user interaction, such [State] classes can instead provide a `ValueChanged<bool>` function and allow [MaterialStateMixin] to manage the set of active [WidgetState]s, and the calling of [setState] as necessary.
+单纯将此 mixin 应用于 [State] 类不会产生任何效果,但在编写包含子级 [InkWell]、[GestureDetector]、[MouseRegion] 或 [Focus] 组件的 `build` 方法时会很有帮助。这类 [State] 类无需为每种用户交互手动创建处理程序,而是可以提供一个 `ValueChanged<bool>` 函数,让 [MaterialStateMixin] 管理当前生效的 [WidgetState] 集合,并在需要时调用 [setState]。
 
 <callout-box>
 
-This example shows how to write a [StatefulWidget] that uses the [MaterialStateMixin] class to watch [WidgetState] values.
+此示例展示了如何编写一个使用 [MaterialStateMixin] 类来监听 [WidgetState] 值变化的 [StatefulWidget]。
 
 ```dart
 class MyWidget extends StatefulWidget {
@@ -42,51 +42,51 @@ class MyWidgetState extends State<MyWidget> with MaterialStateMixin<MyWidget> {
 
 ### isDisabled
 
-no setter
-Getter for whether this class considers [WidgetState.disabled] to be active.
+无 setter
+用于获取此类是否将 [WidgetState.disabled] 视为生效状态的 getter。
 
 ### isDragged
 
-no setter
-Getter for whether this class considers [WidgetState.dragged] to be active.
+无 setter
+用于获取此类是否将 [WidgetState.dragged] 视为生效状态的 getter。
 
 ### isErrored
 
-no setter
-Getter for whether this class considers [WidgetState.error] to be active.
+无 setter
+用于获取此类是否将 [WidgetState.error] 视为生效状态的 getter。
 
 ### isFocused
 
-no setter
-Getter for whether this class considers [WidgetState.focused] to be active.
+无 setter
+用于获取此类是否将 [WidgetState.focused] 视为生效状态的 getter。
 
 ### isHovered
 
-no setter
-Getter for whether this class considers [WidgetState.hovered] to be active.
+无 setter
+用于获取此类是否将 [WidgetState.hovered] 视为生效状态的 getter。
 
 ### isPressed
 
-no setter
-Getter for whether this class considers [WidgetState.pressed] to be active.
+无 setter
+用于获取此类是否将 [WidgetState.pressed] 视为生效状态的 getter。
 
 ### isScrolledUnder
 
-no setter
-Getter for whether this class considers [WidgetState.scrolledUnder] to be active.
+无 setter
+用于获取此类是否将 [WidgetState.scrolledUnder] 视为生效状态的 getter。
 
 ### isSelected
 
-no setter
-Getter for whether this class considers [WidgetState.selected] to be active.
+无 setter
+用于获取此类是否将 [WidgetState.selected] 视为生效状态的 getter。
 
 ### materialStates
 
-Managed set of active [WidgetState] values; designed to be passed to [WidgetStateProperty.resolve] methods.
+管理生效中的 [WidgetState] 值集合;设计用于传给 [WidgetStateProperty.resolve] 方法。
 
-To mutate and have [setState] called automatically for you, use [setMaterialState], [addMaterialState], or [removeMaterialState]. Directly mutating the set is possible, and may be necessary if you need to alter its list without calling [setState] (and thus triggering a re-render).
+要修改该集合并自动为你调用 [setState],请使用 [setMaterialState]、[addMaterialState] 或 [removeMaterialState]。也可以直接修改该集合,如果你需要在不调用 [setState](从而不触发重新渲染)的情况下修改其内容,这种方式可能是必要的。
 
-To check for a single condition, convenience getters [isPressed], [isHovered], [isFocused], etc, are available for each [WidgetState] value.
+要检查单一条件,可使用为每个 [WidgetState] 值提供的便捷 getter,如 [isPressed]、[isHovered]、[isFocused] 等。
 
 ## 实例方法
 
@@ -96,7 +96,7 @@ To check for a single condition, convenience getters [isPressed], [isHovered], [
 void addMaterialState(WidgetState state)
 ```
 
-Mutator to mark a [WidgetState] value as active.
+将某个 [WidgetState] 值标记为生效状态的修改器。
 
 ### removeMaterialState
 
@@ -104,7 +104,7 @@ Mutator to mark a [WidgetState] value as active.
 void removeMaterialState(WidgetState state)
 ```
 
-Mutator to mark a [WidgetState] value as inactive.
+将某个 [WidgetState] 值标记为未生效状态的修改器。
 
 ### setMaterialState
 
@@ -112,7 +112,7 @@ Mutator to mark a [WidgetState] value as inactive.
 void setMaterialState(WidgetState state, bool isSet)
 ```
 
-Mutator to mark a [WidgetState] value as either active or inactive.
+将某个 [WidgetState] 值标记为生效或未生效状态的修改器。
 
 ### updateMaterialState
 
@@ -123,19 +123,19 @@ ValueChanged<bool> updateMaterialState(
 })
 ```
 
-Callback factory which accepts a [WidgetState] value and returns a closure to mutate [materialStates] and call [setState].
+回调工厂,接受一个 [WidgetState] 值,并返回一个用于修改 [materialStates] 并调用 [setState] 的闭包。
 
-Accepts an optional second named parameter, `onChanged`, which allows arbitrary functionality to be wired through the [MaterialStateMixin]. If supplied, the [onChanged] function is only called when child widgets report events that make changes to the current set of [WidgetState]s.
+接受一个可选的第二个具名参数 `onChanged`,可用于通过 [MaterialStateMixin] 接入任意自定义功能。如果提供了该参数,只有当子组件报告的事件导致当前 [WidgetState] 集合发生变化时,才会调用 [onChanged] 函数。
 
 <callout-box>
 
-This example shows how to use the [updateMaterialState] callback factory in other widgets, including the optional [onChanged] callback.
+此示例展示了如何在其他组件中使用 [updateMaterialState] 回调工厂,包括可选的 [onChanged] 回调。
 
 ```dart
 class MyWidget extends StatefulWidget {
   const MyWidget({super.key, this.onPressed});
 
-  /// Something important this widget must do when pressed.
+  /// 此组件被按下时必须执行的一些重要操作。
   final VoidCallback? onPressed;
 
   @override

@@ -3,15 +3,15 @@ title: ToggleButtonsThemeData
 slug: ToggleButtonsThemeData-class
 ---
 
-Defines default property values for descendant [ToggleButtons] widgets.
+为后代 [ToggleButtons] 组件定义默认属性值。
 
-Descendant widgets obtain the current [ToggleButtonsThemeData] object using [ToggleButtonsTheme.of]. Instances of [ToggleButtonsThemeData] can be customized with [ToggleButtonsThemeData.copyWith].
+后代组件通过 [ToggleButtonsTheme.of] 获取当前的 [ToggleButtonsThemeData] 对象。可以使用 [ToggleButtonsThemeData.copyWith] 定制 [ToggleButtonsThemeData] 实例。
 
-Typically a [ToggleButtonsThemeData] is specified as part of the overall [Theme] with [ThemeData.toggleButtonsTheme].
+通常会通过 [ThemeData.toggleButtonsTheme] 将 [ToggleButtonsThemeData] 指定为整体 [Theme] 的一部分。
 
-See also:
+另请参阅：
 
-- [ToggleButtonsTheme], which describes the actual configuration of a toggle buttons theme.
+- [ToggleButtonsTheme]，描述切换按钮主题的实际配置。
 
 ## 构造函数
 
@@ -37,7 +37,7 @@ const ToggleButtonsThemeData({
 })
 ```
 
-Creates the set of color and border properties used to configure [ToggleButtons].
+创建用于配置 [ToggleButtons] 的一组颜色和边框属性。
 
 ## 静态方法
 
@@ -51,77 +51,77 @@ ToggleButtonsThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two toggle buttons themes.
+在两个切换按钮主题之间进行线性插值。
 
 ## 实例属性
 
 ### borderColor
 
-The border color to display when the toggle button is enabled.
+切换按钮处于启用状态时显示的边框颜色。
 
 ### borderRadius
 
-The radii of the border's corners.
+边框圆角的半径。
 
 ### borderWidth
 
-The width of the border surrounding each toggle button.
+环绕每个切换按钮的边框宽度。
 
-This applies to both the greater surrounding border, as well as the borders dividing each toggle button.
+此设置既适用于外围较大的边框，也适用于各切换按钮之间的分隔边框。
 
-To render a hairline border (one physical pixel), set borderWidth to 0.0. See [BorderSide.width] for more details on hairline borders.
+要渲染一条发丝边框（1 个物理像素），可将 borderWidth 设为 0.0。关于发丝边框的更多详情，请参阅 [BorderSide.width]。
 
 ### color
 
-The color for descendant [Text] and [Icon] widgets if the toggle button is enabled.
+切换按钮处于启用状态时，后代 [Text] 和 [Icon] 组件使用的颜色。
 
 ### constraints
 
-Defines the button's size.
+定义按钮的尺寸。
 
-Typically used to constrain the button's minimum size.
+通常用于约束按钮的最小尺寸。
 
 ### disabledBorderColor
 
-The border color to display when the toggle button is disabled.
+切换按钮处于禁用状态时显示的边框颜色。
 
 ### disabledColor
 
-The color for descendant [Text] and [Icon] widgets if the toggle button is disabled.
+切换按钮处于禁用状态时，后代 [Text] 和 [Icon] 组件使用的颜色。
 
 ### fillColor
 
-The fill color for selected toggle buttons.
+选中切换按钮的填充颜色。
 
 ### focusColor
 
-The color to use for filling the button when the button has input focus.
+按钮获得输入焦点时用于填充的颜色。
 
 ### highlightColor
 
-The highlight color for the toggle button's [InkWell].
+切换按钮 [InkWell] 的高亮颜色。
 
 ### hoverColor
 
-The color to use for filling the toggle button when the button has a pointer hovering over it.
+指针悬停在切换按钮上时用于填充的颜色。
 
 ### selectedBorderColor
 
-The border color to display when the toggle button is selected.
+切换按钮被选中时显示的边框颜色。
 
 ### selectedColor
 
-The color for descendant [Text] and [Icon] widgets if the toggle button is selected.
+切换按钮被选中时，后代 [Text] 和 [Icon] 组件使用的颜色。
 
 ### splashColor
 
-The splash color for the toggle button's [InkWell].
+切换按钮 [InkWell] 的水波纹颜色。
 
 ### textStyle
 
-The default text style for [ToggleButtons.children].
+[ToggleButtons.children] 的默认文本样式。
 
-[TextStyle.color] will be ignored and substituted by [color], [selectedColor] or [disabledColor] depending on whether the buttons are active, selected, or disabled.
+[TextStyle.color] 会被忽略，并根据按钮处于激活、选中或禁用状态，分别替换为 [color]、[selectedColor] 或 [disabledColor]。
 
 ## 实例方法
 
@@ -147,4 +147,4 @@ ToggleButtonsThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一份副本，但给定字段已替换为新值。

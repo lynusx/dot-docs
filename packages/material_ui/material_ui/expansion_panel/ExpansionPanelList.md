@@ -3,13 +3,13 @@ title: ExpansionPanelList
 slug: ExpansionPanelList-class
 ---
 
-A material expansion panel list that lays out its children and animates expansions.
+一个 Material 可展开面板列表，负责布局其子组件并为展开过程添加动画。
 
-The [expansionCallback] is called when the expansion state changes. For normal [ExpansionPanelList] widgets, it is the responsibility of the parent widget to rebuild the [ExpansionPanelList] with updated values for [ExpansionPanel.isExpanded]. For [ExpansionPanelList.radio] widgets, the open state is tracked internally and the callback is invoked both for the previously open panel, which is closing, and the previously closed panel, which is opening.
+展开状态发生变化时会调用 [expansionCallback]。对于普通的 [ExpansionPanelList] 组件，由父组件负责使用更新后的 [ExpansionPanel.isExpanded] 值重建 [ExpansionPanelList]。对于 [ExpansionPanelList.radio] 组件，展开状态在内部进行跟踪，回调会针对正在关闭的先前打开面板和正在打开的先前关闭面板分别调用。
 
 <callout-box>
 
-Here is a simple example of how to use [ExpansionPanelList].
+以下是使用 [ExpansionPanelList] 的一个简单示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -17,10 +17,10 @@ Here is a simple example of how to use [ExpansionPanelList].
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ExpansionPanel], which is used in the [children] property.
-- [ExpansionPanelList.radio], a variant of this widget where only one panel is open at a time.
+- [ExpansionPanel]，用于 [children] 属性中。
+- [ExpansionPanelList.radio]，此组件的一个变体，任意时刻只能有一个面板处于打开状态。
 - <https://material.io/design/components/lists.html#types>
 
 ## 构造函数
@@ -41,7 +41,7 @@ const ExpansionPanelList({
 })
 ```
 
-Creates an expansion panel list widget. The [expansionCallback] is triggered when an expansion panel expand/collapse button is pushed.
+创建一个可展开面板列表组件。按下某个可展开面板的展开/折叠按钮时会触发 [expansionCallback]。
 
 ### radio
 
@@ -60,13 +60,13 @@ const ExpansionPanelList.radio({
 })
 ```
 
-Creates a radio expansion panel list widget.
+创建一个单选式可展开面板列表组件。
 
-This widget allows for at most one panel in the list to be open. The expansion panel callback is triggered when an expansion panel expand/collapse button is pushed. The [children] objects must be instances of [ExpansionPanelRadio].
+此组件最多允许列表中的一个面板处于打开状态。按下某个可展开面板的展开/折叠按钮时会触发该回调。[children] 对象必须是 [ExpansionPanelRadio] 的实例。
 
 <callout-box>
 
-Here is a simple example of how to implement ExpansionPanelList.radio.
+以下是实现 ExpansionPanelList.radio 的一个简单示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -78,23 +78,23 @@ Here is a simple example of how to implement ExpansionPanelList.radio.
 
 ### animationDuration
 
-The duration of the expansion animation.
+展开动画的持续时间。
 
 ### children
 
-The children of the expansion panel list. They are laid out in a similar fashion to [ListBody].
+可展开面板列表的子组件。它们的布局方式与 [ListBody] 类似。
 
 ### dividerColor
 
-Defines color for the divider when [ExpansionPanel.isExpanded] is false.
+定义 [ExpansionPanel.isExpanded] 为 false 时分隔线的颜色。
 
-If [dividerColor] is null, then [DividerThemeData.color] is used. If that is null, then [ThemeData.dividerColor] is used.
+如果 [dividerColor] 为 null，则使用 [DividerThemeData.color]。如果该值也为 null，则使用 [ThemeData.dividerColor]。
 
 ### elevation
 
-Defines elevation for the [ExpansionPanel] while it's expanded.
+定义 [ExpansionPanel] 展开时的高度。
 
-By default, the value of elevation is 2.
+默认高度值为 2。
 
 ### expandIconColor
 
@@ -102,26 +102,26 @@ By default, the value of elevation is 2.
 
 ### expandedHeaderPadding
 
-The padding that surrounds the panel header when expanded.
+面板标题展开时周围的内边距。
 
-By default, 16px of space is added to the header vertically (above and below) during expansion.
+默认情况下，展开时会在标题的垂直方向（上方和下方）各添加 16px 的间距。
 
 ### expansionCallback
 
-The callback that gets called whenever one of the expand/collapse buttons is pressed. The arguments passed to the callback are the index of the pressed panel and whether the panel is currently expanded or not.
+每当按下某个展开/折叠按钮时调用的回调。传给该回调的参数为被按下面板的索引，以及该面板当前是否处于展开状态。
 
-If [ExpansionPanelList.radio] is used, the callback may be called a second time if a different panel was previously open. The arguments passed to the second callback are the index of the panel that will close and false, marking that it will be closed.
+如果使用 [ExpansionPanelList.radio]，若之前有另一个面板处于打开状态，该回调可能会被调用第二次。第二次调用传入的参数是将要关闭的面板的索引，以及 false，表示该面板即将关闭。
 
-For [ExpansionPanelList], the callback should call [State.setState] when it is notified about the closing/opening panel. On the other hand, the callback for [ExpansionPanelList.radio] is intended to inform the parent widget of changes, as the radio panels' open/close states are managed internally.
+对于 [ExpansionPanelList]，该回调在收到面板关闭/打开的通知时应调用 [State.setState]。而 [ExpansionPanelList.radio] 的回调则用于通知父组件发生的变化，因为单选面板的打开/关闭状态是在内部管理的。
 
-This callback is useful in order to keep track of the expanded/collapsed panels in a parent widget that may need to react to these changes.
+此回调可用于在父组件中跟踪面板的展开/折叠状态，以便父组件在需要时对这些变化做出响应。
 
 ### initialOpenPanelValue
 
-The value of the panel that initially begins open. (This value is only used when initializing with the [ExpansionPanelList.radio] constructor.)
+初始时处于打开状态的面板的值。（此值仅在使用 [ExpansionPanelList.radio] 构造函数初始化时使用。）
 
 ### materialGapSize
 
-Defines the [MaterialGap.size] of the [MaterialGap] which is placed between the [ExpansionPanelList.children] when they're expanded.
+定义 [ExpansionPanelList.children] 展开时，各子组件之间放置的 [MaterialGap] 的 [MaterialGap.size]。
 
-Defaults to `16.0`.
+默认值为 `16.0`。

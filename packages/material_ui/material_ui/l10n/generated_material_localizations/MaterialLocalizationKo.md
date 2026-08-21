@@ -3,7 +3,7 @@ title: MaterialLocalizationKo
 slug: MaterialLocalizationKo-class
 ---
 
-The translations for Korean (`ko`).
+韩语（`ko`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationKo({
 })
 ```
 
-Create an instance of the translation bundle for Korean.
+创建韩语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

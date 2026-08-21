@@ -3,19 +3,19 @@ title: OutlinedButton
 slug: OutlinedButton-class
 ---
 
-A Material Design "Outlined Button"; essentially a [TextButton] with an outlined border.
+一个 Material Design 风格的"描边按钮（Outlined Button）"；本质上是一个带有描边边框的 [TextButton]。
 
-Outlined buttons are medium-emphasis buttons. They contain actions that are important, but they aren’t the primary action in an app.
+描边按钮是中等强调度的按钮。它们承载着重要的操作，但并非应用中的主要操作。
 
-An outlined button is a label [child] displayed on a (zero elevation) [Material] widget. The label's [Text] and [Icon] widgets are displayed in the [style]'s [ButtonStyle.foregroundColor] and the outline's weight and color are defined by [ButtonStyle.side]. The button reacts to touches by filling with the [style]'s [ButtonStyle.overlayColor].
+描边按钮是显示在（阴影高度（elevation）为零的）[Material] 组件上的一个标签（[child]）。标签中的 [Text] 和 [Icon] 组件使用 [style] 的 [ButtonStyle.foregroundColor] 显示，描边的粗细和颜色由 [ButtonStyle.side] 定义。按钮通过使用 [style] 的 [ButtonStyle.overlayColor] 填充来响应触摸操作。
 
-The outlined button's default style is defined by [defaultStyleOf]. The style of this outline button can be overridden with its [style] parameter. The style of all text buttons in a subtree can be overridden with the [OutlinedButtonTheme] and the style of all of the outlined buttons in an app can be overridden with the [Theme]'s [ThemeData.outlinedButtonTheme] property.
+描边按钮的默认样式由 [defaultStyleOf] 定义。此描边按钮的样式可以通过其 [style] 参数覆盖。子树中所有文本按钮的样式可以通过 [OutlinedButtonTheme] 覆盖，应用中所有描边按钮的样式可以通过 [Theme] 的 [ThemeData.outlinedButtonTheme] 属性覆盖。
 
-Unlike [TextButton] or [ElevatedButton], outline buttons have a default [ButtonStyle.side] which defines the appearance of the outline. Because the default `side` is non-null, it unconditionally overrides the shape's [OutlinedBorder.side]. In other words, to specify an outlined button's shape _and_ the appearance of its outline, both the [ButtonStyle.shape] and [ButtonStyle.side] properties must be specified.
+与 [TextButton] 或 [ElevatedButton] 不同，描边按钮拥有一个默认的 [ButtonStyle.side]，用于定义描边的外观。由于默认的 `side` 非空，它会无条件覆盖形状本身的 [OutlinedBorder.side]。换言之，若要同时指定描边按钮的形状 _和_ 描边的外观，必须同时指定 [ButtonStyle.shape] 和 [ButtonStyle.side] 属性。
 
 <callout-box>
 
-Here is an example of a basic [OutlinedButton].
+以下是一个基础 [OutlinedButton] 的示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -23,14 +23,14 @@ Here is an example of a basic [OutlinedButton].
 
 </callout-box>
 
-The static [styleFrom] method is a convenient way to create a outlined button [ButtonStyle] from simple values.
+静态方法 [styleFrom] 提供了一种便捷方式，可以基于简单的取值创建描边按钮的 [ButtonStyle]。
 
-See also:
+另请参阅：
 
-- [ElevatedButton], a filled button whose material elevates when pressed.
-- [FilledButton], a filled button that doesn't elevate when pressed.
-- [FilledButton.tonal], a filled button variant that uses a secondary fill color.
-- [TextButton], a button with no outline or fill color.
+- [ElevatedButton]，一种按下时其 Material 会升起阴影高度的填充按钮。
+- [FilledButton]，一种按下时不会升起阴影高度的填充按钮。
+- [FilledButton.tonal]，一种使用次要填充颜色的填充按钮变体。
+- [TextButton]，一种没有描边或填充颜色的按钮。
 - <https://material.io/design/components/buttons.html>
 - <https://m3.material.io/components/buttons>
 
@@ -54,7 +54,7 @@ const OutlinedButton({
 })
 ```
 
-Create an OutlinedButton.
+创建一个 OutlinedButton。
 
 ### icon
 
@@ -76,11 +76,11 @@ OutlinedButton.icon({
 })
 ```
 
-Create an outlined button from a pair of widgets that serve as the button's [icon] and [label].
+根据一对分别作为按钮 [icon] 和 [label] 的组件创建一个描边按钮。
 
-The icon and label are arranged in a row and padded by 12 logical pixels at the start, and 16 at the end, with an 8 pixel gap in between.
+图标和标签排列在一行中，起始端内边距为 12 个逻辑像素，末端为 16 个逻辑像素，两者之间间隔 8 个像素。
 
-If [icon] is null, this constructor will create an outlined button that doesn't display an icon.
+如果 [icon] 为 null，此构造函数将创建一个不显示图标的描边按钮。
 
 {@macro material_ui.ButtonStyle.iconAlignment}
 
@@ -122,25 +122,25 @@ ButtonStyle styleFrom({
 })
 ```
 
-A static convenience method that constructs an outlined button [ButtonStyle] given simple values.
+一个静态便捷方法，用于根据简单的取值构造描边按钮的 [ButtonStyle]。
 
-The [foregroundColor] and [disabledForegroundColor] colors are used to create a [WidgetStateProperty] [ButtonStyle.foregroundColor], and a derived [ButtonStyle.overlayColor] if [overlayColor] isn't specified.
+[foregroundColor] 和 [disabledForegroundColor] 颜色用于创建 [WidgetStateProperty] 类型的 [ButtonStyle.foregroundColor]；如果未指定 [overlayColor]，还会据此派生出 [ButtonStyle.overlayColor]。
 
-The [backgroundColor] and [disabledBackgroundColor] colors are used to create a [WidgetStateProperty] [ButtonStyle.backgroundColor].
+[backgroundColor] 和 [disabledBackgroundColor] 颜色用于创建 [WidgetStateProperty] 类型的 [ButtonStyle.backgroundColor]。
 
-Similarly, the [enabledMouseCursor] and [disabledMouseCursor] parameters are used to construct [ButtonStyle.mouseCursor].
+类似地，[enabledMouseCursor] 和 [disabledMouseCursor] 参数用于构造 [ButtonStyle.mouseCursor]。
 
-The [iconColor], [disabledIconColor] are used to construct [ButtonStyle.iconColor] and [iconSize] is used to construct [ButtonStyle.iconSize].
+[iconColor]、[disabledIconColor] 用于构造 [ButtonStyle.iconColor]，[iconSize] 用于构造 [ButtonStyle.iconSize]。
 
-If [iconColor] is null, the button icon will use [foregroundColor]. If [foregroundColor] is also null, the button icon will use the default icon color.
+如果 [iconColor] 为 null，按钮图标将使用 [foregroundColor]。如果 [foregroundColor] 也为 null，按钮图标将使用默认图标颜色。
 
-If [overlayColor] is specified and its value is [Colors.transparent] then the pressed/focused/hovered highlights are effectively defeated. Otherwise a [WidgetStateProperty] with the same opacities as the default is created.
+如果指定了 [overlayColor] 且其值为 [Colors.transparent]，那么按下/聚焦/悬停时的高亮效果实际上会被禁用。否则将创建一个不透明度与默认值相同的 [WidgetStateProperty]。
 
-All of the other parameters are either used directly or used to create a [WidgetStateProperty] with a single value for all states.
+其他所有参数要么直接使用，要么用于创建一个在所有状态下取值相同的 [WidgetStateProperty]。
 
-All parameters default to null, by default this method returns a [ButtonStyle] that doesn't override anything.
+所有参数默认均为 null，因此该方法默认返回一个不覆盖任何内容的 [ButtonStyle]。
 
-For example, to override the default shape and outline for an [OutlinedButton], one could write:
+例如，若要覆盖 [OutlinedButton] 的默认形状和描边，可以这样写：
 
 ```dart
 OutlinedButton(
@@ -164,17 +164,17 @@ ButtonStyle defaultStyleOf(BuildContext context)
 ```
 
 override
-Defines the button's default appearance.
+定义按钮的默认外观。
 
-With the exception of [ButtonStyle.side], which defines the outline, and [ButtonStyle.padding], the returned style is the same as for [TextButton].
+除了定义描边的 [ButtonStyle.side] 和 [ButtonStyle.padding] 之外，返回的样式与 [TextButton] 相同。
 
-The button [child]'s [Text] and [Icon] widgets are rendered with the [ButtonStyle]'s foreground color. The button's [InkWell] adds the style's overlay color when the button is focused, hovered or pressed. The button's background color becomes its [Material] color and is transparent by default.
+按钮 [child] 中的 [Text] 和 [Icon] 组件使用 [ButtonStyle] 的前景色渲染。当按钮获得焦点、被悬停或按下时，按钮的 [InkWell] 会叠加样式的叠加层颜色。按钮的背景色即为其 [Material] 颜色，默认是透明的。
 
-All of the ButtonStyle's defaults appear below. In this list "Theme.foo" is shorthand for `Theme.of(context).foo`. Color scheme values like "onSurface(0.38)" are shorthand for `onSurface.withOpacity(0.38)`. [WidgetStateProperty] valued properties that are not followed by a sublist have the same value for all states, otherwise the values are as specified for each state and "others" means all other states.
+下面列出了 ButtonStyle 的所有默认值。在此列表中，"Theme.foo" 是 `Theme.of(context).foo` 的简写。像 "onSurface(0.38)" 这样的配色方案取值是 `onSurface.withOpacity(0.38)` 的简写。取值类型为 [WidgetStateProperty] 且后面没有跟子列表的属性，在所有状态下取值相同；否则各状态的取值会分别列出，"others" 表示其余所有状态。
 
-The color of the [ButtonStyle.textStyle] is not used, the [ButtonStyle.foregroundColor] is used instead.
+[ButtonStyle.textStyle] 的颜色不会被使用，而是使用 [ButtonStyle.foregroundColor]。
 
-## Material 2 defaults
+## Material 2 默认值
 
 - `textStyle` - Theme.textTheme.button
 - `backgroundColor` - transparent
@@ -204,9 +204,9 @@ The color of the [ButtonStyle.textStyle] is not used, the [ButtonStyle.foregroun
 - `alignment` - Alignment.center
 - `splashFactory` - InkRipple.splashFactory
 
-## Material 3 defaults
+## Material 3 默认值
 
-If [ThemeData.useMaterial3] is set to true the following defaults will be used:
+如果 [ThemeData.useMaterial3] 设置为 true，将使用以下默认值：
 
 - `textStyle` - Theme.textTheme.labelLarge
 - `backgroundColor` - transparent
@@ -240,4 +240,4 @@ If [ThemeData.useMaterial3] is set to true the following defaults will be used:
 - `alignment` - Alignment.center
 - `splashFactory` - Theme.splashFactory
 
-For the [OutlinedButton.icon] factory, the start (generally the left) value of [ButtonStyle.padding] is reduced from 24 to 16.
+对于 [OutlinedButton.icon] 工厂构造函数，[ButtonStyle.padding] 起始端（通常是左侧）的取值从 24 减少为 16。

@@ -3,13 +3,13 @@ title: TextSelectionTheme
 slug: TextSelectionTheme-class
 ---
 
-An inherited widget that defines the appearance of text selection in this widget's subtree.
+一个继承型组件，用于定义此组件子树中文本选择的外观。
 
-Values specified here are used for [TextField] and [SelectableText] properties that are not given an explicit non-null value.
+此处指定的值将用于未显式赋予非空值的 [TextField] 和 [SelectableText] 属性。
 
 <callout-box>
 
-Here is an example of a text selection theme that applies a blue cursor color with light blue selection handles to the child text field.
+以下是一个文本选择主题的示例，它为子文本框应用了蓝色光标颜色和浅蓝色的选择手柄。
 
 ```dart
 const TextSelectionTheme(
@@ -23,7 +23,7 @@ const TextSelectionTheme(
 
 </callout-box>
 
-This widget also creates a [DefaultSelectionStyle] for its subtree with [data].
+此组件还会以 [data] 为其子树创建一个 [DefaultSelectionStyle]。
 
 ## 构造函数
 
@@ -37,7 +37,7 @@ const TextSelectionTheme({
 })
 ```
 
-Creates a text selection theme widget that specifies the text selection properties for all widgets below it in the widget tree.
+创建一个文本选择主题组件，为组件树中位于其下方的所有组件指定文本选择属性。
 
 ## 静态方法
 
@@ -47,9 +47,9 @@ Creates a text selection theme widget that specifies the text selection properti
 TextSelectionThemeData of(BuildContext context)
 ```
 
-Returns the [data] from the closest [TextSelectionTheme] ancestor. If there is no ancestor, it returns [ThemeData.textSelectionTheme]. Applications can assume that the returned value will not be null.
+返回最近的 [TextSelectionTheme] 祖先节点的 [data]。如果没有祖先节点，则返回 [ThemeData.textSelectionTheme]。应用程序可以假定返回值不会为 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TextSelectionThemeData theme = TextSelectionTheme.of(context);
@@ -59,4 +59,4 @@ TextSelectionThemeData theme = TextSelectionTheme.of(context);
 
 ### data
 
-The properties for descendant [TextField] and [SelectableText] widgets.
+后代 [TextField] 和 [SelectableText] 组件所使用的属性。

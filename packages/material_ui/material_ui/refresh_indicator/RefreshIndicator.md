@@ -3,17 +3,17 @@ title: RefreshIndicator
 slug: RefreshIndicator-class
 ---
 
-A widget that supports the Material "swipe to refresh" idiom.
+一个支持 Material "下拉刷新（swipe to refresh）"交互习惯的组件。
 
-Learn more about [RefreshIndicator] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=ORApMlzwMdM).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=ORApMlzwMdM) 上了解更多关于 [RefreshIndicator] 的信息。
 
-When the child's [Scrollable] descendant overscrolls, an animated circular progress indicator is faded into view. When the scroll ends, if the indicator has been dragged far enough for it to become completely opaque, the [onRefresh] callback is called. The callback is expected to update the scrollable's contents and then complete the [Future] it returns. The refresh indicator disappears after the callback's [Future] has completed.
+当子级的 [Scrollable] 后代发生过度滚动（overscroll）时，一个动画圆形进度指示器会以淡入的方式显示。当滚动结束时，如果指示器已被拖动到完全不透明的程度，将调用 [onRefresh] 回调。该回调应负责更新可滚动内容，并在完成后让其返回的 [Future] 完成。刷新指示器会在回调的 [Future] 完成后消失。
 
-The trigger mode is configured by [RefreshIndicator.triggerMode].
+触发模式由 [RefreshIndicator.triggerMode] 配置。
 
 <callout-box>
 
-This example shows how [RefreshIndicator] can be triggered in different ways.
+此示例展示了 [RefreshIndicator] 的多种触发方式。
 
 {@macro material_ui.dartpad_guide}
 
@@ -23,7 +23,7 @@ This example shows how [RefreshIndicator] can be triggered in different ways.
 
 <callout-box>
 
-This example shows how to trigger [RefreshIndicator] in a nested scroll view using the [notificationPredicate] property.
+此示例展示了如何利用 [notificationPredicate] 属性，在嵌套滚动视图中触发 [RefreshIndicator]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -33,7 +33,7 @@ This example shows how to trigger [RefreshIndicator] in a nested scroll view usi
 
 <callout-box>
 
-This example shows how to use [RefreshIndicator] without the spinner.
+此示例展示了如何在没有加载动画（spinner）的情况下使用 [RefreshIndicator]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -41,11 +41,11 @@ This example shows how to use [RefreshIndicator] without the spinner.
 
 </callout-box>
 
-## Troubleshooting
+## 疑难解答
 
-### Refresh indicator does not show up
+### 刷新指示器不显示
 
-The [RefreshIndicator] will appear if its scrollable descendant can be overscrolled, i.e. if the scrollable's content is bigger than its viewport. To ensure that the [RefreshIndicator] will always appear, even if the scrollable's content fits within its viewport, set the scrollable's [Scrollable.physics] property to [AlwaysScrollableScrollPhysics]:
+如果其可滚动后代能够发生过度滚动（即可滚动内容大于其视口），[RefreshIndicator] 才会出现。若要确保 [RefreshIndicator] 始终显示（即使可滚动内容能完全容纳在视口内），请将可滚动组件的 [Scrollable.physics] 属性设置为 [AlwaysScrollableScrollPhysics]：
 
 ```dart
 ListView(
@@ -54,14 +54,14 @@ ListView(
 )
 ```
 
-A [RefreshIndicator] can only be used with a vertical scroll view.
+[RefreshIndicator] 只能与垂直滚动视图配合使用。
 
-See also:
+另请参阅：
 
 - <https://material.io/design/platform-guidance/android-swipe-to-refresh.html>
-- [RefreshIndicatorState], can be used to programmatically show the refresh indicator.
-- [RefreshProgressIndicator], widget used by [RefreshIndicator] to show the inner circular progress spinner during refreshes.
-- [CupertinoSliverRefreshControl], an iOS equivalent of the pull-to-refresh pattern. Must be used as a sliver inside a [CustomScrollView] instead of wrapping around a [ScrollView] because it's a part of the scrollable instead of being overlaid on top of it.
+- [RefreshIndicatorState]，可用于以编程方式显示刷新指示器。
+- [RefreshProgressIndicator]，[RefreshIndicator] 用于在刷新期间显示内部圆形进度动画的组件。
+- [CupertinoSliverRefreshControl]，下拉刷新（pull-to-refresh）模式的 iOS 等效实现。必须作为 sliver 用在 [CustomScrollView] 内部，而不能包裹在 [ScrollView] 外部，因为它是可滚动内容的一部分，而非叠加在其上方。
 
 ## 构造函数
 
@@ -87,11 +87,11 @@ const RefreshIndicator({
 })
 ```
 
-Creates a refresh indicator.
+创建一个刷新指示器。
 
-The [onRefresh], [child], and [notificationPredicate] arguments must be non-null. The default [displacement] is 40.0 logical pixels.
+[onRefresh]、[child] 和 [notificationPredicate] 参数必须非空。[displacement] 的默认值是 40.0 个逻辑像素。
 
-The [semanticsLabel] is used to specify an accessibility label for this widget. If it is null, it will be defaulted to [MaterialLocalizations.refreshIndicatorSemanticLabel]. An empty string may be passed to avoid having anything read by screen reading software. The [semanticsValue] may be used to specify progress on the widget.
+[semanticsLabel] 用于为此组件指定无障碍标签。如果为 null，将默认使用 [MaterialLocalizations.refreshIndicatorSemanticLabel]。可以传入空字符串以避免读屏软件朗读任何内容。[semanticsValue] 可用于指定该组件的进度信息。
 
 ### adaptive
 
@@ -115,15 +115,15 @@ const RefreshIndicator.adaptive({
 })
 ```
 
-Creates an adaptive [RefreshIndicator] based on whether the target platform is iOS or macOS, following Material design's [Cross-platform guidelines](https://material.io/design/platform-guidance/cross-platform-adaptation.html).
+根据目标平台是否为 iOS 或 macOS 创建自适应的 [RefreshIndicator]，遵循 Material Design 的[跨平台指南](https://material.io/design/platform-guidance/cross-platform-adaptation.html)。
 
-When the descendant overscrolls, a different spinning progress indicator is shown depending on platform. On iOS and macOS, [CupertinoActivityIndicator] is shown, but on all other platforms, [CircularProgressIndicator] appears.
+当后代发生过度滚动时，会根据平台显示不同的旋转进度指示器。在 iOS 和 macOS 上显示 [CupertinoActivityIndicator]，而在其他所有平台上显示 [CircularProgressIndicator]。
 
-If a [CupertinoActivityIndicator] is shown, the following parameters are ignored: [backgroundColor], [semanticsLabel], [semanticsValue], [strokeWidth].
+如果显示的是 [CupertinoActivityIndicator]，以下参数将被忽略：[backgroundColor]、[semanticsLabel]、[semanticsValue]、[strokeWidth]。
 
-The target platform is based on the current [Theme]: [ThemeData.platform].
+目标平台基于当前 [Theme] 的 [ThemeData.platform] 确定。
 
-Notably the scrollable widget itself will have slightly different behavior from [CupertinoSliverRefreshControl], due to a difference in structure.
+需要注意的是，由于结构上的差异，此可滚动组件本身的行为会与 [CupertinoSliverRefreshControl] 略有不同。
 
 ### noSpinner
 
@@ -143,71 +143,71 @@ const RefreshIndicator.noSpinner({
 })
 ```
 
-Creates a [RefreshIndicator] with no spinner and calls `onRefresh` when successfully armed by a drag event.
+创建一个不带加载动画的 [RefreshIndicator]，当拖动事件成功触发（armed）时调用 `onRefresh`。
 
-Events can be optionally listened by using the `onStatusChange` callback.
+可以选择使用 `onStatusChange` 回调来监听事件。
 
 ## 实例属性
 
 ### backgroundColor
 
-The progress indicator's background color. The current theme's [ThemeData.canvasColor] by default.
+进度指示器的背景色。默认为当前主题的 [ThemeData.canvasColor]。
 
 ### child
 
-The widget below this widget in the tree.
+组件树中位于此组件下方的组件。
 
-The refresh indicator will be stacked on top of this child. The indicator will appear when child's Scrollable descendant is over-scrolled.
+刷新指示器将叠加显示在此子组件之上。当子组件的 Scrollable 后代发生过度滚动时，指示器就会出现。
 
-Typically a [ListView] or [CustomScrollView].
+通常是 [ListView] 或 [CustomScrollView]。
 
 ### color
 
-The progress indicator's foreground color. The current theme's [ColorScheme.primary] by default.
+进度指示器的前景色。默认为当前主题的 [ColorScheme.primary]。
 
 ### displacement
 
-The distance from the child's top or bottom [edgeOffset] where the refresh indicator will settle. During the drag that exposes the refresh indicator, its actual displacement may significantly exceed this value.
+刷新指示器停留位置与子组件顶部或底部 [edgeOffset] 之间的距离。在拖动显露刷新指示器的过程中，其实际位移可能会显著超过此值。
 
-In most cases, [displacement] distance starts counting from the parent's edges. However, if [edgeOffset] is larger than zero then the [displacement] value is calculated from that offset instead of the parent's edge.
+在大多数情况下，[displacement] 距离从父组件的边缘开始计算。但是，如果 [edgeOffset] 大于零，则 [displacement] 的取值会从该偏移量而非父组件边缘开始计算。
 
 ### edgeOffset
 
-The offset where [RefreshProgressIndicator] starts to appear on drag start.
+开始拖动时 [RefreshProgressIndicator] 开始出现的偏移量。
 
-Depending whether the indicator is showing on the top or bottom, the value of this variable controls how far from the parent's edge the progress indicator starts to appear. This may come in handy when, for example, the UI contains a top [Widget] which covers the parent's edge where the progress indicator would otherwise appear.
+根据指示器显示在顶部还是底部，此变量的值控制进度指示器开始出现的位置距离父组件边缘有多远。例如，当界面中包含一个覆盖了父组件边缘（原本会显示进度指示器的位置）的顶部 [Widget] 时，此属性会很有用。
 
-By default, the edge offset is set to 0.
+默认情况下，边缘偏移量设置为 0。
 
-See also:
+另请参阅：
 
-- [displacement], can be used to change the distance from the edge that the indicator settles.
+- [displacement]，可用于更改指示器停留位置与边缘之间的距离。
 
 ### elevation
 
-Defines the elevation of the underlying [RefreshIndicator].
+定义底层 [RefreshIndicator] 的阴影高度（elevation）。
 
-Defaults to 2.0.
+默认值为 2.0。
 
 ### notificationPredicate
 
-A check that specifies whether a [ScrollNotification] should be handled by this widget.
+一个检查函数，用于指定此组件是否应处理某个 [ScrollNotification]。
 
-By default, checks whether `notification.depth == 0`. Set it to something else for more complicated layouts.
+默认检查 `notification.depth == 0`。对于更复杂的布局，可以将其设置为其他值。
 
 ### onRefresh
 
-A function that's called when the user has dragged the refresh indicator far enough to demonstrate that they want the app to refresh. The returned [Future] must complete when the refresh operation is finished.
+当用户拖动刷新指示器到足以表明希望应用刷新的距离时被调用的函数。返回的 [Future] 必须在刷新操作完成时完成。
 
 ### onStatusChange
 
-Called to get the current status of the [RefreshIndicator] to update the UI as needed. This is an optional parameter, used to fine tune app cases.
+用于获取 [RefreshIndicator] 的当前状态，以便按需更新界面。这是一个可选参数，用于精细调整特定应用场景。
 
 ### semanticsLabel
 
 {@macro material_ui.progress_indicator.ProgressIndicator.semanticsLabel}
 
-This will be defaulted to [MaterialLocalizations.refreshIndicatorSemanticLabel] if it is null.
+如果为 null，将默认使用 [MaterialLocalizations.refreshIndicatorSemanticLabel]。
 
 ### semanticsValue
 
@@ -215,18 +215,18 @@ This will be defaulted to [MaterialLocalizations.refreshIndicatorSemanticLabel] 
 
 ### strokeWidth
 
-Defines [strokeWidth] for `RefreshIndicator`.
+定义 `RefreshIndicator` 的 [strokeWidth]。
 
-By default, the value of [strokeWidth] is 2.0 pixels.
+默认情况下，[strokeWidth] 的值为 2.0 像素。
 
 ### triggerMode
 
-Defines how this [RefreshIndicator] can be triggered when users overscroll.
+定义用户过度滚动时此 [RefreshIndicator] 的触发方式。
 
-The [RefreshIndicator] can be pulled out in two cases, 1, Keep dragging if the scrollable widget at the edge with zero scroll position when the drag starts. 2, Keep dragging after overscroll occurs if the scrollable widget has a non-zero scroll position when the drag starts.
+[RefreshIndicator] 可以在两种情况下被拉出：1、拖动开始时，如果可滚动组件位于边缘且滚动位置为零，继续拖动；2、拖动开始时，如果可滚动组件的滚动位置非零，在发生过度滚动之后继续拖动。
 
-If this is [RefreshIndicatorTriggerMode.anywhere], both of the cases above can be triggered.
+如果此值为 [RefreshIndicatorTriggerMode.anywhere]，上述两种情况均可触发。
 
-If this is [RefreshIndicatorTriggerMode.onEdge], only case 1 can be triggered.
+如果此值为 [RefreshIndicatorTriggerMode.onEdge]，仅能触发情况 1。
 
-Defaults to [RefreshIndicatorTriggerMode.onEdge].
+默认为 [RefreshIndicatorTriggerMode.onEdge]。

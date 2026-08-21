@@ -3,17 +3,17 @@ title: RangeSliderTickMarkShape
 slug: RangeSliderTickMarkShape-class
 ---
 
-Base class for [RangeSlider] tick mark shapes.
+[RangeSlider] 刻度线形状的基类。
 
-This is a simplified version of [SliderComponentShape] with a [SliderThemeData] passed when getting the preferred size.
+这是 [SliderComponentShape] 的简化版本,在获取首选尺寸时会传入一个 [SliderThemeData]。
 
-See also:
+另请参阅:
 
-- [RoundRangeSliderTickMarkShape] for the default [RangeSlider]'s tick mark shape that paints a solid circle.
-- [RangeSliderThumbShape], which can be used to create custom shapes for the [RangeSlider]'s thumb.
-- [RangeSliderTrackShape], which can be used to create custom shapes for the [RangeSlider]'s track.
-- [RangeSliderValueIndicatorShape], which can be used to create custom shapes for the [RangeSlider]'s value indicator.
-- [SliderComponentShape], which can be used to create custom shapes for the [Slider]'s thumb, overlay, and value indicator and the [RangeSlider]'s overlay.
+- [RoundRangeSliderTickMarkShape],[RangeSlider] 默认的刻度线形状,绘制一个实心圆。
+- [RangeSliderThumbShape],可用于为 [RangeSlider] 的滑块创建自定义形状。
+- [RangeSliderTrackShape],可用于为 [RangeSlider] 的轨道创建自定义形状。
+- [RangeSliderValueIndicatorShape],可用于为 [RangeSlider] 的值指示器创建自定义形状。
+- [SliderComponentShape],可用于为 [Slider] 的滑块、悬浮层和值指示器,以及 [RangeSlider] 的悬浮层创建自定义形状。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ See also:
 const RangeSliderTickMarkShape()
 ```
 
-This abstract const constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+此抽象的 const 构造函数使子类能够提供 const 构造函数,以便在 const 表达式中使用。
 
 ## 实例方法
 
@@ -36,9 +36,9 @@ Size getPreferredSize({
 })
 ```
 
-Returns the preferred size of the shape.
+返回该形状的首选尺寸。
 
-It is used to help position the tick marks within the slider.
+用于帮助确定刻度线在滑块中的位置。
 
 {@macro material_ui.RangeSliderThumbShape.paint.sliderTheme}
 
@@ -60,7 +60,7 @@ void paint(
 })
 ```
 
-Paints the slider track.
+绘制滑块轨道。
 
 {@macro material_ui.RangeSliderThumbShape.paint.context}
 
@@ -74,8 +74,8 @@ Paints the slider track.
 
 {@macro material_ui.RangeSliderThumbShape.getPreferredSize.isEnabled}
 
-The `textDirection` argument can be used to determine how the tick marks are painted depending on whether they are on an active track segment or not.
+`textDirection` 参数可用于确定刻度线在处于激活轨道段上或非激活轨道段上时应如何绘制。
 
 {@template material_ui.RangeSliderTickMarkShape.paint.trackSegment}
-The track segment between the two thumbs is the active track segment. The track segments between the thumb and each end of the slider are the inactive track segments. In [TextDirection.ltr], the start of the slider is on the left, and in [TextDirection.rtl], the start of the slider is on the right.
+两个滑块之间的轨道段是激活轨道段。滑块与滑块两端之间的轨道段是未激活轨道段。在 [TextDirection.ltr] 下,滑块的起始端在左侧;在 [TextDirection.rtl] 下,滑块的起始端在右侧。
 {@endtemplate}

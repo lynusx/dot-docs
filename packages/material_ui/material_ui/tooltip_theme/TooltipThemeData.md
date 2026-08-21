@@ -3,17 +3,17 @@ title: TooltipThemeData
 slug: TooltipThemeData-class
 ---
 
-Defines default property values for descendant [Tooltip] widgets.
+为后代 [Tooltip] 组件定义默认属性值。
 
-Descendant widgets obtain the current [TooltipThemeData] object using [TooltipTheme.of]. Instances of [TooltipThemeData] can be customized with [TooltipThemeData.copyWith].
+后代组件使用 [TooltipTheme.of] 获取当前的 [TooltipThemeData] 对象。可以使用 [TooltipThemeData.copyWith] 自定义 [TooltipThemeData] 实例。
 
-Typically a [TooltipThemeData] is specified as part of the overall [Theme] with [ThemeData.tooltipTheme].
+通常会通过 [ThemeData.tooltipTheme]，将 [TooltipThemeData] 作为整体 [Theme] 的一部分来指定。
 
-See also:
+另请参阅：
 
-- [TooltipTheme], a widget which overrides the tooltip theme for a subtree.
-- [ThemeData.tooltipTheme], which specifies a tooltip theme as part of an overall theme.
-- [MaterialApp.theme], which specifies a theme for the whole application.
+- [TooltipTheme]，一个为某个子树覆盖工具提示主题的组件。
+- [ThemeData.tooltipTheme]，将工具提示主题指定为整体主题的一部分。
+- [MaterialApp.theme]，为整个应用指定主题。
 
 ## 构造函数
 
@@ -39,7 +39,7 @@ const TooltipThemeData({
 })
 ```
 
-Creates the set of properties used to configure [Tooltip]s.
+创建一组用于配置 [Tooltip] 的属性。
 
 ## 静态方法
 
@@ -53,9 +53,9 @@ TooltipThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two tooltip themes.
+在两个工具提示主题之间做线性插值。
 
-If both arguments are null, then null is returned.
+如果两个参数均为 null，则返回 null。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -63,79 +63,79 @@ If both arguments are null, then null is returned.
 
 ### constraints
 
-Constrains the size of the [Tooltip]'s message.
+限制 [Tooltip] 消息的尺寸。
 
 ### decoration
 
-The [Tooltip]'s shape and background color.
+[Tooltip] 的形状和背景色。
 
 ### enableFeedback
 
-Whether the tooltip should provide acoustic and/or haptic feedback.
+工具提示是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如，在 Android 上，启用反馈后，点击会产生咔哒声，长按会产生短暂振动。
 
-This value is used if [Tooltip.enableFeedback] is null. If this value is null, the default is true.
+如果 [Tooltip.enableFeedback] 为 null，将使用此值。如果此值也为 null，默认为 true。
 
-See also:
+另请参阅：
 
-- [Feedback], for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台特定的反馈。
 
 ### excludeFromSemantics
 
-Whether the [Tooltip.message] should be excluded from the semantics tree.
+[Tooltip.message] 是否应从语义树中排除。
 
-By default, [Tooltip]s will add a [Semantics] label that is set to [Tooltip.message]. Set this property to true if the app is going to provide its own custom semantics label.
+默认情况下，[Tooltip] 会添加一个取值为 [Tooltip.message] 的 [Semantics] 标签。如果应用打算提供自己的自定义语义标签，请将此属性设置为 true。
 
 ### exitDuration
 
-The length of time that a pointer must have stopped hovering over a tooltip's widget before the tooltip will be hidden.
+指针必须停止悬停在工具提示所属组件上多长时间后，该工具提示才会被隐藏。
 
 ### height
 
-The minimum height of the [Tooltip]'s message.
+[Tooltip] 消息的最小高度。
 
 ### margin
 
-If provided, the amount of empty space to surround the [Tooltip].
+如果提供，指定围绕 [Tooltip] 周围的空白间距量。
 
 ### padding
 
-If provided, the amount of space by which to inset the [Tooltip]'s message.
+如果提供，指定 [Tooltip] 消息内缩的间距量。
 
 ### preferBelow
 
-Whether the tooltip is displayed below its widget by default.
+工具提示默认是否显示在其所属组件的下方。
 
-If there is insufficient space to display the tooltip in the preferred direction, the tooltip will be displayed in the opposite direction.
+如果没有足够的空间按首选方向显示工具提示，工具提示将显示在相反的方向。
 
-Applying `false` for the entire app is recommended to avoid having a finger or cursor hide a tooltip.
+建议在整个应用中将此值设置为 `false`，以避免手指或光标遮挡工具提示。
 
 ### showDuration
 
-The length of time that the tooltip will be shown once it has appeared.
+工具提示出现后将保持显示的时长。
 
 ### textAlign
 
-The [TextAlign] to use for the message of [Tooltip]s.
+用于 [Tooltip] 消息的 [TextAlign]。
 
 ### textStyle
 
-The style to use for the message of [Tooltip]s.
+用于 [Tooltip] 消息的样式。
 
 ### triggerMode
 
-The [TooltipTriggerMode] that will show the tooltip.
+用于显示工具提示的 [TooltipTriggerMode]。
 
 ### verticalOffset
 
-The vertical gap between the widget and the displayed tooltip.
+组件与显示的工具提示之间的垂直间隙。
 
-When [preferBelow] is set to true and tooltips have sufficient space to display themselves, this property defines how much vertical space tooltips will position themselves under their corresponding widgets. Otherwise, tooltips will position themselves above their corresponding widgets with the given offset.
+当 [preferBelow] 设置为 true 且工具提示有足够的空间显示自身时，此属性定义了工具提示会在其对应组件下方定位多大的垂直空间。否则，工具提示会以给定的偏移量定位在其对应组件的上方。
 
 ### waitDuration
 
-The length of time that a pointer must hover over a tooltip's widget before the tooltip will be shown.
+指针必须悬停在工具提示所属组件上多长时间后，该工具提示才会显示。
 
 ## 实例方法
 
@@ -165,4 +165,4 @@ TooltipThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一份副本，并用给定的取值替换相应字段。

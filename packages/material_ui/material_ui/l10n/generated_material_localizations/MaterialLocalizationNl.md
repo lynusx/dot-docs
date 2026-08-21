@@ -3,7 +3,7 @@ title: MaterialLocalizationNl
 slug: MaterialLocalizationNl-class
 ---
 
-The translations for Dutch Flemish (`nl`).
+荷兰语（佛兰芒语）（`nl`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationNl({
 })
 ```
 
-Create an instance of the translation bundle for Dutch Flemish.
+创建荷兰语（佛兰芒语）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

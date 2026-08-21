@@ -4,21 +4,21 @@ slug: IconAlignment-enum
 ---
 
 {@template material_ui.ButtonStyle.iconAlignment}
-Determines the alignment of the icon within the widgets such as:
+确定图标在以下组件中的对齐方式：
 
-- [ElevatedButton.icon],
-- [FilledButton.icon],
-- [FilledButton.tonalIcon].
-- [OutlinedButton.icon],
-- [TextButton.icon],
+- [ElevatedButton.icon]，
+- [FilledButton.icon]，
+- [FilledButton.tonalIcon]。
+- [OutlinedButton.icon]，
+- [TextButton.icon]，
 
-The effect of `iconAlignment` depends on [TextDirection]. If textDirection is [TextDirection.ltr] then [IconAlignment.start] and [IconAlignment.end] align the icon on the left or right respectively. If textDirection is [TextDirection.rtl] the the alignments are reversed.
+`iconAlignment` 的效果取决于 [TextDirection]。如果文本方向为 [TextDirection.ltr]，则 [IconAlignment.start] 和 [IconAlignment.end] 分别将图标对齐到左侧和右侧。如果文本方向为 [TextDirection.rtl]，则对齐方式相反。
 
-Defaults to [IconAlignment.start].
+默认为 [IconAlignment.start]。
 
 <callout-box>
 
-This sample demonstrates how to use `iconAlignment` to align the button icon to the start or the end of the button.
+此示例演示了如何使用 `iconAlignment` 将按钮图标对齐到按钮的起始端或结束端。
 
 {@macro material_ui.dartpad_guide}
 
@@ -32,8 +32,9 @@ This sample demonstrates how to use `iconAlignment` to align the button icon to 
 
 ### start
 
-The icon is placed at the start of the button.
+图标放置在按钮的起始端。
 
 ### end
 
-The icon is placed at the end of the button.
+图标放置在按钮的结束端。
+</content>

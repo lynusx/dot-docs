@@ -7,6 +7,6 @@ slug: RefreshCallback-typedef
 typedef RefreshCallback = Future<void> Function()
 ```
 
-The signature for a function that's called when the user has dragged a [RefreshIndicator] far enough to demonstrate that they want the app to refresh. The returned [Future] must complete when the refresh operation is finished.
+当用户拖动 [RefreshIndicator] 到足以表明希望应用刷新的距离时被调用的函数签名。返回的 [Future] 必须在刷新操作完成时完成。
 
-Used by [RefreshIndicator.onRefresh].
+由 [RefreshIndicator.onRefresh] 使用。

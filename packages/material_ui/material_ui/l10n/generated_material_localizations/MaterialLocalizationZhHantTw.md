@@ -3,7 +3,7 @@ title: MaterialLocalizationZhHantTw
 slug: MaterialLocalizationZhHantTw-class
 ---
 
-The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
+中文（中国台湾使用，采用汉字书写系统）（`zh_Hant_TW`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationZhHantTw({
 })
 ```
 
-Create an instance of the translation bundle for Chinese, as used in Taiwan, using the Han script.
+创建中文（中国台湾使用，采用汉字书写系统）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

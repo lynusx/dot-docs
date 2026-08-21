@@ -3,20 +3,20 @@ title: ChipThemeData
 slug: ChipThemeData-class
 ---
 
-Holds the color, shape, and text styles for a Material Design chip theme.
+保存 Material Design chip 主题的颜色、形状和文本样式。
 
-Use this class to configure a [ChipTheme] widget, or to set the [ThemeData.chipTheme] for a [Theme] widget.
+使用此类配置 [ChipTheme] 组件，或为 [Theme] 组件设置 [ThemeData.chipTheme]。
 
-To obtain the current ambient chip theme, use [ChipTheme.of].
+要获取当前环境中的 chip 主题，请使用 [ChipTheme.of]。
 
-The parts of a chip are:
+chip 的组成部分包括：
 
-- The "avatar", which is a widget that appears at the beginning of the chip. This is typically a [CircleAvatar] widget.
-- The "label", which is the widget displayed in the center of the chip. Typically this is a [Text] widget.
-- The "delete icon", which is a widget that appears at the end of the chip.
-- The chip is disabled when it is not accepting user input. Only some chips have a disabled state: [ActionChip], [ChoiceChip], [FilterChip], and [InputChip].
+- "avatar"（头像），出现在 chip 开头的组件。通常是一个 [CircleAvatar] 组件。
+- "label"（标签），显示在 chip 中央的组件。通常是一个 [Text] 组件。
+- "delete icon"（删除图标），出现在 chip 末尾的组件。
+- 当 chip 不接受用户输入时即为禁用状态。只有部分 chip 具有禁用状态：[ActionChip]、[ChoiceChip]、[FilterChip] 和 [InputChip]。
 
-The simplest way to create a ChipThemeData is to use [copyWith] on the one you get from [ChipTheme.of], or create an entirely new one with [ChipThemeData.fromDefaults].
+创建 ChipThemeData 最简单的方式是对从 [ChipTheme.of] 获取的对象使用 [copyWith]，或使用 [ChipThemeData.fromDefaults] 创建一个全新的对象。
 
 <callout-box>
 
@@ -51,18 +51,18 @@ class _CarColorState extends State<CarColor> {
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Chip], a chip that displays information and can be deleted.
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
-- [ActionChip], represents an action related to primary content.
-- [CircleAvatar], which shows images or initials of entities.
-- [Wrap], A widget that displays its children in multiple horizontal or vertical runs.
-- [ChipTheme] widget, which can override the chip theme of its children.
-- [Theme] widget, which performs a similar function to [ChipTheme], but for overall themes.
-- [ThemeData], which has a default [ChipThemeData].
+- [Chip]，一种用于显示信息且可删除的 chip。
+- [InputChip]，一种以紧凑形式表示复杂信息片段的 chip，例如实体（人物、地点或事物）或对话文本。
+- [ChoiceChip]，允许从一组选项中进行单选。选择型 chip 包含相关的描述性文本或分类。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
+- [ActionChip]，表示与主要内容相关的操作。
+- [CircleAvatar]，用于显示实体的图片或首字母缩写。
+- [Wrap]，一个将其子组件按多个横向或纵向行显示的组件。
+- [ChipTheme] 组件，可以覆盖其子组件的 chip 主题。
+- [Theme] 组件，功能与 [ChipTheme] 类似，但作用于整体主题。
+- [ThemeData]，其中包含一个默认的 [ChipThemeData]。
 
 ## 构造函数
 
@@ -96,9 +96,9 @@ const ChipThemeData({
 })
 ```
 
-Create a [ChipThemeData] given a set of exact values. All the values must be specified except for [shadowColor], [selectedShadowColor], [elevation], and [pressElevation], which may be null.
+根据一组确切的值创建 [ChipThemeData]。除 [shadowColor]、[selectedShadowColor]、[elevation] 和 [pressElevation] 可以为空外，其他值都必须指定。
 
-This will rarely be used directly. It is used by [lerp] to create intermediate themes based on two themes.
+此构造函数很少被直接使用，主要由 [lerp] 用于基于两个主题创建中间主题。
 
 ### fromDefaults
 
@@ -111,17 +111,17 @@ ChipThemeData.fromDefaults({
 })
 ```
 
-Generates a ChipThemeData from a brightness, a primary color, and a text style.
+根据亮度、主色和文本样式生成 ChipThemeData。
 
-The [brightness] is used to select a primary color from the default values.
+[brightness] 用于从默认值中选择主色。
 
-The optional [primaryColor] is used as the base color for the other colors. The opacity of the [primaryColor] is ignored. If a [primaryColor] is specified, then the [brightness] is ignored, and the theme brightness is determined from the [primaryColor].
+可选的 [primaryColor] 用作其他颜色的基础颜色。[primaryColor] 的不透明度会被忽略。如果指定了 [primaryColor]，则会忽略 [brightness]，主题的亮度由 [primaryColor] 决定。
 
-Only one of [primaryColor] or [brightness] may be specified.
+[primaryColor] 和 [brightness] 只能指定其中一个。
 
-The [secondaryColor] is used for the selection colors needed by [ChoiceChip].
+[secondaryColor] 用于 [ChoiceChip] 所需的选中颜色。
 
-This is used to generate the default chip theme for a [ThemeData].
+此方法用于为 [ThemeData] 生成默认的 chip 主题。
 
 ## 静态方法
 
@@ -131,7 +131,7 @@ This is used to generate the default chip theme for a [ThemeData].
 ChipThemeData? lerp(ChipThemeData? a, ChipThemeData? b, double t)
 ```
 
-Linearly interpolate between two chip themes.
+在两个 chip 主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -139,155 +139,155 @@ Linearly interpolate between two chip themes.
 
 ### avatarBoxConstraints
 
-Overrides the default for [ChipAttributes.avatarBoxConstraints], the size constraints for the avatar widget.
+覆盖 [ChipAttributes.avatarBoxConstraints] 的默认值，即头像组件的尺寸约束。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### backgroundColor
 
-Overrides the default for [ChipAttributes.backgroundColor] which is used for unselected, enabled chip backgrounds.
+覆盖 [ChipAttributes.backgroundColor] 的默认值，用于未选中、已启用状态下的 chip 背景。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### brightness
 
-Overrides the default value for all chips which affects various base material color choices in the chip rendering.
+覆盖所有 chip 的默认值，影响 chip 渲染中各种基础 material 颜色的选择。
 
 ### checkmarkColor
 
-Overrides the default for [CheckmarkableChipAttributes.checkmarkColor].
+覆盖 [CheckmarkableChipAttributes.checkmarkColor] 的默认值。
 
-This property applies to [FilterChip], [InputChip], [RawChip].
+此属性适用于 [FilterChip]、[InputChip]、[RawChip]。
 
 ### color
 
-Overrides the default for [ChipAttributes.color].
+覆盖 [ChipAttributes.color] 的默认值。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### deleteIconBoxConstraints
 
-Overrides the default for [DeletableChipAttributes.deleteIconBoxConstraints]. the size constraints for the delete icon widget.
+覆盖 [DeletableChipAttributes.deleteIconBoxConstraints] 的默认值，即删除图标组件的尺寸约束。
 
-This property applies to [Chip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [Chip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### deleteIconColor
 
-Overrides the default for [DeletableChipAttributes.deleteIconColor].
+覆盖 [DeletableChipAttributes.deleteIconColor] 的默认值。
 
-This property applies to [Chip], [InputChip], [RawChip].
+此属性适用于 [Chip]、[InputChip]、[RawChip]。
 
 ### disabledColor
 
-Overrides the default for [DisabledChipAttributes.disabledColor], the background color which indicates that the chip is not enabled.
+覆盖 [DisabledChipAttributes.disabledColor] 的默认值，即表示 chip 未启用的背景颜色。
 
-This property applies to [ActionChip], [ChoiceChip], [FilterChip], [InputChip], and [RawChip].
+此属性适用于 [ActionChip]、[ChoiceChip]、[FilterChip]、[InputChip] 和 [RawChip]。
 
 ### elevation
 
-Overrides the default for [ChipAttributes.elevation], the elevation of the chip's [Material].
+覆盖 [ChipAttributes.elevation] 的默认值，即 chip 的 [Material] 的高度提升值。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### iconTheme
 
-Overrides the default for [ChipAttributes.iconTheme], the theme used for all icons in the chip.
+覆盖 [ChipAttributes.iconTheme] 的默认值，即 chip 中所有图标使用的主题。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### labelPadding
 
-Overrides the default for [ChipAttributes.labelPadding], the padding around the chip's label widget.
+覆盖 [ChipAttributes.labelPadding] 的默认值，即 chip 标签组件周围的内边距。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### labelStyle
 
-Overrides the default for [ChipAttributes.labelStyle], the style of the [DefaultTextStyle] that contains the chip's label.
+覆盖 [ChipAttributes.labelStyle] 的默认值，即包含 chip 标签的 [DefaultTextStyle] 的样式。
 
-This only has an effect on label widgets that respect the [DefaultTextStyle], such as [Text].
+此设置只对遵循 [DefaultTextStyle] 的标签组件（如 [Text]）有效。
 
-This property applies to [ActionChip], [Chip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### padding
 
-Overrides the default for [ChipAttributes.padding], the padding between the contents of the chip and the outside [shape].
+覆盖 [ChipAttributes.padding] 的默认值，即 chip 内容与外部 [shape] 之间的内边距。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### pressElevation
 
-Overrides the default for [TappableChipAttributes.pressElevation], the elevation of the chip's [Material] during a "press" or tap down.
+覆盖 [TappableChipAttributes.pressElevation] 的默认值，即 chip 被"按下"或点击时其 [Material] 的高度提升值。
 
-This property applies to [ActionChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[InputChip]、[RawChip]。
 
 ### secondaryLabelStyle
 
-Overrides the default for [ChoiceChip.labelStyle], the style of the [DefaultTextStyle] that contains the chip's label.
+覆盖 [ChoiceChip.labelStyle] 的默认值，即包含 chip 标签的 [DefaultTextStyle] 的样式。
 
-This only has an effect on label widgets that respect the [DefaultTextStyle], such as [Text].
+此设置只对遵循 [DefaultTextStyle] 的标签组件（如 [Text]）有效。
 
 ### secondarySelectedColor
 
-Overrides the default for [ChoiceChip.selectedColor], the background color that indicates that the chip is selected.
+覆盖 [ChoiceChip.selectedColor] 的默认值，即表示 chip 已选中的背景颜色。
 
 ### selectedColor
 
-Overrides the default for [SelectableChipAttributes.selectedColor], the background color that indicates that the chip is selected.
+覆盖 [SelectableChipAttributes.selectedColor] 的默认值，即表示 chip 已选中的背景颜色。
 
-This property applies to [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### selectedShadowColor
 
-Overrides the default for [SelectableChipAttributes.selectedShadowColor], the Color of the chip's shadow when its elevation is greater than 0 and the chip is selected.
+覆盖 [SelectableChipAttributes.selectedShadowColor] 的默认值，即当 chip 的高度提升值大于 0 且 chip 处于选中状态时，其阴影的颜色。
 
-This property applies to [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### shadowColor
 
-Overrides the default for [ChipAttributes.shadowColor], the Color of the chip's shadow when its elevation is greater than 0.
+覆盖 [ChipAttributes.shadowColor] 的默认值，即当 chip 的高度提升值大于 0 时，其阴影的颜色。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### shape
 
-Overrides the default for [ChipAttributes.shape], the shape of border to draw around the chip.
+覆盖 [ChipAttributes.shape] 的默认值，即绘制在 chip 周围的边框形状。
 
-This shape is combined with [side] to create a shape decorated with an outline. If it is a [WidgetStateOutlinedBorder], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+此形状与 [side] 结合，创建带有描边装饰的形状。如果它是一个 [WidgetStateOutlinedBorder]，则会使用 [WidgetStateProperty.resolve] 针对以下 [WidgetState] 进行解析：
 
-- [WidgetState.disabled].
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.pressed].
+- [WidgetState.disabled]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.pressed]。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### showCheckmark
 
-Overrides the default for [CheckmarkableChipAttributes.showCheckmark], which indicates if a check mark should be shown.
+覆盖 [CheckmarkableChipAttributes.showCheckmark] 的默认值，指示是否显示对勾标记。
 
-This property applies to [FilterChip], [InputChip], [RawChip].
+此属性适用于 [FilterChip]、[InputChip]、[RawChip]。
 
 ### side
 
-Overrides the default for [ChipAttributes.side], the color and weight of the chip's outline.
+覆盖 [ChipAttributes.side] 的默认值，即 chip 描边的颜色和粗细。
 
-This value is combined with [shape] to create a shape decorated with an outline. If it is a [WidgetStateBorderSide], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+此值与 [shape] 结合，创建带有描边装饰的形状。如果它是一个 [WidgetStateBorderSide]，则会使用 [WidgetStateProperty.resolve] 针对以下 [WidgetState] 进行解析：
 
-- [WidgetState.disabled].
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.pressed].
+- [WidgetState.disabled]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.pressed]。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ### surfaceTintColor
 
-Overrides the default for [ChipAttributes.surfaceTintColor], the Color of the chip's surface tint overlay when its elevation is greater than 0.
+覆盖 [ChipAttributes.surfaceTintColor] 的默认值，即当 chip 的高度提升值大于 0 时，其表面色调叠加层的颜色。
 
-This property applies to [ActionChip], [Chip], [ChoiceChip], [FilterChip], [InputChip], [RawChip].
+此属性适用于 [ActionChip]、[Chip]、[ChoiceChip]、[FilterChip]、[InputChip]、[RawChip]。
 
 ## 实例方法
 
@@ -321,4 +321,5 @@ ChipThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。
+</content>

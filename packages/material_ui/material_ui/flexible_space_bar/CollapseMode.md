@@ -3,18 +3,18 @@ title: CollapseMode
 slug: CollapseMode-enum
 ---
 
-The collapsing effect while the space bar collapses from its full size.
+空间栏从完整尺寸折叠时的折叠效果。
 
 ## 枚举值
 
 ### parallax
 
-The background widget will scroll in a parallax fashion.
+背景组件将以视差方式滚动。
 
 ### pin
 
-The background widget pin in place until it reaches the min extent.
+背景组件将固定不动，直到达到最小尺寸。
 
 ### none
 
-The background widget will act as normal with no collapsing effect.
+背景组件将正常显示，没有折叠效果。

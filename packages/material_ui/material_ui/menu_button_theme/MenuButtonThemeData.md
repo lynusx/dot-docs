@@ -3,24 +3,24 @@ title: MenuButtonThemeData
 slug: MenuButtonThemeData-class
 ---
 
-A [ButtonStyle] theme that overrides the default appearance of [SubmenuButton]s and [MenuItemButton]s.
+一个覆盖 [SubmenuButton] 和 [MenuItemButton] 默认外观的 [ButtonStyle] 主题。
 
-Descendant widgets obtain the current [MenuButtonThemeData] object using [MenuButtonTheme.of].
+后代组件使用 [MenuButtonTheme.of] 获取当前的 [MenuButtonThemeData] 对象。
 
-A [MenuButtonThemeData] is often specified as part of the overall [Theme] with [ThemeData.menuButtonTheme].
+[MenuButtonThemeData] 通常作为整体 [Theme] 的一部分，通过 [ThemeData.menuButtonTheme] 指定。
 
-The [style]'s properties override [MenuItemButton]'s and [SubmenuButton]'s default style, i.e. the [ButtonStyle] returned by [MenuItemButton.defaultStyleOf] and [SubmenuButton.defaultStyleOf]. Only the style's non-null property values or resolved non-null [WidgetStateProperty] values are used.
+[style] 的属性会覆盖 [MenuItemButton] 和 [SubmenuButton] 的默认样式，即 [MenuItemButton.defaultStyleOf] 和 [SubmenuButton.defaultStyleOf] 返回的 [ButtonStyle]。仅使用样式中非空的属性值，或解析后非空的 [WidgetStateProperty] 值。
 
-See also:
+另请参阅：
 
-- [MenuButtonTheme], the theme which is configured with this class.
-- [MenuTheme], the theme used to configure the look of the menus these buttons reside in.
-- [MenuItemButton.defaultStyleOf] and [SubmenuButton.defaultStyleOf] which return the default [ButtonStyle]s for menu buttons.
-- [MenuItemButton.styleFrom] and [SubmenuButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with their respective defaults.
-- [WidgetStateProperty.resolve], "resolve" a material state property to a simple value based on a set of [WidgetState]s.
-- [ThemeData.menuButtonTheme], which can be used to override the default [ButtonStyle] for [MenuItemButton]s and [SubmenuButton]s below the overall [Theme].
-- [MenuAnchor], a widget which hosts cascading menus.
-- [MenuBar], a widget which defines a menu bar of buttons hosting cascading menus.
+- [MenuButtonTheme]，使用此类进行配置的主题。
+- [MenuTheme]，用于配置这些按钮所在菜单外观的主题。
+- [MenuItemButton.defaultStyleOf] 和 [SubmenuButton.defaultStyleOf]，返回菜单按钮的默认 [ButtonStyle]。
+- [MenuItemButton.styleFrom] 和 [SubmenuButton.styleFrom]，将简单的值转换为与各自默认样式一致的 [ButtonStyle]。
+- [WidgetStateProperty.resolve]，根据一组 [WidgetState] 将 Material 状态属性“解析”为一个简单的值。
+- [ThemeData.menuButtonTheme]，可用于覆盖整体 [Theme] 下 [MenuItemButton] 和 [SubmenuButton] 的默认 [ButtonStyle]。
+- [MenuAnchor]，一个承载级联菜单的组件。
+- [MenuBar]，一个定义承载级联菜单的按钮菜单栏的组件。
 
 ## 构造函数
 
@@ -30,9 +30,9 @@ See also:
 const MenuButtonThemeData({ButtonStyle? style})
 ```
 
-Creates a [MenuButtonThemeData].
+创建一个 [MenuButtonThemeData]。
 
-The [style] may be null.
+[style] 可以为 null。
 
 ## 静态方法
 
@@ -46,14 +46,14 @@ MenuButtonThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two menu button themes.
+在两个菜单按钮主题之间进行线性插值。
 
 ## 实例属性
 
 ### style
 
-Overrides for [SubmenuButton] and [MenuItemButton]'s default style.
+覆盖 [SubmenuButton] 和 [MenuItemButton] 的默认样式。
 
-Non-null properties or non-null resolved [WidgetStateProperty] values override the [ButtonStyle] returned by [SubmenuButton.defaultStyleOf] or [MenuItemButton.defaultStyleOf].
+非空的属性值，或解析后非空的 [WidgetStateProperty] 值，会覆盖 [SubmenuButton.defaultStyleOf] 或 [MenuItemButton.defaultStyleOf] 返回的 [ButtonStyle]。
 
-If [style] is null, then this theme doesn't override anything.
+如果 [style] 为 null，则此主题不会覆盖任何内容。

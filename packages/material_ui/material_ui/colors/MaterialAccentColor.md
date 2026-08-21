@@ -3,13 +3,13 @@ title: MaterialAccentColor
 slug: MaterialAccentColor-class
 ---
 
-Defines a single accent color as well a swatch of four shades of the accent color.
+定义单一强调色，以及该强调色的四种深浅色调组成的色板。
 
-The color's shades are referred to by index, the colors with smaller indices are lighter, larger indices are darker. There are four valid indices: 100, 200, 400, and 700. The value of this color should be the same as the value of index 200 and [shade200].
+颜色的深浅色调通过索引来标识，索引越小颜色越浅，索引越大颜色越深。共有四个有效索引：100、200、400 和 700。此颜色的值应与索引 200 的值以及 [shade200] 相同。
 
-See also:
+另请参阅：
 
-- [Colors], which defines all of the standard material colors.
+- [Colors]，定义了所有标准的 material 颜色。
 - <https://material.io/go/design-theming#color-color-schemes>
 
 ## 构造函数
@@ -20,26 +20,26 @@ See also:
 const MaterialAccentColor(super.primary, super.swatch)
 ```
 
-Creates a color swatch with a variety of shades appropriate for accent colors.
+创建一个色板，包含适用于强调色的多种深浅色调。
 
 ## 实例属性
 
 ### shade100
 
 no setter
-The lightest shade.
+最浅的色调。
 
 ### shade200
 
 no setter
-The default shade.
+默认色调。
 
 ### shade400
 
 no setter
-The second darkest shade.
+第二深的色调。
 
 ### shade700
 
 no setter
-The darkest shade.
+最深的色调。

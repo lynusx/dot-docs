@@ -3,30 +3,30 @@ title: RefreshIndicatorStatus
 slug: RefreshIndicatorStatus-enum
 ---
 
-Indicates current status of Material `RefreshIndicator`.
+表示 Material `RefreshIndicator` 的当前状态。
 
 ## 枚举值
 
 ### drag
 
-Pointer is down.
+指针已按下。
 
 ### armed
 
-Dragged far enough that an up event will run the onRefresh callback.
+已拖动到足够远的距离，抬起事件将触发运行 onRefresh 回调。
 
 ### snap
 
-Animating to the indicator's final "displacement".
+正在动画过渡到指示器最终的 "displacement" 位置。
 
 ### refresh
 
-Running the refresh callback.
+正在运行刷新回调。
 
 ### done
 
-Animating the indicator's fade-out after refreshing.
+刷新完成后，正在执行指示器的淡出动画。
 
 ### canceled
 
-Animating the indicator's fade-out after not arming.
+未触发（arm）时，正在执行指示器的淡出动画。

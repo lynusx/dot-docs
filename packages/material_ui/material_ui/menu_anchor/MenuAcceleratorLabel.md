@@ -3,20 +3,20 @@ title: MenuAcceleratorLabel
 slug: MenuAcceleratorLabel-class
 ---
 
-A widget that draws the label text for a menu item (typically a [MenuItemButton] or [SubmenuButton]) and renders its child with information about the currently active keyboard accelerator.
+一个组件，用于绘制菜单项（通常是 [MenuItemButton] 或 [SubmenuButton]）的标签文字，并渲染其子组件，同时附带当前活跃键盘加速键的信息。
 
-On platforms other than macOS and iOS, this widget listens for the Alt key to be pressed, and when it is down, will update the label by calling the builder again with the position of the accelerator in the label string. While the Alt key is pressed, it registers a shortcut with the [ShortcutRegistry] mapped to a [VoidCallbackIntent] containing the callback defined by the nearest [MenuAcceleratorCallbackBinding].
+在 macOS 和 iOS 以外的平台上，此组件会监听 Alt 键按下事件；按下时，它会带着加速键在标签字符串中的位置再次调用构建器以更新标签。按住 Alt 键期间，它会向 [ShortcutRegistry] 注册一个快捷键，映射到一个 [VoidCallbackIntent]，其中包含由最近的 [MenuAcceleratorCallbackBinding] 定义的回调。
 
-Because the accelerators are registered with the [ShortcutRegistry], any other shortcuts in the widget tree between the [primaryFocus] and the [ShortcutRegistry] that define Alt-based shortcuts using the same keys will take precedence over the accelerators.
+由于加速键是注册在 [ShortcutRegistry] 中的，[primaryFocus] 与 [ShortcutRegistry] 之间组件树中任何使用相同按键定义了基于 Alt 键快捷键的其他快捷键，都会优先于这些加速键生效。
 
-Because accelerators aren't used on macOS and iOS, the label ignores the Alt key on those platforms, and the [builder] is always given -1 as an accelerator index. Accelerator labels are still stripped of their accelerator markers.
+由于 macOS 和 iOS 不使用加速键，该标签在这些平台上会忽略 Alt 键，[builder] 收到的加速键索引始终为 -1。加速键标签仍会去除其加速键标记。
 
-The built-in menu items [MenuItemButton] and [SubmenuButton] already provide the appropriate [MenuAcceleratorCallbackBinding], so unless you are creating your own custom menu item type that takes a [MenuAcceleratorLabel], it is not necessary to provide one.
+内置菜单项 [MenuItemButton] 和 [SubmenuButton] 已经提供了合适的 [MenuAcceleratorCallbackBinding]，因此除非你正在创建自己的、接受 [MenuAcceleratorLabel] 的自定义菜单项类型，否则无需自行提供。
 
 {@template material_ui.MenuAcceleratorLabel.accelerator_sample}
 <callout-box>
 
-This example shows a [MenuBar] that handles keyboard accelerators using [MenuAcceleratorLabel]. To use the accelerators, press the Alt key to see which letters are underlined in the menu bar, and then press the appropriate letter. Accelerators are not supported on macOS or iOS since those platforms don't support them natively, so this demo will only show a regular Material menu bar on those platforms.
+此示例展示了一个使用 [MenuAcceleratorLabel] 处理键盘加速键的 [MenuBar]。要使用加速键，请按住 Alt 键查看菜单栏中哪些字母带有下划线，然后按下相应的字母。由于 macOS 和 iOS 原生不支持加速键，因此在这些平台上此演示只会显示普通的 Material 菜单栏。
 
 {@macro material_ui.dartpad_guide}
 
@@ -37,9 +37,9 @@ const MenuAcceleratorLabel(
 })
 ```
 
-Creates a const [MenuAcceleratorLabel].
+创建一个 const 的 [MenuAcceleratorLabel]。
 
-The [label] parameter is required.
+[label] 参数是必需的。
 
 ## 静态方法
 
@@ -53,7 +53,7 @@ Widget defaultLabelBuilder(
 )
 ```
 
-Serves as the default value for [builder], rendering the label as a [RichText] widget with appropriate [TextSpan]s for rendering the label with an underscore under the selected accelerator for the label when the [index] is non-negative, and a [Text] widget when the [index] is negative.
+作为 [builder] 的默认值：当 [index] 为非负数时，将标签渲染为带有相应 [TextSpan] 的 [RichText] 组件，在选中的加速键下方加下划线；当 [index] 为负数时，则渲染为 [Text] 组件。
 
 {@macro material_ui.menu_anchor.menu_accelerator_child_builder.args}
 
@@ -66,9 +66,9 @@ String stripAcceleratorMarkers(
 })
 ```
 
-Strips out any accelerator markers from the given [label], and unescapes any escaped ampersands.
+从给定的 [label] 中去除所有加速键标记，并将转义的和号还原。
 
-If [setIndex] is supplied, it will be called before this function returns with the index in the returned string of the accelerator character.
+如果提供了 [setIndex]，此函数会在返回前调用它，并传入加速键字符在返回字符串中的索引。
 
 {@macro material_ui.menu_anchor.menu_accelerator_label.label}
 
@@ -76,39 +76,39 @@ If [setIndex] is supplied, it will be called before this function returns with t
 
 ### builder
 
-The optional [MenuAcceleratorChildBuilder] which is used to build the widget that displays the label itself.
+可选的 [MenuAcceleratorChildBuilder]，用于构建显示标签本身的组件。
 
-The [defaultLabelBuilder] function serves as the default value for [builder], rendering the label as a [RichText] widget with appropriate [TextSpan]s for rendering the label with an underscore under the selected accelerator for the label when accelerators have been activated.
+[defaultLabelBuilder] 函数作为 [builder] 的默认值：当加速键已激活时，将标签渲染为带有相应 [TextSpan] 的 [RichText] 组件，在选中的加速键下方加下划线。
 
 {@macro material_ui.menu_anchor.menu_accelerator_child_builder.args}
 
-When writing the builder function, it's not necessary to take the current platform into account. On platforms which don't support accelerators (e.g. macOS and iOS), the passed accelerator index will always be -1, and the accelerator markers will already be stripped.
+编写构建器函数时，无需考虑当前平台。在不支持加速键的平台（例如 macOS 和 iOS）上，传入的加速键索引始终为 -1，且加速键标记已被去除。
 
 ### displayLabel
 
-no setter
-Returns the [label] with any accelerator markers removed.
+无设置器
+返回去除了所有加速键标记的 [label]。
 
-This getter just calls [stripAcceleratorMarkers] with the [label].
+此获取器只是用 [label] 调用 [stripAcceleratorMarkers]。
 
 ### hasAccelerator
 
-no setter
-Whether [label] contains an accelerator definition.
+无设置器
+[label] 是否包含加速键定义。
 
 {@macro material_ui.menu_anchor.menu_accelerator_label.label}
 
 ### label
 
-The label string that should be displayed.
+应显示的标签字符串。
 
-The label string provides the label text, as well as the possible characters which could be used as accelerators in the menu system.
+该标签字符串既提供标签文字，也提供菜单系统中可用作加速键的候选字符。
 
 {@template material_ui.menu_anchor.menu_accelerator_label.label}
-To indicate which letters in the label are to be used as accelerators, add an "&" character before the character in the string. If more than one character has an "&" in front of it, then the characters appearing earlier in the string are preferred. To represent a literal "&", insert "&&" into the string. All other ampersands will be removed from the string before calling [MenuAcceleratorLabel.builder]. Bare ampersands at the end of the string or before whitespace are stripped and ignored.
+要指明标签中哪些字母可用作加速键，在字符串中相应字符前加一个"&"字符。如果有多个字符前都带有"&"，则以字符串中较靠前的字符为准。要表示字面意义上的"&"，在字符串中插入"&&"。在调用 [MenuAcceleratorLabel.builder] 之前，其余所有单独的"&"都会从字符串中移除。位于字符串末尾或空白字符前的单独"&"会被去除并忽略。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [displayLabel], which returns the [label] with all of the ampersands stripped out of it, and double ampersands converted to ampersands.
-- [stripAcceleratorMarkers], which returns the supplied string with all of the ampersands stripped out of it, and double ampersands converted to ampersands, and optionally calls a callback with the index of the accelerator character found.
+- [displayLabel]，返回去除了所有"&"、并将双"&"转换为单个"&"后的 [label]。
+- [stripAcceleratorMarkers]，返回去除了所有"&"、并将双"&"转换为单个"&"后的字符串，还可选地在找到加速键字符的索引时调用回调。

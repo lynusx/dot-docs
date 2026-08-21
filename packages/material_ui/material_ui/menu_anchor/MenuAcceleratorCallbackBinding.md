@@ -3,9 +3,9 @@ title: MenuAcceleratorCallbackBinding
 slug: MenuAcceleratorCallbackBinding-class
 ---
 
-An [InheritedWidget] that provides a descendant [MenuAcceleratorLabel] with the function to invoke when the accelerator is pressed.
+一个 [InheritedWidget]，为后代的 [MenuAcceleratorLabel] 提供按下加速键时要调用的函数。
 
-This is used when creating your own custom menu item for use with [MenuAnchor] or [MenuBar]. Provided menu items such as [MenuItemButton] and [SubmenuButton] already supply this wrapper internally.
+创建供 [MenuAnchor] 或 [MenuBar] 使用的自定义菜单项时会用到它。内置的菜单项（如 [MenuItemButton] 和 [SubmenuButton]）内部已经提供了这一层包装。
 
 ## 构造函数
 
@@ -20,9 +20,9 @@ const MenuAcceleratorCallbackBinding({
 })
 ```
 
-Create a const [MenuAcceleratorCallbackBinding].
+创建一个 const 的 [MenuAcceleratorCallbackBinding]。
 
-The [child] parameter is required.
+[child] 参数是必需的。
 
 ## 静态方法
 
@@ -32,13 +32,13 @@ The [child] parameter is required.
 MenuAcceleratorCallbackBinding? maybeOf(BuildContext context)
 ```
 
-Returns the active [MenuAcceleratorCallbackBinding] in the given context, if any, and creates a dependency relationship that will rebuild the context when [onInvoke] changes.
+返回给定上下文中活跃的 [MenuAcceleratorCallbackBinding]（如果存在），并建立一种依赖关系，使 [onInvoke] 发生变化时该上下文会重建。
 
-If no [MenuAcceleratorCallbackBinding] is found, returns null.
+如果没有找到 [MenuAcceleratorCallbackBinding]，则返回 null。
 
-See also:
+另请参阅：
 
-- [of], which is similar, but asserts if no [MenuAcceleratorCallbackBinding] is found.
+- [of]，与此方法类似，但在找不到 [MenuAcceleratorCallbackBinding] 时会触发断言。
 
 ### of
 
@@ -46,24 +46,24 @@ See also:
 MenuAcceleratorCallbackBinding of(BuildContext context)
 ```
 
-Returns the active [MenuAcceleratorCallbackBinding] in the given context, and creates a dependency relationship that will rebuild the context when [onInvoke] changes.
+返回给定上下文中活跃的 [MenuAcceleratorCallbackBinding]，并建立一种依赖关系，使 [onInvoke] 发生变化时该上下文会重建。
 
-If no [MenuAcceleratorCallbackBinding] is found, returns will assert in debug mode and throw an exception in release mode.
+如果没有找到 [MenuAcceleratorCallbackBinding]，在调试模式下会触发断言，在发布模式下会抛出异常。
 
-See also:
+另请参阅：
 
-- [maybeOf], which is similar, but returns null if no [MenuAcceleratorCallbackBinding] is found.
+- [maybeOf]，与此方法类似，但在找不到 [MenuAcceleratorCallbackBinding] 时返回 null。
 
 ## 实例属性
 
 ### hasSubmenu
 
-Whether or not the associated label will host its own submenu or not.
+关联的标签是否会承载自己的子菜单。
 
-This setting determines when accelerators are active, since accelerators for menu items that open submenus shouldn't be active when the submenu is open.
+此设置决定加速键何时处于活跃状态，因为打开子菜单的菜单项在子菜单展开时其加速键不应处于活跃状态。
 
 ### onInvoke
 
-The function that pressing the accelerator defined in a descendant [MenuAcceleratorLabel] will invoke.
+按下后代 [MenuAcceleratorLabel] 中定义的加速键时要调用的函数。
 
-If set to null, then the accelerator won't be enabled.
+如果设置为 null，则不会启用该加速键。

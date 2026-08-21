@@ -3,155 +3,155 @@ title: Durations
 slug: Durations-class
 ---
 
-The set of durations in the Material specification.
+Material 规范中的一组持续时间。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ## 静态属性
 
 ### extralong1
 
-The extralong1 duration (700ms) in the Material specification.
+Material 规范中的 extralong1 持续时间（700ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### extralong2
 
-The extralong2 duration (800ms) in the Material specification.
+Material 规范中的 extralong2 持续时间（800ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### extralong3
 
-The extralong3 duration (900ms) in the Material specification.
+Material 规范中的 extralong3 持续时间（900ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### extralong4
 
-The extralong4 duration (1000ms) in the Material specification.
+Material 规范中的 extralong4 持续时间（1000ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### long1
 
-The long1 duration (450ms) in the Material specification.
+Material 规范中的 long1 持续时间（450ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### long2
 
-The long2 duration (500ms) in the Material specification.
+Material 规范中的 long2 持续时间（500ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### long3
 
-The long3 duration (550ms) in the Material specification.
+Material 规范中的 long3 持续时间（550ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### long4
 
-The long4 duration (600ms) in the Material specification.
+Material 规范中的 long4 持续时间（600ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### medium1
 
-The medium1 duration (250ms) in the Material specification.
+Material 规范中的 medium1 持续时间（250ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### medium2
 
-The medium2 duration (300ms) in the Material specification.
+Material 规范中的 medium2 持续时间（300ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### medium3
 
-The medium3 duration (350ms) in the Material specification.
+Material 规范中的 medium3 持续时间（350ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### medium4
 
-The medium4 duration (400ms) in the Material specification.
+Material 规范中的 medium4 持续时间（400ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### short1
 
-The short1 duration (50ms) in the Material specification.
+Material 规范中的 short1 持续时间（50ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### short2
 
-The short2 duration (100ms) in the Material specification.
+Material 规范中的 short2 持续时间（100ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### short3
 
-The short3 duration (150ms) in the Material specification.
+Material 规范中的 short3 持续时间（150ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
 
 ### short4
 
-The short4 duration (200ms) in the Material specification.
+Material 规范中的 short4 持续时间（200ms）。
 
-See also:
+另请参阅：
 
-- [M3 guidelines: Duration tokens](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
-- [M3 guidelines: Applying easing and duration](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)
+- [M3 设计规范：持续时间令牌](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#c009dec6-f29b-4503-b9f0-482af14a8bbd)
+- [M3 设计规范：缓动与持续时间的应用](https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration)

@@ -3,20 +3,20 @@ title: InputDecorator
 slug: InputDecorator-class
 ---
 
-Defines the appearance of a Material Design text field.
+定义 Material Design 文本字段的外观。
 
-[InputDecorator] displays the visual elements of a Material Design text field around its input [child]. The visual elements themselves are defined by an [InputDecoration] object and their layout and appearance depend on the `baseStyle`, `textAlign`, `isFocused`, and `isEmpty` parameters.
+[InputDecorator] 会在其输入子组件 [child] 周围显示 Material Design 文本字段的视觉元素。这些视觉元素本身由 [InputDecoration] 对象定义，它们的布局和外观取决于 `baseStyle`、`textAlign`、`isFocused` 和 `isEmpty` 参数。
 
-[TextField] uses this widget to decorate its [EditableText] child.
+[TextField] 使用此组件来装饰其 [EditableText] 子组件。
 
-[InputDecorator] can be used to create widgets that look and behave like a [TextField] but support other kinds of input.
+可以使用 [InputDecorator] 创建外观和行为都类似 [TextField]、但支持其他输入方式的组件。
 
-Requires one of its ancestors to be a [Material] widget. The [child] widget, as well as the decorative widgets specified in [decoration], must have non-negative baselines.
+需要其祖先节点中有一个 [Material] 组件。[child] 组件以及 [decoration] 中指定的装饰性组件，其基线值都必须为非负数。
 
-See also:
+另请参阅：
 
-- [TextField], which uses an [InputDecorator] to display a border, labels, and icons, around its [EditableText] child.
-- [Decoration] and [DecoratedBox], for drawing arbitrary decorations around other widgets.
+- [TextField]，使用 [InputDecorator] 在其 [EditableText] 子组件周围显示边框、标签和图标。
+- [Decoration] 和 [DecoratedBox]，用于在其他组件周围绘制任意装饰。
 
 ## 构造函数
 
@@ -37,9 +37,9 @@ const InputDecorator({
 })
 ```
 
-Creates a widget that displays a border, labels, and icons, for a [TextField].
+创建一个为 [TextField] 显示边框、标签和图标的组件。
 
-The [isFocused], [isHovering], [expands], and [isEmpty] arguments must not be null.
+[isFocused]、[isHovering]、[expands] 和 [isEmpty] 参数不能为 null。
 
 ## 静态方法
 
@@ -49,73 +49,73 @@ The [isFocused], [isHovering], [expands], and [isEmpty] arguments must not be nu
 RenderBox? containerOf(BuildContext context)
 ```
 
-The RenderBox that defines this decorator's "container". That's the area which is filled if [InputDecoration.filled] is true. It's the area adjacent to [InputDecoration.icon] and above the widgets that contain [InputDecoration.helperText], [InputDecoration.errorText], and [InputDecoration.counterText].
+定义此装饰器"容器"的 RenderBox。这是当 [InputDecoration.filled] 为 true 时被填充的区域。该区域与 [InputDecoration.icon] 相邻，且位于包含 [InputDecoration.helperText]、[InputDecoration.errorText] 和 [InputDecoration.counterText] 的组件上方。
 
-[TextField] renders ink splashes within the container.
+[TextField] 会在该容器内渲染墨水涟漪效果。
 
 ## 实例属性
 
 ### baseStyle
 
-The style on which to base the label, hint, counter, and error styles if the [decoration] does not provide explicit styles.
+当 [decoration] 未提供显式样式时，用作标签、提示、计数器和错误样式基础的样式。
 
-If null, [baseStyle] defaults to the `titleMedium` style from the current [Theme], see [ThemeData.textTheme].
+如果为 null，[baseStyle] 默认使用当前 [Theme] 中的 `titleMedium` 样式，参见 [ThemeData.textTheme]。
 
-The [TextStyle.textBaseline] of the [baseStyle] is used to determine the baseline used for text alignment.
+[baseStyle] 的 [TextStyle.textBaseline] 用于确定文本对齐所使用的基线。
 
 ### child
 
-The widget below this widget in the tree.
+此组件在组件树中的下方组件。
 
-Typically an [EditableText], [DropdownButton], or [InkWell].
+通常是 [EditableText]、[DropdownButton] 或 [InkWell]。
 
 ### decoration
 
-The text and styles to use when decorating the child.
+装饰子组件时使用的文字和样式。
 
-Null [InputDecoration] properties are initialized with the corresponding values from the ambient [InputDecorationThemeData].
+[InputDecoration] 中为 null 的属性会使用环境 [InputDecorationThemeData] 中对应的值进行初始化。
 
 ### expands
 
-If true, the height of the input field will be as large as possible.
+如果为 true，输入字段的高度会尽可能大。
 
-If wrapped in a widget that constrains its child's height, like Expanded or SizedBox, the input field will only be affected if [expands] is set to true.
+如果被包裹在会约束其子组件高度的组件中（例如 Expanded 或 SizedBox），只有当 [expands] 设为 true 时，输入字段才会受到影响。
 
-See [TextField.minLines] and [TextField.maxLines] for related ways to affect the height of an input. When [expands] is true, both must be null in order to avoid ambiguity in determining the height.
+参见 [TextField.minLines] 和 [TextField.maxLines]，它们是影响输入高度的相关方式。当 [expands] 为 true 时，两者都必须为 null，以避免在确定高度时产生歧义。
 
-Defaults to false.
+默认值为 false。
 
 ### isEmpty
 
-Whether the input field is empty.
+输入字段是否为空。
 
-Determines the position of the label text and whether to display the hint text.
+决定标签文字的位置，以及是否显示提示文字。
 
-Defaults to false.
+默认值为 false。
 
 ### isFocused
 
-Whether the input field has focus.
+输入字段是否获得焦点。
 
-Determines the position of the label text and the color and weight of the border.
+决定标签文字的位置，以及边框的颜色和粗细。
 
-Defaults to false.
+默认值为 false。
 
-See also:
+另请参阅：
 
-- [InputDecoration.hoverColor], which is also blended into the focus color and fill color when the [isHovering] is true to produce the final color.
+- [InputDecoration.hoverColor]，当 [isHovering] 为 true 时，此颜色也会混合进焦点颜色和填充色中，以生成最终颜色。
 
 ### isHovering
 
-Whether the input field is being hovered over by a mouse pointer.
+输入字段是否正被鼠标指针悬停。
 
-Determines the container fill color, which is a blend of [InputDecoration.hoverColor] with [InputDecoration.fillColor] when true, and [InputDecoration.fillColor] when not.
+决定容器的填充色：为 true 时是 [InputDecoration.hoverColor] 与 [InputDecoration.fillColor] 的混合色，为 false 时则为 [InputDecoration.fillColor]。
 
-Defaults to false.
+默认值为 false。
 
 ### textAlign
 
-How the text in the decoration should be aligned horizontally.
+装饰中的文字应如何水平对齐。
 
 ### textAlignVertical
 

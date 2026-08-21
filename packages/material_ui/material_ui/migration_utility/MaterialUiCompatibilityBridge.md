@@ -3,13 +3,13 @@ title: MaterialUiCompatibilityBridge
 slug: MaterialUiCompatibilityBridge-class
 ---
 
-A bridge widget for applications that have migrated to `package:material_ui` but still contain subtrees or package dependencies using `package:flutter/material.dart`.
+一个桥接组件，供已经迁移到 `package:material_ui`、但仍包含使用 `package:flutter/material.dart` 的子树或包依赖的应用使用。
 
-This widget maps the parent [modern.ThemeData] from `package:material_ui` into a legacy [legacy.ThemeData] and overrides [legacy.Localizations] with delegates so that legacy widgets in [child] can resolve `legacy.Theme.of(context)` and `legacy.MaterialLocalizations.of(context)`.
+此组件将来自 `package:material_ui` 的父级 [modern.ThemeData] 映射为一个旧版的 [legacy.ThemeData]，并使用委托覆盖 [legacy.Localizations]，使 [child] 中的旧版组件能够解析 `legacy.Theme.of(context)` 和 `legacy.MaterialLocalizations.of(context)`。
 
-## App-wide usage
+## 全应用范围的用法
 
-The recommended way to use this bridge across an entire application is to wrap the app once using [modern.MaterialApp.builder]:
+在整个应用中使用此桥接组件的推荐方式，是通过 [modern.MaterialApp.builder] 对应用整体进行一次包装：
 
 ```dart
 import 'package:material_ui/material_ui.dart';
@@ -36,9 +36,9 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-## Subtree usage
+## 子树范围的用法
 
-Alternatively, wrap specific legacy package widgets or subtrees:
+也可以只包装特定的旧版包组件或子树：
 
 ```dart
 import 'package:material_ui/material_ui.dart';
@@ -71,16 +71,16 @@ const MaterialUiCompatibilityBridge({
 })
 ```
 
-Creates a [MaterialUiCompatibilityBridge].
+创建一个 [MaterialUiCompatibilityBridge]。
 
 ## 实例属性
 
 ### child
 
-The widget below this widget in the tree.
+此组件在组件树中下方的子组件。
 
 ### delegates
 
-The localizations delegates for legacy widgets.
+旧版组件使用的本地化委托。
 
-Defaults to `[GlobalCupertinoLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate]`.
+默认值为 `[GlobalCupertinoLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate]`。

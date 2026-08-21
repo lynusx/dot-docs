@@ -3,10 +3,10 @@ title: SegmentedButtonState
 slug: SegmentedButtonState-class
 ---
 
-State for [SegmentedButton].
+[SegmentedButton] 的状态。
 
 ## 实例属性
 
 ### statesControllers
 
-Controllers for the [ButtonSegment]s.
+[ButtonSegment] 的控制器。

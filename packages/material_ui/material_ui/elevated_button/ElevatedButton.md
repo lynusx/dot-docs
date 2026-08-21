@@ -3,21 +3,21 @@ title: ElevatedButton
 slug: ElevatedButton-class
 ---
 
-A Material Design "elevated button".
+一个 Material Design 风格的"凸起按钮"（elevated button）。
 
-Use elevated buttons to add dimension to otherwise mostly flat layouts, e.g. in long busy lists of content, or in wide spaces. Avoid using elevated buttons on already-elevated content such as dialogs or cards.
+在原本较为扁平的布局中（例如内容繁多的长列表，或宽敞的空间中），可以使用凸起按钮来增加层次感。避免在已经具有高度层级的内容（如对话框或卡片）上使用凸起按钮。
 
-An elevated button is a label [child] displayed on a [Material] widget whose [Material.elevation] increases when the button is pressed. The label's [Text] and [Icon] widgets are displayed in [style]'s [ButtonStyle.foregroundColor] and the button's filled background is the [ButtonStyle.backgroundColor].
+凸起按钮是显示在 [Material] 组件上的一个标签 [child]，按下按钮时其 [Material.elevation] 会增大。标签的 [Text] 和 [Icon] 组件使用 [style] 的 [ButtonStyle.foregroundColor] 显示，按钮的填充背景为 [ButtonStyle.backgroundColor]。
 
-The elevated button's default style is defined by [defaultStyleOf]. The style of this elevated button can be overridden with its [style] parameter. The style of all elevated buttons in a subtree can be overridden with the [ElevatedButtonTheme], and the style of all of the elevated buttons in an app can be overridden with the [Theme]'s [ThemeData.elevatedButtonTheme] property.
+凸起按钮的默认样式由 [defaultStyleOf] 定义。可以通过 [style] 参数覆盖此凸起按钮的样式。可以通过 [ElevatedButtonTheme] 覆盖子树中所有凸起按钮的样式，也可以通过 [Theme] 的 [ThemeData.elevatedButtonTheme] 属性覆盖应用程序中所有凸起按钮的样式。
 
-The static [styleFrom] method is a convenient way to create a elevated button [ButtonStyle] from simple values.
+静态方法 [styleFrom] 是根据简单的值创建凸起按钮 [ButtonStyle] 的便捷方式。
 
-If [onPressed] and [onLongPress] callbacks are null, then the button will be disabled.
+如果 [onPressed] 和 [onLongPress] 回调均为 null，按钮将被禁用。
 
 <callout-box>
 
-This sample produces an enabled and a disabled ElevatedButton.
+此示例生成了一个已启用和一个已禁用的 ElevatedButton。
 
 {@macro material_ui.dartpad_guide}
 
@@ -25,12 +25,12 @@ This sample produces an enabled and a disabled ElevatedButton.
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [FilledButton], a filled button that doesn't elevate when pressed.
-- [FilledButton.tonal], a filled button variant that uses a secondary fill color.
-- [OutlinedButton], a button with an outlined border and no fill color.
-- [TextButton], a button with no outline or fill color.
+- [FilledButton]，按下时不会凸起的填充按钮。
+- [FilledButton.tonal]，使用次要填充颜色的填充按钮变体。
+- [OutlinedButton]，带描边边框且无填充颜色的按钮。
+- [TextButton]，无边框也无填充颜色的按钮。
 - <https://material.io/design/components/buttons.html>
 - <https://m3.material.io/components/buttons>
 
@@ -54,7 +54,7 @@ const ElevatedButton({
 })
 ```
 
-Create an ElevatedButton.
+创建一个 ElevatedButton。
 
 ### icon
 
@@ -76,11 +76,11 @@ ElevatedButton.icon({
 })
 ```
 
-Create an elevated button from a pair of widgets that serve as the button's [icon] and [label].
+根据一对分别作为按钮的 [icon] 和 [label] 的组件，创建一个凸起按钮。
 
-The icon and label are arranged in a row and padded by 12 logical pixels at the start, and 16 at the end, with an 8 pixel gap in between.
+图标和标签排列成一行，起始端内边距为 12 个逻辑像素，结束端为 16 个逻辑像素，两者之间的间隙为 8 个像素。
 
-If [icon] is null, this constructor will create an [ElevatedButton] that doesn't display an icon.
+如果 [icon] 为 null，此构造函数将创建一个不显示图标的 [ElevatedButton]。
 
 {@macro material_ui.ButtonStyle.iconAlignment}
 
@@ -122,27 +122,27 @@ ButtonStyle styleFrom({
 })
 ```
 
-A static convenience method that constructs an elevated button [ButtonStyle] given simple values.
+一个静态便捷方法，根据简单的值构造一个凸起按钮 [ButtonStyle]。
 
-The [foregroundColor] and [disabledForegroundColor] colors are used to create a [WidgetStateProperty] [ButtonStyle.foregroundColor], and a derived [ButtonStyle.overlayColor] if [overlayColor] isn't specified.
+[foregroundColor] 和 [disabledForegroundColor] 颜色用于创建 [WidgetStateProperty] 类型的 [ButtonStyle.foregroundColor]；如果未指定 [overlayColor]，还会据此派生出 [ButtonStyle.overlayColor]。
 
-If [overlayColor] is specified and its value is [Colors.transparent] then the pressed/focused/hovered highlights are effectively defeated. Otherwise a [WidgetStateProperty] with the same opacities as the default is created.
+如果指定了 [overlayColor] 且其值为 [Colors.transparent]，则按下/聚焦/悬停时的高亮效果实际上会被取消。否则会创建一个 [WidgetStateProperty]，其不透明度与默认值相同。
 
-The [backgroundColor] and [disabledBackgroundColor] colors are used to create a [WidgetStateProperty] [ButtonStyle.backgroundColor].
+[backgroundColor] 和 [disabledBackgroundColor] 颜色用于创建 [WidgetStateProperty] 类型的 [ButtonStyle.backgroundColor]。
 
-Similarly, the [enabledMouseCursor] and [disabledMouseCursor] parameters are used to construct [ButtonStyle.mouseCursor].
+同样，[enabledMouseCursor] 和 [disabledMouseCursor] 参数用于构造 [ButtonStyle.mouseCursor]。
 
-The [iconColor], [disabledIconColor] are used to construct [ButtonStyle.iconColor] and [iconSize] is used to construct [ButtonStyle.iconSize].
+[iconColor]、[disabledIconColor] 用于构造 [ButtonStyle.iconColor]，[iconSize] 用于构造 [ButtonStyle.iconSize]。
 
-If [iconColor] is null, the button icon will use [foregroundColor]. If [foregroundColor] is also null, the button icon will use the default icon color.
+如果 [iconColor] 为 null，按钮图标将使用 [foregroundColor]。如果 [foregroundColor] 也为 null，按钮图标将使用默认图标颜色。
 
-The button's elevations are defined relative to the [elevation] parameter. The disabled elevation is the same as the parameter value, [elevation] + 2 is used when the button is hovered or focused, and elevation + 6 is used when the button is pressed.
+按钮的高度是相对于 [elevation] 参数定义的。禁用时的高度与该参数值相同，悬停或获得焦点时使用 [elevation] + 2，按下时使用 elevation + 6。
 
-All of the other parameters are either used directly or used to create a [WidgetStateProperty] with a single value for all states.
+其余所有参数要么被直接使用，要么用于为所有状态创建一个具有单一值的 [WidgetStateProperty]。
 
-All parameters default to null, by default this method returns a [ButtonStyle] that doesn't override anything.
+所有参数默认值均为 null，因此默认情况下此方法返回一个不覆盖任何内容的 [ButtonStyle]。
 
-For example, to override the default text and icon colors for an [ElevatedButton], as well as its overlay color, with all of the standard opacity adjustments for the pressed, focused, and hovered states, one could write:
+例如，要覆盖 [ElevatedButton] 的默认文字和图标颜色，以及其叠加颜色（覆盖颜色会针对按下、获得焦点和悬停状态应用标准的不透明度调整），可以这样写：
 
 ```dart
 ElevatedButton(
@@ -154,7 +154,7 @@ ElevatedButton(
 ),
 ```
 
-And to change the fill color:
+要更改填充颜色：
 
 ```dart
 ElevatedButton(
@@ -175,41 +175,41 @@ ButtonStyle defaultStyleOf(BuildContext context)
 ```
 
 override
-Defines the button's default appearance.
+定义按钮的默认外观。
 
-The button [child]'s [Text] and [Icon] widgets are rendered with the [ButtonStyle]'s foreground color. The button's [InkWell] adds the style's overlay color when the button is focused, hovered or pressed. The button's background color becomes its [Material] color.
+按钮 [child] 中的 [Text] 和 [Icon] 组件使用 [ButtonStyle] 的前景色渲染。按钮的 [InkWell] 会在按钮获得焦点、悬停或按下时叠加该样式的叠加颜色。按钮的背景颜色即为其 [Material] 颜色。
 
-All of the ButtonStyle's defaults appear below. In this list "Theme.foo" is shorthand for `Theme.of(context).foo`. Color scheme values like "onSurface(0.38)" are shorthand for `onSurface.withOpacity(0.38)`. [WidgetStateProperty] valued properties that are not followed by a sublist have the same value for all states, otherwise the values are as specified for each state, and "others" means all other states.
+下面列出了 ButtonStyle 的所有默认值。此列表中"Theme.foo"是 `Theme.of(context).foo` 的简写。类似"onSurface(0.38)"这样的配色方案取值是 `onSurface.withOpacity(0.38)` 的简写。对于 [WidgetStateProperty] 类型的属性，如果后面没有跟子列表，表示该属性在所有状态下取值相同；否则会为每个状态分别指定取值，"其他状态（others）"表示除已列出状态外的所有其他状态。
 
 {@template material_ui.elevated_button.default_font_size}
-The "default font size" below refers to the font size specified in the [defaultStyleOf] method (or 14.0 if unspecified), scaled by the `MediaQuery.textScalerOf(context).scale` method. The names of the EdgeInsets constructors and `EdgeInsetsGeometry.lerp` have been abbreviated for readability.
+下文中的"默认字号"是指 [defaultStyleOf] 方法中指定的字号（如未指定则为 14.0），并按 `MediaQuery.textScalerOf(context).scale` 方法进行缩放。为方便阅读，EdgeInsets 构造函数和 `EdgeInsetsGeometry.lerp` 的名称已进行了缩写。
 {@endtemplate}
 
-The color of the [ButtonStyle.textStyle] is not used, the [ButtonStyle.foregroundColor] color is used instead.
+不会使用 [ButtonStyle.textStyle] 的颜色，而是改用 [ButtonStyle.foregroundColor] 的颜色。
 
-## Material 2 defaults
+## Material 2 默认值
 
 - `textStyle` - Theme.textTheme.button
 - `backgroundColor`
-- disabled - Theme.colorScheme.onSurface(0.12)
-- others - Theme.colorScheme.primary
+- 禁用时 - Theme.colorScheme.onSurface(0.12)
+- 其他状态 - Theme.colorScheme.primary
 - `foregroundColor`
-- disabled - Theme.colorScheme.onSurface(0.38)
-- others - Theme.colorScheme.onPrimary
+- 禁用时 - Theme.colorScheme.onSurface(0.38)
+- 其他状态 - Theme.colorScheme.onPrimary
 - `overlayColor`
-- hovered - Theme.colorScheme.onPrimary(0.08)
-- focused or pressed - Theme.colorScheme.onPrimary(0.12)
+- 悬停时 - Theme.colorScheme.onPrimary(0.08)
+- 获得焦点或按下时 - Theme.colorScheme.onPrimary(0.12)
 - `shadowColor` - Theme.shadowColor
 - `elevation`
-- disabled - 0
-- default - 2
-- hovered or focused - 4
-- pressed - 8
+- 禁用时 - 0
+- 默认 - 2
+- 悬停或获得焦点时 - 4
+- 按下时 - 8
 - `padding`
-- `default font size <= 14` - horizontal(16)
-- `14 < default font size <= 28` - lerp(horizontal(16), horizontal(8))
-- `28 < default font size <= 36` - lerp(horizontal(8), horizontal(4))
-- `36 < default font size` - horizontal(4)
+- `默认字号 <= 14` - horizontal(16)
+- `14 < 默认字号 <= 28` - lerp(horizontal(16), horizontal(8))
+- `28 < 默认字号 <= 36` - lerp(horizontal(8), horizontal(4))
+- `36 < 默认字号` - horizontal(4)
 - `minimumSize` - Size(64, 36)
 - `fixedSize` - null
 - `maximumSize` - Size.infinite
@@ -223,42 +223,42 @@ The color of the [ButtonStyle.textStyle] is not used, the [ButtonStyle.foregroun
 - `alignment` - Alignment.center
 - `splashFactory` - InkRipple.splashFactory
 
-The default padding values for the [ElevatedButton.icon] factory are slightly different:
+[ElevatedButton.icon] 工厂构造函数的默认内边距值略有不同：
 
 - `padding`
-- `default font size <= 14` - start(12) end(16)
-- `14 < default font size <= 28` - lerp(start(12) end(16), horizontal(8))
-- `28 < default font size <= 36` - lerp(horizontal(8), horizontal(4))
-- `36 < default font size` - horizontal(4)
+- `默认字号 <= 14` - start(12) end(16)
+- `14 < 默认字号 <= 28` - lerp(start(12) end(16), horizontal(8))
+- `28 < 默认字号 <= 36` - lerp(horizontal(8), horizontal(4))
+- `36 < 默认字号` - horizontal(4)
 
-The default value for `side`, which defines the appearance of the button's outline, is null. That means that the outline is defined by the button shape's [OutlinedBorder.side]. Typically the default value of an [OutlinedBorder]'s side is [BorderSide.none], so an outline is not drawn.
+`side` 的默认值为 null，它定义了按钮描边的外观。这意味着描边由按钮形状的 [OutlinedBorder.side] 定义。通常 [OutlinedBorder] 的 side 默认值为 [BorderSide.none]，因此不会绘制描边。
 
-## Material 3 defaults
+## Material 3 默认值
 
-If [ThemeData.useMaterial3] is set to true the following defaults will be used:
+如果 [ThemeData.useMaterial3] 设置为 true，将使用以下默认值：
 
 - `textStyle` - Theme.textTheme.labelLarge
 - `backgroundColor`
-- disabled - Theme.colorScheme.onSurface(0.12)
-- others - Theme.colorScheme.surfaceContainerLow
+- 禁用时 - Theme.colorScheme.onSurface(0.12)
+- 其他状态 - Theme.colorScheme.surfaceContainerLow
 - `foregroundColor`
-- disabled - Theme.colorScheme.onSurface(0.38)
-- others - Theme.colorScheme.primary
+- 禁用时 - Theme.colorScheme.onSurface(0.38)
+- 其他状态 - Theme.colorScheme.primary
 - `overlayColor`
-- hovered - Theme.colorScheme.primary(0.08)
-- focused or pressed - Theme.colorScheme.primary(0.1)
+- 悬停时 - Theme.colorScheme.primary(0.08)
+- 获得焦点或按下时 - Theme.colorScheme.primary(0.1)
 - `shadowColor` - Theme.colorScheme.shadow
 - `surfaceTintColor` - Colors.transparent
 - `elevation`
-- disabled - 0
-- default - 1
-- hovered - 3
-- focused or pressed - 1
+- 禁用时 - 0
+- 默认 - 1
+- 悬停时 - 3
+- 获得焦点或按下时 - 1
 - `padding`
-- `default font size <= 14` - horizontal(24)
-- `14 < default font size <= 28` - lerp(horizontal(24), horizontal(12))
-- `28 < default font size <= 36` - lerp(horizontal(12), horizontal(6))
-- `36 < default font size` - horizontal(6)
+- `默认字号 <= 14` - horizontal(24)
+- `14 < 默认字号 <= 28` - lerp(horizontal(24), horizontal(12))
+- `28 < 默认字号 <= 36` - lerp(horizontal(12), horizontal(6))
+- `36 < 默认字号` - horizontal(6)
 - `minimumSize` - Size(64, 40)
 - `fixedSize` - null
 - `maximumSize` - Size.infinite
@@ -272,7 +272,7 @@ If [ThemeData.useMaterial3] is set to true the following defaults will be used:
 - `alignment` - Alignment.center
 - `splashFactory` - Theme.splashFactory
 
-For the [ElevatedButton.icon] factory, the start (generally the left) value of [ButtonStyle.padding] is reduced from 24 to 16.
+对于 [ElevatedButton.icon] 工厂构造函数，[ButtonStyle.padding] 的起始端（通常为左侧）值从 24 减少为 16。
 
 ### themeStyleOf
 
@@ -281,4 +281,4 @@ ButtonStyle? themeStyleOf(BuildContext context)
 ```
 
 override
-Returns the [ElevatedButtonThemeData.style] of the closest [ElevatedButtonTheme] ancestor.
+返回最近的 [ElevatedButtonTheme] 祖先的 [ElevatedButtonThemeData.style]。

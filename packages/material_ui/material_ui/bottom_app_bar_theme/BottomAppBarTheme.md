@@ -3,17 +3,17 @@ title: BottomAppBarTheme
 slug: BottomAppBarTheme-class
 ---
 
-Defines default property values for descendant [BottomAppBar] widgets.
+为后代 [BottomAppBar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [BottomAppBarThemeData] object using [BottomAppBarTheme.of]. Instances of [BottomAppBarThemeData] can be customized with [BottomAppBarThemeData.copyWith].
+后代组件通过 [BottomAppBarTheme.of] 获取当前的 [BottomAppBarThemeData] 对象。可以使用 [BottomAppBarThemeData.copyWith] 自定义 [BottomAppBarThemeData] 实例。
 
-Typically a [BottomAppBarThemeData] is specified as part of the overall [Theme] with [ThemeData.bottomAppBarTheme].
+通常通过 [ThemeData.bottomAppBarTheme] 将 [BottomAppBarThemeData] 指定为整体 [Theme] 的一部分。
 
-All [BottomAppBarTheme] properties are `null` by default. When null, the [BottomAppBar] constructor provides defaults.
+[BottomAppBarTheme] 的所有属性默认都是 `null`。为 null 时，由 [BottomAppBar] 的构造函数提供默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]：描述应用整体主题信息。
 
 ## 构造函数
 
@@ -34,7 +34,7 @@ const BottomAppBarTheme({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.bottomAppBarTheme].
+创建一个可用于 [ThemeData.bottomAppBarTheme] 的主题。
 
 ## 静态方法
 
@@ -48,11 +48,11 @@ BottomAppBarTheme lerp(
 )
 ```
 
-Linearly interpolate between two bottom app bar themes.
+在两个底部应用栏主题之间做线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
-This method is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.lerp] instead.
+此方法已过时，将在未来版本中弃用：请改用 [BottomAppBarThemeData.lerp]。
 
 ### of
 
@@ -60,67 +60,67 @@ This method is obsolete and will be deprecated in a future release: please use t
 BottomAppBarThemeData of(BuildContext context)
 ```
 
-Returns the closest [BottomAppBarThemeData] instance given the build context.
+根据构建上下文返回最近的 [BottomAppBarThemeData] 实例。
 
 ## 实例属性
 
 ### color
 
 no setter
-Overrides the default value for [BottomAppBar.color].
+重写 [BottomAppBar.color] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.color] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [BottomAppBarThemeData.color] 属性。
 
 ### data
 
 no setter
-The properties used for all descendant [BottomAppBar] widgets.
+用于所有后代 [BottomAppBar] 组件的属性集合。
 
 ### elevation
 
 no setter
-Overrides the default value for [BottomAppBar.elevation].
+重写 [BottomAppBar.elevation] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.elevation] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [BottomAppBarThemeData.elevation] 属性。
 
 ### height
 
 no setter
-Overrides the default value for [BottomAppBar.height].
+重写 [BottomAppBar.height] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.height] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [BottomAppBarThemeData.height] 属性。
 
 ### padding
 
 no setter
-Overrides the default value for [BottomAppBar.padding].
+重写 [BottomAppBar.padding] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.padding] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [BottomAppBarThemeData.padding] 属性。
 
 ### shadowColor
 
 no setter
-Overrides the default value for [BottomAppBar.shadowColor].
+重写 [BottomAppBar.shadowColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.shadowColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [BottomAppBarThemeData.shadowColor] 属性。
 
 ### shape
 
 no setter
-Overrides the default value for [BottomAppBar.shape].
+重写 [BottomAppBar.shape] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.shape] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [BottomAppBarThemeData.shape] 属性。
 
 ### surfaceTintColor
 
 no setter
-Overrides the default value for [BottomAppBar.surfaceTintColor].
+重写 [BottomAppBar.surfaceTintColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.surfaceTintColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [BottomAppBarThemeData.surfaceTintColor] 属性。
 
-If null, [BottomAppBar] will not display an overlay color.
+如果为 null，[BottomAppBar] 不会显示叠加颜色。
 
-See [Material.surfaceTintColor] for more details.
+详见 [Material.surfaceTintColor]。
 
 ## 实例方法
 
@@ -138,6 +138,7 @@ BottomAppBarTheme copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一份副本，并用给定字段的新值替换原值。
 
-This method is obsolete and will be deprecated in a future release: please use the [BottomAppBarThemeData.copyWith] method instead.
+此方法已过时，将在未来版本中弃用：请改用 [BottomAppBarThemeData.copyWith] 方法。
+</content>

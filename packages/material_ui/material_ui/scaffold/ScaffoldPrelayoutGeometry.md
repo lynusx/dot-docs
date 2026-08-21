@@ -3,11 +3,11 @@ title: ScaffoldPrelayoutGeometry
 slug: ScaffoldPrelayoutGeometry-class
 ---
 
-The geometry of the [Scaffold] after all its contents have been laid out except the [FloatingActionButton].
+除 [FloatingActionButton] 外，[Scaffold] 所有内容布局完成后的几何信息。
 
-The [Scaffold] passes this pre-layout geometry to its [FloatingActionButtonLocation], which produces an [Offset] that the [Scaffold] uses to position the [FloatingActionButton].
+[Scaffold] 会将这份预布局几何信息传递给其 [FloatingActionButtonLocation]，后者会生成一个 [Offset]，[Scaffold] 用它来定位 [FloatingActionButton]。
 
-For a description of the [Scaffold]'s geometry after it has finished laying out, see the [ScaffoldGeometry].
+有关 [Scaffold] 完成布局后的几何信息说明，请参阅 [ScaffoldGeometry]。
 
 ## 构造函数
 
@@ -28,74 +28,74 @@ const ScaffoldPrelayoutGeometry({
 })
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 实例属性
 
 ### bottomSheetSize
 
-The [Size] of the [Scaffold]'s [BottomSheet].
+[Scaffold] 的 [BottomSheet] 的 [Size]。
 
-If the [Scaffold] is not currently showing a [BottomSheet], this will be [Size.zero].
+如果 [Scaffold] 当前没有显示 [BottomSheet]，此值将为 [Size.zero]。
 
 ### contentBottom
 
-The vertical distance from the Scaffold's origin to the bottom of [Scaffold.body].
+从 Scaffold 的原点到 [Scaffold.body] 底部的垂直距离。
 
-This is useful in a [FloatingActionButtonLocation] designed to place the [FloatingActionButton] at the bottom of the screen, while keeping it above the [BottomSheet], the [Scaffold.bottomNavigationBar], or the keyboard.
+这在用于将 [FloatingActionButton] 放置在屏幕底部、同时使其保持在 [BottomSheet]、[Scaffold.bottomNavigationBar] 或键盘上方的 [FloatingActionButtonLocation] 中很有用。
 
-The [Scaffold.body] is laid out with respect to [minInsets] already. This means that a [FloatingActionButtonLocation] does not need to factor in [EdgeInsets.bottom] of [minInsets] when aligning a [FloatingActionButton] to [contentBottom].
+[Scaffold.body] 的布局已经考虑了 [minInsets]。这意味着 [FloatingActionButtonLocation] 在将 [FloatingActionButton] 与 [contentBottom] 对齐时，无需再考虑 [minInsets] 的 [EdgeInsets.bottom]。
 
 ### contentTop
 
-The vertical distance from the [Scaffold]'s origin to the top of [Scaffold.body].
+从 [Scaffold] 的原点到 [Scaffold.body] 顶部的垂直距离。
 
-This is useful in a [FloatingActionButtonLocation] designed to place the [FloatingActionButton] at the top of the screen, while keeping it below the [Scaffold.appBar].
+这在用于将 [FloatingActionButton] 放置在屏幕顶部、同时使其保持在 [Scaffold.appBar] 下方的 [FloatingActionButtonLocation] 中很有用。
 
-The [Scaffold.body] is laid out with respect to [minInsets] already. This means that a [FloatingActionButtonLocation] does not need to factor in [EdgeInsets.top] of [minInsets] when aligning a [FloatingActionButton] to [contentTop].
+[Scaffold.body] 的布局已经考虑了 [minInsets]。这意味着 [FloatingActionButtonLocation] 在将 [FloatingActionButton] 与 [contentTop] 对齐时，无需再考虑 [minInsets] 的 [EdgeInsets.top]。
 
 ### floatingActionButtonSize
 
-The [Size] of [Scaffold.floatingActionButton].
+[Scaffold.floatingActionButton] 的 [Size]。
 
-If [Scaffold.floatingActionButton] is null, this will be [Size.zero].
+如果 [Scaffold.floatingActionButton] 为 null，此值将为 [Size.zero]。
 
 ### materialBannerSize
 
-The [Size] of the [Scaffold]'s [MaterialBanner].
+[Scaffold] 的 [MaterialBanner] 的 [Size]。
 
-If the [Scaffold] is not showing a [MaterialBanner], this will be [Size.zero].
+如果 [Scaffold] 没有显示 [MaterialBanner]，此值将为 [Size.zero]。
 
 ### minInsets
 
-The minimum padding to inset the [FloatingActionButton] by for it to remain visible.
+为使 [FloatingActionButton] 保持可见而需要施加的最小内边距。
 
-This value is the result of calling [MediaQueryData.padding] in the [Scaffold]'s [BuildContext], and is useful for insetting the [FloatingActionButton] to avoid features like the system status bar or the keyboard.
+此值是在 [Scaffold] 的 [BuildContext] 中调用 [MediaQueryData.padding] 的结果，可用于为 [FloatingActionButton] 添加内边距，以避开系统状态栏或键盘之类的特性。
 
-If [Scaffold.resizeToAvoidBottomInset] is set to false, [EdgeInsets.bottom] of [minInsets] will be 0.0.
+如果 [Scaffold.resizeToAvoidBottomInset] 设置为 false，[minInsets] 的 [EdgeInsets.bottom] 将为 0.0。
 
 ### minViewPadding
 
-The minimum padding to inset interactive elements to be within a safe, un-obscured space.
+为使交互元素处于安全、不受遮挡的空间内所需的最小内边距。
 
-This value reflects the [MediaQueryData.viewPadding] of the [Scaffold]'s [BuildContext] when [Scaffold.resizeToAvoidBottomInset] is false or and the [MediaQueryData.viewInsets] > 0.0. This helps distinguish between different types of obstructions on the screen, such as software keyboards and physical device notches.
+当 [Scaffold.resizeToAvoidBottomInset] 为 false，或 [MediaQueryData.viewInsets] 大于 0.0 时，此值反映 [Scaffold] 的 [BuildContext] 的 [MediaQueryData.viewPadding]。这有助于区分屏幕上不同类型的遮挡物，例如软件键盘和设备物理刘海。
 
 ### scaffoldSize
 
-The [Size] of the whole [Scaffold].
+整个 [Scaffold] 的 [Size]。
 
-If the [Size] of the [Scaffold]'s contents is modified by values such as [Scaffold.resizeToAvoidBottomInset] or the keyboard opening, then the [scaffoldSize] will not reflect those changes.
+如果 [Scaffold] 内容的 [Size] 因诸如 [Scaffold.resizeToAvoidBottomInset] 或键盘弹出等取值而改变，[scaffoldSize] 不会反映这些变化。
 
-This means that [FloatingActionButtonLocation]s designed to reposition the [FloatingActionButton] based on events such as the keyboard popping up should use [minInsets] to make sure that the [FloatingActionButton] is inset by enough to remain visible.
+这意味着，若 [FloatingActionButtonLocation] 设计为根据键盘弹出等事件重新定位 [FloatingActionButton]，应使用 [minInsets] 以确保 [FloatingActionButton] 有足够的内边距以保持可见。
 
-See [minInsets] and [MediaQueryData.padding] for more information on the appropriate insets to apply.
+有关应施加的合适内边距的更多信息，请参阅 [minInsets] 和 [MediaQueryData.padding]。
 
 ### snackBarSize
 
-The [Size] of the [Scaffold]'s [SnackBar].
+[Scaffold] 的 [SnackBar] 的 [Size]。
 
-If the [Scaffold] is not showing a [SnackBar], this will be [Size.zero].
+如果 [Scaffold] 没有显示 [SnackBar]，此值将为 [Size.zero]。
 
 ### textDirection
 
-The [TextDirection] of the [Scaffold]'s [BuildContext].
+[Scaffold] 的 [BuildContext] 的 [TextDirection]。

@@ -3,17 +3,17 @@ title: SliderTickMarkShape
 slug: SliderTickMarkShape-class
 ---
 
-Base class for [Slider] tick mark shapes.
+[Slider] 刻度标记形状的基类。
 
-Create a subclass of this if you would like a custom slider tick mark shape.
+如果需要自定义滑块刻度标记形状，请创建此类的子类。
 
-The tick mark painting can be skipped by specifying [noTickMark] for [SliderThemeData.tickMarkShape].
+可以为 [SliderThemeData.tickMarkShape] 指定 [noTickMark] 来跳过刻度标记的绘制。
 
-See also:
+另请参阅：
 
-- [RoundSliderTickMarkShape], which is the default [Slider]'s tick mark shape that paints a solid circle.
-- [SliderTrackShape], which can be used to create custom shapes for the [Slider]'s track.
-- [SliderComponentShape], which can be used to create custom shapes for the [Slider]'s thumb, overlay, and value indicator and the [RangeSlider]'s overlay.
+- [RoundSliderTickMarkShape]，[Slider] 的默认刻度标记形状，绘制为一个实心圆。
+- [SliderTrackShape]，可用于为 [Slider] 的轨道创建自定义形状。
+- [SliderComponentShape]，可用于为 [Slider] 的滑块、光晕（overlay）和数值指示器，以及 [RangeSlider] 的光晕创建自定义形状。
 
 ## 构造函数
 
@@ -23,17 +23,17 @@ See also:
 const SliderTickMarkShape()
 ```
 
-This abstract const constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+这个抽象的 const 构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 静态属性
 
 ### noTickMark
 
-Special instance of [SliderTickMarkShape] to skip the tick mark painting.
+[SliderTickMarkShape] 的一个特殊实例，用于跳过刻度标记的绘制。
 
-See also:
+另请参阅：
 
-- [SliderThemeData.tickMarkShape], which is the shape that the [Slider] uses when painting tick marks.
+- [SliderThemeData.tickMarkShape]，[Slider] 绘制刻度标记时使用的形状。
 
 ## 实例方法
 
@@ -46,14 +46,14 @@ Size getPreferredSize({
 })
 ```
 
-Returns the preferred size of the shape.
+返回该形状的首选尺寸。
 
-It is used to help position the tick marks within the slider.
+用于帮助确定刻度标记在滑块内的位置。
 
 {@macro material_ui.SliderComponentShape.paint.sliderTheme}
 
 {@template material_ui.SliderTickMarkShape.getPreferredSize.isEnabled}
-The `isEnabled` argument is false when [Slider.onChanged] is null and true otherwise. When true, the slider will respond to input.
+当 [Slider.onChanged] 为空时，`isEnabled` 参数为 false，否则为 true。为 true 时，滑块会响应输入。
 {@endtemplate}
 
 ### paint
@@ -71,7 +71,7 @@ void paint(
 })
 ```
 
-Paints the slider track.
+绘制滑块轨道。
 
 {@macro material_ui.SliderComponentShape.paint.context}
 
@@ -85,4 +85,4 @@ Paints the slider track.
 
 {@macro material_ui.SliderTickMarkShape.getPreferredSize.isEnabled}
 
-The `textDirection` argument can be used to determine how the tick marks are painting depending on whether they are on an active track segment or not. The track segment between the start of the slider and the thumb is the active track segment. The track segment between the thumb and the end of the slider is the inactive track segment. In LTR text direction, the start of the slider is on the left, and in RTL text direction, the start of the slider is on the right.
+`textDirection` 参数可用于确定刻度标记的绘制方式，具体取决于它们是否位于活动轨道段上。[Slider] 起始位置与滑块之间的轨道段是活动轨道段，滑块与 [Slider] 结束位置之间的轨道段是非活动轨道段。在从左到右（LTR）的文本方向下，[Slider] 的起始位置在左侧；在从右到左（RTL）的文本方向下，[Slider] 的起始位置在右侧。

@@ -11,15 +11,15 @@ slug: ExpansionTileController-typedef
 typedef ExpansionTileController = ExpansibleController
 ```
 
-Enables control over a single [ExpansionTile]'s expanded/collapsed state.
+用于控制单个 [ExpansionTile] 的展开/折叠状态。
 
-It can be useful to expand or collapse an [ExpansionTile] programmatically, for example to reconfigure an existing expansion tile based on a system event. To do so, create an [ExpansionTile] with an [ExpansionTileController] that's owned by a stateful widget or look up the tile's automatically created [ExpansionTileController] with [ExpansibleController.of].
+以编程方式展开或折叠 [ExpansionTile] 会很有用，例如根据系统事件重新配置已有的 ExpansionTile。要实现这一点，可以创建一个 [ExpansionTile]，并为其指定一个由有状态组件持有的 [ExpansionTileController]，或者使用 [ExpansibleController.of] 查找该 tile 自动创建的 [ExpansionTileController]。
 
 <callout-box>
 
-Typical usage of the [ExpansibleController.of] function is to call it from within the `build` method of a descendant of an [ExpansionTile].
+[ExpansibleController.of] 函数的典型用法是在 [ExpansionTile] 的后代组件的 `build` 方法中调用它。
 
-When the [ExpansionTile] is actually created in the same `build` function as the callback that refers to the controller, then the `context` argument to the `build` function can't be used to find the [ExpansionTileController] (since it's "above" the widget being returned in the widget tree). In cases like that you can add a [Builder] widget, which provides a new scope with a [BuildContext] that is "under" the [ExpansionTile]:
+当 [ExpansionTile] 与引用该控制器的回调是在同一个 `build` 函数中创建时，`build` 函数的 `context` 参数就无法用来查找 [ExpansionTileController]（因为它在组件树中位于被返回组件的"上方"）。遇到这种情况，可以添加一个 [Builder] 组件，它会提供一个新的作用域，其 [BuildContext] 位于 [ExpansionTile] 的"下方"：
 
 {@macro material_ui.dartpad_guide}
 
@@ -27,8 +27,8 @@ When the [ExpansionTile] is actually created in the same `build` function as the
 
 </callout-box>
 
-A more efficient solution is to split your build function into several widgets. This introduces a new context from which you can obtain the [ExpansionTileController]. With this approach you would have an outer widget that creates the [ExpansionTile] populated by instances of your new inner widgets, and then in these inner widgets you would use `ExpansionTileController.of`.
+更高效的解决方案是将 build 函数拆分成多个组件。这样会引入一个新的上下文，可以从中获取 [ExpansionTileController]。采用这种方式时，会有一个外层组件负责创建 [ExpansionTile]，并在其中填充新的内层组件实例，然后在这些内层组件中使用 `ExpansionTileController.of`。
 
-The [ExpansibleController.expand] and [ExpansibleController.collapse] methods cause the [ExpansionTile] to rebuild, so they may not be called from a build method.
+[ExpansibleController.expand] 和 [ExpansibleController.collapse] 方法会导致 [ExpansionTile] 重建，因此不能在 build 方法中调用它们。
 
-Remember to dispose of the [ExpansionTileController] when it is no longer needed. This will ensure we discard any resources used by the object.
+当不再需要 [ExpansionTileController] 时，请记得释放它。这能确保丢弃该对象所使用的所有资源。

@@ -3,7 +3,7 @@ title: DateUtils
 slug: DateUtils-class
 ---
 
-Utility functions for working with dates.
+用于处理日期的实用工具函数。
 
 ## 静态方法
 
@@ -14,7 +14,7 @@ DateTime addDaysToDate(DateTime date, int days)
 ```
 
 {@template material_ui.date.addDaysToDate}
-Returns a [DateTime] with the added number of days and time set to midnight.
+返回一个增加了指定天数、时间设为午夜的 [DateTime]。
 {@endtemplate}
 
 ### addMonthsToMonthDate
@@ -24,16 +24,16 @@ DateTime addMonthsToMonthDate(DateTime monthDate, int monthsToAdd)
 ```
 
 {@template material_ui.date.addMonthsToMonthDate}
-Returns a [DateTime] that is [monthDate] with the added number of months and the day set to 1 and time set to midnight.
+返回一个 [DateTime]，它是在 [monthDate] 的基础上增加指定月数，日设为 1，时间设为午夜后的结果。
 
-For example:
+例如：
 
 ```dart
 DateTime date = DateTime(2019, 1, 15);
 DateTime futureDate = DateUtils.addMonthsToMonthDate(date, 3);
 ```
 
-`date` would be January 15, 2019. `futureDate` would be April 1, 2019 since it adds 3 months.
+`date` 为 2019 年 1 月 15 日。由于增加了 3 个月，`futureDate` 为 2019 年 4 月 1 日。
 {@endtemplate}
 
 ### dateOnly
@@ -43,7 +43,7 @@ DateTime dateOnly(DateTime date)
 ```
 
 {@template material_ui.date.dateOnly}
-Returns a [DateTime] with the date of the original, but time set to midnight.
+返回一个 [DateTime]，日期与原始值相同，但时间设为午夜。
 {@endtemplate}
 
 ### datesOnly
@@ -53,11 +53,11 @@ DateTimeRange datesOnly(DateTimeRange range)
 ```
 
 {@template material_ui.date.datesOnly}
-Returns a [DateTimeRange] with the dates of the original, but with times set to midnight.
+返回一个 [DateTimeRange]，日期与原始值相同，但时间均设为午夜。
 
-See also:
+另请参阅：
 
-- [dateOnly], which does the same thing for a single date.
+- [dateOnly]，对单个日期执行相同的操作。
   {@endtemplate}
 
 ### firstDayOffset
@@ -71,25 +71,25 @@ int firstDayOffset(
 ```
 
 {@template material_ui.date.firstDayOffset}
-Computes the offset from the first day of the week that the first day of the [month] falls on.
+计算 [month] 的第一天相对于该周第一天的偏移量。
 
-For example, September 1, 2017 falls on a Friday, which in the calendar localized for United States English appears as:
+例如，2017 年 9 月 1 日是星期五，在针对美国英语本地化的日历中显示为：
 
 S M T W T F S _ _ _ _ _ 1 2
 
-The offset for the first day of the months is the number of leading blanks in the calendar, i.e. 5.
+月份第一天的偏移量即为日历中前导空白的数量，即 5。
 
-The same date localized for the Russian calendar has a different offset, because the first day of week is Monday rather than Sunday:
+同一日期在俄语日历本地化下的偏移量不同，因为该地区一周的第一天是星期一而非星期日：
 
 M T W T F S S _ _ _ _ 1 2 3
 
-So the offset is 4, rather than 5.
+因此偏移量为 4，而不是 5。
 
-This code consolidates the following:
+这段代码整合了以下内容：
 
-- [DateTime.weekday] provides a 1-based index into days of week, with 1 falling on Monday.
-- [MaterialLocalizations.firstDayOfWeekIndex] provides a 0-based index into the [MaterialLocalizations.narrowWeekdays] list.
-- [MaterialLocalizations.narrowWeekdays] list provides localized names of days of week, always starting with Sunday and ending with Saturday.
+- [DateTime.weekday] 提供了一个从 1 开始的星期索引，其中 1 表示星期一。
+- [MaterialLocalizations.firstDayOfWeekIndex] 提供了一个从 0 开始的索引，指向 [MaterialLocalizations.narrowWeekdays] 列表。
+- [MaterialLocalizations.narrowWeekdays] 列表提供了本地化的星期名称，始终从星期日开始，到星期六结束。
   {@endtemplate}
 
 ### getDaysInMonth
@@ -99,9 +99,9 @@ int getDaysInMonth(int year, int month)
 ```
 
 {@template material_ui.date.getDaysInMonth}
-Returns the number of days in a month, according to the proleptic Gregorian calendar.
+根据外推公历（proleptic Gregorian calendar），返回某个月的天数。
 
-This applies the leap year logic introduced by the Gregorian reforms of 1582. It will not give valid results for dates prior to that time.
+此计算采用了 1582 年公历改革引入的闰年规则。对于该时间之前的日期，结果将不准确。
 {@endtemplate}
 
 ### isSameDay
@@ -111,7 +111,7 @@ bool isSameDay(DateTime? dateA, DateTime? dateB)
 ```
 
 {@template material_ui.date.isSameDay}
-Returns true if the two [DateTime] objects have the same day, month, and year, or are both null.
+如果两个 [DateTime] 对象的日、月、年都相同，或两者都为空，则返回 true。
 {@endtemplate}
 
 ### isSameMonth
@@ -121,7 +121,7 @@ bool isSameMonth(DateTime? dateA, DateTime? dateB)
 ```
 
 {@template material_ui.date.isSameMonth}
-Returns true if the two [DateTime] objects have the same month and year, or are both null.
+如果两个 [DateTime] 对象的月和年都相同，或两者都为空，则返回 true。
 {@endtemplate}
 
 ### monthDelta
@@ -131,9 +131,9 @@ int monthDelta(DateTime startDate, DateTime endDate)
 ```
 
 {@template material_ui.date.monthDelta}
-Determines the number of months between two [DateTime] objects.
+确定两个 [DateTime] 对象之间相差的月数。
 
-For example:
+例如：
 
 ```dart
 DateTime date1 = DateTime(2019, 6, 15);
@@ -141,5 +141,5 @@ DateTime date2 = DateTime(2020, 1, 15);
 int delta = DateUtils.monthDelta(date1, date2);
 ```
 
-The value for `delta` would be `7`.
+`delta` 的值为 `7`。
 {@endtemplate}

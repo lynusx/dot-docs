@@ -3,21 +3,21 @@ title: DatePickerMode
 slug: DatePickerMode-enum
 ---
 
-Initial display of a calendar date picker.
+日历日期选择器的初始显示方式。
 
-Either a grid of available years or a monthly calendar.
+可以是年份网格，也可以是月历。
 
-See also:
+另请参阅：
 
-- [showDatePicker], which shows a dialog that contains a Material Design date picker.
-- [CalendarDatePicker], widget which implements the Material Design date picker.
+- [showDatePicker]，显示一个包含 Material Design 日期选择器的对话框。
+- [CalendarDatePicker]，实现 Material Design 日期选择器的组件。
 
 ## 枚举值
 
 ### day
 
-Choosing a month and day.
+选择月份和日期。
 
 ### year
 
-Choosing a year.
+选择年份。

@@ -3,18 +3,18 @@ title: RoundRangeSliderTickMarkShape
 slug: RoundRangeSliderTickMarkShape-class
 ---
 
-The default shape of each [RangeSlider] tick mark.
+每个 [RangeSlider] 刻度线的默认形状。
 
-Tick marks are only displayed if the slider is discrete, which can be done by setting the [RangeSlider.divisions] to an integer value.
+只有当滑块为离散型时才会显示刻度线,可通过将 [RangeSlider.divisions] 设为一个整数值来实现。
 
-It paints a solid circle, centered on the track. The color is determined by the [Slider]'s enabled state and track's active states. These colors are defined in: [SliderThemeData.activeTrackColor], [SliderThemeData.inactiveTrackColor], [SliderThemeData.disabledActiveTrackColor], [SliderThemeData.disabledInactiveTrackColor].
+它会绘制一个实心圆,以轨道为中心。颜色由 [Slider] 的启用状态和轨道的激活状态决定。这些颜色定义在: [SliderThemeData.activeTrackColor]、[SliderThemeData.inactiveTrackColor]、[SliderThemeData.disabledActiveTrackColor]、[SliderThemeData.disabledInactiveTrackColor]。
 
-![A slider widget, consisting of 5 divisions and showing the round range slider tick mark shape.](https://flutter.github.io/assets-for-api-docs/assets/material/round_range_slider_tick_mark_shape.png)
+![一个由 5 个分区组成、展示圆形范围滑块刻度线形状的滑块组件。](https://flutter.github.io/assets-for-api-docs/assets/material/round_range_slider_tick_mark_shape.png)
 
-See also:
+另请参阅:
 
-- [RangeSlider], which includes tick marks defined by this shape.
-- [SliderTheme], which can be used to configure the tick mark shape of all sliders in a widget subtree.
+- [RangeSlider],其刻度线由此形状定义。
+- [SliderTheme],可用于配置组件子树中所有滑块的刻度线形状。
 
 ## 构造函数
 
@@ -24,12 +24,12 @@ See also:
 const RoundRangeSliderTickMarkShape({double? tickMarkRadius})
 ```
 
-Create a range slider tick mark that draws a circle.
+创建一个绘制圆形的范围滑块刻度线。
 
 ## 实例属性
 
 ### tickMarkRadius
 
-The preferred radius of the round tick mark.
+圆形刻度线的首选半径。
 
-If it is not provided, then 1/4 of the [SliderThemeData.trackHeight] is used.
+如果未提供该值,则使用 [SliderThemeData.trackHeight] 的 1/4。

@@ -3,22 +3,22 @@ title: LinearProgressIndicator
 slug: LinearProgressIndicator-class
 ---
 
-A Material Design linear progress indicator, also known as a progress bar.
+Material Design 风格的线性进度指示器，也称为进度条。
 
-Learn more about [LinearProgressIndicator] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=O-rhXZLtpv0).
+可在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=O-rhXZLtpv0)了解 [LinearProgressIndicator] 的更多信息。
 
-A widget that shows progress along a line. There are two kinds of linear progress indicators:
+一个沿直线显示进度的组件。线性进度指示器分为两种：
 
-- _Determinate_. Determinate progress indicators have a specific value at each point in time, and the value should increase monotonically from 0.0 to 1.0, at which time the indicator is complete. To create a determinate progress indicator, use a non-null [value] between 0.0 and 1.0.
-- _Indeterminate_. Indeterminate progress indicators do not have a specific value at each point in time and instead indicate that progress is being made without indicating how much progress remains. To create an indeterminate progress indicator, use a null [value].
+- _确定型_。确定型进度指示器在每个时间点都有一个具体的值，该值应从 0.0 单调递增至 1.0，此时表示进度完成。要创建确定型进度指示器，请使用一个介于 0.0 到 1.0 之间的非空 [value]。
+- _不确定型_。不确定型进度指示器在每个时间点都没有具体的值，而只是表示进度正在进行中，但不表明还剩多少进度。要创建不确定型进度指示器，请将 [value] 设为空。
 
-The indicator line is displayed with [valueColor], an animated value. To specify a constant color value use: `AlwaysStoppedAnimation<Color>(color)`.
+指示器线条通过 [valueColor]（一个动画值）显示。要指定恒定颜色值，可使用：`AlwaysStoppedAnimation<Color>(color)`。
 
-The minimum height of the indicator can be specified using [minHeight]. The indicator can be made taller by wrapping the widget with a [SizedBox].
+可以使用 [minHeight] 指定指示器的最小高度。可以通过用 [SizedBox] 包裹该组件来使指示器更高。
 
 <callout-box>
 
-This example showcases determinate and indeterminate [LinearProgressIndicator]s. The [LinearProgressIndicator]s will use the ![updated Material 3 Design appearance](https://m3.material.io/components/progress-indicators/overview) when setting the [LinearProgressIndicator.year2023] flag to false.
+此示例展示了确定型和不确定型 [LinearProgressIndicator]。当将 [LinearProgressIndicator.year2023] 标志设置为 false 时，[LinearProgressIndicator] 会采用[更新后的 Material 3 设计外观](https://m3.material.io/components/progress-indicators/overview)。
 
 {@macro material_ui.dartpad_guide}
 
@@ -28,7 +28,7 @@ This example showcases determinate and indeterminate [LinearProgressIndicator]s.
 
 <callout-box>
 
-This sample shows the creation of a [LinearProgressIndicator] with a changing value. When toggling the switch, [LinearProgressIndicator] uses a determinate value. As described in: https://m3.material.io/components/progress-indicators/overview
+此示例展示了如何创建一个值不断变化的 [LinearProgressIndicator]。切换开关时，[LinearProgressIndicator] 会使用确定型的值。具体说明参见：https://m3.material.io/components/progress-indicators/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -38,12 +38,12 @@ This sample shows the creation of a [LinearProgressIndicator] with a changing va
 
 {@macro material_ui.ProgressIndicator.AnimationSynchronization}
 
-See the documentation of [CircularProgressIndicator] for an example on this topic.
+有关这一主题的示例，请参阅 [CircularProgressIndicator] 的文档。
 
-See also:
+另请参阅：
 
-- [CircularProgressIndicator], which shows progress along a circular arc.
-- [RefreshIndicator], which automatically displays a [CircularProgressIndicator] when the underlying vertical scrollable is overscrolled.
+- [CircularProgressIndicator]，沿圆弧显示进度。
+- [RefreshIndicator]，当底层的垂直可滚动组件被过度滚动时，会自动显示一个 [CircularProgressIndicator]。
 - <https://material.io/design/components/progress-indicators.html#linear-progress-indicators>
 
 ## 构造函数
@@ -69,7 +69,7 @@ const LinearProgressIndicator({
 })
 ```
 
-Creates a linear progress indicator.
+创建一个线性进度指示器。
 
 {@macro material_ui.ProgressIndicator.ProgressIndicator}
 
@@ -77,86 +77,86 @@ Creates a linear progress indicator.
 
 ### defaultAnimationDuration
 
-The default duration for one full cycle of the indeterminate animation.
+不确定型动画完成一个完整周期所需的默认持续时间。
 
-This duration is used when the widget creates its own [AnimationController] because no [controller] was provided, either directly or through a [ProgressIndicatorTheme].
+当组件因为没有（直接或通过 [ProgressIndicatorTheme]）提供 [controller] 而创建自己的 [AnimationController] 时，会使用此持续时间。
 
 ## 实例属性
 
 ### backgroundColor
 
 override
-no setter
+无设置器
 {@template material_ui.LinearProgressIndicator.trackColor}
-Color of the track being filled by the linear indicator.
+线性指示器所填充的轨道的颜色。
 
-If [LinearProgressIndicator.backgroundColor] is null then the ambient [ProgressIndicatorThemeData.linearTrackColor] will be used. If that is null, then the ambient theme's [ColorScheme.background] will be used to draw the track.
+如果 [LinearProgressIndicator.backgroundColor] 为空，则使用环境中的 [ProgressIndicatorThemeData.linearTrackColor]。如果该值也为空，则使用环境主题的 [ColorScheme.background] 来绘制轨道。
 {@endtemplate}
 
 ### borderRadius
 
-The border radius of both the indicator and the track.
+指示器和轨道两者的边框圆角半径。
 
-If null, then the [ProgressIndicatorThemeData.borderRadius] will be used. If that is also null, then defaults to radius of 2, which produces a rounded shape with a rounded indicator. If [ThemeData.useMaterial3] is false, then defaults to [BorderRadius.zero], which produces a rectangular shape with a rectangular indicator.
+如果为空，则使用 [ProgressIndicatorThemeData.borderRadius]。如果该值也为空，则默认半径为 2，呈现为圆角形状和圆角指示器。如果 [ThemeData.useMaterial3] 为 false，则默认为 [BorderRadius.zero]，呈现为矩形形状和矩形指示器。
 
 ### controller
 
 {@template material_ui.ProgressIndicator.controller}
-An optional [AnimationController] that controls the animation of this indeterminate progress indicator.
+一个可选的 [AnimationController]，用于控制此不确定型进度指示器的动画。
 
-This controller is only used when the indicator is indeterminate (i.e., when [value] is null). If this property is non-null, [value] must be null.
+此控制器仅在指示器为不确定型时使用（即 [value] 为空时）。如果此属性非空，则 [value] 必须为空。
 
-The controller's value is expected to be a linear progression from 0.0 to 1.0, which represents one full cycle of the indeterminate animation.
+该控制器的值应当是从 0.0 到 1.0 的线性递进，表示不确定型动画的一个完整周期。
 
-If this controller is null (and [value] is also null), the widget will look for a [ProgressIndicatorThemeData.controller]. If that is also null, the widget will create and manage its own internal [AnimationController] to drive the default indeterminate animation.
+如果此控制器为空（且 [value] 也为空），则组件会查找 [ProgressIndicatorThemeData.controller]。如果该值也为空，则组件会创建并管理自己的内部 [AnimationController]，以驱动默认的不确定型动画。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [LinearProgressIndicator.defaultAnimationDuration], default duration for one full cycle of the indeterminate animation.
+- [LinearProgressIndicator.defaultAnimationDuration]，不确定型动画完成一个完整周期的默认持续时间。
 
 ### minHeight
 
 {@template material_ui.LinearProgressIndicator.minHeight}
-The minimum height of the line used to draw the linear indicator.
+用于绘制线性指示器的线条的最小高度。
 
-If [LinearProgressIndicator.minHeight] is null then it will use the ambient [ProgressIndicatorThemeData.linearMinHeight]. If that is null it will use 4dp.
+如果 [LinearProgressIndicator.minHeight] 为空，则使用环境中的 [ProgressIndicatorThemeData.linearMinHeight]。如果该值也为空，则使用 4dp。
 {@endtemplate}
 
 ### stopIndicatorColor
 
-The color of the stop indicator.
+停止指示器的颜色。
 
-If [year2023] is true or [ThemeData.useMaterial3] is false, then no stop indicator will be drawn.
+如果 [year2023] 为 true 或 [ThemeData.useMaterial3] 为 false，则不会绘制停止指示器。
 
-If null, then the [ProgressIndicatorThemeData.stopIndicatorColor] will be used. If that is null, then the [ColorScheme.primary] will be used.
+如果为空，则使用 [ProgressIndicatorThemeData.stopIndicatorColor]。如果该值也为空，则使用 [ColorScheme.primary]。
 
 ### stopIndicatorRadius
 
-The radius of the stop indicator.
+停止指示器的半径。
 
-If [year2023] is true or [ThemeData.useMaterial3] is false, then no stop indicator will be drawn.
+如果 [year2023] 为 true 或 [ThemeData.useMaterial3] 为 false，则不会绘制停止指示器。
 
-Set [stopIndicatorRadius] to 0 to hide the stop indicator.
+将 [stopIndicatorRadius] 设置为 0 可隐藏停止指示器。
 
-If null, then the [ProgressIndicatorThemeData.stopIndicatorRadius] will be used. If that is null, then defaults to 2.
+如果为空，则使用 [ProgressIndicatorThemeData.stopIndicatorRadius]。如果该值也为空，则默认为 2。
 
 ### trackGap
 
-The gap between the indicator and the track.
+指示器与轨道之间的间距。
 
-If [year2023] is true or [ThemeData.useMaterial3] is false, then no track gap will be drawn.
+如果 [year2023] 为 true 或 [ThemeData.useMaterial3] 为 false，则不会绘制轨道间距。
 
-Set [trackGap] to 0 to hide the track gap.
+将 [trackGap] 设置为 0 可隐藏轨道间距。
 
-If null, then the [ProgressIndicatorThemeData.trackGap] will be used. If that is null, then defaults to 4.
+如果为空，则使用 [ProgressIndicatorThemeData.trackGap]。如果该值也为空，则默认为 4。
 
 ### year2023
 
-When true, the [LinearProgressIndicator] will use the 2023 Material Design 3 appearance.
+如果为 true，则 [LinearProgressIndicator] 会使用 2023 版 Material Design 3 外观。
 
-If null, then the [ProgressIndicatorThemeData.year2023] will be used. If that is null, then defaults to true.
+如果为空，则使用 [ProgressIndicatorThemeData.year2023]。如果该值也为空，则默认为 true。
 
-If this is set to false, the [LinearProgressIndicator] will use the latest Material Design 3 appearance, which was introduced in December 2023.
+如果将此项设置为 false，则 [LinearProgressIndicator] 会使用 2023 年 12 月推出的最新 Material Design 3 外观。
 
-If [ThemeData.useMaterial3] is false, then this property is ignored.
+如果 [ThemeData.useMaterial3] 为 false，则忽略此属性。

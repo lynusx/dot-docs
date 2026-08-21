@@ -3,23 +3,23 @@ title: Typography
 slug: Typography-class
 ---
 
-The color and geometry [TextTheme]s for Material apps.
+用于 Material 应用的一组颜色与几何属性 [TextTheme]。
 
-The text theme provided by the overall [Theme], [ThemeData.textTheme], is based on the current locale's [MaterialLocalizations.scriptCategory] and is created by merging a color text theme - [black] for [Brightness.light] themes and [white] for [Brightness.dark] themes - and a geometry text theme, one of [englishLike], [dense], or [tall], depending on the locale.
+整体 [Theme] 提供的文本主题 [ThemeData.textTheme] 基于当前语言环境的 [MaterialLocalizations.scriptCategory]，通过合并一个颜色文本主题（[Brightness.light] 主题使用 [black]，[Brightness.dark] 主题使用 [white]）与一个几何文本主题（根据语言环境从 [englishLike]、[dense] 或 [tall] 中选取）来创建。
 
-To lookup the localized text theme use `Theme.of(context).textTheme`.
+要查找本地化的文本主题，请使用 `Theme.of(context).textTheme`。
 
-The color text themes are [blackMountainView], [whiteMountainView], [blackCupertino], and [whiteCupertino]. The Mountain View theme [TextStyle]s are based on the Roboto fonts as used on Android. The Cupertino themes are based on the [San Francisco font](https://developer.apple.com/design/human-interface-guidelines/typography/) fonts as used by Apple on iOS.
+颜色文本主题包括 [blackMountainView]、[whiteMountainView]、[blackCupertino] 和 [whiteCupertino]。Mountain View 主题的 [TextStyle] 基于 Android 上使用的 Roboto 字体。Cupertino 主题基于苹果在 iOS 上使用的 [San Francisco 字体](https://developer.apple.com/design/human-interface-guidelines/typography/)。
 
-Two sets of geometry themes are provided: 2014 and 2018. The 2014 themes correspond to the original version of the Material Design spec and are the defaults. The 2018 themes correspond the second iteration of the specification and feature different font sizes, font weights, and letter spacing values.
+提供了两套几何主题：2014 版和 2018 版。2014 版对应 Material Design 规范的原始版本，是默认使用的版本。2018 版对应该规范的第二次迭代，采用了不同的字体大小、字重和字间距取值。
 
-By default, [ThemeData.typography] is `Typography.material2014(platform: platform)` which uses [englishLike2014], [dense2014] and [tall2014]. To use the 2018 text theme geometries, specify a value using the [Typography.material2018] constructor:
+默认情况下，[ThemeData.typography] 为 `Typography.material2014(platform: platform)`，使用的是 [englishLike2014]、[dense2014] 和 [tall2014]。要使用 2018 版文本主题的几何属性，可以通过 [Typography.material2018] 构造函数指定一个值：
 
 ```dart
 typography: Typography.material2018(platform: platform)
 ```
 
-See also:
+另请参阅：
 
 - <https://material.io/design/typography/>
 - <https://m3.material.io/styles/typography>
@@ -39,9 +39,9 @@ Typography({
 })
 ```
 
-Creates a typography instance.
+创建一个 typography 实例。
 
-This constructor is identical to [Typography.material2018].
+此构造函数与 [Typography.material2018] 完全相同。
 
 ### material2014
 
@@ -56,11 +56,11 @@ Typography.material2014({
 })
 ```
 
-Creates a typography instance using Material Design's 2014 defaults.
+使用 Material Design 的 2014 版默认值创建一个 typography 实例。
 
-If [platform] is [TargetPlatform.iOS] or [TargetPlatform.macOS], the default values for [black] and [white] are [blackCupertino] and [whiteCupertino] respectively. Otherwise they are [blackMountainView] and [whiteMountainView]. If [platform] is null then both [black] and [white] must be specified.
+如果 [platform] 为 [TargetPlatform.iOS] 或 [TargetPlatform.macOS]，则 [black] 和 [white] 的默认值分别为 [blackCupertino] 和 [whiteCupertino]。否则为 [blackMountainView] 和 [whiteMountainView]。如果 [platform] 为 null，则必须同时指定 [black] 和 [white]。
 
-The default values for [englishLike], [dense], and [tall] are [englishLike2014], [dense2014], and [tall2014].
+[englishLike]、[dense] 和 [tall] 的默认值分别为 [englishLike2014]、[dense2014] 和 [tall2014]。
 
 ### material2018
 
@@ -75,11 +75,11 @@ Typography.material2018({
 })
 ```
 
-Creates a typography instance using Material Design's 2018 defaults.
+使用 Material Design 的 2018 版默认值创建一个 typography 实例。
 
-If [platform] is [TargetPlatform.iOS] or [TargetPlatform.macOS], the default values for [black] and [white] are [blackCupertino] and [whiteCupertino] respectively. Otherwise they are [blackMountainView] and [whiteMountainView]. If [platform] is null then both [black] and [white] must be specified.
+如果 [platform] 为 [TargetPlatform.iOS] 或 [TargetPlatform.macOS]，则 [black] 和 [white] 的默认值分别为 [blackCupertino] 和 [whiteCupertino]。否则为 [blackMountainView] 和 [whiteMountainView]。如果 [platform] 为 null，则必须同时指定 [black] 和 [white]。
 
-The default values for [englishLike], [dense], and [tall] are [englishLike2018], [dense2018], and [tall2018].
+[englishLike]、[dense] 和 [tall] 的默认值分别为 [englishLike2018]、[dense2018] 和 [tall2018]。
 
 ### material2021
 
@@ -95,13 +95,13 @@ Typography.material2021({
 })
 ```
 
-Creates a typography instance using Material Design 3 2021 defaults.
+使用 Material Design 3 的 2021 版默认值创建一个 typography 实例。
 
-If [platform] is [TargetPlatform.iOS] or [TargetPlatform.macOS], the default values for [black] and [white] are [blackCupertino] and [whiteCupertino] respectively. Otherwise they are [blackMountainView] and [whiteMountainView]. If [platform] is null then both [black] and [white] must be specified.
+如果 [platform] 为 [TargetPlatform.iOS] 或 [TargetPlatform.macOS]，则 [black] 和 [white] 的默认值分别为 [blackCupertino] 和 [whiteCupertino]。否则为 [blackMountainView] 和 [whiteMountainView]。如果 [platform] 为 null，则必须同时指定 [black] 和 [white]。
 
-The default values for [englishLike], [dense], and [tall] are [englishLike2021], [dense2021], and [tall2021].
+[englishLike]、[dense] 和 [tall] 的默认值分别为 [englishLike2021]、[dense2021] 和 [tall2021]。
 
-See also:
+另请参阅：
 
 - <https://m3.material.io/styles/typography>
 
@@ -109,119 +109,119 @@ See also:
 
 ### blackCupertino
 
-A Material Design text theme with dark glyphs based on San Francisco.
+一个基于 San Francisco 字体、字形为深色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
-This theme uses the iOS version of the font names.
+此主题使用字体名称的 iOS 版本。
 
 ### blackHelsinki
 
-A Material Design text theme with dark glyphs based on Roboto, with fallback fonts that are likely (but not guaranteed) to be installed on Linux.
+一个基于 Roboto 字体、字形为深色的 Material Design 文本主题，并配有在 Linux 上很可能（但不保证）已安装的后备字体。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
 ### blackMountainView
 
-A Material Design text theme with dark glyphs based on Roboto.
+一个基于 Roboto 字体、字形为深色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
 ### blackRedmond
 
-A Material Design text theme with dark glyphs based on Segoe UI.
+一个基于 Segoe UI 字体、字形为深色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
 ### blackRedwoodCity
 
-A Material Design text theme with dark glyphs based on San Francisco.
+一个基于 San Francisco 字体、字形为深色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
-This theme uses the macOS version of the font names.
+此主题使用字体名称的 macOS 版本。
 
 ### dense2014
 
-Defines text geometry for dense scripts, such as Chinese, Japanese and Korean.
+为紧凑型（dense）脚本（如中文、日文和韩文）定义文本几何属性。
 
 ### dense2018
 
-Defines text geometry for dense scripts, such as Chinese, Japanese and Korean.
+为紧凑型（dense）脚本（如中文、日文和韩文）定义文本几何属性。
 
-The font sizes, weights, and letter spacings in this version match the 2018 [Material Design specification](https://material.io/go/design-typography#typography-styles).
+此版本中的字体大小、字重和字间距与 2018 版 [Material Design 规范](https://material.io/go/design-typography#typography-styles)一致。
 
 ### dense2021
 
-Defines text geometry for dense scripts, such as Chinese, Japanese and Korean.
+为紧凑型（dense）脚本（如中文、日文和韩文）定义文本几何属性。
 
-The Material Design 3 specification does not include 'dense' text themes, so this is just here to be consistent with the API.
+Material Design 3 规范中不包含"紧凑型"文本主题，此处仅为与 API 保持一致而提供。
 
 ### englishLike2014
 
-Defines text geometry for `ScriptCategory.englishLike` scripts, such as English, French, Russian, etc.
+为 `ScriptCategory.englishLike` 脚本（如英语、法语、俄语等）定义文本几何属性。
 
 ### englishLike2018
 
-Defines text geometry for `ScriptCategory.englishLike` scripts, such as English, French, Russian, etc.
+为 `ScriptCategory.englishLike` 脚本（如英语、法语、俄语等）定义文本几何属性。
 
-The font sizes, weights, and letter spacings in this version match the [2018 Material Design specification](https://material.io/go/design-typography#typography-styles).
+此版本中的字体大小、字重和字间距与 [2018 版 Material Design 规范](https://material.io/go/design-typography#typography-styles)一致。
 
 ### englishLike2021
 
-Defines text geometry for `ScriptCategory.englishLike` scripts, such as English, French, Russian, etc.
+为 `ScriptCategory.englishLike` 脚本（如英语、法语、俄语等）定义文本几何属性。
 
-The font sizes, weights, and letter spacings in this version match the [2021 Material Design 3 specification](https://m3.material.io/styles/typography/overview).
+此版本中的字体大小、字重和字间距与 [2021 版 Material Design 3 规范](https://m3.material.io/styles/typography/overview)一致。
 
 ### tall2014
 
-Defines text geometry for tall scripts, such as Farsi, Hindi, and Thai.
+为高型（tall）脚本（如波斯语、印地语和泰语）定义文本几何属性。
 
 ### tall2018
 
-Defines text geometry for tall scripts, such as Farsi, Hindi, and Thai.
+为高型（tall）脚本（如波斯语、印地语和泰语）定义文本几何属性。
 
-The font sizes, weights, and letter spacings in this version match the 2018 [Material Design specification](https://material.io/go/design-typography#typography-styles).
+此版本中的字体大小、字重和字间距与 2018 版 [Material Design 规范](https://material.io/go/design-typography#typography-styles)一致。
 
 ### tall2021
 
-Defines text geometry for tall scripts, such as Farsi, Hindi, and Thai.
+为高型（tall）脚本（如波斯语、印地语和泰语）定义文本几何属性。
 
-The Material Design 3 specification does not include 'tall' text themes, so this is just here to be consistent with the API.
+Material Design 3 规范中不包含"高型"文本主题，此处仅为与 API 保持一致而提供。
 
 ### whiteCupertino
 
-A Material Design text theme with light glyphs based on San Francisco.
+一个基于 San Francisco 字体、字形为浅色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
-This theme uses the iOS version of the font names.
+此主题使用字体名称的 iOS 版本。
 
 ### whiteHelsinki
 
-A Material Design text theme with light glyphs based on Roboto, with fallbacks of DejaVu Sans, Liberation Sans and Arial.
+一个基于 Roboto 字体、字形为浅色的 Material Design 文本主题，后备字体为 DejaVu Sans、Liberation Sans 和 Arial。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
 ### whiteMountainView
 
-A Material Design text theme with light glyphs based on Roboto.
+一个基于 Roboto 字体、字形为浅色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
 ### whiteRedmond
 
-A Material Design text theme with light glyphs based on Segoe UI.
+一个基于 Segoe UI 字体、字形为浅色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
 ### whiteRedwoodCity
 
-A Material Design text theme with light glyphs based on San Francisco.
+一个基于 San Francisco 字体、字形为浅色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc).
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。
 
-This theme uses the macOS version of the font names.
+此主题使用字体名称的 macOS 版本。
 
 ## 静态方法
 
@@ -231,7 +231,7 @@ This theme uses the macOS version of the font names.
 Typography lerp(Typography a, Typography b, double t)
 ```
 
-Linearly interpolate between two [Typography] objects.
+在两个 [Typography] 对象之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -239,43 +239,43 @@ Linearly interpolate between two [Typography] objects.
 
 ### black
 
-A Material Design text theme with dark glyphs.
+一个字形为深色的 Material Design 文本主题。
 
-This [TextTheme] should provide color but not geometry (font size, weight, etc). A text theme's geometry depends on the locale. To look up a localized [TextTheme], use the overall [Theme], for example: `Theme.of(context).textTheme`.
+此 [TextTheme] 应提供颜色，但不提供几何属性（字体大小、字重等）。文本主题的几何属性取决于语言环境。要查找本地化的 [TextTheme]，请使用整体 [Theme]，例如：`Theme.of(context).textTheme`。
 
-The [englishLike], [dense], and [tall] text theme's provide locale-specific geometry.
+[englishLike]、[dense] 和 [tall] 文本主题提供特定语言环境的几何属性。
 
 ### dense
 
-Defines text geometry for dense scripts, such as Chinese, Japanese and Korean.
+为紧凑型（dense）脚本（如中文、日文和韩文）定义文本几何属性。
 
-This text theme is merged with either [black] or [white], depending on the overall [ThemeData.brightness], when the current locale's [MaterialLocalizations.scriptCategory] is `ScriptCategory.dense`.
+当当前语言环境的 [MaterialLocalizations.scriptCategory] 为 `ScriptCategory.dense` 时，此文本主题会根据整体 [ThemeData.brightness]，与 [black] 或 [white] 合并。
 
-To look up a localized [TextTheme], use the overall [Theme], for example: `Theme.of(context).textTheme`.
+要查找本地化的 [TextTheme]，请使用整体 [Theme]，例如：`Theme.of(context).textTheme`。
 
 ### englishLike
 
-Defines text geometry for `ScriptCategory.englishLike` scripts, such as English, French, Russian, etc.
+为 `ScriptCategory.englishLike` 脚本（如英语、法语、俄语等）定义文本几何属性。
 
-This text theme is merged with either [black] or [white], depending on the overall [ThemeData.brightness], when the current locale's [MaterialLocalizations.scriptCategory] is `ScriptCategory.englishLike`.
+当当前语言环境的 [MaterialLocalizations.scriptCategory] 为 `ScriptCategory.englishLike` 时，此文本主题会根据整体 [ThemeData.brightness]，与 [black] 或 [white] 合并。
 
-To look up a localized [TextTheme], use the overall [Theme], for example: `Theme.of(context).textTheme`.
+要查找本地化的 [TextTheme]，请使用整体 [Theme]，例如：`Theme.of(context).textTheme`。
 
 ### tall
 
-Defines text geometry for tall scripts, such as Farsi, Hindi, and Thai.
+为高型（tall）脚本（如波斯语、印地语和泰语）定义文本几何属性。
 
-This text theme is merged with either [black] or [white], depending on the overall [ThemeData.brightness], when the current locale's [MaterialLocalizations.scriptCategory] is `ScriptCategory.tall`.
+当当前语言环境的 [MaterialLocalizations.scriptCategory] 为 `ScriptCategory.tall` 时，此文本主题会根据整体 [ThemeData.brightness]，与 [black] 或 [white] 合并。
 
-To look up a localized [TextTheme], use the overall [Theme], for example: `Theme.of(context).textTheme`.
+要查找本地化的 [TextTheme]，请使用整体 [Theme]，例如：`Theme.of(context).textTheme`。
 
 ### white
 
-A Material Design text theme with light glyphs.
+一个字形为浅色的 Material Design 文本主题。
 
-This [TextTheme] provides color but not geometry (font size, weight, etc). A text theme's geometry depends on the locale. To look up a localized [TextTheme], use the overall [Theme], for example: `Theme.of(context).textTheme`.
+此 [TextTheme] 提供颜色，但不提供几何属性（字体大小、字重等）。文本主题的几何属性取决于语言环境。要查找本地化的 [TextTheme]，请使用整体 [Theme]，例如：`Theme.of(context).textTheme`。
 
-The [englishLike], [dense], and [tall] text theme's provide locale-specific geometry.
+[englishLike]、[dense] 和 [tall] 文本主题提供特定语言环境的几何属性。
 
 ## 实例方法
 
@@ -291,7 +291,7 @@ Typography copyWith({
 })
 ```
 
-Creates a copy of this [Typography] with the given fields replaced by the non-null parameter values.
+创建此 [Typography] 的一个副本，并用非空的参数值替换给定字段。
 
 ### geometryThemeFor
 
@@ -299,4 +299,4 @@ Creates a copy of this [Typography] with the given fields replaced by the non-nu
 TextTheme geometryThemeFor(ScriptCategory category)
 ```
 
-Returns one of [englishLike], [dense], or [tall].
+返回 [englishLike]、[dense] 或 [tall] 之一。

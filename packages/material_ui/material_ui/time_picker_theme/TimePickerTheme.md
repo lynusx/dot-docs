@@ -3,9 +3,9 @@ title: TimePickerTheme
 slug: TimePickerTheme-class
 ---
 
-An inherited widget that defines the configuration for time pickers displayed using [showTimePicker] in this widget's subtree.
+一个继承组件，为该组件子树中使用 [showTimePicker] 显示的时间选择器定义配置。
 
-Values specified here are used for time picker properties that are not given an explicit non-null value.
+此处指定的值会用于时间选择器那些没有被显式赋予非空值的属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const TimePickerTheme({
 })
 ```
 
-Creates a time picker theme that controls the configurations for time pickers displayed in its widget subtree.
+创建一个时间选择器主题，用于控制其组件子树中显示的时间选择器的配置。
 
 ## 静态方法
 
@@ -29,11 +29,11 @@ Creates a time picker theme that controls the configurations for time pickers di
 TimePickerThemeData of(BuildContext context)
 ```
 
-The [data] value of the closest [TimePickerTheme] ancestor.
+最近的 [TimePickerTheme] 祖先节点的 [data] 值。
 
-If there is no ancestor, it returns [ThemeData.timePickerTheme]. Applications can assume that the returned value will not be null.
+如果没有祖先节点，则返回 [ThemeData.timePickerTheme]。应用可以认为返回值不会是 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TimePickerThemeData theme = TimePickerTheme.of(context);
@@ -43,4 +43,4 @@ TimePickerThemeData theme = TimePickerTheme.of(context);
 
 ### data
 
-The properties for descendant time picker widgets.
+后代时间选择器组件的属性。

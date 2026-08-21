@@ -3,17 +3,17 @@ title: EndDrawerButtonIcon
 slug: EndDrawerButtonIcon-class
 ---
 
-A "end drawer" icon that's appropriate for the current [TargetPlatform].
+一个适合当前 [TargetPlatform] 的“尾部抽屉”图标。
 
-The current platform is determined by querying for the ambient [Theme].
+当前平台通过查询环境中的 [Theme] 来确定。
 
-See also:
+另请参阅：
 
-- [DrawerButton], an [IconButton] with a [DrawerButtonIcon] that calls [ScaffoldState.openDrawer] to open the [Scaffold.drawer].
-- [EndDrawerButton], an [IconButton] with an [EndDrawerButtonIcon] that calls [ScaffoldState.openEndDrawer] to open the [Scaffold.endDrawer]
-- [IconButton], which is a more general widget for creating buttons with icons.
-- [Icon], a Material Design icon.
-- [ThemeData.platform], which specifies the current platform.
+- [DrawerButton]，一个包含 [DrawerButtonIcon] 的 [IconButton]，会调用 [ScaffoldState.openDrawer] 打开 [Scaffold.drawer]。
+- [EndDrawerButton]，一个包含 [EndDrawerButtonIcon] 的 [IconButton]，会调用 [ScaffoldState.openEndDrawer] 打开 [Scaffold.endDrawer]
+- [IconButton]，用于创建带图标按钮的更通用组件。
+- [Icon]，一个 Material Design 图标。
+- [ThemeData.platform]，用于指定当前平台。
 
 ## 构造函数
 
@@ -23,4 +23,4 @@ See also:
 const EndDrawerButtonIcon({super.key})
 ```
 
-Creates an icon that shows the appropriate "end drawer" image for the current platform (as obtained from the [Theme]).
+创建一个图标，根据当前平台（从 [Theme] 获取）显示合适的“尾部抽屉”图像。

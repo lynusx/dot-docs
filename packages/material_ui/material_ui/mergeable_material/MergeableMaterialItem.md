@@ -3,9 +3,9 @@ title: MergeableMaterialItem
 slug: MergeableMaterialItem-class
 ---
 
-The base type for [MaterialSlice] and [MaterialGap].
+[MaterialSlice] 和 [MaterialGap] 的基类型。
 
-All [MergeableMaterialItem] objects need a [LocalKey].
+所有 [MergeableMaterialItem] 对象都需要一个 [LocalKey]。
 
 ## 构造函数
 
@@ -15,12 +15,12 @@ All [MergeableMaterialItem] objects need a [LocalKey].
 const MergeableMaterialItem(LocalKey key)
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类能够提供 const 构造函数，以便在 const 表达式中使用。
 
 ## 实例属性
 
 ### key
 
-The key for this item of the list.
+此列表项的 key。
 
-The key is used to match parts of the mergeable material from frame to frame so that state is maintained appropriately even as slices are added or removed.
+该 key 用于在各帧之间匹配可合并 Material 的各个部分，从而即使在切片被添加或移除时，也能正确维护状态。

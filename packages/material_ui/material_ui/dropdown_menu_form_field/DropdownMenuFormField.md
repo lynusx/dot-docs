@@ -3,17 +3,17 @@ title: DropdownMenuFormField
 slug: DropdownMenuFormField-class
 ---
 
-A [FormField] that contains a [DropdownMenu].
+一个包含 [DropdownMenu] 的 [FormField]。
 
-This is a convenience widget that wraps a [DropdownMenu] widget in a [FormField].
+这是一个便捷组件，将 [DropdownMenu] 组件包装在 [FormField] 中。
 
-A [Form] ancestor is not required. The [Form] allows one to save, reset, or validate multiple fields at once. To use without a [Form], pass a [GlobalKey] to the constructor and use [GlobalKey.currentState] to save or reset the form field.
+不需要 [Form] 祖先节点。[Form] 允许一次性保存、重置或校验多个字段。如果不使用 [Form]，可以向构造函数传入一个 [GlobalKey]，并使用 [GlobalKey.currentState] 来保存或重置该表单字段。
 
-The `value` parameter maps to [FormField.initialValue].
+`value` 参数会映射到 [FormField.initialValue]。
 
-See also:
+另请参阅：
 
-- [DropdownMenu], which is the underlying text field without the [Form] integration.
+- [DropdownMenu]，即底层不带 [Form] 集成的文本字段。
 
 ## 构造函数
 
@@ -67,28 +67,28 @@ DropdownMenuFormField({
 })
 ```
 
-Creates a [DropdownMenu] widget that is a [FormField].
+创建一个 [DropdownMenu] 组件，它同时也是一个 [FormField]。
 
-For a description of the `onSaved`, `validator`, or `autovalidateMode` parameters, see [FormField]. For the rest, see [DropdownMenu].
+有关 `onSaved`、`validator` 或 `autovalidateMode` 参数的说明，请参阅 [FormField]。其余参数请参阅 [DropdownMenu]。
 
 ## 实例属性
 
 ### controller
 
-Controls the text being edited.
+控制正在编辑的文本。
 
-If null, this widget will create its own [TextEditingController].
+如果为 null，此组件会创建自己的 [TextEditingController]。
 
 ### dropdownMenuEntries
 
-Descriptions of the menu items in the [DropdownMenuFormField].
+[DropdownMenuFormField] 中菜单项的描述信息。
 
-This is a required parameter. It is recommended that at least one [DropdownMenuEntry] is provided. If this is an empty list, the menu will be empty and only contain space for padding.
+这是一个必需参数。建议至少提供一个 [DropdownMenuEntry]。如果传入空列表，菜单将为空，仅保留内边距占用的空间。
 
 ### onSelected
 
-The callback is called when a selection is made.
+当用户做出选择时调用此回调。
 
-The callback receives the selected entry's value of type `T` when the user chooses an item. It may also be invoked with `null` to indicate that the selection was cleared / that no item was chosen.
+当用户选择某一项时，回调会接收到该选中项、类型为 `T` 的值。也可能以 `null` 调用此回调，表示选择已被清除或未选择任何项。
 
-Defaults to null. If this callback itself is null, the widget still updates the text field with the selected label.
+默认值为 null。如果此回调本身为 null，组件仍会用选中项的标签更新文本字段。

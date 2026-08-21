@@ -3,28 +3,28 @@ title: SearchController
 slug: SearchController-class
 ---
 
-A controller to manage a search view created by [SearchAnchor].
+一个用于管理 [SearchAnchor] 创建的搜索视图的控制器。
 
-A [SearchController] is used to control a menu after it has been created, with methods such as [openView] and [closeView]. It can also control the text in the input field.
+[SearchController] 用于在菜单创建后对其进行控制，提供 [openView] 和 [closeView] 等方法，也可以控制输入框中的文本。
 
-To observe open/close state changes of search view, provide [SearchAnchor.viewOnOpen] and/or [SearchAnchor.viewOnClose] callbacks.
+要监听搜索视图打开/关闭的状态变化，请提供 [SearchAnchor.viewOnOpen] 和/或 [SearchAnchor.viewOnClose] 回调。
 
-See also:
+另请参阅：
 
-- [SearchAnchor], a widget that defines a region that opens a search view.
-- [TextEditingController], A controller for an editable text field.
+- [SearchAnchor]，定义一个用于打开搜索视图区域的组件。
+- [TextEditingController]，用于可编辑文本框的控制器。
 
 ## 实例属性
 
 ### isAttached
 
-no setter
-Whether this controller has associated search anchor.
+无设置器
+此控制器是否已关联搜索锚点。
 
 ### isOpen
 
-no setter
-Whether or not the associated search view is currently open.
+无设置器
+关联的搜索视图当前是否处于打开状态。
 
 ## 实例方法
 
@@ -34,9 +34,9 @@ Whether or not the associated search view is currently open.
 void closeView(String? selectedText)
 ```
 
-Close the search view that this search controller is associated with.
+关闭与此搜索控制器关联的搜索视图。
 
-If `selectedText` is given, then the text value of the controller is set to `selectedText`.
+如果提供了 `selectedText`，则控制器的文本值会被设为 `selectedText`。
 
 ### openView
 
@@ -44,4 +44,4 @@ If `selectedText` is given, then the text value of the controller is set to `sel
 void openView()
 ```
 
-Opens the search view that this controller is associated with.
+打开与此控制器关联的搜索视图。

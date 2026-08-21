@@ -3,17 +3,17 @@ title: AppBarTheme
 slug: AppBarTheme-class
 ---
 
-Defines default property values for descendant [AppBar] widgets.
+为后代 [AppBar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [AppBarThemeData] object with [AppBarTheme.of]. Instances of [AppBarThemeData] can be customized with [AppBarThemeData.copyWith].
+后代组件通过 [AppBarTheme.of] 获取当前的 [AppBarThemeData] 对象。可以使用 [AppBarThemeData.copyWith] 自定义 [AppBarThemeData] 实例。
 
-Typically an [AppBarThemeData] is specified as part of the overall [Theme] with [ThemeData.appBarTheme].
+通常，[AppBarThemeData] 会作为整体 [Theme] 的一部分，通过 [ThemeData.appBarTheme] 指定。
 
-All [AppBarTheme] properties are `null` by default. When null, the
+[AppBarTheme] 的所有属性默认均为 `null`。当属性为 null 时，the
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -49,7 +49,7 @@ const AppBarTheme({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.appBarTheme].
+创建一个可用于 [ThemeData.appBarTheme] 的主题。
 
 ## 静态方法
 
@@ -59,7 +59,7 @@ Creates a theme that can be used for [ThemeData.appBarTheme].
 AppBarTheme lerp(AppBarTheme? a, AppBarTheme? b, double t)
 ```
 
-Linearly interpolate between two AppBar themes.
+在两个 AppBar 主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -69,11 +69,11 @@ Linearly interpolate between two AppBar themes.
 AppBarThemeData of(BuildContext context)
 ```
 
-Retrieves the [AppBarThemeData] from the closest ancestor [AppBarTheme].
+从最近的祖先 [AppBarTheme] 中获取 [AppBarThemeData]。
 
-If there is no enclosing [AppBarTheme] widget, then [ThemeData.appBarTheme] is used.
+如果没有外层的 [AppBarTheme] 组件，则使用 [ThemeData.appBarTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 AppBarThemeData theme = AppBarTheme.of(context);
@@ -84,124 +84,124 @@ AppBarThemeData theme = AppBarTheme.of(context);
 ### actionsIconTheme
 
 no setter
-Overrides the default value of [AppBar.actionsIconTheme] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.actionsIconTheme] 的默认值。
 
-See also:
+另请参阅：
 
-- [iconTheme], which overrides the default value of [AppBar.iconTheme] in all descendant [AppBar] widgets.
-- [foregroundColor], which overrides the default value [AppBar.foregroundColor] in all descendant [AppBar] widgets.
+- [iconTheme]，用于覆盖所有后代 [AppBar] 组件中 [AppBar.iconTheme] 的默认值。
+- [foregroundColor]，用于覆盖所有后代 [AppBar] 组件中 [AppBar.foregroundColor] 的默认值。
 
 ### actionsPadding
 
 no setter
-Overrides the default value of [AppBar.actionsPadding] property in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.actionsPadding] 属性的默认值。
 
 ### backgroundColor
 
 no setter
-Overrides the default value of [AppBar.backgroundColor] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.backgroundColor] 的默认值。
 
-See also:
+另请参阅：
 
-- [foregroundColor], which overrides the default value of [AppBar.foregroundColor] in all descendant [AppBar] widgets.
+- [foregroundColor]，用于覆盖所有后代 [AppBar] 组件中 [AppBar.foregroundColor] 的默认值。
 
 ### centerTitle
 
 no setter
-Overrides the default value of [AppBar.centerTitle] property in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.centerTitle] 属性的默认值。
 
 ### data
 
 no setter
-The properties used for all descendant [AppBar] widgets.
+用于所有后代 [AppBar] 组件的属性。
 
 ### elevation
 
 no setter
-Overrides the default value of [AppBar.elevation] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.elevation] 的默认值。
 
 ### foregroundColor
 
 no setter
-Overrides the default value of [AppBar.foregroundColor] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.foregroundColor] 的默认值。
 
-See also:
+另请参阅：
 
-- [backgroundColor], which overrides the default value of [AppBar.backgroundColor] in all descendant [AppBar] widgets.
+- [backgroundColor]，用于覆盖所有后代 [AppBar] 组件中 [AppBar.backgroundColor] 的默认值。
 
 ### iconTheme
 
 no setter
-Overrides the default value of [AppBar.iconTheme] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.iconTheme] 的默认值。
 
-See also:
+另请参阅：
 
-- [actionsIconTheme], which overrides the default value of [AppBar.actionsIconTheme] in all descendant [AppBar] widgets.
-- [foregroundColor], which overrides the default value [AppBar.foregroundColor] in all descendant [AppBar] widgets.
+- [actionsIconTheme]，用于覆盖所有后代 [AppBar] 组件中 [AppBar.actionsIconTheme] 的默认值。
+- [foregroundColor]，用于覆盖所有后代 [AppBar] 组件中 [AppBar.foregroundColor] 的默认值。
 
 ### leadingWidth
 
 no setter
-Overrides the default value of the [AppBar.leadingWidth] property in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.leadingWidth] 属性的默认值。
 
 ### scrolledUnderElevation
 
 no setter
-Overrides the default value of [AppBar.scrolledUnderElevation] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.scrolledUnderElevation] 的默认值。
 
 ### shadowColor
 
 no setter
-Overrides the default value of [AppBar.shadowColor] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.shadowColor] 的默认值。
 
 ### shape
 
 no setter
-Overrides the default value of [AppBar.shape] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.shape] 的默认值。
 
 ### surfaceTintColor
 
 no setter
-Overrides the default value of [AppBar.surfaceTintColor] in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.surfaceTintColor] 的默认值。
 
 ### systemOverlayStyle
 
 no setter
-Overrides the default value of [AppBar.systemOverlayStyle] property in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.systemOverlayStyle] 属性的默认值。
 
 ### titleSpacing
 
 no setter
-Overrides the default value of the obsolete [AppBar.titleSpacing] property in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中已废弃的 [AppBar.titleSpacing] 属性的默认值。
 
-If null, [AppBar] uses default value of [NavigationToolbar.kMiddleSpacing].
+如果为 null，[AppBar] 会使用 [NavigationToolbar.kMiddleSpacing] 的默认值。
 
 ### titleTextStyle
 
 no setter
-Overrides the default value of [AppBar.titleTextStyle] property in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.titleTextStyle] 属性的默认值。
 
-See also:
+另请参阅：
 
-- [toolbarTextStyle], which overrides the default of [AppBar.toolbarTextStyle] in all descendant [AppBar] widgets.
+- [toolbarTextStyle]，用于覆盖所有后代 [AppBar] 组件中 [AppBar.toolbarTextStyle] 的默认值。
 
 ### toolbarHeight
 
 no setter
-Overrides the default value of the [AppBar.toolbarHeight] property in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中 [AppBar.toolbarHeight] 属性的默认值。
 
-See also:
+另请参阅：
 
-- [AppBar.preferredHeightFor], which computes the overall height of an AppBar widget, taking this value into account.
+- [AppBar.preferredHeightFor]，用于计算 AppBar 组件的整体高度，会将该值纳入考量。
 
 ### toolbarTextStyle
 
 no setter
-Overrides the default value of the obsolete [AppBar.toolbarTextStyle] property in all descendant [AppBar] widgets.
+覆盖所有后代 [AppBar] 组件中已废弃的 [AppBar.toolbarTextStyle] 属性的默认值。
 
-See also:
+另请参阅：
 
-- [titleTextStyle], which overrides the default of [AppBar.titleTextStyle] in all descendant [AppBar] widgets.
+- [titleTextStyle]，用于覆盖所有后代 [AppBar] 组件中 [AppBar.titleTextStyle] 的默认值。
 
 ## 实例方法
 
@@ -234,6 +234,6 @@ AppBarTheme copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。
 
-This method is obsolete and will be deprecated in a future release: please use the [AppBarThemeData.copyWith] method instead.
+此方法已过时，将在未来版本中被废弃：请改用 [AppBarThemeData.copyWith] 方法。

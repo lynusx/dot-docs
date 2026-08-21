@@ -3,37 +3,37 @@ title: DisabledChipAttributes
 slug: DisabledChipAttributes-class
 ---
 
-An interface for Material Design chips that can be enabled and disabled.
+一个接口，用于可以启用和禁用的 Material Design 纸片。
 
-The defaults mentioned in the documentation for each attribute are what the implementing classes typically use for defaults (but this class doesn't provide or enforce them).
+各属性文档中提到的默认值是实现类通常采用的默认值（但此类本身不提供也不强制这些默认值）。
 
-See also:
+另请参阅：
 
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
+- [InputChip]，一种以紧凑形式表示复杂信息的纸片，例如实体（人物、地点或事物）或会话文本。
+- [ChoiceChip]，允许从一组选项中进行单选。选择型纸片包含相关的描述文字或分类。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
 - <https://material.io/design/components/chips.html>
 
 ## 实例属性
 
 ### disabledColor
 
-no setter
-The color used for the chip's background to indicate that it is not enabled.
+无设置器
+用于纸片背景以表示其未启用的颜色。
 
-The chip is disabled when [isEnabled] is false, or all three of [SelectableChipAttributes.onSelected], [TappableChipAttributes.onPressed], and [DeletableChipAttributes.onDeleted] are null.
+当 [isEnabled] 为 false，或 [SelectableChipAttributes.onSelected]、[TappableChipAttributes.onPressed] 和 [DeletableChipAttributes.onDeleted] 这三者全部为空时，纸片处于禁用状态。
 
-It defaults to [Colors.black38].
+默认为 [Colors.black38]。
 
 ### isEnabled
 
-no setter
-Whether or not this chip is enabled for input.
+无设置器
+此纸片是否可接受输入。
 
-If this is true, but all of the user action callbacks are null (i.e. [SelectableChipAttributes.onSelected], [TappableChipAttributes.onPressed], and [DeletableChipAttributes.onDeleted]), then the control will still be shown as disabled.
+如果此值为 true，但所有用户操作回调（即 [SelectableChipAttributes.onSelected]、[TappableChipAttributes.onPressed] 和 [DeletableChipAttributes.onDeleted]）都为空，则该控件仍会显示为禁用状态。
 
-This is typically used if you want the chip to be disabled, but also show a delete button.
+这通常用于希望纸片禁用、但仍显示删除按钮的场景。
 
-For classes which don't have this as a constructor argument, [isEnabled] returns true if their user action callback is set.
+对于没有此构造函数参数的类，如果其用户操作回调已设置，[isEnabled] 将返回 true。
 
-Defaults to true.
+默认为 true。

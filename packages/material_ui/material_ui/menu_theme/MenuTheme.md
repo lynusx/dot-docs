@@ -3,18 +3,18 @@ title: MenuTheme
 slug: MenuTheme-class
 ---
 
-An inherited widget that defines the configuration in this widget's descendants for menus created by the [SubmenuButton], [MenuBar], or [MenuAnchor] widgets.
+一个 InheritedWidget，用于为此组件后代中由 [SubmenuButton]、[MenuBar] 或 [MenuAnchor] 组件创建的菜单定义配置。
 
-Values specified here are used for [SubmenuButton]'s menu properties that are not given an explicit non-null value.
+此处指定的值会用于 [SubmenuButton] 中未被显式赋予非空值的菜单属性。
 
-See also:
+另请参阅：
 
-- [MenuThemeData], a configuration object that holds attributes of a menu used by this theme.
-- [MenuBarTheme], which does the same thing for the [MenuBar] widget.
-- [MenuBar], a widget that manages [MenuItemButton]s.
-- [MenuAnchor], a widget that creates a region that has a submenu.
-- [MenuItemButton], a widget that is a selectable item in a menu bar menu.
-- [SubmenuButton], a widget that specifies an item with a cascading submenu in a [MenuBar] menu.
+- [MenuThemeData]，一个配置对象，保存此主题所使用的菜单属性。
+- [MenuBarTheme]，为 [MenuBar] 组件执行相同的操作。
+- [MenuBar]，一个管理 [MenuItemButton] 的组件。
+- [MenuAnchor]，一个创建带子菜单区域的组件。
+- [MenuItemButton]，菜单栏菜单中可选择的一个条目组件。
+- [SubmenuButton]，在 [MenuBar] 菜单中指定一个带级联子菜单的条目组件。
 
 ## 构造函数
 
@@ -28,7 +28,7 @@ const MenuTheme({
 })
 ```
 
-Creates a const theme that controls the configurations for the menus created by the [SubmenuButton] or [MenuAnchor] widgets.
+创建一个常量主题，用于控制由 [SubmenuButton] 或 [MenuAnchor] 组件创建的菜单的配置。
 
 ## 静态方法
 
@@ -38,9 +38,9 @@ Creates a const theme that controls the configurations for the menus created by 
 MenuThemeData of(BuildContext context)
 ```
 
-Returns the closest instance of this class's [data] value that encloses the given context. If there is no ancestor, it returns [ThemeData.menuTheme].
+返回包含给定 context 的、此类最近的 [data] 值实例。如果没有祖先组件，则返回 [ThemeData.menuTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 MenuThemeData theme = MenuTheme.of(context);
@@ -50,4 +50,4 @@ MenuThemeData theme = MenuTheme.of(context);
 
 ### data
 
-The properties for [MenuBar] and [MenuItemButton] in this widget's descendants.
+此组件后代中 [MenuBar] 和 [MenuItemButton] 的属性。

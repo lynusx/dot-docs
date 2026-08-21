@@ -3,7 +3,7 @@ title: MaterialLocalizationEn
 slug: MaterialLocalizationEn-class
 ---
 
-The translations for English (`en`).
+英语（`en`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEn({
 })
 ```
 
-Create an instance of the translation bundle for English.
+创建英语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

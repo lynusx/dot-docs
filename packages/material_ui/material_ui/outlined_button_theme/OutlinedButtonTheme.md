@@ -3,14 +3,14 @@ title: OutlinedButtonTheme
 slug: OutlinedButtonTheme-class
 ---
 
-Overrides the default [ButtonStyle] of its [OutlinedButton] descendants.
+覆盖其后代 [OutlinedButton] 的默认 [ButtonStyle]。
 
-See also:
+另请参阅：
 
-- [OutlinedButtonThemeData], which is used to configure this theme.
-- [OutlinedButton.defaultStyleOf], which returns the default [ButtonStyle] for outlined buttons.
-- [OutlinedButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with [OutlinedButton]'s defaults.
-- [ThemeData.outlinedButtonTheme], which can be used to override the default [ButtonStyle] for [OutlinedButton]s below the overall [Theme].
+- [OutlinedButtonThemeData]，用于配置此主题。
+- [OutlinedButton.defaultStyleOf]，返回轮廓按钮的默认 [ButtonStyle]。
+- [OutlinedButton.styleFrom]，将简单的值转换为与 [OutlinedButton] 默认值保持一致的 [ButtonStyle]。
+- [ThemeData.outlinedButtonTheme]，可用于覆盖整体 [Theme] 下 [OutlinedButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -24,7 +24,7 @@ const OutlinedButtonTheme({
 })
 ```
 
-Create a [OutlinedButtonTheme].
+创建一个 [OutlinedButtonTheme]。
 
 ## 静态方法
 
@@ -34,11 +34,11 @@ Create a [OutlinedButtonTheme].
 OutlinedButtonThemeData of(BuildContext context)
 ```
 
-Retrieves the [OutlinedButtonThemeData] from the closest ancestor [OutlinedButtonTheme].
+从最近的祖先 [OutlinedButtonTheme] 中获取 [OutlinedButtonThemeData]。
 
-If there is no enclosing [OutlinedButtonTheme] widget, then [ThemeData.outlinedButtonTheme] is used.
+如果不存在包裹它的 [OutlinedButtonTheme] 组件，则使用 [ThemeData.outlinedButtonTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 OutlinedButtonThemeData theme = OutlinedButtonTheme.of(context);
@@ -48,4 +48,4 @@ OutlinedButtonThemeData theme = OutlinedButtonTheme.of(context);
 
 ### data
 
-The configuration of this theme.
+此主题的配置。

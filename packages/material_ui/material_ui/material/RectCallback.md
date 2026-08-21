@@ -7,6 +7,6 @@ slug: RectCallback-typedef
 typedef RectCallback = Rect Function()
 ```
 
-Signature for the callback used by ink effects to obtain the rectangle for the effect.
+水波纹效果用于获取该效果矩形区域的回调函数签名。
 
-Used by [InkHighlight] and [InkSplash], for example.
+例如被 [InkHighlight] 和 [InkSplash] 使用。

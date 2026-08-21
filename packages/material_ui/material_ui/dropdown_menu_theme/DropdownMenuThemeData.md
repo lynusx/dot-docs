@@ -3,13 +3,13 @@ title: DropdownMenuThemeData
 slug: DropdownMenuThemeData-class
 ---
 
-Overrides the default values of visual properties for descendant [DropdownMenu] widgets.
+覆盖后代 [DropdownMenu] 组件的视觉属性默认值。
 
-Descendant widgets obtain the current [DropdownMenuThemeData] object with [DropdownMenuTheme.of]. Instances of [DropdownMenuThemeData] can be customized with [DropdownMenuThemeData.copyWith].
+后代组件通过 [DropdownMenuTheme.of] 获取当前的 [DropdownMenuThemeData] 对象。可以使用 [DropdownMenuThemeData.copyWith] 自定义 [DropdownMenuThemeData] 实例。
 
-Typically a [DropdownMenuTheme] is specified as part of the overall [Theme] with [ThemeData.dropdownMenuTheme].
+通常，[DropdownMenuTheme] 会通过 [ThemeData.dropdownMenuTheme] 作为整体 [Theme] 的一部分来指定。
 
-All [DropdownMenuThemeData] properties are null by default. When null, the [DropdownMenu] computes its own default values, typically based on the overall theme's [ThemeData.colorScheme], [ThemeData.textTheme], and [ThemeData.iconTheme].
+[DropdownMenuThemeData] 的所有属性默认均为 null。为 null 时，[DropdownMenu] 会计算自己的默认值，通常基于整体主题的 [ThemeData.colorScheme]、[ThemeData.textTheme] 和 [ThemeData.iconTheme]。
 
 ## 构造函数
 
@@ -24,7 +24,7 @@ const DropdownMenuThemeData({
 })
 ```
 
-Creates a [DropdownMenuThemeData] that can be used to override default properties in a [DropdownMenuTheme] widget.
+创建一个 [DropdownMenuThemeData]，可用于覆盖 [DropdownMenuTheme] 组件中的默认属性。
 
 ## 静态方法
 
@@ -38,30 +38,30 @@ DropdownMenuThemeData lerp(
 )
 ```
 
-Linearly interpolates between two dropdown menu themes.
+在两个下拉菜单主题之间进行线性插值。
 
 ## 实例属性
 
 ### disabledColor
 
-The color used for disabled DropdownMenu. This color is applied to the text of the selected item on TextField.
+用于禁用状态 DropdownMenu 的颜色。此颜色应用于 TextField 上所选项的文本。
 
 ### inputDecorationTheme
 
-no setter
-The input decoration theme for the [TextField]s in a [DropdownMenu].
+无设置器（setter）
+[DropdownMenu] 中 [TextField] 的输入装饰主题。
 
-If this is null, the [DropdownMenu] provides its own defaults.
+如果此值为 null，[DropdownMenu] 会提供自己的默认值。
 
 ### menuStyle
 
-Overrides the menu's default style in a [DropdownMenu].
+覆盖 [DropdownMenu] 中菜单的默认样式。
 
-Any values not set in the [MenuStyle] will use the menu default for that property.
+[MenuStyle] 中未设置的值都将使用该属性的菜单默认值。
 
 ### textStyle
 
-Overrides the default value for [DropdownMenu.textStyle].
+覆盖 [DropdownMenu.textStyle] 的默认值。
 
 ## 实例方法
 
@@ -76,4 +76,4 @@ DropdownMenuThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。

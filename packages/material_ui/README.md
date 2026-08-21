@@ -1,73 +1,66 @@
 # material_ui
 
-The official Flutter Material Design library, implementing Google's [Material
-Design](https://m3.material.io/) design system for Flutter applications.
+Flutter 官方 Material Design 库，为 Flutter 应用实现了 Google 的
+[Material Design](https://m3.material.io/) 设计体系。
 
-`material_ui` provides a complete, modern suite of visual components, motion,
-typography, color system, and theming tools to build beautiful and accessible
-user interfaces on all screen sizes.
+`material_ui` 提供了一整套完整、现代的视觉组件、动效、排版、配色体系和主题工具，
+可用于在各种屏幕尺寸上构建美观且无障碍的用户界面。
 
-See also the
+另请参阅
 [`cupertino_ui`](https://github.com/flutter/packages/tree/main/packages/cupertino_ui)
-package, which is Flutter's official iOS- and macOS-style design library.
+包，这是 Flutter 官方的 iOS 及 macOS 风格设计库。
 
-## New to the package?
+## 初次使用该包？
 
-Install the package with the following command:
+使用以下命令安装该包：
 
 ```dart
 flutter add material_ui
 ```
 
-See Flutter's main [getting started
-guide](https://flutter.dev/getting-started/) for information about using Flutter
-and `material_ui`.
+有关使用 Flutter 与 `material_ui` 的信息，请参阅 Flutter 的
+[入门指南](https://flutter.dev/getting-started/)。
 
-## Migrating existing code to this package
+## 将现有代码迁移到该包
 
-The standalone `material_ui` package was previously built directly into the core
-Flutter framework as `package:flutter/material.dart`. It has been decoupled from
-the [flutter/flutter](https://github.com/flutter/flutter) repository into its
-new home here in `flutter/packages`.
+独立的 `material_ui` 包此前是直接内置在 Flutter 核心框架中的，即
+`package:flutter/material.dart`。现已从 [flutter/flutter](https://github.com/flutter/flutter)
+仓库中解耦出来，迁移到 `flutter/packages` 中的新位置。
 
-Follow the steps below to migrate:
+请按以下步骤迁移：
 
-### Step 1: Migrate imports
+### 第 1 步：迁移导入
 
-We've included a data driven Dart fix to help users migrate. Simply run the
-following command:
+我们提供了一个数据驱动的 Dart fix 来帮助用户迁移。只需运行以下命令：
 
 ```sh
 dart fix --apply --code=migrate_design_widgets
 ```
 
-This performs the equivalent of adding `material_ui` to your project and
-changing imports of `package:flutter/material.dart` to
-`package:material_ui/material_ui.dart`.
+此命令等效于将 `material_ui` 添加到项目中，并将
+`package:flutter/material.dart` 的导入替换为
+`package:material_ui/material_ui.dart`。
 
-### Step 2: Migrate localizations (if needed)
+### 第 2 步：迁移本地化（如有需要）
 
-If you are not currently using the `GlobalMaterialLocalizations` or
-`GlobalCupertinoLocalizations` classes from flutter/flutter's
-`flutter_localizations` package, then you are already good to go. For those that
-do need to migrate off of these classes, simply use the new versions of these
-classes from `material_ui` and `cupertino_ui`, respectively.
+如果当前项目未使用 `flutter_localizations` 包中的 `GlobalMaterialLocalizations` 或
+`GlobalCupertinoLocalizations` 类，则无需进行本步骤。对于需要迁移这些类的用户，
+只需分别改用 `material_ui` 和 `cupertino_ui` 中的新版本类即可。
 
-A typical app can use the following localization delegate from `material_ui` to
-cover all of the localization strings in Flutter, Material, and Cupertino:
+典型应用可以使用 `material_ui` 提供的以下本地化委托，涵盖 Flutter、Material 和
+Cupertino 中的所有本地化字符串：
 
 ```dart
   localizationDelegates: GlobalMaterialLocalizations.delegates,
 ```
 
-### Step 3: Bridge legacy dependencies (if needed)
+### 第 3 步：桥接旧版依赖（如有需要）
 
-If your app uses third-party packages or subtrees that still import and rely on
-`package:flutter/material.dart`, use `MaterialUiCompatibilityBridge` to bridge
-`ThemeData` and `MaterialLocalizations` so legacy widgets resolve correctly
-within modern widget trees.
+如果应用中使用的第三方包或子树仍然导入并依赖
+`package:flutter/material.dart`，可以使用 `MaterialUiCompatibilityBridge` 桥接
+`ThemeData` 和 `MaterialLocalizations`，使旧版组件能在现代组件树中正确解析。
 
-Wrap your app using `MaterialApp.builder`:
+使用 `MaterialApp.builder` 包裹应用：
 
 ```dart
 import 'package:material_ui/material_ui.dart';
@@ -91,7 +84,7 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-You can also wrap individual subtrees that contain legacy package widgets:
+也可以只包裹包含旧版组件的部分子树：
 
 ```dart
 Scaffold(
@@ -104,33 +97,31 @@ Scaffold(
 
 ---
 
-## Features
+## 功能特性
 
-The `material_ui` package contains everything you need to create a
-fully-featured Material app, such as:
+`material_ui` 包包含了构建功能完整的 Material 应用所需的一切，例如：
 
-- **App Structure & Navigation**: `MaterialApp`, `Scaffold`, `AppBar`,
-  `NavigationBar`, `BottomSheet`, `TabBar`, `SearchAnchor`, `SearchBar`, `Dialog`
-- **Buttons & Interaction**: `ElevatedButton`, `TextButton`, `IconButton`,
-  `FloatingActionButton`, `SegmentedButton`, `InkWell`, `MenuBar`
-- **Inputs & Selection**: `TextField`, `Checkbox`, `Radio`, `Switch`, `Slider`,
-  `DropdownMenu`, `DatePicker`, `TimePicker`
-- **Display & Feedback**: `Card`, `Chip`, `ListTile`, `Badge`, `Divider`,
-  `ProgressIndicator`, `SnackBar`, `Tooltip`, `CarouselView`, `VerticalDivider`
-- **Theming & Color**: `ThemeData`, `ColorScheme`, `TextTheme`, dynamic color
-  generation, Material 3 design tokens, typography, and motion easing curves
-- **Internationalization**: `MaterialLocalizations` and
-  `GlobalMaterialLocalizations` for multi-locale support
+- **应用结构与导航**：`MaterialApp`、`Scaffold`、`AppBar`、
+  `NavigationBar`、`BottomSheet`、`TabBar`、`SearchAnchor`、`SearchBar`、`Dialog`
+- **按钮与交互**：`ElevatedButton`、`TextButton`、`IconButton`、
+  `FloatingActionButton`、`SegmentedButton`、`InkWell`、`MenuBar`
+- **输入与选择**：`TextField`、`Checkbox`、`Radio`、`Switch`、`Slider`、
+  `DropdownMenu`、`DatePicker`、`TimePicker`
+- **展示与反馈**：`Card`、`Chip`、`ListTile`、`Badge`、`Divider`、
+  `ProgressIndicator`、`SnackBar`、`Tooltip`、`CarouselView`、`VerticalDivider`
+- **主题与配色**：`ThemeData`、`ColorScheme`、`TextTheme`、动态取色生成、
+  Material 3 设计令牌、排版以及动效缓动曲线
+- **国际化**：`MaterialLocalizations` 和 `GlobalMaterialLocalizations`，
+  用于支持多语言环境
 
-## Changelog
+## 更新日志
 
-See the
-[Changelog](https://github.com/flutter/packages/blob/main/packages/material_ui/CHANGELOG.md)
-for a list of new features and breaking changes.
+新特性与破坏性变更列表请参阅
+[更新日志](https://github.com/flutter/packages/blob/main/packages/material_ui/CHANGELOG.md)。
 
-## Documentation & Resources
+## 文档与资源
 
-- [Material Design 3 Specification](https://m3.material.io/)
-- [Flutter Material Widget Catalog](https://docs.flutter.dev/ui/widgets/material)
-- [API Reference](https://pub.dev/documentation/material_ui/latest/)
-- [Issue Tracker](https://github.com/flutter/flutter/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22p%3A%20material_ui%22)
+- [Material Design 3 规范](https://m3.material.io/)
+- [Flutter Material 组件目录](https://docs.flutter.dev/ui/widgets/material)
+- [API 参考文档](https://pub.dev/documentation/material_ui/latest/)
+- [问题跟踪器](https://github.com/flutter/flutter/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22p%3A%20material_ui%22)

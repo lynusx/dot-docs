@@ -3,17 +3,17 @@ title: Checkbox
 slug: Checkbox-class
 ---
 
-A Material Design checkbox.
+一个 Material Design 复选框。
 
-The checkbox itself does not maintain any state. Instead, when the state of the checkbox changes, the widget calls the [onChanged] callback. Most widgets that use a checkbox will listen for the [onChanged] callback and rebuild the checkbox with a new [value] to update the visual appearance of the checkbox.
+复选框本身不维护任何状态。当复选框的状态发生变化时，该组件会调用 [onChanged] 回调。使用复选框的大多数组件都会监听 [onChanged] 回调，并用新的 [value] 重建复选框以更新其视觉外观。
 
-The checkbox can optionally display three values - true, false, and null - if [tristate] is true. When [value] is null a dash is displayed. By default [tristate] is false and the checkbox's [value] must be true or false.
+如果 [tristate] 为 true，复选框可以显示三种取值——true、false 和 null。当 [value] 为 null 时会显示一条短横线。默认情况下 [tristate] 为 false，此时复选框的 [value] 必须为 true 或 false。
 
-Requires one of its ancestors to be a [Material] widget.
+该组件要求其祖先节点中必须包含一个 [Material] 组件。
 
 <callout-box>
 
-This example shows how you can override the default theme of a [Checkbox] with a [WidgetStateProperty]. In this example, the checkbox's color will be `Colors.blue` when the [Checkbox] is being pressed, hovered, or focused. Otherwise, the checkbox's color will be `Colors.red`.
+此示例展示了如何通过 [WidgetStateProperty] 覆盖 [Checkbox] 的默认主题。在此示例中，当 [Checkbox] 处于按下、悬停或获得焦点状态时，复选框颜色为 `Colors.blue`；否则为 `Colors.red`。
 
 {@macro material_ui.dartpad_guide}
 
@@ -23,7 +23,7 @@ This example shows how you can override the default theme of a [Checkbox] with a
 
 <callout-box>
 
-This example shows what the checkbox error state looks like.
+此示例展示了复选框错误状态的外观。
 
 {@macro material_ui.dartpad_guide}
 
@@ -31,12 +31,12 @@ This example shows what the checkbox error state looks like.
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [CheckboxListTile], which combines this widget with a [ListTile] so that you can give the checkbox a label.
-- [Switch], a widget with semantics similar to [Checkbox].
-- [Radio], for selecting among a set of explicit values.
-- [Slider], for selecting a value in a range.
+- [CheckboxListTile]，将此组件与 [ListTile] 结合，可为复选框添加标签。
+- [Switch]，语义与 [Checkbox] 类似的组件。
+- [Radio]，用于在一组明确的取值中进行选择。
+- [Slider]，用于在某个范围内选择数值。
 - <https://material.io/design/components/selection-controls.html#checkboxes>
 - <https://material.io/design/components/lists.html#types>
 
@@ -69,14 +69,14 @@ const Checkbox({
 })
 ```
 
-Creates a Material Design checkbox.
+创建一个 Material Design 复选框。
 
-The checkbox itself does not maintain any state. Instead, when the state of the checkbox changes, the widget calls the [onChanged] callback. Most widgets that use a checkbox will listen for the [onChanged] callback and rebuild the checkbox with a new [value] to update the visual appearance of the checkbox.
+复选框本身不维护任何状态。当复选框的状态发生变化时，该组件会调用 [onChanged] 回调。使用复选框的大多数组件都会监听 [onChanged] 回调，并用新的 [value] 重建复选框以更新其视觉外观。
 
-The following arguments are required:
+以下参数为必需参数：
 
-- [value], which determines whether the checkbox is checked. The [value] can only be null if [tristate] is true.
-- [onChanged], which is called when the value of the checkbox should change. It can be set to null to disable the checkbox.
+- [value]，决定复选框是否被选中。只有当 [tristate] 为 true 时，[value] 才可以为 null。
+- [onChanged]，在复选框的值需要改变时被调用。可以设为 null 以禁用该复选框。
 
 ### adaptive
 
@@ -105,29 +105,29 @@ const Checkbox.adaptive({
 })
 ```
 
-Creates an adaptive [Checkbox] based on whether the target platform is iOS or macOS, following Material design's [Cross-platform guidelines](https://material.io/design/platform-guidance/cross-platform-adaptation.html).
+根据目标平台是否为 iOS 或 macOS，按照 Material Design 的[跨平台指南](https://material.io/design/platform-guidance/cross-platform-adaptation.html)创建一个自适应的 [Checkbox]。
 
-On iOS and macOS, this constructor creates a [CupertinoCheckbox], which has matching functionality and presentation as Material checkboxes, and are the graphics expected on iOS. On other platforms, this creates a Material design [Checkbox].
+在 iOS 和 macOS 上，此构造函数会创建一个 [CupertinoCheckbox]，其功能和外观与 Material 复选框一致，且符合 iOS 平台的预期效果。在其他平台上，则会创建一个 Material Design 的 [Checkbox]。
 
-If a [CupertinoCheckbox] is created, the following parameters are ignored: [fillColor], [hoverColor], [overlayColor], [splashRadius], [materialTapTargetSize], [visualDensity], [isError]. However, [shape] and [side] will still affect the [CupertinoCheckbox] and should be handled if native fidelity is important.
+如果创建的是 [CupertinoCheckbox]，以下参数会被忽略：[fillColor]、[hoverColor]、[overlayColor]、[splashRadius]、[materialTapTargetSize]、[visualDensity]、[isError]。不过 [shape] 和 [side] 仍会影响 [CupertinoCheckbox]，如果需要保持原生一致性，应妥善处理这两个参数。
 
-The target platform is based on the current [Theme]: [ThemeData.platform].
+目标平台由当前的 [Theme] 决定：[ThemeData.platform]。
 
 ## 静态属性
 
 ### width
 
-The width of a checkbox widget.
+复选框组件的宽度。
 
 ## 实例属性
 
 ### activeColor
 
-The color to use when this checkbox is checked.
+此复选框被选中时使用的颜色。
 
-Defaults to [ColorScheme.secondary].
+默认值为 [ColorScheme.secondary]。
 
-If [fillColor] returns a non-null color in the [WidgetState.selected] state, it will be used instead of this color.
+如果 [fillColor] 在 [WidgetState.selected] 状态下返回非空颜色，则会优先使用该颜色，而不是此属性。
 
 ### autofocus
 
@@ -136,26 +136,26 @@ If [fillColor] returns a non-null color in the [WidgetState.selected] state, it 
 ### checkColor
 
 {@template material_ui.checkbox.checkColor}
-The color to use for the check icon when this checkbox is checked.
+此复选框被选中时，勾选图标所使用的颜色。
 {@endtemplate}
 
-If null, then the value of [CheckboxThemeData.checkColor] is used. If that is also null, then Color(0xFFFFFFFF) is used.
+如果为 null，则使用 [CheckboxThemeData.checkColor] 的值；如果该值也为 null，则使用 Color(0xFFFFFFFF)。
 
 ### fillColor
 
 {@template material_ui.checkbox.fillColor}
-The color that fills the checkbox, in all [WidgetState]s.
+复选框在所有 [WidgetState] 下的填充颜色。
 
-Resolves in the following states:
+在以下状态下会进行解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
 
 <callout-box>
 
-This example resolves the [fillColor] based on the current [WidgetState] of the [Checkbox], providing a different [Color] when it is [WidgetState.disabled].
+此示例根据 [Checkbox] 当前的 [WidgetState] 来解析 [fillColor]，在 [WidgetState.disabled] 状态下提供不同的 [Color]。
 
 ```dart
 Checkbox(
@@ -173,15 +173,15 @@ Checkbox(
 </callout-box>
 {@endtemplate}
 
-If null, then the value of [activeColor] is used in the selected state. If that is also null, the value of [CheckboxThemeData.fillColor] is used. If that is also null, then [ThemeData.disabledColor] is used in the disabled state, [ColorScheme.secondary] is used in the selected state, and [ThemeData.unselectedWidgetColor] is used in the default state.
+如果为 null，则在选中状态下使用 [activeColor] 的值；如果该值也为 null，则使用 [CheckboxThemeData.fillColor] 的值；如果该值也为 null，则在禁用状态下使用 [ThemeData.disabledColor]，在选中状态下使用 [ColorScheme.secondary]，在默认状态下使用 [ThemeData.unselectedWidgetColor]。
 
 ### focusColor
 
-The color for the checkbox's [Material] when it has the input focus.
+复选框的 [Material] 在获得输入焦点时使用的颜色。
 
-If [overlayColor] returns a non-null color in the [WidgetState.focused] state, it will be used instead.
+如果 [overlayColor] 在 [WidgetState.focused] 状态下返回非空颜色，则会优先使用该颜色。
 
-If null, then the value of [CheckboxThemeData.overlayColor] is used in the focused state. If that is also null, then the value of [ThemeData.focusColor] is used.
+如果为 null，则在获得焦点状态下使用 [CheckboxThemeData.overlayColor] 的值；如果该值也为 null，则使用 [ThemeData.focusColor] 的值。
 
 ### focusNode
 
@@ -190,62 +190,62 @@ If null, then the value of [CheckboxThemeData.overlayColor] is used in the focus
 ### hoverColor
 
 {@template material_ui.checkbox.hoverColor}
-The color for the checkbox's [Material] when a pointer is hovering over it.
+指针悬停在复选框上时，复选框的 [Material] 所使用的颜色。
 
-If [overlayColor] returns a non-null color in the [WidgetState.hovered] state, it will be used instead.
+如果 [overlayColor] 在 [WidgetState.hovered] 状态下返回非空颜色，则会优先使用该颜色。
 {@endtemplate}
 
-If null, then the value of [CheckboxThemeData.overlayColor] is used in the hovered state. If that is also null, then the value of [ThemeData.hoverColor] is used.
+如果为 null，则在悬停状态下使用 [CheckboxThemeData.overlayColor] 的值；如果该值也为 null，则使用 [ThemeData.hoverColor] 的值。
 
 ### isError
 
 {@template material_ui.checkbox.isError}
-True if this checkbox wants to show an error state.
+如果为 true，此复选框会显示错误状态。
 
-The checkbox will have different default container color and check color when this is true. This is only used when [ThemeData.useMaterial3] is set to true.
+此时复选框会使用不同的默认容器颜色和勾选颜色。该属性仅在 [ThemeData.useMaterial3] 设为 true 时生效。
 {@endtemplate}
 
-Defaults to false.
+默认值为 false。
 
 ### materialTapTargetSize
 
 {@template material_ui.checkbox.materialTapTargetSize}
-Configures the minimum size of the tap target.
+配置点击目标区域的最小尺寸。
 {@endtemplate}
 
-If null, then the value of [CheckboxThemeData.materialTapTargetSize] is used. If that is also null, then the value of [ThemeData.materialTapTargetSize] is used.
+如果为 null，则使用 [CheckboxThemeData.materialTapTargetSize] 的值；如果该值也为 null，则使用 [ThemeData.materialTapTargetSize] 的值。
 
-See also:
+另请参阅：
 
-- [MaterialTapTargetSize], for a description of how this affects tap targets.
+- [MaterialTapTargetSize]，了解该属性对点击目标区域的影响。
 
 ### mouseCursor
 
 {@template material_ui.checkbox.mouseCursor}
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在该组件上时显示的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，则会使用 [WidgetStateProperty.resolve] 对以下 [WidgetState] 进行解析：
 
-- [WidgetState.selected].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
   {@endtemplate}
 
-When [value] is null and [tristate] is true, [WidgetState.selected] is included as a state.
+当 [value] 为 null 且 [tristate] 为 true 时，会额外包含 [WidgetState.selected] 状态。
 
-If this property is null, the value of [CheckboxThemeData.mouseCursor] is used. If that is also null, [WidgetStateMouseCursor.adaptiveClickable] is used.
+如果此属性为 null，则使用 [CheckboxThemeData.mouseCursor] 的值；如果该值也为 null，则使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### onChanged
 
-Called when the value of the checkbox should change.
+在复选框的值需要改变时被调用。
 
-The checkbox passes the new value to the callback but does not actually change state until the parent widget rebuilds the checkbox with the new value.
+复选框会将新值传递给该回调，但实际状态不会改变，直到父组件用新值重建复选框为止。
 
-If this callback is null, the checkbox will be displayed as disabled and will not respond to input gestures.
+如果此回调为 null，复选框将显示为禁用状态，且不会响应输入手势。
 
-When the checkbox is tapped, if [tristate] is false (the default) then the [onChanged] callback will be applied to `!value`. If [tristate] is true this callback cycle from false to true to null.
+点击复选框时，如果 [tristate] 为 false（默认值），[onChanged] 回调会接收到 `!value`；如果 [tristate] 为 true，该回调会按 false → true → null 的顺序循环取值。
 
-The callback provided to [onChanged] should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt; for example:
+传给 [onChanged] 的回调应使用 [State.setState] 方法更新父级 [StatefulWidget] 的状态，以便父组件重建，例如：
 
 ```dart
 Checkbox(
@@ -261,91 +261,91 @@ Checkbox(
 ### overlayColor
 
 {@template material_ui.checkbox.overlayColor}
-The color for the checkbox's [Material].
+复选框的 [Material] 所使用的颜色。
 
-Resolves in the following states:
+在以下状态下会进行解析：
 
-- [WidgetState.pressed].
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
+- [WidgetState.pressed]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
   {@endtemplate}
 
-If null, then the value of [activeColor] with alpha [kRadialReactionAlpha], [focusColor] and [hoverColor] is used in the pressed, focused and hovered state. If that is also null, the value of [CheckboxThemeData.overlayColor] is used. If that is also null, then the value of [ColorScheme.secondary] with alpha [kRadialReactionAlpha], [ThemeData.focusColor] and [ThemeData.hoverColor] is used in the pressed, focused and hovered state.
+如果为 null，则在按下、获得焦点和悬停状态下分别使用带 [kRadialReactionAlpha] 透明度的 [activeColor]、[focusColor] 和 [hoverColor]；如果该值也为 null，则使用 [CheckboxThemeData.overlayColor] 的值；如果该值也为 null，则在按下、获得焦点和悬停状态下分别使用带 [kRadialReactionAlpha] 透明度的 [ColorScheme.secondary]、[ThemeData.focusColor] 和 [ThemeData.hoverColor]。
 
 ### semanticLabel
 
 {@template material_ui.checkbox.semanticLabel}
-The semantic label for the checkbox that will be announced by screen readers.
+复选框的语义标签，供屏幕阅读器播报。
 
-This is announced by assistive technologies (e.g TalkBack/VoiceOver).
+该标签会被辅助技术（如 TalkBack/VoiceOver）播报。
 
-This label does not show in the UI.
+此标签不会在界面上显示。
 {@endtemplate}
 
 ### shape
 
 {@template material_ui.checkbox.shape}
-The shape of the checkbox's [Material].
+复选框的 [Material] 的形状。
 {@endtemplate}
 
-If this property is null then the ambient [CheckboxThemeData.shape] is used. If that's null then the shape will be a [RoundedRectangleBorder] with a circular corner radius of 1.0 in Material 2, and 2.0 in Material 3.
+如果此属性为 null，则使用环境中的 [CheckboxThemeData.shape]；如果该值也为 null，则使用 [RoundedRectangleBorder]，在 Material 2 下圆角半径为 1.0，在 Material 3 下为 2.0。
 
 ### side
 
 {@template material_ui.checkbox.side}
-The color and width of the checkbox's border.
+复选框边框的颜色和宽度。
 
-This property can be a [WidgetStateBorderSide] that can specify different border color and widths depending on the checkbox's state.
+该属性可以是 [WidgetStateBorderSide]，从而根据复选框的状态指定不同的边框颜色和宽度。
 
-Resolves in the following states:
+在以下状态下会进行解析：
 
-- [WidgetState.pressed].
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
-- [WidgetState.error].
+- [WidgetState.pressed]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
+- [WidgetState.error]。
 
-If this property is not a [WidgetStateBorderSide] and it is non-null, then it is only rendered when the checkbox's value is false. The difference in interpretation is for backwards compatibility.
+如果该属性不是 [WidgetStateBorderSide] 且不为 null，则只在复选框的值为 false 时才会渲染。这种不同的处理方式是为了保持向后兼容。
 {@endtemplate}
 
-If this property is null, then the ambient [CheckboxThemeData.side] is used. If that is also null, then the side will be width 2.
+如果此属性为 null，则使用环境中的 [CheckboxThemeData.side]；如果该值也为 null，则边框宽度为 2。
 
 ### splashRadius
 
 {@template material_ui.checkbox.splashRadius}
-The splash radius of the circular [Material] ink response.
+圆形 [Material] 水波纹反馈的溅射半径。
 {@endtemplate}
 
-If null, then the value of [CheckboxThemeData.splashRadius] is used. If that is also null, then [kRadialReactionRadius] is used.
+如果为 null，则使用 [CheckboxThemeData.splashRadius] 的值；如果该值也为 null，则使用 [kRadialReactionRadius]。
 
 ### tristate
 
-If true the checkbox's [value] can be true, false, or null.
+如果为 true，此复选框的 [value] 可以是 true、false 或 null。
 
-[Checkbox] displays a dash when its value is null.
+当值为 null 时，[Checkbox] 会显示一条短横线。
 
-When a tri-state checkbox ([tristate] is true) is tapped, its [onChanged] callback will be applied to true if the current value is false, to null if value is true, and to false if value is null (i.e. it cycles through false => true => null => false when tapped).
+点击三态复选框（[tristate] 为 true）时，如果当前值为 false，[onChanged] 回调会接收到 true；如果当前值为 true，会接收到 null；如果当前值为 null，会接收到 false（即点击时按 false ⇒ true ⇒ null ⇒ false 的顺序循环）。
 
-If tristate is false (the default), [value] must not be null.
+如果 tristate 为 false（默认值），则 [value] 不能为 null。
 
 ### value
 
-Whether this checkbox is checked.
+此复选框是否被选中。
 
-When [tristate] is true, a value of null corresponds to the mixed state. When [tristate] is false, this value must not be null.
+当 [tristate] 为 true 时，值为 null 对应混合状态。当 [tristate] 为 false 时，该值不能为 null。
 
 ### visualDensity
 
 {@template material_ui.checkbox.visualDensity}
-Defines how compact the checkbox's layout will be.
+定义复选框布局的紧凑程度。
 {@endtemplate}
 
 {@macro material_ui.themedata.visualDensity}
 
-If null, then the value of [CheckboxThemeData.visualDensity] is used. If that is also null and if [ThemeData.useMaterial3] is false, then the value of [ThemeData.visualDensity] is used. Otherwise, the default value is [VisualDensity.standard].
+如果为 null，则使用 [CheckboxThemeData.visualDensity] 的值；如果该值也为 null，且 [ThemeData.useMaterial3] 为 false，则使用 [ThemeData.visualDensity] 的值；否则默认值为 [VisualDensity.standard]。
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
+- [ThemeData.visualDensity]，为 [Theme] 内的所有组件指定 [visualDensity]。

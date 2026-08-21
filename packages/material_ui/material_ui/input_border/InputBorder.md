@@ -3,19 +3,19 @@ title: InputBorder
 slug: InputBorder-class
 ---
 
-Defines the appearance of an [InputDecorator]'s border.
+定义 [InputDecorator]（输入装饰器）边框的外观。
 
-An input decorator's border is specified by [InputDecoration.border].
+输入装饰器的边框由 [InputDecoration.border] 指定。
 
-The border is drawn relative to the input decorator's "container" which is the optionally filled area above the decorator's helper, error, and counter.
+边框相对于输入装饰器的"容器"绘制，该容器是装饰器的帮助文本、错误文本和计数器上方可选的填充区域。
 
-Input border's are decorated with a line whose weight and color are defined by [borderSide]. The input decorator's renderer animates the input border's appearance in response to state changes, like gaining or losing the focus, by creating new copies of its input border with [copyWith].
+输入边框由一条线装饰，其粗细和颜色由 [borderSide] 定义。当状态发生变化（例如获得或失去焦点）时，输入装饰器的渲染器会通过 [copyWith] 创建输入边框的新副本，以此实现边框外观的动画效果。
 
-See also:
+另请参阅：
 
-- [UnderlineInputBorder], the default [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputDecoration], which is used to configure an [InputDecorator].
+- [UnderlineInputBorder]：默认的 [InputDecorator] 边框，在输入装饰器容器的底部绘制一条水平线。
+- [OutlineInputBorder]：一种 [InputDecorator] 边框，在输入装饰器容器周围绘制一个圆角矩形。
+- [InputDecoration]：用于配置 [InputDecorator]。
 
 ## 构造函数
 
@@ -25,32 +25,32 @@ See also:
 const InputBorder({BorderSide borderSide = BorderSide.none})
 ```
 
-Creates a border for an [InputDecorator].
+为 [InputDecorator] 创建一个边框。
 
-Applications typically do not specify a [borderSide] parameter because the [InputDecorator] substitutes its own, using [copyWith], based on the current theme and [InputDecorator.isFocused].
+应用通常不会指定 [borderSide] 参数，因为 [InputDecorator] 会根据当前主题和 [InputDecorator.isFocused] 状态，使用 [copyWith] 替换为自己的边框。
 
 ## 静态属性
 
 ### none
 
-No input border.
+表示无输入边框。
 
-Use this value with [InputDecoration.border] to specify that no border should be drawn. The [InputDecoration.collapsed] constructor sets its border to this value.
+将此值与 [InputDecoration.border] 搭配使用，即可指定不绘制任何边框。[InputDecoration.collapsed] 构造函数会将其边框设置为此值。
 
 ## 实例属性
 
 ### borderSide
 
-Defines the border line's color and weight.
+定义边框线的颜色和粗细。
 
-The [InputDecorator] creates copies of its input border, using [copyWith], based on the current theme and [InputDecorator.isFocused].
+[InputDecorator] 会根据当前主题和 [InputDecorator.isFocused] 状态，使用 [copyWith] 创建其输入边框的副本。
 
 ### isOutline
 
 no setter
-True if this border will enclose the [InputDecorator]'s container.
+如果此边框将包围 [InputDecorator] 的容器，则为 true。
 
-This property affects the alignment of container's contents. For example when an input decorator is configured with an [OutlineInputBorder] its label is centered with its container.
+此属性会影响容器内容的对齐方式。例如，当输入装饰器配置为 [OutlineInputBorder] 时，其标签会与容器居中对齐。
 
 ## 实例方法
 
@@ -60,7 +60,7 @@ This property affects the alignment of container's contents. For example when an
 InputBorder copyWith({BorderSide? borderSide})
 ```
 
-Creates a copy of this input border with the specified `borderSide`.
+使用指定的 `borderSide` 创建此输入边框的副本。
 
 ### paint
 
@@ -76,8 +76,8 @@ void paint(
 ```
 
 override
-Paint this input border on [canvas].
+在 [canvas] 上绘制此输入边框。
 
-The [rect] parameter bounds the [InputDecorator]'s container.
+[rect] 参数限定 [InputDecorator] 容器的边界。
 
-The additional `gap` parameters reflect the state of the [InputDecorator]'s floating label. When an input decorator gains the focus, its label animates upwards, to make room for the input child. The [gapStart] and [gapExtent] parameters define a floating label width interval, and [gapPercentage] defines the animation's progress (0.0 to 1.0).
+额外的 `gap` 参数反映 [InputDecorator] 浮动标签的状态。当输入装饰器获得焦点时，其标签会向上动画移动，为输入的子组件腾出空间。[gapStart] 和 [gapExtent] 参数定义浮动标签的宽度区间，[gapPercentage] 定义动画的进度（0.0 至 1.0）。

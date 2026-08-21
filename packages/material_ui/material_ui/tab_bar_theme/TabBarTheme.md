@@ -3,15 +3,15 @@ title: TabBarTheme
 slug: TabBarTheme-class
 ---
 
-Defines default property values for descendant [TabBar] widgets.
+为后代 [TabBar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [TabBarThemeData] object using [TabBarTheme.of]. Instances of [TabBarThemeData] can be customized with [TabBarThemeData.copyWith].
+后代组件通过 [TabBarTheme.of] 获取当前的 [TabBarThemeData] 对象。可以使用 [TabBarThemeData.copyWith] 定制 [TabBarThemeData] 实例。
 
-Typically a [TabBarThemeData] is specified as part of the overall [Theme] with [ThemeData.tabBarTheme].
+通常会通过 [ThemeData.tabBarTheme] 将 [TabBarThemeData] 指定为整体 [Theme] 的一部分。
 
-See also:
+另请参阅：
 
-- [TabBarThemeData], which describes the actual configuration of a tab bar theme.
+- [TabBarThemeData]，描述标签栏主题的实际配置。
 
 ## 构造函数
 
@@ -41,7 +41,7 @@ const TabBarTheme({
 })
 ```
 
-Creates a tab bar theme that can be used with [ThemeData.tabBarTheme].
+创建一个可用于 [ThemeData.tabBarTheme] 的标签栏主题。
 
 ## 静态方法
 
@@ -51,11 +51,11 @@ Creates a tab bar theme that can be used with [ThemeData.tabBarTheme].
 TabBarTheme lerp(TabBarTheme a, TabBarTheme b, double t)
 ```
 
-Linearly interpolate between two tab bar themes.
+在两个标签栏主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
-This method is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.lerp] instead.
+此方法已过时，将在未来版本中弃用：请改用 [TabBarThemeData.lerp]。
 
 ### of
 
@@ -63,9 +63,9 @@ This method is obsolete and will be deprecated in a future release: please use t
 TabBarThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [TabBarTheme] ancestor. If there is no ancestor, it returns [ThemeData.tabBarTheme].
+返回最近的 [TabBarTheme] 祖先组件的配置 [data]。如果没有祖先组件，则返回 [ThemeData.tabBarTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TabBarThemeData theme = TabBarTheme.of(context);
@@ -76,119 +76,119 @@ TabBarThemeData theme = TabBarTheme.of(context);
 ### data
 
 no setter
-The properties used for all descendant [TabBar] widgets.
+用于所有后代 [TabBar] 组件的属性集合。
 
 ### dividerColor
 
 no setter
-Overrides the default value for [TabBar.dividerColor].
+重写 [TabBar.dividerColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.dividerColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.dividerColor] 属性。
 
 ### dividerHeight
 
 no setter
-Overrides the default value for [TabBar.dividerHeight].
+重写 [TabBar.dividerHeight] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.dividerHeight] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.dividerHeight] 属性。
 
 ### indicator
 
 no setter
-Overrides the default value for [TabBar.indicator].
+重写 [TabBar.indicator] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.indicator] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.indicator] 属性。
 
 ### indicatorAnimation
 
 no setter
-Overrides the default value for [TabBar.indicatorAnimation].
+重写 [TabBar.indicatorAnimation] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.indicatorAnimation] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.indicatorAnimation] 属性。
 
 ### indicatorColor
 
 no setter
-Overrides the default value for [TabBar.indicatorColor].
+重写 [TabBar.indicatorColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.indicatorColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.indicatorColor] 属性。
 
 ### indicatorSize
 
 no setter
-Overrides the default value for [TabBar.indicatorSize].
+重写 [TabBar.indicatorSize] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.indicatorSize] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.indicatorSize] 属性。
 
 ### labelColor
 
 no setter
-Overrides the default value for [TabBar.labelColor].
+重写 [TabBar.labelColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.labelColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.labelColor] 属性。
 
 ### labelPadding
 
 no setter
-Overrides the default value for [TabBar.labelPadding].
+重写 [TabBar.labelPadding] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.labelPadding] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.labelPadding] 属性。
 
 ### labelStyle
 
 no setter
-Overrides the default value for [TabBar.labelStyle].
+重写 [TabBar.labelStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.labelStyle] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.labelStyle] 属性。
 
 ### mouseCursor
 
 no setter
-Overrides the default value of [TabBar.mouseCursor].
+重写 [TabBar.mouseCursor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.mouseCursor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.mouseCursor] 属性。
 
 ### overlayColor
 
 no setter
-Overrides the default value for [TabBar.overlayColor].
+重写 [TabBar.overlayColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.overlayColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.overlayColor] 属性。
 
 ### splashFactory
 
 no setter
-Overrides the default value for [TabBar.splashFactory].
+重写 [TabBar.splashFactory] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.splashFactory] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.splashFactory] 属性。
 
 ### tabAlignment
 
 no setter
-Overrides the default value for [TabBar.tabAlignment].
+重写 [TabBar.tabAlignment] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.tabAlignment] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.tabAlignment] 属性。
 
 ### textScaler
 
 no setter
-Overrides the default value for [TabBar.textScaler].
+重写 [TabBar.textScaler] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.textScaler] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.textScaler] 属性。
 
 ### unselectedLabelColor
 
 no setter
-Overrides the default value for [TabBar.unselectedLabelColor].
+重写 [TabBar.unselectedLabelColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.unselectedLabelColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.unselectedLabelColor] 属性。
 
 ### unselectedLabelStyle
 
 no setter
-Overrides the default value for [TabBar.unselectedLabelStyle].
+重写 [TabBar.unselectedLabelStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.unselectedLabelStyle] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [TabBarThemeData.unselectedLabelStyle] 属性。
 
 ## 实例方法
 
@@ -215,6 +215,6 @@ TabBarTheme copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一份副本，并用给定字段的新值替换原值。
 
-This method is obsolete and will be deprecated in a future release: please use the [TabBarThemeData.copyWith] instead.
+此方法已过时，将在未来版本中弃用：请改用 [TabBarThemeData.copyWith] 方法。

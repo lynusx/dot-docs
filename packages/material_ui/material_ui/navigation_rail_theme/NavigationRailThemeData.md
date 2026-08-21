@@ -3,17 +3,17 @@ title: NavigationRailThemeData
 slug: NavigationRailThemeData-class
 ---
 
-Defines default property values for descendant [NavigationRail] widgets.
+为后代 [NavigationRail] 组件定义默认属性值。
 
-Descendant widgets obtain the current [NavigationRailThemeData] object using [NavigationRailTheme.of]. Instances of [NavigationRailThemeData] can be customized with [NavigationRailThemeData.copyWith].
+后代组件通过 [NavigationRailTheme.of] 获取当前的 [NavigationRailThemeData] 对象。可以使用 [NavigationRailThemeData.copyWith] 自定义 [NavigationRailThemeData] 实例。
 
-Typically a [NavigationRailThemeData] is specified as part of the overall [Theme] with [ThemeData.navigationRailTheme].
+通常，[NavigationRailThemeData] 会通过 [ThemeData.navigationRailTheme] 作为整体 [Theme] 的一部分来指定。
 
-All [NavigationRailThemeData] properties are `null` by default. When null, the [NavigationRail] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults based on the overall [Theme]'s textTheme and colorScheme. See the individual [NavigationRail] properties for details.
+所有 [NavigationRailThemeData] 属性默认均为 `null`。当为 null 时，如果 [ThemeData] 中存在对应的值，[NavigationRail] 会使用这些值；否则会根据整体 [Theme] 的 textTheme 和 colorScheme 提供自己的默认值。详情请参阅各个 [NavigationRail] 属性。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，描述应用整体主题信息的类。
 
 ## 构造函数
 
@@ -37,7 +37,7 @@ const NavigationRailThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.navigationRailTheme].
+创建一个可用于 [ThemeData.navigationRailTheme] 的主题。
 
 ## 静态方法
 
@@ -51,9 +51,9 @@ NavigationRailThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two navigation rail themes.
+在两个导航栏主题之间进行线性插值。
 
-If both arguments are null then null is returned.
+如果两个参数都为 null，则返回 null。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -61,55 +61,55 @@ If both arguments are null then null is returned.
 
 ### backgroundColor
 
-Color to be used for the [NavigationRail]'s background.
+用于 [NavigationRail] 背景的颜色。
 
 ### elevation
 
-The z-coordinate to be used for the [NavigationRail]'s elevation.
+用于 [NavigationRail] 层级高度的 z 坐标。
 
 ### groupAlignment
 
-The alignment for the [NavigationRailDestination]s as they are positioned within the [NavigationRail].
+[NavigationRailDestination] 在 [NavigationRail] 内定位时使用的对齐方式。
 
 ### indicatorColor
 
-Overrides the default value of [NavigationRail]'s selection indicator color, when [useIndicator] is true.
+当 [useIndicator] 为 true 时，覆盖 [NavigationRail] 选中指示器颜色的默认值。
 
 ### indicatorShape
 
-Overrides the default shape of the [NavigationRail]'s selection indicator.
+覆盖 [NavigationRail] 选中指示器的默认形状。
 
 ### labelType
 
-The type that defines the layout and behavior of the labels in the [NavigationRail].
+定义 [NavigationRail] 中标签布局和行为的类型。
 
 ### minExtendedWidth
 
-Overrides the default value of [NavigationRail]'s minimum width when it is extended.
+覆盖 [NavigationRail] 处于展开状态时最小宽度的默认值。
 
 ### minWidth
 
-Overrides the default value of [NavigationRail]'s minimum width when it is not extended.
+覆盖 [NavigationRail] 处于非展开状态时最小宽度的默认值。
 
 ### selectedIconTheme
 
-The theme to merge with the default icon theme for [NavigationRailDestination] icons, when the destination is selected.
+当目的地被选中时，与 [NavigationRailDestination] 图标的默认图标主题合并的主题。
 
 ### selectedLabelTextStyle
 
-The style to merge with the default text style for [NavigationRailDestination] labels, when the destination is selected.
+当目的地被选中时，与 [NavigationRailDestination] 标签的默认文本样式合并的样式。
 
 ### unselectedIconTheme
 
-The theme to merge with the default icon theme for [NavigationRailDestination] icons, when the destination is not selected.
+当目的地未被选中时，与 [NavigationRailDestination] 图标的默认图标主题合并的主题。
 
 ### unselectedLabelTextStyle
 
-The style to merge with the default text style for [NavigationRailDestination] labels, when the destination is not selected.
+当目的地未被选中时，与 [NavigationRailDestination] 标签的默认文本样式合并的样式。
 
 ### useIndicator
 
-Whether or not the selected [NavigationRailDestination] should include a [NavigationIndicator].
+被选中的 [NavigationRailDestination] 是否应包含 [NavigationIndicator]。
 
 ## 实例方法
 
@@ -133,4 +133,4 @@ NavigationRailThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。

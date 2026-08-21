@@ -3,12 +3,12 @@ title: DefaultMaterialLocalizations
 slug: DefaultMaterialLocalizations-class
 ---
 
-US English strings for the material widgets.
+Material 组件所使用的美式英语字符串。
 
-See also:
+另请参阅：
 
-- [GlobalMaterialLocalizations], which provides material localizations for many languages.
-- [MaterialApp.localizationsDelegates], which automatically includes [DefaultMaterialLocalizations.delegate] by default.
+- [GlobalMaterialLocalizations]，为多种语言提供 Material 本地化支持。
+- [MaterialApp.localizationsDelegates]，默认会自动包含 [DefaultMaterialLocalizations.delegate]。
 
 ## 构造函数
 
@@ -18,17 +18,17 @@ See also:
 const DefaultMaterialLocalizations()
 ```
 
-Constructs an object that defines the material widgets' localized strings for US English (only).
+构造一个对象，为 Material 组件定义（仅限）美式英语的本地化字符串。
 
-[LocalizationsDelegate] implementations typically call the static [load] function, rather than constructing this class directly.
+[LocalizationsDelegate] 的实现通常会调用静态方法 [load]，而不是直接构造此类。
 
 ## 静态属性
 
 ### delegate
 
-A [LocalizationsDelegate] that uses [DefaultMaterialLocalizations.load] to create an instance of this class.
+一个 [LocalizationsDelegate]，使用 [DefaultMaterialLocalizations.load] 创建此类的实例。
 
-[MaterialApp] automatically adds this value to [MaterialApp.localizationsDelegates].
+[MaterialApp] 会自动将此值添加到 [MaterialApp.localizationsDelegates] 中。
 
 ## 静态方法
 
@@ -38,8 +38,8 @@ A [LocalizationsDelegate] that uses [DefaultMaterialLocalizations.load] to creat
 Future<MaterialLocalizations> load(Locale locale)
 ```
 
-Creates an object that provides US English resource values for the material library widgets.
+创建一个对象，为 Material 库组件提供美式英语的资源值。
 
-The [locale] parameter is ignored.
+[locale] 参数会被忽略。
 
-This method is typically used to create a [LocalizationsDelegate]. The [MaterialApp] does so by default.
+此方法通常用于创建 [LocalizationsDelegate]。[MaterialApp] 默认会这样做。

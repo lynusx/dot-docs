@@ -3,23 +3,23 @@ title: CheckboxListTile
 slug: CheckboxListTile-class
 ---
 
-A [ListTile] with a [Checkbox]. In other words, a checkbox with a label.
+一个带有 [Checkbox] 的 [ListTile]。换句话说，就是一个带标签的复选框。
 
-The entire list tile is interactive: tapping anywhere in the tile toggles the checkbox.
+整个列表项都是可交互的：点击列表项中的任意位置都会切换复选框的状态。
 
-Learn more about [CheckboxListTile] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=RkSqPAn9szs).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=RkSqPAn9szs)上了解更多关于 [CheckboxListTile] 的信息。
 
-The [value], [onChanged], [activeColor] and [checkColor] properties of this widget are identical to the similarly-named properties on the [Checkbox] widget.
+此组件的 [value]、[onChanged]、[activeColor] 和 [checkColor] 属性与 [Checkbox] 组件上同名的属性完全相同。
 
-The [title], [subtitle], [isThreeLine], [dense], and [contentPadding] properties are like those of the same name on [ListTile].
+[title]、[subtitle]、[isThreeLine]、[dense] 和 [contentPadding] 属性与 [ListTile] 上同名的属性类似。
 
-The [selected] property on this widget is similar to the [ListTile.selected] property. This tile's [activeColor] is used for the selected item's text color, or the theme's [CheckboxThemeData.overlayColor] if [activeColor] is null.
+此组件的 [selected] 属性与 [ListTile.selected] 属性类似。当项被选中时，此列表项的 [activeColor] 用作文本颜色；如果 [activeColor] 为空，则使用主题的 [CheckboxThemeData.overlayColor]。
 
-This widget does not coordinate the [selected] state and the [value] state; to have the list tile appear selected when the checkbox is checked, pass the same value to both.
+此组件不会协调 [selected] 状态和 [value] 状态；如果想让复选框被选中时列表项也表现为已选中状态，需要给两者传入相同的值。
 
-The checkbox is shown on the right by default in left-to-right languages (i.e. the trailing edge). This can be changed using [controlAffinity]. The [secondary] widget is placed on the opposite side. This maps to the [ListTile.leading] and [ListTile.trailing] properties of [ListTile].
+在从左到右的语言环境中，复选框默认显示在右侧（即结束边缘）。可以使用 [controlAffinity] 更改这一位置。[secondary] 组件放置在相反的一侧。这分别对应 [ListTile] 的 [ListTile.leading] 和 [ListTile.trailing] 属性。
 
-This widget requires a [Material] widget ancestor in the tree to paint itself on, which is typically provided by the app's [Scaffold]. The [tileColor], and [selectedTileColor] are not painted by the [CheckboxListTile] itself but by the [Material] widget ancestor. In this case, one can wrap a [Material] widget around the [CheckboxListTile], e.g.:
+此组件需要在组件树中有一个 [Material] 祖先组件才能绘制自身，通常由应用的 [Scaffold] 提供。[tileColor] 和 [selectedTileColor] 不是由 [CheckboxListTile] 自身绘制的，而是由祖先 [Material] 组件绘制的。在这种情况下，可以用一个 [Material] 组件包裹 [CheckboxListTile]，例如：
 
 <callout-box>
 
@@ -39,19 +39,19 @@ ColoredBox(
 
 </callout-box>
 
-## Performance considerations when wrapping [CheckboxListTile] with [Material]
+## 用 [Material] 包裹 [CheckboxListTile] 时的性能考量
 
-Wrapping a large number of [CheckboxListTile]s individually with [Material]s is expensive. Consider only wrapping the [CheckboxListTile]s that require it or include a common [Material] ancestor where possible.
+单独用 [Material] 包裹大量 [CheckboxListTile] 的开销很大。请只在确实需要的 [CheckboxListTile] 上单独包裹，或尽可能让它们共用一个公共的 [Material] 祖先组件。
 
-To show the [CheckboxListTile] as disabled, pass null as the [onChanged] callback.
+要将 [CheckboxListTile] 显示为禁用状态，请将 [onChanged] 回调传为 null。
 
 <callout-box>
 
 ![CheckboxListTile sample](https://flutter.github.io/assets-for-api-docs/assets/material/checkbox_list_tile.png)
 
-This widget shows a checkbox that, when checked, slows down all animations (including the animation of the checkbox itself getting checked!).
+此组件显示一个复选框，勾选后会减慢所有动画的速度（包括复选框自身被勾选时的动画！）。
 
-This sample requires that you also import 'package:flutter/scheduler.dart', so that you can reference [timeDilation].
+此示例还需要导入 `package:flutter/scheduler.dart`，以便引用 [timeDilation]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -61,7 +61,7 @@ This sample requires that you also import 'package:flutter/scheduler.dart', so t
 
 <callout-box>
 
-This sample demonstrates how [CheckboxListTile] positions the checkbox widget relative to the text in different configurations.
+此示例演示了在不同配置下，[CheckboxListTile] 如何相对于文本定位复选框组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -69,19 +69,19 @@ This sample demonstrates how [CheckboxListTile] positions the checkbox widget re
 
 </callout-box>
 
-## Semantics in CheckboxListTile
+## CheckboxListTile 中的语义
 
-Since the entirety of the CheckboxListTile is interactive, it should represent itself as a single interactive entity.
+由于整个 CheckboxListTile 都是可交互的，它应该将自身表现为单一的可交互实体。
 
-To do so, a CheckboxListTile widget wraps its children with a [MergeSemantics] widget. [MergeSemantics] will attempt to merge its descendant [Semantics] nodes into one node in the semantics tree. Therefore, CheckboxListTile will throw an error if any of its children requires its own [Semantics] node.
+为此，CheckboxListTile 组件会用 [MergeSemantics] 组件包裹其子组件。[MergeSemantics] 会尝试将其后代 [Semantics] 节点合并为语义树中的单个节点。因此，如果 CheckboxListTile 的任何子组件需要拥有自己的 [Semantics] 节点，CheckboxListTile 将抛出错误。
 
-For example, you cannot nest a [RichText] widget as a descendant of CheckboxListTile. [RichText] has an embedded gesture recognizer that requires its own [Semantics] node, which directly conflicts with CheckboxListTile's desire to merge all its descendants' semantic nodes into one. Therefore, it may be necessary to create a custom radio tile widget to accommodate similar use cases.
+例如，不能将 [RichText] 组件嵌套为 CheckboxListTile 的后代。[RichText] 内嵌了一个手势识别器，需要拥有自己的 [Semantics] 节点，这与 CheckboxListTile 希望将其所有后代的语义节点合并为一个节点的意图直接冲突。因此，对于类似的用例，可能需要创建一个自定义的单选列表项组件来处理。
 
 <callout-box>
 
 ![Checkbox list tile semantics sample](https://flutter.github.io/assets-for-api-docs/assets/material/checkbox_list_tile_semantics.png)
 
-Here is an example of a custom labeled checkbox widget, called LinkedLabelCheckbox, that includes an interactive [RichText] widget that handles tap gestures.
+下面是一个自定义带标签复选框组件的示例，名为 LinkedLabelCheckbox，它包含一个可交互的、能处理点击手势的 [RichText] 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -89,15 +89,15 @@ Here is an example of a custom labeled checkbox widget, called LinkedLabelCheckb
 
 </callout-box>
 
-## CheckboxListTile isn't exactly what I want
+## CheckboxListTile 并非我想要的效果
 
-If the way CheckboxListTile pads and positions its elements isn't quite what you're looking for, you can create custom labeled checkbox widgets by combining [Checkbox] with other widgets, such as [Text], [Padding] and [InkWell].
+如果 CheckboxListTile 对其元素的内边距和定位方式不完全符合你的需求，你可以将 [Checkbox] 与其他组件（例如 [Text]、[Padding] 和 [InkWell]）组合起来，创建自定义的带标签复选框组件。
 
 <callout-box>
 
 ![Custom checkbox list tile sample](https://flutter.github.io/assets-for-api-docs/assets/material/checkbox_list_tile_custom.png)
 
-Here is an example of a custom LabeledCheckbox widget, but you can easily make your own configurable widget.
+下面是一个自定义 LabeledCheckbox 组件的示例，你也可以轻松制作自己的可配置组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -105,12 +105,12 @@ Here is an example of a custom LabeledCheckbox widget, but you can easily make y
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ListTileTheme], which can be used to affect the style of list tiles, including checkbox list tiles.
-- [RadioListTile], a similar widget for radio buttons.
-- [SwitchListTile], a similar widget for switches.
-- [ListTile] and [Checkbox], the widgets from which this widget is made.
+- [ListTileTheme]，可用于影响列表项（包括复选框列表项）的样式。
+- [RadioListTile]，一个用于单选按钮的类似组件。
+- [SwitchListTile]，一个用于开关的类似组件。
+- [ListTile] 和 [Checkbox]，构成此组件的基础组件。
 
 ## 构造函数
 
@@ -162,14 +162,14 @@ const CheckboxListTile({
 })
 ```
 
-Creates a combination of a list tile and a checkbox.
+创建一个由列表项和复选框组合而成的组件。
 
-The checkbox tile itself does not maintain any state. Instead, when the state of the checkbox changes, the widget calls the [onChanged] callback. Most widgets that use a checkbox will listen for the [onChanged] callback and rebuild the checkbox tile with a new [value] to update the visual appearance of the checkbox.
+复选框列表项本身不维护任何状态。相反，当复选框的状态发生变化时，此组件会调用 [onChanged] 回调。大多数使用复选框的组件会监听 [onChanged] 回调，并用新的 [value] 重新构建复选框列表项，以更新复选框的视觉外观。
 
-The following arguments are required:
+以下参数是必需的：
 
-- [value], which determines whether the checkbox is checked. The [value] can only be null if [tristate] is true.
-- [onChanged], which is called when the value of the checkbox should change. It can be set to null to disable the checkbox.
+- [value]，决定复选框是否被勾选。仅当 [tristate] 为 true 时，[value] 才可以为空。
+- [onChanged]，在复选框的值应该发生变化时被调用。可以设置为空以禁用复选框。
 
 ### adaptive
 
@@ -219,19 +219,19 @@ const CheckboxListTile.adaptive({
 })
 ```
 
-Creates a combination of a list tile and a platform adaptive checkbox.
+创建一个由列表项和平台自适应复选框组合而成的组件。
 
-The checkbox uses [Checkbox.adaptive] to show a [CupertinoCheckbox] for iOS platforms, or [Checkbox] for all others.
+此复选框使用 [Checkbox.adaptive]，在 iOS 平台上显示 [CupertinoCheckbox]，在其他平台上显示 [Checkbox]。
 
-All other properties are the same as [CheckboxListTile].
+其他所有属性均与 [CheckboxListTile] 相同。
 
 ## 实例属性
 
 ### activeColor
 
-The color to use when this checkbox is checked.
+此复选框被勾选时使用的颜色。
 
-Defaults to [ColorScheme.secondary] of the current [Theme].
+默认使用当前 [Theme] 的 [ColorScheme.secondary]。
 
 ### autofocus
 
@@ -239,15 +239,15 @@ Defaults to [ColorScheme.secondary] of the current [Theme].
 
 ### checkColor
 
-The color to use for the check icon when this checkbox is checked.
+此复选框被勾选时，对勾图标使用的颜色。
 
-Defaults to Color(0xFFFFFFFF).
+默认为 Color(0xFFFFFFFF)。
 
 ### checkboxScaleFactor
 
-Controls the scaling factor applied to the [Checkbox] within the [CheckboxListTile].
+控制应用于 [CheckboxListTile] 内 [Checkbox] 的缩放系数。
 
-Defaults to 1.0.
+默认为 1.0。
 
 ### checkboxSemanticLabel
 
@@ -257,51 +257,51 @@ Defaults to 1.0.
 
 {@macro material_ui.checkbox.shape}
 
-If this property is null then [CheckboxThemeData.shape] of [ThemeData.checkboxTheme] is used. If that's null then the shape will be a [RoundedRectangleBorder] with a circular corner radius of 1.0.
+如果此属性为空，则使用 [ThemeData.checkboxTheme] 的 [CheckboxThemeData.shape]。如果该值也为空，则形状将是圆角半径为 1.0 的 [RoundedRectangleBorder]。
 
 ### contentPadding
 
-Defines insets surrounding the tile's contents.
+定义环绕列表项内容的内边距。
 
-This value will surround the [Checkbox], [title], [subtitle], and [secondary] widgets in [CheckboxListTile].
+此值会环绕 [CheckboxListTile] 中的 [Checkbox]、[title]、[subtitle] 和 [secondary] 组件。
 
-When the value is null, the [contentPadding] is `EdgeInsets.symmetric(horizontal: 16.0)`.
+当此值为空时，[contentPadding] 为 `EdgeInsets.symmetric(horizontal: 16.0)`。
 
 ### controlAffinity
 
-Where to place the control relative to the text.
+控制组件相对于文本放置的位置。
 
 ### dense
 
-Whether this list tile is part of a vertically dense list.
+此列表项是否属于纵向紧凑列表的一部分。
 
-If this property is null then its value is based on [ListTileThemeData.dense].
+如果此属性为空，则其值基于 [ListTileThemeData.dense]。
 
 ### enableFeedback
 
 {@macro material_ui.ListTile.enableFeedback}
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供平台特定的反馈。
 
 ### enabled
 
-Whether the CheckboxListTile is interactive.
+CheckboxListTile 是否可交互。
 
-If false, this list tile is styled with the disabled color from the current [Theme] and the [ListTile.onTap] callback is inoperative.
+如果为 false，此列表项将使用当前 [Theme] 中的禁用颜色进行样式设置，且 [ListTile.onTap] 回调将不起作用。
 
 ### fillColor
 
-The color that fills the checkbox.
+填充复选框的颜色。
 
-Resolves in the following states:
+在以下状态下会进行解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then the value of [activeColor] is used in the selected state. If that is also null, the value of [CheckboxThemeData.fillColor] is used. If that is also null, then the default value is used.
+如果为空，则在选中状态下使用 [activeColor] 的值。如果该值也为空，则使用 [CheckboxThemeData.fillColor] 的值。如果该值仍为空，则使用默认值。
 
 ### focusNode
 
@@ -317,25 +317,25 @@ If null, then the value of [activeColor] is used in the selected state. If that 
 
 ### internalAddSemanticForOnTap
 
-Whether to add button:true to the semantics if onTap is provided. This is a temporary flag to help changing the behavior of ListTile onTap semantics.
+如果提供了 onTap，是否在语义中添加 button:true。这是一个临时标志，用于帮助改变 ListTile 中 onTap 的语义行为。
 
 ### isError
 
 {@macro material_ui.checkbox.isError}
 
-Defaults to false.
+默认为 false。
 
 ### isThreeLine
 
-Whether this list tile is intended to display three lines of text.
+此列表项是否用于显示三行文本。
 
-If null then the ambient [ListTileThemeData.isThreeLine] is used. If that is also null, the default value is `false`.
+如果为空，则使用环境中的 [ListTileThemeData.isThreeLine]。如果该值也为空，则默认值为 `false`。
 
 ### materialTapTargetSize
 
 {@macro material_ui.checkbox.materialTapTargetSize}
 
-Defaults to [MaterialTapTargetSize.shrinkWrap].
+默认为 [MaterialTapTargetSize.shrinkWrap]。
 
 ### minLeadingWidth
 
@@ -351,27 +351,27 @@ Defaults to [MaterialTapTargetSize.shrinkWrap].
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在此组件上时使用的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是一个 [WidgetStateMouseCursor]，则会使用 [WidgetStateProperty.resolve] 针对以下 [WidgetState] 进行解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then the value of [CheckboxThemeData.mouseCursor] is used. If that is also null, then [WidgetStateMouseCursor.clickable] is used.
+如果为空，则使用 [CheckboxThemeData.mouseCursor] 的值。如果该值也为空，则使用 [WidgetStateMouseCursor.clickable]。
 
 ### onChanged
 
-Called when the value of the checkbox should change.
+在复选框的值应该发生变化时被调用。
 
-The checkbox passes the new value to the callback but does not actually change state until the parent widget rebuilds the checkbox tile with the new value.
+复选框会将新值传给回调，但并不会真正改变状态，直到父组件用新值重新构建复选框列表项。
 
-If null, the checkbox will be displayed as disabled.
+如果为空，复选框将显示为禁用状态。
 
 <callout-box>
 
-The callback provided to [onChanged] should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt; for example:
+传给 [onChanged] 的回调应使用 [State.setState] 方法更新父级 [StatefulWidget] 的状态，以便父组件重新构建；例如：
 
 ```dart
 CheckboxListTile(
@@ -393,33 +393,33 @@ CheckboxListTile(
 
 ### overlayColor
 
-The color for the checkbox's [Material].
+复选框 [Material] 的颜色。
 
-Resolves in the following states:
+在以下状态下会进行解析：
 
-- [WidgetState.pressed].
-- [WidgetState.selected].
-- [WidgetState.hovered].
+- [WidgetState.pressed]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
 
-If null, then the value of [activeColor] with alpha [kRadialReactionAlpha] and [hoverColor] is used in the pressed and hovered state. If that is also null, the value of [CheckboxThemeData.overlayColor] is used. If that is also null, then the default value is used in the pressed and hovered state.
+如果为空，则在按下和悬停状态下使用带 [kRadialReactionAlpha] 透明度的 [activeColor] 和 [hoverColor]。如果该值也为空，则使用 [CheckboxThemeData.overlayColor] 的值。如果该值仍为空，则在按下和悬停状态下使用默认值。
 
 ### secondary
 
-A widget to display on the opposite side of the tile from the checkbox.
+显示在列表项中与复选框相对一侧的组件。
 
-Typically an [Icon] widget.
+通常是一个 [Icon] 组件。
 
 ### selected
 
-Whether to render icons and text in the [activeColor].
+是否以 [activeColor] 渲染图标和文本。
 
-No effort is made to automatically coordinate the [selected] state and the [value] state. To have the list tile appear selected when the checkbox is checked, pass the same value to both.
+系统不会自动协调 [selected] 状态和 [value] 状态。如果想让复选框被选中时列表项也表现为已选中状态，需要给两者传入相同的值。
 
-Normally, this property is left to its default value, false.
+通常此属性保持默认值 false。
 
 ### selectedTileColor
 
-If non-null, defines the background color when [CheckboxListTile.selected] is true.
+如果非空，则定义 [CheckboxListTile.selected] 为 true 时的背景颜色。
 
 ### shape
 
@@ -429,25 +429,25 @@ If non-null, defines the background color when [CheckboxListTile.selected] is tr
 
 {@macro material_ui.checkbox.side}
 
-The given value is passed directly to [Checkbox.side].
+给定的值会直接传给 [Checkbox.side]。
 
-If this property is null, then [CheckboxThemeData.side] of [ThemeData.checkboxTheme] is used. If that is also null, then the side will be width 2.
+如果此属性为空，则使用 [ThemeData.checkboxTheme] 的 [CheckboxThemeData.side]。如果该值也为空，则边框宽度为 2。
 
 ### splashRadius
 
 {@macro material_ui.checkbox.splashRadius}
 
-If null, then the value of [CheckboxThemeData.splashRadius] is used. If that is also null, then [kRadialReactionRadius] is used.
+如果为空，则使用 [CheckboxThemeData.splashRadius] 的值。如果该值也为空，则使用 [kRadialReactionRadius]。
 
 ### statesController
 
-Controls the interactive states of the backing [ListTile].
+控制底层 [ListTile] 的交互状态。
 
 ### subtitle
 
-Additional content displayed below the title.
+显示在标题下方的附加内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### tileColor
 
@@ -455,36 +455,37 @@ Typically a [Text] widget.
 
 ### title
 
-The primary content of the list tile.
+列表项的主要内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### titleAlignment
 
-Defines how [ListTile.leading] and [ListTile.trailing] are vertically aligned relative to the [ListTile]'s titles ([ListTile.title] and [ListTile.subtitle]).
+定义 [ListTile.leading] 和 [ListTile.trailing] 相对于 [ListTile] 标题（[ListTile.title] 和 [ListTile.subtitle]）的纵向对齐方式。
 
-If this property is null then [ListTileThemeData.titleAlignment] is used. If that is also null then [ListTileTitleAlignment.threeLine] is used.
+如果此属性为空，则使用 [ListTileThemeData.titleAlignment]。如果该值也为空，则使用 [ListTileTitleAlignment.threeLine]。
 
-See also:
+另请参阅：
 
-- [ListTileTheme.of], which returns the nearest [ListTileTheme]'s [ListTileThemeData].
+- [ListTileTheme.of]，返回最近的 [ListTileTheme] 的 [ListTileThemeData]。
 
 ### tristate
 
-If true the checkbox's [value] can be true, false, or null.
+如果为 true，则复选框的 [value] 可以是 true、false 或 null。
 
-Checkbox displays a dash when its value is null.
+当复选框的值为 null 时，会显示一个短横线。
 
-When a tri-state checkbox ([tristate] is true) is tapped, its [onChanged] callback will be applied to true if the current value is false, to null if value is true, and to false if value is null (i.e. it cycles through false => true => null => false when tapped).
+当三态复选框（[tristate] 为 true）被点击时，如果当前值为 false，其 [onChanged] 回调将传入 true；如果当前值为 true，则传入 null；如果当前值为 null，则传入 false（即点击时按 false => true => null => false 循环）。
 
-If tristate is false (the default), [value] must not be null.
+如果 tristate 为 false（默认值），则 [value] 不能为空。
 
 ### value
 
-Whether this checkbox is checked.
+此复选框是否被勾选。
 
 ### visualDensity
 
-Defines how compact the list tile's layout will be.
+定义列表项布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}
+</content>

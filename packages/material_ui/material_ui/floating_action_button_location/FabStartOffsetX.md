@@ -3,7 +3,7 @@ title: FabStartOffsetX
 slug: FabStartOffsetX-mixin
 ---
 
-Mixin for a "start" floating action button location, such as [FloatingActionButtonLocation.startTop].
+用于"起始"浮动操作按钮位置的 Mixin，例如 [FloatingActionButtonLocation.startTop]。
 
 ## 实例方法
 
@@ -17,4 +17,4 @@ double getOffsetX(
 ```
 
 override
-Calculates x-offset for start-aligned [FloatingActionButtonLocation]s.
+计算起始对齐的 [FloatingActionButtonLocation] 的 x 轴偏移量。

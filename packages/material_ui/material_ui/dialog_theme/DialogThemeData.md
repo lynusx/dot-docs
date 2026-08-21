@@ -3,20 +3,20 @@ title: DialogThemeData
 slug: DialogThemeData-class
 ---
 
-Defines default property values for descendant [Dialog] widgets.
+为后代 [Dialog] 组件定义默认属性值。
 
-Descendant widgets obtain the current [DialogThemeData] object using [DialogTheme.of]. Instances of [DialogThemeData] can be customized with [DialogThemeData.copyWith].
+后代组件通过 [DialogTheme.of] 获取当前的 [DialogThemeData] 对象。可以使用 [DialogThemeData.copyWith] 自定义 [DialogThemeData] 实例。
 
-Typically a [DialogThemeData] is specified as part of the overall [Theme] with [ThemeData.dialogTheme].
+通常通过 [ThemeData.dialogTheme] 将 [DialogThemeData] 指定为整体 [Theme] 的一部分。
 
-All [DialogThemeData] properties are `null` by default. When null, the [Dialog] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults. See the individual [Dialog] properties for details.
+所有 [DialogThemeData] 属性默认都为 `null`。当为 null 时,如果 [ThemeData] 中存在相应的值,[Dialog] 将使用这些值,否则将提供自己的默认值。详情请参见各个 [Dialog] 属性。
 
-See also:
+另请参阅:
 
-- [Dialog], a dialog that can be customized using this [DialogTheme].
-- [AlertDialog], a dialog that can be customized using this [DialogTheme].
-- [SimpleDialog], a dialog that can be customized using this [DialogTheme].
-- [ThemeData], which describes the overall theme information for the application.
+- [Dialog],一种可以使用此 [DialogTheme] 自定义的对话框。
+- [AlertDialog],一种可以使用此 [DialogTheme] 自定义的对话框。
+- [SimpleDialog],一种可以使用此 [DialogTheme] 自定义的对话框。
+- [ThemeData],描述应用整体主题信息。
 
 ## 构造函数
 
@@ -41,7 +41,7 @@ const DialogThemeData({
 })
 ```
 
-Creates a dialog theme that can be used for [ThemeData.dialogTheme].
+创建一个可用于 [ThemeData.dialogTheme] 的对话框主题。
 
 ## 静态方法
 
@@ -55,7 +55,7 @@ DialogThemeData lerp(
 )
 ```
 
-Linearly interpolate between two [DialogThemeData].
+在两个 [DialogThemeData] 之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -63,61 +63,61 @@ Linearly interpolate between two [DialogThemeData].
 
 ### actionsPadding
 
-Overrides the default value for [AlertDialog.actionsPadding].
+覆盖 [AlertDialog.actionsPadding] 的默认值。
 
 ### alignment
 
-Overrides the default value for [Dialog.alignment].
+覆盖 [Dialog.alignment] 的默认值。
 
 ### backgroundColor
 
-Overrides the default value for [Dialog.backgroundColor].
+覆盖 [Dialog.backgroundColor] 的默认值。
 
 ### barrierColor
 
-Overrides the default value for [barrierColor] in [showDialog].
+覆盖 [showDialog] 中 [barrierColor] 的默认值。
 
 ### clipBehavior
 
-Overrides the default value of [Dialog.clipBehavior].
+覆盖 [Dialog.clipBehavior] 的默认值。
 
 ### constraints
 
-Constrains the size of the [Dialog].
+约束 [Dialog] 的尺寸。
 
-If null, the bottom sheet's size will be unconstrained.
+如果为 null,底部动作条(bottom sheet)的尺寸将不受约束。
 
 ### contentTextStyle
 
-Overrides the default value for [DefaultTextStyle] for [SimpleDialog.children] and [AlertDialog.content].
+覆盖 [SimpleDialog.children] 和 [AlertDialog.content] 的 [DefaultTextStyle] 默认值。
 
 ### elevation
 
-Overrides the default value for [Dialog.elevation].
+覆盖 [Dialog.elevation] 的默认值。
 
 ### iconColor
 
-Used to configure the [IconTheme] for the [AlertDialog.icon] widget.
+用于配置 [AlertDialog.icon] 组件的 [IconTheme]。
 
 ### insetPadding
 
-Overrides the default value for [Dialog.insetPadding].
+覆盖 [Dialog.insetPadding] 的默认值。
 
 ### shadowColor
 
-Overrides the default value for [Dialog.shadowColor].
+覆盖 [Dialog.shadowColor] 的默认值。
 
 ### shape
 
-Overrides the default value for [Dialog.shape].
+覆盖 [Dialog.shape] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value for [Dialog.surfaceTintColor].
+覆盖 [Dialog.surfaceTintColor] 的默认值。
 
 ### titleTextStyle
 
-Overrides the default value for [DefaultTextStyle] for [SimpleDialog.title] and [AlertDialog.title].
+覆盖 [SimpleDialog.title] 和 [AlertDialog.title] 的 [DefaultTextStyle] 默认值。
 
 ## 实例方法
 
@@ -142,4 +142,4 @@ DialogThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的副本,并将给定字段替换为新值。

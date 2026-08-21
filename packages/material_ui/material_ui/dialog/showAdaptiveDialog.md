@@ -20,8 +20,8 @@ Future<T?> showAdaptiveDialog({
 })
 ```
 
-Displays either a Material or Cupertino dialog depending on platform.
+根据平台显示 Material 或 Cupertino 对话框。
 
-On most platforms this function will act the same as [showDialog], except for iOS and macOS, in which case it will act the same as [showCupertinoDialog].
+在大多数平台上，此函数的行为与 [showDialog] 相同，但在 iOS 和 macOS 上例外，此时其行为与 [showCupertinoDialog] 相同。
 
-On Cupertino platforms, [barrierColor], [useSafeArea], and [traversalEdgeBehavior] are ignored.
+在 Cupertino 平台上，[barrierColor]、[useSafeArea] 和 [traversalEdgeBehavior] 会被忽略。

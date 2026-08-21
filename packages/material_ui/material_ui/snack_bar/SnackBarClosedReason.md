@@ -3,11 +3,11 @@ title: SnackBarClosedReason
 slug: SnackBarClosedReason-enum
 ---
 
-Specify how a [SnackBar] was closed.
+指定 [SnackBar] 是如何被关闭的。
 
-The [ScaffoldMessengerState.showSnackBar] function returns a [ScaffoldFeatureController]. The value of the controller's closed property is a Future that resolves to a SnackBarClosedReason. Applications that need to know how a snackbar was closed can use this value.
+[ScaffoldMessengerState.showSnackBar] 函数会返回一个 [ScaffoldFeatureController]。该控制器 closed 属性的值是一个 Future，会解析为 SnackBarClosedReason。需要知道某个 SnackBar 是如何被关闭的应用，可以使用这个值。
 
-Example:
+示例：
 
 ```dart
 ScaffoldMessenger.of(context).showSnackBar(
@@ -23,24 +23,24 @@ ScaffoldMessenger.of(context).showSnackBar(
 
 ### action
 
-The snack bar was closed after the user tapped a [SnackBarAction].
+该 SnackBar 是在用户点按 [SnackBarAction] 后被关闭的。
 
 ### dismiss
 
-The snack bar was closed through a [SemanticsAction.dismiss].
+该 SnackBar 是通过 [SemanticsAction.dismiss] 被关闭的。
 
 ### swipe
 
-The snack bar was closed by a user's swipe.
+该 SnackBar 是被用户的滑动手势关闭的。
 
 ### hide
 
-The snack bar was closed by the [ScaffoldFeatureController] close callback or by calling [ScaffoldMessengerState.hideCurrentSnackBar] directly.
+该 SnackBar 是通过 [ScaffoldFeatureController] 的 close 回调，或直接调用 [ScaffoldMessengerState.hideCurrentSnackBar] 被关闭的。
 
 ### remove
 
-The snack bar was closed by an call to [ScaffoldMessengerState.removeCurrentSnackBar].
+该 SnackBar 是通过调用 [ScaffoldMessengerState.removeCurrentSnackBar] 被关闭的。
 
 ### timeout
 
-The snack bar was closed because its timer expired.
+该 SnackBar 是因为计时器到期而被关闭的。

@@ -3,7 +3,7 @@ title: MaterialLocalizationEs419
 slug: MaterialLocalizationEs419-class
 ---
 
-The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
+西班牙语（卡斯蒂利亚语，拉丁美洲和加勒比地区使用）（`es_419`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEs419({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian, as used in Latin America and the Caribbean.
+创建西班牙语（卡斯蒂利亚语，拉丁美洲和加勒比地区使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

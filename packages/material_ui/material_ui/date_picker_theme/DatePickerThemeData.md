@@ -3,13 +3,13 @@ title: DatePickerThemeData
 slug: DatePickerThemeData-class
 ---
 
-Overrides the default values of visual properties for descendant [DatePickerDialog] widgets.
+覆盖子代 [DatePickerDialog] 组件视觉属性的默认值。
 
-Descendant widgets obtain the current [DatePickerThemeData] object with [DatePickerTheme.of]. Instances of [DatePickerThemeData] can be customized with [DatePickerThemeData.copyWith].
+子代组件通过 [DatePickerTheme.of] 获取当前的 [DatePickerThemeData] 对象。可以使用 [DatePickerThemeData.copyWith] 自定义 [DatePickerThemeData] 实例。
 
-Typically a [DatePickerTheme] is specified as part of the overall [Theme] with [ThemeData.datePickerTheme].
+通常会通过 [ThemeData.datePickerTheme] 将 [DatePickerTheme] 指定为整体 [Theme] 的一部分。
 
-All [DatePickerThemeData] properties are null by default. When null, the [DatePickerDialog] computes its own default values, typically based on the overall theme's [ThemeData.colorScheme], [ThemeData.textTheme], and [ThemeData.iconTheme].
+[DatePickerThemeData] 的所有属性默认均为 null。当属性为 null 时，[DatePickerDialog] 会计算自己的默认值，通常基于整体主题的 [ThemeData.colorScheme]、[ThemeData.textTheme] 和 [ThemeData.iconTheme]。
 
 ## 构造函数
 
@@ -61,7 +61,7 @@ const DatePickerThemeData({
 })
 ```
 
-Creates a [DatePickerThemeData] that can be used to override default properties in a [DatePickerTheme] widget.
+创建一个 [DatePickerThemeData]，可用于覆盖 [DatePickerTheme] 组件中的默认属性。
 
 ## 静态方法
 
@@ -75,67 +75,67 @@ DatePickerThemeData lerp(
 )
 ```
 
-Linearly interpolates between two [DatePickerThemeData].
+在两个 [DatePickerThemeData] 之间进行线性插值。
 
 ## 实例属性
 
 ### backgroundColor
 
-Overrides the default value of [Dialog.backgroundColor].
+覆盖 [Dialog.backgroundColor] 的默认值。
 
 ### cancelButtonStyle
 
-Overrides the default style of the cancel button of a [DatePickerDialog].
+覆盖 [DatePickerDialog] 中取消按钮的默认样式。
 
 ### confirmButtonStyle
 
-Overrides the default style of the confirm (OK) button of a [DatePickerDialog].
+覆盖 [DatePickerDialog] 中确认（OK）按钮的默认样式。
 
 ### dayBackgroundColor
 
-Overrides the default color used to paint the background of the day labels in the grid of the date picker.
+覆盖用于绘制日期选择器网格中日期标签背景的默认颜色。
 
-This supports different colors based on the [WidgetState]s of the day button, such as `WidgetState.selected`, `WidgetState.hovered`, `WidgetState.focused`, and `WidgetState.disabled`.
+此属性支持根据日期按钮的 [WidgetState] 使用不同的颜色，例如 `WidgetState.selected`、`WidgetState.hovered`、`WidgetState.focused` 和 `WidgetState.disabled`。
 
 ```dart
 dayBackgroundColor: WidgetStateProperty.resolveWith((Set<WidgetState> states) {
   if (states.contains(WidgetState.selected)) {
     return Theme.of(context).colorScheme.primary;
   }
-  return null; // Use the default color.
+  return null; // 使用默认颜色。
 })
 ```
 
-See also:
+另请参阅：
 
-- [dayOverlayColor] which applies an overlay over the day labels depending on the [WidgetState].
+- [dayOverlayColor]：根据 [WidgetState] 在日期标签上应用叠加层。
 
 ### dayForegroundColor
 
-Overrides the default color used to paint the day labels in the grid of the date picker.
+覆盖用于绘制日期选择器网格中日期标签的默认颜色。
 
-This will be used instead of the color provided in [dayStyle].
+此属性将取代 [dayStyle] 中提供的颜色。
 
-This supports different colors based on the [WidgetState]s of the day button, such as `WidgetState.selected`, `WidgetState.hovered`, `WidgetState.focused`, and `WidgetState.disabled`.
+此属性支持根据日期按钮的 [WidgetState] 使用不同的颜色，例如 `WidgetState.selected`、`WidgetState.hovered`、`WidgetState.focused` 和 `WidgetState.disabled`。
 
 ```dart
 dayBackgroundColor: WidgetStateProperty.resolveWith((Set<WidgetState> states) {
   if (states.contains(WidgetState.selected)) {
     return Theme.of(context).colorScheme.primary;
   }
-  return null; // Use the default color.
+  return null; // 使用默认颜色。
 })
 ```
 
-See also:
+另请参阅：
 
-- [dayOverlayColor] which applies an overlay over the day labels depending on the [WidgetState].
+- [dayOverlayColor]：根据 [WidgetState] 在日期标签上应用叠加层。
 
 ### dayOverlayColor
 
-Overrides the default highlight color that's typically used to indicate that a day in the grid is focused, hovered, or pressed.
+覆盖默认的高亮颜色，通常用于指示网格中的某一天处于聚焦、悬停或按下状态。
 
-This supports different colors based on the [WidgetState]s of the day button. The overlay color is usually used with an opacity to create hover, focus, and press effects.
+此属性支持根据日期按钮的 [WidgetState] 使用不同的颜色。叠加颜色通常会配合透明度使用，以形成悬停、聚焦和按下效果。
 
 ```dart
 dayOverlayColor: WidgetStateProperty.resolveWith((Set<WidgetState> states) {
@@ -148,21 +148,21 @@ dayOverlayColor: WidgetStateProperty.resolveWith((Set<WidgetState> states) {
   if (states.contains(WidgetState.focused)) {
     return Colors.blue.withValues(alpha: 0.12);
   }
-  return null; // Use the default color.
+  return null; // 使用默认颜色。
 })
 ```
 
 ### dayShape
 
-Overrides the default shape used to paint the shape decoration of the day labels in the grid of the date picker.
+覆盖用于绘制日期选择器网格中日期标签形状装饰的默认形状。
 
-If the selected day is the current day, the provided shape with the value of [todayBackgroundColor] is used to paint the shape decoration of the day label and the value of [todayBorder] and [todayForegroundColor] is used to paint the border.
+如果所选日期是当前日期，则会使用提供的形状与 [todayBackgroundColor] 的取值绘制日期标签的形状装饰，并使用 [todayBorder] 和 [todayForegroundColor] 的取值绘制边框。
 
-If the selected day is not the current day, the provided shape with the value of [dayBackgroundColor] is used to paint the shape decoration of the day label.
+如果所选日期不是当前日期，则会使用提供的形状与 [dayBackgroundColor] 的取值绘制日期标签的形状装饰。
 
 <callout-box>
 
-This sample demonstrates how to customize the day selector shape decoration using the [dayShape], [todayForegroundColor], [todayBackgroundColor], and [todayBorder] properties.
+此示例演示如何使用 [dayShape]、[todayForegroundColor]、[todayBackgroundColor] 和 [todayBorder] 属性自定义日期选择器的形状装饰。
 
 {@macro material_ui.dartpad_guide}
 
@@ -172,170 +172,170 @@ This sample demonstrates how to customize the day selector shape decoration usin
 
 ### dayStyle
 
-Overrides the default text style used for each individual day label in the grid of the date picker.
+覆盖日期选择器网格中每个日期标签使用的默认文本样式。
 
-The [TextStyle.color] of the [dayStyle] is not used, [dayForegroundColor] is used instead.
+不会使用 [dayStyle] 中的 [TextStyle.color]，而是改用 [dayForegroundColor]。
 
 ### dividerColor
 
-Overrides the default color used to paint the horizontal divider below the header text when dialog is in portrait orientation and vertical divider when the dialog is in landscape orientation.
+覆盖默认颜色，用于绘制对话框在纵向布局时标题文字下方的水平分隔线，以及在横向布局时的竖直分隔线。
 
 ### elevation
 
-Overrides the default value of [Dialog.elevation].
+覆盖 [Dialog.elevation] 的默认值。
 
-See also: [Material.elevation], which explains how elevation is related to a component's shadow.
+另请参阅：[Material.elevation]，其中说明了阴影高度（elevation）与组件阴影之间的关系。
 
 ### headerBackgroundColor
 
-Overrides the header's default background fill color.
+覆盖标题栏的默认背景填充色。
 
-The dialog's header displays the currently selected date.
+对话框的标题栏显示当前所选日期。
 
 ### headerForegroundColor
 
-Overrides the header's default color used for text labels and icons.
+覆盖标题栏文本标签和图标使用的默认颜色。
 
-The dialog's header displays the currently selected date.
+对话框的标题栏显示当前所选日期。
 
-This is used instead of the [TextStyle.color] property of [headerHeadlineStyle] and [headerHelpStyle].
+此属性会取代 [headerHeadlineStyle] 和 [headerHelpStyle] 中的 [TextStyle.color] 属性。
 
 ### headerHeadlineStyle
 
-Overrides the header's default headline text style.
+覆盖标题栏的默认标题文本样式。
 
-The dialog's header displays the currently selected date.
+对话框的标题栏显示当前所选日期。
 
-The [TextStyle.color] of the [headerHeadlineStyle] is not used, [headerForegroundColor] is used instead.
+不会使用 [headerHeadlineStyle] 中的 [TextStyle.color]，而是改用 [headerForegroundColor]。
 
 ### headerHelpStyle
 
-Overrides the header's default help text style.
+覆盖标题栏的默认帮助文本样式。
 
-The help text (also referred to as "supporting text" in the Material spec) is usually a prompt to the user at the top of the header (i.e. 'Select date').
+帮助文本（在 Material 规范中也称为"支持文本"）通常是标题栏顶部对用户的提示语（例如"选择日期"）。
 
-The [TextStyle.color] of the [headerHelpStyle] is not used, [headerForegroundColor] is used instead.
+不会使用 [headerHelpStyle] 中的 [TextStyle.color]，而是改用 [headerForegroundColor]。
 
-See also: [DatePickerDialog.helpText], which specifies the help text.
+另请参阅：[DatePickerDialog.helpText]，用于指定帮助文本。
 
 ### inputDecorationTheme
 
-no setter
-Overrides the [InputDatePickerFormField]'s input decoration theme. If this is null, [ThemeData.inputDecorationTheme] is used instead.
+无设置器（setter）
+覆盖 [InputDatePickerFormField] 的输入装饰主题。如果此属性为 null，则改用 [ThemeData.inputDecorationTheme]。
 
 ### locale
 
-An optional [locale] argument can be used to set the locale for the date picker. It defaults to the ambient locale provided by [Localizations].
+可以使用可选参数 [locale] 设置日期选择器的语言区域。默认为 [Localizations] 提供的周边环境语言区域。
 
 ### rangePickerBackgroundColor
 
-Overrides the default [Scaffold.backgroundColor] for [DateRangePickerDialog].
+覆盖 [DateRangePickerDialog] 的默认 [Scaffold.backgroundColor]。
 
 ### rangePickerElevation
 
-Overrides the default elevation of the full screen [DateRangePickerDialog].
+覆盖全屏 [DateRangePickerDialog] 的默认阴影高度。
 
-See also: [Material.elevation], which explains how elevation is related to a component's shadow.
+另请参阅：[Material.elevation]，其中说明了阴影高度与组件阴影之间的关系。
 
 ### rangePickerHeaderBackgroundColor
 
-Overrides the default background fill color for [DateRangePickerDialog].
+覆盖 [DateRangePickerDialog] 的默认背景填充色。
 
-The dialog's header displays the currently selected date range.
+对话框的标题栏显示当前所选日期范围。
 
 ### rangePickerHeaderForegroundColor
 
-Overrides the default color used for text labels and icons in the header of a full screen [DateRangePickerDialog]
+覆盖全屏 [DateRangePickerDialog] 标题栏中文本标签和图标使用的默认颜色。
 
-The dialog's header displays the currently selected date range.
+对话框的标题栏显示当前所选日期范围。
 
-This is used instead of any colors provided by [rangePickerHeaderHeadlineStyle] or [rangePickerHeaderHelpStyle].
+此属性会取代 [rangePickerHeaderHeadlineStyle] 或 [rangePickerHeaderHelpStyle] 提供的任何颜色。
 
 ### rangePickerHeaderHeadlineStyle
 
-Overrides the default text style used for the headline text in the header of a full screen [DateRangePickerDialog].
+覆盖全屏 [DateRangePickerDialog] 标题栏中标题文本使用的默认文本样式。
 
-The dialog's header displays the currently selected date range.
+对话框的标题栏显示当前所选日期范围。
 
-The [TextStyle.color] of [rangePickerHeaderHeadlineStyle] is not used, [rangePickerHeaderForegroundColor] is used instead.
+不会使用 [rangePickerHeaderHeadlineStyle] 中的 [TextStyle.color]，而是改用 [rangePickerHeaderForegroundColor]。
 
 ### rangePickerHeaderHelpStyle
 
-Overrides the default text style used for the help text of the header of a full screen [DateRangePickerDialog].
+覆盖全屏 [DateRangePickerDialog] 标题栏中帮助文本使用的默认文本样式。
 
-The help text (also referred to as "supporting text" in the Material spec) is usually a prompt to the user at the top of the header (i.e. 'Select date').
+帮助文本（在 Material 规范中也称为"支持文本"）通常是标题栏顶部对用户的提示语（例如"选择日期"）。
 
-The [TextStyle.color] of the [rangePickerHeaderHelpStyle] is not used, [rangePickerHeaderForegroundColor] is used instead.
+不会使用 [rangePickerHeaderHelpStyle] 中的 [TextStyle.color]，而是改用 [rangePickerHeaderForegroundColor]。
 
-See also: [DateRangePickerDialog.helpText], which specifies the help text.
+另请参阅：[DateRangePickerDialog.helpText]，用于指定帮助文本。
 
 ### rangePickerShadowColor
 
-Overrides the color of the shadow painted below a full screen [DateRangePickerDialog].
+覆盖全屏 [DateRangePickerDialog] 下方绘制阴影的颜色。
 
-See also: [Material.shadowColor], which explains how the shadow is rendered.
+另请参阅：[Material.shadowColor]，其中说明了阴影的渲染方式。
 
 ### rangePickerShape
 
-Overrides the default overall shape of a full screen [DateRangePickerDialog].
+覆盖全屏 [DateRangePickerDialog] 的默认整体形状。
 
-If [elevation] is greater than zero then a shadow is shown and the shadow's shape mirrors the shape of the dialog.
+如果 [elevation] 大于零，则会显示阴影，且阴影的形状与对话框的形状一致。
 
-[Material.surfaceTintColor], which explains how this color is related to [elevation].
+[Material.surfaceTintColor]：其中说明了此颜色与 [elevation] 之间的关系。
 
 ### rangePickerSurfaceTintColor
 
-Overrides the default color of the surface tint overlay applied to the [backgroundColor] of a full screen [DateRangePickerDialog]'s to indicate elevation.
+覆盖应用于全屏 [DateRangePickerDialog] 的 [backgroundColor] 上表面色调叠加层的默认颜色，用于表示阴影高度。
 
-This is not recommended for use. [Material 3 spec](https://m3.material.io/styles/color/the-color-system/color-roles) introduced a set of tone-based surfaces and surface containers in its [ColorScheme], which provide more flexibility. The intention is to eventually remove surface tint color from the framework.
+不建议使用此属性。[Material 3 规范](https://m3.material.io/styles/color/the-color-system/color-roles)在其 [ColorScheme] 中引入了一套基于色调的表面和表面容器，提供了更高的灵活性。框架的目标是最终移除表面色调颜色。
 
-See also: [Material.surfaceTintColor], which explains how this color is related to [elevation].
+另请参阅：[Material.surfaceTintColor]，其中说明了此颜色与 [elevation] 之间的关系。
 
 ### rangeSelectionBackgroundColor
 
-Overrides the default background color used to paint days selected between the start and end dates in a [DateRangePickerDialog].
+覆盖用于绘制 [DateRangePickerDialog] 中开始日期与结束日期之间所选日期的默认背景色。
 
 ### rangeSelectionOverlayColor
 
-Overrides the default highlight color that's typically used to indicate that a date in the selected range of a [DateRangePickerDialog] is focused, hovered, or pressed.
+覆盖默认的高亮颜色，通常用于指示 [DateRangePickerDialog] 所选范围内的某个日期处于聚焦、悬停或按下状态。
 
 ### shadowColor
 
-Overrides the default value of [Dialog.shadowColor].
+覆盖 [Dialog.shadowColor] 的默认值。
 
-See also: [Material.shadowColor], which explains how the shadow is rendered.
+另请参阅：[Material.shadowColor]，其中说明了阴影的渲染方式。
 
 ### shape
 
-Overrides the default value of [Dialog.shape].
+覆盖 [Dialog.shape] 的默认值。
 
-If [elevation] is greater than zero then a shadow is shown and the shadow's shape mirrors the shape of the dialog.
+如果 [elevation] 大于零，则会显示阴影，且阴影的形状与对话框的形状一致。
 
 ### subHeaderForegroundColor
 
-Overrides the default color used for text labels and icons of sub header foreground.
+覆盖子标题前景中文本标签和图标使用的默认颜色。
 
-This is used in [TextStyle.color] property of [toggleButtonTextStyle] if no color is given.
+如果未指定颜色，此属性将用于 [toggleButtonTextStyle] 的 [TextStyle.color] 属性中。
 
 ### surfaceTintColor
 
-Overrides the default value of [Dialog.surfaceTintColor].
+覆盖 [Dialog.surfaceTintColor] 的默认值。
 
-See also: [Material.surfaceTintColor], which explains how this color is related to [elevation] and [backgroundColor].
+另请参阅：[Material.surfaceTintColor]，其中说明了此颜色与 [elevation]、[backgroundColor] 之间的关系。
 
 ### todayBackgroundColor
 
-Overrides the default color used to paint the background of the [DatePickerDialog.currentDate] label in the grid of the date picker.
+覆盖用于绘制日期选择器网格中 [DatePickerDialog.currentDate] 标签背景的默认颜色。
 
 ### todayBorder
 
-Overrides the border used to paint the [DatePickerDialog.currentDate] label in the grid of the date picker.
+覆盖用于绘制日期选择器网格中 [DatePickerDialog.currentDate] 标签的边框。
 
-If the border side's [BorderSide.color] is transparent (has 0 opacity), [todayForegroundColor] is used instead. Otherwise, the border's color is used as specified. To omit the border entirely, set [todayBorder] to [BorderSide.none].
+如果边框边（`BorderSide`）的 [BorderSide.color] 为透明（不透明度为 0），则改用 [todayForegroundColor]。否则，将按指定使用边框颜色。如果要完全省略边框，请将 [todayBorder] 设为 [BorderSide.none]。
 
 <callout-box>
 
-This sample demonstrates how to customize the day selector shape decoration using the [dayShape], [todayForegroundColor], [todayBackgroundColor], and [todayBorder] properties.
+此示例演示如何使用 [dayShape]、[todayForegroundColor]、[todayBackgroundColor] 和 [todayBorder] 属性自定义日期选择器的形状装饰。
 
 {@macro material_ui.dartpad_guide}
 
@@ -345,13 +345,13 @@ This sample demonstrates how to customize the day selector shape decoration usin
 
 ### todayForegroundColor
 
-Overrides the default color used to paint the [DatePickerDialog.currentDate] label in the grid of the dialog's [CalendarDatePicker] and the corresponding year in the dialog's [YearPicker].
+覆盖用于绘制对话框中 [CalendarDatePicker] 网格里 [DatePickerDialog.currentDate] 标签，以及 [YearPicker] 中对应年份的默认颜色。
 
-This will be used instead of the [TextStyle.color] provided in [dayStyle].
+此属性将取代 [dayStyle] 中提供的 [TextStyle.color]。
 
 <callout-box>
 
-This sample demonstrates how to customize the day selector shape decoration using the [dayShape], [todayForegroundColor], [todayBackgroundColor], and [todayBorder] properties.
+此示例演示如何使用 [dayShape]、[todayForegroundColor]、[todayBackgroundColor] 和 [todayBorder] 属性自定义日期选择器的形状装饰。
 
 {@macro material_ui.dartpad_guide}
 
@@ -361,41 +361,41 @@ This sample demonstrates how to customize the day selector shape decoration usin
 
 ### toggleButtonTextStyle
 
-Overrides the default text style used for the text of toggle mode button.
+覆盖切换模式按钮文本使用的默认文本样式。
 
-If no [TextStyle.color] is given, [subHeaderForegroundColor] will be used.
+如果未指定 [TextStyle.color]，将使用 [subHeaderForegroundColor]。
 
 ### weekdayStyle
 
-Overrides the default text style used for the row of weekday labels at the top of the date picker grid.
+覆盖日期选择器网格顶部星期标签行使用的默认文本样式。
 
 ### yearBackgroundColor
 
-Overrides the default color used to paint the background of the year labels in the year selector of the of the date picker.
+覆盖用于绘制日期选择器年份选择器中年份标签背景的默认颜色。
 
 ### yearForegroundColor
 
-Overrides the default color used to paint the year labels in the year selector of the date picker.
+覆盖用于绘制日期选择器年份选择器中年份标签的默认颜色。
 
-This will be used instead of the color provided in [yearStyle].
+此属性将取代 [yearStyle] 中提供的颜色。
 
 ### yearOverlayColor
 
-Overrides the default highlight color that's typically used to indicate that a year in the year selector is focused, hovered, or pressed.
+覆盖默认的高亮颜色，通常用于指示年份选择器中的某个年份处于聚焦、悬停或按下状态。
 
 ### yearShape
 
-Overrides the default shape used to paint the shape decoration of the year labels in the list of the year picker.
+覆盖用于绘制年份选择器列表中年份标签形状装饰的默认形状。
 
-If the selected year is the current year, the provided shape with the value of [todayBackgroundColor] is used to paint the shape decoration of the year label and the value of [todayBorder] and [todayForegroundColor] is used to paint the border.
+如果所选年份是当前年份，则会使用提供的形状与 [todayBackgroundColor] 的取值绘制年份标签的形状装饰，并使用 [todayBorder] 和 [todayForegroundColor] 的取值绘制边框。
 
-If the selected year is not the current year, the provided shape with the value of [yearBackgroundColor] is used to paint the shape decoration of the year label.
+如果所选年份不是当前年份，则会使用提供的形状与 [yearBackgroundColor] 的取值绘制年份标签的形状装饰。
 
 ### yearStyle
 
-Overrides the default text style used to paint each of the year entries in the year selector of the date picker.
+覆盖用于绘制日期选择器年份选择器中每个年份条目的默认文本样式。
 
-The [TextStyle.color] of the [yearStyle] is not used, [yearForegroundColor] is used instead.
+不会使用 [yearStyle] 中的 [TextStyle.color]，而是改用 [yearForegroundColor]。
 
 ## 实例方法
 
@@ -447,4 +447,4 @@ DatePickerThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并将指定字段替换为新值。

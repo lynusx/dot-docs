@@ -8,13 +8,13 @@ typedef PopupMenuPositionBuilder =
     RelativeRect Function(BuildContext context, BoxConstraints constraints)
 ```
 
-A builder that creates a [RelativeRect] to position a popup menu. Both [BuildContext] and [BoxConstraints] are from the [PopupRoute] that displays this menu.
+一个构建器，创建用于定位弹出菜单的 [RelativeRect]。[BuildContext] 和 [BoxConstraints] 均来自显示此菜单的 [PopupRoute]。
 
-The returned [RelativeRect] determines the position of the popup menu relative to the bounds of the [Navigator]'s overlay. The menu dimensions are not yet known when this callback is invoked, as they depend on the items and other properties of the menu.
+返回的 [RelativeRect] 决定了弹出菜单相对于 [Navigator] 的 overlay 边界的位置。调用此回调时，菜单的尺寸尚未确定，因为它取决于菜单项和菜单的其他属性。
 
-The coordinate system used by the [RelativeRect] has its origin at the top left of the [Navigator]'s overlay. Positive y coordinates are down (below the origin), and positive x coordinates are to the right of the origin.
+[RelativeRect] 所使用的坐标系原点位于 [Navigator] 的 overlay 左上角。y 坐标为正表示向下（原点下方），x 坐标为正表示原点右侧。
 
-See also:
+另请参阅：
 
-- [RelativeRect.fromLTRB], which creates a [RelativeRect] from left, top, right, and bottom coordinates.
-- [RelativeRect.fromRect], which creates a [RelativeRect] from two [Rect]s, one representing the size of the popup menu and one representing the size of the overlay.
+- [RelativeRect.fromLTRB]，根据左、上、右、下坐标创建 [RelativeRect]。
+- [RelativeRect.fromRect]，根据两个 [Rect] 创建 [RelativeRect]，其中一个表示弹出菜单的大小，另一个表示 overlay 的大小。

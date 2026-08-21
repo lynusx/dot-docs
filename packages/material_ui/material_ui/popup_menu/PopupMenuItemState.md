@@ -3,15 +3,15 @@ title: PopupMenuItemState
 slug: PopupMenuItemState-class
 ---
 
-The [State] for [PopupMenuItem] subclasses.
+[PopupMenuItem] 子类的 [State]。
 
-By default this implements the basic styling and layout of Material Design popup menu items.
+默认情况下，此类实现了 Material Design 弹出菜单项的基本样式和布局。
 
-The [buildChild] method can be overridden to adjust exactly what gets placed in the menu. By default it returns [PopupMenuItem.child].
+可以重写 [buildChild] 方法，以精确调整菜单中放置的内容。默认返回 [PopupMenuItem.child]。
 
-The [handleTap] method can be overridden to adjust exactly what happens when the item is tapped. By default, it uses [Navigator.pop] to return the [PopupMenuItem.value] from the menu route.
+可以重写 [handleTap] 方法，以精确调整点击该菜单项时发生的行为。默认使用 [Navigator.pop] 从菜单路由中返回 [PopupMenuItem.value]。
 
-This class takes two type arguments. The second, `W`, is the exact type of the [Widget] that is using this [State]. It must be a subclass of [PopupMenuItem]. The first, `T`, must match the type argument of that widget class, and is the type of values returned from this menu.
+此类接受两个类型参数。第二个类型参数 `W` 是使用此 [State] 的 [Widget] 的确切类型，必须是 [PopupMenuItem] 的子类。第一个类型参数 `T` 必须与该组件类的类型参数一致，表示此菜单返回值的类型。
 
 ## 实例方法
 
@@ -21,11 +21,11 @@ This class takes two type arguments. The second, `W`, is the exact type of the [
 Widget? buildChild()
 ```
 
-The menu item contents.
+菜单项的内容。
 
-Used by the [build] method.
+由 [build] 方法使用。
 
-By default, this returns [PopupMenuItem.child]. Override this to put something else in the menu entry.
+默认返回 [PopupMenuItem.child]。可以重写此方法，在菜单条目中放置其他内容。
 
 ### buildSemantics
 
@@ -33,11 +33,11 @@ By default, this returns [PopupMenuItem.child]. Override this to put something e
 Widget buildSemantics({required Widget child})
 ```
 
-Builds the semantic wrapper for the popup menu item.
+为弹出菜单项构建语义包装器。
 
-This method creates the [Semantics] widget that provides accessibility information for the menu item. By default, it sets the semantic role to [SemanticsRole.menuItem] and includes the enabled state and button flag.
+此方法创建 [Semantics] 组件，为菜单项提供无障碍信息。默认情况下，会将语义角色设置为 [SemanticsRole.menuItem]，并包含启用状态和按钮标志。
 
-Subclasses can override this method to customize the semantic properties. For example, [CheckedPopupMenuItem] overrides this to use [SemanticsRole.menuItemCheckbox] and include checked state information.
+子类可以重写此方法以自定义语义属性。例如，[CheckedPopupMenuItem] 重写了此方法，改用 [SemanticsRole.menuItemCheckbox] 并包含选中状态信息。
 
 ### handleTap
 
@@ -45,8 +45,8 @@ Subclasses can override this method to customize the semantic properties. For ex
 void handleTap()
 ```
 
-The handler for when the user selects the menu item.
+用户选择该菜单项时的处理程序。
 
-Used by the [InkWell] inserted by the [build] method.
+由 [build] 方法插入的 [InkWell] 使用。
 
-By default, uses [Navigator.pop] to return the [PopupMenuItem.value] from the menu route.
+默认使用 [Navigator.pop] 从菜单路由中返回 [PopupMenuItem.value]。

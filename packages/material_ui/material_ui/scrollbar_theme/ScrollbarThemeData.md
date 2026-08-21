@@ -3,17 +3,17 @@ title: ScrollbarThemeData
 slug: ScrollbarThemeData-class
 ---
 
-Defines default property values for descendant [Scrollbar] widgets.
+为后代 [Scrollbar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [ScrollbarThemeData] object with `ScrollbarTheme.of(context)`. Instances of [ScrollbarThemeData] can be customized with [ScrollbarThemeData.copyWith].
+后代组件通过 `ScrollbarTheme.of(context)` 获取当前的 [ScrollbarThemeData] 对象。可以使用 [ScrollbarThemeData.copyWith] 自定义 [ScrollbarThemeData] 实例。
 
-Typically the [ScrollbarThemeData] of a [ScrollbarTheme] is specified as part of the overall [Theme] with [ThemeData.scrollbarTheme].
+通常，[ScrollbarTheme] 的 [ScrollbarThemeData] 会通过 [ThemeData.scrollbarTheme] 指定为整体 [Theme] 的一部分。
 
-All [ScrollbarThemeData] properties are `null` by default. When null, the [Scrollbar] computes its own default values, typically based on the overall theme's [ThemeData.colorScheme].
+[ScrollbarThemeData] 的所有属性默认都为 `null`。为 null 时，[Scrollbar] 会计算自己的默认值，通常基于整体主题的 [ThemeData.colorScheme]。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，描述应用整体主题信息的类。
 
 ## 构造函数
 
@@ -35,7 +35,7 @@ const ScrollbarThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.scrollbarTheme].
+创建一个可用于 [ThemeData.scrollbarTheme] 的主题。
 
 ## 静态方法
 
@@ -49,7 +49,7 @@ ScrollbarThemeData lerp(
 )
 ```
 
-Linearly interpolate between two Scrollbar themes.
+在两个 Scrollbar 主题之间线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -57,76 +57,76 @@ Linearly interpolate between two Scrollbar themes.
 
 ### crossAxisMargin
 
-Overrides the default value of the [ScrollbarPainter.crossAxisMargin] property in all descendant [Scrollbar] widgets.
+覆盖所有后代 [Scrollbar] 组件中 [ScrollbarPainter.crossAxisMargin] 属性的默认值。
 
-See also:
+另请参阅：
 
-- [ScrollbarPainter.crossAxisMargin], which sets the distance from the scrollbar's side to the nearest edge in logical pixels.
+- [ScrollbarPainter.crossAxisMargin]，设置滚动条侧边到最近边缘的距离（以逻辑像素为单位）。
 
 ### interactive
 
-Overrides the default value of [Scrollbar.interactive] in all descendant [Scrollbar] widgets.
+覆盖所有后代 [Scrollbar] 组件中 [Scrollbar.interactive] 的默认值。
 
 ### mainAxisMargin
 
-Overrides the default value of the [ScrollbarPainter.mainAxisMargin] property in all descendant [Scrollbar] widgets.
+覆盖所有后代 [Scrollbar] 组件中 [ScrollbarPainter.mainAxisMargin] 属性的默认值。
 
-See also:
+另请参阅：
 
-- [ScrollbarPainter.mainAxisMargin], which sets the distance from the scrollbar's start and end to the edge of the viewport in logical pixels.
+- [ScrollbarPainter.mainAxisMargin]，设置滚动条起点和终点到视口边缘的距离（以逻辑像素为单位）。
 
 ### minThumbLength
 
-Overrides the default value of the [ScrollbarPainter.minLength] property in all descendant [Scrollbar] widgets.
+覆盖所有后代 [Scrollbar] 组件中 [ScrollbarPainter.minLength] 属性的默认值。
 
-See also:
+另请参阅：
 
-- [ScrollbarPainter.minLength], which sets the preferred smallest size the scrollbar can shrink to when the total scrollable extent is large, the current visible viewport is small, and the viewport is not overscrolled.
+- [ScrollbarPainter.minLength]，设置当可滚动的总范围很大、当前可见视口很小、且视口未发生过度滚动时，滚动条滑块可以收缩到的首选最小尺寸。
 
 ### radius
 
-Overrides the default value of [Scrollbar.radius] in all descendant widgets.
+覆盖所有后代组件中 [Scrollbar.radius] 的默认值。
 
 ### thickness
 
-Overrides the default value of [Scrollbar.thickness] in all descendant [Scrollbar] widgets.
+覆盖所有后代 [Scrollbar] 组件中 [Scrollbar.thickness] 的默认值。
 
-Resolves in the following states:
+会在以下状态下解析：
 
-- [WidgetState.hovered] on web and desktop platforms.
+- 在 Web 和桌面平台上的 [WidgetState.hovered]。
 
 ### thumbColor
 
-Overrides the default [Color] of the [Scrollbar] thumb in all descendant [Scrollbar] widgets.
+覆盖所有后代 [Scrollbar] 组件中 [Scrollbar] 滑块的默认 [Color]。
 
-Resolves in the following states:
+会在以下状态下解析：
 
-- [WidgetState.dragged].
-- [WidgetState.hovered] on web and desktop platforms.
+- [WidgetState.dragged]。
+- 在 Web 和桌面平台上的 [WidgetState.hovered]。
 
 ### thumbVisibility
 
-Overrides the default value of [Scrollbar.thumbVisibility] in all descendant [Scrollbar] widgets.
+覆盖所有后代 [Scrollbar] 组件中 [Scrollbar.thumbVisibility] 的默认值。
 
 ### trackBorderColor
 
-Overrides the default [Color] of the [Scrollbar] track border when [trackVisibility] is true in all descendant [Scrollbar] widgets.
+在 [trackVisibility] 为 true 时，覆盖所有后代 [Scrollbar] 组件中 [Scrollbar] 轨道边框的默认 [Color]。
 
-Resolves in the following states:
+会在以下状态下解析：
 
-- [WidgetState.hovered] on web and desktop platforms.
+- 在 Web 和桌面平台上的 [WidgetState.hovered]。
 
 ### trackColor
 
-Overrides the default [Color] of the [Scrollbar] track when [trackVisibility] is true in all descendant [Scrollbar] widgets.
+在 [trackVisibility] 为 true 时，覆盖所有后代 [Scrollbar] 组件中 [Scrollbar] 轨道的默认 [Color]。
 
-Resolves in the following states:
+会在以下状态下解析：
 
-- [WidgetState.hovered] on web and desktop platforms.
+- 在 Web 和桌面平台上的 [WidgetState.hovered]。
 
 ### trackVisibility
 
-Overrides the default value of [Scrollbar.trackVisibility] in all descendant [Scrollbar] widgets.
+覆盖所有后代 [Scrollbar] 组件中 [Scrollbar.trackVisibility] 的默认值。
 
 ## 实例方法
 
@@ -148,4 +148,4 @@ ScrollbarThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并用给定的字段替换原有值。

@@ -3,9 +3,9 @@ title: SegmentedButtonTheme
 slug: SegmentedButtonTheme-class
 ---
 
-An inherited widget that defines the visual properties for [SegmentedButton]s in this widget's subtree.
+一个继承组件，为该组件子树中的 [SegmentedButton] 定义视觉属性。
 
-Values specified here are used for [SegmentedButton] properties that are not given an explicit non-null value.
+此处指定的值会用于 [SegmentedButton] 那些没有被显式赋予非空值的属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const SegmentedButtonTheme({
 })
 ```
 
-Creates a [SegmentedButtonTheme] that controls visual parameters for descendant [SegmentedButton]s.
+创建一个 [SegmentedButtonTheme]，用于控制后代 [SegmentedButton] 的视觉参数。
 
 ## 静态方法
 
@@ -29,24 +29,24 @@ Creates a [SegmentedButtonTheme] that controls visual parameters for descendant 
 SegmentedButtonThemeData? maybeOf(BuildContext context)
 ```
 
-The data from the closest instance of this class that encloses the given context, if any.
+包含给定 context 的、此类最近的实例中的数据（如果存在）。
 
-Use this function if you want to allow situations where no [SegmentedButtonTheme] is in scope. Prefer using [SegmentedButtonTheme.of] in situations where a [SegmentedButtonThemeData] is expected to be non-null.
+如果希望允许没有 [SegmentedButtonTheme] 处于作用域内的情况，可以使用此函数。如果期望 [SegmentedButtonThemeData] 非空，则更适合使用 [SegmentedButtonTheme.of]。
 
-If there is no [SegmentedButtonTheme] in scope, then this function will return null.
+如果作用域内没有 [SegmentedButtonTheme]，此函数将返回 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 SegmentedButtonThemeData? theme = SegmentedButtonTheme.maybeOf(context);
 if (theme == null) {
-  // Do something else instead.
+  // 改为执行其他操作。
 }
 ```
 
-See also:
+另请参阅：
 
-- [of], which will return [ThemeData.segmentedButtonTheme] if it doesn't find a [SegmentedButtonTheme] ancestor, instead of returning null.
+- [of]，如果找不到 [SegmentedButtonTheme] 祖先节点，会返回 [ThemeData.segmentedButtonTheme] 而不是返回 null。
 
 ### of
 
@@ -54,22 +54,22 @@ See also:
 SegmentedButtonThemeData of(BuildContext context)
 ```
 
-The [data] from the closest instance of this class that encloses the given context.
+包含给定 context 的、此类最近的实例中的 [data]。
 
-If there is no [SegmentedButtonTheme] in scope, this will return [ThemeData.segmentedButtonTheme] from the ambient [Theme].
+如果作用域内没有 [SegmentedButtonTheme]，此函数会返回环境 [Theme] 中的 [ThemeData.segmentedButtonTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 SegmentedButtonThemeData theme = SegmentedButtonTheme.of(context);
 ```
 
-See also:
+另请参阅：
 
-- [maybeOf], which returns null if it doesn't find a [SegmentedButtonTheme] ancestor.
+- [maybeOf]，如果找不到 [SegmentedButtonTheme] 祖先节点，会返回 null。
 
 ## 实例属性
 
 ### data
 
-Specifies the visual properties used by descendant [SegmentedButton] widgets.
+指定后代 [SegmentedButton] 组件所使用的视觉属性。

@@ -3,7 +3,7 @@ title: MaterialLocalizationBo
 slug: MaterialLocalizationBo-class
 ---
 
-The translations for Tibetan (`bo`).
+藏语（`bo`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationBo({
 })
 ```
 
-Create an instance of the translation bundle for Tibetan.
+创建藏语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

@@ -3,15 +3,15 @@ title: TooltipTheme
 slug: TooltipTheme-class
 ---
 
-Applies a tooltip theme to descendant [Tooltip] widgets.
+为后代 [Tooltip] 组件应用工具提示（tooltip）主题。
 
-A tooltip theme describes the values to use for [Tooltip] properties that are not given an explicit non-null value.
+工具提示主题描述了 [Tooltip] 属性在未被显式赋予非空取值时应使用的取值。
 
-Descendant widgets obtain the ambient tooltip theme, a [TooltipThemeData], using [TooltipTheme.of].
+后代组件使用 [TooltipTheme.of] 获取环境工具提示主题，即一个 [TooltipThemeData]。
 
 <callout-box>
 
-Here is an example of a tooltip theme that applies a blue foreground with non-rounded corners.
+以下是一个工具提示主题的示例，它应用了蓝色前景且不带圆角。
 
 ```dart
 TooltipTheme(
@@ -34,10 +34,10 @@ TooltipTheme(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [TooltipThemeData], which describes the actual configuration of a tooltip theme.
-- [TooltipVisibility], which can be used to visually disable descendant [Tooltip]s.
+- [TooltipThemeData]，描述了工具提示主题的实际配置。
+- [TooltipVisibility]，可用于在视觉上禁用后代 [Tooltip]。
 
 ## 构造函数
 
@@ -51,7 +51,7 @@ const TooltipTheme({
 })
 ```
 
-Creates a tooltip theme that controls the configurations for [Tooltip].
+创建一个用于控制 [Tooltip] 配置的工具提示主题。
 
 ## 静态方法
 
@@ -61,13 +61,13 @@ Creates a tooltip theme that controls the configurations for [Tooltip].
 TooltipThemeData of(BuildContext context)
 ```
 
-Retrieves the [TooltipThemeData] from the closest ancestor [TooltipTheme].
+从最近的 [TooltipTheme] 祖先获取 [TooltipThemeData]。
 
-The result comes from the closest [TooltipTheme] ancestor if any, and otherwise from [Theme.of] and [ThemeData.tooltipTheme].
+如果存在最近的 [TooltipTheme] 祖先，结果来自它；否则来自 [Theme.of] 和 [ThemeData.tooltipTheme]。
 
-When a widget uses this method, it is automatically rebuilt if the tooltip theme later changes, so that the changes can be applied.
+当组件使用此方法时，如果之后工具提示主题发生变化，该组件会自动重建，以应用这些变化。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TooltipThemeData theme = TooltipTheme.of(context);
@@ -77,4 +77,4 @@ TooltipThemeData theme = TooltipTheme.of(context);
 
 ### data
 
-The properties for descendant [Tooltip] widgets.
+后代 [Tooltip] 组件的属性。

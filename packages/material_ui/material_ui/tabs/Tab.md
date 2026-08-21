@@ -3,15 +3,15 @@ title: Tab
 slug: Tab-class
 ---
 
-A Material Design [TabBar] tab.
+Material Design 风格的 [TabBar] 选项卡。
 
-If both [icon] and [text] are provided, the text is displayed below the icon.
+如果同时提供了 [icon] 和 [text]，文本会显示在图标下方。
 
-See also:
+另请参阅：
 
-- [TabBar], which displays a row of tabs.
-- [TabBarView], which displays a widget for the currently selected tab.
-- [TabController], which coordinates tab selection between a [TabBar] and a [TabBarView].
+- [TabBar]，用于显示一行选项卡。
+- [TabBarView]，用于显示当前选中选项卡对应的组件。
+- [TabController]，用于协调 [TabBar] 与 [TabBarView] 之间的选项卡选择状态。
 - <https://material.io/design/components/tabs.html>
 
 ## 构造函数
@@ -29,29 +29,29 @@ const Tab({
 })
 ```
 
-Creates a Material Design [TabBar] tab.
+创建一个 Material Design 风格的 [TabBar] 选项卡。
 
-At least one of [text], [icon], and [child] must be non-null. The [text] and [child] arguments must not be used at the same time. The [iconMargin] is only useful when [icon] and either one of [text] or [child] is non-null.
+[text]、[icon] 和 [child] 中必须至少有一个非空。[text] 和 [child] 参数不能同时使用。[iconMargin] 仅在 [icon] 以及 [text] 或 [child] 二者之一非空时才有意义。
 
 ## 实例属性
 
 ### child
 
-The widget to be used as the tab's label.
+用作选项卡标签的组件。
 
-Usually a [Text] widget, possibly wrapped in a [Semantics] widget.
+通常是一个 [Text] 组件，也可能包裹在 [Semantics] 组件中。
 
-Must not be used in combination with [text].
+不能与 [text] 同时使用。
 
 ### height
 
-The height of the [Tab].
+[Tab] 的高度。
 
-If null, the height will be calculated based on the content of the [Tab]. When `icon` is not null along with `child` or `text`, the default height is 72.0 pixels. Without an `icon`, the height is 46.0 pixels.
+如果为空，高度会根据 [Tab] 的内容计算得出。当 `icon` 非空且同时存在 `child` 或 `text` 时，默认高度为 72.0 像素；没有 `icon` 时，高度为 46.0 像素。
 
 <callout-box>
 
-The provided tab height cannot be lower than the default height. Use [PreferredSize] widget to adjust the overall [TabBar] height and match the provided tab [height]:
+提供的选项卡高度不能低于默认高度。可使用 [PreferredSize] 组件来调整整体 [TabBar] 的高度，使其与提供的选项卡 [height] 匹配：
 
 ```dart
 bottom: const PreferredSize(
@@ -75,18 +75,18 @@ bottom: const PreferredSize(
 
 ### icon
 
-An icon to display as the tab's label.
+用作选项卡标签的图标。
 
 ### iconMargin
 
-The margin added around the tab's icon.
+添加在选项卡图标周围的外边距。
 
-Only useful when used in combination with [icon], and either one of [text] or [child] is non-null.
+仅当与 [icon] 结合使用，且 [text] 或 [child] 二者之一非空时才有意义。
 
-Defaults to 2 pixels of bottom margin. If [ThemeData.useMaterial3] is false, then defaults to 10 pixels of bottom margin.
+默认底部外边距为 2 像素；如果 [ThemeData.useMaterial3] 为 false，则默认底部外边距为 10 像素。
 
 ### text
 
-The text to display as the tab's label.
+用作选项卡标签的文本。
 
-Must not be used in combination with [child].
+不能与 [child] 同时使用。

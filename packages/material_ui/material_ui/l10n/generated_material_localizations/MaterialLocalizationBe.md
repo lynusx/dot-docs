@@ -3,7 +3,7 @@ title: MaterialLocalizationBe
 slug: MaterialLocalizationBe-class
 ---
 
-The translations for Belarusian (`be`).
+白俄罗斯语（`be`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationBe({
 })
 ```
 
-Create an instance of the translation bundle for Belarusian.
+创建白俄罗斯语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

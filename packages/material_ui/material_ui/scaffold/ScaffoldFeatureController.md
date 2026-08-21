@@ -3,21 +3,21 @@ title: ScaffoldFeatureController
 slug: ScaffoldFeatureController-class
 ---
 
-An interface for controlling a feature of a [Scaffold].
+用于控制 [Scaffold] 某个特性（feature）的接口。
 
-Commonly obtained from [ScaffoldMessengerState.showSnackBar] or [ScaffoldState.showBottomSheet].
+通常从 [ScaffoldMessengerState.showSnackBar] 或 [ScaffoldState.showBottomSheet] 获取。
 
 ## 实例属性
 
 ### close
 
-Remove the feature (e.g., bottom sheet, snack bar, or material banner) from the scaffold.
+从 Scaffold 中移除该特性（例如底部工作表、snack bar 或 Material 横幅）。
 
 ### closed
 
-no setter
-Completes when the feature controlled by this object is no longer visible.
+无设置器
+当此对象所控制的特性不再可见时完成。
 
 ### setState
 
-Mark the feature (e.g., bottom sheet or snack bar) as needing to rebuild.
+将该特性（例如底部工作表或 snack bar）标记为需要重建。

@@ -3,7 +3,7 @@ title: MaterialLocalizationSr
 slug: MaterialLocalizationSr-class
 ---
 
-The translations for Serbian (`sr`).
+塞尔维亚语（`sr`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSr({
 })
 ```
 
-Create an instance of the translation bundle for Serbian.
+创建塞尔维亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

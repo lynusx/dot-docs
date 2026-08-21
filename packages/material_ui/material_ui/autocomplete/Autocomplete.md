@@ -5,11 +5,11 @@ slug: Autocomplete-class
 
 {@macro flutter.widgets.RawAutocomplete.RawAutocomplete}
 
-Learn more about [Autocomplete] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=-Nny8kzW380).
+要了解更多信息，请参阅 [Flutter YouTube 频道](https://www.youtube.com/watch?v=-Nny8kzW380)上关于 [Autocomplete] 的介绍。
 
 <callout-box>
 
-This example shows how to create a very basic Autocomplete widget using the default UI.
+此示例展示了如何使用默认 UI 创建一个非常基础的 Autocomplete 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -19,7 +19,7 @@ This example shows how to create a very basic Autocomplete widget using the defa
 
 <callout-box>
 
-This example shows how to create an Autocomplete widget with a custom type. Try searching with text from the name or email field.
+此示例展示了如何创建一个使用自定义类型的 Autocomplete 组件。可以尝试用姓名或邮箱字段中的文本进行搜索。
 
 {@macro material_ui.dartpad_guide}
 
@@ -29,7 +29,7 @@ This example shows how to create an Autocomplete widget with a custom type. Try 
 
 <callout-box>
 
-This example shows how to create an Autocomplete widget whose options are fetched over the network.
+此示例展示了如何创建一个选项通过网络获取的 Autocomplete 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -39,7 +39,7 @@ This example shows how to create an Autocomplete widget whose options are fetche
 
 <callout-box>
 
-This example shows how to create an Autocomplete widget whose options are fetched over the network. It uses debouncing to wait to perform the network request until after the user finishes typing.
+此示例展示了如何创建一个选项通过网络获取的 Autocomplete 组件。它使用防抖机制，等用户输入完成后才发起网络请求。
 
 {@macro material_ui.dartpad_guide}
 
@@ -49,7 +49,7 @@ This example shows how to create an Autocomplete widget whose options are fetche
 
 <callout-box>
 
-This example shows how to create an Autocomplete widget whose options are fetched over the network. It includes both debouncing and error handling, so that failed network requests show an error to the user and can be recovered from. Try toggling the network Switch widget to simulate going offline.
+此示例展示了如何创建一个选项通过网络获取的 Autocomplete 组件。它同时包含防抖和错误处理，因此网络请求失败时会向用户显示错误提示，并可从中恢复。可以尝试切换网络 Switch 组件来模拟离线状态。
 
 {@macro material_ui.dartpad_guide}
 
@@ -57,9 +57,9 @@ This example shows how to create an Autocomplete widget whose options are fetche
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [RawAutocomplete], which is what Autocomplete is built upon, and which contains more detailed examples.
+- [RawAutocomplete]，Autocomplete 正是基于它构建的，其中包含更详细的示例。
 
 ## 构造函数
 
@@ -83,7 +83,7 @@ const Autocomplete({
 })
 ```
 
-Creates an instance of [Autocomplete].
+创建一个 [Autocomplete] 实例。
 
 ## 实例属性
 
@@ -95,15 +95,15 @@ Creates an instance of [Autocomplete].
 
 {@macro flutter.widgets.RawAutocomplete.fieldViewBuilder}
 
-If not provided, will build a standard Material-style text field by default.
+如果未提供，则默认构建一个标准的 Material 风格文本框。
 
 ### focusNode
 
-The [FocusNode] that is used for the text field.
+用于该文本框的 [FocusNode]。
 
-For more information, see [RawAutocomplete.focusNode].
+更多信息请参阅 [RawAutocomplete.focusNode]。
 
-If this parameter is not null, then [textEditingController] must also be non-null.
+如果此参数不为 null，则 [textEditingController] 也必须非空。
 
 ### initialValue
 
@@ -119,17 +119,17 @@ If this parameter is not null, then [textEditingController] must also be non-nul
 
 ### optionsMaxHeight
 
-The maximum height used for the default Material options list widget.
+用于默认 Material 选项列表组件的最大高度。
 
-When [optionsViewBuilder] is `null`, this property sets the maximum height that the options widget can occupy.
+当 [optionsViewBuilder] 为 `null` 时，此属性用于设置选项组件可占用的最大高度。
 
-The default value is set to 200.
+默认值为 200。
 
 ### optionsViewBuilder
 
 {@macro flutter.widgets.RawAutocomplete.optionsViewBuilder}
 
-If not provided, will build a standard Material-style list of results by default.
+如果未提供，则默认构建一个标准的 Material 风格结果列表。
 
 ### optionsViewOpenDirection
 
@@ -137,8 +137,8 @@ If not provided, will build a standard Material-style list of results by default
 
 ### textEditingController
 
-The [TextEditingController] that is used for the text field.
+用于该文本框的 [TextEditingController]。
 
-For more information, see [RawAutocomplete.textEditingController].
+更多信息请参阅 [RawAutocomplete.textEditingController]。
 
-If this parameter is not null, then [focusNode] must also be non-null.
+如果此参数不为 null，则 [focusNode] 也必须非空。

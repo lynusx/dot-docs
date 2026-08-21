@@ -3,17 +3,17 @@ title: SliderTrackShape
 slug: SliderTrackShape-class
 ---
 
-Base class for slider track shapes.
+滑块轨道形状的基类。
 
-The slider's thumb moves along the track. A discrete slider's tick marks are drawn after the track, but before the thumb, and are aligned with the track.
+Slider 的滑块会沿着轨道移动。离散型 Slider 的刻度标记绘制在轨道之后、滑块之前，并与轨道对齐。
 
-The [getPreferredRect] helps position the slider thumb and tick marks relative to the track.
+[getPreferredRect] 有助于确定滑块和刻度标记相对于轨道的位置。
 
-See also:
+另请参阅：
 
-- [RoundedRectSliderTrackShape] for the default [Slider]'s track shape that paints a stadium-like track.
-- [SliderTickMarkShape], which can be used to create custom shapes for the [Slider]'s tick marks.
-- [SliderComponentShape], which can be used to create custom shapes for the [Slider]'s thumb, overlay, and value indicator and the [RangeSlider]'s overlay.
+- [RoundedRectSliderTrackShape]，[Slider] 默认的轨道形状，绘制为体育场式轨道。
+- [SliderTickMarkShape]，可用于为 [Slider] 的刻度标记创建自定义形状。
+- [SliderComponentShape]，可用于为 [Slider] 的滑块、光晕（overlay）和数值指示器，以及 [RangeSlider] 的光晕创建自定义形状。
 
 ## 构造函数
 
@@ -23,16 +23,16 @@ See also:
 const SliderTrackShape()
 ```
 
-This abstract const constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+这个抽象的 const 构造函数使子类能够提供 const 构造函数，从而可以在 const 表达式中使用。
 
 ## 实例属性
 
 ### isRounded
 
-no setter
-Whether the track shape is rounded.
+无设置器
+轨道形状是否为圆角。
 
-This is used to determine the correct position of the thumb in relation to the track.
+此属性用于确定滑块相对于轨道的正确位置。
 
 ## 实例方法
 
@@ -48,13 +48,13 @@ Rect getPreferredRect({
 })
 ```
 
-Returns the preferred bounds of the shape.
+返回该形状的首选边界。
 
-It is used to provide horizontal boundaries for the thumb's position, and to help position the slider thumb and tick marks relative to the track.
+用于为滑块的位置提供水平边界，并帮助确定滑块和刻度标记相对于轨道的位置。
 
-The `parentBox` argument can be used to help determine the preferredRect relative to attributes of the render box of the slider itself, such as size.
+`parentBox` 参数可用于根据 Slider 自身渲染盒的属性（例如尺寸）来帮助确定首选矩形（preferredRect）。
 
-The `offset` argument is relative to the caller's bounding box. It can be used to convert gesture coordinates from global to slider-relative coordinates.
+`offset` 参数相对于调用方的边界框。可用于将手势坐标从全局坐标转换为相对于 Slider 的坐标。
 
 {@macro material_ui.SliderComponentShape.paint.sliderTheme}
 
@@ -79,11 +79,11 @@ void paint(
 })
 ```
 
-Paints the track shape based on the state passed to it.
+根据传入的状态绘制轨道形状。
 
 {@macro material_ui.SliderComponentShape.paint.context}
 
-The `offset` argument the offset of the origin of the `parentBox` to the origin of its `context` canvas. This shape must be painted relative to this offset. See [PaintingContextCallback].
+`offset` 参数是 `parentBox` 原点相对于其 `context` 画布原点的偏移量。此形状必须相对于该偏移量进行绘制。参见 [PaintingContextCallback]。
 
 {@macro material_ui.SliderComponentShape.paint.parentBox}
 
@@ -91,18 +91,18 @@ The `offset` argument the offset of the origin of the `parentBox` to the origin 
 
 {@macro material_ui.SliderComponentShape.paint.enableAnimation}
 
-The `thumbCenter` argument is the offset of the center of the thumb relative to the origin of the [PaintingContext.canvas]. It can be used as the point that divides the track into 2 segments.
+`thumbCenter` 参数是滑块中心相对于 [PaintingContext.canvas] 原点的偏移量。可将其用作把轨道分成两段的分割点。
 
-The `secondaryOffset` argument is the offset of the secondary value relative to the origin of the [PaintingContext.canvas].
+`secondaryOffset` 参数是次要值相对于 [PaintingContext.canvas] 原点的偏移量。
 
-If not null, the track is divided into 3 segments.
+如果非空，则轨道会被分成三段。
 
 {@macro material_ui.SliderTickMarkShape.getPreferredSize.isEnabled}
 
 {@macro material_ui.SliderComponentShape.paint.isDiscrete}
 
-The `textDirection` argument can be used to determine how the track segments are painted depending on whether they are active or not.
+`textDirection` 参数可用于确定轨道段的绘制方式，具体取决于它们是否处于活动状态。
 
 {@template material_ui.SliderTrackShape.paint.trackSegment}
-The track segment between the start of the slider and the thumb is the active track segment. The track segment between the thumb and the end of the slider is the inactive track segment. In [TextDirection.ltr], the start of the slider is on the left, and in [TextDirection.rtl], the start of the slider is on the right.
+[Slider] 起始位置与滑块之间的轨道段是活动轨道段，滑块与 [Slider] 结束位置之间的轨道段是非活动轨道段。在 [TextDirection.ltr] 下，[Slider] 的起始位置在左侧；在 [TextDirection.rtl] 下，[Slider] 的起始位置在右侧。
 {@endtemplate}

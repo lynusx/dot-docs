@@ -3,19 +3,19 @@ title: MenuBarTheme
 slug: MenuBarTheme-class
 ---
 
-An inherited widget that defines the configuration for the [MenuBar] widgets in this widget's descendants.
+一个继承组件，为该组件后代中的 [MenuBar] 组件定义配置。
 
-This class defines the visual properties of [MenuBar] widgets themselves, but not their submenus. Those properties are defined by [MenuTheme] or [MenuButtonTheme] instead.
+此类定义 [MenuBar] 组件自身的视觉属性，但不包括其子菜单的视觉属性——子菜单的属性由 [MenuTheme] 或 [MenuButtonTheme] 定义。
 
-Values specified here are used for [MenuBar]'s properties that are not given an explicit non-null value.
+此处指定的值会用于 [MenuBar] 那些没有被显式赋予非空值的属性。
 
-See also:
+另请参阅：
 
-- [MenuStyle], a configuration object that holds attributes of a menu, and is used by this theme to define those attributes.
-- [MenuTheme], which does the same thing for the menus created by a [SubmenuButton] or [MenuAnchor].
-- [MenuButtonTheme], which does the same thing for the [MenuItemButton]s inside of the menus.
-- [SubmenuButton], a button that manages a submenu that uses these properties.
-- [MenuBar], a widget that creates a menu bar that can use [SubmenuButton]s.
+- [MenuStyle]，一个保存菜单各项属性的配置对象，此主题用它来定义这些属性。
+- [MenuTheme]，为 [SubmenuButton] 或 [MenuAnchor] 创建的菜单执行相同的操作。
+- [MenuButtonTheme]，为菜单内的 [MenuItemButton] 执行相同的操作。
+- [SubmenuButton]，一个管理子菜单、使用这些属性的按钮。
+- [MenuBar]，一个创建可以使用 [SubmenuButton] 的菜单栏的组件。
 
 ## 构造函数
 
@@ -29,7 +29,7 @@ const MenuBarTheme({
 })
 ```
 
-Creates a theme that controls the configurations for [MenuBar] and [MenuItemButton] in its widget subtree.
+创建一个主题，用于控制其组件子树中 [MenuBar] 和 [MenuItemButton] 的配置。
 
 ## 静态方法
 
@@ -39,9 +39,9 @@ Creates a theme that controls the configurations for [MenuBar] and [MenuItemButt
 MenuBarThemeData of(BuildContext context)
 ```
 
-Returns the closest instance of this class's [data] value that encloses the given context. If there is no ancestor, it returns [ThemeData.menuBarTheme].
+返回包含给定 context 的、此类 [data] 值最近的实例。如果没有祖先节点，则返回 [ThemeData.menuBarTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 MenuBarThemeData theme = MenuBarTheme.of(context);
@@ -51,4 +51,4 @@ MenuBarThemeData theme = MenuBarTheme.of(context);
 
 ### data
 
-The properties to set for [MenuBar] in this widget's descendants.
+为此组件后代中的 [MenuBar] 设置的属性。

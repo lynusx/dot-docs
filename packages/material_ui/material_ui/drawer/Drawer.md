@@ -3,25 +3,25 @@ title: Drawer
 slug: Drawer-class
 ---
 
-A Material Design panel that slides in horizontally from the edge of a [Scaffold] to show navigation links in an application.
+一个 Material Design 面板，从 [Scaffold] 边缘水平滑入，用于在应用中展示导航链接。
 
-There is a Material 3 version of this component, [NavigationDrawer], that's preferred for applications that are configured for Material 3 (see [ThemeData.useMaterial3]).
+该组件有一个 Material 3 版本 [NavigationDrawer]，对于配置为 Material 3 的应用（参见 [ThemeData.useMaterial3]），推荐优先使用该版本。
 
-Learn more about [Drawer] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=WRj86iHihgY).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=WRj86iHihgY)可以了解更多关于 [Drawer] 的内容。
 
-Drawers are typically used with the [Scaffold.drawer] property. The child of the drawer is usually a [ListView] whose first child is a [DrawerHeader] that displays status information about the current user. The remaining drawer children are often constructed with [ListTile]s, often concluding with an [AboutListTile].
+抽屉通常配合 [Scaffold.drawer] 属性使用。抽屉的子组件通常是一个 [ListView]，其第一个子项是一个 [DrawerHeader]，用于展示当前用户的状态信息。抽屉中剩余的子项通常由若干 [ListTile] 构成，末尾往往会有一个 [AboutListTile]。
 
-The [AppBar] automatically displays an appropriate [IconButton] to show the [Drawer] when a [Drawer] is available in the [Scaffold]. The [Scaffold] automatically handles the edge-swipe gesture to show the drawer.
+当 [Scaffold] 中存在可用的 [Drawer] 时，[AppBar] 会自动显示相应的 [IconButton] 以打开该 [Drawer]。[Scaffold] 会自动处理边缘滑动手势以显示抽屉。
 
 {@animation 350 622 https://flutter.github.io/assets-for-api-docs/assets/material/drawer.mp4}
 
-## Updating to [NavigationDrawer]
+## 迁移到 [NavigationDrawer]
 
-There is a Material 3 version of this component, [NavigationDrawer], that's preferred for applications that are configured for Material 3 (see [ThemeData.useMaterial3]). The [NavigationDrawer] widget's visual are a little bit different, see the Material 3 spec at <https://m3.material.io/components/navigation-drawer/overview> for more details. While the [Drawer] widget can have only one child, the [NavigationDrawer] widget can have a list of widgets, which typically contains [NavigationDrawerDestination] widgets and/or customized widgets like headlines and dividers.
+该组件有一个 Material 3 版本 [NavigationDrawer]，对于配置为 Material 3 的应用（参见 [ThemeData.useMaterial3]），推荐优先使用该版本。[NavigationDrawer] 组件的视觉效果略有不同，详情请参阅 Material 3 规范 <https://m3.material.io/components/navigation-drawer/overview>。[Drawer] 组件只能有一个子组件，而 [NavigationDrawer] 组件可以包含一组组件列表，通常由 [NavigationDrawerDestination] 组件和/或标题、分隔线等自定义组件构成。
 
 <callout-box>
 
-This example shows how to create a [Scaffold] that contains an [AppBar] and a [Drawer]. A user taps the "menu" icon in the [AppBar] to open the [Drawer]. The [Drawer] displays four items: A header and three menu items. The [Drawer] displays the four items using a [ListView], which allows the user to scroll through the items if need be.
+此示例展示了如何创建一个包含 [AppBar] 和 [Drawer] 的 [Scaffold]。用户点击 [AppBar] 中的“菜单”图标即可打开 [Drawer]。该 [Drawer] 显示四个项目：一个头部和三个菜单项。[Drawer] 使用 [ListView] 显示这四个项目，如有需要，用户可以滚动浏览这些项目。
 
 {@macro material_ui.dartpad_guide}
 
@@ -31,7 +31,7 @@ This example shows how to create a [Scaffold] that contains an [AppBar] and a [D
 
 <callout-box>
 
-This example shows how to migrate the above [Drawer] to a [NavigationDrawer].
+此示例展示了如何将上面的 [Drawer] 迁移为 [NavigationDrawer]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -39,24 +39,24 @@ This example shows how to migrate the above [Drawer] to a [NavigationDrawer].
 
 </callout-box>
 
-An open drawer may be closed with a swipe to close gesture, pressing the escape key, by tapping the scrim, or by calling pop route function such as [Navigator.pop]. For example a drawer item might close the drawer when tapped:
+打开的抽屉可以通过滑动关闭手势、按下 Esc 键、点击遮罩层，或调用诸如 [Navigator.pop] 之类的路由出栈函数来关闭。例如，某个抽屉项目在被点击时可能会关闭抽屉：
 
 ```dart
 ListTile(
   leading: const Icon(Icons.change_history),
   title: const Text('Change history'),
   onTap: () {
-    // change app state...
-    Navigator.pop(context); // close the drawer
+    // 改变应用状态……
+    Navigator.pop(context); // 关闭抽屉
   },
 );
 ```
 
-See also:
+另请参阅：
 
-- [Scaffold.drawer], where one specifies a [Drawer] so that it can be shown.
-- [Scaffold.of], to obtain the current [ScaffoldState], which manages the display and animation of the drawer.
-- [ScaffoldState.openDrawer], which displays its [Drawer], if any.
+- [Scaffold.drawer]，可在此指定 [Drawer]，从而使其能够被显示。
+- [Scaffold.of]，用于获取当前的 [ScaffoldState]，它负责管理抽屉的显示与动画。
+- [ScaffoldState.openDrawer]，用于显示其 [Drawer]（如果有的话）。
 - <https://material.io/design/components/navigation-drawer.html>
 
 ## 构造函数
@@ -78,25 +78,25 @@ const Drawer({
 })
 ```
 
-Creates a Material Design drawer.
+创建一个 Material Design 抽屉。
 
-Typically used in the [Scaffold.drawer] property.
+通常用于 [Scaffold.drawer] 属性。
 
-The [elevation] must be non-negative.
+[elevation] 必须为非负数。
 
 ## 实例属性
 
 ### backgroundColor
 
-Sets the color of the [Material] that holds all of the [Drawer]'s contents.
+设置承载 [Drawer] 全部内容的 [Material] 的颜色。
 
-If this is null, then [DrawerThemeData.backgroundColor] is used. If that is also null, then it falls back to [Material]'s default.
+如果为 null，则使用 [DrawerThemeData.backgroundColor]；如果该值也为 null，则回退到 [Material] 的默认值。
 
 ### child
 
-The widget below this widget in the tree.
+该组件在组件树中的下级组件。
 
-Typically a [ListView].
+通常是一个 [ListView]。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
@@ -104,68 +104,68 @@ Typically a [ListView].
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-The [clipBehavior] argument specifies how to clip the drawer's [shape].
+[clipBehavior] 参数指定如何裁剪抽屉的 [shape]。
 
-If the drawer has a [shape], it defaults to [Clip.hardEdge]. Otherwise, defaults to [Clip.none].
+如果抽屉设置了 [shape]，则默认值为 [Clip.hardEdge]；否则默认值为 [Clip.none]。
 
 ### elevation
 
-The z-coordinate at which to place this drawer relative to its parent.
+此抽屉相对于其父组件的 Z 轴坐标位置。
 
-This controls the size of the shadow below the drawer.
+它控制抽屉下方阴影的大小。
 
-If this is null, then [DrawerThemeData.elevation] is used. If that is also null, then it defaults to 16.0.
+如果为 null，则使用 [DrawerThemeData.elevation]；如果该值也为 null，则默认值为 16.0。
 
 ### semanticLabel
 
-The semantic label of the drawer used by accessibility frameworks to announce screen transitions when the drawer is opened and closed.
+抽屉的语义标签，供无障碍框架在抽屉打开和关闭时用于播报屏幕切换。
 
-If this label is not provided, it will default to [MaterialLocalizations.drawerLabel].
+如果未提供此标签，则默认使用 [MaterialLocalizations.drawerLabel]。
 
-See also:
+另请参阅：
 
-- [SemanticsConfiguration.namesRoute], for a description of how this value is used.
+- [SemanticsConfiguration.namesRoute]，描述了该值的使用方式。
 
 ### shadowColor
 
-The color used to paint a drop shadow under the drawer's [Material], which reflects the drawer's [elevation].
+用于绘制抽屉 [Material] 下方投影的颜色，该投影反映了抽屉的 [elevation]。
 
-If null and [ThemeData.useMaterial3] is true then no drop shadow will be rendered.
+如果为 null 且 [ThemeData.useMaterial3] 为 true，则不会渲染投影。
 
-If null and [ThemeData.useMaterial3] is false then it will default to [ThemeData.shadowColor].
+如果为 null 且 [ThemeData.useMaterial3] 为 false，则默认使用 [ThemeData.shadowColor]。
 
-See also:
+另请参阅：
 
-- [Material.shadowColor], which describes how the drop shadow is painted.
-- [elevation], which affects how the drop shadow is painted.
-- [surfaceTintColor], which can be used to indicate elevation through tinting the background color.
+- [Material.shadowColor]，描述了投影的绘制方式。
+- [elevation]，会影响投影的绘制效果。
+- [surfaceTintColor]，可通过给背景色叠加色调来表现层级高度。
 
 ### shape
 
-The shape of the drawer.
+抽屉的形状。
 
-Defines the drawer's [Material.shape].
+定义抽屉的 [Material.shape]。
 
-If this is null, then [DrawerThemeData.shape] is used. If that is also null, then it falls back to [Material]'s default.
+如果为 null，则使用 [DrawerThemeData.shape]；如果该值也为 null，则回退到 [Material] 的默认值。
 
 ### surfaceTintColor
 
-The color used as a surface tint overlay on the drawer's background color, which reflects the drawer's [elevation].
+作为表面色调叠加层用于抽屉背景色的颜色，该色调反映了抽屉的 [elevation]。
 
-This is not recommended for use. [Material 3 spec](https://m3.material.io/styles/color/the-color-system/color-roles) introduced a set of tone-based surfaces and surface containers in its [ColorScheme], which provide more flexibility. The intention is to eventually remove surface tint color from the framework.
+不建议使用该属性。[Material 3 规范](https://m3.material.io/styles/color/the-color-system/color-roles)在其 [ColorScheme] 中引入了一套基于色调的 surface 与 surface container，提供了更高的灵活性。框架的意图是最终从中移除表面色调这一概念。
 
-To disable this feature, set [surfaceTintColor] to [Colors.transparent].
+要禁用此功能，可将 [surfaceTintColor] 设为 [Colors.transparent]。
 
-Defaults to [Colors.transparent].
+默认值为 [Colors.transparent]。
 
-See also:
+另请参阅：
 
-- [Material.surfaceTintColor], which describes how the surface tint will be applied to the background color of the drawer.
-- [elevation], which affects the opacity of the surface tint.
-- [shadowColor], which can be used to indicate elevation through a drop shadow.
+- [Material.surfaceTintColor]，描述了表面色调如何应用到抽屉的背景色上。
+- [elevation]，会影响表面色调的不透明度。
+- [shadowColor]，可通过投影来表现层级高度。
 
 ### width
 
-The width of the drawer.
+抽屉的宽度。
 
-If this is null, then [DrawerThemeData.width] is used. If that is also null, then it falls back to the Material spec's default (304.0).
+如果为 null，则使用 [DrawerThemeData.width]；如果该值也为 null，则回退到 Material 规范的默认值（304.0）。

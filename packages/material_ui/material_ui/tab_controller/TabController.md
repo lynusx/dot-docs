@@ -3,19 +3,19 @@ title: TabController
 slug: TabController-class
 ---
 
-Coordinates tab selection between a [TabBar] and a [TabBarView].
+协调 [TabBar] 与 [TabBarView] 之间的标签选择。
 
-The [index] property is the index of the selected tab and the [animation] represents the current scroll positions of the tab bar and the tab bar view. The selected tab's index can be changed with [animateTo].
+[index] 属性是选中标签的索引，[animation] 表示标签栏和标签栏视图当前的滚动位置。可以使用 [animateTo] 更改选中标签的索引。
 
-A stateful widget that builds a [TabBar] or a [TabBarView] can create a [TabController] and share it directly.
+构建 [TabBar] 或 [TabBarView] 的有状态组件可以创建一个 [TabController] 并直接共享它。
 
-When the [TabBar] and [TabBarView] don't have a convenient stateful ancestor, a [TabController] can be shared by providing a [DefaultTabController] inherited widget.
+当 [TabBar] 和 [TabBarView] 没有方便的有状态祖先时，可以通过提供一个 [DefaultTabController] 继承型组件来共享 [TabController]。
 
 {@animation 700 540 https://flutter.github.io/assets-for-api-docs/assets/material/tabs.mp4}
 
 <callout-box>
 
-This widget introduces a [Scaffold] with an [AppBar] and a [TabBar].
+此组件引入了一个带有 [AppBar] 和 [TabBar] 的 [Scaffold]。
 
 ```dart
 class MyTabbedPage extends StatefulWidget {
@@ -74,7 +74,7 @@ class _MyTabbedPageState extends State<MyTabbedPage> with SingleTickerProviderSt
 
 <callout-box>
 
-This example shows how to listen to page updates in [TabBar] and [TabBarView] when using [DefaultTabController].
+此示例展示了在使用 [DefaultTabController] 时，如何监听 [TabBar] 和 [TabBarView] 中的页面更新。
 
 {@macro material_ui.dartpad_guide}
 
@@ -95,69 +95,69 @@ TabController({
 })
 ```
 
-Creates an object that manages the state required by [TabBar] and a [TabBarView].
+创建一个对象，用于管理 [TabBar] 和 [TabBarView] 所需的状态。
 
-The [length] must not be negative. Typically it's a value greater than one, i.e. typically there are two or more tabs. The [length] must match [TabBar.tabs]'s and [TabBarView.children]'s length.
+[length] 不能为负数。通常其值大于 1，即通常有两个或更多标签。[length] 必须与 [TabBar.tabs] 和 [TabBarView.children] 的长度一致。
 
-The `initialIndex` must be valid given [length]. If [length] is zero, then `initialIndex` must be 0 (the default).
+给定 [length] 时，`initialIndex` 必须是有效的。如果 [length] 为 0，则 `initialIndex` 必须为 0（默认值）。
 
 ## 实例属性
 
 ### animation
 
-no setter
-An animation whose value represents the current position of the [TabBar]'s selected tab indicator as well as the scrollOffsets of the [TabBar] and [TabBarView].
+无设置器
+一个动画，其值表示 [TabBar] 选中标签指示器的当前位置，以及 [TabBar] 和 [TabBarView] 的滚动偏移量。
 
-The animation's value ranges from 0.0 to [length] - 1.0. After the selected tab is changed, the animation's value equals [index]. The animation's value can be [offset] by +/- 1.0 to reflect [TabBarView] drag scrolling.
+该动画的值范围从 0.0 到 [length] - 1.0。选中标签更改后，动画的值等于 [index]。该动画的值可以按 +/- 1.0 进行 [offset]（偏移），以反映 [TabBarView] 的拖动滚动。
 
-If this [TabController] was disposed, then return null.
+如果此 [TabController] 已被释放，则返回空。
 
 ### animationDuration
 
-no setter
-Controls the duration of TabController and TabBarView animations.
+无设置器
+控制 TabController 和 TabBarView 动画的持续时间。
 
-Defaults to kTabScrollDuration.
+默认为 kTabScrollDuration。
 
 ### index
 
-no setter
-The index of the currently selected tab.
+无设置器
+当前选中标签的索引。
 
-Changing the index also updates [previousIndex], sets the [animation]'s value to index, resets [indexIsChanging] to false, and notifies listeners.
+更改索引还会更新 [previousIndex]，将 [animation] 的值设置为该索引，将 [indexIsChanging] 重置为 false，并通知监听器。
 
-To change the currently selected tab and play the [animation] use [animateTo].
+要更改当前选中的标签并播放 [animation]，请使用 [animateTo]。
 
-The value of [index] must be valid given [length]. If [length] is zero, then [index] will also be zero.
+给定 [length] 时，[index] 的值必须是有效的。如果 [length] 为 0，则 [index] 也为 0。
 
 ### indexIsChanging
 
-no setter
-True while we're animating from [previousIndex] to [index] as a consequence of calling [animateTo].
+无设置器
+当由于调用 [animateTo] 而正在从 [previousIndex] 动画过渡到 [index] 时，此值为 true。
 
-This value is true during the [animateTo] animation that's triggered when the user taps a [TabBar] tab. It is false when [offset] is changing as a consequence of the user dragging (and "flinging") the [TabBarView].
+在用户点击某个 [TabBar] 标签触发的 [animateTo] 动画期间，此值为 true。当 [offset] 因用户拖动（并"快速滑动"）[TabBarView] 而变化时，此值为 false。
 
 ### length
 
-The total number of tabs.
+标签的总数。
 
-Typically greater than one. Must match [TabBar.tabs]'s and [TabBarView.children]'s length.
+通常大于 1。必须与 [TabBar.tabs] 和 [TabBarView.children] 的长度一致。
 
 ### offset
 
-no setter
-The difference between the [animation]'s value and [index].
+无设置器
+[animation] 的值与 [index] 之间的差值。
 
-The offset value must be between -1.0 and 1.0.
+该偏移量的值必须介于 -1.0 到 1.0 之间。
 
-This property is typically set by the [TabBarView] when the user drags left or right. A value between -1.0 and 0.0 implies that the TabBarView has been dragged to the left. Similarly a value between 0.0 and 1.0 implies that the TabBarView has been dragged to the right.
+此属性通常由 [TabBarView] 在用户向左或向右拖动时设置。介于 -1.0 到 0.0 之间的值表示 TabBarView 已被向左拖动。同样，介于 0.0 到 1.0 之间的值表示 TabBarView 已被向右拖动。
 
 ### previousIndex
 
-no setter
-The index of the previously selected tab.
+无设置器
+先前选中标签的索引。
 
-Initially the same as [index].
+初始值与 [index] 相同。
 
 ## 实例方法
 
@@ -171,6 +171,6 @@ void animateTo(
 })
 ```
 
-Immediately sets [index] and [previousIndex] and then plays the [animation] from its current value to [index].
+立即设置 [index] 和 [previousIndex]，然后将 [animation] 从当前值播放到 [index]。
 
-While the animation is running [indexIsChanging] is true. When the animation completes [offset] will be 0.0.
+动画运行期间，[indexIsChanging] 为 true。动画完成后，[offset] 将变为 0.0。

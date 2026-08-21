@@ -3,7 +3,7 @@ title: MaterialLocalizationJa
 slug: MaterialLocalizationJa-class
 ---
 
-The translations for Japanese (`ja`).
+日语（`ja`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationJa({
 })
 ```
 
-Create an instance of the translation bundle for Japanese.
+创建日语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

@@ -3,15 +3,15 @@ title: InputDecorationThemeData
 slug: InputDecorationThemeData-class
 ---
 
-Defines the default appearance of [InputDecorator]s.
+定义 [InputDecorator] 的默认外观。
 
-Descendant widgets obtain the current theme's [InputDecorationThemeData] using [InputDecorationTheme.of]. When a widget uses [InputDecorationTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [InputDecorationTheme.of] 获取当前主题的 [InputDecorationThemeData]。当组件使用 [InputDecorationTheme.of] 时，如果主题之后发生变化，组件会自动重建。
 
-The [InputDecoration.applyDefaults] method is used to combine an input decoration theme with an [InputDecoration] object.
+[InputDecoration.applyDefaults] 方法用于将输入装饰主题与 [InputDecoration] 对象组合。
 
-See also:
+另请参阅：
 
-- [ThemeData.inputDecorationTheme], which specifies an input decoration theme as part of the overall Material theme.
+- [ThemeData.inputDecorationTheme]，将输入装饰主题指定为整体 Material 主题的一部分。
 
 ## 构造函数
 
@@ -60,128 +60,128 @@ const InputDecorationThemeData({
 })
 ```
 
-Creates a [InputDecorationThemeData] that can be used to override default properties in a [InputDecorationTheme] widget.
+创建一个 [InputDecorationThemeData]，可用于覆盖 [InputDecorationTheme] 组件中的默认属性。
 
 ## 实例属性
 
 ### activeIndicatorBorder
 
-The borderSide of the UnderlineInputBorder with `color` and `weight`.
+带有 `color` 和 `weight` 的 UnderlineInputBorder 的边框边。
 
 ### alignLabelWithHint
 
-Typically set to true when the [InputDecorator] contains a multiline [TextField] ([TextField.maxLines] is null or > 1) to override the default behavior of aligning the label with the center of the [TextField].
+通常在 [InputDecorator] 包含一个多行 [TextField]（[TextField.maxLines] 为 null 或大于 1）时设为 true，用于覆盖将标签与 [TextField] 中心对齐的默认行为。
 
 ### border
 
-The shape of the border to draw around the decoration's container.
+围绕装饰容器绘制的边框形状。
 
-If [border] is a [WidgetStateInputBorder], then the effective border can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [border] 是 [WidgetStateInputBorder]，则实际生效的边框可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-The decoration's container is the area which is filled if [filled] is true and bordered per the [border]. It's the area adjacent to [InputDecoration.icon] and above the widgets that contain [InputDecoration.helperText], [InputDecoration.errorText], and [InputDecoration.counterText].
+装饰容器是指当 [filled] 为 true 时被填充、并按 [border] 绘制边框的区域。该区域与 [InputDecoration.icon] 相邻，且位于包含 [InputDecoration.helperText]、[InputDecoration.errorText] 和 [InputDecoration.counterText] 的组件上方。
 
-The border's bounds, i.e. the value of `border.getOuterPath()`, define the area to be filled.
+边框的边界，即 `border.getOuterPath()` 的值，定义了要填充的区域。
 
-This property is only used when the appropriate one of [errorBorder], [focusedBorder], [focusedErrorBorder], [disabledBorder], or [enabledBorder] is not specified. This border's [InputBorder.borderSide] property is configured by the InputDecorator, depending on the values of [InputDecoration.errorText], [InputDecoration.enabled], [InputDecorator.isFocused] and the current [Theme].
+此属性仅在未指定相应的 [errorBorder]、[focusedBorder]、[focusedErrorBorder]、[disabledBorder] 或 [enabledBorder] 时使用。此边框的 [InputBorder.borderSide] 属性由 InputDecorator 根据 [InputDecoration.errorText]、[InputDecoration.enabled]、[InputDecorator.isFocused] 的值以及当前 [Theme] 进行配置。
 
-Typically one of [UnderlineInputBorder] or [OutlineInputBorder]. If null, InputDecorator's default is `const UnderlineInputBorder()`.
+通常为 [UnderlineInputBorder] 或 [OutlineInputBorder] 之一。如果为 null，InputDecorator 的默认值为 `const UnderlineInputBorder()`。
 
-See also:
+另请参阅：
 
-- [InputBorder.none], which doesn't draw a border.
-- [UnderlineInputBorder], which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
+- [InputBorder.none]，不绘制边框。
+- [UnderlineInputBorder]，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
 
 ### constraints
 
-Defines minimum and maximum sizes for the [InputDecorator].
+定义 [InputDecorator] 的最小和最大尺寸。
 
-Typically the decorator will fill the horizontal space it is given. For larger screens, it may be useful to have the maximum width clamped to a given value so it doesn't fill the whole screen. This property allows you to control how big the decorator will be in its available space.
+通常，装饰器会填满其可用的水平空间。对于更大的屏幕，将最大宽度限制在给定值可能有用，这样它就不会填满整个屏幕。此属性可用于控制装饰器在其可用空间内的大小。
 
-If null, then the decorator will fill the available width with a default height based on text size.
+如果为 null，则装饰器会填满可用宽度，高度根据文字大小自动确定。
 
-See also:
+另请参阅：
 
-- [InputDecoration.constraints], which can override this setting for a given decorator.
+- [InputDecoration.constraints]，可为给定的装饰器覆盖此设置。
 
 ### contentPadding
 
-The padding for the input decoration's container.
+输入装饰容器的内边距。
 
-The decoration's container is the area which is filled if [InputDecoration.filled] is true and bordered per the [border]. It's the area adjacent to [InputDecoration.icon] and above the [InputDecoration.icon] and above the widgets that contain [InputDecoration.helperText], [InputDecoration.errorText], and [InputDecoration.counterText].
+装饰容器是指当 [InputDecoration.filled] 为 true 时被填充、并按 [border] 绘制边框的区域。该区域与 [InputDecoration.icon] 相邻，位于 [InputDecoration.icon] 上方，也位于包含 [InputDecoration.helperText]、[InputDecoration.errorText] 和 [InputDecoration.counterText] 的组件上方。
 
-By default the [contentPadding] reflects [visualDensity], [isDense] and the type of the [border]. If [isCollapsed] is true then [contentPadding] is [EdgeInsets.zero].
+默认情况下，[contentPadding] 会反映 [visualDensity]、[isDense] 以及 [border] 的类型。如果 [isCollapsed] 为 true，则 [contentPadding] 为 [EdgeInsets.zero]。
 
 ### counterStyle
 
-The style to use for the [InputDecoration.counterText].
+用于 [InputDecoration.counterText] 的样式。
 
-If [counterStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [counterStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [helperStyle].
+如果为 null，则默认使用 [helperStyle]。
 
 ### disabledBorder
 
-The border to display when the [InputDecorator] is disabled and is not showing an error.
+当 [InputDecorator] 被禁用且未显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecoration.enabled], which is false if the [InputDecorator] is disabled.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [errorBorder], displayed when [InputDecorator.isFocused] is false and [InputDecoration.errorText] is non-null.
-- [focusedBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is null.
-- [focusedErrorBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is non-null.
-- [enabledBorder], displayed when [InputDecoration.enabled] is true and [InputDecoration.errorText] is null.
+- [InputDecoration.enabled]，如果 [InputDecorator] 被禁用，则此值为 false。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [errorBorder]，在 [InputDecorator.isFocused] 为 false 且 [InputDecoration.errorText] 不为 null 时显示。
+- [focusedBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
+- [focusedErrorBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 不为 null 时显示。
+- [enabledBorder]，在 [InputDecoration.enabled] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### enabledBorder
 
-The border to display when the [InputDecorator] is enabled and is not showing an error.
+当 [InputDecorator] 被启用且未显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecoration.enabled], which is false if the [InputDecorator] is disabled.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [errorBorder], displayed when [InputDecorator.isFocused] is false and [InputDecoration.errorText] is non-null.
-- [focusedBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is null.
-- [focusedErrorBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is non-null.
-- [disabledBorder], displayed when [InputDecoration.enabled] is false and [InputDecoration.errorText] is null.
+- [InputDecoration.enabled]，如果 [InputDecorator] 被禁用，则此值为 false。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [errorBorder]，在 [InputDecorator.isFocused] 为 false 且 [InputDecoration.errorText] 不为 null 时显示。
+- [focusedBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
+- [focusedErrorBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 不为 null 时显示。
+- [disabledBorder]，在 [InputDecoration.enabled] 为 false 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### errorBorder
 
-The border to display when the [InputDecorator] does not have the focus and is showing an error.
+当 [InputDecorator] 未获得焦点且正显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecorator.isFocused], which is true if the [InputDecorator]'s child has the focus.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [focusedBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is null.
-- [focusedErrorBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is non-null.
-- [disabledBorder], displayed when [InputDecoration.enabled] is false and [InputDecoration.errorText] is null.
-- [enabledBorder], displayed when [InputDecoration.enabled] is true and [InputDecoration.errorText] is null.
+- [InputDecorator.isFocused]，如果 [InputDecorator] 的子组件获得了焦点，则此值为 true。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [focusedBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
+- [focusedErrorBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 不为 null 时显示。
+- [disabledBorder]，在 [InputDecoration.enabled] 为 false 且 [InputDecoration.errorText] 为 null 时显示。
+- [enabledBorder]，在 [InputDecoration.enabled] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### errorMaxLines
 
-The maximum number of lines the [InputDecoration.errorText] can occupy.
+[InputDecoration.errorText] 可占用的最大行数。
 
-Defaults to null, which means that the [InputDecoration.errorText] will be limited to a single line with [TextOverflow.ellipsis].
+默认值为 null，这意味着 [InputDecoration.errorText] 将被限制为一行，并使用 [TextOverflow.ellipsis] 省略溢出内容。
 
-This value is passed along to the [Text.maxLines] attribute of the [Text] widget used to display the error.
+此值会传给用于显示错误信息的 [Text] 组件的 [Text.maxLines] 属性。
 
-See also:
+另请参阅：
 
-- [helperMaxLines], the equivalent but for the [InputDecoration.helperText].
+- [helperMaxLines]，与之等效，但用于 [InputDecoration.helperText]。
 
 ### errorStyle
 
@@ -189,33 +189,33 @@ See also:
 
 ### fillColor
 
-The color to fill the decoration's container with, if [filled] is true.
+当 [filled] 为 true 时，用于填充装饰容器的颜色。
 
-By default the fillColor is based on the current [Theme].
+默认情况下，fillColor 基于当前的 [Theme]。
 
-The decoration's container is the area, defined by the border's [InputBorder.getOuterPath], which is filled if [filled] is true and bordered per the [border].
+装饰容器是由边框的 [InputBorder.getOuterPath] 定义的区域，当 [filled] 为 true 时会被填充，并按 [border] 绘制边框。
 
 ### filled
 
-If true the decoration's container is filled with [fillColor].
+如果为 true，则装饰容器会使用 [fillColor] 填充。
 
-Typically this field set to true if [border] is an [UnderlineInputBorder].
+通常在 [border] 为 [UnderlineInputBorder] 时将此字段设为 true。
 
-The decoration's container is the area, defined by the border's [InputBorder.getOuterPath], which is filled if [filled] is true and bordered per the [border].
+装饰容器是由边框的 [InputBorder.getOuterPath] 定义的区域，当 [filled] 为 true 时会被填充，并按 [border] 绘制边框。
 
-This property is false by default.
+此属性默认为 false。
 
 ### floatingLabelAlignment
 
 {@macro material_ui.inputDecoration.floatingLabelAlignment}
 
-Defaults to [FloatingLabelAlignment.start].
+默认值为 [FloatingLabelAlignment.start]。
 
 ### floatingLabelBehavior
 
 {@macro material_ui.inputDecoration.floatingLabelBehavior}
 
-Defaults to [FloatingLabelBehavior.auto].
+默认值为 [FloatingLabelBehavior.auto]。
 
 ### floatingLabelStyle
 
@@ -223,115 +223,115 @@ Defaults to [FloatingLabelBehavior.auto].
 
 ### focusColor
 
-The color to blend with the decoration's [fillColor] with, if [filled] is true and the container has the input focus.
+当 [filled] 为 true 且容器获得输入焦点时，与装饰 [fillColor] 混合的颜色。
 
-By default the [focusColor] is based on the current [Theme].
+默认情况下，[focusColor] 基于当前的 [Theme]。
 
-The decoration's container is the area, defined by the border's [InputBorder.getOuterPath], which is filled if [filled] is true and bordered per the [border].
+装饰容器是由边框的 [InputBorder.getOuterPath] 定义的区域，当 [filled] 为 true 时会被填充，并按 [border] 绘制边框。
 
 ### focusedBorder
 
-The border to display when the [InputDecorator] has the focus and is not showing an error.
+当 [InputDecorator] 获得焦点且未显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecorator.isFocused], which is true if the [InputDecorator]'s child has the focus.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [errorBorder], displayed when [InputDecorator.isFocused] is false and [InputDecoration.errorText] is non-null.
-- [focusedErrorBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is non-null.
-- [disabledBorder], displayed when [InputDecoration.enabled] is false and [InputDecoration.errorText] is null.
-- [enabledBorder], displayed when [InputDecoration.enabled] is true and [InputDecoration.errorText] is null.
+- [InputDecorator.isFocused]，如果 [InputDecorator] 的子组件获得了焦点，则此值为 true。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [errorBorder]，在 [InputDecorator.isFocused] 为 false 且 [InputDecoration.errorText] 不为 null 时显示。
+- [focusedErrorBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 不为 null 时显示。
+- [disabledBorder]，在 [InputDecoration.enabled] 为 false 且 [InputDecoration.errorText] 为 null 时显示。
+- [enabledBorder]，在 [InputDecoration.enabled] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### focusedErrorBorder
 
-The border to display when the [InputDecorator] has the focus and is showing an error.
+当 [InputDecorator] 获得焦点且正显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecorator.isFocused], which is true if the [InputDecorator]'s child has the focus.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [errorBorder], displayed when [InputDecorator.isFocused] is false and [InputDecoration.errorText] is non-null.
-- [focusedBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is null.
-- [disabledBorder], displayed when [InputDecoration.enabled] is false and [InputDecoration.errorText] is null.
-- [enabledBorder], displayed when [InputDecoration.enabled] is true and [InputDecoration.errorText] is null.
+- [InputDecorator.isFocused]，如果 [InputDecorator] 的子组件获得了焦点，则此值为 true。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [errorBorder]，在 [InputDecorator.isFocused] 为 false 且 [InputDecoration.errorText] 不为 null 时显示。
+- [focusedBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
+- [disabledBorder]，在 [InputDecoration.enabled] 为 false 且 [InputDecoration.errorText] 为 null 时显示。
+- [enabledBorder]，在 [InputDecoration.enabled] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### helperMaxLines
 
-The maximum number of lines the [InputDecoration.helperText] can occupy.
+[InputDecoration.helperText] 可占用的最大行数。
 
-Defaults to null, which means that the [InputDecoration.helperText] will be limited to a single line with [TextOverflow.ellipsis].
+默认值为 null，这意味着 [InputDecoration.helperText] 将被限制为一行，并使用 [TextOverflow.ellipsis] 省略溢出内容。
 
-This value is passed along to the [Text.maxLines] attribute of the [Text] widget used to display the helper.
+此值会传给用于显示辅助文字的 [Text] 组件的 [Text.maxLines] 属性。
 
-See also:
+另请参阅：
 
-- [errorMaxLines], the equivalent but for the [InputDecoration.errorText].
+- [errorMaxLines]，与之等效，但用于 [InputDecoration.errorText]。
 
 ### helperStyle
 
-The style to use for [InputDecoration.helperText].
+用于 [InputDecoration.helperText] 的样式。
 
-If [helperStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [helperStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
 ### hintFadeDuration
 
-The duration of the [InputDecoration.hintText] fade in and fade out animations.
+[InputDecoration.hintText] 淡入和淡出动画的持续时间。
 
 ### hintMaxLines
 
-The maximum number of lines the [InputDecoration.hintText] can occupy.
+[InputDecoration.hintText] 可占用的最大行数。
 
-Defaults to null, which means that the [InputDecoration.hintText] will be limited to a single line with [TextOverflow.ellipsis].
+默认值为 null，这意味着 [InputDecoration.hintText] 将被限制为一行，并使用 [TextOverflow.ellipsis] 省略溢出内容。
 
-This value is passed along to the [Text.maxLines] attribute of the [Text] widget used to display the hint text.
+此值会传给用于显示提示文字的 [Text] 组件的 [Text.maxLines] 属性。
 
 ### hintStyle
 
-The style to use for the [InputDecoration.hintText].
+用于 [InputDecoration.hintText] 的样式。
 
-If [hintStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [hintStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-Also used for the [InputDecoration.labelText] when the [InputDecoration.labelText] is displayed on top of the input field (i.e., at the same location on the screen where text may be entered in the input field).
+当 [InputDecoration.labelText] 显示在输入框上方（即屏幕上与输入框中可输入文字相同的位置）时，也会用于该标签文字。
 
-If null, defaults to a value derived from the base [TextStyle] for the input field and the current [Theme].
+如果为 null，则默认使用一个由输入框的基础 [TextStyle] 和当前 [Theme] 推导出的值。
 
 ### hoverColor
 
-The color to blend with the decoration's [fillColor] with, if the decoration is being hovered over by a mouse pointer.
+当装饰被鼠标指针悬停时，与装饰 [fillColor] 混合的颜色。
 
-By default the [hoverColor] is based on the current [Theme].
+默认情况下，[hoverColor] 基于当前的 [Theme]。
 
-The decoration's container is the area, defined by the border's [InputBorder.getOuterPath], which is filled if [filled] is true and bordered per the [border].
+装饰容器是由边框的 [InputBorder.getOuterPath] 定义的区域，当 [filled] 为 true 时会被填充，并按 [border] 绘制边框。
 
-The container will be filled when hovered over even if [filled] is false.
+即使 [filled] 为 false，容器在被悬停时也会被填充。
 
 ### iconColor
 
-The Color to use for the [InputDecoration.icon].
+用于 [InputDecoration.icon] 的颜色。
 
-If [iconColor] is a [WidgetStateColor], then the effective color can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [iconColor] 是 [WidgetStateColor]，则实际生效的颜色可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [ColorScheme.primary].
+如果为 null，则默认使用 [ColorScheme.primary]。
 
 ### isCollapsed
 
-Whether the decoration is the same size as the input field.
+装饰是否与输入框大小相同。
 
-A collapsed decoration cannot have [InputDecoration.labelText], [InputDecoration.errorText], or an [InputDecoration.icon].
+折叠（collapsed）的装饰不能有 [InputDecoration.labelText]、[InputDecoration.errorText] 或 [InputDecoration.icon]。
 
 ### isDense
 
-Whether the input decorator's child is part of a dense form (i.e., uses less vertical space).
+输入装饰器的子组件是否属于紧凑型表单的一部分（即占用更少的垂直空间）。
 
-Defaults to false.
+默认值为 false。
 
 ### labelStyle
 
@@ -339,78 +339,78 @@ Defaults to false.
 
 ### outlineBorder
 
-The borderSide of the OutlineInputBorder with `color` and `weight`.
+带有 `color` 和 `weight` 的 OutlineInputBorder 的边框边。
 
 ### prefixIconColor
 
-The Color to use for the [InputDecoration.prefixIcon].
+用于 [InputDecoration.prefixIcon] 的颜色。
 
-If [prefixIconColor] is a [WidgetStateColor], then the effective color can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [prefixIconColor] 是 [WidgetStateColor]，则实际生效的颜色可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [ColorScheme.primary].
+如果为 null，则默认使用 [ColorScheme.primary]。
 
 ### prefixIconConstraints
 
-The constraints to use for [InputDecoration.prefixIconConstraints].
+用于 [InputDecoration.prefixIconConstraints] 的约束。
 
-This can be used to modify the [BoxConstraints] surrounding [InputDecoration.prefixIcon].
+此属性可用于修改包裹 [InputDecoration.prefixIcon] 的 [BoxConstraints]。
 
-This property is particularly useful for getting the decoration's height less than the minimum tappable height (which is 48px when the visual density is set to [VisualDensity.standard]). This can be achieved by setting [isDense] to true and setting the constraints' minimum height and width to a value lower than the minimum tappable size.
+当需要将装饰的高度设置得比最小可点击高度（在视觉密度为 [VisualDensity.standard] 时为 48px）更小时，此属性尤其有用。可以通过将 [isDense] 设为 true，并将约束的最小高度和宽度设为小于最小可点击尺寸的值来实现。
 
-If null, [BoxConstraints] with a minimum width and height of 48px is used.
+如果为 null，则使用最小宽度和高度均为 48px 的 [BoxConstraints]。
 
 ### prefixStyle
 
-The style to use for the [InputDecoration.prefixText].
+用于 [InputDecoration.prefixText] 的样式。
 
-If [prefixStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [prefixStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [hintStyle].
+如果为 null，则默认使用 [hintStyle]。
 
 ### suffixIconColor
 
-The Color to use for the [InputDecoration.suffixIcon].
+用于 [InputDecoration.suffixIcon] 的颜色。
 
-If [suffixIconColor] is a [WidgetStateColor], then the effective color can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [suffixIconColor] 是 [WidgetStateColor]，则实际生效的颜色可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [ColorScheme.primary].
+如果为 null，则默认使用 [ColorScheme.primary]。
 
 ### suffixIconConstraints
 
-The constraints to use for [InputDecoration.suffixIconConstraints].
+用于 [InputDecoration.suffixIconConstraints] 的约束。
 
-This can be used to modify the [BoxConstraints] surrounding [InputDecoration.suffixIcon].
+此属性可用于修改包裹 [InputDecoration.suffixIcon] 的 [BoxConstraints]。
 
-This property is particularly useful for getting the decoration's height less than the minimum tappable height (which is 48px when the visual density is set to [VisualDensity.standard]). This can be achieved by setting [isDense] to true and setting the constraints' minimum height and width to a value lower than the minimum tappable size.
+当需要将装饰的高度设置得比最小可点击高度（在视觉密度为 [VisualDensity.standard] 时为 48px）更小时，此属性尤其有用。可以通过将 [isDense] 设为 true，并将约束的最小高度和宽度设为小于最小可点击尺寸的值来实现。
 
-If null, [BoxConstraints] with a minimum width and height of 48px is used.
+如果为 null，则使用最小宽度和高度均为 48px 的 [BoxConstraints]。
 
 ### suffixStyle
 
-The style to use for the [InputDecoration.suffixText].
+用于 [InputDecoration.suffixText] 的样式。
 
-If [suffixStyle] is a [WidgetStateTextStyle], then the effective color can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [suffixStyle] 是 [WidgetStateTextStyle]，则实际生效的颜色可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [hintStyle].
+如果为 null，则默认使用 [hintStyle]。
 
 ### visualDensity
 
-Defines how compact the decoration's layout will be.
+定义装饰布局的紧凑程度。
 
-The vertical aspect of the default or user-specified [contentPadding] is adjusted automatically based on [visualDensity].
+默认或用户指定的 [contentPadding] 的垂直部分会根据 [visualDensity] 自动调整。
 
-When the visual density is [VisualDensity.compact], the vertical aspect of [contentPadding] is reduced by 8 pixels.
+当视觉密度为 [VisualDensity.compact] 时，[contentPadding] 的垂直部分会减少 8 像素。
 
-When the visual density is [VisualDensity.comfortable], the vertical aspect of [contentPadding] is reduced by 4 pixels.
+当视觉密度为 [VisualDensity.comfortable] 时，[contentPadding] 的垂直部分会减少 4 像素。
 
-When the visual density is [VisualDensity.standard] vertical aspect of [contentPadding] is not changed.
+当视觉密度为 [VisualDensity.standard] 时，[contentPadding] 的垂直部分不会改变。
 
-If null, defaults to [ThemeData.visualDensity].
+如果为 null，则默认使用 [ThemeData.visualDensity]。
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
-- [InputDecoration.visualDensity], which can override this setting for a given decorator.
+- [ThemeData.visualDensity]，用于为 [Theme] 内的所有组件指定 [visualDensity]。
+- [InputDecoration.visualDensity]，可为给定的装饰器覆盖此设置。
 
 ## 实例方法
 
@@ -458,7 +458,7 @@ InputDecorationThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。
 
 ### merge
 
@@ -466,8 +466,8 @@ Creates a copy of this object but with the given fields replaced with the new va
 InputDecorationThemeData merge(InputDecorationThemeData? other)
 ```
 
-Returns a copy of this InputDecorationThemeData where the non-null fields in the given InputDecorationThemeData override the corresponding nullable fields in this InputDecorationThemeData.
+返回此 InputDecorationThemeData 的副本，其中给定 InputDecorationThemeData 里的非空字段会覆盖此 InputDecorationThemeData 中相应的可空字段。
 
-The non-nullable fields of InputDecorationThemeData, such as [floatingLabelBehavior], [isDense], [isCollapsed], [filled], and [alignLabelWithHint] cannot be overridden.
+InputDecorationThemeData 中的非可空字段（例如 [floatingLabelBehavior]、[isDense]、[isCollapsed]、[filled] 和 [alignLabelWithHint]）不能被覆盖。
 
-In other words, the fields of the provided [InputDecorationThemeData] are used to fill in the unspecified and nullable fields of this InputDecorationThemeData.
+换言之，提供的 [InputDecorationThemeData] 的字段会用于填充此 InputDecorationThemeData 中未指定的可空字段。

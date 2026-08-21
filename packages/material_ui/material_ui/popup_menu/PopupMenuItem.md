@@ -3,17 +3,17 @@ title: PopupMenuItem
 slug: PopupMenuItem-class
 ---
 
-An item in a Material Design popup menu.
+Material Design 弹出菜单中的一个菜单项。
 
-To show a popup menu, use the [showMenu] function. To create a button that shows a popup menu, consider using [PopupMenuButton].
+要显示弹出菜单，请使用 [showMenu] 函数。要创建一个可以显示弹出菜单的按钮，可以考虑使用 [PopupMenuButton]。
 
-To show a checkmark next to a popup menu item, consider using [CheckedPopupMenuItem].
+要在弹出菜单项旁边显示对勾标记，可以考虑使用 [CheckedPopupMenuItem]。
 
-Typically the [child] of a [PopupMenuItem] is a [Text] widget. More elaborate menus with icons can use a [ListTile]. By default, a [PopupMenuItem] is [kMinInteractiveDimension] pixels high. If you use a widget with a different height, it must be specified in the [height] property.
+通常 [PopupMenuItem] 的 [child] 是一个 [Text] 组件。带图标的更精细菜单可以使用 [ListTile]。默认情况下，[PopupMenuItem] 高 [kMinInteractiveDimension] 像素。如果使用高度不同的组件，必须在 [height] 属性中指定该高度。
 
 <callout-box>
 
-Here, a [Text] widget is used with a popup menu item. The `Menu` type is an enum, not shown here.
+这里，一个 [Text] 组件被用作弹出菜单项。此处未展示的 `Menu` 类型是一个枚举。
 
 ```dart
 const PopupMenuItem<Menu>(
@@ -24,14 +24,14 @@ const PopupMenuItem<Menu>(
 
 </callout-box>
 
-See the example at [PopupMenuButton] for how this example could be used in a complete menu, and see the example at [CheckedPopupMenuItem] for one way to keep the text of [PopupMenuItem]s that use [Text] widgets in their [child] slot aligned with the text of [CheckedPopupMenuItem]s or of [PopupMenuItem] that use a [ListTile] in their [child] slot.
+有关如何在完整菜单中使用此示例，请参阅 [PopupMenuButton] 中的示例；有关如何让 [child] 插槽中使用 [Text] 组件的 [PopupMenuItem] 的文本，与 [CheckedPopupMenuItem]，或 [child] 插槽中使用 [ListTile] 的 [PopupMenuItem] 的文本保持对齐，请参阅 [CheckedPopupMenuItem] 中的示例。
 
-See also:
+另请参阅：
 
-- [PopupMenuDivider], which can be used to divide items from each other.
-- [CheckedPopupMenuItem], a variant of [PopupMenuItem] with a checkmark.
-- [showMenu], a method to dynamically show a popup menu at a given location.
-- [PopupMenuButton], an [IconButton] that automatically shows a menu when it is tapped.
+- [PopupMenuDivider]，可用于在各菜单项之间进行分隔。
+- [CheckedPopupMenuItem]，带对勾标记的 [PopupMenuItem] 变体。
+- [showMenu]，在给定位置动态显示弹出菜单的方法。
+- [PopupMenuButton]，点击后会自动显示菜单的 [IconButton]。
 
 ## 构造函数
 
@@ -52,73 +52,73 @@ const PopupMenuItem({
 })
 ```
 
-Creates an item for a popup menu.
+为弹出菜单创建一个菜单项。
 
-By default, the item is [enabled].
+默认情况下，该菜单项处于 [enabled] 状态。
 
 ## 实例属性
 
 ### child
 
-The widget below this widget in the tree.
+此组件在组件树中下方的子组件。
 
-Typically a single-line [ListTile] (for menus with icons) or a [Text]. An appropriate [DefaultTextStyle] is put in scope for the child. In either case, the text should be short enough that it won't wrap.
+通常为单行 [ListTile]（用于带图标的菜单）或 [Text]。系统会为子组件提供合适的 [DefaultTextStyle] 作用域。无论哪种情况，文本都应足够短，以避免换行。
 
 ### enabled
 
-Whether the user is permitted to select this item.
+用户是否可以选择此菜单项。
 
-Defaults to true. If this is false, then the item will not react to touches.
+默认为 true。如果为 false，该菜单项将不会响应触摸操作。
 
 ### height
 
 override
-The minimum height of the menu item.
+菜单项的最小高度。
 
-Defaults to [kMinInteractiveDimension] pixels.
+默认为 [kMinInteractiveDimension] 像素。
 
 ### labelTextStyle
 
-The label style of the popup menu item.
+弹出菜单项的标签样式。
 
-When [ThemeData.useMaterial3] is true, this styles the text of the popup menu item.
+当 [ThemeData.useMaterial3] 为 true 时，此属性用于设置弹出菜单项的文字样式。
 
-If this property is null, then [PopupMenuThemeData.labelTextStyle] is used. If [PopupMenuThemeData.labelTextStyle] is also null, then [TextTheme.labelLarge] is used with the [ColorScheme.onSurface] color when popup menu item is enabled and the [ColorScheme.onSurface] color with 0.38 opacity when the popup menu item is disabled.
+如果此属性为 null，则使用 [PopupMenuThemeData.labelTextStyle]。如果 [PopupMenuThemeData.labelTextStyle] 也为 null，则使用 [TextTheme.labelLarge]：菜单项启用时使用 [ColorScheme.onSurface] 颜色，禁用时使用不透明度为 0.38 的 [ColorScheme.onSurface] 颜色。
 
 ### mouseCursor
 
 {@template material_ui.popupmenu.mouseCursor}
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在此组件上时的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
   {@endtemplate}
 
-If null, then the value of [PopupMenuThemeData.mouseCursor] is used. If that is also null, then [WidgetStateMouseCursor.adaptiveClickable] is used.
+如果为 null，则使用 [PopupMenuThemeData.mouseCursor] 的值。如果该值也为 null，则使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### onTap
 
-Called when the menu item is tapped.
+点击菜单项时调用。
 
 ### padding
 
-The padding of the menu item.
+菜单项的内边距。
 
-The [height] property may interact with the applied padding. For example, If a [height] greater than the height of the sum of the padding and [child] is provided, then the padding's effect will not be visible.
+[height] 属性可能会与所应用的内边距相互影响。例如，如果提供的 [height] 大于内边距与 [child] 高度之和，则内边距的效果将不可见。
 
-If this is null and [ThemeData.useMaterial3] is true, the horizontal padding defaults to 12.0 on both sides.
+如果此值为 null 且 [ThemeData.useMaterial3] 为 true，两侧的水平内边距默认为 12.0。
 
-If this is null and [ThemeData.useMaterial3] is false, the horizontal padding defaults to 16.0 on both sides.
+如果此值为 null 且 [ThemeData.useMaterial3] 为 false，两侧的水平内边距默认为 16.0。
 
 ### textStyle
 
-The text style of the popup menu item.
+弹出菜单项的文字样式。
 
-If this property is null, then [PopupMenuThemeData.textStyle] is used. If [PopupMenuThemeData.textStyle] is also null, then [TextTheme.titleMedium] of [ThemeData.textTheme] is used.
+如果此属性为 null，则使用 [PopupMenuThemeData.textStyle]。如果 [PopupMenuThemeData.textStyle] 也为 null，则使用 [ThemeData.textTheme] 的 [TextTheme.titleMedium]。
 
 ### value
 
-The value that will be returned by [showMenu] if this entry is selected.
+如果选中此条目，[showMenu] 将返回的值。

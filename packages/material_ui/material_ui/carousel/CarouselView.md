@@ -3,24 +3,24 @@ title: CarouselView
 slug: CarouselView-class
 ---
 
-A Material Design carousel widget.
+一个 Material Design 轮播组件。
 
-The [CarouselView] presents a scrollable list of items, each of which can dynamically change size based on the chosen layout.
+[CarouselView] 展示一个可滚动的项目列表，其中每个项目都可以根据所选布局动态改变尺寸。
 
-When [infinite] is true, the carousel will create an infinite loop of items, allowing continuous scrolling in both directions.
+当 [infinite] 为 true 时，轮播会创建一个无限循环的项目序列，允许在两个方向上连续滚动。
 
-Material Design 3 introduced 4 carousel layouts:
+Material Design 3 引入了 4 种轮播布局：
 
-- Multi-browse: This layout shows at least one large, medium, and small carousel item at a time. This layout is supported by [CarouselView.weighted].
-- Uncontained (default): This layout show items that scroll to the edge of the container. This layout is supported by [CarouselView].
-- Hero: This layout shows at least one large and one small item at a time. This layout is supported by [CarouselView.weighted].
-- Full-screen: This layout shows one edge-to-edge large item at a time and scrolls vertically. The full-screen layout can be supported by both constructors.
+- 多项浏览（Multi-browse）：此布局同时显示至少一个大、中、小的轮播项目。[CarouselView.weighted] 支持此布局。
+- 无边界（Uncontained，默认）：此布局显示滚动到容器边缘的项目。[CarouselView] 支持此布局。
+- 主打项（Hero）：此布局同时显示至少一个大项目和一个小项目。[CarouselView.weighted] 支持此布局。
+- 全屏（Full-screen）：此布局一次显示一个通栏的大项目并垂直滚动。两种构造函数都可以支持全屏布局。
 
-The default constructor implements the uncontained layout model. It shows items that scroll to the edge of the container, behaving similarly to a [ListView] where all children are a uniform size. [CarouselView.weighted] enables dynamic item sizing. Each item is assigned a weight that determines the portion of the viewport it occupies. This constructor helps to create layouts like multi-browse, and hero. In order to have a full-screen layout, if [CarouselView] is used, then set the [itemExtent] to screen size; if [CarouselView.weighted] is used, then set the [flexWeights] to only have one integer in the array.
+默认构造函数实现的是无边界布局模型，它显示滚动到容器边缘的项目，行为类似于所有子组件尺寸统一的 [ListView]。[CarouselView.weighted] 支持动态项目尺寸——每个项目都会被分配一个权重，用来决定其占据视口的比例。该构造函数有助于创建多项浏览、主打项等布局。若要实现全屏布局：使用 [CarouselView] 时，将 [itemExtent] 设置为屏幕尺寸；使用 [CarouselView.weighted] 时，将 [flexWeights] 数组中只设置一个整数。
 
 <callout-box>
 
-This code snippet shows how to get a vertical full-screen carousel by using [itemExtent] in [CarouselView].
+以下代码片段展示了如何在 [CarouselView] 中通过 [itemExtent] 实现垂直全屏轮播。
 
 ```dart
 Scaffold(
@@ -34,13 +34,13 @@ Scaffold(
 ),
 ```
 
-This code snippet below shows how to achieve the same vertical full-screen carousel by using [flexWeights] in [CarouselView.weighted].
+下面的代码片段展示了如何在 [CarouselView.weighted] 中通过 [flexWeights] 实现同样的垂直全屏轮播。
 
 ```dart
 Scaffold(
   body: CarouselView.weighted(
     scrollDirection: Axis.vertical,
-    flexWeights: const <int>[1], // Or any positive integers as long as the length of the array is 1.
+    flexWeights: const <int>[1], // 或任意正整数，只要数组长度为 1 即可。
     children: List<Widget>.generate(10, (int index) {
       return Center(child: Text('Item $index'));
     }),
@@ -50,21 +50,21 @@ Scaffold(
 
 </callout-box>
 
-In [CarouselView.weighted], weights are relative proportions. For example, if the layout weights is `[3, 2, 1]`, it means the first visible item occupies 3/6 of the viewport; the second visible item occupies 2/6 of the viewport; the last visible item occupies 1/6 of the viewport. As the carousel scrolls, the size of the latter one gradually changes to the size of the former one. As a result, when the first visible item is completely off-screen, the following items will follow the same layout as before. Using [CarouselView.weighted] helps build the multi-browse, hero, center-aligned hero and full-screen layouts, as indicated in [Carousel specs](https://m3.material.io/components/carousel/specs).
+在 [CarouselView.weighted] 中，权重是相对比例。例如，若布局权重为 `[3, 2, 1]`，表示第一个可见项目占据视口的 3/6，第二个可见项目占据 2/6，最后一个可见项目占据 1/6。随着轮播滚动，后一个项目的尺寸会逐渐变化为前一个项目的尺寸。因此，当第一个可见项目完全滑出屏幕后，后续项目会遵循与之前相同的布局。使用 [CarouselView.weighted] 有助于构建 [轮播规范](https://m3.material.io/components/carousel/specs) 中所述的多项浏览、主打项、居中对齐主打项和全屏布局。
 
-The [CarouselController] is used to control the [CarouselController.initialItem], which determines the first fully expanded item when the [CarouselView] or [CarouselView.weighted] is initially displayed. This is straightforward for [CarouselView] because each item in the view has fixed size. In [CarouselView.weighted], for instance, if the layout weights are `[1, 2, 3, 2, 1]` and the initial item is 4 (the fourth item), the view will display items 2, 3, 4, 5, and 6 with weights 1, 2, 3, 2 and 1 respectively.
+[CarouselController] 用于控制 [CarouselController.initialItem]，该属性决定了 [CarouselView] 或 [CarouselView.weighted] 首次显示时完全展开的第一个项目。对于 [CarouselView] 来说这很直观，因为视图中每个项目都是固定尺寸。而在 [CarouselView.weighted] 中，例如布局权重为 `[1, 2, 3, 2, 1]`，初始项目为第 4 个（索引 4）时，视图会显示第 2、3、4、5、6 项，权重分别为 1、2、3、2、1。
 
-The [CarouselView.itemExtent] property must be non-null and defines the base size of items. While items typically maintain this size, the first and last visible items may be slightly compressed during scrolling. The [shrinkExtent] property controls the minimum allowable size for these compressed items.
+[CarouselView.itemExtent] 属性必须为非空值，用于定义项目的基础尺寸。项目通常会保持这个尺寸，但在滚动过程中，第一个和最后一个可见项目可能会被轻微压缩。[shrinkExtent] 属性控制这些被压缩项目的最小允许尺寸。
 
 <callout-box>
 
-Here is an example to show different carousel layouts that [CarouselView] and [CarouselView.weighted] can build.
+以下示例展示了 [CarouselView] 和 [CarouselView.weighted] 可以构建的不同轮播布局。
 
-On desktop and web running on desktop platforms, dragging to scroll with a mouse is disabled by default to align with natural behavior.
+在桌面平台及运行于桌面平台的 Web 上，出于对齐自然行为的考虑，默认禁用了通过鼠标拖动来滚动的功能。
 
-To further align expected behavior like this, mouse input can scroll horizontally by pressing the shift key while scrolling with the mouse wheel.
+为了进一步对齐这类预期行为，用户可以在滚动鼠标滚轮的同时按住 Shift 键，以水平方向滚动。
 
-This key-driven behavior is dictated by the [ScrollBehavior.pointerAxisModifiers], while [ScrollBehavior.dragDevices] manages what devices can drag a scrollable.
+这种按键驱动的行为由 [ScrollBehavior.pointerAxisModifiers] 决定，而 [ScrollBehavior.dragDevices] 则管理哪些设备可以拖动一个可滚动组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -72,10 +72,10 @@ This key-driven behavior is dictated by the [ScrollBehavior.pointerAxisModifiers
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [CarouselController], which controls the first fully visible item in the view.
-- [PageView], which is a scrollable list that works page by page.
+- [CarouselController]，控制视图中第一个完全可见的项目。
+- [PageView]，一个按页滚动的可滚动列表。
 
 ## 构造函数
 
@@ -104,7 +104,7 @@ const CarouselView({
 })
 ```
 
-Creates a Material Design carousel.
+创建一个 Material Design 轮播。
 
 ### builder
 
@@ -132,15 +132,15 @@ const CarouselView.builder({
 })
 ```
 
-Creates a scrollable carousel with fixed-sized items created on demand.
+创建一个可滚动的轮播，其中固定尺寸的项目按需创建。
 
-This constructor allows lazy loading of carousel items. Only items that are visible (or about to be visible) are built, improving performance when dealing with large numbers of items.
+该构造函数支持轮播项目的惰性加载，只构建可见（或即将可见）的项目，在处理大量项目时可以提升性能。
 
-The [itemBuilder] callback will be called only with indices greater than or equal to zero and less than [itemCount].
+[itemBuilder] 回调只会以大于或等于 0 且小于 [itemCount] 的索引调用。
 
 <callout-box>
 
-This example shows how to create a carousel with 1000 items using lazy loading:
+以下示例展示了如何使用惰性加载创建一个包含 1000 个项目的轮播：
 
 {@macro material_ui.dartpad_guide}
 
@@ -148,11 +148,11 @@ This example shows how to create a carousel with 1000 items using lazy loading:
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [CarouselView.new], which creates a carousel with explicit children.
-- [CarouselView.weighted], which creates a carousel with weighted items.
-- [CarouselView.weightedBuilder], which creates a carousel with weighted items using lazy loading.
+- [CarouselView.new]，创建具有显式子组件的轮播。
+- [CarouselView.weighted]，创建具有加权项目的轮播。
+- [CarouselView.weightedBuilder]，使用惰性加载创建具有加权项目的轮播。
 
 ### weighted
 
@@ -180,23 +180,23 @@ const CarouselView.weighted({
 })
 ```
 
-Creates a scrollable list where the size of each child widget is dynamically determined by the provided [flexWeights].
+创建一个可滚动列表，其中每个子组件的尺寸由提供的 [flexWeights] 动态决定。
 
-The [flexWeights] parameter is required and defines the relative size proportions of each child widget.
+[flexWeights] 参数为必需项，用于定义各个子组件的相对尺寸比例。
 
-While scrolling, the main-axis extent (size) of each visible item changes dynamically based on the scrolling progress. The cross-axis extent is determined by the parent constraints. As the first visible item scrolls completely off-screen, the next item becomes the first visible item, and has the same size as the previously first item. The rest of the visible items maintain their relative layout.
+滚动过程中，每个可见项目的主轴尺寸会根据滚动进度动态变化，交叉轴尺寸则由父级约束决定。当第一个可见项目完全滑出屏幕后，下一个项目会成为新的第一个可见项目，并具有与之前第一个项目相同的尺寸。其余可见项目会保持相对布局不变。
 
-For example, if the layout weights are `[1, 6, 1]`, the length of [flexWeights] indicates three items will be visible at a time. The layout of these items would be:
+例如，若布局权重为 `[1, 6, 1]`，[flexWeights] 的长度表明同时会有三个项目可见。这些项目的布局为：
 
-- First item: Extent is (1 / (1 + 6 + 1)) * viewport extent.
-- Second item: Extent is (6 / (1 + 6 + 1)) * viewport extent.
-- Third item: Extent is (1 / (1 + 6 + 1)) * viewport extent.
+- 第一个项目：尺寸为（1 / (1 + 6 + 1)）× 视口尺寸。
+- 第二个项目：尺寸为（6 / (1 + 6 + 1)）× 视口尺寸。
+- 第三个项目：尺寸为（1 / (1 + 6 + 1)）× 视口尺寸。
 
-Assuming a viewport extent of 800 in the main axis and the first item is item 0, there would be three visible items with extents of 100, 600, and 100. As item 0 scrolls off-screen, the extent of item 1 smoothly decreases from 600 to 100. For instance, if item 0 is 30% off-screen, item 1 should have decreased its size to 30% of the difference from 600 to 100; its extent would be 600 - 0.3 * (600 - 100). Similarly, item 2's extent would increase from 100 to 600, becoming 100 + 0.3 * (600 - 100).
+假设主轴上的视口尺寸为 800，且第一个项目是项目 0，那么会有三个可见项目，尺寸分别为 100、600 和 100。当项目 0 滑出屏幕时，项目 1 的尺寸会从 600 平滑地减小到 100。例如，若项目 0 已滑出 30%，项目 1 的尺寸应相应减小 600 与 100 之差的 30%，即其尺寸为 600 - 0.3 * (600 - 100)。同样，项目 2 的尺寸会从 100 增大到 600，变为 100 + 0.3 * (600 - 100)。
 
-As the initially visible items change size during scrolling, item 3 enters the view to fill the remaining space. Its extent starts at a minimum of [shrinkExtent] (or 0 if [shrinkExtent] is not provided) and gradually increases to match the extent of the last visible item (100 in this example).
+随着最初可见的项目在滚动过程中改变尺寸，项目 3 会进入视图以填充剩余空间。它的尺寸从最小值 [shrinkExtent]（若未提供 [shrinkExtent] 则为 0）开始，逐渐增大至与最后一个可见项目相同的尺寸（本例中为 100）。
 
-When [consumeMaxWeight] is set to `true`, each child can be expanded to occupy the maximum weight while scrolling. For example, with [flexWeights] of `[1, 7, 1]`, the initial weight of the first item is 1. However, by enabling [consumeMaxWeight] and scrolling forward, the first item can expand to occupy a weight of 7, leaving a weight of 1 as some empty space before it. This feature is particularly useful for achieving [Hero](https://m3.material.io/components/carousel/specs#b33a5579-d648-42a9-b934-98718d65454f) and [Center-aligned hero](https://m3.material.io/components/carousel/specs#92c779ce-de8b-4dee-8201-95d3e429204f) layouts indicated in the Material Design 3.
+当 [consumeMaxWeight] 设置为 `true` 时，每个子组件在滚动过程中都可以展开以占据最大权重。例如，若 [flexWeights] 为 `[1, 7, 1]`，第一个项目的初始权重为 1。但启用 [consumeMaxWeight] 并向前滚动后，第一个项目可以展开占据权重 7，在其前方留下权重为 1 的空白空间。此特性对于实现 Material Design 3 中所述的 [主打项](https://m3.material.io/components/carousel/specs#b33a5579-d648-42a9-b934-98718d65454f) 和 [居中对齐主打项](https://m3.material.io/components/carousel/specs#92c779ce-de8b-4dee-8201-95d3e429204f) 布局特别有用。
 
 ### weightedBuilder
 
@@ -225,15 +225,15 @@ const CarouselView.weightedBuilder({
 })
 ```
 
-Creates a scrollable carousel with weighted items created on demand.
+创建一个可滚动的轮播，其中加权项目按需创建。
 
-This constructor combines the benefits of [CarouselView.weighted] with lazy loading. Items are built on demand while maintaining the weighted layout system.
+该构造函数结合了 [CarouselView.weighted] 的优势与惰性加载能力，在保持加权布局系统的同时按需构建项目。
 
-The [flexWeights] parameter determines the layout, and [itemBuilder] creates items as they become visible.
+[flexWeights] 参数决定布局，[itemBuilder] 会在项目变为可见时创建它们。
 
 <callout-box>
 
-This example shows how to create a weighted carousel with lazy loading:
+以下示例展示了如何使用惰性加载创建加权轮播：
 
 ```dart
 CarouselView.weightedBuilder(
@@ -252,123 +252,123 @@ CarouselView.weightedBuilder(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [CarouselView.new], which creates a carousel with explicit children.
-- [CarouselView.weighted], which creates a carousel with weighted items.
-- [CarouselView.builder], which creates a carousel with fixed-sized items using lazy loading.
+- [CarouselView.new]，创建具有显式子组件的轮播。
+- [CarouselView.weighted]，创建具有加权项目的轮播。
+- [CarouselView.builder]，使用惰性加载创建具有固定尺寸项目的轮播。
 
 ## 实例属性
 
 ### backgroundColor
 
-The background color for each carousel item.
+每个轮播项目的背景颜色。
 
-Defaults to [ColorScheme.surface].
+默认为 [ColorScheme.surface]。
 
 ### children
 
-The child widgets for the carousel.
+轮播的子组件。
 
 ### consumeMaxWeight
 
-Whether the collapsed items are allowed to expand to the max size.
+是否允许折叠的项目展开到最大尺寸。
 
-If this is false, the layout of the carousel doesn't change. This is especially useful when a weight list in [CarouselView.weighted] has a max item in the middle and at least one small item on either side, such as `[1, 7, 1, 1]`. In this case, if this is false, the first and the last two items cannot expand to the max size. If this is true, there will be some space before the first item or after the last item coming so every item has a chance to be fully expanded.
+若为 false，轮播的布局不会改变。这在 [CarouselView.weighted] 的权重列表中间为最大项目、两侧至少各有一个小项目（例如 `[1, 7, 1, 1]`）时特别有用：此时若该属性为 false，第一个和最后两个项目无法展开到最大尺寸；若为 true，则第一个项目前方或最后一个项目后方会留出一些空间，使每个项目都有机会完全展开。
 
-Defaults to true.
+默认为 true。
 
 ### controller
 
-An object that can be used to control the position to which this scroll view is scrolled.
+一个可用于控制该滚动视图滚动位置的对象。
 
 ### elevation
 
-The z-coordinate of each carousel item.
+每个轮播项目的 z 坐标。
 
-Defaults to 0.0.
+默认为 0.0。
 
 ### enableSplash
 
-Determines whether an [InkWell] will cover each Carousel item.
+决定是否用一个 [InkWell] 覆盖每个轮播项目。
 
-If true, tapping an item will create an ink splash as defined by the [ThemeData.splashFactory].
+若为 true，点击项目会按照 [ThemeData.splashFactory] 的定义产生水波纹效果。
 
-Setting this to false allows the [children] to respond to user gestures.
+将其设置为 false 可以让 [children] 响应用户手势。
 
-Defaults to true.
+默认为 true。
 
 ### flexWeights
 
-The weights that each visible child should occupy in the viewport.
+每个可见子组件在视口中应占据的权重。
 
-The length of [flexWeights] represents how many items should be visible at a time in the viewport. For example, setting [flexWeights] to `<int>[3, 2, 1]` means there are 3 carousel items and their extents are 3/6, 2/6 and 1/6 of the viewport extent.
+[flexWeights] 的长度表示视口中同时应可见的项目数量。例如，将 [flexWeights] 设置为 `<int>[3, 2, 1]` 表示有 3 个轮播项目，其尺寸分别为视口尺寸的 3/6、2/6 和 1/6。
 
-This is a required property in [CarouselView.weighted]. This is null for default [CarouselView]. The integers must be greater than 0.
+该属性在 [CarouselView.weighted] 中是必需的；在默认的 [CarouselView] 中为 null。这些整数必须大于 0。
 
 ### infinite
 
-Whether the carousel should loop infinitely.
+轮播是否应无限循环。
 
-If true, the carousel will create an infinite loop of items, allowing continuous scrolling in both directions.
+若为 true，轮播会创建一个无限循环的项目序列，允许在两个方向上连续滚动。
 
-Defaults to false.
+默认为 false。
 
 ### itemBuilder
 
-Called to build carousel item on demand.
+按需调用以构建轮播项目。
 
-Will be called only for indices greater than or equal to zero and less than [itemCount] (if [itemCount] is non-null).
+仅会以大于或等于 0 且小于 [itemCount]（若 [itemCount] 非空）的索引调用。
 
-Should return null if asked to build a widget with a greater index than exists.
+若要求构建一个超出已有数量的索引对应的组件，应返回 null。
 
 ### itemClipBehavior
 
-The clip behavior for each carousel item.
+每个轮播项目的裁剪行为。
 
-The item content will be clipped (or not) according to this option. Refer to the [Clip] enum for more details on the different clip options.
+项目内容是否会被裁剪取决于此选项。有关不同裁剪选项的更多详情，请参阅 [Clip] 枚举。
 
-Defaults to [Clip.antiAlias].
+默认为 [Clip.antiAlias]。
 
 ### itemCount
 
-The number of items in the carousel.
+轮播中的项目数量。
 
-If null, the carousel will continue to build items until [itemBuilder] returns null.
+若为 null，轮播会持续构建项目，直到 [itemBuilder] 返回 null。
 
-When [infinite] is true, the carousel will loop infinitely.
+当 [infinite] 为 true 时，轮播会无限循环。
 
 ### itemExtent
 
-The extent the children are forced to have in the main axis.
+强制子组件在主轴上具有的尺寸。
 
-The item extent should not exceed the available space that the carousel view occupies to ensure at least one item is fully visible.
+项目尺寸不应超过轮播视图占用的可用空间，以确保至少有一个项目完全可见。
 
-This is required for [CarouselView]. In [CarouselView.weighted], this is null.
+该属性在 [CarouselView] 中是必需的；在 [CarouselView.weighted] 中为 null。
 
 ### itemSnapping
 
-Whether the carousel should keep scrolling to the next/previous items to maintain the original layout.
+轮播是否应持续滚动到上一个/下一个项目，以维持原始布局。
 
-Defaults to false.
+默认为 false。
 
 ### onIndexChanged
 
 {@template material_ui.CarouselView.onIndexChanged}
-A callback invoked when the leading item changes.
+首个项目发生变化时调用的回调。
 
-The leading item is the first visible item in the carousel view.
+首个项目是轮播视图中第一个可见的项目。
 
-The callback fires only when the leading item is completely out of view, whether due to user interaction or programmatic scrolling. If the leading item remains partially visible, the leading index will not change and the callback will not be invoked.
+只有当首个项目完全移出视图（无论是由于用户交互还是程序控制的滚动）时，此回调才会触发。若首个项目仍部分可见，首个项目的索引不会改变，回调也不会被调用。
 {@endtemplate}
 
-Example:
+示例：
 
 ```dart
 CarouselView(
   itemExtent: 200.0,
   onIndexChanged: (int index) {
-    print('Leading item changed to: $index');
+    print('首个项目已变为：$index');
   },
   children: <Widget>[
     Container(color: Colors.red),
@@ -380,54 +380,54 @@ CarouselView(
 
 ### onTap
 
-Called when one of the [children] is tapped.
+在 [children] 中的某一项被点击时调用。
 
 ### overlayColor
 
-The highlight color to indicate the carousel items are in pressed, hovered or focused states.
+用于指示轮播项目处于按下、悬停或聚焦状态的高亮颜色。
 
-The default values are:
+默认值为：
 
-- [WidgetState.pressed] - [ColorScheme.onSurface] with an opacity of 0.1
-- [WidgetState.hovered] - [ColorScheme.onSurface] with an opacity of 0.08
-- [WidgetState.focused] - [ColorScheme.onSurface] with an opacity of 0.1
+- [WidgetState.pressed]——不透明度为 0.1 的 [ColorScheme.onSurface]
+- [WidgetState.hovered]——不透明度为 0.08 的 [ColorScheme.onSurface]
+- [WidgetState.focused]——不透明度为 0.1 的 [ColorScheme.onSurface]
 
 ### padding
 
-The amount of space to surround each carousel item with.
+围绕每个轮播项目的空间大小。
 
-Defaults to [EdgeInsets.all] of 4 pixels.
+默认为 [EdgeInsets.all] 4 像素。
 
 ### reverse
 
-Whether the carousel list scrolls in the reading direction.
+轮播列表是否沿阅读方向滚动。
 
-For example, if the reading direction is left-to-right and [scrollDirection] is [Axis.horizontal], then the carousel scrolls from left to right when [reverse] is false and from right to left when [reverse] is true.
+例如，若阅读方向为从左到右，且 [scrollDirection] 为 [Axis.horizontal]，则当 [reverse] 为 false 时轮播从左向右滚动，为 true 时从右向左滚动。
 
-Similarly, if [scrollDirection] is [Axis.vertical], then the carousel view scrolls from top to bottom when [reverse] is false and from bottom to top when [reverse] is true.
+类似地，若 [scrollDirection] 为 [Axis.vertical]，则当 [reverse] 为 false 时轮播视图从上向下滚动，为 true 时从下向上滚动。
 
-Defaults to false.
+默认为 false。
 
 ### scrollDirection
 
-The [Axis] along which the scroll view's offset increases with each item.
+滚动视图偏移量随每个项目增加所沿的 [Axis]。
 
-Defaults to [Axis.horizontal].
+默认为 [Axis.horizontal]。
 
 ### shape
 
-The shape of each carousel item's [Material].
+每个轮播项目的 [Material] 的形状。
 
-Defines each item's [Material.shape].
+定义每个项目的 [Material.shape]。
 
-Defaults to a [RoundedRectangleBorder] with a circular corner radius of 28.0.
+默认为圆角半径为 28.0 的 [RoundedRectangleBorder]。
 
 ### shrinkExtent
 
-The minimum allowable extent (size) in the main axis for carousel items during scrolling transitions.
+轮播项目在滚动过渡期间，主轴方向上允许的最小尺寸。
 
-As the carousel scrolls, the first visible item is pinned and gradually shrinks until it reaches this minimum extent before scrolling off-screen. Similarly, the last visible item enters the viewport at this minimum size and expands to its full [itemExtent].
+轮播滚动时，第一个可见项目会被固定并逐渐收缩，直到达到这个最小尺寸后才滑出屏幕。类似地，最后一个可见项目会以这个最小尺寸进入视口，然后展开到完整的 [itemExtent]。
 
-In cases where the remaining viewport space for the last visible item is larger than the defined [shrinkExtent], the [shrinkExtent] is dynamically adjusted to match this remaining space, ensuring a smooth size transition.
+如果最后一个可见项目在视口中剩余的空间大于定义的 [shrinkExtent]，[shrinkExtent] 会动态调整以匹配这部分剩余空间，从而确保尺寸过渡平滑。
 
-Defaults to 0.0. Setting to 0.0 allows items to shrink/expand completely, transitioning between 0.0 and the full item size. In cases where the remaining viewport space for the last visible item is larger than the defined [shrinkExtent], the [shrinkExtent] is dynamically adjusted to match this remaining space, ensuring a smooth size transition.
+默认为 0.0。设置为 0.0 可以让项目在 0.0 与完整项目尺寸之间完全收缩/展开。如果最后一个可见项目在视口中剩余的空间大于定义的 [shrinkExtent]，[shrinkExtent] 会动态调整以匹配这部分剩余空间，从而确保尺寸过渡平滑。

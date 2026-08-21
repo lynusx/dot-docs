@@ -3,47 +3,47 @@ title: ChipAttributes
 slug: ChipAttributes-class
 ---
 
-An interface defining the base attributes for a Material Design chip.
+一个接口，定义了 Material Design 纸片的基本属性。
 
-Chips are compact elements that represent an attribute, text, entity, or action.
+纸片是紧凑的元素，用于表示属性、文本、实体或操作。
 
-The defaults mentioned in the documentation for each attribute are what the implementing classes typically use for defaults (but this class doesn't provide or enforce them).
+各属性文档中提到的默认值是实现类通常采用的默认值（但此类本身不提供也不强制这些默认值）。
 
-See also:
+另请参阅：
 
-- [Chip], a chip that displays information and can be deleted.
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
-- [ActionChip], represents an action related to primary content.
+- [Chip]，一种可显示信息并可删除的纸片。
+- [InputChip]，一种以紧凑形式表示复杂信息的纸片，例如实体（人物、地点或事物）或会话文本。
+- [ChoiceChip]，允许从一组选项中进行单选。选择型纸片包含相关的描述文字或分类。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
+- [ActionChip]，表示与主要内容相关的操作。
 - <https://material.io/design/components/chips.html>
 
 ## 实例属性
 
 ### autofocus
 
-no setter
+无设置器
 {@macro flutter.widgets.Focus.autofocus}
 
 ### avatar
 
-no setter
-A widget to display prior to the chip's label.
+无设置器
+一个显示在纸片标签之前的组件。
 
-Typically a [CircleAvatar] widget.
+通常是一个 [CircleAvatar] 组件。
 
 ### avatarBoxConstraints
 
-no setter
-Optional size constraints for the avatar.
+无设置器
+头像的可选尺寸约束。
 
-When unspecified, defaults to a minimum size of chip height or label height (whichever is greater) and a padding of 8.0 pixels on all sides.
+如果未指定，默认最小尺寸为纸片高度或标签高度中的较大值，且四周内边距为 8.0 像素。
 
-The default constraints ensure that the avatar is accessible. Specifying this parameter enables creation of avatar smaller than the minimum size, but it is not recommended.
+默认约束能确保头像的可访问性。指定此参数可以创建小于最小尺寸的头像，但不推荐这样做。
 
 <callout-box>
 
-This sample shows how to use [avatarBoxConstraints] to adjust avatar size constraints
+此示例展示了如何使用 [avatarBoxConstraints] 调整头像的尺寸约束。
 
 {@macro material_ui.dartpad_guide}
 
@@ -53,27 +53,27 @@ This sample shows how to use [avatarBoxConstraints] to adjust avatar size constr
 
 ### backgroundColor
 
-no setter
-Color to be used for the unselected, enabled chip's background.
+无设置器
+用于未选中、已启用纸片背景的颜色。
 
-The default is light grey.
+默认值为浅灰色。
 
 ### chipAnimationStyle
 
-no setter
-Used to override the default chip animations durations.
+无设置器
+用于覆盖纸片默认动画的持续时间。
 
-If [ChipAnimationStyle.enableAnimation] with duration or reverse duration is provided, it will be used to override the chip enable and disable animation durations. If it is null, then default duration will be 75ms.
+如果提供了带有持续时间或反向持续时间的 [ChipAnimationStyle.enableAnimation]，将用它覆盖纸片启用和禁用动画的持续时间。如果为空，默认持续时间为 75 毫秒。
 
-If [ChipAnimationStyle.selectAnimation] with duration or reverse duration is provided, it will be used to override the chip select and unselect animation durations. If it is null, then default duration will be 195ms.
+如果提供了带有持续时间或反向持续时间的 [ChipAnimationStyle.selectAnimation]，将用它覆盖纸片选中和取消选中动画的持续时间。如果为空，默认持续时间为 195 毫秒。
 
-If [ChipAnimationStyle.avatarDrawerAnimation] with duration or reverse duration is provided, it will be used to override the chip checkmark animation duration. If it is null, then default duration will be 150ms.
+如果提供了带有持续时间或反向持续时间的 [ChipAnimationStyle.avatarDrawerAnimation]，将用它覆盖纸片对勾标记的动画持续时间。如果为空，默认持续时间为 150 毫秒。
 
-If [ChipAnimationStyle.deleteDrawerAnimation] with duration or reverse duration is provided, it will be used to override the chip delete icon animation duration. If it is null, then default duration will be 150ms.
+如果提供了带有持续时间或反向持续时间的 [ChipAnimationStyle.deleteDrawerAnimation]，将用它覆盖纸片删除图标的动画持续时间。如果为空，默认持续时间为 150 毫秒。
 
 <callout-box>
 
-This sample showcases how to override the chip animations durations using [ChipAnimationStyle].
+此示例展示了如何使用 [ChipAnimationStyle] 覆盖纸片动画的持续时间。
 
 {@macro material_ui.dartpad_guide}
 
@@ -83,163 +83,163 @@ This sample showcases how to override the chip animations durations using [ChipA
 
 ### clipBehavior
 
-no setter
+无设置器
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
 ### color
 
-no setter
-The color that fills the chip, in all [WidgetState]s.
+无设置器
+填充纸片的颜色，适用于所有 [WidgetState]。
 
-Defaults to null.
+默认为空。
 
-Resolves in the following states:
+在以下状态下会进行解析：
 
-- [WidgetState.selected].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.disabled]。
 
 ### elevation
 
-no setter
-Elevation to be applied on the chip relative to its parent.
+无设置器
+相对于父组件应用在纸片上的高度。
 
-This controls the size of the shadow below the chip.
+用于控制纸片下方阴影的大小。
 
-Defaults to 0. The value is always non-negative.
+默认为 0。该值始终为非负数。
 
 ### focusNode
 
-no setter
+无设置器
 {@macro flutter.widgets.Focus.focusNode}
 
 ### iconTheme
 
-no setter
-Theme used for all icons in the chip.
+无设置器
+纸片中所有图标使用的主题。
 
-If this is null and [ThemeData.useMaterial3] is true, then [IconThemeData] with a [ColorScheme.primary] color and a size of 18.0 is used when the chip is enabled, and [IconThemeData] with a [ColorScheme.onSurface] color and a size of 18.0 is used when the chip is disabled. Otherwise, it defaults to null.
+如果此值为空且 [ThemeData.useMaterial3] 为 true，则纸片启用时使用颜色为 [ColorScheme.primary]、大小为 18.0 的 [IconThemeData]；纸片禁用时使用颜色为 [ColorScheme.onSurface]、大小为 18.0 的 [IconThemeData]。否则默认为空。
 
 ### label
 
-no setter
-The primary content of the chip.
+无设置器
+纸片的主要内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### labelPadding
 
-no setter
-The padding around the [label] widget.
+无设置器
+[label] 组件周围的内边距。
 
-By default, this is 4 logical pixels at the beginning and the end of the label, and zero on top and bottom.
+默认情况下，标签的开始和结束位置各留 4 个逻辑像素，上下留白为 0。
 
 ### labelStyle
 
-no setter
-The style to be applied to the chip's label.
+无设置器
+应用于纸片标签的样式。
 
-If this is null and [ThemeData.useMaterial3] is true, then [TextTheme.labelLarge] is used. Otherwise, [TextTheme.bodyLarge] is used. This only has an effect on widgets that respect the [DefaultTextStyle], such as [Text].
+如果此值为空且 [ThemeData.useMaterial3] 为 true，则使用 [TextTheme.labelLarge]。否则使用 [TextTheme.bodyLarge]。此设置仅对遵循 [DefaultTextStyle] 的组件（如 [Text]）生效。
 
-If [TextStyle.color] is a [WidgetStateProperty<Color>], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [TextStyle.color] 是 [WidgetStateProperty<Color>]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.disabled].
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.pressed].
+- [WidgetState.disabled]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.pressed]。
 
 ### materialTapTargetSize
 
-no setter
-Configures the minimum size of the tap target.
+无设置器
+配置点击目标的最小大小。
 
-Defaults to [ThemeData.materialTapTargetSize].
+默认为 [ThemeData.materialTapTargetSize]。
 
-See also:
+另请参阅：
 
-- [MaterialTapTargetSize], for a description of how this affects tap targets.
+- [MaterialTapTargetSize]，了解此设置如何影响点击目标。
 
 ### mouseCursor
 
-no setter
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+无设置器
+鼠标指针进入或悬停在该组件上时的光标样式。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
 
-If this property is null, [WidgetStateMouseCursor.adaptiveClickable] will be used.
+如果此属性为空，将使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### padding
 
-no setter
-The padding between the contents of the chip and the outside [shape].
+无设置器
+纸片内容与外部 [shape] 之间的内边距。
 
-If this is null and [ThemeData.useMaterial3] is true, then a padding of 8.0 logical pixels on all sides is used. Otherwise, it defaults to a padding of 4.0 logical pixels on all sides.
+如果此值为空且 [ThemeData.useMaterial3] 为 true，则四周使用 8.0 逻辑像素的内边距。否则默认四周使用 4.0 逻辑像素的内边距。
 
 ### shadowColor
 
-no setter
-Color of the chip's shadow when the elevation is greater than 0.
+无设置器
+当高度大于 0 时，纸片阴影的颜色。
 
-If this is null and [ThemeData.useMaterial3] is true, then [Colors.transparent] color is used. Otherwise, it defaults to null.
+如果此值为空且 [ThemeData.useMaterial3] 为 true，则使用 [Colors.transparent] 颜色。否则默认为空。
 
 ### shape
 
-no setter
-The [OutlinedBorder] to draw around the chip.
+无设置器
+绘制在纸片周围的 [OutlinedBorder]。
 
-Defaults to the shape in the ambient [ChipThemeData]. If the theme shape resolves to null and [ThemeData.useMaterial3] is true, then [RoundedRectangleBorder] with a circular border radius of 8.0 is used. Otherwise, [StadiumBorder] is used.
+默认为环境 [ChipThemeData] 中的形状。如果主题形状解析为空且 [ThemeData.useMaterial3] 为 true，则使用圆角半径为 8.0 的 [RoundedRectangleBorder]。否则使用 [StadiumBorder]。
 
-This shape is combined with [side] to create a shape decorated with an outline. If [side] is not null or side of [shape] is [BorderSide.none], side of [shape] is ignored. To omit the outline entirely, pass [BorderSide.none] to [side].
+此形状会与 [side] 结合，生成带有轮廓线的形状。如果 [side] 非空，或 [shape] 的 side 为 [BorderSide.none]，则忽略 [shape] 的 side。要完全省略轮廓线，请将 [BorderSide.none] 传给 [side]。
 
-If it is a [WidgetStateOutlinedBorder], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果它是 [WidgetStateOutlinedBorder]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.disabled].
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.pressed].
+- [WidgetState.disabled]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.pressed]。
 
 ### side
 
-no setter
-The color and weight of the chip's outline.
+无设置器
+纸片轮廓线的颜色和粗细。
 
-Defaults to the border side in the ambient [ChipThemeData]. If the theme border side resolves to null and [ThemeData.useMaterial3] is true, then [BorderSide] with a [ColorScheme.outline] color is used when the chip is enabled, and [BorderSide] with a [ColorScheme.onSurface] color with an opacity of 0.12 is used when the chip is disabled. Otherwise, it defaults to null.
+默认为环境 [ChipThemeData] 中的边框样式。如果主题边框样式解析为空且 [ThemeData.useMaterial3] 为 true，则纸片启用时使用颜色为 [ColorScheme.outline] 的 [BorderSide]，禁用时使用颜色为 [ColorScheme.onSurface]、不透明度为 0.12 的 [BorderSide]。否则默认为空。
 
-This value is combined with [shape] to create a shape decorated with an outline. To omit the outline entirely, pass [BorderSide.none] to [side].
+此值会与 [shape] 结合，生成带有轮廓线的形状。要完全省略轮廓线，请将 [BorderSide.none] 传给 [side]。
 
-If it is a [WidgetStateBorderSide], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果它是 [WidgetStateBorderSide]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.disabled].
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.pressed].
+- [WidgetState.disabled]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.pressed]。
 
 ### surfaceTintColor
 
-no setter
-Color of the chip's surface tint overlay when its elevation is greater than 0.
+无设置器
+当高度大于 0 时，纸片表面色调叠加层的颜色。
 
-This is not recommended for use. [Material 3 spec](https://m3.material.io/styles/color/the-color-system/color-roles) introduced a set of tone-based surfaces and surface containers in its [ColorScheme], which provide more flexibility. The intention is to eventually remove surface tint color from the framework.
+不建议使用此属性。[Material 3 规范](https://m3.material.io/styles/color/the-color-system/color-roles) 在其 [ColorScheme] 中引入了一套基于色调的表面和表面容器，提供了更高的灵活性。框架的意图是最终从中移除表面色调颜色。
 
-If this is null, defaults to [Colors.transparent].
+如果此值为空，默认为 [Colors.transparent]。
 
 ### visualDensity
 
-no setter
-Defines how compact the chip's layout will be.
+无设置器
+定义纸片布局的紧凑程度。
 
-Chips are unaffected by horizontal density changes.
+纸片不受水平密度变化的影响。
 
 {@macro material_ui.themedata.visualDensity}
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
+- [ThemeData.visualDensity]，用于为 [Theme] 内的所有组件指定 [visualDensity]。

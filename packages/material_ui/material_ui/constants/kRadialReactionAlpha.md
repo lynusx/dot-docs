@@ -3,4 +3,4 @@ title: kRadialReactionAlpha
 slug: kRadialReactionAlpha-variable
 ---
 
-The value of the alpha channel to use when drawing a circular material ink response.
+绘制圆形 material 墨水响应（ink response）时使用的 alpha 通道值。

@@ -3,20 +3,20 @@ title: CircularProgressIndicator
 slug: CircularProgressIndicator-class
 ---
 
-A Material Design circular progress indicator, which spins to indicate that the application is busy.
+Material Design 风格的圆形进度指示器，会旋转以表示应用程序正忙。
 
-Learn more about [CircularProgressIndicator] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=O-rhXZLtpv0).
+可在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=O-rhXZLtpv0)了解 [CircularProgressIndicator] 的更多信息。
 
-A widget that shows progress along a circle. There are two kinds of circular progress indicators:
+一个沿圆形显示进度的组件。圆形进度指示器分为两种：
 
-- _Determinate_. Determinate progress indicators have a specific value at each point in time, and the value should increase monotonically from 0.0 to 1.0, at which time the indicator is complete. To create a determinate progress indicator, use a non-null [value] between 0.0 and 1.0.
-- _Indeterminate_. Indeterminate progress indicators do not have a specific value at each point in time and instead indicate that progress is being made without indicating how much progress remains. To create an indeterminate progress indicator, use a null [value].
+- _确定型_。确定型进度指示器在每个时间点都有一个具体的值，该值应从 0.0 单调递增至 1.0，此时表示进度完成。要创建确定型进度指示器，请使用一个介于 0.0 到 1.0 之间的非空 [value]。
+- _不确定型_。不确定型进度指示器在每个时间点都没有具体的值，而只是表示进度正在进行中，但不表明还剩多少进度。要创建不确定型进度指示器，请将 [value] 设为空。
 
-The indicator arc is displayed with [valueColor], an animated value. To specify a constant color use: `AlwaysStoppedAnimation<Color>(color)`.
+指示器圆弧通过 [valueColor]（一个动画值）显示。要指定恒定颜色，可使用：`AlwaysStoppedAnimation<Color>(color)`。
 
 <callout-box>
 
-This example showcases determinate and indeterminate [CircularProgressIndicator]s. The [CircularProgressIndicator]s will use the ![updated Material 3 Design appearance](https://m3.material.io/components/progress-indicators/overview) when setting the [CircularProgressIndicator.year2023] flag to false.
+此示例展示了确定型和不确定型 [CircularProgressIndicator]。当将 [CircularProgressIndicator.year2023] 标志设置为 false 时，[CircularProgressIndicator] 会采用[更新后的 Material 3 设计外观](https://m3.material.io/components/progress-indicators/overview)。
 
 {@macro material_ui.dartpad_guide}
 
@@ -26,7 +26,7 @@ This example showcases determinate and indeterminate [CircularProgressIndicator]
 
 <callout-box>
 
-This sample shows the creation of a [CircularProgressIndicator] with a changing value. When toggling the switch, [CircularProgressIndicator] uses a determinate value. As described in: https://m3.material.io/components/progress-indicators/overview
+此示例展示了如何创建一个值不断变化的 [CircularProgressIndicator]。切换开关时，[CircularProgressIndicator] 会使用确定型的值。具体说明参见：https://m3.material.io/components/progress-indicators/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -36,22 +36,22 @@ This sample shows the creation of a [CircularProgressIndicator] with a changing 
 
 {@template material_ui.ProgressIndicator.AnimationSynchronization}
 
-## Animation synchronization
+## 动画同步
 
-When multiple [CircularProgressIndicator]s or [LinearProgressIndicator]s are animating on screen simultaneously (e.g., in a list of loading items), their uncoordinated animations can appear visually cluttered. To address this, the animation of an indicator can be driven by a custom [AnimationController].
+当多个 [CircularProgressIndicator] 或 [LinearProgressIndicator] 同时在屏幕上进行动画（例如在一个加载项列表中）时，它们各自不协调的动画看起来会比较杂乱。为解决这个问题，可以用自定义的 [AnimationController] 来驱动指示器的动画。
 
-This allows multiple indicators to be synchronized to a single animation source. The most convenient way to achieve this for a group of indicators is by providing a controller via [ProgressIndicatorTheme] (see [ProgressIndicatorThemeData.controller]). All [CircularProgressIndicator]s or [LinearProgressIndicator]s within that theme's subtree will then share the same animation, resulting in a more coordinated and visually pleasing effect.
+这样便可以让多个指示器同步到同一个动画源。对于一组指示器而言，实现这一点最便捷的方式是通过 [ProgressIndicatorTheme] 提供一个控制器（参见 [ProgressIndicatorThemeData.controller]）。此后，该主题子树内的所有 [CircularProgressIndicator] 或 [LinearProgressIndicator] 都会共享同一个动画，从而呈现出更协调、更美观的视觉效果。
 
-Alternatively, a specific [AnimationController] can be passed directly to the [controller] property of an individual indicator.
+另外，也可以将某个特定的 [AnimationController] 直接传给单个指示器的 [controller] 属性。
 {@endtemplate}
 
 <callout-box>
 
-This sample demonstrates how to synchronize the indeterminate animations of multiple [CircularProgressIndicator]s using a [Theme].
+此示例演示了如何使用 [Theme] 同步多个 [CircularProgressIndicator] 的不确定型动画。
 
-Tapping the buttons adds or removes indicators. By default, they all share a [ProgressIndicatorThemeData.controller], which keeps their animations in sync.
+点击按钮可添加或移除指示器。默认情况下，它们都共享同一个 [ProgressIndicatorThemeData.controller]，从而使其动画保持同步。
 
-Tapping the "Toggle" button sets the theme's controller to null. This forces each indicator to create its own internal controller, causing their animations to become desynchronized.
+点击"切换"按钮会将主题的控制器设为空。这会迫使每个指示器创建各自的内部控制器，导致它们的动画不再同步。
 
 {@macro material_ui.dartpad_guide}
 
@@ -59,10 +59,10 @@ Tapping the "Toggle" button sets the theme's controller to null. This forces eac
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [LinearProgressIndicator], which displays progress along a line.
-- [RefreshIndicator], which automatically displays a [CircularProgressIndicator] when the underlying vertical scrollable is overscrolled.
+- [LinearProgressIndicator]，沿一条直线显示进度。
+- [RefreshIndicator]，当底层的垂直可滚动组件被过度滚动时，会自动显示一个 [CircularProgressIndicator]。
 - <https://material.io/design/components/progress-indicators.html#circular-progress-indicators>
 
 ## 构造函数
@@ -89,7 +89,7 @@ const CircularProgressIndicator({
 })
 ```
 
-Creates a circular progress indicator.
+创建一个圆形进度指示器。
 
 {@macro material_ui.ProgressIndicator.ProgressIndicator}
 
@@ -114,9 +114,9 @@ const CircularProgressIndicator.adaptive({
 })
 ```
 
-Creates an adaptive progress indicator that is a [CupertinoActivityIndicator] on [TargetPlatform.iOS] & [TargetPlatform.macOS] and a [CircularProgressIndicator] in material theme/non-Apple platforms.
+创建一个自适应的进度指示器：在 [TargetPlatform.iOS] 和 [TargetPlatform.macOS] 上为 [CupertinoActivityIndicator]，在 Material 主题/非 Apple 平台上则为 [CircularProgressIndicator]。
 
-The [valueColor], [strokeWidth], [strokeAlign], [strokeCap], [semanticsLabel], [semanticsValue], [trackGap], [year2023] will be ignored on iOS & macOS.
+在 iOS 和 macOS 上，[valueColor]、[strokeWidth]、[strokeAlign]、[strokeCap]、[semanticsLabel]、[semanticsValue]、[trackGap]、[year2023] 都会被忽略。
 
 {@macro material_ui.ProgressIndicator.ProgressIndicator}
 
@@ -124,100 +124,100 @@ The [valueColor], [strokeWidth], [strokeAlign], [strokeCap], [semanticsLabel], [
 
 ### defaultAnimationDuration
 
-The default duration for one full cycle of the indeterminate animation.
+不确定型动画完成一个完整周期所需的默认持续时间。
 
-During this period, the indicator completes several full rotations.
+在此期间，指示器会完成多次完整旋转。
 
-This duration is used when the widget creates its own [AnimationController] because no [controller] was provided, either directly or through a [ProgressIndicatorTheme].
+当组件因为没有（直接或通过 [ProgressIndicatorTheme]）提供 [controller] 而创建自己的 [AnimationController] 时，会使用此持续时间。
 
 ### strokeAlignCenter
 
-The indicator stroke is drawn on the center of the indicator path, with half of the [strokeWidth] on the inside, and the other half on the outside of the path.
+指示器的描边绘制在指示器路径的中心，一半的 [strokeWidth] 位于路径内侧，另一半位于路径外侧。
 
-This is a constant for use with [strokeAlign].
+这是一个用于 [strokeAlign] 的常量。
 
-This is the default value for [strokeAlign].
+这是 [strokeAlign] 的默认值。
 
 ### strokeAlignInside
 
-The indicator stroke is drawn fully inside of the indicator path.
+指示器的描边完全绘制在指示器路径的内侧。
 
-This is a constant for use with [strokeAlign].
+这是一个用于 [strokeAlign] 的常量。
 
 ### strokeAlignOutside
 
-The indicator stroke is drawn on the outside of the indicator path.
+指示器的描边绘制在指示器路径的外侧。
 
-This is a constant for use with [strokeAlign].
+这是一个用于 [strokeAlign] 的常量。
 
 ## 实例属性
 
 ### backgroundColor
 
 override
-no setter
+无设置器
 {@template material_ui.CircularProgressIndicator.trackColor}
-Color of the circular track being filled by the circular indicator.
+圆形指示器所填充的圆形轨道的颜色。
 
-If [CircularProgressIndicator.backgroundColor] is null then the ambient [ProgressIndicatorThemeData.circularTrackColor] will be used. If that is null, then the track will not be painted.
+如果 [CircularProgressIndicator.backgroundColor] 为空，则使用环境中的 [ProgressIndicatorThemeData.circularTrackColor]。如果该值也为空，则不绘制轨道。
 {@endtemplate}
 
 ### constraints
 
-Defines minimum and maximum sizes for a [CircularProgressIndicator].
+定义 [CircularProgressIndicator] 的最小和最大尺寸。
 
-If null, then the [ProgressIndicatorThemeData.constraints] will be used. Otherwise, defaults to a minimum width and height of 36 pixels.
+如果为空，则使用 [ProgressIndicatorThemeData.constraints]。否则，默认最小宽度和高度为 36 像素。
 
 ### controller
 
 {@macro material_ui.ProgressIndicator.controller}
 
-See also:
+另请参阅：
 
-- [CircularProgressIndicator.defaultAnimationDuration], default duration for one full cycle of the indeterminate animation.
+- [CircularProgressIndicator.defaultAnimationDuration]，不确定型动画完成一个完整周期的默认持续时间。
 
 ### padding
 
-The padding around the indicator track.
+指示器轨道周围的内边距。
 
-If null, then the [ProgressIndicatorThemeData.circularTrackPadding] will be used. If that is null and [year2023] is false, then defaults to `EdgeInsets.all(4.0)` padding. Otherwise, defaults to zero padding.
+如果为空，则使用 [ProgressIndicatorThemeData.circularTrackPadding]。如果该值也为空且 [year2023] 为 false，则默认内边距为 `EdgeInsets.all(4.0)`。否则，默认内边距为零。
 
 ### strokeAlign
 
-The relative position of the stroke on a [CircularProgressIndicator].
+描边在 [CircularProgressIndicator] 上的相对位置。
 
-Values typically range from -1.0 ([strokeAlignInside], inside stroke) to 1.0 ([strokeAlignOutside], outside stroke), without any bound constraints (e.g., a value of -2.0 is not typical, but allowed). A value of 0 ([strokeAlignCenter]) will center the border on the edge of the widget.
+取值范围通常在 -1.0（[strokeAlignInside]，内侧描边）到 1.0（[strokeAlignOutside]，外侧描边）之间，但没有严格的边界限制（例如，-2.0 这样的值虽不典型，但也是允许的）。值为 0（[strokeAlignCenter]）时，边框会以组件边缘为中心。
 
-If [year2023] is true, then the default value is [strokeAlignCenter]. Otherwise, the default value is [strokeAlignInside].
+如果 [year2023] 为 true，则默认值为 [strokeAlignCenter]。否则，默认值为 [strokeAlignInside]。
 
 ### strokeCap
 
-The progress indicator's line ending.
+进度指示器线条的端点样式。
 
-This determines the shape of the stroke ends of the progress indicator. By default, [strokeCap] is null. When [value] is null (indeterminate), the stroke ends are set to [StrokeCap.square]. When [value] is not null, the stroke ends are set to [StrokeCap.butt].
+此属性决定进度指示器描边端点的形状。默认情况下，[strokeCap] 为空。当 [value] 为空（不确定型）时，描边端点设置为 [StrokeCap.square]。当 [value] 非空时，描边端点设置为 [StrokeCap.butt]。
 
-Setting [strokeCap] to [StrokeCap.round] will result in a rounded end. Setting [strokeCap] to [StrokeCap.butt] with [value] == null will result in a slightly different indeterminate animation; the indicator completely disappears and reappears on its minimum value. Setting [strokeCap] to [StrokeCap.square] with [value] != null will result in a different display of [value]. The indicator will start drawing from slightly less than the start, and end slightly after the end. This will produce an alternative result, as the default behavior, for example, that a [value] of 0.5 starts at 90 degrees and ends at 270 degrees. With [StrokeCap.square], it could start 85 degrees and end at 275 degrees.
+将 [strokeCap] 设置为 [StrokeCap.round] 会得到圆角端点。在 [value] == null 时将 [strokeCap] 设置为 [StrokeCap.butt]，会使不确定型动画略有不同：指示器会在其最小值处完全消失并重新出现。在 [value] != null 时将 [strokeCap] 设置为 [StrokeCap.square]，则会使 [value] 的显示方式有所不同。指示器绘制的起点会略早于起始点，终点会略晚于结束点。这会产生与默认行为不同的效果，例如默认情况下 [value] 为 0.5 时起点在 90 度、终点在 270 度；而使用 [StrokeCap.square] 时，可能起点在 85 度、终点在 275 度。
 
 ### strokeWidth
 
-The width of the line used to draw the circle.
+用于绘制圆形的线条宽度。
 
 ### trackGap
 
-The gap between the active indicator and the background track.
+活动指示器与背景轨道之间的间距。
 
-If [year2023] is true or [ThemeData.useMaterial3] is false, then no track gap will be drawn.
+如果 [year2023] 为 true 或 [ThemeData.useMaterial3] 为 false，则不会绘制轨道间距。
 
-Set [trackGap] to 0 to hide the track gap.
+将 [trackGap] 设置为 0 可隐藏轨道间距。
 
-If null, then the [ProgressIndicatorThemeData.trackGap] will be used. If that is null, then defaults to 4.
+如果为空，则使用 [ProgressIndicatorThemeData.trackGap]。如果该值也为空，则默认为 4。
 
 ### year2023
 
-When true, the [CircularProgressIndicator] will use the 2023 Material Design 3 appearance.
+如果为 true，则 [CircularProgressIndicator] 会使用 2023 版 Material Design 3 外观。
 
-If null, then the [ProgressIndicatorThemeData.year2023] will be used. If that is null, then defaults to true.
+如果为空，则使用 [ProgressIndicatorThemeData.year2023]。如果该值也为空，则默认为 true。
 
-If this is set to false, the [CircularProgressIndicator] will use the latest Material Design 3 appearance, which was introduced in December 2023.
+如果将此项设置为 false，则 [CircularProgressIndicator] 会使用 2023 年 12 月推出的最新 Material Design 3 外观。
 
-If [ThemeData.useMaterial3] is false, then this property is ignored.
+如果 [ThemeData.useMaterial3] 为 false，则忽略此属性。

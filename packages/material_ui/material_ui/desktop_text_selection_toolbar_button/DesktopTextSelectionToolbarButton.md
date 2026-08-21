@@ -3,7 +3,7 @@ title: DesktopTextSelectionToolbarButton
 slug: DesktopTextSelectionToolbarButton-class
 ---
 
-A [TextButton] for the Material desktop text selection toolbar.
+用于 Material 桌面端文本选择工具栏的 [TextButton]。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ const DesktopTextSelectionToolbarButton({
 })
 ```
 
-Creates an instance of DesktopTextSelectionToolbarButton.
+创建一个 DesktopTextSelectionToolbarButton 实例。
 
 ### text
 
@@ -30,7 +30,7 @@ DesktopTextSelectionToolbarButton.text({
 })
 ```
 
-Create an instance of [DesktopTextSelectionToolbarButton] whose child is a [Text] widget in the style of the Material text selection toolbar.
+创建一个 [DesktopTextSelectionToolbarButton] 实例,其子组件是一个按 Material 文本选择工具栏样式呈现的 [Text] 组件。
 
 ## 实例属性
 

@@ -3,15 +3,15 @@ title: RefreshProgressIndicator
 slug: RefreshProgressIndicator-class
 ---
 
-An indicator for the progress of refreshing the contents of a widget.
+用于表示组件内容刷新进度的指示器。
 
-Typically used for swipe-to-refresh interactions. See [RefreshIndicator] for a complete implementation of swipe-to-refresh driven by a [Scrollable] widget.
+通常用于下拉刷新交互。要查看由 [Scrollable] 组件驱动的下拉刷新的完整实现，请参阅 [RefreshIndicator]。
 
-The indicator arc is displayed with [valueColor], an animated value. To specify a constant color use: `AlwaysStoppedAnimation<Color>(color)`.
+指示器圆弧通过 [valueColor]（一个动画值）显示。要指定恒定颜色，可使用：`AlwaysStoppedAnimation<Color>(color)`。
 
-See also:
+另请参阅：
 
-- [RefreshIndicator], which automatically displays a [CircularProgressIndicator] when the underlying vertical scrollable is overscrolled.
+- [RefreshIndicator]，当底层的垂直可滚动组件被过度滚动时，会自动显示一个 [CircularProgressIndicator]。
 
 ## 构造函数
 
@@ -35,9 +35,9 @@ const RefreshProgressIndicator({
 })
 ```
 
-Creates a refresh progress indicator.
+创建一个刷新进度指示器。
 
-Rather than creating a refresh progress indicator directly, consider using a [RefreshIndicator] together with a [Scrollable] widget.
+请勿直接创建刷新进度指示器，而应考虑将 [RefreshIndicator] 与 [Scrollable] 组件搭配使用。
 
 {@macro material_ui.ProgressIndicator.ProgressIndicator}
 
@@ -45,18 +45,18 @@ Rather than creating a refresh progress indicator directly, consider using a [Re
 
 ### defaultStrokeWidth
 
-Default stroke width.
+默认描边宽度。
 
 ## 实例属性
 
 ### backgroundColor
 
 override
-no setter
+无设置器
 {@template material_ui.RefreshProgressIndicator.backgroundColor}
-Background color of that fills the circle under the refresh indicator.
+填充刷新指示器下方圆形区域的背景颜色。
 
-If [RefreshIndicator.backgroundColor] is null then the ambient [ProgressIndicatorThemeData.refreshBackgroundColor] will be used. If that is null, then the ambient theme's [ThemeData.canvasColor] will be used.
+如果 [RefreshIndicator.backgroundColor] 为空，则使用环境中的 [ProgressIndicatorThemeData.refreshBackgroundColor]。如果该值也为空，则使用环境主题的 [ThemeData.canvasColor]。
 {@endtemplate}
 
 ### elevation
@@ -65,8 +65,8 @@ If [RefreshIndicator.backgroundColor] is null then the ambient [ProgressIndicato
 
 ### indicatorMargin
 
-The amount of space by which to inset the whole indicator. It accommodates the [elevation] of the indicator.
+用于内缩整个指示器的间距大小，用以容纳该指示器的阴影高度（elevation）。
 
 ### indicatorPadding
 
-The amount of space by which to inset the inner refresh indicator.
+用于内缩内部刷新指示器的间距大小。

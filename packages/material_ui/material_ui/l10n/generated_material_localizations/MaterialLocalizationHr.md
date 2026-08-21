@@ -3,7 +3,7 @@ title: MaterialLocalizationHr
 slug: MaterialLocalizationHr-class
 ---
 
-The translations for Croatian (`hr`).
+克罗地亚语（`hr`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationHr({
 })
 ```
 
-Create an instance of the translation bundle for Croatian.
+创建克罗地亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

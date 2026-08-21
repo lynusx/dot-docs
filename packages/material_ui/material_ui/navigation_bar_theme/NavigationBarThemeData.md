@@ -3,17 +3,17 @@ title: NavigationBarThemeData
 slug: NavigationBarThemeData-class
 ---
 
-Defines default property values for descendant [NavigationBar] widgets.
+为后代 [NavigationBar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [NavigationBarThemeData] object using [NavigationBarTheme.of]. Instances of [NavigationBarThemeData] can be customized with [NavigationBarThemeData.copyWith].
+后代组件通过 [NavigationBarTheme.of] 获取当前的 [NavigationBarThemeData] 对象。可以使用 [NavigationBarThemeData.copyWith] 定制 [NavigationBarThemeData] 实例。
 
-Typically a [NavigationBarThemeData] is specified as part of the overall [Theme] with [ThemeData.navigationBarTheme]. Alternatively, a [NavigationBarTheme] inherited widget can be used to theme [NavigationBar]s in a subtree of widgets.
+通常会通过 [ThemeData.navigationBarTheme] 将 [NavigationBarThemeData] 指定为整体 [Theme] 的一部分。此外，也可以使用 [NavigationBarTheme] 这个 InheritedWidget，为组件子树中的 [NavigationBar] 设置主题。
 
-All [NavigationBarThemeData] properties are `null` by default. When null, the [NavigationBar] will provide its own defaults based on the overall [Theme]'s textTheme and colorScheme. See the individual [NavigationBar] properties for details.
+[NavigationBarThemeData] 的所有属性默认均为 `null`。为 null 时，[NavigationBar] 会根据整体 [Theme] 的 textTheme 和 colorScheme 提供自己的默认值。详情请参阅各个 [NavigationBar] 属性。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，描述应用的整体主题信息。
 
 ## 构造函数
 
@@ -36,7 +36,7 @@ const NavigationBarThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.navigationBarTheme] and [NavigationBarTheme].
+创建一个可用于 [ThemeData.navigationBarTheme] 和 [NavigationBarTheme] 的主题。
 
 ## 静态方法
 
@@ -50,9 +50,9 @@ NavigationBarThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two navigation rail themes.
+在两个导航栏（navigation rail）主题之间进行线性插值。
 
-If both arguments are null then null is returned.
+如果两个参数均为 null，则返回 null。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -60,55 +60,55 @@ If both arguments are null then null is returned.
 
 ### backgroundColor
 
-Overrides the default value of [NavigationBar.backgroundColor].
+覆盖 [NavigationBar.backgroundColor] 的默认值。
 
 ### elevation
 
-Overrides the default value of [NavigationBar.elevation].
+覆盖 [NavigationBar.elevation]（阴影高度）的默认值。
 
 ### height
 
-Overrides the default value of [NavigationBar.height].
+覆盖 [NavigationBar.height] 的默认值。
 
 ### iconTheme
 
-The theme to merge with the default icon theme for [NavigationDestination] icons.
+用于与 [NavigationDestination] 图标的默认图标主题合并的主题。
 
-You can use this to specify a different icon theme when the icon is selected.
+可用它在图标被选中时指定不同的图标主题。
 
 ### indicatorColor
 
-Overrides the default value of [NavigationBar]'s selection indicator.
+覆盖 [NavigationBar] 选中指示器的默认值。
 
 ### indicatorShape
 
-Overrides the default shape of the [NavigationBar]'s selection indicator.
+覆盖 [NavigationBar] 选中指示器的默认形状。
 
 ### labelBehavior
 
-Overrides the default value of [NavigationBar.labelBehavior].
+覆盖 [NavigationBar.labelBehavior] 的默认值。
 
 ### labelPadding
 
-Overrides the default value of [NavigationBar.labelPadding].
+覆盖 [NavigationBar.labelPadding] 的默认值。
 
 ### labelTextStyle
 
-The style to merge with the default text style for [NavigationDestination] labels.
+用于与 [NavigationDestination] 标签的默认文本样式合并的样式。
 
-You can use this to specify a different style when the label is selected.
+可用它在标签被选中时指定不同的样式。
 
 ### overlayColor
 
-Overrides the default value of [NavigationBar.overlayColor].
+覆盖 [NavigationBar.overlayColor] 的默认值。
 
 ### shadowColor
 
-Overrides the default value of [NavigationBar.shadowColor].
+覆盖 [NavigationBar.shadowColor] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value of [NavigationBar.surfaceTintColor].
+覆盖 [NavigationBar.surfaceTintColor] 的默认值。
 
 ## 实例方法
 
@@ -131,4 +131,4 @@ NavigationBarThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，其中给定字段已替换为新值。

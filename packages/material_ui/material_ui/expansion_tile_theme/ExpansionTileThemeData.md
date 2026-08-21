@@ -3,20 +3,20 @@ title: ExpansionTileThemeData
 slug: ExpansionTileThemeData-class
 ---
 
-Used with [ExpansionTileTheme] to define default property values for descendant [ExpansionTile] widgets.
+与 [ExpansionTileTheme] 搭配使用，用于为后代 [ExpansionTile] 组件定义默认属性值。
 
-Descendant widgets obtain the current [ExpansionTileThemeData] object using [ExpansionTileTheme.of]. Instances of [ExpansionTileThemeData] can be customized with [ExpansionTileThemeData.copyWith].
+后代组件通过 [ExpansionTileTheme.of] 获取当前的 [ExpansionTileThemeData] 对象。可以使用 [ExpansionTileThemeData.copyWith] 自定义 [ExpansionTileThemeData] 实例。
 
-A [ExpansionTileThemeData] is often specified as part of the overall [Theme] with [ThemeData.expansionTileTheme].
+[ExpansionTileThemeData] 通常会通过 [ThemeData.expansionTileTheme] 作为整体 [Theme] 的一部分来指定。
 
-All [ExpansionTileThemeData] properties are `null` by default. When a theme property is null, the [ExpansionTile] will provide its own default based on the overall [Theme]'s textTheme and colorScheme. See the individual [ExpansionTile] properties for details.
+[ExpansionTileThemeData] 的所有属性默认均为 `null`。当某个主题属性为 null 时，[ExpansionTile] 会根据整体 [Theme] 的 textTheme 和 colorScheme 提供自己的默认值。详情请参阅各个 [ExpansionTile] 属性的说明。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
-- [ExpansionTileTheme] which overrides the default [ExpansionTileTheme] of its [ExpansionTile] descendants.
-- [ThemeData.textTheme], text with a color that contrasts with the card and canvas colors.
-- [ThemeData.colorScheme], the thirteen colors that most Material widget default colors are based on.
+- [ThemeData]，用于描述应用程序的整体主题信息。
+- [ExpansionTileTheme]，用于覆盖其 [ExpansionTile] 后代组件的默认 [ExpansionTileTheme]。
+- [ThemeData.textTheme]，文本颜色与卡片和画布颜色形成对比。
+- [ThemeData.colorScheme]，大多数 Material 组件默认颜色所依据的十三种颜色。
 
 ## 构造函数
 
@@ -40,7 +40,7 @@ const ExpansionTileThemeData({
 })
 ```
 
-Creates a [ExpansionTileThemeData].
+创建一个 [ExpansionTileThemeData]。
 
 ## 静态方法
 
@@ -54,61 +54,61 @@ ExpansionTileThemeData? lerp(
 )
 ```
 
-Linearly interpolate between ExpansionTileThemeData objects.
+在多个 ExpansionTileThemeData 对象之间进行线性插值。
 
 ## 实例属性
 
 ### backgroundColor
 
-Overrides the default value of [ExpansionTile.backgroundColor].
+覆盖 [ExpansionTile.backgroundColor] 的默认值。
 
 ### childrenPadding
 
-Overrides the default value of [ExpansionTile.childrenPadding].
+覆盖 [ExpansionTile.childrenPadding] 的默认值。
 
 ### clipBehavior
 
-Overrides the default value of [ExpansionTile.clipBehavior].
+覆盖 [ExpansionTile.clipBehavior] 的默认值。
 
 ### collapsedBackgroundColor
 
-Overrides the default value of [ExpansionTile.collapsedBackgroundColor].
+覆盖 [ExpansionTile.collapsedBackgroundColor] 的默认值。
 
 ### collapsedIconColor
 
-Overrides the default value of [ExpansionTile.collapsedIconColor].
+覆盖 [ExpansionTile.collapsedIconColor] 的默认值。
 
 ### collapsedShape
 
-Overrides the default value of [ExpansionTile.collapsedShape].
+覆盖 [ExpansionTile.collapsedShape] 的默认值。
 
 ### collapsedTextColor
 
-Overrides the default value of [ExpansionTile.collapsedTextColor].
+覆盖 [ExpansionTile.collapsedTextColor] 的默认值。
 
 ### expandedAlignment
 
-Overrides the default value of [ExpansionTile.expandedAlignment].
+覆盖 [ExpansionTile.expandedAlignment] 的默认值。
 
 ### expansionAnimationStyle
 
-Overrides the default value of [ExpansionTile.expansionAnimationStyle].
+覆盖 [ExpansionTile.expansionAnimationStyle] 的默认值。
 
 ### iconColor
 
-Overrides the default value of [ExpansionTile.iconColor].
+覆盖 [ExpansionTile.iconColor] 的默认值。
 
 ### shape
 
-Overrides the default value of [ExpansionTile.shape].
+覆盖 [ExpansionTile.shape] 的默认值。
 
 ### textColor
 
-Overrides the default value of [ExpansionTile.textColor].
+覆盖 [ExpansionTile.textColor] 的默认值。
 
 ### tilePadding
 
-Overrides the default value of [ExpansionTile.tilePadding].
+覆盖 [ExpansionTile.tilePadding] 的默认值。
 
 ## 实例方法
 
@@ -132,4 +132,4 @@ ExpansionTileThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。

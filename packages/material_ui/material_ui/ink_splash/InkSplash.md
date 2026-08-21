@@ -3,20 +3,20 @@ title: InkSplash
 slug: InkSplash-class
 ---
 
-A visual reaction on a piece of [Material] to user input.
+对一块 [Material] 上用户输入所做出的一种视觉反应效果。
 
-A circular ink feature whose origin starts at the input touch point and whose radius expands from zero.
+一种圆形的墨水效果，其原点从输入触摸点开始，半径从零逐渐扩大。
 
-This object is rarely created directly. Instead of creating an ink splash directly, consider using an [InkResponse] or [InkWell] widget, which uses gestures (such as tap and long-press) to trigger ink splashes.
+此对象很少被直接创建。与其直接创建墨水飞溅效果，不如考虑使用 [InkResponse] 或 [InkWell] 组件，它们会利用手势（如点击和长按）来触发墨水飞溅效果。
 
-See also:
+另请参阅：
 
-- [InkRipple], which is an ink splash feature that expands more aggressively than this class does.
-- [InkResponse], which uses gestures to trigger ink highlights and ink splashes in the parent [Material].
-- [InkWell], which is a rectangular [InkResponse] (the most common type of ink response).
-- [Material], which is the widget on which the ink splash is painted.
-- [InkHighlight], which is an ink feature that emphasizes a part of a [Material].
-- [Ink], a convenience widget for drawing images and other decorations on Material widgets.
+- [InkRipple]，一种墨水飞溅效果，其扩散速度比此类更快。
+- [InkResponse]，利用手势在父级 [Material] 中触发墨水高亮和墨水飞溅效果。
+- [InkWell]，一种矩形的 [InkResponse]（最常见的墨水响应类型）。
+- [Material]，墨水飞溅效果被绘制于其上的组件。
+- [InkHighlight]，一种墨水效果，用于强调 [Material] 的某个部分。
+- [Ink]，一个便捷组件，用于在 Material 组件上绘制图像和其他装饰。
 
 ## 构造函数
 
@@ -38,18 +38,18 @@ InkSplash({
 })
 ```
 
-Begin a splash, centered at position relative to [referenceBox].
+开始一个飞溅效果，其中心位于相对于 [referenceBox] 的指定位置。
 
-The [controller] argument is typically obtained via `Material.of(context)`.
+[controller] 参数通常通过 `Material.of(context)` 获取。
 
-If `containedInkWell` is true, then the splash will be sized to fit the well rectangle, then clipped to it when drawn. The well rectangle is the box returned by `rectCallback`, if provided, or otherwise is the bounds of the [referenceBox].
+如果 `containedInkWell` 为 true，飞溅效果的尺寸将适配响应区域矩形，并在绘制时裁剪到该区域内。该响应区域矩形是 `rectCallback`（如果提供）返回的区域，否则为 [referenceBox] 的边界。
 
-If `containedInkWell` is false, then `rectCallback` should be null. The ink splash is clipped only to the edges of the [Material]. This is the default.
+如果 `containedInkWell` 为 false，则 `rectCallback` 应为 null。此时墨水飞溅效果仅裁剪到 [Material] 的边缘，这是默认行为。
 
-When the splash is removed, `onRemoved` will be called.
+飞溅效果被移除时，将调用 `onRemoved`。
 
 ## 静态属性
 
 ### splashFactory
 
-Used to specify this type of ink splash for an [InkWell], [InkResponse], material [Theme], or [ButtonStyle].
+用于为 [InkWell]、[InkResponse]、material [Theme] 或 [ButtonStyle] 指定这种类型的墨水飞溅效果。

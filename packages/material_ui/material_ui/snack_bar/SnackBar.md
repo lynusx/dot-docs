@@ -3,21 +3,21 @@ title: SnackBar
 slug: SnackBar-class
 ---
 
-A lightweight message with an optional action which briefly displays at the bottom of the screen.
+一条轻量级消息，可选带一个操作按钮，短暂显示在屏幕底部。
 
-Learn more about [SnackBar] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=zpO6n_oZWw0).
+要了解更多关于 [SnackBar] 的信息，请参阅 [Flutter YouTube 频道](https://www.youtube.com/watch?v=zpO6n_oZWw0)。
 
-To display a snack bar, call `ScaffoldMessenger.of(context).showSnackBar()`, passing an instance of [SnackBar] that describes the message.
+要显示 SnackBar，可调用 `ScaffoldMessenger.of(context).showSnackBar()`，并传入一个描述该消息的 [SnackBar] 实例。
 
-To control how long the [SnackBar] remains visible, specify a [duration].
+要控制 [SnackBar] 保持可见的时长，可指定 [duration]。
 
-A SnackBar with an action will not time out when TalkBack or VoiceOver are enabled. This is controlled by [AccessibilityFeatures.accessibleNavigation].
+当启用 TalkBack 或 VoiceOver 时，带操作按钮的 SnackBar 不会超时。这由 [AccessibilityFeatures.accessibleNavigation] 控制。
 
-During page transitions, the [SnackBar] will smoothly animate to its location on the other page. For example if the [SnackBar.behavior] is set to [SnackBarBehavior.floating] and the next page has a floating action button, while the current one does not, the [SnackBar] will smoothly animate above the floating action button. It also works in the case of a back gesture transition.
+在页面转场期间，[SnackBar] 会平滑地过渡动画到它在另一个页面上的位置。例如，如果 [SnackBar.behavior] 设置为 [SnackBarBehavior.floating]，并且下一个页面有悬浮操作按钮而当前页面没有，[SnackBar] 会平滑地过渡动画到悬浮操作按钮上方。这在返回手势转场时同样适用。
 
 <callout-box>
 
-Here is an example of a [SnackBar] with an [action] button implemented using [SnackBarAction].
+下面是一个使用 [SnackBarAction] 实现带 [action] 按钮的 [SnackBar] 示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -27,7 +27,7 @@ Here is an example of a [SnackBar] with an [action] button implemented using [Sn
 
 <callout-box>
 
-Here is an example of a customized [SnackBar]. It utilizes [behavior], [shape], [padding], [width], and [duration] to customize the location, appearance, and the duration for which the [SnackBar] is visible.
+下面是一个自定义 [SnackBar] 的示例。它利用 [behavior]、[shape]、[padding]、[width] 和 [duration] 来自定义 [SnackBar] 的位置、外观以及可见时长。
 
 {@macro material_ui.dartpad_guide}
 
@@ -37,7 +37,7 @@ Here is an example of a customized [SnackBar]. It utilizes [behavior], [shape], 
 
 <callout-box>
 
-This example demonstrates the various [SnackBar] widget components, including an optional icon, in either floating or fixed format.
+此示例展示了 [SnackBar] 组件的各个组成部分，包括一个可选图标，并分别以浮动或固定格式呈现。
 
 {@macro material_ui.dartpad_guide}
 
@@ -45,13 +45,13 @@ This example demonstrates the various [SnackBar] widget components, including an
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ScaffoldMessenger.of], to obtain the current [ScaffoldMessengerState], which manages the display and animation of snack bars.
-- [ScaffoldMessengerState.showSnackBar], which displays a [SnackBar].
-- [ScaffoldMessengerState.removeCurrentSnackBar], which abruptly hides the currently displayed snack bar, if any, and allows the next to be displayed.
-- [SnackBarAction], which is used to specify an [action] button to show on the snack bar.
-- [SnackBarThemeData], to configure the default property values for [SnackBar] widgets.
+- [ScaffoldMessenger.of]，用于获取当前的 [ScaffoldMessengerState]，它负责管理 SnackBar 的显示和动画。
+- [ScaffoldMessengerState.showSnackBar]，用于显示 [SnackBar]。
+- [ScaffoldMessengerState.removeCurrentSnackBar]，会立即隐藏当前正在显示的 SnackBar（如果有的话），并允许下一个 SnackBar 显示。
+- [SnackBarAction]，用于指定要在 SnackBar 上显示的 [action] 按钮。
+- [SnackBarThemeData]，用于配置 [SnackBar] 组件的默认属性值。
 - <https://material.io/design/components/snackbars.html>
 
 ## 构造函数
@@ -83,9 +83,9 @@ const SnackBar({
 })
 ```
 
-Creates a snack bar.
+创建一个 SnackBar。
 
-The [elevation] must be null or non-negative.
+[elevation]（阴影高度）必须为 null 或非负数。
 
 ## 静态方法
 
@@ -99,176 +99,176 @@ AnimationController createAnimationController({
 })
 ```
 
-Creates an animation controller useful for driving a snack bar's entrance and exit animation.
+创建一个动画控制器，可用于驱动 SnackBar 的进入和退出动画。
 
 ## 实例属性
 
 ### action
 
-(optional) An action that the user can take based on the snack bar.
+（可选）用户可基于该 SnackBar 执行的操作。
 
-For example, the snack bar might let the user undo the operation that prompted the snackbar. Snack bars can have at most one action.
+例如，SnackBar 可能允许用户撤销触发该 SnackBar 的操作。每个 SnackBar 最多只能有一个操作按钮。
 
-The action should not be "dismiss" or "cancel".
+该操作不应是"关闭"或"取消"。
 
 ### actionOverflowThreshold
 
-(optional) The percentage threshold for action widget's width before it overflows to a new line.
+（可选）操作按钮组件宽度换行前的百分比阈值。
 
-Must be between 0 and 1. If the width of the [action] divided by the total snackbar width is greater than this percentage, the [action] will appear below the [content].
+必须介于 0 到 1 之间。如果 [action] 的宽度除以 SnackBar 总宽度的比例大于此百分比，[action] 将显示在 [content] 下方。
 
-At a value of 0, the action will always overflow to a new line.
+当值为 0 时，操作按钮始终会换到新的一行。
 
-Defaults to 0.25.
+默认值为 0.25。
 
 ### animation
 
-The animation driving the entrance and exit of the snack bar.
+驱动 SnackBar 进入和退出的动画。
 
 ### backgroundColor
 
-The snack bar's background color.
+SnackBar 的背景色。
 
-If not specified, the ambient [SnackBarThemeData.backgroundColor] is used. If that is not specified it will default to a dark variation of [ColorScheme.surface] for light themes, or [ColorScheme.onSurface] for dark themes.
+如果未指定，则使用外围 [SnackBarThemeData.backgroundColor]。如果该值也未指定，浅色主题下默认使用 [ColorScheme.surface] 的深色变体，深色主题下默认使用 [ColorScheme.onSurface]。
 
 ### behavior
 
-This defines the behavior and location of the snack bar.
+此属性定义 SnackBar 的行为和位置。
 
-Defines where a [SnackBar] should appear within a [Scaffold] and how its location should be adjusted when the scaffold also includes a [FloatingActionButton] or a [BottomNavigationBar]
+定义 [SnackBar] 应出现在 [Scaffold] 内的位置，以及当该 scaffold 同时包含 [FloatingActionButton] 或 [BottomNavigationBar] 时应如何调整其位置。
 
-If this property is null, then the ambient [SnackBarThemeData.behavior] is used. If that is null, then the default is [SnackBarBehavior.fixed].
+如果此属性为 null，则使用外围 [SnackBarThemeData.behavior]。如果该值也为 null，则默认使用 [SnackBarBehavior.fixed]。
 
-If this value is [SnackBarBehavior.floating], the length of the bar is defined by either [width] or [margin].
+如果此值为 [SnackBarBehavior.floating]，该 bar 的长度由 [width] 或 [margin] 决定。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认值为 [Clip.hardEdge]。
 
 ### closeIconColor
 
-An optional color for the close icon, if [showCloseIcon] is true.
+关闭图标的可选颜色，当 [showCloseIcon] 为 true 时生效。
 
-If this property is null, then the ambient [SnackBarThemeData.closeIconColor] is used. If that is null, then the default is inverse surface.
+如果此属性为 null，则使用外围 [SnackBarThemeData.closeIconColor]。如果该值也为 null，则默认使用 inverse surface。
 
-If [closeIconColor] is a [WidgetStateColor], then the icon color will be resolved against the set of [WidgetState]s that the action text is in, thus allowing for different colors for states such as pressed, hovered and others.
+如果 [closeIconColor] 是 [WidgetStateColor]，则图标颜色会根据操作文本所处的 [WidgetState] 集合进行解析，从而可以为按下、悬停等不同状态设置不同的颜色。
 
 ### content
 
-The primary content of the snack bar.
+SnackBar 的主要内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### dismissDirection
 
-The direction in which the SnackBar can be dismissed.
+SnackBar 可被关闭的方向。
 
-If this property is null, then the ambient [SnackBarThemeData.dismissDirection] is used. If that is null, then the default is [DismissDirection.down].
+如果此属性为 null，则使用外围 [SnackBarThemeData.dismissDirection]。如果该值也为 null，则默认使用 [DismissDirection.down]。
 
 ### duration
 
-The amount of time the snack bar should be displayed.
+该 SnackBar 应显示的时长。
 
-Defaults to 4.0s.
+默认值为 4.0 秒。
 
-See also:
+另请参阅：
 
-- [ScaffoldMessengerState.removeCurrentSnackBar], which abruptly hides the currently displayed snack bar, if any, and allows the next to be displayed.
+- [ScaffoldMessengerState.removeCurrentSnackBar]，会立即隐藏当前正在显示的 SnackBar（如果有的话），并允许下一个 SnackBar 显示。
 - <https://material.io/design/components/snackbars.html>
 
 ### elevation
 
-The z-coordinate at which to place the snack bar. This controls the size of the shadow below the snack bar.
+放置该 SnackBar 所在的 z 轴坐标（阴影高度），用于控制 SnackBar 下方阴影的大小。
 
-Defines the card's [Material.elevation].
+定义该卡片的 [Material.elevation]（阴影高度）。
 
-If this property is null, then the ambient [SnackBarThemeData.elevation] is used, if that is also null, the default value is 6.0.
+如果此属性为 null，则使用外围 [SnackBarThemeData.elevation]。如果该值也为 null，则默认值为 6.0。
 
 ### hitTestBehavior
 
-Defines how the snack bar area, including margin, will behave during hit testing.
+定义 SnackBar 区域（含外边距）在命中测试期间的行为。
 
-If this property is null, and [margin] is not null or the ambient [SnackBarThemeData.insetPadding] is not null, then [HitTestBehavior.deferToChild] is used by default.
+如果此属性为 null，且 [margin] 不为 null，或外围 [SnackBarThemeData.insetPadding] 不为 null，则默认使用 [HitTestBehavior.deferToChild]。
 
-Please refer to [HitTestBehavior] for a detailed explanation of every behavior.
+关于每种行为的详细说明，请参阅 [HitTestBehavior]。
 
 ### margin
 
-Empty space to surround the snack bar.
+环绕该 SnackBar 的空白空间。
 
-This property is only used when [behavior] is [SnackBarBehavior.floating]. It can not be used if [width] is specified.
+此属性仅在 [behavior] 为 [SnackBarBehavior.floating] 时使用。如果指定了 [width]，则不能使用此属性。
 
-If this property is null, then the ambient [SnackBarThemeData.insetPadding] is used. If that is also null, then the default is `EdgeInsets.fromLTRB(15.0, 5.0, 15.0, 10.0)`.
+如果此属性为 null，则使用外围 [SnackBarThemeData.insetPadding]。如果该值也为 null，则默认值为 `EdgeInsets.fromLTRB(15.0, 5.0, 15.0, 10.0)`。
 
-If this property is not null and [hitTestBehavior] is null, then [hitTestBehavior] default is [HitTestBehavior.deferToChild].
+如果此属性不为 null 且 [hitTestBehavior] 为 null，则 [hitTestBehavior] 默认使用 [HitTestBehavior.deferToChild]。
 
 ### onVisible
 
-Called the first time that the snackbar is visible within a [Scaffold].
+当该 SnackBar 首次在 [Scaffold] 内可见时调用。
 
-When multiple [Scaffold]s are registered to the same [ScaffoldMessengerState], [onVisible] is called once for each scaffold.
+当多个 [Scaffold] 注册到同一个 [ScaffoldMessengerState] 时，[onVisible] 会为每个 scaffold 各调用一次。
 
-See also:
+另请参阅：
 
-- [ScaffoldMessenger], which manages [SnackBar]s for [Scaffold] descendants.
+- [ScaffoldMessenger]，为 [Scaffold] 的后代组件管理 [SnackBar]。
 
 ### padding
 
-The amount of padding to apply to the snack bar's content and optional action.
+应用于 SnackBar 内容及可选操作按钮的内边距量。
 
-If this property is null, the default padding values are as follows:
-
-- [content]
-- Top and bottom paddings are 14.
-- Left padding is 24 if [behavior] is [SnackBarBehavior.fixed], 16 if [behavior] is [SnackBarBehavior.floating].
-- Right padding is same as start padding if there is no [action], otherwise 0.
-- [action]
-- Top and bottom paddings are 14.
-- Left and right paddings are half of [content]'s left padding.
-
-If this property is not null, the padding is as follows:
+如果此属性为 null，默认内边距值如下：
 
 - [content]
-- Left, top and bottom paddings are assigned normally.
-- Right padding is assigned normally if there is no [action], otherwise 0.
+- 上下内边距均为 14。
+- 当 [behavior] 为 [SnackBarBehavior.fixed] 时，左内边距为 24；为 [SnackBarBehavior.floating] 时，左内边距为 16。
+- 如果没有 [action]，右内边距与起始内边距相同；否则为 0。
 - [action]
-- Left padding is replaced with half the right padding.
-- Top and bottom paddings are assigned normally.
-- Right padding is replaced with one and a half times the right padding.
+- 上下内边距均为 14。
+- 左右内边距均为 [content] 左内边距的一半。
+
+如果此属性不为 null，内边距如下：
+
+- [content]
+- 左、上、下内边距按正常方式赋值。
+- 如果没有 [action]，右内边距按正常方式赋值；否则为 0。
+- [action]
+- 左内边距替换为右内边距的一半。
+- 上下内边距按正常方式赋值。
+- 右内边距替换为右内边距的 1.5 倍。
 
 ### persist
 
-Whether the snack bar will stay or auto-dismiss after timeout.
+SnackBar 在超时后是保持显示还是自动关闭。
 
-If true, the snack bar remains visible even after the timeout, until the user taps the action button or the close icon.
+如果为 true，即使超时后，该 SnackBar 仍会保持可见，直到用户点按操作按钮或关闭图标。
 
-If false, the snack bar will be dismissed after the timeout.
+如果为 false，该 SnackBar 将在超时后关闭。
 
-If not provided, but the snackbar action is not null, the snackbar will persist as well.
+如果未提供此属性，但该 SnackBar 的 action 不为 null，该 SnackBar 同样会保持显示。
 
 ### shape
 
-The shape of the snack bar's [Material].
+该 SnackBar 所在 [Material] 的形状。
 
-Defines the snack bar's [Material.shape].
+定义该 SnackBar 的 [Material.shape]。
 
-If this property is null, then the ambient [SnackBarThemeData.shape] is used. If that's null then the shape will depend on the [SnackBarBehavior]. For [SnackBarBehavior.fixed], no overriding shape is specified, so the [SnackBar] is rectangular. For [SnackBarBehavior.floating], it uses a [RoundedRectangleBorder] with a circular corner radius of 4.0.
+如果此属性为 null，则使用外围 [SnackBarThemeData.shape]。如果该值也为 null，则形状取决于 [SnackBarBehavior]。对于 [SnackBarBehavior.fixed]，不指定覆盖形状，因此该 [SnackBar] 为矩形。对于 [SnackBarBehavior.floating]，则使用圆角半径为 4.0 的 [RoundedRectangleBorder]。
 
 ### showCloseIcon
 
-(optional) Whether to include a "close" icon widget.
+（可选）是否包含一个"关闭"图标组件。
 
-Tapping the icon will close the snack bar.
+点按该图标会关闭该 SnackBar。
 
 ### width
 
-The width of the snack bar.
+该 SnackBar 的宽度。
 
-If width is specified, the snack bar will be centered horizontally in the available space. This property is only used when [behavior] is [SnackBarBehavior.floating]. It can not be used if [margin] is specified.
+如果指定了宽度，该 SnackBar 会在可用空间中水平居中。此属性仅在 [behavior] 为 [SnackBarBehavior.floating] 时使用。如果指定了 [margin]，则不能使用此属性。
 
-If this property is null, then the ambient [SnackBarThemeData.width] is used. If that is null, the snack bar will take up the full device width less the margin.
+如果此属性为 null，则使用外围 [SnackBarThemeData.width]。如果该值也为 null，该 SnackBar 会占据除外边距外的全部设备宽度。
 
 ## 实例方法
 
@@ -281,6 +281,6 @@ SnackBar withAnimation(
 })
 ```
 
-Creates a copy of this snack bar but with the animation replaced with the given animation.
+创建此 SnackBar 的一个副本，但其动画已替换为给定的动画。
 
-If the original snack bar lacks a key, the newly created snack bar will use the given fallback key.
+如果原始 SnackBar 没有 key，新创建的 SnackBar 会使用给定的后备 key。

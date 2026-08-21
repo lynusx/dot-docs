@@ -3,9 +3,9 @@ title: MaterialTextSelectionControls
 slug: MaterialTextSelectionControls-class
 ---
 
-Android Material styled text selection controls.
+Android Material 风格的文本选择控件。
 
-The [materialTextSelectionControls] global variable has a suitable instance of this class.
+[materialTextSelectionControls] 全局变量持有此类的一个合适实例。
 
 ## 实例方法
 
@@ -20,8 +20,8 @@ Widget buildHandle(
 ])
 ```
 
-override
-Builder for material-style text selection handles.
+重写
+用于构建 Material 风格文本选择手柄的构建方法。
 
 ### buildToolbar
 
@@ -38,8 +38,8 @@ Widget buildToolbar(
 )
 ```
 
-override
-Builder for material-style copy/paste text selection toolbar.
+重写
+用于构建 Material 风格复制/粘贴文本选择工具栏的构建方法。
 
 ### getHandleAnchor
 
@@ -50,10 +50,10 @@ Offset getHandleAnchor(
 )
 ```
 
-override
-Gets anchor for material-style text selection handles.
+重写
+获取 Material 风格文本选择手柄的锚点。
 
-See [TextSelectionControls.getHandleAnchor].
+参见 [TextSelectionControls.getHandleAnchor]。
 
 ### getHandleSize
 
@@ -61,5 +61,5 @@ See [TextSelectionControls.getHandleAnchor].
 Size getHandleSize(double textLineHeight)
 ```
 
-override
-Returns the size of the Material handle.
+重写
+返回 Material 手柄的大小。

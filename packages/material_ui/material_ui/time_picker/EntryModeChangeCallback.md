@@ -7,4 +7,4 @@ slug: EntryModeChangeCallback-typedef
 typedef EntryModeChangeCallback = void Function(TimePickerEntryMode mode)
 ```
 
-Signature for when the time picker entry mode is changed.
+时间选择器输入模式发生变化时使用的函数签名。

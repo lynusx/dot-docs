@@ -3,7 +3,7 @@ title: MaterialLocalizationBn
 slug: MaterialLocalizationBn-class
 ---
 
-The translations for Bengali Bangla (`bn`).
+孟加拉语（`bn`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationBn({
 })
 ```
 
-Create an instance of the translation bundle for Bengali Bangla.
+创建孟加拉语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

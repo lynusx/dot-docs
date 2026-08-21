@@ -3,14 +3,14 @@ title: TextButtonTheme
 slug: TextButtonTheme-class
 ---
 
-Overrides the default [ButtonStyle] of its [TextButton] descendants.
+覆盖其 [TextButton] 后代的默认 [ButtonStyle]。
 
-See also:
+另请参阅：
 
-- [TextButtonThemeData], which is used to configure this theme.
-- [TextButton.defaultStyleOf], which returns the default [ButtonStyle] for text buttons.
-- [TextButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with [TextButton]'s defaults.
-- [ThemeData.textButtonTheme], which can be used to override the default [ButtonStyle] for [TextButton]s below the overall [Theme].
+- [TextButtonThemeData]，用于配置此主题。
+- [TextButton.defaultStyleOf]，返回文本按钮的默认 [ButtonStyle]。
+- [TextButton.styleFrom]，将简单的取值转换为与 [TextButton] 默认值一致的 [ButtonStyle]。
+- [ThemeData.textButtonTheme]，可用于覆盖整个 [Theme] 下 [TextButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -24,7 +24,7 @@ const TextButtonTheme({
 })
 ```
 
-Create a [TextButtonTheme].
+创建一个 [TextButtonTheme]。
 
 ## 静态方法
 
@@ -34,11 +34,11 @@ Create a [TextButtonTheme].
 TextButtonThemeData of(BuildContext context)
 ```
 
-Retrieves the [TextButtonThemeData] from the closest ancestor [TextButtonTheme].
+从最近的 [TextButtonTheme] 祖先获取 [TextButtonThemeData]。
 
-If there is no enclosing [TextButtonTheme] widget, then [ThemeData.textButtonTheme] is used.
+如果没有外层的 [TextButtonTheme] 组件，则使用 [ThemeData.textButtonTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 TextButtonThemeData theme = TextButtonTheme.of(context);
@@ -48,4 +48,4 @@ TextButtonThemeData theme = TextButtonTheme.of(context);
 
 ### data
 
-The configuration of this theme.
+此主题的配置。

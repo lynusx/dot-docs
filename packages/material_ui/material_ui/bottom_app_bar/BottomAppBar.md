@@ -3,9 +3,9 @@ title: BottomAppBar
 slug: BottomAppBar-class
 ---
 
-A container that is typically used with [Scaffold.bottomNavigationBar].
+一个通常与 [Scaffold.bottomNavigationBar] 一起使用的容器。
 
-Typically used with a [Scaffold] and a [FloatingActionButton].
+通常与 [Scaffold] 和 [FloatingActionButton] 一起使用。
 
 <callout-box>
 
@@ -23,7 +23,7 @@ Scaffold(
 
 <callout-box>
 
-This example shows the [BottomAppBar], which can be configured to have a notch using the [BottomAppBar.shape] property. This also includes an optional [FloatingActionButton], which illustrates the [FloatingActionButtonLocation]s in relation to the [BottomAppBar].
+此示例展示了 [BottomAppBar]，可通过 [BottomAppBar.shape] 属性将其配置为带有一个缺口。示例中还包含一个可选的 [FloatingActionButton]，用于展示各种 [FloatingActionButtonLocation] 相对于 [BottomAppBar] 的位置。
 
 {@macro material_ui.dartpad_guide}
 
@@ -33,9 +33,9 @@ This example shows the [BottomAppBar], which can be configured to have a notch u
 
 <callout-box>
 
-This example shows Material 3 [BottomAppBar] with its expected look and behaviors.
+此示例展示了具有预期外观和行为的 Material 3 版 [BottomAppBar]。
 
-This also includes an optional [FloatingActionButton], which illustrates the [FloatingActionButtonLocation.endContained].
+示例中还包含一个可选的 [FloatingActionButton]，用于展示 [FloatingActionButtonLocation.endContained]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -43,11 +43,11 @@ This also includes an optional [FloatingActionButton], which illustrates the [Fl
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [NotchedShape] which calculates the notch for a notched [BottomAppBar].
-- [FloatingActionButton] which the [BottomAppBar] makes a notch for.
-- [AppBar] for a toolbar that is shown at the top of the screen.
+- [NotchedShape]，为带缺口的 [BottomAppBar] 计算缺口。
+- [FloatingActionButton]，[BottomAppBar] 会为其开出缺口。
+- [AppBar]，用于在屏幕顶部显示的工具栏。
 
 ## 构造函数
 
@@ -69,85 +69,85 @@ const BottomAppBar({
 })
 ```
 
-Creates a bottom application bar.
+创建一个底部应用栏。
 
-The [clipBehavior] argument defaults to [Clip.none]. Additionally, [elevation] must be non-negative.
+[clipBehavior] 参数默认值为 [Clip.none]。此外，[elevation] 必须为非负数。
 
-If [color], [elevation], or [shape] are null, their [BottomAppBarThemeData] values will be used. If the corresponding [BottomAppBarThemeData] property is null, then the default specified in the property's documentation will be used.
+如果 [color]、[elevation] 或 [shape] 为空，则使用其 [BottomAppBarThemeData] 值。如果对应的 [BottomAppBarThemeData] 属性也为空，则使用该属性文档中指定的默认值。
 
 ## 实例属性
 
 ### child
 
-The widget below this widget in the tree.
+此组件在组件树中的下级组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
-Typically the child will be a [Row] whose first child is an [IconButton] with the [Icons.menu] icon.
+通常子组件是一个 [Row]，其第一个子组件是带有 [Icons.menu] 图标的 [IconButton]。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认值为 [Clip.none]。
 
 ### color
 
-The bottom app bar's background color.
+底部应用栏的背景颜色。
 
-If this property is null then the ambient [BottomAppBarThemeData.color] is used. If that's null and [ThemeData.useMaterial3] is true, the default value is [ColorScheme.surface]; if [ThemeData.useMaterial3] is false, then the default value is `Color(0xFF424242)` in dark theme and [Colors.white] in light theme.
+如果此属性为空，则使用环境中的 [BottomAppBarThemeData.color]。如果该值也为空且 [ThemeData.useMaterial3] 为 true，则默认值为 [ColorScheme.surface]；如果 [ThemeData.useMaterial3] 为 false，则默认值在深色主题下为 `Color(0xFF424242)`，在浅色主题下为 [Colors.white]。
 
 ### elevation
 
-The z-coordinate at which to place this bottom app bar relative to its parent.
+此底部应用栏相对于其父组件所处的 z 坐标。
 
-This controls the size of the shadow below the bottom app bar. The value is non-negative.
+它控制底部应用栏下方阴影的大小。该值为非负数。
 
-If this property is null then the ambient [BottomAppBarThemeData.elevation] is used. If that's null and [ThemeData.useMaterial3] is true, then the default value is 3 else is 8.
+如果此属性为空，则使用环境中的 [BottomAppBarThemeData.elevation]。如果该值也为空，则 [ThemeData.useMaterial3] 为 true 时默认值为 3，否则为 8。
 
 ### height
 
-The double value used to indicate the height of the [BottomAppBar].
+用于指示 [BottomAppBar] 高度的 double 值。
 
-If this is null, the default value is the minimum in relation to the content, unless [ThemeData.useMaterial3] is true, in which case it defaults to 80.0.
+如果为空，则默认值为相对于内容的最小高度，除非 [ThemeData.useMaterial3] 为 true，此时默认值为 80.0。
 
 ### notchMargin
 
-The margin between the [FloatingActionButton] and the [BottomAppBar]'s notch.
+[FloatingActionButton] 与 [BottomAppBar] 缺口之间的间距。
 
-Not used if [shape] is null.
+如果 [shape] 为空，则不使用此项。
 
 ### padding
 
-The amount of space to surround the child inside the bounds of the [BottomAppBar].
+在 [BottomAppBar] 边界内围绕子组件的空间大小。
 
-In Material 3 the padding will default to `EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0)` Otherwise the value will default to EdgeInsets.zero.
+在 Material 3 中，padding 默认值为 `EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0)`，否则默认值为 EdgeInsets.zero。
 
 ### shadowColor
 
-The color of the shadow below the app bar.
+应用栏下方阴影的颜色。
 
-If this property is null, then the ambient [BottomAppBarThemeData.shadowColor] is used. If that is also null, the default value is fully opaque black for Material 2, and transparent for Material 3.
+如果此属性为空，则使用环境中的 [BottomAppBarThemeData.shadowColor]。如果该值也为空，则默认值在 Material 2 中为完全不透明的黑色，在 Material 3 中为透明。
 
-See also:
+另请参阅：
 
-- [elevation], which defines the size of the shadow below the app bar.
-- [shape], which defines the shape of the app bar and its shadow.
+- [elevation]，定义应用栏下方阴影的大小。
+- [shape]，定义应用栏及其阴影的形状。
 
 ### shape
 
-The notch that is made for the floating action button.
+为悬浮操作按钮开出的缺口。
 
-If this property is null then the ambient [BottomAppBarThemeData.shape] is used. If that's null then the shape will be rectangular with no notch.
+如果此属性为空，则使用环境中的 [BottomAppBarThemeData.shape]。如果该值也为空，则形状为没有缺口的矩形。
 
 ### surfaceTintColor
 
-A custom color for the Material 3 surface-tint elevation effect.
+Material 3 表面色调（surface-tint）高度效果的自定义颜色。
 
-This is not recommended for use. [Material 3 spec](https://m3.material.io/styles/color/the-color-system/color-roles) introduced a set of tone-based surfaces and surface containers in its [ColorScheme], which provide more flexibility. The intention is to eventually remove surface tint color from the framework.
+不建议使用此属性。[Material 3 规范](https://m3.material.io/styles/color/the-color-system/color-roles) 在其 [ColorScheme] 中引入了一套基于色调的表面（surface）和表面容器（surface container），提供了更高的灵活性。框架的目标是最终从中移除表面色调颜色。
 
-If this property is null, then the ambient [BottomAppBarThemeData.surfaceTintColor] is used. If that is also null, the default value is [Colors.transparent].
+如果此属性为空，则使用环境中的 [BottomAppBarThemeData.surfaceTintColor]。如果该值也为空，则默认值为 [Colors.transparent]。
 
-Ignored if [ThemeData.useMaterial3] is false.
+如果 [ThemeData.useMaterial3] 为 false，则忽略此项。
 
-See [Material.surfaceTintColor] for more details on how this overlay is applied.
+有关此叠加效果如何应用的更多详情，请参阅 [Material.surfaceTintColor]。

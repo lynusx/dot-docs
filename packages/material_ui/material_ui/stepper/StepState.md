@@ -3,9 +3,9 @@ title: StepState
 slug: StepState-enum
 ---
 
-The state of a [Step] which is used to control the style of the circle and text.
+[Step] 的状态，用于控制圆圈和文本的样式。
 
-See also:
+另请参阅：
 
 - [Step]
 
@@ -13,20 +13,20 @@ See also:
 
 ### indexed
 
-A step that displays its index in its circle.
+在圆圈内显示其索引的步骤。
 
 ### editing
 
-A step that displays a pencil icon in its circle.
+在圆圈内显示铅笔图标的步骤。
 
 ### complete
 
-A step that displays a tick icon in its circle.
+在圆圈内显示对勾图标的步骤。
 
 ### disabled
 
-A step that is disabled and does not to react to taps.
+已禁用、不会响应点击的步骤。
 
 ### error
 
-A step that is currently having an error. e.g. the user has submitted wrong input.
+当前存在错误的步骤，例如用户提交了错误的输入。

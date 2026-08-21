@@ -3,13 +3,13 @@ title: Chip
 slug: Chip-class
 ---
 
-A Material Design chip.
+一个 Material Design 纸片（chip）。
 
-Chips are compact elements that represent an attribute, text, entity, or action.
+纸片是紧凑的元素，用于表示属性、文本、实体或操作。
 
-Supplying a non-null [onDeleted] callback will cause the chip to include a button for deleting the chip.
+提供非空的 [onDeleted] 回调会使该纸片包含一个用于删除自身的按钮。
 
-Its ancestors must include [Material], [MediaQuery], [Directionality], and [MaterialLocalizations]. Typically all of these widgets are provided by [MaterialApp] and [Scaffold]. The [label] and [clipBehavior] arguments must not be null.
+其祖先组件必须包含 [Material]、[MediaQuery]、[Directionality] 和 [MaterialLocalizations]。通常这些组件都由 [MaterialApp] 和 [Scaffold] 提供。[label] 和 [clipBehavior] 参数不能为空。
 
 <callout-box>
 
@@ -25,14 +25,14 @@ Chip(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
-- [ActionChip], represents an action related to primary content.
-- [CircleAvatar], which shows images or initials of entities.
-- [Wrap], A widget that displays its children in multiple horizontal or vertical runs.
+- [InputChip]，一种以紧凑形式表示复杂信息的纸片，例如实体（人物、地点或事物）或会话文本。
+- [ChoiceChip]，允许从一组选项中进行单选。选择型纸片包含相关的描述文字或分类。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
+- [ActionChip]，表示与主要内容相关的操作。
+- [CircleAvatar]，用于显示实体的图像或首字母缩写。
+- [Wrap]，一个以多行水平或垂直方式排列子组件的组件。
 - <https://material.io/design/components/chips.html>
 
 ## 构造函数
@@ -71,6 +71,6 @@ const Chip({
 })
 ```
 
-Creates a Material Design chip.
+创建一个 Material Design 纸片。
 
-The [elevation] must be null or non-negative.
+[elevation] 必须为空或非负数。

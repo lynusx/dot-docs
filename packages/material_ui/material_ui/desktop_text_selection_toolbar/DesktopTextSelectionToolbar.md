@@ -3,16 +3,16 @@ title: DesktopTextSelectionToolbar
 slug: DesktopTextSelectionToolbar-class
 ---
 
-A Material-style desktop text selection toolbar.
+一个 Material 风格的桌面端文本选择工具栏。
 
-Typically displays buttons for text manipulation, e.g. copying and pasting text.
+通常显示用于文本操作的按钮，例如复制和粘贴文本。
 
-Tries to position its top left corner as closely as possible to [anchor] while remaining fully inside the viewport.
+会尝试将其左上角尽可能贴近 [anchor] 定位，同时保持完全位于视口内。
 
-See also:
+另请参阅：
 
-- [AdaptiveTextSelectionToolbar], which builds the toolbar for the current platform.
-- [TextSelectionToolbar], which is similar, but builds an Android-style toolbar.
+- [AdaptiveTextSelectionToolbar]：为当前平台构建工具栏。
+- [TextSelectionToolbar]：与此类似，但构建的是 Android 风格的工具栏。
 
 ## 构造函数
 
@@ -26,7 +26,7 @@ const DesktopTextSelectionToolbar({
 })
 ```
 
-Creates a const instance of DesktopTextSelectionToolbar.
+创建一个 DesktopTextSelectionToolbar 的 const 实例。
 
 ## 实例属性
 
@@ -38,6 +38,6 @@ Creates a const instance of DesktopTextSelectionToolbar.
 
 {@macro cupertino_ui.TextSelectionToolbar.children}
 
-See also:
+另请参阅：
 
-- [DesktopTextSelectionToolbarButton], which builds a default Material-style desktop text selection toolbar text button.
+- [DesktopTextSelectionToolbarButton]：构建默认的 Material 风格桌面端文本选择工具栏文本按钮。

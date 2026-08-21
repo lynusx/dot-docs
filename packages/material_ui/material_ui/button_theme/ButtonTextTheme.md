@@ -3,18 +3,18 @@ title: ButtonTextTheme
 slug: ButtonTextTheme-enum
 ---
 
-Used with [ButtonTheme] and [ButtonThemeData] to define a button's base colors, and the defaults for the button's minimum size, internal padding, and shape.
+与 [ButtonTheme] 和 [ButtonThemeData] 一起使用，定义按钮的基础颜色，以及按钮最小尺寸、内边距和形状的默认值。
 
 ## 枚举值
 
 ### normal
 
-Button text is black or white depending on [ThemeData.brightness].
+按钮文本根据 [ThemeData.brightness] 为黑色或白色。
 
 ### accent
 
-Button text is [ColorScheme.secondary].
+按钮文本为 [ColorScheme.secondary]。
 
 ### primary
 
-Button text is based on [ThemeData.primaryColor].
+按钮文本基于 [ThemeData.primaryColor]。

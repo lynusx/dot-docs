@@ -3,6 +3,6 @@ title: kFloatingActionButtonSegue
 slug: kFloatingActionButtonSegue-variable
 ---
 
-The amount of time the [FloatingActionButton] takes to transition in or out.
+[FloatingActionButton] 过渡进入或退出所需的时间。
 
-The [Scaffold] uses this to set the duration of [FloatingActionButton] motion, entrance, and exit animations.
+[Scaffold] 使用此值来设置 [FloatingActionButton] 移动、进入和退出动画的持续时间。

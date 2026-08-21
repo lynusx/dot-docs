@@ -3,7 +3,7 @@ title: MaterialLocalizationDe
 slug: MaterialLocalizationDe-class
 ---
 
-The translations for German (`de`).
+德语（`de`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationDe({
 })
 ```
 
-Create an instance of the translation bundle for German.
+创建德语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

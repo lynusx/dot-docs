@@ -3,12 +3,12 @@ title: MaterialLocalizations
 slug: MaterialLocalizations-class
 ---
 
-Defines the localized resource values used by the Material widgets.
+定义 Material 组件所使用的本地化资源值。
 
-See also:
+另请参阅：
 
-- [DefaultMaterialLocalizations], the default, English-only, implementation of this interface.
-- [GlobalMaterialLocalizations], which provides material localizations for many languages.
+- [DefaultMaterialLocalizations]，此接口的默认实现（仅支持英语）。
+- [GlobalMaterialLocalizations]，为多种语言提供 Material 本地化支持。
 
 ## 静态方法
 
@@ -18,13 +18,13 @@ See also:
 MaterialLocalizations of(BuildContext context)
 ```
 
-The `MaterialLocalizations` from the closest [Localizations] instance that encloses the given context.
+从包含给定上下文的最近 [Localizations] 实例中获取 `MaterialLocalizations`。
 
-If no [MaterialLocalizations] are available in the given `context`, this method throws an exception.
+如果在给定的 `context` 中没有可用的 [MaterialLocalizations]，此方法会抛出异常。
 
-This method is just a convenient shorthand for: `Localizations.of<MaterialLocalizations>(context, MaterialLocalizations)!`.
+此方法只是以下代码的便捷简写：`Localizations.of<MaterialLocalizations>(context, MaterialLocalizations)!`。
 
-References to the localized resources defined by this class are typically written in terms of this method. For example:
+对此类所定义的本地化资源的引用，通常都是通过这个方法来编写的。例如：
 
 ```dart
 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -35,174 +35,174 @@ tooltip: MaterialLocalizations.of(context).backButtonTooltip,
 ### alertDialogLabel
 
 no setter
-Label read out by accessibility tools (TalkBack or VoiceOver) when an alert dialog widget is opened.
+警告对话框组件打开时，无障碍工具（TalkBack 或 VoiceOver）朗读的标签。
 
 ### anteMeridiemAbbreviation
 
 no setter
-The abbreviation for ante meridiem (before noon) shown in the time picker.
+时间选择器中显示的"上午"缩写。
 
 ### backButtonTooltip
 
 no setter
-The [BackButton]'s tooltip.
+[BackButton] 的工具提示。
 
 ### bottomSheetLabel
 
 no setter
-Label for a [BottomSheet], used as the `modalRouteContentName` of the [scrimOnTapHint].
+[BottomSheet] 的标签，用作 [scrimOnTapHint] 的 `modalRouteContentName`。
 
 ### calendarModeButtonLabel
 
 no setter
-Tooltip used for the calendar mode button of the date pickers.
+日期选择器日历模式按钮所使用的工具提示。
 
 ### cancelButtonLabel
 
 no setter
-Label for "cancel" buttons and menu items.
+"取消"按钮和菜单项的标签。
 
 ### clearButtonTooltip
 
 no setter
-The tooltip for the clear button to clear text on [SearchAnchor]'s search view.
+[SearchAnchor] 搜索视图中，用于清空文本的清除按钮的工具提示。
 
 ### closeButtonLabel
 
 no setter
-Label for "close" buttons and menu items.
+"关闭"按钮和菜单项的标签。
 
 ### closeButtonTooltip
 
 no setter
-The [CloseButton]'s tooltip.
+[CloseButton] 的工具提示。
 
 ### collapsedHint
 
 no setter
-The semantics hint to describe the [ExpansionTile] collapsed state.
+描述 [ExpansionTile] 折叠状态的语义提示。
 
 ### collapsedIconTapHint
 
 no setter
-The semantics hint to describe the tap action on a collapsed [ExpandIcon].
+描述在已折叠的 [ExpandIcon] 上进行点击操作的语义提示。
 
 ### continueButtonLabel
 
 no setter
-Label for "continue" buttons and menu items.
+"继续"按钮和菜单项的标签。
 
 ### copyButtonLabel
 
 no setter
-Label for "copy" edit buttons and menu items.
+"复制"编辑按钮和菜单项的标签。
 
 ### currentDateLabel
 
 no setter
-Label indicating that a given date is the current date.
+表示给定日期为当前日期的标签。
 
 ### cutButtonLabel
 
 no setter
-Label for "cut" edit buttons and menu items.
+"剪切"编辑按钮和菜单项的标签。
 
 ### dateHelpText
 
 no setter
-The help text used on an empty [InputDatePickerFormField] to indicate to the user the date format being asked for.
+在空的 [InputDatePickerFormField] 上使用的帮助文本，用于向用户提示所要求的日期格式。
 
 ### dateInputLabel
 
 no setter
-The label used to describe the text field used in an [InputDatePickerFormField].
+用于描述 [InputDatePickerFormField] 中所使用文本框的标签。
 
 ### dateOutOfRangeLabel
 
 no setter
-Error message displayed to the user when they have entered a date that is outside the valid range for the date picker. [showDateRangePicker].
+当用户输入的日期超出日期选择器（[showDateRangePicker]）的有效范围时，向用户显示的错误消息。
 
 ### datePickerHelpText
 
 no setter
-Label used in the header of the date picker dialog created with [showDatePicker].
+使用 [showDatePicker] 创建的日期选择器对话框标题栏中使用的标签。
 
 ### dateRangeEndLabel
 
 no setter
-The label used for the ending date input field in the date range picker created with [showDateRangePicker].
+使用 [showDateRangePicker] 创建的日期范围选择器中，用于结束日期输入框的标签。
 
 ### dateRangePickerHelpText
 
 no setter
-Label used in the header of the date range picker dialog created with [showDateRangePicker].
+使用 [showDateRangePicker] 创建的日期范围选择器对话框标题栏中使用的标签。
 
 ### dateRangeStartLabel
 
 no setter
-The label used for the starting date input field in the date range picker created with [showDateRangePicker].
+使用 [showDateRangePicker] 创建的日期范围选择器中，用于起始日期输入框的标签。
 
 ### dateSeparator
 
 no setter
-The character string used to separate the parts of a compact date format (i.e. mm/dd/yyyy has a separator of '/').
+用于分隔紧凑日期格式各部分的字符串（例如 mm/dd/yyyy 的分隔符为 "/"）。
 
 ### deleteButtonTooltip
 
 no setter
-The tooltip for the delete button on a [Chip].
+[Chip] 上删除按钮的工具提示。
 
 ### dialModeButtonLabel
 
 no setter
-Tooltip used to put the time picker into [TimePickerEntryMode.dial].
+用于将时间选择器切换到 [TimePickerEntryMode.dial] 模式的工具提示。
 
 ### dialogLabel
 
 no setter
-Label read out by accessibility tools (TalkBack or VoiceOver) when a dialog widget is opened.
+对话框组件打开时，无障碍工具（TalkBack 或 VoiceOver）朗读的标签。
 
 ### drawerLabel
 
 no setter
-Label read out by accessibility tools (TalkBack or VoiceOver) when a drawer widget is opened.
+抽屉组件打开时，无障碍工具（TalkBack 或 VoiceOver）朗读的标签。
 
 ### expandedHint
 
 no setter
-The semantics hint to describe the [ExpansionTile] expanded state.
+描述 [ExpansionTile] 展开状态的语义提示。
 
 ### expandedIconTapHint
 
 no setter
-The semantics hint to describe the tap action on an expanded [ExpandIcon].
+描述在已展开的 [ExpandIcon] 上进行点击操作的语义提示。
 
 ### expansionTileCollapsedHint
 
 no setter
-The semantics hint to describe the tap action on a collapsed [ExpansionTile] on iOS and macOS. This is appended to the [expandedHint] hint to provide a more detailed description of the action, e.g. "Collapsed double tap to expand".
+在 iOS 和 macOS 上，描述在已折叠的 [ExpansionTile] 上进行点击操作的语义提示。此提示会附加在 [expandedHint] 提示之后，以提供该操作更详细的描述，例如"已折叠，双击以展开"。
 
 ### expansionTileCollapsedTapHint
 
 no setter
-The semantics hint to describe the tap action on a collapsed [ExpansionTile].
+描述在已折叠的 [ExpansionTile] 上进行点击操作的语义提示。
 
 ### expansionTileExpandedHint
 
 no setter
-The semantics hint to describe the tap action on an expanded [ExpansionTile] on iOS and macOS. This is appended to the [collapsedHint] hint to provide a more detailed description of the action, e.g. "Expanded double tap to collapse".
+在 iOS 和 macOS 上，描述在已展开的 [ExpansionTile] 上进行点击操作的语义提示。此提示会附加在 [collapsedHint] 提示之后，以提供该操作更详细的描述，例如"已展开，双击以折叠"。
 
 ### expansionTileExpandedTapHint
 
 no setter
-The semantics hint to describe the tap action on an expanded [ExpansionTile].
+描述在已展开的 [ExpansionTile] 上进行点击操作的语义提示。
 
 ### firstDayOfWeekIndex
 
 no setter
-Index of the first day of week, where 0 points to Sunday, and 6 points to Saturday.
+一周中第一天的索引，其中 0 表示周日，6 表示周六。
 
-This getter is compatible with [narrowWeekdays]. For example:
+此获取器（getter）与 [narrowWeekdays] 兼容。例如：
 
 ```dart
  MaterialLocalizations localizations = MaterialLocalizations.of(context);
@@ -213,520 +213,520 @@ String firstDayOfWeek = localizations.narrowWeekdays[localizations.firstDayOfWee
 ### firstPageTooltip
 
 no setter
-The tooltip for the [PaginatedDataTable]'s "first page" button.
+[PaginatedDataTable] 的"第一页"按钮的工具提示。
 
 ### hideAccountsLabel
 
 no setter
-The semantics label used for the button on [UserAccountsDrawerHeader] that hides the list of accounts.
+[UserAccountsDrawerHeader] 上用于隐藏账户列表的按钮所使用的语义标签。
 
 ### inputDateModeButtonLabel
 
 no setter
-Tooltip used for the text input mode button of the date pickers.
+日期选择器文本输入模式按钮所使用的工具提示。
 
 ### inputTimeModeButtonLabel
 
 no setter
-Tooltip used to put the time picker into [TimePickerEntryMode.input].
+用于将时间选择器切换到 [TimePickerEntryMode.input] 模式的工具提示。
 
 ### invalidDateFormatLabel
 
 no setter
-Error message displayed to the user when they have entered a text string in an [InputDatePickerFormField] that is not in a valid date format.
+当用户在 [InputDatePickerFormField] 中输入的文本字符串不是有效日期格式时，向用户显示的错误消息。
 
 ### invalidDateRangeLabel
 
 no setter
-Error message displayed to the user when they have entered an invalid date range in the input mode of the date range picker created with [showDateRangePicker].
+当用户在使用 [showDateRangePicker] 创建的日期范围选择器的输入模式中输入了无效日期范围时，向用户显示的错误消息。
 
 ### invalidTimeLabel
 
 no setter
-Error message for the time picker dialog created with [showTimePicker] when in [TimePickerEntryMode.input].
+使用 [showTimePicker] 创建的时间选择器对话框在 [TimePickerEntryMode.input] 模式下的错误消息。
 
 ### keyboardKeyAlt
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.alt].
+键盘按键 [LogicalKeyboardKey.alt] 的快捷标签。
 
 ### keyboardKeyAltGraph
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.altGraph].
+键盘按键 [LogicalKeyboardKey.altGraph] 的快捷标签。
 
 ### keyboardKeyBackspace
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.backspace].
+键盘按键 [LogicalKeyboardKey.backspace] 的快捷标签。
 
 ### keyboardKeyCapsLock
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.capsLock].
+键盘按键 [LogicalKeyboardKey.capsLock] 的快捷标签。
 
 ### keyboardKeyChannelDown
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.channelDown].
+键盘按键 [LogicalKeyboardKey.channelDown] 的快捷标签。
 
 ### keyboardKeyChannelUp
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.channelUp].
+键盘按键 [LogicalKeyboardKey.channelUp] 的快捷标签。
 
 ### keyboardKeyControl
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.control].
+键盘按键 [LogicalKeyboardKey.control] 的快捷标签。
 
 ### keyboardKeyDelete
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.delete].
+键盘按键 [LogicalKeyboardKey.delete] 的快捷标签。
 
 ### keyboardKeyEject
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.eject].
+键盘按键 [LogicalKeyboardKey.eject] 的快捷标签。
 
 ### keyboardKeyEnd
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.end].
+键盘按键 [LogicalKeyboardKey.end] 的快捷标签。
 
 ### keyboardKeyEscape
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.escape].
+键盘按键 [LogicalKeyboardKey.escape] 的快捷标签。
 
 ### keyboardKeyFn
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.fn].
+键盘按键 [LogicalKeyboardKey.fn] 的快捷标签。
 
 ### keyboardKeyHome
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.home].
+键盘按键 [LogicalKeyboardKey.home] 的快捷标签。
 
 ### keyboardKeyInsert
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.insert].
+键盘按键 [LogicalKeyboardKey.insert] 的快捷标签。
 
 ### keyboardKeyMeta
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.meta].
+键盘按键 [LogicalKeyboardKey.meta] 的快捷标签。
 
 ### keyboardKeyMetaMacOs
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.meta] on macOS.
+macOS 上键盘按键 [LogicalKeyboardKey.meta] 的快捷标签。
 
 ### keyboardKeyMetaWindows
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.meta] on Windows.
+Windows 上键盘按键 [LogicalKeyboardKey.meta] 的快捷标签。
 
 ### keyboardKeyNumLock
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numLock].
+键盘按键 [LogicalKeyboardKey.numLock] 的快捷标签。
 
 ### keyboardKeyNumpad0
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad0].
+键盘按键 [LogicalKeyboardKey.numpad0] 的快捷标签。
 
 ### keyboardKeyNumpad1
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad1].
+键盘按键 [LogicalKeyboardKey.numpad1] 的快捷标签。
 
 ### keyboardKeyNumpad2
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad2].
+键盘按键 [LogicalKeyboardKey.numpad2] 的快捷标签。
 
 ### keyboardKeyNumpad3
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad3].
+键盘按键 [LogicalKeyboardKey.numpad3] 的快捷标签。
 
 ### keyboardKeyNumpad4
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad4].
+键盘按键 [LogicalKeyboardKey.numpad4] 的快捷标签。
 
 ### keyboardKeyNumpad5
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad5].
+键盘按键 [LogicalKeyboardKey.numpad5] 的快捷标签。
 
 ### keyboardKeyNumpad6
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad6].
+键盘按键 [LogicalKeyboardKey.numpad6] 的快捷标签。
 
 ### keyboardKeyNumpad7
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad7].
+键盘按键 [LogicalKeyboardKey.numpad7] 的快捷标签。
 
 ### keyboardKeyNumpad8
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad8].
+键盘按键 [LogicalKeyboardKey.numpad8] 的快捷标签。
 
 ### keyboardKeyNumpad9
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpad9].
+键盘按键 [LogicalKeyboardKey.numpad9] 的快捷标签。
 
 ### keyboardKeyNumpadAdd
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadAdd].
+键盘按键 [LogicalKeyboardKey.numpadAdd] 的快捷标签。
 
 ### keyboardKeyNumpadComma
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadComma].
+键盘按键 [LogicalKeyboardKey.numpadComma] 的快捷标签。
 
 ### keyboardKeyNumpadDecimal
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadDecimal].
+键盘按键 [LogicalKeyboardKey.numpadDecimal] 的快捷标签。
 
 ### keyboardKeyNumpadDivide
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadDivide].
+键盘按键 [LogicalKeyboardKey.numpadDivide] 的快捷标签。
 
 ### keyboardKeyNumpadEnter
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadEnter].
+键盘按键 [LogicalKeyboardKey.numpadEnter] 的快捷标签。
 
 ### keyboardKeyNumpadEqual
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadEqual].
+键盘按键 [LogicalKeyboardKey.numpadEqual] 的快捷标签。
 
 ### keyboardKeyNumpadMultiply
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadMultiply].
+键盘按键 [LogicalKeyboardKey.numpadMultiply] 的快捷标签。
 
 ### keyboardKeyNumpadParenLeft
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadParenLeft].
+键盘按键 [LogicalKeyboardKey.numpadParenLeft] 的快捷标签。
 
 ### keyboardKeyNumpadParenRight
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadParenRight].
+键盘按键 [LogicalKeyboardKey.numpadParenRight] 的快捷标签。
 
 ### keyboardKeyNumpadSubtract
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.numpadSubtract].
+键盘按键 [LogicalKeyboardKey.numpadSubtract] 的快捷标签。
 
 ### keyboardKeyPageDown
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.pageDown].
+键盘按键 [LogicalKeyboardKey.pageDown] 的快捷标签。
 
 ### keyboardKeyPageUp
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.pageUp].
+键盘按键 [LogicalKeyboardKey.pageUp] 的快捷标签。
 
 ### keyboardKeyPower
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.power].
+键盘按键 [LogicalKeyboardKey.power] 的快捷标签。
 
 ### keyboardKeyPowerOff
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.powerOff].
+键盘按键 [LogicalKeyboardKey.powerOff] 的快捷标签。
 
 ### keyboardKeyPrintScreen
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.printScreen].
+键盘按键 [LogicalKeyboardKey.printScreen] 的快捷标签。
 
 ### keyboardKeyScrollLock
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.scrollLock].
+键盘按键 [LogicalKeyboardKey.scrollLock] 的快捷标签。
 
 ### keyboardKeySelect
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.select].
+键盘按键 [LogicalKeyboardKey.select] 的快捷标签。
 
 ### keyboardKeyShift
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.shift].
+键盘按键 [LogicalKeyboardKey.shift] 的快捷标签。
 
 ### keyboardKeySpace
 
 no setter
-The shortcut label for the keyboard key [LogicalKeyboardKey.space].
+键盘按键 [LogicalKeyboardKey.space] 的快捷标签。
 
 ### lastPageTooltip
 
 no setter
-The tooltip for the [PaginatedDataTable]'s "last page" button.
+[PaginatedDataTable] 的"最后一页"按钮的工具提示。
 
 ### licensesPageTitle
 
 no setter
-Title for the [LicensePage] widget.
+[LicensePage] 组件的标题。
 
 ### lookUpButtonLabel
 
 no setter
-Label for "look up" edit buttons and menu items.
+"查询"编辑按钮和菜单项的标签。
 
 ### menuBarMenuLabel
 
 no setter
-Label read out by accessibility tools (TalkBack or VoiceOver) when a MenuBarMenu widget is opened.
+MenuBarMenu 组件打开时，无障碍工具（TalkBack 或 VoiceOver）朗读的标签。
 
 ### menuDismissLabel
 
 no setter
-Label read out by accessibility tools (TalkBack or VoiceOver) for a context menu to indicate that a tap dismisses the context menu.
+上下文菜单所使用的语义标签，无障碍工具（TalkBack 或 VoiceOver）会朗读它，表示点击操作会关闭该上下文菜单。
 
 ### modalBarrierDismissLabel
 
 no setter
-Label read out by accessibility tools (TalkBack or VoiceOver) for a modal barrier to indicate that a tap dismisses the barrier.
+模态屏障所使用的语义标签，无障碍工具（TalkBack 或 VoiceOver）会朗读它，表示点击操作会关闭该屏障。
 
-A modal barrier can for example be found behind an alert or popup to block user interaction with elements behind it.
+举例来说，模态屏障可能出现在警告框或弹出框的后面，用于阻止用户与其后方元素进行交互。
 
 ### moreButtonTooltip
 
 no setter
-The tooltip for the more button on an overflowing text selection menu.
+文本选择菜单溢出时"更多"按钮的工具提示。
 
 ### narrowWeekdays
 
 no setter
-List of week day names in narrow format, usually 1- or 2-letter abbreviations of full names.
+窄格式的星期名称列表，通常是完整名称的 1 或 2 个字母缩写。
 
-The list begins with the value corresponding to Sunday and ends with Saturday. Use [firstDayOfWeekIndex] to find the first day of week in this list.
+此列表以对应周日的值开头，以周六结尾。使用 [firstDayOfWeekIndex] 可以在此列表中查找一周的第一天。
 
-Examples:
+示例：
 
-- US English: S, M, T, W, T, F, S
-- Russian: вс, пн, вт, ср, чт, пт, сб - notice that the list begins with вс (Sunday) even though the first day of week for Russian is Monday.
+- 美式英语：S, M, T, W, T, F, S
+- 俄语：вс, пн, вт, ср, чт, пт, сб——注意，即使俄语中一周的第一天是周一，此列表仍以 вс（周日）开头。
 
 ### nextMonthTooltip
 
 no setter
-The tooltip for the [CalendarDatePicker]'s "next month" button.
+[CalendarDatePicker] 的"下个月"按钮的工具提示。
 
 ### nextPageTooltip
 
 no setter
-The tooltip for the [PaginatedDataTable]'s "next page" button.
+[PaginatedDataTable] 的"下一页"按钮的工具提示。
 
 ### okButtonLabel
 
 no setter
-Label for OK buttons and menu items.
+"确定"按钮和菜单项的标签。
 
 ### openAppDrawerTooltip
 
 no setter
-The tooltip for the leading [AppBar] menu (a.k.a. 'hamburger') button.
+前置 [AppBar] 菜单（俗称"汉堡"）按钮的工具提示。
 
 ### pasteButtonLabel
 
 no setter
-Label for "paste" edit buttons and menu items.
+"粘贴"编辑按钮和菜单项的标签。
 
 ### popupMenuLabel
 
 no setter
-Label read out by accessibility tools (TalkBack or VoiceOver) when a popup menu widget is opened.
+弹出菜单组件打开时，无障碍工具（TalkBack 或 VoiceOver）朗读的标签。
 
 ### postMeridiemAbbreviation
 
 no setter
-The abbreviation for post meridiem (after noon) shown in the time picker.
+时间选择器中显示的"下午"缩写。
 
 ### previousMonthTooltip
 
 no setter
-The tooltip for the [CalendarDatePicker]'s "previous month" button.
+[CalendarDatePicker] 的"上个月"按钮的工具提示。
 
 ### previousPageTooltip
 
 no setter
-The tooltip for the [PaginatedDataTable]'s "previous page" button.
+[PaginatedDataTable] 的"上一页"按钮的工具提示。
 
 ### refreshIndicatorSemanticLabel
 
 no setter
-The default semantics label for a [RefreshIndicator].
+[RefreshIndicator] 的默认语义标签。
 
 ### reorderItemDown
 
 no setter
-The semantics label used for [ReorderableListView] to reorder an item in the list one space down the list.
+[ReorderableListView] 用于将列表中的项在列表中向下移动一位的语义标签。
 
 ### reorderItemLeft
 
 no setter
-The semantics label used for [ReorderableListView] to reorder an item in the list one space left in the list.
+[ReorderableListView] 用于将列表中的项在列表中向左移动一位的语义标签。
 
 ### reorderItemRight
 
 no setter
-The semantics label used for [ReorderableListView] to reorder an item in the list one space right in the list.
+[ReorderableListView] 用于将列表中的项在列表中向右移动一位的语义标签。
 
 ### reorderItemToEnd
 
 no setter
-The semantics label used for [ReorderableListView] to reorder an item in the list to the end of the list.
+[ReorderableListView] 用于将列表中的项移动到列表末尾的语义标签。
 
 ### reorderItemToStart
 
 no setter
-The semantics label used for [ReorderableListView] to reorder an item in the list to the start of the list.
+[ReorderableListView] 用于将列表中的项移动到列表开头的语义标签。
 
 ### reorderItemUp
 
 no setter
-The semantics label used for [ReorderableListView] to reorder an item in the list one space up the list.
+[ReorderableListView] 用于将列表中的项在列表中向上移动一位的语义标签。
 
 ### rowsPerPageTitle
 
 no setter
-Title for the [PaginatedDataTable]'s "rows per page" footer.
+[PaginatedDataTable] 的"每页行数"页脚的标题。
 
 ### saveButtonLabel
 
 no setter
-Label for a 'SAVE' button. Currently used by the full screen mode of the date range picker.
+"保存"按钮的标签。目前用于日期范围选择器的全屏模式。
 
 ### scanTextButtonLabel
 
 no setter
-Label for "scan text" OCR edit buttons and menu items.
+"扫描文本"（OCR）编辑按钮和菜单项的标签。
 
 ### scrimLabel
 
 no setter
-Label for the scrim rendered underneath a [BottomSheet].
+渲染在 [BottomSheet] 下方遮罩层的标签。
 
 ### scriptCategory
 
 no setter
-Defines the localized [TextStyle] geometry for [ThemeData.textTheme].
+为 [ThemeData.textTheme] 定义本地化的 [TextStyle] 几何属性。
 
-The [scriptCategory] defines the overall geometry of a [TextTheme] for the [Typography.geometryThemeFor] method in terms of the three language categories defined in https://material.io/go/design-typography.
+[scriptCategory] 依据 https://material.io/go/design-typography 中定义的三种语言类别，为 [Typography.geometryThemeFor] 方法定义 [TextTheme] 的整体几何属性。
 
-Generally speaking, font sizes for `ScriptCategory.tall` and `ScriptCategory.dense` scripts - for text styles that are smaller than the title style - are one unit larger than they are for `ScriptCategory.englishLike` scripts.
+一般来说，对于比标题样式小的文本样式，`ScriptCategory.tall` 和 `ScriptCategory.dense` 脚本的字号比 `ScriptCategory.englishLike` 脚本的字号大一个单位。
 
 ### searchFieldLabel
 
 no setter
-Label indicating that a text field is a search field. This will be used as a hint text in the text field.
+表示某个文本框是搜索框的标签。此标签会用作该文本框中的提示文本。
 
 ### searchWebButtonLabel
 
 no setter
-Label for "search web" edit buttons and menu items.
+"网页搜索"编辑按钮和菜单项的标签。
 
 ### selectAllButtonLabel
 
 no setter
-Label for "select all" edit buttons and menu items.
+"全选"编辑按钮和菜单项的标签。
 
 ### selectYearSemanticsLabel
 
 no setter
-The semantic label used to announce when the user has entered the year selection mode of the [CalendarDatePicker] which is used in the data picker dialog created with [showDatePicker].
+当用户进入使用 [showDatePicker] 创建的日期选择器对话框中 [CalendarDatePicker] 的年份选择模式时，用于播报的语义标签。
 
 ### selectedDateLabel
 
 no setter
-The semantics label to describe the selected date in the calendar picker invoked using [showDatePicker].
+用于描述通过 [showDatePicker] 调起的日历选择器中所选日期的语义标签。
 
 ### shareButtonLabel
 
 no setter
-Label for "share" edit buttons and menu items.
+"分享"编辑按钮和菜单项的标签。
 
 ### showAccountsLabel
 
 no setter
-The semantics label used for the button on [UserAccountsDrawerHeader] that shows the list of accounts.
+[UserAccountsDrawerHeader] 上用于显示账户列表的按钮所使用的语义标签。
 
 ### showMenuTooltip
 
 no setter
-The default [PopupMenuButton] tooltip.
+[PopupMenuButton] 的默认工具提示。
 
 ### signedInLabel
 
 no setter
-The semantics label used to indicate which account is signed in the [UserAccountsDrawerHeader] widget.
+用于表示 [UserAccountsDrawerHeader] 组件中当前已登录账户的语义标签。
 
 ### timePickerDialHelpText
 
 no setter
-Label used in the header of the time picker dialog created with [showTimePicker] when in [TimePickerEntryMode.dial].
+使用 [showTimePicker] 创建的时间选择器对话框在 [TimePickerEntryMode.dial] 模式下，标题栏中使用的标签。
 
 ### timePickerHourLabel
 
 no setter
-Label used below the hour text field of the time picker dialog created with [showTimePicker] when in [TimePickerEntryMode.input].
+使用 [showTimePicker] 创建的时间选择器对话框在 [TimePickerEntryMode.input] 模式下，小时输入框下方使用的标签。
 
 ### timePickerHourModeAnnouncement
 
 no setter
-The text-to-speech announcement made when a time picker invoked using [showTimePicker] is set to the hour picker mode.
+当使用 [showTimePicker] 调起的时间选择器被设置为小时选择模式时，进行的文本转语音播报。
 
 ### timePickerInputHelpText
 
 no setter
-Label used in the header of the time picker dialog created with [showTimePicker] when in [TimePickerEntryMode.input].
+使用 [showTimePicker] 创建的时间选择器对话框在 [TimePickerEntryMode.input] 模式下，标题栏中使用的标签。
 
 ### timePickerMinuteLabel
 
 no setter
-Label used below the minute text field of the time picker dialog created with [showTimePicker] when in [TimePickerEntryMode.input].
+使用 [showTimePicker] 创建的时间选择器对话框在 [TimePickerEntryMode.input] 模式下，分钟输入框下方使用的标签。
 
 ### timePickerMinuteModeAnnouncement
 
 no setter
-The text-to-speech announcement made when a time picker invoked using [showTimePicker] is set to the minute picker mode.
+当使用 [showTimePicker] 调起的时间选择器被设置为分钟选择模式时，进行的文本转语音播报。
 
 ### unspecifiedDate
 
 no setter
-The label used to indicate a date that has not been entered or selected yet in the date picker.
+在日期选择器中，用于表示尚未输入或选择日期的标签。
 
 ### unspecifiedDateRange
 
 no setter
-The label used to indicate a date range that has not been entered or selected yet in the date range picker.
+在日期范围选择器中，用于表示尚未输入或选择日期范围的标签。
 
 ### viewLicensesButtonLabel
 
 no setter
-Label for the [AboutDialog] button that shows the [LicensePage].
+[AboutDialog] 中用于显示 [LicensePage] 的按钮的标签。
 
 ## 实例方法
 
@@ -736,7 +736,7 @@ Label for the [AboutDialog] button that shows the [LicensePage].
 String aboutListTileTitle(String applicationName)
 ```
 
-The default title for [AboutListTile].
+[AboutListTile] 的默认标题。
 
 ### dateRangeEndDateSemanticLabel
 
@@ -744,7 +744,7 @@ The default title for [AboutListTile].
 String dateRangeEndDateSemanticLabel(String formattedDate)
 ```
 
-The semantics label used for the selected end date in the date range picker's day grid.
+用于日期范围选择器日期网格中所选结束日期的语义标签。
 
 ### dateRangeStartDateSemanticLabel
 
@@ -752,7 +752,7 @@ The semantics label used for the selected end date in the date range picker's da
 String dateRangeStartDateSemanticLabel(String formattedDate)
 ```
 
-The semantics label used for the selected start date in the date range picker's day grid.
+用于日期范围选择器日期网格中所选起始日期的语义标签。
 
 ### formatCompactDate
 
@@ -760,18 +760,18 @@ The semantics label used for the selected start date in the date range picker's 
 String formatCompactDate(DateTime date)
 ```
 
-Formats the date in a compact format.
+以紧凑格式格式化日期。
 
-Usually just the numeric values for the for day, month and year are used.
+通常只使用日、月、年的数字值。
 
-Examples:
+示例：
 
-- US English: 02/21/2019
-- Russian: 21.02.2019
+- 美式英语：02/21/2019
+- 俄语：21.02.2019
 
-See also:
+另请参阅：
 
-- [parseCompactDate], which will convert a compact date string to a [DateTime].
+- [parseCompactDate]，可将紧凑日期字符串转换为 [DateTime]。
 
 ### formatDecimal
 
@@ -779,7 +779,7 @@ See also:
 String formatDecimal(int number)
 ```
 
-Formats [number] as a decimal, inserting locale-appropriate thousands separators as necessary.
+将 [number] 格式化为十进制数，并根据需要插入符合当前语言环境习惯的千位分隔符。
 
 ### formatFullDate
 
@@ -787,14 +787,14 @@ Formats [number] as a decimal, inserting locale-appropriate thousands separators
 String formatFullDate(DateTime date)
 ```
 
-Formats day of week, month, day of month and year in a long-width format.
+以长格式格式化星期几、月份、月中的日期以及年份。
 
-Does not abbreviate names. Appears in spoken announcements of the date picker invoked using [showDatePicker], when accessibility mode is on.
+不会缩写名称。当无障碍模式开启时，会出现在使用 [showDatePicker] 调起的日期选择器的语音播报中。
 
-Examples:
+示例：
 
-- US English: Wednesday, September 27, 2017
-- Russian: Среда, Сентябрь 27, 2017
+- 美式英语：Wednesday, September 27, 2017
+- 俄语：Среда, Сентябрь 27, 2017
 
 ### formatHour
 
@@ -805,9 +805,9 @@ String formatHour(
 })
 ```
 
-Formats [TimeOfDay.hour] in the given time of day according to the value of [timeOfDayFormat].
+根据 [timeOfDayFormat] 的值，格式化给定时间中的 [TimeOfDay.hour]。
 
-If [alwaysUse24HourFormat] is true, formats hour using [HourFormat.HH] rather than the default for the current locale.
+如果 [alwaysUse24HourFormat] 为 true，则使用 [HourFormat.HH] 格式化小时，而不是使用当前语言环境的默认格式。
 
 ### formatMediumDate
 
@@ -815,14 +815,14 @@ If [alwaysUse24HourFormat] is true, formats hour using [HourFormat.HH] rather th
 String formatMediumDate(DateTime date)
 ```
 
-Formats the date using a medium-width format.
+使用中等宽度格式格式化日期。
 
-Abbreviates month and days of week. This appears in the header of the date picker invoked using [showDatePicker].
+会缩写月份和星期几。此格式出现在使用 [showDatePicker] 调起的日期选择器的标题栏中。
 
-Examples:
+示例：
 
-- US English: Wed, Sep 27
-- Russian: ср, сент. 27
+- 美式英语：Wed, Sep 27
+- 俄语：ср, сент. 27
 
 ### formatMinute
 
@@ -830,7 +830,7 @@ Examples:
 String formatMinute(TimeOfDay timeOfDay)
 ```
 
-Formats [TimeOfDay.minute] in the given time of day according to the value of [timeOfDayFormat].
+根据 [timeOfDayFormat] 的值，格式化给定时间中的 [TimeOfDay.minute]。
 
 ### formatMonthYear
 
@@ -838,9 +838,9 @@ Formats [TimeOfDay.minute] in the given time of day according to the value of [t
 String formatMonthYear(DateTime date)
 ```
 
-Formats the month and the year of the given [date].
+格式化给定 [date] 的月份和年份。
 
-The returned string does not contain the day of the month. This appears in the date picker invoked using [showDatePicker].
+返回的字符串不包含月中的日期。此格式出现在使用 [showDatePicker] 调起的日期选择器中。
 
 ### formatShortDate
 
@@ -848,14 +848,14 @@ The returned string does not contain the day of the month. This appears in the d
 String formatShortDate(DateTime date)
 ```
 
-Formats the date using a short-width format.
+使用短格式格式化日期。
 
-Includes the abbreviation of the month, the day and year.
+包含月份的缩写、日期和年份。
 
-Examples:
+示例：
 
-- US English: Feb 21, 2019
-- Russian: 21 февр. 2019 г.
+- 美式英语：Feb 21, 2019
+- 俄语：21 февр. 2019 г.
 
 ### formatShortMonthDay
 
@@ -863,12 +863,12 @@ Examples:
 String formatShortMonthDay(DateTime date)
 ```
 
-Formats the month and day of the given [date].
+格式化给定 [date] 的月份和日期。
 
-Examples:
+示例：
 
-- US English: Feb 21
-- Russian: 21 февр.
+- 美式英语：Feb 21
+- 俄语：21 февр.
 
 ### formatTimeOfDay
 
@@ -879,9 +879,9 @@ String formatTimeOfDay(
 })
 ```
 
-Formats [timeOfDay] according to the value of [timeOfDayFormat].
+根据 [timeOfDayFormat] 的值格式化 [timeOfDay]。
 
-If [alwaysUse24HourFormat] is true, formats hour using [HourFormat.HH] rather than the default for the current locale. This value is usually passed from [MediaQueryData.alwaysUse24HourFormat], which has platform- specific behavior.
+如果 [alwaysUse24HourFormat] 为 true，则使用 [HourFormat.HH] 格式化小时，而不是使用当前语言环境的默认格式。此值通常从 [MediaQueryData.alwaysUse24HourFormat] 传入，其行为因平台而异。
 
 ### formatYear
 
@@ -889,7 +889,7 @@ If [alwaysUse24HourFormat] is true, formats hour using [HourFormat.HH] rather th
 String formatYear(DateTime date)
 ```
 
-Full unabbreviated year format, e.g. 2017 rather than 17.
+完整的不缩写年份格式，例如 2017 而非 17。
 
 ### licensesPackageDetailText
 
@@ -897,7 +897,7 @@ Full unabbreviated year format, e.g. 2017 rather than 17.
 String licensesPackageDetailText(int licenseCount)
 ```
 
-Subtitle for a package in the [LicensePage] widget.
+[LicensePage] 组件中某个软件包的副标题。
 
 ### pageRowsInfoTitle
 
@@ -910,7 +910,7 @@ String pageRowsInfoTitle(
 )
 ```
 
-Title for the [PaginatedDataTable]'s row info footer.
+[PaginatedDataTable] 行信息页脚的标题。
 
 ### parseCompactDate
 
@@ -918,13 +918,13 @@ Title for the [PaginatedDataTable]'s row info footer.
 DateTime? parseCompactDate(String? inputString)
 ```
 
-Converts the given compact date formatted string into a [DateTime].
+将给定的紧凑日期格式字符串转换为 [DateTime]。
 
-The format of the string must be a valid compact date format for the given locale. If the text doesn't represent a valid date, `null` will be returned.
+该字符串的格式必须是给定语言环境下的有效紧凑日期格式。如果文本不表示有效日期，则返回 `null`。
 
-See also:
+另请参阅：
 
-- [formatCompactDate], which will convert a [DateTime] into a string in the compact format.
+- [formatCompactDate]，可将 [DateTime] 转换为紧凑格式的字符串。
 
 ### remainingTextFieldCharacterCount
 
@@ -932,7 +932,7 @@ See also:
 String remainingTextFieldCharacterCount(int remaining)
 ```
 
-The label for the [TextField]'s character counter.
+[TextField] 字符计数器的标签。
 
 ### scrimOnTapHint
 
@@ -940,7 +940,7 @@ The label for the [TextField]'s character counter.
 String scrimOnTapHint(String modalRouteContentName)
 ```
 
-Hint text announced when tapping on the scrim underneath the content of a modal route.
+点击模态路由内容下方遮罩层时播报的提示文本。
 
 ### selectedRowCountTitle
 
@@ -948,7 +948,7 @@ Hint text announced when tapping on the scrim underneath the content of a modal 
 String selectedRowCountTitle(int selectedRowCount)
 ```
 
-Title for the [PaginatedDataTable]'s selected row count header.
+[PaginatedDataTable] 已选中行数标题栏的标题。
 
 ### tabLabel
 
@@ -956,11 +956,11 @@ Title for the [PaginatedDataTable]'s selected row count header.
 String tabLabel({required int tabIndex, required int tabCount})
 ```
 
-The accessibility label used on a tab in a [TabBar].
+[TabBar] 中某个选项卡使用的无障碍标签。
 
-This message describes the index of the selected tab and how many tabs there are, e.g. 'Tab 1 of 2' in United States English.
+此消息描述所选选项卡的索引以及选项卡的总数，例如在美式英语中为"Tab 1 of 2"。
 
-`tabIndex` and `tabCount` must be greater than or equal to one.
+`tabIndex` 和 `tabCount` 必须大于或等于 1。
 
 ### timeOfDayFormat
 
@@ -970,6 +970,6 @@ TimeOfDayFormat timeOfDayFormat({
 })
 ```
 
-The format used to lay out the time picker.
+用于布局时间选择器的格式。
 
-The documentation for [TimeOfDayFormat] enum values provides details on each supported layout.
+[TimeOfDayFormat] 枚举值的文档提供了每种受支持布局的详细信息。

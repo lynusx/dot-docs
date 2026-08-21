@@ -3,9 +3,9 @@ title: ToggleButtonsTheme
 slug: ToggleButtonsTheme-class
 ---
 
-An inherited widget that defines color and border parameters for [ToggleButtons] in this widget's subtree.
+一个 InheritedWidget，为该组件子树中的 [ToggleButtons] 定义颜色和边框参数。
 
-Values specified here are used for [ToggleButtons] properties that are not given an explicit non-null value.
+此处指定的值会用于未显式赋予非空值的 [ToggleButtons] 属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const ToggleButtonsTheme({
 })
 ```
 
-Creates a toggle buttons theme that controls the color and border parameters for [ToggleButtons].
+创建一个切换按钮主题，用于控制 [ToggleButtons] 的颜色和边框参数。
 
 ## 静态方法
 
@@ -29,11 +29,11 @@ Creates a toggle buttons theme that controls the color and border parameters for
 ToggleButtonsThemeData of(BuildContext context)
 ```
 
-Retrieves the [ToggleButtonsThemeData] from the closest ancestor [ToggleButtonsTheme].
+从最近的祖先 [ToggleButtonsTheme] 获取 [ToggleButtonsThemeData]。
 
-If there is no enclosing [ToggleButtonsTheme] widget, then [ThemeData.toggleButtonsTheme] is used.
+如果没有包裹它的 [ToggleButtonsTheme] 组件，则使用 [ThemeData.toggleButtonsTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ToggleButtonsThemeData theme = ToggleButtonsTheme.of(context);
@@ -43,4 +43,4 @@ ToggleButtonsThemeData theme = ToggleButtonsTheme.of(context);
 
 ### data
 
-Specifies the color and border values for descendant [ToggleButtons] widgets.
+为后代 [ToggleButtons] 组件指定颜色和边框值。

@@ -3,17 +3,17 @@ title: PopupMenuThemeData
 slug: PopupMenuThemeData-class
 ---
 
-Defines the visual properties of the routes used to display popup menus as well as [PopupMenuItem] and [PopupMenuDivider] widgets.
+定义用于显示弹出菜单的路由、以及 [PopupMenuItem] 和 [PopupMenuDivider] 组件的视觉属性。
 
-Descendant widgets obtain the current [PopupMenuThemeData] object using [PopupMenuTheme.of]. Instances of [PopupMenuThemeData] can be customized with [PopupMenuThemeData.copyWith].
+后代组件通过 [PopupMenuTheme.of] 获取当前的 [PopupMenuThemeData] 对象。[PopupMenuThemeData] 的实例可以通过 [PopupMenuThemeData.copyWith] 进行自定义。
 
-Typically, a [PopupMenuThemeData] is specified as part of the overall [Theme] with [ThemeData.popupMenuTheme]. Otherwise, [PopupMenuTheme] can be used to configure its own widget subtree.
+通常，[PopupMenuThemeData] 会作为整体 [Theme] 的一部分通过 [ThemeData.popupMenuTheme] 指定。此外，也可以使用 [PopupMenuTheme] 为其自身的组件子树单独配置。
 
-All [PopupMenuThemeData] properties are `null` by default. If any of these properties are null, the popup menu will provide its own defaults.
+[PopupMenuThemeData] 的所有属性默认均为 `null`。如果其中任何属性为 null，弹出菜单会使用自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -37,7 +37,7 @@ const PopupMenuThemeData({
 })
 ```
 
-Creates the set of properties used to configure [PopupMenuTheme].
+创建用于配置 [PopupMenuTheme] 的一组属性。
 
 ## 静态方法
 
@@ -51,9 +51,9 @@ PopupMenuThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two popup menu themes.
+在两个弹出菜单主题之间进行线性插值。
 
-If both arguments are null, then null is returned.
+如果两个参数均为 null，则返回 null。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -61,63 +61,63 @@ If both arguments are null, then null is returned.
 
 ### color
 
-The background color of the popup menu.
+弹出菜单的背景颜色。
 
 ### elevation
 
-The elevation of the popup menu.
+弹出菜单的阴影高度（elevation）。
 
 ### enableFeedback
 
-If specified, defines the feedback property for [PopupMenuButton].
+如果指定，定义 [PopupMenuButton] 的反馈属性。
 
-If [PopupMenuButton.enableFeedback] is provided, [enableFeedback] is ignored.
+如果提供了 [PopupMenuButton.enableFeedback]，则忽略 [enableFeedback]。
 
 ### iconColor
 
-The color of the icon in the popup menu button.
+弹出菜单按钮中图标的颜色。
 
 ### iconSize
 
-The size of the icon in the popup menu button.
+弹出菜单按钮中图标的大小。
 
 ### labelTextStyle
 
-You can use this to specify a different style of the label when the popup menu item is enabled and disabled.
+可以用此属性为弹出菜单项在启用和禁用状态下指定不同的标签样式。
 
 ### menuPadding
 
-If specified, the padding of the popup menu.
+如果指定，表示弹出菜单的内边距。
 
-If [PopupMenuButton.menuPadding] is provided, [menuPadding] is ignored.
+如果提供了 [PopupMenuButton.menuPadding]，则忽略 [menuPadding]。
 
 ### mouseCursor
 
 {@macro material_ui.popupmenu.mouseCursor}
 
-If specified, overrides the default value of [PopupMenuItem.mouseCursor].
+如果指定，会覆盖 [PopupMenuItem.mouseCursor] 的默认值。
 
 ### position
 
-Whether the popup menu is positioned over or under the popup menu button.
+弹出菜单是位于弹出菜单按钮的上方还是下方。
 
-When not set, the position defaults to [PopupMenuPosition.over] which makes the popup menu appear directly over the button that was used to create it.
+如果未设置，位置默认使用 [PopupMenuPosition.over]，使弹出菜单直接显示在用于创建它的按钮上方。
 
 ### shadowColor
 
-The color used to paint shadow below the popup menu.
+用于绘制弹出菜单下方阴影的颜色。
 
 ### shape
 
-The shape of the popup menu.
+弹出菜单的形状。
 
 ### surfaceTintColor
 
-The color used as an overlay on [color] of the popup menu.
+用作弹出菜单 [color] 之上叠加层的颜色。
 
 ### textStyle
 
-The text style of items in the popup menu.
+弹出菜单中菜单项的文本样式。
 
 ## 实例方法
 
@@ -141,4 +141,4 @@ PopupMenuThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的一个副本，并用给定的新值替换指定字段。

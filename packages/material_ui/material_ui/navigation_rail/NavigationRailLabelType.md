@@ -3,9 +3,9 @@ title: NavigationRailLabelType
 slug: NavigationRailLabelType-enum
 ---
 
-Defines the behavior of the labels of a [NavigationRail].
+定义 [NavigationRail] 标签的显示行为。
 
-See also:
+另请参阅：
 
 - [NavigationRail]
 
@@ -13,14 +13,14 @@ See also:
 
 ### none
 
-Only the [NavigationRailDestination]s are shown.
+只显示 [NavigationRailDestination]，不显示标签。
 
 ### selected
 
-Only the selected [NavigationRailDestination] will show its label.
+只有选中的 [NavigationRailDestination] 会显示其标签。
 
-The label will animate in and out as new [NavigationRailDestination]s are selected.
+当选中新的 [NavigationRailDestination] 时，标签会以动画方式显示或隐藏。
 
 ### all
 
-All [NavigationRailDestination]s will show their label.
+所有 [NavigationRailDestination] 都会显示其标签。

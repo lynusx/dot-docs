@@ -12,8 +12,8 @@ typedef SelectableDayForRangePredicate =
     )
 ```
 
-Signature for predicating enabled dates in date range pickers.
+用于在日期范围选择器中判定日期是否可选的函数签名。
 
-The [selectedStartDay] and [selectedEndDay] are the currently selected start and end dates of a date range, which conditionally enables or disables each date in the picker based on the user selection. (Example: in a hostel's room selection, you are not able to select the end date after the next non-selectable day).
+[selectedStartDay] 和 [selectedEndDay] 分别是日期范围当前选中的起始日期和结束日期,可根据用户的选择,有条件地启用或禁用选择器中的每个日期。(例如:在旅舍的房间选择场景中,一旦选定起始日期,就无法在下一个不可选日期之后再选择结束日期)。
 
-See [showDateRangePicker], which has a [SelectableDayForRangePredicate] parameter used to specify allowable days in the date range picker.
+参见 [showDateRangePicker],它有一个 [SelectableDayForRangePredicate] 参数,用于指定日期范围选择器中允许选择的日期。

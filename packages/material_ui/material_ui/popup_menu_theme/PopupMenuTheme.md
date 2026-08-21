@@ -3,9 +3,9 @@ title: PopupMenuTheme
 slug: PopupMenuTheme-class
 ---
 
-An inherited widget that defines the configuration for popup menus in this widget's subtree.
+一个继承型组件，用于定义此组件子树中弹出菜单的配置。
 
-Values specified here are used for popup menu properties that are not given an explicit non-null value.
+此处指定的值将用于未显式赋予非空值的弹出菜单属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const PopupMenuTheme({
 })
 ```
 
-Creates a popup menu theme that controls the configurations for popup menus in its widget subtree.
+创建一个弹出菜单主题，用于控制其组件子树中弹出菜单的配置。
 
 ## 静态方法
 
@@ -29,9 +29,9 @@ Creates a popup menu theme that controls the configurations for popup menus in i
 PopupMenuThemeData of(BuildContext context)
 ```
 
-The closest instance of this class's [data] value that encloses the given context. If there is no ancestor, it returns [ThemeData.popupMenuTheme]. Applications can assume that the returned value will not be null.
+返回包含给定上下文的最近一个此类实例的 [data] 值。如果没有祖先节点，则返回 [ThemeData.popupMenuTheme]。应用程序可以假定返回值不会为 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 PopupMenuThemeData theme = PopupMenuTheme.of(context);
@@ -41,4 +41,4 @@ PopupMenuThemeData theme = PopupMenuTheme.of(context);
 
 ### data
 
-The properties for descendant popup menu widgets.
+后代弹出菜单组件所使用的属性。

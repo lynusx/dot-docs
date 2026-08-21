@@ -3,7 +3,7 @@ title: MaterialLocalizationHi
 slug: MaterialLocalizationHi-class
 ---
 
-The translations for Hindi (`hi`).
+印地语（`hi`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationHi({
 })
 ```
 
-Create an instance of the translation bundle for Hindi.
+创建印地语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

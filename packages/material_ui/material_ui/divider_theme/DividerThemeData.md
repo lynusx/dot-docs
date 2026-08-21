@@ -3,17 +3,17 @@ title: DividerThemeData
 slug: DividerThemeData-class
 ---
 
-Defines the visual properties of [Divider], [VerticalDivider], dividers between [ListTile]s, and dividers between rows in [DataTable]s.
+定义 [Divider]、[VerticalDivider]、[ListTile] 之间的分隔线以及 [DataTable] 行之间分隔线的视觉属性。
 
-Descendant widgets obtain the current [DividerThemeData] object using [DividerTheme.of]. Instances of [DividerThemeData] can be customized with [DividerThemeData.copyWith].
+后代组件通过 [DividerTheme.of] 获取当前的 [DividerThemeData] 对象。可以使用 [DividerThemeData.copyWith] 自定义 [DividerThemeData] 实例。
 
-Typically a [DividerThemeData] is specified as part of the overall [Theme] with [ThemeData.dividerTheme].
+通常，[DividerThemeData] 会作为整体 [Theme] 的一部分，通过 [ThemeData.dividerTheme] 指定。
 
-All [DividerThemeData] properties are `null` by default. When null, the widgets will provide their own defaults.
+[DividerThemeData] 的所有属性默认均为 `null`。当属性为 null 时，各组件会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -30,7 +30,7 @@ const DividerThemeData({
 })
 ```
 
-Creates a theme that can be used for [DividerTheme] or [ThemeData.dividerTheme].
+创建一个可用于 [DividerTheme] 或 [ThemeData.dividerTheme] 的主题。
 
 ## 静态方法
 
@@ -44,7 +44,7 @@ DividerThemeData lerp(
 )
 ```
 
-Linearly interpolate between two Divider themes.
+在两个 Divider 主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -52,31 +52,31 @@ Linearly interpolate between two Divider themes.
 
 ### color
 
-The color of [Divider]s and [VerticalDivider]s, also used between [ListTile]s, between rows in [DataTable]s, and so forth.
+[Divider] 和 [VerticalDivider] 的颜色，也用于 [ListTile] 之间、[DataTable] 行之间等场景的分隔线。
 
 ### endIndent
 
-The amount of empty space at the trailing edge of [Divider] or bottom edge of [VerticalDivider].
+[Divider] 尾部边缘或 [VerticalDivider] 底部边缘的空白区域大小。
 
 ### indent
 
-The amount of empty space at the leading edge of [Divider] or top edge of [VerticalDivider].
+[Divider] 前导边缘或 [VerticalDivider] 顶部边缘的空白区域大小。
 
 ### radius
 
-The border radius applied to the [Divider] or [VerticalDivider].
+应用于 [Divider] 或 [VerticalDivider] 的边框圆角半径。
 
-If non-null, this radius will be used to round the corners of the divider.
+如果不为 null，此半径将用于圆化分隔线的角。
 
 ### space
 
-The [Divider]'s height or the [VerticalDivider]'s width.
+[Divider] 的高度或 [VerticalDivider] 的宽度。
 
-This represents the amount of horizontal or vertical space the divider takes up.
+表示分隔线所占据的水平或垂直空间大小。
 
 ### thickness
 
-The thickness of the line drawn within the divider.
+分隔线内绘制线条的粗细。
 
 ## 实例方法
 
@@ -93,4 +93,4 @@ DividerThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。

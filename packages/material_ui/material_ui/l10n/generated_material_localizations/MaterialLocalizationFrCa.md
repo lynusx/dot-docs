@@ -3,7 +3,7 @@ title: MaterialLocalizationFrCa
 slug: MaterialLocalizationFrCa-class
 ---
 
-The translations for French, as used in Canada (`fr_CA`).
+法语（加拿大使用）（`fr_CA`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationFrCa({
 })
 ```
 
-Create an instance of the translation bundle for French, as used in Canada.
+创建法语（加拿大使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

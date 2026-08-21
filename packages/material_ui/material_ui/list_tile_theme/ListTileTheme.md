@@ -3,11 +3,11 @@ title: ListTileTheme
 slug: ListTileTheme-class
 ---
 
-An inherited widget that defines color and style parameters for [ListTile]s in this widget's subtree.
+一个继承组件（inherited widget），用于为其组件子树中的 [ListTile] 定义颜色和样式参数。
 
-Values specified here are used for [ListTile] properties that are not given an explicit non-null value.
+此处指定的值会用于 [ListTile] 未显式指定非空值的属性。
 
-The [Drawer] widget specifies a tile theme for its children which sets [style] to [ListTileStyle.drawer].
+[Drawer] 组件为其子组件指定了一个 tile 主题，将 [style] 设为 [ListTileStyle.drawer]。
 
 ## 构造函数
 
@@ -36,9 +36,9 @@ const ListTileTheme({
 })
 ```
 
-Creates a list tile theme that defines the color and style parameters for descendant [ListTile]s.
+创建一个 list tile 主题，用于定义后代 [ListTile] 的颜色和样式参数。
 
-Only the [data] parameter should be used. The other parameters are redundant (are now obsolete) and will be deprecated in a future update.
+应该只使用 [data] 参数。其他参数是多余的（现已过时），将在未来版本中被废弃。
 
 ## 静态方法
 
@@ -73,7 +73,7 @@ Widget merge({
 })
 ```
 
-Creates a list tile theme that controls the color and style parameters for [ListTile]s, and merges in the current list tile theme, if any.
+创建一个 list tile 主题，用于控制 [ListTile] 的颜色和样式参数，并与当前的 list tile 主题（如果有）合并。
 
 ### of
 
@@ -81,11 +81,11 @@ Creates a list tile theme that controls the color and style parameters for [List
 ListTileThemeData of(BuildContext context)
 ```
 
-The [data] property of the closest instance of this class that encloses the given context.
+包含给定 context 的最近实例的 [data] 属性。
 
-If there is no enclosing [ListTileTheme] widget, then [ThemeData.listTileTheme] is used (see [Theme.of]).
+如果没有外层的 [ListTileTheme] 组件，则使用 [ThemeData.listTileTheme]（参见 [Theme.of]）。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ListTileThemeData theme = ListTileTheme.of(context);
@@ -96,102 +96,102 @@ ListTileThemeData theme = ListTileTheme.of(context);
 ### contentPadding
 
 no setter
-Overrides the default value of [ListTile.contentPadding].
+覆盖 [ListTile.contentPadding] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.contentPadding] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.contentPadding] 属性。
 
 ### controlAffinity
 
 no setter
-Overrides the default value of [CheckboxListTile.controlAffinity] or [ExpansionTile.controlAffinity] or [SwitchListTile.controlAffinity] or [RadioListTile.controlAffinity]
+覆盖 [CheckboxListTile.controlAffinity]、[ExpansionTile.controlAffinity]、[SwitchListTile.controlAffinity] 或 [RadioListTile.controlAffinity] 的默认值。
 
-This property is obsolete: please use the [ListTileThemeData.controlAffinity] property instead.
+此属性已过时：请改用 [ListTileThemeData.controlAffinity] 属性。
 
 ### data
 
 no setter
-The configuration of this theme.
+此主题的配置。
 
 ### dense
 
 no setter
-Overrides the default value of [ListTile.dense].
+覆盖 [ListTile.dense] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.dense] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.dense] 属性。
 
 ### enableFeedback
 
 no setter
-Overrides the default value of [ListTile.enableFeedback].
+覆盖 [ListTile.enableFeedback] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.enableFeedback] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.enableFeedback] 属性。
 
 ### horizontalTitleGap
 
 no setter
-Overrides the default value of [ListTile.horizontalTitleGap].
+覆盖 [ListTile.horizontalTitleGap] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.horizontalTitleGap] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.horizontalTitleGap] 属性。
 
 ### iconColor
 
 no setter
-Overrides the default value of [ListTile.iconColor].
+覆盖 [ListTile.iconColor] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.iconColor] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.iconColor] 属性。
 
 ### minLeadingWidth
 
 no setter
-Overrides the default value of [ListTile.minLeadingWidth].
+覆盖 [ListTile.minLeadingWidth] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.minLeadingWidth] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.minLeadingWidth] 属性。
 
 ### minVerticalPadding
 
 no setter
-Overrides the default value of [ListTile.minVerticalPadding].
+覆盖 [ListTile.minVerticalPadding] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.minVerticalPadding] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.minVerticalPadding] 属性。
 
 ### selectedColor
 
 no setter
-Overrides the default value of [ListTile.selectedColor].
+覆盖 [ListTile.selectedColor] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.selectedColor] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.selectedColor] 属性。
 
 ### selectedTileColor
 
 no setter
-Overrides the default value of [ListTile.selectedTileColor].
+覆盖 [ListTile.selectedTileColor] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.selectedTileColor] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.selectedTileColor] 属性。
 
 ### shape
 
 no setter
-Overrides the default value of [ListTile.shape].
+覆盖 [ListTile.shape] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.shape] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.shape] 属性。
 
 ### style
 
 no setter
-Overrides the default value of [ListTile.style].
+覆盖 [ListTile.style] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.style] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.style] 属性。
 
 ### textColor
 
 no setter
-Overrides the default value of [ListTile.textColor].
+覆盖 [ListTile.textColor] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.textColor] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.textColor] 属性。
 
 ### tileColor
 
 no setter
-Overrides the default value of [ListTile.tileColor].
+覆盖 [ListTile.tileColor] 的默认值。
 
-This property is obsolete: please use the [data] [ListTileThemeData.tileColor] property instead.
+此属性已过时：请改用 [data] 中的 [ListTileThemeData.tileColor] 属性。

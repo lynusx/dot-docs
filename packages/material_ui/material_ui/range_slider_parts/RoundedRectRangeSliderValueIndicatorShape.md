@@ -3,20 +3,20 @@ title: RoundedRectRangeSliderValueIndicatorShape
 slug: RoundedRectRangeSliderValueIndicatorShape-class
 ---
 
-The rounded rectangle shape of a [RangeSlider]'s value indicators.
+[RangeSlider] 值指示器的圆角矩形形状。
 
-If the [SliderThemeData.valueIndicatorColor] is null, then the shape uses the [ColorScheme.inverseSurface] color to draw the value indicator.
+如果 [SliderThemeData.valueIndicatorColor] 为 null，则该形状会使用 [ColorScheme.inverseSurface] 颜色绘制值指示器。
 
-If the [SliderThemeData.valueIndicatorTextStyle] is null, then the indicator label text style defaults to [TextTheme.labelMedium] with the color set to [ColorScheme.onInverseSurface]. If the [ThemeData.useMaterial3] is set to false, then the indicator label text style defaults to [TextTheme.bodyLarge] with the color set to [ColorScheme.onInverseSurface].
+如果 [SliderThemeData.valueIndicatorTextStyle] 为 null，则指示器标签文本样式默认使用 [TextTheme.labelMedium]，颜色设置为 [ColorScheme.onInverseSurface]。如果 [ThemeData.useMaterial3] 设置为 false，则指示器标签文本样式默认使用 [TextTheme.bodyLarge]，颜色设置为 [ColorScheme.onInverseSurface]。
 
-If the [SliderThemeData.valueIndicatorStrokeColor] is provided, then the value indicator is drawn with a stroke border with the color provided.
+如果提供了 [SliderThemeData.valueIndicatorStrokeColor]，则值指示器会使用所提供的颜色绘制描边边框。
 
-If [ThemeData.useMaterial3] is true and [RangeSlider.year2023] is false, then the [RangeSlider] will use [RoundedRectRangeSliderValueIndicatorShape] as the default value indicators shape.
+如果 [ThemeData.useMaterial3] 为 true 且 [RangeSlider.year2023] 为 false，则 [RangeSlider] 会使用 [RoundedRectRangeSliderValueIndicatorShape] 作为默认的值指示器形状。
 
-See also:
+另请参阅：
 
-- [RangeSlider], which includes value indicators defined by this shape.
-- [SliderTheme], which can be used to configure the range slider value indicators of all range sliders in a widget subtree.
+- [RangeSlider]，其中包含此形状所定义的值指示器。
+- [SliderTheme]，可用于配置组件子树中所有 range slider 的值指示器。
 
 ## 构造函数
 
@@ -26,4 +26,4 @@ See also:
 const RoundedRectRangeSliderValueIndicatorShape()
 ```
 
-Create range slider value indicators that resembles a rounded rectangle.
+创建外观类似圆角矩形的 range slider 值指示器。

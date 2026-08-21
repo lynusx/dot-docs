@@ -3,7 +3,7 @@ title: MaterialLocalizationHe
 slug: MaterialLocalizationHe-class
 ---
 
-The translations for Hebrew (`he`).
+希伯来语（`he`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationHe({
 })
 ```
 
-Create an instance of the translation bundle for Hebrew.
+创建希伯来语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

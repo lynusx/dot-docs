@@ -3,7 +3,7 @@ title: MaterialLocalizationEnSg
 slug: MaterialLocalizationEnSg-class
 ---
 
-The translations for English, as used in Singapore (`en_SG`).
+英语（新加坡使用）（`en_SG`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEnSg({
 })
 ```
 
-Create an instance of the translation bundle for English, as used in Singapore.
+创建英语（新加坡使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

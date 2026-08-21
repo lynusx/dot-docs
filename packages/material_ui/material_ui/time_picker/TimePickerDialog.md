@@ -3,11 +3,11 @@ title: TimePickerDialog
 slug: TimePickerDialog-class
 ---
 
-A Material Design time picker designed to appear inside a popup dialog.
+一个设计用于在弹出对话框内显示的 Material Design 时间选择器。
 
-Pass this widget to [showDialog]. The value returned by [showDialog] is the selected [TimeOfDay] if the user taps the "OK" button, or null if the user taps the "CANCEL" button. The selected time is reported by calling [Navigator.pop].
+将此组件传给 [showDialog]。如果用户点击"确定"按钮，[showDialog] 返回的值就是选中的 [TimeOfDay]；如果用户点击"取消"按钮，则返回 null。选中的时间通过调用 [Navigator.pop] 上报。
 
-Use [showTimePicker] to show a dialog already containing a [TimePickerDialog].
+使用 [showTimePicker] 显示一个已经包含 [TimePickerDialog] 的对话框。
 
 ## 构造函数
 
@@ -33,75 +33,75 @@ const TimePickerDialog({
 })
 ```
 
-Creates a Material Design time picker.
+创建一个 Material Design 时间选择器。
 
 ## 实例属性
 
 ### cancelText
 
-Optionally provide your own text for the cancel button.
+可选，为取消按钮提供自定义文本。
 
-If null, the button uses [MaterialLocalizations.cancelButtonLabel].
+如果为 null，该按钮使用 [MaterialLocalizations.cancelButtonLabel]。
 
 ### confirmText
 
-Optionally provide your own text for the confirm button.
+可选，为确认按钮提供自定义文本。
 
-If null, the button uses [MaterialLocalizations.okButtonLabel].
+如果为 null，该按钮使用 [MaterialLocalizations.okButtonLabel]。
 
 ### emptyInitialInput
 
-If true and entry mode is [TimePickerEntryMode.input], the hour and minute fields will be empty on start instead of pre-filled with [initialTime].
+如果为 true 且输入模式为 [TimePickerEntryMode.input]，则小时和分钟字段在启动时为空，而不是预先填充 [initialTime]。
 
-Has no effect in dial mode.
+在表盘模式下不起作用。
 
 ### errorInvalidText
 
-Optionally provide your own validation error text.
+可选，提供自定义的校验错误文本。
 
 ### helpText
 
-Optionally provide your own help text to the header of the time picker.
+可选，为时间选择器的头部提供自定义帮助文本。
 
 ### hourLabelText
 
-Optionally provide your own hour label text.
+可选，提供自定义的小时标签文本。
 
 ### initialEntryMode
 
-The entry mode for the picker. Whether it's text input or a dial.
+选择器的输入模式：文本输入或表盘。
 
 ### initialTime
 
-The time initially selected when the dialog is shown.
+对话框显示时最初选中的时间。
 
 ### minuteLabelText
 
-Optionally provide your own minute label text.
+可选，提供自定义的分钟标签文本。
 
 ### onEntryModeChanged
 
-Callback called when the selected entry mode is changed.
+选中的输入模式发生变化时调用的回调。
 
 ### orientation
 
-The optional [orientation] parameter sets the [Orientation] to use when displaying the dialog.
+可选的 [orientation] 参数，用于设置显示对话框时使用的 [Orientation]。
 
-By default, the orientation is derived from the [MediaQueryData.size] of the ambient [MediaQuery]. If the aspect of the size is tall, then [Orientation.portrait] is used, if the size is wide, then [Orientation.landscape] is used.
+默认情况下，方向是根据环境 [MediaQuery] 的 [MediaQueryData.size] 推导得出的：如果尺寸偏高，则使用 [Orientation.portrait]；如果尺寸偏宽，则使用 [Orientation.landscape]。
 
-Use this parameter to override the default and force the dialog to appear in either portrait or landscape mode regardless of the aspect of the [MediaQueryData.size].
+使用此参数可以覆盖默认设置，强制对话框以纵向或横向模式显示，而不论 [MediaQueryData.size] 的宽高比如何。
 
 ### restorationId
 
-Restoration ID to save and restore the state of the [TimePickerDialog].
+用于保存和恢复 [TimePickerDialog] 状态的恢复 ID。
 
-If it is non-null, the time picker will persist and restore the dialog's state.
+如果非 null，时间选择器会持久化并恢复对话框的状态。
 
-The state of this widget is persisted in a [RestorationBucket] claimed from the surrounding [RestorationScope] using the provided restoration ID.
+此组件的状态会保存在从周围 [RestorationScope] 中、使用所提供恢复 ID 获取的 [RestorationBucket] 里。
 
-See also:
+另请参阅：
 
-- [RestorationManager], which explains how state restoration works in Flutter.
+- [RestorationManager]，解释 Flutter 中状态恢复机制的工作原理。
 
 ### switchToInputEntryModeIcon
 

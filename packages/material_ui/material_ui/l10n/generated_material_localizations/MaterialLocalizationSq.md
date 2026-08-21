@@ -3,7 +3,7 @@ title: MaterialLocalizationSq
 slug: MaterialLocalizationSq-class
 ---
 
-The translations for Albanian (`sq`).
+阿尔巴尼亚语（`sq`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSq({
 })
 ```
 
-Create an instance of the translation bundle for Albanian.
+创建阿尔巴尼亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

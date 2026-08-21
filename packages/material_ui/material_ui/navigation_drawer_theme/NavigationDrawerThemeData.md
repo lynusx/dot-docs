@@ -3,17 +3,17 @@ title: NavigationDrawerThemeData
 slug: NavigationDrawerThemeData-class
 ---
 
-Defines default property values for descendant [NavigationDrawer] widgets.
+为后代 [NavigationDrawer] 组件定义默认属性值。
 
-Descendant widgets obtain the current [NavigationDrawerThemeData] object using [NavigationDrawerTheme.of]. Instances of [NavigationDrawerThemeData] can be customized with [NavigationDrawerThemeData.copyWith].
+后代组件通过 [NavigationDrawerTheme.of] 获取当前的 [NavigationDrawerThemeData] 对象。可以使用 [NavigationDrawerThemeData.copyWith] 自定义 [NavigationDrawerThemeData] 实例。
 
-Typically a [NavigationDrawerThemeData] is specified as part of the overall [Theme] with [ThemeData.navigationDrawerTheme]. Alternatively, a [NavigationDrawerTheme] inherited widget can be used to theme [NavigationDrawer]s in a subtree of widgets.
+通常通过 [ThemeData.navigationDrawerTheme] 将 [NavigationDrawerThemeData] 指定为整体 [Theme] 的一部分。也可以使用继承组件 [NavigationDrawerTheme] 为组件子树中的 [NavigationDrawer] 设置主题。
 
-All [NavigationDrawerThemeData] properties are `null` by default. When null, the [NavigationDrawer] will provide its own defaults based on the overall [Theme]'s textTheme and colorScheme. See the individual [NavigationDrawer] properties for details.
+所有 [NavigationDrawerThemeData] 属性默认都为 `null`。当为 null 时,[NavigationDrawer] 将根据整体 [Theme] 的 textTheme 和 colorScheme 提供自己的默认值。详情请参见各个 [NavigationDrawer] 属性。
 
-See also:
+另请参阅:
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData],描述应用整体主题信息。
 
 ## 构造函数
 
@@ -34,7 +34,7 @@ const NavigationDrawerThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.navigationDrawerTheme] and [NavigationDrawerTheme].
+创建一个可用于 [ThemeData.navigationDrawerTheme] 和 [NavigationDrawerTheme] 的主题。
 
 ## 静态方法
 
@@ -48,9 +48,9 @@ NavigationDrawerThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two navigation rail themes.
+在两个导航栏主题之间进行线性插值。
 
-If both arguments are null then null is returned.
+如果两个参数都为 null,则返回 null。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -58,47 +58,47 @@ If both arguments are null then null is returned.
 
 ### backgroundColor
 
-Overrides the default value of [NavigationDrawer.backgroundColor].
+覆盖 [NavigationDrawer.backgroundColor] 的默认值。
 
 ### elevation
 
-Overrides the default value of [NavigationDrawer.elevation].
+覆盖 [NavigationDrawer.elevation] 的默认值。
 
 ### iconTheme
 
-The theme to merge with the default icon theme for [NavigationDestination] icons.
+与 [NavigationDestination] 图标默认图标主题合并的主题。
 
-You can use this to specify a different icon theme when the icon is selected.
+可用它在图标被选中时指定不同的图标主题。
 
 ### indicatorColor
 
-Overrides the default value of [NavigationDrawer]'s selection indicator.
+覆盖 [NavigationDrawer] 选中指示器的默认值。
 
 ### indicatorShape
 
-Overrides the default shape of the [NavigationDrawer]'s selection indicator.
+覆盖 [NavigationDrawer] 选中指示器的默认形状。
 
 ### indicatorSize
 
-Overrides the default size of the [NavigationDrawer]'s selection indicator.
+覆盖 [NavigationDrawer] 选中指示器的默认尺寸。
 
 ### labelTextStyle
 
-The style to merge with the default text style for [NavigationDestination] labels.
+与 [NavigationDestination] 标签默认文本样式合并的样式。
 
-You can use this to specify a different style when the label is selected.
+可用它在标签被选中时指定不同的样式。
 
 ### shadowColor
 
-Overrides the default value of [NavigationDrawer.shadowColor].
+覆盖 [NavigationDrawer.shadowColor] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value of [NavigationDrawer.surfaceTintColor].
+覆盖 [NavigationDrawer.surfaceTintColor] 的默认值。
 
 ### tileHeight
 
-Overrides the default height of [NavigationDrawerDestination].
+覆盖 [NavigationDrawerDestination] 的默认高度。
 
 ## 实例方法
 
@@ -119,4 +119,4 @@ NavigationDrawerThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本,并将给定字段替换为新值。

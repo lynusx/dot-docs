@@ -3,16 +3,16 @@ title: AnimatedTheme
 slug: AnimatedTheme-class
 ---
 
-Animated version of [Theme] which automatically transitions the colors, etc, over a given duration whenever the given theme changes.
+[Theme] 的动画版本，每当给定主题发生变化时，会在指定时长内自动过渡颜色等属性。
 
-Here's an illustration of what using this widget looks like, using a [curve] of [Curves.elasticInOut].
+下面展示了使用此组件（并将 [curve] 设置为 [Curves.elasticInOut]）时的效果。
 {@animation 250 266 https://flutter.github.io/assets-for-api-docs/assets/widgets/animated_theme.mp4}
 
-See also:
+另请参阅：
 
-- [Theme], which [AnimatedTheme] uses to actually apply the interpolated theme.
-- [ThemeData], which describes the actual configuration of a theme.
-- [MaterialApp], which includes an [AnimatedTheme] widget configured via the [MaterialApp.theme] argument.
+- [Theme]，[AnimatedTheme] 借助它来实际应用插值后的主题。
+- [ThemeData]，描述了主题的实际配置。
+- [MaterialApp]，包含一个通过 [MaterialApp.theme] 参数配置的 [AnimatedTheme] 组件。
 
 ## 构造函数
 
@@ -29,18 +29,18 @@ const AnimatedTheme({
 })
 ```
 
-Creates an animated theme.
+创建一个动画主题。
 
-By default, the theme transition uses a linear curve.
+默认情况下，主题过渡使用线性曲线。
 
 ## 实例属性
 
 ### child
 
-The widget below this widget in the tree.
+组件树中位于此组件下方的组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### data
 
-Specifies the color and typography values for descendant widgets.
+为后代组件指定颜色和排版取值。

@@ -3,37 +3,37 @@ title: Colors
 slug: Colors-class
 ---
 
-[Color] and [ColorSwatch] constants which represent Material design's [color palette](https://material.io/design/color/).
+[Color] 与 [ColorSwatch] 常量，用于表示 Material Design 的[配色方案](https://material.io/design/color/)。
 
-Instead of using an absolute color from these palettes, consider using [Theme.of] to obtain the local [ThemeData.colorScheme], which defines the colors that most of the Material components use by default.
+与其直接使用这些色板中的绝对颜色值，不如考虑使用 [Theme.of] 获取本地的 [ThemeData.colorScheme]，它定义了大多数 Material 组件默认使用的颜色。
 
-Most swatches have colors from 100 to 900 in increments of one hundred, plus the color 50. The smaller the number, the more pale the color. The greater the number, the darker the color. The accent swatches (e.g. [redAccent]) only have the values 100, 200, 400, and 700.
+大多数色板包含从 100 到 900、以 100 为增量的颜色，再加上颜色 50。数字越小，颜色越浅；数字越大，颜色越深。强调色板（如 [redAccent]）只有 100、200、400 和 700 这四个取值。
 
-In addition, a series of blacks and whites with common opacities are available. For example, [black54] is a pure black with 54% opacity.
+此外，还提供了一系列具有常见不透明度的黑色和白色。例如，[black54] 是不透明度为 54% 的纯黑色。
 
 <callout-box>
 
-To select a specific color from one of the swatches, index into the swatch using an integer for the specific color desired, as follows:
+要从某个色板中选取特定颜色，可以使用整数索引到该色板中所需的具体颜色，如下所示：
 
 ```dart
-Color selection = Colors.green[400]!; // Selects a mid-range green.
+Color selection = Colors.green[400]!; // 选取一种中等亮度的绿色。
 ```
 
 </callout-box>
 
 <callout-box>
 
-Each [ColorSwatch] constant is a color and can used directly. For example:
+每个 [ColorSwatch] 常量本身就是一个颜色，可以直接使用。例如：
 
 ```dart
 Container(
-  color: Colors.blue, // same as Colors.blue[500] or Colors.blue.shade500
+  color: Colors.blue, // 等同于 Colors.blue[500] 或 Colors.blue.shade500
 )
 ```
 
 </callout-box>
 
-## Color palettes
+## 颜色色板
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.pink.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.pinkAccent.png)
 
@@ -73,27 +73,27 @@ Container(
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.grey.png)
 
-## Blacks and whites
+## 黑与白
 
-These colors are identified by their transparency. The low transparency levels (e.g. [Colors.white12] and [Colors.white10]) are very hard to see and should be avoided in general. They are intended for very subtle effects.
+这些颜色通过透明度来区分。透明度较低的级别（如 [Colors.white12] 和 [Colors.white10]）很难看清，一般应避免使用，它们仅用于非常细微的视觉效果。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blacks.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-The [Colors.transparent] color isn't shown here because it is entirely invisible!
+[Colors.transparent] 颜色未在此展示，因为它完全不可见！
 
-See also:
+另请参阅：
 
-- Cookbook: [Use themes to share colors and font styles](https://docs.flutter.dev/cookbook/design/themes)
+- Cookbook：[使用主题共享颜色和字体样式](https://docs.flutter.dev/cookbook/design/themes)
 
 ## 静态属性
 
 ### accents
 
-The Material Design accent color swatches.
+Material Design 强调色的色板集合。
 
 ### amber
 
-The amber primary color and swatch.
+amber 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.amber.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.amberAccent.png)
 
@@ -112,15 +112,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [amberAccent], the corresponding accent colors.
-- [yellow] and [orange], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [amberAccent]，对应的强调色。
+- [yellow] 和 [orange]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### amberAccent
 
-The amber accent color and swatch.
+amber 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.amber.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.amberAccent.png)
 
@@ -139,103 +139,103 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [amber], the corresponding primary colors.
-- [yellowAccent] and [orangeAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [amber]，对应的主要颜色。
+- [yellowAccent] 和 [orangeAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### black
 
-Completely opaque black.
+完全不透明的黑色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blacks.png)
 
-See also:
+另请参阅：
 
-- [black87], [black54], [black45], [black38], [black26], [black12], which are variants on this color but with different opacities.
-- [white], a solid white color.
-- [transparent], a fully-transparent color.
+- [black87]、[black54]、[black45]、[black38]、[black26]、[black12]，是该颜色不同不透明度的变体。
+- [white]，纯白色。
+- [transparent]，完全透明的颜色。
 
 ### black12
 
-Black with 12% opacity.
+不透明度为 12% 的黑色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blacks.png)
 
-Used for the background of disabled raised buttons in light themes.
+用于浅色主题下禁用状态的凸起按钮的背景。
 
-See also:
+另请参阅：
 
-- [black], [black87], [black54], [black45], [black38], [black26], which are variants on this color but with different opacities.
+- [black]、[black87]、[black54]、[black45]、[black38]、[black26]，是该颜色不同不透明度的变体。
 
 ### black26
 
-Black with 26% opacity.
+不透明度为 26% 的黑色。
 
-Used for disabled radio buttons and the text of disabled flat buttons in light themes.
+用于浅色主题下禁用状态的单选按钮，以及禁用状态扁平按钮的文本。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blacks.png)
 
-See also:
+另请参阅：
 
-- [ThemeData.disabledColor], which uses this color by default in light themes.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [black], [black87], [black54], [black45], [black38], [black12], which are variants on this color but with different opacities.
+- [ThemeData.disabledColor]，在浅色主题中默认使用此颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [black]、[black87]、[black54]、[black45]、[black38]、[black12]，是该颜色不同不透明度的变体。
 
 ### black38
 
-Black with 38% opacity.
+不透明度为 38% 的黑色。
 
-For light themes, i.e. when the Theme's [ThemeData.brightness] is [Brightness.light], this color is used for disabled icons and for placeholder text in [DataTable].
+对于浅色主题，即 Theme 的 [ThemeData.brightness] 为 [Brightness.light] 时，此颜色用于禁用状态的图标以及 [DataTable] 中的占位文本。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blacks.png)
 
-See also:
+另请参阅：
 
-- [black], [black87], [black54], [black45], [black26], [black12], which are variants on this color but with different opacities.
+- [black]、[black87]、[black54]、[black45]、[black26]、[black12]，是该颜色不同不透明度的变体。
 
 ### black45
 
-Black with 45% opacity.
+不透明度为 45% 的黑色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blacks.png)
 
-See also:
+另请参阅：
 
-- [black], [black87], [black54], [black38], [black26], [black12], which are variants on this color but with different opacities.
+- [black]、[black87]、[black54]、[black38]、[black26]、[black12]，是该颜色不同不透明度的变体。
 
 ### black54
 
-Black with 54% opacity.
+不透明度为 54% 的黑色。
 
-This is a color commonly used for headings in light themes. It's also used as the mask color behind dialogs.
+此颜色常用于浅色主题中的标题，也用作对话框背后的遮罩颜色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blacks.png)
 
-See also:
+另请参阅：
 
-- [Typography.black], which uses this color for its text styles.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [black], [black87], [black45], [black38], [black26], [black12], which are variants on this color but with different opacities.
+- [Typography.black]，其文本样式使用此颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [black]、[black87]、[black45]、[black38]、[black26]、[black12]，是该颜色不同不透明度的变体。
 
 ### black87
 
-Black with 87% opacity.
+不透明度为 87% 的黑色。
 
-This is a good contrasting color for text in light themes.
+此颜色是浅色主题下文本的良好对比色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blacks.png)
 
-See also:
+另请参阅：
 
-- [Typography.black], which uses this color for its text styles.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [black], [black54], [black45], [black38], [black26], [black12], which are variants on this color but with different opacities.
+- [Typography.black]，其文本样式使用此颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [black]、[black54]、[black45]、[black38]、[black26]、[black12]，是该颜色不同不透明度的变体。
 
 ### blue
 
-The blue primary color and swatch.
+blue 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blue.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blueAccent.png)
 
@@ -256,15 +256,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [blueAccent], the corresponding accent colors.
-- [indigo], [lightBlue], and [blueGrey], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [blueAccent]，对应的强调色。
+- [indigo]、[lightBlue] 和 [blueGrey]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### blueAccent
 
-The blue accent color and swatch.
+blue 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blue.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blueAccent.png)
 
@@ -283,15 +283,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [blue], the corresponding primary colors.
-- [indigoAccent] and [lightBlueAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [blue]，对应的主要颜色。
+- [indigoAccent] 和 [lightBlueAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### blueGrey
 
-The blue-grey primary color and swatch.
+blue-grey 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blueGrey.png)
 
@@ -301,7 +301,7 @@ The blue-grey primary color and swatch.
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blue.png)
 
-This swatch has no corresponding accent swatch.
+该色板没有对应的强调色板。
 
 <callout-box>
 
@@ -314,14 +314,14 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [grey], [cyan], and [blue], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [grey]、[cyan] 和 [blue]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### brown
 
-The brown primary color and swatch.
+brown 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.brown.png)
 
@@ -329,7 +329,7 @@ The brown primary color and swatch.
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.blueGrey.png)
 
-This swatch has no corresponding accent color and swatch.
+该色板没有对应的强调色及色板。
 
 <callout-box>
 
@@ -342,14 +342,14 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [orange] and [blueGrey], vaguely similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [orange] 和 [blueGrey]，隐约相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### cyan
 
-The cyan primary color and swatch.
+cyan 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.cyan.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.cyanAccent.png)
 
@@ -370,15 +370,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [cyanAccent], the corresponding accent colors.
-- [lightBlue], [teal], and [blueGrey], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [cyanAccent]，对应的强调色。
+- [lightBlue]、[teal] 和 [blueGrey]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### cyanAccent
 
-The cyan accent color and swatch.
+cyan 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.cyan.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.cyanAccent.png)
 
@@ -397,15 +397,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [cyan], the corresponding primary colors.
-- [lightBlueAccent] and [tealAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [cyan]，对应的主要颜色。
+- [lightBlueAccent] 和 [tealAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### deepOrange
 
-The deep orange primary color and swatch.
+deep orange 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.deepOrange.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.deepOrangeAccent.png)
 
@@ -426,15 +426,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [deepOrangeAccent], the corresponding accent colors.
-- [orange], [red], and [brown], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [deepOrangeAccent]，对应的强调色。
+- [orange]、[red] 和 [brown]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### deepOrangeAccent
 
-The deep orange accent color and swatch.
+deep orange 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.deepOrange.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.deepOrangeAccent.png)
 
@@ -453,15 +453,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [deepOrange], the corresponding primary colors.
-- [orangeAccent] [redAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [deepOrange]，对应的主要颜色。
+- [orangeAccent] 和 [redAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### deepPurple
 
-The deep purple primary color and swatch.
+deep purple 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.deepPurple.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.deepPurpleAccent.png)
 
@@ -480,15 +480,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [deepPurpleAccent], the corresponding accent colors.
-- [purple] and [indigo], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [deepPurpleAccent]，对应的强调色。
+- [purple] 和 [indigo]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### deepPurpleAccent
 
-The deep purple accent color and swatch.
+deep purple 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.deepPurple.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.deepPurpleAccent.png)
 
@@ -507,15 +507,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [deepPurple], the corresponding primary colors.
-- [purpleAccent] and [indigoAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [deepPurple]，对应的主要颜色。
+- [purpleAccent] 和 [indigoAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### green
 
-The green primary color and swatch.
+green 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.green.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.greenAccent.png)
 
@@ -536,15 +536,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [greenAccent], the corresponding accent colors.
-- [teal], [lightGreen], and [lime], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [greenAccent]，对应的强调色。
+- [teal]、[lightGreen] 和 [lime]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### greenAccent
 
-The green accent color and swatch.
+green 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.green.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.greenAccent.png)
 
@@ -565,15 +565,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [green], the corresponding primary colors.
-- [tealAccent], [lightGreenAccent], and [limeAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [green]，对应的主要颜色。
+- [tealAccent]、[lightGreenAccent] 和 [limeAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### grey
 
-The grey primary color and swatch.
+grey 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.grey.png)
 
@@ -581,9 +581,9 @@ The grey primary color and swatch.
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.brown.png)
 
-This swatch has no corresponding accent swatch.
+该色板没有对应的强调色板。
 
-This swatch, in addition to the values 50 and 100 to 900 in 100 increments, also features the special values 350 and 850. The 350 value is used for raised button while pressed in light themes, and 850 is used for the background color of the dark theme. See [ThemeData.brightness].
+除了 50 以及从 100 到 900、以 100 为增量的取值外，此色板还包含 350 和 850 这两个特殊取值。350 用于浅色主题下按钮被按下时的效果，850 用于深色主题的背景色。参见 [ThemeData.brightness]。
 
 <callout-box>
 
@@ -596,15 +596,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [blueGrey] and [brown], somewhat similar colors.
-- [black], [black87], [black54], [black45], [black38], [black26], [black12], which provide a different approach to showing shades of grey.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [blueGrey] 和 [brown]，大致相近的颜色。
+- [black]、[black87]、[black54]、[black45]、[black38]、[black26]、[black12]，提供了展示灰度色调的另一种方式。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### indigo
 
-The indigo primary color and swatch.
+indigo 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.indigo.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.indigoAccent.png)
 
@@ -623,15 +623,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [indigoAccent], the corresponding accent colors.
-- [blue] and [deepPurple], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [indigoAccent]，对应的强调色。
+- [blue] 和 [deepPurple]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### indigoAccent
 
-The indigo accent color and swatch.
+indigo 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.indigo.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.indigoAccent.png)
 
@@ -650,15 +650,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [indigo], the corresponding primary colors.
-- [blueAccent] and [deepPurpleAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [indigo]，对应的主要颜色。
+- [blueAccent] 和 [deepPurpleAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### lightBlue
 
-The light blue primary color and swatch.
+light blue 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lightBlue.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lightBlueAccent.png)
 
@@ -677,15 +677,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [lightBlueAccent], the corresponding accent colors.
-- [blue] and [cyan], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [lightBlueAccent]，对应的强调色。
+- [blue] 和 [cyan]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### lightBlueAccent
 
-The light blue accent swatch.
+light blue 强调色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lightBlue.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lightBlueAccent.png)
 
@@ -704,15 +704,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [lightBlue], the corresponding primary colors.
-- [blueAccent] and [cyanAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [lightBlue]，对应的主要颜色。
+- [blueAccent] 和 [cyanAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### lightGreen
 
-The light green primary color and swatch.
+light green 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lightGreen.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lightGreenAccent.png)
 
@@ -731,15 +731,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [lightGreenAccent], the corresponding accent colors.
-- [green] and [lime], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [lightGreenAccent]，对应的强调色。
+- [green] 和 [lime]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### lightGreenAccent
 
-The light green accent color and swatch.
+light green 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lightGreen.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lightGreenAccent.png)
 
@@ -758,15 +758,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [lightGreen], the corresponding primary colors.
-- [greenAccent] and [limeAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [lightGreen]，对应的主要颜色。
+- [greenAccent] 和 [limeAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### lime
 
-The lime primary color and swatch.
+lime 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lime.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.limeAccent.png)
 
@@ -785,15 +785,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [limeAccent], the corresponding accent colors.
-- [lightGreen] and [yellow], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [limeAccent]，对应的强调色。
+- [lightGreen] 和 [yellow]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### limeAccent
 
-The lime accent primary color and swatch.
+lime 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.lime.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.limeAccent.png)
 
@@ -812,15 +812,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [lime], the corresponding primary colors.
-- [lightGreenAccent] and [yellowAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [lime]，对应的主要颜色。
+- [lightGreenAccent] 和 [yellowAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### orange
 
-The orange primary color and swatch.
+orange 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.orange.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.orangeAccent.png)
 
@@ -841,15 +841,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [orangeAccent], the corresponding accent colors.
-- [amber], [deepOrange], and [brown], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [orangeAccent]，对应的强调色。
+- [amber]、[deepOrange] 和 [brown]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### orangeAccent
 
-The orange accent color and swatch.
+orange 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.orange.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.orangeAccent.png)
 
@@ -868,15 +868,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [orange], the corresponding primary colors.
-- [amberAccent] and [deepOrangeAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [orange]，对应的主要颜色。
+- [amberAccent] 和 [deepOrangeAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### pink
 
-The pink primary color and swatch.
+pink 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.pink.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.pinkAccent.png)
 
@@ -895,15 +895,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [pinkAccent], the corresponding accent colors.
-- [red] and [purple], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [pinkAccent]，对应的强调色。
+- [red] 和 [purple]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### pinkAccent
 
-The pink accent color swatch.
+pink 强调色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.pink.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.pinkAccent.png)
 
@@ -922,19 +922,19 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [pink], the corresponding primary colors.
-- [redAccent] and [purpleAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [pink]，对应的主要颜色。
+- [redAccent] 和 [purpleAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### primaries
 
-The Material Design primary color swatches, excluding grey.
+Material Design 主要颜色的色板集合，不包含 grey。
 
 ### purple
 
-The purple primary color and swatch.
+purple 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.purple.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.purpleAccent.png)
 
@@ -953,15 +953,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [purpleAccent], the corresponding accent colors.
-- [deepPurple] and [pink], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [purpleAccent]，对应的强调色。
+- [deepPurple] 和 [pink]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### purpleAccent
 
-The purple accent color and swatch.
+purple 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.purple.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.purpleAccent.png)
 
@@ -980,15 +980,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [purple], the corresponding primary colors.
-- [deepPurpleAccent] and [pinkAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [purple]，对应的主要颜色。
+- [deepPurpleAccent] 和 [pinkAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### red
 
-The red primary color and swatch.
+red 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.red.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.redAccent.png)
 
@@ -1007,15 +1007,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [redAccent], the corresponding accent colors.
-- [deepOrange] and [pink], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [redAccent]，对应的强调色。
+- [deepOrange] 和 [pink]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### redAccent
 
-The red accent swatch.
+red 强调色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.red.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.redAccent.png)
 
@@ -1034,15 +1034,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [red], the corresponding primary colors.
-- [deepOrangeAccent] and [pinkAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [red]，对应的主要颜色。
+- [deepOrangeAccent] 和 [pinkAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### teal
 
-The teal primary color and swatch.
+teal 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.teal.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.tealAccent.png)
 
@@ -1061,15 +1061,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [tealAccent], the corresponding accent colors.
-- [green] and [cyan], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [tealAccent]，对应的强调色。
+- [green] 和 [cyan]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### tealAccent
 
-The teal accent color and swatch.
+teal 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.teal.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.tealAccent.png)
 
@@ -1088,134 +1088,134 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [teal], the corresponding primary colors.
-- [greenAccent] and [cyanAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [teal]，对应的主要颜色。
+- [greenAccent] 和 [cyanAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### transparent
 
-Completely invisible.
+完全不可见。
 
 ### white
 
-Completely opaque white.
+完全不透明的白色。
 
-This is a good contrasting color for the [ThemeData.primaryColor] in the dark theme. See [ThemeData.brightness].
+在深色主题中，此颜色与 [ThemeData.primaryColor] 具有良好的对比度。参见 [ThemeData.brightness]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-See also:
+另请参阅：
 
-- [Typography.white], which uses this color for its text styles.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [white70], [white60], [white54], [white38], [white30], [white12], [white10], which are variants on this color but with different opacities.
-- [black], a solid black color.
-- [transparent], a fully-transparent color.
+- [Typography.white]，其文本样式使用此颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [white70]、[white60]、[white54]、[white38]、[white30]、[white12]、[white10]，是该颜色不同不透明度的变体。
+- [black]，纯黑色。
+- [transparent]，完全透明的颜色。
 
 ### white10
 
-White with 10% opacity.
+不透明度为 10% 的白色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-See also:
+另请参阅：
 
-- [white], [white60], [white54], [white70], [white38], [white30], [white12], which are variants on this color but with different opacities.
-- [transparent], a fully-transparent color, not far from this one.
+- [white]、[white60]、[white54]、[white70]、[white38]、[white30]、[white12]，是该颜色不同不透明度的变体。
+- [transparent]，完全透明的颜色，与此颜色相近。
 
 ### white12
 
-White with 12% opacity.
+不透明度为 12% 的白色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-Used for the background of disabled raised buttons in dark themes.
+用于深色主题下禁用状态的凸起按钮的背景。
 
-See also:
+另请参阅：
 
-- [white], [white60], [white54], [white70], [white38], [white30], [white10], which are variants on this color but with different opacities.
+- [white]、[white60]、[white54]、[white70]、[white38]、[white30]、[white10]，是该颜色不同不透明度的变体。
 
 ### white24
 
-White with 24% opacity.
+不透明度为 24% 的白色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-Used for the splash color for filled buttons.
+用于填充按钮的水波纹颜色。
 
-See also:
+另请参阅：
 
-- [white], [white60], [white54], [white70], [white38], [white30], [white10], which are variants on this color but with different opacities.
+- [white]、[white60]、[white54]、[white70]、[white38]、[white30]、[white10]，是该颜色不同不透明度的变体。
 
 ### white30
 
-White with 30% opacity.
+不透明度为 30% 的白色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-See also:
+另请参阅：
 
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [white], [white60], [white54], [white70], [white38], [white12], [white10], which are variants on this color but with different opacities.
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [white]、[white60]、[white54]、[white70]、[white38]、[white12]、[white10]，是该颜色不同不透明度的变体。
 
 ### white38
 
-White with 38% opacity.
+不透明度为 38% 的白色。
 
-Used for disabled radio buttons and the text of disabled flat buttons in dark themes.
+用于深色主题下禁用状态的单选按钮，以及禁用状态扁平按钮的文本。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-See also:
+另请参阅：
 
-- [ThemeData.disabledColor], which uses this color by default in dark themes.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [white], [white60], [white54], [white70], [white30], [white12], [white10], which are variants on this color but with different opacities.
+- [ThemeData.disabledColor]，在深色主题中默认使用此颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [white]、[white60]、[white54]、[white70]、[white30]、[white12]、[white10]，是该颜色不同不透明度的变体。
 
 ### white54
 
-White with 54% opacity.
+不透明度为 54% 的白色。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-See also:
+另请参阅：
 
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [white], [white60], [white38], [white30], [white12], [white10], which are variants on this color but with different opacities.
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [white]、[white60]、[white38]、[white30]、[white12]、[white10]，是该颜色不同不透明度的变体。
 
 ### white60
 
-White with 60% opacity.
+不透明度为 60% 的白色。
 
-Used for medium-emphasis text and hint text when [ThemeData.brightness] is set to [Brightness.dark].
+当 [ThemeData.brightness] 设为 [Brightness.dark] 时，用于中等强调程度的文本和提示文本。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-See also:
+另请参阅：
 
-- [ExpandIcon], which uses this color for dark themes.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [white], [white54], [white30], [white38], [white12], [white10], which are variants on this color but with different opacities.
+- [ExpandIcon]，在深色主题中使用此颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [white]、[white54]、[white30]、[white38]、[white12]、[white10]，是该颜色不同不透明度的变体。
 
 ### white70
 
-White with 70% opacity.
+不透明度为 70% 的白色。
 
-This is a color commonly used for headings in dark themes.
+此颜色常用于深色主题中的标题。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.whites.png)
 
-See also:
+另请参阅：
 
-- [Typography.white], which uses this color for its text styles.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
-- [white], [white60], [white54], [white38], [white30], [white12], [white10], which are variants on this color but with different opacities.
+- [Typography.white]，其文本样式使用此颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
+- [white]、[white60]、[white54]、[white38]、[white30]、[white12]、[white10]，是该颜色不同不透明度的变体。
 
 ### yellow
 
-The yellow primary color and swatch.
+yellow 主要颜色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.yellow.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.yellowAccent.png)
 
@@ -1234,15 +1234,15 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [yellowAccent], the corresponding accent colors.
-- [lime] and [amber], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [yellowAccent]，对应的强调色。
+- [lime] 和 [amber]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。
 
 ### yellowAccent
 
-The yellow accent color and swatch.
+yellow 强调色及其色板。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.yellow.png) ![](https://flutter.github.io/assets-for-api-docs/assets/material/Colors.yellowAccent.png)
 
@@ -1261,8 +1261,8 @@ Icon(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [yellow], the corresponding primary colors.
-- [limeAccent] and [amberAccent], similar colors.
-- [Theme.of], which allows you to select colors from the current theme rather than hard-coding colors in your build methods.
+- [yellow]，对应的主要颜色。
+- [limeAccent] 和 [amberAccent]，相近的颜色。
+- [Theme.of]，可从当前主题中选取颜色，而不必在 build 方法中硬编码颜色。

@@ -3,14 +3,14 @@ title: RectangularRangeSliderValueIndicatorShape
 slug: RectangularRangeSliderValueIndicatorShape-class
 ---
 
-The default shape of a [RangeSlider]'s value indicators.
+[RangeSlider] 值指示器的默认形状。
 
-![A slider widget, consisting of 5 divisions and showing the rectangular range slider value indicator shape.](https://flutter.github.io/assets-for-api-docs/assets/material/rectangular_range_slider_value_indicator_shape.png)
+![一个滑块组件，包含 5 个分段，展示了矩形 range slider 值指示器形状。](https://flutter.github.io/assets-for-api-docs/assets/material/rectangular_range_slider_value_indicator_shape.png)
 
-See also:
+另请参阅：
 
-- [RangeSlider], which includes value indicators defined by this shape.
-- [SliderTheme], which can be used to configure the range slider value indicator of all sliders in a widget subtree.
+- [RangeSlider]，其中包含此形状所定义的值指示器。
+- [SliderTheme]，可用于配置组件子树中所有滑块的 range slider 值指示器。
 
 ## 构造函数
 
@@ -20,4 +20,4 @@ See also:
 const RectangularRangeSliderValueIndicatorShape()
 ```
 
-Create a range slider value indicator that resembles a rectangular tooltip.
+创建一个外观类似矩形提示框的 range slider 值指示器。

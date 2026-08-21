@@ -3,21 +3,21 @@ title: IconButton
 slug: IconButton-class
 ---
 
-A Material Design icon button.
+一个 Material Design 风格的图标按钮。
 
-An icon button is a picture printed on a [Material] widget that reacts to touches by filling with color (ink).
+图标按钮是绘制在 [Material] 组件上的一幅图片,通过在触摸时填充颜色(墨水)来做出响应。
 
-Icon buttons are commonly used in the [AppBar.actions] field, but they can be used in many other places as well.
+图标按钮常用于 [AppBar.actions] 字段,但也可用于许多其他场合。
 
-If the [onPressed] callback is null, then the button will be disabled and will not react to touch.
+如果 [onPressed] 回调为 null,该按钮将处于禁用状态,不会对触摸做出响应。
 
-Requires one of its ancestors to be a [Material] widget. In Material Design 3, this requirement no longer exists because this widget builds a subclass of [ButtonStyleButton].
+要求其祖先节点之一必须是 [Material] 组件。在 Material Design 3 中,由于此组件基于 [ButtonStyleButton] 的子类构建,该要求不再适用。
 
-The hit region of an icon button will, if possible, be at least kMinInteractiveDimension pixels in size, regardless of the actual [iconSize], to satisfy the [touch target size](https://material.io/design/layout/spacing-methods.html#touch-targets) requirements in the Material Design specification. The [alignment] controls how the icon itself is positioned within the hit region.
+无论实际 [iconSize] 是多少,图标按钮的点击区域都会尽可能至少为 kMinInteractiveDimension 像素大小,以满足 Material Design 规范中关于[触摸目标尺寸](https://material.io/design/layout/spacing-methods.html#touch-targets)的要求。[alignment] 控制图标本身在点击区域内的定位方式。
 
 <callout-box>
 
-This sample shows an [IconButton] that uses the Material icon "volume_up" to increase the volume.
+此示例展示了一个使用 Material 图标 "volume_up" 来增大音量的 [IconButton]。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/icon_button.png)
 
@@ -27,9 +27,9 @@ This sample shows an [IconButton] that uses the Material icon "volume_up" to inc
 
 </callout-box>
 
-### Icon sizes
+### 图标尺寸
 
-When creating an icon button with an [Icon], do not override the icon's size with its [Icon.size] parameter, use the icon button's [iconSize] parameter instead. For example do this:
+使用 [Icon] 创建图标按钮时,不要通过图标的 [Icon.size] 参数覆盖图标尺寸,而应使用图标按钮的 [iconSize] 参数。例如,应这样写:
 
 ```dart
 IconButton(
@@ -41,7 +41,7 @@ IconButton(
 ),
 ```
 
-Avoid doing this:
+应避免这样写:
 
 ```dart
 IconButton(
@@ -52,17 +52,17 @@ IconButton(
 ),
 ```
 
-If you do, the button's size will be based on the default icon size, not 72, which may produce unexpected layouts and clipping issues.
+如果这样写,按钮的尺寸会基于默认图标尺寸,而不是 72,这可能导致意外的布局和裁剪问题。
 
-### Adding a filled background
+### 添加填充背景
 
-Icon buttons don't support specifying a background color or other background decoration because typically the icon is just displayed on top of the parent widget's background. Icon buttons that appear in [AppBar.actions] are an example of this.
+图标按钮不支持指定背景颜色或其他背景装饰,因为通常图标只是显示在父组件背景之上。出现在 [AppBar.actions] 中的图标按钮就是一个例子。
 
-It's easy enough to create an icon button with a filled background using the [Ink] widget. The [Ink] widget renders a decoration on the underlying [Material] along with the splash and highlight [InkResponse] contributed by descendant widgets.
+使用 [Ink] 组件可以很容易地创建带填充背景的图标按钮。[Ink] 组件会在底层的 [Material] 上绘制装饰,同时叠加由后代组件贡献的水波纹与高亮效果([InkResponse])。
 
 <callout-box>
 
-In this sample the icon button's background color is defined with an [Ink] widget whose child is an [IconButton]. The icon button's filled background is a light shade of blue, it's a filled circle, and it's as big as the button is.
+在此示例中,图标按钮的背景颜色通过一个子组件为 [IconButton] 的 [Ink] 组件定义。该图标按钮的填充背景是浅蓝色的实心圆形,大小与按钮相同。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/icon_button_background.png)
 
@@ -72,19 +72,19 @@ In this sample the icon button's background color is defined with an [Ink] widge
 
 </callout-box>
 
-Material Design 3 introduced new types (standard and contained) of [IconButton]s. The default [IconButton] is the standard type. To create a filled icon button, use [IconButton.filled]; to create a filled tonal icon button, use [IconButton.filledTonal]; to create a outlined icon button, use [IconButton.outlined].
+Material Design 3 引入了新类型(标准型与包含型)的 [IconButton]。默认的 [IconButton] 是标准类型。要创建填充型图标按钮,使用 [IconButton.filled];要创建色调填充型图标按钮,使用 [IconButton.filledTonal];要创建轮廓型图标按钮,使用 [IconButton.outlined]。
 
-Material Design 3 also treats [IconButton]s as toggle buttons. In order to not break existing apps, the toggle feature can be optionally controlled by the [isSelected] property.
+Material Design 3 还将 [IconButton] 视为切换按钮。为了不破坏现有应用,可通过 [isSelected] 属性可选地控制切换功能。
 
-If [isSelected] is null it will behave as a normal button. If [isSelected] is not null then it will behave as a toggle button. If [isSelected] is true then it will show [selectedIcon], if it false it will show the normal [icon].
+如果 [isSelected] 为 null,按钮将表现为普通按钮。如果 [isSelected] 非 null,按钮将表现为切换按钮。如果 [isSelected] 为 true,将显示 [selectedIcon];如果为 false,将显示普通的 [icon]。
 
-In Material Design 3, both [IconTheme] and [IconButtonTheme] are used to override the default style of [IconButton]. If both themes exist, the [IconButtonTheme] will override [IconTheme] no matter which is closer to the [IconButton]. Each [IconButton]'s property is resolved by the order of precedence: widget property, [IconButtonTheme] property, [IconTheme] property and internal default property value.
+在 Material Design 3 中,[IconTheme] 和 [IconButtonTheme] 都用于覆盖 [IconButton] 的默认样式。如果两者同时存在,无论哪个离 [IconButton] 更近,[IconButtonTheme] 都会覆盖 [IconTheme]。[IconButton] 的每个属性按以下优先级顺序解析:组件属性、[IconButtonTheme] 属性、[IconTheme] 属性,以及内部默认属性值。
 
-In Material Design 3, the [IconButton.visualDensity] defaults to [VisualDensity.standard] for all platforms; otherwise the button will have a rounded rectangle shape if the [IconButton.visualDensity] is set to [VisualDensity.compact]. Users can customize it by using [IconButtonTheme], [IconButton.style] or [IconButton.visualDensity].
+在 Material Design 3 中,[IconButton.visualDensity] 在所有平台上都默认为 [VisualDensity.standard];否则,如果 [IconButton.visualDensity] 设为 [VisualDensity.compact],按钮将呈现圆角矩形形状。用户可以通过 [IconButtonTheme]、[IconButton.style] 或 [IconButton.visualDensity] 对其进行自定义。
 
 <callout-box>
 
-This sample shows creation of [IconButton] widgets for standard, filled, filled tonal and outlined types, as described in: https://m3.material.io/components/icon-buttons/overview
+此示例展示了如何创建标准型、填充型、色调填充型和轮廓型的 [IconButton] 组件,具体描述参见: https://m3.material.io/components/icon-buttons/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -94,7 +94,7 @@ This sample shows creation of [IconButton] widgets for standard, filled, filled 
 
 <callout-box>
 
-This sample shows creation of [IconButton] widgets with toggle feature for standard, filled, filled tonal and outlined types, as described in: https://m3.material.io/components/icon-buttons/overview
+此示例展示了如何为标准型、填充型、色调填充型和轮廓型创建带切换功能的 [IconButton] 组件,具体描述参见: https://m3.material.io/components/icon-buttons/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -102,14 +102,14 @@ This sample shows creation of [IconButton] widgets with toggle feature for stand
 
 </callout-box>
 
-See also:
+另请参阅:
 
-- [Icons], the library of Material Icons.
-- [BackButton], an icon button for a "back" affordance which adapts to the current platform's conventions.
-- [CloseButton], an icon button for closing pages.
-- [AppBar], to show a toolbar at the top of an application.
-- [TextButton], [ElevatedButton], [OutlinedButton], for buttons with text labels and an optional icon.
-- [InkResponse] and [InkWell], for the ink splash effect itself.
+- [Icons],Material 图标库。
+- [BackButton],一种"返回"操作的图标按钮,会自适应当前平台的惯例。
+- [CloseButton],一种用于关闭页面的图标按钮。
+- [AppBar],用于在应用顶部显示工具栏。
+- [TextButton]、[ElevatedButton]、[OutlinedButton],用于带文字标签及可选图标的按钮。
+- [InkResponse] 和 [InkWell],用于水波纹效果本身。
 
 ## 构造函数
 
@@ -146,13 +146,13 @@ const IconButton({
 })
 ```
 
-Creates an icon button.
+创建一个图标按钮。
 
-Icon buttons are commonly used in the [AppBar.actions] field, but they can be used in many other places as well.
+图标按钮常用于 [AppBar.actions] 字段,但也可用于许多其他场合。
 
-Requires one of its ancestors to be a [Material] widget. This requirement no longer exists if [ThemeData.useMaterial3] is set to true.
+要求其祖先节点之一必须是 [Material] 组件。如果 [ThemeData.useMaterial3] 设为 true,该要求不再适用。
 
-The [icon] argument must be specified, and is typically either an [Icon] or an [ImageIcon].
+必须指定 [icon] 参数,通常为 [Icon] 或 [ImageIcon]。
 
 ### filled
 
@@ -187,9 +187,9 @@ const IconButton.filled({
 })
 ```
 
-Create a filled variant of IconButton.
+创建 IconButton 的填充型变体。
 
-Filled icon buttons have higher visual impact and should be used for high emphasis actions, such as turning off a microphone or camera.
+填充型图标按钮具有更高的视觉冲击力,应用于强调程度较高的操作,例如关闭麦克风或摄像头。
 
 ### filledTonal
 
@@ -224,9 +224,9 @@ const IconButton.filledTonal({
 })
 ```
 
-Create a filled tonal variant of IconButton.
+创建 IconButton 的色调填充型变体。
 
-Filled tonal icon buttons are a middle ground between filled and outlined icon buttons. They’re useful in contexts where the button requires slightly more emphasis than an outline would give, such as a secondary action paired with a high emphasis action.
+色调填充型图标按钮介于填充型和轮廓型图标按钮之间。适用于该按钮需要比轮廓型稍强的强调程度的场景,例如与强调程度较高的操作搭配的次要操作。
 
 ### outlined
 
@@ -261,9 +261,9 @@ const IconButton.outlined({
 })
 ```
 
-Create an outlined variant of IconButton.
+创建 IconButton 的轮廓型变体。
 
-Outlined icon buttons are medium-emphasis buttons. They’re useful when an icon button needs more emphasis than a standard icon button but less than a filled or filled tonal icon button.
+轮廓型图标按钮属于中等强调程度的按钮。适用于图标按钮需要比标准图标按钮更强、但比填充型或色调填充型图标按钮更弱的强调程度的场景。
 
 ## 静态方法
 
@@ -300,21 +300,21 @@ ButtonStyle styleFrom({
 })
 ```
 
-A static convenience method that constructs an icon button [ButtonStyle] given simple values. This method is only used for Material 3.
+一个静态便捷方法,根据简单的值构造图标按钮的 [ButtonStyle]。此方法仅用于 Material 3。
 
-The [foregroundColor] color is used to create a [WidgetStateProperty] [ButtonStyle.foregroundColor] value. Specify a value for [foregroundColor] to specify the color of the button's icons. The [hoverColor], [focusColor] and [highlightColor] colors are used to indicate the hover, focus, and pressed states if [overlayColor] isn't specified.
+[foregroundColor] 颜色用于创建 [WidgetStateProperty] 类型的 [ButtonStyle.foregroundColor] 值。指定 [foregroundColor] 的值即可指定按钮图标的颜色。如果未指定 [overlayColor],[hoverColor]、[focusColor] 和 [highlightColor] 颜色用于表示悬停、聚焦和按下状态。
 
-If [overlayColor] is specified and its value is [Colors.transparent] then the pressed/focused/hovered highlights are effectively defeated. Otherwise a [WidgetStateProperty] with the same opacities as the default is created.
+如果指定了 [overlayColor] 且其值为 [Colors.transparent],则按下/聚焦/悬停时的高亮效果将实际上被取消。否则,会创建一个与默认值不透明度相同的 [WidgetStateProperty]。
 
-Use [backgroundColor] for the button's background fill color. Use [disabledForegroundColor] and [disabledBackgroundColor] to specify the button's disabled icon and fill color.
+使用 [backgroundColor] 设置按钮的背景填充颜色。使用 [disabledForegroundColor] 和 [disabledBackgroundColor] 指定按钮禁用状态下的图标颜色和填充颜色。
 
-Similarly, the [enabledMouseCursor] and [disabledMouseCursor] parameters are used to construct [ButtonStyle].mouseCursor.
+类似地,[enabledMouseCursor] 和 [disabledMouseCursor] 参数用于构造 [ButtonStyle].mouseCursor。
 
-All of the other parameters are either used directly or used to create a [WidgetStateProperty] with a single value for all states.
+其余所有参数要么被直接使用,要么用于为所有状态创建一个具有单一值的 [WidgetStateProperty]。
 
-All parameters default to null, by default this method returns a [ButtonStyle] that doesn't override anything.
+所有参数默认均为 null,因此默认情况下此方法返回一个不覆盖任何内容的 [ButtonStyle]。
 
-For example, to override the default icon color for a [IconButton], as well as its overlay color, with all of the standard opacity adjustments for the pressed, focused, and hovered states, one could write:
+例如,要覆盖 [IconButton] 的默认图标颜色及其叠加层颜色(同时保留按下、聚焦和悬停状态下的标准不透明度调整),可以这样写:
 
 ```dart
 IconButton(
@@ -330,14 +330,14 @@ IconButton(
 
 ### alignment
 
-Defines how the icon is positioned within the IconButton.
+定义图标在 IconButton 内的定位方式。
 
-This property can be null. If null, it defaults to [Alignment.center].
+此属性可以为 null。如果为 null,默认为 [Alignment.center]。
 
-See also:
+另请参阅:
 
-- [Alignment], a class with convenient constants typically used to specify an [AlignmentGeometry].
-- [AlignmentDirectional], like [Alignment] for specifying alignments relative to text direction.
+- [Alignment],一个包含常用常量的类,通常用于指定 [AlignmentGeometry]。
+- [AlignmentDirectional],类似于 [Alignment],用于相对文本方向指定对齐方式。
 
 ### autofocus
 
@@ -345,9 +345,9 @@ See also:
 
 ### color
 
-The color to use for the icon inside the button, if the icon is enabled. Defaults to leaving this up to the [icon] widget.
+按钮内图标启用时使用的颜色。默认将此决定权交给 [icon] 组件本身。
 
-The icon is enabled if [onPressed] is not null.
+当 [onPressed] 非 null 时,图标处于启用状态。
 
 ```dart
 IconButton(
@@ -361,9 +361,9 @@ IconButton(
 
 ### constraints
 
-Optional size constraints for the button.
+按钮的可选尺寸约束。
 
-When unspecified, defaults to:
+未指定时,默认值为:
 
 ```dart
 const BoxConstraints(
@@ -372,33 +372,33 @@ const BoxConstraints(
 )
 ```
 
-where [kMinInteractiveDimension] is 48.0, and then with visual density applied.
+其中 [kMinInteractiveDimension] 为 48.0,并在此基础上应用视觉密度。
 
-The default constraints ensure that the button is accessible. Specifying this parameter enables creation of buttons smaller than the minimum size, but it is not recommended.
+默认约束确保按钮的可访问性。指定此参数可以创建比最小尺寸更小的按钮,但不建议这样做。
 
-The visual density uses the [visualDensity] parameter if specified, and `Theme.of(context).visualDensity` otherwise.
+视觉密度使用指定的 [visualDensity] 参数(如已指定),否则使用 `Theme.of(context).visualDensity`。
 
 ### disabledColor
 
-The color to use for the icon inside the button, if the icon is disabled. Defaults to the [ThemeData.disabledColor] of the current [Theme].
+按钮内图标禁用时使用的颜色。默认为当前 [Theme] 的 [ThemeData.disabledColor]。
 
-The icon is disabled if [onPressed] is null.
+当 [onPressed] 为 null 时,图标处于禁用状态。
 
 ### enableFeedback
 
-Whether detected gestures should provide acoustic and/or haptic feedback.
+检测到的手势是否应提供声音和/或触觉反馈。
 
-For example, on Android a tap will produce a clicking sound and a long-press will produce a short vibration, when feedback is enabled.
+例如,在 Android 上,启用反馈时,点击会产生咔哒声,长按会产生短暂振动。
 
-See also:
+另请参阅:
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback],用于为特定操作提供平台特定的反馈。
 
 ### focusColor
 
-The color for the button when it has the input focus.
+按钮获得输入焦点时使用的颜色。
 
-If [ThemeData.useMaterial3] is set to true, this [focusColor] will be mapped to be the [ButtonStyle.overlayColor] in focused state, which paints on top of the button, as an overlay. Therefore, using a color with some transparency is recommended. For example, one could customize the [focusColor] below:
+如果 [ThemeData.useMaterial3] 设为 true,此 [focusColor] 会被映射为聚焦状态下的 [ButtonStyle.overlayColor],以叠加层的形式绘制在按钮之上。因此,建议使用带一定透明度的颜色。例如,可以按如下方式自定义 [focusColor]:
 
 ```dart
 IconButton(
@@ -410,7 +410,7 @@ IconButton(
 )
 ```
 
-Defaults to [ThemeData.focusColor] of the ambient theme.
+默认为环境主题的 [ThemeData.focusColor]。
 
 ### focusNode
 
@@ -418,9 +418,9 @@ Defaults to [ThemeData.focusColor] of the ambient theme.
 
 ### highlightColor
 
-The secondary color of the button when the button is in the down (pressed) state. The highlight color is represented as a solid color that is overlaid over the button color (if any). If the highlight color has transparency, the button color will show through. The highlight fades in quickly as the button is held down.
+按钮处于按下状态时使用的次要颜色。高亮颜色以纯色形式叠加在按钮颜色(如有)之上。如果高亮颜色带有透明度,按钮颜色会透过显示出来。按住按钮时,高亮效果会迅速淡入。
 
-If [ThemeData.useMaterial3] is set to true, this [highlightColor] will be mapped to be the [ButtonStyle.overlayColor] in pressed state, which paints on top of the button, as an overlay. Therefore, using a color with some transparency is recommended. For example, one could customize the [highlightColor] below:
+如果 [ThemeData.useMaterial3] 设为 true,此 [highlightColor] 会被映射为按下状态下的 [ButtonStyle.overlayColor],以叠加层的形式绘制在按钮之上。因此,建议使用带一定透明度的颜色。例如,可以按如下方式自定义 [highlightColor]:
 
 ```dart
 IconButton(
@@ -432,13 +432,13 @@ IconButton(
 )
 ```
 
-Defaults to the Theme's highlight color, [ThemeData.highlightColor].
+默认为主题的高亮颜色 [ThemeData.highlightColor]。
 
 ### hoverColor
 
-The color for the button when a pointer is hovering over it.
+指针悬停在按钮上时使用的颜色。
 
-If [ThemeData.useMaterial3] is set to true, this [hoverColor] will be mapped to be the [ButtonStyle.overlayColor] in hovered state, which paints on top of the button, as an overlay. Therefore, using a color with some transparency is recommended. For example, one could customize the [hoverColor] below:
+如果 [ThemeData.useMaterial3] 设为 true,此 [hoverColor] 会被映射为悬停状态下的 [ButtonStyle.overlayColor],以叠加层的形式绘制在按钮之上。因此,建议使用带一定透明度的颜色。例如,可以按如下方式自定义 [hoverColor]:
 
 ```dart
 IconButton(
@@ -450,94 +450,94 @@ IconButton(
 )
 ```
 
-Defaults to [ThemeData.hoverColor] of the ambient theme.
+默认为环境主题的 [ThemeData.hoverColor]。
 
 ### icon
 
-The icon to display inside the button.
+按钮内要显示的图标。
 
-The [Icon.size] and [Icon.color] of the icon is configured automatically based on the [iconSize] and [color] properties of _this_ widget using an [IconTheme] and therefore should not be explicitly given in the icon widget.
+图标的 [Icon.size] 和 [Icon.color] 会通过 [IconTheme] 根据*此*组件的 [iconSize] 和 [color] 属性自动配置,因此不应在图标组件中显式指定。
 
-See [Icon], [ImageIcon].
+参见 [Icon]、[ImageIcon]。
 
 ### iconSize
 
-The size of the icon inside the button.
+按钮内图标的尺寸。
 
-If null, uses [IconThemeData.size]. If it is also null, the default size is 24.0.
+如果为 null,则使用 [IconThemeData.size]。如果该值也为 null,默认尺寸为 24.0。
 
-The size given here is passed down to the widget in the [icon] property via an [IconTheme]. Setting the size here instead of in, for example, the [Icon.size] property allows the [IconButton] to size the splash area to fit the [Icon]. If you were to set the size of the [Icon] using [Icon.size] instead, then the [IconButton] would default to 24.0 and then the [Icon] itself would likely get clipped.
+此处指定的尺寸会通过 [IconTheme] 传递给 [icon] 属性中的组件。在此处而非例如 [Icon.size] 属性中设置尺寸,可以让 [IconButton] 根据 [Icon] 调整水波纹区域的大小。如果改为使用 [Icon.size] 设置 [Icon] 的尺寸,[IconButton] 将默认使用 24.0,[Icon] 本身很可能会被裁剪。
 
-This property is only used when [icon] is or contains an [Icon] widget. It will be ignored if other widgets are used, such as an [Image].
+此属性仅在 [icon] 是或包含 [Icon] 组件时使用。如果使用了其他组件,例如 [Image],此属性将被忽略。
 
-If [ThemeData.useMaterial3] is set to true and this is null, the size of the [IconButton] would default to 24.0. The size given here is passed down to the [ButtonStyle.iconSize] property.
+如果 [ThemeData.useMaterial3] 设为 true 且此项为 null,[IconButton] 的尺寸将默认为 24.0。此处指定的尺寸会传递给 [ButtonStyle.iconSize] 属性。
 
 ### isSelected
 
-The optional selection state of the icon button.
+图标按钮的可选选中状态。
 
-If this property is null, the button will behave as a normal push button, otherwise, the button will toggle between showing [icon] and [selectedIcon] based on the value of [isSelected]. If true, it will show [selectedIcon], if false it will show [icon].
+如果此属性为 null,按钮将表现为普通的按压按钮;否则,按钮将根据 [isSelected] 的值在显示 [icon] 和 [selectedIcon] 之间切换。如果为 true,将显示 [selectedIcon];如果为 false,将显示 [icon]。
 
-This property is only used if [ThemeData.useMaterial3] is true.
+此属性仅在 [ThemeData.useMaterial3] 为 true 时使用。
 
 ### mouseCursor
 
 {@macro material_ui.RawMaterialButton.mouseCursor}
 
-If set to null, will default to [SystemMouseCursors.basic] if [onPressed] is null, otherwise [WidgetStateMouseCursor.adaptiveClickable].
+如果设为 null,当 [onPressed] 为 null 时默认使用 [SystemMouseCursors.basic],否则默认使用 [WidgetStateMouseCursor.adaptiveClickable]。
 
 ### onHover
 
-The callback that is called when the button is hovered.
+按钮被悬停时调用的回调。
 
 ### onLongPress
 
-The callback that is called when the button is long-pressed.
+按钮被长按时调用的回调。
 
-If onPressed is set to null, the onLongPress callback is not called.
+如果 onPressed 设为 null,则不会调用 onLongPress 回调。
 
 ### onPressed
 
-The callback that is called when the button is tapped or otherwise activated.
+按钮被点击或以其他方式激活时调用的回调。
 
-If this is set to null, the button will be disabled.
+如果此项设为 null,该按钮将被禁用。
 
 ### padding
 
-The padding around the button's icon. The entire padded icon will react to input gestures.
+按钮图标周围的内边距。整个带内边距的图标区域都会响应输入手势。
 
-If [ThemeData.useMaterial3] is set to false, apply padding in the square proportion to the button's splash/highlight shape. For example, if the button is a circle, use padding on all sides to center the icon inside the splash/highlight circle. Otherwise, wrap the [IconButton] with a [Padding] widget to apply padding in the desired direction.
+如果 [ThemeData.useMaterial3] 设为 false,内边距会按正方形比例应用于按钮的水波纹/高亮形状。例如,如果按钮是圆形,四周均应用内边距即可使图标在水波纹/高亮圆形中居中。否则,应使用 [Padding] 组件包裹 [IconButton],以在所需方向上应用内边距。
 
-This property can be null. If null, it defaults to 8.0 padding on all sides.
+此属性可以为 null。如果为 null,默认为四周各 8.0 的内边距。
 
 ### selectedIcon
 
-The icon to display inside the button when [isSelected] is true. This property can be null. The original [icon] will be used for both selected and unselected status if it is null.
+当 [isSelected] 为 true 时,按钮内要显示的图标。此属性可以为 null。如果为 null,选中和未选中状态都会使用原始的 [icon]。
 
-The [Icon.size] and [Icon.color] of the icon is configured automatically based on the [iconSize] and [color] properties using an [IconTheme] and therefore should not be explicitly configured in the icon widget.
+图标的 [Icon.size] 和 [Icon.color] 会通过 [IconTheme] 根据 [iconSize] 和 [color] 属性自动配置,因此不应在图标组件中显式配置。
 
-This property is only used if [ThemeData.useMaterial3] is true.
+此属性仅在 [ThemeData.useMaterial3] 为 true 时使用。
 
-See also:
+另请参阅:
 
-- [Icon], for icons based on glyphs from fonts instead of images.
-- [ImageIcon], for showing icons from [AssetImage]s or other [ImageProvider]s.
+- [Icon],用于基于字体字形(而非图像)的图标。
+- [ImageIcon],用于显示来自 [AssetImage] 或其他 [ImageProvider] 的图标。
 
 ### splashColor
 
-The primary color of the button when the button is in the down (pressed) state. The splash is represented as a circular overlay that appears above the [highlightColor] overlay. The splash overlay has a center point that matches the hit point of the user touch event. The splash overlay will expand to fill the button area if the touch is held for long enough time. If the splash color has transparency then the highlight and button color will show through.
+按钮处于按下状态时使用的主颜色。水波纹以圆形叠加层的形式呈现,显示在 [highlightColor] 叠加层之上。水波纹叠加层的中心点与用户触摸事件的命中点对齐。如果触摸持续足够长的时间,水波纹叠加层会扩展以填满整个按钮区域。如果水波纹颜色带有透明度,高亮层和按钮颜色会透过显示出来。
 
-If [ThemeData.useMaterial3] is set to true, this will not be used. Use [highlightColor] instead to show the overlay color of the button when the button is in the pressed state.
+如果 [ThemeData.useMaterial3] 设为 true,此属性将不会被使用。请改用 [highlightColor] 来显示按钮处于按下状态时的叠加层颜色。
 
-Defaults to the Theme's splash color, [ThemeData.splashColor].
+默认为主题的水波纹颜色 [ThemeData.splashColor]。
 
 ### splashRadius
 
-The splash radius.
+水波纹半径。
 
-If [ThemeData.useMaterial3] is set to true, this will not be used.
+如果 [ThemeData.useMaterial3] 设为 true,此属性将不会被使用。
 
-If null, default splash radius of [Material.defaultSplashRadius] is used.
+如果为 null,则使用 [Material.defaultSplashRadius] 的默认水波纹半径。
 
 ### statesController
 
@@ -545,30 +545,30 @@ If null, default splash radius of [Material.defaultSplashRadius] is used.
 
 ### style
 
-Customizes this button's appearance.
+自定义此按钮的外观。
 
-Non-null properties of this style override the corresponding properties in [_IconButtonM3.themeStyleOf] and [_IconButtonM3.defaultStyleOf]. [WidgetStateProperty]s that resolve to non-null values will similarly override the corresponding [WidgetStateProperty]s in [_IconButtonM3.themeStyleOf] and [_IconButtonM3.defaultStyleOf].
+此样式中的非 null 属性会覆盖 [_IconButtonM3.themeStyleOf] 和 [_IconButtonM3.defaultStyleOf] 中对应的属性。解析为非 null 值的 [WidgetStateProperty] 同样会覆盖 [_IconButtonM3.themeStyleOf] 和 [_IconButtonM3.defaultStyleOf] 中对应的 [WidgetStateProperty]。
 
-The [style] is only used for Material 3 [IconButton]. If [ThemeData.useMaterial3] is set to true, [style] is preferred for icon button customization, and any parameters defined in [style] will override the same parameters in [IconButton].
+[style] 仅用于 Material 3 的 [IconButton]。如果 [ThemeData.useMaterial3] 设为 true,自定义图标按钮时优先使用 [style],[style] 中定义的任何参数都会覆盖 [IconButton] 中的同名参数。
 
-For example, if [IconButton]'s [visualDensity] is set to [VisualDensity.standard] and [style]'s [visualDensity] is set to [VisualDensity.compact], the icon button will have [VisualDensity.compact] to define the button's layout.
+例如,如果 [IconButton] 的 [visualDensity] 设为 [VisualDensity.standard],而 [style] 的 [visualDensity] 设为 [VisualDensity.compact],该图标按钮的布局将采用 [VisualDensity.compact]。
 
-Null by default.
+默认为 null。
 
 ### tooltip
 
-Text that describes the action that will occur when the button is pressed.
+描述按钮被按下后将执行操作的文本。
 
-This text is displayed when the user long-presses on the button and is used for accessibility.
+用户长按按钮时会显示此文本,同时也用于无障碍访问。
 
 ### visualDensity
 
-Defines how compact the icon button's layout will be.
+定义图标按钮布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}
 
-This property can be null. If null, it defaults to [VisualDensity.standard] in Material Design 3 to make sure the button will be circular on all platforms.
+此属性可以为 null。如果为 null,在 Material Design 3 中默认为 [VisualDensity.standard],以确保按钮在所有平台上都呈圆形。
 
-See also:
+另请参阅:
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
+- [ThemeData.visualDensity],为 [Theme] 内所有组件指定 [visualDensity]。

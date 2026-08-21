@@ -3,16 +3,16 @@ title: CalendarDatePicker
 slug: CalendarDatePicker-class
 ---
 
-Displays a grid of days for a given month and allows the user to select a date.
+以网格形式显示给定月份中的每一天，供用户选择日期。
 
-Days are arranged in a rectangular grid with one column for each day of the week. Controls are provided to change the year and month that the grid is showing.
+日期会排列成矩形网格，每周的每一天各占一列。此组件还提供控件，用于切换网格所显示的年份和月份。
 
-The calendar picker widget is rarely used directly. Instead, consider using [showDatePicker], which will create a dialog that uses this as well as provides a text entry option.
+日历选择器组件很少直接使用。通常建议使用 [showDatePicker]，它会创建一个对话框，其中既使用了此组件，又提供了文本输入选项。
 
-See also:
+另请参阅：
 
-- [showDatePicker], which creates a Dialog that contains a [CalendarDatePicker] and provides an optional compact view where the user can enter a date as a line of text.
-- [showTimePicker], which shows a dialog that contains a Material Design time picker.
+- [showDatePicker]：创建一个包含 [CalendarDatePicker] 的对话框，并提供可选的紧凑视图，让用户以一行文本形式输入日期。
+- [showTimePicker]：显示一个包含 Material Design 时间选择器的对话框。
 
 ## 构造函数
 
@@ -34,24 +34,24 @@ CalendarDatePicker({
 })
 ```
 
-Creates a calendar date picker.
+创建一个日历日期选择器。
 
-It will display a grid of days for the [initialDate]'s month, or, if that is null, the [currentDate]'s month. The day indicated by [initialDate] will be selected if it is not null.
+它会显示 [initialDate] 所在月份的日期网格；如果 [initialDate] 为 null，则显示 [currentDate] 所在月份的日期网格。如果 [initialDate] 不为 null，其所指示的日期会被选中。
 
-The optional [onDisplayedMonthChanged] callback can be used to track the currently displayed month.
+可以使用可选的 [onDisplayedMonthChanged] 回调来追踪当前显示的月份。
 
-The user interface provides a way to change the year of the month being displayed. By default it will show the day grid, but this can be changed to start in the year selection interface with [initialCalendarMode] set to [DatePickerMode.year].
+用户界面提供了切换所显示月份年份的方式。默认会显示日期网格，但可以将 [initialCalendarMode] 设为 [DatePickerMode.year]，改为从年份选择界面开始。
 
-The [lastDate] must be after or equal to [firstDate].
+[lastDate] 必须晚于或等于 [firstDate]。
 
-The [initialDate], if provided, must be between [firstDate] and [lastDate] or equal to one of them.
+如果提供了 [initialDate]，它必须在 [firstDate] 与 [lastDate] 之间，或与其中之一相等。
 
-The [currentDate] represents the current day (i.e. today). This date will be highlighted in the day grid. If null, the date of `DateTime.now()` will be used.
+[currentDate] 表示当前这一天（即今天）。这个日期会在日期网格中高亮显示。如果为 null，则使用 `DateTime.now()` 的日期。
 
-If [selectableDayPredicate] and [initialDate] are both non-null, [selectableDayPredicate] must return `true` for the [initialDate].
+如果 [selectableDayPredicate] 和 [initialDate] 都不为 null，[selectableDayPredicate] 对 [initialDate] 必须返回 `true`。
 
 {@template material_ui.calendar_date_picker.calendarDelegate}
-The [calendarDelegate] controls date interpretation, formatting, and navigation within the picker. By providing a custom implementation, you can support alternative calendar systems such as Nepali, Hijri, Buddhist, and more. Defaults to [GregorianCalendarDelegate].
+[calendarDelegate] 控制选择器内日期的解释、格式化和导航方式。通过提供自定义实现，可以支持尼泊尔历、伊斯兰历、佛历等其他历法系统。默认为 [GregorianCalendarDelegate]。
 {@endtemplate}
 
 ## 实例属性
@@ -62,36 +62,37 @@ The [calendarDelegate] controls date interpretation, formatting, and navigation 
 
 ### currentDate
 
-The [DateTime] representing today. It will be highlighted in the day grid.
+表示今天的 [DateTime]。它会在日期网格中高亮显示。
 
 ### firstDate
 
-The earliest allowable [DateTime] that the user can select.
+用户可以选择的最早允许 [DateTime]。
 
 ### initialCalendarMode
 
-The initial display of the calendar picker.
+日历选择器的初始显示模式。
 
-Subsequently changing this has no effect. To change the calendar mode, change the [key] to create a new instance of the [CalendarDatePicker], and provide that widget a new [initialCalendarMode]. This will reset the widget's interactive state.
+之后再修改此值不会产生任何效果。要更改日历模式，需要更改 [key] 以创建一个新的 [CalendarDatePicker] 实例，并为该组件提供新的 [initialCalendarMode]。这样会重置组件的交互状态。
 
 ### initialDate
 
-The initially selected [DateTime] that the picker should display.
+选择器应显示的初始选中 [DateTime]。
 
-Subsequently changing this has no effect. To change the selected date, change the [key] to create a new instance of the [CalendarDatePicker], and provide that widget the new [initialDate]. This will reset the widget's interactive state.
+之后再修改此值不会产生任何效果。要更改选中的日期，需要更改 [key] 以创建一个新的 [CalendarDatePicker] 实例，并为该组件提供新的 [initialDate]。这样会重置组件的交互状态。
 
 ### lastDate
 
-The latest allowable [DateTime] that the user can select.
+用户可以选择的最晚允许 [DateTime]。
 
 ### onDateChanged
 
-Called when the user selects a date in the picker.
+用户在选择器中选择日期时调用。
 
 ### onDisplayedMonthChanged
 
-Called when the user navigates to a new month/year in the picker.
+用户在选择器中导航到新的月份/年份时调用。
 
 ### selectableDayPredicate
 
-Function to provide full control over which dates in the calendar can be selected.
+用于完全控制日历中哪些日期可以被选择的函数。
+</content>

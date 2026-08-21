@@ -3,7 +3,7 @@ title: MaterialLocalizationEsEc
 slug: MaterialLocalizationEsEc-class
 ---
 
-The translations for Spanish Castilian, as used in Ecuador (`es_EC`).
+西班牙语（卡斯蒂利亚语，厄瓜多尔使用）（`es_EC`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEsEc({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian, as used in Ecuador.
+创建西班牙语（卡斯蒂利亚语，厄瓜多尔使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

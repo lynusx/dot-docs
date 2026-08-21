@@ -3,13 +3,13 @@ title: DateRangePickerDialog
 slug: DateRangePickerDialog-class
 ---
 
-A Material-style date range picker dialog.
+一个 Material 风格的日期范围选择器对话框。
 
-It is used internally by [showDateRangePicker] or can be directly pushed onto the [Navigator] stack to enable state restoration. See [showDateRangePicker] for a state restoration app example.
+它由 [showDateRangePicker] 在内部使用,也可以直接推入 [Navigator] 栈以启用状态恢复。有关状态恢复的应用示例,请参见 [showDateRangePicker]。
 
-See also:
+另请参阅:
 
-- [showDateRangePicker], which is a way to display the date picker.
+- [showDateRangePicker],一种显示日期选择器的方式。
 
 ## 构造函数
 
@@ -44,7 +44,7 @@ const DateRangePickerDialog({
 })
 ```
 
-A Material-style date range picker dialog.
+一个 Material 风格的日期范围选择器对话框。
 
 ## 实例属性
 
@@ -54,92 +54,92 @@ A Material-style date range picker dialog.
 
 ### cancelText
 
-The label on the cancel button for the text input mode.
+文本输入模式下取消按钮上的标签。
 
-If null, the localized value of [MaterialLocalizations.cancelButtonLabel] is used.
+如果为 null,则使用 [MaterialLocalizations.cancelButtonLabel] 的本地化值。
 
 ### confirmText
 
-The label on the "OK" button for the text input mode.
+文本输入模式下"确定"按钮上的标签。
 
-If null, the localized value of [MaterialLocalizations.okButtonLabel] is used.
+如果为 null,则使用 [MaterialLocalizations.okButtonLabel] 的本地化值。
 
 ### currentDate
 
-no setter
-The [currentDate] represents the current day (i.e. today).
+无 setter
+[currentDate] 表示当前日期(即今天)。
 
-This date will be highlighted in the day grid.
+该日期会在日期网格中高亮显示。
 
-If `null`, the date of `calendarDelegate.now()` will be used.
+如果为 `null`,则使用 `calendarDelegate.now()` 得到的日期。
 
 ### errorFormatText
 
-The message used when an input text isn't in a proper date format.
+当输入文本不是正确的日期格式时使用的提示信息。
 
-If null, the localized value of [MaterialLocalizations.invalidDateFormatLabel] is used.
+如果为 null,则使用 [MaterialLocalizations.invalidDateFormatLabel] 的本地化值。
 
 ### errorInvalidRangeText
 
-The message used when the date range is invalid (e.g. start date is after end date).
+当日期范围无效时(例如起始日期晚于结束日期)使用的提示信息。
 
-If null, the localized value of [MaterialLocalizations.invalidDateRangeLabel] is used.
+如果为 null,则使用 [MaterialLocalizations.invalidDateRangeLabel] 的本地化值。
 
 ### errorInvalidText
 
-The message used when an input text isn't a selectable date.
+当输入文本不是可选日期时使用的提示信息。
 
-If null, the localized value of [MaterialLocalizations.dateOutOfRangeLabel] is used.
+如果为 null,则使用 [MaterialLocalizations.dateOutOfRangeLabel] 的本地化值。
 
 ### fieldEndHintText
 
-The text used to prompt the user when no text has been entered in the end field.
+当结束日期字段中未输入任何文本时,用于提示用户的文本。
 
-If null, the localized value of [MaterialLocalizations.dateHelpText] is used.
+如果为 null,则使用 [MaterialLocalizations.dateHelpText] 的本地化值。
 
 ### fieldEndLabelText
 
-The label for the end date text input field.
+结束日期文本输入字段的标签。
 
-If null, the localized value of [MaterialLocalizations.dateRangeEndLabel] is used.
+如果为 null,则使用 [MaterialLocalizations.dateRangeEndLabel] 的本地化值。
 
 ### fieldStartHintText
 
-The text used to prompt the user when no text has been entered in the start field.
+当起始日期字段中未输入任何文本时,用于提示用户的文本。
 
-If null, the localized value of [MaterialLocalizations.dateHelpText] is used.
+如果为 null,则使用 [MaterialLocalizations.dateHelpText] 的本地化值。
 
 ### fieldStartLabelText
 
-The label for the start date text input field.
+起始日期文本输入字段的标签。
 
-If null, the localized value of [MaterialLocalizations.dateRangeStartLabel] is used.
+如果为 null,则使用 [MaterialLocalizations.dateRangeStartLabel] 的本地化值。
 
 ### firstDate
 
-The earliest allowable date on the date range.
+日期范围中允许的最早日期。
 
 ### helpText
 
-The label displayed at the top of the dialog.
+显示在对话框顶部的标签。
 
-If null, the localized value of [MaterialLocalizations.dateRangePickerHelpText] is used.
+如果为 null,则使用 [MaterialLocalizations.dateRangePickerHelpText] 的本地化值。
 
 ### initialDateRange
 
-The date range that the date range picker starts with when it opens.
+日期范围选择器打开时的初始日期范围。
 
-If an initial date range is provided, `initialDateRange.start` and `initialDateRange.end` must both fall between or on [firstDate] and [lastDate]. For all of these [DateTime] values, only their dates are considered. Their time fields are ignored.
+如果提供了初始日期范围,`initialDateRange.start` 和 `initialDateRange.end` 都必须落在 [firstDate] 和 [lastDate] 之间(含边界)。对于所有这些 [DateTime] 值,只考虑其日期部分,时间字段会被忽略。
 
-If [initialDateRange] is non-null, then it will be used as the initially selected date range. If it is provided, `initialDateRange.start` must be before or on `initialDateRange.end`.
+如果 [initialDateRange] 非 null,则会将其作为初始选中的日期范围。如果提供该值,`initialDateRange.start` 必须早于或等于 `initialDateRange.end`。
 
 ### initialEntryMode
 
-The initial date range picker entry mode.
+日期范围选择器的初始输入方式。
 
-The date range has two main modes: [DatePickerEntryMode.calendar] (a scrollable calendar month grid) or [DatePickerEntryMode.input] (two text input fields) mode.
+日期范围选择器有两种主要模式:[DatePickerEntryMode.calendar](可滚动的日历月份网格)或 [DatePickerEntryMode.input](两个文本输入字段)模式。
 
-It defaults to [DatePickerEntryMode.calendar].
+默认值为 [DatePickerEntryMode.calendar]。
 
 ### keyboardType
 
@@ -147,29 +147,29 @@ It defaults to [DatePickerEntryMode.calendar].
 
 ### lastDate
 
-The latest allowable date on the date range.
+日期范围中允许的最晚日期。
 
 ### restorationId
 
-Restoration ID to save and restore the state of the [DateRangePickerDialog].
+用于保存和恢复 [DateRangePickerDialog] 状态的恢复 ID。
 
-If it is non-null, the date range picker will persist and restore the date range selected on the dialog.
+如果非 null,日期范围选择器将持久化并恢复对话框中已选中的日期范围。
 
-The state of this widget is persisted in a [RestorationBucket] claimed from the surrounding [RestorationScope] using the provided restoration ID.
+此组件的状态会使用提供的恢复 ID,持久化保存到从周围的 [RestorationScope] 获取的 [RestorationBucket] 中。
 
-See also:
+另请参阅:
 
-- [RestorationManager], which explains how state restoration works in Flutter.
+- [RestorationManager],解释 Flutter 中状态恢复的工作原理。
 
 ### saveText
 
-The label on the save button for the fullscreen calendar mode.
+全屏日历模式下保存按钮上的标签。
 
-If null, the localized value of [MaterialLocalizations.saveButtonLabel] is used.
+如果为 null,则使用 [MaterialLocalizations.saveButtonLabel] 的本地化值。
 
 ### selectableDayPredicate
 
-Function to provide full control over which [DateTime] can be selected.
+用于完全控制哪些 [DateTime] 可被选中的函数。
 
 ### switchToCalendarEntryModeIcon
 

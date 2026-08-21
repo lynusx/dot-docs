@@ -3,7 +3,7 @@ title: MaterialLocalizationZh
 slug: MaterialLocalizationZh-class
 ---
 
-The translations for Chinese (`zh`).
+中文（`zh`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationZh({
 })
 ```
 
-Create an instance of the translation bundle for Chinese.
+创建中文翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

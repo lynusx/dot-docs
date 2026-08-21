@@ -3,7 +3,7 @@ title: MaterialLocalizationSk
 slug: MaterialLocalizationSk-class
 ---
 
-The translations for Slovak (`sk`).
+斯洛伐克语（`sk`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSk({
 })
 ```
 
-Create an instance of the translation bundle for Slovak.
+创建斯洛伐克语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

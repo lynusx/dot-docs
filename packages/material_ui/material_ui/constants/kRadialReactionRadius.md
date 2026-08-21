@@ -3,4 +3,4 @@ title: kRadialReactionRadius
 slug: kRadialReactionRadius-variable
 ---
 
-The default radius of a circular material ink response in logical pixels.
+圆形 material 墨水响应的默认半径，以逻辑像素为单位。

@@ -3,15 +3,15 @@ title: TableRowInkWell
 slug: TableRowInkWell-class
 ---
 
-A rectangular area of a Material that responds to touch but clips its ink splashes to the current table row of the nearest table.
+Material 上的一块矩形区域，会响应触摸操作，但会将其墨水飞溅效果裁剪到最近表格的当前表格行范围内。
 
-Must have an ancestor [Material] widget in which to cause ink reactions and an ancestor [Table] widget to establish a row.
+必须存在一个祖先 [Material] 组件才能产生墨水反应效果，还必须存在一个祖先 [Table] 组件来确定行。
 
-The [TableRowInkWell] must be in the same coordinate space (modulo translations) as the [Table]. If it's rotated or scaled or otherwise transformed, it will not be able to describe the rectangle of the row in its own coordinate system as a [Rect], and thus the splash will not occur. (In general, this is easy to achieve: just put the [TableRowInkWell] as the direct child of the [Table], and put the other contents of the cell inside it.)
+[TableRowInkWell] 必须与 [Table] 处于同一坐标空间中（平移变换除外）。如果它被旋转、缩放或做了其他变换，就无法在自身坐标系中以 [Rect] 的形式描述该行的矩形区域，从而不会产生飞溅效果。（通常很容易做到这一点：只需将 [TableRowInkWell] 作为 [Table] 的直接子组件，并把单元格的其他内容放在它内部即可。）
 
-See also:
+另请参阅：
 
-- [DataTable], which makes use of [TableRowInkWell] when [DataRow.onSelectChanged] is defined and [DataCell.onTap] is not.
+- [DataTable]，在定义了 [DataRow.onSelectChanged] 且未定义 [DataCell.onTap] 时会使用 [TableRowInkWell]。
 
 ## 构造函数
 
@@ -33,4 +33,4 @@ const TableRowInkWell({
 })
 ```
 
-Creates an ink well for a table row.
+为表格行创建一个水波纹响应区。

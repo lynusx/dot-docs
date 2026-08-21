@@ -29,13 +29,13 @@ Future<TimeOfDay?> showTimePicker({
 })
 ```
 
-Shows a dialog containing a Material Design time picker.
+显示一个包含 Material Design 时间选择器的对话框。
 
-The returned Future resolves to the time selected by the user when the user closes the dialog. If the user cancels the dialog, null is returned.
+当用户关闭对话框时，返回的 Future 会解析为用户选中的时间。如果用户取消了对话框，则返回 null。
 
 <callout-box>
 
-Show a dialog with [initialTime] equal to the current time.
+显示一个 [initialTime] 等于当前时间的对话框。
 
 ```dart
 Future<TimeOfDay?> selectedTime = showTimePicker(
@@ -46,35 +46,35 @@ Future<TimeOfDay?> selectedTime = showTimePicker(
 
 </callout-box>
 
-The [context], [barrierDismissible], [barrierColor], [barrierLabel], [useRootNavigator] and [routeSettings] arguments are passed to [showDialog], the documentation for which discusses how it is used.
+[context]、[barrierDismissible]、[barrierColor]、[barrierLabel]、[useRootNavigator] 和 [routeSettings] 参数会被传给 [showDialog]，其文档中讨论了这些参数的用法。
 
-The [builder] parameter can be used to wrap the dialog widget to add inherited widgets like [Localizations.override], [Directionality], or [MediaQuery].
+[builder] 参数可用于包裹对话框组件，以添加诸如 [Localizations.override]、[Directionality] 或 [MediaQuery] 之类的继承组件。
 
-The `initialEntryMode` parameter can be used to determine the initial time entry selection of the picker (either a clock dial or text input).
+`initialEntryMode` 参数可用于确定选择器最初的时间输入选择方式（时钟表盘或文本输入）。
 
-Optional strings for the [helpText], [cancelText], [errorInvalidText], [hourLabelText], [minuteLabelText] and [confirmText] can be provided to override the default values.
+可以为 [helpText]、[cancelText]、[errorInvalidText]、[hourLabelText]、[minuteLabelText] 和 [confirmText] 提供可选字符串，以覆盖默认值。
 
-The optional [orientation] parameter sets the [Orientation] to use when displaying the dialog. By default, the orientation is derived from the [MediaQueryData.size] of the ambient [MediaQuery]: wide sizes use the landscape orientation, and tall sizes use the portrait orientation. Use this parameter to override the default and force the dialog to appear in either portrait or landscape mode.
+可选的 [orientation] 参数用于设置显示对话框时使用的 [Orientation]。默认情况下，方向是根据环境 [MediaQuery] 的 [MediaQueryData.size] 推导得出的：宽尺寸使用横向，高尺寸使用纵向。使用此参数可以覆盖默认设置，强制对话框以纵向或横向模式显示。
 
 {@template material_ui.time_picker.switchToInputEntryModeIcon}
-The optional [switchToInputEntryModeIcon] argument can be used to customize the input method icon that is shown when the [TimePickerEntryMode] is [TimePickerEntryMode.dial].
+可选的 [switchToInputEntryModeIcon] 参数用于自定义当 [TimePickerEntryMode] 为 [TimePickerEntryMode.dial] 时显示的输入方式图标。
 
-Defaults to an [Icon] widget with [Icons.keyboard_outlined] as icon.
+默认使用一个以 [Icons.keyboard_outlined] 为图标的 [Icon] 组件。
 {@endtemplate}
 
 {@template material_ui.time_picker.switchToTimerEntryModeIcon}
-The optional [switchToTimerEntryModeIcon] argument can be used to customize the input method icon that is shown when the [TimePickerEntryMode] is [TimePickerEntryMode.input].
+可选的 [switchToTimerEntryModeIcon] 参数用于自定义当 [TimePickerEntryMode] 为 [TimePickerEntryMode.input] 时显示的输入方式图标。
 
-Defaults to an [Icon] widget with [Icons.access_time] as icon.
+默认使用一个以 [Icons.access_time] 为图标的 [Icon] 组件。
 {@endtemplate}
 
 {@macro flutter.widgets.RawDialogRoute}
 
-By default, the time picker gets its colors from the overall theme's [ColorScheme]. The time picker can be further customized by providing a [TimePickerThemeData] to the overall theme.
+默认情况下，时间选择器的颜色取自整体主题的 [ColorScheme]。也可以通过为整体主题提供 [TimePickerThemeData] 来进一步自定义时间选择器。
 
 <callout-box>
 
-Show a dialog with the text direction overridden to be [TextDirection.rtl].
+显示一个文字方向被覆盖为 [TextDirection.rtl] 的对话框。
 
 ```dart
 Future<TimeOfDay?> selectedTimeRTL = showTimePicker(
@@ -93,7 +93,7 @@ Future<TimeOfDay?> selectedTimeRTL = showTimePicker(
 
 <callout-box>
 
-Show a dialog with time unconditionally displayed in 24 hour format.
+显示一个时间始终以 24 小时制显示的对话框。
 
 ```dart
 Future<TimeOfDay?> selectedTime24Hour = showTimePicker(
@@ -112,7 +112,7 @@ Future<TimeOfDay?> selectedTime24Hour = showTimePicker(
 
 <callout-box>
 
-This example illustrates how to open a time picker, and allows exploring some of the variations in the types of time pickers that may be shown.
+此示例展示了如何打开一个时间选择器，并探索可显示的几种不同类型时间选择器的变化。
 
 {@macro material_ui.dartpad_guide}
 
@@ -120,8 +120,8 @@ This example illustrates how to open a time picker, and allows exploring some of
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [showDatePicker], which shows a dialog that contains a Material Design date picker.
-- [TimePickerThemeData], which allows you to customize the colors, typography, and shape of the time picker.
-- [DisplayFeatureSubScreen], which documents the specifics of how [DisplayFeature]s can split the screen into sub-screens.
+- [showDatePicker]，显示一个包含 Material Design 日期选择器的对话框。
+- [TimePickerThemeData]，允许自定义时间选择器的颜色、排版和形状。
+- [DisplayFeatureSubScreen]，记录了 [DisplayFeature] 如何将屏幕拆分为多个子屏幕的具体细节。

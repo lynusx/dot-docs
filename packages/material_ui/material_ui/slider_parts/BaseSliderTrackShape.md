@@ -3,21 +3,21 @@ title: BaseSliderTrackShape
 slug: BaseSliderTrackShape-mixin
 ---
 
-Base track shape that provides an implementation of [getPreferredRect] for default sizing.
+基础轨道形状，为默认尺寸提供了 [getPreferredRect] 的实现。
 
-The height is set from [SliderThemeData.trackHeight] and the width of the parent box less the larger of the widths of [SliderThemeData.thumbShape] and [SliderThemeData.overlayShape].
+高度取自 [SliderThemeData.trackHeight]，宽度为父级容器的宽度减去 [SliderThemeData.thumbShape] 和 [SliderThemeData.overlayShape] 两者宽度中较大的一个。
 
-See also:
+另请参阅：
 
-- [RectangularSliderTrackShape], which is a track shape with sharp rectangular edges
-- [RoundedRectSliderTrackShape], which is a track shape with round stadium-like edges.
+- [RectangularSliderTrackShape]，一种带有尖锐矩形边缘的轨道形状。
+- [RoundedRectSliderTrackShape]，一种带有圆形体育场式边缘的轨道形状。
 
 ## 实例属性
 
 ### isRounded
 
-no setter
-Whether the track shape is rounded. This is used to determine the correct position of the thumb in relation to the track. Defaults to false.
+无设置器
+轨道形状是否为圆角。此属性用于确定滑块相对于轨道的正确位置。默认为 false。
 
 ## 实例方法
 
@@ -33,8 +33,8 @@ Rect getPreferredRect({
 })
 ```
 
-Returns a rect that represents the track bounds that fits within the [Slider].
+返回一个矩形，表示适配 [Slider] 的轨道边界。
 
-The width is the width of the [Slider] or [RangeSlider], but padded by the max of the overlay and thumb radius. The height is defined by the [SliderThemeData.trackHeight].
+宽度为 [Slider] 或 [RangeSlider] 的宽度，但会以光晕（overlay）半径和滑块半径两者中较大的一个作为内边距。高度由 [SliderThemeData.trackHeight] 定义。
 
-The [Rect] is centered both horizontally and vertically within the slider bounds.
+该 [Rect] 会在滑块边界内水平和垂直方向上都居中。

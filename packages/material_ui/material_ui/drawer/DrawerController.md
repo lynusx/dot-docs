@@ -3,16 +3,16 @@ title: DrawerController
 slug: DrawerController-class
 ---
 
-Provides interactive behavior for [Drawer] widgets.
+为 [Drawer] 组件提供交互行为。
 
-Rarely used directly. Drawer controllers are typically created automatically by [Scaffold] widgets.
+很少直接使用。抽屉控制器通常由 [Scaffold] 组件自动创建。
 
-The drawer controller provides the ability to open and close a drawer, either via an animation or via user interaction. When closed, the drawer collapses to a translucent gesture detector that can be used to listen for edge swipes.
+抽屉控制器提供了通过动画或用户交互打开和关闭抽屉的能力。关闭时，抽屉会收缩成一个半透明的手势检测区域，可用于监听边缘滑动手势。
 
-See also:
+另请参阅：
 
-- [Drawer], a container with the default width of a drawer.
-- [Scaffold.drawer], the [Scaffold] slot for showing a drawer.
+- [Drawer]，一个具有默认抽屉宽度的容器。
+- [Scaffold.drawer]，[Scaffold] 中用于显示抽屉的插槽。
 
 ## 构造函数
 
@@ -33,11 +33,11 @@ const DrawerController({
 })
 ```
 
-Creates a controller for a [Drawer].
+为 [Drawer] 创建一个控制器。
 
-Rarely used directly.
+很少直接使用。
 
-The [child] argument is typically a [Drawer].
+[child] 参数通常是一个 [Drawer]。
 
 ## 静态方法
 
@@ -47,11 +47,11 @@ The [child] argument is typically a [Drawer].
 DrawerController? maybeOf(BuildContext context)
 ```
 
-The closest instance of [DrawerController] that encloses the given context, or null if none is found.
+包裹给定上下文的最近的 [DrawerController] 实例；如果找不到，则返回 null。
 
 <callout-box>
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DrawerController? controller = DrawerController.maybeOf(context);
@@ -59,11 +59,11 @@ DrawerController? controller = DrawerController.maybeOf(context);
 
 </callout-box>
 
-Calling this method will create a dependency on the closest [DrawerController] in the [context], if there is one.
+调用此方法会在 [context] 中最近的 [DrawerController] 上创建一个依赖关系（如果存在的话）。
 
-See also:
+另请参阅：
 
-- [DrawerController.of], which is similar to this method, but asserts if no [DrawerController] ancestor is found.
+- [DrawerController.of]，与此方法类似，但如果找不到 [DrawerController] 祖先组件会触发断言。
 
 ### of
 
@@ -71,15 +71,15 @@ See also:
 DrawerController of(BuildContext context)
 ```
 
-The closest instance of [DrawerController] that encloses the given context.
+包裹给定上下文的最近的 [DrawerController] 实例。
 
-If no instance is found, this method will assert in debug mode and throw an exception in release mode.
+如果找不到该实例，此方法会在调试模式下触发断言，在发布模式下抛出异常。
 
-Calling this method will create a dependency on the closest [DrawerController] in the [context].
+调用此方法会在 [context] 中最近的 [DrawerController] 上创建一个依赖关系。
 
 <callout-box>
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DrawerController controller = DrawerController.of(context);
@@ -91,65 +91,65 @@ DrawerController controller = DrawerController.of(context);
 
 ### alignment
 
-The alignment of the [Drawer].
+[Drawer] 的对齐方式。
 
-This controls the direction in which the user should swipe to open and close the drawer.
+它控制用户应向哪个方向滑动以打开和关闭抽屉。
 
 ### child
 
-The widget below this widget in the tree.
+该组件在组件树中的下级组件。
 
-Typically a [Drawer].
+通常是一个 [Drawer]。
 
 ### dragStartBehavior
 
 {@template material_ui.DrawerController.dragStartBehavior}
-Determines the way that drag start behavior is handled.
+决定拖动起始行为的处理方式。
 
-If set to [DragStartBehavior.start], the drag behavior used for opening and closing a drawer will begin at the position where the drag gesture won the arena. If set to [DragStartBehavior.down] it will begin at the position where a down event is first detected.
+如果设为 [DragStartBehavior.start]，用于打开和关闭抽屉的拖动行为会从拖动手势在竞技场（arena）中获胜的位置开始。如果设为 [DragStartBehavior.down]，则会从首次检测到按下事件的位置开始。
 
-In general, setting this to [DragStartBehavior.start] will make drag animation smoother and setting it to [DragStartBehavior.down] will make drag behavior feel slightly more reactive.
+一般来说，设为 [DragStartBehavior.start] 会使拖动动画更流畅，设为 [DragStartBehavior.down] 会使拖动行为的响应感觉更灵敏。
 
-By default, the drag start behavior is [DragStartBehavior.start].
+默认情况下，拖动起始行为为 [DragStartBehavior.start]。
 
-See also:
+另请参阅：
 
-- [DragGestureRecognizer.dragStartBehavior], which gives an example for the different behaviors.
+- [DragGestureRecognizer.dragStartBehavior]，给出了不同行为的示例。
 
 {@endtemplate}
 
 ### drawerBarrierDismissible
 
-Whether tapping the barrier behind the [Drawer] dismisses it.
+点击 [Drawer] 背后的遮罩层是否会关闭抽屉。
 
-Defaults to true.
+默认值为 true。
 
-If false, tapping the barrier will not dismiss the drawer.
+如果为 false，点击遮罩层将不会关闭抽屉。
 
 ### drawerCallback
 
-Optional callback that is called when a [Drawer] is opened or closed.
+在 [Drawer] 打开或关闭时调用的可选回调。
 
 ### edgeDragWidth
 
-The width of the area within which a horizontal swipe will open the drawer.
+水平滑动手势能够打开抽屉的区域宽度。
 
-By default, the value used is 20.0 added to the padding edge of `MediaQuery.paddingOf(context)` that corresponds to [alignment]. This ensures that the drag area for notched devices is not obscured. For example, if [alignment] is set to [DrawerAlignment.start] and `TextDirection.of(context)` is set to [TextDirection.ltr], 20.0 will be added to `MediaQuery.paddingOf(context).left`.
+默认情况下，使用的值为 20.0 加上 `MediaQuery.paddingOf(context)` 中与 [alignment] 对应一侧的内边距。这样可以确保带缺口设备的拖动区域不会被遮挡。例如，如果 [alignment] 设为 [DrawerAlignment.start]，且 `TextDirection.of(context)` 设为 [TextDirection.ltr]，则会在 `MediaQuery.paddingOf(context).left` 的基础上加上 20.0。
 
 ### enableOpenDragGesture
 
-Determines if the [Drawer] can be opened with a drag gesture.
+决定是否可以通过拖动手势打开 [Drawer]。
 
-By default, the drag gesture is enabled.
+默认情况下，拖动手势是启用的。
 
 ### isDrawerOpen
 
-Whether or not the drawer is opened or closed.
+抽屉当前是打开还是关闭状态。
 
-This parameter is primarily used by the state restoration framework to restore the drawer's animation controller to the open or closed state depending on what was last saved to the target platform before the application was killed.
+此参数主要供状态恢复框架使用，用于在应用被终止之前，根据目标平台上次保存的状态，将抽屉的动画控制器恢复到打开或关闭状态。
 
 ### scrimColor
 
-The color to use for the scrim that obscures the underlying content while a drawer is open.
+抽屉打开时，用于遮盖下方内容的遮罩层颜色。
 
-If this is null, then [DrawerThemeData.scrimColor] is used. If that is also null, then it defaults to [Colors.black54].
+如果为 null，则使用 [DrawerThemeData.scrimColor]；如果该值也为 null，则默认使用 [Colors.black54]。

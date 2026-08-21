@@ -3,13 +3,13 @@ title: ProgressIndicatorTheme
 slug: ProgressIndicatorTheme-class
 ---
 
-An inherited widget that defines the configuration for [ProgressIndicator]s in this widget's subtree.
+一个继承组件，用于定义此组件子树中 [ProgressIndicator] 的配置。
 
-Values specified here are used for [ProgressIndicator] properties that are not given an explicit non-null value.
+此处指定的值适用于未显式赋予非空值的 [ProgressIndicator] 属性。
 
 <callout-box>
 
-Here is an example of a progress indicator theme that applies a red indicator color.
+以下是一个应用了红色指示器颜色的进度指示器主题示例。
 
 ```dart
 const ProgressIndicatorTheme(
@@ -34,7 +34,7 @@ const ProgressIndicatorTheme({
 })
 ```
 
-Creates a theme that controls the configurations for [ProgressIndicator] widgets.
+创建一个用于控制 [ProgressIndicator] 组件配置的主题。
 
 ## 静态方法
 
@@ -44,9 +44,9 @@ Creates a theme that controls the configurations for [ProgressIndicator] widgets
 ProgressIndicatorThemeData of(BuildContext context)
 ```
 
-Returns the [data] from the closest [ProgressIndicatorTheme] ancestor. If there is no ancestor, it returns [ThemeData.progressIndicatorTheme].
+返回距离最近的 [ProgressIndicatorTheme] 祖先的 [data]。如果没有此类祖先，则返回 [ThemeData.progressIndicatorTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ProgressIndicatorThemeData theme = ProgressIndicatorTheme.of(context);
@@ -56,4 +56,4 @@ ProgressIndicatorThemeData theme = ProgressIndicatorTheme.of(context);
 
 ### data
 
-The properties for descendant [ProgressIndicator] widgets.
+后代 [ProgressIndicator] 组件所使用的属性。

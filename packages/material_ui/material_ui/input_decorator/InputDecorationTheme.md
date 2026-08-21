@@ -3,14 +3,14 @@ title: InputDecorationTheme
 slug: InputDecorationTheme-class
 ---
 
-Defines the default appearance of [InputDecorator]s.
+定义 [InputDecorator] 的默认外观。
 
-Descendant widgets obtain the current theme's [InputDecorationThemeData] using [InputDecorationTheme.of]. When a widget uses [InputDecorationTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [InputDecorationTheme.of] 获取当前主题的 [InputDecorationThemeData]。当组件使用 [InputDecorationTheme.of] 时，如果主题之后发生变化，组件会自动重建。
 
-See also:
+另请参阅：
 
-- [InputDecorationThemeData], which describes the actual configuration of an input decoration theme.
-- [ThemeData.inputDecorationTheme], which specifies an input decoration theme as part of the overall Material theme.
+- [InputDecorationThemeData]，描述输入装饰主题的实际配置。
+- [ThemeData.inputDecorationTheme]，将输入装饰主题指定为整体 Material 主题的一部分。
 
 ## 构造函数
 
@@ -61,7 +61,7 @@ const InputDecorationTheme({
 })
 ```
 
-Creates a [InputDecorationTheme] that controls visual parameters for descendant [InputDecorator]s.
+创建一个 [InputDecorationTheme]，用于控制其后代 [InputDecorator] 的视觉参数。
 
 ## 静态方法
 
@@ -71,11 +71,11 @@ Creates a [InputDecorationTheme] that controls visual parameters for descendant 
 InputDecorationThemeData of(BuildContext context)
 ```
 
-Returns the closest [InputDecorationThemeData] instance given the build context.
+根据给定的构建上下文，返回最近的 [InputDecorationThemeData] 实例。
 
-If there is no enclosing [InputDecorationTheme] widget, then [ThemeData.inputDecorationTheme] is used.
+如果没有外层的 [InputDecorationTheme] 组件，则使用 [ThemeData.inputDecorationTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 InputDecorationThemeData theme = InputDecorationTheme.of(context);
@@ -86,266 +86,266 @@ InputDecorationThemeData theme = InputDecorationTheme.of(context);
 ### activeIndicatorBorder
 
 no setter
-The borderSide of the UnderlineInputBorder with `color` and `weight`.
+带有 `color` 和 `weight` 的 UnderlineInputBorder 的边框边。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.activeIndicatorBorder] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.activeIndicatorBorder] 属性。
 
 ### alignLabelWithHint
 
 no setter
-Overrides the default value for [InputDecoration.alignLabelWithHint].
+覆盖 [InputDecoration.alignLabelWithHint] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.alignLabelWithHint] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.alignLabelWithHint] 属性。
 
 ### border
 
 no setter
-Overrides the default value for [InputDecoration.border].
+覆盖 [InputDecoration.border] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.border] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.border] 属性。
 
 ### constraints
 
 no setter
-Overrides the default value for [InputDecoration.constraints].
+覆盖 [InputDecoration.constraints] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.constraints] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.constraints] 属性。
 
 ### contentPadding
 
 no setter
-Overrides the default value for [InputDecoration.contentPadding].
+覆盖 [InputDecoration.contentPadding] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.contentPadding] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.contentPadding] 属性。
 
 ### counterStyle
 
 no setter
-Overrides the default value for [InputDecoration.counterStyle].
+覆盖 [InputDecoration.counterStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.counterStyle] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.counterStyle] 属性。
 
 ### data
 
 no setter
-The properties used for all descendant [TabBar] widgets.
+用于所有后代 [TabBar] 组件的属性。
 
 ### disabledBorder
 
 no setter
-Overrides the default value for [InputDecoration.disabledBorder].
+覆盖 [InputDecoration.disabledBorder] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.disabledBorder] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.disabledBorder] 属性。
 
 ### enabledBorder
 
 no setter
-Overrides the default value for [InputDecoration.enabledBorder].
+覆盖 [InputDecoration.enabledBorder] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.enabledBorder] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.enabledBorder] 属性。
 
 ### errorBorder
 
 no setter
-Overrides the default value for [InputDecoration.errorBorder].
+覆盖 [InputDecoration.errorBorder] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.errorBorder] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.errorBorder] 属性。
 
 ### errorMaxLines
 
 no setter
-Overrides the default value for [InputDecoration.errorMaxLines].
+覆盖 [InputDecoration.errorMaxLines] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.errorMaxLines] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.errorMaxLines] 属性。
 
 ### errorStyle
 
 no setter
-Overrides the default value for [InputDecoration.errorStyle].
+覆盖 [InputDecoration.errorStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.errorStyle] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.errorStyle] 属性。
 
 ### fillColor
 
 no setter
-Overrides the default value for [InputDecoration.fillColor].
+覆盖 [InputDecoration.fillColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.fillColor] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.fillColor] 属性。
 
 ### filled
 
 no setter
-Overrides the default value for [InputDecoration.filled].
+覆盖 [InputDecoration.filled] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.filled] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.filled] 属性。
 
 ### floatingLabelAlignment
 
 no setter
-Overrides the default value for [InputDecoration.floatingLabelAlignment].
+覆盖 [InputDecoration.floatingLabelAlignment] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.floatingLabelAlignment] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.floatingLabelAlignment] 属性。
 
 ### floatingLabelBehavior
 
 no setter
-Overrides the default value for [InputDecoration.floatingLabelBehavior].
+覆盖 [InputDecoration.floatingLabelBehavior] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.floatingLabelBehavior] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.floatingLabelBehavior] 属性。
 
 ### floatingLabelStyle
 
 no setter
-Overrides the default value for [InputDecoration.floatingLabelStyle].
+覆盖 [InputDecoration.floatingLabelStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.floatingLabelStyle] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.floatingLabelStyle] 属性。
 
 ### focusColor
 
 no setter
-Overrides the default value for [InputDecoration.focusColor].
+覆盖 [InputDecoration.focusColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.focusColor] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.focusColor] 属性。
 
 ### focusedBorder
 
 no setter
-Overrides the default value for [InputDecoration.focusedBorder].
+覆盖 [InputDecoration.focusedBorder] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.focusedBorder] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.focusedBorder] 属性。
 
 ### focusedErrorBorder
 
 no setter
-Overrides the default value for [InputDecoration.focusedErrorBorder].
+覆盖 [InputDecoration.focusedErrorBorder] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.focusedErrorBorder] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.focusedErrorBorder] 属性。
 
 ### helperMaxLines
 
 no setter
-Overrides the default value for [InputDecoration.helperMaxLines].
+覆盖 [InputDecoration.helperMaxLines] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.helperMaxLines] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.helperMaxLines] 属性。
 
 ### helperStyle
 
 no setter
-Overrides the default value for [InputDecoration.floatingLabelStyle].
+覆盖 [InputDecoration.floatingLabelStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.helperStyle] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.helperStyle] 属性。
 
 ### hintFadeDuration
 
 no setter
-Overrides the default value for [InputDecoration.hintFadeDuration].
+覆盖 [InputDecoration.hintFadeDuration] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.hintFadeDuration] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.hintFadeDuration] 属性。
 
 ### hintMaxLines
 
 no setter
-Overrides the default value for [InputDecoration.hintMaxLines].
+覆盖 [InputDecoration.hintMaxLines] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.hintMaxLines] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.hintMaxLines] 属性。
 
 ### hintStyle
 
 no setter
-Overrides the default value for [InputDecoration.hintStyle].
+覆盖 [InputDecoration.hintStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.hintStyle] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.hintStyle] 属性。
 
 ### hoverColor
 
 no setter
-Overrides the default value for [InputDecoration.hoverColor].
+覆盖 [InputDecoration.hoverColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.hoverColor] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.hoverColor] 属性。
 
 ### iconColor
 
 no setter
-Overrides the default value for [InputDecoration.iconColor].
+覆盖 [InputDecoration.iconColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.iconColor] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.iconColor] 属性。
 
 ### isCollapsed
 
 no setter
-Overrides the default value for [InputDecoration.isCollapsed].
+覆盖 [InputDecoration.isCollapsed] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.isCollapsed] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.isCollapsed] 属性。
 
 ### isDense
 
 no setter
-Overrides the default value for [InputDecoration.isDense].
+覆盖 [InputDecoration.isDense] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.isDense] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.isDense] 属性。
 
 ### labelStyle
 
 no setter
-Overrides the default value for [InputDecoration.labelStyle].
+覆盖 [InputDecoration.labelStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.labelStyle] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.labelStyle] 属性。
 
 ### outlineBorder
 
 no setter
-The borderSide of the OutlineInputBorder with `color` and `weight`.
+带有 `color` 和 `weight` 的 OutlineInputBorder 的边框边。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.outlineBorder] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.outlineBorder] 属性。
 
 ### prefixIconColor
 
 no setter
-Overrides the default value for [InputDecoration.prefixIconColor].
+覆盖 [InputDecoration.prefixIconColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.prefixIconColor] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.prefixIconColor] 属性。
 
 ### prefixIconConstraints
 
 no setter
-Overrides the default value for [InputDecoration.prefixIconConstraints].
+覆盖 [InputDecoration.prefixIconConstraints] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.prefixIconConstraints] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.prefixIconConstraints] 属性。
 
 ### prefixStyle
 
 no setter
-Overrides the default value for [InputDecoration.prefixStyle].
+覆盖 [InputDecoration.prefixStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.prefixStyle] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.prefixStyle] 属性。
 
 ### suffixIconColor
 
 no setter
-Overrides the default value for [InputDecoration.suffixIconColor].
+覆盖 [InputDecoration.suffixIconColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.suffixIconColor] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.suffixIconColor] 属性。
 
 ### suffixIconConstraints
 
 no setter
-Overrides the default value for [InputDecoration.suffixIconConstraints].
+覆盖 [InputDecoration.suffixIconConstraints] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.suffixIconConstraints] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.suffixIconConstraints] 属性。
 
 ### suffixStyle
 
 no setter
-Overrides the default value for [InputDecoration.suffixStyle].
+覆盖 [InputDecoration.suffixStyle] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.suffixStyle] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.suffixStyle] 属性。
 
 ### visualDensity
 
 no setter
-Overrides the default value for [InputDecoration.visualDensity].
+覆盖 [InputDecoration.visualDensity] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.visualDensity] property in [data] instead.
+此属性已过时，将在未来版本中被废弃：请改用 [data] 中的 [InputDecorationThemeData.visualDensity] 属性。
 
 ## 实例方法
 
@@ -393,9 +393,9 @@ InputDecorationTheme copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。
 
-This method is obsolete and will be deprecated in a future release: please use the [InputDecorationThemeData.copyWith] instead.
+此方法已过时，将在未来版本中被废弃：请改用 [InputDecorationThemeData.copyWith]。
 
 ### merge
 
@@ -403,8 +403,8 @@ This method is obsolete and will be deprecated in a future release: please use t
 InputDecorationTheme merge(InputDecorationTheme? other)
 ```
 
-Returns a copy of this InputDecorationTheme where the non-null fields in the given InputDecorationTheme override the corresponding nullable fields in this InputDecorationTheme.
+返回此 InputDecorationTheme 的副本，其中给定 InputDecorationTheme 里的非空字段会覆盖此 InputDecorationTheme 中相应的可空字段。
 
-The non-nullable fields of InputDecorationTheme, such as [floatingLabelBehavior], [isDense], [isCollapsed], [filled], and [alignLabelWithHint] cannot be overridden.
+InputDecorationTheme 中的非可空字段（例如 [floatingLabelBehavior]、[isDense]、[isCollapsed]、[filled] 和 [alignLabelWithHint]）不能被覆盖。
 
-In other words, the fields of the provided [InputDecorationTheme] are used to fill in the unspecified and nullable fields of this InputDecorationTheme.
+换言之，提供的 [InputDecorationTheme] 的字段会用于填充此 InputDecorationTheme 中未指定的可空字段。

@@ -3,19 +3,19 @@ title: InkRipple
 slug: InkRipple-class
 ---
 
-A visual reaction on a piece of [Material] to user input.
+[Material] 上对用户输入的一种视觉反馈。
 
-A circular ink feature whose origin starts at the input touch point and whose radius expands from 60% of the final radius. The splash origin animates to the center of its [referenceBox].
+一种圆形的墨迹特效，其起点位于输入触点处，半径从最终半径的 60% 开始扩展。水波纹的起点会以动画形式移动到其 [referenceBox] 的中心。
 
-This object is rarely created directly. Instead of creating an ink ripple, consider using an [InkResponse] or [InkWell] widget, which uses gestures (such as tap and long-press) to trigger ink splashes. This class is used when the [Theme]'s [ThemeData.splashFactory] is [InkRipple.splashFactory].
+此对象很少直接创建。与其直接创建一个 ink ripple，不如考虑使用 [InkResponse] 或 [InkWell] 组件，它们通过手势（例如点击和长按）触发墨迹波纹。当 [Theme] 的 [ThemeData.splashFactory] 为 [InkRipple.splashFactory] 时会使用此类。
 
-See also:
+另请参阅：
 
-- [InkSplash], which is an ink splash feature that expands less aggressively than the ripple.
-- [InkResponse], which uses gestures to trigger ink highlights and ink splashes in the parent [Material].
-- [InkWell], which is a rectangular [InkResponse] (the most common type of ink response).
-- [Material], which is the widget on which the ink splash is painted.
-- [InkHighlight], which is an ink feature that emphasizes a part of a [Material].
+- [InkSplash]，一种扩展幅度比 ripple 更小的墨迹波纹特效。
+- [InkResponse]，它使用手势在父级 [Material] 中触发墨迹高亮和墨迹波纹。
+- [InkWell]，一种矩形的 [InkResponse]（最常见的墨迹响应类型）。
+- [Material]，墨迹波纹绘制于其上的组件。
+- [InkHighlight]，一种用于强调 [Material] 某一部分的墨迹特效。
 
 ## 构造函数
 
@@ -37,18 +37,18 @@ InkRipple({
 })
 ```
 
-Begin a ripple, centered at [position] relative to [referenceBox].
+开始一个水波纹，中心位于相对 [referenceBox] 的 [position] 处。
 
-The [controller] argument is typically obtained via `Material.of(context)`.
+[controller] 参数通常通过 `Material.of(context)` 获取。
 
-If [containedInkWell] is true, then the ripple will be sized to fit the well rectangle, then clipped to it when drawn. The well rectangle is the box returned by [rectCallback], if provided, or otherwise is the bounds of the [referenceBox].
+如果 [containedInkWell] 为 true，则水波纹会被调整为适配 well 矩形的大小，并在绘制时裁剪到该矩形范围内。well 矩形是 [rectCallback]（如果提供）返回的盒子，否则为 [referenceBox] 的边界。
 
-If [containedInkWell] is false, then [rectCallback] should be null. The ink ripple is clipped only to the edges of the [Material]. This is the default.
+如果 [containedInkWell] 为 false，则 [rectCallback] 应为 null。此时墨迹波纹仅会裁剪到 [Material] 的边缘，这是默认行为。
 
-When the ripple is removed, [onRemoved] will be called.
+水波纹被移除时会调用 [onRemoved]。
 
 ## 静态属性
 
 ### splashFactory
 
-Used to specify this type of ink splash for an [InkWell], [InkResponse], material [Theme], or [ButtonStyle].
+用于为 [InkWell]、[InkResponse]、Material [Theme] 或 [ButtonStyle] 指定此类型的墨迹波纹。

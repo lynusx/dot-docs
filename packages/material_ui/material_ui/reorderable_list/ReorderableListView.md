@@ -3,11 +3,11 @@ title: ReorderableListView
 slug: ReorderableListView-class
 ---
 
-A list whose items the user can interactively reorder by dragging.
+一个可让用户通过拖动交互式地重新排序其中项目的列表。
 
-Learn more about [ReorderableListView] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=3fB1mxOsqJE).
+可在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=3fB1mxOsqJE)了解 [ReorderableListView] 的更多信息。
 
-This sample shows by dragging the user can reorder the items of the list. The [onReorderItem] parameter will be called when a child widget is dragged to a new position.
+此示例展示了用户如何通过拖动来重新排序列表中的项目。当子组件被拖动到新位置时，会调用 [onReorderItem] 参数。
 
 <callout-box>
 
@@ -17,15 +17,15 @@ This sample shows by dragging the user can reorder the items of the list. The [o
 
 </callout-box>
 
-By default, on desktop platforms each item will have a drag handle added on top of it that will allow the user to grab it to move the item. On mobile platforms, no drag handle will be added, but when the user long presses anywhere on the item it will start moving the item. Displaying drag handles can be controlled with [ReorderableListView.buildDefaultDragHandles].
+默认情况下，在桌面平台上，每个项目顶部都会添加一个拖动手柄，用户可以抓住它来移动该项目。在移动平台上，不会添加拖动手柄，但用户长按项目的任意位置即可开始移动该项目。可以通过 [ReorderableListView.buildDefaultDragHandles] 控制是否显示拖动手柄。
 
-All list items must have a key.
+所有列表项都必须有一个键。
 
-This example demonstrates using the [ReorderableListView.proxyDecorator] callback to customize the appearance of a list item while it's being dragged.
+此示例演示了如何使用 [ReorderableListView.proxyDecorator] 回调，在拖动过程中自定义列表项的外观。
 
 <callout-box>
 
-While a drag is underway, the widget returned by the [ReorderableListView.proxyDecorator] callback serves as a "proxy" (a substitute) for the item in the list. The proxy is created with the original list item as its child. The [ReorderableListView.proxyDecorator] callback in this example is similar to the default one except that it changes the proxy item's background color.
+在拖动过程中，[ReorderableListView.proxyDecorator] 回调返回的组件会充当列表中该项目的"代理"（替代品）。该代理以原始列表项作为其子组件创建。此示例中的 [ReorderableListView.proxyDecorator] 回调与默认回调类似，区别在于它会更改代理项目的背景颜色。
 
 {@macro material_ui.dartpad_guide}
 
@@ -33,11 +33,11 @@ While a drag is underway, the widget returned by the [ReorderableListView.proxyD
 
 </callout-box>
 
-This example demonstrates using the [ReorderableListView.proxyDecorator] callback to customize the appearance of a [Card] while it's being dragged.
+此示例演示了如何使用 [ReorderableListView.proxyDecorator] 回调，在拖动过程中自定义 [Card] 的外观。
 
 <callout-box>
 
-The default [proxyDecorator] wraps the dragged item in a [Material] widget and animates its elevation. This example demonstrates how to use the [ReorderableListView.proxyDecorator] callback to update the dragged card elevation without inserted a new [Material] widget.
+默认的 [proxyDecorator] 会将被拖动的项目包裹在一个 [Material] 组件中，并为其阴影高度（elevation）添加动画。此示例演示了如何使用 [ReorderableListView.proxyDecorator] 回调来更新被拖动卡片的阴影高度，而无需插入新的 [Material] 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -84,13 +84,13 @@ ReorderableListView({
 })
 ```
 
-Creates a reorderable list from a pre-built list of widgets.
+通过预先构建好的组件列表创建一个可重新排序的列表。
 
-This constructor is appropriate for lists with a small number of children because constructing the [List] requires doing work for every child that could possibly be displayed in the list view instead of just those children that are actually visible.
+此构造函数适用于子项数量较少的列表，因为构造 [List] 需要为列表视图中可能显示的每个子项都执行相应操作，而不只是为实际可见的子项。
 
-See also:
+另请参阅：
 
-- [ReorderableListView.builder], which allows you to build a reorderable list where the items are built as needed when scrolling the list.
+- [ReorderableListView.builder]，可用于构建一个按需在滚动列表时构建各项的可重新排序列表。
 
 ### builder
 
@@ -130,15 +130,15 @@ const ReorderableListView.builder({
 })
 ```
 
-Creates a reorderable list from widget items that are created on demand.
+通过按需创建的组件项创建一个可重新排序的列表。
 
-This constructor is appropriate for list views with a large number of children because the builder is called only for those children that are actually visible.
+此构造函数适用于子项数量较多的列表视图，因为构建器仅会针对实际可见的子项被调用。
 
-The `itemBuilder` callback will be called only with indices greater than or equal to zero and less than `itemCount`.
+`itemBuilder` 回调只会以大于等于 0 且小于 `itemCount` 的索引被调用。
 
-The `itemBuilder` should always return a non-null widget, and actually create the widget instances when called. Avoid using a builder that returns a previously-constructed widget; if the list view's children are created in advance, or all at once when the [ReorderableListView] itself is created, it is more efficient to use the [ReorderableListView] constructor. Even more efficient, however, is to create the instances on demand using this constructor's `itemBuilder` callback.
+`itemBuilder` 应始终返回一个非空组件，并在被调用时真正创建组件实例。请避免使用返回预先构造好的组件的构建器；如果列表视图的子项是预先创建的，或是在创建 [ReorderableListView] 本身时一次性全部创建的，那么使用 [ReorderableListView] 构造函数会更高效。但更高效的做法是使用此构造函数的 `itemBuilder` 回调按需创建实例。
 
-This example creates a list using the [ReorderableListView.builder] constructor. Using the [IndexedWidgetBuilder], The list items are built lazily on demand.
+此示例使用 [ReorderableListView.builder] 构造函数创建了一个列表。借助 [IndexedWidgetBuilder]，列表项会按需惰性构建。
 
 <callout-box>
 
@@ -148,17 +148,17 @@ This example creates a list using the [ReorderableListView.builder] constructor.
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ReorderableListView], which allows you to build a reorderable list with all the items passed into the constructor.
+- [ReorderableListView]，可用于构建一个将所有项目传入构造函数的可重新排序列表。
 
 ## 实例属性
 
 ### anchor
 
-The relative position of the zero scroll offset.
+零滚动偏移量的相对位置。
 
-For more information, see [ScrollView.anchor].
+更多信息请参阅 [ScrollView.anchor]。
 
 ### autoScrollerVelocityScalar
 
@@ -168,13 +168,13 @@ For more information, see [ScrollView.anchor].
 
 ### buildDefaultDragHandles
 
-If true: on desktop platforms, a drag handle is stacked over the center of each item's trailing edge; on mobile platforms, a long press anywhere on the item starts a drag.
+如果为 true：在桌面平台上，每个项目的尾部边缘中央会叠加一个拖动手柄；在移动平台上，长按项目的任意位置即可开始拖动。
 
-The default desktop drag handle is just an [Icons.drag_handle] wrapped by a [ReorderableDragStartListener]. On mobile platforms, the entire item is wrapped with a [ReorderableDelayedDragStartListener].
+默认的桌面端拖动手柄只是一个由 [ReorderableDragStartListener] 包裹的 [Icons.drag_handle]。在移动平台上，则是整个项目都被 [ReorderableDelayedDragStartListener] 包裹。
 
-To change the appearance or the layout of the drag handles, make this parameter false and wrap each list item, or a widget within each list item, with [ReorderableDragStartListener] or [ReorderableDelayedDragStartListener], or a custom subclass of [ReorderableDragStartListener].
+要更改拖动手柄的外观或布局，可将此参数设为 false，并用 [ReorderableDragStartListener]、[ReorderableDelayedDragStartListener]，或 [ReorderableDragStartListener] 的自定义子类，包裹每个列表项或列表项内的某个组件。
 
-The following sample specifies `buildDefaultDragHandles: false`, and uses a [Card] at the leading edge of each item for the item's drag handle.
+以下示例指定了 `buildDefaultDragHandles: false`，并在每个项目的起始边缘使用一个 [Card] 作为该项目的拖动手柄。
 
 <callout-box>
 
@@ -192,7 +192,7 @@ The following sample specifies `buildDefaultDragHandles: false`, and uses a [Car
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.hardEdge].
+默认为 [Clip.hardEdge]。
 
 ### dragBoundaryProvider
 
@@ -204,15 +204,15 @@ Defaults to [Clip.hardEdge].
 
 ### footer
 
-A non-reorderable footer item to show after the items of the list.
+在列表项之后显示的、不可重新排序的页脚项目。
 
-If null, no footer will appear after the list.
+如果为空，则列表之后不会出现页脚。
 
 ### header
 
-A non-reorderable header item to show before the items of the list.
+在列表项之前显示的、不可重新排序的页眉项目。
 
-If null, no header will appear before the list.
+如果为空，则列表之前不会出现页眉。
 
 ### itemBuilder
 
@@ -234,17 +234,17 @@ If null, no header will appear before the list.
 
 {@macro flutter.widgets.scroll_view.keyboardDismissBehavior}
 
-If [keyboardDismissBehavior] is null then it will fallback to the inherited [ScrollBehavior.getKeyboardDismissBehavior].
+如果 [keyboardDismissBehavior] 为空，则会回退到继承的 [ScrollBehavior.getKeyboardDismissBehavior]。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the drag handle.
+鼠标指针进入或悬停在拖动手柄上时使用的光标。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是一个 [WidgetStateMouseCursor]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.dragged].
+- [WidgetState.dragged]。
 
-If this property is null, [SystemMouseCursors.grab] will be used when hovering, and [SystemMouseCursors.grabbing] when dragging.
+如果此属性为空，则悬停时使用 [SystemMouseCursors.grab]，拖动时使用 [SystemMouseCursors.grabbing]。
 
 ### onReorder
 
@@ -274,7 +274,7 @@ If this property is null, [SystemMouseCursors.grab] will be used when hovering, 
 
 {@macro material_ui.paginated_data_table.primary}
 
-Defaults to true when [scrollDirection] is [Axis.vertical] and [scrollController] is null.
+当 [scrollDirection] 为 [Axis.vertical] 且 [scrollController] 为空时，默认为 true。
 
 ### prototypeItem
 

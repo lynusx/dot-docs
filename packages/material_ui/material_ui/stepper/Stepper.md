@@ -3,13 +3,13 @@ title: Stepper
 slug: Stepper-class
 ---
 
-A material stepper widget that displays progress through a sequence of steps. Steppers are particularly useful in the case of forms where one step requires the completion of another one, or where multiple steps need to be completed in order to submit the whole form.
+用于展示一系列步骤进度的 Material 风格步骤条组件。步骤条尤其适用于某一步骤需要先完成另一步骤才能进行、或需要完成多个步骤才能提交整个表单的场景。
 
-The widget is a flexible wrapper. A parent class should pass [currentStep] to this widget based on some logic triggered by the three callbacks that it provides.
+该组件是一个灵活的包装器。父级类应根据其提供的三个回调所触发的某些逻辑，把 [currentStep] 传给这个组件。
 
 <callout-box>
 
-An example the shows how to use the [Stepper], and the [Stepper] UI appearance.
+一个展示如何使用 [Stepper] 及其 UI 外观的示例。
 
 {@macro material_ui.dartpad_guide}
 
@@ -17,7 +17,7 @@ An example the shows how to use the [Stepper], and the [Stepper] UI appearance.
 
 </callout-box>
 
-See also:
+另请参阅：
 
 - [Step]
 - <https://material.io/archive/guidelines/components/steppers.html>
@@ -52,62 +52,62 @@ const Stepper({
 })
 ```
 
-Creates a stepper from a list of steps.
+根据步骤列表创建一个步骤条。
 
-This widget is not meant to be rebuilt with a different list of steps unless a key is provided in order to distinguish the old stepper from the new one.
+除非提供了 key 用以区分新旧步骤条，否则不应使用不同的步骤列表重建该组件。
 
 ## 实例属性
 
 ### clipBehavior
 
-The [Step.content] will be clipped to this Clip type.
+[Step.content] 会按照这个 Clip 类型进行裁剪。
 
-Defaults to [Clip.none].
+默认为 [Clip.none]。
 
-See also:
+另请参阅：
 
-- [Clip], which explains how to use this property.
+- [Clip]，其中说明了该属性的用法。
 
 ### connectorColor
 
-Customize connected lines colors.
+自定义连接线的颜色。
 
-Resolves in the following states:
+会在以下状态下解析：
 
-- [WidgetState.selected].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.disabled]。
 
-If not set then the widget will use default colors, primary for selected state and grey.shade400 for disabled state.
+如果未设置，该组件将使用默认颜色：选中状态使用主色，禁用状态使用 grey.shade400。
 
 ### connectorThickness
 
-The thickness of the connecting lines.
+连接线的粗细。
 
 ### contentPadding
 
-The padding around the content area in both [StepperType.vertical] and [StepperType.horizontal] steppers.
+[StepperType.vertical] 和 [StepperType.horizontal] 两种步骤条中内容区域周围的内边距。
 
-For [StepperType.horizontal], defaults to `EdgeInsets.all(24.0)`.
+对于 [StepperType.horizontal]，默认值为 `EdgeInsets.all(24.0)`。
 
-For [StepperType.vertical], defaults to `EdgeInsetsDirectional.only(start: 60.0, end: 24.0, bottom: 24.0)`. The `start` padding is also increased by the `left` value of [stepIconMargin] if it is provided.
+对于 [StepperType.vertical]，默认值为 `EdgeInsetsDirectional.only(start: 60.0, end: 24.0, bottom: 24.0)`。如果提供了 [stepIconMargin]，其 `left` 值还会额外增加到 `start` 内边距上。
 
 ### controller
 
-An object that can be used to control the position to which this scroll view is scrolled.
+用于控制该滚动视图滚动位置的对象。
 
-To control the initial scroll offset of the scroll view, provide a [controller] with its [ScrollController.initialScrollOffset] property set.
+要控制滚动视图的初始滚动偏移量，可提供一个设置了 [ScrollController.initialScrollOffset] 属性的 [controller]。
 
 ### controlsBuilder
 
-The callback for creating custom controls.
+用于创建自定义控制按钮的回调。
 
-If null, the default controls from the current theme will be used.
+如果为 null，将使用当前主题提供的默认控制按钮。
 
-This callback which takes in a context and a [ControlsDetails] object, which contains step information and two functions: [onStepContinue] and [onStepCancel]. These can be used to control the stepper. For example, reading the [ControlsDetails.currentStep] value within the callback can change the text of the continue or cancel button depending on which step users are at.
+该回调接受一个 context 和一个 [ControlsDetails] 对象，后者包含步骤信息以及两个函数：[onStepContinue] 和 [onStepCancel]，可用来控制步骤条。例如，在回调中读取 [ControlsDetails.currentStep] 的值，可以根据用户所在的步骤更改“继续”或“取消”按钮的文本。
 
 <callout-box>
 
-Creates a stepper control with custom buttons.
+创建一个带自定义按钮的步骤条控制区域。
 
 ```dart
 Widget build(BuildContext context) {
@@ -155,72 +155,72 @@ Widget build(BuildContext context) {
 
 ### currentStep
 
-The index into [steps] of the current step whose content is displayed.
+当前显示其内容的步骤在 [steps] 中的索引。
 
 ### elevation
 
-The elevation of this stepper's [Material] when [type] is [StepperType.horizontal].
+当 [type] 为 [StepperType.horizontal] 时，该步骤条所用 [Material] 的阴影高度。
 
 ### headerPadding
 
-The padding around the header row in both [StepperType.vertical] and [StepperType.horizontal] steppers.
+[StepperType.vertical] 和 [StepperType.horizontal] 两种步骤条中标题行周围的内边距。
 
-Defaults to `EdgeInsets.symmetric(horizontal: 24.0)`.
+默认值为 `EdgeInsets.symmetric(horizontal: 24.0)`。
 
 ### margin
 
-Custom margin on vertical stepper.
+垂直步骤条上的自定义外边距。
 
 ### onStepCancel
 
-The callback called when the 'cancel' button is tapped.
+点击“取消”按钮时调用的回调。
 
-If null, the 'cancel' button will be disabled.
+如果为 null，“取消”按钮将被禁用。
 
 ### onStepContinue
 
-The callback called when the 'continue' button is tapped.
+点击“继续”按钮时调用的回调。
 
-If null, the 'continue' button will be disabled.
+如果为 null，“继续”按钮将被禁用。
 
 ### onStepTapped
 
-The callback called when a step is tapped, with its index passed as an argument.
+点击某个步骤时调用的回调，会把该步骤的索引作为参数传入。
 
 ### physics
 
-How the stepper's scroll view should respond to user input.
+该步骤条的滚动视图应如何响应用户输入。
 
-For example, determines how the scroll view continues to animate after the user stops dragging the scroll view.
+例如，决定用户停止拖动滚动视图后，该滚动视图如何继续动画。
 
-If the stepper is contained within another scrollable it can be helpful to set this property to [ClampingScrollPhysics].
+如果该步骤条包含在另一个可滚动组件内，把这个属性设为 [ClampingScrollPhysics] 会有帮助。
 
 ### stepIconBuilder
 
-Callback for creating custom icons for the [steps].
+用于为 [steps] 创建自定义图标的回调。
 
-When overriding icon for [StepState.error], please return a widget whose width and height are 14 pixels or less to avoid overflow.
+为 [StepState.error] 覆盖图标时，请返回宽度和高度都不超过 14 像素的组件，以避免溢出。
 
-If null, the default icons will be used for respective [StepState].
+如果为 null，将为各个 [StepState] 使用默认图标。
 
 ### stepIconHeight
 
-Overrides the default step icon size height.
+覆盖步骤图标的默认高度。
 
 ### stepIconMargin
 
-Overrides the default step icon margin.
+覆盖步骤图标的默认外边距。
 
 ### stepIconWidth
 
-Overrides the default step icon size width.
+覆盖步骤图标的默认宽度。
 
 ### steps
 
-The steps of the stepper whose titles, subtitles, icons always get shown.
+该步骤条的步骤列表，其标题、副标题、图标始终会显示。
 
-The length of [steps] must not change.
+[steps] 的长度不能改变。
 
 ### type
 
-The type of stepper that determines the layout. In the case of [StepperType.horizontal], the content of the current step is displayed underneath as opposed to the [StepperType.vertical] case where it is displayed in-between.
+决定步骤条布局的类型。对于 [StepperType.horizontal]，当前步骤的内容显示在下方；而对于 [StepperType.vertical]，内容则显示在步骤之间。

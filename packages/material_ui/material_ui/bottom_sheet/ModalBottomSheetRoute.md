@@ -3,39 +3,39 @@ title: ModalBottomSheetRoute
 slug: ModalBottomSheetRoute-class
 ---
 
-A route that represents a Material Design modal bottom sheet.
+一个表示 Material Design 模态底部工作表（bottom sheet）的路由。
 
 {@template material_ui.ModalBottomSheetRoute}
-A modal bottom sheet is an alternative to a menu or a dialog and prevents the user from interacting with the rest of the app.
+模态底部工作表是菜单或对话框的替代方案，会阻止用户与应用的其余部分交互。
 
-A closely related widget is a persistent bottom sheet, which shows information that supplements the primary content of the app without preventing the user from interacting with the app. Persistent bottom sheets can be created and displayed with the [showBottomSheet] function or the [ScaffoldState.showBottomSheet] method.
+与其密切相关的是持久性底部工作表，它用于展示补充应用主要内容的信息，且不会阻止用户与应用交互。可以使用 [showBottomSheet] 函数或 [ScaffoldState.showBottomSheet] 方法创建并显示持久性底部工作表。
 
-The [isScrollControlled] parameter specifies whether this is a route for a bottom sheet that will utilize [DraggableScrollableSheet]. Consider setting this parameter to true if this bottom sheet has a scrollable child, such as a [ListView] or a [GridView], to have the bottom sheet be draggable.
+[isScrollControlled] 参数用于指定此路由所对应的底部工作表是否使用 [DraggableScrollableSheet]。如果此底部工作表包含可滚动的子组件（例如 [ListView] 或 [GridView]），建议将此参数设为 true，使底部工作表可拖动。
 
-The [isDismissible] parameter specifies whether the bottom sheet will be dismissed when user taps on the scrim.
+[isDismissible] 参数用于指定用户点击遮罩层时，底部工作表是否会被关闭。
 
-The [enableDrag] parameter specifies whether the bottom sheet can be dragged up and down and dismissed by swiping downwards.
+[enableDrag] 参数用于指定是否可以上下拖动底部工作表，并通过向下滑动将其关闭。
 
-The [useSafeArea] parameter specifies whether the sheet will avoid system intrusions on the top, left, and right. If false, no [SafeArea] is added; and [MediaQuery.removePadding] is applied to the top, so that system intrusions at the top will not be avoided by a [SafeArea] inside the bottom sheet either. Defaults to false.
+[useSafeArea] 参数用于指定工作表是否会避开顶部、左侧和右侧的系统侵入区域。如果为 false，则不会添加 [SafeArea]；并且会对顶部应用 [MediaQuery.removePadding]，这样底部工作表内部的 [SafeArea] 同样无法避开顶部的系统侵入区域。默认值为 false。
 
-The optional [backgroundColor], [elevation], [shape], [clipBehavior], [constraints] and [transitionAnimationController] parameters can be passed in to customize the appearance and behavior of modal bottom sheets (see the documentation for these on [BottomSheet] for more details).
+可选参数 [backgroundColor]、[elevation]、[shape]、[clipBehavior]、[constraints] 和 [transitionAnimationController] 可用于自定义模态底部工作表的外观和行为（详情请参阅 [BottomSheet] 上对应属性的文档）。
 
-The [transitionAnimationController] controls the bottom sheet's entrance and exit animations. It's up to the owner of the controller to call [AnimationController.dispose] when the controller is no longer needed.
+[transitionAnimationController] 用于控制底部工作表进入和退出的动画。当不再需要该控制器时，由其所有者负责调用 [AnimationController.dispose]。
 
-The optional `settings` parameter sets the [RouteSettings] of the modal bottom sheet sheet. This is particularly useful in the case that a user wants to observe [PopupRoute]s within a [NavigatorObserver].
+可选参数 `settings` 用于设置模态底部工作表的 [RouteSettings]。当用户希望在 [NavigatorObserver] 中观察 [PopupRoute] 时，此参数尤其有用。
 {@endtemplate}
 
 {@macro flutter.widgets.RawDialogRoute}
 
-See also:
+另请参阅：
 
-- [showModalBottomSheet], which is a way to display a ModalBottomSheetRoute.
-- [BottomSheet], which becomes the parent of the widget returned by the function passed as the `builder` argument to [showModalBottomSheet].
-- [showBottomSheet] and [ScaffoldState.showBottomSheet], for showing non-modal bottom sheets.
-- [DraggableScrollableSheet], creates a bottom sheet that grows and then becomes scrollable once it reaches its maximum size.
-- [DisplayFeatureSubScreen], which documents the specifics of how [DisplayFeature]s can split the screen into sub-screens.
-- The Material 2 spec at <https://m2.material.io/components/sheets-bottom>.
-- The Material 3 spec at <https://m3.material.io/components/bottom-sheets/overview>.
+- [showModalBottomSheet]，用于显示 ModalBottomSheetRoute 的方式。
+- [BottomSheet]，会成为传入 [showModalBottomSheet] 的 `builder` 参数所返回组件的父组件。
+- [showBottomSheet] 和 [ScaffoldState.showBottomSheet]，用于显示非模态底部工作表。
+- [DraggableScrollableSheet]，创建一个先增长、达到最大尺寸后再变为可滚动的底部工作表。
+- [DisplayFeatureSubScreen]，详细说明了 [DisplayFeature] 如何将屏幕拆分为多个子屏幕。
+- Material 2 规范：<https://m2.material.io/components/sheets-bottom>。
+- Material 3 规范：<https://m3.material.io/components/bottom-sheets/overview>。
 
 ## 构造函数
 
@@ -68,7 +68,7 @@ ModalBottomSheetRoute({
 })
 ```
 
-A modal bottom sheet route.
+一个模态底部工作表路由。
 
 ## 实例属性
 
@@ -78,141 +78,141 @@ A modal bottom sheet route.
 
 ### backgroundColor
 
-The bottom sheet's background color.
+底部工作表的背景颜色。
 
-Defines the bottom sheet's [Material.color].
+定义底部工作表的 [Material.color]。
 
-If this property is not provided, it falls back to [Material]'s default.
+如果未提供此属性，则回退到 [Material] 的默认值。
 
 ### barrierOnTapHint
 
 {@template material_ui.ModalBottomSheetRoute.barrierOnTapHint}
-The semantic hint text that informs users what will happen if they tap on the widget. Announced in the format of 'Double tap to ...'.
+用于告知用户点击该组件后会发生什么的语义提示文字。以"Double tap to ..."的格式播报。
 
-If the field is null, the default hint will be used, which results in announcement of 'Double tap to activate'.
+如果此字段为 null，则使用默认提示，播报内容为"Double tap to activate"。
 {@endtemplate}
 
-See also:
+另请参阅：
 
-- [barrierDismissible], which controls the behavior of the barrier when tapped.
-- [ModalBarrier], which uses this field as onTapHint when it has an onTap action.
+- [barrierDismissible]，用于控制点击遮罩层时的行为。
+- [ModalBarrier]，当其具有 onTap 操作时，会使用此字段作为 onTapHint。
 
 ### builder
 
-A builder for the contents of the sheet.
+用于构建工作表内容的构建器。
 
-The bottom sheet will wrap the widget produced by this builder in a [Material] widget.
+底部工作表会将此构建器生成的组件包装在一个 [Material] 组件中。
 
 ### capturedThemes
 
-Stores a list of captured [InheritedTheme]s that are wrapped around the bottom sheet.
+存储包裹在底部工作表周围的一系列已捕获的 [InheritedTheme]。
 
-Consider setting this attribute when the [ModalBottomSheetRoute] is created through [Navigator.push] and its friends.
+当通过 [Navigator.push] 及其相关方法创建 [ModalBottomSheetRoute] 时，请考虑设置此属性。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defines the bottom sheet's [Material.clipBehavior].
+定义底部工作表的 [Material.clipBehavior]。
 
-Use this property to enable clipping of content when the bottom sheet has a custom [shape] and the content can extend past this shape. For example, a bottom sheet with rounded corners and an edge-to-edge [Image] at the top.
+当底部工作表使用自定义 [shape] 且内容可能超出该形状范围时，可使用此属性启用内容裁剪。例如，一个圆角底部工作表在顶部有一张通栏 [Image]。
 
-If this property is null, the [BottomSheetThemeData.clipBehavior] of [ThemeData.bottomSheetTheme] is used. If that's null, the behavior defaults to [Clip.none] will be [Clip.none].
+如果此属性为 null，则使用 [ThemeData.bottomSheetTheme] 的 [BottomSheetThemeData.clipBehavior]。如果该值也为 null，则默认行为为 [Clip.none]。
 
 ### constraints
 
-Defines minimum and maximum sizes for a [BottomSheet].
+定义 [BottomSheet] 的最小和最大尺寸。
 
-If null, the ambient [ThemeData.bottomSheetTheme]'s [BottomSheetThemeData.constraints] will be used. If that is null and [ThemeData.useMaterial3] is true, then the bottom sheet will have a max width of 640dp. If [ThemeData.useMaterial3] is false, then the bottom sheet's size will be constrained by its parent (usually a [Scaffold]). In this case, consider limiting the width by setting smaller constraints for large screens.
+如果为 null，则使用环境 [ThemeData.bottomSheetTheme] 的 [BottomSheetThemeData.constraints]。如果该值也为 null 且 [ThemeData.useMaterial3] 为 true，则底部工作表的最大宽度为 640dp。如果 [ThemeData.useMaterial3] 为 false，则底部工作表的尺寸将受其父组件（通常是 [Scaffold]）约束。此时，请考虑在大屏幕上通过设置更小的约束来限制宽度。
 
-If constraints are specified (either in this property or in the theme), the bottom sheet will be aligned to the bottom-center of the available space. Otherwise, no alignment is applied.
+如果指定了约束（无论是通过此属性还是主题），底部工作表会对齐到可用空间的底部居中位置。否则，不应用任何对齐方式。
 
 ### elevation
 
-The z-coordinate at which to place this material relative to its parent.
+将此 material 相对于其父组件放置的 z 坐标。
 
-This controls the size of the shadow below the material.
+它控制 material 下方阴影的大小。
 
-Defaults to 0, must not be negative.
+默认值为 0，不能为负数。
 
 ### enableDrag
 
-Specifies whether the bottom sheet can be dragged up and down and dismissed by swiping downwards.
+指定是否可以上下拖动底部工作表，并通过向下滑动将其关闭。
 
-If true, the bottom sheet can be dragged up and down and dismissed by swiping downwards.
+如果为 true，则可以上下拖动底部工作表，并通过向下滑动将其关闭。
 
-This applies to the content below the drag handle, if showDragHandle is true.
+如果 showDragHandle 为 true，则此设置仅适用于拖拽手柄下方的内容。
 
-Defaults is true.
+默认值为 true。
 
 ### isDismissible
 
-Specifies whether the bottom sheet will be dismissed when user taps on the scrim.
+指定用户点击遮罩层时，底部工作表是否会被关闭。
 
-If true, the bottom sheet will be dismissed when user taps on the scrim.
+如果为 true，用户点击遮罩层时底部工作表会被关闭。
 
-Defaults to true.
+默认值为 true。
 
 ### isScrollControlled
 
-Specifies whether this is a route for a bottom sheet that will utilize [DraggableScrollableSheet].
+指定此路由所对应的底部工作表是否使用 [DraggableScrollableSheet]。
 
-Consider setting this parameter to true if this bottom sheet has a scrollable child, such as a [ListView] or a [GridView], to have the bottom sheet be draggable.
+如果此底部工作表包含可滚动的子组件（例如 [ListView] 或 [GridView]），建议将此参数设为 true，使底部工作表可拖动。
 
 ### modalBarrierColor
 
-Specifies the color of the modal barrier that darkens everything below the bottom sheet.
+指定用于让底部工作表下方内容变暗的模态遮罩层颜色。
 
-Defaults to `Colors.black54` if not provided.
+如果未提供，默认值为 `Colors.black54`。
 
 ### scrollControlDisabledMaxHeightRatio
 
-The max height constraint ratio for the bottom sheet when [isScrollControlled] is set to false, no ratio will be applied when [isScrollControlled] is set to true.
+当 [isScrollControlled] 设为 false 时，底部工作表的最大高度约束比例；当 [isScrollControlled] 设为 true 时，不会应用任何比例。
 
-Defaults to 9 / 16.
+默认值为 9 / 16。
 
 ### shape
 
-The shape of the bottom sheet.
+底部工作表的形状。
 
-Defines the bottom sheet's [Material.shape].
+定义底部工作表的 [Material.shape]。
 
-If this property is not provided, it falls back to [Material]'s default.
+如果未提供此属性，则回退到 [Material] 的默认值。
 
 ### sheetAnimationStyle
 
-Used to override the modal bottom sheet animation duration and reverse animation duration.
+用于覆盖模态底部工作表的动画时长和反向动画时长。
 
-If [AnimationStyle.duration] is provided, it will be used to override the modal bottom sheet animation duration in the underlying [BottomSheet.createAnimationController].
+如果提供了 [AnimationStyle.duration]，将用它覆盖底层 [BottomSheet.createAnimationController] 中的模态底部工作表动画时长。
 
-If [AnimationStyle.reverseDuration] is provided, it will be used to override the modal bottom sheet reverse animation duration in the underlying [BottomSheet.createAnimationController].
+如果提供了 [AnimationStyle.reverseDuration]，将用它覆盖底层 [BottomSheet.createAnimationController] 中的模态底部工作表反向动画时长。
 
-To disable the modal bottom sheet animation, use [AnimationStyle.noAnimation].
+要禁用模态底部工作表的动画，请使用 [AnimationStyle.noAnimation]。
 
 ### showDragHandle
 
-Specifies whether a drag handle is shown.
+指定是否显示拖拽手柄。
 
-The drag handle appears at the top of the bottom sheet. The default color is [ColorScheme.onSurfaceVariant] with an opacity of 0.4 and can be customized using dragHandleColor. The default size is `Size(32,4)` and can be customized with dragHandleSize.
+拖拽手柄出现在底部工作表的顶部。默认颜色为不透明度 0.4 的 [ColorScheme.onSurfaceVariant]，可通过 dragHandleColor 自定义。默认大小为 `Size(32,4)`，可通过 dragHandleSize 自定义。
 
-If null, then the value of [BottomSheetThemeData.showDragHandle] is used. If that is also null, defaults to false.
+如果为 null，则使用 [BottomSheetThemeData.showDragHandle] 的值。如果该值也为 null，则默认值为 false。
 
 ### transitionAnimationController
 
-The animation controller that controls the bottom sheet's entrance and exit animations.
+用于控制底部工作表进入和退出动画的动画控制器。
 
-The BottomSheet widget will manipulate the position of this animation, it is not just a passive observer.
+BottomSheet 组件会操纵该动画的进度，而不仅仅是被动地观察它。
 
 ### useSafeArea
 
-Whether to avoid system intrusions on the top, left, and right.
+是否避开顶部、左侧和右侧的系统侵入区域。
 
-If true, a [SafeArea] is inserted to keep the bottom sheet away from system intrusions at the top, left, and right sides of the screen.
+如果为 true，会插入一个 [SafeArea]，使底部工作表远离屏幕顶部、左侧和右侧的系统侵入区域。
 
-If false, the bottom sheet will extend through any system intrusions at the top, left, and right.
+如果为 false，底部工作表会延伸穿过屏幕顶部、左侧和右侧的任何系统侵入区域。
 
-If false, then moreover [MediaQuery.removePadding] will be used to remove top padding, so that a [SafeArea] widget inside the bottom sheet will have no effect at the top edge. If this is undesired, consider setting [useSafeArea] to true. Alternatively, wrap the [SafeArea] in a [MediaQuery] that restates an ambient [MediaQueryData] from outside [builder].
+如果为 false，还会使用 [MediaQuery.removePadding] 移除顶部内边距，这样底部工作表内部的 [SafeArea] 组件在顶部边缘将不起作用。如果不希望出现这种情况，请考虑将 [useSafeArea] 设为 true。或者，将 [SafeArea] 包裹在一个 [MediaQuery] 中，重新声明来自 [builder] 外部环境的 [MediaQueryData]。
 
-In either case, the bottom sheet extends all the way to the bottom of the screen, including any system intrusions.
+无论哪种情况，底部工作表都会一直延伸到屏幕底部，包括任何系统侵入区域。
 
-The default is false.
+默认值为 false。

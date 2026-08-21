@@ -3,15 +3,15 @@ title: PageTransitionsTheme
 slug: PageTransitionsTheme-class
 ---
 
-Defines the page transition animations used by [MaterialPageRoute] for different [TargetPlatform]s.
+为不同的 [TargetPlatform] 定义 [MaterialPageRoute] 使用的页面过渡动画。
 
-The [MaterialPageRoute.buildTransitions] method looks up the current [PageTransitionsTheme] with `Theme.of(context).pageTransitionsTheme` and delegates to [buildTransitions].
+[MaterialPageRoute.buildTransitions] 方法通过 `Theme.of(context).pageTransitionsTheme` 查找当前的 [PageTransitionsTheme]，并委托给 [buildTransitions]。
 
-If a builder with a matching platform is not found, then the [ZoomPageTransitionsBuilder] is used.
+如果找不到与平台匹配的构建器，则使用 [ZoomPageTransitionsBuilder]。
 
 <callout-box>
 
-This example shows a [MaterialApp] that defines a custom [PageTransitionsTheme].
+此示例展示了一个定义自定义 [PageTransitionsTheme] 的 [MaterialApp]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -19,14 +19,14 @@ This example shows a [MaterialApp] that defines a custom [PageTransitionsTheme].
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ThemeData.pageTransitionsTheme], which defines the default page transitions for the overall theme.
-- [FadeUpwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android O.
-- [OpenUpwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android P.
-- [ZoomPageTransitionsBuilder], which defines the default page transition that's similar to the one provided by Android Q.
-- [FadeForwardsPageTransitionsBuilder], which defines the default page transition that's similar to the one provided by Android U.
-- [CupertinoPageTransitionsBuilder], which defines a horizontal page transition that matches native iOS page transitions.
+- [ThemeData.pageTransitionsTheme]，为整体主题定义默认的页面过渡效果。
+- [FadeUpwardsPageTransitionsBuilder]，定义了一种类似 Android O 提供的页面过渡效果。
+- [OpenUpwardsPageTransitionsBuilder]，定义了一种类似 Android P 提供的页面过渡效果。
+- [ZoomPageTransitionsBuilder]，定义了类似 Android Q 提供效果的默认页面过渡。
+- [FadeForwardsPageTransitionsBuilder]，定义了类似 Android U 提供效果的默认页面过渡。
+- [CupertinoPageTransitionsBuilder]，定义了一种与原生 iOS 页面过渡效果一致的水平页面过渡。
 
 ## 构造函数
 
@@ -38,16 +38,16 @@ const PageTransitionsTheme({
 })
 ```
 
-Constructs an object that selects a transition based on the platform.
+构造一个根据平台选择过渡效果的对象。
 
-By default the list of builders is: [ZoomPageTransitionsBuilder] for [TargetPlatform.android], [TargetPlatform.windows] and [TargetPlatform.linux] and [CupertinoPageTransitionsBuilder] for [TargetPlatform.iOS] and [TargetPlatform.macOS].
+默认情况下，构建器列表为：[TargetPlatform.android]、[TargetPlatform.windows] 和 [TargetPlatform.linux] 使用 [ZoomPageTransitionsBuilder]，[TargetPlatform.iOS] 和 [TargetPlatform.macOS] 使用 [CupertinoPageTransitionsBuilder]。
 
 ## 实例属性
 
 ### builders
 
-no setter
-The [PageTransitionsBuilder]s supported by this theme.
+无设置器
+此主题支持的 [PageTransitionsBuilder] 集合。
 
 ## 实例方法
 
@@ -63,9 +63,9 @@ Widget buildTransitions(
 )
 ```
 
-Delegates to the builder for the current [ThemeData.platform]. If a builder for the current platform is not found, then the [ZoomPageTransitionsBuilder] is used.
+委托给当前 [ThemeData.platform] 对应的构建器。如果找不到当前平台对应的构建器，则使用 [ZoomPageTransitionsBuilder]。
 
-[MaterialPageRoute.buildTransitions] delegates to this method.
+[MaterialPageRoute.buildTransitions] 会委托给此方法。
 
 ### delegatedTransition
 
@@ -75,6 +75,6 @@ DelegatedTransitionBuilder? delegatedTransition(
 )
 ```
 
-Provides the delegate transition for the target platform.
+为目标平台提供委托过渡效果。
 
 {@macro flutter.widgets.delegatedTransition}

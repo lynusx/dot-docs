@@ -3,4 +3,4 @@ title: kMaterialListPadding
 slug: kMaterialListPadding-variable
 ---
 
-The padding added around material list items.
+围绕 material 列表项添加的内边距。

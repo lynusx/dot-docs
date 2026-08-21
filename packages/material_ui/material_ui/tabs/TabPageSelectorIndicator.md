@@ -3,9 +3,9 @@ title: TabPageSelectorIndicator
 slug: TabPageSelectorIndicator-class
 ---
 
-Displays a single circle with the specified size, border style, border color and background colors.
+显示一个具有指定大小、边框样式、边框颜色和背景颜色的单个圆形。
 
-Used by [TabPageSelector] to indicate the selected page.
+由 [TabPageSelector] 使用，用于指示当前选中的页面。
 
 ## 构造函数
 
@@ -21,24 +21,24 @@ const TabPageSelectorIndicator({
 })
 ```
 
-Creates an indicator used by [TabPageSelector].
+创建一个供 [TabPageSelector] 使用的指示器。
 
 ## 实例属性
 
 ### backgroundColor
 
-The indicator circle's background color.
+指示器圆形的背景颜色。
 
 ### borderColor
 
-The indicator circle's border color.
+指示器圆形的边框颜色。
 
 ### borderStyle
 
-The indicator circle's border style.
+指示器圆形的边框样式。
 
-Defaults to [BorderStyle.solid] if value is not specified.
+如果未指定值，默认使用 [BorderStyle.solid]。
 
 ### size
 
-The indicator circle's diameter.
+指示器圆形的直径。

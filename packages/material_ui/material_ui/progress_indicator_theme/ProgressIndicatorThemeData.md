@@ -3,16 +3,16 @@ title: ProgressIndicatorThemeData
 slug: ProgressIndicatorThemeData-class
 ---
 
-Overrides the default values of visual properties for descendant [ProgressIndicator] widgets.
+覆盖后代 [ProgressIndicator] 组件视觉属性的默认值。
 
-Descendant widgets obtain the current [ProgressIndicatorThemeData] object with [ProgressIndicatorTheme.of]. Instances of [ProgressIndicatorThemeData] can be customized with [ProgressIndicatorThemeData.copyWith].
+后代组件使用 [ProgressIndicatorTheme.of] 获取当前的 [ProgressIndicatorThemeData] 对象。[ProgressIndicatorThemeData] 的实例可通过 [ProgressIndicatorThemeData.copyWith] 进行自定义。
 
-Typically a [ProgressIndicatorThemeData] is specified as part of the overall [Theme] with [ThemeData.progressIndicatorTheme].
+[ProgressIndicatorThemeData] 通常作为整体 [Theme] 的一部分，通过 [ThemeData.progressIndicatorTheme] 指定。
 
-See also:
+另请参阅：
 
-- [ProgressIndicatorTheme], an [InheritedWidget] that propagates the theme down its subtree.
-- [ThemeData.progressIndicatorTheme], which describes the defaults for any progress indicators as part of the application's [ThemeData].
+- [ProgressIndicatorTheme]，一个将主题向下传播到其子树的 [InheritedWidget]。
+- [ThemeData.progressIndicatorTheme]，描述了应用 [ThemeData] 中所有进度指示器的默认值。
 
 ## 构造函数
 
@@ -39,7 +39,7 @@ const ProgressIndicatorThemeData({
 })
 ```
 
-Creates the set of properties used to configure [ProgressIndicator] widgets.
+创建一组用于配置 [ProgressIndicator] 组件的属性。
 
 ## 静态方法
 
@@ -53,15 +53,15 @@ ProgressIndicatorThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two progress indicator themes.
+在两个进度指示器主题之间进行线性插值。
 
-If both arguments are null, then null is returned.
+如果两个参数都为 null，则返回 null。
 
 ## 实例属性
 
 ### borderRadius
 
-Overrides the border radius of the [ProgressIndicator].
+覆盖 [ProgressIndicator] 的圆角半径。
 
 ### circularTrackColor
 
@@ -69,30 +69,30 @@ Overrides the border radius of the [ProgressIndicator].
 
 ### circularTrackPadding
 
-Overrides the padding of the [CircularProgressIndicator].
+覆盖 [CircularProgressIndicator] 的内边距。
 
 ### color
 
-The color of the [ProgressIndicator]'s indicator.
+[ProgressIndicator] 指示器的颜色。
 
-If null, then it will use [ColorScheme.primary] of the ambient [ThemeData.colorScheme].
+如果为 null，将使用环境 [ThemeData.colorScheme] 的 [ColorScheme.primary]。
 
-See also:
+另请参阅：
 
-- [ProgressIndicator.color], which specifies the indicator color for a specific progress indicator.
-- [ProgressIndicator.valueColor], which specifies the indicator color a an animated color.
+- [ProgressIndicator.color]，为特定进度指示器指定指示器颜色。
+- [ProgressIndicator.valueColor]，将指示器颜色指定为一个带动画的颜色。
 
 ### constraints
 
-Overrides the constraints of the [CircularProgressIndicator].
+覆盖 [CircularProgressIndicator] 的约束。
 
 ### controller
 
-Defines a default [AnimationController] for descendant [CircularProgressIndicator] and [LinearProgressIndicator] widgets.
+为后代 [CircularProgressIndicator] 和 [LinearProgressIndicator] 组件定义默认的 [AnimationController]。
 
-If a descendant progress indicator's `controller` property is null, this controller will be used to drive its indeterminate animation. This allows a single controller to synchronize the animations of multiple indicators.
+如果某个后代进度指示器的 `controller` 属性为 null，将使用此控制器驱动其不确定态动画。这样可以让单个控制器同步多个指示器的动画。
 
-If this property is also null, the progress indicator will create and manage its own internal [AnimationController].
+如果此属性也为 null，进度指示器会创建并管理自己内部的 [AnimationController]。
 
 ### linearMinHeight
 
@@ -108,45 +108,45 @@ If this property is also null, the progress indicator will create and manage its
 
 ### stopIndicatorColor
 
-Overrides the stop indicator color of the [LinearProgressIndicator].
+覆盖 [LinearProgressIndicator] 的停止指示器颜色。
 
-If [LinearProgressIndicator.year2023] is true or [ThemeData.useMaterial3] is false, then no stop indicator will be drawn.
+如果 [LinearProgressIndicator.year2023] 为 true，或 [ThemeData.useMaterial3] 为 false，则不会绘制停止指示器。
 
 ### stopIndicatorRadius
 
-Overrides the stop indicator radius of the [LinearProgressIndicator].
+覆盖 [LinearProgressIndicator] 的停止指示器半径。
 
-If [LinearProgressIndicator.year2023] is true or [ThemeData.useMaterial3] is false, then no stop indicator will be drawn.
+如果 [LinearProgressIndicator.year2023] 为 true，或 [ThemeData.useMaterial3] 为 false，则不会绘制停止指示器。
 
 ### strokeAlign
 
-Overrides the stroke align of the [CircularProgressIndicator].
+覆盖 [CircularProgressIndicator] 的描边对齐方式。
 
 ### strokeCap
 
-Overrides the stroke cap of the [CircularProgressIndicator].
+覆盖 [CircularProgressIndicator] 的描边端点样式。
 
 ### strokeWidth
 
-Overrides the stroke width of the [CircularProgressIndicator].
+覆盖 [CircularProgressIndicator] 的描边宽度。
 
 ### trackGap
 
-Overrides the active indicator and the background track.
+覆盖活动指示器与背景轨道之间的间隙。
 
-If [CircularProgressIndicator.year2023] is true or [ThemeData.useMaterial3] is false, then no track gap will be drawn.
+如果 [CircularProgressIndicator.year2023] 为 true，或 [ThemeData.useMaterial3] 为 false，则不会绘制轨道间隙。
 
-If [LinearProgressIndicator.year2023] is true or [ThemeData.useMaterial3] is false, then no track gap will be drawn.
+如果 [LinearProgressIndicator.year2023] 为 true，或 [ThemeData.useMaterial3] 为 false，则不会绘制轨道间隙。
 
 ### year2023
 
-Overrides the [CircularProgressIndicator.year2023] and [LinearProgressIndicator.year2023] properties.
+覆盖 [CircularProgressIndicator.year2023] 和 [LinearProgressIndicator.year2023] 属性。
 
-When true, the [CircularProgressIndicator] and [LinearProgressIndicator] will use the 2023 Material Design 3 appearance. Defaults to true.
+当此值为 true 时，[CircularProgressIndicator] 和 [LinearProgressIndicator] 将使用 2023 版的 Material Design 3 外观。默认值为 true。
 
-If this is set to false, the [CircularProgressIndicator] and [LinearProgressIndicator] will use the latest Material Design 3 appearance, which was introduced in December 2023.
+如果设置为 false，[CircularProgressIndicator] 和 [LinearProgressIndicator] 将使用 2023 年 12 月引入的最新 Material Design 3 外观。
 
-If [ThemeData.useMaterial3] is false, then this property is ignored.
+如果 [ThemeData.useMaterial3] 为 false，则忽略此属性。
 
 ## 实例方法
 
@@ -173,4 +173,4 @@ ProgressIndicatorThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。

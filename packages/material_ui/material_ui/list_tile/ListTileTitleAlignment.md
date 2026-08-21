@@ -3,36 +3,36 @@ title: ListTileTitleAlignment
 slug: ListTileTitleAlignment-enum
 ---
 
-Defines how [ListTile.leading] and [ListTile.trailing] are vertically aligned relative to the [ListTile]'s titles ([ListTile.title] and [ListTile.subtitle]).
+定义 [ListTile.leading] 和 [ListTile.trailing] 相对于 [ListTile] 标题（[ListTile.title] 和 [ListTile.subtitle]）的垂直对齐方式。
 
-See also:
+另请参阅：
 
-- [ListTile.titleAlignment], to configure the title alignment for an individual [ListTile].
-- [ListTileThemeData.titleAlignment], to configure the title alignment for all of the [ListTile]s under a [ListTileTheme].
-- [ThemeData.listTileTheme], to configure the [ListTileTheme] for an entire app.
+- [ListTile.titleAlignment]，用于配置单个 [ListTile] 的标题对齐方式。
+- [ListTileThemeData.titleAlignment]，用于配置某个 [ListTileTheme] 下所有 [ListTile] 的标题对齐方式。
+- [ThemeData.listTileTheme]，用于为整个应用配置 [ListTileTheme]。
 
 ## 枚举值
 
 ### threeLine
 
-The top of the [ListTile.leading] and [ListTile.trailing] widgets are placed [ListTile.minVerticalPadding] below the top of the [ListTile.title] if [ListTile.isThreeLine] is true, otherwise they're centered relative to the [ListTile.title] and [ListTile.subtitle] widgets.
+如果 [ListTile.isThreeLine] 为 true，[ListTile.leading] 和 [ListTile.trailing] 组件的顶部会被放置在 [ListTile.title] 顶部下方 [ListTile.minVerticalPadding] 处；否则，它们会相对于 [ListTile.title] 和 [ListTile.subtitle] 组件居中对齐。
 
-This is the default when [ThemeData.useMaterial3] is true.
+当 [ThemeData.useMaterial3] 为 true 时，这是默认值。
 
 ### titleHeight
 
-The tops of the [ListTile.leading] and [ListTile.trailing] widgets are placed 16 pixels below the top of the [ListTile.title] widget, if the [ListTile]'s overall height is greater than 72, otherwise the [ListTile.trailing] widget is centered relative to the [ListTile.title] and [ListTile.subtitle] widgets, and the [ListTile.leading] widget is 16 pixels below the top of [ListTile.title], or center-aligned with [ListTile.title], whichever makes the [ListTile.leading] closer to the top edge of [ListTile.title].
+如果 [ListTile] 的整体高度大于 72，[ListTile.leading] 和 [ListTile.trailing] 组件的顶部会被放置在 [ListTile.title] 组件顶部下方 16 像素处；否则，[ListTile.trailing] 组件会相对于 [ListTile.title] 和 [ListTile.subtitle] 组件居中对齐，而 [ListTile.leading] 组件会被放置在 [ListTile.title] 顶部下方 16 像素处，或与 [ListTile.title] 居中对齐——取两者中能让 [ListTile.leading] 更靠近 [ListTile.title] 顶部边缘的那种方式。
 
-This is the default when [ThemeData.useMaterial3] is false.
+当 [ThemeData.useMaterial3] 为 false 时，这是默认值。
 
 ### top
 
-The tops of the [ListTile.leading] and [ListTile.trailing] widgets are placed [ListTile.minVerticalPadding] below the top of the [ListTile.title].
+[ListTile.leading] 和 [ListTile.trailing] 组件的顶部会被放置在 [ListTile.title] 顶部下方 [ListTile.minVerticalPadding] 处。
 
 ### center
 
-The [ListTile.leading] and [ListTile.trailing] widgets are centered relative to the [ListTile]'s titles.
+[ListTile.leading] 和 [ListTile.trailing] 组件会相对于 [ListTile] 的标题居中对齐。
 
 ### bottom
 
-The bottoms of the [ListTile.leading] and [ListTile.trailing] widgets are placed [ListTile.minVerticalPadding] above the bottom of the [ListTile]'s titles.
+[ListTile.leading] 和 [ListTile.trailing] 组件的底部会被放置在 [ListTile] 标题底部上方 [ListTile.minVerticalPadding] 处。

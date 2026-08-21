@@ -3,26 +3,26 @@ title: TappableChipAttributes
 slug: TappableChipAttributes-class
 ---
 
-An interface for Material Design chips that can be tapped.
+一个接口，用于可以被点击的 Material Design 纸片。
 
-The defaults mentioned in the documentation for each attribute are what the implementing classes typically use for defaults (but this class doesn't provide or enforce them).
+各属性文档中提到的默认值是实现类通常采用的默认值（但此类本身不提供也不强制这些默认值）。
 
-See also:
+另请参阅：
 
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
-- [ActionChip], represents an action related to primary content.
+- [InputChip]，一种以紧凑形式表示复杂信息的纸片，例如实体（人物、地点或事物）或会话文本。
+- [ChoiceChip]，允许从一组选项中进行单选。选择型纸片包含相关的描述文字或分类。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
+- [ActionChip]，表示与主要内容相关的操作。
 - <https://material.io/design/components/chips.html>
 
 ## 实例属性
 
 ### onPressed
 
-no setter
-Called when the user taps the chip.
+无设置器
+当用户点击纸片时调用。
 
-If [onPressed] is set, then this callback will be called when the user taps on the label or avatar parts of the chip. If [onPressed] is null, then the chip will be disabled.
+如果设置了 [onPressed]，当用户点击纸片的标签或头像部分时会调用此回调。如果 [onPressed] 为空，纸片将被禁用。
 
 <callout-box>
 
@@ -48,14 +48,14 @@ class Blacksmith extends StatelessWidget {
 
 ### pressElevation
 
-no setter
-Elevation to be applied on the chip relative to its parent during the press motion.
+无设置器
+按下过程中，相对于父组件应用在纸片上的高度。
 
-This controls the size of the shadow below the chip.
+用于控制纸片下方阴影的大小。
 
-Defaults to 8. The value is always non-negative.
+默认为 8。该值始终为非负数。
 
 ### tooltip
 
-no setter
-Tooltip string to be used for the body area (where the label and avatar are) of the chip.
+无设置器
+用于纸片主体区域（标签和头像所在的区域）的工具提示字符串。

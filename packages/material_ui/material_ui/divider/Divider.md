@@ -3,19 +3,19 @@ title: Divider
 slug: Divider-class
 ---
 
-A thin horizontal line, with padding on either side.
+一条细细的水平线，两侧带有内边距。
 
-In the Material Design language, this represents a divider. Dividers can be used in lists, [Drawer]s, and elsewhere to separate content.
+在 Material Design 语言中，这表示一条分隔线。分隔线可用于列表、[Drawer] 以及其他需要分隔内容的场景。
 
-To create a divider between [ListTile] items, consider using [ListTile.divideTiles], which is optimized for this case.
+要在 [ListTile] 之间创建分隔线，可以考虑使用为此场景优化过的 [ListTile.divideTiles]。
 
-Learn more about [Divider] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=_liUC641Nmk).
+要了解更多信息，请参阅 [Flutter YouTube 频道](https://www.youtube.com/watch?v=_liUC641Nmk)上关于 [Divider] 的介绍。
 
-The box's total height is controlled by [height]. The appropriate padding is automatically computed from the height.
+该盒子的总高度由 [height] 控制，合适的内边距会根据高度自动计算。
 
 <callout-box>
 
-This sample shows how to display a Divider between an orange and blue box inside a column. The Divider is 20 logical pixels in height and contains a vertically centered black line that is 5 logical pixels thick. The black line is indented by 20 logical pixels.
+此示例展示了如何在一个 Column 中的橙色和蓝色盒子之间显示一条 Divider。该 Divider 高 20 逻辑像素，包含一条垂直居中、粗 5 逻辑像素的黑线。黑线缩进 20 逻辑像素。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/divider.png)
 
@@ -27,7 +27,7 @@ This sample shows how to display a Divider between an orange and blue box inside
 
 <callout-box>
 
-This sample shows the creation of [Divider] widget, as described in: https://m3.material.io/components/divider/overview
+此示例展示了如何创建 [Divider] 组件，具体描述见：https://m3.material.io/components/divider/overview
 
 {@macro material_ui.dartpad_guide}
 
@@ -35,11 +35,11 @@ This sample shows the creation of [Divider] widget, as described in: https://m3.
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [PopupMenuDivider], which is the equivalent but for popup menus.
-- [ListTile.divideTiles], another approach to dividing widgets in a list.
-- [VerticalDivider], which is the vertical analog of this widget.
+- [PopupMenuDivider]，功能等效但用于弹出菜单。
+- [ListTile.divideTiles]，另一种在列表中分隔组件的方式。
+- [VerticalDivider]，此组件的纵向对应版本。
 - <https://material.io/design/components/dividers.html>
 
 ## 构造函数
@@ -58,9 +58,9 @@ const Divider({
 })
 ```
 
-Creates a Material Design divider.
+创建一个 Material Design 分隔线。
 
-The [height], [thickness], [indent], and [endIndent] must be null or non-negative.
+[height]、[thickness]、[indent] 和 [endIndent] 必须为 null 或非负值。
 
 ## 静态方法
 
@@ -74,17 +74,17 @@ BorderSide createBorderSide(
 })
 ```
 
-Computes the [BorderSide] that represents a divider.
+计算表示分隔线的 [BorderSide]。
 
-If [color] is null, then [DividerThemeData.color] is used. If that is also null, then if [ThemeData.useMaterial3] is true then it defaults to [ThemeData.colorScheme]'s [ColorScheme.outlineVariant]. Otherwise [ThemeData.dividerColor] is used.
+如果 [color] 为 null，则使用 [DividerThemeData.color]。如果该值也为 null，那么当 [ThemeData.useMaterial3] 为 true 时，默认使用 [ThemeData.colorScheme] 的 [ColorScheme.outlineVariant]；否则使用 [ThemeData.dividerColor]。
 
-If [width] is null, then [DividerThemeData.thickness] is used. If that is also null, then this defaults to 0.0 (a hairline border).
+如果 [width] 为 null，则使用 [DividerThemeData.thickness]。如果该值也为 null，则默认值为 0.0（细线边框）。
 
-If [context] is null, the default color of [BorderSide] is used and the default width of 0.0 is used.
+如果 [context] 为 null，则使用 [BorderSide] 的默认颜色，并使用默认宽度 0.0。
 
 <callout-box>
 
-This example uses this method to create a box that has a divider above and below it. This is sometimes useful with lists, for instance, to separate a scrollable section from the rest of the interface.
+此示例使用该方法创建一个上下均带分隔线的盒子。这在列表中很有用，例如可以用来将可滚动区域与界面其余部分分隔开。
 
 ```dart
 DecoratedBox(
@@ -105,9 +105,9 @@ DecoratedBox(
 ### color
 
 {@template material_ui.Divider.color}
-The color to use when painting the line.
+绘制线条时使用的颜色。
 
-If this is null, then the [DividerThemeData.color] is used. If that is also null, then [ThemeData.dividerColor] is used.
+如果为 null，则使用 [DividerThemeData.color]。如果该值也为 null，则使用 [ThemeData.dividerColor]。
 {@endtemplate}
 
 <callout-box>
@@ -122,42 +122,42 @@ const Divider(
 
 ### endIndent
 
-The amount of empty space to the trailing edge of the divider.
+分隔线尾部边缘的空白量。
 
 {@template material_ui.Divider.endIndent}
-If this is null, then the [DividerThemeData.endIndent] is used. If that is also null, then this defaults to 0.0.
+如果为 null，则使用 [DividerThemeData.endIndent]。如果该值也为 null，则默认值为 0.0。
 {@endtemplate}
 
 ### height
 
-The divider's height extent.
+分隔线的高度范围。
 
-The divider itself is always drawn as a horizontal line that is centered within the height specified by this value.
+分隔线本身始终绘制为一条水平线，并在该值指定的高度范围内垂直居中。
 
-If this is null, then the [DividerThemeData.space] is used. If that is also null, then this defaults to 16.0.
+如果为 null，则使用 [DividerThemeData.space]。如果该值也为 null，则默认值为 16.0。
 
 ### indent
 
-The amount of empty space to the leading edge of the divider.
+分隔线前部边缘的空白量。
 
 {@template material_ui.Divider.indent}
-If this is null, then the [DividerThemeData.indent] is used. If that is also null, then this defaults to 0.0.
+如果为 null，则使用 [DividerThemeData.indent]。如果该值也为 null，则默认值为 0.0。
 {@endtemplate}
 
 ### radius
 
 {@template material_ui.Divider.radius}
-The amount of radius for the border of the divider.
+分隔线边框的圆角半径。
 
-If this is null, then [DividerThemeData.radius] is used. If that is also null, then the default radius of [BoxDecoration] is used.
+如果为 null，则使用 [DividerThemeData.radius]。如果该值也为 null，则使用 [BoxDecoration] 的默认圆角半径。
 {@endtemplate}
 
 ### thickness
 
-The thickness of the line drawn within the divider.
+分隔线内绘制线条的粗细。
 
 {@template material_ui.Divider.thickness}
-A divider with a [thickness] of 0.0 is always drawn as a line with a height of exactly one device pixel.
+[thickness] 为 0.0 的分隔线始终绘制为一条高度恰好为一个设备像素的线。
 
-If this is null, then the [DividerThemeData.thickness] is used. If that is also null, then this defaults to 0.0.
+如果为 null，则使用 [DividerThemeData.thickness]。如果该值也为 null，则默认值为 0.0。
 {@endtemplate}

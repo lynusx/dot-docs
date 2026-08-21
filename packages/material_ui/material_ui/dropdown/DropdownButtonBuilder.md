@@ -7,8 +7,8 @@ slug: DropdownButtonBuilder-typedef
 typedef DropdownButtonBuilder = List<Widget> Function(BuildContext context)
 ```
 
-A builder to customize dropdown buttons.
+用于自定义下拉按钮的构建器。
 
-Used by [DropdownButton.selectedItemBuilder].
+由 [DropdownButton.selectedItemBuilder] 使用。
 
-The list of widgets returned by this builder must be exactly the same length as the [DropdownButton.items] list.
+此构建器返回的组件列表长度必须与 [DropdownButton.items] 列表完全一致。

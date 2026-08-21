@@ -14,16 +14,16 @@ void showLicensePage({
 })
 ```
 
-Displays a [LicensePage], which shows licenses for software used by the application.
+显示一个 [LicensePage]，其中展示应用程序所用软件的许可证。
 
-The application arguments correspond to the properties on [LicensePage].
+应用程序相关参数与 [LicensePage] 上的属性一一对应。
 
-The `context` argument is used to look up the [Navigator] for the page.
+`context` 参数用于查找该页面所使用的 [Navigator]。
 
-The `useRootNavigator` argument is used to determine whether to push the page to the [Navigator] furthest from or nearest to the given `context`. It is `false` by default.
+`useRootNavigator` 参数用于确定将该页面推送到距给定 `context` 最远还是最近的 [Navigator]。默认值为 `false`。
 
-If the application has a [Drawer], consider using [AboutListTile] instead of calling this directly.
+如果应用程序有 [Drawer]，请考虑使用 [AboutListTile] 而不是直接调用此函数。
 
-The [AboutDialog] shown by [showAboutDialog] includes a button that calls [showLicensePage].
+由 [showAboutDialog] 显示的 [AboutDialog] 包含一个按钮，调用 [showLicensePage]。
 
-The licenses shown on the [LicensePage] are those returned by the [LicenseRegistry] API, which can be used to add more licenses to the list.
+[LicensePage] 上显示的许可证来自 [LicenseRegistry] API 的返回值，可以用它向列表中添加更多许可证。

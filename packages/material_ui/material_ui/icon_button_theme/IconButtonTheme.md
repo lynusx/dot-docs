@@ -3,13 +3,13 @@ title: IconButtonTheme
 slug: IconButtonTheme-class
 ---
 
-Overrides the default [ButtonStyle] of its [IconButton] descendants.
+覆盖其 [IconButton] 后代组件的默认 [ButtonStyle]。
 
-See also:
+另请参阅:
 
-- [IconButtonThemeData], which is used to configure this theme.
-- [IconButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with [IconButton]'s defaults.
-- [ThemeData.iconButtonTheme], which can be used to override the default [ButtonStyle] for [IconButton]s below the overall [Theme].
+- [IconButtonThemeData],用于配置此主题。
+- [IconButton.styleFrom],将简单的值转换为与 [IconButton] 默认值一致的 [ButtonStyle]。
+- [ThemeData.iconButtonTheme],可用于覆盖整体 [Theme] 下 [IconButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ const IconButtonTheme({
 })
 ```
 
-Create a [IconButtonTheme].
+创建一个 [IconButtonTheme]。
 
 ## 静态方法
 
@@ -33,11 +33,11 @@ Create a [IconButtonTheme].
 IconButtonThemeData of(BuildContext context)
 ```
 
-Retrieves the [IconButtonThemeData] from the closest ancestor [IconButtonTheme].
+从最近的祖先 [IconButtonTheme] 获取 [IconButtonThemeData]。
 
-If there is no enclosing [IconButtonTheme] widget, then [ThemeData.iconButtonTheme] is used.
+如果没有外层的 [IconButtonTheme] 组件,则使用 [ThemeData.iconButtonTheme]。
 
-Typical usage is as follows:
+典型用法如下:
 
 ```dart
 IconButtonThemeData theme = IconButtonTheme.of(context);
@@ -47,4 +47,4 @@ IconButtonThemeData theme = IconButtonTheme.of(context);
 
 ### data
 
-The configuration of this theme.
+此主题的配置。

@@ -3,7 +3,7 @@ title: FabCenterOffsetX
 slug: FabCenterOffsetX-mixin
 ---
 
-Mixin for a "center" floating action button location, such as [FloatingActionButtonLocation.centerFloat].
+用于"居中"浮动操作按钮位置的 Mixin，例如 [FloatingActionButtonLocation.centerFloat]。
 
 ## 实例方法
 
@@ -17,4 +17,4 @@ double getOffsetX(
 ```
 
 override
-Calculates x-offset for center-aligned [FloatingActionButtonLocation]s.
+计算居中对齐的 [FloatingActionButtonLocation] 的 x 轴偏移量。

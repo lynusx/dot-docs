@@ -3,19 +3,19 @@ title: FloatingActionButtonAnimator
 slug: FloatingActionButtonAnimator-class
 ---
 
-Provider of animations to move the [FloatingActionButton] between [FloatingActionButtonLocation]s.
+用于在不同 [FloatingActionButtonLocation] 之间移动 [FloatingActionButton] 的动画提供者。
 
-The [Scaffold] uses [Scaffold.floatingActionButtonAnimator] to define:
+[Scaffold] 使用 [Scaffold.floatingActionButtonAnimator] 来定义：
 
-- The [Offset] of the [FloatingActionButton] between the old and new [FloatingActionButtonLocation]s as part of the transition animation.
-- An [Animation] to scale the [FloatingActionButton] during the transition.
-- An [Animation] to rotate the [FloatingActionButton] during the transition.
-- Where to start a new animation from if an animation is interrupted.
+- 作为过渡动画一部分，[FloatingActionButton] 在旧、新 [FloatingActionButtonLocation] 之间的 [Offset]。
+- 过渡期间用于缩放 [FloatingActionButton] 的 [Animation]。
+- 过渡期间用于旋转 [FloatingActionButton] 的 [Animation]。
+- 动画被中断时，新动画应从何处开始。
 
-See also:
+另请参阅：
 
-- [FloatingActionButton], which is a circular button typically shown in the bottom right corner of the app.
-- [FloatingActionButtonLocation], which the [Scaffold] uses to place the [Scaffold.floatingActionButton] within the [Scaffold]'s layout.
+- [FloatingActionButton]，通常显示在应用右下角的圆形按钮。
+- [FloatingActionButtonLocation]，[Scaffold] 用它来在其布局中放置 [Scaffold.floatingActionButton]。
 
 ## 构造函数
 
@@ -25,17 +25,17 @@ See also:
 const FloatingActionButtonAnimator()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象的 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可用于 const 表达式。
 
 ## 静态属性
 
 ### noAnimation
 
-Creates an instance of [FloatingActionButtonAnimator] where the [FloatingActionButton] does not animate on entrance and exit when [FloatingActionButtonLocation] is shown or hidden and when transitioning between [FloatingActionButtonLocation]s.
+创建一个 [FloatingActionButtonAnimator] 实例，当 [FloatingActionButtonLocation] 显示或隐藏、以及在不同 [FloatingActionButtonLocation] 之间过渡时，[FloatingActionButton] 都不会播放进入和退出动画。
 
 <callout-box>
 
-This sample showcases how to override [FloatingActionButton] entrance and exit animations using [FloatingActionButtonAnimator.noAnimation] in [Scaffold.floatingActionButtonAnimator].
+此示例展示了如何在 [Scaffold.floatingActionButtonAnimator] 中使用 [FloatingActionButtonAnimator.noAnimation] 来覆盖 [FloatingActionButton] 的进入和退出动画。
 
 {@macro material_ui.dartpad_guide}
 
@@ -45,11 +45,11 @@ This sample showcases how to override [FloatingActionButton] entrance and exit a
 
 ### scaling
 
-Moves the [FloatingActionButton] by scaling out and then in at a new [FloatingActionButtonLocation].
+通过先缩小后放大的方式，将 [FloatingActionButton] 移动到新的 [FloatingActionButtonLocation]。
 
-This animator shrinks the [FloatingActionButton] down until it disappears, then grows it back to full size at its new [FloatingActionButtonLocation].
+该动画器会将 [FloatingActionButton] 缩小直至消失，然后在其新的 [FloatingActionButtonLocation] 处放大回原始尺寸。
 
-This is the default [FloatingActionButton] motion animation.
+这是 [FloatingActionButton] 的默认移动动画。
 
 ## 实例方法
 
@@ -59,15 +59,15 @@ This is the default [FloatingActionButton] motion animation.
 double getAnimationRestart(double previousValue)
 ```
 
-Gets the progress value to restart a motion animation from when the animation is interrupted.
+获取动画被中断后，重新开始播放移动动画时应使用的进度值。
 
-[previousValue] is the value of the animation before it was interrupted.
+[previousValue] 是动画被中断之前的值。
 
-The restart of the animation will affect all three parts of the motion animation: offset animation, scale animation, and rotation animation.
+动画的重启会影响移动动画的所有三个部分：偏移动画、缩放动画和旋转动画。
 
-An interruption triggers if the [Scaffold] is given a new [FloatingActionButtonLocation] while it is still animating a transition between two previous [FloatingActionButtonLocation]s.
+如果 [Scaffold] 在两个先前的 [FloatingActionButtonLocation] 之间仍在播放过渡动画时被赋予新的 [FloatingActionButtonLocation]，就会触发中断。
 
-A sensible default is usually 0.0, which is the same as restarting the animation from the beginning, regardless of the original state of the animation.
+一个合理的默认值通常是 0.0，这相当于无论动画原来处于什么状态，都从头开始重新播放动画。
 
 ### getOffset
 
@@ -79,13 +79,13 @@ Offset getOffset({
 })
 ```
 
-Gets the [FloatingActionButton]'s position relative to the origin of the [Scaffold] based on [progress].
+根据 [progress]，获取 [FloatingActionButton] 相对于 [Scaffold] 原点的位置。
 
-[begin] is the [Offset] provided by the previous [FloatingActionButtonLocation].
+[begin] 是先前 [FloatingActionButtonLocation] 提供的 [Offset]。
 
-[end] is the [Offset] provided by the new [FloatingActionButtonLocation].
+[end] 是新的 [FloatingActionButtonLocation] 提供的 [Offset]。
 
-[progress] is the current progress of the transition animation. When [progress] is 0.0, the returned [Offset] should be equal to [begin]. when [progress] is 1.0, the returned [Offset] should be equal to [end].
+[progress] 是过渡动画的当前进度。当 [progress] 为 0.0 时，返回的 [Offset] 应等于 [begin]；当 [progress] 为 1.0 时，返回的 [Offset] 应等于 [end]。
 
 ### getRotationAnimation
 
@@ -95,13 +95,13 @@ Animation<double> getRotationAnimation({
 })
 ```
 
-Animates the rotation of [Scaffold.floatingActionButton].
+为 [Scaffold.floatingActionButton] 的旋转设置动画。
 
-The animation should both start and end with a value of 0.0 or 1.0.
+该动画的起始值和结束值都应为 0.0 或 1.0。
 
-The animation values are a fraction of a full circle, with 0.0 and 1.0 corresponding to 0 and 360 degrees, while 0.5 corresponds to 180 degrees.
+动画值表示整圆的比例，0.0 和 1.0 对应 0 度和 360 度，0.5 则对应 180 度。
 
-For example, to create a rotation animation that rotates the [FloatingActionButton] through a full circle:
+例如，要创建一个使 [FloatingActionButton] 旋转整整一圈的动画：
 
 ```dart
 @override
@@ -118,16 +118,16 @@ Animation<double> getScaleAnimation({
 })
 ```
 
-Animates the scale of the [FloatingActionButton].
+为 [FloatingActionButton] 的缩放设置动画。
 
-The animation should both start and end with a value of 1.0.
+该动画的起始值和结束值都应为 1.0。
 
-For example, to create an animation that linearly scales out and then back in, you could join animations that pass each other:
+例如，要创建一个先线性缩小再放大的动画，可以将两段互相交叉的动画拼接起来：
 
 ```dart
   @override
   Animation<double> getScaleAnimation({required Animation<double> parent}) {
-    // The animations will cross at value 0, and the train will return to 1.0.
+    // 两段动画会在值为 0 处交叉，随后跟随另一段动画返回到 1.0。
     return TrainHoppingAnimation(
       Tween<double>(begin: 1.0, end: -1.0).animate(parent),
       Tween<double>(begin: -1.0, end: 1.0).animate(parent),

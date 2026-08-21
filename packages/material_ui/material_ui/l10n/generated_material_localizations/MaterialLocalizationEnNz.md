@@ -3,7 +3,7 @@ title: MaterialLocalizationEnNz
 slug: MaterialLocalizationEnNz-class
 ---
 
-The translations for English, as used in New Zealand (`en_NZ`).
+英语（新西兰使用）（`en_NZ`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEnNz({
 })
 ```
 
-Create an instance of the translation bundle for English, as used in New Zealand.
+创建英语（新西兰使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

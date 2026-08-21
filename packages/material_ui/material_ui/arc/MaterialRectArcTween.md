@@ -3,19 +3,19 @@ title: MaterialRectArcTween
 slug: MaterialRectArcTween-class
 ---
 
-A [Tween] that interpolates a [Rect] by having its opposite corners follow circular arcs.
+一个 [Tween]，通过让 [Rect] 的对角沿圆弧移动来对其进行插值。
 
-This class specializes the interpolation of [Tween<Rect>] so that instead of growing or shrinking linearly, opposite corners of the rectangle follow arcs in a manner consistent with Material Design principles.
+此类特化了 [Tween<Rect>] 的插值方式：矩形不再线性放大或缩小，而是让其对角按照符合 Material Design 设计原则的方式沿圆弧移动。
 
-Specifically, the rectangle corners whose diagonals are closest to the overall direction of the animation follow arcs defined with [MaterialPointArcTween].
+具体来说，对角线方向与整体动画方向最接近的矩形角点，会沿着由 [MaterialPointArcTween] 定义的圆弧移动。
 
-See also:
+另请参阅：
 
-- [MaterialRectCenterArcTween], which interpolates a rect along a circular arc between the begin and end [Rect]'s centers.
-- [Tween], for a discussion on how to use interpolation objects.
-- [MaterialPointArcTween], the analog for [Offset] interpolation.
-- [RectTween], which does a linear rectangle interpolation.
-- [Hero.createRectTween], which can be used to specify the tween that defines a hero's path.
+- [MaterialRectCenterArcTween]，沿起点与终点 [Rect] 中心之间的圆弧对矩形进行插值。
+- [Tween]，了解如何使用插值对象。
+- [MaterialPointArcTween]，对 [Offset] 进行插值的对应类。
+- [RectTween]，执行线性矩形插值。
+- [Hero.createRectTween]，可用于指定定义 Hero 动画路径的 tween。
 
 ## 构造函数
 
@@ -25,18 +25,18 @@ See also:
 MaterialRectArcTween({super.begin, super.end})
 ```
 
-Creates a [Tween] for animating [Rect]s along a circular arc.
+创建一个用于沿圆弧对 [Rect] 进行动画处理的 [Tween]。
 
-The [begin] and [end] properties must be non-null before the tween is first used, but the arguments can be null if the values are going to be filled in later.
+在此 tween 首次使用之前，[begin] 和 [end] 属性必须为非空；如果这些值将在之后填入，构造函数的参数可以为 null。
 
 ## 实例属性
 
 ### beginArc
 
 no setter
-The path of the corresponding [begin], [end] rectangle corners that lead the animation.
+对应 [begin]、[end] 矩形角点中引导动画的那一条路径。
 
 ### endArc
 
 no setter
-The path of the corresponding [begin], [end] rectangle corners that trail the animation.
+对应 [begin]、[end] 矩形角点中跟随动画的那一条路径。

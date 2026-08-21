@@ -3,7 +3,7 @@ title: MaterialLocalizationHy
 slug: MaterialLocalizationHy-class
 ---
 
-The translations for Armenian (`hy`).
+亚美尼亚语（`hy`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationHy({
 })
 ```
 
-Create an instance of the translation bundle for Armenian.
+创建亚美尼亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

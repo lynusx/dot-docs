@@ -3,21 +3,21 @@ title: SearchDelegate
 slug: SearchDelegate-class
 ---
 
-Delegate for [showSearch] to define the content of the search page.
+[showSearch] 所使用的委托，用于定义搜索页面的内容。
 
-The search page always shows an [AppBar] at the top where users can enter their search queries. The buttons shown before and after the search query text field can be customized via [SearchDelegate.buildLeading] and [SearchDelegate.buildActions]. Additionally, a widget can be placed across the bottom of the [AppBar] via [SearchDelegate.buildBottom].
+搜索页面始终会在顶部显示一个 [AppBar]，用户可以在其中输入搜索查询。搜索查询文本框前后显示的按钮可以通过 [SearchDelegate.buildLeading] 和 [SearchDelegate.buildActions] 进行自定义。此外，还可以通过 [SearchDelegate.buildBottom] 在 [AppBar] 底部放置一个组件。
 
-The body below the [AppBar] can either show suggested queries (returned by [SearchDelegate.buildSuggestions]) or - once the user submits a search - the results of the search as returned by [SearchDelegate.buildResults].
+[AppBar] 下方的主体部分可以显示建议查询（由 [SearchDelegate.buildSuggestions] 返回），或者——在用户提交一次搜索后——显示由 [SearchDelegate.buildResults] 返回的搜索结果。
 
-[SearchDelegate.query] always contains the current query entered by the user and should be used to build the suggestions and results.
+[SearchDelegate.query] 始终包含用户当前输入的查询内容，应使用它来构建建议和结果。
 
-The results can be brought on screen by calling [SearchDelegate.showResults] and you can go back to showing the suggestions by calling [SearchDelegate.showSuggestions].
+可以调用 [SearchDelegate.showResults] 将结果显示到屏幕上，也可以调用 [SearchDelegate.showSuggestions] 返回显示建议。
 
-Once the user has selected a search result, [SearchDelegate.close] should be called to remove the search page from the top of the navigation stack and to notify the caller of [showSearch] about the selected search result.
+一旦用户选择了某个搜索结果，应调用 [SearchDelegate.close] 将搜索页面从导航栈顶部移除，并将所选搜索结果通知给 [showSearch] 的调用方。
 
-A given [SearchDelegate] can only be associated with one active [showSearch] call. Call [SearchDelegate.close] before re-using the same delegate instance for another [showSearch] call.
+给定的 [SearchDelegate] 一次只能关联一个处于活动状态的 [showSearch] 调用。在将同一个委托实例用于另一次 [showSearch] 调用之前，应先调用 [SearchDelegate.close]。
 
-## Handling emojis and other complex characters
+## 处理表情符号及其他复杂字符
 
 {@macro flutter.widgets.EditableText.onChanged}
 
@@ -37,7 +37,7 @@ SearchDelegate({
 })
 ```
 
-Constructor to be called by subclasses which may specify [searchFieldLabel], either [searchFieldStyle] or [searchFieldDecorationTheme], [keyboardType] and/or [textInputAction]. Only one of [searchFieldLabel] and [searchFieldDecorationTheme] may be non-null.
+供子类调用的构造函数，子类可以指定 [searchFieldLabel]、[searchFieldStyle] 或 [searchFieldDecorationTheme] 中的一个、以及（或）[keyboardType] 和（或）[textInputAction]。[searchFieldLabel] 和 [searchFieldDecorationTheme] 中只能有一个非空。
 
 <callout-box>
 
@@ -78,9 +78,9 @@ class CustomSearchHintDelegate extends SearchDelegate<String> {
 
 ### autocorrect
 
-Whether to enable autocorrection.
+是否启用自动更正。
 
-Defaults to true.
+默认值为 true。
 
 ### automaticallyImplyLeading
 
@@ -92,9 +92,9 @@ Defaults to true.
 
 ### keyboardType
 
-The type of action button to use for the keyboard.
+键盘所使用的操作按钮类型。
 
-Defaults to the default value specified in [TextField].
+默认使用 [TextField] 中指定的默认值。
 
 ### leadingWidth
 
@@ -102,51 +102,51 @@ Defaults to the default value specified in [TextField].
 
 ### query
 
-no setter
-The current query string shown in the [AppBar].
+无 setter
+[AppBar] 中显示的当前查询字符串。
 
-The user manipulates this string via the keyboard.
+用户通过键盘操作此字符串。
 
-If the user taps on a suggestion provided by [buildSuggestions] this string should be updated to that suggestion via the setter.
+如果用户点击了 [buildSuggestions] 提供的某个建议，应通过 setter 将此字符串更新为该建议内容。
 
 ### query
 
-Changes the current query string.
+更改当前的查询字符串。
 
-Setting the query string programmatically moves the cursor to the end of the text field.
+以编程方式设置查询字符串会将光标移动到文本框的末尾。
 
 ### searchFieldDecorationTheme
 
-The [InputDecorationTheme] used to configure the search field's visuals.
+用于配置搜索框视觉效果的 [InputDecorationTheme]。
 
-Only one of [searchFieldStyle] or [searchFieldDecorationTheme] can be non-null.
+[searchFieldStyle] 和 [searchFieldDecorationTheme] 中只能有一个非空。
 
 ### searchFieldLabel
 
-The hint text that is shown in the search field when it is empty.
+搜索框为空时显示的提示文本。
 
-If this value is set to null, the value of `MaterialLocalizations.of(context).searchFieldLabel` will be used instead.
+如果此值设为 null，则改用 `MaterialLocalizations.of(context).searchFieldLabel` 的值。
 
 ### searchFieldStyle
 
-The style of the [searchFieldLabel].
+[searchFieldLabel] 的样式。
 
-If this value is set to null, the value of the ambient [Theme]'s [InputDecorationTheme.hintStyle] will be used instead.
+如果此值设为 null，则改用所处环境中 [Theme] 的 [InputDecorationTheme.hintStyle] 的值。
 
-Only one of [searchFieldStyle] or [searchFieldDecorationTheme] can be non-null.
+[searchFieldStyle] 和 [searchFieldDecorationTheme] 中只能有一个非空。
 
 ### textInputAction
 
-The text input action configuring the soft keyboard to a particular action button.
+将软键盘配置为特定操作按钮的文本输入操作。
 
-Defaults to [TextInputAction.search].
+默认值为 [TextInputAction.search]。
 
 ### transitionAnimation
 
-no setter
-[Animation] triggered when the search pages fades in or out.
+无 setter
+搜索页面淡入或淡出时触发的 [Animation]。
 
-This animation is commonly used to animate [AnimatedIcon]s of [IconButton]s returned by [buildLeading] or [buildActions]. It can also be used to animate [IconButton]s contained within the route below the search page.
+此动画通常用于为 [buildLeading] 或 [buildActions] 返回的 [IconButton] 中的 [AnimatedIcon] 添加动画效果，也可用于为搜索页面下方路由中包含的 [IconButton] 添加动画效果。
 
 ## 实例方法
 
@@ -156,16 +156,16 @@ This animation is commonly used to animate [AnimatedIcon]s of [IconButton]s retu
 ThemeData appBarTheme(BuildContext context)
 ```
 
-The theme used to configure the search page.
+用于配置搜索页面的主题。
 
-The returned [ThemeData] will be used to wrap the entire search page, so it can be used to configure any of its components with the appropriate theme properties.
+返回的 [ThemeData] 会用于包裹整个搜索页面，因此可以用它以适当的主题属性配置页面中的任何组件。
 
-Unless overridden, the default theme will configure the AppBar containing the search input text field with a white background and black text on light themes. For dark themes the default is a dark grey background with light color text.
+除非被重写，默认主题会将包含搜索输入框的 AppBar 配置为浅色主题下白色背景配黑色文本；在深色主题下，默认配置为深灰色背景配浅色文本。
 
-See also:
+另请参阅：
 
-- [AppBarTheme], which configures the AppBar's appearance.
-- [InputDecorationTheme], which configures the appearance of the search text field.
+- [AppBarTheme]，用于配置 AppBar 的外观。
+- [InputDecorationTheme]，用于配置搜索文本框的外观。
 
 ### buildActions
 
@@ -173,15 +173,15 @@ See also:
 List<Widget>? buildActions(BuildContext context)
 ```
 
-Widgets to display after the search query in the [AppBar].
+在 [AppBar] 中搜索查询之后显示的一组组件。
 
-If the [query] is not empty, this should typically contain a button to clear the query and show the suggestions again (via [showSuggestions]) if the results are currently shown.
+如果 [query] 非空，此处通常应包含一个按钮，用于清除查询内容，并在结果正显示时通过 [showSuggestions] 重新显示建议。
 
-Returns null if no widget should be shown.
+如果不需要显示任何组件，则返回 null。
 
-See also:
+另请参阅：
 
-- [AppBar.actions], the intended use for the return value of this method.
+- [AppBar.actions]，此方法返回值的预期用途。
 
 ### buildBottom
 
@@ -189,13 +189,13 @@ See also:
 PreferredSizeWidget? buildBottom(BuildContext context)
 ```
 
-Widget to display across the bottom of the [AppBar].
+在 [AppBar] 底部横跨显示的组件。
 
-Returns null by default, i.e. a bottom widget is not included.
+默认返回 null，即不包含底部组件。
 
-See also:
+另请参阅：
 
-- [AppBar.bottom], the intended use for the return value of this method.
+- [AppBar.bottom]，此方法返回值的预期用途。
 
 ### buildFlexibleSpace
 
@@ -203,13 +203,13 @@ See also:
 Widget? buildFlexibleSpace(BuildContext context)
 ```
 
-Widget to display a flexible space in the [AppBar].
+在 [AppBar] 中显示的一个弹性空间组件。
 
-Returns null by default, i.e. a flexible space widget is not included.
+默认返回 null，即不包含弹性空间组件。
 
-See also:
+另请参阅：
 
-- [AppBar.flexibleSpace], the intended use for the return value of this method.
+- [AppBar.flexibleSpace]，此方法返回值的预期用途。
 
 ### buildLeading
 
@@ -217,15 +217,15 @@ See also:
 Widget? buildLeading(BuildContext context)
 ```
 
-A widget to display before the current query in the [AppBar].
+在 [AppBar] 中当前查询之前显示的一个组件。
 
-Typically an [IconButton] configured with a [BackButtonIcon] that exits the search with [close]. One can also use an [AnimatedIcon] driven by [transitionAnimation], which animates from e.g. a hamburger menu to the back button as the search overlay fades in.
+通常是配置了 [BackButtonIcon] 的 [IconButton]，用于通过 [close] 退出搜索。也可以使用由 [transitionAnimation] 驱动的 [AnimatedIcon]，使其在搜索浮层淡入时从例如汉堡菜单图标动画变为返回按钮图标。
 
-Returns null if no widget should be shown.
+如果不需要显示任何组件，则返回 null。
 
-See also:
+另请参阅：
 
-- [AppBar.leading], the intended use for the return value of this method.
+- [AppBar.leading]，此方法返回值的预期用途。
 
 ### buildResults
 
@@ -233,13 +233,13 @@ See also:
 Widget buildResults(BuildContext context)
 ```
 
-The results shown after the user submits a search from the search page.
+用户从搜索页面提交一次搜索后显示的结果。
 
-The current value of [query] can be used to determine what the user searched for.
+可以使用 [query] 的当前值来确定用户搜索的内容。
 
-This method might be applied more than once to the same query. If your [buildResults] method is computationally expensive, you may want to cache the search results for one or more queries.
+此方法可能会针对同一查询被应用多次。如果 [buildResults] 方法的计算开销较大，可能需要为一个或多个查询缓存搜索结果。
 
-Typically, this method returns a [ListView] with the search results. When the user taps on a particular search result, [close] should be called with the selected result as argument. This will close the search page and communicate the result back to the initial caller of [showSearch].
+通常，此方法会返回一个包含搜索结果的 [ListView]。当用户点击某个具体的搜索结果时，应以所选结果作为参数调用 [close]。这会关闭搜索页面，并将结果传回给 [showSearch] 最初的调用方。
 
 ### buildSuggestions
 
@@ -247,11 +247,11 @@ Typically, this method returns a [ListView] with the search results. When the us
 Widget buildSuggestions(BuildContext context)
 ```
 
-Suggestions shown in the body of the search page while the user types a query into the search field.
+用户在搜索框中输入查询时，在搜索页面主体部分显示的建议。
 
-The delegate method is called whenever the content of [query] changes. The suggestions should be based on the current [query] string. If the query string is empty, it is good practice to show suggested queries based on past queries or the current context.
+每当 [query] 的内容发生变化时，都会调用此委托方法。建议内容应基于当前的 [query] 字符串。如果查询字符串为空，比较好的做法是根据历史查询或当前上下文显示建议查询。
 
-Usually, this method will return a [ListView] with one [ListTile] per suggestion. When [ListTile.onTap] is called, [query] should be updated with the corresponding suggestion and the results page should be shown by calling [showResults].
+通常，此方法会返回一个 [ListView]，其中每条建议对应一个 [ListTile]。当调用 [ListTile.onTap] 时，应将 [query] 更新为对应的建议内容，并通过调用 [showResults] 显示结果页面。
 
 ### close
 
@@ -259,9 +259,9 @@ Usually, this method will return a [ListView] with one [ListTile] per suggestion
 void close(BuildContext context, T result)
 ```
 
-Closes the search page and returns to the underlying route.
+关闭搜索页面并返回到底层路由。
 
-The value provided for `result` is used as the return value of the call to [showSearch] that launched the search initially.
+传入的 `result` 值会作为最初启动此次搜索的 [showSearch] 调用的返回值。
 
 ### dispose
 
@@ -269,7 +269,7 @@ The value provided for `result` is used as the return value of the call to [show
 void dispose()
 ```
 
-Releases the resources.
+释放相关资源。
 
 ### showResults
 
@@ -277,13 +277,13 @@ Releases the resources.
 void showResults(BuildContext context)
 ```
 
-Transition from the suggestions returned by [buildSuggestions] to the [query] results returned by [buildResults].
+从 [buildSuggestions] 返回的建议过渡到 [buildResults] 返回的 [query] 结果。
 
-If the user taps on a suggestion provided by [buildSuggestions] the screen should typically transition to the page showing the search results for the suggested query. This transition can be triggered by calling this method.
+如果用户点击了 [buildSuggestions] 提供的某个建议，屏幕通常应过渡到显示该建议查询搜索结果的页面。可以通过调用此方法触发这一过渡。
 
-See also:
+另请参阅：
 
-- [showSuggestions] to show the search suggestions again.
+- [showSuggestions]，用于重新显示搜索建议。
 
 ### showSuggestions
 
@@ -291,12 +291,12 @@ See also:
 void showSuggestions(BuildContext context)
 ```
 
-Transition from showing the results returned by [buildResults] to showing the suggestions returned by [buildSuggestions].
+从显示 [buildResults] 返回的结果过渡到显示 [buildSuggestions] 返回的建议。
 
-Calling this method will also put the input focus back into the search field of the [AppBar].
+调用此方法还会将输入焦点重新放回 [AppBar] 的搜索框中。
 
-If the results are currently shown this method can be used to go back to showing the search suggestions.
+如果结果正在显示，可以使用此方法返回显示搜索建议。
 
-See also:
+另请参阅：
 
-- [showResults] to show the search results.
+- [showResults]，用于显示搜索结果。

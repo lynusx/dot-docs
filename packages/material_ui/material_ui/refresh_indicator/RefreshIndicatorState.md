@@ -3,7 +3,7 @@ title: RefreshIndicatorState
 slug: RefreshIndicatorState-class
 ---
 
-Contains the state for a [RefreshIndicator]. This class can be used to programmatically show the refresh indicator, see the [show] method.
+包含 [RefreshIndicator] 的状态。此类可用于以编程方式显示刷新指示器，详见 [show] 方法。
 
 ## 实例方法
 
@@ -13,12 +13,12 @@ Contains the state for a [RefreshIndicator]. This class can be used to programma
 Future<void> show({bool atTop = true})
 ```
 
-Show the refresh indicator and run the refresh callback as if it had been started interactively. If this method is called while the refresh callback is running, it quietly does nothing.
+显示刷新指示器，并像交互式启动一样运行刷新回调。如果在刷新回调运行期间调用此方法，将静默地不做任何操作。
 
-Creating the [RefreshIndicator] with a [GlobalKey<RefreshIndicatorState>] makes it possible to refer to the [RefreshIndicatorState].
+使用 [GlobalKey<RefreshIndicatorState>] 创建 [RefreshIndicator]，即可引用该 [RefreshIndicatorState]。
 
-The future returned from this method completes when the [RefreshIndicator.onRefresh] callback's future completes.
+此方法返回的 future 会在 [RefreshIndicator.onRefresh] 回调的 future 完成时完成。
 
-If you await the future returned by this function from a [State], you should check that the state is still [mounted] before calling [setState].
+如果在 [State] 中等待此函数返回的 future，应在调用 [setState] 之前检查该 state 是否仍处于 [mounted] 状态。
 
-When initiated in this manner, the refresh indicator is independent of any actual scroll view. It defaults to showing the indicator at the top. To show it at the bottom, set `atTop` to false.
+以此方式启动时，刷新指示器与任何实际的滚动视图无关。默认会在顶部显示指示器。若要在底部显示，请将 `atTop` 设置为 false。

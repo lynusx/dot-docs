@@ -3,21 +3,21 @@ title: PredictiveBackPageTransitionsBuilder
 slug: PredictiveBackPageTransitionsBuilder-class
 ---
 
-Used by [PageTransitionsTheme] to define a [MaterialPageRoute] page transition animation that looks like the default page transition used on Android U and above when using predictive back.
+供 [PageTransitionsTheme] 使用，用于定义一种外观类似 Android U 及以上版本使用预测性返回时的默认页面转场效果的 [MaterialPageRoute] 页面转场动画。
 
-Predictive back is only supported on Android U and above, and if this [PageTransitionsBuilder] is used by any other platform, it will fall back to [FadeForwardsPageTransitionsBuilder].
+预测性返回仅在 Android U 及以上版本受支持，如果其他平台使用了此 [PageTransitionsBuilder]，将回退为 [FadeForwardsPageTransitionsBuilder]。
 
-When used on Android U and above, animates along with the back gesture to reveal the destination route. Can be canceled by dragging back towards the edge of the screen.
+在 Android U 及以上版本使用时，会随返回手势一同动画显示目标路由。可以通过向屏幕边缘拖动来取消。
 
-See also:
+另请参阅：
 
-- [PredictiveBackFullscreenPageTransitionsBuilder], which is another variant of Android's predictive back page transition.
-- [FadeForwardsPageTransitionsBuilder], which defines the default page transition that's similar to the one provided in Android 16.
-- [ZoomPageTransitionsBuilder], which defines the default page transition that's similar to the one provided in Android 10.
-- [OpenUpwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android 9.
-- [FadeUpwardsPageTransitionsBuilder], which defines a page transition that's similar to the one provided by Android 8.
-- [CupertinoPageTransitionsBuilder], which defines a horizontal page transition that matches native iOS page transitions.
-- https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back#shared-element-transition, which is the Android spec for this page transition, called the Shared Element page transition.
+- [PredictiveBackFullscreenPageTransitionsBuilder]，Android 预测性返回页面转场的另一种变体。
+- [FadeForwardsPageTransitionsBuilder]，定义了与 Android 16 中提供的效果类似的默认页面转场。
+- [ZoomPageTransitionsBuilder]，定义了与 Android 10 中提供的效果类似的默认页面转场。
+- [OpenUpwardsPageTransitionsBuilder]，定义了与 Android 9 提供的效果类似的页面转场。
+- [FadeUpwardsPageTransitionsBuilder]，定义了与 Android 8 提供的效果类似的页面转场。
+- [CupertinoPageTransitionsBuilder]，定义了与原生 iOS 页面转场相匹配的水平页面转场。
+- https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back#shared-element-transition ，此页面转场效果的 Android 规范，称为共享元素（Shared Element）页面转场。
 
 ## 构造函数
 
@@ -27,12 +27,12 @@ See also:
 const PredictiveBackPageTransitionsBuilder({Color? fallbackColor})
 ```
 
-Creates an instance of a [PageTransitionsBuilder] that matches Android U's predictive back transition.
+创建一个匹配 Android U 预测性返回转场效果的 [PageTransitionsBuilder] 实例。
 
 ## 实例属性
 
 ### fallbackColor
 
-The color of the scrim (background) when the predictive back transition is not supported.
+当不支持预测性返回转场时使用的遮罩层（背景）颜色。
 
-If not provided, the background color of a default [FadeForwardsPageTransitionsBuilder] will be used.
+如果未提供，将使用默认 [FadeForwardsPageTransitionsBuilder] 的背景色。

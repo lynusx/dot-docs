@@ -3,13 +3,13 @@ title: BaseRangeSliderTrackShape
 slug: BaseRangeSliderTrackShape-mixin
 ---
 
-Base range slider track shape that provides an implementation of [getPreferredRect] for default sizing.
+范围滑块轨道形状的基类,提供了 [getPreferredRect] 的实现,用于默认尺寸计算。
 
-The height is set from [SliderThemeData.trackHeight] and the width of the parent box less the larger of the widths of [SliderThemeData.rangeThumbShape] and [SliderThemeData.overlayShape].
+高度由 [SliderThemeData.trackHeight] 设定,宽度为父盒宽度减去 [SliderThemeData.rangeThumbShape] 和 [SliderThemeData.overlayShape] 宽度中较大者。
 
-See also:
+另请参阅:
 
-- [RectangularRangeSliderTrackShape], which is a track shape with sharp rectangular edges
+- [RectangularRangeSliderTrackShape],一种带有锐利矩形边缘的轨道形状
 
 ## 实例方法
 
@@ -25,8 +25,8 @@ Rect getPreferredRect({
 })
 ```
 
-Returns a rect that represents the track bounds that fits within the [Slider].
+返回一个矩形,表示适配 [Slider] 的轨道边界。
 
-The width is the width of the [RangeSlider], but padded by the max of the overlay and thumb radius. The height is defined by the [SliderThemeData.trackHeight].
+宽度为 [RangeSlider] 的宽度,再减去悬浮层和滑块半径中较大者所占的内边距。高度由 [SliderThemeData.trackHeight] 定义。
 
-The [Rect] is centered both horizontally and vertically within the slider bounds.
+该 [Rect] 在滑块边界内水平和垂直方向都居中。

@@ -12,10 +12,10 @@ typedef MenuAnchorChildBuilder =
     )
 ```
 
-The type of builder function used by [MenuAnchor.builder] to build the widget that the [MenuAnchor] surrounds.
+[MenuAnchor.builder] 用于构建 [MenuAnchor] 所包裹组件的构建器函数类型。
 
-The `context` is the context that the widget is being built in.
+`context` 是构建该组件所处的上下文。
 
-The `controller` is the [MenuController] that can be used to open and close the menu with.
+`controller` 是可用于打开和关闭菜单的 [MenuController]。
 
-The `child` is an optional child supplied as the [MenuAnchor.child] attribute. The child is intended to be incorporated in the result of the function.
+`child` 是通过 [MenuAnchor.child] 属性提供的可选子组件，该子组件应当被纳入该函数的返回结果中。

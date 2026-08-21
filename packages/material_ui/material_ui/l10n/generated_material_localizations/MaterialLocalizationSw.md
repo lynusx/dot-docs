@@ -3,7 +3,7 @@ title: MaterialLocalizationSw
 slug: MaterialLocalizationSw-class
 ---
 
-The translations for Swahili (`sw`).
+斯瓦希里语（`sw`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSw({
 })
 ```
 
-Create an instance of the translation bundle for Swahili.
+创建斯瓦希里语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

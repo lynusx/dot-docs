@@ -3,13 +3,13 @@ title: InputDecoration
 slug: InputDecoration-class
 ---
 
-The border, labels, icons, and styles used to decorate a Material Design text field.
+用于装饰 Material Design 文本字段的边框、标签、图标和样式。
 
-The [TextField] and [InputDecorator] classes use [InputDecoration] objects to describe their decoration. (In fact, this class is merely the configuration of an [InputDecorator], which does all the heavy lifting.)
+[TextField] 和 [InputDecorator] 类使用 [InputDecoration] 对象来描述它们的装饰。（实际上，此类只是 [InputDecorator] 的配置，真正完成所有繁重工作的是 [InputDecorator]。）
 
 <callout-box>
 
-This sample shows how to style a `TextField` using an `InputDecorator`. The TextField displays a "send message" icon to the left of the input area, which is surrounded by a border an all sides. It displays the `hintText` inside the input area to help the user understand what input is required. It displays the `helperText` and `counterText` below the input area.
+此示例展示了如何使用 `InputDecorator` 为 `TextField` 设置样式。该 TextField 在输入区域左侧显示一个"发送消息"图标，输入区域四周被边框包围。它在输入区域内显示 `hintText`，以帮助用户理解需要输入什么内容。它在输入区域下方显示 `helperText` 和 `counterText`。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/input_decoration.png)
 
@@ -21,7 +21,7 @@ This sample shows how to style a `TextField` using an `InputDecorator`. The Text
 
 <callout-box>
 
-This sample shows how to style a "collapsed" `TextField` using an `InputDecorator`. The collapsed `TextField` surrounds the hint text and input area with a border, but does not add padding around them.
+此示例展示了如何使用 `InputDecorator` 为"折叠（collapsed）"的 `TextField` 设置样式。折叠的 `TextField` 会用边框包围提示文字和输入区域，但不会在它们周围添加内边距。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/input_decoration_collapsed.png)
 
@@ -33,7 +33,7 @@ This sample shows how to style a "collapsed" `TextField` using an `InputDecorato
 
 <callout-box>
 
-This sample shows how to create a `TextField` with hint text, a red border on all sides, and an error message. To display a red border and error message, provide `errorText` to the [InputDecoration] constructor.
+此示例展示了如何创建一个带有提示文字、四周红色边框和错误信息的 `TextField`。要显示红色边框和错误信息，请为 [InputDecoration] 构造函数提供 `errorText`。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/input_decoration_error.png)
 
@@ -45,7 +45,7 @@ This sample shows how to create a `TextField` with hint text, a red border on al
 
 <callout-box>
 
-This sample shows how to style a `TextField` with a round border and additional text before and after the input area. It displays "Prefix" before the input area, and "Suffix" after the input area.
+此示例展示了如何为 `TextField` 设置圆角边框，并在输入区域前后添加额外文字。它在输入区域前显示"Prefix"，在输入区域后显示"Suffix"。
 
 ![](https://flutter.github.io/assets-for-api-docs/assets/material/input_decoration_prefix_suffix.png)
 
@@ -57,7 +57,7 @@ This sample shows how to style a `TextField` with a round border and additional 
 
 <callout-box>
 
-This sample shows how to style a `TextField` with a prefixIcon that changes color based on the `WidgetState`. The color defaults to gray and is green while focused.
+此示例展示了如何为 `TextField` 设置一个会根据 `WidgetState` 改变颜色的 prefixIcon。默认颜色为灰色，获得焦点时变为绿色。
 
 {@macro material_ui.dartpad_guide}
 
@@ -67,7 +67,7 @@ This sample shows how to style a `TextField` with a prefixIcon that changes colo
 
 <callout-box>
 
-This sample shows how to style a `TextField` with a prefixIcon that changes color based on the `WidgetState` through the use of `ThemeData`. The color defaults to gray, be blue while focused and red if in an error state.
+此示例展示了如何通过 `ThemeData` 为 `TextField` 设置一个会根据 `WidgetState` 改变颜色的 prefixIcon。默认颜色为灰色，获得焦点时变为蓝色，处于错误状态时变为红色。
 
 {@macro material_ui.dartpad_guide}
 
@@ -75,11 +75,11 @@ This sample shows how to style a `TextField` with a prefixIcon that changes colo
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [TextField], which is a text input widget that uses an [InputDecoration].
-- [InputDecorator], which is a widget that draws an [InputDecoration] around an input child widget.
-- [Decoration] and [DecoratedBox], for drawing borders and backgrounds around a child widget.
+- [TextField]，使用 [InputDecoration] 的文本输入组件。
+- [InputDecorator]，在输入子组件周围绘制 [InputDecoration] 的组件。
+- [Decoration] 和 [DecoratedBox]，用于在子组件周围绘制边框和背景。
 
 ## 构造函数
 
@@ -148,13 +148,13 @@ const InputDecoration({
 })
 ```
 
-Creates a bundle of the border, labels, icons, and styles used to decorate a Material Design text field.
+创建一组用于装饰 Material Design 文本字段的边框、标签、图标和样式。
 
-Unless specified by the ambient [InputDecorationThemeData], [InputDecorator] defaults [isDense] to false and [filled] to false. The default border is an instance of [UnderlineInputBorder]. If [border] is [InputBorder.none] then no border is drawn.
+除非由环境 [InputDecorationThemeData] 指定，否则 [InputDecorator] 默认将 [isDense] 设为 false，将 [filled] 设为 false。默认边框是 [UnderlineInputBorder] 的实例。如果 [border] 为 [InputBorder.none]，则不绘制边框。
 
-Only one of [prefix] and [prefixText] can be specified.
+[prefix] 和 [prefixText] 只能指定其中一个。
 
-Similarly, only one of [suffix] and [suffixText] can be specified.
+同样，[suffix] 和 [suffixText] 也只能指定其中一个。
 
 ### collapsed
 
@@ -189,284 +189,284 @@ const InputDecoration.collapsed({
 })
 ```
 
-Defines an [InputDecorator] that is the same size as the input field.
+定义一个与输入字段大小相同的 [InputDecorator]。
 
-This type of input decoration does not include a border by default.
+此类型的输入装饰默认不包含边框。
 
-A collapsed decoration cannot have [labelText], [errorText], [counter], [icon], prefixes, and suffixes.
+折叠（collapsed）的装饰不能有 [labelText]、[errorText]、[counter]、[icon]，以及前缀和后缀。
 
-Sets the [isCollapsed] property to true. Sets the [contentPadding] property to [EdgeInsets.zero].
+将 [isCollapsed] 属性设为 true。将 [contentPadding] 属性设为 [EdgeInsets.zero]。
 
 ## 实例属性
 
 ### alignLabelWithHint
 
-Typically set to true when the [InputDecorator] contains a multiline [TextField] ([TextField.maxLines] is null or > 1) to override the default behavior of aligning the label with the center of the [TextField].
+通常在 [InputDecorator] 包含一个多行 [TextField]（[TextField.maxLines] 为 null 或大于 1）时设为 true，用于覆盖将标签与 [TextField] 中心对齐的默认行为。
 
-Defaults to false.
+默认值为 false。
 
 ### border
 
-The shape of the border to draw around the decoration's container.
+围绕装饰容器绘制的边框形状。
 
-If [border] is a [WidgetStateInputBorder] then the effective border is resolved in the following states:
+如果 [border] 是 [WidgetStateInputBorder]，则实际生效的边框会在以下状态中被解析：
 
-- [WidgetState.disabled].
-- [WidgetState.error].
-- [WidgetState.focused].
-- [WidgetState.hovered].
+- [WidgetState.disabled]。
+- [WidgetState.error]。
+- [WidgetState.focused]。
+- [WidgetState.hovered]。
 
-If [border] derives from [InputBorder] the border's [InputBorder.borderSide], i.e. the border's color and width, will be overridden to reflect the input decorator's state. Only the border's shape is used. If custom [BorderSide] values are desired for a given state, all five borders – [errorBorder], [focusedBorder], [enabledBorder], [disabledBorder], [focusedErrorBorder] – must be set.
+如果 [border] 派生自 [InputBorder]，则该边框的 [InputBorder.borderSide]（即边框的颜色和宽度）会被覆盖，以反映输入装饰器的状态。只会使用边框的形状。如果需要为特定状态自定义 [BorderSide] 值，则必须设置全部五个边框——[errorBorder]、[focusedBorder]、[enabledBorder]、[disabledBorder]、[focusedErrorBorder]。
 
-The decoration's container is the area which is filled if [filled] is true and bordered per the [border]. It's the area adjacent to [InputDecoration.icon] and above the widgets that contain [InputDecoration.helperText], [InputDecoration.errorText], and [InputDecoration.counterText].
+装饰容器是指当 [filled] 为 true 时被填充、并按 [border] 绘制边框的区域。该区域与 [InputDecoration.icon] 相邻，且位于包含 [InputDecoration.helperText]、[InputDecoration.errorText] 和 [InputDecoration.counterText] 的组件上方。
 
-The border's bounds, i.e. the value of `border.getOuterPath()`, define the area to be filled.
+边框的边界，即 `border.getOuterPath()` 的值，定义了要填充的区域。
 
-This property is only used when the appropriate one of [errorBorder], [focusedBorder], [focusedErrorBorder], [disabledBorder], or [enabledBorder] is not specified. This border's [InputBorder.borderSide] property is configured by the InputDecorator, depending on the values of [InputDecoration.errorText], [InputDecoration.enabled], [InputDecorator.isFocused] and the current [Theme].
+此属性仅在未指定相应的 [errorBorder]、[focusedBorder]、[focusedErrorBorder]、[disabledBorder] 或 [enabledBorder] 时使用。此边框的 [InputBorder.borderSide] 属性由 InputDecorator 根据 [InputDecoration.errorText]、[InputDecoration.enabled]、[InputDecorator.isFocused] 的值以及当前 [Theme] 进行配置。
 
-Typically one of [UnderlineInputBorder] or [OutlineInputBorder]. If null, InputDecorator's default is `const UnderlineInputBorder()`.
+通常为 [UnderlineInputBorder] 或 [OutlineInputBorder] 之一。如果为 null，InputDecorator 的默认值为 `const UnderlineInputBorder()`。
 
-See also:
+另请参阅：
 
-- [InputBorder.none], which doesn't draw a border.
-- [UnderlineInputBorder], which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
+- [InputBorder.none]，不绘制边框。
+- [UnderlineInputBorder]，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
 
 ### constraints
 
-Defines minimum and maximum sizes for the [InputDecorator].
+定义 [InputDecorator] 的最小和最大尺寸。
 
-Typically the decorator will fill the horizontal space it is given. For larger screens, it may be useful to have the maximum width clamped to a given value so it doesn't fill the whole screen. This property allows you to control how big the decorator will be in its available space.
+通常，装饰器会填满其可用的水平空间。对于更大的屏幕，将最大宽度限制在给定值可能有用，这样它就不会填满整个屏幕。此属性可用于控制装饰器在其可用空间内的大小。
 
-If null, then the ambient [InputDecorationThemeData.constraints] will be used. If that is null then the decorator will fill the available width with a default height based on text size.
+如果为 null，则使用环境 [InputDecorationThemeData.constraints]。如果该值也为 null，则装饰器会填满可用宽度，高度根据文字大小自动确定。
 
 ### contentPadding
 
-The padding for the input decoration's container.
+输入装饰容器的内边距。
 
 {@macro material_ui.input_decorator.container_description}
 
-By default the [contentPadding] reflects [isDense] and the type of the [border].
+默认情况下，[contentPadding] 会反映 [isDense] 以及 [border] 的类型。
 
-If [isCollapsed] is true then [contentPadding] is [EdgeInsets.zero].
+如果 [isCollapsed] 为 true，则 [contentPadding] 为 [EdgeInsets.zero]。
 
-### Material 3 default content padding
+### Material 3 默认内容内边距
 
-If `isOutline` property of [border] is false and if [filled] is true then [contentPadding] is `EdgeInsets.fromLTRB(12, 4, 12, 4)` when [isDense] is true and `EdgeInsets.fromLTRB(12, 8, 12, 8)` when [isDense] is false.
+如果 [border] 的 `isOutline` 属性为 false 且 [filled] 为 true，则当 [isDense] 为 true 时 [contentPadding] 为 `EdgeInsets.fromLTRB(12, 4, 12, 4)`，当 [isDense] 为 false 时为 `EdgeInsets.fromLTRB(12, 8, 12, 8)`。
 
-If `isOutline` property of [border] is false and if [filled] is false then [contentPadding] is `EdgeInsets.fromLTRB(0, 4, 0, 4)` when [isDense] is true and `EdgeInsets.fromLTRB(0, 8, 0, 8)` when [isDense] is false.
+如果 [border] 的 `isOutline` 属性为 false 且 [filled] 为 false，则当 [isDense] 为 true 时 [contentPadding] 为 `EdgeInsets.fromLTRB(0, 4, 0, 4)`，当 [isDense] 为 false 时为 `EdgeInsets.fromLTRB(0, 8, 0, 8)`。
 
-If `isOutline` property of [border] is true then [contentPadding] is `EdgeInsets.fromLTRB(12, 16, 12, 8)` when [isDense] is true and `EdgeInsets.fromLTRB(12, 20, 12, 12)` when [isDense] is false.
+如果 [border] 的 `isOutline` 属性为 true，则当 [isDense] 为 true 时 [contentPadding] 为 `EdgeInsets.fromLTRB(12, 16, 12, 8)`，当 [isDense] 为 false 时为 `EdgeInsets.fromLTRB(12, 20, 12, 12)`。
 
-### Material 2 default content padding
+### Material 2 默认内容内边距
 
-If `isOutline` property of [border] is false and if [filled] is true then [contentPadding] is `EdgeInsets.fromLTRB(12, 8, 12, 8)` when [isDense] is true and `EdgeInsets.fromLTRB(12, 12, 12, 12)` when [isDense] is false.
+如果 [border] 的 `isOutline` 属性为 false 且 [filled] 为 true，则当 [isDense] 为 true 时 [contentPadding] 为 `EdgeInsets.fromLTRB(12, 8, 12, 8)`，当 [isDense] 为 false 时为 `EdgeInsets.fromLTRB(12, 12, 12, 12)`。
 
-If `isOutline` property of [border] is false and if [filled] is false then [contentPadding] is `EdgeInsets.fromLTRB(0, 8, 0, 8)` when [isDense] is true and `EdgeInsets.fromLTRB(0, 12, 0, 12)` when [isDense] is false.
+如果 [border] 的 `isOutline` 属性为 false 且 [filled] 为 false，则当 [isDense] 为 true 时 [contentPadding] 为 `EdgeInsets.fromLTRB(0, 8, 0, 8)`，当 [isDense] 为 false 时为 `EdgeInsets.fromLTRB(0, 12, 0, 12)`。
 
-If `isOutline` property of [border] is true then [contentPadding] is `EdgeInsets.fromLTRB(12, 20, 12, 12)` when [isDense] is true and `EdgeInsets.fromLTRB(12, 24, 12, 16)` when [isDense] is false.
+如果 [border] 的 `isOutline` 属性为 true，则当 [isDense] 为 true 时 [contentPadding] 为 `EdgeInsets.fromLTRB(12, 20, 12, 12)`，当 [isDense] 为 false 时为 `EdgeInsets.fromLTRB(12, 24, 12, 16)`。
 
 ### counter
 
-Optional custom counter widget to go in the place otherwise occupied by [counterText]. If this property is non null, then [counterText] is ignored.
+可选的自定义计数器组件，用于替代 [counterText] 原本占据的位置。如果此属性不为 null，则会忽略 [counterText]。
 
 ### counterStyle
 
-The style to use for the [counterText].
+用于 [counterText] 的样式。
 
-If [counterStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [counterStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [helperStyle].
+如果为 null，则默认使用 [helperStyle]。
 
 ### counterText
 
-Optional text to place below the line as a character count.
+可选的字符计数文字，显示在下方一行。
 
-Rendered using [counterStyle]. Uses [helperStyle] if [counterStyle] is null.
+使用 [counterStyle] 渲染。如果 [counterStyle] 为 null，则使用 [helperStyle]。
 
-The semantic label can be replaced by providing a [semanticCounterText].
+可以通过提供 [semanticCounterText] 来替换其语义标签。
 
-If null or an empty string and [counter] isn't specified, then nothing will appear in the counter's location.
+如果为 null 或空字符串，且未指定 [counter]，则计数器所在位置不会显示任何内容。
 
 ### disabledBorder
 
-The border to display when the [InputDecorator] is disabled and is not showing an error.
+当 [InputDecorator] 被禁用且未显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecoration.enabled], which is false if the [InputDecorator] is disabled.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [errorBorder], displayed when [InputDecorator.isFocused] is false and [InputDecoration.errorText] is non-null.
-- [focusedBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is null.
-- [focusedErrorBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is non-null.
-- [enabledBorder], displayed when [InputDecoration.enabled] is true and [InputDecoration.errorText] is null.
+- [InputDecoration.enabled]，如果 [InputDecorator] 被禁用，则此值为 false。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [errorBorder]，在 [InputDecorator.isFocused] 为 false 且 [InputDecoration.errorText] 不为 null 时显示。
+- [focusedBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
+- [focusedErrorBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 不为 null 时显示。
+- [enabledBorder]，在 [InputDecoration.enabled] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### enabled
 
-If false the opacity of the visual elements is reduced, including [helperText],[errorText], and [counterText].
+如果为 false，则视觉元素（包括 [helperText]、[errorText] 和 [counterText]）的不透明度会降低。
 
-This property is true by default.
+此属性默认为 true。
 
 ### enabledBorder
 
-The border to display when the [InputDecorator] is enabled and is not showing an error.
+当 [InputDecorator] 被启用且未显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecoration.enabled], which is false if the [InputDecorator] is disabled.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [errorBorder], displayed when [InputDecorator.isFocused] is false and [InputDecoration.errorText] is non-null.
-- [focusedBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is null.
-- [focusedErrorBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is non-null.
-- [disabledBorder], displayed when [InputDecoration.enabled] is false and [InputDecoration.errorText] is null.
+- [InputDecoration.enabled]，如果 [InputDecorator] 被禁用，则此值为 false。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [errorBorder]，在 [InputDecorator.isFocused] 为 false 且 [InputDecoration.errorText] 不为 null 时显示。
+- [focusedBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
+- [focusedErrorBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 不为 null 时显示。
+- [disabledBorder]，在 [InputDecoration.enabled] 为 false 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### error
 
-Optional widget that appears below the [InputDecorator.child] and the border.
+可选组件，显示在 [InputDecorator.child] 和边框下方。
 
-If non-null, the border's color animates to red and the [helperText] is not shown.
+如果不为 null，边框颜色会以动画形式变为红色，且不显示 [helperText]。
 
-Only one of [error] and [errorText] can be specified.
+[error] 和 [errorText] 只能指定其中一个。
 
 ### errorBorder
 
-The border to display when the [InputDecorator] does not have the focus and is showing an error.
+当 [InputDecorator] 未获得焦点且正显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecorator.isFocused], which is true if the [InputDecorator]'s child has the focus.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [focusedBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is null.
-- [focusedErrorBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is non-null.
-- [disabledBorder], displayed when [InputDecoration.enabled] is false and [InputDecoration.errorText] is null.
-- [enabledBorder], displayed when [InputDecoration.enabled] is true and [InputDecoration.errorText] is null.
+- [InputDecorator.isFocused]，如果 [InputDecorator] 的子组件获得了焦点，则此值为 true。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [focusedBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
+- [focusedErrorBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 不为 null 时显示。
+- [disabledBorder]，在 [InputDecoration.enabled] 为 false 且 [InputDecoration.errorText] 为 null 时显示。
+- [enabledBorder]，在 [InputDecoration.enabled] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### errorMaxLines
 
-The maximum number of lines the [errorText] can occupy.
+[errorText] 可占用的最大行数。
 
-Defaults to null, which means that soft line breaks in [errorText] are truncated with an ellipse while hard line breaks are respected. For example, an [errorText] that overflows the width of the field will be truncated with an ellipse. However, an [errorText] with explicit linebreak characters (\n) will display on multiple lines.
+默认值为 null，这意味着 [errorText] 中的软换行会以省略号截断，而硬换行会被保留。例如，超出字段宽度的 [errorText] 会以省略号截断；但带有显式换行符（\n）的 [errorText] 会显示为多行。
 
-To cause a long [errorText] to wrap, either set [errorMaxLines] or use [error] which offers more flexibility. For instance, it can be set to a [Text] widget with a specific overflow value.
+要让较长的 [errorText] 换行，可以设置 [errorMaxLines]，或使用更灵活的 [error]，例如将其设为具有特定溢出值的 [Text] 组件。
 
-This value is passed along to the [Text.maxLines] attribute of the [Text] widget used to display the error.
+此值会传给用于显示错误信息的 [Text] 组件的 [Text.maxLines] 属性。
 
-See also:
+另请参阅：
 
-- [helperMaxLines], the equivalent but for the [helperText].
+- [helperMaxLines]，与之等效，但用于 [helperText]。
 
 ### errorStyle
 
 {@template material_ui.inputDecoration.errorStyle}
-The style to use for the [InputDecoration.errorText].
+用于 [InputDecoration.errorText] 的样式。
 
-If null, defaults of a value derived from the base [TextStyle] for the input field and the current [Theme].
+如果为 null，则默认使用一个由输入框的基础 [TextStyle] 和当前 [Theme] 推导出的值。
 
-By default the color of style will be used by the label of [InputDecoration] if [InputDecoration.errorText] is not null. See [InputDecoration.labelStyle] or [InputDecoration.floatingLabelStyle] for an example of how to replicate this behavior when specifying those styles.
+默认情况下，如果 [InputDecoration.errorText] 不为 null，[InputDecoration] 的标签会使用此样式的颜色。有关在指定这些样式时如何复现此行为，请参阅 [InputDecoration.labelStyle] 或 [InputDecoration.floatingLabelStyle]。
 {@endtemplate}
 
 ### errorText
 
-Text that appears below the [InputDecorator.child] and the border.
+显示在 [InputDecorator.child] 和边框下方的文字。
 
-If non-null, the border's color animates to red and the [helperText] is not shown.
+如果不为 null，边框颜色会以动画形式变为红色，且不显示 [helperText]。
 
-In a [TextFormField], this is overridden by the value returned from [TextFormField.validator], if that is not null.
+在 [TextFormField] 中，如果 [TextFormField.validator] 返回的值不为 null，则会覆盖此属性。
 
-If a more elaborate error is required, consider using [error] instead.
+如果需要更复杂的错误信息，请考虑改用 [error]。
 
-Only one of [error] and [errorText] can be specified.
+[error] 和 [errorText] 只能指定其中一个。
 
 ### fillColor
 
-The base fill color of the decoration's container color.
+装饰容器颜色的基础填充色。
 
-When [InputDecorator.isHovering] is true, the [hoverColor] is also blended into the final fill color.
+当 [InputDecorator.isHovering] 为 true 时，[hoverColor] 也会混合进最终的填充色中。
 
-By default the [fillColor] is based on the current [InputDecorationThemeData.fillColor].
+默认情况下，[fillColor] 基于当前的 [InputDecorationThemeData.fillColor]。
 
 {@macro material_ui.input_decorator.container_description}
 
 ### filled
 
-If true the decoration's container is filled with [fillColor].
+如果为 true，则装饰容器会使用 [fillColor] 填充。
 
-When [InputDecorator.isHovering] is true, the [hoverColor] is also blended into the final fill color.
+当 [InputDecorator.isHovering] 为 true 时，[hoverColor] 也会混合进最终的填充色中。
 
-Typically this field set to true if [border] is an [UnderlineInputBorder].
+通常在 [border] 为 [UnderlineInputBorder] 时将此字段设为 true。
 
 {@template material_ui.input_decorator.container_description}
-The decoration's container is the area which is filled if [filled] is true and bordered per the [border]. It's the area adjacent to [icon] and above the widgets that contain [helperText], [errorText], and [counterText].
+装饰容器是指当 [filled] 为 true 时被填充、并按 [border] 绘制边框的区域。该区域与 [icon] 相邻，且位于包含 [helperText]、[errorText] 和 [counterText] 的组件上方。
 {@endtemplate}
 
-This property is false by default.
+此属性默认为 false。
 
 ### floatingLabelAlignment
 
 {@template material_ui.inputDecoration.floatingLabelAlignment}
-Defines **where** the floating label should be displayed.
+定义浮动标签应显示的**位置**。
 
-[FloatingLabelAlignment.start] aligns the floating label to the leftmost (when [TextDirection.ltr]) or rightmost (when [TextDirection.rtl]), possible position, which is vertically adjacent to the label, on top of the field.
+[FloatingLabelAlignment.start] 会将浮动标签对齐到最左侧（当为 [TextDirection.ltr] 时）或最右侧（当为 [TextDirection.rtl] 时）的可能位置，即位于字段上方、与标签垂直相邻的位置。
 
-[FloatingLabelAlignment.center] aligns the floating label to the center on top of the field.
+[FloatingLabelAlignment.center] 会将浮动标签对齐到字段上方的中心位置。
 {@endtemplate}
 
-If null, [InputDecorationThemeData.floatingLabelAlignment] will be used.
+如果为 null，则使用 [InputDecorationThemeData.floatingLabelAlignment]。
 
-See also:
+另请参阅：
 
-- [floatingLabelBehavior] which defines **how** the floating label should behave.
+- [floatingLabelBehavior]，用于定义浮动标签应有的**行为方式**。
 
 ### floatingLabelBehavior
 
 {@template material_ui.inputDecoration.floatingLabelBehavior}
-Defines **how** the floating label should behave.
+定义浮动标签应有的**行为方式**。
 
-When [FloatingLabelBehavior.auto] the label will float to the top only when the field is focused or has some text content, otherwise it will appear in the field in place of the content.
+当为 [FloatingLabelBehavior.auto] 时，标签只有在字段获得焦点或已有文字内容时才会浮动到顶部，否则会出现在字段内容所在的位置。
 
-When [FloatingLabelBehavior.always] the label will always float at the top of the field above the content.
+当为 [FloatingLabelBehavior.always] 时，标签会始终浮动在字段内容上方的顶部。
 
-When [FloatingLabelBehavior.never] the label will always appear in an empty field in place of the content.
+当为 [FloatingLabelBehavior.never] 时，标签会始终出现在空字段中内容所在的位置。
 {@endtemplate}
 
-If null, [InputDecorationThemeData.floatingLabelBehavior] will be used.
+如果为 null，则使用 [InputDecorationThemeData.floatingLabelBehavior]。
 
-See also:
+另请参阅：
 
-- [floatingLabelAlignment] which defines **where** the floating label should be displayed.
+- [floatingLabelAlignment]，用于定义浮动标签应显示的**位置**。
 
 ### floatingLabelStyle
 
 {@template material_ui.inputDecoration.floatingLabelStyle}
-The style to use for [InputDecoration.labelText] when the label is above (i.e., vertically adjacent to) the input field.
+当标签位于输入字段上方（即与其垂直相邻）时，用于 [InputDecoration.labelText] 的样式。
 
-When the [InputDecoration.labelText] is on top of the input field, the text uses the [labelStyle] instead.
+当 [InputDecoration.labelText] 位于输入字段内容位置上时，文字会改用 [labelStyle]。
 
-If [floatingLabelStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [floatingLabelStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to [labelStyle].
+如果为 null，则默认使用 [labelStyle]。
 
-Specifying this style will override the default behavior of [InputDecoration] that changes the color of the label to the [InputDecoration.errorStyle] color or [ColorScheme.error].
+指定此样式会覆盖 [InputDecoration] 将标签颜色变为 [InputDecoration.errorStyle] 颜色或 [ColorScheme.error] 的默认行为。
 
-When the input field receives focus, the font size of [InputDecoration.label] is scaled down by 75%.
+当输入字段获得焦点时，[InputDecoration.label] 的字号会缩小为原来的 75%。
 
 <callout-box>
 
-It's possible to override the label style for just the error state, or just the default state, or both.
+可以只覆盖错误状态下的标签样式，或只覆盖默认状态下的标签样式，也可以两者都覆盖。
 
-In this example the [floatingLabelStyle] is specified with a [WidgetStateProperty] which resolves to a text style whose color depends on the decorator's error state.
+在此示例中，[floatingLabelStyle] 使用一个 [WidgetStateProperty] 指定，该属性会解析出一个文字样式，其颜色取决于装饰器的错误状态。
 
 {@macro material_ui.dartpad_guide}
 
@@ -477,57 +477,57 @@ In this example the [floatingLabelStyle] is specified with a [WidgetStatePropert
 
 ### focusColor
 
-The fill color of the decoration's container when it has the input focus.
+当装饰容器获得输入焦点时的填充色。
 
-By default the [focusColor] is based on the current [InputDecorationThemeData.focusColor].
+默认情况下，[focusColor] 基于当前的 [InputDecorationThemeData.focusColor]。
 
-This [focusColor] is ignored by [TextField] and [TextFormField] because they don't respond to focus changes by changing their decorator's container color, they respond by changing their border to the [focusedBorder], which you can change the color of.
+[TextField] 和 [TextFormField] 会忽略此 [focusColor]，因为它们不会通过改变装饰容器颜色来响应焦点变化，而是通过将边框改为 [focusedBorder] 来响应，你可以更改该边框的颜色。
 
 {@macro material_ui.input_decorator.container_description}
 
 ### focusedBorder
 
-The border to display when the [InputDecorator] has the focus and is not showing an error.
+当 [InputDecorator] 获得焦点且未显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecorator.isFocused], which is true if the [InputDecorator]'s child has the focus.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [errorBorder], displayed when [InputDecorator.isFocused] is false and [InputDecoration.errorText] is non-null.
-- [focusedErrorBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is non-null.
-- [disabledBorder], displayed when [InputDecoration.enabled] is false and [InputDecoration.errorText] is null.
-- [enabledBorder], displayed when [InputDecoration.enabled] is true and [InputDecoration.errorText] is null.
+- [InputDecorator.isFocused]，如果 [InputDecorator] 的子组件获得了焦点，则此值为 true。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [errorBorder]，在 [InputDecorator.isFocused] 为 false 且 [InputDecoration.errorText] 不为 null 时显示。
+- [focusedErrorBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 不为 null 时显示。
+- [disabledBorder]，在 [InputDecoration.enabled] 为 false 且 [InputDecoration.errorText] 为 null 时显示。
+- [enabledBorder]，在 [InputDecoration.enabled] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### focusedErrorBorder
 
-The border to display when the [InputDecorator] has the focus and is showing an error.
+当 [InputDecorator] 获得焦点且正显示错误时展示的边框。
 
-See also:
+另请参阅：
 
-- [InputDecorator.isFocused], which is true if the [InputDecorator]'s child has the focus.
-- [InputDecoration.errorText], the error shown by the [InputDecorator], if non-null.
-- [border], for a description of where the [InputDecorator] border appears.
-- [UnderlineInputBorder], an [InputDecorator] border which draws a horizontal line at the bottom of the input decorator's container.
-- [OutlineInputBorder], an [InputDecorator] border which draws a rounded rectangle around the input decorator's container.
-- [InputBorder.none], which doesn't draw a border.
-- [errorBorder], displayed when [InputDecorator.isFocused] is false and [InputDecoration.errorText] is non-null.
-- [focusedBorder], displayed when [InputDecorator.isFocused] is true and [InputDecoration.errorText] is null.
-- [disabledBorder], displayed when [InputDecoration.enabled] is false and [InputDecoration.errorText] is null.
-- [enabledBorder], displayed when [InputDecoration.enabled] is true and [InputDecoration.errorText] is null.
+- [InputDecorator.isFocused]，如果 [InputDecorator] 的子组件获得了焦点，则此值为 true。
+- [InputDecoration.errorText]，[InputDecorator] 显示的错误信息（如果不为 null）。
+- [border]，描述 [InputDecorator] 边框出现的位置。
+- [UnderlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器底部绘制一条水平线。
+- [OutlineInputBorder]，一种 [InputDecorator] 边框，在输入装饰容器周围绘制圆角矩形。
+- [InputBorder.none]，不绘制边框。
+- [errorBorder]，在 [InputDecorator.isFocused] 为 false 且 [InputDecoration.errorText] 不为 null 时显示。
+- [focusedBorder]，在 [InputDecorator.isFocused] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
+- [disabledBorder]，在 [InputDecoration.enabled] 为 false 且 [InputDecoration.errorText] 为 null 时显示。
+- [enabledBorder]，在 [InputDecoration.enabled] 为 true 且 [InputDecoration.errorText] 为 null 时显示。
 
 ### helper
 
-Optional widget that appears below the [InputDecorator.child].
+可选组件，显示在 [InputDecorator.child] 下方。
 
-If non-null, the [helper] is displayed below the [InputDecorator.child], in the same location as [error]. If a non-null [error] or [errorText] value is specified then the [helper] is not shown.
+如果不为 null，[helper] 会显示在 [InputDecorator.child] 下方，与 [error] 位置相同。如果指定了非空的 [error] 或 [errorText] 值，则不会显示 [helper]。
 
 <callout-box>
 
-This example shows a `TextField` with a [Text.rich] widget as the [helper]. The widget contains [Text] and [Icon] widgets with different styles.
+此示例展示了一个以 [Text.rich] 组件作为 [helper] 的 `TextField`。该组件包含具有不同样式的 [Text] 和 [Icon] 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -535,137 +535,137 @@ This example shows a `TextField` with a [Text.rich] widget as the [helper]. The 
 
 </callout-box>
 
-Only one of [helper] and [helperText] can be specified.
+[helper] 和 [helperText] 只能指定其中一个。
 
 ### helperMaxLines
 
-The maximum number of lines the [helperText] can occupy.
+[helperText] 可占用的最大行数。
 
-Defaults to null, which means that soft line breaks in [helperText] are truncated with an ellipse while hard line breaks are respected. For example, a [helperText] that overflows the width of the field will be truncated with an ellipse. However, a [helperText] with explicit linebreak characters (\n) will display on multiple lines.
+默认值为 null，这意味着 [helperText] 中的软换行会以省略号截断，而硬换行会被保留。例如，超出字段宽度的 [helperText] 会以省略号截断；但带有显式换行符（\n）的 [helperText] 会显示为多行。
 
-To cause a long [helperText] to wrap, either set [helperMaxLines] or use [helper] which offers more flexibility. For instance, it can be set to a [Text] widget with a specific overflow value.
+要让较长的 [helperText] 换行，可以设置 [helperMaxLines]，或使用更灵活的 [helper]，例如将其设为具有特定溢出值的 [Text] 组件。
 
-This value is passed along to the [Text.maxLines] attribute of the [Text] widget used to display the helper.
+此值会传给用于显示辅助文字的 [Text] 组件的 [Text.maxLines] 属性。
 
-See also:
+另请参阅：
 
-- [errorMaxLines], the equivalent but for the [errorText].
+- [errorMaxLines]，与之等效，但用于 [errorText]。
 
 ### helperStyle
 
-The style to use for the [helperText].
+用于 [helperText] 的样式。
 
-If [helperStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [helperStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
 ### helperText
 
-Text that provides context about the [InputDecorator.child]'s value, such as how the value will be used.
+提供关于 [InputDecorator.child] 值的上下文信息的文字，例如该值将如何被使用。
 
-If non-null, the text is displayed below the [InputDecorator.child], in the same location as [errorText]. If a non-null [errorText] value is specified then the helper text is not shown.
+如果不为 null，此文字会显示在 [InputDecorator.child] 下方，与 [errorText] 位置相同。如果指定了非空的 [errorText] 值，则不会显示此辅助文字。
 
-If a more elaborate helper text is required, consider using [helper] instead.
+如果需要更复杂的辅助文字，请考虑改用 [helper]。
 
-Only one of [helper] and [helperText] can be specified.
+[helper] 和 [helperText] 只能指定其中一个。
 
 ### hint
 
-The widget to use in place of the [hintText].
+用于代替 [hintText] 的组件。
 
-Either [hintText] or [hint] can be specified, but not both.
+[hintText] 和 [hint] 只能指定其中一个。
 
 ### hintFadeDuration
 
-The duration of the [hintText] fade in and fade out animations.
+[hintText] 淡入和淡出动画的持续时间。
 
-If null, defaults to [InputDecorationThemeData.hintFadeDuration]. If [InputDecorationThemeData.hintFadeDuration] is null defaults to 20ms.
+如果为 null，则默认使用 [InputDecorationThemeData.hintFadeDuration]。如果 [InputDecorationThemeData.hintFadeDuration] 也为 null，则默认为 20ms。
 
 ### hintMaxLines
 
-The maximum number of lines the [hintText] can occupy.
+[hintText] 可占用的最大行数。
 
-Defaults to the value of [TextField.maxLines] attribute.
+默认值取自 [TextField.maxLines] 属性。
 
-This value is passed along to the [Text.maxLines] attribute of the [Text] widget used to display the hint text. [TextOverflow.ellipsis] is used to handle the overflow when it is limited to single line.
+此值会传给用于显示提示文字的 [Text] 组件的 [Text.maxLines] 属性。当限制为单行时，使用 [TextOverflow.ellipsis] 处理溢出。
 
 ### hintStyle
 
-The style to use for the [hintText].
+用于 [hintText] 的样式。
 
-If [hintStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [hintStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-Also used for the [labelText] when the [labelText] is displayed on top of the input field (i.e., at the same location on the screen where text may be entered in the [InputDecorator.child]).
+当 [labelText] 显示在输入字段内容位置上（即屏幕上与 [InputDecorator.child] 中可输入文字相同的位置）时，也会用于该标签。
 
-If null, defaults to a value derived from the base [TextStyle] for the input field and the current [Theme].
+如果为 null，则默认使用一个由输入框的基础 [TextStyle] 和当前 [Theme] 推导出的值。
 
 ### hintText
 
-Text that suggests what sort of input the field accepts.
+用于提示该字段接受何种输入的文字。
 
-Displayed on top of the [InputDecorator.child] (i.e., at the same location on the screen where text may be entered in the [InputDecorator.child]), when [InputDecorator.isEmpty] is true and either (a) [labelText] is null or (b) the input has the focus.
+当 [InputDecorator.isEmpty] 为 true，且 (a) [labelText] 为 null 或 (b) 输入框获得焦点时，此文字会显示在 [InputDecorator.child] 内容位置上（即屏幕上与 [InputDecorator.child] 中可输入文字相同的位置）。
 
 ### hintTextDirection
 
-The direction to use for the [hintText].
+用于 [hintText] 的文字方向。
 
-If null, defaults to a value derived from [Directionality] for the input field and the current context.
+如果为 null，则默认使用一个由输入字段的 [Directionality] 和当前 context 推导出的值。
 
 ### hoverColor
 
-The color of the highlight for the decoration shown if the container is being hovered over by a mouse.
+当鼠标悬停在容器上方时，装饰所显示高亮的颜色。
 
-If [filled] is true, the [hoverColor] is blended with [fillColor] and fills the decoration's container.
+如果 [filled] 为 true，[hoverColor] 会与 [fillColor] 混合，填充装饰容器。
 
-If [filled] is false, and [InputDecorator.isFocused] is false, the color is blended over the [enabledBorder]'s color.
+如果 [filled] 为 false 且 [InputDecorator.isFocused] 为 false，此颜色会叠加到 [enabledBorder] 的颜色之上。
 
-By default the [hoverColor] is based on the current [Theme].
+默认情况下，[hoverColor] 基于当前的 [Theme]。
 
 {@macro material_ui.input_decorator.container_description}
 
 ### icon
 
-An icon to show before the input field and outside of the decoration's container.
+在输入字段之前、装饰容器之外显示的图标。
 
-The size and color of the icon is configured automatically using an [IconTheme] and therefore does not need to be explicitly given in the icon widget.
+图标的大小和颜色会使用 [IconTheme] 自动配置，因此无需在图标组件中显式指定。
 
-The trailing edge of the icon is padded by 16dps.
+图标的尾部边缘会有 16dp 的内边距。
 
-The decoration's container is the area which is filled if [filled] is true and bordered per the [border]. It's the area adjacent to [icon] and above the widgets that contain [helperText], [errorText], and [counterText].
+装饰容器是指当 [filled] 为 true 时被填充、并按 [border] 绘制边框的区域。该区域与 [icon] 相邻，且位于包含 [helperText]、[errorText] 和 [counterText] 的组件上方。
 
-See [Icon], [ImageIcon].
+参见 [Icon]、[ImageIcon]。
 
 ### iconColor
 
-The color of the [icon].
+[icon] 的颜色。
 
-If [iconColor] is a [WidgetStateColor], then the effective color can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [iconColor] 是 [WidgetStateColor]，则实际生效的颜色可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
 ### isCollapsed
 
-Whether the decoration is the same size as the input field.
+装饰是否与输入字段大小相同。
 
-A collapsed decoration cannot have [labelText], [errorText], [counter], [icon], prefixes, and suffixes.
+折叠（collapsed）的装饰不能有 [labelText]、[errorText]、[counter]、[icon]，以及前缀和后缀。
 
-To create a collapsed input decoration, use [InputDecoration.collapsed].
+要创建折叠的输入装饰，请使用 [InputDecoration.collapsed]。
 
 ### isDense
 
-Whether the [InputDecorator.child] is part of a dense form (i.e., uses less vertical space).
+[InputDecorator.child] 是否属于紧凑型表单的一部分（即占用更少的垂直空间）。
 
-Defaults to false.
+默认值为 false。
 
 ### label
 
-Optional widget that describes the input field.
+描述输入字段的可选组件。
 
 {@template material_ui.inputDecoration.label}
-When the input field is empty and unfocused, the label is displayed on top of the input field (i.e., at the same location on the screen where text may be entered in the input field). When the input field receives focus (or if the field is non-empty), depending on [floatingLabelAlignment], the label moves above, either vertically adjacent to, or to the center of the input field.
+当输入字段为空且未获得焦点时，标签会显示在输入字段内容位置上（即屏幕上与输入字段中可输入文字相同的位置）。当输入字段获得焦点（或字段非空）时，根据 [floatingLabelAlignment] 的设置，标签会移动到字段上方，与之垂直相邻或位于字段中心位置。
 {@endtemplate}
 
-This can be used, for example, to add multiple [TextStyle]'s to a label that would otherwise be specified using [labelText], which only takes one [TextStyle].
+例如，此属性可用于为标签添加多种 [TextStyle]，而只支持单一 [TextStyle] 的 [labelText] 则无法做到这一点。
 
 <callout-box>
 
-This example shows a `TextField` with a [Text.rich] widget as the [label]. The widget contains multiple [Text] widgets with different [TextStyle]'s.
+此示例展示了一个以 [Text.rich] 组件作为 [label] 的 `TextField`。该组件包含多个具有不同 [TextStyle] 的 [Text] 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -673,26 +673,26 @@ This example shows a `TextField` with a [Text.rich] widget as the [label]. The w
 
 </callout-box>
 
-Only one of [label] and [labelText] can be specified.
+[label] 和 [labelText] 只能指定其中一个。
 
 ### labelStyle
 
 {@template material_ui.inputDecoration.labelStyle}
-The style to use for [InputDecoration.labelText] when the label is on top of the input field.
+当标签位于输入字段内容位置上时，用于 [InputDecoration.labelText] 的样式。
 
-If [labelStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [labelStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-When the [InputDecoration.labelText] is above (i.e., vertically adjacent to) the input field, the text uses the [floatingLabelStyle] instead.
+当 [InputDecoration.labelText] 位于输入字段上方（即与其垂直相邻）时，文字会改用 [floatingLabelStyle]。
 
-If null, defaults to a value derived from the base [TextStyle] for the input field and the current [Theme].
+如果为 null，则默认使用一个由输入框的基础 [TextStyle] 和当前 [Theme] 推导出的值。
 
-Specifying this style will override the default behavior of [InputDecoration] that changes the color of the label to the [InputDecoration.errorStyle] color or [ColorScheme.error].
+指定此样式会覆盖 [InputDecoration] 将标签颜色变为 [InputDecoration.errorStyle] 颜色或 [ColorScheme.error] 的默认行为。
 
 <callout-box>
 
-It's possible to override the label style for just the error state, or just the default state, or both.
+可以只覆盖错误状态下的标签样式，或只覆盖默认状态下的标签样式，也可以两者都覆盖。
 
-In this example the [labelStyle] is specified with a [WidgetStateProperty] which resolves to a text style whose color depends on the decorator's error state.
+在此示例中，[labelStyle] 使用一个 [WidgetStateProperty] 指定，该属性会解析出一个文字样式，其颜色取决于装饰器的错误状态。
 
 {@macro material_ui.dartpad_guide}
 
@@ -703,57 +703,57 @@ In this example the [labelStyle] is specified with a [WidgetStateProperty] which
 
 ### labelText
 
-Optional text that describes the input field.
+描述输入字段的可选文字。
 
 {@macro material_ui.inputDecoration.label}
 
-If a more elaborate label is required, consider using [label] instead. Only one of [label] and [labelText] can be specified.
+如果需要更复杂的标签，请考虑改用 [label]。[label] 和 [labelText] 只能指定其中一个。
 
 ### maintainHintHeight
 
-Whether the input field's height should always be greater than or equal to the height of the [hintText], even if the [hintText] is not visible.
+即使 [hintText] 不可见，输入字段的高度是否应始终大于或等于 [hintText] 的高度。
 
-The [InputDecorator] widget ignores [hintText] during layout when it's not visible, if this flag is set to false.
+如果此标志设为 false，[InputDecorator] 组件在布局时会忽略不可见的 [hintText]。
 
-Defaults to true.
+默认值为 true。
 
 ### maintainHintSize
 
-Whether the input field's size should always be greater than or equal to the size of the [hint] or [hintText], even if the [hint] or [hintText] are not visible.
+即使 [hint] 或 [hintText] 不可见，输入字段的尺寸是否应始终大于或等于 [hint] 或 [hintText] 的尺寸。
 
-The [InputDecorator] widget ignores [hint] and [hintText] during layout when they are not visible, if this flag is set to false.
+如果此标志设为 false，[InputDecorator] 组件在布局时会忽略不可见的 [hint] 和 [hintText]。
 
-Defaults to true.
+默认值为 true。
 
 ### maintainLabelSize
 
-Whether the input field's size should always be greater than or equal to the size of the [label] or [labelText], even if the [label] or [labelText] are not visible.
+即使 [label] 或 [labelText] 不可见，输入字段的尺寸是否应始终大于或等于 [label] 或 [labelText] 的尺寸。
 
-The [InputDecorator] widget ignores [label] and [labelText] during layout when this flag is set to false.
+如果此标志设为 false，[InputDecorator] 组件在布局时会忽略 [label] 和 [labelText]。
 
-Defaults to false for compatibility reason.
+出于兼容性原因，默认值为 false。
 
 ### prefix
 
-Optional widget to place on the line before the input.
+可选组件，放置在输入内容之前的一行。
 
-This can be used, for example, to add some padding to text that would otherwise be specified using [prefixText], or to add a custom widget in front of the input. The widget's baseline is lined up with the input baseline.
+例如，此属性可用于为文字添加一些内边距（否则需要通过 [prefixText] 指定），或在输入内容前添加自定义组件。该组件的基线会与输入内容的基线对齐。
 
-Only one of [prefix] and [prefixText] can be specified.
+[prefix] 和 [prefixText] 只能指定其中一个。
 
-The [prefix] appears after the [prefixIcon], if both are specified.
+如果同时指定了 [prefixIcon]，[prefix] 会出现在其后面。
 
-See also:
+另请参阅：
 
-- [suffix], the equivalent but on the trailing edge.
+- [suffix]，与之等效，但位于尾部边缘。
 
 ### prefixIcon
 
-An icon that appears before the [prefix] or [prefixText] and before the editable part of the text field, within the decoration's container.
+出现在装饰容器内、[prefix] 或 [prefixText] 之前、文本字段可编辑部分之前的图标。
 
-The size and color of the prefix icon is configured automatically using an [IconTheme] and therefore does not need to be explicitly given in the icon widget.
+前缀图标的大小和颜色会使用 [IconTheme] 自动配置，因此无需在图标组件中显式指定。
 
-The prefix icon is constrained with a minimum size of 48px by 48px, but can be expanded beyond that. Anything larger than 24px will require additional padding to ensure it matches the Material Design spec of 12px padding between the left edge of the input and leading edge of the prefix icon. The following snippet shows how to pad the leading edge of the prefix icon:
+前缀图标的约束最小尺寸为 48px × 48px，但可以扩展超出该尺寸。任何超过 24px 的图标都需要额外的内边距，以确保符合 Material Design 规范中输入框左边缘与前缀图标前导边缘之间 12px 内边距的要求。以下代码片段展示了如何为前缀图标的前导边缘添加内边距：
 
 ```dart
 prefixIcon: Padding(
@@ -764,11 +764,11 @@ prefixIcon: Padding(
 
 {@macro material_ui.input_decorator.container_description}
 
-The prefix icon alignment can be changed using [Align] with a fixed `widthFactor` and `heightFactor`.
+可以使用具有固定 `widthFactor` 和 `heightFactor` 的 [Align] 来改变前缀图标的对齐方式。
 
 <callout-box>
 
-This example shows how the prefix icon alignment can be changed using [Align] with a fixed `widthFactor` and `heightFactor`.
+此示例展示了如何使用具有固定 `widthFactor` 和 `heightFactor` 的 [Align] 来改变前缀图标的对齐方式。
 
 {@macro material_ui.dartpad_guide}
 
@@ -776,36 +776,36 @@ This example shows how the prefix icon alignment can be changed using [Align] wi
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Icon] and [ImageIcon], which are typically used to show icons.
-- [prefix] and [prefixText], which are other ways to show content before the text field (but after the icon).
-- [suffixIcon], which is the same but on the trailing edge.
-- [Align] A widget that aligns its child within itself and optionally sizes itself based on the child's size.
+- [Icon] 和 [ImageIcon]，通常用于显示图标。
+- [prefix] 和 [prefixText]，用于在文本字段前（但在图标之后）显示内容的其他方式。
+- [suffixIcon]，与之相同，但位于尾部边缘。
+- [Align]，一个在其自身范围内对齐子组件、并可选择根据子组件大小调整自身大小的组件。
 
 ### prefixIconColor
 
-Optional color of the prefixIcon
+prefixIcon 的可选颜色。
 
-Defaults to [iconColor]
+默认值为 [iconColor]。
 
-If [prefixIconColor] is a [WidgetStateColor], then the effective color can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [prefixIconColor] 是 [WidgetStateColor]，则实际生效的颜色可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
 ### prefixIconConstraints
 
-The constraints for the prefix icon.
+前缀图标的约束。
 
-This can be used to modify the [BoxConstraints] surrounding [prefixIcon].
+此属性可用于修改包裹 [prefixIcon] 的 [BoxConstraints]。
 
-This property is particularly useful for getting the decoration's height less than the minimum tappable height (which is 48px when the visual density is set to [VisualDensity.standard]). This can be achieved by setting [isDense] to true and setting the constraints' minimum height and width to a value lower than the minimum tappable size.
+当需要将装饰的高度设置得比最小可点击高度（在视觉密度为 [VisualDensity.standard] 时为 48px）更小时，此属性尤其有用。可以通过将 [isDense] 设为 true，并将约束的最小高度和宽度设为小于最小可点击尺寸的值来实现。
 
 <callout-box>
 
-This example shows the differences between two `TextField` widgets when [prefixIconConstraints] is set to the default value and when one is not.
+此示例展示了当 [prefixIconConstraints] 设为默认值和未设置默认值时，两个 `TextField` 组件之间的差异。
 
-The [isDense] property must be set to true to be able to set the constraints smaller than 48px.
+必须将 [isDense] 属性设为 true，才能将约束设置为小于 48px。
 
-If null, [BoxConstraints] with a minimum width and height of 48px is used.
+如果为 null，则使用最小宽度和高度均为 48px 的 [BoxConstraints]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -815,59 +815,59 @@ If null, [BoxConstraints] with a minimum width and height of 48px is used.
 
 ### prefixStyle
 
-The style to use for the [prefixText].
+用于 [prefixText] 的样式。
 
-If [prefixStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [prefixStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [hintStyle].
+如果为 null，则默认使用 [hintStyle]。
 
-See also:
+另请参阅：
 
-- [suffixStyle], the equivalent but on the trailing edge.
+- [suffixStyle]，与之等效，但位于尾部边缘。
 
 ### prefixText
 
-Optional text prefix to place on the line before the input.
+可选的前缀文字，放置在输入内容之前的一行。
 
-Uses the [prefixStyle]. Uses [hintStyle] if [prefixStyle] isn't specified. The prefix text is not returned as part of the user's input.
+使用 [prefixStyle]。如果未指定 [prefixStyle]，则使用 [hintStyle]。前缀文字不会作为用户输入内容的一部分被返回。
 
-If a more elaborate prefix is required, consider using [prefix] instead. Only one of [prefix] and [prefixText] can be specified.
+如果需要更复杂的前缀，请考虑改用 [prefix]。[prefix] 和 [prefixText] 只能指定其中一个。
 
-The [prefixText] appears after the [prefixIcon], if both are specified.
+如果同时指定了 [prefixIcon]，[prefixText] 会出现在其后面。
 
-See also:
+另请参阅：
 
-- [suffixText], the equivalent but on the trailing edge.
+- [suffixText]，与之等效，但位于尾部边缘。
 
 ### semanticCounterText
 
-A semantic label for the [counterText].
+[counterText] 的语义标签。
 
-Defaults to null.
+默认值为 null。
 
-If provided, this replaces the semantic label of the [counterText].
+如果提供，此值会替换 [counterText] 的语义标签。
 
 ### suffix
 
-Optional widget to place on the line after the input.
+可选组件，放置在输入内容之后的一行。
 
-This can be used, for example, to add some padding to the text that would otherwise be specified using [suffixText], or to add a custom widget after the input. The widget's baseline is lined up with the input baseline.
+例如，此属性可用于为文字添加一些内边距（否则需要通过 [suffixText] 指定），或在输入内容后添加自定义组件。该组件的基线会与输入内容的基线对齐。
 
-Only one of [suffix] and [suffixText] can be specified.
+[suffix] 和 [suffixText] 只能指定其中一个。
 
-The [suffix] appears before the [suffixIcon], if both are specified.
+如果同时指定了 [suffixIcon]，[suffix] 会出现在其前面。
 
-See also:
+另请参阅：
 
-- [prefix], the equivalent but on the leading edge.
+- [prefix]，与之等效，但位于前导边缘。
 
 ### suffixIcon
 
-An icon that appears after the editable part of the text field and after the [suffix] or [suffixText], within the decoration's container.
+出现在装饰容器内、文本字段可编辑部分之后、[suffix] 或 [suffixText] 之后的图标。
 
-The size and color of the suffix icon is configured automatically using an [IconTheme] and therefore does not need to be explicitly given in the icon widget.
+后缀图标的大小和颜色会使用 [IconTheme] 自动配置，因此无需在图标组件中显式指定。
 
-The suffix icon is constrained with a minimum size of 48px by 48px, but can be expanded beyond that. Anything larger than 24px will require additional padding to ensure it matches the Material Design spec of 12px padding between the right edge of the input and trailing edge of the prefix icon. The following snippet shows how to pad the trailing edge of the suffix icon:
+后缀图标的约束最小尺寸为 48px × 48px，但可以扩展超出该尺寸。任何超过 24px 的图标都需要额外的内边距，以确保符合 Material Design 规范中输入框右边缘与前缀图标尾部边缘之间 12px 内边距的要求。以下代码片段展示了如何为后缀图标的尾部边缘添加内边距：
 
 ```dart
 suffixIcon: Padding(
@@ -876,13 +876,13 @@ suffixIcon: Padding(
 )
 ```
 
-The decoration's container is the area which is filled if [filled] is true and bordered per the [border]. It's the area adjacent to [icon] and above the widgets that contain [helperText], [errorText], and [counterText].
+装饰容器是指当 [filled] 为 true 时被填充、并按 [border] 绘制边框的区域。该区域与 [icon] 相邻，且位于包含 [helperText]、[errorText] 和 [counterText] 的组件上方。
 
-The suffix icon alignment can be changed using [Align] with a fixed `widthFactor` and `heightFactor`.
+可以使用具有固定 `widthFactor` 和 `heightFactor` 的 [Align] 来改变后缀图标的对齐方式。
 
 <callout-box>
 
-This example shows how the suffix icon alignment can be changed using [Align] with a fixed `widthFactor` and `heightFactor`.
+此示例展示了如何使用具有固定 `widthFactor` 和 `heightFactor` 的 [Align] 来改变后缀图标的对齐方式。
 
 {@macro material_ui.dartpad_guide}
 
@@ -890,38 +890,38 @@ This example shows how the suffix icon alignment can be changed using [Align] wi
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [Icon] and [ImageIcon], which are typically used to show icons.
-- [suffix] and [suffixText], which are other ways to show content after the text field (but before the icon).
-- [prefixIcon], which is the same but on the leading edge.
-- [Align] A widget that aligns its child within itself and optionally sizes itself based on the child's size.
+- [Icon] 和 [ImageIcon]，通常用于显示图标。
+- [suffix] 和 [suffixText]，用于在文本字段后（但在图标之前）显示内容的其他方式。
+- [prefixIcon]，与之相同，但位于前导边缘。
+- [Align]，一个在其自身范围内对齐子组件、并可选择根据子组件大小调整自身大小的组件。
 
 ### suffixIconColor
 
-Optional color of the [suffixIcon].
+[suffixIcon] 的可选颜色。
 
-Defaults to [iconColor]
+默认值为 [iconColor]。
 
-If [suffixIconColor] is a [WidgetStateColor], then the effective color can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [suffixIconColor] 是 [WidgetStateColor]，则实际生效的颜色可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
 ### suffixIconConstraints
 
-The constraints for the suffix icon.
+后缀图标的约束。
 
-This can be used to modify the [BoxConstraints] surrounding [suffixIcon].
+此属性可用于修改包裹 [suffixIcon] 的 [BoxConstraints]。
 
-This property is particularly useful for getting the decoration's height less than the minimum tappable height (which is 48px when the visual density is set to [VisualDensity.standard]). This can be achieved by setting [isDense] to true and setting the constraints' minimum height and width to a value lower than the minimum tappable size.
+当需要将装饰的高度设置得比最小可点击高度（在视觉密度为 [VisualDensity.standard] 时为 48px）更小时，此属性尤其有用。可以通过将 [isDense] 设为 true，并将约束的最小高度和宽度设为小于最小可点击尺寸的值来实现。
 
-If null, a [BoxConstraints] with a minimum width and height of 48px is used.
+如果为 null，则使用最小宽度和高度均为 48px 的 [BoxConstraints]。
 
 <callout-box>
 
-This example shows the differences between two `TextField` widgets when [suffixIconConstraints] is set to the default value and when one is not.
+此示例展示了当 [suffixIconConstraints] 设为默认值和未设置默认值时，两个 `TextField` 组件之间的差异。
 
-The [isDense] property must be set to true to be able to set the constraints smaller than 48px.
+必须将 [isDense] 属性设为 true，才能将约束设置为小于 48px。
 
-If null, [BoxConstraints] with a minimum width and height of 48px is used.
+如果为 null，则使用最小宽度和高度均为 48px 的 [BoxConstraints]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -931,48 +931,48 @@ If null, [BoxConstraints] with a minimum width and height of 48px is used.
 
 ### suffixStyle
 
-The style to use for the [suffixText].
+用于 [suffixText] 的样式。
 
-If [suffixStyle] is a [WidgetStateTextStyle], then the effective text style can depend on the [WidgetState.focused] state, i.e. if the [TextField] is focused or not.
+如果 [suffixStyle] 是 [WidgetStateTextStyle]，则实际生效的文字样式可能取决于 [WidgetState.focused] 状态，即 [TextField] 是否获得了焦点。
 
-If null, defaults to the [hintStyle].
+如果为 null，则默认使用 [hintStyle]。
 
-See also:
+另请参阅：
 
-- [prefixStyle], the equivalent but on the leading edge.
+- [prefixStyle]，与之等效，但位于前导边缘。
 
 ### suffixText
 
-Optional text suffix to place on the line after the input.
+可选的后缀文字，放置在输入内容之后的一行。
 
-Uses the [suffixStyle]. Uses [hintStyle] if [suffixStyle] isn't specified. The suffix text is not returned as part of the user's input.
+使用 [suffixStyle]。如果未指定 [suffixStyle]，则使用 [hintStyle]。后缀文字不会作为用户输入内容的一部分被返回。
 
-If a more elaborate suffix is required, consider using [suffix] instead. Only one of [suffix] and [suffixText] can be specified.
+如果需要更复杂的后缀，请考虑改用 [suffix]。[suffix] 和 [suffixText] 只能指定其中一个。
 
-The [suffixText] appears before the [suffixIcon], if both are specified.
+如果同时指定了 [suffixIcon]，[suffixText] 会出现在其前面。
 
-See also:
+另请参阅：
 
-- [prefixText], the equivalent but on the leading edge.
+- [prefixText]，与之等效，但位于前导边缘。
 
 ### visualDensity
 
-Defines how compact the decoration's layout will be.
+定义装饰布局的紧凑程度。
 
-The vertical aspect of the default or user-specified [contentPadding] is adjusted automatically based on [visualDensity].
+默认或用户指定的 [contentPadding] 的垂直部分会根据 [visualDensity] 自动调整。
 
-When the visual density is [VisualDensity.compact], the vertical aspect of [contentPadding] is reduced by 8 pixels.
+当视觉密度为 [VisualDensity.compact] 时，[contentPadding] 的垂直部分会减少 8 像素。
 
-When the visual density is [VisualDensity.comfortable], the vertical aspect of [contentPadding] is reduced by 4 pixels.
+当视觉密度为 [VisualDensity.comfortable] 时，[contentPadding] 的垂直部分会减少 4 像素。
 
-When the visual density is [VisualDensity.standard] vertical aspect of [contentPadding] is not changed.
+当视觉密度为 [VisualDensity.standard] 时，[contentPadding] 的垂直部分不会改变。
 
-If null, then the ambient [InputDecorationThemeData.visualDensity] will be used. If that is null then [ThemeData.visualDensity] will be used.
+如果为 null，则使用环境 [InputDecorationThemeData.visualDensity]。如果该值也为 null，则使用 [ThemeData.visualDensity]。
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
-- [InputDecorationThemeData.visualDensity], which can override this setting for a given decorator.
+- [ThemeData.visualDensity]，用于为 [Theme] 内的所有组件指定 [visualDensity]。
+- [InputDecorationThemeData.visualDensity]，可为给定的装饰器覆盖此设置。
 
 ## 实例方法
 
@@ -982,9 +982,9 @@ See also:
 InputDecoration applyDefaults(Object inputDecorationTheme)
 ```
 
-Used by widgets like [TextField] and [InputDecorator] to create a new [InputDecoration] with default values taken from the [inputDecorationTheme].
+供 [TextField] 和 [InputDecorator] 等组件使用，用于创建一个新的 [InputDecoration]，其默认值取自 [inputDecorationTheme]。
 
-Only null valued properties from this [InputDecoration] are replaced by the corresponding values from [inputDecorationTheme].
+此 [InputDecoration] 中只有值为 null 的属性会被 [inputDecorationTheme] 中对应的值替换。
 
 ### copyWith
 
@@ -1052,4 +1052,4 @@ InputDecoration copyWith({
 })
 ```
 
-Creates a copy of this input decoration with the given fields replaced by the new values.
+创建此输入装饰的副本，并将给定字段替换为新值。

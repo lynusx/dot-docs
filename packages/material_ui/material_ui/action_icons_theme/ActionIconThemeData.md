@@ -3,7 +3,7 @@ title: ActionIconThemeData
 slug: ActionIconThemeData-class
 ---
 
-A [ActionIconThemeData] that overrides the default icons of [BackButton], [CloseButton], [DrawerButton], and [EndDrawerButton] with [ActionIconTheme.of] or the overall [Theme]'s [ThemeData.actionIconTheme].
+一个 [ActionIconThemeData]，通过 [ActionIconTheme.of] 或整体 [Theme] 的 [ThemeData.actionIconTheme] 覆盖 [BackButton]、[CloseButton]、[DrawerButton] 和 [EndDrawerButton] 的默认图标。
 
 ## 构造函数
 
@@ -18,9 +18,9 @@ const ActionIconThemeData({
 })
 ```
 
-Creates an [ActionIconThemeData].
+创建一个 [ActionIconThemeData]。
 
-The builders [backButtonIconBuilder], [closeButtonIconBuilder], [drawerButtonIconBuilder], [endDrawerButtonIconBuilder] may be null.
+构建器 [backButtonIconBuilder]、[closeButtonIconBuilder]、[drawerButtonIconBuilder]、[endDrawerButtonIconBuilder] 均可为 null。
 
 ## 静态方法
 
@@ -34,33 +34,33 @@ ActionIconThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two action icon themes.
+在两个操作图标主题之间进行线性插值。
 
 ## 实例属性
 
 ### backButtonIconBuilder
 
-Overrides [BackButtonIcon]'s icon.
+覆盖 [BackButtonIcon] 的图标。
 
-If [backButtonIconBuilder] is null, then [BackButtonIcon] fallbacks to the platform's default back button icon.
+如果 [backButtonIconBuilder] 为 null，则 [BackButtonIcon] 会回退到平台默认的返回按钮图标。
 
 ### closeButtonIconBuilder
 
-Overrides [CloseButtonIcon]'s icon.
+覆盖 [CloseButtonIcon] 的图标。
 
-If [closeButtonIconBuilder] is null, then [CloseButtonIcon] fallbacks to the platform's default close button icon.
+如果 [closeButtonIconBuilder] 为 null，则 [CloseButtonIcon] 会回退到平台默认的关闭按钮图标。
 
 ### drawerButtonIconBuilder
 
-Overrides [DrawerButtonIcon]'s icon.
+覆盖 [DrawerButtonIcon] 的图标。
 
-If [drawerButtonIconBuilder] is null, then [DrawerButtonIcon] fallbacks to the platform's default drawer button icon.
+如果 [drawerButtonIconBuilder] 为 null，则 [DrawerButtonIcon] 会回退到平台默认的抽屉按钮图标。
 
 ### endDrawerButtonIconBuilder
 
-Overrides [EndDrawerButtonIcon]'s icon.
+覆盖 [EndDrawerButtonIcon] 的图标。
 
-If [endDrawerButtonIconBuilder] is null, then [EndDrawerButtonIcon] fallbacks to the platform's default end drawer button icon.
+如果 [endDrawerButtonIconBuilder] 为 null，则 [EndDrawerButtonIcon] 会回退到平台默认的尾部抽屉按钮图标。
 
 ## 实例方法
 
@@ -75,4 +75,5 @@ ActionIconThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。
+</content>

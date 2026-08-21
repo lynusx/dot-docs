@@ -3,7 +3,7 @@ title: MaterialLocalizationPt
 slug: MaterialLocalizationPt-class
 ---
 
-The translations for Portuguese (`pt`).
+葡萄牙语（`pt`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationPt({
 })
 ```
 
-Create an instance of the translation bundle for Portuguese.
+创建葡萄牙语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

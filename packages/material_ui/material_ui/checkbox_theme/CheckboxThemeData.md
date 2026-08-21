@@ -3,17 +3,17 @@ title: CheckboxThemeData
 slug: CheckboxThemeData-class
 ---
 
-Defines default property values for descendant [Checkbox] widgets.
+为后代 [Checkbox] 组件定义默认属性值。
 
-Descendant widgets obtain the current [CheckboxThemeData] object using [CheckboxTheme.of]. Instances of [CheckboxThemeData] can be customized with [CheckboxThemeData.copyWith].
+后代组件通过 [CheckboxTheme.of] 获取当前的 [CheckboxThemeData] 对象。可以使用 [CheckboxThemeData.copyWith] 自定义 [CheckboxThemeData] 实例。
 
-Typically a [CheckboxThemeData] is specified as part of the overall [Theme] with [ThemeData.checkboxTheme].
+通常通过 [ThemeData.checkboxTheme] 将 [CheckboxThemeData] 指定为整体 [Theme] 的一部分。
 
-All [CheckboxThemeData] properties are `null` by default. When null, the [Checkbox] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults based on the overall [Theme]'s colorScheme. See the individual [Checkbox] properties for details.
+[CheckboxThemeData] 的所有属性默认都是 `null`。为 null 时，如果 [ThemeData] 中存在相应的值，[Checkbox] 会使用这些值，否则会根据整体 [Theme] 的 colorScheme 提供自己的默认值。详见各个 [Checkbox] 属性的说明。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]：描述应用整体主题信息。
 
 ## 构造函数
 
@@ -33,7 +33,7 @@ const CheckboxThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.checkboxTheme].
+创建一个可用于 [ThemeData.checkboxTheme] 的主题。
 
 ## 静态方法
 
@@ -47,7 +47,7 @@ CheckboxThemeData lerp(
 )
 ```
 
-Linearly interpolate between two [CheckboxThemeData]s.
+在两个 [CheckboxThemeData] 之间做线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -57,62 +57,62 @@ Linearly interpolate between two [CheckboxThemeData]s.
 
 {@macro material_ui.checkbox.checkColor}
 
-Resolves in the following states:
+在以下状态下解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
 
-If specified, overrides the default value of [Checkbox.checkColor].
+如果指定，会覆盖 [Checkbox.checkColor] 的默认值。
 
 ### fillColor
 
 {@macro material_ui.checkbox.fillColor}
 
-If specified, overrides the default value of [Checkbox.fillColor].
+如果指定，会覆盖 [Checkbox.fillColor] 的默认值。
 
 ### materialTapTargetSize
 
 {@macro material_ui.checkbox.materialTapTargetSize}
 
-If specified, overrides the default value of [Checkbox.materialTapTargetSize].
+如果指定，会覆盖 [Checkbox.materialTapTargetSize] 的默认值。
 
 ### mouseCursor
 
 {@macro material_ui.checkbox.mouseCursor}
 
-If specified, overrides the default value of [Checkbox.mouseCursor].
+如果指定，会覆盖 [Checkbox.mouseCursor] 的默认值。
 
 ### overlayColor
 
 {@macro material_ui.checkbox.overlayColor}
 
-If specified, overrides the default value of [Checkbox.overlayColor].
+如果指定，会覆盖 [Checkbox.overlayColor] 的默认值。
 
 ### shape
 
 {@macro material_ui.checkbox.shape}
 
-If specified, overrides the default value of [Checkbox.shape].
+如果指定，会覆盖 [Checkbox.shape] 的默认值。
 
 ### side
 
 {@macro material_ui.checkbox.side}
 
-If specified, overrides the default value of [Checkbox.side].
+如果指定，会覆盖 [Checkbox.side] 的默认值。
 
 ### splashRadius
 
 {@macro material_ui.checkbox.splashRadius}
 
-If specified, overrides the default value of [Checkbox.splashRadius].
+如果指定，会覆盖 [Checkbox.splashRadius] 的默认值。
 
 ### visualDensity
 
 {@macro material_ui.checkbox.visualDensity}
 
-If specified, overrides the default value of [Checkbox.visualDensity].
+如果指定，会覆盖 [Checkbox.visualDensity] 的默认值。
 
 ## 实例方法
 
@@ -132,4 +132,5 @@ CheckboxThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一份副本，并用给定字段的新值替换原值。
+</content>

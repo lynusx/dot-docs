@@ -3,25 +3,25 @@ title: ListTileControlAffinity
 slug: ListTileControlAffinity-enum
 ---
 
-Where to place the control in widgets that use [ListTile] to position a control next to a label.
+在使用 [ListTile] 将控件定位到标签旁边的组件中，用于指定控件的放置位置。
 
-See also:
+另请参阅：
 
-- [CheckboxListTile], which combines a [ListTile] with a [Checkbox].
-- [RadioListTile], which combines a [ListTile] with a [Radio] button.
-- [SwitchListTile], which combines a [ListTile] with a [Switch].
-- [ExpansionTile], which combines a [ListTile] with a button that expands or collapses the tile to reveal or hide the children.
+- [CheckboxListTile]，将 [ListTile] 与 [Checkbox] 结合在一起。
+- [RadioListTile]，将 [ListTile] 与 [Radio] 按钮结合在一起。
+- [SwitchListTile]，将 [ListTile] 与 [Switch] 结合在一起。
+- [ExpansionTile]，将 [ListTile] 与一个可展开或折叠该图块以显示或隐藏子组件的按钮结合在一起。
 
 ## 枚举值
 
 ### leading
 
-Position the control on the leading edge, and the secondary widget, if any, on the trailing edge.
+将控件放置在起始边，若存在次要组件，则将其放置在末尾边。
 
 ### trailing
 
-Position the control on the trailing edge, and the secondary widget, if any, on the leading edge.
+将控件放置在末尾边，若存在次要组件，则将其放置在起始边。
 
 ### platform
 
-Position the control relative to the text in the fashion that is typical for the current platform, and place the secondary widget on the opposite side.
+按照当前平台的典型方式，相对于文本放置控件，并将次要组件放置在相反的一侧。

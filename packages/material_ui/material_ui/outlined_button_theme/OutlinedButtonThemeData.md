@@ -3,17 +3,17 @@ title: OutlinedButtonThemeData
 slug: OutlinedButtonThemeData-class
 ---
 
-A [ButtonStyle] that overrides the default appearance of [OutlinedButton]s when it's used with [OutlinedButtonTheme] or with the overall [Theme]'s [ThemeData.outlinedButtonTheme].
+与 [OutlinedButtonTheme] 或整体 [Theme] 的 [ThemeData.outlinedButtonTheme] 配合使用时，用于覆盖 [OutlinedButton] 默认外观的 [ButtonStyle]。
 
-The [style]'s properties override [OutlinedButton]'s default style, i.e. the [ButtonStyle] returned by [OutlinedButton.defaultStyleOf]. Only the style's non-null property values or resolved non-null [WidgetStateProperty] values are used.
+[style] 的属性会覆盖 [OutlinedButton] 的默认样式，即 [OutlinedButton.defaultStyleOf] 返回的 [ButtonStyle]。只有样式中非空的属性值，或解析后非空的 [WidgetStateProperty] 值才会被使用。
 
-See also:
+另请参阅：
 
-- [OutlinedButtonTheme], the theme which is configured with this class.
-- [OutlinedButton.defaultStyleOf], which returns the default [ButtonStyle] for outlined buttons.
-- [OutlinedButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with [OutlinedButton]'s defaults.
-- [WidgetStateProperty.resolve], "resolve" a material state property to a simple value based on a set of [WidgetState]s.
-- [ThemeData.outlinedButtonTheme], which can be used to override the default [ButtonStyle] for [OutlinedButton]s below the overall [Theme].
+- [OutlinedButtonTheme]，使用此类进行配置的主题。
+- [OutlinedButton.defaultStyleOf]，返回轮廓按钮的默认 [ButtonStyle]。
+- [OutlinedButton.styleFrom]，将简单的值转换为与 [OutlinedButton] 默认值保持一致的 [ButtonStyle]。
+- [WidgetStateProperty.resolve]，根据一组 [WidgetState] 将 material 状态属性"解析"为一个简单的值。
+- [ThemeData.outlinedButtonTheme]，可用于覆盖整体 [Theme] 下 [OutlinedButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ See also:
 const OutlinedButtonThemeData({ButtonStyle? style})
 ```
 
-Creates a [OutlinedButtonThemeData].
+创建一个 [OutlinedButtonThemeData]。
 
-The [style] may be null.
+[style] 可以为空。
 
 ## 静态方法
 
@@ -39,14 +39,14 @@ OutlinedButtonThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two outlined button themes.
+在两个轮廓按钮主题之间进行线性插值。
 
 ## 实例属性
 
 ### style
 
-Overrides for [OutlinedButton]'s default style.
+对 [OutlinedButton] 默认样式的覆盖。
 
-Non-null properties or non-null resolved [WidgetStateProperty] values override the [ButtonStyle] returned by [OutlinedButton.defaultStyleOf].
+非空属性或解析后非空的 [WidgetStateProperty] 值会覆盖 [OutlinedButton.defaultStyleOf] 返回的 [ButtonStyle]。
 
-If [style] is null, then this theme doesn't override anything.
+如果 [style] 为空，则此主题不会覆盖任何内容。

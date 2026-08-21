@@ -3,17 +3,17 @@ title: FilledButtonThemeData
 slug: FilledButtonThemeData-class
 ---
 
-A [ButtonStyle] that overrides the default appearance of [FilledButton]s when it's used with [FilledButtonTheme] or with the overall [Theme]'s [ThemeData.filledButtonTheme].
+一个 [ButtonStyle]，在与 [FilledButtonTheme] 或整体 [Theme] 的 [ThemeData.filledButtonTheme] 配合使用时，用于覆盖 [FilledButton] 的默认外观。
 
-The [style]'s properties override [FilledButton]'s default style, i.e. the [ButtonStyle] returned by [FilledButton.defaultStyleOf]. Only the style's non-null property values or resolved non-null [WidgetStateProperty] values are used.
+[style] 的属性会覆盖 [FilledButton] 的默认样式，即 [FilledButton.defaultStyleOf] 返回的 [ButtonStyle]。仅会使用该样式中非空的属性值，或解析后得到的非空 [WidgetStateProperty] 值。
 
-See also:
+另请参阅：
 
-- [FilledButtonTheme], the theme which is configured with this class.
-- [FilledButton.defaultStyleOf], which returns the default [ButtonStyle] for text buttons.
-- [FilledButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with [FilledButton]'s defaults.
-- [WidgetStateProperty.resolve], "resolve" a material state property to a simple value based on a set of [WidgetState]s.
-- [ThemeData.filledButtonTheme], which can be used to override the default [ButtonStyle] for [FilledButton]s below the overall [Theme].
+- [FilledButtonTheme]：使用此类配置的主题。
+- [FilledButton.defaultStyleOf]：返回文本按钮的默认 [ButtonStyle]。
+- [FilledButton.styleFrom]：将简单的值转换为与 [FilledButton] 默认样式一致的 [ButtonStyle]。
+- [WidgetStateProperty.resolve]：根据一组 [WidgetState] 将某个 Material 状态属性"解析"为一个简单的值。
+- [ThemeData.filledButtonTheme]：可用于覆盖整体 [Theme] 下 [FilledButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ See also:
 const FilledButtonThemeData({ButtonStyle? style})
 ```
 
-Creates an [FilledButtonThemeData].
+创建一个 [FilledButtonThemeData]。
 
-The [style] may be null.
+[style] 可以为 null。
 
 ## 静态方法
 
@@ -39,14 +39,14 @@ FilledButtonThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two filled button themes.
+在两个填充按钮（filled button）主题之间进行线性插值。
 
 ## 实例属性
 
 ### style
 
-Overrides for [FilledButton]'s default style.
+覆盖 [FilledButton] 的默认样式。
 
-Non-null properties or non-null resolved [WidgetStateProperty] values override the [ButtonStyle] returned by [FilledButton.defaultStyleOf].
+非空的属性值，或解析后得到的非空 [WidgetStateProperty] 值，会覆盖 [FilledButton.defaultStyleOf] 返回的 [ButtonStyle]。
 
-If [style] is null, then this theme doesn't override anything.
+如果 [style] 为 null，则此主题不会覆盖任何内容。

@@ -12,8 +12,8 @@ slug: MaterialPropertyResolver-typedef
 typedef MaterialPropertyResolver<T> = WidgetPropertyResolver<T>
 ```
 
-Signature for the function that returns a value of type `T` based on a given set of states.
+用于根据给定的一组状态返回类型为 `T` 的值的函数签名。
 
-See also:
+另请参阅：
 
-- [WidgetPropertyResolver], the non-Material form of `MaterialPropertyResolver` that can be used interchangeably with `MaterialPropertyResolver.
+- [WidgetPropertyResolver]，`MaterialPropertyResolver` 的非 Material 形式，可与 `MaterialPropertyResolver` 互换使用。

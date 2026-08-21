@@ -7,4 +7,4 @@ slug: DataColumnSortCallback-typedef
 typedef DataColumnSortCallback = void Function(int columnIndex, bool ascending)
 ```
 
-Signature for [DataColumn.onSort] callback.
+[DataColumn.onSort] 回调的函数签名。

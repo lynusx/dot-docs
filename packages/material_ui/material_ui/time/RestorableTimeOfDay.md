@@ -3,7 +3,7 @@ title: RestorableTimeOfDay
 slug: RestorableTimeOfDay-class
 ---
 
-A [RestorableValue] that knows how to save and restore [TimeOfDay].
+一个知道如何保存和恢复 [TimeOfDay] 的 [RestorableValue]。
 
 {@macro flutter.widgets.RestorableNum}.
 
@@ -15,6 +15,6 @@ A [RestorableValue] that knows how to save and restore [TimeOfDay].
 RestorableTimeOfDay(TimeOfDay defaultValue)
 ```
 
-Creates a [RestorableTimeOfDay].
+创建一个 [RestorableTimeOfDay]。
 
 {@macro flutter.widgets.RestorableNum.constructor}

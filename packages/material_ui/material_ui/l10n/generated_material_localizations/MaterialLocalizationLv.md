@@ -3,7 +3,7 @@ title: MaterialLocalizationLv
 slug: MaterialLocalizationLv-class
 ---
 
-The translations for Latvian (`lv`).
+拉脱维亚语（`lv`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationLv({
 })
 ```
 
-Create an instance of the translation bundle for Latvian.
+创建拉脱维亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

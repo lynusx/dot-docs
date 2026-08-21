@@ -3,9 +3,9 @@ title: NoSplash
 slug: NoSplash-class
 ---
 
-An [InteractiveInkFeature] that doesn't paint a splash.
+一个不绘制水波纹的 [InteractiveInkFeature]。
 
-Use [NoSplash.splashFactory] to defeat the default ink splash drawn by an [InkWell] or [ButtonStyle]. For example, to create an [ElevatedButton] that does not draw the default "ripple" ink splash when it's tapped:
+使用 [NoSplash.splashFactory] 可以取消 [InkWell] 或 [ButtonStyle] 绘制的默认墨水水波纹。例如，创建一个在被点击时不绘制默认"涟漪"墨水水波纹的 [ElevatedButton]：
 
 ```dart
 ElevatedButton(
@@ -30,10 +30,10 @@ NoSplash({
 })
 ```
 
-Create an [InteractiveInkFeature] that doesn't paint a splash.
+创建一个不绘制水波纹的 [InteractiveInkFeature]。
 
 ## 静态属性
 
 ### splashFactory
 
-Used to specify this type of ink splash for an [InkWell], [InkResponse] material [Theme], or [ButtonStyle].
+用于为 [InkWell]、[InkResponse] 的 material [Theme] 或 [ButtonStyle] 指定此类型的墨水水波纹。

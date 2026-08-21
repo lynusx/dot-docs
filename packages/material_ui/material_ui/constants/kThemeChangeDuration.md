@@ -3,4 +3,4 @@ title: kThemeChangeDuration
 slug: kThemeChangeDuration-variable
 ---
 
-The amount of time theme change animations should last.
+主题切换动画应持续的时长。

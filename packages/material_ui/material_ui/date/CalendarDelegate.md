@@ -3,13 +3,13 @@ title: CalendarDelegate
 slug: CalendarDelegate-class
 ---
 
-Controls the calendar system used in the date picker.
+控制日期选择器中使用的日历系统。
 
-A [CalendarDelegate] defines how dates are interpreted, formatted, and navigated within the picker. Different calendar systems (e.g., Gregorian, Nepali, Hijri, Buddhist) can be supported by providing custom implementations.
+[CalendarDelegate] 定义了选择器内部如何解析、格式化和导航日期。通过提供自定义实现，可以支持不同的日历系统（例如公历、尼泊尔历、伊斯兰历、佛历）。
 
 <callout-box>
 
-This example demonstrates how a [CalendarDelegate] is used to implement a custom calendar system in the date picker.
+此示例演示了如何使用 [CalendarDelegate] 在日期选择器中实现自定义日历系统。
 
 {@macro material_ui.dartpad_guide}
 
@@ -17,10 +17,10 @@ This example demonstrates how a [CalendarDelegate] is used to implement a custom
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [GregorianCalendarDelegate], the default implementation for the Gregorian calendar.
-- [CalendarDatePicker], which uses this delegate to manage calendar-specific behavior.
+- [GregorianCalendarDelegate]，公历的默认实现。
+- [CalendarDatePicker]，使用此委托来管理特定日历的行为。
 
 ## 构造函数
 
@@ -30,7 +30,7 @@ See also:
 const CalendarDelegate()
 ```
 
-Creates a calendar delegate.
+创建一个日历委托。
 
 ## 实例方法
 
@@ -56,7 +56,7 @@ T addMonthsToMonthDate(T monthDate, int monthsToAdd)
 String dateHelpText(MaterialLocalizations localizations)
 ```
 
-The help text used on an empty [InputDatePickerFormField] to indicate to the user the date format being asked for.
+用于空的 [InputDatePickerFormField] 的帮助文字，用于向用户提示所需的日期格式。
 
 ### dateOnly
 
@@ -95,18 +95,18 @@ String formatCompactDate(
 )
 ```
 
-Formats the date in a compact format.
+以紧凑格式格式化日期。
 
-Usually just the numeric values for the for day, month and year are used.
+通常只使用日、月、年的数字值。
 
-Examples:
+示例：
 
-- US English: 02/21/2019
-- Russian: 21.02.2019
+- 美式英语：02/21/2019
+- 俄语：21.02.2019
 
-See also:
+另请参阅：
 
-- [parseCompactDate], which will convert a compact date string to a [DateTime].
+- [parseCompactDate]，可将紧凑格式的日期字符串转换为 [DateTime]。
 
 ### formatFullDate
 
@@ -114,14 +114,14 @@ See also:
 String formatFullDate(T date, MaterialLocalizations localizations)
 ```
 
-Formats day of week, month, day of month and year in a long-width format.
+以完整格式格式化星期几、月份、日期和年份。
 
-Does not abbreviate names. Appears in spoken announcements of the date picker invoked using [showDatePicker], when accessibility mode is on.
+不会缩写名称。当开启无障碍模式时，会出现在通过 [showDatePicker] 调起的日期选择器的语音播报中。
 
-Examples:
+示例：
 
-- US English: Wednesday, September 27, 2017
-- Russian: Среда, Сентябрь 27, 2017
+- 美式英语：Wednesday, September 27, 2017
+- 俄语：Среда, Сентябрь 27, 2017
 
 ### formatMediumDate
 
@@ -129,14 +129,14 @@ Examples:
 String formatMediumDate(T date, MaterialLocalizations localizations)
 ```
 
-Formats the date using a medium-width format.
+以中等宽度格式格式化日期。
 
-Abbreviates month and days of week. This appears in the header of the date picker invoked using [showDatePicker].
+会缩写月份和星期几。此格式出现在通过 [showDatePicker] 调起的日期选择器的标题中。
 
-Examples:
+示例：
 
-- US English: Wed, Sep 27
-- Russian: ср, сент. 27
+- 美式英语：Wed, Sep 27
+- 俄语：ср, сент. 27
 
 ### formatMonthYear
 
@@ -144,9 +144,9 @@ Examples:
 String formatMonthYear(T date, MaterialLocalizations localizations)
 ```
 
-Formats the month and the year of the given [date].
+格式化给定 [date] 的月份和年份。
 
-The returned string does not contain the day of the month. This appears in the date picker invoked using [showDatePicker].
+返回的字符串不包含具体的日。此格式出现在通过 [showDatePicker] 调起的日期选择器中。
 
 ### formatShortDate
 
@@ -154,14 +154,14 @@ The returned string does not contain the day of the month. This appears in the d
 String formatShortDate(T date, MaterialLocalizations localizations)
 ```
 
-Formats the date using a short-width format.
+以简短格式格式化日期。
 
-Includes the abbreviation of the month, the day and year.
+包含月份缩写、日和年份。
 
-Examples:
+示例：
 
-- US English: Feb 21, 2019
-- Russian: 21 февр. 2019 г.
+- 美式英语：Feb 21, 2019
+- 俄语：21 февр. 2019 г.
 
 ### formatShortMonthDay
 
@@ -172,12 +172,12 @@ String formatShortMonthDay(
 )
 ```
 
-Formats the month and day of the given [date].
+格式化给定 [date] 的月份和日。
 
-Examples:
+示例：
 
-- US English: Feb 21
-- Russian: 21 февр.
+- 美式英语：Feb 21
+- 俄语：21 февр.
 
 ### formatYear
 
@@ -185,7 +185,7 @@ Examples:
 String formatYear(int year, MaterialLocalizations localizations)
 ```
 
-Full unabbreviated year format, e.g. 2017 rather than 17.
+完整、不缩写的年份格式，例如 2017 而非 17。
 
 ### getDay
 
@@ -193,7 +193,7 @@ Full unabbreviated year format, e.g. 2017 rather than 17.
 T getDay(int year, int month, int day)
 ```
 
-Returns a [DateTime] with the given [year], [month], and [day].
+返回一个 [DateTime]，其年、月、日为给定的 [year]、[month] 和 [day]。
 
 ### getDaysInMonth
 
@@ -201,7 +201,7 @@ Returns a [DateTime] with the given [year], [month], and [day].
 int getDaysInMonth(int year, int month)
 ```
 
-Returns the number of days in a month, according to the calendar system.
+根据日历系统，返回某个月的天数。
 
 ### getMonth
 
@@ -209,7 +209,7 @@ Returns the number of days in a month, according to the calendar system.
 T getMonth(int year, int month)
 ```
 
-Returns a [DateTime] with the given [year] and [month].
+返回一个 [DateTime]，其年、月为给定的 [year] 和 [month]。
 
 ### isSameDay
 
@@ -241,7 +241,7 @@ int monthDelta(T startDate, T endDate)
 T now()
 ```
 
-Returns a [DateTime] representing the current date and time.
+返回一个表示当前日期和时间的 [DateTime]。
 
 ### parseCompactDate
 
@@ -252,10 +252,10 @@ T? parseCompactDate(
 )
 ```
 
-Converts the given compact date formatted string into a [DateTime].
+将给定的紧凑格式日期字符串转换为 [DateTime]。
 
-The format of the string must be a valid compact date format for the given locale. If the text doesn't represent a valid date, `null` will be returned.
+字符串的格式必须是给定区域设置下有效的紧凑日期格式。如果文本不能表示有效日期，将返回 `null`。
 
-See also:
+另请参阅：
 
-- [formatCompactDate], which will convert a [DateTime] into a string in the compact format.
+- [formatCompactDate]，可将 [DateTime] 转换为紧凑格式的字符串。

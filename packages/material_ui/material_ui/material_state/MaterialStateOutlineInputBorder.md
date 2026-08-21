@@ -3,17 +3,17 @@ title: MaterialStateOutlineInputBorder
 slug: MaterialStateOutlineInputBorder-class
 ---
 
-Defines a [OutlineInputBorder] that is also a [MaterialStateProperty].
+定义一个同时也是 [MaterialStateProperty] 的 [OutlineInputBorder]。
 
-This class exists to enable widgets with [OutlineInputBorder] valued properties to also accept [MaterialStateProperty<OutlineInputBorder>] values. A material state input border property represents an input border which depends on a widget's "interactive state". This state is represented as a [Set] of [MaterialState]s, like [MaterialState.pressed], [MaterialState.focused] and [MaterialState.hovered].
+此类的存在是为了让具有 [OutlineInputBorder] 类型属性的组件也能接受 [MaterialStateProperty<OutlineInputBorder>] 类型的值。material 状态输入边框属性表示一种取决于组件"交互状态"的输入边框。此状态用一个 [MaterialState] 的 [Set] 表示，例如 [MaterialState.pressed]、[MaterialState.focused] 和 [MaterialState.hovered]。
 
-[MaterialStateOutlineInputBorder] should only be used with widgets that document their support, like [InputDecoration.border].
+[MaterialStateOutlineInputBorder] 只能用于文档中明确说明支持它的组件，例如 [InputDecoration.border]。
 
-To use a [MaterialStateOutlineInputBorder], you can either: 1. Create a subclass of [MaterialStateOutlineInputBorder] and implement the abstract `resolve` method. 2. Use [MaterialStateOutlineInputBorder.resolveWith] and pass in a callback that will be used to resolve the color in the given states.
+要使用 [MaterialStateOutlineInputBorder]，可以选择以下两种方式之一：1. 创建 [MaterialStateOutlineInputBorder] 的子类，并实现抽象方法 `resolve`。2. 使用 [MaterialStateOutlineInputBorder.resolveWith]，并传入一个用于在给定状态下解析颜色的回调函数。
 
-If a [MaterialStateOutlineInputBorder] is used for a property or a parameter that doesn't support resolving [MaterialStateProperty<OutlineInputBorder>]s, then its default color value will be used for all states.
+如果将 [MaterialStateOutlineInputBorder] 用于不支持解析 [MaterialStateProperty<OutlineInputBorder>] 的属性或参数，则其默认颜色值会用于所有状态。
 
-To define a `const` [MaterialStateOutlineInputBorder], you'll need to extend [MaterialStateOutlineInputBorder] and override its [resolve] method. You'll also need to provide a `defaultValue` to the super constructor, so that we can know at compile-time what its default color is.
+要定义一个 `const` 的 [MaterialStateOutlineInputBorder]，需要继承 [MaterialStateOutlineInputBorder] 并重写其 [resolve] 方法。还需要向父类构造函数提供一个 `defaultValue`，以便在编译期就能确定其默认颜色。
 
 ## 构造函数
 
@@ -23,7 +23,7 @@ To define a `const` [MaterialStateOutlineInputBorder], you'll need to extend [Ma
 const MaterialStateOutlineInputBorder()
 ```
 
-Abstract const constructor. This constructor enables subclasses to provide const constructors so that they can be used in const expressions.
+抽象 const 构造函数。此构造函数使子类能够提供 const 构造函数，从而可用于 const 表达式中。
 
 ### resolveWith
 
@@ -33,11 +33,11 @@ const MaterialStateOutlineInputBorder.resolveWith(
 )
 ```
 
-Creates a [MaterialStateOutlineInputBorder] from a [MaterialPropertyResolver<InputBorder>] callback function.
+根据 [MaterialPropertyResolver<InputBorder>] 回调函数创建一个 [MaterialStateOutlineInputBorder]。
 
-If used as a regular input border, the border resolved in the default state (the empty set of states) will be used.
+如果作为常规输入边框使用，则会使用在默认状态（空状态集合）下解析出的边框。
 
-The given callback parameter must return a non-null text style in the default state.
+给定的回调参数在默认状态下必须返回一个非空的文字样式。
 
 ## 实例方法
 
@@ -48,4 +48,4 @@ InputBorder resolve(Set<MaterialState> states)
 ```
 
 override
-Returns a [InputBorder] that's to be used when a Material component is in the specified state.
+返回一个 [InputBorder]，用于 Material 组件处于指定状态时使用。

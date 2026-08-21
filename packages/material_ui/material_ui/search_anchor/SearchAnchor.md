@@ -3,17 +3,17 @@ title: SearchAnchor
 slug: SearchAnchor-class
 ---
 
-Manages a "search view" route that allows the user to select one of the suggested completions for a search query.
+管理一个"搜索视图"路由，让用户可以从搜索查询的建议补全项中进行选择。
 
-The search view's route can either be shown by creating a [SearchController] and then calling [SearchController.openView] or by tapping on an anchor. When the anchor is tapped or [SearchController.openView] is called, the search view either grows to a specific size, or grows to fill the entire screen. By default, the search view only shows full screen on mobile platforms. Use [SearchAnchor.isFullScreen] to override the default setting.
+搜索视图的路由既可以通过创建一个 [SearchController] 并调用 [SearchController.openView] 来显示，也可以通过点击锚点来显示。当锚点被点击或调用 [SearchController.openView] 时，搜索视图会增长到特定尺寸，或者增长到填满整个屏幕。默认情况下，搜索视图只在移动平台上全屏显示，可以使用 [SearchAnchor.isFullScreen] 覆盖此默认设置。
 
-The search view is usually opened by a [SearchBar], an [IconButton] or an [Icon]. If [builder] returns an Icon, or any un-tappable widgets, we don't have to explicitly call [SearchController.openView].
+搜索视图通常由 [SearchBar]、[IconButton] 或 [Icon] 打开。如果 [builder] 返回的是一个 Icon 或任何不可点击的组件，就不必显式调用 [SearchController.openView]。
 
-The search view route will be popped if the window size is changed and the search view route is not in full-screen mode. However, if the search view route is in full-screen mode, changing the window size, such as rotating a mobile device from portrait mode to landscape mode, will not close the search view.
+如果窗口大小发生变化且搜索视图路由不处于全屏模式，该路由会被弹出。但如果搜索视图路由处于全屏模式，改变窗口大小（例如将移动设备从纵向旋转为横向）不会关闭搜索视图。
 
 <callout-box>
 
-This example shows how to use an IconButton to open a search view in a [SearchAnchor]. It also shows how to use [SearchController] to open or close the search view route.
+此示例展示了如何使用 IconButton 在 [SearchAnchor] 中打开一个搜索视图，同时也展示了如何使用 [SearchController] 打开或关闭搜索视图路由。
 
 {@macro material_ui.dartpad_guide}
 
@@ -23,7 +23,7 @@ This example shows how to use an IconButton to open a search view in a [SearchAn
 
 <callout-box>
 
-This example shows how to set up a floating (or pinned) AppBar with a [SearchAnchor] for a title.
+此示例展示了如何搭配 [SearchAnchor] 作为标题，设置一个悬浮（或固定）的 AppBar。
 
 {@macro material_ui.dartpad_guide}
 
@@ -33,7 +33,7 @@ This example shows how to set up a floating (or pinned) AppBar with a [SearchAnc
 
 <callout-box>
 
-This example shows how to fetch the search suggestions from a remote API.
+此示例展示了如何从远程 API 获取搜索建议。
 
 {@macro material_ui.dartpad_guide}
 
@@ -43,7 +43,7 @@ This example shows how to fetch the search suggestions from a remote API.
 
 <callout-box>
 
-This example demonstrates fetching the search suggestions asynchronously and debouncing network calls.
+此示例展示了如何异步获取搜索建议，并对网络调用进行防抖处理。
 
 {@macro material_ui.dartpad_guide}
 
@@ -51,11 +51,11 @@ This example demonstrates fetching the search suggestions asynchronously and deb
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [SearchBar], a widget that defines a search bar.
-- [SearchBarTheme], a widget that overrides the default configuration of a search bar.
-- [SearchViewTheme], a widget that overrides the default configuration of a search view.
+- [SearchBar]，定义搜索栏的组件。
+- [SearchBarTheme]，覆盖搜索栏默认配置的组件。
+- [SearchViewTheme]，覆盖搜索视图默认配置的组件。
 
 ## 构造函数
 
@@ -98,9 +98,9 @@ const SearchAnchor({
 })
 ```
 
-Creates a const [SearchAnchor].
+创建一个 const [SearchAnchor]。
 
-The [builder] and [suggestionsBuilder] arguments are required.
+[builder] 和 [suggestionsBuilder] 参数是必需的。
 
 ### bar
 
@@ -153,13 +153,13 @@ SearchAnchor.bar({
 })
 ```
 
-Create a [SearchAnchor] that has a [SearchBar] which opens a search view.
+创建一个带有 [SearchBar] 的 [SearchAnchor]，点击该 [SearchBar] 会打开搜索视图。
 
-All the barX parameters are used to customize the anchor. Similarly, all the viewX parameters are used to override the view's defaults.
+所有 barX 参数用于自定义锚点，与之类似，所有 viewX 参数用于覆盖视图的默认值。
 
 <callout-box>
 
-This example shows how to use a [SearchAnchor.bar] which uses a default search bar to open a search view route.
+此示例展示了如何使用 [SearchAnchor.bar]（它使用一个默认的搜索栏）打开搜索视图路由。
 
 {@macro material_ui.dartpad_guide}
 
@@ -171,99 +171,99 @@ This example shows how to use a [SearchAnchor.bar] which uses a default search b
 
 ### builder
 
-Called to create a widget which can open a search view route when it is tapped.
+调用以创建一个组件，点击该组件会打开搜索视图路由。
 
-The widget returned by this builder is faded out when it is tapped. At the same time a search view route is faded in.
+此构建器返回的组件在被点击时会淡出，同时搜索视图路由会淡入。
 
 ### dividerColor
 
-The color of the divider on the search view.
+搜索视图上分隔线的颜色。
 
-If this property is null, then [SearchViewThemeData.dividerColor] is used. If that is also null, the default value is [ColorScheme.outline].
+如果此属性为 null，则使用 [SearchViewThemeData.dividerColor]。如果该值也为 null，则默认值为 [ColorScheme.outline]。
 
 ### enabled
 
-Whether or not this widget is currently interactive.
+此组件当前是否可交互。
 
-When false, the widget will ignore taps and appear dimmed.
+为 false 时，此组件会忽略点击操作并显示为变暗状态。
 
-Defaults to true.
+默认值为 true。
 
 ### headerHeight
 
-The height of the search field on the search view.
+搜索视图上搜索框的高度。
 
-If null, the value of [SearchViewThemeData.headerHeight] will be used. If this is also null, the default value is 56.0.
+如果为 null，则使用 [SearchViewThemeData.headerHeight] 的值。如果该值也为 null，默认值为 56.0。
 
 ### headerHintStyle
 
-The style to use for the [viewHintText] on the search view.
+搜索视图上 [viewHintText] 使用的样式。
 
-If null, the value of [SearchViewThemeData.headerHintStyle] will be used. If this is also null, the value of [headerTextStyle] will be used. If this is also null, defaults to the `bodyLarge` text style from the current [Theme]. The default text color is [ColorScheme.onSurfaceVariant].
+如果为 null，则使用 [SearchViewThemeData.headerHintStyle] 的值。如果该值也为 null，则使用 [headerTextStyle] 的值。如果该值也为 null，默认使用当前 [Theme] 的 `bodyLarge` 文本样式，默认文本颜色为 [ColorScheme.onSurfaceVariant]。
 
 ### headerTextStyle
 
-The style to use for the text being edited on the search view.
+搜索视图上正在编辑的文本所使用的样式。
 
-If null, defaults to the `bodyLarge` text style from the current [Theme]. The default text color is [ColorScheme.onSurface].
+如果为 null，默认使用当前 [Theme] 的 `bodyLarge` 文本样式，默认文本颜色为 [ColorScheme.onSurface]。
 
 ### isFullScreen
 
-Whether the search view grows to fill the entire screen when the [SearchAnchor] is tapped.
+点击 [SearchAnchor] 时，搜索视图是否会增长到填满整个屏幕。
 
-By default, the search view is full-screen on mobile devices. On other platforms, the search view only grows to a specific size that is determined by the anchor and the default size.
+默认情况下，搜索视图在移动设备上是全屏的。在其他平台上，搜索视图只会增长到由锚点和默认尺寸决定的特定大小。
 
 ### keyboardType
 
-The type of action button to use for the keyboard.
+键盘所使用的操作按钮类型。
 
-Defaults to the default value specified in [TextField].
+默认为 [TextField] 中指定的默认值。
 
 ### searchController
 
-An optional controller that allows opening and closing of the search view from other widgets.
+一个可选的控制器，允许从其他组件打开或关闭搜索视图。
 
-If this is null, one internal search controller is created automatically and it is used to open the search view when the user taps on the anchor.
+如果为 null，则会自动创建一个内部搜索控制器，用于在用户点击锚点时打开搜索视图。
 
 ### shrinkWrap
 
-Whether the search view should shrink-wrap its contents.
+搜索视图是否应根据其内容收缩包裹。
 
-Has no effect if the search view is full-screen.
+如果搜索视图是全屏的，则此设置不起作用。
 
-If null, the value of [SearchViewThemeData.shrinkWrap] will be used. If this is also null, then the default value is `false`.
+如果为 null，则使用 [SearchViewThemeData.shrinkWrap] 的值。如果该值也为 null，则默认值为 `false`。
 
 ### smartDashesType
 
-Configures how smart dashes are handled in the text field used by this [SearchAnchor].
+配置此 [SearchAnchor] 所使用的文本框如何处理智能短划线。
 
-For example, when enabled, double hyphens (`--`) may be automatically replaced with an em dash (`—`) on iOS.
+例如，启用后，双连字符（`--`）在 iOS 上可能会自动替换为长破折号（`—`）。
 
-Defaults to [SmartDashesType.enabled].
+默认值为 [SmartDashesType.enabled]。
 
-See also:
+另请参阅：
 
-- [TextField.smartDashesType], which provides the same configuration option on a standalone [TextField].
+- [TextField.smartDashesType]，在独立的 [TextField] 上提供相同的配置选项。
 
 ### smartQuotesType
 
-Configures how smart quotes are handled in the text field used by this [SearchAnchor].
+配置此 [SearchAnchor] 所使用的文本框如何处理智能引号。
 
-For example, when enabled, straight quotes (`"`) may be automatically replaced with curly quotes (`“ ”`) on iOS.
+例如，启用后，直引号（`"`）在 iOS 上可能会自动替换为弯引号（`“ ”`）。
 
-Defaults to [SmartQuotesType.enabled].
+默认值为 [SmartQuotesType.enabled]。
 
-See also:
+另请参阅：
 
-- [TextField.smartQuotesType], which provides the same configuration option on a standalone [TextField].
+- [TextField.smartQuotesType]，在独立的 [TextField] 上提供相同的配置选项。
 
 ### suggestionsBuilder
 
-Called to get the suggestion list for the search view.
+调用以获取搜索视图的建议列表。
 
-This builder is called once when the search view is first displayed, and subsequently every time the search text changes.
+此构建器在搜索视图首次显示时调用一次，此后每当搜索文本发生变化时都会再次调用。
 
-By default, the list returned by this builder is laid out in a [ListView]. To get a different layout, use [viewBuilder] to override.
+默认情况下，此构建器返回的列表会布局在一个 [ListView] 中。要使用不同的布局，可以通过 [viewBuilder] 进行覆盖。
 
 ### textCapitalization
 
@@ -275,29 +275,29 @@ By default, the list returned by this builder is laid out in a [ListView]. To ge
 
 ### viewBackgroundColor
 
-The search view's background fill color.
+搜索视图的背景填充颜色。
 
-If null, the value of [SearchViewThemeData.backgroundColor] will be used. If this is also null, then the default value is [ColorScheme.surfaceContainerHigh].
+如果为 null，则使用 [SearchViewThemeData.backgroundColor] 的值。如果该值也为 null，则默认值为 [ColorScheme.surfaceContainerHigh]。
 
 ### viewBarPadding
 
-The padding to use for the search view's search bar.
+搜索视图的搜索栏所使用的内边距。
 
-If null, then the default value is 8.0 horizontally.
+如果为 null，则默认水平方向为 8.0。
 
 ### viewBuilder
 
-Optional callback to obtain a widget to lay out the suggestion list of the search view.
+可选回调，用于获取布局搜索视图建议列表的组件。
 
-Default view uses a [ListView] with a vertical scroll direction.
+默认视图使用垂直滚动方向的 [ListView]。
 
 ### viewConstraints
 
-Optional size constraints for the search view.
+搜索视图的可选尺寸约束。
 
-By default, the search view has the same width as the anchor and is 2/3 the height of the screen. If the width and height of the view are within the [viewConstraints], the view will show its default size. Otherwise, the size of the view will be constrained by this property.
+默认情况下，搜索视图的宽度与锚点相同，高度为屏幕的 2/3。如果视图的宽度和高度都在 [viewConstraints] 范围内，视图会显示其默认尺寸；否则，视图的尺寸会受此属性约束。
 
-If null, the value of [SearchViewThemeData.constraints] will be used. If this is also null, then the constraints defaults to:
+如果为 null，则使用 [SearchViewThemeData.constraints] 的值。如果该值也为 null，则约束默认为：
 
 ```dart
 const BoxConstraints(minWidth: 360.0, minHeight: 240.0)
@@ -305,82 +305,82 @@ const BoxConstraints(minWidth: 360.0, minHeight: 240.0)
 
 ### viewElevation
 
-The elevation of the search view's [Material].
+搜索视图的 [Material] 的层级高度。
 
-If null, the value of [SearchViewThemeData.elevation] will be used. If this is also null, then default value is 6.0.
+如果为 null，则使用 [SearchViewThemeData.elevation] 的值。如果该值也为 null，默认值为 6.0。
 
 ### viewHintText
 
-Text that is displayed when the search bar's input field is empty.
+当搜索栏的输入框为空时显示的文本。
 
 ### viewLeading
 
-An optional widget to display before the text input field when the search view is open.
+搜索视图打开时，显示在文本输入框之前的可选组件。
 
-Typically the [viewLeading] widget is an [Icon] or an [IconButton].
+通常 [viewLeading] 组件是一个 [Icon] 或 [IconButton]。
 
-Defaults to a back button which pops the view.
+默认值为一个用于弹出视图的返回按钮。
 
 ### viewOnChanged
 
-Called each time the user modifies the search view's text field.
+每当用户修改搜索视图的文本框时调用。
 
-See also:
+另请参阅：
 
-- [viewOnSubmitted], which is called when the user indicates that they are done editing the search view's text field.
+- [viewOnSubmitted]，在用户表示已完成搜索视图文本框的编辑时调用。
 
 ### viewOnClose
 
-Called when the search view is closed.
+搜索视图关闭时调用。
 
 ### viewOnOpen
 
-Called when the search view is opened.
+搜索视图打开时调用。
 
 ### viewOnSubmitted
 
-Called when the user indicates that they are done editing the text in the text field of a search view. Typically this is called when the user presses the enter key.
+当用户表示已完成搜索视图文本框中文本的编辑时调用。通常在用户按下回车键时调用。
 
-See also:
+另请参阅：
 
-- [viewOnChanged], which is called when the user modifies the text field of the search view.
+- [viewOnChanged]，在用户修改搜索视图的文本框时调用。
 
 ### viewPadding
 
-The padding to use for the search view.
+搜索视图所使用的内边距。
 
-Has no effect if the search view is full-screen.
+如果搜索视图是全屏的，则此设置不起作用。
 
-If null, the value of [SearchViewThemeData.padding] will be used.
+如果为 null，则使用 [SearchViewThemeData.padding] 的值。
 
 ### viewShape
 
-The shape of the search view's underlying [Material].
+搜索视图底层 [Material] 的形状。
 
-This shape is combined with [viewSide] to create a shape decorated with an outline.
+此形状与 [viewSide] 结合，构成带有轮廓线的形状。
 
-If null, the value of [SearchViewThemeData.shape] will be used. If this is also null, then the default value is a rectangle shape for full-screen mode and a [RoundedRectangleBorder] shape with a 28.0 radius otherwise.
+如果为 null，则使用 [SearchViewThemeData.shape] 的值。如果该值也为 null，则全屏模式下默认值为矩形形状，其他情况下默认值为半径为 28.0 的 [RoundedRectangleBorder] 形状。
 
 ### viewSide
 
-The color and weight of the search view's outline.
+搜索视图轮廓线的颜色和粗细。
 
-This value is combined with [viewShape] to create a shape decorated with an outline. This will be ignored if the view is full-screen.
+此值与 [viewShape] 结合，构成带有轮廓线的形状。如果视图是全屏的，此设置会被忽略。
 
-If null, the value of [SearchViewThemeData.side] will be used. If this is also null, the search view doesn't have a side by default.
+如果为 null，则使用 [SearchViewThemeData.side] 的值。如果该值也为 null，搜索视图默认没有轮廓线。
 
 ### viewSurfaceTintColor
 
-The surface tint color of the search view's [Material].
+搜索视图 [Material] 的表面色调颜色。
 
-This is not recommended for use. [Material 3 spec](https://m3.material.io/styles/color/the-color-system/color-roles) introduced a set of tone-based surfaces and surface containers in its [ColorScheme], which provide more flexibility. The intention is to eventually remove surface tint color from the framework.
+不建议使用此属性。[Material 3 规范](https://m3.material.io/styles/color/the-color-system/color-roles) 在其 [ColorScheme] 中引入了一套基于色调的 surface 和 surface container，提供了更高的灵活性。框架的意图是最终从中移除表面色调颜色。
 
-If null, the value of [SearchViewThemeData.surfaceTintColor] will be used. If this is also null, then the default value is [ColorScheme.surfaceTint].
+如果为 null，则使用 [SearchViewThemeData.surfaceTintColor] 的值。如果该值也为 null，则默认值为 [ColorScheme.surfaceTint]。
 
 ### viewTrailing
 
-An optional widget list to display after the text input field when the search view is open.
+搜索视图打开时，显示在文本输入框之后的可选组件列表。
 
-Typically the [viewTrailing] widget list only has one or two widgets.
+通常 [viewTrailing] 组件列表只有一到两个组件。
 
-Defaults to an icon button which clears the text in the input field.
+默认值为一个用于清空输入框文本的图标按钮。

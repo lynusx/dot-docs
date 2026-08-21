@@ -3,31 +3,31 @@ title: CheckmarkableChipAttributes
 slug: CheckmarkableChipAttributes-class
 ---
 
-An interface for Material Design chips that can have check marks.
+一个接口，用于可以显示对勾标记的 Material Design chip（纸片）。
 
-The defaults mentioned in the documentation for each attribute are what the implementing classes typically use for defaults (but this class doesn't provide or enforce them).
+各属性文档中提到的默认值是实现类通常采用的默认值（但此类本身不提供也不强制这些默认值）。
 
-See also:
+另请参阅：
 
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
+- [InputChip]，一种以紧凑形式表示复杂信息的纸片，例如实体（人物、地点或事物）或会话文本。
+- [ChoiceChip]，允许从一组选项中进行单选。选择型纸片包含相关的描述文字或分类。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
 - <https://material.io/design/components/chips.html>
 
 ## 实例属性
 
 ### checkmarkColor
 
-no setter
-[Color] of the chip's check mark when a check mark is visible.
+无设置器
+显示对勾标记时，该纸片对勾标记的 [Color]。
 
-This will override the color set by the platform's brightness setting.
+此颜色会覆盖平台亮度设置所决定的颜色。
 
-If null, it will defer to a color selected by the platform's brightness setting.
+如果为空，则会沿用平台亮度设置所选定的颜色。
 
 ### showCheckmark
 
-no setter
-Whether or not to show a check mark when [SelectableChipAttributes.selected] is true.
+无设置器
+当 [SelectableChipAttributes.selected] 为 true 时，是否显示对勾标记。
 
-Defaults to true.
+默认为 true。

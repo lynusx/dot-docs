@@ -3,7 +3,7 @@ title: MaterialLocalizationAf
 slug: MaterialLocalizationAf-class
 ---
 
-The translations for Afrikaans (`af`).
+南非荷兰语（`af`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationAf({
 })
 ```
 
-Create an instance of the translation bundle for Afrikaans.
+创建南非荷兰语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

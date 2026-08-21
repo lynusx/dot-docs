@@ -3,7 +3,7 @@ title: MaterialLocalizationCy
 slug: MaterialLocalizationCy-class
 ---
 
-The translations for Welsh (`cy`).
+威尔士语（`cy`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationCy({
 })
 ```
 
-Create an instance of the translation bundle for Welsh.
+创建威尔士语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

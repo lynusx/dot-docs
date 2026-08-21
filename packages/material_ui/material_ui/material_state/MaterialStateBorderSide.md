@@ -12,15 +12,15 @@ slug: MaterialStateBorderSide-typedef
 typedef MaterialStateBorderSide = WidgetStateBorderSide
 ```
 
-Defines a [BorderSide] whose value depends on a set of [MaterialState]s which represent the interactive state of a component.
+定义一个 [BorderSide]，其值取决于一组表示组件交互状态的 [MaterialState]。
 
-To use a [MaterialStateBorderSide], you should create a subclass of a [MaterialStateBorderSide] and override the abstract `resolve` method.
+要使用 [MaterialStateBorderSide]，应创建一个 [MaterialStateBorderSide] 的子类，并重写抽象方法 `resolve`。
 
-This class enables existing widget implementations with [BorderSide] properties to be extended to also effectively support `MaterialStateProperty<BorderSide>` property values. [MaterialStateBorderSide] should only be used with widgets that document their support, like [ActionChip.side].
+此类使现有的、具有 [BorderSide] 属性的组件实现能够扩展，从而有效支持 `MaterialStateProperty<BorderSide>` 属性值。[MaterialStateBorderSide] 只能用于文档中明确说明支持它的组件，例如 [ActionChip.side]。
 
 <callout-box>
 
-This example defines a subclass of [MaterialStateBorderSide], that resolves to a red border side when its widget is selected.
+此示例定义了 [MaterialStateBorderSide] 的一个子类，当其组件被选中时，会解析出红色边框边。
 
 {@macro material_ui.dartpad_guide}
 
@@ -28,8 +28,8 @@ This example defines a subclass of [MaterialStateBorderSide], that resolves to a
 
 </callout-box>
 
-This class should only be used for parameters which are documented to take [MaterialStateBorderSide], otherwise only the default state will be used.
+此类只能用于文档中明确说明接受 [MaterialStateBorderSide] 的参数，否则只会使用默认状态。
 
-See also:
+另请参阅：
 
-- [WidgetStateBorderSide], the non-Material version that can be used interchangeably with `MaterialStateBorderSide`.
+- [WidgetStateBorderSide]，非 Material 版本，可与 `MaterialStateBorderSide` 互换使用。

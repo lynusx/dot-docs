@@ -3,19 +3,19 @@ title: SliverAppBar
 slug: SliverAppBar-class
 ---
 
-A Material Design app bar that integrates with a [CustomScrollView].
+一个能与 [CustomScrollView] 集成的 Material Design 应用栏。
 
-An app bar consists of a toolbar and potentially other widgets, such as a [TabBar] and a [FlexibleSpaceBar]. App bars typically expose one or more common actions with [IconButton]s which are optionally followed by a [PopupMenuButton] for less common operations.
+应用栏由一个工具栏和其他一些可能存在的组件构成，比如 [TabBar] 和 [FlexibleSpaceBar]。应用栏通常会通过 [IconButton] 展示一个或多个常用操作，这些操作后面可以选择性地跟一个 [PopupMenuButton]，用于放置不常用的操作。
 
-Learn more about [SliverAppBar] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=R9C5KMJKluE).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=R9C5KMJKluE) 上了解更多关于 [SliverAppBar] 的内容。
 
-Sliver app bars are typically used as the first child of a [CustomScrollView], which lets the app bar integrate with the scroll view so that it can vary in height according to the scroll offset or float above the other content in the scroll view. For a fixed-height app bar at the top of the screen see [AppBar], which is used in the [Scaffold.appBar] slot.
+Sliver 应用栏通常作为 [CustomScrollView] 的第一个子组件使用，使应用栏能与滚动视图集成，从而可以根据滚动偏移改变高度，或浮动在滚动视图的其他内容之上。如果需要屏幕顶部固定高度的应用栏，请参阅用在 [Scaffold.appBar] 插槽中的 [AppBar]。
 
-The AppBar displays the toolbar widgets, [leading], [title], and [actions], above the [bottom] (if any). If a [flexibleSpace] widget is specified then it is stacked behind the toolbar and the bottom widget.
+AppBar 会在 [bottom]（如果有的话）上方显示工具栏中的 [leading]、[title] 和 [actions]。如果指定了 [flexibleSpace] 组件，它会被叠放在工具栏和 bottom 组件的后面。
 
 <callout-box>
 
-This is an example that could be included in a [CustomScrollView]'s [CustomScrollView.slivers] list:
+以下是一个可以放入 [CustomScrollView] 的 [CustomScrollView.slivers] 列表中的示例：
 
 ```dart
 SliverAppBar(
@@ -37,7 +37,7 @@ SliverAppBar(
 
 <callout-box>
 
-Here is an example of [SliverAppBar] when using [stretch] and [onStretchTrigger].
+以下示例展示了使用 [stretch] 和 [onStretchTrigger] 时 [SliverAppBar] 的效果。
 
 {@macro material_ui.dartpad_guide}
 
@@ -47,7 +47,7 @@ Here is an example of [SliverAppBar] when using [stretch] and [onStretchTrigger]
 
 <callout-box>
 
-This sample shows a [SliverAppBar] and its behavior when using the [pinned], [snap] and [floating] parameters.
+此示例展示了 [SliverAppBar] 在使用 [pinned]、[snap] 和 [floating] 参数时的行为。
 
 {@macro material_ui.dartpad_guide}
 
@@ -55,38 +55,38 @@ This sample shows a [SliverAppBar] and its behavior when using the [pinned], [sn
 
 </callout-box>
 
-## Animated Examples
+## 动画示例
 
-The following animations show how app bars with different configurations behave when a user scrolls up and then down again.
+以下动画展示了不同配置的应用栏在用户先向上滚动再向下滚动时的行为。
 
-- App bar with [floating]: false, [pinned]: false, [snap]: false:
+- [floating]: false，[pinned]: false，[snap]: false 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar.mp4}
 
-- App bar with [floating]: true, [pinned]: false, [snap]: false:
+- [floating]: true，[pinned]: false，[snap]: false 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_floating.mp4}
 
-- App bar with [floating]: true, [pinned]: false, [snap]: true:
+- [floating]: true，[pinned]: false，[snap]: true 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_floating_snap.mp4}
 
-- App bar with [floating]: true, [pinned]: true, [snap]: false:
+- [floating]: true，[pinned]: true，[snap]: false 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_pinned_floating.mp4}
 
-- App bar with [floating]: true, [pinned]: true, [snap]: true:
+- [floating]: true，[pinned]: true，[snap]: true 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_pinned_floating_snap.mp4}
 
-- App bar with [floating]: false, [pinned]: true, [snap]: false:
+- [floating]: false，[pinned]: true，[snap]: false 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_pinned.mp4}
 
-The property [snap] can only be set to true if [floating] is also true.
+只有当 [floating] 也为 true 时，[snap] 属性才能设为 true。
 
-See also:
+另请参阅：
 
-- [CustomScrollView], which integrates the [SliverAppBar] into its scrolling.
-- [AppBar], which is a fixed-height app bar for use in [Scaffold.appBar].
-- [TabBar], which is typically placed in the [bottom] slot of the [AppBar] if the screen has multiple pages arranged in tabs.
-- [IconButton], which is used with [actions] to show buttons on the app bar.
-- [PopupMenuButton], to show a popup menu on the app bar, via [actions].
-- [FlexibleSpaceBar], which is used with [flexibleSpace] when the app bar can expand and collapse.
+- [CustomScrollView]：将 [SliverAppBar] 集成到其滚动中。
+- [AppBar]：用于 [Scaffold.appBar] 的固定高度应用栏。
+- [TabBar]：如果屏幕包含以标签页排列的多个页面，通常会放在 [AppBar] 的 [bottom] 插槽中。
+- [IconButton]：与 [actions] 搭配使用，在应用栏上显示按钮。
+- [PopupMenuButton]：通过 [actions] 在应用栏上显示弹出菜单。
+- [FlexibleSpaceBar]：当应用栏可以展开和折叠时，与 [flexibleSpace] 搭配使用。
 - <https://material.io/design/components/app-bars-top.html>
 
 ## 构造函数
@@ -137,7 +137,7 @@ const SliverAppBar({
 })
 ```
 
-Creates a Material Design app bar that can be placed in a [CustomScrollView].
+创建一个可以放置在 [CustomScrollView] 中的 Material Design 应用栏。
 
 ### large
 
@@ -185,13 +185,13 @@ const SliverAppBar.large({
 })
 ```
 
-Creates a Material Design large top app bar that can be placed in a [CustomScrollView].
+创建一个可以放置在 [CustomScrollView] 中的 Material Design large 顶部应用栏。
 
-Returns a [SliverAppBar] configured with appropriate defaults for a large top app bar as defined in Material 3. It starts fully expanded with the title in an area underneath the main row of icons. When the [CustomScrollView] is scrolled, the title will be scrolled under the main row. When it is fully collapsed, a smaller version of the title will fade in on the main row. The reverse will happen if it is expanded again.
+返回一个使用 Material 3 定义的 large 顶部应用栏合适默认值配置的 [SliverAppBar]。它一开始处于完全展开状态，标题位于图标主行下方的区域。当 [CustomScrollView] 滚动时，标题会滚动到主行下方。当完全折叠时，主行上会淡入一个较小版本的标题。再次展开时会发生相反的过程。
 
 <callout-box>
 
-This sample shows how to use [SliverAppBar.large] in a [CustomScrollView].
+此示例展示了如何在 [CustomScrollView] 中使用 [SliverAppBar.large]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -199,11 +199,11 @@ This sample shows how to use [SliverAppBar.large] in a [CustomScrollView].
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [AppBar], for a small or center-aligned top app bar.
-- [SliverAppBar.medium], for a medium top app bar.
-- https://m3.material.io/components/top-app-bar/overview, the Material 3 app bar specification.
+- [AppBar]：用于 small 或居中对齐的顶部应用栏。
+- [SliverAppBar.medium]：用于 medium 顶部应用栏。
+- https://m3.material.io/components/top-app-bar/overview，Material 3 应用栏规范。
 
 ### medium
 
@@ -251,13 +251,13 @@ const SliverAppBar.medium({
 })
 ```
 
-Creates a Material Design medium top app bar that can be placed in a [CustomScrollView].
+创建一个可以放置在 [CustomScrollView] 中的 Material Design medium 顶部应用栏。
 
-Returns a [SliverAppBar] configured with appropriate defaults for a medium top app bar as defined in Material 3. It starts fully expanded with the title in an area underneath the main row of icons. When the [CustomScrollView] is scrolled, the title will be scrolled under the main row. When it is fully collapsed, a smaller version of the title will fade in on the main row. The reverse will happen if it is expanded again.
+返回一个使用 Material 3 定义的 medium 顶部应用栏合适默认值配置的 [SliverAppBar]。它一开始处于完全展开状态，标题位于图标主行下方的区域。当 [CustomScrollView] 滚动时，标题会滚动到主行下方。当完全折叠时，主行上会淡入一个较小版本的标题。再次展开时会发生相反的过程。
 
 <callout-box>
 
-This sample shows how to use [SliverAppBar.medium] in a [CustomScrollView].
+此示例展示了如何在 [CustomScrollView] 中使用 [SliverAppBar.medium]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -265,11 +265,11 @@ This sample shows how to use [SliverAppBar.medium] in a [CustomScrollView].
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [AppBar], for a small or center-aligned top app bar.
-- [SliverAppBar.large], for a large top app bar.
-- https://m3.material.io/components/top-app-bar/overview, the Material 3 app bar specification.
+- [AppBar]：用于 small 或居中对齐的顶部应用栏。
+- [SliverAppBar.large]：用于 large 顶部应用栏。
+- https://m3.material.io/components/top-app-bar/overview，Material 3 应用栏规范。
 
 ## 实例属性
 
@@ -277,49 +277,49 @@ See also:
 
 {@macro material_ui.appbar.actions}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### actionsIconTheme
 
 {@macro material_ui.appbar.actionsIconTheme}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### actionsPadding
 
 {@macro material_ui.appbar.actionsPadding}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### automaticallyImplyActions
 
 {@macro material_ui.appbar.automaticallyImplyActions}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### automaticallyImplyLeading
 
 {@macro material_ui.appbar.automaticallyImplyLeading}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### backgroundColor
 
 {@macro material_ui.appbar.backgroundColor}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### bottom
 
 {@macro material_ui.appbar.bottom}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### centerTitle
 
 {@macro material_ui.appbar.centerTitle}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### clipBehavior
 
@@ -327,223 +327,224 @@ This property is used to configure an [AppBar].
 
 ### collapsedHeight
 
-Defines the height of the app bar when it is collapsed.
+定义应用栏折叠时的高度。
 
-By default, the collapsed height is [toolbarHeight]. If [bottom] widget is specified, then its height from [PreferredSizeWidget.preferredSize] is added to the height. If [primary] is true, then the [MediaQuery] top padding, [EdgeInsets.top] of [MediaQueryData.padding], is added as well.
+默认情况下，折叠高度为 [toolbarHeight]。如果指定了 [bottom] 组件，则会把其 [PreferredSizeWidget.preferredSize] 的高度加进来。如果 [primary] 为 true，还会加上 [MediaQuery] 的顶部内边距，即 [MediaQueryData.padding] 的 [EdgeInsets.top]。
 
-If [pinned] and [floating] are true, with [bottom] set, the default collapsed height is only the height of [PreferredSizeWidget.preferredSize] with the [MediaQuery] top padding.
+如果 [pinned] 和 [floating] 均为 true，且设置了 [bottom]，默认折叠高度仅为 [PreferredSizeWidget.preferredSize] 的高度加上 [MediaQuery] 的顶部内边距。
 
 ### elevation
 
 {@macro material_ui.appbar.elevation}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### excludeHeaderSemantics
 
 {@macro material_ui.appbar.excludeHeaderSemantics}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### expandedHeight
 
-The size of the app bar when it is fully expanded.
+应用栏完全展开时的大小。
 
-By default, the total height of the toolbar and the bottom widget (if any). If a [flexibleSpace] widget is specified this height should be big enough to accommodate whatever that widget contains.
+默认情况下，是工具栏与 bottom 组件（如果有的话）的高度之和。如果指定了 [flexibleSpace] 组件，这个高度应足够容纳该组件的内容。
 
-This does not include the status bar height (which will be automatically included if [primary] is true).
+这不包括状态栏高度（如果 [primary] 为 true，状态栏高度会被自动包含进来）。
 
 ### flexibleSpace
 
 {@macro material_ui.appbar.flexibleSpace}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### floating
 
-Whether the app bar should become visible as soon as the user scrolls towards the app bar.
+用户一朝着应用栏方向滚动，应用栏是否就应变为可见。
 
-Otherwise, the user will need to scroll near the top of the scroll view to reveal the app bar.
+否则，用户需要滚动到滚动视图顶部附近才能显示应用栏。
 
-If [snap] is true then a scroll that exposes the app bar will trigger an animation that slides the entire app bar into view. Similarly if a scroll dismisses the app bar, the animation will slide it completely out of view.
+如果 [snap] 为 true，则暴露应用栏的滚动会触发一个将整个应用栏滑入视图的动画。类似地，如果滚动导致应用栏消失，该动画会将它完全滑出视图。
 
-## Animated Examples
+## 动画示例
 
-The following animations show how the app bar changes its scrolling behavior based on the value of this property.
+以下动画展示了应用栏在此属性不同取值下的滚动行为变化。
 
-- App bar with [floating] set to false:
+- [floating] 设为 false 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar.mp4}
-- App bar with [floating] set to true:
+- [floating] 设为 true 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_floating.mp4}
 
-See also:
+另请参阅：
 
-- [SliverAppBar] for more animated examples of how this property changes the behavior of the app bar in combination with [pinned] and [snap].
+- [SliverAppBar]：查看此属性与 [pinned]、[snap] 结合时更改应用栏行为的更多动画示例。
 
 ### forceElevated
 
-Whether to show the shadow appropriate for the [elevation] even if the content is not scrolled under the [AppBar].
+即使内容没有滚动到 [AppBar] 下方，是否仍显示与 [elevation] 相符的阴影。
 
-Defaults to false, meaning that the [elevation] is only applied when the [AppBar] is being displayed over content that is scrolled under it.
+默认为 false，即只有当 [AppBar] 显示在滚动到其下方的内容之上时，才应用 [elevation]。
 
-When set to true, the [elevation] is applied regardless.
+设为 true 时，会无条件应用 [elevation]。
 
-Ignored when [elevation] is zero.
+当 [elevation] 为零时会被忽略。
 
 ### forceMaterialTransparency
 
 {@macro material_ui.appbar.forceMaterialTransparency}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### foregroundColor
 
 {@macro material_ui.appbar.foregroundColor}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### iconTheme
 
 {@macro material_ui.appbar.iconTheme}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### leading
 
 {@macro material_ui.appbar.leading}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### leadingWidth
 
 {@macro material_ui.appbar.leadingWidth}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### onStretchTrigger
 
-The callback function to be executed when a user over-scrolls to the offset specified by [stretchTriggerOffset].
+当用户过度滚动（over-scroll）到 [stretchTriggerOffset] 指定的偏移量时执行的回调函数。
 
 ### pinned
 
-Whether the app bar should remain visible at the start of the scroll view.
+应用栏是否应在滚动视图起始位置保持可见。
 
-The app bar can still expand and contract as the user scrolls, but it will remain visible rather than being scrolled out of view.
+应用栏仍可以随用户滚动而展开或收缩，但它会一直保持可见，而不会被滚出视图。
 
-## Animated Examples
+## 动画示例
 
-The following animations show how the app bar changes its scrolling behavior based on the value of this property.
+以下动画展示了应用栏在此属性不同取值下的滚动行为变化。
 
-- App bar with [pinned] set to false:
+- [pinned] 设为 false 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar.mp4}
-- App bar with [pinned] set to true:
+- [pinned] 设为 true 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_pinned.mp4}
 
-See also:
+另请参阅：
 
-- [SliverAppBar] for more animated examples of how this property changes the behavior of the app bar in combination with [floating].
+- [SliverAppBar]：查看此属性与 [floating] 结合时更改应用栏行为的更多动画示例。
 
 ### primary
 
 {@macro material_ui.appbar.primary}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### scrolledUnderElevation
 
 {@macro material_ui.appbar.scrolledUnderElevation}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### shadowColor
 
 {@macro material_ui.appbar.shadowColor}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### shape
 
 {@macro material_ui.appbar.shape}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### snap
 
-If [snap] and [floating] are true then the floating app bar will "snap" into view.
+如果 [snap] 和 [floating] 均为 true，浮动应用栏会"吸附"（snap）进入视图。
 
-If [snap] is true then a scroll that exposes the floating app bar will trigger an animation that slides the entire app bar into view. Similarly if a scroll dismisses the app bar, the animation will slide the app bar completely out of view. Additionally, setting [snap] to true will fully expand the floating app bar when the framework tries to reveal the contents of the app bar by calling [RenderObject.showOnScreen]. For example, when a [TextField] in the floating app bar gains focus, if [snap] is true, the framework will always fully expand the floating app bar, in order to reveal the focused [TextField].
+如果 [snap] 为 true，暴露浮动应用栏的滚动会触发一个将整个应用栏滑入视图的动画。类似地，如果滚动导致应用栏消失，该动画会将应用栏完全滑出视图。此外，将 [snap] 设为 true 后，当框架通过调用 [RenderObject.showOnScreen] 尝试展示应用栏内容时，会使浮动应用栏完全展开。例如，当浮动应用栏中的 [TextField] 获得焦点时，如果 [snap] 为 true，框架会始终完全展开浮动应用栏，以展示获得焦点的 [TextField]。
 
-Snapping only applies when the app bar is floating, not when the app bar appears at the top of its scroll view.
+吸附效果仅在应用栏处于浮动状态时生效，应用栏出现在滚动视图顶部时不适用。
 
-## Animated Examples
+## 动画示例
 
-The following animations show how the app bar changes its scrolling behavior based on the value of this property.
+以下动画展示了应用栏在此属性不同取值下的滚动行为变化。
 
-- App bar with [snap] set to false:
+- [snap] 设为 false 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_floating.mp4}
-- App bar with [snap] set to true:
+- [snap] 设为 true 的应用栏：
   {@animation 476 400 https://flutter.github.io/assets-for-api-docs/assets/material/app_bar_floating_snap.mp4}
 
-See also:
+另请参阅：
 
-- [SliverAppBar] for more animated examples of how this property changes the behavior of the app bar in combination with [pinned] and [floating].
+- [SliverAppBar]：查看此属性与 [pinned]、[floating] 结合时更改应用栏行为的更多动画示例。
 
 ### stretch
 
-Whether the app bar should stretch to fill the over-scroll area.
+应用栏是否应拉伸以填充过度滚动区域。
 
-The app bar can still expand and contract as the user scrolls, but it will also stretch when the user over-scrolls.
+应用栏仍可以随用户滚动而展开或收缩，但当用户过度滚动时它也会拉伸。
 
 ### stretchTriggerOffset
 
-The offset of overscroll required to activate [onStretchTrigger].
+触发 [onStretchTrigger] 所需的过度滚动偏移量。
 
-This defaults to 100.0.
+默认为 100.0。
 
 ### surfaceTintColor
 
 {@macro material_ui.appbar.surfaceTintColor}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### systemOverlayStyle
 
 {@macro material_ui.appbar.systemOverlayStyle}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### title
 
 {@macro material_ui.appbar.title}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### titleSpacing
 
 {@macro material_ui.appbar.titleSpacing}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### titleTextStyle
 
 {@macro material_ui.appbar.titleTextStyle}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### toolbarHeight
 
 {@macro material_ui.appbar.toolbarHeight}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### toolbarTextStyle
 
 {@macro material_ui.appbar.toolbarTextStyle}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
 
 ### useDefaultSemanticsOrder
 
 {@macro material_ui.appbar.useDefaultSemanticsOrder}
 
-This property is used to configure an [AppBar].
+此属性用于配置 [AppBar]。
+</content>

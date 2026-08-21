@@ -3,13 +3,13 @@ title: SegmentedButtonThemeData
 slug: SegmentedButtonThemeData-class
 ---
 
-Overrides the default values of visual properties for descendant [SegmentedButton] widgets.
+覆盖后代 [SegmentedButton] 组件视觉属性的默认值。
 
-Descendant widgets obtain the current [SegmentedButtonThemeData] object with [SegmentedButtonTheme.of]. Instances of [SegmentedButtonThemeData] can be customized with [SegmentedButtonThemeData.copyWith].
+后代组件通过 [SegmentedButtonTheme.of] 获取当前的 [SegmentedButtonThemeData] 对象。可以使用 [SegmentedButtonThemeData.copyWith] 自定义 [SegmentedButtonThemeData] 实例。
 
-Typically a [SegmentedButtonThemeData] is specified as part of the overall [Theme] with [ThemeData.segmentedButtonTheme].
+通常，[SegmentedButtonThemeData] 会通过 [ThemeData.segmentedButtonTheme] 作为整体 [Theme] 的一部分来指定。
 
-All [SegmentedButtonThemeData] properties are null by default. When null, the [SegmentedButton] computes its own default values, typically based on the overall theme's [ThemeData.colorScheme], [ThemeData.textTheme], and [ThemeData.iconTheme].
+所有 [SegmentedButtonThemeData] 属性默认均为 null。当为 null 时，[SegmentedButton] 会计算自己的默认值，通常基于整体主题的 [ThemeData.colorScheme]、[ThemeData.textTheme] 和 [ThemeData.iconTheme]。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ All [SegmentedButtonThemeData] properties are null by default. When null, the [S
 const SegmentedButtonThemeData({ButtonStyle? style, Widget? selectedIcon})
 ```
 
-Creates a [SegmentedButtonThemeData] that can be used to override default properties in a [SegmentedButtonTheme] widget.
+创建一个 [SegmentedButtonThemeData]，可用于覆盖 [SegmentedButtonTheme] 组件中的默认属性。
 
 ## 静态方法
 
@@ -33,30 +33,30 @@ SegmentedButtonThemeData lerp(
 )
 ```
 
-Linearly interpolates between two segmented button themes.
+在两个分段按钮主题之间进行线性插值。
 
 ## 实例属性
 
 ### selectedIcon
 
-Override for [SegmentedButton.selectedIcon] property.
+覆盖 [SegmentedButton.selectedIcon] 属性。
 
-If non-null, then [selectedIcon] will be used instead of default value for [SegmentedButton.selectedIcon].
+如果非 null，则使用 [selectedIcon] 而不是 [SegmentedButton.selectedIcon] 的默认值。
 
 ### style
 
-Overrides the [SegmentedButton]'s default style.
+覆盖 [SegmentedButton] 的默认样式。
 
-Non-null properties or non-null resolved [WidgetStateProperty] values override the default values used by [SegmentedButton].
+非 null 的属性，或解析后非 null 的 [WidgetStateProperty] 值，会覆盖 [SegmentedButton] 使用的默认值。
 
-If [style] is null, then this theme doesn't override anything.
+如果 [style] 为 null，则此主题不会覆盖任何内容。
 
-If [ButtonStyle.side] is provided, [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果提供了 [ButtonStyle.side]，则会使用 [WidgetStateProperty.resolve] 处理以下 [WidgetState]：
 
-- [WidgetState.focused].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
-- [WidgetState.selected].
+- [WidgetState.focused]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
+- [WidgetState.selected]。
 
 ## 实例方法
 
@@ -69,4 +69,4 @@ SegmentedButtonThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。

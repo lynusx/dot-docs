@@ -3,17 +3,17 @@ title: ThemeData
 slug: ThemeData-class
 ---
 
-Defines the configuration of the overall visual [Theme] for a [MaterialApp] or a widget subtree within the app.
+为 [MaterialApp] 或应用内某个组件子树定义整体视觉 [Theme] 的配置。
 
-The [MaterialApp] theme property can be used to configure the appearance of the entire app. Widget subtrees within an app can override the app's theme by including a [Theme] widget at the top of the subtree.
+[MaterialApp] 的 theme 属性可用于配置整个应用的外观。应用内的组件子树可以在子树顶部包含一个 [Theme] 组件，从而覆盖应用的主题。
 
-Widgets whose appearance should align with the overall theme can obtain the current theme's configuration with [Theme.of]. Material components typically depend exclusively on the [colorScheme] and [textTheme]. These properties are guaranteed to have non-null values.
+外观应与整体主题保持一致的组件，可以使用 [Theme.of] 获取当前主题的配置。Material 组件通常只依赖 [colorScheme] 和 [textTheme]。这两个属性都保证拥有非空的取值。
 
-The static [Theme.of] method finds the [ThemeData] value specified for the nearest [BuildContext] ancestor. This lookup is inexpensive, essentially just a single HashMap access. It can sometimes be a little confusing because [Theme.of] can not see a [Theme] widget that is defined in the current build method's context. To overcome that, create a new custom widget for the subtree that appears below the new [Theme], or insert a widget that creates a new BuildContext, like [Builder].
+静态方法 [Theme.of] 会查找为最近的 [BuildContext] 祖先指定的 [ThemeData] 取值。这一查找开销很低，本质上只是一次 HashMap 访问。有时它可能会有点令人困惑，因为 [Theme.of] 无法看到定义在当前 build 方法自身上下文中的 [Theme] 组件。要解决这个问题，可以为出现在新 [Theme] 下方的子树创建一个新的自定义组件，或者插入一个能创建新 BuildContext 的组件，例如 [Builder]。
 
 <callout-box>
 
-This example demonstrates how a typical [MaterialApp] specifies and uses a custom [Theme]. The theme's [ColorScheme] is based on a single "seed" color and configures itself to match the platform's current light or dark color configuration. The theme overrides the default configuration of [FloatingActionButton] to show how to customize the appearance a class of components.
+此示例演示了一个典型的 [MaterialApp] 如何指定并使用自定义 [Theme]。该主题的 [ColorScheme] 基于单一的"种子（seed）"颜色，并会自动配置以匹配平台当前的浅色或深色配置。该主题覆盖了 [FloatingActionButton] 的默认配置，以展示如何自定义一类组件的外观。
 
 {@macro material_ui.dartpad_guide}
 
@@ -21,7 +21,7 @@ This example demonstrates how a typical [MaterialApp] specifies and uses a custo
 
 </callout-box>
 
-See <https://material.io/design/color/> for more discussion on how to pick the right colors.
+有关如何选取合适颜色的更多讨论，请参阅 <https://material.io/design/color/>。
 
 ## 构造函数
 
@@ -134,30 +134,30 @@ ThemeData({
 })
 ```
 
-Create a [ThemeData] that's used to configure a [Theme].
+创建一个用于配置 [Theme] 的 [ThemeData]。
 
-The [colorScheme] and [textTheme] are used by the Material components to compute default values for visual properties. The API documentation for each component widget explains exactly how the defaults are computed.
+Material 组件使用 [colorScheme] 和 [textTheme] 来计算视觉属性的默认值。每个组件的 API 文档中都详细说明了默认值的计算方式。
 
-When providing a [ColorScheme], apps can either provide one directly with the [colorScheme] parameter, or have one generated for them by using the [colorSchemeSeed] and [brightness] parameters. A generated color scheme will be based on the tones of [colorSchemeSeed] and all of its contrasting color will meet accessibility guidelines for readability. (See [ColorScheme.fromSeed] for more details.)
+在提供 [ColorScheme] 时，应用既可以直接通过 [colorScheme] 参数提供一个，也可以使用 [colorSchemeSeed] 和 [brightness] 参数为其生成一个。生成的配色方案会基于 [colorSchemeSeed] 的色调，其所有对比色都会满足无障碍访问的可读性指南要求。（详见 [ColorScheme.fromSeed]。）
 
-If the app wants to customize a generated color scheme, it can use [ColorScheme.fromSeed] directly and then [ColorScheme.copyWith] on the result to override any colors that need to be replaced. The result of this can be used as the [colorScheme] directly.
+如果应用想要自定义生成的配色方案，可以直接使用 [ColorScheme.fromSeed]，然后对结果调用 [ColorScheme.copyWith] 来覆盖需要替换的颜色。该结果可以直接用作 [colorScheme]。
 
-For historical reasons, instead of using a [colorSchemeSeed] or [colorScheme], you can provide either a [primaryColor] or [primarySwatch] to construct the [colorScheme], but the results will not be as complete as when using generation from a seed color.
+出于历史原因，除了使用 [colorSchemeSeed] 或 [colorScheme] 之外，你也可以提供 [primaryColor] 或 [primarySwatch] 来构造 [colorScheme]，但结果不会像基于种子颜色生成的那样完整。
 
-If [colorSchemeSeed] is non-null then [colorScheme], [primaryColor] and [primarySwatch] must all be null.
+如果 [colorSchemeSeed] 非空，那么 [colorScheme]、[primaryColor] 和 [primarySwatch] 都必须为 null。
 
-The [textTheme] [TextStyle] colors are black if the color scheme's brightness is [Brightness.light], and white for [Brightness.dark].
+如果配色方案的 brightness 为 [Brightness.light]，[textTheme] 中 [TextStyle] 的颜色为黑色；若为 [Brightness.dark]，则为白色。
 
-To override the appearance of specific components, provide a component theme parameter like [sliderTheme], [toggleButtonsTheme], or [bottomNavigationBarTheme].
+要覆盖特定组件的外观，请提供相应的组件主题参数，例如 [sliderTheme]、[toggleButtonsTheme] 或 [bottomNavigationBarTheme]。
 
-When [useSystemColors] is true and the platform supports system colors, then the system colors will be used to override certain theme colors. The [colorScheme], [textTheme], [elevatedButtonTheme], [outlinedButtonTheme], [textButtonTheme], [filledButtonTheme], and [floatingActionButtonTheme] are overridden by the system colors.
+当 [useSystemColors] 为 true 且平台支持系统颜色时，系统颜色将用于覆盖某些主题颜色。[colorScheme]、[textTheme]、[elevatedButtonTheme]、[outlinedButtonTheme]、[textButtonTheme]、[filledButtonTheme] 和 [floatingActionButtonTheme] 都会被系统颜色覆盖。
 
-See also:
+另请参阅：
 
-- [ThemeData.from], which creates a ThemeData from a [ColorScheme].
-- [ThemeData.light], which creates the default light theme.
-- [ThemeData.dark], which creates the default dark theme.
-- [ColorScheme.fromSeed], which is used to create a [ColorScheme] from a seed color.
+- [ThemeData.from]，根据 [ColorScheme] 创建 ThemeData。
+- [ThemeData.light]，创建默认的浅色主题。
+- [ThemeData.dark]，创建默认的深色主题。
+- [ColorScheme.fromSeed]，用于根据种子颜色创建 [ColorScheme]。
 
 ### dark
 
@@ -165,9 +165,9 @@ See also:
 ThemeData.dark({bool? useMaterial3})
 ```
 
-A default dark theme.
+默认的深色主题。
 
-This theme does not contain text geometry. Instead, it is expected that this theme is localized using text geometry using [ThemeData.localize].
+此主题不包含文本几何信息。相反，应使用 [ThemeData.localize] 为该主题应用文本几何信息本地化。
 
 ### fallback
 
@@ -175,13 +175,13 @@ This theme does not contain text geometry. Instead, it is expected that this the
 ThemeData.fallback({bool? useMaterial3})
 ```
 
-The default color theme. Same as [ThemeData.light].
+默认的颜色主题。与 [ThemeData.light] 相同。
 
-This is used by [Theme.of] when no theme has been specified.
+当没有指定任何主题时，[Theme.of] 会使用此主题。
 
-This theme does not contain text geometry. Instead, it is expected that this theme is localized using text geometry using [ThemeData.localize].
+此主题不包含文本几何信息。相反，应使用 [ThemeData.localize] 为该主题应用文本几何信息本地化。
 
-Most applications would use [Theme.of], which provides correct localized text geometry.
+大多数应用会使用 [Theme.of]，它提供了正确的本地化文本几何信息。
 
 ### from
 
@@ -193,15 +193,15 @@ ThemeData.from({
 })
 ```
 
-Create a [ThemeData] based on the colors in the given [colorScheme] and text styles of the optional [textTheme].
+根据给定 [colorScheme] 中的颜色，以及可选 [textTheme] 的文本样式创建一个 [ThemeData]。
 
-If [colorScheme].brightness is [Brightness.dark] then [ThemeData.applyElevationOverlayColor] will be set to true to support the Material dark theme method for indicating elevation by applying a semi-transparent onSurface color on top of the surface color.
+如果 [colorScheme].brightness 为 [Brightness.dark]，[ThemeData.applyElevationOverlayColor] 将被设置为 true，以支持 Material 深色主题中通过在表面颜色之上叠加半透明 onSurface 颜色来表示阴影高度的方式。
 
-This is the recommended method to theme your application. As we move forward we will be converting all the widget implementations to only use colors or colors derived from those in [ColorScheme].
+这是为应用设置主题的推荐方法。展望未来，我们将逐步把所有组件的实现转换为只使用 [ColorScheme] 中的颜色或由其派生的颜色。
 
 <callout-box>
 
-This example will set up an application to use the baseline Material Design light and dark themes.
+此示例将设置一个使用基线 Material Design 浅色和深色主题的应用。
 
 ```dart
 MaterialApp(
@@ -212,7 +212,7 @@ MaterialApp(
 
 </callout-box>
 
-See <https://material.io/design/color/> for more discussion on how to pick the right colors.
+有关如何选取合适颜色的更多讨论，请参阅 <https://material.io/design/color/>。
 
 ### light
 
@@ -220,9 +220,9 @@ See <https://material.io/design/color/> for more discussion on how to pick the r
 ThemeData.light({bool? useMaterial3})
 ```
 
-A default light theme.
+默认的浅色主题。
 
-This theme does not contain text geometry. Instead, it is expected that this theme is localized using text geometry using [ThemeData.localize].
+此主题不包含文本几何信息。相反，应使用 [ThemeData.localize] 为该主题应用文本几何信息本地化。
 
 ### raw
 
@@ -318,9 +318,9 @@ const ThemeData.raw({
 })
 ```
 
-Create a [ThemeData] given a set of exact values. Most values must be specified. They all must also be non-null except for [cupertinoOverrideTheme], and deprecated members.
+根据一组精确的取值创建一个 [ThemeData]。大多数取值都必须指定。除 [cupertinoOverrideTheme] 和已弃用的成员外，其余取值也都必须非空。
 
-This will rarely be used directly. It is used by [lerp] to create intermediate themes based on two themes created with the [ThemeData] constructor.
+此构造函数很少会被直接使用。它由 [lerp] 使用，用于基于两个通过 [ThemeData] 构造函数创建的主题生成中间主题。
 
 ## 静态方法
 
@@ -330,9 +330,9 @@ This will rarely be used directly. It is used by [lerp] to create intermediate t
 Brightness estimateBrightnessForColor(Color color)
 ```
 
-Determines whether the given [Color] is [Brightness.light] or [Brightness.dark].
+判断给定的 [Color] 是 [Brightness.light] 还是 [Brightness.dark]。
 
-This compares the luminosity of the given color to a threshold value that matches the Material Design specification.
+此方法将给定颜色的亮度与符合 Material Design 规范的阈值进行比较。
 
 ### lerp
 
@@ -340,7 +340,7 @@ This compares the luminosity of the given color to a threshold value that matche
 ThemeData lerp(ThemeData a, ThemeData b, double t)
 ```
 
-Linearly interpolate between two themes.
+在两个主题之间做线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -350,181 +350,181 @@ Linearly interpolate between two themes.
 ThemeData localize(ThemeData baseTheme, TextTheme localTextGeometry)
 ```
 
-Returns a new theme built by merging the text geometry provided by the [localTextGeometry] theme with the [baseTheme].
+通过将 [localTextGeometry] 主题提供的文本几何信息与 [baseTheme] 合并，返回一个新的主题。
 
-For those text styles in the [baseTheme] whose [TextStyle.inherit] is set to true, the returned theme's text styles inherit the geometric properties of [localTextGeometry]. The resulting text styles' [TextStyle.inherit] is set to those provided by [localTextGeometry].
+对于 [baseTheme] 中 [TextStyle.inherit] 设置为 true 的文本样式，返回主题的文本样式会继承 [localTextGeometry] 的几何属性。生成的文本样式的 [TextStyle.inherit] 会被设置为 [localTextGeometry] 提供的值。
 
 ## 实例属性
 
 ### actionIconTheme
 
-A theme for customizing icons of [BackButtonIcon], [CloseButtonIcon], [DrawerButtonIcon], or [EndDrawerButtonIcon].
+用于自定义 [BackButtonIcon]、[CloseButtonIcon]、[DrawerButtonIcon] 或 [EndDrawerButtonIcon] 图标的主题。
 
 ### adaptationMap
 
-A map which contains the adaptations for the theme. The entry's key is the type of the adaptation; the value is the adaptation itself.
+一个包含此主题各项适配（adaptation）的映射。条目的键是适配的类型，值是适配本身。
 
-To obtain an adaptation, use [getAdaptation].
+要获取某项适配，请使用 [getAdaptation]。
 
 ### appBarTheme
 
-A theme for customizing the color, elevation, brightness, iconTheme and textTheme of [AppBar]s.
+用于自定义 [AppBar] 的颜色、阴影高度（elevation）、亮度、iconTheme 和 textTheme 的主题。
 
 ### applyElevationOverlayColor
 
-Apply a semi-transparent overlay color on Material surfaces to indicate elevation for dark themes.
+在 Material 表面上应用一层半透明的叠加颜色，以在深色主题中表示阴影高度。
 
-If [useMaterial3] is true, then this flag is ignored as there is a new [Material.surfaceTintColor] used to create an overlay for Material 3. This flag is meant only for the Material 2 elevation overlay for dark themes.
+如果 [useMaterial3] 为 true，此标志将被忽略，因为 Material 3 使用一个新的 [Material.surfaceTintColor] 来创建叠加层。此标志仅用于 Material 2 深色主题的阴影高度叠加层。
 
-Material drop shadows can be difficult to see in a dark theme, so the elevation of a surface should be portrayed with an "overlay" in addition to the shadow. As the elevation of the component increases, the overlay increases in opacity. [applyElevationOverlayColor] turns the application of this overlay on or off for dark themes.
+在深色主题中，Material 投影可能很难看清，因此除了阴影之外，表面的阴影高度还应该通过"叠加层（overlay）"来体现。随着组件阴影高度的增加，叠加层的不透明度也会增加。[applyElevationOverlayColor] 用于为深色主题开启或关闭此叠加层的应用。
 
-If true and [brightness] is [Brightness.dark], a semi-transparent version of [ColorScheme.onSurface] will be applied on top of [Material] widgets that have a [ColorScheme.surface] color. The level of transparency is based on [Material.elevation] as per the Material Dark theme specification.
+如果为 true 且 [brightness] 为 [Brightness.dark]，将在具有 [ColorScheme.surface] 颜色的 [Material] 组件之上，叠加一层半透明版本的 [ColorScheme.onSurface]。透明度的高低根据 Material 深色主题规范，基于 [Material.elevation] 确定。
 
-If false the surface color will be used unmodified.
+如果为 false，表面颜色将保持不变。
 
-Defaults to false in order to maintain backwards compatibility with apps that were built before the Material Dark theme specification was published. New apps should set this to true for any themes where [brightness] is [Brightness.dark].
+默认值为 false，以便与 Material 深色主题规范发布之前构建的应用保持向后兼容。对于任何 [brightness] 为 [Brightness.dark] 的主题，新应用应将其设置为 true。
 
-See also:
+另请参阅：
 
-- [Material.elevation], which effects the level of transparency of the overlay color.
-- [ElevationOverlay.applyOverlay], which is used by [Material] to apply the overlay color to its surface color.
-- <https://material.io/design/color/dark-theme.html>, which specifies how the overlay should be applied.
+- [Material.elevation]，影响叠加颜色的透明度高低。
+- [ElevationOverlay.applyOverlay]，[Material] 使用它将叠加颜色应用到其表面颜色上。
+- <https://material.io/design/color/dark-theme.html>，规定了该叠加层应如何应用。
 
 ### badgeTheme
 
-A theme for customizing the color of [Badge]s.
+用于自定义 [Badge] 颜色的主题。
 
 ### bannerTheme
 
-A theme for customizing the color and text style of a [MaterialBanner].
+用于自定义 [MaterialBanner] 颜色和文本样式的主题。
 
 ### bottomAppBarTheme
 
-A theme for customizing the shape, elevation, and color of a [BottomAppBar].
+用于自定义 [BottomAppBar] 的形状、阴影高度和颜色的主题。
 
 ### bottomNavigationBarTheme
 
-A theme for customizing the appearance and layout of [BottomNavigationBar] widgets.
+用于自定义 [BottomNavigationBar] 组件外观和布局的主题。
 
 ### bottomSheetTheme
 
-A theme for customizing the color, elevation, and shape of a bottom sheet.
+用于自定义底部工作表颜色、阴影高度和形状的主题。
 
 ### brightness
 
-no setter
-The overall theme brightness.
+无设置器
+整体主题的亮度。
 
-The default [TextStyle] color for the [textTheme] is black if the theme is constructed with [Brightness.light] and white if the theme is constructed with [Brightness.dark].
+如果主题使用 [Brightness.light] 构造，[textTheme] 的默认 [TextStyle] 颜色为黑色；如果使用 [Brightness.dark] 构造，则为白色。
 
 ### buttonBarTheme
 
-no setter
-A theme for customizing the appearance and layout of [ButtonBar] widgets.
+无设置器
+用于自定义 [ButtonBar] 组件外观和布局的主题。
 
 ### buttonTheme
 
-Defines the default configuration of button widgets, like [DropdownButton] and [ButtonBar].
+定义按钮组件（如 [DropdownButton] 和 [ButtonBar]）的默认配置。
 
 ### canvasColor
 
-The default color of [MaterialType.canvas] [Material].
+[MaterialType.canvas] 类型 [Material] 的默认颜色。
 
 ### cardColor
 
-The color of [Material] when it is used as a [Card].
+[Material] 用作 [Card] 时的颜色。
 
 ### cardTheme
 
-The colors and styles used to render [Card].
+用于渲染 [Card] 的颜色和样式。
 
-This is the value returned from [CardTheme.of].
+这是 [CardTheme.of] 返回的取值。
 
 ### carouselViewTheme
 
-A theme for customizing the appearance and layout of [CarouselView] widgets.
+用于自定义 [CarouselView] 组件外观和布局的主题。
 
 ### checkboxTheme
 
-A theme for customizing the appearance and layout of [Checkbox] widgets.
+用于自定义 [Checkbox] 组件外观和布局的主题。
 
 ### chipTheme
 
-The colors and styles used to render [Chip]s.
+用于渲染 [Chip] 的颜色和样式。
 
-This is the value returned from [ChipTheme.of].
+这是 [ChipTheme.of] 返回的取值。
 
 ### colorScheme
 
 {@macro material_ui.color_scheme.ColorScheme}
 
-This property was added much later than the theme's set of highly specific colors, like [cardColor], [canvasColor] etc. New components can be defined exclusively in terms of [colorScheme]. Existing components will gradually migrate to it, to the extent that is possible without significant backwards compatibility breaks.
+此属性比主题中那组高度具体的颜色（如 [cardColor]、[canvasColor] 等）添加得晚得多。新组件可以完全基于 [colorScheme] 定义。现有组件将逐步迁移到它，只要迁移过程不会造成重大的向后兼容性破坏。
 
 ### cupertinoOverrideTheme
 
-Components of the [CupertinoThemeData] to override from the Material [ThemeData] adaptation.
+从 Material [ThemeData] 适配而来的 [CupertinoThemeData] 中，需要覆盖的组成部分。
 
-By default, [cupertinoOverrideTheme] is null and Cupertino widgets descendant to the Material [Theme] will adhere to a [CupertinoTheme] derived from the Material [ThemeData]. e.g. [ThemeData]'s [ColorScheme] will also inform the [CupertinoThemeData]'s `primaryColor` etc.
+默认情况下，[cupertinoOverrideTheme] 为 null，Material [Theme] 的 Cupertino 后代组件会遵循一个由 Material [ThemeData] 派生而来的 [CupertinoTheme]。例如，[ThemeData] 的 [ColorScheme] 也会影响 [CupertinoThemeData] 的 `primaryColor` 等属性。
 
-This cascading effect for individual attributes of the [CupertinoThemeData] can be overridden using attributes of this [cupertinoOverrideTheme].
+这种针对 [CupertinoThemeData] 各个属性的级联效果，可以使用此 [cupertinoOverrideTheme] 的属性来覆盖。
 
 ### dataTableTheme
 
-A theme for customizing the appearance and layout of [DataTable] widgets.
+用于自定义 [DataTable] 组件外观和布局的主题。
 
 ### datePickerTheme
 
-A theme for customizing the appearance and layout of [DatePickerDialog] widgets.
+用于自定义 [DatePickerDialog] 组件外观和布局的主题。
 
 ### dialogBackgroundColor
 
-The background color of [Dialog] elements.
+[Dialog] 元素的背景色。
 
 ### dialogTheme
 
-A theme for customizing the shape of a dialog.
+用于自定义对话框形状的主题。
 
 ### disabledColor
 
-The color used for widgets that are inoperative, regardless of their state. For example, a disabled checkbox (which may be checked or unchecked).
+用于不可操作组件的颜色，无论其处于何种状态。例如已禁用的复选框（无论其是选中还是未选中状态）。
 
 ### dividerColor
 
-The color of [Divider]s and [PopupMenuDivider]s, also used between [ListTile]s, between rows in [DataTable]s, and so forth.
+[Divider] 和 [PopupMenuDivider] 的颜色，也用于 [ListTile] 之间、[DataTable] 的行之间等场景。
 
-To create an appropriate [BorderSide] that uses this color, consider [Divider.createBorderSide].
+要创建使用此颜色的合适 [BorderSide]，可以考虑使用 [Divider.createBorderSide]。
 
 ### dividerTheme
 
-A theme for customizing the color, thickness, and indents of [Divider]s, [VerticalDivider]s, etc.
+用于自定义 [Divider]、[VerticalDivider] 等的颜色、粗细和缩进的主题。
 
 ### drawerTheme
 
-A theme for customizing the appearance and layout of [Drawer] widgets.
+用于自定义 [Drawer] 组件外观和布局的主题。
 
 ### dropdownMenuTheme
 
-A theme for customizing the appearance and layout of [DropdownMenu] widgets.
+用于自定义 [DropdownMenu] 组件外观和布局的主题。
 
 ### elevatedButtonTheme
 
-A theme for customizing the appearance and internal layout of [ElevatedButton]s.
+用于自定义 [ElevatedButton] 外观和内部布局的主题。
 
 ### expansionTileTheme
 
-A theme for customizing the visual properties of [ExpansionTile]s.
+用于自定义 [ExpansionTile] 视觉属性的主题。
 
 ### extensions
 
-Arbitrary additions to this theme.
+此主题的任意附加内容。
 
-To define extensions, pass an [Iterable] containing one or more [ThemeExtension] subclasses to [ThemeData.new] or [copyWith].
+要定义扩展，请向 [ThemeData.new] 或 [copyWith] 传入一个包含一个或多个 [ThemeExtension] 子类的 [Iterable]。
 
-To obtain an extension, use [extension].
+要获取某个扩展，请使用 [extension]。
 
 <callout-box>
 
-This sample shows how to create and use a subclass of [ThemeExtension] that defines two colors.
+此示例展示了如何创建并使用一个定义了两种颜色的 [ThemeExtension] 子类。
 
 {@macro material_ui.dartpad_guide}
 
@@ -532,335 +532,335 @@ This sample shows how to create and use a subclass of [ThemeExtension] that defi
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [extension], a convenience function for obtaining a specific extension.
+- [extension]，一个用于获取特定扩展的便捷函数。
 
 ### filledButtonTheme
 
-A theme for customizing the appearance and internal layout of [FilledButton]s.
+用于自定义 [FilledButton] 外观和内部布局的主题。
 
 ### floatingActionButtonTheme
 
-A theme for customizing the shape, elevation, and color of a [FloatingActionButton].
+用于自定义 [FloatingActionButton] 的形状、阴影高度和颜色的主题。
 
 ### focusColor
 
-The focus color used indicate that a component has the input focus.
+用于指示组件已获得输入焦点的焦点颜色。
 
 ### highlightColor
 
-The highlight color used during ink splash animations or to indicate an item in a menu is selected.
+墨水飞溅（ink splash）动画期间使用的高亮颜色，也用于指示菜单中的某一项已被选中。
 
 ### hintColor
 
-The color to use for hint text or placeholder text, e.g. in [TextField] fields.
+用于提示文本或占位文本（例如 [TextField] 中）的颜色。
 
 ### hoverColor
 
-The hover color used to indicate when a pointer is hovering over a component.
+用于指示指针正悬停在组件上的悬停颜色。
 
 ### iconButtonTheme
 
-A theme for customizing the appearance and internal layout of [IconButton]s.
+用于自定义 [IconButton] 外观和内部布局的主题。
 
 ### iconTheme
 
-An icon theme that contrasts with the card and canvas colors.
+一种与卡片和画布颜色形成对比的图标主题。
 
 ### indicatorColor
 
-The color of the selected tab indicator in a tab bar.
+标签栏中选中标签指示器的颜色。
 
 ### inputDecorationTheme
 
-The default [InputDecoration] values for [InputDecorator], [TextField], and [TextFormField] are based on this theme.
+[InputDecorator]、[TextField] 和 [TextFormField] 的默认 [InputDecoration] 取值基于此主题。
 
-See [InputDecoration.applyDefaults].
+参见 [InputDecoration.applyDefaults]。
 
 ### listTileTheme
 
-A theme for customizing the appearance of [ListTile] widgets.
+用于自定义 [ListTile] 组件外观的主题。
 
 ### materialTapTargetSize
 
-Configures the hit test size of certain Material widgets.
+配置某些 Material 组件的点击测试尺寸。
 
-Defaults to a [platform]-appropriate size: [MaterialTapTargetSize.padded] on mobile platforms, [MaterialTapTargetSize.shrinkWrap] on desktop platforms.
+默认使用与 [platform] 相匹配的尺寸：移动平台上为 [MaterialTapTargetSize.padded]，桌面平台上为 [MaterialTapTargetSize.shrinkWrap]。
 
 ### menuBarTheme
 
-A theme for customizing the color, shape, elevation, and other [MenuStyle] aspects of the menu bar created by the [MenuBar] widget.
+用于自定义 [MenuBar] 组件创建的菜单栏的颜色、形状、阴影高度及其他 [MenuStyle] 方面的主题。
 
 ### menuButtonTheme
 
-A theme for customizing the color, shape, elevation, and text style of cascading menu buttons created by [SubmenuButton] or [MenuItemButton].
+用于自定义 [SubmenuButton] 或 [MenuItemButton] 创建的级联菜单按钮的颜色、形状、阴影高度和文本样式的主题。
 
 ### menuTheme
 
-A theme for customizing the color, shape, elevation, and other [MenuStyle] attributes of menus created by the [SubmenuButton] widget.
+用于自定义 [SubmenuButton] 组件创建的菜单的颜色、形状、阴影高度及其他 [MenuStyle] 属性的主题。
 
 ### navigationBarTheme
 
-A theme for customizing the background color, text style, and icon themes of a [NavigationBar].
+用于自定义 [NavigationBar] 的背景色、文本样式和图标主题的主题。
 
 ### navigationDrawerTheme
 
-A theme for customizing the background color, text style, and icon themes of a [NavigationDrawer].
+用于自定义 [NavigationDrawer] 的背景色、文本样式和图标主题的主题。
 
 ### navigationRailTheme
 
-A theme for customizing the background color, elevation, text style, and icon themes of a [NavigationRail].
+用于自定义 [NavigationRail] 的背景色、阴影高度、文本样式和图标主题的主题。
 
 ### outlinedButtonTheme
 
-A theme for customizing the appearance and internal layout of [OutlinedButton]s.
+用于自定义 [OutlinedButton] 外观和内部布局的主题。
 
 ### pageTransitionsTheme
 
-Default [MaterialPageRoute] transitions per [TargetPlatform].
+针对每个 [TargetPlatform] 的默认 [MaterialPageRoute] 转场效果。
 
-[MaterialPageRoute.buildTransitions] delegates to a [platform] specific [PageTransitionsBuilder]. If a matching builder is not found, a builder whose platform is null is used.
+[MaterialPageRoute.buildTransitions] 会委托给特定于 [platform] 的 [PageTransitionsBuilder]。如果找不到匹配的构建器，将使用 platform 为 null 的构建器。
 
 ### platform
 
-The platform the material widgets should adapt to target.
+Material 组件应适配的目标平台。
 
-Defaults to the current platform, as exposed by [defaultTargetPlatform]. This should be used in order to style UI elements according to platform conventions.
+默认使用 [defaultTargetPlatform] 暴露的当前平台。应使用此属性根据平台惯例设置界面元素的样式。
 
-Widgets from the material library should use this getter (via [Theme.of]) to determine the current platform for the purpose of emulating the platform behavior (e.g. scrolling or haptic effects). Widgets and render objects at lower layers that try to emulate the underlying platform can depend on [defaultTargetPlatform] directly, or may require that the target platform be provided as an argument. The [dart:io.Platform] object should only be used directly when it's critical to actually know the current platform, without any overrides possible (for example, when a system API is about to be called).
+Material 库中的组件应通过 [Theme.of] 使用此 getter，以确定当前平台，从而模拟平台行为（例如滚动或触觉反馈效果）。试图模拟底层平台的更低层组件和渲染对象，可以直接依赖 [defaultTargetPlatform]，或者可能需要将目标平台作为参数提供。只有在确实需要准确了解当前平台、且不允许有任何覆盖时（例如即将调用某个系统 API 时），才应直接使用 [dart:io.Platform] 对象。
 
-In a test environment, the platform returned is [TargetPlatform.android] regardless of the host platform. (Android was chosen because the tests were originally written assuming Android-like behavior, and we added platform adaptations for other platforms later). Tests can check behavior for other platforms by setting the [platform] of the [Theme] explicitly to another [TargetPlatform] value, or by setting [debugDefaultTargetPlatformOverride].
+在测试环境中，无论宿主平台是什么，返回的平台都是 [TargetPlatform.android]。（之所以选择 Android，是因为最初编写测试时假定的是类 Android 行为，之后才为其他平台添加了适配。）测试可以通过将 [Theme] 的 [platform] 显式设置为另一个 [TargetPlatform] 取值，或设置 [debugDefaultTargetPlatformOverride] 来检查其他平台的行为。
 
-Determines the defaults for [typography] and [materialTapTargetSize].
+决定 [typography] 和 [materialTapTargetSize] 的默认值。
 
 ### popupMenuTheme
 
-A theme for customizing the color, shape, elevation, and text style of popup menus.
+用于自定义弹出菜单颜色、形状、阴影高度和文本样式的主题。
 
 ### primaryColor
 
-The background color for major parts of the app (toolbars, tab bars, etc)
+应用主要部分（工具栏、标签栏等）的背景色。
 
-The theme's [colorScheme] property contains [ColorScheme.primary], as well as a color that contrasts well with the primary color called [ColorScheme.onPrimary]. It might be simpler to just configure an app's visuals in terms of the theme's [colorScheme].
+主题的 [colorScheme] 属性包含 [ColorScheme.primary]，以及一个与主色形成良好对比、名为 [ColorScheme.onPrimary] 的颜色。基于主题的 [colorScheme] 来配置应用视觉效果可能会更简单。
 
 ### primaryColorDark
 
-A darker version of the [primaryColor].
+[primaryColor] 的深色版本。
 
 ### primaryColorLight
 
-A lighter version of the [primaryColor].
+[primaryColor] 的浅色版本。
 
 ### primaryIconTheme
 
-An icon theme that contrasts with the primary color.
+一种与主色形成对比的图标主题。
 
 ### primaryTextTheme
 
-A text theme that contrasts with the primary color.
+一种与主色形成对比的文本主题。
 
 ### progressIndicatorTheme
 
-A theme for customizing the appearance and layout of [ProgressIndicator] widgets.
+用于自定义 [ProgressIndicator] 组件外观和布局的主题。
 
 ### radioTheme
 
-A theme for customizing the appearance and layout of [Radio] widgets.
+用于自定义 [Radio] 组件外观和布局的主题。
 
 ### scaffoldBackgroundColor
 
-The default color of the [Material] that underlies the [Scaffold]. The background color for a typical material app or a page within the app.
+作为 [Scaffold] 底层的 [Material] 的默认颜色。通常是应用或应用内某个页面的背景色。
 
 ### scrollbarTheme
 
-A theme for customizing the colors, thickness, and shape of [Scrollbar]s.
+用于自定义 [Scrollbar] 的颜色、粗细和形状的主题。
 
 ### searchBarTheme
 
-A theme for customizing the appearance and layout of [SearchBar] widgets.
+用于自定义 [SearchBar] 组件外观和布局的主题。
 
 ### searchViewTheme
 
-A theme for customizing the appearance and layout of search views created by [SearchAnchor] widgets.
+用于自定义 [SearchAnchor] 组件创建的搜索视图外观和布局的主题。
 
 ### secondaryHeaderColor
 
-The color of the header of a [PaginatedDataTable] when there are selected rows.
+[PaginatedDataTable] 存在选中行时表头的颜色。
 
 ### segmentedButtonTheme
 
-A theme for customizing the appearance and layout of [SegmentedButton] widgets.
+用于自定义 [SegmentedButton] 组件外观和布局的主题。
 
 ### shadowColor
 
-The color that the [Material] widget uses to draw elevation shadows.
+[Material] 组件用于绘制阴影高度投影的颜色。
 
-Defaults to fully opaque black.
+默认为完全不透明的黑色。
 
-Shadows can be difficult to see in a dark theme, so the elevation of a surface should be rendered with an "overlay" in addition to the shadow. As the elevation of the component increases, the overlay increases in opacity. The [applyElevationOverlayColor] property turns the elevation overlay on or off for dark themes.
+在深色主题中，阴影可能很难看清，因此除了阴影之外，表面的阴影高度还应该通过"叠加层"来渲染。随着组件阴影高度的增加，叠加层的不透明度也会增加。[applyElevationOverlayColor] 属性用于为深色主题开启或关闭阴影高度叠加层。
 
 ### sliderTheme
 
-A theme for customizing the appearance and layout of [Slider] widgets.
+用于自定义 [Slider] 组件外观和布局的主题。
 
 ### snackBarTheme
 
-A theme for customizing colors, shape, elevation, and behavior of a [SnackBar].
+用于自定义 [SnackBar] 的颜色、形状、阴影高度和行为的主题。
 
 ### splashColor
 
-The color of ink splashes.
+墨水飞溅效果的颜色。
 
-See also:
+另请参阅：
 
-- [splashFactory], which defines the appearance of the splash.
+- [splashFactory]，定义了飞溅效果的外观。
 
 ### splashFactory
 
-Defines the appearance of ink splashes produces by [InkWell] and [InkResponse].
+定义 [InkWell] 和 [InkResponse] 产生的墨水飞溅效果的外观。
 
-See also:
+另请参阅：
 
-- [InkSplash.splashFactory], which defines the default splash.
-- [InkRipple.splashFactory], which defines a splash that spreads out more aggressively than the default.
-- [InkSparkle.splashFactory], which defines a more aggressive and organic splash with sparkle effects.
+- [InkSplash.splashFactory]，定义了默认的飞溅效果。
+- [InkRipple.splashFactory]，定义了一种比默认效果扩散更剧烈的飞溅效果。
+- [InkSparkle.splashFactory]，定义了一种更剧烈、更自然、带闪烁效果的飞溅效果。
 
 ### switchTheme
 
-A theme for customizing the appearance and layout of [Switch] widgets.
+用于自定义 [Switch] 组件外观和布局的主题。
 
 ### tabBarTheme
 
-A theme for customizing the size, shape, and color of the tab bar indicator.
+用于自定义标签栏指示器尺寸、形状和颜色的主题。
 
 ### textButtonTheme
 
-A theme for customizing the appearance and internal layout of [TextButton]s.
+用于自定义 [TextButton] 外观和内部布局的主题。
 
 ### textSelectionTheme
 
-A theme for customizing the appearance for text selection in [TextField] and [SelectableText] widgets.
+用于自定义 [TextField] 和 [SelectableText] 组件中文本选择外观的主题。
 
 ### textTheme
 
-Text with a color that contrasts with the card and canvas colors.
+一种与卡片和画布颜色形成对比的文本颜色。
 
 ### timePickerTheme
 
-A theme for customizing the appearance and layout of time picker widgets.
+用于自定义时间选择器组件外观和布局的主题。
 
 ### toggleButtonsTheme
 
-A theme for customizing the appearance and layout of [ToggleButtons] widgets.
+用于自定义 [ToggleButtons] 组件外观和布局的主题。
 
 ### tooltipTheme
 
-A theme for customizing the appearance and layout of [Tooltip] widgets.
+用于自定义 [Tooltip] 组件外观和布局的主题。
 
 ### typography
 
-The color and geometry [TextTheme] values used to configure [textTheme].
+用于配置 [textTheme] 的颜色和几何信息 [TextTheme] 取值。
 
-Defaults to a [platform]-appropriate typography.
+默认使用与 [platform] 相匹配的排版方式。
 
 ### unselectedWidgetColor
 
-The color used for widgets in their inactive (but enabled) state. For example, an unchecked checkbox. See also [disabledColor].
+用于组件处于未激活（但已启用）状态时的颜色。例如未选中的复选框。另请参阅 [disabledColor]。
 
 ### useMaterial3
 
-A temporary flag that can be used to opt-out of Material 3 features.
+一个临时标志，可用于选择退出 Material 3 特性。
 
-This flag is _true_ by default. If false, then components will continue to use the colors, typography and other features of Material 2.
+此标志默认为 _true_。如果为 false，组件将继续使用 Material 2 的颜色、排版和其他特性。
 
-In the long run this flag will be deprecated and eventually only Material 3 will be supported. We recommend that applications migrate to Material 3 as soon as that's practical. Until that migration is complete, this flag can be set to false.
+从长远来看，此标志最终会被弃用，届时将只支持 Material 3。我们建议应用尽快迁移到 Material 3。在迁移完成之前，可以将此标志设置为 false。
 
-## Defaults
+## 默认值
 
-If a [ThemeData] is _constructed_ with [useMaterial3] set to true, then some properties will get updated defaults. However, the [ThemeData.copyWith] method with [useMaterial3] set to true will _not_ change any of these properties in the resulting [ThemeData].
+如果在 _构造_ [ThemeData] 时将 [useMaterial3] 设置为 true，某些属性会获得更新后的默认值。但是，将 [useMaterial3] 设置为 true 调用 [ThemeData.copyWith] 方法时，_不会_ 改变生成的 [ThemeData] 中的这些属性。
 
 <style>table,td,th { border-collapse: collapse; padding: 0.45em; } td { border: 1px solid }</style>
 
 | Property | Material 3 default | Material 2 default | | :-------------- | :----------------------------- | :----------------------------- | | [colorScheme] | M3 baseline light color scheme | M2 baseline light color scheme | | [typography] | [Typography.material2021] | [Typography.material2014] | | [splashFactory] | [InkSparkle]* or [InkRipple] | [InkSplash] |
 
-\* if the target platform is Android and the app is not running on the web, otherwise it will fallback to [InkRipple].
+\* 如果目标平台是 Android 且应用未运行在 Web 上；否则会回退使用 [InkRipple]。
 
-If [brightness] is [Brightness.dark] then the default color scheme will be either the M3 baseline dark color scheme or the M2 baseline dark color scheme depending on [useMaterial3].
+如果 [brightness] 为 [Brightness.dark]，默认配色方案将根据 [useMaterial3] 的取值，为 M3 基线深色配色方案或 M2 基线深色配色方案。
 
-## Affected widgets
+## 受影响的组件
 
-This flag affects styles and components.
+此标志会影响样式和组件。
 
-### Styles
+### 样式
 
-- Color: [ColorScheme], [Material] (see table above)
-- Shape: (see components below)
-- Typography: [Typography] (see table above)
+- 颜色：[ColorScheme]、[Material]（见上表）
+- 形状：（见下方组件列表）
+- 排版：[Typography]（见上表）
 
-### Components
+### 组件
 
-- Badges: [Badge]
-- Bottom app bar: [BottomAppBar]
-- Bottom sheets: [BottomSheet]
-- Buttons
-- Common buttons: [ElevatedButton], [FilledButton], [FilledButton.tonal], [OutlinedButton], [TextButton]
-- FAB: [FloatingActionButton], [FloatingActionButton.extended]
-- Icon buttons: [IconButton], [IconButton.filled] (_new_), [IconButton.filledTonal], [IconButton.outlined]
-- Segmented buttons: [SegmentedButton] (replacing [ToggleButtons])
-- Cards: [Card]
-- Checkbox: [Checkbox], [CheckboxListTile]
-- Chips:
-- [ActionChip] (used for Assist and Suggestion chips),
-- [FilterChip], [ChoiceChip] (used for single selection filter chips),
+- 徽标：[Badge]
+- 底部应用栏：[BottomAppBar]
+- 底部工作表：[BottomSheet]
+- 按钮
+- 常用按钮：[ElevatedButton]、[FilledButton]、[FilledButton.tonal]、[OutlinedButton]、[TextButton]
+- 悬浮操作按钮：[FloatingActionButton]、[FloatingActionButton.extended]
+- 图标按钮：[IconButton]、[IconButton.filled]（_新增_）、[IconButton.filledTonal]、[IconButton.outlined]
+- 分段按钮：[SegmentedButton]（取代 [ToggleButtons]）
+- 卡片：[Card]
+- 复选框：[Checkbox]、[CheckboxListTile]
+- 纸片（Chip）：
+- [ActionChip]（用于辅助和建议类纸片），
+- [FilterChip]、[ChoiceChip]（用于单选过滤纸片），
 - [InputChip]
-- Date pickers: [showDatePicker], [showDateRangePicker], [DatePickerDialog], [DateRangePickerDialog], [InputDatePickerFormField]
-- Dialogs: [AlertDialog], [Dialog.fullscreen]
-- Divider: [Divider], [VerticalDivider]
-- Lists: [ListTile]
-- Menus: [MenuAnchor], [DropdownMenu], [MenuBar]
-- Navigation bar: [NavigationBar] (replacing [BottomNavigationBar])
-- Navigation drawer: [NavigationDrawer] (replacing [Drawer])
-- Navigation rail: [NavigationRail]
-- Progress indicators: [CircularProgressIndicator], [LinearProgressIndicator]
-- Radio button: [Radio], [RadioListTile]
-- Search: [SearchBar], [SearchAnchor],
-- Snack bar: [SnackBar]
-- Slider: [Slider], [RangeSlider]
-- Switch: [Switch], [SwitchListTile]
-- Tabs: [TabBar], [TabBar.secondary]
-- TextFields: [TextField] together with its [InputDecoration]
-- Time pickers: [showTimePicker], [TimePickerDialog]
-- Top app bar: [AppBar], [SliverAppBar], [SliverAppBar.medium], [SliverAppBar.large]
+- 日期选择器：[showDatePicker]、[showDateRangePicker]、[DatePickerDialog]、[DateRangePickerDialog]、[InputDatePickerFormField]
+- 对话框：[AlertDialog]、[Dialog.fullscreen]
+- 分割线：[Divider]、[VerticalDivider]
+- 列表：[ListTile]
+- 菜单：[MenuAnchor]、[DropdownMenu]、[MenuBar]
+- 导航栏：[NavigationBar]（取代 [BottomNavigationBar]）
+- 导航抽屉：[NavigationDrawer]（取代 [Drawer]）
+- 导航侧栏：[NavigationRail]
+- 进度指示器：[CircularProgressIndicator]、[LinearProgressIndicator]
+- 单选按钮：[Radio]、[RadioListTile]
+- 搜索：[SearchBar]、[SearchAnchor]，
+- Snack bar：[SnackBar]
+- 滑块：[Slider]、[RangeSlider]
+- 开关：[Switch]、[SwitchListTile]
+- 标签页：[TabBar]、[TabBar.secondary]
+- 文本框：[TextField] 及其 [InputDecoration]
+- 时间选择器：[showTimePicker]、[TimePickerDialog]
+- 顶部应用栏：[AppBar]、[SliverAppBar]、[SliverAppBar.medium]、[SliverAppBar.large]
 
-In addition, this flag enables features introduced in Android 12.
+此外，此标志还会启用 Android 12 中引入的特性。
 
-- Stretch overscroll: [MaterialScrollBehavior]
-- Ripple: `splashFactory` (see table above)
+- 拉伸过度滚动效果：[MaterialScrollBehavior]
+- 涟漪效果：`splashFactory`（见上表）
 
-See also:
+另请参阅：
 
-- [Material 3 specification](https://m3.material.io/).
+- [Material 3 规范](https://m3.material.io/)。
 
 ### visualDensity
 
-The density value for specifying the compactness of various UI components.
+用于指定各种界面组件紧凑程度的密度值。
 
 {@template material_ui.themedata.visualDensity}
-Density, in the context of a UI, is the vertical and horizontal "compactness" of the elements in the UI. It is unitless, since it means different things to different UI elements. For buttons, it affects the spacing around the centered label of the button. For lists, it affects the distance between baselines of entries in the list.
+在界面语境中，密度指的是界面元素在垂直和水平方向上的"紧凑程度"。它是无量纲的，因为对不同的界面元素来说其含义各不相同。对于按钮，它影响按钮居中标签周围的间距；对于列表，它影响列表条目基线之间的距离。
 
-Typically, density values are integral, but any value in range may be used. The range includes values from [VisualDensity.minimumDensity] (which is -4), to [VisualDensity.maximumDensity] (which is 4), inclusive, where negative values indicate a denser, more compact, UI, and positive values indicate a less dense, more expanded, UI. If a component doesn't support the value given, it will clamp to the nearest supported value.
+通常密度取值为整数，但也可以使用范围内的任意值。取值范围为 [VisualDensity.minimumDensity]（即 -4）到 [VisualDensity.maximumDensity]（即 4），包含两端；负值表示更密集、更紧凑的界面，正值表示更松散、更宽展的界面。如果某个组件不支持给定的取值，会将其钳制到最接近的受支持值。
 
-The default for visual densities is zero for both vertical and horizontal densities, which corresponds to the default visual density of components in the Material Design specification.
+垂直和水平密度的默认值均为零，对应 Material Design 规范中组件的默认视觉密度。
 
-As a rule of thumb, a change of 1 or -1 in density corresponds to 4 logical pixels. However, this is not a strict relationship since components interpret the density values appropriately for their needs.
+作为经验法则，密度每变化 1 或 -1，对应 4 个逻辑像素。但这并非严格的对应关系，因为各组件会根据自身需求适当地解读密度取值。
 
-A larger value translates to a spacing increase (less dense), and a smaller value translates to a spacing decrease (more dense).
+较大的值意味着间距增加（更松散），较小的值意味着间距减少（更紧凑）。
 
-In Material Design 3, the [visualDensity] does not override the default visual for the following components which are set to [VisualDensity.standard] for all platforms:
+在 Material Design 3 中，[visualDensity] 不会覆盖以下组件的默认视觉效果，这些组件在所有平台上都固定使用 [VisualDensity.standard]：
 
-- [IconButton] - To override the default value of [IconButton.visualDensity], use [ThemeData.iconButtonTheme] instead.
-- [Checkbox] - To override the default value of [Checkbox.visualDensity], use [ThemeData.checkboxTheme] instead.
+- [IconButton]——要覆盖 [IconButton.visualDensity] 的默认值，请改用 [ThemeData.iconButtonTheme]。
+- [Checkbox]——要覆盖 [Checkbox.visualDensity] 的默认值，请改用 [ThemeData.checkboxTheme]。
   {@endtemplate}
 
 ## 实例方法
@@ -975,9 +975,9 @@ ThemeData copyWith({
 })
 ```
 
-Creates a copy of this theme but with the given fields replaced with the new values.
+创建此主题的一份副本，并用给定的取值替换相应字段。
 
-The [brightness] value is applied to the [colorScheme].
+[brightness] 值会应用到 [colorScheme]。
 
 ### extension
 
@@ -985,11 +985,11 @@ The [brightness] value is applied to the [colorScheme].
 T? extension()
 ```
 
-Used to obtain a particular [ThemeExtension] from [extensions].
+用于从 [extensions] 中获取特定的 [ThemeExtension]。
 
-Obtain with `Theme.of(context).extension<MyThemeExtension>()`.
+使用 `Theme.of(context).extension<MyThemeExtension>()` 获取。
 
-See [extensions] for an interactive example.
+有关交互式示例，请参阅 [extensions]。
 
 ### getAdaptation
 
@@ -997,6 +997,6 @@ See [extensions] for an interactive example.
 Adaptation<T>? getAdaptation()
 ```
 
-Used to obtain a particular [Adaptation] from [adaptationMap].
+用于从 [adaptationMap] 中获取特定的 [Adaptation]。
 
-To get an adaptation, use `Theme.of(context).getAdaptation<MyAdaptation>()`.
+要获取某项适配，请使用 `Theme.of(context).getAdaptation<MyAdaptation>()`。

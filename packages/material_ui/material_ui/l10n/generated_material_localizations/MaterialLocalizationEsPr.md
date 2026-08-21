@@ -3,7 +3,7 @@ title: MaterialLocalizationEsPr
 slug: MaterialLocalizationEsPr-class
 ---
 
-The translations for Spanish Castilian, as used in Puerto Rico (`es_PR`).
+西班牙语（卡斯蒂利亚语，波多黎各使用）（`es_PR`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEsPr({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian, as used in Puerto Rico.
+创建西班牙语（卡斯蒂利亚语，波多黎各使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

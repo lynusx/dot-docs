@@ -3,15 +3,15 @@ title: CheckedPopupMenuItem
 slug: CheckedPopupMenuItem-class
 ---
 
-An item with a checkmark in a Material Design popup menu.
+Material Design 弹出菜单中带对勾标记的一个菜单项。
 
-To show a popup menu, use the [showMenu] function. To create a button that shows a popup menu, consider using [PopupMenuButton].
+要显示弹出菜单，请使用 [showMenu] 函数。要创建一个可以显示弹出菜单的按钮，可以考虑使用 [PopupMenuButton]。
 
-A [CheckedPopupMenuItem] is kMinInteractiveDimension pixels high, which matches the default minimum height of a [PopupMenuItem]. The horizontal layout uses [ListTile]; the checkmark is an [Icons.done] icon, shown in the [ListTile.leading] position.
+[CheckedPopupMenuItem] 高 kMinInteractiveDimension 像素，与 [PopupMenuItem] 的默认最小高度相同。其水平布局使用 [ListTile]；对勾标记是一个 [Icons.done] 图标，显示在 [ListTile.leading] 位置。
 
 <callout-box>
 
-Suppose a `Commands` enum exists that lists the possible commands from a particular popup menu, including `Commands.heroAndScholar` and `Commands.hurricaneCame`, and further suppose that there is a `_heroAndScholar` member field which is a boolean. The example below shows a menu with one menu item with a checkmark that can toggle the boolean, and one menu item without a checkmark for selecting the second option. (It also shows a divider placed between the two menu items.)
+假设存在一个 `Commands` 枚举，列出了某个弹出菜单中可能出现的命令，包括 `Commands.heroAndScholar` 和 `Commands.hurricaneCame`；并进一步假设存在一个布尔类型的成员字段 `_heroAndScholar`。下面的示例展示了一个菜单，其中一个菜单项带有对勾标记，可以切换该布尔值；另一个菜单项不带对勾标记，用于选择第二个选项。（示例中还展示了在这两个菜单项之间放置了一条分隔线。）
 
 ```dart
 PopupMenuButton<Commands>(
@@ -43,14 +43,14 @@ PopupMenuButton<Commands>(
 
 </callout-box>
 
-In particular, observe how the second menu item uses a [ListTile] with a blank [Icon] in the [ListTile.leading] position to get the same alignment as the item with the checkmark.
+需要特别注意第二个菜单项是如何使用带有空白 [Icon] 的 [ListTile]（位于 [ListTile.leading] 位置）来实现与带对勾标记的菜单项相同的对齐效果的。
 
-See also:
+另请参阅：
 
-- [PopupMenuItem], a popup menu entry for picking a command (as opposed to toggling a value).
-- [PopupMenuDivider], a popup menu entry that is just a horizontal line.
-- [showMenu], a method to dynamically show a popup menu at a given location.
-- [PopupMenuButton], an [IconButton] that automatically shows a menu when it is tapped.
+- [PopupMenuItem]，用于选取命令（而非切换某个值）的弹出菜单条目。
+- [PopupMenuDivider]，仅为一条水平线的弹出菜单条目。
+- [showMenu]，在给定位置动态显示弹出菜单的方法。
+- [PopupMenuButton]，点击后会自动显示菜单的 [IconButton]。
 
 ## 构造函数
 
@@ -71,28 +71,28 @@ const CheckedPopupMenuItem({
 })
 ```
 
-Creates a popup menu item with a checkmark.
+创建一个带对勾标记的弹出菜单项。
 
-By default, the menu item is [enabled] but unchecked. To mark the item as checked, set [checked] to true.
+默认情况下，该菜单项处于 [enabled] 状态但未选中。要将该项标记为已选中，请将 [checked] 设置为 true。
 
 ## 实例属性
 
 ### checked
 
-Whether to display a checkmark next to the menu item.
+是否在菜单项旁边显示对勾标记。
 
-Defaults to false.
+默认为 false。
 
-When true, an [Icons.done] checkmark is displayed.
+为 true 时，会显示一个 [Icons.done] 对勾标记。
 
-When this popup menu item is selected, the checkmark will fade in or out as appropriate to represent the implied new state.
+选中此弹出菜单项时，对勾标记会相应地淡入或淡出，以表示隐含的新状态。
 
 ### child
 
 override
 no setter
-The widget below this widget in the tree.
+此组件在组件树中下方的子组件。
 
-Typically a [Text]. An appropriate [DefaultTextStyle] is put in scope for the child. The text should be short enough that it won't wrap.
+通常为 [Text]。系统会为子组件提供合适的 [DefaultTextStyle] 作用域。文本应足够短，以避免换行。
 
-This widget is placed in the [ListTile.title] slot of a [ListTile] whose [ListTile.leading] slot is an [Icons.done] icon.
+此组件被放置在 [ListTile] 的 [ListTile.title] 插槽中，该 [ListTile] 的 [ListTile.leading] 插槽为 [Icons.done] 图标。

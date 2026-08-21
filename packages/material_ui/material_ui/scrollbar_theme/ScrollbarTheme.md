@@ -3,15 +3,15 @@ title: ScrollbarTheme
 slug: ScrollbarTheme-class
 ---
 
-Applies a scrollbar theme to descendant [Scrollbar] widgets.
+将滚动条主题应用于后代 [Scrollbar] 组件。
 
-Descendant widgets obtain the current theme's [ScrollbarThemeData] using [ScrollbarTheme.of]. When a widget uses [ScrollbarTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [ScrollbarTheme.of] 获取当前主题的 [ScrollbarThemeData]。当某个组件使用 [ScrollbarTheme.of] 时，主题后续变化会自动触发该组件重建。
 
-A scrollbar theme can be specified as part of the overall Material theme using [ThemeData.scrollbarTheme].
+可以使用 [ThemeData.scrollbarTheme] 将滚动条主题指定为整体 Material 主题的一部分。
 
-See also:
+另请参阅：
 
-- [ScrollbarThemeData], which describes the configuration of a scrollbar theme.
+- [ScrollbarThemeData]，描述滚动条主题配置的类。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ const ScrollbarTheme({
 })
 ```
 
-Constructs a scrollbar theme that configures all descendant [Scrollbar] widgets.
+构造一个滚动条主题，用于配置所有后代 [Scrollbar] 组件。
 
 ## 静态方法
 
@@ -35,9 +35,9 @@ Constructs a scrollbar theme that configures all descendant [Scrollbar] widgets.
 ScrollbarThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [ScrollbarTheme] ancestor. If there is no ancestor, it returns [ThemeData.scrollbarTheme].
+返回最近的 [ScrollbarTheme] 祖先的配置 [data]。如果没有祖先，则返回 [ThemeData.scrollbarTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ScrollbarThemeData theme = ScrollbarTheme.of(context);
@@ -47,4 +47,4 @@ ScrollbarThemeData theme = ScrollbarTheme.of(context);
 
 ### data
 
-The properties used for all descendant [Scrollbar] widgets.
+用于所有后代 [Scrollbar] 组件的属性。

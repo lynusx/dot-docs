@@ -3,9 +3,9 @@ title: MaterialBannerTheme
 slug: MaterialBannerTheme-class
 ---
 
-An inherited widget that defines the configuration for [MaterialBanner]s in this widget's subtree.
+一个继承组件（inherited widget），用于为其组件子树中的 [MaterialBanner] 定义配置。
 
-Values specified here are used for [MaterialBanner] properties that are not given an explicit non-null value.
+此处指定的值会用于那些未显式赋予非空值的 [MaterialBanner] 属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const MaterialBannerTheme({
 })
 ```
 
-Creates a banner theme that controls the configurations for [MaterialBanner]s in its widget subtree.
+创建一个 banner 主题，用于控制其组件子树中 [MaterialBanner] 的配置。
 
 ## 静态方法
 
@@ -29,11 +29,11 @@ Creates a banner theme that controls the configurations for [MaterialBanner]s in
 MaterialBannerThemeData of(BuildContext context)
 ```
 
-The closest instance of this class's [data] value that encloses the given context.
+包含给定上下文（context）的、距离最近的此类实例的 [data] 值。
 
-If there is no ancestor, it returns [ThemeData.bannerTheme]. Applications can assume that the returned value will not be null.
+如果不存在祖先节点，则返回 [ThemeData.bannerTheme]。应用程序可以假定返回值不为空。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 MaterialBannerThemeData theme = MaterialBannerTheme.of(context);
@@ -43,4 +43,5 @@ MaterialBannerThemeData theme = MaterialBannerTheme.of(context);
 
 ### data
 
-The properties for descendant [MaterialBanner] widgets.
+后代 [MaterialBanner] 组件的属性。
+</content>

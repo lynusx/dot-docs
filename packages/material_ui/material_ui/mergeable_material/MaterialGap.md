@@ -3,9 +3,9 @@ title: MaterialGap
 slug: MaterialGap-class
 ---
 
-A class that represents a gap within [MergeableMaterial].
+一个表示 [MergeableMaterial] 内部间隙的类。
 
-All [MaterialGap] objects need a [LocalKey].
+所有 [MaterialGap] 对象都需要一个 [LocalKey]。
 
 ## 构造函数
 
@@ -15,10 +15,10 @@ All [MaterialGap] objects need a [LocalKey].
 const MaterialGap({required LocalKey key, double size = 16.0})
 ```
 
-Creates a Material gap with a given size.
+创建一个具有给定大小的 Material 间隙。
 
 ## 实例属性
 
 ### size
 
-The main axis extent of this gap. For example, if the [MergeableMaterial] is vertical, then this is the height of the gap.
+此间隙在主轴方向上的范围。例如，如果 [MergeableMaterial] 是垂直方向的，则此值为间隙的高度。

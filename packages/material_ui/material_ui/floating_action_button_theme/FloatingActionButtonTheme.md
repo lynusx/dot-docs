@@ -3,9 +3,9 @@ title: FloatingActionButtonTheme
 slug: FloatingActionButtonTheme-class
 ---
 
-An inherited widget that defines the configuration for [FloatingActionButton]s in this widget's subtree.
+一个继承组件（InheritedWidget），用于为该组件子树中的 [FloatingActionButton] 定义配置。
 
-Values specified here are used for [FloatingActionButton] properties that are not given an explicit non-null value.
+此处指定的值将用于 [FloatingActionButton] 中未被显式赋予非空值的属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const FloatingActionButtonTheme({
 })
 ```
 
-Creates a floating action button theme that controls the configurations for [FloatingActionButton]s in its widget subtree.
+创建一个悬浮操作按钮主题，用于控制该组件子树中 [FloatingActionButton] 的配置。
 
 ## 静态方法
 
@@ -29,11 +29,11 @@ Creates a floating action button theme that controls the configurations for [Flo
 FloatingActionButtonThemeData of(BuildContext context)
 ```
 
-The closest instance of this class's [data] value that encloses the given context.
+返回距离给定 context 最近的此类实例中的 [data] 值。
 
-If there is no ancestor, it returns [ThemeData.floatingActionButtonTheme]. Applications can assume that the returned value will not be null.
+如果没有祖先节点，则返回 [ThemeData.floatingActionButtonTheme]。应用程序可以认为返回值不会为 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 FloatingActionButtonThemeData theme = FloatingActionButtonTheme.of(context);
@@ -43,4 +43,4 @@ FloatingActionButtonThemeData theme = FloatingActionButtonTheme.of(context);
 
 ### data
 
-The properties for descendant [FloatingActionButton] widgets.
+后代 [FloatingActionButton] 组件的属性。

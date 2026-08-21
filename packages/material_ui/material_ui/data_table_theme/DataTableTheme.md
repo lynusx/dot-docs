@@ -3,15 +3,15 @@ title: DataTableTheme
 slug: DataTableTheme-class
 ---
 
-Applies a data table theme to descendant [DataTable] widgets.
+将数据表格主题应用于后代 [DataTable] 组件。
 
-Descendant widgets obtain the current theme's [DataTableTheme] object using [DataTableTheme.of]. When a widget uses [DataTableTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [DataTableTheme.of] 获取当前主题的 [DataTableTheme] 对象。当某个组件使用 [DataTableTheme.of] 时，若主题后续发生变化，该组件会自动重建。
 
-A data table theme can be specified as part of the overall Material theme using [ThemeData.dataTableTheme].
+可以通过 [ThemeData.dataTableTheme] 将数据表格主题指定为整体 Material 主题的一部分。
 
-See also:
+另请参阅：
 
-- [DataTableThemeData], which describes the actual configuration of a data table theme.
+- [DataTableThemeData]，用于描述数据表格主题的实际配置。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ const DataTableTheme({
 })
 ```
 
-Constructs a data table theme that configures all descendant [DataTable] widgets.
+构造一个数据表格主题，用于配置所有后代 [DataTable] 组件。
 
 ## 静态方法
 
@@ -35,9 +35,9 @@ Constructs a data table theme that configures all descendant [DataTable] widgets
 DataTableThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [DataTableTheme] ancestor. If there is no ancestor, it returns [ThemeData.dataTableTheme]. Applications can assume that the returned value will not be null.
+返回最近的 [DataTableTheme] 祖先中的配置数据 [data]。如果不存在这样的祖先，则返回 [ThemeData.dataTableTheme]。应用程序可以认为返回值不会为空。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DataTableThemeData theme = DataTableTheme.of(context);
@@ -47,4 +47,4 @@ DataTableThemeData theme = DataTableTheme.of(context);
 
 ### data
 
-The properties used for all descendant [DataTable] widgets.
+用于所有后代 [DataTable] 组件的属性。

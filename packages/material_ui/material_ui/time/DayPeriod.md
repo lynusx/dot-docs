@@ -3,14 +3,14 @@ title: DayPeriod
 slug: DayPeriod-enum
 ---
 
-Whether the [TimeOfDay] is before or after noon.
+表示 [TimeOfDay] 是在正午之前还是之后。
 
 ## 枚举值
 
 ### am
 
-Ante meridiem (before noon).
+上午（正午之前）。
 
 ### pm
 
-Post meridiem (after noon).
+下午（正午之后）。

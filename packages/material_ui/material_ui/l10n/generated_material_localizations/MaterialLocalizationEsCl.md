@@ -3,7 +3,7 @@ title: MaterialLocalizationEsCl
 slug: MaterialLocalizationEsCl-class
 ---
 
-The translations for Spanish Castilian, as used in Chile (`es_CL`).
+西班牙语（卡斯蒂利亚语，智利使用）（`es_CL`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEsCl({
 })
 ```
 
-Create an instance of the translation bundle for Spanish Castilian, as used in Chile.
+创建西班牙语（卡斯蒂利亚语，智利使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

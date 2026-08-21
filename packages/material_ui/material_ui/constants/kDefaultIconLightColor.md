@@ -3,4 +3,4 @@ title: kDefaultIconLightColor
 slug: kDefaultIconLightColor-variable
 ---
 
-The default color for [ThemeData.iconTheme] when [ThemeData.brightness] is [Brightness.dark]. This color is used in [IconButton] to detect whether [IconTheme.of(context).color] is the same as the default color of [ThemeData.iconTheme].
+当 [ThemeData.brightness] 为 [Brightness.dark] 时，[ThemeData.iconTheme] 的默认颜色。此颜色在 [IconButton] 中用于检测 [IconTheme.of(context).color] 是否与 [ThemeData.iconTheme] 的默认颜色相同。

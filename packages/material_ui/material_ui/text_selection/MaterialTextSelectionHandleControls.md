@@ -3,6 +3,6 @@ title: MaterialTextSelectionHandleControls
 slug: MaterialTextSelectionHandleControls-class
 ---
 
-Android Material styled text selection handle controls.
+Android Material 风格的文本选择手柄控件。
 
-Specifically does not manage the toolbar, which is left to [EditableText.contextMenuBuilder].
+此类特意不管理工具栏，工具栏交由 [EditableText.contextMenuBuilder] 处理。

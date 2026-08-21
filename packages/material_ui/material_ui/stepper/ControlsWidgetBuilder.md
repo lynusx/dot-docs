@@ -8,10 +8,10 @@ typedef ControlsWidgetBuilder =
     Widget Function(BuildContext context, ControlsDetails details)
 ```
 
-A builder that creates a widget given the two callbacks `onStepContinue` and `onStepCancel`.
+根据 `onStepContinue` 和 `onStepCancel` 这两个回调创建一个组件的构建器。
 
-Used by [Stepper.controlsBuilder].
+由 [Stepper.controlsBuilder] 使用。
 
-See also:
+另请参阅：
 
-- [WidgetBuilder], which is similar but only takes a [BuildContext].
+- [WidgetBuilder]，与它类似，但只接受一个 [BuildContext]。

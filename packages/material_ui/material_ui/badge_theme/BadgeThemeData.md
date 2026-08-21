@@ -3,17 +3,17 @@ title: BadgeThemeData
 slug: BadgeThemeData-class
 ---
 
-Overrides the default properties values for descendant [Badge] widgets.
+覆盖后代 [Badge] 组件的默认属性值。
 
-Descendant widgets obtain the current [BadgeThemeData] object using [BadgeTheme.of]. Instances of [BadgeThemeData] can be customized with [BadgeThemeData.copyWith].
+后代组件通过 [BadgeTheme.of] 获取当前的 [BadgeThemeData] 对象。可以使用 [BadgeThemeData.copyWith] 自定义 [BadgeThemeData] 实例。
 
-Typically a [BadgeThemeData] is specified as part of the overall [Theme] with [ThemeData.badgeTheme].
+通常，[BadgeThemeData] 会作为整体 [Theme] 的一部分，通过 [ThemeData.badgeTheme] 指定。
 
-All [BadgeThemeData] properties are `null` by default. When null, the [Badge] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults.
+[BadgeThemeData] 的所有属性默认均为 `null`。当属性为 null 时，如果 [ThemeData] 中存在相应的值，[Badge] 会使用该值，否则会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -32,7 +32,7 @@ const BadgeThemeData({
 })
 ```
 
-Creates the set of color, style, and size properties used to configure [Badge].
+创建一组用于配置 [Badge] 的颜色、样式和尺寸属性。
 
 ## 静态方法
 
@@ -42,41 +42,41 @@ Creates the set of color, style, and size properties used to configure [Badge].
 BadgeThemeData lerp(BadgeThemeData? a, BadgeThemeData? b, double t)
 ```
 
-Linearly interpolate between two [Badge] themes.
+在两个 [Badge] 主题之间进行线性插值。
 
 ## 实例属性
 
 ### alignment
 
-Overrides the default value for [Badge.alignment].
+覆盖 [Badge.alignment] 的默认值。
 
 ### backgroundColor
 
-Overrides the default value for [Badge.backgroundColor].
+覆盖 [Badge.backgroundColor] 的默认值。
 
 ### largeSize
 
-Overrides the default value for [Badge.largeSize].
+覆盖 [Badge.largeSize] 的默认值。
 
 ### offset
 
-Overrides the default value for [Badge.offset].
+覆盖 [Badge.offset] 的默认值。
 
 ### padding
 
-Overrides the default value for [Badge.padding].
+覆盖 [Badge.padding] 的默认值。
 
 ### smallSize
 
-Overrides the default value for [Badge.smallSize].
+覆盖 [Badge.smallSize] 的默认值。
 
 ### textColor
 
-Overrides the default value for [Badge.textColor].
+覆盖 [Badge.textColor] 的默认值。
 
 ### textStyle
 
-Overrides the default value for [Badge.textStyle].
+覆盖 [Badge.textStyle] 的默认值。
 
 ## 实例方法
 
@@ -95,4 +95,4 @@ BadgeThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。

@@ -3,13 +3,13 @@ title: SpellCheckSuggestionsToolbar
 slug: SpellCheckSuggestionsToolbar-class
 ---
 
-The default spell check suggestions toolbar for Android.
+Android 平台默认的拼写检查建议工具栏。
 
-Tries to position itself below the [anchor], but if it doesn't fit, then it readjusts to fit above bottom view insets.
+会尝试将自身定位在 [anchor] 下方，但如果放不下，就会重新调整位置以适配底部视图内边距之上的空间。
 
-See also:
+另请参阅：
 
-- [CupertinoSpellCheckSuggestionsToolbar], which is similar but builds an iOS-style spell check toolbar.
+- [CupertinoSpellCheckSuggestionsToolbar]，与此类似，但构建的是 iOS 风格的拼写检查工具栏。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ const SpellCheckSuggestionsToolbar({
 })
 ```
 
-Constructs a [SpellCheckSuggestionsToolbar].
+构造一个 [SpellCheckSuggestionsToolbar]。
 
-[buttonItems] must not contain more than four items, generally three suggestions and one delete button.
+[buttonItems] 不得包含超过四个条目，通常是三条建议加一个删除按钮。
 
 ### editableText
 
@@ -36,11 +36,11 @@ SpellCheckSuggestionsToolbar.editableText({
 })
 ```
 
-Constructs a [SpellCheckSuggestionsToolbar] with the default children for an [EditableText].
+构造一个带有 [EditableText] 默认子组件的 [SpellCheckSuggestionsToolbar]。
 
-See also:
+另请参阅：
 
-- [CupertinoSpellCheckSuggestionsToolbar.editableText], which is similar but builds an iOS-style toolbar.
+- [CupertinoSpellCheckSuggestionsToolbar.editableText]，与此类似，但构建的是 iOS 风格的工具栏。
 
 ## 静态方法
 
@@ -52,7 +52,7 @@ List<ContextMenuButtonItem>? buildButtonItems(
 )
 ```
 
-Builds the button items for the toolbar based on the available spell check suggestions.
+根据可用的拼写检查建议，为工具栏构建按钮条目。
 
 ### getToolbarAnchor
 
@@ -60,23 +60,23 @@ Builds the button items for the toolbar based on the available spell check sugge
 Offset getToolbarAnchor(TextSelectionToolbarAnchors anchors)
 ```
 
-Determines the Offset that the toolbar will be anchored to.
+确定工具栏将锚定到的 Offset。
 
 ## 实例属性
 
 ### anchor
 
 {@template material_ui.SpellCheckSuggestionsToolbar.anchor}
-The focal point below which the toolbar attempts to position itself.
+工具栏会尝试将自身定位在该焦点下方。
 {@endtemplate}
 
 ### buttonItems
 
-The [ContextMenuButtonItem]s that will be turned into the correct button widgets and displayed in the spell check suggestions toolbar.
+将被转换为对应按钮组件、并显示在拼写检查建议工具栏中的 [ContextMenuButtonItem] 列表。
 
-Must not contain more than four items, typically three suggestions and a delete button.
+不得包含超过四个条目，通常是三条建议加一个删除按钮。
 
-See also:
+另请参阅：
 
-- [AdaptiveTextSelectionToolbar.buttonItems], the list of [ContextMenuButtonItem]s that are used to build the buttons of the text selection toolbar.
-- [CupertinoSpellCheckSuggestionsToolbar.buttonItems], the list of [ContextMenuButtonItem]s used to build the Cupertino style spell check suggestions toolbar.
+- [AdaptiveTextSelectionToolbar.buttonItems]，用于构建文本选择工具栏按钮的 [ContextMenuButtonItem] 列表。
+- [CupertinoSpellCheckSuggestionsToolbar.buttonItems]，用于构建 Cupertino 风格拼写检查建议工具栏的 [ContextMenuButtonItem] 列表。

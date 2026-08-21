@@ -3,6 +3,6 @@ title: iOSHorizontalOffset
 slug: iOSHorizontalOffset-variable
 ---
 
-An eyeballed value that moves the cursor slightly left of where it is rendered for text on Android so its positioning more accurately matches the native iOS text cursor positioning.
+这是一个凭经验估算的值，用于把光标从其在 Android 上文本渲染位置向左略微移动，使其位置更接近原生 iOS 文本光标的定位效果。
 
-This value is in device pixels, not logical pixels as is typically used throughout the codebase.
+此值以设备像素为单位，而不是代码库中通常使用的逻辑像素。

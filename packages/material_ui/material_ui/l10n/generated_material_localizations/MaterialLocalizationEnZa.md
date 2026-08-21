@@ -3,7 +3,7 @@ title: MaterialLocalizationEnZa
 slug: MaterialLocalizationEnZa-class
 ---
 
-The translations for English, as used in South Africa (`en_ZA`).
+英语（南非使用）（`en_ZA`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEnZa({
 })
 ```
 
-Create an instance of the translation bundle for English, as used in South Africa.
+创建英语（南非使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

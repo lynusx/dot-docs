@@ -7,6 +7,6 @@ slug: BottomSheetDragStartHandler-typedef
 typedef BottomSheetDragStartHandler = void Function(DragStartDetails details)
 ```
 
-A callback for when the user begins dragging the bottom sheet.
+用户开始拖动底部工作表时触发的回调。
 
-Used by [BottomSheet.onDragStart].
+由 [BottomSheet.onDragStart] 使用。

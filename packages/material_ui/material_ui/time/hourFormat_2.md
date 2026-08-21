@@ -7,4 +7,4 @@ slug: hourFormat-function
 HourFormat hourFormat({required TimeOfDayFormat of})
 ```
 
-The [HourFormat] used for the given [TimeOfDayFormat].
+给定 [TimeOfDayFormat] 所使用的 [HourFormat]。

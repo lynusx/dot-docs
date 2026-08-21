@@ -3,25 +3,25 @@ title: SwitchListTile
 slug: SwitchListTile-class
 ---
 
-A [ListTile] with a [Switch]. In other words, a switch with a label.
+一个带有 [Switch] 的 [ListTile]。换言之，即一个带标签的开关。
 
-Learn more about [SwitchListTile] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=0igIjvtEWNU).
+要了解更多关于 [SwitchListTile] 的信息，请参阅 [Flutter YouTube 频道](https://www.youtube.com/watch?v=0igIjvtEWNU)。
 
-The entire list tile is interactive: tapping anywhere in the tile toggles the switch. Tapping and dragging the [Switch] also triggers the [onChanged] callback.
+整个列表条目都是可交互的：点按条目内任意位置都会切换该开关。点按并拖动 [Switch] 同样会触发 [onChanged] 回调。
 
-To ensure that [onChanged] correctly triggers, the state passed into [value] must be properly managed. This is typically done by invoking [State.setState] in [onChanged] to toggle the state value.
+要确保 [onChanged] 能正确触发，必须妥善管理传入 [value] 的状态。通常做法是在 [onChanged] 中调用 [State.setState] 来切换该状态值。
 
-The [value], [onChanged], [activeThumbColor], [activeThumbImage], and [inactiveThumbImage] properties of this widget are identical to the similarly-named properties on the [Switch] widget.
+该组件的 [value]、[onChanged]、[activeThumbColor]、[activeThumbImage] 和 [inactiveThumbImage] 属性，与 [Switch] 组件上同名属性完全相同。
 
-The [title], [subtitle], [isThreeLine], and [dense] properties are like those of the same name on [ListTile].
+该组件的 [title]、[subtitle]、[isThreeLine] 和 [dense] 属性，与 [ListTile] 上的同名属性类似。
 
-The [selected] property on this widget is similar to the [ListTile.selected] property. This tile's [activeThumbColor] is used for the selected item's text color, or the theme's [SwitchThemeData.overlayColor] if [activeThumbColor] is null.
+该组件的 [selected] 属性与 [ListTile.selected] 属性类似。该条目的 [activeThumbColor] 会用作被选中条目的文本颜色；如果 [activeThumbColor] 为 null，则使用主题的 [SwitchThemeData.overlayColor]。
 
-This widget does not coordinate the [selected] state and the [value]; to have the list tile appear selected when the switch button is on, use the same value for both.
+该组件不会自动协调 [selected] 状态与 [value]；要让该列表条目在开关打开时显示为选中状态，需为两者传入相同的值。
 
-The switch is shown on the right by default in left-to-right languages (i.e. in the [ListTile.trailing] slot) which can be changed using [controlAffinity]. The [secondary] widget is placed in the [ListTile.leading] slot.
+在从左到右的语言环境下，该开关默认显示在右侧（即位于 [ListTile.trailing] 插槽中），可通过 [controlAffinity] 更改此设置。[secondary] 组件则放置在 [ListTile.leading] 插槽中。
 
-This widget requires a [Material] widget ancestor in the tree to paint itself on, which is typically provided by the app's [Scaffold]. The [tileColor], and [selectedTileColor] are not painted by the [SwitchListTile] itself but by the [Material] widget ancestor. In this case, one can wrap a [Material] widget around the [SwitchListTile], e.g.:
+该组件需要组件树中存在一个 [Material] 祖先组件才能在其上绘制自身，这通常由应用的 [Scaffold] 提供。[tileColor] 和 [selectedTileColor] 并非由 [SwitchListTile] 自身绘制，而是由 [Material] 祖先组件绘制。在这种情况下，可以在 [SwitchListTile] 外包裹一个 [Material] 组件，例如：
 
 <callout-box>
 
@@ -41,17 +41,17 @@ ColoredBox(
 
 </callout-box>
 
-## Performance considerations when wrapping [SwitchListTile] with [Material]
+## 用 [Material] 包裹 [SwitchListTile] 时的性能考量
 
-Wrapping a large number of [SwitchListTile]s individually with [Material]s is expensive. Consider only wrapping the [SwitchListTile]s that require it or include a common [Material] ancestor where possible.
+为大量 [SwitchListTile] 逐一包裹 [Material] 的开销很大。请考虑只为确实需要的 [SwitchListTile] 包裹 [Material]，或尽可能使用一个共同的 [Material] 祖先组件。
 
-To show the [SwitchListTile] as disabled, pass null as the [onChanged] callback.
+要将 [SwitchListTile] 显示为禁用状态，可将 [onChanged] 回调传入 null。
 
 <callout-box>
 
-![SwitchListTile sample](https://flutter.github.io/assets-for-api-docs/assets/material/switch_list_tile.png)
+![SwitchListTile 示例](https://flutter.github.io/assets-for-api-docs/assets/material/switch_list_tile.png)
 
-This widget shows a switch that, when toggled, changes the state of a [bool] member field called `_lights`.
+该组件展示了一个开关，切换时会改变名为 `_lights` 的 [bool] 成员字段的状态。
 
 {@macro material_ui.dartpad_guide}
 
@@ -61,7 +61,7 @@ This widget shows a switch that, when toggled, changes the state of a [bool] mem
 
 <callout-box>
 
-This sample demonstrates how [SwitchListTile] positions the switch widget relative to the text in different configurations.
+此示例演示了在不同配置下，[SwitchListTile] 如何相对于文本定位该开关组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -69,19 +69,19 @@ This sample demonstrates how [SwitchListTile] positions the switch widget relati
 
 </callout-box>
 
-## Semantics in SwitchListTile
+## SwitchListTile 中的语义化
 
-Since the entirety of the SwitchListTile is interactive, it should represent itself as a single interactive entity.
+由于整个 SwitchListTile 都是可交互的，它应该将自身表示为单一的可交互实体。
 
-To do so, a SwitchListTile widget wraps its children with a [MergeSemantics] widget. [MergeSemantics] will attempt to merge its descendant [Semantics] nodes into one node in the semantics tree. Therefore, SwitchListTile will throw an error if any of its children requires its own [Semantics] node.
+为此，SwitchListTile 组件会用一个 [MergeSemantics] 组件包裹其子组件。[MergeSemantics] 会尝试将其后代 [Semantics] 节点合并为语义树中的单个节点。因此，如果 SwitchListTile 的任何子组件需要自己独立的 [Semantics] 节点，都会抛出错误。
 
-For example, you cannot nest a [RichText] widget as a descendant of SwitchListTile. [RichText] has an embedded gesture recognizer that requires its own [Semantics] node, which directly conflicts with SwitchListTile's desire to merge all its descendants' semantic nodes into one. Therefore, it may be necessary to create a custom radio tile widget to accommodate similar use cases.
+例如，不能将 [RichText] 组件作为 SwitchListTile 的后代嵌套使用。[RichText] 内嵌了一个手势识别器，需要自己独立的 [Semantics] 节点，这与 SwitchListTile 希望将其所有后代的语义节点合并为一个的目标直接冲突。因此，对于类似的使用场景，可能需要创建自定义的单选条目组件来实现。
 
 <callout-box>
 
-![Switch list tile semantics sample](https://flutter.github.io/assets-for-api-docs/assets/material/switch_list_tile_semantics.png)
+![Switch list tile 语义化示例](https://flutter.github.io/assets-for-api-docs/assets/material/switch_list_tile_semantics.png)
 
-Here is an example of a custom labeled radio widget, called LinkedLabelRadio, that includes an interactive [RichText] widget that handles tap gestures.
+下面是一个名为 LinkedLabelRadio 的自定义带标签单选组件示例，它包含一个能够处理点按手势的可交互 [RichText] 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -89,15 +89,15 @@ Here is an example of a custom labeled radio widget, called LinkedLabelRadio, th
 
 </callout-box>
 
-## SwitchListTile isn't exactly what I want
+## SwitchListTile 不完全符合我的需求
 
-If the way SwitchListTile pads and positions its elements isn't quite what you're looking for, you can create custom labeled switch widgets by combining [Switch] with other widgets, such as [Text], [Padding] and [InkWell].
+如果 SwitchListTile 内边距和元素定位的方式不完全符合你的需求，可以将 [Switch] 与其他组件（如 [Text]、[Padding] 和 [InkWell]）组合，创建自定义的带标签开关组件。
 
 <callout-box>
 
-![Custom switch list tile sample](https://flutter.github.io/assets-for-api-docs/assets/material/switch_list_tile_custom.png)
+![自定义 switch list tile 示例](https://flutter.github.io/assets-for-api-docs/assets/material/switch_list_tile_custom.png)
 
-Here is an example of a custom LabeledSwitch widget, but you can easily make your own configurable widget.
+下面是一个自定义 LabeledSwitch 组件的示例，不过你也可以轻松制作自己的可配置组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -105,12 +105,12 @@ Here is an example of a custom LabeledSwitch widget, but you can easily make you
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ListTileTheme], which can be used to affect the style of list tiles, including switch list tiles.
-- [CheckboxListTile], a similar widget for checkboxes.
-- [RadioListTile], a similar widget for radio buttons.
-- [ListTile] and [Switch], the widgets from which this widget is made.
+- [ListTileTheme]，可用于影响列表条目（包括 switch list tile）的样式。
+- [CheckboxListTile]，用于复选框的类似组件。
+- [RadioListTile]，用于单选按钮的类似组件。
+- [ListTile] 和 [Switch]，构成该组件的两个基础组件。
 
 ## 构造函数
 
@@ -165,14 +165,14 @@ const SwitchListTile({
 })
 ```
 
-Creates a combination of a list tile and a switch.
+创建一个列表条目与开关的组合。
 
-The switch tile itself does not maintain any state. Instead, when the state of the switch changes, the widget calls the [onChanged] callback. Most widgets that use a switch will listen for the [onChanged] callback and rebuild the switch tile with a new [value] to update the visual appearance of the switch.
+该开关条目自身不维护任何状态。当开关的状态发生变化时，组件会调用 [onChanged] 回调。使用开关的大多数组件会监听 [onChanged] 回调，并使用新的 [value] 重建该开关条目以更新开关的外观。
 
-The following arguments are required:
+以下参数是必需的：
 
-- [value] determines whether this switch is on or off.
-- [onChanged] is called when the user toggles the switch on or off.
+- [value] 决定该开关是打开还是关闭。
+- [onChanged] 会在用户打开或关闭该开关时调用。
 
 ### adaptive
 
@@ -226,11 +226,11 @@ const SwitchListTile.adaptive({
 })
 ```
 
-Creates a Material [ListTile] with an adaptive [Switch], following Material design's [Cross-platform guidelines](https://material.io/design/platform-guidance/cross-platform-adaptation.html).
+创建一个带有自适应 [Switch] 的 Material [ListTile]，遵循 Material Design 的[跨平台指南](https://material.io/design/platform-guidance/cross-platform-adaptation.html)。
 
-This widget uses [Switch.adaptive] to change the graphics of the switch component based on the ambient [ThemeData.platform]. On iOS and macOS, a [CupertinoSwitch] will be used. On other platforms a Material design [Switch] will be used.
+该组件使用 [Switch.adaptive]，根据外围的 [ThemeData.platform] 改变开关组件的图形样式。在 iOS 和 macOS 上会使用 [CupertinoSwitch]；在其他平台上则会使用 Material Design 的 [Switch]。
 
-If a [CupertinoSwitch] is created, the following parameters are ignored: [activeTrackColor], [inactiveThumbColor], [inactiveTrackColor], [activeThumbImage], [inactiveThumbImage].
+如果创建的是 [CupertinoSwitch]，以下参数将被忽略：[activeTrackColor]、[inactiveThumbColor]、[inactiveTrackColor]、[activeThumbImage]、[inactiveThumbImage]。
 
 ## 实例属性
 
@@ -238,13 +238,13 @@ If a [CupertinoSwitch] is created, the following parameters are ignored: [active
 
 {@macro material_ui.switch.activeColor}
 
-Defaults to [ColorScheme.secondary] of the current [Theme].
+默认值为当前 [Theme] 的 [ColorScheme.secondary]。
 
 ### activeThumbColor
 
 {@macro material_ui.switch.activeThumbColor}
 
-Defaults to [ColorScheme.secondary] of the current [Theme].
+默认值为当前 [Theme] 的 [ColorScheme.secondary]。
 
 ### activeThumbImage
 
@@ -254,9 +254,9 @@ Defaults to [ColorScheme.secondary] of the current [Theme].
 
 {@macro material_ui.switch.activeTrackColor}
 
-Defaults to [ColorScheme.secondary] with the opacity set at 50%.
+默认值为不透明度设为 50% 的 [ColorScheme.secondary]。
 
-Ignored if created with [SwitchListTile.adaptive].
+如果使用 [SwitchListTile.adaptive] 创建，则此属性会被忽略。
 
 ### applyCupertinoTheme
 
@@ -268,23 +268,23 @@ Ignored if created with [SwitchListTile.adaptive].
 
 ### contentPadding
 
-The tile's internal padding.
+该条目的内部内边距。
 
-Insets a [SwitchListTile]'s contents: its [title], [subtitle], [secondary], and [Switch] widgets.
+用于为 [SwitchListTile] 的内容（其 [title]、[subtitle]、[secondary] 和 [Switch] 组件）设置内缩边距。
 
-If null, [ListTile]'s default of `EdgeInsets.symmetric(horizontal: 16.0)` is used.
+如果为 null，则使用 [ListTile] 的默认值 `EdgeInsets.symmetric(horizontal: 16.0)`。
 
 ### controlAffinity
 
-Defines the position of control and [secondary], relative to text.
+定义控件和 [secondary] 相对于文本的位置。
 
-By default, the value of [controlAffinity] is [ListTileControlAffinity.platform].
+[controlAffinity] 的默认值为 [ListTileControlAffinity.platform]。
 
 ### dense
 
-Whether this list tile is part of a vertically dense list.
+该列表条目是否属于垂直紧凑列表的一部分。
 
-If this property is null then its value is based on [ListTileThemeData.dense].
+如果此属性为 null，则其值基于 [ListTileThemeData.dense]。
 
 ### dragStartBehavior
 
@@ -294,9 +294,9 @@ If this property is null then its value is based on [ListTileThemeData.dense].
 
 {@macro material_ui.ListTile.enableFeedback}
 
-See also:
+另请参阅：
 
-- [Feedback] for providing platform-specific feedback to certain actions.
+- [Feedback]，用于为特定操作提供特定于平台的反馈。
 
 ### focusNode
 
@@ -308,45 +308,45 @@ See also:
 
 ### hoverColor
 
-The color for the tile's [Material] when a pointer is hovering over it.
+指针悬停在该条目 [Material] 上时的颜色。
 
 ### inactiveThumbColor
 
 {@macro material_ui.switch.inactiveThumbColor}
 
-Defaults to the colors described in the Material design specification.
+默认值为 Material Design 规范中所述的颜色。
 
-Ignored if created with [SwitchListTile.adaptive].
+如果使用 [SwitchListTile.adaptive] 创建，则此属性会被忽略。
 
 ### inactiveThumbImage
 
 {@macro cupertino_ui.switch.inactiveThumbImage}
 
-Ignored if created with [SwitchListTile.adaptive].
+如果使用 [SwitchListTile.adaptive] 创建，则此属性会被忽略。
 
 ### inactiveTrackColor
 
 {@macro material_ui.switch.inactiveTrackColor}
 
-Defaults to the colors described in the Material design specification.
+默认值为 Material Design 规范中所述的颜色。
 
-Ignored if created with [SwitchListTile.adaptive].
+如果使用 [SwitchListTile.adaptive] 创建，则此属性会被忽略。
 
 ### internalAddSemanticForOnTap
 
-Whether to add button:true to the semantics if onTap is provided. This is a temporary flag to help changing the behavior of ListTile onTap semantics.
+如果提供了 onTap，是否为语义添加 button:true。这是一个临时标志，用于帮助改变 ListTile 的 onTap 语义行为。
 
 ### isThreeLine
 
-Whether this list tile is intended to display three lines of text.
+该列表条目是否用于显示三行文本。
 
-If null, the value from [ListTileThemeData.isThreeLine] is used. If that is also null, the value from [ThemeData.listTileTheme] is used. If still null, the default value is `false`.
+如果为 null，则使用 [ListTileThemeData.isThreeLine] 的值。如果该值也为 null，则使用 [ThemeData.listTileTheme] 的值。如果仍为 null，则默认值为 `false`。
 
 ### materialTapTargetSize
 
 {@macro material_ui.switch.materialTapTargetSize}
 
-defaults to [MaterialTapTargetSize.shrinkWrap].
+默认值为 [MaterialTapTargetSize.shrinkWrap]。
 
 ### minLeadingWidth
 
@@ -362,15 +362,15 @@ defaults to [MaterialTapTargetSize.shrinkWrap].
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在该组件上时所显示的光标。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，则会针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then the value of [SwitchThemeData.mouseCursor] is used. If that is also null, then [WidgetStateMouseCursor.clickable] is used.
+如果为 null，则使用 [SwitchThemeData.mouseCursor] 的值。如果该值也为 null，则使用 [WidgetStateMouseCursor.clickable]。
 
 ### onActiveThumbImageError
 
@@ -378,13 +378,13 @@ If null, then the value of [SwitchThemeData.mouseCursor] is used. If that is als
 
 ### onChanged
 
-Called when the user toggles the switch on or off.
+当用户打开或关闭该开关时调用。
 
-The switch passes the new value to the callback but does not actually change state until the parent widget rebuilds the switch tile with the new value.
+该开关会将新的取值传递给回调，但在父组件用新取值重建该开关条目之前，其状态不会真正发生变化。
 
-If null, the switch will be displayed as disabled.
+如果为 null，该开关将以禁用状态显示。
 
-The callback provided to [onChanged] should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt; for example:
+提供给 [onChanged] 的回调应使用 [State.setState] 方法更新父级 [StatefulWidget] 的状态，从而使父组件得以重建，例如：
 
 <callout-box>
 
@@ -412,33 +412,33 @@ SwitchListTile(
 
 ### overlayColor
 
-The color for the switch's [Material].
+该开关所在 [Material] 的颜色。
 
-Resolves in the following states:
+会在以下状态下解析：
 
-- [WidgetState.pressed].
-- [WidgetState.selected].
-- [WidgetState.hovered].
+- [WidgetState.pressed]。
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
 
-If null, then the value of [activeThumbColor] with alpha [kRadialReactionAlpha] and [hoverColor] is used in the pressed and hovered state. If that is also null, the value of [SwitchThemeData.overlayColor] is used. If that is also null, then the default value is used in the pressed and hovered state.
+如果为 null，则在按下和悬停状态下使用带有 alpha 值 [kRadialReactionAlpha] 的 [activeThumbColor] 以及 [hoverColor]。如果该值也为 null，则使用 [SwitchThemeData.overlayColor] 的值。如果该值仍为 null，则在按下和悬停状态下使用默认值。
 
 ### secondary
 
-A widget to display on the opposite side of the tile from the switch.
+在该条目中与开关相对一侧显示的组件。
 
-Typically an [Icon] widget.
+通常是一个 [Icon] 组件。
 
 ### selected
 
-Whether to render icons and text in the [activeThumbColor].
+是否使用 [activeThumbColor] 渲染图标和文本。
 
-No effort is made to automatically coordinate the [selected] state and the [value] state. To have the list tile appear selected when the switch is on, pass the same value to both.
+系统不会自动协调 [selected] 状态与 [value] 状态。要让该列表条目在开关打开时显示为选中状态，需为两者传入相同的值。
 
-Normally, this property is left to its default value, false.
+通常，此属性保持默认值 false 即可。
 
 ### selectedTileColor
 
-If non-null, defines the background color when [SwitchListTile.selected] is true.
+如果非空，定义 [SwitchListTile.selected] 为 true 时的背景色。
 
 ### shape
 
@@ -448,41 +448,41 @@ If non-null, defines the background color when [SwitchListTile.selected] is true
 
 {@macro material_ui.switch.splashRadius}
 
-If null, then the value of [SwitchThemeData.splashRadius] is used. If that is also null, then [kRadialReactionRadius] is used.
+如果为 null，则使用 [SwitchThemeData.splashRadius] 的值。如果该值也为 null，则使用 [kRadialReactionRadius]。
 
 ### statesController
 
-Controls the interactive states of the backing [ListTile].
+控制底层 [ListTile] 的交互状态。
 
 ### subtitle
 
-Additional content displayed below the title.
+显示在标题下方的附加内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### thumbColor
 
-The color of this switch's thumb.
+该开关滑钮的颜色。
 
-Resolved in the following states:
+会在以下状态下解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then the value of [activeThumbColor] is used in the selected state and [inactiveThumbColor] in the default state. If that is also null, then the value of [SwitchThemeData.thumbColor] is used. If that is also null, The default value is used.
+如果为 null，则在选中状态下使用 [activeThumbColor] 的值，在默认状态下使用 [inactiveThumbColor] 的值。如果该值也为 null，则使用 [SwitchThemeData.thumbColor] 的值。如果该值仍为 null，则使用默认值。
 
 ### thumbIcon
 
-The icon to use on the thumb of this switch
+该开关滑钮上使用的图标
 
-Resolved in the following states:
+会在以下状态下解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then the value of [SwitchThemeData.thumbIcon] is used. If this is also null, then the [Switch] does not have any icons on the thumb.
+如果为 null，则使用 [SwitchThemeData.thumbIcon] 的值。如果该值也为 null，则该 [Switch] 的滑钮上不会有任何图标。
 
 ### tileColor
 
@@ -490,36 +490,36 @@ If null, then the value of [SwitchThemeData.thumbIcon] is used. If this is also 
 
 ### title
 
-The primary content of the list tile.
+该列表条目的主要内容。
 
-Typically a [Text] widget.
+通常是一个 [Text] 组件。
 
 ### trackColor
 
-The color of this switch's track.
+该开关轨道的颜色。
 
-Resolved in the following states:
+会在以下状态下解析：
 
-- [WidgetState.selected].
-- [WidgetState.hovered].
-- [WidgetState.disabled].
+- [WidgetState.selected]。
+- [WidgetState.hovered]。
+- [WidgetState.disabled]。
 
-If null, then the value of [activeTrackColor] is used in the selected state and [inactiveTrackColor] in the default state. If that is also null, then the value of [SwitchThemeData.trackColor] is used. If that is also null, then the default value is used.
+如果为 null，则在选中状态下使用 [activeTrackColor] 的值，在默认状态下使用 [inactiveTrackColor] 的值。如果该值也为 null，则使用 [SwitchThemeData.trackColor] 的值。如果该值仍为 null，则使用默认值。
 
 ### trackOutlineColor
 
 {@macro material_ui.switch.trackOutlineColor}
 
-The [ListTile] will be focused when this [SwitchListTile] requests focus, so the focused outline color of the switch will be ignored.
+当该 [SwitchListTile] 请求获得焦点时，实际获得焦点的是 [ListTile]，因此该开关聚焦状态下的轮廓颜色会被忽略。
 
-In Material 3, the outline color defaults to transparent in the selected state and [ColorScheme.outline] in the unselected state. In Material 2, the [Switch] track has no outline.
+在 Material 3 中，选中状态下轮廓颜色默认透明，未选中状态下默认使用 [ColorScheme.outline]。在 Material 2 中，[Switch] 轨道没有轮廓。
 
 ### value
 
-Whether this switch is checked.
+该开关是否处于选中状态。
 
 ### visualDensity
 
-Defines how compact the list tile's layout will be.
+定义该列表条目布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}

@@ -26,38 +26,38 @@ Future<T?> showMenu({
 })
 ```
 
-Shows a popup menu that contains the `items` at `position`.
+在 `position` 位置显示一个包含 `items` 的弹出菜单。
 
-The `items` parameter must not be empty.
+`items` 参数不能为空。
 
-Only one of [position] or [positionBuilder] should be provided. Providing both throws an assertion error. The [positionBuilder] is called at the time the menu is shown to compute its position and every time the layout is updated, which is useful when the position needs to be determined at runtime based on the current layout.
+[position] 和 [positionBuilder] 只应提供其中一个，两者都提供会抛出断言错误。菜单显示时会调用 [positionBuilder] 来计算其位置，此后每次布局更新时也会调用它；当需要在运行时根据当前布局确定位置时，这个特性会很有用。
 
-If `initialValue` is specified then the first item with a matching value will be highlighted and the value of `position` gives the rectangle whose vertical center will be aligned with the vertical center of the highlighted item (when possible).
+如果指定了 `initialValue`，则第一个值与之匹配的菜单项会被高亮显示，`position` 的值给出一个矩形，该矩形的垂直中心会（在可能的情况下）与高亮菜单项的垂直中心对齐。
 
-If `initialValue` is not specified then the top of the menu will be aligned with the top of the `position` rectangle.
+如果未指定 `initialValue`，则菜单顶部会与 `position` 矩形的顶部对齐。
 
-In both cases, the menu position will be adjusted if necessary to fit on the screen.
+在这两种情况下，菜单位置都会在必要时进行调整，以适应屏幕。
 
-Horizontally, the menu is positioned so that it grows in the direction that has the most room. For example, if the `position` describes a rectangle on the left edge of the screen, then the left edge of the menu is aligned with the left edge of the `position`, and the menu grows to the right. If both edges of the `position` are equidistant from the opposite edge of the screen, then the ambient [Directionality] is used as a tie-breaker, preferring to grow in the reading direction.
+在水平方向上，菜单会朝着空间较大的方向展开。例如，如果 `position` 描述的矩形位于屏幕左边缘，则菜单的左边缘会与 `position` 的左边缘对齐，菜单向右展开。如果 `position` 的两条边缘与屏幕对边的距离相等，则会使用环境中的 [Directionality] 作为决胜依据，优先沿阅读方向展开。
 
-The positioning of the `initialValue` at the `position` is implemented by iterating over the `items` to find the first whose [PopupMenuEntry.represents] method returns true for `initialValue`, and then summing the values of [PopupMenuEntry.height] for all the preceding widgets in the list.
+将 `initialValue` 定位到 `position` 处的实现方式是：遍历 `items`，找到第一个使 [PopupMenuEntry.represents] 方法对 `initialValue` 返回 true 的条目，然后将列表中它之前所有组件的 [PopupMenuEntry.height] 值相加。
 
-The `elevation` argument specifies the z-coordinate at which to place the menu. The elevation defaults to 8, the appropriate elevation for popup menus.
+`elevation` 参数指定菜单放置的 z 轴坐标。高度默认为 8，是弹出菜单的合适高度。
 
-The `context` argument is used to look up the [Navigator] and [Theme] for the menu. It is only used when the method is called. Its corresponding widget can be safely removed from the tree before the popup menu is closed.
+`context` 参数用于查找菜单所需的 [Navigator] 和 [Theme]，仅在调用此方法时使用。在弹出菜单关闭之前，可以安全地将其对应的组件从组件树中移除。
 
-The `useRootNavigator` argument is used to determine whether to push the menu to the [Navigator] furthest from or nearest to the given `context`. It is `false` by default.
+`useRootNavigator` 参数用于确定是将菜单推送到距给定 `context` 最远还是最近的 [Navigator]。默认为 `false`。
 
-The `semanticLabel` argument is used by accessibility frameworks to announce screen transitions when the menu is opened and closed. If this label is not provided, it will default to [MaterialLocalizations.popupMenuLabel].
+`semanticLabel` 参数供无障碍框架在菜单打开和关闭时播报屏幕过渡使用。如果未提供此标签，将默认使用 [MaterialLocalizations.popupMenuLabel]。
 
-The `clipBehavior` argument is used to clip the shape of the menu. Defaults to [Clip.none].
+`clipBehavior` 参数用于裁剪菜单的形状，默认为 [Clip.none]。
 
-The `requestFocus` argument specifies whether the menu should request focus when it appears. If it is null, [Navigator.requestFocus] is used instead.
+`requestFocus` 参数指定菜单出现时是否应请求焦点。如果为 null，则改用 [Navigator.requestFocus]。
 
-See also:
+另请参阅：
 
-- [PopupMenuItem], a popup menu entry for a single value.
-- [PopupMenuDivider], a popup menu entry that is just a horizontal line.
-- [CheckedPopupMenuItem], a popup menu item with a checkmark.
-- [PopupMenuButton], which provides an [IconButton] that shows a menu by calling this method automatically.
-- [SemanticsConfiguration.namesRoute], for a description of edge triggered semantics.
+- [PopupMenuItem]，表示单个值的弹出菜单条目。
+- [PopupMenuDivider]，仅为一条水平线的弹出菜单条目。
+- [CheckedPopupMenuItem]，带对勾标记的弹出菜单项。
+- [PopupMenuButton]，提供一个 [IconButton]，点击后会自动调用此方法显示菜单。
+- [SemanticsConfiguration.namesRoute]，关于边缘触发语义的说明。

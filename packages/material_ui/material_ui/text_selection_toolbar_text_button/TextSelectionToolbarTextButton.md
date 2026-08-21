@@ -3,7 +3,7 @@ title: TextSelectionToolbarTextButton
 slug: TextSelectionToolbarTextButton-class
 ---
 
-A button styled like a Material native Android text selection menu button.
+一个外观类似 Material 原生 Android 文本选择菜单按钮的按钮。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const TextSelectionToolbarTextButton({
 })
 ```
 
-Creates an instance of TextSelectionToolbarTextButton.
+创建一个 TextSelectionToolbarTextButton 实例。
 
 ## 静态方法
 
@@ -29,46 +29,46 @@ Creates an instance of TextSelectionToolbarTextButton.
 EdgeInsetsGeometry getPadding(int index, int total)
 ```
 
-Returns the standard padding for a button at index out of a total number of buttons.
+返回在共 total 个按钮中，索引为 index 的按钮的标准内边距。
 
-Standard Material [TextSelectionToolbar]s have buttons with different padding depending on their position in the toolbar.
+标准 Material [TextSelectionToolbar] 中的按钮，会根据其在工具栏中的位置采用不同的内边距。
 
 ## 实例属性
 
 ### alignment
 
-The alignment of the button's child.
+按钮子组件的对齐方式。
 
-By default, this will be [Alignment.center].
+默认值为 [Alignment.center]。
 
-See also:
+另请参阅：
 
-- [ButtonStyle.alignment], which is where this alignment is applied.
+- [ButtonStyle.alignment]，此对齐方式的应用位置。
 
 ### child
 
 {@template material_ui.TextSelectionToolbarTextButton.child}
-The child of this button.
+该按钮的子组件。
 
-Usually a [Text].
+通常是一个 [Text]。
 {@endtemplate}
 
 ### onPressed
 
 {@template material_ui.TextSelectionToolbarTextButton.onPressed}
-Called when this button is pressed.
+该按钮被按下时调用。
 {@endtemplate}
 
 ### padding
 
-The padding between the button's edge and its child.
+按钮边缘与其子组件之间的内边距。
 
-In a standard Material [TextSelectionToolbar], the padding depends on the button's position within the toolbar.
+在标准 Material [TextSelectionToolbar] 中，此内边距取决于按钮在工具栏中的位置。
 
-See also:
+另请参阅：
 
-- [getPadding], which calculates the standard padding based on the button's position.
-- [ButtonStyle.padding], which is where this padding is applied.
+- [getPadding]，根据按钮的位置计算标准内边距。
+- [ButtonStyle.padding]，此内边距的应用位置。
 
 ## 实例方法
 
@@ -83,4 +83,4 @@ TextSelectionToolbarTextButton copyWith({
 })
 ```
 
-Returns a copy of the current [TextSelectionToolbarTextButton] instance with specific overrides.
+返回当前 [TextSelectionToolbarTextButton] 实例的一个副本，并应用指定的覆盖值。

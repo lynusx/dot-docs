@@ -3,7 +3,7 @@ title: MaterialLocalizationNo
 slug: MaterialLocalizationNo-class
 ---
 
-The translations for Norwegian (`no`).
+挪威语（`no`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationNo({
 })
 ```
 
-Create an instance of the translation bundle for Norwegian.
+创建挪威语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

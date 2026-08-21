@@ -3,10 +3,10 @@ title: standardEasing
 slug: standardEasing-variable
 ---
 
-The standard easing curve in the Material 2 specification.
+Material 2 规范中的标准缓动曲线。
 
-Elements that begin and end at rest use standard easing. They speed up quickly and slow down gradually, in order to emphasize the end of the transition.
+起止都处于静止状态的元素使用标准缓动，它们会快速加速再逐渐减速，以突出过渡的结束。
 
-See also:
+另请参阅：
 
 - <https://material.io/design/motion/speed.html#easing>

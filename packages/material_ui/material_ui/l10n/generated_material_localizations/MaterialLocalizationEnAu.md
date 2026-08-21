@@ -3,7 +3,7 @@ title: MaterialLocalizationEnAu
 slug: MaterialLocalizationEnAu-class
 ---
 
-The translations for English, as used in Australia (`en_AU`).
+英语（澳大利亚使用）（`en_AU`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationEnAu({
 })
 ```
 
-Create an instance of the translation bundle for English, as used in Australia.
+创建英语（澳大利亚使用）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

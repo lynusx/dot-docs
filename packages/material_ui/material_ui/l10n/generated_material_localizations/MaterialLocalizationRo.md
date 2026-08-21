@@ -3,7 +3,7 @@ title: MaterialLocalizationRo
 slug: MaterialLocalizationRo-class
 ---
 
-The translations for Romanian Moldavian Moldovan (`ro`).
+罗马尼亚语（摩尔多瓦语）（`ro`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationRo({
 })
 ```
 
-Create an instance of the translation bundle for Romanian Moldavian Moldovan.
+创建罗马尼亚语（摩尔多瓦语）翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

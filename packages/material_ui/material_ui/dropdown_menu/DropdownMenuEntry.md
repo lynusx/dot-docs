@@ -3,9 +3,9 @@ title: DropdownMenuEntry
 slug: DropdownMenuEntry-class
 ---
 
-Defines a [DropdownMenu] menu button that represents one item view in the menu.
+定义一个 [DropdownMenu] 菜单按钮，表示菜单中的一个条目视图。
 
-See also:
+另请参阅：
 
 - [DropdownMenu]
 
@@ -25,33 +25,33 @@ const DropdownMenuEntry({
 })
 ```
 
-Creates an entry that is used with [DropdownMenu.dropdownMenuEntries].
+创建一个条目，用于 [DropdownMenu.dropdownMenuEntries]。
 
 ## 实例属性
 
 ### enabled
 
-Whether the menu item is enabled or disabled.
+菜单项是启用还是禁用。
 
-The default value is true. If true, the [DropdownMenuEntry.label] will be filled out in the text field of the [DropdownMenu] when this entry is clicked; otherwise, this entry is disabled.
+默认值为 true。如果为 true，则点击此条目时，[DropdownMenuEntry.label] 会被填入 [DropdownMenu] 的文本框中；否则，此条目处于禁用状态。
 
 ### label
 
-The label displayed in the center of the menu item.
+显示在菜单项中央的标签。
 
 ### labelWidget
 
-Overrides the default label widget which is `Text(label)`.
+覆盖默认的标签组件（即 `Text(label)`）。
 
-This widget is only displayed in the open dropdown menu. When an item is selected, the menu closes and the text field displays the plain text of the [label].
+此组件仅在下拉菜单展开时显示。选中某一项后，菜单会关闭，文本框会显示 [label] 的纯文本。
 
-The dropdown menu's closed state is a text field or a read-only text field on mobile, which can only display text. While custom widgets like icons or images can be shown in [labelWidget] when the menu is open, the text field will only show the [label] string upon selection.
+下拉菜单的关闭状态是一个文本框（在移动端为只读文本框），只能显示文本。虽然在菜单展开时可以在 [labelWidget] 中显示图标或图片等自定义组件，但选中后文本框只会显示 [label] 字符串。
 
-To control the text that appears in the text field for a selected item, set the [label] property to a descriptive string.
+如需控制选中某一项后文本框中显示的文本，请将 [label] 属性设置为一个描述性字符串。
 
 <callout-box>
 
-This sample shows how to override the default label [Text] widget with one that forces the menu entry to appear on one line by specifying [Text.maxLines] and [Text.overflow].
+此示例演示了如何用一个覆盖了默认标签的 [Text] 组件，通过指定 [Text.maxLines] 和 [Text.overflow] 来强制菜单条目单行显示。
 
 {@macro material_ui.dartpad_guide}
 
@@ -61,20 +61,20 @@ This sample shows how to override the default label [Text] widget with one that 
 
 ### leadingIcon
 
-An optional icon to display before the label.
+显示在标签之前的可选图标。
 
 ### style
 
-Customizes this menu item's appearance.
+自定义此菜单项的外观。
 
-Null by default.
+默认为 null。
 
 ### trailingIcon
 
-An optional icon to display after the label.
+显示在标签之后的可选图标。
 
 ### value
 
-the value used to identify the entry.
+用于标识该条目的值。
 
-This value must be unique across all entries in a [DropdownMenu].
+此值在一个 [DropdownMenu] 的所有条目中必须唯一。

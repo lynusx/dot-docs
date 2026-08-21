@@ -3,32 +3,32 @@ title: TabAlignment
 slug: TabAlignment-enum
 ---
 
-Defines how tabs are aligned horizontally in a [TabBar].
+定义选项卡在 [TabBar] 中的水平对齐方式。
 
-See also:
+另请参阅：
 
-- [TabBar], which displays a row of tabs.
-- [TabBarView], which displays a widget for the currently selected tab.
-- [TabBar.tabAlignment], which defines the horizontal alignment of the tabs within the [TabBar].
+- [TabBar]，用于显示一行选项卡。
+- [TabBarView]，用于显示当前选中选项卡对应的组件。
+- [TabBar.tabAlignment]，用于定义选项卡在 [TabBar] 内的水平对齐方式。
 
 ## 枚举值
 
 ### start
 
-If [TabBar.isScrollable] is true, tabs are aligned to the start of the [TabBar]. Otherwise throws an exception.
+如果 [TabBar.isScrollable] 为 true，选项卡会对齐到 [TabBar] 的起始位置，否则会抛出异常。
 
-It is not recommended to set [TabAlignment.start] when [ThemeData.useMaterial3] is false.
+不建议在 [ThemeData.useMaterial3] 为 false 时设置 [TabAlignment.start]。
 
 ### startOffset
 
-If [TabBar.isScrollable] is true, tabs are aligned to the start of the [TabBar] with an offset of 52.0 pixels. Otherwise throws an exception.
+如果 [TabBar.isScrollable] 为 true，选项卡会以 52.0 像素的偏移量对齐到 [TabBar] 的起始位置，否则会抛出异常。
 
-It is not recommended to set [TabAlignment.startOffset] when [ThemeData.useMaterial3] is false.
+不建议在 [ThemeData.useMaterial3] 为 false 时设置 [TabAlignment.startOffset]。
 
 ### fill
 
-If [TabBar.isScrollable] is false, tabs are stretched to fill the [TabBar]. Otherwise throws an exception.
+如果 [TabBar.isScrollable] 为 false，选项卡会被拉伸以填满 [TabBar]，否则会抛出异常。
 
 ### center
 
-Tabs are aligned to the center of the [TabBar].
+选项卡对齐到 [TabBar] 的中心位置。

@@ -3,17 +3,17 @@ title: AboutListTile
 slug: AboutListTile-class
 ---
 
-A [ListTile] that shows an about box.
+一个显示关于框的 [ListTile]。
 
-This widget is often added to an app's [Drawer]. When tapped it shows an about box dialog with [showAboutDialog].
+此组件通常被添加到应用程序的 [Drawer] 中。点击时，它会通过 [showAboutDialog] 显示一个关于对话框。
 
-The about box will include a button that shows licenses for software used by the application. The licenses shown are those returned by the [LicenseRegistry] API, which can be used to add more licenses to the list.
+该关于框会包含一个按钮，用于显示应用程序所用软件的许可证。显示的许可证来自 [LicenseRegistry] API 的返回值，可以用它向列表中添加更多许可证。
 
-If your application does not have a [Drawer], you should provide an affordance to call [showAboutDialog] or (at least) [showLicensePage].
+如果你的应用程序没有 [Drawer]，你应该提供一个入口来调用 [showAboutDialog]，或者至少调用 [showLicensePage]。
 
 <callout-box>
 
-This sample shows two ways to open [AboutDialog]. The first one uses an [AboutListTile], and the second uses the [showAboutDialog] function.
+此示例展示了两种打开 [AboutDialog] 的方式。第一种使用 [AboutListTile]，第二种使用 [showAboutDialog] 函数。
 
 {@macro material_ui.dartpad_guide}
 
@@ -39,72 +39,72 @@ const AboutListTile({
 })
 ```
 
-Creates a list tile for showing an about box.
+创建一个用于显示关于框的列表项。
 
-The arguments are all optional. The application name, if omitted, will be derived from the nearest [Title] widget. The version, icon, and legalese values default to the empty string.
+所有参数都是可选的。如果省略应用程序名称，将从最近的 [Title] 组件推导得出。版本号、图标和法律声明值默认为空字符串。
 
 ## 实例属性
 
 ### aboutBoxChildren
 
-Widgets to add to the [AboutDialog] after the name, version, and legalese.
+在名称、版本号和法律声明之后添加到 [AboutDialog] 中的组件。
 
-This could include a link to a Web site, some descriptive text, credits, or other information to show in the about box.
+其中可以包括指向网站的链接、一些描述性文字、致谢名单，或其他要在关于框中显示的信息。
 
-Defaults to nothing.
+默认不显示任何内容。
 
 ### applicationIcon
 
-The icon to show next to the application name in the [AboutDialog].
+在 [AboutDialog] 中应用程序名称旁边显示的图标。
 
-By default no icon is shown.
+默认不显示图标。
 
-Typically this will be an [ImageIcon] widget. It should honor the [IconTheme]'s [IconThemeData.size].
+通常这会是一个 [ImageIcon] 组件。它应遵循 [IconTheme] 的 [IconThemeData.size]。
 
-This is not necessarily the same as the icon shown on the drawer item itself, which is controlled by the [icon] property.
+这不一定与抽屉项本身显示的图标相同，后者由 [icon] 属性控制。
 
 ### applicationLegalese
 
-A string to show in small print in the [AboutDialog].
+在 [AboutDialog] 中以小号字体显示的字符串。
 
-Typically this is a copyright notice.
+通常是版权声明。
 
-Defaults to the empty string.
+默认为空字符串。
 
 ### applicationName
 
-The name of the application.
+应用程序的名称。
 
-This string is used in the default label for this drawer item (see [child]) and as the caption of the [AboutDialog] that is shown.
+该字符串用作此抽屉项的默认标签文字（参见 [child]），也用作所显示的 [AboutDialog] 的标题。
 
-Defaults to the value of [Title.title], if a [Title] widget can be found. Otherwise, defaults to [Platform.resolvedExecutable].
+默认为 [Title.title] 的值（如果能找到 [Title] 组件）。否则默认为 [Platform.resolvedExecutable]。
 
 ### applicationVersion
 
-The version of this build of the application.
+此应用程序构建版本的版本号。
 
-This string is shown under the application name in the [AboutDialog].
+该字符串显示在 [AboutDialog] 中应用程序名称下方。
 
-Defaults to the empty string.
+默认为空字符串。
 
 ### child
 
-The label to show on this drawer item.
+在此抽屉项上显示的标签。
 
-Defaults to a text widget that says "About Foo" where "Foo" is the application name specified by [applicationName].
+默认为一个文本组件，内容为"About Foo"，其中"Foo"是由 [applicationName] 指定的应用程序名称。
 
 ### dense
 
-Whether this list tile is part of a vertically dense list.
+此列表项是否属于纵向紧凑列表的一部分。
 
-If this property is null, then its value is based on [ListTileThemeData.dense].
+如果此属性为 null，则其值基于 [ListTileThemeData.dense]。
 
-Dense list tiles default to a smaller height.
+紧凑列表项默认高度更小。
 
 ### icon
 
-The icon to show for this drawer item.
+在此抽屉项上显示的图标。
 
-By default no icon is shown.
+默认不显示图标。
 
-This is not necessarily the same as the image shown in the dialog box itself; which is controlled by the [applicationIcon] property.
+这不一定与对话框本身显示的图片相同，后者由 [applicationIcon] 属性控制。

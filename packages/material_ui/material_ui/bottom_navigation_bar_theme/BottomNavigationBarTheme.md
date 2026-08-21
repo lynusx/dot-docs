@@ -3,15 +3,15 @@ title: BottomNavigationBarTheme
 slug: BottomNavigationBarTheme-class
 ---
 
-Applies a bottom navigation bar theme to descendant [BottomNavigationBar] widgets.
+将底部导航栏主题应用于后代 [BottomNavigationBar] 组件。
 
-Descendant widgets obtain the current theme's [BottomNavigationBarTheme] object using [BottomNavigationBarTheme.of]. When a widget uses [BottomNavigationBarTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件使用 [BottomNavigationBarTheme.of] 获取当前主题的 [BottomNavigationBarTheme] 对象。当组件使用 [BottomNavigationBarTheme.of] 时，如果之后主题发生变化，它会自动重建。
 
-A bottom navigation theme can be specified as part of the overall Material theme using [ThemeData.bottomNavigationBarTheme].
+底部导航主题可以通过 [ThemeData.bottomNavigationBarTheme] 作为整体 Material 主题的一部分来指定。
 
-See also:
+另请参阅：
 
-- [BottomNavigationBarThemeData], which describes the actual configuration of a bottom navigation bar theme.
+- [BottomNavigationBarThemeData]，描述底部导航栏主题的实际配置。
 
 ## 构造函数
 
@@ -25,7 +25,7 @@ const BottomNavigationBarTheme({
 })
 ```
 
-Constructs a bottom navigation bar theme that configures all descendant [BottomNavigationBar] widgets.
+构造一个底部导航栏主题，用于配置所有后代 [BottomNavigationBar] 组件。
 
 ## 静态方法
 
@@ -35,9 +35,9 @@ Constructs a bottom navigation bar theme that configures all descendant [BottomN
 BottomNavigationBarThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [BottomNavigationBarTheme] ancestor. If there is no ancestor, it returns [ThemeData.bottomNavigationBarTheme]. Applications can assume that the returned value will not be null.
+返回最近的 [BottomNavigationBarTheme] 祖先的配置数据 [data]。如果没有祖先，则返回 [ThemeData.bottomNavigationBarTheme]。应用可以认为返回值不会为空。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 BottomNavigationBarThemeData theme = BottomNavigationBarTheme.of(context);
@@ -47,4 +47,4 @@ BottomNavigationBarThemeData theme = BottomNavigationBarTheme.of(context);
 
 ### data
 
-The properties used for all descendant [BottomNavigationBar] widgets.
+用于所有后代 [BottomNavigationBar] 组件的属性。

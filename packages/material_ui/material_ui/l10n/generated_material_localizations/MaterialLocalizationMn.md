@@ -3,7 +3,7 @@ title: MaterialLocalizationMn
 slug: MaterialLocalizationMn-class
 ---
 
-The translations for Mongolian (`mn`).
+蒙古语（`mn`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationMn({
 })
 ```
 
-Create an instance of the translation bundle for Mongolian.
+创建蒙古语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

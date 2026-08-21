@@ -3,7 +3,7 @@ title: MaterialLocalizationSl
 slug: MaterialLocalizationSl-class
 ---
 
-The translations for Slovenian (`sl`).
+斯洛文尼亚语（`sl`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationSl({
 })
 ```
 
-Create an instance of the translation bundle for Slovenian.
+创建斯洛文尼亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

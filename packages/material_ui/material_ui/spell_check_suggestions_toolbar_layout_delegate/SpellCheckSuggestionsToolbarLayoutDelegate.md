@@ -3,11 +3,11 @@ title: SpellCheckSuggestionsToolbarLayoutDelegate
 slug: SpellCheckSuggestionsToolbarLayoutDelegate-class
 ---
 
-Positions the toolbar below [anchor] or adjusts it higher to fit above the bottom view insets, if applicable.
+将工具栏定位在 [anchor] 下方，如有需要，也会将其上移以适配底部视图边距。
 
-See also:
+另请参阅：
 
-- [SpellCheckSuggestionsToolbar], which uses this to position itself.
+- [SpellCheckSuggestionsToolbar]，使用此类来定位自身。
 
 ## 构造函数
 
@@ -17,7 +17,7 @@ See also:
 SpellCheckSuggestionsToolbarLayoutDelegate({required Offset anchor})
 ```
 
-Creates an instance of [SpellCheckSuggestionsToolbarLayoutDelegate].
+创建一个 [SpellCheckSuggestionsToolbarLayoutDelegate] 实例。
 
 ## 实例属性
 
@@ -25,4 +25,4 @@ Creates an instance of [SpellCheckSuggestionsToolbarLayoutDelegate].
 
 {@macro material_ui.SpellCheckSuggestionsToolbar.anchor}
 
-Should be provided in local coordinates.
+应以本地坐标的形式提供。

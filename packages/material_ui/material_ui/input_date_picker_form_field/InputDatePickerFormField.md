@@ -3,16 +3,16 @@ title: InputDatePickerFormField
 slug: InputDatePickerFormField-class
 ---
 
-A [TextFormField] configured to accept and validate a date entered by a user.
+一个配置为接受并校验用户输入日期的 [TextFormField]。
 
-When the field is saved or submitted, the text will be parsed into a [DateTime] according to the ambient locale's compact date format. If the input text doesn't parse into a date, the [errorFormatText] message will be displayed under the field.
+当此字段被保存或提交时，文本会根据环境语言区域的紧凑日期格式解析为 [DateTime]。如果输入文本无法解析为日期，将在字段下方显示 [errorFormatText] 消息。
 
-[firstDate], [lastDate], and [selectableDayPredicate] provide constraints on what days are valid. If the input date isn't in the date range or doesn't pass the given predicate, then the [errorInvalidText] message will be displayed under the field.
+[firstDate]、[lastDate] 和 [selectableDayPredicate] 用于约束哪些日期有效。如果输入的日期不在日期范围内，或未通过给定的判定函数，将在字段下方显示 [errorInvalidText] 消息。
 
-See also:
+另请参阅：
 
-- [showDatePicker], which shows a dialog that contains a Material Design date picker which includes support for text entry of dates.
-- [MaterialLocalizations.parseCompactDate], which is used to parse the text input into a [DateTime].
+- [showDatePicker]，显示一个包含 Material Design 日期选择器的对话框，支持以文本方式输入日期。
+- [MaterialLocalizations.parseCompactDate]，用于将文本输入解析为 [DateTime]。
 
 ## 构造函数
 
@@ -40,23 +40,23 @@ InputDatePickerFormField({
 })
 ```
 
-Creates a [TextFormField] configured to accept and validate a date.
+创建一个配置为接受并校验日期的 [TextFormField]。
 
-If the optional [initialDate] is provided, then it will be used to populate the text field. If the [fieldHintText] is provided, it will be shown.
+如果提供了可选的 [initialDate]，它将用于填充文本字段。如果提供了 [fieldHintText]，将显示该提示文本。
 
-If [initialDate] is provided, it must not be before [firstDate] or after [lastDate]. If [selectableDayPredicate] is provided, it must return `true` for [initialDate].
+如果提供了 [initialDate]，它不能早于 [firstDate]，也不能晚于 [lastDate]。如果提供了 [selectableDayPredicate]，它对 [initialDate] 必须返回 `true`。
 
-[firstDate] must be on or before [lastDate].
+[firstDate] 必须早于或等于 [lastDate]。
 
 ## 实例属性
 
 ### acceptEmptyDate
 
-Determines if an empty date would show [errorFormatText] or not.
+决定日期为空时是否显示 [errorFormatText]。
 
-Defaults to false.
+默认值为 false。
 
-If true, [errorFormatText] is not shown when the date input field is empty.
+如果为 true，当日期输入字段为空时不会显示 [errorFormatText]。
 
 ### autofocus
 
@@ -68,29 +68,29 @@ If true, [errorFormatText] is not shown when the date input field is empty.
 
 ### errorFormatText
 
-The error text displayed if the entered date is not in the correct format.
+如果输入的日期格式不正确，显示的错误文本。
 
 ### errorInvalidText
 
-The error text displayed if the date is not valid.
+如果日期无效，显示的错误文本。
 
-A date is not valid if it is earlier than [firstDate], later than [lastDate], or doesn't pass the [selectableDayPredicate].
+如果日期早于 [firstDate]、晚于 [lastDate]，或未通过 [selectableDayPredicate]，则该日期无效。
 
 ### fieldHintText
 
-The hint text displayed in the [TextField].
+[TextField] 中显示的提示文本。
 
-If this is null, it will default to the date format string. For example, 'mm/dd/yyyy' for en_US.
+如果此值为 null，默认使用日期格式字符串。例如，en_US 区域默认为“mm/dd/yyyy”。
 
 ### fieldLabelText
 
-The label text displayed in the [TextField].
+[TextField] 中显示的标签文本。
 
-If this is null, it will default to the words representing the date format string. For example, 'Month, Day, Year' for en_US.
+如果此值为 null，默认使用表示日期格式字符串的文字。例如，en_US 区域默认为“Month, Day, Year”。
 
 ### firstDate
 
-The earliest allowable [DateTime] that the user can input.
+用户可输入的最早允许 [DateTime]。
 
 ### focusNode
 
@@ -98,26 +98,26 @@ The earliest allowable [DateTime] that the user can input.
 
 ### initialDate
 
-If provided, it will be used as the default value of the field.
+如果提供，将用作该字段的默认值。
 
 ### keyboardType
 
-The keyboard type of the [TextField].
+[TextField] 的键盘类型。
 
-If this is null, it will default to [TextInputType.datetime]
+如果此值为 null，默认使用 [TextInputType.datetime]。
 
 ### lastDate
 
-The latest allowable [DateTime] that the user can input.
+用户可输入的最晚允许 [DateTime]。
 
 ### onDateSaved
 
-An optional method to call with the final date when the form is saved via [FormState.save]. Will only be called if the input represents a valid [DateTime].
+一个可选方法，在表单通过 [FormState.save] 保存时以最终日期调用。仅当输入表示一个有效的 [DateTime] 时才会被调用。
 
 ### onDateSubmitted
 
-An optional method to call when the user indicates they are done editing the text in the field. Will only be called if the input represents a valid [DateTime].
+一个可选方法，在用户表示已完成字段文本编辑时调用。仅当输入表示一个有效的 [DateTime] 时才会被调用。
 
 ### selectableDayPredicate
 
-Function to provide full control over which [DateTime] can be selected.
+用于完全控制哪些 [DateTime] 可被选中的函数。

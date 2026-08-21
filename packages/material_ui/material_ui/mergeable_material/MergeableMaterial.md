@@ -3,17 +3,17 @@ title: MergeableMaterial
 slug: MergeableMaterial-class
 ---
 
-Displays a list of [MergeableMaterialItem] children. The list contains [MaterialSlice] items whose boundaries are either "merged" with adjacent items or separated by a [MaterialGap]. The [children] are distributed along the given [mainAxis] in the same way as the children of a [ListBody]. When the list of children changes, gaps are automatically animated open or closed as needed.
+显示一个 [MergeableMaterialItem] 子组件列表。该列表包含 [MaterialSlice] 项，这些项的边界要么与相邻项“合并”，要么被一个 [MaterialGap] 分隔开。[children] 沿给定的 [mainAxis] 排布，方式与 [ListBody] 的子组件相同。当子组件列表发生变化时，间隙会按需自动以动画方式打开或关闭。
 
-To enable this widget to correlate its list of children with the previous one, each child must specify a key.
+要使此组件能够将其子组件列表与前一个列表相关联，每个子组件都必须指定一个 key。
 
-When a new gap is added to the list of children the adjacent items are animated apart. Similarly when a gap is removed the adjacent items are brought back together.
+当列表中新增一个间隙时，相邻项会以动画方式分开。同样，当移除一个间隙时，相邻项会重新聚拢到一起。
 
-When a new slice is added or removed, the app is responsible for animating the transition of the slices, while the gaps will be animated automatically.
+当新增或移除一个切片时，应用需要自行负责该切片过渡的动画，而间隙则会自动添加动画。
 
-See also:
+另请参阅：
 
-- [Card], a piece of material that does not support splitting and merging but otherwise looks the same.
+- [Card]，一种不支持拆分与合并、但外观相同的 Material。
 
 ## 构造函数
 
@@ -30,30 +30,30 @@ const MergeableMaterial({
 })
 ```
 
-Creates a mergeable Material list of items.
+创建一个可合并的 Material 项列表。
 
 ## 实例属性
 
 ### children
 
-The children of the [MergeableMaterial].
+[MergeableMaterial] 的子组件。
 
 ### dividerColor
 
-Defines color used for dividers if [hasDividers] is true.
+如果 [hasDividers] 为 true，定义分隔线使用的颜色。
 
-If [dividerColor] is null, then [DividerThemeData.color] is used. If that is null, then [ThemeData.dividerColor] is used.
+如果 [dividerColor] 为 null，则使用 [DividerThemeData.color]。如果该值也为 null，则使用 [ThemeData.dividerColor]。
 
 ### elevation
 
-The z-coordinate at which to place all the [Material] slices.
+放置所有 [Material] 切片的 z 坐标。
 
-Defaults to 2, the appropriate elevation for cards.
+默认值为 2，是卡片适用的高度值。
 
 ### hasDividers
 
-Whether connected pieces of [MaterialSlice] have dividers between them.
+相连的 [MaterialSlice] 之间是否带有分隔线。
 
 ### mainAxis
 
-The main layout axis.
+主布局轴。

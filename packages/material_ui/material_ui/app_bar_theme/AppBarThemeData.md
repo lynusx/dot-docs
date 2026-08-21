@@ -3,18 +3,18 @@ title: AppBarThemeData
 slug: AppBarThemeData-class
 ---
 
-Defines default property values for descendant [AppBar] widgets.
+为后代 [AppBar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [AppBarThemeData] object using [AppBarTheme.of]. Instances of [AppBarThemeData] can be customized with [AppBarThemeData.copyWith].
+后代组件通过 [AppBarTheme.of] 获取当前的 [AppBarThemeData] 对象。可以使用 [AppBarThemeData.copyWith] 自定义 [AppBarThemeData] 实例。
 
-Typically an [AppBarThemeData] is specified as part of the overall [Theme] with [ThemeData.appBarTheme].
+通常，[AppBarThemeData] 会作为整体 [Theme] 的一部分，通过 [ThemeData.appBarTheme] 指定。
 
-All [AppBarThemeData] properties are `null` by default. When null, the [AppBar] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults. See the individual [AppBar] properties for details.
+[AppBarThemeData] 的所有属性默认均为 `null`。当属性为 null 时，如果 [ThemeData] 中存在相应的值，[AppBar] 会使用该值，否则会提供自己的默认值。详情请参阅各个 [AppBar] 属性。
 
-See also:
+另请参阅：
 
-- [AppBar], which is the widget that this theme configures.
-- [ThemeData], which describes the overall theme information for the application.
+- [AppBar]，即此主题所配置的组件。
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -47,7 +47,7 @@ const AppBarThemeData({
 })
 ```
 
-Creates an app bar theme that can be used with [ThemeData.appBarTheme].
+创建一个可用于 [ThemeData.appBarTheme] 的 app bar 主题。
 
 ## 静态方法
 
@@ -57,7 +57,7 @@ Creates an app bar theme that can be used with [ThemeData.appBarTheme].
 AppBarThemeData lerp(AppBarThemeData a, AppBarThemeData b, double t)
 ```
 
-Linearly interpolate between two app bar themes.
+在两个 app bar 主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -65,71 +65,71 @@ Linearly interpolate between two app bar themes.
 
 ### actionsIconTheme
 
-Overrides the default value of [AppBar.actionsIconTheme].
+覆盖 [AppBar.actionsIconTheme] 的默认值。
 
 ### actionsPadding
 
-Overrides the default value of [AppBar.actionsPadding].
+覆盖 [AppBar.actionsPadding] 的默认值。
 
 ### backgroundColor
 
-Overrides the default value of [AppBar.backgroundColor].
+覆盖 [AppBar.backgroundColor] 的默认值。
 
 ### centerTitle
 
-Overrides the default value of [AppBar.centerTitle].
+覆盖 [AppBar.centerTitle] 的默认值。
 
 ### elevation
 
-Overrides the default value of [AppBar.elevation].
+覆盖 [AppBar.elevation] 的默认值。
 
 ### foregroundColor
 
-Overrides the default value of [AppBar.foregroundColor].
+覆盖 [AppBar.foregroundColor] 的默认值。
 
 ### iconTheme
 
-Overrides the default value of [AppBar.iconTheme].
+覆盖 [AppBar.iconTheme] 的默认值。
 
 ### leadingWidth
 
-Overrides the default value of [AppBar.leadingWidth].
+覆盖 [AppBar.leadingWidth] 的默认值。
 
 ### scrolledUnderElevation
 
-Overrides the default value of [AppBar.scrolledUnderElevation].
+覆盖 [AppBar.scrolledUnderElevation] 的默认值。
 
 ### shadowColor
 
-Overrides the default value of [AppBar.shadowColor].
+覆盖 [AppBar.shadowColor] 的默认值。
 
 ### shape
 
-Overrides the default value of [AppBar.shape].
+覆盖 [AppBar.shape] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value of [AppBar.surfaceTintColor].
+覆盖 [AppBar.surfaceTintColor] 的默认值。
 
 ### systemOverlayStyle
 
-Overrides the default value of [AppBar.systemOverlayStyle].
+覆盖 [AppBar.systemOverlayStyle] 的默认值。
 
 ### titleSpacing
 
-Overrides the default value of [AppBar.titleSpacing].
+覆盖 [AppBar.titleSpacing] 的默认值。
 
 ### titleTextStyle
 
-Overrides the default value of [AppBar.titleTextStyle].
+覆盖 [AppBar.titleTextStyle] 的默认值。
 
 ### toolbarHeight
 
-Overrides the default value of [AppBar.toolbarHeight].
+覆盖 [AppBar.toolbarHeight] 的默认值。
 
 ### toolbarTextStyle
 
-Overrides the default value of [AppBar.toolbarTextStyle].
+覆盖 [AppBar.toolbarTextStyle] 的默认值。
 
 ## 实例方法
 
@@ -162,4 +162,4 @@ AppBarThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。

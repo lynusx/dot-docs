@@ -3,23 +3,23 @@ title: ChipTheme
 slug: ChipTheme-class
 ---
 
-Applies a chip theme to descendant [RawChip]-based widgets, like [Chip], [InputChip], [ChoiceChip], [FilterChip], and [ActionChip].
+将 chip 主题应用于基于 [RawChip] 的后代组件，例如 [Chip]、[InputChip]、[ChoiceChip]、[FilterChip] 和 [ActionChip]。
 
-A chip theme describes the color, shape and text styles for the chips it is applied to.
+chip 主题描述了应用该主题的 chip 的颜色、形状和文本样式。
 
-Descendant widgets obtain the current theme's [ChipThemeData] object using [ChipTheme.of]. When a widget uses [ChipTheme.of], it is automatically rebuilt if the theme later changes.
+后代组件通过 [ChipTheme.of] 获取当前主题的 [ChipThemeData] 对象。当组件使用 [ChipTheme.of] 时，如果主题之后发生变化，该组件会自动重新构建。
 
-The [ThemeData] object given by the [Theme.of] call also contains a default [ThemeData.chipTheme] that can be customized by copying it (using [ChipThemeData.copyWith]).
+通过 [Theme.of] 调用获得的 [ThemeData] 对象也包含一个默认的 [ThemeData.chipTheme]，可以通过复制（使用 [ChipThemeData.copyWith]）来自定义。
 
-See also:
+另请参阅：
 
-- [Chip], a chip that displays information and can be deleted.
-- [InputChip], a chip that represents a complex piece of information, such as an entity (person, place, or thing) or conversational text, in a compact form.
-- [ChoiceChip], allows a single selection from a set of options. Choice chips contain related descriptive text or categories.
-- [FilterChip], uses tags or descriptive words as a way to filter content.
-- [ActionChip], represents an action related to primary content.
-- [ChipThemeData], which describes the actual configuration of a chip theme.
-- [ThemeData], which describes the overall theme information for the application.
+- [Chip]，一种用于显示信息且可删除的 chip。
+- [InputChip]，一种以紧凑形式表示复杂信息片段的 chip，例如实体（人物、地点或事物）或对话文本。
+- [ChoiceChip]，允许从一组选项中进行单选。选择型 chip 包含相关的描述性文本或分类。
+- [FilterChip]，使用标签或描述性词语来过滤内容。
+- [ActionChip]，表示与主要内容相关的操作。
+- [ChipThemeData]，描述 chip 主题的实际配置。
+- [ThemeData]，描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -33,7 +33,7 @@ const ChipTheme({
 })
 ```
 
-Applies the given theme [data] to [child].
+将给定的主题 [data] 应用于 [child]。
 
 ## 静态方法
 
@@ -43,9 +43,9 @@ Applies the given theme [data] to [child].
 ChipThemeData of(BuildContext context)
 ```
 
-Returns the data from the closest [ChipTheme] instance that encloses the given context.
+返回包含给定上下文的、距离最近的 [ChipTheme] 实例的数据。
 
-Defaults to the ambient [ThemeData.chipTheme] if there is no [ChipTheme] in the given build context.
+如果给定的构建上下文中不存在 [ChipTheme]，则默认使用环境中的 [ThemeData.chipTheme]。
 
 <callout-box>
 
@@ -68,12 +68,13 @@ class Spaceship extends StatelessWidget {
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [ChipThemeData], which describes the actual configuration of a chip theme.
+- [ChipThemeData]，描述 chip 主题的实际配置。
 
 ## 实例属性
 
 ### data
 
-Specifies the color, shape, and text style values for descendant chip widgets.
+为后代 chip 组件指定颜色、形状和文本样式值。
+</content>

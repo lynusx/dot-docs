@@ -8,8 +8,8 @@ typedef SearchCallback<T> =
     int? Function(List<DropdownMenuEntry<T>> entries, String query)
 ```
 
-A callback function that returns the index of the item that matches the current contents of a text field.
+一个回调函数，返回与文本框当前内容匹配的项目索引。
 
-If a match doesn't exist then null must be returned.
+如果不存在匹配项，则必须返回 null。
 
-Used by [DropdownMenu.searchCallback].
+由 [DropdownMenu.searchCallback] 使用。

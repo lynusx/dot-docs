@@ -38,55 +38,55 @@ Future<DateTime?> showDatePicker({
 })
 ```
 
-Shows a dialog containing a Material Design date picker.
+显示一个包含 Material Design 日期选择器的对话框。
 
-The returned [Future] resolves to the date selected by the user when the user confirms the dialog. If the user cancels the dialog, null is returned.
+当用户确认对话框时,返回的 [Future] 会解析为用户选中的日期。如果用户取消对话框,则返回 null。
 
-When the date picker is first displayed, if [initialDate] is not null, it will show the month of [initialDate], with [initialDate] selected. Otherwise it will show the [currentDate]'s month.
+日期选择器首次显示时,如果 [initialDate] 非 null,将显示 [initialDate] 所在的月份,并选中 [initialDate]。否则将显示 [currentDate] 所在的月份。
 
-The [firstDate] is the earliest allowable date. The [lastDate] is the latest allowable date. If [initialDate] is not null, it must either fall between these dates, or be equal to one of them. For each of these [DateTime] parameters, only their dates are considered. Their time fields are ignored. They must all be non-null.
+[firstDate] 是可选择的最早日期,[lastDate] 是可选择的最晚日期。如果 [initialDate] 非 null,它必须落在这两个日期之间,或与其中之一相等。对于以上这些 [DateTime] 参数,只考虑其日期部分,时间字段会被忽略。它们都必须非 null。
 
-The [currentDate] represents the current day (i.e. today). This date will be highlighted in the day grid. If null, the date of [DateTime.now] will be used.
+[currentDate] 表示当前日期(即今天)。该日期会在日期网格中高亮显示。如果为 null,则使用 [DateTime.now] 的日期。
 
-An optional [initialEntryMode] argument can be used to display the date picker in the [DatePickerEntryMode.calendar] (a calendar month grid) or [DatePickerEntryMode.input] (a text input field) mode. It defaults to [DatePickerEntryMode.calendar].
+可选参数 [initialEntryMode] 可用于以 [DatePickerEntryMode.calendar](日历月份网格)或 [DatePickerEntryMode.input](文本输入字段)模式显示日期选择器。默认值为 [DatePickerEntryMode.calendar]。
 
 {@template material_ui.date_picker.switchToInputEntryModeIcon}
-An optional [switchToInputEntryModeIcon] argument can be used to display a custom Icon in the corner of the dialog when [DatePickerEntryMode] is [DatePickerEntryMode.calendar]. Clicking on icon changes the [DatePickerEntryMode] to [DatePickerEntryMode.input]. If null, `Icon(useMaterial3 ? Icons.edit_outlined : Icons.edit)` is used.
+可选参数 [switchToInputEntryModeIcon] 可用于在 [DatePickerEntryMode] 为 [DatePickerEntryMode.calendar] 时,在对话框角落显示一个自定义图标。点击该图标会将 [DatePickerEntryMode] 切换为 [DatePickerEntryMode.input]。如果为 null,则使用 `Icon(useMaterial3 ? Icons.edit_outlined : Icons.edit)`。
 {@endtemplate}
 
 {@template material_ui.date_picker.switchToCalendarEntryModeIcon}
-An optional [switchToCalendarEntryModeIcon] argument can be used to display a custom Icon in the corner of the dialog when [DatePickerEntryMode] is [DatePickerEntryMode.input]. Clicking on icon changes the [DatePickerEntryMode] to [DatePickerEntryMode.calendar]. If null, `Icon(Icons.calendar_today)` is used.
+可选参数 [switchToCalendarEntryModeIcon] 可用于在 [DatePickerEntryMode] 为 [DatePickerEntryMode.input] 时,在对话框角落显示一个自定义图标。点击该图标会将 [DatePickerEntryMode] 切换为 [DatePickerEntryMode.calendar]。如果为 null,则使用 `Icon(Icons.calendar_today)`。
 {@endtemplate}
 
-An optional [selectableDayPredicate] function can be passed in to only allow certain days for selection. If provided, only the days that [selectableDayPredicate] returns true for will be selectable. For example, this can be used to only allow weekdays for selection. If provided, it must return true for [initialDate].
+可选参数 [selectableDayPredicate] 函数可用于仅允许选择特定的日期。如果提供该函数,只有 [selectableDayPredicate] 返回 true 的日期才可选。例如,可用它实现仅允许选择工作日。如果提供该函数,它必须对 [initialDate] 返回 true。
 
 {@macro material_ui.calendar_date_picker.calendarDelegate}
 
-The following optional string parameters allow you to override the default text used for various parts of the dialog:
+以下可选的字符串参数可用于覆盖对话框各部分使用的默认文本:
 
-- [helpText], label displayed at the top of the dialog.
-- [cancelText], label on the cancel button.
-- [confirmText], label on the ok button.
-- [errorFormatText], message used when the input text isn't in a proper date format.
-- [errorInvalidText], message used when the input text isn't a selectable date.
-- [fieldHintText], text used to prompt the user when no text has been entered in the field.
-- [fieldLabelText], label for the date text input field.
+- [helpText],显示在对话框顶部的标签。
+- [cancelText],取消按钮上的标签。
+- [confirmText],确定按钮上的标签。
+- [errorFormatText],当输入文本不是正确的日期格式时使用的提示信息。
+- [errorInvalidText],当输入文本不是可选日期时使用的提示信息。
+- [fieldHintText],当字段中未输入任何文本时,用于提示用户的文本。
+- [fieldLabelText],日期文本输入字段的标签。
 
-An optional [locale] argument can be used to set the locale for the date picker. It defaults to the ambient locale provided by [Localizations].
+可选参数 [locale] 可用于设置日期选择器的语言环境。默认值为 [Localizations] 提供的环境语言环境。
 
-An optional [textDirection] argument can be used to set the text direction ([TextDirection.ltr] or [TextDirection.rtl]) for the date picker. It defaults to the ambient text direction provided by [Directionality]. If both [locale] and [textDirection] are non-null, [textDirection] overrides the direction chosen for the [locale].
+可选参数 [textDirection] 可用于设置日期选择器的文本方向([TextDirection.ltr] 或 [TextDirection.rtl])。默认值为 [Directionality] 提供的环境文本方向。如果 [locale] 和 [textDirection] 都非 null,[textDirection] 会覆盖根据 [locale] 选定的方向。
 
-The [context], [barrierDismissible], [barrierColor], [barrierLabel], [useRootNavigator] and [routeSettings] arguments are passed to [showDialog], the documentation for which discusses how it is used.
+[context]、[barrierDismissible]、[barrierColor]、[barrierLabel]、[useRootNavigator] 和 [routeSettings] 参数会被传给 [showDialog],其用法详见该文档说明。
 
-The [builder] parameter can be used to wrap the dialog widget to add inherited widgets like [Theme].
+[builder] 参数可用于包裹对话框组件,以添加诸如 [Theme] 这样的继承组件。
 
-An optional [initialDatePickerMode] argument can be used to have the calendar date picker initially appear in the [DatePickerMode.year] or [DatePickerMode.day] mode. It defaults to [DatePickerMode.day].
+可选参数 [initialDatePickerMode] 可用于让日历日期选择器初始以 [DatePickerMode.year] 或 [DatePickerMode.day] 模式显示。默认值为 [DatePickerMode.day]。
 
 {@macro flutter.widgets.RawDialogRoute}
 
 <callout-box>
 
-This sample demonstrates how to create a basic date picker. Tapping the button displays a date picker which returns the selected date.
+此示例演示了如何创建一个基本的日期选择器。点击按钮会显示一个日期选择器,并返回选中的日期。
 
 {@macro material_ui.dartpad_guide}
 
@@ -94,17 +94,17 @@ This sample demonstrates how to create a basic date picker. Tapping the button d
 
 </callout-box>
 
-### State Restoration
+### 状态恢复
 
-Using this method will not enable state restoration for the date picker. In order to enable state restoration for a date picker, use [Navigator.restorablePush] or [Navigator.restorablePushNamed] with [DatePickerDialog].
+使用此方法不会为日期选择器启用状态恢复。要为日期选择器启用状态恢复,请将 [DatePickerDialog] 与 [Navigator.restorablePush] 或 [Navigator.restorablePushNamed] 配合使用。
 
-For more information about state restoration, see [RestorationManager].
+有关状态恢复的更多信息,请参见 [RestorationManager]。
 
 {@macro flutter.widgets.RestorationManager}
 
 <callout-box>
 
-This sample demonstrates how to create a restorable Material date picker. This is accomplished by enabling state restoration by specifying [MaterialApp.restorationScopeId] and using [Navigator.restorablePush] to push [DatePickerDialog] when the button is tapped.
+此示例演示了如何创建一个可恢复的 Material 日期选择器。具体做法是通过指定 [MaterialApp.restorationScopeId] 启用状态恢复,并在点击按钮时使用 [Navigator.restorablePush] 推入 [DatePickerDialog]。
 
 {@macro material_ui.dartpad_guide}
 
@@ -112,10 +112,10 @@ This sample demonstrates how to create a restorable Material date picker. This i
 
 </callout-box>
 
-See also:
+另请参阅:
 
-- [showDateRangePicker], which shows a Material Design date range picker used to select a range of dates.
-- [CalendarDatePicker], which provides the calendar grid used by the date picker dialog.
-- [InputDatePickerFormField], which provides a text input field for entering dates.
-- [DisplayFeatureSubScreen], which documents the specifics of how [DisplayFeature]s can split the screen into sub-screens.
-- [showTimePicker], which shows a dialog that contains a Material Design time picker.
+- [showDateRangePicker],显示一个用于选择日期范围的 Material Design 日期范围选择器。
+- [CalendarDatePicker],提供日期选择器对话框所使用的日历网格。
+- [InputDatePickerFormField],提供用于输入日期的文本输入字段。
+- [DisplayFeatureSubScreen],详细说明 [DisplayFeature] 如何将屏幕划分为多个子屏幕。
+- [showTimePicker],显示一个包含 Material Design 时间选择器的对话框。

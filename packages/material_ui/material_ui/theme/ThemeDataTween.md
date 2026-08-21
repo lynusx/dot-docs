@@ -3,11 +3,11 @@ title: ThemeDataTween
 slug: ThemeDataTween-class
 ---
 
-An interpolation between two [ThemeData]s.
+两个 [ThemeData] 之间的插值。
 
-This class specializes the interpolation of [Tween<ThemeData>] to call the [ThemeData.lerp] method.
+此类为 [Tween<ThemeData>] 特化了插值逻辑，调用 [ThemeData.lerp] 方法完成插值。
 
-See [Tween] for a discussion on how to use interpolation objects.
+有关如何使用插值对象的讨论，请参阅 [Tween]。
 
 ## 构造函数
 
@@ -17,6 +17,6 @@ See [Tween] for a discussion on how to use interpolation objects.
 ThemeDataTween({super.begin, super.end})
 ```
 
-Creates a [ThemeData] tween.
+创建一个 [ThemeData] 补间动画（tween）。
 
-The [begin] and [end] properties must be non-null before the tween is first used, but the arguments can be null if the values are going to be filled in later.
+在补间动画第一次使用之前，[begin] 和 [end] 属性必须非空；但如果这些值将在之后填充，参数也可以为 null。

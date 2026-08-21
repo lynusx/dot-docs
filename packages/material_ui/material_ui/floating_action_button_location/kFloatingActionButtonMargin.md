@@ -3,6 +3,6 @@ title: kFloatingActionButtonMargin
 slug: kFloatingActionButtonMargin-variable
 ---
 
-The margin that a [FloatingActionButton] should leave between it and the edge of the screen.
+[FloatingActionButton] 与屏幕边缘之间应保留的外边距。
 
-[FloatingActionButtonLocation.endFloat] uses this to set the appropriate margin between the [FloatingActionButton] and the end of the screen.
+[FloatingActionButtonLocation.endFloat] 使用此值来设置 [FloatingActionButton] 与屏幕末端之间的合适外边距。

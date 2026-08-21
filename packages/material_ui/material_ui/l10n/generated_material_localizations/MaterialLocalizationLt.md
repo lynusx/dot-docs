@@ -3,7 +3,7 @@ title: MaterialLocalizationLt
 slug: MaterialLocalizationLt-class
 ---
 
-The translations for Lithuanian (`lt`).
+立陶宛语（`lt`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationLt({
 })
 ```
 
-Create an instance of the translation bundle for Lithuanian.
+创建立陶宛语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

@@ -3,7 +3,7 @@ title: MaterialLocalizationFil
 slug: MaterialLocalizationFil-class
 ---
 
-The translations for Filipino Pilipino (`fil`).
+菲律宾语（`fil`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationFil({
 })
 ```
 
-Create an instance of the translation bundle for Filipino Pilipino.
+创建菲律宾语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

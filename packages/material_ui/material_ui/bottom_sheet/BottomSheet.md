@@ -3,23 +3,23 @@ title: BottomSheet
 slug: BottomSheet-class
 ---
 
-A Material Design bottom sheet.
+一个 Material Design 底部工作表（bottom sheet）。
 
-There are two kinds of bottom sheets in Material Design:
+Material Design 中有两种底部工作表：
 
-- _Persistent_. A persistent bottom sheet shows information that supplements the primary content of the app. A persistent bottom sheet remains visible even when the user interacts with other parts of the app. Persistent bottom sheets can be created and displayed with the [ScaffoldState.showBottomSheet] function or by specifying the [Scaffold.bottomSheet] constructor parameter.
+- _持久性（Persistent）_。持久性底部工作表用于展示补充应用主要内容的信息。即使用户与应用的其他部分交互，持久性底部工作表也会保持可见。可以使用 [ScaffoldState.showBottomSheet] 函数或指定 [Scaffold.bottomSheet] 构造函数参数来创建并显示持久性底部工作表。
 
-- _Modal_. A modal bottom sheet is an alternative to a menu or a dialog and prevents the user from interacting with the rest of the app. Modal bottom sheets can be created and displayed with the [showModalBottomSheet] function.
+- _模态（Modal）_。模态底部工作表是菜单或对话框的替代方案，会阻止用户与应用的其余部分交互。可以使用 [showModalBottomSheet] 函数创建并显示模态底部工作表。
 
-The [BottomSheet] widget itself is rarely used directly. Instead, prefer to create a persistent bottom sheet with [ScaffoldState.showBottomSheet] or [Scaffold.bottomSheet], and a modal bottom sheet with [showModalBottomSheet].
+[BottomSheet] 组件本身很少直接使用。建议改用 [ScaffoldState.showBottomSheet] 或 [Scaffold.bottomSheet] 创建持久性底部工作表，用 [showModalBottomSheet] 创建模态底部工作表。
 
-See also:
+另请参阅：
 
-- [showBottomSheet] and [ScaffoldState.showBottomSheet], for showing non-modal "persistent" bottom sheets.
-- [showModalBottomSheet], which can be used to display a modal bottom sheet.
-- [BottomSheetThemeData], which can be used to customize the default bottom sheet property values.
-- The Material 2 spec at <https://m2.material.io/components/sheets-bottom>.
-- The Material 3 spec at <https://m3.material.io/components/bottom-sheets/overview>.
+- [showBottomSheet] 和 [ScaffoldState.showBottomSheet]，用于显示非模态的"持久性"底部工作表。
+- [showModalBottomSheet]，可用于显示模态底部工作表。
+- [BottomSheetThemeData]，可用于自定义底部工作表的默认属性值。
+- Material 2 规范：<https://m2.material.io/components/sheets-bottom>。
+- Material 3 规范：<https://m3.material.io/components/bottom-sheets/overview>。
 
 ## 构造函数
 
@@ -46,9 +46,9 @@ const BottomSheet({
 })
 ```
 
-Creates a bottom sheet.
+创建一个底部工作表。
 
-Typically, bottom sheets are created implicitly by [ScaffoldState.showBottomSheet], for persistent bottom sheets, or by [showModalBottomSheet], for modal bottom sheets.
+通常，底部工作表会隐式创建：持久性底部工作表通过 [ScaffoldState.showBottomSheet] 创建，模态底部工作表通过 [showModalBottomSheet] 创建。
 
 ## 静态方法
 
@@ -61,121 +61,121 @@ AnimationController createAnimationController(
 })
 ```
 
-Creates an [AnimationController] suitable for a [BottomSheet.animationController].
+创建一个适用于 [BottomSheet.animationController] 的 [AnimationController]。
 
-This API is available as a convenience for a Material compliant bottom sheet animation. If alternative animation durations are required, a different animation controller could be provided.
+此 API 是为符合 Material 规范的底部工作表动画提供的便利方法。如果需要不同的动画时长，可以提供其他动画控制器。
 
 ## 实例属性
 
 ### animationController
 
-The animation controller that controls the bottom sheet's entrance and exit animations.
+用于控制底部工作表进入和退出动画的动画控制器。
 
-The BottomSheet widget will manipulate the position of this animation, it is not just a passive observer.
+BottomSheet 组件会操纵该动画的进度，而不仅仅是被动地观察它。
 
 ### backgroundColor
 
-The bottom sheet's background color.
+底部工作表的背景颜色。
 
-Defines the bottom sheet's [Material.color].
+定义底部工作表的 [Material.color]。
 
-Defaults to null and falls back to [Material]'s default.
+默认值为 null，此时回退到 [Material] 的默认值。
 
 ### builder
 
-A builder for the contents of the sheet.
+用于构建工作表内容的构建器。
 
-The bottom sheet will wrap the widget produced by this builder in a [Material] widget.
+底部工作表会将此构建器生成的组件包装在一个 [Material] 组件中。
 
 ### clipBehavior
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defines the bottom sheet's [Material.clipBehavior].
+定义底部工作表的 [Material.clipBehavior]。
 
-Use this property to enable clipping of content when the bottom sheet has a custom [shape] and the content can extend past this shape. For example, a bottom sheet with rounded corners and an edge-to-edge [Image] at the top.
+当底部工作表使用自定义 [shape] 且内容可能超出该形状范围时，可使用此属性启用内容裁剪。例如，一个圆角底部工作表在顶部有一张通栏 [Image]。
 
-If this property is null then [BottomSheetThemeData.clipBehavior] of [ThemeData.bottomSheetTheme] is used. If that's null then the behavior will be [Clip.none].
+如果此属性为 null，则使用 [ThemeData.bottomSheetTheme] 的 [BottomSheetThemeData.clipBehavior]。如果该值也为 null，则行为将是 [Clip.none]。
 
 ### constraints
 
-Defines minimum and maximum sizes for a [BottomSheet].
+定义 [BottomSheet] 的最小和最大尺寸。
 
-If null, then the ambient [ThemeData.bottomSheetTheme]'s [BottomSheetThemeData.constraints] will be used. If that is null and [ThemeData.useMaterial3] is true, then the bottom sheet will have a max width of 640dp. If [ThemeData.useMaterial3] is false, then the bottom sheet's size will be constrained by its parent (usually a [Scaffold]). In this case, consider limiting the width by setting smaller constraints for large screens.
+如果为 null，则使用环境 [ThemeData.bottomSheetTheme] 的 [BottomSheetThemeData.constraints]。如果该值也为 null 且 [ThemeData.useMaterial3] 为 true，则底部工作表的最大宽度为 640dp。如果 [ThemeData.useMaterial3] 为 false，则底部工作表的尺寸将受其父组件（通常是 [Scaffold]）约束。此时，请考虑在大屏幕上通过设置更小的约束来限制宽度。
 
-If constraints are specified (either in this property or in the theme), the bottom sheet will be aligned to the bottom-center of the available space. Otherwise, no alignment is applied.
+如果指定了约束（无论是通过此属性还是主题），底部工作表会对齐到可用空间的底部居中位置。否则，不应用任何对齐方式。
 
 ### dragHandleColor
 
-The bottom sheet drag handle's color.
+底部工作表拖拽手柄的颜色。
 
-Defaults to [BottomSheetThemeData.dragHandleColor]. If that is also null, defaults to [ColorScheme.onSurfaceVariant].
+默认值为 [BottomSheetThemeData.dragHandleColor]。如果该值也为 null，则默认值为 [ColorScheme.onSurfaceVariant]。
 
 ### dragHandleSize
 
-Defaults to [BottomSheetThemeData.dragHandleSize]. If that is also null, defaults to Size(32, 4).
+默认值为 [BottomSheetThemeData.dragHandleSize]。如果该值也为 null，则默认值为 Size(32, 4)。
 
 ### elevation
 
-The z-coordinate at which to place this material relative to its parent.
+将此 material 相对于其父组件放置的 z 坐标。
 
-This controls the size of the shadow below the material.
+它控制 material 下方阴影的大小。
 
-Defaults to 0. The value is non-negative.
+默认值为 0，该值须为非负数。
 
 ### enableDrag
 
-If true, the bottom sheet can be dragged up and down and dismissed by swiping downwards.
+如果为 true，则可以上下拖动底部工作表，并通过向下滑动将其关闭。
 
-If [showDragHandle] is true, this only applies to the content below the drag handle, because the drag handle is always draggable.
+如果 [showDragHandle] 为 true，则此设置仅适用于拖拽手柄下方的内容，因为拖拽手柄本身始终可拖动。
 
-Default is true.
+默认值为 true。
 
-If this is true, the [animationController] must not be null. Use [BottomSheet.createAnimationController] to create one, or provide another AnimationController.
+如果此值为 true，则 [animationController] 不能为 null。可使用 [BottomSheet.createAnimationController] 创建一个，或提供另一个 AnimationController。
 
 ### onClosing
 
-Called when the bottom sheet begins to close.
+在底部工作表开始关闭时调用。
 
-A bottom sheet might be prevented from closing (e.g., by user interaction) even after this callback is called. For this reason, this callback might be call multiple times for a given bottom sheet.
+即使在此回调被调用后，底部工作表仍可能因某些原因（例如用户交互）而不会关闭。因此，对于同一个底部工作表，此回调可能会被多次调用。
 
 ### onDragEnd
 
-Called when the user stops dragging the bottom sheet, if [enableDrag] is true.
+当 [enableDrag] 为 true 时，用户停止拖动底部工作表时调用。
 
-Would typically be used to reset the bottom sheet animation curve, so that it animates non-linearly. Called before [onClosing] if the bottom sheet is closing.
+通常用于重置底部工作表的动画曲线，使其以非线性方式播放动画。如果底部工作表正在关闭，则会在 [onClosing] 之前调用。
 
 ### onDragStart
 
-Called when the user begins dragging the bottom sheet vertically, if [enableDrag] is true.
+当 [enableDrag] 为 true 时，用户开始垂直拖动底部工作表时调用。
 
-Would typically be used to change the bottom sheet animation curve so that it tracks the user's finger accurately.
+通常用于更改底部工作表的动画曲线，使其能准确跟踪用户手指的移动。
 
 ### shadowColor
 
-The color of the shadow below the sheet.
+工作表下方阴影的颜色。
 
-If this property is null, then [BottomSheetThemeData.shadowColor] of [ThemeData.bottomSheetTheme] is used. If that is also null, the default value is transparent.
+如果此属性为 null，则使用 [ThemeData.bottomSheetTheme] 的 [BottomSheetThemeData.shadowColor]。如果该值也为 null，则默认值为透明。
 
-See also:
+另请参阅：
 
-- [elevation], which defines the size of the shadow below the sheet.
-- [shape], which defines the shape of the sheet and its shadow.
+- [elevation]，用于定义工作表下方阴影的大小。
+- [shape]，用于定义工作表及其阴影的形状。
 
 ### shape
 
-The shape of the bottom sheet.
+底部工作表的形状。
 
-Defines the bottom sheet's [Material.shape].
+定义底部工作表的 [Material.shape]。
 
-Defaults to null and falls back to [Material]'s default.
+默认值为 null，此时回退到 [Material] 的默认值。
 
 ### showDragHandle
 
-Specifies whether a drag handle is shown.
+指定是否显示拖拽手柄。
 
-The drag handle appears at the top of the bottom sheet. The default color is [ColorScheme.onSurfaceVariant] with an opacity of 0.4 and can be customized using [dragHandleColor]. The default size is `Size(32,4)` and can be customized with [dragHandleSize].
+拖拽手柄出现在底部工作表的顶部。默认颜色为不透明度 0.4 的 [ColorScheme.onSurfaceVariant]，可通过 [dragHandleColor] 自定义。默认大小为 `Size(32,4)`，可通过 [dragHandleSize] 自定义。
 
-If null, then the value of [BottomSheetThemeData.showDragHandle] is used. If that is also null, defaults to false.
+如果为 null，则使用 [BottomSheetThemeData.showDragHandle] 的值。如果该值也为 null，则默认值为 false。
 
-If this is true, the [animationController] must not be null. Use [BottomSheet.createAnimationController] to create one, or provide another AnimationController.
+如果此值为 true，则 [animationController] 不能为 null。可使用 [BottomSheet.createAnimationController] 创建一个，或提供另一个 AnimationController。

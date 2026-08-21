@@ -3,13 +3,13 @@ title: SnackBarAction
 slug: SnackBarAction-class
 ---
 
-A button for a [SnackBar], known as an "action".
+[SnackBar] 的按钮，称为"操作"（action）。
 
-Snack bar actions are always enabled. Instead of disabling a snack bar action, avoid including it in the snack bar in the first place.
+SnackBar 的操作按钮始终处于启用状态。与其禁用某个操作按钮，不如一开始就不将它包含在该 SnackBar 中。
 
-Snack bar actions can only be pressed once. Subsequent presses are ignored.
+SnackBar 的操作按钮只能被按下一次，后续的按下操作会被忽略。
 
-See also:
+另请参阅：
 
 - [SnackBar]
 - <https://material.io/design/components/snackbars.html>
@@ -30,38 +30,38 @@ const SnackBarAction({
 })
 ```
 
-Creates an action for a [SnackBar].
+为 [SnackBar] 创建一个操作按钮。
 
 ## 实例属性
 
 ### backgroundColor
 
-The button background fill color. If not provided, defaults to [SnackBarThemeData.actionBackgroundColor].
+按钮的背景填充色。如果未提供，默认使用 [SnackBarThemeData.actionBackgroundColor]。
 
-If [backgroundColor] is a [WidgetStateColor], then the text color will be resolved against the set of [WidgetState]s that the action text is in, thus allowing for different colors for the states.
+如果 [backgroundColor] 是 [WidgetStateColor]，则文本颜色会根据操作文本所处的 [WidgetState] 集合进行解析，从而可以为不同状态设置不同的颜色。
 
 ### disabledBackgroundColor
 
-The button disabled background color. This color is shown after the [SnackBarAction] is dismissed.
+按钮禁用状态下的背景色。[SnackBarAction] 被关闭后会显示此颜色。
 
-If not provided, defaults to [SnackBarThemeData.disabledActionBackgroundColor].
+如果未提供，默认使用 [SnackBarThemeData.disabledActionBackgroundColor]。
 
 ### disabledTextColor
 
-The button disabled label color. This color is shown after the [SnackBarAction] is dismissed.
+按钮禁用状态下的标签颜色。[SnackBarAction] 被关闭后会显示此颜色。
 
 ### label
 
-The button label.
+按钮的标签。
 
 ### onPressed
 
-The callback to be called when the button is pressed.
+按钮被按下时调用的回调。
 
-This callback will be called at most once each time this action is displayed in a [SnackBar].
+每次该操作按钮在 [SnackBar] 中显示时，此回调最多只会被调用一次。
 
 ### textColor
 
-The button label color. If not provided, defaults to [SnackBarThemeData.actionTextColor].
+按钮的标签颜色。如果未提供，默认使用 [SnackBarThemeData.actionTextColor]。
 
-If [textColor] is a [WidgetStateColor], then the text color will be resolved against the set of [WidgetState]s that the action text is in, thus allowing for different colors for states such as pressed, hovered and others.
+如果 [textColor] 是 [WidgetStateColor]，则文本颜色会根据操作文本所处的 [WidgetState] 集合进行解析，从而可以为按下、悬停等不同状态设置不同的颜色。

@@ -3,17 +3,17 @@ title: CardTheme
 slug: CardTheme-class
 ---
 
-Defines default property values for descendant [Card] widgets.
+为后代 [Card] 组件定义默认属性值。
 
-Descendant widgets obtain the current [CardThemeData] object using [CardTheme.of]. Instances of [CardThemeData] can be customized with [CardThemeData.copyWith].
+后代组件通过 [CardTheme.of] 获取当前的 [CardThemeData] 对象。可以用 [CardThemeData.copyWith] 自定义 [CardThemeData] 实例。
 
-Typically a [CardThemeData] is specified as part of the overall [Theme] with [ThemeData.cardTheme].
+通常使用 [ThemeData.cardTheme] 将 [CardThemeData] 指定为整体 [Theme] 的一部分。
 
-All [CardThemeData] properties are `null` by default. When null, the [Card] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults.
+所有 [CardThemeData] 属性默认均为 `null`。当为 null 时，[Card] 会使用 [ThemeData] 中的值（如果存在），否则会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -34,9 +34,9 @@ const CardTheme({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.cardTheme].
+创建一个可用于 [ThemeData.cardTheme] 的主题。
 
-The [elevation] must be null or non-negative.
+[elevation] 必须为 null 或非负数。
 
 ## 静态方法
 
@@ -46,11 +46,11 @@ The [elevation] must be null or non-negative.
 CardTheme lerp(CardTheme? a, CardTheme? b, double t)
 ```
 
-Linearly interpolate between two Card themes.
+在两个 Card 主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
-This method is obsolete and will be deprecated in a future release: please use the [CardThemeData.lerp] instead.
+此方法已过时，将在未来版本中弃用：请改用 [CardThemeData.lerp]。
 
 ### of
 
@@ -58,11 +58,11 @@ This method is obsolete and will be deprecated in a future release: please use t
 CardThemeData of(BuildContext context)
 ```
 
-Returns the configuration [data] from the closest [CardTheme] ancestor.
+返回距离最近的 [CardTheme] 祖先的配置 [data]。
 
-If there is no ancestor, it returns [ThemeData.cardTheme].
+如果没有祖先，则返回 [ThemeData.cardTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 CardThemeData theme = CardTheme.of(context);
@@ -72,57 +72,57 @@ CardThemeData theme = CardTheme.of(context);
 
 ### clipBehavior
 
-no setter
-Overrides the default value for [Card.clipBehavior].
+无设置器（no setter）
+覆盖 [Card.clipBehavior] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [CardThemeData.clipBehavior] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [CardThemeData.clipBehavior] 属性。
 
 ### color
 
-no setter
-Overrides the default value for [Card.color].
+无设置器（no setter）
+覆盖 [Card.color] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [CardThemeData.color] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [CardThemeData.color] 属性。
 
 ### data
 
-no setter
-The properties used for all descendant [Card] widgets.
+无设置器（no setter）
+用于所有后代 [Card] 组件的属性。
 
 ### elevation
 
-no setter
-Overrides the default value for [Card.elevation].
+无设置器（no setter）
+覆盖 [Card.elevation] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [CardThemeData.elevation] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [CardThemeData.elevation] 属性。
 
 ### margin
 
-no setter
-Overrides the default value for [Card.margin].
+无设置器（no setter）
+覆盖 [Card.margin] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [CardThemeData.margin] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [CardThemeData.margin] 属性。
 
 ### shadowColor
 
-no setter
-Overrides the default value for [Card.shadowColor].
+无设置器（no setter）
+覆盖 [Card.shadowColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [CardThemeData.shadowColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [CardThemeData.shadowColor] 属性。
 
 ### shape
 
-no setter
-Overrides the default value for [Card.shape].
+无设置器（no setter）
+覆盖 [Card.shape] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [CardThemeData.shape] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [CardThemeData.shape] 属性。
 
 ### surfaceTintColor
 
-no setter
-Overrides the default value for [Card.surfaceTintColor].
+无设置器（no setter）
+覆盖 [Card.surfaceTintColor] 的默认值。
 
-This property is obsolete and will be deprecated in a future release: please use the [CardThemeData.surfaceTintColor] property in [data] instead.
+此属性已过时，将在未来版本中弃用：请改用 [data] 中的 [CardThemeData.surfaceTintColor] 属性。
 
 ## 实例方法
 
@@ -140,6 +140,6 @@ CardTheme copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并用给定的字段值替换原有值。
 
-This method is obsolete and will be deprecated in a future release: please use the [CardThemeData.copyWith] instead.
+此方法已过时，将在未来版本中弃用：请改用 [CardThemeData.copyWith]。

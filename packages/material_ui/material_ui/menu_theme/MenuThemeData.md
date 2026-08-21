@@ -3,18 +3,18 @@ title: MenuThemeData
 slug: MenuThemeData-class
 ---
 
-Defines the configuration of the submenus created by the [SubmenuButton], [MenuBar], or [MenuAnchor] widgets.
+定义由 [SubmenuButton]、[MenuBar] 或 [MenuAnchor] 组件创建的子菜单的配置。
 
-Descendant widgets obtain the current [MenuThemeData] object using [MenuTheme.of].
+后代组件使用 [MenuTheme.of] 获取当前的 [MenuThemeData] 对象。
 
-Typically, a [MenuThemeData] is specified as part of the overall [Theme] with [ThemeData.menuTheme]. Otherwise, [MenuTheme] can be used to configure its own widget subtree.
+通常，[MenuThemeData] 会通过 [ThemeData.menuTheme] 作为整体 [Theme] 的一部分来指定。此外，也可以使用 [MenuTheme] 为其自身的组件子树进行配置。
 
-All [MenuThemeData] properties are `null` by default. If any of these properties are null, the menu bar will provide its own defaults.
+[MenuThemeData] 的所有属性默认均为 `null`。如果这些属性中有为 null 的，菜单栏会为其提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme for the application.
-- [MenuBarThemeData], which describes the theme for the menu bar itself in a [MenuBar] widget.
+- [ThemeData]，描述应用程序的整体主题。
+- [MenuBarThemeData]，描述 [MenuBar] 组件中菜单栏自身的主题。
 
 ## 构造函数
 
@@ -27,7 +27,7 @@ const MenuThemeData({
 })
 ```
 
-Creates a const set of properties used to configure [MenuTheme].
+创建一组用于配置 [MenuTheme] 的 const 属性。
 
 ## 静态方法
 
@@ -37,22 +37,22 @@ Creates a const set of properties used to configure [MenuTheme].
 MenuThemeData? lerp(MenuThemeData? a, MenuThemeData? b, double t)
 ```
 
-Linearly interpolate between two menu button themes.
+在两个菜单按钮主题之间进行线性插值。
 
 ## 实例属性
 
 ### style
 
-The [MenuStyle] of a [SubmenuButton] menu.
+[SubmenuButton] 菜单的 [MenuStyle]。
 
-Any values not set in the [MenuStyle] will use the menu default for that property.
+[MenuStyle] 中未设置的值，会为该属性使用菜单的默认值。
 
 ### submenuIcon
 
-If provided, the widget replaces the default [SubmenuButton] arrow icon.
+如果提供了此组件，它将替换默认的 [SubmenuButton] 箭头图标。
 
-Resolves in the following states:
+在以下状态下会解析取值：
 
-- [WidgetState.disabled].
-- [WidgetState.hovered].
-- [WidgetState.focused].
+- [WidgetState.disabled]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。

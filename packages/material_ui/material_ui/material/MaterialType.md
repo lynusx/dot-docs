@@ -3,35 +3,35 @@ title: MaterialType
 slug: MaterialType-enum
 ---
 
-The various kinds of material in Material Design. Used to configure the default behavior of [Material] widgets.
+Material Design 中各种 Material 的种类，用于配置 [Material] 组件的默认行为。
 
-See also:
+另请参阅：
 
-- [Material], in particular [Material.type].
+- [Material]，尤其是 [Material.type]。
 - [kMaterialEdges]
 
 ## 枚举值
 
 ### canvas
 
-Rectangle using default theme canvas color.
+使用默认主题画布颜色的矩形。
 
 ### card
 
-Rounded edges, card theme color.
+圆角边缘，卡片主题颜色。
 
 ### circle
 
-A circle, no color by default (used for floating action buttons).
+圆形，默认无颜色（用于浮动操作按钮）。
 
 ### button
 
-Rounded edges, no color by default (used for [MaterialButton] buttons).
+圆角边缘，默认无颜色（用于 [MaterialButton] 按钮）。
 
 ### transparency
 
-A transparent piece of material that draws ink splashes and highlights.
+一块透明的 Material，用于绘制水波纹扩散和高亮效果。
 
-While the material metaphor describes child widgets as printed on the material itself and do not hide ink effects, in practice the [Material] widget draws child widgets on top of the ink effects. A [Material] with type transparency can be placed on top of opaque widgets to show ink effects on top of them.
+虽然 Material 隐喻将子组件描述为印刷在 Material 本身之上、不会遮挡水波纹效果，但实际上 [Material] 组件会将子组件绘制在水波纹效果的上方。将 type 设为 transparency 的 [Material] 可以放置在不透明组件之上，从而在这些组件上方显示水波纹效果。
 
-Prefer using the [Ink] widget for showing ink effects on top of opaque widgets.
+若要在不透明组件上方显示水波纹效果，建议优先使用 [Ink] 组件。

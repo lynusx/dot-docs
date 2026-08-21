@@ -3,9 +3,9 @@ title: DatePickerTheme
 slug: DatePickerTheme-class
 ---
 
-An inherited widget that defines the visual properties for [DatePickerDialog]s in this widget's subtree.
+一个继承组件（`InheritedWidget`），用于为该组件子树中的 [DatePickerDialog] 定义视觉属性。
 
-Values specified here are used for [DatePickerDialog] properties that are not given an explicit non-null value.
+此处指定的值将用于 [DatePickerDialog] 中未被显式赋予非空值的属性。
 
 ## 构造函数
 
@@ -19,7 +19,7 @@ const DatePickerTheme({
 })
 ```
 
-Creates a [DatePickerTheme] that controls visual parameters for descendant [DatePickerDialog]s.
+创建一个 [DatePickerTheme]，用于控制子代 [DatePickerDialog] 的视觉参数。
 
 ## 静态方法
 
@@ -29,14 +29,14 @@ Creates a [DatePickerTheme] that controls visual parameters for descendant [Date
 DatePickerThemeData defaults(BuildContext context)
 ```
 
-A DatePickerThemeData used as the default properties for date pickers.
+用作日期选择器默认属性的 DatePickerThemeData。
 
-This is only used for properties not already specified in the ambient [DatePickerTheme.of].
+此属性仅在周边环境的 [DatePickerTheme.of] 未指定相应属性时才会使用。
 
-See also:
+另请参阅：
 
-- [of], which will return the data from [ThemeData.datePickerTheme] if it doesn't find a [DatePickerTheme] ancestor, instead of returning null.
-- [maybeOf], which returns null if it doesn't find a [DatePickerTheme] ancestor.
+- [of]：如果找不到 [DatePickerTheme] 祖先节点，将返回 [ThemeData.datePickerTheme] 中的数据，而不是返回 null。
+- [maybeOf]：如果找不到 [DatePickerTheme] 祖先节点，则返回 null。
 
 ### maybeOf
 
@@ -44,25 +44,25 @@ See also:
 DatePickerThemeData? maybeOf(BuildContext context)
 ```
 
-The data from the closest instance of this class that encloses the given context, if any.
+返回包含给定上下文（context）的、最近一个此类实例中的数据（如果存在）。
 
-Use this function if you want to allow situations where no [DatePickerTheme] is in scope. Prefer using [DatePickerTheme.of] in situations where a [DatePickerThemeData] is expected to be non-null.
+如果希望在作用域内没有 [DatePickerTheme] 时也能正常处理，请使用此函数。若预期 [DatePickerThemeData] 应为非空，则优先使用 [DatePickerTheme.of]。
 
-If there is no [DatePickerTheme] in scope, then this function will return null.
+如果作用域内没有 [DatePickerTheme]，则此函数将返回 null。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DatePickerThemeData? theme = DatePickerTheme.maybeOf(context);
 if (theme == null) {
-  // Do something else instead.
+  // 改为执行其他操作。
 }
 ```
 
-See also:
+另请参阅：
 
-- [of], which will return the data from [ThemeData.datePickerTheme] if it doesn't find a [DatePickerTheme] ancestor, instead of returning null.
-- [defaults], which will return the default properties used when no other [DatePickerTheme] has been provided.
+- [of]：如果找不到 [DatePickerTheme] 祖先节点，将返回 [ThemeData.datePickerTheme] 中的数据，而不是返回 null。
+- [defaults]：在没有提供其他 [DatePickerTheme] 时，返回所使用的默认属性。
 
 ### of
 
@@ -70,23 +70,23 @@ See also:
 DatePickerThemeData of(BuildContext context)
 ```
 
-The [data] from the closest instance of this class that encloses the given context.
+返回包含给定上下文（context）的、最近一个此类实例中的 [data]。
 
-If there is no [DatePickerTheme] in scope, this will return [ThemeData.datePickerTheme] from the ambient [Theme].
+如果作用域内没有 [DatePickerTheme]，则返回周边环境 [Theme] 中的 [ThemeData.datePickerTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 DatePickerThemeData theme = DatePickerTheme.of(context);
 ```
 
-See also:
+另请参阅：
 
-- [maybeOf], which returns null if it doesn't find a [DatePickerTheme] ancestor.
-- [defaults], which will return the default properties used when no other [DatePickerTheme] has been provided.
+- [maybeOf]：如果找不到 [DatePickerTheme] 祖先节点，则返回 null。
+- [defaults]：在没有提供其他 [DatePickerTheme] 时，返回所使用的默认属性。
 
 ## 实例属性
 
 ### data
 
-Specifies the visual properties used by descendant [DatePickerDialog] widgets.
+指定子代 [DatePickerDialog] 组件所使用的视觉属性。

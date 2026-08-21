@@ -3,14 +3,14 @@ title: ElevatedButtonTheme
 slug: ElevatedButtonTheme-class
 ---
 
-Overrides the default [ButtonStyle] of its [ElevatedButton] descendants.
+覆盖其 [ElevatedButton] 后代组件的默认 [ButtonStyle]。
 
-See also:
+另请参阅：
 
-- [ElevatedButtonThemeData], which is used to configure this theme.
-- [ElevatedButton.defaultStyleOf], which returns the default [ButtonStyle] for elevated buttons.
-- [ElevatedButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with [ElevatedButton]'s defaults.
-- [ThemeData.elevatedButtonTheme], which can be used to override the default [ButtonStyle] for [ElevatedButton]s below the overall [Theme].
+- [ElevatedButtonThemeData]，用于配置此主题。
+- [ElevatedButton.defaultStyleOf]，返回凸起按钮的默认 [ButtonStyle]。
+- [ElevatedButton.styleFrom]，将简单的值转换为与 [ElevatedButton] 默认值一致的 [ButtonStyle]。
+- [ThemeData.elevatedButtonTheme]，可用于覆盖整体 [Theme] 下所有 [ElevatedButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -24,7 +24,7 @@ const ElevatedButtonTheme({
 })
 ```
 
-Create a [ElevatedButtonTheme].
+创建一个 [ElevatedButtonTheme]。
 
 ## 静态方法
 
@@ -34,11 +34,11 @@ Create a [ElevatedButtonTheme].
 ElevatedButtonThemeData of(BuildContext context)
 ```
 
-Retrieves the [ElevatedButtonThemeData] from the closest ancestor [ElevatedButtonTheme].
+从最近的祖先 [ElevatedButtonTheme] 中获取 [ElevatedButtonThemeData]。
 
-If there is no enclosing [ElevatedButtonTheme] widget, then [ThemeData.elevatedButtonTheme] is used.
+如果没有外层的 [ElevatedButtonTheme] 组件，则使用 [ThemeData.elevatedButtonTheme]。
 
-Typical usage is as follows:
+典型用法如下：
 
 ```dart
 ElevatedButtonThemeData theme = ElevatedButtonTheme.of(context);
@@ -48,4 +48,4 @@ ElevatedButtonThemeData theme = ElevatedButtonTheme.of(context);
 
 ### data
 
-The configuration of this theme.
+此主题的配置。

@@ -3,15 +3,15 @@ title: Slider
 slug: Slider-class
 ---
 
-A Material Design slider.
+一个 Material Design 滑块。
 
-Used to select from a range of values.
+用于从一个取值范围中选择一个值。
 
-Learn more about [Slider] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=ufb4gIPDmEs).
+在 [Flutter YouTube 频道](https://www.youtube.com/watch?v=ufb4gIPDmEs) 上了解更多关于 [Slider] 的信息。
 
 <callout-box>
 
-This example showcases non-discrete and discrete [Slider]s. The [Slider]s will show the updated ![Material 3 Design appearance](https://m3.material.io/components/sliders/overview) when setting the [Slider.year2023] flag to false.
+此示例展示了非离散和离散的 [Slider]。当将 [Slider.year2023] 标志设置为 false 时，[Slider] 会展示更新后的 ![Material 3 设计外观](https://m3.material.io/components/sliders/overview)。
 
 {@macro material_ui.dartpad_guide}
 
@@ -21,7 +21,7 @@ This example showcases non-discrete and discrete [Slider]s. The [Slider]s will s
 
 <callout-box>
 
-This example shows a [Slider] widget using the [Slider.secondaryTrackValue] to show a secondary track in the slider.
+此示例展示了一个使用 [Slider.secondaryTrackValue] 在滑块中显示次要轨道的 [Slider] 组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -29,35 +29,35 @@ This example shows a [Slider] widget using the [Slider.secondaryTrackValue] to s
 
 </callout-box>
 
-A slider can be used to select from either a continuous or a discrete set of values. The default is to use a continuous range of values from [min] to [max]. To use discrete values, use a non-null value for [divisions], which indicates the number of discrete intervals. For example, if [min] is 0.0 and [max] is 50.0 and [divisions] is 5, then the slider can take on the discrete values 0.0, 10.0, 20.0, 30.0, 40.0, and 50.0.
+滑块既可用于从连续取值集合中选择，也可用于从离散取值集合中选择。默认使用从 [min] 到 [max] 的连续取值范围。要使用离散取值，请为 [divisions] 提供一个非空值，它表示离散区间的数量。例如，如果 [min] 为 0.0，[max] 为 50.0，[divisions] 为 5，那么滑块可以取 0.0、10.0、20.0、30.0、40.0 和 50.0 这些离散值。
 
-The terms for the parts of a slider are:
+滑块各部分的术语如下：
 
-- The "thumb", which is a shape that slides horizontally when the user drags it.
-- The "track", which is the line that the slider thumb slides along.
-- The "value indicator", which is a shape that pops up when the user is dragging the thumb to indicate the value being selected.
-- The "active" side of the slider is the side between the thumb and the minimum value.
-- The "inactive" side of the slider is the side between the thumb and the maximum value.
+- "滑块把手（thumb）"：用户拖动时会水平滑动的形状。
+- "轨道（track）"：滑块把手滑动所沿的线条。
+- "取值指示器（value indicator）"：用户拖动把手时弹出的形状，用于指示所选择的值。
+- 滑块的"激活（active）"一侧是把手与最小值之间的一侧。
+- 滑块的"未激活（inactive）"一侧是把手与最大值之间的一侧。
 
-The slider will be disabled if [onChanged] is null or if the range given by [min]..[max] is empty (i.e. if [min] is equal to [max]).
+如果 [onChanged] 为 null，或 [min]..[max] 给出的范围为空（即 [min] 等于 [max]），滑块将被禁用。
 
-The slider widget itself does not maintain any state. Instead, when the state of the slider changes, the widget calls the [onChanged] callback. Most widgets that use a slider will listen for the [onChanged] callback and rebuild the slider with a new [value] to update the visual appearance of the slider. To know when the value starts to change, or when it is done changing, set the optional callbacks [onChangeStart] and/or [onChangeEnd].
+滑块组件本身不维护任何状态。相反，当滑块的状态发生变化时，此组件会调用 [onChanged] 回调。大多数使用滑块的组件会监听 [onChanged] 回调，并以新的 [value] 重建滑块，以更新滑块的视觉外观。若要在取值开始变化或变化结束时得到通知，请设置可选回调 [onChangeStart] 和/或 [onChangeEnd]。
 
-By default, a slider will be as wide as possible, centered vertically. When given unbounded constraints, it will attempt to make the track 144 pixels wide (with margins on each side) and will shrink-wrap vertically.
+默认情况下，滑块会尽可能宽，并垂直居中。当给定无约束的边界时，滑块会尝试使轨道宽度为 144 像素（两侧各留有边距），并在垂直方向收缩包裹。
 
-Requires one of its ancestors to be a [Material] widget.
+要求其祖先之一是 [Material] 组件。
 
-Requires one of its ancestors to be a [MediaQuery] widget. Typically, these are introduced by the [MaterialApp] or [WidgetsApp] widget at the top of your application widget tree.
+要求其祖先之一是 [MediaQuery] 组件。通常这些组件由应用组件树顶部的 [MaterialApp] 或 [WidgetsApp] 组件引入。
 
-To determine how it should be displayed (e.g. colors, thumb shape, etc.), a slider uses the [SliderThemeData] available from either a [SliderTheme] widget or the [ThemeData.sliderTheme] a [Theme] widget above it in the widget tree. You can also override some of the colors with the [activeColor] and [inactiveColor] properties, although more fine-grained control of the look is achieved using a [SliderThemeData].
+为确定滑块的显示方式（例如颜色、把手形状等），滑块会使用从组件树中其上方的 [SliderTheme] 组件或 [Theme] 组件的 [ThemeData.sliderTheme] 获取的 [SliderThemeData]。你也可以使用 [activeColor] 和 [inactiveColor] 属性覆盖部分颜色，不过要对外观进行更精细的控制，需要使用 [SliderThemeData]。
 
-See also:
+另请参阅：
 
-- [SliderTheme] and [SliderThemeData] for information about controlling the visual appearance of the slider.
-- [Radio], for selecting among a set of explicit values.
-- [Checkbox] and [Switch], for toggling a particular value on or off.
+- [SliderTheme] 和 [SliderThemeData]，了解如何控制滑块的视觉外观。
+- [Radio]，用于在一组明确的取值中进行选择。
+- [Checkbox] 和 [Switch]，用于切换某个值的开启或关闭。
 - <https://material.io/design/components/sliders.html>
-- [MediaQuery], from which the text scale factor is obtained.
+- [MediaQuery]，文本缩放系数由此获取。
 
 ## 构造函数
 
@@ -91,16 +91,16 @@ const Slider({
 })
 ```
 
-Creates a Material Design slider.
+创建一个 Material Design 滑块。
 
-The slider itself does not maintain any state. Instead, when the state of the slider changes, the widget calls the [onChanged] callback. Most widgets that use a slider will listen for the [onChanged] callback and rebuild the slider with a new [value] to update the visual appearance of the slider.
+滑块本身不维护任何状态。相反，当滑块的状态发生变化时，此组件会调用 [onChanged] 回调。大多数使用滑块的组件会监听 [onChanged] 回调，并以新的 [value] 重建滑块，以更新滑块的视觉外观。
 
-- [value] determines currently selected value for this slider.
-- [onChanged] is called while the user is selecting a new value for the slider.
-- [onChangeStart] is called when the user starts to select a new value for the slider.
-- [onChangeEnd] is called when the user is done selecting a new value for the slider.
+- [value] 决定此滑块当前选中的值。
+- 用户为滑块选择新值的过程中会调用 [onChanged]。
+- 用户开始为滑块选择新值时会调用 [onChangeStart]。
+- 用户完成为滑块选择新值时会调用 [onChangeEnd]。
 
-You can override some of the colors with the [activeColor] and [inactiveColor] properties, although more fine-grained control of the appearance is achieved using a [SliderThemeData].
+你可以使用 [activeColor] 和 [inactiveColor] 属性覆盖部分颜色，不过要对外观进行更精细的控制，需要使用 [SliderThemeData]。
 
 ### adaptive
 
@@ -131,33 +131,33 @@ const Slider.adaptive({
 })
 ```
 
-Creates an adaptive [Slider] based on the target platform, following Material design's [Cross-platform guidelines](https://material.io/design/platform-guidance/cross-platform-adaptation.html).
+根据目标平台创建自适应的 [Slider]，遵循 Material Design 的[跨平台指南](https://material.io/design/platform-guidance/cross-platform-adaptation.html)。
 
-Creates a [CupertinoSlider] if the target platform is iOS or macOS, creates a Material Design slider otherwise.
+如果目标平台是 iOS 或 macOS，则创建 [CupertinoSlider]，否则创建一个 Material Design 滑块。
 
-If a [CupertinoSlider] is created, the following parameters are ignored: [secondaryTrackValue], [label], [inactiveColor], [secondaryActiveColor], [semanticFormatterCallback], [showValueIndicator].
+如果创建的是 [CupertinoSlider]，以下参数将被忽略：[secondaryTrackValue]、[label]、[inactiveColor]、[secondaryActiveColor]、[semanticFormatterCallback]、[showValueIndicator]。
 
-The target platform is based on the current [Theme]: [ThemeData.platform].
+目标平台基于当前 [Theme] 的 [ThemeData.platform] 确定。
 
 ## 实例属性
 
 ### activeColor
 
-The color to use for the portion of the slider track that is active.
+滑块轨道激活部分使用的颜色。
 
-The "active" side of the slider is the side between the thumb and the minimum value.
+滑块的"激活"一侧是把手与最小值之间的一侧。
 
-If null, [SliderThemeData.activeTrackColor] of the ambient [SliderTheme] is used. If that is null, [ColorScheme.primary] of the surrounding [ThemeData] is used.
+如果为 null，将使用环境 [SliderTheme] 的 [SliderThemeData.activeTrackColor]。如果该值也为 null，则使用外层 [ThemeData] 的 [ColorScheme.primary]。
 
-Using a [SliderTheme] gives much more fine-grained control over the appearance of various components of the slider.
+使用 [SliderTheme] 可以对滑块各组成部分的外观进行更精细的控制。
 
 ### allowedInteraction
 
-Allowed way for the user to interact with the [Slider].
+用户与 [Slider] 交互的允许方式。
 
-For example, if this is set to [SliderInteraction.tapOnly], the user can interact with the slider only by tapping anywhere on the track. Sliding will have no effect.
+例如，如果设置为 [SliderInteraction.tapOnly]，用户只能通过点击轨道上的任意位置与滑块交互，滑动手势将不起作用。
 
-Defaults to [SliderInteraction.tapAndSlide].
+默认为 [SliderInteraction.tapAndSlide]。
 
 ### autofocus
 
@@ -165,11 +165,11 @@ Defaults to [SliderInteraction.tapAndSlide].
 
 ### divisions
 
-The number of discrete divisions.
+离散区间的数量。
 
-Typically used with [label] to show the current discrete value.
+通常与 [label] 搭配使用，以显示当前的离散取值。
 
-If null, the slider is continuous.
+如果为 null，滑块是连续的。
 
 ### focusNode
 
@@ -177,68 +177,68 @@ If null, the slider is continuous.
 
 ### inactiveColor
 
-The color for the inactive portion of the slider track.
+滑块轨道未激活部分的颜色。
 
-The "inactive" side of the slider is the side between the thumb and the maximum value.
+滑块的"未激活"一侧是把手与最大值之间的一侧。
 
-If null, [SliderThemeData.inactiveTrackColor] of the ambient [SliderTheme] is used. If [Slider.year2023] is false and [ThemeData.useMaterial3] is true, then [ColorScheme.secondaryContainer] is used and if [ThemeData.useMaterial3] is false, [ColorScheme.primary] with an opacity of 0.24 is used. Otherwise, [ColorScheme.surfaceContainerHighest] is used.
+如果为 null，将使用环境 [SliderTheme] 的 [SliderThemeData.inactiveTrackColor]。如果 [Slider.year2023] 为 false 且 [ThemeData.useMaterial3] 为 true，则使用 [ColorScheme.secondaryContainer]；如果 [ThemeData.useMaterial3] 为 false，则使用不透明度为 0.24 的 [ColorScheme.primary]。否则使用 [ColorScheme.surfaceContainerHighest]。
 
-Using a [SliderTheme] gives much more fine-grained control over the appearance of various components of the slider.
+使用 [SliderTheme] 可以对滑块各组成部分的外观进行更精细的控制。
 
-Ignored if this slider is created with [Slider.adaptive].
+如果此滑块通过 [Slider.adaptive] 创建，此属性将被忽略。
 
 ### label
 
-A label to show above the slider when the slider is active and [SliderThemeData.showValueIndicator] is satisfied.
+当滑块处于激活状态且满足 [SliderThemeData.showValueIndicator] 条件时，显示在滑块上方的标签。
 
-It is used to display the value of a discrete slider, and it is displayed as part of the value indicator shape.
+用于显示离散滑块的取值，作为取值指示器形状的一部分显示。
 
-The label is rendered using the active [ThemeData]'s [TextTheme.bodyLarge] text style, with the theme data's [ColorScheme.onPrimary] color. The label's text style can be overridden with [SliderThemeData.valueIndicatorTextStyle].
+标签使用当前 [ThemeData] 的 [TextTheme.bodyLarge] 文本样式渲染，颜色为该主题数据的 [ColorScheme.onPrimary]。可以使用 [SliderThemeData.valueIndicatorTextStyle] 覆盖标签的文本样式。
 
-If null, then the value indicator will not be displayed.
+如果为 null，则不显示取值指示器。
 
-Ignored if this slider is created with [Slider.adaptive].
+如果此滑块通过 [Slider.adaptive] 创建，此属性将被忽略。
 
-See also:
+另请参阅：
 
-- [SliderComponentShape] for how to create a custom value indicator shape.
+- [SliderComponentShape]，了解如何创建自定义的取值指示器形状。
 
 ### max
 
-The maximum value the user can select.
+用户可以选择的最大值。
 
-Defaults to 1.0. Must be greater than or equal to [min].
+默认为 1.0。必须大于或等于 [min]。
 
-If the [max] is equal to the [min], then the slider is disabled.
+如果 [max] 等于 [min]，则滑块被禁用。
 
 ### min
 
-The minimum value the user can select.
+用户可以选择的最小值。
 
-Defaults to 0.0. Must be less than or equal to [max].
+默认为 0.0。必须小于或等于 [max]。
 
-If the [max] is equal to the [min], then the slider is disabled.
+如果 [max] 等于 [min]，则滑块被禁用。
 
 ### mouseCursor
 
 {@template material_ui.slider.mouseCursor}
-The cursor for a mouse pointer when it enters or is hovering over the widget.
+鼠标指针进入或悬停在组件上时使用的光标。
 
-If [mouseCursor] is a [WidgetStateMouseCursor], [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
+如果 [mouseCursor] 是 [WidgetStateMouseCursor]，将针对以下 [WidgetState] 使用 [WidgetStateProperty.resolve]：
 
-- [WidgetState.dragged].
-- [WidgetState.hovered].
-- [WidgetState.focused].
-- [WidgetState.disabled].
+- [WidgetState.dragged]。
+- [WidgetState.hovered]。
+- [WidgetState.focused]。
+- [WidgetState.disabled]。
   {@endtemplate}
 
-If null, then the value of [SliderThemeData.mouseCursor] is used. If that is also null, then [WidgetStateMouseCursor.clickable] is used.
+如果为 null，将使用 [SliderThemeData.mouseCursor] 的值。如果该值也为 null，则使用 [WidgetStateMouseCursor.clickable]。
 
 ### onChangeEnd
 
-Called when the user is done selecting a new value for the slider.
+当用户完成为滑块选择新值时调用。
 
-This callback shouldn't be used to update the slider [value] (use [onChanged] for that), but rather to know when the user has completed selecting a new [value] by ending a drag or a click.
+此回调不应用于更新滑块的 [value]（应使用 [onChanged] 完成此操作），而是用于知晓用户何时通过结束拖动或点击完成了新 [value] 的选择。
 
 <callout-box>
 
@@ -262,17 +262,17 @@ Slider(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [onChangeStart] for a callback that is called when a value change begins.
+- [onChangeStart]，一个在取值变化开始时调用的回调。
 
 ### onChangeStart
 
-Called when the user starts selecting a new value for the slider.
+当用户开始为滑块选择新值时调用。
 
-This callback shouldn't be used to update the slider [value] (use [onChanged] for that), but rather to be notified when the user has started selecting a new value by starting a drag or with a tap.
+此回调不应用于更新滑块的 [value]（应使用 [onChanged] 完成此操作），而是用于在用户通过开始拖动或点击开始选择新值时得到通知。
 
-The value passed will be the last [value] that the slider had before the change began.
+传入的值是滑块在变化开始前的最后一个 [value]。
 
 <callout-box>
 
@@ -296,19 +296,19 @@ Slider(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [onChangeEnd] for a callback that is called when the value change is complete.
+- [onChangeEnd]，一个在取值变化完成时调用的回调。
 
 ### onChanged
 
-Called during a drag when the user is selecting a new value for the slider by dragging.
+当用户通过拖动为滑块选择新值时，在拖动过程中调用。
 
-The slider passes the new value to the callback but does not actually change state until the parent widget rebuilds the slider with the new value.
+滑块会将新值传递给此回调，但在父组件用新值重建滑块之前，实际状态不会发生变化。
 
-If null, the slider will be displayed as disabled.
+如果为 null，滑块将显示为禁用状态。
 
-The callback provided to onChanged should update the state of the parent [StatefulWidget] using the [State.setState] method, so that the parent gets rebuilt; for example:
+提供给 onChanged 的回调应使用 [State.setState] 方法更新父级 [StatefulWidget] 的状态，以便父组件得以重建；例如：
 
 <callout-box>
 
@@ -329,58 +329,58 @@ Slider(
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [onChangeStart] for a callback that is called when the user starts changing the value.
-- [onChangeEnd] for a callback that is called when the user stops changing the value.
+- [onChangeStart]，一个在用户开始改变取值时调用的回调。
+- [onChangeEnd]，一个在用户停止改变取值时调用的回调。
 
 ### overlayColor
 
-The highlight color that's typically used to indicate that the slider thumb is focused, hovered, or dragged.
+通常用于指示滑块把手处于聚焦、悬停或拖动状态的高亮颜色。
 
-If this property is null, [Slider] will use [activeColor] with an opacity of 0.12, If null, [SliderThemeData.overlayColor] will be used.
+如果此属性为 null，[Slider] 将使用不透明度为 0.12 的 [activeColor]；如果 [activeColor] 也为 null，将使用 [SliderThemeData.overlayColor]。
 
-If that is also null, If [ThemeData.useMaterial3] is true, Slider will use [ColorScheme.primary] with an opacity of 0.08 when slider thumb is hovered and with an opacity of 0.1 when slider thumb is focused or dragged, If [ThemeData.useMaterial3] is false, defaults to [ColorScheme.primary] with an opacity of 0.12.
+如果该值也为 null：若 [ThemeData.useMaterial3] 为 true，滑块把手悬停时 Slider 将使用不透明度为 0.08 的 [ColorScheme.primary]，把手聚焦或拖动时使用不透明度为 0.1 的 [ColorScheme.primary]；若 [ThemeData.useMaterial3] 为 false，默认使用不透明度为 0.12 的 [ColorScheme.primary]。
 
 ### padding
 
-Determines the padding around the [Slider].
+决定 [Slider] 周围的内边距。
 
-If specified, this padding overrides the default vertical padding of the [Slider], defaults to the height of the overlay shape, and the horizontal padding, defaults to the width of the thumb shape or overlay shape, whichever is larger.
+如果指定了此值，将覆盖 [Slider] 的默认垂直内边距（默认等于溢出层形状的高度）和水平内边距（默认等于把手形状或溢出层形状二者中较大的宽度）。
 
 ### secondaryActiveColor
 
-The color to use for the portion of the slider track between the thumb and the [Slider.secondaryTrackValue].
+滑块把手与 [Slider.secondaryTrackValue] 之间那部分轨道使用的颜色。
 
-Defaults to the [SliderThemeData.secondaryActiveTrackColor] of the current [SliderTheme].
+默认为当前 [SliderTheme] 的 [SliderThemeData.secondaryActiveTrackColor]。
 
-If that is also null, defaults to [ColorScheme.primary] with an opacity of 0.54.
+如果该值也为 null，默认使用不透明度为 0.54 的 [ColorScheme.primary]。
 
-Using a [SliderTheme] gives much more fine-grained control over the appearance of various components of the slider.
+使用 [SliderTheme] 可以对滑块各组成部分的外观进行更精细的控制。
 
-Ignored if this slider is created with [Slider.adaptive].
+如果此滑块通过 [Slider.adaptive] 创建，此属性将被忽略。
 
 ### secondaryTrackValue
 
-The secondary track value for this slider.
+此滑块的次要轨道取值。
 
-If not null, a secondary track using [Slider.secondaryActiveColor] color is drawn between the thumb and this value, over the inactive track.
+如果非空，会在把手与该值之间、未激活轨道之上，绘制一条使用 [Slider.secondaryActiveColor] 颜色的次要轨道。
 
-If less than [Slider.value], then the secondary track is not shown.
+如果小于 [Slider.value]，则不显示次要轨道。
 
-It can be ideal for media scenarios such as showing the buffering progress while the [Slider.value] shows the play progress.
+这在媒体播放等场景中很有用，例如用次要轨道显示缓冲进度，同时用 [Slider.value] 显示播放进度。
 
 ### semanticFormatterCallback
 
-The callback used to create a semantic value from a slider value.
+用于根据滑块取值创建语义值（semantic value）的回调。
 
-Defaults to formatting values as a percentage.
+默认将取值格式化为百分比。
 
-This is used by accessibility frameworks like TalkBack on Android to inform users what the currently selected value is with more context.
+Android 上的 TalkBack 等无障碍框架会使用此回调，向用户提供关于当前所选取值的更多上下文信息。
 
 <callout-box>
 
-In the example below, a slider for currency values is configured to announce a value with a currency label.
+在下面的示例中，一个用于货币取值的滑块被配置为在播报取值时带上货币标签。
 
 ```dart
 Slider(
@@ -401,34 +401,34 @@ Slider(
 
 </callout-box>
 
-Ignored if this slider is created with [Slider.adaptive]
+如果此滑块通过 [Slider.adaptive] 创建，此属性将被忽略
 
 ### showValueIndicator
 
-Determines the conditions under which the value indicator is shown.
+决定显示取值指示器的条件。
 
-If [Slider.showValueIndicator] is null then the ambient [SliderThemeData.showValueIndicator] is used. If that is also null, defaults to [ShowValueIndicator.onlyForDiscrete].
+如果 [Slider.showValueIndicator] 为 null，将使用环境 [SliderThemeData.showValueIndicator]。如果该值也为 null，默认为 [ShowValueIndicator.onlyForDiscrete]。
 
 ### thumbColor
 
-The color of the thumb.
+把手的颜色。
 
-If this color is null, [Slider] will use [activeColor], If [activeColor] is also null, [Slider] will use [SliderThemeData.thumbColor].
+如果此颜色为 null，[Slider] 将使用 [activeColor]；如果 [activeColor] 也为 null，[Slider] 将使用 [SliderThemeData.thumbColor]。
 
-If that is also null, defaults to [ColorScheme.primary].
+如果该值也为 null，默认使用 [ColorScheme.primary]。
 
-- [CupertinoSlider] will have a white thumb (like the native default iOS slider).
+- [CupertinoSlider] 将拥有白色的把手（与原生默认的 iOS 滑块一致）。
 
 ### value
 
-The currently selected value for this slider.
+此滑块当前选中的值。
 
-The slider's thumb is drawn at a position that corresponds to this value.
+滑块的把手会绘制在与此值相对应的位置。
 
 ### year2023
 
-When true, the [Slider] will use the 2023 Material Design 3 appearance. Defaults to true.
+如果为 true，[Slider] 将使用 2023 年版的 Material Design 3 外观。默认为 true。
 
-If this is set to false, the [Slider] will use the latest Material Design 3 appearance, which was introduced in December 2023.
+如果设置为 false，[Slider] 将使用于 2023 年 12 月推出的最新 Material Design 3 外观。
 
-If [ThemeData.useMaterial3] is false, then this property is ignored.
+如果 [ThemeData.useMaterial3] 为 false，此属性将被忽略。

@@ -3,15 +3,15 @@ title: MenuStyle
 slug: MenuStyle-class
 ---
 
-The visual properties that menus have in common.
+菜单共有的可视属性。
 
-Menus created by [MenuBar] and [MenuAnchor] and their themes have a [MenuStyle] property which defines the visual properties whose default values are to be overridden. The default values are defined by the individual menu widgets and are typically based on overall theme's [ThemeData.colorScheme] and [ThemeData.textTheme].
+由 [MenuBar] 和 [MenuAnchor] 创建的菜单及其主题都拥有一个 [MenuStyle] 属性，用于定义要覆盖默认值的可视属性。默认值由各个菜单组件自身定义，通常基于整体主题的 [ThemeData.colorScheme] 和 [ThemeData.textTheme]。
 
-All of the [MenuStyle] properties are null by default.
+[MenuStyle] 的所有属性默认均为 null。
 
-Many of the [MenuStyle] properties are [WidgetStateProperty] objects which resolve to different values depending on the menu's state. For example the [Color] properties are defined with `WidgetStateProperty<Color>` and can resolve to different colors depending on if the menu is pressed, hovered, focused, disabled, etc.
+[MenuStyle] 的许多属性都是 [WidgetStateProperty] 对象，会根据菜单的状态解析为不同的值。例如，[Color] 类型属性使用 `WidgetStateProperty<Color>` 定义，可根据菜单是否处于按下、悬停、聚焦、禁用等状态解析出不同的颜色。
 
-These properties can override the default value for just one state or all of them. For example to create a [SubmenuButton] whose background color is the color scheme’s primary color with 50% opacity, but only when the menu is pressed, one could write:
+这些属性既可以只覆盖某一个状态的默认值，也可以覆盖所有状态。例如，要创建一个 [SubmenuButton]，使其仅在菜单被按下时，背景色为配色方案主色的 50% 不透明度版本，可以这样写：
 
 ```dart
 SubmenuButton(
@@ -30,7 +30,7 @@ SubmenuButton(
 ),
 ```
 
-In this case the background color for all other menu states would fall back to the [SubmenuButton]'s default values. To unconditionally set the menu's [backgroundColor] for all states one could write:
+在这种情况下，菜单其他状态的背景色都会回退到 [SubmenuButton] 的默认值。要为所有状态无条件设置菜单的 [backgroundColor]，可以这样写：
 
 ```dart
 const SubmenuButton(
@@ -42,7 +42,7 @@ const SubmenuButton(
 ),
 ```
 
-To configure all of the application's menus in the same way, specify the overall theme's `menuTheme`:
+要以相同方式配置应用中的所有菜单，可指定整体主题的 `menuTheme`：
 
 ```dart
 MaterialApp(
@@ -55,12 +55,12 @@ MaterialApp(
 ),
 ```
 
-See also:
+另请参阅：
 
-- [MenuAnchor], a widget which hosts cascading menus.
-- [MenuBar], a widget which defines a menu bar of buttons hosting cascading menus.
-- [MenuButtonTheme], the theme for [SubmenuButton]s and [MenuItemButton]s.
-- [ButtonStyle], a similar configuration object for button styles.
+- [MenuAnchor]，用于承载级联菜单的组件。
+- [MenuBar]，用于定义承载级联菜单的按钮菜单栏的组件。
+- [MenuButtonTheme]，[SubmenuButton] 和 [MenuItemButton] 的主题。
+- [ButtonStyle]，用于按钮样式的类似配置对象。
 
 ## 构造函数
 
@@ -84,7 +84,7 @@ const MenuStyle({
 })
 ```
 
-Create a [MenuStyle].
+创建一个 [MenuStyle]。
 
 ## 静态方法
 
@@ -94,87 +94,87 @@ Create a [MenuStyle].
 MenuStyle? lerp(MenuStyle? a, MenuStyle? b, double t)
 ```
 
-Linearly interpolate between two [MenuStyle]s.
+在两个 [MenuStyle] 之间进行线性插值。
 
 ## 实例属性
 
 ### alignment
 
-Determines the desired alignment of the submenu when opened relative to the button that opens it.
+确定子菜单打开时相对于触发它的按钮的期望对齐方式。
 
-If there isn't sufficient space to open the menu with the given alignment, and there's space on the other side of the button, then the alignment is swapped to it's opposite (1 becomes -1, etc.), and the menu will try to appear on the other side of the button. If there isn't enough space there either, then the menu will be pushed as far over as necessary to display as much of itself as possible, possibly overlapping the parent button.
+如果没有足够的空间以给定的对齐方式打开菜单，而按钮的另一侧有空间，则对齐方式会切换为相反方向（1 变为 -1，以此类推），菜单会尝试出现在按钮的另一侧。如果那一侧空间同样不足，菜单会被尽可能地推移，以显示出自身尽可能多的内容，此时可能会与父按钮重叠。
 
 ### backgroundColor
 
-The menu's background fill color.
+菜单的背景填充色。
 
 ### elevation
 
-The elevation of the menu's [Material].
+菜单所在 [Material] 的阴影高度（elevation）。
 
 ### fixedSize
 
-The menu's size.
+菜单的尺寸。
 
-This size is still constrained by the style's [minimumSize] and [maximumSize]. Fixed size dimensions whose value is [double.infinity] are ignored.
+此尺寸仍受样式的 [minimumSize] 和 [maximumSize] 约束。值为 [double.infinity] 的固定尺寸维度会被忽略。
 
-To specify menus with a fixed width and the default height use `fixedSize: Size.fromWidth(320)`. Similarly, to specify a fixed height and the default width use `fixedSize: Size.fromHeight(100)`.
+要指定固定宽度和默认高度的菜单，可使用 `fixedSize: Size.fromWidth(320)`。同样，要指定固定高度和默认宽度，可使用 `fixedSize: Size.fromHeight(100)`。
 
 ### maximumSize
 
-The maximum size of the menu itself.
+菜单自身的最大尺寸。
 
-A [Size.infinite] or null value for this property means that the menu's maximum size is not constrained.
+此属性为 [Size.infinite] 或 null 时，表示菜单的最大尺寸不受约束。
 
-This value must be greater than or equal to [minimumSize].
+此值必须大于或等于 [minimumSize]。
 
 ### minimumSize
 
-The minimum size of the menu itself.
+菜单自身的最小尺寸。
 
-This value must be less than or equal to [maximumSize].
+此值必须小于或等于 [maximumSize]。
 
 ### mouseCursor
 
-The cursor for a mouse pointer when it enters or is hovering over this menu's [InkWell].
+鼠标指针进入或悬停在该菜单的 [InkWell] 上时所显示的光标。
 
 ### padding
 
-The padding between the menu's boundary and its child.
+菜单边界与其子组件之间的内边距。
 
 ### shadowColor
 
-The shadow color of the menu's [Material].
+菜单所在 [Material] 的阴影颜色。
 
-The material's elevation shadow can be difficult to see for dark themes, so by default the menu classes add a semi-transparent overlay to indicate elevation. See [ThemeData.applyElevationOverlayColor].
+在深色主题下，Material 的阴影高度投影可能难以看清，因此菜单类默认会添加一层半透明叠加层来表示阴影高度。参阅 [ThemeData.applyElevationOverlayColor]。
 
 ### shape
 
-The shape of the menu's underlying [Material].
+菜单底层 [Material] 的形状。
 
-This shape is combined with [side] to create a shape decorated with an outline.
+此形状会与 [side] 结合，创建一个带轮廓装饰的形状。
 
 ### side
 
-The color and weight of the menu's outline.
+菜单轮廓的颜色和粗细。
 
-This value is combined with [shape] to create a shape decorated with an outline.
+此值会与 [shape] 结合，创建一个带轮廓装饰的形状。
 
 ### surfaceTintColor
 
-The surface tint color of the menu's [Material].
+菜单所在 [Material] 的表面色调颜色。
 
-See [Material.surfaceTintColor] for more details.
+更多详情请参阅 [Material.surfaceTintColor]。
 
 ### visualDensity
 
-Defines how compact the menu's layout will be.
+定义菜单布局的紧凑程度。
 
 {@macro material_ui.themedata.visualDensity}
 
-See also:
+另请参阅：
 
-- [ThemeData.visualDensity], which specifies the [visualDensity] for all widgets within a [Theme].
+- [ThemeData.visualDensity]，用于为 [Theme] 内的所有组件指定 [visualDensity]。
 
 ## 实例方法
 
@@ -198,7 +198,7 @@ MenuStyle copyWith({
 })
 ```
 
-Returns a copy of this MenuStyle with the given fields replaced with the new values.
+返回此 MenuStyle 的一个副本，其中给定字段已替换为新值。
 
 ### merge
 
@@ -206,6 +206,6 @@ Returns a copy of this MenuStyle with the given fields replaced with the new val
 MenuStyle merge(MenuStyle? style)
 ```
 
-Returns a copy of this MenuStyle where the non-null fields in [style] have replaced the corresponding null fields in this MenuStyle.
+返回此 MenuStyle 的一个副本，其中 [style] 中的非空字段已替换此 MenuStyle 中对应的空字段。
 
-In other words, [style] is used to fill in unspecified (null) fields this MenuStyle.
+换句话说，[style] 用于填充此 MenuStyle 中未指定（null）的字段。

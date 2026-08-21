@@ -3,23 +3,23 @@ title: MaterialInkController
 slug: MaterialInkController-class
 ---
 
-An interface for creating [InkSplash]s and [InkHighlight]s on a [Material].
+一个接口，用于在 [Material] 上创建 [InkSplash] 和 [InkHighlight]。
 
-Typically obtained via [Material.of].
+通常通过 [Material.of] 获取。
 
 ## 实例属性
 
 ### color
 
 no setter
-The color of the material.
+Material 的颜色。
 
 ### vsync
 
 no setter
-The ticker provider used by the controller.
+此控制器所使用的 ticker provider。
 
-Ink features that are added to this controller with [addInkFeature] should use this vsync to drive their animations.
+通过 [addInkFeature] 添加到此控制器的水波纹效果，应使用此 vsync 来驱动其动画。
 
 ## 实例方法
 
@@ -29,9 +29,9 @@ Ink features that are added to this controller with [addInkFeature] should use t
 void addInkFeature(InkFeature feature)
 ```
 
-Add an [InkFeature], such as an [InkSplash] or an [InkHighlight].
+添加一个 [InkFeature]，例如 [InkSplash] 或 [InkHighlight]。
 
-The ink feature will paint as part of this controller.
+该水波纹效果会作为此控制器的一部分进行绘制。
 
 ### markNeedsPaint
 
@@ -39,4 +39,4 @@ The ink feature will paint as part of this controller.
 void markNeedsPaint()
 ```
 
-Notifies the controller that one of its ink features needs to repaint.
+通知控制器，其中一个水波纹效果需要重绘。

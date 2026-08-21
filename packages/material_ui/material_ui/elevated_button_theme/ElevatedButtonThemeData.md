@@ -3,17 +3,17 @@ title: ElevatedButtonThemeData
 slug: ElevatedButtonThemeData-class
 ---
 
-A [ButtonStyle] that overrides the default appearance of [ElevatedButton]s when it's used with [ElevatedButtonTheme] or with the overall [Theme]'s [ThemeData.elevatedButtonTheme].
+一个 [ButtonStyle]，在与 [ElevatedButtonTheme] 搭配使用，或作为整体 [Theme] 的 [ThemeData.elevatedButtonTheme] 使用时，会覆盖 [ElevatedButton] 的默认外观。
 
-The [style]'s properties override [ElevatedButton]'s default style, i.e. the [ButtonStyle] returned by [ElevatedButton.defaultStyleOf]. Only the style's non-null property values or resolved non-null [WidgetStateProperty] values are used.
+[style] 的属性会覆盖 [ElevatedButton] 的默认样式，即 [ElevatedButton.defaultStyleOf] 返回的 [ButtonStyle]。只有样式中非空的属性值，或解析后非空的 [WidgetStateProperty] 值才会被使用。
 
-See also:
+另请参阅：
 
-- [ElevatedButtonTheme], the theme which is configured with this class.
-- [ElevatedButton.defaultStyleOf], which returns the default [ButtonStyle] for text buttons.
-- [ElevatedButton.styleFrom], which converts simple values into a [ButtonStyle] that's consistent with [ElevatedButton]'s defaults.
-- [WidgetStateProperty.resolve], "resolve" a material state property to a simple value based on a set of [WidgetState]s.
-- [ThemeData.elevatedButtonTheme], which can be used to override the default [ButtonStyle] for [ElevatedButton]s below the overall [Theme].
+- [ElevatedButtonTheme]，使用此类进行配置的主题。
+- [ElevatedButton.defaultStyleOf]，返回文本按钮的默认 [ButtonStyle]。
+- [ElevatedButton.styleFrom]，将简单的值转换为与 [ElevatedButton] 默认值一致的 [ButtonStyle]。
+- [WidgetStateProperty.resolve]，根据一组 [WidgetState] 将某个 Material 状态属性“解析”为一个简单的值。
+- [ThemeData.elevatedButtonTheme]，可用于覆盖整体 [Theme] 下所有 [ElevatedButton] 的默认 [ButtonStyle]。
 
 ## 构造函数
 
@@ -23,9 +23,9 @@ See also:
 const ElevatedButtonThemeData({ButtonStyle? style})
 ```
 
-Creates an [ElevatedButtonThemeData].
+创建一个 [ElevatedButtonThemeData]。
 
-The [style] may be null.
+[style] 可以为空。
 
 ## 静态方法
 
@@ -39,14 +39,14 @@ ElevatedButtonThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two elevated button themes.
+在两个凸起按钮主题之间做线性插值。
 
 ## 实例属性
 
 ### style
 
-Overrides for [ElevatedButton]'s default style.
+对 [ElevatedButton] 默认样式的覆盖。
 
-Non-null properties or non-null resolved [WidgetStateProperty] values override the [ButtonStyle] returned by [ElevatedButton.defaultStyleOf].
+非空的属性，或解析后非空的 [WidgetStateProperty] 值，会覆盖 [ElevatedButton.defaultStyleOf] 返回的 [ButtonStyle]。
 
-If [style] is null, then this theme doesn't override anything.
+如果 [style] 为空，则此主题不会覆盖任何内容。

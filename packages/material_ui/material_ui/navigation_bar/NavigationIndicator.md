@@ -3,11 +3,11 @@ title: NavigationIndicator
 slug: NavigationIndicator-class
 ---
 
-Selection Indicator for the Material 3 [NavigationBar] and [NavigationRail] components.
+Material 3 [NavigationBar] 和 [NavigationRail] 组件的选中指示器。
 
-When [animation] is 0, the indicator is not present. As [animation] grows from 0 to 1, the indicator scales in on the x axis.
+当 [animation] 为 0 时，指示器不显示。随着 [animation] 从 0 增长到 1，指示器会沿 x 轴放大显示。
 
-Used in a [Stack] widget behind the icons in the Material 3 Navigation Bar to illuminate the selected destination.
+在 Material 3 导航栏中，此指示器用于图标背后的 [Stack] 组件中，以高亮显示选中的目的地。
 
 ## 构造函数
 
@@ -25,44 +25,44 @@ const NavigationIndicator({
 })
 ```
 
-Builds an indicator, usually used in a stack behind the icon of a navigation bar destination.
+构建一个指示器，通常用于导航栏目的地图标背后的堆叠层中。
 
 ## 实例属性
 
 ### animation
 
-Determines the scale of the indicator.
+决定指示器的缩放比例。
 
-When [animation] is 0, the indicator is not present. The indicator scales in as [animation] grows from 0 to 1.
+当 [animation] 为 0 时，指示器不显示。随着 [animation] 从 0 增长到 1，指示器会放大显示。
 
 ### borderRadius
 
-The border radius of the shape of the indicator.
+指示器形状的圆角半径。
 
-This is used to create a [RoundedRectangleBorder] shape for the indicator. This is ignored if [shape] is non-null.
+用于为指示器创建一个 [RoundedRectangleBorder] 形状。如果 [shape] 非 null，则忽略此属性。
 
-Defaults to `BorderRadius.circular(16)`.
+默认值为 `BorderRadius.circular(16)`。
 
 ### color
 
-The fill color of this indicator.
+此指示器的填充颜色。
 
-If null, defaults to [ColorScheme.secondary].
+如果为 null，默认值为 [ColorScheme.secondary]。
 
 ### height
 
-The height of this indicator.
+此指示器的高度。
 
-Defaults to `32`.
+默认值为 `32`。
 
 ### shape
 
-The shape of the indicator.
+指示器的形状。
 
-If non-null this is used as the shape used to draw the background of the indicator. If null then a [RoundedRectangleBorder] with the [borderRadius] is used.
+如果非 null，将用作绘制指示器背景所使用的形状。如果为 null，则使用带有 [borderRadius] 的 [RoundedRectangleBorder]。
 
 ### width
 
-The width of this indicator.
+此指示器的宽度。
 
-Defaults to `64`.
+默认值为 `64`。

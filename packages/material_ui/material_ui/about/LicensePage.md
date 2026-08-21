@@ -3,13 +3,13 @@ title: LicensePage
 slug: LicensePage-class
 ---
 
-A page that shows licenses for software used by the application.
+一个显示应用程序所用软件许可证的页面。
 
-To show a [LicensePage], use [showLicensePage].
+要显示 [LicensePage]，请使用 [showLicensePage]。
 
-The [AboutDialog] shown by [showAboutDialog] and [AboutListTile] includes a button that calls [showLicensePage].
+由 [showAboutDialog] 和 [AboutListTile] 显示的 [AboutDialog] 包含一个按钮，调用 [showLicensePage]。
 
-The licenses shown on the [LicensePage] are those returned by the [LicenseRegistry] API, which can be used to add more licenses to the list.
+[LicensePage] 上显示的许可证来自 [LicenseRegistry] API 的返回值，可以用它向列表中添加更多许可证。
 
 ## 构造函数
 
@@ -25,40 +25,40 @@ const LicensePage({
 })
 ```
 
-Creates a page that shows licenses for software used by the application.
+创建一个显示应用程序所用软件许可证的页面。
 
-The arguments are all optional. The application name, if omitted, will be derived from the nearest [Title] widget. The version and legalese values default to the empty string.
+所有参数都是可选的。如果省略应用程序名称，将从最近的 [Title] 组件推导得出。版本号和法律声明值默认为空字符串。
 
-The licenses shown on the [LicensePage] are those returned by the [LicenseRegistry] API, which can be used to add more licenses to the list.
+[LicensePage] 上显示的许可证来自 [LicenseRegistry] API 的返回值，可以用它向列表中添加更多许可证。
 
 ## 实例属性
 
 ### applicationIcon
 
-The icon to show below the application name.
+在应用程序名称下方显示的图标。
 
-By default no icon is shown.
+默认不显示图标。
 
-Typically this will be an [ImageIcon] widget. It should honor the [IconTheme]'s [IconThemeData.size].
+通常这会是一个 [ImageIcon] 组件。它应遵循 [IconTheme] 的 [IconThemeData.size]。
 
 ### applicationLegalese
 
-A string to show in small print.
+以小号字体显示的字符串。
 
-Typically this is a copyright notice.
+通常是版权声明。
 
-Defaults to the empty string.
+默认为空字符串。
 
 ### applicationName
 
-The name of the application.
+应用程序的名称。
 
-Defaults to the value of [Title.title], if a [Title] widget can be found. Otherwise, defaults to [Platform.resolvedExecutable].
+默认为 [Title.title] 的值（如果能找到 [Title] 组件）。否则默认为 [Platform.resolvedExecutable]。
 
 ### applicationVersion
 
-The version of this build of the application.
+此应用程序构建版本的版本号。
 
-This string is shown under the application name.
+该字符串显示在应用程序名称下方。
 
-Defaults to the empty string.
+默认为空字符串。

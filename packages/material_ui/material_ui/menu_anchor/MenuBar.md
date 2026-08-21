@@ -3,22 +3,22 @@ title: MenuBar
 slug: MenuBar-class
 ---
 
-A menu bar that manages cascading child menus.
+一个管理级联子菜单的菜单栏。
 
-This is a Material Design menu bar that typically resides above the main body of an application (but can go anywhere) that defines a menu system for invoking callbacks in response to user selection of a menu item.
+这是一个 Material Design 菜单栏，通常位于应用主体上方（但也可以放在任何位置），用于定义一套菜单系统，以响应用户对菜单项的选择来调用回调。
 
-The menus can be opened with a click or tap. Once a menu is opened, it can be navigated by using the arrow and tab keys or via mouse hover. Selecting a menu item can be done by pressing enter, or by clicking or tapping on the menu item. Clicking or tapping on any part of the user interface that isn't part of the menu system controlled by the same controller will cause all of the menus controlled by that controller to close, as will pressing the escape key.
+菜单可以通过点击或轻触打开。菜单打开后，可以使用方向键和 Tab 键或鼠标悬停来导航。选中菜单项可以通过按回车键，或点击、轻触该菜单项来完成。点击或轻触用户界面中不属于同一控制器所控制菜单系统的任何部分，都会导致该控制器所控制的所有菜单关闭，按 Esc 键同样会关闭菜单。
 
-When a menu item with a submenu is clicked on, it toggles the visibility of the submenu. When the menu item is hovered over, the submenu will open, and hovering over other items will close the previous menu and open the newly hovered one. When those open/close transitions occur, [SubmenuButton.onOpen], and [SubmenuButton.onClose] are called on the corresponding [SubmenuButton] child of the menu bar.
+点击带有子菜单的菜单项时，会切换该子菜单的显示状态。鼠标悬停在菜单项上时，子菜单会打开；悬停到其他菜单项上时会关闭之前的菜单并打开新悬停的菜单。发生这些打开/关闭转换时，菜单栏中对应的 [SubmenuButton] 子组件会调用其 [SubmenuButton.onOpen] 和 [SubmenuButton.onClose]。
 
 {@template material_ui.MenuBar.shortcuts_note}
-Menus using [MenuItemButton] can have a [SingleActivator] or [CharacterActivator] assigned to them as their [MenuItemButton.shortcut], which will display an appropriate shortcut hint. Even though the shortcut labels are displayed in the menu, shortcuts are not automatically handled. They must be available in whatever context they are appropriate, and handled via another mechanism.
+使用 [MenuItemButton] 的菜单项可以将 [SingleActivator] 或 [CharacterActivator] 指定为其 [MenuItemButton.shortcut]，这会显示相应的快捷键提示。虽然快捷键标签会显示在菜单中，但快捷键并不会被自动处理，必须在其适用的上下文中可用，并通过其他机制加以处理。
 
-If shortcuts should be generally enabled, but are not easily defined in a context surrounding the menu bar, consider registering them with a [ShortcutRegistry] (one is already included in the [WidgetsApp], and thus also [MaterialApp] and [CupertinoApp]), as shown in the example below. To be sure that selecting a menu item and triggering the shortcut do the same thing, it is recommended that they call the same callback.
+如果希望快捷键普遍启用，但难以在菜单栏周围的上下文中直接定义，可以考虑将它们注册到 [ShortcutRegistry] 中（[WidgetsApp] 中已经内置了一个，因此 [MaterialApp] 和 [CupertinoApp] 中也有），如下面的示例所示。为确保选中菜单项与触发快捷键的效果一致，建议二者调用同一个回调。
 
 <callout-box>
 
-This example shows a [MenuBar] that contains a single top level menu, containing three items: "About", a checkbox menu item for showing a message, and "Quit". The items are identified with an enum value, and the shortcuts are registered globally with the [ShortcutRegistry].
+此示例展示了一个 [MenuBar]，其中包含一个顶层菜单，该菜单又包含三个菜单项："About"、一个用于显示消息的复选框菜单项，以及"Quit"。这些菜单项用枚举值标识，快捷键通过 [ShortcutRegistry] 全局注册。
 
 {@macro material_ui.dartpad_guide}
 
@@ -29,15 +29,15 @@ This example shows a [MenuBar] that contains a single top level menu, containing
 
 {@macro material_ui.MenuAcceleratorLabel.accelerator_sample}
 
-See also:
+另请参阅：
 
-- [MenuAnchor], a widget that creates a region with a submenu and shows it when requested.
-- [SubmenuButton], a menu item which manages a submenu.
-- [MenuItemButton], a leaf menu item which displays the label, an optional shortcut label, and optional leading and trailing icons.
-- [PlatformMenuBar], which creates a menu bar that is rendered by the host platform instead of by Flutter (on macOS, for example).
-- [ShortcutRegistry], a registry of shortcuts that apply for the entire application.
-- [VoidCallbackIntent], to define intents that will call a [VoidCallback] and work with the [Actions] and [Shortcuts] system.
-- [CallbackShortcuts], to define shortcuts that call a callback without involving [Actions].
+- [MenuAnchor]，用于创建带有子菜单的区域，并在需要时显示该子菜单的组件。
+- [SubmenuButton]，管理子菜单的菜单项。
+- [MenuItemButton]，一个叶子菜单项，显示标签、可选的快捷键标签，以及可选的前导和尾随图标。
+- [PlatformMenuBar]，创建由宿主平台（而非 Flutter）渲染的菜单栏（例如在 macOS 上）。
+- [ShortcutRegistry]，适用于整个应用的快捷键注册表。
+- [VoidCallbackIntent]，用于定义调用 [VoidCallback] 的意图，并与 [Actions] 和 [Shortcuts] 系统配合使用。
+- [CallbackShortcuts]，用于定义调用回调而不涉及 [Actions] 的快捷键。
 
 ## 构造函数
 
@@ -53,17 +53,17 @@ const MenuBar({
 })
 ```
 
-Creates a const [MenuBar].
+创建一个 const 的 [MenuBar]。
 
-The [children] argument is required.
+[children] 参数是必需的。
 
 ## 实例属性
 
 ### children
 
-The list of menu items that are the top level children of the [MenuBar].
+作为 [MenuBar] 顶层子组件的菜单项列表。
 
-A Widget in Flutter is immutable, so directly modifying the [children] with [List] APIs such as `someMenuBarWidget.menus.add(...)` will result in incorrect behaviors. Whenever the menus list is modified, a new list object must be provided.
+Flutter 中的 Widget 是不可变的，因此直接用 [List] 的 API（例如 `someMenuBarWidget.menus.add(...)`）修改 [children] 会导致行为异常。每当需要修改菜单列表时，都必须提供一个新的列表对象。
 
 {@macro material_ui.MenuBar.shortcuts_note}
 
@@ -71,16 +71,16 @@ A Widget in Flutter is immutable, so directly modifying the [children] with [Lis
 
 {@macro cupertino_ui.Material.clipBehavior}
 
-Defaults to [Clip.none].
+默认值为 [Clip.none]。
 
 ### controller
 
-The [MenuController] to use for this menu bar.
+此菜单栏使用的 [MenuController]。
 
 ### style
 
-The [MenuStyle] that defines the visual attributes of the menu bar.
+定义菜单栏视觉属性的 [MenuStyle]。
 
-Colors and sizing of the menus is controllable via the [MenuStyle].
+菜单的颜色和尺寸可通过 [MenuStyle] 控制。
 
-Defaults to the ambient [MenuThemeData.style].
+默认值为环境中的 [MenuThemeData.style]。

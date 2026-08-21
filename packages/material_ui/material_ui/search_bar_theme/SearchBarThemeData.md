@@ -3,17 +3,17 @@ title: SearchBarThemeData
 slug: SearchBarThemeData-class
 ---
 
-Defines default property values for descendant [SearchBar] widgets.
+为后代 [SearchBar] 组件定义默认属性值。
 
-Descendant widgets obtain the current [SearchBarThemeData] object using [SearchBarTheme.of]. Instances of [SearchBarThemeData] can be customized with [SearchBarThemeData.copyWith].
+后代组件通过 [SearchBarTheme.of] 获取当前的 [SearchBarThemeData] 对象。可以使用 [SearchBarThemeData.copyWith] 自定义 [SearchBarThemeData] 实例。
 
-Typically a [SearchBarThemeData] is specified as part of the overall [Theme] with [ThemeData.searchBarTheme].
+通常通过 [ThemeData.searchBarTheme] 将 [SearchBarThemeData] 指定为整体 [Theme] 的一部分。
 
-All [SearchBarThemeData] properties are `null` by default. When null, the [SearchBar] will use the values from [ThemeData] if they exist, otherwise it will provide its own defaults based on the overall [Theme]'s colorScheme. See the individual [SearchBar] properties for details.
+[SearchBarThemeData] 的所有属性默认均为 `null`。当属性为空时，[SearchBar] 会使用 [ThemeData] 中的值（如果存在）；否则会基于整体 [Theme] 的 colorScheme 提供自己的默认值。详情请参阅 [SearchBar] 各个属性的说明。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
+- [ThemeData]，用于描述应用程序的整体主题信息。
 
 ## 构造函数
 
@@ -36,7 +36,7 @@ const SearchBarThemeData({
 })
 ```
 
-Creates a theme that can be used for [ThemeData.searchBarTheme].
+创建一个可用于 [ThemeData.searchBarTheme] 的主题。
 
 ## 静态方法
 
@@ -50,7 +50,7 @@ SearchBarThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two [SearchBarThemeData]s.
+在两个 [SearchBarThemeData] 对象之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -58,51 +58,51 @@ Linearly interpolate between two [SearchBarThemeData]s.
 
 ### backgroundColor
 
-Overrides the default value of the [SearchBar.backgroundColor].
+覆盖 [SearchBar.backgroundColor] 的默认值。
 
 ### constraints
 
-Overrides the value of size constraints for [SearchBar].
+覆盖 [SearchBar] 的尺寸约束值。
 
 ### elevation
 
-Overrides the default value of the [SearchBar.elevation].
+覆盖 [SearchBar.elevation]（阴影高度）的默认值。
 
 ### hintStyle
 
-Overrides the default value for [SearchBar.hintStyle].
+覆盖 [SearchBar.hintStyle] 的默认值。
 
 ### overlayColor
 
-Overrides the default value of the [SearchBar.overlayColor].
+覆盖 [SearchBar.overlayColor] 的默认值。
 
 ### padding
 
-Overrides the default value for [SearchBar.padding].
+覆盖 [SearchBar.padding] 的默认值。
 
 ### shadowColor
 
-Overrides the default value of the [SearchBar.shadowColor].
+覆盖 [SearchBar.shadowColor] 的默认值。
 
 ### shape
 
-Overrides the default value of the [SearchBar.shape].
+覆盖 [SearchBar.shape] 的默认值。
 
 ### side
 
-Overrides the default value of the [SearchBar.side].
+覆盖 [SearchBar.side] 的默认值。
 
 ### surfaceTintColor
 
-Overrides the default value of the [SearchBar.surfaceTintColor].
+覆盖 [SearchBar.surfaceTintColor] 的默认值。
 
 ### textCapitalization
 
-Overrides the value of [SearchBar.textCapitalization].
+覆盖 [SearchBar.textCapitalization] 的值。
 
 ### textStyle
 
-Overrides the default value for [SearchBar.textStyle].
+覆盖 [SearchBar.textStyle] 的默认值。
 
 ## 实例方法
 
@@ -125,4 +125,4 @@ SearchBarThemeData copyWith({
 })
 ```
 
-Creates a copy of this object but with the given fields replaced with the new values.
+创建此对象的一个副本，并将给定字段替换为新值。

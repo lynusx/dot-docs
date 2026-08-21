@@ -3,7 +3,7 @@ title: MaterialLocalizationKa
 slug: MaterialLocalizationKa-class
 ---
 
-The translations for Georgian (`ka`).
+格鲁吉亚语（`ka`）的翻译。
 
 ## 构造函数
 
@@ -24,6 +24,6 @@ const MaterialLocalizationKa({
 })
 ```
 
-Create an instance of the translation bundle for Georgian.
+创建格鲁吉亚语翻译包的实例。
 
-For details on the meaning of the arguments, see [GlobalMaterialLocalizations].
+有关参数含义的详细信息，请参阅 [GlobalMaterialLocalizations]。

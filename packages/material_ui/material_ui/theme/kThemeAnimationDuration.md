@@ -3,4 +3,4 @@ title: kThemeAnimationDuration
 slug: kThemeAnimationDuration-variable
 ---
 
-The duration over which theme changes animate by default.
+主题变化默认使用的动画时长。

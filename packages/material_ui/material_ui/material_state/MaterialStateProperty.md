@@ -12,17 +12,17 @@ slug: MaterialStateProperty-typedef
 typedef MaterialStateProperty<T> = WidgetStateProperty<T>
 ```
 
-Interface for classes that [resolve] to a value of type `T` based on a widget's interactive "state", which is defined as a set of [MaterialState]s.
+该接口供那些能根据组件的交互"状态"（即一组 [MaterialState]）[resolve] 出 `T` 类型值的类实现。
 
-Learn more about [WidgetStateProperty] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=CylXr3AF3uU).
+要了解更多关于 [WidgetStateProperty] 的信息，请参阅 [Flutter YouTube 频道](https://www.youtube.com/watch?v=CylXr3AF3uU)。
 
-Material state properties represent values that depend on a widget's material "state". The state is encoded as a set of [MaterialState] values, like [WidgetState.focused], [WidgetState.hovered], [WidgetState.pressed]. For example the [InkWell.overlayColor] defines the color that fills the ink well when it's pressed (the "splash color"), focused, or hovered. The [InkWell] uses the overlay color's [resolve] method to compute the color for the ink well's current state.
+Material 状态属性表示的是取决于组件 material "状态"的值。该状态被编码为一组 [MaterialState] 值，例如 [WidgetState.focused]、[WidgetState.hovered]、[WidgetState.pressed]。例如，[InkWell.overlayColor] 定义了水波纹响应区（InkWell）在按下（即"溅落颜色"）、聚焦或悬停时所填充的颜色。[InkWell] 使用 overlay color 的 [resolve] 方法，根据水波纹响应区的当前状态计算出对应的颜色。
 
-[ButtonStyle], which is used to configure the appearance of buttons like [TextButton], [ElevatedButton], and [OutlinedButton], has many material state properties. The button widgets keep track of their current material state and [resolve] the button style's material state properties when their value is needed.
+[ButtonStyle] 用于配置 [TextButton]、[ElevatedButton]、[OutlinedButton] 等按钮的外观，它拥有许多 Material 状态属性。按钮组件会追踪自身当前的 Material 状态，并在需要时对按钮样式的 Material 状态属性进行 [resolve]。
 
 <callout-box>
 
-This example shows how you can override the default text and icon color (the "foreground color") of a [TextButton] with a [MaterialStateProperty]. In this example, the button's text color will be `Colors.blue` when the button is being pressed, hovered, or focused. Otherwise, the text color will be `Colors.red`.
+此示例展示了如何使用 [MaterialStateProperty] 覆盖 [TextButton] 默认的文本和图标颜色（即"前景色"）。在此示例中，当按钮处于按下、悬停或聚焦状态时，按钮文本颜色为 `Colors.blue`；否则为 `Colors.red`。
 
 {@macro material_ui.dartpad_guide}
 
@@ -30,7 +30,7 @@ This example shows how you can override the default text and icon color (the "fo
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [WidgetStateProperty], the non-Material version that can be used interchangeably with `MaterialStateProperty`.
+- [WidgetStateProperty]，非 Material 版本，可与 `MaterialStateProperty` 互换使用。
   {@macro material_ui.MaterialStateProperty.implementations}

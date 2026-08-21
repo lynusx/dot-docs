@@ -3,20 +3,20 @@ title: HandleThumbShape
 slug: HandleThumbShape-class
 ---
 
-The bar shape of a [Slider]'s thumb.
+[Slider] 滑块的条形形状。
 
-When the slider is enabled, the [ColorScheme.primary] color is used for the thumb. When the slider is disabled, the [ColorScheme.onSurface] color with an opacity of 0.38 is used for the thumb.
+当 [Slider] 处于启用状态时，其滑块使用 [ColorScheme.primary] 颜色。当 [Slider] 处于禁用状态时，其滑块使用不透明度为 0.38 的 [ColorScheme.onSurface] 颜色。
 
-The thumb bar shape width is reduced when the thumb is pressed.
+滑块被按下时，其条形形状的宽度会缩小。
 
-If [SliderThemeData.thumbSize] is null, then the thumb size is 4 pixels for the width and 44 pixels for the height.
+如果 [SliderThemeData.thumbSize] 为空，则滑块尺寸为宽度 4 像素、高度 44 像素。
 
-This is the default thumb shape for [Slider]. If [ThemeData.useMaterial3] is false, then the default thumb shape is [RoundSliderThumbShape].
+这是 [Slider] 的默认滑块形状。如果 [ThemeData.useMaterial3] 为 false，则默认滑块形状为 [RoundSliderThumbShape]。
 
-See also:
+另请参阅：
 
-- [Slider], which includes an overlay defined by this shape.
-- [SliderTheme], which can be used to configure the overlay shape of all sliders in a widget subtree.
+- [Slider]，包含由此形状定义的光晕（overlay）。
+- [SliderTheme]，可用于配置组件子树中所有滑块的光晕形状。
 
 ## 构造函数
 
@@ -26,4 +26,4 @@ See also:
 const HandleThumbShape()
 ```
 
-Create a slider thumb that draws a bar.
+创建一个绘制为条形的滑块。

@@ -3,18 +3,18 @@ title: TimePickerThemeData
 slug: TimePickerThemeData-class
 ---
 
-Defines the visual properties of the widget displayed with [showTimePicker].
+定义使用 [showTimePicker] 显示的组件的视觉属性。
 
-Descendant widgets obtain the current [TimePickerThemeData] object using [TimePickerTheme.of]. Instances of [TimePickerThemeData] can be customized with [TimePickerThemeData.copyWith].
+后代组件通过 [TimePickerTheme.of] 获取当前的 [TimePickerThemeData] 对象。可以使用 [TimePickerThemeData.copyWith] 自定义 [TimePickerThemeData] 实例。
 
-Typically a [TimePickerThemeData] is specified as part of the overall [Theme] with [ThemeData.timePickerTheme].
+通常，[TimePickerThemeData] 会通过 [ThemeData.timePickerTheme] 作为整体 [Theme] 的一部分来指定。
 
-All [TimePickerThemeData] properties are `null` by default. When null, [showTimePicker] will provide its own defaults.
+所有 [TimePickerThemeData] 属性默认均为 `null`。当为 null 时，[showTimePicker] 会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [ThemeData], which describes the overall theme information for the application.
-- [TimePickerTheme], which describes the actual configuration of a time picker theme.
+- [ThemeData]，描述应用整体主题信息的类。
+- [TimePickerTheme]，描述时间选择器主题实际配置的类。
 
 ## 构造函数
 
@@ -49,7 +49,7 @@ const TimePickerThemeData({
 })
 ```
 
-Creates a theme that can be used for [TimePickerTheme] or [ThemeData.timePickerTheme].
+创建一个可用于 [TimePickerTheme] 或 [ThemeData.timePickerTheme] 的主题。
 
 ## 静态方法
 
@@ -63,7 +63,7 @@ TimePickerThemeData lerp(
 )
 ```
 
-Linearly interpolate between two time picker themes.
+在两个时间选择器主题之间进行线性插值。
 
 {@macro dart.ui.shadow.lerp}
 
@@ -71,23 +71,23 @@ Linearly interpolate between two time picker themes.
 
 ### backgroundColor
 
-The background color of a time picker.
+时间选择器的背景颜色。
 
-If this is null, the time picker defaults to the overall theme's [ColorScheme.surfaceContainerHigh].
+如果为 null，时间选择器默认使用整体主题的 [ColorScheme.surfaceContainerHigh]。
 
 ### cancelButtonStyle
 
-The style of the cancel button of a [TimePickerDialog].
+[TimePickerDialog] 取消按钮的样式。
 
 ### confirmButtonStyle
 
-The style of the confirm (OK) button of a [TimePickerDialog].
+[TimePickerDialog] 确认（OK）按钮的样式。
 
 ### dayPeriodBorderSide
 
-The color and weight of the day period's outline.
+上午/下午时段控件轮廓线的颜色和粗细。
 
-If this is null, the time picker defaults to:
+如果为 null，时间选择器默认使用：
 
 ```dart
 BorderSide(
@@ -100,18 +100,18 @@ BorderSide(
 
 ### dayPeriodColor
 
-no setter
-The background color of the AM/PM toggle.
+无设置器
+AM/PM 切换控件的背景颜色。
 
-If [dayPeriodColor] is a [WidgetStateColor], then the effective background color can depend on the [WidgetState.selected] state, i.e. if the segment is selected or not.
+如果 [dayPeriodColor] 是 [WidgetStateColor]，则实际生效的背景颜色可能取决于 [WidgetState.selected] 状态，即该分段是否被选中。
 
-By default, if the segment is selected, the overall theme's `ColorScheme.primary.withValues(alpha: 0.12)` is used when the overall theme's brightness is [Brightness.light] and `ColorScheme.primary.withValues(alpha: 0.24)` is used when the overall theme's brightness is [Brightness.dark]. If the segment is not selected, [Colors.transparent] is used to allow the [Dialog]'s color to be used.
+默认情况下，如果分段被选中，则在整体主题的明暗模式为 [Brightness.light] 时使用整体主题的 `ColorScheme.primary.withValues(alpha: 0.12)`，为 [Brightness.dark] 时使用 `ColorScheme.primary.withValues(alpha: 0.24)`。如果分段未被选中，则使用 [Colors.transparent]，以便显示出 [Dialog] 的颜色。
 
 ### dayPeriodShape
 
-The shape of the day period that the time picker uses.
+时间选择器所使用的上午/下午时段控件的形状。
 
-If this is null, the time picker defaults to:
+如果为 null，时间选择器默认使用：
 
 ```dart
 const RoundedRectangleBorder(
@@ -122,57 +122,57 @@ const RoundedRectangleBorder(
 
 ### dayPeriodTextColor
 
-The color of the day period text that represents AM/PM.
+表示上午/下午的时段文本颜色。
 
-If [dayPeriodTextColor] is a [WidgetStateColor], then the effective text color can depend on the [WidgetState.selected] state, i.e. if the text is selected or not.
+如果 [dayPeriodTextColor] 是 [WidgetStateColor]，则实际生效的文本颜色可能取决于 [WidgetState.selected] 状态，即该文本是否被选中。
 
-By default the overall theme's [ColorScheme.primary] color is used when the text is selected and `ColorScheme.onSurface.withOpacity(0.60)` when it's not selected.
+默认情况下，文本被选中时使用整体主题的 [ColorScheme.primary] 颜色，未被选中时使用 `ColorScheme.onSurface.withOpacity(0.60)`。
 
 ### dayPeriodTextStyle
 
-Used to configure the [TextStyle]s for the day period control.
+用于配置时段控件的 [TextStyle]。
 
-If this is null, the time picker defaults to the overall theme's [TextTheme.titleMedium].
+如果为 null，时间选择器默认使用整体主题的 [TextTheme.titleMedium]。
 
 ### dialBackgroundColor
 
-The background color of the time picker dial when the entry mode is [TimePickerEntryMode.dial] or [TimePickerEntryMode.dialOnly].
+当输入模式为 [TimePickerEntryMode.dial] 或 [TimePickerEntryMode.dialOnly] 时，时间选择器表盘的背景颜色。
 
-If this is null and [ThemeData.useMaterial3] is true, the time picker dial background color defaults [ColorScheme.surfaceContainerHighest] color.
+如果为 null 且 [ThemeData.useMaterial3] 为 true，时间选择器表盘背景颜色默认使用 [ColorScheme.surfaceContainerHighest] 颜色。
 
-If this is null and [ThemeData.useMaterial3] is false, the time picker dial background color defaults to [ColorScheme.onSurface] color with an opacity of 0.08 when the overall theme's brightness is [Brightness.light] and [ColorScheme.onSurface] color with an opacity of 0.12 when the overall theme's brightness is [Brightness.dark].
+如果为 null 且 [ThemeData.useMaterial3] 为 false，时间选择器表盘背景颜色在整体主题明暗模式为 [Brightness.light] 时默认使用不透明度为 0.08 的 [ColorScheme.onSurface] 颜色，为 [Brightness.dark] 时默认使用不透明度为 0.12 的 [ColorScheme.onSurface] 颜色。
 
 ### dialHandColor
 
-The color of the time picker dial's hand when the entry mode is [TimePickerEntryMode.dial] or [TimePickerEntryMode.dialOnly].
+当输入模式为 [TimePickerEntryMode.dial] 或 [TimePickerEntryMode.dialOnly] 时，时间选择器表盘指针的颜色。
 
-If this is null, the time picker defaults to the overall theme's [ColorScheme.primary].
+如果为 null，时间选择器默认使用整体主题的 [ColorScheme.primary]。
 
 ### dialTextColor
 
-The color of the dial text that represents specific hours and minutes.
+表示具体小时和分钟的表盘文本颜色。
 
-If [dialTextColor] is a [WidgetStateColor], then the effective text color can depend on the [WidgetState.selected] state, i.e. if the text is selected or not.
+如果 [dialTextColor] 是 [WidgetStateColor]，则实际生效的文本颜色可能取决于 [WidgetState.selected] 状态，即该文本是否被选中。
 
-If this color is null then the dial's text colors are based on the theme's [ThemeData.colorScheme].
+如果此颜色为 null，则表盘的文本颜色基于主题的 [ThemeData.colorScheme]。
 
 ### dialTextStyle
 
-The [TextStyle] for the numbers on the time selection dial.
+时间选择表盘上数字所使用的 [TextStyle]。
 
-If [dialTextStyle]'s [TextStyle.color] is a [WidgetStateColor], then the effective text color can depend on the [WidgetState.selected] state, i.e. if the text is selected or not.
+如果 [dialTextStyle] 的 [TextStyle.color] 是 [WidgetStateColor]，则实际生效的文本颜色可能取决于 [WidgetState.selected] 状态，即该文本是否被选中。
 
-If this style is null then the dial's text style is based on the theme's [ThemeData.textTheme].
+如果此样式为 null，则表盘的文本样式基于主题的 [ThemeData.textTheme]。
 
 ### elevation
 
-The Material elevation for the time picker dialog.
+时间选择器对话框的 Material 层级高度。
 
 ### entryModeIconColor
 
-The color of the entry mode [IconButton].
+输入模式 [IconButton] 的颜色。
 
-If this is null, the time picker defaults to:
+如果为 null，时间选择器默认使用：
 
 ```dart
 Theme.of(context).colorScheme.onSurface.withValues(
@@ -184,74 +184,74 @@ Theme.of(context).colorScheme.onSurface.withValues(
 
 ### helpTextStyle
 
-Used to configure the [TextStyle]s for the helper text in the header.
+用于配置头部帮助文本的 [TextStyle]。
 
-If this is null, the time picker defaults to the overall theme's [TextTheme.labelSmall].
+如果为 null，时间选择器默认使用整体主题的 [TextTheme.labelSmall]。
 
 ### hourMinuteColor
 
-The background color of the hour and minute header segments.
+小时和分钟头部分段的背景颜色。
 
-If [hourMinuteColor] is a [WidgetStateColor], then the effective background color can depend on the [WidgetState.selected] state, i.e. if the segment is selected or not.
+如果 [hourMinuteColor] 是 [WidgetStateColor]，则实际生效的背景颜色可能取决于 [WidgetState.selected] 状态，即该分段是否被选中。
 
-By default, if the segment is selected, the overall theme's `ColorScheme.primary.withValues(alpha: 0.12)` is used when the overall theme's brightness is [Brightness.light] and `ColorScheme.primary.withValues(alpha: 0.24)` is used when the overall theme's brightness is [Brightness.dark]. If the segment is not selected, the overall theme's `ColorScheme.onSurface.withValues(alpha: 0.12)` is used.
+默认情况下，如果分段被选中，则在整体主题的明暗模式为 [Brightness.light] 时使用整体主题的 `ColorScheme.primary.withValues(alpha: 0.12)`，为 [Brightness.dark] 时使用 `ColorScheme.primary.withValues(alpha: 0.24)`。如果分段未被选中，则使用整体主题的 `ColorScheme.onSurface.withValues(alpha: 0.12)`。
 
 ### hourMinuteShape
 
-The shape of the hour and minute controls that the time picker uses.
+时间选择器所使用的小时和分钟控件的形状。
 
-If this is null, the time picker defaults to `RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4.0)))`.
+如果为 null，时间选择器默认使用 `RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4.0)))`。
 
 ### hourMinuteTextColor
 
-The color of the header text that represents hours and minutes.
+表示小时和分钟的头部文本颜色。
 
-If [hourMinuteTextColor] is a [WidgetStateColor], then the effective text color can depend on the [WidgetState.selected] state, i.e. if the text is selected or not.
+如果 [hourMinuteTextColor] 是 [WidgetStateColor]，则实际生效的文本颜色可能取决于 [WidgetState.selected] 状态，即该文本是否被选中。
 
-By default the overall theme's [ColorScheme.primary] color is used when the text is selected and [ColorScheme.onSurface] when it's not selected.
+默认情况下，文本被选中时使用整体主题的 [ColorScheme.primary] 颜色，未被选中时使用 [ColorScheme.onSurface]。
 
 ### hourMinuteTextStyle
 
-Used to configure the [TextStyle]s for the hour/minute controls.
+用于配置小时/分钟控件的 [TextStyle]。
 
-If this is null and entry mode is [TimePickerEntryMode.dial], the time picker defaults to the overall theme's [TextTheme.displayLarge] with the value of [hourMinuteTextColor].
+如果为 null 且输入模式为 [TimePickerEntryMode.dial]，时间选择器默认使用整体主题的 [TextTheme.displayLarge]，并搭配 [hourMinuteTextColor] 的值。
 
-If this is null and entry mode is [TimePickerEntryMode.input], the time picker defaults to the overall theme's [TextTheme.displayMedium] with the value of [hourMinuteTextColor].
+如果为 null 且输入模式为 [TimePickerEntryMode.input]，时间选择器默认使用整体主题的 [TextTheme.displayMedium]，并搭配 [hourMinuteTextColor] 的值。
 
-If this is null and [ThemeData.useMaterial3] is false, the time picker defaults to the overall theme's [TextTheme.displayMedium].
+如果为 null 且 [ThemeData.useMaterial3] 为 false，时间选择器默认使用整体主题的 [TextTheme.displayMedium]。
 
 ### inputDecorationTheme
 
-no setter
-The input decoration theme for the [TextField]s in the time picker.
+无设置器
+时间选择器中 [TextField] 的输入装饰主题。
 
-If this is null, the time picker provides its own defaults.
+如果为 null，时间选择器会提供自己的默认值。
 
 ### padding
 
-The padding around the time picker dialog when the entry mode is [TimePickerEntryMode.dial] or [TimePickerEntryMode.dialOnly].
+当输入模式为 [TimePickerEntryMode.dial] 或 [TimePickerEntryMode.dialOnly] 时，时间选择器对话框周围的内边距。
 
 ### shape
 
-The shape of the [Dialog] that the time picker is presented in.
+时间选择器所呈现的 [Dialog] 的形状。
 
-If this is null, the time picker defaults to `RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4.0)))`.
+如果为 null，时间选择器默认使用 `RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4.0)))`。
 
 ### timeSelectorSeparatorColor
 
-The color of the time selector separator between the hour and minute controls.
+小时和分钟控件之间时间选择分隔符的颜色。
 
-if this is null, the time picker defaults to the overall theme's [ColorScheme.onSurface].
+如果为 null，时间选择器默认使用整体主题的 [ColorScheme.onSurface]。
 
-If this is null and [ThemeData.useMaterial3] is false, then defaults to the value of [hourMinuteTextColor].
+如果为 null 且 [ThemeData.useMaterial3] 为 false，则默认使用 [hourMinuteTextColor] 的值。
 
 ### timeSelectorSeparatorTextStyle
 
-Used to configure the text style for the time selector separator between the hour and minute controls.
+用于配置小时和分钟控件之间时间选择分隔符的文本样式。
 
-If this is null, the time picker defaults to the overall theme's [TextTheme.displayLarge].
+如果为 null，时间选择器默认使用整体主题的 [TextTheme.displayLarge]。
 
-If this is null and [ThemeData.useMaterial3] is false, then defaults to the value of [hourMinuteTextStyle].
+如果为 null 且 [ThemeData.useMaterial3] 为 false，则默认使用 [hourMinuteTextStyle] 的值。
 
 ## 实例方法
 
@@ -287,4 +287,4 @@ TimePickerThemeData copyWith({
 })
 ```
 
-Creates a copy of this object with the given fields replaced with the new values.
+创建此对象的副本，并将给定字段替换为新值。

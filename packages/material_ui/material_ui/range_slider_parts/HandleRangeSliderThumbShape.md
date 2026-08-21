@@ -3,20 +3,20 @@ title: HandleRangeSliderThumbShape
 slug: HandleRangeSliderThumbShape-class
 ---
 
-The bar shape of [RangeSlider]'s thumbs.
+[RangeSlider] 滑块的条形形状。
 
-When the range slider is enabled, the [ColorScheme.primary] color is used for the thumb. When the slider is disabled, the [ColorScheme.onSurface] color with an opacity of 0.38 is used for the thumb.
+当范围滑块启用时,滑块使用 [ColorScheme.primary] 颜色。当滑块禁用时,滑块使用不透明度为 0.38 的 [ColorScheme.onSurface] 颜色。
 
-The thumb bar shape width is reduced when the thumb is pressed.
+滑块被按下时,条形形状的宽度会缩小。
 
-If [SliderThemeData.thumbSize] is null, then the thumb size is 4 pixels for the width and 44 pixels for the height.
+如果 [SliderThemeData.thumbSize] 为 null,滑块尺寸的宽度为 4 像素,高度为 44 像素。
 
-If [ThemeData.useMaterial3] is true and [RangeSlider.year2023] is false, then the [RangeSlider] will use [HandleRangeSliderThumbShape] as the default track shape.
+如果 [ThemeData.useMaterial3] 为 true 且 [RangeSlider.year2023] 为 false,[RangeSlider] 将使用 [HandleRangeSliderThumbShape] 作为默认轨道形状。
 
-See also:
+另请参阅:
 
-- [RangeSlider], which includes thumbs defined by this shape.
-- [SliderTheme], which can be used to configure the thumbs shape of all range sliders in a widget subtree.
+- [RangeSlider],其滑块由此形状定义。
+- [SliderTheme],可用于配置组件子树中所有范围滑块的滑块形状。
 
 ## 构造函数
 
@@ -26,4 +26,4 @@ See also:
 const HandleRangeSliderThumbShape()
 ```
 
-Create a range slider thumb that draws a bar.
+创建一个绘制条形的范围滑块滑块。

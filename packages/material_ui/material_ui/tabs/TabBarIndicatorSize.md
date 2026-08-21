@@ -3,22 +3,22 @@ title: TabBarIndicatorSize
 slug: TabBarIndicatorSize-enum
 ---
 
-Defines how the bounds of the selected tab indicator are computed.
+定义如何计算选中标签指示器的边界。
 
-See also:
+另请参阅：
 
-- [TabBar], which displays a row of tabs.
-- [TabBarView], which displays a widget for the currently selected tab.
-- [TabBar.indicator], which defines the appearance of the selected tab indicator relative to the tab's bounds.
+- [TabBar]，用于显示一行标签。
+- [TabBarView]，用于为当前选中的标签显示对应的组件。
+- [TabBar.indicator]，用于定义选中标签指示器相对于标签边界的外观。
 
 ## 枚举值
 
 ### tab
 
-The tab indicator's bounds are as wide as the space occupied by the tab in the tab bar: from the right edge of the previous tab to the left edge of the next tab.
+标签指示器的边界与该标签在标签栏中所占的空间同宽：从上一个标签的右边缘到下一个标签的左边缘。
 
 ### label
 
-The tab's bounds are only as wide as the (centered) tab widget itself.
+标签的边界仅与（居中的）标签组件本身同宽。
 
-This value is used to align the tab's label, typically a [Tab] widget's text or icon, with the selected tab indicator.
+此取值用于将标签的标签内容（通常是 [Tab] 组件的文本或图标）与选中标签指示器对齐。

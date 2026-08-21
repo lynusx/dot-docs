@@ -3,10 +3,10 @@ title: AdaptiveTextSelectionToolbar
 slug: AdaptiveTextSelectionToolbar-class
 ---
 
-The default context menu for text selection for the current platform.
+当前平台上文本选择功能的默认上下文菜单。
 
 {@template material_ui.AdaptiveTextSelectionToolbar.contextMenuBuilders}
-Typically, this widget would be passed to `contextMenuBuilder` in a supported parent widget, such as:
+通常，会将此组件传给受支持的父组件的 `contextMenuBuilder`，例如：
 
 - [EditableText.contextMenuBuilder]
 - [TextField.contextMenuBuilder]
@@ -15,15 +15,15 @@ Typically, this widget would be passed to `contextMenuBuilder` in a supported pa
 - [SelectableText.contextMenuBuilder]
   {@endtemplate}
 
-See also:
+另请参阅：
 
-- [EditableText.getEditableButtonItems], which returns the default [ContextMenuButtonItem]s for [EditableText] on the platform.
-- [AdaptiveTextSelectionToolbar.getAdaptiveButtons], which builds the button Widgets for the current platform given [ContextMenuButtonItem]s.
-- [CupertinoAdaptiveTextSelectionToolbar], which does the same thing as this widget but only for Cupertino context menus.
-- [TextSelectionToolbar], the default toolbar for Android.
-- [DesktopTextSelectionToolbar], the default toolbar for desktop platforms other than MacOS.
-- [CupertinoTextSelectionToolbar], the default toolbar for iOS.
-- [CupertinoDesktopTextSelectionToolbar], the default toolbar for MacOS.
+- [EditableText.getEditableButtonItems]，返回当前平台上 [EditableText] 的默认 [ContextMenuButtonItem]。
+- [AdaptiveTextSelectionToolbar.getAdaptiveButtons]，根据给定的 [ContextMenuButtonItem] 为当前平台构建按钮组件。
+- [CupertinoAdaptiveTextSelectionToolbar]，功能与此组件相同，但仅用于 Cupertino 上下文菜单。
+- [TextSelectionToolbar]，Android 平台的默认工具栏。
+- [DesktopTextSelectionToolbar]，除 MacOS 外其他桌面平台的默认工具栏。
+- [CupertinoTextSelectionToolbar]，iOS 平台的默认工具栏。
+- [CupertinoDesktopTextSelectionToolbar]，MacOS 平台的默认工具栏。
 
 ## 构造函数
 
@@ -37,22 +37,22 @@ const AdaptiveTextSelectionToolbar({
 })
 ```
 
-Create an instance of [AdaptiveTextSelectionToolbar] with the given [children].
+创建一个 [AdaptiveTextSelectionToolbar] 实例，使用给定的 [children]。
 
-See also:
+另请参阅：
 
 {@template material_ui.AdaptiveTextSelectionToolbar.buttonItems}
 
-- [AdaptiveTextSelectionToolbar.buttonItems], which takes a list of [ContextMenuButtonItem]s instead of [children] widgets.
+- [AdaptiveTextSelectionToolbar.buttonItems]，接受一个 [ContextMenuButtonItem] 列表，而不是 [children] 组件。
   {@endtemplate}
   {@template material_ui.AdaptiveTextSelectionToolbar.editable}
-- [AdaptiveTextSelectionToolbar.editable], which builds the default children for an editable field.
+- [AdaptiveTextSelectionToolbar.editable]，为可编辑字段构建默认子组件。
   {@endtemplate}
   {@template material_ui.AdaptiveTextSelectionToolbar.editableText}
-- [AdaptiveTextSelectionToolbar.editableText], which builds the default children for an [EditableText].
+- [AdaptiveTextSelectionToolbar.editableText]，为 [EditableText] 构建默认子组件。
   {@endtemplate}
   {@template material_ui.AdaptiveTextSelectionToolbar.selectable}
-- [AdaptiveTextSelectionToolbar.selectable], which builds the default children for content that is selectable but not editable.
+- [AdaptiveTextSelectionToolbar.selectable]，为可选择但不可编辑的内容构建默认子组件。
   {@endtemplate}
 
 ### buttonItems
@@ -65,13 +65,13 @@ const AdaptiveTextSelectionToolbar.buttonItems({
 })
 ```
 
-Create an instance of [AdaptiveTextSelectionToolbar] whose children will be built from the given [buttonItems].
+创建一个 [AdaptiveTextSelectionToolbar] 实例，其子组件将根据给定的 [buttonItems] 构建。
 
-See also:
+另请参阅：
 
 {@template material_ui.AdaptiveTextSelectionToolbar.new}
 
-- [AdaptiveTextSelectionToolbar.new], which takes the children directly as a list of widgets.
+- [AdaptiveTextSelectionToolbar.new]，直接接受一个组件列表作为子组件。
   {@endtemplate}
   {@macro material_ui.AdaptiveTextSelectionToolbar.editable}
   {@macro material_ui.AdaptiveTextSelectionToolbar.editableText}
@@ -95,13 +95,13 @@ AdaptiveTextSelectionToolbar.editable({
 })
 ```
 
-Create an instance of [AdaptiveTextSelectionToolbar] with the default children for an editable field.
+创建一个 [AdaptiveTextSelectionToolbar] 实例，为可编辑字段提供默认子组件。
 
-If an on* callback parameter is null, then its corresponding button will not be built.
+如果某个 on\* 回调参数为 null，则不会构建其对应的按钮。
 
-These callbacks are called when their corresponding button is activated and only then. For example, `onPaste` is called when the user taps the "Paste" button in the context menu and not when the user pastes with the keyboard.
+这些回调仅在其对应按钮被激活时才会调用。例如，只有当用户点击上下文菜单中的"粘贴"按钮时才会调用 `onPaste`，而用户使用键盘粘贴时不会调用。
 
-See also:
+另请参阅：
 
 {@macro material_ui.AdaptiveTextSelectionToolbar.new}
 {@macro material_ui.AdaptiveTextSelectionToolbar.editableText}
@@ -117,9 +117,9 @@ AdaptiveTextSelectionToolbar.editableText({
 })
 ```
 
-Create an instance of [AdaptiveTextSelectionToolbar] with the default children for an [EditableText].
+创建一个 [AdaptiveTextSelectionToolbar] 实例，为 [EditableText] 提供默认子组件。
 
-See also:
+另请参阅：
 
 {@macro material_ui.AdaptiveTextSelectionToolbar.new}
 {@macro material_ui.AdaptiveTextSelectionToolbar.editable}
@@ -139,9 +139,9 @@ AdaptiveTextSelectionToolbar.selectable({
 })
 ```
 
-Create an instance of [AdaptiveTextSelectionToolbar] with the default children for selectable, but not editable, content.
+创建一个 [AdaptiveTextSelectionToolbar] 实例，为可选择但不可编辑的内容提供默认子组件。
 
-See also:
+另请参阅：
 
 {@macro material_ui.AdaptiveTextSelectionToolbar.new}
 {@macro material_ui.AdaptiveTextSelectionToolbar.buttonItems}
@@ -157,9 +157,9 @@ AdaptiveTextSelectionToolbar.selectableRegion({
 })
 ```
 
-Create an instance of [AdaptiveTextSelectionToolbar] with the default children for a [SelectableRegion].
+创建一个 [AdaptiveTextSelectionToolbar] 实例，为 [SelectableRegion] 提供默认子组件。
 
-See also:
+另请参阅：
 
 {@macro material_ui.AdaptiveTextSelectionToolbar.new}
 {@macro material_ui.AdaptiveTextSelectionToolbar.buttonItems}
@@ -178,13 +178,13 @@ Iterable<Widget> getAdaptiveButtons(
 )
 ```
 
-Returns a List of Widgets generated by turning [buttonItems] into the default context menu buttons for the current platform.
+返回一个组件列表，该列表通过将 [buttonItems] 转换为当前平台的默认上下文菜单按钮生成。
 
-This is useful when building a text selection toolbar with the default button appearance for the given platform, but where the toolbar and/or the button actions and labels may be custom.
+当需要为给定平台构建具有默认按钮外观的文本选择工具栏，但工具栏和/或按钮的操作及标签可能是自定义的时，此方法很有用。
 
 <callout-box>
 
-This sample demonstrates how to use `getAdaptiveButtons` to generate default button widgets in a custom toolbar.
+此示例演示如何使用 `getAdaptiveButtons` 在自定义工具栏中生成默认按钮组件。
 
 {@macro material_ui.dartpad_guide}
 
@@ -192,9 +192,9 @@ This sample demonstrates how to use `getAdaptiveButtons` to generate default but
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [CupertinoAdaptiveTextSelectionToolbar.getAdaptiveButtons], which is the Cupertino equivalent of this class and builds only the Cupertino buttons.
+- [CupertinoAdaptiveTextSelectionToolbar.getAdaptiveButtons]，是此类的 Cupertino 对应版本，仅构建 Cupertino 按钮。
 
 ### getButtonLabel
 
@@ -205,7 +205,7 @@ String getButtonLabel(
 )
 ```
 
-Returns the default button label String for the button of the given [ContextMenuButtonType] on any platform.
+返回任意平台上给定 [ContextMenuButtonType] 按钮的默认按钮标签字符串。
 
 ## 实例属性
 
@@ -216,9 +216,9 @@ Returns the default button label String for the button of the given [ContextMenu
 ### buttonItems
 
 {@template material_ui.AdaptiveTextSelectionToolbar.buttonItems}
-The [ContextMenuButtonItem]s that will be turned into the correct button widgets for the current platform.
+将被转换为当前平台正确按钮组件的 [ContextMenuButtonItem]。
 {@endtemplate}
 
 ### children
 
-The children of the toolbar, typically buttons.
+工具栏的子组件，通常是按钮。

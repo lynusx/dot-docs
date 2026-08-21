@@ -3,17 +3,17 @@ title: SearchBar
 slug: SearchBar-class
 ---
 
-A Material Design search bar.
+一个 Material Design 搜索栏。
 
-A [SearchBar] looks like a [TextField]. Tapping a SearchBar typically shows a "search view" route: a route with the search bar at the top and a list of suggested completions for the search bar's text below. [SearchBar]s are usually created by a [SearchAnchor.builder]. The builder provides a [SearchController] that's used by the search bar's [SearchBar.onTap] or [SearchBar.onChanged] callbacks to show the search view and to hide it when the user selects a suggestion.
+[SearchBar] 的外观类似 [TextField]。点击 SearchBar 通常会显示一个"搜索视图"路由：该路由顶部是搜索栏，下方是搜索栏文本的建议补全列表。[SearchBar] 通常由 [SearchAnchor.builder] 创建。该构建器提供一个 [SearchController]，供搜索栏的 [SearchBar.onTap] 或 [SearchBar.onChanged] 回调用来显示搜索视图，并在用户选择建议项时将其隐藏。
 
-For [TextDirection.ltr], the [leading] widget is on the left side of the bar. It should contain either a navigational action (such as a menu or up-arrow) or a non-functional search icon.
+对于 [TextDirection.ltr]，[leading] 组件位于栏的左侧，通常应包含导航操作（例如菜单或向上箭头），或一个无实际功能的搜索图标。
 
-The [trailing] is an optional list that appears at the other end of the search bar. Typically only one or two action icons are included. These actions can represent additional modes of searching (like voice search), a separate high-level action (such as current location) or an overflow menu.
+[trailing] 是一个可选列表，显示在搜索栏的另一端，通常只包含一到两个操作图标。这些操作可以代表其他搜索方式（例如语音搜索）、一个独立的高层级操作（例如当前位置），或一个溢出菜单。
 
 <callout-box>
 
-This example demonstrates how to use a [SearchBar] as the return value of the [SearchAnchor.builder] property. The [SearchBar] also includes a leading search icon and a trailing action to toggle the brightness.
+此示例展示了如何将 [SearchBar] 用作 [SearchAnchor.builder] 属性的返回值。该 [SearchBar] 还包含一个前置搜索图标和一个用于切换明暗模式的后置操作。
 
 {@macro material_ui.dartpad_guide}
 
@@ -21,11 +21,11 @@ This example demonstrates how to use a [SearchBar] as the return value of the [S
 
 </callout-box>
 
-See also:
+另请参阅：
 
-- [SearchAnchor], a widget that typically uses an [IconButton] or a [SearchBar] to manage a "search view" route.
-- [SearchBarTheme], a widget that overrides the default configuration of a search bar.
-- [SearchViewTheme], a widget that overrides the default configuration of a search view.
+- [SearchAnchor]，通常使用 [IconButton] 或 [SearchBar] 来管理"搜索视图"路由的组件。
+- [SearchBarTheme]，覆盖搜索栏默认配置的组件。
+- [SearchViewTheme]，覆盖搜索视图默认配置的组件。
 
 ## 构造函数
 
@@ -68,7 +68,7 @@ const SearchBar({
 })
 ```
 
-Creates a Material Design search bar.
+创建一个 Material Design 搜索栏。
 
 ## 实例属性
 
@@ -78,15 +78,15 @@ Creates a Material Design search bar.
 
 ### backgroundColor
 
-The search bar's background fill color.
+搜索栏的背景填充颜色。
 
-If null, the value of [SearchBarThemeData.backgroundColor] will be used. If this is also null, then the default value is [ColorScheme.surfaceContainerHigh].
+如果为 null，则使用 [SearchBarThemeData.backgroundColor] 的值。如果该值也为 null，则默认值为 [ColorScheme.surfaceContainerHigh]。
 
 ### constraints
 
-Optional size constraints for the search bar.
+搜索栏的可选尺寸约束。
 
-If null, the value of [SearchBarThemeData.constraints] will be used. If this is also null, then the constraints defaults to:
+如果为 null，则使用 [SearchBarThemeData.constraints] 的值。如果该值也为 null，则约束默认为：
 
 ```dart
 const BoxConstraints(minWidth: 360.0, maxWidth: 800.0, minHeight: 56.0)
@@ -96,32 +96,32 @@ const BoxConstraints(minWidth: 360.0, maxWidth: 800.0, minHeight: 56.0)
 
 {@macro flutter.widgets.EditableText.contextMenuBuilder}
 
-If not provided, will build a default menu based on the platform.
+如果未提供，将根据平台构建一个默认菜单。
 
-See also:
+另请参阅：
 
-- [AdaptiveTextSelectionToolbar], which is built by default.
-- [BrowserContextMenu], which allows the browser's context menu on web to be disabled and Flutter-rendered context menus to appear.
+- [AdaptiveTextSelectionToolbar]，默认构建时使用的组件。
+- [BrowserContextMenu]，可用于在 web 上禁用浏览器的上下文菜单，改为显示 Flutter 渲染的上下文菜单。
 
 ### controller
 
-Controls the text being edited in the search bar's text field.
+控制搜索栏文本框中正在编辑的文本。
 
-If null, this widget will create its own [TextEditingController].
+如果为 null，此组件会创建自己的 [TextEditingController]。
 
 ### elevation
 
-The elevation of the search bar's [Material].
+搜索栏 [Material] 的层级高度。
 
-If null, the value of [SearchBarThemeData.elevation] will be used. If this is also null, then default value is 6.0.
+如果为 null，则使用 [SearchBarThemeData.elevation] 的值。如果该值也为 null，默认值为 6.0。
 
 ### enabled
 
-Whether or not this widget is currently interactive.
+此组件当前是否可交互。
 
-When false, the widget will ignore taps and appear dimmed.
+为 false 时，此组件会忽略点击操作并显示为变暗状态。
 
-Defaults to true.
+默认值为 true。
 
 ### focusNode
 
@@ -129,55 +129,55 @@ Defaults to true.
 
 ### hintStyle
 
-The style to use for the [hintText].
+[hintText] 使用的样式。
 
-If null, the value of [SearchBarThemeData.hintStyle] will be used. If this is also null, the value of [textStyle] will be used. If this is also null, defaults to the `bodyLarge` text style from the current [Theme]. The default text color is [ColorScheme.onSurfaceVariant].
+如果为 null，则使用 [SearchBarThemeData.hintStyle] 的值。如果该值也为 null，则使用 [textStyle] 的值。如果该值也为 null，默认使用当前 [Theme] 的 `bodyLarge` 文本样式，默认文本颜色为 [ColorScheme.onSurfaceVariant]。
 
 ### hintText
 
-Text that suggests what sort of input the field accepts.
+提示该字段接受何种输入的文本。
 
-Displayed at the same location on the screen where text may be entered when the input is empty.
+当输入为空时，显示在可输入文本的相同位置。
 
-Defaults to null.
+默认值为 null。
 
 ### keyboardType
 
-The type of action button to use for the keyboard.
+键盘所使用的操作按钮类型。
 
-Defaults to the default value specified in [TextField].
+默认为 [TextField] 中指定的默认值。
 
 ### leading
 
-A widget to display before the text input field.
+显示在文本输入框之前的组件。
 
-Typically the [leading] widget is an [Icon] or an [IconButton].
+通常 [leading] 组件是一个 [Icon] 或 [IconButton]。
 
 ### onChanged
 
-Invoked upon user input.
+用户输入时调用。
 
 ### onSubmitted
 
-Called when the user indicates that they are done editing the text in the field.
+当用户表示已完成字段中文本的编辑时调用。
 
 ### onTap
 
-Called when the user taps this search bar.
+用户点击此搜索栏时调用。
 
 ### onTapOutside
 
-Called when the user taps outside the search bar.
+用户点击搜索栏之外的区域时调用。
 
 ### overlayColor
 
-The highlight color that's typically used to indicate that the search bar is focused, hovered, or pressed.
+通常用于表示搜索栏处于聚焦、悬停或按下状态的高亮颜色。
 
 ### padding
 
-The padding between the search bar's boundary and its contents.
+搜索栏边界与其内容之间的内边距。
 
-If null, the value of [SearchBarThemeData.padding] will be used. If this is also null, then the default value is 16.0 horizontally.
+如果为 null，则使用 [SearchBarThemeData.padding] 的值。如果该值也为 null，则默认水平方向为 16.0。
 
 ### readOnly
 
@@ -189,57 +189,57 @@ If null, the value of [SearchBarThemeData.padding] will be used. If this is also
 
 ### shadowColor
 
-The shadow color of the search bar's [Material].
+搜索栏 [Material] 的阴影颜色。
 
-If null, the value of [SearchBarThemeData.shadowColor] will be used. If this is also null, then the default value is [ColorScheme.shadow].
+如果为 null，则使用 [SearchBarThemeData.shadowColor] 的值。如果该值也为 null，则默认值为 [ColorScheme.shadow]。
 
 ### shape
 
-The shape of the search bar's underlying [Material].
+搜索栏底层 [Material] 的形状。
 
-This shape is combined with [side] to create a shape decorated with an outline.
+此形状与 [side] 结合，构成带有轮廓线的形状。
 
-If null, the value of [SearchBarThemeData.shape] will be used. If this is also null, defaults to [StadiumBorder].
+如果为 null，则使用 [SearchBarThemeData.shape] 的值。如果该值也为 null，默认值为 [StadiumBorder]。
 
 ### side
 
-The color and weight of the search bar's outline.
+搜索栏轮廓线的颜色和粗细。
 
-This value is combined with [shape] to create a shape decorated with an outline.
+此值与 [shape] 结合，构成带有轮廓线的形状。
 
-If null, the value of [SearchBarThemeData.side] will be used. If this is also null, the search bar doesn't have a side by default.
+如果为 null，则使用 [SearchBarThemeData.side] 的值。如果该值也为 null，搜索栏默认没有轮廓线。
 
 ### smartDashesType
 
-Configures how smart dashes are handled in the text field used by this [SearchBar].
+配置此 [SearchBar] 所使用的文本框如何处理智能短划线。
 
-For example, when enabled, double hyphens (`--`) may be automatically replaced with an em dash (`—`) on iOS.
+例如，启用后，双连字符（`--`）在 iOS 上可能会自动替换为长破折号（`—`）。
 
-Defaults to [SmartDashesType.enabled].
+默认值为 [SmartDashesType.enabled]。
 
-See also:
+另请参阅：
 
-- [TextField.smartDashesType], which provides the same configuration option on a standalone [TextField].
+- [TextField.smartDashesType]，在独立的 [TextField] 上提供相同的配置选项。
 
 ### smartQuotesType
 
-Configures how smart quotes are handled in the text field used by this [SearchBar].
+配置此 [SearchBar] 所使用的文本框如何处理智能引号。
 
-For example, when enabled, straight quotes (`"`) may be automatically replaced with curly quotes (`“ ”`) on iOS.
+例如，启用后，直引号（`"`）在 iOS 上可能会自动替换为弯引号（`“ ”`）。
 
-Defaults to [SmartQuotesType.enabled].
+默认值为 [SmartQuotesType.enabled]。
 
-See also:
+另请参阅：
 
-- [TextField.smartQuotesType], which provides the same configuration option on a standalone [TextField].
+- [TextField.smartQuotesType]，在独立的 [TextField] 上提供相同的配置选项。
 
 ### surfaceTintColor
 
-The surface tint color of the search bar's [Material].
+搜索栏 [Material] 的表面色调颜色。
 
-This is not recommended for use. [Material 3 spec](https://m3.material.io/styles/color/the-color-system/color-roles) introduced a set of tone-based surfaces and surface containers in its [ColorScheme], which provide more flexibility. The intention is to eventually remove surface tint color from the framework.
+不建议使用此属性。[Material 3 规范](https://m3.material.io/styles/color/the-color-system/color-roles) 在其 [ColorScheme] 中引入了一套基于色调的 surface 和 surface container，提供了更高的灵活性。框架的意图是最终从中移除表面色调颜色。
 
-If null, the value of [SearchBarThemeData.surfaceTintColor] will be used. If this is also null, then the default value is [Colors.transparent].
+如果为 null，则使用 [SearchBarThemeData.surfaceTintColor] 的值。如果该值也为 null，则默认值为 [Colors.transparent]。
 
 ### textCapitalization
 
@@ -251,12 +251,12 @@ If null, the value of [SearchBarThemeData.surfaceTintColor] will be used. If thi
 
 ### textStyle
 
-The style to use for the text being edited.
+正在编辑的文本所使用的样式。
 
-If null, defaults to the `bodyLarge` text style from the current [Theme]. The default text color is [ColorScheme.onSurface].
+如果为 null，默认使用当前 [Theme] 的 `bodyLarge` 文本样式，默认文本颜色为 [ColorScheme.onSurface]。
 
 ### trailing
 
-A list of Widgets to display in a row after the text field.
+在文本框之后以一行方式显示的组件列表。
 
-Typically these actions can represent additional modes of searching (like voice search), an avatar, a separate high-level action (such as current location) or an overflow menu. There should not be more than two trailing actions.
+通常这些操作可以代表其他搜索方式（例如语音搜索）、一个头像、一个独立的高层级操作（例如当前位置），或一个溢出菜单，末尾操作不应超过两个。

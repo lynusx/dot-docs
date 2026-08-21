@@ -3,16 +3,16 @@ title: ListTileStyle
 slug: ListTileStyle-enum
 ---
 
-Defines the title font used for [ListTile] descendants of a [ListTileTheme].
+为 [ListTileTheme] 的后代 [ListTile] 定义所使用的标题字体。
 
-List tiles that appear in a [Drawer] use the theme's [TextTheme.bodyLarge] text style, which is a little smaller than the theme's [TextTheme.titleMedium] text style, which is used by default.
+出现在 [Drawer] 中的列表图块使用主题的 [TextTheme.bodyLarge] 文本样式，该样式比默认使用的主题 [TextTheme.titleMedium] 文本样式略小。
 
 ## 枚举值
 
 ### list
 
-Use a title font that's appropriate for a [ListTile] in a list.
+使用适合列表中 [ListTile] 的标题字体。
 
 ### drawer
 
-Use a title font that's appropriate for a [ListTile] that appears in a [Drawer].
+使用适合出现在 [Drawer] 中的 [ListTile] 的标题字体。

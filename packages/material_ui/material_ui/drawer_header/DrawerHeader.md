@@ -3,15 +3,15 @@ title: DrawerHeader
 slug: DrawerHeader-class
 ---
 
-The top-most region of a Material Design drawer. The header's [child] widget, if any, is placed inside a [Container] whose [decoration] can be passed as an argument, inset by the given [padding].
+Material Design 抽屉最顶部的区域。该头部的 [child] 组件（如果存在）会被放置在一个 [Container] 内，其 [decoration] 可作为参数传入，并按给定的 [padding] 进行内缩。
 
-Part of the Material Design [Drawer].
+属于 Material Design [Drawer] 的一部分。
 
-Requires one of its ancestors to be a [Material] widget. This condition is satisfied by putting the [DrawerHeader] in a [Drawer].
+要求其祖先节点中必须有一个 [Material] 组件。将 [DrawerHeader] 放入 [Drawer] 中即可满足此条件。
 
-See also:
+另请参阅：
 
-- [UserAccountsDrawerHeader], a variant of [DrawerHeader] that is specialized for showing user accounts.
+- [UserAccountsDrawerHeader]，[DrawerHeader] 的一个变体，专门用于展示用户账户。
 - <https://material.io/design/components/navigation-drawer.html>
 
 ## 构造函数
@@ -35,44 +35,44 @@ const DrawerHeader({
 })
 ```
 
-Creates a Material Design drawer header.
+创建一个 Material Design 抽屉头部。
 
-Requires one of its ancestors to be a [Material] widget.
+要求其祖先节点中必须有一个 [Material] 组件。
 
 ## 实例属性
 
 ### child
 
-A widget to be placed inside the drawer header, inset by the [padding].
+放置在抽屉头部内的组件，按 [padding] 进行内缩。
 
-This widget will be sized to the size of the header. To position the child precisely, consider using an [Align] or [Center] widget.
+该组件会被调整为与头部相同的尺寸。要精确定位子组件，可以考虑使用 [Align] 或 [Center] 组件。
 
 {@macro flutter.widgets.ProxyWidget.child}
 
 ### curve
 
-The curve for animations of the [decoration].
+[decoration] 动画所使用的曲线。
 
 ### decoration
 
-Decoration for the main drawer header [Container]; useful for applying backgrounds.
+抽屉头部主 [Container] 的装饰，可用于设置背景。
 
-This decoration will extend under the system status bar.
+该装饰会延伸到系统状态栏下方。
 
-If this is changed, it will be animated according to [duration] and [curve].
+如果发生变化，会按照 [duration] 和 [curve] 进行动画过渡。
 
 ### duration
 
-The duration for animations of the [decoration].
+[decoration] 动画的持续时间。
 
 ### margin
 
-The margin around the drawer header.
+抽屉头部周围的外边距。
 
 ### padding
 
-The padding by which to inset [child].
+用于内缩 [child] 的内边距。
 
-The [DrawerHeader] additionally offsets the child by the height of the system status bar.
+[DrawerHeader] 会额外按系统状态栏的高度偏移子组件。
 
-If the child is null, the padding has no effect.
+如果子组件为 null，则该内边距不起作用。

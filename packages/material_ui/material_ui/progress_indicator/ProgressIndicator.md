@@ -3,11 +3,11 @@ title: ProgressIndicator
 slug: ProgressIndicator-class
 ---
 
-A base class for Material Design progress indicators.
+Material Design 进度指示器的基类。
 
-This widget cannot be instantiated directly. For a linear progress indicator, see [LinearProgressIndicator]. For a circular progress indicator, see [CircularProgressIndicator].
+此组件不能被直接实例化。要使用线性进度指示器，请参阅 [LinearProgressIndicator]；要使用圆形进度指示器，请参阅 [CircularProgressIndicator]。
 
-See also:
+另请参阅：
 
 - <https://material.io/components/progress-indicators>
 
@@ -27,60 +27,60 @@ const ProgressIndicator({
 })
 ```
 
-Creates a progress indicator.
+创建一个进度指示器。
 
 {@template material_ui.ProgressIndicator.ProgressIndicator}
-The [value] argument can either be null for an indeterminate progress indicator, or a non-null value between 0.0 and 1.0 for a determinate progress indicator.
+[value] 参数可以为空，表示不确定型进度指示器；也可以是介于 0.0 到 1.0 之间的非空值，表示确定型进度指示器。
 
-## Accessibility
+## 无障碍功能
 
-The [semanticsLabel] can be used to identify the purpose of this progress bar for screen reading software. The [semanticsValue] property may be used for determinate progress indicators to indicate how much progress has been made.
+[semanticsLabel] 可用于向屏幕阅读软件说明此进度条的用途。[semanticsValue] 属性可用于确定型进度指示器，以表明已完成的进度。
 {@endtemplate}
 
 ## 实例属性
 
 ### backgroundColor
 
-The progress indicator's background color.
+进度指示器的背景颜色。
 
-It is up to the subclass to implement this in whatever way makes sense for the given use case. See the subclass documentation for details.
+具体如何实现由子类决定，视具体使用场景而定。详情请参阅子类的文档。
 
 ### color
 
 {@template material_ui.progress_indicator.ProgressIndicator.color}
-The progress indicator's color.
+进度指示器的颜色。
 
-This is only used if [ProgressIndicator.valueColor] is null. If [ProgressIndicator.color] is also null, then the ambient [ProgressIndicatorThemeData.color] will be used. If that is null then the current theme's [ColorScheme.primary] will be used by default.
+此属性仅在 [ProgressIndicator.valueColor] 为空时使用。如果 [ProgressIndicator.color] 也为空，则使用环境中的 [ProgressIndicatorThemeData.color]。如果该值也为空，则默认使用当前主题的 [ColorScheme.primary]。
 {@endtemplate}
 
 ### semanticsLabel
 
 {@template material_ui.progress_indicator.ProgressIndicator.semanticsLabel}
-The [SemanticsProperties.label] for this progress indicator.
+此进度指示器的 [SemanticsProperties.label]。
 
-This value indicates the purpose of the progress bar, and will be read out by screen readers to indicate the purpose of this progress indicator.
+此值表明进度条的用途，屏幕阅读器会读出该值，以说明此进度指示器的用途。
 {@endtemplate}
 
 ### semanticsValue
 
 {@template material_ui.progress_indicator.ProgressIndicator.semanticsValue}
-The [SemanticsProperties.value] for this progress indicator.
+此进度指示器的 [SemanticsProperties.value]。
 
-This will be used in conjunction with the [semanticsLabel] by screen reading software to identify the widget, and is primarily intended for use with determinate progress indicators to announce how far along they are.
+屏幕阅读软件会将此值与 [semanticsLabel] 结合使用以识别该组件，此属性主要用于确定型进度指示器，用来播报当前的完成进度。
 
-For determinate progress indicators, this will be defaulted to [ProgressIndicator.value] expressed as a percentage, i.e. `0.1` will become '10%'.
+对于确定型进度指示器，此值默认为 [ProgressIndicator.value] 的百分比表示形式，即 `0.1` 会变为 “10%”。
 {@endtemplate}
 
 ### value
 
-If non-null, the value of this progress indicator.
+如果非空，则为此进度指示器的值。
 
-A value of 0.0 means no progress and 1.0 means that progress is complete. The value will be clamped to be in the range 0.0-1.0.
+值为 0.0 表示没有进度，1.0 表示进度已完成。该值会被限制在 0.0 到 1.0 的范围内。
 
-If null, this progress indicator is indeterminate, which means the indicator displays a predetermined animation that does not indicate how much actual progress is being made.
+如果为空，则此进度指示器为不确定型，即指示器会显示一个预定的动画，而不表明实际已完成多少进度。
 
 ### valueColor
 
-The progress indicator's color as an animated value.
+进度指示器的颜色，以动画值的形式表示。
 
-If null, the progress indicator is rendered with [color]. If that is null, then it will use the ambient [ProgressIndicatorThemeData.color]. If that is also null then it defaults to the current theme's [ColorScheme.primary].
+如果为空，则进度指示器使用 [color] 渲染。如果该值也为空，则使用环境中的 [ProgressIndicatorThemeData.color]。如果该值也为空，则默认使用当前主题的 [ColorScheme.primary]。

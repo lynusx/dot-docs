@@ -3,21 +3,21 @@ title: MenuBarThemeData
 slug: MenuBarThemeData-class
 ---
 
-A data class that [MenuBarTheme] uses to define the visual properties of [MenuBar] widgets.
+一个数据类，[MenuBarTheme] 用它来定义 [MenuBar] 组件的视觉属性。
 
-This class defines the visual properties of [MenuBar] widgets themselves, but not their submenus. Those properties are defined by [MenuThemeData] or [MenuButtonThemeData] instead.
+此类定义的是 [MenuBar] 组件自身的视觉属性，而非其子菜单的视觉属性。子菜单的属性由 [MenuThemeData] 或 [MenuButtonThemeData] 定义。
 
-Descendant widgets obtain the current [MenuBarThemeData] object using [MenuBarTheme.of].
+后代组件通过 [MenuBarTheme.of] 获取当前的 [MenuBarThemeData] 对象。
 
-Typically, a [MenuBarThemeData] is specified as part of the overall [Theme] with [ThemeData.menuBarTheme]. Otherwise, [MenuTheme] can be used to configure its own widget subtree.
+通常，[MenuBarThemeData] 会通过 [ThemeData.menuBarTheme] 作为整体 [Theme] 的一部分来指定。此外，也可以使用 [MenuTheme] 为自己的组件子树单独配置。
 
-All [MenuBarThemeData] properties are `null` by default. If any of these properties are null, the menu bar will provide its own defaults.
+所有 [MenuBarThemeData] 属性默认均为 `null`。如果其中任意属性为 null，菜单栏会提供自己的默认值。
 
-See also:
+另请参阅：
 
-- [MenuThemeData], which describes the theme for the submenus of a [MenuBar].
-- [MenuButtonThemeData], which describes the theme for the [MenuItemButton]s in a menu.
-- [ThemeData], which describes the overall theme for the application.
+- [MenuThemeData]，描述 [MenuBar] 子菜单的主题。
+- [MenuButtonThemeData]，描述菜单中 [MenuItemButton] 的主题。
+- [ThemeData]，描述应用的整体主题。
 
 ## 构造函数
 
@@ -27,7 +27,7 @@ See also:
 const MenuBarThemeData({MenuStyle? style})
 ```
 
-Creates a const set of properties used to configure [MenuTheme].
+创建一组用于配置 [MenuTheme] 的常量属性。
 
 ## 静态方法
 
@@ -41,4 +41,4 @@ MenuBarThemeData? lerp(
 )
 ```
 
-Linearly interpolate between two [MenuBar] themes.
+在两个 [MenuBar] 主题之间进行线性插值。

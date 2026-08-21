@@ -8,4 +8,4 @@ typedef ExpansionPanelHeaderBuilder =
     Widget Function(BuildContext context, bool isExpanded)
 ```
 
-Signature for the callback that's called when the header of the [ExpansionPanel] needs to rebuild.
+[ExpansionPanel] 的标题需要重建时调用的回调签名。
